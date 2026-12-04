@@ -365,7 +365,7 @@ test("links to other atlases keep the base, and a cell's link can be copied", as
   await expect(page.locator('nav.lcars button[data-base="C"]')).toHaveAttribute("aria-pressed", "true");
   // real realization is defined over R only
   await page.goto("/classical-unstable/#cell=2_3");
-  await expect(page.locator("#drawer ul.links a[href*='#cell=5.3_3.0']")).toHaveAttribute("href", /\?base=R#/);
+  await expect(page.locator("#drawer ul.links a[href^='/motivic-unstable/'][href*='#cell=5.3_3.0']")).toHaveAttribute("href", /\?base=R#/);
   // a map out of this atlas that keeps the base: stabilization over C opens the stable atlas over C
   await page.goto("/motivic-unstable/s/3-2/?base=C#sel=3.2_2.2");
   await expect(page.locator('nav.lcars a[data-atlas="motivic_stable"]')).toHaveAttribute("href", /^\/motivic-stable\/\?base=C#sel=/);
