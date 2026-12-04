@@ -88,4 +88,26 @@ theorem motivic_stable_pi_1_0_c :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_0_c
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_r  sha256:0eca2f296e59a8da
+/-- Atlas `motivic_stable_pi_0_0_r`: $\pi_{0,0}(\mathbb{1})$ over $\mathbb{R}$, the Burnside ring of $C_2$.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: GW. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_0_r/ -/
+theorem motivic_stable_pi_0_0_r :
+    Nonempty ((StablePi ℝ 0 0).sections ≃+ (GW ℝ).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_0_0_r
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_r  sha256:d9dbc9e51b76ef87
+/-- Atlas `motivic_stable_pi_1_0_r`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{R}$.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2 + Z/2 + Z/2. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_r/ -/
+theorem motivic_stable_pi_1_0_r :
+    Nonempty ((StablePi ℝ 1 0).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_r
+
 end MotivicAtlas.MotivicStable

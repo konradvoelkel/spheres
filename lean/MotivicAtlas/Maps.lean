@@ -81,4 +81,14 @@ theorem levine_betti_weight_zero (s w : ℤ) (h : w = 0) :
   sorry
 -- ATLAS-STUB-END: levine_betti_weight_zero
 
+-- ATLAS-STUB-BEGIN: bhs_c2_weight_zero  sha256:6a705f6de0073797
+/-- Atlas map rule `bhs_c2_weight_zero`: iso for c2_stable_realization.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem bhs_c2_weight_zero (s w : ℤ) (h : w = 0) :
+    Function.Bijective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhs_c2_weight_zero
+
 end MotivicAtlas.Maps

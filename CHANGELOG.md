@@ -32,6 +32,7 @@
   exotic equivalence $\Omega^{1,0}S^{3,1}\simeq\Omega^{1,1}S^{3,2}$ in characteristic $0$ (new technique `affine_grassmannians`), and from it
   with Asok–Fasel $\pi_{5,2}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/2$ and $\pi_{6,3}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/12$ (two new entries).
 - Levine, *A comparison of motivic and classical stable homotopy theories* (J. Topology 2014, arXiv 1201.0283v4): the weight-0 row of the motivic stable atlas over an algebraically closed field of characteristic 0 is the classical stable stems (`levine_weight_zero`; over ℂ, $\pi_{1,0}=\pi^s_1$, `motivic_stable_pi_1_0_c`), complex realization is an isomorphism there over ℂ (map rule `levine_betti_weight_zero`), and the classical stem embeds into weight 0 over every field of characteristic 0 (`levine_weight_zero_faithful`).
+- Burklund–Hahn–Senger, *Galois reconstruction of Artin–Tate ℝ-motivic spectra* (Geom. Topol. 2026, arXiv 2010.10325v2): $C_2$-realization is an isomorphism on the whole weight-0 row over ℝ, integrally (map rule `bhs_c2_weight_zero`, after Heller–Ormsby), and $\pi_{0,0}(\mathbb{1}_{\mathbb{R}})$ is the Burnside ring of $C_2$ (`motivic_stable_pi_0_0_r`); hence $\pi_{1,0}(\mathbb{1}_{\mathbb{R}})=(\mathbb{Z}/2)^3$ (`motivic_stable_pi_1_0_r`).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
