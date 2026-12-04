@@ -5,7 +5,7 @@ import Mathlib.Basic.Complex.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 
 /-!
-# Placeholders for the Unstable Motivic Homotopy Atlas
+# Placeholders for the Atlas of Spheres
 
 mathlib has no `𝔸¹`-homotopy theory. Nothing in this file defines it: every declaration below is an
 `axiom` that only gives the atlas's statements a type, so that each entry of `data/atlas.yaml` can be

@@ -10,6 +10,12 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 ## Data
 
+- [ ] Étale atlas: source the $\ell$-completion step (Bousfield–Kan or Sullivan) and add values; model Galois weights over finite fields.
+- [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
+- [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side, $\ell$-completion): read a source at a locator.
+- [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt.
+- [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).
+
 - [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
 - [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
 - [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
@@ -19,6 +25,10 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 
 ## Code
+
+- [ ] Lean statements for the classical atlases against mathlib's homotopy groups (first placeholders that mathlib could actually replace).
+- [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
+- [ ] GitHub repo is still named `motivic-sphere-atlas`; rename to match "Atlas of Spheres" if wanted.
 
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 - [ ] CI on the owner's runner `ci-eu` (needs the runner line in `ci-server` first, PLAYBOOK §3.7).

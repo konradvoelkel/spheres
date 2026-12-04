@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 from atlas.findings import CODES
-from conftest import CHECKED, minimal
+from conftest import minimal
 
 
 def entry(d):
@@ -25,19 +25,23 @@ def m_e011(d): entry(d)["base"]["requires"] = ["bogus"]
 def m_e012(d): entry(d)["techniques"][0]["id"] = "bogus"
 def m_e013(d): d["vocabularies"]["techniques"][0]["category"] = "bogus"
 def m_e014(d): entry(d)["citations"][0]["ref"] = "Nobody1999"
-def m_e015(d): entry(d)["implications"][0]["realization"] = "bogus"
+def m_e015(d): entry(d)["implications"][0]["via"] = "bogus"
 def m_e016(d): entry(d)["value"] = {"sheaf": "Bogus"}
 def m_e017(d): entry(d)["supersedes"] = "ghost"
 def m_e018(d): entry(d)["derived_from"] = [{"family": "ghost", "via": "other"}]
-def m_e019(d): entry(d)["implications"][0]["target"] = "ghost"
 def m_e020(d): d["entries"].append(dict(entry(d)))
 def m_e021(d):
     add_entry(d, source={"a": 4, "b": 3}, derived_from=[{"entry": "deg", "via": "other"}])
     entry(d)["derived_from"] = [{"entry": "extra", "via": "other"}]
 def m_e022(d): d["vocabularies"]["bases"][1]["specializes"] = ["ghost"]
+def m_e023(d): entry(d)["atlas"] = "nowhere"
+def m_e024(d): entry(d)["base"] = {"id": "integral"}
+def m_e025(d): entry(d)["target"] = {"n": 3}
+def m_e026(d): d["vocabularies"]["maps"][0]["kind"] = "fixed_points"
 def m_e030(d): entry(d)["target"] = {"p": 1, "q": 2}
 def m_e031(d): entry(d)["group_kind"] = "pointed_set"
 def m_e032(d): entry(d)["source"] = {"a": 12, "b": 2}
+def m_e033(d): d["tables"][0]["level"] = "sheaf"
 def m_e040(d): entry(d)["status"] = "conditional"
 def m_e041(d): entry(d)["citations"][0]["locator"] = None
 def m_e042(d): entry(d)["value"] = {"latex": "?", "plain": "?"}
@@ -52,12 +56,15 @@ def m_e064(d):
     entry(d)["base"] = {"id": "C"}
     entry(d)["implications"][0]["at_base"] = "perfect_field"
 def m_w052(d): d["families"][0]["where"] = "s > 100"
+def m_w065(d):
+    d["tables"][0]["cells"].append({"target": {"n": 5}, "source": {"i": 7}, "value": {"latex": "\\mathbb{Z}/3", "plain": "Z/3"}})
+    d["tables"].append({**d["tables"][0], "id": "tab2", "atlas": "cls",
+                        "cells": [{"source": {"k": 2}, "value": {"latex": "\\mathbb{Z}/2", "plain": "Z/2"}}]})
 def m_e070(d): entry(d)["lean"]["declaration"] = "MotivicAtlas.Unstable.other"
 def m_e071(d): entry(d)["value"] = {"latex": "\\mathbb{Z}", "plain": "Z"}
 def m_e072(d): entry(d)["lean"] = {"status": "none", "declaration": "MotivicAtlas.Unstable.deg"}
 def m_e080(d): del entry(d)["implications"][0]["at_base"]
-def m_e081(d):
-    d["external_targets"][0]["coords"] = {"a": 4, "p": 3}
+def m_e083(d): entry(d)["implications"][0]["via"] = "st"
 
 
 CASES = {name[2:].upper(): fn for name, fn in list(globals().items()) if name.startswith("m_")}

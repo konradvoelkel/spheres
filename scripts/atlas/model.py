@@ -1,21 +1,23 @@
-"""The atlas as data: vocabularies, base specialization, values, and the expanded cell table.
+"""The family of atlases as data (SPEC §13): vocabularies, bases, values, cells, maps between cells.
 
-A *cell position* is (p, q, a, b, level). Candidates for a position come from explicit entries,
-families, isomorphism rules and vanishing rules; for every base the bundle records which
-candidate wins (SPEC §2.4: entry on that base > entry on a more general base > family > rule).
+A cell position is (atlas, cell key, level). Candidates come from entries and tables (explicit),
+families, isomorphism rules, vanishing rules, and transport along a proved isomorphism of a map.
+For every base the winning candidate is recorded (explicit on that base > explicit on a more general
+base > family > isomorphism rule > transport > vanishing).
 """
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from typing import Any, Iterable
 
-from .expr import CELL_NAMES, ExprError, compile_expr, coords
+from .expr import ExprError, compile_expr
+from .kinds import KINDS, Idx, cell_key, transform
 
 STATUS_ORDER = ["proved", "conditional", "conjecture", "open_unknown"]
 VERIF_ORDER = ["expert_reviewed", "citation_checked", "unverified"]
-ORIGIN_RANK = {"entry": 0, "family": 1, "rule_iso": 2, "rule_vanishing": 3}
-
+ORIGIN_RANK = {"entry": 0, "table": 0, "family": 1, "rule_iso": 2, "transport": 3, "rule_vanishing": 4}
+MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable"}
 
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
@@ -41,16 +43,19 @@ def by_id(items: Iterable[dict] | None) -> dict[str, dict]:
     return out
 
 
+def levels_of(kind: str) -> tuple[str, ...]:
+    return ("sheaf", "sections") if kind in MOTIVIC_KINDS else ("sections",)
+
+
 @dataclass
 class Candidate:
-    p: int
-    q: int
-    a: int
-    b: int
+    atlas: str
+    target: Idx
+    source: Idx
     level: str
-    origin: str            # entry | family | rule_iso | rule_vanishing
-    origin_id: str         # entry / family / rule id
-    via: str | None        # for rule_iso: the id of the copied candidate's origin
+    origin: str
+    origin_id: str
+    via: str | None
     status: str
     verification: str
     latex: str
@@ -60,17 +65,22 @@ class Candidate:
     n: int | None
     group_kind: str | None
     bases: list[str]
-    specificity: dict[str, int] = field(default_factory=dict)  # base -> distance to the item's base
+    specificity: dict[str, int] = field(default_factory=dict)
     techniques: list[dict] = field(default_factory=list)
     hypotheses: list[str] = field(default_factory=list)
+    note: str | None = None
 
     @property
-    def pos(self) -> tuple[int, int, int, int, str]:
-        return (self.p, self.q, self.a, self.b, self.level)
+    def key(self) -> tuple:
+        return cell_key(self.target, self.source)
+
+    @property
+    def pos(self) -> tuple:
+        return (self.atlas, self.key, self.level)
 
     def to_json(self) -> dict[str, Any]:
         d = asdict(self)
-        d.update(coords(self.p, self.q, self.a, self.b))
+        d.pop("specificity", None)
         return d
 
 
@@ -78,23 +88,26 @@ class Atlas:
     def __init__(self, plain: dict):
         self.d = plain
         v = plain.get("vocabularies") or {}
+        self.atlases = by_id(plain.get("atlases"))
         self.bases = by_id(v.get("bases"))
         self.requirements = by_id(v.get("requirements"))
         self.techniques = by_id(v.get("techniques"))
         self.categories = by_id(v.get("technique_categories"))
-        self.realizations = by_id(v.get("realizations"))
+        self.maps = by_id(v.get("maps"))
         self.sheaves = by_id(v.get("sheaves"))
         self.references = by_id(plain.get("references"))
         self.entries = by_id(plain.get("entries"))
+        self.tables = by_id(plain.get("tables"))
         self.families = by_id(plain.get("families"))
         self.rules = by_id(plain.get("rules"))
-        self.targets = by_id(plain.get("external_targets"))
-        self.display = plain.get("display") or {}
+        self.map_rules = by_id(plain.get("map_rules"))
         self._anc: dict[str, list[str]] = {}
+
+    def kind(self, atlas_id: str) -> str:
+        return (self.atlases.get(atlas_id) or {}).get("kind", "")
 
     # ---- bases -------------------------------------------------------------------------
     def ancestors(self, bid: str) -> list[str]:
-        """bid itself, then every base it specializes, nearest first (cycles are cut)."""
         if bid in self._anc:
             return self._anc[bid]
         order, frontier, seen = [bid], [bid], {bid}
@@ -116,12 +129,15 @@ class Atlas:
                 return False
         return True
 
-    def applicable_bases(self, base_use: dict) -> dict[str, int]:
-        """Bases the item applies to, with the specialization distance (0 = the item's own base)."""
+    def atlas_bases(self, atlas_id: str) -> list[str]:
+        return list((self.atlases.get(atlas_id) or {}).get("bases", []) or [])
+
+    def applicable_bases(self, base_use: dict, atlas_id: str | None = None) -> dict[str, int]:
         own = base_use.get("id")
         req = base_use.get("requires", []) or []
+        allowed = self.atlas_bases(atlas_id) if atlas_id else list(self.bases)
         out: dict[str, int] = {}
-        for bid in self.bases:
+        for bid in allowed:
             anc = self.ancestors(bid)
             if own not in anc:
                 continue
@@ -156,7 +172,6 @@ class Atlas:
                 "sheaf": None, "n": None}
 
     def sections_value(self, cand: Candidate, base_id: str) -> dict[str, Any] | None:
-        """Value on the base itself, derived from a sheaf-level candidate, if derivable."""
         if cand.zero:
             return {"latex": "0", "plain": "0", "origin": "zero", "citations": [], "verification": cand.verification}
         if not cand.sheaf:
@@ -178,48 +193,83 @@ class Atlas:
                 "citations": [], "verification": cand.verification}
 
     # ---- window ------------------------------------------------------------------------
-    def window_targets(self) -> list[tuple[int, int]]:
-        pm, qm = self.display.get("p_max", 0), self.display.get("q_max", 0)
-        return [(p, q) for p in range(1, pm + 1) for q in range(0, min(p, qm) + 1)]
-
-    def window_sources(self, p: int, q: int) -> list[tuple[int, int]]:
-        mm, tm = self.display.get("m_max", 0), self.display.get("t_max", 0)
-        out = []
-        for t in range(-q, tm + 1):
-            for m in range(-1, mm + 1):
-                b = q + t
-                a = p + m + t
-                if a >= b >= 0:
-                    out.append((a, b))
+    def window(self, atlas_id: str) -> list[tuple[Idx, Idx]]:
+        """All (target, source) cells shown for an atlas, from its `display`."""
+        a = self.atlases.get(atlas_id) or {}
+        d = a.get("display") or {}
+        k = self.kind(atlas_id)
+        out: list[tuple[Idx, Idx]] = []
+        if k in ("motivic_unstable", "c2_unstable"):
+            for p in range(1, d.get("p_max", 0) + 1):
+                for q in range(0, min(p, d.get("q_max", 0)) + 1):
+                    for t in range(-q, d.get("t_max", 0) + 1):
+                        for m in range(-1, d.get("m_max", 0) + 1):
+                            b, a_ = q + t, p + m + t
+                            if a_ >= b >= 0:
+                                out.append(({"p": p, "q": q}, {"a": a_, "b": b}))
+        elif k in ("motivic_stable", "c2_stable"):
+            for w in range(d.get("w_min", 0), d.get("w_max", 0) + 1):
+                for m in range(d.get("m_min", 0), d.get("m_max", 0) + 1):
+                    out.append(({}, {"s": m + w, "w": w}))
+        elif k in ("classical_unstable", "etale"):
+            for n in range(1, d.get("n_max", 0) + 1):
+                for kk in range(d.get("k_min", 0), d.get("k_max", 0) + 1):
+                    if n + kk >= 0:
+                        out.append(({"n": n}, {"i": n + kk}))
+        elif k == "classical_stable":
+            for kk in range(d.get("k_min", 0), d.get("k_max", 0) + 1):
+                out.append(({}, {"k": kk}))
         return out
 
-    def in_window(self, p: int, q: int, a: int, b: int) -> bool:
-        if not (1 <= p <= self.display.get("p_max", 0) and 0 <= q <= min(p, self.display.get("q_max", 0))):
-            return False
-        c = coords(p, q, a, b)
-        return (a >= b >= 0 and -1 <= c["m"] <= self.display.get("m_max", 0)
-                and -q <= c["t"] <= self.display.get("t_max", 0))
+    def in_window(self, atlas_id: str, t: Idx, s: Idx) -> bool:
+        if not hasattr(self, "_win"):
+            self._win = {}
+        if atlas_id not in self._win:
+            self._win[atlas_id] = {cell_key(a, b) for a, b in self.window(atlas_id)}
+        return cell_key(t, s) in self._win[atlas_id]
+
+    def coords(self, atlas_id: str, t: Idx, s: Idx) -> Idx:
+        return KINDS[self.kind(atlas_id)].coords(t, s)
 
     # ---- expansion ---------------------------------------------------------------------
+    def _cand(self, atlas_id: str, t: Idx, s: Idx, level: str, origin: str, oid: str, item: dict,
+              rv: dict, app: dict[str, int], via: str | None = None, note: str | None = None) -> Candidate:
+        return Candidate(
+            atlas=atlas_id, target=dict(t), source=dict(s), level=level, origin=origin, origin_id=oid, via=via,
+            status=item["status"], verification=item["verification"]["level"], latex=rv["latex"], plain=rv["plain"],
+            zero=rv["zero"], sheaf=rv["sheaf"], n=rv["n"], group_kind=item.get("group_kind"), bases=sorted(app),
+            specificity=app, techniques=item.get("techniques", []),
+            hypotheses=item["base"].get("requires", []) or [], note=note)
+
     def entry_candidate(self, e: dict) -> Candidate:
         rv = self.render_value(e["value"])
-        app = self.applicable_bases(e["base"])
-        return Candidate(
-            p=e["target"]["p"], q=e["target"]["q"], a=e["source"]["a"], b=e["source"]["b"], level=e["level"],
-            origin="entry", origin_id=e["id"], via=None, status=e["status"],
-            verification=e["verification"]["level"], latex=rv["latex"], plain=rv["plain"], zero=rv["zero"],
-            sheaf=rv["sheaf"], n=rv["n"], group_kind=e.get("group_kind"), bases=sorted(app), specificity=app,
-            techniques=e.get("techniques", []), hypotheses=e["base"].get("requires", []) or [])
+        app = self.applicable_bases(e["base"], e["atlas"])
+        return self._cand(e["atlas"], e.get("target") or {}, e["source"], e["level"], "entry", e["id"], e, rv, app)
+
+    def table_candidates(self, tb: dict) -> list[Candidate]:
+        app = self.applicable_bases(tb["base"], tb["atlas"])
+        out = []
+        for c in tb.get("cells", []) or []:
+            rv = self.render_value(c["value"])
+            out.append(self._cand(tb["atlas"], c.get("target") or {}, c["source"], tb["level"], "table", tb["id"],
+                                  tb, rv, app, note=c.get("note")))
+        return out
 
     def family_candidates(self, f: dict) -> list[Candidate]:
+        cache = self.__dict__.setdefault("_fam_cache", {})
+        if f["id"] not in cache:
+            cache[f["id"]] = self._family_candidates(f)
+        return cache[f["id"]]
+
+    def _family_candidates(self, f: dict) -> list[Candidate]:
         params = f["params"]
         names = set(params)
         where = compile_expr(f["where"], names)
-        tp, tq = compile_expr(f["target"]["p"], names), compile_expr(f["target"]["q"], names)
-        sa, sb = compile_expr(f["source"]["a"], names), compile_expr(f["source"]["b"], names)
-        d = self.display
-        bound = d.get("p_max", 0) + d.get("q_max", 0) + d.get("m_max", 0) + d.get("t_max", 0) + 2
-        app = self.applicable_bases(f["base"])
+        tgt = {k: compile_expr(v, names) for k, v in (f.get("target") or {}).items()}
+        src = {k: compile_expr(v, names) for k, v in f["source"].items()}
+        app = self.applicable_bases(f["base"], f["atlas"])
+        disp = (self.atlases.get(f["atlas"]) or {}).get("display") or {}
+        bound = max([abs(v) for v in disp.values()] + [1]) * 2 + 2
         out: list[Candidate] = []
         seen: set = set()
 
@@ -227,19 +277,16 @@ class Atlas:
             if i == len(params):
                 if not where(env):
                     return
-                p, q, a, b = tp(env), tq(env), sa(env), sb(env)
-                if not self.in_window(p, q, a, b) or (p, q, a, b) in seen:
+                t = {k: int(fn(env)) for k, fn in tgt.items()}
+                s = {k: int(fn(env)) for k, fn in src.items()}
+                key = cell_key(t, s)
+                if key in seen or not self.in_window(f["atlas"], t, s):
                     return
-                seen.add((p, q, a, b))
+                seen.add(key)
                 rv = self.render_value(f["value"], env)
-                out.append(Candidate(
-                    p=p, q=q, a=a, b=b, level=f["level"], origin="family", origin_id=f["id"], via=None,
-                    status=f["status"], verification=f["verification"]["level"], latex=rv["latex"],
-                    plain=rv["plain"], zero=rv["zero"], sheaf=rv["sheaf"], n=rv["n"],
-                    group_kind=f.get("group_kind"), bases=sorted(app), specificity=app,
-                    techniques=f.get("techniques", []), hypotheses=f["base"].get("requires", []) or []))
+                out.append(self._cand(f["atlas"], t, s, f["level"], "family", f["id"], f, rv, app))
                 return
-            for v in range(-2, bound + 1):
+            for v in range(-bound, bound + 1):
                 env[params[i]] = v
                 rec(i + 1, env)
             env.pop(params[i], None)
@@ -248,62 +295,48 @@ class Atlas:
         return out
 
     def vanishing_candidates(self, r: dict) -> list[Candidate]:
-        where = compile_expr(r["where"], CELL_NAMES)
-        app = self.applicable_bases(r["base"])
+        kind = KINDS[self.kind(r["atlas"])]
+        where = compile_expr(r["where"], kind.vanishing_names)
+        app = self.applicable_bases(r["base"], r["atlas"])
+        rv = {"latex": "0", "plain": "0", "zero": True, "sheaf": None, "n": None}
         out = []
-        for p, q in self.window_targets():
-            for a, b in self.window_sources(p, q):
-                if where(coords(p, q, a, b)):
-                    for level in ("sheaf",):
-                        out.append(Candidate(
-                            p=p, q=q, a=a, b=b, level=level, origin="rule_vanishing", origin_id=r["id"], via=None,
-                            status=r["status"], verification=r["verification"]["level"], latex="0", plain="0",
-                            zero=True, sheaf=None, n=None, group_kind=None, bases=sorted(app), specificity=app,
-                            techniques=r.get("techniques", []), hypotheses=r["base"].get("requires", []) or []))
+        for t, s in self.window(r["atlas"]):
+            if where(kind.coords(t, s)):
+                level = levels_of(self.kind(r["atlas"]))[0]
+                out.append(self._cand(r["atlas"], t, s, level, "rule_vanishing", r["id"], r, rv, app))
         return out
 
     def iso_candidates(self, r: dict, existing: list[Candidate]) -> list[Candidate]:
-        where = compile_expr(r["where"], {"a", "b"})
-        (s1, s2) = [(x["p"], x["q"]) for x in r["between"]]
-        app = self.applicable_bases(r["base"])
+        where = compile_expr(r["where"], set(KINDS[self.kind(r["atlas"])].source))
+        s1, s2 = [dict(x) for x in r["between"]]
+        app = self.applicable_bases(r["base"], r["atlas"])
         out = []
         for c in existing:
-            if c.origin not in ("entry", "family") or not where({"a": c.a, "b": c.b}):
+            if c.atlas != r["atlas"] or c.origin not in ("entry", "table", "family") or not where(c.source):
                 continue
             for src, dst in ((s1, s2), (s2, s1)):
-                if (c.p, c.q) != src or not self.in_window(dst[0], dst[1], c.a, c.b):
+                if c.target != src or not self.in_window(r["atlas"], dst, c.source):
                     continue
                 bases = sorted(set(c.bases) & set(app))
-                if not bases:
-                    continue
-                out.append(Candidate(
-                    p=dst[0], q=dst[1], a=c.a, b=c.b, level=c.level, origin="rule_iso", origin_id=r["id"],
-                    via=c.origin_id, status=weaker(STATUS_ORDER, c.status, r["status"]),
-                    verification=weaker(VERIF_ORDER, c.verification, r["verification"]["level"]),
-                    latex=c.latex, plain=c.plain, zero=c.zero, sheaf=c.sheaf, n=c.n, group_kind=c.group_kind,
-                    bases=bases, specificity={b: c.specificity.get(b, 0) for b in bases},
-                    techniques=list(c.techniques) + list(r.get("techniques", [])),
-                    hypotheses=sorted(set(c.hypotheses) | set(r["base"].get("requires", []) or []))))
+                if bases:
+                    out.append(Candidate(
+                        atlas=c.atlas, target=dict(dst), source=dict(c.source), level=c.level, origin="rule_iso",
+                        origin_id=r["id"], via=c.origin_id, status=weaker(STATUS_ORDER, c.status, r["status"]),
+                        verification=weaker(VERIF_ORDER, c.verification, r["verification"]["level"]),
+                        latex=c.latex, plain=c.plain, zero=c.zero, sheaf=c.sheaf, n=c.n, group_kind=c.group_kind,
+                        bases=bases, specificity={b: c.specificity.get(b, 0) for b in bases},
+                        techniques=list(c.techniques) + list(r.get("techniques", [])),
+                        hypotheses=sorted(set(c.hypotheses) | set(r["base"].get("requires", []) or []))))
         return out
-
-    def stable_range_flags(self) -> dict[tuple[int, int, int, int], list[str]]:
-        flags: dict[tuple[int, int, int, int], list[str]] = {}
-        for r in self.rules.values():
-            if r.get("kind") != "stable_range":
-                continue
-            where = compile_expr(r["where"], CELL_NAMES)
-            for p, q in self.window_targets():
-                for a, b in self.window_sources(p, q):
-                    if where(coords(p, q, a, b)):
-                        flags.setdefault((p, q, a, b), []).append(r["id"])
-        return flags
 
     def active_entries(self) -> list[dict]:
         superseded = {e.get("supersedes") for e in self.entries.values() if e.get("supersedes")}
         return [e for e in self.entries.values() if e["id"] not in superseded]
 
-    def candidates(self) -> list[Candidate]:
+    def base_candidates(self) -> list[Candidate]:
         cands = [self.entry_candidate(e) for e in self.active_entries()]
+        for tb in self.tables.values():
+            cands += self.table_candidates(tb)
         for f in self.families.values():
             cands += self.family_candidates(f)
         for r in self.rules.values():
@@ -316,7 +349,6 @@ class Atlas:
 
     @staticmethod
     def resolve(cands: list[Candidate]) -> dict[tuple, dict[str, Any]]:
-        """position -> {"cands": [...], "pick": {base: index}} with the winner per base."""
         table: dict[tuple, dict[str, Any]] = {}
         for c in cands:
             table.setdefault(c.pos, {"cands": [], "pick": {}})["cands"].append(c)
@@ -331,29 +363,106 @@ class Atlas:
                         slot["pick"][b] = i
         return table
 
+    # ---- maps between atlases ------------------------------------------------------------
+    def map_bases(self, m: dict) -> list[str]:
+        """Bases of the source atlas on which the map exists."""
+        need = m.get("requires_property")
+        return [b for b in self.atlas_bases(m["from"])
+                if not need or need in (self.bases.get(b) or {}).get("properties", [])]
 
-def realization_target(kind: str, p: int, q: int, a: int, b: int) -> tuple[str, dict[str, int], str]:
-    """(external target kind, coords, LaTeX of the group) for a realization of pi_{a,b}(S^{p,q})."""
-    def rep(n: int, m: int) -> str:
-        if m == 0:
-            return str(n)
-        sig = r"\sigma" if m == 1 else f"{m}\\sigma"
-        return sig if n == 0 else f"{n}+{sig}"
+    def map_level(self, m: dict) -> tuple[str, str]:
+        """Level used on each side: realizations compare groups, i.e. sections."""
+        return "sections", "sections"
 
-    if kind == "complex_betti":
-        return "classical_unstable", {"a": a, "p": p}, rf"\pi_{{{a}}}(S^{{{p}}})"
-    if kind == "real_betti":
-        return "classical_unstable", {"a": a - b, "p": p - q}, rf"\pi_{{{a - b}}}(S^{{{p - q}}})"
-    if kind == "c2_betti":
-        return ("c2_equivariant", {"a0": a - b, "a1": b, "p0": p - q, "p1": q},
-                rf"\pi^{{C_2}}_{{{rep(a - b, b)}}}(S^{{{rep(p - q, q)}}})")
-    if kind == "etale":
-        return "etale", {"a": a, "p": p, "twist": b}, rf"\pi_{{{a}}}(S^{{{p}}})^{{\wedge}}_{{\ell}}"
-    if kind == "stabilization":
-        return "motivic_stable", {"k": a - p, "t": b - q}, rf"\pi_{{{a - p},{b - q}}}(\mathbb{{1}})"
-    raise ValueError(kind)
+    def edges(self) -> list[dict[str, Any]]:
+        """Every map edge between two windowed cells, with the properties recorded for it."""
+        out = []
+        for mid, m in self.maps.items():
+            fk, tk = self.kind(m["from"]), self.kind(m["to"])
+            for t, s in self.window(m["from"]):
+                img = transform(m["kind"], fk, tk, t, s)
+                if img is None or not self.in_window(m["to"], *img):
+                    continue
+                props = []
+                c = KINDS[fk].coords(t, s)
+                for r in self.map_rules.values():
+                    if r["map"] != mid:
+                        continue
+                    if compile_expr(r["where"], KINDS[fk].vanishing_names)(c):
+                        props.append({"property": r["property"], "qualifier": r.get("qualifier"), "by": r["id"],
+                                      "kind": "map_rule", "status": r["status"], "base": r["base"]["id"],
+                                      "verification": r["verification"]["level"]})
+                for e in self.active_entries():
+                    if e["atlas"] != m["from"] or (e.get("target") or {}) != t or e["source"] != s:
+                        continue
+                    for im in e.get("implications", []) or []:
+                        if im.get("via") == mid:
+                            props.append({"property": im["property"], "qualifier": im.get("qualifier"),
+                                          "by": e["id"], "kind": "entry", "status": e["status"],
+                                          "base": im.get("at_base") or e["base"]["id"],
+                                          "verification": e["verification"]["level"]})
+                out.append({"map": mid, "from": m["from"], "to": m["to"], "source_cell": (t, s), "target_cell": img,
+                            "to_base": m["to_base"], "bases": self.map_bases(m), "props": props})
+        return out
 
+    def group_value(self, table: dict, atlas_id: str, key: tuple, base: str) -> dict[str, Any] | None:
+        """The group a cell has over a base: a sections pick, or for motivic atlases the sheaf pick
+        evaluated on the base (only when that evaluation is concrete: zero, constant, cited)."""
+        slot = table.get((atlas_id, key, "sections"))
+        if slot and base in slot["pick"]:
+            c = slot["cands"][slot["pick"][base]]
+            if c.status == "open_unknown":
+                return None
+            if c.sheaf and self.kind(atlas_id) in MOTIVIC_KINDS:
+                sv = self.sections_value(c, base)
+                if sv and sv["origin"] != "formal":
+                    return {"cand": c, "latex": sv["latex"], "plain": sv["plain"], "verification": sv["verification"]}
+                return None
+            return {"cand": c, "latex": c.latex, "plain": c.plain, "verification": c.verification}
+        slot = table.get((atlas_id, key, "sheaf"))
+        if slot and base in slot["pick"]:
+            c = slot["cands"][slot["pick"][base]]
+            if c.status == "open_unknown":
+                return None
+            sv = self.sections_value(c, base)
+            if sv and sv["origin"] != "formal":
+                return {"cand": c, "latex": sv["latex"], "plain": sv["plain"], "verification": sv["verification"]}
+        return None
 
-def target_key(kind: str, c: dict[str, int], base: str | None = None) -> str:
-    key = kind + ":" + ",".join(f"{k}={c[k]}" for k in sorted(c))
-    return key + (f"@{base}" if base else "")
+    def candidates(self) -> list[Candidate]:
+        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass)."""
+        cands = self.base_candidates()
+        table = self.resolve(cands)
+        extra: list[Candidate] = []
+        for ed in self.edges():
+            iso = [p for p in ed["props"] if p["property"] == "iso" and not p.get("qualifier") and p["status"] == "proved"]
+            if not iso:
+                continue
+            (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            for base in ed["bases"]:
+                hits = [p for p in iso if p["base"] in self.ancestors(base)]
+                if not hits:
+                    continue
+                tb = base if ed["to_base"] == "same" else ed["to_base"]
+                src = self.group_value(table, ed["from"], cell_key(t0, s0), base)
+                dst = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
+                if src and not dst:
+                    extra.append(self._transport(src, ed["to"], t1, s1, [tb], ed["map"], hits[0]))
+                elif dst and not src:
+                    extra.append(self._transport(dst, ed["from"], t0, s0, [base], ed["map"], hits[0]))
+        seen, uniq = set(), []
+        for c in extra:
+            k = (c.pos, tuple(c.bases))
+            if k not in seen:
+                seen.add(k); uniq.append(c)
+        return cands + uniq
+
+    def _transport(self, gv: dict, atlas_id: str, t: Idx, s: Idx, bases: list[str], mid: str, prop: dict) -> Candidate:
+        c = gv["cand"]
+        return Candidate(
+            atlas=atlas_id, target=dict(t), source=dict(s), level="sections", origin="transport", origin_id=prop["by"],
+            via=mid, status=weaker(STATUS_ORDER, c.status, prop["status"]),
+            verification=weaker(VERIF_ORDER, gv["verification"], prop["verification"]), latex=gv["latex"],
+            plain=gv["plain"], zero=gv["latex"].strip() == "0", sheaf=None, n=None, group_kind=c.group_kind,
+            bases=bases, specificity={b: 0 for b in bases}, techniques=list(c.techniques), hypotheses=[],
+            note=f"transported from {c.origin_id} along {mid}")

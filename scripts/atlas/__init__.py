@@ -1,1 +1,1 @@
-"""Tooling for the Unstable Motivic Homotopy Atlas (see SPEC.md)."""
+"""Tooling for the Atlas of Spheres (see SPEC.md)."""

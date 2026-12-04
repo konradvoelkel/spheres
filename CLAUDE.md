@@ -1,9 +1,11 @@
-# Unstable Motivic Homotopy Atlas (`motivic-sphere-atlas`)
+# Atlas of Spheres (repo `motivic-sphere-atlas`)
 
-A curated, citeable atlas of the unstable A^1-homotopy sheaves and groups π_{a,b}(S^{p,q}) of
-motivic spheres: values, hypotheses, literature with theorem locators, techniques, and what each
-result implies for classical, real, C_2-equivariant and stable homotopy. Static site at
-`spheres.konradvoelkel.com` (staging, `noindex`). Responsible: Konrad Völkel privately.
+A family of curated, citeable atlases of homotopy groups of spheres, one per homotopy theory
+(motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,
+étale), joined by the maps between them (realizations, stabilization, fixed points, completion).
+Values, hypotheses, literature with theorem locators, techniques; constraints carried across maps.
+Static site at `spheres.konradvoelkel.com` (staging, `noindex`). Responsible: Konrad Völkel privately.
+Design: `SPEC.md` §13 (schema 2).
 
 Cross-project rules: `~/files/work/PLAYBOOK.md` (§5 fresh-project list, §3.10 deploy). The server
 is managed only from `~/files/work/server` (role `spheres`); this repo only delivers files.

@@ -1,28 +1,30 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
+// `D` describes one atlas page: {bases, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "conditional", "conjecture", "open_unknown"];
-export const DEFAULTS = { base: "perfect_field", level: "sheaf", axes: "mw", hl: "primary", verif: "all" };
 
-/** URL query -> state. Unknown values fall back to defaults; nothing from the URL is trusted further. */
-export function parseState(search, bases, techniques) {
+export function defaults(D) {
+  return { base: D.bases[0], level: D.levels[0], axes: Object.keys(D.modes)[0], hl: "primary", verif: "all" };
+}
+
+/** URL query -> state. Unknown values fall back to the atlas's defaults; nothing from the URL is trusted further. */
+export function parseState(search, D) {
   const q = new URLSearchParams(search);
-  const pick = (k, allowed) => (allowed.includes(q.get(k)) ? q.get(k) : DEFAULTS[k]);
-  const list = (k, allowed) => (q.get(k) || "").split(",").filter((x) => allowed.includes(x));
-  const statuses = q.has("status") ? list("status", STATUSES) : [...STATUSES];
+  const def = defaults(D);
+  const allowed = { base: D.bases, level: D.levels, axes: Object.keys(D.modes), hl: ["primary", "contrib", "dim"], verif: ["all", "checked"] };
+  const pick = (k) => (allowed[k].includes(q.get(k)) ? q.get(k) : def[k]);
+  const list = (k, ok) => (q.get(k) || "").split(",").filter((x) => ok.includes(x));
   return {
-    base: pick("base", bases),
-    level: pick("level", ["sheaf", "sections"]),
-    axes: pick("axes", ["mw", "top"]),
-    hl: pick("hl", ["primary", "contrib", "dim"]),
-    verif: pick("verif", ["all", "checked"]),
-    statuses: new Set(statuses),
-    techs: new Set(list("tech", techniques)),
+    base: pick("base"), level: pick("level"), axes: pick("axes"), hl: pick("hl"), verif: pick("verif"),
+    statuses: new Set(q.has("status") ? list("status", STATUSES) : STATUSES),
+    techs: new Set(list("tech", D.techniques)),
   };
 }
 
-export function serializeState(st) {
+export function serializeState(st, D) {
+  const def = defaults(D);
   const q = new URLSearchParams();
-  for (const k of ["base", "level", "axes", "hl", "verif"]) if (st[k] !== DEFAULTS[k]) q.set(k, st[k]);
+  for (const k of ["base", "level", "axes", "hl", "verif"]) if (st[k] !== def[k]) q.set(k, st[k]);
   if (st.statuses.size !== STATUSES.length) q.set("status", STATUSES.filter((s) => st.statuses.has(s)).join(","));
   if (st.techs.size) q.set("tech", [...st.techs].sort().join(","));
   const s = q.toString();
@@ -40,14 +42,12 @@ export function variantFor(cell, st) {
   return null;
 }
 
-/** Columns and rows for the axes mode: mw = (m, t), top = (k, t). Rows run top-down from t_max. */
-export function layout(cells, axes, mRange, tRange) {
-  const xOf = (c) => (axes === "top" ? c.k : c.m);
-  const xs = axes === "top"
-    ? [...new Set(cells.map(xOf))].sort((a, b) => a - b)
-    : Array.from({ length: mRange[1] - mRange[0] + 1 }, (_, i) => mRange[0] + i);
-  const ys = Array.from({ length: tRange[1] - tRange[0] + 1 }, (_, i) => tRange[1] - i);
-  const at = new Map(cells.map((c) => [xOf(c) + "," + c.t, c]));
+/** Columns and rows for a mode; rows run top-down from the largest y. */
+export function layout(cells, mode, ranges) {
+  const r = ranges[mode];
+  const xs = Array.from({ length: r.x[1] - r.x[0] + 1 }, (_, i) => r.x[0] + i);
+  const ys = Array.from({ length: r.y[1] - r.y[0] + 1 }, (_, i) => r.y[1] - i);
+  const at = new Map(cells.map((c) => [c.xy[mode][0] + "," + c.xy[mode][1], c]));
   return { xs, ys, at };
 }
 
@@ -68,7 +68,7 @@ export function visible(variant, st) {
   return true;
 }
 
-/** Counts for the live counter: on this sphere, and over all catalogued items. */
+/** Counts for the live counter: on this page, and over all catalogued results. */
 export function counts(cells, items, st) {
   let shown = 0;
   let hit = 0;
@@ -79,10 +79,9 @@ export function counts(cells, items, st) {
     if (techClass(v, st) === "hl") hit++;
   }
   let itemHit = 0;
-  const all = Object.keys(items).length;
   for (const it of Object.values(items)) {
     const ts = st.hl === "primary" ? it.tp : [...it.tp, ...it.tc];
     if (ts.some((t) => st.techs.has(t))) itemHit++;
   }
-  return { shown, hit, itemHit, items: all };
+  return { shown, hit, itemHit, items: Object.keys(items).length };
 }

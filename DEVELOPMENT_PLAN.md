@@ -16,6 +16,8 @@ order of work.
 | 2026-12-04 | Brand hue 195° petrol, shared with konradvoelkel.com (no seventh hue) | Konrad |
 | 2026-12-04 | Contact `mail@spheres.konradvoelkel.com`: Fastmail takes `*@*.konradvoelkel.com`; DNS still needs the name's own MX pair (no wildcard MX) | Konrad / DNS check |
 | 2026-12-04 | Lean: mathlib `v4.36.0`, Lean `v4.36.0`; placeholders as axioms | implementation |
+| 2026-12-04 | Scope: a family of atlases (motivic, classical, equivariant, étale; unstable and stable), joined by maps; two roadmaps (formalization, open problems) | Konrad |
+| 2026-12-04 | Name "Atlas of Spheres"; first round seeds all four new atlases; atlas prefixes in URLs without redirects | Konrad |
 
 ## 2. Milestones
 

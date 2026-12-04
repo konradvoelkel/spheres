@@ -59,6 +59,8 @@ def statement(e: dict, A: Atlas) -> str | None:
     lean = e.get("lean") or {}
     if (lean.get("statement") or "").strip():
         return lean["statement"].strip()
+    if A.kind(e.get("atlas", "")) != "motivic_unstable":
+        return None
     bk = binders(e)
     if bk is None:
         return None
@@ -95,7 +97,7 @@ def docstring(e: dict, A: Atlas) -> str:
     return (f"/-- Atlas `{e['id']}`: {e['title']}.\n"
             f"Status {e['status']}; verification {e['verification']['level']}; base {lab} (requires: {req}).\n"
             f"Value: {val}. Missing mathlib notions: {tg}.\n"
-            f"See https://spheres.konradvoelkel.com/e/{e['id']}/ -/")
+            f"See https://spheres.konradvoelkel.com/{A.atlases[e['atlas']]['path']}/e/{e['id']}/ -/")
 
 
 def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
@@ -112,3 +114,8 @@ def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
 
 def lean_entries(A: Atlas) -> list[dict[str, Any]]:
     return [e for e in A.entries.values() if (e.get("lean") or {}).get("status", "none") != "none"]
+
+
+def statement_supported(e: dict, A: Atlas) -> bool:
+    """Generated statements exist for the motivic unstable atlas; other atlases need lean.statement."""
+    return A.kind(e.get("atlas", "")) == "motivic_unstable" or bool((e.get("lean") or {}).get("statement"))

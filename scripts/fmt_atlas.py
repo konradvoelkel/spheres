@@ -22,16 +22,17 @@ from ruamel.yaml.comments import CommentedMap  # noqa: E402
 
 from atlas.loader import yaml_rt  # noqa: E402
 
-TOP = ["schema_version", "conventions_version", "title", "license", "display", "vocabularies",
-       "references", "rules", "families", "entries", "external_targets"]
-COMMON = ["id", "title", "kind", "params", "where", "between", "target", "source", "base", "level",
+TOP = ["schema_version", "conventions_version", "title", "license", "atlases", "vocabularies",
+       "references", "rules", "map_rules", "families", "tables", "entries"]
+COMMON = ["id", "atlas", "title", "kind", "map", "params", "where", "between", "property", "qualifier", "target",
+          "source", "base", "level",
           "group_kind", "regime", "status", "value", "statement", "sketch", "techniques", "citations",
-          "derived_from", "conditional_on", "supersedes", "implications", "verification", "lean", "added"]
-ORDERS = {"entries": COMMON, "families": COMMON, "rules": COMMON,
+          "derived_from", "conditional_on", "supersedes", "implications", "verification", "lean", "added", "cells"]
+ORDERS = {"entries": COMMON, "families": COMMON, "rules": COMMON, "tables": COMMON, "map_rules": COMMON,
+          "atlases": ["id", "label", "kind", "path", "description", "bases", "display", "default_target"],
           "references": ["id", "type", "authors", "title", "year", "venue", "volume", "pages", "arxiv",
                          "doi", "mr", "url", "note"],
-          "external_targets": ["id", "kind", "base", "coords", "group_latex", "value_latex", "note",
-                               "citations", "verification"]}
+          }
 SUB = {"value": ["sheaf", "index", "latex", "plain", "zero", "generators", "extension", "bounds"],
        "verification": ["level", "by", "date", "note"],
        "lean": ["status", "declaration", "file", "statement", "mathlib_targets"],
@@ -68,14 +69,18 @@ def canonical(doc: CommentedMap) -> CommentedMap:
 
 
 def order_problems(doc: CommentedMap) -> list[str]:
+    """Entries grouped by atlas (in the order of `atlases`), then by target, source, base, id."""
+    atlas_order = [a.get("id") for a in doc.get("atlases") or []]
     out, prev = [], None
     for e in doc.get("entries") or []:
         try:
-            key = (e["target"]["p"], e["target"]["q"], e["source"]["a"], e["source"]["b"], str(e["base"]["id"]), e["id"])
-        except (KeyError, TypeError):
+            t, s = e.get("target") or {}, e["source"]
+            key = (atlas_order.index(e["atlas"]) if e.get("atlas") in atlas_order else 99,
+                   tuple(sorted(t.items())), tuple(sorted(s.items())), str(e["base"]["id"]), e["id"])
+        except (KeyError, TypeError, AttributeError):
             continue
         if prev is not None and key < prev[0]:
-            out.append(f"entry {e['id']!r} should come before {prev[1]!r} (order: target p,q; source a,b; base; id)")
+            out.append(f"entry {e['id']!r} should come before {prev[1]!r} (order: atlas; target; source; base; id)")
         else:
             prev = (key, e["id"])
     return out

@@ -1,0 +1,139 @@
+"""Kinds of atlases (SPEC §13.1): index names, coordinates, validity, grid axes, notation.
+
+An atlas in the YAML names its kind; the kind fixes how a cell is indexed. A cell is
+(target sphere, source) with integer indices; stable kinds have no target (the sphere spectrum).
+Maps between atlases (realizations, stabilization, fixed points, completion) transform indices by
+`transform(map_kind, from_kind, to_kind, target, source)`.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable
+
+Idx = dict[str, int]
+
+
+@dataclass(frozen=True)
+class Kind:
+    target: tuple[str, ...]          # index names of the target sphere ((), for stable kinds)
+    source: tuple[str, ...]          # index names of the source
+    coords: Callable[[Idx, Idx], Idx]
+    valid: Callable[[Idx, Idx], bool]
+    modes: dict[str, tuple[str, str]]   # grid mode -> (x coordinate, y coordinate)
+    mode_labels: dict[str, tuple[str, str]]
+    paged: bool                      # one grid page per target sphere (else one page per atlas)
+    sphere_tex: Callable[[Idx], str]
+    group_tex: Callable[[Idx, Idx], str]
+    vanishing_names: frozenset[str]  # names usable in `where` of rules for this kind
+
+
+def _mot_coords(t: Idx, s: Idx) -> Idx:
+    p, q, a, b = t["p"], t["q"], s["a"], s["b"]
+    return {"p": p, "q": q, "a": a, "b": b, "s": p - q, "w": q, "k": a - p, "t": b - q, "m": (a - p) - (b - q)}
+
+
+def _stab_coords(t: Idx, s: Idx) -> Idx:
+    return {"s": s["s"], "w": s["w"], "m": s["s"] - s["w"]}
+
+
+def _cl_coords(t: Idx, s: Idx) -> Idx:
+    return {"n": t["n"], "i": s["i"], "k": s["i"] - t["n"]}
+
+
+def _cls_coords(t: Idx, s: Idx) -> Idx:
+    return {"k": s["k"], "row": 0}
+
+
+def _rep(n: int, m: int) -> str:
+    if m == 0:
+        return str(n)
+    sig = r"\sigma" if m == 1 else f"{m}\\sigma"
+    return sig if n == 0 else f"{n}+{sig}"
+
+
+MOTIVIC_MODES = {"mw": ("m", "t"), "top": ("k", "t")}
+MOTIVIC_LABELS = {"mw": ("Milnor–Witt stem m = (a − b) − (p − q)", "weight shift t = b − q"),
+                  "top": ("topological stem k = a − p", "weight shift t = b − q")}
+STABLE_MODES = {"mw": ("m", "w"), "top": ("s", "w")}
+STABLE_LABELS = {"mw": ("Milnor–Witt stem m = s − w", "weight w"), "top": ("stem s", "weight w")}
+
+KINDS: dict[str, Kind] = {
+    "motivic_unstable": Kind(
+        target=("p", "q"), source=("a", "b"), coords=_mot_coords,
+        valid=lambda t, s: t["p"] >= t["q"] >= 0 and t["p"] >= 1 and s["a"] >= s["b"] >= 0,
+        modes=MOTIVIC_MODES, mode_labels=MOTIVIC_LABELS, paged=True,
+        sphere_tex=lambda t: f"S^{{{t['p']},{t['q']}}}",
+        group_tex=lambda t, s: f"\\pi_{{{s['a']},{s['b']}}}(S^{{{t['p']},{t['q']}}})",
+        vanishing_names=frozenset({"p", "q", "a", "b", "s", "w", "k", "t", "m"})),
+    "motivic_stable": Kind(
+        target=(), source=("s", "w"), coords=_stab_coords, valid=lambda t, s: True,
+        modes=STABLE_MODES, mode_labels=STABLE_LABELS, paged=False,
+        sphere_tex=lambda t: r"\mathbb{1}",
+        group_tex=lambda t, s: f"\\pi_{{{s['s']},{s['w']}}}(\\mathbb{{1}})",
+        vanishing_names=frozenset({"s", "w", "m"})),
+    "classical_unstable": Kind(
+        target=("n",), source=("i",), coords=_cl_coords,
+        valid=lambda t, s: t["n"] >= 1 and s["i"] >= 0,
+        modes={"stem": ("k", "n")}, mode_labels={"stem": ("stem k = i − n", "sphere dimension n")}, paged=False,
+        sphere_tex=lambda t: f"S^{{{t['n']}}}",
+        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}(S^{{{t['n']}}})",
+        vanishing_names=frozenset({"n", "i", "k"})),
+    "classical_stable": Kind(
+        target=(), source=("k",), coords=_cls_coords, valid=lambda t, s: True,
+        modes={"stem": ("k", "row")}, mode_labels={"stem": ("stem k", "")}, paged=False,
+        sphere_tex=lambda t: r"\mathbb{S}",
+        group_tex=lambda t, s: f"\\pi^s_{{{s['k']}}}",
+        vanishing_names=frozenset({"k"})),
+    "c2_unstable": Kind(
+        target=("p", "q"), source=("a", "b"), coords=_mot_coords,
+        valid=lambda t, s: t["p"] >= t["q"] >= 0 and t["p"] >= 1 and s["a"] >= s["b"] >= 0,
+        modes=MOTIVIC_MODES, mode_labels=MOTIVIC_LABELS, paged=True,
+        sphere_tex=lambda t: f"S^{{{_rep(t['p'] - t['q'], t['q'])}}}",
+        group_tex=lambda t, s: f"\\pi^{{C_2}}_{{{_rep(s['a'] - s['b'], s['b'])}}}(S^{{{_rep(t['p'] - t['q'], t['q'])}}})",
+        vanishing_names=frozenset({"p", "q", "a", "b", "s", "w", "k", "t", "m"})),
+    "c2_stable": Kind(
+        target=(), source=("s", "w"), coords=_stab_coords, valid=lambda t, s: True,
+        modes=STABLE_MODES, mode_labels=STABLE_LABELS, paged=False,
+        sphere_tex=lambda t: r"\mathbb{S}_{C_2}",
+        group_tex=lambda t, s: f"\\pi^{{C_2}}_{{{s['s']},{s['w']}}}",
+        vanishing_names=frozenset({"s", "w", "m"})),
+    "etale": Kind(
+        target=("n",), source=("i",), coords=_cl_coords,
+        valid=lambda t, s: t["n"] >= 1 and s["i"] >= 0,
+        modes={"stem": ("k", "n")}, mode_labels={"stem": ("stem k = i − n", "sphere dimension n")}, paged=False,
+        sphere_tex=lambda t: f"(S^{{{t['n']}}})^\\wedge_\\ell",
+        group_tex=lambda t, s: f"\\pi_{{{s['i']}}}((S^{{{t['n']}}})^\\wedge_\\ell)",
+        vanishing_names=frozenset({"n", "i", "k"})),
+}
+
+# (map kind, from kind) -> (to kind, transform)
+MAPS: dict[tuple[str, str], tuple[str, Callable[[Idx, Idx], tuple[Idx, Idx]]]] = {
+    ("complex_betti", "motivic_unstable"): ("classical_unstable", lambda t, s: ({"n": t["p"]}, {"i": s["a"]})),
+    ("complex_betti", "motivic_stable"): ("classical_stable", lambda t, s: ({}, {"k": s["s"]})),
+    ("real_betti", "motivic_unstable"): ("classical_unstable", lambda t, s: ({"n": t["p"] - t["q"]}, {"i": s["a"] - s["b"]})),
+    ("real_betti", "motivic_stable"): ("classical_stable", lambda t, s: ({}, {"k": s["s"] - s["w"]})),
+    ("c2_betti", "motivic_unstable"): ("c2_unstable", lambda t, s: (dict(t), dict(s))),
+    ("c2_betti", "motivic_stable"): ("c2_stable", lambda t, s: ({}, dict(s))),
+    ("etale", "motivic_unstable"): ("etale", lambda t, s: ({"n": t["p"]}, {"i": s["a"]})),
+    ("stabilization", "motivic_unstable"): ("motivic_stable", lambda t, s: ({}, {"s": s["a"] - t["p"], "w": s["b"] - t["q"]})),
+    ("stabilization", "c2_unstable"): ("c2_stable", lambda t, s: ({}, {"s": s["a"] - t["p"], "w": s["b"] - t["q"]})),
+    ("stabilization", "classical_unstable"): ("classical_stable", lambda t, s: ({}, {"k": s["i"] - t["n"]})),
+    ("fixed_points", "c2_unstable"): ("classical_unstable", lambda t, s: ({"n": t["p"] - t["q"]}, {"i": s["a"] - s["b"]})),
+    ("fixed_points", "c2_stable"): ("classical_stable", lambda t, s: ({}, {"k": s["s"] - s["w"]})),
+    ("underlying", "c2_unstable"): ("classical_unstable", lambda t, s: ({"n": t["p"]}, {"i": s["a"]})),
+    ("underlying", "c2_stable"): ("classical_stable", lambda t, s: ({}, {"k": s["s"]})),
+    ("completion", "classical_unstable"): ("etale", lambda t, s: (dict(t), dict(s))),
+}
+
+MAP_KINDS = sorted({k for k, _ in MAPS})
+
+
+def transform(map_kind: str, from_kind: str, to_kind: str, t: Idx, s: Idx) -> tuple[Idx, Idx] | None:
+    hit = MAPS.get((map_kind, from_kind))
+    if hit is None or hit[0] != to_kind:
+        return None
+    return hit[1](t, s)
+
+
+def cell_key(t: Idx, s: Idx) -> tuple:
+    return tuple(sorted(t.items())) + ("|",) + tuple(sorted(s.items()))

@@ -572,3 +572,84 @@ Wilson–Østvær), more bases and stems.
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
 (default: chosen from what the sources support, flagged for review); default target sphere on
 `/` ($S^{3,2}$); display window ($p\le10$, $q\le6$).
+
+---
+
+## 13. v0.3: a family of atlases (Konrad, 2026-12-04; implemented the same day)
+
+**Change of scope.** The atlas is not one motivic table with "projections" to other worlds. It is a
+family of atlases of homotopy groups of spheres, one per homotopy theory, each first-class (own
+entries, own grid, own sources, own conjectures), joined by the comparison functors between them.
+Seeing all of them side by side shows which values are forced, which are only constrained, and
+which conjectures are consistent with what the other theories know. Two roadmaps come out of it:
+known statements to formalize in Lean, and open conjectures to prove.
+
+### 13.1 Atlases
+
+| id | groups | indices | base / context | first natural sources |
+|---|---|---|---|---|
+| `classical_unstable` | $\pi_{n+k}(S^n)$ | $n\ge1$, stem $k$ | integral, $p$-local, rational | Toda; Hatcher for low degrees |
+| `classical_stable` | $\pi_k^s$ | stem $k$ | integral, $p$-complete | Toda; Isaksen–Wang–Xu |
+| `motivic_unstable` | $\pi_{a,b}(S^{p,q})$ | as §1 | field / scheme, as §1.5 | Morel; Asok–Fasel; ABH (the current seed) |
+| `motivic_stable` | $\pi_{s,w}(\mathbb{1}_k)$ | stem $s$, weight $w$ | field / scheme | Morel; Röndigs–Spitzweck–Østvær; Dugger–Isaksen; Isaksen–Wang–Xu; Belmont–Isaksen; Wilson–Østvær |
+| `equivariant_unstable` | $\pi^G_V(S^W)$ | $V, W \in RO(G)$ | the group $G$ ($C_2$ first, then $C_p$, …) | Araki–Iriye (C₂); later literature |
+| `equivariant_stable` | $\pi^G_V(\mathbb{S})$ | $V\in RO(G)$ | $G$ | Araki–Iriye; Bredon; Landweber |
+| `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
+
+Each atlas declares its own index names, coordinates for its grid, validity condition (what an
+"unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
+vocabulary per atlas; entries, families and rules carry `atlas: <id>`.
+
+### 13.2 Comparison functors as first-class maps
+
+Today's realizations become `maps` between atlases, each with an index transformation and the
+bases on which it exists: complex realization (motivic/ℂ → classical), real realization (motivic/ℝ
+→ classical, via real points), $C_2$-realization (motivic/ℝ → $C_2$-equivariant), underlying and
+geometric fixed points ($C_2$ → classical), stabilization in every theory (Freudenthal ranges as
+rules), étale realization (motivic/$\mathbb{F}_q$ → étale). An implication then links two **cells**
+of two atlases, not a cell and a free-standing "external target"; `external_targets` dissolve into
+entries of the target atlas.
+
+### 13.3 Constraints and possible values
+
+For every cell the build collects what the maps say about it: a value transported along a proved
+isomorphism, a quotient or subgroup forced by a surjection or injection, a vanishing forced from
+either side. These are shown as **derived constraints** with the chain of reasoning and the weakest
+status and verification along it, never silently as values. A conjecture is checked against them
+(consistent / in tension), and a cell that the constraints pin down completely is reported as
+"determined by comparison", with the chain as its proof sketch.
+
+### 13.4 Two roadmaps
+
+- **Formalization roadmap** (`/lean/`): proved, checked statements across all atlases, grouped by
+  the mathlib notions they need; classical stems give the first statements whose placeholders mathlib
+  could actually replace.
+- **Open-problems roadmap** (`/open/`): conjectures and open cells across all atlases, each with its
+  constraints from the other atlases, the conjectures it depends on or implies, and the sources.
+
+### 13.5 As implemented (schema 2, 2026-12-04)
+
+- Name **Atlas of Spheres** (Konrad). Atlases: `motivic_unstable`, `motivic_stable`,
+  `classical_unstable`, `classical_stable`, `c2_unstable`, `c2_stable`, `etale`; kinds, indices,
+  grids and the index transforms of every map are in `scripts/atlas/kinds.py`.
+- $C_2$ atlases use Dugger–Isaksen's indexing ($S^{p,q}$ with $p-q$ trivial and $q$ sign
+  representations; stems $\pi^{C_2}_{s,w}$), which makes $C_2$-realization the identity on indices.
+- The étale atlas is indexed like the classical one ($\ell$-completed $S^n$); Galois weights over
+  finite fields are not modelled yet.
+- New item kinds: **tables** (values taken over from a published table: one source, one
+  verification, many cells) and **map rules** (what a map does on a region, e.g. Freudenthal,
+  Dugger–Isaksen). Entry implications are `{via: <map>, property, qualifier}`.
+- **Transport**: one pass along proved, unqualified isomorphisms (map rules or entry implications),
+  in both directions, marked "↔" with the weaker status and verification. **W065** reports two cells
+  joined by such an isomorphism that hold different values; symbolic `\pi^s_k` in a value is
+  resolved against the classical stable atlas before comparing.
+- URLs `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/`;
+  `/maps/`, `/open/`, `/lean/`. No redirects from the schema-1 addresses (Konrad: staging only).
+- `external_targets` are gone; their values now come from Hatcher's tables in the classical atlases.
+
+### 13.6 Migration (done)
+
+Done by a one-off script on 2026-12-04. The schema-1 seed became `atlas: motivic_unstable`. The classical and stable values now stored as
+`external_targets` move into `classical_unstable` and `motivic_stable` entries with the same
+citations. URLs gain the atlas: `/motivic-unstable/s/3-2/`, `/motivic-unstable/e/<id>/`, without
+redirects (staging only, so nothing external depends on them yet).

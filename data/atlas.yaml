@@ -1,12 +1,66 @@
 # yaml-language-server: $schema=../schema/atlas.schema.json
-# Unstable Motivic Homotopy Atlas -- the single source of truth (SPEC.md §2).
-# Conventions: S^{p,q} = S^{p-q}_s ∧ G_m^{∧q}; pi_{a,b} is the Nisnevich sheaf of [S^{a,b} ∧ U_+, -].
+# Atlas of Spheres -- the single source of truth (SPEC.md §2 and §13): a family of atlases joined by maps.
 # Every `citation_checked` below was read at its locator; see docs/VERIFICATION.md for what was read.
-schema_version: 1
-conventions_version: 1
-title: Unstable Motivic Homotopy Atlas
+schema_version: 2
+conventions_version: 2
+title: Atlas of Spheres
 license: {data: CC-BY-4.0, code: MIT}
-display: {p_max: 12, q_max: 6, m_max: 3, t_max: 3, default_target: {p: 3, q: 2}}
+atlases:
+  - id: motivic_unstable
+    label: Motivic, unstable
+    kind: motivic_unstable
+    path: motivic-unstable
+    description: Unstable $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(S^{p,q})$ of motivic spheres over a base.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
+    display: {p_max: 12, q_max: 6, m_max: 3, t_max: 3}
+    default_target: {p: 3, q: 2}
+  - id: motivic_stable
+    label: Motivic, stable
+    kind: motivic_stable
+    path: motivic-stable
+    description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
+    display: {m_min: -1, m_max: 3, w_min: -4, w_max: 4}
+  - id: classical_unstable
+    label: Classical, unstable
+    kind: classical_unstable
+    path: classical-unstable
+    description: Homotopy groups $\pi_i(S^n)$ of spheres.
+    bases: [integral]
+    display: {n_max: 8, k_min: -1, k_max: 11}
+  - id: classical_stable
+    label: Classical, stable
+    kind: classical_stable
+    path: classical-stable
+    description: Stable stems $\pi^s_k$.
+    bases: [integral]
+    display: {k_min: -1, k_max: 19}
+  - id: c2_unstable
+    label: $C_2$-equivariant, unstable
+    kind: c2_unstable
+    path: c2-unstable
+    description: >-
+      $C_2$-equivariant homotopy groups $\pi^{C_2}_{V}(S^W)$ of representation spheres, indexed like motivic spheres:
+      $S^{p,q}$ is the one-point compactification of $p-q$ trivial and $q$ sign representations.
+    bases: [C2]
+    display: {p_max: 6, q_max: 3, m_max: 3, t_max: 3}
+    default_target: {p: 2, q: 1}
+  - id: c2_stable
+    label: $C_2$-equivariant, stable
+    kind: c2_stable
+    path: c2-stable
+    description: $RO(C_2)$-graded stable stems $\pi^{C_2}_{s,w}$, indexed as in Dugger–Isaksen.
+    bases: [C2]
+    display: {m_min: -3, m_max: 3, w_min: -5, w_max: 9}
+  - id: etale
+    label: Étale ($\ell$-adic)
+    kind: etale
+    path: etale
+    description: >-
+      Homotopy groups of $\ell$-completed spheres, the étale realizations of motivic spheres over a separably closed
+      field of characteristic $\neq\ell$. Galois weights over finite fields are not recorded yet.
+    bases: [l_adic]
+    display: {n_max: 8, k_min: -1, k_max: 11}
 vocabularies:
   bases:
     - id: perfect_field
@@ -21,8 +75,8 @@ vocabularies:
     - id: C
       label: $\mathbb{C}$
       symbol: \mathbb{C}
-      properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding]
-      specializes: [char0_field]
+      properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding, sep_closed]
+      specializes: [char0_field, alg_closed]
     - id: R
       label: $\mathbb{R}$
       symbol: \mathbb{R}
@@ -45,6 +99,23 @@ vocabularies:
         connectivity theorem holds over a Dedekind base is open (Morel 2012, Introduction, Remark 19).
       symbol: \mathbb{Z}
       properties: [dedekind]
+    - id: alg_closed
+      label: algebraically closed field $k$
+      symbol: k
+      properties: [field, perfect, infinite, alg_closed, sep_closed]
+      specializes: [perfect_field]
+    - id: integral
+      label: spaces (integral)
+      symbol: ''
+      properties: [integral]
+    - id: C2
+      label: the group $C_2$
+      symbol: C_2
+      properties: [group_c2]
+    - id: l_adic
+      label: $\ell$-completed, over a separably closed field of characteristic $\neq\ell$
+      symbol: \ell
+      properties: [l_adic]
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
@@ -127,32 +198,157 @@ vocabularies:
     - id: real_realization
       label: Real realization
       category: realization
-  realizations:
-    - id: complex_betti
+  maps:
+    - id: complex_unstable
       label: Complex realization
-      requires_property: complex_embedding
       kind: complex_betti
-      description: $X\mapsto X(\mathbb{C})$; sends $S^{p,q}$ to $S^p$ and $\pi_{a,b}$ to $\pi_a$.
-    - id: real_betti
+      from: motivic_unstable
+      to: classical_unstable
+      requires_property: complex_embedding
+      to_base: integral
+      description: $X\mapsto X(\mathbb{C})$; $S^{p,q}\mapsto S^p$, $\pi_{a,b}\to\pi_a$.
+      citations: [{ref: AsokFasel2014Duke, locator: '§7, first paragraph', note: 'functor H•(k) → H• for k with a complex embedding'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    - id: real_unstable
       label: Real realization
-      requires_property: real_embedding
       kind: real_betti
-      description: $X\mapsto X(\mathbb{R})$; sends $S^{p,q}$ to $S^{p-q}$ and $\pi_{a,b}$ to $\pi_{a-b}$.
-    - id: c2_betti
-      label: $C_2$-equivariant realization
+      from: motivic_unstable
+      to: classical_unstable
       requires_property: real_embedding
+      to_base: integral
+      description: $X\mapsto X(\mathbb{R})$; $S^{p,q}\mapsto S^{p-q}$, $\pi_{a,b}\to\pi_{a-b}$.
+      citations: []
+      verification: {level: unverified, note: 'standard (Morel–Voevodsky §3.3); not yet read at a locator'}
+    - id: c2_unstable_realization
+      label: $C_2$-realization
       kind: c2_betti
-      description: $X\mapsto X(\mathbb{C})$ with complex conjugation; sends $S^{p,q}$ to $S^{(p-q)+q\sigma}$.
-    - id: etale
+      from: motivic_unstable
+      to: c2_unstable
+      requires_property: real_embedding
+      to_base: C2
+      description: $X\mapsto X(\mathbb{C})$ with complex conjugation; $S^{p,q}\mapsto S^{p,q}$.
+      citations: [{ref: DuggerIsaksen2017, locator: '§1, before (1.1)', note: 'stated for the stable functor; induced by the unstable assignment'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    - id: etale_unstable
       label: Étale realization
-      requires_property: finite
       kind: etale
-      description: $\ell$-adic étale homotopy type, $\ell \neq \operatorname{char} k$.
-    - id: stabilization
-      label: P¹-stabilization
-      requires_property: null
+      from: motivic_unstable
+      to: etale
+      requires_property: sep_closed
+      to_base: l_adic
+      description: Profinite étale realization; over a separably closed field $\mathbb{G}_m\mapsto K(\mathbb{Z}_\ell,1)$ and $\mathbb{P}^1\mapsto S^2$, so $S^{p,q}\mapsto(S^p)^\wedge_\ell$.
+      citations: [{ref: Quick2006, locator: '§3, Examples 1 (2)–(3), p. 14 (v3)', note: 'Êt G_m ≅ K(Z_ℓ,1) and Êt P¹ ≅ S² in profinite spaces'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'smash products: Quick §3.2 uses Êt(P¹ ∧ X) ≅ S² ∧ Êt X; not checked line by line'}
+    - id: stab_motivic
+      label: $\mathbb{P}^1$-stabilization
       kind: stabilization
-      description: $\Sigma^\infty_{\mathbb{P}^1}$; sends $\pi_{a,b}(S^{p,q})$ to the stable stem $\pi_{a-p,\,b-q}(\mathbb{1})$.
+      from: motivic_unstable
+      to: motivic_stable
+      requires_property: null
+      to_base: same
+      description: $\Sigma^\infty_{\mathbb{P}^1}$; $\pi_{a,b}(S^{p,q})\to\pi_{a-p,\,b-q}(\mathbb{1})$.
+      citations: []
+      verification: {level: unverified, note: definition}
+    - id: complex_stable
+      label: Complex realization
+      kind: complex_betti
+      from: motivic_stable
+      to: classical_stable
+      requires_property: complex_embedding
+      to_base: integral
+      description: $\pi_{s,w}(\mathbb{1}_{\mathbb{C}})\to\pi^s_s$.
+      citations: []
+      verification: {level: unverified, note: 'standard; not yet read at a locator'}
+    - id: real_stable
+      label: Real realization
+      kind: real_betti
+      from: motivic_stable
+      to: classical_stable
+      requires_property: real_embedding
+      to_base: integral
+      description: $\pi_{s,w}(\mathbb{1}_{\mathbb{R}})\to\pi^s_{s-w}$.
+      citations: []
+      verification: {level: unverified, note: 'standard; not yet read at a locator'}
+    - id: c2_stable_realization
+      label: $C_2$-realization
+      kind: c2_betti
+      from: motivic_stable
+      to: c2_stable
+      requires_property: real_embedding
+      to_base: C2
+      description: $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$.
+      citations: [{ref: DuggerIsaksen2017, locator: '§1, (1.1)'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    - id: stab_classical
+      label: Suspension (stabilization)
+      kind: stabilization
+      from: classical_unstable
+      to: classical_stable
+      requires_property: null
+      to_base: integral
+      description: $\pi_{n+k}(S^n)\to\pi^s_k$.
+      citations: [{ref: Hatcher2002, locator: '§4.2, Stable Homotopy Groups, p. 384'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    - id: stab_c2
+      label: Stabilization
+      kind: stabilization
+      from: c2_unstable
+      to: c2_stable
+      requires_property: null
+      to_base: C2
+      description: $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,\,b-q}$.
+      citations: []
+      verification: {level: unverified, note: definition}
+    - id: fixed_points_c2_stable
+      label: Geometric fixed points
+      kind: fixed_points
+      from: c2_stable
+      to: classical_stable
+      requires_property: null
+      to_base: integral
+      description: $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$.
+      citations: [{ref: DuggerIsaksen2017, locator: '§1.2'}]
+      verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    - id: fixed_points_c2_unstable
+      label: Fixed points
+      kind: fixed_points
+      from: c2_unstable
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: $(S^{p,q})^{C_2}=S^{p-q}$.
+      citations: []
+      verification: {level: unverified, note: definition}
+    - id: underlying_c2_stable
+      label: Underlying
+      kind: underlying
+      from: c2_stable
+      to: classical_stable
+      requires_property: null
+      to_base: integral
+      description: Forgetting the action; $\pi^{C_2}_{s,w}\to\pi^s_s$.
+      citations: []
+      verification: {level: unverified, note: definition}
+    - id: underlying_c2_unstable
+      label: Underlying
+      kind: underlying
+      from: c2_unstable
+      to: classical_unstable
+      requires_property: null
+      to_base: integral
+      description: Forgetting the action; $S^{p,q}\mapsto S^p$.
+      citations: []
+      verification: {level: unverified, note: definition}
+    - id: completion
+      label: $\ell$-completion
+      kind: completion
+      from: classical_unstable
+      to: etale
+      requires_property: null
+      to_base: l_adic
+      description: $\pi_i(S^n)\to\pi_i((S^n)^\wedge_\ell)$; for $n\geq2$ this is $\pi_i(S^n)\otimes\mathbb{Z}_\ell$.
+      citations: []
+      verification: {level: unverified, note: 'Bousfield–Kan / Sullivan; not yet read at a locator'}
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -282,8 +478,35 @@ references:
     volume: '3'
     arxiv: '1602.08356'
     note: Not yet read; cited only as the stable counterpart of an open unstable question.
+  - id: DuggerIsaksen2017
+    type: article
+    authors: [Daniel Dugger, Daniel C. Isaksen]
+    title: Z/2-equivariant and R-motivic stable stems
+    year: 2017
+    venue: Proceedings of the American Mathematical Society
+    volume: '145'
+    pages: 3617–3627
+    arxiv: '1603.09305'
+    note: Read as arXiv v1. Table 1 summarizes Araki–Iriye; its values were read off the rendered page.
+  - id: RondigsSpitzweckOstvaer2019
+    type: article
+    authors: [Oliver Röndigs, Markus Spitzweck, Paul Arne Østvær]
+    title: The first stable homotopy groups of motivic spheres
+    year: 2019
+    venue: Annals of Mathematics
+    volume: '189'
+    arxiv: '1604.00365'
+    note: Read as arXiv v2 (14 Aug 2018).
+  - id: Quick2006
+    type: preprint
+    authors: [Gereon Quick]
+    title: Stable étale realization and étale cobordism
+    year: 2006
+    arxiv: math/0608313
+    note: Read as arXiv v3; the published version was not checked.
 rules:
   - id: morel_vanishing
+    atlas: motivic_unstable
     title: Unstable connectivity of motivic spheres
     kind: vanishing
     where: m < 0
@@ -302,6 +525,7 @@ rules:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: hopf_iso
+    atlas: motivic_unstable
     title: Hopf fibration isomorphism
     kind: isomorphism
     where: a - b >= 2
@@ -324,8 +548,115 @@ rules:
       - {ref: Morel2012, locator: 'ms Lemma 6.5', note: 'G-torsors for strongly A¹-invariant G; BG is A¹-local'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'consequence drawn by the atlas from the cited fiber sequence'}
     added: 2026-12-04
+  - id: classical_vanishing
+    atlas: classical_unstable
+    title: Spheres are highly connected
+    kind: vanishing
+    where: k < 0
+    base: {id: integral}
+    status: proved
+    statement: $\pi_i(S^n)=0$ for $i<n$.
+    techniques: []
+    citations: [{ref: Hatcher2002, locator: Corollary 4.9}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: classical_hopf_iso
+    atlas: classical_unstable
+    title: Hopf fibration isomorphism
+    kind: isomorphism
+    where: i >= 3
+    between: [n: 2, n: 3]
+    base: {id: integral}
+    status: proved
+    statement: The Hopf bundle $S^1\to S^3\to S^2$ gives $\pi_i(S^3)\cong\pi_i(S^2)$ for $i\geq3$.
+    techniques: [{id: hopf_fiber_sequences, role: primary}]
+    citations: [{ref: Hatcher2002, locator: Example 4.51}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: motivic_stable_vanishing
+    atlas: motivic_stable
+    title: Stable connectivity of the motivic sphere
+    kind: vanishing
+    where: m < 0
+    base: {id: perfect_field}
+    status: proved
+    statement: $\pi_{s,w}(\mathbb{1})=0$ for $s<w$ (Morel's stable connectivity).
+    techniques: [{id: unstable_connectivity, role: contributory}]
+    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: '§1.2, first paragraph', note: 'quoting Morel; stated there for characteristic 0'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Morel''s stable connectivity paper not read'}
+    added: 2026-12-04
+map_rules:
+  - id: freudenthal_iso
+    title: Freudenthal suspension, stable range
+    map: stab_classical
+    where: i < 2*n - 1
+    property: iso
+    base: {id: integral}
+    status: proved
+    statement: The suspension $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})$ is an isomorphism for $i<2n-1$, so $\pi_i(S^n)\cong\pi^s_{i-n}$ there.
+    citations: [{ref: Hatcher2002, locator: Corollary 4.24}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: freudenthal_edge
+    title: Freudenthal suspension, edge of the stable range
+    map: stab_classical
+    where: i == 2*n - 1
+    property: surjective
+    base: {id: integral}
+    status: proved
+    statement: The suspension $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})$ is surjective for $i=2n-1$.
+    citations: [{ref: Hatcher2002, locator: Corollary 4.24}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: dugger_isaksen_iso
+    title: R-motivic and C₂-equivariant stems agree in a range
+    map: c2_stable_realization
+    where: s >= 3*w - 5 or s <= -1
+    property: iso
+    qualifier: after 2-completion
+    base: {id: R}
+    status: proved
+    statement: The realization $\hat\pi^{\mathbb{R}}_{s,w}\to\hat\pi^{C_2}_{s,w}$ of 2-completed stems is an isomorphism for $s\geq3w-5$ or $s\leq-1$.
+    citations: [{ref: DuggerIsaksen2017, locator: 'Theorem 1.5 (= Theorems 4.1, 4.2)'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: dugger_isaksen_inj
+    title: R-motivic to C₂-equivariant, injective edge
+    map: c2_stable_realization
+    where: s == 3*w - 6
+    property: injective
+    qualifier: after 2-completion
+    base: {id: R}
+    status: proved
+    statement: The realization of 2-completed stems is injective for $s=3w-6$.
+    citations: [{ref: DuggerIsaksen2017, locator: Theorem 4.1}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: fixed_points_negative
+    title: Geometric fixed points in negative stems
+    map: fixed_points_c2_stable
+    where: s < 0
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is an isomorphism for $s<0$.
+    citations: [{ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Araki–Iriye, Proposition 7.0'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Araki–Iriye not read'}
+    added: 2026-12-04
+  - id: fixed_points_split
+    title: Geometric fixed points split
+    map: fixed_points_c2_stable
+    where: s >= 2*w
+    property: split_surjective
+    base: {id: C2}
+    status: proved
+    statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is split for $s\geq2w$.
+    citations: [{ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Bredon, p. 284'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Bredon not read'}
+    added: 2026-12-04
 families:
   - id: morel_line
+    atlas: motivic_unstable
     title: Morel's computation on the Milnor–Witt line
     params: [s, q, b]
     where: s >= 2 and q >= 1 and b >= 0
@@ -355,6 +686,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: a2_minus_0_line
+    atlas: motivic_unstable
     title: The Milnor–Witt line of $\mathbb{A}^2\smallsetminus0$
     params: [b]
     where: b >= 0
@@ -380,6 +712,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: simplicial_sphere_degree
+    atlas: motivic_unstable
     title: Simplicial spheres
     params: [s]
     where: s >= 1
@@ -399,6 +732,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: simplicial_sphere_contracted
+    atlas: motivic_unstable
     title: Contractions of the simplicial degree
     params: [s, b]
     where: s >= 2 and b >= 1
@@ -418,6 +752,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: pi1_s1_gm_open
+    atlas: motivic_unstable
     title: The fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$
     params: [i]
     where: i >= 3
@@ -440,6 +775,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'status as of Morel 2012; follow-up literature unchecked'}
     added: 2026-12-04
   - id: abh_first_stem_punctured
+    atlas: motivic_unstable
     title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
     params: [d, j]
     where: d >= 4 and j >= 0 and j <= d + 2
@@ -466,6 +802,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted, not interpreted; Konrad to read'}
     added: 2026-12-04
   - id: abh_first_stem_s3
+    atlas: motivic_unstable
     title: First stem of $S^{3+d,d}$
     params: [d, r]
     where: d >= 2 and r >= 0 and r <= d + 2
@@ -490,6 +827,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: abh_p1_smash_stable
+    atlas: motivic_unstable
     title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
     params: [n]
     where: n >= 4
@@ -513,6 +851,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: af_p1_smash_stable_conjecture
+    atlas: motivic_unstable
     title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, conjecture
     params: [n]
     where: n >= 4
@@ -535,8 +874,266 @@ families:
       - {ref: AsokFasel2021ICM, locator: 'Conjecture 4.3.2 and Remark 4.3.3'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'ABH Remark 2: in characteristic p > 0 their theorem holds roughly after inverting p'}
     added: 2026-12-04
+  - id: morel_stable_zero_line
+    atlas: motivic_stable
+    title: Morel's computation of the zero line
+    params: [w]
+    where: w == w
+    source: {s: w, w: w}
+    base: {id: perfect_field}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: KMW, index: -w}
+    statement: '$\pi_{w,w}(\mathbb{1}_k)=[\mathbb{G}_m^{\wedge w},\mathbb{1}]\cong\KMW_{-w}(k)$: $\mathrm{GW}(k)$ for $w=0$, $\mathrm{W}(k)$ for $w>0$.'
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations: [{ref: Morel2012, locator: 'Introduction, Corollary 25', note: '[S⁰, (G_m)^{∧n}] ≅ K_n^MW(k), n ∈ Z'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: rso_first_stem
+    atlas: motivic_stable
+    title: The first motivic stable stem
+    params: [n]
+    where: n <= 1
+    source: {s: n + 1, w: n}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_{@{2-n}}/24\mathbin{.}\pi_{@{n+1},@{n}}f_0\mathbf{KQ}', plain: 'K^M_@{2-n}/24 . pi_{@{n+1},@{n}} f0 KQ'}
+    statement: >-
+      Exact sequence $0\to\KM_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}f_0\mathbf{KQ}$, the right map surjective
+      for $n\geq-4$ (in characteristic $p\neq2$ with $p$ inverted).
+    techniques: [{id: slice_spectral_sequence, role: primary}, {id: hermitian_k_theory, role: contributory}]
+    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: rso_first_stem_vanishing
+    atlas: motivic_stable
+    title: The first motivic stable stem vanishes in high weight
+    params: [n]
+    where: n >= 3
+    source: {s: n + 1, w: n}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: $\pi_{n+1,n}\mathbb{1}=0$ for $n\geq3$.
+    techniques: [{id: slice_spectral_sequence, role: primary}]
+    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+tables:
+  - id: toda_unstable_table
+    atlas: classical_unstable
+    title: Homotopy groups of spheres, after Toda
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). $\mathbb{Z}_n$ there is $\mathbb{Z}/n$ here.
+    techniques: []
+    citations:
+      - {ref: Hatcher2002, locator: '§4.1, table on p. 339', note: 'extracted from [Toda 1962]'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Toda not read}
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 1}, source: {i: 1}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 1}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 3}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 8}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 9}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 1}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 1}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 2}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 2}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 2}, source: {i: 4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 6}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
+      - {target: {n: 2}, source: {i: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 9}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {target: {n: 2}, source: {i: 10}, value: {latex: '\mathbb{Z}/15', plain: Z/15}}
+      - {target: {n: 2}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 12}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {target: {n: 3}, source: {i: 2}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 3}, source: {i: 3}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 3}, source: {i: 4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 6}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
+      - {target: {n: 3}, source: {i: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 9}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {target: {n: 3}, source: {i: 10}, value: {latex: '\mathbb{Z}/15', plain: Z/15}}
+      - {target: {n: 3}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 12}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {target: {n: 4}, source: {i: 3}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 4}, source: {i: 4}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 4}, source: {i: 5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 4}, source: {i: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 4}, source: {i: 7}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/12', plain: Z + Z/12}}
+      - {target: {n: 4}, source: {i: 8}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {target: {n: 4}, source: {i: 9}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {target: {n: 4}, source: {i: 10}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/3', plain: Z/24 + Z/3}}
+      - {target: {n: 4}, source: {i: 11}, value: {latex: '\mathbb{Z}/15', plain: Z/15}}
+      - {target: {n: 4}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 4}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 5}, source: {i: 5}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 5}, source: {i: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 8}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 5}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 10}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 5}, source: {i: 12}, value: {latex: '\mathbb{Z}/30', plain: Z/30}}
+      - {target: {n: 6}, source: {i: 5}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 6}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 6}, source: {i: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 6}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 6}, source: {i: 9}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 6}, source: {i: 10}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 6}, source: {i: 11}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 6}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 7}, source: {i: 6}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 7}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 7}, source: {i: 8}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 7}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 7}, source: {i: 10}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 7}, source: {i: 11}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 7}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 8}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {target: {n: 8}, source: {i: 9}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 8}, source: {i: 10}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 8}, source: {i: 11}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+  - id: toda_stable_stems
+    atlas: classical_stable
+    title: Stable stems up to 19, after Toda
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: $\pi^s_k$ for $k\leq19$, as tabulated by Hatcher from Toda (1962).
+    techniques: []
+    citations:
+      - {ref: Hatcher2002, locator: '§4.2, table on p. 384', note: 'taken from [Toda 1962]'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Toda not read}
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {source: {k: 4}, value: {latex: '0', plain: '0'}}
+      - {source: {k: 5}, value: {latex: '0', plain: '0'}}
+      - {source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 7}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
+      - {source: {k: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: Z/6}}
+      - {source: {k: 11}, value: {latex: '\mathbb{Z}/504', plain: Z/504}}
+      - {source: {k: 12}, value: {latex: '0', plain: '0'}}
+      - {source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {source: {k: 14}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 15}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: Z/480 + Z/2}}
+      - {source: {k: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {source: {k: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
+      - {source: {k: 19}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: Z/264 + Z/2}}
+  - id: araki_iriye_low_stems
+    atlas: c2_stable
+    title: Low $C_2$-equivariant stable stems, after Araki–Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: $\pi^{C_2}_{s,w}$ for $-2\leq s\leq6$ and Milnor–Witt degree $-3\leq s-w\leq3$, from Dugger–Isaksen's Table 1, which summarizes Araki–Iriye. $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed.
+    techniques: []
+    citations:
+      - {ref: DuggerIsaksen2017, locator: Table 1, note: summarizing Araki–Iriye 1982 and Iriye 1982}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Araki–Iriye not read}
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -2, w: -5}, value: {latex: '\pi^s_{3}', plain: pi^s_3}}
+      - {source: {s: -1, w: -4}, value: {latex: '\pi^s_{3}', plain: pi^s_3}}
+      - {source: {s: 0, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{3}', plain: Z/2 + pi^s_3}}
+      - {source: {s: 1, w: -2}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{3}', plain: Z/4 + pi^s_3}}
+      - {source: {s: 2, w: -1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
+      - {source: {s: 3, w: 0}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/24 + Z/8 + pi^s_3}}
+      - {source: {s: 4, w: 1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
+      - {source: {s: 5, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
+      - {source: {s: 6, w: 3}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
+      - {source: {s: -2, w: -4}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
+      - {source: {s: -1, w: -3}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
+      - {source: {s: 0, w: -2}, value: {latex: '\mathbb{Z}\oplus\pi^s_{2}', plain: Z + pi^s_2}}
+      - {source: {s: 1, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: Z/2 + pi^s_2}}
+      - {source: {s: 2, w: 0}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{2}', plain: (Z/2)^2 + pi^s_2}}
+      - {source: {s: 3, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: Z/2 + pi^s_2}}
+      - {source: {s: 4, w: 2}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
+      - {source: {s: 5, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 6, w: 4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: -2, w: -3}, value: {latex: '\pi^s_{1}', plain: pi^s_1}}
+      - {source: {s: -1, w: -2}, value: {latex: '\pi^s_{1}', plain: pi^s_1}}
+      - {source: {s: 0, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: Z/2 + pi^s_1}}
+      - {source: {s: 1, w: 0}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{1}', plain: (Z/2)^2 + pi^s_1}}
+      - {source: {s: 2, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: Z/2 + pi^s_1}}
+      - {source: {s: 3, w: 2}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {source: {s: 4, w: 3}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 5, w: 4}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 6, w: 5}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -2, w: -2}, value: {latex: '\pi^s_{0}', plain: pi^s_0}}
+      - {source: {s: -1, w: -1}, value: {latex: '\pi^s_{0}', plain: pi^s_0}}
+      - {source: {s: 0, w: 0}, value: {latex: '\mathbb{Z}\oplus\pi^s_{0}', plain: Z + pi^s_0}}
+      - {source: {s: 1, w: 1}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 2, w: 2}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 3, w: 3}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 4, w: 4}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 5, w: 5}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 6, w: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: Z + Z/2}}
+      - {source: {s: -2, w: -1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -1, w: 0}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: 1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 1, w: 2}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 2, w: 3}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 3, w: 4}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
+      - {source: {s: 4, w: 5}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 5, w: 6}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 6, w: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: -2, w: 0}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -1, w: 1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: 2}, value: {latex: '\mathbb{Z}', plain: Z}}
+      - {source: {s: 1, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 2, w: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {s: 3, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {s: 4, w: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 5, w: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 6, w: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {s: -2, w: 1}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -1, w: 2}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 1, w: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {s: 2, w: 5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 3, w: 6}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
+      - {source: {s: 4, w: 7}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 5, w: 8}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 6, w: 9}, value: {latex: '0', plain: '0'}}
 entries:
   - id: pi_1_0_of_s_2_1
+    atlas: motivic_unstable
     title: The $\mathbb{A}^1$-fundamental sheaf of $\mathbb{P}^1$
     target: {p: 2, q: 1}
     source: {a: 1, b: 0}
@@ -566,6 +1163,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_2_1_of_s_2_1_sections
+    atlas: motivic_unstable
     title: '$[\mathbb{P}^1,\mathbb{P}^1]$'
     target: {p: 2, q: 1}
     source: {a: 2, b: 1}
@@ -593,6 +1191,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_2_1_of_s_2_1_sheaf
+    atlas: motivic_unstable
     title: Contracted fundamental sheaf of $\mathbb{P}^1$
     target: {p: 2, q: 1}
     source: {a: 2, b: 1}
@@ -614,6 +1213,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_2_1
+    atlas: motivic_unstable
     title: Unstable motivic Hopf map group
     target: {p: 2, q: 1}
     source: {a: 3, b: 2}
@@ -640,18 +1240,17 @@ entries:
       - {ref: Morel2012, locator: ms Lemma 1.48}
     derived_from: [{entry: pi_2_1_of_s_2_1_sheaf, via: contraction}]
     implications:
-      - realization: complex_betti
+      - via: complex_unstable
         at_base: C
-        map: iso
-        target: cl_pi3_s2
+        property: iso
         note: >-
           GW(C) = Z, and the complex realization of η is the Hopf map, a generator of π_3(S²) = Z; a homomorphism
           Z → Z hitting a generator is an isomorphism.
         citations:
           - {ref: AsokFasel2014Duke, locator: '§7, before Thm 7.5: "the complex realization of η is the usual Hopf map"'}
           - {ref: Hatcher2002, locator: Example 4.51}
-      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi1_s1, note: not yet sourced}
-      - {realization: stabilization, map: unknown, target: st_pi_1_1, note: not yet sourced}
+      - {via: real_unstable, at_base: R, property: unknown, note: not yet sourced}
+      - {via: stab_motivic, property: unknown, note: not yet sourced}
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: derivation by the atlas from read statements}
     lean:
       status: stub
@@ -659,6 +1258,7 @@ entries:
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
     added: 2026-12-04
   - id: pi_2_0_of_s_3_2
+    atlas: motivic_unstable
     title: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$)
     target: {p: 3, q: 2}
     source: {a: 2, b: 0}
@@ -686,6 +1286,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_2_2_of_s_3_2
+    atlas: motivic_unstable
     title: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$
     target: {p: 3, q: 2}
     source: {a: 2, b: 2}
@@ -708,6 +1309,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_3_2_of_s_3_2
+    atlas: motivic_unstable
     title: $\mathbb{A}^1$-Brouwer degree over $\operatorname{Spec}\mathbb{Z}$
     target: {p: 3, q: 2}
     source: {a: 3, b: 2}
@@ -728,6 +1330,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_3_2_sections
+    atlas: motivic_unstable
     title: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$
     target: {p: 3, q: 2}
     source: {a: 3, b: 2}
@@ -746,17 +1349,16 @@ entries:
     citations:
       - {ref: Morel2012, locator: 'Introduction, Corollary 24'}
     implications:
-      - realization: complex_betti
+      - via: complex_unstable
         at_base: C
-        map: iso
-        target: cl_pi3_s3
+        property: iso
         note: >-
           GW(C) = Z, and the generator is mapped to the generator of π_3(S³) (the case n = 0 of the argument
           in Asok–Fasel's proof of their Theorem 7.5).
         citations:
           - {ref: AsokFasel2014Duke, locator: proof of Thm 7.5}
-      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi1_s1, note: not yet sourced}
-      - {realization: stabilization, map: unknown, target: st_pi_0_0, note: not yet sourced}
+      - {via: real_unstable, at_base: R, property: unknown, note: not yet sourced}
+      - {via: stab_motivic, property: unknown, note: not yet sourced}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
       status: stub
@@ -764,6 +1366,7 @@ entries:
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_category, brouwer_degree]
     added: 2026-12-04
   - id: pi_5_3_of_s_3_2_c
+    atlas: motivic_unstable
     title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
     target: {p: 3, q: 2}
     source: {a: 5, b: 3}
@@ -783,10 +1386,9 @@ entries:
     citations:
       - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing'}
     implications:
-      - realization: complex_betti
+      - via: complex_unstable
         at_base: C
-        map: iso
-        target: cl_pi5_s3
+        property: iso
         citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
@@ -796,6 +1398,7 @@ entries:
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
   - id: pi_6_4_of_s_3_2_c
+    atlas: motivic_unstable
     title: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
     target: {p: 3, q: 2}
     source: {a: 6, b: 4}
@@ -815,10 +1418,9 @@ entries:
     citations:
       - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,4}(SL₂)(C)'}
     implications:
-      - realization: complex_betti
+      - via: complex_unstable
         at_base: C
-        map: iso
-        target: cl_pi6_s3
+        property: iso
         citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
@@ -828,6 +1430,7 @@ entries:
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
   - id: pi_3_0_of_s_5_3
+    atlas: motivic_unstable
     title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$
     target: {p: 5, q: 3}
     source: {a: 3, b: 0}
@@ -851,12 +1454,13 @@ entries:
     citations:
       - {ref: AsokFasel2015JAMS, locator: 'Theorem 3 (= Thm 4.4.1 and Lemma 5.1.1)'}
     implications:
-      - {realization: complex_betti, at_base: C, map: zero, target: cl_pi3_s5, note: 'the target π_3(S⁵) is 0'}
-      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi3_s2, note: not yet sourced}
+      - {via: complex_unstable, at_base: C, property: zero, note: 'the target π_3(S⁵) is 0'}
+      - {via: real_unstable, at_base: R, property: unknown, note: not yet sourced}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
   - id: pi_4_0_of_s_6_3
+    atlas: motivic_unstable
     title: Stabilization of $\pi_4((\mathbb{P}^1)^{\wedge3})$
     target: {p: 6, q: 3}
     source: {a: 4, b: 0}
@@ -877,67 +1481,26 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
-external_targets:
-  - id: cl_pi1_s1
-    kind: classical_unstable
-    coords: {a: 1, p: 1}
-    group_latex: \pi_1(S^1)
-    value_latex: \mathbb{Z}
-    citations: [{ref: Hatcher2002, locator: Theorem 1.7}]
+  - id: motivic_stable_pi_3_2
+    atlas: motivic_stable
+    title: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$
+    source: {s: 3, w: 2}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/24', plain: Z/24}
+    statement: $\pi_{3,2}\mathbb{1}\cong\mathbb{Z}/24$ (in characteristic $p\neq2$, $\mathbb{Z}[1/p]/24$), generated by $\nu$; the same 24 as in $\pi^s_3$.
+    techniques: [{id: slice_spectral_sequence, role: primary}, {id: motivic_j_homomorphism, role: contributory}]
+    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}]
+    implications:
+      - via: c2_stable_realization
+        at_base: R
+        property: iso
+        qualifier: after 2-completion
+        note: in the Dugger–Isaksen range ($3\geq3\cdot2-5$)
+        citations: [{ref: DuggerIsaksen2017, locator: Theorem 1.5}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: cl_pi3_s2
-    kind: classical_unstable
-    coords: {a: 3, p: 2}
-    group_latex: \pi_3(S^2)
-    value_latex: \mathbb{Z}
-    note: generated by the Hopf map
-    citations: [{ref: Hatcher2002, locator: Example 4.51}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: cl_pi3_s3
-    kind: classical_unstable
-    coords: {a: 3, p: 3}
-    group_latex: \pi_3(S^3)
-    value_latex: \mathbb{Z}
-    citations: [{ref: Hatcher2002, locator: Corollary 4.25}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: cl_pi3_s5
-    kind: classical_unstable
-    coords: {a: 3, p: 5}
-    group_latex: \pi_3(S^5)
-    value_latex: '0'
-    citations: [{ref: Hatcher2002, locator: Corollary 4.9}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: cl_pi5_s3
-    kind: classical_unstable
-    coords: {a: 5, p: 3}
-    group_latex: \pi_5(S^3)
-    value_latex: \mathbb{Z}/2
-    note: $S^3=\mathrm{SU}(2)$
-    citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: cl_pi6_s3
-    kind: classical_unstable
-    coords: {a: 6, p: 3}
-    group_latex: \pi_6(S^3)
-    value_latex: \mathbb{Z}/12
-    note: $S^3=\mathrm{SU}(2)$
-    citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: st_pi_0_0
-    kind: motivic_stable
-    coords: {k: 0, t: 0}
-    group_latex: \pi_{0,0}(\mathbb{1})
-    value_latex: \mathrm{GW}(k)
-    note: $K^{MW}_0(k)$
-    citations: [{ref: Morel2012, locator: 'Introduction, Corollary 25 (n = 0)'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
-  - id: st_pi_1_1
-    kind: motivic_stable
-    coords: {k: 1, t: 1}
-    group_latex: \pi_{1,1}(\mathbb{1})
-    value_latex: \mathrm{W}(k)
-    note: $[\mathbb{G}_m,\mathbb{1}]=K^{MW}_{-1}(k)\cong\mathrm{W}(k)$
-    citations:
-      - {ref: Morel2012, locator: 'Introduction, Corollary 25 (n = −1)'}
-      - {ref: Morel2012, locator: 'Introduction, after Definition 21', note: 'W(F) ≅ K^MW_{-n}(F)'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04

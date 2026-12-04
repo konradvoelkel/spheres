@@ -11,33 +11,33 @@ namespace MotivicAtlas.Unstable
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:e2691f4afda143d6
+-- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:c98cd8104d0e894f
 /-- Atlas `pi_3_2_of_s_3_2_sections`: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: GW. Missing mathlib notions: grothendieck_witt_ring, a1_homotopy_category, brouwer_degree.
-See https://spheres.konradvoelkel.com/e/pi_3_2_of_s_3_2_sections/ -/
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_3_2_sections/ -/
 theorem pi_3_2_of_s_3_2_sections (k : Type*) [Field k] [PerfectField k] :
     Nonempty ((UnstablePi k (MotSphere k 3 2) 3 2).sections ≃+ (GW k).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_3_2_sections
 
--- ATLAS-STUB-BEGIN: pi_5_3_of_s_3_2_c  sha256:0d7f989eb028b56c
+-- ATLAS-STUB-BEGIN: pi_5_3_of_s_3_2_c  sha256:ef5c7ad3d78ade8c
 /-- Atlas `pi_5_3_of_s_3_2_c`: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: Z/2. Missing mathlib notions: a1_homotopy_sheaf, complex_realization.
-See https://spheres.konradvoelkel.com/e/pi_5_3_of_s_3_2_c/ -/
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_5_3_of_s_3_2_c/ -/
 theorem pi_5_3_of_s_3_2_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_5_3_of_s_3_2_c
 
--- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_c  sha256:6e6a642cbc4f5d4c
+-- ATLAS-STUB-BEGIN: pi_6_4_of_s_3_2_c  sha256:9913ca77e9138c0c
 /-- Atlas `pi_6_4_of_s_3_2_c`: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: Z/12. Missing mathlib notions: a1_homotopy_sheaf, complex_realization.
-See https://spheres.konradvoelkel.com/e/pi_6_4_of_s_3_2_c/ -/
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_6_4_of_s_3_2_c/ -/
 theorem pi_6_4_of_s_3_2_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12) := by
 -- ATLAS-PROOF (human-owned below this line)

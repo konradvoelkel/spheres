@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Static browser for the Unstable Motivic Homotopy Atlas; KaTeX rendered at build time",
+  "description": "Static browser for the Atlas of Spheres; KaTeX rendered at build time",
   "scripts": {
     "build": "node web/build.mjs",
     "test": "node --test web/test/*.test.mjs"

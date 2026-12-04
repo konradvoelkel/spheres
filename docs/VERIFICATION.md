@@ -71,3 +71,27 @@ so does not source the realization maps of the global degree.
   literature (Asok–Wickelgren–Williams 2017 and later; Schmidt–Strunk 2018 for the stable Dedekind
   case) has not been read.
 - GW and W of R and F_q are textbook facts not yet checked at a locator.
+
+## Log, 2026-12-04 (Claude, the family of atlases)
+
+Table values were read off the rendered PDF pages (pdftoppm, 120–130 dpi), because text extraction
+drops superscripts: in Dugger–Isaksen's Table 1 "2²" and "22" are indistinguishable as text.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hatcher (online edition) | §4.1, table on p. 339 | $\pi_i(S^n)$ for $n\le8$, $i\le12$, "extracted from [Toda 1962]" | `toda_unstable_table` |
+| Hatcher | §4.2, table on p. 384 | $\pi^s_i$ for $i\le19$, "taken from [Toda 1962]" | `toda_stable_stems` |
+| Hatcher | Corollary 4.24 | suspension $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})$ iso for $i<2n-1$, onto for $i=2n-1$ | `freudenthal_iso`, `freudenthal_edge` |
+| Hatcher | Corollary 4.9; Example 4.51 | $\pi_i(S^n)=0$ for $i<n$; $\pi_i(S^3)\cong\pi_i(S^2)$, $i\ge3$ | `classical_vanishing`, `classical_hopf_iso` |
+| Röndigs–Spitzweck–Østvær (arXiv v2) | Theorem 5.5 | $0\to K^M_{2-n}\otimes\Lambda/24\to\pi_{n+1,n}\mathbb{1}_\Lambda\to\pi_{n+1,n}f_0\mathbf{KQ}_\Lambda$, onto for $n\ge-4$; $\pi_{3,2}\mathbb{1}_\Lambda\cong\Lambda/24$; zero for $n\ge3$; char $\ne2$ | `rso_first_stem`, `rso_first_stem_vanishing`, `motivic_stable_pi_3_2` |
+| RSØ | §1.2, first paragraph | "By work of Morel, $\pi_{p,q}\mathbb{1}=0$ if $p<q$" (stated for char 0) | `motivic_stable_vanishing` (secondary) |
+| Dugger–Isaksen (arXiv v1) | Theorem 1.5; 4.1; 4.2 | 2-completed $\hat\pi^{\mathbb R}_{s,w}\to\hat\pi^{C_2}_{s,w}$ iso for $s\ge3w-5$ or $s\le-1$, injective for $s=3w-6$ | `dugger_isaksen_iso`, `dugger_isaksen_inj` |
+| Dugger–Isaksen | §1 (before (1.1)); §1.2 | the equivariant realization functor; $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ split for $s\ge2w$ (Bredon), iso for $s<0$ (Araki–Iriye Prop. 7.0) | maps `c2_*_realization`, `fixed_points_*` (secondary for the two facts) |
+| Dugger–Isaksen | Table 1 | $C_2$ stable stems for $-2\le s\le13$, Milnor–Witt degree $-3\le s-w\le7$, after Araki–Iriye; seeded rows $-3..3$, columns $-2..6$ | `araki_iriye_low_stems` |
+| Quick (arXiv math/0608313v3) | §3, Examples 1 (2)–(3), p. 14 | over separably closed $k$, char $\ne\ell$: $\hat{\mathrm{Et}}\,\mathbb{G}_m\cong K(\mathbb{Z}_\ell,1)$, $\hat{\mathrm{Et}}\,\mathbb{P}^1\cong S^2$ | map `etale_unstable` |
+| Asok–Fasel, Duke 2014 | §7, first paragraph | complex realization $H_\bullet(k)\to H_\bullet$ for $k$ with a complex embedding (citing MV99) | map `complex_unstable` |
+| Morel ms | Introduction, Corollary 25 | $[S^0,(\mathbb{G}_m)^{\wedge n}]_{SH(k)}\cong K^{MW}_n(k)$ | `morel_stable_zero_line` |
+
+Not read, and marked so: Isaksen's étale realization paper (math/0106158v2) has no statement about
+spheres; the $\ell$-completion values and the real, complex-stable and fixed-point maps on the
+unstable side rest on standard facts not yet read at a locator (`unverified` with a note).

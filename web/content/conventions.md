@@ -1,41 +1,51 @@
 # Conventions
 
-These conventions are normative for every entry (conventions version {{conventions_version}}).
+These conventions hold for every entry. Indexing differs across the literature; entries that cite a paper with other conventions say so.
 
-## Spheres
+## Motivic spheres
 
 $$
 S^{p,q} := S^{p-q}_s \wedge \mathbb{G}_m^{\wedge q},\qquad s := p-q\ \text{(simplicial degree)},\quad w := q\ \text{(weight)}.
 $$
 
-So $S^{1,0}=S^1_s$, $S^{1,1}=\mathbb{G}_m$, $S^{2,1}\simeq\mathbb{P}^1\simeq\mathbb{A}^1/\mathbb{G}_m$, $\mathbb{A}^n\smallsetminus0\simeq S^{2n-1,n}$ and $(\mathbb{P}^1)^{\wedge n}\simeq S^{2n,n}$. Unstable spheres need $p\geq q\geq0$; negative spheres exist only stably. The spheres $\mathbb{G}_m^{\wedge q}=S^{q,q}$ are not $\mathbb{A}^1$-connected ("twisted 0-spheres", Morel), which is why the atlas starts at $s\geq1$ for most results.
+So $S^{1,0}=S^1_s$, $S^{1,1}=\mathbb{G}_m$, $S^{2,1}\simeq\mathbb{P}^1$, $\mathbb{A}^n\smallsetminus0\simeq S^{2n-1,n}$ and $(\mathbb{P}^1)^{\wedge n}\simeq S^{2n,n}$. Unstable spheres need $p\geq q\geq0$. The spheres $\mathbb{G}_m^{\wedge q}=S^{q,q}$ are not $\mathbb{A}^1$-connected ("twisted 0-spheres", Morel).
 
-## Homotopy sheaves and groups
+**Unstable.** $\pi_{a,b}(X)$ is the Nisnevich sheaf associated with $U\mapsto[S^{a,b}\wedge U_+,X]_{\mathbb{A}^1,*}$. For $a-b\geq1$ and $X$ connected, $\pi_{a,b}(X)\cong(\pi^{\mathbb{A}^1}_{a-b}X)_{-b}$. Grid of a sphere $S^{p,q}$: columns the Milnor–Witt stem $m=(a-b)-(p-q)$, rows the weight shift $t=b-q$; the topological view uses the stem $k=a-p$ instead.
 
-$\pi_{a,b}(X)$ is the Nisnevich sheaf associated with $U\mapsto[S^{a,b}\wedge U_+,X]_{\mathbb{A}^1,*}$. For $a-b\geq1$ and $X$ connected, $\pi_{a,b}(X)\cong(\pi^{\mathbb{A}^1}_{a-b}X)_{-b}$ (Morel's theorem on $\mathbb{G}_m$-loop spaces), where $M_{-1}$ is the contraction.
+**Stable.** $\pi_{s,w}(\mathbb{1})=[S^{s,w},\mathbb{1}]$ in $\mathrm{SH}(k)$. Grid: columns the Milnor–Witt stem $m=s-w$, rows the weight $w$.
 
-- **Sheaf** view: the sheaf itself, written in bold ($\GW$, $\KMW_n$, $\W$).
-- **Sections** view: its value on the base, e.g. $\mathrm{GW}(k)=[S^{3,2},S^{3,2}]$ over $k$. Where the atlas records only the sheaf, the sections view shows the sheaf, marked "sh", unless a cited evaluation is known (for instance $\GW(\mathbb{C})=\mathbb{Z}$).
+**Sheaves and groups.** The *sheaf* view shows the sheaf itself, in bold ($\GW$, $\KMW_n$, $\W$); the *sections* view its value on the base, for instance $\mathrm{GW}(k)$. Where only the sheaf is recorded, the sections view shows the sheaf, marked "sh", unless a cited evaluation is known (for instance $\GW(\mathbb{C})=\mathbb{Z}$).
 
-Some papers write $\pi_{i,j}$ for maps out of $S^i_s\wedge\mathbb{G}_m^{\wedge j}$; that is $\pi_{i+j,j}$ here. Entries citing such papers say so.
+## Classical spheres
 
-## Coordinates of the grid
+$\pi_i(S^n)$ for $n\geq1$; grid columns the stem $k=i-n$, rows the dimension $n$. Stable stems $\pi^s_k=\pi_{n+k}(S^n)$ for $n>k+1$.
 
-| name | formula | meaning |
+## $C_2$-equivariant spheres
+
+As in Dugger–Isaksen: $S^{p,q}$ is the one-point compactification of $p-q$ copies of the trivial and $q$ copies of the sign representation, that is $S^{(p-q)+q\sigma}$. The unstable atlas lists $\pi^{C_2}_{a,b}(S^{p,q})$, the stable one the $RO(C_2)$-graded stems $\pi^{C_2}_{s,w}$, with the same grids as the motivic atlases. In values, $\pi^s_k$ marks a summand that the fixed point map splits off. Araki–Iriye index by $(p,q)$ with $s=p+q$ and $w=p$.
+
+## Étale spheres
+
+$\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a separably closed field of characteristic $\neq\ell$ this is what the étale realization of $S^{p,q}$ gives, with $n=p$. Galois weights over finite fields are not recorded yet.
+
+## Maps
+
+| map | from → to | indices |
 |---|---|---|
-| topological stem | $k=a-p$ | what complex realization sees: $\pi_a(S^p)$ |
-| weight shift | $t=b-q$ | rows of the grid |
-| Milnor–Witt stem | $m=k-t=(a-b)-(p-q)$ | what real realization sees: $\pi_{a-b}(S^{p-q})$ |
-
-The default grid plots $x=m$, $y=t$. Morel's connectivity theorem makes the half-plane $m<0$ vanish (over perfect fields), and Morel's computation fills the column $m=0$ with Milnor–Witt K-theory. The topological view plots $x=k$ instead.
+| complex realization | motivic → classical, $k\subset\mathbb{C}$ | $\pi_{a,b}(S^{p,q})\to\pi_a(S^p)$; $\pi_{s,w}\to\pi^s_s$ |
+| real realization | motivic → classical, $k\subset\mathbb{R}$ | $\pi_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$; $\pi_{s,w}\to\pi^s_{s-w}$ |
+| $C_2$-realization | motivic → $C_2$, $k\subset\mathbb{R}$ | same indices |
+| étale realization | motivic → étale, $k$ separably closed | $\pi_{a,b}(S^{p,q})\to\pi_a((S^p)^\wedge_\ell)$ |
+| stabilization | unstable → stable, in each theory | $\pi_{a,b}(S^{p,q})\to\pi_{a-p,\,b-q}$; $\pi_i(S^n)\to\pi^s_{i-n}$ |
+| fixed points | $C_2$ → classical | $\pi^{C_2}_{s,w}\to\pi_{s-w}$ |
+| underlying | $C_2$ → classical | $\pi^{C_2}_{s,w}\to\pi^s_s$ |
+| $\ell$-completion | classical → étale | same indices |
 
 ## Values
 
-$\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KMW_0$, $\W\cong\KMW_{n}$ for $n<0$, $\GWsh^j_i$ Grothendieck–Witt (Hermitian K-theory) sheaves. $A\mathbin{.}B$ denotes an extension with subobject $A$ and quotient $B$, as in the ATLAS of Finite Groups; the entry says whether it is known to split.
+$\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KMW_0$, $\W\cong\KMW_{n}$ for $n<0$, $\GWsh^j_i$ Grothendieck–Witt sheaves. $A\mathbin{.}B$ denotes an extension with subobject $A$ and quotient $B$, as in the ATLAS of Finite Groups.
 
 ## Status and verification
-
-Two separate questions, two separate fields.
 
 | status | meaning |
 |---|---|
@@ -50,16 +60,4 @@ Two separate questions, two separate fields.
 | citation checked | the cited statement was read at the stated locator and says what the entry says |
 | expert reviewed | read by the editor |
 
-Cells that come from a **family** (a parameterized result) or a **rule** (vanishing, or an isomorphism such as the Hopf fibration) are derived; their drawer names the source and, for transported values, where they came from.
-
-## Realizations
-
-| realization | needs | $S^{p,q}\mapsto$ | $\pi_{a,b}(S^{p,q})\to$ |
-|---|---|---|---|
-| complex | $k\subset\mathbb{C}$ | $S^p$ | $\pi_a(S^p)$ |
-| real | $k\subset\mathbb{R}$ | $S^{p-q}$ | $\pi_{a-b}(S^{p-q})$ |
-| $C_2$-equivariant | $k\subset\mathbb{R}$ | $S^{(p-q)+q\sigma}$ | $\pi^{C_2}_{(a-b)+b\sigma}(S^{(p-q)+q\sigma})$ |
-| étale | $k$ finite | $\ell$-complete $S^p$ | $\pi_a(S^p)^\wedge_\ell$ |
-| $\mathbb{P}^1$-stabilization | any | $\Sigma^\infty_{\mathbb{P}^1}$ | $\pi_{a-p,\,b-q}(\mathbb{1})$ |
-
-The target group of each realization is computed from the indices; an entry only adds what is known about the induced map.
+Cells carried over from another atlas along a proved isomorphism are marked "↔" and name the map and the source; they take the weaker status and verification of the two.

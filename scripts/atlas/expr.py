@@ -30,7 +30,7 @@ def compile_expr(src: int | str, names: frozenset[str] | set[str]) -> Callable[[
     except SyntaxError as e:
         raise ExprError(f"syntax error in {src!r}: {e.msg}") from None
     _check(tree, frozenset(names), src)
-    return lambda env, _t=tree: _eval(_t, env)
+    return _closure(tree)
 
 
 def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
@@ -53,6 +53,43 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
             _check(c, names, src)
     else:
         raise ExprError(f"forbidden syntax {type(n).__name__} in {src!r}")
+
+
+def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
+    """Turn a checked tree into nested closures once, so evaluation does no tree walking."""
+    if isinstance(n, ast.Constant):
+        v = n.value
+        return lambda env: v
+    if isinstance(n, ast.Name):
+        name = n.id
+        return lambda env: env[name]
+    if isinstance(n, ast.BinOp):
+        f, l, r = _BIN[type(n.op)], _closure(n.left), _closure(n.right)
+        return lambda env: f(l(env), r(env))
+    if isinstance(n, ast.UnaryOp):
+        o = _closure(n.operand)
+        if isinstance(n.op, ast.USub):
+            return lambda env: -o(env)
+        return lambda env: not o(env)
+    if isinstance(n, ast.BoolOp):
+        parts = [_closure(v) for v in n.values]
+        if isinstance(n.op, ast.And):
+            return lambda env: all(f(env) for f in parts)
+        return lambda env: any(f(env) for f in parts)
+    if isinstance(n, ast.Compare):
+        first = _closure(n.left)
+        rest = [(_CMP[type(op)], _closure(c)) for op, c in zip(n.ops, n.comparators)]
+
+        def cmp(env):
+            left = first(env)
+            for op, c in rest:
+                right = c(env)
+                if not op(left, right):
+                    return False
+                left = right
+            return True
+        return cmp
+    raise ExprError(f"cannot evaluate {type(n).__name__}")
 
 
 def _eval(n: ast.AST, env: Mapping[str, int]):

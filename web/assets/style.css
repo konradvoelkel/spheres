@@ -101,7 +101,7 @@ button.cell.hl { background: var(--hl); }
 button.cell.dim, button.cell.filtered { opacity: 0.28; }
 #counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
 .legend { color: var(--muted); font-size: 0.85rem; }
-.legend > span { margin-right: 1rem; white-space: nowrap; }
+.legend > span.lg { margin-right: 1rem; white-space: nowrap; }
 .spheres table td, .spheres table th { padding: 0.15rem 0.35rem; text-align: center; font-size: 0.85rem; }
 .spheres a { text-decoration: none; }
 .spheres a.current { font-weight: 700; text-decoration: underline; }
@@ -123,3 +123,9 @@ button.cell.dim, button.cell.filtered { opacity: 0.28; }
 .card .map { font-weight: 600; }
 ol.cites li { margin-bottom: 0.3rem; }
 button[data-copy] { font: inherit; padding: 0.2rem 0.7rem; }
+button.cell.linkonly { color: var(--muted); justify-content: center; }
+button.cell[data-origin="transport"] { background: color-mix(in oklab, var(--brand-ground) 50%, transparent); }
+ul.links { padding-left: 1.1rem; }
+ul.links li { margin-bottom: 0.35rem; }
+.cards.atlases { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin: 1rem 0 2rem; }
+.cards.atlases h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }

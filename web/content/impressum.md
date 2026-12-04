@@ -1,6 +1,6 @@
 # Impressum (legal notice)
 
-The Unstable Motivic Homotopy Atlas is a private, non-commercial website of
+The Atlas of Spheres is a private, non-commercial website of
 
 {{author}}{{address}}
 

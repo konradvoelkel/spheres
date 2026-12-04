@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04 (evening)
+
+- **Atlas of Spheres**: schema 2, a family of seven atlases (motivic, classical and $C_2$, unstable and stable, plus étale) joined by 15 maps. Tables and map rules as new item kinds; values carried across proved isomorphisms; W065 when two atlases disagree across one.
+- New sourced data: Hatcher's tables after Toda (unstable $n\le8,i\le12$; stable stems $\le19$), Freudenthal; Morel's stable zero line and Röndigs–Spitzweck–Østvær's first stem; Dugger–Isaksen's comparison theorem and part of their Table 1 (Araki–Iriye); Quick's étale realization of spheres.
+- Site: home with all atlases, explorers per atlas, cell links to other atlases (also as `#cell=` addresses), `/maps/`, `/open/`; About and Conventions rewritten.
+- Impressum: the address lines showed as `<br>` text; fixed, and the build now fails on escaped tags. Citation box: sources first (with `\cite[locator]`), then the atlas page without a `note` field.
+
 ## 2026-12-04 (later)
 
 - DNS for `spheres.konradvoelkel.com` live: A, AAAA and the Fastmail MX pair, applied from the server repo.

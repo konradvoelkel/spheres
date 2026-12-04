@@ -1,6 +1,7 @@
-// Static site build: build/atlas-bundle.json -> dist/. KaTeX runs here, never in the browser.
+// Static site build for the Atlas of Spheres: build/atlas-bundle.json -> dist/. KaTeX runs here only.
 //   node web/build.mjs [--bundle build/atlas-bundle.json] [--out dist] [--env site/site.env]
-// Fails on: KaTeX errors (strict), unfilled placeholders, broken internal links, missing env keys.
+// Fails on: KaTeX errors (strict), unfilled placeholders, escaped tags, broken internal links,
+// unexpected scripts, missing env keys.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,42 +15,38 @@ const OUT = join(ROOT, arg("--out", "dist"));
 const ENVF = join(ROOT, arg("--env", "site/site.env"));
 
 // ---------- configuration ----------
-const env = Object.fromEntries(readFileSync(ENVF, "utf8").split("\n")
-  .filter((l) => l.trim() && !l.trim().startsWith("#")).map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]));
+const env = Object.fromEntries(readFileSync(ENVF, "utf8").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"))
+  .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]));
 for (const k of ["SITE_ORIGIN", "SITE_AUTHOR", "SITE_CONTACT", "SITE_ADDRESS", "STAGING"]) {
   if (!env[k]) throw new Error(`site.env: ${k} is missing or empty`);
 }
 if (!["0", "1"].includes(env.STAGING)) throw new Error("site.env: STAGING must be 0 or 1");
 const STAGING = env.STAGING === "1";
 const ORIGIN = env.SITE_ORIGIN.replace(/\/$/, "");
+const SITE = "Atlas of Spheres";
 
 const B = JSON.parse(readFileSync(BUNDLE, "utf8"));
 const V = B.vocabularies;
-const bases = Object.fromEntries(V.bases.map((b) => [b.id, b]));
-const techniques = Object.fromEntries(V.techniques.map((t) => [t.id, t]));
-const refs = Object.fromEntries(B.references.map((r) => [r.id, r]));
-const entries = Object.fromEntries(B.entries.map((e) => [e.id, e]));
-const families = Object.fromEntries(B.families.map((f) => [f.id, f]));
-const rules = Object.fromEntries(B.rules.map((r) => [r.id, r]));
-const targetsById = Object.fromEntries(B.external_targets.map((t) => [t.id, t]));
+const byId = (xs) => Object.fromEntries(xs.map((x) => [x.id, x]));
+const bases = byId(V.bases), techniques = byId(V.techniques), maps = byId(V.maps), refs = byId(B.references);
+const atlases = byId(B.atlases), entries = byId(B.entries), families = byId(B.families), rules = byId(B.rules);
+const tables = byId(B.tables), mapRules = byId(B.map_rules);
 const VERSION = `${B.version.commit}${B.version.dirty ? "+dirty" : ""}`;
 const VDATE = B.version.date || "";
 
 // ---------- helpers ----------
 const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked", expert_reviewed: "expert reviewed" };
-const MAP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", nonzero: "non-zero", zero: "zero", unknown: "unknown" };
-const ORIGIN_LABEL = { entry: "entry", family: "family", rule_iso: "isomorphism rule", rule_vanishing: "vanishing rule" };
+const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", split_surjective: "split surjective",
+  nonzero: "non-zero", zero: "zero", unknown: "unknown" };
+const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
-const piTex = (a, b, p, q) => `\\pi_{${a},${b}}(S^{${p},${q}})`;
-const itemUrl = (kind, id) => `/${{ entry: "e", family: "f", rule: "r" }[kind]}/${id}/`;
-const itemOf = (id) => (entries[id] ? ["entry", entries[id]] : families[id] ? ["family", families[id]] : rules[id] ? ["rule", rules[id]] : [null, null]);
 
 const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
   [/\\mathbb\{R\}/g, "ℝ"], [/\\mathbb\{Z\}/g, "ℤ"], [/\\mathbb\{F\}/g, "𝔽"], [/\\smallsetminus\s*/g, "∖"], [/\\wedge\s*/g, "∧"],
-  [/\\geq\s*/g, "≥"], [/\\pi/g, "π"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
-  [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"]];
+  [/\\geq\s*/g, "≥"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
+  [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 function plainLabel(md) {
   let s = String(md).replace(/\$/g, "");
@@ -59,21 +56,29 @@ function plainLabel(md) {
 const titleHtml = (it) => inline(it.title, `title of ${it.id}`);
 const titlePlain = (it) => plainLabel(it.title);
 const baseLabel = (id) => inline(bases[id]?.label ?? id, `base ${id}`);
+const atlasPath = (aid) => `/${atlases[aid].path}/`;
+const pageUrl = (aid, page) => (atlases[aid].paged && page ? `${atlasPath(aid)}s/${page}/` : atlasPath(aid));
+const cellId = (t, s, a) => [...a.target_keys.map((k) => t[k]), "_", ...a.source_keys.map((k) => s[k])].join(".").replace("._.", "_");
+const cellUrl = (aid, page, t, s) => `${pageUrl(aid, page)}#cell=${cellId(t, s, atlases[aid])}`;
 
-function sphereAlias(p, q) {
-  if (p === 2 && q === 1) return "\\simeq\\mathbb{P}^1";
-  if (q > 0 && p === 2 * q - 1) return `\\simeq\\mathbb{A}^{${q}}\\smallsetminus 0`;
-  if (q > 0 && p === 2 * q) return `\\simeq(\\mathbb{P}^1)^{\\wedge ${q}}`;
-  if (q === 0) return `=S^{${p}}_s`;
-  if (p === q) return q === 1 ? "=\\mathbb{G}_m" : `=\\mathbb{G}_m^{\\wedge ${q}}`;
-  return `=S^{${p - q}}_s\\wedge\\mathbb{G}_m^{\\wedge ${q}}`;
+function kindOf(id) {
+  if (entries[id]) return ["entry", entries[id]];
+  if (families[id]) return ["family", families[id]];
+  if (rules[id]) return ["rule", rules[id]];
+  if (tables[id]) return ["table", tables[id]];
+  if (mapRules[id]) return ["map_rule", mapRules[id]];
+  return [null, null];
+}
+function itemUrl(id) {
+  const [kind, it] = kindOf(id);
+  if (!kind) return null;
+  if (kind === "map_rule") return `/maps/#rule-${id}`;
+  return `${atlasPath(it.atlas)}${KIND_PREFIX[kind]}/${id}/`;
 }
 
 function shortRef(r) {
-  const names = r.authors.map((a) => a.split(" ").slice(-1)[0]);
-  return `${names.length > 2 ? names.join("–") : names.join("–")} ${r.year}`;
+  return `${r.authors.map((a) => a.split(" ").slice(-1)[0]).join("–")} ${r.year}`;
 }
-
 function refLinks(r) {
   const out = [];
   if (r.arxiv) out.push(`<a href="https://arxiv.org/abs/${esc(r.arxiv)}">arXiv:${esc(r.arxiv)}</a>`);
@@ -81,34 +86,36 @@ function refLinks(r) {
   if (r.url) out.push(`<a href="${esc(r.url)}">link</a>`);
   return out.join(" · ");
 }
-
 function citeList(cits, where) {
   if (!cits || !cits.length) return "<p>No citation.</p>";
   return `<ol class="cites">${cits.map((c) => {
     const r = refs[c.ref];
-    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}` +
-      `${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
+    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
   }).join("")}</ol>`;
 }
-
 function techList(ts) {
   if (!ts || !ts.length) return "<p>None recorded.</p>";
   return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
 }
+function propsText(props) {
+  if (!props || !props.length) return "nothing recorded about the map";
+  return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} <a href="${itemUrl(p.by)}">by ${esc(p.by)}</a>`).join("; ");
+}
 
-const NAV = [["/", "Explorer"], ["/techniques/", "Techniques"], ["/projection/", "Projection"], ["/refs/", "References"],
-  ["/lean/", "Lean"], ["/conventions/", "Conventions"], ["/about/", "About"]];
-
+// ---------- page frame ----------
+const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
+  ["/refs/", "References"], ["/conventions/", "Conventions"], ["/about/", "About"]];
 const pages = new Map();
 function page(path, { title, description, body, narrow = false, script = false, canonical = path }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
-  const cur = path === "/" || path.startsWith("/s/") ? "/" : "/" + path.split("/")[1] + "/";
-  const html = `<!doctype html>
+  const first = "/" + path.split("/")[1] + "/";
+  const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
+  pages.set(path, `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Motivic Sphere Atlas</title>
+<title>${esc(title)} · ${SITE}</title>
 <meta name="description" content="${esc(description)}">
 ${STAGING ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${ORIGIN}${canonical}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -118,7 +125,7 @@ ${STAGING ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel=
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
-<a class="brand" href="/">Unstable Motivic Homotopy Atlas</a>
+<a class="brand" href="/">${SITE}</a>
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </header>
 <main id="main"${narrow ? ' class="narrow"' : ""}>
@@ -130,32 +137,85 @@ Dataset ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
 </html>
-`;
-  pages.set(path, html);
+`);
+}
+const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]));
+
+// ---------- citation box ----------
+const TEX_ACCENTS = { "ä": '{\\"a}', "ö": '{\\"o}', "ü": '{\\"u}', "Ä": '{\\"A}', "Ö": '{\\"O}', "Ü": '{\\"U}',
+  "ß": "{\\ss}", "é": "{\\'e}", "è": "{\\`e}", "ø": "{\\o}", "Ø": "{\\O}", "å": "{\\aa}", "–": "--", "—": "---" };
+const TEX_SYMBOLS = [[/A¹/g, "$\\mathbb{A}^1$"], [/P¹/g, "$\\mathbb{P}^1$"], [/¹/g, "$^1$"], [/²/g, "$^2$"], [/∖/g, "$\\smallsetminus$"]];
+function bibText(s) {
+  let out = String(s);
+  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, to);
+  return out.replace(/[äöüÄÖÜßéèøØå–—]/g, (c) => TEX_ACCENTS[c]);
+}
+function refBibtex(r) {
+  const f = [];
+  const add = (k, v) => { if (v) f.push(`  ${k.padEnd(13)}= {${v}},`); };
+  add("author", r.authors.map(bibText).join(" and "));
+  add("title", `{${bibText(r.title)}}`);
+  if (r.type === "article") { add("journal", bibText(r.venue)); add("volume", r.volume); add("pages", r.pages ? r.pages.replace("–", "--") : ""); }
+  if (r.type === "book") { add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue)); add("volume", r.volume); }
+  add("year", String(r.year));
+  add("doi", r.doi);
+  if (r.arxiv) { add("eprint", r.arxiv); add("archiveprefix", "arXiv"); }
+  if (r.url && !r.doi && !r.arxiv) add("url", r.url);
+  return `@${{ article: "article", book: "book" }[r.type] || "misc"}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
+}
+function itemBibtex(it) {
+  const month = VDATE ? ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][Number(VDATE.slice(5, 7)) - 1] : "";
+  return `@misc{spheres:${it.id},
+  author       = {${bibText(env.SITE_AUTHOR)}},
+  title        = {{${bibText(it.title)}}},
+  howpublished = {${SITE}, \\url{${ORIGIN}${itemUrl(it.id)}}},
+  year         = {${(VDATE || "2026").slice(0, 4)}},${month ? `\n  month        = ${month},` : ""}
+}`.replace(/,\n}$/, "\n}");
+}
+function citeBox(it) {
+  const cits = (it.citations || []).filter((c) => refs[c.ref]);
+  const keys = [...new Set(cits.map((c) => c.ref))];
+  const cmds = cits.map((c) => `\\cite${c.locator ? `[${c.locator}]` : ""}{${c.ref}}`).join("\n");
+  const ms = cits.some((c) => /^ms\b/.test(c.locator || ""))
+    ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its chapters 5–7 are chapters 6–8 (see <a href="/refs/#ref-Morel2012">References</a>).</p>` : "";
+  return `<h2>How to cite</h2>
+<p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is.${keys.length ? "" : " This item has no source yet."}</p>
+${ms}${keys.length ? `<pre id="cite-${it.id}">${esc(cmds)}</pre><pre id="srcbib-${it.id}">${esc(keys.map((k) => refBibtex(refs[k])).join("\n\n"))}</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>` : ""}
+<p>To point readers to this page of the atlas as well:</p>
+<pre id="bib-${it.id}">${esc(itemBibtex(it))}</pre><p><button type="button" data-copy="bib-${it.id}" hidden>Copy BibTeX of this page</button></p>`;
 }
 
-// ---------- explorer (one page per sphere) ----------
-const D = B.display;
+// ---------- items (for counters and drawer templates) ----------
 const allItems = {};
-for (const [kind, coll] of [["entry", entries], ["family", families], ["rule", rules]]) {
+for (const [kind, coll] of [["entry", entries], ["family", families], ["rule", rules], ["table", tables]]) {
   for (const it of Object.values(coll)) {
-    allItems[it.id] = { kind, title: titlePlain(it), url: itemUrl(kind, it.id),
+    allItems[it.id] = { kind, title: titlePlain(it), url: itemUrl(it.id),
       tp: (it.techniques || []).filter((t) => t.role === "primary").map((t) => t.id),
       tc: (it.techniques || []).filter((t) => t.role !== "primary").map((t) => t.id) };
   }
 }
-const sphereCount = Object.fromEntries(B.spheres.map((s) => [`${s.p}-${s.q}`,
-  s.cells.filter((c) => c.cands.some((x) => x.origin !== "rule_vanishing")).length]));
+for (const r of Object.values(mapRules)) allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
 
 function itemTemplate(id) {
-  const [kind, it] = itemOf(id);
+  const [kind, it] = kindOf(id);
   if (!it) return "";
   return `<template id="item-${id}"><h3>${titleHtml(it)} ${statusBadge(it.status)} ${verifBadge(it.verification)}</h3>` +
     `<div>${inline(it.statement, `${kind} ${id}`)}</div><h4>Citations</h4>${citeList(it.citations, id)}</template>`;
 }
 
-function sphereBody(sph, isIndex) {
-  const { p, q } = sph;
+function linksHtml(links, where) {
+  if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
+  const rows = links.map((l) => {
+    const arrow = l.dir === "out" ? "→" : "←";
+    const val = l.value ? ` = ${tex(l.value, false, where)}` : "";
+    const base = l.at_base ? ` (over ${baseLabel(l.at_base)})` : "";
+    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}: <a href="${cellUrl(l.atlas, l.page, l.target, l.source)}">${tex(l.group_tex, false, where)}</a>${val} <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}; ${propsText(l.props)}</span></li>`;
+  });
+  return `<ul class="links">${rows.join("")}</ul>`;
+}
+
+// ---------- explorer ----------
+function explorerBody(a, pg, isIndex) {
   const htmlIdx = new Map();
   const H = [];
   const h = (latex, where) => {
@@ -163,124 +223,123 @@ function sphereBody(sph, isIndex) {
     return htmlIdx.get(latex);
   };
   const used = new Set();
-  const cells = sph.cells.map((c) => {
+  const cells = pg.cells.map((c) => {
     const v = {};
-    for (const level of ["sheaf", "sections"]) {
-      for (const [base, s] of Object.entries(c.view[level])) {
+    for (const level of a.levels) {
+      for (const [base, s] of Object.entries(c.view[level] || {})) {
         if (!s) continue;
         const cand = c.cands[s.c];
         used.add(cand.origin_id);
-        if (cand.via) used.add(cand.via);
-        v[`${level}|${base}`] = {
-          h: h(s.latex, `cell ${c.a},${c.b} of S^${p},${q}`), pl: s.plain, st: s.status, vf: s.verification,
-          o: cand.origin, i: cand.origin_id, via: cand.via, d: s.derived,
+        if (cand.via && allItems[cand.via]) used.add(cand.via);
+        v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
+          i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
-          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
-        };
+          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
       }
     }
-    return { a: c.a, b: c.b, k: c.k, t: c.t, m: c.m, title: h(piTex(c.a, c.b, p, q), "title"), v };
+    const links = (c.links || []).map((l) => ({ dir: l.dir, label: plainLabel(l.label), atlas: plainLabel(atlases[l.atlas].label),
+      url: cellUrl(l.atlas, l.page, l.target, l.source), g: h(l.group_tex, "link"), val: l.value ? h(l.value, "link value") : null,
+      base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
+      props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) }));
+    for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
+    return { id: cellId(c.target, c.source, a), xy: c.xy, title: h(c.group_tex, "title"), v, links,
+      coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", ") };
   });
-  const data = {
-    p, q, html: H, cells, items: allItems, bases: Object.keys(bases), techniques: Object.keys(techniques),
-    baseLabels: Object.fromEntries(Object.keys(bases).map((b) => [b, plainLabel(bases[b].label)])),
-    mRange: [-1, D.m_max], tRange: [-q, D.t_max],
-  };
+  const ranges = pg.ranges || a.ranges;
+  const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
+    modeLabels: a.mode_labels, techniques: Object.keys(techniques),
+    baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])) };
 
   // static grid for readers without JavaScript: default state
-  const st = parseState("", data.bases, data.techniques);
-  const { xs, ys, at } = layout(cells, "mw", data.mRange, data.tRange);
+  const st = parseState("", D);
+  const mode = st.axes;
+  const { xs, ys, at } = layout(cells, mode, ranges);
+  const [xl, yl] = a.mode_labels[mode];
   const rows = ys.map((y) => `<tr><th scope="row">${y}</th>` + xs.map((x) => {
     const c = at.get(x + "," + y);
     const v = c && variantFor(c, st);
     if (!v) return `<td class="empty"></td>`;
-    const it = allItems[v.i];
-    return `<td><a class="cell" href="${it.url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}</a></td>`;
+    const url = allItems[v.i]?.url || "#";
+    return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}</a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>Columns: Milnor–Witt stem m = (a − b) − (p − q); rows: weight shift t = b − q. Sheaves over a perfect field.</caption>
-<thead><tr><th scope="col">t \\ m</th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(a.levels[0] === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[a.bases[0]].label))}.</caption>
+<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
+  const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
   const cats = V.technique_categories.map((cat) => {
     const ts = V.techniques.filter((t) => t.category === cat.id);
-    if (!ts.length) return "";
-    return `<details><summary>${esc(cat.label)} (${ts.length})</summary>` +
-      ts.map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`).join("") + `</details>`;
+    return ts.length ? `<details><summary>${esc(cat.label)} (${ts.length})</summary>` +
+      ts.map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`).join("") + `</details>` : "";
   }).join("");
   const controls = `<details id="filters" class="filters" open><summary>Filters</summary><form id="controls" hidden aria-label="Filters">
-<fieldset><legend>Base</legend><select name="base">${Object.keys(bases).map((b) => `<option value="${b}">${esc(plainLabel(bases[b].label))}</option>`).join("")}</select></fieldset>
-<fieldset><legend>Show</legend><label><input type="radio" name="level" value="sheaf"> sheaves</label><label><input type="radio" name="level" value="sections"> sections over the base</label></fieldset>
-<fieldset><legend>Axes</legend><label><input type="radio" name="axes" value="mw"> Milnor–Witt stem m</label><label><input type="radio" name="axes" value="top"> topological stem k</label></fieldset>
-<fieldset><legend>Status</legend>${Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type="checkbox" name="status" value="${k}"> ${l}</label>`).join("")}
-<label>Verification <select name="verif"><option value="all">all</option><option value="checked">only checked</option></select></label></fieldset>
-<fieldset><legend>Techniques</legend><label>Highlight <select name="hl"><option value="primary">primary only</option><option value="contrib">primary + contributory</option><option value="dim">dim the rest</option></select></label>
-${cats}<p><button type="button" data-clear-tech>Clear techniques</button></p></fieldset>
+${fs("Base", `<select name="base">${a.bases.map((b) => `<option value="${b}">${esc(plainLabel(bases[b].label))}</option>`).join("")}</select>`, a.bases.length > 1)}
+${a.bases.length > 1 ? "" : `<input type="hidden" name="base" value="${a.bases[0]}">`}
+${fs("Show", `<label><input type="radio" name="level" value="sheaf"> sheaves</label><label><input type="radio" name="level" value="sections"> sections over the base</label>`, a.levels.length > 1)}
+${a.levels.length > 1 ? "" : `<input type="hidden" name="level" value="${a.levels[0]}">`}
+${fs("Axes", Object.keys(a.modes).map((m) => `<label><input type="radio" name="axes" value="${m}"> ${esc(a.mode_labels[m][0])}</label>`).join(""), Object.keys(a.modes).length > 1)}
+${Object.keys(a.modes).length > 1 ? "" : `<input type="hidden" name="axes" value="${Object.keys(a.modes)[0]}">`}
+${fs("Status", Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type="checkbox" name="status" value="${k}"> ${l}</label>`).join("") +
+    `<label>Verification <select name="verif"><option value="all">all</option><option value="checked">only checked</option></select></label>`)}
+${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">primary only</option><option value="contrib">primary + contributory</option><option value="dim">dim the rest</option></select></label>${cats}<p><button type="button" data-clear-tech>Clear techniques</button></p>`)}
 </form></details>`;
 
-  const picker = `<details class="spheres"${isIndex ? "" : " open"}><summary>Spheres</summary><div class="tablewrap"><table><caption class="legend">Rows q (weight), columns p; number = cells with a result</caption>
-<thead><tr><th>q \\ p</th>${Array.from({ length: D.p_max }, (_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody>` +
-    Array.from({ length: D.q_max + 1 }, (_, qq) => `<tr><th>${qq}</th>` + Array.from({ length: D.p_max }, (_, i) => {
-      const pp = i + 1;
-      if (qq > pp) return "<td></td>";
-      const n = sphereCount[`${pp}-${qq}`] ?? 0;
-      return `<td><a data-keep-state data-path="/s/${pp}-${qq}/" href="/s/${pp}-${qq}/"${pp === p && qq === q ? ' class="current" aria-current="page"' : ""} title="S^{${pp},${qq}}">${n}</a></td>`;
-    }).join("") + `</tr>`).join("") + `</tbody></table></div></details>`;
+  let picker = "";
+  if (a.paged) {
+    const keys = a.target_keys;
+    const tgts = a.pages.map((p) => p.target);
+    const rowsK = [...new Set(tgts.map((t) => t[keys[1]]))].sort((x, y) => x - y);
+    const colsK = [...new Set(tgts.map((t) => t[keys[0]]))].sort((x, y) => x - y);
+    const count = Object.fromEntries(a.pages.map((p) => [p.key, p.cells.filter((c) => Object.values(c.view.sheaf || {}).concat(Object.values(c.view.sections || {}))
+      .some((v) => v && c.cands[v.c].origin !== "rule_vanishing")).length]));
+    picker = `<details class="spheres"${isIndex ? "" : " open"}><summary>Spheres</summary><div class="tablewrap"><table><caption class="legend">Rows ${keys[1]}, columns ${keys[0]}; number = cells with a value</caption>
+<thead><tr><th>${keys[1]} \\ ${keys[0]}</th>${colsK.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>` +
+      rowsK.map((r) => `<tr><th>${r}</th>` + colsK.map((x) => {
+        const p = a.pages.find((pp) => pp.target[keys[0]] === x && pp.target[keys[1]] === r);
+        if (!p) return "<td></td>";
+        return `<td><a data-keep-state data-path="${pageUrl(a.id, p.key)}" href="${pageUrl(a.id, p.key)}"${p.key === pg.key ? ' class="current" aria-current="page"' : ""}>${count[p.key] ?? 0}</a></td>`;
+      }).join("") + `</tr>`).join("") + `</tbody></table></div></details>`;
+  }
 
   const here = [...used].filter((id) => allItems[id]).sort();
-  const listing = here.length
-    ? `<ul>${here.map((id) => { const [kind, it] = itemOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
-    : "<p>Nothing catalogued on this sphere yet.</p>";
-
-  return `<h1>${tex(`\\pi_{a,b}(S^{${p},${q}})`, false, "h1")}, ${tex(`S^{${p},${q}}${sphereAlias(p, q)}`, false, "alias")}</h1>
-<p class="lede">Simplicial degree ${p - q}, weight ${q}. Each cell is one group or sheaf ${tex("\\pi_{a,b}", false, "lede")}; click it for the value, its status and where it comes from.${isIndex ? ' New here? Start with the <a href="/conventions/">conventions</a>.' : ""}</p>
+  const listing = here.length ? `<ul>${here.map((id) => { const [kind, it] = kindOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
+    : "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
+  const heading = a.paged ? `${tex(pg.sphere_tex, false, "h1")} <span class="legend">in ${inline(a.label, a.id)}</span>` : inline(a.label, a.id);
+  return `<p class="legend"><a href="/">Atlases</a> › ${inline(a.label, a.id)}</p>
+<h1>${heading}</h1>
+<p class="lede">${inline(a.description || "", a.id)} Click a cell for its value, status, source, and what the maps to and from other atlases say about it.</p>
 <div class="explorer">
 <div>${controls}${picker}</div>
 <div>
-<p class="nojs legend">Without JavaScript the grid shows sheaves over a perfect field; each cell links to its source.</p>
+<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span>✓ proved</span> <span>◐ conditional</span> <span>◇ conjecture</span> <span>? open / unknown</span> <span>dotted underline: unverified</span> <span>“sh”: sheaf shown in the sections view</span> <span>hatched: nothing catalogued</span></p>
-<h2>Results used on this sphere</h2>${listing}
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued</span></p>
+<h2>Results used here</h2>${listing}
 </div>
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><div data-body></div></aside>
-<script type="application/json" id="grid-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+<script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 ${here.map(itemTemplate).join("\n")}`;
 }
 
-for (const sph of B.spheres) {
-  page(`/s/${sph.p}-${sph.q}/`, {
-    title: `Sphere S^{${sph.p},${sph.q}}`,
-    description: `Unstable motivic homotopy sheaves of the sphere S^{${sph.p},${sph.q}}: values, status and sources.`,
-    body: sphereBody(sph, false), script: true,
-  });
-}
-const def = B.spheres.find((s) => s.p === D.default_target.p && s.q === D.default_target.q);
-page("/", {
-  title: "Explorer",
-  description: "A curated, citeable atlas of unstable motivic homotopy sheaves of motivic spheres, with sources at theorem level.",
-  body: sphereBody(def, true), script: true, canonical: "/",
-});
-
-// ---------- entries ----------
-function implicationCards(e) {
-  return `<div class="cards">${e.implications_all.map((im) => {
-    const t = im.target ? targetsById[im.target] : null;
-    const val = t ? ` = ${tex(t.value_latex, false, `target ${t.id}`)}` : "";
-    const map = im.given ? `<p class="map">Map: ${MAP_LABEL[im.map]}${im.at_base ? ` (over ${baseLabel(im.at_base)})` : ""}</p>` : "<p>No information recorded.</p>";
-    return `<div class="card${im.applies ? "" : " inapplicable"}"><h3>${inline(im.label, e.id)}</h3><p>${tex(im.group_latex, false, `implication ${e.id}`)}${val}</p>${map}` +
-      `${im.note ? `<p>${inline(im.note, e.id)}</p>` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}` +
-      `${im.applies ? "" : "<p>Needs a base this entry does not cover.</p>"}</div>`;
-  }).join("")}</div>`;
+for (const a of B.atlases) {
+  for (const pg of a.pages) {
+    const title = a.paged ? `${plainLabel(pg.sphere_tex)} · ${plainLabel(a.label)}` : plainLabel(a.label);
+    if (a.paged) page(`${atlasPath(a.id)}s/${pg.key}/`, { title, description: `${plainLabel(a.label)}: homotopy groups of ${plainLabel(pg.sphere_tex)}, with sources.`, body: explorerBody(a, pg, false), script: true });
+  }
+  const dt = a.default_target ? a.target_keys.map((k) => a.default_target[k]).join("-") : (a.pages[0]?.key ?? "");
+  const pg = a.pages.find((p) => p.key === dt) || a.pages[0];
+  page(atlasPath(a.id), { title: plainLabel(a.label), description: `${plainLabel(a.label)} atlas: ${plainLabel(a.description || "")}`,
+    body: explorerBody(a, pg, true), script: true, canonical: a.paged ? `${atlasPath(a.id)}s/${pg.key}/` : atlasPath(a.id) });
 }
 
+// ---------- item pages ----------
 function valueBlock(it, rendered) {
   const v = it.value;
   let out = `<div class="value">${tex(rendered.latex, true, `value ${it.id}`)}</div>`;
   if (v.extension) {
     const x = v.extension;
-    out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}` +
-      `${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.` +
-      `${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
+    out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
   }
   if (v.generators?.length) out += `<p>Generators: ${v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ")}</p>`;
   if (v.bounds) {
@@ -289,224 +348,191 @@ function valueBlock(it, rendered) {
   }
   return out;
 }
-
 function baseFacts(it) {
   const req = it.base.requires || [];
   return `${baseLabel(it.base.id)}${req.length ? `, with ${req.map((r) => inline(V.requirements.find((x) => x.id === r).label, it.id)).join(", ")}` : ""}`;
 }
-
 function relatedList(it) {
   const parts = [];
   for (const d of it.derived_from || []) {
-    const id = d.entry || d.family || d.rule;
-    const [kind] = itemOf(id);
-    parts.push(`derived from <a href="${itemUrl(kind, id)}">${esc(id)}</a> by ${esc(d.via)}`);
+    const id = d.entry || d.family || d.rule || d.table;
+    parts.push(`derived from <a href="${itemUrl(id)}">${esc(id)}</a> by ${esc(d.via)}`);
   }
-  for (const c of it.conditional_on || []) parts.push(`conditional on <a href="${itemUrl("entry", c)}">${esc(c)}</a>`);
-  if (it.supersedes) parts.push(`supersedes <a href="${itemUrl("entry", it.supersedes)}">${esc(it.supersedes)}</a>`);
+  for (const c of it.conditional_on || []) parts.push(`conditional on <a href="${itemUrl(c)}">${esc(c)}</a>`);
+  if (it.supersedes) parts.push(`supersedes <a href="${itemUrl(it.supersedes)}">${esc(it.supersedes)}</a>`);
   return parts.length ? `<ul>${parts.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
 }
-
-const TEX_ACCENTS = { "ä": '{\\"a}', "ö": '{\\"o}', "ü": '{\\"u}', "Ä": '{\\"A}', "Ö": '{\\"O}', "Ü": '{\\"U}',
-  "ß": "{\\ss}", "é": "{\\'e}", "è": "{\\`e}", "ø": "{\\o}", "Ø": "{\\O}", "å": "{\\aa}", "–": "--", "—": "---" };
-const TEX_SYMBOLS = [[/A¹/g, "$\\mathbb{A}^1$"], [/P¹/g, "$\\mathbb{P}^1$"], [/¹/g, "$^1$"], [/²/g, "$^2$"], [/∖/g, "$\\smallsetminus$"]];
-/** Text for a BibTeX field: accents as TeX, a few Unicode symbols as math, $...$ left alone. */
-function bibText(s) {
-  let out = String(s);
-  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, to);
-  return out.replace(/[äöüÄÖÜßéèøØå–—]/g, (c) => TEX_ACCENTS[c]);
-}
-const bibAuthors = (names) => names.map((n) => bibText(n)).join(" and ");
-
-/** BibTeX for one reference of the atlas. */
-function refBibtex(r) {
-  const f = [];
-  const add = (k, v) => { if (v) f.push(`  ${k.padEnd(13)}= {${v}},`); };
-  add("author", bibAuthors(r.authors));
-  add("title", `{${bibText(r.title)}}`);
-  if (r.type === "article") { add("journal", bibText(r.venue)); add("volume", r.volume); add("pages", r.pages ? r.pages.replace("–", "--") : ""); }
-  if (r.type === "book") { add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue)); add("volume", r.volume); }
-  add("year", String(r.year));
-  add("doi", r.doi);
-  if (r.arxiv) { add("eprint", r.arxiv); add("archiveprefix", "arXiv"); }
-  if (r.url && !r.doi && !r.arxiv) add("url", r.url);
-  const type = { article: "article", book: "book" }[r.type] || "misc";
-  return `@${type}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
-}
-
-/** BibTeX for the atlas page of an item: who curates it, what, where, when. No note field. */
-function itemBibtex(it, kind) {
-  const month = VDATE ? ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][Number(VDATE.slice(5, 7)) - 1] : "";
-  return `@misc{spheres:${it.id},
-  author       = {${bibText(env.SITE_AUTHOR)}},
-  title        = {{${bibText(it.title)}}},
-  howpublished = {Unstable Motivic Homotopy Atlas, \\url{${ORIGIN}${itemUrl(kind, it.id)}}},
-  year         = {${(VDATE || "2026").slice(0, 4)}},${month ? `\n  month        = ${month},` : ""}
-}`.replace(/,\n}$/, "\n}");
-}
-
-function citeBox(it, kind) {
-  const cits = (it.citations || []).filter((c) => refs[c.ref]);
-  const keys = [...new Set(cits.map((c) => c.ref))];
-  const citeCmds = cits.map((c) => `\\cite${c.locator ? `[${c.locator}]` : ""}{${c.ref}}`).join("\n");
-  const srcBib = keys.map((k) => refBibtex(refs[k])).join("\n\n");
-  return `<h2>How to cite</h2>
-<p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is.${keys.length ? "" : " This item has no source yet."}</p>
-${cits.some((c) => /^ms\b/.test(c.locator || "")) ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its chapters 5–7 are chapters 6–8 (see the note under <a href="/refs/#ref-Morel2012">References</a>).</p>` : ""}
-${keys.length ? `<pre id="cite-${it.id}">${esc(citeCmds)}</pre><pre id="srcbib-${it.id}">${esc(srcBib)}</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>` : ""}
-<p>To point readers to this page of the atlas as well:</p>
-<pre id="bib-${it.id}">${esc(itemBibtex(it, kind))}</pre><p><button type="button" data-copy="bib-${it.id}" hidden>Copy BibTeX of this page</button></p>`;
-}
+const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind}</p>`;
+const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "");
 
 for (const e of B.entries) {
-  const c = e.coords;
+  const a = atlases[e.atlas];
   const lean = e.lean || { status: "none" };
   const leanBox = lean.status === "none" ? "<p>No Lean statement for this entry.</p>" :
     `<dl class="facts"><dt>Status</dt><dd>${esc(lean.status)}${lean.audit ? ` (audit: ${esc(lean.audit.classification)})` : ""}</dd><dt>File</dt><dd><code>${esc(lean.file)}</code></dd>` +
     `<dt>Declaration</dt><dd><code>${esc(lean.declaration)}</code></dd><dt>Missing mathlib notions</dt><dd>${(lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") || "none"}</dd></dl>` +
     (lean.stub ? `<pre id="lean-${e.id}">${esc(lean.stub)}</pre><p><button type="button" data-copy="lean-${e.id}" hidden>Copy stub</button></p>` : "");
-  const body = `<p class="legend"><a href="/s/${e.target.p}-${e.target.q}/">${tex(`S^{${e.target.p},${e.target.q}}`, false, "crumb")}</a> › entry</p>
+  const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${im.qualifier ? ` (${esc(im.qualifier)})` : ""}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
+  const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
-<p>${tex(`${piTex(e.source.a, e.source.b, e.target.p, e.target.q)},\\quad S^{${e.target.p},${e.target.q}}${sphereAlias(e.target.p, e.target.q)}`, false, e.id)}</p>
+<p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
 <p>${statusBadge(e.status)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
 ${valueBlock(e, e.rendered)}
-<dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>k = ${c.k}, t = ${c.t}, m = ${c.m} (s = ${c.s}, weight ${c.w})</dd>
-<dt>Group</dt><dd>${esc(e.group_kind.replace("_", " "))}</dd><dt>Added</dt><dd>${esc(e.added)}</dd>
-${e.verification.note ? `<dt>Verification note</dt><dd>${inline(e.verification.note, e.id)}</dd>` : ""}</dl>
+<dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${Object.entries(e.coords).map(([k, x]) => `${k} = ${x}`).join(", ")}</dd>
+<dt>Group</dt><dd>${esc(e.group_kind.replace("_", " "))}</dd><dt>Added</dt><dd>${esc(e.added)}</dd>${verifNote(e)}</dl>
 <h2>Statement</h2><p>${inline(e.statement, e.id)}</p>
 ${e.sketch ? `<h2>Sketch</h2><p>${inline(e.sketch, e.id)}</p>` : ""}
 ${relatedList(e)}
 <h2>Citations</h2>${citeList(e.citations, e.id)}
 <h2>Techniques</h2>${techList(e.techniques)}
-<h2>What it says downstream</h2>${implicationCards(e)}
+<h2>In the other atlases</h2>
+${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
+${linksHtml(e.links, e.id)}
 <h2>Lean roadmap</h2>${leanBox}
-${citeBox(e, "entry")}`;
-  page(`/e/${e.id}/`, { title: titlePlain(e), description: `${titlePlain(e)}: ${e.rendered.plain}. ${STATUS_LABEL[e.status]}, with sources.`, body, script: true });
+${citeBox(e)}`;
+  page(`${atlasPath(e.atlas)}e/${e.id}/`, { title: titlePlain(e), description: `${titlePlain(e)}: ${e.rendered.plain}. ${STATUS_LABEL[e.status]}, with sources.`, body, script: true });
 }
 
 for (const f of B.families) {
-  const cellsBySphere = {};
-  for (const c of f.cells) (cellsBySphere[`${c.p}-${c.q}`] ??= []).push(c);
-  const body = `<p class="legend">family</p><h1>${titleHtml(f)}</h1>
+  const a = atlases[f.atlas];
+  const byPage = {};
+  for (const c of f.cells) (byPage[c.page] ??= []).push(c);
+  const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
+  const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
 <p>${statusBadge(f.status)} ${verifBadge(f.verification)} <span class="badge">${esc(f.level)}</span></p>
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
-<dt>Cells</dt><dd>${tex(`\\pi_{${f.source.a},\\,${f.source.b}}(S^{${f.target.p},\\,${f.target.q}})`.replace(/\*/g, "\\cdot "), false, f.id)}</dd>
-<dt>Base</dt><dd>${baseFacts(f)}</dd>
-${f.verification.note ? `<dt>Verification note</dt><dd>${inline(f.verification.note, f.id)}</dd>` : ""}</dl>
-<h2>Statement</h2><p>${inline(f.statement, f.id)}</p>
-${f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : ""}
-<h2>Citations</h2>${citeList(f.citations, f.id)}
-<h2>Techniques</h2>${techList(f.techniques)}
-<h2>Cells in the display window (${f.cells.length})</h2>
-<div class="tablewrap"><table><thead><tr><th>Sphere</th><th>Cells</th></tr></thead><tbody>${Object.entries(cellsBySphere).map(([k, cs]) => {
-    const [p, q] = k.split("-");
-    return `<tr><td><a href="/s/${k}/">${tex(`S^{${p},${q}}`, false, f.id)}</a></td><td>${cs.map((c) => `${tex(`\\pi_{${c.a},${c.b}}`, false, f.id)} ${tex(`=${c.latex}`, false, f.id)}`).join("; ")}</td></tr>`;
-  }).join("")}</tbody></table></div>
-${citeBox(f, "family")}`;
-  page(`/f/${f.id}/`, { title: titlePlain(f), description: `${titlePlain(f)}: a parameterized result in the motivic sphere atlas.`, body, script: true });
+<dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
+<dt>Base</dt><dd>${baseFacts(f)}</dd>${verifNote(f)}</dl>
+<h2>Statement</h2><p>${inline(f.statement, f.id)}</p>${f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : ""}
+<h2>Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}
+<h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>${Object.entries(byPage).map(([pk, cs]) =>
+    `<tr><td><a href="${pageUrl(f.atlas, pk)}">${a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)}</a></td><td>${cs.map((c) =>
+      `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+${citeBox(f)}`;
+  page(`${atlasPath(f.atlas)}f/${f.id}/`, { title: titlePlain(f), description: `${titlePlain(f)}: a parameterized result in the ${SITE}.`, body, script: true });
+}
+
+for (const t of B.tables) {
+  const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
+<p>${statusBadge(t.status)} ${verifBadge(t.verification)}</p>
+<dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
+<h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
+<h2>Citations</h2>${citeList(t.citations, t.id)}
+<h2>Values</h2><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
+    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td></tr>`).join("")}</tbody></table></div>
+${citeBox(t)}`;
+  page(`${atlasPath(t.atlas)}t/${t.id}/`, { title: titlePlain(t), description: `${titlePlain(t)}: published values in the ${SITE}.`, body, script: true });
 }
 
 for (const r of B.rules) {
-  const body = `<p class="legend">rule (${esc(r.kind)})</p><h1>${titleHtml(r)}</h1>
+  const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>
-<dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(`S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
-<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>
-${r.verification.note ? `<dt>Verification note</dt><dd>${inline(r.verification.note, r.id)}</dd>` : ""}</dl>
+<dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
+<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
-<h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}${citeBox(r, "rule")}`;
-  page(`/r/${r.id}/`, { title: titlePlain(r), description: `${titlePlain(r)}: a rule of the motivic sphere atlas.`, body, script: true });
+<h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}${citeBox(r)}`;
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { title: titlePlain(r), description: `${titlePlain(r)}: a rule of the ${SITE}.`, body, script: true });
 }
 
-// ---------- techniques ----------
-const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
-page("/techniques/", {
-  title: "Techniques", description: "Techniques used in the atlas, grouped by category, with how often each is used.",
-  body: `<h1>Techniques</h1><p class="lede">Select techniques in the explorer to highlight the cells that use them.</p>` +
-    V.technique_categories.map((cat) => {
-      const ts = V.techniques.filter((t) => t.category === cat.id);
-      if (!ts.length) return "";
-      return `<h2>${esc(cat.label)}</h2><ul>${ts.map((t) => {
-        const u = usesOf(t.id);
-        return `<li><a href="/techniques/${t.id}/">${esc(t.label)}</a>: ${u.length} result${u.length === 1 ? "" : "s"} (${u.filter(([, it]) => it.tp.includes(t.id)).length} primary)</li>`;
-      }).join("")}</ul>`;
-    }).join(""),
-});
-for (const t of V.techniques) {
-  const u = usesOf(t.id);
-  page(`/techniques/${t.id}/`, {
-    title: t.label, description: `${t.label}: where this technique is used in the motivic sphere atlas.`,
-    body: `<p class="legend"><a href="/techniques/">Techniques</a> › ${esc(V.technique_categories.find((c) => c.id === t.category).label)}</p><h1>${esc(t.label)}</h1>` +
-      `${t.description ? `<p>${inline(t.description, t.id)}</p>` : ""}${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
-      `<p><a href="/?tech=${t.id}&amp;hl=contrib">Highlight in the explorer</a></p>` +
-      `<h2>Used by (${u.length})</h2><ul>${u.map(([id, it]) => `<li><a href="${it.url}">${esc(it.title)}</a> <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
-  });
-}
-
-// ---------- references ----------
-const citedBy = {};
-const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??= new Set()).add(id); });
-for (const it of [...B.entries, ...B.families, ...B.rules]) {
-  noteCite(it.citations, it.id);
-  (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
-}
-page("/refs/", {
-  title: "References", description: "The literature cited by the atlas, with the results that cite each source.",
-  body: `<h1>References</h1><p class="lede">Locators marked “ms” refer to the author’s manuscript of Morel’s book; see the note there.</p><ol>${B.references.map((r) => {
-    const by = [...(citedBy[r.id] || [])].sort();
-    return `<li id="ref-${r.id}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${titleHtml(r)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}` +
-      `${by.length ? `<br>Cited by: ${by.map((id) => `<a href="${allItems[id].url}">${esc(id)}</a>`).join(", ")}` : ""}</li>`;
-  }).join("")}</ol>`,
+// ---------- home ----------
+const mapsFrom = {};
+for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
+page("/", {
+  title: "Atlases", description: "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.",
+  body: `<h1>${SITE}</h1>
+<p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
+<div class="cards atlases">${B.atlases.map((a) => `<div class="card"><h2><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h2><p>${inline(a.description || "", a.id)}</p>
+<p class="legend">${B.counts.per_atlas[a.id] || 0} results · ${a.pages.reduce((n, p) => n + p.cells.length, 0)} cells shown${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
+${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
+<h2>Two roadmaps</h2>
+<ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the other atlases say about them.</li>
+<li><a href="/lean/">Formalization</a>: proved statements as Lean stubs, and the mathlib notions they need.</li></ul>
+<p>Start with the <a href="/conventions/">conventions</a> before comparing with a paper; indexing differs across the literature.</p>`,
 });
 
-// ---------- projection ----------
-const KIND_LABEL = { classical_unstable: "Classical unstable homotopy groups", c2_equivariant: "C₂-equivariant groups", etale: "Étale realizations", motivic_stable: "Motivic stable stems" };
-const projByKind = {};
-for (const pr of B.projection) (projByKind[pr.kind] ??= []).push(pr);
-page("/projection/", {
-  title: "Projection", description: "From classical, real, C2-equivariant and stable homotopy groups back to the motivic results that map to them.",
-  body: `<h1>What motivic knowledge says here</h1><p class="lede">Each group below receives a realization or stabilization map from a catalogued motivic result. Complex realization sees the topological stem $k$, real realization the Milnor–Witt stem $m$.</p>`.replace(/\$([^$]+)\$/g, (_m, x) => tex(x, false, "projection")) +
-    Object.entries(projByKind).map(([kind, list]) => `<h2>${KIND_LABEL[kind]}</h2><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Motivic sources</th></tr></thead><tbody>${list.map((pr) => {
-      const t = pr.target ? targetsById[pr.target] : null;
-      return `<tr><td>${tex(pr.group_latex, false, "projection")}</td><td>${t ? tex(t.value_latex, false, "projection") + citeList(t.citations, t.id) : "not recorded"}</td><td><ul>${pr.sources.map((s) => {
-        const e = entries[s.entry];
-        return `<li><a href="/e/${s.entry}/">${tex(piTex(e.source.a, e.source.b, e.target.p, e.target.q), false, "projection")}</a> by ${esc(V.realizations.find((r) => r.id === s.realization).label.toLowerCase())}${s.at_base ? ` over ${baseLabel(s.at_base)}` : ""}: <strong>${MAP_LABEL[s.map]}</strong></li>`;
-      }).join("")}</ul></td></tr>`;
-    }).join("")}</tbody></table></div>`).join(""),
+// ---------- maps ----------
+page("/maps/", {
+  title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
+  body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value.</p>
+<div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}</td></tr>`).join("")}</tbody></table></div>`,
+});
+
+// ---------- open problems ----------
+const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status));
+const openByAtlas = {};
+for (const c of B.open_cells) (openByAtlas[c.atlas] ??= []).push(c);
+page("/open/", {
+  title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
+  body: `<h1>Open problems</h1><p class="lede">Conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
+<h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a> ${statusBadge(it.status)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
+<h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Base</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
+    `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${baseLabel(c.base)}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
 });
 
 // ---------- lean ----------
 const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
 page("/lean/", {
-  title: "Lean roadmap", description: "Which notions mathlib would need for the atlas's statements, and the status of each Lean stub.",
-  body: `<h1>Lean roadmap</h1><p class="lede">mathlib has no A¹-homotopy theory yet. Each Lean stub states an atlas entry against opaque placeholders, with the proof left as <code>sorry</code>; nothing here is “proved in Lean” while it depends on a placeholder. The useful output is the list of notions a formalization would need first.</p>` +
-    `<h2>Missing notions, by number of entries that need them</h2><div class="tablewrap"><table><thead><tr><th>Notion</th><th>Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><td><code>${esc(t)}</code></td><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => `<a href="/e/${e.id}/">${esc(e.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>` +
-    `<h2>Stubs</h2><div class="tablewrap"><table><thead><tr><th>Entry</th><th>Status</th><th>File</th></tr></thead><tbody>${leanEntries.map((e) => `<tr><td><a href="/e/${e.id}/">${titleHtml(e)}</a></td><td>${esc(e.lean.status)}${e.lean.audit ? ` (${esc(e.lean.audit.classification)})` : ""}</td><td><code>${esc(e.lean.file)}</code></td></tr>`).join("")}</tbody></table></div>`,
+  title: "Formalization roadmap", description: "Which notions mathlib would need for the atlas's statements, and the status of each Lean stub.",
+  body: `<h1>Formalization roadmap</h1><p class="lede">mathlib has no 𝔸¹-homotopy theory yet. Each Lean stub states an atlas entry against opaque placeholders, with the proof left as <code>sorry</code>; nothing here is “proved in Lean” while it depends on a placeholder. The useful output is the list of notions a formalization would need first. Statements of the classical atlases are the next candidates, since mathlib has homotopy groups.</p>
+<h2>Missing notions, by number of entries that need them</h2><div class="tablewrap"><table><thead><tr><th>Notion</th><th>Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><td><code>${esc(t)}</code></td><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => `<a href="${itemUrl(e.id)}">${esc(e.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+<h2>Stubs</h2><div class="tablewrap"><table><thead><tr><th>Entry</th><th>Status</th><th>File</th></tr></thead><tbody>${leanEntries.map((e) => `<tr><td><a href="${itemUrl(e.id)}">${titleHtml(e)}</a></td><td>${esc(e.lean.status)}${e.lean.audit ? ` (${esc(e.lean.audit.classification)})` : ""}</td><td><code>${esc(e.lean.file)}</code></td></tr>`).join("")}</tbody></table></div>`,
+});
+
+// ---------- techniques, references ----------
+const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
+page("/techniques/", {
+  title: "Techniques", description: "Techniques used in the atlases, grouped by category.",
+  body: `<h1>Techniques</h1><p class="lede">Select techniques in an explorer to highlight the cells that use them.</p>` + V.technique_categories.map((cat) => {
+    const ts = V.techniques.filter((t) => t.category === cat.id);
+    return ts.length ? `<h2>${esc(cat.label)}</h2><ul>${ts.map((t) => { const u = usesOf(t.id); return `<li><a href="/techniques/${t.id}/">${esc(t.label)}</a>: ${u.length} result${u.length === 1 ? "" : "s"} (${u.filter(([, it]) => it.tp.includes(t.id)).length} primary)</li>`; }).join("")}</ul>` : "";
+  }).join(""),
+});
+for (const t of V.techniques) {
+  const u = usesOf(t.id);
+  page(`/techniques/${t.id}/`, {
+    title: t.label, description: `${t.label}: where this technique is used in the ${SITE}.`,
+    body: `<p class="legend"><a href="/techniques/">Techniques</a> › ${esc(V.technique_categories.find((c) => c.id === t.category).label)}</p><h1>${esc(t.label)}</h1>` +
+      `${t.description ? `<p>${inline(t.description, t.id)}</p>` : ""}${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
+      `<h2>Used by (${u.length})</h2><ul>${u.map(([id, it]) => `<li><a href="${it.url}">${esc(it.title)}</a> <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
+  });
+}
+const citedBy = {};
+const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??= new Set()).add(id); });
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
+  noteCite(it.citations, it.id);
+  (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
+}
+page("/refs/", {
+  title: "References", description: "The literature cited by the atlases, with the results that cite each source.",
+  body: `<h1>References</h1><ol>${B.references.map((r) => {
+    const by = [...(citedBy[r.id] || [])].sort().filter((id) => itemUrl(id));
+    return `<li id="ref-${r.id}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
+      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => `<a href="${itemUrl(id)}">${esc(id)}</a>`).join(", ")}` : ""}</li>`;
+  }).join("")}</ol>`,
 });
 
 // ---------- text pages ----------
 const textVars = {
-  conventions_version: 1, contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
+  contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
-  entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, commit: VERSION, date: VDATE,
+  entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
+  map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE,
 };
-for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation used throughout the atlas."],
-  ["about", "About", "What the atlas is, how it is made and checked, licences."],
-  ["impressum", "Impressum", "Legal notice of the atlas."], ["privacy", "Privacy", "No cookies, no tracking, no storage, no access logs."]]) {
-  const md = readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8");
-  page(`/${slug}/`, { title, description: desc, body: blocks(md, slug, textVars), narrow: true });
+for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas."],
+  ["about", "About", "What the Atlas of Spheres is, how it is made and checked, licences."],
+  ["impressum", "Impressum", "Legal notice."], ["privacy", "Privacy", "No cookies, no tracking, no storage, no access logs."]]) {
+  page(`/${slug}/`, { title, description: desc, body: blocks(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8"), slug, textVars), narrow: true });
 }
-const notFound = `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">explorer</a> or the <a href="/refs/">references</a>.</p>`;
 
 // ---------- write ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const [path, html] of pages) {
-  const dir = join(OUT, path);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), html);
+  mkdirSync(join(OUT, path), { recursive: true });
+  writeFileSync(join(OUT, path, "index.html"), html);
 }
-page("/404/", { title: "Not found", description: "Page not found.", body: notFound, narrow: true });
+page("/404/", { title: "Not found", description: "Page not found.", body: `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a href="/refs/">references</a>.</p>`, narrow: true });
 writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
@@ -530,9 +556,9 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   if (/__[A-Z_]+__|\{\{\w+\}\}/.test(html)) problems.push(`${relative(OUT, f)}: unfilled placeholder`);
   if (/&lt;\/?(br|p|a|em|strong|code|div|span|ul|li)\b/.test(html)) problems.push(`${relative(OUT, f)}: escaped HTML tag visible as text`);
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
-    const target = m[1];
-    const ok = existsSync(join(OUT, target)) && (statSync(join(OUT, target)).isFile() || existsSync(join(OUT, target, "index.html")));
-    if (!ok) problems.push(`${relative(OUT, f)}: broken link ${target}`);
+    const t = m[1];
+    const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
+    if (!ok) problems.push(`${relative(OUT, f)}: broken link ${t}`);
   }
   if (/<script(?![^>]*(type="module" src="\/assets\/app\.js"|type="application\/json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
   if (/\son[a-z]+=/i.test(html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, ""))) problems.push(`${relative(OUT, f)}: inline event handler`);
