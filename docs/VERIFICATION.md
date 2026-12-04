@@ -674,3 +674,17 @@ and (2) (see E-01); Theorem 7.2.1 (already in the atlas as `abh_first_stem_punct
 The atlas's step: $S^{(n-1+i)+n\alpha}$ is $(n-2+i)$-connected, so for $i=1$ its $\pi_n$ is $\KMW_{n}$ (`morel_line`) and for
 $i\geq2$ it is $0$ (`morel_vanishing`); read literally the conjecture is false there. The family now covers $i=0$ only; that
 $\pi_{n+i}$ was meant is the atlas's guess, stated as such in the item.
+
+## Log, 2026-12-04 (Claude, lane G: Ananyevskiy–Levine–Panin, the η-inverted sphere rationally)
+
+Read in arXiv 1504.04860v1 (19 Apr 2015, the only version); pp. 2 and 10 on page images (130 dpi), p. 9 in the text
+layer (LaTeX, clean).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ananyevskiy–Levine–Panin (v1) | Introduction, Theorem and Remark, p. 2 | $\pi_n(\mathbb{S}^-_k)_*$ torsion for $n>0$; with Cisinski–Déglise, $\pi_n(\mathbb{S}_k)_q:=\pi_{n+q,q}(\mathbb{S}_k)$ torsion for $n>0$, $q\ge0$; $\mathbb{S}_k[1/2]=\mathbb{S}^+\oplus\mathbb{S}^-$, $\mathbb{S}^-=\mathbb{S}_k[1/2,\eta^{-1}]$, $\mathbb{S}^+_{\mathbb{Q}}$ rational motivic cohomology | note `motivic_serre_finiteness` |
+| ALP (v1) | Theorem 5, p. 9 | $\mathbb{S}[\eta^{-1}]_{\mathbb{Q}}\to EM(W_{\mathbb{Q}})$ is an isomorphism | same |
+| ALP (v1) | Theorem 6 and proof, Remark 5, pp. 9–10 | $\pi_{a,b}(\mathbb{S}^-_k)$ torsion for $a\ne b$; $\pi_n(\mathbb{S}_k)_q$ torsion for $n\ne0$, $q\ge0$; for $0>a>b$, $\pi_{a,b}(\mathbb{S}_k)_{\mathbb{Q}}=H^{-a}(-,\mathbb{Q}(-b))$, nonzero for $k$ of characteristic $0$; $\pi_{a,b}(\mathbb{S}_k)=0$ for $a<b$ (Morel) | same |
+
+Not entered: the rational η-inverted values themselves ($\pi_{a,b}(\mathbb{1}[\eta^{-1}])_{\mathbb{Q}}=0$ for $a\ne b$,
+$W_{\mathbb{Q}}$ for $a=b$): no localization marker for η-inversion or rationalization exists (see notes.md).

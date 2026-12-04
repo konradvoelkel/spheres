@@ -67,6 +67,9 @@
   Theorem 3.2.1): over a field of characteristic $0$ the first Milnor–Witt stem of $S^{s+d,d}$, $s\geq4$, $d\geq2$, is an extension
   of $\GWsh^{d-r}_{d+1-r}$ by $\KM_{d+2-r}/24$ for $d-3\leq r\leq d+2$ (`abh_first_stem_suspended`, 137 cells).
 - Asok–Wickelgren–Williams's Conjecture 5.2.10 (`aww_punctured_first_stem_conjecture`) restricted to $i=0$: printed as $\pi_n(S^{(n-1+i)+n\alpha})$ for all $i\geq0$, it contradicts Morel's connectivity and his computation of the first stem for $i\geq1$ (found by lane E's cross-check).
+- Ananyevskiy, Levine and Panin, *Witt sheaves and the η-inverted sphere spectrum* (arXiv 1504.04860v1), read: a note
+  "Torsion off the zero line — motivic Serre finiteness" on the motivic stable stems (torsion for Milnor–Witt stem ≠ 0 and
+  weight ≥ 0; rationally the η-inverted sphere is the Witt sheaf; non-torsion for 0 > s > w in characteristic 0).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

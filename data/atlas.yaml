@@ -1165,6 +1165,22 @@ references:
       Read as arXiv v1 (12 Feb 2020; the manuscript is dated March 2007), journal reference as on the arXiv record, the
       published version was not checked. §1 states the bijective range of the equivariant suspension map for finite based
       $G$-CW-complexes, attributed to Hauschild (not read).
+  - id: AnanyevskiyLevinePanin2017
+    type: article
+    authors: [Alexey Ananyevskiy, Marc Levine, Ivan Panin]
+    title: Witt sheaves and the $\eta$-inverted sphere spectrum
+    year: 2017
+    venue: Journal of Topology
+    arxiv: '1504.04860'
+    doi: 10.1112/topo.12015
+    note: >-
+      Read as arXiv v1 (19 Apr 2015), the only version, pp. 1–2 and 9–10. Theorem 5: $\mathbb{S}[\eta^{-1}]_{\mathbb{Q}}\to
+      EM(W_{\mathbb{Q}})$ is an isomorphism, so the rational $\eta$-inverted sphere is the rational Witt sheaf on the zero
+      line. Theorem 6 (motivic Serre finiteness): $\pi_{a,b}(\mathbb{S}^-_k)$ is torsion for $a\neq b$, and
+      $\pi_{n+q,q}(\mathbb{S}_k)$ is torsion for $n\neq0$, $q\geq0$. Remark 5: for $0>a>b$ the rational sheaf is rational
+      motivic cohomology $H^{-a}(-,\mathbb{Q}(-b))$, nonzero over fields of characteristic $0$. Their $\pi_{a,b}$ is the
+      atlas's $\pi_{s,w}$ ($\mathbb{P}^1=S^{2,1}$, $\eta\in\pi_{1,1}$). The DOI is from the arXiv record; journal, year and
+      volume (J. Topol. 10, 2017, as in the lead file) were not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4926,3 +4942,34 @@ notes:
         Groups 2-completed in the source. The $\mathbb{Z}$ summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of
         $\eta^k=\rho^i\alpha$ as a class in stem $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1,
         $k=4$). Landweber's and Bredon's papers were not read.
+  - id: motivic_serre_finiteness
+    kind: interpretation
+    title: Torsion off the zero line — motivic Serre finiteness
+    text: >-
+      Serre showed that the classical stable stems are finite in positive degree. Ananyevskiy, Levine and Panin prove a
+      motivic analogue over any field: the sheaf $\pi_{s,w}(\mathbb{1})$ is torsion whenever the Milnor–Witt stem $s-w$ is
+      nonzero and $w\ge0$. Rationally, after inverting 2, the sphere splits into a plus part, rational motivic cohomology
+      (Cisinski–Déglise, as they cite it), and a minus part, the $\eta$-inverted sphere; they show that the rational
+      $\eta$-inverted sphere is the Witt sheaf $W\otimes\mathbb{Q}$ on the zero line and nothing else. Off the zero line only
+      motivic cohomology $H^{-s}(-,\mathbb{Q}(-w))$ survives rationally, and it vanishes for $w>0$, and for $w=0$, $s\neq0$.
+      For $0>s>w$ it does not vanish over fields of characteristic $0$ (number fields are their example): there the groups
+      are not torsion. Below the zero line, $s<w$, everything vanishes (Morel).
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 2, w: 1}}
+      - {atlas: motivic_stable, source: {s: 3, w: 2}}
+      - {atlas: motivic_stable, source: {s: -1, w: -2}}
+      - {atlas: motivic_stable, source: {s: -2, w: -3}}
+    citations:
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Introduction, Theorem and the Remark after it (v1, p. 2): torsion for n > 0 as long as q ≥ 0; S[1/2] = S⁺ ⊕ S⁻, S⁻ = S[1/2, η⁻¹]'}
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 5 (v1, p. 9): S[η⁻¹]_Q ≅ EM(W_Q)'}
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 6 and its proof; Remark 5 (v1, pp. 9–10): torsion for a ≠ b, b ≥ 0; for 0 > a > b nonzero in characteristic 0; zero for a < b'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv 1504.04860v1 on the page images of pp. 2 and 10 (and p. 9 in the text layer). The translation of
+        their $\pi_{a,b}$, $\pi_n(\mathbb{S})_q=\pi_{n+q,q}$ into the atlas's $\pi_{s,w}$ and Milnor–Witt stem $s-w$ is the
+        atlas's; the choice of example cells is the atlas's. Statements are about sheaves over a field $k$; Remark 5's
+        non-vanishing is stated for $k$ of characteristic $0$.
