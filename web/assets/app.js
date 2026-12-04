@@ -269,6 +269,7 @@ function initGrid(D) {
           s.dataset.status = c[3];
           s.dataset.origin = c[4];
           s.innerHTML = P.html[c[2]];
+          if (c[6]) { const lz = document.createElement("span"); lz.className = "loc"; lz.textContent = c[6]; s.append(lz); }
           const gl = document.createElement("span");
           gl.className = "glyph";
           gl.textContent = (c[4] === "transport" ? "↔" : "") + GLYPH[c[3]];
@@ -388,12 +389,20 @@ function initGrid(D) {
     if (tc) btn.classList.add(tc);
     if (!visible(v, s)) btn.classList.add("filtered");
     btn.innerHTML = D.html[v.h];
+    if (v.lz) {
+      const lz = document.createElement("span");
+      lz.className = "loc";
+      lz.setAttribute("aria-hidden", "true");
+      lz.title = v.lz.w;
+      lz.textContent = v.lz.m;
+      btn.append(lz);
+    }
     const g = document.createElement("span");
     g.className = "glyph";
     g.setAttribute("aria-hidden", "true");
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
@@ -429,6 +438,7 @@ function initGrid(D) {
     if (v) {
       const item = D.items[v.i] || {};
       row("Value", D.html[v.h], true);
+      if (v.lz) row("Localized", v.lz.w + (v.lzn ? `. ${v.lzn}` : ""));
       if (v.fallback) row("Note", "No value on sections recorded; this is the sheaf.");
       if (v.d && DERIVED[v.d]) row("Derived", DERIVED[v.d]);
       row("Base", D.baseLabels[st.base]);

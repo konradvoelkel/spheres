@@ -60,6 +60,7 @@ def grow(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
         st.builds(T.Ext, child, child),
         st.builds(T.Quot, child, modulus),
         st.builds(T.Pow, child, st.integers(min_value=0, max_value=3)),
+        st.builds(T.Compl, child),
     )
 
 
@@ -67,13 +68,14 @@ terms = st.recursive(ATOMS, grow, max_leaves=8)
 
 
 def grow_split(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
-    """Sums, quotients and powers: no extensions (`Z . Z/2` is Z or Z + Z/2)."""
+    """Sums, quotients, powers and completions: no extensions (`Z . Z/2` is Z or Z + Z/2)."""
     return st.one_of(
         st.lists(child, min_size=2, max_size=4).map(
             lambda ps: T.Sum(tuple(ps))
         ),
         st.builds(T.Quot, child, modulus),
         st.builds(T.Pow, child, st.integers(min_value=0, max_value=3)),
+        st.builds(T.Compl, child),
     )
 
 
@@ -123,6 +125,25 @@ def test_compare_is_reflexive_and_symmetric(a: T.Term, b: T.Term) -> None:
 @given(known)
 def test_fully_known_terms_are_concrete(t: T.Term) -> None:
     assert T.normalize(t, VOC).concrete
+
+
+@FAST
+@given(terms)
+def test_completing_a_cell_value_is_completing_the_group(t: T.Term) -> None:
+    done = T.complete(t)  # the contract checks that sums keep two parts
+    assert T.normalize(done, VOC) == T.normalize(T.Compl(t), VOC)
+    assert T.complete(done) == done  # completing twice changes nothing
+    assert T.parse(T.render_plain(done, VOC), VOC) == T.canon(done)
+
+
+@FAST
+@given(known)
+def test_completion_keeps_the_prime_powers(t: T.Term) -> None:
+    a, c = T.normalize(t, VOC), T.normalize(T.Compl(t), VOC)
+    assert c.concrete and c.zero == a.zero
+    assert c.rank == 0 and not c.torsion  # nothing integral is left
+    assert c.lrank == a.rank + a.lrank
+    assert c.ltorsion == tuple(sorted(a.torsion + a.ltorsion))
 
 
 @pytest.mark.parametrize(

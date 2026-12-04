@@ -26,7 +26,7 @@ As in Dugger–Isaksen: $S^{p,q}$ is the one-point compactification of $p-q$ cop
 
 ## Étale spheres
 
-$\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a separably closed field of characteristic $\neq\ell$ this is what the étale realization of $S^{p,q}$ gives, with $n=p$. Galois weights over finite fields are not recorded yet.
+$\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a separably closed field of characteristic $\neq\ell$ this is what the étale realization of $S^{p,q}$ gives, with $n=p$. Galois weights over finite fields are not recorded yet. The values are those of the classical atlas, completed: $\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$ (Bousfield–Kan), so $\mathbb{Z}$ becomes $\mathbb{Z}_\ell$ and $\mathbb{Z}/n$ becomes $(\mathbb{Z}/n)^\wedge_\ell$, which is the $\ell$-primary part of $\mathbb{Z}/n$; $\ell$ stays a parameter.
 
 ## Maps
 
@@ -43,7 +43,7 @@ $\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a 
 
 ## Values
 
-$\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KMW_0$, $\W\cong\KMW_{n}$ for $n<0$, $\GWsh^j_i$ Grothendieck–Witt sheaves. $A\mathbin{.}B$ denotes an extension with subobject $A$ and quotient $B$, as in the ATLAS of Finite Groups.
+$\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KMW_0$, $\W\cong\KMW_{n}$ for $n<0$, $\GWsh^j_i$ Grothendieck–Witt sheaves. $A\mathbin{.}B$ denotes an extension with subobject $A$ and quotient $B$, as in the ATLAS of Finite Groups. $\mathbb{Z}_\ell$ are the $\ell$-adic integers and $A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$ the $\ell$-adic completion of a finitely generated group $A$ (plain notation `Z_l`, `(A)^_l`).
 
 ## Status and verification
 
@@ -60,4 +60,4 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 | citation checked | the cited statement was read at the stated locator and says what the entry says |
 | expert reviewed | read by the editor |
 
-Cells carried over from another atlas along a proved isomorphism are marked "↔" and name the map and the source; they take the weaker status and verification of the two.
+Cells carried over from another atlas along a proved isomorphism, or completed along the $\ell$-completion, are marked "↔" and name the map and the source; they take the weaker status and verification of the two.

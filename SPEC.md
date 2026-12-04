@@ -668,8 +668,11 @@ status and verification along it, never silently as values. A conjecture is chec
   verification, many cells) and **map rules** (what a map does on a region, e.g. Freudenthal,
   Dugger–Isaksen). Entry implications are `{via: <map>, property, qualifier}`.
 - **Transport**: one pass along proved, unqualified isomorphisms (map rules or entry implications),
-  in both directions, marked "↔" with the weaker status and verification. **W065** reports two cells
-  joined by such an isomorphism that hold different values; symbolic `\pi^s_k` in a value is
+  in both directions, marked "↔" with the weaker status and verification. Then one pass along proved
+  map rules with property `completion` (classical → étale, `bousfield_kan_completion`), forward only: a value
+  $A$ becomes `T.complete(A)` ($\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/n\mapsto(\mathbb{Z}/n)^\wedge_\ell$, summand
+  by summand). **W065** reports two cells joined by such an isomorphism that hold different values, or an
+  étale cell that is not the completion of its classical cell; symbolic `\pi^s_k` in a value is
   resolved against the classical stable atlas before comparing.
 - URLs `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/`;
   `/maps/`, `/open/`, `/lean/`. No redirects from the schema-1 addresses (Konrad: staging only).
@@ -779,6 +782,39 @@ the **original** computation or proof (read there when it can be obtained; other
 locator that gives the attribution), and optionally an **exposition** or a later **confirmation**. An attribution
 taken at second hand says so; it never raises the verification level. Design and implementation: not yet built
 (TODO); the two Toda tables are the first to be brought up to it.
+
+### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
+
+Konrad: "Yes, enter 2-complete values with a note" (ℂ-motivic and $C_2$-equivariant stems from the Adams
+spectral sequence), as earlier for the values over $\mathbb{F}_q$ with the characteristic inverted. A note alone
+let such a value pass for an integral one (in Lean, in the resolver, in comparisons), so it is marked in the data:
+
+- **Field** `localization` on an entry, table, family or rule, or on a base (`vocabularies.bases`), when every value
+  there is localized: `{kind: completion, at: <prime>}` (the groups of the sphere completed at $p$; the
+  $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2) or
+  `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), with an optional `note`.
+  A candidate is localized when its item or its item's base is. The value is written as the localized group
+  itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
+  localized group vanishes.
+- **Resolver**: a localized candidate ranks below every integral one on the same cell and base, whatever its
+  origin, so it is shown only where no integral value is known; between localized candidates the usual order holds.
+  Transport along an isomorphism keeps the localization; no ℓ-completion is made of a localized value; a cell
+  symbol (`pi^s_k`) is never resolved to a localized value.
+- **Comparison**: the same localization compares as usual; an integral value is completed at $p$ before it is
+  compared with a value completed at $p$ ($\mathbb{Z}\mapsto\mathbb{Z}_p$, $\mathbb{Z}/q$ kept for $q$ a power of $p$
+  and dropped otherwise), so `Z/24` agrees with a 2-complete `Z/8` and disagrees with `Z/4` (**W068**). Different
+  localizations, an inverted characteristic (the prime is the base's, not a number), free text or opaque summands
+  are not compared. An integral vanishing rule still applies to a localized value (0 localizes to 0); a localized
+  one does not apply to integral values.
+- **Lean**: a localized item has no statement (its values are not those of the integral groups the placeholders
+  name); `lean.py` lists it as skipped.
+- **Grid**: the cell shows a small mark at the bottom left, `∧₂` (completed at 2) or `[1/p]` (characteristic
+  inverted), explained in the legend, in the cell's label for screen readers, in the drawer ("Localized") and on
+  the item's page next to its base.
+- **Validator**: **E034** a misplaced localization (completion at a number that is not a prime; given on an item
+  whose base is localized already; a base specializing one with another localization), **E035** `Z_p` in a value
+  of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
+  Two explicit values on one cell and base are a conflict (E060) only when their localizations agree.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
@@ -943,8 +979,8 @@ term   := sum
 sum    := ext ("+" ext)*              direct sum
 ext    := quot ("." quot)*            extension "A . B": 0 → A → X → B → 0 (not an isomorphism)
 quot   := power ("/" n)*              A/n = A ⊗ ℤ/n, so Z/24 is ℤ/24 and K^M_3/2 is K^M_3/2
-power  := "(" term ")" "^" n  |  atom
-atom   := "0" | "Z" | "?" | symbol | "(" term ")"
+power  := "(" term ")" "^" n  |  "(" term ")" "^_l"  |  atom     ^_l: ℓ-adic completion
+atom   := "0" | "Z" | "Z_l" | "Z_" prime | "?" | symbol | "(" term ")"     Z_2: the 2-adic integers
 symbol := a name from vocabularies.symbols, with its indices (integers, or @{expr} in families)
 ```
 
@@ -956,6 +992,17 @@ symbol := a name from vocabularies.symbols, with its indices (integers, or @{exp
   of `classical_stable`, `stable pi_{a,b}` cell `(a,b)` of `motivic_stable` over the same base;
   comparisons resolve it to that cell's value). In M8 each symbol gets its Lean rendering
   (`lean`, §15.5). E053 reports a broken pattern.
+- **ℓ-adic completion** (étale atlas, 2026-12-04): `(A)^_l` is $A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$ for a finitely
+  generated $A$, rendered `(\mathbb{Z}/24)^\wedge_\ell`; `Z_l` is `(Z)^_l`, $\mathbb{Z}_\ell$. The prime $\ell$ is a
+  parameter of the base `l_adic` and is never evaluated, so `(Z/12)^_l` stays as it is. Normal form: completion is
+  additive, $0\mapsto0$, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$ (kept
+  per prime power, so `(Z/12)^_l` equals `(Z/4)^_l + (Z/3)^_l`), idempotent, $\mathbb{Z}_\ell/n=(\mathbb{Z}/n)^\wedge_\ell$;
+  these parts count as concrete (two different forms differ for some $\ell$), and an extension involving them is split
+  only when its quotient is free. In Lean `Z_l` is `ℤ_[ℓ]` and `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]`; ℓ is bound only by
+  the base `l_adic` (or a map into it), elsewhere a completion has no statement.
+- **$p$-adic integers** (2026-12-04): `Z_p` for a concrete prime (`Z_2`, `Z_3`; `Z_4` is an error) is
+  $\mathbb{Z}_p$, rendered `\mathbb{Z}_{2}`, its own summand of the normal form ($\mathbb{Z}_p/n=\mathbb{Z}/p^e$ with
+  $p^e$ the $p$-part of $n$). It belongs only to items completed at $p$ (§13.11, E035) and has no Lean rendering.
 - `?` is the unknown value (open cells). A `plain` that does not parse is kept as free text, gets
   no Lean statement and is compared as text; the validator lists these (W067), so that they
   shrink. (On 2026-12-04 all 185 values parse.)
@@ -1039,6 +1086,9 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
   a placeholder homomorphism; the map's index transform (always affine) is read off `kinds.py`.
+- A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = AtlasMap … x` with
+  `(ℓ : ℕ) [Fact ℓ.Prime]` bound from the target base `l_adic`; over the classical atlas it takes
+  `[Nontrivial (Fin i.toNat)]` so that mathlib's `HomotopyGroup.commGroup` applies ($\pi_0$, $\pi_1$ excluded).
 - No statement (6 of 197 on 2026-12-04): `F^A1(1)` (a sheaf of non-abelian groups), the two
   Spec ℤ entries (the placeholders live over fields), the open family `pi1_s1_gm_open`, and the
   two map rules that hold "after 2-completion".
@@ -1065,7 +1115,8 @@ What this does not do: prove any A¹-homotopy theory; the placeholders stay plac
 ### 15.7 Codes
 
 W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
-(no term). Existing W063/W065 now compare normal forms.
+(no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
+map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
 
 ### 15.8 Order (milestones M5–M9)
 

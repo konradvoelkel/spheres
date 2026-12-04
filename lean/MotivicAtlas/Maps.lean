@@ -191,4 +191,14 @@ theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_iso
 
+-- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:12d5fa2e75afb534
+/-- Atlas map rule `bousfield_kan_completion`: completion for completion.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: completion. See https://spheres.konradvoelkel.com/maps/ -/
+theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n ≥ 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] [Nontrivial (Fin i.toNat)] :
+    ∃ e : TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℤ_[ℓ] ≃+ EtalePi ℓ n.toNat i.toNat, ∀ x : Additive (SpherePi n.toNat i.toNat), e (TensorProduct.tmul ℤ x 1) = (AtlasMap "completion" (Additive (SpherePi n.toNat i.toNat)) (EtalePi ℓ n.toNat i.toNat)) x := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bousfield_kan_completion
+
 end MotivicAtlas.Maps

@@ -10,10 +10,13 @@ import deal
 import pytest
 from atlas import domain
 from atlas import terms as T
+from atlas.kinds import cell_key
 from atlas.loader import load_rt, to_plain
+from atlas.model import Atlas
 from conftest import minimal
 
 ROOT = Path(__file__).resolve().parents[1]
+Table = dict[tuple[Any, ...], dict[str, Any]]
 
 
 @pytest.fixture(scope="module")
@@ -77,3 +80,73 @@ def test_values_are_well_formed_terms(plain: dict[str, Any]) -> None:
     for f in dom.families.values():
         if f.value.term is not None:
             assert T.well_formed(f.value.term, dom.voc)
+
+
+# ---- ℓ-completion: the étale atlas is filled from the classical one ---------------------------
+
+
+@pytest.fixture(scope="module")
+def resolved(plain: dict[str, Any]) -> tuple[Atlas, Table]:
+    A = Atlas(plain)
+    return A, A.resolve(A.candidates())
+
+
+def etale(resolved: tuple[Atlas, Table], n: int, i: int) -> dict[str, Any]:
+    A, table = resolved
+    gv = A.group_value(table, "etale", cell_key({"n": n}, {"i": i}), "l_adic")
+    assert gv is not None, (n, i)
+    return gv
+
+
+def test_completion_fills_an_etale_cell(
+    resolved: tuple[Atlas, Table],
+) -> None:
+    v = etale(resolved, 3, 6)  # π_6(S^3) = Z/12
+    assert v["plain"] == "(Z/12)^_l"
+    assert v["latex"] == r"(\mathbb{Z}/12)^\wedge_\ell"
+    c = v["cand"]
+    assert (c.origin, c.via, c.origin_id) == (
+        "transport",
+        "completion",
+        "bousfield_kan_completion",
+    )
+    assert c.term == T.Compl(T.Quot(T.Int(), 12))
+    assert c.note.startswith("ℓ-completed from ")
+
+
+@pytest.mark.parametrize(
+    ("n", "i", "value"),
+    [
+        (2, 3, "Z_l"),  # π_3(S^2) = Z
+        (4, 7, "Z_l + (Z/12)^_l"),  # π_7(S^4) = Z + Z/12
+        (3, 2, "0"),  # below the diagonal (vanishing rule)
+        (9, 9, "Z_l"),  # π_9(S^9), itself carried over from π^s_0
+        (1, 1, "Z_l"),  # π_1(S^1) = Z
+        (1, 14, "0"),  # the family etale_s1_aspherical
+    ],
+)
+def test_completion_values(
+    n: int, i: int, value: str, resolved: tuple[Atlas, Table]
+) -> None:
+    assert etale(resolved, n, i)["plain"] == value
+
+
+def test_every_etale_cell_in_the_window_has_a_value(
+    resolved: tuple[Atlas, Table],
+) -> None:
+    A, _ = resolved
+    for t, s in A.window("etale"):
+        etale(resolved, t["n"], s["i"])
+
+
+def test_completion_never_goes_backwards(
+    resolved: tuple[Atlas, Table],
+) -> None:
+    _, table = resolved
+    back = [
+        c
+        for slot in table.values()
+        for c in slot["cands"]
+        if c.via == "completion" and c.atlas != "etale"
+    ]
+    assert back == []

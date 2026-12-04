@@ -132,3 +132,104 @@ def test_cell_symbols_resolve_to_their_values(atlas: Atlas) -> None:
     assert compare_values(atlas, a, "", b, "", res) == "equal"
     c = T.parse("Z/2 + Z/12", atlas.voc)
     assert compare_values(atlas, a, "", c, "", res) == "different"
+
+
+# ---- the l-adic completion (étale atlas) -----------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("plain", "latex"),
+    [
+        ("Z_l", r"\mathbb{Z}_\ell"),
+        ("(Z/12)^_l", r"(\mathbb{Z}/12)^\wedge_\ell"),
+        (
+            "(Z/12)^_l + (Z/2)^_l",
+            r"(\mathbb{Z}/12)^\wedge_\ell\oplus(\mathbb{Z}/2)^\wedge_\ell",
+        ),
+        ("((Z/2)^2)^_l", r"((\mathbb{Z}/2)^{2})^\wedge_\ell"),
+        ("Z_l/4", r"\mathbb{Z}_\ell/4"),
+        ("(Z_l)^2", r"(\mathbb{Z}_\ell)^{2}"),
+        ("(GW)^_l", r"(\GW)^\wedge_\ell"),
+    ],
+)
+def test_completions_parse_and_render(
+    plain: str, latex: str, atlas: Atlas
+) -> None:
+    t = T.parse(plain, atlas.voc)
+    assert T.render_plain(t, atlas.voc) == plain
+    assert T.render_latex(t, atlas.voc) == latex
+    assert T.parse(plain.replace(" ", ""), atlas.voc) == t
+
+
+def test_z_l_is_the_completion_of_z(atlas: Atlas) -> None:
+    assert T.parse("Z_l", atlas.voc) == T.Compl(T.Int())
+    assert T.parse("(Z)^_l", atlas.voc) == T.Compl(T.Int())
+
+
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("(0)^_l", "0"),  # 0 -> 0
+        ("(Z)^_l", "Z_l"),  # Z -> Z_l
+        ("(Z/12 + Z/2)^_l", "(Z/12)^_l + (Z/2)^_l"),  # + distributes
+        ("(Z/12)^_l", "(Z/4)^_l + (Z/3)^_l"),  # primary parts
+        ("((Z/2)^2)^_l", "(Z/2)^_l + (Z/2)^_l"),
+        ("((Z/12)^_l)^_l", "(Z/12)^_l"),  # idempotent
+        ("(Z_l + Z/2)^_l", "Z_l + (Z/2)^_l"),
+        ("Z_l/12", "(Z/12)^_l"),  # Z_l (x) Z/n
+        ("(Z/8)^_l/2", "(Z/2)^_l"),
+        ("(K^MW_0)^_l", "(GW)^_l"),
+        ("(GW + Z)^_l", "Z_l + (GW)^_l"),
+        ("Z_l . Z", "Z_l + Z"),  # a free quotient splits
+    ],
+)
+def test_completion_normal_form(a: str, b: str, atlas: Atlas) -> None:
+    assert T.compare(nf(a, atlas), nf(b, atlas)) == "equal"
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "how"),
+    [
+        ("Z_l", "Z", "different"),
+        ("(Z/3)^_l", "0", "different"),  # differs for l = 3
+        ("(Z/3)^_l", "Z/3", "different"),  # differs for l != 3
+        ("(Z/12)^_l", "(Z/4)^_l", "different"),
+        ("(Z/2)^_l + (Z/2)^_l", "(Z/4)^_l", "different"),
+        ("(GW)^_l", "Z_l", "incomparable"),
+        ("Z/2 . Z_l", "Z/2 + Z_l", "incomparable"),  # Z_l is not free
+        ("(?)^_l", "Z_l", "open"),
+    ],
+)
+def test_completion_not_equal(a: str, b: str, how: str, atlas: Atlas) -> None:
+    assert T.compare(nf(a, atlas), nf(b, atlas)) == how
+
+
+def test_completed_parts_are_concrete(atlas: Atlas) -> None:
+    n = nf("Z_l + (Z/24)^_l", atlas)
+    assert n.concrete and not n.zero and not n.integral
+    assert n.lrank == 1 and n.ltorsion == (3, 8)
+    assert nf("(Z/1)^_l", atlas).zero
+
+
+@pytest.mark.parametrize(
+    ("value", "completed"),
+    [
+        ("0", "0"),
+        ("Z", "Z_l"),
+        ("Z/12", "(Z/12)^_l"),
+        ("Z/12 + Z/2", "(Z/12)^_l + (Z/2)^_l"),
+        ("Z + (Z/2)^2", "Z_l + ((Z/2)^2)^_l"),
+        ("(Z/12)^_l", "(Z/12)^_l"),
+        ("?", "?"),
+    ],
+)
+def test_complete_as_written_in_a_cell(
+    value: str, completed: str, atlas: Atlas
+) -> None:
+    t = T.parse(value, atlas.voc)
+    done = T.complete(t)
+    assert T.render_plain(done, atlas.voc) == completed
+    if completed != "?":
+        assert T.normalize(done, atlas.voc) == T.normalize(
+            T.Compl(t), atlas.voc
+        )

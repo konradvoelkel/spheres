@@ -47,7 +47,7 @@ const VDATE = B.version.date || "";
 const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked", expert_reviewed: "expert reviewed" };
 const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", split_surjective: "split surjective",
-  nonzero: "non-zero", zero: "zero", unknown: "unknown" };
+  nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)" };
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
@@ -127,6 +127,17 @@ function consoleBar(a) {
 
 // What an atlas looks like in its default view: the console shows it while the pointer is on its button. One copy
 // of every atlas on every explorer page, values typeset once and shared (PH), a few kB compressed.
+// A localized value (SPEC §13.11): the short mark in the cell and the words for screen readers and the drawer.
+const SUBDIGITS = "₀₁₂₃₄₅₆₇₈₉";
+function locMark(loc) {
+  if (!loc) return null;
+  if (loc.kind === "completion") {
+    const p = String(loc.at);
+    return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`,
+      w: `${p}-complete value: a group of the ${p}-completed sphere, not the integral group` };
+  }
+  return { m: "[1/p]", w: "value with the characteristic p of the base inverted, not the integral group" };
+}
 const PH = [];
 const phIdx = new Map();
 const ph = (latex) => {
@@ -141,7 +152,10 @@ function previewOf(a) {
     const [x, y] = c.xy[st.axes];
     const own = c.view[st.level]?.[st.base];
     const s = own || (st.level === "sections" ? c.view.sheaf?.[st.base] : null);
-    if (s) cells.push([x, y, ph(s.latex), s.status, c.cands[s.c].origin, own ? 0 : 1]);
+    if (s) {
+      const lm = locMark(c.cands[s.c].localization);
+      cells.push([x, y, ph(s.latex), s.status, c.cands[s.c].origin, own ? 0 : 1, ...(lm ? [lm.m] : [])]);
+    }
     else if ((c.links || []).length) cells.push([x, y]);
   }
   const [xl, yl] = a.mode_labels[st.axes];
@@ -443,6 +457,7 @@ function explorerBody(a, pg, isIndex, home = false) {
         if (cand.via && allItems[cand.via]) used.add(cand.via);
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
+          ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
       }
@@ -509,7 +524,8 @@ function explorerBody(a, pg, isIndex, home = false) {
     const v = c && variantFor(c, st);
     if (!v) return `<td class="empty"></td>`;
     const url = allItems[v.i]?.url || "#";
-    return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}</a></td>`;
+    const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
+    return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
@@ -570,7 +586,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂ (bottom left): 2-complete value, [1/p]: characteristic inverted; shown only where no integral value is known</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
@@ -621,7 +637,10 @@ function valueBlock(it, rendered) {
 }
 function baseFacts(it) {
   const req = it.base.requires || [];
-  return `${baseLabel(it.base.id)}${req.length ? `, with ${req.map((r) => inline(V.requirements.find((x) => x.id === r).label, it.id)).join(", ")}` : ""}`;
+  const loc = it.localization || bases[it.base.id]?.localization;
+  const lm = locMark(loc);
+  return `${baseLabel(it.base.id)}${req.length ? `, with ${req.map((r) => inline(V.requirements.find((x) => x.id === r).label, it.id)).join(", ")}` : ""}` +
+    (lm ? `; <strong>localized</strong>: ${esc(lm.w)}${loc.note ? ` (${inline(loc.note, it.id)})` : ""}` : "");
 }
 function relatedList(it) {
   const parts = [];
@@ -759,7 +778,7 @@ ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].
 // ---------- maps ----------
 page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
-  body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value.</p>
+  body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
 <h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,

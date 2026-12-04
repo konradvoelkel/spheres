@@ -3,7 +3,9 @@
 A cell position is (atlas, cell key, level). Candidates come from entries and tables (explicit),
 families, isomorphism rules, vanishing rules, and transport along a proved isomorphism of a map.
 For every base the winning candidate is recorded (explicit on that base > explicit on a more general
-base > family > isomorphism rule > transport > vanishing).
+base > family > isomorphism rule > transport > vanishing). A localized candidate (its item or its
+item's base completed at a prime or with the characteristic inverted, SPEC §13.11) ranks below
+every integral one: it is shown only where no integral value is known.
 """
 
 from __future__ import annotations
@@ -34,6 +36,24 @@ MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable"}
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
 
+def localization_label(loc: dict[str, Any] | None) -> str | None:
+    """'2-complete', 'characteristic inverted', or None for an integral value."""
+    if not loc:
+        return None
+    if loc.get("kind") == "completion":
+        return f"{loc.get('at')}-complete"
+    return "characteristic inverted"
+
+
+def same_localization(
+    a: dict[str, Any] | None, b: dict[str, Any] | None
+) -> bool:
+    """Equal kind and place (the note does not count)."""
+    if not a or not b:
+        return not a and not b
+    return (a.get("kind"), a.get("at")) == (b.get("kind"), b.get("at"))
+
+
 def fill_template(text: str, env: dict[str, int]) -> str:
     """Replace @{expr} by the integer value of expr over env (family parameters)."""
     return TEMPLATE.sub(
@@ -54,6 +74,28 @@ def template_exprs(text: str) -> list[str]:
 def weaker(order: list[str], *vals: str) -> str:
     """The weakest of the values: a derived status or verification is never stronger."""
     return max(vals, key=order.index)
+
+
+def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
+    """The recorded properties `prop` of an edge that may carry a value: proved, unqualified."""
+    return [
+        p
+        for p in ed["props"]
+        if p["property"] == prop
+        and not p.get("qualifier")
+        and p["status"] == "proved"
+    ]
+
+
+def _unique(cands: list[Candidate]) -> list[Candidate]:
+    """One candidate per cell position and set of bases (the first one)."""
+    seen, out = set(), []
+    for c in cands:
+        k = (c.pos, tuple(c.bases))
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
 
 
 def by_id(items: Iterable[dict[str, Any]] | None) -> dict[str, dict[str, Any]]:
@@ -122,6 +164,8 @@ class Candidate:
     note: str | None = None
     # the value as a concrete term (SPEC §15.2); None for a value kept as free text
     term: T.Term | None = field(default=None, compare=False)
+    # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
+    localization: dict[str, Any] | None = None
 
     @property
     def key(self) -> tuple[Any, ...]:
@@ -138,8 +182,13 @@ class Candidate:
         return d
 
 
-def _rank(c: Candidate, b: str) -> tuple[int, int]:
-    return (ORIGIN_RANK[c.origin], c.specificity.get(b, 99))
+def _rank(c: Candidate, b: str) -> tuple[int, int, int]:
+    """Integral before localized, then by origin, then the most specific base first."""
+    return (
+        1 if c.localization else 0,
+        ORIGIN_RANK[c.origin],
+        c.specificity.get(b, 99),
+    )
 
 
 def _resolved(
@@ -233,6 +282,14 @@ class Atlas:
                 continue
             out[bid] = anc.index(own)
         return out
+
+    def localization(self, item: dict[str, Any]) -> dict[str, Any] | None:
+        """The item's own localization, else its base's (SPEC §13.11); None if integral."""
+        loc = item.get("localization")
+        if not loc:
+            bid = (item.get("base") or {}).get("id")
+            loc = (self.bases.get(str(bid)) or {}).get("localization")
+        return dict(loc) if loc else None
 
     # ---- values ------------------------------------------------------------------------
     def render_value(
@@ -432,6 +489,7 @@ class Atlas:
             techniques=item.get("techniques", []),
             hypotheses=item["base"].get("requires", []) or [],
             note=note,
+            localization=self.localization(item),
         )
 
     def entry_candidate(self, e: dict[str, Any]) -> Candidate:
@@ -610,6 +668,7 @@ class Atlas:
                                 set(c.hypotheses)
                                 | set(r["base"].get("requires", []) or [])
                             ),
+                            localization=self.localization(r) or c.localization,
                         )
                     )
         return out
@@ -651,6 +710,7 @@ class Atlas:
             cs = slot["cands"]
             cs.sort(
                 key=lambda c: (
+                    1 if c.localization else 0,
                     ORIGIN_RANK[c.origin],
                     min(c.specificity.values(), default=99),
                     c.origin_id,
@@ -659,11 +719,7 @@ class Atlas:
             for i, c in enumerate(cs):
                 for b in c.bases:
                     cur = slot["pick"].get(b)
-                    key = (ORIGIN_RANK[c.origin], c.specificity.get(b, 99))
-                    if cur is None or key < (
-                        ORIGIN_RANK[cs[cur].origin],
-                        cs[cur].specificity.get(b, 99),
-                    ):
+                    if cur is None or _rank(c, b) < _rank(cs[cur], b):
                         slot["pick"][b] = i
         return table
 
@@ -789,18 +845,14 @@ class Atlas:
         return None
 
     def candidates(self) -> list[Candidate]:
-        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass)."""
+        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass),
+        then values completed along proved, unqualified ℓ-completions (one pass, forward only)."""
         cands = self.base_candidates()
         table = self.resolve(cands)
+        edges = self.edges()
         extra: list[Candidate] = []
-        for ed in self.edges():
-            iso = [
-                p
-                for p in ed["props"]
-                if p["property"] == "iso"
-                and not p.get("qualifier")
-                and p["status"] == "proved"
-            ]
+        for ed in edges:
+            iso = proved_props(ed, "iso")
             if not iso:
                 continue
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
@@ -825,13 +877,56 @@ class Atlas:
                             dst, ed["from"], t0, s0, [base], ed["map"], hits[0]
                         )
                     )
-        seen, uniq = set(), []
-        for c in extra:
-            k = (c.pos, tuple(c.bases))
-            if k not in seen:
-                seen.add(k)
-                uniq.append(c)
-        return cands + uniq
+        out = cands + _unique(extra)
+        return out + _unique(self._completions(self.resolve(out), edges))
+
+    def _completions(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        edges: list[dict[str, Any]],
+    ) -> list[Candidate]:
+        """Along a map rule with property `completion` (the target is the source ⊗ ℤ_ℓ), a
+        source value A becomes `T.complete(A)` in an empty target cell. Never backwards: the
+        completion does not determine the group it completes."""
+        out: list[Candidate] = []
+        for ed in edges:
+            comp = proved_props(ed, "completion")
+            if not comp:
+                continue
+            (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            for base in ed["bases"]:
+                hits = [p for p in comp if p["base"] in self.ancestors(base)]
+                if not hits:
+                    continue
+                tb = base if ed["to_base"] == "same" else ed["to_base"]
+                src = self.group_value(
+                    table, ed["from"], cell_key(t0, s0), base
+                )
+                if not src or src["cand"].localization:
+                    continue  # an ℓ-completion of a localized value: not done here
+                if self.group_value(table, ed["to"], cell_key(t1, s1), tb):
+                    continue
+                term = self.plain_term(str(src["plain"]))
+                if term is None:
+                    continue  # free text (W067) is not completed
+                done = T.complete(term)
+                out.append(
+                    self._transport(
+                        {
+                            **src,
+                            "latex": T.render_latex(done, self.voc),
+                            "plain": T.render_plain(done, self.voc),
+                        },
+                        ed["to"],
+                        t1,
+                        s1,
+                        [tb],
+                        ed["map"],
+                        hits[0],
+                        "ℓ-completed",
+                    )
+                )
+        return out
 
     def _transport(
         self,
@@ -842,6 +937,7 @@ class Atlas:
         bases: list[str],
         mid: str,
         prop: dict[str, Any],
+        how: str = "transported",
     ) -> Candidate:
         c = gv["cand"]
         return Candidate(
@@ -866,6 +962,7 @@ class Atlas:
             specificity={b: 0 for b in bases},
             techniques=list(c.techniques),
             hypotheses=[],
-            note=f"transported from {c.origin_id} along {mid}",
+            note=f"{how} from {c.origin_id} along {mid}",
             term=self.plain_term(str(gv["plain"])),
+            localization=c.localization,
         )

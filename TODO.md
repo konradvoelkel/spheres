@@ -14,9 +14,9 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 ## Data
 
 - [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them.
-- [ ] Étale atlas: source the $\ell$-completion step (Bousfield–Kan or Sullivan) and add values; model Galois weights over finite fields.
+- [ ] Étale atlas: model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
-- [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side, $\ell$-completion): read a source at a locator.
+- [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side): read a source at a locator.
 - [ ] Original sources for tables (SPEC §13.10): citation roles (transcribed from / original / exposition / confirmation) for tables and single cells, second-hand attributions marked as such, a validator check; bring the two Toda tables up to it (Toda 1962 as a reference, its chapter locators).
 - [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt. Each with its original attributions (SPEC §13.10).
 - [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).

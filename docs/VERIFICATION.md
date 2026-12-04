@@ -615,3 +615,21 @@ Index check: $\pi_{a,b}(S^{q,q})$ with $s=a-b\geq1$ is the simplicial degree, so
 Not entered from Morel (twisted spheres): $\pi_{b,b}(\mathbb{G}_m^{\wedge q})$ for $0\leq b\leq q$. These are non-trivial sheaves of
 pointed sets ($b=0$: $\mathbb{G}_m^{\wedge q}$ itself; $b=q$: they contain $\pm$ the class of the identity), and the atlas has no
 symbol for them; `\GmSheaf` is an abelian sheaf, and the smash power is not a group for $q\geq2$.
+## Log, 2026-12-04 (late night, Claude, ℓ-completion and the étale atlas)
+
+Bousfield–Kan read as a DjVu scan of LNM 304 (1972 printing), text layer and page images; page numbers are the printed
+ones. They write $\mathbb{Z}_p$ for $\mathbb{Z}/p$ and a doubly underlined $\mathbb{Z}_p$ for the $p$-adic integers;
+$R_\infty X$ with $R=\mathbb{Z}/p$ is their $p$-completion. Asok–Fasel–Williams and Hatcher re-read at the locators below.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bousfield–Kan, LNM 304 (scan) | Ch. VI, 5.1 Proposition, p. 183 | for $X$ pointed, connected, nilpotent and $R=\mathbb{Z}/p$: $R_\infty X$ is again so, and a split sequence $\mathrm{Ext}(\mathbb{Z}/p^\infty,\pi_nX)\to\pi_nR_\infty X\to\mathrm{Hom}(\mathbb{Z}/p^\infty,\pi_{n-1}X)$, $n\geq1$ | `bousfield_kan_completion` |
+| Bousfield–Kan | Ch. VI, 5.2 Example, p. 183 | if moreover all $\pi_nX$ are finitely generated abelian: $\pi_nR_\infty X\cong\mathbb{Z}_p\otimes\pi_nX$; $\mathbb{Z}_p\otimes\mathbb{Z}=\mathbb{Z}_p$, $\mathbb{Z}_p\otimes\mathbb{Z}/p^j=\mathbb{Z}/p^j$, $\mathbb{Z}_p\otimes\mathbb{Z}/q^j=0$ for $q\neq p$ | `bousfield_kan_completion`, `etale_s1_aspherical` |
+| Bousfield–Kan | Part I, §0, p. 3 | their $\mathbb{Z}/p$-completion and the $p$-profinite completion (Quillen, Sullivan) agree up to homotopy for spaces with $\mathbb{Z}/p$-homology of finite type, not in general | map `completion`, `bousfield_kan_completion` |
+| AFW (arXiv 1804.05030v2) | Lemma 3.1.5 and its proof, p. 16 | over separably closed $k$ of characteristic $p\neq\ell$: $\mathrm{\acute Et}(S^{i+j\alpha})\cong(S^{i+j})^\wedge_\ell$; in the proof $\mathrm{\acute Et}(\mathbb{G}_m)\cong(S^1)^\wedge_\ell$, and the same for the simplicial circle | map `completion`, `bousfield_kan_completion`, `etale_s1_aspherical` |
+| Hatcher (online edition) | Proposition 4.1 and the paragraph after it, pp. 342–343 | a covering induces isomorphisms on $\pi_n$ for $n\geq2$; hence $\pi_n(S^1)=0$ for $n\geq2$ | `etale_s1_aspherical` |
+
+Drawn by the atlas (said in the items' sketches): spheres $S^n$, $n\geq1$, are connected, nilpotent ($S^1=K(\mathbb{Z},1)$
+has abelian $\pi_1$; $S^n$ is simply connected for $n\geq2$) and have finitely generated homotopy groups and homology of
+finite type, so 5.2 applies, and by §0 their completion is the $\ell$-profinite one there (which completion AFW use was
+not checked beyond the notation $(-)^\wedge_\ell$). $\pi_0$ of the completion is trivial by 5.1.

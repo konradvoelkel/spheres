@@ -611,9 +611,17 @@ vocabularies:
       to: etale
       requires_property: null
       to_base: l_adic
-      description: $\pi_i(S^n)\to\pi_i((S^n)^\wedge_\ell)$; for $n\geq2$ this is $\pi_i(S^n)\otimes\mathbb{Z}_\ell$.
-      citations: []
-      verification: {level: unverified, note: 'Bousfield–Kan / Sullivan; not yet read at a locator'}
+      description: >-
+        $\pi_i(S^n)\to\pi_i((S^n)^\wedge_\ell)$, induced by $S^n\to(S^n)^\wedge_\ell$; it exhibits the target as
+        $\pi_i(S^n)\otimes\mathbb{Z}_\ell$ (map rule `bousfield_kan_completion`).
+      citations:
+        - {ref: BousfieldKan1972, locator: 'Part I, §0, p. 3', note: 'their Z/p-completion agrees with the p-profinite completion of Quillen and Sullivan for spaces whose Z/p-homology is of finite type'}
+        - {ref: AsokFaselWilliams2020, locator: 'Lemma 3.1.5 (v2, p. 16)', note: 'Ét(S^{i+jα}) ≅ (S^{i+j})^∧_ℓ over a separably closed field of characteristic ≠ ℓ'}
+      verification:
+        level: citation_checked
+        by: claude-opus-5-5
+        date: '2026-12-04'
+        note: "AFW's (−)^∧_ℓ is read as the ℓ-profinite completion; which construction they use was not checked further"
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -815,6 +823,16 @@ references:
     year: 2023
     arxiv: '2306.04631'
     note: Read as arXiv v3 (23 Jan 2026). Uses the same $S^{p,q}$ convention as this atlas.
+  - id: BousfieldKan1972
+    type: book
+    authors: [Aldridge K. Bousfield, Daniel M. Kan]
+    title: Homotopy Limits, Completions and Localizations
+    year: 1972
+    venue: Lecture Notes in Mathematics, Springer
+    volume: '304'
+    note: >-
+      Read as a scan of the 1972 printing; page numbers are the printed ones. Bousfield and Kan write
+      $\mathbb{Z}_p$ for $\mathbb{Z}/p$ and a doubly underlined $\mathbb{Z}_p$ for the $p$-adic integers.
   - id: Hatcher2002
     type: book
     authors: [Allen Hatcher]
@@ -1420,6 +1438,33 @@ rules:
         $S^0$ are the atlas's, as the sketch says.
     added: '2026-12-04'
 map_rules:
+  - id: bousfield_kan_completion
+    title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
+    map: completion
+    where: n >= 1
+    property: completion
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $n\geq1$ the sphere $S^n$ is connected and nilpotent with finitely generated abelian homotopy groups, so
+      $\pi_i((S^n)^\wedge_\ell)\cong\mathbb{Z}_\ell\otimes\pi_i(S^n)$ for every $i$: $\mathbb{Z}$ becomes $\mathbb{Z}_\ell$,
+      $\mathbb{Z}/\ell^j$ stays, and $\mathbb{Z}/q^j$ for a prime $q\neq\ell$ becomes $0$. Over a separably closed field of
+      characteristic $\neq\ell$ this is the étale realization of the motivic sphere $S^{p,q}$ with $p=n$.
+    sketch: >-
+      Bousfield–Kan prove it for the $\mathbb{Z}/\ell$-completion; for spaces of finite type, such as spheres, that is the
+      $\ell$-profinite completion. In $\pi_0$ both sides are trivial, the completion being connected. The atlas writes the
+      value as $(A)^\wedge_\ell$ and keeps $\ell$ as a parameter.
+    citations:
+      - {ref: BousfieldKan1972, locator: 'Ch. VI, 5.2 Example, p. 183', note: 'X pointed, connected, nilpotent with finitely generated abelian π_n X: π_n R_∞X ≅ Z_p ⊗ π_n X for R = Z/p'}
+      - {ref: BousfieldKan1972, locator: 'Ch. VI, 5.1 Proposition, p. 183', note: 'R_∞X is again pointed, connected and nilpotent'}
+      - {ref: BousfieldKan1972, locator: 'Part I, §0, p. 3', note: 'Z/p-completion = p-profinite completion for spaces with Z/p-homology of finite type'}
+      - {ref: AsokFaselWilliams2020, locator: 'Lemma 3.1.5 (v2, p. 16)', note: 'Ét(S^{i+jα}) ≅ (S^{i+j})^∧_ℓ over a separably closed field of characteristic ≠ ℓ'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'BK write Z_p for Z/p and Z_p (double underline) for the p-adic integers; the case n = 1 uses that S^1 = K(Z,1) is nilpotent'
+    added: '2026-12-04'
   - id: freudenthal_iso
     title: Freudenthal suspension, stable range
     map: stab_classical
@@ -1919,6 +1964,34 @@ map_rules:
       note: 'as for abh_p1_freudenthal_iso: the translation of the weak-cellular estimate into homotopy sheaves is the atlas''s.'
     added: '2026-12-04'
 families:
+  - id: etale_s1_aspherical
+    atlas: etale
+    title: The $\ell$-completed circle is $K(\mathbb{Z}_\ell,1)$
+    params: [i]
+    where: i >= 2
+    target: {n: 1}
+    source: {i: i}
+    base: {id: l_adic}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi_i((S^1)^\wedge_\ell)=0$ for $i\geq2$, while $\pi_1((S^1)^\wedge_\ell)=\mathbb{Z}_\ell$: the $\ell$-completed circle is
+      $K(\mathbb{Z}_\ell,1)$, the étale realization of $\mathbb{G}_m$ and of the simplicial circle over a separably closed
+      field of characteristic $\neq\ell$.
+    sketch: >-
+      $\pi_i(S^1)=0$ for $i\geq2$ because $\mathbb{R}$ is a contractible universal cover; $S^1=K(\mathbb{Z},1)$ is nilpotent,
+      so Bousfield–Kan give $\pi_i((S^1)^\wedge_\ell)\cong\mathbb{Z}_\ell\otimes\pi_i(S^1)$, which is $0$ for $i\geq2$ and
+      $\mathbb{Z}_\ell$ for $i=1$ (the latter by the map rule `bousfield_kan_completion`).
+    techniques: []
+    citations:
+      - {ref: BousfieldKan1972, locator: 'Ch. VI, 5.2 Example, p. 183', note: 'π_n R_∞X ≅ Z_p ⊗ π_n X for X connected, nilpotent, with finitely generated abelian homotopy'}
+      - {ref: Hatcher2002, locator: 'Proposition 4.1 and the paragraph after it, pp. 342–343', note: 'a covering induces isomorphisms on π_n, n ≥ 2; so π_n(S^1) = 0 for n ≥ 2'}
+      - {ref: AsokFaselWilliams2020, locator: 'Lemma 3.1.5 and its proof (v2, p. 16)', note: 'Ét(G_m) ≅ (S^1)^∧_ℓ, and the same for the simplicial circle'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
   - id: morel_line
     atlas: motivic_unstable
     title: Morel's computation on the Milnor–Witt line

@@ -6,7 +6,7 @@
 |---|---|---|
 | `SPEC.md` v0.3 | family of atlases (§13), decisions of 2026-12-04 | Konrad's answers |
 | `schema/atlas.schema.json` | schema 2: atlases, maps, map rules, tables | `tests/test_codes.py` (E001) |
-| `scripts/validate_atlas.py` | 44 finding codes with file:line; cross-atlas check W065; values compared as terms (W063, W065, W066, W067); builds the typed domain after a clean run | one mutation per code; real atlas clean with `--strict` |
+| `scripts/validate_atlas.py` | 48 finding codes with file:line; cross-atlas check W065 (isomorphisms and ℓ-completion); values compared as terms (W063, W065, W066, W067); localized values (SPEC §13.11: `localization` on items and bases, E034, E035, W068; ranked below integral values, no Lean, marked ∧₂ / [1/p] in the grid; no data uses it yet); builds the typed domain after a clean run | one mutation per code; real atlas clean with `--strict` |
 | `scripts/atlas/terms.py`, `domain.py` | values as terms (SPEC §15.2), the typed domain (§15.3), `deal` contracts on the core (§15.4); ruff and mypy `strict` on every Python file | `tests/test_terms.py` (33), `tests/test_contracts.py` (30, Hypothesis), `tests/test_domain.py` (11); every atlas value parses and round-trips |
 | `data/atlas.yaml` | 7 atlases (display windows widened 2026-12-04, 6166 cells), 15 maps (6 citation-checked), 8 map rules, 19 entries, 20 families, 8 rules, 4 tables (380 values), 23 references, 15 techniques with summaries, 7 notes (3 numerology, 4 interpretation) | 58 of 59 results, the 15 technique summaries and 6 of 7 notes `citation_checked` (E046 keeps quotations short); maps partly `unverified` with notes; log in `docs/VERIFICATION.md` |
 | `scripts/build_browser_data.py` | per-atlas pages and cells, links between atlases, transport, open cells | Python goldens |
@@ -23,5 +23,7 @@
 
 - The write path is not live: the server role has it, but the switch is off (vault entries, deploy key and the switch are Konrad's); `site/deploy-app.sh` has never run against the server; no real Claude API call has been made (only the fake client); the new privacy text awaits Konrad's review.
 
-- The $C_2$-unstable and étale atlases have structure and links but no sourced values of their own.
+- The $C_2$-unstable atlas has structure and links but no sourced values of its own. The étale atlas is filled by
+  ℓ-completion of the classical values (map rule `bousfield_kan_completion`, family `etale_s1_aspherical`); Galois weights
+  over finite fields are not modelled.
 - See `TODO.md`.

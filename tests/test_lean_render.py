@@ -117,3 +117,37 @@ def test_every_item_kind_renders() -> None:
     assert {"morel_line", "morel_vanishing", "freudenthal_iso"} <= keys
     assert len(blocks) >= 190
     assert all(":" in s for s in skipped)
+
+
+@pytest.mark.parametrize(
+    ("plain", "group"),
+    [
+        ("Z_l", "ℤ_[ℓ]"),
+        ("(Z/12)^_l", "TensorProduct ℤ (ZMod 12) ℤ_[ℓ]"),
+        (
+            "Z_l + ((Z/2)^2)^_l",
+            "ℤ_[ℓ] × (TensorProduct ℤ (ZMod 2 × ZMod 2) ℤ_[ℓ])",
+        ),
+    ],
+)
+def test_completions_need_and_use_l(plain: str, group: str) -> None:
+    t = T.parse(plain, DOM.voc)
+    c = ctx(None)
+    c.ell = "ℓ"
+    assert L.group(t, c) == group
+    with pytest.raises(L.Unexpressible):  # no ℓ bound: no statement
+        L.group(t, ctx(None))
+
+
+def test_the_completion_map_rule_binds_l() -> None:
+    blocks, _ = L.blocks(DOM, PLAIN)
+    b = next(b for b in blocks if b.key == "bousfield_kan_completion")
+    assert b.binders.startswith("(ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ)")
+    assert "[Nontrivial (Fin i.toNat)]" in b.binders  # π_i abelian
+    assert b.statement.startswith(
+        "∃ e : TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℤ_[ℓ]"
+        " ≃+ EtalePi ℓ n.toNat i.toNat,"
+    )
+    f = next(b for b in blocks if b.key == "etale_s1_aspherical")
+    assert f.binders.startswith("(ℓ : ℕ) [Fact ℓ.Prime] (i : ℤ)")
+    assert f.statement == "Nonempty (EtalePi ℓ 1 i.toNat ≃+ Unit)"

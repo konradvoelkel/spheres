@@ -13,7 +13,14 @@ from .expr import ExprError, compile_expr
 from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
 from .lean import FOLDER
-from .model import Atlas, levels_of, template_exprs
+from .model import (
+    Atlas,
+    Candidate,
+    levels_of,
+    proved_props,
+    same_localization,
+    template_exprs,
+)
 
 ITEM_LISTS = ("entries", "tables", "families", "rules")
 
@@ -39,6 +46,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     ):
         return out
     out += check_items(A, plain)
+    out += check_localization(A, plain)
     out += check_graph(A, plain)
     out += check_cells(A, plain)
     out += check_lean(A, plain)
@@ -542,6 +550,17 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             )
             continue
         out += _base_use(A, r.get("base") or {}, A.maps[r["map"]]["from"], P)
+        if (
+            r.get("property") == "completion"
+            and A.maps[r["map"]].get("kind") != "completion"
+        ):
+            out.append(
+                Finding(
+                    "E084",
+                    f"map {r['map']!r} is not an ℓ-completion",
+                    P + ("property",),
+                )
+            )
         out += _citations(A, r.get("citations"), P)
         out += _verification(r.get("verification") or {}, P + ("verification",))
     return out
@@ -785,7 +804,8 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             explicit.append((c, ("tables", i, "cells", j), tb))
     seen: dict[tuple[Any, ...], str] = {}
     for c, P, it in explicit:
-        key = (c.pos, it["base"]["id"])
+        loc = c.localization or {}
+        key = (c.pos, it["base"]["id"], loc.get("kind"), loc.get("at"))
         if key in seen:
             out.append(
                 Finding(
@@ -796,6 +816,25 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             )
         else:
             seen[key] = c.origin_id
+    by_pos: dict[tuple[Any, ...], list[tuple[Candidate, Path]]] = {}
+    for c, P, _it in explicit:
+        by_pos.setdefault(c.pos, []).append((c, P))
+    for group in by_pos.values():
+        for i, (c, P) in enumerate(group):
+            for c2, _P2 in group[:i]:
+                if same_localization(
+                    c.localization, c2.localization
+                ) or not set(c.bases) & set(c2.bases):
+                    continue
+                if compare_localized(A, c, c2) == "different":
+                    out.append(
+                        Finding(
+                            "W068",
+                            f"{c2.origin_id!r} says {c2.plain!r}, here {c.plain!r}; "
+                            "they differ after localizing",
+                            P + ("value",),
+                        )
+                    )
     for e in A.active_entries():
         app = A.applicable_bases(e["base"], e["atlas"])
         for j, im in enumerate(e.get("implications", []) or []):
@@ -857,6 +896,9 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             for r in A.rules.values():
                 if r.get("kind") != "vanishing" or r["atlas"] != c.atlas:
                     continue
+                rloc = A.localization(r)
+                if rloc and not same_localization(rloc, c.localization):
+                    continue  # a localized group may vanish where the integral one does not
                 if own in A.applicable_bases(
                     r["base"], r["atlas"]
                 ) and compile_expr(r["where"], k.vanishing_names)(crd):
@@ -869,6 +911,17 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     )
         for fc in fam_at.get(c.pos, []):
             if own not in fc.bases:
+                continue
+            if not same_localization(fc.localization, c.localization):
+                if compare_localized(A, fc, c) == "different":
+                    out.append(
+                        Finding(
+                            "W068",
+                            f"family {fc.origin_id!r} says {fc.plain!r}, here {c.plain!r}; "
+                            "they differ after localizing",
+                            P + ("value",),
+                        )
+                    )
                 continue
             if fc.zero != c.zero:
                 out.append(
@@ -1015,7 +1068,7 @@ def cell_resolver(
         bases = A.atlas_bases(aid)
         for b in [base] if base in bases else bases:
             gv = A.group_value(table, aid, key, b)
-            if gv:
+            if gv and not gv["cand"].localization:
                 return A.plain_term(str(gv["plain"]))
         return None
 
@@ -1041,6 +1094,152 @@ def compare_values(
         )
     except T.TermError:
         return "incomparable"
+
+
+def compare_localized(
+    A: Atlas,
+    ca: Candidate,
+    cb: Candidate,
+    ra: T.Resolver | None = None,
+    rb: T.Resolver | None = None,
+) -> str:
+    """Two candidates of one cell, one of them (or both) localized (SPEC §13.11): the same
+    localization compares directly; an integral value is completed at p before it is compared
+    with a value completed at p. 'skip' where nothing can be said (different localizations, an
+    inverted characteristic, free text, opaque summands)."""
+    return compare_loc_terms(
+        A,
+        ca.term,
+        ca.plain,
+        ca.localization,
+        cb.term,
+        cb.plain,
+        cb.localization,
+        ra,
+        rb,
+    )
+
+
+def compare_loc_terms(
+    A: Atlas,
+    ta: T.Term | None,
+    pa: str,
+    la: dict[str, Any] | None,
+    tb: T.Term | None,
+    pb: str,
+    lb: dict[str, Any] | None,
+    ra: T.Resolver | None = None,
+    rb: T.Resolver | None = None,
+) -> str:
+    if same_localization(la, lb):
+        return compare_values(A, ta, pa, tb, pb, ra, rb)
+    if la and lb:
+        return "skip"
+    loc = la or lb
+    assert loc is not None
+    if loc.get("kind") != "completion" or ta is None or tb is None:
+        return "skip"
+    if la:  # put the integral value first
+        ta, tb, ra, rb = tb, ta, rb, ra
+    try:
+        a = T.localize(T.normalize(ta, A.voc, ra), int(loc["at"]))
+        b = T.normalize(tb, A.voc, rb)
+    except (T.TermError, ExprError):
+        return "skip"
+    if a is None:
+        return "skip"
+    how = T.compare(a, b)
+    return how if how in ("equal", "different", "open") else "skip"
+
+
+def _padics(t: T.Term) -> set[int]:
+    """The primes p of every Z_p in a term."""
+    if isinstance(t, T.PAdic):
+        return {t.p}
+    if isinstance(t, T.Sum):
+        return set().union(*(_padics(p) for p in t.parts))
+    if isinstance(t, T.Ext):
+        return _padics(t.sub) | _padics(t.quot)
+    if isinstance(t, T.Quot | T.Pow | T.Compl):
+        return _padics(t.base)
+    return set()
+
+
+def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """E034 a localization that is not well placed (completion at a number that is not a prime,
+    given on an item and on its base, a base specializing one with another localization);
+    E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11)."""
+    out: list[Finding] = []
+    v = d.get("vocabularies") or {}
+
+    def bad_at(loc: Any) -> bool:
+        return (
+            isinstance(loc, dict)
+            and loc.get("kind") == "completion"
+            and not (isinstance(loc.get("at"), int) and T.is_prime(loc["at"]))
+        )
+
+    for i, b in enumerate(v.get("bases") or []):
+        if not isinstance(b, dict):
+            continue
+        P: Path = ("vocabularies", "bases", i, "localization")
+        if bad_at(b.get("localization")):
+            out.append(
+                Finding("E034", "completion at a number that is not a prime", P)
+            )
+        for parent in b.get("specializes") or []:
+            pl = (A.bases.get(parent) or {}).get("localization")
+            if not same_localization(b.get("localization"), pl):
+                out.append(
+                    Finding(
+                        "E034",
+                        f"base {b.get('id')!r} specializes {parent!r} with another localization",
+                        P,
+                    )
+                )
+    for coll in ITEM_LISTS:
+        for i, it in _items(d, coll):
+            P = (coll, i, "localization")
+            loc = it.get("localization")
+            if bad_at(loc):
+                out.append(
+                    Finding(
+                        "E034", "completion at a number that is not a prime", P
+                    )
+                )
+            bid = str((it.get("base") or {}).get("id"))
+            if loc and (A.bases.get(bid) or {}).get("localization"):
+                out.append(
+                    Finding("E034", f"base {bid!r} is localized already", P)
+                )
+            eff = A.localization(it)
+            ok = (
+                {eff["at"]}
+                if eff and eff.get("kind") == "completion"
+                else set()
+            )
+            vals: list[tuple[Any, Path]] = []
+            if coll in ("entries", "families"):
+                vals.append((it.get("value"), (coll, i, "value")))
+            for j, c in enumerate(it.get("cells") or []):
+                if isinstance(c, dict):
+                    vals.append(
+                        (c.get("value"), (coll, i, "cells", j, "value"))
+                    )
+            for val, VP in vals:
+                if not isinstance(val, dict) or "sheaf" in val:
+                    continue
+                t = A.value_term(val)
+                extra = (_padics(t) - ok) if t is not None else set()
+                if extra:
+                    out.append(
+                        Finding(
+                            "E035",
+                            f"Z_{min(extra)} in a value of an item not completed at {min(extra)}",
+                            VP,
+                        )
+                    )
+    return out
 
 
 def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
@@ -1097,47 +1296,52 @@ def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
 
 
 def check_maps_agree(A: Atlas) -> list[Finding]:
-    """W065: two cells joined by a proved, unqualified isomorphism carry different values."""
+    """W065: two cells joined by a proved, unqualified isomorphism carry different values, or
+    an ℓ-completion's target cell does not hold the completion of its source cell's value."""
     out: list[Finding] = []
     try:
         table = A.resolve(A.base_candidates())
     except (ExprError, KeyError):
         return out
     for ed in A.edges():
-        iso = [
-            p
-            for p in ed["props"]
-            if p["property"] == "iso"
-            and not p.get("qualifier")
-            and p["status"] == "proved"
-        ]
-        if not iso:
-            continue
-        (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
-        for base in ed["bases"]:
-            if not any(p["base"] in A.ancestors(base) for p in iso):
+        for prop, label in (("iso", "iso"), ("completion", "ℓ-completion")):
+            props = proved_props(ed, prop)
+            if not props:
                 continue
-            tb = base if ed["to_base"] == "same" else ed["to_base"]
-            a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
-            b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
-            if not (a and b):
-                continue
-            how = compare_values(
-                A,
-                A.plain_term(a["plain"]),
-                a["plain"],
-                A.plain_term(b["plain"]),
-                b["plain"],
-                cell_resolver(A, table, base),
-                cell_resolver(A, table, tb),
-            )
-            code = {"different": "W065", "incomparable": "W066"}.get(how)
-            if code:
-                out.append(
-                    Finding(
-                        code,
-                        f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
-                        f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} (iso by {iso[0]['by']})",
-                    )
+            (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            for base in ed["bases"]:
+                if not any(p["base"] in A.ancestors(base) for p in props):
+                    continue
+                tb = base if ed["to_base"] == "same" else ed["to_base"]
+                a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
+                b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
+                if not (a and b):
+                    continue
+                la, lb = a["cand"].localization, b["cand"].localization
+                if prop == "completion" and la:
+                    continue  # no ℓ-completion of a localized value
+                ta = A.plain_term(a["plain"])
+                if prop == "completion" and ta is not None:
+                    ta = T.complete(ta)
+                how = compare_loc_terms(
+                    A,
+                    ta,
+                    a["plain"],
+                    la,
+                    A.plain_term(b["plain"]),
+                    b["plain"],
+                    lb,
+                    cell_resolver(A, table, base),
+                    cell_resolver(A, table, tb),
                 )
+                code = {"different": "W065", "incomparable": "W066"}.get(how)
+                if code:
+                    out.append(
+                        Finding(
+                            code,
+                            f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
+                            f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} "
+                            f"({label} by {props[0]['by']})",
+                        )
+                    )
     return out

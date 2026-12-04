@@ -274,3 +274,16 @@ def test_transforms() -> None:
         KINDS["c2_unstable"].group_tex({"p": 2, "q": 1}, {"a": 3, "b": 2})
         == "\\pi^{C_2}_{1+2\\sigma}(S^{1+\\sigma})"
     )
+
+
+def test_an_etale_value_against_its_completion_is_checked() -> None:
+    """W065 also compares an étale cell with the completion of its classical cell."""
+    from atlas.checks import check_maps_agree
+
+    plain: dict[str, Any] = to_plain(load_rt(ATLAS))
+    assert check_maps_agree(Atlas(plain)) == []
+    fam = next(f for f in plain["families"] if f["id"] == "etale_s1_aspherical")
+    fam["value"] = {"latex": r"\mathbb{Z}_\ell", "plain": "Z_l"}
+    found = check_maps_agree(Atlas(plain))
+    assert found and {f.code for f in found} == {"W065"}
+    assert "ℓ-completion by bousfield_kan_completion" in found[0].message

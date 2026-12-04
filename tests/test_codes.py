@@ -115,6 +115,36 @@ def m_e033(d: dict[str, Any]) -> None:
     d["tables"][0]["level"] = "sheaf"
 
 
+def localized_table(d: dict[str, Any], plain: str, latex: str) -> None:
+    tb = dict(d["tables"][0])
+    tb.update(
+        {
+            "id": "tab2",
+            "localization": {"kind": "completion", "at": 2},
+            "cells": [
+                {
+                    "target": {"n": 4},
+                    "source": {"i": 5},
+                    "value": {"latex": latex, "plain": plain},
+                }
+            ],
+        }
+    )
+    d["tables"].append(tb)
+
+
+def m_e034(d: dict[str, Any]) -> None:
+    d["tables"][0]["localization"] = {"kind": "completion", "at": 4}
+
+
+def m_e035(d: dict[str, Any]) -> None:
+    # the 2-adic integers in a table that is not completed at 2
+    d["tables"][0]["cells"][0]["value"] = {
+        "latex": "\\mathbb{Z}_{2}",
+        "plain": "Z_2",
+    }
+
+
 def m_e040(d: dict[str, Any]) -> None:
     entry(d)["status"] = "conditional"
 
@@ -186,6 +216,11 @@ def m_w063(d: dict[str, Any]) -> None:
         source={"a": 4, "b": 2},
         value={"latex": "\\mathbb{Z}", "plain": "Z"},
     )
+
+
+def m_w068(d: dict[str, Any]) -> None:
+    # the integral Z/2 completed at 2 is Z/2, not Z/4
+    localized_table(d, "Z/4", "\\mathbb{Z}/4")
 
 
 def m_w066(d: dict[str, Any]) -> None:
@@ -263,6 +298,10 @@ def m_e080(d: dict[str, Any]) -> None:
 
 def m_e083(d: dict[str, Any]) -> None:
     entry(d)["implications"][0]["via"] = "st"
+
+
+def m_e084(d: dict[str, Any]) -> None:
+    d["map_rules"][0]["property"] = "completion"  # `st` is a suspension
 
 
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
