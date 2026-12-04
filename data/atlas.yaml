@@ -11,7 +11,7 @@ atlases:
     kind: motivic_unstable
     path: motivic-unstable
     description: Unstable $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(S^{p,q})$ of motivic spheres over a base.
-    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
     display: {p_max: 14, q_max: 7, m_max: 4, t_max: 4}
     default_target: {p: 3, q: 2}
   - id: motivic_stable
@@ -19,7 +19,7 @@ atlases:
     kind: motivic_stable
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
-    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
     display: {m_min: -1, m_max: 4, w_min: -5, w_max: 6}
   - id: classical_unstable
     label: Classical, unstable
@@ -92,6 +92,13 @@ vocabularies:
       symbol: \mathbb{F}_q
       properties: [field, perfect, finite, char_odd]
       specializes: [perfect_field]
+    - id: char2_field
+      label: field $k$ of characteristic $2$
+      description: >-
+        Many motivic results assume characteristic $\neq 2$; those that do not, or that are proved separately in
+        characteristic 2, are recorded over this base. Not assumed perfect.
+      symbol: k
+      properties: [field, char_2]
     - id: Spec_Z
       label: $\operatorname{Spec}\mathbb{Z}$
       description: >-
@@ -594,6 +601,66 @@ vocabularies:
       plain: G_m
       indexed: false
       description: The sheaf of units.
+  symbols:
+    - id: FA1
+      plain: F^A1(#0)
+      latex: \mathbf{F}^{\mathbb{A}^1}(#0)
+      role: sheaf
+      description: Morel's free strongly $\mathbb{A}^1$-invariant sheaf of groups $\mathbf{F}^{\mathbb{A}^1}(n)$ (not abelian).
+    - id: GWtilde
+      plain: GW~(k)
+      latex: \widetilde{\mathrm{GW}}(k)
+      role: group
+      lean: GWtilde {k}
+      description: The ring $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}$, an extension of $\mathrm{GW}(k)$ by $k^\times/\{\pm1\}$ (Cazanave).
+    - id: Tprime
+      plain: T'_#0
+      latex: \mathbf{T}^{\prime}_{#0}
+      role: sheaf
+      lean: 'TprimeSheaf {k} #0'
+      description: Asok–Fasel's sheaf $\mathbf{T}^{\prime}_n$ in $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$.
+    - id: KSp
+      plain: KSp_#0
+      latex: \mathbf{K}^{\mathrm{Sp}}_{#0}
+      role: sheaf
+      lean: 'KSpSheaf {k} #0'
+      description: Unramified symplectic K-theory $\mathbf{K}^{\mathrm{Sp}}_n$.
+    - id: Fsh
+      plain: F_#0
+      latex: \mathbf{F}_{#0}
+      role: sheaf
+      lean: 'FSheaf {k} #0'
+      description: Asok–Fasel's sheaf $\mathbf{F}_n$, a quotient of $\mathbf{T}_n$.
+    - id: GWsh
+      plain: GW^#0_#1
+      latex: \GWsh^{#0}_{#1}
+      role: sheaf
+      lean: 'GWSheaf {k} #0 #1'
+      description: Sheafified Karoubi–Grothendieck–Witt (hermitian K-theory) groups $\GWsh^j_n$.
+    - id: mu
+      plain: mu_#0
+      latex: \mu_{#0}
+      role: group
+      lean: 'Additive (rootsOfUnity nat#0 {k})'
+      description: The group of $n$-th roots of unity of the base field.
+    - id: pi_f0KQ
+      plain: pi_{#0,#1} f0 KQ
+      latex: \pi_{#0,#1}f_0\mathbf{KQ}
+      role: sheaf
+      lean: 'PiF0KQ {k} #0 #1'
+      description: Homotopy sheaves of the effective cover $f_0\mathbf{KQ}$ of hermitian K-theory.
+    - id: pi_s
+      plain: pi^s_#0
+      latex: \pi^s_{#0}
+      role: cell
+      cell: {atlas: classical_stable, source: {k: '#0'}}
+      description: The classical stable stem $\pi^s_k$, a cell of the classical stable atlas.
+    - id: pi_mot_stable
+      plain: stable pi_{#0,#1}
+      latex: \pi_{#0,#1}(\mathbb{1})
+      role: cell
+      cell: {atlas: motivic_stable, source: {s: '#0', w: '#1'}}
+      description: The stable motivic stem $\pi_{s,w}(\mathbb{1})$ over the same base, a cell of the motivic stable atlas.
 references:
   - id: Morel2012
     type: book

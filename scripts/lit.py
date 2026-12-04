@@ -42,7 +42,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections.abc import Callable, Iterator
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -67,6 +69,12 @@ STATES = (
 )
 RELEVANCE = ("high", "medium", "low", "none")
 CLAIM_HOURS = 6
+# A 4xx other than "gone" is retried once after this pause before a paper is called unavailable: arXiv answered one
+# PDF request with 406 on 2026-12-04 and the same request a minute later with the PDF. An `unavailable` paper whose
+# reason was such an HTTP error gets a recheck job after RECHECK_HOURS.
+RETRY_4XX_PAUSE = 30
+GONE = (404, 410)
+RECHECK_HOURS = 24
 MAX_PDF = 60 * 2**20
 
 
@@ -157,7 +165,7 @@ def paper_id_for(
     arxiv: str | None,
     title: str = "",
     authors: list[str] | None = None,
-    year=None,
+    year: Any = None,
 ) -> str:
     if arxiv:
         return "arxiv-" + arxiv.replace("/", "_")
@@ -223,8 +231,12 @@ class Campaign:
         self.dir = lit
         self.seeds = self._yaml(lit / "seeds.yaml") or {}
         self._cache = cache
-        self.papers: dict[str, dict] = self._jsonl(lit / "papers.jsonl")
-        self.authors: dict[str, dict] = self._jsonl(lit / "authors.jsonl")
+        self.papers: dict[str, dict[str, Any]] = self._jsonl(
+            lit / "papers.jsonl"
+        )
+        self.authors: dict[str, dict[str, Any]] = self._jsonl(
+            lit / "authors.jsonl"
+        )
         self._titles = {
             title_key(p["title"]): pid
             for pid, p in self.papers.items()
@@ -233,7 +245,7 @@ class Campaign:
 
     # -- io
     @staticmethod
-    def _yaml(path: Path):
+    def _yaml(path: Path) -> Any:
         if not path.exists():
             return None
         from ruamel.yaml import YAML
@@ -243,7 +255,7 @@ class Campaign:
         )
 
     @staticmethod
-    def _jsonl(path: Path) -> dict[str, dict]:
+    def _jsonl(path: Path) -> dict[str, dict[str, Any]]:
         out = {}
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
@@ -296,7 +308,7 @@ class Campaign:
         return self._cache
 
     # -- config
-    def cfg(self, key: str, default=None):
+    def cfg(self, key: str, default: Any = None) -> Any:
         return (self.seeds.get("limits") or {}).get(key, default)
 
     # -- authors
@@ -308,7 +320,7 @@ class Campaign:
         queries: list[str] | None = None,
         aliases: list[str] | None = None,
         note: str | None = None,
-    ) -> dict | None:
+    ) -> dict[str, Any] | None:
         if depth > self.cfg("max_author_depth", 2):
             return None
         slug = author_slug(name)
@@ -353,12 +365,12 @@ class Campaign:
         *,
         title: str,
         authors: list[str],
-        year,
+        year: Any,
         depth: int,
         via: str,
         arxiv: str | None = None,
-        **extra,
-    ) -> dict | None:
+        **extra: Any,
+    ) -> dict[str, Any] | None:
         if depth > self.cfg("max_paper_depth", 3):
             return None
         pid = self.find_paper(arxiv, title)
@@ -396,10 +408,10 @@ class Campaign:
         self._titles[title_key(p["title"])] = p["id"]
         return p
 
-    def priority(self, p: dict) -> int:
+    def priority(self, p: dict[str, Any]) -> int:
         score = {0: 100, 1: 60, 2: 30}.get(p["depth"], 10)
         score += {"high": 80, "medium": 30, "low": -20, "none": -100}.get(
-            p.get("relevance"), 0
+            p.get("relevance") or "", 0
         )
         hay = fold((p.get("title", "") + " " + p.get("abstract", "")).lower())
         kw = sum(
@@ -414,7 +426,8 @@ class Campaign:
         score += min(8 * cited, 40)
         if not p.get("arxiv"):
             score -= 15
-        return score
+        result: int = score
+        return result
 
 
 # ---------------------------------------------------------------- network
@@ -440,13 +453,16 @@ def http_get(url: str, cache: Path, limit: int = MAX_PDF) -> bytes:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
-                data = r.read(limit + 1)
+                data: bytes = r.read(limit + 1)
                 if len(data) > limit:
                     raise SystemExit(f"lit: {url} is larger than {limit} bytes")
                 return data
         except urllib.error.HTTPError as ex:
             if ex.code in (429, 500, 502, 503) and attempt < 3:
                 time.sleep(10 * (attempt + 1))
+                continue
+            if 400 <= ex.code < 500 and ex.code not in GONE and attempt == 0:
+                time.sleep(RETRY_4XX_PAUSE)
                 continue
             raise
         except urllib.error.URLError:
@@ -457,7 +473,7 @@ def http_get(url: str, cache: Path, limit: int = MAX_PDF) -> bytes:
     raise AssertionError
 
 
-def parse_atom(xml: bytes) -> tuple[int, list[dict]]:
+def parse_atom(xml: bytes) -> tuple[int, list[dict[str, Any]]]:
     root = ET.fromstring(xml)
     total = int(root.findtext("os:totalResults", "0", ATOM) or 0)
     out = []
@@ -489,7 +505,7 @@ def parse_atom(xml: bytes) -> tuple[int, list[dict]]:
 
 def arxiv_search(
     query: str, cache: Path, start: int = 0, n: int = 100
-) -> tuple[int, list[dict]]:
+) -> tuple[int, list[dict[str, Any]]]:
     url = (
         ARXIV_API
         + "?"
@@ -503,7 +519,7 @@ def arxiv_search(
 # ---------------------------------------------------------------- commands
 
 
-def cmd_init(c: Campaign, args) -> int:
+def cmd_init(c: Campaign, args: argparse.Namespace) -> int:
     n = 0
     for s in c.seeds.get("seeds") or []:
         before = len(c.authors)
@@ -539,7 +555,7 @@ def on_topic(c: Campaign, cats: list[str]) -> bool:
     return not keep or any(x in keep for x in cats)
 
 
-def cmd_crawl(c: Campaign, args) -> int:
+def cmd_crawl(c: Campaign, args: argparse.Namespace) -> int:
     a = c.authors.get(args.slug)
     if not a:
         print(f"lit: no author {args.slug}", file=sys.stderr)
@@ -588,7 +604,7 @@ def cmd_crawl(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_triage_batch(c: Campaign, args) -> int:
+def cmd_triage_batch(c: Campaign, args: argparse.Namespace) -> int:
     rows = sorted(
         (p for p in c.papers.values() if p["state"] == "new"),
         key=lambda p: -c.priority(p),
@@ -609,7 +625,7 @@ def cmd_triage_batch(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_triage(c: Campaign, args) -> int:
+def cmd_triage(c: Campaign, args: argparse.Namespace) -> int:
     p = c.papers.get(args.id)
     if not p or args.rel not in RELEVANCE:
         print("lit: unknown paper or relevance", file=sys.stderr)
@@ -622,13 +638,24 @@ def cmd_triage(c: Campaign, args) -> int:
     return 0
 
 
-def text_path(c: Campaign, p: dict) -> Path | None:
+def text_path(c: Campaign, p: dict[str, Any]) -> Path | None:
     f = p.get("fetched")
     return c.cache / f["text"] if f else None
 
 
-def fetch(c: Campaign, p: dict) -> dict:
-    if p.get("fetched") and text_path(c, p).exists():
+def fetched_text(c: Campaign, p: dict[str, Any]) -> str:
+    """The extracted text of a fetched paper; a paper not yet fetched is the user's error."""
+    path = text_path(c, p)
+    if path is None or not path.exists():
+        raise SystemExit(
+            f"lit: {p['id']} has no text yet; run `lit.py start {p['id']}`"
+        )
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
+    tp = text_path(c, p)
+    if tp is not None and tp.exists():
         return p
     if not p.get("arxiv"):
         q = f'ti:"{p["title"][:120]}"'
@@ -721,22 +748,32 @@ cites: []
 """
 
 
-def cmd_start(c: Campaign, args) -> int:
+def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
     p = c.papers.get(args.id)
     if not p:
         print(f"lit: no paper {args.id}", file=sys.stderr)
         return 2
-    if p["state"] not in ("triaged", "reading", "new"):
+    if p["state"] not in ("triaged", "reading", "new", "unavailable"):
         print(f"lit: {p['id']} is {p['state']}", file=sys.stderr)
         return 2
     try:
         p = fetch(c, p)
     except (LookupError, urllib.error.HTTPError) as ex:
-        p["state"], p["unavailable_reason"] = "unavailable", str(ex)
+        p["state"], p["unavailable_reason"], p["unavailable_at"] = (
+            "unavailable",
+            str(ex),
+            now(),
+        )
+        if isinstance(ex, urllib.error.HTTPError):
+            p["unavailable_code"] = ex.code
+        else:
+            p.pop("unavailable_code", None)
         c.save()
         c.log(f"unavailable {p['id']}: {ex}")
         print(f"{p['id']}: unavailable ({ex}); run `lit.py next` again")
         return 0
+    for k in ("unavailable_reason", "unavailable_at", "unavailable_code"):
+        p.pop(k, None)
     p["state"], p["claimed"] = (
         "reading",
         {"by": args.by or "agent", "at": now()},
@@ -782,9 +819,11 @@ DEFAULT_GREP = (
 )
 
 
-def _grep(c: Campaign, p: dict, pattern: str | None, limit: int = 80) -> None:
+def _grep(
+    c: Campaign, p: dict[str, Any], pattern: str | None, limit: int = 80
+) -> None:
     rx = re.compile(pattern or DEFAULT_GREP, re.I)
-    text = text_path(c, p).read_text(encoding="utf-8", errors="replace")
+    text = fetched_text(c, p)
     shown = 0
     for page, body in enumerate(text.split("\f"), 1):
         for line in body.splitlines():
@@ -796,18 +835,14 @@ def _grep(c: Campaign, p: dict, pattern: str | None, limit: int = 80) -> None:
                     return
 
 
-def cmd_grep(c: Campaign, args) -> int:
+def cmd_grep(c: Campaign, args: argparse.Namespace) -> int:
     p = c.papers[args.id]
     _grep(c, p, args.regex, limit=args.limit)
     return 0
 
 
-def cmd_page(c: Campaign, args) -> int:
-    pages = (
-        text_path(c, c.papers[args.id])
-        .read_text(encoding="utf-8", errors="replace")
-        .split("\f")
-    )
+def cmd_page(c: Campaign, args: argparse.Namespace) -> int:
+    pages = fetched_text(c, c.papers[args.id]).split("\f")
     for n in range(args.n, min(args.n + args.count, len(pages) + 1)):
         print(f"===== PDF page {n} of {len(pages)} =====")
         print(pages[n - 1])
@@ -817,13 +852,13 @@ def cmd_page(c: Campaign, args) -> int:
 # -- the atlas
 
 
-def load_atlas():
+def load_atlas() -> Any:
     from atlas.loader import load_rt
 
     return load_rt(ROOT / "data" / "atlas.yaml")
 
 
-def cmd_vocab(c: Campaign, args) -> int:
+def cmd_vocab(c: Campaign, args: argparse.Namespace) -> int:
     doc = load_atlas()
     for a in doc["atlases"]:
         print(f"atlas {a['id']}: bases {', '.join(a.get('bases') or [])}")
@@ -845,7 +880,7 @@ def cmd_vocab(c: Campaign, args) -> int:
     return 0
 
 
-def load_bundle() -> dict:
+def load_bundle() -> dict[str, Any]:
     """build/atlas-bundle.json, rebuilt when data/atlas.yaml is newer: it has every cell's candidates
     (entries, families, rules, tables, map rules), so a cell covered by a formula shows up too."""
     bundle, atlas = (
@@ -864,10 +899,11 @@ def load_bundle() -> dict:
             capture_output=True,
             timeout=600,
         )
-    return json.loads(bundle.read_text(encoding="utf-8"))
+    bundle_doc: dict[str, Any] = json.loads(bundle.read_text(encoding="utf-8"))
+    return bundle_doc
 
 
-def cmd_cell(c: Campaign, args) -> int:
+def cmd_cell(c: Campaign, args: argparse.Namespace) -> int:
     want = {}
     for kv in args.keys:
         k, _, v = kv.partition("=")
@@ -932,13 +968,13 @@ COMPARE = ("new", "agrees", "refines", "conflicts", "unclear")
 ACTIONS = ("propose", "propose_later", "note", "needs_konrad")
 
 
-def pub_year(p: dict):
+def pub_year(p: dict[str, Any]) -> Any:
     """The year of the journal version if arXiv names one (as the atlas's references do), else the arXiv year."""
     m = re.search(r"\((19|20)(\d\d)\)", p.get("journal_ref") or "")
     return int(m.group(1) + m.group(2)) if m else p.get("year")
 
 
-def ref_id_for(p: dict) -> str:
+def ref_id_for(p: dict[str, Any]) -> str:
     surs = [
         re.sub(
             r"[^A-Za-z]", "", fold(split_name(a)[1]).title().replace(" ", "")
@@ -952,7 +988,9 @@ def ref_id_for(p: dict) -> str:
     )
 
 
-def reference_item(p: dict, doc) -> tuple[str, dict | None]:
+def reference_item(
+    p: dict[str, Any], doc: Any
+) -> tuple[str, dict[str, Any] | None]:
     for r in doc["references"]:
         if p.get("arxiv") and str(r.get("arxiv") or "") == p["arxiv"]:
             return r["id"], None
@@ -982,8 +1020,8 @@ def reference_item(p: dict, doc) -> tuple[str, dict | None]:
 
 
 def check_findings(
-    c: Campaign, p: dict, doc: dict
-) -> tuple[list[str], list[dict], dict | None]:
+    c: Campaign, p: dict[str, Any], doc: dict[str, Any]
+) -> tuple[list[str], list[dict[str, Any]], dict[str, Any] | None]:
     """Errors, the findings, and the contribution (or None)."""
     errs: list[str] = []
     fpath = c.dir / "findings" / f"{p['id']}.yaml"
@@ -999,7 +1037,7 @@ def check_findings(
         errs.append("read.by: say which model read the paper")
     if not str(f.get("summary") or "").strip():
         errs.append("summary: empty")
-    text = text_path(c, p).read_text(encoding="utf-8", errors="replace")
+    text = fetched_text(c, p)
     finds = f.get("findings") or []
     entries, seen = [], set()
     for i, x in enumerate(finds):
@@ -1091,7 +1129,7 @@ def check_findings(
     return errs, finds, contribution
 
 
-def cmd_check(c: Campaign, args) -> int:
+def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
     from atlas.contrib import ContributionError, apply
     from ruamel.yaml import YAML
 
@@ -1185,7 +1223,7 @@ def cmd_check(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_release(c: Campaign, args) -> int:
+def cmd_release(c: Campaign, args: argparse.Namespace) -> int:
     p = c.papers[args.id]
     p.pop("claimed", None)
     if p["state"] == "reading":
@@ -1195,7 +1233,7 @@ def cmd_release(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_reopen(c: Campaign, args) -> int:
+def cmd_reopen(c: Campaign, args: argparse.Namespace) -> int:
     """A checked paper back to triaged, findings file kept: for a second reading under changed rules."""
     p = c.papers[args.id]
     p["state"] = "triaged"
@@ -1205,12 +1243,12 @@ def cmd_reopen(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_note(c: Campaign, args) -> int:
+def cmd_note(c: Campaign, args: argparse.Namespace) -> int:
     c.log("note: " + " ".join(args.text))
     return 0
 
 
-def cmd_library(c: Campaign, args) -> int:
+def cmd_library(c: Campaign, args: argparse.Namespace) -> int:
     rows = sorted(
         (
             p
@@ -1258,6 +1296,25 @@ def jobs(c: Campaign) -> list[tuple[int, str, str]]:
                         f"Run `lit.py start {p['id']}` (keeps the findings file) and finish it.",
                     )
                 )
+    recheck = dt.datetime.now(dt.UTC) - dt.timedelta(hours=RECHECK_HOURS)
+    for p in c.papers.values():
+        if (
+            p["state"] == "unavailable"
+            and p.get("unavailable_code")
+            and p["unavailable_code"] not in GONE
+        ):
+            at = dt.datetime.fromisoformat(
+                p.get("unavailable_at", "1970-01-01T00:00:00+00:00")
+            )
+            if at < recheck:
+                out.append(
+                    (
+                        c.priority(p),
+                        "recheck",
+                        f"{p['id']} was unavailable ({p['unavailable_reason']}, "
+                        f"{at:%Y-%m-%d %H:%M}). Run `lit.py start {p['id']}` again.",
+                    )
+                )
     for a in c.authors.values():
         if not a["crawled"]:
             out.append(
@@ -1292,7 +1349,7 @@ def jobs(c: Campaign) -> list[tuple[int, str, str]]:
     return sorted(out, key=lambda j: -j[0])
 
 
-def cmd_next(c: Campaign, args) -> int:
+def cmd_next(c: Campaign, args: argparse.Namespace) -> int:
     js = jobs(c)
     if not js:
         print(
@@ -1304,7 +1361,7 @@ def cmd_next(c: Campaign, args) -> int:
     return 0
 
 
-def cmd_status(c: Campaign, args) -> int:
+def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
     from collections import Counter
 
     st = Counter(p["state"] for p in c.papers.values())
@@ -1349,7 +1406,7 @@ def cmd_status(c: Campaign, args) -> int:
 
 
 @contextlib.contextmanager
-def locked(lit: Path):
+def locked(lit: Path) -> Iterator[None]:
     lit.mkdir(parents=True, exist_ok=True)
     with open(lit / ".lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
@@ -1398,7 +1455,9 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("note")
     s.add_argument("text", nargs="+")
     args = ap.parse_args(argv)
-    fn = globals()["cmd_" + args.cmd.replace("-", "_")]
+    fn: Callable[[Campaign, argparse.Namespace], int] = globals()[
+        "cmd_" + args.cmd.replace("-", "_")
+    ]
     with locked(LIT):
         return fn(Campaign(LIT), args)
 

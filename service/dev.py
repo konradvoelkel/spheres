@@ -12,8 +12,10 @@ import argparse
 import functools
 import sys
 import urllib.parse
+from collections.abc import Callable
 from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
+from typing import Any
 
 from service import drafting
 from service.fake_claude import FakeClient
@@ -23,11 +25,13 @@ from service.store import Store
 from service.web import App, Keys
 
 
-def make_handler(app: App, mod: Mod, dist: Path):
+def make_handler(
+    app: App, mod: Mod, dist: Path
+) -> Callable[..., SimpleHTTPRequestHandler]:
     class Handler(SimpleHTTPRequestHandler):
         timeout = HANDLER_TIMEOUT
 
-        def log_message(self, *args) -> None:
+        def log_message(self, *args: Any) -> None:
             pass
 
         def do_GET(self) -> None:

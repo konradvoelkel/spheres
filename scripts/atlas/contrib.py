@@ -19,11 +19,13 @@ import json
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
+import deal
 from ruamel.yaml.comments import CommentedMap, CommentedSeq
 from ruamel.yaml.error import YAMLError
 
-from .loader import yaml_rt
+from .loader import to_plain, yaml_rt
 
 COLLECTIONS = (
     "entries",
@@ -47,12 +49,12 @@ class Result:
     applied: list[tuple[str, str, str]] = field(
         default_factory=list
     )  # (action, collection, id)
-    findings: list[dict] = field(
+    findings: list[dict[str, Any]] = field(
         default_factory=list
     )  # validator findings on the result
 
     @property
-    def errors(self) -> list[dict]:
+    def errors(self) -> list[dict[str, Any]]:
         return [f for f in self.findings if f["severity"] == "error"]
 
     @property
@@ -60,7 +62,7 @@ class Result:
         return not self.errors
 
 
-def _entry_key(doc: CommentedMap, e) -> tuple:
+def _entry_key(doc: CommentedMap, e: Any) -> tuple[Any, ...]:
     atlases = [a.get("id") for a in doc.get("atlases") or []]
     t, s = dict(e.get("target") or {}), dict(e.get("source") or {})
     return (
@@ -72,7 +74,7 @@ def _entry_key(doc: CommentedMap, e) -> tuple:
     )
 
 
-def parse(contribution_text: str) -> list[dict]:
+def parse(contribution_text: str) -> list[dict[str, Any]]:
     y = yaml_rt()
     try:
         doc = y.load(contribution_text)
@@ -127,6 +129,34 @@ def verified_items(contribution_text: str) -> list[tuple[str, str]]:
     return out
 
 
+def _untouched_keep_values(atlas_text: str, result: Result) -> bool:
+    """Items the contribution does not name are the same after applying it."""
+    before = to_plain(yaml_rt().load(atlas_text))
+    after = to_plain(yaml_rt().load(result.text))
+    named = {(coll, iid) for _, coll, iid in result.applied}
+    for coll in COLLECTIONS:
+        old = {
+            x["id"]: x
+            for x in before.get(coll) or []
+            if isinstance(x, dict) and "id" in x
+        }
+        new = {
+            x["id"]: x
+            for x in after.get(coll) or []
+            if isinstance(x, dict) and "id" in x
+        }
+        for iid, item in old.items():
+            if (coll, iid) not in named and new.get(iid) != item:
+                return False
+    return True
+
+
+@deal.raises(ContributionError)
+@deal.ensure(
+    lambda atlas_text, contribution_text, schema_path, result: (
+        _untouched_keep_values(atlas_text, result)
+    )
+)
 def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
     """Apply, reformat and validate. Never raises for validation findings; raises ContributionError
     for a malformed contribution or an add/replace that cannot apply."""

@@ -6,16 +6,20 @@ from __future__ import annotations
 import threading
 import time
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 
 class Limiter:
     def __init__(
-        self, max_events: int, window_s: float, clock=time.monotonic
+        self,
+        max_events: int,
+        window_s: float,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.max = max_events
         self.window = window_s
         self.clock = clock
-        self.events: dict[str, deque] = defaultdict(deque)
+        self.events: dict[str, deque[float]] = defaultdict(deque)
         self.lock = threading.Lock()
 
     def take(self, key: str) -> bool:

@@ -3,6 +3,10 @@ import Mathlib.FieldTheory.Perfect
 import Mathlib.Data.ZMod.Defs
 import Mathlib.Basic.Complex.Basic
 import Mathlib.NumberTheory.NumberField.Basic
+import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.Topology.Homotopy.HomotopyGroup
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.RingTheory.RootsOfUnity.Basic
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -13,6 +17,11 @@ stated and kept in sync (SPEC §5). A statement that depends on these placeholde
 "proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
 proved. Replacing a placeholder by a real mathlib definition is exactly the formalization roadmap
 listed on the site's `/lean/` page.
+
+The classical unstable atlas needs no placeholder: its groups are mathlib's homotopy groups of
+the unit sphere (`SpherePi`), so its statements can be proved outright. The groups that values
+denote (SPEC §15.5) are real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN`
+(`A ⊗ ℤ/n` as `A/nA`) and `IsExtension`.
 -/
 
 namespace MotivicAtlas
@@ -63,5 +72,104 @@ axiom GmSheaf (k : Type u) [Field k] : AbSheaf k
 
 /-- Placeholder: the zero sheaf. -/
 axiom ZeroSheaf (k : Type u) [Field k] : AbSheaf k
+
+/-- Placeholder: the motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)`. -/
+axiom StablePi (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
+
+/-- Placeholder: the direct sum of two sheaves. -/
+axiom AbSheaf.sum {k : Type u} [Field k] : AbSheaf k → AbSheaf k → AbSheaf k
+
+/-- Placeholder: `F ⊗ ℤ/n` for a sheaf `F`. -/
+axiom AbSheaf.modN {k : Type u} [Field k] : AbSheaf k → ℕ → AbSheaf k
+
+/-- Placeholder: the constant sheaf of an abelian group. -/
+axiom AbSheaf.const (k : Type u) [Field k] (A : Type) [AddCommGroup A] : AbSheaf k
+
+/-- Placeholder: `0 → F → G → H → 0` is exact. -/
+axiom AbSheaf.IsExtension {k : Type u} [Field k] : AbSheaf k → AbSheaf k → AbSheaf k → Prop
+
+/-- Placeholder: Asok–Fasel's sheaf `𝐓'_n`. -/
+axiom TprimeSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+
+/-- Placeholder: unramified symplectic K-theory `𝐊^{Sp}_n`. -/
+axiom KSpSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+
+/-- Placeholder: Asok–Fasel's sheaf `𝐅_n`. -/
+axiom FSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+
+/-- Placeholder: the sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`. -/
+axiom GWSheaf (k : Type u) [Field k] (j n : ℤ) : AbSheaf k
+
+/-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
+axiom PiF0KQ (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
+
+/-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
+axiom GWtilde (k : Type u) [Field k] : Type
+
+/-- Placeholder: its group structure. -/
+axiom GWtilde.group (k : Type u) [Field k] : AddCommGroup (GWtilde k)
+
+noncomputable instance (k : Type u) [Field k] : AddCommGroup (GWtilde k) := GWtilde.group k
+
+/-! ## Classical, `C₂`-equivariant and étale -/
+
+/-- The unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` (mathlib). -/
+abbrev Sphere (n : ℕ) : Type := Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
+
+/-- The base point `e₀` of `Sⁿ`. -/
+noncomputable def Sphere.pt (n : ℕ) : Sphere n :=
+  ⟨EuclideanSpace.single 0 1, by simp⟩
+
+/-- `πᵢ(Sⁿ)`, mathlib's homotopy group at the base point (a group for `i ≥ 1`). -/
+abbrev SpherePi (n i : ℕ) : Type := HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)
+
+/-- Placeholder: the stable stem `π^s_k` (mathlib has no stable homotopy groups). -/
+axiom StableStem (k : ℤ) : Type
+
+/-- Placeholder: its group structure. -/
+axiom StableStem.group (k : ℤ) : AddCommGroup (StableStem k)
+
+noncomputable instance (k : ℤ) : AddCommGroup (StableStem k) := StableStem.group k
+
+/-- Placeholder: the `C₂`-equivariant unstable group `π^{C₂}_{a,b}(S^{p,q})`. -/
+axiom C2Pi (p q a b : ℕ) : Type
+
+/-- Placeholder: its group structure. -/
+axiom C2Pi.group (p q a b : ℕ) : AddCommGroup (C2Pi p q a b)
+
+noncomputable instance (p q a b : ℕ) : AddCommGroup (C2Pi p q a b) := C2Pi.group p q a b
+
+/-- Placeholder: the `C₂`-equivariant stable stem `π^{C₂}_{s,w}`. -/
+axiom C2StablePi (s w : ℤ) : Type
+
+/-- Placeholder: its group structure. -/
+axiom C2StablePi.group (s w : ℤ) : AddCommGroup (C2StablePi s w)
+
+noncomputable instance (s w : ℤ) : AddCommGroup (C2StablePi s w) := C2StablePi.group s w
+
+/-- Placeholder: the `ℓ`-adic étale homotopy group `πᵢ(Sⁿ)^∧_ℓ`. -/
+axiom EtalePi (ℓ n i : ℕ) : Type
+
+/-- Placeholder: its group structure. -/
+axiom EtalePi.group (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i)
+
+noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := EtalePi.group ℓ n i
+
+/-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. -/
+axiom AtlasMap (name : String) (A B : Type) [AddGroup A] [AddGroup B] : A →+ B
+
+/-! ## Groups that values denote -/
+
+/-- `A ⊗ ℤ/n`, as `A/nA`. -/
+abbrev ModN (A : Type*) [AddCommGroup A] (n : ℕ) : Type _ :=
+  A ⧸ (zsmulAddGroupHom (α := A) (n : ℤ)).range
+
+/-- `A . B`: `G` is an extension `0 → A → G → B → 0`. -/
+def IsExtension (A G B : Type*) [AddCommGroup A] [AddCommGroup G] [AddCommGroup B] : Prop :=
+  ∃ (f : A →+ G) (g : G →+ B), Function.Injective f ∧ Function.Surjective g ∧ f.range = g.ker
+
+/-- `A . B` for a group that is only known to be a group (e.g. a low homotopy group). -/
+def IsExtension' (A G B : Type*) [AddCommGroup A] [AddGroup G] [AddCommGroup B] : Prop :=
+  ∃ (f : A →+ G) (g : G →+ B), Function.Injective f ∧ Function.Surjective g ∧ f.range = g.ker
 
 end MotivicAtlas

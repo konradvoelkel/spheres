@@ -1,0 +1,230 @@
+"""Property tests of the core's contracts (SPEC §15.4), on generated input.
+
+The contracts themselves sit on the functions (`deal`); these tests feed them terms, normal forms
+and expressions that Hypothesis generates over the atlas's own vocabulary.
+"""
+
+from __future__ import annotations
+
+import random
+from pathlib import Path
+
+import deal
+import pytest
+from atlas import terms as T
+from atlas.expr import ExprError, compile_expr
+from atlas.kinds import KINDS, MAPS, transform
+from atlas.loader import load_rt, to_plain
+from atlas.model import STATUS_ORDER, VERIF_ORDER, Atlas, weaker
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
+
+ROOT = Path(__file__).resolve().parents[1]
+ATLAS = Atlas(to_plain(load_rt(ROOT / "data" / "atlas.yaml")))
+VOC = ATLAS.voc
+FAST = settings(
+    max_examples=150,
+    deadline=None,
+    suppress_health_check=[HealthCheck.too_slow],
+)
+
+
+def test_contracts_are_on() -> None:
+    with pytest.raises(deal.PreContractError):
+        T.render_plain(T.Sum((T.Int(),)), VOC)
+
+
+# ---- terms ---------------------------------------------------------------------------------
+
+small = st.integers(min_value=-12, max_value=40)
+modulus = st.integers(min_value=1, max_value=60)
+
+
+def sym(s: T.Symbol) -> st.SearchStrategy[T.Term]:
+    return st.tuples(*[small] * s.arity).map(lambda idx: T.Sym(s.id, idx))
+
+
+ATOMS: st.SearchStrategy[T.Term] = st.one_of(
+    st.just(T.Zero()),
+    st.just(T.Int()),
+    st.just(T.Unknown()),
+    *[sym(s) for s in VOC.symbols.values()],
+)
+
+
+def grow(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
+    return st.one_of(
+        st.lists(child, min_size=2, max_size=4).map(
+            lambda ps: T.Sum(tuple(ps))
+        ),
+        st.builds(T.Ext, child, child),
+        st.builds(T.Quot, child, modulus),
+        st.builds(T.Pow, child, st.integers(min_value=0, max_value=3)),
+    )
+
+
+terms = st.recursive(ATOMS, grow, max_leaves=8)
+
+
+def grow_split(child: st.SearchStrategy[T.Term]) -> st.SearchStrategy[T.Term]:
+    """Sums, quotients and powers: no extensions (`Z . Z/2` is Z or Z + Z/2)."""
+    return st.one_of(
+        st.lists(child, min_size=2, max_size=4).map(
+            lambda ps: T.Sum(tuple(ps))
+        ),
+        st.builds(T.Quot, child, modulus),
+        st.builds(T.Pow, child, st.integers(min_value=0, max_value=3)),
+    )
+
+
+known = st.recursive(
+    st.one_of(st.just(T.Zero()), st.just(T.Int())), grow_split, max_leaves=8
+)
+
+
+@FAST
+@given(terms)
+def test_render_then_parse_gives_the_term_back(t: T.Term) -> None:
+    text = T.render_plain(t, VOC)  # the contract checks parse(text) == canon(t)
+    assert T.parse(text, VOC) == T.canon(t)
+    T.render_latex(t, VOC)  # total
+
+
+@FAST
+@given(terms)
+def test_normal_form_is_idempotent_and_well_formed(t: T.Term) -> None:
+    nf = T.normalize(t, VOC)  # the contracts check nf_ok and idempotence
+    assert T.nf_ok(nf)
+    if not nf.unknown:
+        assert T.normalize(T.parse(T.nf_plain(nf), VOC), VOC) == nf
+
+
+@FAST
+@given(st.lists(terms, min_size=2, max_size=4), st.randoms())
+def test_normal_form_ignores_the_order_of_summands(
+    parts: list[T.Term], rnd: random.Random
+) -> None:
+    shuffled = list(parts)
+    rnd.shuffle(shuffled)
+    a = T.normalize(T.Sum(tuple(parts)), VOC)
+    b = T.normalize(T.Sum(tuple(shuffled)), VOC)
+    assert a == b
+
+
+@FAST
+@given(terms, terms)
+def test_compare_is_reflexive_and_symmetric(a: T.Term, b: T.Term) -> None:
+    na, nb = T.normalize(a, VOC), T.normalize(b, VOC)
+    assert T.compare(na, na) == ("open" if na.unknown else "equal")
+    assert T.compare(na, nb) == T.compare(nb, na)
+
+
+@FAST
+@given(known)
+def test_fully_known_terms_are_concrete(t: T.Term) -> None:
+    assert T.normalize(t, VOC).concrete
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "how"),
+    [
+        ("Z/3 . Z/8", "Z/24", "equal"),  # coprime orders: splits
+        ("Z/2 . Z", "Z/2 + Z", "equal"),  # free quotient: splits
+        ("Z . Z/2", "Z", "incomparable"),  # Z or Z + Z/2
+        ("Z/2 . Z/2", "Z/4", "incomparable"),  # Z/4 or (Z/2)^2
+        ("GW/1", "0", "equal"),
+    ],
+)
+def test_extensions_split_only_when_they_must(a: str, b: str, how: str) -> None:
+    na = T.normalize(T.parse(a, VOC), VOC)
+    nb = T.normalize(T.parse(b, VOC), VOC)
+    assert T.compare(na, nb) == how
+
+
+@FAST
+@given(st.integers(min_value=-5000, max_value=5000).filter(bool))
+def test_prime_powers(n: int) -> None:
+    T.prime_powers(n)  # the contracts check product, prime powers, coprimality
+
+
+# ---- expressions ---------------------------------------------------------------------------
+
+NAMES = sorted(KINDS["motivic_unstable"].vanishing_names)
+leaf = st.one_of(st.sampled_from(NAMES), small.map(str))
+exprs = st.recursive(
+    leaf,
+    lambda c: st.one_of(
+        st.tuples(c, st.sampled_from(["+", "-", "*", "%"]), c).map(
+            lambda x: f"({x[0]} {x[1]} {x[2]})"
+        ),
+        st.tuples(c, st.sampled_from(["<", "<=", "==", "!=", ">"]), c).map(
+            lambda x: f"({x[0]} {x[1]} {x[2]})"
+        ),
+    ),
+    max_leaves=6,
+)
+
+
+@FAST
+@given(exprs, st.dictionaries(st.sampled_from(NAMES), small))
+def test_compiled_expressions_read_only_allowed_names(
+    src: str, env: dict[str, int]
+) -> None:
+    f = compile_expr(src, frozenset(NAMES))  # the contract checks the names
+    full = {n: env.get(n, 1) for n in NAMES}
+    try:
+        f(full)
+    except ZeroDivisionError:
+        pass
+
+
+@given(st.sampled_from(["__import__('os')", "x.y", "f(1)", "[1]", "1.5"]))
+def test_forbidden_syntax_is_refused(src: str) -> None:
+    with pytest.raises(ExprError):
+        compile_expr(src, frozenset(NAMES))
+
+
+# ---- maps between kinds --------------------------------------------------------------------
+
+
+def cells(
+    kind: str,
+) -> st.SearchStrategy[tuple[dict[str, int], dict[str, int]]]:
+    k = KINDS[kind]
+    return st.tuples(
+        st.fixed_dictionaries({n: small for n in k.target}),
+        st.fixed_dictionaries({n: small for n in k.source}),
+    ).filter(lambda ts: k.valid(*ts))
+
+
+@pytest.mark.parametrize(("map_kind", "from_kind"), sorted(MAPS))
+def test_transform_lands_in_the_target_kind(
+    map_kind: str, from_kind: str
+) -> None:
+    to_kind = MAPS[(map_kind, from_kind)][0]
+
+    @FAST
+    @given(cells(from_kind))
+    def run(ts: tuple[dict[str, int], dict[str, int]]) -> None:
+        out = transform(map_kind, from_kind, to_kind, *ts)  # contracts check
+        assert out is not None
+
+    run()
+
+
+# ---- the order of status and verification --------------------------------------------------
+
+
+@given(
+    st.sampled_from([STATUS_ORDER, VERIF_ORDER]).flatmap(
+        lambda o: st.tuples(
+            st.just(o), st.lists(st.sampled_from(o), min_size=1, max_size=5)
+        )
+    )
+)
+def test_weaker_is_never_stronger_than_a_premise(
+    ov: tuple[list[str], list[str]],
+) -> None:
+    order, vals = ov
+    w = weaker(order, *vals)  # the contract checks it
+    assert w in vals

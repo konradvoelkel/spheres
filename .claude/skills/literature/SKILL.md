@@ -12,7 +12,7 @@ Then loop:
 
 1. `uv run python scripts/lit.py next`
 2. Do exactly the job its `JOB` line names, as the README describes it:
-   - **crawl**, **triage**: yourself.
+   - **crawl**, **triage**, **recheck**: yourself (a recheck that fetches becomes a read).
    - **read**, **resume**, **fix**: hand the paper to the `literature-reader` subagent (Agent tool,
      `subagent_type: literature-reader`; it runs on Sonnet at medium effort) with the paper id and nothing
      else to do. Wait for it, then confirm with `uv run python scripts/lit.py status` that the paper left

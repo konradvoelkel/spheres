@@ -4,35 +4,47 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
+from typing import Any
 
 import pytest
 from atlas.expr import ExprError, compile_expr
-from atlas.kinds import KINDS, cell_key, transform
+from atlas.kinds import KINDS, Idx, cell_key, transform
 from atlas.loader import load_rt, to_plain
-from atlas.model import Atlas
+from atlas.model import Atlas, Candidate
 from conftest import ATLAS, ROOT, SCHEMA
+
+Table = dict[tuple[Any, ...], dict[str, Any]]
 
 
 @pytest.fixture(scope="module")
-def atlas():
+def atlas() -> Atlas:
     return Atlas(to_plain(load_rt(ATLAS)))
 
 
 @pytest.fixture(scope="module")
-def table(atlas):
+def table(atlas: Atlas) -> Table:
     return atlas.resolve(atlas.candidates())
 
 
-def pick(table, atlas_id, t, s, level, base):
+def pick(
+    table: Table,
+    atlas_id: str,
+    t: Idx,
+    s: Idx,
+    level: str,
+    base: str,
+) -> Candidate:
     slot = table[(atlas_id, cell_key(t, s), level)]
-    return slot["cands"][slot["pick"][base]]
+    c: Candidate = slot["cands"][slot["pick"][base]]
+    return c
 
 
-def mot(p, q, a, b):
+def mot(p: int, q: int, a: int, b: int) -> tuple[Idx, Idx]:
     return {"p": p, "q": q}, {"a": a, "b": b}
 
 
-def test_atlas_validates_strict():
+def test_atlas_validates_strict() -> None:
     r = subprocess.run(
         [
             sys.executable,
@@ -47,7 +59,7 @@ def test_atlas_validates_strict():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_atlas_is_canonical():
+def test_atlas_is_canonical() -> None:
     r = subprocess.run(
         [
             sys.executable,
@@ -61,7 +73,7 @@ def test_atlas_is_canonical():
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_cli_exit_codes(tmp_path):
+def test_cli_exit_codes(tmp_path: Path) -> None:
     v = [sys.executable, str(ROOT / "scripts/validate_atlas.py")]
     assert (
         subprocess.run(
@@ -93,12 +105,12 @@ def test_cli_exit_codes(tmp_path):
         "'s'",
     ],
 )
-def test_expr_rejects(src):
+def test_expr_rejects(src: str) -> None:
     with pytest.raises(ExprError):
         compile_expr(src, {"a", "x"})
 
 
-def test_expr_evaluates():
+def test_expr_evaluates() -> None:
     assert (
         compile_expr("s >= 2 and (q == 1 or not b)", {"s", "q", "b"})(
             {"s": 2, "q": 3, "b": 0}
@@ -127,11 +139,17 @@ def test_expr_evaluates():
         ),
     ],
 )
-def test_motivic_unstable_cells(table, cell, level, base, expected):
+def test_motivic_unstable_cells(
+    table: Table,
+    cell: tuple[Idx, Idx],
+    level: str,
+    base: str,
+    expected: str,
+) -> None:
     assert pick(table, "motivic_unstable", *cell, level, base).latex == expected
 
 
-def test_spec_z_is_not_filled_by_field_theorems(table):
+def test_spec_z_is_not_filled_by_field_theorems(table: Table) -> None:
     assert (
         pick(
             table, "motivic_unstable", *mot(3, 2, 2, 2), "sheaf", "Spec_Z"
@@ -140,7 +158,7 @@ def test_spec_z_is_not_filled_by_field_theorems(table):
     )
 
 
-def test_hopf_rules_transport_within_atlases(table):
+def test_hopf_rules_transport_within_atlases(table: Table) -> None:
     c = pick(table, "motivic_unstable", *mot(2, 1, 6, 4), "sections", "C")
     assert (c.origin, c.latex, c.via) == (
         "rule_iso",
@@ -153,7 +171,7 @@ def test_hopf_rules_transport_within_atlases(table):
     assert cl.latex == "\\mathbb{Z}/12" and cl.origin == "table"
 
 
-def test_char0_beats_conjecture_at_c(table):
+def test_char0_beats_conjecture_at_c(table: Table) -> None:
     pos = mot(8, 4, 5, 0)
     assert (
         pick(table, "motivic_unstable", *pos, "sheaf", "C").status == "proved"
@@ -164,7 +182,7 @@ def test_char0_beats_conjecture_at_c(table):
     )
 
 
-def test_classical_tables(table):
+def test_classical_tables(table: Table) -> None:
     assert (
         pick(
             table,
@@ -187,7 +205,7 @@ def test_classical_tables(table):
     ).zero
 
 
-def test_motivic_stable(table, atlas):
+def test_motivic_stable(table: Table, atlas: Atlas) -> None:
     assert (
         pick(table, "motivic_stable", {}, {"s": 3, "w": 2}, "sheaf", "C").latex
         == "\\mathbb{Z}/24"
@@ -198,12 +216,12 @@ def test_motivic_stable(table, atlas):
     zero_line = pick(
         table, "motivic_stable", {}, {"s": 1, "w": 1}, "sections", "C"
     )
-    assert (
-        atlas.sections_value(zero_line, "C")["latex"] == "\\mathbb{Z}/2"
-    )  # W(C)
+    value = atlas.sections_value(zero_line, "C")
+    assert value is not None
+    assert value["latex"] == "\\mathbb{Z}/2"  # W(C)
 
 
-def test_c2_table_and_symbolic_stems(table):
+def test_c2_table_and_symbolic_stems(table: Table) -> None:
     c = pick(table, "c2_stable", {}, {"s": 3, "w": 2}, "sections", "C2")
     assert c.latex == "\\mathbb{Z}/24"
     assert (
@@ -212,7 +230,7 @@ def test_c2_table_and_symbolic_stems(table):
     )
 
 
-def test_freudenthal_edges_are_checked(atlas):
+def test_freudenthal_edges_are_checked(atlas: Atlas) -> None:
     edges = [
         e
         for e in atlas.edges()
@@ -222,12 +240,12 @@ def test_freudenthal_edges_are_checked(atlas):
     assert len(edges) >= 30
 
 
-def test_transport_fills_stable_negative_stem(table):
+def test_transport_fills_stable_negative_stem(table: Table) -> None:
     c = pick(table, "classical_stable", {}, {"k": -1}, "sections", "integral")
     assert c.origin == "transport" and c.zero
 
 
-def test_transforms():
+def test_transforms() -> None:
     assert transform(
         "real_betti",
         "motivic_unstable",

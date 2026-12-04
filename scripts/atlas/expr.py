@@ -9,6 +9,9 @@ from __future__ import annotations
 import ast
 import operator
 from collections.abc import Callable, Mapping
+from typing import Any
+
+import deal
 
 _BIN = {
     ast.Add: operator.add,
@@ -30,13 +33,27 @@ class ExprError(ValueError):
     pass
 
 
+def names_read(src: object) -> set[str]:
+    """The names an expression mentions (empty for a constant or unparseable text)."""
+    if not isinstance(src, str):
+        return set()
+    try:
+        tree = ast.parse(src.strip(), mode="eval")
+    except SyntaxError:
+        return set()
+    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+
+
+@deal.raises(ExprError)
+@deal.ensure(lambda src, names, result: names_read(src) <= set(names))
 def compile_expr(
-    src: int | str, names: frozenset[str] | set[str]
+    src: object, names: frozenset[str] | set[str]
 ) -> Callable[[Mapping[str, int]], int | bool]:
     if isinstance(src, bool):
         raise ExprError("booleans are not expressions")
     if isinstance(src, int):
-        return lambda env, _v=src: _v
+        const = src
+        return lambda env: const
     if not isinstance(src, str) or not src.strip():
         raise ExprError("empty expression")
     try:
@@ -76,13 +93,14 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
     """Turn a checked tree into nested closures once, so evaluation does no tree walking."""
     if isinstance(n, ast.Constant):
         v = n.value
+        assert type(v) is int, "_check admits integer constants only"
         return lambda env: v
     if isinstance(n, ast.Name):
         name = n.id
         return lambda env: env[name]
     if isinstance(n, ast.BinOp):
-        f, l, r = _BIN[type(n.op)], _closure(n.left), _closure(n.right)
-        return lambda env: f(l(env), r(env))
+        f, lhs, rhs = _BIN[type(n.op)], _closure(n.left), _closure(n.right)
+        return lambda env: f(lhs(env), rhs(env))
     if isinstance(n, ast.UnaryOp):
         o = _closure(n.operand)
         if isinstance(n.op, ast.USub):
@@ -96,10 +114,11 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
     if isinstance(n, ast.Compare):
         first = _closure(n.left)
         rest = [
-            (_CMP[type(op)], _closure(c)) for op, c in zip(n.ops, n.comparators)
+            (_CMP[type(op)], _closure(c))
+            for op, c in zip(n.ops, n.comparators, strict=True)
         ]
 
-        def cmp(env):
+        def cmp(env: Mapping[str, int]) -> bool:
             left = first(env)
             for op, c in rest:
                 right = c(env)
@@ -112,7 +131,7 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
     raise ExprError(f"cannot evaluate {type(n).__name__}")
 
 
-def _eval(n: ast.AST, env: Mapping[str, int]):
+def _eval(n: ast.AST, env: Mapping[str, int]) -> Any:
     if isinstance(n, ast.Constant):
         return n.value
     if isinstance(n, ast.Name):
@@ -128,7 +147,7 @@ def _eval(n: ast.AST, env: Mapping[str, int]):
         return any(_eval(v, env) for v in n.values)
     if isinstance(n, ast.Compare):
         left = _eval(n.left, env)
-        for op, c in zip(n.ops, n.comparators):
+        for op, c in zip(n.ops, n.comparators, strict=True):
             right = _eval(c, env)
             if not _CMP[type(op)](left, right):
                 return False

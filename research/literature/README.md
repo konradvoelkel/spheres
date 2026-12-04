@@ -92,6 +92,9 @@ Jobs:
 - **read**: see "Reading a paper".
 - **fix**: the last `check` failed; run `lit.py check ID` to see why, fix the findings file, check again.
 - **resume**: a paper was started and left; `lit.py start ID` keeps the findings file; finish it.
+- **recheck**: a paper was marked unavailable after an HTTP error that may have been passing (not 404/410)
+  more than 24 hours ago. Run `lit.py start ID`; if it fetches, the paper is a read job (hand it to the reader),
+  otherwise it stays unavailable with a new date. (`lit.py` already retries such an error once after 30 s.)
 
 ## Triage
 

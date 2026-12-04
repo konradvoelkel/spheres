@@ -20,8 +20,10 @@ import secrets
 import sys
 import threading
 import urllib.parse
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from typing import Any
 
 from service import drafting
 from service.httputil import (
@@ -73,7 +75,7 @@ def find_item(atlas_text: str, item_id: str) -> tuple[str, object] | None:
     return None
 
 
-def skeleton(s: dict, atlas_text: str) -> str:
+def skeleton(s: dict[str, Any], atlas_text: str) -> str:
     """A starting point for the moderator when there is no Claude draft: the item the submitter
     started from as a `replace`, else a new entry filled from the form."""
     y = yaml_rt()
@@ -97,7 +99,10 @@ def skeleton(s: dict, atlas_text: str) -> str:
             )
     tgt = json.loads(s["target"]) if s.get("target") else {}
     src = json.loads(s["source"]) if s.get("source") else {}
-    flow = lambda d: "{" + ", ".join(f"{k}: {v}" for k, v in d.items()) + "}"
+
+    def flow(d: dict[str, Any]) -> str:
+        return "{" + ", ".join(f"{k}: {v}" for k, v in d.items()) + "}"
+
     val = (s.get("proposed_value") or "").replace("'", "''")
     loc = (s.get("locator") or "TODO").replace("'", "''")
     return f"""# {note}: fill in, then Validate
@@ -126,13 +131,20 @@ changes:
 """
 
 
+def _ledger_amount(r: dict[str, Any]) -> str:
+    """Dollars of a settled draft, or the amount still booked for an open one."""
+    if r["settled"]:
+        return f"${r['dollars']:.2f}"
+    return f"booked ${r['reserved']:.2f}"
+
+
 class Mod:
     def __init__(
         self,
         store: Store,
         repo: Path,
         secret: bytes,
-        client_factory,
+        client_factory: Callable[[], Any],
         origin: str | None = None,
         cap: float = drafting.DAILY_CAP,
     ) -> None:
@@ -168,7 +180,9 @@ class Mod:
             f'<button type="submit">{esc(label)}</button></form>'
         )
 
-    def check(self, h, action: str) -> dict | None:
+    def check(
+        self, h: BaseHTTPRequestHandler, action: str
+    ) -> dict[str, Any] | None:
         if not same_origin(h, self.origin):
             return None
         try:
@@ -180,7 +194,12 @@ class Mod:
         return f
 
     def out(
-        self, h, title: str, body: str, status: int = 200, head: str = ""
+        self,
+        h: BaseHTTPRequestHandler,
+        title: str,
+        body: str,
+        status: int = 200,
+        head: str = "",
     ) -> None:
         nav = (
             '<nav class="modnav"><a href="/mod/">Queue</a> · <a href="/mod/doubts">Doubts</a> · '
@@ -188,13 +207,13 @@ class Mod:
         )
         send(h, status, page(title, nav + body, head=head), HTML)
 
-    def redirect(self, h, to: str) -> None:
+    def redirect(self, h: BaseHTTPRequestHandler, to: str) -> None:
         send(h, 303, b"", HTML, {"Location": to})
 
     # -- pages ----------------------------------------------------------------------------
-    def index(self, h) -> None:
+    def index(self, h: BaseHTTPRequestHandler) -> None:
         rows = self.store.submissions()
-        groups: dict[str, list] = {}
+        groups: dict[str, list[dict[str, Any]]] = {}
         for s in rows:
             groups.setdefault(s["status"], []).append(s)
         spent = self.store.spent_today()
@@ -221,7 +240,11 @@ class Mod:
         self.out(h, "Moderation", "".join(body))
 
     def detail(
-        self, h, sid: int, yaml_text: str | None = None, result_html: str = ""
+        self,
+        h: BaseHTTPRequestHandler,
+        sid: int,
+        yaml_text: str | None = None,
+        result_html: str = "",
     ) -> None:
         s = self.store.submission(sid)
         if not s:
@@ -390,7 +413,7 @@ class Mod:
         return r.ok, html_, r
 
     # -- actions ----------------------------------------------------------------------------
-    def post(self, h, path: str) -> None:
+    def post(self, h: BaseHTTPRequestHandler, path: str) -> None:
         m = re.fullmatch(
             r"/mod/s/(\d+)/(draft|validate|accept|reject|retry)", path
         )
@@ -411,7 +434,8 @@ class Mod:
                     "<h1>Refused</h1><p>Stale or foreign form.</p>",
                     403,
                 )
-            return getattr(self, "do_" + act)(h, s, f)
+            getattr(self, "do_" + act)(h, s, f)
+            return None
         if path == "/mod/doubts/reason":
             f = self.check(h, path)
             if f is None:
@@ -431,7 +455,9 @@ class Mod:
             return self.redirect(h, "/mod/doubts")
         return self.out(h, "Not found", "<h1>Not found</h1>", 404)
 
-    def check_accept(self, h, sid: int) -> dict | None:
+    def check_accept(
+        self, h: BaseHTTPRequestHandler, sid: int
+    ) -> dict[str, Any] | None:
         if not same_origin(h, self.origin):
             return None
         try:
@@ -444,7 +470,9 @@ class Mod:
             return None
         return f
 
-    def do_draft(self, h, s, f) -> None:
+    def do_draft(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
         sid = s["id"]
         t = self.threads.get(sid)
         if (
@@ -463,15 +491,19 @@ class Mod:
         t.start()
         return self.redirect(h, f"/mod/s/{sid}")
 
-    def do_validate(self, h, s, f) -> None:
+    def do_validate(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
         _, html_, _ = self.validate(f.get("yaml", ""))
         return self.detail(h, s["id"], f.get("yaml", ""), html_)
 
-    def do_accept(self, h, s, f) -> None:
+    def do_accept(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
         if s["status"] != "pending":
             return self.redirect(h, f"/mod/s/{s['id']}")
         ok, html_, r = self.validate(f.get("yaml", ""))
-        if not ok:
+        if not ok or r is None:
             return self.detail(h, s["id"], f.get("yaml", ""), html_)
         raised = contrib.verified_items(f["yaml"])
         note = (f.get("read_note") or "").strip()
@@ -491,20 +523,24 @@ class Mod:
         )
         return self.redirect(h, f"/mod/s/{s['id']}")
 
-    def do_reject(self, h, s, f) -> None:
+    def do_reject(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
         reason = (f.get("reason") or "").strip()
         if s["status"] == "pending" and reason:
             self.store.decide(s["id"], "rejected", reason[:2000])
         return self.redirect(h, f"/mod/s/{s['id']}")
 
-    def do_retry(self, h, s, f) -> None:
+    def do_retry(
+        self, h: BaseHTTPRequestHandler, s: dict[str, Any], f: dict[str, Any]
+    ) -> None:
         if s["status"] == "failed":
             self.store.update_submission(s["id"], status="accepted", error=None)
         return self.redirect(h, f"/mod/s/{s['id']}")
 
-    def doubts(self, h) -> None:
-        open_: dict[str, list] = {}
-        done = []
+    def doubts(self, h: BaseHTTPRequestHandler) -> None:
+        open_: dict[str, list[dict[str, Any]]] = {}
+        done: list[dict[str, Any]] = []
         for v in self.store.vote_list("doubt", moderation=True):
             (
                 done if v["resolved_at"] else open_.setdefault(v["key"], [])
@@ -515,7 +551,7 @@ class Mod:
             "the resolution is public on the doubts page.</p>"
         ]
 
-        def reason_row(v) -> str:
+        def reason_row(v: dict[str, Any]) -> str:
             if not v["reason"]:
                 return f"<li>{esc(v['updated'][:10])}: (no reason given)</li>"
             flip = "Hide reason" if v["reason_public"] else "Publish reason"
@@ -560,11 +596,11 @@ class Mod:
         )
         self.out(h, "Doubts", "".join(parts))
 
-    def ledger(self, h) -> None:
+    def ledger(self, h: BaseHTTPRequestHandler) -> None:
         rows = self.store.ledger()
         t = "".join(
             f"<tr><td>{esc(r['created'][:16])}</td><td>#{r['submission']}</td><td>{esc(r['model'])}</td>"
-            f"<td>{'$%.2f' % r['dollars'] if r['settled'] else 'booked $%.2f' % r['reserved']}</td>"
+            f"<td>{_ledger_amount(r)}</td>"
             f"<td>{r['input_tokens'] or 0}/{r['cache_read'] or 0}/{r['cache_write'] or 0}/{r['output_tokens'] or 0}</td>"
             f"<td>{r['web_fetches'] or 0}/{r['web_searches'] or 0}</td><td>{esc(r['note'] or '')}</td></tr>"
             for r in rows
@@ -577,7 +613,7 @@ class Mod:
             f"<th>Tokens in/cache read/cache write/out</th><th>Fetches/searches</th><th>Note</th></tr>{t}</table>",
         )
 
-    def get(self, h, path: str) -> None:
+    def get(self, h: BaseHTTPRequestHandler, path: str) -> None:
         if path in ("/mod", "/mod/"):
             return self.index(h)
         m = re.fullmatch(r"/mod/s/(\d+)", path)
@@ -590,14 +626,14 @@ class Mod:
         return self.out(h, "Not found", "<h1>Not found</h1>", 404)
 
 
-def make_handler(mod: Mod):
+def make_handler(mod: Mod) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         timeout = HANDLER_TIMEOUT
 
         def version_string(self) -> str:
             return "spheres"
 
-        def log_message(self, *args) -> None:
+        def log_message(self, *args: Any) -> None:
             pass
 
         def do_GET(self) -> None:
@@ -638,6 +674,7 @@ def main(argv: list[str] | None = None) -> int:
         args.origin,
         args.cap,
     )
+    srv: BoundedServer
     if args.socket:
         srv = BoundedUnixServer(str(args.socket), make_handler(mod), at_once=8)
     else:

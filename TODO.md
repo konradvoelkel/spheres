@@ -17,7 +17,8 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Étale atlas: source the $\ell$-completion step (Bousfield–Kan or Sullivan) and add values; model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
 - [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side, $\ell$-completion): read a source at a locator.
-- [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt.
+- [ ] Original sources for tables (SPEC §13.10): citation roles (transcribed from / original / exposition / confirmation) for tables and single cells, second-hand attributions marked as such, a validator check; bring the two Toda tables up to it (Toda 1962 as a reference, its chapter locators).
+- [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt. Each with its original attributions (SPEC §13.10).
 - [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).
 
 - [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
@@ -30,7 +31,10 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 ## Code
 
-- [ ] Lean statements for the classical atlases against mathlib's homotopy groups (first placeholders that mathlib could actually replace).
+- [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
+- [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups; the Spec ℤ entries need placeholders over a base scheme; the two Dugger–Isaksen map rules need a 2-completion.
+- [ ] Site: the `/lean/` page and the drawer show Lean stubs only for entries with a tracked `lean.status`; show the generated statements of tables, families, rules and map rules too.
+- [ ] `lit.py check` rewrites `proposals/ID.yaml` from the findings file and would overwrite a verifier's hand edits; keep them (refuse, or write beside).
 - [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).

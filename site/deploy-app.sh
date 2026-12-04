@@ -6,7 +6,8 @@
 # compete's site/deploy-app.sh. Every real run needs Konrad's go-ahead, always the dry run first.
 #
 # What ships is an allowlist, not the repo: the service modules (without the local dev server and
-# the fake Claude) and scripts/atlas/, which the service imports. The publisher builds the site from
+# the fake Claude), scripts/atlas/ and the three scripts it imports (fmt_atlas, validate_atlas,
+# sync_lean_stubs). The publisher builds the site from
 # its own clone of origin/main; it does not need anything from here.
 #
 # All steps share one SSH connection: `ufw limit` counts new connections on port 22 and refuses the
@@ -67,6 +68,8 @@ for f in __init__ drafting httputil limits mod publish store web; do
 done
 cp service/requirements.txt "$out/service/"
 cp scripts/atlas/*.py "$out/scripts/atlas/"
+# imported lazily by atlas.contrib (apply) and the publisher (Lean statements of new items)
+cp scripts/fmt_atlas.py scripts/validate_atlas.py scripts/sync_lean_stubs.py "$out/scripts/"
 
 step='connect'
 state="nothing transferred. 'Connection refused' is almost always ufw limit: wait a minute, do not retry at once"
@@ -94,7 +97,7 @@ on_server "the code is transferred, $VPS_VENV may be incomplete, the services ru
   export UV_PYTHON_DOWNLOADS=never
   '$VPS_UV' venv --quiet --allow-existing --python /usr/bin/python3 '$VPS_VENV'
   '$VPS_UV' pip sync --quiet --require-hashes --no-build --python '$VPS_VENV/bin/python' '$VPS_APP/service/requirements.txt'
-  cd '$VPS_APP' && PYTHONDONTWRITEBYTECODE=1 '$VPS_VENV/bin/python' -s -c 'import service.web, service.mod, service.publish, service.drafting, anthropic'"
+  cd '$VPS_APP' && PYTHONDONTWRITEBYTECODE=1 '$VPS_VENV/bin/python' -s -c 'import service.web, service.mod, service.publish, service.drafting, anthropic, fmt_atlas, validate_atlas, sync_lean_stubs'"
 
 # The units are of type simple with Restart=always: a process that dies at start looks active in
 # between. The number of automatic restarts gives it away.

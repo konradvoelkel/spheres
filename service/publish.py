@@ -27,6 +27,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 from service.store import Store, now
 
@@ -82,7 +83,7 @@ class Publisher:
 
     def git(
         self, *args: str, check: bool = True
-    ) -> subprocess.CompletedProcess:
+    ) -> subprocess.CompletedProcess[str]:
         env = {
             **os.environ,
             "GIT_AUTHOR_NAME": AUTHOR[0],
@@ -111,7 +112,7 @@ class Publisher:
             "clean", "-fdq"
         )  # untracked, not ignored: keeps .venv, node_modules, build/
 
-    def commit(self, s: dict) -> tuple[str, list]:
+    def commit(self, s: dict[str, Any]) -> tuple[str, list[Any]]:
         atlas = self.repo / "data/atlas.yaml"
         try:
             r = contrib.apply(
@@ -131,13 +132,14 @@ class Publisher:
                 ]
             )
         atlas.write_text(r.text, encoding="utf-8")
+        lean = self.regenerate_lean(r.text)
         summary = ", ".join(f"{a} {c}/{i}" for a, c, i in r.applied)
         msg = (
             f"Contribution #{s['id']}: {summary}\n\n"
             f"Submitted {s['created'][:10]}, accepted {(s['decided_at'] or '')[:10]} by moderation.\n"
             f"{SITE}/submissions/#s{s['id']}\n"
         )
-        files = ["data/atlas.yaml"]
+        files = ["data/atlas.yaml", *lean]
         if s.get("read_note"):
             self.log_verification(s)
             files.append("docs/VERIFICATION.md")
@@ -145,7 +147,21 @@ class Publisher:
         self.git("commit", "--quiet", "-m", msg)
         return self.git("rev-parse", "HEAD").stdout.strip(), r.applied
 
-    def log_verification(self, s: dict) -> None:
+    def regenerate_lean(self, atlas_text: str) -> list[str]:
+        """Every item has a Lean statement (SPEC §15.5): new items get theirs in the same commit."""
+        if not (self.repo / "lean/MotivicAtlas.lean").exists():
+            return []
+        import sync_lean_stubs
+        from atlas.loader import to_plain, yaml_rt
+
+        try:
+            return sync_lean_stubs.generate(
+                self.repo, to_plain(yaml_rt().load(atlas_text))
+            )
+        except ValueError as ex:
+            raise PublishError(f"Lean stubs: {ex}"[:800]) from None
+
+    def log_verification(self, s: dict[str, Any]) -> None:
         """The moderator ticked that the cited statements were read at their locators (the one
         rule of CLAUDE.md); what was read goes into docs/VERIFICATION.md in the same commit."""
         log = self.repo / "docs/VERIFICATION.md"
@@ -176,7 +192,7 @@ class Publisher:
                 "build: " + (p.stderr or p.stdout).strip()[-1500:]
             )
 
-    def process(self, s: dict) -> None:
+    def process(self, s: dict[str, Any]) -> None:
         sid = s["id"]
         try:
             sha = s.get("commit_sha")

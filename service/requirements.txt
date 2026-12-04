@@ -20,6 +20,10 @@ attrs==26.1.0 \
     # via
     #   jsonschema
     #   referencing
+deal==4.24.6 \
+    --hash=sha256:1cf4d4bbcb2e84767535e066d3888d2809662d7356dee420331380ff94210a1d \
+    --hash=sha256:44afc0b11df6be5a4edd81409c7cd02ab0188ad9e90e93a71b4ef3d46d04c546
+    # via motivic-sphere-atlas
 docstring-parser==0.18.0 \
     --hash=sha256:292510982205c12b1248696f44959db3cdd1740237a968ea1e2e7a900eeb2015 \
     --hash=sha256:b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b

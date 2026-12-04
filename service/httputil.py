@@ -12,6 +12,7 @@ import stat
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
@@ -69,11 +70,11 @@ class BoundedServer(ThreadingHTTPServer):
     daemon_threads = True
     request_queue_size = 64
 
-    def __init__(self, address, handler, at_once: int = 16) -> None:
+    def __init__(self, address: Any, handler: Any, at_once: int = 16) -> None:
         self.places = threading.BoundedSemaphore(at_once)
         super().__init__(address, handler)
 
-    def process_request(self, request, client_address) -> None:
+    def process_request(self, request: Any, client_address: Any) -> None:
         self.places.acquire()
         try:
             super().process_request(request, client_address)
@@ -81,7 +82,7 @@ class BoundedServer(ThreadingHTTPServer):
             self.places.release()
             raise
 
-    def process_request_thread(self, request, client_address) -> None:
+    def process_request_thread(self, request: Any, client_address: Any) -> None:
         try:
             super().process_request_thread(request, client_address)
         finally:
@@ -144,7 +145,7 @@ def send(
     status: int,
     body: bytes,
     ctype: str,
-    extra: dict | None = None,
+    extra: dict[str, Any] | None = None,
 ) -> None:
     h.send_response(status)
     h.send_header("Content-Type", ctype)

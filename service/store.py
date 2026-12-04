@@ -126,16 +126,17 @@ class Store:
                 f"INSERT INTO submissions ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
                 vals,
             )
-            return int(cur.lastrowid)
+            assert cur.lastrowid is not None, "an INSERT sets lastrowid"
+            return cur.lastrowid
 
-    def submission(self, sid: int) -> dict | None:
+    def submission(self, sid: int) -> dict[str, Any] | None:
         with self.connect() as c:
             r = c.execute(
                 "SELECT * FROM submissions WHERE id = ?", (sid,)
             ).fetchone()
             return dict(r) if r else None
 
-    def submissions(self, status: str | None = None) -> list[dict]:
+    def submissions(self, status: str | None = None) -> list[dict[str, Any]]:
         with self.connect() as c:
             if status:
                 rows = c.execute(
@@ -148,7 +149,7 @@ class Store:
                 ).fetchall()
             return [dict(r) for r in rows]
 
-    def public_submissions(self) -> list[dict]:
+    def public_submissions(self) -> list[dict[str, Any]]:
         out = []
         for s in self.submissions():
             keys = (
@@ -211,7 +212,7 @@ class Store:
                 (cutoff,),
             ).rowcount
 
-    def next_accepted(self) -> dict | None:
+    def next_accepted(self) -> dict[str, Any] | None:
         with self.connect() as c:
             r = c.execute(
                 "SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1"
@@ -226,7 +227,7 @@ class Store:
         kind: str | None,
         reason: str | None,
         reason_licence: str | None = None,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """kind None withdraws this browser's vote. One vote per browser and statement."""
         th = token_hash(token)
         with self.lock, self.connect() as c:
@@ -254,7 +255,7 @@ class Store:
                 )
         return self.counts([key])[key]
 
-    def counts(self, keys: list[str]) -> dict[str, dict]:
+    def counts(self, keys: list[str]) -> dict[str, dict[str, Any]]:
         out = {k: {"confirm": 0, "doubt": 0, "doubt_resolved": 0} for k in keys}
         if not keys:
             return out
@@ -269,7 +270,9 @@ class Store:
                     out[r["key"]]["doubt"] += r["n"]
         return out
 
-    def vote_list(self, kind: str, moderation: bool = False) -> list[dict]:
+    def vote_list(
+        self, kind: str, moderation: bool = False
+    ) -> list[dict[str, Any]]:
         """Public lists: no token, ever, and a doubt's reason only once a moderator has published
         it (it is free text from anyone; hAInrich2 D4/D6). The moderation view gets every reason
         and the row id to publish or hide it by."""
@@ -331,13 +334,18 @@ class Store:
                     (today(), now(), submission, model, amount),
                 )
                 c.execute("COMMIT")
-                return int(cur.lastrowid)
+                assert cur.lastrowid is not None, "an INSERT sets lastrowid"
+                return cur.lastrowid
             except Exception:
                 c.execute("ROLLBACK")
                 raise
 
     def settle(
-        self, lid: int, dollars: float, usage: dict, note: str | None = None
+        self,
+        lid: int,
+        dollars: float,
+        usage: dict[str, Any],
+        note: str | None = None,
     ) -> None:
         with self.connect() as c:
             c.execute(
@@ -356,7 +364,7 @@ class Store:
                 ),
             )
 
-    def ledger(self, days: int = 7) -> list[dict]:
+    def ledger(self, days: int = 7) -> list[dict[str, Any]]:
         with self.connect() as c:
             return [
                 dict(r)

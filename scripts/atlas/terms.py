@@ -1,0 +1,585 @@
+"""Values as terms (SPEC §15.2): parse the `plain` notation, render it, normalize, compare.
+
+Grammar (whitespace around operators is free):
+
+    term   := sum
+    sum    := ext ("+" ext)*            direct sum
+    ext    := quot ("." quot)*          extension A . B: 0 -> A -> X -> B -> 0
+    quot   := power ("/" index)*        A/n = A (x) Z/n
+    power  := "(" term ")" "^" n  |  atom
+    atom   := "0" | "Z" | "?" | symbol | "(" term ")"
+
+Symbols come from the vocabulary: each has a plain pattern with numbered slots `#0`, `#1`, ...
+(`K^MW_#0`, `pi^s_#0`, `stable pi_{#0,#1}`) and a LaTeX pattern with the same slots. An index is
+an integer or, in families, a template `@{expr}` over the family's parameters.
+
+The finitely generated abelian part of a term (sums, powers and quotients of 0, Z, Z/n) has a
+normal form Z^r + sum of Z/p^e; everything else (symbols, extensions) is kept as opaque summands.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+
+import deal
+
+from .expr import ExprError, compile_expr
+
+Index = (
+    int | str
+)  # an integer, or the source of an expression (a family template)
+
+
+class TermError(ValueError):
+    pass
+
+
+# ---- nodes -------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Zero:
+    pass
+
+
+@dataclass(frozen=True)
+class Int:
+    """The integers Z (the constant sheaf at sheaf level)."""
+
+
+@dataclass(frozen=True)
+class Unknown:
+    pass
+
+
+@dataclass(frozen=True)
+class Sym:
+    id: str
+    idx: tuple[Index, ...] = ()
+
+
+@dataclass(frozen=True)
+class Sum:
+    parts: tuple[Term, ...]
+
+
+@dataclass(frozen=True)
+class Ext:
+    sub: Term
+    quot: Term
+
+
+@dataclass(frozen=True)
+class Quot:
+    base: Term
+    n: Index
+
+
+@dataclass(frozen=True)
+class Pow:
+    base: Term
+    k: int
+
+
+Term = Zero | Int | Unknown | Sym | Sum | Ext | Quot | Pow
+
+
+# ---- vocabulary ----------------------------------------------------------------------------
+
+_SLOT = re.compile(r"#(\d+)")
+_INDEX = r"(-?\d+|@\{[^{}]*\})"
+
+
+@dataclass(frozen=True)
+class Symbol:
+    id: str
+    plain: str
+    latex: str
+    role: str = "group"  # group | sheaf | cell
+    arity: int = 0
+    regex: re.Pattern[str] = field(
+        default=re.compile(""), compare=False, repr=False
+    )
+
+
+@deal.raises(TermError)
+@deal.post(lambda r: r.arity == len(set(_SLOT.findall(r.plain))))
+def make_symbol(
+    sid: str, plain: str, latex: str, role: str = "group"
+) -> Symbol:
+    """A symbol from its patterns; `#` alone (the sheaf vocabulary's notation) means slot 0."""
+    plain = re.sub(r"#(?!\d)", "#0", plain)
+    latex = re.sub(r"#(?!\d)", "#0", latex)
+    slots = [int(s) for s in _SLOT.findall(plain)]
+    if sorted(slots) != list(range(len(slots))):
+        raise TermError(f"symbol {sid!r}: slots must be #0..#{len(slots) - 1}")
+    if sorted(int(s) for s in _SLOT.findall(latex)) != sorted(slots):
+        raise TermError(f"symbol {sid!r}: plain and LaTeX use different slots")
+    parts: list[str] = []
+    pos = 0
+    for m in _SLOT.finditer(plain):
+        parts.append(_literal(plain[pos : m.start()]))
+        parts.append(f"(?P<s{m.group(1)}>{_INDEX[1:-1]})")
+        pos = m.end()
+    parts.append(_literal(plain[pos:]))
+    rx = re.compile("".join(parts))
+    return Symbol(sid, plain, latex, role, len(slots), rx)
+
+
+def _literal(text: str) -> str:
+    return r"\s*".join(re.escape(w) for w in text.split(" "))
+
+
+@dataclass(frozen=True)
+class Vocabulary:
+    symbols: Mapping[str, Symbol]
+    # sheaf id -> [(condition over n, target sheaf id)], applied by normalize()
+    normalize_rules: Mapping[str, tuple[tuple[str, str], ...]] = field(
+        default_factory=dict
+    )
+
+    def by_length(self) -> list[Symbol]:
+        return sorted(
+            self.symbols.values(), key=lambda s: -len(s.plain.replace(" ", ""))
+        )
+
+
+# ---- parsing -------------------------------------------------------------------------------
+
+
+@deal.raises(TermError)
+@deal.ensure(lambda text, voc, result: well_formed(result, voc))
+def parse(text: str, voc: Vocabulary) -> Term:
+    p = _Parser(text, voc)
+    t = p.sum()
+    p.ws()
+    if p.pos != len(text):
+        raise TermError(f"cannot read {text[p.pos :]!r} in {text!r}")
+    return t
+
+
+class _Parser:
+    def __init__(self, text: str, voc: Vocabulary) -> None:
+        self.s, self.pos, self.voc = text, 0, voc
+        self.syms = voc.by_length()
+
+    def ws(self) -> None:
+        while self.pos < len(self.s) and self.s[self.pos] == " ":
+            self.pos += 1
+
+    def eat(self, c: str) -> bool:
+        self.ws()
+        if self.s.startswith(c, self.pos):
+            self.pos += len(c)
+            return True
+        return False
+
+    def sum(self) -> Term:
+        parts = [self.ext()]
+        while self.eat("+"):
+            parts.append(self.ext())
+        return parts[0] if len(parts) == 1 else Sum(tuple(parts))
+
+    def ext(self) -> Term:
+        first = self.quot()
+        if self.eat("."):
+            return Ext(first, self.ext())
+        return first
+
+    def quot(self) -> Term:
+        t = self.power()
+        while self.eat("/"):
+            t = Quot(t, self.index())
+        return t
+
+    def index(self) -> Index:
+        self.ws()
+        m = re.compile(_INDEX).match(self.s, self.pos)
+        if not m:
+            raise TermError(f"expected an index at {self.s[self.pos :]!r}")
+        self.pos = m.end()
+        return _index(m.group(0))
+
+    def power(self) -> Term:
+        self.ws()
+        if self.s.startswith("(", self.pos):
+            self.pos += 1
+            inner = self.sum()
+            if not self.eat(")"):
+                raise TermError(f"missing ) in {self.s!r}")
+            if self.eat("^"):
+                k = self.index()
+                if not isinstance(k, int) or k < 0:
+                    raise TermError(f"a power must be a number in {self.s!r}")
+                return Pow(inner, k)
+            return inner
+        return self.atom()
+
+    def atom(self) -> Term:
+        self.ws()
+        best: tuple[int, Term] | None = None
+        for sym in self.syms:
+            m = sym.regex.match(self.s, self.pos)
+            if m and (best is None or m.end() > best[0]):
+                idx = tuple(_index(m.group(f"s{i}")) for i in range(sym.arity))
+                best = (m.end(), Sym(sym.id, idx))
+        # built-ins, unless a longer symbol matched (e.g. `Z` is a prefix of nothing here)
+        for lit, node in (("?", Unknown()), ("0", Zero()), ("Z", Int())):
+            if self.s.startswith(lit, self.pos):
+                end = self.pos + len(lit)
+                if best is None or end >= best[0]:
+                    best = (end, node)
+        if best is None:
+            raise TermError(f"unknown symbol at {self.s[self.pos :]!r}")
+        self.pos = best[0]
+        return best[1]
+
+
+def _index(src: str) -> Index:
+    if src.startswith("@{"):
+        return src[2:-1].strip()
+    return int(src)
+
+
+# ---- rendering -----------------------------------------------------------------------------
+
+
+def _ix(i: Index) -> str:
+    return str(i) if isinstance(i, int) else f"@{{{i}}}"
+
+
+@deal.pre(lambda t, voc: well_formed(t, voc))
+@deal.ensure(lambda t, voc, result: parse(result, voc) == canon(t))
+@deal.safe
+def render_plain(t: Term, voc: Vocabulary) -> str:
+    """Total on well-formed terms; parsing the result gives the term back (up to canon)."""
+    return _render(t, voc, latex=False)
+
+
+@deal.pre(lambda t, voc: well_formed(t, voc))
+@deal.safe
+def render_latex(t: Term, voc: Vocabulary) -> str:
+    return _render(t, voc, latex=True)
+
+
+def well_formed(t: Term, voc: Vocabulary) -> bool:
+    """Symbols known with their arity, sums of two or more parts, powers not negative."""
+    if isinstance(t, Zero | Int | Unknown):
+        return True
+    if isinstance(t, Sym):
+        sym = voc.symbols.get(t.id)
+        return sym is not None and sym.arity == len(t.idx)
+    if isinstance(t, Sum):
+        return len(t.parts) >= 2 and all(well_formed(p, voc) for p in t.parts)
+    if isinstance(t, Ext):
+        return well_formed(t.sub, voc) and well_formed(t.quot, voc)
+    if isinstance(t, Quot):
+        return well_formed(t.base, voc)
+    if isinstance(t, Pow):
+        return t.k >= 0 and well_formed(t.base, voc)
+    return False
+
+
+def canon(t: Term) -> Term:
+    """The parser's form of a term: nested sums flattened, one-part sums dropped."""
+    if isinstance(t, Sum):
+        parts: list[Term] = []
+        for p in t.parts:
+            c = canon(p)
+            parts += list(c.parts) if isinstance(c, Sum) else [c]
+        return parts[0] if len(parts) == 1 else Sum(tuple(parts))
+    if isinstance(t, Ext):
+        return Ext(canon(t.sub), canon(t.quot))
+    if isinstance(t, Quot):
+        return Quot(canon(t.base), t.n)
+    if isinstance(t, Pow):
+        return Pow(canon(t.base), t.k)
+    return t
+
+
+def _render(t: Term, voc: Vocabulary, latex: bool, ctx: int = 0) -> str:
+    # ctx: 0 top/sum, 1 inside an extension, 2 inside a quotient or power
+    if isinstance(t, Zero):
+        return "0"
+    if isinstance(t, Int):
+        return r"\mathbb{Z}" if latex else "Z"
+    if isinstance(t, Unknown):
+        return "?"
+    if isinstance(t, Sym):
+        sym = voc.symbols[t.id]
+        pat = sym.latex if latex else sym.plain
+        out = _SLOT.sub(lambda m: _ix(t.idx[int(m.group(1))]), pat)
+        return out
+    if isinstance(t, Sum):
+        sep = r"\oplus" if latex else " + "
+        s = sep.join(_render(p, voc, latex, 0) for p in t.parts)
+        return _paren(s, latex) if ctx > 0 else s
+    if isinstance(t, Ext):
+        sep = r"\mathbin{.}" if latex else " . "
+        s = _render(t.sub, voc, latex, 2) + sep + _render(t.quot, voc, latex, 1)
+        return _paren(s, latex) if ctx > 1 else s
+    if isinstance(t, Quot):
+        return f"{_render(t.base, voc, latex, 2)}/{_ix(t.n)}"
+    if isinstance(t, Pow):
+        inner = _render(t.base, voc, latex, 0)
+        return f"({inner})^{{{t.k}}}" if latex else f"({inner})^{t.k}"
+    raise TermError(f"not a term: {t!r}")
+
+
+def _paren(s: str, latex: bool) -> str:
+    return f"({s})"
+
+
+# ---- instantiation -------------------------------------------------------------------------
+
+
+@deal.raises(ExprError, KeyError)
+@deal.post(lambda r: is_concrete(r))
+def instantiate(t: Term, env: Mapping[str, int]) -> Term:
+    """Evaluate every template index over the family's parameters."""
+
+    def ix(i: Index) -> int:
+        if isinstance(i, int):
+            return i
+        return int(compile_expr(i, set(env))(env))
+
+    if isinstance(t, Zero | Int | Unknown):
+        return t
+    if isinstance(t, Sym):
+        return Sym(t.id, tuple(ix(i) for i in t.idx))
+    if isinstance(t, Sum):
+        return Sum(tuple(instantiate(p, env) for p in t.parts))
+    if isinstance(t, Ext):
+        return Ext(instantiate(t.sub, env), instantiate(t.quot, env))
+    if isinstance(t, Quot):
+        return Quot(instantiate(t.base, env), ix(t.n))
+    if isinstance(t, Pow):
+        return Pow(instantiate(t.base, env), t.k)
+    raise TermError(f"not a term: {t!r}")
+
+
+def is_concrete(t: Term) -> bool:
+    """No template index left."""
+    if isinstance(t, Zero | Int | Unknown):
+        return True
+    if isinstance(t, Sym):
+        return all(isinstance(i, int) for i in t.idx)
+    if isinstance(t, Sum):
+        return all(is_concrete(p) for p in t.parts)
+    if isinstance(t, Ext):
+        return is_concrete(t.sub) and is_concrete(t.quot)
+    if isinstance(t, Quot):
+        return isinstance(t.n, int) and is_concrete(t.base)
+    if isinstance(t, Pow):
+        return is_concrete(t.base)
+    raise TermError(f"not a term: {t!r}")
+
+
+# ---- normal form ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class NF:
+    """Z^rank + sum of Z/q (q prime powers, sorted) + opaque summands (sorted); or unknown."""
+
+    rank: int = 0
+    torsion: tuple[int, ...] = ()
+    other: tuple[str, ...] = ()  # canonical plain renderings of opaque summands
+    unknown: bool = False
+
+    @property
+    def concrete(self) -> bool:
+        return not self.other and not self.unknown
+
+    @property
+    def zero(self) -> bool:
+        return self.concrete and self.rank == 0 and not self.torsion
+
+
+@deal.raises(TermError)
+@deal.ensure(lambda n, result: math.prod(result) == abs(n))
+@deal.ensure(lambda n, result: all(_is_prime_power(q) for q in result))
+@deal.ensure(lambda n, result: _coprime(result))
+def prime_powers(n: int) -> tuple[int, ...]:
+    """Z/n as a sum of Z/p^e."""
+    n = abs(n)
+    if n == 0:
+        raise TermError("Z/0 is Z; write Z")
+    out, p = [], 2
+    while p * p <= n:
+        if n % p == 0:
+            q = 1
+            while n % p == 0:
+                n //= p
+                q *= p
+            out.append(q)
+        p += 1
+    if n > 1:
+        out.append(n)
+    return tuple(out)
+
+
+def _is_prime_power(q: int) -> bool:
+    if q < 2:
+        return False
+    p = next((d for d in range(2, math.isqrt(q) + 1) if q % d == 0), q)
+    while q % p == 0:
+        q //= p
+    return q == 1
+
+
+def _coprime(qs: tuple[int, ...]) -> bool:
+    return all(
+        math.gcd(a, b) == 1 for i, a in enumerate(qs) for b in qs[i + 1 :]
+    )
+
+
+@deal.safe
+def nf_ok(nf: NF) -> bool:
+    """The invariant of a normal form."""
+    return (
+        nf.rank >= 0
+        and list(nf.torsion) == sorted(nf.torsion)
+        and all(_is_prime_power(q) for q in nf.torsion)
+        and list(nf.other) == sorted(nf.other)
+        and all(o.strip() for o in nf.other)
+    )
+
+
+def _idempotent(voc: Vocabulary, nf: NF) -> bool:
+    """Normalizing the rendering of a normal form gives it back."""
+    if nf.unknown:
+        return True
+    return normalize(parse(nf_plain(nf), voc), voc) == nf
+
+
+Resolver = Callable[[Sym], "Term | None"]
+
+
+@deal.raises(TermError, ExprError)
+@deal.post(nf_ok)
+@deal.ensure(
+    lambda t, voc, resolve=None, result=None: (
+        result is None or resolve is not None or _idempotent(voc, result)
+    )
+)
+def normalize(t: Term, voc: Vocabulary, resolve: Resolver | None = None) -> NF:
+    if not is_concrete(t):
+        raise TermError("instantiate a family's value before normalizing it")
+    return _nf(t, voc, resolve, 0)
+
+
+def _nf(t: Term, voc: Vocabulary, resolve: Resolver | None, depth: int) -> NF:
+    if depth > 20:
+        raise TermError("symbol resolution does not terminate")
+    if isinstance(t, Zero):
+        return NF()
+    if isinstance(t, Int):
+        return NF(rank=1)
+    if isinstance(t, Unknown):
+        return NF(unknown=True)
+    if isinstance(t, Sym):
+        n = _normalize_sym(t, voc)
+        if n != t:
+            return _nf(n, voc, resolve, depth + 1)
+        if resolve is not None:
+            r = resolve(t)
+            if r is not None:
+                return _nf(r, voc, resolve, depth + 1)
+        return NF(other=(render_plain(t, voc),))
+    if isinstance(t, Sum):
+        return _add([_nf(p, voc, resolve, depth) for p in t.parts])
+    if isinstance(t, Pow):
+        return _add([_nf(t.base, voc, resolve, depth)] * t.k)
+    if isinstance(t, Quot):
+        assert isinstance(t.n, int), "is_concrete checked the indices"
+        return _tensor(_nf(t.base, voc, resolve, depth), t.n, t, voc)
+    if isinstance(t, Ext):
+        a = _nf(t.sub, voc, resolve, depth)
+        b = _nf(t.quot, voc, resolve, depth)
+        if a.zero:
+            return b
+        if b.zero:
+            return a
+        if a.unknown or b.unknown:
+            return NF(unknown=True)
+        if _splits(a, b):
+            return _add([a, b])
+        return NF(other=(render_plain(t, voc),))
+    raise TermError(f"not a term: {t!r}")
+
+
+def _normalize_sym(t: Sym, voc: Vocabulary) -> Term:
+    for cond, to in voc.normalize_rules.get(t.id, ()):
+        if t.idx and isinstance(t.idx[0], int):
+            if compile_expr(cond, {"n"})({"n": t.idx[0]}):
+                return Int() if to == "Z" else Sym(to)
+    return t
+
+
+def _add(parts: list[NF]) -> NF:
+    return NF(
+        rank=sum(p.rank for p in parts),
+        torsion=tuple(sorted(q for p in parts for q in p.torsion)),
+        other=tuple(sorted(o for p in parts for o in p.other)),
+        unknown=any(p.unknown for p in parts),
+    )
+
+
+def _tensor(a: NF, n: int, t: Quot, voc: Vocabulary) -> NF:
+    """a (x) Z/n."""
+    if abs(n) == 1:
+        return NF()
+    if a.unknown:
+        return a
+    tors = [q for _ in range(a.rank) for q in prime_powers(n)]
+    tors += [g for q in a.torsion if (g := math.gcd(q, n)) > 1]
+    other = tuple(
+        sorted(render_plain(Quot(parse(o, voc), n), voc) for o in a.other)
+    )
+    return NF(0, tuple(sorted(tors)), other, False)
+
+
+def _splits(a: NF, b: NF) -> bool:
+    """0 -> A -> X -> B -> 0 splits: B free, or A and B finite of coprime orders."""
+    if not (a.concrete and b.concrete):
+        return False
+    if not b.torsion:
+        return True  # Ext^1(Z^r, A) = 0
+    if a.rank or b.rank:
+        return False
+    return math.gcd(math.prod(a.torsion), math.prod(b.torsion)) == 1
+
+
+# ---- comparison ----------------------------------------------------------------------------
+
+
+@deal.post(lambda r: r in ("equal", "different", "incomparable", "open"))
+@deal.ensure(lambda a, b, result: _compare(b, a) == result)
+@deal.ensure(lambda a, b, result: a != b or result in ("equal", "open"))
+@deal.safe
+def compare(a: NF, b: NF) -> str:
+    """'equal', 'different' (provably), 'incomparable', or 'open' (one side unknown)."""
+    return _compare(a, b)
+
+
+def _compare(a: NF, b: NF) -> str:
+    if a.unknown or b.unknown:
+        return "open"
+    if a == b:
+        return "equal"
+    if a.concrete and b.concrete:
+        return "different"
+    return "incomparable"
+
+
+@deal.safe
+def nf_plain(nf: NF) -> str:
+    """A readable rendering of a normal form (for messages)."""
+    if nf.unknown:
+        return "?"
+    parts = ["Z"] * nf.rank + [f"Z/{q}" for q in nf.torsion] + list(nf.other)
+    return " + ".join(parts) if parts else "0"

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
+
+- `scripts/atlas/lean.py` renders a Lean statement for every entry, table cell, family, rule and map rule in all atlases, from the typed domain: 191 theorems (was 4), all checked by `lake build` and audited. The classical unstable atlas is stated against mathlib's homotopy groups of the unit sphere (`π₅(S³) ≅ ℤ/2` is `Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)`) and needs no placeholder; the other atlases get placeholders per kind in `Core.lean` (`StablePi`, `StableStem`, `C2StablePi`, ...), values become `ℤ`, `ZMod n`, products, `ModN` and `IsExtension`.
+- Families and rules are theorems quantified over ℤ with their `where` conditions as hypotheses; map rules say that a placeholder homomorphism is bijective, injective, surjective or split.
+- Symbols carry their Lean rendering (`lean`, checked by E053). E071 now asks the generator. Six items have no statement yet (TODO).
+- The publisher commits the Lean statements of accepted items together with `data/atlas.yaml`, so CI's `sync_lean_stubs --check` stays green after a contribution.
+- Fixed on the way: `site/deploy-app.sh` shipped `scripts/atlas/` but not `fmt_atlas.py` and `validate_atlas.py`, which `apply_contribution` imports, so applying a contribution would have failed on the server (the write path there is still off); they ship now, with `sync_lean_stubs.py`, and a test imports the service from a copy of exactly the allowlist.
+
+## 2026-12-04 (night) — typed domain and contracts (SPEC §15, M7)
+
+- `scripts/atlas/domain.py`: after every clean validation the atlas is built into frozen dataclasses (entries, tables and cells, families, rules, map rules, notes, bases, maps, atlases; values with their terms) whose construction checks what the validator must already have established (ids unique, references resolved, indices of the kind, well-formed terms); a failure is a validator bug, not a finding.
+- `deal` contracts on the core: terms (render and parse round trip, normal form well-formed and idempotent, `compare` symmetric, prime decomposition), expressions (only the allowed names are read), `transform` (target indices, stabilization keeps the stem), `weaker`, `resolve` (each pick is the best candidate on its base), `apply_contribution` (items not named keep their values), Lean blocks (the proof region comes back unchanged). Hypothesis property tests feed them (`tests/test_contracts.py`, `tests/test_domain.py`; 203 tests in all). `deal.has`/`deal.pure` are not used: they swap `sys.stdout` and `socket` process-wide.
+- Found by the property tests: an opaque extension tensored with ℤ/n produced a malformed term. Normal forms now also split extensions that must split (free quotient, or coprime finite orders) and send `A/1` to 0. The browser bundle is unchanged.
+
+## 2026-12-04 (night) — code quality, and values as terms (SPEC §15, M5–M6)
+
+- Python follows the EiPy notes' standards: ruff (E, F, I, UP, B; line length 80) and mypy `strict` on every file, both in `check.sh` (so the pre-push hook) and CI; `.python-version`; ruff 0.17.6 and mypy 2.4.1 pinned. The mechanical reformat is its own commit (`03f2072`). No `# type: ignore` and no `cast` anywhere.
+- Values are terms (SPEC §15.2, `scripts/atlas/terms.py`): the `plain` notation is parsed (sums, extensions `A . B`, quotients `A/n`, powers, `?`, and symbols from the vocabulary), with a normal form for the finitely generated part. New `vocabularies.symbols` for named groups and sheaves and for references to cells of other atlases (`pi^s_k`, `stable pi_{a,b}`). All 185 values parse; the browser bundle is unchanged.
+- W063 and W065 compare groups instead of strings (`Z/24 + Z/3` equals `Z/8 + Z/3 + Z/3`; `pi^s_3` is resolved to its cell's value); new W066 (values that cannot be compared), W067 (a value that is not a term), E053 (a broken symbol pattern).
+
 ## 2026-12-04 (night) — UX review: a shorter drawer, a visible sphere selector, empty atlases explained
 
 - From a UX review of staging (SPEC §13.9). The drawer puts "In other atlases" right after value and source, grouped by atlas and map, at most three links per atlas with the rest (and every link with nothing recorded about its map) behind "+N more"; notes collapse to title and first sentence; title and Close stay at the top. The drawer of $\pi^s_3$ shrinks from about 4,700 to about 2,200 px. Items are named by title instead of internal id in the drawer and on entry pages, `/open/`, `/refs/`, `/lean/` and technique pages (id as tooltip).

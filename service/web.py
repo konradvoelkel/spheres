@@ -15,6 +15,7 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from typing import Any
 
 from service.httputil import (
     HANDLER_TIMEOUT,
@@ -65,7 +66,7 @@ class Keys:
 
     def __init__(self, path: Path) -> None:
         self.path = Path(path)
-        self.mtime = None
+        self.mtime: float | None = None
         self.items: dict[str, str] = {}
         self.atlases: set[str] = set()
         self.lock = threading.Lock()
@@ -276,7 +277,7 @@ class App:
         return send_json(h, 200, {"key": key, "counts": counts, "mine": kind})
 
     # GET /api/votes?keys=a,b
-    def counts(self, h: BaseHTTPRequestHandler, query: dict) -> None:
+    def counts(self, h: BaseHTTPRequestHandler, query: dict[str, Any]) -> None:
         keys = [k for k in (query.get("keys") or "").split(",") if k][:300]
         keys = [k for k in keys if self.keys.valid(k)]
         return send_json(h, 200, self.store.counts(keys))
@@ -288,14 +289,16 @@ class App:
         return send_json(h, 200, self.store.public_submissions())
 
 
-def make_handler(app: App):
+def make_handler(app: App) -> type[BaseHTTPRequestHandler]:
     class Handler(BaseHTTPRequestHandler):
         timeout = HANDLER_TIMEOUT
 
         def version_string(self) -> str:
             return "spheres"
 
-        def log_message(self, *args) -> None:  # no access log (privacy notice)
+        def log_message(
+            self, *args: Any
+        ) -> None:  # no access log (privacy notice)
             pass
 
         def do_POST(self) -> None:

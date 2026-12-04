@@ -28,6 +28,10 @@ jobs:
       - name: Tools for precompression
         run: sudo apt-get update -q && sudo apt-get install -y -q brotli zstd
       - run: uv sync --frozen
+      - name: Lint and format (ruff)
+        run: uv run ruff check --output-format github . && uv run ruff format --check .
+      - name: Types (mypy)
+        run: uv run mypy
       - name: Format
         run: uv run python scripts/fmt_atlas.py --check data/atlas.yaml
       - name: Validate

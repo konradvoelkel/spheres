@@ -44,4 +44,15 @@ theorem pi_6_4_of_s_3_2_c :
   sorry
 -- ATLAS-STUB-END: pi_6_4_of_s_3_2_c
 
+-- ATLAS-STUB-BEGIN: pi_2_0_of_s_3_2  sha256:55102d4131eb955e
+/-- Atlas `pi_2_0_of_s_3_2`: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$).
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: T'_4 . KSp_3. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_0_of_s_3_2/ -/
+theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
+    AbSheaf.IsExtension (TprimeSheaf k 4) (UnstablePi k (MotSphere k 3 2) 2 0) (KSpSheaf k 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_2_0_of_s_3_2
+
 end MotivicAtlas.Unstable

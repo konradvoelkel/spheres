@@ -16,6 +16,7 @@ order of work.
 | 2026-12-04 | Brand hue 195° petrol, shared with konradvoelkel.com (no seventh hue) | Konrad |
 | 2026-12-04 | Contact `mail@spheres.konradvoelkel.com`: Fastmail takes `*@*.konradvoelkel.com`; DNS still needs the name's own MX pair (no wildcard MX) | Konrad / DNS check |
 | 2026-12-04 | Lean: mathlib `v4.36.0`, Lean `v4.36.0`; placeholders as axioms | implementation |
+| 2026-12-04 | Tables: ingest the original sources too whenever possible, at least record the original attribution; several sources per table or cell are fine (older ones give the attribution, newer ones are easier to get or explain better). SPEC §13.10 | Konrad |
 | 2026-12-04 | Scope: a family of atlases (motivic, classical, equivariant, étale; unstable and stable), joined by maps; two roadmaps (formalization, open problems) | Konrad |
 | 2026-12-04 | Name "Atlas of Spheres"; first round seeds all four new atlases; atlas prefixes in URLs without redirects | Konrad |
 | 2026-12-04 | Reader contributions (SPEC §14): accepted ones are committed and the site rebuilt by the server; votes are anonymous counts, one per browser via a random token; pending submissions public with metadata only; Claude API capped at $5/day; no CAPTCHA yet | Konrad |
@@ -23,11 +24,16 @@ order of work.
 | 2026-12-04 | Explorer: a console of button rows (atlas, base, show) replaces the breadcrumb, hover previews, click keeps; quiet site colours, not full LCARS; sections by default; the home page opens on the classical unstable atlas; a hover-only "wild guesses" button | Konrad |
 | 2026-12-04 | Explorer: a selected cell stays highlighted, and switching atlas selects the corresponding cell (from the recorded links only; SPEC §13.8) | Konrad |
 | 2026-12-04 | Claude drafts use `claude-opus-5-5` with server-side `fallbacks: "default"`, `web_fetch`/`web_search`; the publisher is the docroot's only writer, Konrad's deploy becomes a rebuild request | implementation |
+| 2026-12-04 | Python code quality as in the EiPy notes: ruff (E, F, I, UP, B; line length 80), mypy `strict`, both in `check.sh` and CI; `.python-version` | Konrad |
+| 2026-12-04 | Design by contract and Lean extraction (SPEC §15): values as terms, a typed domain, `deal` contracts on the pure core, Lean statements for every item and atlas, derivations as Lean certificates; in the order M5–M9 | Konrad |
 
 ## 2. Milestones
 
 M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (projection and expansion) is
 implemented as a view over the seed; growing the data is the open work in `TODO.md`.
+M5–M9 (SPEC §15.8): code quality, value terms, typed domain and contracts, Lean for all items,
+derivations as certificates. M5–M8 are done (2026-12-04); M9 is under way, and the engine moves
+onto the typed domain with it.
 
 ## 3. How an entry is added
 
@@ -35,7 +41,7 @@ implemented as a view over the seed; growing the data is the open work in `TODO.
 2. Add the entry (or family/rule) to `data/atlas.yaml`, `verification.level: unverified` until read.
 3. `uv run python scripts/fmt_atlas.py data/atlas.yaml`, then the validator.
 4. Log what was read in `docs/VERIFICATION.md`; set `citation_checked` with `by` and `date`.
-5. If `lean.status` is not `none`: `uv run python scripts/sync_lean_stubs.py --generate`, `lake build`.
+5. `uv run python scripts/sync_lean_stubs.py --generate`, `lake build` (every item has a statement; SPEC §15.5).
 6. `./check.sh`.
 
 Or through the site: a reader's suggestion is drafted (optionally by Claude), edited, validated and

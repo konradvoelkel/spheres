@@ -763,6 +763,19 @@ sphere picker hidden. Implemented:
   character has one ($\pi_{3,2}(\mathbb{1})$ → π₃,₂(𝟙)); on `/open/` a title that already ends in
   its status gets no second badge, and open cells list all bases they hold over in one row.
 
+### 13.10 Tables keep their original sources (Konrad, 2026-12-04)
+
+Konrad: when a table is ingested, ingest the original sources as well whenever possible, or at least record the
+original attributions. More than one source is fine: older sources tend to give the original attribution, more
+recent ones are more readily available or come with a nicer exposition.
+
+So a table (and, where the attribution differs, a single cell) carries several citations, each with a role:
+the source the values were **transcribed from** (read at its locator; this is what `citation_checked` refers to),
+the **original** computation or proof (read there when it can be obtained; otherwise recorded with the source and
+locator that gives the attribution), and optionally an **exposition** or a later **confirmation**. An attribution
+taken at second hand says so; it never raises the verification level. Design and implementation: not yet built
+(TODO); the two Toda tables are the first to be brought up to it.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -897,3 +910,176 @@ None of them combines expert endorsement votes with literature-level error track
 - E-mail addresses are deleted six months after the decision; names are kept as credit.
 - The server side is a patch for the server repo (`docs/server/`, role `spheres`); legal texts
   (privacy, Impressum) are updated in the same commit as the code and go live with it.
+
+## 15. Contracts and Lean extraction (Konrad, 2026-12-04)
+
+Konrad: "adhere as much as possible to design by contract and be able to extract as much
+consistent Lean code out of our data as possible". Architecture accepted the same day, built in
+the order of §15.8. The standards are those of the EiPy notes (code quality, design by contract,
+TDD skill): ruff and mypy `strict`, contracts on the pure core, validation at the boundary.
+
+### 15.1 Two layers, two kinds of failure
+
+- **Boundary** (YAML, contributions, the service's requests): schema and validator. A problem
+  there is a *domain error*, reported as a finding (E0xx/W0xx) or an HTTP error; never a contract
+  violation, never an `assert`.
+- **Core** (everything after a clean validation): pure functions on a typed domain (§15.3) with
+  pre- and postconditions and invariants (§15.4). A violation is a bug in this repository and
+  fails hard. Scripts, service and site build are the imperative shell around the core.
+
+### 15.2 Values are terms
+
+`value` is a term in a small language. Its text form is the `plain` notation the atlas already
+used, so data and contributions keep their format: `plain` is parsed (`scripts/atlas/terms.py`),
+`latex` stays the display form (rendering the term gives the same up to braces), and the sheaf
+form `{sheaf, index}` is shorthand for a sheaf symbol. Lean is rendered from the term.
+
+```
+term   := sum
+sum    := ext ("+" ext)*              direct sum
+ext    := quot ("." quot)*            extension "A . B": 0 → A → X → B → 0 (not an isomorphism)
+quot   := power ("/" n)*              A/n = A ⊗ ℤ/n, so Z/24 is ℤ/24 and K^M_3/2 is K^M_3/2
+power  := "(" term ")" "^" n  |  atom
+atom   := "0" | "Z" | "?" | symbol | "(" term ")"
+symbol := a name from vocabularies.symbols, with its indices (integers, or @{expr} in families)
+```
+
+- **Symbols**: the sheaves (`vocabularies.sheaves`, with `normalize` and `evaluations`; `#` is
+  slot 0) and `vocabularies.symbols`, each with an id, a plain pattern with numbered slots
+  (`GW^#0_#1`, `pi^s_#0`, `stable pi_{#0,#1}`), LaTeX with the same slots, a description and a
+  `role`: `sheaf`, `group` (a named group with no cell of its own, e.g. `mu_#0`), or `cell` (a
+  reference to a cell of another atlas, with `cell: {atlas, target, source}`: `pi^s_k` is cell `k`
+  of `classical_stable`, `stable pi_{a,b}` cell `(a,b)` of `motivic_stable` over the same base;
+  comparisons resolve it to that cell's value). In M8 each symbol gets its Lean rendering
+  (`lean`, §15.5). E053 reports a broken pattern.
+- `?` is the unknown value (open cells). A `plain` that does not parse is kept as free text, gets
+  no Lean statement and is compared as text; the validator lists these (W067), so that they
+  shrink. (On 2026-12-04 all 185 values parse.)
+- **Normal form.** The finitely generated abelian part (sums, powers and quotients of `0`, `Z`,
+  `Z/n`) is normalized to ℤ^r ⊕ ⊕ ℤ/p^e (primary decomposition); the remaining summands
+  (symbols, extensions, unknowns), normalized recursively, form a sorted multiset; sheaf
+  `normalize` rules apply (`K^MW_0` is `GW`). Two values are *equal* when their normal forms are,
+  *different* when both are concrete and the forms differ (so `Z/24 + Z/3` equals
+  `Z/8 + Z/3 + Z/3`, and `Z/24` differs from `Z/12`), and *incomparable* otherwise. W063 and W065
+  report *different*; *incomparable* is W066; a side that is `?` is never a conflict. An
+  extension `A . B` of known groups is replaced by `A + B` only when it must split (`B` free, or
+  `A` and `B` finite of coprime orders); `Z . Z/2` stays opaque (it is ℤ or ℤ ⊕ ℤ/2). `A/1` is 0.
+
+### 15.3 A typed domain
+
+After validation the plain data is built once into frozen dataclasses (`Atlas`, `Entry`,
+`Family`, `Rule`, `MapRule`, `Table`, `TableCell`, `Note`, `Value` holding a `Term`, `Cell`,
+`Base`, `MapDef`) in `scripts/atlas/domain.py`. The core works on these, never on dicts; the
+browser bundle and the Lean files are rendered from them. Constructing them checks the invariants
+that the validator has already established (ids unique, references resolved, indices in the
+kind's domain); a failure there means the validator missed something.
+
+### 15.4 Contracts
+
+One library: `deal` (`pre`, `post`, `ensure`, `raises`, `safe`, and `InvContractError` for the
+domain's invariants). Not mixed with icontract. Not used: `deal.has()` and `deal.pure`, which at
+run time swap `sys.stdout`, `sys.stderr` and `socket` for the whole process during each call; that
+broke the validator's output and would be unsafe in the threaded service. Purity is kept by the
+structure (the core takes data and returns data). The contracts are fed by Hypothesis property
+tests over the atlas's own vocabulary (`tests/test_contracts.py`). Contracts on, at least:
+
+- terms: `parse(render_plain(t)) == canon(t)` (`canon` flattens nested sums, as the parser does);
+  normal form idempotent, well-formed (`nf_ok`) and invariant under reordering of sums; `compare`
+  symmetric, and equal normal forms are `equal` or `open`; rendering total on well-formed terms;
+  `prime_powers` multiplies back to `n`, in coprime prime powers;
+- expressions: the compiled function reads only the allowed names (`names_read`); Python and Lean evaluate a
+  condition to the same truth value (checked in the Lean build, §15.6);
+- `transform` (maps between kinds): the image carries the target kind's index names;
+  stabilization keeps the stem;
+- `weaker` and every derivation step: the derived status and verification are never stronger
+  than those of any premise;
+- `resolve`: the picked candidate is among the candidates and no other is more specific;
+- `apply_contribution`: the result validates, and ids not named in the contribution keep their
+  values;
+- Lean rendering: the human-owned proof region is unchanged by a rewrite.
+
+Contracts stay on in tests, `check.sh` and CI; the site build may switch them off for speed
+(`deal.disable()`), never the validator or the service.
+
+### 15.5 Lean for every item and atlas
+
+- **Placeholders per atlas kind** in `Core.lean` (motivic unstable as now; motivic stable,
+  classical stable, the C₂ and étale atlases), and one placeholder per `group`/`sheaf` symbol.
+- **Classical unstable uses mathlib**: `π_ i (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1)`
+  (`Mathlib/Topology/Homotopy/HomotopyGroup.lean`); these statements mention no placeholder, so
+  `proved` is reachable for them.
+- **Groups**: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`; an isomorphism statement
+  is `Nonempty (G ≃+ T)`; an extension `A . B` is `IsExtension A G B` (defined in `Core.lean` for
+  groups as an injective map and a surjective map with image = kernel; a placeholder for sheaves).
+- **Statements**: an entry or table cell is one theorem; a family or rule is a theorem quantified
+  over its parameters with its `where` condition as a hypothesis (the expression language maps to
+  propositions over `ℤ`; an index slot over `ℕ` takes `Int.toNat e` with the hypothesis `0 ≤ e`);
+  a map rule states that the map is bijective on the cells it covers; maps are placeholder
+  homomorphisms between the cells' groups.
+- Files: `lean/MotivicAtlas/<Atlas>/…` per atlas, generated with the marker blocks of §5.2.
+
+As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
+
+- Files: `Unstable/S_p_q.lean` for motivic unstable entries (as before), `<Atlas>/Entries.lean`,
+  `Tables.lean`, `Families.lean`, `Rules.lean` for the others, `Maps.lean` for map rules.
+  Declarations are named by item id; a table cell is `<table>.<cell>`, e.g.
+  `ClassicalUnstable.toda_unstable_table.n3_i5 : Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)`.
+- Every item with a term value that is not open gets a statement, whatever its entry's
+  `lean.status`; that field now says how far a *human* formalization has got (`stub`, `partial`,
+  `proved`), and E071 requires a statement where it is not `none`.
+- A symbol's `lean` is a pattern: `{k}` is the base field, `#i` an index over ℤ, `nat#i` one over
+  ℕ (`Int.toNat` with the hypothesis `0 ≤ e`); E053 checks that its slots exist. Cell symbols need
+  none: they become the cell of their atlas (`pi^s_3` is `StableStem 3`).
+- Rules are quantified over the kind's indices as ℤ, with the kind's cell conditions and the
+  `where` condition (coordinates such as `m` substituted) as hypotheses; over the classical
+  unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Map rules
+  state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
+  a placeholder homomorphism; the map's index transform (always affine) is read off `kinds.py`.
+- No statement (6 of 197 on 2026-12-04): `F^A1(1)` (a sheaf of non-abelian groups), the two
+  Spec ℤ entries (the placeholders live over fields), the open family `pi1_s1_gm_open`, and the
+  two map rules that hold "after 2-completion".
+- `lake build` checks all 191; `sync_lean_stubs --status-from-lean` audits all 191 (all `sorry`:
+  cited, none proved yet).
+
+### 15.6 Derivations are data, and Lean checks them
+
+The engine (`model.candidates`, `resolve`, transport) returns **derivations**: a conclusion (cell,
+base, level, term, status, verification) and how it was reached (`entry`, `table`,
+`family_instance`, `rule_vanishing`, `rule_iso`, `normalize`, `evaluate`, `transport`) from which
+premises (item ids, parameter values, the map rule used). The site's "why" and the Lean output
+render the same derivation.
+
+In Lean, cited items are theorems whose proof is `sorry` (proof obligations); every derived value
+becomes a theorem **proved from them** without new `sorry` (`fam 3 2 (by decide)`, composition of
+`≃+` along a bijective map). The axiom audit then tells "cited" from "derived from cited X, Y"; if
+the Python engine derives something its premises do not give, `lake build` fails. The same build
+checks the expression language: for each family and rule, `decide` evaluates the `where` condition
+on the window's cells, and the cell lists must equal Python's.
+
+What this does not do: prove any A¹-homotopy theory; the placeholders stay placeholders.
+
+### 15.7 Codes
+
+W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
+(no term). Existing W063/W065 now compare normal forms.
+
+### 15.8 Order (milestones M5–M9)
+
+- **M5 — Code quality.** ruff (E, F, I, UP, B; line length 80) and mypy `strict` in `check.sh` and
+  CI. *Done when* both pass on every Python file. (Done 2026-12-04.)
+- **M6 — Value terms.** `scripts/atlas/terms.py` (parser, normal form, renderers), symbols
+  vocabulary, migration of every value, W063/W065/W066/W067. *Done when* the browser bundle shows
+  the same values as before and every table cell is a term. (Done 2026-12-04: the bundle is
+  byte-identical apart from its build stamp; every value parses.)
+- **M7 — Typed domain and contracts.** `domain.py`, the core on it, `deal` contracts of §15.4,
+  property tests in pytest. *Done when* mypy strict and the contract tests pass. (Done 2026-12-04:
+  the validator builds the domain after every clean run; the contracts of §15.4 are on; Hypothesis
+  found one bug, a malformed term for an opaque extension tensored with ℤ/n. The engine,
+  `model.candidates` and transport, still reads the plain data: it moves onto the domain with M9,
+  which rewrites it to return derivations.)
+- **M8 — Lean for all items.** Placeholders per kind, statements for entries, table cells,
+  families, rules and map rules in every atlas. *Done when* `lake build` passes and
+  `sync_lean_stubs --check` covers all items. (Done 2026-12-04: 191 statements, see §15.5.)
+- **M9 — Derivations as certificates.** Derivations in the engine and the bundle, derived
+  theorems proved from cited ones, the `decide` cross-check, audit classes. *Done when*
+  `lake build` passes with no `sorry` outside cited items.

@@ -13,6 +13,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -24,7 +25,7 @@ from jsonschema.exceptions import best_match  # noqa: E402
 from ruamel.yaml.error import MarkedYAMLError  # noqa: E402
 
 
-def schema_findings(plain: object, schema: dict) -> list[Finding]:
+def schema_findings(plain: object, schema: dict[str, Any]) -> list[Finding]:
     out = []
     v = Draft202012Validator(schema)
     for err in sorted(
@@ -39,7 +40,7 @@ def schema_findings(plain: object, schema: dict) -> list[Finding]:
 
 def validate(
     yaml_path: Path, schema_path: Path
-) -> tuple[list[Finding], object, object]:
+) -> tuple[list[Finding], Any, Any]:
     try:
         rt = load_rt(yaml_path)
     except MarkedYAMLError as ex:

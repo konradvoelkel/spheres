@@ -3,7 +3,9 @@ from __future__ import annotations
 import copy
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -15,7 +17,7 @@ ATLAS = ROOT / "data" / "atlas.yaml"
 
 CHECKED = {"level": "citation_checked", "by": "test", "date": "2026-12-04"}
 
-MINIMAL: dict = {
+MINIMAL: dict[str, Any] = {
     "schema_version": 2,
     "conventions_version": 2,
     "title": "fixture",
@@ -241,11 +243,11 @@ MINIMAL: dict = {
 }
 
 
-def minimal() -> dict:
+def minimal() -> dict[str, Any]:
     return copy.deepcopy(MINIMAL)
 
 
-def run_validate(data: dict | str, tmp_path: Path) -> list[str]:
+def run_validate(data: dict[str, Any] | str, tmp_path: Path) -> list[str]:
     """Write data (dict as JSON, which is YAML) and return the finding codes."""
     from validate_atlas import validate
 
@@ -260,6 +262,9 @@ def run_validate(data: dict | str, tmp_path: Path) -> list[str]:
     return [x.code for x in found]
 
 
+ValidateCodes = Callable[[dict[str, Any] | str], list[str]]
+
+
 @pytest.fixture
-def validate_codes(tmp_path):
+def validate_codes(tmp_path: Path) -> ValidateCodes:
     return lambda data: run_validate(data, tmp_path)

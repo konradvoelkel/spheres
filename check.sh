@@ -4,6 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 uv sync --frozen
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
 uv run python scripts/fmt_atlas.py --check data/atlas.yaml
 uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict
 uv run pytest -q

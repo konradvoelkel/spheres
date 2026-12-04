@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+# Where in the data a finding points: keys and list indices from the top.
+Path = tuple[str | int, ...]
+
 CODES: dict[str, str] = {
     "E001": "schema violation",
     "E002": "YAML could not be parsed",
@@ -34,6 +37,7 @@ CODES: dict[str, str] = {
     "E045": "checked verification needs by and date",
     "E046": "technique summary or note too long, quoting at length, or citing without a locator",
     "E050": "expression error",
+    "E053": "symbol pattern invalid (slots #0, #1, ... in plain and LaTeX)",
     "E060": "two explicit values on the same cell",
     "E061": "explicit value contradicts a vanishing rule",
     "E062": "explicit value contradicts a family on zero-ness",
@@ -41,6 +45,8 @@ CODES: dict[str, str] = {
     "E064": "base does not satisfy the requirements",
     "W052": "family or rule produces no cell in the display window",
     "W065": "cells joined by a proved isomorphism hold different values",
+    "W066": "values cannot be compared (they differ only in named groups or extensions)",
+    "W067": "value is not a term (kept as free text; no comparison, no Lean)",
     "E070": "Lean declaration name does not match the entry id",
     "E071": "Lean stub requested but the statement is not expressible",
     "E072": "Lean fields set while lean.status is none",
@@ -53,7 +59,7 @@ CODES: dict[str, str] = {
 class Finding:
     code: str
     message: str
-    path: tuple = field(default=())
+    path: Path = field(default=())
 
     @property
     def severity(self) -> str:

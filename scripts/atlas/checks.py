@@ -2,31 +2,39 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
+from typing import Any
 
+from . import domain
+from . import lean as L
+from . import terms as T
 from .expr import ExprError, compile_expr
-from .findings import Finding
+from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
+from .lean import FOLDER
 from .model import Atlas, levels_of, template_exprs
 
 ITEM_LISTS = ("entries", "tables", "families", "rules")
 
 
-def _items(d: dict, key: str) -> Iterator[tuple[int, dict]]:
+def _items(d: dict[str, Any], key: str) -> Iterator[tuple[int, dict[str, Any]]]:
     for i, it in enumerate(d.get(key) or []):
         if isinstance(it, dict):
             yield i, it
 
 
-def check_all(plain: dict) -> list[Finding]:
+def check_all(plain: dict[str, Any]) -> list[Finding]:
     A = Atlas(plain)
     out: list[Finding] = []
     out += check_ids(plain)
     out += check_vocab(A, plain)
     out += check_refs(A, plain)
     out += check_expressions(A, plain)
+    out += check_terms(A, plain)
     if any(
-        f.code in ("E050", "E016", "E010", "E023", "E025", "E015", "E026")
+        f.code
+        in ("E050", "E053", "E016", "E010", "E023", "E025", "E015", "E026")
         for f in out
     ):
         return out
@@ -36,14 +44,18 @@ def check_all(plain: dict) -> list[Finding]:
     out += check_lean(A, plain)
     out += check_implications(A, plain)
     out += check_maps_agree(A)
+    if not any(f.severity == "error" for f in out):
+        # SPEC §15.3: building raises if the validator missed something
+        out += check_lean_statements(domain.build(plain), plain)
     return out
 
 
-def check_ids(d: dict) -> list[Finding]:
-    out, seen = [], {}
+def check_ids(d: dict[str, Any]) -> list[Finding]:
+    out: list[Finding] = []
+    seen: dict[str, str] = {}
     for key in (*ITEM_LISTS, "map_rules", "notes"):
         for i, it in _items(d, key):
-            iid = it.get("id")
+            iid = str(it.get("id"))
             if iid in seen:
                 out.append(
                     Finding(
@@ -55,7 +67,7 @@ def check_ids(d: dict) -> list[Finding]:
             else:
                 seen[iid] = key
     for key in ("references", "atlases"):
-        ids: set = set()
+        ids: set[Any] = set()
         for i, it in _items(d, key):
             if it.get("id") in ids:
                 out.append(
@@ -99,7 +111,7 @@ def _cyclic(A: Atlas, bid: str) -> bool:
     return False
 
 
-def _citations(A: Atlas, cits, path: tuple) -> list[Finding]:
+def _citations(A: Atlas, cits: Any, path: tuple[Any, ...]) -> list[Finding]:
     return [
         Finding(
             "E014",
@@ -111,7 +123,7 @@ def _citations(A: Atlas, cits, path: tuple) -> list[Finding]:
     ]
 
 
-def _verification(v: dict, path: tuple) -> list[Finding]:
+def _verification(v: dict[str, Any], path: tuple[Any, ...]) -> list[Finding]:
     if v.get("level") in ("citation_checked", "expert_reviewed") and (
         not v.get("by") or not v.get("date")
     ):
@@ -126,8 +138,8 @@ def _verification(v: dict, path: tuple) -> list[Finding]:
 
 
 SUMMARY_WORDS, QUOTE_WORDS, QUOTES = 90, 15, 2
-_MATH = __import__("re").compile(r"\$[^$]*\$")
-_QUOTE = __import__("re").compile(r"“([^”]*)”|\"([^\"]*)\"")
+_MATH = re.compile(r"\$[^$]*\$")
+_QUOTE = re.compile(r"“([^”]*)”|\"([^\"]*)\"")
 
 
 def _words(s: str) -> int:
@@ -137,7 +149,9 @@ def _words(s: str) -> int:
 NOTE_WORDS = 160
 
 
-def _summary(s: dict, P: tuple, limit: int = SUMMARY_WORDS) -> list[Finding]:
+def _summary(
+    s: dict[str, Any], P: tuple[Any, ...], limit: int = SUMMARY_WORDS
+) -> list[Finding]:
     """E046: a technique summary or a note is brief, quotes its sources only in short passages, and locates each citation."""
     out, text = [], s.get("text") or ""
     if _words(text) > limit:
@@ -176,7 +190,7 @@ def _summary(s: dict, P: tuple, limit: int = SUMMARY_WORDS) -> list[Finding]:
     return out
 
 
-def check_vocab(A: Atlas, d: dict) -> list[Finding]:
+def check_vocab(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     v = d.get("vocabularies") or {}
     for i, b in enumerate(v.get("bases") or []):
@@ -235,7 +249,7 @@ def check_vocab(A: Atlas, d: dict) -> list[Finding]:
                     )
                 )
         if t.get("summary"):
-            P = ("vocabularies", "techniques", i, "summary")
+            P: Path = ("vocabularies", "techniques", i, "summary")
             out += _citations(A, t["summary"].get("citations"), P)
             out += _verification(
                 t["summary"].get("verification") or {}, P + ("verification",)
@@ -334,7 +348,7 @@ def check_vocab(A: Atlas, d: dict) -> list[Finding]:
 
 
 def _base_use(
-    A: Atlas, base: dict, atlas: str | None, P: tuple
+    A: Atlas, base: dict[str, Any], atlas: str | None, P: Path
 ) -> list[Finding]:
     out = []
     if base.get("id") not in A.bases:
@@ -363,7 +377,9 @@ def _base_use(
     return out
 
 
-def _keys(A: Atlas, atlas: str, it: dict, P: tuple) -> list[Finding]:
+def _keys(
+    A: Atlas, atlas: str, it: dict[str, Any], P: tuple[Any, ...]
+) -> list[Finding]:
     k = KINDS[A.kind(atlas)]
     out = []
     if set(it.get("target") or {}) != set(k.target):
@@ -385,11 +401,11 @@ def _keys(A: Atlas, atlas: str, it: dict, P: tuple) -> list[Finding]:
     return out
 
 
-def check_refs(A: Atlas, d: dict) -> list[Finding]:
+def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for key in ITEM_LISTS:
         for i, it in _items(d, key):
-            P = (key, i)
+            P: Path = (key, i)
             atlas = it.get("atlas")
             if atlas not in A.atlases:
                 out.append(
@@ -531,11 +547,12 @@ def check_refs(A: Atlas, d: dict) -> list[Finding]:
     return out
 
 
-def check_expressions(A: Atlas, d: dict) -> list[Finding]:
+def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
+    names: set[str] | frozenset[str]
     for i, f in _items(d, "families"):
         names = set(f.get("params", []))
-        exprs = [(("where",), f.get("where"))]
+        exprs: list[tuple[Path, object]] = [(("where",), f.get("where"))]
         exprs += [
             (("target", k), v) for k, v in (f.get("target") or {}).items()
         ]
@@ -576,7 +593,7 @@ def check_expressions(A: Atlas, d: dict) -> list[Finding]:
                 )
             )
     for i, r in _items(d, "map_rules"):
-        m = A.maps.get(r.get("map"))
+        m = A.maps.get(r.get("map") or "")
         if not m or m.get("from") not in A.atlases:
             continue
         try:
@@ -603,7 +620,7 @@ def check_expressions(A: Atlas, d: dict) -> list[Finding]:
     return out
 
 
-def _status(it: dict, P: tuple) -> list[Finding]:
+def _status(it: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
     out = []
     st = it.get("status")
     cond = it.get("conditional_on", []) or []
@@ -649,10 +666,16 @@ def _status(it: dict, P: tuple) -> list[Finding]:
     return out
 
 
-def check_items(A: Atlas, d: dict) -> list[Finding]:
+def check_items(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
 
-    def cell(atlas: str, t: dict, s: dict, gk, P: tuple):
+    def cell(
+        atlas: str,
+        t: dict[str, Any],
+        s: dict[str, Any],
+        gk: str | None,
+        P: Path,
+    ) -> list[Finding]:
         k = KINDS[A.kind(atlas)]
         res = []
         if not k.valid(t, s):
@@ -716,7 +739,7 @@ def check_items(A: Atlas, d: dict) -> list[Finding]:
     return out
 
 
-def check_graph(A: Atlas, d: dict) -> list[Finding]:
+def check_graph(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     graph = {
         e["id"]: [
             *(e.get("conditional_on") or []),
@@ -751,16 +774,16 @@ def check_graph(A: Atlas, d: dict) -> list[Finding]:
     return out
 
 
-def check_cells(A: Atlas, d: dict) -> list[Finding]:
+def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     index = {e.get("id"): i for i, e in _items(d, "entries")}
-    explicit: list[tuple] = []  # (candidate, path)
+    explicit: list[tuple[Any, ...]] = []  # (candidate, path)
     for e in A.active_entries():
         explicit.append((A.entry_candidate(e), ("entries", index[e["id"]]), e))
     for i, tb in _items(d, "tables"):
         for j, c in enumerate(A.table_candidates(tb)):
             explicit.append((c, ("tables", i, "cells", j), tb))
-    seen: dict[tuple, str] = {}
+    seen: dict[tuple[Any, ...], str] = {}
     for c, P, it in explicit:
         key = (c.pos, it["base"]["id"])
         if key in seen:
@@ -822,7 +845,7 @@ def check_cells(A: Atlas, d: dict) -> list[Finding]:
                     ("rules", list(A.rules).index(rid)),
                 )
             )
-    fam_at: dict[tuple, list] = {}
+    fam_at: dict[tuple[Any, ...], list[Any]] = {}
     for cs in fam.values():
         for c in cs:
             fam_at.setdefault(c.pos, []).append(c)
@@ -855,33 +878,25 @@ def check_cells(A: Atlas, d: dict) -> list[Finding]:
                         P + ("value",),
                     )
                 )
-            elif fc.plain.replace(" ", "") != c.plain.replace(" ", ""):
-                out.append(
-                    Finding(
-                        "W063",
-                        f"family {fc.origin_id!r} says {fc.plain!r}, here {c.plain!r}",
-                        P + ("value",),
+            else:
+                how = compare_values(A, fc.term, fc.plain, c.term, c.plain)
+                code = {"different": "W063", "incomparable": "W066"}.get(how)
+                if code:
+                    out.append(
+                        Finding(
+                            code,
+                            f"family {fc.origin_id!r} says {fc.plain!r}, here {c.plain!r}",
+                            P + ("value",),
+                        )
                     )
-                )
     return out
 
 
-def lean_expressible(e: dict, A: Atlas) -> bool:
-    lean = e.get("lean") or {}
-    if (lean.get("statement") or "").strip():
-        return True
-    if A.kind(e.get("atlas", "")) != "motivic_unstable":
-        return False
-    val = e.get("value") or {}
-    if "sheaf" in val:
-        return True
-    try:
-        return A.render_value(val)["zero"]
-    except (KeyError, ExprError):
-        return False
+def lean_ns(kind: str) -> str:
+    return f"MotivicAtlas.{FOLDER.get(kind, 'Unstable')}"
 
 
-def check_lean(A: Atlas, d: dict) -> list[Finding]:
+def check_lean(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for i, e in _items(d, "entries"):
         lean = e.get("lean") or {}
@@ -900,7 +915,8 @@ def check_lean(A: Atlas, d: dict) -> list[Finding]:
                     )
                 )
             continue
-        want = f"MotivicAtlas.Unstable.{e['id']}"
+        kind = A.kind(e.get("atlas", ""))
+        want = f"{lean_ns(kind)}.{e['id']}"
         if lean.get("declaration") and lean["declaration"] != want:
             out.append(
                 Finding(
@@ -909,18 +925,31 @@ def check_lean(A: Atlas, d: dict) -> list[Finding]:
                     P + ("declaration",),
                 )
             )
-        if not lean_expressible(e, A):
+    return out
+
+
+def check_lean_statements(
+    dom: domain.Domain, d: dict[str, Any]
+) -> list[Finding]:
+    """E071: an entry whose Lean status is tracked has a statement (SPEC §15.5)."""
+    blocks, skipped = L.blocks(dom, d)
+    have = {b.entry for b in blocks if b.entry}
+    why = dict(s.split(": ", 1) for s in skipped)
+    out = []
+    for i, e in _items(d, "entries"):
+        status = (e.get("lean") or {}).get("status", "none")
+        if status != "none" and e["id"] not in have:
             out.append(
                 Finding(
                     "E071",
-                    "value is neither zero nor a named sheaf of the motivic unstable atlas; give lean.statement or status none",
-                    P,
+                    f"no Lean statement ({why.get(e['id'], 'unknown')}); give lean.statement or status none",
+                    ("entries", i, "lean"),
                 )
             )
     return out
 
 
-def check_implications(A: Atlas, d: dict) -> list[Finding]:
+def check_implications(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for i, e in _items(d, "entries"):
         for j, im in enumerate(e.get("implications", []) or []):
@@ -952,29 +981,124 @@ def check_implications(A: Atlas, d: dict) -> list[Finding]:
     return out
 
 
-STEM = __import__("re").compile(r"pi\^s_(-?\d+)")
+def cell_resolver(
+    A: Atlas, table: dict[tuple[Any, ...], dict[str, Any]], base: str
+) -> T.Resolver:
+    """Resolve a cell symbol (`pi^s_k`, `stable pi_{a,b}`) to the value its cell holds, if known.
+
+    A cell of an atlas over the same base is looked up over that base; an atlas without that
+    base (the classical ones) over any of its bases."""
+
+    def resolve(s: T.Sym) -> T.Term | None:
+        sym = A.symbols.get(s.id) or {}
+        cell = sym.get("cell")
+        if not cell or cell.get("atlas") not in A.atlases:
+            return None
+
+        def fill(idx: dict[str, Any]) -> dict[str, int]:
+            out: dict[str, int] = {}
+            for k, v in idx.items():
+                m = re.fullmatch(r"#(\d+)", str(v))
+                if m:
+                    i = int(m.group(1))
+                    if i >= len(s.idx) or not isinstance(s.idx[i], int):
+                        raise T.TermError(f"slot {v} of {s.id} is not a number")
+                    out[k] = int(s.idx[i])
+                else:
+                    out[k] = int(v)
+            return out
+
+        aid = cell["atlas"]
+        key = cell_key(
+            fill(cell.get("target") or {}), fill(cell.get("source") or {})
+        )
+        bases = A.atlas_bases(aid)
+        for b in [base] if base in bases else bases:
+            gv = A.group_value(table, aid, key, b)
+            if gv:
+                return A.plain_term(str(gv["plain"]))
+        return None
+
+    return resolve
 
 
-def _resolve_stems(A: Atlas, table: dict, plain: str) -> str:
-    """Replace a symbolic classical stem `pi^s_k` by its value in the classical stable atlas, if known."""
-    stable = [a for a in A.atlases if A.kind(a) == "classical_stable"]
+def compare_values(
+    A: Atlas,
+    ta: T.Term | None,
+    pa: str,
+    tb: T.Term | None,
+    pb: str,
+    ra: T.Resolver | None = None,
+    rb: T.Resolver | None = None,
+) -> str:
+    """'equal', 'different', 'incomparable' or 'open' (SPEC §15.2); free text compares as text."""
+    if ta is None or tb is None:
+        same = pa.replace(" ", "") == pb.replace(" ", "")
+        return "equal" if same else "different"
+    try:
+        return T.compare(
+            T.normalize(ta, A.voc, ra), T.normalize(tb, A.voc, rb or ra)
+        )
+    except T.TermError:
+        return "incomparable"
 
-    def sub(m):
-        for a in stable:
-            for b in A.atlas_bases(a):
-                gv = A.group_value(
-                    table, a, cell_key({}, {"k": int(m.group(1))}), b
+
+def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """E053 broken symbol patterns; W067 values that are not terms (SPEC §15.2)."""
+    out: list[Finding] = []
+    v = d.get("vocabularies") or {}
+    for key in ("sheaves", "symbols"):
+        for i, sy in enumerate(v.get(key) or []):
+            if key == "sheaves" and sy.get("constant"):
+                continue
+            try:
+                sym = T.make_symbol(str(sy.get("id")), sy["plain"], sy["latex"])
+            except (T.TermError, KeyError) as e:
+                out.append(Finding("E053", str(e), ("vocabularies", key, i)))
+                continue
+            used = {int(x) for x in re.findall(r"#(\d+)", sy.get("lean") or "")}
+            if not used <= set(range(sym.arity)):
+                out.append(
+                    Finding(
+                        "E053",
+                        f"lean uses slots {sorted(used)}, the symbol has {sym.arity}",
+                        ("vocabularies", key, i, "lean"),
+                    )
                 )
-                if gv:
-                    return gv["plain"]
-        return m.group(0)
+            cell = sy.get("cell")
+            if cell and cell.get("atlas") not in A.atlases:
+                out.append(
+                    Finding(
+                        "E023",
+                        f"unknown atlas {cell.get('atlas')!r}",
+                        ("vocabularies", key, i, "cell", "atlas"),
+                    )
+                )
 
-    return STEM.sub(sub, plain)
+    def value(val: Any, P: Path) -> None:
+        if not isinstance(val, dict) or "sheaf" in val:
+            return
+        try:
+            T.parse(str(val.get("plain", "")), A.voc)
+        except T.TermError as e:
+            out.append(Finding("W067", f"value is not a term: {e}", P))
+
+    for coll in ("entries", "families"):
+        for i, it in _items(d, coll):
+            value(it.get("value"), (coll, i, "value"))
+    for i, tb in _items(d, "tables"):
+        for j, c in enumerate(tb.get("cells") or []):
+            if isinstance(c, dict):
+                value(c.get("value"), ("tables", i, "cells", j, "value"))
+    for i, sh in enumerate(v.get("sheaves") or []):
+        for j, ev in enumerate(sh.get("evaluations") or []):
+            value(ev, ("vocabularies", "sheaves", i, "evaluations", j))
+    return out
 
 
 def check_maps_agree(A: Atlas) -> list[Finding]:
     """W065: two cells joined by a proved, unqualified isomorphism carry different values."""
-    out = []
+    out: list[Finding] = []
     try:
         table = A.resolve(A.base_candidates())
     except (ExprError, KeyError):
@@ -996,15 +1120,22 @@ def check_maps_agree(A: Atlas) -> list[Finding]:
             tb = base if ed["to_base"] == "same" else ed["to_base"]
             a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
             b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
-            if (
-                a
-                and b
-                and _resolve_stems(A, table, a["plain"]).replace(" ", "")
-                != _resolve_stems(A, table, b["plain"]).replace(" ", "")
-            ):
+            if not (a and b):
+                continue
+            how = compare_values(
+                A,
+                A.plain_term(a["plain"]),
+                a["plain"],
+                A.plain_term(b["plain"]),
+                b["plain"],
+                cell_resolver(A, table, base),
+                cell_resolver(A, table, tb),
+            )
+            code = {"different": "W065", "incomparable": "W066"}.get(how)
+            if code:
                 out.append(
                     Finding(
-                        "W065",
+                        code,
                         f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
                         f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} (iso by {iso[0]['by']})",
                     )

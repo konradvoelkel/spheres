@@ -22,4 +22,26 @@ theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_2_1
 
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sections  sha256:17003da7b1114e8e
+/-- Atlas `pi_2_1_of_s_2_1_sections`: $[\mathbb{P}^1,\mathbb{P}^1]$.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: GW~(k). Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_sections/ -/
+theorem pi_2_1_of_s_2_1_sections (k : Type*) [Field k] [PerfectField k] :
+    Nonempty ((UnstablePi k (MotSphere k 2 1) 2 1).sections ≃+ GWtilde k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_2_1_of_s_2_1_sections
+
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sheaf  sha256:9a5fa09be57fdc5c
+/-- Atlas `pi_2_1_of_s_2_1_sheaf`: Contracted fundamental sheaf of $\mathbb{P}^1$.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: Z + K^MW_1. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_sheaf/ -/
+theorem pi_2_1_of_s_2_1_sheaf (k : Type*) [Field k] [PerfectField k] :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 2 1) 2 1) (AbSheaf.sum (ZSheaf k) (KMW k 1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_2_1_of_s_2_1_sheaf
+
 end MotivicAtlas.Unstable

@@ -10,6 +10,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Any
+
+import deal
 
 Idx = dict[str, int]
 
@@ -246,6 +249,40 @@ MAPS: dict[
 MAP_KINDS = sorted({k for k, _ in MAPS})
 
 
+def _lands(to_kind: str, out: tuple[Idx, Idx] | None) -> bool:
+    if out is None:
+        return True
+    k = KINDS[to_kind]
+    return set(out[0]) == set(k.target) and set(out[1]) == set(k.source)
+
+
+def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
+    """The stem of a cell: (a - p, b - q) unstable, (s, w) stable, i - n or k classically."""
+    if kind in ("motivic_unstable", "c2_unstable"):
+        return (s["a"] - t["p"], s["b"] - t["q"])
+    if kind in ("motivic_stable", "c2_stable"):
+        return (s["s"], s["w"])
+    if kind in ("classical_unstable", "etale"):
+        return (s["i"] - t["n"],)
+    return (s["k"],)
+
+
+@deal.pre(
+    lambda map_kind, from_kind, to_kind, t, s: (
+        set(t) == set(KINDS[from_kind].target)
+        and set(s) == set(KINDS[from_kind].source)
+    )
+)
+@deal.ensure(
+    lambda map_kind, from_kind, to_kind, t, s, result: _lands(to_kind, result)
+)
+@deal.ensure(
+    lambda map_kind, from_kind, to_kind, t, s, result: (
+        result is None
+        or map_kind != "stabilization"
+        or _stem(from_kind, t, s) == _stem(to_kind, *result)
+    )
+)
 def transform(
     map_kind: str, from_kind: str, to_kind: str, t: Idx, s: Idx
 ) -> tuple[Idx, Idx] | None:
@@ -255,5 +292,5 @@ def transform(
     return hit[1](t, s)
 
 
-def cell_key(t: Idx, s: Idx) -> tuple:
+def cell_key(t: Idx, s: Idx) -> tuple[Any, ...]:
     return tuple(sorted(t.items())) + ("|",) + tuple(sorted(s.items()))

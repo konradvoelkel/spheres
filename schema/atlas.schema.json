@@ -99,6 +99,12 @@
           "items": {
             "$ref": "#/$defs/sheaf"
           }
+        },
+        "symbols": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/symbol"
+          }
         }
       }
     },
@@ -755,6 +761,74 @@
               }
             }
           }
+        }
+      }
+    },
+    "symbol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "plain",
+        "latex",
+        "role"
+      ],
+      "description": "A named group, sheaf or cell reference usable in value terms (SPEC §15.2). Slots #0, #1, ... take integer indices or @{expr} templates.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "plain": {
+          "type": "string"
+        },
+        "latex": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "group",
+            "sheaf",
+            "cell"
+          ]
+        },
+        "cell": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "atlas"
+          ],
+          "properties": {
+            "atlas": {
+              "type": "string"
+            },
+            "target": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            },
+            "source": {
+              "type": "object",
+              "additionalProperties": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "lean": {
+          "type": "string",
+          "description": "Lean term for the symbol, slots as in plain (SPEC §15.5)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
         }
       }
     },

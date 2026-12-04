@@ -1,101 +1,902 @@
-"""Lean 4 stub rendering, shared by sync_lean_stubs.py and the browser bundle (SPEC §5).
+"""Lean 4 statements for every item and atlas (SPEC §5, §15.5), rendered from the typed domain.
 
-Statements are stated against the opaque placeholders of lean/MotivicAtlas/Core.lean. The
-generator owns the docstring and the statement of each marker block; everything after the
-`-- ATLAS-PROOF` line belongs to humans and is never rewritten.
+Every entry, table cell, family, rule and map rule whose value is a term (and not open) becomes
+one theorem in a marker block. The generator owns each block's docstring and statement; everything
+after the `-- ATLAS-PROOF` line belongs to humans and is never rewritten.
+
+Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `ModN A n`, and an
+extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. At
+sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
+`Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
+classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the others their placeholders.
+
+Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
+hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`.
 """
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import re
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from functools import partial
 from typing import Any
 
-from .model import Atlas
+import deal
+
+from . import terms as T
+from .domain import (
+    Domain,
+    Entry,
+    Family,
+    MapRule,
+    Rule,
+    Table,
+    TableCell,
+    Value,
+)
+from .kinds import KINDS, MAPS, transform
+from .model import Atlas, levels_of
 
 BEGIN = "-- ATLAS-STUB-BEGIN: "
 PROOF = "-- ATLAS-PROOF (human-owned below this line)"
 END = "-- ATLAS-STUB-END: "
+SITE = "https://spheres.konradvoelkel.com"
 
-# base id -> (field term, binders)
-BASE_FIELD = {
+# base id -> (field term or None, binders)
+BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "perfect_field": ("k", "(k : Type*) [Field k] [PerfectField k]"),
     "char0_field": ("k", "(k : Type*) [Field k] [CharZero k]"),
     "number_field": ("k", "(k : Type*) [Field k] [NumberField k]"),
     "F_q": ("k", "(k : Type*) [Field k] [Fintype k]"),
+    "char2_field": ("k", "(k : Type*) [Field k] [CharP k 2]"),
+    "alg_closed": ("k", "(k : Type*) [Field k] [IsAlgClosed k]"),
     "C": ("ℂ", ""),
     "R": ("ℝ", ""),
+    "integral": (None, ""),
+    "C2": (None, ""),
+    "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
 }
 REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",
-    "char_ne_2": "(h2 : ringChar k ≠ 2)",
+    "char_ne_2": "(hchar : ringChar k ≠ 2)",
     "char_0": "[CharZero k]",
 }
-SHEAF_TERM = {
+# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`
+SHEAF_LEAN = {
+    "KMW": "KMW {k} #0",
+    "KM": "KM {k} #0",
     "GW": "GW {k}",
     "W": "WittSheaf {k}",
     "Z": "ZSheaf {k}",
     "Gm": "GmSheaf {k}",
 }
+# the atlas's Lean namespace and folder
+FOLDER = {
+    "motivic_unstable": "Unstable",
+    "motivic_stable": "MotivicStable",
+    "classical_unstable": "ClassicalUnstable",
+    "classical_stable": "ClassicalStable",
+    "c2_unstable": "C2Unstable",
+    "c2_stable": "C2Stable",
+    "etale": "Etale",
+}
+# kind -> Lean hypotheses (over ℤ index variables) for a cell of the kind
+VALID: dict[str, Callable[[Mapping[str, str]], list[str]]] = {
+    "motivic_unstable": lambda v: [
+        f"{v['q']} ≤ {v['p']}",
+        f"0 ≤ {v['q']}",
+        f"1 ≤ {v['p']}",
+        f"{v['b']} ≤ {v['a']}",
+        f"0 ≤ {v['b']}",
+    ],
+    "c2_unstable": lambda v: [
+        f"{v['q']} ≤ {v['p']}",
+        f"0 ≤ {v['q']}",
+        f"1 ≤ {v['p']}",
+        f"{v['b']} ≤ {v['a']}",
+        f"0 ≤ {v['b']}",
+    ],
+    "classical_unstable": lambda v: [f"1 ≤ {v['n']}", f"0 ≤ {v['i']}"],
+    "etale": lambda v: [f"1 ≤ {v['n']}", f"0 ≤ {v['i']}"],
+    "motivic_stable": lambda v: [],
+    "c2_stable": lambda v: [],
+    "classical_stable": lambda v: [],
+}
+# kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §1.3)
+COORDS: dict[str, Callable[[Mapping[str, str]], dict[str, str]]] = {
+    "motivic_unstable": lambda v: {
+        "s": f"({v['p']} - {v['q']})",
+        "w": v["q"],
+        "k": f"({v['a']} - {v['p']})",
+        "t": f"({v['b']} - {v['q']})",
+        "m": f"(({v['a']} - {v['p']}) - ({v['b']} - {v['q']}))",
+    },
+    "c2_unstable": lambda v: {
+        "s": f"({v['p']} - {v['q']})",
+        "w": v["q"],
+        "k": f"({v['a']} - {v['p']})",
+        "t": f"({v['b']} - {v['q']})",
+        "m": f"(({v['a']} - {v['p']}) - ({v['b']} - {v['q']}))",
+    },
+    "motivic_stable": lambda v: {"m": f"({v['s']} - {v['w']})"},
+    "c2_stable": lambda v: {"m": f"({v['s']} - {v['w']})"},
+    "classical_unstable": lambda v: {"k": f"({v['i']} - {v['n']})"},
+    "etale": lambda v: {"k": f"({v['i']} - {v['n']})"},
+    "classical_stable": lambda v: {},
+}
 
 
-def default_file(e: dict) -> str:
-    return f"lean/MotivicAtlas/Unstable/S_{e['target']['p']}_{e['target']['q']}.lean"
+class Unexpressible(Exception):
+    """The item has no Lean statement (open value, free text, a base that is not a field...)."""
 
 
-def lean_file(e: dict) -> str:
-    return (e.get("lean") or {}).get("file") or default_file(e)
+@dataclass(frozen=True)
+class Z:
+    """An index that is already a Lean expression over ℤ."""
+
+    e: str
 
 
-def decl_name(e: dict) -> str:
-    return f"MotivicAtlas.Unstable.{e['id']}"
+Ix = int | Z
 
 
-def binders(e: dict) -> tuple[str, str] | None:
-    base = e["base"]["id"]
-    if base not in BASE_FIELD:
-        return None
-    k, b = BASE_FIELD[base]
-    extra = [
-        REQUIRE[r]
-        for r in e["base"].get("requires", []) or []
-        if REQUIRE.get(r) and REQUIRE[r] not in b
-    ]
-    return k, " ".join(x for x in [b, *extra] if x)
+@dataclass
+class Ctx:
+    fld: str | None
+    voc: T.Vocabulary
+    symbols: Mapping[str, Mapping[str, Any]]
+    kinds: Mapping[str, str]  # atlas id -> kind
+    env: Mapping[str, str] = field(default_factory=dict)  # param -> Lean ℤ
+    hyps: list[str] = field(default_factory=list)
+    insts: list[str] = field(default_factory=list)
+    exts: list[tuple[str, str, str]] = field(default_factory=list)
+
+    def hyp(self, h: str) -> None:
+        stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
+        if h not in self.hyps and stronger not in self.hyps:
+            self.hyps.append(h)
+
+    def inst(self, i: str) -> None:
+        if i not in self.insts:
+            self.insts.append(i)
 
 
-def statement(e: dict, A: Atlas) -> str | None:
-    lean = e.get("lean") or {}
-    if (lean.get("statement") or "").strip():
-        return lean["statement"].strip()
-    if A.kind(e.get("atlas", "")) != "motivic_unstable":
-        return None
-    bk = binders(e)
-    if bk is None:
-        return None
-    k = bk[0]
-    p, q, a, b = (
-        e["target"]["p"],
-        e["target"]["q"],
-        e["source"]["a"],
-        e["source"]["b"],
+@dataclass(frozen=True)
+class Block:
+    key: str  # marker id: the declaration's name inside its namespace
+    file: str  # repository-relative path
+    namespace: str
+    title: str  # what the file is about (its header)
+    doc: str
+    binders: str
+    statement: str
+    entry: str | None = None  # the entry id, for entries
+
+
+# ---- expressions -------------------------------------------------------------------------
+
+_OPS: dict[type, str] = {
+    ast.Add: "+",
+    ast.Sub: "-",
+    ast.Mult: "*",
+    ast.Mod: "%",
+}
+_CMPS: dict[type, str] = {
+    ast.Eq: "=",
+    ast.NotEq: "≠",
+    ast.Lt: "<",
+    ast.LtE: "≤",
+    ast.Gt: ">",
+    ast.GtE: "≥",
+}
+
+
+def lean_expr(src: object, names: Mapping[str, str]) -> str:
+    """An expression of the closed language (expr.py) as Lean over ℤ; names are substituted."""
+    if isinstance(src, bool):
+        raise Unexpressible("a boolean is not an expression")
+    if isinstance(src, int):
+        return str(src) if src >= 0 else f"({src})"
+    tree = ast.parse(str(src).strip(), mode="eval").body
+    return _strip(_lean(tree, names))
+
+
+def _strip(s: str) -> str:
+    if s.startswith("(") and s.endswith(")"):
+        depth = 0
+        for i, c in enumerate(s):
+            depth += {"(": 1, ")": -1}.get(c, 0)
+            if depth == 0 and i < len(s) - 1:
+                return s
+        return s[1:-1]
+    return s
+
+
+def _lean(n: ast.AST, names: Mapping[str, str]) -> str:
+    if isinstance(n, ast.Constant) and type(n.value) is int:
+        return str(n.value) if n.value >= 0 else f"({n.value})"
+    if isinstance(n, ast.Name):
+        if n.id not in names:
+            raise Unexpressible(f"unknown name {n.id}")
+        return names[n.id]
+    if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+        return f"({_lean(n.left, names)} {_OPS[type(n.op)]} {_lean(n.right, names)})"
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
+        return f"(-{_lean(n.operand, names)})"
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
+        return f"(¬{_lean(n.operand, names)})"
+    if isinstance(n, ast.BoolOp):
+        op = " ∧ " if isinstance(n.op, ast.And) else " ∨ "
+        return "(" + op.join(_lean(v, names) for v in n.values) + ")"
+    if isinstance(n, ast.Compare):
+        parts, left = [], _lean(n.left, names)
+        for cop, c in zip(n.ops, n.comparators, strict=True):
+            right = _lean(c, names)
+            parts.append(f"{_strip(left)} {_CMPS[type(cop)]} {_strip(right)}")
+            left = right
+        return parts[0] if len(parts) == 1 else "(" + " ∧ ".join(parts) + ")"
+    raise Unexpressible(f"cannot render {type(n).__name__}")
+
+
+def ix_of(i: T.Index, ctx: Ctx) -> Ix:
+    """A term's index (integer or template source) as an index of the statement."""
+    if isinstance(i, int):
+        return i
+    return Z(lean_expr(i, ctx.env))
+
+
+def zexpr(i: Ix) -> str:
+    if isinstance(i, int):
+        return str(i) if i >= 0 else f"({i})"
+    return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
+
+
+def nexpr(i: Ix, ctx: Ctx) -> str:
+    if isinstance(i, int):
+        if i < 0:
+            raise Unexpressible(f"negative index {i} in a slot over ℕ")
+        return str(i)
+    ctx.hyp(f"0 ≤ {i.e}")
+    return (
+        f"{zexpr(i)}.toNat"
+        if re.fullmatch(r"\w+", i.e)
+        else (f"(Int.toNat ({i.e}))")
     )
-    pi = f"UnstablePi {k} (MotSphere {k} {p} {q}) {a} {b}"
-    rv = A.render_value(e["value"])
-    if rv["zero"]:
-        rhs = f"ZeroSheaf {k}"
-    elif rv["sheaf"] == "KMW":
-        rhs = f"KMW {k} ({rv['n']})"
-    elif rv["sheaf"] == "KM":
-        rhs = f"KM {k} ({rv['n']})"
-    elif rv["sheaf"] in SHEAF_TERM:
-        rhs = SHEAF_TERM[rv["sheaf"]].format(k=k)
+
+
+# ---- cells ---------------------------------------------------------------------------------
+
+
+def need_field(ctx: Ctx, what: str) -> str:
+    if ctx.fld is None:
+        raise Unexpressible(f"{what} needs a base field")
+    return ctx.fld
+
+
+def cell(
+    kind: str, level: str, t: Mapping[str, Ix], s: Mapping[str, Ix], ctx: Ctx
+) -> tuple[str, bool]:
+    """The cell's sheaf (level sheaf) or group, and whether the group is commutative."""
+    if kind == "motivic_unstable":
+        k = need_field(ctx, "the motivic atlas")
+        sh = (
+            f"UnstablePi {k} (MotSphere {k} {nexpr(t['p'], ctx)} "
+            f"{nexpr(t['q'], ctx)}) {nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}"
+        )
+        return (sh if level == "sheaf" else f"({sh}).sections"), True
+    if kind == "motivic_stable":
+        k = need_field(ctx, "the motivic atlas")
+        sh = f"StablePi {k} {zexpr(s['s'])} {zexpr(s['w'])}"
+        return (sh if level == "sheaf" else f"({sh}).sections"), True
+    if level == "sheaf":
+        raise Unexpressible(f"no sheaves in the {kind} atlas")
+    if kind == "classical_unstable":
+        i = s["i"]
+        if isinstance(i, int) and i < 1:
+            raise Unexpressible("π_0 is not a group")
+        n_, i_ = nexpr(t["n"], ctx), nexpr(i, ctx)
+        if not isinstance(i, int):
+            ctx.inst(f"[NeZero {i_}]")
+        return f"Additive (SpherePi {n_} {i_})", isinstance(i, int) and i >= 2
+    if kind == "classical_stable":
+        return f"StableStem {zexpr(s['k'])}", True
+    if kind == "c2_unstable":
+        return (
+            f"C2Pi {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)} "
+            f"{nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}",
+            True,
+        )
+    if kind == "c2_stable":
+        return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
+    if kind == "etale":
+        return f"EtalePi ℓ {nexpr(t['n'], ctx)} {nexpr(s['i'], ctx)}", True
+    raise Unexpressible(f"unknown kind {kind}")
+
+
+# ---- values --------------------------------------------------------------------------------
+
+
+def _fill(pat: str, idx: tuple[T.Index, ...], ctx: Ctx) -> str:
+    def slot(m: re.Match[str]) -> str:
+        i = ix_of(idx[int(m.group(2))], ctx)
+        return nexpr(i, ctx) if m.group(1) else zexpr(i)
+
+    out = re.sub(r"(nat)?#(\d+)", slot, pat)
+    if "{k}" in out:
+        out = out.replace("{k}", need_field(ctx, "this symbol"))
+    return out
+
+
+def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
+    spec = sym["cell"]
+    idx = t.idx
+
+    def fill(d: Mapping[str, Any]) -> dict[str, Ix]:
+        out: dict[str, Ix] = {}
+        for name, v in (d or {}).items():
+            m = re.fullmatch(r"#(\d+)", str(v))
+            out[name] = ix_of(idx[int(m.group(1))], ctx) if m else int(v)
+        return out
+
+    kind = ctx.kinds[spec["atlas"]]
+    if level == "sheaf" and kind not in ("motivic_unstable", "motivic_stable"):
+        g, _ = cell(
+            kind,
+            "sections",
+            fill(spec.get("target")),
+            fill(spec.get("source")),
+            ctx,
+        )
+        return f"AbSheaf.const {need_field(ctx, 'a constant sheaf')} ({g})"
+    g, _ = cell(
+        kind, level, fill(spec.get("target")), fill(spec.get("source")), ctx
+    )
+    return g
+
+
+def group(t: T.Term, ctx: Ctx) -> str:
+    """The Lean type of the group the term denotes (sections level)."""
+    if isinstance(t, T.Zero):
+        return "Unit"
+    if isinstance(t, T.Int):
+        return "ℤ"
+    if isinstance(t, T.Unknown):
+        raise Unexpressible("the value is open")
+    if isinstance(t, T.Sym):
+        if t.id in SHEAF_LEAN:
+            return f"({_fill(SHEAF_LEAN[t.id], t.idx, ctx)}).sections"
+        sym = ctx.symbols.get(t.id) or {}
+        if sym.get("role") == "cell":
+            return _cell_symbol(sym, t, ctx, "sections")
+        if not sym.get("lean"):
+            raise Unexpressible(f"symbol {t.id} has no Lean rendering")
+        out = _fill(str(sym["lean"]), t.idx, ctx)
+        return f"({out}).sections" if sym.get("role") == "sheaf" else out
+    if isinstance(t, T.Sum):
+        return " × ".join(_paren(group(p, ctx)) for p in t.parts)
+    if isinstance(t, T.Pow):
+        if t.k == 0:
+            return "Unit"
+        g = _paren(group(t.base, ctx))
+        return " × ".join([g] * t.k)
+    if isinstance(t, T.Quot):
+        if isinstance(t.base, T.Int):
+            return f"ZMod {nexpr(ix_of(t.n, ctx), ctx)}"
+        return f"ModN ({group(t.base, ctx)}) {nexpr(ix_of(t.n, ctx), ctx)}"
+    if isinstance(t, T.Ext):
+        x = f"X{len(ctx.exts) + 1}"
+        ctx.exts.append((x, group(t.sub, ctx), group(t.quot, ctx)))
+        return x
+    raise Unexpressible(f"not a term: {t!r}")
+
+
+def sheaf(t: T.Term, ctx: Ctx) -> str:
+    """The Lean sheaf the term denotes (sheaf level)."""
+    k = need_field(ctx, "a sheaf")
+    if isinstance(t, T.Zero):
+        return f"ZeroSheaf {k}"
+    if isinstance(t, T.Int):
+        return f"ZSheaf {k}"
+    if isinstance(t, T.Unknown):
+        raise Unexpressible("the value is open")
+    if isinstance(t, T.Sym):
+        if t.id in SHEAF_LEAN:
+            return _fill(SHEAF_LEAN[t.id], t.idx, ctx)
+        sym = ctx.symbols.get(t.id) or {}
+        if sym.get("role") == "cell":
+            return _cell_symbol(sym, t, ctx, "sheaf")
+        if sym.get("role") != "sheaf" or not sym.get("lean"):
+            raise Unexpressible(
+                f"symbol {t.id} is not a sheaf with a Lean rendering"
+            )
+        return _fill(str(sym["lean"]), t.idx, ctx)
+    if isinstance(t, T.Sum | T.Pow):
+        parts = list(t.parts) if isinstance(t, T.Sum) else [t.base] * t.k
+        if not parts:
+            return f"ZeroSheaf {k}"
+        out = sheaf(parts[-1], ctx)
+        for p in reversed(parts[:-1]):
+            out = f"AbSheaf.sum ({sheaf(p, ctx)}) ({out})"
+        return out
+    if isinstance(t, T.Quot):
+        n = nexpr(ix_of(t.n, ctx), ctx)
+        if isinstance(t.base, T.Int):
+            return f"AbSheaf.const {k} (ZMod {n})"
+        return f"AbSheaf.modN ({sheaf(t.base, ctx)}) {n}"
+    if isinstance(t, T.Ext):
+        x = f"X{len(ctx.exts) + 1}"
+        ctx.exts.append((x, sheaf(t.sub, ctx), sheaf(t.quot, ctx)))
+        return x
+    raise Unexpressible(f"not a term: {t!r}")
+
+
+def _paren(s: str) -> str:
+    return f"({s})" if " × " in s else s
+
+
+def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
+    """`lhs` is the value: an isomorphism, or an extension statement."""
+    t = value.term
+    if t is None:
+        raise Unexpressible("the value is free text (W067)")
+    if level == "sheaf":
+        k = need_field(ctx, "a sheaf")
+        if isinstance(t, T.Ext):
+            a, b = sheaf(t.sub, ctx), sheaf(t.quot, ctx)
+            main = f"AbSheaf.IsExtension ({a}) ({lhs}) ({b})"
+        else:
+            main = f"AbSheaf.Iso ({lhs}) ({sheaf(t, ctx)})"
+        binder = f" : AbSheaf {k}"
+        cond = "AbSheaf.IsExtension ({a}) {x} ({b})"
     else:
-        return None
-    if e["level"] == "sheaf":
-        return f"AbSheaf.Iso ({pi}) ({rhs})"
-    return f"Nonempty (({pi}).sections ≃+ ({rhs}).sections)"
+        if isinstance(t, T.Ext):
+            a, b = group(t.sub, ctx), group(t.quot, ctx)
+            ext = "IsExtension" if comm else "IsExtension'"
+            main = f"{ext} ({a}) ({lhs}) ({b})"
+        else:
+            main = f"Nonempty ({lhs} ≃+ {group(t, ctx)})"
+        binder = " : Type) (_ : AddCommGroup {x}"
+        cond = "IsExtension ({a}) {x} ({b})"
+    if not ctx.exts:
+        return main
+    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in ctx.exts)
+    conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in ctx.exts)
+    return f"∃ {xs}, {conds} ∧ {main}"
+
+
+# ---- items ---------------------------------------------------------------------------------
+
+
+def _ctx(
+    dom: Domain, base: str, symbols: Mapping[str, Mapping[str, Any]]
+) -> tuple[Ctx, str]:
+    if base not in BASE_FIELD:
+        raise Unexpressible(f"base {base} is not a field the placeholders know")
+    fld, binder = BASE_FIELD[base]
+    kinds = {a.id: a.kind for a in dom.atlases.values()}
+    return Ctx(fld, dom.voc, symbols, kinds), binder
+
+
+def _binders(
+    base_binder: str,
+    requires: tuple[str, ...],
+    params: str,
+    ctx: Ctx,
+    extra: list[str],
+) -> str:
+    out = [base_binder] if base_binder else []
+    out += [
+        REQUIRE[r]
+        for r in requires
+        if r in REQUIRE and REQUIRE[r] not in base_binder
+    ]
+    if params:
+        out.append(params)
+    hyps = list(extra)
+    hyps += [h for h in ctx.hyps if h not in hyps]
+    out += [f"(h{i} : {h})" if i else f"(h : {h})" for i, h in enumerate(hyps)]
+    out += ctx.insts
+    return " ".join(out)
+
+
+def _doc(
+    kind: str,
+    iid: str,
+    title: str,
+    status: str,
+    level: str,
+    base: str,
+    value: str,
+    url: str,
+    extra: str = "",
+) -> str:
+    title = title.replace("-/", "- /")
+    return (
+        f"/-- Atlas {kind} `{iid}`: {title}.\n"
+        f"Status {status}; verification {level}; base {base}.{extra}\n"
+        f"Value: {value}. See {url} -/"
+    )
+
+
+def _base_label(dom: Domain, bid: str, requires: tuple[str, ...]) -> str:
+    lab = re.sub(r"\$", "", dom.bases[bid].label if bid in dom.bases else bid)
+    return f"{lab} (requires: {', '.join(requires) or 'none'})"
+
+
+def entry_file(e: Entry, kind: str) -> str:
+    if e.lean.get("file"):
+        return str(e.lean["file"])
+    if kind == "motivic_unstable":
+        return (
+            f"lean/MotivicAtlas/Unstable/S_{e.target['p']}_{e.target['q']}.lean"
+        )
+    return f"lean/MotivicAtlas/{FOLDER[kind]}/Entries.lean"
+
+
+def namespace(kind: str) -> str:
+    return f"MotivicAtlas.{FOLDER[kind]}"
+
+
+def entry_block(
+    dom: Domain, e: Entry, symbols: Mapping[str, Mapping[str, Any]]
+) -> Block:
+    kind = dom.atlases[e.atlas].kind
+    ctx, bb = _ctx(dom, e.base.id, symbols)
+    level = e.level or levels_of(kind)[0]
+    given = str(e.lean.get("statement") or "").strip()
+    if given:
+        stmt = given
+    else:
+        lhs, comm = cell(kind, level, dict(e.target), dict(e.source), ctx)
+        stmt = iso(lhs, e.value, level, comm, ctx)
+    tg = ", ".join(e.lean.get("mathlib_targets") or []) or "none"
+    path = dom.atlases[e.atlas].path
+    doc = (
+        f"/-- Atlas `{e.id}`: {e.title}.\n"
+        f"Status {e.status}; verification {e.verification.level}; base {_base_label(dom, e.base.id, e.base.requires)}.\n"
+        f"Value: {e.value.plain}. Missing mathlib notions: {tg}.\n"
+        f"See {SITE}/{path}/e/{e.id}/ -/"
+    )
+    return Block(
+        key=e.id,
+        file=entry_file(e, kind),
+        namespace=namespace(kind),
+        title=f"`S^{{{e.target['p']},{e.target['q']}}}`"
+        if kind == "motivic_unstable"
+        else f"entries of the {kind} atlas",
+        doc=doc,
+        binders=_binders(bb, e.base.requires, "", ctx, []),
+        statement=stmt,
+        entry=e.id,
+    )
+
+
+def _cell_name(t: Mapping[str, int], s: Mapping[str, int]) -> str:
+    return "_".join(
+        f"{n}{v}" if v >= 0 else f"{n}m{-v}"
+        for n, v in [*t.items(), *s.items()]
+    )
+
+
+def table_blocks(
+    dom: Domain, tb: Table, symbols: Mapping[str, Mapping[str, Any]]
+) -> list[tuple[Block | None, str]]:
+    kind = dom.atlases[tb.atlas].kind
+    level = tb.level or levels_of(kind)[0]
+    out: list[tuple[Block | None, str]] = []
+    for c in tb.cells:
+        key = f"{tb.id}.{_cell_name(c.target, c.source)}"
+        try:
+            out.append(
+                (_table_cell(dom, tb, c, kind, level, key, symbols), key)
+            )
+        except Unexpressible as ex:
+            out.append((None, f"{key}: {ex}"))
+    return out
+
+
+def _table_cell(
+    dom: Domain,
+    tb: Table,
+    c: TableCell,
+    kind: str,
+    level: str,
+    key: str,
+    symbols: Mapping[str, Mapping[str, Any]],
+) -> Block:
+    ctx, bb = _ctx(dom, tb.base.id, symbols)
+    lhs, comm = cell(kind, level, dict(c.target), dict(c.source), ctx)
+    stmt = iso(lhs, c.value, level, comm, ctx)
+    path = dom.atlases[tb.atlas].path
+    doc = _doc(
+        "table cell",
+        key,
+        tb.title,
+        tb.status,
+        tb.verification.level,
+        _base_label(dom, tb.base.id, tb.base.requires),
+        c.value.plain,
+        f"{SITE}/{path}/t/{tb.id}/",
+    )
+    return Block(
+        key=key,
+        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Tables.lean",
+        namespace=namespace(kind),
+        title=f"tables of the {kind} atlas",
+        doc=doc,
+        binders=_binders(bb, tb.base.requires, "", ctx, []),
+        statement=stmt,
+    )
+
+
+def family_block(
+    dom: Domain, f: Family, symbols: Mapping[str, Mapping[str, Any]]
+) -> Block:
+    kind = dom.atlases[f.atlas].kind
+    level = f.level or levels_of(kind)[0]
+    ctx, bb = _ctx(dom, f.base.id, symbols)
+    if ctx.fld in f.params:
+        raise Unexpressible(f"parameter {ctx.fld} clashes with the base field")
+    ctx.env = {p: p for p in f.params}
+    where = lean_expr(f.where, ctx.env)
+
+    def idx(d: Mapping[str, int | str]) -> dict[str, Ix]:
+        return {
+            n: v if isinstance(v, int) else Z(lean_expr(v, ctx.env))
+            for n, v in d.items()
+        }
+
+    lhs, comm = cell(kind, level, idx(f.target), idx(f.source), ctx)
+    stmt = iso(lhs, f.value, level, comm, ctx)
+    path = dom.atlases[f.atlas].path
+    doc = _doc(
+        "family",
+        f.id,
+        f.title,
+        f.status,
+        f.verification.level,
+        _base_label(dom, f.base.id, f.base.requires),
+        f.value.plain,
+        f"{SITE}/{path}/f/{f.id}/",
+    )
+    return Block(
+        key=f.id,
+        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Families.lean",
+        namespace=namespace(kind),
+        title=f"families of the {kind} atlas",
+        doc=doc,
+        binders=_binders(
+            bb, f.base.requires, f"({' '.join(f.params)} : ℤ)", ctx, [where]
+        ),
+        statement=stmt,
+    )
+
+
+def rule_block(
+    dom: Domain, r: Rule, symbols: Mapping[str, Mapping[str, Any]]
+) -> Block:
+    kind = dom.atlases[r.atlas].kind
+    K = KINDS[kind]
+    level = r.level or levels_of(kind)[0]
+    ctx, bb = _ctx(dom, r.base.id, symbols)
+    path = dom.atlases[r.atlas].path
+    if r.kind == "vanishing":
+        names = [*K.target, *K.source]
+        v = {n: n for n in names}
+        ctx.env = {**v, **COORDS[kind](v)}
+        for h in [lean_expr(r.where, ctx.env), *VALID[kind](v)]:
+            ctx.hyp(h)
+        hyps: list[str] = []
+        lhs, _ = cell(
+            kind,
+            level,
+            {n: Z(n) for n in K.target},
+            {n: Z(n) for n in K.source},
+            ctx,
+        )
+        stmt = iso(lhs, Value("0", "0", T.Zero()), level, True, ctx)
+    else:
+        names = list(K.source)
+        v = {n: n for n in names}
+        ctx.env = v
+        hyps = [lean_expr(r.where, v)]
+        src = {n: Z(n) for n in names}
+        (t1, t2) = r.between
+        c1, _ = cell(kind, level, dict(t1), src, ctx)
+        c2, _ = cell(kind, level, dict(t2), src, ctx)
+        stmt = (
+            f"AbSheaf.Iso ({c1}) ({c2})"
+            if level == "sheaf"
+            else f"Nonempty ({c1} ≃+ {c2})"
+        )
+    if ctx.fld in names:
+        raise Unexpressible(f"index {ctx.fld} clashes with the base field")
+    doc = _doc(
+        f"{r.kind} rule",
+        r.id,
+        r.title,
+        r.status,
+        r.verification.level,
+        _base_label(dom, r.base.id, r.base.requires),
+        "0" if r.kind == "vanishing" else "isomorphic cells",
+        f"{SITE}/{path}/r/{r.id}/",
+    )
+    return Block(
+        key=r.id,
+        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Rules.lean",
+        namespace=namespace(kind),
+        title=f"rules of the {kind} atlas",
+        doc=doc,
+        binders=_binders(
+            bb, r.base.requires, f"({' '.join(names)} : ℤ)", ctx, hyps
+        ),
+        statement=stmt,
+    )
+
+
+def affine(
+    map_kind: str, fk: str, tk: str
+) -> tuple[dict[str, str], dict[str, str]]:
+    """The map's index transform (kinds.MAPS) as Lean ℤ expressions over the source indices.
+
+    Every transform is affine, so evaluating it at 0 and at the unit vectors determines it;
+    a further point checks that it really is affine."""
+    FK = KINDS[fk]
+    names = [*FK.target, *FK.source]
+
+    def at(v: Mapping[str, int]) -> dict[str, int]:
+        t = {n: v.get(n, 0) for n in FK.target}
+        s = {n: v.get(n, 0) for n in FK.source}
+        out = transform(map_kind, fk, tk, t, s)
+        if out is None:
+            raise Unexpressible(f"no {map_kind} map from {fk} to {tk}")
+        return {
+            **{f"t.{n}": x for n, x in out[0].items()},
+            **{f"s.{n}": x for n, x in out[1].items()},
+        }
+
+    zero = at({})
+    coef = {n: {o: at({n: 1})[o] - zero[o] for o in zero} for n in names}
+    probe = {n: 3 + i for i, n in enumerate(names)}
+    want = {
+        o: zero[o] + sum(coef[n][o] * probe[n] for n in names) for o in zero
+    }
+    if at(probe) != want:
+        raise Unexpressible(f"the {map_kind} map is not affine")
+
+    def expr(o: str) -> str:
+        terms = []
+        for n in names:
+            c = coef[n][o]
+            if c:
+                terms.append(
+                    n if c == 1 else f"-{n}" if c == -1 else f"{c} * {n}"
+                )
+        if zero[o] or not terms:
+            terms.append(str(zero[o]))
+        out = " + ".join(terms).replace("+ -", "- ")
+        return out
+
+    tt = {o[2:]: expr(o) for o in zero if o.startswith("t.")}
+    ss = {o[2:]: expr(o) for o in zero if o.startswith("s.")}
+    return tt, ss
+
+
+PROPERTY = {
+    "iso": "Function.Bijective ({f})",
+    "injective": "Function.Injective ({f})",
+    "surjective": "Function.Surjective ({f})",
+    "split_surjective": "∃ g : {b} →+ {a}, ({f}).comp g = AddMonoidHom.id _",
+}
+
+
+def map_rule_block(
+    dom: Domain,
+    mr: MapRule,
+    qualifier: str | None,
+    symbols: Mapping[str, Mapping[str, Any]],
+) -> Block:
+    if qualifier:
+        raise Unexpressible(f"qualifier {qualifier!r} has no Lean rendering")
+    m = dom.maps[mr.map]
+    fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
+    FK = KINDS[fk]
+    ctx, bb = _ctx(dom, mr.base.id, symbols)
+    names = [*FK.target, *FK.source]
+    if ctx.fld in names:
+        raise Unexpressible(f"index {ctx.fld} clashes with the base field")
+    v = {n: n for n in names}
+    ctx.env = {**v, **COORDS[fk](v)}
+    for h in [lean_expr(mr.where, ctx.env), *VALID[fk](v)]:
+        ctx.hyp(h)
+    hyps: list[str] = []
+    t = {n: Z(n) for n in FK.target}
+    s = {n: Z(n) for n in FK.source}
+    a, _ = cell(fk, "sections", t, s, ctx)
+    if MAPS.get((m.kind, fk), ("", None))[0] != tk:
+        raise Unexpressible("the map's kinds do not match kinds.py")
+    tt, ss = affine(m.kind, fk, tk)
+    to_ctx = ctx
+    if BASE_FIELD.get(m.to_base or "", (ctx.fld, ""))[0] is None:
+        to_ctx = Ctx(
+            None, ctx.voc, symbols, ctx.kinds, hyps=ctx.hyps, insts=ctx.insts
+        )
+
+    def conv(d: Mapping[str, str]) -> dict[str, Ix]:
+        return {
+            n: int(x) if re.fullmatch(r"-?\d+", x) else Z(x)
+            for n, x in d.items()
+        }
+
+    b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
+    f = f'AtlasMap "{m.id}" ({a}) ({b})'
+    stmt = PROPERTY[mr.property].format(f=f, a=a, b=b)
+    doc = _doc(
+        "map rule",
+        mr.id,
+        f"{mr.property} for {m.id}",
+        mr.status,
+        mr.verification.level,
+        _base_label(dom, mr.base.id, mr.base.requires),
+        mr.property,
+        f"{SITE}/maps/",
+    )
+    return Block(
+        key=mr.id,
+        file="lean/MotivicAtlas/Maps.lean",
+        namespace="MotivicAtlas.Maps",
+        title="map rules",
+        doc=doc,
+        binders=_binders(
+            bb, mr.base.requires, f"({' '.join(names)} : ℤ)", ctx, hyps
+        ),
+        statement=stmt,
+    )
+
+
+def blocks(
+    dom: Domain, plain: Mapping[str, Any]
+) -> tuple[list[Block], list[str]]:
+    """Every item's block, and the items without a statement (with the reason)."""
+    symbols = {
+        s["id"]: s
+        for s in (plain.get("vocabularies") or {}).get("symbols") or []
+    }
+    quals = {m["id"]: m.get("qualifier") for m in plain.get("map_rules") or []}
+    out: list[Block] = []
+    skipped: list[str] = []
+
+    def take(key: str, make: Callable[[], Block]) -> None:
+        try:
+            out.append(make())
+        except Unexpressible as ex:
+            skipped.append(f"{key}: {ex}")
+
+    for e in dom.entries.values():
+        take(e.id, partial(entry_block, dom, e, symbols))
+    for tb in dom.tables.values():
+        for b, why in table_blocks(dom, tb, symbols):
+            if b is None:
+                skipped.append(why)
+            else:
+                out.append(b)
+    for f in dom.families.values():
+        take(f.id, partial(family_block, dom, f, symbols))
+    for r in dom.rules.values():
+        take(r.id, partial(rule_block, dom, r, symbols))
+    for mr in dom.map_rules.values():
+        take(
+            mr.id,
+            partial(map_rule_block, dom, mr, quals.get(mr.id), symbols),
+        )
+    return out, skipped
+
+
+# ---- marker blocks -------------------------------------------------------------------------
 
 
 def header_hash(head: str) -> str:
@@ -103,38 +904,35 @@ def header_hash(head: str) -> str:
     return hashlib.sha256(head.encode("utf-8")).hexdigest()[:16]
 
 
-def docstring(e: dict, A: Atlas) -> str:
-    base = A.bases.get(e["base"]["id"], {})
-    req = ", ".join(e["base"].get("requires", []) or []) or "none"
-    tg = (
-        ", ".join((e.get("lean") or {}).get("mathlib_targets", []) or [])
-        or "none"
-    )
-    val = A.render_value(e["value"])["plain"]
-    lab = re.sub(r"\$", "", str(base.get("label", e["base"]["id"])))
-    return (
-        f"/-- Atlas `{e['id']}`: {e['title']}.\n"
-        f"Status {e['status']}; verification {e['verification']['level']}; base {lab} (requires: {req}).\n"
-        f"Value: {val}. Missing mathlib notions: {tg}.\n"
-        f"See https://spheres.konradvoelkel.com/{A.atlases[e['atlas']]['path']}/e/{e['id']}/ -/"
-    )
+def proof_of(block: str) -> str:
+    """The human-owned region of a block: the lines between ATLAS-PROOF and the end marker."""
+    tail = block.split(PROOF + "\n", 1)[1]
+    return tail.rsplit("\n" + END, 1)[0]
 
 
-def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
-    stmt = statement(e, A)
-    if stmt is None:
-        return None
-    bk = binders(e)
-    bind = f" {bk[1]}" if bk and bk[1] else ""
-    head = f"{docstring(e, A)}\ntheorem {e['id']}{bind} :\n    {stmt} := by\n"
+@deal.ensure(
+    lambda b, proof="  sorry", result="": proof_of(result) == proof.rstrip()
+)
+def render(b: Block, proof: str = "  sorry") -> str:
+    """A generated block; the proof passed in comes back unchanged below ATLAS-PROOF."""
+    bind = f" {b.binders}" if b.binders else ""
+    head = f"{b.doc}\ntheorem {b.key}{bind} :\n    {b.statement} := by\n"
     return (
-        f"{BEGIN}{e['id']}  sha256:{header_hash(head)}\n{head}"
+        f"{BEGIN}{b.key}  sha256:{header_hash(head)}\n{head}"
         f"{PROOF}\n{proof.rstrip()}\n"
-        f"{END}{e['id']}\n"
+        f"{END}{b.key}\n"
     )
+
+
+def decl(b: Block) -> str:
+    return f"{b.namespace}.{b.key}"
+
+
+# ---- entries, for the validator and the bundle ----------------------------------------------
 
 
 def lean_entries(A: Atlas) -> list[dict[str, Any]]:
+    """Entries whose Lean status is tracked in the data (stub, partial, proved)."""
     return [
         e
         for e in A.entries.values()
@@ -142,8 +940,6 @@ def lean_entries(A: Atlas) -> list[dict[str, Any]]:
     ]
 
 
-def statement_supported(e: dict, A: Atlas) -> bool:
-    """Generated statements exist for the motivic unstable atlas; other atlases need lean.statement."""
-    return A.kind(e.get("atlas", "")) == "motivic_unstable" or bool(
-        (e.get("lean") or {}).get("statement")
-    )
+def entry_blocks(dom: Domain, plain: Mapping[str, Any]) -> dict[str, Block]:
+    bs, _ = blocks(dom, plain)
+    return {b.entry: b for b in bs if b.entry}

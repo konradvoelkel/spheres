@@ -13,6 +13,9 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+import deal
+
+from . import terms as T
 from .expr import compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
@@ -42,12 +45,19 @@ def template_exprs(text: str) -> list[str]:
     return TEMPLATE.findall(text or "")
 
 
+@deal.pre(lambda order, *vals: bool(vals) and all(v in order for v in vals))
+@deal.ensure(
+    lambda order, *vals, result: all(
+        order.index(result) >= order.index(v) for v in vals
+    )
+)
 def weaker(order: list[str], *vals: str) -> str:
+    """The weakest of the values: a derived status or verification is never stronger."""
     return max(vals, key=order.index)
 
 
-def by_id(items: Iterable[dict] | None) -> dict[str, dict]:
-    out: dict[str, dict] = {}
+def by_id(items: Iterable[dict[str, Any]] | None) -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
     for it in items or []:
         if isinstance(it, dict) and "id" in it:
             out.setdefault(it["id"], it)
@@ -56,6 +66,36 @@ def by_id(items: Iterable[dict] | None) -> dict[str, dict]:
 
 def levels_of(kind: str) -> tuple[str, ...]:
     return ("sheaf", "sections") if kind in MOTIVIC_KINDS else ("sections",)
+
+
+def vocabulary(
+    sheaves: dict[str, dict[str, Any]], symbols: dict[str, dict[str, Any]]
+) -> T.Vocabulary:
+    """Term symbols: the sheaves (with their normalize rules) and `vocabularies.symbols`.
+
+    A symbol whose patterns are broken is left out here; the validator reports it (E053).
+    """
+    syms: dict[str, T.Symbol] = {}
+    rules: dict[str, tuple[tuple[str, str], ...]] = {}
+    for sid, sh in sheaves.items():
+        if sh.get("constant"):
+            continue  # the constant sheaf Z is the built-in Z
+        try:
+            syms[sid] = T.make_symbol(sid, sh["plain"], sh["latex"], "sheaf")
+        except (T.TermError, KeyError):
+            continue
+        rules[sid] = tuple(
+            (str(r["when"]), str(r["to"]))
+            for r in sh.get("normalize", []) or []
+        )
+    for sid, sy in symbols.items():
+        try:
+            syms[sid] = T.make_symbol(
+                sid, sy["plain"], sy["latex"], sy.get("role", "group")
+            )
+        except (T.TermError, KeyError):
+            continue
+    return T.Vocabulary(syms, rules)
 
 
 @dataclass
@@ -77,26 +117,54 @@ class Candidate:
     group_kind: str | None
     bases: list[str]
     specificity: dict[str, int] = field(default_factory=dict)
-    techniques: list[dict] = field(default_factory=list)
+    techniques: list[dict[str, Any]] = field(default_factory=list[Any])
     hypotheses: list[str] = field(default_factory=list)
     note: str | None = None
+    # the value as a concrete term (SPEC §15.2); None for a value kept as free text
+    term: T.Term | None = field(default=None, compare=False)
 
     @property
-    def key(self) -> tuple:
+    def key(self) -> tuple[Any, ...]:
         return cell_key(self.target, self.source)
 
     @property
-    def pos(self) -> tuple:
+    def pos(self) -> tuple[Any, ...]:
         return (self.atlas, self.key, self.level)
 
     def to_json(self) -> dict[str, Any]:
         d = asdict(self)
         d.pop("specificity", None)
+        d.pop("term", None)
         return d
 
 
+def _rank(c: Candidate, b: str) -> tuple[int, int]:
+    return (ORIGIN_RANK[c.origin], c.specificity.get(b, 99))
+
+
+def _resolved(
+    cands: list[Candidate], table: dict[tuple[Any, ...], dict[str, Any]]
+) -> bool:
+    """Every pick is a candidate of its slot on that base, and none there ranks higher."""
+    if sum(len(slot["cands"]) for slot in table.values()) != len(cands):
+        return False
+    for pos, slot in table.items():
+        cs: list[Candidate] = slot["cands"]
+        if any(c.pos != pos for c in cs):
+            return False
+        bases = {b for c in cs for b in c.bases}
+        if set(slot["pick"]) != bases:
+            return False
+        for b, i in slot["pick"].items():
+            if b not in cs[i].bases:
+                return False
+            if any(_rank(c, b) < _rank(cs[i], b) for c in cs if b in c.bases):
+                return False
+    return True
+
+
 class Atlas:
-    def __init__(self, plain: dict):
+    def __init__(self, plain: dict[str, Any]):
         self.d = plain
         v = plain.get("vocabularies") or {}
         self.atlases = by_id(plain.get("atlases"))
@@ -106,6 +174,8 @@ class Atlas:
         self.categories = by_id(v.get("technique_categories"))
         self.maps = by_id(v.get("maps"))
         self.sheaves = by_id(v.get("sheaves"))
+        self.symbols = by_id(v.get("symbols"))
+        self.voc = vocabulary(self.sheaves, self.symbols)
         self.references = by_id(plain.get("references"))
         self.entries = by_id(plain.get("entries"))
         self.tables = by_id(plain.get("tables"))
@@ -113,9 +183,10 @@ class Atlas:
         self.rules = by_id(plain.get("rules"))
         self.map_rules = by_id(plain.get("map_rules"))
         self._anc: dict[str, list[str]] = {}
+        self._win: dict[str, set[tuple[Any, ...]]] = {}
 
     def kind(self, atlas_id: str) -> str:
-        return (self.atlases.get(atlas_id) or {}).get("kind", "")
+        return str((self.atlases.get(atlas_id) or {}).get("kind", ""))
 
     # ---- bases -------------------------------------------------------------------------
     def ancestors(self, bid: str) -> list[str]:
@@ -148,7 +219,7 @@ class Atlas:
         return list((self.atlases.get(atlas_id) or {}).get("bases", []) or [])
 
     def applicable_bases(
-        self, base_use: dict, atlas_id: str | None = None
+        self, base_use: dict[str, Any], atlas_id: str | None = None
     ) -> dict[str, int]:
         own = base_use.get("id")
         req = base_use.get("requires", []) or []
@@ -165,7 +236,7 @@ class Atlas:
 
     # ---- values ------------------------------------------------------------------------
     def render_value(
-        self, value: dict, env: dict[str, int] | None = None
+        self, value: dict[str, Any], env: dict[str, int] | None = None
     ) -> dict[str, Any]:
         env = env or {}
         if "sheaf" in value:
@@ -183,23 +254,57 @@ class Atlas:
                 plain = sh["plain"].replace("#", str(n))
             else:
                 latex, plain = sh["latex"], sh["plain"]
+            term: T.Term = (
+                T.Int()
+                if sh.get("constant")
+                else T.Sym(sid, (n,) if n is not None else ())
+            )
             return {
                 "latex": latex,
                 "plain": plain,
                 "zero": False,
                 "sheaf": sid,
                 "n": n,
+                "term": term,
             }
         latex, plain = value["latex"], value["plain"]
+        parsed = self.value_term(value)
         if env:
             latex, plain = fill_template(latex, env), fill_template(plain, env)
+        concrete = T.instantiate(parsed, env) if parsed is not None else None
         return {
             "latex": latex,
             "plain": plain,
             "zero": bool(value.get("zero", latex.strip() == "0")),
             "sheaf": None,
             "n": None,
+            "term": concrete,
         }
+
+    def plain_term(self, plain: str) -> T.Term | None:
+        """A concrete value written in plain notation, as a term; None if it is not one."""
+        try:
+            t = T.parse(plain, self.voc)
+        except T.TermError:
+            return None
+        return t if T.is_concrete(t) else None
+
+    def value_term(self, value: dict[str, Any]) -> T.Term | None:
+        """The value's term as written (templates unevaluated); None for free text (W067)."""
+        if "sheaf" in value:
+            sh = self.sheaves.get(value["sheaf"]) or {}
+            if sh.get("constant"):
+                return T.Int()
+            idx = value.get("index", 0) if sh.get("indexed") else None
+            if idx is None:
+                return T.Sym(value["sheaf"])
+            return T.Sym(
+                value["sheaf"], (idx if isinstance(idx, int) else str(idx),)
+            )
+        try:
+            return T.parse(str(value.get("plain", "")), self.voc)
+        except T.TermError:
+            return None
 
     def sections_value(
         self, cand: Candidate, base_id: str
@@ -281,8 +386,6 @@ class Atlas:
         return out
 
     def in_window(self, atlas_id: str, t: Idx, s: Idx) -> bool:
-        if not hasattr(self, "_win"):
-            self._win = {}
         if atlas_id not in self._win:
             self._win[atlas_id] = {
                 cell_key(a, b) for a, b in self.window(atlas_id)
@@ -301,8 +404,8 @@ class Atlas:
         level: str,
         origin: str,
         oid: str,
-        item: dict,
-        rv: dict,
+        item: dict[str, Any],
+        rv: dict[str, Any],
         app: dict[str, int],
         via: str | None = None,
         note: str | None = None,
@@ -322,6 +425,7 @@ class Atlas:
             zero=rv["zero"],
             sheaf=rv["sheaf"],
             n=rv["n"],
+            term=rv.get("term"),
             group_kind=item.get("group_kind"),
             bases=sorted(app),
             specificity=app,
@@ -330,7 +434,7 @@ class Atlas:
             note=note,
         )
 
-    def entry_candidate(self, e: dict) -> Candidate:
+    def entry_candidate(self, e: dict[str, Any]) -> Candidate:
         rv = self.render_value(e["value"])
         app = self.applicable_bases(e["base"], e["atlas"])
         return self._cand(
@@ -345,7 +449,7 @@ class Atlas:
             app,
         )
 
-    def table_candidates(self, tb: dict) -> list[Candidate]:
+    def table_candidates(self, tb: dict[str, Any]) -> list[Candidate]:
         app = self.applicable_bases(tb["base"], tb["atlas"])
         out = []
         for c in tb.get("cells", []) or []:
@@ -366,13 +470,15 @@ class Atlas:
             )
         return out
 
-    def family_candidates(self, f: dict) -> list[Candidate]:
-        cache = self.__dict__.setdefault("_fam_cache", {})
+    def family_candidates(self, f: dict[str, Any]) -> list[Candidate]:
+        cache: dict[str, list[Candidate]] = self.__dict__.setdefault(
+            "_fam_cache", {}
+        )
         if f["id"] not in cache:
             cache[f["id"]] = self._family_candidates(f)
         return cache[f["id"]]
 
-    def _family_candidates(self, f: dict) -> list[Candidate]:
+    def _family_candidates(self, f: dict[str, Any]) -> list[Candidate]:
         params = f["params"]
         names = set(params)
         where = compile_expr(f["where"], names)
@@ -385,9 +491,9 @@ class Atlas:
         disp = (self.atlases.get(f["atlas"]) or {}).get("display") or {}
         bound = max([abs(v) for v in disp.values()] + [1]) * 2 + 2
         out: list[Candidate] = []
-        seen: set = set()
+        seen: set[Any] = set()
 
-        def rec(i: int, env: dict[str, int]):
+        def rec(i: int, env: dict[str, int]) -> None:
             if i == len(params):
                 if not where(env):
                     return
@@ -420,7 +526,7 @@ class Atlas:
         rec(0, {})
         return out
 
-    def vanishing_candidates(self, r: dict) -> list[Candidate]:
+    def vanishing_candidates(self, r: dict[str, Any]) -> list[Candidate]:
         kind = KINDS[self.kind(r["atlas"])]
         where = compile_expr(r["where"], kind.vanishing_names)
         app = self.applicable_bases(r["base"], r["atlas"])
@@ -451,7 +557,7 @@ class Atlas:
         return out
 
     def iso_candidates(
-        self, r: dict, existing: list[Candidate]
+        self, r: dict[str, Any], existing: list[Candidate]
     ) -> list[Candidate]:
         where = compile_expr(
             r["where"], set(KINDS[self.kind(r["atlas"])].source)
@@ -508,7 +614,7 @@ class Atlas:
                     )
         return out
 
-    def active_entries(self) -> list[dict]:
+    def active_entries(self) -> list[dict[str, Any]]:
         superseded = {
             e.get("supersedes")
             for e in self.entries.values()
@@ -531,8 +637,12 @@ class Atlas:
         return cands
 
     @staticmethod
-    def resolve(cands: list[Candidate]) -> dict[tuple, dict[str, Any]]:
-        table: dict[tuple, dict[str, Any]] = {}
+    @deal.ensure(lambda cands, result: _resolved(cands, result))
+    def resolve(
+        cands: list[Candidate],
+    ) -> dict[tuple[Any, ...], dict[str, Any]]:
+        """Per cell position and base, the winning candidate (SPEC §13: most specific first)."""
+        table: dict[tuple[Any, ...], dict[str, Any]] = {}
         for c in cands:
             table.setdefault(c.pos, {"cands": [], "pick": {}})["cands"].append(
                 c
@@ -558,7 +668,7 @@ class Atlas:
         return table
 
     # ---- maps between atlases ------------------------------------------------------------
-    def map_bases(self, m: dict) -> list[str]:
+    def map_bases(self, m: dict[str, Any]) -> list[str]:
         """Bases of the source atlas on which the map exists."""
         need = m.get("requires_property")
         return [
@@ -568,7 +678,7 @@ class Atlas:
             or need in (self.bases.get(b) or {}).get("properties", [])
         ]
 
-    def map_level(self, m: dict) -> tuple[str, str]:
+    def map_level(self, m: dict[str, Any]) -> tuple[str, str]:
         """Level used on each side: realizations compare groups, i.e. sections."""
         return "sections", "sections"
 
@@ -634,7 +744,11 @@ class Atlas:
         return out
 
     def group_value(
-        self, table: dict, atlas_id: str, key: tuple, base: str
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        atlas_id: str,
+        key: tuple[Any, ...],
+        base: str,
     ) -> dict[str, Any] | None:
         """The group a cell has over a base: a sections pick, or for motivic atlases the sheaf pick
         evaluated on the base (only when that evaluation is concrete: zero, constant, cited)."""
@@ -721,13 +835,13 @@ class Atlas:
 
     def _transport(
         self,
-        gv: dict,
+        gv: dict[str, Any],
         atlas_id: str,
         t: Idx,
         s: Idx,
         bases: list[str],
         mid: str,
-        prop: dict,
+        prop: dict[str, Any],
     ) -> Candidate:
         c = gv["cand"]
         return Candidate(
@@ -753,4 +867,5 @@ class Atlas:
             techniques=list(c.techniques),
             hypotheses=[],
             note=f"transported from {c.origin_id} along {mid}",
+            term=self.plain_term(str(gv["plain"])),
         )

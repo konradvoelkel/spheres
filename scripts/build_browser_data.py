@@ -14,18 +14,20 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from atlas import domain  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
-from atlas.model import Atlas, levels_of  # noqa: E402
+from atlas.model import Atlas, Candidate, levels_of  # noqa: E402
 from validate_atlas import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def git_version() -> dict:
+def git_version() -> dict[str, Any]:
     def run(*a: str) -> str:
         try:
             return subprocess.run(
@@ -55,7 +57,7 @@ def git_version() -> dict:
     }
 
 
-def page_key(kind: str, t: dict) -> str:
+def page_key(kind: str, t: dict[str, Any]) -> str:
     return (
         "-".join(str(t[k]) for k in KINDS[kind].target)
         if KINDS[kind].paged
@@ -64,8 +66,8 @@ def page_key(kind: str, t: dict) -> str:
 
 
 def show(
-    A: Atlas, cands: list, idx: int, base: str, sections: bool
-) -> dict | None:
+    A: Atlas, cands: list[Any], idx: int, base: str, sections: bool
+) -> dict[str, Any] | None:
     c = cands[idx]
     if not sections or (c.level == "sections" and not c.sheaf and not c.zero):
         return {
@@ -91,13 +93,15 @@ def show(
     }
 
 
-def build(plain: dict, lean_audit: dict | None) -> dict:
+def build(
+    plain: dict[str, Any], lean_audit: dict[str, Any] | None
+) -> dict[str, Any]:
     A = Atlas(plain)
     table = A.resolve(A.candidates())
     edges = A.edges()
 
     # links per cell, both directions
-    links: dict[tuple, list] = {}
+    links: dict[tuple[Any, ...], list[Any]] = {}
     for ed in edges:
         m = A.maps[ed["map"]]
         (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
@@ -152,12 +156,12 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
 
     for lk in links.values():
         lk.sort(
-            key=lambda l: (
-                not l["props"],
-                l["value"] in (None, "0"),
-                l["dir"],
-                l["map"],
-                l["group_tex"],
+            key=lambda lnk: (
+                not lnk["props"],
+                lnk["value"] in (None, "0"),
+                lnk["dir"],
+                lnk["map"],
+                lnk["group_tex"],
             )
         )
 
@@ -166,7 +170,7 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
     for aid, a in A.atlases.items():
         kind = A.kind(aid)
         K = KINDS[kind]
-        pages: dict[str, dict] = {}
+        pages: dict[str, dict[str, Any]] = {}
         for t, s in A.window(aid):
             pk = page_key(kind, t)
             pg = pages.setdefault(
@@ -184,16 +188,26 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             ]
             lk = links.get((aid, cell_key(t, s)), [])
             # Every cell of the window is kept, empty or not, so the reader can open it (and add to it).
-            cands, view = [], {lv: {} for lv in ("sheaf", "sections")}
-            offs = {}
-            for lv, slot in zip(levels_of(kind), slots):
+            cands: list[Candidate] = []
+            view: dict[str, dict[str, Any]] = {"sheaf": {}, "sections": {}}
+            offs: dict[str, int] = {}
+            for lv, slot in zip(levels_of(kind), slots, strict=True):
                 if not slot:
                     continue
                 offs[lv] = len(cands)
                 cands += slot["cands"]
+            sl = (
+                slots[levels_of(kind).index("sheaf")]
+                if "sheaf" in offs
+                else None
+            )
+            sect = (
+                slots[levels_of(kind).index("sections")]
+                if "sections" in offs
+                else None
+            )
             for base in A.atlas_bases(aid):
-                if "sheaf" in offs:
-                    sl = slots[levels_of(kind).index("sheaf")]
+                if sl is not None:
                     if base in sl["pick"]:
                         view["sheaf"][base] = show(
                             A,
@@ -202,11 +216,6 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
                             base,
                             False,
                         )
-                sect = (
-                    slots[levels_of(kind).index("sections")]
-                    if "sections" in offs
-                    else None
-                )
                 if sect and base in sect["pick"]:
                     v = show(
                         A,
@@ -215,11 +224,11 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
                         base,
                         True,
                     )
-                elif "sheaf" in offs and base in slots[0]["pick"]:
+                elif sl is not None and base in sl["pick"]:
                     v = show(
                         A,
                         cands,
-                        offs["sheaf"] + slots[0]["pick"][base],
+                        offs["sheaf"] + sl["pick"][base],
                         base,
                         True,
                     )
@@ -305,14 +314,16 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
         )
 
     entries = []
+    lean_blocks = leanmod.entry_blocks(domain.build(plain), plain)
     for e in A.entries.values():
         kind = A.kind(e["atlas"])
         t = e.get("target") or {}
         lean = dict(e.get("lean") or {"status": "none"})
-        if lean.get("status", "none") != "none":
-            lean["file"] = leanmod.lean_file(e)
-            lean["declaration"] = leanmod.decl_name(e)
-            lean["stub"] = leanmod.render_block(e, A)
+        blk = lean_blocks.get(e["id"])
+        if lean.get("status", "none") != "none" and blk is not None:
+            lean["file"] = blk.file
+            lean["declaration"] = leanmod.decl(blk)
+            lean["stub"] = leanmod.render(blk)
             if lean_audit and e["id"] in lean_audit.get("entries", {}):
                 lean["audit"] = lean_audit["entries"][e["id"]]
         entries.append(
@@ -322,7 +333,11 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
                 "coords": KINDS[kind].coords(t, e["source"]),
                 "page": page_key(kind, t),
                 "group_tex": KINDS[kind].group_tex(t, e["source"]),
-                "rendered": A.render_value(e["value"]),
+                "rendered": {
+                    k: v
+                    for k, v in A.render_value(e["value"]).items()
+                    if k != "term"
+                },
                 "links": links.get((e["atlas"], cell_key(t, e["source"])), []),
                 "lean": lean,
             }
@@ -382,7 +397,7 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             targets_count[tg] = targets_count.get(tg, 0) + 1
 
     items = [*entries, *families, *rules, *tables, *map_rules]
-    counts = {
+    counts: dict[str, Any] = {
         "entries": len(entries),
         "families": len(families),
         "rules": len(rules),
@@ -453,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
         return 1
+    assert isinstance(plain, dict), "an atlas without errors is a mapping"
     audit = (
         json.loads(args.lean_audit.read_text())
         if args.lean_audit and args.lean_audit.is_file()

@@ -1,0 +1,461 @@
+"""The typed domain (SPEC §15.3): the atlas after a clean validation, as frozen dataclasses.
+
+`build(plain)` is called once the validator has found no error. Constructing the objects checks
+the invariants that the validator has already established (ids unique, references resolved,
+indices named as the kind requires, values well-formed terms); a failure there is a bug in the
+validator, raised as `deal.InvContractError`, never a finding.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from types import MappingProxyType
+from typing import Any
+
+import deal
+
+from . import terms as T
+from .kinds import KINDS
+from .model import Atlas, levels_of
+
+STATUSES = ("proved", "conditional", "conjecture", "open_unknown")
+LEVELS = ("expert_reviewed", "citation_checked", "unverified")
+
+Idx = Mapping[str, int]
+Template = Mapping[
+    str, int | str
+]  # a family's index: an integer or an expression
+
+
+def _inv(ok: bool, what: str) -> None:
+    if not ok:
+        raise deal.InvContractError(what)
+
+
+def _frozen(d: Mapping[str, Any] | None) -> Mapping[str, Any]:
+    return MappingProxyType(dict(d or {}))
+
+
+# ---- leaves --------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Verification:
+    level: str
+    by: str | None = None
+    date: str | None = None
+    note: str | None = None
+
+    def __post_init__(self) -> None:
+        _inv(self.level in LEVELS, f"verification level {self.level!r}")
+        _inv(
+            self.level == "unverified" or bool(self.by and self.date),
+            "a checked level names who and when",
+        )
+
+
+@dataclass(frozen=True)
+class Citation:
+    ref: str
+    locator: str | None = None
+    note: str | None = None
+
+
+@dataclass(frozen=True)
+class BaseUse:
+    id: str
+    requires: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Value:
+    """A value: its display forms and its term (None for free text, W067)."""
+
+    latex: str
+    plain: str
+    term: T.Term | None
+    sheaf: str | None = None
+    index: int | str | None = None
+
+
+@dataclass(frozen=True)
+class Item:
+    """What every entry, table, family and rule carries."""
+
+    id: str
+    atlas: str
+    title: str
+    base: BaseUse
+    status: str
+    verification: Verification
+    citations: tuple[Citation, ...]
+    techniques: tuple[str, ...]
+    statement: str
+    level: str | None
+
+    def __post_init__(self) -> None:
+        _inv(self.status in STATUSES, f"{self.id}: status {self.status!r}")
+
+
+@dataclass(frozen=True)
+class Entry(Item):
+    target: Idx
+    source: Idx
+    value: Value
+    supersedes: str | None
+    lean: Mapping[str, Any]
+
+
+@dataclass(frozen=True)
+class TableCell:
+    target: Idx
+    source: Idx
+    value: Value
+    note: str | None
+
+
+@dataclass(frozen=True)
+class Table(Item):
+    cells: tuple[TableCell, ...]
+
+
+@dataclass(frozen=True)
+class Family(Item):
+    params: tuple[str, ...]
+    where: str
+    target: Template
+    source: Template
+    value: Value
+
+
+@dataclass(frozen=True)
+class Rule(Item):
+    kind: str  # vanishing | isomorphism
+    where: str
+    between: tuple[Idx, ...]
+
+
+@dataclass(frozen=True)
+class MapRule:
+    id: str
+    map: str
+    where: str
+    property: str
+    base: BaseUse
+    status: str
+    verification: Verification
+    citations: tuple[Citation, ...]
+
+
+@dataclass(frozen=True)
+class Note:
+    id: str
+    kind: str
+    title: str
+    text: str
+    about: tuple[Mapping[str, Any], ...]
+    citations: tuple[Citation, ...]
+    verification: Verification
+
+
+@dataclass(frozen=True)
+class Base:
+    id: str
+    label: str
+    symbol: str
+    properties: tuple[str, ...]
+    specializes: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class MapDef:
+    id: str
+    kind: str
+    from_: str
+    to: str
+    requires_property: str | None
+    to_base: str | None
+
+
+@dataclass(frozen=True)
+class AtlasDef:
+    id: str
+    kind: str
+    path: str
+    bases: tuple[str, ...]
+    display: Mapping[str, int]
+
+    def __post_init__(self) -> None:
+        _inv(self.kind in KINDS, f"atlas {self.id}: kind {self.kind!r}")
+
+
+# ---- the whole ------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Domain:
+    atlases: Mapping[str, AtlasDef]
+    bases: Mapping[str, Base]
+    maps: Mapping[str, MapDef]
+    references: frozenset[str]
+    techniques: frozenset[str]
+    entries: Mapping[str, Entry]
+    tables: Mapping[str, Table]
+    families: Mapping[str, Family]
+    rules: Mapping[str, Rule]
+    map_rules: Mapping[str, MapRule]
+    notes: Mapping[str, Note]
+    voc: T.Vocabulary
+
+    def __post_init__(self) -> None:
+        for b in self.bases.values():
+            for parent in b.specializes:
+                _inv(parent in self.bases, f"base {b.id}: unknown {parent}")
+        for a in self.atlases.values():
+            for bid in a.bases:
+                _inv(bid in self.bases, f"atlas {a.id}: unknown base {bid}")
+        for m in self.maps.values():
+            _inv(
+                m.from_ in self.atlases and m.to in self.atlases,
+                f"map {m.id}: unknown atlas",
+            )
+        items: list[Item] = [
+            *self.entries.values(),
+            *self.tables.values(),
+            *self.families.values(),
+            *self.rules.values(),
+        ]
+        for it in items:
+            self._check_item(it)
+        for e in self.entries.values():
+            self._check_cell(e.atlas, e.target, e.source, e.id)
+            self._check_value(e.value, e.id)
+            _inv(
+                e.supersedes is None or e.supersedes in self.entries,
+                f"{e.id}: supersedes an unknown entry",
+            )
+        for tb in self.tables.values():
+            for c in tb.cells:
+                self._check_cell(tb.atlas, c.target, c.source, tb.id)
+                self._check_value(c.value, tb.id)
+        for f in self.families.values():
+            k = KINDS[self.atlases[f.atlas].kind]
+            _inv(
+                set(f.target) == set(k.target)
+                and set(f.source) == set(k.source),
+                f"{f.id}: indices not those of {self.atlases[f.atlas].kind}",
+            )
+            self._check_value(f.value, f.id)
+        for mr in self.map_rules.values():
+            _inv(mr.map in self.maps, f"{mr.id}: unknown map {mr.map}")
+            self._check_use(mr.base, mr.citations, mr.id)
+        for n in self.notes.values():
+            for ci in n.citations:
+                _inv(ci.ref in self.references, f"{n.id}: unknown {ci.ref}")
+
+    def _check_use(
+        self, base: BaseUse, cites: Iterable[Citation], iid: str
+    ) -> None:
+        _inv(base.id in self.bases, f"{iid}: unknown base {base.id}")
+        for c in cites:
+            _inv(c.ref in self.references, f"{iid}: unknown ref {c.ref}")
+
+    def _check_item(self, it: Item) -> None:
+        _inv(it.atlas in self.atlases, f"{it.id}: unknown atlas {it.atlas}")
+        self._check_use(it.base, it.citations, it.id)
+        for t in it.techniques:
+            _inv(t in self.techniques, f"{it.id}: unknown technique {t}")
+        kind = self.atlases[it.atlas].kind
+        _inv(
+            it.level is None or it.level in levels_of(kind),
+            f"{it.id}: level {it.level} in a {kind} atlas",
+        )
+
+    def _check_cell(self, atlas: str, t: Idx, s: Idx, iid: str) -> None:
+        k = KINDS[self.atlases[atlas].kind]
+        _inv(
+            set(t) == set(k.target) and set(s) == set(k.source),
+            f"{iid}: indices not those of {self.atlases[atlas].kind}",
+        )
+        _inv(k.valid(dict(t), dict(s)), f"{iid}: cell outside the kind")
+
+    def _check_value(self, v: Value, iid: str) -> None:
+        _inv(
+            v.term is None or T.well_formed(v.term, self.voc),
+            f"{iid}: value term not well-formed",
+        )
+
+
+# ---- building -------------------------------------------------------------------------------
+
+
+def _verification(d: Mapping[str, Any]) -> Verification:
+    return Verification(d["level"], d.get("by"), d.get("date"), d.get("note"))
+
+
+def _cites(xs: Iterable[Mapping[str, Any]] | None) -> tuple[Citation, ...]:
+    return tuple(
+        Citation(c["ref"], c.get("locator"), c.get("note")) for c in xs or []
+    )
+
+
+def _base_use(d: Mapping[str, Any]) -> BaseUse:
+    return BaseUse(d["id"], tuple(d.get("requires") or ()))
+
+
+def _value(A: Atlas, v: Mapping[str, Any]) -> Value:
+    term = A.value_term(dict(v))
+    if "sheaf" in v:
+        idx = v.get("index")
+        if isinstance(idx, str):  # a family's template: keep the patterns
+            sh = A.sheaves[v["sheaf"]]
+            latex, plain = str(sh["latex"]), str(sh["plain"])
+        else:
+            rv = A.render_value(dict(v))
+            latex, plain = str(rv["latex"]), str(rv["plain"])
+        return Value(latex, plain, term, v["sheaf"], idx)
+    return Value(str(v["latex"]), str(v["plain"]), term)
+
+
+def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "id": it["id"],
+        "atlas": it["atlas"],
+        "title": it["title"],
+        "base": _base_use(it["base"]),
+        "status": it["status"],
+        "verification": _verification(it["verification"]),
+        "citations": _cites(it.get("citations")),
+        "techniques": tuple(t["id"] for t in it.get("techniques") or []),
+        "statement": it["statement"],
+        "level": it.get("level"),
+    }
+
+
+def _ids(xs: Iterable[Any]) -> Mapping[str, Any]:
+    out: dict[str, Any] = {}
+    for x in xs:
+        _inv(x.id not in out, f"duplicate id {x.id}")
+        out[x.id] = x
+    return MappingProxyType(out)
+
+
+@deal.ensure(lambda plain, result: len(result.entries) == len(plain["entries"]))
+def build(plain: Mapping[str, Any]) -> Domain:
+    """The domain of a validated atlas (validate first: this checks, it does not report)."""
+    A = Atlas(dict(plain))
+    v = plain["vocabularies"]
+    entries = [
+        Entry(
+            **_item_fields(e),
+            target=_frozen(e.get("target")),
+            source=_frozen(e["source"]),
+            value=_value(A, e["value"]),
+            supersedes=e.get("supersedes"),
+            lean=_frozen(e.get("lean")),
+        )
+        for e in plain.get("entries") or []
+    ]
+    tables = [
+        Table(
+            **_item_fields(tb),
+            cells=tuple(
+                TableCell(
+                    _frozen(c.get("target")),
+                    _frozen(c["source"]),
+                    _value(A, c["value"]),
+                    c.get("note"),
+                )
+                for c in tb.get("cells") or []
+            ),
+        )
+        for tb in plain.get("tables") or []
+    ]
+    families = [
+        Family(
+            **_item_fields(f),
+            params=tuple(f["params"]),
+            where=str(f["where"]),
+            target=_frozen(f.get("target")),
+            source=_frozen(f["source"]),
+            value=_value(A, f["value"]),
+        )
+        for f in plain.get("families") or []
+    ]
+    rules = [
+        Rule(
+            **_item_fields(r),
+            kind=r["kind"],
+            where=str(r.get("where", "")),
+            between=tuple(_frozen(x) for x in r.get("between") or []),
+        )
+        for r in plain.get("rules") or []
+    ]
+    map_rules = [
+        MapRule(
+            m["id"],
+            m["map"],
+            str(m["where"]),
+            m["property"],
+            _base_use(m["base"]),
+            m["status"],
+            _verification(m["verification"]),
+            _cites(m.get("citations")),
+        )
+        for m in plain.get("map_rules") or []
+    ]
+    notes = [
+        Note(
+            n["id"],
+            n["kind"],
+            n["title"],
+            n["text"],
+            tuple(_frozen(a) for a in n["about"]),
+            _cites(n.get("citations")),
+            _verification(n["verification"]),
+        )
+        for n in plain.get("notes") or []
+    ]
+    return Domain(
+        atlases=_ids(
+            AtlasDef(
+                a["id"],
+                a["kind"],
+                a["path"],
+                tuple(a["bases"]),
+                _frozen(a["display"]),
+            )
+            for a in plain["atlases"]
+        ),
+        bases=_ids(
+            Base(
+                b["id"],
+                b["label"],
+                b["symbol"],
+                tuple(b["properties"]),
+                tuple(b.get("specializes") or ()),
+            )
+            for b in v["bases"]
+        ),
+        maps=_ids(
+            MapDef(
+                m["id"],
+                m["kind"],
+                m["from"],
+                m["to"],
+                m.get("requires_property"),
+                m.get("to_base"),
+            )
+            for m in v.get("maps") or []
+        ),
+        references=frozenset(r["id"] for r in plain.get("references") or []),
+        techniques=frozenset(t["id"] for t in v.get("techniques") or []),
+        entries=_ids(entries),
+        tables=_ids(tables),
+        families=_ids(families),
+        rules=_ids(rules),
+        map_rules=_ids(map_rules),
+        notes=_ids(notes),
+        voc=A.voc,
+    )

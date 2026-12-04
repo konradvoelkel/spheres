@@ -15,8 +15,10 @@ from __future__ import annotations
 import json
 import re
 import traceback
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from service.store import Store, now
 
@@ -87,12 +89,12 @@ changes:
 class Draft:
     yaml: str
     notes: str
-    meta: dict
+    meta: dict[str, Any]
 
 
 def context_blocks(
     atlas_yaml: str, schema_json: str, conventions_md: str
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """The large, stable part of the prompt; cached so server-side steps re-read it cheaply."""
     return [
         {"type": "text", "text": INSTRUCTIONS},
@@ -125,7 +127,7 @@ SUBMISSION_FIELDS = (
 )
 
 
-def submission_message(s: dict) -> str:
+def submission_message(s: dict[str, Any]) -> str:
     """Only the mathematical fields. Name and e-mail never leave the server."""
     lines = [f"Submission #{s['id']} (received {s['created']})."]
     for k in SUBMISSION_FIELDS:
@@ -140,8 +142,10 @@ def submission_message(s: dict) -> str:
     return "\n".join(lines)
 
 
-def cost_of(usage) -> tuple[float, dict]:
-    g = lambda o, k: (getattr(o, k, None) or 0) if o is not None else 0
+def cost_of(usage: Any) -> tuple[float, dict[str, Any]]:
+    def g(o: object, k: str) -> int:
+        return (getattr(o, k, None) or 0) if o is not None else 0
+
     stu = getattr(usage, "server_tool_use", None)
     u = {
         "input_tokens": g(usage, "input_tokens"),
@@ -161,7 +165,7 @@ def cost_of(usage) -> tuple[float, dict]:
     return round(dollars, 4), u
 
 
-def add_usage(a: dict, b: dict) -> dict:
+def add_usage(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
     return {k: a.get(k, 0) + b.get(k, 0) for k in set(a) | set(b)}
 
 
@@ -178,15 +182,17 @@ def split_answer(text: str) -> tuple[str, str]:
 
 
 def call_claude(
-    client, system: list[dict], user: str
-) -> tuple[str, dict, float, dict]:
+    client: Any, system: list[dict[str, Any]], user: str
+) -> tuple[str, dict[str, Any], float, dict[str, Any]]:
     """One drafting conversation, resuming server-side pauses. Returns (text, meta, dollars, usage)."""
     messages = [{"role": "user", "content": user}]
-    total, usage, meta = (
-        0.0,
-        {},
-        {"model_requested": MODEL, "resumes": 0, "fallback": False},
-    )
+    total = 0.0
+    usage: dict[str, int] = {}
+    meta: dict[str, Any] = {
+        "model_requested": MODEL,
+        "resumes": 0,
+        "fallback": False,
+    }
     for attempt in range(MAX_RESUMES + 1):
         with client.beta.messages.stream(
             model=MODEL,
@@ -234,7 +240,11 @@ def call_claude(
 
 
 def run(
-    store: Store, sid: int, repo: Path, client_factory, cap: float = DAILY_CAP
+    store: Store,
+    sid: int,
+    repo: Path,
+    client_factory: Callable[[], Any],
+    cap: float = DAILY_CAP,
 ) -> None:
     """Drafts submission `sid` and stores the result on it. Never raises; failures land in draft_state."""
     s = store.submission(sid)
@@ -250,7 +260,8 @@ def run(
     store.update_submission(
         sid, draft_state="running", draft_meta=json.dumps({"started": now()})
     )
-    dollars, usage, note = 0.0, {}, None
+    dollars, note = 0.0, None
+    usage: dict[str, int] = {}
     try:
         system = context_blocks(
             (repo / "data/atlas.yaml").read_text(encoding="utf-8"),
@@ -290,10 +301,10 @@ def run(
         store.settle(lid, dollars, usage, note)
 
 
-def anthropic_client_factory(key_file: Path | None):
+def anthropic_client_factory(key_file: Path | None) -> Callable[[], Any]:
     """The key comes from a file only the moderation process can read (systemd LoadCredential)."""
 
-    def make():
+    def make() -> Any:
         import anthropic
 
         key = key_file.read_text(encoding="utf-8").strip() if key_file else None

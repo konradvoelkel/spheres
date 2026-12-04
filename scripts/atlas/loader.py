@@ -45,7 +45,7 @@ def to_plain(node: Any) -> Any:
     return node
 
 
-def line_of(root: Any, path: tuple) -> int:
+def line_of(root: Any, path: tuple[Any, ...]) -> int:
     """1-based line of the deepest node along `path` that exists in the round-trip tree."""
     node, line = root, 1
     for step in path:
@@ -67,7 +67,7 @@ def line_of(root: Any, path: tuple) -> int:
     return line
 
 
-def format_path(plain: Any, path: tuple) -> str:
+def format_path(plain: Any, path: tuple[Any, ...]) -> str:
     """entries[pi_3_2_of_s_2_1].citations[0].ref -- list items with an `id` are named by it."""
     out, node = "", plain
     for step in path:
