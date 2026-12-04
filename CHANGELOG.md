@@ -23,6 +23,11 @@
   negative-stem cells deduced from their Ext tables, unverified (`dugger_isaksen_r_motivic_negative_stems`); new technique
   `rho_bockstein_spectral_sequence`.
 - Ormsby–Østvær, *Stable motivic π₁ of low-dimensional fields* (Adv. Math. 2014, arXiv 1310.2970v2): the first Milnor–Witt stem over fields of cohomological dimension ≤ 2 (new requirement `cd_le_2`): $\pi_{1,0}$ as an extension of $K^M_1/2\oplus\mathbb{Z}/2$ by $K^M_2/24$, $\pi_{2,1}$, $\pi_{3,2}$, $\pi_{0,-1}$, vanishing for $n\ge3$ and $n<-4$, the second stem's vanishing in weight ≥ 5, $\pi_{1,0}=\mathbb{Z}/2$ over algebraically closed fields, and the whole 1-line over finite fields as a table (characteristic inverted).
+- Wilson–Østvær, *Two-complete stable motivic stems over finite fields* (AGT 2017, arXiv 1601.06398v2): the weight-zero
+  stems over $\mathbb{F}_q$, $q$ odd, are $\pi^s_n\oplus\pi^s_{n+1}$ with the characteristic inverted for $2\le n\le18$
+  (Morel's connectivity theorem over finite fields by Hogadi–Kulkarni and Druzhinin); for $q\equiv1\bmod4$ the
+  2-completed stems 19 and 20, where that pattern fails (new requirement `q_1_mod_4`); and the weight-zero row over an
+  algebraically closed field of characteristic $p$ is the classical stems with $p$ inverted.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

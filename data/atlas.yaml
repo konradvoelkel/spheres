@@ -152,6 +152,7 @@ vocabularies:
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
     - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite]}
+    - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -1485,6 +1486,18 @@ references:
       (pp. 2, 5–6), so the atlas's $\pi_{m+n,n}$; its $\pi_1$ is $\pi_{1,0}$. All results are for $\mathbb{1}[1/p]$, $p$ the
       exponential characteristic, over low-dimensional fields ($\operatorname{cd}k\leq2$, Definition 1.1). Section 8
       (nonzero weights) is, in the authors' words, a roadmap with much less detail.
+  - id: WilsonOstvaer2017
+    type: article
+    authors: [Glen Matthew Wilson, Paul Arne Østvær]
+    title: Two-complete stable motivic stems over finite fields
+    year: 2017
+    venue: Algebraic & Geometric Topology
+    volume: '17'
+    pages: 1059–1104
+    arxiv: '1601.06398'
+    doi: 10.2140/agt.2017.17.1059
+    note: >-
+      Read as arXiv v2 (20 Mar 2017); journal data from the arXiv record, the published version was not checked. Its $\pi_{s,w}(k)=\mathcal{SH}_k(\Sigma^{s,w}\mathbb{1},\mathbb{1})$ (p. 1) is the atlas's $\pi_{s,w}(\mathbb{1})$, so $\pi_{n,0}$ is the weight-$0$ cell $s=n$; $\hat G$ is the $2$-completion (§7.4, p. 25) and $G[p^{-1}]$ inverts the characteristic $p$ of $\mathbb{F}_q$, $q=p^\nu$. The results over $\mathbb{F}_q$ assume Morel's stable connectivity theorem for $\mathbb{F}_q$ (Remark 1.4, p. 3), since proved (Hogadi–Kulkarni; Druzhinin).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3623,6 +3636,93 @@ families:
         where both apply.
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
+  - id: wilson_ostvaer_fq_weight_zero
+    atlas: motivic_stable
+    title: The weight-zero stems over a finite field are $\pi^s_n\oplus\pi^s_{n+1}$ for $n\le18$, characteristic inverted
+    params: [n]
+    where: n >= 2 and n <= 18
+    source: {s: n, w: 0}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{n}}\oplus\pi^s_{@{n+1}}', plain: 'pi^s_@{n} + pi^s_@{n+1}'}
+    statement: >-
+      **Characteristic inverted.** For a finite field $\mathbb{F}_q$, $q=p^\nu$ odd, and $0\le n\le18$: $\pi_{n,0}(\mathbb{1}_{\mathbb{F}_q})[1/p]\cong(\pi^s_n\oplus\pi^s_{n+1})[1/p]$. With the atlas's classical stems (`toda_stable_stems`) this is $\mathbb{Z}/24\oplus\mathbb{Z}/2$ for $n=2$, $\mathbb{Z}/24$ for $n=3$, $0$ for $n=4$ (stated in the theorem), $\mathbb{Z}/2$ for $n=5$, $\mathbb{Z}/240\oplus\mathbb{Z}/2$ for $n=6$, and so on, each with the $p$-primary summands dropped (for $p=3$, $\mathbb{Z}/24$ becomes $\mathbb{Z}/8$). The family starts at $n=2$: $n=0$ is $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ integrally (Morel's zero line; Lemma 7.14), and $n=1$ is in the table `ormsby_ostvaer_finite_field_first_stem` (Ormsby–Østvær 2014, the same value $\mathbb{Z}/2\oplus\mathbb{Z}/2$). Since $\pi_{n,0}$ is torsion for $n>0$, the $2$-primary part is the $2$-complete group of Propositions 7.15 ($q\equiv1\bmod4$) and 7.18 ($q\equiv3\bmod4$); the odd-primary parts are proved in Wilson's thesis, which the paper cites for them. For $n=19,20$ the pattern fails when $q\equiv1\bmod4$ (Proposition 7.16: $\hat\pi_{19,0}\cong(\mathbb{Z}/8\oplus\mathbb{Z}/2)\oplus\mathbb{Z}/4$, $\hat\pi_{20,0}\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$, $2$-completed) and is open when $q\equiv3\bmod4$ (Remark 7.19). The assumption of Remark 1.4 holds: Hogadi–Kulkarni prove Gabber's presentation lemma over finite fields, which completes Morel's connectivity theorem there (Druzhinin, Remark 2 and Theorem 7).
+    sketch: >-
+      The mod $2$ motivic Adams spectral sequence over $\mathbb{F}_q$ converges to the $2$-completion (this is where
+      connectivity is used), with $E_2$ computed by machine; $\hat\pi^s_n$ is a summand of $\hat\pi_{n,0}(\mathbb{F}_q)$
+      (Corollary 6.8, by comparison with $\overline{\mathbb{F}}_p$ and $\mathbb{C}$), which forces the differentials and rules
+      out hidden $2$-extensions for $n\le18$. Torsion (Ananyevskiy–Levine–Panin) and finiteness of the $\ell$-primary parts
+      (Proposition 5.14) assemble the $\ell$-completions into the group with $p$ inverted.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: WilsonOstvaer2017, locator: 'Theorem 1.3 and its proof (v2, p. 3)', note: 'π_{n,0}(F_q)[p^{-1}] ≅ (π^s_n ⊕ π^s_{n+1})[p^{-1}], 0 ≤ n ≤ 18, if Morel''s connectivity theorem holds for F_q; odd primes: Wilson''s thesis [52]'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 7.15 (v2, pp. 25–26)', note: 'q ≡ 1 mod 4, 0 ≤ n ≤ 18: π̂_{n,0}(F_q) ≅ π̂^s_n ⊕ π̂^s_{n+1}, 2-completed'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 7.18 (v2, p. 28)', note: 'q ≡ 3 mod 4, 0 ≤ n ≤ 18: the same'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 5.14 (v2, pp. 15–16)', note: 'the ℓ-primary part of π_{s,w}(F) is finite for s > w ≥ 0, ℓ ≠ p'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 7.16, Remark 7.19 (v2, pp. 26–28)', note: 'n = 19, 20 (statement only)'}
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (v3, p. 1)
+        note: Gabber's presentation lemma over a finite field (the hypothesis of Remark 1.4)
+      - ref: Druzhinin2019Connectivity
+        locator: Remark 2 and §1.4 (v3, pp. 2–3)
+        note: Morel's connectivity theorem over an arbitrary field
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the rendered pages 3, 15–16 and 25–28. The concrete groups in the statement are evaluated by the atlas
+        from `toda_stable_stems`, not printed in the paper. The odd-primary proof (Wilson's thesis) was not read.
+    added: '2026-12-04'
+    localization:
+      kind: inversion
+      at: char
+      note: the groups $\pi_{n,0}(\mathbb{1}_{\mathbb{F}_q})[1/p]$, $p$ the characteristic of $\mathbb{F}_q$
+  - id: wo_weight_zero_alg_closed_char_p
+    atlas: motivic_stable
+    title: Weight zero over an algebraically closed field of characteristic $p>0$, characteristic inverted
+    params: [n]
+    where: n >= 0
+    source: {s: n, w: 0}
+    base: {id: alg_closed, requires: [char_pos]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{n}}', plain: 'pi^s_@{n}'}
+    statement: >-
+      **Characteristic inverted.** For an algebraically closed field $\overline{F}$ of characteristic $p>0$ and every
+      $n\ge0$, the constant functor induces $\pi^s_n[1/p]\cong\pi_{n,0}(\mathbb{1}_{\overline{F}})[1/p]$. More generally
+      $\pi_{s,w}(\overline{F})[1/p]\cong\pi_{s,w}(\mathbb{C})[1/p]$ for $s\ge w\ge0$ and for $s<w$ (Theorem 1.1). Not
+      conditional: $\overline{F}$ is infinite, where Morel's connectivity theorem is proved. The same group is the
+      proved part of `zargar_weight_zero_away_from_p` (Zargar); the characteristic-$0$ case is `levine_weight_zero`.
+    sketch: >-
+      Over the Witt vectors $W(\overline{F})$ the mod $\ell$ motivic Adams spectral sequences of $\overline{F}$, $W$ and
+      $\overline{K}$ ($K$ the fraction field of $W$) agree from $E_2$ on (Corollary 6.3), so the $\ell$-completed stems of
+      $\overline{F}$ and $\mathbb{C}$ agree for $s\ge w\ge0$ (Theorem 6.6) and Levine's theorem gives the classical stem
+      (Corollary 6.7); the groups are torsion for $s>w\ge0$ (Ananyevskiy–Levine–Panin), so the $\ell$-parts for $\ell\neq p$
+      assemble.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: complex_realization, role: contributory}
+    citations:
+      - {ref: WilsonOstvaer2017, locator: 'Corollary 1.2 (v2, p. 2)', note: 'Lc: (π^s_n)[p^{-1}] → π_{n,0}(F̄)[p^{-1}] an isomorphism, n ≥ 0'}
+      - {ref: WilsonOstvaer2017, locator: 'Theorem 1.1 and its proof (v2, p. 2)'}
+      - {ref: WilsonOstvaer2017, locator: 'Theorem 6.6, Corollary 6.7 (v2, p. 18)', note: 'ℓ-completed versions, ℓ ≠ p'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the rendered pages 2 and 17–18. The printed proof of Theorem 1.1 derives the case $s>w\ge0$ "from
+        theorem 1.3" (finite fields, $n\le18$); the argument that covers all $s>w\ge0$ is Theorem 6.6 with
+        Proposition 5.14, which is how the atlas reads it.
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -5571,6 +5671,77 @@ entries:
       status: none
     added: '2026-12-04'
 
+  - id: wo_pi_19_0_fq_1mod4
+    atlas: motivic_stable
+    title: The stem $\pi_{19,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed
+    source: {s: 19, w: 0}
+    base: {id: F_q, requires: [q_1_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/8 + Z/2 + Z/4}
+    statement: >-
+      **2-completed.** For $q\equiv1\bmod4$, $\hat\pi_{19,0}(\mathbb{F}_q)\cong(\mathbb{Z}/8\oplus\mathbb{Z}/2)\oplus\mathbb{Z}/4$, the first summand being $\hat\pi^s_{19}$. The pattern $\hat\pi^s_n\oplus\hat\pi^s_{n+1}$ of stems $\le18$ would give $(\mathbb{Z}/8\oplus\mathbb{Z}/2)\oplus\mathbb{Z}/8$ ($\hat\pi^s_{20}=\mathbb{Z}/8$); it fails here. The Adams differential $d_2([\tau g])$ is $0$ for $q\equiv1\bmod8$ and $uh_0h_2e_0$ for $q\equiv5\bmod8$; the group is the same in both cases. For $q\equiv3\bmod4$ the stem is open (Remark 7.19): it depends only on whether $d_2([\tau^2g])$ is $[\rho\tau g]$ or $0$; there $\hat\pi^s_{19}=\mathbb{Z}/8\oplus\mathbb{Z}/2$ is still a summand (Corollary 6.8). The assumption of Remark 1.4 holds: Hogadi–Kulkarni prove Gabber's presentation lemma over finite fields, which completes Morel's connectivity theorem there (Druzhinin, Remark 2 and Theorem 7).
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 7.16 (v2, pp. 26–27)'}
+      - {ref: WilsonOstvaer2017, locator: 'Introduction (v2, p. 3)', note: 'the same groups, and that the pattern fails'}
+      - {ref: WilsonOstvaer2017, locator: 'Remark 7.19 (v2, p. 28)', note: 'q ≡ 3 mod 4: stems 19, 20 open'}
+      - {ref: WilsonOstvaer2017, locator: 'Corollary 6.8 (v2, p. 18)', note: '(π^s_n)^_ℓ is a summand of π_{n,0}(F_q)^_ℓ, n ≥ 0'}
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (v3, p. 1)
+        note: Gabber's presentation lemma over a finite field (the hypothesis of Remark 1.4)
+      - ref: Druzhinin2019Connectivity
+        locator: Remark 2 and §1.4 (v3, pp. 2–3)
+        note: Morel's connectivity theorem over an arbitrary field
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the rendered pages 3, 18 and 26–28. The comparison with the pattern uses the atlas's
+        $\pi^s_{19}=\mathbb{Z}/264\oplus\mathbb{Z}/2$ (`toda_stable_stems`) and $\pi^s_{20}=\mathbb{Z}/24$
+        (`iwx_stable_stems_20_21`), $2$-completed; the paper states only that the pattern fails.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: completion, at: 2}
+  - id: wo_pi_20_0_fq_1mod4
+    atlas: motivic_stable
+    title: The stem $\pi_{20,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed
+    source: {s: 20, w: 0}
+    base: {id: F_q, requires: [q_1_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}
+    statement: >-
+      **2-completed.** For $q\equiv1\bmod4$, $\hat\pi_{20,0}(\mathbb{F}_q)\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$, with $\hat\pi^s_{20}=\mathbb{Z}/8$ as a summand (reached through a hidden $2$-extension). The pattern $\hat\pi^s_n\oplus\hat\pi^s_{n+1}$ would give $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^2$ ($\hat\pi^s_{21}=(\mathbb{Z}/2)^2$). For $q\equiv3\bmod4$ the stem is open (Remark 7.19, the same differential as in stem $19$); there $\hat\pi^s_{20}=\mathbb{Z}/8$ is still a summand (Corollary 6.8). The assumption of Remark 1.4 holds: Hogadi–Kulkarni prove Gabber's presentation lemma over finite fields, which completes Morel's connectivity theorem there (Druzhinin, Remark 2 and Theorem 7).
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 7.16 (v2, pp. 26–27)'}
+      - {ref: WilsonOstvaer2017, locator: 'Introduction (v2, p. 3)'}
+      - {ref: WilsonOstvaer2017, locator: 'Remark 7.19 (v2, p. 28)', note: 'q ≡ 3 mod 4: stems 19, 20 open'}
+      - {ref: WilsonOstvaer2017, locator: 'Corollary 6.8 (v2, p. 18)'}
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (v3, p. 1)
+        note: Gabber's presentation lemma over a finite field (the hypothesis of Remark 1.4)
+      - ref: Druzhinin2019Connectivity
+        locator: Remark 2 and §1.4 (v3, pp. 2–3)
+        note: Morel's connectivity theorem over an arbitrary field
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the rendered pages 3, 18 and 26–28. The pattern's value uses the atlas's $\pi^s_{21}=(\mathbb{Z}/2)^2$
+        (`iwx_stable_stems_20_21`), $2$-completed.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: completion, at: 2}
 notes:
   - id: image_of_j_orders
     kind: numerology

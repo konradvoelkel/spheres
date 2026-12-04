@@ -878,3 +878,29 @@ the motivic Adams–Novikov $E_2$-term and $BP$ coefficients (Theorems 3.1, 3.4,
 (Theorem 6.2, Propositions 6.5, 6.6; no rational cells); the exact sequences in weights $-2,-3,-4$ (§§8.5–8.8: not values);
 the local fields, $\mathbb{F}(T)$ and nonreal number fields of Example 1.2 (no such bases; the general entry
 `motivic_stable_pi_1_0_low_dim` covers them in its statement).
+
+## Log, 2026-12-04 (Claude, Wilson–Østvær, two-complete stable motivic stems over finite fields, lane C)
+
+Read as arXiv 1601.06398v2 (20 Mar 2017; local PDF of the literature cache), rendered pages 1–3, 8, 14–18 and 25–29.
+Indexing: $\pi_{s,w}(k)=\mathcal{SH}_k(\Sigma^{s,w}\mathbb{1},\mathbb{1})$ (p. 1), the atlas's $\pi_{s,w}$; $\pi_{n,0}$ is the
+weight-$0$ cell $s=n$. $G^\wedge_\ell$ is the $\ell$-completion (p. 2), $\hat G$ the $2$-completion (§7.4, p. 25), $[p^{-1}]$
+inverts the characteristic, $q=p^\nu$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Wilson–Østvær (arXiv 1601.06398v2) | Theorem 1.3 and its proof (p. 3) | if Morel's connectivity theorem holds for $\mathbb{F}_q$: $\pi_{n,0}(\mathbb{F}_q)[p^{-1}]\cong(\pi^s_n\oplus\pi^s_{n+1})[p^{-1}]$ for $0\le n\le18$; $\pi_{4,0}(\mathbb{F}_q)[p^{-1}]=0$; $\ell=2$ by Props 7.15, 7.18, odd $\ell$ in Wilson's thesis [52]; $n=0$ by Morel and $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ (Scharlau) | `wilson_ostvaer_fq_weight_zero` |
+| WØ v2 | Remark 1.4 (p. 3); p. 8 before Corollary 2.14 | Morel's published proof of connectivity holds for infinite fields; Panin's argument for finite fields is private; the results over $\mathbb{F}_q$ are stated under the assumption (or hold for $\widetilde{\mathbb{F}}_q$) | why `wilson_ostvaer_fq_weight_zero` cites Hogadi–Kulkarni and Druzhinin (K-07) for the assumption over $\mathbb{F}_q$ |
+| WØ v2 | Corollary 2.14 (p. 8) | where connectivity holds, $\mathbb{1}$ is $(-1)$-connected: $\pi_{s,w}(F)=0$ for $s-w<0$ | the assumption behind `wilson_ostvaer_fq_weight_zero` (the atlas's rule `motivic_stable_vanishing`) |
+| WØ v2 | Proposition 5.14 (pp. 15–16) | $F$ of characteristic $p$, finite mod-$\ell$ cohomological dimension, finite-dimensional $H^{s,w}(F;\mathbb{Z}/\ell)$, a vanishing line (finite or algebraically closed $F$): the $\ell$-primary part of $\pi_{s,w}(F)$ is finite for $s>w\ge0$, $\ell\neq p$ (uses connectivity) | `wilson_ostvaer_fq_weight_zero` (sketch) |
+| WØ v2 | Lemma 7.14 (p. 25) | $q$ odd: $\pi_{0,0}(\mathbb{F}_q)\cong\pi^s_0\oplus\pi^s_1$, from Morel's $\pi_{0,0}=\mathrm{GW}$ and Scharlau's $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ | statement of `wilson_ostvaer_fq_weight_zero` ($n=0$ excluded); a locator for the GW evaluation at $\mathbb{F}_q$ (notes) |
+| WØ v2 | Proposition 7.15 and proof (pp. 25–26) | $q\equiv1\bmod4$, $0\le n\le18$: $\hat\pi_{n,0}(\mathbb{F}_q)\cong\hat\pi^s_n\oplus\hat\pi^s_{n+1}$; no hidden $2$-extensions for $0<n\le18$ | `wilson_ostvaer_fq_weight_zero` |
+| WØ v2 | Proposition 7.18 and proof (p. 28) | $q\equiv3\bmod4$, $0\le n\le18$: the same | `wilson_ostvaer_fq_weight_zero` |
+| WØ v2 | Proposition 7.16 and proof (pp. 26–27); Introduction (p. 3) | $q\equiv1\bmod4$: $\hat\pi_{19,0}(\mathbb{F}_q)\cong(\mathbb{Z}/8\oplus\mathbb{Z}/2)\oplus\mathbb{Z}/4$, $\hat\pi_{20,0}(\mathbb{F}_q)\cong\mathbb{Z}/8\oplus\mathbb{Z}/2$; $d_2([\tau g])=0$ for $q\equiv1\bmod8$, $=uh_0h_2e_0$ for $q\equiv5\bmod8$; hidden extension in stem 20; the pattern of Theorem 1.3 "does not hold in general" | statement of `wilson_ostvaer_fq_weight_zero`; entries `wo_pi_19_0_fq_1mod4`, `wo_pi_20_0_fq_1mod4` |
+| WØ v2 | Remark 7.19 (p. 28); Introduction (p. 3) | $q\equiv3\bmod4$: whether $d_2([\tau^2g])=[\rho\tau g]$ or $0$ is unclear, and this alone obstructs $\hat\pi_{19,0}$, $\hat\pi_{20,0}$; left open | statements (stems 19, 20 open for $q\equiv3\bmod4$) |
+| WØ v2 | Corollary 6.8 (p. 18) | $(\pi^s_n)^\wedge_\ell$ is a summand of $\pi_{n,0}(\mathbb{F}_q)^\wedge_\ell$ for $n\ge0$, $\ell\neq p$ | entries `wo_pi_19_0_fq_1mod4`, `wo_pi_20_0_fq_1mod4` (statements) |
+| WØ v2 | Theorem 1.1, its proof, Corollary 1.2 (p. 2); Theorem 6.6, Corollary 6.7 (pp. 17–18) | $\overline{F}$ algebraically closed of characteristic $p$: $\pi_{s,w}(\overline{F})[p^{-1}]\cong\pi_{s,w}(\mathbb{C})[p^{-1}]$ for $s\ge w\ge0$ or $s<w$; $\mathbb{L}c\colon\pi^s_n[p^{-1}]\to\pi_{n,0}(\overline{F})[p^{-1}]$ an isomorphism for $n\ge0$; $\ell$-complete versions for $\ell\neq p$. The printed proof of Theorem 1.1 refers to "theorem 1.3" for $s>w\ge0$; the argument covering all such $(s,w)$ is Theorem 6.6 with Proposition 5.14 | `wo_weight_zero_alg_closed_char_p` |
+
+The values $\pi^s_n\oplus\pi^s_{n+1}$ and the $2$-completions $\hat\pi^s_{19}=\mathbb{Z}/8\oplus\mathbb{Z}/2$, $\hat\pi^s_{20}=\mathbb{Z}/8$,
+$\hat\pi^s_{21}=(\mathbb{Z}/2)^2$ named in the statements are the atlas's (`toda_stable_stems`, `iwx_stable_stems_20_21`),
+not read in this paper. Not read: Wilson's thesis (the odd-primary half of Theorem 1.3), Scharlau, Morel's connectivity paper,
+the Ext charts (§7.1–7.3, §8).
