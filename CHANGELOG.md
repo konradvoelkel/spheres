@@ -53,6 +53,10 @@
 - Błaszczyk–Marzantowicz–Singh (arXiv 1704.01656v2), Theorem 3.1 once more: the $C_2$ fixed point map
   $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$ is an isomorphism for $a<p$ and onto for $a=p$ (relative equivariant obstruction
   theory), and $\pi^{C_2}_{a,b}(S^{q\sigma})=0$ for $a>b$ when $b=0$ or $a<q$. 38 more cells of the $C_2$ unstable grid (432 to 470).
+- Asok–Bachmann–Hopkins, *On P¹-stabilization in unstable motivic homotopy theory* (arXiv 2306.04631v3, Theorem 6.3.3): the
+  first map rules on $\mathbb{P}^1$-stabilization. Over a field of characteristic $0$, for $p-q\geq2$ and $q\geq2$,
+  $\pi_{a,b}(S^{p,q})\to\pi_{a-p,b-q}(\mathbb{1})$ is an isomorphism for Milnor–Witt stem $m\leq\min(p-q,q)-2$ and onto one stem
+  higher (`abh_p1_freudenthal_iso`, `abh_p1_freudenthal_edge`); 211 unstable cells now carry the stable value.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

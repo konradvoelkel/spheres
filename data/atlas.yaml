@@ -1845,6 +1845,79 @@ map_rules:
       date: '2026-12-04'
       note: The application to representation spheres is the atlas's, as the sketch says; tom Dieck, quoted by the source, was not read.
     added: '2026-12-04'
+  - id: abh_p1_freudenthal_iso
+    title: $\mathbb{P}^1$-Freudenthal suspension, stable range
+    map: stab_motivic
+    where: s >= 2 and w >= 2 and m <= s - 2 and m <= w - 2
+    property: iso
+    base: {id: char0_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field of characteristic $0$, for $p-q\geq2$ and $q\geq2$, $\mathbb{P}^1$-stabilization
+      $\pi_{a,b}(S^{p,q})\to\pi_{a-p,b-q}(\mathbb{1})$ is an isomorphism of sheaves for
+      $a-b\leq\min(2(p-q)-2,\,p-2)$, that is for Milnor–Witt stem $m\leq\min(p-q,q)-2$. So on such a sphere the
+      unstable sheaf equals the stable one up to $m=p-q-2$ when $q\geq p-q$, and up to $m=q-2$ otherwise. For example
+      $\pi_{d+j,j}(\mathbb{A}^d\smallsetminus0)\cong\pi_{1+j-d,j-d}(\mathbb{1})$ for $d\geq4$ (the first stem,
+      Asok–Bachmann–Hopkins' Theorem 7.2.1). The hypothesis $q\geq2$ cannot simply be dropped: for $q=0$ the map
+      $\pi_n(S^n)=\mathbb{Z}\to\GW$ is not an isomorphism.
+    sketch: >-
+      Theorem 6.3.3 puts the fibre of $X\to QX$ for $X$ weakly $S^{p,q}$-cellular in $O(S^{c,2q})$ with
+      $c=\min(2p-1,p+2q-1)$, so (Lemma 3.1.19) the fibre is $(c-2q-1)$-connected, and by Morel's
+      $\pi_i(\Omega^{1,1}\mathcal{X})\cong\pi_i(\mathcal{X})_{-1}$ all its contractions are too. The long exact sequence
+      of $\Omega^{b,b}$ of the fibre sequence gives the isomorphism for $a-b\leq c-2q-1$, and
+      $\pi_{a,b}(QS^{p,q})=\pi_{a-p,b-q}(\mathbb{1})$ by adjunction. These two steps are the atlas's.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+      - {id: contractions, role: contributory}
+      - {id: unstable_connectivity, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 6.3.3 (v3, p. 67)', note: 'for X ∈ O(S^{p,q}), p ≥ q ≥ 2, p − q ≥ 2: fib(X → Ω^{2i,i}Σ^{2i,i}X) and fib(X → QX) lie in O(S^{a,2q}), a = min(2p − 1, p + 2q − 1)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 6.3.1 (v3, p. 67); Theorem 1 (p. 3)', note: 'hypotheses: k perfect of characteristic exponent p with π_*(X) uniquely p-divisible; for spheres this is characteristic 0 (Theorem 1)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Lemma 3.1.19 (v3, p. 30)', note: 'a pointed connected X ∈ O(S^{p,q}) is (p − q − 1)-connected'}
+      - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'π_i(Ω^{1,1}X) ≅ π_i(X)_{−1} for X pointed connected (quoting Morel 2012, Theorem 6.13)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Remark 6.3.2 (v3, p. 67)', note: 'without a hypothesis on the weight the statement is false: π_n(S^n) → π_n(S^{n+1,1}) is Z → GW'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Theorem 6.3.3 states a weak-cellular estimate, not a range; the translation into homotopy sheaves (connectivity of
+        the fibre by Lemma 3.1.19, of its contractions by 2.1.10, the long exact sequence, and
+        π_{a,b}(Ω^∞Σ^∞S^{p,q}) = π_{a−p,b−q}(1)) is the atlas's. The fibre is connected because S^{p,q} and its
+        stabilization are simply connected for p − q ≥ 2. Q is read as Ω^∞Σ^∞ = colim_i Ω^{2i,i}Σ^{2i,i} ("the second
+        statement follows from the first"); the symbol is not defined on the pages read. Theorem 6.3.3 omits the field
+        hypotheses of Theorem 6.3.1 on which it rests; the rule takes them from there.
+    added: '2026-12-04'
+  - id: abh_p1_freudenthal_edge
+    title: $\mathbb{P}^1$-Freudenthal suspension, edge of the stable range
+    map: stab_motivic
+    where: s >= 2 and w >= 2 and ((s <= w and m == s - 1) or (w < s and m == w - 1))
+    property: surjective
+    base: {id: char0_field}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field of characteristic $0$, for $p-q\geq2$ and $q\geq2$, $\mathbb{P}^1$-stabilization
+      $\pi_{a,b}(S^{p,q})\to\pi_{a-p,b-q}(\mathbb{1})$ is an epimorphism of sheaves for
+      $a-b=\min(2(p-q)-2,\,p-2)+1$, that is for Milnor–Witt stem $m=\min(p-q,q)-1$, one stem above the range of
+      `abh_p1_freudenthal_iso`.
+    sketch: >-
+      As for `abh_p1_freudenthal_iso`: the fibre of $S^{p,q}\to QS^{p,q}$ is $(c-2q-1)$-connected with
+      $c=\min(2p-1,p+2q-1)$, so the map on $\pi_{a,b}$ is onto for $a-b=c-2q$.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 6.3.3 (v3, p. 67)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Lemma 3.1.19 (v3, p. 30)'}
+      - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'as for abh_p1_freudenthal_iso: the translation of the weak-cellular estimate into homotopy sheaves is the atlas''s.'
+    added: '2026-12-04'
 families:
   - id: morel_line
     atlas: motivic_unstable

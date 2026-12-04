@@ -545,3 +545,47 @@ The atlas's own steps: the relative cell structure of $(S^{a,b},S^{a-b})$; with 
 fixed sphere is the fixed point map; for $p=q$, $\pi_{a-b}(S^0)=0$ when $a-b\ge1$.
 
 Nothing further entered from Błaszczyk–Marzantowicz–Singh beyond D-06's list.
+
+## Log, 2026-12-04 (Claude, Asok–Bachmann–Hopkins: the P¹-Freudenthal range, lane E)
+
+Read as arXiv 2306.04631v3 (23 Jan 2026), on the rendered PDF pages 3, 5, 8, 30–31, 67–68 and 70 (printed and PDF page
+numbers agree). $S^{p,q}:=S^{p-q}\wedge\mathbb{G}_m^{\wedge q}$ as in the atlas (p. 5); $\Sigma^{p,q}$ is $S^{p,q}\wedge-$,
+$\Omega^{p,q}=\underline{\mathrm{Map}}_*(S^{p,q},-)$, and $\mathrm{SH}(k)$ is $\mathrm{Spc}(k)_*$ with $S^{2,1}$ inverted, with
+$\Sigma^\infty\dashv\Omega^\infty$ (p. 5).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Bachmann–Hopkins (arXiv 2306.04631v3) | Theorem 1 and Remark 2 (p. 3) | char $0$: for $\mathcal{X}\in O(S^{p,q})$, $p-q\geq2$, $q\geq2$, the fibre of $\mathcal{X}\to\Omega^{2,1}\Sigma^{2,1}\mathcal{X}$ lies in $O(S^{a,2q})$, $a=\min(2p-1,p+2q-1)$; char $p>0$ only after inverting $p$; $q\geq1$ would follow from unpublished results of Morel | `abh_p1_freudenthal_iso`, `abh_p1_freudenthal_edge` |
+| ABH v3 | Theorem 6.3.1 (p. 67) | $k$ perfect of characteristic exponent $p$, $\mathcal{X}\in O(S^{m,n})$, $m-n\geq2$, $n\geq2$, $\pi_*(\mathcal{X})$ uniquely $p$-divisible: $\mathrm{fib}(s_{\mathcal{X}})\in O(S^{a,2n})$, $a=\min(2m-1,m+2n-1)$ | both rules (hypotheses) |
+| ABH v3 | Theorem 6.3.3 (p. 67) and its proof (p. 68) | $\mathcal{X}\in O(S^{p,q})$, $p\geq q\geq2$, $p-q\geq2$: $\mathrm{fib}(\mathcal{X}\to\Omega^{2i,i}\Sigma^{2i,i}\mathcal{X})$ and $\mathrm{fib}(\mathcal{X}\to Q\mathcal{X})$ lie in $O(S^{a,2q})$, same $a$; "the second statement follows from the first" | both rules |
+| ABH v3 | Remark 6.3.2 (p. 67) | without a hypothesis on the weight the theorem is false: $\pi_n(S^n)\to\pi_n(S^{n+1,1})$ is $\mathbb{Z}\to\GW$ | `abh_p1_freudenthal_iso` (statement) |
+| ABH v3 | Lemma 3.1.19 (p. 30); Corollary 3.1.21 (p. 31) | a pointed connected $\mathcal{X}\in O(S^{p,q})$ is $(p-q-1)$-connected; $S^{p,q}$-null iff $\pi_i(\mathcal{X})_{-q}=0$ for $i\geq p-q$ | both rules |
+| ABH v3 | 2.1.10 (p. 8) | for $\mathcal{X}$ pointed connected, $\pi_i(\Omega^{1,1}\mathcal{X})\cong\pi_i(\mathcal{X})_{-1}$ (quoting Morel's Theorem 6.13); contraction preserves exact sequences | both rules |
+| ABH v3 | p. 3, before Theorem 1 | $O(A)$ contains $A\wedge X_+$ for $X$ smooth (so $S^{p,q}\in O(S^{p,q})$); $O(S^{n+1,0})$ is the class of $n$-connected spaces | both rules |
+| ABH v3 | Theorem 7.2.1 (p. 70) | char $0$, $d\geq4$: $0\to\KM_{d+2-j}/24\to\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$, proof "combine Theorem 6.2.1 with [RSØ19, Theorem 5.5]" | cross-check of the range: $m=1$ on $S^{2d-1,d}$ is inside it exactly for $d\geq4$ |
+
+The atlas's own steps (in both rules' verification notes): for $X=S^{p,q}$, $s=p-q\geq2$, $q\geq2$, the fibre $F$ of
+$X\to QX$ is connected ($X$ and $QX=\mathrm{colim}_i\,\Omega^{2i,i}\Sigma^{2i,i}X$ are simply connected) and lies in
+$O(S^{c,2q})$, $c=\min(2p-1,p+2q-1)$, so it is $(c-2q-1)$-connected, $c-2q-1=\min(2s-2,\,p-2)$; by 2.1.10 so is every
+$\Omega^{b,b}F$. The long exact sequence of $\Omega^{b,b}F\to\Omega^{b,b}X\to\Omega^{b,b}QX$ gives an isomorphism on
+$\pi_{a,b}$ for $a-b\leq\min(2s-2,p-2)$ and an epimorphism one degree higher, and
+$\pi_{a,b}(\Omega^\infty\Sigma^\infty S^{p,q})=\pi_{a-p,b-q}(\mathbb{1})$ by adjunction. In the atlas's coordinates
+($s=p-q$, $w=q$, Milnor–Witt stem $m=(a-b)-s$): iso for $m\leq\min(s,w)-2$, onto for $m=\min(s,w)-1$. $Q$ is not
+defined on the pages read; it is read as $\Omega^\infty\Sigma^\infty$. Theorem 6.3.3 does not repeat the field hypotheses
+of Theorem 6.3.1; the rules take them from there (characteristic $0$, since the homotopy of a sphere is not uniquely
+$p$-divisible).
+
+Checked on the scratch bundle by hand (the validator's W065 compares only concrete sections): every cell in the new range
+that already held a value agrees with its stable cell at sheaf level. On the edge, `aww_a3_witt_line` ($\W$ at
+$\pi_{9,6}$, $\pi_{10,7}$ of $\mathbb{A}^3\smallsetminus0$) maps onto the stable $0$ of `rso_first_stem_vanishing`, and the
+rational classes of `aww_rational_hopf` on $S^{8,4}$, $S^{10,6}$ sit exactly at the edge $m=3$, as Hopf's classes do
+classically; neither is a conflict.
+
+Not entered from Asok–Bachmann–Hopkins (P¹-stabilization): the positive-characteristic form of Theorems 1 and 6.3.1 (only
+for uniquely $p$-divisible homotopy; spheres are not, and the atlas has no $p$-inverted cells); the weight $q=1$ (Remarks 2,
+2.2.33, 6.3.2: conditional on unpublished results of Morel); the first statement of Theorem 6.3.3 as a rule between unstable
+spheres ($\pi_{a,b}(S^{p,q})\cong\pi_{a+2i,b+i}(S^{p+2i,q+i})$: an isomorphism with shifted indices, which no rule kind can
+hold; inside the range it follows from the stable rule); Proposition 4.3.3 (the weak-cellular form of Morel's
+$S^1$-Freudenthal theorem, likewise shifted); Theorem 7.2.2(1) (an isomorphism between cells of two spheres; printed for
+$d\geq0$ although $S^{2d-1,d}$ needs $d\geq1$) and (2) (the cokernel "$/h^{(1+(-1)^{d+1})/2}$" is ambiguous for $d$ even);
+Theorems 3 / 7.1.1 (Murthy's conjecture: vector bundles, not cells); §§2–5 (foundations and tools).

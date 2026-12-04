@@ -171,4 +171,24 @@ theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ 
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_underlying_edge
 
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:6f805d59878fcbfd
+/-- Atlas map rule `abh_p1_freudenthal_edge`: surjective for stab_motivic.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ ((p - q ≤ q ∧ (a - p) - (b - q) = (p - q) - 1) ∨ (q < p - q ∧ (a - p) - (b - q) = q - 1))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Surjective (AtlasMap "stab_motivic" ((UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat).sections) ((StablePi k (-p + a) (-q + b)).sections)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_p1_freudenthal_edge
+
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_iso  sha256:9e4a6b66a26bc66b
+/-- Atlas map rule `abh_p1_freudenthal_iso`: iso for stab_motivic.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ (a - p) - (b - q) ≤ (p - q) - 2 ∧ (a - p) - (b - q) ≤ q - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Bijective (AtlasMap "stab_motivic" ((UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat).sections) ((StablePi k (-p + a) (-q + b)).sections)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_p1_freudenthal_iso
+
 end MotivicAtlas.Maps
