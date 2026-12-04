@@ -761,4 +761,2224 @@ theorem toda_unstable_table.n8_i9 :
   sorry
 -- ATLAS-STUB-END: toda_unstable_table.n8_i9
 
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i11  sha256:59ebcad9e68db431
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i11`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i11 :
+    Nonempty (Additive (SpherePi 10 11) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i11
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i12  sha256:21063b341879828c
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i12`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i12 :
+    Nonempty (Additive (SpherePi 10 12) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i12
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i13  sha256:e2558ed2fbf40d22
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i13 :
+    Nonempty (Additive (SpherePi 10 13) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i14  sha256:fa4c38e6b6f55334
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i14 :
+    Nonempty (Additive (SpherePi 10 14) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i15  sha256:9b13d264d856eaac
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i15 :
+    Nonempty (Additive (SpherePi 10 15) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i16  sha256:e9cbf2076db6c58e
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i16 :
+    Nonempty (Additive (SpherePi 10 16) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i17  sha256:6dc86fd2ff913a8a
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i17 :
+    Nonempty (Additive (SpherePi 10 17) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i18  sha256:32a05eed17d77492
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i18 :
+    Nonempty (Additive (SpherePi 10 18) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i19  sha256:5062d5ada4cc940b
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i19 :
+    Nonempty (Additive (SpherePi 10 19) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i20  sha256:bf695dc99499cd03
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i20 :
+    Nonempty (Additive (SpherePi 10 20) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i21  sha256:3230b531d152242f
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i21 :
+    Nonempty (Additive (SpherePi 10 21) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i22  sha256:488d247b2768dbc7
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i22 :
+    Nonempty (Additive (SpherePi 10 22) ≃+ ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i23  sha256:96fda7b3aecaba2d
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i23 :
+    Nonempty (Additive (SpherePi 10 23) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i24  sha256:48a0f12c86f5a723
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i24 :
+    Nonempty (Additive (SpherePi 10 24) ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i25  sha256:aded4ce17957bf4a
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i25 :
+    Nonempty (Additive (SpherePi 10 25) ≃+ ZMod 240 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i26  sha256:7dd4abf384e4c949
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i26 :
+    Nonempty (Additive (SpherePi 10 26) ≃+ ZMod 240 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i27  sha256:bc55b198f12e73b7
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i27 :
+    Nonempty (Additive (SpherePi 10 27) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i28  sha256:042761c7deaa251b
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i28 :
+    Nonempty (Additive (SpherePi 10 28) ≃+ ZMod 24 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n10_i29  sha256:5c08a0d20bffdf15
+/-- Atlas table cell `toda_1962_unstable_tables.n10_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n10_i29 :
+    Nonempty (Additive (SpherePi 10 29) ≃+ ZMod 264 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n10_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i12  sha256:5440cb790fcf7903
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i12`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i12 :
+    Nonempty (Additive (SpherePi 11 12) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i12
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i13  sha256:d90a2c91b28ee376
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i13 :
+    Nonempty (Additive (SpherePi 11 13) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i14  sha256:801086f80386a8e5
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i14 :
+    Nonempty (Additive (SpherePi 11 14) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i15  sha256:a8c2be79a9aeea47
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i15 :
+    Nonempty (Additive (SpherePi 11 15) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i16  sha256:e028eee7457c8fb1
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i16 :
+    Nonempty (Additive (SpherePi 11 16) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i17  sha256:33731fe971535561
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i17 :
+    Nonempty (Additive (SpherePi 11 17) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i18  sha256:959966463b14154b
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i18 :
+    Nonempty (Additive (SpherePi 11 18) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i19  sha256:14c1f981a9d6f372
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i19 :
+    Nonempty (Additive (SpherePi 11 19) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i20  sha256:440110e828fd7287
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i20 :
+    Nonempty (Additive (SpherePi 11 20) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i21  sha256:bcb612e3f607eac4
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i21 :
+    Nonempty (Additive (SpherePi 11 21) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i22  sha256:f947562039ec0ee2
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i22 :
+    Nonempty (Additive (SpherePi 11 22) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i23  sha256:4cdc0a085f4eb835
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i23 :
+    Nonempty (Additive (SpherePi 11 23) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i24  sha256:5e0f6520d5c74028
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i24 :
+    Nonempty (Additive (SpherePi 11 24) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i25  sha256:0168729804fc4625
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i25 :
+    Nonempty (Additive (SpherePi 11 25) ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i26  sha256:42838ea6fba9f726
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i26 :
+    Nonempty (Additive (SpherePi 11 26) ≃+ ZMod 240 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i27  sha256:791bd3e893c2d765
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i27 :
+    Nonempty (Additive (SpherePi 11 27) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i28  sha256:b1232e564756ada2
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i28 :
+    Nonempty (Additive (SpherePi 11 28) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i29  sha256:c548f432d7b55eb9
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i29 :
+    Nonempty (Additive (SpherePi 11 29) ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n11_i30  sha256:cc4b7a0d9f9e787d
+/-- Atlas table cell `toda_1962_unstable_tables.n11_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n11_i30 :
+    Nonempty (Additive (SpherePi 11 30) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n11_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i23  sha256:6b9a0cef53868139
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i23 :
+    Nonempty (Additive (SpherePi 12 23) ≃+ ℤ × ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i24  sha256:5ba7e9b5cfc1986a
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i24 :
+    Nonempty (Additive (SpherePi 12 24) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i25  sha256:32ec99828112454f
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i25 :
+    Nonempty (Additive (SpherePi 12 25) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i26  sha256:4f65734eb696bf7e
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/48 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i26 :
+    Nonempty (Additive (SpherePi 12 26) ≃+ ZMod 48 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i27  sha256:6d46a9ae91d69538
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i27 :
+    Nonempty (Additive (SpherePi 12 27) ≃+ ZMod 240 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i28  sha256:330bfacb5c51d3f1
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i28 :
+    Nonempty (Additive (SpherePi 12 28) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i29  sha256:66d70ed04d77fdbe
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i29 :
+    Nonempty (Additive (SpherePi 12 29) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i30  sha256:1f4c25e50d173141
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/4 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i30 :
+    Nonempty (Additive (SpherePi 12 30) ≃+ ZMod 480 × ZMod 4 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n12_i31  sha256:6ef22ba3280d740f
+/-- Atlas table cell `toda_1962_unstable_tables.n12_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n12_i31 :
+    Nonempty (Additive (SpherePi 12 31) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n12_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i24  sha256:081e01685aad6182
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i24 :
+    Nonempty (Additive (SpherePi 13 24) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i25  sha256:09721ee0d2e2df22
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i25 :
+    Nonempty (Additive (SpherePi 13 25) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i26  sha256:c71591bd63dc9605
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i26 :
+    Nonempty (Additive (SpherePi 13 26) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i27  sha256:6953fb8391629a5c
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i27 :
+    Nonempty (Additive (SpherePi 13 27) ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i28  sha256:21304c622dd1a962
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i28 :
+    Nonempty (Additive (SpherePi 13 28) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i29  sha256:6cfa3307cf00f93d
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i29 :
+    Nonempty (Additive (SpherePi 13 29) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i30  sha256:bec1a402290fd413
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i30 :
+    Nonempty (Additive (SpherePi 13 30) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i31  sha256:1af07676dd3f6d5e
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i31 :
+    Nonempty (Additive (SpherePi 13 31) ≃+ ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n13_i32  sha256:64446e3365dadb86
+/-- Atlas table cell `toda_1962_unstable_tables.n13_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n13_i32 :
+    Nonempty (Additive (SpherePi 13 32) ≃+ ZMod 264 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n13_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i25  sha256:c2dae12a03018bf3
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i25 :
+    Nonempty (Additive (SpherePi 14 25) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i26  sha256:4e6de06911158fb5
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i26 :
+    Nonempty (Additive (SpherePi 14 26) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i27  sha256:d194bf5702bbfacf
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i27 :
+    Nonempty (Additive (SpherePi 14 27) ≃+ ℤ × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i28  sha256:501ef28c995c6123
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i28 :
+    Nonempty (Additive (SpherePi 14 28) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i29  sha256:8009f800e5f9aefa
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i29 :
+    Nonempty (Additive (SpherePi 14 29) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i30  sha256:5049514961ea6444
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i30 :
+    Nonempty (Additive (SpherePi 14 30) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i31  sha256:309f55aa07870f5e
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i31 :
+    Nonempty (Additive (SpherePi 14 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i32  sha256:067a174555843f5a
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i32 :
+    Nonempty (Additive (SpherePi 14 32) ≃+ ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n14_i33  sha256:7efd7b498a3a4a89
+/-- Atlas table cell `toda_1962_unstable_tables.n14_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n14_i33 :
+    Nonempty (Additive (SpherePi 14 33) ≃+ ZMod 264 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n14_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i26  sha256:fd6cc69997ccae6c
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i26 :
+    Nonempty (Additive (SpherePi 15 26) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i27  sha256:92602c1146e05742
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i27 :
+    Nonempty (Additive (SpherePi 15 27) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i28  sha256:200eb41ca92e6f50
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i28 :
+    Nonempty (Additive (SpherePi 15 28) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i29  sha256:e03eac0e01593bdc
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i29 :
+    Nonempty (Additive (SpherePi 15 29) ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i30  sha256:a08da3aa62d5903d
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i30 :
+    Nonempty (Additive (SpherePi 15 30) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i31  sha256:0e7d7d67287572c8
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i31 :
+    Nonempty (Additive (SpherePi 15 31) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i32  sha256:503e5279d9b0d59e
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i32 :
+    Nonempty (Additive (SpherePi 15 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i33  sha256:5c5e0f2973c29642
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i33 :
+    Nonempty (Additive (SpherePi 15 33) ≃+ ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n15_i34  sha256:11c37d5f221f2d23
+/-- Atlas table cell `toda_1962_unstable_tables.n15_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n15_i34 :
+    Nonempty (Additive (SpherePi 15 34) ≃+ ZMod 264 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n15_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i27  sha256:6d07f4bad2505fb8
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i27 :
+    Nonempty (Additive (SpherePi 16 27) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i28  sha256:02bcb6b3750f812e
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i28 :
+    Nonempty (Additive (SpherePi 16 28) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i29  sha256:efbf6eecea9e5dbb
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i29 :
+    Nonempty (Additive (SpherePi 16 29) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i30  sha256:24a7093dc38438aa
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i30 :
+    Nonempty (Additive (SpherePi 16 30) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i31  sha256:aa9366f78c2303d8
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i31 :
+    Nonempty (Additive (SpherePi 16 31) ≃+ ℤ × ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i32  sha256:287c97b1580e460a
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i32 :
+    Nonempty (Additive (SpherePi 16 32) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i33  sha256:5d88821ade35d162
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i33 :
+    Nonempty (Additive (SpherePi 16 33) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i34  sha256:7f80f2b97966e787
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/8 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i34 :
+    Nonempty (Additive (SpherePi 16 34) ≃+ ZMod 24 × ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n16_i35  sha256:0fe49976ba5d3532
+/-- Atlas table cell `toda_1962_unstable_tables.n16_i35`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n16_i35 :
+    Nonempty (Additive (SpherePi 16 35) ≃+ ZMod 264 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n16_i35
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i28  sha256:9323a645a2f07f42
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i28 :
+    Nonempty (Additive (SpherePi 17 28) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i28
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i29  sha256:85580dd55d65ed8a
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i29 :
+    Nonempty (Additive (SpherePi 17 29) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i30  sha256:d3664221cc8a2a8f
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i30 :
+    Nonempty (Additive (SpherePi 17 30) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i31  sha256:9741dec0c194d2b8
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i31 :
+    Nonempty (Additive (SpherePi 17 31) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i32  sha256:4d6325c702eb5984
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i32 :
+    Nonempty (Additive (SpherePi 17 32) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i33  sha256:6f7e23ca8422f68d
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i33 :
+    Nonempty (Additive (SpherePi 17 33) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i34  sha256:b5e99a59695726df
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i34 :
+    Nonempty (Additive (SpherePi 17 34) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i35  sha256:af8cc6cdcd9fc45a
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i35`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i35 :
+    Nonempty (Additive (SpherePi 17 35) ≃+ ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i35
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n17_i36  sha256:102171c0aad63a91
+/-- Atlas table cell `toda_1962_unstable_tables.n17_i36`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n17_i36 :
+    Nonempty (Additive (SpherePi 17 36) ≃+ ZMod 264 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n17_i36
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i29  sha256:70310f7c726efe45
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i29`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i29 :
+    Nonempty (Additive (SpherePi 18 29) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i29
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i30  sha256:a7747e0e81ca8fac
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i30 :
+    Nonempty (Additive (SpherePi 18 30) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i31  sha256:33c4e33f4fea1423
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i31 :
+    Nonempty (Additive (SpherePi 18 31) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i32  sha256:088f12f23cc8d43b
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i32 :
+    Nonempty (Additive (SpherePi 18 32) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i33  sha256:a36e55ebc93b2714
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i33 :
+    Nonempty (Additive (SpherePi 18 33) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i34  sha256:74729905581f827a
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i34 :
+    Nonempty (Additive (SpherePi 18 34) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i35  sha256:f505a65b61486333
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i35`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i35 :
+    Nonempty (Additive (SpherePi 18 35) ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i35
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i36  sha256:c026a55609fed8c5
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i36`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i36 :
+    Nonempty (Additive (SpherePi 18 36) ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i36
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n18_i37  sha256:e4157b05ec6989a5
+/-- Atlas table cell `toda_1962_unstable_tables.n18_i37`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n18_i37 :
+    Nonempty (Additive (SpherePi 18 37) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n18_i37
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i30  sha256:c258dcfe69e24e66
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i30`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i30 :
+    Nonempty (Additive (SpherePi 19 30) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i30
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i31  sha256:d552dcc24412b2e8
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i31 :
+    Nonempty (Additive (SpherePi 19 31) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i32  sha256:822a2468ed4d6863
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i32 :
+    Nonempty (Additive (SpherePi 19 32) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i33  sha256:482105b59cd9bcaf
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i33 :
+    Nonempty (Additive (SpherePi 19 33) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i34  sha256:89411f0e920844fe
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i34 :
+    Nonempty (Additive (SpherePi 19 34) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i35  sha256:021d402d23c87d42
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i35`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i35 :
+    Nonempty (Additive (SpherePi 19 35) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i35
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i36  sha256:2de177ebbf48108d
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i36`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i36 :
+    Nonempty (Additive (SpherePi 19 36) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i36
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i37  sha256:54049dab5207dc19
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i37`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i37 :
+    Nonempty (Additive (SpherePi 19 37) ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i37
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n19_i38  sha256:e82a115b3f153cd0
+/-- Atlas table cell `toda_1962_unstable_tables.n19_i38`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n19_i38 :
+    Nonempty (Additive (SpherePi 19 38) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n19_i38
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i31  sha256:a3d3d159e9f372d1
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i31`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i31 :
+    Nonempty (Additive (SpherePi 20 31) ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i31
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i32  sha256:a74177e189bd0651
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i32`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i32 :
+    Nonempty (Additive (SpherePi 20 32) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i32
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i33  sha256:4e92d5309097f1c0
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i33`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i33 :
+    Nonempty (Additive (SpherePi 20 33) ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i33
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i34  sha256:61ad09ffa5bbc18b
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i34`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i34 :
+    Nonempty (Additive (SpherePi 20 34) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i34
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i35  sha256:d0316aee1ddc8abf
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i35`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i35 :
+    Nonempty (Additive (SpherePi 20 35) ≃+ ZMod 480 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i35
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i36  sha256:7646b123cec6c93c
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i36`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i36 :
+    Nonempty (Additive (SpherePi 20 36) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i36
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i37  sha256:8cb94209f46529ad
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i37`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i37 :
+    Nonempty (Additive (SpherePi 20 37) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i37
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i38  sha256:6d56f47e09a80064
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i38`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i38 :
+    Nonempty (Additive (SpherePi 20 38) ≃+ ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i38
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n20_i39  sha256:419a114d097789d7
+/-- Atlas table cell `toda_1962_unstable_tables.n20_i39`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n20_i39 :
+    Nonempty (Additive (SpherePi 20 39) ≃+ ℤ × ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n20_i39
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i13  sha256:d5697637eb5dc0f0
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i13 :
+    Nonempty (Additive (SpherePi 2 13) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i14  sha256:912865fa3b2d0ae1
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/84 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i14 :
+    Nonempty (Additive (SpherePi 2 14) ≃+ ZMod 84 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i15  sha256:a6b0293412084ad7
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i15 :
+    Nonempty (Additive (SpherePi 2 15) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i16  sha256:31cd53bf044c7896
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i16 :
+    Nonempty (Additive (SpherePi 2 16) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i17  sha256:4a46d5f05dcb0152
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i17 :
+    Nonempty (Additive (SpherePi 2 17) ≃+ ZMod 30) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i18  sha256:1505da9ac1fcab78
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i18 :
+    Nonempty (Additive (SpherePi 2 18) ≃+ ZMod 30) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i19  sha256:f6378e0789544016
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i19 :
+    Nonempty (Additive (SpherePi 2 19) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i20  sha256:5138f8664bcdef4b
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i20 :
+    Nonempty (Additive (SpherePi 2 20) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n2_i21  sha256:83fa6b576e5b3257
+/-- Atlas table cell `toda_1962_unstable_tables.n2_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n2_i21 :
+    Nonempty (Additive (SpherePi 2 21) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n2_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i13  sha256:0434f804ed9ab50c
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i13 :
+    Nonempty (Additive (SpherePi 3 13) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i14  sha256:ad9df9c57acd9a0d
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/84 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i14 :
+    Nonempty (Additive (SpherePi 3 14) ≃+ ZMod 84 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i15  sha256:14a89a7c17ab7fa9
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i15 :
+    Nonempty (Additive (SpherePi 3 15) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i16  sha256:c31a783faa9d7e2b
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i16 :
+    Nonempty (Additive (SpherePi 3 16) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i17  sha256:327359587a48a335
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i17 :
+    Nonempty (Additive (SpherePi 3 17) ≃+ ZMod 30) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i18  sha256:3e8ae35418557bac
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i18 :
+    Nonempty (Additive (SpherePi 3 18) ≃+ ZMod 30) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i19  sha256:d60547fb2971d168
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i19 :
+    Nonempty (Additive (SpherePi 3 19) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i20  sha256:cfd955dab5d84e93
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i20 :
+    Nonempty (Additive (SpherePi 3 20) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i21  sha256:3cf6bf08bd0004a4
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i21 :
+    Nonempty (Additive (SpherePi 3 21) ≃+ ZMod 12 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n3_i22  sha256:b9d37de5821afb51
+/-- Atlas table cell `toda_1962_unstable_tables.n3_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/132 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n3_i22 :
+    Nonempty (Additive (SpherePi 3 22) ≃+ ZMod 132 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n3_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i13  sha256:dd88b849b126c034
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i13 :
+    Nonempty (Additive (SpherePi 4 13) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i14  sha256:315c8c3b821d00f8
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120 + Z/12 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i14 :
+    Nonempty (Additive (SpherePi 4 14) ≃+ ZMod 120 × ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i15  sha256:5ae72e55e1f107c5
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/84 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i15 :
+    Nonempty (Additive (SpherePi 4 15) ≃+ ZMod 84 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i16  sha256:75e4383704234126
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i16 :
+    Nonempty (Additive (SpherePi 4 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i17  sha256:d8d55b345c951d6e
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i17 :
+    Nonempty (Additive (SpherePi 4 17) ≃+ ZMod 24 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i18  sha256:b87bcccc8bc28f1c
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2520 + Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i18 :
+    Nonempty (Additive (SpherePi 4 18) ≃+ ZMod 2520 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i19  sha256:08a3ebedea156f23
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i19 :
+    Nonempty (Additive (SpherePi 4 19) ≃+ ZMod 30) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i20  sha256:6feb932697ee9d2c
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i20 :
+    Nonempty (Additive (SpherePi 4 20) ≃+ ZMod 6 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i21  sha256:110d62ae86a27b88
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/12 + Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i21 :
+    Nonempty (Additive (SpherePi 4 21) ≃+ ZMod 24 × ZMod 12 × ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i22  sha256:d5039d4c2e231bb8
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120 + Z/12 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i22 :
+    Nonempty (Additive (SpherePi 4 22) ≃+ ZMod 120 × ZMod 12 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n4_i23  sha256:dd169ed7819a6bb8
+/-- Atlas table cell `toda_1962_unstable_tables.n4_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/132 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n4_i23 :
+    Nonempty (Additive (SpherePi 4 23) ≃+ ZMod 132 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n4_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i13  sha256:351bf75506d3ef02
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i13 :
+    Nonempty (Additive (SpherePi 5 13) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i14  sha256:b135240befbe37c5
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i14 :
+    Nonempty (Additive (SpherePi 5 14) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i15  sha256:803f812880adda1c
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/72 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i15 :
+    Nonempty (Additive (SpherePi 5 15) ≃+ ZMod 72 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i16  sha256:5c75656d01ee8091
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i16 :
+    Nonempty (Additive (SpherePi 5 16) ≃+ ZMod 504 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i17  sha256:e6954539f365db00
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i17 :
+    Nonempty (Additive (SpherePi 5 17) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i18  sha256:422e0dec5b25b4f3
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i18 :
+    Nonempty (Additive (SpherePi 5 18) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i19  sha256:885a2337978ec7d7
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i19 :
+    Nonempty (Additive (SpherePi 5 19) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i20  sha256:2bf3751b1d50d877
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/30 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i20 :
+    Nonempty (Additive (SpherePi 5 20) ≃+ ZMod 30 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i21  sha256:3a8b7d2cd162b7f4
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i21 :
+    Nonempty (Additive (SpherePi 5 21) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i22  sha256:886ed69f9fa739d9
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i22 :
+    Nonempty (Additive (SpherePi 5 22) ≃+ ZMod 4 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i23  sha256:845a522f8a601187
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i23 :
+    Nonempty (Additive (SpherePi 5 23) ≃+ ZMod 24 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n5_i24  sha256:c7b52f6677894b2b
+/-- Atlas table cell `toda_1962_unstable_tables.n5_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n5_i24 :
+    Nonempty (Additive (SpherePi 5 24) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n5_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i13  sha256:feedae2b76005c3c
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/60. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i13 :
+    Nonempty (Additive (SpherePi 6 13) ≃+ ZMod 60) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i14  sha256:c5276747459837b7
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i14 :
+    Nonempty (Additive (SpherePi 6 14) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i15  sha256:d3b7c7a7123fd3e1
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i15 :
+    Nonempty (Additive (SpherePi 6 15) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i16  sha256:f45ab22761de1203
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/72 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i16 :
+    Nonempty (Additive (SpherePi 6 16) ≃+ ZMod 72 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i17  sha256:b73ad2c8df887e21
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i17 :
+    Nonempty (Additive (SpherePi 6 17) ≃+ ZMod 504 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i18  sha256:38726c3a366f9c16
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i18 :
+    Nonempty (Additive (SpherePi 6 18) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i19  sha256:cfdc1e332e1cf2ca
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i19 :
+    Nonempty (Additive (SpherePi 6 19) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i20  sha256:264b7e1dea809422
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/12 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i20 :
+    Nonempty (Additive (SpherePi 6 20) ≃+ ZMod 12 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i21  sha256:9ccc37b7eb49e025
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/60 + Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i21 :
+    Nonempty (Additive (SpherePi 6 21) ≃+ ZMod 60 × ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i22  sha256:cee45a2f1a39c660
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i22 :
+    Nonempty (Additive (SpherePi 6 22) ≃+ ZMod 504 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i23  sha256:b33ee784e7d9abf5
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i23 :
+    Nonempty (Additive (SpherePi 6 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i24  sha256:dbe20518e347368e
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i24 :
+    Nonempty (Additive (SpherePi 6 24) ≃+ ZMod 24 × ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n6_i25  sha256:7099a4d490d9df26
+/-- Atlas table cell `toda_1962_unstable_tables.n6_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/1056 + Z/8. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n6_i25 :
+    Nonempty (Additive (SpherePi 6 25) ≃+ ZMod 1056 × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n6_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i13  sha256:3b98da6d6efa7a14
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i13 :
+    Nonempty (Additive (SpherePi 7 13) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i14  sha256:88a7eaa10e7e74f3
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i14 :
+    Nonempty (Additive (SpherePi 7 14) ≃+ ZMod 120) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i15  sha256:b1e68cea203b3b26
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i15 :
+    Nonempty (Additive (SpherePi 7 15) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i16  sha256:2b88f342e01a0446
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i16 :
+    Nonempty (Additive (SpherePi 7 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i17  sha256:d948c870a72968d2
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i17 :
+    Nonempty (Additive (SpherePi 7 17) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i18  sha256:9c04eb2eff3c64e9
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i18 :
+    Nonempty (Additive (SpherePi 7 18) ≃+ ZMod 504 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i19  sha256:b2a1a1cee16b9865
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i19 :
+    Nonempty (Additive (SpherePi 7 19) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i20  sha256:4353fb85bec1d13c
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i20 :
+    Nonempty (Additive (SpherePi 7 20) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i21  sha256:105f79236547a545
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i21 :
+    Nonempty (Additive (SpherePi 7 21) ≃+ ZMod 24 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i22  sha256:0c3bee06651c9be3
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120 + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i22 :
+    Nonempty (Additive (SpherePi 7 22) ≃+ ZMod 120 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i23  sha256:dba296ee5bd06c01
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i23 :
+    Nonempty (Additive (SpherePi 7 23) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i24  sha256:c0b722819b979228
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i24 :
+    Nonempty (Additive (SpherePi 7 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i25  sha256:6aaf3c478900c1e0
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i25 :
+    Nonempty (Additive (SpherePi 7 25) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n7_i26  sha256:063607e38ed7329d
+/-- Atlas table cell `toda_1962_unstable_tables.n7_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n7_i26 :
+    Nonempty (Additive (SpherePi 7 26) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n7_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i13  sha256:2f6ddfdf2862ebb7
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i13 :
+    Nonempty (Additive (SpherePi 8 13) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i14  sha256:8d96e562962ddfab
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i14 :
+    Nonempty (Additive (SpherePi 8 14) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i15  sha256:6fae36a873e04073
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z + Z/120. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i15 :
+    Nonempty (Additive (SpherePi 8 15) ≃+ ℤ × ZMod 120) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i16  sha256:0f37da520fe8c256
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i16 :
+    Nonempty (Additive (SpherePi 8 16) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i17  sha256:bcd4ddf235b732fa
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i17 :
+    Nonempty (Additive (SpherePi 8 17) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i18  sha256:9c001c56bd4fb6c4
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i18 :
+    Nonempty (Additive (SpherePi 8 18) ≃+ ZMod 24 × ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i19  sha256:e65845725e3abf0f
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i19 :
+    Nonempty (Additive (SpherePi 8 19) ≃+ ZMod 504 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i20  sha256:42d6a2275af3449c
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i20 :
+    Nonempty (Additive (SpherePi 8 20) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i21  sha256:ce2892bcd5877a6f
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i21 :
+    Nonempty (Additive (SpherePi 8 21) ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i22  sha256:60189af872fd46f0
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/24 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i22 :
+    Nonempty (Additive (SpherePi 8 22) ≃+ ZMod 240 × ZMod 24 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i23  sha256:ff9af62ec75e5400
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/120 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i23 :
+    Nonempty (Additive (SpherePi 8 23) ≃+ ZMod 120 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i24  sha256:b9c05965adeb5885
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i24 :
+    Nonempty (Additive (SpherePi 8 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i25  sha256:585301c0f0696bca
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i25 :
+    Nonempty (Additive (SpherePi 8 25) ≃+ ZMod 6 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i26  sha256:684dbbc262534963
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i26 :
+    Nonempty (Additive (SpherePi 8 26) ≃+ ZMod 504 × ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n8_i27  sha256:372ca9ff45b1a792
+/-- Atlas table cell `toda_1962_unstable_tables.n8_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n8_i27 :
+    Nonempty (Additive (SpherePi 8 27) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n8_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i10  sha256:b9e108068fbb3d61
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i10`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i10 :
+    Nonempty (Additive (SpherePi 9 10) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i10
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i11  sha256:cfa197d00b0d192b
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i11`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i11 :
+    Nonempty (Additive (SpherePi 9 11) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i11
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i12  sha256:a59ca717b6d3af42
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i12`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i12 :
+    Nonempty (Additive (SpherePi 9 12) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i12
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i13  sha256:0ad7475c2f6896b1
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i13`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i13 :
+    Nonempty (Additive (SpherePi 9 13) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i13
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i14  sha256:cd666c27ddf22248
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i14`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i14 :
+    Nonempty (Additive (SpherePi 9 14) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i14
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i15  sha256:6aae899379c62f46
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i15`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i15 :
+    Nonempty (Additive (SpherePi 9 15) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i15
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i16  sha256:cbe3c17c153cef9c
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i16`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i16 :
+    Nonempty (Additive (SpherePi 9 16) ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i16
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i17  sha256:ba72b9b1f51df26a
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i17`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i17 :
+    Nonempty (Additive (SpherePi 9 17) ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i17
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i18  sha256:07d15aef707a70bd
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i18`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i18 :
+    Nonempty (Additive (SpherePi 9 18) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i18
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i19  sha256:cffc57b4e6857ffa
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i19`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i19 :
+    Nonempty (Additive (SpherePi 9 19) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i19
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i20  sha256:fb913ca2317b4bef
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i20`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i20 :
+    Nonempty (Additive (SpherePi 9 20) ≃+ ZMod 504 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i20
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i21  sha256:ef26f7bdfc9ef8b4
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i21`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i21 :
+    Nonempty (Additive (SpherePi 9 21) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i21
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i22  sha256:c049210ab490ba4e
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i22`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i22 :
+    Nonempty (Additive (SpherePi 9 22) ≃+ ZMod 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i22
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i23  sha256:dff5984e3c6413dd
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i23`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/16 + Z/4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i23 :
+    Nonempty (Additive (SpherePi 9 23) ≃+ ZMod 16 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i23
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i24  sha256:3ff4d8b2cdf262c0
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i24`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i24 :
+    Nonempty (Additive (SpherePi 9 24) ≃+ ZMod 240 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i24
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i25  sha256:81f34830fee1f135
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i25`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i25 :
+    Nonempty (Additive (SpherePi 9 25) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i25
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i26  sha256:90e8aea738ddf262
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i26`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i26 :
+    Nonempty (Additive (SpherePi 9 26) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i26
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i27  sha256:67d1946d47c92feb
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i27`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i27 :
+    Nonempty (Additive (SpherePi 9 27) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i27
+
+-- ATLAS-STUB-BEGIN: toda_1962_unstable_tables.n9_i28  sha256:2e5643466c7553f1
+/-- Atlas table cell `toda_1962_unstable_tables.n9_i28`: Homotopy groups of spheres up to the 19-stem, Toda's tables.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/264 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1962_unstable_tables/ -/
+theorem toda_1962_unstable_tables.n9_i28 :
+    Nonempty (Additive (SpherePi 9 28) ≃+ ZMod 264 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i28
+
 end MotivicAtlas.ClassicalUnstable

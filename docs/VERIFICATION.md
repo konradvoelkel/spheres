@@ -196,6 +196,10 @@ checked against the conventions.
 | Röndigs 2019 v1 | Theorem 2.5 (p. 4); (2.3) and the paragraph around it (p. 5) | $\pi_{1-(\star)}f_1\mathbb{1}\cong K^{MW}_{2+\star}\{\nu\}\oplus K^{MW}\{\eta_{top}\}/(\eta\nu,2\eta_{top},\eta^2\eta_{top}-12\nu)$ ($e$ inverted); $\pi_{1+w,w}f_1\mathbb{1}\to\pi_{1+w,w}\mathbb{1}$ iso for $w>-2$; $0\to K^M_2/24\to\pi_{1,0}\mathbb{1}\to\mathbb{Z}/2\oplus K^M_1/2\to0$, split as abelian groups, not as $K^{MW}_0$-modules | `motivic_stable_pi_1_0` |
 | Röndigs 2019 v1 | Theorem 2.7 (p. 5) | $K^{MW}_{4+\star}\{\nu^2\}/(\eta\nu^2,2\nu^2)\to\pi_{2-(\star)}\mathbb{1}$ injective, iso for $\star<-1$; $\pi_{2+w,w}\mathbb{1}=0$ for $w>4$; proof sketched, details deferred to RSØ | `rondigs_second_stem`, `rondigs_second_stem_vanishing`, `motivic_stable_pi_6_4` (added citation) |
 | Röndigs 2019 v1 | Proposition 4.1 and its proof, Examples 4.3, 4.4 (p. 7) | $\pi_{2,1}\mathbb{1}\cong K^M_0\{\eta\eta_{top}\}/2\oplus K^M_1\{\nu\}/24$; $\pi_{4,2}\cong K^M_2\{\nu^2\}/2$; $\pi_{5,3}=h^{1,1}\{\nu^2\}$; $\pi_{6,4}=\mathbb{Z}/2$; over $\mathbb{R}$, $\pi_{4,2}\mathbb{1}_{\mathbb{R}}=h^{2,2}\{\nu^2\}$ with unique nonzero element $\rho^2\nu^2$ | `motivic_stable_pi_2_1`, `rondigs_second_stem` |
+| Toda, *Composition Methods* (Annals of Math. Studies 49, 1962; scan of the reprint) | Ch. XIV, p. 186: notation and Table I | an integer $n$ is $\mathbb{Z}/n$, $\infty$ is $\mathbb{Z}$, $+$ the direct sum, $(2)^j$ is $(\mathbb{Z}/2)^j$; $\pi_{n+k}(S^n)$ for $k\le10$, $n=2..11$ and $n>k+1$; atlas cell $\pi_i(S^n)$ with $i=n+k$; "…" read as the row's stable value | `toda_1962_unstable_tables`; `toda_unstable_table` (all 49 cells with $n\ge2$ agree with Hatcher) |
+| Toda 1962 | Ch. XIV, p. 187: Table II | $\pi_{n+k}(S^n)$ for $k=11..19$, $n=2..11$; the column $n=2$ agrees with $n=3$, $k-1$ (Hopf) | `toda_1962_unstable_tables` |
+| Toda 1962 | Ch. XIV, p. 188: Table III | $\pi_{n+k}(S^n)$ for $k=11..19$, $n=12..20$ and $n>k+1$; the $\mathbb{Z}$ summand sits at $n=k+1$, $k$ odd | `toda_1962_unstable_tables` |
+| Toda 1962 | Ch. XIV, p. 189: $G_k$ with generators | $G_k$ for $k\le19$, $k\ne4,5,12$, as sums of cyclic groups of prime-power order, with generators $\iota,\eta,\eta^2,\nu,\alpha_1,\dots$; agrees with Hatcher's table on every $k$ | `toda_stable_stems` (citation, cell notes) |
 Not entered from Röndigs 2026: the results over $\mathbb{Z}_{(p)}$, $p>5$ (no such base), the $\eta$-inverted sphere
 (Theorem 5.7, Corollary 5.5, Lemma 5.6; no $\eta$-periodic atlas), purity (Corollary 5.10), the statements about $\mathbf{kq}$
 and $\mathbf{kw}$ alone (§4), and Remark 5.9 (an indication, not a theorem).
@@ -212,3 +216,8 @@ for $m\equiv1,2$ as a separate rule (it lies inside `oro_vanishing_nonreal` on e
 Not entered from Röndigs 2019: Toda brackets (Proposition 4.1), the $\mathrm{GW}$-action (Lemma 2.6), $\pi_{1,0}\mathbf{KQ}$
 (Proposition 2.4) and the Moore spectra themselves (§§3, 5, 6); $\pi_{4,2}\mathbb{1}_{\mathbb{R}}=\mathbb{Z}/2$ sits in the statement of
 `rondigs_second_stem`, because an entry over ℝ cannot yet be compared with the family's $\KM_2/2$ (W066).
+
+Not entered from Toda: the relations in secondary compositions defining $\bar\nu,\varepsilon,\mu,\dots$ (p. 189) and the
+multiplicative structure of $G=\bigoplus G_k$ (the theorem after p. 189, not read), the generators of the unstable groups
+(Chapters V–XIII, not read), and the cells $n=1$ or $k=0$, which Toda's tables do not contain. The cells beyond the printed
+columns follow from Freudenthal (`freudenthal_iso`) and are not repeated.

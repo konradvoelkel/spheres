@@ -27,7 +27,7 @@ atlases:
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
     bases: [integral]
-    display: {n_max: 10, k_min: -1, k_max: 13}
+    display: {n_max: 20, k_min: -1, k_max: 19}
   - id: classical_stable
     label: Classical, stable
     kind: classical_stable
@@ -730,6 +730,16 @@ references:
     venue: online book, version 2.2
     url: https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf
     note: Read as version 2.2 (November 2017); page numbers are the printed ones.
+  - id: Toda1962
+    type: book
+    authors: [Hirosi Toda]
+    title: Composition Methods in Homotopy Groups of Spheres
+    year: 1962
+    venue: Annals of Mathematics Studies, Princeton University Press
+    volume: '49'
+    note: >-
+      Read as a scan of the reprint (ISBN 9781400882625); page numbers are the printed ones. Chapter XIV
+      (pp. 186–189) tabulates $\pi_{n+k}(S^n)$ for $k\leq19$ and the stable groups $G_k$ with generators.
   - id: Baez2008Numbers
     type: misc
     authors: [John C. Baez]
@@ -1561,7 +1571,8 @@ tables:
     techniques: []
     citations:
       - {ref: Hatcher2002, locator: '§4.1, table on p. 339', note: 'extracted from [Toda 1962]'}
-    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Toda not read}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) the cells n ≥ 2, k ≥ 1 checked against Toda, Table I'}
     added: '2026-12-04'
     cells:
       - {target: {n: 1}, source: {i: 1}, value: {latex: '\mathbb{Z}', plain: Z}}
@@ -1639,6 +1650,251 @@ tables:
       - {target: {n: 8}, source: {i: 10}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
       - {target: {n: 8}, source: {i: 11}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
       - {target: {n: 8}, source: {i: 12}, value: {latex: '0', plain: '0'}}
+  - id: toda_1962_unstable_tables
+    atlas: classical_unstable
+    title: Homotopy groups of spheres up to the 19-stem, Toda's tables
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      $\pi_{n+k}(S^n)$ for $1\leq k\leq19$ and $2\leq n\leq11$ (Tables I and II) and for $11\leq k\leq19$,
+      $12\leq n\leq20$ (Table III), as printed by Toda. Toda writes $n$ for $\mathbb{Z}/n$, $\infty$ for
+      $\mathbb{Z}$, $+$ for the direct sum and $(2)^j$ for $(\mathbb{Z}/2)^j$; a cell printed "…" holds the stable
+      value of its row (column $n>k+1$), entered here as that value. Cells with $n\leq8$, $n+k\leq12$ are in
+      `toda_unstable_table` (from Hatcher) and agree with Toda; they are not repeated. Beyond the printed
+      columns, $\pi_{n+k}(S^n)$ is the stable group by Freudenthal.
+    techniques: []
+    citations:
+      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', note: 'k ≤ 10, n = 2..11; notation explained on the same page'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187', note: 'k = 11..19, n = 2..11'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table III, p. 188', note: 'k = 11..19, n = 12..20'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'each row read on the scanned page images (pp. 186–188) and re-read once before entry; index translation i = n + k'}
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 13}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 2}, source: {i: 14}, value: {latex: '\mathbb{Z}/84\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/84 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 16}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 2}, source: {i: 17}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 2}, source: {i: 18}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 2}, source: {i: 19}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 2}, source: {i: 20}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 2}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 13}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 3}, source: {i: 14}, value: {latex: '\mathbb{Z}/84\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/84 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 15}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 16}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 3}, source: {i: 17}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 3}, source: {i: 18}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 3}, source: {i: 19}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 3}, source: {i: 20}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 21}, value: {latex: '\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/12 + (Z/2)^2'}}
+      - {target: {n: 3}, source: {i: 22}, value: {latex: '\mathbb{Z}/132\oplus\mathbb{Z}/2', plain: 'Z/132 + Z/2'}}
+      - {target: {n: 4}, source: {i: 13}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 4}, source: {i: 14}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/12 + Z/2'}}
+      - {target: {n: 4}, source: {i: 15}, value: {latex: '\mathbb{Z}/84\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/84 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 4}, source: {i: 17}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 18}, value: {latex: '\mathbb{Z}/2520\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/2520 + Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 19}, value: {latex: '\mathbb{Z}/30', plain: 'Z/30'}}
+      - {target: {n: 4}, source: {i: 20}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/6 + Z/2'}}
+      - {target: {n: 4}, source: {i: 21}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + Z/12 + Z/4 + (Z/2)^2'}}
+      - {target: {n: 4}, source: {i: 22}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/12\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/120 + Z/12 + (Z/2)^5'}}
+      - {target: {n: 4}, source: {i: 23}, value: {latex: '\mathbb{Z}/132\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/132 + (Z/2)^5'}}
+      - {target: {n: 5}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 5}, source: {i: 14}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 5}, source: {i: 15}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/2', plain: 'Z/72 + Z/2'}}
+      - {target: {n: 5}, source: {i: 16}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/504 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 5}, source: {i: 18}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 5}, source: {i: 19}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 5}, source: {i: 20}, value: {latex: '\mathbb{Z}/30\oplus\mathbb{Z}/2', plain: 'Z/30 + Z/2'}}
+      - {target: {n: 5}, source: {i: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 22}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 23}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {n: 5}, source: {i: 24}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 6}, source: {i: 13}, value: {latex: '\mathbb{Z}/60', plain: 'Z/60'}}
+      - {target: {n: 6}, source: {i: 14}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 6}, source: {i: 15}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 6}, source: {i: 16}, value: {latex: '\mathbb{Z}/72\oplus\mathbb{Z}/2', plain: 'Z/72 + Z/2'}}
+      - {target: {n: 6}, source: {i: 17}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/4', plain: 'Z/504 + Z/4'}}
+      - {target: {n: 6}, source: {i: 18}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 6}, source: {i: 19}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 6}, source: {i: 20}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 6}, source: {i: 21}, value: {latex: '\mathbb{Z}/60\oplus\mathbb{Z}/6', plain: 'Z/60 + Z/6'}}
+      - {target: {n: 6}, source: {i: 22}, value: {latex: '\mathbb{Z}/504\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/504 + (Z/2)^2'}}
+      - {target: {n: 6}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 6}, source: {i: 24}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/6 + Z/2'}}
+      - {target: {n: 6}, source: {i: 25}, value: {latex: '\mathbb{Z}/1056\oplus\mathbb{Z}/8', plain: 'Z/1056 + Z/8'}}
+      - {target: {n: 7}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 7}, source: {i: 14}, value: {latex: '\mathbb{Z}/120', plain: 'Z/120'}}
+      - {target: {n: 7}, source: {i: 15}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 17}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 7}, source: {i: 18}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}}
+      - {target: {n: 7}, source: {i: 19}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 7}, source: {i: 20}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 7}, source: {i: 21}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {target: {n: 7}, source: {i: 22}, value: {latex: '\mathbb{Z}/120\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/120 + (Z/2)^3'}}
+      - {target: {n: 7}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 7}, source: {i: 25}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 7}, source: {i: 26}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 8}, source: {i: 13}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 8}, source: {i: 14}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 8}, source: {i: 15}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/120', plain: 'Z + Z/120'}}
+      - {target: {n: 8}, source: {i: 16}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 8}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 8}, source: {i: 18}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/24 + Z/2'}}
+      - {target: {n: 8}, source: {i: 19}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}}
+      - {target: {n: 8}, source: {i: 20}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 8}, source: {i: 21}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 8}, source: {i: 22}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/240 + Z/24 + Z/4'}}
+      - {target: {n: 8}, source: {i: 23}, value: {latex: '\mathbb{Z}/120\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/120 + (Z/2)^5'}}
+      - {target: {n: 8}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: '(Z/2)^7'}}
+      - {target: {n: 8}, source: {i: 25}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/6 + (Z/2)^4'}}
+      - {target: {n: 8}, source: {i: 26}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/24 + Z/2'}}
+      - {target: {n: 8}, source: {i: 27}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 9}, source: {i: 10}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 12}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 13}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 14}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 15}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 9}, source: {i: 16}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}}
+      - {target: {n: 9}, source: {i: 17}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 18}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 9}, source: {i: 19}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 9}, source: {i: 20}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}}
+      - {target: {n: 9}, source: {i: 21}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 9}, source: {i: 22}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 9}, source: {i: 23}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: 'Z/16 + Z/4'}}
+      - {target: {n: 9}, source: {i: 24}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/240 + (Z/2)^3'}}
+      - {target: {n: 9}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 9}, source: {i: 26}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 9}, source: {i: 27}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 9}, source: {i: 28}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 10}, source: {i: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 13}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 14}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 15}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 16}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 17}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}, note: 'printed as …: the stable value'}
+      - {target: {n: 10}, source: {i: 18}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 19}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{3}', plain: 'Z + (Z/2)^3'}}
+      - {target: {n: 10}, source: {i: 20}, value: {latex: '\mathbb{Z}/12\oplus\mathbb{Z}/2', plain: 'Z/12 + Z/2'}}
+      - {target: {n: 10}, source: {i: 21}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {target: {n: 10}, source: {i: 22}, value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}}
+      - {target: {n: 10}, source: {i: 23}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 10}, source: {i: 24}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 10}, source: {i: 25}, value: {latex: '\mathbb{Z}/240\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/240 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 26}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/2'}}
+      - {target: {n: 10}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 10}, source: {i: 28}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/24 + (Z/2)^2'}}
+      - {target: {n: 10}, source: {i: 29}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/6', plain: 'Z/264 + Z/6'}}
+      - {target: {n: 11}, source: {i: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 13}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 14}, value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 15}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 16}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 17}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 18}, value: {latex: '\mathbb{Z}/240', plain: 'Z/240'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 19}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 11}, source: {i: 20}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 11}, source: {i: 21}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 11}, source: {i: 22}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {target: {n: 11}, source: {i: 23}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 11}, source: {i: 24}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 11}, source: {i: 25}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 11}, source: {i: 26}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/2'}}
+      - {target: {n: 11}, source: {i: 27}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 11}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 11}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 11}, source: {i: 30}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
+      - {target: {n: 12}, source: {i: 23}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/504', plain: 'Z + Z/504'}}
+      - {target: {n: 12}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 12}, source: {i: 25}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {target: {n: 12}, source: {i: 26}, value: {latex: '\mathbb{Z}/48\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/48 + Z/4 + Z/2'}}
+      - {target: {n: 12}, source: {i: 27}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/2', plain: 'Z/240 + Z/2'}}
+      - {target: {n: 12}, source: {i: 28}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 12}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 12}, source: {i: 30}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/4 + Z/4 + Z/2'}}
+      - {target: {n: 12}, source: {i: 31}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{5}', plain: 'Z/264 + (Z/2)^5'}}
+      - {target: {n: 13}, source: {i: 24}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {target: {n: 13}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 26}, value: {latex: '\mathbb{Z}/6', plain: 'Z/6'}}
+      - {target: {n: 13}, source: {i: 27}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}}
+      - {target: {n: 13}, source: {i: 28}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
+      - {target: {n: 13}, source: {i: 29}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}}
+      - {target: {n: 13}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 13}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/8 + Z/2'}}
+      - {target: {n: 13}, source: {i: 32}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/264 + (Z/2)^3'}}
+      - {target: {n: 14}, source: {i: 25}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 14}, source: {i: 26}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 14}, source: {i: 27}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/3', plain: 'Z + Z/3'}}
+      - {target: {n: 14}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 14}, source: {i: 29}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
+      - {target: {n: 14}, source: {i: 30}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {target: {n: 14}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 14}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/8 + Z/2'}}
+      - {target: {n: 14}, source: {i: 33}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/4 + Z/2'}}
+      - {target: {n: 15}, source: {i: 26}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 15}, source: {i: 27}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 15}, source: {i: 28}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}}
+      - {target: {n: 15}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}}
+      - {target: {n: 15}, source: {i: 30}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
+      - {target: {n: 15}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 15}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 15}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/8 + Z/2'}}
+      - {target: {n: 15}, source: {i: 34}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/264 + (Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 27}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 16}, source: {i: 28}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 16}, source: {i: 29}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: 'printed as …: the stable value'}
+      - {target: {n: 16}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 16}, source: {i: 31}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z + Z/480 + Z/2'}}
+      - {target: {n: 16}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 16}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {target: {n: 16}, source: {i: 34}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/8 + Z/8 + Z/2'}}
+      - {target: {n: 16}, source: {i: 35}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/264 + (Z/2)^2'}}
+      - {target: {n: 17}, source: {i: 28}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 17}, source: {i: 29}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 17}, source: {i: 30}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: 'printed as …: the stable value'}
+      - {target: {n: 17}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 17}, source: {i: 32}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}}
+      - {target: {n: 17}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {target: {n: 17}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {target: {n: 17}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/8 + Z/2'}}
+      - {target: {n: 17}, source: {i: 36}, value: {latex: '\mathbb{Z}/264\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/264 + (Z/2)^2'}}
+      - {target: {n: 18}, source: {i: 29}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 18}, source: {i: 30}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 18}, source: {i: 31}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: 'printed as …: the stable value'}
+      - {target: {n: 18}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 18}, source: {i: 33}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 18}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {target: {n: 18}, source: {i: 35}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {target: {n: 18}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {target: {n: 18}, source: {i: 37}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 19}, source: {i: 30}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 31}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 32}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 34}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 19}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}}
+      - {target: {n: 19}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}}
+      - {target: {n: 19}, source: {i: 38}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z/264 + Z/2'}}
+      - {target: {n: 20}, source: {i: 31}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 32}, value: {latex: '0', plain: '0'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 33}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 35}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: 'Z/480 + Z/2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}, note: 'printed as …: the stable value'}
+      - {target: {n: 20}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}}
+      - {target: {n: 20}, source: {i: 39}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: 'Z + Z/264 + Z/2'}}
   - id: toda_stable_stems
     atlas: classical_stable
     title: Stable stems up to 19, after Toda
@@ -1651,29 +1907,30 @@ tables:
     techniques: []
     citations:
       - {ref: Hatcher2002, locator: '§4.2, table on p. 384', note: 'taken from [Toda 1962]'}
-    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Toda not read}
+      - {ref: Toda1962, locator: 'Ch. XIV, table of $G_k$ with generators, p. 189', note: 'the original source; Toda lists $G_k$ for $k\neq4,5,12$ as sums of cyclic groups of prime-power order; $G_4=G_5=G_{12}=0$ from the column $n>k+1$ of Tables I and III, pp. 186, 188'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) every cell and the generators checked against Toda, pp. 186–189'}
     added: '2026-12-04'
     cells:
-      - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}, note: 'generators (Toda p. 189): ι'}
+      - {source: {k: 1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): η'}
+      - {source: {k: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): η²'}
+      - {source: {k: 3}, value: {latex: '\mathbb{Z}/24', plain: Z/24}, note: 'generators (Toda p. 189): ν, α₁ (Z/8 ⊕ Z/3)'}
       - {source: {k: 4}, value: {latex: '0', plain: '0'}}
       - {source: {k: 5}, value: {latex: '0', plain: '0'}}
-      - {source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {k: 7}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
-      - {source: {k: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: Z/6}}
-      - {source: {k: 11}, value: {latex: '\mathbb{Z}/504', plain: Z/504}}
+      - {source: {k: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'generators (Toda p. 189): ν²'}
+      - {source: {k: 7}, value: {latex: '\mathbb{Z}/240', plain: Z/240}, note: 'generators (Toda p. 189): σ, α₂, α₁,₅ (Z/16 ⊕ Z/3 ⊕ Z/5)'}
+      - {source: {k: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): ν̄, ε'}
+      - {source: {k: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 'generators (Toda p. 189): ν³, μ, η∘ε'}
+      - {source: {k: 10}, value: {latex: '\mathbb{Z}/6', plain: Z/6}, note: 'generators (Toda p. 189): η∘μ, β₁ (Z/2 ⊕ Z/3)'}
+      - {source: {k: 11}, value: {latex: '\mathbb{Z}/504', plain: Z/504}, note: 'generators (Toda p. 189): ζ, α′₃, α₁,₇ (Z/8 ⊕ Z/9 ⊕ Z/7)'}
       - {source: {k: 12}, value: {latex: '0', plain: '0'}}
-      - {source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
-      - {source: {k: 14}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 15}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: Z/480 + Z/2}}
-      - {source: {k: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {source: {k: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
-      - {source: {k: 19}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: Z/264 + Z/2}}
+      - {source: {k: 13}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: 'generators (Toda p. 189): α₁∘β₁'}
+      - {source: {k: 14}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): σ², κ'}
+      - {source: {k: 15}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/2', plain: Z/480 + Z/2}, note: 'generators (Toda p. 189): ρ, η∘κ, α₄, α₂,₅ (Z/32 ⊕ Z/2 ⊕ Z/3 ⊕ Z/5)'}
+      - {source: {k: 16}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'generators (Toda p. 189): η*, η∘ρ'}
+      - {source: {k: 17}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 'generators (Toda p. 189): η∘η*, ν∘κ, η²∘ρ, μ̄'}
+      - {source: {k: 18}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}, note: 'generators (Toda p. 189): ν*, η∘μ̄'}
+      - {source: {k: 19}, value: {latex: '\mathbb{Z}/264\oplus\mathbb{Z}/2', plain: Z/264 + Z/2}, note: 'generators (Toda p. 189): ζ̄, σ̄, α₅, α₁,₁₁ (Z/8 ⊕ Z/2 ⊕ Z/3 ⊕ Z/11)'}
   - id: araki_iriye_low_stems
     atlas: c2_stable
     title: Low $C_2$-equivariant stable stems, after Araki–Iriye

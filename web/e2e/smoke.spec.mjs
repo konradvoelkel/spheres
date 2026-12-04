@@ -65,7 +65,7 @@ test("console: hovering an atlas previews it, the guess button only works by hov
   const g = page.locator("nav.lcars [data-guess]");
   await g.hover();
   await expect(grid.locator(".cell.guess").first()).toBeVisible();                // after the 250 ms hover delay
-  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(10);
+  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(3);         // Toda's tables leave few open cells here
   await expect(page.locator("#counter")).toContainText("wild guesses, not mathematics");
   await g.click();
   await expect(page).toHaveURL(/\/classical-unstable\/$/);                    // pressing does nothing
