@@ -44,4 +44,15 @@ theorem pi_2_1_of_s_2_1_sheaf (k : Type*) [Field k] [PerfectField k] :
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_sheaf
 
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_alg_closed  sha256:fc4d85ec236dc760
+/-- Atlas `pi_2_1_of_s_2_1_alg_closed`: $[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field.
+Status proved; verification citation_checked; base algebraically closed field k (requires: none).
+Value: Z + G_m. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_alg_closed/ -/
+theorem pi_2_1_of_s_2_1_alg_closed (k : Type*) [Field k] [IsAlgClosed k] :
+    Nonempty ((UnstablePi k (MotSphere k 2 1) 2 1).sections ≃+ ℤ × (GmSheaf k).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: pi_2_1_of_s_2_1_alg_closed
+
 end MotivicAtlas.Unstable

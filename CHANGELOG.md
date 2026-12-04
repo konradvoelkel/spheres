@@ -18,6 +18,9 @@
 - The references page sorts newest first by default, with buttons for alphabetical order (first author's surname) and for most cited (number of atlas items and notes citing a reference); the choice stays in the address (`/refs/?sort=alpha`, `?sort=uses`). Each reference shows how many items cite it. The guess-button smoke test moved to the $C_2$ unstable atlas, since the classical unstable window has no open cells left.
 - The rows $S^{1,0}$ and $S^{1,1}=\mathbb{G}_m$ of the motivic unstable atlas are complete (Morel, ms Remark 8 and (2.8)): $S^1_s=K(\mathbb{Z},1)$ is $\mathbb{A}^1$-local, so only $\pi_{1,0}=\mathbb{Z}$ survives; $\mathbb{G}_m$ is discrete, with $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$ (the degree) and $0$ elsewhere. New technique `a1_invariant_sheaves_are_local`.
 - Stable stems 20 and 21 (Isaksen–Wang–Xu, PNAS 2020, Table 1): $\pi^s_{20}=\mathbb{Z}/24$, $\pi^s_{21}=(\mathbb{Z}/2)^2$, the last two open cells of the classical stable window; Mimura–Toda and Mimura recorded as the original computations.
+- Cazanave, *Algebraic homotopy classes of rational functions* (Ann. Sci. ÉNS 2012, arXiv 0912.2227v2): $[\mathbb{P}^1,\mathbb{P}^1]$
+  is the group completion of the monoid of naive homotopy classes of rational functions (cited on `pi_2_1_of_s_2_1_sections`),
+  and $[\mathbb{P}^1,\mathbb{P}^1]\cong\mathbb{Z}\times k^\times$ over an algebraically closed field (new entry).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

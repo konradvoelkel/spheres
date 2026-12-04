@@ -929,6 +929,20 @@ references:
       Read as arXiv v1 (January 2020); page numbers are those of that version. Table 1 lists $\pi_k$ for
       $k\leq90$ as a sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic
       part.
+  - id: Cazanave2012
+    type: article
+    authors: [Christophe Cazanave]
+    title: Algebraic homotopy classes of rational functions
+    year: 2012
+    venue: Annales scientifiques de l'École normale supérieure (4)
+    volume: '45'
+    pages: 511–534
+    arxiv: '0912.2227'
+    doi: 10.24033/asens.2172
+    note: >-
+      Read as arXiv v2 (23 Dec 2009). The journal reference and DOI were checked against the publisher record (Numdam) on 2026-12-04.
+      Base point of $\mathbb{P}^1$ at $\infty$; $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}$ is the atlas's sections of
+      $\pi_{2,1}(S^{2,1})$. Its [9] is a preprint of Morel's book with another numbering ("theorem 4.36").
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2381,9 +2395,43 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
+  - id: pi_2_1_of_s_2_1_alg_closed
+    atlas: motivic_unstable
+    title: '$[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field'
+    target: {p: 2, q: 1}
+    source: {a: 2, b: 1}
+    base: {id: alg_closed}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbb{Z}\oplus\Gm
+      plain: Z + G_m
+    statement: >-
+      For $k$ algebraically closed, $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}\cong\mathbb{Z}\times k^\times$, by degree and
+      resultant: the monoid of pointed naive homotopy classes of rational functions is $\mathbb{N}\times k^\times$
+      (degree, resultant), and the map to $\mathbb{A}^1$-homotopy classes is a group completion.
+    sketch: >-
+      Group completion of $\mathbb{N}\times k^\times$ is $\mathbb{Z}\times k^\times$; the two cited statements are
+      combined by the atlas. It agrees with $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)=\mathbb{Z}\to0$
+      of `pi_2_1_of_s_2_1_sections`, since $k^\times/\{\pm1\}\cong k^\times$ when $k^\times$ is divisible.
+    techniques:
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Cazanave2012, locator: 'Example 3.12(1) (v2, p. 10)', note: 'the naive monoid is N × k^× via degree × resultant'}
+      - {ref: Cazanave2012, locator: 'Theorem 3.24 (v2, p. 14) = Theorem 1.2 (p. 2)', note: 'the canonical map to A¹-homotopy classes is a group completion'}
+    derived_from: [{entry: pi_2_1_of_s_2_1_sections, via: specialization}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'the group completion of N × k^× is computed by the atlas from the two cited statements'
+    lean: {status: none}
+    added: '2026-12-04'
   - id: pi_2_1_of_s_2_1_sections
     atlas: motivic_unstable
-    title: '$[\mathbb{P}^1,\mathbb{P}^1]$'
+    title: $[\mathbb{P}^1,\mathbb{P}^1]$
     target: {p: 2, q: 1}
     source: {a: 2, b: 1}
     base: {id: perfect_field}
@@ -2395,17 +2443,22 @@ entries:
       latex: \widetilde{\mathrm{GW}}(k)
       plain: GW~(k)
       extension: {sub: 'k^\times/\{\pm1\}', quotient: '\mathrm{GW}(k)', note: 'Lannes: GW~(k) = GW(k) ×_{Z ⊕ k^×/2} (Z ⊕ k^×) as rings'}
-    statement: >-
-      $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}$ is a commutative ring and there is a short exact sequence of abelian groups
-      $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)\to0$; the Brouwer degree onto $\mathrm{GW}(k)$ is
-      only an epimorphism here, unlike for $\mathbb{A}^n\smallsetminus0$, $n\ge2$.
+    statement: >
+      $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}$ is a commutative ring and there is a short exact sequence of abelian
+      groups $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)\to0$; the Brouwer degree onto $\mathrm{GW}(k)$
+      is only an epimorphism here, unlike for $\mathbb{A}^n\smallsetminus0$, $n\ge2$. Cazanave shows that this group is the
+      group completion of the monoid of pointed naive homotopy classes of pointed rational functions, which are classified
+      by their Bézout form and resultant.
     techniques:
       - {id: a1_coverings, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
     citations:
       - {ref: Morel2012, locator: 'ms Thm 6.35, Thm 6.36'}
-      - {ref: Morel2012, locator: ms Remark 6.37, note: 'Lannes’ description as a fiber product of rings'}
+      - {ref: Morel2012, locator: ms Remark 6.37, note: Lannes’ description as a fiber product of rings}
       - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: '"in case n = 1 the morphism [P¹, P¹] → GW(k) is only an epimorphism"'}
+      - ref: Cazanave2012
+        locator: Theorem 3.24 (v2, p. 14); Theorem 3.7, Corollary 3.11 (pp. 9–10)
+        note: group completion of the naive classes; quotes Morel ("theorem 4.36" of a preprint) for GW(k) ×_{k^×/k^×2} k^×
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04

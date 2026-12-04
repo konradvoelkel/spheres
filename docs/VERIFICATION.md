@@ -279,3 +279,21 @@ The atlas's own steps, recorded in each item's verification note: S¹ₛ ≃ K(�
 | Isaksen–Wang–Xu, *Stable homotopy groups of spheres*, PNAS 117 (2020), arXiv 2001.04247v1 | Theorem 2.1 and Table 1, p. 3 | Table 1 gives π_k for k ≤ 90 in three columns; row 20: 8, 3, 0; row 21: 2², 0, 0 | `iwx_stable_stems_20_21` |
 
 Bibliographic data checked against Crossref (DOI 10.1073/pnas.2012335117) on 2026-12-04. The first computations, Mimura–Toda 1963 (stem 20) and Mimura 1965 (stem 21), are named in the table's statement as original attributions and were not read.
+
+## Log, 2026-12-04 (Claude, Cazanave, lane D)
+
+Read as arXiv 0912.2227v2 (23 Dec 2009), rendered PDF pages 2, 9–10, 14–15.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Cazanave (arXiv 0912.2227v2) | Theorem 1.2 (p. 2) = Theorem 3.24 (p. 14); Proposition 3.25 (p. 15) | pointed naive homotopy classes $[\mathbb{P}^1,\mathbb{P}^1]^N$ form a monoid, and the canonical map to $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}$ is a group completion (a monoid morphism, proof in App. B) | `pi_2_1_of_s_2_1_sections` (citation), `pi_2_1_of_s_2_1_alg_closed` |
+| Cazanave v2 | Theorem 3.7, Corollary 3.11 (pp. 9–10) | the Bézout invariants classify naive classes: $[\mathbb{P}^1,\mathbb{P}^1]^N\cong\coprod_n\mathrm{MW}^s_n(k)\times_{k^\times/k^{\times2}}k^\times$ | `pi_2_1_of_s_2_1_sections` (citation) |
+| Cazanave v2 | Example 3.12(1) (p. 10) | $k$ algebraically closed: $[\mathbb{P}^1,\mathbb{P}^1]^N\cong\mathbb{N}\times k^\times$ by degree and resultant | `pi_2_1_of_s_2_1_alg_closed` |
+| Cazanave v2 | Theorem 3.23 (p. 14) | quoting Morel: $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}\cong\mathrm{GW}(k)\times_{k^\times/k^{\times2}}k^\times$ (secondary; the atlas's value rests on Morel ms Thms 6.35, 6.36) | `pi_2_1_of_s_2_1_sections` (citation note) |
+
+The atlas's own step: the group completion of $\mathbb{N}\times k^\times$ is $\mathbb{Z}\times k^\times$.
+
+Not entered from Cazanave: Example 3.12(2) over $\mathbb{R}$ (the monoid $(\mathbb{N}\times\mathbb{N})\times\mathbb{R}^\times$ as printed ignores
+the fibre-product condition of Corollary 3.11, so its group completion was not taken as the value); §4.1 (unpointed classes),
+§4.2 (composition), §4.3 and Theorems 4.12, 4.14, Corollary 4.15 ($\mathbb{P}^1\to\mathbb{P}^d$, not a sphere), the appendices
+(Hermite inequality, Hankel matrices), and Remark 3.26 (a question).
