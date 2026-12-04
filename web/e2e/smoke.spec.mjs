@@ -62,13 +62,16 @@ test("console: hovering an atlas previews it, the guess button only works by hov
   await expect(grid).not.toHaveClass(/preview/);
   await expect(page.locator(".atlas-heading")).toHaveText("Classical, unstable");
   await expect(grid.locator(".cell.guess")).toHaveCount(0);
+  await page.goto("/c2-unstable/");                                              // the classical tables are full now; this atlas still has open cells
+  await expect(grid.locator("caption")).toContainText("Showing groups");
+  await expect(grid.locator(".cell.guess")).toHaveCount(0);
   const g = page.locator("nav.lcars [data-guess]");
   await g.hover();
   await expect(grid.locator(".cell.guess").first()).toBeVisible();                // after the 250 ms hover delay
-  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(3);         // Toda's tables leave few open cells here
+  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(3);
   await expect(page.locator("#counter")).toContainText("wild guesses, not mathematics");
   await g.click();
-  await expect(page).toHaveURL(/\/classical-unstable\/$/);                    // pressing does nothing
+  await expect(page).toHaveURL(/\/c2-unstable\/$/);                           // pressing does nothing
   await expect(page.locator("#lc-status")).toContainText("cannot be pressed");
   await page.locator("h1").hover();
   await expect(grid.locator(".cell.guess")).toHaveCount(0);

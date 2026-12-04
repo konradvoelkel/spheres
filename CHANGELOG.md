@@ -14,6 +14,7 @@
   $\pi_{9,5}=\mathbb{Z}/24$ and $\pi_{10,6}=0$ there, the family $\KM_{n+2}/24\subset\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$ for $n\geq4$,
   and two real-realization map rules (surjectivity on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$ and on $\pi_3(\mathbb{A}^3\smallsetminus0)$),
   with the real realization of the Brouwer degree and of $\eta$ now recorded on two existing entries.
+- $\pi_i(S^1)=0$ for all $i\geq2$ as a family (`pi_i_s1_vanishing`, Hatcher Proposition 4.1): the tables stop at $i=12$ for $n=1$, so the circle's cells $i=13..20$ in the widened window were shown as open.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

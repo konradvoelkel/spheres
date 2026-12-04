@@ -254,3 +254,9 @@ in characteristic $0$ they are in `abh_first_stem_s3`); Remark 3.2.2 and the des
 p. 17 (quoted from Asok–Fasel 2015, already in the atlas); Lemma 3.1.1 (Morel's Corollary 6.43, already in `morel_line`);
 the images $2^{j-n}\mathbb{Z}$ and $2^{j-5}\mathbb{Z}$ for large $j$ (no map-rule property for "image of index $2^r$"; stated in the
 rules' text); Remark 3.3.12 (degree 3, details left to the reader).
+
+## Log, 2026-12-04 (Claude, the circle)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hatcher, *Algebraic Topology* (2002) | Proposition 4.1 and the paragraph after it (p. 342) | a covering projection induces isomorphisms on $\pi_n$ for $n\geq2$; hence $\pi_n(X)=0$ for $n\geq2$ when the universal cover is contractible, for example $X=S^1$ | `pi_i_s1_vanishing` |

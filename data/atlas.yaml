@@ -1686,6 +1686,27 @@ families:
       date: '2026-12-04'
       note: 'the theorem is stated; its proof is only sketched in the source'
     added: '2026-12-04'
+  - id: pi_i_s1_vanishing
+    atlas: classical_unstable
+    title: The higher homotopy groups of the circle vanish
+    params: [i]
+    where: i >= 2
+    target: {n: 1}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi_i(S^1)=0$ for $i\geq2$: the universal covering $\mathbb{R}\to S^1$ induces isomorphisms on $\pi_i$ for
+      $i\geq2$, and $\mathbb{R}$ is contractible.
+    techniques: []
+    citations:
+      - {ref: Hatcher2002, locator: 'Proposition 4.1 and the paragraph after it, p. 342', note: 'π_n(X) = 0 for n ≥ 2 whenever X has a contractible universal cover; applied there to S^1'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image'}
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
