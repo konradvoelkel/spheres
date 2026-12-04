@@ -1252,6 +1252,24 @@ references:
     note: >-
       Read as arXiv v3 (2 Jan 2020); no journal reference on arXiv. Its $\pi^{\mathbb{P}^1}_{i+j,j}$ is the atlas's
       $\pi_{s,w}$ with $s=i+j$, $w=j$, so $i$ is the Milnor–Witt stem $m$.
+  - id: HuKrizOrmsby2011
+    type: article
+    authors: [Po Hu, Igor Kriz, Kyle Ormsby]
+    title: Convergence of the motivic Adams spectral sequence
+    year: 2011
+    venue: Journal of K-Theory
+    volume: '7'
+    pages: 573–596
+    doi: 10.1017/is011003012jkt150
+    note: >-
+      Read as the published version (J. K-Theory 7 (2011), 24 pages, received 15 April 2010); no arXiv version was
+      used. Works in the stable motivic homotopy category over a field of characteristic 0 with $S^1=S^{(1,0)}$ and
+      $S^\alpha=S^{(1,1)}$, $\pi_{k+\ell\alpha}=\pi_{(k+\ell,\ell)}$ (pp. 573–574), so its $\pi_{(s,w)}$ is the atlas's
+      $\pi_{s,w}$. Main result (Theorem 1, p. 574): for a cell spectrum $X$ of finite type the $H\mathbb{Z}/p$-nilpotent
+      completion $X\to X^{Ad}$ is the completion at $p$ and $\eta$, $\operatorname{holim}X/(p^n,\eta^n)$; for $p=2$ and
+      $\mathrm{cd}_2(F[i])<\infty$ (for example $\mathbb{C}$, $\mathbb{R}$, number fields, local fields) it is the
+      2-completion $\operatorname{holim}X/2^n$. So over $\mathbb{C}$ the motivic Adams spectral sequence of the sphere
+      computes the groups of the 2-completed sphere.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1611,6 +1629,7 @@ map_rules:
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)'}
       - {ref: BelmontGuillouIsaksen2020, locator: 'Example 4.3 (v1, pp. 8–9)', note: 'the elements γ/τ·P^k h_1 in degree (8k+1, 4k+3) are not in the image; the range is sharp'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); p. 575, after Proposition 2', note: 'on the R-motivic side the completion at 2 and η of the sphere is its 2-completion (cd₂(R[i]) = 0), the completion of the Dugger–Isaksen rules; the C₂-equivariant side is not treated there'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     added: '2026-12-04'
   - id: bgi_inj
@@ -1624,6 +1643,7 @@ map_rules:
     statement: Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the stems completed at $2$ and $\eta$ is injective for $2w-s=5$.
     citations:
       - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(2) (v1, p. 2)'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); p. 575, after Proposition 2', note: 'on the R-motivic side the completion at 2 and η of the sphere is its 2-completion (cd₂(R[i]) = 0); the C₂-equivariant side is not treated there'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     added: '2026-12-04'
   - id: fixed_points_negative

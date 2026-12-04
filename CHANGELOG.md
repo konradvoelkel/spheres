@@ -7,6 +7,7 @@
 - Wider display windows for the merge backlog (Konrad, 2026-12-04: "wider!"): the classical stable atlas to stem 126,
   the classical unstable atlas to $S^{35}$ and stem 42, the motivic stable atlas to Milnor–Witt stem 20 (for the
   weight-zero stems over $\mathbb{F}_q$). The literature packages that follow need these cells inside the grid (E032).
+- Hu–Kriz–Ormsby, *Convergence of the motivic Adams spectral sequence* (J. K-Theory 2011): the $H\mathbb{F}_2$-nilpotent completion over a field of characteristic 0 is the completion at 2 and $\eta$, and the 2-completion when $\mathrm{cd}_2(F[i])<\infty$ (Theorem 1). Cited for the 2-completion of the ℂ-motivic Adams values (`dugger_isaksen_c_motivic_mw_stems_3_4`, technique `motivic_adams_spectral_sequence`) and, on the ℝ-motivic side, for `bgi_iso` and `bgi_inj` (there the completion at 2 and $\eta$ is the 2-completion of the Dugger–Isaksen rules).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

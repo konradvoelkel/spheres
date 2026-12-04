@@ -767,3 +767,24 @@ private communication.
 
 Nothing read: the display windows of the classical stable, classical unstable and motivic stable atlases were widened
 (Konrad's decision of 2026-12-04), so that the values of the next literature packages lie inside them. No value changed.
+
+## Log, 2026-12-04 (Claude, Hu–Kriz–Ormsby, convergence of the motivic Adams spectral sequence, lane C)
+
+Read as the published version, J. K-Theory 7 (2011) 573–596, doi 10.1017/is011003012jkt150 (24 pages; local PDF of the
+literature cache), pp. 573–578 in full and the proofs of Lemmas 20–21 and Theorem 1 (pp. 592–594). Indexing: $S^1=S^{(1,0)}$,
+$S^\alpha=S^{(1,1)}$, $\pi_{k+\ell\alpha}=\pi_{(k+\ell,\ell)}$ (pp. 573–574), the atlas's $\pi_{s,w}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hu–Kriz–Ormsby, J. K-Theory 7 (2011) | §1, p. 573 | their earlier paper [9] proved convergence over an algebraically closed field of characteristic 0 "to the homotopy groups of the 2-completion of X" | `HuKrizOrmsby2011` (note); C-06/C-07 table (merger) |
+| HKO 2011 | p. 574, before Theorem 1 | $X^{Ad}$ = realization of $X\wedge H\mathbb{Z}/p^{\wedge n}$, Bousfield's $H\mathbb{Z}/p$-nilpotent completion; $X^\wedge_p=L_{M\mathbb{Z}/p}X\simeq\operatorname{holim}X/p^n$ with $0\to\mathrm{Ext}^1(\mathbb{Z}/p^\infty,\pi_*X)\to\pi_*(X^\wedge_p)\to\mathrm{Hom}(\mathbb{Z}/p^\infty,\pi_{*-1}X)\to0$ (2); $X^\wedge_{p,\eta}=\operatorname{holim}X/(p^n,\eta^n)$ | `HuKrizOrmsby2011` (note) |
+| HKO 2011 | Theorem 1, p. 574 | $F$ of characteristic 0, $X$ a cell spectrum of finite type: $X\to X^{Ad}$ is a completion at $p,\eta$; it is a completion at $p$ when $p>2$, $\mathrm{cd}_p(F)<\infty$ and $-1$ a sum of squares, or $p=2$ and $\mathrm{cd}_2(F[i])<\infty$ | `HuKrizOrmsby2011`, `bgi_iso`, `bgi_inj`; C-06/C-07 table and technique (merger) |
+| HKO 2011 | Proposition 2 and the paragraph after it, p. 575 | $\mathrm{cd}_2(F[i])<\infty$ iff multiplication by $[-1]$ on $H^n(F;\mathbb{Z}/2)$ is eventually an isomorphism; fields of finite transcendence degree, local fields, number fields and $\mathbb{R}$ are covered for $p=2$ | `bgi_iso`, `bgi_inj` |
+| HKO 2011 | Corollary 3 and proof, p. 575 | the motivic Adams spectral sequence, $E_2=\mathrm{Cotor}$ over the dual Steenrod algebra, converges strongly to the homotopy groups of the respective completion | technique `motivic_adams_spectral_sequence` (merger) |
+| HKO 2011 | Comments 1–2, pp. 575–576 | in degrees $n\alpha$, $n>0$, $\pi_{n\alpha}(S)=W$ and completion at $2,\eta$ completes $W$ at its augmentation ideal, which in general differs from completion at 2 (example $\mathbb{Q}(x_1,x_2,\dots)[i]$), so Theorem 1's second statement needs (4); for $p>2$ completion at $\eta$ is needed whenever $F$ has a real ordering; the Adams spectral sequence always converges to $\pi_*X^{Ad}$ | notes (marker) |
+| HKO 2011 | §2, Definition, p. 578 | cell spectrum of finite type: no cells below some dimension $k$ in $m$, finitely many cells in each $m+\ell\alpha$ | the sphere is one (one cell; the atlas's application) |
+| HKO 2011 | Lemmas 20, 21 and proof of Theorem 1, pp. 592–594 | the first statement from Lemma 15, the second from Lemma 21 ($X/p^k\to\operatorname{holim}_nX/(p^k,\eta^n)$ a very weak equivalence under the hypotheses) | (proof structure only) |
+
+The application to $\mathbb{C}$ is the atlas's: $\mathbb{C}[i]=\mathbb{C}$ has $\mathrm{cd}_2=0$ (and p. 573 states the
+algebraically closed case outright); to $\mathbb{R}$: $\mathbb{R}[i]=\mathbb{C}$, and p. 575 names $\mathbb{R}$. Nothing in the
+paper concerns $C_2$-equivariant homotopy (the realization side of `bgi_iso`).
