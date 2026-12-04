@@ -909,3 +909,6 @@ the Ext charts (§7.1–7.3, §8).
 
 | Ormsby–Röndigs, the η-periodic motivic sphere (arXiv 1906.11670v2) | Corollary 4.9, Theorem 4.8 (p. 12) | cd k < ∞, n ≥ max{3m+5, 4m}: π_{m+nα}S ≅ π_{m+nα}η⁻¹S; char k ≠ 2 and −1 a sum of four squares: 0 for m ≡ 1, 2 and W(k) for m ≡ 0, 3 (mod 4); the proof cites ORØ Theorem 5.5 | `or_eta_periodic_witt_fq` |
 | Ormsby–Röndigs–Østvær (arXiv 1704.04744v1) | Theorem 5.5 (p. 12, proof sketched), Convention 1.7 (p. 3) | 𝟙 → η⁻¹𝟙 iso on π_{m+nα} for m < 0 or m ≥ 0, 2n > max{3m+5, 4m}; the exponential characteristic is inverted throughout the paper | `or_eta_periodic_witt_fq` (why the characteristic is inverted) |
+
+| Röndigs–Spitzweck–Østvær 2024 (arXiv 2103.17116v1) | (1.5) and the sentence before it (p. 3); Theorem 4.1 (p. 35) | exponential characteristic c ≠ 2, Λ = Z[1/c]: 0 → K^M_{2−n}⊗Λ/24 → π_{n+1,n}𝟙_Λ → π_{n+1,n}kq_Λ → 0; Theorem 4.1: π_{1+(2)}𝟙_Λ ≅ Λ/24, π_{1+(n)}𝟙_Λ = 0 for n ≥ 3 | `rso_first_stem_char_p`, `motivic_stable_pi_3_2_char_p` |
+| RSØ 2024 v1 | Theorem 1.2 and the paragraph after it (p. 4) | "Theorem 1.2 holds more generally" with Λ = Z[1/c], c ≠ 2; the theorem includes π_{n+2,n}𝟙 = 0 for n ≥ 5 and π_{6,4}𝟙 ≅ Z/2 (that the extension covers this clause is the atlas's reading) | `motivic_stable_pi_6_4_char_p`, `rso_second_stem_vanishing_char_p` |

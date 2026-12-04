@@ -30,6 +30,7 @@
   algebraically closed field of characteristic $p$ is the classical stems with $p$ inverted.
 - Ormsby–Röndigs–Østvær 2017 (arXiv 1704.04744v1), Theorem 1.4 in positive characteristic: the vanishing range above the line $2w>\max\{3m+5,4m\}$ (Milnor–Witt stems $\equiv1,2\pmod4$) over $\mathbb{F}_q$ with the characteristic inverted (rule `oro_vanishing_fq`, the first localized vanishing rule).
 - Ormsby–Röndigs 2020 (arXiv 1906.11670v2), Corollary 4.9 over finite fields: $\pi_{m+w,w}(\mathbb{1}_{\mathbb{F}_q})[1/p]\cong W(\mathbb{F}_q)$ in the η-periodic range for Milnor–Witt stems $m\equiv0,3\pmod4$ (family `or_eta_periodic_witt_fq`, characteristic inverted).
+- Röndigs–Spitzweck–Østvær 2024 (arXiv 2103.17116v1) in odd characteristic, characteristic inverted: the first stem as an extension of $\pi_{n+1,n}\mathbf{kq}$ by $K^M_{2-n}/24$ for $n\le1$, $\pi_{3,2}=\mathbb{Z}/24$, $\pi_{6,4}=\mathbb{Z}/2$, and the second stem's vanishing in weight $\ge5$ (`rso_first_stem_char_p`, `motivic_stable_pi_3_2_char_p`, `motivic_stable_pi_6_4_char_p`, `rso_second_stem_vanishing_char_p`).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
