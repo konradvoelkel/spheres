@@ -1,4 +1,5 @@
 """Findings with stable codes. Every code here has a mutation test in tests/test_codes.py."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass, field

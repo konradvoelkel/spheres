@@ -5,6 +5,7 @@ Claude unless --real-claude is given (that one costs money: ask Konrad first).
 
 No basic auth here: /mod/ is open on 127.0.0.1 for local testing only.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -15,8 +16,8 @@ from http.server import SimpleHTTPRequestHandler
 from pathlib import Path
 
 from service import drafting
-from service.httputil import HANDLER_TIMEOUT, BoundedServer
 from service.fake_claude import FakeClient
+from service.httputil import HANDLER_TIMEOUT, BoundedServer
 from service.mod import Mod, secret_of
 from service.store import Store
 from service.web import App, Keys
@@ -47,8 +48,10 @@ def make_handler(app: App, mod: Mod, dist: Path):
 
         def api(self, method: str) -> None:
             from service.web import make_handler as web_handler
+
             h = web_handler(app)
             getattr(h, "do_" + method)(self)
+
     return functools.partial(Handler, directory=str(dist))
 
 
@@ -58,16 +61,29 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dist", type=Path, default=Path("dist"))
     ap.add_argument("--state", type=Path, default=Path("build/dev-state"))
     ap.add_argument("--repo", type=Path, default=Path("."))
-    ap.add_argument("--real-claude", type=Path, default=None, metavar="KEY_FILE")
+    ap.add_argument(
+        "--real-claude", type=Path, default=None, metavar="KEY_FILE"
+    )
     args = ap.parse_args(argv)
     args.state.mkdir(parents=True, exist_ok=True)
     store = Store(args.state / "spheres.db")
     origin = f"http://127.0.0.1:{args.port}"
     app = App(store, Keys(args.dist / "atlas.json"), origin)
-    factory = drafting.anthropic_client_factory(args.real_claude) if args.real_claude else FakeClient
-    mod = Mod(store, args.repo.resolve(), secret_of(args.state), factory, origin)
-    srv = BoundedServer(("127.0.0.1", args.port), make_handler(app, mod, args.dist), at_once=32)
-    print(f"dev: {origin}/ (site, /api, /mod; Claude {'REAL' if args.real_claude else 'fake'})", file=sys.stderr)
+    factory = (
+        drafting.anthropic_client_factory(args.real_claude)
+        if args.real_claude
+        else FakeClient
+    )
+    mod = Mod(
+        store, args.repo.resolve(), secret_of(args.state), factory, origin
+    )
+    srv = BoundedServer(
+        ("127.0.0.1", args.port), make_handler(app, mod, args.dist), at_once=32
+    )
+    print(
+        f"dev: {origin}/ (site, /api, /mod; Claude {'REAL' if args.real_claude else 'fake'})",
+        file=sys.stderr,
+    )
     srv.serve_forever()
     return 0
 

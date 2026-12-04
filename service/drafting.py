@@ -9,6 +9,7 @@ Cost: before the call the worst case is booked in the ledger against a hard dail
 real cost replaces the booking. A call can run over its booking (a long paper, many server-side
 steps); the cap then stops every further call that day, so the overrun is bounded by one call.
 """
+
 from __future__ import annotations
 
 import json
@@ -21,17 +22,22 @@ from service.store import Store, now
 
 MODEL = "claude-opus-5-5"
 BETAS = ["server-side-fallback-2026-07-01"]
-DAILY_CAP = 5.00          # dollars per UTC day (Konrad, 2026-12-04)
-RESERVE = 1.50            # booked before each call
+DAILY_CAP = 5.00  # dollars per UTC day (Konrad, 2026-12-04)
+RESERVE = 1.50  # booked before each call
 MAX_TOKENS = 16000
-MAX_RESUMES = 2           # pause_turn continuations
+MAX_RESUMES = 2  # pause_turn continuations
 # list prices per token (claude-opus-5-5), web search per request
 PRICE_IN, PRICE_OUT = 4 / 1e6, 20 / 1e6
 PRICE_CACHE_WRITE, PRICE_CACHE_READ = PRICE_IN * 1.25, PRICE_IN * 0.1
 PRICE_SEARCH = 10 / 1000
 
 TOOLS = [
-    {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 4, "max_content_tokens": 60000},
+    {
+        "type": "web_fetch_20260209",
+        "name": "web_fetch",
+        "max_uses": 4,
+        "max_content_tokens": 60000,
+    },
     {"type": "web_search_20260209", "name": "web_search", "max_uses": 3},
 ]
 
@@ -84,18 +90,39 @@ class Draft:
     meta: dict
 
 
-def context_blocks(atlas_yaml: str, schema_json: str, conventions_md: str) -> list[dict]:
+def context_blocks(
+    atlas_yaml: str, schema_json: str, conventions_md: str
+) -> list[dict]:
     """The large, stable part of the prompt; cached so server-side steps re-read it cheaply."""
     return [
         {"type": "text", "text": INSTRUCTIONS},
-        {"type": "text", "text": "<conventions>\n" + conventions_md + "\n</conventions>\n\n<schema>\n" + schema_json +
-         "\n</schema>\n\n<dataset file=\"data/atlas.yaml\">\n" + atlas_yaml + "\n</dataset>",
-         "cache_control": {"type": "ephemeral"}},
+        {
+            "type": "text",
+            "text": "<conventions>\n"
+            + conventions_md
+            + "\n</conventions>\n\n<schema>\n"
+            + schema_json
+            + '\n</schema>\n\n<dataset file="data/atlas.yaml">\n'
+            + atlas_yaml
+            + "\n</dataset>",
+            "cache_control": {"type": "ephemeral"},
+        },
     ]
 
 
-SUBMISSION_FIELDS = ("atlas", "target", "source", "base", "item", "reference", "ref_id", "description",
-                     "proposed_value", "proposed_status", "locator")
+SUBMISSION_FIELDS = (
+    "atlas",
+    "target",
+    "source",
+    "base",
+    "item",
+    "reference",
+    "ref_id",
+    "description",
+    "proposed_value",
+    "proposed_status",
+    "locator",
+)
 
 
 def submission_message(s: dict) -> str:
@@ -106,19 +133,31 @@ def submission_message(s: dict) -> str:
         if v:
             lines.append(f"<{k}>{v}</{k}>")
     if s.get("item"):
-        lines.append(f"The submitter started from the item `{s['item']}` (see the dataset); they may want to amend it "
-                     "or may have switched to a different atlas or cell on purpose.")
+        lines.append(
+            f"The submitter started from the item `{s['item']}` (see the dataset); they may want to amend it "
+            "or may have switched to a different atlas or cell on purpose."
+        )
     return "\n".join(lines)
 
 
 def cost_of(usage) -> tuple[float, dict]:
-    g = (lambda o, k: (getattr(o, k, None) or 0) if o is not None else 0)
+    g = lambda o, k: (getattr(o, k, None) or 0) if o is not None else 0
     stu = getattr(usage, "server_tool_use", None)
-    u = {"input_tokens": g(usage, "input_tokens"), "output_tokens": g(usage, "output_tokens"),
-         "cache_read": g(usage, "cache_read_input_tokens"), "cache_write": g(usage, "cache_creation_input_tokens"),
-         "web_searches": g(stu, "web_search_requests"), "web_fetches": g(stu, "web_fetch_requests")}
-    dollars = (u["input_tokens"] * PRICE_IN + u["output_tokens"] * PRICE_OUT + u["cache_read"] * PRICE_CACHE_READ +
-               u["cache_write"] * PRICE_CACHE_WRITE + u["web_searches"] * PRICE_SEARCH)
+    u = {
+        "input_tokens": g(usage, "input_tokens"),
+        "output_tokens": g(usage, "output_tokens"),
+        "cache_read": g(usage, "cache_read_input_tokens"),
+        "cache_write": g(usage, "cache_creation_input_tokens"),
+        "web_searches": g(stu, "web_search_requests"),
+        "web_fetches": g(stu, "web_fetch_requests"),
+    }
+    dollars = (
+        u["input_tokens"] * PRICE_IN
+        + u["output_tokens"] * PRICE_OUT
+        + u["cache_read"] * PRICE_CACHE_READ
+        + u["cache_write"] * PRICE_CACHE_WRITE
+        + u["web_searches"] * PRICE_SEARCH
+    )
     return round(dollars, 4), u
 
 
@@ -133,26 +172,44 @@ def split_answer(text: str) -> tuple[str, str]:
     m = YAML_BLOCK.search(text)
     if not m:
         return "", text.strip()
-    return m.group(1).strip() + "\n", (text[:m.start()] + text[m.end():]).strip()
+    return m.group(1).strip() + "\n", (
+        text[: m.start()] + text[m.end() :]
+    ).strip()
 
 
-def call_claude(client, system: list[dict], user: str) -> tuple[str, dict, float, dict]:
+def call_claude(
+    client, system: list[dict], user: str
+) -> tuple[str, dict, float, dict]:
     """One drafting conversation, resuming server-side pauses. Returns (text, meta, dollars, usage)."""
     messages = [{"role": "user", "content": user}]
-    total, usage, meta = 0.0, {}, {"model_requested": MODEL, "resumes": 0, "fallback": False}
+    total, usage, meta = (
+        0.0,
+        {},
+        {"model_requested": MODEL, "resumes": 0, "fallback": False},
+    )
     for attempt in range(MAX_RESUMES + 1):
         with client.beta.messages.stream(
-            model=MODEL, max_tokens=MAX_TOKENS, betas=BETAS, fallbacks="default",
-            thinking={"type": "adaptive"}, output_config={"effort": "high"},
-            system=system, tools=TOOLS, messages=messages,
+            model=MODEL,
+            max_tokens=MAX_TOKENS,
+            betas=BETAS,
+            fallbacks="default",
+            thinking={"type": "adaptive"},
+            output_config={"effort": "high"},
+            system=system,
+            tools=TOOLS,
+            messages=messages,
         ) as stream:
             msg = stream.get_final_message()
         d, u = cost_of(msg.usage)
         total, usage = total + d, add_usage(usage, u)
         meta["model"] = msg.model
         meta["stop_reason"] = msg.stop_reason
-        if any(getattr(b, "type", None) == "fallback" for b in msg.content) or any(
-                getattr(i, "type", None) == "fallback_message" for i in (getattr(msg.usage, "iterations", None) or [])):
+        if any(
+            getattr(b, "type", None) == "fallback" for b in msg.content
+        ) or any(
+            getattr(i, "type", None) == "fallback_message"
+            for i in (getattr(msg.usage, "iterations", None) or [])
+        ):
             meta["fallback"] = True
         if msg.stop_reason == "pause_turn" and attempt < MAX_RESUMES:
             messages.append({"role": "assistant", "content": msg.content})
@@ -161,48 +218,85 @@ def call_claude(client, system: list[dict], user: str) -> tuple[str, dict, float
         break
     if msg.stop_reason == "refusal":
         return "", {**meta, "refused": True}, total, usage
-    text = "".join(b.text for b in msg.content if getattr(b, "type", None) == "text")
-    meta["sources"] = [u for u in (getattr(getattr(b, "content", None), "url", None) for b in msg.content
-                                   if getattr(b, "type", None) == "web_fetch_tool_result") if u]
+    text = "".join(
+        b.text for b in msg.content if getattr(b, "type", None) == "text"
+    )
+    meta["sources"] = [
+        u
+        for u in (
+            getattr(getattr(b, "content", None), "url", None)
+            for b in msg.content
+            if getattr(b, "type", None) == "web_fetch_tool_result"
+        )
+        if u
+    ]
     return text, meta, total, usage
 
 
-def run(store: Store, sid: int, repo: Path, client_factory, cap: float = DAILY_CAP) -> None:
+def run(
+    store: Store, sid: int, repo: Path, client_factory, cap: float = DAILY_CAP
+) -> None:
     """Drafts submission `sid` and stores the result on it. Never raises; failures land in draft_state."""
     s = store.submission(sid)
     if s is None:
         return
     lid = store.reserve(cap, RESERVE, sid, MODEL)
     if lid is None:
-        store.update_submission(sid, draft_state=f"over_cap: today's ${cap:.2f} for Claude drafts is used up")
+        store.update_submission(
+            sid,
+            draft_state=f"over_cap: today's ${cap:.2f} for Claude drafts is used up",
+        )
         return
-    store.update_submission(sid, draft_state="running", draft_meta=json.dumps({"started": now()}))
+    store.update_submission(
+        sid, draft_state="running", draft_meta=json.dumps({"started": now()})
+    )
     dollars, usage, note = 0.0, {}, None
     try:
-        system = context_blocks((repo / "data/atlas.yaml").read_text(encoding="utf-8"),
-                                (repo / "schema/atlas.schema.json").read_text(encoding="utf-8"),
-                                (repo / "web/content/conventions.md").read_text(encoding="utf-8"))
-        text, meta, dollars, usage = call_claude(client_factory(), system, submission_message(s))
+        system = context_blocks(
+            (repo / "data/atlas.yaml").read_text(encoding="utf-8"),
+            (repo / "schema/atlas.schema.json").read_text(encoding="utf-8"),
+            (repo / "web/content/conventions.md").read_text(encoding="utf-8"),
+        )
+        text, meta, dollars, usage = call_claude(
+            client_factory(), system, submission_message(s)
+        )
         meta.update({"finished": now(), "dollars": dollars, **usage})
         if meta.get("refused"):
-            store.update_submission(sid, draft_state="refused", draft_meta=json.dumps(meta), draft=None)
+            store.update_submission(
+                sid,
+                draft_state="refused",
+                draft_meta=json.dumps(meta),
+                draft=None,
+            )
             note = "refused"
             return
         y, notes = split_answer(text)
-        store.update_submission(sid, draft=json.dumps({"yaml": y, "notes": notes}), draft_meta=json.dumps(meta),
-                                draft_state="done" if y else "done_without_yaml")
+        store.update_submission(
+            sid,
+            draft=json.dumps({"yaml": y, "notes": notes}),
+            draft_meta=json.dumps(meta),
+            draft_state="done" if y else "done_without_yaml",
+        )
     except Exception as ex:  # report, never crash the moderation process
         note = f"{type(ex).__name__}: {ex}"[:500]
-        store.update_submission(sid, draft_state="error: " + note,
-                                draft_meta=json.dumps({"finished": now(), "trace": traceback.format_exc()[-2000:]}))
+        store.update_submission(
+            sid,
+            draft_state="error: " + note,
+            draft_meta=json.dumps(
+                {"finished": now(), "trace": traceback.format_exc()[-2000:]}
+            ),
+        )
     finally:
         store.settle(lid, dollars, usage, note)
 
 
 def anthropic_client_factory(key_file: Path | None):
     """The key comes from a file only the moderation process can read (systemd LoadCredential)."""
+
     def make():
         import anthropic
+
         key = key_file.read_text(encoding="utf-8").strip() if key_file else None
         return anthropic.Anthropic(api_key=key, max_retries=2, timeout=600)
+
     return make

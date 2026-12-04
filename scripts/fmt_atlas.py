@@ -8,6 +8,7 @@ that entries are ordered by target (p, q), then source (a, b), then base, then i
 Entries are never moved automatically (comments between them would travel wrongly); an
 out-of-order entry is reported with the id it should follow.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -18,26 +19,114 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from atlas.loader import yaml_rt  # noqa: E402
 from ruamel.yaml.comments import CommentedMap  # noqa: E402
 
-from atlas.loader import yaml_rt  # noqa: E402
-
-TOP = ["schema_version", "conventions_version", "title", "license", "atlases", "vocabularies",
-       "references", "rules", "map_rules", "families", "tables", "entries", "notes"]
-COMMON = ["id", "atlas", "title", "kind", "map", "params", "where", "between", "property", "qualifier", "target",
-          "source", "base", "level",
-          "group_kind", "regime", "status", "value", "statement", "sketch", "techniques", "citations",
-          "derived_from", "conditional_on", "supersedes", "implications", "verification", "lean", "added", "cells"]
-ORDERS = {"entries": COMMON, "families": COMMON, "rules": COMMON, "tables": COMMON, "map_rules": COMMON,
-          "atlases": ["id", "label", "kind", "path", "description", "bases", "display", "default_target"],
-          "notes": ["id", "kind", "title", "text", "about", "citations", "verification"],
-          "references": ["id", "type", "authors", "title", "year", "venue", "volume", "pages", "arxiv",
-                         "doi", "mr", "url", "note"],
-          }
-SUB = {"value": ["sheaf", "index", "latex", "plain", "zero", "generators", "extension", "bounds"],
-       "verification": ["level", "by", "date", "note"],
-       "lean": ["status", "declaration", "file", "statement", "mathlib_targets"],
-       "target": ["p", "q"], "source": ["a", "b"], "base": ["id", "requires"]}
+TOP = [
+    "schema_version",
+    "conventions_version",
+    "title",
+    "license",
+    "atlases",
+    "vocabularies",
+    "references",
+    "rules",
+    "map_rules",
+    "families",
+    "tables",
+    "entries",
+    "notes",
+]
+COMMON = [
+    "id",
+    "atlas",
+    "title",
+    "kind",
+    "map",
+    "params",
+    "where",
+    "between",
+    "property",
+    "qualifier",
+    "target",
+    "source",
+    "base",
+    "level",
+    "group_kind",
+    "regime",
+    "status",
+    "value",
+    "statement",
+    "sketch",
+    "techniques",
+    "citations",
+    "derived_from",
+    "conditional_on",
+    "supersedes",
+    "implications",
+    "verification",
+    "lean",
+    "added",
+    "cells",
+]
+ORDERS = {
+    "entries": COMMON,
+    "families": COMMON,
+    "rules": COMMON,
+    "tables": COMMON,
+    "map_rules": COMMON,
+    "atlases": [
+        "id",
+        "label",
+        "kind",
+        "path",
+        "description",
+        "bases",
+        "display",
+        "default_target",
+    ],
+    "notes": [
+        "id",
+        "kind",
+        "title",
+        "text",
+        "about",
+        "citations",
+        "verification",
+    ],
+    "references": [
+        "id",
+        "type",
+        "authors",
+        "title",
+        "year",
+        "venue",
+        "volume",
+        "pages",
+        "arxiv",
+        "doi",
+        "mr",
+        "url",
+        "note",
+    ],
+}
+SUB = {
+    "value": [
+        "sheaf",
+        "index",
+        "latex",
+        "plain",
+        "zero",
+        "generators",
+        "extension",
+        "bounds",
+    ],
+    "verification": ["level", "by", "date", "note"],
+    "lean": ["status", "declaration", "file", "statement", "mathlib_targets"],
+    "target": ["p", "q"],
+    "source": ["a", "b"],
+    "base": ["id", "requires"],
+}
 
 
 def reorder(cm: CommentedMap, order: list[str]) -> CommentedMap:
@@ -76,12 +165,21 @@ def order_problems(doc: CommentedMap) -> list[str]:
     for e in doc.get("entries") or []:
         try:
             t, s = e.get("target") or {}, e["source"]
-            key = (atlas_order.index(e["atlas"]) if e.get("atlas") in atlas_order else 99,
-                   tuple(sorted(t.items())), tuple(sorted(s.items())), str(e["base"]["id"]), e["id"])
+            key = (
+                atlas_order.index(e["atlas"])
+                if e.get("atlas") in atlas_order
+                else 99,
+                tuple(sorted(t.items())),
+                tuple(sorted(s.items())),
+                str(e["base"]["id"]),
+                e["id"],
+            )
         except (KeyError, TypeError, AttributeError):
             continue
         if prev is not None and key < prev[0]:
-            out.append(f"entry {e['id']!r} should come before {prev[1]!r} (order: atlas; target; source; base; id)")
+            out.append(
+                f"entry {e['id']!r} should come before {prev[1]!r} (order: atlas; target; source; base; id)"
+            )
         else:
             prev = (key, e["id"])
     return out
@@ -96,7 +194,9 @@ def render(text: str) -> tuple[str, list[str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="canonical formatting of the atlas YAML")
+    ap = argparse.ArgumentParser(
+        description="canonical formatting of the atlas YAML"
+    )
     ap.add_argument("atlas", type=Path)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
@@ -106,9 +206,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.atlas}: E090 {p}", file=sys.stderr)
     if args.check:
         if new != text:
-            diff = difflib.unified_diff(text.splitlines(True), new.splitlines(True), str(args.atlas), "canonical", n=1)
+            diff = difflib.unified_diff(
+                text.splitlines(True),
+                new.splitlines(True),
+                str(args.atlas),
+                "canonical",
+                n=1,
+            )
             sys.stdout.writelines(list(diff)[:60])
-            print(f"{args.atlas}: not canonical; run scripts/fmt_atlas.py {args.atlas}", file=sys.stderr)
+            print(
+                f"{args.atlas}: not canonical; run scripts/fmt_atlas.py {args.atlas}",
+                file=sys.stderr,
+            )
             return 1
         return 1 if problems else 0
     if new != text:

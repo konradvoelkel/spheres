@@ -1,5 +1,6 @@
 """A stand-in for the Anthropic client in tests and local runs: answers every drafting request with a
 fixed contribution, costs nothing, never touches the network."""
+
 from __future__ import annotations
 
 from types import SimpleNamespace as NS
@@ -37,10 +38,20 @@ class _Stream:
         return None
 
     def get_final_message(self):
-        usage = NS(input_tokens=1000, output_tokens=500, cache_read_input_tokens=0, cache_creation_input_tokens=30000,
-                   server_tool_use=NS(web_search_requests=0, web_fetch_requests=1), iterations=[])
-        return NS(model="claude-opus-5-5", stop_reason="end_turn", usage=usage,
-                  content=[NS(type="text", text=self.text)])
+        usage = NS(
+            input_tokens=1000,
+            output_tokens=500,
+            cache_read_input_tokens=0,
+            cache_creation_input_tokens=30000,
+            server_tool_use=NS(web_search_requests=0, web_fetch_requests=1),
+            iterations=[],
+        )
+        return NS(
+            model="claude-opus-5-5",
+            stop_reason="end_turn",
+            usage=usage,
+            content=[NS(type="text", text=self.text)],
+        )
 
 
 class FakeClient:

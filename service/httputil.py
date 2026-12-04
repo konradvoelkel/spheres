@@ -1,4 +1,5 @@
 """Small helpers shared by the web and moderation processes: bodies, forms, origin checks, answers."""
+
 from __future__ import annotations
 
 import html
@@ -38,7 +39,11 @@ def read_body(h: BaseHTTPRequestHandler, limit: int) -> bytes:
 
 
 def parse_form(body: bytes) -> dict[str, str]:
-    pairs = urllib.parse.parse_qsl(body.decode("utf-8", errors="replace"), keep_blank_values=True, max_num_fields=60)
+    pairs = urllib.parse.parse_qsl(
+        body.decode("utf-8", errors="replace"),
+        keep_blank_values=True,
+        max_num_fields=60,
+    )
     out: dict[str, str] = {}
     for k, v in pairs:
         out.setdefault(k, v)
@@ -93,16 +98,22 @@ class BoundedUnixServer(BoundedServer):
     def server_bind(self) -> None:
         path = str(self.server_address)
         try:
-            if stat.S_ISSOCK(os.lstat(path).st_mode):     # a stale socket from the last run; never another file
+            if stat.S_ISSOCK(
+                os.lstat(path).st_mode
+            ):  # a stale socket from the last run; never another file
                 os.unlink(path)
         except FileNotFoundError:
             pass
-        socketserver.TCPServer.server_bind(self)          # not HTTPServer's: a file has no host name or port
+        socketserver.TCPServer.server_bind(
+            self
+        )  # not HTTPServer's: a file has no host name or port
         os.chmod(path, 0o660)
         self.server_name, self.server_port = "localhost", 0
 
 
-HANDLER_TIMEOUT = 30    # seconds a client may stay silent; set as `timeout` on every handler
+HANDLER_TIMEOUT = (
+    30  # seconds a client may stay silent; set as `timeout` on every handler
+)
 
 
 def limit_key(ip: str) -> str:
@@ -128,7 +139,13 @@ def client_of(h: BaseHTTPRequestHandler) -> str:
     return peer
 
 
-def send(h: BaseHTTPRequestHandler, status: int, body: bytes, ctype: str, extra: dict | None = None) -> None:
+def send(
+    h: BaseHTTPRequestHandler,
+    status: int,
+    body: bytes,
+    ctype: str,
+    extra: dict | None = None,
+) -> None:
     h.send_response(status)
     h.send_header("Content-Type", ctype)
     h.send_header("Content-Length", str(len(body)))
@@ -140,11 +157,20 @@ def send(h: BaseHTTPRequestHandler, status: int, body: bytes, ctype: str, extra:
 
 
 def send_json(h: BaseHTTPRequestHandler, status: int, obj: object) -> None:
-    send(h, status, json.dumps(obj, ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
+    send(
+        h,
+        status,
+        json.dumps(obj, ensure_ascii=False).encode("utf-8"),
+        "application/json; charset=utf-8",
+    )
 
 
-def page(title: str, body: str, css: str = "/assets/style.css", head: str = "") -> bytes:
-    return (f"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-            f"<meta name=\"robots\" content=\"noindex, nofollow\"><title>{esc(title)} · Atlas of Spheres</title>"
-            f"<link rel=\"stylesheet\" href=\"{css}\">{head}</head><body><header class=\"site\"><a class=\"brand\" href=\"/\">Atlas of Spheres</a></header>"
-            f"<main id=\"main\" class=\"narrow\">{body}</main></body></html>").encode("utf-8")
+def page(
+    title: str, body: str, css: str = "/assets/style.css", head: str = ""
+) -> bytes:
+    return (
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<meta name="robots" content="noindex, nofollow"><title>{esc(title)} · Atlas of Spheres</title>'
+        f'<link rel="stylesheet" href="{css}">{head}</head><body><header class="site"><a class="brand" href="/">Atlas of Spheres</a></header>'
+        f'<main id="main" class="narrow">{body}</main></body></html>'
+    ).encode()

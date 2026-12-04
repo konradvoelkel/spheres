@@ -3,22 +3,36 @@
 Grammar: integer constants, names from an allowlist, + - * %, unary -, comparisons (chained),
 and / or / not. Interpreted node by node; nothing is ever passed to eval().
 """
+
 from __future__ import annotations
 
 import ast
 import operator
-from typing import Callable, Mapping
+from collections.abc import Callable, Mapping
 
-_BIN = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Mod: operator.mod}
-_CMP = {ast.Eq: operator.eq, ast.NotEq: operator.ne, ast.Lt: operator.lt, ast.LtE: operator.le,
-        ast.Gt: operator.gt, ast.GtE: operator.ge}
+_BIN = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Mod: operator.mod,
+}
+_CMP = {
+    ast.Eq: operator.eq,
+    ast.NotEq: operator.ne,
+    ast.Lt: operator.lt,
+    ast.LtE: operator.le,
+    ast.Gt: operator.gt,
+    ast.GtE: operator.ge,
+}
 
 
 class ExprError(ValueError):
     pass
 
 
-def compile_expr(src: int | str, names: frozenset[str] | set[str]) -> Callable[[Mapping[str, int]], int | bool]:
+def compile_expr(
+    src: int | str, names: frozenset[str] | set[str]
+) -> Callable[[Mapping[str, int]], int | bool]:
     if isinstance(src, bool):
         raise ExprError("booleans are not expressions")
     if isinstance(src, int):
@@ -39,9 +53,12 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
             raise ExprError(f"only integer constants allowed in {src!r}")
     elif isinstance(n, ast.Name):
         if n.id not in names:
-            raise ExprError(f"unknown name {n.id!r} in {src!r} (allowed: {', '.join(sorted(names))})")
+            raise ExprError(
+                f"unknown name {n.id!r} in {src!r} (allowed: {', '.join(sorted(names))})"
+            )
     elif isinstance(n, ast.BinOp) and type(n.op) in _BIN:
-        _check(n.left, names, src); _check(n.right, names, src)
+        _check(n.left, names, src)
+        _check(n.right, names, src)
     elif isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.Not)):
         _check(n.operand, names, src)
     elif isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.And, ast.Or)):
@@ -78,7 +95,9 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
         return lambda env: any(f(env) for f in parts)
     if isinstance(n, ast.Compare):
         first = _closure(n.left)
-        rest = [(_CMP[type(op)], _closure(c)) for op, c in zip(n.ops, n.comparators)]
+        rest = [
+            (_CMP[type(op)], _closure(c)) for op, c in zip(n.ops, n.comparators)
+        ]
 
         def cmp(env):
             left = first(env)
@@ -88,6 +107,7 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
                     return False
                 left = right
             return True
+
         return cmp
     raise ExprError(f"cannot evaluate {type(n).__name__}")
 
@@ -120,7 +140,17 @@ def _eval(n: ast.AST, env: Mapping[str, int]):
 def coords(p: int, q: int, a: int, b: int) -> dict[str, int]:
     """All coordinate names of SPEC §1.3 for pi_{a,b}(S^{p,q})."""
     s, k, t = p - q, a - p, b - q
-    return {"p": p, "q": q, "a": a, "b": b, "s": s, "w": q, "k": k, "t": t, "m": k - t}
+    return {
+        "p": p,
+        "q": q,
+        "a": a,
+        "b": b,
+        "s": s,
+        "w": q,
+        "k": k,
+        "t": t,
+        "m": k - t,
+    }
 
 
 CELL_NAMES = frozenset({"p", "q", "a", "b", "s", "w", "k", "t", "m"})

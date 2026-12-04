@@ -6,6 +6,7 @@
 Refuses to build from an atlas that does not validate. Also writes the validated data as
 build/atlas.json (the downloadable dataset).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,27 +28,67 @@ ROOT = Path(__file__).resolve().parents[1]
 def git_version() -> dict:
     def run(*a: str) -> str:
         try:
-            return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+            return subprocess.run(
+                ["git", *a],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout.strip()
         except (subprocess.CalledProcessError, FileNotFoundError):
             return ""
-    return {"commit": run("rev-parse", "--short=12", "HEAD") or "uncommitted",
-            "date": run("log", "-1", "--format=%cs") or "",
-            "dirty": bool(run("status", "--porcelain", "--", "data", "schema", "scripts", "web"))}
+
+    return {
+        "commit": run("rev-parse", "--short=12", "HEAD") or "uncommitted",
+        "date": run("log", "-1", "--format=%cs") or "",
+        "dirty": bool(
+            run(
+                "status",
+                "--porcelain",
+                "--",
+                "data",
+                "schema",
+                "scripts",
+                "web",
+            )
+        ),
+    }
 
 
 def page_key(kind: str, t: dict) -> str:
-    return "-".join(str(t[k]) for k in KINDS[kind].target) if KINDS[kind].paged else ""
+    return (
+        "-".join(str(t[k]) for k in KINDS[kind].target)
+        if KINDS[kind].paged
+        else ""
+    )
 
 
-def show(A: Atlas, cands: list, idx: int, base: str, sections: bool) -> dict | None:
+def show(
+    A: Atlas, cands: list, idx: int, base: str, sections: bool
+) -> dict | None:
     c = cands[idx]
     if not sections or (c.level == "sections" and not c.sheaf and not c.zero):
-        return {"c": idx, "latex": c.latex, "plain": c.plain, "status": c.status, "verification": c.verification, "derived": None}
+        return {
+            "c": idx,
+            "latex": c.latex,
+            "plain": c.plain,
+            "status": c.status,
+            "verification": c.verification,
+            "derived": None,
+        }
     sv = A.sections_value(c, base)
     if sv is None:
         return None
-    return {"c": idx, "latex": sv["latex"], "plain": sv["plain"], "status": c.status, "verification": sv["verification"],
-            "derived": sv["origin"], "note": sv.get("note"), "citations": sv.get("citations", [])}
+    return {
+        "c": idx,
+        "latex": sv["latex"],
+        "plain": sv["plain"],
+        "status": c.status,
+        "verification": sv["verification"],
+        "derived": sv["origin"],
+        "note": sv.get("note"),
+        "citations": sv.get("citations", []),
+    }
 
 
 def build(plain: dict, lean_audit: dict | None) -> dict:
@@ -73,20 +114,52 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
         props = ed["props"]
         fk, tk = A.kind(ed["from"]), A.kind(ed["to"])
         if out_val or props:
-          links.setdefault((ed["from"], cell_key(t0, s0)), []).append({
-            "map": ed["map"], "label": m["label"], "dir": "out", "atlas": ed["to"], "target": t1, "source": s1,
-            "page": page_key(tk, t1), "group_tex": KINDS[tk].group_tex(t1, s1),
-            "value": out_val["latex"] if out_val else None, "value_status": out_val["cand"].status if out_val else None,
-            "at_base": out_base, "props": props, "bases": ed["bases"]})
+            links.setdefault((ed["from"], cell_key(t0, s0)), []).append(
+                {
+                    "map": ed["map"],
+                    "label": m["label"],
+                    "dir": "out",
+                    "atlas": ed["to"],
+                    "target": t1,
+                    "source": s1,
+                    "page": page_key(tk, t1),
+                    "group_tex": KINDS[tk].group_tex(t1, s1),
+                    "value": out_val["latex"] if out_val else None,
+                    "value_status": out_val["cand"].status if out_val else None,
+                    "at_base": out_base,
+                    "props": props,
+                    "bases": ed["bases"],
+                }
+            )
         if in_val or props:
-          links.setdefault((ed["to"], cell_key(t1, s1)), []).append({
-            "map": ed["map"], "label": m["label"], "dir": "in", "atlas": ed["from"], "target": t0, "source": s0,
-            "page": page_key(fk, t0), "group_tex": KINDS[fk].group_tex(t0, s0),
-            "value": in_val["latex"] if in_val else None, "value_status": in_val["cand"].status if in_val else None,
-            "at_base": in_base, "props": props, "bases": ed["bases"]})
+            links.setdefault((ed["to"], cell_key(t1, s1)), []).append(
+                {
+                    "map": ed["map"],
+                    "label": m["label"],
+                    "dir": "in",
+                    "atlas": ed["from"],
+                    "target": t0,
+                    "source": s0,
+                    "page": page_key(fk, t0),
+                    "group_tex": KINDS[fk].group_tex(t0, s0),
+                    "value": in_val["latex"] if in_val else None,
+                    "value_status": in_val["cand"].status if in_val else None,
+                    "at_base": in_base,
+                    "props": props,
+                    "bases": ed["bases"],
+                }
+            )
 
     for lk in links.values():
-        lk.sort(key=lambda l: (not l["props"], l["value"] in (None, "0"), l["dir"], l["map"], l["group_tex"]))
+        lk.sort(
+            key=lambda l: (
+                not l["props"],
+                l["value"] in (None, "0"),
+                l["dir"],
+                l["map"],
+                l["group_tex"],
+            )
+        )
 
     atlases = []
     open_cells = []
@@ -96,10 +169,19 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
         pages: dict[str, dict] = {}
         for t, s in A.window(aid):
             pk = page_key(kind, t)
-            pg = pages.setdefault(pk, {"key": pk, "target": t if K.paged else {}, "cells": [],
-                                       "sphere_tex": K.sphere_tex(t) if K.paged else None})
+            pg = pages.setdefault(
+                pk,
+                {
+                    "key": pk,
+                    "target": t if K.paged else {},
+                    "cells": [],
+                    "sphere_tex": K.sphere_tex(t) if K.paged else None,
+                },
+            )
             crd = K.coords(t, s)
-            slots = [table.get((aid, cell_key(t, s), lv)) for lv in levels_of(kind)]
+            slots = [
+                table.get((aid, cell_key(t, s), lv)) for lv in levels_of(kind)
+            ]
             lk = links.get((aid, cell_key(t, s)), [])
             # Every cell of the window is kept, empty or not, so the reader can open it (and add to it).
             cands, view = [], {lv: {} for lv in ("sheaf", "sections")}
@@ -113,50 +195,114 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
                 if "sheaf" in offs:
                     sl = slots[levels_of(kind).index("sheaf")]
                     if base in sl["pick"]:
-                        view["sheaf"][base] = show(A, cands, offs["sheaf"] + sl["pick"][base], base, False)
-                sect = slots[levels_of(kind).index("sections")] if "sections" in offs else None
+                        view["sheaf"][base] = show(
+                            A,
+                            cands,
+                            offs["sheaf"] + sl["pick"][base],
+                            base,
+                            False,
+                        )
+                sect = (
+                    slots[levels_of(kind).index("sections")]
+                    if "sections" in offs
+                    else None
+                )
                 if sect and base in sect["pick"]:
-                    v = show(A, cands, offs["sections"] + sect["pick"][base], base, True)
+                    v = show(
+                        A,
+                        cands,
+                        offs["sections"] + sect["pick"][base],
+                        base,
+                        True,
+                    )
                 elif "sheaf" in offs and base in slots[0]["pick"]:
-                    v = show(A, cands, offs["sheaf"] + slots[0]["pick"][base], base, True)
+                    v = show(
+                        A,
+                        cands,
+                        offs["sheaf"] + slots[0]["pick"][base],
+                        base,
+                        True,
+                    )
                 else:
                     v = None
                 if v:
                     view["sections"][base] = v
             cj = [c.to_json() for c in cands]
             xy = {mode: [crd[x], crd[y]] for mode, (x, y) in K.modes.items()}
-            pg["cells"].append({"target": t, "source": s, "coords": crd, "xy": xy, "cands": cj, "view": view, "links": lk,
-                                "group_tex": K.group_tex(t, s)})
+            pg["cells"].append(
+                {
+                    "target": t,
+                    "source": s,
+                    "coords": crd,
+                    "xy": xy,
+                    "cands": cj,
+                    "view": view,
+                    "links": lk,
+                    "group_tex": K.group_tex(t, s),
+                }
+            )
             seen_open = set()
             for lv in ("sheaf", "sections"):
                 for base, v in view[lv].items():
-                    if not v or v["status"] not in ("open_unknown", "conjecture"):
+                    if not v or v["status"] not in (
+                        "open_unknown",
+                        "conjecture",
+                    ):
                         continue
                     oid = cands[v["c"]].origin_id
                     if (oid, base) in seen_open:
                         continue
                     seen_open.add((oid, base))
-                    open_cells.append({"atlas": aid, "page": pk, "target": t, "source": s, "base": base, "level": lv,
-                                       "group_tex": K.group_tex(t, s), "latex": v["latex"], "status": v["status"],
-                                       "origin_id": oid, "links": lk})
+                    open_cells.append(
+                        {
+                            "atlas": aid,
+                            "page": pk,
+                            "target": t,
+                            "source": s,
+                            "base": base,
+                            "level": lv,
+                            "group_tex": K.group_tex(t, s),
+                            "latex": v["latex"],
+                            "status": v["status"],
+                            "origin_id": oid,
+                            "links": lk,
+                        }
+                    )
         ranges = {}
         win = A.window(aid)
         for mode, (x, y) in K.modes.items():
             xs = [K.coords(t, s)[x] for t, s in win]
             ys = [K.coords(t, s)[y] for t, s in win]
-            ranges[mode] = {"x": [min(xs), max(xs)] if xs else [0, 0], "y": [min(ys), max(ys)] if ys else [0, 0]}
+            ranges[mode] = {
+                "x": [min(xs), max(xs)] if xs else [0, 0],
+                "y": [min(ys), max(ys)] if ys else [0, 0],
+            }
         for pg in pages.values():
             if K.paged:
-                cells_win = [(t, s) for t, s in win if page_key(kind, t) == pg["key"]]
+                cells_win = [
+                    (t, s) for t, s in win if page_key(kind, t) == pg["key"]
+                ]
                 pg["ranges"] = {}
                 for mode, (x, y) in K.modes.items():
                     xs = [K.coords(t, s)[x] for t, s in cells_win]
                     ys = [K.coords(t, s)[y] for t, s in cells_win]
-                    pg["ranges"][mode] = {"x": [min(xs), max(xs)], "y": [min(ys), max(ys)]}
-        atlases.append({**a, "paged": K.paged, "modes": {m: list(v) for m, v in K.modes.items()},
-                        "mode_labels": {m: list(v) for m, v in K.mode_labels.items()}, "levels": list(levels_of(kind)),
-                        "ranges": ranges, "pages": list(pages.values()),
-                        "target_keys": list(K.target), "source_keys": list(K.source)})
+                    pg["ranges"][mode] = {
+                        "x": [min(xs), max(xs)],
+                        "y": [min(ys), max(ys)],
+                    }
+        atlases.append(
+            {
+                **a,
+                "paged": K.paged,
+                "modes": {m: list(v) for m, v in K.modes.items()},
+                "mode_labels": {m: list(v) for m, v in K.mode_labels.items()},
+                "levels": list(levels_of(kind)),
+                "ranges": ranges,
+                "pages": list(pages.values()),
+                "target_keys": list(K.target),
+                "source_keys": list(K.source),
+            }
+        )
 
     entries = []
     for e in A.entries.values():
@@ -169,21 +315,66 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             lean["stub"] = leanmod.render_block(e, A)
             if lean_audit and e["id"] in lean_audit.get("entries", {}):
                 lean["audit"] = lean_audit["entries"][e["id"]]
-        entries.append({**e, "kind": kind, "coords": KINDS[kind].coords(t, e["source"]), "page": page_key(kind, t),
-                        "group_tex": KINDS[kind].group_tex(t, e["source"]), "rendered": A.render_value(e["value"]),
-                        "links": links.get((e["atlas"], cell_key(t, e["source"])), []), "lean": lean})
+        entries.append(
+            {
+                **e,
+                "kind": kind,
+                "coords": KINDS[kind].coords(t, e["source"]),
+                "page": page_key(kind, t),
+                "group_tex": KINDS[kind].group_tex(t, e["source"]),
+                "rendered": A.render_value(e["value"]),
+                "links": links.get((e["atlas"], cell_key(t, e["source"])), []),
+                "lean": lean,
+            }
+        )
 
-    families = [{**f, "cells": [{"target": c.target, "source": c.source, "latex": c.latex,
-                                 "page": page_key(A.kind(f["atlas"]), c.target)} for c in A.family_candidates(f)]}
-                for f in A.families.values()]
-    tables = [{**tb, "cells_rendered": [{"target": c.target, "source": c.source, "latex": c.latex,
-                                         "group_tex": KINDS[A.kind(tb["atlas"])].group_tex(c.target, c.source),
-                                         "page": page_key(A.kind(tb["atlas"]), c.target)} for c in A.table_candidates(tb)]}
-              for tb in A.tables.values()]
+    families = [
+        {
+            **f,
+            "cells": [
+                {
+                    "target": c.target,
+                    "source": c.source,
+                    "latex": c.latex,
+                    "page": page_key(A.kind(f["atlas"]), c.target),
+                }
+                for c in A.family_candidates(f)
+            ],
+        }
+        for f in A.families.values()
+    ]
+    tables = [
+        {
+            **tb,
+            "cells_rendered": [
+                {
+                    "target": c.target,
+                    "source": c.source,
+                    "latex": c.latex,
+                    "group_tex": KINDS[A.kind(tb["atlas"])].group_tex(
+                        c.target, c.source
+                    ),
+                    "page": page_key(A.kind(tb["atlas"]), c.target),
+                }
+                for c in A.table_candidates(tb)
+            ],
+        }
+        for tb in A.tables.values()
+    ]
     cands_all = A.candidates()
-    rules = [{**r, "cell_count": sum(1 for c in cands_all if c.origin_id == r["id"])} for r in A.rules.values()]
-    map_rules = [{**r, "edge_count": sum(1 for ed in edges for p in ed["props"] if p["by"] == r["id"])}
-                 for r in A.map_rules.values()]
+    rules = [
+        {**r, "cell_count": sum(1 for c in cands_all if c.origin_id == r["id"])}
+        for r in A.rules.values()
+    ]
+    map_rules = [
+        {
+            **r,
+            "edge_count": sum(
+                1 for ed in edges for p in ed["props"] if p["by"] == r["id"]
+            ),
+        }
+        for r in A.map_rules.values()
+    ]
 
     targets_count: dict[str, int] = {}
     for e in entries:
@@ -191,48 +382,96 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             targets_count[tg] = targets_count.get(tg, 0) + 1
 
     items = [*entries, *families, *rules, *tables, *map_rules]
-    counts = {"entries": len(entries), "families": len(families), "rules": len(rules), "tables": len(tables),
-              "map_rules": len(map_rules), "table_cells": sum(len(t["cells"]) for t in tables),
-              "cells": sum(len(p["cells"]) for a in atlases for p in a["pages"]),
-              "by_status": {}, "by_verification": {},
-              "per_atlas": {a["id"]: sum(1 for it in [*entries, *families, *rules, *tables] if it.get("atlas") == a["id"])
-                            for a in atlases}}
+    counts = {
+        "entries": len(entries),
+        "families": len(families),
+        "rules": len(rules),
+        "tables": len(tables),
+        "map_rules": len(map_rules),
+        "table_cells": sum(len(t["cells"]) for t in tables),
+        "cells": sum(len(p["cells"]) for a in atlases for p in a["pages"]),
+        "by_status": {},
+        "by_verification": {},
+        "per_atlas": {
+            a["id"]: sum(
+                1
+                for it in [*entries, *families, *rules, *tables]
+                if it.get("atlas") == a["id"]
+            )
+            for a in atlases
+        },
+    }
     for it in items:
-        counts["by_status"][it["status"]] = counts["by_status"].get(it["status"], 0) + 1
+        counts["by_status"][it["status"]] = (
+            counts["by_status"].get(it["status"], 0) + 1
+        )
         lv = it["verification"]["level"]
         counts["by_verification"][lv] = counts["by_verification"].get(lv, 0) + 1
 
-    return {"version": {**git_version(), "schema_version": plain["schema_version"],
-                        "conventions_version": plain["conventions_version"]},
-            "title": plain["title"], "license": plain["license"], "atlases": atlases,
-            "vocabularies": plain["vocabularies"], "references": plain["references"],
-            "rules": rules, "map_rules": map_rules, "families": families, "tables": tables, "entries": entries,
-            "notes": plain.get("notes") or [],
-            "open_cells": open_cells,
-            "lean_targets": dict(sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))), "counts": counts}
+    return {
+        "version": {
+            **git_version(),
+            "schema_version": plain["schema_version"],
+            "conventions_version": plain["conventions_version"],
+        },
+        "title": plain["title"],
+        "license": plain["license"],
+        "atlases": atlases,
+        "vocabularies": plain["vocabularies"],
+        "references": plain["references"],
+        "rules": rules,
+        "map_rules": map_rules,
+        "families": families,
+        "tables": tables,
+        "entries": entries,
+        "notes": plain.get("notes") or [],
+        "open_cells": open_cells,
+        "lean_targets": dict(
+            sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))
+        ),
+        "counts": counts,
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="compile the atlas into the browser bundle")
+    ap = argparse.ArgumentParser(
+        description="compile the atlas into the browser bundle"
+    )
     ap.add_argument("atlas", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--schema", type=Path, default=ROOT / "schema" / "atlas.schema.json")
+    ap.add_argument(
+        "--schema", type=Path, default=ROOT / "schema" / "atlas.schema.json"
+    )
     ap.add_argument("--lean-audit", type=Path, default=None)
     ap.add_argument("--plain-out", type=Path, default=None)
     args = ap.parse_args(argv)
     found, _, plain = validate(args.atlas, args.schema)
     errors = [f for f in found if f.severity == "error"]
     if errors:
-        print(f"build_browser_data: atlas has {len(errors)} error(s); run validate_atlas.py", file=sys.stderr)
+        print(
+            f"build_browser_data: atlas has {len(errors)} error(s); run validate_atlas.py",
+            file=sys.stderr,
+        )
         return 1
-    audit = json.loads(args.lean_audit.read_text()) if args.lean_audit and args.lean_audit.is_file() else None
+    audit = (
+        json.loads(args.lean_audit.read_text())
+        if args.lean_audit and args.lean_audit.is_file()
+        else None
+    )
     bundle = build(plain, audit)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=1) + "\n", encoding="utf-8")
+    args.out.write_text(
+        json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
+        encoding="utf-8",
+    )
     plain_out = args.plain_out or args.out.with_name("atlas.json")
-    plain_out.write_text(json.dumps(plain, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"build_browser_data: {args.out} ({args.out.stat().st_size // 1024} KiB, {bundle['counts']['cells']} cells, "
-          f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells)")
+    plain_out.write_text(
+        json.dumps(plain, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    print(
+        f"build_browser_data: {args.out} ({args.out.stat().st_size // 1024} KiB, {bundle['counts']['cells']} cells, "
+        f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells)"
+    )
     return 0
 
 

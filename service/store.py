@@ -4,6 +4,7 @@ Nothing personal is stored beyond what a submitter types in on purpose (name, e-
 never public, never sent to the Claude API). Votes keep only a hash of the browser's random token.
 IP addresses are never written; the rate limiter keeps them in memory for an hour.
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -47,22 +48,50 @@ CREATE TABLE IF NOT EXISTS ledger (
 MIGRATIONS = (
     ("votes", "reason_public", "INTEGER NOT NULL DEFAULT 0"),
     ("submissions", "read_note", "TEXT"),
-    ("submissions", "consent", "INTEGER"),          # consent version; 2 = at least 18 + CC0 (web.py CONSENT)
-    ("submissions", "licence", "TEXT"),             # of what the sender wrote: CC0-1.0
-    ("votes", "reason_licence", "TEXT"),            # of the doubt's reason: CC0-1.0 when there is one
+    (
+        "submissions",
+        "consent",
+        "INTEGER",
+    ),  # consent version; 2 = at least 18 + CC0 (web.py CONSENT)
+    ("submissions", "licence", "TEXT"),  # of what the sender wrote: CC0-1.0
+    (
+        "votes",
+        "reason_licence",
+        "TEXT",
+    ),  # of the doubt's reason: CC0-1.0 when there is one
 )
 
-PUBLIC_PENDING = ("id", "created", "status", "atlas", "target", "source", "base", "item", "reference", "ref_id")
-PUBLIC_DECIDED = PUBLIC_PENDING + ("description", "proposed_value", "proposed_status", "locator",
-                                   "decided_at", "reason", "applied", "commit_sha", "licence")
+PUBLIC_PENDING = (
+    "id",
+    "created",
+    "status",
+    "atlas",
+    "target",
+    "source",
+    "base",
+    "item",
+    "reference",
+    "ref_id",
+)
+PUBLIC_DECIDED = PUBLIC_PENDING + (
+    "description",
+    "proposed_value",
+    "proposed_status",
+    "locator",
+    "decided_at",
+    "reason",
+    "applied",
+    "commit_sha",
+    "licence",
+)
 
 
 def now() -> str:
-    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    return dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat()
 
 
 def today() -> str:
-    return dt.datetime.now(dt.timezone.utc).date().isoformat()
+    return dt.datetime.now(dt.UTC).date().isoformat()
 
 
 def token_hash(token: str) -> str:
@@ -76,7 +105,9 @@ class Store:
         with self.connect() as c:
             c.executescript(SCHEMA)
             for table, col, decl in MIGRATIONS:
-                if col not in {r["name"] for r in c.execute(f"PRAGMA table_info({table})")}:
+                if col not in {
+                    r["name"] for r in c.execute(f"PRAGMA table_info({table})")
+                }:
                     c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
 
     def connect(self) -> sqlite3.Connection:
@@ -91,31 +122,49 @@ class Store:
         cols = ["created", "status", *fields]
         vals = [now(), "pending", *fields.values()]
         with self.connect() as c:
-            cur = c.execute(f"INSERT INTO submissions ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", vals)
+            cur = c.execute(
+                f"INSERT INTO submissions ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+                vals,
+            )
             return int(cur.lastrowid)
 
     def submission(self, sid: int) -> dict | None:
         with self.connect() as c:
-            r = c.execute("SELECT * FROM submissions WHERE id = ?", (sid,)).fetchone()
+            r = c.execute(
+                "SELECT * FROM submissions WHERE id = ?", (sid,)
+            ).fetchone()
             return dict(r) if r else None
 
     def submissions(self, status: str | None = None) -> list[dict]:
         with self.connect() as c:
             if status:
-                rows = c.execute("SELECT * FROM submissions WHERE status = ? ORDER BY id DESC", (status,)).fetchall()
+                rows = c.execute(
+                    "SELECT * FROM submissions WHERE status = ? ORDER BY id DESC",
+                    (status,),
+                ).fetchall()
             else:
-                rows = c.execute("SELECT * FROM submissions ORDER BY id DESC").fetchall()
+                rows = c.execute(
+                    "SELECT * FROM submissions ORDER BY id DESC"
+                ).fetchall()
             return [dict(r) for r in rows]
 
     def public_submissions(self) -> list[dict]:
         out = []
         for s in self.submissions():
-            keys = PUBLIC_PENDING if s["status"] == "pending" else PUBLIC_DECIDED
+            keys = (
+                PUBLIC_PENDING if s["status"] == "pending" else PUBLIC_DECIDED
+            )
             row = {k: s[k] for k in keys}
-            if s["status"] in ("accepted", "published", "failed") and s.get("name"):
-                row["credit"] = s["name"]          # typed in for credit, shown once accepted
+            if s["status"] in ("accepted", "published", "failed") and s.get(
+                "name"
+            ):
+                row["credit"] = s[
+                    "name"
+                ]  # typed in for credit, shown once accepted
             if row["status"] == "failed":
-                row["status"] = "accepted"        # publishing will be retried; not a public state of its own
+                row["status"] = (
+                    "accepted"  # publishing will be retried; not a public state of its own
+                )
             for k in ("target", "source", "applied"):
                 if row.get(k):
                     row[k] = json.loads(row[k])
@@ -125,41 +174,84 @@ class Store:
     def update_submission(self, sid: int, **fields: Any) -> None:
         sets = ",".join(f"{k} = ?" for k in fields)
         with self.connect() as c:
-            c.execute(f"UPDATE submissions SET {sets} WHERE id = ?", (*fields.values(), sid))
+            c.execute(
+                f"UPDATE submissions SET {sets} WHERE id = ?",
+                (*fields.values(), sid),
+            )
 
-    def decide(self, sid: int, status: str, reason: str | None, final_yaml: str | None = None) -> None:
+    def decide(
+        self,
+        sid: int,
+        status: str,
+        reason: str | None,
+        final_yaml: str | None = None,
+    ) -> None:
         assert status in ("accepted", "rejected")
-        self.update_submission(sid, status=status, reason=reason, final_yaml=final_yaml, decided_at=now(), error=None)
+        self.update_submission(
+            sid,
+            status=status,
+            reason=reason,
+            final_yaml=final_yaml,
+            decided_at=now(),
+            error=None,
+        )
 
     def purge_contacts(self, days: int = 180) -> int:
         """E-mail addresses are for questions about a submission; they go once it is long decided
         (privacy notice: six months after the decision)."""
-        cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).replace(microsecond=0).isoformat()
+        cutoff = (
+            (dt.datetime.now(dt.UTC) - dt.timedelta(days=days))
+            .replace(microsecond=0)
+            .isoformat()
+        )
         with self.connect() as c:
-            return c.execute("UPDATE submissions SET email = NULL WHERE email IS NOT NULL AND decided_at IS NOT NULL "
-                             "AND decided_at < ?", (cutoff,)).rowcount
+            return c.execute(
+                "UPDATE submissions SET email = NULL WHERE email IS NOT NULL AND decided_at IS NOT NULL "
+                "AND decided_at < ?",
+                (cutoff,),
+            ).rowcount
 
     def next_accepted(self) -> dict | None:
         with self.connect() as c:
-            r = c.execute("SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1").fetchone()
+            r = c.execute(
+                "SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1"
+            ).fetchone()
             return dict(r) if r else None
 
     # ---- votes -----------------------------------------------------------------------
-    def vote(self, key: str, token: str, kind: str | None, reason: str | None, reason_licence: str | None = None) -> dict:
+    def vote(
+        self,
+        key: str,
+        token: str,
+        kind: str | None,
+        reason: str | None,
+        reason_licence: str | None = None,
+    ) -> dict:
         """kind None withdraws this browser's vote. One vote per browser and statement."""
         th = token_hash(token)
         with self.lock, self.connect() as c:
             if kind is None:
-                c.execute("DELETE FROM votes WHERE key = ? AND token = ?", (key, th))
+                c.execute(
+                    "DELETE FROM votes WHERE key = ? AND token = ?", (key, th)
+                )
             else:
                 t = now()
-                c.execute("""INSERT INTO votes (key, token, kind, reason, reason_licence, created, updated) VALUES (?,?,?,?,?,?,?)
+                c.execute(
+                    """INSERT INTO votes (key, token, kind, reason, reason_licence, created, updated) VALUES (?,?,?,?,?,?,?)
                              ON CONFLICT(key, token) DO UPDATE SET kind = excluded.kind, reason = excluded.reason,
                              reason_licence = excluded.reason_licence,
                              updated = excluded.updated, resolved_at = NULL, resolution = NULL,
                              reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END""",
-                          (key, th, kind, reason if kind == "doubt" else None,
-                           reason_licence if kind == "doubt" and reason else None, t, t))
+                    (
+                        key,
+                        th,
+                        kind,
+                        reason if kind == "doubt" else None,
+                        reason_licence if kind == "doubt" and reason else None,
+                        t,
+                        t,
+                    ),
+                )
         return self.counts([key])[key]
 
     def counts(self, keys: list[str]) -> dict[str, dict]:
@@ -182,8 +274,11 @@ class Store:
         it (it is free text from anyone; hAInrich2 D4/D6). The moderation view gets every reason
         and the row id to publish or hide it by."""
         with self.connect() as c:
-            rows = c.execute("SELECT rowid AS id, key, kind, reason, reason_public, created, updated, resolved_at, resolution "
-                             "FROM votes WHERE kind = ? ORDER BY resolved_at IS NOT NULL, updated DESC", (kind,)).fetchall()
+            rows = c.execute(
+                "SELECT rowid AS id, key, kind, reason, reason_public, created, updated, resolved_at, resolution "
+                "FROM votes WHERE kind = ? ORDER BY resolved_at IS NOT NULL, updated DESC",
+                (kind,),
+            ).fetchall()
         out = [dict(r) for r in rows]
         if not moderation:
             for r in out:
@@ -194,47 +289,79 @@ class Store:
 
     def set_reason_public(self, vote_id: int, public: bool) -> None:
         with self.connect() as c:
-            c.execute("UPDATE votes SET reason_public = ? WHERE rowid = ?", (1 if public else 0, vote_id))
+            c.execute(
+                "UPDATE votes SET reason_public = ? WHERE rowid = ?",
+                (1 if public else 0, vote_id),
+            )
 
     def resolve_doubts(self, key: str, resolution: str) -> int:
         with self.connect() as c:
-            cur = c.execute("UPDATE votes SET resolved_at = ?, resolution = ? WHERE key = ? AND kind = 'doubt' AND resolved_at IS NULL",
-                            (now(), resolution, key))
+            cur = c.execute(
+                "UPDATE votes SET resolved_at = ?, resolution = ? WHERE key = ? AND kind = 'doubt' AND resolved_at IS NULL",
+                (now(), resolution, key),
+            )
             return cur.rowcount
 
     # ---- ledger ------------------------------------------------------------------------
     def spent_today(self) -> float:
         with self.connect() as c:
-            r = c.execute("SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
-                          (today(),)).fetchone()
+            r = c.execute(
+                "SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
+                (today(),),
+            ).fetchone()
             return float(r[0])
 
-    def reserve(self, cap: float, amount: float, submission: int, model: str) -> int | None:
+    def reserve(
+        self, cap: float, amount: float, submission: int, model: str
+    ) -> int | None:
         """Book the worst case before any money can flow; None if it would pass the daily cap.
         Check and booking happen in one transaction, so two clicks cannot both slip under the cap."""
         with self.lock, self.connect() as c:
             c.execute("BEGIN IMMEDIATE")
             try:
-                r = c.execute("SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
-                              (today(),)).fetchone()
+                r = c.execute(
+                    "SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
+                    (today(),),
+                ).fetchone()
                 if float(r[0]) + amount > cap:
                     c.execute("ROLLBACK")
                     return None
-                cur = c.execute("INSERT INTO ledger (day, created, submission, model, reserved) VALUES (?,?,?,?,?)",
-                                (today(), now(), submission, model, amount))
+                cur = c.execute(
+                    "INSERT INTO ledger (day, created, submission, model, reserved) VALUES (?,?,?,?,?)",
+                    (today(), now(), submission, model, amount),
+                )
                 c.execute("COMMIT")
                 return int(cur.lastrowid)
             except Exception:
                 c.execute("ROLLBACK")
                 raise
 
-    def settle(self, lid: int, dollars: float, usage: dict, note: str | None = None) -> None:
+    def settle(
+        self, lid: int, dollars: float, usage: dict, note: str | None = None
+    ) -> None:
         with self.connect() as c:
-            c.execute("""UPDATE ledger SET dollars = ?, settled = 1, input_tokens = ?, output_tokens = ?, cache_read = ?,
+            c.execute(
+                """UPDATE ledger SET dollars = ?, settled = 1, input_tokens = ?, output_tokens = ?, cache_read = ?,
                          cache_write = ?, web_searches = ?, web_fetches = ?, note = ? WHERE id = ?""",
-                      (dollars, usage.get("input_tokens"), usage.get("output_tokens"), usage.get("cache_read"),
-                       usage.get("cache_write"), usage.get("web_searches"), usage.get("web_fetches"), note, lid))
+                (
+                    dollars,
+                    usage.get("input_tokens"),
+                    usage.get("output_tokens"),
+                    usage.get("cache_read"),
+                    usage.get("cache_write"),
+                    usage.get("web_searches"),
+                    usage.get("web_fetches"),
+                    note,
+                    lid,
+                ),
+            )
 
     def ledger(self, days: int = 7) -> list[dict]:
         with self.connect() as c:
-            return [dict(r) for r in c.execute("SELECT * FROM ledger ORDER BY id DESC LIMIT ?", (days * 50,))]
+            return [
+                dict(r)
+                for r in c.execute(
+                    "SELECT * FROM ledger ORDER BY id DESC LIMIT ?",
+                    (days * 50,),
+                )
+            ]

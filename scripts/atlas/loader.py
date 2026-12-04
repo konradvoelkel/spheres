@@ -1,4 +1,5 @@
 """Load data/atlas.yaml with ruamel (round-trip, so every node keeps its line number)."""
+
 from __future__ import annotations
 
 import datetime
@@ -14,7 +15,10 @@ def yaml_rt() -> YAML:
     y.preserve_quotes = True
     y.width = 4096
     y.indent(mapping=2, sequence=4, offset=2)
-    y.representer.add_representer(type(None), lambda r, _d: r.represent_scalar("tag:yaml.org,2002:null", "null"))
+    y.representer.add_representer(
+        type(None),
+        lambda r, _d: r.represent_scalar("tag:yaml.org,2002:null", "null"),
+    )
     return y
 
 
@@ -49,7 +53,11 @@ def line_of(root: Any, path: tuple) -> int:
             if isinstance(node, CommentedMap) and step in node:
                 line = node.lc.key(step)[0] + 1
                 node = node[step]
-            elif isinstance(node, CommentedSeq) and isinstance(step, int) and 0 <= step < len(node):
+            elif (
+                isinstance(node, CommentedSeq)
+                and isinstance(step, int)
+                and 0 <= step < len(node)
+            ):
                 line = node.lc.item(step)[0] + 1
                 node = node[step]
             else:
@@ -65,10 +73,19 @@ def format_path(plain: Any, path: tuple) -> str:
     for step in path:
         if isinstance(step, int):
             label = str(step)
-            if isinstance(node, list) and 0 <= step < len(node) and isinstance(node[step], dict) and "id" in node[step]:
+            if (
+                isinstance(node, list)
+                and 0 <= step < len(node)
+                and isinstance(node[step], dict)
+                and "id" in node[step]
+            ):
                 label = str(node[step]["id"])
             out += f"[{label}]"
-            node = node[step] if isinstance(node, list) and 0 <= step < len(node) else None
+            node = (
+                node[step]
+                if isinstance(node, list) and 0 <= step < len(node)
+                else None
+            )
         else:
             out += ("." if out else "") + str(step)
             node = node.get(step) if isinstance(node, dict) else None

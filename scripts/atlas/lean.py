@@ -4,6 +4,7 @@ Statements are stated against the opaque placeholders of lean/MotivicAtlas/Core.
 generator owns the docstring and the statement of each marker block; everything after the
 `-- ATLAS-PROOF` line belongs to humans and is never rewritten.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +32,12 @@ REQUIRE = {
     "char_ne_2": "(h2 : ringChar k ≠ 2)",
     "char_0": "[CharZero k]",
 }
-SHEAF_TERM = {"GW": "GW {k}", "W": "WittSheaf {k}", "Z": "ZSheaf {k}", "Gm": "GmSheaf {k}"}
+SHEAF_TERM = {
+    "GW": "GW {k}",
+    "W": "WittSheaf {k}",
+    "Z": "ZSheaf {k}",
+    "Gm": "GmSheaf {k}",
+}
 
 
 def default_file(e: dict) -> str:
@@ -51,7 +57,11 @@ def binders(e: dict) -> tuple[str, str] | None:
     if base not in BASE_FIELD:
         return None
     k, b = BASE_FIELD[base]
-    extra = [REQUIRE[r] for r in e["base"].get("requires", []) or [] if REQUIRE.get(r) and REQUIRE[r] not in b]
+    extra = [
+        REQUIRE[r]
+        for r in e["base"].get("requires", []) or []
+        if REQUIRE.get(r) and REQUIRE[r] not in b
+    ]
     return k, " ".join(x for x in [b, *extra] if x)
 
 
@@ -65,7 +75,12 @@ def statement(e: dict, A: Atlas) -> str | None:
     if bk is None:
         return None
     k = bk[0]
-    p, q, a, b = e["target"]["p"], e["target"]["q"], e["source"]["a"], e["source"]["b"]
+    p, q, a, b = (
+        e["target"]["p"],
+        e["target"]["q"],
+        e["source"]["a"],
+        e["source"]["b"],
+    )
     pi = f"UnstablePi {k} (MotSphere {k} {p} {q}) {a} {b}"
     rv = A.render_value(e["value"])
     if rv["zero"]:
@@ -91,13 +106,18 @@ def header_hash(head: str) -> str:
 def docstring(e: dict, A: Atlas) -> str:
     base = A.bases.get(e["base"]["id"], {})
     req = ", ".join(e["base"].get("requires", []) or []) or "none"
-    tg = ", ".join((e.get("lean") or {}).get("mathlib_targets", []) or []) or "none"
+    tg = (
+        ", ".join((e.get("lean") or {}).get("mathlib_targets", []) or [])
+        or "none"
+    )
     val = A.render_value(e["value"])["plain"]
     lab = re.sub(r"\$", "", str(base.get("label", e["base"]["id"])))
-    return (f"/-- Atlas `{e['id']}`: {e['title']}.\n"
-            f"Status {e['status']}; verification {e['verification']['level']}; base {lab} (requires: {req}).\n"
-            f"Value: {val}. Missing mathlib notions: {tg}.\n"
-            f"See https://spheres.konradvoelkel.com/{A.atlases[e['atlas']]['path']}/e/{e['id']}/ -/")
+    return (
+        f"/-- Atlas `{e['id']}`: {e['title']}.\n"
+        f"Status {e['status']}; verification {e['verification']['level']}; base {lab} (requires: {req}).\n"
+        f"Value: {val}. Missing mathlib notions: {tg}.\n"
+        f"See https://spheres.konradvoelkel.com/{A.atlases[e['atlas']]['path']}/e/{e['id']}/ -/"
+    )
 
 
 def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
@@ -107,15 +127,23 @@ def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
     bk = binders(e)
     bind = f" {bk[1]}" if bk and bk[1] else ""
     head = f"{docstring(e, A)}\ntheorem {e['id']}{bind} :\n    {stmt} := by\n"
-    return (f"{BEGIN}{e['id']}  sha256:{header_hash(head)}\n{head}"
-            f"{PROOF}\n{proof.rstrip()}\n"
-            f"{END}{e['id']}\n")
+    return (
+        f"{BEGIN}{e['id']}  sha256:{header_hash(head)}\n{head}"
+        f"{PROOF}\n{proof.rstrip()}\n"
+        f"{END}{e['id']}\n"
+    )
 
 
 def lean_entries(A: Atlas) -> list[dict[str, Any]]:
-    return [e for e in A.entries.values() if (e.get("lean") or {}).get("status", "none") != "none"]
+    return [
+        e
+        for e in A.entries.values()
+        if (e.get("lean") or {}).get("status", "none") != "none"
+    ]
 
 
 def statement_supported(e: dict, A: Atlas) -> bool:
     """Generated statements exist for the motivic unstable atlas; other atlases need lean.statement."""
-    return A.kind(e.get("atlas", "")) == "motivic_unstable" or bool((e.get("lean") or {}).get("statement"))
+    return A.kind(e.get("atlas", "")) == "motivic_unstable" or bool(
+        (e.get("lean") or {}).get("statement")
+    )

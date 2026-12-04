@@ -1,5 +1,6 @@
 """Sliding-window rate limits, checked and counted in one step under one lock (PLAYBOOK §3.6:
 a limit that is checked, awaited, then counted is not a limit). Keys live in memory only."""
+
 from __future__ import annotations
 
 import threading
@@ -8,7 +9,9 @@ from collections import defaultdict, deque
 
 
 class Limiter:
-    def __init__(self, max_events: int, window_s: float, clock=time.monotonic) -> None:
+    def __init__(
+        self, max_events: int, window_s: float, clock=time.monotonic
+    ) -> None:
         self.max = max_events
         self.window = window_s
         self.clock = clock
@@ -25,7 +28,9 @@ class Limiter:
             if len(q) >= self.max:
                 return False
             q.append(t)
-            if len(self.events) > 50_000:      # keep memory bounded under a flood of addresses
+            if (
+                len(self.events) > 50_000
+            ):  # keep memory bounded under a flood of addresses
                 for k in [k for k, v in self.events.items() if not v][:10_000]:
                     del self.events[k]
             return True

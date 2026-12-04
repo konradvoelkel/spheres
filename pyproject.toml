@@ -6,7 +6,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = ["ruamel.yaml==0.19.1", "jsonschema==4.26.0", "anthropic==2.14.0"]
 
 [dependency-groups]
-dev = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1"]
 
 [tool.uv]
 package = false
@@ -14,3 +14,28 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["scripts", "."]
+
+# Code quality as in the EiPy notes, "Code-Qualität" (ruff, mypy). Line length 80 as there.
+[tool.ruff]
+line-length = 80
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]       # the formatter wraps; long strings stay readable
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]    # assert False is fine in tests
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+files = ["scripts", "service", "tests"]
+mypy_path = "scripts"
+explicit_package_bases = true
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_unused_configs = true
