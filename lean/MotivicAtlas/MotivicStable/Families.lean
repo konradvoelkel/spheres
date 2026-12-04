@@ -41,4 +41,14 @@ theorem rso_first_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hchar :
   sorry
 -- ATLAS-STUB-END: rso_first_stem_vanishing
 
+-- ATLAS-STUB-BEGIN: rondigs_char2_zero_line  sha256:2a194e84311df30a
+/-- Atlas family `rondigs_char2_zero_line`: Morel's zero line in characteristic $2$.
+Status proved; verification citation_checked; base field k of characteristic 2 (requires: none).
+Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_char2_zero_line/ -/
+theorem rondigs_char2_zero_line (k : Type*) [Field k] [CharP k 2] (w : ℤ) (h : w = w) :
+    Nonempty ((StablePi k w w).sections ≃+ (KMW k (-w)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_char2_zero_line
+
 end MotivicAtlas.MotivicStable
