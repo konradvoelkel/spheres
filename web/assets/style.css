@@ -112,9 +112,6 @@ table.grid.preview td.selected::after { border-style: dashed; }
 #counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
 .legend { color: var(--muted); font-size: 0.85rem; }
 .legend > span.lg { margin-right: 1rem; white-space: nowrap; }
-.spheres table td, .spheres table th { padding: 0.15rem 0.35rem; text-align: center; font-size: 0.85rem; }
-.spheres a { text-decoration: none; }
-.spheres a.current { font-weight: 700; text-decoration: underline; }
 #drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(30rem, 100vw); background: var(--bg); border-left: 3px solid var(--brand); box-shadow: -6px 0 24px rgb(0 0 0 / 0.15); padding: 1rem 1.2rem; overflow-y: auto; z-index: 5; }
 #drawer dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 0.8rem; }
 #drawer dt { color: var(--muted); }
@@ -230,3 +227,58 @@ table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 .cell.guess .glyph { color: #a33d33; font-style: normal; }
 @media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }
 .note { border-left: 3px solid var(--muted); padding-left: 0.8rem; margin: 1rem 0; }
+
+/* UX review 2026-12-04 ------------------------------------------------------------------------------------------ */
+/* Grid: row and column numbers stay in view while the grid scrolls (it scrolls inside its box on small screens). */
+.gridwrap { overflow: auto; max-height: 85vh; }
+table.grid thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
+table.grid tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); }
+table.grid thead th:first-child { left: 0; z-index: 3; }
+/* Drawer: the title and the buttons stay at the top while the body scrolls. */
+#drawer { padding-top: 0; }
+#drawer .drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.4rem; margin: 0 -1.2rem 0.6rem;
+  padding: 0.6rem 1.2rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+#drawer .drawer-head h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.15rem; overflow-x: auto; overflow-y: hidden; }
+#drawer .drawer-head button { float: none; margin: 0; }
+#drawer dd { overflow-y: hidden; padding-block: 1px; }
+#drawer section.links h4 { margin: 0.7rem 0 0.2rem; font-size: 0.95rem; }
+#drawer details.more > summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0 0.4rem; }
+details.note > summary { cursor: pointer; }
+details.note > summary .badge { margin: 0 0.3rem; }
+details.note > summary .note-first { display: block; margin-top: 0.2rem; }
+details.note[open] > summary { margin-bottom: 0.4rem; }
+/* Sphere selector next to the S^{p,q} heading. */
+.heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
+details.sphere-pick { position: relative; }
+details.sphere-pick > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: baseline; gap: 0.4rem;
+  border: 1px solid var(--brand); border-radius: 999px; padding: 0.1rem 0.7rem; color: var(--brand); }
+details.sphere-pick > summary::-webkit-details-marker { display: none; }
+details.sphere-pick > summary::after { content: "▾"; }
+details.sphere-pick .sp-label { font-weight: 600; }
+details.sphere-pick .pick-panel { position: absolute; left: 0; top: calc(100% + 0.3rem); z-index: 4; background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: 0 6px 24px rgb(0 0 0 / 0.15); padding: 0.5rem; max-width: min(46rem, calc(100vw - 2rem));
+  max-height: 70vh; overflow: auto; }
+details.sphere-pick table { border-collapse: collapse; }
+details.sphere-pick th { color: var(--muted); font-weight: 600; font-size: 0.8rem; padding: 0.1rem 0.3rem; }
+details.sphere-pick td { padding: 0.1rem; text-align: center; }
+details.sphere-pick td a { display: block; min-width: 3.2rem; padding: 0.15rem 0.3rem; border-radius: 0.3rem; text-decoration: none; white-space: nowrap; }
+details.sphere-pick td a:hover { background: var(--brand-ground); }
+details.sphere-pick td a small { display: block; color: var(--muted); font-size: 0.72rem; line-height: 1.1; }
+details.sphere-pick td a[aria-current="page"] { background: var(--brand); color: var(--bg); font-weight: 700; }
+details.sphere-pick td a[aria-current="page"] small { color: inherit; }
+@media (max-width: 40rem) { details.sphere-pick { position: static; } .heading-row { position: relative; } details.sphere-pick .pick-panel { left: 0; } }
+/* An atlas with nothing catalogued says so above its grid. */
+.empty-atlas { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--open); border-radius: var(--radius);
+  padding: 0.6rem 0.8rem; margin: 0 0 0.8rem; }
+/* The console folds to one line on a phone. */
+nav.lcars .lc-toggle { display: none; }
+@media (max-width: 40rem) {
+  nav.lcars .lc-toggle:not([hidden]) { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 0.5rem; align-items: baseline; }
+  nav.lcars .lc-toggle .lc-cap { text-align: left; }
+  nav.lcars .lc-toggle:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  nav.lcars[data-folded] .lc-row, nav.lcars[data-folded] .lc-status { display: none; }
+}
+#drawer ul.links ul { padding-left: 1rem; margin: 0.15rem 0 0.3rem; }
+#drawer ul.links ul li { margin-bottom: 0.15rem; }
+details.sphere-pick thead th:first-child { white-space: nowrap; }
+@media (max-width: 40rem) { .legend > span.lg { white-space: normal; } }

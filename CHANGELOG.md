@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-04 (night) — UX review: a shorter drawer, a visible sphere selector, empty atlases explained
+
+- From a UX review of staging (SPEC §13.9). The drawer puts "In other atlases" right after value and source, grouped by atlas and map, at most three links per atlas with the rest (and every link with nothing recorded about its map) behind "+N more"; notes collapse to title and first sentence; title and Close stay at the top. The drawer of $\pi^s_3$ shrinks from about 4,700 to about 2,200 px. Items are named by title instead of internal id in the drawer and on entry pages, `/open/`, `/refs/`, `/lean/` and technique pages (id as tooltip).
+- Paged atlases: the sphere selector moves from a clipped table at the bottom of the sidebar to a popover next to the $S^{p,q}$ heading, naming each sphere, with its count of cells with a value as secondary text.
+- `/c2-unstable/` and `/etale/` say that nothing is catalogued yet; home cards count cells with a value (classical unstable 97, not 150) and say "1 result". The grid caption says what the source table covers and links to the conventions; technique pages link to the atlases with the technique highlighted.
+- Phone width: the console folds to one line, legend items wrap (no sideways scroll at 375 px), grid row and column numbers are sticky. Small fixes: no scrollbar on the drawer's value, 𝔾ₘ instead of "G_m" in a technique label, plain labels with Unicode sub- and superscripts (π₃,₂(𝟙)), coordinates in one order in every atlas (group, then sphere; no "row"), one row per open cell on `/open/` with all its bases and no "conjecture conjecture", clearer wording in the Toda table's statement, wild guesses marked ⚂ instead of ‽. Three new Playwright smoke tests (drawer order, sphere selector, phone width).
+
 ## 2026-12-04 (night) — search metadata (SEO audit, minor fixes)
 
 - Titles and meta descriptions say what a mathematician would search for: "Motivic unstable homotopy groups of spheres", "Homotopy groups of S^{2,1}, motivic unstable", "π_{5,3}(𝔸²∖0) over ℂ" (indices keep their braces; σ and ≠ no longer vanish, so the C₂ pages of $S^2$ and $S^{2\sigma}$ have different titles). Item descriptions name the value, status, atlas and first source with its locator. The home title is "Atlas of Spheres: homotopy groups of spheres, with sources" instead of "Atlases".

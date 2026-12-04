@@ -431,7 +431,7 @@ little gain here.
   then a link at the same base, stabilization before realization and underlying, completion and
   $C_2$ maps, real realization and fixed points last; with no link, $\mathbb{Z}/2$. Guesses are
   computed at build time (`g` per cell and state, reasons in `why`), drawn hatched and italic with
-  ‽, and the counter says how many and why: "not mathematics".
+  ⚂ (a die; not "?", which means open), and the counter says how many and why: "not mathematics".
 
 ### 6.4 Implications and projection view
 
@@ -723,6 +723,45 @@ corresponding cell there, so that the same place can be compared across atlases.
   shows (passing over the console to the grid previews nothing); once one shows, the next button
   shows at once; keyboard focus at once. While an atlas is previewed the heading reads "Preview"
   and names that atlas, and the lede is dimmed.
+
+### 13.9 Reading the explorer: UX review of staging (2026-12-04)
+
+A review of the live staging site at 1024 px, 375 px and in dark mode found the drawer long and the
+sphere picker hidden. Implemented:
+
+- **Drawer order.** Value, base, status, verification and source first; then "In other atlases";
+  then the statement and citations of the source; then the notes. The title and the Close and Copy
+  link buttons stay at the top while the drawer scrolls (sticky head).
+- **In other atlases** is grouped by atlas and, within an atlas, by map ("← Geometric fixed points
+  (over C₂)"), one short line per cell. At most three links per atlas show at once, isomorphisms
+  first; the rest, and every link about whose map nothing is recorded, sit behind "+N more".
+  Items are named by their titles (link to their page, internal id in the tooltip), here and on
+  entry pages, `/open/`, `/refs/` ("Cited by"), `/lean/` and technique pages ("Used by").
+- **Notes** in the drawer show their title, badge and first sentence; the rest opens on demand
+  (`<details>`). The same notes sit on several cells (stems 3, 7, 11, 15, 19). `/notes/` shows them
+  in full.
+- **Coordinates** read the same in every atlas: the indices of the group, then those of the sphere,
+  in the atlas's order (`i = 6, n = 3`; `a = 6, b = 4, p = 3, q = 2`; `k = 3`), then in parentheses
+  the derived ones the axes use. The layout-only `row` of the stable atlases is not shown.
+- **Sphere selector** (paged atlases): next to the $S^{p,q}$ heading, a popover labelled
+  $S^{p,q}$ with the spheres in a grid (rows $q$, columns $p$), each link named as its page names the
+  sphere ($S^{3,2}$; $S^{1+\sigma}$ in the $C_2$ atlas) with the number of cells with a value as
+  secondary text. It keeps the view (base, filters) like the old picker; Escape or a click elsewhere
+  closes it.
+- **Empty atlases** say so above the grid ("Nothing is catalogued in this atlas yet"), and their home
+  cards say "nothing catalogued yet; maps from other atlases only". Home cards count cells *with a
+  value* at some level and base (classical unstable: 97, as the grid shows), and say "1 result".
+- **Coverage.** The grid caption says what each source table on the page covers ("… covers
+  $1\le n\le8$, $1\le i\le12$; outside it, an empty cell means not entered yet, not unknown") and
+  links to the conventions.
+- **Phone width.** The console folds to one line ("Atlas: Classical unstable · spaces · groups ▾")
+  below 40rem; row and column numbers of the grid are sticky inside its scroll box (at most 85% of the
+  window high); legend items wrap.
+- **Technique pages** link to each atlas the technique is used in, with it highlighted
+  (`?hl=contrib&tech=<id>`).
+- Plain-text labels (page titles, drawer, tooltips) use Unicode sub- and superscripts where a
+  character has one ($\pi_{3,2}(\mathbb{1})$ → π₃,₂(𝟙)); on `/open/` a title that already ends in
+  its status gets no second badge, and open cells list all bases they hold over in one row.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

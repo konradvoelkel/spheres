@@ -40,7 +40,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   await expect(page.locator("#drawer")).toContainText("In other atlases");
   await page.keyboard.press("Escape");
   await expect(page.locator("#drawer")).toBeHidden();
-  await page.locator("details.spheres > summary").click();
+  await page.locator("details.sphere-pick > summary").click();
   await page.locator('a[data-path="/motivic-unstable/s/2-1/"]').click();
   await expect(page).toHaveURL(/\/motivic-unstable\/s\/2-1\/\?base=C$/);
   await expect(page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]')).toContainText("Z/12");
@@ -83,7 +83,8 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   await expect(d).toBeVisible();
   await expect(d).toContainText("Hatcher 2002");
   await expect(d).toContainText("Complex realization");
-  await expect(d).toContainText("isomorphism by pi_3_2_of_s_2_1");
+  await expect(d).toContainText("isomorphism by Unstable motivic Hopf map group");      // titles, not ids
+  await expect(d.getByRole("link", { name: "Unstable motivic Hopf map group" }).first()).toHaveAttribute("title", "pi_3_2_of_s_2_1");
   expect(w.errors).toEqual([]);
 });
 
@@ -95,6 +96,7 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   await expect(d).toContainText("Why this number?");
   await expect(d).toContainText("Why Bernoulli numbers");
   await expect(d).not.toContainText("What it means");
+  await d.locator("details.note > summary").first().click();               // notes open on demand
   await d.getByRole("link", { name: "All notes →" }).first().click();
   await expect(page.locator("h1")).toHaveText("Notes");
   await expect(page.locator("#image_of_j_orders")).toBeVisible();
@@ -160,6 +162,87 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   expect(xml).toContain(`${landing}</loc>`);
   expect(xml).not.toContain("/motivic-unstable/</loc>");
   expect(xml).not.toContain("/contribute/</loc>");
+});
+
+test("drawer: value and source, then the other atlases grouped by atlas, then statement and notes, collapsed", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/#cell=_.3");
+  const d = page.locator("#drawer");
+  await expect(d).toBeVisible();
+  await expect(d.locator(".drawer-title")).toBeVisible();
+  // order of the drawer's sections
+  const order = await d.locator("[data-body] > *").evaluateAll((ns) => ns.map((n) => n.tagName + (n.className ? "." + n.className : "")));
+  const at = (re) => order.findIndex((x) => re.test(x));
+  expect(at(/^DL/)).toBe(0);
+  expect(at(/^SECTION\.links/)).toBeGreaterThan(0);
+  expect(at(/^SECTION\.links/)).toBeLessThan(at(/^H4/));                 // before the statement's citations
+  expect(at(/^SECTION\.links/)).toBeLessThan(at(/^DETAILS\.note/));
+  // one group per atlas; links about whose map nothing is recorded are folded away
+  await expect(d.locator("section.links > h4")).toHaveText(["Motivic, stable", "C₂-equivariant, stable", "Classical, unstable"]);
+  const more = d.locator("section.links > details.more").first();
+  await expect(more.locator("summary")).toContainText("+2 more (nothing recorded about the map)");
+  await expect(more.locator("ul.links")).toBeHidden();
+  await expect(d).not.toContainText("motivic_stable_pi_3_1_c");               // titles, not ids
+  // notes: title and first sentence; the rest on demand
+  const note = d.locator("details.note").first();
+  await expect(note.locator("summary")).toContainText("the image of J");
+  await expect(note).not.toHaveAttribute("open", "");
+  await note.locator("summary").click();
+  await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
+  // the drawer is far shorter than its 4,700 px before the review
+  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3000);
+  // the value row needs no scrollbar
+  const dd = d.locator("dd").nth(1);
+  expect(await dd.evaluate((n) => n.scrollHeight - n.clientHeight)).toBeLessThanOrEqual(1);
+  expect(await dd.evaluate((n) => getComputedStyle(n).overflowY)).toBe("hidden");
+  expect(w.errors).toEqual([]);
+});
+
+test("sphere selector: next to the heading, names every sphere, keeps the view", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-unstable/?base=C");
+  const pick = page.locator(".heading-row details.sphere-pick");
+  await expect(pick.locator("summary")).toContainText("Sp,q");
+  await expect(pick.locator("summary")).toContainText("choose a sphere (91)");
+  await pick.locator("summary").click();
+  const panel = pick.locator(".pick-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("aria-label", /^S\^\(3,2\), \d+ cells with a value$/);
+  // the panel is not clipped: it fits in the window
+  const box = await panel.boundingBox();
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await pick.locator("summary").click();
+  await panel.getByRole("link", { name: /^S\^\(2,1\),/ }).click();
+  await expect(page).toHaveURL(/\/motivic-unstable\/s\/2-1\/\?base=C$/);
+  await expect(page.locator("h1.atlas-heading")).toContainText("in Motivic, unstable");
+  // the C2 atlas names its spheres as its pages do
+  await page.goto("/c2-unstable/");
+  await expect(page.locator(".empty-atlas")).toContainText("Nothing is catalogued in this atlas yet");
+  await expect(page.locator('details.sphere-pick a[aria-current="page"]')).toHaveAttribute("aria-label", /^S\^\(1\+σ\)/);
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("phone width: the console folds, the grid comes early, the drawer head stays", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 } });
+  const page = await ctx.newPage();
+  await page.goto("/classical-unstable/");
+  const lc = page.locator("nav.lcars");
+  await expect(lc).toHaveAttribute("data-folded", "");
+  await expect(lc.locator("[data-lc-summary]")).toHaveText("Classical unstable · spaces · groups");
+  await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeHidden();
+  expect((await page.locator("#grid").boundingBox()).y).toBeLessThan(700);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await lc.locator("[data-lc-toggle]").click();
+  await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeVisible();
+  expect(await page.locator("#grid tbody th").first().evaluate((n) => getComputedStyle(n).position)).toBe("sticky");
+  await page.goto("/classical-stable/#cell=_.3");
+  const d = page.locator("#drawer");
+  await d.evaluate((n) => { n.scrollTop = 1000; });
+  await expect(d.locator("[data-close]")).toBeInViewport();
+  await ctx.close();
 });
 
 // ---------- write path (SPEC §14); local dev server only ----------

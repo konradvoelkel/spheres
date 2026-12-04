@@ -166,7 +166,7 @@ vocabularies:
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in Morel's manuscript (A1TopologyLNM.pdf).
     - id: contractions
-      label: Contractions and G_m-loops
+      label: Contractions and 𝔾ₘ-loops
       category: foundations
       description: $\pi_{s+b,b}(X)\cong(\pi^{\mathbb{A}^1}_s X)_{-b}$ for $s \geq 1$ and $X$ connected.
       references: [Morel2012]
@@ -753,7 +753,7 @@ rules:
       - {id: contractions, role: contributory}
     citations:
       - {ref: Morel2012, locator: 'Introduction, Theorem 18; ms Thm 5.38', note: unstable A¹-connectivity}
-      - {ref: Morel2012, locator: ms Thm 5.13, note: 'G_m-loops of a 0-connected space are 0-connected; contraction'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '$\mathbb{G}_m$-loops of a 0-connected space are 0-connected; contraction'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: hopf_iso
@@ -1168,7 +1168,7 @@ tables:
     group_kind: abelian
     regime: unstable
     status: proved
-    statement: $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). $\mathbb{Z}_n$ there is $\mathbb{Z}/n$ here.
+    statement: $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). Hatcher writes $\mathbb{Z}_n$ for the cyclic group of order $n$; the atlas writes $\mathbb{Z}/n$.
     techniques: []
     citations:
       - {ref: Hatcher2002, locator: '§4.1, table on p. 339', note: 'extracted from [Toda 1962]'}

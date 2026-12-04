@@ -62,9 +62,12 @@ function initGrid(D) {
       }
     });
   }
+  // The sphere selector next to the heading is a popover: a click elsewhere or Escape closes it.
+  const pick = document.querySelector("details.sphere-pick");
+  document.addEventListener("click", (ev) => { if (pick?.open && !pick.contains(ev.target)) pick.open = false; });
   document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape") return;
-    if (!drawer.hidden) closeDrawer(); else if (sel) unselect();
+    if (pick?.open) { pick.open = false; pick.querySelector("summary").focus(); } else if (!drawer.hidden) closeDrawer(); else if (sel) unselect();
   });
   update();
   openFromHash();
@@ -97,6 +100,16 @@ function initGrid(D) {
     lc?.querySelectorAll("button[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === st.level)));
     render();
     retarget();
+    foldSummary();
+  }
+
+  /** The one line a folded console shows (phones): atlas, base, view. */
+  function foldSummary() {
+    const out = lc?.querySelector("[data-lc-summary]");
+    if (!out) return;
+    const txt = (el) => [...(el?.querySelectorAll("span") || [])].map((x) => x.textContent).join(" ");
+    out.textContent = [txt(lc.querySelector('a[aria-current="page"]')), txt(lc.querySelector('button[data-base][aria-pressed="true"]')),
+      txt(lc.querySelector('button[data-level][aria-pressed="true"]'))].filter(Boolean).join(" · ");
   }
 
   // ---- the selection ----
@@ -148,6 +161,12 @@ function initGrid(D) {
   function setupConsole() {
     if (!lc) return;
     lc.querySelectorAll("[data-js]").forEach((n) => { n.hidden = false; });
+    const fold = lc.querySelector("[data-lc-toggle]");
+    if (fold) {
+      const set = (open) => { fold.setAttribute("aria-expanded", String(open)); lc.toggleAttribute("data-folded", !open); };
+      set(!window.matchMedia("(max-width: 40rem)").matches);
+      fold.addEventListener("click", () => set(fold.getAttribute("aria-expanded") !== "true"));
+    }
     let timer = 0;
     const back = () => {
       clearTimeout(timer);
@@ -269,7 +288,10 @@ function initGrid(D) {
     table.classList.remove("preview");
     if (heading?.classList.contains("previewing")) { heading.innerHTML = ownHeading; heading.classList.remove("previewing"); }
     const cap = document.createElement("caption");
-    cap.textContent = `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}.`;
+    const conv = document.createElement("a");
+    conv.href = "/conventions/";
+    conv.textContent = "Indexing conventions";
+    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}.${D.cover || ""} `, conv, ".");
     table.append(cap);
     const key = s.level + "|" + s.base;
     const guessed = new Map();
@@ -317,7 +339,7 @@ function initGrid(D) {
     if (opts.guess) {
       const total = [...guessed.values()].reduce((x, y) => x + y, 0);
       counter.textContent = total
-        ? `${total} wild guesses, not mathematics: ` + [...guessed].map(([w, n]) => `${n} ${D.why[w]}`).join("; ") + "."
+        ? `⚂ ${total} wild guesses, not mathematics: ` + [...guessed].map(([w, n]) => `${n} ${D.why[w]}`).join("; ") + "."
         : "Nothing to guess here: every cell shown has a value.";
       lcStatus.textContent = total ? `Guessing ${total} cells.` : "Nothing to guess here.";
       return;
@@ -337,7 +359,7 @@ function initGrid(D) {
     const gl = document.createElement("span");
     gl.className = "glyph";
     gl.setAttribute("aria-hidden", "true");
-    gl.textContent = "‽";
+    gl.textContent = "⚂";      // a die: not "?", which means open / unknown
     sp.append(gl);
     sp.setAttribute("aria-label", `${c.coords}: wild guess, ${D.why[gu[1]]}`);
     sp.setAttribute("role", "img");
@@ -395,9 +417,7 @@ function initGrid(D) {
     select(c, true);
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren();
-    const h = document.createElement("h2");
-    h.innerHTML = D.html[c.title];
-    body.append(h);
+    drawer.querySelector(".drawer-title").innerHTML = D.html[c.title];
     const dl = document.createElement("dl");
     const row = (k, val, html = false) => {
       const dt = document.createElement("dt"); dt.textContent = k;
@@ -405,7 +425,7 @@ function initGrid(D) {
       if (html) dd.innerHTML = val; else dd.textContent = val;
       dl.append(dt, dd);
     };
-    row("Coordinates", c.coords);
+    row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
     if (v) {
       const item = D.items[v.i] || {};
       row("Value", D.html[v.h], true);
@@ -414,7 +434,7 @@ function initGrid(D) {
       row("Base", D.baseLabels[st.base]);
       row("Status", STATUS_LABEL[v.st]);
       row("Verification", v.vf.replace("_", " "));
-      row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${v.via})` : ""}`);
+      row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
     } else {
       row("Value", "nothing catalogued in this atlas yet");
@@ -439,6 +459,9 @@ function initGrid(D) {
       }
       body.append(act);
     }
+    // Order (UX review 2026-12-04): value and source, then the other atlases, then the statement and its citations,
+    // then the notes, collapsed to their first sentence.
+    if (c.links.length) body.append(linksBlock(c));
     if (v) {
       const tpl = document.getElementById("item-" + v.i);
       if (tpl) body.append(tpl.content.cloneNode(true));
@@ -461,34 +484,97 @@ function initGrid(D) {
       body.append(h3);
       for (const tpl of ns) body.append(tpl.content.cloneNode(true));
     }
-    if (c.links.length) {
-      const h3 = document.createElement("h3");
-      h3.textContent = "In other atlases";
-      body.append(h3);
-      const ul = document.createElement("ul");
-      ul.className = "links";
-      for (const l of c.links) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = `${linkUrl(l)}&from=${D.atlas}:${c.id}`;     // the console there can switch back to this cell
-        a.innerHTML = D.html[l.g];
-        li.append(`${l.dir === "out" ? "→" : "←"} ${l.label}${l.base ? ` (over ${l.base})` : ""}: `, a);
-        if (l.val !== null) {
-          const s = document.createElement("span");
-          s.innerHTML = " = " + D.html[l.val];
-          li.append(s);
-        }
-        const meta = document.createElement("span");
-        meta.className = "legend";
-        meta.textContent = ` in ${l.atlas}; ${l.props.length ? l.props.join("; ") : "nothing recorded about the map"}`;
-        li.append(meta);
-        ul.append(li);
-      }
-      body.append(ul);
-    }
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);
+  }
+
+  /** "In other atlases": one group per atlas; links about whose map nothing is recorded wait behind "+N more". */
+  function linksBlock(c) {
+    const box = document.createElement("section");
+    box.className = "links";
+    const h3 = document.createElement("h3");
+    h3.textContent = "In other atlases";
+    box.append(h3);
+    const groups = new Map();
+    for (const l of c.links) { if (!groups.has(l.atlas)) groups.set(l.atlas, []); groups.get(l.atlas).push(l); }
+    for (const [atlas, ls] of groups) {
+      const h4 = document.createElement("h4");
+      h4.textContent = atlas;
+      box.append(h4);
+      // At most three links per atlas show at once, isomorphisms first; the rest, and every link about whose map
+      // nothing is recorded, wait behind "+N more".
+      const iso = (l) => (l.props.some(([w]) => w === "isomorphism") ? 0 : 1);
+      const known = ls.filter((l) => l.props.length).sort((x, y) => iso(x) - iso(y));
+      const shown = known.slice(0, 3);
+      const rest = [...known.slice(3), ...ls.filter((l) => !l.props.length)];
+      const bare = rest.filter((l) => !l.props.length).length;
+      if (shown.length) box.append(linkList(c, shown));
+      if (rest.length) {
+        const more = document.createElement("details");
+        more.className = "more";
+        const sum = document.createElement("summary");
+        sum.textContent = shown.length
+          ? `+${rest.length} more${bare ? ` (${bare === rest.length ? "nothing" : `${bare} with nothing`} recorded about the map)` : ""}`
+          : `${rest.length} link${rest.length === 1 ? "" : "s"}: nothing recorded about the map`;
+        more.append(sum, linkList(c, rest));
+        box.append(more);
+      }
+    }
+    return box;
+  }
+
+  /** Links under one heading per map ("← Geometric fixed points (over C₂)"), one short line per cell. */
+  function linkList(c, ls) {
+    const ul = document.createElement("ul");
+    ul.className = "links";
+    const byMap = new Map();
+    for (const l of ls) {
+      const k = `${l.dir === "out" ? "→" : "←"} ${l.label}${l.base ? ` (over ${l.base})` : ""}`;
+      if (!byMap.has(k)) byMap.set(k, []);
+      byMap.get(k).push(l);
+    }
+    for (const [k, group] of byMap) {
+      const li = document.createElement("li");
+      li.append(k);
+      const inner = document.createElement("ul");
+      for (const l of group) inner.append(linkItem(c, l));
+      li.append(inner);
+      ul.append(li);
+    }
+    return ul;
+  }
+
+  function linkItem(c, l) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `${linkUrl(l)}&from=${D.atlas}:${c.id}`;     // the console there can switch back to this cell
+    a.innerHTML = D.html[l.g];
+    li.append(a);
+    if (l.val !== null) {
+      const s = document.createElement("span");
+      s.innerHTML = " = " + D.html[l.val];
+      li.append(s);
+    }
+    if (l.props.length) {
+      const meta = document.createElement("span");
+      meta.className = "legend";
+      meta.append(" — ");
+      l.props.forEach(([what, by], i) => {
+        if (i) meta.append("; ");
+        const it = D.items[by];
+        meta.append(`${what} by `);
+        if (it?.url) {
+          const ia = document.createElement("a");
+          ia.href = it.url;
+          ia.title = by;
+          ia.textContent = it.title;
+          meta.append(ia);
+        } else meta.append(it?.title || by);
+      });
+      li.append(meta);
+    }
+    return li;
   }
 
   /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */

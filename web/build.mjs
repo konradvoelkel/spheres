@@ -58,13 +58,17 @@ const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{
   [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
+// Sub- and superscripts in Unicode where a character has one (π₃,₂, 𝔾ₘ, (ℙ¹)∧ⁿ); others stay as they are.
+const SUB = Object.fromEntries([..."0123456789+-=()aeoxhklmnpstijruv"].map((c, i) => [c, [..."₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ"][i]]));
+const SUP = Object.fromEntries([..."0123456789+-=()niabcdekmt"].map((c, i) => [c, [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᵏᵐᵗ"][i]]));
 function plainLabel(md) {
-  let s = String(md).replace(/\$/g, "");
+  let s = String(md).replace(/\$/g, "").replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
+  s = s.replace(/([_^])(?:\{([^{}]*)\}|([^\s{}\\]))/g, (m, op, grp, one) => [...(grp ?? one)].map((ch) => (op === "_" ? SUB : SUP)[ch] ?? ch).join(""));
   return s.replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
 }
 /** Like plainLabel, for <title> and meta descriptions: keeps the group of a multi-character index, so that
- *  S^{2,1} and π_{n+1} stay what a reader would type (plainLabel gives S^2,1 and π_n+1). */
+ *  S^{2,1} and π_{n+1} stay what a reader would type (plainLabel gives S²,¹ and πₙ₊₁). */
 function metaText(md) {
   let s = String(md).replace(/\$/g, "").replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
@@ -109,7 +113,9 @@ function consoleBar(a) {
   const one = (xs) => (xs.length === 1 ? " disabled" : "");
   const bs = a.bases.map((b) => `<button type="button" class="lc" data-base="${b}" aria-pressed="false"${one(a.bases)} title="${esc(plainLabel(bases[b].label))}"><span>${esc(BASE_BUTTON[b] || plainLabel(bases[b].label))}</span></button>`).join("");
   const ls = levelOrder(a).map((l) => `<button type="button" class="lc" data-level="${l}" aria-pressed="false"${one(a.levels)}><span>${levelButton(a, l)}</span></button>`).join("");
+  // On a phone the console folds to one line (UX review 2026-12-04: the grid started 1,000 px down); app.js folds it.
   return `<nav class="lcars" data-family="${familyOf(a.id)}" aria-label="Atlases, base and view">
+<button type="button" class="lc-toggle" data-lc-toggle data-js hidden aria-expanded="true"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
 <div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div>` +
@@ -142,6 +148,12 @@ function previewOf(a) {
   return { label: plainLabel(a.label), sphere: a.paged ? ph(pg.sphere_tex) : null, range: (pg.ranges || a.ranges)[st.axes],
     xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells, bases: a.bases };
 }
+// Cells with a value at some level and base, per page: the sphere selector's counts and the home cards (UX review
+// 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
+const hasValue = (c) => Object.values(c.view || {}).some((lv) => Object.values(lv || {}).some(Boolean));
+const PAGE_VALUES = new Map(B.atlases.flatMap((a) => a.pages.map((p) => [`${a.id}#${p.key}`, p.cells.filter(hasValue).length])));
+const valuesIn = (a) => a.pages.reduce((n, p) => n + PAGE_VALUES.get(`${a.id}#${p.key}`), 0);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const previews = Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
 // Where a cell sits in its atlas's preview (default page, default axes): the console outlines the cell that
 // corresponds to the selected one while the pointer is on that atlas's button.
@@ -201,9 +213,16 @@ function techList(ts) {
   if (!ts || !ts.length) return "<p>None recorded.</p>";
   return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
 }
+/** A link to a catalogued item, named by its title; the internal id stays in the tooltip (UX review 2026-12-04). */
+function itemLink(id) {
+  const [, it] = kindOf(id);
+  const n = NOTES_BY_ID[id];
+  if (!it && !n) return `<code>${esc(id)}</code>`;
+  return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
+}
 function propsText(props) {
   if (!props || !props.length) return "nothing recorded about the map";
-  return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} <a href="${itemUrl(p.by)}">by ${esc(p.by)}</a>`).join("; ");
+  return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
 }
 
 // ---------- contributions and expert votes (SPEC §14) ----------
@@ -346,6 +365,7 @@ function itemTemplate(id) {
 
 // ---------- notes (SPEC §13.9): numerology and interpretation, attached to cells ----------
 const NOTES = B.notes || [];
+const NOTES_BY_ID = byId(NOTES);
 const NOTE_KIND = { numerology: "Numerology", interpretation: "Interpretation" };
 const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
@@ -355,8 +375,31 @@ function noteBody(n, h = "h3") {
   return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)} <span class="badge">${esc(n.kind)}</span> ${verifBadge(n.verification)}</${h}>` +
     `<p>${inline(n.text, n.id)}</p><p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}`;
 }
-const noteTemplate = (id) => `<template id="note-${id}" data-kind="${esc(NOTES.find((n) => n.id === id).kind)}"><div class="note">${noteBody(NOTES.find((n) => n.id === id), "h4")
-  .replace(/^<h4 id="[^"]*">/, "<h4>")}<p><a href="/notes/#${esc(id)}">All notes →</a></p></div></template>`;
+/** Markdown with $math$ split after its first sentence: a full stop outside math, followed by a space and a capital,
+ *  a digit or math, and not ending a common abbreviation. [first, rest]; rest is "" for a one-sentence text. */
+function splitFirstSentence(md) {
+  const s = String(md);
+  let math = false;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "\\" ) { i++; continue; }
+    if (s[i] === "$") { math = !math; continue; }
+    if (math || s[i] !== "." || !/\s/.test(s[i + 1] || "")) continue;
+    if (/(?:\b(?:e\.g|i\.e|cf|resp|Thm|Prop|Lem|Cor|Def|Rem|Ex|Sec|Ch|vol|p|pp|no|et al)|\b[A-Z])$/.test(s.slice(0, i))) continue;
+    const rest = s.slice(i + 1).trimStart();
+    if (rest && /^[A-Z0-9$(“"]/.test(rest)) return [s.slice(0, i + 1), rest];
+  }
+  return [s, ""];
+}
+// In the drawer a note shows its title and first sentence; the rest opens on demand (the same notes sit on several
+// cells, k = 3, 7, 11, 15, 19: UX review 2026-12-04). The notes page shows them in full.
+function noteTemplate(id) {
+  const n = NOTES_BY_ID[id];
+  const [first, rest] = splitFirstSentence(n.text);
+  return `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>${inline(n.title, n.id)}</strong> ` +
+    `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
+    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}<p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}` +
+    `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
+}
 
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
@@ -370,6 +413,15 @@ function linksHtml(links, where) {
 }
 
 // ---------- explorer ----------
+// A cell's indices the same way in every atlas (UX review 2026-12-04): first those of the group and the sphere, in the
+// atlas's own order (coords: also the start of every cell's aria-label), then the derived ones the grid's axes use
+// (cx), without the layout-only "row" of the stable atlases.
+function coordsOf(a, c) {
+  const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere
+  const fmt = (ks) => ks.filter((k) => k in c.coords).map((k) => `${k} = ${c.coords[k]}`).join(", ");
+  const rest = Object.keys(c.coords).filter((k) => !own.includes(k) && k !== "row").sort();
+  return { coords: fmt(own), ...(rest.length ? { cx: fmt(rest) } : {}) };
+}
 function explorerBody(a, pg, isIndex, home = false) {
   const htmlIdx = new Map();
   const H = [];
@@ -409,7 +461,8 @@ function explorerBody(a, pg, isIndex, home = false) {
       // the base of this atlas the map starts from, and the place in the target's preview
       to: l.atlas, r: MAP_RANK(l.map), ab: l.dir === "out" ? l.at_base || null : null, ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
       pv: PREVIEW_XY.get(`${l.atlas}#${tid}`) || null,
-      props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) };
+      // [what is known, by which item]: app.js names the item by its title (D.items), the id only in the tooltip
+      props: (l.props || []).map((p) => [`${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
     });
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
     const g = {};
@@ -425,11 +478,25 @@ function explorerBody(a, pg, isIndex, home = false) {
     const n = notesFor(a.id, c.target, c.source);
     n.forEach((id) => usedNotes.add(id));
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", "), ...(n.length ? { n } : {}) };
+      ...coordsOf(a, c), ...(n.length ? { n } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
+  // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
+  // (UX review 2026-12-04).
+  const onPage = (tc) => !a.paged || sameIdx(tc.target, pg.target);
+  const cover = B.tables.filter((t) => t.atlas === a.id && t.cells.some(onPage)).map((t) => {
+    const cs = t.cells.filter(onPage);
+    const ks = [...a.target_keys, ...a.source_keys].filter((k) => !a.paged || !a.target_keys.includes(k));
+    const span = ks.map((k) => {
+      const xs = cs.map((tc) => (tc.source?.[k] ?? tc.target?.[k])).filter((x) => x !== undefined);
+      const m = (x) => String(x).replace("-", "−");
+      return xs.length ? `${m(Math.min(...xs))} ≤ ${k} ≤ ${m(Math.max(...xs))}` : null;
+    }).filter(Boolean);
+    return `the table “${titlePlain(t)}” covers ${span.join(", ")}`;
+  });
+  const coverText = cover.length ? ` ${cover.join("; ").replace(/^t/, "T")}; outside it, an empty cell means not entered yet, not unknown.` : "";
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
-    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W,
+    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])) };
 
   // static grid for readers without JavaScript: default state
@@ -444,7 +511,7 @@ function explorerBody(a, pg, isIndex, home = false) {
     const url = allItems[v.i]?.url || "#";
     return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}</a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.</caption>
+  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
@@ -462,22 +529,32 @@ ${fs("Status", Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type=
 ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">primary only</option><option value="contrib">primary + contributory</option><option value="dim">dim the rest</option></select></label>${cats}<p><button type="button" data-clear-tech>Clear techniques</button></p>`)}
 </form></details>`;
 
+  // The sphere selector sits next to the S^{p,q} heading (UX review 2026-12-04: it was a collapsed table at the bottom of
+  // the sidebar, clipped, its links bare counts). Every link names its sphere; the count of cells with a value is
+  // secondary. A <details> popover: works without JavaScript, scrolls inside itself on a phone.
   let picker = "";
   if (a.paged) {
     const keys = a.target_keys;
     const tgts = a.pages.map((p) => p.target);
     const rowsK = [...new Set(tgts.map((t) => t[keys[1]]))].sort((x, y) => x - y);
     const colsK = [...new Set(tgts.map((t) => t[keys[0]]))].sort((x, y) => x - y);
-    const count = Object.fromEntries(a.pages.map((p) => [p.key, p.cells.filter((c) => Object.values(c.view.sheaf || {}).concat(Object.values(c.view.sections || {}))
-      .some((v) => v && c.cands[v.c].origin !== "rule_vanishing")).length]));
-    picker = `<details class="spheres"${isIndex ? "" : " open"}><summary>Spheres</summary><div class="tablewrap"><table><caption class="legend">Rows ${keys[1]}, columns ${keys[0]}; number = cells with a value</caption>
-<thead><tr><th>${keys[1]} \\ ${keys[0]}</th>${colsK.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>` +
-      rowsK.map((r) => `<tr><th>${r}</th>` + colsK.map((x) => {
+    // The sphere as its page names it (S^{3,2}; S^{1+σ} in the C₂ atlas), as HTML: KaTeX for 91 links would weigh 100 kB.
+    const supTex = (tx) => { const m = /^S\^\{(.*)\}$/.exec(tx); return m ? m[1].replace(/\\sigma/g, "σ") : null; };
+    const sup = (t) => `S<sup>${keys.map((k) => t[k]).join(",")}</sup>`;
+    const sphereHtml = (p) => (supTex(p.sphere_tex) !== null ? `S<sup>${esc(supTex(p.sphere_tex))}</sup>` : esc(plainLabel(p.sphere_tex)));
+    const sphereAria = (p) => (supTex(p.sphere_tex) !== null ? `S^(${supTex(p.sphere_tex)})` : plainLabel(p.sphere_tex));
+    picker = `<details class="sphere-pick"><summary><span class="sp-label">${sup(Object.fromEntries(keys.map((k) => [k, k])))}</span> <span class="legend">choose a sphere (${a.pages.length})</span></summary>
+<div class="pick-panel"><table><caption class="legend">Rows ${keys[1]}, columns ${keys[0]}. Small number: cells with a value.</caption>
+<thead><tr><th scope="col">${keys[1]} \\ ${keys[0]}</th>${colsK.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>` +
+      rowsK.map((r) => `<tr><th scope="row">${r}</th>` + colsK.map((x) => {
         const p = a.pages.find((pp) => pp.target[keys[0]] === x && pp.target[keys[1]] === r);
         if (!p) return "<td></td>";
-        return `<td><a data-keep-state data-path="${pageUrl(a.id, p.key)}" href="${pageUrl(a.id, p.key)}"${p.key === pg.key ? ' class="current" aria-current="page"' : ""}>${count[p.key] ?? 0}</a></td>`;
+        const n = PAGE_VALUES.get(`${a.id}#${p.key}`);
+        return `<td><a data-keep-state data-path="${pageUrl(a.id, p.key)}" href="${pageUrl(a.id, p.key)}"${p.key === pg.key ? ' aria-current="page"' : ""} aria-label="${esc(sphereAria(p))}, ${plural(n, "cell")} with a value">${sphereHtml(p)}<small>${n}</small></a></td>`;
       }).join("") + `</tr>`).join("") + `</tbody></table></div></details>`;
   }
+  const empty = !(B.counts.per_atlas[a.id] || 0)
+    ? `<p class="empty-atlas" role="note"><strong>Nothing is catalogued in this atlas yet.</strong> The grid shows where the maps from the other atlases land (·): open a cell to see what they say about it.${WRITE ? ` Know a value? <a href="${esc(contribUrl({ atlas: a.id }))}">Add information</a>.` : ""}</p>` : "";
 
   const here = [...used].filter((id) => allItems[id]).sort();
   const listing = here.length ? `<ul>${here.map((id) => { const [kind, it] = kindOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
@@ -485,19 +562,19 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
   const heading = a.paged ? `${tex(pg.sphere_tex, false, "h1")} <span class="legend">in ${inline(a.label, a.id)}</span>` : inline(a.label, a.id);
   const hx = home ? "h2" : "h1";
   return `${consoleBar(a)}
-<${hx} class="atlas-heading">${heading}</${hx}>
+<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
 <p class="lede">${inline(a.description || "", a.id)} Click a cell for its value, status, source, and what the maps to and from other atlases say about it.</p>
 <div class="explorer">
-<div>${controls}${picker}</div>
+<div>${controls}</div>
 <div>
-<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
+${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
 <p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
-<aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><button type="button" data-copy-link hidden>Copy link</button><div data-body></div></aside>
+<aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2><button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div><div data-body></div></aside>
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}
@@ -550,10 +627,10 @@ function relatedList(it) {
   const parts = [];
   for (const d of it.derived_from || []) {
     const id = d.entry || d.family || d.rule || d.table;
-    parts.push(`derived from <a href="${itemUrl(id)}">${esc(id)}</a> by ${esc(d.via)}`);
+    parts.push(`derived from ${itemLink(id)} by ${esc(d.via)}`);
   }
-  for (const c of it.conditional_on || []) parts.push(`conditional on <a href="${itemUrl(c)}">${esc(c)}</a>`);
-  if (it.supersedes) parts.push(`supersedes <a href="${itemUrl(it.supersedes)}">${esc(it.supersedes)}</a>`);
+  for (const c of it.conditional_on || []) parts.push(`conditional on ${itemLink(c)}`);
+  if (it.supersedes) parts.push(`supersedes ${itemLink(it.supersedes)}`);
   return parts.length ? `<ul>${parts.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
 }
 // Titles and descriptions of item pages. Two items of the same title (one rule in two atlases) get their atlas.
@@ -586,7 +663,7 @@ for (const e of B.entries) {
 <p>${statusBadge(e.status)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
 ${valueBlock(e, e.rendered)}
-<dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${Object.entries(e.coords).map(([k, x]) => `${k} = ${x}`).join(", ")}</dd>
+<dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${(({ coords, cx }) => `${coords}${cx ? ` <span class="legend">(${cx})</span>` : ""}`)(coordsOf(a, e))}</dd>
 <dt>Group</dt><dd>${esc(e.group_kind.replace("_", " "))}</dd><dt>Added</dt><dd>${esc(e.added)}</dd>${verifNote(e)}</dl>
 <h2>Statement</h2><p>${inline(e.statement, e.id)}</p>
 ${e.sketch ? `<h2>Sketch</h2><p>${inline(e.sketch, e.id)}</p>` : ""}
@@ -671,7 +748,7 @@ page("/", {
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 <h2>The atlases</h2>
 <div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
-<p class="legend">${B.counts.per_atlas[a.id] || 0} results · ${a.pages.reduce((n, p) => n + p.cells.length, 0)} cells shown${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
+<p class="legend">${B.counts.per_atlas[a.id] ? `${plural(B.counts.per_atlas[a.id], "result")} · ${plural(valuesIn(a), "cell")} with a value` : "nothing catalogued yet; maps from other atlases only"}${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>
 <ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the other atlases say about them.</li>
@@ -691,13 +768,22 @@ page("/maps/", {
 // ---------- open problems ----------
 const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status));
 const openByAtlas = {};
-for (const c of B.open_cells) (openByAtlas[c.atlas] ??= []).push(c);
+// One row per cell, value and status, with the bases it holds over (UX review 2026-12-04: one row per base repeated
+// the cell up to seven times); the links are the same over every base.
+for (const c of B.open_cells) {
+  const rows = (openByAtlas[c.atlas] ??= []);
+  const k = JSON.stringify([c.page, c.target, c.source, c.latex, c.status]);
+  const row = rows.find((r) => r.k === k);
+  if (row) row.bases.push(c.base); else rows.push({ ...c, k, bases: [c.base] });
+}
+// A title that already ends in its status ("…, conjecture") gets no second badge saying the same.
+const statusAfter = (it) => (plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status]) ? "" : ` ${statusBadge(it.status)}`);
 page("/open/", {
   title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
   body: `<h1>Open problems</h1><p class="lede">Conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
-<h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a> ${statusBadge(it.status)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
-<h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Base</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
-    `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${baseLabel(c.base)}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
+<h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
+<h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Bases</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
+    `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
 });
 
 // ---------- lean ----------
@@ -705,11 +791,16 @@ const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
 page("/lean/", {
   title: "Formalization roadmap", description: "Which notions mathlib would need for the atlas's statements, and the status of each Lean stub.",
   body: `<h1>Formalization roadmap</h1><p class="lede">mathlib has no 𝔸¹-homotopy theory yet. Each Lean stub states an atlas entry against opaque placeholders, with the proof left as <code>sorry</code>; nothing here is “proved in Lean” while it depends on a placeholder. The useful output is the list of notions a formalization would need first. Statements of the classical atlases are the next candidates, since mathlib has homotopy groups.</p>
-<h2>Missing notions, by number of entries that need them</h2><div class="tablewrap"><table><thead><tr><th>Notion</th><th>Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><td><code>${esc(t)}</code></td><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => `<a href="${itemUrl(e.id)}">${esc(e.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+<h2>Missing notions, by number of entries that need them</h2><div class="tablewrap"><table><thead><tr><th>Notion</th><th>Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><td><code>${esc(t)}</code></td><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => itemLink(e.id)).join(", ")}</td></tr>`).join("")}</tbody></table></div>
 <h2>Stubs</h2><div class="tablewrap"><table><thead><tr><th>Entry</th><th>Status</th><th>File</th></tr></thead><tbody>${leanEntries.map((e) => `<tr><td><a href="${itemUrl(e.id)}">${titleHtml(e)}</a></td><td>${esc(e.lean.status)}${e.lean.audit ? ` (${esc(e.lean.audit.classification)})` : ""}</td><td><code>${esc(e.lean.file)}</code></td></tr>`).join("")}</tbody></table></div>`,
 });
 
 // ---------- techniques, references ----------
+// "Highlight in the atlas": the explorer of each atlas the technique is used in, with it selected (UX review 2026-12-04).
+function highlightIn(tid, uses) {
+  const as = ATLAS_ORDER.filter((aid) => uses.some(([id]) => kindOf(id)[1]?.atlas === aid));
+  return as.length ? `<p>Highlight in the atlas: ${as.map((aid) => `<a href="${atlasPath(aid)}?hl=contrib&amp;tech=${tid}">${esc(plainLabel(atlases[aid].label))}</a>`).join(" · ")}</p>` : "";
+}
 const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
 page("/techniques/", {
   title: "Techniques", description: "Techniques used in the atlases, grouped by category.",
@@ -729,7 +820,7 @@ for (const t of V.techniques) {
         `<p class="legend">Written by Claude from the passages cited below; quotations are marked and kept short. ${verifBadge(t.summary.verification)}</p>` +
         `<h3>Sources</h3>${citeList(t.summary.citations, t.id)}</section>` : "") +
       `${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
-      `<h2>Used by (${u.length})</h2><ul>${u.map(([id, it]) => `<li><a href="${it.url}">${esc(it.title)}</a> <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
+      `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>${u.map(([id, it]) => `<li>${itemLink(id)} <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
   });
 }
 page("/notes/", {
@@ -756,7 +847,7 @@ page("/refs/", {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => `<a href="${url(id)}">${esc(id)}</a>`).join(", ")}` : ""}</li>`;
+      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;
   }).join("")}</ol>`,
 });
 
