@@ -323,3 +323,26 @@ Not entered from Asok–Wickelgren–Williams: Proposition 5.2.3 ($\pi_{4+6\alph
 Theorem 4.4.1 / Theorem 2 (the class of $HP$ in $\mathrm{GW}(k)$: a map, not a cell); Theorems 1, 2.x, 3.2.1, 3.3.13, 4.2.1 as such
 (the EHP sequence and its low-degree analysis: technique, no cell); Remark 5.2.8 (relations $\nu\eta=0$, $\eta^3\eta_s=0$); Lemma
 5.2.2(2) (lifting of maps); Theorem 5.3.3 (motivic Eilenberg–MacLane spaces, not spheres); §5.1 (algebra of Milnor–Witt sheaves).
+
+## Log, 2026-12-04 (Claude, Zargar, lane D)
+
+Read as arXiv 1705.03575v3 (24 Aug 2017), on the rendered PDF pages 2–4, 9 and 13–14. Zargar's $S^{p,q}$ is
+$(S^1)^{\wedge p}\wedge\mathbb{G}_m^{\wedge q}$ (p. 4), so his $\underline{\pi}_{p,q}$ is the atlas's $\pi_{p+q,q}$; in weight $0$ they agree.
+His $p$ is the exponential characteristic.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Zargar (arXiv 1705.03575v3) | p. 4, notation | $S^{p,q}=(S^1)^{\wedge p}\wedge\mathbb{G}_m^{\wedge q}$ "instead of" the usual $(S^1)^{\wedge(p-q)}\wedge\mathbb{G}_m^{\wedge q}$; $\underline{\pi}_{p,q}(E)$ the sheaf of $[\Sigma^{p,q}\Sigma^\infty X_+,E]$ | `zargar_weight_zero_away_from_p` |
+| Zargar v3 | Theorem 1.1 (p. 2) = Theorem 6.1 (p. 13) | $k$ algebraically closed of exponential characteristic $p$: $c[1/p]\colon\mathrm{SH}[1/p]\to\mathrm{SH}(k)[1/p]$ fully faithful | `zargar_weight_zero_away_from_p` |
+| Zargar v3 | Theorem 6.2 (p. 13); proof of Theorem 6.1 (pp. 13–14) | for $\ell\neq p$, $\underline{\pi}_{*,0}(\mathbb{1}_k)(k)\otimes\mathbb{Z}_\ell\to\pi_*(\mathbb{S})\otimes\mathbb{Z}_\ell$ an isomorphism; hence $c[1/p]_*\colon[\Sigma^n\mathbb{S},\mathbb{S}][1/p]\to[\Sigma^n\mathbb{1}_k,\mathbb{1}_k][1/p]$ an isomorphism for every $n$ | `zargar_weight_zero_away_from_p` |
+| Zargar v3 | Corollary 6.3 (p. 14) | $k$ algebraically closed, $n>0$: $\underline{\pi}_{n,0}(\mathbb{1}_k)(k)\otimes\mathbb{Q}=0$ | `zargar_weight_zero_away_from_p` (torsion, so the prime-to-$p$ part splits off) |
+| Zargar v3 | Introduction (p. 2) | the isomorphism $\pi_n(\mathbb{S})[1/p]\to\underline{\pi}_{n,0}(\mathbb{1}_k)(k)[1/p]$ was first proved by Østvær–Wilson (his [24]; secondary, not read) | `zargar_weight_zero_away_from_p` (citation note) |
+| Zargar v3 | Lemma 4.3 (p. 9) | $\mathrm{\acute Et}_\ell S^{p,q}\simeq K(\mathbb{Z}_\ell,1)^{\wedge p}\wedge K(T\mu_\ell,1)^{\wedge q}$, i.e. $(S^{p+q})^\wedge_\ell$ in his indexing; proof cited from Isaksen's Prop. 6.2 (secondary) | map `etale_unstable` (citation, see notes) |
+
+The atlas's own step: a torsion abelian group $A$ with $A[1/p]\cong\pi^s_n[1/p]$ is $\pi^s_n[1/p]\oplus A_{(p)}$, so the prime-to-$p$
+part of the classical stem is a direct summand of $\pi_{n,0}(\mathbb{1}_k)(k)$ for $n\geq1$.
+
+Not entered from Zargar: Theorem 1.2 / 7.1 (generalized Suslin–Voevodsky, for effective torsion spectra: not the sphere), the
+construction of the stable étale realization (§§3–4), the spectral-sequence comparisons of §§5–6 (Proposition 5.2, Lemmas 6.5–6.8:
+tools), and full faithfulness on other spectra than the sphere (not a cell). Over a characteristic-$0$ algebraically closed field the
+theorem is Levine's (`levine_weight_zero`), so no second entry was made there.

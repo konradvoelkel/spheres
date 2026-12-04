@@ -67,6 +67,7 @@ REQUIRE = {
     "char_0": "[CharZero k]",
     "nonreal": "(hnonreal : ¬ IsFormallyReal k)",
     "finite_cd_level_4": "(hcd : FiniteCdLevelFour k)",
+    "char_pos": "(hcharp : ringChar k ≠ 0)",
     "contains_quad_closed": "(hqc : ContainsQuadClosedSubfield k)",
 }
 # sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`
