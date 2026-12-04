@@ -77,11 +77,31 @@ uv run python scripts/lit.py status
 uv run python scripts/lit.py next
 ```
 
+`next` never offers a paper for reading that is handled elsewhere: a paper whose lead in `leads/leads.yaml` is
+used, queued, taken, rejected or deferred (recorded on the paper by `lit.py sync-leads`), or whose arXiv id is
+already a reference in `data/atlas.yaml`, the queue's atlas snapshot or a queue package's `contribution.yaml`.
+It names such papers on `HELD` lines instead, and `lit.py start` refuses them (`--force` reads one anyway).
+Match leads and papers at the start of a session (dry run first; `--write` applies it, and also writes each
+lead's `campaign_state`; ambiguous matches are listed and left alone):
+
+```bash
+uv run python scripts/lit.py sync-leads
+```
+
 Do what the `JOB` line says, then run `next` again. Budget per session: 3 papers read, or 3 triage batches, or
 5 author crawls, whichever comes first (or what the session was started with). At the end:
 
 ```bash
 uv run python scripts/lit.py note "session: read X, Y; triaged 40; anything odd"
+```
+
+Then back up the campaign data, which is gitignored and so exists nowhere else: a dated snapshot of this
+directory into the folder named (or `$LIT_BACKUP_DIR`), the newest 20 kept. It refuses when the folder or its
+parent is missing (the disk is not mounted) or has less than 1 GB free; then say so in the report to Konrad
+rather than backing up somewhere else.
+
+```bash
+uv run python scripts/lit.py backup /media/konrad/xtraspace/caches/spheres-literature/backup
 ```
 
 Jobs:

@@ -5,6 +5,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
+import shutil
+import subprocess
+import tarfile
 import time
 import urllib.error
 import urllib.request
@@ -79,7 +83,9 @@ def camp(tmp_path: Path) -> lit.Campaign:
     d = tmp_path / "lit"
     d.mkdir()
     (d / "seeds.yaml").write_text(SEEDS, encoding="utf-8")
-    return lit.Campaign(d, cache=tmp_path / "cache")
+    c = lit.Campaign(d, cache=tmp_path / "cache")
+    c.atlas_file = tmp_path / "atlas.yaml"  # none: no reference counts as done
+    return c
 
 
 def started(c: lit.Campaign, text: str = TEXT) -> dict[str, Any]:
@@ -514,3 +520,335 @@ def test_unavailable_after_an_http_error_gets_a_recheck(
         "unavailable_code"
     ]  # "no PDF found": a LookupError, nothing to recheck
     assert lit.jobs(camp) == []
+
+
+# -- leads (research/literature/leads/leads.yaml), written as claim.py writes it (ruamel, width 120)
+
+LEADS = """\
+- id: L001
+  kind: paper
+  priority: 1
+  authors:
+  - Ada Lovelace
+  title: A rejected paper on spheres
+  year: 2021
+  arxiv: '2101.00001'
+  campaign_state: none
+  includer_status: 'rejected: completed stems only; the atlas has no completed cells'
+- id: L002
+  kind: paper
+  priority: 2
+  authors:
+  - Jörg Müller
+  title: A first stem of example spheres
+  year: 2019
+  arxiv:
+  campaign_state: none
+  includer_status: used
+- id: L003
+  kind: paper
+  priority: 2
+  authors:
+  - Alan Turing
+  title: An open lead
+  year: 2020
+  arxiv: arXiv:2101.00004v2
+  campaign_state: none
+  includer_status: open
+- id: L004
+  kind: paper
+  priority: 3
+  authors:
+  - Alan Turing
+  title: Same title, other year
+  year: 2009
+  arxiv:
+  campaign_state: none
+  includer_status: 'queued: A-01-Turing2009'
+- id: L005
+  kind: paper
+  priority: 3
+  authors:
+  - Nobody
+  title: Not in the campaign
+  year: 2001
+  arxiv: '0101.00001'
+  campaign_state: none
+  includer_status: 'rejected: not on arXiv'
+"""
+
+
+def lead_campaign(c: lit.Campaign) -> dict[str, dict[str, Any]]:
+    """Five papers for the five leads above; the rejected one is the best read."""
+    rows = [
+        ("2101.00001", "A rejected paper on spheres", 2021, "high"),
+        (None, "A first stem of example spheres", 2019, "high"),
+        ("2101.00004", "An open lead", 2020, "low"),
+        (None, "Same title, other year", 2012, "medium"),
+        ("2101.00005", "Unrelated", 2020, "low"),
+    ]
+    out = {}
+    for arxiv, title, year, rel in rows:
+        p = c.add_paper(
+            title=title,
+            authors=["A"],
+            year=year,
+            depth=1,
+            via="v",
+            arxiv=arxiv,
+        )
+        assert p is not None, "depth 1 is within max_paper_depth"
+        p["state"], p["relevance"] = "triaged", rel
+        out[title] = p
+    (c.dir / "leads").mkdir()
+    (c.dir / "leads" / "leads.yaml").write_text(LEADS, encoding="utf-8")
+    return out
+
+
+def sync(c: lit.Campaign, write: bool) -> int:
+    return lit.cmd_sync_leads(c, argparse.Namespace(write=write))
+
+
+def state_bytes(c: lit.Campaign) -> list[bytes]:
+    return [
+        (c.dir / f).read_bytes() for f in ("papers.jsonl", "leads/leads.yaml")
+    ]
+
+
+def test_lead_kind_and_arxiv_ids() -> None:
+    assert lit.lead_kind("rejected: no cell: none") == (
+        "rejected",
+        "no cell: none",
+    )
+    assert lit.lead_kind("used") == ("used", "")
+    assert lit.lead_kind("taken-by-A") == ("taken", "taken-by-A")
+    assert lit.lead_kind("rejected-by-E: x") == ("rejected", "rejected-by-E: x")
+    assert lit.lead_kind(None) == ("", "")
+    assert lit.norm_arxiv("arXiv:1407.8418v3") == "1407.8418"
+    assert lit.norm_arxiv("math/0601001v2") == "math/0601001"
+    assert lit.norm_arxiv(None) == ""
+
+
+def test_sync_leads_dry_run_changes_nothing(
+    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ps = lead_campaign(camp)
+    camp.save()
+    before = state_bytes(camp)
+    assert sync(camp, write=False) == 0
+    out = capsys.readouterr().out
+    assert (
+        "5 leads, 3 matched (2 by arXiv id, 1 by title and year), 1 ambiguous"
+        in out
+    )
+    assert "2 to mark" in out
+    assert "L004: title 'Same title, other year' matches" in out
+    assert state_bytes(camp) == before
+    assert "lead" not in ps["A rejected paper on spheres"]
+
+
+def test_sync_leads_holds_back_handled_papers_and_writes_campaign_state(
+    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from atlas.loader import yaml_rt
+
+    yaml_rt()  # makes ruamel's shared representer write `null`; leads.yaml must not change by that
+    ps = lead_campaign(camp)
+    rejected = ps["A rejected paper on spheres"]
+    top = lit.jobs(camp)[0]
+    assert top[1] == "read" and rejected["id"] in top[2]
+
+    assert sync(camp, write=True) == 0
+    assert rejected["lead"] == {
+        "id": "L001",
+        "status": "rejected",
+        "reason": "completed stems only; the atlas has no completed cells",
+    }
+    used = ps["A first stem of example spheres"]
+    assert used["lead"] == {"id": "L002", "status": "used", "reason": ""}
+    assert "lead" not in ps["An open lead"]  # open: nothing held back
+    assert "lead" not in ps["Same title, other year"]  # ambiguous: left alone
+
+    # next offers neither, and says why
+    reads = [j for j in lit.jobs(camp) if j[1] == "read"]
+    assert reads and rejected["id"] not in reads[0][2]
+    assert used["id"] not in reads[0][2]
+    capsys.readouterr()
+    lit.cmd_next(camp, argparse.Namespace())
+    out = capsys.readouterr().out
+    assert f"HELD {rejected['id']}" in out and "lead L001 rejected" in out
+
+    # leads.yaml: only the campaign_state lines changed, everything else as it was
+    new = (camp.dir / "leads" / "leads.yaml").read_text(encoding="utf-8")
+    changed = [
+        (a, b)
+        for a, b in zip(LEADS.splitlines(), new.splitlines(), strict=True)
+        if a != b
+    ]
+    assert (
+        changed == [("  campaign_state: none", "  campaign_state: triaged")] * 3
+    )
+
+    # the state is on disk, and a second run changes nothing
+    again = lit.Campaign(camp.dir, cache=camp.cache)
+    again.atlas_file = camp.atlas_file
+    assert again.papers[rejected["id"]]["lead"]["id"] == "L001"
+    before = state_bytes(camp)
+    capsys.readouterr()
+    assert sync(again, write=True) == 0
+    out = capsys.readouterr().out
+    assert "0 to mark, 0 to unmark" in out
+    assert "campaign_state changes: 0" in out
+    assert state_bytes(camp) == before
+
+    # a lead back to open lifts the hold; the paper's new state reaches the lead
+    path = camp.dir / "leads" / "leads.yaml"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "includer_status: used", "includer_status: open"
+        ),
+        encoding="utf-8",
+    )
+    again.papers[used["id"]]["state"] = "checked"
+    assert sync(again, write=True) == 0
+    assert "lead" not in again.papers[used["id"]]
+    assert "campaign_state: checked" in path.read_text(encoding="utf-8")
+
+
+def test_start_refuses_a_held_back_paper(camp: lit.Campaign) -> None:
+    ps = lead_campaign(camp)
+    assert sync(camp, write=True) == 0
+    p = ps["A rejected paper on spheres"]
+    ns = argparse.Namespace(id=p["id"], by="t", limit=5, force=False)
+    assert lit.cmd_start(camp, ns) == 2
+    assert p["state"] == "triaged"
+
+
+def test_papers_already_in_the_atlas_or_a_queue_package_are_not_offered(
+    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+) -> None:
+    camp.atlas_file.write_text(
+        "references:\n  - id: X2021\n    arxiv: '2101.00002'\n"
+        "    note: compare arXiv:2101.00009\n",
+        encoding="utf-8",
+    )
+    pkg = camp.dir / "queue" / "A-01-Y2021"
+    pkg.mkdir(parents=True)
+    (pkg / "contribution.yaml").write_text(
+        "changes:\n  - action: add\n    item: {id: Y2021, arxiv: 2101.00003v2}\n",
+        encoding="utf-8",
+    )
+    ids = {}
+    for n, rel in (("2", "high"), ("3", "high"), ("9", "low")):
+        p = camp.add_paper(
+            title=f"Paper {n}",
+            authors=["A"],
+            year=2021,
+            depth=1,
+            via="v",
+            arxiv=f"2101.0000{n}",
+        )
+        assert p is not None, "depth 1 is within max_paper_depth"
+        p["state"], p["relevance"] = "triaged", rel
+        ids[n] = p["id"]
+    assert lit.known_arxiv(camp) == {
+        "2101.00002": "data/atlas.yaml",
+        "2101.00003": "queue package A-01-Y2021",
+    }  # a note's "arXiv:..." is not a reference
+    reads = [j for j in lit.jobs(camp) if j[1] == "read"]
+    assert len(reads) == 1 and ids["9"] in reads[0][2]
+    lit.cmd_next(camp, argparse.Namespace())
+    out = capsys.readouterr().out
+    assert f"HELD {ids['2']}" in out and "already in data/atlas.yaml" in out
+    assert f"HELD {ids['3']}" in out and "queue package A-01-Y2021" in out
+    lit.cmd_status(camp, argparse.Namespace())
+    out = capsys.readouterr().out
+    assert "held back from reading" in out and "in atlas or queue 2" in out
+
+
+# -- backup
+
+
+def backup(
+    c: lit.Campaign, dest: Path | None, keep: int = 20, min_free: int = 0
+) -> int:
+    return lit.cmd_backup(
+        c,
+        argparse.Namespace(
+            dest=str(dest) if dest else None, keep=keep, min_free=min_free
+        ),
+    )
+
+
+def members(path: Path) -> set[str]:
+    if path.name.endswith(".zst"):
+        r = subprocess.run(
+            ["tar", "--zstd", "-tf", str(path)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return {n.rstrip("/") for n in r.stdout.split()}
+    with tarfile.open(path) as tf:
+        return set(tf.getnames())
+
+
+@pytest.mark.parametrize("zstd", [True, False])
+def test_backup_snapshots_the_campaign_and_keeps_the_newest(
+    camp: lit.Campaign,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    zstd: bool,
+) -> None:
+    if zstd and not (shutil.which("tar") and shutil.which("zstd")):
+        pytest.skip("no tar with zstd here")
+    if not zstd:
+        monkeypatch.setattr(
+            shutil, "which", lambda _name: None
+        )  # lit uses this module
+    lead_campaign(camp)
+    camp.save()
+    (camp.dir / ".lock").write_text("")
+    (camp.dir / "leads" / "leads.lock").write_text("")
+    dest = tmp_path / "backup"
+    dest.mkdir()
+    old = dest / "literature-2026-01-01-0000.tar.gz"
+    old.write_bytes(b"x")
+    os.utime(old, (1, 1))
+    other = dest / "notes.txt"
+    other.write_text("not a snapshot")
+
+    monkeypatch.setenv("LIT_BACKUP_DIR", str(dest))
+    assert backup(camp, None, keep=2) == 0
+    assert backup(camp, dest, keep=2) == 0
+    snaps = sorted(
+        f for f in dest.iterdir() if lit.BACKUP_NAME.fullmatch(f.name)
+    )
+    assert len(snaps) == 2 and old not in snaps and other.exists()
+    assert not list(dest.glob(".*partial"))
+    ext = ".tar.zst" if zstd else ".tar.gz"
+    assert all(f.name.endswith(ext) for f in snaps)
+    names = members(snaps[-1])
+    assert {
+        "lit/papers.jsonl",
+        "lit/seeds.yaml",
+        "lit/leads/leads.yaml",
+    } <= names
+    assert "lit/.lock" not in names and "lit/leads/leads.lock" not in names
+    assert "backup " in (camp.dir / "LOG.md").read_text(encoding="utf-8")
+
+
+def test_backup_refuses_without_room_or_destination(
+    camp: lit.Campaign,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    camp.save()
+    monkeypatch.delenv("LIT_BACKUP_DIR", raising=False)
+    assert backup(camp, None) == 2
+    assert backup(camp, tmp_path / "not" / "mounted") == 2
+    assert not (tmp_path / "not").exists()
+    assert backup(camp, camp.dir / "inside") == 2
+    dest = tmp_path / "backup"  # created when its parent exists
+    assert backup(camp, dest, min_free=2**62) == 1
+    assert dest.is_dir() and list(dest.iterdir()) == []

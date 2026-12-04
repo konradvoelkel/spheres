@@ -18,6 +18,11 @@
     uv run python scripts/lit.py reopen ID "why"   a checked paper back to triaged, findings kept
     uv run python scripts/lit.py library           works without an arXiv version
     uv run python scripts/lit.py note "text"       a line in LOG.md
+    uv run python scripts/lit.py sync-leads [--write]  match leads/leads.yaml to papers: hold back papers
+                                                   whose lead is used/queued/taken/rejected/deferred,
+                                                   write each lead's campaign_state (dry run by default)
+    uv run python scripts/lit.py backup [DEST]     dated snapshot of this directory into DEST (or
+                                                   $LIT_BACKUP_DIR), newest 20 kept, needs 1 GB free
 
 State: research/literature/{papers,authors}.jsonl, written only by this tool. Downloads go to
 LIT_CACHE (default: the first writable of the `cache` list in seeds.yaml) and are never executed.
@@ -34,6 +39,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -229,6 +235,9 @@ def anchor_quote(text: str, quote: str) -> int | None:
 class Campaign:
     def __init__(self, lit: Path = LIT, cache: Path | None = None):
         self.dir = lit
+        # The atlas whose references count as done (`next` never offers them for reading).
+        self.atlas_file = ROOT / "data" / "atlas.yaml"
+        self._known: dict[str, str] | None = None
         self.seeds = self._yaml(lit / "seeds.yaml") or {}
         self._cache = cache
         self.papers: dict[str, dict[str, Any]] = self._jsonl(
@@ -756,6 +765,13 @@ def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
     if p["state"] not in ("triaged", "reading", "new", "unavailable"):
         print(f"lit: {p['id']} is {p['state']}", file=sys.stderr)
         return 2
+    why = held_back(c, p) if p["state"] != "reading" else None
+    if why and not args.force:
+        print(
+            f"lit: {p['id']} is held back ({why}); not read here (--force reads it anyway)",
+            file=sys.stderr,
+        )
+        return 2
     try:
         p = fetch(c, p)
     except (LookupError, urllib.error.HTTPError) as ex:
@@ -1267,6 +1283,362 @@ def cmd_library(c: Campaign, args: argparse.Namespace) -> int:
     return 0
 
 
+# -- leads (research/literature/leads/leads.yaml): the includer lanes' own record of papers
+
+# A lead whose includer_status starts with one of these words is handled outside this campaign, so its
+# paper is not offered for reading; the first word wins when several leads name one paper. `open` leads
+# (and any other word) hold nothing back.
+LEAD_BLOCKING = ("used", "queued", "taken", "rejected", "deferred")
+ARXIV_KEY = re.compile(
+    r"(?:^|[\s{,])arxiv:\s*['\"]?([A-Za-z.\-]+/\d{7}|\d{4}\.\d{4,5})",
+    re.MULTILINE,
+)
+
+
+def norm_arxiv(a: Any) -> str:
+    """'arXiv:1407.8418v3' -> '1407.8418'; '' for no id."""
+    s = str(a or "").strip()
+    s = re.sub(r"^arxiv:\s*", "", s, flags=re.IGNORECASE)
+    return re.sub(r"v\d+$", "", s)
+
+
+def lead_kind(status: Any) -> tuple[str, str]:
+    """('rejected', 'reason') from 'rejected: reason'; ('taken', 'taken-by-A') from 'taken-by-A';
+    ('used', '') from 'used'."""
+    s = " ".join(str(status or "").split())
+    m = re.match(r"[a-z]+", s)
+    kind = m.group(0) if m else ""
+    head, colon, reason = s.partition(":")
+    if colon:
+        return kind, reason.strip() if head == kind else s
+    return kind, "" if s == kind else s
+
+
+def lead_text(lead: dict[str, str]) -> str:
+    """'L001 rejected: reason', or 'L017 used'."""
+    return f"{lead['id']} {lead['status']}" + (
+        f": {lead['reason']}" if lead["reason"] else ""
+    )
+
+
+def _year(y: Any) -> int | None:
+    m = re.match(r"\d{4}", str(y or ""))
+    return int(m.group(0)) if m else None
+
+
+def leads_path(c: Campaign) -> Path:
+    return c.dir / "leads" / "leads.yaml"
+
+
+def known_arxiv(c: Campaign) -> dict[str, str]:
+    """arXiv ids that are in the atlas or on their way there, with where: the references of the atlas,
+    of the queue's atlas snapshot and of every queue package's contribution.yaml."""
+    if c._known is None:
+        q = c.dir / "queue"
+        files = [
+            (c.atlas_file, "data/atlas.yaml"),
+            (q / "atlas-snapshot.yaml", "queue/atlas-snapshot.yaml"),
+        ]
+        files += [
+            (f, f"queue package {f.parent.name}")
+            for f in sorted(q.glob("*/contribution.yaml"))
+        ]
+        known: dict[str, str] = {}
+        for f, label in files:
+            if f.exists():
+                for a in ARXIV_KEY.findall(f.read_text(encoding="utf-8")):
+                    known.setdefault(norm_arxiv(a), label)
+        c._known = known
+    return c._known
+
+
+def held_back(c: Campaign, p: dict[str, Any]) -> str | None:
+    """Why this paper is not to be read here (its lead is handled, or its arXiv id is already in the
+    atlas or a queue package), or None."""
+    lead = p.get("lead")
+    if lead:
+        return f"lead {lead_text(lead)}"[:160]
+    a = norm_arxiv(p.get("arxiv"))
+    where = known_arxiv(c).get(a) if a else None
+    return f"arXiv {a} already in {where}" if where else None
+
+
+def match_leads(
+    c: Campaign, leads: list[Any]
+) -> tuple[dict[str, tuple[str, str]], dict[str, str]]:
+    """({lead id: (paper id, 'arxiv' | 'title')}, {lead id: why it is ambiguous}). A lead matches a paper
+    by its arXiv id; failing that, by the same normalized title and the same year, and only if exactly one
+    paper qualifies and no arXiv id contradicts it."""
+    by_arxiv: dict[str, list[str]] = {}
+    by_title: dict[str, list[str]] = {}
+    for pid, p in c.papers.items():
+        a = norm_arxiv(p.get("arxiv"))
+        if a:
+            by_arxiv.setdefault(a, []).append(pid)
+        if p.get("title"):
+            by_title.setdefault(title_key(p["title"]), []).append(pid)
+    out: dict[str, tuple[str, str]] = {}
+    amb: dict[str, str] = {}
+    for lead in leads:
+        lid = str(lead.get("id"))
+        a = norm_arxiv(lead.get("arxiv"))
+        hits = by_arxiv.get(a, []) if a else []
+        if len(hits) == 1:
+            out[lid] = (hits[0], "arxiv")
+            continue
+        if hits:
+            amb[lid] = f"arXiv {a} is on {', '.join(sorted(hits))}"
+            continue
+        tk = title_key(str(lead.get("title") or ""))
+        ly = _year(lead.get("year"))
+        same, why = [], []
+        for pid in by_title.get(tk, []) if tk else []:
+            p = c.papers[pid]
+            pa, py = norm_arxiv(p.get("arxiv")), _year(p.get("year"))
+            if a and pa and pa != a:
+                why.append(f"{pid} has arXiv {pa}, the lead {a}")
+            elif ly is None or py is None or ly != py:
+                why.append(f"{pid} is from {py}, the lead from {ly}")
+            else:
+                same.append(pid)
+        if len(same) == 1:
+            out[lid] = (same[0], "title")
+        elif same or why:
+            amb[lid] = f"title {str(lead.get('title'))[:60]!r} matches " + (
+                ", ".join(sorted(same)) if same else "; ".join(why)
+            )
+    return out, amb
+
+
+def leads_yaml() -> Any:
+    """Round-trip YAML as claim.py writes leads.yaml (width 120, an empty value for null), so loading and
+    dumping keeps the file. Its own representer class: atlas.loader makes the shared one write `null`."""
+    from ruamel.yaml import YAML
+    from ruamel.yaml.representer import RoundTripRepresenter
+
+    class LeadsRepresenter(RoundTripRepresenter):
+        pass
+
+    LeadsRepresenter.add_representer(
+        type(None), RoundTripRepresenter.represent_none
+    )
+    y = YAML()
+    y.Representer = LeadsRepresenter
+    y.width = 120
+    return y
+
+
+@contextlib.contextmanager
+def leads_locked(path: Path) -> Iterator[None]:
+    """The lock that research/literature/queue/claim.py takes for leads.yaml."""
+    with open(path.with_suffix(".lock"), "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        yield
+
+
+def cmd_sync_leads(c: Campaign, args: argparse.Namespace) -> int:
+    """Match leads to papers. A paper whose lead is used, queued, taken, rejected or deferred gets
+    `lead: {id, status, reason}` and is not offered for reading (a lead back to open lifts it); each lead
+    gets its paper's state in `campaign_state` (`none` for no paper here; ambiguous leads are left alone).
+    Dry run unless --write; a second run changes nothing."""
+    path = leads_path(c)
+    if not path.exists():
+        print(f"lit: no {path}", file=sys.stderr)
+        return 2
+    y = leads_yaml()
+    with leads_locked(path):
+        leads = y.load(path.read_text(encoding="utf-8")) or []
+        matched, amb = match_leads(c, leads)
+        rank = {k: i for i, k in enumerate(LEAD_BLOCKING)}
+        want: dict[str, dict[str, str]] = {}
+        shared: dict[str, list[str]] = {}
+        for lead in leads:
+            lid = str(lead.get("id"))
+            if lid not in matched:
+                continue
+            pid = matched[lid][0]
+            shared.setdefault(pid, []).append(lid)
+            kind, reason = lead_kind(lead.get("includer_status"))
+            if kind in rank and (
+                pid not in want or rank[kind] < rank[want[pid]["status"]]
+            ):
+                want[pid] = {"id": lid, "status": kind, "reason": reason}
+        mark = [
+            pid
+            for pid in sorted(want)
+            if c.papers[pid].get("lead") != want[pid]
+        ]
+        unmark = [
+            pid
+            for pid, p in sorted(c.papers.items())
+            if p.get("lead") and pid not in want
+        ]
+        states = []
+        for lead in leads:
+            lid = str(lead.get("id"))
+            if lid in amb:
+                continue
+            new = (
+                c.papers[matched[lid][0]]["state"] if lid in matched else "none"
+            )
+            if str(lead.get("campaign_state")) != new:
+                states.append((lead, lead.get("campaign_state"), new))
+        n_arxiv = sum(1 for _, how in matched.values() if how == "arxiv")
+        print(
+            f"sync-leads{'' if args.write else ' (dry run; --write applies it)'}: {len(leads)} leads, "
+            f"{len(matched)} matched ({n_arxiv} by arXiv id, {len(matched) - n_arxiv} by title and year), "
+            f"{len(amb)} ambiguous, {len(leads) - len(matched) - len(amb)} without a paper here"
+        )
+        print(
+            f"papers held back by a lead: {len(want)} ({len(mark)} to mark, {len(unmark)} to unmark)"
+        )
+        for pid in mark:
+            p, w = c.papers[pid], want[pid]
+            print(
+                f"  mark   {pid} ({p['state']}, {p.get('relevance', '-')}): {lead_text(w)[:110]}"
+            )
+        for pid in unmark:
+            print(
+                f"  unmark {pid}: lead {c.papers[pid]['lead']['id']} no longer holds it"
+            )
+        for pid, lids in sorted(shared.items()):
+            if len(lids) > 1:
+                print(f"  note   {pid} is the paper of {', '.join(lids)}")
+        print(f"leads whose campaign_state changes: {len(states)}")
+        for lead, old, new in states:
+            print(f"  {lead.get('id')}: {old} -> {new}")
+        if amb:
+            print("ambiguous (left alone; decide by hand):")
+            for lid, why in amb.items():
+                print(f"  {lid}: {why}")
+        if not args.write or not (mark or unmark or states):
+            return 0
+        for pid in mark:
+            c.papers[pid]["lead"] = want[pid]
+        for pid in unmark:
+            del c.papers[pid]["lead"]
+        c.save()
+        if states:
+            for lead, _, new in states:
+                lead["campaign_state"] = new
+            tmp = path.with_suffix(".yaml.tmp")
+            with open(tmp, "w", encoding="utf-8") as fh:
+                y.dump(leads, fh)
+            tmp.replace(path)
+    c.log(
+        f"sync-leads: {len(mark)} papers marked, {len(unmark)} unmarked, "
+        f"{len(states)} leads' campaign_state set, {len(amb)} ambiguous"
+    )
+    return 0
+
+
+# -- backup of the local campaign data
+
+BACKUP_KEEP = 20
+BACKUP_MIN_FREE = 2**30
+BACKUP_NAME = re.compile(
+    r"literature-\d{4}-\d\d-\d\d-\d+(-\d+)?\.tar\.(zst|gz)"
+)
+BACKUP_SKIP = re.compile(r"(^|/)(\.lock|[^/]*\.lock|[^/]*\.tmp)$")
+
+
+def _tar(src: Path, out: Path) -> str:
+    """src (with its name as the top directory) into out; zstd through GNU tar where there is one, else
+    gzip through tarfile. Lock and temporary files stay out. Returns the compression used."""
+    if shutil.which("tar") and shutil.which("zstd"):
+        subprocess.run(
+            [
+                "tar",
+                "--zstd",
+                "-cf",
+                str(out),
+                "--exclude=.lock",
+                "--exclude=*.lock",
+                "--exclude=*.tmp",
+                "-C",
+                str(src.parent),
+                src.name,
+            ],
+            check=True,
+            timeout=1800,
+        )
+        return "zstd"
+    import tarfile
+
+    with tarfile.open(out, "w:gz") as tf:
+        tf.add(
+            src,
+            arcname=src.name,
+            filter=lambda ti: None if BACKUP_SKIP.search(ti.name) else ti,
+        )
+    return "gzip"
+
+
+def cmd_backup(c: Campaign, args: argparse.Namespace) -> int:
+    """A dated snapshot of the campaign directory (gitignored, so nowhere else) into DEST, keeping the
+    newest --keep snapshots there."""
+    raw = args.dest or os.environ.get("LIT_BACKUP_DIR")
+    if not raw:
+        print("lit: backup needs DEST (or LIT_BACKUP_DIR)", file=sys.stderr)
+        return 2
+    if args.keep < 1:
+        print("lit: --keep must be at least 1", file=sys.stderr)
+        return 2
+    dest = Path(raw).expanduser().resolve()
+    src = c.dir.resolve()
+    if dest.is_relative_to(src):
+        print(f"lit: {dest} is inside {src}", file=sys.stderr)
+        return 2
+    if not dest.is_dir():
+        if not dest.parent.is_dir():
+            print(
+                f"lit: neither {dest} nor its parent exists (is the disk mounted?)",
+                file=sys.stderr,
+            )
+            return 2
+        dest.mkdir()
+    free = shutil.disk_usage(dest).free
+    if free < args.min_free:
+        print(
+            f"lit: {dest} has {free / 2**30:.2f} GB free, less than {args.min_free / 2**30:.2f} GB; no backup",
+            file=sys.stderr,
+        )
+        return 1
+    stamp = dt.datetime.now().strftime("%Y-%m-%d-%H%M%S")
+    leads = leads_path(c)
+    with (
+        leads_locked(leads)
+        if leads.parent.is_dir()
+        else contextlib.nullcontext()
+    ):
+        partial = dest / f".literature-{stamp}.partial"
+        try:
+            how = _tar(src, partial)
+        except BaseException:
+            partial.unlink(missing_ok=True)
+            raise
+    ext = "zst" if how == "zstd" else "gz"
+    out, n = dest / f"literature-{stamp}.tar.{ext}", 1
+    while out.exists():  # two backups within one second
+        n += 1
+        out = dest / f"literature-{stamp}-{n}.tar.{ext}"
+    partial.replace(out)
+    snaps = sorted(
+        (f for f in dest.iterdir() if BACKUP_NAME.fullmatch(f.name)),
+        key=lambda f: (f.stat().st_mtime, f.name),
+    )
+    old = snaps[: max(0, len(snaps) - args.keep)]
+    for f in old:
+        f.unlink()
+    msg = (
+        f"backup {out} ({out.stat().st_size / 2**20:.1f} MB, {how}); "
+        f"{len(snaps) - len(old)} snapshots kept, {len(old)} removed"
+    )
+    c.log(msg)
+    print(msg)
+    return 0
+
+
 # -- next and status
 
 
@@ -1306,7 +1678,7 @@ def jobs(c: Campaign) -> list[tuple[int, str, str]]:
             at = dt.datetime.fromisoformat(
                 p.get("unavailable_at", "1970-01-01T00:00:00+00:00")
             )
-            if at < recheck:
+            if at < recheck and not held_back(c, p):
                 out.append(
                     (
                         c.priority(p),
@@ -1335,7 +1707,11 @@ def jobs(c: Campaign) -> list[tuple[int, str, str]]:
                 f'with `lit.py triage ID REL "reason"` (README: Triage). {len(new)} papers wait.',
             )
         )
-    readable = [p for p in c.papers.values() if p["state"] == "triaged"]
+    readable = [
+        p
+        for p in c.papers.values()
+        if p["state"] == "triaged" and not held_back(c, p)
+    ]
     if readable:
         p = max(readable, key=c.priority)
         out.append(
@@ -1349,8 +1725,24 @@ def jobs(c: Campaign) -> list[tuple[int, str, str]]:
     return sorted(out, key=lambda j: -j[0])
 
 
+def held_back_papers(c: Campaign) -> list[tuple[int, dict[str, Any], str]]:
+    """Papers that would be read (triaged, or unavailable and due for a recheck) but are held back, best
+    first, with why."""
+    out = []
+    for p in c.papers.values():
+        if p["state"] in ("triaged", "unavailable"):
+            why = held_back(c, p)
+            if why:
+                out.append((c.priority(p), p, why))
+    return sorted(out, key=lambda t: -t[0])
+
+
 def cmd_next(c: Campaign, args: argparse.Namespace) -> int:
     js = jobs(c)
+    best = js[0][0] if js else None
+    for score, p, why in held_back_papers(c)[:3]:
+        if p["state"] == "triaged" and (best is None or score > best):
+            print(f"HELD {p['id']} (score {score}), not offered: {why}")
     if not js:
         print(
             "DONE: nothing left to crawl, triage or read. Tell Konrad (lit.py status)."
@@ -1399,6 +1791,20 @@ def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
         f"needs Konrad: {len(nk)}"
         + (" (" + ", ".join(nk[:8]) + ")" if nk else "")
     )
+    held = held_back_papers(c)
+    hc = Counter(
+        p["lead"]["status"] if p.get("lead") else "in atlas or queue"
+        for _, p, _ in held
+    )
+    print(
+        f"held back from reading (handled via leads, or already in the atlas or a queue package; "
+        f"lit.py sync-leads): {len(held)} of the triaged and unavailable"
+        + (
+            " (" + ", ".join(f"{k} {v}" for k, v in sorted(hc.items())) + ")"
+            if held
+            else ""
+        )
+    )
     print("next jobs:")
     for score, kind, text in jobs(c)[:5]:
         print(f"  {score:>5} {kind}: {text[:150]}")
@@ -1432,6 +1838,13 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("id")
     s.add_argument("--by")
     s.add_argument("--limit", type=int, default=60)
+    s.add_argument("--force", action="store_true")
+    s = sub.add_parser("sync-leads")
+    s.add_argument("--write", action="store_true")
+    s = sub.add_parser("backup")
+    s.add_argument("dest", nargs="?")
+    s.add_argument("--keep", type=int, default=BACKUP_KEEP)
+    s.add_argument("--min-free", type=int, default=BACKUP_MIN_FREE)
     s = sub.add_parser("grep")
     s.add_argument("id")
     s.add_argument("regex", nargs="?")
