@@ -35,3 +35,9 @@ test("blocks: headings, lists, tables, placeholders", () => {
   assert.match(h, /<p>3 items<\/p>/);
   assert.throws(() => blocks("{{missing}}", "t"), /unfilled placeholder/);
 });
+
+test("html variables are inserted after rendering, text variables are escaped", () => {
+  const h = blocks("Name{{addr}}\n\nMail: {{mail}}", "t", { addr: { html: "<br>Street 1" }, mail: "a <b>" });
+  assert.match(h, /<p>Name<br>Street 1<\/p>/);
+  assert.match(h, /Mail: a &lt;b&gt;/);
+});

@@ -307,17 +307,55 @@ function relatedList(it) {
   return parts.length ? `<ul>${parts.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
 }
 
-function bibtex(it, kind) {
-  return `@misc{motivic_atlas_${it.id},
-  title        = {${it.title}},
+const TEX_ACCENTS = { "ä": '{\\"a}', "ö": '{\\"o}', "ü": '{\\"u}', "Ä": '{\\"A}', "Ö": '{\\"O}', "Ü": '{\\"U}',
+  "ß": "{\\ss}", "é": "{\\'e}", "è": "{\\`e}", "ø": "{\\o}", "Ø": "{\\O}", "å": "{\\aa}", "–": "--", "—": "---" };
+const TEX_SYMBOLS = [[/A¹/g, "$\\mathbb{A}^1$"], [/P¹/g, "$\\mathbb{P}^1$"], [/¹/g, "$^1$"], [/²/g, "$^2$"], [/∖/g, "$\\smallsetminus$"]];
+/** Text for a BibTeX field: accents as TeX, a few Unicode symbols as math, $...$ left alone. */
+function bibText(s) {
+  let out = String(s);
+  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, to);
+  return out.replace(/[äöüÄÖÜßéèøØå–—]/g, (c) => TEX_ACCENTS[c]);
+}
+const bibAuthors = (names) => names.map((n) => bibText(n)).join(" and ");
+
+/** BibTeX for one reference of the atlas. */
+function refBibtex(r) {
+  const f = [];
+  const add = (k, v) => { if (v) f.push(`  ${k.padEnd(13)}= {${v}},`); };
+  add("author", bibAuthors(r.authors));
+  add("title", `{${bibText(r.title)}}`);
+  if (r.type === "article") { add("journal", bibText(r.venue)); add("volume", r.volume); add("pages", r.pages ? r.pages.replace("–", "--") : ""); }
+  if (r.type === "book") { add(r.venue && /notes|series/i.test(r.venue) ? "series" : "publisher", bibText(r.venue)); add("volume", r.volume); }
+  add("year", String(r.year));
+  add("doi", r.doi);
+  if (r.arxiv) { add("eprint", r.arxiv); add("archiveprefix", "arXiv"); }
+  if (r.url && !r.doi && !r.arxiv) add("url", r.url);
+  const type = { article: "article", book: "book" }[r.type] || "misc";
+  return `@${type}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
+}
+
+/** BibTeX for the atlas page of an item: who curates it, what, where, when. No note field. */
+function itemBibtex(it, kind) {
+  const month = VDATE ? ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][Number(VDATE.slice(5, 7)) - 1] : "";
+  return `@misc{spheres:${it.id},
+  author       = {${bibText(env.SITE_AUTHOR)}},
+  title        = {{${bibText(it.title)}}},
   howpublished = {Unstable Motivic Homotopy Atlas, \\url{${ORIGIN}${itemUrl(kind, it.id)}}},
-  note         = {Dataset ${VERSION}${VDATE ? `, ${VDATE}` : ""}},
-  year         = {${(VDATE || "2026").slice(0, 4)}}
-}`;
+  year         = {${(VDATE || "2026").slice(0, 4)}},${month ? `\n  month        = ${month},` : ""}
+}`.replace(/,\n}$/, "\n}");
 }
 
 function citeBox(it, kind) {
-  return `<h2>Cite this</h2><pre id="bib-${it.id}">${esc(bibtex(it, kind))}</pre><p><button type="button" data-copy="bib-${it.id}" hidden>Copy BibTeX</button></p>`;
+  const cits = (it.citations || []).filter((c) => refs[c.ref]);
+  const keys = [...new Set(cits.map((c) => c.ref))];
+  const citeCmds = cits.map((c) => `\\cite${c.locator ? `[${c.locator}]` : ""}{${c.ref}}`).join("\n");
+  const srcBib = keys.map((k) => refBibtex(refs[k])).join("\n\n");
+  return `<h2>How to cite</h2>
+<p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is.${keys.length ? "" : " This item has no source yet."}</p>
+${cits.some((c) => /^ms\b/.test(c.locator || "")) ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its chapters 5–7 are chapters 6–8 (see the note under <a href="/refs/#ref-Morel2012">References</a>).</p>` : ""}
+${keys.length ? `<pre id="cite-${it.id}">${esc(citeCmds)}</pre><pre id="srcbib-${it.id}">${esc(srcBib)}</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>` : ""}
+<p>To point readers to this page of the atlas as well:</p>
+<pre id="bib-${it.id}">${esc(itemBibtex(it, kind))}</pre><p><button type="button" data-copy="bib-${it.id}" hidden>Copy BibTeX of this page</button></p>`;
 }
 
 for (const e of B.entries) {
@@ -448,9 +486,9 @@ page("/lean/", {
 
 // ---------- text pages ----------
 const textVars = {
-  conventions_version: 1, contact: esc(env.SITE_CONTACT), author: esc(env.SITE_AUTHOR),
-  address: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join(""),
-  entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, commit: esc(VERSION), date: esc(VDATE),
+  conventions_version: 1, contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
+  address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
+  entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, commit: VERSION, date: VDATE,
 };
 for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation used throughout the atlas."],
   ["about", "About", "What the atlas is, how it is made and checked, licences."],
@@ -490,6 +528,7 @@ const problems = [];
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const html = readFileSync(f, "utf8");
   if (/__[A-Z_]+__|\{\{\w+\}\}/.test(html)) problems.push(`${relative(OUT, f)}: unfilled placeholder`);
+  if (/&lt;\/?(br|p|a|em|strong|code|div|span|ul|li)\b/.test(html)) problems.push(`${relative(OUT, f)}: escaped HTML tag visible as text`);
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     const target = m[1];
     const ok = existsSync(join(OUT, target)) && (statSync(join(OUT, target)).isFile() || existsSync(join(OUT, target, "index.html")));

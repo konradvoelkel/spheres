@@ -70,9 +70,17 @@ export function slug(s) {
   return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-/** Block markdown. `vars` replaces {{name}} before parsing; a leftover {{...}} is an error. */
+/** Block markdown. `vars` replaces {{name}} before parsing; a leftover {{...}} is an error.
+ *  A value given as {html: "..."} is trusted, pre-built HTML: it is put in after the markdown is
+ *  rendered, so it is neither parsed nor escaped. Plain values are text and get escaped as usual. */
 export function blocks(src, where = "", vars = {}) {
-  let s = String(src ?? "").replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  const raw = [];
+  let s = String(src ?? "").replace(/\{\{(\w+)\}\}/g, (m, k) => {
+    if (!(k in vars)) return m;
+    const v = vars[k];
+    if (v && typeof v === "object" && "html" in v) { raw.push(v.html); return `\u0000RAW${raw.length - 1}\u0000`; }
+    return String(v);
+  });
   const left = s.match(/\{\{\w+\}\}/);
   if (left) throw new Error(`unfilled placeholder ${left[0]} in ${where}`);
   const lines = s.replace(/\r/g, "").split("\n");
@@ -116,5 +124,5 @@ export function blocks(src, where = "", vars = {}) {
     while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|- |\||\$\$$)/.test(lines[i])) para.push(lines[i++]);
     out.push(`<p>${inline(para.join(" "), where)}</p>`);
   }
-  return out.join("\n");
+  return out.join("\n").replace(/\u0000RAW(\d+)\u0000/g, (_m, i) => raw[Number(i)]);
 }
