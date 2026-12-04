@@ -1,0 +1,31 @@
+# Development plan
+
+Section numbers are stable. The specification is `SPEC.md`; this file records decisions and the
+order of work.
+
+## 1. Decisions
+
+| Date | Decision | By |
+|---|---|---|
+| 2026-12-04 | Seeds: drop the v0.1 cells on $S^{2,2}=\mathbb{G}_m^{\wedge2}$; core seeds are the degree, the Hopf map, $\pi_1(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line | Konrad |
+| 2026-12-04 | Verification: Claude reads each cited statement at its locator before `citation_checked`; `expert_reviewed` is Konrad's | Konrad |
+| 2026-12-04 | Web: static, no framework, KaTeX at build time, one vanilla ES module | Konrad |
+| 2026-12-04 | Repository: private GitHub `konradvoelkel/motivic-sphere-atlas`; code MIT, data CC BY 4.0; staging with `noindex` | Konrad |
+| 2026-12-04 | Runtime: Python 3.13 + uv for data and Lean tooling, Node 24 for the site; exact pins and lockfiles | default, SPEC §11 |
+| 2026-12-04 | English only | default, SPEC §11 |
+| 2026-12-04 | Brand hue 195° petrol, shared with konradvoelkel.com (no seventh hue) | default; Konrad to confirm |
+| 2026-12-04 | Lean: mathlib `v4.36.0`, Lean `v4.36.0`; placeholders as axioms | implementation |
+
+## 2. Milestones
+
+M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (projection and expansion) is
+implemented as a view over the seed; growing the data is the open work in `TODO.md`.
+
+## 3. How an entry is added
+
+1. Read the source; note version and locator.
+2. Add the entry (or family/rule) to `data/atlas.yaml`, `verification.level: unverified` until read.
+3. `uv run python scripts/fmt_atlas.py data/atlas.yaml`, then the validator.
+4. Log what was read in `docs/VERIFICATION.md`; set `citation_checked` with `by` and `date`.
+5. If `lean.status` is not `none`: `uv run python scripts/sync_lean_stubs.py --generate`, `lake build`.
+6. `./check.sh`.

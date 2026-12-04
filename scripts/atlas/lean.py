@@ -7,7 +7,6 @@ generator owns the docstring and the statement of each marker block; everything 
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 from typing import Any
 
@@ -82,10 +81,9 @@ def statement(e: dict, A: Atlas) -> str | None:
     return f"Nonempty (({pi}).sections ≃+ ({rhs}).sections)"
 
 
-def header_hash(e: dict, stmt: str) -> str:
-    keep = {k: e.get(k) for k in ("id", "status", "base", "level", "target", "source", "value")}
-    keep["statement"] = stmt
-    return hashlib.sha256(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+def header_hash(head: str) -> str:
+    """Hash of everything the generator owns in a block (docstring and statement)."""
+    return hashlib.sha256(head.encode("utf-8")).hexdigest()[:16]
 
 
 def docstring(e: dict, A: Atlas) -> str:
@@ -106,10 +104,8 @@ def render_block(e: dict, A: Atlas, proof: str = "  sorry") -> str | None:
         return None
     bk = binders(e)
     bind = f" {bk[1]}" if bk and bk[1] else ""
-    h = header_hash(e, stmt)
-    return (f"{BEGIN}{e['id']}  sha256:{h}\n"
-            f"{docstring(e, A)}\n"
-            f"theorem {e['id']}{bind} :\n    {stmt} := by\n"
+    head = f"{docstring(e, A)}\ntheorem {e['id']}{bind} :\n    {stmt} := by\n"
+    return (f"{BEGIN}{e['id']}  sha256:{header_hash(head)}\n{head}"
             f"{PROOF}\n{proof.rstrip()}\n"
             f"{END}{e['id']}\n")
 

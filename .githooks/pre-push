@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Enable once per checkout: git config core.hooksPath .githooks
+# Runs the CI steps on the working tree. LEAN=0 git push skips the Lean build.
+set -euo pipefail
+exec "$(git rev-parse --show-toplevel)/check.sh"

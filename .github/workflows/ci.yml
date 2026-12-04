@@ -1,0 +1,69 @@
+# Actions pinned by SHA (PLAYBOOK §3.2), runner image named by version. Releases younger than a week
+# were skipped on purpose (setup-node v7.2.0, setup-uv v10.4.x on 2026-12-04).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data-and-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+      - name: Tools for precompression
+        run: sudo apt-get update -q && sudo apt-get install -y -q brotli zstd
+      - run: uv sync --frozen
+      - name: Format
+        run: uv run python scripts/fmt_atlas.py --check data/atlas.yaml
+      - name: Validate
+        run: uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict --format github
+      - run: uv run pytest -q
+      - name: Lean stubs in sync
+        run: uv run python scripts/sync_lean_stubs.py --check
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Build site
+        run: site/build.sh
+      - name: Smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.9"
+      - name: Axiom audit
+        run: |
+          uv sync --frozen
+          uv run python scripts/sync_lean_stubs.py --status-from-lean

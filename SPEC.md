@@ -52,9 +52,10 @@ number of simplicial circles and does not exist as a space. The v0.1 brief propo
   $U \mapsto [S^{a,b}\wedge U_+, X]_{\mathbb{A}^1,*}$. Equivalently, for pointed connected $X$,
   $\pi_{a,b}(X) \cong \big(\pi^{\mathbb{A}^1}_{a-b}(X)\big)_{-b}$ (iterated contraction). ⚠ verify the exact
   hypotheses and the locator in Morel's book.
-- `level` of an entry: `sheaf` (the sheaf), `sections` (its value on the base, i.e. a group
-  $[S^{a,b},X]$ over $k$), or `field_sections` (value on all finitely generated field
-  extensions $F/k$). The v0.1 "sheaf vs. global sections" filter maps onto this.
+- `level` of an entry: `sheaf` (the sheaf) or `sections` (its value on the base, i.e. a group
+  $[S^{a,b},X]$ over $k$). The v0.1 "sheaf vs. global sections" filter maps onto this. (A third
+  level `field_sections` was dropped in implementation: sections over finitely generated field
+  extensions add nothing the sheaf does not already say.)
 - `group_kind`: `pointed_set` when $a-b=0$; `group` (possibly non-abelian) when $a-b=1$;
   `abelian` when $a-b\ge 2$. The validator enforces the compatible kinds.
 
@@ -135,7 +136,7 @@ external_targets: [...]  # classical / C2 / stable groups referenced by implicat
   target: {p: 2, q: 1}                # S^{2,1} ≃ P^1
   source: {a: 3, b: 2}                # π_{3,2}: k=1, t=1, m=0
   base: {id: perfect_field, requires: [char_ne_2]}   # ⚠ verify hypotheses
-  level: sheaf                        # sheaf | sections | field_sections
+  level: sheaf                        # sheaf | sections
   group_kind: abelian                 # pointed_set | group | abelian
   regime: unstable                    # unstable | stable_range | stable
   status: proved                      # proved | conditional | conjecture | open_unknown
@@ -222,7 +223,7 @@ Rules are like families but state *relations* rather than values:
 |---|---|---|
 | `morel_vanishing` | $\pi_{a,b}(S^{p,q}) = 0$ when $m<0$, over perfect fields | ⚠ verify locator |
 | `hopf_iso` | $\pi_{a,b}(S^{2,1}) \cong \pi_{a,b}(S^{3,2})$ for $a-b\ge 2$ ($\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus 0\to\mathbb{P}^1$, $\mathbb{G}_m$ is $\mathbb{A}^1$-discrete) | ⚠ verify |
-| `freudenthal_range` | $\Sigma_{\mathbb{P}^1}$ is an iso on $\pi_{a,b}$ in a cited range (Asok–Bachmann–Hopkins) | ⚠ verify exact range |
+| `freudenthal_range` | $\Sigma_{\mathbb{P}^1}$ is an iso on $\pi_{a,b}$ in a cited range (Asok–Bachmann–Hopkins) | **not implemented**: ABH state a weak-cellular estimate; turning it into a range of $(a,b)$ needs a reading the atlas has not done yet (TODO) |
 | `specialization` | an entry over a base specializes to every base whose properties meet its requirements | mechanical |
 
 **Cell resolution.** A cell is (target, source, base, level). Precedence: explicit entry on
@@ -295,9 +296,9 @@ and field path:
 
 ### 3.3 Tests
 
-pytest with one fixture file per error code (`tests/fixtures/bad/E030_unknown_ref.yaml`
-must fail with exactly E030), a valid minimal fixture, formatter idempotence, family
-expansion goldens, and the cell resolution table.
+pytest with a valid minimal fixture and one mutation of it per finding code
+(`tests/test_codes.py`; a test fails if a code in `findings.py` has no mutation), formatter
+idempotence, family expansion and cell-resolution goldens on the real atlas, and CLI exit codes.
 
 ---
 
@@ -333,7 +334,7 @@ the audit enforces that.
 - **File mapping**: `lean/MotivicAtlas/Unstable/S_<p>_<q>.lean`, or `lean.file`.
 - **Marker blocks** with an ownership split:
   ```lean
-  -- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  (header generated; sha256:<hash of entry fields>)
+  -- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:<hash of the generated docstring and statement>
   /-- Atlas ID `pi_3_2_of_s_2_1` · status proved · base perfect field, char ≠ 2
       Value GW · mathlib targets: grothendieck_witt_ring, a1_homotopy_sheaf -/
   theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
@@ -544,6 +545,17 @@ Wilson–Østvær), more bases and stems.
 5. Server-repo changes are prepared as a diff and applied only on your go-ahead (DNS first,
    then the role); every deploy runs `DRY_RUN=1` first and needs your word.
 6. The working directory stays `~/files/work/__drafts/spheregroups`.
+
+## 11a. As implemented (2026-12-04)
+
+- Display window: $p\le12$, $q\le6$, $m\in[-1,3]$, $t\in[-q,3]$ (`display` in the YAML).
+- Titles may contain `$math$`; HTML renders it, `<title>` and the drawer get a Unicode rendering.
+- Rule pages live at `/r/<id>/`; families at `/f/<id>/`; entries at `/e/<id>/`.
+- The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)
+  and keeps its whole state in the URL; nothing is stored in the browser.
+- Lean: placeholders are `axiom`s in `Core.lean`; mathlib pinned to `v4.36.0`; the audit runs
+  `#print axioms` and classifies `sorry` / `proved modulo placeholders` / `proved` / `foreign axioms`.
+- CI runs on GitHub's `ubuntu-24.04` runner; moving to `ci-eu` needs a line in `ci-server` first.
 
 ## 12. Decisions (Konrad, 2026-12-04)
 

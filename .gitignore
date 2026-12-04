@@ -9,3 +9,4 @@ lean/.lake/
 test-results/
 playwright-report/
 .claude/settings.local.json
+lean/AtlasAudit.lean
