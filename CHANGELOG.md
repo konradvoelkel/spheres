@@ -6,6 +6,7 @@
 - Status `announced` (SPEC §2.2.1): a result stated without a proof (a Proc. Japan Acad. note), between proved and conditional. It needs a located citation, may stand beside a proved value on the same cell without an E060 (the proved one is shown; **W043** if they differ), and is shown as `✓*` with a dotted badge, in the legend, the filters, the contribution form and the conventions.
 - Templated bounds (SPEC §2.3.1): a family's `bounds` may use `@{expr}` in its parameters, e.g. `contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']`, so Adams' image of $J$ can be one family for all stems instead of a table per window. Bounds of entries, table cells and families now show in the drawer ("Known") and on table and family pages.
 - Map-rule properties `nonzero` and `image_in: {multiple: n}` (SPEC §13.12), for Landweber's forgetful and fixed-point maps: a nonzero map into a 0 group, or an image in $n\cdot B$ ($n>1$) of a map that is also onto $B$, is an error (**E085**); an `image_in` on a target that is not $\mathbb{Z}$ is **W086**. Shown on `/maps/` and in the drawer; in Lean `AtlasMap … ≠ 0` and `AtlasMap … x = (n : ℤ) • y`.
+- A family is compared with a localized entry or table cell only after localizing (SPEC §13.11): no **E062** for an open integral family against a 5-primary $0$; the cases are now tests.
 
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 

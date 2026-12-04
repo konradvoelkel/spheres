@@ -919,6 +919,11 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   whose base is localized already; a base specializing one with another localization), **E035** `Z_p` in a value
   of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
   Two explicit values on one cell and base are a conflict (E060) only when their localizations agree.
+  The same holds for a family against an entry or table cell: E062 (zero against nonzero) and W063 only when the
+  localizations agree; otherwise the integral side is localized first (W068 if they then differ), and an open
+  integral family (`?`, nonzero) says nothing about a localized $0$ (the case of an open integral family known to contain
+  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the exponent rules (E069)
+  localize the same way; the map-rule checks E085 and W086 use integral values only.
 
 ### 13.12 Map rules that constrain without an isomorphism (2026-12-04)
 

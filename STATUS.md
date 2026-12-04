@@ -25,6 +25,7 @@
 - Status `announced` (SPEC §2.2.1): between proved and conditional; may stand beside a proved value on its cell (W043 if they differ), which the resolver prefers; `✓*`, badge, legend, filter, contribution form, conventions. Checked by `tests/test_announced.py`.
 - Templated bounds for families (SPEC §2.3.1): `@{expr}` in `value.bounds`, filled per cell, in the drawer ("Known"), on family and table pages. Checked by `tests/test_family_bounds.py` and a scratch build with an Adams image-of-J family.
 - Map-rule properties `nonzero` and `image_in: {multiple}` (SPEC §13.12): E085, W086, E050; `/maps/`, drawer, Lean (`≠ 0`, `(n : ℤ) • y`, not yet type-checked by `lake build`: no data uses them). Checked by `tests/test_map_constraints.py`.
+- Families against localized values (SPEC §13.11): E062 and W063 only for equal localizations, otherwise W068 after localizing; an open integral family against a 5-primary 0 is clean (A-31's stem 116 may now be entered). Checked by `tests/test_localization.py` (9 cases).
 
 ## Not done / not checked
 

@@ -200,3 +200,89 @@ def test_bundle_carries_the_localization() -> None:
         "note": "the $H$-nilpotent completion",
     } in locs
     assert None in locs
+
+
+# ---- families against localized values (E062, W063, W068) ----------------------------------
+
+AT5 = {"kind": "completion", "at": 5}
+
+
+def stable_family_and_table(
+    fam_plain: str,
+    tab_plain: str,
+    fam_loc: dict[str, Any] | None = None,
+    tab_loc: dict[str, Any] | None = None,
+    status: str = "open_unknown",
+) -> dict[str, Any]:
+    """A family on the classical stable atlas at k = 3 and a table cell there."""
+    d: dict[str, Any] = minimal()
+    fam: dict[str, Any] = {
+        "id": "fam",
+        "atlas": "cls",
+        "title": "a family",
+        "params": ["m"],
+        "where": "m == 3",
+        "source": {"k": "m"},
+        "base": {"id": "integral"},
+        "level": "sections",
+        "group_kind": "abelian",
+        "status": status,
+        "value": {"latex": fam_plain, "plain": fam_plain},
+        "statement": "s",
+        "techniques": [],
+        "citations": [{"ref": "Ref1", "locator": "Thm 1"}],
+        "verification": dict(d["tables"][0]["verification"]),
+        "added": "2026-12-04",
+    }
+    if fam_plain == "?":
+        fam["value"]["bounds"] = {"contains": [r"\mathbb{Z}/2"]}
+    if fam_loc:
+        fam["localization"] = fam_loc
+    tb = {
+        **d["tables"][0],
+        "id": "tab5",
+        "atlas": "cls",
+        "cells": [
+            {
+                "source": {"k": 3},
+                "value": {"latex": tab_plain, "plain": tab_plain},
+            }
+        ],
+    }
+    if tab_loc:
+        tb["localization"] = tab_loc
+    d["families"].append(fam)
+    d["tables"].append(tb)
+    return d
+
+
+@pytest.mark.parametrize(
+    ("fam", "tab", "fam_loc", "tab_loc", "status", "codes"),
+    [
+        # A-31: an open integral family ('?', nonzero) against a 5-primary 0 is no contradiction
+        ("?", "0", None, AT5, "open_unknown", []),
+        # the same 0 without the localization is one
+        ("?", "0", None, None, "open_unknown", ["E062"]),
+        # an integral value is completed at 5 before it is compared
+        ("Z/2", "0", None, AT5, "proved", []),
+        ("Z/10", "Z/5", None, AT5, "proved", []),
+        ("Z/5", "0", None, AT5, "proved", ["W068"]),
+        # the family localized, the table integral
+        ("0", "Z/2", AT5, None, "proved", []),
+        ("Z/5", "Z/10", AT5, None, "proved", []),
+        ("0", "Z/5", AT5, None, "proved", ["W068"]),
+        # completed at different primes: nothing to say
+        ("0", "Z/5", {"kind": "completion", "at": 2}, AT5, "proved", []),
+    ],
+)
+def test_family_against_a_localized_value(
+    fam: str,
+    tab: str,
+    fam_loc: dict[str, Any] | None,
+    tab_loc: dict[str, Any] | None,
+    status: str,
+    codes: list[str],
+    validate_codes: ValidateCodes,
+) -> None:
+    d = stable_family_and_table(fam, tab, fam_loc, tab_loc, status)
+    assert validate_codes(d) == codes
