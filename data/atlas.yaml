@@ -1319,6 +1319,33 @@ rules:
         The source states the unbased theorem for any finite G-complex; its application to representation spheres
         (d_{C_2} = a − b, d_e = a) and the passage to based classes are drawn by the atlas, as the sketch says.
     added: '2026-12-04'
+  - id: c2_stable_negative_vanishing
+    atlas: c2_stable
+    title: Negative $C_2$-equivariant stems below the fixed-point line
+    kind: vanishing
+    where: s < 0 and m < 0
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{s,w}=0$ for $s<0$ and $s<w$: in negative stems the geometric fixed point map
+      $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is an isomorphism (Araki–Iriye), and the classical stem $\pi^s_{s-w}$
+      vanishes in negative degree. Dugger–Isaksen's Table 1 shows the zeros for $s=-1,-2$.
+    sketch: >-
+      Compose the isomorphism $\phi$ for $s<0$ (`fixed_points_negative`) with $\pi^s_k=0$ for $k<0$, which follows
+      from $\pi_i(S^n)=0$ for $i<n$. The combination is the atlas's; it is recorded as a rule because the atlas
+      carries values along an isomorphism only one step, and the negative classical stems are themselves carried
+      from the unstable atlas.
+    techniques: []
+    citations:
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'φ: π_{s,w} → π_{s−w} "is an isomorphism for s < 0 [1, Proposition 7.0]", quoting Araki–Iriye'}
+      - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'the entries 0 at s = −1, −2 and s − w = −1, −2, −3'}
+      - {ref: Hatcher2002, locator: Corollary 4.9, note: 'π_i(S^n) = 0 for i < n, so π^s_k = 0 for k < 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'secondary statement for Araki–Iriye (not read); the composition with the classical vanishing is the atlas''s'
+    added: '2026-12-04'
 map_rules:
   - id: freudenthal_iso
     title: Freudenthal suspension, stable range
@@ -3112,6 +3139,70 @@ tables:
     cells:
       - {source: {k: 20}, value: {latex: '\mathbb{Z}/24', plain: Z/24}, note: 'Table 1: Z/8 (2-primary v₁-torsion) ⊕ Z/3 (odd-primary v₁-torsion)'}
       - {source: {k: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'Table 1: (Z/2)² (2-primary v₁-torsion)'}
+  - id: araki_iriye_more_stems
+    atlas: c2_stable
+    title: More $C_2$-equivariant stable stems, after Araki–Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{s,w}$ for stems $7\leq s\leq11$ and Milnor–Witt degree $-3\leq s-w\leq4$, and for $-2\leq s\leq6$ and
+      $s-w=4$, as far as the atlas's grid reaches (weight $w\leq10$): the rest of Dugger–Isaksen's Table 1, which
+      summarizes Araki–Iriye (the low part is `araki_iriye_low_stems`). $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed.
+      The stems $s=12,13$ of the same table are not entered: Araki–Iriye announced them without proof.
+    techniques: []
+    citations:
+      - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
+      - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, pp. 1–2)', note: 'π_{p,q} = [S^{p,q}, S^{0,0}], computed by Araki–Iriye for p ≤ 13, p = 12 and 13 announced without proof'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read off the rendered page (450 dpi); Araki–Iriye not read
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -2, w: -6}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
+      - {source: {s: -1, w: -5}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
+      - {source: {s: 0, w: -4}, value: {latex: '\mathbb{Z}\oplus\pi^s_{4}', plain: 'Z + pi^s_4'}}
+      - {source: {s: 1, w: -3}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
+      - {source: {s: 2, w: -2}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
+      - {source: {s: 3, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{4}', plain: 'Z/2 + pi^s_4'}}
+      - {source: {s: 4, w: 0}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{4}', plain: 'Z/2 + pi^s_4'}}
+      - {source: {s: 5, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{4}', plain: 'Z/2 + pi^s_4'}}
+      - {source: {s: 6, w: 2}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{4}', plain: 'Z/4 + pi^s_4'}}
+      - {source: {s: 7, w: 3}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{4}', plain: '(Z/2)^2 + pi^s_4'}}
+      - {source: {s: 8, w: 4}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\pi^s_{4}', plain: '(Z/2)^4 + pi^s_4'}}
+      - {source: {s: 9, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 10, w: 6}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {source: {s: 11, w: 7}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 7, w: 4}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/12\oplus\mathbb{Z}/4', plain: 'Z/480 + Z/12 + Z/4'}}
+      - {source: {s: 8, w: 5}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/4', plain: 'Z/24 + Z/4'}}
+      - {source: {s: 9, w: 6}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: 'Z/24 + Z/2'}}
+      - {source: {s: 10, w: 7}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {source: {s: 11, w: 8}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/24', plain: 'Z/504 + Z/24'}}
+      - {source: {s: 7, w: 5}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 8, w: 6}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 9, w: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 10, w: 8}, value: {latex: '\mathbb{Z}/6\oplus\mathbb{Z}/2', plain: 'Z/6 + Z/2'}}
+      - {source: {s: 11, w: 9}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 7, w: 6}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
+      - {source: {s: 8, w: 7}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 9, w: 8}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
+      - {source: {s: 10, w: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 11, w: 10}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}}
+      - {source: {s: 7, w: 7}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {source: {s: 8, w: 8}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - {source: {s: 9, w: 9}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
+      - {source: {s: 10, w: 10}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/3', plain: 'Z + Z/3'}}
+      - {source: {s: 7, w: 8}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/2'}}
+      - {source: {s: 8, w: 9}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 9, w: 10}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 7, w: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 8, w: 10}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
+      - {source: {s: 7, w: 10}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

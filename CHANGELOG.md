@@ -42,6 +42,9 @@
 - Guillou–Isaksen, *The Bredon–Landweber region in $C_2$-equivariant stable homotopy groups* (arXiv 1907.01539v1): a note on why
   the geometric fixed points of $\pi^{C_2}_{n,n}$ hit only $2^{f(n)}\mathbb{Z}$ (Landweber's theorem, conjectured by Bredon), shown on the
   coweight-zero cells of the $C_2$ stable atlas.
+- Dugger–Isaksen, Table 1 continued (arXiv 1603.09305v1, after Araki–Iriye): 39 more $C_2$-equivariant stable stems ($7\le s\le11$,
+  $-3\le s-w\le4$, and the coweight-4 row), and the rule $\pi^{C_2}_{s,w}=0$ for $s<0$, $s<w$ (fixed points are an isomorphism in negative
+  stems); the $C_2$ stable grid goes from 61 to 6 empty cells.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

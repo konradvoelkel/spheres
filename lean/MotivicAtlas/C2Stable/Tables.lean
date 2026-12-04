@@ -641,4 +641,394 @@ theorem araki_iriye_low_stems.sm2_wm5 :
   sorry
 -- ATLAS-STUB-END: araki_iriye_low_stems.sm2_wm5
 
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s0_wm4  sha256:5abcb32cb72255d8
+/-- Atlas table cell `araki_iriye_more_stems.s0_wm4`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s0_wm4 :
+    Nonempty (C2StablePi 0 (-4) ≃+ ℤ × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s0_wm4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w10  sha256:40a8113b9a9d2e36
+/-- Atlas table cell `araki_iriye_more_stems.s10_w10`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + Z/3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s10_w10 :
+    Nonempty (C2StablePi 10 10 ≃+ ℤ × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s10_w10
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w6  sha256:a72b6802d59bb5f1
+/-- Atlas table cell `araki_iriye_more_stems.s10_w6`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s10_w6 :
+    Nonempty (C2StablePi 10 6 ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s10_w6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w7  sha256:cc69a40145dab2e7
+/-- Atlas table cell `araki_iriye_more_stems.s10_w7`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s10_w7 :
+    Nonempty (C2StablePi 10 7 ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s10_w7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w8  sha256:eabecd14fb7d4570
+/-- Atlas table cell `araki_iriye_more_stems.s10_w8`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/6 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s10_w8 :
+    Nonempty (C2StablePi 10 8 ≃+ ZMod 6 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s10_w8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s10_w9  sha256:c110f3c521556d96
+/-- Atlas table cell `araki_iriye_more_stems.s10_w9`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s10_w9 :
+    Nonempty (C2StablePi 10 9 ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s10_w9
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s11_w10  sha256:6be82994ad7ccda5
+/-- Atlas table cell `araki_iriye_more_stems.s11_w10`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/504 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s11_w10 :
+    Nonempty (C2StablePi 11 10 ≃+ ZMod 504 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s11_w10
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s11_w7  sha256:0574f3a16039bdc8
+/-- Atlas table cell `araki_iriye_more_stems.s11_w7`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s11_w7 :
+    Nonempty (C2StablePi 11 7 ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s11_w7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s11_w8  sha256:e0f234473c4413be
+/-- Atlas table cell `araki_iriye_more_stems.s11_w8`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/504 + Z/24. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s11_w8 :
+    Nonempty (C2StablePi 11 8 ≃+ ZMod 504 × ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s11_w8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s11_w9  sha256:69fd87fb9b0b5c26
+/-- Atlas table cell `araki_iriye_more_stems.s11_w9`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s11_w9 :
+    Nonempty (C2StablePi 11 9 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s11_w9
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s1_wm3  sha256:5859002ec97a7f8f
+/-- Atlas table cell `araki_iriye_more_stems.s1_wm3`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s1_wm3 :
+    Nonempty (C2StablePi 1 (-3) ≃+ StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s1_wm3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s2_wm2  sha256:cda8d1b0ff15f110
+/-- Atlas table cell `araki_iriye_more_stems.s2_wm2`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s2_wm2 :
+    Nonempty (C2StablePi 2 (-2) ≃+ StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s2_wm2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s3_wm1  sha256:5a1066ae84731328
+/-- Atlas table cell `araki_iriye_more_stems.s3_wm1`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s3_wm1 :
+    Nonempty (C2StablePi 3 (-1) ≃+ ZMod 2 × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s3_wm1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s4_w0  sha256:6382d3b63fa966c4
+/-- Atlas table cell `araki_iriye_more_stems.s4_w0`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s4_w0 :
+    Nonempty (C2StablePi 4 0 ≃+ ZMod 2 × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s4_w0
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s5_w1  sha256:7f2fbf6b7daf871f
+/-- Atlas table cell `araki_iriye_more_stems.s5_w1`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s5_w1 :
+    Nonempty (C2StablePi 5 1 ≃+ ZMod 2 × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s5_w1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s6_w2  sha256:e558defa18986975
+/-- Atlas table cell `araki_iriye_more_stems.s6_w2`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s6_w2 :
+    Nonempty (C2StablePi 6 2 ≃+ ZMod 4 × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s6_w2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w10  sha256:d521d3eb2e04b829
+/-- Atlas table cell `araki_iriye_more_stems.s7_w10`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w10 :
+    Nonempty (C2StablePi 7 10 ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w10
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w3  sha256:9191a7142d0c81b8
+/-- Atlas table cell `araki_iriye_more_stems.s7_w3`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w3 :
+    Nonempty (C2StablePi 7 3 ≃+ (ZMod 2 × ZMod 2) × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w4  sha256:00b68eb0ecefb58b
+/-- Atlas table cell `araki_iriye_more_stems.s7_w4`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/480 + Z/12 + Z/4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w4 :
+    Nonempty (C2StablePi 7 4 ≃+ ZMod 480 × ZMod 12 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w5  sha256:93ebdc334f86810e
+/-- Atlas table cell `araki_iriye_more_stems.s7_w5`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w5 :
+    Nonempty (C2StablePi 7 5 ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w6  sha256:cbebd7bf2da93f98
+/-- Atlas table cell `araki_iriye_more_stems.s7_w6`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/240. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w6 :
+    Nonempty (C2StablePi 7 6 ≃+ ZMod 240) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w7  sha256:35f2f499e1ce2bd0
+/-- Atlas table cell `araki_iriye_more_stems.s7_w7`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w7 :
+    Nonempty (C2StablePi 7 7 ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w8  sha256:0cea5cd60defd4df
+/-- Atlas table cell `araki_iriye_more_stems.s7_w8`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/120 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w8 :
+    Nonempty (C2StablePi 7 8 ≃+ ZMod 120 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s7_w9  sha256:2ede500b46b9efd6
+/-- Atlas table cell `araki_iriye_more_stems.s7_w9`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s7_w9 :
+    Nonempty (C2StablePi 7 9 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s7_w9
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w10  sha256:f1fde8f604f64b48
+/-- Atlas table cell `araki_iriye_more_stems.s8_w10`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/4)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w10 :
+    Nonempty (C2StablePi 8 10 ≃+ ZMod 4 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w10
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w4  sha256:104115c9e961cfd9
+/-- Atlas table cell `araki_iriye_more_stems.s8_w4`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^4 + pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w4 :
+    Nonempty (C2StablePi 8 4 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w5  sha256:976018b7fbde862c
+/-- Atlas table cell `araki_iriye_more_stems.s8_w5`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/24 + Z/4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w5 :
+    Nonempty (C2StablePi 8 5 ≃+ ZMod 24 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w6  sha256:603dc628b5b1c0ed
+/-- Atlas table cell `araki_iriye_more_stems.s8_w6`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w6 :
+    Nonempty (C2StablePi 8 6 ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w7  sha256:c2fb467c59676728
+/-- Atlas table cell `araki_iriye_more_stems.s8_w7`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w7 :
+    Nonempty (C2StablePi 8 7 ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w8  sha256:c3e2b231928a8bb6
+/-- Atlas table cell `araki_iriye_more_stems.s8_w8`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + (Z/2)^4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w8 :
+    Nonempty (C2StablePi 8 8 ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s8_w9  sha256:20d74847b174587e
+/-- Atlas table cell `araki_iriye_more_stems.s8_w9`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s8_w9 :
+    Nonempty (C2StablePi 8 9 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s8_w9
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w10  sha256:a790bd192ca65616
+/-- Atlas table cell `araki_iriye_more_stems.s9_w10`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w10 :
+    Nonempty (C2StablePi 9 10 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w10
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w5  sha256:24c472e04db1fe38
+/-- Atlas table cell `araki_iriye_more_stems.s9_w5`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w5 :
+    Nonempty (C2StablePi 9 5 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w6  sha256:a272359d8302edec
+/-- Atlas table cell `araki_iriye_more_stems.s9_w6`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w6 :
+    Nonempty (C2StablePi 9 6 ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w7  sha256:6bd838c0810ded7c
+/-- Atlas table cell `araki_iriye_more_stems.s9_w7`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w7 :
+    Nonempty (C2StablePi 9 7 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w8  sha256:b02e76d7c170148b
+/-- Atlas table cell `araki_iriye_more_stems.s9_w8`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w8 :
+    Nonempty (C2StablePi 9 8 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.s9_w9  sha256:e922f4b629611ad9
+/-- Atlas table cell `araki_iriye_more_stems.s9_w9`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.s9_w9 :
+    Nonempty (C2StablePi 9 9 ≃+ ℤ × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.s9_w9
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.sm1_wm5  sha256:87d9657fb026afb1
+/-- Atlas table cell `araki_iriye_more_stems.sm1_wm5`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.sm1_wm5 :
+    Nonempty (C2StablePi (-1) (-5) ≃+ StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.sm1_wm5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_more_stems.sm2_wm6  sha256:5cce9cd4d174ece8
+/-- Atlas table cell `araki_iriye_more_stems.sm2_wm6`: More $C_2$-equivariant stable stems, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_4. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_more_stems/ -/
+theorem araki_iriye_more_stems.sm2_wm6 :
+    Nonempty (C2StablePi (-2) (-6) ≃+ StableStem 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_more_stems.sm2_wm6
+
 end MotivicAtlas.C2Stable

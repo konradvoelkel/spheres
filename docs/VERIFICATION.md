@@ -475,3 +475,23 @@ determined; the classes below it, Figure 2, are left to future work, so a cell w
 for $n\geq12$); Corollary 1.3 (2-divisibility of $\eta^k$), Proposition 6.2 (kernel of the underlying map is the image of $\rho$), Theorem 7.1 /
 Table 3 (underlying images of single classes) and Theorem 7.2 (Mahowald invariants of $2^k$): statements about elements and maps, not
 cells; Lemmas 3.x–4.x, Proposition 5.1 and Tables 1–2 (Bockstein and Adams spectral sequence data).
+
+## Log, 2026-12-04 (Claude, Dugger–Isaksen Table 1 continued, lane D)
+
+Read as arXiv 1603.09305v1 (30 Mar 2016), on the rendered PDF pages 1–3 and 9–10; Table 1 at 450 dpi (pdftoppm), column by column.
+Indices as the atlas's: Table 1's columns are the stem $s$, its rows the Milnor–Witt degree $s-w$, so the entry in column $s$, row $m$
+is the atlas's $\pi^{C_2}_{s,s-m}$. Check of the reading: every entry of rows $-3\ldots3$ in columns $-2\ldots6$ agrees with the
+atlas's `araki_iriye_low_stems`.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Dugger–Isaksen (arXiv 1603.09305v1) | §1.2 (pp. 1–2) | $\pi_{p,q}=[S^{p,q},S^{0,0}]$, $S^{p,q}$ with $p-q$ trivial and $q$ sign coordinates; computed by Araki–Iriye for $p\le13$, "the calculations for $p=12$ and $p=13$ were announced without proof"; $\phi\colon\pi_{s,w}\to\pi_{s-w}$ split for $s\geq2w$ (Bredon) and "an isomorphism for $s<0$" (Araki–Iriye, Proposition 7.0) | `araki_iriye_more_stems`, `c2_stable_negative_vanishing` |
+| DI v1 | §5 (p. 9) | Table 1 summarizes Araki–Iriye; $\infty=\mathbb{Z}$, $n=\mathbb{Z}/n$, $n\cdot m=\mathbb{Z}/n\oplus\mathbb{Z}/m$, $n^k=(\mathbb{Z}/n)^k$; $\pi_k$ a classical summand split by the fixed point map; red entries exceptions to periodicity, shading the range of Theorem 1.5 | `araki_iriye_more_stems` |
+| DI v1 | Table 1 (p. 10), columns $7$–$11$, rows $-3$–$4$ (weight $\le10$), and columns $-2$–$6$, row $4$ | the 39 values of `araki_iriye_more_stems`; the zeros of rows $-1,-2,-3$ in columns $-1,-2$ | `araki_iriye_more_stems`, `c2_stable_negative_vanishing` |
+| Hatcher, *Algebraic Topology* | Corollary 4.9 | $\pi_i(S^n)=0$ for $i<n$ (already logged) | `c2_stable_negative_vanishing` |
+
+The atlas's own step: `c2_stable_negative_vanishing` composes the isomorphism $\phi$ for $s<0$ with $\pi^s_k=0$ for $k<0$.
+
+Not entered from Dugger–Isaksen: the columns $s=12,13$ of Table 1 (announced without proof by Araki–Iriye); the entries outside the atlas's
+grid ($s-w=5,6,7$, and weight $w>10$ in columns $8$–$11$: 52 cells, kept in the package notes for a wider grid); the periodicity and its
+exceptions (§1.2, the red entries; Iriye's Table 2 not read); Corollary 1.7 and Example 1.6 (ℝ-motivic statements).
