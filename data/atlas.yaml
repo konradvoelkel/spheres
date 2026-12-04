@@ -12,7 +12,7 @@ atlases:
     path: motivic-unstable
     description: Unstable $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(S^{p,q})$ of motivic spheres over a base.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
-    display: {p_max: 12, q_max: 6, m_max: 3, t_max: 3}
+    display: {p_max: 14, q_max: 7, m_max: 4, t_max: 4}
     default_target: {p: 3, q: 2}
   - id: motivic_stable
     label: Motivic, stable
@@ -20,21 +20,21 @@ atlases:
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, Spec_Z]
-    display: {m_min: -1, m_max: 3, w_min: -4, w_max: 4}
+    display: {m_min: -1, m_max: 4, w_min: -5, w_max: 6}
   - id: classical_unstable
     label: Classical, unstable
     kind: classical_unstable
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
     bases: [integral]
-    display: {n_max: 8, k_min: -1, k_max: 11}
+    display: {n_max: 10, k_min: -1, k_max: 13}
   - id: classical_stable
     label: Classical, stable
     kind: classical_stable
     path: classical-stable
     description: Stable stems $\pi^s_k$.
     bases: [integral]
-    display: {k_min: -1, k_max: 19}
+    display: {k_min: -1, k_max: 21}
   - id: c2_unstable
     label: $C_2$-equivariant, unstable
     kind: c2_unstable
@@ -43,7 +43,7 @@ atlases:
       $C_2$-equivariant homotopy groups $\pi^{C_2}_{V}(S^W)$ of representation spheres, indexed like motivic spheres:
       $S^{p,q}$ is the one-point compactification of $p-q$ trivial and $q$ sign representations.
     bases: [C2]
-    display: {p_max: 6, q_max: 3, m_max: 3, t_max: 3}
+    display: {p_max: 8, q_max: 4, m_max: 4, t_max: 4}
     default_target: {p: 2, q: 1}
   - id: c2_stable
     label: $C_2$-equivariant, stable
@@ -51,7 +51,7 @@ atlases:
     path: c2-stable
     description: $RO(C_2)$-graded stable stems $\pi^{C_2}_{s,w}$, indexed as in Dugger–Isaksen.
     bases: [C2]
-    display: {m_min: -3, m_max: 3, w_min: -5, w_max: 9}
+    display: {m_min: -3, m_max: 4, w_min: -6, w_max: 10}
   - id: etale
     label: Étale ($\ell$-adic)
     kind: etale
@@ -60,7 +60,7 @@ atlases:
       Homotopy groups of $\ell$-completed spheres, the étale realizations of motivic spheres over a separably closed
       field of characteristic $\neq\ell$. Galois weights over finite fields are not recorded yet.
     bases: [l_adic]
-    display: {n_max: 8, k_min: -1, k_max: 11}
+    display: {n_max: 10, k_min: -1, k_max: 13}
 vocabularies:
   bases:
     - id: perfect_field

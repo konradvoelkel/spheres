@@ -567,7 +567,10 @@ Wilson–Østvær), more bases and stems.
 
 ## 11a. As implemented (2026-12-04)
 
-- Display window: $p\le12$, $q\le6$, $m\in[-1,3]$, $t\in[-q,3]$ (`display` in the YAML).
+- Display windows (`display` in the YAML; widened 2026-12-04): motivic unstable $p\le14$, $q\le7$, $m\in[-1,4]$,
+  $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable $m\in[-1,4]$,
+  $w\in[-5,6]$; $C_2$ stable $m\in[-3,4]$, $w\in[-6,10]$; classical unstable and étale $n\le10$, $k\in[-1,13]$;
+  classical stable $k\in[-1,21]$. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
 - Titles may contain `$math$`; HTML renders it, `<title>` and the drawer get a Unicode rendering.
 - Rule pages live at `/r/<id>/`; families at `/f/<id>/`; entries at `/e/<id>/`.
 - The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)
@@ -590,7 +593,7 @@ Wilson–Østvær), more bases and stems.
 
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
 (default: chosen from what the sources support, flagged for review); default target sphere on
-`/` ($S^{3,2}$); display window ($p\le10$, $q\le6$).
+`/` ($S^{3,2}$); display windows (§11a).
 
 ---
 
