@@ -91,4 +91,44 @@ theorem simplicial_sphere_degree (k : Type*) [Field k] [PerfectField k] (s : ℤ
   sorry
 -- ATLAS-STUB-END: simplicial_sphere_degree
 
+-- ATLAS-STUB-BEGIN: gm_discrete_vanishing  sha256:739e4869a4f0a5a9
+/-- Atlas family `gm_discrete_vanishing`: $\mathbb{G}_m$ is discrete.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_discrete_vanishing/ -/
+theorem gm_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ s + b) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gm_discrete_vanishing
+
+-- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:a86d5c4c18606338
+/-- Atlas family `gm_higher_contractions`: Higher contractions of $\mathbb{G}_m$ vanish.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_higher_contractions/ -/
+theorem gm_higher_contractions (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 2) (h1 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) b.toNat b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gm_higher_contractions
+
+-- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:e5e6bc01e4a65311
+/-- Atlas family `simplicial_circle_contracted`: Contractions of the circle's degree vanish.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_circle_contracted/ -/
+theorem simplicial_circle_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1) (h1 : 0 ≤ 1 + b) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 1 0) (Int.toNat (1 + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: simplicial_circle_contracted
+
+-- ATLAS-STUB-BEGIN: simplicial_circle_higher_vanishing  sha256:258a2c3aacfbacce
+/-- Atlas family `simplicial_circle_higher_vanishing`: The simplicial circle has no higher homotopy sheaves.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_circle_higher_vanishing/ -/
+theorem simplicial_circle_higher_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 2 ∧ b ≥ 0) (h1 : 0 ≤ s + b) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 1 0) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: simplicial_circle_higher_vanishing
+
 end MotivicAtlas.Unstable

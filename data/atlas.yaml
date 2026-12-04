@@ -387,6 +387,21 @@ vocabularies:
       references:
         - DuggerIsaksen2017
         - Morel2012
+    - id: a1_invariant_sheaves_are_local
+      label: A¹-invariant sheaves are A¹-local
+      category: foundations
+      description: A sheaf of sets is $\mathbb{A}^1$-invariant exactly when it is $\mathbb{A}^1$-local as a space; $K(G,1)$ and $K(M,n)$ are $\mathbb{A}^1$-local for strongly resp. strictly $\mathbb{A}^1$-invariant $G$, $M$.
+      references: [Morel2012]
+      summary:
+        text: An $\mathbb{A}^1$-invariant sheaf of sets is already $\mathbb{A}^1$-local, so it is its own $\mathbb{A}^1$-localization and its higher homotopy sheaves vanish. The same holds one level up for the classifying space of a strongly $\mathbb{A}^1$-invariant sheaf of groups, and for all Eilenberg–MacLane spaces of a strictly $\mathbb{A}^1$-invariant sheaf of abelian groups. The atlas uses this for $\mathbb{G}_m=S^{1,1}$, which is discrete, and for the simplicial circle $S^{1,0}=K(\mathbb{Z},1)$.
+        citations:
+          - ref: Morel2012
+            locator: ms Introduction, Remark 8 (p. 9)
+        verification:
+          level: citation_checked
+          by: claude
+          date: '2026-12-04'
+          note: Written by Claude from the cited remark, read 2026-12-04 in Morel's manuscript. The last sentence describes the atlas's use.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1707,6 +1722,102 @@ families:
       - {ref: Hatcher2002, locator: 'Proposition 4.1 and the paragraph after it, p. 342', note: 'π_n(X) = 0 for n ≥ 2 whenever X has a contractible universal cover; applied there to S^1'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image'}
     added: '2026-12-04'
+  - id: simplicial_circle_higher_vanishing
+    atlas: motivic_unstable
+    title: The simplicial circle has no higher homotopy sheaves
+    params: [s, b]
+    where: s >= 2 and b >= 0
+    target: {p: 1, q: 0}
+    source: {a: s + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $S^1_s\simeq K(\mathbb{Z},1)$ and the constant sheaf $\mathbb{Z}$ is strictly $\mathbb{A}^1$-invariant, so
+      $S^1_s$ is already $\mathbb{A}^1$-local. Hence $\pi^{\mathbb{A}^1}_s(S^1)=0$ for $s\geq2$, and
+      $\pi_{s+b,b}(S^1)=(\pi^{\mathbb{A}^1}_s S^1)_{-b}=0$.
+    techniques:
+      - {id: a1_invariant_sheaves_are_local, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(2)–(3) (p. 9)', note: 'K(M, n) is A¹-local for M strictly A¹-invariant'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 read on the page; that S^1_s is K(Z,1) and Z is strictly A¹-invariant is the atlas''s step.'}
+    added: '2026-12-04'
+  - id: simplicial_circle_contracted
+    atlas: motivic_unstable
+    title: Contractions of the circle's degree vanish
+    params: [b]
+    where: b >= 1
+    target: {p: 1, q: 0}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi_{1+b,b}(S^1)=(\pi^{\mathbb{A}^1}_1 S^1)_{-b}=\mathbb{Z}_{-b}=0$ for $b\geq1$: for $X$ connected,
+      $\mathbb{G}_m\times X$ is connected, so $\mathbb{Z}(\mathbb{G}_m\times X)=\mathbb{Z}(X)$ and the
+      contraction of the constant sheaf is zero.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: a1_invariant_sheaves_are_local, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(2) (p. 9)', note: 'B(G) = K(G, 1) is A¹-local for G strongly A¹-invariant'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
+      - {ref: Morel2012, locator: 'ms §2.3, sequence (2.8) (p. 94)', note: '0 → M(X) → M(G_m × X) → M_{-1}(X) → 0'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 and (2.8) read on the pages; Z_{-1} = 0 is the atlas''s step.'}
+    added: '2026-12-04'
+  - id: gm_higher_contractions
+    atlas: motivic_unstable
+    title: Higher contractions of $\mathbb{G}_m$ vanish
+    params: [b]
+    where: b >= 2
+    target: {p: 1, q: 1}
+    source: {a: b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: pointed_set
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\pi_{b,b}(\mathbb{G}_m)=(\mathbb{G}_m)_{-b}=\mathbb{Z}_{-(b-1)}=0$ for $b\geq2$, since the contraction of
+      a constant sheaf is zero.
+    techniques:
+      - {id: contractions, role: primary}
+    citations:
+      - {ref: Morel2012, locator: 'ms §2.3, sequence (2.8) (p. 94)', note: '0 → M(X) → M(G_m × X) → M_{-1}(X) → 0'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: '(2.8) read on the page; (G_m)_{-1} = Z and Z_{-1} = 0 are the atlas''s steps.'}
+    added: '2026-12-04'
+  - id: gm_discrete_vanishing
+    atlas: motivic_unstable
+    title: $\mathbb{G}_m$ is discrete
+    params: [s, b]
+    where: s >= 1 and b >= 0
+    target: {p: 1, q: 1}
+    source: {a: s + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      $\mathbb{G}_m$ is an $\mathbb{A}^1$-local sheaf of sets, a discrete space. A pointed map from the
+      simplicially connected $S^s\wedge\mathbb{G}_m^{\wedge b}$, $s\geq1$, to a discrete space is constant, so
+      $\pi_{s+b,b}(\mathbb{G}_m)=0$.
+    techniques:
+      - {id: a1_invariant_sheaves_are_local, role: primary}
+    citations:
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'a sheaf of sets is A¹-invariant iff it is A¹-local as a space'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 read on the page; that maps from a connected space to a discrete one are constant is the atlas''s step.'}
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -2159,6 +2270,53 @@ tables:
       - {source: {s: 5, w: 8}, value: {latex: '0', plain: '0'}}
       - {source: {s: 6, w: 9}, value: {latex: '0', plain: '0'}}
 entries:
+  - id: gm_pi_0_0
+    atlas: motivic_unstable
+    title: '$\pi^{\mathbb{A}^1}_0(\mathbb{G}_m)$'
+    target: {p: 1, q: 1}
+    source: {a: 0, b: 0}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: pointed_set
+    regime: unstable
+    status: proved
+    value: {sheaf: Gm}
+    statement: >-
+      $\mathbb{G}_m=S^{1,1}$ is an $\mathbb{A}^1$-invariant sheaf ($\mathcal{O}(X\times\mathbb{A}^1)^\times=\mathcal{O}(X)^\times$
+      for $X$ smooth), hence $\mathbb{A}^1$-local as a space and its own $\mathbb{A}^1$-localization. So
+      $\pi^{\mathbb{A}^1}_0(\mathbb{G}_m)=\mathbb{G}_m$: the twisted sphere is not $\mathbb{A}^1$-connected.
+    techniques:
+      - {id: a1_invariant_sheaves_are_local, role: primary}
+    citations:
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'a sheaf of sets is A¹-invariant iff it is A¹-local as a space'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 read on the page; the A¹-invariance of G_m on smooth schemes is the atlas''s step.'}
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: gm_pi_1_1
+    atlas: motivic_unstable
+    title: '$\pi_{1,1}(\mathbb{G}_m)$'
+    target: {p: 1, q: 1}
+    source: {a: 1, b: 1}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: pointed_set
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: >-
+      $\mathbb{G}_m$ is discrete and $\mathbb{A}^1$-local, so $\pi_{1,1}(\mathbb{G}_m)$ is its contraction
+      $(\mathbb{G}_m)_{-1}$. For $X$ smooth and connected the units of $\mathcal{O}(X)[t,t^{-1}]$ are $u\,t^n$ with
+      $u\in\mathcal{O}(X)^\times$, so the cokernel of $\mathbb{G}_m(X)\to\mathbb{G}_m(\mathbb{G}_m\times X)$ is
+      $\mathbb{Z}$, generated by $t$: the degree of a map $\mathbb{G}_m\to\mathbb{G}_m$.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: a1_invariant_sheaves_are_local, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'A¹-invariant sheaves of sets are A¹-local'}
+      - {ref: Morel2012, locator: 'ms §2.3, sequence (2.8) (p. 94)', note: '0 → M(X) → M(G_m × X) → M_{-1}(X) → 0'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 and (2.8) read on the pages; the computation of the units of O(X)[t, 1/t] is the atlas''s step.'}
+    lean: {status: none}
+    added: '2026-12-04'
   - id: pi_1_0_of_s_2_1
     atlas: motivic_unstable
     title: The $\mathbb{A}^1$-fundamental sheaf of $\mathbb{P}^1$

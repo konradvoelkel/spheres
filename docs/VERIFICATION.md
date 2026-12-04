@@ -260,3 +260,14 @@ rules' text); Remark 3.3.12 (degree 3, details left to the reader).
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
 |---|---|---|---|
 | Hatcher, *Algebraic Topology* (2002) | Proposition 4.1 and the paragraph after it (p. 342) | a covering projection induces isomorphisms on $\pi_n$ for $n\geq2$; hence $\pi_n(X)=0$ for $n\geq2$ when the universal cover is contractible, for example $X=S^1$ | `pi_i_s1_vanishing` |
+
+## Log, 2026-12-04 (Claude, 𝔾ₘ and the simplicial circle)
+
+Read in Morel's manuscript, the version with the atlas's "ms" numbering (Theorem 5.13, Remark 5.42, Corollary 5.43 as cited elsewhere), on the page images.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel, *A¹-algebraic topology over a field*, manuscript | Introduction, Remark 8 (p. 9) | (1) a sheaf of sets is A¹-invariant iff it is A¹-local as a space; (2) a sheaf of groups is strongly A¹-invariant iff its classifying space is A¹-local; (3) a sheaf of abelian groups is strictly A¹-invariant iff every K(M, n) is A¹-local | `a1_invariant_sheaves_are_local`, `simplicial_circle_higher_vanishing`, `simplicial_circle_contracted`, `gm_pi_0_0`, `gm_pi_1_1`, `gm_discrete_vanishing` |
+| the same | §2.3, sequence (2.8) (p. 94) | for an abelian sheaf M and X smooth, M_{-1}(X) is the cokernel of the split injection M(X) → M(𝔾ₘ × X) | `simplicial_circle_contracted`, `gm_pi_1_1`, `gm_higher_contractions` |
+
+The atlas's own steps, recorded in each item's verification note: S¹ₛ ≃ K(ℤ, 1) and ℤ is strictly A¹-invariant; 𝔾ₘ is A¹-invariant on smooth schemes; the units of 𝒪(X)[t, t⁻¹] for X smooth connected are u·tⁿ, so (𝔾ₘ)₋₁ = ℤ; the contraction of a constant sheaf is zero; a pointed map from a simplicially connected space to a discrete one is constant. The contraction isomorphism π_{s+b,b}(B) ≅ π_s(B)_{-b} is ms Theorem 5.13, already in the log.

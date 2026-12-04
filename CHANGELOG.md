@@ -16,6 +16,7 @@
   with the real realization of the Brouwer degree and of $\eta$ now recorded on two existing entries.
 - $\pi_i(S^1)=0$ for all $i\geq2$ as a family (`pi_i_s1_vanishing`, Hatcher Proposition 4.1): the tables stop at $i=12$ for $n=1$, so the circle's cells $i=13..20$ in the widened window were shown as open.
 - The references page sorts newest first by default, with buttons for alphabetical order (first author's surname) and for most cited (number of atlas items and notes citing a reference); the choice stays in the address (`/refs/?sort=alpha`, `?sort=uses`). Each reference shows how many items cite it. The guess-button smoke test moved to the $C_2$ unstable atlas, since the classical unstable window has no open cells left.
+- The rows $S^{1,0}$ and $S^{1,1}=\mathbb{G}_m$ of the motivic unstable atlas are complete (Morel, ms Remark 8 and (2.8)): $S^1_s=K(\mathbb{Z},1)$ is $\mathbb{A}^1$-local, so only $\pi_{1,0}=\mathbb{Z}$ survives; $\mathbb{G}_m$ is discrete, with $\pi_{0,0}=\mathbb{G}_m$, $\pi_{1,1}=\mathbb{Z}$ (the degree) and $0$ elsewhere. New technique `a1_invariant_sheaves_are_local`.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
