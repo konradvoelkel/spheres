@@ -57,6 +57,9 @@
   first map rules on $\mathbb{P}^1$-stabilization. Over a field of characteristic $0$, for $p-q\geq2$ and $q\geq2$,
   $\pi_{a,b}(S^{p,q})\to\pi_{a-p,b-q}(\mathbb{1})$ is an isomorphism for Milnor–Witt stem $m\leq\min(p-q,q)-2$ and onto one stem
   higher (`abh_p1_freudenthal_iso`, `abh_p1_freudenthal_edge`); 211 unstable cells now carry the stable value.
+- Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Lemma 2.36, Remark 5.42): the twisted spheres $S^{q,q}=\mathbb{G}_m^{\wedge q}$,
+  $q\geq2$, are discrete, so all their cells of positive simplicial degree vanish, and so do the contractions $\pi_{b,b}$ for
+  $b>q$ (`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`); 252 cells on the pages $S^{2,2}$ to $S^{7,7}$.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

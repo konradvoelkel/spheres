@@ -589,3 +589,29 @@ hold; inside the range it follows from the stable rule); Proposition 4.3.3 (the 
 $S^1$-Freudenthal theorem, likewise shifted); Theorem 7.2.2(1) (an isomorphism between cells of two spheres; printed for
 $d\geq0$ although $S^{2d-1,d}$ needs $d\geq1$) and (2) (the cokernel "$/h^{(1+(-1)^{d+1})/2}$" is ambiguous for $d$ even);
 Theorems 3 / 7.1.1 (Murthy's conjecture: vector bundles, not cells); §§2–5 (foundations and tools).
+
+## Log, 2026-12-04 (Claude, Morel: the twisted spheres $\mathbb{G}_m^{\wedge q}$, lane E)
+
+Read in Morel, *$\mathbb{A}^1$-algebraic topology over a field* (the ms numbering of the local copy, printed page = PDF page), pages
+9, 13, 85–86 and 195–196. $(\mathbb{G}_m)^{\wedge n}$ is the atlas's $S^{n,n}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel 2012 (ms) | §2.3, the sentence before Lemma 2.36, and Lemma 2.36 (p. 85) | $(\mathbb{G}_m)^{\wedge n}$ is a priori the sheaf associated with $\Theta_n\colon X\mapsto(\mathcal{O}(X)^\times)^{\wedge n}$; $\Theta_n$ is already an unramified sheaf of pointed sets | both families |
+| Morel 2012 (ms) | Remark 5.42 (p. 196) | for $n=0$, $S^n\wedge(\mathbb{G}_m)^{\wedge i}$ is just a smash power of $\mathbb{G}_m$, which is $\mathbb{A}^1$-invariant | both families |
+| Morel 2012 (ms) | Introduction, Remark 8(1) (p. 9) | a sheaf of sets is $\mathbb{A}^1$-invariant if and only if it is $\mathbb{A}^1$-local as a space | both families |
+| Morel 2012 (ms) | Introduction, Remark 20 (p. 13) | $(\mathbb{G}_m)^{\wedge n}$ is not $\mathbb{A}^1$-connected; a "twisted $0$-dimensional sphere" | `gm_smash_discrete_vanishing` (context) |
+
+The atlas's own steps (stated in both families): $\Theta_q$ is $\mathbb{A}^1$-invariant (Morel says so in Remark 5.42), hence
+$\mathbb{A}^1$-local and discrete as a space (Remark 8(1)); a pointed map from a simplicially connected
+$S^s\wedge\mathbb{G}_m^{\wedge b}\wedge U_+$, $s\geq1$, into a discrete space is constant, so $\pi_{s+b,b}(S^{q,q})=0$; and over a
+henselian local $U$ a pointed map $\mathbb{G}_m^{\wedge b}\wedge U_+\to\Theta_q$ is a $q$-tuple of units $u_i t^{n_i}$ of
+$\mathcal{O}(U)[t_1^{\pm1},\dots,t_b^{\pm1}]$ that is the base point on every face $t_j=1$; a coordinate equal to $1$ on the face
+$t_j=1$ is a power of $t_j$ alone, so a non-trivial class needs $b$ different coordinates, and $\pi_{b,b}(S^{q,q})$ is the
+point for $b>q$. This is the argument the atlas already uses for $q=1$ (`gm_discrete_vanishing`, `gm_higher_contractions`).
+Index check: $\pi_{a,b}(S^{q,q})$ with $s=a-b\geq1$ is the simplicial degree, so the vanishing family is
+`source {a: s + b, b: b}`, target `{p: q, q: q}`; the cells with $a=b>q$ are the second family.
+
+Not entered from Morel (twisted spheres): $\pi_{b,b}(\mathbb{G}_m^{\wedge q})$ for $0\leq b\leq q$. These are non-trivial sheaves of
+pointed sets ($b=0$: $\mathbb{G}_m^{\wedge q}$ itself; $b=q$: they contain $\pm$ the class of the identity), and the atlas has no
+symbol for them; `\GmSheaf` is an abelian sheaf, and the smash power is not a group for $q\geq2$.

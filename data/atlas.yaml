@@ -2989,6 +2989,83 @@ families:
         Secondary statement (May 1996 not read); value read on the rendered page, the exponent is a superscript 2.
         $S^{n+\sigma}$ is the atlas's $S^{n+1,1}$.
     added: '2026-12-04'
+  - id: gm_smash_discrete_vanishing
+    atlas: motivic_unstable
+    title: $\mathbb{G}_m^{\wedge q}$ is discrete
+    params: [q, s, b]
+    where: q >= 2 and s >= 1 and b >= 0
+    target: {p: q, q: q}
+    source: {a: s + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For $q\geq2$ the twisted sphere $S^{q,q}=\mathbb{G}_m^{\wedge q}$ is the sheaf of pointed sets
+      $X\mapsto(\mathcal{O}(X)^\times)^{\wedge q}$ (Morel), which is $\mathbb{A}^1$-invariant and hence
+      $\mathbb{A}^1$-local: a discrete space. A pointed map from the simplicially connected
+      $S^s\wedge\mathbb{G}_m^{\wedge b}\wedge U_+$, $s\geq1$, to a discrete space is constant, so
+      $\pi_{s+b,b}(\mathbb{G}_m^{\wedge q})=0$. The case $q=1$ is `gm_discrete_vanishing`.
+    sketch: >-
+      Morel's Lemma 2.36: the naive presheaf $\Theta_q\colon X\mapsto(\mathcal{O}(X)^\times)^{\wedge q}$ is already a sheaf,
+      so it is $\mathbb{G}_m^{\wedge q}$. For $X$ smooth and irreducible, $\mathcal{O}(X\times\mathbb{A}^1)^\times=\mathcal{O}(X)^\times$,
+      so $\Theta_q$ is $\mathbb{A}^1$-invariant, as Morel remarks (Remark 5.42), and by Remark 8(1) it is
+      $\mathbb{A}^1$-local. That a map from a simplicially connected space to a discrete one is constant is the atlas's step.
+    techniques:
+      - {id: a1_invariant_sheaves_are_local, role: primary}
+    citations:
+      - {ref: Morel2012, locator: 'ms §2.3, Lemma 2.36 and the sentence before it (p. 85)', note: '(G_m)^∧n is a priori the sheaf associated with Θ_n: X ↦ (O(X)^×)^∧n, and Θ_n is already an unramified sheaf of pointed sets'}
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'for n = 0 the sphere S^n ∧ (G_m)^∧i "is just a smash-power of G_m which is itself A¹-invariant"'}
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'a sheaf of sets is A¹-invariant iff it is A¹-local as a space'}
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 20 (p. 13)', note: '(G_m)^∧n is not A¹-connected, a "twisted 0-dimensional sphere"'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Lemma 2.36, Remark 5.42 and Remark 8 read on the pages. Morel states that the smash powers of G_m are
+        A¹-invariant (Remark 5.42) without drawing the consequence; the atlas's steps: hence G_m^∧q is A¹-local
+        (Remark 8(1)) and discrete, and maps from a simplicially connected space to a discrete one are constant. No source
+        states the vanishing for q ≥ 2 as such.
+    added: '2026-12-04'
+  - id: gm_smash_higher_contractions
+    atlas: motivic_unstable
+    title: Contractions of $\mathbb{G}_m^{\wedge q}$ beyond weight $q$ vanish
+    params: [q, b]
+    where: q >= 2 and b >= q + 1
+    target: {p: q, q: q}
+    source: {a: b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: pointed_set
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For $q\geq2$ and $b>q$, $\pi_{b,b}(\mathbb{G}_m^{\wedge q})$ is the point. Since $\mathbb{G}_m^{\wedge q}$ is a discrete
+      $\mathbb{A}^1$-local sheaf, its sections over a henselian local $U$ are the pointed maps
+      $\mathbb{G}_m^{\wedge b}\wedge U_+\to\mathbb{G}_m^{\wedge q}$, that is the classes $(f_1,\dots,f_q)$ of units
+      $f_i=u_i t^{n_i}$ of $\mathcal{O}(U)[t_1^{\pm1},\dots,t_b^{\pm1}]$ that become the base point on each face $t_j=1$.
+      A coordinate becomes $1$ on the face $t_j=1$ only if it is a power of $t_j$ alone, so a class other than the base
+      point needs $b$ distinct such coordinates, and $b\leq q$. For $q=1$ this is `gm_higher_contractions`.
+    techniques:
+      - {id: a1_invariant_sheaves_are_local, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms §2.3, Lemma 2.36 and the sentence before it (p. 85)', note: 'G_m^∧n is the sheaf Θ_n: X ↦ (O(X)^×)^∧n'}
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'a smash power of G_m is A¹-invariant'}
+      - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'A¹-invariant sheaves of sets are A¹-local'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Lemma 2.36, Remark 5.42 and Remark 8 read on the pages. The atlas's steps: G_m^∧q is A¹-local and discrete (as in
+        gm_smash_discrete_vanishing); the units of a Laurent polynomial ring over a local domain are u·t^n; the counting
+        argument in the statement.
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

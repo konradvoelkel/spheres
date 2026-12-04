@@ -171,4 +171,24 @@ theorem aww_z24_line (k : Type*) [Field k] [CharZero k] (hqc : ContainsQuadClose
   sorry
 -- ATLAS-STUB-END: aww_z24_line
 
+-- ATLAS-STUB-BEGIN: gm_smash_discrete_vanishing  sha256:4208037c6021e56d
+/-- Atlas family `gm_smash_discrete_vanishing`: $\mathbb{G}_m^{\wedge q}$ is discrete.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_smash_discrete_vanishing/ -/
+theorem gm_smash_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (q s b : ℤ) (h : q ≥ 2 ∧ s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ q) (h2 : 0 ≤ s + b) (h3 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k q.toNat q.toNat) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gm_smash_discrete_vanishing
+
+-- ATLAS-STUB-BEGIN: gm_smash_higher_contractions  sha256:a142bc8eddb8e387
+/-- Atlas family `gm_smash_higher_contractions`: Contractions of $\mathbb{G}_m^{\wedge q}$ beyond weight $q$ vanish.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_smash_higher_contractions/ -/
+theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b : ℤ) (h : q ≥ 2 ∧ b ≥ q + 1) (h1 : 0 ≤ q) (h2 : 0 ≤ b) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k q.toNat q.toNat) b.toNat b.toNat) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: gm_smash_higher_contractions
+
 end MotivicAtlas.Unstable
