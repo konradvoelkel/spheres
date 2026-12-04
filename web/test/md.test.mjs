@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { inline, blocks, esc, tex } from "../lib/md.mjs";
+
+test("escapes html outside math", () => {
+  assert.equal(inline("<b>x</b>"), "&lt;b&gt;x&lt;/b&gt;");
+  assert.equal(esc(`"'&`), "&quot;&#39;&amp;");
+});
+
+test("math is rendered and stars inside math are not emphasis", () => {
+  const h = inline("a $x*y*z$ b *c*");
+  assert.match(h, /katex/);
+  assert.match(h, /<em>c<\/em>/);
+  assert.equal((h.match(/<em>/g) || []).length, 1);
+});
+
+test("macros expand", () => {
+  assert.match(tex("\\KMW_2"), /MW/);
+});
+
+test("strict KaTeX fails the build on unknown commands", () => {
+  assert.throws(() => tex("\\nosuchmacro", false, "test"), /KaTeX failed in test/);
+});
+
+test("links only for safe schemes", () => {
+  assert.match(inline("[a](https://x.org)"), /<a href="https:\/\/x.org">a<\/a>/);
+  assert.doesNotMatch(inline("[a](javascript:alert(1))"), /<a /);
+});
+
+test("blocks: headings, lists, tables, placeholders", () => {
+  const h = blocks("# T\n\n- a\n- b\n\n| x | y |\n|---|---|\n| 1 | 2 |\n\n{{n}} items", "t", { n: 3 });
+  assert.match(h, /<h1 id="t">T<\/h1>/);
+  assert.match(h, /<li>a<\/li><li>b<\/li>/);
+  assert.match(h, /<td>2<\/td>/);
+  assert.match(h, /<p>3 items<\/p>/);
+  assert.throws(() => blocks("{{missing}}", "t"), /unfilled placeholder/);
+});

@@ -1,0 +1,17 @@
+# Impressum (legal notice)
+
+The Unstable Motivic Homotopy Atlas is a private, non-commercial website of
+
+{{author}}{{address}}
+
+Email: {{contact}}
+
+This website is private and not affiliated with any university; the address serves only to make the operator reachable.
+
+## Content
+
+The entries summarize published mathematics with references to the sources. They are drafted with the help of a language model (Claude, by Anthropic) and checked against the cited sources as described on the [about page](/about/). Corrections are welcome by email.
+
+## Licences
+
+Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Formulas are typeset with [KaTeX](https://katex.org/) (MIT).

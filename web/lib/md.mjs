@@ -1,0 +1,120 @@
+// Markdown-lite with math, enough for statements, sketches and the text pages.
+// Blocks: # headings, paragraphs, "- " lists, "| " tables, $$ display math $$.
+// Inline: $math$, `code`, **bold**, *em*, [text](url). Everything else is escaped.
+import katex from "katex";
+import { readFileSync } from "node:fs";
+
+const MACROS = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
+const cache = new Map();
+
+export function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+/** Render LaTeX with KaTeX in strict mode; any error fails the build with its context. */
+export function tex(src, display = false, where = "") {
+  const key = (display ? "D" : "I") + src;
+  if (cache.has(key)) return cache.get(key);
+  let html;
+  try {
+    html = katex.renderToString(src, { displayMode: display, throwOnError: true, strict: "error", macros: { ...MACROS }, output: "htmlAndMathml" });
+  } catch (e) {
+    throw new Error(`KaTeX failed${where ? " in " + where : ""}: ${e.message}\n  source: ${src}`);
+  }
+  cache.set(key, html);
+  return html;
+}
+
+export function texCount() {
+  return cache.size;
+}
+
+function inlineText(s) {
+  let out = esc(s);
+  out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  out = out.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1<em>$2</em>");
+  out = out.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|\.\.?\/|#)[^)\s]*)\)/g, (_m, t, u) => `<a href="${u}">${t}</a>`);
+  return out;
+}
+
+/** Inline markdown: math and code are cut out first so * and _ inside them stay literal. */
+export function inline(src, where = "") {
+  const s = String(src ?? "");
+  let out = "";
+  let i = 0;
+  let text = "";
+  const flush = () => { out += inlineText(text); text = ""; };
+  while (i < s.length) {
+    if (s.startsWith("$$", i)) {
+      const j = s.indexOf("$$", i + 2);
+      if (j < 0) throw new Error(`unclosed $$ in ${where}: ${s}`);
+      flush(); out += tex(s.slice(i + 2, j), true, where); i = j + 2; continue;
+    }
+    if (s[i] === "$") {
+      const j = s.indexOf("$", i + 1);
+      if (j < 0) throw new Error(`unclosed $ in ${where}: ${s}`);
+      flush(); out += tex(s.slice(i + 1, j), false, where); i = j + 1; continue;
+    }
+    if (s[i] === "`") {
+      const j = s.indexOf("`", i + 1);
+      if (j < 0) { text += s[i++]; continue; }
+      flush(); out += `<code>${esc(s.slice(i + 1, j))}</code>`; i = j + 1; continue;
+    }
+    text += s[i++];
+  }
+  flush();
+  return out;
+}
+
+export function slug(s) {
+  return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** Block markdown. `vars` replaces {{name}} before parsing; a leftover {{...}} is an error. */
+export function blocks(src, where = "", vars = {}) {
+  let s = String(src ?? "").replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  const left = s.match(/\{\{\w+\}\}/);
+  if (left) throw new Error(`unfilled placeholder ${left[0]} in ${where}`);
+  const lines = s.replace(/\r/g, "").split("\n");
+  const out = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) { i++; continue; }
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    if (h) {
+      const lvl = h[1].length;
+      out.push(`<h${lvl} id="${slug(h[2])}">${inline(h[2], where)}</h${lvl}>`);
+      i++; continue;
+    }
+    if (line.trim() === "$$") {
+      const j = lines.indexOf("$$", i + 1);
+      if (j < 0) throw new Error(`unclosed display math in ${where}`);
+      out.push(`<div class="display">${tex(lines.slice(i + 1, j).join("\n"), true, where)}</div>`);
+      i = j + 1; continue;
+    }
+    if (/^- /.test(line)) {
+      const items = [];
+      while (i < lines.length && /^(- |  )/.test(lines[i])) {
+        if (lines[i].startsWith("- ")) items.push(lines[i].slice(2)); else items[items.length - 1] += " " + lines[i].trim();
+        i++;
+      }
+      out.push(`<ul>${items.map((x) => `<li>${inline(x, where)}</li>`).join("")}</ul>`);
+      continue;
+    }
+    if (/^\|/.test(line)) {
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const head = cells(rows[0]);
+      const body = rows.slice(2).map(cells);
+      out.push(`<div class="tablewrap"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c, where)}</th>`).join("")}</tr></thead><tbody>` +
+        body.map((r) => `<tr>${r.map((c) => `<td>${inline(c, where)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+      continue;
+    }
+    const para = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|- |\||\$\$$)/.test(lines[i])) para.push(lines[i++]);
+    out.push(`<p>${inline(para.join(" "), where)}</p>`);
+  }
+  return out.join("\n");
+}

@@ -1,0 +1,125 @@
+/* Brand: 195° petrol, shared with konradvoelkel.com (PLAYBOOK §3.13; ledger hex values). */
+:root {
+  --brand: #007d7e;
+  --brand-ground: #d8f5f5;
+  --ink: #16191d;
+  --muted: #5b6470;
+  --bg: #ffffff;
+  --panel: #f5f7f8;
+  --line: #d6dbe0;
+  --proved: #1d5e3a;
+  --conditional: #8a5a00;
+  --conjecture: #6b3fa0;
+  --open: #6b7280;
+  --hl: #ffe9a8;
+  --radius: 6px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #2cc5c5;
+    --brand-ground: #0f2a2b;
+    --ink: #e8ecef;
+    --muted: #a3acb6;
+    --bg: #111417;
+    --panel: #1a1f24;
+    --line: #2f363d;
+    --proved: #7ed3a0;
+    --conditional: #f0c062;
+    --conjecture: #c8a6f2;
+    --open: #a3acb6;
+    --hl: #5a4a10;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--brand); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; overflow-x: auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
+.staging { background: #fff3c4; color: #3d3000; text-align: center; padding: 0.35rem 1rem; font-size: 0.9rem; }
+@media (prefers-color-scheme: dark) { .staging { background: #3d3000; color: #fff3c4; } }
+header.site { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; padding: 0.9rem 1rem; border-bottom: 3px solid var(--brand); }
+header.site .brand { font-weight: 700; text-decoration: none; color: var(--ink); }
+header.site nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.95rem; }
+header.site nav a { text-decoration: none; }
+header.site nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+main.narrow { max-width: 48rem; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; padding: 1rem; text-align: center; }
+footer a { color: var(--muted); }
+h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 0.5rem; }
+h2 { font-size: 1.2rem; margin-top: 2rem; }
+.lede { color: var(--muted); max-width: 48rem; }
+.badge { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.55rem; font-size: 0.8rem; line-height: 1.6; white-space: nowrap; }
+.badge.proved { color: var(--proved); } .badge.conditional { color: var(--conditional); }
+.badge.conjecture { color: var(--conjecture); } .badge.open_unknown { color: var(--open); }
+.badge.unverified { color: var(--open); border-style: dashed; }
+.badge.citation_checked, .badge.expert_reviewed { color: var(--brand); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; }
+.tablewrap table, table.plain { width: 100%; font-size: 0.95rem; }
+.tablewrap th, .tablewrap td, table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+.display { overflow-x: auto; }
+
+/* Explorer */
+.explorer { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 56rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+details.filters > summary { cursor: pointer; font-weight: 600; margin-bottom: 0.4rem; }
+form#controls { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; font-size: 0.92rem; }
+form#controls fieldset { border: 0; margin: 0 0 0.8rem; padding: 0; }
+form#controls legend { font-weight: 600; margin-bottom: 0.2rem; }
+form#controls label { display: block; }
+form#controls select { width: 100%; font: inherit; padding: 0.2rem; }
+form#controls details { margin-top: 0.3rem; }
+form#controls summary { cursor: pointer; color: var(--muted); }
+.gridwrap { overflow-x: auto; }
+table.grid { font-size: 0.92rem; }
+table.grid caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: 0.85rem; padding-top: 0.5rem; }
+table.grid thead th:first-child { white-space: nowrap; }
+table.grid th { color: var(--muted); font-weight: 600; padding: 0.25rem 0.4rem; text-align: center; }
+table.grid td { border: 1px solid var(--line); padding: 0; min-width: 4.5rem; height: 3.2rem; text-align: center; }
+table.grid td.empty { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--panel) 6px 7px); }
+button.cell { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; height: 100%; min-height: 3.2rem; padding: 0.2rem 0.6rem 0.2rem 0.4rem; cursor: pointer; position: relative; }
+button.cell:hover { background: var(--brand-ground); }
+button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+button.cell .glyph { position: absolute; top: 1px; right: 3px; font-size: 0.7rem; }
+button.cell[data-status="proved"] .glyph { color: var(--proved); }
+button.cell[data-status="conditional"] .glyph { color: var(--conditional); }
+button.cell[data-status="conjecture"] .glyph { color: var(--conjecture); }
+button.cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
+button.cell[data-status="open_unknown"] .glyph { color: var(--open); }
+button.cell[data-origin="rule_vanishing"] { color: var(--muted); }
+button.cell[data-origin="family"], button.cell[data-origin="rule_iso"] { font-style: normal; }
+button.cell.fallback { color: var(--muted); }
+button.cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
+button.cell.unverified { text-decoration: underline dotted var(--open); }
+button.cell.hl { background: var(--hl); }
+button.cell.dim, button.cell.filtered { opacity: 0.28; }
+#counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
+.legend { color: var(--muted); font-size: 0.85rem; }
+.legend > span { margin-right: 1rem; white-space: nowrap; }
+.spheres table td, .spheres table th { padding: 0.15rem 0.35rem; text-align: center; font-size: 0.85rem; }
+.spheres a { text-decoration: none; }
+.spheres a.current { font-weight: 700; text-decoration: underline; }
+#drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(30rem, 100vw); background: var(--bg); border-left: 3px solid var(--brand); box-shadow: -6px 0 24px rgb(0 0 0 / 0.15); padding: 1rem 1.2rem; overflow-y: auto; z-index: 5; }
+#drawer dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 0.8rem; }
+#drawer dt { color: var(--muted); }
+#drawer dd { margin: 0; overflow-x: auto; }
+#drawer [data-close] { float: right; font: inherit; padding: 0.2rem 0.7rem; }
+
+/* Entry pages */
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.value { font-size: 1.35rem; overflow-x: auto; padding: 0.4rem 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.8rem; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.8rem; background: var(--panel); }
+.card h3 { font-size: 0.95rem; margin: 0 0 0.4rem; }
+.card.inapplicable { opacity: 0.6; }
+.card .map { font-weight: 600; }
+ol.cites li { margin-bottom: 0.3rem; }
+button[data-copy] { font: inherit; padding: 0.2rem 0.7rem; }

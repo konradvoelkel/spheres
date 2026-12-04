@@ -8,3 +8,4 @@ site/deploy.local.env
 lean/.lake/
 test-results/
 playwright-report/
+.claude/settings.local.json

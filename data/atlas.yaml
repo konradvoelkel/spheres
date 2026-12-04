@@ -355,7 +355,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: a2_minus_0_line
-    title: The Milnor–Witt line of A²∖0
+    title: The Milnor–Witt line of $\mathbb{A}^2\smallsetminus0$
     params: [b]
     where: b >= 0
     target: {p: 3, q: 2}
@@ -418,7 +418,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: pi1_s1_gm_open
-    title: The fundamental sheaf of S¹ ∧ G_m^{∧i}, i > 2
+    title: The fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$
     params: [i]
     where: i >= 3
     target: {p: 1 + i, q: i}
@@ -440,7 +440,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'status as of Morel 2012; follow-up literature unchecked'}
     added: 2026-12-04
   - id: abh_first_stem_punctured
-    title: First stem of A^d∖0 for d ≥ 4
+    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
     params: [d, j]
     where: d >= 4 and j >= 0 and j <= d + 2
     target: {p: 2*d - 1, q: d}
@@ -466,7 +466,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted, not interpreted; Konrad to read'}
     added: 2026-12-04
   - id: abh_first_stem_s3
-    title: First stem of S^{3+d,d}
+    title: First stem of $S^{3+d,d}$
     params: [d, r]
     where: d >= 2 and r >= 0 and r <= d + 2
     target: {p: 3 + d, q: d}
@@ -490,7 +490,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: abh_p1_smash_stable
-    title: Stabilization of π_{n+1}((P¹)^{∧n}), characteristic 0
+    title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
     params: [n]
     where: n >= 4
     target: {p: 2*n, q: n}
@@ -513,7 +513,7 @@ families:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
   - id: af_p1_smash_stable_conjecture
-    title: Stabilization of π_{n+1}((P¹)^{∧n}), conjecture
+    title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, conjecture
     params: [n]
     where: n >= 4
     target: {p: 2*n, q: n}
@@ -537,7 +537,7 @@ families:
     added: 2026-12-04
 entries:
   - id: pi_1_0_of_s_2_1
-    title: The A¹-fundamental sheaf of P¹
+    title: The $\mathbb{A}^1$-fundamental sheaf of $\mathbb{P}^1$
     target: {p: 2, q: 1}
     source: {a: 1, b: 0}
     base: {id: perfect_field}
@@ -566,7 +566,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_2_1_of_s_2_1_sections
-    title: '[P¹, P¹]'
+    title: '$[\mathbb{P}^1,\mathbb{P}^1]$'
     target: {p: 2, q: 1}
     source: {a: 2, b: 1}
     base: {id: perfect_field}
@@ -593,7 +593,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_2_1_of_s_2_1_sheaf
-    title: Contracted fundamental sheaf of P¹
+    title: Contracted fundamental sheaf of $\mathbb{P}^1$
     target: {p: 2, q: 1}
     source: {a: 2, b: 1}
     base: {id: perfect_field}
@@ -659,7 +659,7 @@ entries:
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
     added: 2026-12-04
   - id: pi_2_0_of_s_3_2
-    title: π₂ of A²∖0 (equivalently of SL₂)
+    title: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$)
     target: {p: 3, q: 2}
     source: {a: 2, b: 0}
     base: {id: perfect_field, requires: [char_ne_2]}
@@ -686,7 +686,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_2_2_of_s_3_2
-    title: Connectivity of A²∖0 over Spec Z
+    title: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$
     target: {p: 3, q: 2}
     source: {a: 2, b: 2}
     base: {id: Spec_Z}
@@ -708,7 +708,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_3_2_of_s_3_2
-    title: A¹-Brouwer degree over Spec Z
+    title: $\mathbb{A}^1$-Brouwer degree over $\operatorname{Spec}\mathbb{Z}$
     target: {p: 3, q: 2}
     source: {a: 3, b: 2}
     base: {id: Spec_Z}
@@ -728,7 +728,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_3_2_sections
-    title: A¹-Brouwer degree of A²∖0
+    title: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$
     target: {p: 3, q: 2}
     source: {a: 3, b: 2}
     base: {id: perfect_field}
@@ -764,7 +764,7 @@ entries:
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_category, brouwer_degree]
     added: 2026-12-04
   - id: pi_5_3_of_s_3_2_c
-    title: π_{5,3}(A²∖0) over C
+    title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
     target: {p: 3, q: 2}
     source: {a: 5, b: 3}
     base: {id: C}
@@ -792,11 +792,11 @@ entries:
     lean:
       status: stub
       declaration: MotivicAtlas.Unstable.pi_5_3_of_s_3_2_c
-      statement: Nonempty (UnstablePi.sections ℂ (MotSphere ℂ 3 2) 5 3 ≃+ ZMod 2)
+      statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2)
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
   - id: pi_6_4_of_s_3_2_c
-    title: π_{6,4}(A²∖0) over C
+    title: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
     target: {p: 3, q: 2}
     source: {a: 6, b: 4}
     base: {id: C}
@@ -824,11 +824,11 @@ entries:
     lean:
       status: stub
       declaration: MotivicAtlas.Unstable.pi_6_4_of_s_3_2_c
-      statement: Nonempty (UnstablePi.sections ℂ (MotSphere ℂ 3 2) 6 4 ≃+ ZMod 12)
+      statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12)
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
   - id: pi_3_0_of_s_5_3
-    title: π₃ of A³∖0
+    title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$
     target: {p: 5, q: 3}
     source: {a: 3, b: 0}
     base: {id: perfect_field, requires: [infinite, char_ne_2]}
@@ -857,7 +857,7 @@ entries:
     lean: {status: none}
     added: 2026-12-04
   - id: pi_4_0_of_s_6_3
-    title: Stabilization of π₄((P¹)^{∧3})
+    title: Stabilization of $\pi_4((\mathbb{P}^1)^{\wedge3})$
     target: {p: 6, q: 3}
     source: {a: 4, b: 0}
     base: {id: perfect_field, requires: [char_ne_2]}
