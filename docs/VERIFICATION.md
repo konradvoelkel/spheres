@@ -1048,3 +1048,29 @@ Not entered from tom Dieck: (2.7) (the equivariant Whitehead theorem; BMS's "II 
 the vanishing is cited at (2.5)–(2.6)), (2.11) exercises, (3.10)–(3.14) and (3.16)–(3.18) (obstruction sequences and classification
 by cohomology, no cell values without further work), §4 (degrees of maps between representation spheres, (4.11)–(4.19); a source for
 $[S^V,S^V]^G$ in the stable range, not read in detail), the rest of the book (not read).
+
+## Log, 2026-12-04 (Claude, Landweber 1969 first-hand: the Bredon–Landweber image, lane F)
+
+Read: Landweber, *On equivariant maps between spheres with involutions*, Ann. of Math. 89 (1969) 125–137, as the JSTOR scan
+(Konrad's PDF, 14 pages with cover), rendered at 110 dpi: journal pp. 125–126 in full, the rest through the text layer and
+spot-rendered. Indices: $\Sigma^{p,q}$ has $p$ reversed and $q$ fixed coordinates, so it is the atlas's $S^{p+q,p}$; Landweber's
+$\pi^S_{n,0}=\lim[\Sigma^{n+k,l},\Sigma^{k,l}]$ is $\pi^{C_2}_{n,n}$ (coweight 0) and $\varphi$ lands in $\pi^S_0=\mathbb{Z}$.
+Check: $b_n$ from Landweber's definition equals the power of 2 in D-07's note (Guillou–Isaksen's form) for all $1\le n\le64$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Landweber 1969 (JSTOR scan) | §2, definitions of $a_n$, $b_n$ (pp. 125–126) | $a_n=2^{\theta(n)}$, $\theta(n)$ the number of $0<k<n$ with $k\equiv0,1,2,4\pmod 8$ (the order of $\widetilde{KO}(P^{n-1})$); $b_n=2a_n$ for $n\not\equiv0\ (4)$, $4a_n$ for $n\equiv0\ (4)$ | note `bredon_landweber_coweight_zero` |
+| Landweber 1969 | Theorem 2.2 (p. 126) | the fixed point homomorphism $\varphi\colon\pi^S_{n,0}\to\pi^S_0\cong\mathbb{Z}$ has image $b_n\pi^S_0$ for $n>0$ (integral) | same |
+| Landweber 1969 | Introduction (p. 125); §4, first paragraph (p. 130) | the theorem verifies a conjecture of Bredon; Bredon proved all but a factor 2 for $n\equiv0\ (4)$ and checked $n=4,8,12$ | same |
+
+Not entered from Landweber: Theorem 2.1 (unstable form, maps $\Sigma^{n+k,l}\to\Sigma^{k,l}$: the fixed point degree is a multiple of
+$b_n$; existence of degree $b_n$ only for some $k,l$, since the proof suspends to $k,l\equiv0\ (8)$; for $k=0$, $n=1$ every such
+degree is 0, as the atlas's row `c2_trivial_target_sign_row` says. A divisibility of the image of the fixed point map is not a
+map rule property the schema has); Corollary 2.3 (the forgetful map $\pi^S_{n,0}\to\pi^S_n$ is nonzero for $n\equiv1,2,3,7\ (8)$;
+no `nonzero` property for map rules); Theorem 2.4, Corollary 2.5, §§5–6 (the groups $\lambda^S_{p,q}$ as cobordism groups and
+stable (co)homotopy of stunted projective spaces; no cell values without those groups).
+
+Also read, not entered: Bredon, *Equivariant cohomology theories*, LNM 34 (1967), Konrad's scan, Introduction (PDF p. 5): the case
+of spheres with involutions was split off into the announcement *Equivariant stable stems* (Bull. AMS 73, 1967) and a separate
+publication, so the notes contain no statement on the coweight-zero region; Chapter II (equivariant obstruction theory) was not
+needed, tom Dieck (F-04) covers it.

@@ -48,6 +48,9 @@
   lifting, Whitehead-type bijections, the equivariant Freudenthal theorem) and (3.15) (relative obstruction theory for free
   complexes) now cited on the $C_2$ vanishing rule, the Freudenthal map rules and the fixed point rules, where Błaszczyk–
   Marzantowicz–Singh had quoted them. No new cells.
+- Landweber, *On equivariant maps between spheres with involutions* (Ann. of Math. 1969), read first-hand from Konrad's copy:
+  the image $b_n\mathbb{Z}$ of the fixed point map on $\pi^{C_2}_{n,n}$ (Theorem 2.2, integral, Bredon's conjecture) is now cited in
+  the note `bredon_landweber_coweight_zero`, which had it from Guillou–Isaksen. No new cells.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

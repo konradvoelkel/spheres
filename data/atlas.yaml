@@ -1564,6 +1564,21 @@ references:
     volume: '8'
     note: >-
       Walter de Gruyter, Berlin–New York. Read as Konrad's scan (324 pages, OCR text layer), on rendered pages; locators are printed page numbers (printed p. 106 is PDF p. 116). Chapter II: $[X,Y]_G$ are unbased $G$-homotopy classes, $[X,Y]^0_G$ pointed ones; $\mathrm{Dim}\,X(H)$ is the largest $k$ with a cell $G/H\times D^k$ (the cellular dimension function); $\mathrm{Hur}(B)$ is the largest $k\le\infty$ with $\pi_i(B)=0$ for all $i<k$.
+  - id: Landweber1969
+    type: article
+    authors: [Peter S. Landweber]
+    title: On equivariant maps between spheres with involutions
+    year: 1969
+    venue: Annals of Mathematics
+    volume: '89'
+    pages: 125–137
+    doi: 10.2307/1970812
+    note: >-
+      Read as the JSTOR scan (14 pages, stable URL jstor.org/stable/1970812), on rendered pages; locators are the
+      journal's page numbers. $\Sigma^{p,q}$ is the one-point compactification of $\mathbb{R}^{p+q}$ with the first $p$
+      coordinates reversed, so it is the atlas's $S^{p+q,p}$, and Landweber's stable group
+      $\pi^S_{p,q}=\lim_{k,l}[\Sigma^{p+k,q+l},\Sigma^{k,l}]$ is $\pi^{C_2}_{s,w}$ with $(s,w)=(p+q,p)$; $\varphi$ is the fixed
+      point map and $\psi$ the forgetful one. Integral, not completed.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6461,6 +6476,8 @@ notes:
       - {atlas: c2_stable, source: {s: 9, w: 9}}
       - {atlas: c2_stable, source: {s: 10, w: 10}}
     citations:
+      - {ref: Landweber1969, locator: 'Theorem 2.2 with the definitions of a_n and b_n (pp. 125–126)', note: 'φ: π^S_{n,0} → π^S_0 ≅ Z has image b_n π^S_0 for n > 0; b_n = 2a_n if n ≢ 0 (4), 4a_n if n ≡ 0 (4); a_n = 2^{θ(n)}, θ(n) the number of 0 < k < n with k ≡ 0, 1, 2, 4 (8)'}
+      - {ref: Landweber1969, locator: 'Introduction (p. 125); §4, first paragraph (p. 130)', note: 'verifies a conjecture of Bredon, who had proved the divisibility up to a factor 2 for n ≡ 0 (4) and checked n = 4, 8, 12'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Corollary 1.2 (v1, p. 2): the image of φ; Landweber, Theorem 2.2, conjectured by Bredon'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Theorem 1.1 (v1, p. 2): η^k divisible by ρ^{k−1} for k = 4j, by ρ^{4j} for k = 4j + ε, 1 ≤ ε ≤ 3, and no higher power'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Introduction (v1, p. 1): φ(η^5) = −32, φ(π_{5,5}) = 16Z; proof of Corollary 1.2 (p. 9): φ(ρ) = 1, φ(η) = −2'}
@@ -6469,9 +6486,11 @@ notes:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Groups 2-completed in the source. The $\mathbb{Z}$ summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of
-        $\eta^k=\rho^i\alpha$ as a class in stem $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1,
-        $k=4$). Landweber's and Bredon's papers were not read.
+        Landweber's Theorem 2.2 read first-hand (JSTOR scan): it is integral, and its $b_n$ equals the power of 2 in the
+        text for every $n\le64$ (checked by the formula). Guillou–Isaksen's statements are 2-completed. The $\mathbb{Z}$
+        summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of $\eta^k=\rho^i\alpha$ as a class in stem
+        $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1, $k=4$). Bredon's announcement was
+        not read.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
