@@ -5,6 +5,7 @@ import MotivicAtlas.ClassicalStable.Tables
 import MotivicAtlas.ClassicalUnstable.Families
 import MotivicAtlas.ClassicalUnstable.Rules
 import MotivicAtlas.ClassicalUnstable.Tables
+import MotivicAtlas.Etale.Families
 import MotivicAtlas.Maps
 import MotivicAtlas.MotivicStable.Entries
 import MotivicAtlas.MotivicStable.Families

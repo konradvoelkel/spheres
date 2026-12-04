@@ -5,7 +5,9 @@ one theorem in a marker block. The generator owns each block's docstring and sta
 after the `-- ATLAS-PROOF` line belongs to humans and is never rewritten.
 
 Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `ModN A n`, and an
-extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. At
+extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
+ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
+the base `l_adic` (and by a map into it), so a completion over any other base has no statement. At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the others their placeholders.
@@ -59,6 +61,8 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "C2": (None, ""),
     "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
 }
+# base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
+BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
 REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",
@@ -159,6 +163,8 @@ class Ctx:
     hyps: list[str] = field(default_factory=list)
     insts: list[str] = field(default_factory=list)
     exts: list[tuple[str, str, str]] = field(default_factory=list)
+    # the prime of an ℓ-adic base, if the statement binds one
+    ell: str | None = None
 
     def hyp(self, h: str) -> None:
         stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
@@ -396,6 +402,13 @@ def group(t: T.Term, ctx: Ctx) -> str:
         x = f"X{len(ctx.exts) + 1}"
         ctx.exts.append((x, group(t.sub, ctx), group(t.quot, ctx)))
         return x
+    if isinstance(t, T.Compl):
+        if ctx.ell is None:
+            raise Unexpressible("an ℓ-adic completion needs the base l_adic")
+        zl = f"ℤ_[{ctx.ell}]"
+        if isinstance(t.base, T.Int):
+            return zl
+        return f"TensorProduct ℤ ({group(t.base, ctx)}) {zl}"
     raise Unexpressible(f"not a term: {t!r}")
 
 
@@ -436,6 +449,8 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
         x = f"X{len(ctx.exts) + 1}"
         ctx.exts.append((x, sheaf(t.sub, ctx), sheaf(t.quot, ctx)))
         return x
+    if isinstance(t, T.Compl):
+        raise Unexpressible("no ℓ-adic completion of a sheaf")
     raise Unexpressible(f"not a term: {t!r}")
 
 
@@ -483,7 +498,7 @@ def _ctx(
         raise Unexpressible(f"base {base} is not a field the placeholders know")
     fld, binder = BASE_FIELD[base]
     kinds = {a.id: a.kind for a in dom.atlases.values()}
-    return Ctx(fld, dom.voc, symbols, kinds), binder
+    return Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base)), binder
 
 
 def _binders(
@@ -796,6 +811,11 @@ PROPERTY = {
     "injective": "Function.Injective ({f})",
     "surjective": "Function.Surjective ({f})",
     "split_surjective": "∃ g : {b} →+ {a}, ({f}).comp g = AddMonoidHom.id _",
+    # the map induces A ⊗ ℤ_ℓ ≅ B
+    "completion": (
+        "∃ e : TensorProduct ℤ ({a}) ℤ_[{ell}] ≃+ {b}, "
+        "∀ x : {a}, e (TensorProduct.tmul ℤ x 1) = ({f}) x"
+    ),
 }
 
 
@@ -821,14 +841,32 @@ def map_rule_block(
     hyps: list[str] = []
     t = {n: Z(n) for n in FK.target}
     s = {n: Z(n) for n in FK.source}
-    a, _ = cell(fk, "sections", t, s, ctx)
+    a, comm = cell(fk, "sections", t, s, ctx)
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py")
     tt, ss = affine(m.kind, fk, tk)
+    # a map into an ℓ-adic atlas binds ℓ, after the source base's binders
+    ell = BASE_ELL.get(m.to_base or "")
+    if ell:
+        bb = " ".join(x for x in (bb, BASE_FIELD[m.to_base or ""][1]) if x)
+    if mr.property == "completion":
+        if ell is None:
+            raise Unexpressible("a completion needs a map into the base l_adic")
+        if not comm:
+            if fk != "classical_unstable":
+                raise Unexpressible("A ⊗ ℤ_ℓ needs a commutative group")
+            # π_i is commutative for i ≥ 2 (mathlib: `HomotopyGroup.commGroup`)
+            ctx.inst(f"[Nontrivial (Fin {nexpr(s['i'], ctx)})]")
     to_ctx = ctx
     if BASE_FIELD.get(m.to_base or "", (ctx.fld, ""))[0] is None:
         to_ctx = Ctx(
-            None, ctx.voc, symbols, ctx.kinds, hyps=ctx.hyps, insts=ctx.insts
+            None,
+            ctx.voc,
+            symbols,
+            ctx.kinds,
+            hyps=ctx.hyps,
+            insts=ctx.insts,
+            ell=ell,
         )
 
     def conv(d: Mapping[str, str]) -> dict[str, Ix]:
@@ -839,7 +877,7 @@ def map_rule_block(
 
     b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
     f = f'AtlasMap "{m.id}" ({a}) ({b})'
-    stmt = PROPERTY[mr.property].format(f=f, a=a, b=b)
+    stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell)
     doc = _doc(
         "map rule",
         mr.id,

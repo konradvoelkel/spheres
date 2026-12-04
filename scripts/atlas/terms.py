@@ -6,15 +6,20 @@ Grammar (whitespace around operators is free):
     sum    := ext ("+" ext)*            direct sum
     ext    := quot ("." quot)*          extension A . B: 0 -> A -> X -> B -> 0
     quot   := power ("/" index)*        A/n = A (x) Z/n
-    power  := "(" term ")" "^" n  |  atom
-    atom   := "0" | "Z" | "?" | symbol | "(" term ")"
+    power  := "(" term ")" "^" n  |  "(" term ")" "^_l"  |  atom
+    atom   := "0" | "Z" | "Z_l" | "?" | symbol | "(" term ")"
+
+`(A)^_l` is the l-adic completion A (x) Z_l of a finitely generated group A (the l of the base
+`l_adic`, a parameter that is never evaluated); `Z_l` is `(Z)^_l`, the l-adic integers.
 
 Symbols come from the vocabulary: each has a plain pattern with numbered slots `#0`, `#1`, ...
 (`K^MW_#0`, `pi^s_#0`, `stable pi_{#0,#1}`) and a LaTeX pattern with the same slots. An index is
 an integer or, in families, a template `@{expr}` over the family's parameters.
 
 The finitely generated abelian part of a term (sums, powers and quotients of 0, Z, Z/n) has a
-normal form Z^r + sum of Z/p^e; everything else (symbols, extensions) is kept as opaque summands.
+normal form Z^r + sum of Z/p^e; its l-adic completion has the normal form Z_l^r + sum of (Z/p^e)^_l
+(completion is additive, Z (x) Z_l = Z_l, and (Z/p^e)^_l is Z/p^e for p = l and 0 otherwise, so the
+prime powers are kept). Everything else (symbols, extensions) is kept as opaque summands.
 """
 
 from __future__ import annotations
@@ -84,7 +89,14 @@ class Pow:
     k: int
 
 
-Term = Zero | Int | Unknown | Sym | Sum | Ext | Quot | Pow
+@dataclass(frozen=True)
+class Compl:
+    """The l-adic completion A (x) Z_l of a finitely generated group A; l is the base's."""
+
+    base: Term
+
+
+Term = Zero | Int | Unknown | Sym | Sum | Ext | Quot | Pow | Compl
 
 
 # ---- vocabulary ----------------------------------------------------------------------------
@@ -210,6 +222,8 @@ class _Parser:
             inner = self.sum()
             if not self.eat(")"):
                 raise TermError(f"missing ) in {self.s!r}")
+            if self.eat("^_l"):
+                return Compl(inner)
             if self.eat("^"):
                 k = self.index()
                 if not isinstance(k, int) or k < 0:
@@ -227,7 +241,13 @@ class _Parser:
                 idx = tuple(_index(m.group(f"s{i}")) for i in range(sym.arity))
                 best = (m.end(), Sym(sym.id, idx))
         # built-ins, unless a longer symbol matched (e.g. `Z` is a prefix of nothing here)
-        for lit, node in (("?", Unknown()), ("0", Zero()), ("Z", Int())):
+        builtins: tuple[tuple[str, Term], ...] = (
+            ("?", Unknown()),
+            ("0", Zero()),
+            ("Z_l", Compl(Int())),
+            ("Z", Int()),
+        )
+        for lit, node in builtins:
             if self.s.startswith(lit, self.pos):
                 end = self.pos + len(lit)
                 if best is None or end >= best[0]:
@@ -280,6 +300,8 @@ def well_formed(t: Term, voc: Vocabulary) -> bool:
         return well_formed(t.base, voc)
     if isinstance(t, Pow):
         return t.k >= 0 and well_formed(t.base, voc)
+    if isinstance(t, Compl):
+        return well_formed(t.base, voc)
     return False
 
 
@@ -297,6 +319,8 @@ def canon(t: Term) -> Term:
         return Quot(canon(t.base), t.n)
     if isinstance(t, Pow):
         return Pow(canon(t.base), t.k)
+    if isinstance(t, Compl):
+        return Compl(canon(t.base))
     return t
 
 
@@ -326,6 +350,11 @@ def _render(t: Term, voc: Vocabulary, latex: bool, ctx: int = 0) -> str:
     if isinstance(t, Pow):
         inner = _render(t.base, voc, latex, 0)
         return f"({inner})^{{{t.k}}}" if latex else f"({inner})^{t.k}"
+    if isinstance(t, Compl):
+        if isinstance(t.base, Int):
+            return r"\mathbb{Z}_\ell" if latex else "Z_l"
+        inner = _render(t.base, voc, latex, 0)
+        return f"({inner})^\\wedge_\\ell" if latex else f"({inner})^_l"
     raise TermError(f"not a term: {t!r}")
 
 
@@ -358,6 +387,8 @@ def instantiate(t: Term, env: Mapping[str, int]) -> Term:
         return Quot(instantiate(t.base, env), ix(t.n))
     if isinstance(t, Pow):
         return Pow(instantiate(t.base, env), t.k)
+    if isinstance(t, Compl):
+        return Compl(instantiate(t.base, env))
     raise TermError(f"not a term: {t!r}")
 
 
@@ -373,9 +404,22 @@ def is_concrete(t: Term) -> bool:
         return is_concrete(t.sub) and is_concrete(t.quot)
     if isinstance(t, Quot):
         return isinstance(t.n, int) and is_concrete(t.base)
-    if isinstance(t, Pow):
+    if isinstance(t, Pow | Compl):
         return is_concrete(t.base)
     raise TermError(f"not a term: {t!r}")
+
+
+@deal.post(lambda r: not isinstance(r, Sum) or len(r.parts) >= 2)
+@deal.safe
+def complete(t: Term) -> Term:
+    """The l-adic completion of a value, as written in a cell: 0 stays 0, Z becomes Z_l, sums
+    are completed summand by summand, a completion is not completed again, `?` stays open;
+    anything else A becomes (A)^_l. Normalizing gives the same as normalizing Compl(t)."""
+    if isinstance(t, Zero | Unknown | Compl):
+        return t
+    if isinstance(t, Sum):
+        return Sum(tuple(complete(p) for p in t.parts))
+    return Compl(t)
 
 
 # ---- normal form ---------------------------------------------------------------------------
@@ -383,20 +427,37 @@ def is_concrete(t: Term) -> bool:
 
 @dataclass(frozen=True)
 class NF:
-    """Z^rank + sum of Z/q (q prime powers, sorted) + opaque summands (sorted); or unknown."""
+    """Z^rank + sum of Z/q (q prime powers, sorted) + Z_l^lrank + sum of (Z/q)^_l (sorted)
+    + opaque summands (sorted); or unknown.
+
+    The l-adic part is concrete: two such forms that differ name groups that differ for some
+    prime l (look at l = p for each prime p, and at the ranks), so a cell that holds them for
+    every l holds different values."""
 
     rank: int = 0
     torsion: tuple[int, ...] = ()
     other: tuple[str, ...] = ()  # canonical plain renderings of opaque summands
     unknown: bool = False
+    lrank: int = 0
+    ltorsion: tuple[int, ...] = ()
 
     @property
     def concrete(self) -> bool:
         return not self.other and not self.unknown
 
     @property
+    def integral(self) -> bool:
+        """No l-adic summand."""
+        return self.lrank == 0 and not self.ltorsion
+
+    @property
     def zero(self) -> bool:
-        return self.concrete and self.rank == 0 and not self.torsion
+        return (
+            self.concrete
+            and self.integral
+            and self.rank == 0
+            and not self.torsion
+        )
 
 
 @deal.raises(TermError)
@@ -444,6 +505,9 @@ def nf_ok(nf: NF) -> bool:
         nf.rank >= 0
         and list(nf.torsion) == sorted(nf.torsion)
         and all(_is_prime_power(q) for q in nf.torsion)
+        and nf.lrank >= 0
+        and list(nf.ltorsion) == sorted(nf.ltorsion)
+        and all(_is_prime_power(q) for q in nf.ltorsion)
         and list(nf.other) == sorted(nf.other)
         and all(o.strip() for o in nf.other)
     )
@@ -509,7 +573,24 @@ def _nf(t: Term, voc: Vocabulary, resolve: Resolver | None, depth: int) -> NF:
         if _splits(a, b):
             return _add([a, b])
         return NF(other=(render_plain(t, voc),))
+    if isinstance(t, Compl):
+        return _complete(_nf(t.base, voc, resolve, depth), voc)
     raise TermError(f"not a term: {t!r}")
+
+
+def _complete(a: NF, voc: Vocabulary) -> NF:
+    """a (x) Z_l: Z becomes Z_l, Z/q becomes (Z/q)^_l, completed parts stay (completion is
+    idempotent on finitely generated groups), opaque parts are completed as opaque parts."""
+    other = []
+    for o in a.other:
+        t = parse(o, voc)
+        other.append(o if isinstance(t, Compl) else render_plain(Compl(t), voc))
+    return NF(
+        other=tuple(sorted(other)),
+        unknown=a.unknown,
+        lrank=a.rank + a.lrank,
+        ltorsion=tuple(sorted(a.torsion + a.ltorsion)),
+    )
 
 
 def _normalize_sym(t: Sym, voc: Vocabulary) -> Term:
@@ -526,6 +607,8 @@ def _add(parts: list[NF]) -> NF:
         torsion=tuple(sorted(q for p in parts for q in p.torsion)),
         other=tuple(sorted(o for p in parts for o in p.other)),
         unknown=any(p.unknown for p in parts),
+        lrank=sum(p.lrank for p in parts),
+        ltorsion=tuple(sorted(q for p in parts for q in p.ltorsion)),
     )
 
 
@@ -537,19 +620,25 @@ def _tensor(a: NF, n: int, t: Quot, voc: Vocabulary) -> NF:
         return a
     tors = [q for _ in range(a.rank) for q in prime_powers(n)]
     tors += [g for q in a.torsion if (g := math.gcd(q, n)) > 1]
+    # Z_l/n = (Z/n)^_l, and (Z/q)^_l/n = (Z/gcd(q, n))^_l
+    ltors = [q for _ in range(a.lrank) for q in prime_powers(n)]
+    ltors += [g for q in a.ltorsion if (g := math.gcd(q, n)) > 1]
     other = tuple(
         sorted(render_plain(Quot(parse(o, voc), n), voc) for o in a.other)
     )
-    return NF(0, tuple(sorted(tors)), other, False)
+    return NF(0, tuple(sorted(tors)), other, False, 0, tuple(sorted(ltors)))
 
 
 def _splits(a: NF, b: NF) -> bool:
-    """0 -> A -> X -> B -> 0 splits: B free, or A and B finite of coprime orders."""
+    """0 -> A -> X -> B -> 0 splits: B free, or A and B finite of coprime orders.
+
+    An l-adic summand is not free and its order depends on l: no splitting is claimed for it
+    (unless B is free)."""
     if not (a.concrete and b.concrete):
         return False
-    if not b.torsion:
+    if not b.torsion and b.integral:
         return True  # Ext^1(Z^r, A) = 0
-    if a.rank or b.rank:
+    if a.rank or b.rank or not (a.integral and b.integral):
         return False
     return math.gcd(math.prod(a.torsion), math.prod(b.torsion)) == 1
 
@@ -581,5 +670,7 @@ def nf_plain(nf: NF) -> str:
     """A readable rendering of a normal form (for messages)."""
     if nf.unknown:
         return "?"
-    parts = ["Z"] * nf.rank + [f"Z/{q}" for q in nf.torsion] + list(nf.other)
+    parts = ["Z"] * nf.rank + [f"Z/{q}" for q in nf.torsion]
+    parts += ["Z_l"] * nf.lrank + [f"(Z/{q})^_l" for q in nf.ltorsion]
+    parts += list(nf.other)
     return " + ".join(parts) if parts else "0"

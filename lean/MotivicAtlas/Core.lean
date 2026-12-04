@@ -8,6 +8,8 @@ import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -22,7 +24,8 @@ listed on the site's `/lean/` page.
 The classical unstable atlas needs no placeholder: its groups are mathlib's homotopy groups of
 the unit sphere (`SpherePi`), so its statements can be proved outright. The groups that values
 denote (SPEC §15.5) are real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN`
-(`A ⊗ ℤ/n` as `A/nA`) and `IsExtension`.
+(`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
+`TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`).
 -/
 
 namespace MotivicAtlas

@@ -13,7 +13,7 @@ from .expr import ExprError, compile_expr
 from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
 from .lean import FOLDER
-from .model import Atlas, levels_of, template_exprs
+from .model import Atlas, levels_of, proved_props, template_exprs
 
 ITEM_LISTS = ("entries", "tables", "families", "rules")
 
@@ -542,6 +542,17 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             )
             continue
         out += _base_use(A, r.get("base") or {}, A.maps[r["map"]]["from"], P)
+        if (
+            r.get("property") == "completion"
+            and A.maps[r["map"]].get("kind") != "completion"
+        ):
+            out.append(
+                Finding(
+                    "E084",
+                    f"map {r['map']!r} is not an ℓ-completion",
+                    P + ("property",),
+                )
+            )
         out += _citations(A, r.get("citations"), P)
         out += _verification(r.get("verification") or {}, P + ("verification",))
     return out
@@ -1097,47 +1108,47 @@ def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
 
 
 def check_maps_agree(A: Atlas) -> list[Finding]:
-    """W065: two cells joined by a proved, unqualified isomorphism carry different values."""
+    """W065: two cells joined by a proved, unqualified isomorphism carry different values, or
+    an ℓ-completion's target cell does not hold the completion of its source cell's value."""
     out: list[Finding] = []
     try:
         table = A.resolve(A.base_candidates())
     except (ExprError, KeyError):
         return out
     for ed in A.edges():
-        iso = [
-            p
-            for p in ed["props"]
-            if p["property"] == "iso"
-            and not p.get("qualifier")
-            and p["status"] == "proved"
-        ]
-        if not iso:
-            continue
-        (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
-        for base in ed["bases"]:
-            if not any(p["base"] in A.ancestors(base) for p in iso):
+        for prop, label in (("iso", "iso"), ("completion", "ℓ-completion")):
+            props = proved_props(ed, prop)
+            if not props:
                 continue
-            tb = base if ed["to_base"] == "same" else ed["to_base"]
-            a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
-            b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
-            if not (a and b):
-                continue
-            how = compare_values(
-                A,
-                A.plain_term(a["plain"]),
-                a["plain"],
-                A.plain_term(b["plain"]),
-                b["plain"],
-                cell_resolver(A, table, base),
-                cell_resolver(A, table, tb),
-            )
-            code = {"different": "W065", "incomparable": "W066"}.get(how)
-            if code:
-                out.append(
-                    Finding(
-                        code,
-                        f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
-                        f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} (iso by {iso[0]['by']})",
-                    )
+            (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            for base in ed["bases"]:
+                if not any(p["base"] in A.ancestors(base) for p in props):
+                    continue
+                tb = base if ed["to_base"] == "same" else ed["to_base"]
+                a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
+                b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
+                if not (a and b):
+                    continue
+                ta = A.plain_term(a["plain"])
+                if prop == "completion" and ta is not None:
+                    ta = T.complete(ta)
+                how = compare_values(
+                    A,
+                    ta,
+                    a["plain"],
+                    A.plain_term(b["plain"]),
+                    b["plain"],
+                    cell_resolver(A, table, base),
+                    cell_resolver(A, table, tb),
                 )
+                code = {"different": "W065", "incomparable": "W066"}.get(how)
+                if code:
+                    out.append(
+                        Finding(
+                            code,
+                            f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
+                            f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} "
+                            f"({label} by {props[0]['by']})",
+                        )
+                    )
     return out

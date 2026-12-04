@@ -1789,8 +1789,10 @@
             "iso",
             "injective",
             "surjective",
-            "split_surjective"
-          ]
+            "split_surjective",
+            "completion"
+          ],
+          "description": "`completion`: the target cell is the source cell's group tensored with the ℓ-adic integers (a map into the étale atlas); values are completed forward."
         },
         "qualifier": {
           "type": [

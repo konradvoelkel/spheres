@@ -668,8 +668,11 @@ status and verification along it, never silently as values. A conjecture is chec
   verification, many cells) and **map rules** (what a map does on a region, e.g. Freudenthal,
   Dugger–Isaksen). Entry implications are `{via: <map>, property, qualifier}`.
 - **Transport**: one pass along proved, unqualified isomorphisms (map rules or entry implications),
-  in both directions, marked "↔" with the weaker status and verification. **W065** reports two cells
-  joined by such an isomorphism that hold different values; symbolic `\pi^s_k` in a value is
+  in both directions, marked "↔" with the weaker status and verification. Then one pass along proved
+  map rules with property `completion` (classical → étale, `bousfield_kan_completion`), forward only: a value
+  $A$ becomes `T.complete(A)` ($\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/n\mapsto(\mathbb{Z}/n)^\wedge_\ell$, summand
+  by summand). **W065** reports two cells joined by such an isomorphism that hold different values, or an
+  étale cell that is not the completion of its classical cell; symbolic `\pi^s_k` in a value is
   resolved against the classical stable atlas before comparing.
 - URLs `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/`;
   `/maps/`, `/open/`, `/lean/`. No redirects from the schema-1 addresses (Konrad: staging only).
@@ -943,8 +946,8 @@ term   := sum
 sum    := ext ("+" ext)*              direct sum
 ext    := quot ("." quot)*            extension "A . B": 0 → A → X → B → 0 (not an isomorphism)
 quot   := power ("/" n)*              A/n = A ⊗ ℤ/n, so Z/24 is ℤ/24 and K^M_3/2 is K^M_3/2
-power  := "(" term ")" "^" n  |  atom
-atom   := "0" | "Z" | "?" | symbol | "(" term ")"
+power  := "(" term ")" "^" n  |  "(" term ")" "^_l"  |  atom     ^_l: ℓ-adic completion
+atom   := "0" | "Z" | "Z_l" | "?" | symbol | "(" term ")"
 symbol := a name from vocabularies.symbols, with its indices (integers, or @{expr} in families)
 ```
 
@@ -956,6 +959,14 @@ symbol := a name from vocabularies.symbols, with its indices (integers, or @{exp
   of `classical_stable`, `stable pi_{a,b}` cell `(a,b)` of `motivic_stable` over the same base;
   comparisons resolve it to that cell's value). In M8 each symbol gets its Lean rendering
   (`lean`, §15.5). E053 reports a broken pattern.
+- **ℓ-adic completion** (étale atlas, 2026-12-04): `(A)^_l` is $A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$ for a finitely
+  generated $A$, rendered `(\mathbb{Z}/24)^\wedge_\ell`; `Z_l` is `(Z)^_l`, $\mathbb{Z}_\ell$. The prime $\ell$ is a
+  parameter of the base `l_adic` and is never evaluated, so `(Z/12)^_l` stays as it is. Normal form: completion is
+  additive, $0\mapsto0$, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$ (kept
+  per prime power, so `(Z/12)^_l` equals `(Z/4)^_l + (Z/3)^_l`), idempotent, $\mathbb{Z}_\ell/n=(\mathbb{Z}/n)^\wedge_\ell$;
+  these parts count as concrete (two different forms differ for some $\ell$), and an extension involving them is split
+  only when its quotient is free. In Lean `Z_l` is `ℤ_[ℓ]` and `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]`; ℓ is bound only by
+  the base `l_adic` (or a map into it), elsewhere a completion has no statement.
 - `?` is the unknown value (open cells). A `plain` that does not parse is kept as free text, gets
   no Lean statement and is compared as text; the validator lists these (W067), so that they
   shrink. (On 2026-12-04 all 185 values parse.)
@@ -1039,6 +1050,9 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
   a placeholder homomorphism; the map's index transform (always affine) is read off `kinds.py`.
+- A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = AtlasMap … x` with
+  `(ℓ : ℕ) [Fact ℓ.Prime]` bound from the target base `l_adic`; over the classical atlas it takes
+  `[Nontrivial (Fin i.toNat)]` so that mathlib's `HomotopyGroup.commGroup` applies ($\pi_0$, $\pi_1$ excluded).
 - No statement (6 of 197 on 2026-12-04): `F^A1(1)` (a sheaf of non-abelian groups), the two
   Spec ℤ entries (the placeholders live over fields), the open family `pi1_s1_gm_open`, and the
   two map rules that hold "after 2-completion".
@@ -1065,7 +1079,8 @@ What this does not do: prove any A¹-homotopy theory; the placeholders stay plac
 ### 15.7 Codes
 
 W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
-(no term). Existing W063/W065 now compare normal forms.
+(no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
+map that is not an ℓ-completion.
 
 ### 15.8 Order (milestones M5–M9)
 

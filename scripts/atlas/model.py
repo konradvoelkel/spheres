@@ -56,6 +56,28 @@ def weaker(order: list[str], *vals: str) -> str:
     return max(vals, key=order.index)
 
 
+def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
+    """The recorded properties `prop` of an edge that may carry a value: proved, unqualified."""
+    return [
+        p
+        for p in ed["props"]
+        if p["property"] == prop
+        and not p.get("qualifier")
+        and p["status"] == "proved"
+    ]
+
+
+def _unique(cands: list[Candidate]) -> list[Candidate]:
+    """One candidate per cell position and set of bases (the first one)."""
+    seen, out = set(), []
+    for c in cands:
+        k = (c.pos, tuple(c.bases))
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
+
+
 def by_id(items: Iterable[dict[str, Any]] | None) -> dict[str, dict[str, Any]]:
     out: dict[str, dict[str, Any]] = {}
     for it in items or []:
@@ -789,18 +811,14 @@ class Atlas:
         return None
 
     def candidates(self) -> list[Candidate]:
-        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass)."""
+        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass),
+        then values completed along proved, unqualified ℓ-completions (one pass, forward only)."""
         cands = self.base_candidates()
         table = self.resolve(cands)
+        edges = self.edges()
         extra: list[Candidate] = []
-        for ed in self.edges():
-            iso = [
-                p
-                for p in ed["props"]
-                if p["property"] == "iso"
-                and not p.get("qualifier")
-                and p["status"] == "proved"
-            ]
+        for ed in edges:
+            iso = proved_props(ed, "iso")
             if not iso:
                 continue
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
@@ -825,13 +843,56 @@ class Atlas:
                             dst, ed["from"], t0, s0, [base], ed["map"], hits[0]
                         )
                     )
-        seen, uniq = set(), []
-        for c in extra:
-            k = (c.pos, tuple(c.bases))
-            if k not in seen:
-                seen.add(k)
-                uniq.append(c)
-        return cands + uniq
+        out = cands + _unique(extra)
+        return out + _unique(self._completions(self.resolve(out), edges))
+
+    def _completions(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        edges: list[dict[str, Any]],
+    ) -> list[Candidate]:
+        """Along a map rule with property `completion` (the target is the source ⊗ ℤ_ℓ), a
+        source value A becomes `T.complete(A)` in an empty target cell. Never backwards: the
+        completion does not determine the group it completes."""
+        out: list[Candidate] = []
+        for ed in edges:
+            comp = proved_props(ed, "completion")
+            if not comp:
+                continue
+            (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            for base in ed["bases"]:
+                hits = [p for p in comp if p["base"] in self.ancestors(base)]
+                if not hits:
+                    continue
+                tb = base if ed["to_base"] == "same" else ed["to_base"]
+                src = self.group_value(
+                    table, ed["from"], cell_key(t0, s0), base
+                )
+                if not src or self.group_value(
+                    table, ed["to"], cell_key(t1, s1), tb
+                ):
+                    continue
+                term = self.plain_term(str(src["plain"]))
+                if term is None:
+                    continue  # free text (W067) is not completed
+                done = T.complete(term)
+                out.append(
+                    self._transport(
+                        {
+                            **src,
+                            "latex": T.render_latex(done, self.voc),
+                            "plain": T.render_plain(done, self.voc),
+                        },
+                        ed["to"],
+                        t1,
+                        s1,
+                        [tb],
+                        ed["map"],
+                        hits[0],
+                        "ℓ-completed",
+                    )
+                )
+        return out
 
     def _transport(
         self,
@@ -842,6 +903,7 @@ class Atlas:
         bases: list[str],
         mid: str,
         prop: dict[str, Any],
+        how: str = "transported",
     ) -> Candidate:
         c = gv["cand"]
         return Candidate(
@@ -866,6 +928,6 @@ class Atlas:
             specificity={b: 0 for b in bases},
             techniques=list(c.techniques),
             hypotheses=[],
-            note=f"transported from {c.origin_id} along {mid}",
+            note=f"{how} from {c.origin_id} along {mid}",
             term=self.plain_term(str(gv["plain"])),
         )

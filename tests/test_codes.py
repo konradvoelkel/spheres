@@ -265,6 +265,10 @@ def m_e083(d: dict[str, Any]) -> None:
     entry(d)["implications"][0]["via"] = "st"
 
 
+def m_e084(d: dict[str, Any]) -> None:
+    d["map_rules"][0]["property"] = "completion"  # `st` is a suspension
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

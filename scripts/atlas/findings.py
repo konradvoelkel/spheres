@@ -52,6 +52,7 @@ CODES: dict[str, str] = {
     "E072": "Lean fields set while lean.status is none",
     "E080": "map not applicable at that base",
     "E083": "implication uses a map that does not start at the entry's atlas",
+    "E084": "map rule property `completion` on a map that is not an ℓ-completion",
 }
 
 

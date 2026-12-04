@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (late night) — the étale atlas, by ℓ-completion
+
+- The value language gets the ℓ-adic completion: `(A)^_l` ($A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$) and `Z_l` ($\mathbb{Z}_\ell$), with $\ell$ a parameter of the base `l_adic`; normal form additive and idempotent, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$; Lean `ℤ_[ℓ]` and `TensorProduct ℤ A ℤ_[ℓ]` (SPEC §15.2). New map-rule property `completion` (E084 on any other map): along it values go forward only, completed. Map rule `bousfield_kan_completion` ($\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$, $n\geq1$; Bousfield–Kan, LNM 304, Ch. VI, 5.2) and family `etale_s1_aspherical` fill all 150 cells of the étale window from the classical tables, e.g. $\pi_6((S^3)^\wedge_\ell)=(\mathbb{Z}/12)^\wedge_\ell$; the map `completion` is citation-checked (with AFW Lemma 3.1.5 for étale realization).
+
 ## 2026-12-04 (late night) — new references
 
 - Belmont–Guillou–Isaksen, *C₂-equivariant and ℝ-motivic stable stems, II* (arXiv 2001.02251v1): two map rules on $C_2$-realization over ℝ, an isomorphism of the stems completed at 2 and η for $2w-s<5$, $(s,w)\neq(0,2)$ (sharp, Example 4.3), and injectivity for $2w-s=5$ (`bgi_iso`, `bgi_inj`, Theorem 1.1); citation-checked.
