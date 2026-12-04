@@ -1181,6 +1181,19 @@ references:
       motivic cohomology $H^{-a}(-,\mathbb{Q}(-b))$, nonzero over fields of characteristic $0$. Their $\pi_{a,b}$ is the
       atlas's $\pi_{s,w}$ ($\mathbb{P}^1=S^{2,1}$, $\eta\in\pi_{1,1}$). The DOI is from the arXiv record; journal, year and
       volume (J. Topol. 10, 2017, as in the lead file) were not checked.
+  - id: Rondigs2016EtaInverted
+    type: preprint
+    authors: [Oliver Röndigs]
+    title: On the $\eta$-inverted sphere
+    year: 2016
+    arxiv: '1602.08798'
+    note: >-
+      Read as arXiv v3 (9 Jan 2018), pp. 1–2. Theorem 1.1: over a field of characteristic $\neq2$,
+      $\pi_{n+1,n}\mathbb{1}[\eta^{-1}]=\pi_{n+2,n}\mathbb{1}[\eta^{-1}]=0$ for every $n$; Morel's computation of the zero
+      line gives $\pi_{n,n}\mathbb{1}[\eta^{-1}]\cong W(F)$ for every $n$ (p. 1). The vanishing enters the computation of
+      the first line by Röndigs–Spitzweck–Østvær (arXiv 1604.00365, the atlas's `RondigsSpitzweckOstvaer2019`). Same
+      indexing as the atlas ($\mathbb{P}^1\simeq S^{2,1}$, $\eta\in\pi_{1,1}$). arXiv lists no journal reference; a
+      published version was not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4973,3 +4986,34 @@ notes:
         their $\pi_{a,b}$, $\pi_n(\mathbb{S})_q=\pi_{n+q,q}$ into the atlas's $\pi_{s,w}$ and Milnor–Witt stem $s-w$ is the
         atlas's; the choice of example cells is the atlas's. Statements are about sheaves over a field $k$; Remark 5's
         non-vanishing is stated for $k$ of characteristic $0$.
+  - id: eta_inverted_sphere
+    kind: interpretation
+    title: What survives when η is inverted — W(k), then nothing in stems 1 and 2
+    text: >-
+      The Hopf map $\eta\in\pi_{1,1}(\mathbb{1})$ keeps the Milnor–Witt stem $s-w$ and raises the weight by one. Inverting
+      it keeps, in each Milnor–Witt stem, only what survives multiplication by $\eta$ in every weight. On the zero line this
+      is the Witt ring $W(k)$ in every weight, by Morel's computation; in the sphere itself $\pi_{w,w}(\mathbb{1})=W(k)$ for
+      $w>0$. Röndigs proved that nothing survives in Milnor–Witt stems 1 and 2: there the $\eta$-inverted sphere has zero
+      groups, over every field of characteristic $\neq2$, and this vanishing enters the computation of the first line by
+      Röndigs, Spitzweck and Østvær. Stem 3 is different: Röndigs recalls that Guillou and Isaksen's computation of the
+      2-completed $\eta$-inverted stems makes stem 3 of the 2-completed sphere nonzero over $\mathbb{R}$ and $\mathbb{C}$. In high weight the atlas holds the integral
+      counterparts: $0$ in stems 1 and 2 (`oro_vanishing_nonreal`) and $W(k)$ in stems 0 and 3 (`or_eta_periodic_witt`).
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 1}}
+      - {atlas: motivic_stable, source: {s: 2, w: 2}}
+      - {atlas: motivic_stable, source: {s: 6, w: 5}}
+      - {atlas: motivic_stable, source: {s: 7, w: 6}}
+      - {atlas: motivic_stable, source: {s: 8, w: 6}}
+    citations:
+      - {ref: Rondigs2016EtaInverted, locator: 'Theorem 1.1 (v3, p. 1): π_{n+1,n}1[1/η] = π_{n+2,n}1[1/η] = 0, characteristic ≠ 2'}
+      - {ref: Rondigs2016EtaInverted, locator: 'Introduction (v3, pp. 1–2): enters the first line of [RSØ]; π_{n,n}1[1/η] ≅ W(F) from Morel; Guillou–Isaksen compute π_{n+k,n} of the 2-completed η-inverted sphere over R and C, so π_{n+3,n} of the 2-completed sphere is nonzero (printed without [1/η])'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv 1602.08798v3 on the page images of pp. 1–2 (130 dpi). The description of inverting
+        $\eta$ as keeping what survives in every weight, the sphere's own zero line ($\pi_{w,w}=W(k)$, the atlas's
+        `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
+        and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
+        without $[1/\eta]$), not read.

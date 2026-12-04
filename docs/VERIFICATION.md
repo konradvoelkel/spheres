@@ -688,3 +688,14 @@ layer (LaTeX, clean).
 
 Not entered: the rational η-inverted values themselves ($\pi_{a,b}(\mathbb{1}[\eta^{-1}])_{\mathbb{Q}}=0$ for $a\ne b$,
 $W_{\mathbb{Q}}$ for $a=b$): no localization marker for η-inversion or rationalization exists (see notes.md).
+
+## Log, 2026-12-04 (Claude, lane G: Röndigs, the η-inverted sphere)
+
+Read in arXiv 1602.08798v3 (9 Jan 2018), pp. 1–2 on page images (130 dpi); bibliography in the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Röndigs (arXiv 1602.08798v3) | Theorem 1.1, p. 1 | $F$ a field of characteristic $\neq2$: $\pi_{n+1,n}\mathbb{1}[1/\eta]=\pi_{n+2,n}\mathbb{1}[1/\eta]=0$ for every integer $n$ | note `eta_inverted_sphere` |
+| Röndigs (v3) | Introduction, pp. 1–2 | the vanishing enters the first-line computation of [31] = Röndigs–Spitzweck–Østvær, arXiv 1604.00365; Morel's zero line implies $\pi_{n,n}\mathbb{1}[1/\eta]\cong W(F)$ for every $n$; Guillou–Isaksen [10], [11] compute $\pi_{n+k,n}\mathbb{1}^\wedge_2[1/\eta]$ over $\mathbb{C}$, $\mathbb{R}$, which implies "$\pi_{n+3,n}\mathbb{1}^\wedge_2$" nontrivial there (printed without $[1/\eta]$) | same |
+
+Not entered: the η-inverted groups as cell values (no marker for η-inversion; see notes.md).

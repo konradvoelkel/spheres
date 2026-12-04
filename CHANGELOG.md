@@ -70,6 +70,9 @@
 - Ananyevskiy, Levine and Panin, *Witt sheaves and the η-inverted sphere spectrum* (arXiv 1504.04860v1), read: a note
   "Torsion off the zero line — motivic Serre finiteness" on the motivic stable stems (torsion for Milnor–Witt stem ≠ 0 and
   weight ≥ 0; rationally the η-inverted sphere is the Witt sheaf; non-torsion for 0 > s > w in characteristic 0).
+- Röndigs, *On the η-inverted sphere* (arXiv 1602.08798v3), read: a note "What survives when η is inverted" on the
+  motivic stable stems (the Witt ring on the zero line, nothing in Milnor–Witt stems 1 and 2 over every field of
+  characteristic ≠ 2, the input to Röndigs–Spitzweck–Østvær's first line).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
