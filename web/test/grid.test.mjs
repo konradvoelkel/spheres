@@ -7,12 +7,13 @@ const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes:
 const CL = { bases: ["integral"], levels: ["sections"], modes: { stem: ["k", "n"] }, techniques: [] };
 
 test("state round-trips and rejects junk", () => {
-  const st = parseState("?base=C&level=sections&tech=contractions,evil&status=proved&axes=top&hl=dim", D);
+  const st = parseState("?base=C&level=sheaf&tech=contractions,evil&status=proved&axes=top&hl=dim", D);
   assert.equal(st.base, "C");
   assert.deepEqual([...st.techs], ["contractions"]);
-  assert.equal(serializeState(st, D), "?base=C&level=sections&axes=top&hl=dim&status=proved&tech=contractions");
+  assert.equal(serializeState(st, D), "?base=C&level=sheaf&axes=top&hl=dim&status=proved&tech=contractions");
   const d = parseState("?base=<script>&level=x", D);
   assert.equal(d.base, "perfect_field");
+  assert.equal(d.level, "sections");                       // sections first, even where the sheaf is listed first
   assert.equal(serializeState(d, D), "");
   assert.equal(d.statuses.size, STATUSES.length);
 });

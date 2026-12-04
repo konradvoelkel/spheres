@@ -13,6 +13,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 ## Data
 
+- [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them.
 - [ ] Étale atlas: source the $\ell$-completion step (Bousfield–Kan or Sullivan) and add values; model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
 - [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side, $\ell$-completion): read a source at a locator.

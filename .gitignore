@@ -10,3 +10,8 @@ test-results/
 playwright-report/
 .claude/settings.local.json
 lean/AtlasAudit.lean
+# Literature campaign: only the runbook and the example config are tracked; seeds, state, findings,
+# proposals and the log stay local (Konrad, 2026-12-04).
+research/literature/*
+!research/literature/README.md
+!research/literature/seeds.example.yaml

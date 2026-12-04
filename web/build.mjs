@@ -66,6 +66,82 @@ const pageUrl = (aid, page) => (atlases[aid].paged && page ? `${atlasPath(aid)}s
 const cellId = (t, s, a) => [...a.target_keys.map((k) => t[k]), "_", ...a.source_keys.map((k) => s[k])].join(".").replace("._.", "_");
 const cellUrl = (aid, page, t, s) => `${pageUrl(aid, page)}#cell=${cellId(t, s, atlases[aid])}`;
 
+// ---------- the console: LCARS-inspired button rows above every explorer (Konrad, 2026-12-04) ----------
+// Classical unstable first: it is where readers start (the home page shows it).
+const ATLAS_ORDER = ["classical_unstable", "classical_stable", "motivic_unstable", "motivic_stable", "c2_unstable", "c2_stable", "etale"]
+  .filter((id) => atlases[id]);
+for (const a of B.atlases) if (!ATLAS_ORDER.includes(a.id)) ATLAS_ORDER.push(a.id);
+const ATLAS_BUTTON = { classical_unstable: ["Classical", "unstable"], classical_stable: ["Classical", "stable"],
+  motivic_unstable: ["Motivic", "unstable"], motivic_stable: ["Motivic", "stable"], c2_unstable: ["C₂", "unstable"],
+  c2_stable: ["C₂", "stable"], etale: ["Étale", "ℓ-adic"] };
+const familyOf = (id) => (id.startsWith("c2") ? "c2" : id.split("_")[0]);
+const BASE_BUTTON = { perfect_field: "perfect k", char0_field: "char 0", alg_closed: "alg. closed", C: "ℂ", R: "ℝ",
+  number_field: "number field", F_q: "𝔽q", Spec_Z: "Spec ℤ", integral: "spaces", C2: "C₂-spaces", l_adic: "ℓ-complete" };
+const levelOrder = (a) => (a.levels.includes("sections") ? ["sections", ...a.levels.filter((l) => l !== "sections")] : a.levels);
+const levelButton = (a, l) => (l === "sheaf" ? "sheaves" : a.levels.length > 1 ? "sections" : "groups");
+function defaultPage(a) {
+  const dt = a.default_target ? a.target_keys.map((k) => a.default_target[k]).join("-") : (a.pages[0]?.key ?? "");
+  return a.pages.find((p) => p.key === dt) || a.pages[0];
+}
+
+function consoleBar(a) {
+  const atl = ATLAS_ORDER.map((id) => {
+    const [fam, kind] = ATLAS_BUTTON[id] || [plainLabel(atlases[id].label), ""];
+    return `<a class="lc" href="${atlasPath(id)}" data-atlas="${id}" data-family="${familyOf(id)}"${id === a.id ? ' aria-current="page"' : ""}>` +
+      `<span>${esc(fam)}</span><span>${esc(kind)}</span></a>`;
+  }).join("");
+  const one = (xs) => (xs.length === 1 ? " disabled" : "");
+  const bs = a.bases.map((b) => `<button type="button" class="lc" data-base="${b}" aria-pressed="false"${one(a.bases)} title="${esc(plainLabel(bases[b].label))}"><span>${esc(BASE_BUTTON[b] || plainLabel(bases[b].label))}</span></button>`).join("");
+  const ls = levelOrder(a).map((l) => `<button type="button" class="lc" data-level="${l}" aria-pressed="false"${one(a.levels)}><span>${levelButton(a, l)}</span></button>`).join("");
+  return `<nav class="lcars" data-family="${familyOf(a.id)}" aria-label="Atlases, base and view">
+<div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
+<div class="lc-row" data-js hidden><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
+<div class="lc-row" data-js hidden><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div>` +
+  `<button type="button" class="lc lc-guess" data-guess aria-describedby="lc-guess-note"><span>Wild</span><span>guesses</span></button></div>
+<p class="lc-status" id="lc-status" aria-live="polite"></p>
+<p id="lc-guess-note" class="sr-only">Hover over this button, or focus it, to fill every cell without a known value with a wild guess taken from the other atlases. It cannot be pressed. Guesses are not mathematics.</p>
+</nav>`;
+}
+
+// What an atlas looks like in its default view: the console shows it while the pointer is on its button. One copy
+// of every atlas on every explorer page, values typeset once and shared (PH), a few kB compressed.
+const PH = [];
+const phIdx = new Map();
+const ph = (latex) => {
+  if (!phIdx.has(latex)) { phIdx.set(latex, PH.length); PH.push(tex(latex, false, "preview")); }
+  return phIdx.get(latex);
+};
+function previewOf(a) {
+  const pg = defaultPage(a);
+  const st = parseState("", { bases: a.bases, levels: a.levels, modes: a.modes, techniques: [] });
+  const cells = [];
+  for (const c of pg.cells) {
+    const [x, y] = c.xy[st.axes];
+    const own = c.view[st.level]?.[st.base];
+    const s = own || (st.level === "sections" ? c.view.sheaf?.[st.base] : null);
+    if (s) cells.push([x, y, ph(s.latex), s.status, c.cands[s.c].origin, own ? 0 : 1]);
+    else if ((c.links || []).length) cells.push([x, y]);
+  }
+  const [xl, yl] = a.mode_labels[st.axes];
+  return { label: plainLabel(a.label), sphere: a.paged ? ph(pg.sphere_tex) : null, range: (pg.ranges || a.ranges)[st.axes],
+    xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells };
+}
+const previews = Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
+const PREVIEW = JSON.stringify({ html: PH, atlases: previews }).replace(/</g, "\\u003c");
+
+// Wild guesses (hover only): for a cell without a known value, what another atlas says there, as if the map in
+// between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
+const MAP_RANK = (id) => (id.startsWith("stab") ? 0 : /^(complex|underlying)/.test(id) ? 1 : /^(etale|completion|c2_)/.test(id) ? 2 : 3);
+function guessFor(c, base) {
+  const rank = (l) => (l.value_status === "conjecture" ? 0 : 100) + (l.at_base === base || (l.bases || []).includes(base) ? 0 : 10) +
+    MAP_RANK(l.map) + (l.dir === "out" ? 0 : 0.5);
+  const ls = (c.links || []).filter((l) => l.value && l.value !== "?").sort((x, y) => rank(x) - rank(y));
+  if (!ls.length) return ["\\mathbb{Z}/2", "ℤ/2, the commonest answer"];
+  const l = ls[0];
+  return [l.value, l.value_status === "conjecture" ? `conjectured in ${plainLabel(atlases[l.atlas].label)}`
+    : `as if ${plainLabel(l.label).replace(/^\w/, (ch) => ch.toLowerCase())} were an isomorphism here`];
+}
+
 function kindOf(id) {
   if (entries[id]) return ["entry", entries[id]];
   if (families[id]) return ["family", families[id]];
@@ -236,7 +312,7 @@ function linksHtml(links, where) {
 }
 
 // ---------- explorer ----------
-function explorerBody(a, pg, isIndex) {
+function explorerBody(a, pg, isIndex, home = false) {
   const htmlIdx = new Map();
   const H = [];
   const h = (latex, where) => {
@@ -244,6 +320,8 @@ function explorerBody(a, pg, isIndex) {
     return htmlIdx.get(latex);
   };
   const used = new Set();
+  const W = [];
+  const whyIdx = new Map();
   const cells = pg.cells.map((c) => {
     const v = {};
     for (const level of a.levels) {
@@ -263,12 +341,22 @@ function explorerBody(a, pg, isIndex) {
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) }));
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
-    return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links,
+    const g = {};
+    for (const level of a.levels) {
+      for (const base of a.bases) {
+        const have = v[`${level}|${base}`] || (level === "sections" ? v[`sheaf|${base}`] : null);
+        if (have && have.st !== "open_unknown") continue;
+        const [latex, why] = guessFor(c, base);
+        if (!whyIdx.has(why)) { whyIdx.set(why, W.length); W.push(why); }
+        g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
+      }
+    }
+    return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
       coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", ") };
   });
   const ranges = pg.ranges || a.ranges;
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
-    modeLabels: a.mode_labels, techniques: Object.keys(techniques),
+    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])) };
 
   // static grid for readers without JavaScript: default state
@@ -283,7 +371,7 @@ function explorerBody(a, pg, isIndex) {
     const url = allItems[v.i]?.url || "#";
     return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}</a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(a.levels[0] === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[a.bases[0]].label))}.</caption>
+  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
@@ -293,10 +381,7 @@ function explorerBody(a, pg, isIndex) {
       ts.map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`).join("") + `</details>` : "";
   }).join("");
   const controls = `<details id="filters" class="filters" open><summary>Filters</summary><form id="controls" hidden aria-label="Filters">
-${fs("Base", `<select name="base">${a.bases.map((b) => `<option value="${b}">${esc(plainLabel(bases[b].label))}</option>`).join("")}</select>`, a.bases.length > 1)}
-${a.bases.length > 1 ? "" : `<input type="hidden" name="base" value="${a.bases[0]}">`}
-${fs("Show", `<label><input type="radio" name="level" value="sheaf"> sheaves</label><label><input type="radio" name="level" value="sections"> sections over the base</label>`, a.levels.length > 1)}
-${a.levels.length > 1 ? "" : `<input type="hidden" name="level" value="${a.levels[0]}">`}
+<input type="hidden" name="base" value="${st.base}"><input type="hidden" name="level" value="${st.level}">
 ${fs("Axes", Object.keys(a.modes).map((m) => `<label><input type="radio" name="axes" value="${m}"> ${esc(a.mode_labels[m][0])}</label>`).join(""), Object.keys(a.modes).length > 1)}
 ${Object.keys(a.modes).length > 1 ? "" : `<input type="hidden" name="axes" value="${Object.keys(a.modes)[0]}">`}
 ${fs("Status", Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type="checkbox" name="status" value="${k}"> ${l}</label>`).join("") +
@@ -325,8 +410,9 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
   const listing = here.length ? `<ul>${here.map((id) => { const [kind, it] = kindOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
     : "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
   const heading = a.paged ? `${tex(pg.sphere_tex, false, "h1")} <span class="legend">in ${inline(a.label, a.id)}</span>` : inline(a.label, a.id);
-  return `<p class="legend"><a href="/">Atlases</a> › ${inline(a.label, a.id)}</p>
-<h1>${heading}</h1>
+  const hx = home ? "h2" : "h1";
+  return `${consoleBar(a)}
+<${hx} class="atlas-heading">${heading}</${hx}>
 <p class="lede">${inline(a.description || "", a.id)} Click a cell for its value, status, source, and what the maps to and from other atlases say about it.</p>
 <div class="explorer">
 <div>${controls}${picker}</div>
@@ -340,6 +426,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><div data-body></div></aside>
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
+<script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}`;
 }
 
@@ -348,8 +435,7 @@ for (const a of B.atlases) {
     const title = a.paged ? `${plainLabel(pg.sphere_tex)} · ${plainLabel(a.label)}` : plainLabel(a.label);
     if (a.paged) page(`${atlasPath(a.id)}s/${pg.key}/`, { title, description: `${plainLabel(a.label)}: homotopy groups of ${plainLabel(pg.sphere_tex)}, with sources.`, body: explorerBody(a, pg, false), script: true });
   }
-  const dt = a.default_target ? a.target_keys.map((k) => a.default_target[k]).join("-") : (a.pages[0]?.key ?? "");
-  const pg = a.pages.find((p) => p.key === dt) || a.pages[0];
+  const pg = defaultPage(a);
   page(atlasPath(a.id), { title: plainLabel(a.label), description: `${plainLabel(a.label)} atlas: ${plainLabel(a.description || "")}`,
     body: explorerBody(a, pg, true), script: true, canonical: a.paged ? `${atlasPath(a.id)}s/${pg.key}/` : atlasPath(a.id) });
 }
@@ -462,11 +548,16 @@ ${actions(r, false)}
 // ---------- home ----------
 const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
+// The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
+const homeAtlas = atlases[ATLAS_ORDER[0]];
 page("/", {
   title: "Atlases", description: "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.",
+  script: true,
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
-<div class="cards atlases">${B.atlases.map((a) => `<div class="card"><h2><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h2><p>${inline(a.description || "", a.id)}</p>
+${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
+<h2>The atlases</h2>
+<div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h2><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h2><p>${inline(a.description || "", a.id)}</p>
 <p class="legend">${B.counts.per_atlas[a.id] || 0} results · ${a.pages.reduce((n, p) => n + p.cells.length, 0)} cells shown${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>

@@ -21,6 +21,7 @@ is managed only from `~/files/work/server` (role `spheres`); this repo only deli
 | `TODO.md` | Open tasks only; finished items leave it. |
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
+| `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |
 
 ## The one rule about the mathematics
 

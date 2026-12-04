@@ -1,0 +1,964 @@
+#!/usr/bin/env python3
+"""Literature campaign for the Atlas of Spheres (research/literature/README.md).
+
+    uv run python scripts/lit.py status            what is done, what is next
+    uv run python scripts/lit.py next              the one job to do now (read it, do it)
+    uv run python scripts/lit.py init              authors from seeds.yaml (idempotent)
+    uv run python scripts/lit.py crawl SLUG        an author's arXiv papers (network)
+    uv run python scripts/lit.py triage-batch [N]  papers waiting for triage
+    uv run python scripts/lit.py triage ID REL "why"   REL: high|medium|low|none
+    uv run python scripts/lit.py start ID          claim, fetch, extract text, brief (network)
+    uv run python scripts/lit.py grep ID [REGEX]   statement lines with their PDF page
+    uv run python scripts/lit.py page ID N         one PDF page of the extracted text
+    uv run python scripts/lit.py cell ATLAS k=v..  what the atlas holds at a cell
+    uv run python scripts/lit.py vocab             atlas, base and technique ids
+    uv run python scripts/lit.py check ID          validate findings, anchor quotes, queue cites,
+                                                   draft the proposal, close the paper
+    uv run python scripts/lit.py release ID        drop a claim (paper back to triaged)
+    uv run python scripts/lit.py reopen ID "why"   a checked paper back to triaged, findings kept
+    uv run python scripts/lit.py library           works without an arXiv version
+    uv run python scripts/lit.py note "text"       a line in LOG.md
+
+State: research/literature/{papers,authors}.jsonl, written only by this tool. Downloads go to
+LIT_CACHE (default: the first writable of the `cache` list in seeds.yaml) and are never executed.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime as dt
+import fcntl
+import hashlib
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ROOT = Path(__file__).resolve().parents[1]
+LIT = Path(os.environ.get("LIT_DIR") or ROOT / "research" / "literature")
+UA = "atlas-of-spheres-literature/0.1 (+https://spheres.konradvoelkel.com)"
+ARXIV_API = "https://export.arxiv.org/api/query"
+ARXIV_PDF = "https://export.arxiv.org/pdf/"
+ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom",
+        "os": "http://a9.com/-/spec/opensearch/1.1/"}
+STATES = ("new", "triaged", "reading", "checked", "needs_konrad", "skipped", "unavailable")
+RELEVANCE = ("high", "medium", "low", "none")
+CLAIM_HOURS = 6
+MAX_PDF = 60 * 2**20
+
+
+def today() -> str:
+    return dt.date.today().isoformat()
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+# ---------------------------------------------------------------- names, ids, text
+
+FOLD = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "ß": "ss", "đ": "d", "ł": "l", "Ł": "L",
+                      "ı": "i", "ð": "d", "þ": "th"})
+PARTICLES = {"van", "von", "de", "der", "den", "del", "della", "di", "da", "du", "la", "le", "dos", "das", "ten", "ter"}
+
+
+def fold(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s.translate(FOLD))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def split_name(name: str) -> tuple[str, str]:
+    """('Given names', 'Surname') from 'Given Surname', 'G. Surname' or 'Surname, Given'."""
+    name = " ".join(name.replace("~", " ").split())
+    if "," in name:
+        sur, given = (x.strip() for x in name.split(",", 1))
+        return given, sur
+    parts = name.split(" ")
+    if len(parts) == 1:
+        return "", parts[0]
+    i = len(parts) - 1
+    while i > 1 and parts[i - 1].lower() in PARTICLES:
+        i -= 1
+    return " ".join(parts[:i]), " ".join(parts[i:])
+
+
+def author_slug(name: str) -> str:
+    given, sur = split_name(name)
+    sur = re.sub(r"[^a-z]+", "", fold(sur).lower())
+    ini = re.sub(r"[^a-z]", "", fold(given).lower())[:1]
+    return f"{sur}-{ini}" if ini else sur
+
+
+def arxiv_query_for(name: str) -> str:
+    given, sur = split_name(name)
+    return f'"{sur}, {given}"' if given else f'"{sur}"'
+
+
+def title_key(title: str) -> str:
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", fold(title).lower().replace("$", "")).split())
+
+
+def paper_id_for(arxiv: str | None, title: str = "", authors: list[str] | None = None, year=None) -> str:
+    if arxiv:
+        return "arxiv-" + arxiv.replace("/", "_")
+    sur = author_slug(authors[0]).split("-")[0] if authors else "anon"
+    words = title_key(title).split()[:6]
+    return f"ref-{sur}-{year or 'nd'}-" + "-".join(words)[:60].rstrip("-")
+
+
+def norm_text(s: str) -> str:
+    s = unicodedata.normalize("NFKC", s)
+    s = re.sub(r"-\s*\n\s*", "", s)                 # hyphenation at line ends
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    s = s.replace("–", "-").replace("—", "-").replace("−", "-")
+    return " ".join(s.split()).lower()
+
+
+def anchor_quote(text: str, quote: str) -> int | None:
+    """PDF page (1-based) where the quote occurs in the extracted text, or None. '...' splits the
+    quote into fragments that must occur in order, each within 3000 characters of the last."""
+    pages = text.split("\f")
+    starts, pos = [], 0
+    flat_parts = []
+    for p in pages:
+        n = norm_text(p)
+        starts.append(pos)
+        flat_parts.append(n)
+        pos += len(n) + 1
+    flat = " ".join(flat_parts)
+    frags = [norm_text(f) for f in re.split(r"\.\.\.|…|\[\.\.\.\]", quote) if norm_text(f)]
+    if not frags or sum(len(f) for f in frags) < 20:
+        return None
+    i = 0
+    while True:
+        first = flat.find(frags[0], i)
+        if first < 0:
+            return None
+        at, ok = first + len(frags[0]), True
+        for f in frags[1:]:
+            j = flat.find(f, at)
+            if j < 0 or j - at > 3000:
+                ok = False
+                break
+            at = j + len(f)
+        if ok:
+            return max(k for k, s in enumerate(starts) if s <= first) + 1
+        i = first + 1
+
+
+# ---------------------------------------------------------------- state
+
+class Campaign:
+    def __init__(self, lit: Path = LIT, cache: Path | None = None):
+        self.dir = lit
+        self.seeds = self._yaml(lit / "seeds.yaml") or {}
+        self._cache = cache
+        self.papers: dict[str, dict] = self._jsonl(lit / "papers.jsonl")
+        self.authors: dict[str, dict] = self._jsonl(lit / "authors.jsonl")
+        self._titles = {title_key(p["title"]): pid for pid, p in self.papers.items() if p.get("title")}
+
+    # -- io
+    @staticmethod
+    def _yaml(path: Path):
+        if not path.exists():
+            return None
+        from ruamel.yaml import YAML
+        return YAML(typ="safe", pure=True).load(path.read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _jsonl(path: Path) -> dict[str, dict]:
+        out = {}
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    r = json.loads(line)
+                    out[r["id"]] = r
+        return out
+
+    def save(self) -> None:
+        for name, rows in (("papers.jsonl", self.papers), ("authors.jsonl", self.authors)):
+            tmp = self.dir / (name + ".tmp")
+            tmp.write_text("".join(json.dumps(rows[k], ensure_ascii=False, sort_keys=True) + "\n" for k in sorted(rows)),
+                           encoding="utf-8")
+            tmp.replace(self.dir / name)
+
+    def log(self, msg: str) -> None:
+        with (self.dir / "LOG.md").open("a", encoding="utf-8") as f:
+            f.write(f"- {now()} {msg}\n")
+
+    @property
+    def cache(self) -> Path:
+        if self._cache is None:
+            cands = [os.environ["LIT_CACHE"]] if os.environ.get("LIT_CACHE") else list(self.seeds.get("cache") or [])
+            cands.append(str(Path.home() / ".cache" / "spheres-literature"))
+            for c in cands:
+                p = Path(os.path.expanduser(c))
+                try:
+                    p.mkdir(parents=True, exist_ok=True)
+                    (p / ".probe").write_text("x")
+                    (p / ".probe").unlink()
+                    self._cache = p
+                    break
+                except OSError:
+                    continue
+            else:
+                raise SystemExit("lit: no writable cache directory")
+        return self._cache
+
+    # -- config
+    def cfg(self, key: str, default=None):
+        return (self.seeds.get("limits") or {}).get(key, default)
+
+    # -- authors
+    def add_author(self, name: str, depth: int, via: str, queries: list[str] | None = None,
+                   aliases: list[str] | None = None, note: str | None = None) -> dict | None:
+        if depth > self.cfg("max_author_depth", 2):
+            return None
+        slug = author_slug(name)
+        a = self.authors.get(slug)
+        qs = queries or [arxiv_query_for(name)]
+        if a is None:
+            a = self.authors[slug] = {"id": slug, "name": name, "depth": depth, "via": [via], "queries": qs,
+                                      "aliases": aliases or [], "crawled": None, "papers": 0, "offtopic": 0}
+            if note:
+                a["note"] = note
+            return a
+        if depth < a["depth"]:
+            a["depth"] = depth
+        if via not in a["via"] and len(a["via"]) < 12:
+            a["via"].append(via)
+        for q in qs:
+            if q not in a["queries"] and len(a["queries"]) < 3:
+                a["queries"].append(q)
+        if len(name) > len(a["name"]):
+            a["name"] = name
+        return a
+
+    # -- papers
+    def find_paper(self, arxiv: str | None, title: str) -> str | None:
+        if arxiv:
+            pid = paper_id_for(arxiv)
+            if pid in self.papers:
+                return pid
+        return self._titles.get(title_key(title)) if title else None
+
+    def add_paper(self, *, title: str, authors: list[str], year, depth: int, via: str, arxiv: str | None = None,
+                  **extra) -> dict | None:
+        if depth > self.cfg("max_paper_depth", 3):
+            return None
+        pid = self.find_paper(arxiv, title)
+        if pid:
+            p = self.papers[pid]
+            if arxiv and not p.get("arxiv"):        # a cited work that turned out to be on arXiv
+                del self.papers[pid]
+                p["id"], p["arxiv"] = paper_id_for(arxiv), arxiv
+                self.papers[p["id"]] = p
+                self._titles[title_key(p["title"])] = p["id"]
+            p["depth"] = min(p["depth"], depth)
+            if via not in p["via"]:
+                p["via"].append(via) if len(p["via"]) < 12 else None
+                p["via_count"] = p.get("via_count", 1) + 1
+            for k, v in extra.items():
+                if v and not p.get(k):
+                    p[k] = v
+            return p
+        p = {"id": paper_id_for(arxiv, title, authors, year), "arxiv": arxiv, "title": " ".join(title.split()),
+             "authors": authors, "year": year, "depth": depth, "via": [via], "via_count": 1, "state": "new",
+             "added": today()}
+        p.update({k: v for k, v in extra.items() if v})
+        self.papers[p["id"]] = p
+        self._titles[title_key(p["title"])] = p["id"]
+        return p
+
+    def priority(self, p: dict) -> int:
+        score = {0: 100, 1: 60, 2: 30}.get(p["depth"], 10)
+        score += {"high": 80, "medium": 30, "low": -20, "none": -100}.get(p.get("relevance"), 0)
+        hay = fold((p.get("title", "") + " " + p.get("abstract", "")).lower())
+        kw = sum(w for k, w in (self.seeds.get("keywords") or {}).items() if fold(k.lower()) in hay)
+        score += min(kw, 60)
+        cited = sum(1 for v in p["via"] if v.startswith("cited-by:")) + max(0, p.get("via_count", 1) - len(p["via"]))
+        score += min(8 * cited, 40)
+        if not p.get("arxiv"):
+            score -= 15
+        return score
+
+
+# ---------------------------------------------------------------- network
+
+def _throttle(cache: Path, gap: float = 3.1) -> None:
+    stamp = cache / ".last-request"
+    with open(cache / ".throttle.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            last = float(stamp.read_text())
+        except (OSError, ValueError):
+            last = 0.0
+        wait = last + gap - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        stamp.write_text(str(time.time()))
+
+
+def http_get(url: str, cache: Path, limit: int = MAX_PDF) -> bytes:
+    for attempt in range(4):
+        _throttle(cache)
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = r.read(limit + 1)
+                if len(data) > limit:
+                    raise SystemExit(f"lit: {url} is larger than {limit} bytes")
+                return data
+        except urllib.error.HTTPError as ex:
+            if ex.code in (429, 500, 502, 503) and attempt < 3:
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < 3:
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise
+    raise AssertionError
+
+
+def parse_atom(xml: bytes) -> tuple[int, list[dict]]:
+    root = ET.fromstring(xml)
+    total = int(root.findtext("os:totalResults", "0", ATOM) or 0)
+    out = []
+    for e in root.findall("a:entry", ATOM):
+        raw = e.findtext("a:id", "", ATOM)
+        m = re.search(r"arxiv\.org/abs/(.+?)(v\d+)?$", raw)
+        if not m:
+            continue
+        out.append({
+            "arxiv": m.group(1), "version": m.group(2) or "",
+            "title": " ".join(e.findtext("a:title", "", ATOM).split()),
+            "abstract": " ".join(e.findtext("a:summary", "", ATOM).split()),
+            "authors": [" ".join(a.findtext("a:name", "", ATOM).split()) for a in e.findall("a:author", ATOM)],
+            "year": int(e.findtext("a:published", "0000", ATOM)[:4]),
+            "categories": [c.get("term") for c in e.findall("a:category", ATOM)],
+            "doi": e.findtext("arxiv:doi", None, ATOM),
+            "journal_ref": e.findtext("arxiv:journal_ref", None, ATOM),
+        })
+    return total, out
+
+
+def arxiv_search(query: str, cache: Path, start: int = 0, n: int = 100) -> tuple[int, list[dict]]:
+    url = ARXIV_API + "?" + urllib.parse.urlencode({"search_query": query, "start": start, "max_results": n})
+    return parse_atom(http_get(url, cache, 20 * 2**20))
+
+
+# ---------------------------------------------------------------- commands
+
+def cmd_init(c: Campaign, args) -> int:
+    n = 0
+    for s in c.seeds.get("seeds") or []:
+        before = len(c.authors)
+        c.add_author(s["name"], 0, "seed", queries=s.get("arxiv_queries"), aliases=s.get("aliases"), note=s.get("note"))
+        n += len(c.authors) - before
+    for w in c.seeds.get("extra_works") or []:
+        c.add_paper(title=w["title"], authors=w["authors"], year=w.get("year"), depth=0, via="seed",
+                    arxiv=w.get("arxiv"), note=w.get("note"))
+    c.save()
+    c.log(f"init: {n} new seed authors")
+    print(f"init: {n} new seed authors, {len(c.authors)} authors, {len(c.papers)} papers")
+    return 0
+
+
+def on_topic(c: Campaign, cats: list[str]) -> bool:
+    keep = set(c.seeds.get("keep_categories") or [])
+    return not keep or any(x in keep for x in cats)
+
+
+def cmd_crawl(c: Campaign, args) -> int:
+    a = c.authors.get(args.slug)
+    if not a:
+        print(f"lit: no author {args.slug}", file=sys.stderr)
+        return 2
+    seen, added, off = set(), 0, 0
+    for q in a["queries"]:
+        start = 0
+        while True:
+            total, rows = arxiv_search(f"au:{q}", c.cache, start)
+            for r in rows:
+                if r["arxiv"] in seen:
+                    continue
+                seen.add(r["arxiv"])
+                if not on_topic(c, r["categories"]):
+                    off += 1
+                    continue
+                before = len(c.papers)
+                p = c.add_paper(title=r["title"], authors=r["authors"], year=r["year"], depth=a["depth"],
+                                via=f"author:{a['id']}", arxiv=r["arxiv"], version=r["version"],
+                                abstract=r["abstract"][:1500], categories=r["categories"], doi=r["doi"],
+                                journal_ref=r["journal_ref"])
+                if p and r["version"] > (p.get("version") or ""):
+                    p["version"] = r["version"]
+                added += len(c.papers) - before
+                if a["depth"] == 0 and p:              # coauthors of the seeds' works
+                    for name in r["authors"]:
+                        if author_slug(name) != a["id"]:
+                            c.add_author(name, 1, f"coauthor:{a['id']}")
+            start += len(rows)
+            if not rows or start >= total:
+                break
+    a["crawled"], a["papers"], a["offtopic"] = today(), len(seen) - off, off
+    c.save()
+    msg = f"crawl {a['id']}: {len(seen)} arXiv hits, {off} off-topic, {added} new papers"
+    c.log(msg)
+    print(msg)
+    return 0
+
+
+def cmd_triage_batch(c: Campaign, args) -> int:
+    rows = sorted((p for p in c.papers.values() if p["state"] == "new"), key=lambda p: -c.priority(p))[:args.n]
+    for p in rows:
+        print(f"## {p['id']}  (priority {c.priority(p)}, depth {p['depth']}, via {', '.join(p['via'][:3])})")
+        print(f"{p['title']} — {', '.join(p['authors'][:6])} ({p.get('year')}) {' '.join(p.get('categories', [])[:4])}")
+        if p.get("abstract"):
+            print(p["abstract"][:700])
+        print()
+    print(f"({len(rows)} shown; decide each with: lit.py triage ID high|medium|low|none \"reason\")")
+    return 0
+
+
+def cmd_triage(c: Campaign, args) -> int:
+    p = c.papers.get(args.id)
+    if not p or args.rel not in RELEVANCE:
+        print("lit: unknown paper or relevance", file=sys.stderr)
+        return 2
+    p["relevance"], p["relevance_reason"] = args.rel, args.reason
+    p["state"] = "skipped" if args.rel == "none" else "triaged"
+    c.save()
+    c.log(f"triage {p['id']}: {args.rel} ({args.reason})")
+    print(f"{p['id']}: {p['state']} ({args.rel})")
+    return 0
+
+
+def text_path(c: Campaign, p: dict) -> Path | None:
+    f = p.get("fetched")
+    return c.cache / f["text"] if f else None
+
+
+def fetch(c: Campaign, p: dict) -> dict:
+    if p.get("fetched") and text_path(c, p).exists():
+        return p
+    if not p.get("arxiv"):
+        q = f'ti:"{p["title"][:120]}"'
+        if p.get("authors"):
+            q += f' AND au:"{split_name(p["authors"][0])[1]}"'
+        _, rows = arxiv_search(q, c.cache, 0, 5)
+        hit = next((r for r in rows if title_key(r["title"]) == title_key(p["title"])), None)
+        if not hit:
+            raise LookupError("no arXiv version found")
+        old = p["id"]
+        c.add_paper(title=hit["title"], authors=hit["authors"], year=p.get("year"), depth=p["depth"], via=p["via"][0],
+                    arxiv=hit["arxiv"], version=hit["version"], abstract=hit["abstract"][:1500],
+                    categories=hit["categories"])
+        p = c.papers[paper_id_for(hit["arxiv"])]
+        if old != p["id"] and (c.dir / "findings" / f"{old}.yaml").exists():
+            raise LookupError(f"renamed {old} -> {p['id']}: rename its findings file")
+    if not p.get("version"):
+        _, rows = parse_atom(http_get(ARXIV_API + "?" + urllib.parse.urlencode({"id_list": p["arxiv"]}), c.cache))
+        if rows:
+            p["version"] = rows[0]["version"]
+    stem = p["arxiv"].replace("/", "_") + (p.get("version") or "")
+    pdf = c.cache / "pdf" / f"{stem}.pdf"
+    txt = c.cache / "text" / f"{stem}.txt"
+    pdf.parent.mkdir(exist_ok=True)
+    txt.parent.mkdir(exist_ok=True)
+    if not pdf.exists():
+        data = http_get(ARXIV_PDF + p["arxiv"] + (p.get("version") or ""), c.cache)
+        if not data.startswith(b"%PDF"):
+            raise LookupError("arXiv did not return a PDF (source-only or withdrawn paper?)")
+        tmp = pdf.with_suffix(".part")
+        tmp.write_bytes(data)
+        tmp.replace(pdf)
+    subprocess.run(["pdftotext", "-enc", "UTF-8", str(pdf), str(txt)], check=True, timeout=300,
+                   stdin=subprocess.DEVNULL, capture_output=True)
+    text = txt.read_text(encoding="utf-8", errors="replace")
+    p["fetched"] = {"pdf": str(pdf.relative_to(c.cache)), "text": str(txt.relative_to(c.cache)),
+                    "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(), "pages": text.count("\f") or 1,
+                    "on": today(), "source_version": f"arXiv:{p['arxiv']}{p.get('version') or ''}"}
+    return p
+
+
+TEMPLATE = """\
+# Findings for {id}: {title}
+# Fill in per research/literature/README.md ("Reading a paper"); then: uv run python scripts/lit.py check {id}
+paper: {id}
+source_version: {sv}
+read:
+  by: ''            # model name of the reading session, e.g. claude-sonnet-5-5
+  on: '{today}'
+  coverage: full    # full | partial (then say which pages in `note`)
+  note: ''
+# Quote every string that contains ': ' or starts with a symbol (use '...' or >- blocks).
+summary: ''         # 2-4 sentences: what the paper proves that touches homotopy groups of spheres
+findings: []
+cites: []
+"""
+
+
+def cmd_start(c: Campaign, args) -> int:
+    p = c.papers.get(args.id)
+    if not p:
+        print(f"lit: no paper {args.id}", file=sys.stderr)
+        return 2
+    if p["state"] not in ("triaged", "reading", "new"):
+        print(f"lit: {p['id']} is {p['state']}", file=sys.stderr)
+        return 2
+    try:
+        p = fetch(c, p)
+    except (LookupError, urllib.error.HTTPError) as ex:
+        p["state"], p["unavailable_reason"] = "unavailable", str(ex)
+        c.save()
+        c.log(f"unavailable {p['id']}: {ex}")
+        print(f"{p['id']}: unavailable ({ex}); run `lit.py next` again")
+        return 0
+    p["state"], p["claimed"] = "reading", {"by": args.by or "agent", "at": now()}
+    fpath = c.dir / "findings" / f"{p['id']}.yaml"
+    fpath.parent.mkdir(exist_ok=True)
+    if not fpath.exists():
+        fpath.write_text(TEMPLATE.format(id=p["id"], title=p["title"].replace("\n", " "),
+                                         sv=p["fetched"]["source_version"], today=today()), encoding="utf-8")
+    c.save()
+    c.log(f"start {p['id']} ({p['fetched']['source_version']}, {p['fetched']['pages']} pages)")
+    print(f"PAPER   {p['id']}: {p['title']} — {', '.join(p['authors'])} ({p.get('year')})")
+    print(f"VERSION {p['fetched']['source_version']}, {p['fetched']['pages']} PDF pages")
+    print(f"TEXT    {text_path(c, p)}   (pages separated by form feeds; `lit.py page {p['id']} N`)")
+    print(f"PDF     {c.cache / p['fetched']['pdf']}")
+    print(f"WRITE   {fpath.relative_to(ROOT) if fpath.is_relative_to(ROOT) else fpath}")
+    print(f"THEN    uv run python scripts/lit.py check {p['id']}")
+    print(f"\nStatements (lit.py grep {p['id']}):")
+    _grep(c, p, None, limit=args.limit)
+    return 0
+
+
+DEFAULT_GREP = (r"^\s*(Theorem|Proposition|Corollary|Conjecture|Lemma|Question|Problem|Main Theorem)\b"
+                r"|homotopy (group|shea)|stable stem|π_?\s*[\d{(]|\\pi_|\bstems?\b")
+
+
+def _grep(c: Campaign, p: dict, pattern: str | None, limit: int = 80) -> None:
+    rx = re.compile(pattern or DEFAULT_GREP, re.I)
+    text = text_path(c, p).read_text(encoding="utf-8", errors="replace")
+    shown = 0
+    for page, body in enumerate(text.split("\f"), 1):
+        for line in body.splitlines():
+            if rx.search(line):
+                print(f"p{page:>3}: {line.strip()[:160]}")
+                shown += 1
+                if shown >= limit:
+                    print(f"... (more; narrow with a REGEX or read pages)")
+                    return
+
+
+def cmd_grep(c: Campaign, args) -> int:
+    p = c.papers[args.id]
+    _grep(c, p, args.regex, limit=args.limit)
+    return 0
+
+
+def cmd_page(c: Campaign, args) -> int:
+    pages = text_path(c, c.papers[args.id]).read_text(encoding="utf-8", errors="replace").split("\f")
+    for n in range(args.n, min(args.n + args.count, len(pages) + 1)):
+        print(f"===== PDF page {n} of {len(pages)} =====")
+        print(pages[n - 1])
+    return 0
+
+
+# -- the atlas
+
+def load_atlas():
+    from atlas.loader import load_rt
+    return load_rt(ROOT / "data" / "atlas.yaml")
+
+
+def cmd_vocab(c: Campaign, args) -> int:
+    doc = load_atlas()
+    for a in doc["atlases"]:
+        print(f"atlas {a['id']}: bases {', '.join(a.get('bases') or [])}")
+    voc = doc.get("vocabularies") or {}
+    for k, items in voc.items():
+        ids = [str(i.get("id")) for i in items] if isinstance(items, list) else list(items)
+        print(f"{k}: {', '.join(ids)}")
+    print("references: " + ", ".join(f"{r['id']}" + (f" (arXiv {r['arxiv']})" if r.get("arxiv") else "")
+                                      for r in doc["references"]))
+    return 0
+
+
+def load_bundle() -> dict:
+    """build/atlas-bundle.json, rebuilt when data/atlas.yaml is newer: it has every cell's candidates
+    (entries, families, rules, tables, map rules), so a cell covered by a formula shows up too."""
+    bundle, atlas = ROOT / "build" / "atlas-bundle.json", ROOT / "data" / "atlas.yaml"
+    if not bundle.exists() or bundle.stat().st_mtime < atlas.stat().st_mtime:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_browser_data.py"), str(atlas), str(bundle)],
+                       check=True, capture_output=True, timeout=600)
+    return json.loads(bundle.read_text(encoding="utf-8"))
+
+
+def cmd_cell(c: Campaign, args) -> int:
+    want = {}
+    for kv in args.keys:
+        k, _, v = kv.partition("=")
+        want[k] = int(v) if re.fullmatch(r"-?\d+", v) else v
+    b = load_bundle()
+    atlas = next((a for a in b["atlases"] if a["id"] == args.atlas), None)
+    if atlas is None:
+        print(f"lit: no atlas {args.atlas}; one of {', '.join(a['id'] for a in b['atlases'])}", file=sys.stderr)
+        return 2
+    hits = 0
+    for pg in atlas["pages"]:
+        for cell in pg["cells"]:
+            both = {**(cell.get("target") or {}), **(cell.get("source") or {}), **(cell.get("coords") or {})}
+            if not all(both.get(k) == v for k, v in want.items()):
+                continue
+            hits += 1
+            print(f"cell {cell.get('target') or ''} {cell['source']}: {len(cell['cands'])} known value(s)")
+            for d in cell["cands"]:
+                print(f"  {d['plain']!s:<28} {d['origin']}:{d['origin_id']} bases={','.join(d['bases'])} level={d['level']} "
+                      f"status={d['status']} verification={d['verification']}")
+            if not cell["cands"]:
+                print("  nothing known (an open cell)")
+    if not hits:
+        print("outside the atlas's displayed range; entries there are still possible. data/atlas.yaml has:")
+        doc = load_atlas()
+        for e in doc["entries"]:
+            if e["atlas"] == args.atlas and all({**dict(e.get("target") or {}), **dict(e["source"])}.get(k) == v
+                                                for k, v in want.items()):
+                print(f"  entry {e['id']}: base={e['base']['id']} value={e['value'].get('plain')} status={e['status']}")
+    return 0
+
+
+# -- check
+
+FINDING_KINDS = ("value", "vanishing", "range", "conjecture", "map", "method", "other")
+COMPARE = ("new", "agrees", "refines", "conflicts", "unclear")
+ACTIONS = ("propose", "propose_later", "note", "needs_konrad")
+
+
+def pub_year(p: dict):
+    """The year of the journal version if arXiv names one (as the atlas's references do), else the arXiv year."""
+    m = re.search(r"\((19|20)(\d\d)\)", p.get("journal_ref") or "")
+    return int(m.group(1) + m.group(2)) if m else p.get("year")
+
+
+def ref_id_for(p: dict) -> str:
+    surs = [re.sub(r"[^A-Za-z]", "", fold(split_name(a)[1]).title().replace(" ", "")) for a in p["authors"][:3]]
+    return "".join(surs) + ("EtAl" if len(p["authors"]) > 3 else "") + str(pub_year(p) or "")
+
+
+def reference_item(p: dict, doc) -> tuple[str, dict | None]:
+    for r in doc["references"]:
+        if p.get("arxiv") and str(r.get("arxiv") or "") == p["arxiv"]:
+            return r["id"], None
+    rid = ref_id_for(p)
+    ids = {r["id"] for r in doc["references"]}
+    base, i = rid, 1
+    while rid in ids:
+        i += 1
+        rid = f"{base}{chr(96 + i)}"
+    item = {"id": rid, "type": "article" if p.get("journal_ref") else "preprint", "authors": p["authors"],
+            "title": p["title"], "year": pub_year(p)}
+    if p.get("journal_ref"):
+        item["venue"] = p["journal_ref"]
+    if p.get("arxiv"):
+        item["arxiv"] = p["arxiv"]
+    if p.get("doi"):
+        item["doi"] = p["doi"]
+    item["note"] = f"Read as {p['fetched']['source_version']} (literature campaign)."
+    return rid, item
+
+
+def check_findings(c: Campaign, p: dict, doc: dict) -> tuple[list[str], list[dict], dict | None]:
+    """Errors, the findings, and the contribution (or None)."""
+    errs: list[str] = []
+    fpath = c.dir / "findings" / f"{p['id']}.yaml"
+    try:
+        f = Campaign._yaml(fpath)
+    except Exception as ex:  # noqa: BLE001 - a YAML error is the agent's to fix
+        return [f"{fpath.name}: not valid YAML: {ex}"], [], None
+    if not isinstance(f, dict):
+        return [f"{fpath.name}: missing or not a mapping"], [], None
+    if f.get("paper") != p["id"]:
+        errs.append(f"paper: must be {p['id']}")
+    if not (f.get("read") or {}).get("by"):
+        errs.append("read.by: say which model read the paper")
+    if not str(f.get("summary") or "").strip():
+        errs.append("summary: empty")
+    text = text_path(c, p).read_text(encoding="utf-8", errors="replace")
+    finds = f.get("findings") or []
+    entries, seen = [], set()
+    for i, x in enumerate(finds):
+        w = f"findings[{i}]"
+        if not isinstance(x, dict):
+            errs.append(f"{w}: not a mapping")
+            continue
+        if x.get("id") in seen or not x.get("id"):
+            errs.append(f"{w}.id: missing or repeated")
+        seen.add(x.get("id"))
+        if x.get("kind") not in FINDING_KINDS:
+            errs.append(f"{w}.kind: one of {FINDING_KINDS}")
+        for k in ("locator", "claim", "quote"):
+            if not str(x.get(k) or "").strip():
+                errs.append(f"{w}.{k}: empty")
+        page = anchor_quote(text, str(x.get("quote") or "")) if x.get("quote") else None
+        if x.get("quote") and page is None:
+            errs.append(f"{w}.quote: not found in the extracted text; copy it verbatim from the text file "
+                        f"(garbled symbols included), use '...' to skip formulas")
+        x["pdf_page"] = page
+        cmp = (x.get("compare") or {}).get("result")
+        if cmp not in COMPARE:
+            errs.append(f"{w}.compare.result: one of {COMPARE} (look first: lit.py cell ATLAS k=v ...)")
+        act = x.get("action")
+        if act not in ACTIONS:
+            errs.append(f"{w}.action: one of {ACTIONS}")
+        if cmp == "conflicts" and act != "needs_konrad":
+            errs.append(f"{w}.action: a conflict with the atlas is needs_konrad")
+        if act == "propose":
+            e = x.get("entry")
+            if not isinstance(e, dict):
+                errs.append(f"{w}.entry: an atlas entry is needed for action propose")
+                continue
+            entries.append((w, x, e))
+    for i, ct in enumerate(f.get("cites") or []):
+        if not isinstance(ct, dict) or not ct.get("title") or not ct.get("authors") or not isinstance(ct["authors"], list):
+            errs.append(f"cites[{i}]: needs title and a list of authors")
+    contribution = None
+    if entries:
+        rid, ref = reference_item(p, doc)
+        changes = [{"action": "add", "collection": "references", "item": ref}] if ref else []
+        for w, x, e in entries:
+            e = json.loads(json.dumps(e))
+            for ct in e.get("citations") or []:
+                if ct.get("ref") in ("THIS", None):
+                    ct["ref"] = rid
+            if not e.get("citations"):
+                e["citations"] = [{"ref": rid, "locator": x["locator"]}]
+            v = e.get("verification") or {}
+            if v.get("level") not in (None, "unverified"):
+                errs.append(f"{w}.entry.verification: the campaign proposes unverified entries only")
+            e["verification"] = {"level": "unverified", "by": "literature-campaign", "date": today(),
+                                 "note": f"Quote anchored on PDF p. {x['pdf_page']} of {p['fetched']['source_version']} "
+                                         f"({x['locator']}); statement not yet read by a verifier."}
+            e.setdefault("added", today())
+            e.setdefault("lean", {"status": "none"})
+            e.setdefault("techniques", [])
+            changes.append({"action": "add", "collection": "entries", "item": e})
+        contribution = {"changes": changes}
+    return errs, finds, contribution
+
+
+def cmd_check(c: Campaign, args) -> int:
+    from ruamel.yaml import YAML
+    from atlas.contrib import ContributionError, apply
+    p = c.papers.get(args.id)
+    if not p or not p.get("fetched"):
+        print(f"lit: {args.id} is not started (lit.py start {args.id})", file=sys.stderr)
+        return 2
+    doc = load_atlas()
+    errs, finds, contribution = check_findings(c, p, doc)
+    prop_path = c.dir / "proposals" / f"{p['id']}.yaml"
+    if contribution and not errs:
+        y = YAML()
+        y.width = 4096
+        buf = io.StringIO()
+        y.dump(contribution, buf)
+        try:
+            res = apply((ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"), buf.getvalue(),
+                        ROOT / "schema" / "atlas.schema.json")
+            for fnd in res.errors:
+                errs.append(f"proposal: {fnd['code']} {fnd['path']}: {fnd['message']}")
+        except ContributionError as ex:
+            errs.append(f"proposal: {ex}")
+    if errs:
+        p["check_errors"] = errs[:30]
+        c.save()
+        print(f"check {p['id']}: {len(errs)} problem(s); fix the findings file and run check again")
+        for e in errs:
+            print(f"  - {e}")
+        return 1
+    if contribution:
+        prop_path.parent.mkdir(exist_ok=True)
+        y = YAML()
+        y.width = 4096
+        with prop_path.open("w", encoding="utf-8") as fh:
+            fh.write(f"# Proposal from the literature campaign, {p['fetched']['source_version']}. Not applied.\n"
+                     f"# Verify each entry (README: Verifying), then: uv run python scripts/apply_contribution.py {prop_path.relative_to(ROOT) if prop_path.is_relative_to(ROOT) else prop_path}\n")
+            y.dump(contribution, fh)
+    # cited works and, from the seeds' and coauthors' works, their authors
+    f = Campaign._yaml(c.dir / "findings" / f"{p['id']}.yaml")
+    new_p = new_a = 0
+    for ct in f.get("cites") or []:
+        before = (len(c.papers), len(c.authors))
+        q = c.add_paper(title=str(ct["title"]), authors=[str(a) for a in ct["authors"]], year=ct.get("year"),
+                        depth=p["depth"] + 1, via=f"cited-by:{p['id']}", arxiv=str(ct["arxiv"]) if ct.get("arxiv") else None,
+                        cite_note=ct.get("why"))
+        if q is not None and p["depth"] <= 1:
+            for name in ct["authors"]:
+                c.add_author(str(name), 2, f"cited-in:{p['id']}")
+        new_p += len(c.papers) - before[0]
+        new_a += len(c.authors) - before[1]
+    p.pop("check_errors", None)
+    p.pop("claimed", None)
+    flagged = [x["id"] for x in finds if x.get("action") == "needs_konrad"]
+    p["state"] = "needs_konrad" if flagged else "checked"
+    p["findings"] = {"total": len(finds), "proposed": sum(1 for x in finds if x.get("action") == "propose"),
+                     "to_draft": [x["id"] for x in finds if x.get("action") == "propose_later"],
+                     "needs_konrad": flagged, "proposal": prop_path.name if contribution else None}
+    p["checked"] = today()
+    c.save()
+    msg = (f"check {p['id']}: {p['state']}, {len(finds)} findings ({p['findings']['proposed']} proposed, "
+           f"{len(p['findings']['to_draft'])} to draft"
+           f"{', needs Konrad: ' + ', '.join(flagged) if flagged else ''}), {new_p} new cited works, {new_a} new authors")
+    c.log(msg)
+    print(msg)
+    return 0
+
+
+def cmd_release(c: Campaign, args) -> int:
+    p = c.papers[args.id]
+    p.pop("claimed", None)
+    if p["state"] == "reading":
+        p["state"] = "triaged"
+    c.save()
+    c.log(f"release {p['id']}")
+    return 0
+
+
+def cmd_reopen(c: Campaign, args) -> int:
+    """A checked paper back to triaged, findings file kept: for a second reading under changed rules."""
+    p = c.papers[args.id]
+    p["state"] = "triaged"
+    p.pop("claimed", None)
+    c.save()
+    c.log(f"reopen {p['id']}: {args.why}")
+    return 0
+
+
+def cmd_note(c: Campaign, args) -> int:
+    c.log("note: " + " ".join(args.text))
+    return 0
+
+
+def cmd_library(c: Campaign, args) -> int:
+    rows = sorted((p for p in c.papers.values() if p["state"] == "unavailable" or (not p.get("arxiv") and p["state"] == "triaged")),
+                  key=lambda p: -c.priority(p))
+    for p in rows[:args.n]:
+        print(f"{c.priority(p):>4}  {p['id']}: {', '.join(p['authors'][:4])}, {p['title']} ({p.get('year')})"
+              f"{'  [' + p['unavailable_reason'] + ']' if p.get('unavailable_reason') else ''}")
+    print(f"({len(rows)} works without an arXiv text)")
+    return 0
+
+
+# -- next and status
+
+def jobs(c: Campaign) -> list[tuple[int, str, str]]:
+    out = []
+    stale = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=CLAIM_HOURS)
+    for p in c.papers.values():
+        if p["state"] == "reading":
+            at = dt.datetime.fromisoformat(p.get("claimed", {}).get("at", "1970-01-01T00:00:00+00:00"))
+            if p.get("check_errors"):
+                out.append((10_000, "fix", f"`lit.py check {p['id']}` failed last time. Fix "
+                                           f"research/literature/findings/{p['id']}.yaml (errors: lit.py check {p['id']}), then check again."))
+            elif at < stale:
+                out.append((9_000, "resume", f"{p['id']} was claimed at {at:%Y-%m-%d %H:%M} and never checked. "
+                                             f"Run `lit.py start {p['id']}` (keeps the findings file) and finish it."))
+    for a in c.authors.values():
+        if not a["crawled"]:
+            out.append((200 - 60 * a["depth"] - min(len(a["via"]), 10), "crawl",
+                        f"Run `uv run python scripts/lit.py crawl {a['id']}` ({a['name']}, depth {a['depth']})."))
+    new = [p for p in c.papers.values() if p["state"] == "new"]
+    if new:
+        best = max(c.priority(p) for p in new)
+        out.append((best, "triage", f"Run `lit.py triage-batch {c.cfg('triage_batch', 20)}` and decide each paper "
+                                    f"with `lit.py triage ID REL \"reason\"` (README: Triage). {len(new)} papers wait."))
+    readable = [p for p in c.papers.values() if p["state"] == "triaged"]
+    if readable:
+        p = max(readable, key=c.priority)
+        out.append((c.priority(p), "read", f"Run `lit.py start {p['id']}` and read it (README: Reading a paper): "
+                                           f"{p['title']} ({p.get('year')}), relevance {p.get('relevance')}."))
+    return sorted(out, key=lambda j: -j[0])
+
+
+def cmd_next(c: Campaign, args) -> int:
+    js = jobs(c)
+    if not js:
+        print("DONE: nothing left to crawl, triage or read. Tell Konrad (lit.py status).")
+        return 0
+    score, kind, text = js[0]
+    print(f"JOB {kind} (score {score}): {text}")
+    return 0
+
+
+def cmd_status(c: Campaign, args) -> int:
+    from collections import Counter
+    st = Counter(p["state"] for p in c.papers.values())
+    rel = Counter(p.get("relevance", "-") for p in c.papers.values())
+    dep = Counter(p["depth"] for p in c.papers.values())
+    print(f"papers {len(c.papers)}: " + ", ".join(f"{k} {st[k]}" for k in STATES if st[k]))
+    print("relevance: " + ", ".join(f"{k} {v}" for k, v in sorted(rel.items())))
+    print("depth: " + ", ".join(f"{k}: {v}" for k, v in sorted(dep.items())))
+    ac = Counter((a["depth"], bool(a["crawled"])) for a in c.authors.values())
+    print("authors: " + ", ".join(f"depth {d}: {ac[(d, True)]}/{ac[(d, True)] + ac[(d, False)]} crawled"
+                                  for d in sorted({d for d, _ in ac})))
+    props = [p for p in c.papers.values() if ((p.get("findings") or {}).get("proposal")
+                                               or (p.get("findings") or {}).get("to_draft")) and not p.get("merged")]
+    print(f"papers waiting for a verifier (proposals, findings to draft): {len(props)}"
+          + (" (" + ", ".join(p["id"] for p in props[:8]) + ")" if props else ""))
+    nk = [p["id"] for p in c.papers.values() if p["state"] == "needs_konrad"]
+    print(f"needs Konrad: {len(nk)}" + (" (" + ", ".join(nk[:8]) + ")" if nk else ""))
+    print("next jobs:")
+    for score, kind, text in jobs(c)[:5]:
+        print(f"  {score:>5} {kind}: {text[:150]}")
+    return 0
+
+
+@contextlib.contextmanager
+def locked(lit: Path):
+    lit.mkdir(parents=True, exist_ok=True)
+    with open(lit / ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        yield
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status")
+    sub.add_parser("next")
+    sub.add_parser("init")
+    sub.add_parser("vocab")
+    s = sub.add_parser("crawl"); s.add_argument("slug")
+    s = sub.add_parser("triage-batch"); s.add_argument("n", nargs="?", type=int, default=20)
+    s = sub.add_parser("triage"); s.add_argument("id"); s.add_argument("rel"); s.add_argument("reason")
+    s = sub.add_parser("start"); s.add_argument("id"); s.add_argument("--by"); s.add_argument("--limit", type=int, default=60)
+    s = sub.add_parser("grep"); s.add_argument("id"); s.add_argument("regex", nargs="?"); s.add_argument("--limit", type=int, default=200)
+    s = sub.add_parser("page"); s.add_argument("id"); s.add_argument("n", type=int); s.add_argument("--count", type=int, default=1)
+    s = sub.add_parser("cell"); s.add_argument("atlas"); s.add_argument("keys", nargs="*")
+    s = sub.add_parser("check"); s.add_argument("id")
+    s = sub.add_parser("release"); s.add_argument("id")
+    s = sub.add_parser("reopen"); s.add_argument("id"); s.add_argument("why")
+    s = sub.add_parser("library"); s.add_argument("n", nargs="?", type=int, default=50)
+    s = sub.add_parser("note"); s.add_argument("text", nargs="+")
+    args = ap.parse_args(argv)
+    fn = globals()["cmd_" + args.cmd.replace("-", "_")]
+    with locked(LIT):
+        return fn(Campaign(LIT), args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

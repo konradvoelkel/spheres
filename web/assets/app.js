@@ -28,6 +28,10 @@ function initGrid(D) {
   document.querySelectorAll(".nojs").forEach((n) => n.remove());
   let st = parseState(location.search, D);
   writeForm(st);
+  const P = JSON.parse(document.getElementById("preview-data")?.textContent || "null");
+  const lc = document.querySelector("nav.lcars");
+  const lcStatus = document.getElementById("lc-status");
+  setupConsole();
 
   form.addEventListener("change", () => { st = readForm(); update(); });
   form.addEventListener("submit", (ev) => ev.preventDefault());
@@ -53,7 +57,7 @@ function initGrid(D) {
   function writeForm(s) {
     for (const k of ["base", "level", "axes", "hl", "verif"]) {
       form.querySelectorAll(`[name="${k}"]`).forEach((el) => {
-        if (el.tagName === "SELECT") el.value = s[k]; else if (el.type === "radio") el.checked = el.value === s[k];
+        if (el.tagName === "SELECT" || el.type === "hidden") el.value = s[k]; else if (el.type === "radio") el.checked = el.value === s[k];
       });
     }
     form.querySelectorAll('input[name="status"]').forEach((el) => { el.checked = s.statuses.has(el.value); });
@@ -64,17 +68,119 @@ function initGrid(D) {
     const qs = serializeState(st, D);
     history.replaceState(null, "", location.pathname + qs + location.hash);
     document.querySelectorAll("a[data-keep-state]").forEach((a) => { a.href = a.dataset.path + qs; });
+    lc?.querySelectorAll("button[data-base]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.base === st.base)));
+    lc?.querySelectorAll("button[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === st.level)));
     render();
   }
 
-  function render() {
-    const { xs, ys, at } = layout(D.cells, st.axes, D.ranges);
-    const [xn, yn] = D.modes[st.axes];
-    const [xl, yl] = D.modeLabels[st.axes];
+  // ---- the console: hover shows, click keeps (atlas buttons are links; the guess button cannot be pressed) ----
+  function setupConsole() {
+    if (!lc) return;
+    lc.querySelectorAll("[data-js]").forEach((n) => { n.hidden = false; });
+    let timer = 0;
+    const back = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { lc.dataset.mode = ""; lcStatus.replaceChildren(); render(); }, 90);
+    };
+    const hoverable = (el, show) => {
+      const on = () => { clearTimeout(timer); show(); };
+      el.addEventListener("pointerenter", on);
+      el.addEventListener("focus", on);
+      el.addEventListener("pointerleave", back);
+      el.addEventListener("blur", back);
+    };
+    const say = (...parts) => lcStatus.replaceChildren(...parts);
+    for (const a of lc.querySelectorAll("a[data-atlas]")) {
+      if (a.getAttribute("aria-current") === "page") hoverable(a, () => { lc.dataset.mode = ""; say(); render(); });
+      else if (P?.atlases[a.dataset.atlas]) hoverable(a, () => previewAtlas(a.dataset.atlas));
+    }
+    for (const [k, attr] of [["base", "data-base"], ["level", "data-level"]]) {
+      for (const b of lc.querySelectorAll(`button[${attr}]`)) {
+        const val = b.getAttribute(attr);
+        hoverable(b, () => {
+          lc.dataset.mode = val === st[k] ? "" : "preview";
+          say(val === st[k] ? "" : `Preview: ${b.textContent}. Click to keep.`);
+          render({ ...st, [k]: val });
+        });
+        b.addEventListener("click", () => {
+          form.elements.namedItem(k).value = val;
+          st = readForm();
+          lc.dataset.mode = "";
+          say();
+          update();
+        });
+      }
+    }
+    const g = lc.querySelector("[data-guess]");
+    if (g) {
+      hoverable(g, () => { lc.dataset.mode = "guess"; render(st, { guess: true }); });
+      g.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        g.classList.remove("nope");
+        void g.offsetWidth;                      // restart the animation
+        g.classList.add("nope");
+        say("This button cannot be pressed. Hover over it.");
+      });
+    }
+
+    function previewAtlas(id) {
+      const p = P.atlases[id];
+      lc.dataset.mode = "preview";
+      const where = document.createElement("span");
+      if (p.sphere !== null) where.innerHTML = " " + P.html[p.sphere];
+      say(`Preview: ${p.label}`, where, `, ${p.level} over ${p.base}. Click to open.`);
+      table.replaceChildren();
+      table.classList.add("preview");
+      const cap = document.createElement("caption");
+      cap.textContent = `Preview of ${p.label}. Columns: ${p.xl}${p.yl ? `; rows: ${p.yl}` : ""}.`;
+      table.append(cap);
+      const at = new Map(p.cells.map((c) => [c[0] + "," + c[1], c]));
+      const head = table.createTHead().insertRow();
+      head.append(document.createElement("th"));
+      const xs = [];
+      for (let x = p.range.x[0]; x <= p.range.x[1]; x++) xs.push(x);
+      for (const x of xs) { const th = document.createElement("th"); th.textContent = String(x); head.append(th); }
+      const body = table.createTBody();
+      for (let y = p.range.y[1]; y >= p.range.y[0]; y--) {
+        const tr = body.insertRow();
+        const th = document.createElement("th");
+        th.textContent = p.yl ? String(y) : "";
+        tr.append(th);
+        for (const x of xs) {
+          const td = tr.insertCell();
+          const c = at.get(x + "," + y);
+          if (!c || c.length === 2) {
+            td.className = "empty";
+            if (c) { const s = document.createElement("span"); s.className = "cell linkonly"; s.textContent = "·"; td.append(s); }
+            continue;
+          }
+          const s = document.createElement("span");
+          s.className = "cell" + (c[5] ? " fallback" : "");
+          s.dataset.status = c[3];
+          s.dataset.origin = c[4];
+          s.innerHTML = P.html[c[2]];
+          const gl = document.createElement("span");
+          gl.className = "glyph";
+          gl.textContent = (c[4] === "transport" ? "↔" : "") + GLYPH[c[3]];
+          s.append(gl);
+          td.append(s);
+        }
+      }
+      counter.textContent = "";
+    }
+  }
+
+  function render(s = st, opts = {}) {
+    const { xs, ys, at } = layout(D.cells, s.axes, D.ranges);
+    const [xn, yn] = D.modes[s.axes];
+    const [xl, yl] = D.modeLabels[s.axes];
     table.replaceChildren();
+    table.classList.remove("preview");
     const cap = document.createElement("caption");
-    cap.textContent = `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${st.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[st.base]}.`;
+    cap.textContent = `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}.`;
     table.append(cap);
+    const key = s.level + "|" + s.base;
+    const guessed = new Map();
     const head = table.createTHead().insertRow();
     const corner = document.createElement("th");
     corner.scope = "col";
@@ -97,7 +203,13 @@ function initGrid(D) {
         const td = tr.insertCell();
         const c = at.get(x + "," + y);
         if (!c) { td.className = "empty"; continue; }
-        const v = variantFor(c, st);
+        const v = variantFor(c, s);
+        const gu = opts.guess && c.g && c.g[key];
+        if (gu && (!v || v.st === "open_unknown")) {
+          td.append(guessCell(c, gu));
+          guessed.set(gu[1], (guessed.get(gu[1]) || 0) + 1);
+          continue;
+        }
         if (!v) {
           td.className = "empty";
           if (c.links.length) {
@@ -106,10 +218,18 @@ function initGrid(D) {
           }
           continue;
         }
-        td.append(cellButton(c, v));
+        td.append(cellButton(c, v, s));
       }
     }
-    const n = counts(D.cells, D.items, st);
+    if (opts.guess) {
+      const total = [...guessed.values()].reduce((x, y) => x + y, 0);
+      counter.textContent = total
+        ? `${total} wild guesses, not mathematics: ` + [...guessed].map(([w, n]) => `${n} ${D.why[w]}`).join("; ") + "."
+        : "Nothing to guess here: every cell shown has a value.";
+      lcStatus.textContent = total ? `Guessing ${total} cells.` : "Nothing to guess here.";
+      return;
+    }
+    const n = counts(D.cells, D.items, s);
     const sel = [...st.techs];
     counter.textContent = sel.length
       ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${sel.join(" or ")}` +
@@ -117,7 +237,21 @@ function initGrid(D) {
       : `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
   }
 
-  function cellButton(c, v) {
+  function guessCell(c, gu) {
+    const sp = document.createElement("span");
+    sp.className = "cell guess";
+    sp.innerHTML = D.html[gu[0]];
+    const gl = document.createElement("span");
+    gl.className = "glyph";
+    gl.setAttribute("aria-hidden", "true");
+    gl.textContent = "‽";
+    sp.append(gl);
+    sp.setAttribute("aria-label", `${c.coords}: wild guess, ${D.why[gu[1]]}`);
+    sp.setAttribute("role", "img");
+    return sp;
+  }
+
+  function cellButton(c, v, s = st) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cell";
@@ -132,9 +266,9 @@ function initGrid(D) {
     btn.dataset.origin = v.o;
     if (v.fallback) btn.classList.add("fallback");
     if (v.vf === "unverified") btn.classList.add("unverified");
-    const tc = techClass(v, st);
+    const tc = techClass(v, s);
     if (tc) btn.classList.add(tc);
-    if (!visible(v, st)) btn.classList.add("filtered");
+    if (!visible(v, s)) btn.classList.add("filtered");
     btn.innerHTML = D.html[v.h];
     const g = document.createElement("span");
     g.className = "glyph";

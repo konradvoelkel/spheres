@@ -1,0 +1,50 @@
+# Example configuration of the literature campaign (README.md). Copy to seeds.yaml (gitignored) and
+# put the real seeds there; `lit.py init` reads seeds.yaml.
+#
+# Depth: seeds 0; their coauthors 1; authors cited in the works of depth 0 and 1 are depth 2.
+# A paper has the depth of the author or citing paper it was found through, plus one for a citation.
+
+seeds:
+  - name: Given Surname
+    arxiv_queries: ['"Surname, Given"']   # arXiv au: queries; add spellings without umlauts if arXiv has them
+    aliases: [G. Surname]
+    note: anything a later session should know (spellings, works missing from arXiv)
+
+# Works of the seeds that arXiv does not have: {title, authors, year, note}; `lit.py init` adds them.
+extra_works: []
+
+# A crawled arXiv paper is kept only if it has one of these categories (others are counted, not stored).
+keep_categories: [math.AT, math.AG, math.KT, math.NT, math.CT, math.GT, math.RT, math.GR, math.AC, math.RA]
+
+# Title and abstract words that raise a paper's priority (summed, capped at 60).
+keywords:
+  homotopy groups of spheres: 40
+  homotopy sheaves: 30
+  stable stems: 30
+  stable homotopy groups: 25
+  motivic sphere: 25
+  sphere spectrum: 20
+  unstable: 8
+  motivic: 15
+  A^1-homotopy: 15
+  A1-homotopy: 15
+  mathbb{A}^1: 15
+  Milnor-Witt: 15
+  Hopf: 10
+  Freudenthal: 15
+  EHP: 15
+  slice: 8
+  Adams: 8
+  equivariant: 8
+  C_2: 8
+  etale homotopy: 10
+  realization: 8
+  homotopy: 5
+
+limits:
+  max_author_depth: 2
+  max_paper_depth: 3
+  triage_batch: 20
+
+# Where PDFs and extracted text go, first writable wins (LIT_CACHE overrides). Never in the repo.
+cache: [/media/konrad/xtraspace/caches/spheres-literature]

@@ -83,22 +83,22 @@ table.grid thead th:first-child { white-space: nowrap; }
 table.grid th { color: var(--muted); font-weight: 600; padding: 0.25rem 0.4rem; text-align: center; }
 table.grid td { border: 1px solid var(--line); padding: 0; min-width: 4.5rem; height: 3.2rem; text-align: center; }
 table.grid td.empty { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--panel) 6px 7px); }
-button.cell { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; height: 100%; min-height: 3.2rem; padding: 0.2rem 0.6rem 0.2rem 0.4rem; cursor: pointer; position: relative; }
+.cell { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; height: 100%; min-height: 3.2rem; padding: 0.2rem 0.6rem 0.2rem 0.4rem; cursor: pointer; position: relative; }
 button.cell:hover { background: var(--brand-ground); }
 button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
-button.cell .glyph { position: absolute; top: 1px; right: 3px; font-size: 0.7rem; }
-button.cell[data-status="proved"] .glyph { color: var(--proved); }
-button.cell[data-status="conditional"] .glyph { color: var(--conditional); }
-button.cell[data-status="conjecture"] .glyph { color: var(--conjecture); }
-button.cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
-button.cell[data-status="open_unknown"] .glyph { color: var(--open); }
-button.cell[data-origin="rule_vanishing"] { color: var(--muted); }
-button.cell[data-origin="family"], button.cell[data-origin="rule_iso"] { font-style: normal; }
-button.cell.fallback { color: var(--muted); }
-button.cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
-button.cell.unverified { text-decoration: underline dotted var(--open); }
-button.cell.hl { background: var(--hl); }
-button.cell.dim, button.cell.filtered { opacity: 0.28; }
+.cell .glyph { position: absolute; top: 1px; right: 3px; font-size: 0.7rem; }
+.cell[data-status="proved"] .glyph { color: var(--proved); }
+.cell[data-status="conditional"] .glyph { color: var(--conditional); }
+.cell[data-status="conjecture"] .glyph { color: var(--conjecture); }
+.cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
+.cell[data-status="open_unknown"] .glyph { color: var(--open); }
+.cell[data-origin="rule_vanishing"] { color: var(--muted); }
+.cell[data-origin="family"], .cell[data-origin="rule_iso"] { font-style: normal; }
+.cell.fallback { color: var(--muted); }
+.cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
+.cell.unverified { text-decoration: underline dotted var(--open); }
+.cell.hl { background: var(--hl); }
+.cell.dim, .cell.filtered { opacity: 0.28; }
 #counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
 .legend { color: var(--muted); font-size: 0.85rem; }
 .legend > span.lg { margin-right: 1rem; white-space: nowrap; }
@@ -123,8 +123,8 @@ button.cell.dim, button.cell.filtered { opacity: 0.28; }
 .card .map { font-weight: 600; }
 ol.cites li { margin-bottom: 0.3rem; }
 button[data-copy] { font: inherit; padding: 0.2rem 0.7rem; }
-button.cell.linkonly { color: var(--muted); justify-content: center; }
-button.cell[data-origin="transport"] { background: color-mix(in oklab, var(--brand-ground) 50%, transparent); }
+.cell.linkonly { color: var(--muted); justify-content: center; }
+.cell[data-origin="transport"] { background: color-mix(in oklab, var(--brand-ground) 50%, transparent); }
 ul.links { padding-left: 1.1rem; }
 ul.links li { margin-bottom: 0.35rem; }
 .cards.atlases { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin: 1rem 0 2rem; }
@@ -161,3 +161,58 @@ dl.fields dd { white-space: pre-wrap; overflow-wrap: anywhere; margin-left: 1rem
 .result .ok { color: var(--proved); } .result .error, .finding.error, li.error { color: var(--open); }
 form.modform.inline { display: inline-flex; margin: 0 0 0 0.5rem; }
 fieldset.readcheck { display: grid; gap: 0.3rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
+
+/* The console: rows of rounded buttons above every explorer, a quiet nod to LCARS (Konrad, 2026-12-04: the idea,
+   then "tone it down"). Hover shows, click keeps; the wild-guess button only works by hovering. Site colours only:
+   a muted hue per atlas family, solid for the selected button. */
+nav.lcars {
+  --lc-classical: #a4652c; --lc-motivic: #7a5c9c; --lc-c2: #4f6aa6; --lc-etale: #8d7350; --lc-red: #b0443a;
+  display: grid; gap: 0.35rem; background: var(--panel); border: 1px solid var(--line); border-left: 0.55rem solid var(--brand);
+  border-radius: 1.1rem 0.4rem 0.4rem 1.1rem; padding: 0.55rem 0.7rem; margin: 0.6rem 0 1.1rem; font-size: 0.85rem;
+}
+@media (prefers-color-scheme: dark) {
+  nav.lcars { --lc-classical: #e0a46c; --lc-motivic: #b99bdc; --lc-c2: #93aee6; --lc-etale: #cdb38d; --lc-red: #f08a80; }
+}
+nav.lcars .lc-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
+nav.lcars .lc-row[hidden] { display: none; }
+nav.lcars .lc-cap { color: var(--brand); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; }
+nav.lcars .lc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+nav.lcars .lc {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-width: 5.6rem; padding: 0.2rem 0.75rem; border-radius: 999px; line-height: 1.2;
+  color: var(--ink); background: color-mix(in oklab, var(--c, var(--brand)) 10%, var(--bg));
+  border: 1px solid color-mix(in oklab, var(--c, var(--brand)) 40%, transparent); transition: background 0.12s;
+}
+nav.lcars .lc span { display: block; white-space: nowrap; }
+nav.lcars .lc span + span { font-size: 0.78em; color: var(--muted); }
+nav.lcars .lc[data-family="classical"] { --c: var(--lc-classical); }
+nav.lcars .lc[data-family="motivic"] { --c: var(--lc-motivic); }
+nav.lcars .lc[data-family="c2"] { --c: var(--lc-c2); }
+nav.lcars .lc[data-family="etale"] { --c: var(--lc-etale); }
+nav.lcars .lc[data-base], nav.lcars .lc[data-level] { min-width: 3.5rem; align-items: center; }
+nav.lcars .lc:hover, nav.lcars .lc:focus-visible { background: color-mix(in oklab, var(--c, var(--brand)) 24%, var(--bg)); }
+nav.lcars .lc:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+nav.lcars .lc[aria-current="page"], nav.lcars .lc[aria-pressed="true"] { background: var(--c, var(--brand)); border-color: var(--c, var(--brand)); color: var(--bg); font-weight: 600; }
+nav.lcars .lc[aria-current="page"] span + span, nav.lcars .lc[aria-pressed="true"] span + span { color: inherit; opacity: 0.85; }
+nav.lcars .lc:disabled { cursor: default; }
+nav.lcars .lc-guess { --c: var(--lc-red); color: var(--lc-red); background: transparent; border-style: dashed; cursor: help; align-items: center; }
+nav.lcars .lc-guess span + span { color: inherit; }
+nav.lcars .lc-guess.nope { animation: lc-nope 0.4s; }
+nav.lcars .lc-status { margin: 0; min-height: 1.2rem; padding-left: 4.5rem; color: var(--muted); font-size: 0.8rem; }
+nav.lcars[data-mode="guess"] .lc-status { color: var(--lc-red); }
+@keyframes lc-nope { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { nav.lcars .lc-guess.nope { animation: none; } }
+@media (max-width: 40rem) {
+  nav.lcars .lc-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  nav.lcars .lc-cap { text-align: left; }
+  nav.lcars .lc-row .lc-guess { justify-self: start; }
+  nav.lcars .lc-status { padding-left: 0; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2.atlas-heading { font-size: 1.4rem; margin-top: 0.4rem; }
+/* previews and guesses in the grid */
+span.cell { cursor: default; }
+table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
+.cell.guess { color: #a33d33; font-style: italic; background: repeating-linear-gradient(-45deg, rgb(176 68 58 / 0.08) 0 6px, transparent 6px 12px); }
+.cell.guess .glyph { color: #a33d33; font-style: normal; }
+@media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }

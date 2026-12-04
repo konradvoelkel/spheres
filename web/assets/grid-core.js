@@ -4,7 +4,9 @@
 export const STATUSES = ["proved", "conditional", "conjecture", "open_unknown"];
 
 export function defaults(D) {
-  return { base: D.bases[0], level: D.levels[0], axes: Object.keys(D.modes)[0], hl: "primary", verif: "all" };
+  // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
+  const level = D.levels.includes("sections") ? "sections" : D.levels[0];
+  return { base: D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all" };
 }
 
 /** URL query -> state. Unknown values fall back to the atlas's defaults; nothing from the URL is trusted further. */

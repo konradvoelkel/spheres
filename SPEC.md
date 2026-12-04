@@ -411,6 +411,22 @@ little gain here.
   conveniences.
 - Accessibility: a real `<table>` with row/column headers, roving-tabindex keyboard
   navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
+- **The console** (Konrad, 2026-12-04; a quiet nod to LCARS, toned down the same day): above every
+  explorer, in place of the breadcrumb, three rows of rounded buttons. *Atlas*: one per atlas,
+  classical unstable first, the current one filled; they are links. *Base* and *Show*
+  (sections or sheaves): the current choice filled. Hovering or focusing a button shows its
+  view at once in the grid (another atlas: its default view, values typeset at build time and
+  embedded in every explorer page, `preview-data`); clicking keeps it. Rows with one choice show it
+  disabled. The default level is **sections** wherever an atlas has both; the home page opens on
+  the classical unstable explorer, with the atlas cards below.
+- **Wild guesses** (hover only, for fun): a button at the end of the *Show* row fills every cell
+  without a known value (empty, or `open_unknown`) with a guess while the pointer or focus is on
+  it, and cannot be pressed (a click only says so). The guess for a cell is a value another atlas
+  has there, as if the map in between were an isomorphism: a conjecture from the literature first,
+  then a link at the same base, stabilization before realization and underlying, completion and
+  $C_2$ maps, real realization and fixed points last; with no link, $\mathbb{Z}/2$. Guesses are
+  computed at build time (`g` per cell and state, reasons in `why`), drawn hatched and italic with
+  ‽, and the counter says how many and why: "not mathematics".
 
 ### 6.4 Implications and projection view
 

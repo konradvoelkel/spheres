@@ -95,3 +95,21 @@ drops superscripts: in Dugger–Isaksen's Table 1 "2²" and "22" are indistingui
 Not read, and marked so: Isaksen's étale realization paper (math/0106158v2) has no statement about
 spheres; the $\ell$-completion values and the real, complex-stable and fixed-point maps on the
 unstable side rest on standard facts not yet read at a locator (`unverified` with a note).
+
+## Log, 2026-12-04 (Claude, first entries from the literature campaign)
+
+The campaign's Sonnet reader proposed both values (`research/literature/README.md`); the statements were then read
+here in the PDF itself (pages rendered at 130 dpi), not in the reader's findings.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Röndigs–Spitzweck–Østvær 2024 (arXiv 2103.17116v1) | p. 5, notation | $S^{s,t}=S^{s-t+(t)}$, so their $\pi_{2+(n)}$ is $\pi_{n+2,n}$; $\mathbf{P}^1\simeq S^{2,1}$ as in the atlas | all three |
+| RSØ 2024 | Theorem 1.2 | char 0: $0\to H^{1-n,2-n}/24\oplus K^M_{4-n}/2\to\pi_{n+2,n}\mathbb{1}\to\pi_{n+2,n}\mathbf{kq}$; "in particular" $\pi_{n+2,n}\mathbb{1}=0$ for $n\ge5$ and $\pi_{6,4}\mathbb{1}\cong\mathbb{Z}/2$ | `motivic_stable_pi_6_4` |
+| RSØ 2024 | Theorem 5.8 | kernel of $\pi_{2+(\star)}\mathbb{1}\to\pi_{2+(\star)}\mathbf{kq}$ is $k^M(4)\oplus(\pi_1\Sigma^{(2)}M\mathbb{Z})/24$; generator of $k^M(4)$ is $\nu^2$ | `motivic_stable_pi_6_4` (generator) |
+| RSØ 2024 | §1, paragraph after Theorem 1.2 | $n=1$: split $0\to K^M_3(F)/2\to\pi_{3,1}\mathbb{1}\to\mu_{24}(F)\to0$, the right map the inclusion of $\mu_{24}$ into $\pi_{3,1}\mathbf{kq}=H^{1,1}=F^\times$ | `motivic_stable_pi_3_1` |
+| RSØ 2024 | Lemma 5.9 | complex realization $\pi_{2+(1)}\mathbb{1}_{\mathbb{C}}\to\pi_3S$ is an isomorphism | `motivic_stable_pi_3_1_c` |
+
+Open item for Konrad: Theorem 1.2 says "short exact sequence", but the displayed sequence has no "→ 0" at
+the right, and the paper says the right map is not surjective for $n=2$. Only the left two places of the
+sequence are used here. The 2-line as a family over $n$, the vanishing for $n\ge5$ and the 1-line refinement
+of `rso_first_stem` (Theorem 1.1, target $\mathbf{kq}$) are still in the reader's findings, not in the atlas.

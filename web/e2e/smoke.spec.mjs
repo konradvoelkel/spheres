@@ -12,10 +12,13 @@ function watch(page, baseURL) {
   return { foreign, errors };
 }
 
-test("home lists every atlas", async ({ page, baseURL }) => {
+test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Atlas of Spheres");
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(7);
+  await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
+  await expect(page.locator("#grid button.cell").first()).toBeVisible();
   await expect(page.locator(".cards.atlases .card")).toHaveCount(7);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
@@ -26,9 +29,9 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   await page.goto("/motivic-unstable/");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
   expect(await page.locator("#grid button.cell").count()).toBeGreaterThan(10);
-  await page.selectOption('select[name="base"]', "C");
-  await page.check('input[name="level"][value="sections"]');
-  await expect(page).toHaveURL(/\?base=C&level=sections$/);
+  await expect(page.locator('nav.lcars button[data-level="sections"]')).toHaveAttribute("aria-pressed", "true");   // sections by default
+  await page.locator('nav.lcars button[data-base="C"]').click();
+  await expect(page).toHaveURL(/\?base=C$/);
   const z12 = page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]');
   await expect(z12).toContainText("Z/12");
   await z12.click();
@@ -39,8 +42,33 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   await expect(page.locator("#drawer")).toBeHidden();
   await page.locator("details.spheres > summary").click();
   await page.locator('a[data-path="/motivic-unstable/s/2-1/"]').click();
-  await expect(page).toHaveURL(/\/motivic-unstable\/s\/2-1\/\?base=C&level=sections$/);
+  await expect(page).toHaveURL(/\/motivic-unstable\/s\/2-1\/\?base=C$/);
   await expect(page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]')).toContainText("Z/12");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("console: hovering an atlas previews it, the guess button only works by hovering", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/");
+  const grid = page.locator("#grid");
+  await expect(grid.locator("caption")).toContainText("Showing groups");
+  await page.locator('nav.lcars a[data-atlas="motivic_stable"]').hover();
+  await expect(grid).toHaveClass(/preview/);
+  await expect(grid.locator("caption")).toContainText("Preview of Motivic, stable");
+  await expect(page.locator("#lc-status")).toContainText("Click to open");
+  await page.locator("h1").hover();
+  await expect(grid).not.toHaveClass(/preview/);
+  await expect(grid.locator(".cell.guess")).toHaveCount(0);
+  const g = page.locator("nav.lcars [data-guess]");
+  await g.hover();
+  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(10);
+  await expect(page.locator("#counter")).toContainText("wild guesses, not mathematics");
+  await g.click();
+  await expect(page).toHaveURL(/\/classical-unstable\/$/);                    // pressing does nothing
+  await expect(page.locator("#lc-status")).toContainText("cannot be pressed");
+  await page.locator("h1").hover();
+  await expect(grid.locator(".cell.guess")).toHaveCount(0);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });

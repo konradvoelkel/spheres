@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-04 (late night) — first values from the literature campaign
+
+- **Motivic stable 2-line**, from Röndigs–Spitzweck–Østvær, Duke 2024 (read as arXiv v1): $\pi_{6,4}\mathbb{1}\cong\mathbb{Z}/2$ (Theorem 1.2), $\pi_{3,1}\mathbb{1}\cong K^M_3/2\oplus\mu_{24}$ over fields of characteristic 0 (§1 after Theorem 1.2), and over $\mathbb{C}$ the value $\mathbb{Z}/24$ with complex realization an isomorphism onto $\pi^s_3$ (Lemma 5.9). Proposed by the campaign's reader, read at the PDF by Claude (Opus), all `citation_checked`; log in `docs/VERIFICATION.md`.
+
+## 2026-12-04 (late night) — literature campaign tooling
+
+- **Literature campaign** (`research/literature/README.md`, `scripts/lit.py`): a resumable, best-first reading programme over seed authors, their coauthors and the authors they cite. Crawls arXiv (3 s between requests), queues papers by depth, relevance, keywords and citations, fetches PDFs into a cache outside the repo, and checks every reading mechanically: quotes must occur in the extracted text (their PDF page is recorded), drafted entries are `unverified` only and must validate as a contribution, and conflicts with the atlas go to Konrad. Reading runs in the subagent `literature-reader` (Sonnet, medium effort); `/literature` runs one session. The seeds and all campaign data stay local and gitignored (Konrad); a verifier reads each proposal at its locator before it is applied.
+
+## 2026-12-04 (late night) — console design, deployed to staging
+
+- **Console above every explorer** (Konrad's idea, then "tone it down"): rows of rounded buttons for the atlas, the base and sections/sheaves replace the breadcrumb. Hovering shows the view at once, another atlas included; clicking keeps it. Sections are the default view; the home page opens on the classical unstable atlas, with the atlas cards below.
+- **Wild guesses**, a button that only works by hovering: every cell without a known value shows what another atlas has there, as if the map between were an isomorphism (a recorded conjecture first; ℤ/2 when nothing links). Hatched, italic, marked ‽ and counted as "not mathematics".
+
 ## 2026-12-04 (night) — site deployed without the write path; server role applied with the switch off
 
 - **Reader contributions and expert votes** (SPEC §14). Every result and every cell has **Add information**: a form prefilled with atlas, cell, base and item, all editable, where a reference and a description suffice. Submissions go to a moderation queue (`/mod/`, behind basic auth) and are listed on `/submissions/` (metadata while pending). In moderation, **Draft with Claude** sends the submission to Claude Opus 5.5, which reads the cited source and proposes a contribution in YAML; the moderator edits, validates (findings and diff) and accepts. A publisher process commits accepted contributions to GitHub and rebuilds the site. Claude calls are capped at $5 per day through a ledger that books the worst case first.
