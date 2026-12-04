@@ -58,6 +58,9 @@
   there from Isaksen and Barratt–Mahowald–Tangora, $\pi^s_{56}$ and $\pi^s_{30}$ at 2; a nonzero class in $\pi^s_{125}$
   outside the image of $J$; the base `two_primary`, the technique "Adams spectral sequence", and the display window of the
   classical stable atlas widened to stem 126.
+- Wang–Xu, *Some extensions in the Adams spectral sequence and the 51-stem* (AGT 2018): the 2-primary
+  $\pi^s_{51}=\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ over the 2-primary base, and as a bound on the open
+  integral cell.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

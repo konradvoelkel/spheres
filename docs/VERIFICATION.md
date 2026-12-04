@@ -1117,3 +1117,19 @@ exotic spheres; Corollary 1.13 is quoted in the statement of `classical_stable_p
 $\pi^s_{30}$, $\pi^s_{56}$ (the odd parts are quoted only in pieces, from May and Ravenel; to be entered from those
 sources); Remark 1.16 (Behrens–Hill–Hopkins–Mahowald,
 quoted); and the computational history of §2.
+
+## Log, 2026-12-04 (Claude, classical stems: Wang–Xu, the 51-stem)
+
+Read on the rendered PDF pages of arXiv 1707.01620v2 (10 Dec 2018).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Wang–Xu 2018 (arXiv 1707.01620v2) | Abstract; Proposition 1.1 (p. 1) | a nontrivial 2-extension from $h_0h_3g_2$ to $gn$; the 2-primary $\pi_{51}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$, the last open 2-extension through the 61-stem | `classical_stable_pi_51`, `classical_stable_pi_51_two_primary` |
+| Wang–Xu 2018 v2 | Corollary 1.2 and the sentence before it (p. 2); references (p. 15) | combined with Isaksen–Xu [7, Theorem 1.1]: the 2-primary $\pi_{51}$ is $\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$, generators detected by $h_3g_2$, $P^6h_2$, $h_2B_2$ | `classical_stable_pi_51`, `classical_stable_pi_51_two_primary` |
+| Wang–Xu 2018 v2 | Proposition 1.3, Corollary 1.4 (p. 2); proofs pp. 3–4 | $\sigma$-extension $h_3d_1\to N$ and $\eta$-extension $h_1g_2\to N$ (46-stem); $\eta$-, $\nu$-, $\sigma$-extensions to $gn$ (51-stem); $gn$ detects $\sigma^3\theta_4$ | `classical_stable_pi_51` (statement, sketch) |
+
+Not entered from Wang–Xu 2018: the extensions in the 46-stem (Proposition 1.3, Lemma 2.2) and the Massey products of
+Lemma 2.1 (the atlas has no Adams charts; the 46-stem group is not stated in the paper), Remark 1.5 and Remark 2.3 (a
+gap in Isaksen's *Stable stems*, Lemmas 4.2.47 and 4.2.52, about two $\eta$-extensions; no atlas item rests on them),
+and the method of §§3–6. The 2-primary group is entered over the base `two_primary`; the odd-primary part of $\pi^s_{51}$
+is not in the paper, so the integral entry is `open_unknown` with the 2-primary group as a bound.
