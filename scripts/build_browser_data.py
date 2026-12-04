@@ -4,7 +4,8 @@
     uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json [--lean-audit build/lean-audit.json]
 
 Refuses to build from an atlas that does not validate. Also writes the validated data as
-build/atlas.json (the downloadable dataset).
+build/atlas.json (the downloadable dataset) and the Lean track as build/lean.json (statements,
+skipped items, placeholders, toolchain; scripts/atlas/lean_report.py), which web/build.mjs reads.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain  # noqa: E402
+from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
 from atlas.model import Atlas, Candidate, levels_of  # noqa: E402
@@ -534,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--lean-audit", type=Path, default=None)
     ap.add_argument("--plain-out", type=Path, default=None)
+    ap.add_argument("--lean-out", type=Path, default=None)
+    ap.add_argument("--lean-dir", type=Path, default=ROOT / "lean")
     args = ap.parse_args(argv)
     found, _, plain = validate(args.atlas, args.schema)
     errors = [f for f in found if f.severity == "error"]
@@ -563,9 +566,18 @@ def main(argv: list[str] | None = None) -> int:
     plain_out.write_text(
         json.dumps(plain, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
+    # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
+    lean_out = args.lean_out or args.out.with_name("lean.json")
+    rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
+    lean_out.write_text(
+        json.dumps(rep, ensure_ascii=False, sort_keys=True, indent=None) + "\n",
+        encoding="utf-8",
+    )
     print(
         f"build_browser_data: {args.out} ({args.out.stat().st_size // 1024} KiB, {bundle['counts']['cells']} cells, "
-        f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells)"
+        f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells); "
+        f"{lean_out.name} ({lean_out.stat().st_size // 1024} KiB, {rep['summary']['statements']} Lean statements, "
+        f"{rep['summary']['skipped']} skipped)"
     )
     return 0
 

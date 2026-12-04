@@ -370,6 +370,27 @@ only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, 
 `Field`/`PerfectField` today and for future targets; the cache is several GB, so local work
 checks `df -h` first and puts it on `xtraspace` if needed.
 
+### 5.5 What the site shows of it (2026-12-04)
+
+`scripts/atlas/lean_report.py` computes, from `lean.inventory` (the code that writes the stubs),
+`build/lean.json` beside the bundle (build time only, not shipped): every statement with its item,
+file, the placeholders it needs and its proof state; every item or table cell without a statement,
+with the generator's reason and a category (`lean.SKIP_CATEGORIES`); the placeholders of
+`Core.lean` with their doc strings, ranked by the number of statements that need them; the Lean and
+mathlib pins. The placeholders a statement needs are the names it mentions, closed under the
+placeholders' signatures and group instances: what `#print axioms` reports (equal on all 441
+statements of the audit of 2026-12-04). `Core.lean`'s axioms and doc strings are the only thing read
+from a hand-written Lean file; proofs are read from the generator's marker blocks. The proof state
+is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited, missing).
+
+`/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
+reason; per atlas and kind), the placeholders as "what mathlib would need" with the items that need
+each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
+item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
+table, family and rule page has a Lean section with its statement(s) or the reason there is none; a
+table links each value to its cell's statement. The page never calls a statement proved while it
+depends on a placeholder or on `sorry`.
+
 ---
 
 ## 6. Static browser (`web/`) and site
@@ -396,7 +417,7 @@ little gain here.
 | `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
 | `/refs/` | bibliography with backlinks |
 | `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
-| `/lean/` | formalization roadmap: `mathlib_targets` by count, per-entry status |
+| `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4] |
 | `/atlas.json`, `/atlas.schema.json` | the bundle and the schema, for reuse |

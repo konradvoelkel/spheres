@@ -1,0 +1,173 @@
+"""The Lean track as the site shows it (SPEC §5.5): statements, skips, placeholders, toolchain."""
+
+from __future__ import annotations
+
+import re
+import shutil
+from pathlib import Path
+from typing import Any
+
+import pytest
+from atlas import domain
+from atlas import lean as L
+from atlas import lean_report as R
+from atlas.loader import load_rt, to_plain
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAIN: dict[str, Any] = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
+DOM = domain.build(PLAIN)
+CORE = (ROOT / "lean" / "MotivicAtlas" / "Core.lean").read_text(
+    encoding="utf-8"
+)
+PHS = R.core_placeholders(CORE)
+REP = R.report(DOM, PLAIN, ROOT / "lean")
+BY_KEY = {s["key"]: s for s in REP["statements"]}
+
+
+def test_the_parser_sees_every_axiom_of_core() -> None:
+    axioms = re.findall(r"^axiom ([\w.']+)", CORE, re.M)
+    assert [p.name for p in PHS] == axioms
+    assert (
+        "C2Pi" in axioms
+    )  # digits kept (the audit's old pattern cut it to `C`)
+    assert all(p.doc and not p.doc.startswith("Placeholder") for p in PHS)
+    assert {p.section for p in PHS} >= {"Motivic"}
+
+
+# What `#print axioms` reported for these declarations (build/lean-audit.json, 2026-12-04),
+# without the standard axioms and sorryAx.
+@pytest.mark.parametrize(
+    ("key", "axioms"),
+    [
+        (
+            "a2_minus_0_line",
+            "AbSheaf AbSheaf.Iso KMW MotSpace MotSphere UnstablePi",
+        ),
+        (
+            "abh_first_stem_s3",
+            "AbSheaf AbSheaf.IsExtension AbSheaf.modN GWSheaf KM MotSpace"
+            " MotSphere UnstablePi",
+        ),
+        ("toda_stable_stems.k3", "StableStem StableStem.group"),
+        ("toda_unstable_table.n3_i5", ""),
+        ("freudenthal_iso", "AtlasMap StableStem StableStem.group"),
+    ],
+)
+def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
+    assert BY_KEY[key]["needs"] == sorted(axioms.split())
+
+
+def test_needs_closes_over_signatures_and_instances() -> None:
+    needs = R.Needs(PHS)
+    assert needs("(StablePi k 1 0).sections") == [
+        "AbSheaf",
+        "AbSheaf.sections",
+        "AbSheaf.sectionsGroup",
+        "StablePi",
+    ]
+    assert needs("Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)") == []
+    assert (
+        needs("IsExtension (ℤ) X (ℤ)") == []
+    )  # a definition, not AbSheaf.IsExtension
+
+
+def test_report_counts_agree_with_the_generator() -> None:
+    blocks, skipped = L.blocks(DOM, PLAIN)
+    sm = REP["summary"]
+    assert sm["statements"] == len(blocks) == len(REP["statements"])
+    assert sm["skipped"] == len(skipped) == len(REP["skipped"])
+    assert sm["with_placeholders"] + sm["mathlib_only"] == sm["statements"]
+    assert sum(sm["by_atlas"].values()) == sum(sm["by_kind"].values())
+    assert sum(sm["skipped_by_category"].values()) == sm["skipped"]
+    assert set(REP["categories"]) == set(sm["skipped_by_category"])
+    assert set(REP["categories"]) <= set(L.SKIP_CATEGORIES)
+    # the committed files are in sync (CI checks it), so every proof is read and is `sorry`
+    assert sm["proof"] == {"sorry": sm["statements"]}
+    assert not REP["audited"]
+
+
+def test_statements_name_their_item() -> None:
+    kinds = {
+        "entry": DOM.entries,
+        "table": DOM.tables,
+        "family": DOM.families,
+        "rule": DOM.rules,
+        "map_rule": DOM.map_rules,
+    }
+    for s in REP["statements"]:
+        assert s["item"] in kinds[s["kind"]], s["key"]
+        assert s["decl"].endswith("." + s["key"])
+        assert s["head"].startswith(f"theorem {s['key']}")
+        assert ("cell" in s) == (s["kind"] == "table")
+        assert ("doc" in s) != (s["kind"] == "table")
+    # the classical unstable atlas is stated on mathlib's homotopy groups only
+    cu = [s for s in REP["statements"] if s["atlas"] == "classical_unstable"]
+    assert [s for s in cu if s["kind"] != "map_rule" and s["needs"]] == []
+
+
+def test_skips_carry_a_category() -> None:
+    sk = {s["key"]: s for s in REP["skipped"]}
+    assert sk["pi1_s1_gm_open"]["category"] == "open"
+    assert sk["dugger_isaksen_iso"]["category"] == "qualifier"
+    assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
+    assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
+    assert any(s["category"] == "base" for s in REP["skipped"])
+
+
+def test_placeholders_are_ranked_with_their_items() -> None:
+    rows = REP["placeholders"]
+    assert [r["statements"] for r in rows] == sorted(
+        (r["statements"] for r in rows), reverse=True
+    )
+    by = {r["name"]: r for r in rows}
+    assert by["StableStem.group"]["instance_of"] == ["StableStem"]
+    assert by["AbSheaf.sectionsGroup"]["instance_of"] == ["AbSheaf.sections"]
+    assert by["StableStem"]["statements"] == sum(
+        1 for s in REP["statements"] if "StableStem" in s["needs"]
+    )
+    assert (
+        sum(by["StableStem"]["items"].values())
+        == by["StableStem"]["statements"]
+    )
+    assert by["C2Pi"]["statements"] == 0  # declared, no sourced value yet
+
+
+def test_toolchain_is_read_from_the_pins() -> None:
+    tc = REP["toolchain"]
+    lakefile = (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8")
+    assert f'rev = "{tc["mathlib"]}"' in lakefile
+    assert tc["lean_toolchain"].endswith(tc["lean"])
+    assert re.fullmatch(r"[0-9a-f]{40}", tc["mathlib_commit"])
+
+
+def test_audit_and_edited_proofs(tmp_path: Path) -> None:
+    shutil.copytree(
+        ROOT / "lean",
+        tmp_path / "lean",
+        ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
+    )
+    f = tmp_path / "lean" / "MotivicAtlas" / "ClassicalStable" / "Tables.lean"
+    text = f.read_text(encoding="utf-8")
+    block = re.search(
+        r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k0\n",
+        text,
+    )
+    assert block
+    f.write_text(
+        text.replace(
+            block.group(0), block.group(0).replace("  sorry", "  exact foo")
+        ),
+        encoding="utf-8",
+    )
+    audit = {"entries": {"toda_stable_stems.k1": {"classification": "sorry"}}}
+    rep = R.report(DOM, PLAIN, tmp_path / "lean", audit)
+    by = {s["key"]: s for s in rep["statements"]}
+    assert by["toda_stable_stems.k0"]["proof"] == "edited"
+    assert by["toda_stable_stems.k1"]["audit"] == "sorry"
+    assert by["toda_stable_stems.k2"]["audit"] is None
+    assert rep["audited"] and rep["summary"]["audit"] == {"sorry": 1}
+    (tmp_path / "lean" / "MotivicAtlas" / "Maps.lean").unlink()
+    rep = R.report(DOM, PLAIN, tmp_path / "lean")
+    assert {
+        s["proof"] for s in rep["statements"] if s["kind"] == "map_rule"
+    } == {"missing"}

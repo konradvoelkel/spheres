@@ -33,7 +33,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
 - [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups; the Spec ℤ entries need placeholders over a base scheme; the two Dugger–Isaksen map rules need a 2-completion.
-- [ ] Site: the `/lean/` page and the drawer show Lean stubs only for entries with a tracked `lean.status`; show the generated statements of tables, families, rules and map rules too.
+- [ ] Site: the drawer of a cell shows no Lean statement yet (the `/lean/` page and the item pages do, SPEC §5.5); and the `.lean` files are not linked, since the repository is private.
 - [ ] `lit.py check` rewrites `proposals/ID.yaml` from the findings file and would overwrite a verifier's hand edits; keep them (refuse, or write beside).
 - [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
