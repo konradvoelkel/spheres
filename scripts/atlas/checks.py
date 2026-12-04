@@ -54,6 +54,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_lean(A, plain)
     out += check_implications(A, plain)
     out += check_maps_agree(A)
+    out += check_map_constraints(A, plain)
     if not any(f.severity == "error" for f in out):
         # SPEC §15.3: building raises if the validator missed something
         out += check_lean_statements(domain.build(plain), plain)
@@ -649,6 +650,26 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             )
         except ExprError as e:
             out.append(Finding("E050", str(e), ("map_rules", i, "where")))
+        if (r.get("property") == "image_in") != ("image_in" in r):
+            out.append(
+                Finding(
+                    "E050",
+                    "`image_in` belongs to a map rule with property image_in, and it needs one",
+                    ("map_rules", i),
+                )
+            )
+        elif "image_in" in r:
+            try:
+                compile_expr(
+                    r["image_in"].get("multiple"),
+                    KINDS[A.kind(m["from"])].vanishing_names,
+                )
+            except ExprError as e:
+                out.append(
+                    Finding(
+                        "E050", str(e), ("map_rules", i, "image_in", "multiple")
+                    )
+                )
     for i, sh in enumerate((d.get("vocabularies") or {}).get("sheaves") or []):
         for key in ("normalize", "evaluations"):
             for j, n in enumerate(sh.get(key, []) or []):
@@ -1451,6 +1472,120 @@ def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
         for j, ev in enumerate(sh.get("evaluations") or []):
             value(ev, ("vocabularies", "sheaves", i, "evaluations", j))
     return out
+
+
+def _concrete_nf(A: Atlas, gv: dict[str, Any] | None) -> T.NF | None:
+    """The normal form of an integral, concrete group value; None otherwise."""
+    if not gv or gv["cand"].localization:
+        return None
+    t = A.plain_term(str(gv["plain"]))
+    if t is None:
+        return None
+    try:
+        nf = T.normalize(t, A.voc)
+    except (T.TermError, ExprError):
+        return None
+    return nf if nf.concrete else None
+
+
+def check_map_constraints(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """Map rules that say `nonzero` or `image_in` (SPEC §13.12), against the cells they join.
+
+    E050 a multiple that is not positive on a cell of the region; E085 a nonzero map with a zero
+    source or target, or with an entry saying the map is zero there, and an image in n·B (n > 1)
+    of a map that is also an isomorphism or surjective onto a nonzero B; W086 an image_in whose
+    target is known and is not ℤ. One finding per map rule (the first cell). Localized values are
+    not used: a group that vanishes after completion need not vanish."""
+    idx = {r.get("id"): i for i, r in _items(d, "map_rules")}
+    rules = {
+        rid
+        for rid, r in A.map_rules.items()
+        if r.get("property") in ("nonzero", "image_in")
+    }
+    if not rules:
+        return []
+    try:
+        table = A.resolve(A.base_candidates())
+        edges = A.edges()
+    except (ExprError, KeyError, ValueError) as ex:
+        return [Finding("E050", f"map rule evaluation failed: {ex}")]
+    found: dict[str, Finding] = {}
+
+    def report(rid: str, code: str, msg: str, *extra: str | int) -> None:
+        found.setdefault(
+            rid, Finding(code, msg, ("map_rules", idx[rid], *extra))
+        )
+
+    for ed in edges:
+        mine = [
+            p
+            for p in ed["props"]
+            if p["by"] in rules and not p.get("qualifier")
+        ]
+        if not mine:
+            continue
+        (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+        FK, TK = KINDS[A.kind(ed["from"])], KINDS[A.kind(ed["to"])]
+        where = f"{FK.group_tex(t0, s0)} → {TK.group_tex(t1, s1)}"
+        for p in mine:
+            if p["property"] == "image_in" and p["multiple"] < 1:
+                report(
+                    p["by"],
+                    "E050",
+                    f"multiple {p['multiple']} < 1 at {where}",
+                    "image_in",
+                    "multiple",
+                )
+        for base in ed["bases"]:
+            tb = base if ed["to_base"] == "same" else ed["to_base"]
+            a = _concrete_nf(
+                A, A.group_value(table, ed["from"], cell_key(t0, s0), base)
+            )
+            b = _concrete_nf(
+                A, A.group_value(table, ed["to"], cell_key(t1, s1), tb)
+            )
+            here = [p for p in mine if p["base"] in A.ancestors(base)]
+            others = [
+                p
+                for p in ed["props"]
+                if not p.get("qualifier") and p["base"] in A.ancestors(base)
+            ]
+            for p in here:
+                if p["property"] == "nonzero":
+                    if (a is not None and a.zero) or (b is not None and b.zero):
+                        report(
+                            p["by"],
+                            "E085",
+                            f"the map is nonzero, but a group is 0 at {where}",
+                        )
+                    zero = [o["by"] for o in others if o["property"] == "zero"]
+                    if zero:
+                        report(
+                            p["by"],
+                            "E085",
+                            f"the map is nonzero, but {zero[0]!r} says it is zero at {where}",
+                        )
+                    continue
+                if b is not None and b != T.NF(rank=1):
+                    report(
+                        p["by"],
+                        "W086",
+                        f"image in {p['multiple']}·B for B = {T.nf_plain(b)}, not ℤ, at {where}",
+                    )
+                onto = [
+                    o["by"]
+                    for o in others
+                    if o["property"]
+                    in ("iso", "surjective", "split_surjective")
+                ]
+                if p["multiple"] > 1 and onto and b is not None and not b.zero:
+                    report(
+                        p["by"],
+                        "E085",
+                        f"the image lies in {p['multiple']}·B, but {onto[0]!r} says the map is onto "
+                        f"B = {T.nf_plain(b)} at {where}",
+                    )
+    return list(found.values())
 
 
 def check_maps_agree(A: Atlas) -> list[Finding]:

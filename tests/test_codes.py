@@ -336,6 +336,46 @@ def m_e084(d: dict[str, Any]) -> None:
     d["map_rules"][0]["property"] = "completion"  # `st` is a suspension
 
 
+def stable_cell(d: dict[str, Any], k: int, plain: str, latex: str) -> None:
+    d["tables"].append(
+        {
+            **d["tables"][0],
+            "id": "stable",
+            "atlas": "cls",
+            "cells": [
+                {"source": {"k": k}, "value": {"latex": latex, "plain": plain}}
+            ],
+        }
+    )
+
+
+def m_e085(d: dict[str, Any]) -> None:
+    # a nonzero suspension into a stem that is 0
+    d["map_rules"].append(
+        {
+            **d["map_rules"][0],
+            "id": "nz",
+            "where": "k == -1",
+            "property": "nonzero",
+        }
+    )
+    stable_cell(d, -1, "0", "0")
+
+
+def m_w086(d: dict[str, Any]) -> None:
+    # an image in 2·B for B = Z/2
+    d["map_rules"].append(
+        {
+            **d["map_rules"][0],
+            "id": "img",
+            "where": "n == 1 and i == 2",
+            "property": "image_in",
+            "image_in": {"multiple": 2},
+        }
+    )
+    stable_cell(d, 1, "Z/2", "\\mathbb{Z}/2")
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

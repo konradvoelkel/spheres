@@ -920,6 +920,40 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
   Two explicit values on one cell and base are a conflict (E060) only when their localizations agree.
 
+### 13.12 Map rules that constrain without an isomorphism (2026-12-04)
+
+Some results (Landweber's on the $C_2$-equivariant forgetful and fixed-point maps, as the literature lane reports them)
+say of a map only that it is nonzero, or that its image is divisible: two more map-rule properties. The example shows
+the shape only; its regions and multiples are not checked against the paper.
+
+```yaml
+- id: landweber_forgetful_nonzero
+  title: The forgetful map on the coweight-zero stems is nonzero
+  map: underlying_c2_stable
+  where: s == w and (s % 8 == 1 or s % 8 == 2 or s % 8 == 3 or s % 8 == 7)
+  property: nonzero
+  ...
+- id: landweber_fixed_point_image
+  title: The fixed-point degree is a multiple of b_n
+  map: fixed_points_c2_stable
+  where: s == w and s > 0
+  property: image_in
+  image_in: {multiple: 'landweber_b(s)'}   # an integer or an expression in the source coordinates
+  ...
+```
+
+- `nonzero`: the map is not zero on any cell of the region. `image_in: {multiple: n}`: its image lies in $n\cdot B$,
+  $B$ the target group ($n\mathbb{Z}$ for $B=\mathbb{Z}$); $n$ is evaluated per cell and recorded on the edge.
+- Neither carries a value: transport uses only `iso` and `completion`.
+- Checks, one finding per map rule: **E085** a nonzero map whose source or target is $0$ there, or that an entry's
+  implication calls `zero`; an `image_in` with $n>1$ on an edge where an unqualified `iso`, `surjective` or
+  `split_surjective` holds onto a nonzero target. **W086** an `image_in` whose target is known and is not $\mathbb{Z}$.
+  **E050** `image_in` missing or on another property, a multiple that does not compile or is below 1 in the region.
+  Localized values are not used (a group that vanishes after completion need not vanish).
+- Shown on `/maps/` (property and $n$), in the drawer ("image in 16ℤ by …") and on entry pages. Lean (`Maps.lean`):
+  `AtlasMap … ≠ 0` and `∀ x : A, ∃ y : B, AtlasMap … x = (n : ℤ) • y`; a multiple with a function (`landweber_b`) has
+  no Lean rendering yet (skip category `expression`).
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -1222,6 +1256,7 @@ W066 values incomparable (normal forms differ only in opaque parts); W067 value 
 (no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
 map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11). E069: a value breaks an exponent
 rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
+E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 
 ### 15.8 Order (milestones M5–M9)
 

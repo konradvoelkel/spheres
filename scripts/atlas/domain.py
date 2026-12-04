@@ -172,6 +172,15 @@ class MapRule:
     status: str
     verification: Verification
     citations: tuple[Citation, ...]
+    title: str = ""
+    # property image_in: the image lies in multiple · target (an int or an expression, SPEC §13.12)
+    multiple: int | str | None = None
+
+    def __post_init__(self) -> None:
+        _inv(
+            (self.property == "image_in") == (self.multiple is not None),
+            f"{self.id}: image_in iff a multiple",
+        )
 
 
 @dataclass(frozen=True)
@@ -436,6 +445,8 @@ def build(plain: Mapping[str, Any]) -> Domain:
             m["status"],
             _verification(m["verification"]),
             _cites(m.get("citations")),
+            str(m.get("title") or ""),
+            (m.get("image_in") or {}).get("multiple"),
         )
         for m in plain.get("map_rules") or []
     ]

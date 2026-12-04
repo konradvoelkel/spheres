@@ -18,7 +18,7 @@ from typing import Any
 import deal
 
 from . import terms as T
-from .expr import compile_expr
+from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
 # announced: stated without proof (SPEC §2.2.1); weaker than proved, stronger than conditional
@@ -222,6 +222,8 @@ class Candidate:
         d = asdict(self)
         d.pop("specificity", None)
         d.pop("term", None)
+        if d.get("bounds") is None:
+            d.pop("bounds", None)
         return d
 
 
@@ -808,6 +810,22 @@ class Atlas:
         """Level used on each side: realizations compare groups, i.e. sections."""
         return "sections", "sections"
 
+    @staticmethod
+    def _multiple(
+        r: dict[str, Any], kind: str, c: dict[str, int]
+    ) -> dict[str, int]:
+        """{multiple: n} for a map rule `image_in` at a cell (the image lies in n · target, SPEC
+        §13.12), 0 where n cannot be evaluated (the validator reports it); {} for the others."""
+        if r["property"] != "image_in":
+            return {}
+        try:
+            n = compile_expr(
+                r["image_in"]["multiple"], KINDS[kind].vanishing_names
+            )(c)
+        except ExprError:
+            return {"multiple": 0}
+        return {"multiple": int(n)}
+
     def edges(self) -> list[dict[str, Any]]:
         """Every map edge between two windowed cells, with the properties recorded for it."""
         out = []
@@ -832,6 +850,7 @@ class Atlas:
                                 "status": r["status"],
                                 "base": r["base"]["id"],
                                 "verification": r["verification"]["level"],
+                                **self._multiple(r, fk, c),
                             }
                         )
                 for e in self.active_entries():

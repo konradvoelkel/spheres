@@ -53,7 +53,9 @@ const LEAN_BY = byItem(LN);
 const STATUS_LABEL = { proved: "proved", announced: "announced", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked", expert_reviewed: "expert reviewed" };
 const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", split_surjective: "split surjective",
-  nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)" };
+  nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)", image_in: "image in n·ℤ" };
+/** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
+const propLabel = (p) => (p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property]);
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
@@ -242,7 +244,7 @@ function itemLink(id) {
 }
 function propsText(props) {
   if (!props || !props.length) return "nothing recorded about the map";
-  return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
+  return props.map((p) => `${esc(propLabel(p))}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
 }
 
 // ---------- contributions and expert votes (SPEC §14) ----------
@@ -487,7 +489,7 @@ function explorerBody(a, pg, isIndex, home = false) {
       to: l.atlas, r: MAP_RANK(l.map), ab: l.dir === "out" ? l.at_base || null : null, ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
       pv: PREVIEW_XY.get(`${l.atlas}#${tid}`) || null,
       // [what is known, by which item]: app.js names the item by its title (D.items), the id only in the tooltip
-      props: (l.props || []).map((p) => [`${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
+      props: (l.props || []).map((p) => [`${propLabel(p)}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
     });
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
     const g = {};
@@ -848,7 +850,7 @@ page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
 

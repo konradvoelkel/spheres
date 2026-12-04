@@ -1,0 +1,148 @@
+"""Map rules `nonzero` and `image_in` (SPEC §13.12): checks, edges and Lean."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from atlas import domain
+from atlas import lean as L
+from atlas.model import Atlas
+from conftest import CHECKED, ValidateCodes, minimal
+
+
+def map_rule(prop: str, where: str, **kw: Any) -> dict[str, Any]:
+    r = {
+        "id": f"st_{prop}",
+        "title": f"Suspension, {prop}",
+        "map": "st",
+        "where": where,
+        "property": prop,
+        "base": {"id": "integral"},
+        "status": "proved",
+        "statement": "s",
+        "citations": [{"ref": "Ref1", "locator": "Cor 2.3"}],
+        "verification": dict(CHECKED),
+        "added": "2026-12-04",
+    }
+    r.update(kw)
+    return r
+
+
+def stable_values(d: dict[str, Any], **cells: str) -> None:
+    """A table of the classical stable atlas: k<n> = plain."""
+    d["tables"].append(
+        {
+            **d["tables"][0],
+            "id": "stable",
+            "atlas": "cls",
+            "cells": [
+                {
+                    "source": {"k": int(k[1:].replace("m", "-"))},
+                    "value": {
+                        "latex": v.replace("Z", "\\mathbb{Z}"),
+                        "plain": v,
+                    },
+                }
+                for k, v in cells.items()
+            ],
+        }
+    )
+
+
+def test_nonzero_map_between_nonzero_groups_is_clean(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["map_rules"].append(map_rule("nonzero", "k == 1"))
+    assert validate_codes(d) == []
+    eds = [ed for ed in Atlas(d).edges() if ed["source_cell"][1] == {"i": 5}]
+    assert any(p["property"] == "nonzero" for ed in eds for p in ed["props"])
+
+
+def test_nonzero_map_into_zero(validate_codes: ValidateCodes) -> None:
+    d = minimal()
+    d["map_rules"].append(map_rule("nonzero", "k == -1"))
+    stable_values(d, km1="0")
+    assert "E085" in validate_codes(d)
+
+
+def test_nonzero_map_said_to_be_zero_by_an_entry(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["map_rules"].append(map_rule("nonzero", "n == 3 and i == 3"))
+    d["entries"].append(
+        {
+            **d["entries"][0],
+            "id": "cl_pi3_s3",
+            "atlas": "cl",
+            "target": {"n": 3},
+            "source": {"i": 3},
+            "base": {"id": "integral"},
+            "value": {"latex": "\\mathbb{Z}", "plain": "Z"},
+            "implications": [{"via": "st", "property": "zero"}],
+            "lean": {"status": "none"},
+        }
+    )
+    d["tables"][0]["cells"].pop(0)
+    assert "E085" in validate_codes(d)
+
+
+@pytest.mark.parametrize(
+    ("multiple", "where", "stable", "code"),
+    [
+        (2, "n == 1 and i == 1", {"k0": "Z"}, None),
+        ("landweber_b(n)", "n == 1 and i == 1", {"k0": "Z"}, None),
+        ("n - 2", "n == 1 and i == 1", {"k0": "Z"}, "E050"),
+        (2, "n == 1 and i == 2", {"k1": "Z/2"}, "W086"),
+        # freud says the suspension is an isomorphism onto Z at k = 0, n >= 2
+        (2, "k == 0 and n >= 2", {"k0": "Z"}, "E085"),
+        (1, "k == 0 and n >= 2", {"k0": "Z"}, None),
+    ],
+)
+def test_image_in(
+    multiple: int | str,
+    where: str,
+    stable: dict[str, str],
+    code: str | None,
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["map_rules"].append(
+        map_rule("image_in", where, image_in={"multiple": multiple})
+    )
+    stable_values(d, **stable)
+    codes = validate_codes(d)
+    assert codes == ([code] if code else []), codes
+
+
+@pytest.mark.parametrize("extra", [{"image_in": {"multiple": 2}}, {}])
+def test_image_in_field_goes_with_the_property(
+    extra: dict[str, Any], validate_codes: ValidateCodes
+) -> None:
+    d = minimal()
+    r = map_rule("nonzero" if extra else "image_in", "k == 1", **extra)
+    d["map_rules"].append(r)
+    assert "E050" in validate_codes(d)
+
+
+def test_lean_statements() -> None:
+    d = minimal()
+    d["map_rules"] += [
+        map_rule("nonzero", "k == 1"),
+        map_rule("image_in", "n == 1", image_in={"multiple": "2 * n"}),
+        map_rule(
+            "image_in",
+            "n == 1",
+            id="st_landweber",
+            image_in={"multiple": "landweber_b(n)"},
+        ),
+    ]
+    out, skipped = L.inventory(domain.build(d), d)
+    st = {b.key: b.statement for b in out}
+    assert st["st_nonzero"].endswith(") ≠ 0")
+    assert st["st_image_in"].startswith("∀ x : ")
+    assert st["st_image_in"].endswith("x = (2 * n : ℤ) • y")
+    (sk,) = [s for s in skipped if s.item == "st_landweber"]
+    assert sk.category == "expression"

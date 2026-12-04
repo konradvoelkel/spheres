@@ -902,6 +902,9 @@ PROPERTY = {
     "injective": "Function.Injective ({f})",
     "surjective": "Function.Surjective ({f})",
     "split_surjective": "∃ g : {b} →+ {a}, ({f}).comp g = AddMonoidHom.id _",
+    "nonzero": "({f}) ≠ 0",
+    # the image lies in n · B (SPEC §13.12)
+    "image_in": "∀ x : {a}, ∃ y : {b}, ({f}) x = ({n} : ℤ) • y",
     # the map induces A ⊗ ℤ_ℓ ≅ B
     "completion": (
         "∃ e : TensorProduct ℤ ({a}) ℤ_[{ell}] ≃+ {b}, "
@@ -976,7 +979,8 @@ def map_rule_block(
 
     b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
     f = f'AtlasMap "{m.id}" ({a}) ({b})'
-    stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell)
+    n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
+    stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     doc = _doc(
         "map rule",
         mr.id,

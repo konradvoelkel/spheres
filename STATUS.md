@@ -24,6 +24,7 @@
 - Exponent rules (`kind: exponent`, SPEC §2.4.1): E069 against entries, tables and families; drawer and rule page; no Lean; expressions gain `//` and `adams_m`, `landweber_b`. Checked by `tests/test_exponent.py`, a scratch build with Selick and Cohen–Moore–Neisendorfer rules (the Toda tables satisfy both).
 - Status `announced` (SPEC §2.2.1): between proved and conditional; may stand beside a proved value on its cell (W043 if they differ), which the resolver prefers; `✓*`, badge, legend, filter, contribution form, conventions. Checked by `tests/test_announced.py`.
 - Templated bounds for families (SPEC §2.3.1): `@{expr}` in `value.bounds`, filled per cell, in the drawer ("Known"), on family and table pages. Checked by `tests/test_family_bounds.py` and a scratch build with an Adams image-of-J family.
+- Map-rule properties `nonzero` and `image_in: {multiple}` (SPEC §13.12): E085, W086, E050; `/maps/`, drawer, Lean (`≠ 0`, `(n : ℤ) • y`, not yet type-checked by `lake build`: no data uses them). Checked by `tests/test_map_constraints.py`.
 
 ## Not done / not checked
 

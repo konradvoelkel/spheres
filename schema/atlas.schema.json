@@ -1908,15 +1908,34 @@
             "injective",
             "surjective",
             "split_surjective",
-            "completion"
+            "completion",
+            "nonzero",
+            "image_in"
           ],
-          "description": "`completion`: the target cell is the source cell's group tensored with the ℓ-adic integers (a map into the étale atlas); values are completed forward."
+          "description": "`completion`: the target cell is the source cell's group tensored with the ℓ-adic integers (a map into the étale atlas); values are completed forward. `nonzero`: the map is not the zero map on any cell of the region. `image_in`: the image lies in n times the target group (n·ℤ for a target ℤ), n given by `image_in.multiple` (SPEC §13.12)."
         },
         "qualifier": {
           "type": [
             "string",
             "null"
           ]
+        },
+        "image_in": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "multiple"
+          ],
+          "description": "With property image_in: the image of the map on each cell of the region lies in multiple · B, B the target group.",
+          "properties": {
+            "multiple": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "A positive integer or an expression in the coordinates of the map's source atlas (as `where`), e.g. 'landweber_b(s)'."
+            }
+          }
         }
       }
     },
