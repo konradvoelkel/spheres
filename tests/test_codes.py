@@ -376,6 +376,34 @@ def m_w086(d: dict[str, Any]) -> None:
     stable_cell(d, 1, "Z/2", "\\mathbb{Z}/2")
 
 
+def m_w087(d: dict[str, Any]) -> None:
+    # a problem whose history goes back in time
+    d["problems"] = [
+        {
+            "id": "pb",
+            "title": "a problem",
+            "status": "refuted",
+            "statement": "s",
+            "history": [
+                {
+                    "date": 2023,
+                    "event": "refuted",
+                    "ref": "Ref1",
+                    "locator": "Thm A",
+                },
+                {
+                    "date": "1984-07",
+                    "event": "stated",
+                    "ref": "Ref1",
+                    "locator": "10.5",
+                },
+            ],
+            "about": [{"atlas": "cls"}],
+            "verification": {"level": "unverified"},
+        }
+    ]
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

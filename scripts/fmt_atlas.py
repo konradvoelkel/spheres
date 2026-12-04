@@ -36,6 +36,7 @@ TOP = [
     "tables",
     "entries",
     "notes",
+    "problems",
 ]
 COMMON = [
     "id",
@@ -93,6 +94,16 @@ ORDERS = {
         "about",
         "citations",
         "verification",
+    ],
+    "problems": [
+        "id",
+        "title",
+        "status",
+        "statement",
+        "history",
+        "about",
+        "verification",
+        "added",
     ],
     "references": [
         "id",

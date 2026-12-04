@@ -959,6 +959,37 @@ the shape only; its regions and multiples are not checked against the paper.
   `AtlasMap … ≠ 0` and `∀ x : A, ∃ y : B, AtlasMap … x = (n : ℤ) • y`; a multiple with a function (`landweber_b`) has
   no Lean rendering yet (skip category `expression`).
 
+### 13.13 Problems with a history (2026-12-04)
+
+The telescope conjecture, the nilpotence conjectures and the Kervaire invariant problem have no cell, and most of them
+are no longer open; as notes on cells they had no status and no history. A top-level collection `problems`:
+
+```yaml
+problems:
+  - id: telescope_conjecture
+    title: Ravenel's telescope conjecture
+    status: refuted                     # open | proved | refuted | partly
+    statement: >-
+      For a finite p-local complex of type n with a v_n-self-map, the telescope has the Bousfield class of K(n).
+    history:                            # oldest first; each step with a located source
+      - {date: 1984, event: stated, ref: Ravenel1984, locator: '10.5 (p. 404)'}
+      - {date: 1984, event: 'true for n = 1', ref: Ravenel1984, locator: 'Theorem 10.12 (p. 409)'}
+      - {date: '2023-10', event: 'false for every prime and every n ≥ 2', ref: BurklundHahnLevySchlank2023, locator: 'Theorem A'}
+    about: [{atlas: classical_stable}, {atlas: classical_stable, source: {k: 126}}]   # atlases or cells
+    verification: {level: unverified}
+    added: '2026-12-04'
+```
+
+- `status` is the problem's own (`partly`: settled in some cases, e.g. some primes or heights, open in others), not
+  the five statuses of values. `date` is a year (integer) or `YYYY`, `YYYY-MM`, `YYYY-MM-DD`. `second_hand: true`
+  marks a step known only from `ref`, which reports it (the original not read).
+- Ids share one namespace with the other items (E020). Checks: E014 unknown reference in a step, E023/E025 `about`,
+  E045 verification, E046 the statement at most 160 words and briefly quoted (as notes), **W087** steps not in the
+  order of time. No Lean, no values, no transport.
+- `/open/` lists them first ("Problems and their history": status, statement, steps with sources, links to the atlases
+  and cells); the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
+  under "Cited by". Contributions may add or replace them (`collection: problems`).
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -1262,6 +1293,7 @@ W066 values incomparable (normal forms differ only in opaque parts); W067 value 
 map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11). E069: a value breaks an exponent
 rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
+W087: the history of a problem not in the order of time (§13.13).
 
 ### 15.8 Order (milestones M5–M9)
 

@@ -484,6 +484,7 @@ def build(
         "tables": tables,
         "entries": entries,
         "notes": plain.get("notes") or [],
+        "problems": plain.get("problems") or [],
         "open_cells": open_cells,
         "lean_targets": dict(
             sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))

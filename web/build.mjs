@@ -239,6 +239,8 @@ function techList(ts) {
 function itemLink(id) {
   const [, it] = kindOf(id);
   const n = NOTES_BY_ID[id];
+  const pb = !it && !n && PROBLEMS_BY_ID[id];
+  if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
@@ -423,6 +425,38 @@ function noteTemplate(id) {
     `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
 }
 
+// ---------- problems (SPEC §13.13): no cell of their own, a dated history; on /open/ and in the drawer ----------
+const PROBLEMS = B.problems || [];
+const PROBLEMS_BY_ID = byId(PROBLEMS);
+const PROBLEM_LABEL = { open: "open", proved: "proved", refuted: "refuted", partly: "partly settled" };
+const PROBLEM_CLASS = { open: "open_unknown", proved: "proved", refuted: "refuted", partly: "conditional" };
+const problemBadge = (s) => `<span class="badge ${PROBLEM_CLASS[s]}">${PROBLEM_LABEL[s]}</span>`;
+const problemUrl = (id) => `/open/#problem-${id}`;
+// Only the cells an `about` names show the problem in their drawer; a whole atlas is named on /open/ alone.
+const problemsFor = (atlas, target, source) => PROBLEMS.filter((p) => p.about.some((c) => c.atlas === atlas && c.source
+  && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target)))).map((p) => p.id);
+function historyList(p) {
+  return `<ol class="history">${p.history.map((h) => `<li><strong>${esc(String(h.date))}</strong> ${inline(h.event, p.id)} — ` +
+    `<a href="/refs/#ref-${esc(h.ref)}">${esc(shortRef(refs[h.ref]))}</a>, ${esc(h.locator)}` +
+    `${h.second_hand ? ` <span class="legend">(as reported there; the original not read)</span>` : ""}` +
+    `${h.note ? ` — ${inline(h.note, p.id)}` : ""}</li>`).join("")}</ol>`;
+}
+function aboutLinks(p) {
+  return p.about.map((c) => {
+    if (!c.source) return `<a href="${atlasPath(c.atlas)}">${inline(atlases[c.atlas].label, c.atlas)}</a>`;
+    const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((pg) => sameIdx(pg.target, c.target))?.key : null;
+    return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([k, x]) => `${k} = ${x}`).join(", "))}</a> ` +
+      `<span class="legend">in ${esc(plainLabel(atlases[c.atlas].label))}</span>`;
+  }).join(", ");
+}
+function problemTemplate(id) {
+  const p = PROBLEMS_BY_ID[id];
+  const [first] = splitFirstSentence(p.statement);
+  return `<template id="note-${id}" data-kind="problem"><details class="note"><summary><strong>${inline(p.title, p.id)}</strong> ` +
+    `${problemBadge(p.status)} ${verifBadge(p.verification)}<span class="note-first">${inline(first, p.id)}</span></summary>` +
+    `${historyList(p)}<p><a href="${problemUrl(id)}">All problems →</a></p></details></template>`;
+}
+
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
   const rows = links.map((l) => {
@@ -502,7 +536,7 @@ function explorerBody(a, pg, isIndex, home = false) {
         g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
       }
     }
-    const n = notesFor(a.id, c.target, c.source);
+    const n = [...notesFor(a.id, c.target, c.source), ...problemsFor(a.id, c.target, c.source)];
     n.forEach((id) => usedNotes.add(id));
     // What a rule says about the cell without giving a value (an exponent, SPEC §2.4.1): [rule, text, status, bases].
     const x = (c.constraints || []).map((k) => { used.add(k.rule); return [k.rule, k.text, k.status, k.bases]; });
@@ -608,7 +642,7 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}
-${[...usedNotes].sort().map(noteTemplate).join("\n")}`;
+${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n")}`;
 }
 
 // Where an atlas's landing page points its canonical (a paged atlas: its default sphere).
@@ -869,7 +903,10 @@ for (const c of B.open_cells) {
 const statusAfter = (it) => (plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status]) ? "" : ` ${statusBadge(it.status)}`);
 page("/open/", {
   title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
-  body: `<h1>Open problems</h1><p class="lede">Conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
+  body: `<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
+${PROBLEMS.length ? `<h2>Problems and their history</h2><p>Problems of the field that have no cell of their own, open or settled, with the steps that settled them.</p>` +
+  PROBLEMS.map((p) => `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
+    `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
 <h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
 <h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Bases</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
     `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
@@ -994,6 +1031,7 @@ for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
 }
 for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
+for (const p of PROBLEMS) noteCite(p.history, p.id);
 // Sort keys of the reference list: first author's surname (last word, accents dropped), year, number of citing items.
 // The page is built newest first; app.js re-sorts on the buttons (alphabetical, most cited).
 const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -1004,7 +1042,7 @@ page("/refs/", {
   body: `<h1>References</h1><p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
     `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
     `<ol id="reflist">${refsNewest.map((r) => {
-    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
+    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
       `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;

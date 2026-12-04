@@ -64,7 +64,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
 def check_ids(d: dict[str, Any]) -> list[Finding]:
     out: list[Finding] = []
     seen: dict[str, str] = {}
-    for key in (*ITEM_LISTS, "map_rules", "notes"):
+    for key in (*ITEM_LISTS, "map_rules", "notes", "problems"):
         for i, it in _items(d, key):
             iid = str(it.get("id"))
             if iid in seen:
@@ -412,6 +412,61 @@ def _keys(
     return out
 
 
+def _date_key(d: Any) -> tuple[int, ...]:
+    """1984, '1984', '1984-07' and '1984-07-02' in the order of time (a year before its months)."""
+    return tuple(int(x) for x in str(d).split("-") if x.isdigit())
+
+
+def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> list[Finding]:
+    """A problem (SPEC §13.13): known references (E014), atlases and cell keys of `about` (E023,
+    E025), verification (E045), a short statement with located steps (E046), steps in the order of
+    time (W087)."""
+    out: list[Finding] = []
+    hist = pr.get("history") or []
+    for j, h in enumerate(hist):
+        if h.get("ref") not in A.references:
+            out.append(
+                Finding(
+                    "E014",
+                    f"unknown reference {h.get('ref')!r}",
+                    P + ("history", j, "ref"),
+                )
+            )
+    out += _verification(pr.get("verification") or {}, P + ("verification",))
+    out += [
+        Finding(f.code, f.message, P + ("history",) + f.path[len(P) + 1 :])
+        if f.path[len(P) : len(P) + 1] == ("citations",)
+        else Finding(f.code, f.message, P + ("statement",))
+        for f in _summary(
+            {"text": pr.get("statement") or "", "citations": hist},
+            P,
+            NOTE_WORDS,
+        )
+    ]
+    for j in range(1, len(hist)):
+        a, b = hist[j - 1].get("date"), hist[j].get("date")
+        if _date_key(b) < _date_key(a):
+            out.append(
+                Finding(
+                    "W087",
+                    f"step {j} ({b}) comes before step {j - 1} ({a}) in time",
+                    P + ("history", j, "date"),
+                )
+            )
+    for j, c in enumerate(pr.get("about") or []):
+        if c.get("atlas") not in A.atlases:
+            out.append(
+                Finding(
+                    "E023",
+                    f"unknown atlas {c.get('atlas')!r}",
+                    P + ("about", j, "atlas"),
+                )
+            )
+        elif "source" in c or "target" in c:
+            out += _keys(A, c["atlas"], c, P + ("about", j))
+    return out
+
+
 def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for key in ITEM_LISTS:
@@ -545,6 +600,8 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 )
             else:
                 out += _keys(A, c["atlas"], c, P + ("about", j))
+    for i, pr in _items(d, "problems"):
+        out += _problem(A, pr, ("problems", i))
     for i, r in _items(d, "map_rules"):
         P = ("map_rules", i)
         if r.get("map") not in A.maps:

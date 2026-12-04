@@ -7,6 +7,7 @@
 - Templated bounds (SPEC §2.3.1): a family's `bounds` may use `@{expr}` in its parameters, e.g. `contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']`, so Adams' image of $J$ can be one family for all stems instead of a table per window. Bounds of entries, table cells and families now show in the drawer ("Known") and on table and family pages.
 - Map-rule properties `nonzero` and `image_in: {multiple: n}` (SPEC §13.12), for Landweber's forgetful and fixed-point maps: a nonzero map into a 0 group, or an image in $n\cdot B$ ($n>1$) of a map that is also onto $B$, is an error (**E085**); an `image_in` on a target that is not $\mathbb{Z}$ is **W086**. Shown on `/maps/` and in the drawer; in Lean `AtlasMap … ≠ 0` and `AtlasMap … x = (n : ℤ) • y`.
 - A family is compared with a localized entry or table cell only after localizing (SPEC §13.11): no **E062** for an open integral family against a 5-primary $0$; the cases are now tests.
+- Problems without a cell (SPEC §13.13): a collection `problems` with status (open, proved, refuted, partly), a dated history whose steps cite located sources, and the atlases or cells it bears on. Listed first on `/open/` ("Problems and their history"), shown in the drawer of the cells named; **W087** for a history out of time order.
 
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 
