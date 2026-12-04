@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Group.Equiv.Defs
 import Mathlib.FieldTheory.Perfect
 import Mathlib.Data.ZMod.Defs
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 
 /-!
