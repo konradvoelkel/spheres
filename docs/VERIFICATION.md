@@ -860,3 +860,21 @@ Not entered: the completed groups at cells with integral values over ℝ (above)
 stems $\ge7$ (outside the display window); the presentations of $\Pi_1$, $\Pi_2$ and the ring $\Pi_0$ as such (no place in the
 schema; quoted in the table's statement and citations); the Ext computations of §§3–6 and Figures 1–3; Remark 8.10; Morel's
 vanishing $\hat\pi_{s,w}=0$ for $s<w$ quoted in §1 (already the rule `motivic_stable_vanishing`).
+
+| Ormsby–Østvær, stable motivic $\pi_1$ of low-dimensional fields (arXiv 1310.2970v2) | pp. 2, 5–6 (notation); Definition 1.1 (p. 3) | $\pi_{m+n\alpha}=[S^{m+n\alpha},-]$, $S^{m+n\alpha}=(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$, so the atlas's $\pi_{m+n,n}$; low-dimensional means $\operatorname{cd}k\le2$; $p$ the exponential characteristic, $\mathbb{S}[1/p]$ | all `*_low_dim`, `oo_*`, `ormsby_ostvaer_*` |
+| OØ v2 | Main Theorem (p. 3); Theorem 7.1 (p. 23) | $\operatorname{cd}k\le2$, $p\ne2,3$: $0\to K^M_2/24\to\pi_1\mathbb{S}[1/p]\to K^M_1/2\oplus\mathbb{Z}/2\to0$, kernel the $K^{MW}_2$-multiples of $\nu$, $\langle u\rangle\eta_s\mapsto([u],1)$; "in general, the sequence does not split"; $p=3$: $K^M_2/8$; $p=2$: $\pi_1\mathbb{S}[1/2]\cong K^M_2/3$ | `motivic_stable_pi_1_0_low_dim` |
+| OØ v2 | Example 1.2, first and second items (p. 4) | algebraically closed, $p\ne2$: $\pi_1\mathbb{S}[1/p]\cong\mathbb{Z}/2\{\eta_s\}$; finite field, $p\ne2$: $\mathbb{Z}/2\oplus\mathbb{Z}/2$ | `motivic_stable_pi_1_0_alg_closed`, `ormsby_ostvaer_finite_field_first_stem` |
+| OØ v2 | §8 introduction (p. 24) | §8 has "much less detail" and is "a roadmap for verifying these calculations" | every §8 item (noted) |
+| OØ v2 | §8.1 (pp. 24–25); §8.9 (p. 27) | $\pi_{1+n\alpha}\mathbb{S}[1/p]=0$ for $n\ge3$ and for $n<-4$ | `oo_low_dim_first_stem_vanishing` |
+| OØ v2 | Remark 8.1, (10) (p. 25) | $\pi_{2+n\alpha}\mathbb{S}[1/p]=0$ for $n\ge5$ over a low-dimensional field | `oo_low_dim_second_stem_vanishing` |
+| OØ v2 | §8.2, §8.3, §8.4 (p. 25) | $\pi_{1+2\alpha}\mathbb{S}[1/p]\cong\mathbb{Z}/24\{\nu\}$; $\pi_{1+\alpha}\mathbb{S}[1/p]\cong K^M_1/24\{\nu\}\oplus\mathbb{Z}/2\{\eta\eta_s\}$; $\pi_{1-\alpha}\mathbb{S}[1/p]\cong K^M_2/2\oplus K^M_1/2$ | `motivic_stable_pi_3_2_low_dim`, `motivic_stable_pi_2_1_low_dim`, `motivic_stable_pi_0_m1_low_dim` |
+| OØ v2 | §8.10 (p. 27), display | finite field, $p\ne2$: $\pi_{1+n\alpha}\mathbb{S}[1/p]$ is $0$ ($n\ge3$), $\mathbb{Z}/24$ ($n=2$), $k^\times/24\oplus\mathbb{Z}/2$ ($n=1$), $\mathbb{Z}/2\oplus\mathbb{Z}/2$ ($n=0$), $k^\times/2$ ($n=-1$), $0$ ($n\le-2$) | `ormsby_ostvaer_finite_field_first_stem` |
+
+Not entered from Ormsby–Østvær: the case $p=2$ of Theorem 7.1 ($\pi_{1,0}\mathbb{1}[1/2]\cong K^M_2/3$; the atlas cannot mark a
+value as "2 inverted", and `rondigs_char2_first_stem` already records the odd part $K^M_{2-n}/3$ in characteristic 2);
+the extension formula $[u]\eta\eta_s+[v]\eta\eta_s=[uv]\eta\eta_s-12[u,v]\nu$ and Proposition 5.5 ($12\nu=\eta^2\eta_s$
+2-adically; relations, kept in the statement only); the $\ell$-complete groups (Theorems 4.1, 4.2, 5.13; no completed cells);
+the motivic Adams–Novikov $E_2$-term and $BP$ coefficients (Theorems 3.1, 3.4, Corollaries 2.5, 2.6); the rational groups
+(Theorem 6.2, Propositions 6.5, 6.6; no rational cells); the exact sequences in weights $-2,-3,-4$ (§§8.5–8.8: not values);
+the local fields, $\mathbb{F}(T)$ and nonreal number fields of Example 1.2 (no such bases; the general entry
+`motivic_stable_pi_1_0_low_dim` covers them in its statement).

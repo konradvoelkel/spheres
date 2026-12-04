@@ -22,6 +22,7 @@
   among them $\hat\pi_{7,4}=\mathbb{Z}/32\oplus(\mathbb{Z}/4)^2$ ($\sigma$ of order 32) and $\hat\pi_{3,0}=(\mathbb{Z}/8)^3$; 9
   negative-stem cells deduced from their Ext tables, unverified (`dugger_isaksen_r_motivic_negative_stems`); new technique
   `rho_bockstein_spectral_sequence`.
+- Ormsby–Østvær, *Stable motivic π₁ of low-dimensional fields* (Adv. Math. 2014, arXiv 1310.2970v2): the first Milnor–Witt stem over fields of cohomological dimension ≤ 2 (new requirement `cd_le_2`): $\pi_{1,0}$ as an extension of $K^M_1/2\oplus\mathbb{Z}/2$ by $K^M_2/24$, $\pi_{2,1}$, $\pi_{3,2}$, $\pi_{0,-1}$, vanishing for $n\ge3$ and $n<-4$, the second stem's vanishing in weight ≥ 5, $\pi_{1,0}=\mathbb{Z}/2$ over algebraically closed fields, and the whole 1-line over finite fields as a table (characteristic inverted).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

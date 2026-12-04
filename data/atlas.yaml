@@ -151,6 +151,7 @@ vocabularies:
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
+    - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -1469,6 +1470,21 @@ references:
       $\sigma\in\hat\pi_{7,4}$ (Table 11): the atlas's $\pi_{s,w}$. Its Milnor–Witt degree $s-w$ is the atlas's stem
       $m$, and $\Pi_k=\bigoplus_n\hat\pi_{n+k,n}$. The groups are those of the $H\mathbb{F}_2$-nilpotent completion of the
       sphere over $\mathbb{R}$, which is its 2-completion.
+  - id: OrmsbyOstvaer2014
+    type: article
+    authors: [Kyle M. Ormsby, Paul Arne Østvær]
+    title: Stable motivic π₁ of low-dimensional fields
+    year: 2014
+    venue: Advances in Mathematics
+    volume: '265'
+    pages: 97–131
+    arxiv: '1310.2970'
+    note: >-
+      Read as arXiv v2 (14 Aug 2014); journal data from the arXiv record, the published version was not checked.
+      Its $\pi_{m+n\alpha}$ is $[S^{m+n\alpha},-]$ with $S^{m+n\alpha}=(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$
+      (pp. 2, 5–6), so the atlas's $\pi_{m+n,n}$; its $\pi_1$ is $\pi_{1,0}$. All results are for $\mathbb{1}[1/p]$, $p$ the
+      exponential characteristic, over low-dimensional fields ($\operatorname{cd}k\leq2$, Definition 1.1). Section 8
+      (nonzero weights) is, in the authors' words, a roadmap with much less detail.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3539,6 +3555,74 @@ families:
         suspension isomorphism in the range i ≤ 2n − 2 and its iteration are the atlas's reading of the EHP sequence;
         only the cells with r ≥ d − 3, where the source states surjectivity, are entered.
     added: '2026-12-04'
+  - id: oo_low_dim_first_stem_vanishing
+    atlas: motivic_stable
+    title: The first Milnor–Witt stem of a low-dimensional field vanishes in high and very negative weight
+    params: [n]
+    where: n >= 3 or n <= -5
+    source: {s: n + 1, w: n}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2$,
+      $\pi_{n+1,n}\mathbb{1}[1/p]=0$ for $n\geq3$ and for $n<-4$. For $n=-2,-3,-4$ the method gives only exact
+      sequences with rational and $\ell$-adic terms (§§8.5–8.8), except over finite fields (table
+      `ormsby_ostvaer_finite_field_first_stem`). Over a field of characteristic $p>0$, such as $\mathbb{F}_q$, the
+      values are for the sphere spectrum with $p$ inverted, $\mathbb{1}[1/p]$, as the paper states (§1, p. 1; §8).
+    sketch: >-
+      $n\geq3$: $d_2$- and $d_3$-differentials in the $2$-primary motivic Adams–Novikov spectral sequence kill the
+      $1+n\alpha$-column, and the rational group vanishes. $n<-4$: the $\ell$-adic columns vanish by low
+      dimensionality, and the rational group is $H^{-1-n}(k;\mathbb{Q}(-n))=0$.
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: '§8.1 (v2, pp. 24–25)', note: 'π_{1+nα}S[1/p] = 0 for n ≥ 3'}
+      - {ref: OrmsbyOstvaer2014, locator: '§8.9 (v2, p. 27)', note: 'π_{1+nα}S[1/p] ≅ π_{1+nα}S_Q = 0 for n < −4'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The authors call §8 a roadmap with much less detail. For n ≥ 3 this agrees with rso_first_stem_vanishing on
+        a wider base.
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
+  - id: oo_low_dim_second_stem_vanishing
+    atlas: motivic_stable
+    title: The second Milnor–Witt stem of a low-dimensional field vanishes in weight above $4$
+    params: [w]
+    where: w >= 5
+    source: {s: w + 2, w: w}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2$,
+      $\pi_{w+2,w}\mathbb{1}[1/p]=\pi_{2+w\alpha}\mathbb{1}[1/p]=0$ for $w\geq5$. Over a field of characteristic $p>0$, such as $\mathbb{F}_q$, the
+      values are for the sphere spectrum with $p$ inverted, $\mathbb{1}[1/p]$, as the paper states (§1, p. 1; §8).
+    sketch: >-
+      The differentials that kill the $1+n\alpha$-column of the $2$-primary motivic Adams–Novikov spectral sequence
+      for $n\geq3$ also kill the $2+n\alpha$-column for $n\geq5$; there are no contributions at other primes.
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Remark 8.1, (10) (v2, p. 25)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Stated in a remark with a one-paragraph argument. Agrees with rondigs_second_stem_vanishing (characteristic 0)
+        where both apply.
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -4270,6 +4354,43 @@ tables:
       kind: completion
       at: 2
       note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{R}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
+  - id: ormsby_ostvaer_finite_field_first_stem
+    atlas: motivic_stable
+    title: The first Milnor–Witt stem over a finite field
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi_{n+1,n}\mathbb{1}[1/p]$ over a finite field $k=\mathbb{F}_q$, $p\neq2$, for $-4\leq n\leq2$: $0$ for $n\leq-2$,
+      $k^\times/2$ for $n=-1$ (that is $\mathbb{Z}/2$, $q$ odd), $\mathbb{Z}/2\oplus\mathbb{Z}/2$ for $n=0$,
+      $k^\times/24\oplus\mathbb{Z}/2$ for $n=1$, $\mathbb{Z}/24$ for $n=2$; and $0$ for $n\geq3$. These are the groups of the sphere
+      spectrum with the characteristic $p$ inverted, $\pi_{n+1,n}(\mathbb{1}_{\mathbb{F}_q}[1/p])$, as the paper states (§8.10, p. 27),
+      not of $\mathbb{1}_{\mathbb{F}_q}$ itself. The vanishing for $n\geq3$ and $n\leq-5$ is the family `oo_low_dim_first_stem_vanishing`.
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: '§8.10 (v2, p. 27)', note: 'the displayed 1-line over a finite field, p ≠ 2'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Example 1.2, second item (v2, p. 4)', note: 'π_1 S[1/p] ≅ Z/2 ⊕ Z/2 (from Theorem 7.1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Values read off the rendered page 27. k^×/2 = Z/2 for q odd is the atlas's evaluation; k^×/24 is kept as
+        K^M_1/24 (cyclic of order gcd(q−1, 24)). Only n = 0 rests on the fully proved Theorem 7.1; the other weights on
+        §8, which the authors call a roadmap.
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -3, w: -4}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -2, w: -3}, value: {latex: '0', plain: '0'}}
+      - {source: {s: -1, w: -2}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 0, w: -1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {s: 1, w: 0}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {source: {s: 2, w: 1}, value: {latex: '\KM_1/24\oplus\mathbb{Z}/2', plain: 'K^M_1/24 + Z/2'}}
+      - {source: {s: 3, w: 2}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+    localization: {kind: inversion, at: char}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -4874,6 +4995,35 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: motivic_stable_pi_0_m1_low_dim
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{0,-1}(\mathbb{1})$ over a low-dimensional field
+    source: {s: 0, w: -1}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_2/2\oplus\KM_1/2', plain: 'K^M_2/2 + K^M_1/2'}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2$,
+      $\pi_{0,-1}\mathbb{1}[1/p]=\pi_{1-\alpha}\mathbb{1}[1/p]\cong K^M_2(k)/2\oplus K^M_1(k)/2$; over a finite field
+      $k^\times/2$. The $2$-complete group has associated graded $\pi_{1-\alpha}M\mathbb{Z}_2$, $K^M_1(k)/2\{\eta_s\}$,
+      $K^M_2(k)/2\{\eta\eta_s\}$. Over a field of characteristic $p>0$, such as $\mathbb{F}_q$, the
+      values are for the sphere spectrum with $p$ inverted, $\mathbb{1}[1/p]$, as the paper states (§1, p. 1; §8).
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: '§8.4 (v2, p. 25)'}
+      - {ref: OrmsbyOstvaer2014, locator: '§8.10 (v2, p. 27)', note: finite fields}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: The authors call §8 a roadmap with much less detail than the weight-0 computation.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_0_0_r
     atlas: motivic_stable
     title: $\pi_{0,0}(\mathbb{1})$ over $\mathbb{R}$, the Burnside ring of $C_2$
@@ -5056,6 +5206,36 @@ entries:
         2026-12-04); the Milnor K-theory evaluation in the statement is the atlas's and not read at a locator.
     lean: {status: none}
     added: '2026-12-04'
+  - id: motivic_stable_pi_1_0_alg_closed
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over an algebraically closed field
+    source: {s: 1, w: 0}
+    base: {id: alg_closed, requires: [char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \pi^s_{1}
+      plain: pi^s_1
+      generators: [{latex: \eta_s, note: the simplicial (topological) Hopf map}]
+    statement: >-
+      For an algebraically closed field $k$ of exponential characteristic $p\neq2$, $\pi_{1,0}\mathbb{1}[1/p]\cong\mathbb{Z}/2\{\eta_s\}$,
+      the first classical stable stem $\pi^s_1=\mathbb{Z}/2$; this extends the rigidity of $\pi_1$ to positive characteristic. In
+      characteristic $p>2$ these are the groups of the sphere spectrum with $p$ inverted, as the paper states (Example 1.2, p. 4).
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Example 1.2, first item (v2, p. 4)'}
+    derived_from: [{entry: motivic_stable_pi_1_0_low_dim, via: specialization}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: In positive characteristic p the group is π_{1,0}1[1/p].
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_1_0
     atlas: motivic_stable
     title: The motivic stable group $\pi_{1,0}(\mathbb{1})$
@@ -5077,6 +5257,40 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'the split value is the abelian-group splitting stated after (2.3); the generators in parentheses are the atlas''s reading of Theorem 2.5'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: motivic_stable_pi_1_0_low_dim
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over a low-dimensional field
+    source: {s: 1, w: 0}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_2/24\mathbin{.}(\KM_1/2\oplus\mathbb{Z}/2)', plain: 'K^M_2/24 . (K^M_1/2 + Z/2)'}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2,3$ there is a short exact
+      sequence $0\to K^M_2(k)/24\to\pi_{1,0}\mathbb{1}[1/p]\to K^M_1(k)/2\oplus\mathbb{Z}/2\to0$: the subgroup consists of
+      the $K^{MW}_2(k)$-multiples of $\nu$, and $\langle u\rangle\eta_s\mapsto([u],1)$, $\eta_s$ the simplicial Hopf map.
+      The $\mathbb{Z}/2\{\eta_s\}$ summand splits, and $[u]\eta\eta_s+[v]\eta\eta_s=[uv]\eta\eta_s-12[u,v]\nu$. For $p=3$
+      the same holds with $K^M_2(k)/8$ (which is $K^M_2/24$ with $3$ inverted). Over a field of characteristic $p>2$, such as $\mathbb{F}_q$,
+      the value is for the sphere spectrum with $p$ inverted, $\pi_{1,0}\mathbb{1}[1/p]$, as the paper states (Theorem 7.1, p. 23);
+      examples are algebraically closed fields, finite fields and nonreal number fields.
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 7.1 (v2, p. 23)'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Main Theorem and Definition 1.1 (v2, p. 3)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The theorem says "In general, the sequence does not split"; the atlas's value is the extension and does not
+        claim a splitting. Computed with the motivic Adams–Novikov spectral sequence one prime at a time and arithmetic
+        fracture; the atlas has no technique entry for the motivic Adams–Novikov spectral sequence.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_2_1_r
     atlas: motivic_stable
     title: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over $\mathbb{R}$
@@ -5131,6 +5345,34 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'K^M_0 = Z, so K^M_0/2 = Z/2 (the atlas''s evaluation)'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: motivic_stable_pi_2_1_low_dim
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over a low-dimensional field
+    source: {s: 2, w: 1}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_1/24\oplus\mathbb{Z}/2', plain: 'K^M_1/24 + Z/2'}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2$,
+      $\pi_{2,1}\mathbb{1}[1/p]\cong K^M_1(k)/24\{\nu\}\oplus\mathbb{Z}/2\{\eta\eta_s\}$; over a finite field
+      $k^\times/24\oplus\mathbb{Z}/2$. Over a field of characteristic $p>0$, such as $\mathbb{F}_q$, the
+      values are for the sphere spectrum with $p$ inverted, $\mathbb{1}[1/p]$, as the paper states (§1, p. 1; §8).
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: '§8.3 (v2, p. 25)', note: 'π_{1+α}S[1/p] ≅ K^M_1(k)/24{ν} ⊕ Z/2{ηη_s}, "by very similar arguments"'}
+      - {ref: OrmsbyOstvaer2014, locator: '§8.10 (v2, p. 27)', note: finite fields}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: The authors call §8 a roadmap with much less detail than the weight-0 computation.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_3_1_c
     atlas: motivic_stable
     title: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{C}$
@@ -5260,6 +5502,33 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
+  - id: motivic_stable_pi_3_2_low_dim
+    atlas: motivic_stable
+    title: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$ over a low-dimensional field
+    source: {s: 3, w: 2}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/24', plain: Z/24}
+    statement: >-
+      For a field $k$ with $\operatorname{cd}k\leq2$ and exponential characteristic $p\neq2$,
+      $\pi_{3,2}\mathbb{1}[1/p]\cong\mathbb{Z}/24\{\nu\}$: $\mathbb{Z}/8\{\nu\}$ at $2$, $\mathbb{Z}/3$ at $3$, nothing at other primes. Over a field of characteristic $p>0$, such as $\mathbb{F}_q$, the
+      values are for the sphere spectrum with $p$ inverted, $\mathbb{1}[1/p]$, as the paper states (§1, p. 1; §8).
+    techniques:
+      - {id: slice_spectral_sequence, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: '§8.2 (v2, p. 25)'}
+      - {ref: OrmsbyOstvaer2014, locator: '§8.10 (v2, p. 27)', note: finite fields}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: The authors call §8 a roadmap with much less detail than the weight-0 computation.
+    lean: {status: none}
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_6_4
     atlas: motivic_stable
     title: The motivic stable group $\pi_{6,4}(\mathbb{1})$
