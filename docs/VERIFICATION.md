@@ -972,3 +972,22 @@ $2x=0$.
 Not entered from Dugger–Isaksen: the columns $s=12,13$ of Table 1 (announced without proof by Araki–Iriye), including $(12,14)$,
 which stays open. Not entered from Guillou–Isaksen: the cells of weight $w>14$ (outside the widened grid; stems up to 25,
 coweight up to 7), the four undecided cells above, and the items listed under the previous log section.
+
+## Log, 2026-12-04 (Claude, Asok–Fasel–Hopkins, p-local A¹-homotopy and vector bundles, lane D)
+
+Read as arXiv 2008.03363v3 (9 Apr 2025), on the rendered PDF pages 4–5 and 14–17; Asok–Fasel 2014 (Duke) re-read as arXiv
+1204.0770v5 on the rendered page 29. AFH write $S^{a,b}=S^a\wedge\mathbb{G}_m^{\wedge b}$ ("not consistent with Voevodsky's notation",
+p. 5), so their $\pi^{\mathbb{A}^1}_{a,b}$ is the atlas's $\pi_{a+b,b}$ and $\mathbb{A}^2\smallsetminus0=S^{1,2}$ is the atlas's $S^{3,2}$;
+Asok–Fasel 2014 use the same indexing ($\pi_{2,3}(\mathrm{SL}_2)$ = the atlas's $\pi_{5,3}(S^{3,2})$).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel–Hopkins (arXiv 2008.03363v3) | Conventions (p. 5); Introduction before Theorem 7 (p. 4) | $S^{a,b}=S^a\wedge\mathbb{G}_m^{\wedge b}$; $Q_{2n-1}\subset\mathbb{A}^{2n}$, $Q_{2n}\subset\mathbb{A}^{2n+1}$ the split quadrics, which have the $\mathbb{A}^1$-homotopy types of motivic spheres | `AsokFaselHopkins2025` (note), `afh_hopf_quadrics_complex` |
+| AFH v3 | Proposition 2.2.1 and its proof (p. 14) | over $\mathbb{C}$, for every $i\ge0$, morphisms $Q_{4+2i}\to Q_{3+2i}$, $Q_{5+2i}\to Q_{3+2i}$ representing the $(2i+1)$-fold suspensions of the Hopf map and of its square; proof: $\Sigma_{\mathbb{G}_m}\eta\in\pi_{1,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathrm{W}(\mathbb{C})=\mathbb{Z}/2$, $\tau\Sigma_{\mathbb{G}_m}\eta\colon\mathbb{P}^{1\wedge2}\to\mathbb{A}^2\smallsetminus0$ realizes to $\Sigma\eta$, composed with $\Sigma_{\mathbb{P}^1}\eta$ it realizes to the square of the Hopf map; written out for $i=0$ | `afh_hopf_quadrics_complex`, `pi_5_3_of_s_3_2_c` (implication) |
+| AFH v3 | Remark 2.2.2 (p. 14) | AF14b Theorem 7.4 claimed realization $\pi_{2,3}(\mathrm{SL}_2)(\mathbb{C})\cong\mathbb{Z}/2\to\pi_5(S^3)$ is an isomorphism; its proof "is mistaken": it correctly gets $\mathbb{Z}/2$, but the lift composes $\Sigma_{\mathbb{G}_m}\eta$, whose source is not $\mathbb{P}^{1\wedge2}$; Proposition 2.2.1 supplies a correct proof | `pi_5_3_of_s_3_2_c`, erratum `asok_fasel_2014_thm_7_4_proof` (notes.md) |
+| Asok–Fasel 2014 (arXiv 1204.0770v5) | Theorem 7.4 and its proof (p. 29) | realization $\pi_{2,3}(\mathrm{SL}_2)(\mathbb{C})\to\pi_5(S^3)=\mathbb{Z}/2$ and $\pi_{2,4}(\mathrm{SL}_2)(\mathbb{C})\to\pi_6(S^3)=\mathbb{Z}/12$ are isomorphisms; the first half's proof writes $\Sigma_{\mathbb{G}_m}\eta\colon\mathbb{P}^{1\wedge2}\to\mathbb{A}^2\smallsetminus0$ and composes it with $\Sigma_{\mathbb{P}^1}\eta$; the second half uses the fiber sequence $\mathrm{Sp}_2\to\mathrm{Sp}_4\to\mathrm{Sp}_4/\mathrm{Sp}_2$ and Borel–Serre, not that lift | `pi_5_3_of_s_3_2_c`, erratum (notes.md) |
+| AFH v3 | Remark 2.2.7 (p. 17) | $\pi_{1,3}(\mathrm{SL}_2)\cong(\mathbf{K}^{MW}_2)_{-3}\cong\mathbf{W}$ over any field | agreement with `a2_minus_0_line` at $b=3$ (no change) |
+
+Read but not entered (see notes.md): Theorem 2.2.3, Propositions 2.2.4 and 2.2.5, Remark 2.2.6, Example 2.2.8, Remark 2.2.9,
+Lemma 2.2.10, Example 2.2.11 (pp. 14–17): $p$-local classes $\alpha_1$, $\tau\alpha_1$, $\alpha_1^2$, $\tau\alpha_1^2$ and the rational
+vanishing $\pi_{i,j}(\mathbb{A}^m\smallsetminus0)_{\mathbb{Q}}=0$ for $j>m$.

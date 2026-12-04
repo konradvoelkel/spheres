@@ -201,4 +201,14 @@ theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n
   sorry
 -- ATLAS-STUB-END: bousfield_kan_completion
 
+-- ATLAS-STUB-BEGIN: afh_hopf_quadrics_complex  sha256:654b912d36a44800
+/-- Atlas map rule `afh_hopf_quadrics_complex`: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces over $\mathbb{C}$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem afh_hopf_quadrics_complex (p q a b : ℤ) (h : q ≥ 2 ∧ p = (2 * q) - 1 ∧ ((a = p + 1 ∧ b = q) ∨ (a = p + 2 ∧ b = q + 1))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afh_hopf_quadrics_complex
+
 end MotivicAtlas.Maps

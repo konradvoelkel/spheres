@@ -37,6 +37,7 @@
 - The $C_2$ stable grid widened to Milnor–Witt degree $-3\le s-w\le7$ and weight $-9\le w\le14$ (264 cells), filled with the rest
   of Dugger–Isaksen's Table 1 after Araki–Iriye (52 integral values, table `araki_iriye_wide_stems`) and with Guillou–Isaksen's
   groups of the 2-completed sphere in stems $12\le s\le21$ (`gi_c2_stable_stems`, now 50 cells, marked 2-completed); 5 cells stay open.
+- Asok–Fasel–Hopkins, *Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory* (arXiv 2008.03363v3, to appear in Ann. Sci. ÉNS): the corrected proof that complex realization $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\to\pi_5(S^3)$ is an isomorphism (Asok–Fasel 2014's proof of Theorem 7.4 is mistaken there; the statement stands), and a map rule: over $\mathbb{C}$ complex realization hits $\Sigma^{2i+1}\eta$ on $\pi_{2q,q}(S^{2q-1,q})$ and $\Sigma^{2i}\eta^2$ on $\pi_{2q+1,q+1}(S^{2q-1,q})$, $q\ge2$ (polynomial maps of quadrics); the proof gap is recorded on /dissent/ (erratum `asok_fasel_2014_thm_7_4_proof`, resolved by the authors), and the technique "Complex realization" cites the corrected proof.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

@@ -380,19 +380,21 @@ vocabularies:
     - id: complex_realization
       label: Complex realization
       category: realization
-      references: [AsokFasel2014Duke]
+      references: [AsokFasel2014Duke, AsokFaselHopkins2025]
       summary:
-        text: 'For a field with a complex embedding, sending a smooth scheme $X$ to the complex manifold $X(\mathbb{C})$ extends to a functor from the $\mathbb{A}^1$-homotopy category to the classical one (Morel–Voevodsky). It sends $S^{p,q}$ to $S^p$, so it maps $\pi_{p,q}$ to $\pi_p$. Asok and Fasel use it to compare motivic and classical groups: $\pi_{5,3}$ and $\pi_{6,4}$ of $\mathrm{SL}_2\simeq S^{3,2}$ over $\mathbb{C}$ realize isomorphically onto $\pi_5(S^3)$ and $\pi_6(S^3)$.'
+        text: 'For a field with a complex embedding, sending a smooth scheme $X$ to the complex manifold $X(\mathbb{C})$ extends to a functor from the $\mathbb{A}^1$-homotopy category to the classical one (Morel–Voevodsky). It sends $S^{p,q}$ to $S^p$, so it maps $\pi_{p,q}$ to $\pi_p$. Asok and Fasel use it to compare motivic and classical groups: $\pi_{5,3}$ and $\pi_{6,4}$ of $\mathrm{SL}_2\simeq S^{3,2}$ over $\mathbb{C}$ realize isomorphically onto $\pi_5(S^3)$ and $\pi_6(S^3)$. For $\pi_{5,3}$ the correct proof is Asok–Fasel–Hopkins'': a weight-shifted suspension of the Hopf map gives polynomial maps of quadrics realizing $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$.'
         citations:
           - ref: AsokFasel2014Duke
             locator: §7, first paragraph
           - ref: AsokFasel2014Duke
             locator: Theorem 7.4
+          - ref: AsokFaselHopkins2025
+            locator: Proposition 2.2.1 and Remark 2.2.2 (v3, p. 14)
         verification:
           level: citation_checked
           by: claude
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1204.0770v5.
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1204.0770v5 and 2008.03363v3.
     - id: real_realization
       label: Real realization
       category: realization
@@ -1509,6 +1511,19 @@ references:
       not checked. Indexed by stem $s$ and coweight $c$, the number of trivial representations: $p+q\sigma$ is
       $(p+q,p)$, so its $\pi^{C_2}_{s,c}$ is the atlas's $\pi^{C_2}_{s,w}$ with $w=s-c$. All groups are those of the
       2-completed $C_2$-equivariant sphere (§1, p. 2; §2 (20), p. 7).
+  - id: AsokFaselHopkins2025
+    type: preprint
+    authors: [Aravind Asok, Jean Fasel, Michael J. Hopkins]
+    title: Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory
+    year: 2025
+    arxiv: '2008.03363'
+    note: >-
+      Read as arXiv v3 (9 Apr 2025), whose arXiv comment says it is to appear in Ann. Sci. Éc. Norm. Supér.; the
+      published version was not checked. First version 2020. Its $S^{a,b}$ is $S^a\wedge\mathbb{G}_m^{\wedge b}$ ("not consistent
+      with Voevodsky's notation", p. 5), the atlas's $S^{a+b,b}$; so its $\pi^{\mathbb{A}^1}_{a,b}$ is the atlas's $\pi_{a+b,b}$, and
+      $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$ is its $S^{1,2}$, the atlas's $S^{3,2}$. Remark 2.2.2 corrects the proof of
+      Asok–Fasel 2014, Theorem 7.4, on $\pi_{5,3}(\mathrm{SL}_2)(\mathbb{C})$; its $p$-local classes $\alpha_1$, $\alpha_1^2$ are not
+      entered (no $p$-local values in the atlas).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2336,6 +2351,39 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'as for abh_p1_freudenthal_iso: the translation of the weak-cellular estimate into homotopy sheaves is the atlas''s.'
+    added: '2026-12-04'
+  - id: afh_hopf_quadrics_complex
+    title: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces over $\mathbb{C}$
+    map: complex_unstable
+    where: q >= 2 and p == 2*q - 1 and ((a == p + 1 and b == q) or (a == p + 2 and b == q + 1))
+    property: surjective
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      For every $i\geq0$ there are morphisms of quadrics $Q_{4+2i}\to Q_{3+2i}$ and $Q_{5+2i}\to Q_{3+2i}$ over $\mathbb{C}$ whose complex
+      realizations are the $(2i+1)$-fold suspensions of the Hopf map and of its square. With $q=2+i$, $Q_{3+2i}\simeq\mathbb{A}^q\smallsetminus0=S^{2q-1,q}$,
+      $Q_{4+2i}\simeq(\mathbb{P}^1)^{\wedge q}=S^{2q,q}$ and $Q_{5+2i}\simeq\mathbb{A}^{q+1}\smallsetminus0=S^{2q+1,q+1}$, so complex realization
+      $\pi_{2q,q}(S^{2q-1,q})(\mathbb{C})\to\pi_{2q}(S^{2q-1})=\mathbb{Z}/2$ and $\pi_{2q+1,q+1}(S^{2q-1,q})(\mathbb{C})\to\pi_{2q+1}(S^{2q-1})=\mathbb{Z}/2$
+      are onto. For $q=2$ the second is the isomorphism on $\pi_{5,3}(\mathrm{SL}_2)(\mathbb{C})$ (`pi_5_3_of_s_3_2_c`).
+    sketch: >-
+      $\Sigma_{\mathbb{G}_m}\eta\colon S^1\wedge\mathbb{G}_m^{\wedge3}\to\mathbb{A}^2\smallsetminus0$ lies in $\pi_{4,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathrm{W}(\mathbb{C})=\mathbb{Z}/2$,
+      so it is $2$-torsion, and the weight-shifting construction $\tau$ (Theorem 2.1.11) gives $\tau\Sigma_{\mathbb{G}_m}\eta\colon(\mathbb{P}^1)^{\wedge2}\to\mathbb{A}^2\smallsetminus0$,
+      which realizes to $\Sigma\eta$ (Lemma 2.1.12); composing with $\Sigma_{\mathbb{P}^1}\eta$ gives $\eta^2$. Affine representability
+      (Asok–Hoyois–Wendt) turns the classes into morphisms of quadrics. Reading "hits a generator of $\mathbb{Z}/2$" as "onto", and the
+      index translation, are the atlas's.
+    techniques:
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5); Introduction before Theorem 7 (v3, p. 4)', note: 'S^{a,b} = S^a ∧ G_m^{∧b}; Q_{2n−1}, Q_{2n} have the A¹-homotopy types of motivic spheres'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the rendered pages 4, 5 and 14 of arXiv 2008.03363v3. The proof writes out $i=0$; the statement is for every $i\geq0$.
+        The cells are the atlas's translation of the quadrics.
     added: '2026-12-04'
 families:
   - id: etale_s1_aspherical
@@ -5193,19 +5241,37 @@ entries:
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
       $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/2$, and complex realization maps it isomorphically onto
-      $\pi_5(\mathrm{SU}(2))=\pi_5(S^3)=\mathbb{Z}/2$.
+      $\pi_5(\mathrm{SU}(2))=\pi_5(S^3)=\mathbb{Z}/2$. The group is Asok–Fasel's computation; the original proof that realization
+      is an isomorphism lifts the generator through a map with the wrong source, and Asok–Fasel–Hopkins give a correct proof:
+      the composite of $\tau\Sigma_{\mathbb{G}_m}\eta\colon(\mathbb{P}^1)^{\wedge2}\to\mathbb{A}^2\smallsetminus0$ with
+      $\Sigma_{\mathbb{P}^1}\eta\colon\mathbb{A}^3\smallsetminus0\to(\mathbb{P}^1)^{\wedge2}$ realizes to $\eta^2$, the generator of $\pi_5(S^3)$.
     techniques:
       - {id: symplectic_fiber_sequences, role: primary}
       - {id: complex_realization, role: verification}
       - {id: contractions, role: contributory}
     citations:
-      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing'}
+      - {ref: AsokFasel2014Duke, locator: 'Thm 7.4 (v5, p. 29)', note: 'the group: written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing; AFH Remark 2.2.2 confirm this part'}
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)', note: 'a class A³∖0 → A²∖0 realizing to the square of the Hopf map'}
+      - {ref: AsokFaselHopkins2025, locator: 'Remark 2.2.2 (v3, p. 14)', note: 'the proof of [AF14b, Thm 7.4] for π_{2,3}(SL₂) is mistaken; Prop. 2.2.1 supplies a correct proof'}
     implications:
       - via: complex_unstable
         at_base: C
         property: iso
-        citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+        note: >-
+          Both groups are Z/2, and the class of Proposition 2.2.1 (the composite of τΣ_{G_m}η and Σ_{P¹}η) realizes to η²,
+          the generator of π_5(S³); a homomorphism Z/2 → Z/2 hitting the generator is an isomorphism. Asok–Fasel's own
+          argument (Thm 7.4) composes Σ_{G_m}η, whose source is S¹ ∧ G_m^{∧3}, not (P¹)^{∧2} (AFH Remark 2.2.2).
+        citations:
+          - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)'}
+          - {ref: AsokFaselHopkins2025, locator: 'Remark 2.2.2 (v3, p. 14)'}
+          - {ref: AsokFasel2014Duke, locator: 'Thm 7.4 (v5, p. 29)', note: 'the statement; its proof of this half is corrected by AFH'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        AF 2014 Theorem 7.4 and its proof re-read on the rendered page (arXiv 1204.0770v5, p. 29); AFH Proposition 2.2.1 and
+        Remark 2.2.2 read on the rendered page (arXiv 2008.03363v3, p. 14). Iso from "hits the generator of Z/2" is the atlas's step.
     lean:
       status: stub
       declaration: MotivicAtlas.Unstable.pi_5_3_of_s_3_2_c
@@ -6582,4 +6648,47 @@ errata:
       note: >-
         Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for
         `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's.
+    added: '2026-12-04'
+  - id: asok_fasel_2014_thm_7_4_proof
+    kind: error
+    title: Asok–Fasel 2014, the proof that $\pi_{5,3}(\mathrm{SL}_2)(\mathbb{C})$ realizes isomorphically
+    statement: >-
+      Theorem 7.4 of Asok–Fasel (Duke 2014) says that complex realization $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/2\to\pi_5(S^3)=\mathbb{Z}/2$
+      (their $\pi_{2,3}(\mathrm{SL}_2)$) is an isomorphism. The proof lifts the generator $\eta^2$ of $\pi_5(S^3)$ as the composite of
+      $\Sigma_{\mathbb{P}^1}\eta\colon\mathbb{A}^3\smallsetminus0\to\mathbb{P}^{1\wedge2}$ with $\Sigma_{\mathbb{G}_m}\eta$, written there as a map
+      $\mathbb{P}^{1\wedge2}\to\mathbb{A}^2\smallsetminus0$; but $\Sigma_{\mathbb{G}_m}\eta$ has source $S^1\wedge\mathbb{G}_m^{\wedge3}$, so the composite is not
+      defined. The computation of the group itself, and the second half of the theorem ($\pi_{6,4}$, by Borel–Serre), are not affected.
+    sources:
+      - ref: AsokFasel2014Duke
+        locator: Theorem 7.4 and its proof (arXiv 1204.0770v5, p. 29)
+        says: >-
+          realization is an isomorphism on $\pi_{2,3}(\mathrm{SL}_2)(\mathbb{C})$ and $\pi_{2,4}(\mathrm{SL}_2)(\mathbb{C})$; for the first,
+          $\Sigma_{\mathbb{G}_m}\eta\colon\mathbb{P}^{1\wedge2}\to\mathbb{A}^2\smallsetminus0$ composed with $\Sigma_{\mathbb{P}^1}\eta$ realizes to the generator
+      - ref: AsokFaselHopkins2025
+        locator: Remark 2.2.2 (arXiv 2008.03363v3, p. 14)
+        says: >-
+          the proof of AF14b Theorem 7.4 "is mistaken"; it correctly gives $\mathbb{Z}/2$, but the putative lift is not defined
+          since the source of $\Sigma_{\mathbb{G}_m}\eta$ is not $\mathbb{P}^{1\wedge2}$
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 5, b: 3}}
+    resolution:
+      state: resolved
+      text: >-
+        A proof gap; the statement is correct. Asok–Fasel–Hopkins replace $\Sigma_{\mathbb{G}_m}\eta$ by its weight-shifted version
+        $\tau\Sigma_{\mathbb{G}_m}\eta\colon\mathbb{P}^{1\wedge2}\to\mathbb{A}^2\smallsetminus0$, which exists because $\Sigma_{\mathbb{G}_m}\eta$ is $2$-torsion
+        ($\pi_{4,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathrm{W}(\mathbb{C})=\mathbb{Z}/2$) and realizes to $\Sigma\eta$; composed with
+        $\Sigma_{\mathbb{P}^1}\eta$ it realizes to $\eta^2$.
+      by:
+        - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)'}
+        - {ref: AsokFaselHopkins2025, locator: 'Remark 2.2.2 (v3, p. 14)'}
+    atlas_choice: >-
+      The atlas keeps the value $\mathbb{Z}/2$ and the isomorphism in `pi_5_3_of_s_3_2_c`, citing Asok–Fasel for the group and
+      Asok–Fasel–Hopkins Proposition 2.2.1 for the realization.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Both sides read on the rendered pages: Asok–Fasel arXiv 1204.0770v5 p. 29, Asok–Fasel–Hopkins arXiv 2008.03363v3 p. 14.
+        The authors are the same; the correction is theirs. Logged with D-11.
     added: '2026-12-04'
