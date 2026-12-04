@@ -200,6 +200,10 @@ checked against the conventions.
 | Toda 1962 | Ch. XIV, p. 187: Table II | $\pi_{n+k}(S^n)$ for $k=11..19$, $n=2..11$; the column $n=2$ agrees with $n=3$, $k-1$ (Hopf) | `toda_1962_unstable_tables` |
 | Toda 1962 | Ch. XIV, p. 188: Table III | $\pi_{n+k}(S^n)$ for $k=11..19$, $n=12..20$ and $n>k+1$; the $\mathbb{Z}$ summand sits at $n=k+1$, $k$ odd | `toda_1962_unstable_tables` |
 | Toda 1962 | Ch. XIV, p. 189: $G_k$ with generators | $G_k$ for $k\le19$, $k\ne4,5,12$, as sums of cyclic groups of prime-power order, with generators $\iota,\eta,\eta^2,\nu,\alpha_1,\dots$; agrees with Hatcher's table on every $k$ | `toda_stable_stems` (citation, cell notes) |
+| Morel, *On the motivic $\pi_0$ of the sphere spectrum* (Kluwer 2004; scan) | Theorem 1.1.3 (p. 221) | $\pi_0(S^0)\cong\mathrm{GW}(k)$ for $k$ of characteristic $\neq2$ | `morel_stable_zero_line` (citation) |
+| Morel 2004 | Theorems 6.2.1, 6.2.2 (p. 254) | $k$ perfect, char $\neq2$: $K^{MW}_*(k)\to[S^0,\mathbb{G}_m^{\wedge*}]$ iso of graded rings, $\mathrm{GW}(k)\to[S^0,S^0]$ iso of rings; $[S^0,\mathbb{G}_m^{\wedge n}]=\pi_{-n,-n}$ | `morel_stable_zero_line` (citation) |
+| Morel 2004 | Corollary 6.4.1 (p. 257) | in $\Pi_*(k)$: $\underline{\pi}^{\mathbb{A}^1}_0(S^0)_*=\underline{K}^{MW}_*$ | `morel_stable_zero_line_sheaf` |
+
 Not entered from Röndigs 2026: the results over $\mathbb{Z}_{(p)}$, $p>5$ (no such base), the $\eta$-inverted sphere
 (Theorem 5.7, Corollary 5.5, Lemma 5.6; no $\eta$-periodic atlas), purity (Corollary 5.10), the statements about $\mathbf{kq}$
 and $\mathbf{kw}$ alone (§4), and Remark 5.9 (an indication, not a theorem).
@@ -221,3 +225,8 @@ Not entered from Toda: the relations in secondary compositions defining $\bar\nu
 multiplicative structure of $G=\bigoplus G_k$ (the theorem after p. 189, not read), the generators of the unstable groups
 (Chapters V–XIII, not read), and the cells $n=1$ or $k=0$, which Toda's tables do not contain. The cells beyond the printed
 columns follow from Freudenthal (`freudenthal_iso`) and are not repeated.
+
+Not entered from Morel 2004: the rational statement (Theorem 1.1.5, Theorem 5.2.2: rational stems are rational motivic
+cohomology when $-1$ is a sum of squares; the atlas has no rational cells), Corollary 6.4.2 and Remark 6.4.4
+($S^1$-spectra), Corollary 6.4.5 (cofibers of $\eta$ and $h$, and $\eta$ inverted; not read on the page image),
+and Conjectures 1.1.4, 4.3.4, 6.4.3.

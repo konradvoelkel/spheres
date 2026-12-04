@@ -682,6 +682,17 @@ references:
       Locators marked "ms" use the numbering of the author's manuscript at the URL, which is what was
       read. Chapters 5–7 of the manuscript appear as chapters 6–8 of the Springer edition (AF15 and ABH
       cite [Mor12, Thm 6.13, 6.38, 6.40, 8.1] for manuscript 5.13, 5.38, 5.40, 7.1).
+  - id: Morel2004Pi0
+    type: incollection
+    authors: [Fabien Morel]
+    title: On the motivic $\pi_0$ of the sphere spectrum
+    year: 2004
+    venue: 'Axiomatic, Enriched and Motivic Homotopy Theory (J. P. C. Greenlees, ed.), NATO Science Series II, vol. 131, Kluwer'
+    pages: 219–260
+    note: >-
+      Lecture notes announcing, with a sketched proof (§6.3), the theorem $\pi_0(S^0)_*\cong K^{MW}_*$ proved in Morel's
+      papers [20] there. Read as a scan; page numbers are the printed ones. $[S^0,\mathbb{G}_m^{\wedge n}]$ is the atlas's
+      $\pi_{-n,-n}(\mathbb{1})$.
   - id: AsokFasel2014Duke
     type: article
     authors: [Aravind Asok, Jean Fasel]
@@ -1350,9 +1361,29 @@ families:
     value: {sheaf: KMW, index: -w}
     statement: '$\pi_{w,w}(\mathbb{1}_k)=[\mathbb{G}_m^{\wedge w},\mathbb{1}]\cong\KMW_{-w}(k)$: $\mathrm{GW}(k)$ for $w=0$, $\mathrm{W}(k)$ for $w>0$.'
     techniques: [{id: milnor_witt_k_theory, role: primary}]
-    citations: [{ref: Morel2012, locator: 'Introduction, Corollary 25', note: '[S⁰, (G_m)^{∧n}] ≅ K_n^MW(k), n ∈ Z'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Corollary 25', note: '[S⁰, (G_m)^{∧n}] ≅ K_n^MW(k), n ∈ Z'}
+      - {ref: Morel2004Pi0, locator: 'Theorems 6.2.1, 6.2.2 (p. 254)', note: 'the earlier statement: K^MW_*(k) ≅ [S⁰, G_m^{∧*}] as graded rings and GW(k) ≅ [S⁰, S⁰], k perfect, char k ≠ 2; quoted from [20] there, proof sketched in §6.3'}
+      - {ref: Morel2004Pi0, locator: 'Theorem 1.1.3 (p. 221)', note: 'π_0(S⁰) ≅ GW(k) for k of characteristic ≠ 2 (perfectness not stated there)'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'Morel 2004 read on the scanned pages 221 and 254 (claude-opus-5-5, 2026-12-04)'}
     added: 2026-12-04
+  - id: morel_stable_zero_line_sheaf
+    atlas: motivic_stable
+    title: Morel's zero line, as sheaves
+    params: [w]
+    where: w == w
+    source: {s: w, w: w}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: KMW, index: -w}
+    statement: 'The homotopy module $\underline{\pi}_0(\mathbb{1})_*$ is $\KMW_*$: the sheaf $\pi_{w,w}(\mathbb{1})$ is $\KMW_{-w}$.'
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations: [{ref: Morel2004Pi0, locator: 'Corollary 6.4.1 (p. 257)', note: 'π_0^{A¹}(S⁰)_* = K^MW_* in Π_*(k), drawn from the proof of Theorem 6.2.1 (k perfect, char k ≠ 2)'}]
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: read on the scanned page 257}
+    added: '2026-12-04'
   - id: rondigs_spec_z_zero_line
     atlas: motivic_stable
     title: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}$, weight $\neq0$

@@ -41,6 +41,16 @@ theorem rso_first_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hchar :
   sorry
 -- ATLAS-STUB-END: rso_first_stem_vanishing
 
+-- ATLAS-STUB-BEGIN: morel_stable_zero_line_sheaf  sha256:c2f5a5ca4e0f17aa
+/-- Atlas family `morel_stable_zero_line_sheaf`: Morel's zero line, as sheaves.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-stable/f/morel_stable_zero_line_sheaf/ -/
+theorem morel_stable_zero_line_sheaf (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (w : ℤ) (h : w = w) :
+    AbSheaf.Iso (StablePi k w w) (KMW k (-w)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: morel_stable_zero_line_sheaf
+
 -- ATLAS-STUB-BEGIN: or_eta_periodic_witt  sha256:92d08893454471a4
 /-- Atlas family `or_eta_periodic_witt`: Witt groups in the η-periodic range, Milnor–Witt stems $\equiv0,3\pmod4$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: finite_cd_level_4).
