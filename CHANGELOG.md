@@ -16,6 +16,12 @@
   (Heller–Ormsby 2014). Eight references added, no values.
 - Dugger–Isaksen, *The motivic Adams spectral sequence* (Geom. Topol. 2010, arXiv 0901.1632v1): Milnor–Witt stems 3 and 4 of the motivic stable atlas over ℂ, weights −4 to 6, read off the chart of the Adams $E_2$-term (table `dugger_isaksen_c_motivic_mw_stems_3_4`, 19 cells), as values of the **completed** sphere (Konrad's decision of 2026-12-04: completed values enter with a note); new technique `motivic_adams_spectral_sequence` and symbol `Zl` ($\mathbb{Z}_\ell$, for $\pi_{0,w}=\mathbb{Z}_2$).
 - Isaksen, *Stable stems* (Mem. Amer. Math. Soc. 2019, arXiv 1407.8418v2): the table `dugger_isaksen_c_motivic_mw_stems_3_4` (Milnor–Witt stems 3 and 4 over ℂ) is now stated as values of the **2-completed** motivic sphere, its cells carry generators ($\tau^k$, $\eta$, $\nu$, $\sigma$, $\epsilon$, $\mu_9$), and Isaksen's tables confirm that no Adams differential or hidden extension touches these stems.
+- Dugger–Isaksen, *Low dimensional Milnor–Witt stems over ℝ* (Ann. K-Theory 2017, arXiv 1502.01007v1): the 2-completed
+  motivic stable stems over ℝ in Milnor–Witt stems 0–3, read off their Figure 4, at the 18 cells of the display window
+  where the atlas had no explicit group over ℝ (table `dugger_isaksen_r_motivic_mw_stems_0_3`, marked completed at 2),
+  among them $\hat\pi_{7,4}=\mathbb{Z}/32\oplus(\mathbb{Z}/4)^2$ ($\sigma$ of order 32) and $\hat\pi_{3,0}=(\mathbb{Z}/8)^3$; 9
+  negative-stem cells deduced from their Ext tables, unverified (`dugger_isaksen_r_motivic_negative_stems`); new technique
+  `rho_bockstein_spectral_sequence`.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

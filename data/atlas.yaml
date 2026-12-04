@@ -500,6 +500,32 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 0901.1632v1 and in Hu–Kriz–Ormsby (J. K-Theory 7, 2011).
+    - id: rho_bockstein_spectral_sequence
+      label: ρ-Bockstein spectral sequence
+      category: spectral_sequence
+      description: >-
+        The algebraic spectral sequence from $\mathrm{Ext}$ over the $\mathbb{C}$-motivic Steenrod algebra, with $\rho$
+        adjoined, to $\mathrm{Ext}$ over the $\mathbb{R}$-motivic Steenrod algebra: the input of the $\mathbb{R}$-motivic
+        Adams spectral sequence.
+      references: [DuggerIsaksen2017MW]
+      summary:
+        text: >-
+          Over $\mathbb{R}$ the mod-2 motivic cohomology of a point is $\mathbb{F}_2[\tau,\rho]$, over $\mathbb{C}$ it is
+          $\mathbb{F}_2[\tau]$. Hill's $\rho$-Bockstein spectral sequence starts from $\mathbb{C}$-motivic $\mathrm{Ext}$ with
+          $\rho$ adjoined and converges to $\mathbb{R}$-motivic $\mathrm{Ext}$. Dugger and Isaksen show that after inverting
+          $\rho$ the answer is classical $\mathrm{Ext}$ with $\rho^{\pm1}$ adjoined, $h_i$ becoming $h_{i+1}$, and that in a
+          large range only one pattern of differentials is consistent with this; they use it for the first four
+          Milnor–Witt stems over $\mathbb{R}$.
+        citations:
+          - ref: DuggerIsaksen2017MW
+            locator: §1.1, (1.2) (v1, pp. 2–3)
+          - ref: DuggerIsaksen2017MW
+            locator: Table 2 and Table 7 (v1, pp. 22–23)
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1502.01007v1.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1426,6 +1452,23 @@ references:
       $S^{1,1}=\mathbb{A}^1\smallsetminus0$ (§1.2, p. 3), so its $\pi_{s,w}$ is the atlas's. Its $\pi_{*,*}$ is "the
       2-complete motivic stable homotopy ring over $\mathbb{C}$" (§1.7 (7), p. 7): every value taken from it is a
       value of the 2-completed sphere, not of $\mathbb{1}_{\mathbb{C}}$.
+  - id: DuggerIsaksen2017MW
+    type: article
+    authors: [Daniel Dugger, Daniel C. Isaksen]
+    title: Low-dimensional Milnor–Witt stems over $\mathbb{R}$
+    year: 2017
+    venue: Annals of K-Theory
+    volume: '2'
+    pages: 175–210
+    arxiv: '1502.01007'
+    doi: 10.2140/akt.2017.2.175
+    note: >-
+      Read as arXiv v1 (3 Feb 2015), the only version; journal reference and DOI as arXiv lists them, the published
+      version was not read. Its $\hat\pi_{s,w}$ has $s$ the topological stem and $w$ the weight, $\mathrm{Ext}^{s,f,w}$
+      abutting to $\hat\pi_{s,w}$ (pp. 1, 5), with $\eta\in\hat\pi_{1,1}$, $\rho\in\hat\pi_{-1,-1}$, $\nu\in\hat\pi_{3,2}$,
+      $\sigma\in\hat\pi_{7,4}$ (Table 11): the atlas's $\pi_{s,w}$. Its Milnor–Witt degree $s-w$ is the atlas's stem
+      $m$, and $\Pi_k=\bigoplus_n\hat\pi_{n+k,n}$. The groups are those of the $H\mathbb{F}_2$-nilpotent completion of the
+      sphere over $\mathbb{R}$, which is its 2-completion.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4103,6 +4146,130 @@ tables:
       - {source: {s: 9, w: 5}, value: {latex: '(\mathbb{Z}/2)^3', plain: (Z/2)^3, generators: [latex: '\tau\eta^2\sigma', latex: '\tau\eta\epsilon', latex: '\mu_9']}, note: '2-completed group, not integral; E∞: τh₁²h₃, τh₁c₀, Ph₁'}
       - {source: {s: 10, w: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2, generators: [latex: '\eta\mu_9']}, note: '2-completed group, not integral (the classical stem 10, Z/6, has 2-part Z/2); E∞: h₁Ph₁'}
     localization: {kind: completion, at: 2, note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{C}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'}
+  - id: dugger_isaksen_r_motivic_mw_stems_0_3
+    atlas: motivic_stable
+    title: Milnor–Witt stems 0 to 3 over $\mathbb{R}$, 2-completed, from the motivic Adams spectral sequence
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      The groups $\hat\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{R}$ in Milnor–Witt stems $m=s-w=0,1,2,3$,
+      read off Dugger–Isaksen's diagrams of the completed Milnor–Witt modules $\Pi_0,\dots,\Pi_3$ (Figure 4), where the
+      atlas has no explicit group over $\mathbb{R}$. $\Pi_0=\mathbb{Z}_2[\rho,\eta]/(\eta^2\rho+2\eta,\rho^2\eta+2\rho)$ is the
+      2-completed Milnor–Witt ring: $\mathbb{Z}_2$ in every stem except $0$, and $\mathbb{Z}_2^2$ on $1$ and $\rho\eta$ in
+      stem $0$; only its negative stems ($\mathbb{Z}_2$ on $\rho^{-s}$) are entered, as the atlas evaluates
+      $\mathrm{GW}(\mathbb{R})$ and $\mathrm{W}(\mathbb{R})$ but not $K^{MW}_n(\mathbb{R})$. In $\Pi_3$, $\sigma\in\hat\pi_{7,4}$ has order $32$, not $16$ as classically. The completed groups in
+      these stems at cells where the atlas has integral values over $\mathbb{R}$ agree with their 2-parts and are not
+      repeated here; the negative stems $s<0$ of $\Pi_1,\Pi_2,\Pi_3$ are in
+      `dugger_isaksen_r_motivic_negative_stems`.
+    sketch: >-
+      $\mathrm{Ext}$ over $\mathbb{R}$ is computed with the $\rho$-Bockstein spectral sequence (Tables 6 and 7); the Adams
+      spectral sequence has no differentials up to Milnor–Witt degree 4 (Proposition 7.1). Section 8 assembles the
+      $E_\infty$-page into groups: $2=\omega-\rho\eta$ is detected by $h_0+\rho h_1$, not by $h_0$, and the only hidden
+      $\rho$-, $\omega$- or $\eta$-extension in the range is $\eta\cdot\eta^2\sigma=\eta^2\bar\epsilon$. In Figure 4 an open
+      circle is $\mathbb{Z}_2$, a solid dot $\mathbb{Z}/2$, a circle with $n$ inside $\mathbb{Z}/n$, and elements of one
+      topological stem $s$ are aligned vertically.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: primary}
+    citations:
+      - {ref: DuggerIsaksen2017MW, locator: 'Figure 4 (v1, p. 31)', note: 'the diagrams of Π0–Π3, read on the page rendered at 600 dpi'}
+      - {ref: DuggerIsaksen2017MW, locator: '§10, key to Figure 4 (v1, p. 26)', note: 'open circle Z_2, solid dot Z/2, circled n Z/n; blue η to the right, red ρ to the left; arrows infinitely many multiplications; one topological stem per column'}
+      - {ref: DuggerIsaksen2017MW, locator: '§1 and §1.7 (v1, pp. 1–4)', note: 'Π0 = Z_2[ρ,η]/(η²ρ + 2η, ρ²η + 2ρ), η in (1,1), ρ in (−1,−1); Π_k = ⊕ π̂_{n+k,n}; π̂ the homotopy of the HF_2-completion'}
+      - {ref: DuggerIsaksen2017MW, locator: '§8.2 (v1, p. 19)', note: 'Π0: a copy of Z_2 in each stem except 0, two in stem 0 (generated by 1 and ρη)'}
+      - {ref: DuggerIsaksen2017MW, locator: '§8.3, Definition 8.4 (v1, pp. 19–20)', note: 'Π1: ν generates Z/8 in the 3-stem; τh1 and ρτh1² in the 1-stem do not form a Z/4, as (h0 + ρh1)τh1 = 0'}
+      - {ref: DuggerIsaksen2017MW, locator: '§8.5, Definition 8.6 (v1, p. 20)', note: 'Π2 = Π0⟨ν²⟩/(2ν², ην²) ⊕ Π0⟨τ²ω, (τη)²⟩/(ρτ²ω, 2(τη)², η²(τη)², ρ(τη)² − ητ²ω); τ²ω in π̂_{0,−2}'}
+      - {ref: DuggerIsaksen2017MW, locator: '§8.7 (v1, p. 21)', note: '3-stem: τ²ν, ρ³τν², ρ⁴σ each generate Z/8; 7-stem: σ generates Z/32, ρησ and ρε̄ − 4σ each Z/4; the one hidden η-extension'}
+      - {ref: DuggerIsaksen2017MW, locator: 'Proposition 7.1 (v1, p. 16)', note: 'no Adams differentials up through Milnor–Witt degree four'}
+      - {ref: DuggerIsaksen2017MW, locator: '§2 (v1, p. 5)', note: 'the completion at HF_2 is also the 2-completion, citing Hu–Kriz–Ormsby'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); Corollary 3 (p. 575)', note: 'over R (cd₂(R[i]) = 0) the HZ/2-nilpotent completion of the sphere is its 2-completion, and the motivic Adams spectral sequence converges strongly to its homotopy'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Every cell read off Figure 4 (rendered at 600 dpi) with the key on p. 26; the cells $\hat\pi_{3,0}$ and
+        $\hat\pi_{7,4}$ are also stated in words in §8.7, and $\Pi_0$ in §1 and §8.2. All 18 agree with the 2-parts of Araki–Iriye's
+        $C_2$-equivariant groups the atlas has, which `bgi_iso` identifies with these in its range; at the cells left
+        out, Figure 4 agrees with the 2-parts of the atlas's integral values over $\mathbb{R}$.
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -5, w: -5}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'Π0, generated by ρ⁵'}
+      - {source: {s: -4, w: -4}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'Π0, generated by ρ⁴'}
+      - {source: {s: -3, w: -3}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'Π0, generated by ρ³'}
+      - {source: {s: -2, w: -2}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'Π0, generated by ρ²'}
+      - {source: {s: -1, w: -1}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'Π0, generated by ρ'}
+      - {source: {s: 0, w: -1}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'Π1: ρ·τη and ρ³ν'}
+      - {source: {s: 0, w: -2}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2', plain: 'Z_2 + Z/2'}, note: 'Π2: τ²ω (realizes to 2 in classical π_0) and ρ⁶ν²'}
+      - {source: {s: 1, w: -1}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'Π2: η·τ²ω = ρ(τη)² and ρ⁵ν²'}
+      - {source: {s: 2, w: 0}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, note: 'Π2: (τη)², η²·τ²ω and ρ⁴ν²'}
+      - {source: {s: 4, w: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π2: ρ²ν²'}
+      - {source: {s: 5, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π2: ρν²'}
+      - {source: {s: 0, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: 'Z/2 + Z/8'}, note: 'Π3: ρ³·τ²ν (Z/2) and ρ⁷σ (Z/8)'}
+      - {source: {s: 1, w: -2}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: 'Z/4 + Z/8'}, note: 'Π3: ρ²·τ²ν (Z/4) and ρ⁶σ (Z/8)'}
+      - {source: {s: 2, w: -1}, value: {latex: '(\mathbb{Z}/8)^{2}', plain: '(Z/8)^2'}, note: 'Π3: ρ·τ²ν and ρ⁵σ'}
+      - {source: {s: 3, w: 0}, value: {latex: '(\mathbb{Z}/8)^{3}', plain: '(Z/8)^3'}, note: 'Π3: τ²ν = ν_top + ρ⁴σ, ρ³·τν² and ρ⁴σ, each of order 8 (§8.7)'}
+      - {source: {s: 7, w: 4}, value: {latex: '\mathbb{Z}/32\oplus(\mathbb{Z}/4)^{2}', plain: 'Z/32 + (Z/4)^2'}, note: 'Π3: σ (order 32), ρησ and ρε̄ − 4σ (order 4 each) (§8.7)'}
+      - {source: {s: 8, w: 5}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}, note: 'Π3: ε̄ (order 8) and ησ (order 4)'}
+      - {source: {s: 9, w: 6}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}, note: 'Π3: ηε̄ (order 8) and η²σ'}
+    localization:
+      kind: completion
+      at: 2
+      note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{R}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
+  - id: dugger_isaksen_r_motivic_negative_stems
+    atlas: motivic_stable
+    title: Negative topological stems of Milnor–Witt stems 1 to 3 over $\mathbb{R}$, 2-completed
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\hat\pi_{s,w}$ over $\mathbb{R}$, 2-completed, for $s<0$ in Milnor–Witt stems $1,2,3$: $\mathbb{Z}/2$ generated by
+      $\rho^{3-s}\nu$ ($m=1$), $\mathbb{Z}/2$ generated by $\rho^{6-s}\nu^2$ ($m=2$), $\mathbb{Z}/8$ generated by
+      $\rho^{7-s}\sigma$ ($m=3$). In Dugger–Isaksen's Figure 4 these cells are the continuation of an arrow
+      ("infinitely many multiplications by $\rho$"); the groups are the atlas's reading, see the sketch.
+    sketch: >-
+      In Milnor–Witt degrees $1,2,3$ the only $\mathbb{F}_2[\rho]$-module generators of $\mathrm{Ext}_{\mathbb{R}}$ that
+      are not $\rho$-torsion are $h_2$; $h_2^2$; $h_3$, $h_1h_3$, $h_1^2h_3$ (Table 7), and the $\rho$-torsion generators
+      do not reach negative stems. With no Adams differentials (Proposition 7.1) the $E_\infty$-page in stem $s<0$ is one
+      $\mathbb{F}_2$ for $m=1,2$, so the group is $\mathbb{Z}/2$; for $m=3$ it is $\rho^{k}h_3$, $\rho^{k+1}h_1h_3$,
+      $\rho^{k+2}h_1^2h_3$ with $k=7-s$, joined by multiplication by $h_0+\rho h_1$, which detects $2$, as §8.7 states for
+      $k=4$; so $\mathbb{Z}/8$.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: primary}
+    citations:
+      - {ref: DuggerIsaksen2017MW, locator: 'Figure 4 (v1, p. 31)', note: 'the arrows to the left from ρ³ν, ρ⁶ν² and ρ⁷σ in stem 0'}
+      - {ref: DuggerIsaksen2017MW, locator: 'Table 7 (v1, p. 23)', note: 'F2[ρ]-module generators of Ext over R in Milnor–Witt degrees 0–4; (ρ^k) ρ^k-torsion, (loc) ρ-local'}
+      - {ref: DuggerIsaksen2017MW, locator: 'Proposition 7.1 (v1, p. 16)', note: 'no Adams differentials up through Milnor–Witt degree four'}
+      - {ref: DuggerIsaksen2017MW, locator: '§8, Definition 8.1 and the paragraph after it (v1, p. 19); §8.7 (v1, p. 21)', note: '2 is detected by h0 + ρh1; ρ⁴σ generates Z/8, detected by ρ⁴h3, ρ⁵h1h3, ρ⁶h1²h3'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over R the HZ/2-nilpotent completion of the sphere is its 2-completion'}
+    verification:
+      level: unverified
+      note: >-
+        No sentence or picture of the source gives these groups: Figure 4 shows only an arrow. The values are the
+        atlas's deduction from Table 7, Proposition 7.1 and the extension in §8.7 (read 2026-12-04 in arXiv
+        1502.01007v1 by claude-opus-5-5). They agree with the 2-parts of the atlas's $C_2$-equivariant values
+        ($\pi^s_1$, $\pi^s_2$, $\pi^s_3$ and $\mathbb{Z}/2$ from `fixed_points_negative`), which `bgi_iso` identifies
+        with them.
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -4, w: -5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π1: ρ⁷ν'}
+      - {source: {s: -3, w: -4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π1: ρ⁶ν'}
+      - {source: {s: -2, w: -3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π1: ρ⁵ν'}
+      - {source: {s: -1, w: -2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π1: ρ⁴ν'}
+      - {source: {s: -3, w: -5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π2: ρ⁹ν²'}
+      - {source: {s: -2, w: -4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π2: ρ⁸ν²'}
+      - {source: {s: -1, w: -3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Π2: ρ⁷ν²'}
+      - {source: {s: -2, w: -5}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 'Π3: ρ⁹σ'}
+      - {source: {s: -1, w: -4}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 'Π3: ρ⁸σ'}
+    localization:
+      kind: completion
+      at: 2
+      note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{R}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
