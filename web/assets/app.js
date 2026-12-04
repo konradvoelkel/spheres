@@ -326,7 +326,9 @@ function askDoubt(n) {
   const no = el("button", null, "Cancel"); no.type = "button";
   no.addEventListener("click", () => f.remove());
   f.addEventListener("submit", (ev) => { ev.preventDefault(); cast(n, "doubt", ta.value.trim() || null); });
-  f.append(el("p", "legend", VOTE_HELP.doubt), lab, ta, ok, " ", no);
+  // Consent version 2 (service/web.py CONSENT): sending a reason is the declaration next to the button.
+  const decl = el("p", "legend", "If you write a reason: I am at least 18 years old, and I dedicate the reason to the public domain (CC0 1.0).");
+  f.append(el("p", "legend", VOTE_HELP.doubt), lab, ta, decl, ok, " ", no);
   n.append(f);
   ta.focus();
 }
@@ -335,7 +337,7 @@ async function cast(n, kind, reason) {
   const key = n.dataset.voteKey;
   try {
     const r = await fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key, token: voteToken(), kind, reason }) });
+      body: JSON.stringify({ key, token: voteToken(), kind, reason, consent: reason ? "2" : undefined }) });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "failed");
     votesState.counts[key] = j.counts;
@@ -417,7 +419,7 @@ async function initSubmissions() {
       row("Reference", s.reference);
       row("Identifier", s.ref_id);
       row("Locator", s.locator);
-      row("Description", s.description);
+      row("Description", s.description && (s.licence === "CC0-1.0" ? `${s.description} (public domain, CC0 1.0)` : s.description));
       row("Value", s.proposed_value);
       row("Status", s.proposed_status);
       row("Credit", s.credit);

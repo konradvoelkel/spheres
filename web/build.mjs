@@ -579,7 +579,7 @@ page("/contribute/", {
 <p class="legend">Only the moderators see it; it is not published and not passed on.</p>
 </fieldset>
 <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
-<p><label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that what I enter is stored for moderation as the <a href="/privacy/">privacy notice</a> describes: the reference and the cell are listed publicly at once, the description and value once a moderator has decided.</label></p>
+<p><label class="consent"><input type="checkbox" name="consent" value="2" required> I am at least 18 years old. I dedicate what I write here (description, value, locator) to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so that it can enter the atlas's dataset (CC BY 4.0). I agree that it is stored for moderation as the <a href="/privacy/">privacy notice</a> describes: the reference and the cell are listed publicly at once, the description and value once a moderator has decided.</label></p>
 <p><button type="submit">Submit for moderation</button></p>
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
@@ -598,7 +598,7 @@ for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Dou
     description: `${title} by experts of statements in the Atlas of Spheres.`,
     body: `<h1>Expert votes: ${title.toLowerCase()}</h1>
 <p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “${esc(VOTE_HELP.confirm)}” <strong>⚑ doubt</strong>: “${esc(VOTE_HELP.doubt)}”</p>
-<p>${kind === "doubt" ? "Doubts are the list of what to investigate. A reason given with a doubt appears here once a moderator has read it. Once a doubt is cleared (the entry corrected, or the source re-read and confirmed), a moderator marks it resolved with a comment; it then moves to the end of this list." : "Confirmations are counts, not proofs."} Votes are anonymous: the server keeps one vote per browser and statement, a hash of a random number your browser made up, and no names. They sort, they do not prove. See also: <a href="/votes/${other[0]}/">${other[1].toLowerCase()}</a>.</p>
+<p>${kind === "doubt" ? "Doubts are the list of what to investigate. A reason given with a doubt appears here once a moderator has read it; reasons are in the public domain (CC0 1.0). Once a doubt is cleared (the entry corrected, or the source re-read and confirmed), a moderator marks it resolved with a comment; it then moves to the end of this list." : "Confirmations are counts, not proofs."} Votes are anonymous: the server keeps one vote per browser and statement, a hash of a random number your browser made up, and no names. They sort, they do not prove. See also: <a href="/votes/${other[0]}/">${other[1].toLowerCase()}</a>.</p>
 <div id="votelist" data-kind="${kind}"><p class="legend">The list is loaded from the server and needs JavaScript.</p></div>${lookup}`,
   });
 }

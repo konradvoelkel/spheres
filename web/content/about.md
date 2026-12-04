@@ -24,7 +24,7 @@ Entries are drafted with the help of a language model (Claude, by Anthropic) and
 
 ## Contributing
 
-Every result and every cell has **Add information**: name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
+Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
 
 If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser; a reason given with a doubt is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.
 
@@ -32,4 +32,4 @@ Right now the atlas holds {{atlases}} atlases and {{maps}} maps, with {{entries}
 
 ## Licences and versions
 
-The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code under the MIT licence. The mathematics belongs to its authors: cite them, with the locator; each page shows how. Every page names the dataset version (commit {{commit}}, {{date}}); the whole dataset is available as [atlas.json](/atlas.json) with its [schema](/atlas.schema.json). Formulas are typeset with [KaTeX](https://katex.org/) (MIT) when the site is built; the site loads nothing from other servers.
+The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code under the MIT licence. What readers write into a suggestion or a doubt's reason they dedicate to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so it can enter the dataset; accepted suggestions credit their sender by name if they gave one. The mathematics belongs to its authors: cite them, with the locator; each page shows how. Every page names the dataset version (commit {{commit}}, {{date}}); the whole dataset is available as [atlas.json](/atlas.json) with its [schema](/atlas.schema.json). Formulas are typeset with [KaTeX](https://katex.org/) (MIT) when the site is built; the site loads nothing from other servers.

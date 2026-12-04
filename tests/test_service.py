@@ -119,13 +119,14 @@ def api(tmp_path, store):
     srv.shutdown()
 
 
-FORM = {"reference": "Morel 2012", "description": "says so", "consent": "yes", "atlas": "mot",
+FORM = {"reference": "Morel 2012", "description": "says so", "consent": "2", "atlas": "mot",
         "target": "p=2, q=1", "source": "a=1,b=0", "name": "Ann", "email": "ann@example.org"}
 
 
 def test_submit(api):
     base, store, _ = api
     assert req(base + "/api/submit", {**FORM, "consent": ""})[0] == 400
+    assert req(base + "/api/submit", {**FORM, "consent": "yes"})[0] == 400      # version 1 is no longer accepted
     assert req(base + "/api/submit", {**FORM, "target": "p=2;rm -rf"})[0] == 400
     assert req(base + "/api/submit", FORM, {"Sec-Fetch-Site": "cross-site"})[0] == 403
     assert req(base + "/api/submit", {**FORM, "website": "spam"})[0] == 200
@@ -133,6 +134,7 @@ def test_submit(api):
     assert st == 200 and "#1" in body
     s = store.submission(1)
     assert json.loads(s["target"]) == {"p": 2, "q": 1} and s["email"] == "ann@example.org"
+    assert (s["consent"], s["licence"]) == (2, "CC0-1.0")
     assert len(store.submissions()) == 1                      # the honeypot one was dropped
 
 
@@ -148,8 +150,10 @@ def test_vote_api(api):
     assert post_json(base + "/api/vote", {"key": "nope", "token": TOKEN_A, "kind": "confirm"})[0] == 400
     assert post_json(base + "/api/vote", {"key": "e1#1.2", "token": TOKEN_A, "kind": "confirm"})[0] == 400   # cells only for tables
     assert post_json(base + "/api/vote", {"key": "e1", "token": TOKEN_A, "kind": "confirm"}, headers={"Sec-Fetch-Site": "cross-site"})[0] == 403
-    st, body = post_json(base + "/api/vote", {"key": "t1#_.3.0", "token": TOKEN_A, "kind": "doubt", "reason": "typo"})
+    assert post_json(base + "/api/vote", {"key": "t1#_.3.0", "token": TOKEN_A, "kind": "doubt", "reason": "typo"})[0] == 400  # no declaration
+    st, body = post_json(base + "/api/vote", {"key": "t1#_.3.0", "token": TOKEN_A, "kind": "doubt", "reason": "typo", "consent": "2"})
     assert st == 200 and json.loads(body)["counts"]["doubt"] == 1
+    assert store.vote_list("doubt", moderation=True)[0]["reason"] == "typo"
     post_json(base + "/api/vote", {"key": "e1", "token": TOKEN_A, "kind": "confirm"})
     st, body = req(base + "/api/votes?keys=" + urllib.parse.quote("e1,t1#_.3.0,bogus"))
     assert json.loads(body) == {"e1": {"confirm": 1, "doubt": 0, "doubt_resolved": 0},

@@ -8,6 +8,7 @@
 - Privacy notice and Impressum describe the write path (local storage only after a vote, what is public when, Claude API, e-mail deleted six months after the decision).
 - Hardening after comparing with the sibling projects: at most 16/8 handler threads and a 30 s socket timeout per connection (compete's pattern), rate limits count IPv6 clients per /64 (hAInrich2 D26), a doubt's reason stays private until a moderator publishes it, and accept refuses a contribution that marks an item above `unverified` unless the moderator states what was read; that statement goes into `docs/VERIFICATION.md` with the commit. The smoke test checks that nothing is stored in the browser before the first vote.
 - Moderation listens on a socket file (`service.mod --socket`), so other services on the server cannot reach it past basic auth; `site/deploy-app.sh` delivers the service code and its hashed, wheel-only dependencies (`service/requirements.txt`, kept equal to `uv.lock` by a test) and restarts the three units. Server patch `0003` updated to both.
+- Licence of contributions (Konrad): senders are at least 18 and dedicate descriptions, values and doubt reasons to the public domain under CC0 1.0; consent version 2 in the form, next to the doubt reason, in the privacy notice, About and Impressum; stored per submission and per reason.
 - `site/deploy.sh`: `DEPLOY_MODE=rebuild` (the server builds `origin/main`) for when the publisher runs; the upload mode now refuses a tree whose `data/` differs from `origin/main`.
 
 ## 2026-12-04 (evening)

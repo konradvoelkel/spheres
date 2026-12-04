@@ -691,6 +691,12 @@ None of them combines expert endorsement votes with literature-level error track
 - The only required fields are a **literature reference** (free text, plus an optional arXiv id or
   DOI or URL) and a **description** in plain words of what is in there. Optional: proposed value,
   status, locator, and the submitter's name (for credit) and e-mail (private, for questions).
+- One checkbox, the consent (version 2, Konrad 2026-12-04, as hAInrich2 D30/D48): the sender is at
+  least 18, dedicates what they write to the public domain under **CC0 1.0** (so it can enter the
+  CC BY 4.0 dataset; in Germany copyright cannot simply be waived, CC0 is the waiver with a fallback
+  licence), and agrees to the storage the privacy notice describes. The server accepts only
+  version 2 and stores `consent` and `licence` with the submission. Age is not checked; there are no
+  accounts. Reading and voting stay open to everyone.
 - Submitting puts it in the **moderation queue**; the answer page gives the submission's address.
 - Spam: no CAPTCHA yet (Konrad). Same-origin check, a honeypot field, size limits, a per-address
   and a global rate limit (checked and counted in one step, PLAYBOOK §3.6), no links rendered as
@@ -726,6 +732,8 @@ None of them combines expert endorsement votes with literature-level error track
   **✓ confirm** = "as an expert I confirm this is true / stated so in the cited literature";
   **⚑ doubt** = "as an expert I doubt this: the literature is wrong here, or it is not transcribed
   correctly". Statements: entries, families, rules, map rules, tables, and each value of a table.
+- A doubt's optional reason carries the same declaration next to its Send button (at least 18, CC0
+  1.0); the API takes a reason only with `consent: "2"` and stores `reason_licence`.
 - `/votes/confirmations/` and `/votes/doubts/` list all of them; doubts are the investigation queue.
   A moderator can **resolve** a doubt (with a comment, admin-only for now) once it is cleared, which
   moves it out of the open list but keeps it in the history.

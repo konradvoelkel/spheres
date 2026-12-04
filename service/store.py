@@ -47,11 +47,14 @@ CREATE TABLE IF NOT EXISTS ledger (
 MIGRATIONS = (
     ("votes", "reason_public", "INTEGER NOT NULL DEFAULT 0"),
     ("submissions", "read_note", "TEXT"),
+    ("submissions", "consent", "INTEGER"),          # consent version; 2 = at least 18 + CC0 (web.py CONSENT)
+    ("submissions", "licence", "TEXT"),             # of what the sender wrote: CC0-1.0
+    ("votes", "reason_licence", "TEXT"),            # of the doubt's reason: CC0-1.0 when there is one
 )
 
 PUBLIC_PENDING = ("id", "created", "status", "atlas", "target", "source", "base", "item", "reference", "ref_id")
 PUBLIC_DECIDED = PUBLIC_PENDING + ("description", "proposed_value", "proposed_status", "locator",
-                                   "decided_at", "reason", "applied", "commit_sha")
+                                   "decided_at", "reason", "applied", "commit_sha", "licence")
 
 
 def now() -> str:
@@ -142,7 +145,7 @@ class Store:
             return dict(r) if r else None
 
     # ---- votes -----------------------------------------------------------------------
-    def vote(self, key: str, token: str, kind: str | None, reason: str | None) -> dict:
+    def vote(self, key: str, token: str, kind: str | None, reason: str | None, reason_licence: str | None = None) -> dict:
         """kind None withdraws this browser's vote. One vote per browser and statement."""
         th = token_hash(token)
         with self.lock, self.connect() as c:
@@ -150,11 +153,13 @@ class Store:
                 c.execute("DELETE FROM votes WHERE key = ? AND token = ?", (key, th))
             else:
                 t = now()
-                c.execute("""INSERT INTO votes (key, token, kind, reason, created, updated) VALUES (?,?,?,?,?,?)
+                c.execute("""INSERT INTO votes (key, token, kind, reason, reason_licence, created, updated) VALUES (?,?,?,?,?,?,?)
                              ON CONFLICT(key, token) DO UPDATE SET kind = excluded.kind, reason = excluded.reason,
+                             reason_licence = excluded.reason_licence,
                              updated = excluded.updated, resolved_at = NULL, resolution = NULL,
                              reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END""",
-                          (key, th, kind, reason if kind == "doubt" else None, t, t))
+                          (key, th, kind, reason if kind == "doubt" else None,
+                           reason_licence if kind == "doubt" and reason else None, t, t))
         return self.counts([key])[key]
 
     def counts(self, keys: list[str]) -> dict[str, dict]:

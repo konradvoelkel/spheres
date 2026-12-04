@@ -27,6 +27,10 @@ LIMITS = {"reference": 2000, "ref_id": 300, "description": 6000, "proposed_value
           "locator": 300, "name": 200, "email": 200, "atlas": 40, "target": 200, "source": 200, "base": 60, "item": 80,
           "reason": 2000}
 STATUSES = {"", "proved", "conditional", "conjecture", "open_unknown"}
+# Consent version 2 (Konrad, 2026-12-04, as hAInrich2 D30/D48): the sender is at least 18 and dedicates
+# what they write to the public domain under CC0 1.0. Version 1 ("yes") is no longer accepted.
+CONSENT = "2"
+LICENCE = "CC0-1.0"
 
 
 class Keys:
@@ -105,8 +109,9 @@ class App:
             problems.append("reference and description are required")
         if f["proposed_status"] not in STATUSES:
             problems.append("status")
-        if form.get("consent") != "yes":
-            problems.append("consent to the processing described in the privacy notice")
+        if form.get("consent") != CONSENT:
+            problems.append("the declaration above the button (at least 18, public domain, privacy notice); "
+                            "if you ticked it, reload the form: it has changed")
         target, source = parse_index(f["target"]), parse_index(f["source"])
         if (f["target"] and target is None) or (f["source"] and source is None):
             problems.append("cell indices")
@@ -119,7 +124,7 @@ class App:
             "item": f["item"] or None, "reference": f["reference"], "ref_id": f["ref_id"] or None,
             "description": f["description"], "proposed_value": f["proposed_value"] or None,
             "proposed_status": f["proposed_status"] or None, "locator": f["locator"] or None,
-            "name": f["name"] or None, "email": f["email"] or None})
+            "name": f["name"] or None, "email": f["email"] or None, "consent": int(CONSENT), "licence": LICENCE})
         body = (f"<h1>Thank you</h1><p>Your submission <strong>#{sid}</strong> is in the moderation queue. "
                 f"Its state is listed on <a href=\"/submissions/#s{sid}\">the submissions page</a>.</p>"
                 "<p>Until a moderator has looked at it, only its reference and target are public.</p>")
@@ -143,7 +148,10 @@ class App:
             return send_json(h, 400, {"error": "Invalid request."})
         if reason is not None and (not isinstance(reason, str) or len(reason) > LIMITS["reason"]):
             return send_json(h, 400, {"error": "Reason too long."})
-        counts = self.store.vote(key, token, kind, (reason or "").strip() or None)
+        reason = (reason or "").strip() or None
+        if reason and kind == "doubt" and str(data.get("consent", "")) != CONSENT:
+            return send_json(h, 400, {"error": "A reason needs the declaration next to it (at least 18, public domain). Reload the page."})
+        counts = self.store.vote(key, token, kind, reason, LICENCE if reason and kind == "doubt" else None)
         return send_json(h, 200, {"key": key, "counts": counts, "mine": kind})
 
     # GET /api/votes?keys=a,b
