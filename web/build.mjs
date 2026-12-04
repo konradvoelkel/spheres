@@ -421,7 +421,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 <p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>

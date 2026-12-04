@@ -212,10 +212,7 @@ function initGrid(D) {
         }
         if (!v) {
           td.className = "empty";
-          if (c.links.length) {
-            const b = cellButton(c, null);
-            td.append(b);
-          }
+          td.append(cellButton(c, null));
           continue;
         }
         td.append(cellButton(c, v, s));
@@ -256,9 +253,11 @@ function initGrid(D) {
     btn.type = "button";
     btn.className = "cell";
     if (!v) {
-      btn.classList.add("linkonly");
-      btn.textContent = "·";
-      btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here; links to other atlases`);
+      // Every cell in the window can be opened, so there is always a place to add what is known.
+      const linked = c.links.length > 0;
+      btn.classList.add(linked ? "linkonly" : "nothing");
+      btn.textContent = linked ? "·" : "";
+      btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here${linked ? "; links to other atlases" : ""}`);
       btn.addEventListener("click", () => openDrawer(c, null));
       return btn;
     }

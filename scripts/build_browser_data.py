@@ -101,8 +101,7 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             crd = K.coords(t, s)
             slots = [table.get((aid, cell_key(t, s), lv)) for lv in levels_of(kind)]
             lk = links.get((aid, cell_key(t, s)), [])
-            if not any(slots) and not lk:
-                continue
+            # Every cell of the window is kept, empty or not, so the reader can open it (and add to it).
             cands, view = [], {lv: {} for lv in ("sheaf", "sections")}
             offs = {}
             for lv, slot in zip(levels_of(kind), slots):

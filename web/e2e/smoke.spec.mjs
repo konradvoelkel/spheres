@@ -84,6 +84,18 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   expect(w.errors).toEqual([]);
 });
 
+test("a cell with nothing catalogued can still be opened", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/");
+  const cell = page.getByRole("button", { name: /^k = 20\b.*: nothing catalogued here/ });
+  await expect(cell).toBeVisible();
+  await cell.click();
+  const d = page.locator("#drawer");
+  await expect(d).toBeVisible();
+  await expect(d).toContainText("nothing catalogued in this atlas yet");
+  expect(w.errors).toEqual([]);
+});
+
 test("entry pages work without JavaScript", async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();

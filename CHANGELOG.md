@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (night) — every cell can be opened
+
+- Cells with nothing catalogued and no link to another atlas (e.g. $\pi^s_{20}$) were left out of the page data and could not be clicked. Now every cell of the display window is in the bundle (6228 instead of 5896) and opens the drawer ("nothing catalogued in this atlas yet", and "Add information" where the write path is on). Smoke test added. Pages grow by at most 3 KB compressed.
+
 ## 2026-12-04 (night) — wider tables
 
 - Every atlas's display window grows by one or two steps (SPEC §11a): motivic unstable to $p\le14$, $q\le7$, stems to 4, weight shifts to 4; $C_2$ unstable to $p\le8$, $q\le4$; motivic stable to stem 4 and weights $-5..6$; $C_2$ stable to stem 4 and weights $-6..10$; classical unstable and étale to $n\le10$, $k\le13$; classical stable to stem 21. 5896 cells instead of 2965. New cells beyond the sources stay empty, marked "nothing catalogued"; families and the Freudenthal range fill what they cover (e.g. $\pi_{17}(S^{10})=\mathbb{Z}/240$). The open cells grow from 36 to 45 only because the open family `pi1_s1_gm_open` and the conjecture `af_p1_smash_stable_conjecture` reach more cells. Compressed atlas pages grow by at most about 40% (largest: motivic stable, 77 KB gzipped).
