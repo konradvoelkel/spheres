@@ -1207,6 +1207,25 @@ references:
       2), onto after $(n-3)$-fold and split onto after $n$-fold contraction (Theorem 3); an EHP-type exact sequence for $\pi_3(\mathbb{A}^3\smallsetminus0)$
       (Theorem 4); Conjectures 5 and 7 ($\mathbf{K}^M_{n+2}/24\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$,
       $n\ge4$). An extended abstract: the theorems are announced without proofs.
+  - id: HogadiKulkarni2018
+    type: preprint
+    authors: [Amit Hogadi, Girish Kulkarni]
+    title: Gabber's presentation lemma for finite fields
+    year: 2018
+    arxiv: '1612.09393'
+    note: >-
+      Read as arXiv v3 (3 Jul 2018); no journal reference on arXiv. Druzhinin's bibliography gives J. reine angew.
+      Math. (Crelle), 2018; not checked. The paper proves the presentation lemma only; it does not state a
+      consequence for connectivity.
+  - id: Druzhinin2019Connectivity
+    type: preprint
+    authors: [Andrei Druzhinin]
+    title: Stable connectivity over a base
+    year: 2019
+    arxiv: '1911.05014'
+    note: >-
+      Read as arXiv v3 (2 Jan 2020); no journal reference on arXiv. Its $\pi^{\mathbb{P}^1}_{i+j,j}$ is the atlas's
+      $\pi_{s,w}$ with $s=i+j$, $w=j$, so $i$ is the Milnor–Witt stem $m$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1283,10 +1302,26 @@ rules:
     where: m < 0
     base: {id: perfect_field}
     status: proved
-    statement: $\pi_{s,w}(\mathbb{1})=0$ for $s<w$ (Morel's stable connectivity).
+    statement: >-
+      $\pi_{s,w}(\mathbb{1})=0$ for $s<w$ (Morel's stable connectivity), over every perfect field, finite fields
+      included. Morel's proof (K-Theory 2005, Theorem 6.1.8) uses Gabber's presentation lemma, published only for
+      infinite fields until Hogadi–Kulkarni proved it over finite fields; Druzhinin also proves the connectivity over any
+      field without hypotheses on it. The vanishing holds over imperfect fields too; the atlas records it over perfect
+      fields.
     techniques: [{id: unstable_connectivity, role: contributory}]
-    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: '§1.2, first paragraph', note: 'quoting Morel; stated there for characteristic 0'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Morel''s stable connectivity paper not read'}
+    citations:
+      - {ref: Druzhinin2019Connectivity, locator: 'Theorem 1 and Remark 2 (v3, p. 2)', note: 'Morel''s Theorem 6.1.8 over an arbitrary base field; the sheaves π^{P¹}_{i+j,j}(X) vanish for i < 0'}
+      - {ref: Druzhinin2019Connectivity, locator: '§1.4 (v3, p. 3)', note: 'Morel''s Gabber-lemma argument covers an arbitrary field once Hogadi–Kulkarni settle finite fields'}
+      - {ref: Druzhinin2019Connectivity, locator: 'Theorem 7 (v3, p. 8)', note: 'connectivity over a base of Krull dimension d, no residue-field hypothesis; d = 0 for a field'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (v3, p. 1)', note: 'Gabber''s presentation lemma over a finite field'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: '§1.2, first paragraph', note: 'quoting Morel; stated there for characteristic 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Druzhinin and Hogadi–Kulkarni read at the locators (arXiv v3 each). Morel 2005 and Morel's 2004 Trieste notes are
+        not on arXiv and were not read; their content is taken from Druzhinin's account.
     added: 2026-12-04
   - id: rondigs_spec_z_vanishing
     atlas: motivic_stable

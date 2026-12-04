@@ -77,6 +77,9 @@
   June 2013), read: cited as the original of the conjecture on $\pi_n(\mathbb{A}^n\smallsetminus0)$, $n\ge4$
   (Conjecture 7) and for the announced surjectivity of the degree map after $(n-3)$-fold contraction (Theorem 3), on the
   conjecture family of Asok–Wickelgren–Williams.
+- Stable connectivity of the motivic sphere (`motivic_stable_vanishing`) now cites sources that cover finite fields:
+  Hogadi–Kulkarni (arXiv 1612.09393, Gabber's presentation lemma over finite fields) and Druzhinin (arXiv 1911.05014,
+  stable connectivity over any field and over a base); previously only a characteristic-0 statement was cited.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

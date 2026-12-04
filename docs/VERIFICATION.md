@@ -713,3 +713,19 @@ pp. 2–3 on the 300 dpi page images, p. 1 (setting) in the text layer.
 | Asok–Fasel OWR 2013 | Remark 8, p. 3 | the conjecture stabilizes to Morel's conjecture on the stable $\pi_1$; the stable one does not imply the unstable one | not used (context) |
 
 $\mathbf{K}^M$ (not $\mathbf{K}^{MW}$) in Conjecture 7 checked on the page image.
+
+## Log, 2026-12-04 (Claude, stable connectivity over finite fields)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Druzhinin 2019 (arXiv 1911.05014v3) | Theorem 1, Remark 2 (p. 2) | Morel's Theorem 6.1.8 (K-Theory 2005) over an arbitrary base field: connective $S^1$-spectra stay connective after $\mathbb{A}^1$-localization; hence the sheaves $\pi^{\mathbb{P}^1}_{i+j,j}(X)$ vanish for $i<0$, $X$ smooth | `motivic_stable_vanishing` |
+| the same | §1.1 (p. 1), §1.4 (p. 3) | Morel's Trieste notes give an argument over perfect fields, Morel 2005 one over infinite fields via Gabber's presentation lemma; Hogadi–Kulkarni's lemma over finite fields makes the second cover every field | `motivic_stable_vanishing` |
+| the same | Theorem 7 (p. 8) | for $S$ of Krull dimension $d$, $U$ essentially smooth henselian local, $F$ connective: $[U,F\wedge S^i]=0$ in $\mathcal{SH}^{S^1}(S)$ and $\mathcal{SH}(S)$ for $i>d$; no hypothesis on residue fields ($d=0$: any field) | `motivic_stable_vanishing` |
+| Hogadi–Kulkarni (arXiv 1612.09393v3) | Theorem 1.1 (p. 1); Introduction (p. 1) | Gabber's presentation lemma for a smooth variety over a finite field; the published proof had covered infinite fields only. The paper states no connectivity consequence | `motivic_stable_vanishing` |
+| Wilson–Østvær (arXiv 1601.06398v2) | Remark 1.4 (p. 3); §2.4 (p. 8) | the published proof (they cite Morel 2012) holds for infinite fields; Panin's finite-field argument is private, so they assume connectivity over $\mathbb{F}_q$ (2017; predates Druzhinin, does not cite Hogadi–Kulkarni) | context only |
+
+Not read: Morel 2005 (K-Theory 35, Theorem 6.1.8) and Morel 2004 (ICTP Trieste notes, Theorems 4.2.10, 5.2.3); neither is on
+arXiv. Their hypotheses are taken from Druzhinin's account (and Schmidt–Strunk, arXiv 1602.08356v3, Theorem 4.2, p. 17, which
+quotes Theorem 6.1.8 for "the spectrum of a field"). Morel 2012 (manuscript, read from the project's cached copy), footnote 2
+(ms p. 10): the presentation lemma was proven in the literature only for $k$ infinite; Gabber's finite-field proof was a
+private communication.
