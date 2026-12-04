@@ -20,21 +20,21 @@ atlases:
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z, Spec_Z_p]
-    display: {m_min: -1, m_max: 4, w_min: -5, w_max: 6}
+    display: {m_min: -1, m_max: 20, w_min: -5, w_max: 6}
   - id: classical_unstable
     label: Classical, unstable
     kind: classical_unstable
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
     bases: [integral]
-    display: {n_max: 20, k_min: -1, k_max: 19}
+    display: {n_max: 35, k_min: -1, k_max: 42}
   - id: classical_stable
     label: Classical, stable
     kind: classical_stable
     path: classical-stable
     description: Stable stems $\pi^s_k$.
     bases: [integral]
-    display: {k_min: -1, k_max: 21}
+    display: {k_min: -1, k_max: 126}
   - id: c2_unstable
     label: $C_2$-equivariant, unstable
     kind: c2_unstable

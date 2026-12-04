@@ -762,3 +762,8 @@ arXiv. Their hypotheses are taken from Druzhinin's account (and Schmidt–Strunk
 quotes Theorem 6.1.8 for "the spectrum of a field"). Morel 2012 (manuscript, read from the project's cached copy), footnote 2
 (ms p. 10): the presentation lemma was proven in the literature only for $k$ infinite; Gabber's finite-field proof was a
 private communication.
+
+## Log, 2026-12-04 (Claude, display windows widened)
+
+Nothing read: the display windows of the classical stable, classical unstable and motivic stable atlases were widened
+(Konrad's decision of 2026-12-04), so that the values of the next literature packages lie inside them. No value changed.
