@@ -47,6 +47,11 @@ def m_e041(d): entry(d)["citations"][0]["locator"] = None
 def m_e042(d): entry(d)["value"] = {"latex": "?", "plain": "?"}
 def m_e044(d): entry(d)["status"] = "open_unknown"
 def m_e045(d): entry(d)["verification"] = {"level": "citation_checked", "by": None, "date": None}
+def m_e046(d):
+    d["vocabularies"]["techniques"][0]["summary"] = {
+        "text": "It says “" + " ".join(["word"] * 16) + "”.",
+        "citations": [{"ref": entry(d)["citations"][0]["ref"], "locator": "Thm 1"}],
+        "verification": {"level": "unverified"}}
 def m_e050(d): d["families"][0]["where"] = "__import__('os')"
 def m_e060(d): add_entry(d)
 def m_e061(d): add_entry(d, level="sheaf", source={"a": 2, "b": 2}, value={"latex": "\\mathbb{Z}", "plain": "Z"})
@@ -84,3 +89,12 @@ def test_code(code, validate_codes):
     out = CASES[code](d)
     codes = validate_codes(out if isinstance(out, str) else d)
     assert code in codes, codes
+
+
+def test_short_summary_with_short_quote_is_clean(validate_codes):
+    d = minimal()
+    d["vocabularies"]["techniques"][0]["summary"] = {
+        "text": "A brief account with a “short quotation of six words” and $\\pi_{1,0}$.",
+        "citations": [{"ref": entry(d)["citations"][0]["ref"], "locator": "Thm 1"}],
+        "verification": {"level": "citation_checked", "by": "claude", "date": "2026-12-04"}}
+    assert validate_codes(d) == []

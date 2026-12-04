@@ -557,6 +557,31 @@
           "items": {
             "type": "string"
           }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "citations",
+            "verification"
+          ],
+          "description": "A brief description written from the cited sources (Markdown with $...$ math). At most 90 words; quotations in “…” of at most 15 words, at most two (E046).",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "citations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/citation"
+              }
+            },
+            "verification": {
+              "$ref": "#/$defs/verification"
+            }
+          }
         }
       }
     },

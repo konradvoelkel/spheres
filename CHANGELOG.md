@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (night) — technique summaries
+
+- Every technique page has a brief summary ("In brief"), written by Claude from the cited passages of its sources, read the same day (Morel's manuscript, Asok–Fasel 2014 and 2015, Asok–Bachmann–Hopkins, Röndigs–Spitzweck–Østvær 2019 and 2024, Dugger–Isaksen), with a locator for each source and a verification badge. The validator keeps them brief and their quotations short (new code E046: at most 90 words, at most two quotations of at most 15 words, a locator on every citation). Log in `docs/VERIFICATION.md`.
+
 ## 2026-12-04 (late night) — first values from the literature campaign
 
 - **Motivic stable 2-line**, from Röndigs–Spitzweck–Østvær, Duke 2024 (read as arXiv v1): $\pi_{6,4}\mathbb{1}\cong\mathbb{Z}/2$ (Theorem 1.2), $\pi_{3,1}\mathbb{1}\cong K^M_3/2\oplus\mu_{24}$ over fields of characteristic 0 (§1 after Theorem 1.2), and over $\mathbb{C}$ the value $\mathbb{Z}/24$ with complex realization an isomorphism onto $\pi^s_3$ (Lemma 5.9). Proposed by the campaign's reader, read at the PDF by Claude (Opus), all `citation_checked`; log in `docs/VERIFICATION.md`.

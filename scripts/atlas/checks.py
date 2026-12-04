@@ -86,6 +86,32 @@ def _verification(v: dict, path: tuple) -> list[Finding]:
     return []
 
 
+SUMMARY_WORDS, QUOTE_WORDS, QUOTES = 90, 15, 2
+_MATH = __import__("re").compile(r"\$[^$]*\$")
+_QUOTE = __import__("re").compile(r"“([^”]*)”|\"([^\"]*)\"")
+
+
+def _words(s: str) -> int:
+    return len(_MATH.sub("M", s).split())
+
+
+def _summary(s: dict, P: tuple) -> list[Finding]:
+    """E046: a technique summary is brief, quotes its sources only in short passages, and locates each citation."""
+    out, text = [], s.get("text") or ""
+    if _words(text) > SUMMARY_WORDS:
+        out.append(Finding("E046", f"summary has {_words(text)} words (at most {SUMMARY_WORDS})", P + ("text",)))
+    quotes = [a or b for a, b in _QUOTE.findall(text)]
+    if len(quotes) > QUOTES:
+        out.append(Finding("E046", f"summary has {len(quotes)} quotations (at most {QUOTES})", P + ("text",)))
+    for q in quotes:
+        if _words(q) > QUOTE_WORDS:
+            out.append(Finding("E046", f"quotation of {_words(q)} words (at most {QUOTE_WORDS}): {q[:40]}…", P + ("text",)))
+    for j, c in enumerate(s.get("citations") or []):
+        if not c.get("locator"):
+            out.append(Finding("E046", "summary citation without a locator", P + ("citations", j)))
+    return out
+
+
 def check_vocab(A: Atlas, d: dict) -> list[Finding]:
     out = []
     v = d.get("vocabularies") or {}
@@ -108,6 +134,11 @@ def check_vocab(A: Atlas, d: dict) -> list[Finding]:
         for j, ref in enumerate(t.get("references", []) or []):
             if ref not in A.references:
                 out.append(Finding("E014", f"unknown reference {ref!r}", ("vocabularies", "techniques", i, "references", j)))
+        if t.get("summary"):
+            P = ("vocabularies", "techniques", i, "summary")
+            out += _citations(A, t["summary"].get("citations"), P)
+            out += _verification(t["summary"].get("verification") or {}, P + ("verification",))
+            out += _summary(t["summary"], P)
     for i, m in enumerate(v.get("maps") or []):
         P = ("vocabularies", "maps", i)
         for side in ("from", "to"):

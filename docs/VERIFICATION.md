@@ -113,3 +113,29 @@ Open item for Konrad: Theorem 1.2 says "short exact sequence", but the displayed
 the right, and the paper says the right map is not surjective for $n=2$. Only the left two places of the
 sequence are used here. The 2-line as a family over $n$, the vanishing for $n\ge5$ and the 1-line refinement
 of `rso_first_stem` (Theorem 1.1, target $\mathbf{kq}$) are still in the reader's findings, not in the atlas.
+
+## Log, 2026-12-04 (Claude, technique summaries)
+
+Each technique's `summary` was written from the passages at its citations' locators, read in these
+versions: Morel's manuscript (A1TopologyLNM.pdf), Asok–Fasel arXiv 1204.0770v5 and 1209.5631v4,
+Asok–Bachmann–Hopkins arXiv 2306.04631v3, Röndigs–Spitzweck–Østvær arXiv 1604.00365v2 and
+2103.17116v1, Dugger–Isaksen arXiv 1603.09305v1. Quotations are two short phrases (Morel's "twisted
+0-dimensional sphere", Asok–Fasel's "same" 24); everything else is paraphrase.
+
+| Technique | Passages read |
+|---|---|
+| `unstable_connectivity` | Morel ms Intro Thm 18, Rem. 19; Thm 5.38 |
+| `a1_hurewicz` | Morel ms Thms 5.35, 5.37; Intro pp. 13–14 |
+| `contractions` | Morel ms Thm 5.13; Preliminaries after Thm 2.39 (definition of $M_{-1}$) |
+| `milnor_witt_k_theory` | Morel ms Intro Def. 21 and the text around it |
+| `a1_coverings` | Morel ms Intro Thm 27 and the paragraph before it |
+| `hopf_fiber_sequences` | Morel ms Intro p. 18; Thm 6.29(2), Rem. 6.31 |
+| `symplectic_fiber_sequences` | Asok–Fasel Duke Thm 2.1, Prop. 2.2, Thm 3.3 |
+| `hermitian_k_theory` | Asok–Fasel Duke §4 (Def. 4.1, Karoubi periodicity, representability); RSØ 2019 §1.2; RSØ 2024 Thm 1.2 |
+| `obstruction_theory` | Asok–Fasel JAMS §6 introduction, §6.1, Thm 6.1.1 |
+| `p1_freudenthal` | ABH Thm 1, Rem. 2 |
+| `motivic_ehp` | ABH proof of Thm 7.2.2 (p. 71), James model (p. 39); the EHP sequence itself is AWW 2017, not read |
+| `slice_spectral_sequence` | RSØ 2019 §1.2 (pp. 2–3); RSØ 2024 Thm 5.7 |
+| `motivic_j_homomorphism` | RSØ 2019 §1.2 (p. 2); Asok–Fasel JAMS Intro p. 4, §5 pp. 23–24 |
+| `complex_realization` | Asok–Fasel Duke §7 first paragraph, Thm 7.4 |
+| `real_realization` | Morel ms Intro Rem. 20; Dugger–Isaksen §1, §1.3. The functor $X\mapsto X(\mathbb{R})$ itself is not read at a locator (noted in the item). |

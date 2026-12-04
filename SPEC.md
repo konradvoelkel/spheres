@@ -274,6 +274,9 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
 4. **Status logic**: `conditional` ⇔ non-empty `conditional_on`; `proved` ⇒ citation with
    locator; `open_unknown` ⇒ no `proved` implication with `map: iso`; `value.latex == '?'`
    only for `open_unknown`; a `proved` entry may not be `conditional_on` a `conjecture`.
+   A technique's `summary` (text written from its cited sources, with citations and verification) has
+   at most 90 words, at most two quotations of at most 15 words each, and a locator on every citation
+   (E046): quotations stay short so the sources' text is not reproduced.
 5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
    specialization edges respect requirements; no duplicate cells.
 6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.Unstable.`,
@@ -388,7 +391,7 @@ little gain here.
 | `/s/<p>-<q>/` | static grid page per target sphere (no-JS fallback, linkable) |
 | `/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/f/<id>/` | family page with its parameter constraints and expanded cells |
-| `/techniques/`, `/techniques/<id>/` | technique index and per-technique coverage |
+| `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
 | `/refs/` | bibliography with backlinks |
 | `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
 | `/lean/` | formalization roadmap: `mathlib_targets` by count, per-entry status |

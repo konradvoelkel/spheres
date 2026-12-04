@@ -53,6 +53,7 @@ const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{
   [/\\geq\s*/g, "≥"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
   [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
+const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
 function plainLabel(md) {
   let s = String(md).replace(/\$/g, "");
   for (const [re, to] of UNI) s = s.replace(re, to);
@@ -608,9 +609,14 @@ page("/techniques/", {
 for (const t of V.techniques) {
   const u = usesOf(t.id);
   page(`/techniques/${t.id}/`, {
-    title: t.label, description: `${t.label}: where this technique is used in the ${SITE}.`,
+    title: t.label,
+    description: t.summary ? clip(plainLabel(t.summary.text), 155) : `${t.label}: where this technique is used in the ${SITE}.`,
     body: `<p class="legend"><a href="/techniques/">Techniques</a> › ${esc(V.technique_categories.find((c) => c.id === t.category).label)}</p><h1>${esc(t.label)}</h1>` +
-      `${t.description ? `<p>${inline(t.description, t.id)}</p>` : ""}${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
+      `${t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : ""}` +
+      (t.summary ? `<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2><p>${inline(t.summary.text, t.id)}</p>` +
+        `<p class="legend">Written by Claude from the passages cited below; quotations are marked and kept short. ${verifBadge(t.summary.verification)}</p>` +
+        `<h3>Sources</h3>${citeList(t.summary.citations, t.id)}</section>` : "") +
+      `${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
       `<h2>Used by (${u.length})</h2><ul>${u.map(([id, it]) => `<li><a href="${it.url}">${esc(it.title)}</a> <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
   });
 }
