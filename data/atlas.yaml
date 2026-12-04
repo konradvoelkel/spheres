@@ -128,6 +128,7 @@ vocabularies:
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
     - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
     - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
+    - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -806,6 +807,16 @@ references:
     volume: '189'
     arxiv: '1604.00365'
     note: Read as arXiv v2 (14 Aug 2018).
+  - id: OrmsbyRondigsOstvaer2017
+    type: preprint
+    authors: [Kyle Ormsby, Oliver Röndigs, Paul Arne Østvær]
+    title: Vanishing in stable motivic homotopy sheaves
+    year: 2017
+    arxiv: '1704.04744'
+    note: >-
+      Read as arXiv v1 (16 Apr 2017), the only version; arXiv lists no journal reference and a published version
+      was not checked. Its $\pi_{m+n\alpha}$ smashes with $(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$,
+      so it is the atlas's $\pi_{m+n,n}$, Milnor–Witt stem $m$, weight $n$.
   - id: Quick2006
     type: preprint
     authors: [Gereon Quick]
@@ -925,6 +936,52 @@ rules:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: '"π_{s+(⋆)}1_R is trivial for s < 0", R = Z or Z_(p)'}
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.1 (v2, p. 17)', note: 'the cofiber of 1_S → kq_S is 1-very effective and 2-connective over Dedekind bases'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: oro_vanishing_nonreal
+    atlas: motivic_stable
+    title: Vanishing above a line, nonreal fields
+    kind: vanishing
+    where: m > 0 and (m % 4 == 1 or m % 4 == 2) and 2*w > 3*m + 5 and 2*w > 4*m
+    base: {id: char0_field, requires: [nonreal]}
+    level: sheaf
+    status: proved
+    statement: >-
+      For a nonreal field of characteristic $0$, $\pi_{s,w}(\mathbb{1})=0$ whenever the Milnor–Witt stem $m=s-w>0$ is
+      $\equiv1$ or $2\pmod4$ and $2w>\max\{3m+5,4m\}$. The same holds over a perfect nonreal field of finite cohomological
+      dimension and characteristic $q>2$ after inverting $q$ (not recorded as a cell value here).
+    sketch: >-
+      Slice spectral sequence for the $\eta$-complete sphere (Theorem 1.1), which is the sphere itself over perfect fields
+      of finite cohomological dimension (Theorem 1.3); base change reaches nonreal fields of characteristic $0$ of
+      infinite cohomological dimension.
+    techniques: [{id: slice_spectral_sequence, role: primary}, {id: contractions, role: contributory}]
+    citations:
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.4 (v1, p. 3)', note: 'in the range of Theorem 1.1'}
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.1 (v1, p. 2)', note: 'the range: m > 0, m ≡ 1 or 2 (mod 4), 2n > max{3m+5, 4m}'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: oro_vanishing_real
+    atlas: motivic_stable
+    title: Vanishing above a line over $\mathbb{R}$, where the classical stem has no odd torsion
+    kind: vanishing
+    where: (m == 1 or m == 2 or m == 5 or m == 6 or m == 9 or m == 14 or m == 17 or m == 18 or m == 61) and 2*w > 3*m + 5 and 2*w > 4*m
+    base: {id: R}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a formally real field, $\pi_{s,w}(\mathbb{1})=0$ for Milnor–Witt stem $m=s-w>0$ whenever $m\equiv1,2\pmod4$,
+      $2w>\max\{3m+5,4m\}$ and the classical stem $\pi^s_m[1/2]$ vanishes. Recorded here for the stems $m\le19$ where
+      the atlas's Toda table shows $\pi^s_m$ a $2$-group ($m=1,2,5,6,9,14,17,18$; not $10$ and $13$), and for $m=61$
+      (Ravenel, quoted by the authors). For example $\pi_{55,37}(\mathbb{1})=0$ and $\pi_{184,123}(\mathbb{1})=0$.
+    sketch: >-
+      Theorem 1.5 reduces vanishing to the $\eta$-complete sphere (Theorem 1.1) and to $\pi^s_m[1/2]=0$ via Bachmann's
+      real-étale description of the $\eta$-periodic sphere with $2$ inverted. Which stems $m\le19$ have no odd torsion is
+      read by the atlas from the table `toda_stable_stems`; the list of stems is the atlas's.
+    techniques: [{id: slice_spectral_sequence, role: primary}, {id: real_realization, role: contributory}]
+    citations:
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.5 (v1, p. 3)'}
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Example 1.6 (v1, p. 3)', note: 'π_{18+37α}1 = 0 from Toda''s π_18; π_{61+123α}1 = 0 from Ravenel''s π_61[1/2] = 0'}
+      - {ref: Hatcher2002, locator: '§4.2, table on p. 384', note: 'the stems π^s_m, m ≤ 19, after Toda'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'the stems m ≤ 19 are selected by the atlas from its Toda table; m = 61 rests on Ravenel as quoted in Example 1.6'}
     added: '2026-12-04'
 map_rules:
   - id: freudenthal_iso

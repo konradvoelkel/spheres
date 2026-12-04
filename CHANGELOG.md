@@ -4,6 +4,7 @@
 
 - Belmont–Guillou–Isaksen, *C₂-equivariant and ℝ-motivic stable stems, II* (arXiv 2001.02251v1): two map rules on $C_2$-realization over ℝ, an isomorphism of the stems completed at 2 and η for $2w-s<5$, $(s,w)\neq(0,2)$ (sharp, Example 4.3), and injectivity for $2w-s=5$ (`bgi_iso`, `bgi_inj`, Theorem 1.1); citation-checked.
 - Röndigs, *The zeroth stable homotopy groups of motivic spheres over the integers* (arXiv 2610.03069v2): over $\operatorname{Spec}\mathbb{Z}$ the negative Milnor–Witt stems vanish (rule `rondigs_spec_z_vanishing`), $\pi_{0,0}(\mathbb{1}_{\mathbb{Z}})=\mathrm{GW}(\mathbb{Z})=\mathbb{Z}\oplus\mathbb{Z}$ and $\pi_{w,w}(\mathbb{1}_{\mathbb{Z}})=\mathbb{Z}$ for $w\neq0$, the first stem onto $\pi\mathbf{kq}_{\mathbb{Z}}$; in characteristic 2 Morel's zero line and the first stem (kernel $\KM_{2-n}/3$ after inverting 2). Theorems 5.1, 5.2, 5.8, Example 2.3; new symbol `pi_kq`; citation-checked.
+- Ormsby–Röndigs–Østvær, *Vanishing in stable motivic homotopy sheaves* (arXiv 1704.04744v1): two vanishing rules for the motivic stable stems above the line $2w>\max\{3m+5,4m\}$ in Milnor–Witt stems $m\equiv1,2\pmod4$, over nonreal fields of characteristic 0 (Theorem 1.4; new requirement `nonreal`, in Lean `¬ IsFormallyReal k`) and over ℝ where $\pi^s_m$ has no odd torsion (Theorem 1.5, Example 1.6; stems $m\le19$ selected from the Toda table, and $m=61$); citation-checked.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

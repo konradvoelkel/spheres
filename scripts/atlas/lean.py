@@ -64,6 +64,7 @@ REQUIRE = {
     "infinite": "[Infinite k]",
     "char_ne_2": "(hchar : ringChar k ≠ 2)",
     "char_0": "[CharZero k]",
+    "nonreal": "(hnonreal : ¬ IsFormallyReal k)",
 }
 # sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`
 SHEAF_LEAN = {

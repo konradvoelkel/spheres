@@ -7,6 +7,7 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.RingTheory.RootsOfUnity.Basic
+import Mathlib.Algebra.Ring.IsFormallyReal
 
 /-!
 # Placeholders for the Atlas of Spheres
