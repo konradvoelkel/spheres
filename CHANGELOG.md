@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-04 (night) — not deployed yet
+## 2026-12-04 (night) — site deployed without the write path; server role applied with the switch off
 
 - **Reader contributions and expert votes** (SPEC §14). Every result and every cell has **Add information**: a form prefilled with atlas, cell, base and item, all editable, where a reference and a description suffice. Submissions go to a moderation queue (`/mod/`, behind basic auth) and are listed on `/submissions/` (metadata while pending). In moderation, **Draft with Claude** sends the submission to Claude Opus 5.5, which reads the cited source and proposes a contribution in YAML; the moderator edits, validates (findings and diff) and accepts. A publisher process commits accepted contributions to GitHub and rebuilds the site. Claude calls are capped at $5 per day through a ledger that books the worst case first.
 - **Expert votes**: ✓ confirm and ⚑ doubt with counts on every entry, family, table value, rule and map rule; one vote per browser (random token, hashed on the server); `/votes/confirmations/` and `/votes/doubts/`; moderators resolve doubts with a public comment.

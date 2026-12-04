@@ -4,10 +4,12 @@
 |---|---|---|
 | `0001-DNS-…` | DNS A/AAAA/MX | applied (server `6556069`), live 2026-12-04 |
 | `0002-Rolle-spheres-statischer-…` | role `spheres`, static site | applied (server `0c653f8`), live 2026-12-04 |
-| `0003-Rolle-spheres-Schreibweg-…` | the write path (SPEC §14) behind the switch `spheres_write` | **not applied** |
-| `0004-spheres-Schreibweg-in-CLAUDE.md-…` | server docs: `CLAUDE.md` row, `TODO.md` B57 | **not applied** |
+| `0003-Rolle-spheres-Schreibweg-…` | the write path (SPEC §14) behind the switch `spheres_write` | applied (server `a648f05`) 2026-12-04, switch **off** |
+| `0004-spheres-Schreibweg-in-CLAUDE.md-…` | server docs: `CLAUDE.md` row, `TODO.md` B57 | applied (server `6ac327b`) 2026-12-04 |
 
-Every step below needs Konrad's go-ahead. Nothing here has touched the server.
+Every step below needs Konrad's go-ahead. Done on 2026-12-04: steps 1 and 2 of the order below (`git am` onto
+server `6ed3f3c`, clean; `make check`; `make dry` and `make site TAGS=spheres` changed=0) and the site deploy,
+built with `SPHERES_WRITE=0`. Next is step 3, which needs Konrad's vault entries.
 
 ## 0003 and 0004: the write path
 
@@ -133,8 +135,9 @@ the docroot).
 ### Order
 
 1. Optional, before the switch: deploy the current site with `DEPLOY_MODE=files` as today (it is the
-   last time `admin` can write the docroot; without the service the vote buttons stay hidden and the form
-   cannot be sent, since the CSP still says `form-action 'none'`).
+   last time `admin` can write the docroot). Build it with `SPHERES_WRITE=0 site/build.sh`: without the
+   service the CSP still says `connect-src 'none'` and `form-action 'none'`, and `site/deploy.sh` refuses a
+   tree with vote buttons and forms. Done 2026-12-04.
 2. Apply and check, switch still off:
    ```bash
    cd ~/files/work/server && git am ~/files/work/__drafts/spheregroups/docs/server/0003-*.patch ~/files/work/__drafts/spheregroups/docs/server/0004-*.patch
