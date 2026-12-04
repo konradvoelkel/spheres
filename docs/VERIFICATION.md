@@ -615,3 +615,22 @@ Index check: $\pi_{a,b}(S^{q,q})$ with $s=a-b\geq1$ is the simplicial degree, so
 Not entered from Morel (twisted spheres): $\pi_{b,b}(\mathbb{G}_m^{\wedge q})$ for $0\leq b\leq q$. These are non-trivial sheaves of
 pointed sets ($b=0$: $\mathbb{G}_m^{\wedge q}$ itself; $b=q$: they contain $\pm$ the class of the identity), and the atlas has no
 symbol for them; `\GmSheaf` is an abelian sheaf, and the smash power is not a group for $q\geq2$.
+
+## Log, 2026-12-04 (Claude, Morel: contractions of $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, lane E)
+
+Read in Morel 2012 (ms numbering, local copy), pages 195–196, and in Asok–Bachmann–Hopkins (arXiv 2306.04631v3), page 8.
+$S^1\wedge\mathbb{G}_m^{\wedge i}$ is the atlas's $S^{1+i,i}$; $\pi_{1+b,b}$ of it is the $b$-th contraction of its fundamental sheaf.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel 2012 (ms) | Theorem 5.40, Remarks 5.41–5.42 (pp. 195–196) | for $n=1$ there is only a canonical epimorphism $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$, an isomorphism for $i\leq2$ (the cases treated earlier); for $i>2$ Morel does not know whether it is one | `pi1_s1_gm_contractions_open` |
+| Morel 2012 (ms) | Theorem 5.13 (as quoted in the atlas's Morel entries) | $[S^n\wedge\mathbb{G}_m^{\wedge i},B]\cong\pi_n(B)_{-i}(k)$ | `pi1_s1_gm_contractions_open` (index) |
+| ABH v3 | 2.1.10 (p. 8) | contraction is an exact endofunctor of strongly $\mathbb{A}^1$-invariant sheaves of groups (quoting Morel's Lemmas 2.32 and 7.33); $\pi_i(\Omega^{1,1}\mathcal{X})\cong\pi_i(\mathcal{X})_{-1}$ | `pi1_s1_gm_contractions_open` |
+
+The atlas's own step: contracting the epimorphism $b$ times gives an epimorphism $\pi_{1+b,b}(S^{1+i,i})\twoheadrightarrow\KMW_{i-b}$
+(with $\KMW_{i-b}=\W$ for $b>i$), so each cell is non-zero but not determined. Recorded as `open_unknown` with a
+`surjects_onto` bound, beside the existing `pi1_s1_gm_open` at $b=0$. Morel's Lemma 7.33 itself was not read; the exactness is
+taken from ABH 2.1.10, which states it.
+
+Not entered from Morel (Remark 5.42): the cases $i\leq2$ (already in the atlas through the Morel line); the general statement
+for $n\geq2$ (Theorem 5.40, already `morel_line`). No later value for $i\geq3$ was found in the sources read for this package.

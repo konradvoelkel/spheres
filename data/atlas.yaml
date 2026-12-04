@@ -3066,6 +3066,47 @@ families:
         gm_smash_discrete_vanishing); the units of a Laurent polynomial ring over a local domain are u·t^n; the counting
         argument in the statement.
     added: '2026-12-04'
+  - id: pi1_s1_gm_contractions_open
+    atlas: motivic_unstable
+    title: Contractions of the fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$
+    params: [i, b]
+    where: i >= 3 and b >= 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{i-b}'], note: 'the b-fold contraction of the Hurewicz epimorphism onto $\KMW_i$; $\KMW_{i-b}=\W$ for $b>i$'}
+    statement: >-
+      For $i\geq3$ Morel gets from the Hurewicz theorem only an epimorphism
+      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$ and writes that he does not know the
+      sheaf (`pi1_s1_gm_open`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant sheaves of groups,
+      so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every $b\geq1$; the kernel
+      is not determined.
+    sketch: >-
+      $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13), and the contraction of the epimorphism of Remark 5.42 is
+      an epimorphism. Applying both to this sphere is the atlas's step.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'for n = 1 only a canonical epimorphism π_1(S^1 ∧ (G_m)^∧i) → K^MW_i; unknown for i > 2'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
+      - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'contraction is an endofunctor of strongly A¹-invariant sheaves of groups that preserves exact sequences (quoting Morel 2012, Lemmas 2.32 and 7.33); π_i(Ω^{1,1}X) ≅ π_i(X)_{−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's
+        book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
+        i ≥ 3, was not found in the sources read. The family only records the epimorphism.
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

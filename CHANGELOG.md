@@ -60,6 +60,9 @@
 - Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Lemma 2.36, Remark 5.42): the twisted spheres $S^{q,q}=\mathbb{G}_m^{\wedge q}$,
   $q\geq2$, are discrete, so all their cells of positive simplicial degree vanish, and so do the contractions $\pi_{b,b}$ for
   $b>q$ (`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`); 252 cells on the pages $S^{2,2}$ to $S^{7,7}$.
+- Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Remark 5.42): the contractions $\pi_{1+b,b}(S^{1+i,i})$, $i\geq3$,
+  $b\geq1$, of the unknown fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$ are open; each maps onto $\KMW_{i-b}$
+  (`pi1_s1_gm_contractions_open`, 45 cells).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
