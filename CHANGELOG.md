@@ -28,6 +28,9 @@
 - Zargar, *Comparison of stable homotopy categories and a generalized Suslin–Voevodsky theorem* (Adv. Math. 2019, arXiv 1705.03575v3):
   over an algebraically closed field of characteristic $p>0$ the weight-zero stem $\pi_{n,0}(\mathbb{1})$, $n\geq1$, contains the
   prime-to-$p$ part $\pi^s_n[1/p]$ of the classical stem as a direct summand (new family; the $p$-primary part stays open).
+- Asok–Bachmann–Hopkins, *On the Whitehead theorem for nilpotent motivic spaces* (Ann. K-Theory 2025, arXiv 2210.05933v3): the
+  exotic equivalence $\Omega^{1,0}S^{3,1}\simeq\Omega^{1,1}S^{3,2}$ in characteristic $0$ (new technique `affine_grassmannians`), and from it
+  with Asok–Fasel $\pi_{5,2}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/2$ and $\pi_{6,3}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/12$ (two new entries).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

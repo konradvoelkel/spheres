@@ -406,6 +406,22 @@ vocabularies:
           by: claude
           date: '2026-12-04'
           note: Written by Claude from the cited remark, read 2026-12-04 in Morel's manuscript. The last sentence describes the atlas's use.
+    - id: affine_grassmannians
+      label: Affine Grassmannians and exotic periodicity
+      category: geometric
+      references: [AsokBachmannHopkins2025Whitehead]
+      summary:
+        text: For a split reductive group $G$ the $\mathbb{G}_m$-loop space $\Omega^{1,1}G$ is the affine Grassmannian $\mathrm{Gr}_G$, an ind-scheme with an $h$-space structure (Bachmann). For $G=\mathrm{SL}_2$ the James construction on $\mathbb{P}^1$ maps to $\mathrm{Gr}_{\mathrm{SL}_2}$, carrying the James filtration to Mitchell's Schubert filtration. In characteristic $0$ this map is an $S^1$-stable equivalence, and the Whitehead theorem for nilpotent motivic spaces makes it an equivalence $\Omega^{1,0}S^{3,1}\simeq\Omega^{1,1}S^{3,2}$, which shifts the weight by one.
+        citations:
+          - ref: AsokBachmannHopkins2025Whitehead
+            locator: Theorems 6.4, 6.5 (v3, p. 21); Theorem 6.7 and its proof (p. 22)
+          - ref: AsokBachmannHopkins2025Whitehead
+            locator: Theorem 1 = Theorem 5.2 (v3, p. 2)
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2210.05933v3. Theorem 6.4 is quoted there from Bachmann (Selecta 2019, Theorem 15), not read in Bachmann's paper for this summary.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -977,6 +993,22 @@ references:
       from the publisher. Its $S^{p,q}$ is $(S^1)^{\wedge p}\wedge\mathbb{G}_m^{\wedge q}$ (p. 4, stated as a deviation
       from the usual convention), so its $\underline{\pi}_{p,q}$ is the atlas's $\pi_{p+q,q}$; in weight $0$ the two
       agree. $p$ denotes the exponential characteristic of $k$.
+  - id: AsokBachmannHopkins2025Whitehead
+    type: article
+    authors: [Aravind Asok, Tom Bachmann, Michael J. Hopkins]
+    title: On the Whitehead theorem for nilpotent motivic spaces
+    year: 2025
+    venue: Annals of K-Theory
+    volume: '10'
+    pages: 673–706
+    arxiv: '2210.05933'
+    doi: 10.2140/akt.2025.10.673
+    note: >-
+      Read as arXiv v3 (2 Apr 2024); journal reference and DOI from the arXiv record, the published version was not
+      checked. Uses the atlas's $S^{p,q}=S^{p-q}\wedge\mathbb{G}_m^{\wedge q}$ (p. 3). $\Sigma^{p,q}$ is $S^{p,q}\wedge-$ and
+      $\Omega^{p,q}$ its right adjoint, so $\Omega^{1,0}$ is $S^1$-loops and $\Omega^{1,1}$ is $\mathbb{G}_m$-loops (read off
+      $\Sigma^{1,1}S^{2,1}=S^{3,2}$ in Theorem 6.7 and $\Omega^{1,1}G\cong\mathrm{Gr}_G$ in Theorem 6.4; the symbols are not
+      defined on the pages read). Hence $\pi_{a,b}(\Omega^{1,0}X)=\pi_{a+1,b}(X)$ and $\pi_{a,b}(\Omega^{1,1}X)=\pi_{a+1,b+1}(X)$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2802,6 +2834,71 @@ entries:
       declaration: MotivicAtlas.Unstable.pi_3_2_of_s_2_1
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
     added: 2026-12-04
+  - id: abh_pi_5_2_of_s_3_1_c
+    atlas: motivic_unstable
+    title: $\pi_{5,2}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$
+    target: {p: 3, q: 1}
+    source: {a: 5, b: 2}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_{5,2}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/2$. In characteristic $0$ the map
+      $\psi\colon\Omega^{1,0}S^{3,1}\to\Omega^{1,1}S^{3,2}$ is an equivalence (an "exotic periodicity" that shifts the weight),
+      so $\pi_{a+1,b}(S^{3,1})\cong\pi_{a+1,b+1}(S^{3,2})$; here $(a,b)=(4,2)$, and $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/2$
+      is `pi_5_3_of_s_3_2_c` (Asok–Fasel).
+    sketch: >-
+      $\psi\colon J(\mathbb{P}^1)\to\mathrm{Gr}_{\mathrm{SL}_2}\simeq\Omega^{1,1}\mathrm{SL}_2$ carries the James filtration to
+      Mitchell's Schubert filtration; it is an $S^1$-stable equivalence, hence an equivalence by the Whitehead theorem
+      for nilpotent motivic spaces. Applying $\pi_{4,2}$ to both sides is the atlas's step.
+    techniques:
+      - {id: affine_grassmannians, role: primary}
+      - {id: motivic_ehp, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2025Whitehead, locator: 'Theorem 6.7(2) and its proof (v3, p. 22)', note: 'ψ: Ω^{1,0}Σ^{1,0}S^{2,1} → Ω^{1,1}Σ^{1,1}S^{2,1} is an equivalence, k of characteristic 0'}
+      - {ref: AsokBachmannHopkins2025Whitehead, locator: 'Theorem 2 = Theorem 6.7(3) (v3, pp. 3, 22)', note: 'S^{3,1} ≃ Ω^{1,1}HP^∞, the same statement after delooping'}
+      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'π_{5,3}(SL₂)(C) ≅ Z/2, written there as π_{2,3}(SL₂)(C)'}
+    derived_from: [{entry: pi_5_3_of_s_3_2_c, via: other}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'derived by the atlas: π_{4,2} of the equivalence of Theorem 6.7(2), with the value of pi_5_3_of_s_3_2_c'
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: abh_pi_6_3_of_s_3_1_c
+    atlas: motivic_unstable
+    title: $\pi_{6,3}(S^2_s\wedge\mathbb{G}_m)$ over $\mathbb{C}$
+    target: {p: 3, q: 1}
+    source: {a: 6, b: 3}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/12', plain: Z/12}
+    statement: >-
+      $\pi_{6,3}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/12$, by the equivalence $\Omega^{1,0}S^{3,1}\simeq\Omega^{1,1}S^{3,2}$ in
+      characteristic $0$ at $(a,b)=(5,3)$, from $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/12$
+      (`pi_6_4_of_s_3_2_c`, Asok–Fasel).
+    sketch: As for `abh_pi_5_2_of_s_3_1_c`; applying $\pi_{5,3}$ to the equivalence is the atlas's step.
+    techniques:
+      - {id: affine_grassmannians, role: primary}
+      - {id: motivic_ehp, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2025Whitehead, locator: 'Theorem 6.7(2) and its proof (v3, p. 22)'}
+      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'π_{6,4}(SL₂)(C) ≅ Z/12, written there as π_{2,4}(SL₂)(C)'}
+    derived_from: [{entry: pi_6_4_of_s_3_2_c, via: other}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'derived by the atlas: π_{5,3} of the equivalence of Theorem 6.7(2), with the value of pi_6_4_of_s_3_2_c'
+    lean: {status: none}
+    added: '2026-12-04'
   - id: pi_2_0_of_s_3_2
     atlas: motivic_unstable
     title: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$)

@@ -346,3 +346,26 @@ Not entered from Zargar: Theorem 1.2 / 7.1 (generalized Suslin–Voevodsky, for 
 construction of the stable étale realization (§§3–4), the spectral-sequence comparisons of §§5–6 (Proposition 5.2, Lemmas 6.5–6.8:
 tools), and full faithfulness on other spectra than the sphere (not a cell). Over a characteristic-$0$ algebraically closed field the
 theorem is Levine's (`levine_weight_zero`), so no second entry was made there.
+
+## Log, 2026-12-04 (Claude, Asok–Bachmann–Hopkins, Whitehead theorem, lane D)
+
+Read as arXiv 2210.05933v3 (2 Apr 2024), on the rendered PDF pages 2–3 and 21–24. $S^{p,q}=S^{p-q}\wedge\mathbb{G}_m^{\wedge q}$ as in the
+atlas (p. 3); $\Omega^{1,0}$ and $\Omega^{1,1}$ are $S^1$- and $\mathbb{G}_m$-loops (read off $\Sigma^{1,1}S^{2,1}=S^{3,2}$ and Theorem 6.4), so
+$\pi_{a,b}(\Omega^{1,0}X)=\pi_{a+1,b}(X)$ and $\pi_{a,b}(\Omega^{1,1}X)=\pi_{a+1,b+1}(X)$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Bachmann–Hopkins, Whitehead (arXiv 2210.05933v3) | p. 3, Notation | $S^{p,q}:=S^{p-q}\wedge\mathbb{G}_m^{\wedge q}$ | all |
+| ABH Whitehead v3 | Theorem 1 = Theorem 5.2 (p. 2) | $k$ perfect: a morphism of nilpotent motivic spaces that is an $S^1$-stable equivalence is an equivalence | technique `affine_grassmannians` |
+| ABH Whitehead v3 | Theorem 6.4 (p. 21, quoting Bachmann 2019, Theorem 15); Theorem 6.5 (Mitchell, p. 21) | $\Omega^{1,1}G\cong\mathrm{Gr}_G$ for split reductive $G$; Schubert filtration $F_{2,r}$ of $\mathrm{Gr}_{\mathrm{SL}_2}$ with $F_{2,1}\cong\mathbb{P}^1$ and $F_{2,r}/F_{2,r-1}\simeq S^{2r,r}$ (characteristic $0$) | technique `affine_grassmannians` |
+| ABH Whitehead v3 | Theorem 6.7 and its proof (p. 22) = Theorem 2 (p. 3) | characteristic $0$: (1) $\Sigma^\infty_{S^1}\psi$ an equivalence; (2) $\psi\colon\Omega^{1,0}\Sigma^{1,0}S^{2,1}\to\Omega^{1,1}\Sigma^{1,1}S^{2,1}$ an equivalence; (3) $S^{3,1}\to\Omega^{1,1}\mathrm{HP}^\infty$ an equivalence | `abh_pi_5_2_of_s_3_1_c`, `abh_pi_6_3_of_s_3_1_c`, technique `affine_grassmannians` |
+
+The atlas's own step: applying $\pi_{4,2}$ and $\pi_{5,3}$ to the equivalence of Theorem 6.7(2) gives
+$\pi_{5,2}(S^{3,1})\cong\pi_{5,3}(S^{3,2})$ and $\pi_{6,3}(S^{3,1})\cong\pi_{6,4}(S^{3,2})$; the values over $\mathbb{C}$ are those of
+`pi_5_3_of_s_3_2_c`, `pi_6_4_of_s_3_2_c` (Asok–Fasel, Duke 2014, Thm 7.4, logged in the first seed).
+
+Not entered from Asok–Bachmann–Hopkins (Whitehead): the weight-shifting isomorphism $\pi_{i,j}(S^{3,1})\cong\pi_{i,j+1}(S^{3,2})$,
+$i-1\geq j\geq0$, as a rule (the rule kind `isomorphism` cannot shift indices; see notes); Proposition 6.8 and Corollary 6.10 (2-local
+EHP-type fiber sequences $S^{2,1}\to\Omega^{1,0}S^{3,1}\to\Omega^{1,0}S^{5,2}$ and with $S^{3,i}\langle3\rangle$: no value); Proposition 6.2
+($S^1$-stable equivalences via cdh descent, a tool); §§2–5 (connectivity, relative Hurewicz, central series, Moore–Postnikov factorizations:
+foundations); Theorem 6.7(1) as such (an $S^1$-stable statement about $J(\mathbb{P}^1)$, not a cell).

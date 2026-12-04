@@ -13,6 +13,7 @@ import MotivicAtlas.Unstable.Families
 import MotivicAtlas.Unstable.Rules
 import MotivicAtlas.Unstable.S_1_1
 import MotivicAtlas.Unstable.S_2_1
+import MotivicAtlas.Unstable.S_3_1
 import MotivicAtlas.Unstable.S_3_2
 import MotivicAtlas.Unstable.S_5_3
 import MotivicAtlas.Unstable.S_6_3
