@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -86,4 +86,13 @@ test("the corresponding cell in another atlas follows the recorded links", () =>
   ] };
   assert.equal(id(correspond(stem, { h: 7 }, st("integral"), "classical_unstable")), "5_8");  // same value, smallest sphere
   assert.equal(id(correspond(stem, { h: 2 }, st("integral"), "classical_unstable")), "4_7");  // else the smallest indices
+});
+
+test("a localized value shows on a second line beside the integral one", () => {
+  const two = { m: "∧₂", w: "2-complete value" };
+  assert.equal(secondValue({ h: 0 }), null);
+  assert.equal(secondValue({ h: 0, al: [{ h: 1 }] }), null);                       // an integral duplicate: no second line
+  assert.equal(secondValue({ h: 0, al: [{ h: 1 }, { h: 2, lz: two }] }).h, 2);    // the first localized one
+  assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 2, lz: two }] }), null);     // main value already 2-complete
+  assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 3, lz: { m: "∧₃" } }] }).h, 3);
 });

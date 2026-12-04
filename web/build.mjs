@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, rea
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
-import { parseState, variantFor, layout } from "./assets/grid-core.js";
+import { parseState, variantFor, layout, secondValue } from "./assets/grid-core.js";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -527,6 +527,12 @@ function linksHtml(links, where) {
 // A cell's indices the same way in every atlas (UX review 2026-12-04): first those of the group and the sphere, in the
 // atlas's own order (coords: also the start of every cell's aria-label), then the derived ones the grid's axes use
 // (cx), without the layout-only "row" of the stable atlases.
+/** Another value of a cell for the grid data: formula index, status, verification, origin, item, how derived, localization. */
+function otherVariant(cand, o, h) {
+  return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id,
+    ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}),
+    ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}) };
+}
 function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere
   const fmt = (ks) => ks.filter((k) => k in c.coords).map((k) => `${k} = ${c.coords[k]}`).join(", ");
@@ -562,7 +568,9 @@ function explorerBody(a, pg, isIndex, home = false) {
             (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
             cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
-          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
+          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
+          // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
+          ...(s.others ? { al: s.others.map((o) => otherVariant(c.cands[o.c], o, (x) => h(x, `cell of ${a.id}`))) } : {}) };
       }
     }
     const links = (c.links || []).map((l) => {
@@ -632,7 +640,9 @@ function explorerBody(a, pg, isIndex, home = false) {
     if (!v) return `<td class="empty"></td>`;
     const url = allItems[v.i]?.url || "#";
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
-    return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${lz}</a></td>`;
+    const sv = secondValue(v);
+    const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
+    return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
@@ -693,7 +703,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂ (bottom left): 2-complete value, [1/p]: characteristic inverted; shown only where no integral value is known</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>

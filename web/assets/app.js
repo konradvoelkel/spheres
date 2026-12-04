@@ -1,6 +1,6 @@
 // Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue } from "./grid-core.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -390,6 +390,17 @@ function initGrid(D) {
     if (tc) btn.classList.add(tc);
     if (!visible(v, s)) btn.classList.add("filtered");
     btn.innerHTML = D.html[v.h];
+    // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
+    const sv = secondValue(v);
+    if (sv) {
+      btn.classList.add("two");
+      const al = document.createElement("span");
+      al.className = "alt";
+      al.setAttribute("aria-hidden", "true");
+      al.title = sv.lz.w;
+      al.innerHTML = `${sv.lz.m} ${D.html[sv.h]}`;
+      btn.append(al);
+    }
     if (v.lz) {
       const lz = document.createElement("span");
       lz.className = "loc";
@@ -403,7 +414,7 @@ function initGrid(D) {
     g.setAttribute("aria-hidden", "true");
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
@@ -432,7 +443,7 @@ function initGrid(D) {
     const row = (k, val, html = false) => {
       const dt = document.createElement("dt"); dt.textContent = k;
       const dd = document.createElement("dd");
-      if (html) dd.innerHTML = val; else dd.textContent = val;
+      if (val instanceof Node) dd.append(val); else if (html) dd.innerHTML = val; else dd.textContent = val;
       dl.append(dt, dd);
     };
     row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
@@ -448,6 +459,7 @@ function initGrid(D) {
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
       if (v.ct) row("Sources of this cell", v.ct, true);
+      if (v.al) row("All values here", allValues(v));
       if (v.bd) {
         const [cs, ss, note] = v.bd;
         const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
@@ -516,6 +528,30 @@ function initGrid(D) {
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);
+  }
+
+  /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
+   *  decides the order (SPEC §13.11); the first is the one the grid shows. */
+  function allValues(v) {
+    const ol = document.createElement("ol");
+    ol.className = "all-values";
+    for (const x of [v, ...v.al]) {
+      const li = document.createElement("li");
+      const val = document.createElement("span");
+      val.innerHTML = D.html[x.h];
+      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${STATUS_LABEL[x.st]}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
+      const it = D.items[x.i];
+      if (it?.url) {
+        const a = document.createElement("a");
+        a.href = it.url;
+        a.textContent = it.title;
+        li.append(a);
+      } else li.append(it?.title || x.i);
+      if (x.via) li.append(` (via ${D.items[x.via]?.title || x.via})`);
+      if (x.d && DERIVED[x.d]) li.append(`; ${DERIVED[x.d]}`);
+      ol.append(li);
+    }
+    return ol;
   }
 
   /** "In other atlases": one group per atlas; links about whose map nothing is recorded wait behind "+N more". */

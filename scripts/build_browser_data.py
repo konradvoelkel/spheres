@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
-from atlas.model import Atlas, Candidate, levels_of  # noqa: E402
+from atlas.model import Atlas, Candidate, levels_of, ranked  # noqa: E402
 from validate_atlas import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +93,36 @@ def show(
         "note": sv.get("note"),
         "citations": sv.get("citations", []),
     }
+
+
+OTHER_KEYS = ("c", "latex", "plain", "status", "verification", "derived")
+
+
+def with_others(
+    A: Atlas,
+    cands: list[Any],
+    slots: list[tuple[int, dict[str, Any]]],
+    base: str,
+    sections: bool,
+) -> dict[str, Any] | None:
+    """The value a cell shows on a base (the first slot's pick), with every other value known
+    there under `others`, best first (SPEC §13.11: no value is dropped, ranking only orders them).
+    `slots` are (offset into cands, resolver slot); the sections slot comes before the sheaf slot."""
+    off, slot = slots[0]
+    main = show(A, cands, off + slot["pick"][base], base, sections)
+    if main is None:
+        return None
+    others = []
+    for off, slot in slots:
+        for i in ranked(slot["cands"], base):
+            if off + i == main["c"]:
+                continue
+            o = show(A, cands, off + i, base, sections)
+            if o is not None:
+                others.append({k: o[k] for k in OTHER_KEYS})
+    if others:
+        main["others"] = others
+    return main
 
 
 SUPER = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -247,29 +277,20 @@ def build(
             for base in A.atlas_bases(aid):
                 if sl is not None:
                     if base in sl["pick"]:
-                        view["sheaf"][base] = show(
+                        view["sheaf"][base] = with_others(
                             A,
                             cands,
-                            offs["sheaf"] + sl["pick"][base],
+                            [(offs["sheaf"], sl)],
                             base,
                             False,
                         )
                 if sect and base in sect["pick"]:
-                    v = show(
-                        A,
-                        cands,
-                        offs["sections"] + sect["pick"][base],
-                        base,
-                        True,
-                    )
+                    order = [(offs["sections"], sect)]
+                    if sl is not None:
+                        order.append((offs["sheaf"], sl))
+                    v = with_others(A, cands, order, base, True)
                 elif sl is not None and base in sl["pick"]:
-                    v = show(
-                        A,
-                        cands,
-                        offs["sheaf"] + sl["pick"][base],
-                        base,
-                        True,
-                    )
+                    v = with_others(A, cands, [(offs["sheaf"], sl)], base, True)
                 else:
                     v = None
                 if v:

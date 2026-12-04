@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (late night) — both values in a cell
+
+- No value is hidden any more (Konrad: "Why does anyone have to 'win'? Can we not have both?", SPEC §13.11): the resolver still puts an integral value first, but the bundle keeps every other value known on a cell, level and base (`others`, best first). A cell with an integral and a localized value shows the integral one and, as a small second line, the localized one with its mark (`∧₂ ℤ/8`); the drawer lists all values ("All values here": value, localization, status, verification, source). No data is localized yet, so the real site looks the same; checked on a scratch atlas.
+
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
 - Exponent rules (SPEC §2.4.1): `kind: exponent` with `exponent: {prime: <p> | odd | all, power: <e or an expression>}` says that $p^e$ kills the $p$-primary part of every group in its region (Selick, Cohen–Moore–Neisendorfer, James). It gives no value; its cells show the bound in the drawer, and a value with a larger $p$-primary summand is an error (**E069**). No Lean statement yet. The expression language gains integer division by a positive constant and the functions `adams_m(k)` (Adams' $m(2s)$, $k=4s-1$) and `landweber_b(n)`.

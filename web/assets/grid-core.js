@@ -121,3 +121,13 @@ export function correspond(cell, variant, st, to, last = null) {
   }
   return best;
 }
+
+/**
+ * The localized value a cell shows on a second line under its main value (SPEC §13.11, Konrad 2026-12-04: "Why does
+ * anyone have to 'win'? Can we not have both?"): the best-ranked other value with a localization marker that the main
+ * value does not carry, or null.
+ */
+export function secondValue(variant) {
+  if (!variant?.al) return null;
+  return variant.al.find((o) => o.lz && o.lz.m !== variant.lz?.m) || null;
+}

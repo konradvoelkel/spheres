@@ -106,6 +106,12 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
 .cell.unverified { text-decoration: underline dotted var(--open); }
 /* a localized value (SPEC §13.11): completed at a prime (∧₂) or with the characteristic inverted ([1/p]) */
+/* Two values in one cell (SPEC §13.11): the integral value, and a localized one as a small second line. */
+.cell.two { flex-direction: column; gap: 0; line-height: 1.15; }
+.cell .alt { display: block; font-size: 0.68rem; color: var(--muted); white-space: nowrap; font-weight: normal; }
+.cell .alt .katex { font-size: 1em; }
+ol.all-values { margin: 0; padding-left: 1.2rem; }
+ol.all-values li + li { margin-top: 0.2rem; }
 .cell .loc { position: absolute; left: 3px; bottom: 1px; font-size: 0.6rem; line-height: 1; color: var(--muted); font-style: normal; }
 .cell.hl { background: var(--hl); }
 .cell.dim, .cell.filtered { opacity: 0.28; }

@@ -928,7 +928,10 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
   localized group vanishes.
 - **Resolver**: a localized candidate ranks below every integral one on the same cell and base, whatever its
-  origin, so it is shown only where no integral value is known; between localized candidates the usual order holds.
+  origin, so the cell's main value is integral wherever an integral value is known; between localized candidates the
+  usual order holds. Ranking only orders the values; none is dropped (Konrad, 2026-12-04: "Why does anyone have to
+  'win'? Can we not have both?"): the bundle keeps, per cell, level and base, every other value known there, best
+  first (`others`, `model.ranked`).
   Transport along an isomorphism keeps the localization; no ℓ-completion is made of a localized value; a cell
   symbol (`pi^s_k`) is never resolved to a localized value.
 - **Comparison**: the same localization compares as usual; an integral value is completed at $p$ before it is
@@ -939,9 +942,12 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   one does not apply to integral values.
 - **Lean**: a localized item has no statement (its values are not those of the integral groups the placeholders
   name); `lean.py` lists it as skipped.
-- **Grid**: the cell shows a small mark at the bottom left, `∧₂` (completed at 2) or `[1/p]` (characteristic
-  inverted), explained in the legend, in the cell's label for screen readers, in the drawer ("Localized") and on
-  the item's page next to its base.
+- **Grid**: a localized main value shows a small mark at the bottom left, `∧₂` (completed at 2) or `[1/p]`
+  (characteristic inverted), explained in the legend, in the cell's label for screen readers, in the drawer
+  ("Localized") and on the item's page next to its base. A cell that has an integral value and also a localized one
+  shows both: the integral value as before and, as a small second line, the best localized value with its mark
+  (`∧₂ ℤ/8`; `grid-core.js` `secondValue`); the drawer lists every value known on the cell and base ("All values
+  here": value, localization, status, verification, source), the main one first.
 - **Validator**: **E034** a misplaced localization (completion at a number that is not a prime; given on an item
   whose base is localized already; a base specializing one with another localization), **E035** `Z_p` in a value
   of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
