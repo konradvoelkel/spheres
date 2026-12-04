@@ -82,7 +82,12 @@ uv run python -m service.dev
 
 Everything at once, as CI and the pre-push hook run it: `./check.sh`.
 
-Deploy (needs Konrad's go-ahead every time; `DRY_RUN=1` first, the real run with the variable unset):
+Deploy (needs Konrad's go-ahead every time; `DRY_RUN=1` first, the real run with the variable unset).
+While the server's write path is off (`DEPLOY_MODE=files`), build the tree without it first:
+
+```bash
+SPHERES_WRITE=0 site/build.sh
+```
 
 ```bash
 DRY_RUN=1 site/deploy.sh

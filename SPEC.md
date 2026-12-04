@@ -777,7 +777,10 @@ None of them combines expert endorsement votes with literature-level error track
 - Konrad's own deploy becomes a rebuild request (`DEPLOY_MODE=rebuild` in `site/deploy.sh`): HEAD
   must be `origin/main`; the Lean audit goes to `/srv/spheres/incoming/`, `incoming/rebuild` is
   touched, the publisher builds `origin/main`. Until the server runs the publisher,
-  `DEPLOY_MODE=files` uploads as before and refuses a tree whose `data/` differs from `origin/main`.
+  `DEPLOY_MODE=files` uploads as before and refuses a tree whose `data/` differs from `origin/main`,
+  and a tree built with the write path: that server has no `/api` and its CSP forbids fetch and forms,
+  so the tree is built with `SPHERES_WRITE=0` (no vote buttons, no "Add information", the three pages
+  say the write path opens soon).
 - The services' code is delivered separately by `site/deploy-app.sh` (an allowlist of `service/` and
   `scripts/atlas/` into `/srv/spheres/app`, owned by `admin`, so no service can rewrite code it runs;
   dependencies only from the hashed `service/requirements.txt`, wheels only), which restarts the three

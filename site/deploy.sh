@@ -4,7 +4,9 @@
 # go-ahead. Two modes (DEPLOY_MODE in site/deploy.local.env):
 #
 #   files    (until the write path is live) upload the tree built by site/build.sh to the docroot.
-#            It does not build: what ships is exactly the tree that was checked.
+#            It does not build: what ships is exactly the tree that was checked. The server has no
+#            /api then, and its CSP forbids fetch and forms, so the tree must be built without the
+#            write path: SPHERES_WRITE=0 site/build.sh (./check.sh builds with it, for its tests).
 #   rebuild  (once service/publish.py runs on the server, SPEC §14.5) the publisher is the docroot's
 #            only writer, so no upload can roll back an accepted contribution. This mode needs HEAD
 #            to be origin/main (pushed, so checked by the pre-push hook), uploads build/lean-audit.json
@@ -73,6 +75,10 @@ if [ -z "${SPHERES_OUT-}" ]; then
     echo "deploy.sh: data/ differs from origin/main; commit and push first, or the server's next rebuild drops it" >&2
     exit 1
   fi
+fi
+if ! grep -q 'name="spheres-write" content="off"' "$out/index.html"; then
+  echo "deploy.sh: $out was built with the write path; this server has none yet. SPHERES_WRITE=0 site/build.sh, then deploy" >&2
+  exit 1
 fi
 if grep -q 'name="robots" content="noindex' "$out/index.html"; then mode="staging (noindex)"; else mode="PUBLIC"; fi
 

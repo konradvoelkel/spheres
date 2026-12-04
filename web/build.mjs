@@ -22,6 +22,11 @@ for (const k of ["SITE_ORIGIN", "SITE_AUTHOR", "SITE_CONTACT", "SITE_ADDRESS", "
 }
 if (!["0", "1"].includes(env.STAGING)) throw new Error("site.env: STAGING must be 0 or 1");
 const STAGING = env.STAGING === "1";
+// The write path (SPEC §14) needs the server's /api and /mod and a CSP that allows them. A tree for a server
+// without them (site/deploy.sh DEPLOY_MODE=files, while spheres_write is off) is built with SPHERES_WRITE=0:
+// no vote buttons, no "Add information" links, and the three pages say the write path opens soon.
+if (!["", "0", "1"].includes(process.env.SPHERES_WRITE ?? "")) throw new Error("SPHERES_WRITE must be 0 or 1");
+const WRITE = process.env.SPHERES_WRITE !== "0";
 const ORIGIN = env.SITE_ORIGIN.replace(/\/$/, "");
 const SITE = "Atlas of Spheres";
 
@@ -114,13 +119,13 @@ function contribUrl({ atlas, target, source, base, item }) {
   if (item) q.set("item", item);
   return `/contribute/?${q.toString()}`;
 }
-const votes = (key) => `<span class="votes" data-vote-key="${esc(key)}"></span>`;
-const actions = (it, cell = true) => `<p class="actions"><a class="button" href="${esc(contribUrl({ atlas: it.atlas,
+const votes = (key) => (WRITE ? `<span class="votes" data-vote-key="${esc(key)}"></span>` : "");
+const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class="button" href="${esc(contribUrl({ atlas: it.atlas,
   target: cell ? it.target : null, source: cell ? it.source : null, base: it.base?.id, item: it.id }))}">Add information</a> ${votes(it.id)}</p>`;
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
-  ["/refs/", "References"], ["/conventions/", "Conventions"], ["/contribute/", "Contribute"], ["/about/", "About"]];
+  ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 function page(path, { title, description, body, narrow = false, script = false, canonical = path }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
@@ -133,7 +138,7 @@ function page(path, { title, description, body, narrow = false, script = false, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · ${SITE}</title>
 <meta name="description" content="${esc(description)}">
-${STAGING ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${ORIGIN}${canonical}">
+${STAGING ? '<meta name="robots" content="noindex, nofollow">\n' : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}<link rel="canonical" href="${ORIGIN}${canonical}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
@@ -149,7 +154,7 @@ ${body}
 </main>
 <footer>
 Dataset ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
-<a href="/atlas.json">atlas.json</a> · <a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
+<a href="/atlas.json">atlas.json</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
 </html>
@@ -475,7 +480,7 @@ page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
 
@@ -546,7 +551,9 @@ const lookup = `<script type="application/json" id="lookup">${JSON.stringify({
 }).replace(/</g, "\\u003c")}</script>`;
 const atlasOptions = B.atlases.map((a) => `<option value="${a.id}" data-tk="${a.target_keys.join(",")}" data-sk="${a.source_keys.join(",")}">${esc(plainLabel(a.label))}</option>`).join("");
 const sel = (name, opts, first) => `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
-page("/contribute/", {
+const SOON = `<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a href="/impressum/">Impressum</a>.</p>`;
+const writePage = (path, o) => page(path, WRITE ? o : { ...o, script: false, body: o.body.slice(0, o.body.indexOf("</h1>") + 5) + "\n" + SOON });
+writePage("/contribute/", {
   title: "Add information", narrow: true, script: true,
   description: "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
   body: `<h1>Add information</h1>
@@ -584,7 +591,7 @@ page("/contribute/", {
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
 });
-page("/submissions/", {
+writePage("/submissions/", {
   title: "Submissions", narrow: false, script: true,
   description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
   body: `<h1>Submissions</h1>
@@ -593,7 +600,7 @@ page("/submissions/", {
 <div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs JavaScript.</p></div>${lookup}`,
 });
 for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Doubts"]], ["doubt", "Doubts", ["confirmations", "Confirmations"]]]) {
-  page(`/votes/${kind === "confirm" ? "confirmations" : "doubts"}/`, {
+  writePage(`/votes/${kind === "confirm" ? "confirmations" : "doubts"}/`, {
     title: `Expert votes: ${title.toLowerCase()}`, script: true,
     description: `${title} by experts of statements in the Atlas of Spheres.`,
     body: `<h1>Expert votes: ${title.toLowerCase()}</h1>
