@@ -5,6 +5,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
+import shutil
+import subprocess
+import tarfile
 import time
 import urllib.error
 import urllib.request
@@ -760,3 +764,91 @@ def test_papers_already_in_the_atlas_or_a_queue_package_are_not_offered(
     lit.cmd_status(camp, argparse.Namespace())
     out = capsys.readouterr().out
     assert "held back from reading" in out and "in atlas or queue 2" in out
+
+
+# -- backup
+
+
+def backup(
+    c: lit.Campaign, dest: Path | None, keep: int = 20, min_free: int = 0
+) -> int:
+    return lit.cmd_backup(
+        c,
+        argparse.Namespace(
+            dest=str(dest) if dest else None, keep=keep, min_free=min_free
+        ),
+    )
+
+
+def members(path: Path) -> set[str]:
+    if path.name.endswith(".zst"):
+        r = subprocess.run(
+            ["tar", "--zstd", "-tf", str(path)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return {n.rstrip("/") for n in r.stdout.split()}
+    with tarfile.open(path) as tf:
+        return set(tf.getnames())
+
+
+@pytest.mark.parametrize("zstd", [True, False])
+def test_backup_snapshots_the_campaign_and_keeps_the_newest(
+    camp: lit.Campaign,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    zstd: bool,
+) -> None:
+    if zstd and not (shutil.which("tar") and shutil.which("zstd")):
+        pytest.skip("no tar with zstd here")
+    if not zstd:
+        monkeypatch.setattr(
+            shutil, "which", lambda _name: None
+        )  # lit uses this module
+    lead_campaign(camp)
+    camp.save()
+    (camp.dir / ".lock").write_text("")
+    (camp.dir / "leads" / "leads.lock").write_text("")
+    dest = tmp_path / "backup"
+    dest.mkdir()
+    old = dest / "literature-2026-01-01-0000.tar.gz"
+    old.write_bytes(b"x")
+    os.utime(old, (1, 1))
+    other = dest / "notes.txt"
+    other.write_text("not a snapshot")
+
+    monkeypatch.setenv("LIT_BACKUP_DIR", str(dest))
+    assert backup(camp, None, keep=2) == 0
+    assert backup(camp, dest, keep=2) == 0
+    snaps = sorted(
+        f for f in dest.iterdir() if lit.BACKUP_NAME.fullmatch(f.name)
+    )
+    assert len(snaps) == 2 and old not in snaps and other.exists()
+    assert not list(dest.glob(".*partial"))
+    ext = ".tar.zst" if zstd else ".tar.gz"
+    assert all(f.name.endswith(ext) for f in snaps)
+    names = members(snaps[-1])
+    assert {
+        "lit/papers.jsonl",
+        "lit/seeds.yaml",
+        "lit/leads/leads.yaml",
+    } <= names
+    assert "lit/.lock" not in names and "lit/leads/leads.lock" not in names
+    assert "backup " in (camp.dir / "LOG.md").read_text(encoding="utf-8")
+
+
+def test_backup_refuses_without_room_or_destination(
+    camp: lit.Campaign,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    camp.save()
+    monkeypatch.delenv("LIT_BACKUP_DIR", raising=False)
+    assert backup(camp, None) == 2
+    assert backup(camp, tmp_path / "not" / "mounted") == 2
+    assert not (tmp_path / "not").exists()
+    assert backup(camp, camp.dir / "inside") == 2
+    dest = tmp_path / "backup"  # created when its parent exists
+    assert backup(camp, dest, min_free=2**62) == 1
+    assert dest.is_dir() and list(dest.iterdir()) == []

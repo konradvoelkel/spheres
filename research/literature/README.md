@@ -95,6 +95,15 @@ Do what the `JOB` line says, then run `next` again. Budget per session: 3 papers
 uv run python scripts/lit.py note "session: read X, Y; triaged 40; anything odd"
 ```
 
+Then back up the campaign data, which is gitignored and so exists nowhere else: a dated snapshot of this
+directory into the folder named (or `$LIT_BACKUP_DIR`), the newest 20 kept. It refuses when the folder or its
+parent is missing (the disk is not mounted) or has less than 1 GB free; then say so in the report to Konrad
+rather than backing up somewhere else.
+
+```bash
+uv run python scripts/lit.py backup /media/konrad/xtraspace/caches/spheres-literature/backup
+```
+
 Jobs:
 
 - **crawl**: run the command it names. It queries arXiv (3 s between requests), stores on-topic papers and, for a
