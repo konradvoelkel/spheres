@@ -380,6 +380,61 @@
         }
       }
     },
+    "localization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "at"
+      ],
+      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2) or with the exponential characteristic of the base inverted (kind inversion, at `char`). A localized value never supersedes an integral one, has no Lean statement, is compared with integral values only after localizing them, and is marked in the grid.",
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "completion"
+            },
+            "at": {
+              "type": "integer",
+              "minimum": 2
+            }
+          }
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "inversion"
+            },
+            "at": {
+              "const": "char"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "completion",
+            "inversion"
+          ]
+        },
+        "at": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 2
+            },
+            {
+              "const": "char"
+            }
+          ]
+        },
+        "note": {
+          "type": "string",
+          "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+        }
+      }
+    },
     "labelled": {
       "type": "object",
       "additionalProperties": false,
@@ -506,6 +561,9 @@
             "type": "string"
           },
           "uniqueItems": true
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         }
       }
     },
@@ -1195,6 +1253,9 @@
               "uniqueItems": true
             }
           }
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         }
       }
     },
@@ -1356,6 +1417,9 @@
               }
             }
           }
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         }
       }
     },
@@ -1518,6 +1582,9 @@
         },
         "value": {
           "$ref": "#/$defs/value"
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         }
       }
     },
@@ -1660,6 +1727,9 @@
               "type": "integer"
             }
           }
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         }
       }
     },

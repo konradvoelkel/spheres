@@ -99,6 +99,8 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell.fallback { color: var(--muted); }
 .cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
 .cell.unverified { text-decoration: underline dotted var(--open); }
+/* a localized value (SPEC §13.11): completed at a prime (∧₂) or with the characteristic inverted ([1/p]) */
+.cell .loc { position: absolute; left: 3px; bottom: 1px; font-size: 0.6rem; line-height: 1; color: var(--muted); font-style: normal; }
 .cell.hl { background: var(--hl); }
 .cell.dim, .cell.filtered { opacity: 0.28; }
 /* The selected cell (SPEC §13.8): a frame in the complement of the brand colour, above whatever the cell paints,

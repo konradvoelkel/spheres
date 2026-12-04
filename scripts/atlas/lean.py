@@ -7,7 +7,10 @@ after the `-- ATLAS-PROOF` line belongs to humans and is never rewritten.
 Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `ModN A n`, and an
 extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
-the base `l_adic` (and by a map into it), so a completion over any other base has no statement. At
+the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
+item whose values are localized (completed at a prime or with the characteristic inverted, SPEC
+§13.11, on the item or on its base) has no statement: its values are not those of the integral
+groups the placeholders name. At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the others their placeholders.
@@ -377,6 +380,10 @@ def group(t: T.Term, ctx: Ctx) -> str:
         return "ℤ"
     if isinstance(t, T.Unknown):
         raise Unexpressible("the value is open")
+    if isinstance(t, T.PAdic):
+        raise Unexpressible(
+            f"Z_{t.p} is a completed value, not an integral one"
+        )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
             return f"({_fill(SHEAF_LEAN[t.id], t.idx, ctx)}).sections"
@@ -421,6 +428,10 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
         return f"ZSheaf {k}"
     if isinstance(t, T.Unknown):
         raise Unexpressible("the value is open")
+    if isinstance(t, T.PAdic):
+        raise Unexpressible(
+            f"Z_{t.p} is a completed value, not an integral one"
+        )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
             return _fill(SHEAF_LEAN[t.id], t.idx, ctx)
@@ -919,18 +930,34 @@ def blocks(
         except Unexpressible as ex:
             skipped.append(f"{key}: {ex}")
 
+    def localized(it: Entry | Table | Family | Rule) -> bool:
+        loc = it.localization or dom.bases[it.base.id].localization
+        if loc:
+            how = (
+                f"completed at {loc['at']}"
+                if loc["kind"] == "completion"
+                else "characteristic inverted"
+            )
+            skipped.append(f"{it.id}: localized ({how}), not an integral value")
+        return bool(loc)
+
     for e in dom.entries.values():
-        take(e.id, partial(entry_block, dom, e, symbols))
+        if not localized(e):
+            take(e.id, partial(entry_block, dom, e, symbols))
     for tb in dom.tables.values():
+        if localized(tb):
+            continue
         for b, why in table_blocks(dom, tb, symbols):
             if b is None:
                 skipped.append(why)
             else:
                 out.append(b)
     for f in dom.families.values():
-        take(f.id, partial(family_block, dom, f, symbols))
+        if not localized(f):
+            take(f.id, partial(family_block, dom, f, symbols))
     for r in dom.rules.values():
-        take(r.id, partial(rule_block, dom, r, symbols))
+        if not localized(r):
+            take(r.id, partial(rule_block, dom, r, symbols))
     for mr in dom.map_rules.values():
         take(
             mr.id,

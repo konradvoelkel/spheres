@@ -1,0 +1,202 @@
+"""Localized values (SPEC §13.11): completed at a prime or with the characteristic inverted."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from atlas import domain
+from atlas import lean as L
+from atlas import terms as T
+from atlas.model import Atlas, Candidate
+from conftest import ValidateCodes, minimal
+
+VOC = T.Vocabulary({})
+AT2 = {"kind": "completion", "at": 2}
+
+
+def nf(text: str) -> T.NF:
+    return T.normalize(T.parse(text, VOC), VOC)
+
+
+# ---- terms ---------------------------------------------------------------------------------
+
+
+def test_padic_atom() -> None:
+    assert T.parse("Z_2", VOC) == T.PAdic(2)
+    assert T.parse("Z_l", VOC) == T.Compl(T.Int())  # the étale ℓ is untouched
+    assert T.parse("Z/2", VOC) == T.Quot(T.Int(), 2)
+    assert T.parse("Z_3 + Z/9", VOC) == T.Sum((T.PAdic(3), T.Quot(T.Int(), 9)))
+    assert T.render_plain(T.PAdic(2), VOC) == "Z_2"
+    assert T.render_latex(T.PAdic(2), VOC) == r"\mathbb{Z}_{2}"
+    with pytest.raises(T.TermError):
+        T.parse("Z_4", VOC)
+
+
+def test_padic_normal_form() -> None:
+    assert nf("Z_2 + Z/8") == T.NF(torsion=(8,), padic=(2,))
+    assert not nf("Z_2").zero
+    assert nf("Z_2/12") == T.NF(torsion=(4,))  # Z_2 ⊗ Z/12 = Z/4
+    assert T.compare(nf("Z_2"), nf("Z")) == "different"
+
+
+@pytest.mark.parametrize(
+    ("integral", "local", "how"),
+    [
+        ("Z/24", "Z/8", "equal"),  # π^s_3 and its 2-part
+        ("Z/24", "Z/4", "different"),
+        ("Z/3", "0", "equal"),  # odd torsion vanishes
+        ("Z + Z/2", "Z_2 + Z/2", "equal"),
+        ("Z", "Z/2", "different"),
+    ],
+)
+def test_completion_at_2(integral: str, local: str, how: str) -> None:
+    done = T.localize(nf(integral), 2)
+    assert done is not None
+    assert T.compare(done, nf(local)) == how
+
+
+def test_localize_leaves_opaque_parts_undecided() -> None:
+    voc = T.Vocabulary({"GW": T.make_symbol("GW", "GW", r"\GW")})
+    assert T.localize(T.normalize(T.parse("GW", voc), voc), 2) is None
+
+
+# ---- resolver ------------------------------------------------------------------------------
+
+
+def cand(origin: str, plain: str, loc: dict[str, Any] | None) -> Candidate:
+    return Candidate(
+        atlas="cls",
+        target={},
+        source={"k": 3},
+        level="sections",
+        origin=origin,
+        origin_id=f"{origin}-{plain}",
+        via=None,
+        status="proved",
+        verification="citation_checked",
+        latex=plain,
+        plain=plain,
+        zero=plain == "0",
+        sheaf=None,
+        n=None,
+        group_kind="abelian",
+        bases=["integral"],
+        specificity={"integral": 0},
+        localization=loc,
+    )
+
+
+def test_integral_beats_localized_whatever_the_origin() -> None:
+    local = cand("entry", "Z/8", AT2)
+    integral = cand("rule_vanishing", "0", None)  # the lowest-ranked origin
+    for order in ([local, integral], [integral, local]):
+        slot = next(iter(Atlas.resolve(list(order)).values()))
+        assert slot["cands"][slot["pick"]["integral"]] is integral
+
+
+def test_localized_value_shown_where_nothing_integral() -> None:
+    local = cand("entry", "Z/8", AT2)
+    slot = next(iter(Atlas.resolve([local]).values()))
+    assert slot["cands"][slot["pick"]["integral"]] is local
+
+
+# ---- validator, candidates, Lean, bundle ---------------------------------------------------
+
+
+def with_localized_table(plain: str = "Z/2") -> dict[str, Any]:
+    d: dict[str, Any] = minimal()
+    tb = dict(d["tables"][0])
+    tb.update(
+        {
+            "id": "tab2",
+            "localization": {**AT2, "note": "the $H$-nilpotent completion"},
+            "cells": [
+                {
+                    "target": {"n": 4},
+                    "source": {"i": 5},
+                    "value": {"latex": plain, "plain": plain},
+                },
+                {
+                    "target": {"n": 5},
+                    "source": {"i": 5},
+                    "value": {"latex": r"\mathbb{Z}_{2}", "plain": "Z_2"},
+                },
+            ],
+        }
+    )
+    d["tables"].append(tb)
+    return d
+
+
+def test_agreeing_localized_table_is_clean(
+    validate_codes: ValidateCodes,
+) -> None:
+    assert validate_codes(with_localized_table()) == []
+
+
+def test_localized_base(validate_codes: ValidateCodes) -> None:
+    d = minimal()
+    d["vocabularies"]["bases"].append(
+        {
+            "id": "two_primary",
+            "label": "2-primary",
+            "symbol": "2",
+            "properties": ["two_primary"],
+            "localization": AT2,
+        }
+    )
+    d["atlases"][1]["bases"].append("two_primary")
+    d["tables"][0]["base"] = {"id": "two_primary"}
+    assert validate_codes(d) == []
+    A = Atlas(d)
+    assert all(
+        c.localization == AT2 for c in A.table_candidates(A.tables["tab"])
+    )
+    _, skipped = L.blocks(domain.build(d), d)
+    assert any(s.startswith("tab: localized") for s in skipped)
+    d["tables"][0]["localization"] = AT2  # on the item as well: said twice
+    assert "E034" in validate_codes(d)
+
+
+def test_candidates_and_pick() -> None:
+    d = with_localized_table()
+    A = Atlas(d)
+    tab2 = A.table_candidates(A.tables["tab2"])
+    assert tab2[0].to_json()["localization"]["at"] == 2
+    table = A.resolve(A.candidates())
+    slot = table[tab2[0].pos]
+    assert slot["cands"][slot["pick"]["integral"]].origin_id == "tab"
+    slot = table[tab2[1].pos]
+    assert (
+        slot["cands"][slot["pick"]["integral"]].localization
+        == tab2[1].localization
+    )
+
+
+def test_lean_skips_localized_items() -> None:
+    d = with_localized_table()
+    blocks, skipped = L.blocks(domain.build(d), d)
+    assert not any("tab2" in b.key for b in blocks)
+    assert any(
+        s.startswith("tab2: localized (completed at 2)") for s in skipped
+    )
+
+
+def test_bundle_carries_the_localization() -> None:
+    from build_browser_data import build
+
+    bundle = build(with_localized_table(), None)
+    cl = next(a for a in bundle["atlases"] if a["id"] == "cl")
+    locs = [
+        c.get("localization")
+        for pg in cl["pages"]
+        for cell in pg["cells"]
+        for c in cell["cands"]
+    ]
+    assert {
+        "kind": "completion",
+        "at": 2,
+        "note": "the $H$-nilpotent completion",
+    } in locs
+    assert None in locs

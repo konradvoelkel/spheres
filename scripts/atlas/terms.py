@@ -7,10 +7,12 @@ Grammar (whitespace around operators is free):
     ext    := quot ("." quot)*          extension A . B: 0 -> A -> X -> B -> 0
     quot   := power ("/" index)*        A/n = A (x) Z/n
     power  := "(" term ")" "^" n  |  "(" term ")" "^_l"  |  atom
-    atom   := "0" | "Z" | "Z_l" | "?" | symbol | "(" term ")"
+    atom   := "0" | "Z" | "Z_l" | "Z_" prime | "?" | symbol | "(" term ")"
 
 `(A)^_l` is the l-adic completion A (x) Z_l of a finitely generated group A (the l of the base
-`l_adic`, a parameter that is never evaluated); `Z_l` is `(Z)^_l`, the l-adic integers.
+`l_adic`, a parameter that is never evaluated); `Z_l` is `(Z)^_l`, the l-adic integers. `Z_p` for a
+concrete prime (`Z_2`, `Z_3`) is the p-adic integers, the value of a cell of an item completed at
+p (SPEC §13.11); it is never an integral value.
 
 Symbols come from the vocabulary: each has a plain pattern with numbered slots `#0`, `#1`, ...
 (`K^MW_#0`, `pi^s_#0`, `stable pi_{#0,#1}`) and a LaTeX pattern with the same slots. An index is
@@ -19,7 +21,9 @@ an integer or, in families, a template `@{expr}` over the family's parameters.
 The finitely generated abelian part of a term (sums, powers and quotients of 0, Z, Z/n) has a
 normal form Z^r + sum of Z/p^e; its l-adic completion has the normal form Z_l^r + sum of (Z/p^e)^_l
 (completion is additive, Z (x) Z_l = Z_l, and (Z/p^e)^_l is Z/p^e for p = l and 0 otherwise, so the
-prime powers are kept). Everything else (symbols, extensions) is kept as opaque summands.
+prime powers are kept). A `Z_p` is its own summand of the normal form. Everything else (symbols,
+extensions) is kept as opaque summands. `localize` applies a completion at p to a normal form, so
+that an integral value can be compared with a value of an item completed at p.
 """
 
 from __future__ import annotations
@@ -96,7 +100,14 @@ class Compl:
     base: Term
 
 
-Term = Zero | Int | Unknown | Sym | Sum | Ext | Quot | Pow | Compl
+@dataclass(frozen=True)
+class PAdic:
+    """The p-adic integers Z_p for a concrete prime p (a value of an item completed at p)."""
+
+    p: int
+
+
+Term = Zero | Int | Unknown | Sym | Sum | Ext | Quot | Pow | Compl | PAdic
 
 
 # ---- vocabulary ----------------------------------------------------------------------------
@@ -241,6 +252,11 @@ class _Parser:
                 idx = tuple(_index(m.group(f"s{i}")) for i in range(sym.arity))
                 best = (m.end(), Sym(sym.id, idx))
         # built-ins, unless a longer symbol matched (e.g. `Z` is a prefix of nothing here)
+        m = _PADIC.match(self.s, self.pos)
+        if m and (best is None or m.end() >= best[0]):
+            if not is_prime(int(m.group(1))):
+                raise TermError(f"Z_{m.group(1)}: not a prime")
+            best = (m.end(), PAdic(int(m.group(1))))
         builtins: tuple[tuple[str, Term], ...] = (
             ("?", Unknown()),
             ("0", Zero()),
@@ -256,6 +272,13 @@ class _Parser:
             raise TermError(f"unknown symbol at {self.s[self.pos :]!r}")
         self.pos = best[0]
         return best[1]
+
+
+_PADIC = re.compile(r"Z_(\d+)")
+
+
+def is_prime(n: int) -> bool:
+    return n >= 2 and all(n % d for d in range(2, math.isqrt(n) + 1))
 
 
 def _index(src: str) -> Index:
@@ -289,6 +312,8 @@ def well_formed(t: Term, voc: Vocabulary) -> bool:
     """Symbols known with their arity, sums of two or more parts, powers not negative."""
     if isinstance(t, Zero | Int | Unknown):
         return True
+    if isinstance(t, PAdic):
+        return is_prime(t.p)
     if isinstance(t, Sym):
         sym = voc.symbols.get(t.id)
         return sym is not None and sym.arity == len(t.idx)
@@ -330,6 +355,8 @@ def _render(t: Term, voc: Vocabulary, latex: bool, ctx: int = 0) -> str:
         return "0"
     if isinstance(t, Int):
         return r"\mathbb{Z}" if latex else "Z"
+    if isinstance(t, PAdic):
+        return rf"\mathbb{{Z}}_{{{t.p}}}" if latex else f"Z_{t.p}"
     if isinstance(t, Unknown):
         return "?"
     if isinstance(t, Sym):
@@ -375,7 +402,7 @@ def instantiate(t: Term, env: Mapping[str, int]) -> Term:
             return i
         return int(compile_expr(i, set(env))(env))
 
-    if isinstance(t, Zero | Int | Unknown):
+    if isinstance(t, Zero | Int | Unknown | PAdic):
         return t
     if isinstance(t, Sym):
         return Sym(t.id, tuple(ix(i) for i in t.idx))
@@ -394,7 +421,7 @@ def instantiate(t: Term, env: Mapping[str, int]) -> Term:
 
 def is_concrete(t: Term) -> bool:
     """No template index left."""
-    if isinstance(t, Zero | Int | Unknown):
+    if isinstance(t, Zero | Int | Unknown | PAdic):
         return True
     if isinstance(t, Sym):
         return all(isinstance(i, int) for i in t.idx)
@@ -440,6 +467,7 @@ class NF:
     unknown: bool = False
     lrank: int = 0
     ltorsion: tuple[int, ...] = ()
+    padic: tuple[int, ...] = ()  # one prime p per summand Z_p (sorted)
 
     @property
     def concrete(self) -> bool:
@@ -447,8 +475,8 @@ class NF:
 
     @property
     def integral(self) -> bool:
-        """No l-adic summand."""
-        return self.lrank == 0 and not self.ltorsion
+        """No l-adic or p-adic summand."""
+        return self.lrank == 0 and not self.ltorsion and not self.padic
 
     @property
     def zero(self) -> bool:
@@ -508,6 +536,8 @@ def nf_ok(nf: NF) -> bool:
         and nf.lrank >= 0
         and list(nf.ltorsion) == sorted(nf.ltorsion)
         and all(_is_prime_power(q) for q in nf.ltorsion)
+        and list(nf.padic) == sorted(nf.padic)
+        and all(is_prime(p) for p in nf.padic)
         and list(nf.other) == sorted(nf.other)
         and all(o.strip() for o in nf.other)
     )
@@ -543,6 +573,8 @@ def _nf(t: Term, voc: Vocabulary, resolve: Resolver | None, depth: int) -> NF:
         return NF()
     if isinstance(t, Int):
         return NF(rank=1)
+    if isinstance(t, PAdic):
+        return NF(padic=(t.p,))
     if isinstance(t, Unknown):
         return NF(unknown=True)
     if isinstance(t, Sym):
@@ -585,6 +617,8 @@ def _complete(a: NF, voc: Vocabulary) -> NF:
     for o in a.other:
         t = parse(o, voc)
         other.append(o if isinstance(t, Compl) else render_plain(Compl(t), voc))
+    for p in a.padic:  # Z_p (x) Z_l: not finitely generated, kept opaque
+        other.append(render_plain(Compl(PAdic(p)), voc))
     return NF(
         other=tuple(sorted(other)),
         unknown=a.unknown,
@@ -609,6 +643,7 @@ def _add(parts: list[NF]) -> NF:
         unknown=any(p.unknown for p in parts),
         lrank=sum(p.lrank for p in parts),
         ltorsion=tuple(sorted(q for p in parts for q in p.ltorsion)),
+        padic=tuple(sorted(q for p in parts for q in p.padic)),
     )
 
 
@@ -623,10 +658,20 @@ def _tensor(a: NF, n: int, t: Quot, voc: Vocabulary) -> NF:
     # Z_l/n = (Z/n)^_l, and (Z/q)^_l/n = (Z/gcd(q, n))^_l
     ltors = [q for _ in range(a.lrank) for q in prime_powers(n)]
     ltors += [g for q in a.ltorsion if (g := math.gcd(q, n)) > 1]
+    # Z_p/n = Z/p^e with p^e the p-part of n
+    tors += [g for p in a.padic if (g := _p_part(n, p)) > 1]
     other = tuple(
         sorted(render_plain(Quot(parse(o, voc), n), voc) for o in a.other)
     )
     return NF(0, tuple(sorted(tors)), other, False, 0, tuple(sorted(ltors)))
+
+
+def _p_part(n: int, p: int) -> int:
+    n, out = abs(n), 1
+    while n % p == 0:
+        n //= p
+        out *= p
+    return out
 
 
 def _splits(a: NF, b: NF) -> bool:
@@ -672,5 +717,26 @@ def nf_plain(nf: NF) -> str:
         return "?"
     parts = ["Z"] * nf.rank + [f"Z/{q}" for q in nf.torsion]
     parts += ["Z_l"] * nf.lrank + [f"(Z/{q})^_l" for q in nf.ltorsion]
+    parts += [f"Z_{p}" for p in nf.padic]
     parts += list(nf.other)
     return " + ".join(parts) if parts else "0"
+
+
+# ---- localization (SPEC §13.11) ------------------------------------------------------------
+
+
+@deal.pre(lambda nf, p: is_prime(p))
+@deal.post(lambda r: r is None or nf_ok(r))
+@deal.safe
+def localize(nf: NF, p: int) -> NF | None:
+    """The completion at the prime p of a finitely generated group in normal form: Z becomes
+    Z_p, Z/q stays for q a power of p and vanishes otherwise, Z_p stays, Z_q (q != p) vanishes.
+    None where that is not determined here (opaque or l-adic summands); unknown stays unknown."""
+    if nf.unknown:
+        return nf
+    if nf.other or nf.lrank or nf.ltorsion:
+        return None
+    return NF(
+        torsion=tuple(q for q in nf.torsion if q % p == 0),
+        padic=tuple(sorted([p] * nf.rank + [q for q in nf.padic if q == p])),
+    )

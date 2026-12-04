@@ -55,6 +55,14 @@ class Verification:
         )
 
 
+def _loc_ok(loc: Mapping[str, Any] | None) -> bool:
+    if loc is None:
+        return True
+    if loc.get("kind") == "completion":
+        return isinstance(loc.get("at"), int) and T.is_prime(int(loc["at"]))
+    return loc.get("kind") == "inversion" and loc.get("at") == "char"
+
+
 @dataclass(frozen=True)
 class Citation:
     ref: str
@@ -93,9 +101,12 @@ class Item:
     techniques: tuple[str, ...]
     statement: str
     level: str | None
+    # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} (SPEC §13.11)
+    localization: Mapping[str, Any] | None
 
     def __post_init__(self) -> None:
         _inv(self.status in STATUSES, f"{self.id}: status {self.status!r}")
+        _inv(_loc_ok(self.localization), f"{self.id}: localization")
 
 
 @dataclass(frozen=True)
@@ -166,6 +177,10 @@ class Base:
     symbol: str
     properties: tuple[str, ...]
     specializes: tuple[str, ...]
+    localization: Mapping[str, Any] | None = None
+
+    def __post_init__(self) -> None:
+        _inv(_loc_ok(self.localization), f"base {self.id}: localization")
 
 
 @dataclass(frozen=True)
@@ -330,6 +345,9 @@ def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:
         "techniques": tuple(t["id"] for t in it.get("techniques") or []),
         "statement": it["statement"],
         "level": it.get("level"),
+        "localization": _frozen(it["localization"])
+        if it.get("localization")
+        else None,
     }
 
 
@@ -435,6 +453,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
                 b["symbol"],
                 tuple(b["properties"]),
                 tuple(b.get("specializes") or ()),
+                _frozen(b["localization"]) if b.get("localization") else None,
             )
             for b in v["bases"]
         ),
