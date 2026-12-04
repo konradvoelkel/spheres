@@ -446,6 +446,23 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1704.01656v2. The last sentence is the atlas's application (rule c2_unstable_vanishing).
+    - id: equivariant_freudenthal
+      label: Equivariant Freudenthal suspension
+      category: comparison
+      description: Connectivity of the unit $Y\to\Omega^V\Sigma^VY$ on every fixed point space, and the range where $\Sigma^V$ is bijective on $G$-homotopy classes.
+      references: [Yavuz2024, Szymik2007]
+      summary:
+        text: 'For a pointed $G$-space $Y$ and a representation $V$, the unit $Y\to\Omega^V\Sigma^VY$ is $v$-connected for every dimension function $v$ with $v(H)\le2c^H(Y)+1$ when $V^H\ne0$ and $v(H)\le c^K(Y)$ when $K<H$ and $V^K\ne V^H$; here $c^H(Y)$ is the connectivity of $Y^H$. So $\Sigma^V\colon[X,Y]^G\to[\Sigma^VX,\Sigma^VY]^G$ is onto if $\dim X^H\le v(H)$ and bijective if $\dim X^H\le v(H)-1$ for all $H$. The second condition is new: for $V=\sigma$, $[S^n,S^n]^{C_2}=\mathbb{Z}$ but $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$.'
+        citations:
+          - ref: Yavuz2024
+            locator: Theorems 2.1.28, 2.1.29 and the example after them (v1, pp. 23–24)
+          - ref: Szymik2007
+            locator: '§1, p. 7 (arXiv v1)'
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2408.15891v1 and 2002.04880v1. Both state the theorem at second hand (May 1996, Theorem IX.1.4; Hauschild), which was not read.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1122,6 +1139,32 @@ references:
       checked. $S^{n,k}$ has $k$ sign coordinates, so $\pi^{C_2}_{n,k}$ is the atlas's $\pi^{C_2}_{s,w}$ with $(s,w)=(n,k)$;
       coweight $s-w$ is the Milnor–Witt degree. All its groups, $\pi^{C_2}_{*,*}$ and the classical $\pi_*$, are
       2-completed (§2 (5)), though the introduction writes $\pi_0\cong\mathbb{Z}$.
+  - id: Yavuz2024
+    type: thesis
+    authors: [Emel Yavuz]
+    title: $C_2$-equivariant orthogonal calculus
+    year: 2024
+    venue: PhD thesis, Queen's University Belfast
+    arxiv: '2408.15891'
+    note: >-
+      Read as arXiv v1 (28 Aug 2024). Page numbers are the thesis's printed ones (printed p. 14 is PDF p. 19, printed
+      p. 23 is PDF p. 28). §2.1 states the equivariant Freudenthal suspension theorem quoting May et al., *Equivariant
+      homotopy and cohomology theory* (1996), Theorem IX.1.4, and the fixed point adjunction quoting Mandell–May (2002),
+      Result 3.1.4; neither was read. $[-,-]_G$ there is based $G$-homotopy classes; $c^H(Y)$ is the connectivity of $Y^H$,
+      $-1$ if $Y^H$ is non-empty and not path connected.
+  - id: Szymik2007
+    type: article
+    authors: [Markus Szymik]
+    title: A stable approach to the equivariant Hopf theorem
+    year: 2007
+    venue: Topology and its Applications
+    volume: '154'
+    pages: 2323–2332
+    arxiv: '2002.04880'
+    note: >-
+      Read as arXiv v1 (12 Feb 2020; the manuscript is dated March 2007), journal reference as on the arXiv record, the
+      published version was not checked. §1 states the bijective range of the equivariant suspension map for finite based
+      $G$-CW-complexes, attributed to Hauschild (not read).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1625,6 +1668,97 @@ map_rules:
         Stated in a remark, with an argument for each weight (n = 2, 3 by Theorem 1.2; n = 0 by injectivity into kq;
         n = −1 by a one-element E^1-column and surjectivity via diagram (5.2); n = 1 is Lemma 5.9). The condition omits
         w = 2, 3, which the remark covers, only because the validator cannot compare K^M_n/2 with 0 at C.
+    added: '2026-12-04'
+  - id: c2_freudenthal_iso
+    title: Equivariant Freudenthal suspension, stable range
+    map: stab_c2
+    where: a <= 2*p - 2 and a - b <= 2*(p - q) - 2 and a - b <= p - 2
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      Stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,\,b-q}$ is an isomorphism when $a\leq2p-2$ (underlying
+      spheres), $a-b\leq2(p-q)-2$ and $a-b\leq p-2$ (fixed points). In the grid: topological stem $k\leq p-2$ and Milnor–Witt
+      stem $m\leq\min(p-q,\,q)-2$. The condition $a-b\leq p-2$ is the genuinely equivariant one (it comes from the
+      underlying sphere); on a sphere with $q=0$ it excludes every $m\geq-1$.
+    sketch: >-
+      Suspend by the regular representation $\rho=1+\sigma$, so $(a,b,p,q)\mapsto(a+2,b+1,p+2,q+1)$. For $Y=S^{p,q}$,
+      $c^e(Y)=p-1$ and $c^{C_2}(Y)=p-q-1$; as $\rho^{C_2}\neq0$ and $\rho\neq\rho^{C_2}$, the unit $Y\to\Omega^\rho\Sigma^\rho Y$ is
+      $v$-connected for $v(e)=2p-1$ and $v(C_2)=\min(2(p-q)-1,\,p-1)$ (Theorem 2.1.29). The source $X=S^{a,b}$ has
+      $\dim X^e=a$ and $\dim X^{C_2}=a-b$, so $\Sigma^\rho$ is bijective under the three inequalities (Theorem 2.1.28). They
+      hold again after the suspension, so every further $\rho$-suspension is bijective; the stable group is the colimit
+      along them, since the multiples of $\rho$ exhaust a complete $C_2$-universe. The application to representation
+      spheres and the colimit are the atlas's.
+    techniques:
+      - {id: equivariant_freudenthal, role: primary}
+    citations:
+      - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'quoting May 1996, Theorem IX.1.4: Σ^V : [X,Y]_G → [Σ^V X, Σ^V Y]_G bijective if dim X^H ≤ v(H) − 1 for all H'}
+      - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)', note: 'the three conditions for G = C_2'}
+      - {ref: Yavuz2024, locator: 'Definition 2.1.25, Examples 2.1.26 (v1, p. 22)', note: 'dimension functions and c^H(Y)'}
+      - {ref: Szymik2007, locator: '§1, p. 7 (arXiv v1)', note: 'the same bijective range for finite based G-CW-complexes: conn Y^H ≥ dim X^H / 2 when V^H ≠ 0, conn Y^K ≥ dim X^H + 1 when K < H and V^H ≠ V^K; attributed to Hauschild'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Secondary statement: both sources quote the theorem (May 1996, Theorem IX.1.4; Hauschild), which was not read; the
+        two statements agree. The connectivities and dimensions of $S^{p,q}$, the persistence of the range under
+        $\rho$-suspension and the passage to the colimit are the atlas's, as the sketch says.
+    added: '2026-12-04'
+  - id: c2_freudenthal_edge
+    title: Equivariant Freudenthal suspension, edge of the stable range
+    map: stab_c2
+    where: >-
+      a <= 2*p - 1 and a - b <= 2*(p - q) - 1 and a - b <= p - 1 and not (a <= 2*p - 2 and a - b <= 2*(p - q) - 2 and
+      a - b <= p - 2)
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      Stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,\,b-q}$ is surjective when $a\leq2p-1$, $a-b\leq2(p-q)-1$ and
+      $a-b\leq p-1$ (and an isomorphism in the stable range `c2_freudenthal_iso`).
+    sketch: >-
+      Under these inequalities the first suspension by $\rho=1+\sigma$ is onto (Theorem 2.1.28, $\dim X^H\leq v(H)$, with $v$
+      as in `c2_freudenthal_iso`); after it, $(a+2,b+1,p+2,q+1)$ lies in the stable range, so all further $\rho$-suspensions
+      are bijective. The application to representation spheres is the atlas's.
+    techniques:
+      - {id: equivariant_freudenthal, role: primary}
+    citations:
+      - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'Σ^V surjective if dim X^H ≤ v(H) for all H'}
+      - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Secondary statement (May 1996, Theorem IX.1.4, not read). The application to representation spheres and the
+        passage to the colimit are the atlas's, as the sketch says.
+    added: '2026-12-04'
+  - id: c2_fixed_points_trivial_source
+    title: Maps out of a trivial sphere land in the fixed points
+    map: fixed_points_c2_unstable
+    where: b == 0
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      For $b=0$ the fixed point map $\pi^{C_2}_{a,0}(S^{p,q})\to\pi_a(S^{p-q})$ is an isomorphism: a based $C_2$-map from
+      $S^a$ with trivial action takes values in $(S^{p,q})^{C_2}=S^{p-q}$, and so does a based $C_2$-homotopy.
+    sketch: >-
+      The fixed point functor $(-)^{C_2}$ is right adjoint to giving a space the trivial action:
+      $C_2\mathrm{Top}_*(K,Y)\cong\mathrm{Top}_*(K,Y^{C_2})$ for $K$ with trivial action, by restriction. Applied to $K=S^a$
+      and to $K=S^a\wedge[0,1]_+$ it identifies based $C_2$-homotopy classes $[S^a,S^{p,q}]^{C_2}$ with $\pi_a(S^{p-q})$, and the
+      identification is the fixed point map. Passing from maps to homotopy classes is the atlas's step.
+    techniques: []
+    citations:
+      - {ref: Yavuz2024, locator: 'after Definition 2.1.4 (v1, p. 14)', note: 'quoting Mandell–May 2002, Result 3.1.4: G Top_*(ε^*K, X) ≅ Top_*(K, X^G)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The adjunction is stated in the source (quoting Mandell–May, not read); its application to homotopy classes of
+        spheres is the atlas's, as the sketch says.
     added: '2026-12-04'
 families:
   - id: morel_line
@@ -2667,6 +2801,35 @@ families:
     citations:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'a surjection for s = 1, R = Z or Z_(p)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: read on the page image}
+    added: '2026-12-04'
+  - id: c2_sign_suspended_self_maps
+    atlas: c2_unstable
+    title: Self-maps of $S^{n+\sigma}$
+    params: [p]
+    where: p >= 4
+    target: {p: p, q: 1}
+    source: {a: p, b: 1}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}
+    statement: >-
+      $[S^{n+\sigma},S^{n+\sigma}]^{C_2}\cong\mathbb{Z}^2$ for $n\geq3$, that is $\pi^{C_2}_{p,1}(S^{p,1})\cong\mathbb{Z}^2$ for
+      $p\geq4$, while $[S^n,S^n]^{C_2}=\mathbb{Z}$: suspension by the sign representation is not onto here, which is why
+      the equivariant Freudenthal theorem needs its extra condition.
+    techniques:
+      - {id: equivariant_freudenthal, role: contributory}
+    citations:
+      - {ref: Yavuz2024, locator: 'example after Theorem 2.1.29 (v1, p. 24)', note: 'quoting May 1996, Section 11.2: [S^n, S^n]_G = Z and [Σ^V S^n, Σ^V S^n]_G = Z^2 for V the sign representation, n ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Secondary statement (May 1996 not read); value read on the rendered page, the exponent is a superscript 2.
+        $S^{n+\sigma}$ is the atlas's $S^{n+1,1}$.
     added: '2026-12-04'
 tables:
   - id: toda_unstable_table

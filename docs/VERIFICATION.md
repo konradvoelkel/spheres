@@ -495,3 +495,33 @@ The atlas's own step: `c2_stable_negative_vanishing` composes the isomorphism $\
 Not entered from Dugger–Isaksen: the columns $s=12,13$ of Table 1 (announced without proof by Araki–Iriye); the entries outside the atlas's
 grid ($s-w=5,6,7$, and weight $w>10$ in columns $8$–$11$: 52 cells, kept in the package notes for a wider grid); the periodicity and its
 exceptions (§1.2, the red entries; Iriye's Table 2 not read); Corollary 1.7 and Example 1.6 (ℝ-motivic statements).
+
+## Log, 2026-12-04 (Claude, the equivariant Freudenthal theorem, lane F)
+
+Read: Yavuz's thesis as arXiv 2408.15891v1 (28 Aug 2024), rendered PDF pages 19 and 27–29 (printed pp. 14, 22–24); Szymik as
+arXiv 2002.04880v1 (manuscript dated March 2007), rendered PDF pages 2–7. Indices: the atlas's $S^{p,q}$ is $S^{(p-q)+q\sigma}$, so
+for $Y=S^{p,q}$ the source's $c^e(Y)=p-1$ and $c^{C_2}(Y)=p-q-1$ ($-1$ for $p=q$, as the source's convention for a non-connected
+fixed set), and for $X=S^{a,b}$, $\dim X^e=a$, $\dim X^{C_2}=a-b$. Check of the translation: on 40 cells
+both `c2_freudenthal_iso` (into `c2_stable`) and `c2_fixed_points_trivial_source` (into `classical_unstable`) are isomorphisms, and
+the stable and classical values agree on all of them (W065 silent; nine are $\pi^s_0=\mathbb{Z}$, $\pi^s_1=\pi^s_2=\mathbb{Z}/2$
+against Toda's $\pi_i(S^n)$, the rest identical, mostly zeros); on the diagonal cells $\pi^{C_2}_{p,q}(S^{p,q})$ the rule's range is $p-q\geq2$, $q\geq2$, which is Szymik's gap
+hypothesis (fixed set of dimension $\geq2$, codimension $\geq2$) for $M=S^W$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Yavuz (arXiv 2408.15891v1) | Theorem 2.1.28 (p. 23) | quoting May 1996, Theorem IX.1.4: the unit $Y\to\Omega^V\Sigma^VY$ is $v$-connected if $v(H)\le2c^H(Y)+1$ for $V^H\ne0$ and $v(H)\le c^K(Y)$ for $K<H$, $V^K\ne V^H$; then $\Sigma^V\colon[X,Y]_G\to[\Sigma^VX,\Sigma^VY]_G$ (based classes) is onto if $\dim X^H\le v(H)$, bijective if $\dim X^H\le v(H)-1$, for all $H$ | `c2_freudenthal_iso`, `c2_freudenthal_edge`, technique `equivariant_freudenthal` |
+| Yavuz v1 | Theorem 2.1.29 (pp. 23–24) | for $G=C_2$: $v(e)\le2c^e(Y)+1$ if $V\ne0$; $v(C_2)\le2c^{C_2}(Y)+1$ if $V^{C_2}\ne0$; $v(C_2)\le c^e(Y)$ if $V\ne V^{C_2}$ | same |
+| Yavuz v1 | Definition 2.1.25, Examples 2.1.26 (p. 22) | dimension functions; $c^H(X)$ the connectivity of $X^H$, $-1$ if $X^H$ is non-empty and not path connected | same |
+| Yavuz v1 | example after Theorem 2.1.29 (p. 24) | after May §11.2: for $V$ the sign representation and $n\ge3$, $[S^n,S^n]_G=\mathbb{Z}$ and $[\Sigma^VS^n,\Sigma^VS^n]_G=\mathbb{Z}^2$ (superscript 2 on the rendered page) | `c2_sign_suspended_self_maps` |
+| Yavuz v1 | after Definition 2.1.4 (p. 14) | quoting Mandell–May 2002, Result 3.1.4: $(-)^G$ is right adjoint to the trivial action, $G\mathrm{Top}_*(\varepsilon^*K,X)\cong\mathrm{Top}_*(K,X^G)$ | `c2_fixed_points_trivial_source` |
+| Szymik (arXiv 2002.04880v1) | §1, pp. 6–7 | after Hauschild: $[X,Y]^G\to[\Sigma^VX,\Sigma^VY]^G$ bijective for finite based $G$-CW-complexes if $\mathrm{conn}\,Y^H\ge\dim X^H/2$ when $V^H\ne0$ and $\mathrm{conn}\,Y^K\ge\dim X^H+1$ when $K<H$, $V^H\ne V^K$ (the same range as Yavuz's) | `c2_freudenthal_iso` (confirmation) |
+
+The atlas's own steps: the connectivities and dimensions above; suspension by $\rho=1+\sigma$, $(a,b,p,q)\mapsto(a+2,b+1,p+2,q+1)$, keeps
+the three inequalities, so every further $\rho$-suspension is bijective, and the stable group is the colimit along them (the multiples
+of $\rho$ exhaust a complete universe); on the edge the first suspension is onto and the next ones bijective. The fixed point rule:
+the adjunction applied to $K=S^a$ and $K=S^a\wedge[0,1]_+$.
+
+Not entered from Yavuz: the rest of the thesis (orthogonal calculus for $C_2$, functors from representations to $C_2$-spaces; no
+homotopy group of a sphere). Not entered from Szymik: Theorems 1–3 and Example 3 (maps from semi-free $W$-dimensional manifolds $M$ into
+$S^W$, a stable problem; for $M=S^W$ they give $[S^W,S^W]^{G}$ free of rank 2 under the gap hypothesis, which the Freudenthal rule
+already carries over from $\pi^{C_2}_{0,0}$; the passage from Szymik's unbased classes to based ones was not checked), §§2–8.

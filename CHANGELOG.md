@@ -45,6 +45,11 @@
 - Dugger–Isaksen, Table 1 continued (arXiv 1603.09305v1, after Araki–Iriye): 39 more $C_2$-equivariant stable stems ($7\le s\le11$,
   $-3\le s-w\le4$, and the coweight-4 row), and the rule $\pi^{C_2}_{s,w}=0$ for $s<0$, $s<w$ (fixed points are an isomorphism in negative
   stems); the $C_2$ stable grid goes from 61 to 6 empty cells.
+- Yavuz, *$C_2$-equivariant orthogonal calculus* (thesis, arXiv 2408.15891v1) and Szymik, *A stable approach to the equivariant
+  Hopf theorem* (Topology Appl. 2007, arXiv 2002.04880v1): the equivariant Freudenthal suspension theorem as map rules on $C_2$
+  stabilization (isomorphism for $a\le2p-2$, $a-b\le2(p-q)-2$, $a-b\le p-2$; onto at the edge), the fixed point map an isomorphism
+  for $b=0$, and $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$ ($n\ge3$); new technique `equivariant_freudenthal`. 352 more cells
+  of the $C_2$ unstable grid (80 to 432 with a value).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

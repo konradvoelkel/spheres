@@ -121,4 +121,34 @@ theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 
   sorry
 -- ATLAS-STUB-END: rso_betti_second_stem
 
+-- ATLAS-STUB-BEGIN: c2_fixed_points_trivial_source  sha256:a4d0d454e96262d9
+/-- Atlas map rule `c2_fixed_points_trivial_source`: iso for fixed_points_c2_unstable.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Bijective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_fixed_points_trivial_source
+
+-- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:2d715fe4e0549145
+/-- Atlas map rule `c2_freudenthal_edge`: surjective for stab_c2.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem c2_freudenthal_edge (p q a b : ℤ) (h : a ≤ (2 * p) - 1 ∧ a - b ≤ (2 * (p - q)) - 1 ∧ a - b ≤ p - 1 ∧ (¬(a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Surjective (AtlasMap "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_freudenthal_edge
+
+-- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:72b9037da2339c9c
+/-- Atlas map rule `c2_freudenthal_iso`: iso for stab_c2.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Bijective (AtlasMap "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_freudenthal_iso
+
 end MotivicAtlas.Maps
