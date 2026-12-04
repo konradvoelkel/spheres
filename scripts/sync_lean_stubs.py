@@ -22,7 +22,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain  # noqa: E402
+from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as L  # noqa: E402
 from atlas.loader import load_rt, to_plain  # noqa: E402
 from atlas.model import Atlas  # noqa: E402
@@ -35,15 +35,7 @@ IMPORTS_BEGIN = (
 )
 IMPORTS_END = "-- ATLAS-IMPORTS-END"
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-BLOCK = re.compile(
-    re.escape(L.BEGIN)
-    + r"(?P<id>[A-Za-z0-9_.]+)  sha256:(?P<hash>[0-9a-f]+)\n(?P<head>.*?)"
-    + re.escape(L.PROOF)
-    + r"\n(?P<proof>.*?)"
-    + re.escape(L.END)
-    + r"(?P=id)\n",
-    re.S,
-)
+BLOCK = L.MARKER_BLOCK
 
 
 def file_header(b: L.Block) -> str:
@@ -212,14 +204,13 @@ def audit(plain: dict[str, Any]) -> int:
             "sync_lean_stubs: lean failed on AtlasAudit.lean", file=sys.stderr
         )
         return 1
-    placeholders = set(
-        re.findall(
-            r"^axiom ([A-Za-z.]+)",
-            (LEAN / "MotivicAtlas/Core.lean").read_text(),
-            re.M,
+    # (the earlier `^axiom ([A-Za-z.]+)` cut `C2Pi` to `C`; the parser keeps digits)
+    placeholders = {
+        f"MotivicAtlas.{p.name}"
+        for p in lean_report.core_placeholders(
+            (LEAN / "MotivicAtlas/Core.lean").read_text(encoding="utf-8")
         )
-    )
-    placeholders = {f"MotivicAtlas.{p}" for p in placeholders}
+    }
     by_decl = {L.decl(b): b for b in blocks}
     result: dict[str, dict[str, Any]] = {}
     for m in re.finditer(r"'([\w.]+)' depends on axioms: \[([^\]]*)\]", out):

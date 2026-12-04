@@ -11,11 +11,11 @@ namespace MotivicAtlas.C2Unstable
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: c2_sign_suspended_self_maps  sha256:54df1a76babc26b9
+-- ATLAS-STUB-BEGIN: c2_sign_suspended_self_maps  sha256:0962a5b0aa418789
 /-- Atlas family `c2_sign_suspended_self_maps`: Self-maps of $S^{n+\sigma}$.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_sign_suspended_self_maps/ -/
-theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) (h1 : 0 ≤ p) :
+theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) :
     Nonempty (C2Pi p.toNat 1 p.toNat 1 ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

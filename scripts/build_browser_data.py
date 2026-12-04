@@ -4,7 +4,8 @@
     uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json [--lean-audit build/lean-audit.json]
 
 Refuses to build from an atlas that does not validate. Also writes the validated data as
-build/atlas.json (the downloadable dataset).
+build/atlas.json (the downloadable dataset) and the Lean track as build/lean.json (statements,
+skipped items, placeholders, toolchain; scripts/atlas/lean_report.py), which web/build.mjs reads.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain  # noqa: E402
+from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
 from atlas.model import Atlas, Candidate, levels_of  # noqa: E402
@@ -94,12 +95,48 @@ def show(
     }
 
 
+SUPER = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def exponent_text(primes: list[int] | str, e: int) -> str:
+    """'3¹ kills the 3-primary part', 'pᵉ kills the p-primary part for every odd prime p'."""
+    sup = str(e).translate(SUPER)
+    if isinstance(primes, list):
+        return " and ".join(
+            f"{p}{sup} kills the {p}-primary part" for p in primes
+        )
+    which = "odd prime" if primes == "odd" else "prime"
+    return f"p{sup} kills the p-primary part for every {which} p"
+
+
+def constraints(A: Atlas) -> dict[tuple[Any, ...], list[dict[str, Any]]]:
+    """Per cell, what exponent rules say about it (SPEC §2.4.1): shown in the drawer."""
+    out: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for r in A.rules.values():
+        if r.get("kind") != "exponent":
+            continue
+        bases = sorted(A.applicable_bases(r["base"], r["atlas"]))
+        for t, s in A.region(r):
+            primes, e = A.exponent_of(r, t, s)
+            out.setdefault((r["atlas"], cell_key(t, s)), []).append(
+                {
+                    "rule": r["id"],
+                    "kind": "exponent",
+                    "text": exponent_text(primes, e),
+                    "status": r["status"],
+                    "bases": bases,
+                }
+            )
+    return out
+
+
 def build(
     plain: dict[str, Any], lean_audit: dict[str, Any] | None
 ) -> dict[str, Any]:
     A = Atlas(plain)
     table = A.resolve(A.candidates())
     edges = A.edges()
+    cons = constraints(A)
 
     # links per cell, both directions
     links: dict[tuple[Any, ...], list[Any]] = {}
@@ -249,6 +286,7 @@ def build(
                     "view": view,
                     "links": lk,
                     "group_tex": K.group_tex(t, s),
+                    "constraints": cons.get((aid, cell_key(t, s)), []),
                 }
             )
             seen_open = set()
@@ -379,7 +417,12 @@ def build(
     ]
     cands_all = A.candidates()
     rules = [
-        {**r, "cell_count": sum(1 for c in cands_all if c.origin_id == r["id"])}
+        {
+            **r,
+            "cell_count": len(A.region(r))
+            if r.get("kind") == "exponent"
+            else sum(1 for c in cands_all if c.origin_id == r["id"]),
+        }
         for r in A.rules.values()
     ]
     map_rules = [
@@ -441,6 +484,7 @@ def build(
         "tables": tables,
         "entries": entries,
         "notes": plain.get("notes") or [],
+        "problems": plain.get("problems") or [],
         "open_cells": open_cells,
         "lean_targets": dict(
             sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -534,6 +578,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--lean-audit", type=Path, default=None)
     ap.add_argument("--plain-out", type=Path, default=None)
+    ap.add_argument("--lean-out", type=Path, default=None)
+    ap.add_argument("--lean-dir", type=Path, default=ROOT / "lean")
     args = ap.parse_args(argv)
     found, _, plain = validate(args.atlas, args.schema)
     errors = [f for f in found if f.severity == "error"]
@@ -563,9 +609,18 @@ def main(argv: list[str] | None = None) -> int:
     plain_out.write_text(
         json.dumps(plain, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
+    # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
+    lean_out = args.lean_out or args.out.with_name("lean.json")
+    rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
+    lean_out.write_text(
+        json.dumps(rep, ensure_ascii=False, sort_keys=True, indent=None) + "\n",
+        encoding="utf-8",
+    )
     print(
         f"build_browser_data: {args.out} ({args.out.stat().st_size // 1024} KiB, {bundle['counts']['cells']} cells, "
-        f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells)"
+        f"{len(bundle['atlases'])} atlases, {len(bundle['entries'])} entries, {len(bundle['open_cells'])} open cells); "
+        f"{lean_out.name} ({lean_out.stat().st_size // 1024} KiB, {rep['summary']['statements']} Lean statements, "
+        f"{rep['summary']['skipped']} skipped)"
     )
     return 0
 

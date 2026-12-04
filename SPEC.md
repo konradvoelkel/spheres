@@ -192,6 +192,21 @@ same time, and the UI shows both. Seed content drafted by Claude starts `unverif
 reaches `citation_checked` only after the cited statement has been read at the stated
 locator; `expert_reviewed` is reserved for Konrad (or a named reviewer). [Q2]
 
+#### 2.2.1 Status `announced` (2026-12-04)
+
+`status: announced` is a result its authors stated without a proof, e.g. a note in the Proc. Japan Acad. that
+announces values proved later in a memoir (Oda 1977, Mimura–Mori–Oda 1974). Order of strength:
+proved > announced > conditional > conjecture > open_unknown (`model.STATUS_ORDER`, so a value derived from an
+announced one is at most announced).
+
+- Like `proved`, it needs a citation with a locator (E041): the announcement itself.
+- An announced value may sit on the same cell, base and localization as a value of another status, from another
+  item: no E060 (two announced values there still are one). The resolver prefers the other value at equal origin
+  (`_rank`: localization, origin, announced, base), so the announcement is shown only where nothing else of its
+  origin is known. **W043**: the two values differ (Oda's announced $\pi_{39}(S^6)$ against Yang–Wu's).
+- Shown as `✓*` in the grid, a dotted badge "announced", in the legend, the status filter, the contribution form
+  and the conventions. Lean: as `proved` (a cited statement, proof `sorry`).
+
 ### 2.3 Families (parameterized entries)
 
 Many results are uniform in the indices. A family is expanded into cells inside the
@@ -215,6 +230,41 @@ Many results are uniform in the indices. A family is expanded into cells inside 
 Expressions are parsed with Python's `ast` against a whitelist (names, integer constants,
 `+`, `-`, comparisons, `and`, `or`) — never `eval`.
 
+As built (2026-12-04): also `*`, `%`, `not`, integer division `//` by a positive constant (Lean `/`, which
+agrees for a positive divisor), and two functions of one argument, computed exactly in `scripts/atlas/expr.py`:
+`adams_m(k)`, Adams' $m(2s)$ for the stem $k=4s-1$ (the denominator of $B_{2s}/4s$, so 24, 240, 504, 480, 264 for
+$k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
+1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
+$4\mid n$). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
+
+#### 2.3.1 Templated bounds (2026-12-04)
+
+A family's `value.bounds` (`contains`, `surjects_onto`, `note`) may hold `@{expr}` templates in its parameters, like
+`value.latex`; they are evaluated per cell, so an open family can say what is known on every cell (Adams, J(X) IV:
+the image of $J$ in the stems $8s-1$):
+
+```yaml
+- id: adams_im_j_8s_minus_1
+  atlas: classical_stable
+  params: [s]
+  where: s >= 1
+  source: {k: '8*s - 1'}
+  base: {id: integral}
+  level: sections
+  status: open_unknown
+  value:
+    latex: '?'
+    plain: '?'
+    bounds:
+      contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']
+      note: 'the image of $J$, of order $m(@{4*s})$'
+  ...
+```
+
+The validator compiles every template (E050); a function outside its domain on a cell of the window fails the
+expansion (E050). Every candidate carries its bounds (entries and table cells as written, family cells filled); the
+drawer shows them as "Known", the family page shows the templates, a table page the bounds of each cell.
+
 ### 2.4 Rules (derived cells)
 
 Rules are like families but state *relations* rather than values:
@@ -231,6 +281,39 @@ that base > explicit entry on a more general base (specialized) > family > rule.
 sources disagree (e.g. an explicit nonzero value inside `morel_vanishing`) the validator
 fails with both ids. Two explicit entries on the same cell are an error unless one
 `supersedes` the other.
+
+#### 2.4.1 Exponent rules (2026-12-04)
+
+A rule of `kind: exponent` bounds the exponent of the groups in a region without giving them: for every prime $p$
+it names, $p^e$ annihilates the $p$-primary torsion of every group in the region (Selick: $p$ kills the $p$-primary
+part of $\pi_k(S^3)$, $k>3$, $p$ odd; Cohen–Moore–Neisendorfer: $p^n$ for $S^{2n+1}$; James: $4^n$ at 2).
+
+```yaml
+- id: selick_odd_exponent_s3
+  atlas: classical_unstable
+  title: Odd-primary exponent of the 3-sphere
+  kind: exponent
+  where: n == 3 and i > 3             # the region, over the kind's coordinates (as vanishing rules)
+  exponent: {prime: odd, power: 1}    # prime: a prime, `odd` or `all`; power: an integer or an expression
+  base: {id: integral}                #   in the same coordinates, e.g. '(n - 1) // 2' for S^{2m+1}
+  status: proved
+  statement: ...
+  techniques: []
+  citations: [{ref: Selick1978, locator: 'Theorem, p. 407'}]
+  verification: {level: citation_checked, by: ..., date: ...}
+  added: 2026-12-04
+```
+
+- The rule gives no value and no candidate. Its cells carry the bound as a constraint: the drawer shows it
+  ("3¹ kills the 3-primary part") over the bases the rule applies to; the rule page says how many cells of the
+  window lie in its region.
+- **E069**: an entry, table cell or family value in the region, on a base the rule applies to, with a summand
+  $\mathbb{Z}/p^f$, $f>e$ (`Z/9` where 3 kills the 3-part). Free summands have no $p$-torsion; opaque summands are not
+  counted. A value completed at $q$ is checked at $q$ only, a rule completed at $q$ speaks of $q$ only; a value or rule
+  with the characteristic inverted is not checked. E050: `exponent` missing or on another kind, a power that does not
+  compile or is negative in the region, a `prime` that is not one; W052: no cell in the window.
+- Lean: no statement yet (skip category `exponent`); a later rendering would be
+  `∀ x : G, (∃ k, p ^ k • x = 0) → p ^ e • x = 0`.
 
 ### 2.5 Realizations, implications, external targets
 
@@ -370,6 +453,27 @@ only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, 
 `Field`/`PerfectField` today and for future targets; the cache is several GB, so local work
 checks `df -h` first and puts it on `xtraspace` if needed.
 
+### 5.5 What the site shows of it (2026-12-04)
+
+`scripts/atlas/lean_report.py` computes, from `lean.inventory` (the code that writes the stubs),
+`build/lean.json` beside the bundle (build time only, not shipped): every statement with its item,
+file, the placeholders it needs and its proof state; every item or table cell without a statement,
+with the generator's reason and a category (`lean.SKIP_CATEGORIES`); the placeholders of
+`Core.lean` with their doc strings, ranked by the number of statements that need them; the Lean and
+mathlib pins. The placeholders a statement needs are the names it mentions, closed under the
+placeholders' signatures and group instances: what `#print axioms` reports (equal on all 441
+statements of the audit of 2026-12-04). `Core.lean`'s axioms and doc strings are the only thing read
+from a hand-written Lean file; proofs are read from the generator's marker blocks. The proof state
+is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited, missing).
+
+`/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
+reason; per atlas and kind), the placeholders as "what mathlib would need" with the items that need
+each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
+item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
+table, family and rule page has a Lean section with its statement(s) or the reason there is none; a
+table links each value to its cell's statement. The page never calls a statement proved while it
+depends on a placeholder or on `sorry`.
+
 ---
 
 ## 6. Static browser (`web/`) and site
@@ -396,7 +500,7 @@ little gain here.
 | `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
 | `/refs/` | bibliography with backlinks |
 | `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
-| `/lean/` | formalization roadmap: `mathlib_targets` by count, per-entry status |
+| `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4] |
 | `/atlas.json`, `/atlas.schema.json` | the bundle and the schema, for reuse |
@@ -780,8 +884,33 @@ So a table (and, where the attribution differs, a single cell) carries several c
 the source the values were **transcribed from** (read at its locator; this is what `citation_checked` refers to),
 the **original** computation or proof (read there when it can be obtained; otherwise recorded with the source and
 locator that gives the attribution), and optionally an **exposition** or a later **confirmation**. An attribution
-taken at second hand says so; it never raises the verification level. Design and implementation: not yet built
-(TODO); the two Toda tables are the first to be brought up to it.
+taken at second hand says so; it never raises the verification level. The two Toda tables are the first to be
+brought up to it (TODO).
+
+As built (2026-12-04): every citation may carry `role` (`transcribed_from`, `original`, `exposition`,
+`confirmation`; absent: not said) and `second_hand: true` (the attribution is taken from another source, this one
+not read). A table cell may carry its own `citations` where its sources differ from the table's (the
+references and locators below show the shape only):
+
+```yaml
+- id: toda_unstable_table
+  citations:
+    - {ref: Hatcher2000, locator: 'the table of π_i(S^n)', role: transcribed_from}
+    - {ref: Toda1962, locator: 'Ch. XIV', role: original}
+  cells:
+    - source: {i: 6}
+      target: {n: 3}
+      value: {latex: '\mathbb{Z}/12', plain: Z/12}
+      citations:
+        - {ref: Serre1951, locator: 'Ch. V, Prop. 4', role: original, note: 'the 3-part'}
+        - {ref: Toda1962, locator: 'Ch. XIII', role: confirmation, second_hand: true}
+```
+
+- **E088** a citation both `transcribed_from` and `second_hand` (what the values were read off has been read).
+  **E089** an item at `citation_checked` whose own citations are all second hand. E014 for unknown references in a
+  cell's citations. The cell's citations do not change the table's verification level, which stays the table's.
+- Shown with every citation list ("(original; second hand, not read)"), in the drawer ("Sources of this cell"), in the
+  note column of the table page, and under "Cited by" on `/refs/` (as the table).
 
 ### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
 
@@ -791,7 +920,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
 
 - **Field** `localization` on an entry, table, family or rule, or on a base (`vocabularies.bases`), when every value
   there is localized: `{kind: completion, at: <prime>}` (the groups of the sphere completed at $p$; the
-  $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2) or
+  $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2 only over
+  the fields where it is one, see "Which completion" below) or
   `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), with an optional `note`.
   A candidate is localized when its item or its item's base is. The value is written as the localized group
   itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
@@ -815,6 +945,84 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   whose base is localized already; a base specializing one with another localization), **E035** `Z_p` in a value
   of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
   Two explicit values on one cell and base are a conflict (E060) only when their localizations agree.
+  The same holds for a family against an entry or table cell: E062 (zero against nonzero) and W063 only when the
+  localizations agree; otherwise the integral side is localized first (W068 if they then differ), and an open
+  integral family (`?`, nonzero) says nothing about a localized $0$ (the case of an open integral family known to contain
+  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the
+  exponent rules (E069) localize the same way; the map-rule checks E085 and W086 use integral values only.
+- **Which completion** (2026-12-04, from the literature lanes; the theorem not yet read for the atlas): the
+  $H\mathbb{F}_2$-nilpotent completion that the motivic Adams spectral sequence converges to is the 2-completion
+  only over fields $F$ with $\operatorname{cd}_2(F[i])<\infty$ (Hu–Kriz–Ormsby 2011, Theorem 1, as the lane reports
+  it); over other fields it is the $(2,\eta)$-completion. So `{kind: completion, at: 2}` is right for Adams
+  spectral sequence values over $\mathbb{C}$, $\mathbb{R}$, finite fields, $p$-adic and number fields (where
+  $\operatorname{cd}_2(F[i])$ is finite), and wrong where it is not; the note says which. A field for the
+  $\eta$-completion (e.g. `{kind: completion, at: 2, eta: true}`, compared with nothing integral) may come later;
+  not built.
+
+### 13.12 Map rules that constrain without an isomorphism (2026-12-04)
+
+Some results (Landweber's on the $C_2$-equivariant forgetful and fixed-point maps, as the literature lane reports them)
+say of a map only that it is nonzero, or that its image is divisible: two more map-rule properties. The example shows
+the shape only; its regions and multiples are not checked against the paper.
+
+```yaml
+- id: landweber_forgetful_nonzero
+  title: The forgetful map on the coweight-zero stems is nonzero
+  map: underlying_c2_stable
+  where: s == w and (s % 8 == 1 or s % 8 == 2 or s % 8 == 3 or s % 8 == 7)
+  property: nonzero
+  ...
+- id: landweber_fixed_point_image
+  title: The fixed-point degree is a multiple of b_n
+  map: fixed_points_c2_stable
+  where: s == w and s > 0
+  property: image_in
+  image_in: {multiple: 'landweber_b(s)'}   # an integer or an expression in the source coordinates
+  ...
+```
+
+- `nonzero`: the map is not zero on any cell of the region. `image_in: {multiple: n}`: its image lies in $n\cdot B$,
+  $B$ the target group ($n\mathbb{Z}$ for $B=\mathbb{Z}$); $n$ is evaluated per cell and recorded on the edge.
+- Neither carries a value: transport uses only `iso` and `completion`.
+- Checks, one finding per map rule: **E085** a nonzero map whose source or target is $0$ there, or that an entry's
+  implication calls `zero`; an `image_in` with $n>1$ on an edge where an unqualified `iso`, `surjective` or
+  `split_surjective` holds onto a nonzero target. **W086** an `image_in` whose target is known and is not $\mathbb{Z}$.
+  **E050** `image_in` missing or on another property, a multiple that does not compile or is below 1 in the region.
+  Localized values are not used (a group that vanishes after completion need not vanish).
+- Shown on `/maps/` (property and $n$), in the drawer ("image in 16ℤ by …") and on entry pages. Lean (`Maps.lean`):
+  `AtlasMap … ≠ 0` and `∀ x : A, ∃ y : B, AtlasMap … x = (n : ℤ) • y`; a multiple with a function (`landweber_b`) has
+  no Lean rendering yet (skip category `expression`).
+
+### 13.13 Problems with a history (2026-12-04)
+
+The telescope conjecture, the nilpotence conjectures and the Kervaire invariant problem have no cell, and most of them
+are no longer open; as notes on cells they had no status and no history. A top-level collection `problems`:
+
+```yaml
+problems:
+  - id: telescope_conjecture
+    title: Ravenel's telescope conjecture
+    status: refuted                     # open | proved | refuted | partly
+    statement: >-
+      For a finite p-local complex of type n with a v_n-self-map, the telescope has the Bousfield class of K(n).
+    history:                            # oldest first; each step with a located source
+      - {date: 1984, event: stated, ref: Ravenel1984, locator: '10.5 (p. 404)'}
+      - {date: 1984, event: 'true for n = 1', ref: Ravenel1984, locator: 'Theorem 10.12 (p. 409)'}
+      - {date: '2023-10', event: 'false for every prime and every n ≥ 2', ref: BurklundHahnLevySchlank2023, locator: 'Theorem A'}
+    about: [{atlas: classical_stable}, {atlas: classical_stable, source: {k: 126}}]   # atlases or cells
+    verification: {level: unverified}
+    added: '2026-12-04'
+```
+
+- `status` is the problem's own (`partly`: settled in some cases, e.g. some primes or heights, open in others), not
+  the five statuses of values. `date` is a year (integer) or `YYYY`, `YYYY-MM`, `YYYY-MM-DD`. `second_hand: true`
+  marks a step known only from `ref`, which reports it (the original not read).
+- Ids share one namespace with the other items (E020). Checks: E014 unknown reference in a step, E023/E025 `about`,
+  E045 verification, E046 the statement at most 160 words and briefly quoted (as notes), **W087** steps not in the
+  order of time. No Lean, no values, no transport.
+- `/open/` lists them first ("Problems and their history": status, statement, steps with sources, links to the atlases
+  and cells); the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
+  under "Cited by". Contributions may add or replace them (`collection: problems`).
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
@@ -1116,7 +1324,11 @@ What this does not do: prove any A¹-homotopy theory; the placeholders stay plac
 
 W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
 (no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
-map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
+map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11). E069: a value breaks an exponent
+rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
+E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
+W087: the history of a problem not in the order of time (§13.13).
+E088, E089: citation roles and second-hand attributions (§13.10).
 
 ### 15.8 Order (milestones M5–M9)
 

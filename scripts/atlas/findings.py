@@ -35,6 +35,7 @@ CODES: dict[str, str] = {
     "E040": "status 'conditional' iff conditional_on is non-empty",
     "E041": "proved statement without a located citation",
     "E042": "value '?' only for open_unknown",
+    "W043": "an announced value differs from another value on the same cell",
     "E044": "open_unknown entry claims an isomorphism",
     "E045": "checked verification needs by and date",
     "E046": "technique summary or note too long, quoting at length, or citing without a locator",
@@ -50,12 +51,18 @@ CODES: dict[str, str] = {
     "W066": "values cannot be compared (they differ only in named groups or extensions)",
     "W067": "value is not a term (kept as free text; no comparison, no Lean)",
     "W068": "localized value differs from the localized value of another item on the same cell",
+    "E069": "value has a p-primary summand of larger order than an exponent rule allows",
     "E070": "Lean declaration name does not match the entry id",
     "E071": "Lean stub requested but the statement is not expressible",
     "E072": "Lean fields set while lean.status is none",
     "E080": "map not applicable at that base",
     "E083": "implication uses a map that does not start at the entry's atlas",
     "E084": "map rule property `completion` on a map that is not an ℓ-completion",
+    "E085": "map rule contradicts its cells: nonzero where a group is 0 or the map is zero, or an image in n·B of a map onto B",
+    "E088": "a citation both `transcribed_from` and `second_hand`",
+    "E089": "citation_checked resting on second-hand citations only",
+    "W086": "map rule `image_in` on a target that is known and is not ℤ",
+    "W087": "the history of a problem is not in the order of time",
 }
 
 

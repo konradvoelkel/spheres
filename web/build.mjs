@@ -8,6 +8,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
 import { parseState, variantFor, layout } from "./assets/grid-core.js";
+import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -42,12 +43,19 @@ const atlases = byId(B.atlases), entries = byId(B.entries), families = byId(B.fa
 const tables = byId(B.tables), mapRules = byId(B.map_rules);
 const VERSION = `${B.version.commit}${B.version.dirty ? "+dirty" : ""}`;
 const VDATE = B.version.date || "";
+// The Lean track (scripts/atlas/lean_report.py), written beside the bundle by build_browser_data.py.
+const LEANF = join(dirname(BUNDLE), "lean.json");
+if (!existsSync(LEANF)) throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
+const LN = JSON.parse(readFileSync(LEANF, "utf8"));
+const LEAN_BY = byItem(LN);
 
 // ---------- helpers ----------
-const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
+const STATUS_LABEL = { proved: "proved", announced: "announced", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked", expert_reviewed: "expert reviewed" };
 const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", split_surjective: "split surjective",
-  nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)" };
+  nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)", image_in: "image in n·ℤ" };
+/** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
+const propLabel = (p) => (p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property]);
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
@@ -216,13 +224,22 @@ function refLinks(r) {
   if (r.url) out.push(`<a href="${esc(r.url)}">link</a>`);
   return out.join(" · ");
 }
+const ROLE_LABEL = { transcribed_from: "transcribed from", original: "original", exposition: "exposition", confirmation: "confirmation" };
+/** What a citation is for, and whether it was read: "(original; second hand)". */
+const citeRole = (c) => {
+  const w = [c.role && ROLE_LABEL[c.role], c.second_hand && "second hand, not read"].filter(Boolean);
+  return w.length ? ` <span class="legend">(${esc(w.join("; "))})</span>` : "";
+};
 function citeList(cits, where) {
   if (!cits || !cits.length) return "<p>No citation.</p>";
   return `<ol class="cites">${cits.map((c) => {
     const r = refs[c.ref];
-    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
+    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
   }).join("")}</ol>`;
 }
+/** A cell's own sources on one line, for a table row and the drawer. */
+const citeInline = (cits, where) => cits.map((c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
+  `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`).join("; ");
 function techList(ts) {
   if (!ts || !ts.length) return "<p>None recorded.</p>";
   return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
@@ -231,12 +248,14 @@ function techList(ts) {
 function itemLink(id) {
   const [, it] = kindOf(id);
   const n = NOTES_BY_ID[id];
+  const pb = !it && !n && PROBLEMS_BY_ID[id];
+  if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
 function propsText(props) {
   if (!props || !props.length) return "nothing recorded about the map";
-  return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
+  return props.map((p) => `${esc(propLabel(p))}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
 }
 
 // ---------- contributions and expert votes (SPEC §14) ----------
@@ -415,6 +434,38 @@ function noteTemplate(id) {
     `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
 }
 
+// ---------- problems (SPEC §13.13): no cell of their own, a dated history; on /open/ and in the drawer ----------
+const PROBLEMS = B.problems || [];
+const PROBLEMS_BY_ID = byId(PROBLEMS);
+const PROBLEM_LABEL = { open: "open", proved: "proved", refuted: "refuted", partly: "partly settled" };
+const PROBLEM_CLASS = { open: "open_unknown", proved: "proved", refuted: "refuted", partly: "conditional" };
+const problemBadge = (s) => `<span class="badge ${PROBLEM_CLASS[s]}">${PROBLEM_LABEL[s]}</span>`;
+const problemUrl = (id) => `/open/#problem-${id}`;
+// Only the cells an `about` names show the problem in their drawer; a whole atlas is named on /open/ alone.
+const problemsFor = (atlas, target, source) => PROBLEMS.filter((p) => p.about.some((c) => c.atlas === atlas && c.source
+  && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target)))).map((p) => p.id);
+function historyList(p) {
+  return `<ol class="history">${p.history.map((h) => `<li><strong>${esc(String(h.date))}</strong> ${inline(h.event, p.id)} — ` +
+    `<a href="/refs/#ref-${esc(h.ref)}">${esc(shortRef(refs[h.ref]))}</a>, ${esc(h.locator)}` +
+    `${h.second_hand ? ` <span class="legend">(as reported there; the original not read)</span>` : ""}` +
+    `${h.note ? ` — ${inline(h.note, p.id)}` : ""}</li>`).join("")}</ol>`;
+}
+function aboutLinks(p) {
+  return p.about.map((c) => {
+    if (!c.source) return `<a href="${atlasPath(c.atlas)}">${inline(atlases[c.atlas].label, c.atlas)}</a>`;
+    const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((pg) => sameIdx(pg.target, c.target))?.key : null;
+    return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([k, x]) => `${k} = ${x}`).join(", "))}</a> ` +
+      `<span class="legend">in ${esc(plainLabel(atlases[c.atlas].label))}</span>`;
+  }).join(", ");
+}
+function problemTemplate(id) {
+  const p = PROBLEMS_BY_ID[id];
+  const [first] = splitFirstSentence(p.statement);
+  return `<template id="note-${id}" data-kind="problem"><details class="note"><summary><strong>${inline(p.title, p.id)}</strong> ` +
+    `${problemBadge(p.status)} ${verifBadge(p.verification)}<span class="note-first">${inline(first, p.id)}</span></summary>` +
+    `${historyList(p)}<p><a href="${problemUrl(id)}">All problems →</a></p></details></template>`;
+}
+
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
   const rows = links.map((l) => {
@@ -457,7 +508,12 @@ function explorerBody(a, pg, isIndex, home = false) {
         if (cand.via && allItems[cand.via]) used.add(cand.via);
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
+          ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+          // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
+          ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
       }
@@ -477,7 +533,7 @@ function explorerBody(a, pg, isIndex, home = false) {
       to: l.atlas, r: MAP_RANK(l.map), ab: l.dir === "out" ? l.at_base || null : null, ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
       pv: PREVIEW_XY.get(`${l.atlas}#${tid}`) || null,
       // [what is known, by which item]: app.js names the item by its title (D.items), the id only in the tooltip
-      props: (l.props || []).map((p) => [`${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
+      props: (l.props || []).map((p) => [`${propLabel(p)}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
     });
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
     const g = {};
@@ -490,10 +546,12 @@ function explorerBody(a, pg, isIndex, home = false) {
         g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
       }
     }
-    const n = notesFor(a.id, c.target, c.source);
+    const n = [...notesFor(a.id, c.target, c.source), ...problemsFor(a.id, c.target, c.source)];
     n.forEach((id) => usedNotes.add(id));
+    // What a rule says about the cell without giving a value (an exponent, SPEC §2.4.1): [rule, text, status, bases].
+    const x = (c.constraints || []).map((k) => { used.add(k.rule); return [k.rule, k.text, k.status, k.bases]; });
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      ...coordsOf(a, c), ...(n.length ? { n } : {}) };
+      ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(x.length ? { x } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
   // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
@@ -586,7 +644,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂ (bottom left): 2-complete value, [1/p]: characteristic inverted; shown only where no integral value is known</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂ (bottom left): 2-complete value, [1/p]: characteristic inverted; shown only where no integral value is known</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
@@ -594,7 +652,7 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}
-${[...usedNotes].sort().map(noteTemplate).join("\n")}`;
+${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n")}`;
 }
 
 // Where an atlas's landing page points its canonical (a paged atlas: its default sphere).
@@ -629,11 +687,14 @@ function valueBlock(it, rendered) {
     out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
   }
   if (v.generators?.length) out += `<p>Generators: ${v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ")}</p>`;
-  if (v.bounds) {
-    const b = v.bounds;
-    out += `<p>Known: ${[...(b.contains || []).map((x) => `contains ${tex(x, false, it.id)}`), ...(b.surjects_onto || []).map((x) => `surjects onto ${tex(x, false, it.id)}`)].join("; ")}${b.note ? ` — ${inline(b.note, it.id)}` : ""}</p>`;
-  }
+  if (v.bounds) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
   return out;
+}
+/** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
+function boundsHtml(b, where, template = false) {
+  const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
+  return [...(b.contains || []).map((x) => `contains ${f(x)}`), ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)].join("; ") +
+    (b.note ? ` — ${template ? esc(b.note) : inline(b.note, where)}` : "");
 }
 function baseFacts(it) {
   const req = it.base.requires || [];
@@ -657,7 +718,7 @@ const titleCount = {};
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) titleCount[metaText(it.title)] = (titleCount[metaText(it.title)] || 0) + 1;
 const itemTitle = (it) => metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
 const firstSource = (it) => { const c = (it.citations || []).find((x) => refs[x.ref]); return c ? `${shortRef(refs[c.ref])}${c.locator ? `, ${c.locator}` : ""}` : ""; };
-const STATUS_WORD = { proved: "Proved", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
+const STATUS_WORD = { proved: "Proved", announced: "Announced (no proof published)", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
 function itemMeta(it, kind, what) {
   const src = firstSource(it);
   const base = `${what}. ${STATUS_WORD[it.status]}, ${kind} in the ${atlasWords(it.atlas)} atlas${src ? `; source: ${src}` : ""}.`;
@@ -668,13 +729,57 @@ function itemMeta(it, kind, what) {
 const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind}</p>`;
 const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "");
 
+// ---------- Lean on item pages: the generated statement(s), or why there is none ----------
+const PH_ROWS = placeholderRows(LN);
+const PH_ROW_OF = {};
+for (const r of PH_ROWS) { PH_ROW_OF[r.name] = r.name; r.companions.forEach((c) => { PH_ROW_OF[c.name] = r.name; }); }
+const phList = (needs) => [...new Set(needs.map((n) => PH_ROW_OF[n] || n))].sort();
+const needsHtml = (needs) => phList(needs).map((n) => `<a href="/lean/#${phAnchor(n)}"><code>${esc(n)}</code></a>`).join(", ") ||
+  "none: only mathlib notions";
+const countOf = (xs) => xs.reduce((o, x) => ({ ...o, [x]: (o[x] || 0) + 1 }), {});
+/** A placeholder's doc string: its Unicode notation in backticks as math (KaTeX), names as code; a formula KaTeX
+ *  refuses stays code (the Lean source is the authority, not this rendering). */
+const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
+  if (k === "text") return inline(x, where);
+  if (k === "code") return `<code>${esc(x)}</code>`;
+  try { return tex(x, false, `Lean doc of ${where}`); } catch { return `<code>${esc(orig)}</code>`; }
+}).join("");
+const stmtCode = (s, withDoc) => `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n  ${s.proof === "sorry" ? "sorry" : "…"}`;
+const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
+function leanSection(id, facts = "") {
+  const ss = LEAN_BY.statements[id] || [], sk = LEAN_BY.skipped[id] || [];
+  const out = [];
+  if (ss.length) {
+    const one = ss.length === 1;
+    const files = [...new Set(ss.map((s) => s.file))];
+    const proofs = Object.entries(countOf(ss.map(proofLabel)));
+    out.push(`<dl class="facts">${facts}${one ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
+      : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
+      `<dt>File</dt><dd>${files.map((f) => `<code>${esc(f)}</code>`).join(", ")}</dd>` +
+      `<dt>Placeholders</dt><dd>${needsHtml(ss.flatMap((s) => s.needs))}</dd>` +
+      `<dt>Proof</dt><dd>${proofs.map(([k, n]) => (one ? esc(k) : `${esc(k)}: ${n}`)).join("; ")}</dd></dl>`);
+    const pres = ss.map((s) => `<pre id="${leanAnchor(s.key)}">${esc(stmtCode(s, one))}</pre>`).join("");
+    out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}" hidden>Copy statement</button></p>`
+      : ss.length > 3 ? `<details class="lean"><summary>The ${ss.length} statements</summary>${pres}</details>` : pres);
+  }
+  else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
+  if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
+  else if (sk.length) {
+    const lis = sk.map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`).join("");
+    out.push(`<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
+      (sk.length > 5 ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>` : `<ul>${lis}</ul>`));
+  }
+  if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item without a statement.</p>`;
+  return `${out.join("\n")}<p class="legend">Generated from the data by <code>scripts/sync_lean_stubs.py</code> and type-checked by <code>lake build</code>; ` +
+    `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while it depends on a placeholder or on <code>sorry</code>.</p>`;
+}
+
 for (const e of B.entries) {
   const a = atlases[e.atlas];
   const lean = e.lean || { status: "none" };
-  const leanBox = lean.status === "none" ? "<p>No Lean statement for this entry.</p>" :
-    `<dl class="facts"><dt>Status</dt><dd>${esc(lean.status)}${lean.audit ? ` (audit: ${esc(lean.audit.classification)})` : ""}</dd><dt>File</dt><dd><code>${esc(lean.file)}</code></dd>` +
-    `<dt>Declaration</dt><dd><code>${esc(lean.declaration)}</code></dd><dt>Missing mathlib notions</dt><dd>${(lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") || "none"}</dd></dl>` +
-    (lean.stub ? `<pre id="lean-${e.id}">${esc(lean.stub)}</pre><p><button type="button" data-copy="lean-${e.id}" hidden>Copy stub</button></p>` : "");
+  // An entry may also record how far a human formalization has got (lean.status) and the notions it names.
+  const leanBox = leanSection(e.id, lean.status === "none" ? "" : `<dt>Formalization status</dt><dd>${esc(lean.status)}</dd>` +
+    `<dt>Missing mathlib notions</dt><dd>${(lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") || "none"}</dd>`);
   const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${im.qualifier ? ` (${esc(im.qualifier)})` : ""}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
@@ -692,7 +797,7 @@ ${relatedList(e)}
 <h2>In the other atlases</h2>
 ${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
 ${linksHtml(e.links, e.id)}
-<h2>Lean roadmap</h2>${leanBox}
+<h2 id="lean">Lean</h2>${leanBox}
 ${citeBox(e)}`;
   page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry", e.status === "open_unknown" ? itemTitle(e) : `${itemTitle(e)}: ${e.rendered.plain}`), body, script: true });
 }
@@ -707,38 +812,54 @@ for (const f of B.families) {
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
-<dt>Base</dt><dd>${baseFacts(f)}</dd>${verifNote(f)}</dl>
+<dt>Base</dt><dd>${baseFacts(f)}</dd>${f.value.bounds ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)} <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span></dd>` : ""}${verifNote(f)}</dl>
 <h2>Statement</h2><p>${inline(f.statement, f.id)}</p>${f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}
 <h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>${Object.entries(byPage).map(([pk, cs]) =>
     `<tr><td><a href="${pageUrl(f.atlas, pk)}">${a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)}</a></td><td>${cs.map((c) =>
       `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+<h2 id="lean">Lean</h2>${leanSection(f.id)}
 ${citeBox(f)}`;
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${itemTitle(f)}: values of ${f.cells.length} cells`), body, script: true });
 }
 
 for (const t of B.tables) {
+  // Each value links to its Lean statement (in the collapsed list below), or says why it has none.
+  const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
+  const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}">statement</a>` : `<span class="legend">none</span>`; };
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
 <p>${statusBadge(t.status)} ${verifBadge(t.verification)}</p>
 ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
-<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
-    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
+    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+<h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
 }
 
+/** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
+function exponentFacts(r) {
+  const x = r.exponent;
+  const p = typeof x.prime === "number" ? String(x.prime) : "p";
+  const which = x.prime === "odd" ? ", for every odd prime p" : x.prime === "all" ? ", for every prime p" : "";
+  const e = typeof x.power === "number" ? String(x.power) : "e";
+  return `${tex(`${p}^{${e}}`, false, r.id)} annihilates the ${esc(p)}-primary part of each group${which}` +
+    `${typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`}${x.note ? `. ${inline(x.note, r.id)}` : ""}`;
+}
 for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>
 ${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
-<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
+${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
+<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : "Cells produced"}</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
-<h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}${citeBox(r)}`;
-  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: determines ${r.cell_count} cells`), body, script: true });
+<h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
+<h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: ${r.exponent ? "bounds the exponent of" : "determines"} ${r.cell_count} cells`), body, script: true });
 }
 
 // ---------- home ----------
@@ -771,7 +892,7 @@ ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>
 <ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the other atlases say about them.</li>
-<li><a href="/lean/">Formalization</a>: proved statements as Lean stubs, and the mathlib notions they need.</li></ul>
+<li><a href="/lean/">Formalization</a>: the atlases' statements as Lean stubs, and the notions mathlib would need for them.</li></ul>
 <p>Start with the <a href="/conventions/">conventions</a> before comparing with a paper; indexing differs across the literature.</p>`,
 });
 
@@ -780,7 +901,7 @@ page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
 
@@ -799,19 +920,86 @@ for (const c of B.open_cells) {
 const statusAfter = (it) => (plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status]) ? "" : ` ${statusBadge(it.status)}`);
 page("/open/", {
   title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
-  body: `<h1>Open problems</h1><p class="lede">Conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
+  body: `<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
+${PROBLEMS.length ? `<h2>Problems and their history</h2><p>Problems of the field that have no cell of their own, open or settled, with the steps that settled them.</p>` +
+  PROBLEMS.map((p) => `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
+    `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
 <h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
 <h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Bases</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
     `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
 });
 
 // ---------- lean ----------
+// Everything here comes from build/lean.json, computed by the code that writes the stubs (lean_report.py).
 const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
+const LS = LN.summary, TC = LN.toolchain;
+const proofSummary = (ss) => Object.entries(countOf(ss.map(proofLabel))).map(([k, n]) => (n === ss.length ? `all ${esc(k)}` : `${n} ${esc(k)}`)).join(", ");
+const allSorry = LS.statements > 0 && LS.proof.sorry === LS.statements;
+const usedPh = PH_ROWS.filter((p) => p.statements > 0);
+// An item link that lands on the item's Lean section; a map rule's statement is on this page, below.
+const leanLink = (id) => `<a href="${kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? `#${leanAnchor(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
+const itemsCell = (items) => {
+  const links = Object.entries(items).map(([id, n]) => `${leanLink(id)}${n > 1 ? ` <span class="legend">(${n})</span>` : ""}`);
+  return links.length > 6 ? `<details class="lean"><summary>${plural(links.length, "item")}</summary>${links.join(", ")}</details>` : links.join(", ");
+};
+const skipCount = (cat) => LN.skipped.filter((s) => s.category === cat).length;
+const leanAtlases = ATLAS_ORDER.filter((aid) => atlases[aid]);
+const atlasLean = (aid) => {
+  const sm = atlasSummary(LN, aid);
+  const rows = itemRows(LN, aid, ["entry", "family", "rule", "table"]);
+  const ex = representative(LN.statements.filter((s) => s.atlas === aid && s.kind !== "map_rule"));
+  const kinds = ["entry", "table", "family", "rule", "map_rule"].filter((k) => sm.kinds[k]).map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
+  const head = `<h3 id="atlas-${aid}">${inline(atlases[aid].label, aid)}</h3>`;
+  if (!sm.statements) return `${head}<p>No statements${sm.skipped ? `; ${plural(sm.skipped, "item")} without a statement (<a href="#skipped">see below</a>)` : ": nothing with a value is catalogued here yet"}.</p>`;
+  return `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}. ${sm.mathlibOnly === sm.statements ? "None needs a placeholder."
+    : sm.mathlibOnly ? `${sm.mathlibOnly} need no placeholder, ${sm.statements - sm.mathlibOnly} do.` : "Every one needs a placeholder."}${sm.skipped ? ` ${plural(sm.skipped, "item")} without a statement (<a href="#skipped">see below</a>).` : ""}</p>` +
+    (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
+    (rows.length ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")})</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Statements</th><th scope="col">Placeholders</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>${rows.map((r) => {
+      const [, it] = kindOf(r.item);
+      return `<tr><th scope="row"><a href="${itemUrl(r.item)}#lean" title="${esc(r.item)}">${titleHtml(it)}</a> ${statusBadge(it.status)}</th><td>${esc(KIND_WORDS[r.kind][0])}</td>` +
+        `<td>${r.statements.length}${r.skipped ? ` <span class="legend">(${r.skipped} without)</span>` : ""}</td><td>${needsHtml([...r.needs])}</td><td>${proofSummary(r.statements)}</td>` +
+        `<td>${[...r.files].map((f) => `<code>${esc(f.replace(/^lean\/MotivicAtlas\//, ""))}</code>`).join(", ")}</td></tr>`;
+    }).join("")}</tbody></table></div></details>` : "");
+};
+const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
 page("/lean/", {
-  title: "Formalization roadmap", description: "Which notions mathlib would need for the atlas's statements, and the status of each Lean stub.",
-  body: `<h1>Formalization roadmap</h1><p class="lede">mathlib has no 𝔸¹-homotopy theory yet. Each Lean stub states an atlas entry against opaque placeholders, with the proof left as <code>sorry</code>; nothing here is “proved in Lean” while it depends on a placeholder. The useful output is the list of notions a formalization would need first. Statements of the classical atlases are the next candidates, since mathlib has homotopy groups.</p>
-<h2>Missing notions, by number of entries that need them</h2><div class="tablewrap"><table><thead><tr><th>Notion</th><th>Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><td><code>${esc(t)}</code></td><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => itemLink(e.id)).join(", ")}</td></tr>`).join("")}</tbody></table></div>
-<h2>Stubs</h2><div class="tablewrap"><table><thead><tr><th>Entry</th><th>Status</th><th>File</th></tr></thead><tbody>${leanEntries.map((e) => `<tr><td><a href="${itemUrl(e.id)}">${titleHtml(e)}</a></td><td>${esc(e.lean.status)}${e.lean.audit ? ` (${esc(e.lean.audit.classification)})` : ""}</td><td><code>${esc(e.lean.file)}</code></td></tr>`).join("")}</tbody></table></div>`,
+  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.",
+  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib. mathlib has no 𝔸¹-homotopy theory and no stable homotopy groups yet, so most statements are stated against opaque placeholders, and every proof is still <code>sorry</code>: nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
+<div class="cards lean-summary">
+<div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/MotivicAtlas/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
+<div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention mathlib notions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere; a proof of one of these would be a proof in Lean</p></div>
+<div class="card"><h3><span class="num">${LS.with_placeholders}</span> need placeholders</h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
+<div class="card"><h3><span class="num">${LS.skipped}</span> without a statement</h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
+</div>
+<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
+    const sm = atlasSummary(LN, aid);
+    return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
+  }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
+<h2 id="placeholders">What mathlib would need</h2>
+<p>Each placeholder is an <code>axiom</code> in <code>lean/MotivicAtlas/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
+    `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${leanDoc(c.doc, c.name)}</span>`).join("")}</th><td>${leanDoc(p.doc, p.name)}</td>` +
+    `<td>${p.statements || `0 <span class="legend">(declared, not used yet)</span>`}</td><td>${itemsCell(p.items)}</td></tr>`).join("")}</tbody></table></div>
+<h2 id="by-atlas">Statements by atlas</h2>
+<p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/MotivicAtlas/</code>.</p>
+${leanAtlases.map(atlasLean).join("\n")}
+<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/MotivicAtlas/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property.</p>
+${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemLink(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
+<h2 id="skipped">Without a statement</h2>
+<p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: each case is listed with the reason the generator gave.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Atlas</th><th scope="col">Why</th></tr></thead><tbody>${Object.keys(LS.skipped_by_category).map((cat) => `<tr><th scope="rowgroup" colspan="3">${esc(cap(LN.categories[cat]))} (${skipCount(cat)})</th></tr>` +
+    LN.skipped.filter((s) => s.category === cat).map((s) => `<tr><td>${leanLink(s.item)}${s.key !== s.item ? ` <code>${esc(s.key)}</code>` : ""}</td><td>${esc(plainLabel(atlases[s.atlas]?.label ?? s.atlas))}</td><td>${esc(s.reason)}</td></tr>`).join("")).join("")}</tbody></table></div>
+<h2 id="named">Notions named by hand</h2>
+<p>Some entries also record, by hand, the mathlib notions a proof would need (<code>lean.mathlib_targets</code>) and how far a human formalization has got.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Notion</th><th scope="col">Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><th scope="row"><code>${esc(t)}</code></th><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => `${itemLink(e.id)} <span class="legend">(${esc(e.lean.status)})</span>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+<h2 id="toolchain">Toolchain and checks</h2>
+<dl class="facts"><dt>Lean</dt><dd><code>${esc(TC.lean_toolchain)}</code> (<code>lean/lean-toolchain</code>)</dd>
+<dt>mathlib</dt><dd><code>${esc(TC.mathlib)}</code>, commit <code>${esc(TC.mathlib_commit.slice(0, 12))}</code> (<code>lean/lake-manifest.json</code>)</dd>
+<dt>In sync with the data</dt><dd><code>scripts/sync_lean_stubs.py --check</code> in CI and before every push: no statement missing, drifted or orphaned</dd>
+<dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
+<dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry, proved modulo placeholders, or proved. ${LN.audited
+    ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")}.`
+    : "This build has no audit; the proof states above are read from the files."}</dd></dl>`,
 });
 
 // ---------- techniques, references ----------
@@ -858,8 +1046,10 @@ const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??=
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
   noteCite(it.citations, it.id);
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
+  (it.cells || []).forEach((c) => noteCite(c.citations, it.id));
 }
 for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
+for (const p of PROBLEMS) noteCite(p.history, p.id);
 // Sort keys of the reference list: first author's surname (last word, accents dropped), year, number of citing items.
 // The page is built newest first; app.js re-sorts on the buttons (alphabetical, most cited).
 const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -870,7 +1060,7 @@ page("/refs/", {
   body: `<h1>References</h1><p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
     `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
     `<ol id="reflist">${refsNewest.map((r) => {
-    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
+    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
       `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;

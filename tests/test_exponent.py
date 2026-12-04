@@ -1,0 +1,232 @@
+"""Exponent rules (SPEC §2.4.1) and the expression functions they and families use (SPEC §2.3)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import pytest
+from atlas import domain
+from atlas import lean as L
+from atlas import terms as T
+from atlas.expr import ExprError, adams_m, compile_expr, landweber_b, names_read
+from conftest import CHECKED, ValidateCodes, minimal
+
+VOC = T.Vocabulary({})
+
+
+def exponent_rule(**kw: Any) -> dict[str, Any]:
+    r = {
+        "id": "selick",
+        "atlas": "cl",
+        "title": "Odd-primary exponent of the 3-sphere",
+        "kind": "exponent",
+        "where": "n == 3 and i > 3",
+        "exponent": {"prime": "odd", "power": 1},
+        "base": {"id": "integral"},
+        "status": "proved",
+        "statement": "s",
+        "techniques": [],
+        "citations": [{"ref": "Ref1", "locator": "Thm 1"}],
+        "verification": dict(CHECKED),
+        "added": "2026-12-04",
+    }
+    r.update(kw)
+    return r
+
+
+def with_cell(d: dict[str, Any], n: int, i: int, plain: str) -> None:
+    d["tables"][0]["cells"].append(
+        {
+            "target": {"n": n},
+            "source": {"i": i},
+            "value": {
+                "latex": plain.replace("Z", "\\mathbb{Z}"),
+                "plain": plain,
+            },
+        }
+    )
+
+
+# ---- expressions ---------------------------------------------------------------------------
+
+
+def test_adams_m_is_the_image_of_j() -> None:
+    # stems 3, 7, 11, 15, 19, 23, 31: the orders of im J (Adams J(X) IV, Ravenel Table A3.3)
+    assert [adams_m(k) for k in (3, 7, 11, 15, 19, 23, 31)] == [
+        24,
+        240,
+        504,
+        480,
+        264,
+        65520,
+        16320,
+    ]
+    with pytest.raises(ExprError):
+        adams_m(5)
+
+
+def test_landweber_b() -> None:
+    assert [landweber_b(n) for n in range(1, 9)] == [
+        2,
+        4,
+        8,
+        16,
+        16,
+        16,
+        16,
+        32,
+    ]
+
+
+def test_functions_and_floor_division_in_expressions() -> None:
+    f = compile_expr("adams_m(4 * s - 1) + (n - 1) // 2", {"s", "n"})
+    assert f({"s": 2, "n": 7}) == 243
+    assert names_read("adams_m(k) + n") == {"k", "n"}
+    for bad in ("n // m", "n // 0", "foo(n)", "adams_m(n, n)", "abs(n)"):
+        with pytest.raises(ExprError):
+            compile_expr(bad, {"n", "m"})
+
+
+def test_lean_renders_floor_division_but_no_function() -> None:
+    assert L.lean_expr("(n - 1) // 2", {"n": "n"}) == "(n - 1) / 2"
+    with pytest.raises(L.Unexpressible):
+        L.lean_expr("adams_m(n)", {"n": "n"})
+
+
+# ---- the rule ------------------------------------------------------------------------------
+
+
+def test_p_exponent() -> None:
+    nf = T.normalize(T.parse("Z/12 + Z/9 + Z", VOC), VOC)
+    assert (T.p_exponent(nf, 2), T.p_exponent(nf, 3), T.p_exponent(nf, 5)) == (
+        2,
+        2,
+        0,
+    )
+
+
+def test_consistent_exponent_rule_is_clean(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["rules"].append(exponent_rule())
+    # π_6(S^3) = Z/12: 3-part Z/3, exponent 3; the 2-part is not constrained by an odd rule
+    with_cell(d, 3, 6, "Z/12")
+    assert validate_codes(d) == []
+
+
+@pytest.mark.parametrize(
+    ("exponent", "plain", "bad"),
+    [
+        ({"prime": "odd", "power": 1}, "Z/9", True),
+        ({"prime": "odd", "power": 1}, "Z/8 + Z/3", False),
+        ({"prime": "all", "power": 1}, "Z/4", True),
+        ({"prime": 2, "power": 2}, "Z/4 + Z/27", False),
+        ({"prime": 3, "power": "n - 1"}, "Z/9", False),
+        ({"prime": 3, "power": "(n - 1) // 2"}, "Z/9", True),
+        ({"prime": 3, "power": 1}, "Z", False),  # no 3-torsion
+    ],
+)
+def test_exponent_conflict(
+    exponent: dict[str, Any],
+    plain: str,
+    bad: bool,
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["rules"].append(exponent_rule(exponent=exponent))
+    with_cell(d, 3, 6, plain)
+    assert ("E069" in validate_codes(d)) is bad
+
+
+def test_family_values_are_checked(validate_codes: ValidateCodes) -> None:
+    d = minimal()
+    d["rules"].append(
+        exponent_rule(
+            where="n == 5 and i > 5", exponent={"prime": 3, "power": 1}
+        )
+    )
+    d["families"].append(
+        {
+            **d["families"][0],
+            "id": "fam9",
+            "atlas": "cl",
+            "params": ["j"],
+            "where": "j == 7",
+            "target": {"n": 5},
+            "source": {"i": "j"},
+            "base": {"id": "integral"},
+            "level": "sections",
+            "value": {"latex": "\\mathbb{Z}/9", "plain": "Z/9"},
+        }
+    )
+    assert "E069" in validate_codes(d)
+
+
+def test_localized_value_only_at_its_prime(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["rules"].append(exponent_rule(exponent={"prime": "all", "power": 1}))
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="tab3",
+        localization={"kind": "completion", "at": 3},
+        cells=[
+            {
+                "target": {"n": 3},
+                "source": {"i": 6},
+                "value": {"latex": "\\mathbb{Z}/3", "plain": "Z/3"},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+    assert validate_codes(d) == []
+    tb["cells"][0]["value"] = {"latex": "\\mathbb{Z}/9", "plain": "Z/9"}
+    assert "E069" in validate_codes(d)
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        ({"exponent": {"prime": 4, "power": 1}}, "E050"),
+        ({"exponent": {"prime": 3, "power": "x + 1"}}, "E050"),
+        ({"exponent": {"prime": 3, "power": "n - 9"}}, "E050"),
+        ({"kind": "vanishing"}, "E050"),
+        ({"where": "n > 100"}, "W052"),
+    ],
+)
+def test_bad_exponent_rule(
+    change: dict[str, Any], code: str, validate_codes: ValidateCodes
+) -> None:
+    d = minimal()
+    d["rules"].append(exponent_rule(**change))
+    with_cell(d, 3, 6, "Z/12")
+    assert code in validate_codes(d)
+
+
+def test_exponent_rule_has_no_lean_statement() -> None:
+    d = minimal()
+    d["rules"].append(exponent_rule())
+    dom = domain.build(d)
+    assert dom.rules["selick"].exponent is not None
+    _, skipped = L.inventory(dom, d)
+    (s,) = [x for x in skipped if x.item == "selick"]
+    assert s.category == "exponent"
+
+
+def test_bundle_shows_the_exponent_on_its_cells() -> None:
+    from build_browser_data import build
+
+    d = minimal()
+    d["rules"].append(exponent_rule(exponent={"prime": 3, "power": "n - 2"}))
+    b = build(d, None)
+    (cl,) = [a for a in b["atlases"] if a["id"] == "cl"]
+    cells = [c for pg in cl["pages"] for c in pg["cells"]]
+    hit = [c for c in cells if c["constraints"]]
+    assert {(c["target"]["n"], c["source"]["i"]) for c in hit} == {
+        (3, i) for i in range(4, 8)
+    }
+    assert hit[0]["constraints"][0]["text"] == "3¹ kills the 3-primary part"
+    (rule,) = [r for r in b["rules"] if r["id"] == "selick"]
+    assert rule["cell_count"] == 4

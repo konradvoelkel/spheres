@@ -53,7 +53,14 @@ LIMITS = {
     "item": 80,
     "reason": 2000,
 }
-STATUSES = {"", "proved", "conditional", "conjecture", "open_unknown"}
+STATUSES = {
+    "",
+    "proved",
+    "announced",
+    "conditional",
+    "conjecture",
+    "open_unknown",
+}
 # Consent version 2 (Konrad, 2026-12-04, as hAInrich2 D30/D48): the sender is at least 18 and dedicates
 # what they write to the public domain under CC0 1.0. Version 1 ("yes") is no longer accepted.
 CONSENT = "2"

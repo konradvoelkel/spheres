@@ -9,6 +9,7 @@
   --line: #d6dbe0;
   --proved: #1d5e3a;
   --conditional: #8a5a00;
+  --announced: #4d6b1f;
   --conjecture: #6b3fa0;
   --open: #6b7280;
   --hl: #ffe9a8;
@@ -27,6 +28,7 @@
     --line: #2f363d;
     --proved: #7ed3a0;
     --conditional: #f0c062;
+    --announced: #b9d88a;
     --conjecture: #c8a6f2;
     --open: #a3acb6;
     --hl: #5a4a10;
@@ -58,6 +60,9 @@ h2 { font-size: 1.2rem; margin-top: 2rem; }
 .lede { color: var(--muted); max-width: 48rem; }
 .badge { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.55rem; font-size: 0.8rem; line-height: 1.6; white-space: nowrap; }
 .badge.proved { color: var(--proved); } .badge.conditional { color: var(--conditional); }
+.badge.announced { color: var(--announced); border-style: dotted; }
+.badge.refuted { color: var(--conjecture); text-decoration: line-through; }
+ol.history { padding-left: 1.2em; } ol.history li { margin: .2em 0; }
 .badge.conjecture { color: var(--conjecture); } .badge.open_unknown { color: var(--open); }
 .badge.unverified { color: var(--open); border-style: dashed; }
 .badge.citation_checked, .badge.expert_reviewed { color: var(--brand); }
@@ -91,6 +96,7 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell .glyph { position: absolute; top: 1px; right: 3px; font-size: 0.7rem; }
 .cell[data-status="proved"] .glyph { color: var(--proved); }
 .cell[data-status="conditional"] .glyph { color: var(--conditional); }
+.cell[data-status="announced"] .glyph { color: var(--announced); }
 .cell[data-status="conjecture"] .glyph { color: var(--conjecture); }
 .cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
 .cell[data-status="open_unknown"] .glyph { color: var(--open); }
@@ -138,6 +144,16 @@ ul.links { padding-left: 1.1rem; }
 ul.links li { margin-bottom: 0.35rem; }
 .cards.atlases { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin: 1rem 0 2rem; }
 .cards.atlases h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+/* /lean/ and the Lean sections of item pages */
+.cards.lean-summary { margin: 1rem 0 1.2rem; }
+.cards.lean-summary .num { display: block; font-size: 1.9rem; line-height: 1.1; color: var(--brand); font-variant-numeric: tabular-nums; }
+.cards.lean-summary p { margin: 0; font-size: 0.9rem; }
+details.lean { margin: 0.4rem 0 0.8rem; }
+details.lean > summary { cursor: pointer; }
+details.lean[open] > summary { margin-bottom: 0.4rem; }
+details.lean pre { margin: 0.4rem 0; }
+.tablewrap tbody th[scope="rowgroup"] { background: var(--panel); font-weight: 600; }
+.tablewrap tbody th[scope="row"] { font-weight: normal; }
 /* contributions and votes (SPEC §14) */
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
 a.button, button { font: inherit; }

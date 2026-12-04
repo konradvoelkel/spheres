@@ -18,10 +18,17 @@ from typing import Any
 import deal
 
 from . import terms as T
-from .expr import compile_expr
+from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
-STATUS_ORDER = ["proved", "conditional", "conjecture", "open_unknown"]
+# announced: stated without proof (SPEC §2.2.1); weaker than proved, stronger than conditional
+STATUS_ORDER = [
+    "proved",
+    "announced",
+    "conditional",
+    "conjecture",
+    "open_unknown",
+]
 VERIF_ORDER = ["expert_reviewed", "citation_checked", "unverified"]
 ORIGIN_RANK = {
     "entry": 0,
@@ -63,6 +70,40 @@ def fill_template(text: str, env: dict[str, int]) -> str:
 
 def template_exprs(text: str) -> list[str]:
     return TEMPLATE.findall(text or "")
+
+
+BOUND_KEYS = ("contains", "surjects_onto")
+
+
+def bounds_texts(
+    value: dict[str, Any],
+) -> list[tuple[tuple[str | int, ...], str]]:
+    """The texts of a value's bounds with their paths inside `value` (templates may be among them)."""
+    b = value.get("bounds") or {}
+    out: list[tuple[tuple[str | int, ...], str]] = [
+        (("bounds", k, i), str(x))
+        for k in BOUND_KEYS
+        for i, x in enumerate(b.get(k) or [])
+    ]
+    if b.get("note"):
+        out.append((("bounds", "note"), str(b["note"])))
+    return out
+
+
+def fill_bounds(
+    bounds: dict[str, Any] | None, env: dict[str, int]
+) -> dict[str, Any] | None:
+    """A family's bounds at one cell: every @{expr} evaluated (SPEC §2.3.1)."""
+    if not bounds:
+        return None
+    out: dict[str, Any] = {
+        k: [fill_template(str(x), env) for x in bounds.get(k) or []]
+        for k in BOUND_KEYS
+        if bounds.get(k)
+    }
+    if bounds.get("note"):
+        out["note"] = fill_template(str(bounds["note"]), env)
+    return out
 
 
 @deal.pre(lambda order, *vals: bool(vals) and all(v in order for v in vals))
@@ -166,6 +207,10 @@ class Candidate:
     term: T.Term | None = field(default=None, compare=False)
     # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
     localization: dict[str, Any] | None = None
+    # what is known of an open value (contains, surjects_onto, note), templates filled (SPEC §2.3.1)
+    bounds: dict[str, Any] | None = None
+    # a table cell's own sources, where they differ from the table's (SPEC §13.10)
+    citations: list[dict[str, Any]] | None = None
 
     @property
     def key(self) -> tuple[Any, ...]:
@@ -179,14 +224,19 @@ class Candidate:
         d = asdict(self)
         d.pop("specificity", None)
         d.pop("term", None)
+        for k in ("bounds", "citations"):
+            if d.get(k) is None:
+                d.pop(k, None)
         return d
 
 
-def _rank(c: Candidate, b: str) -> tuple[int, int, int]:
-    """Integral before localized, then by origin, then the most specific base first."""
+def _rank(c: Candidate, b: str) -> tuple[int, int, int, int]:
+    """Integral before localized, then by origin, then a proved (or conjectured...) value before
+    an announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
     return (
         1 if c.localization else 0,
         ORIGIN_RANK[c.origin],
+        1 if c.status == "announced" else 0,
         c.specificity.get(b, 99),
     )
 
@@ -336,6 +386,7 @@ class Atlas:
             "sheaf": None,
             "n": None,
             "term": concrete,
+            "bounds": fill_bounds(value.get("bounds"), env),
         }
 
     def plain_term(self, plain: str) -> T.Term | None:
@@ -466,6 +517,7 @@ class Atlas:
         app: dict[str, int],
         via: str | None = None,
         note: str | None = None,
+        citations: list[dict[str, Any]] | None = None,
     ) -> Candidate:
         return Candidate(
             atlas=atlas_id,
@@ -490,6 +542,8 @@ class Atlas:
             hypotheses=item["base"].get("requires", []) or [],
             note=note,
             localization=self.localization(item),
+            bounds=rv.get("bounds"),
+            citations=citations,
         )
 
     def entry_candidate(self, e: dict[str, Any]) -> Candidate:
@@ -524,6 +578,7 @@ class Atlas:
                     rv,
                     app,
                     note=c.get("note"),
+                    citations=c.get("citations"),
                 )
             )
         return out
@@ -583,6 +638,28 @@ class Atlas:
 
         rec(0, {})
         return out
+
+    def region(self, r: dict[str, Any]) -> list[tuple[Idx, Idx]]:
+        """The window cells where a vanishing or exponent rule's `where` holds."""
+        kind = KINDS[self.kind(r["atlas"])]
+        where = compile_expr(r["where"], kind.vanishing_names)
+        return [
+            (t, s)
+            for t, s in self.window(r["atlas"])
+            if where(kind.coords(t, s))
+        ]
+
+    def exponent_of(
+        self, r: dict[str, Any], t: Idx, s: Idx
+    ) -> tuple[list[int] | str, int]:
+        """An exponent rule at a cell: the primes it names (a list, or 'odd' / 'all') and e."""
+        kind = KINDS[self.kind(r["atlas"])]
+        ex = r["exponent"]
+        e = int(
+            compile_expr(ex["power"], kind.vanishing_names)(kind.coords(t, s))
+        )
+        p = ex["prime"]
+        return ([int(p)] if isinstance(p, int) else str(p)), e
 
     def vanishing_candidates(self, r: dict[str, Any]) -> list[Candidate]:
         kind = KINDS[self.kind(r["atlas"])]
@@ -712,6 +789,7 @@ class Atlas:
                 key=lambda c: (
                     1 if c.localization else 0,
                     ORIGIN_RANK[c.origin],
+                    1 if c.status == "announced" else 0,
                     min(c.specificity.values(), default=99),
                     c.origin_id,
                 )
@@ -738,6 +816,22 @@ class Atlas:
         """Level used on each side: realizations compare groups, i.e. sections."""
         return "sections", "sections"
 
+    @staticmethod
+    def _multiple(
+        r: dict[str, Any], kind: str, c: dict[str, int]
+    ) -> dict[str, int]:
+        """{multiple: n} for a map rule `image_in` at a cell (the image lies in n · target, SPEC
+        §13.12), 0 where n cannot be evaluated (the validator reports it); {} for the others."""
+        if r["property"] != "image_in":
+            return {}
+        try:
+            n = compile_expr(
+                r["image_in"]["multiple"], KINDS[kind].vanishing_names
+            )(c)
+        except ExprError:
+            return {"multiple": 0}
+        return {"multiple": int(n)}
+
     def edges(self) -> list[dict[str, Any]]:
         """Every map edge between two windowed cells, with the properties recorded for it."""
         out = []
@@ -762,6 +856,7 @@ class Atlas:
                                 "status": r["status"],
                                 "base": r["base"]["id"],
                                 "verification": r["verification"]["level"],
+                                **self._multiple(r, fk, c),
                             }
                         )
                 for e in self.active_entries():

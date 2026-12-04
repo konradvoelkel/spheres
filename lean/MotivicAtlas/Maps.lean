@@ -11,8 +11,8 @@ namespace MotivicAtlas.Maps
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: fixed_points_negative  sha256:f1fa35c743a315d1
-/-- Atlas map rule `fixed_points_negative`: iso for fixed_points_c2_stable.
+-- ATLAS-STUB-BEGIN: fixed_points_negative  sha256:b9a94add126c948b
+/-- Atlas map rule `fixed_points_negative`: Geometric fixed points in negative stems.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem fixed_points_negative (s w : ℤ) (h : s < 0) :
@@ -21,8 +21,8 @@ theorem fixed_points_negative (s w : ℤ) (h : s < 0) :
   sorry
 -- ATLAS-STUB-END: fixed_points_negative
 
--- ATLAS-STUB-BEGIN: fixed_points_split  sha256:56bc3e4e65a309db
-/-- Atlas map rule `fixed_points_split`: split_surjective for fixed_points_c2_stable.
+-- ATLAS-STUB-BEGIN: fixed_points_split  sha256:d92f1f4d0ab89d6d
+/-- Atlas map rule `fixed_points_split`: Geometric fixed points split.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: split_surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem fixed_points_split (s w : ℤ) (h : s ≥ 2 * w) :
@@ -31,8 +31,8 @@ theorem fixed_points_split (s w : ℤ) (h : s ≥ 2 * w) :
   sorry
 -- ATLAS-STUB-END: fixed_points_split
 
--- ATLAS-STUB-BEGIN: freudenthal_edge  sha256:6c76a9f15fbb8bb9
-/-- Atlas map rule `freudenthal_edge`: surjective for stab_classical.
+-- ATLAS-STUB-BEGIN: freudenthal_edge  sha256:3811ce0984a4bbd0
+/-- Atlas map rule `freudenthal_edge`: Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_edge (n i : ℤ) (h : i = (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
@@ -41,8 +41,8 @@ theorem freudenthal_edge (n i : ℤ) (h : i = (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 
   sorry
 -- ATLAS-STUB-END: freudenthal_edge
 
--- ATLAS-STUB-BEGIN: freudenthal_iso  sha256:74233950fe449261
-/-- Atlas map rule `freudenthal_iso`: iso for stab_classical.
+-- ATLAS-STUB-BEGIN: freudenthal_iso  sha256:60797bc873bb5756
+/-- Atlas map rule `freudenthal_iso`: Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
@@ -51,8 +51,8 @@ theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0
   sorry
 -- ATLAS-STUB-END: freudenthal_iso
 
--- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:18369890682f67af
-/-- Atlas map rule `afw_real_a3_minus_0`: surjective for real_unstable.
+-- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:3f4e916654ae76a2
+/-- Atlas map rule `afw_real_a3_minus_0`: Real realization on $\pi_3$ of $\mathbb{A}^3\smallsetminus0$ and its contractions.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afw_real_a3_minus_0 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a - b = 3 ∧ b ≤ 4) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
@@ -61,8 +61,8 @@ theorem afw_real_a3_minus_0 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a - b = 3 �
   sorry
 -- ATLAS-STUB-END: afw_real_a3_minus_0
 
--- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:e39749da6696df1e
-/-- Atlas map rule `afw_real_mw_line`: surjective for real_unstable.
+-- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:6a1af525d6357fe7
+/-- Atlas map rule `afw_real_mw_line`: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a - b = q - 1 ∧ b ≥ 1 ∧ b ≤ q) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
@@ -71,8 +71,8 @@ theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a 
   sorry
 -- ATLAS-STUB-END: afw_real_mw_line
 
--- ATLAS-STUB-BEGIN: levine_betti_weight_zero  sha256:c578c18d454d029f
-/-- Atlas map rule `levine_betti_weight_zero`: iso for complex_stable.
+-- ATLAS-STUB-BEGIN: levine_betti_weight_zero  sha256:44b807f9653834e7
+/-- Atlas map rule `levine_betti_weight_zero`: Complex realization is an isomorphism in weight zero over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem levine_betti_weight_zero (s w : ℤ) (h : w = 0) :
@@ -81,8 +81,8 @@ theorem levine_betti_weight_zero (s w : ℤ) (h : w = 0) :
   sorry
 -- ATLAS-STUB-END: levine_betti_weight_zero
 
--- ATLAS-STUB-BEGIN: bhs_c2_weight_zero  sha256:6a705f6de0073797
-/-- Atlas map rule `bhs_c2_weight_zero`: iso for c2_stable_realization.
+-- ATLAS-STUB-BEGIN: bhs_c2_weight_zero  sha256:4e9742ff37b291e5
+/-- Atlas map rule `bhs_c2_weight_zero`: $C_2$-realization is an isomorphism in weight zero over $\mathbb{R}$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem bhs_c2_weight_zero (s w : ℤ) (h : w = 0) :
@@ -91,8 +91,8 @@ theorem bhs_c2_weight_zero (s w : ℤ) (h : w = 0) :
   sorry
 -- ATLAS-STUB-END: bhs_c2_weight_zero
 
--- ATLAS-STUB-BEGIN: heller_ormsby_inj  sha256:8a4516ddc1135c62
-/-- Atlas map rule `heller_ormsby_inj`: injective for c2_stable_realization.
+-- ATLAS-STUB-BEGIN: heller_ormsby_inj  sha256:b07d964e5137470b
+/-- Atlas map rule `heller_ormsby_inj`: $C_2$-realization is injective on integral stems at the edge of the range.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: injective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem heller_ormsby_inj (s w : ℤ) (h : w ≥ 0 ∧ s = (3 * w) - 6) :
@@ -101,8 +101,8 @@ theorem heller_ormsby_inj (s w : ℤ) (h : w ≥ 0 ∧ s = (3 * w) - 6) :
   sorry
 -- ATLAS-STUB-END: heller_ormsby_inj
 
--- ATLAS-STUB-BEGIN: heller_ormsby_iso  sha256:4b46c44cb3e313ac
-/-- Atlas map rule `heller_ormsby_iso`: iso for c2_stable_realization.
+-- ATLAS-STUB-BEGIN: heller_ormsby_iso  sha256:02aa51f4f67f8e24
+/-- Atlas map rule `heller_ormsby_iso`: $C_2$-realization is an isomorphism on integral stems in a range.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem heller_ormsby_iso (s w : ℤ) (h : w ≥ 0 ∧ s ≥ (3 * w) - 5 ∧ (¬(s = w + 2 ∧ (w = 2 ∨ w = 3)))) :
@@ -111,8 +111,8 @@ theorem heller_ormsby_iso (s w : ℤ) (h : w ≥ 0 ∧ s ≥ (3 * w) - 5 ∧ (¬
   sorry
 -- ATLAS-STUB-END: heller_ormsby_iso
 
--- ATLAS-STUB-BEGIN: rso_betti_second_stem  sha256:655e8ade323185f9
-/-- Atlas map rule `rso_betti_second_stem`: iso for complex_stable.
+-- ATLAS-STUB-BEGIN: rso_betti_second_stem  sha256:344ba6aea08b2879
+/-- Atlas map rule `rso_betti_second_stem`: Complex realization is an isomorphism on the second Milnor–Witt stem over $\mathbb{C}$, weights $-1$ to $4$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 4 ∧ w ≠ 2 ∧ w ≠ 3) :
@@ -121,8 +121,8 @@ theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 
   sorry
 -- ATLAS-STUB-END: rso_betti_second_stem
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_trivial_source  sha256:a4d0d454e96262d9
-/-- Atlas map rule `c2_fixed_points_trivial_source`: iso for fixed_points_c2_unstable.
+-- ATLAS-STUB-BEGIN: c2_fixed_points_trivial_source  sha256:5a79d98e656ba8ce
+/-- Atlas map rule `c2_fixed_points_trivial_source`: Maps out of a trivial sphere land in the fixed points.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
@@ -131,8 +131,8 @@ theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_trivial_source
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:2d715fe4e0549145
-/-- Atlas map rule `c2_freudenthal_edge`: surjective for stab_c2.
+-- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:252cd8f95f35b716
+/-- Atlas map rule `c2_freudenthal_edge`: Equivariant Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_edge (p q a b : ℤ) (h : a ≤ (2 * p) - 1 ∧ a - b ≤ (2 * (p - q)) - 1 ∧ a - b ≤ p - 1 ∧ (¬(a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
@@ -141,8 +141,8 @@ theorem c2_freudenthal_edge (p q a b : ℤ) (h : a ≤ (2 * p) - 1 ∧ a - b ≤
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_edge
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:72b9037da2339c9c
-/-- Atlas map rule `c2_freudenthal_iso`: iso for stab_c2.
+-- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:6358d4f534c8e3a7
+/-- Atlas map rule `c2_freudenthal_iso`: Equivariant Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
@@ -151,8 +151,8 @@ theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ 
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_iso
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_below_underlying  sha256:bd9f2780f7503cd5
-/-- Atlas map rule `c2_fixed_points_below_underlying`: iso for fixed_points_c2_unstable.
+-- ATLAS-STUB-BEGIN: c2_fixed_points_below_underlying  sha256:41f3a3b60fe7aabd
+/-- Atlas map rule `c2_fixed_points_below_underlying`: Fixed points detect everything below the underlying dimension.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
@@ -161,8 +161,8 @@ theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 :
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_below_underlying
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:b96d6310331a42ab
-/-- Atlas map rule `c2_fixed_points_underlying_edge`: surjective for fixed_points_c2_unstable.
+-- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:e8c434a1dac39970
+/-- Atlas map rule `c2_fixed_points_underlying_edge`: Fixed points at the underlying dimension.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
@@ -171,8 +171,8 @@ theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ 
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_underlying_edge
 
--- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:6f805d59878fcbfd
-/-- Atlas map rule `abh_p1_freudenthal_edge`: surjective for stab_motivic.
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:5f7aa73c9ab688c0
+/-- Atlas map rule `abh_p1_freudenthal_edge`: $\mathbb{P}^1$-Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ ((p - q ≤ q ∧ (a - p) - (b - q) = (p - q) - 1) ∨ (q < p - q ∧ (a - p) - (b - q) = q - 1))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
@@ -181,8 +181,8 @@ theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : �
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_edge
 
--- ATLAS-STUB-BEGIN: abh_p1_freudenthal_iso  sha256:9e4a6b66a26bc66b
-/-- Atlas map rule `abh_p1_freudenthal_iso`: iso for stab_motivic.
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_iso  sha256:acb0f8d9892fe08b
+/-- Atlas map rule `abh_p1_freudenthal_iso`: $\mathbb{P}^1$-Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ (a - p) - (b - q) ≤ (p - q) - 2 ∧ (a - p) - (b - q) ≤ q - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
@@ -191,11 +191,11 @@ theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_iso
 
--- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:12d5fa2e75afb534
-/-- Atlas map rule `bousfield_kan_completion`: completion for completion.
+-- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:b61be8070be5f84f
+/-- Atlas map rule `bousfield_kan_completion`: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: completion. See https://spheres.konradvoelkel.com/maps/ -/
-theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n ≥ 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] [Nontrivial (Fin i.toNat)] :
+theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n ≥ 1) (h1 : 0 ≤ i) [NeZero i.toNat] [Nontrivial (Fin i.toNat)] :
     ∃ e : TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℤ_[ℓ] ≃+ EtalePi ℓ n.toNat i.toNat, ∀ x : Additive (SpherePi n.toNat i.toNat), e (TensorProduct.tmul ℤ x 1) = (AtlasMap "completion" (Additive (SpherePi n.toNat i.toNat)) (EtalePi ℓ n.toNat i.toNat)) x := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

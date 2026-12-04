@@ -16,6 +16,7 @@ from .lean import FOLDER
 from .model import (
     Atlas,
     Candidate,
+    bounds_texts,
     levels_of,
     proved_props,
     same_localization,
@@ -49,9 +50,12 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_localization(A, plain)
     out += check_graph(A, plain)
     out += check_cells(A, plain)
+    out += check_exponents(A, plain)
     out += check_lean(A, plain)
     out += check_implications(A, plain)
     out += check_maps_agree(A)
+    out += check_map_constraints(A, plain)
+    out += check_citation_roles(plain)
     if not any(f.severity == "error" for f in out):
         # SPEC §15.3: building raises if the validator missed something
         out += check_lean_statements(domain.build(plain), plain)
@@ -61,7 +65,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
 def check_ids(d: dict[str, Any]) -> list[Finding]:
     out: list[Finding] = []
     seen: dict[str, str] = {}
-    for key in (*ITEM_LISTS, "map_rules", "notes"):
+    for key in (*ITEM_LISTS, "map_rules", "notes", "problems"):
         for i, it in _items(d, key):
             iid = str(it.get("id"))
             if iid in seen:
@@ -409,6 +413,61 @@ def _keys(
     return out
 
 
+def _date_key(d: Any) -> tuple[int, ...]:
+    """1984, '1984', '1984-07' and '1984-07-02' in the order of time (a year before its months)."""
+    return tuple(int(x) for x in str(d).split("-") if x.isdigit())
+
+
+def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> list[Finding]:
+    """A problem (SPEC §13.13): known references (E014), atlases and cell keys of `about` (E023,
+    E025), verification (E045), a short statement with located steps (E046), steps in the order of
+    time (W087)."""
+    out: list[Finding] = []
+    hist = pr.get("history") or []
+    for j, h in enumerate(hist):
+        if h.get("ref") not in A.references:
+            out.append(
+                Finding(
+                    "E014",
+                    f"unknown reference {h.get('ref')!r}",
+                    P + ("history", j, "ref"),
+                )
+            )
+    out += _verification(pr.get("verification") or {}, P + ("verification",))
+    out += [
+        Finding(f.code, f.message, P + ("history",) + f.path[len(P) + 1 :])
+        if f.path[len(P) : len(P) + 1] == ("citations",)
+        else Finding(f.code, f.message, P + ("statement",))
+        for f in _summary(
+            {"text": pr.get("statement") or "", "citations": hist},
+            P,
+            NOTE_WORDS,
+        )
+    ]
+    for j in range(1, len(hist)):
+        a, b = hist[j - 1].get("date"), hist[j].get("date")
+        if _date_key(b) < _date_key(a):
+            out.append(
+                Finding(
+                    "W087",
+                    f"step {j} ({b}) comes before step {j - 1} ({a}) in time",
+                    P + ("history", j, "date"),
+                )
+            )
+    for j, c in enumerate(pr.get("about") or []):
+        if c.get("atlas") not in A.atlases:
+            out.append(
+                Finding(
+                    "E023",
+                    f"unknown atlas {c.get('atlas')!r}",
+                    P + ("about", j, "atlas"),
+                )
+            )
+        elif "source" in c or "target" in c:
+            out += _keys(A, c["atlas"], c, P + ("about", j))
+    return out
+
+
 def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for key in ITEM_LISTS:
@@ -431,6 +490,10 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                         )
                     )
             out += _citations(A, it.get("citations"), P)
+            for j, c in enumerate(
+                it.get("cells", []) if key == "tables" else []
+            ):
+                out += _citations(A, c.get("citations"), P + ("cells", j))
             out += _verification(
                 it.get("verification") or {}, P + ("verification",)
             )
@@ -542,6 +605,8 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 )
             else:
                 out += _keys(A, c["atlas"], c, P + ("about", j))
+    for i, pr in _items(d, "problems"):
+        out += _problem(A, pr, ("problems", i))
     for i, r in _items(d, "map_rules"):
         P = ("map_rules", i)
         if r.get("map") not in A.maps:
@@ -585,6 +650,8 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 (("value", key), tx)
                 for tx in template_exprs((f.get("value") or {}).get(key, ""))
             ]
+        for bp, text in bounds_texts(f.get("value") or {}):
+            exprs += [(("value", *bp), tx) for tx in template_exprs(text)]
         for where, src in exprs:
             try:
                 compile_expr(src, names)
@@ -603,6 +670,30 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             compile_expr(r.get("where", "True"), names)
         except ExprError as e:
             out.append(Finding("E050", str(e), ("rules", i, "where")))
+        if (r.get("kind") == "exponent") != ("exponent" in r):
+            out.append(
+                Finding(
+                    "E050",
+                    "`exponent` belongs to a rule of kind exponent, and it needs one",
+                    ("rules", i),
+                )
+            )
+        elif r.get("kind") == "exponent":
+            try:
+                compile_expr(r["exponent"].get("power"), k.vanishing_names)
+            except ExprError as e:
+                out.append(
+                    Finding("E050", str(e), ("rules", i, "exponent", "power"))
+                )
+            pr = r["exponent"].get("prime")
+            if isinstance(pr, int) and not T.is_prime(pr):
+                out.append(
+                    Finding(
+                        "E050",
+                        f"exponent at {pr}, which is not a prime",
+                        ("rules", i, "exponent", "prime"),
+                    )
+                )
         if r.get("kind") == "isomorphism" and len(r.get("between") or []) != 2:
             out.append(
                 Finding(
@@ -621,6 +712,26 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             )
         except ExprError as e:
             out.append(Finding("E050", str(e), ("map_rules", i, "where")))
+        if (r.get("property") == "image_in") != ("image_in" in r):
+            out.append(
+                Finding(
+                    "E050",
+                    "`image_in` belongs to a map rule with property image_in, and it needs one",
+                    ("map_rules", i),
+                )
+            )
+        elif "image_in" in r:
+            try:
+                compile_expr(
+                    r["image_in"].get("multiple"),
+                    KINDS[A.kind(m["from"])].vanishing_names,
+                )
+            except ExprError as e:
+                out.append(
+                    Finding(
+                        "E050", str(e), ("map_rules", i, "image_in", "multiple")
+                    )
+                )
     for i, sh in enumerate((d.get("vocabularies") or {}).get("sheaves") or []):
         for key in ("normalize", "evaluations"):
             for j, n in enumerate(sh.get(key, []) or []):
@@ -651,13 +762,13 @@ def _status(it: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
                 P + ("status",),
             )
         )
-    if st == "proved" and not any(
+    if st in ("proved", "announced") and not any(
         (c.get("locator") or "").strip() for c in it.get("citations", []) or []
     ):
         out.append(
             Finding(
                 "E041",
-                "proved needs at least one citation with a locator",
+                f"{st} needs at least one citation with a locator",
                 P + ("citations",),
             )
         )
@@ -805,7 +916,14 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     seen: dict[tuple[Any, ...], str] = {}
     for c, P, it in explicit:
         loc = c.localization or {}
-        key = (c.pos, it["base"]["id"], loc.get("kind"), loc.get("at"))
+        # an announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them
+        key = (
+            c.pos,
+            it["base"]["id"],
+            loc.get("kind"),
+            loc.get("at"),
+            c.status == "announced",
+        )
         if key in seen:
             out.append(
                 Finding(
@@ -822,6 +940,21 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     for group in by_pos.values():
         for i, (c, P) in enumerate(group):
             for c2, _P2 in group[:i]:
+                if (
+                    (c.status == "announced") != (c2.status == "announced")
+                    and same_localization(c.localization, c2.localization)
+                    and set(c.bases) & set(c2.bases)
+                    and compare_values(A, c.term, c.plain, c2.term, c2.plain)
+                    == "different"
+                ):
+                    out.append(
+                        Finding(
+                            "W043",
+                            f"{c2.origin_id!r} says {c2.plain!r}, here {c.plain!r}; "
+                            "one of them is only announced",
+                            P + ("value",),
+                        )
+                    )
                 if same_localization(
                     c.localization, c2.localization
                 ) or not set(c.bases) & set(c2.bases):
@@ -873,6 +1006,20 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     "W052",
                     f"family {fid!r} has no cell in the display window",
                     ("families", list(A.families).index(fid)),
+                )
+            )
+    regions = {
+        r["id"]: len(A.region(r))
+        for r in A.rules.values()
+        if r.get("kind") == "exponent"
+    }
+    for rid, n in regions.items():
+        if not n:
+            out.append(
+                Finding(
+                    "W052",
+                    f"rule {rid!r} has no cell in the display window",
+                    ("rules", list(A.rules).index(rid)),
                 )
             )
     for rid, cs in van.items():
@@ -942,6 +1089,158 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                             P + ("value",),
                         )
                     )
+    return out
+
+
+def _primes_of(nf: T.NF, which: str) -> list[int]:
+    """The primes of the known torsion of a normal form; without 2 for 'odd'."""
+    ps = sorted(
+        {
+            p
+            for q in nf.torsion
+            for p in range(2, q + 1)
+            if q % p == 0 and T.is_prime(p)
+        }
+    )
+    return [p for p in ps if which == "all" or p != 2]
+
+
+def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """E069: a value whose p-primary part has a summand Z/p^f with f > e inside the region of an
+    exponent rule `p^e` (SPEC §2.4.1). Checked against entries, table cells and family values on
+    a base the rule applies to. A value completed at q has no p-part for p != q; a rule completed
+    at q speaks only of q; an inverted characteristic is not checked (the prime is unknown)."""
+    rules = [r for r in A.rules.values() if r.get("kind") == "exponent"]
+    if not rules:
+        return []
+    out: list[Finding] = []
+    index = {e.get("id"): i for i, e in _items(d, "entries")}
+    vals: list[tuple[Candidate, Path, dict[str, Any]]] = []
+    for en in A.active_entries():
+        vals.append((A.entry_candidate(en), ("entries", index[en["id"]]), en))
+    for i, tb in _items(d, "tables"):
+        for j, c in enumerate(A.table_candidates(tb)):
+            vals.append((c, ("tables", i, "cells", j), tb))
+    for i, fam in _items(d, "families"):
+        try:
+            vals += [
+                (c, ("families", i), fam) for c in A.family_candidates(fam)
+            ]
+        except (ExprError, KeyError):
+            continue  # check_cells reports the expansion
+    for r in rules:
+        RP: Path = ("rules", list(A.rules).index(r["id"]))
+        rloc = A.localization(r)
+        if rloc and rloc.get("kind") != "completion":
+            continue
+        K = KINDS[A.kind(r["atlas"])]
+        try:
+            where = compile_expr(r["where"], K.vanishing_names)
+        except ExprError:
+            continue
+        app = A.applicable_bases(r["base"], r["atlas"])
+        try:
+            neg = [
+                K.group_tex(t, s)
+                for t, s in A.region(r)
+                if A.exponent_of(r, t, s)[1] < 0
+            ]
+        except ExprError:
+            continue  # check_expressions reports it
+        if neg:
+            out.append(
+                Finding(
+                    "E050",
+                    f"exponent < 0 at {neg[0]}",
+                    RP + ("exponent", "power"),
+                )
+            )
+            continue
+        for c, P, it in vals:
+            if c.atlas != r["atlas"] or it["base"]["id"] not in app:
+                continue
+            if c.term is None or not where(K.coords(c.target, c.source)):
+                continue
+            if c.localization and c.localization.get("kind") != "completion":
+                continue
+            try:
+                nf = T.normalize(c.term, A.voc)
+                primes, e = A.exponent_of(r, c.target, c.source)
+            except (T.TermError, ExprError):
+                continue
+            ps = primes if isinstance(primes, list) else _primes_of(nf, primes)
+            for loc in (rloc, c.localization):
+                if loc:
+                    ps = [p for p in ps if p == loc["at"]]
+            for p in ps:
+                f = T.p_exponent(nf, p)
+                if f > e:
+                    out.append(
+                        Finding(
+                            "E069",
+                            f"{c.plain!r} has the summand Z/{p**f}; rule {r['id']!r} "
+                            f"says {p}^{e} kills its {p}-primary part",
+                            P + ("value",),
+                        )
+                    )
+    return out
+
+
+def _all_citations(
+    d: dict[str, Any],
+) -> Iterator[tuple[Path, dict[str, Any], list[Any]]]:
+    """(path of the citations list, its item, the list) for every list of citations an item has:
+    its own, its implications', its table cells'."""
+    for key in (*ITEM_LISTS, "map_rules", "notes"):
+        for i, it in _items(d, key):
+            yield (key, i, "citations"), it, it.get("citations") or []
+            for j, im in enumerate(it.get("implications") or []):
+                yield (
+                    (key, i, "implications", j, "citations"),
+                    it,
+                    im.get("citations") or [],
+                )
+            for j, c in enumerate(
+                it.get("cells") or [] if key == "tables" else []
+            ):
+                yield (
+                    (key, i, "cells", j, "citations"),
+                    it,
+                    c.get("citations") or [],
+                )
+
+
+def check_citation_roles(d: dict[str, Any]) -> list[Finding]:
+    """SPEC §13.10. E088: a citation marked both `transcribed_from` and `second_hand` (the source
+    the values were read off has been read). E089: an item at `citation_checked` whose own
+    citations are all second hand (an attribution taken at second hand never raises the level)."""
+    out: list[Finding] = []
+    for P, it, cits in _all_citations(d):
+        for j, c in enumerate(cits):
+            if c.get("second_hand") and c.get("role") == "transcribed_from":
+                out.append(
+                    Finding(
+                        "E088",
+                        f"{c.get('ref')!r} is what the values were transcribed from, "
+                        "so it was read: not second hand",
+                        P + (j,),
+                    )
+                )
+        if (
+            P[-1] == "citations"
+            and len(P) == 3
+            and (it.get("verification") or {}).get("level")
+            == "citation_checked"
+            and cits
+            and all(c.get("second_hand") for c in cits)
+        ):
+            out.append(
+                Finding(
+                    "E089",
+                    "citation_checked, but every citation is second hand",
+                    P[:2] + ("verification", "level"),
+                )
+            )
     return out
 
 
@@ -1293,6 +1592,120 @@ def check_terms(A: Atlas, d: dict[str, Any]) -> list[Finding]:
         for j, ev in enumerate(sh.get("evaluations") or []):
             value(ev, ("vocabularies", "sheaves", i, "evaluations", j))
     return out
+
+
+def _concrete_nf(A: Atlas, gv: dict[str, Any] | None) -> T.NF | None:
+    """The normal form of an integral, concrete group value; None otherwise."""
+    if not gv or gv["cand"].localization:
+        return None
+    t = A.plain_term(str(gv["plain"]))
+    if t is None:
+        return None
+    try:
+        nf = T.normalize(t, A.voc)
+    except (T.TermError, ExprError):
+        return None
+    return nf if nf.concrete else None
+
+
+def check_map_constraints(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """Map rules that say `nonzero` or `image_in` (SPEC §13.12), against the cells they join.
+
+    E050 a multiple that is not positive on a cell of the region; E085 a nonzero map with a zero
+    source or target, or with an entry saying the map is zero there, and an image in n·B (n > 1)
+    of a map that is also an isomorphism or surjective onto a nonzero B; W086 an image_in whose
+    target is known and is not ℤ. One finding per map rule (the first cell). Localized values are
+    not used: a group that vanishes after completion need not vanish."""
+    idx = {r.get("id"): i for i, r in _items(d, "map_rules")}
+    rules = {
+        rid
+        for rid, r in A.map_rules.items()
+        if r.get("property") in ("nonzero", "image_in")
+    }
+    if not rules:
+        return []
+    try:
+        table = A.resolve(A.base_candidates())
+        edges = A.edges()
+    except (ExprError, KeyError, ValueError) as ex:
+        return [Finding("E050", f"map rule evaluation failed: {ex}")]
+    found: dict[str, Finding] = {}
+
+    def report(rid: str, code: str, msg: str, *extra: str | int) -> None:
+        found.setdefault(
+            rid, Finding(code, msg, ("map_rules", idx[rid], *extra))
+        )
+
+    for ed in edges:
+        mine = [
+            p
+            for p in ed["props"]
+            if p["by"] in rules and not p.get("qualifier")
+        ]
+        if not mine:
+            continue
+        (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+        FK, TK = KINDS[A.kind(ed["from"])], KINDS[A.kind(ed["to"])]
+        where = f"{FK.group_tex(t0, s0)} → {TK.group_tex(t1, s1)}"
+        for p in mine:
+            if p["property"] == "image_in" and p["multiple"] < 1:
+                report(
+                    p["by"],
+                    "E050",
+                    f"multiple {p['multiple']} < 1 at {where}",
+                    "image_in",
+                    "multiple",
+                )
+        for base in ed["bases"]:
+            tb = base if ed["to_base"] == "same" else ed["to_base"]
+            a = _concrete_nf(
+                A, A.group_value(table, ed["from"], cell_key(t0, s0), base)
+            )
+            b = _concrete_nf(
+                A, A.group_value(table, ed["to"], cell_key(t1, s1), tb)
+            )
+            here = [p for p in mine if p["base"] in A.ancestors(base)]
+            others = [
+                p
+                for p in ed["props"]
+                if not p.get("qualifier") and p["base"] in A.ancestors(base)
+            ]
+            for p in here:
+                if p["property"] == "nonzero":
+                    if (a is not None and a.zero) or (b is not None and b.zero):
+                        report(
+                            p["by"],
+                            "E085",
+                            f"the map is nonzero, but a group is 0 at {where}",
+                        )
+                    zero = [o["by"] for o in others if o["property"] == "zero"]
+                    if zero:
+                        report(
+                            p["by"],
+                            "E085",
+                            f"the map is nonzero, but {zero[0]!r} says it is zero at {where}",
+                        )
+                    continue
+                if b is not None and b != T.NF(rank=1):
+                    report(
+                        p["by"],
+                        "W086",
+                        f"image in {p['multiple']}·B for B = {T.nf_plain(b)}, not ℤ, at {where}",
+                    )
+                onto = [
+                    o["by"]
+                    for o in others
+                    if o["property"]
+                    in ("iso", "surjective", "split_surjective")
+                ]
+                if p["multiple"] > 1 and onto and b is not None and not b.zero:
+                    report(
+                        p["by"],
+                        "E085",
+                        f"the image lies in {p['multiple']}·B, but {onto[0]!r} says the map is onto "
+                        f"B = {T.nf_plain(b)} at {where}",
+                    )
+    return list(found.values())
 
 
 def check_maps_agree(A: Atlas) -> list[Finding]:

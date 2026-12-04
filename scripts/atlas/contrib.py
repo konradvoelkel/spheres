@@ -34,6 +34,7 @@ COLLECTIONS = (
     "rules",
     "map_rules",
     "references",
+    "problems",
 )
 ACTIONS = ("add", "replace")
 MAX_CHANGES = 20

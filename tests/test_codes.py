@@ -157,6 +157,23 @@ def m_e042(d: dict[str, Any]) -> None:
     entry(d)["value"] = {"latex": "?", "plain": "?"}
 
 
+def m_w043(d: dict[str, Any]) -> None:
+    # an announcement of Z/4 where the table proves Z/2
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="announcement",
+        status="announced",
+        cells=[
+            {
+                "target": {"n": 4},
+                "source": {"i": 5},
+                "value": {"latex": "\\mathbb{Z}/4", "plain": "Z/4"},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+
+
 def m_e044(d: dict[str, Any]) -> None:
     entry(d)["status"] = "open_unknown"
 
@@ -221,6 +238,21 @@ def m_w063(d: dict[str, Any]) -> None:
 def m_w068(d: dict[str, Any]) -> None:
     # the integral Z/2 completed at 2 is Z/2, not Z/4
     localized_table(d, "Z/4", "\\mathbb{Z}/4")
+
+
+def m_e069(d: dict[str, Any]) -> None:
+    # the 2-primary part Z/2 of pi_5(S^4) where a rule says 2^0 kills it
+    d["rules"].append(
+        {
+            **d["rules"][0],
+            "id": "expo",
+            "atlas": "cl",
+            "kind": "exponent",
+            "where": "n == 4",
+            "exponent": {"prime": 2, "power": 0},
+            "base": {"id": "integral"},
+        }
+    )
 
 
 def m_w066(d: dict[str, Any]) -> None:
@@ -302,6 +334,86 @@ def m_e083(d: dict[str, Any]) -> None:
 
 def m_e084(d: dict[str, Any]) -> None:
     d["map_rules"][0]["property"] = "completion"  # `st` is a suspension
+
+
+def stable_cell(d: dict[str, Any], k: int, plain: str, latex: str) -> None:
+    d["tables"].append(
+        {
+            **d["tables"][0],
+            "id": "stable",
+            "atlas": "cls",
+            "cells": [
+                {"source": {"k": k}, "value": {"latex": latex, "plain": plain}}
+            ],
+        }
+    )
+
+
+def m_e085(d: dict[str, Any]) -> None:
+    # a nonzero suspension into a stem that is 0
+    d["map_rules"].append(
+        {
+            **d["map_rules"][0],
+            "id": "nz",
+            "where": "k == -1",
+            "property": "nonzero",
+        }
+    )
+    stable_cell(d, -1, "0", "0")
+
+
+def m_w086(d: dict[str, Any]) -> None:
+    # an image in 2·B for B = Z/2
+    d["map_rules"].append(
+        {
+            **d["map_rules"][0],
+            "id": "img",
+            "where": "n == 1 and i == 2",
+            "property": "image_in",
+            "image_in": {"multiple": 2},
+        }
+    )
+    stable_cell(d, 1, "Z/2", "\\mathbb{Z}/2")
+
+
+def m_e088(d: dict[str, Any]) -> None:
+    # the source a table was transcribed from, said to be second hand
+    d["tables"][0]["citations"][0].update(
+        {"role": "transcribed_from", "second_hand": True}
+    )
+
+
+def m_e089(d: dict[str, Any]) -> None:
+    # citation_checked on a second-hand attribution alone
+    d["tables"][0]["citations"][0]["second_hand"] = True
+
+
+def m_w087(d: dict[str, Any]) -> None:
+    # a problem whose history goes back in time
+    d["problems"] = [
+        {
+            "id": "pb",
+            "title": "a problem",
+            "status": "refuted",
+            "statement": "s",
+            "history": [
+                {
+                    "date": 2023,
+                    "event": "refuted",
+                    "ref": "Ref1",
+                    "locator": "Thm A",
+                },
+                {
+                    "date": "1984-07",
+                    "event": "stated",
+                    "ref": "Ref1",
+                    "locator": "10.5",
+                },
+            ],
+            "about": [{"atlas": "cls"}],
+            "verification": {"level": "unverified"},
+        }
+    ]
 
 
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {

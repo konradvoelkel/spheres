@@ -5,8 +5,9 @@ import { parseState, serializeState, variantFor, layout, techClass, visible, cou
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
 const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
-const GLYPH = { proved: "✓", conditional: "◐", conjecture: "◇", open_unknown: "?" };
-const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
+// announced (SPEC §2.2.1): stated without a published proof
+const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
+const STATUS_LABEL = { proved: "proved", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_vanishing: "vanishing rule",
   transport: "carried over from another atlas" };
 const DERIVED = {
@@ -446,8 +447,18 @@ function initGrid(D) {
       row("Verification", v.vf.replace("_", " "));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
+      if (v.ct) row("Sources of this cell", v.ct, true);
+      if (v.bd) {
+        const [cs, ss, note] = v.bd;
+        const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
+        row("Known", parts.join("; ") + (note ? ` — ${note}` : ""), true);
+      }
     } else {
       row("Value", "nothing catalogued in this atlas yet");
+    }
+    // Constraints without a value (exponent rules, SPEC §2.4.1), for the base shown.
+    for (const [rid, text, status, bases] of c.x || []) {
+      if (bases.includes(st.base)) row("Exponent", `${text} (${D.items[rid]?.title || rid}; ${STATUS_LABEL[status]})`);
     }
     body.append(dl);
     if (WRITE) {
@@ -486,7 +497,7 @@ function initGrid(D) {
       }
     }
     const notes = (c.n || []).map((id) => document.getElementById("note-" + id)).filter(Boolean);
-    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"]]) {
+    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"], ["problem", "Problems about this cell"]]) {
       const ns = notes.filter((tpl) => tpl.dataset.kind === kind);
       if (!ns.length) continue;
       const h3 = document.createElement("h3");

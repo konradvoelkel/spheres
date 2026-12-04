@@ -19,13 +19,22 @@ from . import terms as T
 from .kinds import KINDS
 from .model import Atlas, levels_of
 
-STATUSES = ("proved", "conditional", "conjecture", "open_unknown")
+STATUSES = (
+    "proved",
+    "announced",
+    "conditional",
+    "conjecture",
+    "open_unknown",
+)
 LEVELS = ("expert_reviewed", "citation_checked", "unverified")
 
 Idx = Mapping[str, int]
 Template = Mapping[
     str, int | str
 ]  # a family's index: an integer or an expression
+
+
+ROLES = ("transcribed_from", "original", "exposition", "confirmation")
 
 
 def _inv(ok: bool, what: str) -> None:
@@ -68,6 +77,19 @@ class Citation:
     ref: str
     locator: str | None = None
     note: str | None = None
+    # SPEC §13.10: transcribed_from | original | exposition | confirmation; None: not said
+    role: str | None = None
+    second_hand: bool = False
+
+    def __post_init__(self) -> None:
+        _inv(
+            self.role in (None, *ROLES),
+            f"{self.ref}: unknown citation role {self.role}",
+        )
+        _inv(
+            not (self.second_hand and self.role == "transcribed_from"),
+            f"{self.ref}: the source transcribed from is read, not second hand",
+        )
 
 
 @dataclass(frozen=True)
@@ -124,6 +146,7 @@ class TableCell:
     source: Idx
     value: Value
     note: str | None
+    citations: tuple[Citation, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -142,9 +165,18 @@ class Family(Item):
 
 @dataclass(frozen=True)
 class Rule(Item):
-    kind: str  # vanishing | isomorphism
+    kind: str  # vanishing | isomorphism | exponent
     where: str
     between: tuple[Idx, ...]
+    # kind exponent: {prime: p | odd | all, power: e} (SPEC §2.4.1)
+    exponent: Mapping[str, Any] | None = None
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _inv(
+            (self.kind == "exponent") == (self.exponent is not None),
+            f"{self.id}: exponent iff kind exponent",
+        )
 
 
 @dataclass(frozen=True)
@@ -157,6 +189,15 @@ class MapRule:
     status: str
     verification: Verification
     citations: tuple[Citation, ...]
+    title: str = ""
+    # property image_in: the image lies in multiple · target (an int or an expression, SPEC §13.12)
+    multiple: int | str | None = None
+
+    def __post_init__(self) -> None:
+        _inv(
+            (self.property == "image_in") == (self.multiple is not None),
+            f"{self.id}: image_in iff a multiple",
+        )
 
 
 @dataclass(frozen=True)
@@ -254,6 +295,10 @@ class Domain:
             for c in tb.cells:
                 self._check_cell(tb.atlas, c.target, c.source, tb.id)
                 self._check_value(c.value, tb.id)
+                for ci in c.citations:
+                    _inv(
+                        ci.ref in self.references, f"{tb.id}: unknown {ci.ref}"
+                    )
         for f in self.families.values():
             k = KINDS[self.atlases[f.atlas].kind]
             _inv(
@@ -311,7 +356,14 @@ def _verification(d: Mapping[str, Any]) -> Verification:
 
 def _cites(xs: Iterable[Mapping[str, Any]] | None) -> tuple[Citation, ...]:
     return tuple(
-        Citation(c["ref"], c.get("locator"), c.get("note")) for c in xs or []
+        Citation(
+            c["ref"],
+            c.get("locator"),
+            c.get("note"),
+            c.get("role"),
+            bool(c.get("second_hand")),
+        )
+        for c in xs or []
     )
 
 
@@ -384,6 +436,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
                     _frozen(c["source"]),
                     _value(A, c["value"]),
                     c.get("note"),
+                    _cites(c.get("citations")),
                 )
                 for c in tb.get("cells") or []
             ),
@@ -407,6 +460,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
             kind=r["kind"],
             where=str(r.get("where", "")),
             between=tuple(_frozen(x) for x in r.get("between") or []),
+            exponent=_frozen(r["exponent"]) if r.get("exponent") else None,
         )
         for r in plain.get("rules") or []
     ]
@@ -420,6 +474,8 @@ def build(plain: Mapping[str, Any]) -> Domain:
             m["status"],
             _verification(m["verification"]),
             _cites(m.get("citations")),
+            str(m.get("title") or ""),
+            (m.get("image_in") or {}).get("multiple"),
         )
         for m in plain.get("map_rules") or []
     ]

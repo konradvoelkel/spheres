@@ -151,3 +151,28 @@ def test_the_completion_map_rule_binds_l() -> None:
     f = next(b for b in blocks if b.key == "etale_s1_aspherical")
     assert f.binders.startswith("(ℓ : ℕ) [Fact ℓ.Prime] (i : ℤ)")
     assert f.statement == "Nonempty (EtalePi ℓ 1 i.toNat ≃+ Unit)"
+
+
+@pytest.mark.parametrize(
+    ("hyps", "kept"),
+    [
+        (["n ≥ 1", "1 ≤ n", "0 ≤ i"], ["n ≥ 1", "0 ≤ i"]),
+        (["i ≥ 2", "0 ≤ i"], ["i ≥ 2"]),
+        (["0 ≤ i", "i ≥ 2"], ["i ≥ 2"]),
+        (["n > 0", "1 ≤ n"], ["n > 0"]),
+        (["0 ≤ 2 * n", "n ≥ 4", "0 ≤ 2 * n"], ["0 ≤ 2 * n", "n ≥ 4"]),
+        (["n % 2 = 1", "n ≥ 3"], ["n % 2 = 1", "n ≥ 3"]),
+    ],
+)
+def test_hypotheses_without_repeats(hyps: list[str], kept: list[str]) -> None:
+    assert L._dedupe_hyps(hyps) == kept
+
+
+def test_map_rule_docs_and_binders_read_well() -> None:
+    blocks, _ = L.blocks(DOM, PLAIN)
+    b = next(b for b in blocks if b.key == "bousfield_kan_completion")
+    assert "(h : n ≥ 1) (h1 : 0 ≤ i)" in b.binders  # not also 1 ≤ n
+    assert "completion for completion" not in b.doc
+    assert b.doc.startswith(
+        "/-- Atlas map rule `bousfield_kan_completion`: $\\ell$-completion"
+    )
