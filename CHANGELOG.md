@@ -14,6 +14,7 @@
   2018), a motivic K(1)-local sphere (Balderrama–Ormsby–Quigley), the sphere over $\mathbb{Z}[1/2]$ localized at 2
   (Bachmann–Østvær), characteristic $p$ completed at $p$ (Bachmann–Hopkins 2026), real closed fields 2-completed
   (Heller–Ormsby 2014). Eight references added, no values.
+- Dugger–Isaksen, *The motivic Adams spectral sequence* (Geom. Topol. 2010, arXiv 0901.1632v1): Milnor–Witt stems 3 and 4 of the motivic stable atlas over ℂ, weights −4 to 6, read off the chart of the Adams $E_2$-term (table `dugger_isaksen_c_motivic_mw_stems_3_4`, 19 cells), as values of the **completed** sphere (Konrad's decision of 2026-12-04: completed values enter with a note); new technique `motivic_adams_spectral_sequence` and symbol `Zl` ($\mathbb{Z}_\ell$, for $\pi_{0,w}=\mathbb{Z}_2$).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

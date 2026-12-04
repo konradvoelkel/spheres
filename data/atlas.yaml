@@ -471,6 +471,35 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2408.15891v1 and 2002.04880v1. Both state the theorem at second hand (May 1996, Theorem IX.1.4; Hauschild), which was not read.
+    - id: motivic_adams_spectral_sequence
+      label: Motivic Adams spectral sequence
+      category: spectral_sequence
+      description: >-
+        The Adams spectral sequence based on mod-2 motivic cohomology, from Ext over the motivic Steenrod algebra to the
+        stable stems of the completed motivic sphere; over $\mathbb{C}$ it is tri-graded by stem, Adams filtration and weight.
+      references: [DuggerIsaksen2010, HuKrizOrmsby2011]
+      summary:
+        text: >-
+          Over an algebraically closed field of characteristic $0$ the mod-2 motivic cohomology of a point is
+          $\mathbb{F}_2[\tau]$, and the Adams spectral sequence built from it has $E_2$-term
+          $\mathrm{Ext}^{s,(t+s,u)}_A(\mathbb{M}_2,\mathbb{M}_2)$, with $t$ the stem and $u$ the weight. Dugger and Isaksen
+          compute this $E_2$-term through stem 34, prove it converges strongly to the homotopy of the
+          sphere's $H$-nilpotent completion, by Hu–Kriz–Ormsby its 2-completion, and recover the classical computation by inverting $\tau$. The motivic
+          groups are more spread out by weight; $h_1$ is not nilpotent, which gives classes with no classical analogue.
+        citations:
+          - ref: DuggerIsaksen2010
+            locator: §1, pp. 1–2
+          - ref: DuggerIsaksen2010
+            locator: Proposition 3.5 (p. 9); §4, §4.1 (pp. 9–10)
+          - ref: DuggerIsaksen2010
+            locator: Corollary 7.15 (p. 24)
+          - ref: HuKrizOrmsby2011
+            locator: Theorem 1 (p. 574); Corollary 3 (p. 575)
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 0901.1632v1 and in Hu–Kriz–Ormsby (J. K-Theory 7, 2011).
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1368,6 +1397,21 @@ references:
       closed, $c^*_{L/k}\colon\mathrm{SH}_{C_2}\to\mathrm{SH}_k$ is fully faithful after $(p,\eta)$-completion; Corollary
       1.3: $\pi_m(\mathbb{S}_k)^\wedge_2$, $0\le m\le8$, is the 2-completion of Araki–Iriye's $\pi_m\mathbb{S}_{C_2}$. Their
       $\pi_m(\mathbb{S}_k)$ is the atlas's $\pi_{m,0}$. arXiv lists no journal reference; a published version was not checked.
+  - id: DuggerIsaksen2010
+    type: article
+    authors: [Daniel Dugger, Daniel C. Isaksen]
+    title: The motivic Adams spectral sequence
+    year: 2010
+    venue: Geometry & Topology
+    arxiv: '0901.1632'
+    note: >-
+      Read as arXiv v1 (12 Jan 2009), the only version; arXiv records no journal reference, and volume, pages and
+      the published version were not checked. Its $\pi_{s,t}$ is the group of stable maps $S^{s,t}\to S^{0,0}$ with
+      $S^{1,0}$ the simplicial circle and $S^{1,1}=\mathbb{A}^1\smallsetminus0$ (pp. 1, 3), so the atlas's $\pi_{s,w}$;
+      $\mathrm{Ext}^{s,(t+s,u)}$ contributes to $\pi_{t,u}$ (p. 2), so stem $t$ and weight $u$ are the atlas's $s$ and
+      $w$, and the Milnor–Witt stem is $t-u$. The ground field is algebraically closed of characteristic $0$
+      throughout. The spectral sequence converges to the $H$-nilpotent completion of the sphere (Corollary 7.15),
+      not to $\mathbb{1}$ itself.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3973,6 +4017,71 @@ tables:
       - {source: {s: 7, w: 9}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {source: {s: 8, w: 10}, value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}}
       - {source: {s: 7, w: 10}, value: {latex: '\mathbb{Z}/240', plain: Z/240}}
+  - id: dugger_isaksen_c_motivic_mw_stems_3_4
+    atlas: motivic_stable
+    title: Milnor–Witt stems 3 and 4 over $\mathbb{C}$, completed at $H\mathbb{F}_2$, from the motivic Adams $E_2$-chart
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **Completed values, not integral ones.** The groups $\pi_{s,w}(\mathbb{1}^\wedge_H)$ of the $H$-nilpotent
+      completion of the motivic sphere over $\mathbb{C}$ ($H$ the mod-2 motivic Eilenberg–MacLane spectrum), to which
+      the motivic Adams spectral sequence converges strongly; they are not the groups of $\mathbb{1}_{\mathbb{C}}$, and
+      odd-primary torsion is invisible in them. Milnor–Witt stems $m=s-w=3$ and $4$, weights $-4\le w\le6$ except $w=0$
+      (Levine's classical stems), read off Dugger–Isaksen's chart of the Adams $E_2$-term through stem 10. A black dot
+      of weight $u$ at $(t,f)$ is a copy of $\mathbb{F}_2[\tau]$ with $\tau$ in degree $(0,-1)$, so it gives one class
+      in $\pi_{t,u'}$ for every $u'\le u$; a red dot is a copy of $\mathbb{F}_2[\tau]/\tau$, one class in weight $u$
+      only. Completion changes what the cells say: $\pi_{0,w}$ is $\mathbb{Z}_2$, generated by a power of $\tau$, and a
+      $0$ here says only that the completed group vanishes. Over $\mathbb{C}$ these are consistent with the cells
+      the atlas has: weight $0$ gives the $2$-parts $\mathbb{Z}/8$ and $0$ of $\pi^s_3$ and $\pi^s_4$, and $(3,2)$ the
+      $2$-part $\mathbb{Z}/8$ of $\mathbb{Z}/24$.
+    sketch: >-
+      No Adams differential has source or target in stems $\le11$ (the first is $d_2(h_4)=h_0h_3^2$ in stem 15), so
+      $E_\infty=E_2$. Group structure: $h_0$ detects multiplication by $2$, and $h_0^2h_2=\tau h_1^3$ makes
+      $\pi_{3,w}$ cyclic of order $8$ for $w\le2$; the $h_0$-tower on $h_3$ gives $\mathbb{Z}/16$; $2\eta=0$ (nothing above
+      $h_1$ in stem 1), so every multiple of $\eta$ has order $2$; the remaining classes $\tau^kh_2^2$, $\tau^kc_0$,
+      $Ph_1$ have nothing above them in their stem and weight, so they have order $2$.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: DuggerIsaksen2010, locator: 'Appendix A, the chart of the E2-term (v1, p. 30)', note: 'values transcribed from the stems 0–10 of the chart, rendered at 300 dpi'}
+      - {ref: DuggerIsaksen2010, locator: '§4 and §4.1 (v1, pp. 9–10)', note: 'black dots copies of F2[τ], red dots copies of F2[τ]/τ, small numbers the weights of generators; h0, h1, h2 lines; h0²h2 = τh1³; blue lines h0-multiplications onto τ times a generator'}
+      - {ref: DuggerIsaksen2010, locator: '§6, first display (v1, p. 17)', note: '"Through the 18-stem these are the only non-zero differentials": d2(h4), d3(h0h4), d3(h0²h4), d2(e0), d2(f0), d2(h1e0)'}
+      - {ref: DuggerIsaksen2010, locator: 'Corollary 7.15 (v1, p. 24)', note: 'strong convergence to the bigraded homotopy groups of the H-nilpotent completion of S'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574); Corollary 3 (p. 575); Introduction (p. 573)', note: 'over C (cd₂(C[i]) = 0) the H-nilpotent completion of the sphere, a cell spectrum of finite type, is its 2-completion holim S/2ⁿ, and the motivic Adams spectral sequence converges strongly to its homotopy'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Every cell is the atlas's reading of the chart (Appendix A, p. 30) with the weights of §4 and the differentials
+        of §6; the source does not list the groups. The group extensions are the atlas's (see the sketch); the absence
+        of hidden extensions in these stems is confirmed by Isaksen's tables in a separate package. The completion is
+        the one the source proves ($H$-nilpotent).
+    added: '2026-12-04'
+    cells:
+      - {source: {s: 0, w: -3}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'completed group, not integral; E∞: τ³h₀ᵏ, k ≥ 0 (an h₀-tower)'}
+      - {source: {s: 1, w: -2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τ³h₁'}
+      - {source: {s: 2, w: -1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τ³h₁²'}
+      - {source: {s: 4, w: 1}, value: {latex: '0', plain: '0'}, note: 'the completed group vanishes; stem 4 has only h₁⁴, τ-torsion of weight 4'}
+      - {source: {s: 5, w: 2}, value: {latex: '0', plain: '0'}, note: 'the completed group vanishes; stem 5 has only h₁⁵, τ-torsion of weight 5'}
+      - {source: {s: 6, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τh₂²'}
+      - {source: {s: 7, w: 4}, value: {latex: '\mathbb{Z}/16', plain: Z/16}, note: 'completed group, not integral; E∞: h₃, h₀h₃, h₀²h₃, h₀³h₃'}
+      - {source: {s: 8, w: 5}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}, note: 'completed group, not integral; E∞: h₁h₃, c₀'}
+      - {source: {s: 9, w: 6}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}, note: 'completed group, not integral; E∞: h₁²h₃, h₁c₀'}
+      - {source: {s: 0, w: -4}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: 'completed group, not integral; E∞: τ⁴h₀ᵏ, k ≥ 0 (an h₀-tower)'}
+      - {source: {s: 1, w: -3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τ⁴h₁'}
+      - {source: {s: 2, w: -2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τ⁴h₁²'}
+      - {source: {s: 3, w: -1}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 'completed group, not integral; E∞: τ³h₂, τ³h₀h₂, τ³h₀²h₂ = τ⁴h₁³'}
+      - {source: {s: 5, w: 1}, value: {latex: '0', plain: '0'}, note: 'the completed group vanishes; stem 5 has only h₁⁵, τ-torsion of weight 5'}
+      - {source: {s: 6, w: 2}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral; E∞: τ²h₂²'}
+      - {source: {s: 7, w: 3}, value: {latex: '\mathbb{Z}/16', plain: Z/16}, note: 'completed group, not integral; E∞: τh₃, τh₀h₃, τh₀²h₃, τh₀³h₃'}
+      - {source: {s: 8, w: 4}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}, note: 'completed group, not integral; E∞: τh₁h₃, τc₀'}
+      - {source: {s: 9, w: 5}, value: {latex: '(\mathbb{Z}/2)^3', plain: (Z/2)^3}, note: 'completed group, not integral; E∞: τh₁²h₃, τh₁c₀, Ph₁'}
+      - {source: {s: 10, w: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'completed group, not integral (classical stem 10, Z/6, has 2-part Z/2); E∞: h₁Ph₁'}
+    localization: {kind: completion, at: 2, note: 'the $H\mathbb{F}_2$-nilpotent completion, which over $\mathbb{C}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
