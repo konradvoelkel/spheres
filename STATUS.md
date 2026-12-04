@@ -28,6 +28,7 @@
 - Families against localized values (SPEC §13.11): E062 and W063 only for equal localizations, otherwise W068 after localizing; an open integral family against a 5-primary 0 is clean (A-31's stem 116 may now be entered). Checked by `tests/test_localization.py` (9 cases).
 - Problems without a cell (`problems`, SPEC §13.13): status open/proved/refuted/partly, dated history with located sources, `about` atlases or cells; E014, E020, E023, E025, E045, E046, W087; on `/open/`, in the drawer of the cells named, under "Cited by" on `/refs/`; contributions may add them. Not in the typed domain (`domain.py`) yet. Checked by `tests/test_problems.py` and a scratch build.
 - Citation roles (`role`, `second_hand`) and a table cell's own `citations` (SPEC §13.10): E088, E089, E014; drawer, table page, citation lists, `/refs/`. The Toda tables do not use them yet. Checked by `tests/test_cell_citations.py`.
+- SPEC §13.11 says over which fields the motivic Adams completion is the 2-completion (Hu–Kriz–Ormsby, not yet read for the atlas); text only, no `eta` flag.
 
 ## Not done / not checked
 

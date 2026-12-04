@@ -405,7 +405,7 @@
         "kind",
         "at"
       ],
-      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2) or with the exponential characteristic of the base inverted (kind inversion, at `char`). A localized value never supersedes an integral one, has no Lean statement, is compared with integral values only after localizing them, and is marked in the grid.",
+      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion) or with the exponential characteristic of the base inverted (kind inversion, at `char`). A localized value never supersedes an integral one, has no Lean statement, is compared with integral values only after localizing them, and is marked in the grid.",
       "oneOf": [
         {
           "properties": {

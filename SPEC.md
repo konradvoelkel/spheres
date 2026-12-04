@@ -920,7 +920,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
 
 - **Field** `localization` on an entry, table, family or rule, or on a base (`vocabularies.bases`), when every value
   there is localized: `{kind: completion, at: <prime>}` (the groups of the sphere completed at $p$; the
-  $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2) or
+  $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2 only over
+  the fields where it is one, see "Which completion" below) or
   `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), with an optional `note`.
   A candidate is localized when its item or its item's base is. The value is written as the localized group
   itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
@@ -947,8 +948,16 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   The same holds for a family against an entry or table cell: E062 (zero against nonzero) and W063 only when the
   localizations agree; otherwise the integral side is localized first (W068 if they then differ), and an open
   integral family (`?`, nonzero) says nothing about a localized $0$ (the case of an open integral family known to contain
-  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the exponent rules (E069)
-  localize the same way; the map-rule checks E085 and W086 use integral values only.
+  $\mathbb{Z}/2$ against a 5-primary table, A-31 of the literature campaign). The cross-atlas checks (W065) and the
+  exponent rules (E069) localize the same way; the map-rule checks E085 and W086 use integral values only.
+- **Which completion** (2026-12-04, from the literature lanes; the theorem not yet read for the atlas): the
+  $H\mathbb{F}_2$-nilpotent completion that the motivic Adams spectral sequence converges to is the 2-completion
+  only over fields $F$ with $\operatorname{cd}_2(F[i])<\infty$ (Hu–Kriz–Ormsby 2011, Theorem 1, as the lane reports
+  it); over other fields it is the $(2,\eta)$-completion. So `{kind: completion, at: 2}` is right for Adams
+  spectral sequence values over $\mathbb{C}$, $\mathbb{R}$, finite fields, $p$-adic and number fields (where
+  $\operatorname{cd}_2(F[i])$ is finite), and wrong where it is not; the note says which. A field for the
+  $\eta$-completion (e.g. `{kind: completion, at: 2, eta: true}`, compared with nothing integral) may come later;
+  not built.
 
 ### 13.12 Map rules that constrain without an isomorphism (2026-12-04)
 
