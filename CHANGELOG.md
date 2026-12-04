@@ -66,6 +66,7 @@
 - Asok–Bachmann–Hopkins (arXiv 2306.04631v3, Theorem 7.2.2(3)) carried along simplicial suspension (Asok–Wickelgren–Williams,
   Theorem 3.2.1): over a field of characteristic $0$ the first Milnor–Witt stem of $S^{s+d,d}$, $s\geq4$, $d\geq2$, is an extension
   of $\GWsh^{d-r}_{d+1-r}$ by $\KM_{d+2-r}/24$ for $d-3\leq r\leq d+2$ (`abh_first_stem_suspended`, 137 cells).
+- Asok–Wickelgren–Williams's Conjecture 5.2.10 (`aww_punctured_first_stem_conjecture`) restricted to $i=0$: printed as $\pi_n(S^{(n-1+i)+n\alpha})$ for all $i\geq0$, it contradicts Morel's connectivity and his computation of the first stem for $i\geq1$ (found by lane E's cross-check).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

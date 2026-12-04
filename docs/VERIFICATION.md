@@ -663,3 +663,14 @@ of a field are the atlas's (standard) steps; no disagreement found.
 
 Not entered from Asok–Bachmann–Hopkins §7.2: the cells $r<d-3$ (the right map is not known to be onto there); Theorem 7.2.2(1)
 and (2) (see E-01); Theorem 7.2.1 (already in the atlas as `abh_first_stem_punctured`).
+
+
+## Log, 2026-12-04 (Claude, a correction to Asok–Wickelgren–Williams's conjecture)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AWW (arXiv 1507.05152v2) | Conjecture 5.2.10, p. 51 (re-read on the page image, 200 dpi) | for $n\geq4$ and $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$, not $n+i$ | `aww_punctured_first_stem_conjecture` |
+
+The atlas's step: $S^{(n-1+i)+n\alpha}$ is $(n-2+i)$-connected, so for $i=1$ its $\pi_n$ is $\KMW_{n}$ (`morel_line`) and for
+$i\geq2$ it is $0$ (`morel_vanishing`); read literally the conjecture is false there. The family now covers $i=0$ only; that
+$\pi_{n+i}$ was meant is the atlas's guess, stated as such in the item.
