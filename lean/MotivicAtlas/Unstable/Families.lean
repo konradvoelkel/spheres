@@ -11,11 +11,11 @@ namespace MotivicAtlas.Unstable
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:4693e4ace670f026
+-- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:eb6cad675409f595
 /-- Atlas family `a2_minus_0_line`: The Milnor–Witt line of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-unstable/f/a2_minus_0_line/ -/
-theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 0) (h1 : 0 ≤ 1 + b) (h2 : 0 ≤ b) :
+theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 0) (h1 : 0 ≤ 1 + b) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (KMW k (2 - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -41,21 +41,21 @@ theorem abh_first_stem_s3 (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d 
   sorry
 -- ATLAS-STUB-END: abh_first_stem_s3
 
--- ATLAS-STUB-BEGIN: abh_p1_smash_stable  sha256:316228f6c96ce6de
+-- ATLAS-STUB-BEGIN: abh_p1_smash_stable  sha256:1b5db2dceee4a5c5
 /-- Atlas family `abh_p1_smash_stable`: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: stable pi_{@{1-n},@{-n}}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_p1_smash_stable/ -/
-theorem abh_p1_smash_stable (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 4) (h1 : 0 ≤ 2 * n) (h2 : 0 ≤ n) (h3 : 0 ≤ n + 1) :
+theorem abh_p1_smash_stable (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 4) (h1 : 0 ≤ 2 * n) (h2 : 0 ≤ n + 1) :
     AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (2 * n)) n.toNat) (Int.toNat (n + 1)) 0) (StablePi k (1 - n) (-n)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_p1_smash_stable
 
--- ATLAS-STUB-BEGIN: af_p1_smash_stable_conjecture  sha256:bd6d82a0b99a5c87
+-- ATLAS-STUB-BEGIN: af_p1_smash_stable_conjecture  sha256:b209b1280cd3ce4c
 /-- Atlas family `af_p1_smash_stable_conjecture`: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, conjecture.
 Status conjecture; verification citation_checked; base perfect field k (requires: char_ne_2).
 Value: stable pi_{@{1-n},@{-n}}. See https://spheres.konradvoelkel.com/motivic-unstable/f/af_p1_smash_stable_conjecture/ -/
-theorem af_p1_smash_stable_conjecture (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 4) (h1 : 0 ≤ 2 * n) (h2 : 0 ≤ n) (h3 : 0 ≤ n + 1) :
+theorem af_p1_smash_stable_conjecture (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 4) (h1 : 0 ≤ 2 * n) (h2 : 0 ≤ n + 1) :
     AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (2 * n)) n.toNat) (Int.toNat (n + 1)) 0) (StablePi k (1 - n) (-n)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -81,11 +81,11 @@ theorem simplicial_sphere_contracted (k : Type*) [Field k] [PerfectField k] (s b
   sorry
 -- ATLAS-STUB-END: simplicial_sphere_contracted
 
--- ATLAS-STUB-BEGIN: simplicial_sphere_degree  sha256:310a106941353794
+-- ATLAS-STUB-BEGIN: simplicial_sphere_degree  sha256:6e9e5ec581ed983f
 /-- Atlas family `simplicial_sphere_degree`: Simplicial spheres.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: Z. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_sphere_degree/ -/
-theorem simplicial_sphere_degree (k : Type*) [Field k] [PerfectField k] (s : ℤ) (h : s ≥ 1) (h1 : 0 ≤ s) :
+theorem simplicial_sphere_degree (k : Type*) [Field k] [PerfectField k] (s : ℤ) (h : s ≥ 1) :
     AbSheaf.Iso (UnstablePi k (MotSphere k s.toNat 0) s.toNat 0) (ZSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -101,21 +101,21 @@ theorem gm_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ)
   sorry
 -- ATLAS-STUB-END: gm_discrete_vanishing
 
--- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:a86d5c4c18606338
+-- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:d0647832e1f2f71b
 /-- Atlas family `gm_higher_contractions`: Higher contractions of $\mathbb{G}_m$ vanish.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_higher_contractions/ -/
-theorem gm_higher_contractions (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 2) (h1 : 0 ≤ b) :
+theorem gm_higher_contractions (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 2) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) b.toNat b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_higher_contractions
 
--- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:e5e6bc01e4a65311
+-- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:a62777d45c2af4a9
 /-- Atlas family `simplicial_circle_contracted`: Contractions of the circle's degree vanish.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_circle_contracted/ -/
-theorem simplicial_circle_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1) (h1 : 0 ≤ 1 + b) (h2 : 0 ≤ b) :
+theorem simplicial_circle_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1) (h1 : 0 ≤ 1 + b) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 1 0) (Int.toNat (1 + b)) b.toNat) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -131,11 +131,11 @@ theorem simplicial_circle_higher_vanishing (k : Type*) [Field k] [PerfectField k
   sorry
 -- ATLAS-STUB-END: simplicial_circle_higher_vanishing
 
--- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:e01f681c6466794b
+-- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:12934cb709ce2b8e
 /-- Atlas family `aww_a3_witt_line`: The Witt line of $\pi_3(\mathbb{A}^3\smallsetminus0)$.
 Status proved; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
 Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_a3_witt_line/ -/
-theorem aww_a3_witt_line (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (j : ℤ) (h : j ≥ 6) (h1 : 0 ≤ 3 + j) (h2 : 0 ≤ j) :
+theorem aww_a3_witt_line (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (j : ℤ) (h : j ≥ 6) (h1 : 0 ≤ 3 + j) :
     AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) (Int.toNat (3 + j)) j.toNat) (WittSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

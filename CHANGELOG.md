@@ -10,6 +10,7 @@
 - Problems without a cell (SPEC §13.13): a collection `problems` with status (open, proved, refuted, partly), a dated history whose steps cite located sources, and the atlases or cells it bears on. Listed first on `/open/` ("Problems and their history"), shown in the drawer of the cells named; **W087** for a history out of time order.
 - Original sources for tables (SPEC §13.10): citations may say their `role` (transcribed from, original, exposition, confirmation) and that they are `second_hand`; a table cell may cite its own sources. A second-hand transcription source is **E088**, `citation_checked` on second-hand citations alone **E089**.
 - SPEC §13.11: the motivic Adams spectral sequence's $H\mathbb{F}_2$-nilpotent completion is the 2-completion only over fields with $\operatorname{cd}_2(F[i])<\infty$ (Hu–Kriz–Ormsby 2011, Theorem 1, as reported by the literature lanes), elsewhere the $(2,\eta)$-completion; a later `eta` flag is noted, not built.
+- Lean track: placeholder doc strings on `/lean/` show their notation as formulas; hypotheses lose repeats and weaker bounds (`(h : n ≥ 1) (h1 : 1 ≤ n)`); a map rule's doc string carries its title instead of "completion for completion". 17 statements regenerated; `lake build` passes.
 
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 

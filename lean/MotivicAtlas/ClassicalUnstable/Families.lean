@@ -11,11 +11,11 @@ namespace MotivicAtlas.ClassicalUnstable
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: pi_i_s1_vanishing  sha256:5b61a6aebb634663
+-- ATLAS-STUB-BEGIN: pi_i_s1_vanishing  sha256:a560d2c93a8b88ca
 /-- Atlas family `pi_i_s1_vanishing`: The higher homotopy groups of the circle vanish.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/f/pi_i_s1_vanishing/ -/
-theorem pi_i_s1_vanishing (i : ℤ) (h : i ≥ 2) (h1 : 0 ≤ i) [NeZero i.toNat] :
+theorem pi_i_s1_vanishing (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] :
     Nonempty (Additive (SpherePi 1 i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

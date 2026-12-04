@@ -59,3 +59,15 @@ test("instance placeholders fold into the placeholder whose group they give", ()
   assert.deepEqual(rows.map((r) => r.name), ["StableStem", "C2Pi"]);
   assert.deepEqual(rows[0].companions.map((c) => c.name), ["StableStem.group"]);
 });
+
+test("placeholder docs: Lean's Unicode notation becomes TeX, names stay code", async () => {
+  const { docTex, docParts } = await import("../lib/lean.mjs");
+  assert.equal(docTex("S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}"), "S^{p,q} = S^{p-q}_s \\wedge  \\mathbb{G}_{m}^{\\wedge q}");
+  assert.equal(docTex("π^{C₂}_{s,w}"), "\\pi^{C_{2}}_{s,w}");
+  assert.equal(docTex("πᵢ(Sⁿ)^∧_ℓ"), "\\pi_{i}(S^{n})^\\wedge_\\ell");
+  assert.equal(docTex("𝐊^{MW}_n"), "\\mathbf{K}^{MW}_n");
+  assert.equal(docTex("k"), "k");
+  for (const code of ["Spec k", "name", "-1", "GW~(k)"]) assert.equal(docTex(code), null, code);
+  assert.deepEqual(docParts("the `C₂`-equivariant stem over `Spec k`."),
+    [["text", "the "], ["tex", "C_{2}", "C₂"], ["text", "-equivariant stem over "], ["code", "Spec k"], ["text", "."]]);
+});

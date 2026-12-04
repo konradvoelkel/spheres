@@ -8,7 +8,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
 import { parseState, variantFor, layout } from "./assets/grid-core.js";
-import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS } from "./lib/lean.mjs";
+import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -737,6 +737,13 @@ const phList = (needs) => [...new Set(needs.map((n) => PH_ROW_OF[n] || n))].sort
 const needsHtml = (needs) => phList(needs).map((n) => `<a href="/lean/#${phAnchor(n)}"><code>${esc(n)}</code></a>`).join(", ") ||
   "none: only mathlib notions";
 const countOf = (xs) => xs.reduce((o, x) => ({ ...o, [x]: (o[x] || 0) + 1 }), {});
+/** A placeholder's doc string: its Unicode notation in backticks as math (KaTeX), names as code; a formula KaTeX
+ *  refuses stays code (the Lean source is the authority, not this rendering). */
+const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
+  if (k === "text") return inline(x, where);
+  if (k === "code") return `<code>${esc(x)}</code>`;
+  try { return tex(x, false, `Lean doc of ${where}`); } catch { return `<code>${esc(orig)}</code>`; }
+}).join("");
 const stmtCode = (s, withDoc) => `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n  ${s.proof === "sorry" ? "sorry" : "…"}`;
 const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
 function leanSection(id, facts = "") {
@@ -971,7 +978,7 @@ page("/lean/", {
 <h2 id="placeholders">What mathlib would need</h2>
 <p>Each placeholder is an <code>axiom</code> in <code>lean/MotivicAtlas/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
-    `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${inline(c.doc, c.name)}</span>`).join("")}</th><td>${inline(p.doc, p.name)}</td>` +
+    `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${leanDoc(c.doc, c.name)}</span>`).join("")}</th><td>${leanDoc(p.doc, p.name)}</td>` +
     `<td>${p.statements || `0 <span class="legend">(declared, not used yet)</span>`}</td><td>${itemsCell(p.items)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="by-atlas">Statements by atlas</h2>
 <p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/MotivicAtlas/</code>.</p>

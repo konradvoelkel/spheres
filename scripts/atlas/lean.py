@@ -570,6 +570,44 @@ def _ctx(
     return Ctx(fld, dom.voc, symbols, kinds, ell=BASE_ELL.get(base)), binder
 
 
+_LOWER = (
+    (re.compile(r"^(-?\d+) ≤ ([\w.']+)$"), 1, 2, 0),
+    (re.compile(r"^([\w.']+) ≥ (-?\d+)$"), 2, 1, 0),
+    (re.compile(r"^(-?\d+) < ([\w.']+)$"), 1, 2, 1),
+    (re.compile(r"^([\w.']+) > (-?\d+)$"), 2, 1, 1),
+)
+
+
+def _lower_bound(h: str) -> tuple[str, int] | None:
+    """(x, c) for a hypothesis saying c ≤ x of a variable x and an integer c (all are ℤ)."""
+    for rx, c, x, plus in _LOWER:
+        m = rx.match(h)
+        if m:
+            return m.group(x), int(m.group(c)) + plus
+    return None
+
+
+def _dedupe_hyps(hyps: list[str]) -> list[str]:
+    """Hypotheses without repeats: `n ≥ 1` and `1 ≤ n` are one, and of two lower bounds of a
+    variable only the stronger stays (in the place and spelling of its first occurrence)."""
+    best: dict[str, int] = {}
+    for h in hyps:
+        lb = _lower_bound(h)
+        if lb:
+            best[lb[0]] = max(best.get(lb[0], lb[1]), lb[1])
+    out: list[str] = []
+    done: set[str] = set()
+    for h in hyps:
+        lb = _lower_bound(h)
+        if lb is None:
+            if h not in out:
+                out.append(h)
+        elif lb[1] == best[lb[0]] and lb[0] not in done:
+            done.add(lb[0])
+            out.append(h)
+    return out
+
+
 def _binders(
     base_binder: str,
     requires: tuple[str, ...],
@@ -585,8 +623,7 @@ def _binders(
     ]
     if params:
         out.append(params)
-    hyps = list(extra)
-    hyps += [h for h in ctx.hyps if h not in hyps]
+    hyps = _dedupe_hyps([*extra, *ctx.hyps])
     out += [f"(h{i} : {h})" if i else f"(h : {h})" for i, h in enumerate(hyps)]
     out += ctx.insts
     return " ".join(out)
@@ -984,7 +1021,7 @@ def map_rule_block(
     doc = _doc(
         "map rule",
         mr.id,
-        f"{mr.property} for {m.id}",
+        mr.title or f"{mr.property} along the map {m.id}",
         mr.status,
         mr.verification.level,
         _base_label(dom, mr.base.id, mr.base.requires),

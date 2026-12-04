@@ -11,11 +11,11 @@ namespace MotivicAtlas.ClassicalUnstable
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: classical_hopf_iso  sha256:326a7be2ee5c62ca
+-- ATLAS-STUB-BEGIN: classical_hopf_iso  sha256:25872b256b02ecc7
 /-- Atlas isomorphism rule `classical_hopf_iso`: Hopf fibration isomorphism.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: isomorphic cells. See https://spheres.konradvoelkel.com/classical-unstable/r/classical_hopf_iso/ -/
-theorem classical_hopf_iso (i : ℤ) (h : i ≥ 3) (h1 : 0 ≤ i) [NeZero i.toNat] :
+theorem classical_hopf_iso (i : ℤ) (h : i ≥ 3) [NeZero i.toNat] :
     Nonempty (Additive (SpherePi 2 i.toNat) ≃+ Additive (SpherePi 3 i.toNat)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
