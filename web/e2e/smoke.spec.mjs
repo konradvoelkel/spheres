@@ -183,7 +183,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   // one group per atlas; links about whose map nothing is recorded are folded away
   await expect(d.locator("section.links > h4")).toHaveText(["Motivic, stable", "C₂-equivariant, stable", "Classical, unstable"]);
   const more = d.locator("section.links > details.more").first();
-  await expect(more.locator("summary")).toContainText("+2 more (nothing recorded about the map)");
+  await expect(more.locator("summary")).toContainText(/^\+\d+ more \(nothing recorded about the map\)$/);  // the count grows with the data
   await expect(more.locator("ul.links")).toBeHidden();
   await expect(d).not.toContainText("motivic_stable_pi_3_1_c");               // titles, not ids
   // notes: title and first sentence; the rest on demand
@@ -359,8 +359,8 @@ test("links to other atlases keep the base, and a cell's link can be copied", as
   const w = watch(page, baseURL);
   // a map into this atlas, evaluated over C in the other: pi^s_3 -> pi_{3,1}(1) over C, where it is Z/24
   await page.goto("/classical-stable/#cell=_.3");
-  const toMot = page.locator("#drawer ul.links a[href^='/motivic-stable/']").first();
-  await expect(toMot).toHaveAttribute("href", /^\/motivic-stable\/\?base=C#cell=_\.3\.1&/);
+  const toMot = page.locator("#drawer ul.links a[href^='/motivic-stable/?base=C#cell=_.3.1&']").first();  // not the first link: weight 0 (Levine) may come first
+  await expect(toMot).toHaveCount(1);
   await toMot.click();
   await expect(page.locator("#drawer")).toContainText("Z/24");
   await expect(page.locator('nav.lcars button[data-base="C"]')).toHaveAttribute("aria-pressed", "true");

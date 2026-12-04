@@ -77,4 +77,15 @@ theorem motivic_stable_pi_2_1 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_2_1
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_c  sha256:69f3d64f41372734
+/-- Atlas `motivic_stable_pi_1_0_c`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{C}$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: pi^s_1. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_c/ -/
+theorem motivic_stable_pi_1_0_c :
+    Nonempty ((StablePi ℂ 1 0).sections ≃+ StableStem 1) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0_c
+
 end MotivicAtlas.MotivicStable

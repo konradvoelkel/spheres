@@ -1009,6 +1009,20 @@ references:
       $\Omega^{p,q}$ its right adjoint, so $\Omega^{1,0}$ is $S^1$-loops and $\Omega^{1,1}$ is $\mathbb{G}_m$-loops (read off
       $\Sigma^{1,1}S^{2,1}=S^{3,2}$ in Theorem 6.7 and $\Omega^{1,1}G\cong\mathrm{Gr}_G$ in Theorem 6.4; the symbols are not
       defined on the pages read). Hence $\pi_{a,b}(\Omega^{1,0}X)=\pi_{a+1,b}(X)$ and $\pi_{a,b}(\Omega^{1,1}X)=\pi_{a+1,b+1}(X)$.
+  - id: Levine2014
+    type: article
+    authors: [Marc Levine]
+    title: A comparison of motivic and classical stable homotopy theories
+    year: 2014
+    venue: Journal of Topology
+    volume: '7'
+    pages: 327–362
+    arxiv: '1201.0283'
+    doi: 10.1112/jtopol/jtt031
+    note: >-
+      Read as arXiv v4 (7 Mar 2013); DOI from the arXiv record, the published version was not checked. Its
+      $\Pi_{a,b}\mathcal{E}$ is $[\Sigma^a_{S^1}\Sigma^b_{\mathbb{G}_m}\Sigma^\infty_T U_+,\mathcal{E}]$ (p. 2), so
+      $\Pi_{a,b}$ is the atlas's $\pi_{a+b,b}$; in weight $0$ the two indexings agree.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1295,6 +1309,24 @@ map_rules:
       - {id: symplectic_fiber_sequences, role: contributory}
     citations:
       - {ref: AsokFaselWilliams2020, locator: 'Proposition 3.2.1 (v2, p. 17)'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: levine_betti_weight_zero
+    title: Complex realization is an isomorphism in weight zero over $\mathbb{C}$
+    map: complex_stable
+    where: w == 0
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For an algebraically closed field of characteristic $0$ with an embedding $\sigma\colon k\hookrightarrow\mathbb{C}$,
+      Betti realization $\pi_{n,0}(\mathbb{1}_k)\to\pi^s_n$ is an isomorphism for all $n$; in particular for
+      $k=\mathbb{C}$.
+    sketch: >-
+      For $n=0$ both sides are $\mathbb{Z}$ (Morel: $\mathrm{GW}(k)=\mathbb{Z}$); otherwise compare the slice tower of
+      the sphere with its Betti realization, both strongly convergent, layer by layer.
+    citations:
+      - {ref: Levine2014, locator: 'Theorem 6.7 and its proof (v4, pp. 21–22)'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     added: '2026-12-04'
 families:
@@ -2150,6 +2182,73 @@ families:
         Zargar's p is the exponential characteristic; the family records only p > 0, the case p = 1 being Levine's. The
         decomposition "prime-to-p part ⊕ p-primary part" is the atlas's reading of a torsion group A with
         A[1/p] ≅ π^s_n[1/p]; the source states the localized isomorphism and the rational vanishing.
+    added: '2026-12-04'
+  - id: levine_weight_zero
+    atlas: motivic_stable
+    title: Weight zero over an algebraically closed field is the classical stem
+    params: [n]
+    where: n >= 0
+    source: {s: n, w: 0}
+    base: {id: alg_closed, requires: [char_0]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{n}}', plain: 'pi^s_@{n}'}
+    statement: >-
+      For an algebraically closed field $k$ of characteristic $0$ the constant presheaf functor
+      $c\colon\mathcal{SH}\to\mathcal{SH}(k)$ is fully faithful; in particular it induces an isomorphism
+      $\pi^s_n=\pi_n(\mathbb{S})\to\pi_{n,0}(\mathbb{1}_k)$ for all $n\in\mathbb{Z}$. The whole weight-$0$ row of the
+      motivic stable atlas over such a field is the classical stable stems.
+    sketch: >-
+      Reduced by a limit argument to fields embedded in $\mathbb{C}$; there the Betti realization of the slice tower
+      of the sphere converges strongly, its layers are torsion effective motives for $q>0$, and the Suslin–Voevodsky
+      comparison makes realization an isomorphism on them.
+    techniques:
+      - {id: slice_spectral_sequence, role: primary}
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: Levine2014, locator: 'Corollary 2 (v4, p. 2)', note: 'c: π_n(S) → Π_{n,0}S_k(k) an isomorphism for all n ∈ Z'}
+      - {ref: Levine2014, locator: 'Theorem 1 (v4, p. 2)', note: c fully faithful}
+      - {ref: Levine2014, locator: 'Lemmas 6.5, 6.6 and Theorem 6.7 (v4, pp. 20–21)', note: the proof}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: Levine's Π_{n,0} is the atlas's π_{n,0} (p. 2, weight 0).
+    added: '2026-12-04'
+  - id: levine_weight_zero_faithful
+    atlas: motivic_stable
+    title: The classical stem embeds into weight zero in characteristic $0$
+    params: [n]
+    where: n >= 0
+    source: {s: n, w: 0}
+    base: {id: char0_field}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{n}}\mathbin{.}?', plain: 'pi^s_@{n} . ?'}
+    statement: >-
+      For every field $k$ of characteristic $0$ the constant presheaf functor $c\colon\mathcal{SH}\to\mathcal{SH}(k)$ is
+      faithful, so $\pi^s_n\to\pi_{n,0}(\mathbb{1}_k)$ is injective; if $k$ embeds in $\mathbb{C}$, Betti realization is a
+      left inverse and the classical stem is a direct summand. It is not surjective in general: for $n=0$ the cokernel
+      is the augmentation ideal of $\mathrm{GW}(k)$, nonzero unless every element of $k$ is a square.
+    sketch: >-
+      If $k\subset\mathbb{C}$, Betti realization composed with $c$ is the identity; in general a limit argument over
+      subfields.
+    techniques: [{id: complex_realization, role: primary}]
+    citations:
+      - {ref: Levine2014, locator: 'Introduction, p. 2, and footnote 1', note: '"It is not hard to show that c is faithful for k an arbitrary characteristic zero field"; the footnote sketches the proof'}
+      - {ref: Levine2014, locator: 'Introduction, Remark 2 (v4, p. 2)', note: 'c is not full; π_0(S) → Π_{0,0}S_k(k) = GW(k) is not surjective unless every element of k is a square'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The source states faithfulness in its introduction with a two-line proof sketch in footnote 1, not as a
+        numbered theorem. The injectivity on π_n and the direct summand over subfields of C are the atlas's reading of
+        "faithful" and "left splitting".
     added: '2026-12-04'
 tables:
   - id: toda_unstable_table
@@ -3249,6 +3348,39 @@ entries:
       - {ref: Rondigs2026Integers, locator: 'Example 2.3 (v2, p. 4)', note: 'K^MW_0(Z) ≅ GW(Z) ≅ Z{1} ⊕ Z{η[−1]}'}
       - {ref: Rondigs2026Integers, locator: 'Introduction (v2, p. 2) and Remark 5.4 (p. 19)', note: 'Z{1} ⊕ Z{h}, h = 2 + η[−1]'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: motivic_stable_pi_1_0_c
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{C}$
+    source: {s: 1, w: 0}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{1}', plain: 'pi^s_1'}
+    statement: >-
+      $\pi_{1,0}(\mathbb{1}_{\mathbb{C}})\cong\pi^s_1=\mathbb{Z}/2$, via the constant functor $c$, and complex realization
+      $\pi_{1,0}(\mathbb{1}_{\mathbb{C}})\to\pi^s_1$ is an isomorphism. This agrees with `motivic_stable_pi_1_0`
+      ($K^M_2/24\oplus\mathbb{Z}/2\oplus K^M_1/2$ over a field of characteristic $0$): $K^M_1(\mathbb{C})=\mathbb{C}^\times$ and
+      $K^M_2(\mathbb{C})$ are divisible, so that value is $\mathbb{Z}/2$ over $\mathbb{C}$.
+    sketch: The case $n=1$ of `levine_weight_zero`; the comparison with `motivic_stable_pi_1_0` is the atlas's evaluation.
+    techniques:
+      - {id: slice_spectral_sequence, role: primary}
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: Levine2014, locator: 'Corollary 2 (v4, p. 2)', note: n = 1}
+      - {ref: Levine2014, locator: 'Theorem 6.7 (v4, p. 21)', note: Betti realization an isomorphism}
+    implications:
+      - via: complex_stable
+        property: iso
+        citations: [{ref: Levine2014, locator: 'Theorem 6.7 (v4, p. 21)'}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: The divisibility of K^M_1(C) and K^M_2(C) in the statement is the atlas's evaluation, not read in the source.
     lean: {status: none}
     added: '2026-12-04'
   - id: motivic_stable_pi_1_0

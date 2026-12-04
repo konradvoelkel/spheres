@@ -71,4 +71,14 @@ theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a 
   sorry
 -- ATLAS-STUB-END: afw_real_mw_line
 
+-- ATLAS-STUB-BEGIN: levine_betti_weight_zero  sha256:c578c18d454d029f
+/-- Atlas map rule `levine_betti_weight_zero`: iso for complex_stable.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem levine_betti_weight_zero (s w : ℤ) (h : w = 0) :
+    Function.Bijective (AtlasMap "complex_stable" ((StablePi ℂ s w).sections) (StableStem s)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: levine_betti_weight_zero
+
 end MotivicAtlas.Maps

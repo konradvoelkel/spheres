@@ -91,4 +91,14 @@ theorem rondigs_second_stem_vanishing (k : Type*) [Field k] [CharZero k] (w : �
   sorry
 -- ATLAS-STUB-END: rondigs_second_stem_vanishing
 
+-- ATLAS-STUB-BEGIN: levine_weight_zero  sha256:51372d6effa5808a
+/-- Atlas family `levine_weight_zero`: Weight zero over an algebraically closed field is the classical stem.
+Status proved; verification citation_checked; base algebraically closed field k (requires: char_0).
+Value: pi^s_@{n}. See https://spheres.konradvoelkel.com/motivic-stable/f/levine_weight_zero/ -/
+theorem levine_weight_zero (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (n : ℤ) (h : n ≥ 0) :
+    Nonempty ((StablePi k n 0).sections ≃+ StableStem n) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: levine_weight_zero
+
 end MotivicAtlas.MotivicStable

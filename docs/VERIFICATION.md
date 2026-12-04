@@ -369,3 +369,15 @@ $i-1\geq j\geq0$, as a rule (the rule kind `isomorphism` cannot shift indices; s
 EHP-type fiber sequences $S^{2,1}\to\Omega^{1,0}S^{3,1}\to\Omega^{1,0}S^{5,2}$ and with $S^{3,i}\langle3\rangle$: no value); Proposition 6.2
 ($S^1$-stable equivalences via cdh descent, a tool); §§2–5 (connectivity, relative Hurewicz, central series, Moore–Postnikov factorizations:
 foundations); Theorem 6.7(1) as such (an $S^1$-stable statement about $J(\mathbb{P}^1)$, not a cell).
+
+| Levine, comparison of motivic and classical stable homotopy (arXiv 1201.0283v4) | Introduction, p. 2 (indexing) | $\Pi_{a,b}\mathcal{E}$ is $[\Sigma^a_{S^1}\Sigma^b_{\mathbb{G}_m}\Sigma^\infty_TU_+,\mathcal{E}]$, so $\Pi_{n,0}$ is the atlas's $\pi_{n,0}$ | all `levine_*` |
+| Levine v4 | Theorem 1, Corollary 2 (p. 2) | $k$ algebraically closed, char 0: $c\colon\mathcal{SH}\to\mathcal{SH}(k)$ fully faithful; $c\colon\pi_n(\mathbb{S})\to\Pi_{n,0}\mathbb{S}_k(k)$ iso for all $n\in\mathbb{Z}$ | `levine_weight_zero`, `motivic_stable_pi_1_0_c` ($n=1$) |
+| Levine v4 | Introduction p. 2 with footnote 1; Remark 2 (p. 2) | $c$ faithful for every field of characteristic 0 ("not hard to show"; footnote: Betti realization a left splitting if $k\subset\mathbb{C}$, else a limit argument); $c$ not full: $\pi_0(\mathbb{S})\to\Pi_{0,0}\mathbb{S}_k(k)=\mathrm{GW}(k)$ not onto unless every element is a square | `levine_weight_zero_faithful` |
+| Levine v4 | Lemmas 6.5, 6.6, Theorem 6.7 and its proof (pp. 20–22) | $k$ algebraically closed, char 0, $\sigma\colon k\hookrightarrow\mathbb{C}$: $Re_*\colon\Pi_{n,0}(\mathbb{S}_k)(k)\to\pi_n(\mathbb{S})$ iso for all $n$; Theorem 1 follows by density and a limit over subfields | `levine_betti_weight_zero`, `levine_weight_zero` (proof), `motivic_stable_pi_1_0_c` |
+
+Not entered from Levine: Theorem 3, Theorem 7.1 and Corollaries 5.12, 7.2 (Betti realization of torsion effective
+spectra and mod-$N$ homotopy of suspension spectra: no cells of the sphere), Theorem 4 = Theorem 8.3 (the slice
+spectral sequence's $E_2$ for $\Pi_{*,0}\mathbb{S}_k$ is the Adams–Novikov $E_2$ tensored with $\hat{\mathbb{Z}}(q)$; a statement
+about spectral sequences, not values), the sketched proof of Voevodsky's Conjecture 8.1 on the slices of the sphere
+(the paper calls it a sketch), and the connectivity statements of §4 (Morel's $\Pi_{a,b}\mathbb{S}_k=0$ for $a<0$, quoted;
+already `motivic_stable_vanishing`).

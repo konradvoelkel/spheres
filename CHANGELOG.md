@@ -31,6 +31,7 @@
 - Asok–Bachmann–Hopkins, *On the Whitehead theorem for nilpotent motivic spaces* (Ann. K-Theory 2025, arXiv 2210.05933v3): the
   exotic equivalence $\Omega^{1,0}S^{3,1}\simeq\Omega^{1,1}S^{3,2}$ in characteristic $0$ (new technique `affine_grassmannians`), and from it
   with Asok–Fasel $\pi_{5,2}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/2$ and $\pi_{6,3}(S^{3,1})(\mathbb{C})\cong\mathbb{Z}/12$ (two new entries).
+- Levine, *A comparison of motivic and classical stable homotopy theories* (J. Topology 2014, arXiv 1201.0283v4): the weight-0 row of the motivic stable atlas over an algebraically closed field of characteristic 0 is the classical stable stems (`levine_weight_zero`; over ℂ, $\pi_{1,0}=\pi^s_1$, `motivic_stable_pi_1_0_c`), complex realization is an isomorphism there over ℂ (map rule `levine_betti_weight_zero`), and the classical stem embeds into weight 0 over every field of characteristic 0 (`levine_weight_zero_faithful`).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
