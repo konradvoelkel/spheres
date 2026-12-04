@@ -1,4 +1,5 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
+import { COEFS, NEEDS_PRIME } from "./coef.js";
 // `D` describes one atlas page: {bases, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
@@ -6,7 +7,7 @@ export const STATUSES = ["proved", "announced", "conditional", "conjecture", "op
 export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
   const level = D.levels.includes("sections") ? "sections" : D.levels[0];
-  return { base: D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all" };
+  return { base: D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all", coef: "Z", p: 2 };
 }
 
 /** URL query -> state. Unknown values fall back to the atlas's defaults; nothing from the URL is trusted further. */
@@ -16,8 +17,12 @@ export function parseState(search, D) {
   const allowed = { base: D.bases, level: D.levels, axes: Object.keys(D.modes), hl: ["primary", "contrib", "dim"], verif: ["all", "checked"] };
   const pick = (k) => (allowed[k].includes(q.get(k)) ? q.get(k) : def[k]);
   const list = (k, ok) => (q.get(k) || "").split(",").filter((x) => ok.includes(x));
+  // the coefficients view (SPEC §13.15): ?coef=Q|loc|comp|inv, and ?p=<prime> for loc and comp
+  const primes = (D.primes || [2]).map(String);
+  const coef = COEFS.includes(q.get("coef")) && (q.get("coef") !== "inv" || Object.values(D.chars || {}).some(Boolean)) ? q.get("coef") : def.coef;
   return {
     base: pick("base"), level: pick("level"), axes: pick("axes"), hl: pick("hl"), verif: pick("verif"),
+    coef, p: primes.includes(q.get("p")) ? Number(q.get("p")) : def.p,
     statuses: new Set(q.has("status") ? list("status", STATUSES) : STATUSES),
     techs: new Set(list("tech", D.techniques)),
   };
@@ -26,7 +31,8 @@ export function parseState(search, D) {
 export function serializeState(st, D) {
   const def = defaults(D);
   const q = new URLSearchParams();
-  for (const k of ["base", "level", "axes", "hl", "verif"]) if (st[k] !== def[k]) q.set(k, st[k]);
+  for (const k of ["base", "level", "axes", "hl", "verif", "coef"]) if (st[k] !== def[k]) q.set(k, st[k]);
+  if (NEEDS_PRIME.has(st.coef) && st.p !== def.p) q.set("p", String(st.p));
   if (st.statuses.size !== STATUSES.length) q.set("status", STATUSES.filter((s) => st.statuses.has(s)).join(","));
   if (st.techs.size) q.set("tech", [...st.techs].sort().join(","));
   const s = q.toString();

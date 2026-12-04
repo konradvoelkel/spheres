@@ -30,7 +30,7 @@ CODES: dict[str, str] = {
     "E031": "group_kind incompatible with a - b",
     "E032": "cell outside the display window",
     "E033": "level not available in this atlas",
-    "E034": "localization misplaced (completion not at a prime, on item and base, or a base specializing another localization)",
+    "E034": "localization misplaced (completion not at a prime, on item and base, a base specializing another localization, or a base characteristic neither 0 nor a prime)",
     "E035": "p-adic integers Z_p in a value of an item not completed at p",
     "E040": "status 'conditional' iff conditional_on is non-empty",
     "E041": "proved statement without a located citation",

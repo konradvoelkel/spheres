@@ -71,26 +71,31 @@ vocabularies:
       label: field $k$ of characteristic $0$
       symbol: k
       properties: [field, perfect, char_0, infinite]
+      characteristic: 0
       specializes: [perfect_field]
     - id: C
       label: $\mathbb{C}$
       symbol: \mathbb{C}
       properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding, sep_closed]
+      characteristic: 0
       specializes: [char0_field, alg_closed]
     - id: R
       label: $\mathbb{R}$
       symbol: \mathbb{R}
       properties: [field, perfect, char_0, infinite, real_embedding, complex_embedding]
+      characteristic: 0
       specializes: [char0_field]
     - id: number_field
       label: number field $F$
       symbol: F
       properties: [field, perfect, char_0, infinite, complex_embedding]
+      characteristic: 0
       specializes: [char0_field]
     - id: F_q
       label: finite field $\mathbb{F}_q$, $q$ odd
       symbol: \mathbb{F}_q
       properties: [field, perfect, finite, char_odd]
+      characteristic: {at_least: 3}
       specializes: [perfect_field]
     - id: char2_field
       label: field $k$ of characteristic $2$
@@ -99,6 +104,7 @@ vocabularies:
         characteristic 2, are recorded over this base. Not assumed perfect.
       symbol: k
       properties: [field, char_2]
+      characteristic: 2
     - id: Spec_Z
       label: $\operatorname{Spec}\mathbb{Z}$
       description: >-
@@ -130,9 +136,11 @@ vocabularies:
         $\mathbb{F}_p$ and fraction field $\mathbb{Q}$. Röndigs (2026) computes the motivic stems with $s\le w+1$ over
         $\mathbb{Z}$ and over $\mathbb{Z}_{(p)}$; his identification with Milnor–Witt K-theory over $\mathbb{Z}_{(p)}$ needs
         $p>5$, so the base is restricted to it. Results over $\operatorname{Spec}\mathbb{Z}$ do not transfer here
-        automatically, and no map evaluates here.
+        automatically, and no map evaluates here. Its characteristic, for the coefficients view, is the residue
+        characteristic $p$.
       symbol: \mathbb{Z}_{(p)}
       properties: [dedekind]
+      characteristic: {at_least: 7}
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}

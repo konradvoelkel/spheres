@@ -522,13 +522,15 @@ little gain here.
 - Accessibility: a real `<table>` with row/column headers, roving-tabindex keyboard
   navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
 - **The console** (Konrad, 2026-12-04; a quiet nod to LCARS, toned down the same day): above every
-  explorer, in place of the breadcrumb, three rows of rounded buttons. *Atlas*: one per atlas,
+  explorer, in place of the breadcrumb, rows of rounded buttons (a fourth, *Coeff.*, since §13.15). *Atlas*: one per atlas,
   classical unstable first, the current one filled; they are links. *Base* and *Show*
   (sections or sheaves): the current choice filled. Hovering or focusing a button shows its
   view at once in the grid (another atlas: its default view, values typeset at build time and
   embedded in every explorer page, `preview-data`); clicking keeps it. Rows with one choice show it
   disabled. The default level is **sections** wherever an atlas has both; the home page opens on
   the classical unstable explorer, with the atlas cards below.
+- **Coefficients** (Konrad, 2026-12-04): a fourth console row, *Coeff.*, between *Base* and *Show*: ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ ·
+  [1/char] and the prime $p$; proved, computed and integral values as in §13.15.
 - **Wild guesses** (hover only, for fun): a button at the end of the *Show* row fills every cell
   without a known value (empty, or `open_unknown`) with a guess while the pointer or focus is on
   it, and cannot be pressed (a click only says so). The guess for a cell is a value another atlas
@@ -938,7 +940,7 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   compared with a value completed at $p$ ($\mathbb{Z}\mapsto\mathbb{Z}_p$, $\mathbb{Z}/q$ kept for $q$ a power of $p$
   and dropped otherwise), so `Z/24` agrees with a 2-complete `Z/8` and disagrees with `Z/4` (**W068**). Different
   localizations, an inverted characteristic (the prime is the base's, not a number), free text or opaque summands
-  are not compared. An integral vanishing rule still applies to a localized value (0 localizes to 0); a localized
+  are not compared (an inverted characteristic is, since §13.15, on bases that fix it). An integral vanishing rule still applies to a localized value (0 localizes to 0); a localized
   one does not apply to integral values.
 - **Lean**: a localized item has no statement (its values are not those of the integral groups the placeholders
   name); `lean.py` lists it as skipped.
@@ -947,7 +949,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   ("Localized") and on the item's page next to its base. A cell that has an integral value and also a localized one
   shows both: the integral value as before and, as a small second line, the best localized value with its mark
   (`∧₂ ℤ/8`; `grid-core.js` `secondValue`); the drawer lists every value known on the cell and base ("All values
-  here": value, localization, status, verification, source), the main one first.
+  here": value, localization, status, verification, source), the main one first. Grids with other coefficients
+  (ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]), and the values the atlas computes for them: §13.15.
 - **Validator**: **E034** a misplaced localization (completion at a number that is not a prime; given on an item
   whose base is localized already; a base specializing one with another localization), **E035** `Z_p` in a value
   of an item that is not completed at $p$ (so $\mathbb{Z}_2$ never passes for an integral value), **W068** above.
@@ -1060,6 +1063,59 @@ notes (§13.7):
   each grouped by kind (disagreements, errors, misprints, wrong citations), with the sources and their locators linked to
   `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
+
+### 13.15 Coefficients view (Konrad, 2026-12-04; implemented the same day)
+
+Konrad: "Why does anyone have to 'win'? Can we not have both?" (on a localized value hidden behind an integral one, now
+shown beside it, §13.11), and he wants "a toggle" to rationalize, localize and complete the groups at primes, in addition
+to bases. The explorer's console has a row *Coeff.* next to *Base*: **ℤ** (integral, the default) · **ℚ** · **ℤ₍ₚ₎** ·
+**∧ₚ** · **[1/char]**, with the prime $p$ chosen beside it from 2, 3, 5, 7, the primes a localized value of the data is
+completed at, and the primes that divide a torsion group of the atlas. The view is kept in the address bar like the
+others (`?coef=Q|loc|comp|inv`, `&p=3` for ℤ₍ₚ₎ and ∧ₚ). `[1/char]` is offered only on atlases with a base that fixes its
+characteristic.
+
+In a view other than ℤ every cell shows, in this order of preference:
+
+1. **Proved**: a value of the cell whose localization marker (§13.11) matches the view: `{kind: completion, at: p}` for
+   ∧ₚ, `{kind: inversion, at: char}` for [1/char]. The data has no marker for ⊗ℚ or ⊗ℤ₍ₚ₎ (yet), so these views have
+   no proved values. Shown as entered, with the view's mark at the bottom left.
+2. **Computed by the atlas**: the group functor applied to the cell's integral value, only where that is legitimate:
+   the integral value is a finitely generated abelian group given explicitly (ℤ, ℤ/n, sums, powers; family values
+   evaluated per cell; cell symbols such as `pi^s_3` resolved to integral values of their cells, as W065 does). Then
+   $\otimes\mathbb{Q}$ ($\mathbb{Z}\mapsto\mathbb{Q}$, torsion $\mapsto0$), $\otimes\mathbb{Z}_{(p)}$ and
+   $\otimes\mathbb{Z}_p$ (the $p$-completion of a finitely generated group: $\mathbb{Z}\mapsto\mathbb{Z}_p$,
+   $\mathbb{Z}/n\mapsto\mathbb{Z}/p^{v_p(n)}$), and $\otimes\mathbb{Z}[1/c]$ for the characteristic $c$ the base fixes
+   (field `characteristic` of a base: `0`, a prime, or `{at_least: n}` for an unknown prime $\geq n$; $\mathbb{F}_q$ with
+   $q$ odd has `{at_least: 3}`, $\operatorname{Spec}\mathbb{Z}_{(p)}$ with $p>5$ its residue characteristic,
+   `{at_least: 7}`; characteristic 0 inverts nothing). Where the answer depends on the unknown prime (3-torsion over
+   $\mathbb{F}_q$) or the base does not fix its characteristic (a perfect field, $\operatorname{Spec}\mathbb{Z}$), nothing
+   is computed. Shown in the formula font, written in invariant factors (`ℤ/24`, `ℤ₂ ⊕ ℤ/8`), the view's mark in colour;
+   the drawer says "Computed by the atlas" and from which integral value. It is the group functor applied to the group,
+   and the group of the localized sphere where localization is exact; for ∧ₚ it is the group of the $p$-completed sphere
+   only when the group one degree lower is finitely generated too ($\operatorname{Hom}(\mathbb{Z}/p^\infty,\pi_{n-1})=0$),
+   which the drawer says and the atlas does not check.
+3. **Nothing computed**: for a value that is not finitely generated or not explicit ($\mathrm{GW}(k)$,
+   $\mathrm{K}^{\mathrm{MW}}_n(k)$, $\mathrm{W}(k)$, an extension that need not split, `π^s_3 · ?`, `?`), the cell shows the
+   integral value, muted, with the mark ℤ; the drawer says why and, for ∧ₚ, that completing the sphere and completing
+   that group may differ (the Ext and lim¹ terms of $0\to\operatorname{Ext}(\mathbb{Z}/p^\infty,\pi_n)\to
+   \pi_n(X^\wedge_p)\to\operatorname{Hom}(\mathbb{Z}/p^\infty,\pi_{n-1})\to0$). No computed value.
+
+Where a proved and a computed value meet, they are compared as W068 compares them (§13.11); if they differ, the cell
+carries ⚠ and the drawer a warning. W068 now also covers values with the characteristic inverted: such a value is
+compared with the integral one inverted at the characteristic of every base the two share that fixes it (`Z/24` over
+a field of characteristic 2 agrees with an inverted `Z/3`; over $\mathbb{F}_q$, `Z/8` differs from an inverted `Z/4`,
+`Z/24` against `Z/8` depends on $p$ and is not compared). **E034** also reports a base `characteristic` that is neither 0
+nor a prime.
+
+- **Data and code.** The bundle carries, per shown value, its structured form `fg`: `[rank, torsion prime powers]`
+  (`[…, primes of the ℤ_p]` for a $p$-adic value), only for explicit finitely generated groups
+  (`scripts/atlas/coefficients.py`; about 1 MB more in a 35 MB bundle, 0.3 % more site). The functors, the rendering and
+  the comparison run in the browser on that form (`web/assets/coef.js`); the cases both halves must agree on are in
+  `tests/fixtures/coefficients.json`.
+- **Display only.** Computed values are not statements: no Lean, no transport, no validator finding of their own
+  besides W068.
+- **Not in the toggle.** Inverting an element ($\eta$, $\rho$, $\tau$) or completing at $(2,\eta)$ changes the object,
+  not the coefficients of its groups; such theories belong to atlases of their own, later, joined to these by maps.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

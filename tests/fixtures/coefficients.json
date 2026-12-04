@@ -1,0 +1,16 @@
+{
+  "_": "Cases of the coefficients view (SPEC §13.15) that both halves must agree on: web/assets/coef.js (applyCoef, asFg) and scripts/atlas (terms.localize, coefficients.invert_char, used by W068). fg and expect are [rank, torsion prime powers, primes of Z_p summands]; char is [exact, at_least] (exact 1: characteristic 0); expect null: not computed.",
+  "cases": [
+    {"fg": [0, [3, 8]], "coef": "comp", "p": 2, "expect": [0, [8], []]},
+    {"fg": [0, [3, 8]], "coef": "comp", "p": 3, "expect": [0, [3], []]},
+    {"fg": [0, [3]], "coef": "comp", "p": 2, "expect": [0, [], []]},
+    {"fg": [1, [2]], "coef": "comp", "p": 2, "expect": [0, [2], [2]]},
+    {"fg": [2, []], "coef": "comp", "p": 5, "expect": [0, [], [5, 5]]},
+    {"fg": [0, [3, 8]], "coef": "inv", "char": [1, null], "expect": [0, [3, 8], []]},
+    {"fg": [0, [3, 8]], "coef": "inv", "char": [2, null], "expect": [0, [3], []]},
+    {"fg": [1, [8]], "coef": "inv", "char": [null, 3], "expect": [1, [8], []]},
+    {"fg": [0, [3, 8]], "coef": "inv", "char": [null, 3], "expect": null},
+    {"fg": [0, [3, 8]], "coef": "inv", "char": [null, 7], "expect": [0, [3, 8], []]},
+    {"fg": [0, [3, 8]], "coef": "inv", "char": null, "expect": null}
+  ]
+}
