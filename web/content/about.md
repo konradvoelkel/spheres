@@ -30,6 +30,10 @@ If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** 
 
 Right now the atlas holds {{atlases}} atlases and {{maps}} maps, with {{entries}} entries, {{families}} families, {{tables}} tables ({{table_cells}} values), {{rules}} rules and {{map_rules}} map rules.
 
+## Who runs it
+
+The Atlas of Spheres is compiled and maintained by Konrad Völkel (Düsseldorf, Germany). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
+
 ## Licences and versions
 
 The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code under the MIT licence. What readers write into a suggestion or a doubt's reason they dedicate to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so it can enter the dataset; accepted suggestions credit their sender by name if they gave one. The mathematics belongs to its authors: cite them, with the locator; each page shows how. Every page names the dataset version (commit {{commit}}, {{date}}); the whole dataset is available as [atlas.json](/atlas.json) with its [schema](/atlas.schema.json). Formulas are typeset with [KaTeX](https://katex.org/) (MIT) when the site is built; the site loads nothing from other servers.
