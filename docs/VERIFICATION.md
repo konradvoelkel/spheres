@@ -912,3 +912,36 @@ the Ext charts (§7.1–7.3, §8).
 
 | Röndigs–Spitzweck–Østvær 2024 (arXiv 2103.17116v1) | (1.5) and the sentence before it (p. 3); Theorem 4.1 (p. 35) | exponential characteristic c ≠ 2, Λ = Z[1/c]: 0 → K^M_{2−n}⊗Λ/24 → π_{n+1,n}𝟙_Λ → π_{n+1,n}kq_Λ → 0; Theorem 4.1: π_{1+(2)}𝟙_Λ ≅ Λ/24, π_{1+(n)}𝟙_Λ = 0 for n ≥ 3 | `rso_first_stem_char_p`, `motivic_stable_pi_3_2_char_p` |
 | RSØ 2024 v1 | Theorem 1.2 and the paragraph after it (p. 4) | "Theorem 1.2 holds more generally" with Λ = Z[1/c], c ≠ 2; the theorem includes π_{n+2,n}𝟙 = 0 for n ≥ 5 and π_{6,4}𝟙 ≅ Z/2 (that the extension covers this clause is the atlas's reading) | `motivic_stable_pi_6_4_char_p`, `rso_second_stem_vanishing_char_p` |
+
+## Log, 2026-12-04 (Claude, Guillou–Isaksen, $C_2$-equivariant stable stems, lane D)
+
+Read as arXiv 2404.14627v1 (22 Apr 2024, 109 pages, the only version): §§1–3 and 12–14 in the text, Tables 12.1, 13.1, 13.2,
+and Figure 14.5 (pp. 91–99) from the PDF's vector data (dots, lines, dashes and arrows extracted with `pdftocairo -svg`, placed
+on the axes by the labels' positions) and on the pages rendered at 200 and 300 dpi.
+
+Indices: the paper writes $\pi^{C_2}_{s,c}$ with stem $s$ and coweight $c$, the number of trivial representations, and
+"$p+q\sigma$ is expressed in our convention as $(p+q,p)$" (§2, p. 6), so its $(s,c)$ is the atlas's $(s,w)$ with $w=s-c$ and
+$c$ the Milnor–Witt degree $m$. Check: read this way, its charts give in stems $0\le s\le11$ and coweights $-1\le c\le7$ the
+2-primary part of every value of Araki–Iriye in Dugger–Isaksen's Table 1 (orders at all 108 cells, group structure wherever
+Araki–Iriye's value is written out), with the classical summand $\pi^s_c$ supplied by the ρ-periodic arrows.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Guillou–Isaksen (arXiv 2404.14627v1) | Abstract; §1 (pp. 2–3) | the 2-primary groups $\pi^{C_2}_{s,c}$ for $0\le s\le25$, $-1\le c\le7$; "we are computing the homotopy groups of the 2-completed $C_2$-equivariant sphere spectrum" | `gi_c2_stable_stems` |
+| GI v1 | §1.3 (p. 5); §14.5 and Figure 14.5 (pp. 64, 91–99) | the $E_\infty$-page by coweight; the groups "can be read from these charts in the usual way"; key: dots $\mathbb{F}_2$, vertical $h_0$, slope 1 $h_1$, horizontal ρ, arrows infinite ρ-multiplication, dashed lines hidden ρ-, $h$-, η-extensions | `gi_c2_stable_stems` |
+| GI v1 | §2 (pp. 6–7), items (20), (23) | indexing $(s,c)$, $p+q\sigma\mapsto(p+q,p)$; equivariant and classical groups completed at 2 | `GuillouIsaksen2024`, `gi_c2_stable_stems` |
+| GI v1 | §12 (p. 52); Theorem 12.6, Table 12.1 (pp. 54–55) | $h=2+\rho\eta$, detected by $h_0$; all hidden ρ-extensions in stems $<26$, coweights $-1$ to $7$ | `gi_c2_stable_stems` (sketch) |
+| GI v1 | Theorem 13.1, Table 13.1 and proof (p. 57); Theorem 13.11, Table 13.2 (p. 58) | all hidden $h$-extensions (stems $<26$) and η-extensions (sources in stems $<25$); $\rho\cdot h=0$, $h\cdot\eta=0$ | `gi_c2_stable_stems` (sketch) |
+
+The six cells: coweight 4, stems 12, 13 and coweight 2, stems 12, 13 have no dots ($0$); coweight 3, stem 12 has dots in
+filtration 5, 7, 8 with $2x=-\rho\eta x$ along the hidden ρ-extension $(13,6,3)\to(12,7,3)$ of Table 12.1 and the ρ-line from
+$(13,8,3)$ ($\mathbb{Z}/8$); coweight 3, stem 13 has dots in filtration 5, 6, 8 ($\mathbb{Z}/8$); coweight 4, stem 14 has two dots, filtration 2 and 4,
+with no $h$-, η- or ρη-extension between them ($(\mathbb{Z}/2)^2$). The atlas's own step is the reading of the groups (2 from
+$h-\rho\eta$), stated in the table's sketch.
+
+Not entered from Guillou–Isaksen here: the cells outside the atlas's current grid (package D-10 widens it); the underlying map
+$\pi^{C_2}_{s,c}\to\pi^{\mathrm{cl}}_s$ (§12, Figure 14.6: values on elements, no cell-wise property stated); the periodicity of
+Bredon and Landweber (Theorems 3.9, 3.10, Proposition 3.11, quoted, not proved there; no rule kind for a periodicity); the
+η-periodic groups (Proposition 8.1; no η-periodic atlas); the Mahowald invariant of $8\sigma$ (§1, an element); Conjecture 7.14
+(about Bockstein differentials); the computations in coweights $-9$ to $-2$ (Figure 14.4), which repeat Araki–Iriye's values
+already in the atlas.

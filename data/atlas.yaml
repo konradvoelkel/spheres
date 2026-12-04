@@ -1498,6 +1498,17 @@ references:
     doi: 10.2140/agt.2017.17.1059
     note: >-
       Read as arXiv v2 (20 Mar 2017); journal data from the arXiv record, the published version was not checked. Its $\pi_{s,w}(k)=\mathcal{SH}_k(\Sigma^{s,w}\mathbb{1},\mathbb{1})$ (p. 1) is the atlas's $\pi_{s,w}(\mathbb{1})$, so $\pi_{n,0}$ is the weight-$0$ cell $s=n$; $\hat G$ is the $2$-completion (§7.4, p. 25) and $G[p^{-1}]$ inverts the characteristic $p$ of $\mathbb{F}_q$, $q=p^\nu$. The results over $\mathbb{F}_q$ assume Morel's stable connectivity theorem for $\mathbb{F}_q$ (Remark 1.4, p. 3), since proved (Hogadi–Kulkarni; Druzhinin).
+  - id: GuillouIsaksen2024
+    type: preprint
+    authors: [Bertrand J. Guillou, Daniel C. Isaksen]
+    title: $C_2$-equivariant stable stems
+    year: 2024
+    arxiv: '2404.14627'
+    note: >-
+      Read as arXiv v1 (22 Apr 2024), the only version; arXiv lists no journal reference and a published version was
+      not checked. Indexed by stem $s$ and coweight $c$, the number of trivial representations: $p+q\sigma$ is
+      $(p+q,p)$, so its $\pi^{C_2}_{s,c}$ is the atlas's $\pi^{C_2}_{s,w}$ with $w=s-c$. All groups are those of the
+      2-completed $C_2$-equivariant sphere (§1, p. 2; §2 (20), p. 7).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4613,6 +4624,52 @@ tables:
       - {source: {s: 2, w: 1}, value: {latex: '\KM_1/24\oplus\mathbb{Z}/2', plain: 'K^M_1/24 + Z/2'}}
       - {source: {s: 3, w: 2}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
     localization: {kind: inversion, at: char}
+  - id: gi_c2_stable_stems
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      The groups $\pi^{C_2}_{s,w}$ of the **2-completed** $C_2$-equivariant sphere at the six cells
+      $(s,w)=(12,8),(13,9),(12,9),(13,10),(12,10),(14,10)$, that is stems $12\leq s\leq14$ in coweight $s-w=2,3,4$, read
+      from Guillou–Isaksen's Adams charts. These are not the integral groups: odd torsion is invisible here, and a
+      $\mathbb{Z}$ would appear as $\mathbb{Z}^\wedge_2$. Araki–Iriye's integral values for $s=12,13$ were announced without
+      proof (Dugger–Isaksen, Table 1); their 2-primary parts agree with these.
+    sketch: >-
+      Guillou and Isaksen compute the $E_\infty$-page of the $C_2$-equivariant Adams spectral sequence, sorted by
+      coweight, and say the groups can be read from these charts "in the usual way". The atlas reads them: one copy of
+      $\mathbb{F}_2$ per dot, and a ρ-periodic class (an arrow) contributes all its ρ-multiples. Multiplication by 2
+      follows from $h=2+\rho\eta$, so $2x=hx-\rho\eta x$, with the drawn $h_0$-, $h_1$- and ρ-lines and the hidden
+      ρ-, $h$- and η-extensions, which the paper lists completely in this range. Read the same way, every group in
+      stems $0\leq s\leq11$, coweights $-1\leq c\leq7$, agrees with the 2-primary part of Araki–Iriye's value
+      (`araki_iriye_low_stems`, `araki_iriye_more_stems`).
+    techniques: []
+    citations:
+      - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99)', note: 'the E∞-page in coweights −1 to 7, stems ≤ 30; key in §14.5 (p. 64)'}
+      - {ref: GuillouIsaksen2024, locator: '§1, p. 3; §1.3, p. 5', note: 'the groups are determined for s ≤ 25 and −1 ≤ c ≤ 7; they "can be read from these charts in the usual way"'}
+      - {ref: GuillouIsaksen2024, locator: '§12, p. 52; Theorem 12.6 and Table 12.1 (pp. 54–55)', note: 'h = 2 + ρη, detected by h₀; all hidden ρ-extensions for s < 26, −1 ≤ c ≤ 7'}
+      - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 58)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
+      - {ref: GuillouIsaksen2024, locator: '§1, p. 2; §2, pp. 6–7', note: 'everything is 2-completed; indexing by stem and coweight'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Values of the 2-completed sphere, not integral groups. The charts were read from the PDF's vector data and the
+        rendered pages (300 dpi); the group structure is the atlas's reading (sketch), checked against Araki–Iriye in
+        stems ≤ 11.
+    added: '2026-12-04'
+    cells:
+      - {source: {s: 12, w: 8}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 12'}
+      - {source: {s: 13, w: 9}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 13'}
+      - {source: {s: 12, w: 9}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}, note: '2-completed; Figure 14.5, coweight 3, stem 12'}
+      - {source: {s: 13, w: 10}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}, note: '2-completed; Figure 14.5, coweight 3, stem 13'}
+      - {source: {s: 12, w: 10}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 2, stem 12'}
+      - {source: {s: 14, w: 10}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 4, stem 14'}
+    localization: {kind: completion, at: 2}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
