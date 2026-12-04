@@ -16,6 +16,7 @@ from .lean import FOLDER
 from .model import (
     Atlas,
     Candidate,
+    bounds_texts,
     levels_of,
     proved_props,
     same_localization,
@@ -586,6 +587,8 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 (("value", key), tx)
                 for tx in template_exprs((f.get("value") or {}).get(key, ""))
             ]
+        for bp, text in bounds_texts(f.get("value") or {}):
+            exprs += [(("value", *bp), tx) for tx in template_exprs(text)]
         for where, src in exprs:
             try:
                 compile_expr(src, names)

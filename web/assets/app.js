@@ -447,6 +447,11 @@ function initGrid(D) {
       row("Verification", v.vf.replace("_", " "));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
+      if (v.bd) {
+        const [cs, ss, note] = v.bd;
+        const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
+        row("Known", parts.join("; ") + (note ? ` — ${note}` : ""), true);
+      }
     } else {
       row("Value", "nothing catalogued in this atlas yet");
     }

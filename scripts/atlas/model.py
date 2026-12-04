@@ -72,6 +72,40 @@ def template_exprs(text: str) -> list[str]:
     return TEMPLATE.findall(text or "")
 
 
+BOUND_KEYS = ("contains", "surjects_onto")
+
+
+def bounds_texts(
+    value: dict[str, Any],
+) -> list[tuple[tuple[str | int, ...], str]]:
+    """The texts of a value's bounds with their paths inside `value` (templates may be among them)."""
+    b = value.get("bounds") or {}
+    out: list[tuple[tuple[str | int, ...], str]] = [
+        (("bounds", k, i), str(x))
+        for k in BOUND_KEYS
+        for i, x in enumerate(b.get(k) or [])
+    ]
+    if b.get("note"):
+        out.append((("bounds", "note"), str(b["note"])))
+    return out
+
+
+def fill_bounds(
+    bounds: dict[str, Any] | None, env: dict[str, int]
+) -> dict[str, Any] | None:
+    """A family's bounds at one cell: every @{expr} evaluated (SPEC §2.3.1)."""
+    if not bounds:
+        return None
+    out: dict[str, Any] = {
+        k: [fill_template(str(x), env) for x in bounds.get(k) or []]
+        for k in BOUND_KEYS
+        if bounds.get(k)
+    }
+    if bounds.get("note"):
+        out["note"] = fill_template(str(bounds["note"]), env)
+    return out
+
+
 @deal.pre(lambda order, *vals: bool(vals) and all(v in order for v in vals))
 @deal.ensure(
     lambda order, *vals, result: all(
@@ -173,6 +207,8 @@ class Candidate:
     term: T.Term | None = field(default=None, compare=False)
     # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
     localization: dict[str, Any] | None = None
+    # what is known of an open value (contains, surjects_onto, note), templates filled (SPEC §2.3.1)
+    bounds: dict[str, Any] | None = None
 
     @property
     def key(self) -> tuple[Any, ...]:
@@ -345,6 +381,7 @@ class Atlas:
             "sheaf": None,
             "n": None,
             "term": concrete,
+            "bounds": fill_bounds(value.get("bounds"), env),
         }
 
     def plain_term(self, plain: str) -> T.Term | None:
@@ -499,6 +536,7 @@ class Atlas:
             hypotheses=item["base"].get("requires", []) or [],
             note=note,
             localization=self.localization(item),
+            bounds=rv.get("bounds"),
         )
 
     def entry_candidate(self, e: dict[str, Any]) -> Candidate:

@@ -464,6 +464,10 @@ function explorerBody(a, pg, isIndex, home = false) {
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+          // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
+          ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
       }
@@ -637,11 +641,14 @@ function valueBlock(it, rendered) {
     out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
   }
   if (v.generators?.length) out += `<p>Generators: ${v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ")}</p>`;
-  if (v.bounds) {
-    const b = v.bounds;
-    out += `<p>Known: ${[...(b.contains || []).map((x) => `contains ${tex(x, false, it.id)}`), ...(b.surjects_onto || []).map((x) => `surjects onto ${tex(x, false, it.id)}`)].join("; ")}${b.note ? ` — ${inline(b.note, it.id)}` : ""}</p>`;
-  }
+  if (v.bounds) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
   return out;
+}
+/** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
+function boundsHtml(b, where, template = false) {
+  const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
+  return [...(b.contains || []).map((x) => `contains ${f(x)}`), ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)].join("; ") +
+    (b.note ? ` — ${template ? esc(b.note) : inline(b.note, where)}` : "");
 }
 function baseFacts(it) {
   const req = it.base.requires || [];
@@ -752,7 +759,7 @@ for (const f of B.families) {
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
-<dt>Base</dt><dd>${baseFacts(f)}</dd>${verifNote(f)}</dl>
+<dt>Base</dt><dd>${baseFacts(f)}</dd>${f.value.bounds ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)} <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span></dd>` : ""}${verifNote(f)}</dl>
 <h2>Statement</h2><p>${inline(f.statement, f.id)}</p>${f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}
 <h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>${Object.entries(byPage).map(([pk, cs]) =>
@@ -774,7 +781,7 @@ ${actions(t, false)}
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
 <h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
-    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });

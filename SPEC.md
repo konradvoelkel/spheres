@@ -237,6 +237,34 @@ $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landwe
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
 $4\mid n$). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
 
+#### 2.3.1 Templated bounds (2026-12-04)
+
+A family's `value.bounds` (`contains`, `surjects_onto`, `note`) may hold `@{expr}` templates in its parameters, like
+`value.latex`; they are evaluated per cell, so an open family can say what is known on every cell (Adams, J(X) IV:
+the image of $J$ in the stems $8s-1$):
+
+```yaml
+- id: adams_im_j_8s_minus_1
+  atlas: classical_stable
+  params: [s]
+  where: s >= 1
+  source: {k: '8*s - 1'}
+  base: {id: integral}
+  level: sections
+  status: open_unknown
+  value:
+    latex: '?'
+    plain: '?'
+    bounds:
+      contains: ['\mathbb{Z}/@{adams_m(8*s - 1)}']
+      note: 'the image of $J$, of order $m(@{4*s})$'
+  ...
+```
+
+The validator compiles every template (E050); a function outside its domain on a cell of the window fails the
+expansion (E050). Every candidate carries its bounds (entries and table cells as written, family cells filled); the
+drawer shows them as "Known", the family page shows the templates, a table page the bounds of each cell.
+
 ### 2.4 Rules (derived cells)
 
 Rules are like families but state *relations* rather than values:
