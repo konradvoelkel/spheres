@@ -430,6 +430,8 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   // the placeholder of the C₂-equivariant stable stems: its group structure folded in, its items linked to their Lean sections
   const row = page.locator("#ph-C2StablePi");
   await expect(row).toContainText("C2StablePi.group");
+  // past a few items the list folds into a <details> ("n items"): open it first
+  if (await row.locator("details.lean").count()) await row.locator("details.lean summary").first().click();
   await row.locator('a[href$="#lean"]').first().click();
   await expect(page).toHaveURL(/\/c2-stable\/t\/[^/]+\/#lean$/);
   await expect(page.locator("h2#lean + dl.facts")).toContainText("C2StablePi");
