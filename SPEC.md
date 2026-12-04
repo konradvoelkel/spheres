@@ -573,6 +573,10 @@ Wilson–Østvær), more bases and stems.
   $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable $m\in[-1,4]$,
   $w\in[-5,6]$; $C_2$ stable $m\in[-3,4]$, $w\in[-6,10]$; classical unstable and étale $n\le10$, $k\in[-1,13]$;
   classical stable $k\in[-1,21]$. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
+- The boundary of the known stays visible (Konrad, 2026-12-04): `display` is the minimum window. If the last
+  column (stem $k$ of the classical and étale atlases, Milnor–Witt stem $m$ of the stable motivic and $C_2$ atlases) has no
+  cell without a value, `build_browser_data` widens the window to the first column that has one (looking at most 120
+  columns further). The validator's E032 still uses `display`.
 - Titles may contain `$math$`; HTML renders it, `<title>` and the drawer get a Unicode rendering.
 - Rule pages live at `/r/<id>/`; families at `/f/<id>/`; entries at `/e/<id>/`.
 - The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)

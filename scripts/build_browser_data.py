@@ -10,6 +10,7 @@ build/atlas.json (the downloadable dataset).
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import subprocess
 import sys
@@ -448,6 +449,80 @@ def build(
     }
 
 
+# Every grid shows where the known values end (Konrad, 2026-12-04: "at least one column that stays
+# empty"). If the last column of a window has no open cell, the window grows to the first column that
+# has one, looking at most FIT_MAX columns further. Only the bundle grows; `display` in the data stays
+# the minimum, and the validator's E032 still uses it. Paged unstable atlases have open pages anyway.
+FIT_AXIS: dict[str, tuple[str, str]] = {
+    "classical_unstable": ("k_max", "k"),
+    "etale": ("k_max", "k"),
+    "classical_stable": ("k_max", "k"),
+    "motivic_stable": ("m_max", "m"),
+    "c2_stable": ("m_max", "m"),
+}
+FIT_MAX = 120
+
+
+def open_columns(
+    bundle: dict[str, Any], atlas_id: str, coord: str
+) -> dict[int, bool]:
+    """Column -> whether it has a cell with no candidate at all, for one atlas of a bundle."""
+    cols: dict[int, bool] = {}
+    for a in bundle["atlases"]:
+        if a["id"] != atlas_id:
+            continue
+        for pg in a["pages"]:
+            for c in pg["cells"]:
+                x = c["coords"][coord]
+                cols[x] = cols.get(x, False) or not c["cands"]
+    return cols
+
+
+def first_open_column(cols: dict[int, bool], last: int, limit: int) -> int:
+    """The window's new last column: `last` if it has an open cell, else the first column after it
+    that has one, else `last + limit`."""
+    if cols.get(last, True):
+        return last
+    return next(
+        (x for x in range(last + 1, last + limit + 1) if cols.get(x, True)),
+        last + limit,
+    )
+
+
+def fit_windows(
+    plain: dict[str, Any], audit: dict[str, Any] | None
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[int, int]]]:
+    """Build the bundle; widen windows whose last column is full (one probe build, one final)."""
+    bundle = build(plain, audit)
+    need = []
+    for a in plain["atlases"]:
+        ax = FIT_AXIS.get(a["kind"])
+        if ax:
+            key, coord = ax
+            last = a["display"].get(key, 0)
+            if not open_columns(bundle, a["id"], coord).get(last, True):
+                need.append(a["id"])
+    if not need:
+        return bundle, plain, {}
+    probe = copy.deepcopy(plain)
+    for a in probe["atlases"]:
+        if a["id"] in need:
+            a["display"][FIT_AXIS[a["kind"]][0]] += FIT_MAX
+    pb = build(probe, audit)
+    out = copy.deepcopy(plain)
+    grown: dict[str, tuple[int, int]] = {}
+    for a in out["atlases"]:
+        if a["id"] in need:
+            key, coord = FIT_AXIS[a["kind"]]
+            last = a["display"][key]
+            new = first_open_column(
+                open_columns(pb, a["id"], coord), last, FIT_MAX
+            )
+            a["display"][key] = new
+            grown[a["id"]] = (last, new)
+    return build(out, audit), out, grown
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="compile the atlas into the browser bundle"
@@ -474,7 +549,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.lean_audit and args.lean_audit.is_file()
         else None
     )
-    bundle = build(plain, audit)
+    bundle, plain, grown = fit_windows(plain, audit)
+    for aid, (old, new) in grown.items():
+        print(
+            f"build_browser_data: {aid}: window widened to {new} (column {old} was full)"
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
         json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=1) + "\n",
