@@ -25,7 +25,9 @@ BY_KEY = {s["key"]: s for s in REP["statements"]}
 
 
 def test_the_parser_sees_every_axiom_of_core() -> None:
-    axioms = re.findall(r"^axiom ([\w.']+)", CORE, re.M)
+    axioms = re.findall(
+        r"^axiom ([\w']+(?:\.[\w']+)*)", CORE, re.M
+    )  # a universe list .{u, v} is not part of the name
     assert [p.name for p in PHS] == axioms
     assert (
         "C2Pi" in axioms

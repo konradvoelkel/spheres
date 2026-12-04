@@ -24,7 +24,7 @@ from . import lean as L
 from .domain import Domain
 
 _AXIOM = re.compile(
-    r"/--\s*(?P<doc>(?:(?!-/).)*?)\s*-/\s*\naxiom\s+(?P<name>[\w.']+)(?P<sig>[^\n]*)",
+    r"/--\s*(?P<doc>(?:(?!-/).)*?)\s*-/\s*\naxiom\s+(?P<name>[\w']+(?:\.[\w']+)*)(?:\.\{[^}\n]*\})?(?P<sig>[^\n]*)",
     re.S,
 )
 _SECTION = re.compile(r"^/-!\s*##\s*(?P<title>.*?)\s*-/", re.M)
