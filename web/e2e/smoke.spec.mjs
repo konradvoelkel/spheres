@@ -111,8 +111,8 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
 
 test("a cell with nothing catalogued can still be opened", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
-  await page.goto("/classical-stable/");
-  const cell = page.getByRole("button", { name: /^k = 20\b.*: nothing catalogued here/ });
+  await page.goto("/c2-unstable/");                                               // the classical windows are full now
+  const cell = page.getByRole("button", { name: /: nothing catalogued here/ }).first();
   await expect(cell).toBeVisible();
   await cell.click();
   const d = page.locator("#drawer");

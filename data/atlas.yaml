@@ -915,6 +915,20 @@ references:
       and its $\pi^{\mathbb{A}^1}_{i+j\alpha}$ is the atlas's $\pi_{i+j,j}$; the paper follows the notation of
       Asok–Wickelgren–Williams 2017 without restating it, and the translation was checked against its use of Morel's
       $\pi_{5+j\alpha}(S^{5+6\alpha})\cong\KMW_{6-j}$ (p. 18).
+  - id: IsaksenWangXu2020PNAS
+    type: article
+    authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
+    title: Stable homotopy groups of spheres
+    year: 2020
+    venue: Proceedings of the National Academy of Sciences
+    volume: '117'
+    pages: 24757–24763
+    arxiv: '2001.04247'
+    doi: 10.1073/pnas.2012335117
+    note: >-
+      Read as arXiv v1 (January 2020); page numbers are those of that version. Table 1 lists $\pi_k$ for
+      $k\leq90$ as a sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic
+      part.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2269,6 +2283,26 @@ tables:
       - {source: {s: 4, w: 7}, value: {latex: '0', plain: '0'}}
       - {source: {s: 5, w: 8}, value: {latex: '0', plain: '0'}}
       - {source: {s: 6, w: 9}, value: {latex: '0', plain: '0'}}
+  - id: iwx_stable_stems_20_21
+    atlas: classical_stable
+    title: Stable stems 20 and 21, after Isaksen–Wang–Xu
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi^s_{20}\cong\mathbb{Z}/24$ and $\pi^s_{21}\cong(\mathbb{Z}/2)^2$, read off Table 1 of Isaksen–Wang–Xu
+      (all primes). First computed by Mimura–Toda (1963, stem 20) and Mimura (1965, stem 21), which were not
+      read here.
+    techniques: []
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, p. 3 (arXiv v1)', note: 'rows 20 and 21: 2-primary v₁-torsion 8 and 2², odd-primary v₁-torsion 3 and 0, v₁-periodic part 0'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image; row 19 of the same table (2 ⊕ 8·3·11) agrees with the atlas''s Z/264 ⊕ Z/2'}
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 20}, value: {latex: '\mathbb{Z}/24', plain: Z/24}, note: 'Table 1: Z/8 (2-primary v₁-torsion) ⊕ Z/3 (odd-primary v₁-torsion)'}
+      - {source: {k: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 'Table 1: (Z/2)² (2-primary v₁-torsion)'}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

@@ -211,4 +211,24 @@ theorem toda_stable_stems.k9 :
   sorry
 -- ATLAS-STUB-END: toda_stable_stems.k9
 
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_21.k20  sha256:e159a3139fb1abaf
+/-- Atlas table cell `iwx_stable_stems_20_21.k20`: Stable stems 20 and 21, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_21/ -/
+theorem iwx_stable_stems_20_21.k20 :
+    Nonempty (StableStem 20 ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_21.k20
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_21.k21  sha256:3e696dd4921e3632
+/-- Atlas table cell `iwx_stable_stems_20_21.k21`: Stable stems 20 and 21, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_21/ -/
+theorem iwx_stable_stems_20_21.k21 :
+    Nonempty (StableStem 21 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_21.k21
+
 end MotivicAtlas.ClassicalStable

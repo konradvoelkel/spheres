@@ -271,3 +271,11 @@ Read in Morel's manuscript, the version with the atlas's "ms" numbering (Theorem
 | the same | §2.3, sequence (2.8) (p. 94) | for an abelian sheaf M and X smooth, M_{-1}(X) is the cokernel of the split injection M(X) → M(𝔾ₘ × X) | `simplicial_circle_contracted`, `gm_pi_1_1`, `gm_higher_contractions` |
 
 The atlas's own steps, recorded in each item's verification note: S¹ₛ ≃ K(ℤ, 1) and ℤ is strictly A¹-invariant; 𝔾ₘ is A¹-invariant on smooth schemes; the units of 𝒪(X)[t, t⁻¹] for X smooth connected are u·tⁿ, so (𝔾ₘ)₋₁ = ℤ; the contraction of a constant sheaf is zero; a pointed map from a simplicially connected space to a discrete one is constant. The contraction isomorphism π_{s+b,b}(B) ≅ π_s(B)_{-b} is ms Theorem 5.13, already in the log.
+
+## Log, 2026-12-04 (Claude, stable stems 20 and 21)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Isaksen–Wang–Xu, *Stable homotopy groups of spheres*, PNAS 117 (2020), arXiv 2001.04247v1 | Theorem 2.1 and Table 1, p. 3 | Table 1 gives π_k for k ≤ 90 in three columns; row 20: 8, 3, 0; row 21: 2², 0, 0 | `iwx_stable_stems_20_21` |
+
+Bibliographic data checked against Crossref (DOI 10.1073/pnas.2012335117) on 2026-12-04. The first computations, Mimura–Toda 1963 (stem 20) and Mimura 1965 (stem 21), are named in the table's statement as original attributions and were not read.
