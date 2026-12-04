@@ -3,6 +3,7 @@
 ## 2026-12-04 (later)
 
 - DNS for `spheres.konradvoelkel.com` live: A, AAAA and the Fastmail MX pair, applied from the server repo.
+- Server role `spheres` applied: HTTPS, strict CSP, `noindex`; docroot empty until the first deploy.
 
 ## 2026-12-04
 

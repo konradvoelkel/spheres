@@ -17,6 +17,6 @@
 
 ## Not done / not checked
 
-- DNS for `spheres.konradvoelkel.com` (A, AAAA, MX) is live since 2026-12-04. The server role `spheres` is not applied and nothing is deployed.
+- DNS (A, AAAA, MX) and the server role `spheres` are live since 2026-12-04: HTTPS with a Let's Encrypt certificate, CSP, `noindex`. The docroot is still empty; nothing is deployed.
 - The Impressum uses the postal address of the sibling sites; Konrad to confirm it for this site.
 - See `TODO.md` for open work.

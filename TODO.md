@@ -6,7 +6,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 - [ ] Review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Confirm the Impressum postal address (copied from the sibling sites).
-- [ ] Go-ahead for the role `spheres` (`docs/server/0002-…patch`, server TODO B56), then for the first deploy.
+- [ ] Go-ahead for the first deploy (`DRY_RUN=1 site/deploy.sh` first; server TODO B56).
 
 ## Data
 
