@@ -17,6 +17,6 @@
 
 ## Not done / not checked
 
-- Nothing is deployed; the `spheres` DNS records and server role do not exist yet.
+- DNS for `spheres.konradvoelkel.com` (A, AAAA, MX) is live since 2026-12-04. The server role `spheres` is not applied and nothing is deployed.
 - The Impressum uses the postal address of the sibling sites; Konrad to confirm it for this site.
 - See `TODO.md` for open work.

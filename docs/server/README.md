@@ -1,4 +1,6 @@
-# Server change for spheres.konradvoelkel.com (proposed, not applied)
+# Server change for spheres.konradvoelkel.com
+
+**Patch 0001 (DNS) is applied** (server `6556069`, live 2026-12-04, Konrad's go-ahead). Patch 0002 (role) is not.
 
 Two patches against `~/files/work/server`, made in a throwaway clone on 2026-12-04 from its commit
 `7fbd5cd`. Both pass `git apply --check` against the live checkout and the clone passed the server

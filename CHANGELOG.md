@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (later)
+
+- DNS for `spheres.konradvoelkel.com` live: A, AAAA and the Fastmail MX pair, applied from the server repo.
+
 ## 2026-12-04
 
 - Specification v0.2 (`SPEC.md`) with the decisions of the day.
