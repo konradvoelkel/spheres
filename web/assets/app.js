@@ -447,6 +447,7 @@ function initGrid(D) {
       row("Verification", v.vf.replace("_", " "));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
+      if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.bd) {
         const [cs, ss, note] = v.bd;
         const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];

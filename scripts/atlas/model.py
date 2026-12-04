@@ -209,6 +209,8 @@ class Candidate:
     localization: dict[str, Any] | None = None
     # what is known of an open value (contains, surjects_onto, note), templates filled (SPEC §2.3.1)
     bounds: dict[str, Any] | None = None
+    # a table cell's own sources, where they differ from the table's (SPEC §13.10)
+    citations: list[dict[str, Any]] | None = None
 
     @property
     def key(self) -> tuple[Any, ...]:
@@ -222,8 +224,9 @@ class Candidate:
         d = asdict(self)
         d.pop("specificity", None)
         d.pop("term", None)
-        if d.get("bounds") is None:
-            d.pop("bounds", None)
+        for k in ("bounds", "citations"):
+            if d.get(k) is None:
+                d.pop(k, None)
         return d
 
 
@@ -514,6 +517,7 @@ class Atlas:
         app: dict[str, int],
         via: str | None = None,
         note: str | None = None,
+        citations: list[dict[str, Any]] | None = None,
     ) -> Candidate:
         return Candidate(
             atlas=atlas_id,
@@ -539,6 +543,7 @@ class Atlas:
             note=note,
             localization=self.localization(item),
             bounds=rv.get("bounds"),
+            citations=citations,
         )
 
     def entry_candidate(self, e: dict[str, Any]) -> Candidate:
@@ -573,6 +578,7 @@ class Atlas:
                     rv,
                     app,
                     note=c.get("note"),
+                    citations=c.get("citations"),
                 )
             )
         return out

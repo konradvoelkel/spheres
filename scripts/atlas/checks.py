@@ -55,6 +55,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_implications(A, plain)
     out += check_maps_agree(A)
     out += check_map_constraints(A, plain)
+    out += check_citation_roles(plain)
     if not any(f.severity == "error" for f in out):
         # SPEC §15.3: building raises if the validator missed something
         out += check_lean_statements(domain.build(plain), plain)
@@ -489,6 +490,10 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                         )
                     )
             out += _citations(A, it.get("citations"), P)
+            for j, c in enumerate(
+                it.get("cells", []) if key == "tables" else []
+            ):
+                out += _citations(A, c.get("citations"), P + ("cells", j))
             out += _verification(
                 it.get("verification") or {}, P + ("verification",)
             )
@@ -1178,6 +1183,64 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                             P + ("value",),
                         )
                     )
+    return out
+
+
+def _all_citations(
+    d: dict[str, Any],
+) -> Iterator[tuple[Path, dict[str, Any], list[Any]]]:
+    """(path of the citations list, its item, the list) for every list of citations an item has:
+    its own, its implications', its table cells'."""
+    for key in (*ITEM_LISTS, "map_rules", "notes"):
+        for i, it in _items(d, key):
+            yield (key, i, "citations"), it, it.get("citations") or []
+            for j, im in enumerate(it.get("implications") or []):
+                yield (
+                    (key, i, "implications", j, "citations"),
+                    it,
+                    im.get("citations") or [],
+                )
+            for j, c in enumerate(
+                it.get("cells") or [] if key == "tables" else []
+            ):
+                yield (
+                    (key, i, "cells", j, "citations"),
+                    it,
+                    c.get("citations") or [],
+                )
+
+
+def check_citation_roles(d: dict[str, Any]) -> list[Finding]:
+    """SPEC §13.10. E088: a citation marked both `transcribed_from` and `second_hand` (the source
+    the values were read off has been read). E089: an item at `citation_checked` whose own
+    citations are all second hand (an attribution taken at second hand never raises the level)."""
+    out: list[Finding] = []
+    for P, it, cits in _all_citations(d):
+        for j, c in enumerate(cits):
+            if c.get("second_hand") and c.get("role") == "transcribed_from":
+                out.append(
+                    Finding(
+                        "E088",
+                        f"{c.get('ref')!r} is what the values were transcribed from, "
+                        "so it was read: not second hand",
+                        P + (j,),
+                    )
+                )
+        if (
+            P[-1] == "citations"
+            and len(P) == 3
+            and (it.get("verification") or {}).get("level")
+            == "citation_checked"
+            and cits
+            and all(c.get("second_hand") for c in cits)
+        ):
+            out.append(
+                Finding(
+                    "E089",
+                    "citation_checked, but every citation is second hand",
+                    P[:2] + ("verification", "level"),
+                )
+            )
     return out
 
 

@@ -376,6 +376,18 @@ def m_w086(d: dict[str, Any]) -> None:
     stable_cell(d, 1, "Z/2", "\\mathbb{Z}/2")
 
 
+def m_e088(d: dict[str, Any]) -> None:
+    # the source a table was transcribed from, said to be second hand
+    d["tables"][0]["citations"][0].update(
+        {"role": "transcribed_from", "second_hand": True}
+    )
+
+
+def m_e089(d: dict[str, Any]) -> None:
+    # citation_checked on a second-hand attribution alone
+    d["tables"][0]["citations"][0]["second_hand"] = True
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [

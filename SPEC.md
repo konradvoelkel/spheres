@@ -884,8 +884,33 @@ So a table (and, where the attribution differs, a single cell) carries several c
 the source the values were **transcribed from** (read at its locator; this is what `citation_checked` refers to),
 the **original** computation or proof (read there when it can be obtained; otherwise recorded with the source and
 locator that gives the attribution), and optionally an **exposition** or a later **confirmation**. An attribution
-taken at second hand says so; it never raises the verification level. Design and implementation: not yet built
-(TODO); the two Toda tables are the first to be brought up to it.
+taken at second hand says so; it never raises the verification level. The two Toda tables are the first to be
+brought up to it (TODO).
+
+As built (2026-12-04): every citation may carry `role` (`transcribed_from`, `original`, `exposition`,
+`confirmation`; absent: not said) and `second_hand: true` (the attribution is taken from another source, this one
+not read). A table cell may carry its own `citations` where its sources differ from the table's (the
+references and locators below show the shape only):
+
+```yaml
+- id: toda_unstable_table
+  citations:
+    - {ref: Hatcher2000, locator: 'the table of π_i(S^n)', role: transcribed_from}
+    - {ref: Toda1962, locator: 'Ch. XIV', role: original}
+  cells:
+    - source: {i: 6}
+      target: {n: 3}
+      value: {latex: '\mathbb{Z}/12', plain: Z/12}
+      citations:
+        - {ref: Serre1951, locator: 'Ch. V, Prop. 4', role: original, note: 'the 3-part'}
+        - {ref: Toda1962, locator: 'Ch. XIII', role: confirmation, second_hand: true}
+```
+
+- **E088** a citation both `transcribed_from` and `second_hand` (what the values were read off has been read).
+  **E089** an item at `citation_checked` whose own citations are all second hand. E014 for unknown references in a
+  cell's citations. The cell's citations do not change the table's verification level, which stays the table's.
+- Shown with every citation list ("(original; second hand, not read)"), in the drawer ("Sources of this cell"), in the
+  note column of the table page, and under "Cited by" on `/refs/` (as the table).
 
 ### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
 
@@ -1294,6 +1319,7 @@ map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
 rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
+E088, E089: citation roles and second-hand attributions (§13.10).
 
 ### 15.8 Order (milestones M5–M9)
 

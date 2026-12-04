@@ -34,6 +34,9 @@ Template = Mapping[
 ]  # a family's index: an integer or an expression
 
 
+ROLES = ("transcribed_from", "original", "exposition", "confirmation")
+
+
 def _inv(ok: bool, what: str) -> None:
     if not ok:
         raise deal.InvContractError(what)
@@ -74,6 +77,19 @@ class Citation:
     ref: str
     locator: str | None = None
     note: str | None = None
+    # SPEC §13.10: transcribed_from | original | exposition | confirmation; None: not said
+    role: str | None = None
+    second_hand: bool = False
+
+    def __post_init__(self) -> None:
+        _inv(
+            self.role in (None, *ROLES),
+            f"{self.ref}: unknown citation role {self.role}",
+        )
+        _inv(
+            not (self.second_hand and self.role == "transcribed_from"),
+            f"{self.ref}: the source transcribed from is read, not second hand",
+        )
 
 
 @dataclass(frozen=True)
@@ -130,6 +146,7 @@ class TableCell:
     source: Idx
     value: Value
     note: str | None
+    citations: tuple[Citation, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -278,6 +295,10 @@ class Domain:
             for c in tb.cells:
                 self._check_cell(tb.atlas, c.target, c.source, tb.id)
                 self._check_value(c.value, tb.id)
+                for ci in c.citations:
+                    _inv(
+                        ci.ref in self.references, f"{tb.id}: unknown {ci.ref}"
+                    )
         for f in self.families.values():
             k = KINDS[self.atlases[f.atlas].kind]
             _inv(
@@ -335,7 +356,14 @@ def _verification(d: Mapping[str, Any]) -> Verification:
 
 def _cites(xs: Iterable[Mapping[str, Any]] | None) -> tuple[Citation, ...]:
     return tuple(
-        Citation(c["ref"], c.get("locator"), c.get("note")) for c in xs or []
+        Citation(
+            c["ref"],
+            c.get("locator"),
+            c.get("note"),
+            c.get("role"),
+            bool(c.get("second_hand")),
+        )
+        for c in xs or []
     )
 
 
@@ -408,6 +436,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
                     _frozen(c["source"]),
                     _value(A, c["value"]),
                     c.get("note"),
+                    _cites(c.get("citations")),
                 )
                 for c in tb.get("cells") or []
             ),

@@ -224,13 +224,22 @@ function refLinks(r) {
   if (r.url) out.push(`<a href="${esc(r.url)}">link</a>`);
   return out.join(" · ");
 }
+const ROLE_LABEL = { transcribed_from: "transcribed from", original: "original", exposition: "exposition", confirmation: "confirmation" };
+/** What a citation is for, and whether it was read: "(original; second hand)". */
+const citeRole = (c) => {
+  const w = [c.role && ROLE_LABEL[c.role], c.second_hand && "second hand, not read"].filter(Boolean);
+  return w.length ? ` <span class="legend">(${esc(w.join("; "))})</span>` : "";
+};
 function citeList(cits, where) {
   if (!cits || !cits.length) return "<p>No citation.</p>";
   return `<ol class="cites">${cits.map((c) => {
     const r = refs[c.ref];
-    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
+    return `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(r))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}</li>`;
   }).join("")}</ol>`;
 }
+/** A cell's own sources on one line, for a table row and the drawer. */
+const citeInline = (cits, where) => cits.map((c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
+  `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}${c.note ? ` — ${inline(c.note, where)}` : ""}`).join("; ");
 function techList(ts) {
   if (!ts || !ts.length) return "<p>None recorded.</p>";
   return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
@@ -499,6 +508,7 @@ function explorerBody(a, pg, isIndex, home = false) {
         if (cand.via && allItems[cand.via]) used.add(cand.via);
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
+          ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
           // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
           ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
@@ -817,7 +827,7 @@ ${actions(t, false)}
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
 <h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
-    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
@@ -1029,6 +1039,7 @@ const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??=
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
   noteCite(it.citations, it.id);
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
+  (it.cells || []).forEach((c) => noteCite(c.citations, it.id));
 }
 for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
 for (const p of PROBLEMS) noteCite(p.history, p.id);
