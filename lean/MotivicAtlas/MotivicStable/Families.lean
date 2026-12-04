@@ -61,4 +61,24 @@ theorem rondigs_char2_zero_line (k : Type*) [Field k] [CharP k 2] (w : ℤ) (h :
   sorry
 -- ATLAS-STUB-END: rondigs_char2_zero_line
 
+-- ATLAS-STUB-BEGIN: rondigs_second_stem  sha256:abf8e5ea4576fdbd
+/-- Atlas family `rondigs_second_stem`: The second Milnor–Witt stem in weights $2$ and $3$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_@{4-w}/2. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_second_stem/ -/
+theorem rondigs_second_stem (k : Type*) [Field k] [CharZero k] (w : ℤ) (h : w ≥ 2 ∧ w ≤ 3) :
+    Nonempty ((StablePi k (w + 2) w).sections ≃+ ModN ((KM k (4 - w)).sections) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_second_stem
+
+-- ATLAS-STUB-BEGIN: rondigs_second_stem_vanishing  sha256:825153c7f762f4ba
+/-- Atlas family `rondigs_second_stem_vanishing`: The second Milnor–Witt stem vanishes in weight above $4$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_second_stem_vanishing/ -/
+theorem rondigs_second_stem_vanishing (k : Type*) [Field k] [CharZero k] (w : ℤ) (h : w ≥ 5) :
+    Nonempty ((StablePi k (w + 2) w).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_second_stem_vanishing
+
 end MotivicAtlas.MotivicStable

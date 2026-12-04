@@ -192,6 +192,10 @@ checked against the conventions.
 | ORØ v1 | Theorem 1.5, Example 1.6 (p. 3); proof of 1.5 (pp. 10–11) | $F$ formally real, $m>0$: $\pi_{m+n\alpha}\mathbb{1}=0$ where $\pi_{m+n\alpha}\hat{\mathbb{1}}=0$ and $\pi^{top}_m\mathbb{1}[1/2]=0$; $\pi_{18+37\alpha}\mathbb{1}=0$ (Toda), $\pi_{61+123\alpha}\mathbb{1}=0$ (Ravenel) | `oro_vanishing_real` |
 | Ormsby–Röndigs (arXiv 1906.11670v2) | Main Theorem (p. 2) | $k$ of finite cd, char $\neq2$, $-1$ a sum of four squares: $\pi_\star\eta^{-1}S\cong W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$, so $W(k)$ for $m\ge0$, $m\equiv0,3\ (4)$, else $0$; intro: comparison with $S$ "for $2n\ge\max\{3m+5,4m\}$" | `or_eta_periodic_witt` |
 | Ormsby–Röndigs v2 | Theorem 4.8, Corollary 4.9 (p. 12) | cd $k<\infty$ and $n\ge\max\{3m+5,4m\}$: $\pi_{m+n\alpha}S\cong\pi_{m+n\alpha}\eta^{-1}S$; with the other hypotheses $0$ for $m\equiv1,2$, $W(k)$ for $m\equiv0,3\ (4)$ | `or_eta_periodic_witt` |
+| Röndigs, Moore spectra (arXiv 1910.00834v1) | §2 (p. 2) | $\pi_{s+(w)}=\pi_{s+w,w}$, $\pi_{s-(\star)}=\pi_{s+(-\star)}$; $K^M_\star=K^{MW}_\star/(\eta)$, $k^M=K^M/2$ | all `rondigs_second_stem*`, `motivic_stable_pi_1_0`, `motivic_stable_pi_2_1` |
+| Röndigs 2019 v1 | Theorem 2.5 (p. 4); (2.3) and the paragraph around it (p. 5) | $\pi_{1-(\star)}f_1\mathbb{1}\cong K^{MW}_{2+\star}\{\nu\}\oplus K^{MW}\{\eta_{top}\}/(\eta\nu,2\eta_{top},\eta^2\eta_{top}-12\nu)$ ($e$ inverted); $\pi_{1+w,w}f_1\mathbb{1}\to\pi_{1+w,w}\mathbb{1}$ iso for $w>-2$; $0\to K^M_2/24\to\pi_{1,0}\mathbb{1}\to\mathbb{Z}/2\oplus K^M_1/2\to0$, split as abelian groups, not as $K^{MW}_0$-modules | `motivic_stable_pi_1_0` |
+| Röndigs 2019 v1 | Theorem 2.7 (p. 5) | $K^{MW}_{4+\star}\{\nu^2\}/(\eta\nu^2,2\nu^2)\to\pi_{2-(\star)}\mathbb{1}$ injective, iso for $\star<-1$; $\pi_{2+w,w}\mathbb{1}=0$ for $w>4$; proof sketched, details deferred to RSØ | `rondigs_second_stem`, `rondigs_second_stem_vanishing`, `motivic_stable_pi_6_4` (added citation) |
+| Röndigs 2019 v1 | Proposition 4.1 and its proof, Examples 4.3, 4.4 (p. 7) | $\pi_{2,1}\mathbb{1}\cong K^M_0\{\eta\eta_{top}\}/2\oplus K^M_1\{\nu\}/24$; $\pi_{4,2}\cong K^M_2\{\nu^2\}/2$; $\pi_{5,3}=h^{1,1}\{\nu^2\}$; $\pi_{6,4}=\mathbb{Z}/2$; over $\mathbb{R}$, $\pi_{4,2}\mathbb{1}_{\mathbb{R}}=h^{2,2}\{\nu^2\}$ with unique nonzero element $\rho^2\nu^2$ | `motivic_stable_pi_2_1`, `rondigs_second_stem` |
 Not entered from Röndigs 2026: the results over $\mathbb{Z}_{(p)}$, $p>5$ (no such base), the $\eta$-inverted sphere
 (Theorem 5.7, Corollary 5.5, Lemma 5.6; no $\eta$-periodic atlas), purity (Corollary 5.10), the statements about $\mathbf{kq}$
 and $\mathbf{kw}$ alone (§4), and Remark 5.9 (an indication, not a theorem).
@@ -204,3 +208,7 @@ proof; no atlas for them), the positive-characteristic case of Theorem 1.4 (only
 Not entered from Ormsby–Röndigs: the $\eta$-periodic sphere as such (Main Theorem, Theorems 2.x–4.7, Conjectures 4.10,
 4.11: no $\eta$-periodic atlas), positive characteristic (the comparison inverts the characteristic), and the vanishing
 for $m\equiv1,2$ as a separate rule (it lies inside `oro_vanishing_nonreal` on every base the atlas has).
+
+Not entered from Röndigs 2019: Toda brackets (Proposition 4.1), the $\mathrm{GW}$-action (Lemma 2.6), $\pi_{1,0}\mathbf{KQ}$
+(Proposition 2.4) and the Moore spectra themselves (§§3, 5, 6); $\pi_{4,2}\mathbb{1}_{\mathbb{R}}=\mathbb{Z}/2$ sits in the statement of
+`rondigs_second_stem`, because an entry over ℝ cannot yet be compared with the family's $\KM_2/2$ (W066).

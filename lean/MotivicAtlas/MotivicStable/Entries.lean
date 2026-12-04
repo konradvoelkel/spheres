@@ -55,4 +55,26 @@ theorem motivic_stable_pi_6_4 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_6_4
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0  sha256:33bd7eac010a79a5
+/-- Atlas `motivic_stable_pi_1_0`: The motivic stable group $\pi_{1,0}(\mathbb{1})$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_2/24 + Z/2 + K^M_1/2. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0/ -/
+theorem motivic_stable_pi_1_0 (k : Type*) [Field k] [CharZero k] :
+    Nonempty ((StablePi k 1 0).sections ≃+ ModN ((KM k 2).sections) 24 × ZMod 2 × ModN ((KM k 1).sections) 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_1_0
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1  sha256:dcf1ea19524ad532
+/-- Atlas `motivic_stable_pi_2_1`: The motivic stable group $\pi_{2,1}(\mathbb{1})$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: Z/2 + K^M_1/24. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_2_1/ -/
+theorem motivic_stable_pi_2_1 (k : Type*) [Field k] [CharZero k] :
+    Nonempty ((StablePi k 2 1).sections ≃+ ZMod 2 × ModN ((KM k 1).sections) 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_2_1
+
 end MotivicAtlas.MotivicStable
