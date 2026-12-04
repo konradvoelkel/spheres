@@ -830,6 +830,30 @@ async function initVoteList() {
   box.replaceChildren(sorted.length ? ol : el("p", null, kind === "confirm" ? "No confirmations yet." : "No doubts yet."));
 }
 
+// ---------- reference list: newest first (as built), alphabetical, most cited ----------
+function initRefSort() {
+  const bar = document.getElementById("ref-sort"), ol = document.getElementById("reflist");
+  if (!bar || !ol) return;
+  const alpha = (a, b) => a.dataset.alpha.localeCompare(b.dataset.alpha);
+  const by = {
+    new: (a, b) => (b.dataset.year - a.dataset.year) || alpha(a, b),
+    alpha: (a, b) => alpha(a, b) || (b.dataset.year - a.dataset.year),
+    uses: (a, b) => (b.dataset.uses - a.dataset.uses) || alpha(a, b),
+  };
+  const apply = (key) => {
+    if (!by[key]) key = "new";
+    ol.append(...[...ol.children].sort(by[key]));
+    for (const b of bar.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.sort === key));
+    const u = new URL(location.href);
+    if (key === "new") u.searchParams.delete("sort"); else u.searchParams.set("sort", key);
+    history.replaceState(null, "", u);
+  };
+  bar.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-sort]"); if (b) apply(b.dataset.sort); });
+  bar.hidden = false;
+  const k = new URLSearchParams(location.search).get("sort");
+  if (k) { apply(k); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+}
+
 // Start last: everything above (consts included) is initialized by now.
 const dataEl = document.getElementById("grid-data");
 if (dataEl) initGrid(JSON.parse(dataEl.textContent));
@@ -838,3 +862,4 @@ mountVotes(document);
 initContribute();
 initSubmissions();
 initVoteList();
+initRefSort();

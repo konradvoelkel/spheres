@@ -380,3 +380,26 @@ test("links to other atlases keep the base, and a cell's link can be copied", as
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}/motivic-unstable/?base=C#cell=3.2_6.4`);
   expect(w.errors).toEqual([]);
 });
+
+test("references: newest first, alphabetical or most cited, kept in the address", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  const col = (attr) => page.locator("#reflist > li").evaluateAll((lis, a) => lis.map((li) => li.dataset[a]), attr);
+  await page.goto("/refs/");
+  await expect(page.locator("#ref-sort")).toBeVisible();
+  const years = (await col("year")).map(Number);
+  expect(years).toEqual([...years].sort((a, b) => b - a));
+  await page.getByRole("button", { name: "alphabetical" }).click();
+  await expect(page).toHaveURL(/\/refs\/\?sort=alpha$/);
+  const names = await col("alpha");
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  await page.getByRole("button", { name: "most cited" }).click();
+  await expect(page.getByRole("button", { name: "most cited" })).toHaveAttribute("aria-pressed", "true");
+  const uses = (await col("uses")).map(Number);
+  expect(uses).toEqual([...uses].sort((a, b) => b - a));
+  await page.reload();
+  expect((await col("uses")).map(Number)).toEqual(uses);                           // the order survives a reload
+  await page.getByRole("button", { name: "newest first" }).click();
+  await expect(page).toHaveURL(/\/refs\/$/);
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});

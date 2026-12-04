@@ -841,13 +841,20 @@ for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
 }
 for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
+// Sort keys of the reference list: first author's surname (last word, accents dropped), year, number of citing items.
+// The page is built newest first; app.js re-sorts on the buttons (alphabetical, most cited).
+const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const refUses = (r) => (citedBy[r.id] || new Set()).size;
+const refsNewest = [...B.references].sort((a, b) => (b.year - a.year) || refAlpha(a).localeCompare(refAlpha(b)));
 page("/refs/", {
-  title: "References", description: "The literature cited by the atlases, with the results that cite each source.",
-  body: `<h1>References</h1><ol>${B.references.map((r) => {
+  title: "References", description: "The literature cited by the atlases, with the results that cite each source.", script: true,
+  body: `<h1>References</h1><p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
+    `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
+    `<ol id="reflist">${refsNewest.map((r) => {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
-    return `<li id="ref-${r.id}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;
+    return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
+      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;
   }).join("")}</ol>`,
 });
 
