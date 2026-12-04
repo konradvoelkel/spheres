@@ -447,27 +447,31 @@ vocabularies:
     - id: equivariant_obstruction_theory
       label: Equivariant obstruction theory
       category: obstruction
-      references: [BlaszczykMarzantowiczSingh2017]
+      references: [tomDieck1987, BlaszczykMarzantowiczSingh2017]
       summary:
         text: For a finite $G$-complex $X$ and a $G$-space $Y$, maps $X\to Y$ are built and compared one orbit type at a time. On the part of $X$ with isotropy $H$ the problem is a free one for the Weyl group $WH$, from $X^H$ into $Y^H$, and ordinary obstruction theory applies. So if every fixed-point space $Y^H$ is connected beyond the dimension of $X^H/WH$, all $G$-maps $X\to Y$ are $G$-homotopic. For representation spheres this makes $[S^V,S^W]^G$ vanish when $V^H$ is smaller than $W^H$ for every isotropy group $H$.
         citations:
+          - ref: tomDieck1987
+            locator: II (2.5), (2.6) (pp. 106–107); II (3.15) (p. 119)
           - ref: BlaszczykMarzantowiczSingh2017
             locator: Theorems 3.1, 3.2 and the proof of 3.2 (v2, pp. 3–4)
         verification:
           level: citation_checked
           by: claude-opus-5-5
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1704.01656v2. The last sentence is the atlas's application (rule c2_unstable_vanishing).
+          note: Written by Claude from the cited passages, read 2026-12-04 in tom Dieck's book (scan, rendered pages) and arXiv 1704.01656v2. The last sentence is the atlas's application (rule c2_unstable_vanishing).
     - id: equivariant_freudenthal
       label: Equivariant Freudenthal suspension
       category: comparison
       description: Connectivity of the unit $Y\to\Omega^V\Sigma^VY$ on every fixed point space, and the range where $\Sigma^V$ is bijective on $G$-homotopy classes.
-      references: [May1996, Yavuz2024, Szymik2007]
+      references: [May1996, tomDieck1987, Yavuz2024, Szymik2007]
       summary:
         text: 'For a pointed $G$-space $Y$ and a representation $V$, the unit $Y\to\Omega^V\Sigma^VY$ is a $\nu$-equivalence for every dimension function $\nu$ with $\nu(H)\le2c^H(Y)+1$ when $V^H\ne0$ and $\nu(H)\le c^K(Y)$ when $K\subseteq H$ and $V^K\ne V^H$; here $c^H(Y)$ is the connectivity of $Y^H$. So $\Sigma^V\colon[X,Y]^G\to[\Sigma^VX,\Sigma^VY]^G$ is onto if $\dim X^H\le\nu(H)$ and bijective if $\dim X^H\le\nu(H)-1$ for all $H$. The second condition is new: for $V=\sigma$, $[S^n,S^n]^{C_2}=\mathbb{Z}$ but $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$.'
         citations:
           - ref: May1996
             locator: Theorem IX.1.4 (ms p. 95); Ch. XI §2 (ms p. 119)
+          - ref: tomDieck1987
+            locator: II (2.6), (2.8)–(2.10) (pp. 107–108)
           - ref: Yavuz2024
             locator: Theorems 2.1.28, 2.1.29 and the example after them (v1, pp. 23–24)
           - ref: Szymik2007
@@ -476,7 +480,7 @@ vocabularies:
           level: citation_checked
           by: claude-opus-5-5
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in May's manuscript (rendered pages), arXiv 2408.15891v1 and 2002.04880v1. May states the theorem first-hand (due first to Hauschild); Yavuz and Szymik quote it.
+          note: Written by Claude from the cited passages, read 2026-12-04 in May's manuscript and tom Dieck's book (rendered pages), arXiv 2408.15891v1 and 2002.04880v1. May and tom Dieck state the theorem first-hand (May says it is due first to Hauschild); Yavuz and Szymik quote it.
     - id: motivic_adams_spectral_sequence
       label: Motivic Adams spectral sequence
       category: spectral_sequence
@@ -1551,6 +1555,15 @@ references:
       ms p. 95 is PDF p. 104, ms p. 119 is PDF p. 128); whether they agree with the published volume (AMS, 1996) was not
       checked. Brackets $[X,Y]_G$ are based $G$-homotopy classes of based $G$-maps; $c^H(Y)$ is the connectivity of $Y^H$,
       $-1$ if $Y^H$ is not path connected.
+  - id: tomDieck1987
+    type: book
+    authors: [Tammo tom Dieck]
+    title: Transformation groups
+    year: 1987
+    venue: de Gruyter Studies in Mathematics
+    volume: '8'
+    note: >-
+      Walter de Gruyter, Berlin–New York. Read as Konrad's scan (324 pages, OCR text layer), on rendered pages; locators are printed page numbers (printed p. 106 is PDF p. 116). Chapter II: $[X,Y]_G$ are unbased $G$-homotopy classes, $[X,Y]^0_G$ pointed ones; $\mathrm{Dim}\,X(H)$ is the largest $k$ with a cell $G/H\times D^k$ (the cellular dimension function); $\mathrm{Hur}(B)$ is the largest $k\le\infty$ with $\pi_i(B)=0$ for all $i<k$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1743,16 +1756,12 @@ rules:
       $a<p$ (topological stem $k<0$). Every two $C_2$-maps between such spheres are $C_2$-homotopic, by equivariant
       obstruction theory. The rule says nothing about cells where only one of the two conditions holds.
     sketch: >-
-      $S^V$, $V=(a-b)+b\sigma$, is a finite $C_2$-complex whose fixed points are $S^{a-b}$ and whose other cells are
-      free, so $d_{C_2}(S^V)=a-b$ and $d_e(S^V)=a$ (the dimensions of $S^{a-b}$ and of $S^V/C_2$). The fixed points
-      $S^{p-q}$ and the underlying sphere $S^p$ of $S^W$ are $(p-q-1)$- and $(p-1)$-connected and simple, so for
-      $a-b\leq p-q-1$ and $a\leq p-1$ Theorem 3.2(2) makes every two $C_2$-maps $S^V\to S^W$ $C_2$-homotopic. The
-      groups are based homotopy classes: a based map that is freely $C_2$-homotopic to the constant map is based
-      null-homotopic, since the track of the base point is a loop in $(S^W)^{C_2}$, and such a loop moves the class of
-      the constant map to itself. The cell structure of $S^V$ and this last step are the atlas's.
+      $S^V$, $V=(a-b)+b\sigma$, is a finite $C_2$-complex whose fixed points are $S^{a-b}$ and whose other cells are free, so $d_{C_2}(S^V)=a-b$ and $d_e(S^V)=a$ (the dimensions of $S^{a-b}$ and of $S^V/C_2$). The fixed points $S^{p-q}$ and the underlying sphere $S^p$ of $S^W$ are $(p-q-1)$- and $(p-1)$-connected and simple, so for $a-b\leq p-q-1$ and $a\leq p-1$ Theorem 3.2(2) makes every two $C_2$-maps $S^V\to S^W$ $C_2$-homotopic. The groups are based homotopy classes: a based map that is freely $C_2$-homotopic to the constant map is based null-homotopic, since the track of the base point is a loop in $(S^W)^{C_2}$, and such a loop moves the class of the constant map to itself. The cell structure of $S^V$ and this last step are the atlas's. The same follows from tom Dieck II (2.6) applied to $S^W\to*$, a $\nu$-equivalence for $\nu(e)=p$ and $\nu(C_2)=p-q$, since the cellular dimension of $S^V$ is $a<p$ at $e$ and $a-b<p-q$ at $C_2$.
     techniques:
       - {id: equivariant_obstruction_theory, role: primary}
     citations:
+      - {ref: tomDieck1987, locator: II (2.6) and the definitions before (2.5) (pp. 106–107), note: 'f: Y → Z a ν-equivalence (f^H an ordinary ν(H)-equivalence for all H), X a G-complex: f_*: [X,Y]_G → [X,Z]_G bijective if Dim X < ν'}
+      - {ref: tomDieck1987, locator: II (2.5) (p. 106), note: 'the relative form: for Dim(X, A) ≤ ν, homotopy lifting along a ν-equivalence rel A'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.2(2) (v2, pp. 3–4)', note: 'X a finite G-complex, Y^H d_H(X)-connected and (d_H(X)+1)-simple for every isotropy group H of X: any two G-maps X → Y are G-homotopic'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'relative obstruction theory for free relative G-complexes, quoting tom Dieck, Transformation Groups, II Prop. 3.15'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: '§2.1 (v2, p. 2); proof of Corollary 3.3 (p. 5)', note: 'd_H(X), and d_H(X) = dim X^{(H)}/G = dim X^H/WH'}
@@ -1761,8 +1770,7 @@ rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        The source states the unbased theorem for any finite G-complex; its application to representation spheres
-        (d_{C_2} = a − b, d_e = a) and the passage to based classes are drawn by the atlas, as the sketch says.
+        The source (BMS) states the unbased theorem for any finite G-complex; read first-hand in tom Dieck 1987, II (2.5)–(2.6), applied to the map $S^W\to*$, a $\nu$-equivalence for $\nu(e)=p$ and $\nu(C_2)=p-q$. Its application to representation spheres (cellular dimension $a$ at $e$, $a-b$ at $C_2$) and the passage to based classes are drawn by the atlas, as the sketch says.
     added: '2026-12-04'
   - id: c2_stable_negative_vanishing
     atlas: c2_stable
@@ -1811,6 +1819,8 @@ rules:
     techniques:
       - {id: equivariant_obstruction_theory, role: primary}
     citations:
+      - {ref: May1996, locator: 'I §2, (2.2) (ms p. 15)', note: 'GT(K, X) ≅ T(K, X^G) for a based space K and a based G-space X'}
+      - {ref: tomDieck1987, locator: 'II, conventions before (3.15) and (3.15) (p. 119)', note: 'n ≥ 1, Y n-simple and (n−1)-connected, (X, A) a relative G-complex with free action on X ∖ A: every G-map A → Y extends over X_n, two extensions are homotopic rel A on X_{n−1}; a homotopy on A extends to one between the restrictions to X_{n−1}'}
       - {ref: Yavuz2024, locator: 'after Definition 2.1.4 (v1, p. 14)', note: 'G Top_*(ε^*K, X) ≅ Top_*(K, X^G), quoting Mandell–May 2002, Result 3.1.4'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'relative obstruction theory for free relative G-complexes, quoting tom Dieck II Prop. 3.15'}
     verification:
@@ -1818,8 +1828,7 @@ rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Both general statements were read at their locators; their application to $S^{q\sigma}$ and the discreteness of
-        $S^0$ are the atlas's, as the sketch says.
+        The adjunction (May 1996, I (2.2)) and the obstruction theorem (tom Dieck 1987, II (3.15)) read first-hand; their application to $S^{q\sigma}$ and the discreteness of $S^0$ are the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: oro_vanishing_fq
     atlas: motivic_stable
@@ -2215,6 +2224,8 @@ map_rules:
       - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'η: Y → Ω^VΣ^VY is a ν-equivalence if ν(H) ≤ 2c^H(Y) + 1 for H with V^H ≠ 0 and ν(H) ≤ c^K(Y) for K ⊆ H with V^K ≠ V^H; Σ^V: [X,Y]_G → [Σ^VX,Σ^VY]_G is onto if dim X^H ≤ ν(H) and bijective if dim X^H ≤ ν(H) − 1 for all H'}
       - {ref: May1996, locator: 'IX §1 (ms p. 94)', note: 'c^H(Y) the connectivity of Y^H, −1 if Y^H is not path connected; the theorem due first to Hauschild'}
       - {ref: May1996, locator: 'Definitions IX.2.1, IX.2.2, Corollary IX.2.3, Remark IX.2.4 (ms pp. 95–96)', note: 'complete universe, V^∞ for V the regular representation of a finite G; {X,Y}_G = colim_V [Σ^VX,Σ^VY]_G; for G finite all suspensions past some V_0(X) are isomorphisms; π^G_V(X) = {S^V,X}_G'}
+      - {ref: tomDieck1987, locator: II (2.8)–(2.10) (p. 108), note: 'π_i(B) = 0 for i < Hur(B); if n(H) ≤ 2 Hur(Y^H) − 1 when dim V^H > 0 and n(H) ≤ Hur(Y^K) − 1 when K ⊂ H, dim V^K > dim V^H, then η: Y → Ω^VΣ^VY is an n-equivalence'}
+      - {ref: tomDieck1987, locator: II (2.6) and the definitions before (2.5) (pp. 106–107), note: 'f: Y → Z a ν-equivalence, X a G-complex: f_*: [X,Y]_G → [X,Z]_G onto if Dim X ≤ ν, bijective if Dim X < ν; Dim X(H) the largest k with a cell G/H × D^k'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'quoting May 1996, Theorem IX.1.4: Σ^V : [X,Y]_G → [Σ^V X, Σ^V Y]_G bijective if dim X^H ≤ v(H) − 1 for all H'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)', note: 'the three conditions for G = C_2'}
       - {ref: Yavuz2024, locator: 'Definition 2.1.25, Examples 2.1.26 (v1, p. 22)', note: 'dimension functions and c^H(Y)'}
@@ -2224,11 +2235,7 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem IX.1.4 and the stable groups of IX §2 read first-hand in May 1996 (manuscript, rendered pages); its
-        hypotheses are those Yavuz and Szymik quote. For $V=\rho$ and $Y=S^{p,q}$ they give exactly the three
-        inequalities of `where` (and those of `c2_freudenthal_edge` for onto). The connectivities and dimensions of
-        $S^{p,q}$, the persistence of the range under $\rho$-suspension and the cofinality of the multiples of $\rho$ are
-        the atlas's, as the sketch says.
+        Theorem IX.1.4 and the stable groups of IX §2 read first-hand in May 1996 (manuscript, rendered pages); the same range read first-hand in tom Dieck 1987, II (2.9)–(2.10) with (2.6), where $\mathrm{Hur}(Y^H)=c^H(Y)+1$ and the cellular dimension of $S^{a,b}$ is $a$ at $e$ and $a-b$ at $C_2$. Its hypotheses are those Yavuz and Szymik quote. For $V=\rho$ and $Y=S^{p,q}$ they give exactly the three inequalities of `where` (and those of `c2_freudenthal_edge` for onto). The connectivities and dimensions of $S^{p,q}$, the persistence of the range under $\rho$-suspension and the cofinality of the multiples of $\rho$ are the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_freudenthal_edge
     title: Equivariant Freudenthal suspension, edge of the stable range
@@ -2251,6 +2258,8 @@ map_rules:
     citations:
       - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'Σ^V onto if dim X^H ≤ ν(H) for all H'}
       - {ref: May1996, locator: 'Definition IX.2.2 (ms p. 95)', note: 'the stable group as the colimit over indexing spaces'}
+      - {ref: tomDieck1987, locator: II (2.8)–(2.10) (p. 108), note: 'π_i(B) = 0 for i < Hur(B); if n(H) ≤ 2 Hur(Y^H) − 1 when dim V^H > 0 and n(H) ≤ Hur(Y^K) − 1 when K ⊂ H, dim V^K > dim V^H, then η: Y → Ω^VΣ^VY is an n-equivalence'}
+      - {ref: tomDieck1987, locator: II (2.6) and the definitions before (2.5) (pp. 106–107), note: 'f: Y → Z a ν-equivalence, X a G-complex: f_*: [X,Y]_G → [X,Z]_G onto if Dim X ≤ ν, bijective if Dim X < ν; Dim X(H) the largest k with a cell G/H × D^k'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'Σ^V surjective if dim X^H ≤ v(H) for all H'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)'}
     verification:
@@ -2258,8 +2267,7 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Theorem IX.1.4 read first-hand in May 1996 (manuscript). The application to representation spheres and the
-        passage to the colimit are the atlas's, as the sketch says.
+        Theorem IX.1.4 read first-hand in May 1996 (manuscript) and the same statement in tom Dieck 1987, II (2.6) and (2.10). The application to representation spheres and the passage to the colimit are the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_fixed_points_trivial_source
     title: Maps out of a trivial sphere land in the fixed points
@@ -2310,6 +2318,7 @@ map_rules:
     techniques:
       - {id: equivariant_obstruction_theory, role: primary}
     citations:
+      - {ref: tomDieck1987, locator: 'II, conventions before (3.15) and (3.15) (p. 119)', note: 'n ≥ 1, Y n-simple and (n−1)-connected, (X, A) a relative G-complex with free action on X ∖ A: every G-map A → Y extends over X_n, two extensions are homotopic rel A on X_{n−1}; a homotopy on A extends to one between the restrictions to X_{n−1}'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'quoting tom Dieck, Transformation Groups, II Prop. 3.15: (X, A) relative G-complex, free on X ∖ A, Y (n−1)-connected and n-simple: G-maps A → Y extend over the n-skeleton; G-homotopic maps on A have extensions G-homotopic on the (n−1)-skeleton, extending the given homotopy'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: '§2.1 (v2, p. 2)', note: 'G-complexes, skeleta, cellular dimension'}
     verification:
@@ -2317,9 +2326,7 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        The source states the relative obstruction theorem (quoting tom Dieck, not read); its application to
-        $(S^{a,b},S^{a-b})$, the identification of restriction with the fixed point map and the passage to based classes
-        are the atlas's, as the sketch says.
+        The relative obstruction theorem read first-hand in tom Dieck 1987, II (3.15), as BMS quote it; its application to $(S^{a,b},S^{a-b})$, the identification of restriction with the fixed point map and the passage to based classes are the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_fixed_points_underlying_edge
     title: Fixed points at the underlying dimension
@@ -2337,12 +2344,14 @@ map_rules:
     techniques:
       - {id: equivariant_obstruction_theory, role: primary}
     citations:
+      - {ref: tomDieck1987, locator: 'II, conventions before (3.15) and (3.15) (p. 119)', note: 'n ≥ 1, Y n-simple and (n−1)-connected, (X, A) a relative G-complex with free action on X ∖ A: every G-map A → Y extends over X_n, two extensions are homotopic rel A on X_{n−1}; a homotopy on A extends to one between the restrictions to X_{n−1}'}
       - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1(1) (v2, p. 3)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: The application to representation spheres is the atlas's, as the sketch says; tom Dieck, quoted by the source, was not read.
+      note: >-
+        Read first-hand in tom Dieck 1987, II (3.15)(i). The application to representation spheres is the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: abh_p1_freudenthal_iso
     title: $\mathbb{P}^1$-Freudenthal suspension, stable range

@@ -1023,3 +1023,28 @@ zero of the row $b=1$.
 Not entered from May 1996: Chapter XI §§3–5 (Lewis's suspension and Hurewicz theorems in terms of $V$-Mackey functors, ms
 pp. 120 ff.; only §§1–4 up to Examples 4.2 were looked at; they describe $\sigma_W$ outside IX.1.4's range through the
 $V$-Burnside category, which would need computations of that category for $C_2$); the rest of the book (not read).
+
+## Log, 2026-12-04 (Claude, tom Dieck 1987 first-hand: equivariant obstruction theory and suspension, lane F)
+
+Read: tom Dieck, *Transformation groups* (de Gruyter Studies in Mathematics 8, 1987), as Konrad's scan (324 pages, OCR text layer
+used only to find pages), rendered at 120 dpi: PDF pp. 113–118 (printed pp. 103–108) and 128–131 (printed pp. 118–121). Indices:
+$X=S^{a,b}$ is a $C_2$-complex with fixed cells of dimension $\le a-b$ and free cells of dimension $\le a$, so its cellular dimension
+function is $\mathrm{Dim}\,X(C_2)=a-b$, $\mathrm{Dim}\,X(e)=a$ (= May's $\dim X^H$ here); for $Y=S^{p,q}$, $\mathrm{Hur}(Y^e)=p$ and
+$\mathrm{Hur}(Y^{C_2})=p-q$ when $p>q$. For $V=\rho$, (2.9) gives $n(e)\le2p-1$, $n(C_2)\le\min(2(p-q)-1,\,p-1)$, and (2.6) turns
+$\mathrm{Dim}\,X<n$ into F-01's bijective range and $\mathrm{Dim}\,X\le n$ into its onto range: the same as May's IX.1.4, no mismatch.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| tom Dieck 1987 (scan) | II, definitions before (2.5), (2.5) (p. 106) | $\nu$-connected $G$-maps ($f^H$ an ordinary $\nu(H)$-equivalence); cellular dimension $\mathrm{Dim}(X,A)(H)$; relative lifting of homotopies along a $\nu$-equivalence for $\mathrm{Dim}(X,A)\le\nu$ | `c2_unstable_vanishing` |
+| tom Dieck 1987 | II (2.6) (p. 107) | $f\colon Y\to Z$ a $\nu$-equivalence, $X$ a $G$-complex: $f_*\colon[X,Y]_G\to[X,Z]_G$ onto if $\mathrm{Dim}\,X\le\nu$, bijective if $\mathrm{Dim}\,X<\nu$ | `c2_unstable_vanishing`, `c2_freudenthal_iso`, `c2_freudenthal_edge` |
+| tom Dieck 1987 | II (2.8)–(2.10) (p. 108) | suspension on pointed $G$-homotopy sets; $\mathrm{Hur}(B)$; $\eta\colon Y\to\Omega^V\Sigma^VY$ is an $n$-equivalence if $n(H)\le2\,\mathrm{Hur}(Y^H)-1$ for $\dim V^H>0$ and $n(H)\le\mathrm{Hur}(Y^K)-1$ for $K\subset H$ with $\dim V^K>\dim V^H$ | `c2_freudenthal_iso`, `c2_freudenthal_edge`, technique `equivariant_freudenthal` |
+| tom Dieck 1987 | II, conventions before (3.15), (3.15) (p. 119) | $n\ge1$, $Y$ $n$-simple and $(n-1)$-connected, $(X,A)$ relative $G$-complex free on $X\smallsetminus A$: every $G$-map $A\to Y$ extends over $X_n$, two extensions are homotopic rel $A$ on $X_{n-1}$; a homotopy on $A$ extends to one between the restrictions to $X_{n-1}$ (as BMS quote it in D-06/F-02) | `c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`, `c2_unstable_sign_target_vanishing`, technique `equivariant_obstruction_theory` |
+
+The atlas's own steps: the cell structures and dimension functions above; (2.6) applied to $S^W\to*$ (a $\nu$-equivalence with
+$\nu(e)=p$, $\nu(C_2)=p-q$) gives D-06's vanishing for unbased classes, the passage to based classes as in D-06; the applications of
+(3.15) as in F-02.
+
+Not entered from tom Dieck: (2.7) (the equivariant Whitehead theorem; BMS's "II Prop. 2.7" is this, not a vanishing statement, so
+the vanishing is cited at (2.5)–(2.6)), (2.11) exercises, (3.10)–(3.14) and (3.16)–(3.18) (obstruction sequences and classification
+by cohomology, no cell values without further work), §4 (degrees of maps between representation spheres, (4.11)–(4.19); a source for
+$[S^V,S^V]^G$ in the stable range, not read in detail), the rest of the book (not read).

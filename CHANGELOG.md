@@ -44,6 +44,10 @@
   from $S^{a,1}$ and $S^{a,2}$ into a sphere with trivial action (rule `c2_trivial_target_sign_row`, 0; family
   `c2_trivial_target_two_sign_row`, $\pi_a(S^p)$), 94 more cells of the $C_2$ unstable grid (470 to 564 with a value); new cell
   symbol `pi_sphere`.
+- tom Dieck, *Transformation groups* (de Gruyter 1987), read first-hand from Konrad's copy: Chapter II (2.5)–(2.10) (equivariant
+  lifting, Whitehead-type bijections, the equivariant Freudenthal theorem) and (3.15) (relative obstruction theory for free
+  complexes) now cited on the $C_2$ vanishing rule, the Freudenthal map rules and the fixed point rules, where Błaszczyk–
+  Marzantowicz–Singh had quoted them. No new cells.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
