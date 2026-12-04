@@ -699,3 +699,17 @@ Read in arXiv 1602.08798v3 (9 Jan 2018), pp. 1–2 on page images (130 dpi); bib
 | Röndigs (v3) | Introduction, pp. 1–2 | the vanishing enters the first-line computation of [31] = Röndigs–Spitzweck–Østvær, arXiv 1604.00365; Morel's zero line implies $\pi_{n,n}\mathbb{1}[1/\eta]\cong W(F)$ for every $n$; Guillou–Isaksen [10], [11] compute $\pi_{n+k,n}\mathbb{1}^\wedge_2[1/\eta]$ over $\mathbb{C}$, $\mathbb{R}$, which implies "$\pi_{n+3,n}\mathbb{1}^\wedge_2$" nontrivial there (printed without $[1/\eta]$) | same |
 
 Not entered: the η-inverted groups as cell values (no marker for η-inversion; see notes.md).
+
+## Log, 2026-12-04 (Claude, lane G: Asok–Fasel, Oberwolfach report 2013)
+
+Read in the authors' four-page manuscript "Oberwolfach Report: June 2013" (local copy from the papers folder; pdfTeX);
+pp. 2–3 on the 300 dpi page images, p. 1 (setting) in the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel OWR 2013 | p. 1, first paragraph | $k$ perfect, characteristic $\neq2$; aim: a conjectural description of $\pi_n(\mathbb{A}^n\smallsetminus0)$, $n\ge4$ | `aww_punctured_first_stem_conjecture` (statement) |
+| Asok–Fasel OWR 2013 | Proposition 2 and Theorem 3, p. 2 | the degree map $s_{n*}\colon\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ (Suslin matrices) is not onto for $n\ge4$, onto after $(n-3)$-fold and split onto after $n$-fold contraction (announced, no proof) | same (citation, "announced without proof") |
+| Asok–Fasel OWR 2013 | Proposition 6, Conjecture 7, p. 3 | $\mathbf{K}^{MW}_{n+2}\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ is zero ($n\ge4$); conjecture: $\mathbf{K}^M_{n+2}/24\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ exact, short exact after $n$-fold contraction | same (citation: the original conjecture for $i=0$) |
+| Asok–Fasel OWR 2013 | Remark 8, p. 3 | the conjecture stabilizes to Morel's conjecture on the stable $\pi_1$; the stable one does not imply the unstable one | not used (context) |
+
+$\mathbf{K}^M$ (not $\mathbf{K}^{MW}$) in Conjecture 7 checked on the page image.

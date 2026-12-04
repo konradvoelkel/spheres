@@ -1194,6 +1194,19 @@ references:
       the first line by Röndigs–Spitzweck–Østvær (arXiv 1604.00365, the atlas's `RondigsSpitzweckOstvaer2019`). Same
       indexing as the atlas ($\mathbb{P}^1\simeq S^{2,1}$, $\eta\in\pi_{1,1}$). arXiv lists no journal reference; a
       published version was not checked.
+  - id: AsokFasel2013OWR
+    type: incollection
+    authors: [Aravind Asok, Jean Fasel]
+    title: Toward a meta-stable range in $\mathbb{A}^1$-homotopy theory of punctured affine spaces
+    year: 2013
+    venue: Oberwolfach Reports (workshop of June 2013)
+    note: >-
+      Read in the authors' four-page manuscript headed "Oberwolfach Report: June 2013" (local copy), on the page images of
+      pp. 2–3 (p. 1 in the text layer); volume and pages of the printed report were not checked. Over a perfect field of characteristic $\neq2$: the
+      degree map $s_{n*}\colon\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ from Suslin matrices (Proposition
+      2), onto after $(n-3)$-fold and split onto after $n$-fold contraction (Theorem 3); an EHP-type exact sequence for $\pi_3(\mathbb{A}^3\smallsetminus0)$
+      (Theorem 4); Conjectures 5 and 7 ($\mathbf{K}^M_{n+2}/24\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$,
+      $n\ge4$). An extended abstract: the theorems are announced without proofs.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2694,22 +2707,31 @@ families:
     statement: >-
       Asok–Wickelgren–Williams conjecture, for $n\geq4$, an exact sequence $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1)+n\alpha})\to\GWsh^n_{n+1}$
       whose right map becomes an epimorphism after $(n-3)$-fold contraction and which becomes short exact after $n$-fold contraction
-      (a refinement of Asok–Fasel's Conjecture 7 of 2013). The source states it for all $i\geq0$ with $\pi_n(S^{(n-1+i)+n\alpha})$;
-      for $i\geq1$ that sphere is $(n-2+i)$-connected, so read literally the conjecture contradicts Morel's theorems (for
-      $i=1$, $\pi_n$ is $\KMW_n$; for $i\geq2$ it is $0$). The atlas keeps only $i=0$; the stable range in $i$ suggests $\pi_{n+i}$
-      was meant (the atlas's reading, not the source's). For $i=0$ in characteristic $0$ the atlas's `abh_first_stem_punctured`
-      (Asok–Bachmann–Hopkins) gives such a sequence, exact on the left; the comparison is the atlas's.
+      (a refinement of Asok–Fasel's Conjecture 7 of 2013, which for $\pi_n(\mathbb{A}^n\smallsetminus0)$ conjectures the exact
+      sequence and its short exactness after $n$-fold contraction, over a perfect field of characteristic $\neq2$; the epimorphism
+      after $(n-3)$-fold contraction is their Theorem 3, announced there without proof). The source states it for all $i\geq0$
+      with $\pi_n(S^{(n-1+i)+n\alpha})$; for $i\geq1$ that sphere is $(n-2+i)$-connected, so read literally the conjecture
+      contradicts Morel's theorems (for $i=1$, $\pi_n$ is $\KMW_n$; for $i\geq2$ it is $0$). The atlas keeps only $i=0$; the
+      stable range in $i$ suggests $\pi_{n+i}$ was meant (the atlas's reading, not the source's). For $i=0$ in characteristic
+      $0$ the atlas's `abh_first_stem_punctured` (Asok–Bachmann–Hopkins) gives such a sequence, exact on the left; the comparison
+      is the atlas's.
     techniques:
       - {id: motivic_ehp, role: primary}
       - {id: hermitian_k_theory, role: contributory}
     citations:
       - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)'}
       - {ref: AsokWickelgrenWilliams2017, locator: 'Remark 5.2.11 (v2, p. 51)', note: 'an unstable refinement of Morel''s conjecture on the stable π_1, proved by RSØ in characteristic 0'}
+      - {ref: AsokFasel2013OWR, locator: Conjecture 7 (p. 3), note: 'the original conjecture for i = 0: K^M_{n+2}/24 → π_n(A^n∖0) → GW^n_{n+1} exact for n ≥ 4, short exact after n-fold contraction'}
+      - {ref: AsokFasel2013OWR, locator: Theorem 3 (p. 2); Proposition 6 (p. 3), note: 'announced without proof: s_n* : π_n(A^n∖0) → GW^n_{n+1} onto after (n−3)-fold, split onto after n-fold contraction; the composite K^MW_{n+2} → π_n(A^n∖0) → GW^n_{n+1} is zero, n ≥ 4'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'the hypotheses are those of §5.2 (infinite perfect field, char ≠ 2); restricted to i = 0 on 2026-12-04 after re-reading Conjecture 5.2.10 on the page image (v2, p. 51): it prints π_n for all i ≥ 0; the pointer to ABH is the atlas''s'
+      note: >-
+        the hypotheses are those of §5.2 (infinite perfect field, char ≠ 2); restricted to i = 0 on 2026-12-04 after re-reading
+        Conjecture 5.2.10 on the page image (v2, p. 51): it prints π_n for all i ≥ 0; the pointer to ABH is the atlas's; Asok–Fasel
+        2013 (Oberwolfach report, authors' manuscript) read on the page images of pp. 2–3 (p. 1 in the text layer): Conjecture 7 is this family's statement
+        for i = 0 (K^M, not K^MW, in the kernel term, checked on the image)
     added: '2026-12-04'
   - id: aww_rational_hopf
     atlas: motivic_unstable

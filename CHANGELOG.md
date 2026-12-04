@@ -73,6 +73,10 @@
 - Röndigs, *On the η-inverted sphere* (arXiv 1602.08798v3), read: a note "What survives when η is inverted" on the
   motivic stable stems (the Witt ring on the zero line, nothing in Milnor–Witt stems 1 and 2 over every field of
   characteristic ≠ 2, the input to Röndigs–Spitzweck–Østvær's first line).
+- Asok and Fasel, *Toward a meta-stable range in A¹-homotopy theory of punctured affine spaces* (Oberwolfach report,
+  June 2013), read: cited as the original of the conjecture on $\pi_n(\mathbb{A}^n\smallsetminus0)$, $n\ge4$
+  (Conjecture 7) and for the announced surjectivity of the degree map after $(n-3)$-fold contraction (Theorem 3), on the
+  conjecture family of Asok–Wickelgren–Williams.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
