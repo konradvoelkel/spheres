@@ -1183,6 +1183,67 @@ references:
       Read as arXiv v1 (12 Feb 2020; the manuscript is dated March 2007), journal reference as on the arXiv record, the
       published version was not checked. §1 states the bijective range of the equivariant suspension map for finite based
       $G$-CW-complexes, attributed to Hauschild (not read).
+  - id: AnanyevskiyLevinePanin2017
+    type: article
+    authors: [Alexey Ananyevskiy, Marc Levine, Ivan Panin]
+    title: Witt sheaves and the $\eta$-inverted sphere spectrum
+    year: 2017
+    venue: Journal of Topology
+    arxiv: '1504.04860'
+    doi: 10.1112/topo.12015
+    note: >-
+      Read as arXiv v1 (19 Apr 2015), the only version, pp. 1–2 and 9–10. Theorem 5: $\mathbb{S}[\eta^{-1}]_{\mathbb{Q}}\to
+      EM(W_{\mathbb{Q}})$ is an isomorphism, so the rational $\eta$-inverted sphere is the rational Witt sheaf on the zero
+      line. Theorem 6 (motivic Serre finiteness): $\pi_{a,b}(\mathbb{S}^-_k)$ is torsion for $a\neq b$, and
+      $\pi_{n+q,q}(\mathbb{S}_k)$ is torsion for $n\neq0$, $q\geq0$. Remark 5: for $0>a>b$ the rational sheaf is rational
+      motivic cohomology $H^{-a}(-,\mathbb{Q}(-b))$, nonzero over fields of characteristic $0$. Their $\pi_{a,b}$ is the
+      atlas's $\pi_{s,w}$ ($\mathbb{P}^1=S^{2,1}$, $\eta\in\pi_{1,1}$). The DOI is from the arXiv record; journal, year and
+      volume (J. Topol. 10, 2017, as in the lead file) were not checked.
+  - id: Rondigs2016EtaInverted
+    type: preprint
+    authors: [Oliver Röndigs]
+    title: On the $\eta$-inverted sphere
+    year: 2016
+    arxiv: '1602.08798'
+    note: >-
+      Read as arXiv v3 (9 Jan 2018), pp. 1–2. Theorem 1.1: over a field of characteristic $\neq2$,
+      $\pi_{n+1,n}\mathbb{1}[\eta^{-1}]=\pi_{n+2,n}\mathbb{1}[\eta^{-1}]=0$ for every $n$; Morel's computation of the zero
+      line gives $\pi_{n,n}\mathbb{1}[\eta^{-1}]\cong W(F)$ for every $n$ (p. 1). The vanishing enters the computation of
+      the first line by Röndigs–Spitzweck–Østvær (arXiv 1604.00365, the atlas's `RondigsSpitzweckOstvaer2019`). Same
+      indexing as the atlas ($\mathbb{P}^1\simeq S^{2,1}$, $\eta\in\pi_{1,1}$). arXiv lists no journal reference; a
+      published version was not checked.
+  - id: AsokFasel2013OWR
+    type: incollection
+    authors: [Aravind Asok, Jean Fasel]
+    title: Toward a meta-stable range in $\mathbb{A}^1$-homotopy theory of punctured affine spaces
+    year: 2013
+    venue: Oberwolfach Reports (workshop of June 2013)
+    note: >-
+      Read in the authors' four-page manuscript headed "Oberwolfach Report: June 2013" (local copy), on the page images of
+      pp. 2–3 (p. 1 in the text layer); volume and pages of the printed report were not checked. Over a perfect field of characteristic $\neq2$: the
+      degree map $s_{n*}\colon\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ from Suslin matrices (Proposition
+      2), onto after $(n-3)$-fold and split onto after $n$-fold contraction (Theorem 3); an EHP-type exact sequence for $\pi_3(\mathbb{A}^3\smallsetminus0)$
+      (Theorem 4); Conjectures 5 and 7 ($\mathbf{K}^M_{n+2}/24\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$,
+      $n\ge4$). An extended abstract: the theorems are announced without proofs.
+  - id: HogadiKulkarni2018
+    type: preprint
+    authors: [Amit Hogadi, Girish Kulkarni]
+    title: Gabber's presentation lemma for finite fields
+    year: 2018
+    arxiv: '1612.09393'
+    note: >-
+      Read as arXiv v3 (3 Jul 2018); no journal reference on arXiv. Druzhinin's bibliography gives J. reine angew.
+      Math. (Crelle), 2018; not checked. The paper proves the presentation lemma only; it does not state a
+      consequence for connectivity.
+  - id: Druzhinin2019Connectivity
+    type: preprint
+    authors: [Andrei Druzhinin]
+    title: Stable connectivity over a base
+    year: 2019
+    arxiv: '1911.05014'
+    note: >-
+      Read as arXiv v3 (2 Jan 2020); no journal reference on arXiv. Its $\pi^{\mathbb{P}^1}_{i+j,j}$ is the atlas's
+      $\pi_{s,w}$ with $s=i+j$, $w=j$, so $i$ is the Milnor–Witt stem $m$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1259,10 +1320,26 @@ rules:
     where: m < 0
     base: {id: perfect_field}
     status: proved
-    statement: $\pi_{s,w}(\mathbb{1})=0$ for $s<w$ (Morel's stable connectivity).
+    statement: >-
+      $\pi_{s,w}(\mathbb{1})=0$ for $s<w$ (Morel's stable connectivity), over every perfect field, finite fields
+      included. Morel's proof (K-Theory 2005, Theorem 6.1.8) uses Gabber's presentation lemma, published only for
+      infinite fields until Hogadi–Kulkarni proved it over finite fields; Druzhinin also proves the connectivity over any
+      field without hypotheses on it. The vanishing holds over imperfect fields too; the atlas records it over perfect
+      fields.
     techniques: [{id: unstable_connectivity, role: contributory}]
-    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: '§1.2, first paragraph', note: 'quoting Morel; stated there for characteristic 0'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Morel''s stable connectivity paper not read'}
+    citations:
+      - {ref: Druzhinin2019Connectivity, locator: 'Theorem 1 and Remark 2 (v3, p. 2)', note: 'Morel''s Theorem 6.1.8 over an arbitrary base field; the sheaves π^{P¹}_{i+j,j}(X) vanish for i < 0'}
+      - {ref: Druzhinin2019Connectivity, locator: '§1.4 (v3, p. 3)', note: 'Morel''s Gabber-lemma argument covers an arbitrary field once Hogadi–Kulkarni settle finite fields'}
+      - {ref: Druzhinin2019Connectivity, locator: 'Theorem 7 (v3, p. 8)', note: 'connectivity over a base of Krull dimension d, no residue-field hypothesis; d = 0 for a field'}
+      - {ref: HogadiKulkarni2018, locator: 'Theorem 1.1 (v3, p. 1)', note: 'Gabber''s presentation lemma over a finite field'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: '§1.2, first paragraph', note: 'quoting Morel; stated there for characteristic 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Druzhinin and Hogadi–Kulkarni read at the locators (arXiv v3 each). Morel 2005 and Morel's 2004 Trieste notes are
+        not on arXiv and were not read; their content is taken from Druzhinin's account.
     added: 2026-12-04
   - id: rondigs_spec_z_vanishing
     atlas: motivic_stable
@@ -2721,9 +2798,9 @@ families:
     added: '2026-12-04'
   - id: aww_punctured_first_stem_conjecture
     atlas: motivic_unstable
-    title: First unstable stem of $S^{n-1+i}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture
+    title: First unstable stem of $S^{n-1}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture
     params: [n, i]
-    where: n >= 4 and i >= 0
+    where: n >= 4 and i == 0
     target: {p: 2*n - 1 + i, q: n}
     source: {a: n, b: 0}
     base: {id: perfect_field, requires: [infinite, char_ne_2]}
@@ -2736,22 +2813,33 @@ families:
       plain: K^M_@{n+2}/24 . GW^@{n}_@{n+1}
       extension: {sub: '\KM_{n+2}/24', quotient: '\GWsh^n_{n+1}', split: unknown, note: 'conjectured only as an exact sequence $\KM_{n+2}/24\to\pi\to\GWsh^n_{n+1}$: onto after $(n-3)$-fold, short exact after $n$-fold contraction (as in `abh_first_stem_punctured`, "." marks the two ends)'}
     statement: >-
-      Asok–Wickelgren–Williams conjecture, for $n\geq4$ and $i\geq0$, an exact sequence
-      $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$ whose right map becomes an epimorphism after
-      $(n-3)$-fold contraction and which becomes short exact after $n$-fold contraction (a refinement of Asok–Fasel's
-      Conjecture 7 of 2013). For $i=0$ in characteristic $0$ the atlas's `abh_first_stem_punctured` (Asok–Bachmann–Hopkins)
-      gives such a sequence, exact on the left; the comparison is the atlas's.
+      Asok–Wickelgren–Williams conjecture, for $n\geq4$, an exact sequence $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1)+n\alpha})\to\GWsh^n_{n+1}$
+      whose right map becomes an epimorphism after $(n-3)$-fold contraction and which becomes short exact after $n$-fold contraction
+      (a refinement of Asok–Fasel's Conjecture 7 of 2013, which for $\pi_n(\mathbb{A}^n\smallsetminus0)$ conjectures the exact
+      sequence and its short exactness after $n$-fold contraction, over a perfect field of characteristic $\neq2$; the epimorphism
+      after $(n-3)$-fold contraction is their Theorem 3, announced there without proof). The source states it for all $i\geq0$
+      with $\pi_n(S^{(n-1+i)+n\alpha})$; for $i\geq1$ that sphere is $(n-2+i)$-connected, so read literally the conjecture
+      contradicts Morel's theorems (for $i=1$, $\pi_n$ is $\KMW_n$; for $i\geq2$ it is $0$). The atlas keeps only $i=0$; the
+      stable range in $i$ suggests $\pi_{n+i}$ was meant (the atlas's reading, not the source's). For $i=0$ in characteristic
+      $0$ the atlas's `abh_first_stem_punctured` (Asok–Bachmann–Hopkins) gives such a sequence, exact on the left; the comparison
+      is the atlas's.
     techniques:
       - {id: motivic_ehp, role: primary}
       - {id: hermitian_k_theory, role: contributory}
     citations:
       - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)'}
       - {ref: AsokWickelgrenWilliams2017, locator: 'Remark 5.2.11 (v2, p. 51)', note: 'an unstable refinement of Morel''s conjecture on the stable π_1, proved by RSØ in characteristic 0'}
+      - {ref: AsokFasel2013OWR, locator: Conjecture 7 (p. 3), note: 'the original conjecture for i = 0: K^M_{n+2}/24 → π_n(A^n∖0) → GW^n_{n+1} exact for n ≥ 4, short exact after n-fold contraction'}
+      - {ref: AsokFasel2013OWR, locator: Theorem 3 (p. 2); Proposition 6 (p. 3), note: 'announced without proof: s_n* : π_n(A^n∖0) → GW^n_{n+1} onto after (n−3)-fold, split onto after n-fold contraction; the composite K^MW_{n+2} → π_n(A^n∖0) → GW^n_{n+1} is zero, n ≥ 4'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'the hypotheses are those of §5.2 (infinite perfect field, char ≠ 2); the pointer to ABH is the atlas''s'
+      note: >-
+        the hypotheses are those of §5.2 (infinite perfect field, char ≠ 2); restricted to i = 0 on 2026-12-04 after re-reading
+        Conjecture 5.2.10 on the page image (v2, p. 51): it prints π_n for all i ≥ 0; the pointer to ABH is the atlas's; Asok–Fasel
+        2013 (Oberwolfach report, authors' manuscript) read on the page images of pp. 2–3 (p. 1 in the text layer): Conjecture 7 is this family's statement
+        for i = 0 (K^M, not K^MW, in the kernel term, checked on the image)
     added: '2026-12-04'
   - id: aww_rational_hopf
     atlas: motivic_unstable
@@ -3138,6 +3226,91 @@ families:
         Lemma 2.36, Remark 5.42 and Remark 8 read on the pages. The atlas's steps: G_m^∧q is A¹-local and discrete (as in
         gm_smash_discrete_vanishing); the units of a Laurent polynomial ring over a local domain are u·t^n; the counting
         argument in the statement.
+    added: '2026-12-04'
+  - id: pi1_s1_gm_contractions_open
+    atlas: motivic_unstable
+    title: Contractions of the fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$, $i>2$
+    params: [i, b]
+    where: i >= 3 and b >= 1
+    target: {p: 1 + i, q: i}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{i-b}'], note: 'the b-fold contraction of the Hurewicz epimorphism onto $\KMW_i$; $\KMW_{i-b}=\W$ for $b>i$'}
+    statement: >-
+      For $i\geq3$ Morel gets from the Hurewicz theorem only an epimorphism
+      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$ and writes that he does not know the
+      sheaf (`pi1_s1_gm_open`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant sheaves of groups,
+      so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every $b\geq1$; the kernel
+      is not determined.
+    sketch: >-
+      $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13), and the contraction of the epimorphism of Remark 5.42 is
+      an epimorphism. Applying both to this sphere is the atlas's step.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: 'for n = 1 only a canonical epimorphism π_1(S^1 ∧ (G_m)^∧i) → K^MW_i; unknown for i > 2'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
+      - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'contraction is an endofunctor of strongly A¹-invariant sheaves of groups that preserves exact sequences (quoting Morel 2012, Lemmas 2.32 and 7.33); π_i(Ω^{1,1}X) ≅ π_i(X)_{−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Remark 5.42 read on the page (ms p. 196); exactness of contraction read in ABH 2.1.10, which quotes Morel's
+        book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
+        i ≥ 3, was not found in the sources read. The family only records the epimorphism.
+    added: '2026-12-04'
+  - id: abh_first_stem_suspended
+    atlas: motivic_unstable
+    title: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$
+    params: [s, d, r]
+    where: s >= 4 and d >= 2 and r >= 0 and r >= d - 3 and r <= d + 2
+    target: {p: s + d, q: d}
+    source: {a: s + 1 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KM_{@{d+2-r}}/24\mathbin{.}\GWsh^{@{d-r}}_{@{d+1-r}}'
+      plain: 'K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}'
+      extension: {sub: '\KM_{d+2-r}/24', quotient: '\GWsh^{d-r}_{d+1-r}', split: unknown, note: 'short exact for $r\geq d-3$ (Theorem 7.2.2(3)); cells with $r<d-3$ are not entered'}
+    statement: >-
+      Over a field of characteristic $0$, for $s\geq4$, $d\geq2$ and $\max(0,d-3)\leq r\leq d+2$ there is a short exact
+      sequence $0\to\KM_{d+2-r}/24\to\pi_{s+1+r,r}(S^{s+d,d})\to\GWsh^{d-r}_{d+1-r}\to0$. The case $s=3$ is
+      Asok–Bachmann–Hopkins' Theorem 7.2.2(3) (`abh_first_stem_s3`), whose right map is onto for $r\geq d-3$; simplicial
+      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=3$, $r=0$ this
+      is `aww_first_stem_s_j_3`.
+    sketch: >-
+      In the simplicial EHP sequence for the $\mathbb{A}^1$-$(n-1)$-connected $X=S^{n+d,d}$, $J(X^{\wedge2})$ is
+      $\mathbb{A}^1$-$(2n-1)$-connected, so $E\colon\pi_i(X)\to\pi_{i+1}(\Sigma X)$ is an isomorphism for $i\leq2n-2$, here
+      $i=n+1$ and $n\geq3$; contracting $r$ times keeps it an isomorphism. Iterating from $n=3$ is the atlas's step, as in
+      Asok–Wickelgren–Williams' proof of their Theorem 5.2.5 for $d=3$.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: p1_freudenthal, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'k of characteristic 0, d ≥ 2: 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)', note: 'simplicial EHP sequence for X A¹-(n−1)-connected, n ≥ 2; J(X^∧2) is A¹-(2n−1)-connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Theorem 7.2.2(3) read on the page (ABH v3, p. 70), Theorem 3.2.1 and Remark 3.2.3 on AWW v2 pp. 23–24. The
+        suspension isomorphism in the range i ≤ 2n − 2 and its iteration are the atlas's reading of the EHP sequence;
+        only the cells with r ≥ d − 3, where the source states surjectivity, are entered.
     added: '2026-12-04'
 tables:
   - id: toda_unstable_table
@@ -4912,6 +5085,68 @@ notes:
         Groups 2-completed in the source. The $\mathbb{Z}$ summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of
         $\eta^k=\rho^i\alpha$ as a class in stem $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1,
         $k=4$). Landweber's and Bredon's papers were not read.
+  - id: motivic_serre_finiteness
+    kind: interpretation
+    title: Torsion off the zero line — motivic Serre finiteness
+    text: >-
+      Serre showed that the classical stable stems are finite in positive degree. Ananyevskiy, Levine and Panin prove a
+      motivic analogue over any field: the sheaf $\pi_{s,w}(\mathbb{1})$ is torsion whenever the Milnor–Witt stem $s-w$ is
+      nonzero and $w\ge0$. Rationally, after inverting 2, the sphere splits into a plus part, rational motivic cohomology
+      (Cisinski–Déglise, as they cite it), and a minus part, the $\eta$-inverted sphere; they show that the rational
+      $\eta$-inverted sphere is the Witt sheaf $W\otimes\mathbb{Q}$ on the zero line and nothing else. Off the zero line only
+      motivic cohomology $H^{-s}(-,\mathbb{Q}(-w))$ survives rationally, and it vanishes for $w>0$, and for $w=0$, $s\neq0$.
+      For $0>s>w$ it does not vanish over fields of characteristic $0$ (number fields are their example): there the groups
+      are not torsion. Below the zero line, $s<w$, everything vanishes (Morel).
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 2, w: 1}}
+      - {atlas: motivic_stable, source: {s: 3, w: 2}}
+      - {atlas: motivic_stable, source: {s: -1, w: -2}}
+      - {atlas: motivic_stable, source: {s: -2, w: -3}}
+    citations:
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Introduction, Theorem and the Remark after it (v1, p. 2): torsion for n > 0 as long as q ≥ 0; S[1/2] = S⁺ ⊕ S⁻, S⁻ = S[1/2, η⁻¹]'}
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 5 (v1, p. 9): S[η⁻¹]_Q ≅ EM(W_Q)'}
+      - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 6 and its proof; Remark 5 (v1, pp. 9–10): torsion for a ≠ b, b ≥ 0; for 0 > a > b nonzero in characteristic 0; zero for a < b'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv 1504.04860v1 on the page images of pp. 2 and 10 (and p. 9 in the text layer). The translation of
+        their $\pi_{a,b}$, $\pi_n(\mathbb{S})_q=\pi_{n+q,q}$ into the atlas's $\pi_{s,w}$ and Milnor–Witt stem $s-w$ is the
+        atlas's; the choice of example cells is the atlas's. Statements are about sheaves over a field $k$; Remark 5's
+        non-vanishing is stated for $k$ of characteristic $0$.
+  - id: eta_inverted_sphere
+    kind: interpretation
+    title: What survives when η is inverted — W(k), then nothing in stems 1 and 2
+    text: >-
+      The Hopf map $\eta\in\pi_{1,1}(\mathbb{1})$ keeps the Milnor–Witt stem $s-w$ and raises the weight by one. Inverting
+      it keeps, in each Milnor–Witt stem, only what survives multiplication by $\eta$ in every weight. On the zero line this
+      is the Witt ring $W(k)$ in every weight, by Morel's computation; in the sphere itself $\pi_{w,w}(\mathbb{1})=W(k)$ for
+      $w>0$. Röndigs proved that nothing survives in Milnor–Witt stems 1 and 2: there the $\eta$-inverted sphere has zero
+      groups, over every field of characteristic $\neq2$, and this vanishing enters the computation of the first line by
+      Röndigs, Spitzweck and Østvær. Stem 3 is different: Röndigs recalls that Guillou and Isaksen's computation of the
+      2-completed $\eta$-inverted stems makes stem 3 of the 2-completed sphere nonzero over $\mathbb{R}$ and $\mathbb{C}$. In high weight the atlas holds the integral
+      counterparts: $0$ in stems 1 and 2 (`oro_vanishing_nonreal`) and $W(k)$ in stems 0 and 3 (`or_eta_periodic_witt`).
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 1}}
+      - {atlas: motivic_stable, source: {s: 2, w: 2}}
+      - {atlas: motivic_stable, source: {s: 6, w: 5}}
+      - {atlas: motivic_stable, source: {s: 7, w: 6}}
+      - {atlas: motivic_stable, source: {s: 8, w: 6}}
+    citations:
+      - {ref: Rondigs2016EtaInverted, locator: 'Theorem 1.1 (v3, p. 1): π_{n+1,n}1[1/η] = π_{n+2,n}1[1/η] = 0, characteristic ≠ 2'}
+      - {ref: Rondigs2016EtaInverted, locator: 'Introduction (v3, pp. 1–2): enters the first line of [RSØ]; π_{n,n}1[1/η] ≅ W(F) from Morel; Guillou–Isaksen compute π_{n+k,n} of the 2-completed η-inverted sphere over R and C, so π_{n+3,n} of the 2-completed sphere is nonzero (printed without [1/η])'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv 1602.08798v3 on the page images of pp. 1–2 (130 dpi). The description of inverting
+        $\eta$ as keeping what survives in every weight, the sphere's own zero line ($\pi_{w,w}=W(k)$, the atlas's
+        `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
+        and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
+        without $[1/\eta]$), not read.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

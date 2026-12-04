@@ -151,11 +151,11 @@ theorem aww_first_stem_s_j_3 (k : Type*) [Field k] [PerfectField k] (hchar : rin
   sorry
 -- ATLAS-STUB-END: aww_first_stem_s_j_3
 
--- ATLAS-STUB-BEGIN: aww_punctured_first_stem_conjecture  sha256:f75286466a92859d
-/-- Atlas family `aww_punctured_first_stem_conjecture`: First unstable stem of $S^{n-1+i}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture.
+-- ATLAS-STUB-BEGIN: aww_punctured_first_stem_conjecture  sha256:20d99d28d53bb9b1
+/-- Atlas family `aww_punctured_first_stem_conjecture`: First unstable stem of $S^{n-1}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture.
 Status conjecture; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
 Value: K^M_@{n+2}/24 . GW^@{n}_@{n+1}. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_punctured_first_stem_conjecture/ -/
-theorem aww_punctured_first_stem_conjecture (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n i : ℤ) (h : n ≥ 4 ∧ i ≥ 0) (h1 : 0 ≤ ((2 * n) - 1) + i) (h2 : 0 ≤ n) :
+theorem aww_punctured_first_stem_conjecture (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n i : ℤ) (h : n ≥ 4 ∧ i = 0) (h1 : 0 ≤ ((2 * n) - 1) + i) (h2 : 0 ≤ n) :
     AbSheaf.IsExtension (AbSheaf.modN (KM k (n + 2)) 24) (UnstablePi k (MotSphere k (Int.toNat (((2 * n) - 1) + i)) n.toNat) n.toNat 0) (GWSheaf k n (n + 1)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -190,5 +190,15 @@ theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_smash_higher_contractions
+
+-- ATLAS-STUB-BEGIN: abh_first_stem_suspended  sha256:308f5f52e929c49c
+/-- Atlas family `abh_first_stem_suspended`: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_suspended/ -/
+theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ) (h : s ≥ 4 ∧ d ≥ 2 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ s + d) (h2 : 0 ≤ d) (h3 : 0 ≤ (s + 1) + r) (h4 : 0 ≤ r) :
+    AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (s + d)) d.toNat) (Int.toNat ((s + 1) + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_first_stem_suspended
 
 end MotivicAtlas.Unstable

@@ -648,3 +648,117 @@ The atlas's step: $S^{(n-1+i)+n\alpha}$ is $\mathbb{A}^1$-$(n-2+i)$-connected, s
 $i\geq2$, and the conjecture read literally does not fit these groups (the incompatibility is the atlas's argument, worth an
 expert's look); the two cells named are $\pi_{4,0}(S^{8,4})$ and $\pi_{4,0}(S^{9,4})$. That $\pi_{n+i}$ was meant is the
 atlas's reading.
+
+## Log, 2026-12-04 (Claude, Morel: contractions of $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, lane E)
+
+Read in Morel 2012 (ms numbering, local copy), pages 195–196, and in Asok–Bachmann–Hopkins (arXiv 2306.04631v3), page 8.
+$S^1\wedge\mathbb{G}_m^{\wedge i}$ is the atlas's $S^{1+i,i}$; $\pi_{1+b,b}$ of it is the $b$-th contraction of its fundamental sheaf.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel 2012 (ms) | Theorem 5.40, Remarks 5.41–5.42 (pp. 195–196) | for $n=1$ there is only a canonical epimorphism $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$, an isomorphism for $i\leq2$ (the cases treated earlier); for $i>2$ Morel does not know whether it is one | `pi1_s1_gm_contractions_open` |
+| Morel 2012 (ms) | Theorem 5.13 (as quoted in the atlas's Morel entries) | $[S^n\wedge\mathbb{G}_m^{\wedge i},B]\cong\pi_n(B)_{-i}(k)$ | `pi1_s1_gm_contractions_open` (index) |
+| ABH v3 | 2.1.10 (p. 8) | contraction is an exact endofunctor of strongly $\mathbb{A}^1$-invariant sheaves of groups (quoting Morel's Lemmas 2.32 and 7.33); $\pi_i(\Omega^{1,1}\mathcal{X})\cong\pi_i(\mathcal{X})_{-1}$ | `pi1_s1_gm_contractions_open` |
+
+The atlas's own step: contracting the epimorphism $b$ times gives an epimorphism $\pi_{1+b,b}(S^{1+i,i})\twoheadrightarrow\KMW_{i-b}$
+(with $\KMW_{i-b}=\W$ for $b>i$), so each cell is non-zero but not determined. Recorded as `open_unknown` with a
+`surjects_onto` bound, beside the existing `pi1_s1_gm_open` at $b=0$. Morel's Lemma 7.33 itself was not read; the exactness is
+taken from ABH 2.1.10, which states it.
+
+Not entered from Morel (Remark 5.42): the cases $i\leq2$ (already in the atlas through the Morel line); the general statement
+for $n\geq2$ (Theorem 5.40, already `morel_line`). No later value for $i\geq3$ was found in the sources read for this package.
+
+## Log, 2026-12-04 (Claude, Asok–Bachmann–Hopkins with Asok–Wickelgren–Williams: the first stem of $S^{s+d,d}$, $s\geq4$, lane E)
+
+Read as ABH arXiv 2306.04631v3 (23 Jan 2026), page 70, and AWW arXiv 1507.05152v2 (20 Aug 2016), pages 23–24. ABH write
+$S^{p,q}$ as the atlas does; $\pi_{4+r,r}(S^{3+d,d})$ is the first Milnor–Witt stem ($m=1$) of $S^{3+d,d}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Bachmann–Hopkins (arXiv 2306.04631v3) | Theorem 7.2.2(3) (p. 70) | $k$ of characteristic $0$, $d\geq2$: exact $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, the right map onto for $r\geq d-3$ | `abh_first_stem_suspended` |
+| Asok–Wickelgren–Williams (arXiv 1507.05152v2) | Theorem 3.2.1 and Remark 3.2.3 (pp. 23–24) | for $X$ $\mathbb{A}^1$-$(n-1)$-connected, $n\geq2$, the simplicial EHP sequence $\pi_q(X)\to\pi_{q+1}(\Sigma X)\to\pi_{q+1}(\Sigma X^{\wedge2})\to\pi_{q-1}(X)$; $J(X^{\wedge2})$ is $\mathbb{A}^1$-$(2n-1)$-connected | `abh_first_stem_suspended` |
+
+The atlas's own steps: $X=S^{n+d,d}$ is $\mathbb{A}^1$-$(n-1)$-connected, so by the EHP sequence the simplicial suspension
+$\pi_i(X)\to\pi_{i+1}(\Sigma X)$ is an isomorphism for $i\leq2n-2$; the first stem is $i=n+1$, inside for $n\geq3$; contracting
+$r$ times keeps it an isomorphism (exactness of contraction, ABH 2.1.10). Iterating from $n=3$ carries Theorem 7.2.2(3) to every
+$s\geq4$, as AWW do for $d=3$ in the proof of their Theorem 5.2.5. Index check: $S^{3+d,d}$ suspended $s-3$ times is $S^{s+d,d}$,
+the cell $\pi_{4+r,r}$ becomes $\pi_{s+1+r,r}$, $m=(s+1)-s=1$. Only $r\geq d-3$ (onto, so short exact) and $r\leq d+2$ (where
+$\KM_{d+2-r}$ has non-negative weight) are entered.
+
+Cross-checks on the scratch bundle (all cells where another candidate exists, 88): the family agrees with
+`aww_first_stem_s_j_3` ($d=3$, $r=0$) and with `abh_first_stem_punctured` on $S^{2d-1,d}$ ($s=d-1\geq4$) verbatim. At $r=d+2$
+it gives $\KM_0/24\mathbin{.}\GWsh^{-2}_{-1}$ against $\mathbb{Z}/24$ of `aww_z24_line`, consistent since
+$\GWsh^{-2}_{-1}=\W^{-1}=0$. Where E-01 transports the stable first stem it gives
+$\KM_1/24\mathbin{.}\GWsh^{-1}_0$ against $\mathbb{Z}/2\oplus\KM_1/24$ ($\mathrm{GW}^{[3]}_0(k)=\mathbb{Z}/2$) and
+$\KM_2/24\mathbin{.}\GWsh^{0}_1$ against $\KM_2/24\oplus\mathbb{Z}/2\oplus\KM_1/2$ ($\mathrm{KO}_1(k)=\mathbb{Z}/2\oplus k^\times/2$):
+consistent, the stable side also shows the extension splitting on sections. These identifications of Grothendieck–Witt groups
+of a field are the atlas's (standard) steps; no disagreement found.
+
+Not entered from Asok–Bachmann–Hopkins §7.2: the cells $r<d-3$ (the right map is not known to be onto there); Theorem 7.2.2(1)
+and (2) (see E-01); Theorem 7.2.1 (already in the atlas as `abh_first_stem_punctured`).
+
+
+## Log, 2026-12-04 (Claude, a correction to Asok–Wickelgren–Williams's conjecture)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AWW (arXiv 1507.05152v2) | Conjecture 5.2.10, p. 51 (re-read on the page image, 200 dpi) | for $n\geq4$ and $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$, not $n+i$ | `aww_punctured_first_stem_conjecture` |
+
+The atlas's step: $S^{(n-1+i)+n\alpha}$ is $(n-2+i)$-connected, so for $i=1$ its $\pi_n$ is $\KMW_{n}$ (`morel_line`) and for
+$i\geq2$ it is $0$ (`morel_vanishing`); read literally the conjecture is false there. The family now covers $i=0$ only; that
+$\pi_{n+i}$ was meant is the atlas's guess, stated as such in the item.
+
+## Log, 2026-12-04 (Claude, lane G: Ananyevskiy–Levine–Panin, the η-inverted sphere rationally)
+
+Read in arXiv 1504.04860v1 (19 Apr 2015, the only version); pp. 2 and 10 on page images (130 dpi), p. 9 in the text
+layer (LaTeX, clean).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ananyevskiy–Levine–Panin (v1) | Introduction, Theorem and Remark, p. 2 | $\pi_n(\mathbb{S}^-_k)_*$ torsion for $n>0$; with Cisinski–Déglise, $\pi_n(\mathbb{S}_k)_q:=\pi_{n+q,q}(\mathbb{S}_k)$ torsion for $n>0$, $q\ge0$; $\mathbb{S}_k[1/2]=\mathbb{S}^+\oplus\mathbb{S}^-$, $\mathbb{S}^-=\mathbb{S}_k[1/2,\eta^{-1}]$, $\mathbb{S}^+_{\mathbb{Q}}$ rational motivic cohomology | note `motivic_serre_finiteness` |
+| ALP (v1) | Theorem 5, p. 9 | $\mathbb{S}[\eta^{-1}]_{\mathbb{Q}}\to EM(W_{\mathbb{Q}})$ is an isomorphism | same |
+| ALP (v1) | Theorem 6 and proof, Remark 5, pp. 9–10 | $\pi_{a,b}(\mathbb{S}^-_k)$ torsion for $a\ne b$; $\pi_n(\mathbb{S}_k)_q$ torsion for $n\ne0$, $q\ge0$; for $0>a>b$, $\pi_{a,b}(\mathbb{S}_k)_{\mathbb{Q}}=H^{-a}(-,\mathbb{Q}(-b))$, nonzero for $k$ of characteristic $0$; $\pi_{a,b}(\mathbb{S}_k)=0$ for $a<b$ (Morel) | same |
+
+Not entered: the rational η-inverted values themselves ($\pi_{a,b}(\mathbb{1}[\eta^{-1}])_{\mathbb{Q}}=0$ for $a\ne b$,
+$W_{\mathbb{Q}}$ for $a=b$): no localization marker for η-inversion or rationalization exists (see notes.md).
+
+## Log, 2026-12-04 (Claude, lane G: Röndigs, the η-inverted sphere)
+
+Read in arXiv 1602.08798v3 (9 Jan 2018), pp. 1–2 on page images (130 dpi); bibliography in the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Röndigs (arXiv 1602.08798v3) | Theorem 1.1, p. 1 | $F$ a field of characteristic $\neq2$: $\pi_{n+1,n}\mathbb{1}[1/\eta]=\pi_{n+2,n}\mathbb{1}[1/\eta]=0$ for every integer $n$ | note `eta_inverted_sphere` |
+| Röndigs (v3) | Introduction, pp. 1–2 | the vanishing enters the first-line computation of [31] = Röndigs–Spitzweck–Østvær, arXiv 1604.00365; Morel's zero line implies $\pi_{n,n}\mathbb{1}[1/\eta]\cong W(F)$ for every $n$; Guillou–Isaksen [10], [11] compute $\pi_{n+k,n}\mathbb{1}^\wedge_2[1/\eta]$ over $\mathbb{C}$, $\mathbb{R}$, which implies "$\pi_{n+3,n}\mathbb{1}^\wedge_2$" nontrivial there (printed without $[1/\eta]$) | same |
+
+Not entered: the η-inverted groups as cell values (no marker for η-inversion; see notes.md).
+
+## Log, 2026-12-04 (Claude, lane G: Asok–Fasel, Oberwolfach report 2013)
+
+Read in the authors' four-page manuscript "Oberwolfach Report: June 2013" (local copy from the papers folder; pdfTeX);
+pp. 2–3 on the 300 dpi page images, p. 1 (setting) in the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel OWR 2013 | p. 1, first paragraph | $k$ perfect, characteristic $\neq2$; aim: a conjectural description of $\pi_n(\mathbb{A}^n\smallsetminus0)$, $n\ge4$ | `aww_punctured_first_stem_conjecture` (statement) |
+| Asok–Fasel OWR 2013 | Proposition 2 and Theorem 3, p. 2 | the degree map $s_{n*}\colon\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ (Suslin matrices) is not onto for $n\ge4$, onto after $(n-3)$-fold and split onto after $n$-fold contraction (announced, no proof) | same (citation, "announced without proof") |
+| Asok–Fasel OWR 2013 | Proposition 6, Conjecture 7, p. 3 | $\mathbf{K}^{MW}_{n+2}\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ is zero ($n\ge4$); conjecture: $\mathbf{K}^M_{n+2}/24\to\pi_n(\mathbb{A}^n\smallsetminus0)\to\mathbf{GW}^n_{n+1}$ exact, short exact after $n$-fold contraction | same (citation: the original conjecture for $i=0$) |
+| Asok–Fasel OWR 2013 | Remark 8, p. 3 | the conjecture stabilizes to Morel's conjecture on the stable $\pi_1$; the stable one does not imply the unstable one | not used (context) |
+
+$\mathbf{K}^M$ (not $\mathbf{K}^{MW}$) in Conjecture 7 checked on the page image.
+
+## Log, 2026-12-04 (Claude, stable connectivity over finite fields)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Druzhinin 2019 (arXiv 1911.05014v3) | Theorem 1, Remark 2 (p. 2) | Morel's Theorem 6.1.8 (K-Theory 2005) over an arbitrary base field: connective $S^1$-spectra stay connective after $\mathbb{A}^1$-localization; hence the sheaves $\pi^{\mathbb{P}^1}_{i+j,j}(X)$ vanish for $i<0$, $X$ smooth | `motivic_stable_vanishing` |
+| the same | §1.1 (p. 1), §1.4 (p. 3) | Morel's Trieste notes give an argument over perfect fields, Morel 2005 one over infinite fields via Gabber's presentation lemma; Hogadi–Kulkarni's lemma over finite fields makes the second cover every field | `motivic_stable_vanishing` |
+| the same | Theorem 7 (p. 8) | for $S$ of Krull dimension $d$, $U$ essentially smooth henselian local, $F$ connective: $[U,F\wedge S^i]=0$ in $\mathcal{SH}^{S^1}(S)$ and $\mathcal{SH}(S)$ for $i>d$; no hypothesis on residue fields ($d=0$: any field) | `motivic_stable_vanishing` |
+| Hogadi–Kulkarni (arXiv 1612.09393v3) | Theorem 1.1 (p. 1); Introduction (p. 1) | Gabber's presentation lemma for a smooth variety over a finite field; the published proof had covered infinite fields only. The paper states no connectivity consequence | `motivic_stable_vanishing` |
+| Wilson–Østvær (arXiv 1601.06398v2) | Remark 1.4 (p. 3); §2.4 (p. 8) | the published proof (they cite Morel 2012) holds for infinite fields; Panin's finite-field argument is private, so they assume connectivity over $\mathbb{F}_q$ (2017; predates Druzhinin, does not cite Hogadi–Kulkarni) | context only |
+
+Not read: Morel 2005 (K-Theory 35, Theorem 6.1.8) and Morel 2004 (ICTP Trieste notes, Theorems 4.2.10, 5.2.3); neither is on
+arXiv. Their hypotheses are taken from Druzhinin's account (and Schmidt–Strunk, arXiv 1602.08356v3, Theorem 4.2, p. 17, which
+quotes Theorem 6.1.8 for "the spectrum of a field"). Morel 2012 (manuscript, read from the project's cached copy), footnote 2
+(ms p. 10): the presentation lemma was proven in the literature only for $k$ infinite; Gabber's finite-field proof was a
+private communication.

@@ -85,6 +85,26 @@
 - Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Lemma 2.36, Remark 5.42): the twisted spheres $S^{q,q}=\mathbb{G}_m^{\wedge q}$,
   $q\geq2$, are discrete, so all their cells of positive simplicial degree vanish, and so do the contractions $\pi_{b,b}$ for
   $b>q$ (`gm_smash_discrete_vanishing`, `gm_smash_higher_contractions`); 252 cells on the pages $S^{2,2}$ to $S^{7,7}$.
+- Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Remark 5.42): the contractions $\pi_{1+b,b}(S^{1+i,i})$, $i\geq3$,
+  $b\geq1$, of the unknown fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$ are open; each maps onto $\KMW_{i-b}$
+  (`pi1_s1_gm_contractions_open`, 45 cells).
+- Asok–Bachmann–Hopkins (arXiv 2306.04631v3, Theorem 7.2.2(3)) carried along simplicial suspension (Asok–Wickelgren–Williams,
+  Theorem 3.2.1): over a field of characteristic $0$ the first Milnor–Witt stem of $S^{s+d,d}$, $s\geq4$, $d\geq2$, is an extension
+  of $\GWsh^{d-r}_{d+1-r}$ by $\KM_{d+2-r}/24$ for $d-3\leq r\leq d+2$ (`abh_first_stem_suspended`, 137 cells).
+- Asok–Wickelgren–Williams's Conjecture 5.2.10 (`aww_punctured_first_stem_conjecture`) restricted to $i=0$: printed as $\pi_n(S^{(n-1+i)+n\alpha})$ for all $i\geq0$, it contradicts Morel's connectivity and his computation of the first stem for $i\geq1$ (found by lane E's cross-check).
+- Ananyevskiy, Levine and Panin, *Witt sheaves and the η-inverted sphere spectrum* (arXiv 1504.04860v1), read: a note
+  "Torsion off the zero line — motivic Serre finiteness" on the motivic stable stems (torsion for Milnor–Witt stem ≠ 0 and
+  weight ≥ 0; rationally the η-inverted sphere is the Witt sheaf; non-torsion for 0 > s > w in characteristic 0).
+- Röndigs, *On the η-inverted sphere* (arXiv 1602.08798v3), read: a note "What survives when η is inverted" on the
+  motivic stable stems (the Witt ring on the zero line, nothing in Milnor–Witt stems 1 and 2 over every field of
+  characteristic ≠ 2, the input to Röndigs–Spitzweck–Østvær's first line).
+- Asok and Fasel, *Toward a meta-stable range in A¹-homotopy theory of punctured affine spaces* (Oberwolfach report,
+  June 2013), read: cited as the original of the conjecture on $\pi_n(\mathbb{A}^n\smallsetminus0)$, $n\ge4$
+  (Conjecture 7) and for the announced surjectivity of the degree map after $(n-3)$-fold contraction (Theorem 3), on the
+  conjecture family of Asok–Wickelgren–Williams.
+- Stable connectivity of the motivic sphere (`motivic_stable_vanishing`) now cites sources that cover finite fields:
+  Hogadi–Kulkarni (arXiv 1612.09393, Gabber's presentation lemma over finite fields) and Druzhinin (arXiv 1911.05014,
+  stable connectivity over any field and over a base); previously only a characteristic-0 statement was cited.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
