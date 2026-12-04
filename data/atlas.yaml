@@ -773,6 +773,15 @@ references:
     pages: 3617–3627
     arxiv: '1603.09305'
     note: Read as arXiv v1. Table 1 summarizes Araki–Iriye; its values were read off the rendered page.
+  - id: BelmontGuillouIsaksen2020
+    type: preprint
+    authors: [Eva Belmont, Bertrand J. Guillou, Daniel C. Isaksen]
+    title: C₂-equivariant and R-motivic stable stems, II
+    year: 2020
+    arxiv: '2001.02251'
+    note: >-
+      Read as arXiv v1 (7 Jan 2020), the only version; arXiv lists no journal reference and a published version was
+      not checked. Indexing as in Dugger–Isaksen, the atlas's $C_2$ convention. Its groups are completed at 2 and $\eta$.
   - id: RondigsSpitzweckOstvaer2019
     type: article
     authors: [Oliver Röndigs, Markus Spitzweck, Paul Arne Østvær]
@@ -931,6 +940,36 @@ map_rules:
     citations: [{ref: DuggerIsaksen2017, locator: Theorem 4.1}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
+  - id: bgi_iso
+    title: R-motivic and C₂-equivariant stems agree in a wider range
+    map: c2_stable_realization
+    where: 2*w - s < 5 and not (s == 0 and w == 2)
+    property: iso
+    qualifier: after completion at 2 and η
+    base: {id: R}
+    status: proved
+    statement: >-
+      Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the stems completed at $2$ and $\eta$ is an isomorphism
+      for $2w-s<5$ and $(s,w)\neq(0,2)$; this supersedes the Dugger–Isaksen range. It is sharp: for every $k\geq1$ the map is
+      not an isomorphism at $(s,w)=(8k+1,4k+3)$, where $2w-s=5$.
+    citations:
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(1) (v1, p. 2)'}
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Example 4.3 (v1, pp. 8–9)', note: 'the elements γ/τ·P^k h_1 in degree (8k+1, 4k+3) are not in the image; the range is sharp'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: bgi_inj
+    title: R-motivic to C₂-equivariant, injective edge (wider range)
+    map: c2_stable_realization
+    where: 2*w - s == 5
+    property: injective
+    qualifier: after completion at 2 and η
+    base: {id: R}
+    status: proved
+    statement: Betti realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the stems completed at $2$ and $\eta$ is injective for $2w-s=5$.
+    citations:
+      - {ref: BelmontGuillouIsaksen2020, locator: 'Theorem 1.1(2) (v1, p. 2)'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
   - id: fixed_points_negative
     title: Geometric fixed points in negative stems
     map: fixed_points_c2_stable

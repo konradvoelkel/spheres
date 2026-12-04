@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (late night) — new references
+
+- Belmont–Guillou–Isaksen, *C₂-equivariant and ℝ-motivic stable stems, II* (arXiv 2001.02251v1): two map rules on $C_2$-realization over ℝ, an isomorphism of the stems completed at 2 and η for $2w-s<5$, $(s,w)\neq(0,2)$ (sharp, Example 4.3), and injectivity for $2w-s=5$ (`bgi_iso`, `bgi_inj`, Theorem 1.1); citation-checked.
+
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
 - `scripts/atlas/lean.py` renders a Lean statement for every entry, table cell, family, rule and map rule in all atlases, from the typed domain: 191 theorems (was 4), all checked by `lake build` and audited. The classical unstable atlas is stated against mathlib's homotopy groups of the unit sphere (`π₅(S³) ≅ ℤ/2` is `Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)`) and needs no placeholder; the other atlases get placeholders per kind in `Core.lean` (`StablePi`, `StableStem`, `C2StablePi`, ...), values become `ℤ`, `ZMod n`, products, `ModN` and `IsExtension`.

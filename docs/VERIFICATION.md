@@ -171,3 +171,14 @@ about framings, so it is not cited.
 The atlas's own arithmetic: $b_2, b_3, b_4 = 28, 992, 8128$ recomputed from $\zeta(-3)=1/120$, $\zeta(-5)=-1/252$,
 $\zeta(-7)=1/240$; $|\Theta_7|=28$ from Theorem 1.5(2) with $\pi^s_7=\operatorname{im}J$. Pontryagin's own papers and
 Kervaire–Milnor's were not read; the notes rest on the expositions cited.
+
+## Log, 2026-12-04 (Claude, new references, late night)
+
+Each statement was read on the rendered PDF page at its locator, in the version named; the index translation was
+checked against the conventions.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Belmont–Guillou–Isaksen (arXiv 2001.02251v1) | p. 1, §1 | $\pi^{\mathbb{R}}_{*,*}$ completed at 2 and $\eta$, $\pi^{C_2}_{*,*}$ the corresponding 2-complete groups; the map is equivariant Betti realization; indices $(s,w)$ as in Dugger–Isaksen | `bgi_iso`, `bgi_inj` |
+| BGI v1 | Theorem 1.1 (p. 2) | realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ iso for $2w-s<5$, $(s,w)\neq(0,2)$; injective for $2w-s=5$; supersedes Dugger–Isaksen | `bgi_iso`, `bgi_inj` |
+| BGI v1 | Example 4.3 (pp. 8–9) | not an isomorphism at $(8k+1,4k+3)$, $k\ge1$: the range of Theorem 1.1(1) is sharp | `bgi_iso` (statement) |
