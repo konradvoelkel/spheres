@@ -131,4 +131,44 @@ theorem simplicial_circle_higher_vanishing (k : Type*) [Field k] [PerfectField k
   sorry
 -- ATLAS-STUB-END: simplicial_circle_higher_vanishing
 
+-- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:e01f681c6466794b
+/-- Atlas family `aww_a3_witt_line`: The Witt line of $\pi_3(\mathbb{A}^3\smallsetminus0)$.
+Status proved; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
+Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_a3_witt_line/ -/
+theorem aww_a3_witt_line (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (j : ℤ) (h : j ≥ 6) (h1 : 0 ≤ 3 + j) (h2 : 0 ≤ j) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) (Int.toNat (3 + j)) j.toNat) (WittSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_a3_witt_line
+
+-- ATLAS-STUB-BEGIN: aww_first_stem_s_j_3  sha256:18d22dbcffbe73e4
+/-- Atlas family `aww_first_stem_s_j_3`: $\pi_{j+1}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$, $j\geq4$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
+Value: K^M_5/24 . GW^3_4. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_first_stem_s_j_3/ -/
+theorem aww_first_stem_s_j_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) (j : ℤ) (h : j ≥ 4) (h1 : 0 ≤ j + 3) (h2 : 0 ≤ j + 1) :
+    AbSheaf.IsExtension (AbSheaf.modN (KM k 5) 24) (UnstablePi k (MotSphere k (Int.toNat (j + 3)) 3) (Int.toNat (j + 1)) 0) (GWSheaf k 3 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_first_stem_s_j_3
+
+-- ATLAS-STUB-BEGIN: aww_punctured_first_stem_conjecture  sha256:f75286466a92859d
+/-- Atlas family `aww_punctured_first_stem_conjecture`: First unstable stem of $S^{n-1+i}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture.
+Status conjecture; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
+Value: K^M_@{n+2}/24 . GW^@{n}_@{n+1}. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_punctured_first_stem_conjecture/ -/
+theorem aww_punctured_first_stem_conjecture (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n i : ℤ) (h : n ≥ 4 ∧ i ≥ 0) (h1 : 0 ≤ ((2 * n) - 1) + i) (h2 : 0 ≤ n) :
+    AbSheaf.IsExtension (AbSheaf.modN (KM k (n + 2)) 24) (UnstablePi k (MotSphere k (Int.toNat (((2 * n) - 1) + i)) n.toNat) n.toNat 0) (GWSheaf k n (n + 1)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_punctured_first_stem_conjecture
+
+-- ATLAS-STUB-BEGIN: aww_z24_line  sha256:0477a0a127cc65f4
+/-- Atlas family `aww_z24_line`: $\mathbb{Z}/24$ in $\pi_{j+6,5}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: contains_quad_closed).
+Value: Z/24. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_z24_line/ -/
+theorem aww_z24_line (k : Type*) [Field k] [CharZero k] (hqc : ContainsQuadClosedSubfield k) (j : ℤ) (h : j ≥ 3) (h1 : 0 ≤ j + 3) (h2 : 0 ≤ j + 6) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (j + 3)) 3) (Int.toNat (j + 6)) 5) (AbSheaf.const k (ZMod 24)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: aww_z24_line
+
 end MotivicAtlas.Unstable

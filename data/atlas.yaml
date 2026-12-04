@@ -131,6 +131,7 @@ vocabularies:
     - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite]}
     - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed]}
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
+    - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -307,7 +308,7 @@ vocabularies:
     - id: motivic_ehp
       label: Simplicial EHP sequence
       category: comparison
-      references: [AsokBachmannHopkins2023]
+      references: [AsokBachmannHopkins2023, AsokWickelgrenWilliams2017]
       summary:
         text: The simplicial EHP sequence of Asok, Wickelgren and Williams (2017) is a motivic analogue of the classical EHP sequence for simplicial suspension, built from the James model of $\Omega\Sigma X$. Asok, Bachmann and Hopkins combine its exact sequence and its $d^1$-differential, zero for $d$ even and multiplication by $h$ for $d$ odd, with $\mathbb{P}^1$-stabilization to compute the first stem of $S^{3+d,d}$.
         citations:
@@ -315,6 +316,8 @@ vocabularies:
             locator: proof of Theorem 7.2.2 (v3, p. 71)
           - ref: AsokBachmannHopkins2023
             locator: p. 39 (v3), the James model
+          - ref: AsokWickelgrenWilliams2017
+            locator: Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)
         verification:
           level: citation_checked
           by: claude
@@ -943,6 +946,21 @@ references:
       Read as arXiv v2 (23 Dec 2009). The journal reference and DOI were checked against the publisher record (Numdam) on 2026-12-04.
       Base point of $\mathbb{P}^1$ at $\infty$; $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}$ is the atlas's sections of
       $\pi_{2,1}(S^{2,1})$. Its [9] is a preprint of Morel's book with another numbering ("theorem 4.36").
+  - id: AsokWickelgrenWilliams2017
+    type: article
+    authors: [Aravind Asok, Kirsten Wickelgren, Ben Williams]
+    title: The simplicial suspension sequence in A¹-homotopy
+    year: 2017
+    venue: Geometry & Topology
+    volume: '21'
+    pages: 2093–2160
+    arxiv: '1507.05152'
+    doi: 10.2140/gt.2017.21.2093
+    note: >-
+      Read as arXiv v2 (20 Aug 2016). The journal reference and DOI were checked against the publisher record on 2026-12-04. $S^{i+j\alpha}=S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the atlas's $S^{i+j,j}$ and
+      $\pi^{\mathbb{A}^1}_{i+j\alpha}$ its $\pi_{i+j,j}$ (as in Asok–Fasel–Williams; checked against $S^{2+3\alpha}=\mathbb{A}^3\smallsetminus0$
+      and Morel's $\pi_{2n-1+j\alpha}S^{2n-1+2q\alpha}\cong(\KMW_{2q})_{-j}$, p. 52). §5.2 assumes $k$ infinite, perfect, of
+      characteristic $\neq2$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1845,6 +1863,200 @@ families:
     citations:
       - {ref: Morel2012, locator: 'ms Introduction, Remark 8(1) (p. 9)', note: 'a sheaf of sets is A¹-invariant iff it is A¹-local as a space'}
     verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'Remark 8 read on the page; that maps from a connected space to a discrete one are constant is the atlas''s step.'}
+    added: '2026-12-04'
+  - id: aww_a3_witt_line
+    atlas: motivic_unstable
+    title: The Witt line of $\pi_3(\mathbb{A}^3\smallsetminus0)$
+    params: [j]
+    where: j >= 6
+    target: {p: 5, q: 3}
+    source: {a: 3 + j, b: j}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      For $j\geq6$, $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)=\pi^{\mathbb{A}^1}_{3+j\alpha}(S^{2+3\alpha})\cong\W$, through
+      $\pi_{3+j\alpha}(\Omega S^{4+5\alpha})\cong(\KMW_5)_{-j}$.
+    sketch: >-
+      Contract the sequence $\GWsh^3_5\to\KMW_5\to\pi_3(S^{2+3\alpha})\to\GWsh^3_4\to0$ of Asok–Fasel $j$ times: both
+      Grothendieck–Witt terms vanish for $j\geq6$.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Lemma 5.2.2(1) and its proof (v2, p. 46)'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: aww_first_stem_s_j_3
+    atlas: motivic_unstable
+    title: $\pi_{j+1}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$, $j\geq4$
+    params: [j]
+    where: j >= 4
+    target: {p: j + 3, q: 3}
+    source: {a: j + 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2, char_ne_3]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: proved
+    value:
+      latex: \KM_{5}/24\mathbin{.}\GWsh^{3}_{4}
+      plain: K^M_5/24 . GW^3_4
+      extension: {sub: \KM_5/24, quotient: \GWsh^3_4, split: unknown}
+    statement: >-
+      For $j\geq3$ the simplicial suspension $\pi_4((\mathbb{P}^1)^{\wedge3})\to\pi_{j+1}(S^{j+3\alpha})$ is an isomorphism,
+      so $0\to\KM_5/24\to\pi_{j+1,0}(S^{j+3,3})\to\GWsh^3_4\to0$ for every $j\geq4$ (the case $j=3$ is
+      `afw_pi_4_0_of_s_6_3`). Asok–Wickelgren–Williams state the sequence as $0\to\mathbf{F}'_5\to\pi_{j+1}(S^{j+3\alpha})\to\GWsh^3_4\to0$
+      with $\KM_5/24\twoheadrightarrow\mathbf{F}'_5$ (characteristic $0$, a quadratically closed subfield); Asok–Fasel–Williams
+      show the left map is injective for $j=3$.
+    sketch: >-
+      $S^{3+3\alpha}$ is $\mathbb{A}^1$-$2$-connected, so in the EHP sequence of Theorem 3.2.1 the sheaves of
+      $J(X^{\wedge2})$ vanish through degree $5$ (Remark 3.2.3) and $E$ is an isomorphism on $\pi_4$; the authors use
+      exactly this in the proof of Theorem 5.2.5. The value at $j=3$ is Asok–Fasel–Williams' Theorem 3.3.10(1); the
+      combination is the atlas's.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.2.5 and the first paragraph of its proof (v2, p. 48)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)', note: 'simplicial EHP sequence; J(X^∧2) is A¹-(2n−1)-connected'}
+      - {ref: AsokFaselWilliams2020, locator: 'Theorem 3.3.10(1) (v2, p. 22)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'value combined by the atlas from AWW (suspension isomorphism for j ≥ 3, as in their proof of 5.2.5) and AFW (j = 3); the hypotheses are those of AFW'
+    added: '2026-12-04'
+  - id: aww_z24_line
+    atlas: motivic_unstable
+    title: '$\mathbb{Z}/24$ in $\pi_{j+6,5}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$'
+    params: [j]
+    where: j >= 3
+    target: {p: j + 3, q: 3}
+    source: {a: j + 6, b: 5}
+    base: {id: char0_field, requires: [contains_quad_closed]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: proved
+    value:
+      latex: \mathbb{Z}/24
+      plain: Z/24
+      generators: [{latex: '\Sigma^{j-2+\alpha}\nu', note: 'a suspension of the motivic Hopf map $\nu\colon S^{3+4\alpha}\to S^{2+2\alpha}$'}]
+    statement: >-
+      Over a field of characteristic $0$ containing a quadratically closed subfield,
+      $\pi^{\mathbb{A}^1}_{j+1+5\alpha}(S^{j+3\alpha})=\pi_{j+6,5}(S^{j+3,3})\cong\mathbb{Z}/24$ for every $j\geq3$, generated by
+      $\Sigma^{j-2+\alpha}\nu$. The introduction states it as $\pi_{4+i+5\alpha}(S^{3+i}_s\wedge\mathbb{G}_m^{\wedge3})\cong\mathbb{Z}/24$,
+      $i\geq0$, for fields containing an algebraically closed subfield.
+    sketch: Five-fold contraction of the sequence $0\to\mathbf{F}'_5\to\pi_{j+1}(S^{j+3\alpha})\to\GWsh^3_4\to0$ of Theorem 5.2.5.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: contractions, role: contributory}
+      - {id: motivic_j_homomorphism, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Corollary 5.2.7 (v2, p. 50)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.2.5, last sentence (v2, p. 48)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4 (v2, p. 3)', note: introduction}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    added: '2026-12-04'
+  - id: aww_punctured_first_stem_conjecture
+    atlas: motivic_unstable
+    title: First unstable stem of $S^{n-1+i}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture
+    params: [n, i]
+    where: n >= 4 and i >= 0
+    target: {p: 2*n - 1 + i, q: n}
+    source: {a: n, b: 0}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: conjecture
+    value:
+      latex: \KM_{@{n+2}}/24\mathbin{.}\GWsh^{@{n}}_{@{n+1}}
+      plain: K^M_@{n+2}/24 . GW^@{n}_@{n+1}
+      extension: {sub: '\KM_{n+2}/24', quotient: '\GWsh^n_{n+1}', split: unknown, note: 'conjectured only as an exact sequence $\KM_{n+2}/24\to\pi\to\GWsh^n_{n+1}$: onto after $(n-3)$-fold, short exact after $n$-fold contraction (as in `abh_first_stem_punctured`, "." marks the two ends)'}
+    statement: >-
+      Asok–Wickelgren–Williams conjecture, for $n\geq4$ and $i\geq0$, an exact sequence
+      $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$ whose right map becomes an epimorphism after
+      $(n-3)$-fold contraction and which becomes short exact after $n$-fold contraction (a refinement of Asok–Fasel's
+      Conjecture 7 of 2013). For $i=0$ in characteristic $0$ the atlas's `abh_first_stem_punctured` (Asok–Bachmann–Hopkins)
+      gives such a sequence, exact on the left; the comparison is the atlas's.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Remark 5.2.11 (v2, p. 51)', note: 'an unstable refinement of Morel''s conjecture on the stable π_1, proved by RSØ in characteristic 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'the hypotheses are those of §5.2 (infinite perfect field, char ≠ 2); the pointer to ABH is the atlas''s'
+    added: '2026-12-04'
+  - id: aww_rational_hopf
+    atlas: motivic_unstable
+    title: Rational non-triviality of $\pi_{2n-1+j,j}(S^n_s\wedge\mathbb{G}_m^{\wedge q})$
+    params: [n, q, j]
+    where: n >= 4 and n % 2 == 0 and q >= 2 and q % 2 == 0 and j >= 0 and j <= 2*q
+    target: {p: n + q, q: q}
+    source: {a: 2*n - 1 + j, b: j}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{2q-j}\otimes\mathbb{Q}'], note: 'after tensoring with Q; the rationalized sheaf is non-zero'}
+    statement: >-
+      For even $n>2$, even $q\geq2$ and $0\leq j\leq2q$, the James–Hopf invariant gives a surjection
+      $\pi_{2n-1+j,j}(S^{n+q,q})\otimes\mathbb{Q}\twoheadrightarrow\KMW_{2q-j}\otimes\mathbb{Q}$, exact after the rationalized
+      suspension, and $\pi_{2n-1+j,j}(S^{n+q,q})\otimes\mathbb{Q}\neq0$: an analogue of Hopf's $\pi_{4n-1}(S^{2n})\to\mathbb{Z}$.
+      Over a formally real field this holds for every $j\geq0$ (`aww_rational_hopf_real`). The integral sheaf is not
+      determined; the rational statement is proved and recorded as a bound.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.3.1(1)–(2) (v2, p. 52)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 3 (v2, p. 3)', note: 'introduction; it states n, q ≥ 2 and "j ≤ 2n − 1", the body n > 2 and 0 ≤ j ≤ 2q (used here, as the proof gives)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'Theorem 5.3.1(2) is stated for k not formally real; for formally real k part (3) covers all j ≥ 0, so the range j ≤ 2q holds over every perfect field of characteristic ≠ 2'
+    added: '2026-12-04'
+  - id: aww_rational_hopf_real
+    atlas: motivic_unstable
+    title: Rational non-triviality over $\mathbb{R}$ beyond weight $2q$
+    params: [n, q, j]
+    where: n >= 4 and n % 2 == 0 and q >= 2 and q % 2 == 0 and j > 2*q
+    target: {p: n + q, q: q}
+    source: {a: 2*n - 1 + j, b: j}
+    base: {id: R}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\KMW_{2q-j}\otimes\mathbb{Q}=\W\otimes\mathbb{Q}'], note: 'after tensoring with Q; non-zero over a formally real field'}
+    statement: >-
+      Over a formally real field, for even $n>2$, even $q\geq2$ and every $j\geq0$, $\pi_{2n-1+j,j}(S^{n+q,q})\otimes\mathbb{Q}$
+      surjects onto $\KMW_{2q-j}\otimes\mathbb{Q}$ and is non-zero; recorded here over $\mathbb{R}$ for $j>2q$, where
+      $\KMW_{2q-j}=\W$. The integral sheaf is not determined; the rational statement is proved and recorded as a bound.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.3.1(1), (3) (v2, p. 52)'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Corollary 5.1.10(2) (v2, p. 45)', note: 'W ⊗ Q ≠ 0 over a formally real field'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     added: '2026-12-04'
 tables:
   - id: toda_unstable_table

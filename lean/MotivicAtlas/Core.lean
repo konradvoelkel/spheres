@@ -107,6 +107,9 @@ axiom PiF0KQ (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
 /-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`. -/
 axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
 
+/-- Placeholder: `k` contains a quadratically closed subfield. -/
+axiom ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop
+
 /-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
 axiom GWtilde (k : Type u) [Field k] : Type
 
