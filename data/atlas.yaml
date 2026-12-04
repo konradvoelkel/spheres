@@ -19,7 +19,7 @@ atlases:
     kind: motivic_stable
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
-    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z]
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z, Spec_Z_p]
     display: {m_min: -1, m_max: 4, w_min: -5, w_max: 6}
   - id: classical_unstable
     label: Classical, unstable
@@ -123,6 +123,16 @@ vocabularies:
       label: $\ell$-completed, over a separably closed field of characteristic $\neq\ell$
       symbol: \ell
       properties: [l_adic]
+    - id: Spec_Z_p
+      label: $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$ prime
+      description: >-
+        The integers localized at a prime $p>5$. Not a field: a discrete valuation ring with residue field
+        $\mathbb{F}_p$ and fraction field $\mathbb{Q}$. Röndigs (2026) computes the motivic stems with $s\le w+1$ over
+        $\mathbb{Z}$ and over $\mathbb{Z}_{(p)}$; his identification with Milnor–Witt K-theory over $\mathbb{Z}_{(p)}$ needs
+        $p>5$, so the base is restricted to it. Results over $\operatorname{Spec}\mathbb{Z}$ do not transfer here
+        automatically, and no map evaluates here.
+      symbol: \mathbb{Z}_{(p)}
+      properties: [dedekind]
   requirements:
     - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
@@ -709,6 +719,13 @@ vocabularies:
       latex: H^{#0,#1}
       role: group
       description: Integral motivic cohomology $H^{p,q}(k;\mathbb{Z})$ of the base field.
+    - id: KMW_naive
+      plain: K^MW,naive_#0
+      latex: \mathbf{K}^{\mathrm{MW},\mathrm{naive}}_{#0}
+      role: sheaf
+      description: >-
+        Naive Milnor–Witt K-theory of the base ring $R$: Morel's presentation by generators $[u]$, $u\in R^\times$, and
+        $\eta$ applied to $R$ itself (Röndigs 2026, §2). Over a field it is $K^{MW}_{#0}(k)$.
 references:
   - id: Morel2012
     type: book
@@ -859,8 +876,8 @@ references:
     arxiv: '2610.03069'
     note: >-
       Read as arXiv v2 (8 Oct 2026); no journal reference on arXiv. Its $\pi_{s+(w)}$ is $\pi_{s+w,w}$ (p. 2), so its
-      Milnor–Witt stem $s$ is the atlas's $m$. Results over $\mathbb{Z}_{(p)}$, $p>5$, are not recorded: the atlas has
-      no such base.
+      Milnor–Witt stem $s$ is the atlas's $m$. Results over $\mathbb{Z}_{(p)}$ are recorded over the base
+      $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$, the range of its Theorem 4.5.
   - id: RondigsSpitzweckOstvaer2019
     type: article
     authors: [Oliver Röndigs, Markus Spitzweck, Paul Arne Østvær]
@@ -1209,6 +1226,24 @@ rules:
       - {ref: OrmsbyRondigsOstvaer2017, locator: 'Example 1.6 (v1, p. 3)', note: 'π_{18+37α}1 = 0 from Toda''s π_18; π_{61+123α}1 = 0 from Ravenel''s π_61[1/2] = 0'}
       - {ref: Hatcher2002, locator: '§4.2, table on p. 384', note: 'the stems π^s_m, m ≤ 19, after Toda'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'the stems m ≤ 19 are selected by the atlas from its Toda table; m = 61 rests on Ravenel as quoted in Example 1.6'}
+    added: '2026-12-04'
+  - id: rondigs_z_p_vanishing
+    atlas: motivic_stable
+    title: Stable connectivity of the motivic sphere over $\operatorname{Spec}\mathbb{Z}_{(p)}$
+    kind: vanishing
+    where: m < 0
+    base: {id: Spec_Z_p}
+    level: sections
+    status: proved
+    statement: >-
+      Over $\mathbb{Z}_{(p)}$ the negative Milnor–Witt stems vanish: $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}_{(p)}})=0$ for
+      $s<w$ (homotopy groups, not sheaves). Röndigs states this for every $\mathbb{Z}_{(p)}$; his proof uses Theorem 4.5,
+      which is proved for $p>5$, the range of this base.
+    techniques: [{id: hermitian_k_theory, role: primary}]
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: '"π_{s+(⋆)}1_R is trivial for s < 0", R = Z or Z_(p)'}
+      - {ref: Rondigs2026Integers, locator: 'Theorem 4.5 (v2, p. 8)', note: 'K^MW_⋆(R) ≅ π_{0−(⋆)} kq_R and π_n kq_R = 0 for n < 0, for R = Z and Z_(p), p > 5'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image (p. 18)'}
     added: '2026-12-04'
 map_rules:
   - id: freudenthal_iso
@@ -2471,6 +2506,67 @@ families:
         Theorem 1.2 read on the rendered page 4; π_{n+2,n} is the atlas's π_{s,w} (Notation, p. 5). The restriction to
         w ≤ 0 is the atlas's (the weights above have full values from the same and earlier sources).
     added: '2026-12-04'
+  - id: rondigs_z_p_zero_line
+    atlas: motivic_stable
+    title: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+    params: [w]
+    where: w < 0
+    source: {s: w, w: w}
+    base: {id: Spec_Z_p}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbf{K}^{\mathrm{MW},\mathrm{naive}}_{@{-w}}', plain: 'K^MW,naive_@{-w}'}
+    statement: >-
+      $\pi_{w,w}(\mathbb{1}_{\mathbb{Z}_{(p)}})\cong K^{MW}_{-w}(\mathbb{Z}_{(p)})$, the naive Milnor–Witt K-theory of
+      $\mathbb{Z}_{(p)}$ in positive degree $-w$, for $p>5$. Röndigs does not compute these groups further.
+    techniques: [{id: hermitian_k_theory, role: primary}, {id: milnor_witt_k_theory, role: contributory}]
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'π_{0+(⋆)}1_{Z_(p)} is the naive Milnor–Witt K-theory of Z_(p) if p > 5'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image; π_{0+(w)} = π_{w,w} and the degree −w of K^MW (p. 2) as for Spec Z; the reindexing is the atlas''s'}
+    added: '2026-12-04'
+  - id: rondigs_z_p_witt_line
+    atlas: motivic_stable
+    title: The Witt line over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+    params: [w]
+    where: w > 0
+    source: {s: w, w: w}
+    base: {id: Spec_Z_p}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      For $w>0$, $\pi_{w,w}(\mathbb{1}_{\mathbb{Z}_{(p)}})\cong K^{MW}_{-w}(\mathbb{Z}_{(p)})\cong\pi_{w,w}\mathbf{kq}\cong
+      W(\mathbb{Z}_{(p)})$, the Witt group of symmetric bilinear forms over $\mathbb{Z}_{(p)}$, for $p>5$.
+    techniques: [{id: hermitian_k_theory, role: primary}, {id: milnor_witt_k_theory, role: contributory}]
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'π_{s+(⋆)}1_R → π_{s+(⋆)}kq_R iso for s ≤ 0; naive MW K-theory of Z_(p), p > 5'}
+      - {ref: Rondigs2026Integers, locator: 'proof of Theorem 4.5 (v2, p. 9)', note: 'π_{0−(w)}kq_R ≅ π_{0−(w)}KQ_R for w ≤ 0, the Witt group for w < 0; K^MW_w(Z_(p)) represents the same group for p > 3 [GSZ16, Theorem 5.4]'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'pp. 9 and 18 read on the page images; π_{0−(w′)} with w′ = −w < 0 is the atlas''s π_{w,w}'}
+    added: '2026-12-04'
+  - id: rondigs_z_p_first_stem
+    atlas: motivic_stable
+    title: The first Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}_{(p)}$ surjects onto $\mathbf{kq}$
+    params: [n]
+    where: n == n
+    source: {s: n + 1, w: n}
+    base: {id: Spec_Z_p}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '?\mathbin{.}\pi_{@{n+1},@{n}}\mathbf{kq}', plain: '? . pi_{@{n+1},@{n}} kq'}
+    statement: >-
+      The unit map $\pi_{n+1,n}(\mathbb{1}_{\mathbb{Z}_{(p)}})\to\pi_{n+1,n}(\mathbf{kq}_{\mathbb{Z}_{(p)}})$ is surjective;
+      the kernel is not determined there.
+    techniques: [{id: hermitian_k_theory, role: primary}]
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'a surjection for s = 1, R = Z or Z_(p)'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: read on the page image}
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -3598,6 +3694,26 @@ entries:
       - {ref: Rondigs2026Integers, locator: 'Example 2.3 (v2, p. 4)', note: 'K^MW_0(Z) ≅ GW(Z) ≅ Z{1} ⊕ Z{η[−1]}'}
       - {ref: Rondigs2026Integers, locator: 'Introduction (v2, p. 2) and Remark 5.4 (p. 19)', note: 'Z{1} ⊕ Z{h}, h = 2 + η[−1]'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: motivic_stable_pi_0_0_spec_z_p
+    atlas: motivic_stable
+    title: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$
+    source: {s: 0, w: 0}
+    base: {id: Spec_Z_p}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: GW}
+    statement: >-
+      $\pi_{0,0}(\mathbb{1}_{\mathbb{Z}_{(p)}})\cong K^{MW}_0(\mathbb{Z}_{(p)})\cong\mathrm{GW}(\mathbb{Z}_{(p)})$, the
+      Grothendieck–Witt group of symmetric bilinear forms over $\mathbb{Z}_{(p)}$, for $p>5$.
+    techniques: [{id: hermitian_k_theory, role: primary}, {id: milnor_witt_k_theory, role: contributory}]
+    citations:
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)'}
+      - {ref: Rondigs2026Integers, locator: 'proof of Theorem 4.5 (v2, p. 9)', note: 'π_{0−(0)}kq_R ≅ π_{0−(0)}KQ_R, the Grothendieck–Witt group; K^MW_0(Z_(p)) represents the same group for p > 3 [GSZ16, Theorem 5.4]'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: pp. 9 and 18 read on the page images}
     lean: {status: none}
     added: '2026-12-04'
   - id: motivic_stable_pi_1_m1_c

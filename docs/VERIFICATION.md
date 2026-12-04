@@ -423,3 +423,13 @@ already in the atlas from RSØ 2019); the relations $\rho^2\nu^2=\eta_{\mathrm{t
 Lemmas 5.2–5.6 (the third stem of the $\eta$-completed sphere, not of $\mathbb{1}$); the slices of $\mathbf{kq}$ and of
 $\mathbb{1}$ (§§2–3); the sentence on p. 4 that the product from the 1-line to the 2-line is not onto over $\mathbb{C}$, whose
 "$\pi_{0,1}\mathbb{1}_{\mathbb{C}}=\mathbb{Z}/2$" reads as a misprint (as printed it is a group of negative Milnor–Witt stem, hence $0$).
+
+## Log, 2026-12-04 (Claude, the base Spec ℤ_(p))
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Röndigs 2026 (arXiv 2610.03069v2) | Theorem 4.5 (p. 8) | $K^{MW}_\star(\mathbb{Z})\cong\pi_{0-(\star)}\mathbf{kq}_{\mathbb{Z}}$ as graded rings and $\pi_n\mathbf{kq}=0$ for $n<0$; the same for $\mathbb{Z}_{(p)}$, $p>5$ | `rondigs_z_p_vanishing` |
+| the same | proof of Theorem 4.5 (p. 9) | for $w\le0$, $\pi_{0-(w)}\mathbf{kq}_R\cong\pi_{0-(w)}\mathbf{KQ}_R$, the Witt group for $w<0$ and the Grothendieck–Witt group for $w=0$; $K^{MW}_w(\mathbb{Z}_{(p)})$ represents the same group for $p>3$ (GSZ16, Theorem 5.4) | `rondigs_z_p_witt_line`, `motivic_stable_pi_0_0_spec_z_p` |
+| the same | Theorem 5.2 (p. 18) | for $R=\mathbb{Z},\mathbb{Z}_{(p)}$ the unit $\mathbb{1}_R\to\mathbf{kq}_R$ is an isomorphism on $\pi_{s+(\star)}$ for $s\le0$ and surjective for $s=1$; $\pi_{s+(\star)}\mathbb{1}_R=0$ for $s<0$; $\pi_{0+(\star)}\mathbb{1}_{\mathbb{Z}_{(p)}}$ is the naive Milnor–Witt K-theory for $p>5$ | all items over `Spec_Z_p` |
+
+The base is restricted to $p>5$ although Theorem 5.2 is stated for every $\mathbb{Z}_{(p)}$: its proof uses Theorem 4.5, proved for $p>5$. Index translation as for Spec ℤ: $\pi_{0+(w)}=\pi_{w,w}$ and $\pi_{0-(w)}=\pi_{-w,-w}$ (p. 2).
