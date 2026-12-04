@@ -4,6 +4,7 @@ import MotivicAtlas.C2Stable.Rules
 import MotivicAtlas.C2Stable.Tables
 import MotivicAtlas.C2Unstable.Families
 import MotivicAtlas.C2Unstable.Rules
+import MotivicAtlas.ClassicalStable.Entries
 import MotivicAtlas.ClassicalStable.Tables
 import MotivicAtlas.ClassicalUnstable.Families
 import MotivicAtlas.ClassicalUnstable.Rules

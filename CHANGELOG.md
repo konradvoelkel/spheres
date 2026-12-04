@@ -53,6 +53,11 @@
   the note `bredon_landweber_coweight_zero`, which had it from Guillou–Isaksen. No new cells.
 - James, *Reduced product spaces* (Annals of Math. 62, 1955), read: cited as the origin of the James construction
   ($A_\infty\simeq\Omega\Sigma A$, Theorem (5.6)) in the technique "Simplicial EHP sequence".
+- Wang–Xu, *The triviality of the 61-stem* (Ann. of Math. 2017): $\pi^s_{61}=0$ (with Ravenel at odd primes); over the
+  new 2-primary base of the classical stable atlas the 2-primary $\pi^s_{60}=\mathbb{Z}/4$, $\pi^s_{61}=0$, and, as quoted
+  there from Isaksen and Barratt–Mahowald–Tangora, $\pi^s_{56}$ and $\pi^s_{30}$ at 2; a nonzero class in $\pi^s_{125}$
+  outside the image of $J$; the base `two_primary`, the technique "Adams spectral sequence", and the display window of the
+  classical stable atlas widened to stem 126.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
