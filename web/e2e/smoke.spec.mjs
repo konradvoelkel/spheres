@@ -91,9 +91,13 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   await expect(d).toBeVisible();
   await expect(d).toContainText("Why this number?");
   await expect(d).toContainText("Why Bernoulli numbers");
+  await expect(d).not.toContainText("What it means");
   await d.getByRole("link", { name: "All notes →" }).first().click();
   await expect(page.locator("h1")).toHaveText("Notes");
   await expect(page.locator("#image_of_j_orders")).toBeVisible();
+  await page.goto("/classical-stable/#cell=_.7");
+  await expect(d).toContainText("What it means");
+  await expect(d).toContainText("Exotic spheres");
   expect(w.errors).toEqual([]);
 });
 

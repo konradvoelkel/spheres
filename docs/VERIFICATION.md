@@ -153,3 +153,21 @@ Notes (SPEC §13.7) written from these passages:
 The atlas's own arithmetic, not in the sources: $264=2^3\cdot3\cdot11$; $|\pi^s_{15}|=960$ and $|\pi^s_{19}|=528$
 are twice $a_4$, $a_5$; $a_n=2\cdot\mathrm{den}(\beta_{2n}/2n)$ checked against Hatcher's table for $n\le6$ (in Python).
 Not used: This Week's Finds 197 (tmf and 24), whose statements Baez marks as recollection.
+
+## Log, 2026-12-04 (Claude, interpretation notes)
+
+Sources fetched with Konrad's consent the same day and read as text: Freed, *Bordism: Old and New*,
+Lecture 5 (2012 course notes, 9 pp.); Mondal, arXiv 2503.11211v1; Isaksen–Wang–Xu arXiv 2001.04511v3
+(already local). Hatcher's *Pictures of stable homotopy groups of spheres* was fetched too but says nothing
+about framings, so it is not cited.
+
+| Note | Passages read | Level |
+|---|---|---|
+| `framed_manifolds_and_lie_groups` | Freed L5 (5.23)–(5.24) p. 4; Prop. 5.55 p. 7; (5.56)–(5.59) p. 8 | `citation_checked` |
+| `k3_and_twenty_four` | Freed L5 (5.60)–(5.63) pp. 8–9 | `citation_checked`; the pointer to the e-invariant is the atlas's |
+| `arf_invariant_stems_1_2` | Mondal §4 pp. 17–18, §5 Thms 5.1–5.2 pp. 21–23; IWX Thm 1.5(3) p. 10, p. 2 (dimension 126) | `citation_checked`; Mondal's Thm 5.2 is misstated ("null cobordant"), its proof gives Arf = 1 |
+| `exotic_spheres_and_zeta` | IWX Thm 1.5 and the values of $b_k$, pp. 9–10; Freed L5 p. 8 (J onto in stem 7) | `citation_checked` |
+
+The atlas's own arithmetic: $b_2, b_3, b_4 = 28, 992, 8128$ recomputed from $\zeta(-3)=1/120$, $\zeta(-5)=-1/252$,
+$\zeta(-7)=1/240$; $|\Theta_7|=28$ from Theorem 1.5(2) with $\pi^s_7=\operatorname{im}J$. Pontryagin's own papers and
+Kervaire–Milnor's were not read; the notes rest on the expositions cited.

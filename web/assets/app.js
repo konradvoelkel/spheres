@@ -347,11 +347,13 @@ function initGrid(D) {
       }
     }
     const notes = (c.n || []).map((id) => document.getElementById("note-" + id)).filter(Boolean);
-    if (notes.length) {
+    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"]]) {
+      const ns = notes.filter((tpl) => tpl.dataset.kind === kind);
+      if (!ns.length) continue;
       const h3 = document.createElement("h3");
-      h3.textContent = "Why this number?";
+      h3.textContent = heading;
       body.append(h3);
-      for (const tpl of notes) body.append(tpl.content.cloneNode(true));
+      for (const tpl of ns) body.append(tpl.content.cloneNode(true));
     }
     if (c.links.length) {
       const h3 = document.createElement("h3");

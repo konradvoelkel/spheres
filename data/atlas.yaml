@@ -663,6 +663,30 @@ references:
     year: 2008
     venue: Rankin Lectures, University of Glasgow, slides
     url: https://math.ucr.edu/home/baez/numbers/24.pdf
+  - id: Freed2012Bordism
+    type: misc
+    authors: [Daniel S. Freed]
+    title: 'Bordism: Old and New, Lecture 5: More on stabilization'
+    year: 2012
+    venue: lecture notes, M392C, University of Texas at Austin
+    url: https://people.math.harvard.edu/~dafr/M392C-2012/Notes/lecture5.pdf
+  - id: IsaksenWangXu2023
+    type: article
+    authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
+    title: 'Stable homotopy groups of spheres: from dimension 0 to 90'
+    year: 2023
+    venue: Publications mathématiques de l'IHÉS
+    volume: '137'
+    pages: 107–243
+    arxiv: '2001.04511'
+    note: Read as arXiv v3 (January 2023); page numbers are the printed ones of that version.
+  - id: Mondal2025
+    type: preprint
+    authors: [Trishan Mondal]
+    title: Revisiting Pontryagin's proof of stable stems 1 and 2
+    year: 2025
+    arxiv: '2503.11211'
+    note: Read as arXiv v1. Expository; the statement of Theorem 5.2 says "null cobordant" where its proof shows the opposite.
   - id: SchmidtStrunk2018
     type: article
     authors: [Johannes Schmidt, Florian Strunk]
@@ -1896,3 +1920,100 @@ notes:
       by: claude
       date: '2026-12-04'
       note: Euler's formula ζ(1−2n) = −β_{2n}/2n is standard but was not read at a locator; Baez's slides give only the case n = 1.
+  - id: framed_manifolds_and_lie_groups
+    kind: interpretation
+    title: Framed manifolds, and Lie groups as generators
+    text: >-
+      By the Pontryagin–Thom construction, $\pi^s_n$ is the group of closed $n$-manifolds with a stable framing,
+      up to framed bordism; the product of stems becomes the Cartesian product of manifolds. A compact Lie group
+      is framed by left translation and so defines a class. Lie groups represent the generators in low stems: the
+      circle $T$ in stem 1, the torus $T\times T$ in stem 2, $Sp(1)=SU(2)\cong S^3$ in stem 3 (the generator of
+      $\mathbb{Z}/24$) and $Sp(1)\times Sp(1)$ in stem 6; stems 4 and 5 are zero. No compact Lie group represents
+      the generator of stem 7, $\mathbb{Z}/240$; a Hopf map $S^{15}\to S^8$, built from the octonions, does. The
+      J-homomorphism is onto in stems 1, 3 and 7; the torus in stem 2 is the first generator outside its image.
+    about:
+      - {atlas: classical_stable, source: {k: 1}}
+      - {atlas: classical_stable, source: {k: 2}}
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 6}}
+      - {atlas: classical_stable, source: {k: 7}}
+    citations:
+      - {ref: Freed2012Bordism, locator: '(5.23)–(5.24), p. 4: the Pontryagin–Thom isomorphism and the product'}
+      - {ref: Freed2012Bordism, locator: 'Proposition 5.55, p. 7: Lie groups with the left invariant framing'}
+      - {ref: Freed2012Bordism, locator: '(5.56)–(5.59), p. 8: low stems, Lie group generators, the image of J, S^15 → S^8'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+  - id: k3_and_twenty_four
+    kind: interpretation
+    title: Why 24 times $\nu$ is zero — the K3 surface
+    text: >-
+      An argument often attributed to Atiyah shows that 24 copies of $S^3=SU(2)$ with its Lie framing bound a
+      framed 4-manifold. Take the quartic surface $W\subset\mathbb{CP}^3$ given by
+      $z_0^4+z_1^4+z_2^4+z_3^4=0$, a K3 surface, whose Euler characteristic is 24. Yau's solution of the Calabi
+      conjecture gives $W$ a hyperkähler metric, hence endomorphisms $I,J,K$ of its tangent bundle that multiply
+      like the quaternions. Choose a vector field $\xi$ with 24 simple zeros, remove a small ball around each
+      zero, and make $\xi$ the outward normal on the boundary: then $\xi, I\xi, J\xi, K\xi$ frame what is left,
+      whose boundary is 24 framed 3-spheres. So $24\nu=0$. That no smaller multiple vanishes needs an invariant
+      $\pi^s_3\to\mathbb{Z}/24$, such as the e-invariant of the note on Bernoulli numbers.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+    citations:
+      - {ref: Freed2012Bordism, locator: '(5.60)–(5.63), pp. 8–9: π_3^s and the K3 surface'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: The pointer to the e-invariant is the atlas's; Freed only announces a bordism invariant to Z/24.
+  - id: arf_invariant_stems_1_2
+    kind: interpretation
+    title: Stems 1 and 2 — a twisted circle and the Arf invariant
+    text: >-
+      Pontryagin computed the first two stems with framed manifolds. The Hopf map corresponds to a circle whose
+      normal framing twists once around it and does not extend over a disk; stably it generates
+      $\pi^s_1=\mathbb{Z}/2$. On a framed surface $M$, framed curves define a function $q$ on
+      $H_1(M;\mathbb{Z}/2)$ with $q(x+y)=q(x)+q(y)+x\cdot y$, a quadratic refinement of the intersection form.
+      Its Arf invariant $\sum_i q(a_i)q(b_i)$, over a symplectic basis, is a framed bordism invariant, and the
+      torus representing $\eta^2$ has Arf invariant 1, so $\pi^s_2=\mathbb{Z}/2$. In every dimension
+      $n\equiv2 \pmod 4$ a Kervaire invariant $\pi^s_n\to\mathbb{Z}/2$ enters the classification of exotic spheres;
+      the last open case of the Kervaire invariant problem is dimension 126.
+    about:
+      - {atlas: classical_stable, source: {k: 1}}
+      - {atlas: classical_stable, source: {k: 2}}
+    citations:
+      - {ref: Mondal2025, locator: '§4, pp. 17–18: the framed circle of the Hopf map'}
+      - {ref: Mondal2025, locator: '§5, Theorems 5.1 and 5.2, pp. 21–23: the Arf invariant of framed surfaces, the torus'}
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 1.5(3), p. 10: the Kervaire invariant Φ; p. 2: dimension 126'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: Mondal's Theorem 5.2 is misstated (it says "null cobordant"); its proof shows the torus has Arf invariant 1, as used here. Mondal is expository and revisits Pontryagin; Pontryagin's own papers were not read.
+  - id: exotic_spheres_and_zeta
+    kind: interpretation
+    title: Exotic spheres — the numerators
+    text: >-
+      Kervaire and Milnor reduced the classification of smooth structures on spheres of dimension $n\ge5$ to
+      stable homotopy. Homotopy $n$-spheres that bound parallelizable manifolds form a cyclic group
+      $\Theta^{bp}_n$; for $n=4k-1$ its order is $b_k=2^{2k-2}(2^{2k-1}-1)$ times the numerator of
+      $8\zeta(1-2k)$, so $28, 992, 8128$ for $n=7, 11, 15$. For $n\not\equiv2 \pmod 4$ there is an exact sequence
+      $0\to\Theta^{bp}_n\to\Theta_n\to\pi^s_n/\operatorname{im}J\to0$. So the values $\zeta(1-2k)$ appear twice:
+      the denominator of $\zeta(1-2k)/2$ is the order of the image of J in stem $4k-1$, and the numerator counts
+      homotopy spheres bounding parallelizable manifolds. In stem 7 the J-homomorphism is onto, so the group
+      $\Theta_7$ of homotopy 7-spheres has order 28.
+    about:
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 15}}
+    citations:
+      - {ref: IsaksenWangXu2023, locator: 'Theorem 1.5 (Kervaire–Milnor) and the values of b_k, pp. 9–10'}
+      - {ref: Freed2012Bordism, locator: 'p. 8: J is surjective in stem 7'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: >-
+        The values 28, 992, 8128 are in IWX (p. 10) and were recomputed from ζ(−3) = 1/120, ζ(−5) = −1/252,
+        ζ(−7) = 1/240. The comparison with the image of J and |Θ_7| = 28 combine the cited statements with the
+        note zeta_values_and_j; that combination is the atlas's.

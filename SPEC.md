@@ -689,7 +689,8 @@ basis below the integers) is a further kind of the same. Implemented as top-leve
 `about` lists cells as `{atlas, source, target?}` (a cell without `target` in a paged atlas means
 every target). Written by Claude from the cited passages, under E046 (≤160 words, short quotations,
 a locator on every citation), with the same verification levels as results. Shown under "Why this
-number?" in the drawer of each cell named in `about`, and all together on `/notes/`.
+number?" (numerology) or "What it means" (interpretation) in the drawer of each cell named in
+`about`, and all together on `/notes/`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

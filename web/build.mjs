@@ -312,7 +312,7 @@ function noteBody(n, h = "h3") {
   return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)} <span class="badge">${esc(n.kind)}</span> ${verifBadge(n.verification)}</${h}>` +
     `<p>${inline(n.text, n.id)}</p><p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}`;
 }
-const noteTemplate = (id) => `<template id="note-${id}"><div class="note">${noteBody(NOTES.find((n) => n.id === id), "h4")
+const noteTemplate = (id) => `<template id="note-${id}" data-kind="${esc(NOTES.find((n) => n.id === id).kind)}"><div class="note">${noteBody(NOTES.find((n) => n.id === id), "h4")
   .replace(/^<h4 id="[^"]*">/, "<h4>")}<p><a href="/notes/#${esc(id)}">All notes →</a></p></div></template>`;
 
 function linksHtml(links, where) {

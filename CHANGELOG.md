@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (night) — interpretation notes: framed manifolds, K3, Arf, exotic spheres
+
+- Four **interpretation** notes (SPEC §13.7), shown under "What it means" in the drawer (numerology stays under "Why this number?") and on `/notes/`: Lie groups with their left-invariant framing as generators of the low stems via Pontryagin–Thom (Freed, *Bordism: Old and New*, Lecture 5); Atiyah's K3 argument for $24\nu=0$ (same lecture); the twisted circle and the Arf invariant in stems 1 and 2, leading to the Kervaire invariant and dimension 126 (Mondal 2025, Isaksen–Wang–Xu); exotic spheres, where the numerators of $\zeta(1-2k)$ give $|\Theta^{bp}_{4k-1}|=28, 992, 8128$ while the denominators give the image of J (Kervaire–Milnor as stated by Isaksen–Wang–Xu, Theorem 1.5). All `citation_checked`; log in `docs/VERIFICATION.md`.
+
 ## 2026-12-04 (night) — notes: why 24, 240, 504, 480, 264
 
 - New item kind **notes** (SPEC §13.7), short explanations attached to cells, shown under "Why this number?" in the drawer and on the new page `/notes/`. Three numerology notes on the image of J in the classical stable stems 3, 7, 11, 15 and 19: the orders $a_n$ and their prime rules ($264=2^3\cdot3\cdot11$), why Bernoulli numbers appear (the e-invariant, Hatcher's *Vector Bundles and K-Theory*, Theorems 4.7 and 4.9), and the link to $\zeta(1-2n)$ ($\zeta(-1)=-1/12$ and 24, Baez's Rankin lecture). The first two `citation_checked`, the third `unverified` (Euler's formula not read at a locator). Same brevity rules as technique summaries (E046, at most 160 words).
