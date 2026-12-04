@@ -1,0 +1,73 @@
+# Verification
+
+`status` says what mathematics knows; `verification.level` says what this atlas has checked
+(SPEC §2.2). This file says how an item gets checked and keeps the log of what was read.
+
+## The bar
+
+| level | meaning |
+|---|---|
+| `unverified` | Not yet checked against a source, or checked and not confirmed. The `note` says which. |
+| `citation_checked` | The cited statement was read **at the stated locator**, in the source version named below, and it says what the item says. A consequence the atlas draws itself is allowed only if the item says so in its `sketch` or `verification.note`. |
+| `expert_reviewed` | Konrad (or a reviewer he names) has read the item. Set by Konrad only. |
+
+Rules:
+
+1. Record the source version that was read (arXiv version, author manuscript, edition).
+2. Quote, don't interpret, when a statement is ambiguous; flag it in `verification.note`.
+3. Never copy a locator from a secondary source as if it had been read. If only a citing paper was
+   read, say so in the citation `note` and leave the item `unverified`.
+4. A derived item (contraction, specialization, fiber sequence) cites every statement it uses.
+
+## Morel 2012: which numbering
+
+The Springer edition (LNM 2052) was not available; the author's manuscript
+`https://www.math.lmu.de/~morel/Prepublications/A1TopologyLNM.pdf` was read. Locators are therefore
+written "ms …". Evidence for the offset to the printed book: Asok–Fasel (JAMS 2015) and
+Asok–Bachmann–Hopkins cite **[Mor12, Theorem 6.13]** for the G_m-loop-space statement, **6.38** for
+unstable connectivity, **6.40** for π_{n−1}(A^n∖0) ≅ K^MW_n and **Theorem 8.1** for the classification
+of vector bundles; these are manuscript **5.13, 5.38, 5.40, 7.1**. So manuscript chapters 5–7 are book
+chapters 6–8. The Introduction's numbered statements (Theorem 18, 23, Corollary 24, 25, Remark 19,
+20) are cited by manuscript number only.
+
+## Log, 2026-12-04 (Claude, first seed)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel ms | Intro, Thm 18; Thm 5.38 | simplicially n-connected ⇒ A¹-n-connected | `morel_vanishing` |
+| Morel ms | Intro, Remark 19 | false over bases of dim ≥ 2 (Ayoub); "could be" true over Dedekind rings | `Spec_Z` entries |
+| Morel ms | Intro, Remark 20 | G_m^{∧n} is not A¹-connected, a "twisted 0-sphere" | SPEC §12 decision on the v0.1 seeds |
+| Morel ms | Intro, after Def. 21 | K_0^MW(F) = GW(F); W(F) ≅ K_{−n}^MW(F), n > 0 | sheaf normalization, `st_pi_1_1` |
+| Morel ms | Intro, Cor. 24 | degree [A^n∖0, A^n∖0] ≅ GW(k), n ≥ 2; for n = 1 only an epimorphism | `pi_3_2_of_s_3_2_sections`, `pi_2_1_of_s_2_1_sections` |
+| Morel ms | Intro, Cor. 25 | [S⁰, G_m^{∧n}]_{SH(k)} ≅ K_n^MW(k), n ∈ Z | `st_pi_0_0`, `st_pi_1_1` |
+| Morel ms | Lemma 1.48 | (M_n)_{−1} ≅ M_{n−1}, applied to K^MW in Cor. 6.34's proof | families |
+| Morel ms | Thm 5.13 | π_n(RHom•(G_m, B)) ≅ π_n(B)_{−1}; [S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{−i}(k), n > 0 | contractions everywhere |
+| Morel ms | Thm 5.40, Rem. 5.41 | π_{n−1}(A^n∖0) ≅ π_n((P¹)^{∧n}) ≅ K^MW_n, n ≥ 2; π_1(A²∖0) abelian, SL₂ ≃ A²∖0 | `a2_minus_0_line`, `pi_2_0_of_s_3_2` |
+| Morel ms | Rem. 5.42 | π_n(S^n ∧ G_m^{∧i}) ≅ K^MW_i (n ≥ 2, i ≥ 1), π_n(S^n) = Z; for n = 1 only an epimorphism, iso for i = 2, unknown for i > 2 | `morel_line`, `simplicial_sphere_degree`, `pi1_s1_gm_open` |
+| Morel ms | Cor. 5.43 | Hom(S^m ∧ G_m^j, S^n ∧ G_m^i) for n ≥ 2: 0 (m < n), K^MW_{i−j}(k) (m = n, i > 0), 0 (m = n, j > 0, i = 0), Z (m = n, i = j = 0) | `morel_line`, `simplicial_sphere_contracted` |
+| Morel ms | Lemma 6.5; §6.3, (6.3)–(6.4) | G-torsors for strongly A¹-invariant G are A¹-coverings, BG is A¹-local; A²∖0 → P¹ → P^∞ | `hopf_iso`, `pi_1_0_of_s_2_1` |
+| Morel ms | Thm 6.29(2), Rem. 6.31 | 1 → K^MW_2 → F^{A¹}(1) → G_m → 1 central; F^{A¹}(1) never abelian | `pi_1_0_of_s_2_1` |
+| Morel ms | Cor. 6.34 | (F^{A¹}(1))_{−1} abelian, ≅ Z ⊕ K^MW_1 | `pi_2_1_of_s_2_1_sheaf`, `pi_3_2_of_s_2_1` |
+| Morel ms | Thm 6.35, 6.36, Rem. 6.37 | [P¹,P¹] commutative ring; 0 → k^×/±1 → [P¹,P¹] → GW(k) → 0; Lannes' fiber product | `pi_2_1_of_s_2_1_sections` |
+| Asok–Fasel, Duke 2014 (arXiv 1204.0770) | Theorem 3 | 0 → T′₄ → π₂(SL₂) → K^Sp_3 → 0 (perfect, char ≠ 2); I⁵ → T′₄ → S′₄ → 0 | `pi_2_0_of_s_3_2` |
+| Asok–Fasel, Duke 2014 | Thm 7.4 | complex realization π_{2,3}(SL₂)(C) → π₅(SU(2)) = Z/2 and π_{2,4}(SL₂)(C) → π₆(SU(2)) = Z/12 are isomorphisms | `pi_5_3_of_s_3_2_c`, `pi_6_4_of_s_3_2_c`, `cl_pi5_s3`, `cl_pi6_s3` |
+| Asok–Fasel, Duke 2014 | §7 before Thm 7.5; proof of Thm 7.5 | complex realization of η is the Hopf map; GW(C) = Z, W(C) = Z/2; the degree generator maps to the generator of π_{4n+3}(S^{4n+3}) | Hopf and degree implications, GW/W evaluations at C |
+| Asok–Fasel, JAMS 2015 (arXiv 1209.5631v4) | Theorem 3 (= 4.4.1, 5.1.1) | 0 → F₅ → π₃(A³∖0) → GW³₄ → 0 (infinite perfect, char ≠ 2) | `pi_3_0_of_s_5_3` |
+| Asok–Fasel, ICM survey (arXiv 2111.03107v1) | Thm 4.3.1; Conj. 4.3.2; Rem. 4.3.3 | U₄ = 0; conjecture U_{n+1} = 0 for n ≥ 4; would follow from a P¹-Freudenthal theorem; §4.3 assumes 2 invertible | `pi_4_0_of_s_6_3`, `af_p1_smash_stable_conjecture` |
+| Asok–Bachmann–Hopkins (arXiv 2306.04631v3) | Thm 1 / 6.3.1; Rem. 2 | P¹-stabilization estimate (char 0; char p after inverting p) | technique `p1_freudenthal` (no range rule yet, see TODO) |
+| ABH v3 | Thm 7.2.1 and the paragraph before it | 0 → K^M_{d+2−j}/24 → π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j}, d ≥ 4, char 0, "which is an isomorphism if j ≥ d − 3"; "establishes [AF21, Conjecture 4.3.2]" | `abh_first_stem_punctured`, `abh_p1_smash_stable` |
+| ABH v3 | Thm 7.2.2(3) | 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, d ≥ 2, char 0, right map surjective for r ≥ d − 3 | `abh_first_stem_s3` |
+| Hatcher (online edition) | Thm 1.7; Cor. 4.9; Cor. 4.25; Ex. 4.51 | π₁(S¹) = Z; π_n(S^k) = 0, n < k; π_n(S^n) = Z; π₃(S²) = Z generated by the Hopf map | classical external targets |
+
+Not used although read: ABH Thm 7.2.2(1)–(2), whose indices did not survive text extraction
+cleanly; Kass–Wickelgren (arXiv 1608.05669v3), which relates rank/signature to *local* degrees and
+so does not source the realization maps of the global degree.
+
+## Open items for review (Konrad)
+
+- ABH Thm 7.2.1: the clause "which is an isomorphism if j ≥ d − 3" is quoted verbatim.
+- `pi_3_2_of_s_2_1` and `hopf_iso` are consequences drawn by the atlas, not quoted theorems.
+- `pi1_s1_gm_open` and the `Spec_Z` cells are "open" as of the sources read; the follow-up
+  literature (Asok–Wickelgren–Williams 2017 and later; Schmidt–Strunk 2018 for the stable Dedekind
+  case) has not been read.
+- GW and W of R and F_q are textbook facts not yet checked at a locator.

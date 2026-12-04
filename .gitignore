@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+build/
+dist/
+site/deploy.local.env
+lean/.lake/
+test-results/
+playwright-report/

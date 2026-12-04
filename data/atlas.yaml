@@ -1,0 +1,943 @@
+# yaml-language-server: $schema=../schema/atlas.schema.json
+# Unstable Motivic Homotopy Atlas -- the single source of truth (SPEC.md §2).
+# Conventions: S^{p,q} = S^{p-q}_s ∧ G_m^{∧q}; pi_{a,b} is the Nisnevich sheaf of [S^{a,b} ∧ U_+, -].
+# Every `citation_checked` below was read at its locator; see docs/VERIFICATION.md for what was read.
+schema_version: 1
+conventions_version: 1
+title: Unstable Motivic Homotopy Atlas
+license: {data: CC-BY-4.0, code: MIT}
+display: {p_max: 12, q_max: 6, m_max: 3, t_max: 3, default_target: {p: 3, q: 2}}
+vocabularies:
+  bases:
+    - id: perfect_field
+      label: perfect field $k$
+      symbol: k
+      properties: [field, perfect]
+    - id: char0_field
+      label: field $k$ of characteristic $0$
+      symbol: k
+      properties: [field, perfect, char_0, infinite]
+      specializes: [perfect_field]
+    - id: C
+      label: $\mathbb{C}$
+      symbol: \mathbb{C}
+      properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding]
+      specializes: [char0_field]
+    - id: R
+      label: $\mathbb{R}$
+      symbol: \mathbb{R}
+      properties: [field, perfect, char_0, infinite, real_embedding, complex_embedding]
+      specializes: [char0_field]
+    - id: number_field
+      label: number field $F$
+      symbol: F
+      properties: [field, perfect, char_0, infinite, complex_embedding]
+      specializes: [char0_field]
+    - id: F_q
+      label: finite field $\mathbb{F}_q$, $q$ odd
+      symbol: \mathbb{F}_q
+      properties: [field, perfect, finite, char_odd]
+      specializes: [perfect_field]
+    - id: Spec_Z
+      label: $\operatorname{Spec}\mathbb{Z}$
+      description: >-
+        Not a field. Morel's theorems are proved over perfect fields; whether his unstable
+        connectivity theorem holds over a Dedekind base is open (Morel 2012, Introduction, Remark 19).
+      symbol: \mathbb{Z}
+      properties: [dedekind]
+  requirements:
+    - {id: perfect, label: $k$ perfect, satisfied_by: [perfect]}
+    - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
+    - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
+    - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
+  technique_categories:
+    - {id: foundations, label: Foundations}
+    - {id: realization, label: Realization}
+    - {id: comparison, label: Comparison}
+    - {id: spectral_sequence, label: Spectral sequences}
+    - {id: operations, label: Operations}
+    - {id: obstruction, label: Obstruction theory}
+    - {id: localization, label: Localization}
+    - {id: geometric, label: Geometric}
+  techniques:
+    - id: unstable_connectivity
+      label: Unstable A¹-connectivity
+      category: foundations
+      description: A simplicially $n$-connected space is $\mathbb{A}^1$-$n$-connected (over a perfect field).
+      references: [Morel2012]
+    - id: a1_hurewicz
+      label: A¹-Hurewicz theorem
+      category: foundations
+      description: The first non-trivial homotopy sheaf of a highly connected space is its first A¹-homology sheaf.
+      references: [Morel2012]
+    - id: contractions
+      label: Contractions and G_m-loops
+      category: foundations
+      description: $\pi_{s+b,b}(X)\cong(\pi^{\mathbb{A}^1}_s X)_{-b}$ for $s \geq 1$ and $X$ connected.
+      references: [Morel2012]
+    - id: milnor_witt_k_theory
+      label: Milnor–Witt K-theory
+      category: foundations
+      references: [Morel2012]
+    - id: a1_coverings
+      label: A¹-coverings and torsors
+      category: geometric
+      references: [Morel2012]
+    - id: hopf_fiber_sequences
+      label: Hopf fibrations
+      category: geometric
+      description: The $\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$ and the fiber sequence $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1\to\mathbb{P}^\infty$.
+      references: [Morel2012]
+    - id: symplectic_fiber_sequences
+      label: Fiber sequences of symplectic groups
+      category: geometric
+      description: $\mathrm{Sp}_{2n}\to\mathrm{Sp}_{2n+2}\to\mathrm{Sp}_{2n+2}/\mathrm{Sp}_{2n}$ and $\mathrm{SL}_2\simeq\mathrm{Sp}_2$.
+      references: [AsokFasel2014Duke]
+    - id: hermitian_k_theory
+      label: Hermitian K-theory and Bott periodicity
+      category: comparison
+      description: Grothendieck–Witt sheaves, geometric Bott periodicity, KO-degree maps.
+      references: [AsokFasel2014Duke, AsokFasel2015JAMS]
+    - id: obstruction_theory
+      label: Obstruction theory
+      category: obstruction
+      references: [AsokFasel2015JAMS]
+    - id: p1_freudenthal
+      label: P¹-Freudenthal suspension
+      category: comparison
+      description: Weak-cellular estimate for the fiber of $X\to\Omega^{2,1}\Sigma^{2,1}X$.
+      references: [AsokBachmannHopkins2023]
+    - id: motivic_ehp
+      label: Simplicial EHP sequence
+      category: comparison
+      references: [AsokBachmannHopkins2023]
+    - id: slice_spectral_sequence
+      label: Slices and stable stems
+      category: spectral_sequence
+      description: Input from the stable motivic 1-line, used through the P¹-stabilization theorem.
+      references: [AsokBachmannHopkins2023]
+    - id: motivic_j_homomorphism
+      label: Motivic Hopf map ν and J-homomorphism
+      category: operations
+      references: [AsokBachmannHopkins2023, AsokFasel2015JAMS]
+    - id: complex_realization
+      label: Complex realization
+      category: realization
+      references: [AsokFasel2014Duke]
+    - id: real_realization
+      label: Real realization
+      category: realization
+  realizations:
+    - id: complex_betti
+      label: Complex realization
+      requires_property: complex_embedding
+      kind: complex_betti
+      description: $X\mapsto X(\mathbb{C})$; sends $S^{p,q}$ to $S^p$ and $\pi_{a,b}$ to $\pi_a$.
+    - id: real_betti
+      label: Real realization
+      requires_property: real_embedding
+      kind: real_betti
+      description: $X\mapsto X(\mathbb{R})$; sends $S^{p,q}$ to $S^{p-q}$ and $\pi_{a,b}$ to $\pi_{a-b}$.
+    - id: c2_betti
+      label: $C_2$-equivariant realization
+      requires_property: real_embedding
+      kind: c2_betti
+      description: $X\mapsto X(\mathbb{C})$ with complex conjugation; sends $S^{p,q}$ to $S^{(p-q)+q\sigma}$.
+    - id: etale
+      label: Étale realization
+      requires_property: finite
+      kind: etale
+      description: $\ell$-adic étale homotopy type, $\ell \neq \operatorname{char} k$.
+    - id: stabilization
+      label: P¹-stabilization
+      requires_property: null
+      kind: stabilization
+      description: $\Sigma^\infty_{\mathbb{P}^1}$; sends $\pi_{a,b}(S^{p,q})$ to the stable stem $\pi_{a-p,\,b-q}(\mathbb{1})$.
+  sheaves:
+    - id: KMW
+      latex: \KMW_{#}
+      plain: K^MW_#
+      indexed: true
+      description: Unramified Milnor–Witt K-theory sheaf.
+      normalize:
+        - {when: n == 0, to: GW, ref: Morel2012, locator: 'Introduction, after Definition 21: K_0^MW(F) = GW(F)'}
+        - {when: n < 0, to: W, ref: Morel2012, locator: 'Introduction, after Definition 21: W(F) ≅ K_{-n}^MW(F), n > 0'}
+    - id: KM
+      latex: \KM_{#}
+      plain: K^M_#
+      indexed: true
+      description: Unramified Milnor K-theory sheaf.
+    - id: GW
+      latex: \GW
+      plain: GW
+      indexed: false
+      description: Grothendieck–Witt sheaf (unramified).
+      evaluations:
+        - base: C
+          latex: \mathbb{Z}
+          plain: Z
+          note: via the rank
+          citations: [{ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("GW(C) = Z")'}]
+          verification: {level: citation_checked, by: claude, date: 2026-12-04}
+        - base: R
+          latex: \mathbb{Z}\oplus\mathbb{Z}
+          plain: Z+Z
+          note: rank and signature
+          citations: []
+          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+        - base: F_q
+          latex: \mathbb{Z}\oplus\mathbb{Z}/2
+          plain: Z+Z/2
+          note: rank and discriminant, $q$ odd
+          citations: []
+          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+    - id: W
+      latex: \W
+      plain: W
+      indexed: false
+      description: Witt sheaf (unramified).
+      evaluations:
+        - base: C
+          latex: \mathbb{Z}/2
+          plain: Z/2
+          citations: [{ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}]
+          verification: {level: citation_checked, by: claude, date: 2026-12-04}
+        - base: R
+          latex: \mathbb{Z}
+          plain: Z
+          note: signature
+          citations: []
+          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+    - id: Z
+      latex: \mathbb{Z}
+      plain: Z
+      indexed: false
+      constant: true
+      description: Constant sheaf $\mathbb{Z}$.
+    - id: Gm
+      latex: \Gm
+      plain: G_m
+      indexed: false
+      description: The sheaf of units.
+references:
+  - id: Morel2012
+    type: book
+    authors: [Fabien Morel]
+    title: A¹-algebraic topology over a field
+    year: 2012
+    venue: Lecture Notes in Mathematics
+    volume: '2052'
+    doi: 10.1007/978-3-642-29514-0
+    url: https://www.math.lmu.de/~morel/Prepublications/A1TopologyLNM.pdf
+    note: >-
+      Locators marked "ms" use the numbering of the author's manuscript at the URL, which is what was
+      read. Chapters 5–7 of the manuscript appear as chapters 6–8 of the Springer edition (AF15 and ABH
+      cite [Mor12, Thm 6.13, 6.38, 6.40, 8.1] for manuscript 5.13, 5.38, 5.40, 7.1).
+  - id: AsokFasel2014Duke
+    type: article
+    authors: [Aravind Asok, Jean Fasel]
+    title: A cohomological classification of vector bundles on smooth affine threefolds
+    year: 2014
+    venue: Duke Mathematical Journal
+    volume: '163'
+    pages: 2561–2601
+    arxiv: '1204.0770'
+  - id: AsokFasel2015JAMS
+    type: article
+    authors: [Aravind Asok, Jean Fasel]
+    title: Splitting vector bundles outside the stable range and A¹-homotopy sheaves of punctured affine spaces
+    year: 2015
+    venue: Journal of the American Mathematical Society
+    volume: '28'
+    pages: 1031–1062
+    arxiv: '1209.5631'
+    note: Read as arXiv v4 (11 Jun 2014). Their $\pi_{i,j}$ means $S^i_s\wedge\mathbb{G}_m^{\wedge j}$, i.e. our $\pi_{i+j,j}$.
+  - id: AsokFasel2021ICM
+    type: preprint
+    authors: [Aravind Asok, Jean Fasel]
+    title: Vector bundles on algebraic varieties
+    year: 2021
+    arxiv: '2111.03107'
+    note: Survey for the ICM 2022. Read as arXiv v1.
+  - id: AsokBachmannHopkins2023
+    type: preprint
+    authors: [Aravind Asok, Tom Bachmann, Michael J. Hopkins]
+    title: On P¹-stabilization in unstable motivic homotopy theory
+    year: 2023
+    arxiv: '2306.04631'
+    note: Read as arXiv v3 (23 Jan 2026). Uses the same $S^{p,q}$ convention as this atlas.
+  - id: Hatcher2002
+    type: book
+    authors: [Allen Hatcher]
+    title: Algebraic Topology
+    year: 2002
+    venue: Cambridge University Press
+    url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+  - id: SchmidtStrunk2018
+    type: article
+    authors: [Johannes Schmidt, Florian Strunk]
+    title: Stable A¹-connectivity over Dedekind schemes
+    year: 2018
+    venue: Annals of K-Theory
+    volume: '3'
+    arxiv: '1602.08356'
+    note: Not yet read; cited only as the stable counterpart of an open unstable question.
+rules:
+  - id: morel_vanishing
+    title: Unstable connectivity of motivic spheres
+    kind: vanishing
+    where: m < 0
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      $S^{p,q}$ is a $(p-q)$-fold simplicial suspension, hence simplicially $(p-q-1)$-connected, hence
+      $\mathbb{A}^1$-$(p-q-1)$-connected. So $\pi_{a,b}(S^{p,q}) = (\pi^{\mathbb{A}^1}_{a-b}S^{p,q})_{-b} = 0$
+      whenever $(a-b)-(p-q) < 0$, i.e. in the half-plane $m<0$.
+    techniques:
+      - {id: unstable_connectivity, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Theorem 18; ms Thm 5.38', note: unstable A¹-connectivity}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: 'G_m-loops of a 0-connected space are 0-connected; contraction'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: hopf_iso
+    title: Hopf fibration isomorphism
+    kind: isomorphism
+    where: a - b >= 2
+    between: [{p: 2, q: 1}, {p: 3, q: 2}]
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      The fiber sequence $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1\to\mathbb{P}^\infty$ with
+      $\mathbb{P}^\infty\simeq B\mathbb{G}_m$ gives $\pi^{\mathbb{A}^1}_i(\mathbb{A}^2\smallsetminus0)\cong\pi^{\mathbb{A}^1}_i(\mathbb{P}^1)$
+      for $i\ge2$, hence $\pi_{a,b}(S^{3,2})\cong\pi_{a,b}(S^{2,1})$ for $a-b\ge2$.
+    sketch: >-
+      $\pi^{\mathbb{A}^1}_i(B\mathbb{G}_m)=0$ for $i\geq2$ because $\mathbb{G}_m$ is strongly
+      $\mathbb{A}^1$-invariant and $B\mathbb{G}_m$ is $\mathbb{A}^1$-local; contract $b$ times.
+    techniques:
+      - {id: hopf_fiber_sequences, role: primary}
+      - {id: a1_coverings, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms §6.3, fibration (6.3) and the derivation of (6.4)', note: 'the isomorphism for i ≥ 2 is drawn from the same long exact sequence by the atlas'}
+      - {ref: Morel2012, locator: 'ms Lemma 6.5', note: 'G-torsors for strongly A¹-invariant G; BG is A¹-local'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'consequence drawn by the atlas from the cited fiber sequence'}
+    added: 2026-12-04
+families:
+  - id: morel_line
+    title: Morel's computation on the Milnor–Witt line
+    params: [s, q, b]
+    where: s >= 2 and q >= 1 and b >= 0
+    target: {p: s + q, q: q}
+    source: {a: s + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KMW, index: q - b}
+    statement: >-
+      For $s\geq2$ and $q\geq1$: $\pi^{\mathbb{A}^1}_s(S^s\wedge\mathbb{G}_m^{\wedge q})\cong\KMW_q$, hence
+      $\pi_{s+b,b}(S^{s+q,q})\cong\KMW_{q-b}$, which is $\GW$ for $b=q$ and $\W$ for $b>q$.
+    sketch: >-
+      Hurewicz: the first non-trivial sheaf is the free strictly $\mathbb{A}^1$-invariant sheaf on
+      $\mathbb{G}_m^{\wedge q}$, which is $\KMW_q$. Contractions: $(\KMW_n)_{-1}\cong\KMW_{n-1}$.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: milnor_witt_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: ms Remark 5.42, note: 'π_n(S^n ∧ G_m^{∧i}) ≅ K^MW_i for n ≥ 2, i ≥ 1'}
+      - {ref: Morel2012, locator: ms Thm 5.13, note: '[S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{-i}(k)'}
+      - {ref: Morel2012, locator: ms Lemma 1.48, note: '(M_n)_{-1} ≅ M_{n-1}'}
+      - {ref: Morel2012, locator: ms Cor. 5.43, note: the same line on sections over k}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: a2_minus_0_line
+    title: The Milnor–Witt line of A²∖0
+    params: [b]
+    where: b >= 0
+    target: {p: 3, q: 2}
+    source: {a: 1 + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: KMW, index: 2 - b}
+    statement: >-
+      $\pi^{\mathbb{A}^1}_1(\mathbb{A}^2\smallsetminus0)\cong\KMW_2$ (abelian, as $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$),
+      hence $\pi_{1+b,b}(S^{3,2})\cong\KMW_{2-b}$. The case $b=2$ is the $\mathbb{A}^1$-Brouwer degree.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: milnor_witt_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: ms Thm 5.40 and Remark 5.41, note: π_1(A²∖0) ≅ K^MW_2}
+      - {ref: Morel2012, locator: ms Thm 5.13}
+      - {ref: Morel2012, locator: ms Lemma 1.48}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: simplicial_sphere_degree
+    title: Simplicial spheres
+    params: [s]
+    where: s >= 1
+    target: {p: s, q: 0}
+    source: {a: s, b: 0}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: Z}
+    statement: $\pi^{\mathbb{A}^1}_s(S^s)\cong\mathbb{Z}$ for $s\geq1$.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+    citations:
+      - {ref: Morel2012, locator: ms Remark 5.42, note: 'π_n(S^n) = Z for i = 0 (and n ≥ 1)'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: simplicial_sphere_contracted
+    title: Contractions of the simplicial degree
+    params: [s, b]
+    where: s >= 2 and b >= 1
+    target: {p: s, q: 0}
+    source: {a: s + b, b: b}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: $\pi_{s+b,b}(S^s)=0$ for $s\geq2$, $b\geq1$.
+    techniques:
+      - {id: contractions, role: primary}
+    citations:
+      - {ref: Morel2012, locator: ms Cor. 5.43, note: '0 if m = n, j > 0 and i = 0'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: pi1_s1_gm_open
+    title: The fundamental sheaf of S¹ ∧ G_m^{∧i}, i > 2
+    params: [i]
+    where: i >= 3
+    target: {p: 1 + i, q: i}
+    source: {a: 1, b: 0}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: open_unknown
+    value: {latex: '?', plain: '?'}
+    statement: >-
+      Hurewicz only gives an epimorphism $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$;
+      it is an isomorphism for $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know
+      the sheaf for $i>2$. Later literature has not yet been checked by the atlas.
+    techniques:
+      - {id: a1_hurewicz, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: ms Remark 5.42, note: '"We don’t know π_1(S^1 ∧ (G_m)^{∧i}) for i > 2."'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'status as of Morel 2012; follow-up literature unchecked'}
+    added: 2026-12-04
+  - id: abh_first_stem_punctured
+    title: First stem of A^d∖0 for d ≥ 4
+    params: [d, j]
+    where: d >= 4 and j >= 0 and j <= d + 2
+    target: {p: 2*d - 1, q: d}
+    source: {a: d + j, b: j}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KM_{@{d+2-j}}/24\mathbin{.}\GWsh^{@{d-j}}_{@{d+1-j}}', plain: 'K^M_@{d+2-j}/24 . GW^@{d-j}_@{d+1-j}'}
+    statement: >-
+      Over a field of characteristic $0$ and for $d\geq4$ there is an exact sequence
+      $0\to\KM_{d+2-j}/24\xrightarrow{(\nu_d)_*}\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$,
+      "which is an isomorphism if $j\geq d-3$" (wording of the source). $A.B$ denotes an extension.
+    sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+      - {id: slice_spectral_sequence, role: contributory}
+      - {id: motivic_j_homomorphism, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.1 (v3)}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted, not interpreted; Konrad to read'}
+    added: 2026-12-04
+  - id: abh_first_stem_s3
+    title: First stem of S^{3+d,d}
+    params: [d, r]
+    where: d >= 2 and r >= 0 and r <= d + 2
+    target: {p: 3 + d, q: d}
+    source: {a: 4 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\KM_{@{d+2-r}}/24\mathbin{.}\GWsh^{@{d-r}}_{@{d+1-r}}', plain: 'K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}'}
+    statement: >-
+      Over a field of characteristic $0$ and for $d\geq2$ there is an exact sequence
+      $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, where the right map is surjective
+      for $r\geq d-3$.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: p1_freudenthal, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.2(3) (v3)}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: abh_p1_smash_stable
+    title: Stabilization of π_{n+1}((P¹)^{∧n}), characteristic 0
+    params: [n]
+    where: n >= 4
+    target: {p: 2*n, q: n}
+    source: {a: n + 1, b: 0}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: proved
+    value: {latex: '\cong\pi_{@{1-n},@{-n}}(\mathbb{1})', plain: 'stable pi_{@{1-n},@{-n}}'}
+    statement: >-
+      The kernel $U_{n+1}$ of $\pi^{\mathbb{A}^1}_{n+1}((\mathbb{P}^1)^{\wedge n})\to\pi^{\mathbb{A}^1}_{n+1}(\Omega^\infty_{\mathbb{P}^1}\Sigma^\infty_{\mathbb{P}^1}(\mathbb{P}^1)^{\wedge n})$
+      vanishes for $n\geq4$ in characteristic $0$: ABH state that their Theorem 7.2.1 establishes
+      Asok–Fasel's Conjecture 4.3.2.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: '§7.2, paragraph before Thm 7.2.1 (v3)', note: '"the following result establishes [AF21, Conjecture 4.3.2]"'}
+      - {ref: AsokFasel2021ICM, locator: Conjecture 4.3.2}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    added: 2026-12-04
+  - id: af_p1_smash_stable_conjecture
+    title: Stabilization of π_{n+1}((P¹)^{∧n}), conjecture
+    params: [n]
+    where: n >= 4
+    target: {p: 2*n, q: n}
+    source: {a: n + 1, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: conjecture
+    value: {latex: '\cong\pi_{@{1-n},@{-n}}(\mathbb{1})', plain: 'stable pi_{@{1-n},@{-n}}'}
+    statement: >-
+      Asok–Fasel conjecture that the kernel $U_{n+1}$ of the stabilization map on
+      $\pi^{\mathbb{A}^1}_{n+1}((\mathbb{P}^1)^{\wedge n})$ is zero for $n\geq4$ (with $2$ invertible).
+      Proved in characteristic $0$ (family `abh_p1_smash_stable`); open otherwise as far as the atlas knows.
+    techniques:
+      - {id: p1_freudenthal, role: contributory}
+      - {id: obstruction_theory, role: contributory}
+    citations:
+      - {ref: AsokFasel2021ICM, locator: 'Conjecture 4.3.2 and Remark 4.3.3'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'ABH Remark 2: in characteristic p > 0 their theorem holds roughly after inverting p'}
+    added: 2026-12-04
+entries:
+  - id: pi_1_0_of_s_2_1
+    title: The A¹-fundamental sheaf of P¹
+    target: {p: 2, q: 1}
+    source: {a: 1, b: 0}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: group
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbf{F}^{\mathbb{A}^1}(1)
+      plain: F^A1(1)
+      extension: {sub: \KMW_2, quotient: \Gm, central: true, split: 'no', note: 'non-abelian (Morel), so the central extension cannot split'}
+    statement: >-
+      $\pi^{\mathbb{A}^1}_1(\mathbb{P}^1)=\mathbf{F}^{\mathbb{A}^1}(1)$, the free strongly $\mathbb{A}^1$-invariant sheaf of groups on
+      $\mathbb{G}_m$, sits in a central extension $1\to\KMW_2\to\mathbf{F}^{\mathbb{A}^1}(1)\to\Gm\to1$ and is never abelian.
+    sketch: >-
+      Long exact sequence of $\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1\to\mathbb{P}^\infty$ with
+      $\pi_1(\mathbb{A}^2\smallsetminus0)=\KMW_2$ and $\pi_1(\mathbb{P}^\infty)=\Gm$.
+    techniques:
+      - {id: hopf_fiber_sequences, role: primary}
+      - {id: a1_coverings, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Thm 6.29(2) and (6.4)', note: central extension}
+      - {ref: Morel2012, locator: ms Remark 6.31, note: never abelian}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: pi_2_1_of_s_2_1_sections
+    title: '[P¹, P¹]'
+    target: {p: 2, q: 1}
+    source: {a: 2, b: 1}
+    base: {id: perfect_field}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \widetilde{\mathrm{GW}}(k)
+      plain: GW~(k)
+      extension: {sub: 'k^\times/\{\pm1\}', quotient: '\mathrm{GW}(k)', note: 'Lannes: GW~(k) = GW(k) ×_{Z ⊕ k^×/2} (Z ⊕ k^×) as rings'}
+    statement: >-
+      $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}$ is a commutative ring and there is a short exact sequence of abelian groups
+      $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)\to0$; the Brouwer degree onto $\mathrm{GW}(k)$ is
+      only an epimorphism here, unlike for $\mathbb{A}^n\smallsetminus0$, $n\ge2$.
+    techniques:
+      - {id: a1_coverings, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'ms Thm 6.35, Thm 6.36'}
+      - {ref: Morel2012, locator: ms Remark 6.37, note: 'Lannes’ description as a fiber product of rings'}
+      - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: '"in case n = 1 the morphism [P¹, P¹] → GW(k) is only an epimorphism"'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: pi_2_1_of_s_2_1_sheaf
+    title: Contracted fundamental sheaf of P¹
+    target: {p: 2, q: 1}
+    source: {a: 2, b: 1}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}\oplus\KMW_1', plain: Z + K^MW_1}
+    statement: $\pi_{2,1}(\mathbb{P}^1)=(\mathbf{F}^{\mathbb{A}^1}(1))_{-1}$ is abelian and canonically isomorphic to $\mathbb{Z}\oplus\KMW_1$.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: ms Cor. 6.34}
+      - {ref: Morel2012, locator: ms Thm 5.13}
+    derived_from: [{entry: pi_1_0_of_s_2_1, via: contraction}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: pi_3_2_of_s_2_1
+    title: Unstable motivic Hopf map group
+    target: {p: 2, q: 1}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: GW}
+    statement: >-
+      $\pi_{3,2}(\mathbb{P}^1)\cong(\mathbf{F}^{\mathbb{A}^1}(1))_{-2}\cong(\mathbb{Z}\oplus\KMW_1)_{-1}\cong\KMW_0=\GW$.
+      Its sections contain the class of the Hopf map $\eta\colon\mathbb{A}^2\smallsetminus0\to\mathbb{P}^1$. Stably the
+      same stem is $\pi_{1,1}(\mathbb{1})=\mathrm{W}(k)$.
+    sketch: >-
+      Contract $\pi_{2,1}(\mathbb{P}^1)\cong\mathbb{Z}\oplus\KMW_1$ once more: $\mathbb{Z}_{-1}=0$ and $(\KMW_1)_{-1}=\KMW_0$.
+      This derivation is the atlas's own, from the cited statements.
+    techniques:
+      - {id: contractions, role: primary}
+      - {id: hopf_fiber_sequences, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: ms Cor. 6.34}
+      - {ref: Morel2012, locator: ms Thm 5.13}
+      - {ref: Morel2012, locator: ms Lemma 1.48}
+    derived_from: [{entry: pi_2_1_of_s_2_1_sheaf, via: contraction}]
+    implications:
+      - realization: complex_betti
+        at_base: C
+        map: iso
+        target: cl_pi3_s2
+        note: >-
+          GW(C) = Z, and the complex realization of η is the Hopf map, a generator of π_3(S²) = Z; a homomorphism
+          Z → Z hitting a generator is an isomorphism.
+        citations:
+          - {ref: AsokFasel2014Duke, locator: '§7, before Thm 7.5: "the complex realization of η is the usual Hopf map"'}
+          - {ref: Hatcher2002, locator: Example 4.51}
+      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi1_s1, note: not yet sourced}
+      - {realization: stabilization, map: unknown, target: st_pi_1_1, note: not yet sourced}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: derivation by the atlas from read statements}
+    lean:
+      status: stub
+      declaration: MotivicAtlas.Unstable.pi_3_2_of_s_2_1
+      mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
+    added: 2026-12-04
+  - id: pi_2_0_of_s_3_2
+    title: π₂ of A²∖0 (equivalently of SL₂)
+    target: {p: 3, q: 2}
+    source: {a: 2, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbf{T}^{\prime}_4\mathbin{.}\mathbf{K}^{\mathrm{Sp}}_3
+      plain: T'_4 . KSp_3
+      extension: {sub: '\mathbf{T}^{\prime}_4', quotient: '\mathbf{K}^{\mathrm{Sp}}_3', split: unknown, note: 'T′_4 receives I^5 and surjects onto S′_4, a quotient of K^M_4/12'}
+    statement: >-
+      There is a short exact sequence of strictly $\mathbb{A}^1$-invariant sheaves
+      $0\to\mathbf{T}^{\prime}_4\to\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)\to\mathbf{K}^{\mathrm{Sp}}_3\to0$, and
+      $\mathbf{I}^5\to\mathbf{T}^{\prime}_4\to\mathbf{S}^{\prime}_4\to0$ with $\KM_4/12\twoheadrightarrow\mathbf{S}^{\prime}_4$.
+      $\mathrm{SL}_2\to\mathbb{A}^2\smallsetminus0$ is an $\mathbb{A}^1$-weak equivalence.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: hermitian_k_theory, role: primary}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (= Thm 3.3 and Lemma 7.1)'}
+      - {ref: Morel2012, locator: ms Remark 5.41, note: SL₂ → A²∖0 is an A¹-weak equivalence}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: spec_z_pi_2_2_of_s_3_2
+    title: Connectivity of A²∖0 over Spec Z
+    target: {p: 3, q: 2}
+    source: {a: 2, b: 2}
+    base: {id: Spec_Z}
+    level: sheaf
+    group_kind: pointed_set
+    regime: unstable
+    status: open_unknown
+    value: {latex: '?', plain: '?'}
+    statement: >-
+      Over a field this cell is trivial by unstable connectivity. Over $\operatorname{Spec}\mathbb{Z}$ the unstable
+      connectivity theorem is not known; Morel suggests it could hold over Dedekind bases. The stable analogue
+      is a theorem of Schmidt–Strunk (not yet read by the atlas).
+    techniques:
+      - {id: unstable_connectivity, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Remark 19'}
+      - {ref: SchmidtStrunk2018, locator: null, note: stable version; not yet read}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'Remark 19 read; later literature on the unstable Dedekind case not checked'}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: spec_z_pi_3_2_of_s_3_2
+    title: A¹-Brouwer degree over Spec Z
+    target: {p: 3, q: 2}
+    source: {a: 3, b: 2}
+    base: {id: Spec_Z}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value: {latex: '?', plain: '?'}
+    statement: >-
+      $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ over $\operatorname{Spec}\mathbb{Z}$: Morel's computation
+      ($\mathrm{GW}(k)$ over a perfect field) does not apply. Not determined in the sources the atlas has read.
+    techniques:
+      - {id: a1_hurewicz, role: contributory}
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Remark 19'}
+    verification: {level: unverified, note: 'needs a literature search on motivic homotopy over Z'}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: pi_3_2_of_s_3_2_sections
+    title: A¹-Brouwer degree of A²∖0
+    target: {p: 3, q: 2}
+    source: {a: 3, b: 2}
+    base: {id: perfect_field}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {sheaf: GW}
+    statement: >-
+      For $n\geq2$ the degree $[\mathbb{A}^n\smallsetminus0,\mathbb{A}^n\smallsetminus0]_{\mathbb{A}^1,*}\to\mathrm{GW}(k)$ is an
+      isomorphism; here $n=2$.
+    techniques:
+      - {id: a1_hurewicz, role: primary}
+      - {id: milnor_witt_k_theory, role: primary}
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Corollary 24'}
+    implications:
+      - realization: complex_betti
+        at_base: C
+        map: iso
+        target: cl_pi3_s3
+        note: >-
+          GW(C) = Z, and the generator is mapped to the generator of π_3(S³) (the case n = 0 of the argument
+          in Asok–Fasel's proof of their Theorem 7.5).
+        citations:
+          - {ref: AsokFasel2014Duke, locator: proof of Thm 7.5}
+      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi1_s1, note: not yet sourced}
+      - {realization: stabilization, map: unknown, target: st_pi_0_0, note: not yet sourced}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean:
+      status: stub
+      declaration: MotivicAtlas.Unstable.pi_3_2_of_s_3_2_sections
+      mathlib_targets: [grothendieck_witt_ring, a1_homotopy_category, brouwer_degree]
+    added: 2026-12-04
+  - id: pi_5_3_of_s_3_2_c
+    title: π_{5,3}(A²∖0) over C
+    target: {p: 3, q: 2}
+    source: {a: 5, b: 3}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/2$, and complex realization maps it isomorphically onto
+      $\pi_5(\mathrm{SU}(2))=\pi_5(S^3)=\mathbb{Z}/2$.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: complex_realization, role: verification}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing'}
+    implications:
+      - realization: complex_betti
+        at_base: C
+        map: iso
+        target: cl_pi5_s3
+        citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean:
+      status: stub
+      declaration: MotivicAtlas.Unstable.pi_5_3_of_s_3_2_c
+      statement: Nonempty (UnstablePi.sections ℂ (MotSphere ℂ 3 2) 5 3 ≃+ ZMod 2)
+      mathlib_targets: [a1_homotopy_sheaf, complex_realization]
+    added: 2026-12-04
+  - id: pi_6_4_of_s_3_2_c
+    title: π_{6,4}(A²∖0) over C
+    target: {p: 3, q: 2}
+    source: {a: 6, b: 4}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/12', plain: Z/12}
+    statement: >-
+      $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/12$, and complex realization maps it isomorphically onto
+      $\pi_6(\mathrm{SU}(2))=\pi_6(S^3)=\mathbb{Z}/12$.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: complex_realization, role: verification}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,4}(SL₂)(C)'}
+    implications:
+      - realization: complex_betti
+        at_base: C
+        map: iso
+        target: cl_pi6_s3
+        citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean:
+      status: stub
+      declaration: MotivicAtlas.Unstable.pi_6_4_of_s_3_2_c
+      statement: Nonempty (UnstablePi.sections ℂ (MotSphere ℂ 3 2) 6 4 ≃+ ZMod 12)
+      mathlib_targets: [a1_homotopy_sheaf, complex_realization]
+    added: 2026-12-04
+  - id: pi_3_0_of_s_5_3
+    title: π₃ of A³∖0
+    target: {p: 5, q: 3}
+    source: {a: 3, b: 0}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: \mathbf{F}_5\mathbin{.}\GWsh^3_4
+      plain: F_5 . GW^3_4
+      extension: {sub: '\mathbf{F}_5', quotient: '\GWsh^3_4', split: unknown, note: 'F_5 is a quotient of T_5; T_5 → F_5 is an isomorphism after 4-fold contraction'}
+    statement: >-
+      For $k$ infinite perfect of characteristic $\neq2$:
+      $0\to\mathbf{F}_5\to\pi^{\mathbb{A}^1}_3(\mathbb{A}^3\smallsetminus0)\to\GWsh^3_4\to0$, with $\GWsh^3_4$ a sheafified Karoubi
+      $U$-theory group. The $24$ in the kernel is the classical $24$ of $\pi_3^s$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: symplectic_fiber_sequences, role: contributory}
+      - {id: motivic_j_homomorphism, role: contributory}
+    citations:
+      - {ref: AsokFasel2015JAMS, locator: 'Theorem 3 (= Thm 4.4.1 and Lemma 5.1.1)'}
+    implications:
+      - {realization: complex_betti, at_base: C, map: zero, target: cl_pi3_s5, note: 'the target π_3(S⁵) is 0'}
+      - {realization: real_betti, at_base: R, map: unknown, target: cl_pi3_s2, note: not yet sourced}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+  - id: pi_4_0_of_s_6_3
+    title: Stabilization of π₄((P¹)^{∧3})
+    target: {p: 6, q: 3}
+    source: {a: 4, b: 0}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: proved
+    value: {latex: '\cong\pi_{-2,-3}(\mathbb{1})', plain: 'stable pi_{-2,-3}'}
+    statement: >-
+      The stabilization map $\pi^{\mathbb{A}^1}_4((\mathbb{P}^1)^{\wedge3})\to\pi^{\mathbb{A}^1}_4(\Omega^\infty_{\mathbb{P}^1}\Sigma^\infty_{\mathbb{P}^1}(\mathbb{P}^1)^{\wedge3})$
+      is an isomorphism ($U_4=0$); for $n\geq3$ its kernel $U_{n+1}$ is a direct summand.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: obstruction_theory, role: contributory}
+    citations:
+      - {ref: AsokFasel2021ICM, locator: Theorem 4.3.1, note: '§4.3 assumes 2 invertible'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    lean: {status: none}
+    added: 2026-12-04
+external_targets:
+  - id: cl_pi1_s1
+    kind: classical_unstable
+    coords: {a: 1, p: 1}
+    group_latex: \pi_1(S^1)
+    value_latex: \mathbb{Z}
+    citations: [{ref: Hatcher2002, locator: Theorem 1.7}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: cl_pi3_s2
+    kind: classical_unstable
+    coords: {a: 3, p: 2}
+    group_latex: \pi_3(S^2)
+    value_latex: \mathbb{Z}
+    note: generated by the Hopf map
+    citations: [{ref: Hatcher2002, locator: Example 4.51}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: cl_pi3_s3
+    kind: classical_unstable
+    coords: {a: 3, p: 3}
+    group_latex: \pi_3(S^3)
+    value_latex: \mathbb{Z}
+    citations: [{ref: Hatcher2002, locator: Corollary 4.25}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: cl_pi3_s5
+    kind: classical_unstable
+    coords: {a: 3, p: 5}
+    group_latex: \pi_3(S^5)
+    value_latex: '0'
+    citations: [{ref: Hatcher2002, locator: Corollary 4.9}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: cl_pi5_s3
+    kind: classical_unstable
+    coords: {a: 5, p: 3}
+    group_latex: \pi_5(S^3)
+    value_latex: \mathbb{Z}/2
+    note: $S^3=\mathrm{SU}(2)$
+    citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: cl_pi6_s3
+    kind: classical_unstable
+    coords: {a: 6, p: 3}
+    group_latex: \pi_6(S^3)
+    value_latex: \mathbb{Z}/12
+    note: $S^3=\mathrm{SU}(2)$
+    citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: st_pi_0_0
+    kind: motivic_stable
+    coords: {k: 0, t: 0}
+    group_latex: \pi_{0,0}(\mathbb{1})
+    value_latex: \mathrm{GW}(k)
+    note: $K^{MW}_0(k)$
+    citations: [{ref: Morel2012, locator: 'Introduction, Corollary 25 (n = 0)'}]
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+  - id: st_pi_1_1
+    kind: motivic_stable
+    coords: {k: 1, t: 1}
+    group_latex: \pi_{1,1}(\mathbb{1})
+    value_latex: \mathrm{W}(k)
+    note: $[\mathbb{G}_m,\mathbb{1}]=K^{MW}_{-1}(k)\cong\mathrm{W}(k)$
+    citations:
+      - {ref: Morel2012, locator: 'Introduction, Corollary 25 (n = −1)'}
+      - {ref: Morel2012, locator: 'Introduction, after Definition 21', note: 'W(F) ≅ K^MW_{-n}(F)'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04}

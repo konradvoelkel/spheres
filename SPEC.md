@@ -1,0 +1,562 @@
+# Unstable Motivic Homotopy Atlas — Specification v0.2
+
+Draft of 2026-12-04, expanding the v0.1 brief (repository layout, YAML + JSON Schema,
+Lean stubs, static browser). Staging target: **https://spheres.konradvoelkel.com**
+(`noindex`, banner, `robots.txt` disallows everything until publication is decided).
+
+Markers used below: **⚠ verify** = a mathematical claim or locator that must be checked
+against the primary source before any entry carrying it may leave `verification: unverified`.
+**[Q n]** = depends on an open question (§12).
+
+---
+
+## 0. Purpose and non-goals
+
+**Purpose.** A curated, citeable, machine-checkable atlas of what is known about the
+unstable $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(S^{p,q})$ of motivic spheres
+over various bases: the value (or the best known bounds or extension), the hypotheses, the
+literature with theorem-level locators, the techniques used, and what each result says
+downstream about classical, real, $C_2$-equivariant and stable homotopy groups.
+
+**Non-goals.**
+- Not a computation engine: no spectral sequence solver, no automatic derivation beyond a
+  small, explicit set of declared rules (§2.4).
+- Not a reproduction of stable charts. Stable results enter only where they say something
+  about unstable groups (stable range) or as the target of the stabilization implication.
+- The Lean track does not formalize $\mathbb{A}^1$-homotopy theory. It is a *statement
+  registry* plus a *roadmap of missing mathlib notions* (§5). Nothing in the atlas may claim
+  "proved in Lean" while a statement depends on placeholder axioms.
+
+---
+
+## 1. Mathematical conventions (normative; also rendered as `/conventions/`)
+
+Every entry is interpreted under these conventions; `conventions_version` in the YAML pins
+them, and a change of convention bumps it and requires a migration script.
+
+### 1.1 Spheres
+
+$$S^{p,q} := S^{p-q}_s \wedge \mathbb{G}_m^{\wedge q}, \qquad s := p-q \ (\text{simplicial degree}),\quad w := q \ (\text{weight}).$$
+
+So $S^{1,0} = S^1_s$, $S^{1,1} = \mathbb{G}_m$, $S^{2,1} \simeq \mathbb{P}^1 \simeq \mathbb{A}^1/\mathbb{G}_m$,
+$\mathbb{A}^n\smallsetminus 0 \simeq S^{2n-1,n}$.
+
+**Unstable means $p \ge q \ge 0$ and $a \ge b \ge 0$.** A sphere with $p<q$ would need a negative
+number of simplicial circles and does not exist as a space. The v0.1 brief proposed a
+*warning* for $p<q$; v0.2 makes it an **error** unless the entry has `regime: stable`
+(where negative and virtual spheres are legitimate).
+
+### 1.2 Homotopy sheaves and groups
+
+- $\pi_{a,b}(X)$ is the Nisnevich sheaf on $\mathrm{Sm}_k$ associated with
+  $U \mapsto [S^{a,b}\wedge U_+, X]_{\mathbb{A}^1,*}$. Equivalently, for pointed connected $X$,
+  $\pi_{a,b}(X) \cong \big(\pi^{\mathbb{A}^1}_{a-b}(X)\big)_{-b}$ (iterated contraction). ⚠ verify the exact
+  hypotheses and the locator in Morel's book.
+- `level` of an entry: `sheaf` (the sheaf), `sections` (its value on the base, i.e. a group
+  $[S^{a,b},X]$ over $k$), or `field_sections` (value on all finitely generated field
+  extensions $F/k$). The v0.1 "sheaf vs. global sections" filter maps onto this.
+- `group_kind`: `pointed_set` when $a-b=0$; `group` (possibly non-abelian) when $a-b=1$;
+  `abelian` when $a-b\ge 2$. The validator enforces the compatible kinds.
+
+### 1.3 Coordinates (the grid's axes)
+
+For an entry $\pi_{a,b}(S^{p,q})$ define
+
+| name | formula | meaning |
+|---|---|---|
+| topological stem | $k := a-p$ | what **complex** realization sees: $\pi_a(S^p) = \pi_{p+k}(S^p)$ |
+| weight shift | $t := b-q$ | |
+| Milnor–Witt stem | $m := k-t = (a-b)-(p-q)$ | what **real** realization sees: $\pi_{a-b}(S^{p-q})$ |
+
+The default grid for a fixed target sphere plots **$x = m$, $y = t$** ("Milnor–Witt view"):
+Morel's connectivity region is then exactly the half-plane $x<0$ and Morel's computation
+is the column $x=0$. A toggle switches to **$x=k$, $y=t$** ("topological view"). The stable
+coordinates $\pi_{k,t}(\mathbb{1})$ are the targets of the stabilization map.
+
+### 1.4 Value vocabulary
+
+Values are written with a fixed macro set shared by KaTeX and the docs (`web/katex-macros.json`):
+`\KMW_n` ($\mathbf{K}^{MW}_n$), `\KM_n` ($\mathbf{K}^M_n$), `\GW`, `\W`, `\I^n`,
+`\GWsh^j_i` (Hermitian $K$-theory sheaves), `\Gm`, plus $\mathbb{Z}$, $\mathbb{Z}/n$, $0$, `?`.
+Contraction rules used by derived cells: $(\mathbf{K}^{MW}_n)_{-1} = \mathbf{K}^{MW}_{n-1}$,
+$\mathbf{K}^{MW}_0 = \mathbf{GW}$, $\mathbf{K}^{MW}_{n} = \mathbf{W}$ for $n<0$,
+$(\mathbb{G}_m)_{-1} = \mathbb{Z}$, $\mathbb{Z}_{-1} = 0$. ⚠ verify each with a locator.
+
+### 1.5 Bases and hypotheses
+
+Bases carry **properties**, entries carry **requirements**; the validator checks every
+specialization edge (an entry over `perfect_field` with `requires: [char_ne_2]` may be
+specialized to `C`, `R`, `F_q` with $q$ odd, but not to `F_q` with $q$ even).
+
+| base id | label | properties |
+|---|---|---|
+| `perfect_field` | perfect field $k$ | field, perfect |
+| `C` | $\mathbb{C}$ | char 0, alg. closed, complex embedding |
+| `R` | $\mathbb{R}$ | char 0, real embedding (hence complex too via $\mathbb{R}\subset\mathbb{C}$) |
+| `number_field` | number field $F$ | char 0, perfect; real/complex places vary |
+| `F_q` | finite field $\mathbb{F}_q$ | perfect, char $p$; parity of $q$ as a parameter |
+| `Spec_Z` | $\mathrm{Spec}\,\mathbb{Z}$ | not a field; Morel's field theorems do **not** apply automatically |
+
+Requirement vocabulary (initial): `perfect`, `infinite`, `char_ne_2`, `char_0`,
+`char_ne_2_3` (some 3-local statements). Over `Spec_Z` most unstable cells will be
+`open_unknown`; that is an honest, useful answer and the UI shows it as such.
+
+---
+
+## 2. Data model (`data/atlas.yaml`)
+
+One human-edited YAML file remains the single source of truth. The first line binds the
+schema for editor completion: `# yaml-language-server: $schema=../schema/atlas.schema.json`.
+A formatter (`scripts/fmt_atlas.py`, ruamel round-trip) keeps a canonical key order and
+entry order (by target $(p,q)$, then source $(a,b)$, then base) so diffs stay readable;
+CI fails on unformatted input.
+
+### 2.1 Top level
+
+```yaml
+schema_version: 1
+conventions_version: 1
+title: Unstable Motivic Homotopy Atlas
+license: {data: CC-BY-4.0, code: MIT}      # [Q4]
+display: {p_max: 10, q_max: 6}             # window in which families are expanded
+vocabularies: {bases, requirements, techniques, technique_categories, realizations, sheaves}
+references: [...]
+rules: [...]          # derived-cell rules, §2.4
+families: [...]       # parameterized entries, §2.3
+entries: [...]        # individual entries, §2.2
+external_targets: [...]  # classical / C2 / stable groups referenced by implications, §2.5
+```
+
+### 2.2 Entry
+
+```yaml
+- id: pi_3_2_of_s_2_1                 # ^[a-z0-9_]+$, never reused; see `supersedes`
+  title: Unstable motivic Hopf map group
+  target: {p: 2, q: 1}                # S^{2,1} ≃ P^1
+  source: {a: 3, b: 2}                # π_{3,2}: k=1, t=1, m=0
+  base: {id: perfect_field, requires: [char_ne_2]}   # ⚠ verify hypotheses
+  level: sheaf                        # sheaf | sections | field_sections
+  group_kind: abelian                 # pointed_set | group | abelian
+  regime: unstable                    # unstable | stable_range | stable
+  status: proved                      # proved | conditional | conjecture | open_unknown
+  value:
+    latex: '\GW'                      # '?' allowed only for open_unknown
+    plain: GW
+    zero: false
+    generators: [{latex: '\eta', note: 'class of the Hopf map A^2∖0 → P^1'}]
+    # optional, for results known only up to extension:
+    # extension: {sub: '\KMW_2', quotient: '\Gm', central: true, split: unknown}
+    # optional, for open_unknown cells:
+    # bounds: {contains: ['\mathbb{Z}/24'], surjects_onto: ['\GWsh^3_4'], note: ...}
+  statement: >-
+    $\pi_{3,2}(\mathbb{P}^1)\cong(\pi^{\mathbb{A}^1}_1\mathbb{P}^1)_{-2}\cong\KMW_0=\GW$, generated by $\eta$.
+  sketch: >-
+    Contract the central extension $1\to\KMW_2\to\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)\to\Gm\to1$
+    twice; $(\Gm)_{-2}=0$.
+  techniques:
+    - {id: hopf_fiber_sequences, role: primary}       # primary | contributory | verification
+    - {id: contractions, role: contributory}
+  citations:
+    - {ref: Morel2012, locator: 'Thm ? (π_1 of P^1)', note: null}   # locator required for proved
+  derived_from: [{entry: pi1_p1_extension, via: contraction}]
+  conditional_on: []                  # entry ids; non-empty iff status == conditional
+  supersedes: null
+  implications:                       # targets are COMPUTED (§2.5); authors add only what is known
+    - {realization: complex_betti, at_base: C, map: iso,
+       note: 'GW(C)=Z → π_3(S^2)=Z, η ↦ Hopf map'}         # ⚠ verify
+    - {realization: stabilization, map: surjective,
+       note: 'GW → W = π_{1,1}(1); the hyperbolic form dies'}  # ⚠ verify
+  verification:
+    level: unverified                 # unverified | citation_checked | expert_reviewed
+    by: null
+    date: null
+    note: null
+  lean:
+    status: stub                      # none | stub | partial | proved
+    declaration: MotivicAtlas.Unstable.pi_3_2_of_s_2_1
+    file: null                        # default: lean/MotivicAtlas/Unstable/S_2_1.lean
+    statement: null                   # optional hand-written Lean statement, §5.2
+    mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
+  added: 2026-12-04
+```
+
+New relative to v0.1: `level` refined, `group_kind`, `regime`, `value.extension`,
+`value.bounds`, `derived_from`, `supersedes`, `verification` (separate from truth `status`),
+`implications[*].at_base` and `map`, `lean.statement`, `added`.
+
+**Why `verification` is separate from `status`.** `status` is the state of mathematics
+(is it proved?). `verification` is the state of *this atlas* (has someone checked that the
+cited theorem says what the entry says?). An entry can be `proved` and `unverified` at the
+same time, and the UI shows both. Seed content drafted by Claude starts `unverified`; it
+reaches `citation_checked` only after the cited statement has been read at the stated
+locator; `expert_reviewed` is reserved for Konrad (or a named reviewer). [Q2]
+
+### 2.3 Families (parameterized entries)
+
+Many results are uniform in the indices. A family is expanded into cells inside the
+`display` window at build time; it is cited, verified and tagged once.
+
+```yaml
+- id: morel_line
+  title: Morel's computation on the Milnor–Witt line
+  params: [s, q, b]
+  where: 's >= 2 or (s == 1 and q >= 2)'     # tiny grammar: ints, + - , comparisons, and/or
+  target: {p: 's + q', q: 'q'}
+  source: {a: 's + b', b: 'b'}
+  base: {id: perfect_field, requires: []}    # ⚠ verify
+  level: sheaf
+  status: proved
+  value: {latex: '\KMW_{{q-b}}', plain: 'K^MW_{q-b}'}   # {{…}} = evaluated, then \KMW_{n<0} → \W
+  techniques: [{id: morel_unstable_connectivity, role: primary}, {id: contractions, role: contributory}]
+  citations: [{ref: Morel2012, locator: '⚠ verify'}]
+```
+
+Expressions are parsed with Python's `ast` against a whitelist (names, integer constants,
+`+`, `-`, comparisons, `and`, `or`) — never `eval`.
+
+### 2.4 Rules (derived cells)
+
+Rules are like families but state *relations* rather than values:
+
+| rule id | content | status |
+|---|---|---|
+| `morel_vanishing` | $\pi_{a,b}(S^{p,q}) = 0$ when $m<0$, over perfect fields | ⚠ verify locator |
+| `hopf_iso` | $\pi_{a,b}(S^{2,1}) \cong \pi_{a,b}(S^{3,2})$ for $a-b\ge 2$ ($\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus 0\to\mathbb{P}^1$, $\mathbb{G}_m$ is $\mathbb{A}^1$-discrete) | ⚠ verify |
+| `freudenthal_range` | $\Sigma_{\mathbb{P}^1}$ is an iso on $\pi_{a,b}$ in a cited range (Asok–Bachmann–Hopkins) | ⚠ verify exact range |
+| `specialization` | an entry over a base specializes to every base whose properties meet its requirements | mechanical |
+
+**Cell resolution.** A cell is (target, source, base, level). Precedence: explicit entry on
+that base > explicit entry on a more general base (specialized) > family > rule. If two
+sources disagree (e.g. an explicit nonzero value inside `morel_vanishing`) the validator
+fails with both ids. Two explicit entries on the same cell are an error unless one
+`supersedes` the other.
+
+### 2.5 Realizations, implications, external targets
+
+The image of a cell under each realization is **computed**, not typed:
+
+| realization | applies when base has | $S^{p,q}\mapsto$ | $\pi_{a,b}(S^{p,q}) \to$ |
+|---|---|---|---|
+| `complex_betti` | complex embedding | $S^p$ | $\pi_a(S^p)$ (stem $k$) |
+| `real_betti` | real embedding | $S^{p-q}$ | $\pi_{a-b}(S^{p-q})$ (stem $m$) |
+| `c2_betti` | real embedding | $S^{(p-q)+q\sigma}$ | $\pi^{C_2}_{(a-b)+b\sigma}(S^{(p-q)+q\sigma})$ |
+| `etale` | `F_q`, $\ell\ne p$ | $\ell$-complete $S^p$ | $\pi_a(S^p)^\wedge_\ell$ with Frobenius twist $b$ |
+| `stabilization` | any | $\Sigma^\infty_{\mathbb{P}^1}$ | $\pi_{k,t}(\mathbb{1})$ |
+
+The author adds only what is known about the induced map (`iso`, `injective`, `surjective`,
+`nonzero`, `zero`, `unknown`) and a note. `external_targets` holds the downstream groups that
+are referenced (e.g. $\pi_3(S^2)=\mathbb{Z}$, Toda-range values, $\pi_{1,1}(\mathbb{1}) = \mathbf{W}$), each
+with its own citation; the projection view (§6.4) is built from these edges.
+
+### 2.6 References
+
+BibTeX-like, plus identifiers that make checking cheap: `authors`, `title`, `year`,
+`venue`, `arxiv`, `doi`, `mr`, `zbmath`, `url`. Every `proved` entry needs ≥ 1 citation with a
+non-empty `locator` (theorem/proposition number). `/refs/` lists every reference with
+backlinks to the entries citing it, and each entry page offers a BibTeX export.
+
+---
+
+## 3. Validation (`scripts/validate_atlas.py`)
+
+### 3.1 Checks
+
+1. **Schema** (`schema/atlas.schema.json`, Draft 2020-12): required keys, enums
+   (`status`, `role`, `lean.status`, `level`, `group_kind`, `regime`, `verification.level`,
+   `implications[*].map`), id pattern, no unknown keys (`additionalProperties: false`).
+2. **Referential integrity**: bases, requirements, techniques, references, realizations,
+   `conditional_on`, `derived_from`, `supersedes`, `external_targets` all resolve;
+   `conditional_on` and `derived_from` graphs are acyclic; ids unique across entries,
+   families and rules.
+3. **Index sanity**: unstable ⇒ $p\ge q\ge 0$, $a\ge b\ge 0$ (**error**); `group_kind`
+   compatible with $a-b$; the `display` window contains every explicit entry.
+4. **Status logic**: `conditional` ⇔ non-empty `conditional_on`; `proved` ⇒ citation with
+   locator; `open_unknown` ⇒ no `proved` implication with `map: iso`; `value.latex == '?'`
+   only for `open_unknown`; a `proved` entry may not be `conditional_on` a `conjecture`.
+5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
+   specialization edges respect requirements; no duplicate cells.
+6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.Unstable.`,
+   file path matches the target sphere unless overridden.
+7. **LaTeX**: every `latex`, `statement`, `sketch` renders under KaTeX `strict: "error"` with
+   the shared macro set (done by the Node build, wired into the same CI job).
+8. **Formatting**: `fmt_atlas.py --check` is clean.
+
+### 3.2 CLI contract
+
+```
+uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json [--format text|json|github]
+```
+
+Exit 0 on pass, 1 on errors, 2 on usage errors; warnings never fail unless `--strict`.
+Each finding carries a stable code, file **line number** (ruamel keeps positions), entry id
+and field path:
+`data/atlas.yaml:212: E030 entries[pi_3_2_of_s_2_1].citations[0].ref: unknown reference 'Morel2021'`.
+`--format github` prints `::error file=…,line=…::` annotations for CI.
+
+### 3.3 Tests
+
+pytest with one fixture file per error code (`tests/fixtures/bad/E030_unknown_ref.yaml`
+must fail with exactly E030), a valid minimal fixture, formatter idempotence, family
+expansion goldens, and the cell resolution table.
+
+---
+
+## 4. Browser bundle (`scripts/build_browser_data.py`)
+
+Produces `build/atlas-bundle.json`: references, vocabularies, the expanded cell table
+(explicit + family + rule + specialized cells, each with `origin`), implication edges with
+computed targets, Lean status (from §5.3 if a Lean audit ran, else from YAML), dataset
+version (git SHA, date, `schema_version`, `conventions_version`), and counts for the
+coverage bar. Deterministic output (sorted keys, stable order) so it can be diffed.
+
+---
+
+## 5. Lean 4 track
+
+### 5.1 What it is, honestly
+
+mathlib has no $\mathbb{A}^1$-homotopy theory, no Milnor–Witt $K$-theory and (as far as
+checked so far ⚠ verify) no Grothendieck–Witt ring. The Lean files therefore declare
+**opaque placeholders** in `MotivicAtlas/Core.lean` (`MotSphere k p q`,
+`UnstablePi k a b X`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
+state each atlas entry against them, proof `sorry`. The value of the track is:
+
+- a **typed statement registry** that stays in sync with the YAML;
+- a **roadmap**: `mathlib_targets` aggregated into `/lean/` ("GW ring: needed by 23
+  entries; Nisnevich topology: 41; …"), which is where real formalization would start.
+
+Consequently `lean.status: proved` is unreachable while a statement mentions a placeholder;
+the audit enforces that.
+
+### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
+
+- **File mapping**: `lean/MotivicAtlas/Unstable/S_<p>_<q>.lean`, or `lean.file`.
+- **Marker blocks** with an ownership split:
+  ```lean
+  -- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  (header generated; sha256:<hash of entry fields>)
+  /-- Atlas ID `pi_3_2_of_s_2_1` · status proved · base perfect field, char ≠ 2
+      Value GW · mathlib targets: grothendieck_witt_ring, a1_homotopy_sheaf -/
+  theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
+      Nonempty (UnstablePi k 3 2 (MotSphere k 2 1) ≃+ GW k) := by
+  -- ATLAS-PROOF (human-owned below this line)
+    sorry
+  -- ATLAS-STUB-END: pi_3_2_of_s_2_1
+  ```
+  The generator owns docstring and statement; everything after `ATLAS-PROOF` is never
+  touched. If the statement must change and the proof is no longer `sorry`, the generator
+  refuses unless `--force-statement`.
+- **Statements**: generated from `value` for the simple shapes (zero; iso to a named sheaf
+  or its sections), otherwise taken from `lean.statement`; an entry whose value is neither
+  expressible nor hand-stated must have `lean.status: none` (validator error otherwise).
+- **Modes**: `--check` (CI: missing declarations, header hash drift, orphan blocks),
+  `--generate` (create files/blocks, update headers), `--status-from-lean` (§5.3).
+
+### 5.3 Proof-status audit
+
+Not by regex. The script writes `lean/AtlasAudit.lean` with `#print axioms` for every
+declaration, runs `lake env lean`, and classifies: depends on `sorryAx` ⇒ `stub`/`partial`;
+only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, but not
+`proved`); only on the standard three axioms ⇒ `proved`. Mismatches with YAML are reported.
+
+### 5.4 Toolchain
+
+`lean-toolchain` and the mathlib dependency pinned to a mathlib release tag (`lakefile.toml`,
+`lake-manifest.json` committed); `lake exe cache get` in CI. mathlib is only needed for
+`Field`/`PerfectField` today and for future targets; the cache is several GB, so local work
+checks `df -h` first and puts it on `xtraspace` if needed.
+
+---
+
+## 6. Static browser (`web/`) and site
+
+### 6.1 Stack [Q3]
+
+Recommended: **no framework**, like `assess`: a Node build script renders every page to
+static HTML with **KaTeX at build time** (no KaTeX JavaScript shipped), plus one small
+vanilla ES module (typed via JSDoc + `tsc --checkJs`) for filtering and highlighting.
+Reasons: strict CSP (`script-src 'self'`), every page works without JavaScript, minimal
+pinned dependency surface (playbook §3.2), and the sibling repo's build is the template.
+Astro (as in v0.1) is the alternative; it adds a framework and a bigger supply chain for
+little gain here.
+
+### 6.2 Pages
+
+| path | content |
+|---|---|
+| `/` | grid explorer for one target sphere at a time (default $S^{3,2}\simeq\mathbb{A}^2\smallsetminus0$) |
+| `/s/<p>-<q>/` | static grid page per target sphere (no-JS fallback, linkable) |
+| `/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
+| `/f/<id>/` | family page with its parameter constraints and expanded cells |
+| `/techniques/`, `/techniques/<id>/` | technique index and per-technique coverage |
+| `/refs/` | bibliography with backlinks |
+| `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
+| `/lean/` | formalization roadmap: `mathlib_targets` by count, per-entry status |
+| `/conventions/` | §1, normative |
+| `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4] |
+| `/atlas.json`, `/atlas.schema.json` | the bundle and the schema, for reuse |
+
+### 6.3 Grid explorer
+
+- Filters: target sphere, base, level, status, verification level, regime, techniques
+  (grouped by category: realization, comparison, spectral_sequence, operations, obstruction,
+  localization, geometric).
+- Highlight modes: *primary only*, *primary + contributory*, *dim non-matching*.
+- Live counters: "14 of 42 cells involve `hopf_fiber_sequences` or `motivic_ehp`".
+- Cells: short KaTeX value; status by **colour and glyph** (✓ proved, ◐ conditional,
+  ◇ conjecture, ? open); derived cells (family/rule/specialization) visibly lighter with
+  their origin in the tooltip; the `morel_vanishing` region hatched, labelled once.
+- Clicking a cell opens the entry drawer (same content as `/e/<id>/`, which it links to).
+- The whole state lives in the URL query (shareable views); `localStorage` only for UI
+  conveniences.
+- Accessibility: a real `<table>` with row/column headers, roving-tabindex keyboard
+  navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
+
+### 6.4 Implications and projection view
+
+Entry pages show the implication strip (complex, real, $C_2$, étale, stable) with the
+computed target, the known map property and the target's own value from
+`external_targets`. `/projection/` lists every external target that has at least one
+incoming edge, grouped by kind, each with the motivic entries that map to it.
+
+### 6.5 Site build and deploy (playbook §3.10, §5)
+
+- `site/site.env`: `SITE_ORIGIN=https://spheres.konradvoelkel.com`, author, contact,
+  address, `STAGING=1` (noindex meta, `robots.txt` disallow all, banner on every page).
+- `site/build.sh` (or `tools/build.mjs`): assemble into `dist/`, stamp version and date from
+  git, fail on unfilled placeholders, precompress `.br`/`.zst`/`.gz`.
+- `site/deploy.sh`: completeness check of `dist/`, then the canonical
+  `rsync -a --chmod=D755,F644 --delete --itemize-changes ${DRY_RUN:+--dry-run} …`;
+  accepts only `DRY_RUN=1` or unset; first output line says which.
+- **Server repo** (`~/files/work/server`): DNS `A`/`AAAA` for `spheres` (and `MX` if the
+  impressum address lives there) in `dns/zones/konradvoelkel.com.yml`; role `spheres`
+  (Caddy block, docroot `/srv/spheres/www`, strict CSP compatible with build-time KaTeX,
+  `X-Robots-Tag: noindex` while staging). Prepared as a diff; **DNS first, then Caddy,
+  each applied only on Konrad's go-ahead**, as is every deploy.
+- No third-party requests, no analytics, self-hosted fonts (KaTeX fonts included).
+
+---
+
+## 7. Repository layout (revised)
+
+```text
+spheregroups/                      # repo name [Q4]
+├── CLAUDE.md  STATUS.md  DEVELOPMENT_PLAN.md  CHANGELOG.md  TODO.md  SPEC.md  LICENSE
+├── data/atlas.yaml
+├── schema/atlas.schema.json
+├── scripts/                       # Python 3.13, uv, pinned (pyproject.toml + uv.lock)
+│   ├── atlas/                     # package: load (ruamel), model, expressions, cells, errors
+│   ├── validate_atlas.py
+│   ├── fmt_atlas.py
+│   ├── build_browser_data.py
+│   └── sync_lean_stubs.py
+├── tests/                         # pytest; fixtures/bad/E0xx_*.yaml, goldens
+├── lean/
+│   ├── lean-toolchain  lakefile.toml  lake-manifest.json
+│   └── MotivicAtlas/{Core.lean, Unstable/S_<p>_<q>.lean}
+├── web/                           # Node, pinned (package-lock), build-time KaTeX
+│   ├── build.mjs  katex-macros.json  templates/  assets/{app.js, style.css}
+│   └── test/                      # node:test for filters + a Playwright smoke
+├── site/{site.env, build.sh, deploy.sh}   # deploy.local.env gitignored
+└── .github/workflows/ci.yml
+```
+
+---
+
+## 8. CI (`.github/workflows/ci.yml`)
+
+Actions pinned by SHA; same steps runnable locally via a pre-push hook.
+
+1. `data`: `uv sync --frozen`, formatter check, validator (`--format github`), pytest.
+2. `lean-sync`: `sync_lean_stubs.py --check` (pure Python, fast, blocking).
+3. `lean-build`: `lake exe cache get && lake build` (blocking; `sorry` is a warning, errors fail).
+4. `web`: `npm ci`, build (KaTeX strict), node tests, Playwright smoke on the built `dist/`
+   (grid renders, filter changes the URL, entry page works with JS disabled, no
+   third-party requests).
+
+---
+
+## 9. Seed content (Milestone 1) — candidates, all ⚠ verify
+
+Proposed seed: 3 families/rules plus ~12–20 explicit entries, deliberately spread over
+statuses, bases and techniques so every UI path has real data. **None of these is asserted
+here; each becomes an entry only after its source has been read at a locator.** [Q1] [Q2]
+
+| id (draft) | cell / content | source to check |
+|---|---|---|
+| `morel_vanishing` (rule) | $\pi_{a,b}(S^{p,q})=0$ for $m<0$ | Morel 2012 (unstable connectivity) |
+| `morel_line` (family) | $\pi_{s+b,b}(S^{s+q,q})\cong\mathbf{K}^{MW}_{q-b}$, $s\ge2$ or $s=1,q\ge2$ | Morel 2012 |
+| `hopf_iso` (rule) | $\pi_{a,b}(S^{2,1})\cong\pi_{a,b}(S^{3,2})$, $a-b\ge2$ | Morel 2012 / Asok–Fasel |
+| `pi1_p1_extension` | $1\to\mathbf{K}^{MW}_2\to\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)\to\mathbb{G}_m\to1$, non-abelian | Morel 2012 |
+| `pi_2_1_of_s_2_1` | $[\mathbb{P}^1,\mathbb{P}^1]_* \cong \mathrm{GW}(k)\times_{k^\times/k^{\times2}}k^\times$ | Morel 2012; Cazanave 2012 (naive) |
+| `pi_3_2_of_s_2_1` | $\pi_{3,2}(\mathbb{P}^1)\cong\mathbf{GW}$, generated by $\eta$ | derived from the above |
+| `pi_3_2_of_s_3_2` | $\mathbb{A}^1$-Brouwer degree, $\mathrm{GW}(k)$ | Morel 2012; Kass–Wickelgren (local degree) |
+| `pi_n_of_a_n_minus_0` | first stem past Morel: extension involving $\mathbf{GW}^n_{n+1}$ | Asok–Fasel (JAMS 2014) |
+| `pi_3_of_a_3_minus_0` | $0\to\mathbf{F}_5\to\pi_3^{\mathbb{A}^1}(\mathbb{A}^3\smallsetminus0)\to\mathbf{GW}^3_4\to0$ | Asok–Fasel (Duke 2014) |
+| `pi_2_of_a_2_minus_0` | via $\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$ | Asok–Fasel / Morel |
+| `simplicial_suspension` | EHP-type sequence results | Asok–Wickelgren–Williams 2017 |
+| `stable_pi0` (stable) | $\pi_{-n,-n}(\mathbb{1})=\mathbf{K}^{MW}_n$ | Morel |
+| `stable_pi1` (stable) | $0\to\mathbf{K}^M_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}f_0\mathrm{KQ}$ | Röndigs–Spitzweck–Østvær (Annals 2019) |
+| `freudenthal_range` (rule) | $\mathbb{P}^1$-Freudenthal range | Asok–Bachmann–Hopkins |
+| specializations | `C`, `R`, `F_q` values of the above via `sheaves.evaluations` ($\mathrm{GW}(\mathbb{C})=\mathbb{Z}$, $\mathrm{W}(\mathbb{R})=\mathbb{Z}$, $\mathrm{W}(\mathbb{F}_q)$ by $q \bmod 4$, …) | standard; cite Lam / Milnor–Husemoller |
+| conditional / conjecture | 1–2 entries chosen with Konrad (e.g. a Suslin-conjecture-type consequence via Asok–Fasel–Williams) | Asok–Fasel–Williams (Invent. 2020) |
+| `Spec_Z` | 2–3 explicit `open_unknown` cells with bounds, to exercise that path | — |
+
+---
+
+## 10. Milestones with acceptance criteria
+
+**M0 — Scaffolding.** git on `main`, `CLAUDE.md` (with the playbook pointer), `STATUS.md`,
+`DEVELOPMENT_PLAN.md` §1 (decisions from §12), `CHANGELOG.md`, `TODO.md`, licences, pinned
+toolchains (uv, Node, Lean), pre-push hook. *Done when* an empty pipeline runs green
+locally and in CI.
+
+**M1 — Conventions, schema, validator, seed.** §1–§3 implemented; every error code has a
+failing fixture; seed from §9 entered, each at least `citation_checked` or explicitly left
+`unverified` with a reason. *Done when* validator + pytest are green and `/conventions/`
+text is final.
+
+**M2 — Browser MVP on staging.** Bundle, grid, entry pages, technique highlighting,
+implication strip, refs, KaTeX strict, Playwright smoke; server role and DNS applied with
+go-ahead; first deploy to spheres.konradvoelkel.com (staging). *Done when* the live site
+passes the smoke run against its own origin (content-type and length checked, not only
+status codes — playbook §4/§6).
+
+**M3 — Lean registry.** `Core.lean`, generated stubs, `--check` / `--generate`, axiom
+audit, `/lean/` roadmap page, Lean CI job. *Done when* `lake build` is green and the audit
+matches YAML.
+
+**M4 — Projection and expansion.** `external_targets` with sourced classical / stable
+values, `/projection/`, `freudenthal_range` imports from stable computations (over
+$\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over $\mathbb{F}_q$:
+Wilson–Østvær), more bases and stems.
+
+---
+
+## 11. Assumptions taken unless you say otherwise
+
+1. English-only site and data.
+2. Python 3.13 + uv for data/Lean tooling, Node (version as in `assess`) for the site; all
+   dependencies pinned with lockfiles; Lean pinned to a mathlib release tag.
+3. Staging (`STAGING=1`) until you decide to publish; no analytics; no third-party requests.
+4. Impressum/privacy built from `site.env` the way `assess` does it, contact
+   `mail [at] spheres …` via a Fastmail plus-address (needs `MX` records — part of the
+   server-repo diff).
+5. Server-repo changes are prepared as a diff and applied only on your go-ahead (DNS first,
+   then the role); every deploy runs `DRY_RUN=1` first and needs your word.
+6. The working directory stays `~/files/work/__drafts/spheregroups`.
+
+## 12. Decisions (Konrad, 2026-12-04)
+
+- **[Q1] Seeds:** the v0.1 cells on $S^{2,2}=\mathbb{G}_m^{\wedge2}$ are dropped; the core seeds are
+  $\pi_{3,2}(S^{3,2})$ (degree, $\mathrm{GW}$), $\pi_{3,2}(S^{2,1})$ (Hopf map $\eta$),
+  $\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line as a family.
+- **[Q2] Verification:** Claude drafts entries and reads each cited source at the stated locator
+  before marking `citation_checked`; what cannot be confirmed stays `unverified` with a reason.
+  `expert_reviewed` is Konrad's.
+- **[Q3] Web stack:** static, no framework, KaTeX at build time, one vanilla ES module.
+- **[Q4] Repository:** private GitHub repo `konradvoelkel/motivic-sphere-atlas`; code MIT, data
+  CC BY 4.0; staging with `noindex` until a pre-publication audit.
+
+Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
+(default: chosen from what the sources support, flagged for review); default target sphere on
+`/` ($S^{3,2}$); display window ($p\le10$, $q\le6$).
