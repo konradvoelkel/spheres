@@ -6,7 +6,6 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 - [ ] Review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Confirm the Impressum postal address (copied from the sibling sites).
-- [ ] Push `~/files/work/server` (two commits ahead: the DNS zone and its CHANGELOG/TODO entry); the session had no unlocked SSH key.
 - [ ] Go-ahead for the role `spheres` (`docs/server/0002-…patch`, server TODO B56), then for the first deploy.
 
 ## Data
