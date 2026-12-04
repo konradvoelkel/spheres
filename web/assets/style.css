@@ -138,7 +138,7 @@ button[data-copy] { font: inherit; padding: 0.2rem 0.7rem; }
 ul.links { padding-left: 1.1rem; }
 ul.links li { margin-bottom: 0.35rem; }
 .cards.atlases { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin: 1rem 0 2rem; }
-.cards.atlases h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.cards.atlases h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
 /* contributions and votes (SPEC §14) */
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
 a.button, button { font: inherit; }

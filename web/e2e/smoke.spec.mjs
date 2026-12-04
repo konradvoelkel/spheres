@@ -141,6 +141,27 @@ test("every page in the sitemap is HTML with one h1", async ({ request, baseURL 
   }
 });
 
+test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agree", async ({ request }) => {
+  const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const canon = (html) => new URL(html.match(/<link rel="canonical" href="([^"]*)"/)[1]).pathname;
+  const home = await (await request.get("/")).text();
+  const ds = ld(home)[0]["@graph"].find((x) => x["@type"] === "Dataset");
+  expect(ds.license).toContain("creativecommons.org/licenses/by/4.0");
+  const dl = await request.get(new URL(ds.distribution[0].contentUrl).pathname);
+  expect(dl.status()).toBe(200);
+  expect(dl.headers()["content-type"]).toContain("json");
+  const entry = await (await request.get("/motivic-unstable/e/pi_1_0_of_s_2_1/")).text();
+  expect(ld(entry)[0].itemListElement.map((x) => x.name)).toEqual(["Atlases", "Motivic unstable homotopy groups of spheres", "The 𝔸¹-fundamental sheaf of ℙ¹"]);
+  expect(await (await request.get("/c2-unstable/s/2-2/")).text()).toContain("<title>Homotopy groups of S^{2σ}, C₂-equivariant unstable");
+  // a paged atlas's landing page points to its default sphere; the sitemap has the sphere and not the landing page
+  const landing = canon(await (await request.get("/motivic-unstable/")).text());
+  expect(landing).toMatch(/^\/motivic-unstable\/s\/\d+-\d+\/$/);
+  const xml = readFileSync("dist/sitemap.xml", "utf8");
+  expect(xml).toContain(`${landing}</loc>`);
+  expect(xml).not.toContain("/motivic-unstable/</loc>");
+  expect(xml).not.toContain("/contribute/</loc>");
+});
+
 // ---------- write path (SPEC §14); local dev server only ----------
 const LIVE = !!process.env.SMOKE_BASE_URL;
 

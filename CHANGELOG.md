@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 (night) — search metadata (SEO audit, minor fixes)
+
+- Titles and meta descriptions say what a mathematician would search for: "Motivic unstable homotopy groups of spheres", "Homotopy groups of S^{2,1}, motivic unstable", "π_{5,3}(𝔸²∖0) over ℂ" (indices keep their braces; σ and ≠ no longer vanish, so the C₂ pages of $S^2$ and $S^{2\sigma}$ have different titles). Item descriptions name the value, status, atlas and first source with its locator. The home title is "Atlas of Spheres: homotopy groups of spheres, with sources" instead of "Atlases".
+- schema.org JSON-LD: the home page describes the atlas as a `Dataset` (CC BY 4.0, `atlas.json` as download, author, version and date); entry, family, table, rule and sphere pages carry a `BreadcrumbList`. Open Graph title, description and URL on every page.
+- The sitemap lists only pages that are their own canonical (no longer `/motivic-unstable/` and `/c2-unstable/`, whose canonical is their default sphere) and none of the utility pages; `/contribute/`, `/submissions/` and the vote lists are `noindex` once public; the 404 page has no canonical to the non-existent `/404/`. The public `robots.txt` also disallows `/api/` and `/mod/`. Staging is unchanged (everything `noindex, nofollow`, robots.txt disallows all).
+- The two most used KaTeX fonts are preloaded on pages with formulas (`katex.min.css` uses `font-display: block`). The home page's atlas cards are `h3` under "The atlases".
+- `web/build.mjs` takes absolute `--out`/`--env`/`--bundle` paths (they were joined onto the repository) and refuses an output folder that contains the repository. The build now fails on invalid JSON-LD, duplicate titles, descriptions outside 50–170 characters, canonicals to non-canonical pages and a sitemap that is not exactly the indexable pages; one more smoke test.
+
 ## 2026-12-04 (night) — the selected cell is kept and carried across atlases
 
 - Explorer (SPEC §13.8): a clicked cell stays framed (orange, light and dark), with its row and column numbers; the selection lives in the URL (`#cell=` with the drawer, `#sel=` without; Escape closes the drawer, Escape again clears). The console's atlas buttons then open the corresponding cell, chosen from the cell's recorded links (round trip first, then the map from the base shown, stabilization before realizations, same value, smallest indices: $\pi^s_3$ goes to $\pi_8(S^5)$), with the drawer if it is open; hovering outlines that cell in the preview. No link, no correspondence. Nothing stored in the browser: the reached-from cell rides in the URL. Unit test for the ranking, Playwright smoke test for the round trip.

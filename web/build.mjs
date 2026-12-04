@@ -1,18 +1,22 @@
 // Static site build for the Atlas of Spheres: build/atlas-bundle.json -> dist/. KaTeX runs here only.
 //   node web/build.mjs [--bundle build/atlas-bundle.json] [--out dist] [--env site/site.env]
 // Fails on: KaTeX errors (strict), unfilled placeholders, escaped tags, broken internal links,
-// unexpected scripts, missing env keys.
+// unexpected scripts, missing env keys; for search: invalid JSON-LD, duplicate titles, descriptions outside
+// 50–170 characters, canonicals to non-canonical pages, a sitemap that is not exactly the indexable pages.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
 import { parseState, variantFor, layout } from "./assets/grid-core.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const BUNDLE = join(ROOT, arg("--bundle", "build/atlas-bundle.json"));
-const OUT = join(ROOT, arg("--out", "dist"));
-const ENVF = join(ROOT, arg("--env", "site/site.env"));
+// Relative paths are taken from the repository root, absolute ones as they are.
+const BUNDLE = resolve(ROOT, arg("--bundle", "build/atlas-bundle.json"));
+const OUT = resolve(ROOT, arg("--out", "dist"));
+const ENVF = resolve(ROOT, arg("--env", "site/site.env"));
+// OUT is deleted before writing: never the repository or a folder above it.
+if ((ROOT + sep).startsWith(OUT + sep) || OUT === dirname(OUT)) throw new Error(`--out ${OUT}: refusing to replace a folder that contains the repository`);
 
 // ---------- configuration ----------
 const env = Object.fromEntries(readFileSync(ENVF, "utf8").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"))
@@ -50,7 +54,7 @@ const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note ||
 
 const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
   [/\\mathbb\{R\}/g, "ℝ"], [/\\mathbb\{Z\}/g, "ℤ"], [/\\mathbb\{F\}/g, "𝔽"], [/\\smallsetminus\s*/g, "∖"], [/\\wedge\s*/g, "∧"],
-  [/\\geq\s*/g, "≥"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
+  [/\\geq\s*/g, "≥"], [/\\neq\s*/g, "≠"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\sigma/g, "σ"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
   [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
@@ -59,6 +63,17 @@ function plainLabel(md) {
   for (const [re, to] of UNI) s = s.replace(re, to);
   return s.replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
 }
+/** Like plainLabel, for <title> and meta descriptions: keeps the group of a multi-character index, so that
+ *  S^{2,1} and π_{n+1} stay what a reader would type (plainLabel gives S^2,1 and π_n+1). */
+function metaText(md) {
+  let s = String(md).replace(/\$/g, "").replace(/\\mathbb\{1\}/g, "𝟙");
+  for (const [re, to] of UNI) s = s.replace(re, to);
+  s = s.replace(/\\[a-zA-Z]+/g, "").replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => ([...x.trim()].length > 1 ? `${op}\u0001${x.trim()}\u0002` : op + x.trim()));
+  return s.replace(/[{}]/g, "").replace(/\u0001/g, "{").replace(/\u0002/g, "}").replace(/\s+/g, " ").trim();
+}
+/** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
+const atlasWords = (aid) => metaText(atlases[aid].label).replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const titleHtml = (it) => inline(it.title, `title of ${it.id}`);
 const titlePlain = (it) => plainLabel(it.title);
 const baseLabel = (id) => inline(bases[id]?.label ?? id, `base ${id}`);
@@ -211,22 +226,43 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
   ["/notes/", "Notes"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
-function page(path, { title, description, body, narrow = false, script = false, canonical = path }) {
+// What the checks and the sitemap need to know of each page.
+const pageMeta = new Map();
+// The two KaTeX fonts nearly every formula uses; preloaded where formulas are, since katex.min.css sets
+// font-display: block (formulas stay invisible until their font is there).
+const KATEX_PRELOAD = ["KaTeX_Main-Regular", "KaTeX_Math-Italic"].map((f) =>
+  `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>\n`;
+/** BreadcrumbList for a trail of [name, path] pairs; the last one is the page itself. */
+const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, path], i) =>
+  ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: ORIGIN + path } : {}) })) });
+/**
+ * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
+ * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap.
+ * ld: schema.org data for this page (without @context).
+ */
+function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
+  const fullT = fullTitle ? title : `${title} · ${SITE}`;
+  const robots = STAGING ? "noindex, nofollow" : noindex ? "noindex" : "";
+  pageMeta.set(path, { title: fullT, description, canonical, noindex });
   pages.set(path, `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · ${SITE}</title>
+<title>${esc(fullT)}</title>
 <meta name="description" content="${esc(description)}">
-${STAGING ? '<meta name="robots" content="noindex, nofollow">\n' : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}<link rel="canonical" href="${ORIGIN}${canonical}">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/katex/katex.min.css">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}${canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : ""}<meta property="og:site_name" content="${SITE}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${body.includes('class="katex"') ? KATEX_PRELOAD : ""}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
-</head>
+${ld ? jsonLd(ld) : ""}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
@@ -468,14 +504,27 @@ ${here.map(itemTemplate).join("\n")}
 ${[...usedNotes].sort().map(noteTemplate).join("\n")}`;
 }
 
+// Where an atlas's landing page points its canonical (a paged atlas: its default sphere).
+const atlasCanon = (aid) => (atlases[aid].paged ? `${atlasPath(aid)}s/${defaultPage(atlases[aid]).key}/` : atlasPath(aid));
+// Cells with a value of their own on a page, as the sphere picker counts them.
+const valueCount = (pg) => pg.cells.filter((c) => Object.values(c.view.sheaf || {}).concat(Object.values(c.view.sections || {}))
+  .some((v) => v && c.cands[v.c].origin !== "rule_vanishing")).length;
+const atlasHead = (aid) => `${cap(atlasWords(aid))} homotopy groups of spheres`;
 for (const a of B.atlases) {
   for (const pg of a.pages) {
-    const title = a.paged ? `${plainLabel(pg.sphere_tex)} · ${plainLabel(a.label)}` : plainLabel(a.label);
-    if (a.paged) page(`${atlasPath(a.id)}s/${pg.key}/`, { title, description: `${plainLabel(a.label)}: homotopy groups of ${plainLabel(pg.sphere_tex)}, with sources.`, body: explorerBody(a, pg, false), script: true });
+    if (!a.paged) continue;
+    const sphere = metaText(pg.sphere_tex);
+    const n = valueCount(pg);
+    page(`${atlasPath(a.id)}s/${pg.key}/`, {
+      title: `Homotopy groups of ${sphere}, ${atlasWords(a.id)}`,
+      description: `The ${atlasWords(a.id)} homotopy groups of ${sphere}${a.bases.length > 1 ? " over each base" : ""}: ${n ? `${n} with a value, each with its status and source theorem,` : "nothing catalogued yet beyond the vanishing range,"} and what the maps to other atlases say.`,
+      body: explorerBody(a, pg, false), script: true,
+      ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]]) });
   }
   const pg = defaultPage(a);
-  page(atlasPath(a.id), { title: plainLabel(a.label), description: `${plainLabel(a.label)} atlas: ${plainLabel(a.description || "")}`,
-    body: explorerBody(a, pg, true), script: true, canonical: a.paged ? `${atlasPath(a.id)}s/${pg.key}/` : atlasPath(a.id) });
+  page(atlasPath(a.id), { title: atlasHead(a.id), description: clip(`The ${atlasWords(a.id)} atlas: ${metaText(a.description || "")}` +
+    " Every value with its status, its source down to the theorem, and the maps to the other atlases.", 160),
+    body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id) });
 }
 
 // ---------- item pages ----------
@@ -507,6 +556,19 @@ function relatedList(it) {
   if (it.supersedes) parts.push(`supersedes <a href="${itemUrl(it.supersedes)}">${esc(it.supersedes)}</a>`);
   return parts.length ? `<ul>${parts.map((x) => `<li>${x}</li>`).join("")}</ul>` : "";
 }
+// Titles and descriptions of item pages. Two items of the same title (one rule in two atlases) get their atlas.
+const titleCount = {};
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) titleCount[metaText(it.title)] = (titleCount[metaText(it.title)] || 0) + 1;
+const itemTitle = (it) => metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
+const firstSource = (it) => { const c = (it.citations || []).find((x) => refs[x.ref]); return c ? `${shortRef(refs[c.ref])}${c.locator ? `, ${c.locator}` : ""}` : ""; };
+const STATUS_WORD = { proved: "Proved", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
+function itemMeta(it, kind, what) {
+  const src = firstSource(it);
+  const base = `${what}. ${STATUS_WORD[it.status]}, ${kind} in the ${atlasWords(it.atlas)} atlas${src ? `; source: ${src}` : ""}.`;
+  const tail = " With BibTeX and the links to the other atlases.";
+  return { title: itemTitle(it), ld: breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]]),
+    description: base.length + tail.length <= 160 ? base + tail : clip(base, 160) };
+}
 const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind}</p>`;
 const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "");
 
@@ -536,7 +598,7 @@ ${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
 ${linksHtml(e.links, e.id)}
 <h2>Lean roadmap</h2>${leanBox}
 ${citeBox(e)}`;
-  page(`${atlasPath(e.atlas)}e/${e.id}/`, { title: titlePlain(e), description: `${titlePlain(e)}: ${e.rendered.plain}. ${STATUS_LABEL[e.status]}, with sources.`, body, script: true });
+  page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry", e.status === "open_unknown" ? itemTitle(e) : `${itemTitle(e)}: ${e.rendered.plain}`), body, script: true });
 }
 
 for (const f of B.families) {
@@ -556,7 +618,7 @@ ${actions(f, false)}
     `<tr><td><a href="${pageUrl(f.atlas, pk)}">${a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)}</a></td><td>${cs.map((c) =>
       `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
 ${citeBox(f)}`;
-  page(`${atlasPath(f.atlas)}f/${f.id}/`, { title: titlePlain(f), description: `${titlePlain(f)}: a parameterized result in the ${SITE}.`, body, script: true });
+  page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${itemTitle(f)}: values of ${f.cells.length} cells`), body, script: true });
 }
 
 for (const t of B.tables) {
@@ -569,7 +631,7 @@ ${actions(t, false)}
 <h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
     `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 ${citeBox(t)}`;
-  page(`${atlasPath(t.atlas)}t/${t.id}/`, { title: titlePlain(t), description: `${titlePlain(t)}: published values in the ${SITE}.`, body, script: true });
+  page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
 }
 
 for (const r of B.rules) {
@@ -580,7 +642,7 @@ ${actions(r, false)}
 <dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}${citeBox(r)}`;
-  page(`${atlasPath(r.atlas)}r/${r.id}/`, { title: titlePlain(r), description: `${titlePlain(r)}: a rule of the ${SITE}.`, body, script: true });
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: determines ${r.cell_count} cells`), body, script: true });
 }
 
 // ---------- home ----------
@@ -588,14 +650,27 @@ const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
+const HOME_DESC = "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.";
+const author = { "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR, ...(env.SITE_AUTHOR_URL ? { url: env.SITE_AUTHOR_URL } : {}) };
 page("/", {
-  title: "Atlases", description: "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.",
+  title: `${SITE}: homotopy groups of spheres, with sources`, fullTitle: true, description: HOME_DESC,
   script: true,
+  // The atlas as a dataset (CC BY 4.0, atlas.json); schema.org Dataset, as Google Dataset Search reads it.
+  ld: { "@graph": [
+    { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: SITE, inLanguage: "en", publisher: { "@id": author["@id"] } },
+    author,
+    { "@type": "Dataset", "@id": `${ORIGIN}/#dataset`, name: SITE, url: `${ORIGIN}/`, description: HOME_DESC + " Values, hypotheses, references with theorem locators, techniques, and the maps between the atlases.",
+      creator: { "@id": author["@id"] }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true, inLanguage: "en",
+      version: VERSION, ...(VDATE ? { dateModified: VDATE } : {}),
+      keywords: ["homotopy groups of spheres", "stable homotopy groups of spheres", "motivic homotopy theory", "A1-homotopy theory",
+        "C2-equivariant homotopy theory", "étale homotopy theory", "algebraic topology"],
+      distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` }] },
+  ] },
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 <h2>The atlases</h2>
-<div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h2><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h2><p>${inline(a.description || "", a.id)}</p>
+<div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
 <p class="legend">${B.counts.per_atlas[a.id] || 0} results · ${a.pages.reduce((n, p) => n + p.cells.length, 0)} cells shown${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>
@@ -701,7 +776,7 @@ const sel = (name, opts, first) => `<select name="${name}" id="f-${name}"><optio
 const SOON = `<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a href="/impressum/">Impressum</a>.</p>`;
 const writePage = (path, o) => page(path, WRITE ? o : { ...o, script: false, body: o.body.slice(0, o.body.indexOf("</h1>") + 5) + "\n" + SOON });
 writePage("/contribute/", {
-  title: "Add information", narrow: true, script: true,
+  title: "Add information", narrow: true, script: true, noindex: true,
   description: "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
   body: `<h1>Add information</h1>
 <p class="lede">Suggest a value, a correction or a source. A literature reference and a few words on what is in it are enough; a moderator reads the source and turns it into an entry, or amends an existing one.</p>
@@ -739,7 +814,7 @@ writePage("/contribute/", {
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
 });
 writePage("/submissions/", {
-  title: "Submissions", narrow: false, script: true,
+  title: "Submissions", narrow: false, script: true, noindex: true,
   description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
   body: `<h1>Submissions</h1>
 <p class="lede">Everything readers have suggested, newest first. Pending submissions show their reference and cell; the description and value appear once a moderator has decided. Accepted submissions link to what they became.</p>
@@ -748,7 +823,7 @@ writePage("/submissions/", {
 });
 for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Doubts"]], ["doubt", "Doubts", ["confirmations", "Confirmations"]]]) {
   writePage(`/votes/${kind === "confirm" ? "confirmations" : "doubts"}/`, {
-    title: `Expert votes: ${title.toLowerCase()}`, script: true,
+    title: `Expert votes: ${title.toLowerCase()}`, script: true, noindex: true,
     description: `${title} by experts of statements in the Atlas of Spheres.`,
     body: `<h1>Expert votes: ${title.toLowerCase()}</h1>
 <p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “${esc(VOTE_HELP.confirm)}” <strong>⚑ doubt</strong>: “${esc(VOTE_HELP.doubt)}”</p>
@@ -764,9 +839,10 @@ const textVars = {
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE,
 };
-for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas."],
-  ["about", "About", "What the Atlas of Spheres is, how it is made and checked, licences."],
-  ["impressum", "Impressum", "Legal notice."], ["privacy", "Privacy", "No cookies, no tracking, no storage, no access logs."]]) {
+for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
+  ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
+  ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
+  ["privacy", "Privacy", "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no storage, no access logs."]]) {
   page(`/${slug}/`, { title, description: desc, body: blocks(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8"), slug, textVars), narrow: true });
 }
 
@@ -777,7 +853,7 @@ for (const [path, html] of pages) {
   mkdirSync(join(OUT, path), { recursive: true });
   writeFileSync(join(OUT, path, "index.html"), html);
 }
-page("/404/", { title: "Not found", description: "Page not found.", body: `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a href="/refs/">references</a>.</p>`, narrow: true });
+page("/404/", { title: "Not found", description: "Page not found.", canonical: null, noindex: true, body: `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a href="/refs/">references</a>.</p>`, narrow: true });
 writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
@@ -790,9 +866,12 @@ cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
 // from the live site (site/build-server.sh).
 if (existsSync(join(dirname(BUNDLE), "lean-audit.json"))) cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
-writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// The write path's endpoints and the moderation are no pages for search engines.
+writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
+const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [...pages.keys()].map((p) => `<url><loc>${ORIGIN}${p}</loc>${VDATE ? `<lastmod>${VDATE}</lastmod>` : ""}</url>`).join("\n") + `\n</urlset>\n`);
+  inSitemap.map((p) => `<url><loc>${ORIGIN}${p}</loc>${VDATE ? `<lastmod>${VDATE}</lastmod>` : ""}</url>`).join("\n") + `\n</urlset>\n`);
 
 // ---------- checks ----------
 const files = [];
@@ -808,9 +887,30 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
     if (!ok) problems.push(`${relative(OUT, f)}: broken link ${t}`);
   }
-  if (/<script(?![^>]*(type="module" src="\/assets\/app\.js"|type="application\/json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
+  if (/<script(?![^>]*(type="module" src="\/assets\/app\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { if (JSON.parse(m[1])["@context"] !== "https://schema.org") throw new Error("no @context"); } catch (e) { problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`); }
+  }
+  if ((html.match(/<title>/g) || []).length !== 1 || (html.match(/<meta name="description"/g) || []).length !== 1) problems.push(`${relative(OUT, f)}: not one title and one description`);
   if (/\son[a-z]+=/i.test(html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, ""))) problems.push(`${relative(OUT, f)}: inline event handler`);
 }
+// Search: every indexable page has a title of its own and a description of a useful length; canonicals point to
+// pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.
+const seen = new Map();
+const indexable = new Set();
+for (const [p, m] of pageMeta) {
+  if (p === "/404/") continue;
+  if (m.canonical && (!pages.has(m.canonical) || pageMeta.get(m.canonical).canonical !== m.canonical)) problems.push(`${p}: canonical ${m.canonical} is not a page that is its own canonical`);
+  if (m.noindex || m.canonical !== p) continue;
+  if (seen.has(m.title)) problems.push(`${p}: title "${m.title}" also on ${seen.get(m.title)}`);
+  seen.set(m.title, p);
+  indexable.add(p);
+  if (m.description.length < 50 || m.description.length > 170) problems.push(`${p}: description has ${m.description.length} characters, not 50–170`);
+}
+const sm = readFileSync(join(OUT, "sitemap.xml"), "utf8");
+const smPaths = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].slice(ORIGIN.length));
+if (smPaths.length !== indexable.size || smPaths.some((p) => !indexable.has(p))) problems.push(`sitemap.xml: ${smPaths.length} URLs, expected the ${indexable.size} indexable pages`);
+if (STAGING && (!readFileSync(join(OUT, "robots.txt"), "utf8").includes("Disallow: /\n") || [...pages.values()].some((h) => !h.includes('<meta name="robots" content="noindex, nofollow">')))) problems.push("staging: robots.txt or a page does not hide the site");
 if (problems.length) {
   console.error(problems.slice(0, 40).join("\n"));
   throw new Error(`build: ${problems.length} problem(s)`);
