@@ -1270,6 +1270,104 @@ references:
       $\mathrm{cd}_2(F[i])<\infty$ (for example $\mathbb{C}$, $\mathbb{R}$, number fields, local fields) it is the
       2-completion $\operatorname{holim}X/2^n$. So over $\mathbb{C}$ the motivic Adams spectral sequence of the sphere
       computes the groups of the 2-completed sphere.
+  - id: KyllingWilson2019
+    type: preprint
+    authors: [Jonas Irgens Kylling, Glen Matthew Wilson]
+    title: Strong convergence in the motivic Adams spectral sequence
+    year: 2019
+    arxiv: '1901.03399'
+    note: >-
+      Read as arXiv v1 (10 Jan 2019), pp. 1, 24–26. Corollaries 8.1–8.2: exponent bounds for the $(\ell,\eta)$-completed
+      stems in positive Milnor–Witt stems; Theorem 9.1: the $(2,\eta)$-completed zero line is
+      $\lim_sK^{MW}_n/(2^s,I^s)$ over a perfect field of characteristic $\neq2$; Remark 9.3: at odd $\ell$ the
+      $(\ell,\eta)$-completed zero line vanishes in positive weight. Their $\pi_{t,w}$ is the atlas's $\pi_{s,w}$ with
+      $s=t$. Cited by a note only; no value enters. arXiv lists no journal reference; a published version was not checked.
+  - id: BachmannBurklundXu2025
+    type: preprint
+    authors: [Tom Bachmann, Robert Burklund, Zhouli Xu]
+    title: Motivic stable stems and Galois approximations of cellular motivic categories
+    year: 2025
+    arxiv: '2503.12060'
+    note: >-
+      Read as arXiv v1 (15 Mar 2025), pp. 1–2 and 50. Theorem 1.1 (= Theorem 8.3, there for Tate-orientable fields): over
+      a field of characteristic $\neq\ell$ containing all $\ell$-power roots of unity,
+      $\pi_{**}(\mathbb{1}^\wedge_{\ell,\eta})\cong(\pi^{syn}_{**}\otimes K^{MW}_*(k))^\wedge_\ell$, with $\pi^{syn}_{**}$ the
+      synthetic stable stems. Cited by a note only; no value enters.
+  - id: BalderramaOrmsbyQuigley2023
+    type: preprint
+    authors: [William Balderrama, Kyle Ormsby, J. D. Quigley]
+    title: A motivic analogue of the K(1)-local sphere spectrum
+    year: 2023
+    arxiv: '2307.13512'
+    note: >-
+      Read as arXiv v3 (6 Nov 2023), pp. 1–3. Theorem A: over a base scheme containing $1/2$, the $\mathrm{KGL}/2$-local
+      sphere is the fibre of $\psi^3-1$ on $\mathrm{KQ}^\wedge_{(2,\eta)}$. No homotopy groups are computed. Cited by a note
+      only.
+  - id: BachmannHopkins2020EtaPeriodic
+    type: preprint
+    authors: [Tom Bachmann, Michael J. Hopkins]
+    title: $\eta$-periodic motivic stable homotopy theory over fields
+    year: 2020
+    arxiv: '2005.06778'
+    note: >-
+      Read as arXiv v4 (3 May 2021), pp. 2–3 and 48–49. Theorem 1.1 (= Theorem 7.8): over a field of characteristic
+      $\neq2$, $\mathbb{1}[\eta^{-1}]_{(2)}$ is the fibre of a map $\mathrm{kw}_{(2)}\to\Sigma^4\mathrm{kw}_{(2)}$ lifting
+      $\psi^3-1$. Theorem 8.1: the homotopy sheaves of $\mathbb{1}[\eta^{-1}]$ in every Milnor–Witt stem. Its $\pi_*$ of an
+      $\eta$-periodic spectrum is indexed by the Milnor–Witt stem $s-w$. Cited by a note only. arXiv lists no journal
+      reference; a published version was not checked.
+  - id: Wilson2018EtaInvertedQ
+    type: article
+    authors: [Glen Matthew Wilson]
+    title: The eta-inverted sphere over the rationals
+    year: 2018
+    venue: Algebraic & Geometric Topology
+    volume: '18'
+    pages: 1857–1881
+    arxiv: '1708.06523'
+    doi: 10.2140/agt.2018.18.1857
+    note: >-
+      Read as arXiv v2 (6 Dec 2017), pp. 1–3, 9 and 14. Theorem 9: the 2-completed $\eta$-inverted Milnor–Witt stems over
+      fields with $\mathrm{cd}_2\le2$ and characteristic $\neq2$; Theorem 19: the same over $\mathbb{Q}$. Same indexing as
+      the atlas ($\pi_{s,w}$, Milnor–Witt stem $s-w$). Journal data from the arXiv record, not checked. Cited by a note
+      only.
+  - id: BachmannOstvaer2022
+    type: article
+    authors: [Tom Bachmann, Paul Arne Østvær]
+    title: Topological models for stable motivic invariants of regular number rings
+    year: 2022
+    venue: Forum of Mathematics, Sigma
+    volume: '10'
+    pages: e1
+    arxiv: '2102.01618'
+    doi: 10.1017/fms.2021.76
+    note: >-
+      Read as arXiv v2 (1 Apr 2021), pp. 1–2 and 18–19. Theorem 1.2: a pullback square of 2-completed sections over
+      $\mathbb{Z}[1/2]$, $\mathbb{R}$, $\mathbb{F}_3$, $\mathbb{C}$ for cellular spectra. Theorem 1.4 and 5.3:
+      $\pi_{0,0}(\mathbb{1})\otimes\mathbb{Z}_{(2)}\cong\mathrm{GW}\otimes\mathbb{Z}_{(2)}$ over $\mathcal{O}_F[1/2]$, $F$
+      2-regular, and $\pi_{s,0}(\mathbb{1})\otimes\mathbb{Z}_{(2)}=0$ for $s<0$; Theorem 5.4: the odd-primary analogue. Same
+      indexing as the atlas. Journal data from the arXiv record, not checked. Cited by a note only.
+  - id: BachmannHopkins2026Characteristic
+    type: preprint
+    authors: [Tom Bachmann, Michael J. Hopkins]
+    title: Motivic Eilenberg–Mac Lane spaces at the characteristic
+    year: 2026
+    arxiv: '2611.02320'
+    note: >-
+      Read as arXiv v1 (2 Nov 2026), pp. 2–3 and 58. Theorem 1.4 (= Theorem 7.8): for a field $k$ of characteristic $p$,
+      $\pi_{**}\mathbb{1}^\wedge_p\cong\mathrm{Ext}(BP_{2*}BP)\otimes_{\mathbb{Z}[\eta]}K^{MW}_*(k)^\wedge_p$; Theorem 1.5
+      (= 7.7): $\pi_{**}\mathrm{MGL}^\wedge_p\cong K^M_*(k)^\wedge_p\otimes L_*$. The bigrading of the Ext term is not
+      spelled out on the pages read. Cited by a note only.
+  - id: HellerOrmsby2014Galois
+    type: preprint
+    authors: [Jeremiah Heller, Kyle M. Ormsby]
+    title: Galois equivariance and stable motivic homotopy theory
+    year: 2014
+    arxiv: '1401.4728'
+    note: >-
+      Read as arXiv v3 (23 Sep 2015), pp. 2–3, the table of Corollary 1.3 on the page image. Theorem 1.1: for $k$ real
+      closed, $c^*_{L/k}\colon\mathrm{SH}_{C_2}\to\mathrm{SH}_k$ is fully faithful after $(p,\eta)$-completion; Corollary
+      1.3: $\pi_m(\mathbb{S}_k)^\wedge_2$, $0\le m\le8$, is the 2-completion of Araki–Iriye's $\pi_m\mathbb{S}_{C_2}$. Their
+      $\pi_m(\mathbb{S}_k)$ is the atlas's $\pi_{m,0}$. arXiv lists no journal reference; a published version was not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5175,6 +5273,196 @@ notes:
         `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
         and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
         without $[1/\eta]$), not read.
+  - id: beyond_eta_completed_stems
+    kind: interpretation
+    title: Beyond the atlas — stems completed at ℓ and η
+    text: >-
+      The motivic Adams spectral sequence at a prime $\ell$ computes the sphere completed at $\ell$ and $\eta$,
+      $\operatorname{holim}\mathbb{1}/(\ell^n,\eta^n)$ (Hu, Kriz and Ormsby). For $\ell=2$ over fields with
+      $\mathrm{cd}_2(k[i])<\infty$, such as $\mathbb{C}$, $\mathbb{R}$ and number fields, this is the 2-completion, the only
+      completion the atlas admits, marked on each value. In general it is not: completing at $\eta$ completes the Witt ring
+      at its fundamental ideal, and at odd $\ell$ it kills it. Kylling and Wilson prove strong convergence at 2 over fields of finite
+      virtual cohomological dimension, compute the completed zero line as $\lim_sK^{MW}_n/(2^s,I^s)$, show that at odd
+      $\ell$ it vanishes in positive weight, where $\pi_{w,w}(\mathbb{1})=W(k)$, and bound exponents in positive Milnor–Witt
+      stems. Bachmann, Burklund and Xu compute all $(\ell,\eta)$-completed stems of fields containing the $\ell$-power
+      roots of unity: synthetic stems tensored with $K^{MW}_*(k)$, completed at $\ell$. These groups are not atlas values.
+    about:
+      - {atlas: motivic_stable, source: {s: -1, w: -1}}
+      - {atlas: motivic_stable, source: {s: 1, w: 1}}
+      - {atlas: motivic_stable, source: {s: 2, w: 2}}
+      - {atlas: motivic_stable, source: {s: 2, w: 1}}
+      - {atlas: motivic_stable, source: {s: 4, w: 2}}
+    citations:
+      - {ref: KyllingWilson2019, locator: 'Introduction (v1, p. 1): the Adams abutment is the H-completion, the (ℓ,η)-completion by Hu–Kriz–Ormsby and Mantovani'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574): the H-nilpotent completion is the completion at p and η; at p = 2 with cd₂(F[i]) < ∞ the completion at 2'}
+      - {ref: HuKrizOrmsby2011, locator: 'Proposition 2 and Comment 1 (pp. 575–576): R, number and local fields covered; η-completion completes W at I, needed for p odd over real fields'}
+      - {ref: Wilson2018EtaInvertedQ, locator: 'Introduction (v2, p. 1): by Hu–Kriz–Ormsby, Theorem 1, the H-completion is the 2-completion in characteristic 0 when cd₂(F[√−1]) < ∞'}
+      - {ref: KyllingWilson2019, locator: 'Corollaries 8.1, 8.2 (v1, p. 24): exponent bounds for t − w > 0'}
+      - {ref: KyllingWilson2019, locator: 'Theorem 9.1 and Remark 9.3 (v1, pp. 25–26): the (2,η)-completed zero line; 0 at odd ℓ'}
+      - {ref: BachmannBurklundXu2025, locator: 'Theorem 1.1 (= Theorem 8.3) and Remark 1.2 (v1, pp. 1–2, 50)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read: Kylling–Wilson arXiv v1 p. 1 (text layer) and pp. 24–26 (page images); Wilson arXiv v2 p. 1 (text layer);
+        Bachmann–Burklund–Xu arXiv v1 p. 2 on the page image and p. 50 in the text layer. Hu–Kriz–Ormsby's Theorem 1,
+        Proposition 2 and Comment 1 were also read (published version, pp. 574–576) and back the examples $\mathbb{R}$ and
+        number fields.
+        Kylling–Wilson's $\pi_{-n,-n}$, $n<0$, is the atlas's $(s,w)=(w,w)$, $w>0$. The sentence on what the atlas admits,
+        and the example cells, are the atlas's.
+  - id: beyond_eta_periodic_stems
+    kind: interpretation
+    title: Beyond the atlas — the η-periodic stems over every field
+    text: >-
+      The note `eta_inverted_sphere` describes Milnor–Witt stems 0 to 2 of $\mathbb{1}[\eta^{-1}]$. Bachmann and Hopkins
+      compute every stem over every field $k$ of characteristic $\neq2$. Localized at 2, $\mathbb{1}[\eta^{-1}]$ is the
+      fibre of a map $\mathrm{kw}\to\Sigma^4\mathrm{kw}$ on connective Witt K-theory lifting $\psi^3-1$, much as the
+      K(1)-local sphere comes from KO. Stem $4n-1$ is the cokernel, stem $4n$ the kernel, of multiplication by $8n$ on
+      $W(k)_{(2)}$ for $n>0$; stem 0 is $W(k)$, and the others vanish at 2. Away from 2 each stem adds
+      $W(k)[1/2]\otimes\pi^s_*$, which needs an ordering of $k$. Earlier, 2-completed:
+      Guillou–Isaksen and Andrews–Miller over $\mathbb{C}$, Guillou–Isaksen over $\mathbb{R}$, Wilson over $\mathbb{Q}$ and
+      over fields with $\mathrm{cd}_2\le2$, including finite fields; integrally, Ormsby–Röndigs where $-1$ is a sum of four
+      squares. These are groups of another spectrum. They agree with the sphere's only in high weight, which the atlas
+      records (`or_eta_periodic_witt`); elsewhere they are outside it.
+    about:
+      - {atlas: motivic_stable, source: {s: 6, w: 6}}
+      - {atlas: motivic_stable, source: {s: 9, w: 6}}
+      - {atlas: motivic_stable, source: {s: 10, w: 6}}
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 1.1 (= Theorem 7.8) (v4, pp. 3, 48): the fibre sequence 1[η⁻¹]₍₂₎ → kw₍₂₎ → Σ⁴kw₍₂₎'}
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: '§8.1 and Theorem 8.1 (v4, pp. 48–49): earlier work; π_*(1[η⁻¹]) in every stem'}
+      - {ref: Wilson2018EtaInvertedQ, locator: 'Introduction (v2, p. 1): Guillou–Isaksen and Andrews–Miller over C, 2-completed'}
+      - {ref: Wilson2018EtaInvertedQ, locator: 'Theorem 9 (v2, p. 9) and Theorem 19 (v2, p. 14)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read: Bachmann–Hopkins arXiv v4 pp. 2–3 and 48–49, Wilson arXiv v2 pp. 1–3, 9 and 14, both in the text layer (clean
+        LaTeX). The papers of Guillou–Isaksen, Andrews–Miller and Ormsby–Röndigs are named as these two review them;
+        Ormsby–Röndigs is in the atlas. That $W(k)[1/2]\neq0$ needs an ordering of $k$ (Pfister), the K(1) comparison as
+        paraphrase of Bachmann–Hopkins p. 3, and the pointer to `or_eta_periodic_witt` are the atlas's. Depends on the note
+        `eta_inverted_sphere` (G-06).
+  - id: beyond_k1_local_sphere
+    kind: interpretation
+    title: Beyond the atlas — a motivic K(1)-local sphere
+    text: >-
+      Classically, the K(1)-local sphere at 2 is the fibre of $\psi^3-1$ on 2-completed real K-theory, and it sees the image
+      of J. Balderrama, Ormsby and Quigley prove the motivic analogue over every base scheme containing $1/2$: the
+      localization of the sphere at $\mathrm{KGL}/2$ is the fibre of $\psi^3-1$ on Hermitian K-theory $\mathrm{KQ}$ completed
+      at 2 and $\eta$. They compute no homotopy groups. Belmont–Isaksen–Kong and Kong–Quigley computed a connective version
+      over several fields, but how it relates to this localization is left open. Over $\mathbb{R}$, $C_2$-equivariant Betti
+      realization takes it to the $\mathrm{KR}/2$-local $C_2$-sphere. The atlas holds neither chromatic localizations nor
+      completions at $\eta$; see `beyond_eta_periodic_stems` for the same construction on the $\eta$-periodic side.
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 3, w: 0}}
+      - {atlas: c2_stable, source: {s: 3, w: 0}}
+    citations:
+      - {ref: BalderramaOrmsbyQuigley2023, locator: 'Introduction and Theorem A (v3, pp. 1–2): J = fib(ψ³ − 1) on KO^∧₂; L_{KGL/2}X ≃ (X ⊗ JQ)^∧_{(2,η)}'}
+      - {ref: BalderramaOrmsbyQuigley2023, locator: 'Remarks 1.1 and 1.2 (v3, p. 3): the connective analogue; C₂-Betti realization'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv v3 pp. 1–3, text layer (clean LaTeX). The paper works at the prime 2 throughout (p. 2). Belmont–Isaksen–Kong
+        and Kong–Quigley are named as Remark 1.1 cites them, not read. The comparison with the $\eta$-periodic resolution
+        is made in the paper's introduction (p. 1, quoting Bachmann–Hopkins); the example cells are the atlas's.
+  - id: beyond_number_rings_localized
+    kind: interpretation
+    title: Beyond the atlas — the sphere over $\mathbb{Z}[1/2]$, localized at 2
+    text: >-
+      Bachmann and Østvær assemble the 2-completed stable invariants of $\mathbb{Z}[1/2]$ from those of $\mathbb{R}$,
+      $\mathbb{F}_3$ and $\mathbb{C}$: for every cellular motivic spectrum, the 2-completed sections over $\mathbb{Z}[1/2]$
+      form a pullback of the sections over $\mathbb{R}$ and over $\mathbb{F}_3$ above those over $\mathbb{C}$. For the sphere
+      this extends Morel's $\pi_{0,0}=\mathrm{GW}$ to number rings, up to odd torsion: over $\mathcal{O}_F[1/2]$, $F$ a
+      2-regular number field with $r$ real and $c$ complex places, $\pi_{0,0}(\mathbb{1})\otimes\mathbb{Z}_{(2)}$ is
+      $\mathrm{GW}\otimes\mathbb{Z}_{(2)}$, with $\mathrm{GW}(\mathcal{O}_F[1/2])\cong\mathbb{Z}^{1+r}\oplus(\mathbb{Z}/2)^{1+c}$,
+      and $\pi_{s,0}(\mathbb{1})\otimes\mathbb{Z}_{(2)}=0$ for $s<0$. At an odd regular prime $\ell$ the same holds over
+      $\mathbb{Z}[1/\ell]$ after localizing at $\ell$. This lies outside the atlas twice: $\mathbb{Z}[1/2]$ is not among its
+      bases, which include $\operatorname{Spec}\mathbb{Z}$ and $\mathbb{Z}_{(p)}$, and a group tensored with
+      $\mathbb{Z}_{(2)}$ is neither an integral nor a 2-completed value.
+    about:
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: -1, w: 0}}
+    citations:
+      - {ref: BachmannOstvaer2022, locator: 'Theorem 1.2 (v2, p. 2): the pullback square of 2-completed sections'}
+      - {ref: BachmannOstvaer2022, locator: 'Theorem 1.4 (v2, p. 2) and Theorem 5.3 with its proof (v2, p. 18): π_{0,0} ⊗ Z_(2) = GW ⊗ Z_(2), GW(O_F′) ≅ Z^{1+r} ⊕ (Z/2)^{1+c}, π_{*,0} ⊗ Z_(2) = 0 for * < 0'}
+      - {ref: BachmannOstvaer2022, locator: 'Theorem 5.4 (v2, p. 19): odd regular primes'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv v2 pp. 1–2 and 18–19, text layer (clean LaTeX). Theorem 5.4 needs $F$ $\ell$-regular with
+        $\mu_\ell\subset F$, or $F=\mathbb{Q}$ with $\ell$ regular; the note says only the latter. $c$ counts pairs of complex
+        embeddings. The comparison with the atlas's bases and kinds of value is the atlas's.
+  - id: beyond_characteristic_p_at_p
+    kind: interpretation
+    title: Beyond the atlas — characteristic $p$, completed at $p$
+    text: >-
+      Voevodsky's Steenrod operations, and with them most computations of motivic stems, need coefficients prime to the
+      characteristic; over a field of characteristic $p$ the prime $p$ itself long resisted. Bachmann and Hopkins build new
+      models of the motivic Eilenberg–Mac Lane spaces at the characteristic and deduce the dual Steenrod algebra and the
+      Hopkins–Morel isomorphism over any base. As an application they determine the $p$-completed stems of every field $k$ of
+      characteristic $p$: the Ext of the classical Adams–Novikov spectral sequence with doubled grading, tensored over
+      $\mathbb{Z}[\eta]$ with $p$-completed Milnor–Witt K-theory; algebraic cobordism likewise gives $K^M_*(k)^\wedge_p$
+      tensored with the Lazard ring. The atlas holds integral values and, away from the characteristic, 2-completed ones; a
+      completion at the characteristic is neither, so none of this enters. Over $\mathbb{F}_q$ it is the part at $p$ that
+      complements the computations away from $p$.
+    about:
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 2, w: 0}}
+    citations:
+      - {ref: BachmannHopkins2026Characteristic, locator: '§1.1 (v1, p. 2): Steenrod operations for characteristic ≠ p; characteristic p open'}
+      - {ref: BachmannHopkins2026Characteristic, locator: 'Theorems 1.2–1.5 (v1, pp. 2–3)'}
+      - {ref: BachmannHopkins2026Characteristic, locator: 'Theorems 7.7 and 7.8 with proofs (v1, p. 58): π_{**}1^∧_p ≅ Ext(BP_{2*}BP) ⊗_{Z[η]} K^MW_*(k)^∧_p'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv v1 pp. 2–3 and 58, text layer (clean LaTeX). The paper writes $\mathrm{Ext}(BP_{2*}BP)$; reading it as
+        the classical Adams–Novikov $E_2$-term with doubled grading is the atlas's (the bigrading is not spelled out on the
+        pages read). Most computations need $\ell\neq p$ is a paraphrase of §1.1 about Steenrod operations, extended by the
+        atlas to stem computations. The last sentence is the atlas's.
+  - id: beyond_real_closed_fields
+    kind: interpretation
+    title: Beyond the atlas — real closed fields, 2-completed, stems 0 to 8
+    text: >-
+      Over a real closed field $k$, such as $\mathbb{R}$, Heller and Ormsby show that the Galois functor from
+      $C_2$-spectra to motivic spectra over $k$ is fully faithful after completing at a prime $p$ and $\eta$; by Hu, Kriz
+      and Ormsby, completing at 2 and $\eta$ is completing at 2 over such fields. Hence the 2-completed stems
+      $\pi_{m,0}(\mathbb{1}_k)$, $0\le m\le8$, are the 2-completions of Araki and Iriye's $C_2$-equivariant stems:
+      $\mathbb{Z}^2$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/24)^2\oplus\mathbb{Z}/8$, $\mathbb{Z}/2$, $0$,
+      $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$, $(\mathbb{Z}/2)^7$. For $\mathbb{R}$ and
+      $m\le4$ the atlas holds the integral groups (`bhs_c2_weight_zero`, `araki_iriye_low_stems`), so 2-completed copies add
+      nothing. Outside the atlas lie the other real closed fields, which are not among its bases, and stems 5 to 8, beyond
+      its window. Representation spheres go to powers of the suspension of $\operatorname{Spec}k[i]$, not to the atlas's
+      $S^{p,q}$; only weight 0 compares.
+    about:
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 2, w: 0}}
+      - {atlas: motivic_stable, source: {s: 3, w: 0}}
+      - {atlas: motivic_stable, source: {s: 4, w: 0}}
+      - {atlas: c2_stable, source: {s: 4, w: 0}}
+    citations:
+      - {ref: HellerOrmsby2014Galois, locator: 'Theorem 1.1 and the paragraph after it (v3, p. 2): full faithfulness after (p,η)-completion; by HKO Theorem 1, after 2-completion'}
+      - {ref: HellerOrmsby2014Galois, locator: '§1.1 and Corollary 1.3 (v3, pp. 2–3): S^{m+nσ} ↦ S^m ∧ (S^L)^n; the table of π_m 𝕊_k, 0 ≤ m ≤ 8'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read in arXiv v3, pp. 2–3 on the page images (the table of Corollary 1.3 from the image, as the verifier did for the
+        findings file of 1401.4728: $m=0$ is $\mathbb{Z}^2$, $m=7$ is $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$,
+        $m=8$ is $(\mathbb{Z}/2)^7$). Their $\pi_m(\mathbb{S}_k)$ is the atlas's $\pi_{m,0}$. HKO Theorem 1 is stated for
+        characteristic 0, which real closed fields have. The comparison with the atlas's items and window is the atlas's.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
