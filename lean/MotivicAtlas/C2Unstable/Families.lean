@@ -21,4 +21,14 @@ theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) :
   sorry
 -- ATLAS-STUB-END: c2_sign_suspended_self_maps
 
+-- ATLAS-STUB-BEGIN: c2_trivial_target_two_sign_row  sha256:d0f17a93386a9bbb
+/-- Atlas family `c2_trivial_target_two_sign_row`: Maps from $S^{n+2\sigma}$ into a sphere with trivial action.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi_@{a}(S^@{p}). See https://spheres.konradvoelkel.com/c2-unstable/f/c2_trivial_target_two_sign_row/ -/
+theorem c2_trivial_target_two_sign_row (p a : ℤ) (h : p ≥ 1 ∧ a ≥ 3) (h1 : 0 ≤ p) (h2 : 0 ≤ a) [NeZero a.toNat] :
+    Nonempty (C2Pi p.toNat 0 a.toNat 2 ≃+ Additive (SpherePi p.toNat a.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_trivial_target_two_sign_row
+
 end MotivicAtlas.C2Unstable

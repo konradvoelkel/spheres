@@ -31,4 +31,14 @@ theorem c2_unstable_sign_target_vanishing (p q a b : ℤ) (h : p = q ∧ a - b �
   sorry
 -- ATLAS-STUB-END: c2_unstable_sign_target_vanishing
 
+-- ATLAS-STUB-BEGIN: c2_trivial_target_sign_row  sha256:a65d065e494c5c40
+/-- Atlas vanishing rule `c2_trivial_target_sign_row`: Maps from $S^{n+\sigma}$ into a sphere with trivial action.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_trivial_target_sign_row/ -/
+theorem c2_trivial_target_sign_row (p q a b : ℤ) (h : q = 0 ∧ b = 1 ∧ a ≥ 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Nonempty (C2Pi p.toNat q.toNat a.toNat b.toNat ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_trivial_target_sign_row
+
 end MotivicAtlas.C2Unstable

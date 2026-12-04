@@ -991,3 +991,35 @@ Asok–Fasel 2014 use the same indexing ($\pi_{2,3}(\mathrm{SL}_2)$ = the atlas'
 Read but not entered (see notes.md): Theorem 2.2.3, Propositions 2.2.4 and 2.2.5, Remark 2.2.6, Example 2.2.8, Remark 2.2.9,
 Lemma 2.2.10, Example 2.2.11 (pp. 14–17): $p$-local classes $\alpha_1$, $\tau\alpha_1$, $\alpha_1^2$, $\tau\alpha_1^2$ and the rational
 vanishing $\pi_{i,j}(\mathbb{A}^m\smallsetminus0)_{\mathbb{Q}}=0$ for $j>m$.
+
+## Log, 2026-12-04 (Claude, May et al. 1996 first-hand: equivariant Freudenthal and the orbit adjunction, lane F)
+
+Read: May, *Equivariant homotopy and cohomology theory* (CBMS 91), as Konrad's copy of the manuscript ("Alaska notes", 435-page
+scan without text layer), rendered at 130–200 dpi: PDF pp. 3–12 (contents), 22–24 (ms pp. 13–15), 102–105 (ms pp. 93–96), 124 and
+127–132 (ms pp. 115, 118–123, Chapter XI by L. G. Lewis, Jr.). Locators are the manuscript's printed pages; agreement with the
+published volume was not checked. Indices: $S^{p,q}=S^{(p-q)+q\sigma}$; for $V=\rho=1+\sigma$ and $Y=S^{p,q}$, $\rho^{C_2}\ne0$ and
+$\rho^e\ne\rho^{C_2}$, so (1) gives $\nu(e)\le2c^e(Y)+1=2p-1$, $\nu(C_2)\le2c^{C_2}(Y)+1=2(p-q)-1$ and (2), for $K=e\subseteq H=C_2$, gives
+$\nu(C_2)\le c^e(Y)=p-1$; with $\dim X^e=a$, $\dim X^{C_2}=a-b$ for $X=S^{a,b}$ these are exactly F-01's inequalities (bijective:
+$a\le2p-2$, $a-b\le2(p-q)-2$, $a-b\le p-2$; onto: each bound one larger). No mismatch with F-01.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| May 1996 (manuscript) | Theorem IX.1.4 (ms p. 95) | $\eta\colon Y\to\Omega^V\Sigma^VY$ is a $\nu$-equivalence if $\nu(H)\le2c^H(Y)+1$ for $V^H\ne0$ and $\nu(H)\le c^K(Y)$ for $K\subseteq H$ with $V^K\ne V^H$; then $\Sigma^V\colon[X,Y]_G\to[\Sigma^VX,\Sigma^VY]_G$ is onto if $\dim X^H\le\nu(H)$, bijective if $\dim X^H\le\nu(H)-1$, for all $H$ | `c2_freudenthal_iso`, `c2_freudenthal_edge`, technique `equivariant_freudenthal` |
+| May 1996 | IX §1 (ms p. 94) | $c^H(Y)$ the connectivity of $Y^H$, $-1$ if not path connected; the theorem "due first to Hauschild" | same |
+| May 1996 | Definitions IX.2.1, IX.2.2, Corollary IX.2.3, Remark IX.2.4 (ms pp. 95–96) | complete universe ($V^\infty$, $V$ the regular representation, for $G$ finite); $\{X,Y\}_G=\mathrm{colim}_V[\Sigma^VX,\Sigma^VY]_G$; for $G$ finite, suspensions past some $V_0(X)$ are isomorphisms; $\pi^G_V(X)=\{S^V,X\}_G$ | `c2_freudenthal_iso`, map `stab_c2` |
+| May 1996 | I (1.2), (1.3) (ms p. 14) | unbased: $G\mathcal{U}(K,X)\cong\mathcal{U}(K,X^G)$ and $G\mathcal{U}(X,K)\cong\mathcal{U}(X/G,K)$ for $K$ with trivial action | `c2_trivial_target_sign_row` |
+| May 1996 | I (2.2), (2.3) and the paragraph after (2.7) (ms p. 15) | based: $G\mathcal{T}(K,X)\cong\mathcal{T}(K,X^G)$, $G\mathcal{T}(X,K)\cong\mathcal{T}(X/G,K)$ for a based space $K$; based homotopies are based $G$-maps $X\wedge I_+\to Y$ | `c2_fixed_points_trivial_source`, `c2_trivial_target_sign_row`, `c2_trivial_target_two_sign_row` |
+| May 1996, Ch. XI (Lewis) | §2 (ms p. 119) | for $G=\mathbb{Z}/2$, $n\ge3$, $V$ the sign representation: $[S^n,S^n]_G=\mathbb{Z}$, $[S^{n+V},S^{n+V}]_G=\mathbb{Z}^2$ (superscript 2 on the rendered page), "simple calculations", no proof | `c2_sign_suspended_self_maps` |
+
+The atlas's own steps: as in F-01 (dimensions and connectivities of representation spheres, persistence of the range under
+$\rho$-suspension, cofinality of the multiples of $\rho$ in $\rho^\infty$); for the trivial target, the orbit spaces
+$S^\sigma/C_2=[0,\infty]$ (contractible) and $S^{2\sigma}/C_2\cong S^2$ ($z\mapsto z^2$), $(X\wedge I_+)/C_2=(X/C_2)\wedge I_+$, the
+group structures from the trivial coordinates, and the underlying map on the row $b=2$ (precomposition with a degree-2 map, so
+multiplication by 2). Checks: the row $b=2$ meets `c2_freudenthal_iso` only at $a=p$ (outside the displayed window, $m=-2$), where
+$\pi^{C_2}_{0,2}=\mathbb{Z}$ (Araki–Iriye) agrees with $\pi_p(S^p)$; for $a<p$ both rows give 0, as do `c2_unstable_vanishing` and
+`c2_fixed_points_below_underlying`; on the column $k=0$, `c2_fixed_points_underlying_edge` (onto $\pi_{p-1}(S^p)=0$) agrees with the
+zero of the row $b=1$.
+
+Not entered from May 1996: Chapter XI §§3–5 (Lewis's suspension and Hurewicz theorems in terms of $V$-Mackey functors, ms
+pp. 120 ff.; only §§1–4 up to Examples 4.2 were looked at; they describe $\sigma_W$ outside IX.1.4's range through the
+$V$-Burnside category, which would need computations of that category for $C_2$); the rest of the book (not read).

@@ -462,10 +462,12 @@ vocabularies:
       label: Equivariant Freudenthal suspension
       category: comparison
       description: Connectivity of the unit $Y\to\Omega^V\Sigma^VY$ on every fixed point space, and the range where $\Sigma^V$ is bijective on $G$-homotopy classes.
-      references: [Yavuz2024, Szymik2007]
+      references: [May1996, Yavuz2024, Szymik2007]
       summary:
-        text: 'For a pointed $G$-space $Y$ and a representation $V$, the unit $Y\to\Omega^V\Sigma^VY$ is $v$-connected for every dimension function $v$ with $v(H)\le2c^H(Y)+1$ when $V^H\ne0$ and $v(H)\le c^K(Y)$ when $K<H$ and $V^K\ne V^H$; here $c^H(Y)$ is the connectivity of $Y^H$. So $\Sigma^V\colon[X,Y]^G\to[\Sigma^VX,\Sigma^VY]^G$ is onto if $\dim X^H\le v(H)$ and bijective if $\dim X^H\le v(H)-1$ for all $H$. The second condition is new: for $V=\sigma$, $[S^n,S^n]^{C_2}=\mathbb{Z}$ but $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$.'
+        text: 'For a pointed $G$-space $Y$ and a representation $V$, the unit $Y\to\Omega^V\Sigma^VY$ is a $\nu$-equivalence for every dimension function $\nu$ with $\nu(H)\le2c^H(Y)+1$ when $V^H\ne0$ and $\nu(H)\le c^K(Y)$ when $K\subseteq H$ and $V^K\ne V^H$; here $c^H(Y)$ is the connectivity of $Y^H$. So $\Sigma^V\colon[X,Y]^G\to[\Sigma^VX,\Sigma^VY]^G$ is onto if $\dim X^H\le\nu(H)$ and bijective if $\dim X^H\le\nu(H)-1$ for all $H$. The second condition is new: for $V=\sigma$, $[S^n,S^n]^{C_2}=\mathbb{Z}$ but $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$.'
         citations:
+          - ref: May1996
+            locator: Theorem IX.1.4 (ms p. 95); Ch. XI §2 (ms p. 119)
           - ref: Yavuz2024
             locator: Theorems 2.1.28, 2.1.29 and the example after them (v1, pp. 23–24)
           - ref: Szymik2007
@@ -474,7 +476,7 @@ vocabularies:
           level: citation_checked
           by: claude-opus-5-5
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2408.15891v1 and 2002.04880v1. Both state the theorem at second hand (May 1996, Theorem IX.1.4; Hauschild), which was not read.
+          note: Written by Claude from the cited passages, read 2026-12-04 in May's manuscript (rendered pages), arXiv 2408.15891v1 and 2002.04880v1. May states the theorem first-hand (due first to Hauschild); Yavuz and Szymik quote it.
     - id: motivic_adams_spectral_sequence
       label: Motivic Adams spectral sequence
       category: spectral_sequence
@@ -626,11 +628,16 @@ vocabularies:
       kind: stabilization
       from: c2_unstable
       to: c2_stable
-      requires_property: null
       to_base: C2
+      requires_property: null
       description: $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,\,b-q}$.
-      citations: []
-      verification: {level: unverified, note: definition}
+      citations:
+        - {ref: May1996, locator: 'Definitions IX.2.1, IX.2.2, Remark IX.2.4 (ms pp. 95–96)'}
+      verification:
+        level: citation_checked
+        by: claude-opus-5-5
+        date: '2026-12-04'
+        note: 'May defines {X,Y}_G as the colimit of [Σ^VX, Σ^VY]_G over the indexing spaces of a complete universe; reading π^{C_2}_{a-p,b-q} as {S^{a,b}, S^{p,q}}_{C_2} (desuspension by S^{p,q}) is the atlas''s.'
     - id: fixed_points_c2_stable
       label: Geometric fixed points
       kind: fixed_points
@@ -832,6 +839,12 @@ vocabularies:
       description: >-
         Naive Milnor–Witt K-theory of the base ring $R$: Morel's presentation by generators $[u]$, $u\in R^\times$, and
         $\eta$ applied to $R$ itself (Röndigs 2026, §2). Over a field it is $K^{MW}_{#0}(k)$.
+    - id: pi_sphere
+      plain: pi_#0(S^#1)
+      latex: \pi_{#0}(S^{#1})
+      role: cell
+      cell: {atlas: classical_unstable, source: {i: '#0'}, target: {n: '#1'}}
+      description: The classical homotopy group $\pi_i(S^n)$, a cell of the classical unstable atlas.
 references:
   - id: Morel2012
     type: book
@@ -1524,6 +1537,20 @@ references:
       $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$ is its $S^{1,2}$, the atlas's $S^{3,2}$. Remark 2.2.2 corrects the proof of
       Asok–Fasel 2014, Theorem 7.4, on $\pi_{5,3}(\mathrm{SL}_2)(\mathbb{C})$; its $p$-local classes $\alpha_1$, $\alpha_1^2$ are not
       entered (no $p$-local values in the atlas).
+  - id: May1996
+    type: book
+    authors: [J. Peter May]
+    title: Equivariant homotopy and cohomology theory
+    year: 1996
+    venue: CBMS Regional Conference Series in Mathematics
+    volume: '91'
+    note: >-
+      With contributions by several authors; Chapter XI, *The equivariant Hurewicz and suspension theorems*, is by
+      L. Gaunce Lewis, Jr. Read as Konrad's copy of the manuscript (the "Alaska notes", 435 pages, a scan without text
+      layer), on rendered pages. Locators "ms p." are the manuscript's printed page numbers (ms p. 15 is PDF p. 24,
+      ms p. 95 is PDF p. 104, ms p. 119 is PDF p. 128); whether they agree with the published volume (AMS, 1996) was not
+      checked. Brackets $[X,Y]_G$ are based $G$-homotopy classes of based $G$-maps; $c^H(Y)$ is the connectivity of $Y^H$,
+      $-1$ if $Y^H$ is not path connected.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1824,6 +1851,34 @@ rules:
       note: 'that F_q is nonreal of cohomological dimension 1 is the atlas''s; the paper inverts q throughout (Convention 1.7, p. 3)'
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
+  - id: c2_trivial_target_sign_row
+    atlas: c2_unstable
+    title: Maps from $S^{n+\sigma}$ into a sphere with trivial action
+    kind: vanishing
+    where: q == 0 and b == 1 and a >= 2
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,1}(S^{p,0})=[S^{(a-1)+\sigma},S^p]^{C_2}=0$ for $a\geq2$: a $C_2$-map into a space with trivial action
+      factors through the orbit space, and the orbit space of $S^{(a-1)+\sigma}$ is contractible.
+    sketch: >-
+      For $K$ with trivial action, based $C_2$-maps $X\to K$ are based maps $X/C_2\to K$; applied to $X=S^{a,1}$ and to the
+      cylinder $X\wedge I_+$, whose orbit space is $(X/C_2)\wedge I_+$, this gives $[S^{a,1},S^p]^{C_2}\cong[S^{a,1}/C_2,S^p]$.
+      The sign sphere $S^\sigma=\mathbb{R}\cup\{\infty\}$, $x\mapsto-x$, has the arc $[0,\infty]$ as orbit space, so
+      $S^{a,1}/C_2=S^{a-1}\wedge[0,\infty]$ is contractible. The orbit spaces and the passage to homotopy classes are the
+      atlas's.
+    techniques: []
+    citations:
+      - {ref: May1996, locator: 'I §2, (2.3) (ms p. 15)', note: 'GT(X, K) ≅ T(X/G, K) for a based space K and a based G-space X'}
+      - {ref: May1996, locator: 'I §1, (1.3) (ms p. 14)', note: 'the unbased form: GU(X, K) ≅ U(X/G, K) for K with trivial action'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The adjunction read first-hand in May 1996 (manuscript), I (2.3); the orbit space of $S^{a,1}$ and the passage to
+        homotopy classes are the atlas's, as the sketch says.
+    added: '2026-12-04'
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -2147,15 +2202,19 @@ map_rules:
       underlying sphere); on a sphere with $q=0$ it excludes every $m\geq-1$.
     sketch: >-
       Suspend by the regular representation $\rho=1+\sigma$, so $(a,b,p,q)\mapsto(a+2,b+1,p+2,q+1)$. For $Y=S^{p,q}$,
-      $c^e(Y)=p-1$ and $c^{C_2}(Y)=p-q-1$; as $\rho^{C_2}\neq0$ and $\rho\neq\rho^{C_2}$, the unit $Y\to\Omega^\rho\Sigma^\rho Y$ is
-      $v$-connected for $v(e)=2p-1$ and $v(C_2)=\min(2(p-q)-1,\,p-1)$ (Theorem 2.1.29). The source $X=S^{a,b}$ has
-      $\dim X^e=a$ and $\dim X^{C_2}=a-b$, so $\Sigma^\rho$ is bijective under the three inequalities (Theorem 2.1.28). They
-      hold again after the suspension, so every further $\rho$-suspension is bijective; the stable group is the colimit
-      along them, since the multiples of $\rho$ exhaust a complete $C_2$-universe. The application to representation
-      spheres and the colimit are the atlas's.
+      $c^e(Y)=p-1$ and $c^{C_2}(Y)=p-q-1$; as $\rho^{C_2}\neq0$ and $\rho\neq\rho^{C_2}$, Theorem IX.1.4 of May 1996 makes the
+      unit $Y\to\Omega^\rho\Sigma^\rho Y$ a $\nu$-equivalence for $\nu(e)=2p-1$ and $\nu(C_2)=\min(2(p-q)-1,\,p-1)$. The source
+      $X=S^{a,b}$ has $\dim X^e=a$ and $\dim X^{C_2}=a-b$, so $\Sigma^\rho$ is bijective under the three inequalities. They
+      hold again after the suspension, so every further $\rho$-suspension is bijective. The stable group is the colimit
+      of $[\Sigma^VX,\Sigma^VY]^{C_2}$ over the indexing spaces $V$ of a complete universe (Definition IX.2.2), and
+      $\rho^\infty$ is one (Definition IX.2.1), in which the multiples of $\rho$ are cofinal. The application to
+      representation spheres and the cofinality are the atlas's.
     techniques:
       - {id: equivariant_freudenthal, role: primary}
     citations:
+      - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'η: Y → Ω^VΣ^VY is a ν-equivalence if ν(H) ≤ 2c^H(Y) + 1 for H with V^H ≠ 0 and ν(H) ≤ c^K(Y) for K ⊆ H with V^K ≠ V^H; Σ^V: [X,Y]_G → [Σ^VX,Σ^VY]_G is onto if dim X^H ≤ ν(H) and bijective if dim X^H ≤ ν(H) − 1 for all H'}
+      - {ref: May1996, locator: 'IX §1 (ms p. 94)', note: 'c^H(Y) the connectivity of Y^H, −1 if Y^H is not path connected; the theorem due first to Hauschild'}
+      - {ref: May1996, locator: 'Definitions IX.2.1, IX.2.2, Corollary IX.2.3, Remark IX.2.4 (ms pp. 95–96)', note: 'complete universe, V^∞ for V the regular representation of a finite G; {X,Y}_G = colim_V [Σ^VX,Σ^VY]_G; for G finite all suspensions past some V_0(X) are isomorphisms; π^G_V(X) = {S^V,X}_G'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'quoting May 1996, Theorem IX.1.4: Σ^V : [X,Y]_G → [Σ^V X, Σ^V Y]_G bijective if dim X^H ≤ v(H) − 1 for all H'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)', note: 'the three conditions for G = C_2'}
       - {ref: Yavuz2024, locator: 'Definition 2.1.25, Examples 2.1.26 (v1, p. 22)', note: 'dimension functions and c^H(Y)'}
@@ -2165,9 +2224,11 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Secondary statement: both sources quote the theorem (May 1996, Theorem IX.1.4; Hauschild), which was not read; the
-        two statements agree. The connectivities and dimensions of $S^{p,q}$, the persistence of the range under
-        $\rho$-suspension and the passage to the colimit are the atlas's, as the sketch says.
+        Theorem IX.1.4 and the stable groups of IX §2 read first-hand in May 1996 (manuscript, rendered pages); its
+        hypotheses are those Yavuz and Szymik quote. For $V=\rho$ and $Y=S^{p,q}$ they give exactly the three
+        inequalities of `where` (and those of `c2_freudenthal_edge` for onto). The connectivities and dimensions of
+        $S^{p,q}$, the persistence of the range under $\rho$-suspension and the cofinality of the multiples of $\rho$ are
+        the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_freudenthal_edge
     title: Equivariant Freudenthal suspension, edge of the stable range
@@ -2182,12 +2243,14 @@ map_rules:
       Stabilization $\pi^{C_2}_{a,b}(S^{p,q})\to\pi^{C_2}_{a-p,\,b-q}$ is surjective when $a\leq2p-1$, $a-b\leq2(p-q)-1$ and
       $a-b\leq p-1$ (and an isomorphism in the stable range `c2_freudenthal_iso`).
     sketch: >-
-      Under these inequalities the first suspension by $\rho=1+\sigma$ is onto (Theorem 2.1.28, $\dim X^H\leq v(H)$, with $v$
-      as in `c2_freudenthal_iso`); after it, $(a+2,b+1,p+2,q+1)$ lies in the stable range, so all further $\rho$-suspensions
-      are bijective. The application to representation spheres is the atlas's.
+      Under these inequalities the first suspension by $\rho=1+\sigma$ is onto (May 1996, Theorem IX.1.4,
+      $\dim X^H\leq\nu(H)$, with $\nu$ as in `c2_freudenthal_iso`); after it, $(a+2,b+1,p+2,q+1)$ lies in the stable range,
+      so all further $\rho$-suspensions are bijective. The application to representation spheres is the atlas's.
     techniques:
       - {id: equivariant_freudenthal, role: primary}
     citations:
+      - {ref: May1996, locator: 'Theorem IX.1.4 (ms p. 95)', note: 'Σ^V onto if dim X^H ≤ ν(H) for all H'}
+      - {ref: May1996, locator: 'Definition IX.2.2 (ms p. 95)', note: 'the stable group as the colimit over indexing spaces'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.28 (v1, p. 23)', note: 'Σ^V surjective if dim X^H ≤ v(H) for all H'}
       - {ref: Yavuz2024, locator: 'Theorem 2.1.29 (v1, pp. 23–24)'}
     verification:
@@ -2195,7 +2258,7 @@ map_rules:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Secondary statement (May 1996, Theorem IX.1.4, not read). The application to representation spheres and the
+        Theorem IX.1.4 read first-hand in May 1996 (manuscript). The application to representation spheres and the
         passage to the colimit are the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_fixed_points_trivial_source
@@ -2210,19 +2273,21 @@ map_rules:
       $S^a$ with trivial action takes values in $(S^{p,q})^{C_2}=S^{p-q}$, and so does a based $C_2$-homotopy.
     sketch: >-
       The fixed point functor $(-)^{C_2}$ is right adjoint to giving a space the trivial action:
-      $C_2\mathrm{Top}_*(K,Y)\cong\mathrm{Top}_*(K,Y^{C_2})$ for $K$ with trivial action, by restriction. Applied to $K=S^a$
-      and to $K=S^a\wedge[0,1]_+$ it identifies based $C_2$-homotopy classes $[S^a,S^{p,q}]^{C_2}$ with $\pi_a(S^{p-q})$, and the
-      identification is the fixed point map. Passing from maps to homotopy classes is the atlas's step.
+      $C_2\mathcal{T}(K,Y)\cong\mathcal{T}(K,Y^{C_2})$ for a based space $K$ with trivial action, by restriction. Applied to
+      $K=S^a$ and to $K=S^a\wedge I_+$ (a based homotopy is a based $C_2$-map out of the based cylinder) it identifies based
+      $C_2$-homotopy classes $[S^a,S^{p,q}]^{C_2}$ with $\pi_a(S^{p-q})$, and the identification is the fixed point map.
+      Passing from maps to homotopy classes is the atlas's step.
     techniques: []
     citations:
+      - {ref: May1996, locator: 'I §2, (2.2) and the paragraph after (2.7) (ms p. 15)', note: 'GT(K, X) ≅ T(K, X^G) for a based space K and a based G-space X; based homotopies are based G-maps X ∧ I_+ → Y'}
       - {ref: Yavuz2024, locator: 'after Definition 2.1.4 (v1, p. 14)', note: 'quoting Mandell–May 2002, Result 3.1.4: G Top_*(ε^*K, X) ≅ Top_*(K, X^G)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        The adjunction is stated in the source (quoting Mandell–May, not read); its application to homotopy classes of
-        spheres is the atlas's, as the sketch says.
+        The adjunction read first-hand in May 1996 (manuscript), I (2.2); its application to homotopy classes of spheres
+        is the atlas's, as the sketch says.
     added: '2026-12-04'
   - id: c2_fixed_points_below_underlying
     title: Fixed points detect everything below the underlying dimension
@@ -3486,14 +3551,16 @@ families:
     techniques:
       - {id: equivariant_freudenthal, role: contributory}
     citations:
+      - {ref: May1996, locator: 'Ch. XI (by L. G. Lewis, Jr.), §2 (ms p. 119)', note: 'G = Z/2, n ≥ 3, V the sign representation: [S^n, S^n]_G = Z and [S^{n+V}, S^{n+V}]_G = Z^2, by "simple calculations" (no proof given)'}
       - {ref: Yavuz2024, locator: 'example after Theorem 2.1.29 (v1, p. 24)', note: 'quoting May 1996, Section 11.2: [S^n, S^n]_G = Z and [Σ^V S^n, Σ^V S^n]_G = Z^2 for V the sign representation, n ≥ 3'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Secondary statement (May 1996 not read); value read on the rendered page, the exponent is a superscript 2.
-        $S^{n+\sigma}$ is the atlas's $S^{n+1,1}$.
+        Read first-hand in May 1996 (manuscript), Chapter XI §2, where it is stated without proof as a counterexample to
+        the naive suspension theorem; the exponent is a superscript 2 on the rendered page. $S^{n+\sigma}$ is the atlas's
+        $S^{n+1,1}$.
     added: '2026-12-04'
   - id: gm_smash_discrete_vanishing
     atlas: motivic_unstable
@@ -3904,6 +3971,41 @@ families:
       note: 'that the extension to Λ-coefficients covers the "In particular" clause of Theorem 1.2 is the atlas''s reading'
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
+  - id: c2_trivial_target_two_sign_row
+    atlas: c2_unstable
+    title: Maps from $S^{n+2\sigma}$ into a sphere with trivial action
+    params: [p, a]
+    where: p >= 1 and a >= 3
+    target: {p: p, q: 0}
+    source: {a: a, b: 2}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\pi_{@{a}}(S^{@{p}})', plain: 'pi_@{a}(S^@{p})'}
+    statement: >-
+      $\pi^{C_2}_{a,2}(S^{p,0})=[S^{(a-2)+2\sigma},S^p]^{C_2}\cong\pi_a(S^p)$ for $a\geq3$: a $C_2$-map into a space with
+      trivial action factors through the orbit space, and $S^{2\sigma}/C_2$ is a 2-sphere. The isomorphism is not the
+      underlying map, which is precomposition with the degree-2 quotient $S^{2\sigma}\to S^{2\sigma}/C_2$, that is
+      multiplication by 2.
+    sketch: >-
+      As in `c2_trivial_target_sign_row`, $[S^{a,2},S^p]^{C_2}\cong[S^{a,2}/C_2,S^p]$. The orbit space of
+      $S^{2\sigma}=\mathbb{C}\cup\{\infty\}$, $z\mapsto-z$, is a 2-sphere by $z\mapsto z^2$ (based at $\infty$), so
+      $S^{a,2}/C_2=S^{a-2}\wedge S^2=S^a$; the group structures both come from the trivial coordinates. The orbit space,
+      the group structure and the underlying map are the atlas's.
+    techniques: []
+    citations:
+      - {ref: May1996, locator: 'I §2, (2.3) (ms p. 15)', note: 'GT(X, K) ≅ T(X/G, K) for a based space K and a based G-space X'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The adjunction read first-hand in May 1996 (manuscript), I (2.3); the orbit space of $S^{a,2}$, the group
+        structure and the underlying map are the atlas's, as the sketch says. Where `c2_freudenthal_iso` also applies
+        ($a=p$, $p\geq2$) the stable value $\pi^{C_2}_{0,2}=\mathbb{Z}$ agrees with $\pi_p(S^p)$.
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
