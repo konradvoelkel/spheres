@@ -87,3 +87,37 @@ export function counts(cells, items, st) {
   }
   return { shown, hit, itemHit, items: Object.keys(items).length };
 }
+
+/** The cell id a link points to (its URL ends in #cell=<id>). */
+export const linkCellId = (l) => l.url.slice(l.url.indexOf("#cell=") + 6);
+
+/**
+ * The cell of another atlas that corresponds to a selected cell, chosen from the cell's recorded links into that
+ * atlas, or null when there is none (no guessing). Several links compete when a map has several cells on one side
+ * (stabilization: many unstable cells over one stem) or when two maps go the same way (complex and real realization).
+ * Ranked, in order: the cell this one was reached from (`last`: a round trip comes back where it started); a map that starts
+ * from the base shown here (real realization over ℝ); the map's rank (stabilization, then complex realization or
+ * underlying, then the others; `l.r` from build.mjs MAP_RANK); the same value as the cell shown here; the smallest indices
+ * (together, over one stable stem: the first unstable cell in the stable range, Freudenthal).
+ */
+export function correspond(cell, variant, st, to, last = null) {
+  const key = (l) => [
+    last && linkCellId(l) === last ? 0 : 1,
+    l.ab === st.base ? 0 : (l.abs || []).includes(st.base) ? 1 : 2,
+    l.r ?? 9,
+    variant && l.val !== null && l.val === variant.h ? 0 : 1,
+    ...linkCellId(l).split(/[._]/).filter((x) => x !== "").map(Number),
+  ];
+  const before = (a, b) => {
+    for (let j = 0; j < Math.max(a.length, b.length); j++) if ((a[j] ?? -Infinity) !== (b[j] ?? -Infinity)) return (a[j] ?? -Infinity) < (b[j] ?? -Infinity);
+    return false;
+  };
+  let best = null;
+  let bestKey = null;
+  for (const l of cell?.links || []) {
+    if (l.to !== to) continue;
+    const k = key(l);
+    if (!bestKey || before(k, bestKey)) { best = l; bestKey = k; }
+  }
+  return best;
+}

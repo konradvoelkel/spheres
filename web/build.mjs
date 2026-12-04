@@ -125,9 +125,16 @@ function previewOf(a) {
   }
   const [xl, yl] = a.mode_labels[st.axes];
   return { label: plainLabel(a.label), sphere: a.paged ? ph(pg.sphere_tex) : null, range: (pg.ranges || a.ranges)[st.axes],
-    xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells };
+    xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells, bases: a.bases };
 }
 const previews = Object.fromEntries(ATLAS_ORDER.map((id) => [id, previewOf(atlases[id])]));
+// Where a cell sits in its atlas's preview (default page, default axes): the console outlines the cell that
+// corresponds to the selected one while the pointer is on that atlas's button.
+const PREVIEW_XY = new Map();
+for (const a of B.atlases) {
+  const mode = Object.keys(a.modes)[0];
+  for (const c of defaultPage(a).cells) PREVIEW_XY.set(`${a.id}#${cellId(c.target, c.source, a)}`, c.xy[mode]);
+}
 const PREVIEW = JSON.stringify({ html: PH, atlases: previews }).replace(/</g, "\\u003c");
 
 // Wild guesses (hover only): for a cell without a known value, what another atlas says there, as if the map in
@@ -352,10 +359,22 @@ function explorerBody(a, pg, isIndex, home = false) {
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
       }
     }
-    const links = (c.links || []).map((l) => ({ dir: l.dir, label: plainLabel(l.label), atlas: plainLabel(atlases[l.atlas].label),
-      url: cellUrl(l.atlas, l.page, l.target, l.source), g: h(l.group_tex, "link"), val: l.value ? h(l.value, "link value") : null,
+    const links = (c.links || []).map((l) => {
+      // Open the other atlas over the base the link is evaluated at (a map into this atlas: a base of the other one;
+      // a map out of it that keeps the base, stabilization: the same base), or over the only base the map is defined
+      // over (real realization: ℝ). Its default base needs no query. app.js linkUrl may put the base shown here instead.
+      const lb = l.at_base || ((l.bases || []).length === 1 ? l.bases[0] : null);
+      const tb = lb && atlases[l.atlas].bases.includes(lb) && lb !== atlases[l.atlas].bases[0] ? lb : null;
+      const tid = cellId(l.target, l.source, atlases[l.atlas]);
+      return { dir: l.dir, label: plainLabel(l.label), atlas: plainLabel(atlases[l.atlas].label),
+      url: `${pageUrl(l.atlas, l.page)}${tb ? `?base=${tb}` : ""}#cell=${tid}`, g: h(l.group_tex, "link"), val: l.value ? h(l.value, "link value") : null,
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
-      props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) }));
+      // for the corresponding cell when the reader switches atlas (app.js correspond): target atlas, map rank,
+      // the base of this atlas the map starts from, and the place in the target's preview
+      to: l.atlas, r: MAP_RANK(l.map), ab: l.dir === "out" ? l.at_base || null : null, ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
+      pv: PREVIEW_XY.get(`${l.atlas}#${tid}`) || null,
+      props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) };
+    });
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
     const g = {};
     for (const level of a.levels) {
@@ -438,11 +457,11 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 <p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
-<aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><div data-body></div></aside>
+<aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><button type="button" data-copy-link hidden>Copy link</button><div data-body></div></aside>
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}

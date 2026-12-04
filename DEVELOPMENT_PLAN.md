@@ -21,6 +21,7 @@ order of work.
 | 2026-12-04 | Reader contributions (SPEC §14): accepted ones are committed and the site rebuilt by the server; votes are anonymous counts, one per browser via a random token; pending submissions public with metadata only; Claude API capped at $5/day; no CAPTCHA yet | Konrad |
 | 2026-12-04 | Contributions: senders are at least 18 and dedicate what they write (suggestions, doubt reasons) to the public domain under CC0 1.0; consent version 2 (as hAInrich2 D30/D48) | Konrad |
 | 2026-12-04 | Explorer: a console of button rows (atlas, base, show) replaces the breadcrumb, hover previews, click keeps; quiet site colours, not full LCARS; sections by default; the home page opens on the classical unstable atlas; a hover-only "wild guesses" button | Konrad |
+| 2026-12-04 | Explorer: a selected cell stays highlighted, and switching atlas selects the corresponding cell (from the recorded links only; SPEC §13.8) | Konrad |
 | 2026-12-04 | Claude drafts use `claude-opus-5-5` with server-side `fallbacks: "default"`, `web_fetch`/`web_search`; the publisher is the docroot's only writer, Konrad's deploy becomes a rebuild request | implementation |
 
 ## 2. Milestones

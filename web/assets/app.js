@@ -1,6 +1,6 @@
 // Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond } from "./grid-core.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -27,10 +27,19 @@ function initGrid(D) {
   if (filters && window.matchMedia("(max-width: 56rem)").matches) filters.open = false;
   document.querySelectorAll(".nojs").forEach((n) => n.remove());
   let st = parseState(location.search, D);
+  // The selected cell (SPEC §13.8): outlined in the grid, kept in the URL (#cell= with its drawer open, #sel= without),
+  // and carried to the corresponding cell when the reader switches atlas in the console. `from` is the cell this one was
+  // reached from in another atlas (&from=<atlas>:<id> in the hash), so that switching back returns to it. All in the URL:
+  // the explorer stores nothing in the browser (SPEC §13.8, privacy page).
+  let sel = null;
+  let from = null;
   writeForm(st);
   const P = JSON.parse(document.getElementById("preview-data")?.textContent || "null");
   const lc = document.querySelector("nav.lcars");
   const lcStatus = document.getElementById("lc-status");
+  // The heading names the previewed atlas while a console preview shows; render() puts it back.
+  const heading = document.querySelector(".atlas-heading");
+  const ownHeading = heading?.innerHTML;
   setupConsole();
 
   form.addEventListener("change", () => { st = readForm(); update(); });
@@ -40,7 +49,23 @@ function initGrid(D) {
     st = readForm(); update();
   });
   drawer.querySelector("[data-close]").addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !drawer.hidden) closeDrawer(); });
+  // The address of this cell in this view (base, filters), without the round-trip note: for sharing.
+  const copyLink = drawer.querySelector("[data-copy-link]");
+  if (copyLink) {
+    copyLink.hidden = false;
+    copyLink.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href.replace(/&from=.*$/, ""));
+        copyLink.textContent = "Link copied";
+      } catch {
+        copyLink.textContent = "Copy it from the address bar";
+      }
+    });
+  }
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    if (!drawer.hidden) closeDrawer(); else if (sel) unselect();
+  });
   update();
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
@@ -71,6 +96,52 @@ function initGrid(D) {
     lc?.querySelectorAll("button[data-base]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.base === st.base)));
     lc?.querySelectorAll("button[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === st.level)));
     render();
+    retarget();
+  }
+
+  // ---- the selection ----
+  function select(c, open) {
+    sel = c;
+    history.replaceState(null, "", location.pathname + location.search + selHash(open));
+    render();
+    retarget();
+  }
+
+  function selHash(open) {
+    return `#${open ? "cell" : "sel"}=${sel.id}${from ? `&from=${from.atlas}:${from.id}` : ""}`;
+  }
+
+  function unselect() {
+    sel = null;
+    from = null;
+    history.replaceState(null, "", location.pathname + location.search);
+    render();
+    retarget();
+  }
+
+  /** Where the selected cell goes in another atlas: its recorded link, or null. */
+  function target(id) {
+    return sel ? correspond(sel, variantFor(sel, st), st, id, from?.atlas === id ? from.id : null) : null;
+  }
+
+  /** Atlas buttons lead to the corresponding cell, with its drawer open if the drawer is open here. */
+  function retarget() {
+    for (const a of lc?.querySelectorAll("a[data-atlas]") || []) {
+      if (a.getAttribute("aria-current") === "page") continue;
+      a.dataset.home ??= a.getAttribute("href");
+      const l = target(a.dataset.atlas);
+      a.href = l ? `${drawer.hidden ? linkUrl(l).replace("#cell=", "#sel=") : linkUrl(l)}&from=${D.atlas}:${sel.id}` : a.dataset.home;
+    }
+  }
+
+  /** A link's URL, over the base shown here when the map starts from it and the other atlas has it (stabilization
+   *  over ℂ opens the stable atlas over ℂ); otherwise as built (build.mjs: the base the link is evaluated at). */
+  function linkUrl(l) {
+    const tb = P?.atlases[l.to]?.bases;
+    if (l.dir !== "out" || !tb?.includes(st.base) || !(l.ab === st.base || (l.abs || []).includes(st.base))) return l.url;
+    const u = new URL(l.url, location.origin);
+    if (st.base === tb[0]) u.searchParams.delete("base"); else u.searchParams.set("base", st.base);
+    return u.pathname + u.search + u.hash;
   }
 
   // ---- the console: hover shows, click keeps (atlas buttons are links; the guess button cannot be pressed) ----
@@ -82,10 +153,14 @@ function initGrid(D) {
       clearTimeout(timer);
       timer = setTimeout(() => { lc.dataset.mode = ""; lcStatus.replaceChildren(); render(); }, 90);
     };
+    // A pointer only passing over the console on its way to the grid previews nothing: it has to rest 250 ms on a
+    // button. Once a preview shows, the next button shows at once; keyboard focus shows at once.
     const hoverable = (el, show) => {
-      const on = () => { clearTimeout(timer); show(); };
-      el.addEventListener("pointerenter", on);
-      el.addEventListener("focus", on);
+      el.addEventListener("pointerenter", () => {
+        clearTimeout(timer);
+        if (lc.dataset.mode) show(); else timer = setTimeout(show, 250);
+      });
+      el.addEventListener("focus", () => { clearTimeout(timer); show(); });
       el.addEventListener("pointerleave", back);
       el.addEventListener("blur", back);
     };
@@ -128,27 +203,43 @@ function initGrid(D) {
       lc.dataset.mode = "preview";
       const where = document.createElement("span");
       if (p.sphere !== null) where.innerHTML = " " + P.html[p.sphere];
-      say(`Preview: ${p.label}`, where, `, ${p.level} over ${p.base}. Click to open.`);
+      const l = target(id);
+      const to = [];
+      if (sel && !l) to.push(" No recorded map takes the selected cell there.");
+      else if (l) {
+        const g = document.createElement("span");
+        g.innerHTML = D.html[l.g];
+        to.push(` ${l.pv ? "Outlined" : "Selected there"}: `, g, ` (${l.dir === "out" ? "→" : "←"} ${l.label}).`);
+      }
+      say(`Preview: ${p.label}`, where, `, ${p.level} over ${p.base}. Click to open.`, ...to);
+      if (heading) {
+        heading.classList.add("previewing");
+        heading.innerHTML = '<span class="pv-tag">Preview</span> ' + (p.sphere !== null ? P.html[p.sphere] + ' <span class="legend">in</span> ' : "");
+        heading.append(p.label);
+      }
       table.replaceChildren();
       table.classList.add("preview");
       const cap = document.createElement("caption");
       cap.textContent = `Preview of ${p.label}. Columns: ${p.xl}${p.yl ? `; rows: ${p.yl}` : ""}.`;
       table.append(cap);
       const at = new Map(p.cells.map((c) => [c[0] + "," + c[1], c]));
+      const [sx, sy] = l?.pv || [];
       const head = table.createTHead().insertRow();
       head.append(document.createElement("th"));
       const xs = [];
       for (let x = p.range.x[0]; x <= p.range.x[1]; x++) xs.push(x);
-      for (const x of xs) { const th = document.createElement("th"); th.textContent = String(x); head.append(th); }
+      for (const x of xs) { const th = document.createElement("th"); th.textContent = String(x); if (x === sx) th.className = "selected"; head.append(th); }
       const body = table.createTBody();
       for (let y = p.range.y[1]; y >= p.range.y[0]; y--) {
         const tr = body.insertRow();
         const th = document.createElement("th");
         th.textContent = p.yl ? String(y) : "";
+        if (y === sy) th.className = "selected";
         tr.append(th);
         for (const x of xs) {
           const td = tr.insertCell();
           const c = at.get(x + "," + y);
+          if (x === sx && y === sy) td.classList.add("selected");
           if (!c || c.length === 2) {
             td.className = "empty";
             if (c) { const s = document.createElement("span"); s.className = "cell linkonly"; s.textContent = "·"; td.append(s); }
@@ -176,11 +267,13 @@ function initGrid(D) {
     const [xl, yl] = D.modeLabels[s.axes];
     table.replaceChildren();
     table.classList.remove("preview");
+    if (heading?.classList.contains("previewing")) { heading.innerHTML = ownHeading; heading.classList.remove("previewing"); }
     const cap = document.createElement("caption");
     cap.textContent = `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}.`;
     table.append(cap);
     const key = s.level + "|" + s.base;
     const guessed = new Map();
+    const [sx, sy] = sel ? sel.xy[s.axes] : [];
     const head = table.createTHead().insertRow();
     const corner = document.createElement("th");
     corner.scope = "col";
@@ -190,6 +283,7 @@ function initGrid(D) {
       const th = document.createElement("th");
       th.scope = "col";
       th.textContent = String(x);
+      if (x === sx) th.className = "selected";
       head.append(th);
     }
     const body = table.createTBody();
@@ -198,11 +292,13 @@ function initGrid(D) {
       const th = document.createElement("th");
       th.scope = "row";
       th.textContent = yl ? String(y) : "";
+      if (y === sy) th.className = "selected";
       tr.append(th);
       for (const x of xs) {
         const td = tr.insertCell();
         const c = at.get(x + "," + y);
         if (!c) { td.className = "empty"; continue; }
+        if (c === sel) td.classList.add("selected");
         const v = variantFor(c, s);
         const gu = opts.guess && c.g && c.g[key];
         if (gu && (!v || v.st === "open_unknown")) {
@@ -227,9 +323,9 @@ function initGrid(D) {
       return;
     }
     const n = counts(D.cells, D.items, s);
-    const sel = [...st.techs];
-    counter.textContent = sel.length
-      ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${sel.join(" or ")}` +
+    const techs = [...st.techs];
+    counter.textContent = techs.length
+      ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${techs.join(" or ")}` +
         (st.hl === "primary" ? " as a primary technique." : ".")
       : `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
   }
@@ -258,7 +354,8 @@ function initGrid(D) {
       btn.classList.add(linked ? "linkonly" : "nothing");
       btn.textContent = linked ? "·" : "";
       btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here${linked ? "; links to other atlases" : ""}`);
-      btn.addEventListener("click", () => openDrawer(c, null));
+      if (c === sel) btn.setAttribute("aria-current", "true");
+      btn.addEventListener("click", () => { from = null; openDrawer(c, null); });
       return btn;
     }
     btn.dataset.status = v.st;
@@ -275,18 +372,27 @@ function initGrid(D) {
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     btn.append(g);
     btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}`);
-    btn.addEventListener("click", () => openDrawer(c, v));
+    if (c === sel) btn.setAttribute("aria-current", "true");
+    btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
   }
 
   function openFromHash() {
-    const m = location.hash.match(/^#cell=([-0-9._]+)$/);
+    const m = location.hash.match(/^#(cell|sel)=([-0-9._]+)(?:&from=([a-z0-9_]+):([-0-9._]+))?$/);
     if (!m) return;
-    const c = D.cells.find((x) => x.id === m[1]);
-    if (c) openDrawer(c, variantFor(c, st));
+    const c = D.cells.find((x) => x.id === m[2]);
+    if (!c) return;
+    from = m[3] ? { atlas: m[3], id: m[4] } : null;
+    if (m[1] === "cell") openDrawer(c, variantFor(c, st));
+    else { drawer.hidden = true; select(c, false); }
+    // bring the outlined cell into view (the grid scrolls sideways on narrow screens)
+    table.querySelector("td.selected")?.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   function openDrawer(c, v) {
+    if (copyLink) copyLink.textContent = "Copy link";
+    drawer.hidden = false;      // before select(): the atlas buttons then carry the open drawer along
+    select(c, true);
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren();
     const h = document.createElement("h2");
@@ -364,7 +470,7 @@ function initGrid(D) {
       for (const l of c.links) {
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = l.url;
+        a.href = `${linkUrl(l)}&from=${D.atlas}:${c.id}`;     // the console there can switch back to this cell
         a.innerHTML = D.html[l.g];
         li.append(`${l.dir === "out" ? "→" : "←"} ${l.label}${l.base ? ` (over ${l.base})` : ""}: `, a);
         if (l.val !== null) {
@@ -385,9 +491,14 @@ function initGrid(D) {
     mountVotes(body);
   }
 
+  /** Closing the drawer keeps the selection; Escape once more (or opening another cell) moves it. */
   function closeDrawer() {
     drawer.hidden = true;
-    if (location.hash.startsWith("#cell=")) history.replaceState(null, "", location.pathname + location.search);
+    if (sel) {
+      history.replaceState(null, "", location.pathname + location.search + selHash(false));
+      retarget();
+      table.querySelector("td.selected button")?.focus();
+    }
   }
 }
 

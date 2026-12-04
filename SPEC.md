@@ -692,6 +692,38 @@ a locator on every citation), with the same verification levels as results. Show
 number?" (numerology) or "What it means" (interpretation) in the drawer of each cell named in
 `about`, and all together on `/notes/`.
 
+### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
+
+Konrad: a selected cell should stay highlighted, and switching atlas should select the
+corresponding cell there, so that the same place can be compared across atlases. Implemented:
+
+- Clicking a cell selects it: a frame in `--sel` (orange, the complement of the petrol brand colour,
+  light and dark), its row and column numbers in the same colour. The selection lives in the URL:
+  `#cell=<id>` with the drawer open, `#sel=<id>` without. Escape closes the drawer and keeps the
+  selection; Escape again clears it.
+- The atlas buttons of the console then lead to the corresponding cell, with the drawer open if it is
+  open here; hovering one outlines that cell in the preview (dashed) when it is on the previewed page,
+  and the status line names it and the map. No recorded link into that atlas: the button leads to the
+  atlas as before, and the status line says so. No guessing.
+- The corresponding cell is one of the cell's recorded links (`grid-core.js` `correspond`), ranked:
+  the cell this one was reached from (a round trip returns); a map starting from the base shown
+  (real realization over ℝ); stabilization, then complex realization or underlying, then the others
+  (`MAP_RANK`, shared with the wild guesses); the same value; the smallest indices. Over a stable
+  stem this gives the first unstable cell of the stable range ($\pi^s_3\to\pi_8(S^5)$). A map into
+  the target atlas that is evaluated over a base of it opens the target over that base
+  (`?base=C` for complex realization).
+- The reached-from cell travels in the URL as well (`&from=<atlas>:<id>`): the explorer still stores
+  nothing in the browser (§11a, privacy page).
+- Every link to another atlas (console and drawer) opens it over a base: the base the link is
+  evaluated at (`at_base`; a map into this atlas names a base of the other one, stabilization keeps
+  the base), else the only base the map is defined over (real realization: ℝ); a map out of this atlas
+  defined over the base shown here, into an atlas that has it, uses that base. Clicking a cell writes
+  its address (`?base=…#cell=…`); "Copy link" in the drawer copies it without `&from=`.
+- Console previews (UX review, 2026-12-04): a pointer has to rest 250 ms on a button before a preview
+  shows (passing over the console to the grid previews nothing); once one shows, the next button
+  shows at once; keyboard focus at once. While an atlas is previewed the heading reads "Preview"
+  and names that atlas, and the lede is dimmed.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

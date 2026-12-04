@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -61,4 +61,29 @@ test("visibility and counters", () => {
     { shown: 2, hit: 1, itemHit: 1, items: 2 });
   assert.equal(visible(v1, parseState("?verif=checked", D)), false);
   assert.equal(visible(v2, parseState("?status=proved", D)), false);
+});
+
+test("the corresponding cell in another atlas follows the recorded links", () => {
+  const L = (to, id, r, extra = {}) => ({ to, url: `/x/#cell=${id}`, r, val: null, ab: null, ...extra });
+  const id = (l) => l && l.url.split("#cell=")[1];
+  const st = (base) => ({ base });
+  // a motivic cell: complex and real realization land in different classical cells
+  const c = { links: [
+    L("classical_unstable", "1_2", 3, { dir: "out", ab: "R", abs: ["R"] }),
+    L("classical_unstable", "3_6", 1, { dir: "out", ab: "C", abs: ["C", "R", "number_field"] }),
+    L("motivic_stable", "_.3.1", 0, { dir: "out" }),
+  ] };
+  assert.equal(id(correspond(c, null, st("perfect_field"), "classical_unstable")), "3_6");   // map rank: complex first
+  assert.equal(id(correspond(c, null, st("R"), "classical_unstable")), "1_2");               // the map from the base shown
+  assert.equal(id(correspond(c, null, st("R"), "classical_unstable", "3_6")), "3_6");        // a round trip comes back
+  assert.equal(correspond(c, null, st("C"), "etale"), null);                                  // no link, no guess
+  assert.equal(correspond(null, null, st("C"), "etale"), null);
+  // a stable stem: many unstable cells stabilize to it, links unsorted as in the data
+  const stem = { links: [
+    L("classical_unstable", "7_10", 0, { dir: "in", val: 7 }),
+    L("classical_unstable", "4_7", 0, { dir: "in", val: 1 }),
+    L("classical_unstable", "5_8", 0, { dir: "in", val: 7 }),
+  ] };
+  assert.equal(id(correspond(stem, { h: 7 }, st("integral"), "classical_unstable")), "5_8");  // same value, smallest sphere
+  assert.equal(id(correspond(stem, { h: 2 }, st("integral"), "classical_unstable")), "4_7");  // else the smallest indices
 });

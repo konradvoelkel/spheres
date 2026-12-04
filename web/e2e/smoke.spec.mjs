@@ -56,12 +56,15 @@ test("console: hovering an atlas previews it, the guess button only works by hov
   await page.locator('nav.lcars a[data-atlas="motivic_stable"]').hover();
   await expect(grid).toHaveClass(/preview/);
   await expect(grid.locator("caption")).toContainText("Preview of Motivic, stable");
+  await expect(page.locator(".atlas-heading")).toContainText("Preview");             // the heading names the previewed atlas
   await expect(page.locator("#lc-status")).toContainText("Click to open");
-  await page.locator("h1").hover();
+  await page.locator("p.lede").hover();
   await expect(grid).not.toHaveClass(/preview/);
+  await expect(page.locator(".atlas-heading")).toHaveText("Classical, unstable");
   await expect(grid.locator(".cell.guess")).toHaveCount(0);
   const g = page.locator("nav.lcars [data-guess]");
   await g.hover();
+  await expect(grid.locator(".cell.guess").first()).toBeVisible();                // after the 250 ms hover delay
   expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(10);
   await expect(page.locator("#counter")).toContainText("wild guesses, not mathematics");
   await g.click();
@@ -200,5 +203,73 @@ test("expert votes: one per browser, switchable, listed", async ({ page, baseURL
   await page.goto("/votes/doubts/");
   await expect(page.locator("#votelist")).toContainText("e2e doubt");
   expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("a selected cell stays framed, and the console opens the corresponding cell in another atlas", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-unstable/?base=C");
+  await page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]').click();
+  await expect(page).toHaveURL(/\?base=C#cell=3\.2_6\.4$/);
+  await page.keyboard.press("Escape");                                          // closing the drawer keeps the selection
+  await expect(page.locator("#drawer")).toBeHidden();
+  await expect(page).toHaveURL(/#sel=3\.2_6\.4$/);
+  await expect(page.locator("#grid td.selected")).toHaveCount(1);
+  await expect(page.locator("#grid td.selected button")).toContainText("Z/12");
+  await expect(page.locator("#grid td.selected button")).toBeFocused();
+  // complex realization: pi_{6,4}(S^{3,2}) over C -> pi_6(S^3), outlined in the preview, opened on click
+  const cu = page.locator('nav.lcars a[data-atlas="classical_unstable"]');
+  await expect(cu).toHaveAttribute("href", "/classical-unstable/#sel=3_6&from=motivic_unstable:3.2_6.4");
+  await cu.hover();
+  await expect(page.locator("#grid.preview td.selected")).toHaveCount(1);
+  await expect(page.locator("#lc-status")).toContainText("Complex realization");
+  await cu.click();
+  await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /n = 3: Z\/12/);
+  await expect(page.locator("#drawer")).toBeHidden();
+  // and back: the cell it came from, over the base the map starts from
+  await page.locator('nav.lcars a[data-atlas="motivic_unstable"]').click();
+  await expect(page).toHaveURL(/\/motivic-unstable\/s\/3-2\/\?base=C#sel=3\.2_6\.4/);
+  await expect(page.locator("#grid td.selected button")).toContainText("Z/12");
+  // an open drawer travels along; a stable stem goes to the first sphere of the stable range (Freudenthal)
+  await page.goto("/classical-stable/#cell=_.3");
+  await expect(page.locator("#drawer")).toBeVisible();
+  await page.locator('nav.lcars a[data-atlas="classical_unstable"]').click();
+  await expect(page).toHaveURL(/\/classical-unstable\/#cell=5_8&from=classical_stable:_\.3$/);
+  await expect(page.locator("#drawer")).toBeVisible();
+  await expect(page.locator("#grid td.selected button")).toHaveAttribute("aria-label", /n = 5: Z\/24/);
+  // Escape twice: drawer, then selection
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#grid td.selected")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/classical-unstable\/$/);
+  await expect(page.locator('nav.lcars a[data-atlas="classical_stable"]')).toHaveAttribute("href", "/classical-stable/");
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);    // the URL holds it all
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("links to other atlases keep the base, and a cell's link can be copied", async ({ page, context, baseURL }) => {
+  const w = watch(page, baseURL);
+  // a map into this atlas, evaluated over C in the other: pi^s_3 -> pi_{3,1}(1) over C, where it is Z/24
+  await page.goto("/classical-stable/#cell=_.3");
+  const toMot = page.locator("#drawer ul.links a[href^='/motivic-stable/']").first();
+  await expect(toMot).toHaveAttribute("href", /^\/motivic-stable\/\?base=C#cell=_\.3\.1&/);
+  await toMot.click();
+  await expect(page.locator("#drawer")).toContainText("Z/24");
+  await expect(page.locator('nav.lcars button[data-base="C"]')).toHaveAttribute("aria-pressed", "true");
+  // real realization is defined over R only
+  await page.goto("/classical-unstable/#cell=2_3");
+  await expect(page.locator("#drawer ul.links a[href*='#cell=5.3_3.0']")).toHaveAttribute("href", /\?base=R#/);
+  // a map out of this atlas that keeps the base: stabilization over C opens the stable atlas over C
+  await page.goto("/motivic-unstable/s/3-2/?base=C#sel=3.2_2.2");
+  await expect(page.locator('nav.lcars a[data-atlas="motivic_stable"]')).toHaveAttribute("href", /^\/motivic-stable\/\?base=C#sel=/);
+  // clicking a cell writes its address; Copy link copies it without the round-trip note
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/motivic-unstable/?base=C");
+  await page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]').click();
+  await expect(page).toHaveURL(/\/motivic-unstable\/\?base=C#cell=3\.2_6\.4$/);
+  await page.locator("#drawer [data-copy-link]").click();
+  await expect(page.locator("#drawer [data-copy-link]")).toHaveText("Link copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${baseURL}/motivic-unstable/?base=C#cell=3.2_6.4`);
   expect(w.errors).toEqual([]);
 });

@@ -12,6 +12,7 @@
   --conjecture: #6b3fa0;
   --open: #6b7280;
   --hl: #ffe9a8;
+  --sel: #c2410c;
   --radius: 6px;
   color-scheme: light dark;
 }
@@ -29,6 +30,7 @@
     --conjecture: #c8a6f2;
     --open: #a3acb6;
     --hl: #5a4a10;
+    --sel: #fb923c;
   }
 }
 * { box-sizing: border-box; }
@@ -99,6 +101,14 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell.unverified { text-decoration: underline dotted var(--open); }
 .cell.hl { background: var(--hl); }
 .cell.dim, .cell.filtered { opacity: 0.28; }
+/* The selected cell (SPEC §13.8): a frame in the complement of the brand colour, above whatever the cell paints,
+   and its row and column numbers in the same colour; the console outlines the corresponding cell in a preview. */
+table.grid td.selected { position: relative; }
+table.grid td.selected::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--sel); pointer-events: none; }
+table.grid td.selected .cell { font-weight: 650; }
+table.grid th.selected { color: var(--sel); font-weight: 800; }
+table.grid.preview td.selected::after { border-style: dashed; }
+.lg-sel { border: 2px solid var(--sel); padding: 0 0.3rem; }
 #counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
 .legend { color: var(--muted); font-size: 0.85rem; }
 .legend > span.lg { margin-right: 1rem; white-space: nowrap; }
@@ -109,7 +119,7 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 #drawer dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 0.8rem; }
 #drawer dt { color: var(--muted); }
 #drawer dd { margin: 0; overflow-x: auto; }
-#drawer [data-close] { float: right; font: inherit; padding: 0.2rem 0.7rem; }
+#drawer [data-close], #drawer [data-copy-link] { float: right; font: inherit; padding: 0.2rem 0.7rem; margin-left: 0.4rem; }
 
 /* Entry pages */
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; }
@@ -213,6 +223,9 @@ h2.atlas-heading { font-size: 1.4rem; margin-top: 0.4rem; }
 /* previews and guesses in the grid */
 span.cell { cursor: default; }
 table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
+.atlas-heading.previewing { color: var(--muted); }
+.atlas-heading.previewing + .lede { opacity: 0.35; }
+.atlas-heading .pv-tag { font-size: 0.7em; vertical-align: middle; color: var(--brand); border: 2px dashed var(--brand); border-radius: 999px; padding: 0 0.5rem; }
 .cell.guess { color: #a33d33; font-style: italic; background: repeating-linear-gradient(-45deg, rgb(176 68 58 / 0.08) 0 6px, transparent 6px 12px); }
 .cell.guess .glyph { color: #a33d33; font-style: normal; }
 @media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }

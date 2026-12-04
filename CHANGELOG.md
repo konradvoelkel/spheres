@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 (night) — the selected cell is kept and carried across atlases
+
+- Explorer (SPEC §13.8): a clicked cell stays framed (orange, light and dark), with its row and column numbers; the selection lives in the URL (`#cell=` with the drawer, `#sel=` without; Escape closes the drawer, Escape again clears). The console's atlas buttons then open the corresponding cell, chosen from the cell's recorded links (round trip first, then the map from the base shown, stabilization before realizations, same value, smallest indices: $\pi^s_3$ goes to $\pi_8(S^5)$), with the drawer if it is open; hovering outlines that cell in the preview. No link, no correspondence. Nothing stored in the browser: the reached-from cell rides in the URL. Unit test for the ranking, Playwright smoke test for the round trip.
+- From the UX review of staging: links to other atlases (drawer and console) now open them over the right base (`?base=C` for $\pi^s_3\to\pi_{3,1}(\mathbb{1})=\mathbb{Z}/24$ instead of "nothing catalogued" over a perfect field; ℝ for real realization; the base shown here for stabilization); a clicked cell's address is in the URL and "Copy link" in the drawer copies it; console previews wait 250 ms of hovering (no accidental previews on the way to the grid) and the heading says "Preview" with the previewed atlas.
+
 ## 2026-12-04 (night) — interpretation notes: framed manifolds, K3, Arf, exotic spheres
 
 - Four **interpretation** notes (SPEC §13.7), shown under "What it means" in the drawer (numerology stays under "Why this number?") and on `/notes/`: Lie groups with their left-invariant framing as generators of the low stems via Pontryagin–Thom (Freed, *Bordism: Old and New*, Lecture 5); Atiyah's K3 argument for $24\nu=0$ (same lecture); the twisted circle and the Arf invariant in stems 1 and 2, leading to the Kervaire invariant and dimension 126 (Mondal 2025, Isaksen–Wang–Xu); exotic spheres, where the numerators of $\zeta(1-2k)$ give $|\Theta^{bp}_{4k-1}|=28, 992, 8128$ while the denominators give the image of J (Kervaire–Milnor as stated by Isaksen–Wang–Xu, Theorem 1.5). All `citation_checked`; log in `docs/VERIFICATION.md`.
