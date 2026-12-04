@@ -51,7 +51,7 @@ atlases:
     path: c2-stable
     description: $RO(C_2)$-graded stable stems $\pi^{C_2}_{s,w}$, indexed as in Dugger–Isaksen.
     bases: [C2]
-    display: {m_min: -3, m_max: 4, w_min: -6, w_max: 10}
+    display: {m_min: -3, m_max: 7, w_min: -9, w_max: 14}
   - id: etale
     label: Étale ($\ell$-adic)
     kind: etale
@@ -4633,11 +4633,12 @@ tables:
     regime: stable
     status: proved
     statement: >-
-      The groups $\pi^{C_2}_{s,w}$ of the **2-completed** $C_2$-equivariant sphere at the six cells
-      $(s,w)=(12,8),(13,9),(12,9),(13,10),(12,10),(14,10)$, that is stems $12\leq s\leq14$ in coweight $s-w=2,3,4$, read
-      from Guillou–Isaksen's Adams charts. These are not the integral groups: odd torsion is invisible here, and a
-      $\mathbb{Z}$ would appear as $\mathbb{Z}^\wedge_2$. Araki–Iriye's integral values for $s=12,13$ were announced without
-      proof (Dugger–Isaksen, Table 1); their 2-primary parts agree with these.
+      The groups $\pi^{C_2}_{s,w}$ of the **2-completed** $C_2$-equivariant sphere in coweight $-1\leq s-w\leq7$ for
+      stems $s\geq12$ up to weight $w\leq14$, read from Guillou–Isaksen's Adams charts. These are not the integral
+      groups: odd torsion is invisible, and $\mathbb{Z}_2$ (the 2-adic integers) stands where the integral group
+      has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts leave an
+      extension by 2 undecided there. Araki–Iriye's integral values for $s=12,13$ (Dugger–Isaksen, Table 1)
+      were announced without proof and are not compared here.
     sketch: >-
       Guillou and Isaksen compute the $E_\infty$-page of the $C_2$-equivariant Adams spectral sequence, sorted by
       coweight, and say the groups can be read from these charts "in the usual way". The atlas reads them: one copy of
@@ -4653,6 +4654,7 @@ tables:
       - {ref: GuillouIsaksen2024, locator: '§12, p. 52; Theorem 12.6 and Table 12.1 (pp. 54–55)', note: 'h = 2 + ρη, detected by h₀; all hidden ρ-extensions for s < 26, −1 ≤ c ≤ 7'}
       - {ref: GuillouIsaksen2024, locator: 'Theorem 13.1 and Table 13.1 (p. 57); Theorem 13.11 and Table 13.2 (p. 58)', note: 'all hidden h-extensions (s < 26) and η-extensions (sources s < 25); ρ·h = 0 and h·η = 0'}
       - {ref: GuillouIsaksen2024, locator: '§1, p. 2; §2, pp. 6–7', note: 'everything is 2-completed; indexing by stem and coweight'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'the fixed point map π_{s,w} → π_{s−w} is split for s ≥ 2w (Bredon); used for the summands marked in the cell notes'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -4663,13 +4665,135 @@ tables:
         stems ≤ 11.
     added: '2026-12-04'
     cells:
-      - {source: {s: 12, w: 8}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 12'}
-      - {source: {s: 13, w: 9}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 13'}
+      - {source: {s: 12, w: 13}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight -1, stem 12'}
+      - {source: {s: 13, w: 14}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight -1, stem 13'}
+      - {source: {s: 12, w: 12}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: '2-completed; Figure 14.5, coweight 0, stem 12; the $\mathbb{Z}$ of Bredon–Landweber, 2-completed'}
+      - {source: {s: 13, w: 13}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: '2-completed; Figure 14.5, coweight 0, stem 13; the $\mathbb{Z}$ of Bredon–Landweber, 2-completed'}
+      - {source: {s: 14, w: 14}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z_2 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 0, stem 14; the $\mathbb{Z}$ of Bredon–Landweber, 2-completed'}
+      - {source: {s: 12, w: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: '2-completed; Figure 14.5, coweight 1, stem 12'}
+      - {source: {s: 13, w: 12}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: '2-completed; Figure 14.5, coweight 1, stem 13'}
+      - {source: {s: 14, w: 13}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 1, stem 14'}
+      - {source: {s: 15, w: 14}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/32 + Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 1, stem 15'}
+      - {source: {s: 12, w: 10}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 2, stem 12'}
+      - {source: {s: 13, w: 11}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 2, stem 13'}
+      - {source: {s: 14, w: 12}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 2, stem 14'}
+      - {source: {s: 15, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 2, stem 15'}
+      - {source: {s: 16, w: 14}, value: {latex: '\mathbb{Z}/4', plain: 'Z/4'}, note: '2-completed; Figure 14.5, coweight 2, stem 16'}
       - {source: {s: 12, w: 9}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}, note: '2-completed; Figure 14.5, coweight 3, stem 12'}
       - {source: {s: 13, w: 10}, value: {latex: '\mathbb{Z}/8', plain: 'Z/8'}, note: '2-completed; Figure 14.5, coweight 3, stem 13'}
-      - {source: {s: 12, w: 10}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 2, stem 12'}
+      - {source: {s: 14, w: 11}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 3, stem 14'}
+      - {source: {s: 16, w: 13}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 3, stem 16'}
+      - {source: {s: 17, w: 14}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 3, stem 17'}
+      - {source: {s: 12, w: 8}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 12'}
+      - {source: {s: 13, w: 9}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 4, stem 13'}
       - {source: {s: 14, w: 10}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 4, stem 14'}
+      - {source: {s: 15, w: 11}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 4, stem 15'}
+      - {source: {s: 17, w: 13}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 4, stem 17'}
+      - {source: {s: 18, w: 14}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: 'Z/8 + Z/4'}, note: '2-completed; Figure 14.5, coweight 4, stem 18'}
+      - {source: {s: 12, w: 7}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 5, stem 12'}
+      - {source: {s: 13, w: 8}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 5, stem 13'}
+      - {source: {s: 14, w: 9}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 5, stem 14'}
+      - {source: {s: 15, w: 10}, value: {latex: '\mathbb{Z}/32', plain: 'Z/32'}, note: '2-completed; Figure 14.5, coweight 5, stem 15'}
+      - {source: {s: 16, w: 11}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, note: '2-completed; Figure 14.5, coweight 5, stem 16'}
+      - {source: {s: 18, w: 13}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}, note: '2-completed; Figure 14.5, coweight 5, stem 18'}
+      - {source: {s: 19, w: 14}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/8 + (Z/2)^3'}, note: '2-completed; Figure 14.5, coweight 5, stem 19'}
+      - {source: {s: 12, w: 6}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 6, stem 12; one $\mathbb{Z}/2$ is $\pi^s_6$, split off by the fixed point map (ρ-periodic class $h_3^2$)'}
+      - {source: {s: 13, w: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 6, stem 13; one $\mathbb{Z}/2$ is ρ-periodic (the ρ-multiples of $h_3^2$)'}
+      - {source: {s: 14, w: 8}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}, note: '2-completed; Figure 14.5, coweight 6, stem 14'}
+      - {source: {s: 15, w: 9}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: '2-completed; Figure 14.5, coweight 6, stem 15'}
+      - {source: {s: 16, w: 10}, value: {latex: '0', plain: '0'}, note: '2-completed; Figure 14.5, coweight 6, stem 16'}
+      - {source: {s: 17, w: 11}, value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}, note: '2-completed; Figure 14.5, coweight 6, stem 17'}
+      - {source: {s: 18, w: 12}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/4 + (Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 6, stem 18'}
+      - {source: {s: 19, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: '2-completed; Figure 14.5, coweight 6, stem 19'}
+      - {source: {s: 20, w: 14}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/2'}, note: '2-completed; Figure 14.5, coweight 6, stem 20'}
+      - {source: {s: 12, w: 5}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}, note: '2-completed; Figure 14.5, coweight 7, stem 12; one $\mathbb{Z}/16$ is $\pi^s_7$ 2-completed, split off by the fixed point map (ρ-periodic classes)'}
+      - {source: {s: 13, w: 6}, value: {latex: '(\mathbb{Z}/16)^{2}', plain: '(Z/16)^2'}, note: '2-completed; Figure 14.5, coweight 7, stem 13; one $\mathbb{Z}/16$ is $\pi^s_7$ 2-completed, split off by the fixed point map (ρ-periodic classes)'}
+      - {source: {s: 14, w: 7}, value: {latex: '(\mathbb{Z}/16)^{2}\oplus\mathbb{Z}/2', plain: '(Z/16)^2 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 14; one $\mathbb{Z}/16$ is $\pi^s_7$ 2-completed, split off by the fixed point map (ρ-periodic classes)'}
+      - {source: {s: 16, w: 9}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/8 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 16; includes the ρ-multiple of the ρ-periodic class in degree (17, 4, 7)'}
+      - {source: {s: 17, w: 10}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 17'}
+      - {source: {s: 18, w: 11}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 18'}
+      - {source: {s: 19, w: 12}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4', plain: 'Z/32 + Z/4'}, note: '2-completed; Figure 14.5, coweight 7, stem 19'}
+      - {source: {s: 20, w: 13}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 20'}
+      - {source: {s: 21, w: 14}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/4 + Z/2'}, note: '2-completed; Figure 14.5, coweight 7, stem 21'}
     localization: {kind: completion, at: 2}
+  - id: araki_iriye_wide_stems
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{s,w}$ for $-2\leq s\leq11$ in Milnor–Witt degree $5\leq s-w\leq7$, and for $8\leq s\leq11$ in weight
+      $11\leq w\leq14$ (degrees $-3\leq s-w\leq0$): the part of Dugger–Isaksen's Table 1, which summarizes Araki–Iriye,
+      that lies outside `araki_iriye_low_stems` and `araki_iriye_more_stems`. $\pi^s_k$ marks a summand split off by the
+      fixed point map; groups are not completed. The stems $s=12,13$ of the same table are not entered: Araki–Iriye
+      announced them without proof.
+    techniques: []
+    citations:
+      - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
+      - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, pp. 1–2)', note: 'π_{p,q} = [S^{p,q}, S^{0,0}], computed by Araki–Iriye for p ≤ 13, p = 12 and 13 announced without proof'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read off the rendered page (600 dpi); Araki–Iriye not read
+    added: '2026-12-04'
+    cells:
+      - {source: {s: -2, w: -9}, value: {latex: '\pi^s_{7}', plain: 'pi^s_7'}}
+      - {source: {s: -1, w: -8}, value: {latex: '\pi^s_{7}', plain: 'pi^s_7'}}
+      - {source: {s: 0, w: -7}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{7}', plain: 'Z/2 + pi^s_7'}}
+      - {source: {s: 1, w: -6}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{7}', plain: 'Z/4 + pi^s_7'}}
+      - {source: {s: 2, w: -5}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{7}', plain: 'Z/8 + pi^s_7'}}
+      - {source: {s: 3, w: -4}, value: {latex: '\mathbb{Z}/48\oplus\mathbb{Z}/4\oplus\pi^s_{7}', plain: 'Z/48 + Z/4 + pi^s_7'}}
+      - {source: {s: 4, w: -3}, value: {latex: '\mathbb{Z}/16\oplus\pi^s_{7}', plain: 'Z/16 + pi^s_7'}}
+      - {source: {s: 5, w: -2}, value: {latex: '\mathbb{Z}/16\oplus\pi^s_{7}', plain: 'Z/16 + pi^s_7'}}
+      - {source: {s: 6, w: -1}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\pi^s_{7}', plain: 'Z/16 + Z/2 + pi^s_7'}}
+      - {source: {s: 7, w: 0}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\pi^s_{7}', plain: 'Z/240 + Z/16 + Z/2 + pi^s_7'}}
+      - {source: {s: 8, w: 1}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\pi^s_{7}', plain: 'Z/16 + Z/2 + pi^s_7'}}
+      - {source: {s: 9, w: 2}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\pi^s_{7}', plain: 'Z/16 + Z/2 + pi^s_7'}}
+      - {source: {s: 10, w: 3}, value: {latex: '\mathbb{Z}/16\oplus\pi^s_{7}', plain: 'Z/16 + pi^s_7'}}
+      - {source: {s: 11, w: 4}, value: {latex: '\mathbb{Z}/2016\oplus\mathbb{Z}/4\oplus\pi^s_{7}', plain: 'Z/2016 + Z/4 + pi^s_7'}}
+      - {source: {s: -2, w: -8}, value: {latex: '\pi^s_{6}', plain: 'pi^s_6'}}
+      - {source: {s: -1, w: -7}, value: {latex: '\pi^s_{6}', plain: 'pi^s_6'}}
+      - {source: {s: 0, w: -6}, value: {latex: '\mathbb{Z}\oplus\pi^s_{6}', plain: 'Z + pi^s_6'}}
+      - {source: {s: 1, w: -5}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{6}', plain: 'Z/2 + pi^s_6'}}
+      - {source: {s: 2, w: -4}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{6}', plain: '(Z/2)^2 + pi^s_6'}}
+      - {source: {s: 3, w: -3}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{6}', plain: '(Z/2)^2 + pi^s_6'}}
+      - {source: {s: 4, w: -2}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{6}', plain: 'Z/2 + pi^s_6'}}
+      - {source: {s: 5, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{6}', plain: 'Z/2 + pi^s_6'}}
+      - {source: {s: 6, w: 0}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{6}', plain: '(Z/2)^2 + pi^s_6'}}
+      - {source: {s: 7, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{6}', plain: 'Z/2 + pi^s_6'}}
+      - {source: {s: 8, w: 2}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{6}', plain: 'Z/4 + pi^s_6'}}
+      - {source: {s: 9, w: 3}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\pi^s_{6}', plain: 'Z/4 + Z/2 + pi^s_6'}}
+      - {source: {s: 10, w: 4}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}\oplus\pi^s_{6}', plain: 'Z/6 + (Z/2)^2 + pi^s_6'}}
+      - {source: {s: 11, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{6}', plain: '(Z/2)^2 + pi^s_6'}}
+      - {source: {s: -2, w: -7}, value: {latex: '\pi^s_{5}', plain: 'pi^s_5'}}
+      - {source: {s: -1, w: -6}, value: {latex: '\pi^s_{5}', plain: 'pi^s_5'}}
+      - {source: {s: 0, w: -5}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{5}', plain: 'Z/2 + pi^s_5'}}
+      - {source: {s: 1, w: -4}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{5}', plain: '(Z/2)^2 + pi^s_5'}}
+      - {source: {s: 2, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{5}', plain: 'Z/2 + pi^s_5'}}
+      - {source: {s: 3, w: -2}, value: {latex: '\mathbb{Z}/12\oplus\pi^s_{5}', plain: 'Z/12 + pi^s_5'}}
+      - {source: {s: 4, w: -1}, value: {latex: '\pi^s_{5}', plain: 'pi^s_5'}}
+      - {source: {s: 5, w: 0}, value: {latex: '\pi^s_{5}', plain: 'pi^s_5'}}
+      - {source: {s: 6, w: 1}, value: {latex: '\pi^s_{5}', plain: 'pi^s_5'}}
+      - {source: {s: 7, w: 2}, value: {latex: '\mathbb{Z}/240\oplus\pi^s_{5}', plain: 'Z/240 + pi^s_5'}}
+      - {source: {s: 8, w: 3}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\pi^s_{5}', plain: '(Z/2)^3 + pi^s_5'}}
+      - {source: {s: 9, w: 4}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\pi^s_{5}', plain: '(Z/2)^5 + pi^s_5'}}
+      - {source: {s: 10, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{5}', plain: '(Z/2)^2 + pi^s_5'}}
+      - {source: {s: 11, w: 6}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+      - {source: {s: 11, w: 11}, value: {latex: '\mathbb{Z}', plain: 'Z'}}
+      - {source: {s: 10, w: 11}, value: {latex: '0', plain: '0'}}
+      - {source: {s: 11, w: 12}, value: {latex: '\mathbb{Z}/252', plain: 'Z/252'}}
+      - {source: {s: 9, w: 11}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/8 + Z/4 + Z/2'}}
+      - {source: {s: 10, w: 12}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/24 + (Z/2)^3'}}
+      - {source: {s: 11, w: 13}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/16 + (Z/2)^2'}}
+      - {source: {s: 8, w: 11}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
+      - {source: {s: 9, w: 12}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
+      - {source: {s: 10, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
+      - {source: {s: 11, w: 14}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

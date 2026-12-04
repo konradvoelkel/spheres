@@ -34,6 +34,9 @@
 - Guillou–Isaksen, *$C_2$-equivariant stable stems* (arXiv 2404.14627v1): the last six empty cells of the $C_2$ stable grid,
   $(s,w)=(12,8),(13,9),(12,9),(13,10),(12,10),(14,10)$, as groups of the **2-completed** sphere (Konrad's decision of
   2026-12-04: 2-complete values enter with a note), read from the paper's Adams $E_\infty$ charts; the grid is full.
+- The $C_2$ stable grid widened to Milnor–Witt degree $-3\le s-w\le7$ and weight $-9\le w\le14$ (264 cells), filled with the rest
+  of Dugger–Isaksen's Table 1 after Araki–Iriye (52 integral values, table `araki_iriye_wide_stems`) and with Guillou–Isaksen's
+  groups of the 2-completed sphere in stems $12\le s\le21$ (`gi_c2_stable_stems`, now 50 cells, marked 2-completed); 5 cells stay open.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

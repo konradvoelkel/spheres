@@ -1031,4 +1031,524 @@ theorem araki_iriye_more_stems.sm2_wm6 :
   sorry
 -- ATLAS-STUB-END: araki_iriye_more_stems.sm2_wm6
 
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm5  sha256:a59ba8ff681c217a
+/-- Atlas table cell `araki_iriye_wide_stems.s0_wm5`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s0_wm5 :
+    Nonempty (C2StablePi 0 (-5) ≃+ ZMod 2 × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm6  sha256:c12c81279b3c4257
+/-- Atlas table cell `araki_iriye_wide_stems.s0_wm6`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s0_wm6 :
+    Nonempty (C2StablePi 0 (-6) ≃+ ℤ × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s0_wm7  sha256:45e9b65152739add
+/-- Atlas table cell `araki_iriye_wide_stems.s0_wm7`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s0_wm7 :
+    Nonempty (C2StablePi 0 (-7) ≃+ ZMod 2 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s0_wm7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w11  sha256:7b10c5597fd77403
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w11`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w11 :
+    Nonempty (C2StablePi 10 11 ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w11
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w12  sha256:57ea5d35ed8ddbb3
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w12`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/24 + (Z/2)^3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w12 :
+    Nonempty (C2StablePi 10 12 ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w12
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w13  sha256:daa4c6f3cad781e7
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w13`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w13 :
+    Nonempty (C2StablePi 10 13 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w13
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w3  sha256:aa5ee0f33bd9b83d
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w3 :
+    Nonempty (C2StablePi 10 3 ≃+ ZMod 16 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w4  sha256:af883fb6a07c898c
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/6 + (Z/2)^2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w4 :
+    Nonempty (C2StablePi 10 4 ≃+ ZMod 6 × (ZMod 2 × ZMod 2) × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s10_w5  sha256:dddb4cabf1de5ff7
+/-- Atlas table cell `araki_iriye_wide_stems.s10_w5`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s10_w5 :
+    Nonempty (C2StablePi 10 5 ≃+ (ZMod 2 × ZMod 2) × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s10_w5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w11  sha256:d0dd5c7abcdc29c1
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w11`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w11 :
+    Nonempty (C2StablePi 11 11 ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w11
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w12  sha256:c5b95a2c0943ed26
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w12`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/252. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w12 :
+    Nonempty (C2StablePi 11 12 ≃+ ZMod 252) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w12
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w13  sha256:ec1a8023ed7ffeb8
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w13`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + (Z/2)^2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w13 :
+    Nonempty (C2StablePi 11 13 ≃+ ZMod 16 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w13
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w14  sha256:bd5fb152cc4bada0
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w14`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w14 :
+    Nonempty (C2StablePi 11 14 ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w14
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w4  sha256:70c19d2f8977e507
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2016 + Z/4 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w4 :
+    Nonempty (C2StablePi 11 4 ≃+ ZMod 2016 × ZMod 4 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w5  sha256:fa319d3b7a9df4fa
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w5`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w5 :
+    Nonempty (C2StablePi 11 5 ≃+ (ZMod 2 × ZMod 2) × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s11_w6  sha256:9245e8b46b8c0255
+/-- Atlas table cell `araki_iriye_wide_stems.s11_w6`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/504. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s11_w6 :
+    Nonempty (C2StablePi 11 6 ≃+ ZMod 504) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s11_w6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s1_wm4  sha256:33ceb2c7a75c7595
+/-- Atlas table cell `araki_iriye_wide_stems.s1_wm4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s1_wm4 :
+    Nonempty (C2StablePi 1 (-4) ≃+ (ZMod 2 × ZMod 2) × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s1_wm4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s1_wm5  sha256:1fabec152c173b7d
+/-- Atlas table cell `araki_iriye_wide_stems.s1_wm5`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s1_wm5 :
+    Nonempty (C2StablePi 1 (-5) ≃+ ZMod 2 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s1_wm5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s1_wm6  sha256:26343e463dd6a426
+/-- Atlas table cell `araki_iriye_wide_stems.s1_wm6`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s1_wm6 :
+    Nonempty (C2StablePi 1 (-6) ≃+ ZMod 4 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s1_wm6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s2_wm3  sha256:74fd4ff051111dc7
+/-- Atlas table cell `araki_iriye_wide_stems.s2_wm3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s2_wm3 :
+    Nonempty (C2StablePi 2 (-3) ≃+ ZMod 2 × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s2_wm3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s2_wm4  sha256:f30dc4aa1858e628
+/-- Atlas table cell `araki_iriye_wide_stems.s2_wm4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s2_wm4 :
+    Nonempty (C2StablePi 2 (-4) ≃+ (ZMod 2 × ZMod 2) × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s2_wm4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s2_wm5  sha256:75e150beb489721b
+/-- Atlas table cell `araki_iriye_wide_stems.s2_wm5`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s2_wm5 :
+    Nonempty (C2StablePi 2 (-5) ≃+ ZMod 8 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s2_wm5
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s3_wm2  sha256:66aa859ac76eba92
+/-- Atlas table cell `araki_iriye_wide_stems.s3_wm2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/12 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s3_wm2 :
+    Nonempty (C2StablePi 3 (-2) ≃+ ZMod 12 × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s3_wm2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s3_wm3  sha256:282639c433cc3d7a
+/-- Atlas table cell `araki_iriye_wide_stems.s3_wm3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s3_wm3 :
+    Nonempty (C2StablePi 3 (-3) ≃+ (ZMod 2 × ZMod 2) × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s3_wm3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s3_wm4  sha256:23c249572e8f94c9
+/-- Atlas table cell `araki_iriye_wide_stems.s3_wm4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/48 + Z/4 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s3_wm4 :
+    Nonempty (C2StablePi 3 (-4) ≃+ ZMod 48 × ZMod 4 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s3_wm4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s4_wm1  sha256:2ec640e86b3f7140
+/-- Atlas table cell `araki_iriye_wide_stems.s4_wm1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s4_wm1 :
+    Nonempty (C2StablePi 4 (-1) ≃+ StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s4_wm1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s4_wm2  sha256:2e3530cea0521e95
+/-- Atlas table cell `araki_iriye_wide_stems.s4_wm2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s4_wm2 :
+    Nonempty (C2StablePi 4 (-2) ≃+ ZMod 2 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s4_wm2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s4_wm3  sha256:d50a8907fd1d9206
+/-- Atlas table cell `araki_iriye_wide_stems.s4_wm3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s4_wm3 :
+    Nonempty (C2StablePi 4 (-3) ≃+ ZMod 16 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s4_wm3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s5_w0  sha256:6cbdb72973a8b1cb
+/-- Atlas table cell `araki_iriye_wide_stems.s5_w0`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s5_w0 :
+    Nonempty (C2StablePi 5 0 ≃+ StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s5_w0
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s5_wm1  sha256:5727ee163115e9ff
+/-- Atlas table cell `araki_iriye_wide_stems.s5_wm1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s5_wm1 :
+    Nonempty (C2StablePi 5 (-1) ≃+ ZMod 2 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s5_wm1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s5_wm2  sha256:6a6bea6448e0a7ba
+/-- Atlas table cell `araki_iriye_wide_stems.s5_wm2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s5_wm2 :
+    Nonempty (C2StablePi 5 (-2) ≃+ ZMod 16 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s5_wm2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s6_w0  sha256:202672591f7024a3
+/-- Atlas table cell `araki_iriye_wide_stems.s6_w0`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s6_w0 :
+    Nonempty (C2StablePi 6 0 ≃+ (ZMod 2 × ZMod 2) × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s6_w0
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s6_w1  sha256:547f76edacc79370
+/-- Atlas table cell `araki_iriye_wide_stems.s6_w1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s6_w1 :
+    Nonempty (C2StablePi 6 1 ≃+ StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s6_w1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s6_wm1  sha256:cac52992bda3e1a9
+/-- Atlas table cell `araki_iriye_wide_stems.s6_wm1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s6_wm1 :
+    Nonempty (C2StablePi 6 (-1) ≃+ ZMod 16 × ZMod 2 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s6_wm1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s7_w0  sha256:1b11995e1d90b85b
+/-- Atlas table cell `araki_iriye_wide_stems.s7_w0`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/240 + Z/16 + Z/2 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s7_w0 :
+    Nonempty (C2StablePi 7 0 ≃+ ZMod 240 × ZMod 16 × ZMod 2 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s7_w0
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s7_w1  sha256:edb422979ad08547
+/-- Atlas table cell `araki_iriye_wide_stems.s7_w1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s7_w1 :
+    Nonempty (C2StablePi 7 1 ≃+ ZMod 2 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s7_w1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s7_w2  sha256:d9c23488b5783965
+/-- Atlas table cell `araki_iriye_wide_stems.s7_w2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/240 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s7_w2 :
+    Nonempty (C2StablePi 7 2 ≃+ ZMod 240 × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s7_w2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s8_w1  sha256:4cec69050e0f1771
+/-- Atlas table cell `araki_iriye_wide_stems.s8_w1`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s8_w1 :
+    Nonempty (C2StablePi 8 1 ≃+ ZMod 16 × ZMod 2 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s8_w1
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s8_w11  sha256:4e6c5879e3c528bc
+/-- Atlas table cell `araki_iriye_wide_stems.s8_w11`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s8_w11 :
+    Nonempty (C2StablePi 8 11 ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s8_w11
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s8_w2  sha256:2c27e798b1f7041f
+/-- Atlas table cell `araki_iriye_wide_stems.s8_w2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s8_w2 :
+    Nonempty (C2StablePi 8 2 ≃+ ZMod 4 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s8_w2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s8_w3  sha256:30a7844e4e71807b
+/-- Atlas table cell `araki_iriye_wide_stems.s8_w3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^3 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s8_w3 :
+    Nonempty (C2StablePi 8 3 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s8_w3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s9_w11  sha256:96c6ac6cd37be39b
+/-- Atlas table cell `araki_iriye_wide_stems.s9_w11`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/8 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s9_w11 :
+    Nonempty (C2StablePi 9 11 ≃+ ZMod 8 × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s9_w11
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s9_w12  sha256:01437d88264a3c18
+/-- Atlas table cell `araki_iriye_wide_stems.s9_w12`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s9_w12 :
+    Nonempty (C2StablePi 9 12 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s9_w12
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s9_w2  sha256:29f55777030ae447
+/-- Atlas table cell `araki_iriye_wide_stems.s9_w2`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2 + pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s9_w2 :
+    Nonempty (C2StablePi 9 2 ≃+ ZMod 16 × ZMod 2 × StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s9_w2
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s9_w3  sha256:c9bf9464b669392e
+/-- Atlas table cell `araki_iriye_wide_stems.s9_w3`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/4 + Z/2 + pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s9_w3 :
+    Nonempty (C2StablePi 9 3 ≃+ ZMod 4 × ZMod 2 × StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s9_w3
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.s9_w4  sha256:d2e84e8dc6060370
+/-- Atlas table cell `araki_iriye_wide_stems.s9_w4`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: (Z/2)^5 + pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.s9_w4 :
+    Nonempty (C2StablePi 9 4 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.s9_w4
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm1_wm6  sha256:55a6e30d55b97cfe
+/-- Atlas table cell `araki_iriye_wide_stems.sm1_wm6`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm1_wm6 :
+    Nonempty (C2StablePi (-1) (-6) ≃+ StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm6
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm1_wm7  sha256:8b6ba0efd21bc143
+/-- Atlas table cell `araki_iriye_wide_stems.sm1_wm7`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm1_wm7 :
+    Nonempty (C2StablePi (-1) (-7) ≃+ StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm1_wm8  sha256:d03446823dc5f50c
+/-- Atlas table cell `araki_iriye_wide_stems.sm1_wm8`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm1_wm8 :
+    Nonempty (C2StablePi (-1) (-8) ≃+ StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm1_wm8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm7  sha256:0ec7a852e38ce6c4
+/-- Atlas table cell `araki_iriye_wide_stems.sm2_wm7`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_5. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm2_wm7 :
+    Nonempty (C2StablePi (-2) (-7) ≃+ StableStem 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm7
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm8  sha256:f2ad814b22a8df81
+/-- Atlas table cell `araki_iriye_wide_stems.sm2_wm8`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_6. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm2_wm8 :
+    Nonempty (C2StablePi (-2) (-8) ≃+ StableStem 6) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm8
+
+-- ATLAS-STUB-BEGIN: araki_iriye_wide_stems.sm2_wm9  sha256:701338aa1919ca8b
+/-- Atlas table cell `araki_iriye_wide_stems.sm2_wm9`: $C_2$-equivariant stable stems in the wider grid, after Araki–Iriye.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: pi^s_7. See https://spheres.konradvoelkel.com/c2-stable/t/araki_iriye_wide_stems/ -/
+theorem araki_iriye_wide_stems.sm2_wm9 :
+    Nonempty (C2StablePi (-2) (-9) ≃+ StableStem 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: araki_iriye_wide_stems.sm2_wm9
+
 end MotivicAtlas.C2Stable

@@ -945,3 +945,30 @@ Bredon and Landweber (Theorems 3.9, 3.10, Proposition 3.11, quoted, not proved t
 η-periodic groups (Proposition 8.1; no η-periodic atlas); the Mahowald invariant of $8\sigma$ (§1, an element); Conjecture 7.14
 (about Bockstein differentials); the computations in coweights $-9$ to $-2$ (Figure 14.4), which repeat Araki–Iriye's values
 already in the atlas.
+
+## Log, 2026-12-04 (Claude, the wider $C_2$ stable grid, lane D)
+
+Dugger–Isaksen read as arXiv 1603.09305v1, Table 1 (p. 10) rendered at 600 dpi and read column by column; Guillou–Isaksen as
+arXiv 2404.14627v1, as in the previous log section (Figure 14.5 from the PDF's vector data and at 300 dpi). Indices: Table 1's
+column is the stem $s$, its row the Milnor–Witt degree $s-w$, so column $s$, row $m$ is $\pi^{C_2}_{s,s-m}$; Guillou–Isaksen's
+coweight $c$ is $s-w$, so their $(s,c)$ is the atlas's $(s,s-c)$. The two readings agree wherever they overlap ($0\le s\le11$,
+$-1\le s-w\le7$: Guillou–Isaksen's 2-completed group is the 2-primary part of Araki–Iriye's integral one at every cell).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Dugger–Isaksen (arXiv 1603.09305v1) | Table 1 (p. 10), rows $5$–$7$, columns $-2$–$11$; columns $8$–$11$, rows $-3$–$0$ (weight $11$–$14$) | the 52 values of `araki_iriye_wide_stems` (notation as in §5, p. 9) | `araki_iriye_wide_stems` |
+| Guillou–Isaksen (arXiv 2404.14627v1) | Figure 14.5 (pp. 91–99), coweights $-1$–$7$, stems $12$–$21$ | the dots, lines and arrows from which the 50 values of `gi_c2_stable_stems` are read (method in the table's sketch) | `gi_c2_stable_stems` |
+| GI v1 | §14.5, item (7) (p. 64) | "Horizontal arrows indicate infinite sequences of multiplications by ρ": a ρ-periodic class contributes its ρ-multiples in the lower stems of the same coweight | `gi_c2_stable_stems` (coweights 0, 6, 7) |
+| Dugger–Isaksen | §1.2 (v1, p. 2) | the fixed point map $\pi_{s,w}\to\pi_{s-w}$ is split for $s\ge2w$ (Bredon) | cell notes of $(12,6),(12,5),(13,6),(14,7)$ |
+
+The atlas's own steps (recorded in the table's sketch and cell notes): the reading of each group from the chart with
+$2=h-\rho\eta$; in coweight $0$ the ρ-multiples of the classes $\eta^k$ (arrows at every $(k,k)$) continue each chain of
+2-multiplications without end, which gives $\mathbb{Z}^\wedge_2$ at $(12,12),(13,13),(14,14)$; in coweight $7$ the four
+ρ-periodic families starting in stems $14$–$17$ give the 2-completed $\pi^s_7=\mathbb{Z}/16$ below stem $14$ and one class each
+above. Where $h x$ and $\rho\eta x$ are detected by the same dot and a dot of higher filtration exists, the extension is left
+undecided and the cell open: $(15,12)$, $(16,12)$, $(17,12)$, $(15,8)$; where no dot of higher filtration exists ($(14,8)$, $(18,12)$)
+$2x=0$.
+
+Not entered from Dugger–Isaksen: the columns $s=12,13$ of Table 1 (announced without proof by Araki–Iriye), including $(12,14)$,
+which stays open. Not entered from Guillou–Isaksen: the cells of weight $w>14$ (outside the widened grid; stems up to 25,
+coweight up to 7), the four undecided cells above, and the items listed under the previous log section.
