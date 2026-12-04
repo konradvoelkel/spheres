@@ -63,6 +63,9 @@
 - Morel, *$\mathbb{A}^1$-algebraic topology over a field* (Remark 5.42): the contractions $\pi_{1+b,b}(S^{1+i,i})$, $i\geq3$,
   $b\geq1$, of the unknown fundamental sheaf of $S^1\wedge\mathbb{G}_m^{\wedge i}$ are open; each maps onto $\KMW_{i-b}$
   (`pi1_s1_gm_contractions_open`, 45 cells).
+- Asok–Bachmann–Hopkins (arXiv 2306.04631v3, Theorem 7.2.2(3)) carried along simplicial suspension (Asok–Wickelgren–Williams,
+  Theorem 3.2.1): over a field of characteristic $0$ the first Milnor–Witt stem of $S^{s+d,d}$, $s\geq4$, $d\geq2$, is an extension
+  of $\GWsh^{d-r}_{d+1-r}$ by $\KM_{d+2-r}/24$ for $d-3\leq r\leq d+2$ (`abh_first_stem_suspended`, 137 cells).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

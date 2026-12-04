@@ -634,3 +634,32 @@ taken from ABH 2.1.10, which states it.
 
 Not entered from Morel (Remark 5.42): the cases $i\leq2$ (already in the atlas through the Morel line); the general statement
 for $n\geq2$ (Theorem 5.40, already `morel_line`). No later value for $i\geq3$ was found in the sources read for this package.
+
+## Log, 2026-12-04 (Claude, Asok–Bachmann–Hopkins with Asok–Wickelgren–Williams: the first stem of $S^{s+d,d}$, $s\geq4$, lane E)
+
+Read as ABH arXiv 2306.04631v3 (23 Jan 2026), page 70, and AWW arXiv 1507.05152v2 (20 Aug 2016), pages 23–24. ABH write
+$S^{p,q}$ as the atlas does; $\pi_{4+r,r}(S^{3+d,d})$ is the first Milnor–Witt stem ($m=1$) of $S^{3+d,d}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Bachmann–Hopkins (arXiv 2306.04631v3) | Theorem 7.2.2(3) (p. 70) | $k$ of characteristic $0$, $d\geq2$: exact $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, the right map onto for $r\geq d-3$ | `abh_first_stem_suspended` |
+| Asok–Wickelgren–Williams (arXiv 1507.05152v2) | Theorem 3.2.1 and Remark 3.2.3 (pp. 23–24) | for $X$ $\mathbb{A}^1$-$(n-1)$-connected, $n\geq2$, the simplicial EHP sequence $\pi_q(X)\to\pi_{q+1}(\Sigma X)\to\pi_{q+1}(\Sigma X^{\wedge2})\to\pi_{q-1}(X)$; $J(X^{\wedge2})$ is $\mathbb{A}^1$-$(2n-1)$-connected | `abh_first_stem_suspended` |
+
+The atlas's own steps: $X=S^{n+d,d}$ is $\mathbb{A}^1$-$(n-1)$-connected, so by the EHP sequence the simplicial suspension
+$\pi_i(X)\to\pi_{i+1}(\Sigma X)$ is an isomorphism for $i\leq2n-2$; the first stem is $i=n+1$, inside for $n\geq3$; contracting
+$r$ times keeps it an isomorphism (exactness of contraction, ABH 2.1.10). Iterating from $n=3$ carries Theorem 7.2.2(3) to every
+$s\geq4$, as AWW do for $d=3$ in the proof of their Theorem 5.2.5. Index check: $S^{3+d,d}$ suspended $s-3$ times is $S^{s+d,d}$,
+the cell $\pi_{4+r,r}$ becomes $\pi_{s+1+r,r}$, $m=(s+1)-s=1$. Only $r\geq d-3$ (onto, so short exact) and $r\leq d+2$ (where
+$\KM_{d+2-r}$ has non-negative weight) are entered.
+
+Cross-checks on the scratch bundle (all cells where another candidate exists, 88): the family agrees with
+`aww_first_stem_s_j_3` ($d=3$, $r=0$) and with `abh_first_stem_punctured` on $S^{2d-1,d}$ ($s=d-1\geq4$) verbatim. At $r=d+2$
+it gives $\KM_0/24\mathbin{.}\GWsh^{-2}_{-1}$ against $\mathbb{Z}/24$ of `aww_z24_line`, consistent since
+$\GWsh^{-2}_{-1}=\W^{-1}=0$. Where E-01 transports the stable first stem it gives
+$\KM_1/24\mathbin{.}\GWsh^{-1}_0$ against $\mathbb{Z}/2\oplus\KM_1/24$ ($\mathrm{GW}^{[3]}_0(k)=\mathbb{Z}/2$) and
+$\KM_2/24\mathbin{.}\GWsh^{0}_1$ against $\KM_2/24\oplus\mathbb{Z}/2\oplus\KM_1/2$ ($\mathrm{KO}_1(k)=\mathbb{Z}/2\oplus k^\times/2$):
+consistent, the stable side also shows the extension splitting on sections. These identifications of Grothendieck–Witt groups
+of a field are the atlas's (standard) steps; no disagreement found.
+
+Not entered from Asok–Bachmann–Hopkins §7.2: the cells $r<d-3$ (the right map is not known to be onto there); Theorem 7.2.2(1)
+and (2) (see E-01); Theorem 7.2.1 (already in the atlas as `abh_first_stem_punctured`).

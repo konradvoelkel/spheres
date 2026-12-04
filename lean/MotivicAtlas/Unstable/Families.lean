@@ -191,4 +191,14 @@ theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b
   sorry
 -- ATLAS-STUB-END: gm_smash_higher_contractions
 
+-- ATLAS-STUB-BEGIN: abh_first_stem_suspended  sha256:308f5f52e929c49c
+/-- Atlas family `abh_first_stem_suspended`: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
+Value: K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_suspended/ -/
+theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ) (h : s ≥ 4 ∧ d ≥ 2 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ s + d) (h2 : 0 ≤ d) (h3 : 0 ≤ (s + 1) + r) (h4 : 0 ≤ r) :
+    AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (s + d)) d.toNat) (Int.toNat ((s + 1) + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: abh_first_stem_suspended
+
 end MotivicAtlas.Unstable

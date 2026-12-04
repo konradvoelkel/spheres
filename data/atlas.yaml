@@ -3107,6 +3107,50 @@ families:
         book (Lemma 7.33, not read in Morel). The cell is open as of Morel 2012; later literature on π_1(S^1 ∧ G_m^∧i),
         i ≥ 3, was not found in the sources read. The family only records the epimorphism.
     added: '2026-12-04'
+  - id: abh_first_stem_suspended
+    atlas: motivic_unstable
+    title: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$
+    params: [s, d, r]
+    where: s >= 4 and d >= 2 and r >= 0 and r >= d - 3 and r <= d + 2
+    target: {p: s + d, q: d}
+    source: {a: s + 1 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KM_{@{d+2-r}}/24\mathbin{.}\GWsh^{@{d-r}}_{@{d+1-r}}'
+      plain: 'K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}'
+      extension: {sub: '\KM_{d+2-r}/24', quotient: '\GWsh^{d-r}_{d+1-r}', split: unknown, note: 'short exact for $r\geq d-3$ (Theorem 7.2.2(3)); cells with $r<d-3$ are not entered'}
+    statement: >-
+      Over a field of characteristic $0$, for $s\geq4$, $d\geq2$ and $\max(0,d-3)\leq r\leq d+2$ there is a short exact
+      sequence $0\to\KM_{d+2-r}/24\to\pi_{s+1+r,r}(S^{s+d,d})\to\GWsh^{d-r}_{d+1-r}\to0$. The case $s=3$ is
+      Asok–Bachmann–Hopkins' Theorem 7.2.2(3) (`abh_first_stem_s3`), whose right map is onto for $r\geq d-3$; simplicial
+      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=3$, $r=0$ this
+      is `aww_first_stem_s_j_3`.
+    sketch: >-
+      In the simplicial EHP sequence for the $\mathbb{A}^1$-$(n-1)$-connected $X=S^{n+d,d}$, $J(X^{\wedge2})$ is
+      $\mathbb{A}^1$-$(2n-1)$-connected, so $E\colon\pi_i(X)\to\pi_{i+1}(\Sigma X)$ is an isomorphism for $i\leq2n-2$, here
+      $i=n+1$ and $n\geq3$; contracting $r$ times keeps it an isomorphism. Iterating from $n=3$ is the atlas's step, as in
+      Asok–Wickelgren–Williams' proof of their Theorem 5.2.5 for $d=3$.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: p1_freudenthal, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'k of characteristic 0, d ≥ 2: 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)', note: 'simplicial EHP sequence for X A¹-(n−1)-connected, n ≥ 2; J(X^∧2) is A¹-(2n−1)-connected'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Theorem 7.2.2(3) read on the page (ABH v3, p. 70), Theorem 3.2.1 and Remark 3.2.3 on AWW v2 pp. 23–24. The
+        suspension isomorphism in the range i ≤ 2n − 2 and its iteration are the atlas's reading of the EHP sequence;
+        only the cells with r ≥ d − 3, where the source states surjectivity, are entered.
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
