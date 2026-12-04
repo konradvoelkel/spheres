@@ -61,6 +61,8 @@
 - Wang–Xu, *Some extensions in the Adams spectral sequence and the 51-stem* (AGT 2018): the 2-primary
   $\pi^s_{51}=\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ over the 2-primary base, and as a bound on the open
   integral cell.
+- Xu, *The strong Kervaire invariant problem in dimension 62* (Geom. Topol. 2016): $\pi^s_{62}$ contains a Kervaire
+  class $\theta_5$ of order 2, as a bound on an open entry of the classical stable atlas.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
