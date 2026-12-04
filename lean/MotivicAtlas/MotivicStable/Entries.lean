@@ -110,4 +110,26 @@ theorem motivic_stable_pi_1_0_r :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_0_r
 
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1_r  sha256:e7072b6570597fa5
+/-- Atlas `motivic_stable_pi_2_1_r`: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over $\mathbb{R}$.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2 + Z/2. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_2_1_r/ -/
+theorem motivic_stable_pi_2_1_r :
+    Nonempty ((StablePi ℝ 2 1).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_2_1_r
+
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1_r  sha256:9a6304e75ab4612b
+/-- Atlas `motivic_stable_pi_3_1_r`: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{R}$.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: Z/2 + Z/2. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_1_r/ -/
+theorem motivic_stable_pi_3_1_r :
+    Nonempty ((StablePi ℝ 3 1).sections ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: motivic_stable_pi_3_1_r
+
 end MotivicAtlas.MotivicStable

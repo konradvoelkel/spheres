@@ -91,4 +91,24 @@ theorem bhs_c2_weight_zero (s w : ℤ) (h : w = 0) :
   sorry
 -- ATLAS-STUB-END: bhs_c2_weight_zero
 
+-- ATLAS-STUB-BEGIN: heller_ormsby_inj  sha256:8a4516ddc1135c62
+/-- Atlas map rule `heller_ormsby_inj`: injective for c2_stable_realization.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: injective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem heller_ormsby_inj (s w : ℤ) (h : w ≥ 0 ∧ s = (3 * w) - 6) :
+    Function.Injective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_inj
+
+-- ATLAS-STUB-BEGIN: heller_ormsby_iso  sha256:4b46c44cb3e313ac
+/-- Atlas map rule `heller_ormsby_iso`: iso for c2_stable_realization.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem heller_ormsby_iso (s w : ℤ) (h : w ≥ 0 ∧ s ≥ (3 * w) - 5 ∧ (¬(s = w + 2 ∧ (w = 2 ∨ w = 3)))) :
+    Function.Bijective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: heller_ormsby_iso
+
 end MotivicAtlas.Maps

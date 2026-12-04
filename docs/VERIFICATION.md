@@ -392,3 +392,16 @@ Galois reconstruction and deformation statements (Theorems 1.4, 4.3, 5.1, 6.3, 6
 equivalences of categories, $p$-complete, Artin–Tate); the homotopy of $Ca$, $C\overline{\tau}$ and their localizations
 (Corollary 1.27: not the sphere); the $\mathbb{R}$-motivic dual Steenrod algebra (Theorem 3.7); Theorem 1.1 (a summary of
 cited results over $\mathbb{C}$ about $C\tau$, not read in their sources).
+
+| Heller–Ormsby, the stable Galois correspondence for real closed fields (arXiv 1701.09099v1) | Notation (p. 2) | $S^{m+n\alpha}=(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$, $S^{m+n\sigma}=(S^1)^{\wedge m}\wedge(S^\sigma)^{\wedge n}$, $\pi_{m+n\alpha}=[S^{m+n\alpha},-]$; so both are the atlas's cell $(s,w)=(m+n,n)$; $\mathrm{Re}^{C_2}_B$ extends $X\mapsto X(\mathbb{C})$ with conjugation | `heller_ormsby_iso`, `heller_ormsby_inj` |
+| Heller–Ormsby v1 | Theorem 1.2 (p. 2) = Theorem 3.11 and its proof (pp. 6–7) | the integral map $\pi^{\mathbb{R}}_{m+n\alpha}(\mathbb{S}_{\mathbb{R}})\to\pi^{C_2}_{m+n\sigma}(\mathbb{S}_{C_2})$ is injective for $m=2n-6$, $n\ge0$, an isomorphism for $m\ge2n-5$, $n\ge0$ (arithmetic fracture square; Dugger–Isaksen at 2, odd-primary cobar comparison and Bachmann's $\eta$-periodic equivalence at odd $p$, rational plus part vanishes for $j>0$) | `heller_ormsby_iso`, `heller_ormsby_inj`, `motivic_stable_pi_2_1_r`, `motivic_stable_pi_3_1_r` (with Dugger–Isaksen Table 1) |
+| Heller–Ormsby v1 | Remark 3.9 (p. 6) | Dugger–Isaksen's second range $m+n\le-1$ (2-complete) "doesn't extend to integral stems" | `heller_ormsby_iso` (statement) |
+| Heller–Ormsby v1 | Theorem 1.1 (p. 1) = Corollary 4.2 with Proposition 4.1 and its proof (pp. 7–8) | $k$ real closed, $L=k[i]$: $c^*_{L/k}\colon\mathrm{SH}^{C_2}\to\mathrm{SH}_k$ fully faithful; the proof uses $\mathrm{Re}^{C_2}_B\colon[S^n,\mathbb{S}_{\mathbb{R}}]\to[S^n,\mathbb{S}_{C_2}]$ an isomorphism for all $n$ ($n<0$ both zero, $n\ge0$ Theorem 3.11) | not entered as a separate item (weight 0 is `bhs_c2_weight_zero`; notes) |
+
+Not entered from Heller–Ormsby: the (2,η)-periodic equivalence (Theorem 2.1, Bachmann's) and the η-completed equivalence
+(Proposition 2.3; no completed or periodic cells); Morel's ± splitting (Lemma 2.2); the $(p,\eta)$-complete and $p$-complete
+ranges for odd $p$ (Theorem 3.8, Proposition 3.10: qualified by completion at a prime the condition depends on, and contained in
+the integral range of Theorem 3.11 where it matters); the full faithfulness of $c^*_{L/k}$ for every real closed field
+(Theorem 1.1: the atlas has no base "real closed field"; over ℝ in weight 0 it is `bhs_c2_weight_zero`, and the Artin-sphere
+gradings $S^{m+nL}$ are not cells). The cells $(4,2)$ and $(5,3)$ of Theorem 3.11 are kept in the statement of
+`heller_ormsby_iso` only (notes).
