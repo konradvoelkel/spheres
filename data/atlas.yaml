@@ -1389,6 +1389,36 @@ rules:
       date: '2026-12-04'
       note: 'secondary statement for Araki–Iriye (not read); the composition with the classical vanishing is the atlas''s'
     added: '2026-12-04'
+  - id: c2_unstable_sign_target_vanishing
+    atlas: c2_unstable
+    title: Maps into $S^{q\sigma}$ seen by the fixed points $S^0$
+    kind: vanishing
+    where: p == q and a - b >= 1 and (b == 0 or a <= p - 1)
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(S^{q\sigma})=0$ when $a-b\geq1$ and either $b=0$ or $a<q$. In both cases the fixed point map
+      $\pi^{C_2}_{a,b}(S^{q,q})\to\pi_{a-b}(S^0)$ is a bijection (`c2_fixed_points_trivial_source`,
+      `c2_fixed_points_below_underlying`), and $\pi_{a-b}(S^0)=0$ for $a-b\geq1$, as $S^0$ is discrete. The classical atlas
+      has no row $n=0$, so the bijection cannot carry the zero over by itself.
+    sketch: >-
+      $(S^{q\sigma})^{C_2}=S^0$ and the underlying sphere $S^q$ is $(q-1)$-connected. For $b=0$: maps out of a sphere with
+      trivial action land in the fixed points (adjunction). For $b\geq1$ and $a\leq q-1$: equivariant obstruction theory on
+      the relative $C_2$-complex $(S^{a,b},S^{a-b})$, as in `c2_fixed_points_below_underlying`. Both applications are the
+      atlas's.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: Yavuz2024, locator: 'after Definition 2.1.4 (v1, p. 14)', note: 'G Top_*(ε^*K, X) ≅ Top_*(K, X^G), quoting Mandell–May 2002, Result 3.1.4'}
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'relative obstruction theory for free relative G-complexes, quoting tom Dieck II Prop. 3.15'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Both general statements were read at their locators; their application to $S^{q\sigma}$ and the discreteness of
+        $S^0$ are the atlas's, as the sketch says.
+    added: '2026-12-04'
 map_rules:
   - id: freudenthal_iso
     title: Freudenthal suspension, stable range
@@ -1759,6 +1789,61 @@ map_rules:
       note: >-
         The adjunction is stated in the source (quoting Mandell–May, not read); its application to homotopy classes of
         spheres is the atlas's, as the sketch says.
+    added: '2026-12-04'
+  - id: c2_fixed_points_below_underlying
+    title: Fixed points detect everything below the underlying dimension
+    map: fixed_points_c2_unstable
+    where: a <= p - 1
+    property: iso
+    base: {id: C2}
+    status: proved
+    statement: >-
+      For $a<p$ (topological stem $k<0$) the fixed point map $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$ is an
+      isomorphism: the free cells of $S^{a,b}$ have dimension at most $a$, and the underlying sphere $S^p$ of the target
+      is $(p-1)$-connected, so a map on the fixed points extends uniquely up to homotopy.
+    sketch: >-
+      $(S^{a,b},S^{a-b})$ is a relative $C_2$-complex, free away from the fixed sphere $S^{a-b}$, with cells of dimension at
+      most $a$; a $C_2$-map $S^{a-b}\to S^{p,q}$ is a map into $(S^{p,q})^{C_2}=S^{p-q}$. The target is $(p-1)$-connected and
+      $p$-simple as a space. Theorem 3.1(1) with $n=p\geq a$ extends every based map on $S^{a-b}$ (rel the base point,
+      which lies in $S^{a-b}$); Theorem 3.1(2) with $n-1=p-1\geq a$ extends every based homotopy between restrictions to a
+      $C_2$-homotopy of the extensions. So restriction to fixed points, which is the fixed point map, is bijective on
+      based classes. The cell structure and the based version are the atlas's steps.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'quoting tom Dieck, Transformation Groups, II Prop. 3.15: (X, A) relative G-complex, free on X ∖ A, Y (n−1)-connected and n-simple: G-maps A → Y extend over the n-skeleton; G-homotopic maps on A have extensions G-homotopic on the (n−1)-skeleton, extending the given homotopy'}
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: '§2.1 (v2, p. 2)', note: 'G-complexes, skeleta, cellular dimension'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The source states the relative obstruction theorem (quoting tom Dieck, not read); its application to
+        $(S^{a,b},S^{a-b})$, the identification of restriction with the fixed point map and the passage to based classes
+        are the atlas's, as the sketch says.
+    added: '2026-12-04'
+  - id: c2_fixed_points_underlying_edge
+    title: Fixed points at the underlying dimension
+    map: fixed_points_c2_unstable
+    where: a == p
+    property: surjective
+    base: {id: C2}
+    status: proved
+    statement: >-
+      For $a=p$ (topological stem $k=0$) the fixed point map $\pi^{C_2}_{p,b}(S^{p,q})\to\pi_{p-b}(S^{p-q})$ is surjective:
+      every based map $S^{p-b}\to S^{p-q}$ extends to a $C_2$-map $S^{p,b}\to S^{p,q}$.
+    sketch: >-
+      Theorem 3.1(1) with $n=p$, applied to the relative $C_2$-complex $(S^{p,b},S^{p-b})$, free away from the fixed sphere,
+      of dimension $p$, as in `c2_fixed_points_below_underlying`. The application is the atlas's.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1(1) (v2, p. 3)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: The application to representation spheres is the atlas's, as the sketch says; tom Dieck, quoted by the source, was not read.
     added: '2026-12-04'
 families:
   - id: morel_line

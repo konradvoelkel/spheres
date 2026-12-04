@@ -21,4 +21,14 @@ theorem c2_unstable_vanishing (p q a b : ℤ) (h : (a - p) - (b - q) < 0 ∧ a -
   sorry
 -- ATLAS-STUB-END: c2_unstable_vanishing
 
+-- ATLAS-STUB-BEGIN: c2_unstable_sign_target_vanishing  sha256:5a0ee41adbb0a664
+/-- Atlas vanishing rule `c2_unstable_sign_target_vanishing`: Maps into $S^{q\sigma}$ seen by the fixed points $S^0$.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_unstable_sign_target_vanishing/ -/
+theorem c2_unstable_sign_target_vanishing (p q a b : ℤ) (h : p = q ∧ a - b ≥ 1 ∧ (b = 0 ∨ a ≤ p - 1)) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Nonempty (C2Pi p.toNat q.toNat a.toNat b.toNat ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_unstable_sign_target_vanishing
+
 end MotivicAtlas.C2Unstable

@@ -50,6 +50,9 @@
   stabilization (isomorphism for $a\le2p-2$, $a-b\le2(p-q)-2$, $a-b\le p-2$; onto at the edge), the fixed point map an isomorphism
   for $b=0$, and $[S^{n+\sigma},S^{n+\sigma}]^{C_2}=\mathbb{Z}^2$ ($n\ge3$); new technique `equivariant_freudenthal`. 352 more cells
   of the $C_2$ unstable grid (80 to 432 with a value).
+- Błaszczyk–Marzantowicz–Singh (arXiv 1704.01656v2), Theorem 3.1 once more: the $C_2$ fixed point map
+  $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$ is an isomorphism for $a<p$ and onto for $a=p$ (relative equivariant obstruction
+  theory), and $\pi^{C_2}_{a,b}(S^{q\sigma})=0$ for $a>b$ when $b=0$ or $a<q$. 38 more cells of the $C_2$ unstable grid (432 to 470).
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

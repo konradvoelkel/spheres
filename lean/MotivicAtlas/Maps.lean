@@ -151,4 +151,24 @@ theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ 
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_iso
 
+-- ATLAS-STUB-BEGIN: c2_fixed_points_below_underlying  sha256:bd9f2780f7503cd5
+/-- Atlas map rule `c2_fixed_points_below_underlying`: iso for fixed_points_c2_unstable.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Bijective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_fixed_points_below_underlying
+
+-- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:b96d6310331a42ab
+/-- Atlas map rule `c2_fixed_points_underlying_edge`: surjective for fixed_points_c2_unstable.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Surjective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_fixed_points_underlying_edge
+
 end MotivicAtlas.Maps

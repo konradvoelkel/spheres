@@ -525,3 +525,23 @@ Not entered from Yavuz: the rest of the thesis (orthogonal calculus for $C_2$, f
 homotopy group of a sphere). Not entered from Szymik: Theorems 1–3 and Example 3 (maps from semi-free $W$-dimensional manifolds $M$ into
 $S^W$, a stable problem; for $M=S^W$ they give $[S^W,S^W]^{G}$ free of rank 2 under the gap hypothesis, which the Freudenthal rule
 already carries over from $\pi^{C_2}_{0,0}$; the passage from Szymik's unbased classes to based ones was not checked), §§2–8.
+
+## Log, 2026-12-04 (Claude, fixed points below the underlying dimension, lane F)
+
+Read: Błaszczyk–Marzantowicz–Singh as arXiv 1704.01656v2 (5 Dec 2017), rendered PDF pages 2–4 (the reference is D-06's); Yavuz as in
+F-01 (p. 14). Indices: $X=S^{a,b}=S^{(a-b)+b\sigma}$ is the relative $C_2$-complex $(X,X^{C_2})=(S^{a,b},S^{a-b})$, free away from the
+fixed sphere, with free cells of dimension at most $a$; the target $Y=S^{p,q}$ is $(p-1)$-connected and $p$-simple as a space, with
+$Y^{C_2}=S^{p-q}$. Check of the translation: on 120 cells (80 with $b\geq1$) the new rule and F-01's `c2_freudenthal_iso` are both
+isomorphisms, and the classical and stable values agree on all of them (W065 silent; compared cell by cell in the bundle); on the column $m=-1$ the rule gives the zeros of D-06's `c2_unstable_vanishing`.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Błaszczyk–Marzantowicz–Singh (arXiv 1704.01656v2) | Theorem 3.1 (p. 3) | quoting tom Dieck II Prop. 3.15: $n\ge1$, $(X,A)$ a relative $G$-complex with free action on $X\smallsetminus A$, $Y$ $(n-1)$-connected and $n$-simple: (1) every $G$-map $A\to Y$ extends over the $n$-skeleton; (2) if two $G$-maps on $A$ are $G$-homotopic, their extensions are $G$-homotopic on the $(n-1)$-skeleton by a homotopy extending the given one | `c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`, `c2_unstable_sign_target_vanishing` |
+| BMS v2 | §2.1 (p. 2) | $G$-complexes, $k$-skeleta, cellular dimension | same |
+| Yavuz (arXiv 2408.15891v1) | after Definition 2.1.4 (p. 14) | $G\mathrm{Top}_*(\varepsilon^*K,X)\cong\mathrm{Top}_*(K,X^G)$ (already logged under F-01) | `c2_unstable_sign_target_vanishing` |
+
+The atlas's own steps: the relative cell structure of $(S^{a,b},S^{a-b})$; with $n=p$, Theorem 3.1(1) needs $a\le p$ (onto), and
+3.1(2) needs $a\le p-1$ (one-to-one, based homotopies on $S^{a-b}$ extend because the base point lies in it); restriction to the
+fixed sphere is the fixed point map; for $p=q$, $\pi_{a-b}(S^0)=0$ when $a-b\ge1$.
+
+Nothing further entered from Błaszczyk–Marzantowicz–Singh beyond D-06's list.
