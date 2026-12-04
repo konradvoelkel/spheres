@@ -433,3 +433,23 @@ $\mathbb{1}$ (§§2–3); the sentence on p. 4 that the product from the 1-line 
 | the same | Theorem 5.2 (p. 18) | for $R=\mathbb{Z},\mathbb{Z}_{(p)}$ the unit $\mathbb{1}_R\to\mathbf{kq}_R$ is an isomorphism on $\pi_{s+(\star)}$ for $s\le0$ and surjective for $s=1$; $\pi_{s+(\star)}\mathbb{1}_R=0$ for $s<0$; $\pi_{0+(\star)}\mathbb{1}_{\mathbb{Z}_{(p)}}$ is the naive Milnor–Witt K-theory for $p>5$ | all items over `Spec_Z_p` |
 
 The base is restricted to $p>5$ although Theorem 5.2 is stated for every $\mathbb{Z}_{(p)}$: its proof uses Theorem 4.5, proved for $p>5$. Index translation as for Spec ℤ: $\pi_{0+(w)}=\pi_{w,w}$ and $\pi_{0-(w)}=\pi_{-w,-w}$ (p. 2).
+
+## Log, 2026-12-04 (Claude, Błaszczyk–Marzantowicz–Singh, lane D)
+
+Read as arXiv 1704.01656v2 (5 Dec 2017), on the rendered PDF pages 1–5. Its homotopies are free (unbased); $d_H(X)$ is the
+cellular dimension of $X^{(H)}$, equal to $\dim X^H/WH$. For the atlas's $S^V$, $V=(a-b)+b\sigma$: $d_{C_2}=a-b$ (the fixed
+sphere $S^{a-b}$) and $d_e=a$ (the orbit space $S^V/C_2$); the target's fixed points are $S^{p-q}$, its underlying sphere $S^p$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Błaszczyk–Marzantowicz–Singh (arXiv 1704.01656v2) | §2.1 (p. 2) | finite $G$-complexes; $d_H(X)$ the cellular dimension of the $G$-complex $X^{(H)}$, equal to that of $X^H$ as a $WH$-complex | `c2_unstable_vanishing`, technique `equivariant_obstruction_theory` |
+| BMS v2 | Theorem 3.1 (p. 3) | quoting tom Dieck II Prop. 3.15: $(X,A)$ relative $G$-complex, free on $X\smallsetminus A$, $Y$ $(n-1)$-connected and $n$-simple: maps from $A$ extend over the $n$-skeleton, homotopies over the $(n-1)$-skeleton | `c2_unstable_vanishing` |
+| BMS v2 | Theorem 3.2(2) and its proof (pp. 3–4) | $X$ a finite $G$-complex, $Y^{(H)}\neq\emptyset$ for minimal orbit types, $Y^H$ $d_H(X)$-connected and $(d_H(X)+1)$-simple for every isotropy group $H$ of $X$: any two $G$-maps $X\to Y$ are $G$-homotopic; also formulated in tom Dieck, Chapter II | `c2_unstable_vanishing` |
+| BMS v2 | Corollary 3.3 and its proof (p. 5) | the cellular dimension of $S(V)^{(H)}$ is $\dim S(V)^H/WH$; used there for unit spheres with $V^G=W^G=0$ | `c2_unstable_vanishing` (the computation of $d_H$) |
+
+The atlas's own steps: the $C_2$-cell structure of $S^{(a-b)+b\sigma}$ ($d_{C_2}=a-b$, $d_e=a$), so the hypotheses of Theorem 3.2(2)
+read $a-b\leq p-q-1$ and $a\leq p-1$, i.e. $m<0$ and $k<0$; and the passage from free to based classes (the base point's track is a
+loop in $(S^W)^{C_2}$, which fixes the class of the constant map).
+
+Not entered from Błaszczyk–Marzantowicz–Singh: Theorem 3.2(1) and Corollary 3.3(1) (existence of maps between unit spheres $S(V)\to S(W)$,
+not a homotopy group), Corollary 3.3(2) (connected $G$), Theorem 1.1 (Borsuk–Ulam type necessity, quoted) and §4 (tori, Euler classes).

@@ -432,6 +432,20 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2210.05933v3. Theorem 6.4 is quoted there from Bachmann (Selecta 2019, Theorem 15), not read in Bachmann's paper for this summary.
+    - id: equivariant_obstruction_theory
+      label: Equivariant obstruction theory
+      category: obstruction
+      references: [BlaszczykMarzantowiczSingh2017]
+      summary:
+        text: For a finite $G$-complex $X$ and a $G$-space $Y$, maps $X\to Y$ are built and compared one orbit type at a time. On the part of $X$ with isotropy $H$ the problem is a free one for the Weyl group $WH$, from $X^H$ into $Y^H$, and ordinary obstruction theory applies. So if every fixed-point space $Y^H$ is connected beyond the dimension of $X^H/WH$, all $G$-maps $X\to Y$ are $G$-homotopic. For representation spheres this makes $[S^V,S^W]^G$ vanish when $V^H$ is smaller than $W^H$ for every isotropy group $H$.
+        citations:
+          - ref: BlaszczykMarzantowiczSingh2017
+            locator: Theorems 3.1, 3.2 and the proof of 3.2 (v2, pp. 3–4)
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1704.01656v2. The last sentence is the atlas's application (rule c2_unstable_vanishing).
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1082,6 +1096,21 @@ references:
       $\pi^{\mathbb{R}}_{m+n\alpha}$ is $[S^{m+n\alpha},-]$ with $S^{m+n\alpha}=(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$,
       and $\pi^{C_2}_{m+n\sigma}$ maps out of $(S^1)^{\wedge m}\wedge(S^\sigma)^{\wedge n}$ (Notation, p. 2), so both are the atlas's
       cell $(s,w)=(m+n,n)$; the groups are integral, not completed.
+  - id: BlaszczykMarzantowiczSingh2017
+    type: article
+    authors: [Zbigniew Błaszczyk, Wacław Marzantowicz, Mahender Singh]
+    title: Equivariant maps between representation spheres
+    year: 2017
+    venue: Bulletin of the Belgian Mathematical Society – Simon Stevin
+    volume: '24'
+    pages: 621–630
+    arxiv: '1704.01656'
+    note: >-
+      Read as arXiv v2 (5 Dec 2017); the journal reference is the one on the arXiv record, the published version was
+      not checked and no DOI is entered. $d_H(X)$ is the cellular dimension of the $G$-complex $X^{(H)}$, equal to
+      that of $X^H$ as a $WH$-complex and to the dimension of $X^H/WH$ (§2.1, proof of Corollary 3.3). Its homotopies
+      are free (unbased). The authors say Theorem 3.2 is also formulated, with the proof spread out, in tom Dieck's
+      *Transformation Groups*, Chapter II (not read).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -1244,6 +1273,40 @@ rules:
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: '"π_{s+(⋆)}1_R is trivial for s < 0", R = Z or Z_(p)'}
       - {ref: Rondigs2026Integers, locator: 'Theorem 4.5 (v2, p. 8)', note: 'K^MW_⋆(R) ≅ π_{0−(⋆)} kq_R and π_n kq_R = 0 for n < 0, for R = Z and Z_(p), p > 5'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the page image (p. 18)'}
+    added: '2026-12-04'
+  - id: c2_unstable_vanishing
+    atlas: c2_unstable
+    title: Connectivity of $C_2$-representation spheres
+    kind: vanishing
+    where: m < 0 and k < 0
+    base: {id: C2}
+    status: proved
+    statement: >-
+      $\pi^{C_2}_{a,b}(S^{p,q})=[S^{(a-b)+b\sigma},S^{(p-q)+q\sigma}]^{C_2}_*=0$ whenever the source is smaller than the
+      target on both levels: on $C_2$-fixed points, $a-b<p-q$ (Milnor–Witt stem $m<0$), and on underlying spheres,
+      $a<p$ (topological stem $k<0$). Every two $C_2$-maps between such spheres are $C_2$-homotopic, by equivariant
+      obstruction theory. The rule says nothing about cells where only one of the two conditions holds.
+    sketch: >-
+      $S^V$, $V=(a-b)+b\sigma$, is a finite $C_2$-complex whose fixed points are $S^{a-b}$ and whose other cells are
+      free, so $d_{C_2}(S^V)=a-b$ and $d_e(S^V)=a$ (the dimensions of $S^{a-b}$ and of $S^V/C_2$). The fixed points
+      $S^{p-q}$ and the underlying sphere $S^p$ of $S^W$ are $(p-q-1)$- and $(p-1)$-connected and simple, so for
+      $a-b\leq p-q-1$ and $a\leq p-1$ Theorem 3.2(2) makes every two $C_2$-maps $S^V\to S^W$ $C_2$-homotopic. The
+      groups are based homotopy classes: a based map that is freely $C_2$-homotopic to the constant map is based
+      null-homotopic, since the track of the base point is a loop in $(S^W)^{C_2}$, and such a loop moves the class of
+      the constant map to itself. The cell structure of $S^V$ and this last step are the atlas's.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.2(2) (v2, pp. 3–4)', note: 'X a finite G-complex, Y^H d_H(X)-connected and (d_H(X)+1)-simple for every isotropy group H of X: any two G-maps X → Y are G-homotopic'}
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: 'Theorem 3.1 (v2, p. 3)', note: 'relative obstruction theory for free relative G-complexes, quoting tom Dieck, Transformation Groups, II Prop. 3.15'}
+      - {ref: BlaszczykMarzantowiczSingh2017, locator: '§2.1 (v2, p. 2); proof of Corollary 3.3 (p. 5)', note: 'd_H(X), and d_H(X) = dim X^{(H)}/G = dim X^H/WH'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The source states the unbased theorem for any finite G-complex; its application to representation spheres
+        (d_{C_2} = a − b, d_e = a) and the passage to based classes are drawn by the atlas, as the sketch says.
     added: '2026-12-04'
 map_rules:
   - id: freudenthal_iso
