@@ -1,6 +1,6 @@
 # Server change for spheres.konradvoelkel.com
 
-**Both patches are applied** (server `6556069` DNS, `0c653f8` role; live 2026-12-04, Konrad's go-ahead each time). Steps 3 and 4 below (deploy, live checks) are open.
+**Both patches are applied** (server `6556069` DNS, `0c653f8` role; live 2026-12-04, Konrad's go-ahead each time). Steps 3 and 4 below are done too (first deploy and live checks, 2026-12-04).
 
 Two patches against `~/files/work/server`, made in a throwaway clone on 2026-12-04 from its commit
 `7fbd5cd`. Both pass `git apply --check` against the live checkout and the clone passed the server

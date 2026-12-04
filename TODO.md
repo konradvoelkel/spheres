@@ -6,7 +6,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 
 - [ ] Review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Confirm the Impressum postal address (copied from the sibling sites).
-- [ ] Go-ahead for the first deploy (`DRY_RUN=1 site/deploy.sh` first; server TODO B56).
+- [ ] Publication (leave staging): pre-publication audit (PLAYBOOK §5.10), then `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
 
 ## Data
 

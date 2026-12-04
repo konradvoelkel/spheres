@@ -12,11 +12,11 @@
 | `scripts/build_browser_data.py` | bundle with cell table (853 cells), computed realization targets, Lean stubs | Python goldens |
 | `web/` | 117 static pages, explorer, entry/family/rule pages, techniques, references, projection, Lean roadmap | Node unit tests (11), Playwright smoke (3), link and script checks in the build |
 | `lean/` | Core placeholders, 4 stubs, mathlib `v4.36.0` | `lake build` green; axiom audit consistent |
-| `site/build.sh`, `site/deploy.sh` | precompression; canonical rsync line, `DRY_RUN` strict | dry-run guard exercised; **no deploy has run** |
+| `site/build.sh`, `site/deploy.sh` | precompression; canonical rsync line, `DRY_RUN` strict | first deploy 2026-12-04 (568 files, dry run read first) |
 | `.github/workflows/ci.yml` | data+site job and Lean job | not yet run on GitHub |
 
 ## Not done / not checked
 
-- DNS (A, AAAA, MX) and the server role `spheres` are live since 2026-12-04: HTTPS with a Let's Encrypt certificate, CSP, `noindex`. The docroot is still empty; nothing is deployed.
+- Live as staging since 2026-12-04 at https://spheres.konradvoelkel.com (dataset `498ae0f`): `noindex`, banner, `robots.txt` disallows all. Checked live: Playwright explorer and no-JS tests under the real CSP, all 116 sitemap pages 200 with one `h1`, Brotli served, own 404 page.
 - The Impressum uses the postal address of the sibling sites; Konrad to confirm it for this site.
 - See `TODO.md` for open work.
