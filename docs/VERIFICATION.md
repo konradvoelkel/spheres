@@ -1074,3 +1074,16 @@ Also read, not entered: Bredon, *Equivariant cohomology theories*, LNM 34 (1967)
 of spheres with involutions was split off into the announcement *Equivariant stable stems* (Bull. AMS 73, 1967) and a separate
 publication, so the notes contain no statement on the coweight-zero region; Chapter II (equivariant obstruction theory) was not
 needed, tom Dieck (F-04) covers it.
+
+## Log, 2026-12-04 (Claude, lane G: James 1955, the reduced product)
+
+Read on the JSTOR scan (Annals of Math. 62 (1955), local copy from the papers folder); its text layer is OCR, so the
+theorem was read on the page image of p. 183 (150 dpi).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| James 1955 (JSTOR scan) | Introduction, pp. 170–171 | the reduced product complex $A_\infty$ of a special complex $A$; for $A=S^n$ one cell in each dimension $mn$; canonical maps $A_\infty\to\Omega$, $\Omega$ the loops on the suspension of $A$ | reference `James1955`; technique `motivic_ehp` (summary citation) |
+| James 1955 | Theorem (5.6), Corollary (5.7), p. 183; Corollary (5.8), p. 184 | a canonical map induces an isomorphism of the homotopy sequence of $(A_\infty,A)$ onto that of $(\Omega,A)$, likewise on singular homology, and on cohomology rings | same |
+
+Nothing about groups of spheres is entered from James 1955; it is cited as the origin of the James model that the
+motivic EHP technique imitates.

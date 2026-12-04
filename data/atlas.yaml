@@ -329,7 +329,7 @@ vocabularies:
     - id: motivic_ehp
       label: Simplicial EHP sequence
       category: comparison
-      references: [AsokBachmannHopkins2023, AsokWickelgrenWilliams2017]
+      references: [AsokBachmannHopkins2023, AsokWickelgrenWilliams2017, James1955]
       summary:
         text: The simplicial EHP sequence of Asok, Wickelgren and Williams (2017) is a motivic analogue of the classical EHP sequence for simplicial suspension, built from the James model of $\Omega\Sigma X$. Asok, Bachmann and Hopkins combine its exact sequence and its $d^1$-differential, zero for $d$ even and multiplication by $h$ for $d$ odd, with $\mathbb{P}^1$-stabilization to compute the first stem of $S^{3+d,d}$.
         citations:
@@ -337,13 +337,16 @@ vocabularies:
             locator: proof of Theorem 7.2.2 (v3, p. 71)
           - ref: AsokBachmannHopkins2023
             locator: p. 39 (v3), the James model
+          - ref: James1955
+            locator: Introduction (p. 170); Theorem (5.6) and Corollary (5.7) (p. 183)
+            note: 'the classical James construction: a canonical map from the reduced product A_∞ to ΩΣA induces an isomorphism of the homotopy sequences of (A_∞, A) and (ΩΣA, A); the motivic James model is its analogue'
           - ref: AsokWickelgrenWilliams2017
             locator: Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)
         verification:
           level: citation_checked
           by: claude
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3.
+          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3. James (Annals 1955) read on the JSTOR scan (pp. 170, 183) by claude-opus-5-5, 2026-12-04, for the classical James construction only.
     - id: slice_spectral_sequence
       label: Slices and stable stems
       category: spectral_sequence
@@ -1579,6 +1582,20 @@ references:
       coordinates reversed, so it is the atlas's $S^{p+q,p}$, and Landweber's stable group
       $\pi^S_{p,q}=\lim_{k,l}[\Sigma^{p+k,q+l},\Sigma^{k,l}]$ is $\pi^{C_2}_{s,w}$ with $(s,w)=(p+q,p)$; $\varphi$ is the fixed
       point map and $\psi$ the forgetful one. Integral, not completed.
+  - id: James1955
+    type: article
+    authors: [I. M. James]
+    title: Reduced product spaces
+    year: 1955
+    venue: Annals of Mathematics (2)
+    volume: '62'
+    pages: 170–197
+    note: >-
+      Read on the JSTOR scan (pp. 170–171, 182–184; received January 14, 1954). For a CW complex $A$ with one vertex,
+      the reduced product $A_\infty$ (finite words in $A$ minus the base point, filtered by length; for $A=S^n$ one cell
+      in each dimension $mn$) and a canonical map $A_\infty\to\Omega\Sigma A$ that induces an isomorphism of the homotopy
+      sequences of $(A_\infty,A)$ and $(\Omega\Sigma A,A)$ (Theorem (5.6), p. 183), and of homology and cohomology rings
+      (Corollaries (5.7), (5.8)). Applications (the suspension triad) are left to a sequel.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
