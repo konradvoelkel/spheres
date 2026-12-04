@@ -109,18 +109,18 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   expect(w.errors).toEqual([]);
 });
 
-test("the errata page lists an erratum, and the drawer of a cell it is about links to it", async ({ page, baseURL }) => {
+test("the dissent page lists an erratum, and the drawer of a cell it is about links to it", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
-  await page.goto("/errata/");
-  await expect(page.locator("h1")).toHaveText("Mistakes in the literature");
+  await page.goto("/dissent/");
+  await expect(page.locator("h1")).toHaveText("Dissent");
   await expect(page.locator("#aww_conjecture_5_2_10_subscript")).toBeVisible();
-  await expect(page.locator('header.site nav a[href="/errata/"]')).toHaveAttribute("aria-current", "page");
+  await expect(page.locator('header.site nav a[href="/dissent/"]')).toHaveAttribute("aria-current", "page");
   await page.goto("/motivic-unstable/s/8-4/#cell=8.4_4.0");                      // pi_{4,0}(S^{8,4}), AWW 5.2.10 with i = 1
   const d = page.locator("#drawer");
   await expect(d).toBeVisible();
-  await expect(d.getByRole("heading", { name: "Mistakes in the literature" })).toBeVisible();
+  await expect(d.getByRole("heading", { name: "Dissent" })).toBeVisible();
   await d.locator(".erratum-line a").first().click();
-  await expect(page).toHaveURL(/\/errata\/#aww_conjecture_5_2_10_subscript$/);
+  await expect(page).toHaveURL(/\/dissent\/#aww_conjecture_5_2_10_subscript$/);
   expect(w.errors).toEqual([]);
 });
 

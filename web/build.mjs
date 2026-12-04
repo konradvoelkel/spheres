@@ -276,7 +276,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
-  ["/notes/", "Notes"], ["/errata/", "Errata"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
@@ -477,7 +477,7 @@ const errStateBadge = (e) => `<span class="badge e-${esc(e.resolution.state)}">$
 // In the drawer: one line per erratum about the cell, linked to the errata page (like the notes, shorter).
 function erratumTemplate(id) {
   const e = ERRATA_BY_ID[id];
-  return `<template id="erratum-${id}"><p class="erratum-line"><a href="/errata/#${esc(id)}">${inline(e.title, e.id)}</a> ` +
+  return `<template id="erratum-${id}"><p class="erratum-line"><a href="/dissent/#${esc(id)}">${inline(e.title, e.id)}</a> ` +
     `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p></template>`;
 }
 /** The cell's group as the explorer names it (from the bundle's pages), if the cell is shown. */
@@ -1093,12 +1093,12 @@ page("/notes/", {
 });
 // Open errata first (disagreements first), then the resolved ones; within a state by kind (Konrad, 2026-12-04).
 const errataIn = (state, kind) => ERRATA.filter((e) => e.resolution.state === state && e.kind === kind);
-page("/errata/", {
-  title: "Mistakes in the literature",
+page("/dissent/", {
+  title: "Dissent",
   description: "Misprints, errors, wrong citations and open disagreements in the literature on homotopy groups of spheres, and what the atlas enters.",
-  body: `<h1>Mistakes in the literature</h1><p class="lede">Misprints, errors, wrong attributions and disagreements between sources that came up ` +
-    `while the atlases were checked against the literature: what each source says at its locator, whether it is settled who is right, and what the ` +
-    `atlas enters. Slips of this kind come with every long computation; nothing here belittles the authors, on whose work the atlases rest. ` +
+  body: `<h1>Dissent</h1><p class="lede">Mistakes and open disagreements in the literature that came up while the atlases were checked ` +
+    `against it: misprints, errors, wrong attributions, sources that disagree. For each: what the source says at its locator, whether it is ` +
+    `settled who is right, and what the atlas enters. Slips of this kind come with every long computation; nothing here belittles the authors, on whose work the atlases rest. ` +
     `Each erratum is also shown in the drawer of the cells it is about.</p>` +
     (ERRATA.length ? "" : "<p>Nothing recorded yet.</p>") +
     [["open", "Open"], ["resolved", "Resolved"]].map(([state, label]) => {
@@ -1133,7 +1133,7 @@ page("/refs/", {
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
       `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
-      `${errataOf[r.id] ? `<br>Errata here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/errata/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</li>`;
+      `${errataOf[r.id] ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</li>`;
   }).join("")}</ol>`,
 });
 

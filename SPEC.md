@@ -1050,7 +1050,7 @@ notes (§13.7):
   `resolution.text`, `atlas_choice`), E020 (ids shared with items and notes), and **E048**: a disagreement with fewer
   than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources.
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
-- **Site**: `/errata/` ("Mistakes in the literature", in the main navigation): open errata first, then resolved ones,
+- **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): open errata first, then resolved ones,
   each grouped by kind (disagreements, errors, misprints, wrong citations), with the sources and their locators linked to
   `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.

@@ -505,11 +505,11 @@ function initGrid(D) {
       body.append(h3);
       for (const tpl of ns) body.append(tpl.content.cloneNode(true));
     }
-    // Errata about this cell (SPEC §13.14): one line each, linked to /errata/.
+    // Dissent about this cell (SPEC §13.14, the errata collection): one line each, linked to /dissent/.
     const errata = (c.er || []).map((id) => document.getElementById("erratum-" + id)).filter(Boolean);
     if (errata.length) {
       const h3 = document.createElement("h3");
-      h3.textContent = "Mistakes in the literature";
+      h3.textContent = "Dissent";
       body.append(h3);
       for (const tpl of errata) body.append(tpl.content.cloneNode(true));
     }
