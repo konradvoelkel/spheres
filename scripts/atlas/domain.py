@@ -19,7 +19,13 @@ from . import terms as T
 from .kinds import KINDS
 from .model import Atlas, levels_of
 
-STATUSES = ("proved", "conditional", "conjecture", "open_unknown")
+STATUSES = (
+    "proved",
+    "announced",
+    "conditional",
+    "conjecture",
+    "open_unknown",
+)
 LEVELS = ("expert_reviewed", "citation_checked", "unverified")
 
 Idx = Mapping[str, int]

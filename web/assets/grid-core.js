@@ -1,7 +1,7 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
 // `D` describes one atlas page: {bases, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
-export const STATUSES = ["proved", "conditional", "conjecture", "open_unknown"];
+export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
 
 export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).

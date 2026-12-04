@@ -1016,10 +1016,12 @@
         "status": {
           "enum": [
             "proved",
+            "announced",
             "conditional",
             "conjecture",
             "open_unknown"
-          ]
+          ],
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
         "statement": {
           "type": "string",
@@ -1312,10 +1314,12 @@
         "status": {
           "enum": [
             "proved",
+            "announced",
             "conditional",
             "conjecture",
             "open_unknown"
-          ]
+          ],
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
         "statement": {
           "type": "string",
@@ -1479,10 +1483,12 @@
         "status": {
           "enum": [
             "proved",
+            "announced",
             "conditional",
             "conjecture",
             "open_unknown"
-          ]
+          ],
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
         "statement": {
           "type": "string",
@@ -1640,10 +1646,12 @@
         "status": {
           "enum": [
             "proved",
+            "announced",
             "conditional",
             "conjecture",
             "open_unknown"
-          ]
+          ],
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
         "statement": {
           "type": "string",
@@ -1818,10 +1826,12 @@
         "status": {
           "enum": [
             "proved",
+            "announced",
             "conditional",
             "conjecture",
             "open_unknown"
-          ]
+          ],
+          "description": "announced: stated without proof (e.g. a Proc. Japan Acad. note); ranks below proved (SPEC §2.2.1)."
         },
         "statement": {
           "type": "string",

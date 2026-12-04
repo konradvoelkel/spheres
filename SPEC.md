@@ -192,6 +192,21 @@ same time, and the UI shows both. Seed content drafted by Claude starts `unverif
 reaches `citation_checked` only after the cited statement has been read at the stated
 locator; `expert_reviewed` is reserved for Konrad (or a named reviewer). [Q2]
 
+#### 2.2.1 Status `announced` (2026-12-04)
+
+`status: announced` is a result its authors stated without a proof, e.g. a note in the Proc. Japan Acad. that
+announces values proved later in a memoir (Oda 1977, Mimura–Mori–Oda 1974). Order of strength:
+proved > announced > conditional > conjecture > open_unknown (`model.STATUS_ORDER`, so a value derived from an
+announced one is at most announced).
+
+- Like `proved`, it needs a citation with a locator (E041): the announcement itself.
+- An announced value may sit on the same cell, base and localization as a value of another status, from another
+  item: no E060 (two announced values there still are one). The resolver prefers the other value at equal origin
+  (`_rank`: localization, origin, announced, base), so the announcement is shown only where nothing else of its
+  origin is known. **W043**: the two values differ (Oda's announced $\pi_{39}(S^6)$ against Yang–Wu's).
+- Shown as `✓*` in the grid, a dotted badge "announced", in the legend, the status filter, the contribution form
+  and the conventions. Lean: as `proved` (a cited statement, proof `sorry`).
+
 ### 2.3 Families (parameterized entries)
 
 Many results are uniform in the indices. A family is expanded into cells inside the
@@ -1178,7 +1193,7 @@ What this does not do: prove any A¹-homotopy theory; the placeholders stay plac
 W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
 (no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
 map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11). E069: a value breaks an exponent
-rule (§2.4.1).
+rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
 
 ### 15.8 Order (milestones M5–M9)
 

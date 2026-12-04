@@ -21,7 +21,14 @@ from . import terms as T
 from .expr import compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
-STATUS_ORDER = ["proved", "conditional", "conjecture", "open_unknown"]
+# announced: stated without proof (SPEC §2.2.1); weaker than proved, stronger than conditional
+STATUS_ORDER = [
+    "proved",
+    "announced",
+    "conditional",
+    "conjecture",
+    "open_unknown",
+]
 VERIF_ORDER = ["expert_reviewed", "citation_checked", "unverified"]
 ORIGIN_RANK = {
     "entry": 0,
@@ -182,11 +189,13 @@ class Candidate:
         return d
 
 
-def _rank(c: Candidate, b: str) -> tuple[int, int, int]:
-    """Integral before localized, then by origin, then the most specific base first."""
+def _rank(c: Candidate, b: str) -> tuple[int, int, int, int]:
+    """Integral before localized, then by origin, then a proved (or conjectured...) value before
+    an announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
     return (
         1 if c.localization else 0,
         ORIGIN_RANK[c.origin],
+        1 if c.status == "announced" else 0,
         c.specificity.get(b, 99),
     )
 
@@ -734,6 +743,7 @@ class Atlas:
                 key=lambda c: (
                     1 if c.localization else 0,
                     ORIGIN_RANK[c.origin],
+                    1 if c.status == "announced" else 0,
                     min(c.specificity.values(), default=99),
                     c.origin_id,
                 )

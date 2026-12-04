@@ -5,8 +5,9 @@ import { parseState, serializeState, variantFor, layout, techClass, visible, cou
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
 const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
-const GLYPH = { proved: "✓", conditional: "◐", conjecture: "◇", open_unknown: "?" };
-const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
+// announced (SPEC §2.2.1): stated without a published proof
+const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
+const STATUS_LABEL = { proved: "proved", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_vanishing: "vanishing rule",
   transport: "carried over from another atlas" };
 const DERIVED = {

@@ -22,6 +22,7 @@
 ## Schema features for the literature lanes (2026-12-04; no data uses them yet)
 
 - Exponent rules (`kind: exponent`, SPEC §2.4.1): E069 against entries, tables and families; drawer and rule page; no Lean; expressions gain `//` and `adams_m`, `landweber_b`. Checked by `tests/test_exponent.py`, a scratch build with Selick and Cohen–Moore–Neisendorfer rules (the Toda tables satisfy both).
+- Status `announced` (SPEC §2.2.1): between proved and conditional; may stand beside a proved value on its cell (W043 if they differ), which the resolver prefers; `✓*`, badge, legend, filter, contribution form, conventions. Checked by `tests/test_announced.py`.
 
 ## Not done / not checked
 

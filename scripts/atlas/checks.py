@@ -676,13 +676,13 @@ def _status(it: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
                 P + ("status",),
             )
         )
-    if st == "proved" and not any(
+    if st in ("proved", "announced") and not any(
         (c.get("locator") or "").strip() for c in it.get("citations", []) or []
     ):
         out.append(
             Finding(
                 "E041",
-                "proved needs at least one citation with a locator",
+                f"{st} needs at least one citation with a locator",
                 P + ("citations",),
             )
         )
@@ -830,7 +830,14 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     seen: dict[tuple[Any, ...], str] = {}
     for c, P, it in explicit:
         loc = c.localization or {}
-        key = (c.pos, it["base"]["id"], loc.get("kind"), loc.get("at"))
+        # an announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them
+        key = (
+            c.pos,
+            it["base"]["id"],
+            loc.get("kind"),
+            loc.get("at"),
+            c.status == "announced",
+        )
         if key in seen:
             out.append(
                 Finding(
@@ -847,6 +854,21 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     for group in by_pos.values():
         for i, (c, P) in enumerate(group):
             for c2, _P2 in group[:i]:
+                if (
+                    (c.status == "announced") != (c2.status == "announced")
+                    and same_localization(c.localization, c2.localization)
+                    and set(c.bases) & set(c2.bases)
+                    and compare_values(A, c.term, c.plain, c2.term, c2.plain)
+                    == "different"
+                ):
+                    out.append(
+                        Finding(
+                            "W043",
+                            f"{c2.origin_id!r} says {c2.plain!r}, here {c.plain!r}; "
+                            "one of them is only announced",
+                            P + ("value",),
+                        )
+                    )
                 if same_localization(
                     c.localization, c2.localization
                 ) or not set(c.bases) & set(c2.bases):

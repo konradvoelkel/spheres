@@ -3,6 +3,7 @@
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
 - Exponent rules (SPEC §2.4.1): `kind: exponent` with `exponent: {prime: <p> | odd | all, power: <e or an expression>}` says that $p^e$ kills the $p$-primary part of every group in its region (Selick, Cohen–Moore–Neisendorfer, James). It gives no value; its cells show the bound in the drawer, and a value with a larger $p$-primary summand is an error (**E069**). No Lean statement yet. The expression language gains integer division by a positive constant and the functions `adams_m(k)` (Adams' $m(2s)$, $k=4s-1$) and `landweber_b(n)`.
+- Status `announced` (SPEC §2.2.1): a result stated without a proof (a Proc. Japan Acad. note), between proved and conditional. It needs a located citation, may stand beside a proved value on the same cell without an E060 (the proved one is shown; **W043** if they differ), and is shown as `✓*` with a dotted badge, in the legend, the filters, the contribution form and the conventions.
 
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 

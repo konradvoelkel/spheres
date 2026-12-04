@@ -35,6 +35,7 @@ CODES: dict[str, str] = {
     "E040": "status 'conditional' iff conditional_on is non-empty",
     "E041": "proved statement without a located citation",
     "E042": "value '?' only for open_unknown",
+    "W043": "an announced value differs from another value on the same cell",
     "E044": "open_unknown entry claims an isomorphism",
     "E045": "checked verification needs by and date",
     "E046": "technique summary or note too long, quoting at length, or citing without a locator",

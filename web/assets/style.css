@@ -9,6 +9,7 @@
   --line: #d6dbe0;
   --proved: #1d5e3a;
   --conditional: #8a5a00;
+  --announced: #4d6b1f;
   --conjecture: #6b3fa0;
   --open: #6b7280;
   --hl: #ffe9a8;
@@ -27,6 +28,7 @@
     --line: #2f363d;
     --proved: #7ed3a0;
     --conditional: #f0c062;
+    --announced: #b9d88a;
     --conjecture: #c8a6f2;
     --open: #a3acb6;
     --hl: #5a4a10;
@@ -58,6 +60,7 @@ h2 { font-size: 1.2rem; margin-top: 2rem; }
 .lede { color: var(--muted); max-width: 48rem; }
 .badge { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.55rem; font-size: 0.8rem; line-height: 1.6; white-space: nowrap; }
 .badge.proved { color: var(--proved); } .badge.conditional { color: var(--conditional); }
+.badge.announced { color: var(--announced); border-style: dotted; }
 .badge.conjecture { color: var(--conjecture); } .badge.open_unknown { color: var(--open); }
 .badge.unverified { color: var(--open); border-style: dashed; }
 .badge.citation_checked, .badge.expert_reviewed { color: var(--brand); }
@@ -91,6 +94,7 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell .glyph { position: absolute; top: 1px; right: 3px; font-size: 0.7rem; }
 .cell[data-status="proved"] .glyph { color: var(--proved); }
 .cell[data-status="conditional"] .glyph { color: var(--conditional); }
+.cell[data-status="announced"] .glyph { color: var(--announced); }
 .cell[data-status="conjecture"] .glyph { color: var(--conjecture); }
 .cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
 .cell[data-status="open_unknown"] .glyph { color: var(--open); }

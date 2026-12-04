@@ -157,6 +157,23 @@ def m_e042(d: dict[str, Any]) -> None:
     entry(d)["value"] = {"latex": "?", "plain": "?"}
 
 
+def m_w043(d: dict[str, Any]) -> None:
+    # an announcement of Z/4 where the table proves Z/2
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="announcement",
+        status="announced",
+        cells=[
+            {
+                "target": {"n": 4},
+                "source": {"i": 5},
+                "value": {"latex": "\\mathbb{Z}/4", "plain": "Z/4"},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+
+
 def m_e044(d: dict[str, Any]) -> None:
     entry(d)["status"] = "open_unknown"
 
