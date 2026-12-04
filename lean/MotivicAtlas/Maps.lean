@@ -111,4 +111,14 @@ theorem heller_ormsby_iso (s w : ℤ) (h : w ≥ 0 ∧ s ≥ (3 * w) - 5 ∧ (¬
   sorry
 -- ATLAS-STUB-END: heller_ormsby_iso
 
+-- ATLAS-STUB-BEGIN: rso_betti_second_stem  sha256:655e8ade323185f9
+/-- Atlas map rule `rso_betti_second_stem`: iso for complex_stable.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 4 ∧ w ≠ 2 ∧ w ≠ 3) :
+    Function.Bijective (AtlasMap "complex_stable" ((StablePi ℂ s w).sections) (StableStem s)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rso_betti_second_stem
+
 end MotivicAtlas.Maps
