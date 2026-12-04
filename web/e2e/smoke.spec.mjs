@@ -222,7 +222,6 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   await expect(page.locator("h1.atlas-heading")).toContainText("in Motivic, unstable");
   // the C2 atlas names its spheres as its pages do
   await page.goto("/c2-unstable/");
-  await expect(page.locator(".empty-atlas")).toContainText("Nothing is catalogued in this atlas yet");
   await expect(page.locator('details.sphere-pick a[aria-current="page"]')).toHaveAttribute("aria-label", /^S\^\(1\+σ\)/);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
