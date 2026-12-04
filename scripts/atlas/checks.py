@@ -9,6 +9,7 @@ from typing import Any
 from . import domain
 from . import lean as L
 from . import terms as T
+from .coefficients import Char, characteristic, invert_char
 from .expr import ExprError, compile_expr
 from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
@@ -1078,7 +1079,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     c.localization, c2.localization
                 ) or not set(c.bases) & set(c2.bases):
                     continue
-                if compare_localized(A, c, c2) == "different":
+                if localized_differs(A, c, c2):
                     out.append(
                         Finding(
                             "W068",
@@ -1179,7 +1180,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             if own not in fc.bases:
                 continue
             if not same_localization(fc.localization, c.localization):
-                if compare_localized(A, fc, c) == "different":
+                if localized_differs(A, fc, c):
                     out.append(
                         Finding(
                             "W068",
@@ -1514,6 +1515,37 @@ def compare_values(
         return "incomparable"
 
 
+def localized_differs(A: Atlas, ca: Candidate, cb: Candidate) -> bool:
+    """W068: two candidates of one cell with different localizations differ after localizing.
+    A completion is compared once; an inverted characteristic on every base the two share that
+    fixes its characteristic (SPEC §13.15), so `Z/24` over a field of characteristic 2 differs
+    from an inverted `Z/24`, and agrees with an inverted `Z/3`."""
+    loc = ca.localization or cb.localization
+    if not (
+        loc
+        and loc.get("kind") == "inversion"
+        and not (ca.localization and cb.localization)
+    ):
+        return compare_localized(A, ca, cb) == "different"
+    for b in sorted(set(ca.bases) & set(cb.bases)):
+        ch = characteristic(A.bases.get(b) or {})
+        if ch is None:
+            continue
+        how = compare_loc_terms(
+            A,
+            ca.term,
+            ca.plain,
+            ca.localization,
+            cb.term,
+            cb.plain,
+            cb.localization,
+            char=ch,
+        )
+        if how == "different":
+            return True
+    return False
+
+
 def compare_localized(
     A: Atlas,
     ca: Candidate,
@@ -1548,19 +1580,28 @@ def compare_loc_terms(
     lb: dict[str, Any] | None,
     ra: T.Resolver | None = None,
     rb: T.Resolver | None = None,
+    char: Char | None = None,
 ) -> str:
+    """As compare_localized; `char` is the characteristic of the base the two values meet on,
+    for a value with the characteristic inverted (SPEC §13.15); without it that is skipped."""
     if same_localization(la, lb):
         return compare_values(A, ta, pa, tb, pb, ra, rb)
     if la and lb:
         return "skip"
     loc = la or lb
     assert loc is not None
-    if loc.get("kind") != "completion" or ta is None or tb is None:
+    inv = loc.get("kind") == "inversion"
+    if (inv and char is None) or ta is None or tb is None:
         return "skip"
     if la:  # put the integral value first
         ta, tb, ra, rb = tb, ta, rb, ra
     try:
-        a = T.localize(T.normalize(ta, A.voc, ra), int(loc["at"]))
+        n = T.normalize(ta, A.voc, ra)
+        a = (
+            invert_char(n, char)
+            if inv and char is not None
+            else T.localize(n, int(loc["at"]))
+        )
         b = T.normalize(tb, A.voc, rb)
     except (T.TermError, ExprError):
         return "skip"
@@ -1585,7 +1626,8 @@ def _padics(t: T.Term) -> set[int]:
 
 def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     """E034 a localization that is not well placed (completion at a number that is not a prime,
-    given on an item and on its base, a base specializing one with another localization);
+    given on an item and on its base, a base specializing one with another localization, a base
+    characteristic that is neither 0 nor a prime);
     E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11)."""
     out: list[Finding] = []
     v = d.get("vocabularies") or {}
@@ -1600,6 +1642,15 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     for i, b in enumerate(v.get("bases") or []):
         if not isinstance(b, dict):
             continue
+        ch = b.get("characteristic")
+        if isinstance(ch, int) and ch != 0 and not T.is_prime(ch):
+            out.append(
+                Finding(
+                    "E034",
+                    f"characteristic {ch} is neither 0 nor a prime",
+                    ("vocabularies", "bases", i, "characteristic"),
+                )
+            )
         P: Path = ("vocabularies", "bases", i, "localization")
         if bad_at(b.get("localization")):
             out.append(

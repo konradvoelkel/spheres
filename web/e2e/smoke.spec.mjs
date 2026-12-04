@@ -262,6 +262,29 @@ test("phone width: the console folds, the grid comes early, the drawer head stay
   await ctx.close();
 });
 
+test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, cells say what is computed", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/");
+  const lc = page.locator("nav.lcars");
+  const stem3 = page.locator('#grid button.cell[aria-label^="k = 3:"]');
+  await expect(lc.locator('button[data-coef="Z"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(lc.locator("select[data-prime]")).toBeDisabled();
+  await lc.locator('button[data-coef="Q"]').click();
+  await expect(page).toHaveURL(/\?coef=Q$/);
+  await expect(stem3).toHaveAttribute("data-coef", "computed");
+  await expect(stem3).toHaveAttribute("aria-label", /^k = 3: 0, computed by the atlas from the integral value Z\/24/);
+  await lc.locator('button[data-coef="comp"]').click();
+  await lc.locator("select[data-prime]").selectOption("3");
+  await expect(page).toHaveURL(/\?coef=comp&p=3$/);
+  await expect(stem3.locator(".cv")).toHaveText("ℤ/3");
+  await stem3.click();
+  await expect(page.locator("#drawer")).toContainText("Computed by the atlas");
+  // a value that is not finitely generated: the integral value, nothing computed
+  await page.goto("/motivic-stable/?coef=Q");
+  await expect(page.locator('#grid button.cell[data-coef="none"]').first()).toHaveAttribute("aria-label", /nothing computed/);
+  expect(w.errors).toEqual([]);
+});
+
 // ---------- write path (SPEC §14); local dev server only ----------
 const LIVE = !!process.env.SMOKE_BASE_URL;
 

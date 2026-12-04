@@ -22,8 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
+from atlas import terms as T  # noqa: E402
+from atlas.checks import cell_resolver  # noqa: E402
+from atlas.coefficients import fg_form  # noqa: E402
+from atlas.expr import ExprError  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
-from atlas.model import Atlas, Candidate, levels_of  # noqa: E402
+from atlas.model import Atlas, Candidate, levels_of, ranked  # noqa: E402
 from validate_atlas import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +97,60 @@ def show(
         "note": sv.get("note"),
         "citations": sv.get("citations", []),
     }
+
+
+OTHER_KEYS = ("c", "latex", "plain", "status", "verification", "derived")
+
+
+def fg_of(
+    A: Atlas, cand: Candidate, plain: str, resolve: T.Resolver | None
+) -> list[Any] | None:
+    """The structured form of a shown value for the coefficients view (SPEC §13.15): an explicit
+    finitely generated group, cell symbols resolved to integral values (`pi^s_3` to Z/24), or None.
+    A localized value is read as written: its cell symbols would name localized groups."""
+    try:
+        t = T.parse(plain, A.voc)
+        if not T.is_concrete(t):
+            return None
+        nf = T.normalize(t, A.voc, None if cand.localization else resolve)
+    except (T.TermError, ExprError):
+        return None
+    return fg_form(nf)
+
+
+def with_others(
+    A: Atlas,
+    cands: list[Any],
+    slots: list[tuple[int, dict[str, Any]]],
+    base: str,
+    sections: bool,
+    resolve: T.Resolver | None = None,
+) -> dict[str, Any] | None:
+    """The value a cell shows on a base (the first slot's pick), with every other value known
+    there under `others`, best first (SPEC §13.11: no value is dropped, ranking only orders them).
+    `slots` are (offset into cands, resolver slot); the sections slot comes before the sheaf slot."""
+    off, slot = slots[0]
+    main = show(A, cands, off + slot["pick"][base], base, sections)
+    if main is None:
+        return None
+    fg = fg_of(A, cands[main["c"]], main["plain"], resolve)
+    if fg is not None:
+        main["fg"] = fg
+    others = []
+    for off, slot in slots:
+        for i in ranked(slot["cands"], base):
+            if off + i == main["c"]:
+                continue
+            o = show(A, cands, off + i, base, sections)
+            if o is not None:
+                other = {k: o[k] for k in OTHER_KEYS}
+                fg = fg_of(A, cands[off + i], o["plain"], resolve)
+                if fg is not None:
+                    other["fg"] = fg
+                others.append(other)
+    if others:
+        main["others"] = others
+    return main
 
 
 SUPER = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -205,6 +263,7 @@ def build(
 
     atlases = []
     open_cells = []
+    resolvers: dict[str, T.Resolver] = {}
     for aid, a in A.atlases.items():
         kind = A.kind(aid)
         K = KINDS[kind]
@@ -245,30 +304,27 @@ def build(
                 else None
             )
             for base in A.atlas_bases(aid):
+                if base not in resolvers:
+                    resolvers[base] = cell_resolver(A, table, base)
+                rs = resolvers[base]
                 if sl is not None:
                     if base in sl["pick"]:
-                        view["sheaf"][base] = show(
+                        view["sheaf"][base] = with_others(
                             A,
                             cands,
-                            offs["sheaf"] + sl["pick"][base],
+                            [(offs["sheaf"], sl)],
                             base,
                             False,
+                            rs,
                         )
                 if sect and base in sect["pick"]:
-                    v = show(
-                        A,
-                        cands,
-                        offs["sections"] + sect["pick"][base],
-                        base,
-                        True,
-                    )
+                    order = [(offs["sections"], sect)]
+                    if sl is not None:
+                        order.append((offs["sheaf"], sl))
+                    v = with_others(A, cands, order, base, True, rs)
                 elif sl is not None and base in sl["pick"]:
-                    v = show(
-                        A,
-                        cands,
-                        offs["sheaf"] + sl["pick"][base],
-                        base,
-                        True,
+                    v = with_others(
+                        A, cands, [(offs["sheaf"], sl)], base, True, rs
                     )
                 else:
                     v = None

@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, rea
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
-import { parseState, variantFor, layout } from "./assets/grid-core.js";
+import { parseState, variantFor, layout, secondValue } from "./assets/grid-core.js";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -126,12 +126,44 @@ function consoleBar(a) {
 <button type="button" class="lc-toggle" data-lc-toggle data-js hidden aria-expanded="true"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
 <div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
+<div class="lc-row" data-js hidden><span class="lc-cap">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div>` +
   `<button type="button" class="lc lc-guess" data-guess aria-describedby="lc-guess-note"><span>Wild</span><span>guesses</span></button></div>
 <p class="lc-status" id="lc-status" aria-live="polite"></p>
 <p id="lc-guess-note" class="sr-only">Hover over this button, or focus it, to fill every cell without a known value with a wild guess taken from the other atlases. It cannot be pressed. Guesses are not mathematics.</p>
 </nav>`;
 }
+
+// The coefficients toggle (SPEC §13.15; Konrad, 2026-12-04: "a toggle to rationalize, localize and complete the groups at
+// primes"): ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char], with the prime p chosen beside them. The integral view is the default.
+const COEF_BUTTONS = [["Z", "ℤ", "integral groups"], ["Q", "ℚ", "rationalized: ⊗ ℚ"], ["loc", "ℤ₍ₚ₎", "localized at p: ⊗ ℤ_(p)"],
+  ["comp", "∧ₚ", "completed at p: ⊗ ℤ_p"], ["inv", "[1/char]", "the characteristic of the base inverted"]];
+function coefButtons(a) {
+  const btns = COEF_BUTTONS.filter(([k]) => k !== "inv" || a.bases.some((b) => baseChar(b)))
+    .map(([k, label, title]) => `<button type="button" class="lc" data-coef="${k}" aria-pressed="false" title="${esc(title)}"><span>${esc(label)}</span></button>`).join("");
+  const opts = ATLAS_PRIMES.get(a.id).map((p) => `<option value="${p}">${p}</option>`).join("");
+  return `${btns}<label class="lc-prime">p = <select data-prime aria-label="the prime p">${opts}</select></label>`;
+}
+/** The characteristic a base fixes, as the browser reads it: [1, null] characteristic 0, [p, null] a prime, [null, n] an
+ *  unknown prime ≥ n, null where the base does not fix it. */
+function baseChar(b) {
+  const c = bases[b]?.characteristic;
+  if (c === undefined || c === null) return null;
+  if (typeof c === "object") return [null, c.at_least];
+  return [c === 0 ? 1 : c, null];
+}
+// The primes offered for ℤ₍ₚ₎ and ∧ₚ: 2, 3, 5, 7, every prime a localized value of the data is completed at, and every
+// prime that divides a torsion group of the atlas ("those used in the data").
+const primeOf = (q) => { let p = 2; while (q % p) p++; return p; };
+const LOC_PRIMES = [...B.entries, ...B.tables, ...B.families, ...B.rules, ...V.bases].map((x) => x.localization)
+  .filter((l) => l?.kind === "completion").map((l) => l.at);
+const ATLAS_PRIMES = new Map(B.atlases.map((a) => {
+  const ps = new Set([2, 3, 5, 7, ...LOC_PRIMES]);
+  for (const pg of a.pages) for (const c of pg.cells) for (const lv of Object.values(c.view || {})) for (const v of Object.values(lv || {})) {
+    for (const x of [v, ...(v?.others || [])]) for (const q of x?.fg?.[1] || []) ps.add(primeOf(q));
+  }
+  return [a.id, [...ps].sort((x, y) => x - y)];
+}));
 
 // What an atlas looks like in its default view: the console shows it while the pointer is on its button. One copy
 // of every atlas on every explorer page, values typeset once and shared (PH), a few kB compressed.
@@ -141,10 +173,10 @@ function locMark(loc) {
   if (!loc) return null;
   if (loc.kind === "completion") {
     const p = String(loc.at);
-    return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`,
+    return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`, k: "completion", at: loc.at,
       w: `${p}-complete value: a group of the ${p}-completed sphere, not the integral group` };
   }
-  return { m: "[1/p]", w: "value with the characteristic p of the base inverted, not the integral group" };
+  return { m: "[1/p]", k: "inversion", w: "value with the characteristic p of the base inverted, not the integral group" };
 }
 const PH = [];
 const phIdx = new Map();
@@ -527,6 +559,12 @@ function linksHtml(links, where) {
 // A cell's indices the same way in every atlas (UX review 2026-12-04): first those of the group and the sphere, in the
 // atlas's own order (coords: also the start of every cell's aria-label), then the derived ones the grid's axes use
 // (cx), without the layout-only "row" of the stable atlases.
+/** Another value of a cell for the grid data: formula index, status, verification, origin, item, how derived, localization. */
+function otherVariant(cand, o, h) {
+  return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id,
+    ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}), ...(o.fg ? { fg: o.fg } : {}),
+    ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}) };
+}
 function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere
   const fmt = (ks) => ks.filter((k) => k in c.coords).map((k) => `${k} = ${c.coords[k]}`).join(", ");
@@ -557,12 +595,16 @@ function explorerBody(a, pg, isIndex, home = false) {
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
           ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+          // the value as an explicit finitely generated group, for the coefficients view (SPEC §13.15)
+          ...(s.fg ? { fg: s.fg } : {}),
           // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
           ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
             (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
             cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
-          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id) };
+          tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
+          // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
+          ...(s.others ? { al: s.others.map((o) => otherVariant(c.cands[o.c], o, (x) => h(x, `cell of ${a.id}`))) } : {}) };
       }
     }
     const links = (c.links || []).map((l) => {
@@ -619,7 +661,9 @@ function explorerBody(a, pg, isIndex, home = false) {
   const coverText = cover.length ? ` ${cover.join("; ").replace(/^t/, "T")}; outside it, an empty cell means not entered yet, not unknown.` : "";
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
     modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText,
-    baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])) };
+    baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
+    // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
+    primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])) };
 
   // static grid for readers without JavaScript: default state
   const st = parseState("", D);
@@ -632,7 +676,9 @@ function explorerBody(a, pg, isIndex, home = false) {
     if (!v) return `<td class="empty"></td>`;
     const url = allItems[v.i]?.url || "#";
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
-    return `<td><a class="cell" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${lz}</a></td>`;
+    const sv = secondValue(v);
+    const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
+    return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
@@ -645,6 +691,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   }).join("");
   const controls = `<details id="filters" class="filters" open><summary>Filters</summary><form id="controls" hidden aria-label="Filters">
 <input type="hidden" name="base" value="${st.base}"><input type="hidden" name="level" value="${st.level}">
+<input type="hidden" name="coef" value="${st.coef}"><input type="hidden" name="p" value="${st.p}">
 ${fs("Axes", Object.keys(a.modes).map((m) => `<label><input type="radio" name="axes" value="${m}"> ${esc(a.mode_labels[m][0])}</label>`).join(""), Object.keys(a.modes).length > 1)}
 ${Object.keys(a.modes).length > 1 ? "" : `<input type="hidden" name="axes" value="${Object.keys(a.modes)[0]}">`}
 ${fs("Status", Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type="checkbox" name="status" value="${k}"> ${l}</label>`).join("") +
@@ -693,7 +740,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂ (bottom left): 2-complete value, [1/p]: characteristic inverted; shown only where no integral value is known</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
@@ -1234,7 +1281,7 @@ page("/404/", { title: "Not found", description: "Page not found.", canonical: n
 writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "app.js", "grid-core.js", "favicon.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
 cpSync(join(ROOT, "node_modules/katex/LICENSE"), join(OUT, "assets/katex/LICENSE.txt"));

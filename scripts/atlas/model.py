@@ -241,6 +241,20 @@ def _rank(c: Candidate, b: str) -> tuple[int, int, int, int]:
     )
 
 
+@deal.ensure(
+    lambda cands, b, result: (
+        sorted(result) == [i for i, c in enumerate(cands) if b in c.bases]
+    )
+)
+def ranked(cands: list[Candidate], b: str) -> list[int]:
+    """Indices of the candidates of one slot that hold on base b, best first (the resolver's
+    order, SPEC §13.11). The first is the pick; the others are shown beside it, never dropped."""
+    return sorted(
+        (i for i, c in enumerate(cands) if b in c.bases),
+        key=lambda i: (_rank(cands[i], b), i),
+    )
+
+
 def _resolved(
     cands: list[Candidate], table: dict[tuple[Any, ...], dict[str, Any]]
 ) -> bool:

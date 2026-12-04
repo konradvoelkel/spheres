@@ -1,6 +1,7 @@
 // Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue } from "./grid-core.js";
+import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -10,6 +11,9 @@ const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture
 const STATUS_LABEL = { proved: "proved", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_vanishing: "vanishing rule",
   transport: "carried over from another atlas" };
+// The coefficients view (SPEC §13.15): a computed group as text (screen readers), plain escaping.
+const groupText = (g) => groupHtml(g).replace(/<sub>([^<]*)<\/sub>/g, "_$1").replace(/<sup>([^<]*)<\/sup>/g, "^$1");
+const esc = (x) => String(x).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
 const DERIVED = {
   evaluation: "value on the base, from the sheaf by a cited evaluation",
   formal: "sections of the sheaf over the base (not evaluated further)",
@@ -77,14 +81,14 @@ function initGrid(D) {
   function readForm() {
     const f = new FormData(form);
     const q = new URLSearchParams();
-    for (const k of ["base", "level", "axes", "hl", "verif"]) if (f.get(k)) q.set(k, f.get(k));
+    for (const k of ["base", "level", "axes", "hl", "verif", "coef", "p"]) if (f.get(k)) q.set(k, f.get(k));
     q.set("status", f.getAll("status").join(","));
     q.set("tech", f.getAll("tech").join(","));
     return parseState("?" + q.toString(), D);
   }
 
   function writeForm(s) {
-    for (const k of ["base", "level", "axes", "hl", "verif"]) {
+    for (const k of ["base", "level", "axes", "hl", "verif", "coef", "p"]) {
       form.querySelectorAll(`[name="${k}"]`).forEach((el) => {
         if (el.tagName === "SELECT" || el.type === "hidden") el.value = s[k]; else if (el.type === "radio") el.checked = el.value === s[k];
       });
@@ -99,6 +103,9 @@ function initGrid(D) {
     document.querySelectorAll("a[data-keep-state]").forEach((a) => { a.href = a.dataset.path + qs; });
     lc?.querySelectorAll("button[data-base]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.base === st.base)));
     lc?.querySelectorAll("button[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === st.level)));
+    lc?.querySelectorAll("button[data-coef]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.coef === st.coef)));
+    const prime = lc?.querySelector("select[data-prime]");
+    if (prime) { prime.value = String(st.p); prime.disabled = !NEEDS_PRIME.has(st.coef); }
     render();
     retarget();
     foldSummary();
@@ -110,7 +117,7 @@ function initGrid(D) {
     if (!out) return;
     const txt = (el) => [...(el?.querySelectorAll("span") || [])].map((x) => x.textContent).join(" ");
     out.textContent = [txt(lc.querySelector('a[aria-current="page"]')), txt(lc.querySelector('button[data-base][aria-pressed="true"]')),
-      txt(lc.querySelector('button[data-level][aria-pressed="true"]'))].filter(Boolean).join(" · ");
+      txt(lc.querySelector('button[data-level][aria-pressed="true"]')), st.coef === "Z" ? "" : coefMark(st.coef, st.p)].filter(Boolean).join(" · ");
   }
 
   // ---- the selection ----
@@ -189,7 +196,7 @@ function initGrid(D) {
       if (a.getAttribute("aria-current") === "page") hoverable(a, () => { lc.dataset.mode = ""; say(); render(); });
       else if (P?.atlases[a.dataset.atlas]) hoverable(a, () => previewAtlas(a.dataset.atlas));
     }
-    for (const [k, attr] of [["base", "data-base"], ["level", "data-level"]]) {
+    for (const [k, attr] of [["base", "data-base"], ["level", "data-level"], ["coef", "data-coef"]]) {
       for (const b of lc.querySelectorAll(`button[${attr}]`)) {
         const val = b.getAttribute(attr);
         hoverable(b, () => {
@@ -206,6 +213,12 @@ function initGrid(D) {
         });
       }
     }
+    // The prime of ℤ₍ₚ₎ and ∧ₚ (SPEC §13.15).
+    lc.querySelector("select[data-prime]")?.addEventListener("change", (ev) => {
+      form.elements.namedItem("p").value = ev.target.value;
+      st = readForm();
+      update();
+    });
     const g = lc.querySelector("[data-guess]");
     if (g) {
       hoverable(g, () => { lc.dataset.mode = "guess"; render(st, { guess: true }); });
@@ -293,7 +306,8 @@ function initGrid(D) {
     const conv = document.createElement("a");
     conv.href = "/conventions/";
     conv.textContent = "Indexing conventions";
-    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}.${D.cover || ""} `, conv, ".");
+    const co = s.coef === "Z" ? "" : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
+    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}.${D.cover || ""} `, conv, ".");
     table.append(cap);
     const key = s.level + "|" + s.base;
     const guessed = new Map();
@@ -389,7 +403,21 @@ function initGrid(D) {
     const tc = techClass(v, s);
     if (tc) btn.classList.add(tc);
     if (!visible(v, s)) btn.classList.add("filtered");
+    // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
+    const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
+    if (cv) return coefButton(c, v, s, cv, btn);
     btn.innerHTML = D.html[v.h];
+    // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
+    const sv = secondValue(v);
+    if (sv) {
+      btn.classList.add("two");
+      const al = document.createElement("span");
+      al.className = "alt";
+      al.setAttribute("aria-hidden", "true");
+      al.title = sv.lz.w;
+      al.innerHTML = `${sv.lz.m} ${D.html[sv.h]}`;
+      btn.append(al);
+    }
     if (v.lz) {
       const lz = document.createElement("span");
       lz.className = "loc";
@@ -403,10 +431,79 @@ function initGrid(D) {
     g.setAttribute("aria-hidden", "true");
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
+  }
+
+  /** A cell in a coefficients view: "proved" (a source states it for this localization), "computed" (by the atlas, from
+   *  an explicit integral value) or "none" (the integral value, dimmed: nothing is computed from it). */
+  function coefButton(c, v, s, cv, btn) {
+    const mark = coefMark(s.coef, s.p);
+    const x = cv.x;
+    btn.dataset.status = x.st;
+    btn.dataset.origin = x.o;
+    btn.dataset.coef = cv.kind;
+    let label;
+    if (cv.kind === "computed") {
+      const cs = document.createElement("span");
+      cs.className = "cv";
+      cs.innerHTML = groupHtml(cv.g);
+      btn.append(cs);
+      label = `${groupText(cv.g)}, computed by the atlas from the integral value ${x.pl}`;
+    } else {
+      btn.innerHTML = D.html[x.h];
+      label = cv.kind === "proved" ? `${x.pl}, proved for this localization` : `${x.pl}, the integral value; nothing computed: ${cv.why}`;
+    }
+    const lz = document.createElement("span");
+    lz.className = "loc";
+    lz.setAttribute("aria-hidden", "true");
+    lz.textContent = cv.kind === "none" ? "ℤ" : mark;
+    lz.title = cv.kind === "proved" ? `proved for ${coefWords(s.coef, s.p)}` : cv.kind === "computed" ? `computed by the atlas: ${coefWords(s.coef, s.p)}`
+      : `integral value; ${cv.why}`;
+    btn.append(lz);
+    if (cv.warn) {
+      const w = document.createElement("span");
+      w.className = "warn";
+      w.setAttribute("aria-hidden", "true");
+      w.title = "the proved value differs from the integral value localized";
+      w.textContent = "⚠";
+      btn.append(w);
+      label += "; warning: it differs from the integral value localized";
+    }
+    const g = document.createElement("span");
+    g.className = "glyph";
+    g.setAttribute("aria-hidden", "true");
+    g.textContent = (x.o === "transport" ? "↔" : "") + GLYPH[x.st];
+    btn.append(g);
+    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}`);
+    if (c === sel) btn.setAttribute("aria-current", "true");
+    btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
+    return btn;
+  }
+
+  /** The coefficients view in the drawer: what the cell shows there and why (SPEC §13.15). */
+  function coefRows(v, row) {
+    const cv = coefView(v, st.coef, st.p, D.chars?.[st.base]);
+    if (!cv) return;
+    row("Coefficients", coefWords(st.coef, st.p));
+    const src = (x) => `${ORIGIN[x.o]}: ${D.items[x.i]?.title || x.i}`;
+    if (cv.kind === "proved") {
+      row("Proved for this localization", `${D.html[cv.x.h]} — ${esc(src(cv.x))}`, true);
+    }
+    if (cv.computed || cv.kind === "computed") {
+      const g = cv.g || cv.computed;
+      const integral = cv.kind === "computed" ? cv.x : cv.from;
+      row("Computed by the atlas", `${groupHtml(g)} — the integral value ${D.html[integral.h]} ${esc(tensorWords(st.coef, st.p))} ` +
+        `(${esc(STATUS_LABEL[integral.st])}; ${esc(src(integral))})`, true);
+      if (st.coef === "comp") row("Note", `This is the group functor applied to the integral group. It is the group of the ${st.p}-completed sphere when the group one degree lower is finitely generated too (no Hom(ℤ/${st.p}^∞, π_{n−1}) term); the atlas does not check that here.`);
+    }
+    if (cv.warn) row("Warning", "The proved value differs from the integral value localized (as W068 would say). One of them is wrong, or the localizations are not the same.");
+    if (cv.kind === "none") {
+      row("Not computed", `${cv.why}. The cell shows the integral value.`);
+      if (st.coef === "comp") row("Note", `Completing the sphere and completing this group may differ: π_n of the ${st.p}-completion sits between Ext(ℤ/${st.p}^∞, π_n) and Hom(ℤ/${st.p}^∞, π_{n−1}) (Ext and lim¹ terms), which is π_n ⊗ ℤ_${st.p} only for finitely generated groups.`);
+    }
   }
 
   function openFromHash() {
@@ -432,7 +529,7 @@ function initGrid(D) {
     const row = (k, val, html = false) => {
       const dt = document.createElement("dt"); dt.textContent = k;
       const dd = document.createElement("dd");
-      if (html) dd.innerHTML = val; else dd.textContent = val;
+      if (val instanceof Node) dd.append(val); else if (html) dd.innerHTML = val; else dd.textContent = val;
       dl.append(dt, dd);
     };
     row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
@@ -448,6 +545,8 @@ function initGrid(D) {
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
       if (v.ct) row("Sources of this cell", v.ct, true);
+      if (v.al) row("All values here", allValues(v));
+      coefRows(v, row);
       if (v.bd) {
         const [cs, ss, note] = v.bd;
         const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
@@ -516,6 +615,30 @@ function initGrid(D) {
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);
+  }
+
+  /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
+   *  decides the order (SPEC §13.11); the first is the one the grid shows. */
+  function allValues(v) {
+    const ol = document.createElement("ol");
+    ol.className = "all-values";
+    for (const x of [v, ...v.al]) {
+      const li = document.createElement("li");
+      const val = document.createElement("span");
+      val.innerHTML = D.html[x.h];
+      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${STATUS_LABEL[x.st]}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
+      const it = D.items[x.i];
+      if (it?.url) {
+        const a = document.createElement("a");
+        a.href = it.url;
+        a.textContent = it.title;
+        li.append(a);
+      } else li.append(it?.title || x.i);
+      if (x.via) li.append(` (via ${D.items[x.via]?.title || x.via})`);
+      if (x.d && DERIVED[x.d]) li.append(`; ${DERIVED[x.d]}`);
+      ol.append(li);
+    }
+    return ol;
   }
 
   /** "In other atlases": one group per atlas; links about whose map nothing is recorded wait behind "+N more". */

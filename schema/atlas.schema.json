@@ -588,6 +588,28 @@
         },
         "localization": {
           "$ref": "#/$defs/localization"
+        },
+        "characteristic": {
+          "description": "The characteristic the base fixes, for the coefficients view [1/char] and W068 on values with the characteristic inverted (SPEC §13.15): 0, a prime, or {at_least: n} for an unknown prime p >= n (finite fields of odd characteristic: 3). Left out where the base does not fix it.",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at_least"
+              ],
+              "properties": {
+                "at_least": {
+                  "type": "integer",
+                  "minimum": 2
+                }
+              }
+            }
+          ]
         }
       }
     },

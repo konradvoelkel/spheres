@@ -286,3 +286,41 @@ def test_family_against_a_localized_value(
 ) -> None:
     d = stable_family_and_table(fam, tab, fam_loc, tab_loc, status)
     assert validate_codes(d) == codes
+
+
+# ---- both values in a cell (Konrad 2026-12-04: "Can we not have both?") ---------------------
+
+
+def test_ranked_puts_the_pick_first_and_keeps_every_value() -> None:
+    from atlas.model import ranked
+
+    local = cand("entry", "Z/8", AT2)
+    integral = cand("transport", "pi^s_3 . ?", None)
+    slot = next(iter(Atlas.resolve([local, integral]).values()))
+    order = ranked(slot["cands"], "integral")
+    assert order[0] == slot["pick"]["integral"]
+    assert (
+        slot["cands"][order[0]] is integral
+    )  # integral first, whatever its origin
+    assert sorted(order) == [0, 1]  # the localized value is kept, second
+
+
+def test_bundle_keeps_the_localized_value_beside_the_integral_one() -> None:
+    from build_browser_data import build
+
+    bundle = build(with_localized_table(), None)
+    cl = next(a for a in bundle["atlases"] if a["id"] == "cl")
+    cells = {
+        (c["target"]["n"], c["source"]["i"]): c
+        for pg in cl["pages"]
+        for c in pg["cells"]
+    }
+    cell = cells[(4, 5)]
+    v = cell["view"]["sections"]["integral"]
+    assert cell["cands"][v["c"]]["origin_id"] == "tab"
+    others = v["others"]
+    assert [cell["cands"][o["c"]]["origin_id"] for o in others] == ["tab2"]
+    assert cell["cands"][others[0]["c"]]["localization"]["at"] == 2
+    assert others[0]["plain"] == "Z/2"
+    # a cell with one value has no `others`
+    assert "others" not in cells[(3, 3)]["view"]["sections"]["integral"]
