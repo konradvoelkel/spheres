@@ -39,6 +39,9 @@
 - Błaszczyk–Marzantowicz–Singh, *Equivariant maps between representation spheres* (Bull. Belg. Math. Soc. Simon Stevin 2017,
   arXiv 1704.01656v2): the first rule of the $C_2$-equivariant unstable atlas, $\pi^{C_2}_{a,b}(S^{p,q})=0$ when $a-b<p-q$ and $a<p$
   (equivariant obstruction theory; new technique `equivariant_obstruction_theory`), 80 cells of the grid.
+- Guillou–Isaksen, *The Bredon–Landweber region in $C_2$-equivariant stable homotopy groups* (arXiv 1907.01539v1): a note on why
+  the geometric fixed points of $\pi^{C_2}_{n,n}$ hit only $2^{f(n)}\mathbb{Z}$ (Landweber's theorem, conjectured by Bredon), shown on the
+  coweight-zero cells of the $C_2$ stable atlas.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 
