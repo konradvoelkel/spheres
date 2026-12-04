@@ -166,6 +166,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "map": "the map's index transform has no Lean rendering",
     "name": "a name clashes with the base field",
     "expression": "a condition has no Lean rendering",
+    "exponent": "an exponent bound has no Lean rendering yet",
     "other": "other",
 }
 
@@ -242,6 +243,9 @@ _OPS: dict[type, str] = {
     ast.Sub: "-",
     ast.Mult: "*",
     ast.Mod: "%",
+    # Python's floor division and Lean's `Int./` (Euclidean) agree for a positive divisor, the only
+    # kind expr.py admits
+    ast.FloorDiv: "/",
 }
 _CMPS: dict[type, str] = {
     ast.Eq: "=",
@@ -283,6 +287,10 @@ def _lean(n: ast.AST, names: Mapping[str, str]) -> str:
         return names[n.id]
     if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
         return f"({_lean(n.left, names)} {_OPS[type(n.op)]} {_lean(n.right, names)})"
+    if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+        raise Unexpressible(
+            f"the function {n.func.id} has no Lean rendering", "expression"
+        )
     if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
         return f"(-{_lean(n.operand, names)})"
     if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
@@ -777,6 +785,11 @@ def rule_block(
     level = r.level or levels_of(kind)[0]
     ctx, bb = _ctx(dom, r.base.id, symbols)
     path = dom.atlases[r.atlas].path
+    if r.kind == "exponent":
+        raise Unexpressible(
+            "an exponent bound (p^e kills the p-primary part) has no Lean rendering yet",
+            "exponent",
+        )
     if r.kind == "vanishing":
         names = [*K.target, *K.source]
         v = {n: n for n in names}

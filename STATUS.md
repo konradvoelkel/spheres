@@ -19,6 +19,10 @@
 | deploy | live as staging at spheres.konradvoelkel.com since 2026-12-04; `762614c` (as `aac8c7b`, plus the Lean statements for every item, the typed domain and contracts, base `char2_field`) since 2026-12-04 (late night), built without the write path (`SPHERES_WRITE=0`) | live smoke 2026-12-04 after `762614c`: 14 passed, the 2 write-path tests skip on a live origin |
 | server | role `spheres` with the write path applied (server `a648f05`, `6ac327b`), switch `spheres_write` off: `make site` changed nothing | `make check`, `make dry`/`make site TAGS=spheres` changed=0 |
 
+## Schema features for the literature lanes (2026-12-04; no data uses them yet)
+
+- Exponent rules (`kind: exponent`, SPEC §2.4.1): E069 against entries, tables and families; drawer and rule page; no Lean; expressions gain `//` and `adams_m`, `landweber_b`. Checked by `tests/test_exponent.py`, a scratch build with Selick and Cohen–Moore–Neisendorfer rules (the Toda tables satisfy both).
+
 ## Not done / not checked
 
 - The write path is not live: the server role has it, but the switch is off (vault entries, deploy key and the switch are Konrad's); `site/deploy-app.sh` has never run against the server; no real Claude API call has been made (only the fake client); the new privacy text awaits Konrad's review.

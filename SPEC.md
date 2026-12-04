@@ -215,6 +215,13 @@ Many results are uniform in the indices. A family is expanded into cells inside 
 Expressions are parsed with Python's `ast` against a whitelist (names, integer constants,
 `+`, `-`, comparisons, `and`, `or`) — never `eval`.
 
+As built (2026-12-04): also `*`, `%`, `not`, integer division `//` by a positive constant (Lean `/`, which
+agrees for a positive divisor), and two functions of one argument, computed exactly in `scripts/atlas/expr.py`:
+`adams_m(k)`, Adams' $m(2s)$ for the stem $k=4s-1$ (the denominator of $B_{2s}/4s$, so 24, 240, 504, 480, 264 for
+$k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
+1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
+$4\mid n$). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
+
 ### 2.4 Rules (derived cells)
 
 Rules are like families but state *relations* rather than values:
@@ -231,6 +238,39 @@ that base > explicit entry on a more general base (specialized) > family > rule.
 sources disagree (e.g. an explicit nonzero value inside `morel_vanishing`) the validator
 fails with both ids. Two explicit entries on the same cell are an error unless one
 `supersedes` the other.
+
+#### 2.4.1 Exponent rules (2026-12-04)
+
+A rule of `kind: exponent` bounds the exponent of the groups in a region without giving them: for every prime $p$
+it names, $p^e$ annihilates the $p$-primary torsion of every group in the region (Selick: $p$ kills the $p$-primary
+part of $\pi_k(S^3)$, $k>3$, $p$ odd; Cohen–Moore–Neisendorfer: $p^n$ for $S^{2n+1}$; James: $4^n$ at 2).
+
+```yaml
+- id: selick_odd_exponent_s3
+  atlas: classical_unstable
+  title: Odd-primary exponent of the 3-sphere
+  kind: exponent
+  where: n == 3 and i > 3             # the region, over the kind's coordinates (as vanishing rules)
+  exponent: {prime: odd, power: 1}    # prime: a prime, `odd` or `all`; power: an integer or an expression
+  base: {id: integral}                #   in the same coordinates, e.g. '(n - 1) // 2' for S^{2m+1}
+  status: proved
+  statement: ...
+  techniques: []
+  citations: [{ref: Selick1978, locator: 'Theorem, p. 407'}]
+  verification: {level: citation_checked, by: ..., date: ...}
+  added: 2026-12-04
+```
+
+- The rule gives no value and no candidate. Its cells carry the bound as a constraint: the drawer shows it
+  ("3¹ kills the 3-primary part") over the bases the rule applies to; the rule page says how many cells of the
+  window lie in its region.
+- **E069**: an entry, table cell or family value in the region, on a base the rule applies to, with a summand
+  $\mathbb{Z}/p^f$, $f>e$ (`Z/9` where 3 kills the 3-part). Free summands have no $p$-torsion; opaque summands are not
+  counted. A value completed at $q$ is checked at $q$ only, a rule completed at $q$ speaks of $q$ only; a value or rule
+  with the characteristic inverted is not checked. E050: `exponent` missing or on another kind, a power that does not
+  compile or is negative in the region, a `prime` that is not one; W052: no cell in the window.
+- Lean: no statement yet (skip category `exponent`); a later rendering would be
+  `∀ x : G, (∃ k, p ^ k • x = 0) → p ^ e • x = 0`.
 
 ### 2.5 Realizations, implications, external targets
 
@@ -1137,7 +1177,8 @@ What this does not do: prove any A¹-homotopy theory; the placeholders stay plac
 
 W066 values incomparable (normal forms differ only in opaque parts); W067 value kept as free text
 (no term). Existing W063/W065 now compare normal forms. E084 a map rule with property `completion` on a
-map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
+map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11). E069: a value breaks an exponent
+rule (§2.4.1).
 
 ### 15.8 Order (milestones M5–M9)
 

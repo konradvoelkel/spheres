@@ -740,3 +740,25 @@ def localize(nf: NF, p: int) -> NF | None:
         torsion=tuple(q for q in nf.torsion if q % p == 0),
         padic=tuple(sorted([p] * nf.rank + [q for q in nf.padic if q == p])),
     )
+
+
+# ---- exponents (SPEC §2.4.1) ---------------------------------------------------------------
+
+
+@deal.pre(lambda nf, p: is_prime(p))
+@deal.post(lambda r: r >= 0)
+@deal.safe
+def p_exponent(nf: NF, p: int) -> int:
+    """The largest e with Z/p^e a summand of the known torsion of a normal form (0 if none).
+
+    Free, l-adic, p-adic and opaque summands are not counted: what is returned is a lower bound
+    for the exponent of the p-primary torsion, exact when the form is concrete and integral."""
+    out = 0
+    for q in nf.torsion:
+        e = 0
+        while q % p == 0:
+            q //= p
+            e += 1
+        if q == 1:
+            out = max(out, e)
+    return out

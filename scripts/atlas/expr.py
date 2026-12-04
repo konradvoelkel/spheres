@@ -1,7 +1,9 @@
 """A tiny, closed expression language for families and rules.
 
-Grammar: integer constants, names from an allowlist, + - * %, unary -, comparisons (chained),
-and / or / not. Interpreted node by node; nothing is ever passed to eval().
+Grammar: integer constants, names from an allowlist, + - * %, integer division `//` by a positive
+constant, unary -, comparisons (chained), and / or / not, and calls of the functions in FUNCS
+(`adams_m(k)`, `landweber_b(n)`) on one argument. Interpreted node by node; nothing is ever passed
+to eval().
 """
 
 from __future__ import annotations
@@ -9,6 +11,9 @@ from __future__ import annotations
 import ast
 import operator
 from collections.abc import Callable, Mapping
+from fractions import Fraction
+from functools import cache
+from math import comb
 from typing import Any
 
 import deal
@@ -18,6 +23,7 @@ _BIN = {
     ast.Sub: operator.sub,
     ast.Mult: operator.mul,
     ast.Mod: operator.mod,
+    ast.FloorDiv: operator.floordiv,  # by a positive constant only (_check)
 }
 _CMP = {
     ast.Eq: operator.eq,
@@ -33,15 +39,67 @@ class ExprError(ValueError):
     pass
 
 
+# ---- functions -----------------------------------------------------------------------------
+
+
+@cache
+def bernoulli(n: int) -> Fraction:
+    """The Bernoulli number B_n (B_1 = -1/2), exactly."""
+    if n < 0:
+        raise ExprError(f"B_{n} is not defined")
+    if n == 0:
+        return Fraction(1)
+    if n > 1 and n % 2:
+        return Fraction(0)
+    return -sum(
+        (comb(n + 1, j) * bernoulli(j) for j in range(n)), Fraction(0)
+    ) / (n + 1)
+
+
+def adams_m(k: int) -> int:
+    """Adams' m(2s) for the stem k = 4s - 1: the denominator of B_{2s}/4s (J(X) IV, §2).
+
+    The order of the image of J in the stable stem k, e.g. 24, 240, 504, 480 for k = 3, 7, 11, 15."""
+    if k < 3 or k % 4 != 3:
+        raise ExprError(f"adams_m({k}): the stem must be 4s - 1 with s >= 1")
+    s = (k + 1) // 4
+    return (bernoulli(2 * s) / (4 * s)).denominator
+
+
+def landweber_b(n: int) -> int:
+    """Landweber's b_n (Ann. of Math. 89, 1969, §2): a_n = 2^theta(n), theta(n) the number of
+    0 < k < n with k = 0, 1, 2, 4 mod 8; b_n = 2 a_n for n not divisible by 4, else 4 a_n."""
+    if n < 1:
+        raise ExprError(f"landweber_b({n}): n must be positive")
+    theta = sum(1 for k in range(1, n) if k % 8 in (0, 1, 2, 4))
+    return int(2**theta * (4 if n % 4 == 0 else 2))
+
+
+FUNCS: dict[str, Callable[[int], int]] = {
+    "adams_m": adams_m,
+    "landweber_b": landweber_b,
+}
+
+
 def names_read(src: object) -> set[str]:
-    """The names an expression mentions (empty for a constant or unparseable text)."""
+    """The names an expression mentions, without the functions it calls (empty for a constant or
+    unparseable text)."""
     if not isinstance(src, str):
         return set()
     try:
         tree = ast.parse(src.strip(), mode="eval")
     except SyntaxError:
         return set()
-    return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
+    called = {
+        id(n.func)
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+    }
+    return {
+        n.id
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Name) and id(n) not in called
+    }
 
 
 @deal.raises(ExprError)
@@ -74,8 +132,25 @@ def _check(n: ast.AST, names: frozenset[str], src: str) -> None:
                 f"unknown name {n.id!r} in {src!r} (allowed: {', '.join(sorted(names))})"
             )
     elif isinstance(n, ast.BinOp) and type(n.op) in _BIN:
+        if isinstance(n.op, ast.FloorDiv) and not (
+            isinstance(n.right, ast.Constant)
+            and type(n.right.value) is int
+            and n.right.value > 0
+        ):
+            raise ExprError(f"`//` only by a positive constant in {src!r}")
         _check(n.left, names, src)
         _check(n.right, names, src)
+    elif isinstance(n, ast.Call):
+        if not (
+            isinstance(n.func, ast.Name)
+            and n.func.id in FUNCS
+            and len(n.args) == 1
+            and not n.keywords
+        ):
+            raise ExprError(
+                f"only {', '.join(sorted(FUNCS))} of one argument may be called in {src!r}"
+            )
+        _check(n.args[0], names, src)
     elif isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.Not)):
         _check(n.operand, names, src)
     elif isinstance(n, ast.BoolOp) and isinstance(n.op, (ast.And, ast.Or)):
@@ -111,6 +186,12 @@ def _closure(n: ast.AST) -> Callable[[Mapping[str, int]], int | bool]:
         if isinstance(n.op, ast.And):
             return lambda env: all(f(env) for f in parts)
         return lambda env: any(f(env) for f in parts)
+    if isinstance(n, ast.Call):
+        assert isinstance(n.func, ast.Name), (
+            "_check admits named functions only"
+        )
+        fn, arg = FUNCS[n.func.id], _closure(n.args[0])
+        return lambda env: fn(int(arg(env)))
     if isinstance(n, ast.Compare):
         first = _closure(n.left)
         rest = [
@@ -145,6 +226,11 @@ def _eval(n: ast.AST, env: Mapping[str, int]) -> Any:
         if isinstance(n.op, ast.And):
             return all(_eval(v, env) for v in n.values)
         return any(_eval(v, env) for v in n.values)
+    if isinstance(n, ast.Call):
+        assert isinstance(n.func, ast.Name), (
+            "_check admits named functions only"
+        )
+        return FUNCS[n.func.id](int(_eval(n.args[0], env)))
     if isinstance(n, ast.Compare):
         left = _eval(n.left, env)
         for op, c in zip(n.ops, n.comparators, strict=True):

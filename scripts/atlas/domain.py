@@ -142,9 +142,18 @@ class Family(Item):
 
 @dataclass(frozen=True)
 class Rule(Item):
-    kind: str  # vanishing | isomorphism
+    kind: str  # vanishing | isomorphism | exponent
     where: str
     between: tuple[Idx, ...]
+    # kind exponent: {prime: p | odd | all, power: e} (SPEC §2.4.1)
+    exponent: Mapping[str, Any] | None = None
+
+    def __post_init__(self) -> None:
+        super().__post_init__()
+        _inv(
+            (self.kind == "exponent") == (self.exponent is not None),
+            f"{self.id}: exponent iff kind exponent",
+        )
 
 
 @dataclass(frozen=True)
@@ -407,6 +416,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
             kind=r["kind"],
             where=str(r.get("where", "")),
             between=tuple(_frozen(x) for x in r.get("between") or []),
+            exponent=_frozen(r["exponent"]) if r.get("exponent") else None,
         )
         for r in plain.get("rules") or []
     ]

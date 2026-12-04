@@ -49,6 +49,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_localization(A, plain)
     out += check_graph(A, plain)
     out += check_cells(A, plain)
+    out += check_exponents(A, plain)
     out += check_lean(A, plain)
     out += check_implications(A, plain)
     out += check_maps_agree(A)
@@ -603,6 +604,30 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             compile_expr(r.get("where", "True"), names)
         except ExprError as e:
             out.append(Finding("E050", str(e), ("rules", i, "where")))
+        if (r.get("kind") == "exponent") != ("exponent" in r):
+            out.append(
+                Finding(
+                    "E050",
+                    "`exponent` belongs to a rule of kind exponent, and it needs one",
+                    ("rules", i),
+                )
+            )
+        elif r.get("kind") == "exponent":
+            try:
+                compile_expr(r["exponent"].get("power"), k.vanishing_names)
+            except ExprError as e:
+                out.append(
+                    Finding("E050", str(e), ("rules", i, "exponent", "power"))
+                )
+            pr = r["exponent"].get("prime")
+            if isinstance(pr, int) and not T.is_prime(pr):
+                out.append(
+                    Finding(
+                        "E050",
+                        f"exponent at {pr}, which is not a prime",
+                        ("rules", i, "exponent", "prime"),
+                    )
+                )
         if r.get("kind") == "isomorphism" and len(r.get("between") or []) != 2:
             out.append(
                 Finding(
@@ -875,6 +900,20 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     ("families", list(A.families).index(fid)),
                 )
             )
+    regions = {
+        r["id"]: len(A.region(r))
+        for r in A.rules.values()
+        if r.get("kind") == "exponent"
+    }
+    for rid, n in regions.items():
+        if not n:
+            out.append(
+                Finding(
+                    "W052",
+                    f"rule {rid!r} has no cell in the display window",
+                    ("rules", list(A.rules).index(rid)),
+                )
+            )
     for rid, cs in van.items():
         if not cs:
             out.append(
@@ -939,6 +978,100 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                         Finding(
                             code,
                             f"family {fc.origin_id!r} says {fc.plain!r}, here {c.plain!r}",
+                            P + ("value",),
+                        )
+                    )
+    return out
+
+
+def _primes_of(nf: T.NF, which: str) -> list[int]:
+    """The primes of the known torsion of a normal form; without 2 for 'odd'."""
+    ps = sorted(
+        {
+            p
+            for q in nf.torsion
+            for p in range(2, q + 1)
+            if q % p == 0 and T.is_prime(p)
+        }
+    )
+    return [p for p in ps if which == "all" or p != 2]
+
+
+def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """E069: a value whose p-primary part has a summand Z/p^f with f > e inside the region of an
+    exponent rule `p^e` (SPEC §2.4.1). Checked against entries, table cells and family values on
+    a base the rule applies to. A value completed at q has no p-part for p != q; a rule completed
+    at q speaks only of q; an inverted characteristic is not checked (the prime is unknown)."""
+    rules = [r for r in A.rules.values() if r.get("kind") == "exponent"]
+    if not rules:
+        return []
+    out: list[Finding] = []
+    index = {e.get("id"): i for i, e in _items(d, "entries")}
+    vals: list[tuple[Candidate, Path, dict[str, Any]]] = []
+    for en in A.active_entries():
+        vals.append((A.entry_candidate(en), ("entries", index[en["id"]]), en))
+    for i, tb in _items(d, "tables"):
+        for j, c in enumerate(A.table_candidates(tb)):
+            vals.append((c, ("tables", i, "cells", j), tb))
+    for i, fam in _items(d, "families"):
+        try:
+            vals += [
+                (c, ("families", i), fam) for c in A.family_candidates(fam)
+            ]
+        except (ExprError, KeyError):
+            continue  # check_cells reports the expansion
+    for r in rules:
+        RP: Path = ("rules", list(A.rules).index(r["id"]))
+        rloc = A.localization(r)
+        if rloc and rloc.get("kind") != "completion":
+            continue
+        K = KINDS[A.kind(r["atlas"])]
+        try:
+            where = compile_expr(r["where"], K.vanishing_names)
+        except ExprError:
+            continue
+        app = A.applicable_bases(r["base"], r["atlas"])
+        try:
+            neg = [
+                K.group_tex(t, s)
+                for t, s in A.region(r)
+                if A.exponent_of(r, t, s)[1] < 0
+            ]
+        except ExprError:
+            continue  # check_expressions reports it
+        if neg:
+            out.append(
+                Finding(
+                    "E050",
+                    f"exponent < 0 at {neg[0]}",
+                    RP + ("exponent", "power"),
+                )
+            )
+            continue
+        for c, P, it in vals:
+            if c.atlas != r["atlas"] or it["base"]["id"] not in app:
+                continue
+            if c.term is None or not where(K.coords(c.target, c.source)):
+                continue
+            if c.localization and c.localization.get("kind") != "completion":
+                continue
+            try:
+                nf = T.normalize(c.term, A.voc)
+                primes, e = A.exponent_of(r, c.target, c.source)
+            except (T.TermError, ExprError):
+                continue
+            ps = primes if isinstance(primes, list) else _primes_of(nf, primes)
+            for loc in (rloc, c.localization):
+                if loc:
+                    ps = [p for p in ps if p == loc["at"]]
+            for p in ps:
+                f = T.p_exponent(nf, p)
+                if f > e:
+                    out.append(
+                        Finding(
+                            "E069",
+                            f"{c.plain!r} has the summand Z/{p**f}; rule {r['id']!r} "
+                            f"says {p}^{e} kills its {p}-primary part",
                             P + ("value",),
                         )
                     )

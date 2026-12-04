@@ -498,8 +498,10 @@ function explorerBody(a, pg, isIndex, home = false) {
     }
     const n = notesFor(a.id, c.target, c.source);
     n.forEach((id) => usedNotes.add(id));
+    // What a rule says about the cell without giving a value (an exponent, SPEC §2.4.1): [rule, text, status, bases].
+    const x = (c.constraints || []).map((k) => { used.add(k.rule); return [k.rule, k.text, k.status, k.bases]; });
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      ...coordsOf(a, c), ...(n.length ? { n } : {}) };
+      ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(x.length ? { x } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
   // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
@@ -778,16 +780,26 @@ ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
 }
 
+/** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
+function exponentFacts(r) {
+  const x = r.exponent;
+  const p = typeof x.prime === "number" ? String(x.prime) : "p";
+  const which = x.prime === "odd" ? ", for every odd prime p" : x.prime === "all" ? ", for every prime p" : "";
+  const e = typeof x.power === "number" ? String(x.power) : "e";
+  return `${tex(`${p}^{${e}}`, false, r.id)} annihilates the ${esc(p)}-primary part of each group${which}` +
+    `${typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`}${x.note ? `. ${inline(x.note, r.id)}` : ""}`;
+}
 for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>
 ${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
-<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
+${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
+<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : "Cells produced"}</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
 <h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
-  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: determines ${r.cell_count} cells`), body, script: true });
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: ${r.exponent ? "bounds the exponent of" : "determines"} ${r.cell_count} cells`), body, script: true });
 }
 
 // ---------- home ----------

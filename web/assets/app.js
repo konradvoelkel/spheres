@@ -449,6 +449,10 @@ function initGrid(D) {
     } else {
       row("Value", "nothing catalogued in this atlas yet");
     }
+    // Constraints without a value (exponent rules, SPEC §2.4.1), for the base shown.
+    for (const [rid, text, status, bases] of c.x || []) {
+      if (bases.includes(st.base)) row("Exponent", `${text} (${D.items[rid]?.title || rid}; ${STATUS_LABEL[status]})`);
+    }
     body.append(dl);
     if (WRITE) {
       const act = document.createElement("p");

@@ -95,12 +95,48 @@ def show(
     }
 
 
+SUPER = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+
+
+def exponent_text(primes: list[int] | str, e: int) -> str:
+    """'3¹ kills the 3-primary part', 'pᵉ kills the p-primary part for every odd prime p'."""
+    sup = str(e).translate(SUPER)
+    if isinstance(primes, list):
+        return " and ".join(
+            f"{p}{sup} kills the {p}-primary part" for p in primes
+        )
+    which = "odd prime" if primes == "odd" else "prime"
+    return f"p{sup} kills the p-primary part for every {which} p"
+
+
+def constraints(A: Atlas) -> dict[tuple[Any, ...], list[dict[str, Any]]]:
+    """Per cell, what exponent rules say about it (SPEC §2.4.1): shown in the drawer."""
+    out: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
+    for r in A.rules.values():
+        if r.get("kind") != "exponent":
+            continue
+        bases = sorted(A.applicable_bases(r["base"], r["atlas"]))
+        for t, s in A.region(r):
+            primes, e = A.exponent_of(r, t, s)
+            out.setdefault((r["atlas"], cell_key(t, s)), []).append(
+                {
+                    "rule": r["id"],
+                    "kind": "exponent",
+                    "text": exponent_text(primes, e),
+                    "status": r["status"],
+                    "bases": bases,
+                }
+            )
+    return out
+
+
 def build(
     plain: dict[str, Any], lean_audit: dict[str, Any] | None
 ) -> dict[str, Any]:
     A = Atlas(plain)
     table = A.resolve(A.candidates())
     edges = A.edges()
+    cons = constraints(A)
 
     # links per cell, both directions
     links: dict[tuple[Any, ...], list[Any]] = {}
@@ -250,6 +286,7 @@ def build(
                     "view": view,
                     "links": lk,
                     "group_tex": K.group_tex(t, s),
+                    "constraints": cons.get((aid, cell_key(t, s)), []),
                 }
             )
             seen_open = set()
@@ -380,7 +417,12 @@ def build(
     ]
     cands_all = A.candidates()
     rules = [
-        {**r, "cell_count": sum(1 for c in cands_all if c.origin_id == r["id"])}
+        {
+            **r,
+            "cell_count": len(A.region(r))
+            if r.get("kind") == "exponent"
+            else sum(1 for c in cands_all if c.origin_id == r["id"]),
+        }
         for r in A.rules.values()
     ]
     map_rules = [

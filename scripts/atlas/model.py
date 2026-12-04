@@ -584,6 +584,28 @@ class Atlas:
         rec(0, {})
         return out
 
+    def region(self, r: dict[str, Any]) -> list[tuple[Idx, Idx]]:
+        """The window cells where a vanishing or exponent rule's `where` holds."""
+        kind = KINDS[self.kind(r["atlas"])]
+        where = compile_expr(r["where"], kind.vanishing_names)
+        return [
+            (t, s)
+            for t, s in self.window(r["atlas"])
+            if where(kind.coords(t, s))
+        ]
+
+    def exponent_of(
+        self, r: dict[str, Any], t: Idx, s: Idx
+    ) -> tuple[list[int] | str, int]:
+        """An exponent rule at a cell: the primes it names (a list, or 'odd' / 'all') and e."""
+        kind = KINDS[self.kind(r["atlas"])]
+        ex = r["exponent"]
+        e = int(
+            compile_expr(ex["power"], kind.vanishing_names)(kind.coords(t, s))
+        )
+        p = ex["prime"]
+        return ([int(p)] if isinstance(p, int) else str(p)), e
+
     def vanishing_candidates(self, r: dict[str, Any]) -> list[Candidate]:
         kind = KINDS[self.kind(r["atlas"])]
         where = compile_expr(r["where"], kind.vanishing_names)

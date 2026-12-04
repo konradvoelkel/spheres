@@ -223,6 +223,21 @@ def m_w068(d: dict[str, Any]) -> None:
     localized_table(d, "Z/4", "\\mathbb{Z}/4")
 
 
+def m_e069(d: dict[str, Any]) -> None:
+    # the 2-primary part Z/2 of pi_5(S^4) where a rule says 2^0 kills it
+    d["rules"].append(
+        {
+            **d["rules"][0],
+            "id": "expo",
+            "atlas": "cl",
+            "kind": "exponent",
+            "where": "n == 4",
+            "exponent": {"prime": 2, "power": 0},
+            "base": {"id": "integral"},
+        }
+    )
+
+
 def m_w066(d: dict[str, Any]) -> None:
     # the family says K^MW_0 = GW, a named sheaf: not comparable with Z
     add_entry(

@@ -1708,7 +1708,8 @@
         "kind": {
           "enum": [
             "vanishing",
-            "isomorphism"
+            "isomorphism",
+            "exponent"
           ]
         },
         "where": {
@@ -1730,6 +1731,43 @@
         },
         "localization": {
           "$ref": "#/$defs/localization"
+        },
+        "exponent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prime",
+            "power"
+          ],
+          "description": "For kind exponent (SPEC §2.4.1): for every prime p named by `prime`, p^power annihilates the p-primary torsion of every group in the region `where`.",
+          "properties": {
+            "prime": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 2
+                },
+                {
+                  "enum": [
+                    "odd",
+                    "all"
+                  ]
+                }
+              ],
+              "description": "A prime, `odd` (every odd prime) or `all` (every prime)."
+            },
+            "power": {
+              "type": [
+                "integer",
+                "string"
+              ],
+              "description": "The exponent e, a non-negative integer or an expression in the coordinates of the atlas kind (as in `where`)."
+            },
+            "note": {
+              "type": "string",
+              "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+            }
+          }
         }
       }
     },

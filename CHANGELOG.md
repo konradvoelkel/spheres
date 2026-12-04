@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (late night) — schema requests from the literature lanes
+
+- Exponent rules (SPEC §2.4.1): `kind: exponent` with `exponent: {prime: <p> | odd | all, power: <e or an expression>}` says that $p^e$ kills the $p$-primary part of every group in its region (Selick, Cohen–Moore–Neisendorfer, James). It gives no value; its cells show the bound in the drawer, and a value with a larger $p$-primary summand is an error (**E069**). No Lean statement yet. The expression language gains integer division by a positive constant and the functions `adams_m(k)` (Adams' $m(2s)$, $k=4s-1$) and `landweber_b(n)`.
+
 ## 2026-12-04 (late night) — the Lean page shows the whole Lean track
 
 - `/lean/` shows what the generator writes, not only the 4 entries with a tracked `lean.status`: 443 statements in 17 files (300 on mathlib notions only, the classical unstable ones; 143 against placeholders), the 17 items without a statement with the generator's reason (6 over Spec ℤ, 6 open, 4 qualified map rules, 1 symbol without a rendering), the placeholders of `Core.lean` ranked by the statements that need them ("what mathlib would need", each linked to its items), one statement and a collapsed list per atlas, the map rules' statements, the toolchain (Lean and mathlib `v4.36.0`) and the checks. Every entry, table, family and rule page has a Lean section with its statement(s) or the reason there is none; table values link to their cell's statement. Data: `build/lean.json` (246 KiB, build time only) from `scripts/atlas/lean_report.py` over `lean.inventory`; the placeholders a statement needs agree with the `#print axioms` audit on all 441 audited statements (SPEC §5.5). The audit's own placeholder list no longer cuts `C2Pi` to `C`.

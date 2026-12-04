@@ -50,6 +50,7 @@ CODES: dict[str, str] = {
     "W066": "values cannot be compared (they differ only in named groups or extensions)",
     "W067": "value is not a term (kept as free text; no comparison, no Lean)",
     "W068": "localized value differs from the localized value of another item on the same cell",
+    "E069": "value has a p-primary summand of larger order than an exponent rule allows",
     "E070": "Lean declaration name does not match the entry id",
     "E071": "Lean stub requested but the statement is not expressible",
     "E072": "Lean fields set while lean.status is none",
