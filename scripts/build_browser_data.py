@@ -207,6 +207,7 @@ def build(plain: dict, lean_audit: dict | None) -> dict:
             "title": plain["title"], "license": plain["license"], "atlases": atlases,
             "vocabularies": plain["vocabularies"], "references": plain["references"],
             "rules": rules, "map_rules": map_rules, "families": families, "tables": tables, "entries": entries,
+            "notes": plain.get("notes") or [],
             "open_cells": open_cells,
             "lean_targets": dict(sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))), "counts": counts}
 

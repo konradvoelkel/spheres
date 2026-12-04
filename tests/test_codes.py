@@ -98,3 +98,31 @@ def test_short_summary_with_short_quote_is_clean(validate_codes):
         "citations": [{"ref": entry(d)["citations"][0]["ref"], "locator": "Thm 1"}],
         "verification": {"level": "citation_checked", "by": "claude", "date": "2026-12-04"}}
     assert validate_codes(d) == []
+
+
+def note(d, **kw):
+    n = {"id": "why", "kind": "numerology", "title": "Why", "text": "Because $2+2=4$, as “the source says”.",
+         "about": [{"atlas": "cls", "source": {"k": 2}}],
+         "citations": [{"ref": entry(d)["citations"][0]["ref"], "locator": "Thm 1"}],
+         "verification": {"level": "citation_checked", "by": "claude", "date": "2026-12-04"}}
+    n.update(kw)
+    d["notes"] = [n]
+
+
+def test_short_note_is_clean(validate_codes):
+    d = minimal()
+    note(d)
+    assert validate_codes(d) == []
+
+
+@pytest.mark.parametrize("kw, code", [
+    ({"text": " ".join(["word"] * 161)}, "E046"),
+    ({"citations": [{"ref": "Nobody1999", "locator": "Thm 1"}]}, "E014"),
+    ({"about": [{"atlas": "nowhere", "source": {"k": 2}}]}, "E023"),
+    ({"about": [{"atlas": "cls", "source": {"n": 2}}]}, "E025"),
+    ({"verification": {"level": "citation_checked", "by": None, "date": None}}, "E045"),
+])
+def test_bad_note(kw, code, validate_codes):
+    d = minimal()
+    note(d, **kw)
+    assert code in validate_codes(d)

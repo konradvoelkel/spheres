@@ -648,6 +648,21 @@ references:
     year: 2002
     venue: Cambridge University Press
     url: https://pi.math.cornell.edu/~hatcher/AT/AT.pdf
+  - id: HatcherVBKT
+    type: book
+    authors: [Allen Hatcher]
+    title: Vector Bundles and K-Theory
+    year: 2017
+    venue: online book, version 2.2
+    url: https://pi.math.cornell.edu/~hatcher/VBKT/VB.pdf
+    note: Read as version 2.2 (November 2017); page numbers are the printed ones.
+  - id: Baez2008Numbers
+    type: misc
+    authors: [John C. Baez]
+    title: 'My favorite numbers: 24'
+    year: 2008
+    venue: Rankin Lectures, University of Glasgow, slides
+    url: https://math.ucr.edu/home/baez/numbers/24.pdf
   - id: SchmidtStrunk2018
     type: article
     authors: [Johannes Schmidt, Florian Strunk]
@@ -1805,3 +1820,79 @@ entries:
     lean:
       status: none
     added: '2026-12-04'
+
+notes:
+  - id: image_of_j_orders
+    kind: numerology
+    title: 24, 240, 504, 480, 264 — the image of J
+    text: >-
+      In stem $4n-1$ the J-homomorphism $\pi_{4n-1}(O)\cong\mathbb{Z}\to\pi^s_{4n-1}$ has cyclic image of order
+      $a_n$: $24, 240, 504, 480, 264, 65520$ for $n=1,\dots,6$. In stems 3, 7 and 11 this is the whole group; in
+      stems 15 and 19 the group is twice as large. The prime factors of $a_n$ follow two rules. The power of $2$ in
+      $a_n$ is $2^{\ell+3}$, where $2^\ell$ is the power of $2$ in $n$. An odd prime $p$ divides $a_n$ exactly when
+      $(p-1)/2$ divides $n$, and then to the power $p^{\ell+1}$, where $p^\ell$ is the power of $p$ in $n$. For
+      $n=5$: $2^3$ because $5$ is odd, $3$ because $1\mid5$, $11$ because $5\mid5$, and no $5$ or $7$; so
+      $264=8\cdot3\cdot11$. Read prime by prime, the orders form the regular "rulers" along the bottom of the
+      $p$-primary stable stems.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 15}}
+      - {atlas: classical_stable, source: {k: 19}}
+    citations:
+      - {ref: HatcherVBKT, locator: 'Chapter 4, introduction (p. 107): the table of a_n and the two rules'}
+      - {ref: Hatcher2002, locator: '§4.2, pp. 386–387: the dyadic and p-adic rulers, Im J'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: The factorization of 264 and "twice as large" (|π^s_15| = 960, |π^s_19| = 528 from the table) are the atlas's arithmetic.
+  - id: bernoulli_denominators
+    kind: numerology
+    title: Why Bernoulli numbers
+    text: >-
+      Define $\beta_k$ by $x/(e^x-1)=\sum_k\beta_k x^k/k!$, so $\beta_2=1/6$, $\beta_4=-1/30$, $\beta_{10}=5/66$.
+      The e-invariant, built from the Chern character, sends the complex J-image of a generator of $\pi_{2k-1}(U)$
+      to $\pm\beta_k/k$ in $\mathbb{Q}/\mathbb{Z}$, so the image of J has order divisible by the denominator of
+      $\beta_k/k$. That denominator is the product of the prime powers $p^{\ell+1}$ with $p-1\mid k$ and $p^\ell$
+      the power of $p$ in $k$. With $k=2n$ this gives $a_n/2$; real K-theory improves the bound to $a_n$. So
+      $a_n$ is twice the denominator of $\beta_{2n}/2n$: $\beta_{10}/10=1/132$ gives $a_5=264$, and
+      $\beta_2/2=1/12$ gives $a_1=24$.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 15}}
+      - {atlas: classical_stable, source: {k: 19}}
+    citations:
+      - {ref: HatcherVBKT, locator: 'Theorem 4.7 (p. 112)'}
+      - {ref: HatcherVBKT, locator: 'Theorem 4.9 (p. 115), Bernoulli denominators'}
+      - {ref: HatcherVBKT, locator: '§4.1, first paragraph (p. 108): a_n/2 from the Chern character, a_n with real K-theory'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: The values of β_k and the identity a_n = 2·den(β_{2n}/2n), checked against Hatcher's table for n ≤ 6, are the atlas's arithmetic.
+  - id: zeta_values_and_j
+    kind: numerology
+    title: The zeta function at negative odd integers
+    text: >-
+      Bernoulli numbers are values of the Riemann zeta function: Euler's formula $\zeta(1-2n)=-\beta_{2n}/2n$
+      turns the previous note into $a_n=$ denominator of $\zeta(1-2n)/2$. For $n=1$ this is Euler's famous
+      $1+2+3+\cdots=\zeta(-1)=-1/12$, whose half has denominator $24=|\pi^s_3|$; the same $1/12$ is behind the
+      critical dimension of the bosonic string. So the orders of the image of J are special values of
+      $\zeta$, the start of a long story connecting the sphere spectrum with arithmetic.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 15}}
+      - {atlas: classical_stable, source: {k: 19}}
+    citations:
+      - {ref: Baez2008Numbers, locator: 'slides 3, 9 and 14: ζ(−1) = −1/12 and the bosonic string in 26 = 24 + 2 dimensions'}
+    verification:
+      level: unverified
+      by: claude
+      date: '2026-12-04'
+      note: Euler's formula ζ(1−2n) = −β_{2n}/2n is standard but was not read at a locator; Baez's slides give only the case n = 1.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (night) — notes: why 24, 240, 504, 480, 264
+
+- New item kind **notes** (SPEC §13.7), short explanations attached to cells, shown under "Why this number?" in the drawer and on the new page `/notes/`. Three numerology notes on the image of J in the classical stable stems 3, 7, 11, 15 and 19: the orders $a_n$ and their prime rules ($264=2^3\cdot3\cdot11$), why Bernoulli numbers appear (the e-invariant, Hatcher's *Vector Bundles and K-Theory*, Theorems 4.7 and 4.9), and the link to $\zeta(1-2n)$ ($\zeta(-1)=-1/12$ and 24, Baez's Rankin lecture). The first two `citation_checked`, the third `unverified` (Euler's formula not read at a locator). Same brevity rules as technique summaries (E046, at most 160 words).
+
 ## 2026-12-04 (night) — every cell can be opened
 
 - Cells with nothing catalogued and no link to another atlas (e.g. $\pi^s_{20}$) were left out of the page data and could not be clicked. Now every cell of the display window is in the bundle (6228 instead of 5896) and opens the drawer ("nothing catalogued in this atlas yet", and "Add information" where the write path is on). Smoke test added. Pages grow by at most 3 KB compressed.

@@ -202,7 +202,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
-  ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/notes/", "Notes"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 function page(path, { title, description, body, narrow = false, script = false, canonical = path }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
@@ -301,6 +301,20 @@ function itemTemplate(id) {
     `<div>${inline(it.statement, `${kind} ${id}`)}</div><h4>Citations</h4>${citeList(it.citations, id)}</template>`;
 }
 
+// ---------- notes (SPEC §13.9): numerology and interpretation, attached to cells ----------
+const NOTES = B.notes || [];
+const NOTE_KIND = { numerology: "Numerology", interpretation: "Interpretation" };
+const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
+const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
+  && (!c.target || sameIdx(c.target, target)))).map((n) => n.id);
+const NOTE_LEGEND = "Written by Claude from the passages cited below; quotations are marked and kept short.";
+function noteBody(n, h = "h3") {
+  return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)} <span class="badge">${esc(n.kind)}</span> ${verifBadge(n.verification)}</${h}>` +
+    `<p>${inline(n.text, n.id)}</p><p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}`;
+}
+const noteTemplate = (id) => `<template id="note-${id}"><div class="note">${noteBody(NOTES.find((n) => n.id === id), "h4")
+  .replace(/^<h4 id="[^"]*">/, "<h4>")}<p><a href="/notes/#${esc(id)}">All notes →</a></p></div></template>`;
+
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
   const rows = links.map((l) => {
@@ -323,6 +337,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   const used = new Set();
   const W = [];
   const whyIdx = new Map();
+  const usedNotes = new Set();
   const cells = pg.cells.map((c) => {
     const v = {};
     for (const level of a.levels) {
@@ -352,8 +367,10 @@ function explorerBody(a, pg, isIndex, home = false) {
         g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
       }
     }
+    const n = notesFor(a.id, c.target, c.source);
+    n.forEach((id) => usedNotes.add(id));
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", ") };
+      coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", "), ...(n.length ? { n } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
@@ -428,7 +445,8 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 <aside id="drawer" hidden aria-label="Cell details"><button type="button" data-close>Close</button><div data-body></div></aside>
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
-${here.map(itemTemplate).join("\n")}`;
+${here.map(itemTemplate).join("\n")}
+${[...usedNotes].sort().map(noteTemplate).join("\n")}`;
 }
 
 for (const a of B.atlases) {
@@ -620,18 +638,31 @@ for (const t of V.techniques) {
       `<h2>Used by (${u.length})</h2><ul>${u.map(([id, it]) => `<li><a href="${it.url}">${esc(it.title)}</a> <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
   });
 }
+page("/notes/", {
+  title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.",
+  body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, and what it means. ` +
+    `Each note is shown in the drawer of the cells it is about.</p>` + Object.entries(NOTE_KIND).map(([k, label]) => {
+    const ns = NOTES.filter((n) => n.kind === k);
+    return ns.length ? `<h2>${label}</h2>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
+      const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
+      return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
+    }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
+  }).join(""),
+});
 const citedBy = {};
 const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??= new Set()).add(id); });
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
   noteCite(it.citations, it.id);
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
 }
+for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
 page("/refs/", {
   title: "References", description: "The literature cited by the atlases, with the results that cite each source.",
   body: `<h1>References</h1><ol>${B.references.map((r) => {
-    const by = [...(citedBy[r.id] || [])].sort().filter((id) => itemUrl(id));
+    const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
+    const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => `<a href="${itemUrl(id)}">${esc(id)}</a>`).join(", ")}` : ""}</li>`;
+      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by: ${by.map((id) => `<a href="${url(id)}">${esc(id)}</a>`).join(", ")}` : ""}</li>`;
   }).join("")}</ol>`,
 });
 

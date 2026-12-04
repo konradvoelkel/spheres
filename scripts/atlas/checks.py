@@ -37,7 +37,7 @@ def check_all(plain: dict) -> list[Finding]:
 
 def check_ids(d: dict) -> list[Finding]:
     out, seen = [], {}
-    for key in (*ITEM_LISTS, "map_rules"):
+    for key in (*ITEM_LISTS, "map_rules", "notes"):
         for i, it in _items(d, key):
             iid = it.get("id")
             if iid in seen:
@@ -95,20 +95,23 @@ def _words(s: str) -> int:
     return len(_MATH.sub("M", s).split())
 
 
-def _summary(s: dict, P: tuple) -> list[Finding]:
-    """E046: a technique summary is brief, quotes its sources only in short passages, and locates each citation."""
+NOTE_WORDS = 160
+
+
+def _summary(s: dict, P: tuple, limit: int = SUMMARY_WORDS) -> list[Finding]:
+    """E046: a technique summary or a note is brief, quotes its sources only in short passages, and locates each citation."""
     out, text = [], s.get("text") or ""
-    if _words(text) > SUMMARY_WORDS:
-        out.append(Finding("E046", f"summary has {_words(text)} words (at most {SUMMARY_WORDS})", P + ("text",)))
+    if _words(text) > limit:
+        out.append(Finding("E046", f"text has {_words(text)} words (at most {limit})", P + ("text",)))
     quotes = [a or b for a, b in _QUOTE.findall(text)]
     if len(quotes) > QUOTES:
-        out.append(Finding("E046", f"summary has {len(quotes)} quotations (at most {QUOTES})", P + ("text",)))
+        out.append(Finding("E046", f"text has {len(quotes)} quotations (at most {QUOTES})", P + ("text",)))
     for q in quotes:
         if _words(q) > QUOTE_WORDS:
             out.append(Finding("E046", f"quotation of {_words(q)} words (at most {QUOTE_WORDS}): {q[:40]}…", P + ("text",)))
     for j, c in enumerate(s.get("citations") or []):
         if not c.get("locator"):
-            out.append(Finding("E046", "summary citation without a locator", P + ("citations", j)))
+            out.append(Finding("E046", "citation without a locator", P + ("citations", j)))
     return out
 
 
@@ -241,6 +244,16 @@ def check_refs(A: Atlas, d: dict) -> list[Finding]:
             if im.get("at_base") and im["at_base"] not in A.bases:
                 out.append(Finding("E010", f"unknown base {im['at_base']!r}", P + ("at_base",)))
             out += _citations(A, im.get("citations"), P)
+    for i, n in _items(d, "notes"):
+        P = ("notes", i)
+        out += _citations(A, n.get("citations"), P)
+        out += _verification(n.get("verification") or {}, P + ("verification",))
+        out += _summary(n, P, NOTE_WORDS)
+        for j, c in enumerate(n.get("about") or []):
+            if c.get("atlas") not in A.atlases:
+                out.append(Finding("E023", f"unknown atlas {c.get('atlas')!r}", P + ("about", j, "atlas")))
+            else:
+                out += _keys(A, c["atlas"], c, P + ("about", j))
     for i, r in _items(d, "map_rules"):
         P = ("map_rules", i)
         if r.get("map") not in A.maps:

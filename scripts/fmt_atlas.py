@@ -23,13 +23,14 @@ from ruamel.yaml.comments import CommentedMap  # noqa: E402
 from atlas.loader import yaml_rt  # noqa: E402
 
 TOP = ["schema_version", "conventions_version", "title", "license", "atlases", "vocabularies",
-       "references", "rules", "map_rules", "families", "tables", "entries"]
+       "references", "rules", "map_rules", "families", "tables", "entries", "notes"]
 COMMON = ["id", "atlas", "title", "kind", "map", "params", "where", "between", "property", "qualifier", "target",
           "source", "base", "level",
           "group_kind", "regime", "status", "value", "statement", "sketch", "techniques", "citations",
           "derived_from", "conditional_on", "supersedes", "implications", "verification", "lean", "added", "cells"]
 ORDERS = {"entries": COMMON, "families": COMMON, "rules": COMMON, "tables": COMMON, "map_rules": COMMON,
           "atlases": ["id", "label", "kind", "path", "description", "bases", "display", "default_target"],
+          "notes": ["id", "kind", "title", "text", "about", "citations", "verification"],
           "references": ["id", "type", "authors", "title", "year", "venue", "volume", "pages", "arxiv",
                          "doi", "mr", "url", "note"],
           }

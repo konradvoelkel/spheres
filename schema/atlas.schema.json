@@ -137,6 +137,12 @@
       "items": {
         "$ref": "#/$defs/entry"
       }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      }
     }
   },
   "$defs": {
@@ -1717,6 +1723,78 @@
             "string",
             "null"
           ]
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "text",
+        "about",
+        "citations",
+        "verification"
+      ],
+      "description": "Why a value looks the way it does: numerology (where a number comes from) or interpretation (what an element is, e.g. a framed manifold). Written from the cited sources; at most 160 words, quotations at most 15 words, at most two (E046).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "maxLength": 80
+        },
+        "kind": {
+          "enum": [
+            "numerology",
+            "interpretation"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "about": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "atlas",
+              "source"
+            ],
+            "properties": {
+              "atlas": {
+                "type": "string"
+              },
+              "target": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "citations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
         }
       }
     }

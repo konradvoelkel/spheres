@@ -31,7 +31,7 @@ CODES: dict[str, str] = {
     "E042": "value '?' only for open_unknown",
     "E044": "open_unknown entry claims an isomorphism",
     "E045": "checked verification needs by and date",
-    "E046": "technique summary too long, quoting at length, or citing without a locator",
+    "E046": "technique summary or note too long, quoting at length, or citing without a locator",
     "E050": "expression error",
     "E060": "two explicit values on the same cell",
     "E061": "explicit value contradicts a vanishing rule",

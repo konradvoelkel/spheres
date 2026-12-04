@@ -139,3 +139,17 @@ Asok–Bachmann–Hopkins arXiv 2306.04631v3, Röndigs–Spitzweck–Østvær ar
 | `motivic_j_homomorphism` | RSØ 2019 §1.2 (p. 2); Asok–Fasel JAMS Intro p. 4, §5 pp. 23–24 |
 | `complex_realization` | Asok–Fasel Duke §7 first paragraph, Thm 7.4 |
 | `real_realization` | Morel ms Intro Rem. 20; Dugger–Isaksen §1, §1.3. The functor $X\mapsto X(\mathbb{R})$ itself is not read at a locator (noted in the item). |
+
+## Log, 2026-12-04 (Claude, numerology notes)
+
+Notes (SPEC §13.7) written from these passages:
+
+| Note | Passages read | Level |
+|---|---|---|
+| `image_of_j_orders` | Hatcher, *Vector Bundles and K-Theory* v2.2 (Nov 2017), Chapter 4 introduction (printed p. 107): the table of $a_n$, the two rules for its prime powers; Hatcher, *Algebraic Topology*, §4.2 pp. 386–387 (the rulers, Im J) | `citation_checked` |
+| `bernoulli_denominators` | VBKT Theorem 4.7 (p. 112), Theorem 4.9 (p. 115), §4.1 first paragraph (p. 108: $a_n/2$ from the Chern character, $a_n$ with real K-theory) | `citation_checked` |
+| `zeta_values_and_j` | Baez, *My favorite numbers: 24* (Rankin Lectures 2008), slides 3, 9, 14 | `unverified`: Euler's formula $\zeta(1-2n)=-\beta_{2n}/2n$ for all $n$ not read at a locator |
+
+The atlas's own arithmetic, not in the sources: $264=2^3\cdot3\cdot11$; $|\pi^s_{15}|=960$ and $|\pi^s_{19}|=528$
+are twice $a_4$, $a_5$; $a_n=2\cdot\mathrm{den}(\beta_{2n}/2n)$ checked against Hatcher's table for $n\le6$ (in Python).
+Not used: This Week's Finds 197 (tmf and 24), whose statements Baez marks as recollection.

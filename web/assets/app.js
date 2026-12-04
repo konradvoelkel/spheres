@@ -346,6 +346,13 @@ function initGrid(D) {
         body.append(p);
       }
     }
+    const notes = (c.n || []).map((id) => document.getElementById("note-" + id)).filter(Boolean);
+    if (notes.length) {
+      const h3 = document.createElement("h3");
+      h3.textContent = "Why this number?";
+      body.append(h3);
+      for (const tpl of notes) body.append(tpl.content.cloneNode(true));
+    }
     if (c.links.length) {
       const h3 = document.createElement("h3");
       h3.textContent = "In other atlases";

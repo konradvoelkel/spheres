@@ -216,3 +216,4 @@ table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 .cell.guess { color: #a33d33; font-style: italic; background: repeating-linear-gradient(-45deg, rgb(176 68 58 / 0.08) 0 6px, transparent 6px 12px); }
 .cell.guess .glyph { color: #a33d33; font-style: normal; }
 @media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }
+.note { border-left: 3px solid var(--muted); padding-left: 0.8rem; margin: 1rem 0; }

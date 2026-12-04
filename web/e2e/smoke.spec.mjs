@@ -84,6 +84,19 @@ test("a cell link opens its drawer with the links to other atlases", async ({ pa
   expect(w.errors).toEqual([]);
 });
 
+test("the drawer of stem 19 explains 264, and the notes page lists the note", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-stable/#cell=_.19");
+  const d = page.locator("#drawer");
+  await expect(d).toBeVisible();
+  await expect(d).toContainText("Why this number?");
+  await expect(d).toContainText("Why Bernoulli numbers");
+  await d.getByRole("link", { name: "All notes →" }).first().click();
+  await expect(page.locator("h1")).toHaveText("Notes");
+  await expect(page.locator("#image_of_j_orders")).toBeVisible();
+  expect(w.errors).toEqual([]);
+});
+
 test("a cell with nothing catalogued can still be opened", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/");

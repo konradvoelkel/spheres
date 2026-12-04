@@ -276,7 +276,8 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
    only for `open_unknown`; a `proved` entry may not be `conditional_on` a `conjecture`.
    A technique's `summary` (text written from its cited sources, with citations and verification) has
    at most 90 words, at most two quotations of at most 15 words each, and a locator on every citation
-   (E046): quotations stay short so the sources' text is not reproduced.
+   (E046): quotations stay short so the sources' text is not reproduced. A **note** (§13.7) has the
+   same rules with at most 160 words.
 5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
    specialization edges respect requirements; no duplicate cells.
 6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.Unstable.`,
@@ -392,6 +393,7 @@ little gain here.
 | `/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/f/<id>/` | family page with its parameter constraints and expanded cells |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
+| `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
 | `/refs/` | bibliography with backlinks |
 | `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
 | `/lean/` | formalization roadmap: `mathlib_targets` by count, per-entry status |
@@ -677,6 +679,17 @@ citations. URLs gain the atlas: `/motivic-unstable/s/3-2/`, `/motivic-unstable/e
 redirects (staging only, so nothing external depends on them yet).
 
 ---
+
+### 13.7 Notes: why the numbers are what they are (Konrad, 2026-12-04)
+
+Konrad: entries like $\mathbb{Z}/264\oplus\mathbb{Z}/2$ should say how 264 arises, and the atlas could
+keep a list of such numerological facts; interpretation (framed cobordism, the sphere spectrum as a
+basis below the integers) is a further kind of the same. Implemented as top-level `notes`:
+`{id, kind: numerology | interpretation, title, text, about, citations, verification}`, where
+`about` lists cells as `{atlas, source, target?}` (a cell without `target` in a paged atlas means
+every target). Written by Claude from the cited passages, under E046 (≤160 words, short quotations,
+a locator on every citation), with the same verification levels as results. Shown under "Why this
+number?" in the drawer of each cell named in `about`, and all together on `/notes/`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
