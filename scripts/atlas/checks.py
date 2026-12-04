@@ -65,7 +65,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
 def check_ids(d: dict[str, Any]) -> list[Finding]:
     out: list[Finding] = []
     seen: dict[str, str] = {}
-    for key in (*ITEM_LISTS, "map_rules", "notes", "problems"):
+    for key in (*ITEM_LISTS, "map_rules", "notes", "problems", "errata"):
         for i, it in _items(d, key):
             iid = str(it.get("id"))
             if iid in seen:
@@ -468,6 +468,123 @@ def _problem(A: Atlas, pr: dict[str, Any], P: Path) -> list[Finding]:
     return out
 
 
+def _quotes(text: str, P: tuple[Any, ...]) -> list[Finding]:
+    """E046 for a field that may quote: every quotation at most QUOTE_WORDS words."""
+    return [
+        Finding(
+            "E046",
+            f"quotation of {_words(q)} words (at most {QUOTE_WORDS}): {q[:40]}…",
+            P,
+        )
+        for q in (a or b for a, b in _QUOTE.findall(text or ""))
+        if _words(q) > QUOTE_WORDS
+    ]
+
+
+def _about_cell(
+    A: Atlas, c: dict[str, Any], P: tuple[Any, ...]
+) -> list[Finding]:
+    """A cell named by an erratum: known atlas, its index names, a valid cell inside the display window. Without
+    `target` in an atlas whose cells have one, it means every target, and some window cell must have that source."""
+    if c.get("atlas") not in A.atlases:
+        return [
+            Finding("E023", f"unknown atlas {c.get('atlas')!r}", P + ("atlas",))
+        ]
+    atlas = c["atlas"]
+    k = KINDS[A.kind(atlas)]
+    s = dict(c.get("source") or {})
+    if "target" not in c and k.target:
+        if set(s) != set(k.source):
+            return _keys(A, atlas, {**c, "target": dict.fromkeys(k.target)}, P)
+        if not any(src == s for _, src in A.window(atlas)):
+            return [
+                Finding(
+                    "E032",
+                    f"no cell with source {s} in the display window of {atlas}",
+                    P + ("source",),
+                )
+            ]
+        return []
+    out = _keys(A, atlas, c, P)
+    if out:
+        return out
+    t = dict(c.get("target") or {})
+    if not k.valid(t, s):
+        return [
+            Finding(
+                "E030",
+                f"{k.group_tex(t, s)} is outside the valid range of {A.kind(atlas)}",
+                P + ("source",),
+            )
+        ]
+    if not A.in_window(atlas, t, s):
+        return [
+            Finding(
+                "E032",
+                f"{k.group_tex(t, s)} is outside the display window of {atlas}",
+                P + ("source",),
+            )
+        ]
+    return []
+
+
+def _erratum(A: Atlas, er: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
+    """SPEC §13.14: references known (E014), cells valid and shown (E023, E025, E030, E032), short quotations (E046),
+    a disagreement between at least two sources and a resolution that names what settles it (E048)."""
+    out: list[Finding] = []
+    res = er.get("resolution") or {}
+    for key, xs in (
+        ("sources", er.get("sources")),
+        ("by", res.get("by")),
+    ):
+        base = P + (("resolution",) if key == "by" else ()) + (key,)
+        for j, s in enumerate(xs or []):
+            if s.get("ref") not in A.references:
+                out.append(
+                    Finding(
+                        "E014",
+                        f"unknown reference {s.get('ref')!r}",
+                        base + (j, "ref"),
+                    )
+                )
+            if key == "sources":
+                out += _quotes(s.get("says") or "", base + (j, "says"))
+    for field in ("statement", "atlas_choice"):
+        out += _quotes(er.get(field) or "", P + (field,))
+    out += _quotes(res.get("text") or "", P + ("resolution", "text"))
+    for j, c in enumerate(er.get("about") or []):
+        out += _about_cell(A, c, P + ("about", j))
+    out += _verification(er.get("verification") or {}, P + ("verification",))
+    refs = {s.get("ref") for s in er.get("sources") or []}
+    if er.get("kind") == "disagreement" and len(er.get("sources") or []) < 2:
+        out.append(
+            Finding(
+                "E048",
+                "a disagreement needs at least two sources (the sides)",
+                P + ("sources",),
+            )
+        )
+    if res.get("state") == "resolved" and not res.get("by"):
+        out.append(
+            Finding(
+                "E048",
+                "a resolved erratum names what settles it (`resolution.by`)",
+                P + ("resolution",),
+            )
+        )
+    if er.get("kind") == "misprint" and res.get("state") == "resolved":
+        by = {b.get("ref") for b in res.get("by") or []}
+        if by and not (by & refs):
+            out.append(
+                Finding(
+                    "E048",
+                    "a misprint is settled by the source's own text: `resolution.by` must cite one of the sources",
+                    P + ("resolution", "by"),
+                )
+            )
+    return out
+
+
 def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     for key in ITEM_LISTS:
@@ -607,6 +724,8 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 out += _keys(A, c["atlas"], c, P + ("about", j))
     for i, pr in _items(d, "problems"):
         out += _problem(A, pr, ("problems", i))
+    for i, er in _items(d, "errata"):
+        out += _erratum(A, er, ("errata", i))
     for i, r in _items(d, "map_rules"):
         P = ("map_rules", i)
         if r.get("map") not in A.maps:

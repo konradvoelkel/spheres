@@ -245,6 +245,10 @@ table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 .cell.guess .glyph { color: #a33d33; font-style: normal; }
 @media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }
 .note { border-left: 3px solid var(--muted); padding-left: 0.8rem; margin: 1rem 0; }
+/* Errata (SPEC §13.14): open in the colour of open cells, resolved in the brand colour. */
+.badge.e-open { color: var(--open); } .badge.e-resolved { color: var(--brand); }
+.erratum h5 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
+#drawer .erratum-line .badge { margin-left: 0.2rem; }
 
 /* UX review 2026-12-04 ------------------------------------------------------------------------------------------ */
 /* Grid: row and column numbers stay in view while the grid scrolls (it scrolls inside its box on small screens). */

@@ -56,6 +56,7 @@ COLLECTION_OF = (
     "map_rules",
     "references",
     "problems",
+    "errata",
 )
 
 

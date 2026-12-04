@@ -37,6 +37,7 @@ TOP = [
     "entries",
     "notes",
     "problems",
+    "errata",
 ]
 COMMON = [
     "id",
@@ -105,6 +106,18 @@ ORDERS = {
         "verification",
         "added",
     ],
+    "errata": [
+        "id",
+        "kind",
+        "title",
+        "statement",
+        "sources",
+        "about",
+        "resolution",
+        "atlas_choice",
+        "verification",
+        "added",
+    ],
     "references": [
         "id",
         "type",
@@ -137,6 +150,12 @@ SUB = {
     "target": ["p", "q"],
     "source": ["a", "b"],
     "base": ["id", "requires"],
+    "resolution": ["state", "text", "by"],
+}
+# Lists of mappings inside an item, each mapping in this key order.
+SUB_LISTS = {
+    "sources": ["ref", "locator", "says"],
+    "about": ["atlas", "target", "source"],
 }
 
 
@@ -165,6 +184,12 @@ def canonical(doc: CommentedMap) -> CommentedMap:
                 for sk, so in SUB.items():
                     if isinstance(item.get(sk), CommentedMap):
                         item[sk] = reorder(item[sk], so)
+                if key == "errata":
+                    for sk, so in SUB_LISTS.items():
+                        xs = item.get(sk)
+                        for j, x in enumerate(xs or []):
+                            if isinstance(x, CommentedMap):
+                                xs[j] = reorder(x, so)
                 seq[i] = item
     return doc
 

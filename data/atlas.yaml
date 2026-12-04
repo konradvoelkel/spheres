@@ -4912,3 +4912,39 @@ notes:
         Groups 2-completed in the source. The $\mathbb{Z}$ summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of
         $\eta^k=\rho^i\alpha$ as a class in stem $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1,
         $k=4$). Landweber's and Bredon's papers were not read.
+errata:
+  - id: aww_conjecture_5_2_10_subscript
+    kind: error
+    title: Asok–Wickelgren–Williams, Conjecture 5.2.10 for $i\geq1$
+    statement: >-
+      The conjecture is printed for $n\geq4$ and all $i\geq0$ as an exact sequence
+      $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$, onto after $(n-3)$-fold and short exact
+      after $n$-fold contraction. For $i\geq1$ that group is known: the sphere is $\mathbb{A}^1$-$(n-2+i)$-connected, so its
+      $\pi_n$ is $\KMW_n$ for $i=1$ (for instance $\pi_{4,0}(S^{8,4})$) and $0$ for $i\geq2$ (for instance
+      $\pi_{4,0}(S^{9,4})$), by Morel's theorems. Read literally, the conjecture does not fit these groups; the subscript $n$
+      was probably meant to be $n+i$, the first unstable stem of every sphere in the family.
+    sources:
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)', says: 'for $n\geq4$ and all $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$'}
+      - {ref: Morel2012, locator: 'Introduction, Theorem 18; ms Thm 5.38', says: 'unstable $\mathbb{A}^1$-connectivity: a simplicially $(m-1)$-connected space is $\mathbb{A}^1$-$(m-1)$-connected'}
+      - {ref: Morel2012, locator: ms Remark 5.42, says: '$\pi_m(S^m\wedge\mathbb{G}_m^{\wedge j})\cong\KMW_j$ for $m\geq2$, $j\geq1$'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 8, q: 4}, source: {a: 4, b: 0}}
+      - {atlas: motivic_unstable, target: {p: 9, q: 4}, source: {a: 4, b: 0}}
+    resolution:
+      state: open
+      text: >-
+        That the conjecture fails as printed for $i\geq1$ follows from Morel's theorems; what the authors meant is not
+        settled. Reading it as $\pi_{n+i}$ is the atlas's guess, not the authors' statement; no correction by the authors
+        was found.
+    atlas_choice: >-
+      The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`), where it is consistent
+      with Morel's theorems and with Asok–Bachmann–Hopkins, and keeps Morel's values on the cells with $i\geq1$. The version
+      with $\pi_{n+i}$ is not entered until the authors or an expert confirm that reading.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for
+        `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's.
+    added: '2026-12-04'

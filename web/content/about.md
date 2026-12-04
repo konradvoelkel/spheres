@@ -20,7 +20,7 @@ Two roadmaps come out of this:
 
 ## How the content is made and checked
 
-Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. *Expert reviewed* is set by the editor alone; everything else is marked *unverified*. Errors are still possible; please report them with the page's address to {{contact}}.
+Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. *Expert reviewed* is set by the editor alone; everything else is marked *unverified*. Misprints, errors and disagreements found in the literature along the way are listed under [mistakes in the literature](/errata/), each with what the atlas enters. Errors of the atlas are still possible; please report them with the page's address to {{contact}}.
 
 ## Contributing
 

@@ -129,7 +129,11 @@ def test_placeholders_are_ranked_with_their_items() -> None:
         sum(by["StableStem"]["items"].values())
         == by["StableStem"]["statements"]
     )
-    assert by["C2Pi"]["statements"] == 0  # declared, no sourced value yet
+    # the C2-unstable atlas has sourced values now (Błaszczyk–Marzantowicz–Singh, Yavuz): counted like the others
+    assert by["C2Pi"]["statements"] == sum(
+        1 for s in REP["statements"] if "C2Pi" in s["needs"]
+    )
+    assert by["C2Pi"]["statements"] > 0
 
 
 def test_toolchain_is_read_from_the_pins() -> None:

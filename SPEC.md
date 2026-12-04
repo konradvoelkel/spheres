@@ -360,7 +360,8 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
    A technique's `summary` (text written from its cited sources, with citations and verification) has
    at most 90 words, at most two quotations of at most 15 words each, and a locator on every citation
    (E046): quotations stay short so the sources' text is not reproduced. A **note** (§13.7) has the
-   same rules with at most 160 words.
+   same rules with at most 160 words; an **erratum** (§13.14) quotes at most 15 words at a time, and E048
+   checks its sides and its resolution.
 5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
    specialization edges respect requirements; no duplicate cells.
 6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.Unstable.`,
@@ -1024,6 +1025,36 @@ problems:
   and cells); the drawer of a cell an `about` names shows the problem ("Problems about this cell"); `/refs/` counts them
   under "Cited by". Contributions may add or replace them (`collection: problems`).
 
+### 13.14 Mistakes in the literature (Konrad, 2026-12-04; implemented the same day)
+
+Konrad: "Maybe we should record a site 'mistakes in the literature' where we take in all misprints and other minor
+mistakes or disagreements where it is yet unclear who is right." Implemented as top-level `errata`, modelled on the
+notes (§13.7):
+
+- **Item** `{id, kind, title, statement, sources, about?, resolution, atlas_choice, verification, added}`.
+  `kind` is `misprint` (an obvious typo; the source's own text settles it), `error` (a wrong statement, with the reason it
+  is wrong), `disagreement` (sources disagree and it is unclear who is right) or `citation` (a wrong attribution or
+  locator). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
+  cells as in notes (`{atlas, source, target?}`; without `target`, every target). `statement` (Markdown with TeX) says
+  what is wrong or in dispute; `atlas_choice` what the atlas enters and why.
+- **States**: `resolution: {state, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
+  right (or what was meant); `resolved`: it is settled, and `by` names what settles it.
+- **Scope**: mistakes in the literature only. A transcription error of the atlas itself is corrected in the item and in
+  `docs/VERIFICATION.md`, not recorded here. A web table that is not literature gets an erratum only with a reference
+  record of its own.
+- **Verification** as for results: `citation_checked` only when both sides were read at their locators (logged in
+  `docs/VERIFICATION.md`); a step the atlas draws itself is said in the verification note. Nothing here belittles the
+  authors: the wording states what the sources say, not who erred.
+- **Validator**: E014 (references in `sources` and `by`), E023/E025/E030/E032 (cells of `about`: known atlas, its
+  index names, valid, inside the display window), E045, E046 (quotations of at most 15 words in `says`, `statement`,
+  `resolution.text`, `atlas_choice`), E020 (ids shared with items and notes), and **E048**: a disagreement with fewer
+  than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources.
+- **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
+- **Site**: `/errata/` ("Mistakes in the literature", in the main navigation): open errata first, then resolved ones,
+  each grouped by kind (disagreements, errors, misprints, wrong citations), with the sources and their locators linked to
+  `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
+  line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -1329,6 +1360,7 @@ rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
 E088, E089: citation roles and second-hand attributions (§13.10).
+E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
 
 ### 15.8 Order (milestones M5–M9)
 

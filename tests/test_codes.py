@@ -196,6 +196,22 @@ def m_e046(d: dict[str, Any]) -> None:
     }
 
 
+def m_e048(d: dict[str, Any]) -> None:
+    d["errata"] = [
+        {
+            "id": "two_sides",
+            "kind": "disagreement",  # needs two sources
+            "title": "t",
+            "statement": "s",
+            "sources": [{"ref": "Ref1", "locator": "p. 1", "says": "x"}],
+            "resolution": {"state": "open", "text": "open"},
+            "atlas_choice": "c",
+            "verification": {"level": "unverified"},
+            "added": "2026-12-04",
+        }
+    ]
+
+
 def m_e050(d: dict[str, Any]) -> None:
     d["families"][0]["where"] = "__import__('os')"
 

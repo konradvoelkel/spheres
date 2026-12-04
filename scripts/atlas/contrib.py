@@ -4,7 +4,7 @@ A contribution is a YAML document
 
     changes:
       - action: add          # add | replace
-        collection: entries  # entries | families | tables | rules | map_rules | references
+        collection: entries  # entries | families | tables | rules | map_rules | references | errata
         item: {...}          # the whole item, as it would stand in data/atlas.yaml
 
 `add` refuses an id that exists, `replace` one that does not. Entries are inserted at their
@@ -35,6 +35,7 @@ COLLECTIONS = (
     "map_rules",
     "references",
     "problems",
+    "errata",
 )
 ACTIONS = ("add", "replace")
 MAX_CHANGES = 20
