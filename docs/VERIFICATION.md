@@ -904,3 +904,5 @@ The values $\pi^s_n\oplus\pi^s_{n+1}$ and the $2$-completions $\hat\pi^s_{19}=\m
 $\hat\pi^s_{21}=(\mathbb{Z}/2)^2$ named in the statements are the atlas's (`toda_stable_stems`, `iwx_stable_stems_20_21`),
 not read in this paper. Not read: Wilson's thesis (the odd-primary half of Theorem 1.3), Scharlau, Morel's connectivity paper,
 the Ext charts (§7.1–7.3, §8).
+
+| Ormsby–Röndigs–Østvær, vanishing in stable motivic homotopy sheaves (arXiv 1704.04744v1) | Theorem 1.4 (p. 3), range of Theorem 1.1 (p. 2), Theorem 1.3 (p. 3), Convention 1.7 (p. 3) | F nonreal, exponential characteristic q > 2, perfect, cd F < ∞: the homotopy sheaves of 𝟙[1/q] vanish for m > 0, m ≡ 1, 2 (mod 4), 2n > max{3m+5, 4m}; the paper inverts q throughout; recorded over 𝔽_q (q odd: nonreal, cd 1; the atlas's reading) with the characteristic inverted | `oro_vanishing_fq` |
