@@ -163,7 +163,7 @@ axiom EtalePi.group (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i)
 noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := EtalePi.group ℓ n i
 
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. -/
-axiom AtlasMap (name : String) (A B : Type) [AddGroup A] [AddGroup B] : A →+ B
+axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
 /-! ## Groups that values denote -/
 
