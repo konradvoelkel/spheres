@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04 (late night) — mistakes in the literature
+
+- New collection `errata` (SPEC §13.12), on Konrad's suggestion: misprints, errors, disagreements where it is unclear who is right, and wrong citations, each with what the sources say at their locators, the cells concerned, whether it is settled (open or resolved, and by what) and what the atlas enters. New page `/errata/` ("Mistakes in the literature", in the navigation; open errata first, grouped by kind); a cell named by an erratum links to it from its drawer; `/refs/` counts the errata of each reference. Validator: references, cells and short quotations checked as for notes, new code E048 (a disagreement needs two sources, a resolved erratum what settles it); `apply_contribution` accepts `errata`. First item: Asok–Wickelgren–Williams' Conjecture 5.2.10, printed with $\pi_n$ for all $i\geq0$, which for $i\geq1$ does not fit Morel's values on those spheres (open; the atlas keeps $i=0$).
+
 ## 2026-12-04 (late night) — the étale atlas, by ℓ-completion
 
 - The value language gets the ℓ-adic completion: `(A)^_l` ($A^\wedge_\ell=A\otimes\mathbb{Z}_\ell$) and `Z_l` ($\mathbb{Z}_\ell$), with $\ell$ a parameter of the base `l_adic`; normal form additive and idempotent, $\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/p^e\mapsto(\mathbb{Z}/p^e)^\wedge_\ell$; Lean `ℤ_[ℓ]` and `TensorProduct ℤ A ℤ_[ℓ]` (SPEC §15.2). New map-rule property `completion` (E084 on any other map): along it values go forward only, completed. Map rule `bousfield_kan_completion` ($\pi_i((S^n)^\wedge_\ell)\cong\pi_i(S^n)\otimes\mathbb{Z}_\ell$, $n\geq1$; Bousfield–Kan, LNM 304, Ch. VI, 5.2) and family `etale_s1_aspherical` fill all 150 cells of the étale window from the classical tables, e.g. $\pi_6((S^3)^\wedge_\ell)=(\mathbb{Z}/12)^\wedge_\ell$; the map `completion` is citation-checked (with AFW Lemma 3.1.5 for étale realization).

@@ -404,6 +404,7 @@ def build(
         "rules": len(rules),
         "tables": len(tables),
         "map_rules": len(map_rules),
+        "errata": len(plain.get("errata") or []),
         "table_cells": sum(len(t["cells"]) for t in tables),
         "cells": sum(len(p["cells"]) for a in atlases for p in a["pages"]),
         "by_status": {},
@@ -441,6 +442,7 @@ def build(
         "tables": tables,
         "entries": entries,
         "notes": plain.get("notes") or [],
+        "errata": plain.get("errata") or [],
         "open_cells": open_cells,
         "lean_targets": dict(
             sorted(targets_count.items(), key=lambda kv: (-kv[1], kv[0]))

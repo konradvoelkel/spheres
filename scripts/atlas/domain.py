@@ -21,6 +21,8 @@ from .model import Atlas, levels_of
 
 STATUSES = ("proved", "conditional", "conjecture", "open_unknown")
 LEVELS = ("expert_reviewed", "citation_checked", "unverified")
+ERRATUM_KINDS = ("misprint", "error", "disagreement", "citation")
+ERRATUM_STATES = ("open", "resolved")
 
 Idx = Mapping[str, int]
 Template = Mapping[
@@ -171,6 +173,41 @@ class Note:
 
 
 @dataclass(frozen=True)
+class Erratum:
+    """A mistake in the literature (SPEC §13.12). `sources` and `by` are citations whose `note` holds what the
+    source says there (`says` in the data)."""
+
+    id: str
+    kind: str
+    title: str
+    statement: str
+    sources: tuple[Citation, ...]
+    about: tuple[Mapping[str, Any], ...]
+    state: str
+    resolution: str
+    by: tuple[Citation, ...]
+    atlas_choice: str
+    verification: Verification
+
+    def __post_init__(self) -> None:
+        _inv(
+            self.kind in ERRATUM_KINDS, f"erratum {self.id}: kind {self.kind!r}"
+        )
+        _inv(
+            self.state in ERRATUM_STATES,
+            f"erratum {self.id}: state {self.state!r}",
+        )
+        _inv(
+            self.kind != "disagreement" or len(self.sources) >= 2,
+            f"erratum {self.id}: a disagreement with one source",
+        )
+        _inv(
+            self.state != "resolved" or bool(self.by),
+            f"erratum {self.id}: resolved without `by`",
+        )
+
+
+@dataclass(frozen=True)
 class Base:
     id: str
     label: str
@@ -222,6 +259,7 @@ class Domain:
     map_rules: Mapping[str, MapRule]
     notes: Mapping[str, Note]
     voc: T.Vocabulary
+    errata: Mapping[str, Erratum] = MappingProxyType({})
 
     def __post_init__(self) -> None:
         for b in self.bases.values():
@@ -268,6 +306,11 @@ class Domain:
         for n in self.notes.values():
             for ci in n.citations:
                 _inv(ci.ref in self.references, f"{n.id}: unknown {ci.ref}")
+        for er in self.errata.values():
+            for ci in (*er.sources, *er.by):
+                _inv(ci.ref in self.references, f"{er.id}: unknown {ci.ref}")
+            for cell in er.about:
+                _inv(cell["atlas"] in self.atlases, f"{er.id}: unknown atlas")
 
     def _check_use(
         self, base: BaseUse, cites: Iterable[Citation], iid: str
@@ -435,6 +478,28 @@ def build(plain: Mapping[str, Any]) -> Domain:
         )
         for n in plain.get("notes") or []
     ]
+    errata = [
+        Erratum(
+            e["id"],
+            e["kind"],
+            e["title"],
+            e["statement"],
+            tuple(
+                Citation(s["ref"], s["locator"], s.get("says"))
+                for s in e["sources"]
+            ),
+            tuple(_frozen(a) for a in e.get("about") or []),
+            e["resolution"]["state"],
+            e["resolution"]["text"],
+            tuple(
+                Citation(b["ref"], b["locator"])
+                for b in e["resolution"].get("by") or []
+            ),
+            e["atlas_choice"],
+            _verification(e["verification"]),
+        )
+        for e in plain.get("errata") or []
+    ]
     return Domain(
         atlases=_ids(
             AtlasDef(
@@ -477,4 +542,5 @@ def build(plain: Mapping[str, Any]) -> Domain:
         map_rules=_ids(map_rules),
         notes=_ids(notes),
         voc=A.voc,
+        errata=_ids(errata),
     )

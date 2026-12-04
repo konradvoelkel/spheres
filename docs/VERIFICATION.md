@@ -365,3 +365,18 @@ Drawn by the atlas (said in the items' sketches): spheres $S^n$, $n\geq1$, are c
 has abelian $\pi_1$; $S^n$ is simply connected for $n\geq2$) and have finitely generated homotopy groups and homology of
 finite type, so 5.2 applies, and by §0 their completion is the $\ell$-profinite one there (which completion AFW use was
 not checked beyond the notation $(-)^\wedge_\ell$). $\pi_0$ of the completion is trivial by 5.1.
+
+## Log, 2026-12-04 (Claude, mistakes in the literature: the first erratum)
+
+The erratum `aww_conjecture_5_2_10_subscript` (SPEC §13.12) rests on readings logged above; nothing new was read for it.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AWW v2 | Conjecture 5.2.10 (p. 51), re-read on the page image (200 dpi) when the family was restricted to $i=0$ | the subscript is $\pi_n$ for all $i\geq0$, not $\pi_{n+i}$ | `aww_conjecture_5_2_10_subscript` |
+| Morel ms | Intro, Thm 18; Thm 5.38 (as logged for `morel_vanishing`) | simplicially $n$-connected ⇒ $\mathbb{A}^1$-$n$-connected | `aww_conjecture_5_2_10_subscript` |
+| Morel ms | Rem. 5.42 (as logged for `morel_line`) | $\pi_n(S^n\wedge\mathbb{G}_m^{\wedge i})\cong\KMW_i$ for $n\geq2$, $i\geq1$ | `aww_conjecture_5_2_10_subscript` |
+
+The atlas's step: $S^{(n-1+i)+n\alpha}$ is $\mathbb{A}^1$-$(n-2+i)$-connected, so its $\pi_n$ is $\KMW_n$ for $i=1$ and $0$ for
+$i\geq2$, and the conjecture read literally does not fit these groups (the incompatibility is the atlas's argument, worth an
+expert's look); the two cells named are $\pi_{4,0}(S^{8,4})$ and $\pi_{4,0}(S^{9,4})$. That $\pi_{n+i}$ was meant is the
+atlas's reading.

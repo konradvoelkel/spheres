@@ -257,7 +257,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
-  ["/notes/", "Notes"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/notes/", "Notes"], ["/errata/", "Errata"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
@@ -415,6 +415,52 @@ function noteTemplate(id) {
     `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
 }
 
+// ---------- errata (SPEC §13.12): mistakes in the literature, attached to cells ----------
+const ERRATA = B.errata || [];
+const ERRATA_BY_ID = byId(ERRATA);
+const ERRATUM_KIND = { disagreement: "Disagreements", error: "Errors", misprint: "Misprints", citation: "Wrong citations" };
+const ERRATUM_WORD = { disagreement: "disagreement", error: "error", misprint: "misprint", citation: "wrong citation" };
+const errataFor = (atlas, target, source) => ERRATA.filter((e) => (e.about || []).some((c) => c.atlas === atlas && sameIdx(c.source, source)
+  && (!c.target || sameIdx(c.target, target)))).map((e) => e.id);
+const errStateBadge = (e) => `<span class="badge e-${esc(e.resolution.state)}">${esc(e.resolution.state)}</span>`;
+// In the drawer: one line per erratum about the cell, linked to the errata page (like the notes, shorter).
+function erratumTemplate(id) {
+  const e = ERRATA_BY_ID[id];
+  return `<template id="erratum-${id}"><p class="erratum-line"><a href="/errata/#${esc(id)}">${inline(e.title, e.id)}</a> ` +
+    `<span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p></template>`;
+}
+/** The cell's group as the explorer names it (from the bundle's pages), if the cell is shown. */
+function groupTexOf(a, c) {
+  for (const pg of a.pages) {
+    const cell = pg.cells.find((x) => sameIdx(x.source, c.source) && sameIdx(x.target, c.target));
+    if (cell) return cell.group_tex;
+  }
+  return null;
+}
+/** Where an erratum is: a link to each cell it is about. */
+function aboutLinks(about, where) {
+  return about.map((c) => {
+    const a = atlases[c.atlas];
+    const pgKey = a.paged ? a.pages.find((p) => sameIdx(p.target, c.target))?.key : null;
+    const g = c.target || !a.target_keys.length ? groupTexOf(a, c) : null;
+    const label = g ? tex(g, false, where) : esc(Object.entries(c.source).map(([k, x]) => `${k} = ${x}`).join(", "));
+    return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${label}</a> <span class="legend">in ${esc(plainLabel(a.label))}</span>`;
+  }).join("; ");
+}
+function srcList(xs, where, says = true) {
+  return `<ul class="cites">${xs.map((s) => `<li><a href="/refs/#ref-${esc(s.ref)}">${esc(shortRef(refs[s.ref]))}</a>, ${esc(s.locator)}` +
+    `${says && s.says ? `: ${inline(s.says, where)}` : ""}</li>`).join("")}</ul>`;
+}
+function erratumBody(e) {
+  const r = e.resolution;
+  return `<h4 id="${esc(e.id)}">${inline(e.title, e.id)} <span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</h4>` +
+    `<p>${inline(e.statement, e.id)}</p><h5>What the sources say</h5>${srcList(e.sources, e.id)}` +
+    `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>${r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : ""}` +
+    `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
+    `${e.about?.length ? `<p class="legend">About: ${aboutLinks(e.about, e.id)}</p>` : ""}` +
+    `<p class="legend">Recorded ${esc(e.added)}.${e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : ""}</p>`;
+}
+
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
   const rows = links.map((l) => {
@@ -447,6 +493,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   const W = [];
   const whyIdx = new Map();
   const usedNotes = new Set();
+  const usedErrata = new Set();
   const cells = pg.cells.map((c) => {
     const v = {};
     for (const level of a.levels) {
@@ -492,8 +539,10 @@ function explorerBody(a, pg, isIndex, home = false) {
     }
     const n = notesFor(a.id, c.target, c.source);
     n.forEach((id) => usedNotes.add(id));
+    const er = errataFor(a.id, c.target, c.source);
+    er.forEach((id) => usedErrata.add(id));
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      ...coordsOf(a, c), ...(n.length ? { n } : {}) };
+      ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(er.length ? { er } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
   // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
@@ -594,7 +643,8 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}
-${[...usedNotes].sort().map(noteTemplate).join("\n")}`;
+${[...usedNotes].sort().map(noteTemplate).join("\n")}
+${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
 }
 
 // Where an atlas's landing page points its canonical (a paged atlas: its default sphere).
@@ -853,6 +903,22 @@ page("/notes/", {
     }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
   }).join(""),
 });
+// Open errata first (disagreements first), then the resolved ones; within a state by kind (Konrad, 2026-12-04).
+const errataIn = (state, kind) => ERRATA.filter((e) => e.resolution.state === state && e.kind === kind);
+page("/errata/", {
+  title: "Mistakes in the literature",
+  description: "Misprints, errors, wrong citations and open disagreements in the literature on homotopy groups of spheres, and what the atlas enters.",
+  body: `<h1>Mistakes in the literature</h1><p class="lede">Misprints, errors, wrong attributions and disagreements between sources that came up ` +
+    `while the atlases were checked against the literature: what each source says at its locator, whether it is settled who is right, and what the ` +
+    `atlas enters. Slips of this kind come with every long computation; nothing here belittles the authors, on whose work the atlases rest. ` +
+    `Each erratum is also shown in the drawer of the cells it is about.</p>` +
+    (ERRATA.length ? "" : "<p>Nothing recorded yet.</p>") +
+    [["open", "Open"], ["resolved", "Resolved"]].map(([state, label]) => {
+      const groups = Object.entries(ERRATUM_KIND).map(([k, kl]) => [kl, errataIn(state, k)]).filter(([, es]) => es.length);
+      return groups.length ? `<h2>${label}</h2>` + groups.map(([kl, es]) => `<h3>${kl}</h3>` +
+        es.map((e) => `<section class="note erratum">${erratumBody(e)}</section>`).join("")).join("") : "";
+    }).join(""),
+});
 const citedBy = {};
 const noteCite = (cits, id) => (cits || []).forEach((c) => { (citedBy[c.ref] ??= new Set()).add(id); });
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules]) {
@@ -860,6 +926,9 @@ for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map
   (it.implications || []).forEach((im) => noteCite(im.citations, it.id));
 }
 for (const n of NOTES) noteCite(n.citations, `note:${n.id}`);
+// Errata whose sources, or what settles them, include a reference: "Errata here" on /refs/.
+const errataOf = {};
+for (const e of ERRATA) for (const s of [...e.sources, ...(e.resolution.by || [])]) (errataOf[s.ref] ??= new Set()).add(e.id);
 // Sort keys of the reference list: first author's surname (last word, accents dropped), year, number of citing items.
 // The page is built newest first; app.js re-sorts on the buttons (alphabetical, most cited).
 const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -873,7 +942,8 @@ page("/refs/", {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
     return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
-      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}</li>`;
+      `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
+      `${errataOf[r.id] ? `<br>Errata here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/errata/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</li>`;
   }).join("")}</ol>`,
 });
 

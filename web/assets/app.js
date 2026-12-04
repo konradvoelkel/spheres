@@ -494,6 +494,14 @@ function initGrid(D) {
       body.append(h3);
       for (const tpl of ns) body.append(tpl.content.cloneNode(true));
     }
+    // Errata about this cell (SPEC §13.12): one line each, linked to /errata/.
+    const errata = (c.er || []).map((id) => document.getElementById("erratum-" + id)).filter(Boolean);
+    if (errata.length) {
+      const h3 = document.createElement("h3");
+      h3.textContent = "Mistakes in the literature";
+      body.append(h3);
+      for (const tpl of errata) body.append(tpl.content.cloneNode(true));
+    }
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);

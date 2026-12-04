@@ -28,6 +28,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries.
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær, once the range rule exists.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
+- [ ] Errata (SPEC §13.12): enter the further cases found in the campaign once their references are in the atlas (Mimura 1965's table misprint at $\pi_{36}(S^{14})$; Oda 1977 against Yang–Wu at $\pi_{39}(S^6)$; Yiğit 2021's $\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$; Dugger–Isaksen's Table 1 at $(12,6)$ and $(13,6)$ against Guillou–Isaksen); Kochman 1990's corrected stems; the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).
 
 ## Code
 
