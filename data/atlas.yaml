@@ -3753,6 +3753,44 @@ families:
         Proposition 5.14, which is how the atlas reads it.
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
+  - id: or_eta_periodic_witt_fq
+    atlas: motivic_stable
+    title: Witt groups in the η-periodic range over $\mathbb{F}_q$, characteristic inverted
+    params: [m, w]
+    where: m >= 0 and (m % 4 == 0 or m % 4 == 3) and w >= 3*m + 5 and w >= 4*m
+    source: {s: m + w, w: w}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      Over $\mathbb{F}_q$, $q$ odd ($\operatorname{cd}=1$, $-1$ a sum of two squares),
+      $\pi_{m+w,w}(\mathbb{1})[1/p]\cong\pi_{m+w,w}(\eta^{-1}\mathbb{1})\cong W(\mathbb{F}_q)$ for $m\geq0$, $m\equiv0,3\pmod4$
+      and $w\geq\max\{3m+5,4m\}$, $p$ the characteristic: $W(\mathbb{F}_q)$ is $\mathbb{Z}/2\oplus\mathbb{Z}/2$ for
+      $q\equiv1\pmod4$ and $\mathbb{Z}/4$ for $q\equiv3\pmod4$, on which $p$ acts invertibly. In the same range the groups
+      with $m\equiv1,2\pmod4$ vanish (rule `oro_vanishing_fq`). The characteristic-$0$ case is `or_eta_periodic_witt`.
+    sketch: >-
+      The $\eta$-periodic stems are $W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$, $|\sigma|=3+4\alpha$, $|\mu|=4+5\alpha$
+      (Theorem 4.8, reduced to characteristic $0$ by Proposition 3.4); the comparison $\mathbb{1}\to\eta^{-1}\mathbb{1}$ is an
+      isomorphism above the line by Ormsby–Röndigs–Østvær, Theorem 5.5, which inverts the exponential characteristic
+      (their Convention 1.7). For $m=0$ this agrees with Morel's $\pi_{w,w}=W(k)$, $w>0$.
+    techniques: [{id: slice_spectral_sequence, role: primary}]
+    citations:
+      - {ref: OrmsbyRondigs2020, locator: 'Corollary 4.9 (v2, p. 12)'}
+      - {ref: OrmsbyRondigs2020, locator: 'Theorem 4.8 (v2, p. 12)', note: 'k not of characteristic 2, −1 a sum of four squares; cd k < ∞ gives sc(η⁻¹S) ≃ η⁻¹S'}
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 5.5 and Convention 1.7 (v1, pp. 12, 3)', note: 'the comparison, proof sketched; the exponential characteristic is inverted throughout'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Corollary 4.9 is printed without inverting the characteristic; its proof is ORØ Theorem 5.5, which inverts it,
+        so the atlas records the values with the characteristic inverted. The range is the Corollary's
+        n ≥ max{3m+5, 4m}, m ≥ 0 from Theorem 4.8. W(F_q) is the atlas's evaluation.
+    added: '2026-12-04'
+    localization: {kind: inversion, at: char}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

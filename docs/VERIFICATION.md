@@ -906,3 +906,6 @@ not read in this paper. Not read: Wilson's thesis (the odd-primary half of Theor
 the Ext charts (§7.1–7.3, §8).
 
 | Ormsby–Röndigs–Østvær, vanishing in stable motivic homotopy sheaves (arXiv 1704.04744v1) | Theorem 1.4 (p. 3), range of Theorem 1.1 (p. 2), Theorem 1.3 (p. 3), Convention 1.7 (p. 3) | F nonreal, exponential characteristic q > 2, perfect, cd F < ∞: the homotopy sheaves of 𝟙[1/q] vanish for m > 0, m ≡ 1, 2 (mod 4), 2n > max{3m+5, 4m}; the paper inverts q throughout; recorded over 𝔽_q (q odd: nonreal, cd 1; the atlas's reading) with the characteristic inverted | `oro_vanishing_fq` |
+
+| Ormsby–Röndigs, the η-periodic motivic sphere (arXiv 1906.11670v2) | Corollary 4.9, Theorem 4.8 (p. 12) | cd k < ∞, n ≥ max{3m+5, 4m}: π_{m+nα}S ≅ π_{m+nα}η⁻¹S; char k ≠ 2 and −1 a sum of four squares: 0 for m ≡ 1, 2 and W(k) for m ≡ 0, 3 (mod 4); the proof cites ORØ Theorem 5.5 | `or_eta_periodic_witt_fq` |
+| Ormsby–Röndigs–Østvær (arXiv 1704.04744v1) | Theorem 5.5 (p. 12, proof sketched), Convention 1.7 (p. 3) | 𝟙 → η⁻¹𝟙 iso on π_{m+nα} for m < 0 or m ≥ 0, 2n > max{3m+5, 4m}; the exponential characteristic is inverted throughout the paper | `or_eta_periodic_witt_fq` (why the characteristic is inverted) |

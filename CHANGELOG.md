@@ -29,6 +29,7 @@
   2-completed stems 19 and 20, where that pattern fails (new requirement `q_1_mod_4`); and the weight-zero row over an
   algebraically closed field of characteristic $p$ is the classical stems with $p$ inverted.
 - Ormsby–Röndigs–Østvær 2017 (arXiv 1704.04744v1), Theorem 1.4 in positive characteristic: the vanishing range above the line $2w>\max\{3m+5,4m\}$ (Milnor–Witt stems $\equiv1,2\pmod4$) over $\mathbb{F}_q$ with the characteristic inverted (rule `oro_vanishing_fq`, the first localized vanishing rule).
+- Ormsby–Röndigs 2020 (arXiv 1906.11670v2), Corollary 4.9 over finite fields: $\pi_{m+w,w}(\mathbb{1}_{\mathbb{F}_q})[1/p]\cong W(\mathbb{F}_q)$ in the η-periodic range for Milnor–Witt stems $m\equiv0,3\pmod4$ (family `or_eta_periodic_witt_fq`, characteristic inverted).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
