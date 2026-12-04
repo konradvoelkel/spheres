@@ -2,6 +2,9 @@
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
 import { parseState, serializeState, variantFor, layout, techClass, visible, counts } from "./grid-core.js";
 
+// Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
+// no "Add information" in the drawer.
+const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
 const GLYPH = { proved: "✓", conditional: "◐", conjecture: "◇", open_unknown: "?" };
 const STATUS_LABEL = { proved: "proved", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_vanishing: "vanishing rule",
@@ -178,23 +181,25 @@ function initGrid(D) {
       row("Value", "nothing catalogued in this atlas yet");
     }
     body.append(dl);
-    const act = document.createElement("p");
-    act.className = "actions";
-    const add = document.createElement("a");
-    add.className = "button";
-    const q = new URLSearchParams();
-    for (const [k, x] of [["atlas", D.atlas], ["target", idx(c.t)], ["source", idx(c.s)], ["base", st.base]]) if (x) q.set(k, x);
-    if (v) q.set("item", v.i);
-    add.href = "/contribute/?" + q.toString();
-    add.textContent = "Add information";
-    act.append(add);
-    if (v && v.o !== "transport" && !v.o.startsWith("rule")) {
-      const sp = document.createElement("span");
-      sp.className = "votes";
-      sp.dataset.voteKey = v.o === "table" ? `${v.i}#${c.id}` : v.i;
-      act.append(" ", sp);
+    if (WRITE) {
+      const act = document.createElement("p");
+      act.className = "actions";
+      const add = document.createElement("a");
+      add.className = "button";
+      const q = new URLSearchParams();
+      for (const [k, x] of [["atlas", D.atlas], ["target", idx(c.t)], ["source", idx(c.s)], ["base", st.base]]) if (x) q.set(k, x);
+      if (v) q.set("item", v.i);
+      add.href = "/contribute/?" + q.toString();
+      add.textContent = "Add information";
+      act.append(add);
+      if (v && v.o !== "transport" && !v.o.startsWith("rule")) {
+        const sp = document.createElement("span");
+        sp.className = "votes";
+        sp.dataset.voteKey = v.o === "table" ? `${v.i}#${c.id}` : v.i;
+        act.append(" ", sp);
+      }
+      body.append(act);
     }
-    body.append(act);
     if (v) {
       const tpl = document.getElementById("item-" + v.i);
       if (tpl) body.append(tpl.content.cloneNode(true));
@@ -284,6 +289,7 @@ function voteToken() {
 }
 
 async function mountVotes(root) {
+  if (!WRITE) return;
   const els = [...root.querySelectorAll("[data-vote-key]")].filter((n) => !n.dataset.mounted);
   if (!els.length) return;
   const keys = [...new Set(els.map((n) => n.dataset.voteKey))].filter((k) => !(k in votesState.counts));
