@@ -4,8 +4,31 @@
     {
       "name": "dist",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8794", "--bind", "127.0.0.1", "--directory", "dist"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8794",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "dist"
+      ],
       "port": 8794
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "python",
+        "-m",
+        "service.dev",
+        "--port",
+        "8797",
+        "--state",
+        "build/dev-state"
+      ],
+      "port": 8797
     }
   ]
 }

@@ -1,0 +1,938 @@
+From 74196f1ee46b6309c936c2b704a8b570a8992a52 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 10:44:02 +0100
+Subject: [PATCH 1/2] Rolle spheres: Schreibweg hinter dem Schalter
+ spheres_write
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Angefragt aus dem Repo motivic-sphere-atlas (SPEC.md § 14; Konrad dort am 04.12.2026: "server
+commits and rebuilds"). Aus, bis spheres_write im Inventar steht: dann rendert die Caddy-Site
+byteweise wie vorher (lokal fuer alle vier Kombinationen von spheres_domain und spheres_noindex
+gegengeprueft), restic_excludes und die Listen der Wache werten gleich aus, und der Docroot bleibt
+bei admin. Ein `make site` aus anderem Anlass stellt so keinen halben Dienst hin (wie compete_submit).
+
+Mit dem Schalter drei Dienste, drei Benutzer, wie bei compete und hainrich2:
+- spheres-web (/api/, 127.0.0.1:4324): Einreichen und Stimmen. Kein Geheimnis, IPAddressDeny.
+- spheres-mod (/mod, /mod/*, Socket-Datei /run/spheres-mod/mod.sock wie compete-mod, nur caddy in
+  der Gruppe) hinter basic_auth (Hash im Vault), API-Key per
+  LoadCredential aus /etc/spheres/anthropic (Vault), darf nach aussen. Ohne Key keine Entwuerfe.
+- spheres-publish: committet angenommene Beitraege mit einem Deploy-Key, der auf der Maschine
+  entsteht (wie bei compete), baut im eigenen Klon (site/build-server.sh) und ist ab dann der
+  einzige Schreiber des Docroots. Den Klon zieht er beim ersten Start selbst (ExecStartPre), weil
+  nur er den Schluessel lesen kann. StartLimit, damit ein Kreisen als failed bei der Wache ankommt.
+Gemeinsam haben sie nur /var/lib/spheres (root:spheres 2770); spheres.db legt die Rolle mit 0660
+an, damit WAL und SHM fuer alle drei schreibbar bleiben (compete-web/-worker, VM 18.11.2026).
+
+Code und Umgebung liegen admin-eigen in /srv/spheres/{app,venv} und kommen per site/deploy-app.sh
+aus motivic-sphere-atlas, nicht aus dem Klon des Publishers: den schreibt der Publisher selbst,
+und in ihm laeuft der Bau mit den Paketen aus npm (B32).
+
+Caddy: CSP mit connect-src und form-action 'self', /api/ bis 64 KB, /mod bis 512 KB, Cache-Control
+no-store fuer beide, X-Forwarded-For fuer /api/ wie Caddy es setzt (der Dienst zaehlt damit seine
+Bremsen im Speicher), fuer /mod entfernt samt Authorization; handle_errors mit einer Route fuer jeden
+Fehler, damit eine 502 nicht mit Adresse als ERROR im Journal steht. Kein log-Block.
+Mit Caddy 2.11.9 (dieselbe Fassung wie auf dem Server) lokal gegen service/web.py und service/mod.py
+gemessen: /api/health 200 ohne doppelte Kopfzeilen, /mod, /mod/, /MOD/ und //mod/ 401 mit
+WWW-Authenticate, angemeldet 200, 70 KB an /api/submit 413, gestoppter Dienst 502 ohne ERROR im
+Journal, /x/index.html 308, /api/index.html nicht umgeleitet.
+
+make check: Syntax und ansible-lint gruen (0 failures, 0 warnings).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ ansible/group_vars/all.yml                    |  38 ++-
+ .../roles/spheres/files/github_known_hosts    |  13 +
+ ansible/roles/spheres/handlers/main.yml       |  25 ++
+ ansible/roles/spheres/tasks/main.yml          |  71 ++++-
+ ansible/roles/spheres/tasks/write.yml         | 251 ++++++++++++++++++
+ .../spheres/templates/spheres-mod.auth.j2     |   6 +
+ .../spheres/templates/spheres-mod.service.j2  |  70 +++++
+ .../templates/spheres-publish.service.j2      |  96 +++++++
+ .../spheres/templates/spheres-web.service.j2  |  60 +++++
+ .../roles/spheres/templates/spheres.caddy.j2  | 109 ++++++++
+ 10 files changed, 731 insertions(+), 8 deletions(-)
+ create mode 100644 ansible/roles/spheres/files/github_known_hosts
+ create mode 100644 ansible/roles/spheres/tasks/write.yml
+ create mode 100644 ansible/roles/spheres/templates/spheres-mod.auth.j2
+ create mode 100644 ansible/roles/spheres/templates/spheres-mod.service.j2
+ create mode 100644 ansible/roles/spheres/templates/spheres-publish.service.j2
+ create mode 100644 ansible/roles/spheres/templates/spheres-web.service.j2
+
+diff --git a/ansible/group_vars/all.yml b/ansible/group_vars/all.yml
+index d52e166..04345b8 100644
+--- a/ansible/group_vars/all.yml
++++ b/ansible/group_vars/all.yml
+@@ -137,7 +137,10 @@ restic_verify_healthcheck_url: ""   # optional, eigener Ping getrennt vom Tagesl
+ # back it up"): klein, nicht geheim und aus nichts anderem herzustellen; ohne sie faenden die vier
+ # Dienste einen Wettbewerb nicht mehr, dessen Seeds zurueckkaemen.
+ restic_paths: "{{ ['/srv', '/etc/caddy', '/etc/systemd/system'] + ([compete_seeds, compete_competitions] if compete_enabled and compete_draw else []) }}"
+-restic_excludes: ["/srv/*/releases", "/srv/*/.pnpm-store", "/srv/*/.cache", "/srv/*/data/*.db", "/srv/*/data/*.db-wal", "/srv/*/data/*.db-shm", "/srv/bubatzpipe/.rustup", "/srv/bubatzpipe/.cargo", "/srv/bubatzpipe/.local", "/srv/bubatzpipe/repo", "/srv/bubatzpipe/data", "/srv/bubatzpipe/publish", "/srv/affilx/www", "/srv/compete/venv", "/srv/compete/board"]   # bubatz: toolchain + data are reproducible (PBF), only env/log stay; affilx: ~900 MB abgeleitete Daten, aus dem Lauf neu baubar (A20, 2026-11-05)
++restic_excludes: "{{ ['/srv/*/releases', '/srv/*/.pnpm-store', '/srv/*/.cache', '/srv/*/data/*.db', '/srv/*/data/*.db-wal', '/srv/*/data/*.db-shm', '/srv/bubatzpipe/.rustup', '/srv/bubatzpipe/.cargo', '/srv/bubatzpipe/.local', '/srv/bubatzpipe/repo', '/srv/bubatzpipe/data', '/srv/bubatzpipe/publish', '/srv/affilx/www', '/srv/compete/venv', '/srv/compete/board']
++  + ([spheres_venv, spheres_repo] if spheres_enabled and spheres_write else []) }}"   # bubatz: toolchain + data are reproducible (PBF), only env/log stay; affilx: ~900 MB abgeleitete Daten, aus dem Lauf neu baubar (A20, 2026-11-05)
++# spheres (04.12.2026): Umgebung und Klon des Publishers sind aus uv.lock und GitHub neu zu haben; der Klon traegt
++# .venv und node_modules des Baus. Nur mit spheres_write, damit die Liste bis dahin gleich bleibt.
+ restic_sqlite_dbs: ["/srv/kv/data/data.db", "/srv/hainrich2/data/public.db"]   # consistent copies via `sqlite3 .backup` before each run
+ restic_keep: "--keep-daily 7 --keep-weekly 4 --keep-monthly 6"
+ restic_healthcheck_url: ""         # optional https://hc-ping.com/<uuid>;
+@@ -265,11 +268,16 @@ web_watchdog_urls: "{{ (['http://127.0.0.1:' ~ hainrich2_port ~ '/eidl/mod/'] if
+ # gelesen. Die Adresse oben ist das Lebenszeichen von compete-web (GET /api/health, 204, ohne
+ # Zustand; seit dem ersten Deploy am 17.11.2026). Von aussen bleibt der Pfad 404: Caddy reicht
+ # unter /api/ nur POST durch.
++# spheres (04.12.2026): die drei Einheiten des Schreibwegs, sobald spheres_write an ist. Vor dem ersten
++# site/deploy-app.sh aus motivic-sphere-atlas startet keine (ConditionPathExists), das ist nicht failed.
++# Die Adresse (http://127.0.0.1:<spheres_port>/api/health) kommt erst nach dem ersten Lauf in
++# web_watchdog_urls, wenn dort etwas antwortet (TODO B57).
+ # bubatz-access-age (23.11.2026, TODO B52): eine Zeile in bubatzblicks Zugriffsprotokoll ist
+ # aelter, als die Ueber-Seite zusagt, oder die Pruefung ist kaputt. Die Einheit laeuft als
+ # caddy und bekommt darum keine eigene Ping-URL; die Wache meldet fuer sie.
+ web_watchdog_failed_units: "{{ (['hainrich2-web.service', 'hainrich2-worker.service', 'hainrich2-worker.path'] if hainrich2_enabled else [])
+   + (['compete-web.service', 'compete-worker.service', 'compete-worker.path', 'compete-worker.timer'] if compete_enabled and compete_submit else [])
++  + (['spheres-web.service', 'spheres-mod.service', 'spheres-publish.service'] if spheres_enabled and spheres_write else [])
+   + (['compete-mod.service'] if compete_enabled and compete_submit and compete_mod else [])
+   + (['compete-score.service'] if compete_enabled and compete_submit and compete_mod and compete_score else [])
+   + (['compete-draw.service', 'compete-draw.path', 'compete-generate.socket'] if compete_enabled and compete_submit and compete_mod and compete_score and compete_draw else [])
+@@ -470,3 +478,31 @@ spheres_home: /srv/spheres
+ spheres_www: /srv/spheres/www                # rsync target of motivic-sphere-atlas site/deploy.sh (dort VPS_WWW)
+ spheres_domain: ""                           # spheres.konradvoelkel.com, once A/AAAA answer (dns/zones/konradvoelkel.com.yml)
+ spheres_noindex: true                        # X-Robots-Tag noindex; false am Tag der Freigabe, mit STAGING=0 im Repo motivic-sphere-atlas
++# Der Schreibweg (tasks/write.yml; SPEC.md § 14 im Repo motivic-sphere-atlas, Konrad 04.12.2026: "server
++# commits and rebuilds"): Einreichen und Stimmen unter /api/ (spheres-web, kein Netz, kein Geheimnis),
++# Moderation unter /mod/ hinter basic_auth (spheres-mod, haelt den API-Key, darf nach aussen), und der
++# Publisher (spheres-publish, haelt den Deploy-Key, baut und ist ab dann der EINZIGE, der den Docroot
++# schreibt). Aus, bis der Schalter in inventory.yml steht: bis dahin aendert diese Rolle nichts, die Site
++# rendert byteweise wie vorher, und site/deploy.sh liefert weiter als admin (DEPLOY_MODE=files).
++spheres_write: false
++spheres_group: spheres                       # Gruppe des Zustands; alle drei Dienste stehen darin (SQLite mit WAL)
++spheres_web_user: spheres-web
++spheres_mod_user: spheres-mod
++spheres_publish_user: spheres-publish
++spheres_app: /srv/spheres/app                # Code der drei Dienste, admin-eigen; Ziel von site/deploy-app.sh (dort VPS_APP)
++spheres_venv: /srv/spheres/venv              # dort VPS_VENV; in restic_excludes (mit spheres_write)
++spheres_repo: /srv/spheres/repo              # Klon des Publishers, Quelle des Baus; spheres-mod liest daraus. In restic_excludes
++spheres_incoming: /srv/spheres/incoming      # admin legt lean-audit.json ab und beruehrt rebuild (site/deploy.sh, DEPLOY_MODE=rebuild)
++spheres_state: /var/lib/spheres              # spheres.db: Einreichungen samt E-Mail, Stimmen, Kostenbuch. NICHT in restic_paths
++spheres_publish_home: /var/lib/spheres-publish   # HOME des Publishers: Caches von uv und npm, sonst nichts
++spheres_port: 4324                           # spheres-web; nach kv (4321), hainrich2 (4322), compete (4323)
++spheres_mod_socket: /run/spheres-mod/mod.sock   # kein Port: andere Dienste erreichen localhost (wie compete_mod_socket)
++spheres_repo_remote: git@github.com:konradvoelkel/motivic-sphere-atlas.git
++spheres_branch: main
++spheres_web_memory_max: 128M                 # Standardbibliothek und SQLite
++spheres_mod_memory_max: 512M                 # anthropic-SDK, ruamel.yaml ueber den ganzen Datensatz
++spheres_publish_memory_max: 1G               # der Bau (uv, node web/build.mjs, KaTeX); nicht gemessen
++spheres_mod_auth: /etc/caddy/spheres-mod.auth   # 0640 root:caddy, nicht in sites/ (wie compete_mod_auth)
++spheres_mod_login: konrad                    # Name fuer basic_auth, kein Geheimnis
++spheres_mod_hash: ""                         # im Vault: bcrypt-Hash (caddy hash-password). Nie hier, nie in inventory.yml
++spheres_anthropic_key: ""                    # im Vault: eigener Key fuer den VPS. Leer heisst: keine Entwuerfe mit Claude, die Moderation geht trotzdem
+diff --git a/ansible/roles/spheres/files/github_known_hosts b/ansible/roles/spheres/files/github_known_hosts
+new file mode 100644
+index 0000000..7c55544
+--- /dev/null
++++ b/ansible/roles/spheres/files/github_known_hosts
+@@ -0,0 +1,13 @@
++# Ansible (ansible/roles/spheres) -- GitHubs SSH-Host-Keys, fest aus der Rolle und nicht per ssh-keyscan
++# beim Ausspielen: wer beim Ausspielen fragt, glaubt dem Netz in genau dem Moment.
++# Eine Kopie von roles/compete/files/github_known_hosts (04.12.2026), dort gelesen am 2026-11-17 aus
++# https://api.github.com/meta (ssh_keys) und gegen die Fingerabdruecke derselben Antwort und gegen
++# ~/.ssh/known_hosts des Laptops gehalten:
++#   ED25519 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
++#   ECDSA   SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM
++#   RSA     SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s
++# Wechselt GitHub einen Schluessel, scheitern Klon und Push des Publishers laut mit "Host key verification
++# failed"; dann BEIDE Dateien nachziehen (hier und in roles/compete), nicht StrictHostKeyChecking lockern.
++github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
++github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
++github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
+diff --git a/ansible/roles/spheres/handlers/main.yml b/ansible/roles/spheres/handlers/main.yml
+index 1d55e50..f9da832 100644
+--- a/ansible/roles/spheres/handlers/main.yml
++++ b/ansible/roles/spheres/handlers/main.yml
+@@ -5,3 +5,28 @@
+ - name: caddy neu laden
+   ansible.builtin.command: /usr/local/sbin/caddy-apply
+   changed_when: true
++
++# Die drei Dienste des Schreibwegs (tasks/write.yml). Solange es weder Code noch Python-Umgebung gibt
++# (vor dem ersten site/deploy-app.sh aus motivic-sphere-atlas), startet keine Unit; das ist kein Fehler.
++- name: spheres-web neu starten
++  ansible.builtin.systemd:
++    name: spheres-web
++    state: restarted
++    daemon_reload: true
++  failed_when: false
++
++# Ein Neustart bricht einen laufenden Entwurf mit Claude ab; service/mod.py markiert ihn beim Start als
++# unterbrochen, die Kosten sind bis dahin gebucht.
++- name: spheres-mod neu starten
++  ansible.builtin.systemd:
++    name: spheres-mod
++    state: restarted
++    daemon_reload: true
++  failed_when: false
++
++- name: spheres-publish neu starten
++  ansible.builtin.systemd:
++    name: spheres-publish
++    state: restarted
++    daemon_reload: true
++  failed_when: false
+diff --git a/ansible/roles/spheres/tasks/main.yml b/ansible/roles/spheres/tasks/main.yml
+index 2dd1370..d2ab1eb 100644
+--- a/ansible/roles/spheres/tasks/main.yml
++++ b/ansible/roles/spheres/tasks/main.yml
+@@ -1,21 +1,78 @@
+-# spheres.konradvoelkel.com: Unstable Motivic Homotopy Atlas, nur statische Dateien. Gebaut und per
+-# rsync geliefert als admin aus dem Repo motivic-sphere-atlas (site/deploy.sh); hier laeuft kein
+-# Prozess. Gleiche Form wie die Rolle assess.
++# spheres.konradvoelkel.com: Atlas of Spheres aus dem Repo motivic-sphere-atlas. Ohne spheres_write nur
++# statische Dateien, gebaut und per rsync geliefert als admin (site/deploy.sh); hier laeuft dann kein
++# Prozess. Gleiche Form wie die Rolle assess. Mit spheres_write (04.12.2026) der Schreibweg in
++# tasks/write.yml: drei Dienste hinter Caddy, und der Docroot gehoert dem Publisher.
+ - name: Domain braucht einen ACME-Kontakt
+   ansible.builtin.assert:
+     that: spheres_domain == "" or acme_email != ""
+     fail_msg: "set acme_email when spheres_domain is set"
+ 
+-- name: Verzeichnisse von admin (Ziele des rsync)
++- name: Verzeichnis von admin
+   ansible.builtin.file:
+-    path: "{{ item }}"
++    path: "{{ spheres_home }}"
+     state: directory
+     owner: "{{ admin_user }}"
+     group: "{{ admin_user }}"
+     mode: "0755"
++
++- name: Schreibweg (Einreichen, Moderation, Publisher)
++  ansible.builtin.import_tasks: write.yml
++  when: spheres_write
++
++# Ohne Schalter soll keiner der drei weiterlaufen: der Publisher schriebe in einen Docroot, der gleich
++# wieder admin gehoert, und Caddy reicht /api/ und /mod/ nicht mehr durch. Code, Klon und Zustand
++# bleiben liegen. Wie compete-draw in roles/compete: auf einer Maschine ohne die Einheiten meldet systemd
++# einen Fehler, und der ist hier keiner.
++- name: Dienste des Schreibwegs stoppen, wenn er aus ist
++  ansible.builtin.systemd:
++    name: "{{ item }}"
++    state: stopped
++    enabled: false
++  failed_when: false
+   loop:
+-    - "{{ spheres_home }}"
+-    - "{{ spheres_www }}"
++    - spheres-web
++    - spheres-mod
++    - spheres-publish
++  when: not spheres_write and not ansible_check_mode
++
++# Ohne Schalter importiert die Site die Datei nicht mehr; der Hash soll dann auch nicht liegen bleiben.
++- name: Anmeldung der Moderation entfernen, wenn der Schreibweg aus ist
++  ansible.builtin.file:
++    path: "{{ spheres_mod_auth }}"
++    state: absent
++  when: not spheres_write
++
++# Im ersten Probelauf mit dem Schalter gibt es spheres-publish noch nicht, und das file-Modul schlaegt
++# den Namen auch im Probelauf nach, bevor es "geaendert" meldet: ohne diese Bedingung scheiterte `make dry`
++# genau dann, wenn man ihn am meisten braucht. Angelegt wird das Konto in write.yml.
++# Der Docroot hat genau einen Schreiber (SPEC.md § 14.5 im Repo motivic-sphere-atlas): ohne Schreibweg
++# admin (rsync aus site/deploy.sh), mit ihm spheres-publish (site/build-server.sh im Klon). Waeren es
++# beide, rollte ein Deploy vom Laptop eine angenommene Einreichung zurueck. Caddy und spheres-web lesen
++# ueber "andere" (0755, die Dateien 0644 aus --chmod=D755,F644 in beiden Skripten).
++- name: Docroot gehoert dem einen Schreiber
++  ansible.builtin.file:
++    path: "{{ spheres_www }}"
++    state: directory
++    owner: "{{ spheres_publish_user if spheres_write else admin_user }}"
++    group: "{{ spheres_publish_user if spheres_write else admin_user }}"
++    mode: "0755"
++  when: not (ansible_check_mode and (spheres_publish_konto.changed | default(false)))
++
++# Was schon darin liegt, wechselt mit: rsync --delete des Publishers muss in den Unterverzeichnissen
++# loeschen koennen, die admin angelegt hat, und umgekehrt nach dem Ausschalten. Ohne mode (recurse
++# setzte ihn auf jede Datei) und ohne Links zu folgen: mit dem Schalter schreibt hier ein Bau, und ein
++# Link darin, dem root mit chown folgte, gaebe dem Publisher eine beliebige Datei der Maschine (wie der
++# Klon in roles/compete/tasks/mod.yml). Ohne Schalter nur der Eigentuemer: welche Gruppe rsync als admin
++# hinterlassen hat, ist nicht nachgesehen, und dieser Lauf soll dann nichts aendern.
++- name: Inhalt des Docroots dem einen Schreiber geben (Eigentuemer, ohne Links zu folgen)
++  ansible.builtin.file:
++    path: "{{ spheres_www }}"
++    state: directory
++    recurse: true
++    follow: false
++    owner: "{{ spheres_publish_user if spheres_write else admin_user }}"
++    group: "{{ spheres_publish_user if spheres_write else omit }}"
++  when: not (ansible_check_mode and (spheres_publish_konto.changed | default(false)))
+ 
+ - name: Oeffentliches DNS muss schon hierher zeigen (Caddy fragt ACME sofort)
+   ansible.builtin.import_role:
+diff --git a/ansible/roles/spheres/tasks/write.yml b/ansible/roles/spheres/tasks/write.yml
+new file mode 100644
+index 0000000..ee41c27
+--- /dev/null
++++ b/ansible/roles/spheres/tasks/write.yml
+@@ -0,0 +1,251 @@
++# Der Schreibweg des Atlas (04.12.2026, angefragt aus dem Repo motivic-sphere-atlas, dort SPEC.md § 14,
++# und Konrad dort: "server commits and rebuilds"). Drei Prozesse mit drei Benutzern, aus demselben Grund
++# wie bei hainrich2 und compete: nur so erzwingt LoadCredential, wer welches Geheimnis lesen kann.
++#   spheres-web      /api/*: Einreichungen und Stimmen von Fremden. Kein Geheimnis, kein Weg hinaus.
++#   spheres-mod      /mod/*: hinter basic_auth. Haelt den Anthropic-Key und darf nach aussen (nur er).
++#   spheres-publish  angenommene Beitraege als Commit nach GitHub, Bau, rsync in den Docroot. Haelt den
++#                    Deploy-Key, ist der einzige Schreiber des Docroots, darf nach aussen (GitHub, PyPI,
++#                    npm fuer den Bau).
++# Gemeinsam haben sie nur den Zustand (spheres.db, SQLite mit WAL). Code und Python-Umgebung liefert das
++# Repo motivic-sphere-atlas (site/deploy-app.sh) als admin; hier stehen Benutzer, Verzeichnisse, Einheiten
++# und Schluessel. Nur mit spheres_write.
++- name: Moderation braucht einen bcrypt-Hash im Vault
++  ansible.builtin.assert:
++    that: spheres_mod_hash is match('^\$2[aby]\$[0-9][0-9]\$')
++    fail_msg: "spheres_write braucht spheres_mod_hash (bcrypt, caddy hash-password) im Vault"
++    quiet: true
++
++- name: Gruppe {{ spheres_group }} (Zustand der drei Dienste)
++  ansible.builtin.group:
++    name: "{{ spheres_group }}"
++    system: true
++
++- name: Systembenutzer {{ spheres_publish_user }} (Publisher, kein Login)
++  ansible.builtin.user:
++    name: "{{ spheres_publish_user }}"
++    system: true
++    home: "{{ spheres_publish_home }}"
++    create_home: false
++    shell: /usr/sbin/nologin
++    groups: "{{ spheres_group }}"
++    append: true
++  register: spheres_publish_konto
++
++- name: Systembenutzer {{ spheres_web_user }} (Einreichen und Stimmen, kein Login)
++  ansible.builtin.user:
++    name: "{{ spheres_web_user }}"
++    system: true
++    home: "{{ spheres_state }}"
++    create_home: false
++    shell: /usr/sbin/nologin
++    groups: "{{ spheres_group }}"
++    append: true
++
++# Die Gruppe des Publishers, weil die Moderation den Datensatz, das Schema und conventions.md aus
++# dessen Klon liest (service/mod.py --repo). Schreiben kann sie dort nichts: der Klon ist 0750, und der
++# Publisher legt mit UMask 0027 an.
++- name: Systembenutzer {{ spheres_mod_user }} (Moderation, kein Login, liest den Klon ueber die Gruppe des Publishers)
++  ansible.builtin.user:
++    name: "{{ spheres_mod_user }}"
++    system: true
++    home: "{{ spheres_state }}"
++    create_home: false
++    shell: /usr/sbin/nologin
++    groups: "{{ spheres_group }},{{ spheres_publish_user }}"
++    append: true
++
++# Die Gruppe erreicht Caddy erst mit einem Neustart, und den macht caddy-apply ohnehin.
++- name: caddy in die Gruppe {{ spheres_mod_user }} (darf an die Socket-Datei der Moderation, spheres-web nicht)
++  ansible.builtin.user:
++    name: caddy
++    groups: "{{ spheres_mod_user }}"
++    append: true
++  notify: caddy neu laden
++
++# admin und nicht ein Dienst: Wer den Code ausfuehrt, darf ihn nicht schreiben koennen (B32). Darum
++# laufen die drei auch nicht aus dem Klon des Publishers -- den schreibt der Publisher bei jedem Auftrag
++# neu, und in ihm laeuft der Bau mit den Paketen aus npm. Liefen spheres-mod oder der Publisher selbst
++# von dort, kaeme ein Paket des Baus an den API-Key oder an den eigenen Code.
++# incoming/: admin legt dort lean-audit.json ab und beruehrt rebuild (site/deploy.sh, DEPLOY_MODE=rebuild);
++# der Publisher liest beides ueber "andere".
++- name: Verzeichnisse von admin (Code, Umgebung, Auftraege an den Publisher)
++  ansible.builtin.file:
++    path: "{{ item }}"
++    state: directory
++    owner: "{{ admin_user }}"
++    group: "{{ admin_user }}"
++    mode: "0755"
++  loop:
++    - "{{ spheres_app }}"
++    - "{{ spheres_venv }}"
++    - "{{ spheres_incoming }}"
++
++# Leer angelegt; den Klon zieht der Publisher beim ersten Start selbst (ExecStartPre), weil nur er den
++# Deploy-Key lesen kann. 0750: die Gruppe, in der nur spheres-mod steht, liest mit.
++- name: Klon des Publishers
++  ansible.builtin.file:
++    path: "{{ spheres_repo }}"
++    state: directory
++    owner: "{{ spheres_publish_user }}"
++    group: "{{ spheres_publish_user }}"
++    mode: "0750"
++
++# HOME des Publishers: die Caches von uv und npm. Nicht unter /srv (restic) und nicht im Zustand, den
++# spheres-web mitliest.
++- name: Heim des Publishers
++  ansible.builtin.file:
++    path: "{{ spheres_publish_home }}"
++    state: directory
++    owner: "{{ spheres_publish_user }}"
++    group: "{{ spheres_publish_user }}"
++    mode: "0700"
++
++# Nicht unter /srv: restic sichert /srv, und die Datenschutzseite des Atlas sagt, die E-Mail einer
++# Einreichung gehe sechs Monate nach der Entscheidung -- eine Sicherung hielte sie laenger.
++# root:spheres 2770 mit setgid: alle drei legen hier an (WAL und SHM von SQLite), neue Dateien erben die
++# Gruppe, und keiner der Dienste kann dem Verzeichnis selbst die Rechte aendern.
++- name: Zustand der drei Dienste
++  ansible.builtin.file:
++    path: "{{ spheres_state }}"
++    state: directory
++    owner: root
++    group: "{{ spheres_group }}"
++    mode: "2770"
++
++# Die Datenbank legt die Rolle an, nicht der erste Dienst: SQLite nimmt fuer eine neue Datei 0644 minus
++# UMask, also hoechstens 0640, und die beiden anderen koennten dann nicht schreiben (compete-web und
++# compete-worker, VM 18.11.2026: jede Abgabe 500). Eine leere Datei ist fuer SQLite eine leere Datenbank.
++# WAL und SHM bekommen von SQLite die Rechte der Datei selbst (per fchmod, an der UMask vorbei), also
++# bleiben alle drei Dateien fuer die Gruppe schreibbar.
++- name: Datenbank leer anlegen, wenn es sie nicht gibt
++  ansible.builtin.copy:
++    content: ""
++    dest: "{{ spheres_state }}/spheres.db"
++    owner: root
++    group: "{{ spheres_group }}"
++    mode: "0660"
++    force: false
++  register: spheres_db_neu
++
++# copy mit force: false laesst eine vorhandene Datei ganz in Ruhe, auch ihre Rechte; die setzt dieser
++# Schritt. Im Probelauf vor dem ersten Anlegen gibt es die Datei noch nicht (wie uv in roles/base).
++- name: Datenbank fuer die Gruppe schreibbar
++  ansible.builtin.file:
++    path: "{{ spheres_state }}/spheres.db"
++    state: file
++    owner: root
++    group: "{{ spheres_group }}"
++    mode: "0660"
++  when: not (ansible_check_mode and spheres_db_neu.changed)
++
++- name: Verzeichnis fuer Deploy-Key, Host-Keys und API-Key
++  ansible.builtin.file:
++    path: /etc/spheres
++    state: directory
++    owner: root
++    group: root
++    mode: "0700"
++
++# Auf der Maschine erzeugt und nicht im Vault, wie bei compete: der private Teil verlaesst den Server
++# nie. /etc/spheres steht nicht in restic_paths -- nach einem Neubau entsteht ein neuer Schluessel, und
++# der alte wird bei GitHub ausgetragen.
++- name: Deploy-Key des Publishers auf der Maschine erzeugen
++  ansible.builtin.command:
++    cmd: ssh-keygen -q -t ed25519 -N "" -C "spheres-publish@{{ inventory_hostname }}" -f /etc/spheres/deploy_key
++    creates: /etc/spheres/deploy_key
++
++# Der oeffentliche Teil ist kein Geheimnis. Er steht nach jedem Lauf in der Ausgabe, weil Konrad ihn bei
++# GitHub als Deploy-Key MIT Schreibrecht eintragen muss (Settings > Deploy keys am Repo
++# motivic-sphere-atlas). Bis dahin scheitert der erste Start des Publishers am Klonen.
++- name: Oeffentlichen Teil des Deploy-Keys lesen
++  ansible.builtin.slurp:
++    src: /etc/spheres/deploy_key.pub
++  register: spheres_deploy_pub
++  when: not ansible_check_mode
++
++- name: Oeffentlicher Teil des Deploy-Keys (bei GitHub am Repo motivic-sphere-atlas einzutragen, mit Schreibrecht)
++  ansible.builtin.debug:
++    msg: "{{ spheres_deploy_pub.content | b64decode | trim }}"
++  when: not ansible_check_mode
++
++- name: GitHubs Host-Keys, fest aus der Rolle
++  ansible.builtin.copy:
++    src: github_known_hosts
++    dest: /etc/spheres/known_hosts
++    owner: root
++    group: root
++    mode: "0600"
++
++# Nur root liest das, spheres-mod bekommt es per LoadCredential. Leer heisst: kein Key auf der Maschine,
++# und die Moderation entwirft nichts mit Claude (der Knopf meldet den Fehler an der Einreichung).
++- name: API-Key der Moderation
++  ansible.builtin.copy:
++    content: "{{ spheres_anthropic_key }}\n"
++    dest: /etc/spheres/anthropic
++    owner: root
++    group: root
++    mode: "0600"
++  diff: false
++  when: spheres_anthropic_key | length > 0
++  notify: spheres-mod neu starten
++
++- name: API-Key entfernen, wenn der Vault keinen hat
++  ansible.builtin.file:
++    path: /etc/spheres/anthropic
++    state: absent
++  when: spheres_anthropic_key | length == 0
++  notify: spheres-mod neu starten
++
++- name: Anmeldung fuer die Moderation (basic_auth, Hash aus dem Vault)
++  ansible.builtin.template:
++    src: spheres-mod.auth.j2
++    dest: "{{ spheres_mod_auth }}"
++    owner: root
++    group: caddy
++    mode: "0640"
++  diff: false
++  notify: caddy neu laden
++
++# site/build-server.sh im Klon ruft `uv sync --frozen`; site/deploy-app.sh fuellt die Umgebung der
++# Dienste als admin mit demselben uv. Node, npm, brotli, zstd, gzip, git und rsync bringen roles/node und
++# roles/base mit.
++- name: uv aus roles/base (Bau des Publishers, site/deploy-app.sh)
++  ansible.builtin.import_role:
++    name: base
++    tasks_from: uv
++
++# Drei Aufgaben statt einer Schleife: jede Unit startet nur ihren eigenen Dienst neu. Ein Neustart des
++# Publishers bricht einen laufenden Bau ab, einer von spheres-web leert die Zaehler der Bremsen.
++- name: Unit spheres-web
++  ansible.builtin.template:
++    src: spheres-web.service.j2
++    dest: /etc/systemd/system/spheres-web.service
++    mode: "0644"
++  notify: spheres-web neu starten
++
++- name: Unit spheres-mod
++  ansible.builtin.template:
++    src: spheres-mod.service.j2
++    dest: /etc/systemd/system/spheres-mod.service
++    mode: "0644"
++  notify: spheres-mod neu starten
++
++- name: Unit spheres-publish
++  ansible.builtin.template:
++    src: spheres-publish.service.j2
++    dest: /etc/systemd/system/spheres-publish.service
++    mode: "0644"
++  notify: spheres-publish neu starten
++
++# Gestartet werden sie von site/deploy-app.sh des Repos motivic-sphere-atlas, sobald Code da ist (wie
++# compete-web). Im Probelauf gibt es die Units noch nicht, und systemd meldet das als Fehler.
++- name: Dienste des Schreibwegs beim Booten starten
++  ansible.builtin.systemd:
++    name: "{{ item }}"
++    enabled: true
++    daemon_reload: true
++  loop:
++    - spheres-web
++    - spheres-mod
++    - spheres-publish
++  when: not ansible_check_mode
+diff --git a/ansible/roles/spheres/templates/spheres-mod.auth.j2 b/ansible/roles/spheres/templates/spheres-mod.auth.j2
+new file mode 100644
+index 0000000..28f5cf3
+--- /dev/null
++++ b/ansible/roles/spheres/templates/spheres-mod.auth.j2
+@@ -0,0 +1,6 @@
++# Ansible (ansible/roles/spheres) -- eingebunden in /etc/caddy/sites/spheres.caddy, nicht selbst eine
++# Site. 0640 root:caddy, weil der Hash hier steht: die Site-Dateien sind 0644 und fuer jeden Dienst der
++# Maschine lesbar. Dasselbe Muster wie roles/compete/templates/compete-mod.auth.j2.
++basic_auth @modbereich {
++	{{ spheres_mod_login }} {{ spheres_mod_hash }}
++}
+diff --git a/ansible/roles/spheres/templates/spheres-mod.service.j2 b/ansible/roles/spheres/templates/spheres-mod.service.j2
+new file mode 100644
+index 0000000..fb3c655
+--- /dev/null
++++ b/ansible/roles/spheres/templates/spheres-mod.service.j2
+@@ -0,0 +1,70 @@
++# Ansible (ansible/roles/spheres)
++[Unit]
++Description=Atlas of Spheres Moderation (spheres.konradvoelkel.com/mod, hinter basic_auth) auf {{ spheres_mod_socket }}
++After=network-online.target
++Wants=network-online.target
++# Wie spheres-web. Den Klon des Publishers muss es noch nicht geben: dann scheitern nur die Seiten, die
++# den Datensatz brauchen, bis spheres-publish ihn gezogen hat.
++ConditionPathExists={{ spheres_app }}/service/mod.py
++ConditionPathExists={{ spheres_venv }}/bin/python
++
++[Service]
++User={{ spheres_mod_user }}
++Group={{ spheres_mod_user }}
++# Zustand ueber {{ spheres_group }}, den Klon (Datensatz, Schema, conventions.md) ueber die Gruppe des
++# Publishers; der Klon ist 0750, schreiben kann die Moderation dort nichts.
++SupplementaryGroups={{ spheres_group }} {{ spheres_publish_user }}
++WorkingDirectory={{ spheres_app }}
++Environment=PYTHONDONTWRITEBYTECODE=1
++{% if spheres_anthropic_key | length > 0 %}
++# Der Key kommt als Credential: /etc/spheres ist 0700 root, spheres-web und der Publisher kommen nicht
++# heran. Die Tagesgrenze fuer Claude steht im Code (service/drafting.py DAILY_CAP, gebucht vor jedem
++# Aufruf); eine zweite gehoert in die Console von Anthropic an diesen Key.
++LoadCredential=anthropic:/etc/spheres/anthropic
++{% endif %}
++# Ohne Key (leer im Vault) laeuft die Moderation ohne Entwuerfe: der Knopf schreibt den Fehler an die
++# Einreichung, sonst geht alles.
++ExecStart={{ spheres_venv }}/bin/python -s -m service.mod --state {{ spheres_state }} --repo {{ spheres_repo }} --socket {{ spheres_mod_socket }}{{ (' --origin https://' ~ spheres_domain) if spheres_domain else '' }}{{ ' --anthropic-key-file %d/anthropic' if spheres_anthropic_key | length > 0 else '' }}
++# Die Socket-Datei statt eines Ports, wie compete-mod: compete-web und hainrich2-web duerfen localhost
++# erreichen und kaemen an einem Port ohne basic_auth an die Moderation. Die Datei legt der Dienst mit
++# 0660 an (service/httputil.py BoundedUnixServer), das Verzeichnis ist 0750 spheres-mod; in der Gruppe
++# steht nur caddy.
++RuntimeDirectory=spheres-mod
++RuntimeDirectoryMode=0750
++Restart=always
++RestartSec=2
++MemoryMax={{ spheres_mod_memory_max }}
++# Ein Thread je Verbindung und einer je laufendem Entwurf.
++TasksMax=64
++# Sandbox wie hainrich2-worker, mit einer Abweichung: Er muss nach aussen (api.anthropic.com; die
++# Quellen holt das Werkzeug web_fetch auf der Seite von Anthropic, nicht dieser Prozess), also kein
++# IPAddressDeny. Eine feste Liste von Adressen waere eine Falle wie bei GitHub (compete-worker).
++# Kein ProcSubset=pid: das SDK ist damit nicht erprobt.
++# UMask 0077: service/mod.py legt mod-secret (die Schluessel der Formular-Token) an und setzt erst danach
++# 0600; unter 0007 waere die Datei einen Augenblick fuer spheres-web lesbar.
++NoNewPrivileges=yes
++CapabilityBoundingSet=
++ProtectSystem=strict
++ProtectHome=yes
++ReadWritePaths={{ spheres_state }}
++PrivateTmp=yes
++PrivateDevices=yes
++ProtectKernelTunables=yes
++ProtectKernelModules=yes
++ProtectKernelLogs=yes
++ProtectControlGroups=yes
++ProtectClock=yes
++ProtectHostname=yes
++ProtectProc=invisible
++RestrictSUIDSGID=yes
++RestrictNamespaces=yes
++RestrictRealtime=yes
++LockPersonality=yes
++RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
++SystemCallArchitectures=native
++SystemCallFilter=@system-service
++SystemCallFilter=~@privileged
++UMask=0077
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/ansible/roles/spheres/templates/spheres-publish.service.j2 b/ansible/roles/spheres/templates/spheres-publish.service.j2
+new file mode 100644
+index 0000000..09bfa70
+--- /dev/null
++++ b/ansible/roles/spheres/templates/spheres-publish.service.j2
+@@ -0,0 +1,96 @@
++# Ansible (ansible/roles/spheres)
++[Unit]
++Description=Atlas of Spheres Publisher: angenommene Beitraege nach GitHub, Bau, Docroot
++After=network-online.target
++Wants=network-online.target
++ConditionPathExists={{ spheres_app }}/service/publish.py
++ConditionPathExists={{ spheres_venv }}/bin/python
++ConditionPathExists=/etc/spheres/deploy_key
++# Scheitert der Start fuenfmal in 30 Minuten (der Klon, solange der Deploy-Key nicht bei GitHub steht;
++# ein Absturz der Schleife), steht die Einheit auf failed, und die Wache meldet es. Mit Restart=always
++# allein kreiste sie still.
++StartLimitIntervalSec=30min
++StartLimitBurst=5
++
++[Service]
++User={{ spheres_publish_user }}
++Group={{ spheres_publish_user }}
++SupplementaryGroups={{ spheres_group }}
++WorkingDirectory={{ spheres_app }}
++# Schluessel und Host-Keys kommen als Credentials: /etc/spheres ist 0700 root, die beiden anderen
++# Dienste kommen an keinen von beiden.
++LoadCredential=deploy_key:/etc/spheres/deploy_key
++LoadCredential=known_hosts:/etc/spheres/known_hosts
++Environment=HOME={{ spheres_publish_home }}
++Environment=PYTHONDONTWRITEBYTECODE=1
++# -F /dev/null: keine ssh_config. Nur dieser Schluessel, nur diese Host-Keys, keine Rueckfrage -- ein
++# gewechselter Host-Key ist ein Fehlschlag (wie compete-worker).
++Environment="GIT_SSH_COMMAND=ssh -F /dev/null -i %d/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=%d/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes"
++Environment=GIT_TERMINAL_PROMPT=0
++# Keine System- und keine Benutzerkonfiguration, keine Hooks, kein fsmonitor (wie compete-worker). Name
++# und Adresse der Commits setzt service/publish.py selbst.
++Environment=GIT_CONFIG_NOSYSTEM=1
++Environment=GIT_CONFIG_GLOBAL=/dev/null
++Environment=GIT_CONFIG_COUNT=2
++Environment=GIT_CONFIG_KEY_0=core.hooksPath
++Environment=GIT_CONFIG_VALUE_0=/dev/null
++Environment=GIT_CONFIG_KEY_1=core.fsmonitor
++Environment=GIT_CONFIG_VALUE_1=false
++# Der Bau (site/build-server.sh im Klon): `uv sync --frozen` mit dem Python des Systems und nur aus
++# fertigen Raedern (alle Pakete in uv.lock haben eins fuer cp313/x86_64, 04.12.2026), `npm ci
++# --ignore-scripts`. Kein nachgeladenes Python, kein Quellpaket, das beim Bauen fremden Code ausfuehrt.
++Environment=UV_PYTHON_DOWNLOADS=never
++Environment=UV_PYTHON_PREFERENCE=only-system
++Environment=UV_NO_BUILD=1
++# Cache (HOME) und Klon liegen in verschiedenen ReadWritePaths, also verschiedenen Einhaengepunkten:
++# harte Links gehen dort nicht, uv faellt sonst mit einer Warnung je Lauf auf Kopieren zurueck.
++Environment=UV_LINK_MODE=copy
++Environment=NPM_CONFIG_UPDATE_NOTIFIER=false
++# Den Klon zieht der Publisher beim ersten Start selbst, weil nur er den Deploy-Key lesen kann.
++# service/publish.py setzt ihn danach vor jedem Auftrag hart auf origin/{{ spheres_branch }} zurueck.
++ExecStartPre=/bin/sh -c 'test -d {{ spheres_repo }}/.git || exec git clone --quiet --branch {{ spheres_branch }} {{ spheres_repo_remote }} {{ spheres_repo }}'
++# Eine Schleife: angenommene Einreichungen (aelteste Entscheidung zuerst), sonst ein Auftrag aus
++# incoming/rebuild, sonst 20 s warten. Sein eigener Code liegt in app/ und gehoert admin; den Bau fuehrt
++# er aus dem Klon aus, der origin/{{ spheres_branch }} ist.
++ExecStart={{ spheres_venv }}/bin/python -s -m service.publish --state {{ spheres_state }} --repo {{ spheres_repo }} --docroot {{ spheres_www }} --incoming {{ spheres_incoming }} --branch {{ spheres_branch }}
++Restart=always
++RestartSec=1min
++TimeoutStartSec=5min
++MemoryMax={{ spheres_publish_memory_max }}
++# Node und npm legen Threads an; der Bau laeuft in dieser Einheit.
++TasksMax=256
++# Gegen Caddy und die anderen Dienste zuruecktreten, wenn er baut (wie bubatz-daily).
++Nice=10
++CPUWeight=50
++# Schreiben darf er in den Zustand (Status der Einreichungen, last-rebuild), seinen Klon, sein Heim
++# (Caches) und den Docroot -- dort als einziger. incoming/ und app/ liest er nur.
++ReadWritePaths={{ spheres_state }} {{ spheres_repo }} {{ spheres_publish_home }} {{ spheres_www }}
++# Sandbox wie compete-worker: Er muss nach aussen (github.com:22, PyPI, registry.npmjs.org), also kein
++# IPAddressDeny. Kein ProcSubset=pid: node liest /proc/cpuinfo (os.cpus()).
++NoNewPrivileges=yes
++CapabilityBoundingSet=
++ProtectSystem=strict
++ProtectHome=yes
++PrivateTmp=yes
++PrivateDevices=yes
++ProtectKernelTunables=yes
++ProtectKernelModules=yes
++ProtectKernelLogs=yes
++ProtectControlGroups=yes
++ProtectClock=yes
++ProtectHostname=yes
++ProtectProc=invisible
++RestrictSUIDSGID=yes
++RestrictNamespaces=yes
++RestrictRealtime=yes
++LockPersonality=yes
++RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
++SystemCallArchitectures=native
++SystemCallFilter=@system-service
++SystemCallFilter=~@privileged
++# 0027: spheres-mod liest den Klon ueber die Gruppe. Der Docroot bekommt seine Rechte von rsync
++# (--chmod=D755,F644 in site/build-server.sh), nicht von hier.
++UMask=0027
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/ansible/roles/spheres/templates/spheres-web.service.j2 b/ansible/roles/spheres/templates/spheres-web.service.j2
+new file mode 100644
+index 0000000..f042338
+--- /dev/null
++++ b/ansible/roles/spheres/templates/spheres-web.service.j2
+@@ -0,0 +1,60 @@
++# Ansible (ansible/roles/spheres)
++[Unit]
++Description=Atlas of Spheres Einreichen und Stimmen (spheres.konradvoelkel.com/api) on 127.0.0.1:{{ spheres_port }}
++After=network.target
++# Code und Python-Umgebung kommen aus dem Repo motivic-sphere-atlas (site/deploy-app.sh). Vor dessen
++# erstem Lauf gibt es beides nicht: dann startet die Einheit nicht, und das ist kein Fehler.
++ConditionPathExists={{ spheres_app }}/service/web.py
++ConditionPathExists={{ spheres_venv }}/bin/python
++
++[Service]
++User={{ spheres_web_user }}
++Group={{ spheres_web_user }}
++SupplementaryGroups={{ spheres_group }}
++WorkingDirectory={{ spheres_app }}
++# app/ gehoert admin, der Dienst darf dort nichts ablegen -- auch keinen Bytecode.
++Environment=PYTHONDONTWRITEBYTECODE=1
++# -s: kein Benutzerverzeichnis im Suchpfad (wie compete-web). Das Arbeitsverzeichnis muss im Suchpfad
++# bleiben (-m service.web), darum nicht -I.
++# --atlas-json: die gueltigen Schluessel der Stimmen kommen aus dem veroeffentlichten Datensatz; der
++# Dienst liest die Datei neu, wenn sie sich aendert, ein Bau braucht also keinen Neustart.
++# --origin: Rueckfall der Herkunftspruefung, wenn ein Browser kein Sec-Fetch-Site schickt.
++ExecStart={{ spheres_venv }}/bin/python -s -m service.web --state {{ spheres_state }} --atlas-json {{ spheres_www }}/atlas.json --port {{ spheres_port }}{{ (' --origin https://' ~ spheres_domain) if spheres_domain else '' }}
++Restart=always
++RestartSec=2
++MemoryMax={{ spheres_web_memory_max }}
++# Ein Thread je Verbindung (ThreadingHTTPServer); die Grenze deckelt, was ein Schwall anlegen kann.
++TasksMax=64
++# Sandbox wie compete-web: schreiben nur in den Zustand, IPAddressDeny, weil er nur mit Caddy redet.
++# Ein Geheimnis hat er nicht, einen Weg hinaus auch nicht. ProcSubset=pid: nur Standardbibliothek.
++# UMask 0077: was er selbst anlegt, sind WAL und SHM, und die bekommen ihre Rechte von spheres.db
++# (0660, tasks/write.yml), nicht von der UMask.
++NoNewPrivileges=yes
++CapabilityBoundingSet=
++ProtectSystem=strict
++ProtectHome=yes
++ReadWritePaths={{ spheres_state }}
++PrivateTmp=yes
++PrivateDevices=yes
++ProtectKernelTunables=yes
++ProtectKernelModules=yes
++ProtectKernelLogs=yes
++ProtectControlGroups=yes
++ProtectClock=yes
++ProtectHostname=yes
++ProtectProc=invisible
++ProcSubset=pid
++RestrictSUIDSGID=yes
++RestrictNamespaces=yes
++RestrictRealtime=yes
++LockPersonality=yes
++RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
++IPAddressDeny=any
++IPAddressAllow=localhost
++SystemCallArchitectures=native
++SystemCallFilter=@system-service
++SystemCallFilter=~@privileged
++UMask=0077
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/ansible/roles/spheres/templates/spheres.caddy.j2 b/ansible/roles/spheres/templates/spheres.caddy.j2
+index b5b2a37..9782f9f 100644
+--- a/ansible/roles/spheres/templates/spheres.caddy.j2
++++ b/ansible/roles/spheres/templates/spheres.caddy.j2
+@@ -1,6 +1,15 @@
++{% if spheres_write %}
++# Ansible (ansible/roles/spheres) -- spheres.konradvoelkel.com: statische Dateien, gebaut von spheres-publish
++# aus seinem Klon von motivic-sphere-atlas (site/build-server.sh), dazu der Schreibweg (tasks/write.yml):
++# /api/ an spheres-web, /mod/ hinter basic_auth an spheres-mod. Skript nur /assets/app.js und
++# /assets/grid-core.js (ES-Module des Explorers); seit dem Schreibweg holen sie Zaehler und Listen per
++# fetch von /api/ derselben Herkunft (connect-src 'self'), und /contribute/ schickt sein Formular an
++# /api/submit (form-action 'self').
++{% else %}
+ # Ansible (ansible/roles/spheres) -- spheres.konradvoelkel.com: statische Dateien aus dem Repo
+ # motivic-sphere-atlas (site/deploy.sh). Skript nur /assets/app.js und /assets/grid-core.js (ES-Module
+ # des Explorers); keine Abrufe zur Laufzeit, die Daten stehen in der Seite (connect-src 'none').
++{% endif %}
+ # KaTeX ist beim Bau gerendert und traegt style-Attribute; die Schriften liegen unter
+ # /assets/katex/fonts/. Der Bau legt .br/.zst/.gz neben jede Textdatei (site/build.sh).
+ # Kein `log`-Block, und das ist die Zusage: die Datenschutzseite sagt "no access logs are kept"
+@@ -22,7 +31,16 @@
+ 	}
+ 
+ 	# Jede Seite hat eine Adresse, das Verzeichnis (wie assess, compete, hainrich2).
++{% if spheres_write %}
++	# /api/ und /mod gehoeren den Diensten; vor /mod steht die Anmeldung, und eine Umleitung davor
++	# kaeme ohne sie aus (wie compete).
++	@index {
++		path */index.html
++		not path /api/* /mod /mod/*
++	}
++{% else %}
+ 	@index path */index.html
++{% endif %}
+ 	redir @index {scheme}://{host}{dir}{?query} 308
+ 
+ 	import sicherheitskopf
+@@ -39,15 +57,84 @@
+ 		# Freigabe weg: `spheres_noindex: false` im Inventar.
+ 		X-Robots-Tag noindex
+ {% endif %}
++{% if spheres_write %}
++		# Eine Zeile fuer alles, auch /api/ und /mod/ (die Dienste schicken keine eigene CSP). Gegenueber der
++		# statischen Fassung nur connect-src und form-action 'self': die Stimmen und Listen per fetch, das
++		# Formular unter /contribute/ und die Formulare der Moderation, alles an dieselbe Herkunft. Die
++		# Antwortseiten der Dienste laden nur /assets/style.css und kein Skript.
++		Content-Security-Policy "default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
++{% else %}
+ 		Content-Security-Policy "default-src 'none'; script-src 'self'; connect-src 'none'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
++{% endif %}
+ 	}
+ 
+ 	# Caching in zwei disjunkten Matchern (wie assess): die KaTeX-Schriften wechseln nur mit der
+ 	# KaTeX-Fassung, alles andere prueft jedes Mal nach.
+ 	@fonts path /assets/katex/fonts/*
+ 	header @fonts Cache-Control "{{ web_cache_assets }}"
++{% if spheres_write %}
++	# Mit dem Schreibweg ein dritter: was die Dienste antworten, gehoert in keinen Zwischenspeicher
++	# (no-store). Disjunkt, weil zwei header-Zeilen mit demselben Namen sonst beide greifen
++	# (roles/laberampel, B17).
++	@revalidate not path /assets/katex/fonts/* /api/* /mod /mod/*
++	header @revalidate Cache-Control "no-cache"
++	@keinspeicher path /api/* /mod /mod/*
++	header @keinspeicher Cache-Control "no-store"
++
++	# Einreichen und Stimmen (spheres-web, 127.0.0.1). Jede Methode geht durch; der Dienst kennt GET und
++	# POST, alles andere beantwortet er selbst mit einem Fehler.
++	# 64 KB (Caddy rechnet 1000 Bytes): ueber dem groessten Formular (service/web.py MAX_BODY, 40 000
++	# Bytes); was groesser ist, weist Caddy an der Laenge ab, bevor der Dienst es sieht.
++	@api path /api/*
++	request_body @api {
++		max_size 64KB
++	}
++	handle @api {
++		# X-Forwarded-For bleibt, wie Caddy es setzt: die Adresse des Absenders, und nur sie -- eine, die der
++		# Absender selbst mitschickt, ersetzt Caddy, weil er ihm nicht als Proxy traut. Der Dienst glaubt
++		# der Kopfzeile nur von 127.0.0.1 und zaehlt damit die Bremsen der Formulare und Stimmen, im
++		# Speicher, hoechstens einen Tag (Datenschutzseite des Atlas). Anders als bei compete, das keine
++		# Bremse je Adresse hat und die Kopfzeile darum loescht.
++		reverse_proxy 127.0.0.1:{{ spheres_port }} {
++			# Caddy ist die eine Quelle fuer diese drei, weil es auch die Antworten traegt, die der Dienst
++			# nie sieht (413 oben, 502, wenn er nicht laeuft). reverse_proxy haengt gleichnamige
++			# Kopfzeilen an, statt sie zu ersetzen: ohne die Loeschung stuende jede doppelt.
++			header_down -Cache-Control
++			header_down -X-Content-Type-Options
++			header_down -Referrer-Policy
++		}
++	}
++
++	# Die Moderation (spheres-mod, Socket-Datei): /mod, /mod/ und alles darunter, mit jeder Methode, hinter
++	# basic_auth (Hash im Vault, Datei aus tasks/write.yml). Das Tor und die Weiterleitung haengen am
++	# selben Matcher: was durchgereicht wird, ist immer auch angemeldet, mit denselben Regeln fuer
++	# Gross-Klein und doppelte Schraegstriche (compete, in der VM gemessen).
++	@modbereich path /mod /mod/*
++	import {{ spheres_mod_auth }}
++	# noindex fuer den Bereich hinter dem Tor, auch nach der Freigabe (wie compete). Solange
++	# spheres_noindex an ist, gewinnt dessen "noindex" aus dem Block oben (lokal mit Caddy 2.11.9
++	# gemessen, 04.12.2026); beides haelt die Seiten aus dem Index.
++	header @modbereich X-Robots-Tag "noindex, nofollow"
++	# 512 KB: ueber dem groessten Formular der Moderation (service/mod.py, 400 000 Bytes fuer das YAML).
++	request_body @modbereich {
++		max_size 512KB
++	}
++	handle @modbereich {
++		reverse_proxy unix/{{ spheres_mod_socket }} {
++			# Keine Adresse des Absenders beim Dienst, und die Anmeldung selbst auch nicht: sie gilt Caddy.
++			# Host und Sec-Fetch-Site reicht Caddy unveraendert durch; daran haengt, ob der Dienst ein
++			# Formular annimmt (dazu das Token im Formular).
++			header_up -X-Forwarded-For
++			header_up -Authorization
++			header_down -Cache-Control
++			header_down -X-Content-Type-Options
++			header_down -Referrer-Policy
++		}
++	}
++{% else %}
+ 	@revalidate not path /assets/katex/fonts/*
+ 	header @revalidate Cache-Control "no-cache"
++{% endif %}
+ 
+ 	handle {
+ 		file_server {
+@@ -55,8 +142,30 @@
+ 		}
+ 	}
+ 
++{% if spheres_write %}
++	# Die eigene Seite fuer eine 404 der Website wie bisher, nicht fuer /api/ und /mod (dort bleibt die
++	# nackte Antwort; eine HTML-Seite als Koerper einer API-Antwort waere falsch). Dazu eine Route fuer
++	# jeden anderen Fehler (compete, B38): ohne sie schreibt Caddy einen Fehler ab 500 als ERROR in sein
++	# Journal, mit der ganzen Anfrage samt Adresse, auch ohne `log`-Block -- und jede Anfrage an /api/,
++	# waehrend spheres-web neu startet, ist eine 502. Mit der Route faellt der Eintrag auf DEBUG.
++	handle_errors {
++		header -Server
++		@seite {
++			expression `{err.status_code} == 404`
++			not path /api/* /mod /mod/*
++		}
++		handle @seite {
++			rewrite * /404.html
++			file_server
++		}
++		handle {
++			respond "{err.status_code} {err.status_text}"
++		}
++	}
++{% else %}
+ 	handle_errors 404 {
+ 		rewrite * /404.html
+ 		file_server
+ 	}
++{% endif %}
+ }
+-- 
+2.43.0
+

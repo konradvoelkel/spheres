@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# The publisher's build on the server (service/publish.py): bring the toolchain in line with the
+# lock files, build like site/build.sh, then put the tree into the docroot with the canonical rsync
+# line (PLAYBOOK §3.10). The Lean audit cannot be recomputed there (no Lean toolchain on the
+# server); site/deploy.sh uploads it next to the rebuild request, or it is taken from the live site.
+#   site/build-server.sh /srv/spheres/www [/srv/spheres/incoming/lean-audit.json]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+docroot=${1:?usage: site/build-server.sh DOCROOT [LEAN_AUDIT]}
+audit=${2:-$docroot/lean-audit.json}
+mkdir -p build
+rm -f build/lean-audit.json
+if [ -f "$audit" ]; then cp "$audit" build/lean-audit.json; fi
+
+uv sync --frozen --quiet
+stamp=node_modules/.lock-sha
+want=$(sha256sum package-lock.json | cut -d' ' -f1)
+if [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$want" ]; then
+  npm ci --ignore-scripts --no-audit --no-fund --silent
+  echo "$want" > "$stamp"
+fi
+site/build.sh
+for f in index.html atlas.json assets/app.js index.html.br; do
+  [ -f "dist/$f" ] || { echo "build-server.sh: dist/$f missing" >&2; exit 1; }
+done
+rsync -a --chmod=D755,F644 --delete dist/ "$docroot/"

@@ -1,4 +1,6 @@
-// Smoke test. By default against the built dist/ on a local server (run site/build.sh first).
+// Smoke test. By default against the built dist/ served by service/dev.py (site, /api, /mod with a
+// fake Claude, fresh state each run; run site/build.sh first). The write-path tests skip themselves
+// against a live origin, so a live smoke run never submits or votes.
 // Against the live site: SMOKE_BASE_URL=https://spheres.konradvoelkel.com npx playwright test
 // SMOKE_PIN_IP=<ip> additionally maps that host to the IP inside Chromium, for a local resolver
 // that has not caught up with new DNS yet. Uses the cached Chromium of Playwright 1.65.1.
@@ -20,7 +22,7 @@ export default defineConfig({
     launchOptions: pin && host ? { args: [`--host-resolver-rules=MAP ${host} ${pin}`] } : {},
   },
   webServer: live ? undefined : {
-    command: `python3 -m http.server ${PORT} --bind 127.0.0.1 --directory dist`,
+    command: `rm -rf build/e2e-state && uv run python -m service.dev --port ${PORT} --state build/e2e-state --dist dist`,
     url: `http://127.0.0.1:${PORT}/robots.txt`,
     reuseExistingServer: false,
   },

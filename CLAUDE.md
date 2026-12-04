@@ -19,6 +19,7 @@ is managed only from `~/files/work/server` (role `spheres`); this repo only deli
 | `STATUS.md` | What exists, what is checked, what is not. Same commit as the work. |
 | `CHANGELOG.md` | Dated, important changes only. |
 | `TODO.md` | Open tasks only; finished items leave it. |
+| `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
 
 ## The one rule about the mathematics
@@ -27,6 +28,11 @@ is managed only from `~/files/work/server` (role `spheres`); this repo only deli
 an entry `citation_checked` without having read the cited statement at the stated locator, and
 record what was read (source version, theorem number) in `docs/VERIFICATION.md`. Anything not
 confirmed stays `unverified` with a reason. `expert_reviewed` is set by Konrad only.
+
+## The write path
+
+A real "Draft with Claude" costs money ($5/day cap): never run `service.dev --real-claude` or a real
+draft without Konrad's word. Tests use `service/fake_claude.py` only.
 
 ## Commands
 
@@ -62,10 +68,30 @@ uv run python scripts/sync_lean_stubs.py --check
 cd lean && lake exe cache get && lake build
 ```
 
+Apply a contribution file (dry run shows the diff; `--write` changes `data/atlas.yaml`):
+
+```bash
+uv run python scripts/apply_contribution.py CONTRIBUTION.yaml
+```
+
+The write path locally (site, `/api`, `/mod` with a fake Claude; build the site first):
+
+```bash
+uv run python -m service.dev
+```
+
 Everything at once, as CI and the pre-push hook run it: `./check.sh`.
 
 Deploy (needs Konrad's go-ahead every time; `DRY_RUN=1` first, the real run with the variable unset):
 
 ```bash
 DRY_RUN=1 site/deploy.sh
+```
+
+The write path's code (`service/`, `scripts/atlas/`) goes separately and restarts the three units
+(same rules; only once the server patch `0003` is applied). After a dependency change, re-export
+`service/requirements.txt` (command in its first lines; a test checks it):
+
+```bash
+DRY_RUN=1 site/deploy-app.sh
 ```

@@ -13,9 +13,6 @@ const DERIVED = {
   zero: "zero sheaf",
 };
 
-const dataEl = document.getElementById("grid-data");
-if (dataEl) initGrid(JSON.parse(dataEl.textContent));
-initCopy();
 
 function initGrid(D) {
   const form = document.getElementById("controls");
@@ -181,6 +178,23 @@ function initGrid(D) {
       row("Value", "nothing catalogued in this atlas yet");
     }
     body.append(dl);
+    const act = document.createElement("p");
+    act.className = "actions";
+    const add = document.createElement("a");
+    add.className = "button";
+    const q = new URLSearchParams();
+    for (const [k, x] of [["atlas", D.atlas], ["target", idx(c.t)], ["source", idx(c.s)], ["base", st.base]]) if (x) q.set(k, x);
+    if (v) q.set("item", v.i);
+    add.href = "/contribute/?" + q.toString();
+    add.textContent = "Add information";
+    act.append(add);
+    if (v && v.o !== "transport" && !v.o.startsWith("rule")) {
+      const sp = document.createElement("span");
+      sp.className = "votes";
+      sp.dataset.voteKey = v.o === "table" ? `${v.i}#${c.id}` : v.i;
+      act.append(" ", sp);
+    }
+    body.append(act);
     if (v) {
       const tpl = document.getElementById("item-" + v.i);
       if (tpl) body.append(tpl.content.cloneNode(true));
@@ -221,6 +235,7 @@ function initGrid(D) {
     }
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
+    mountVotes(body);
   }
 
   function closeDrawer() {
@@ -243,3 +258,236 @@ function initCopy() {
     });
   });
 }
+
+const idx = (o) => Object.entries(o || {}).map(([k, x]) => `${k}=${x}`).join(",");
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const lookup = () => JSON.parse(document.getElementById("lookup")?.textContent || '{"atlases":{},"bases":{},"items":{}}');
+
+// ---------- expert votes (SPEC §14.3) ----------
+// One vote per browser and statement: a random token, made on the first click and kept in this
+// browser only; the server stores a hash of it. Counts come from /api/votes.
+const VOTE_HELP = {
+  confirm: "I, as an expert, confirm that this is true, or stated so in the cited literature.",
+  doubt: "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not transcribed correctly.",
+};
+const votesState = { counts: {}, mine: readJSON("spheres-votes") };
+function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } }
+function voteToken() {
+  let t = localStorage.getItem("spheres-token");
+  if (!t || !/^[0-9a-f]{32}$/.test(t)) {
+    const b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    t = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+    localStorage.setItem("spheres-token", t);
+  }
+  return t;
+}
+
+async function mountVotes(root) {
+  const els = [...root.querySelectorAll("[data-vote-key]")].filter((n) => !n.dataset.mounted);
+  if (!els.length) return;
+  const keys = [...new Set(els.map((n) => n.dataset.voteKey))].filter((k) => !(k in votesState.counts));
+  try {
+    for (let i = 0; i < keys.length; i += 300) {
+      const r = await fetch("/api/votes?keys=" + encodeURIComponent(keys.slice(i, i + 300).join(",")));
+      if (!r.ok) return;
+      Object.assign(votesState.counts, await r.json());
+    }
+  } catch { return; }   // no service (local preview, outage): no buttons rather than broken ones
+  for (const n of els) { n.dataset.mounted = "1"; renderVotes(n); }
+}
+
+function renderVotes(n) {
+  const key = n.dataset.voteKey;
+  const c = votesState.counts[key] || { confirm: 0, doubt: 0, doubt_resolved: 0 };
+  const mine = votesState.mine[key];
+  n.replaceChildren();
+  const b = (kind, glyph) => {
+    const btn = el("button", `vote ${kind}`, `${glyph} ${kind} ${c[kind]}`);
+    btn.type = "button";
+    btn.title = VOTE_HELP[kind] + (mine === kind ? " This is your vote; click again to withdraw it." : "");
+    btn.setAttribute("aria-pressed", String(mine === kind));
+    btn.addEventListener("click", () => (kind === "doubt" && mine !== "doubt" ? askDoubt(n) : cast(n, mine === kind ? null : kind, null)));
+    return btn;
+  };
+  n.append(b("confirm", "✓"), " ", b("doubt", "⚑"));
+  if (c.doubt_resolved) n.append(el("span", "legend", ` (${c.doubt_resolved} resolved)`));
+}
+
+function askDoubt(n) {
+  if (n.querySelector("form")) return;
+  const f = el("form", "doubt-form");
+  const id = "doubt-" + Math.random().toString(36).slice(2);
+  const lab = el("label", null, "What is wrong, in a few words (optional; public once a moderator has read it)");
+  lab.htmlFor = id;
+  const ta = el("textarea");
+  ta.id = id; ta.rows = 3; ta.maxLength = 2000;
+  const ok = el("button", null, "Send doubt"); ok.type = "submit";
+  const no = el("button", null, "Cancel"); no.type = "button";
+  no.addEventListener("click", () => f.remove());
+  f.addEventListener("submit", (ev) => { ev.preventDefault(); cast(n, "doubt", ta.value.trim() || null); });
+  f.append(el("p", "legend", VOTE_HELP.doubt), lab, ta, ok, " ", no);
+  n.append(f);
+  ta.focus();
+}
+
+async function cast(n, kind, reason) {
+  const key = n.dataset.voteKey;
+  try {
+    const r = await fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, token: voteToken(), kind, reason }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "failed");
+    votesState.counts[key] = j.counts;
+    if (kind) votesState.mine[key] = kind; else delete votesState.mine[key];
+    try { localStorage.setItem("spheres-votes", JSON.stringify(votesState.mine)); } catch { /* private mode */ }
+    document.querySelectorAll("[data-vote-key]").forEach((m) => { if (m.dataset.voteKey === key && m.dataset.mounted) renderVotes(m); });
+  } catch (e) {
+    n.querySelector(".vote-error")?.remove();
+    n.append(el("span", "vote-error", ` Vote not recorded: ${e.message}`));
+  }
+}
+
+// ---------- contribute (SPEC §14.1) ----------
+function initContribute() {
+  const f = document.getElementById("contribute");
+  if (!f) return;
+  const q = new URLSearchParams(location.search);
+  const F = (name) => f.elements.namedItem(name);     // not f.elements[name]: "item" is a method there
+  const setSel = (name) => { const s = F(name); const v = q.get(name); if (v && [...s.options].some((o) => o.value === v)) s.value = v; };
+  setSel("atlas"); setSel("base");
+  for (const k of ["target", "source", "item"]) if (q.get(k)) F(k).value = q.get(k);
+  const L = lookup();
+  const it = q.get("item") && L.items[q.get("item")];
+  if (it) {
+    const p = document.getElementById("started-from");
+    const a = el("a", null, it[1]); a.href = it[0];
+    p.append("You came from ", a, ` (${it[2]}). Everything below can be changed.`);
+    p.hidden = false;
+  }
+  const hint = document.getElementById("keys-hint");
+  const keys = () => {
+    const o = F("atlas").selectedOptions[0];
+    if (!o || !o.value) return;
+    const a = el("a", null, "conventions"); a.href = "/conventions/";
+    hint.replaceChildren(`In this atlas the sphere has indices ${o.dataset.tk.split(",").join(", ") || "(none: a spectrum)"} and the group ${o.dataset.sk.split(",").join(", ")}; see the `, a, ".");
+  };
+  F("atlas").addEventListener("change", keys);
+  keys();
+}
+
+// ---------- submissions list (SPEC §14.4) ----------
+const SUB_STATUS = { pending: "pending", accepted: "accepted, being published", published: "accepted", rejected: "rejected" };
+async function initSubmissions() {
+  const box = document.getElementById("submissions");
+  if (!box) return;
+  const L = lookup();
+  let rows;
+  try { const r = await fetch("/api/submissions"); if (!r.ok) throw new Error(); rows = await r.json(); } catch {
+    box.replaceChildren(el("p", "legend", "The list could not be loaded right now.")); return;
+  }
+  const filter = el("p", "filter");
+  const show = (k) => { box.dataset.filter = k; draw(); };
+  const n = (k) => rows.filter((s) => k === "all" || (k === "accepted" ? ["accepted", "published"].includes(s.status) : s.status === k)).length;
+  for (const k of ["all", "pending", "accepted", "rejected"]) {
+    const b = el("button", null, `${k} (${n(k)})`); b.type = "button";
+    b.addEventListener("click", () => show(k));
+    filter.append(b, " ");
+  }
+  const list = el("ol", "submissions");
+  box.replaceChildren(filter, list);
+  function draw() {
+    const k = box.dataset.filter;
+    filter.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent.startsWith(k + " "))));
+    list.replaceChildren();
+    for (const s of rows) {
+      if (k !== "all" && !(k === "accepted" ? ["accepted", "published"].includes(s.status) : s.status === k)) continue;
+      const li = el("li", `sub ${s.status}`);
+      li.id = "s" + s.id;
+      const head = el("p");
+      head.append(el("strong", null, `#${s.id}`), " ", el("span", `badge sub-${s.status}`, SUB_STATUS[s.status] || s.status), ` received ${s.created.slice(0, 10)}`);
+      if (s.decided_at) head.append(`, decided ${s.decided_at.slice(0, 10)}`);
+      li.append(head);
+      const where = [L.atlases[s.atlas] || s.atlas, s.target && `sphere ${idx(s.target)}`, s.source && `group ${idx(s.source)}`,
+        s.base && `over ${L.bases[s.base] || s.base}`].filter(Boolean).join(" · ");
+      const dl = el("dl", "facts");
+      const row = (k2, v) => { if (v == null || v === "") return; dl.append(el("dt", null, k2)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+      row("Where", where || "not specified");
+      if (s.item) { const it = L.items[s.item]; if (it) { const a = el("a", null, it[1]); a.href = it[0]; row("Starting from", a); } else row("Starting from", s.item); }
+      row("Reference", s.reference);
+      row("Identifier", s.ref_id);
+      row("Locator", s.locator);
+      row("Description", s.description);
+      row("Value", s.proposed_value);
+      row("Status", s.proposed_status);
+      row("Credit", s.credit);
+      if (s.applied?.length) {
+        const span = el("span");
+        s.applied.forEach(([act, coll, id], i) => {
+          if (i) span.append(", ");
+          const it = L.items[id];
+          if (it) { const a = el("a", null, it[1]); a.href = it[0]; span.append(`${act === "add" ? "added" : "amended"} `, a); }
+          else span.append(`${act === "add" ? "added" : "amended"} ${coll}/${id}`);
+        });
+        row("Became", span);
+      }
+      row("Reason", s.reason);
+      li.append(dl);
+      list.append(li);
+    }
+    if (!list.children.length) list.append(el("li", "legend", "Nothing here yet."));
+  }
+  draw();
+  if (location.hash.startsWith("#s")) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+// ---------- vote lists ----------
+async function initVoteList() {
+  const box = document.getElementById("votelist");
+  if (!box) return;
+  const L = lookup();
+  const kind = box.dataset.kind;
+  let rows;
+  try { const r = await fetch(`/api/votes/${kind === "confirm" ? "confirmations" : "doubts"}`); if (!r.ok) throw new Error(); rows = await r.json(); } catch {
+    box.replaceChildren(el("p", "legend", "The list could not be loaded right now.")); return;
+  }
+  const groups = new Map();
+  for (const v of rows) {
+    const g = groups.get(v.key) || { key: v.key, open: [], resolved: [], last: "" };
+    (v.resolved_at ? g.resolved : g.open).push(v);
+    if (v.updated > g.last) g.last = v.updated;
+    groups.set(v.key, g);
+  }
+  const sorted = [...groups.values()].sort((a, b) => (b.open.length - a.open.length) || b.last.localeCompare(a.last));
+  const ol = el("ol", "votelist");
+  for (const g of sorted) {
+    const [base, cell] = g.key.split("#");
+    const it = L.items[base];
+    const li = el("li");
+    const p = el("p");
+    if (it) { const a = el("a", null, it[1]); a.href = it[0]; p.append(a); } else p.append(el("code", null, base));
+    if (cell) p.append(` (value at ${cell})`);
+    p.append(" ", el("span", "badge", `${g.open.length} ${kind === "confirm" ? "confirmations" : "open"}`));
+    if (g.resolved.length) p.append(" ", el("span", "badge", `${g.resolved.length} resolved`));
+    p.append(el("span", "legend", ` last ${g.last.slice(0, 10)}`));
+    li.append(p);
+    if (kind === "doubt") {
+      const ul = el("ul");
+      for (const v of g.open) if (v.reason) ul.append(el("li", null, `${v.updated.slice(0, 10)}: ${v.reason}`));
+      const res = [...new Set(g.resolved.map((v) => `${v.resolved_at.slice(0, 10)}: ${v.resolution}`))];
+      for (const r of res) ul.append(el("li", "resolved", `Resolved ${r}`));
+      if (ul.children.length) li.append(ul);
+    }
+    ol.append(li);
+  }
+  box.replaceChildren(sorted.length ? ol : el("p", null, kind === "confirm" ? "No confirmations yet." : "No doubts yet."));
+}
+
+// Start last: everything above (consts included) is initialized by now.
+const dataEl = document.getElementById("grid-data");
+if (dataEl) initGrid(JSON.parse(dataEl.textContent));
+initCopy();
+mountVotes(document);
+initContribute();
+initSubmissions();
+initVoteList();

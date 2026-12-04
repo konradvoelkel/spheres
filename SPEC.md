@@ -653,3 +653,129 @@ Done by a one-off script on 2026-12-04. The schema-1 seed became `atlas: motivic
 `external_targets` move into `classical_unstable` and `motivic_stable` entries with the same
 citations. URLs gain the atlas: `/motivic-unstable/s/3-2/`, `/motivic-unstable/e/<id>/`, without
 redirects (staging only, so nothing external depends on them yet).
+
+---
+
+## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
+
+Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
+server itself; votes are fully anonymous counts with one vote per browser (random token); pending
+submissions are public with metadata only; the Claude API has a hard cap of $5 per day.
+
+### 14.0 Prior art (searched 2026-12-04)
+
+No interactive, citeable database of homotopy groups of spheres was found. What exists:
+
+| Project | What it does | What we take from it |
+|---|---|---|
+| Wikipedia, *Homotopy groups of spheres* | static tables of $\pi_{n+k}(S^n)$ and stable stems | nothing beyond the values (secondary source) |
+| Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90* (and the PNAS summary, arXiv 2001.04247) | the reference table of classical and $\mathbb{C}$-motivic stems to 90 | a table import (TODO) |
+| Isaksen's Adams charts (Wayne State), Belmont–Isaksen ($\mathbb{R}$-motivic), Guillou–Isaksen ($C_2$ stems $s\le25$), Wilson–Østvær ($\mathbb{F}_q$) | charts and tables in papers, no database | table imports with locators |
+| SpectralSequences/`sseq`, SeqSee, MassProg | compute and draw Ext and spectral sequences | a "computed by" provenance kind later; not a competitor |
+| π-Base (topological counterexamples) | community database; contributions as GitHub issues that must cite a peer-reviewed reference; automated deduction from theorems | the reference requirement for submissions; deduction ≈ our transport along maps |
+| LMFDB knowls | per-version review status with reviewer and timestamp; public issue reporting | review state per version; the public submissions list |
+| Manifold Atlas (MPIM, now offline) | wiki plus separately refereed pages | the split between the editable atlas and `expert_reviewed` |
+| erdosproblems.com and its GitHub database | problem status tracked in a data file, forum per problem, status updated by maintainers | open-problem status with dates; the `/open/` roadmap |
+| Google DeepMind *formal-conjectures* | open conjectures stated in Lean 4 + mathlib, with categories and "formal_proof" links | the Lean roadmap could export our conjectures in that shape |
+| Lean HoTT library | $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf fibration formalized in HoTT, not in mathlib | the first classical Lean targets are genuinely new for mathlib |
+| Asok–Østvær survey, Wickelgren–Williams introduction, Voevodsky's open problems (2002) | the curated open questions of the field | seeds for `/open/` |
+
+None of them combines expert endorsement votes with literature-level error tracking, which is what
+§14.3 adds.
+
+### 14.1 Suggesting data ("Add information")
+
+- Every cell drawer and every item page has **Add information**. It opens `/contribute/`, a form
+  prefilled with the atlas, the cell (target, source), the base and the item, all of them editable:
+  someone who clicked a stable cell may switch to the unstable atlas, or from motivic to classical.
+- The only required fields are a **literature reference** (free text, plus an optional arXiv id or
+  DOI or URL) and a **description** in plain words of what is in there. Optional: proposed value,
+  status, locator, and the submitter's name (for credit) and e-mail (private, for questions).
+- Submitting puts it in the **moderation queue**; the answer page gives the submission's address.
+- Spam: no CAPTCHA yet (Konrad). Same-origin check, a honeypot field, size limits, a per-address
+  and a global rate limit (checked and counted in one step, PLAYBOOK §3.6), no links rendered as
+  links before moderation.
+
+### 14.2 Moderation and the Claude draft
+
+- `/mod/` behind Caddy `basic_auth` (as compete and hAInrich2): the queue by state, each submission
+  with all its fields (name and e-mail only here), and the actions **Draft with Claude**,
+  **Validate**, **Validate and accept**, **Reject** (with a public reason), **Retry publishing**.
+  Without a draft the YAML box starts from the item the submitter came from (`replace`) or from a
+  skeleton entry filled from the form.
+- **Draft with Claude** (`service/drafting.py`) sends the submission's mathematical fields (never
+  name or e-mail), the whole dataset, the schema and the conventions to `claude-opus-5-5` (adaptive
+  thinking, effort `high`, streaming, server-side `fallbacks: "default"`). The model may fetch the
+  cited source (`web_fetch`, at most 4) and search for it (`web_search`, at most 3); the dataset part
+  of the prompt is cached so the server-side steps re-read it cheaply. The answer is a contribution
+  in YAML plus notes: what was read (version, pages), where the statement was found, what is open.
+  Every drafted item is `verification: unverified` with a note naming the submission.
+- **Cost**: before each call $1.50 is booked in the ledger against the daily cap ($5, UTC day), in
+  one transaction with the check; afterwards the real cost (list prices, cache and search included)
+  replaces the booking. One call can cost more than its booking; the cap then blocks further calls
+  that day, so the overrun is bounded by one call. `/mod/ledger` lists every call.
+- A **contribution** is `changes: [{action: add|replace, collection, item}]` (at most 20 changes;
+  `scripts/atlas/contrib.py`, CLI `scripts/apply_contribution.py`). Applying inserts entries at their
+  canonical position, reformats canonically and validates; **Validate** shows the findings and the
+  diff of `data/atlas.yaml`; **accept** is refused while the validator reports an error.
+- `citation_checked` still needs a human who read the locator (CLAUDE.md, the one rule).
+
+### 14.3 Expert votes
+
+- Each statement has two buttons with their counts beside them:
+  **✓ confirm** = "as an expert I confirm this is true / stated so in the cited literature";
+  **⚑ doubt** = "as an expert I doubt this: the literature is wrong here, or it is not transcribed
+  correctly". Statements: entries, families, rules, map rules, tables, and each value of a table.
+- `/votes/confirmations/` and `/votes/doubts/` list all of them; doubts are the investigation queue.
+  A moderator can **resolve** a doubt (with a comment, admin-only for now) once it is cleared, which
+  moves it out of the open list but keeps it in the history.
+- Without accounts a vote cannot be verified; the counts sort, they do not prove (hAInrich2 D21).
+
+### 14.4 Public pages
+
+- `/contribute/`: the form; prefilled from the drawer or an item page, every field editable.
+- `/submissions/`: every submission, newest first, filterable by state (pending, accepted, rejected);
+  pending ones show date, cell, reference; decided ones also the description, value, locator, the
+  reason, the credit name, and what they became (links to the items).
+- `/votes/confirmations/` and `/votes/doubts/`: grouped by statement, doubts with their reasons and
+  resolutions, open doubts first.
+- Buttons, counts and lists are read at runtime from `/api/*` (`connect-src 'self'`, `form-action
+  'self'` in the CSP). Without the service the buttons do not appear; the pages still work.
+
+### 14.5 Architecture (as implemented)
+
+- `service/` in this repo, Python 3.13 standard library HTTP servers behind Caddy (web on 127.0.0.1, mod on a
+  socket file only Caddy can open, so no other local service reaches it past `basic_auth`), one
+  SQLite database (`service/store.py`), no access log, three processes with their own users:
+  - `service.web` (public `/api/*`: submit, vote, counts, lists, submissions, health): no key, no way
+    out. Same-origin check (`Sec-Fetch-Site`, `Origin` as fallback), honeypot field, size limits,
+    rate limits checked and counted in one step (submissions 10/h per address and 200/day overall,
+    votes 200/h per address and 5000/h overall), vote keys checked against the published
+    `atlas.json` (a table value is `<table id>#<cell id>`). Votes store `sha256(token)`, never the
+    token; a doubt carries an optional reason, private until a moderator publishes it (free text from anyone, hAInrich2 D4/D6); resolving keeps it in the history.
+  - `service.mod` (`/mod/*`): the only process with the Anthropic key and a way out (to
+    `api.anthropic.com`). Forms carry an HMAC token and need `Sec-Fetch-Site: same-origin`.
+    Accept refuses a contribution that marks an item above `unverified` unless the moderator ticks
+    that each cited statement was read at its locator and says what was read; the publisher appends
+    that note to `docs/VERIFICATION.md` in the same commit.
+  - All three: at most 16 (web), 8 (mod) handler threads, a 30 s socket timeout per connection;
+    rate limits count an IPv6 client by its /64 (hAInrich2 D26).
+  - `service.publish`: the only process with the GitHub deploy key and the only writer of the
+    docroot. Per accepted submission: reset its clone to `origin/main`, apply and validate again,
+    commit as "Atlas of Spheres moderation" (message names the submission, never the submitter),
+    push (one retry from a fresh fetch), `site/build-server.sh` (uv sync, npm ci when the lock
+    changed, `site/build.sh`, rsync into the docroot), then `published` with the commit or `failed`
+    with the reason. A retry after a failed build does not commit again.
+- Konrad's own deploy becomes a rebuild request (`DEPLOY_MODE=rebuild` in `site/deploy.sh`): HEAD
+  must be `origin/main`; the Lean audit goes to `/srv/spheres/incoming/`, `incoming/rebuild` is
+  touched, the publisher builds `origin/main`. Until the server runs the publisher,
+  `DEPLOY_MODE=files` uploads as before and refuses a tree whose `data/` differs from `origin/main`.
+- The services' code is delivered separately by `site/deploy-app.sh` (an allowlist of `service/` and
+  `scripts/atlas/` into `/srv/spheres/app`, owned by `admin`, so no service can rewrite code it runs;
+  dependencies only from the hashed `service/requirements.txt`, wheels only), which restarts the three
+  units and checks that each stays up.
+- Local: `uv run python -m service.dev` serves `dist/`, `/api` and `/mod` on one port with a fake
+  Claude (the Playwright smoke runs against it); `--real-claude KEY_FILE` costs money.
+- E-mail addresses are deleted six months after the decision; names are kept as credit.
+- The server side is a patch for the server repo (`docs/server/`, role `spheres`); legal texts
+  (privacy, Impressum) are updated in the same commit as the code and go live with it.

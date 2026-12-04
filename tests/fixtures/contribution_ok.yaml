@@ -1,0 +1,29 @@
+changes:
+  - action: add
+    collection: references
+    item:
+      id: TestRef2026
+      type: preprint
+      authors: [A. Author]
+      title: A test reference
+      year: 2026
+  - action: add
+    collection: entries
+    item:
+      id: test_pi_4_0_of_s_3_2
+      atlas: motivic_unstable
+      title: A test entry
+      target: {p: 3, q: 2}
+      source: {a: 4, b: 2}
+      base: {id: C}
+      level: sections
+      group_kind: abelian
+      regime: unstable
+      status: conjecture
+      value: {latex: '\mathbb{Z}/2', plain: Z/2}
+      statement: A test statement.
+      techniques: []
+      citations: [{ref: TestRef2026, locator: Thm 1}]
+      verification: {level: unverified, note: test}
+      lean: {status: none}
+      added: 2026-12-04

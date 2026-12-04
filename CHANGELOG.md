@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-04 (night) — not deployed yet
+
+- **Reader contributions and expert votes** (SPEC §14). Every result and every cell has **Add information**: a form prefilled with atlas, cell, base and item, all editable, where a reference and a description suffice. Submissions go to a moderation queue (`/mod/`, behind basic auth) and are listed on `/submissions/` (metadata while pending). In moderation, **Draft with Claude** sends the submission to Claude Opus 5.5, which reads the cited source and proposes a contribution in YAML; the moderator edits, validates (findings and diff) and accepts. A publisher process commits accepted contributions to GitHub and rebuilds the site. Claude calls are capped at $5 per day through a ledger that books the worst case first.
+- **Expert votes**: ✓ confirm and ⚑ doubt with counts on every entry, family, table value, rule and map rule; one vote per browser (random token, hashed on the server); `/votes/confirmations/` and `/votes/doubts/`; moderators resolve doubts with a public comment.
+- `scripts/apply_contribution.py`: apply a contribution file to `data/atlas.yaml` (canonical position, format, validate). `service/`: web, moderation, drafting, publisher, local dev runner with a fake Claude.
+- Privacy notice and Impressum describe the write path (local storage only after a vote, what is public when, Claude API, e-mail deleted six months after the decision).
+- Hardening after comparing with the sibling projects: at most 16/8 handler threads and a 30 s socket timeout per connection (compete's pattern), rate limits count IPv6 clients per /64 (hAInrich2 D26), a doubt's reason stays private until a moderator publishes it, and accept refuses a contribution that marks an item above `unverified` unless the moderator states what was read; that statement goes into `docs/VERIFICATION.md` with the commit. The smoke test checks that nothing is stored in the browser before the first vote.
+- Moderation listens on a socket file (`service.mod --socket`), so other services on the server cannot reach it past basic auth; `site/deploy-app.sh` delivers the service code and its hashed, wheel-only dependencies (`service/requirements.txt`, kept equal to `uv.lock` by a test) and restarts the three units. Server patch `0003` updated to both.
+- `site/deploy.sh`: `DEPLOY_MODE=rebuild` (the server builds `origin/main`) for when the publisher runs; the upload mode now refuses a tree whose `data/` differs from `origin/main`.
+
 ## 2026-12-04 (evening)
 
 - **Atlas of Spheres**: schema 2, a family of seven atlases (motivic, classical and $C_2$, unstable and stable, plus étale) joined by 15 maps. Tables and map rules as new item kinds; values carried across proved isomorphisms; W065 when two atlases disagree across one.

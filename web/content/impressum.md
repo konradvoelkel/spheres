@@ -10,7 +10,7 @@ This website is private and not affiliated with any university; the address serv
 
 ## Content
 
-The entries summarize published mathematics with references to the sources. They are drafted with the help of a language model (Claude, by Anthropic) and checked against the cited sources as described on the [about page](/about/). Corrections are welcome by email.
+The entries summarize published mathematics with references to the sources. They are drafted with the help of a language model (Claude, by Anthropic) and checked against the cited sources as described on the [about page](/about/). Corrections are welcome by email, through **Add information** on every page of a result, or as a doubt with the ⚑ button.
 
 ## Licences
 

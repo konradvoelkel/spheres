@@ -18,6 +18,8 @@ order of work.
 | 2026-12-04 | Lean: mathlib `v4.36.0`, Lean `v4.36.0`; placeholders as axioms | implementation |
 | 2026-12-04 | Scope: a family of atlases (motivic, classical, equivariant, étale; unstable and stable), joined by maps; two roadmaps (formalization, open problems) | Konrad |
 | 2026-12-04 | Name "Atlas of Spheres"; first round seeds all four new atlases; atlas prefixes in URLs without redirects | Konrad |
+| 2026-12-04 | Reader contributions (SPEC §14): accepted ones are committed and the site rebuilt by the server; votes are anonymous counts, one per browser via a random token; pending submissions public with metadata only; Claude API capped at $5/day; no CAPTCHA yet | Konrad |
+| 2026-12-04 | Claude drafts use `claude-opus-5-5` with server-side `fallbacks: "default"`, `web_fetch`/`web_search`; the publisher is the docroot's only writer, Konrad's deploy becomes a rebuild request | implementation |
 
 ## 2. Milestones
 
@@ -32,3 +34,7 @@ implemented as a view over the seed; growing the data is the open work in `TODO.
 4. Log what was read in `docs/VERIFICATION.md`; set `citation_checked` with `by` and `date`.
 5. If `lean.status` is not `none`: `uv run python scripts/sync_lean_stubs.py --generate`, `lake build`.
 6. `./check.sh`.
+
+Or through the site: a reader's suggestion is drafted (optionally by Claude), edited, validated and
+accepted in `/mod/`; the publisher commits it and rebuilds (SPEC §14). Steps 4–5 still apply before
+anything becomes `citation_checked`.

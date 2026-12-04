@@ -1,0 +1,76 @@
+"""Local runner: the built site, the public API and the moderation app on one port, with a fake
+Claude unless --real-claude is given (that one costs money: ask Konrad first).
+
+    uv run python -m service.dev [--port 8796] [--dist dist] [--state build/dev-state] [--repo .]
+
+No basic auth here: /mod/ is open on 127.0.0.1 for local testing only.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import sys
+import urllib.parse
+from http.server import SimpleHTTPRequestHandler
+from pathlib import Path
+
+from service import drafting
+from service.httputil import HANDLER_TIMEOUT, BoundedServer
+from service.fake_claude import FakeClient
+from service.mod import Mod, secret_of
+from service.store import Store
+from service.web import App, Keys
+
+
+def make_handler(app: App, mod: Mod, dist: Path):
+    class Handler(SimpleHTTPRequestHandler):
+        timeout = HANDLER_TIMEOUT
+
+        def log_message(self, *args) -> None:
+            pass
+
+        def do_GET(self) -> None:
+            path = urllib.parse.urlsplit(self.path).path
+            if path.startswith("/api/"):
+                return self.api("GET")
+            if path.startswith("/mod"):
+                return mod.get(self, path)
+            return super().do_GET()
+
+        def do_POST(self) -> None:
+            path = urllib.parse.urlsplit(self.path).path
+            if path.startswith("/api/"):
+                return self.api("POST")
+            if path.startswith("/mod"):
+                return mod.post(self, path)
+            self.send_error(405)
+
+        def api(self, method: str) -> None:
+            from service.web import make_handler as web_handler
+            h = web_handler(app)
+            getattr(h, "do_" + method)(self)
+    return functools.partial(Handler, directory=str(dist))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--port", type=int, default=8796)
+    ap.add_argument("--dist", type=Path, default=Path("dist"))
+    ap.add_argument("--state", type=Path, default=Path("build/dev-state"))
+    ap.add_argument("--repo", type=Path, default=Path("."))
+    ap.add_argument("--real-claude", type=Path, default=None, metavar="KEY_FILE")
+    args = ap.parse_args(argv)
+    args.state.mkdir(parents=True, exist_ok=True)
+    store = Store(args.state / "spheres.db")
+    origin = f"http://127.0.0.1:{args.port}"
+    app = App(store, Keys(args.dist / "atlas.json"), origin)
+    factory = drafting.anthropic_client_factory(args.real_claude) if args.real_claude else FakeClient
+    mod = Mod(store, args.repo.resolve(), secret_of(args.state), factory, origin)
+    srv = BoundedServer(("127.0.0.1", args.port), make_handler(app, mod, args.dist), at_once=32)
+    print(f"dev: {origin}/ (site, /api, /mod; Claude {'REAL' if args.real_claude else 'fake'})", file=sys.stderr)
+    srv.serve_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

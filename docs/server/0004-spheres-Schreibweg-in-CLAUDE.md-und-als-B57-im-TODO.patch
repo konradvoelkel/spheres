@@ -1,0 +1,63 @@
+From f372d3c0a9aae5a5b4f24aa8befa31e959d02f25 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 10:44:02 +0100
+Subject: [PATCH 2/2] spheres: Schreibweg in CLAUDE.md und als B57 im TODO
+
+Die Tabelle "Dienste hinter Caddy" nennt die drei Einheiten und ihre Geheimnisse, mit dem Hinweis,
+dass sie nur mit spheres_write bestehen. B57 haelt fest, was bis zum Einschalten offen ist: Vault,
+Schalter, Deploy-Key bei GitHub, die Lieferung aus motivic-sphere-atlas, danach die Adresse fuer die
+Wache und die Messung mit bin/caddy-journal-adressen. Und eine Entscheidung fuer Konrad: ob
+spheres.db gesichert wird.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CLAUDE.md |  3 ++-
+ TODO.md   | 11 +++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index d257292..151dfe2 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -63,7 +63,7 @@ paragraphs in `TODO.md` (Konrad, 2026-11-17).
+ 
+ ## Dienste hinter Caddy
+ 
+-Drei Sites haben einen Prozess hinter Caddy. Fuer alle gilt: das Projekt-Repo liefert nur
++Drei Sites haben einen Prozess hinter Caddy, mit `spheres_write` vier. Fuer alle gilt: das Projekt-Repo liefert nur
+ Dateien und startet seinen Web-Prozess neu (`site/deploy.sh`, `site/deploy-app.sh`). Caddy, CSP
+ und Kopfzeilen, DNS, Einheiten und Geheimnisse stehen hier.
+ 
+@@ -72,6 +72,7 @@ und Kopfzeilen, DNS, Einheiten und Geheimnisse stehen hier.
+ | `kv` | `kv-emdash` | `kv_encryption_key`, `kv_purge_token` (Vault) |
+ | `hainrich2` | `hainrich2-web` (kein Netz nach aussen, haelt `data/` und `live/`); `hainrich2-worker` mit `.path` (haelt den API-Key, sieht `data/` und `live/` nicht) | Kurscode-Hash und API-Key per `LoadCredential` aus dem Vault; der Kurscode selbst steht nirgends; bcrypt-Hash der Schranke vor `/eidl/mod` im Vault (`hainrich2_mod_hash`) |
+ | `compete` | `compete-web` (kein Netz, kein Geheimnis); `compete-worker` mit `.path` und `.timer`; `compete-mod` (nur mit `compete_mod`: liest den Klon, Socket statt Port, hinter `basic_auth`; mit `compete_mod_loeschen` legt er Loeschauftraege ab, die der Worker ausfuehrt); `compete-score` (nur mit `compete_score`: Oneshot nach jedem Lauf des Workers, liest Labels und Klon, schreibt Tabelle und Bestenliste, kein Netz) | Deploy-Key, auf der Maschine erzeugt, nicht im Vault und in keiner Sicherung; bcrypt-Hash der Moderationsseite im Vault (`compete_mod_hash`); die Labels legt Konrad selbst nach `/var/lib/compete-score/labels` (nicht im Vault, in keiner Sicherung) |
++| `spheres` (nur mit `spheres_write`) | `spheres-web` (`/api/`, kein Netz, kein Geheimnis); `spheres-mod` (`/mod/` hinter `basic_auth` auf einer Socket-Datei wie `compete-mod`, liest den Klon des Publishers, darf nach aussen); `spheres-publish` (committet angenommene Beitraege, baut im Klon, einziger Schreiber des Docroots, darf nach aussen). Code und Umgebung in `/srv/spheres/{app,venv}` von admin, Zustand `/var/lib/spheres` (Gruppe `spheres`, nicht gesichert) | Deploy-Key, auf der Maschine erzeugt (`/etc/spheres`, nicht im Vault und in keiner Sicherung); API-Key (`spheres_anthropic_key`) und bcrypt-Hash der Moderation (`spheres_mod_hash`) im Vault |
+ 
+ - **Web-Prozess und Worker sind getrennte Benutzer**, weil nur so `LoadCredential` erzwingt,
+   dass der Prozess mit dem Kontakt nach aussen das Geheimnis nicht lesen kann. Der Worker
+diff --git a/TODO.md b/TODO.md
+index 74adead..59539e0 100644
+--- a/TODO.md
++++ b/TODO.md
+@@ -144,6 +144,17 @@ erzeugt keine Zugangsdaten und klickt sich nicht in fremde Oberflaechen ein.
+         Die Regel aus A18 greift offenbar nur fuer die `.com`-Adresse; die `.de`-Berichte
+         liegen ungelesen im Posteingang (am 15. und am 23.11. so gesehen).
+ 
++- [ ] **B57 — `spheres`: Schreibweg einschalten.** *(neu 04.12.2026)* Die Rolle kann ihn (`spheres_write`, aus);
++      Schritte und Pruefungen stehen in `docs/server/README.md` im Repo motivic-sphere-atlas. Offen, je ⚠ auf
++      Konrads Wort: Vault (`spheres_anthropic_key`, `spheres_mod_hash`), `spheres_write: true` im Inventar,
++      `make dry`/`make site TAGS=spheres,web,restic` (die Wache und die Ausnahmen von restic haengen am Schalter mit),
++      den ausgegebenen Deploy-Key bei GitHub mit Schreibrecht eintragen, dann
++      `site/deploy-app.sh` und `DEPLOY_MODE=rebuild site/deploy.sh` aus jenem Repo.
++      - Danach: `http://127.0.0.1:4324/api/health` in `web_watchdog_urls`, und `bin/caddy-journal-adressen`
++        nachmessen (neuer Dienst hinter Caddy, der `X-Forwarded-For` bekommt).
++      - Zu entscheiden: `spheres.db` in `restic_sqlite_dbs` oder nicht (Stimmen und offene Einreichungen gibt es
++        nur dort; eine Sicherung hielte E-Mail-Adressen laenger als die sechs Monate der Datenschutzseite).
++
+ - [ ] **B56 — `spheres`: Freigabe.** *(neu 04.12.2026)* Live als Vorschau seit 04.12. (CHANGELOG). Bei der
+       Freigabe ⚠ auf Konrads Wort: `spheres_noindex: false` im Inventar, zusammen mit `STAGING=0` im Repo
+       motivic-sphere-atlas, dann `make site TAGS=spheres` und ein neuer Deploy. Vorher offen:
+-- 
+2.43.0
+

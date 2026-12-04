@@ -129,3 +129,35 @@ ul.links { padding-left: 1.1rem; }
 ul.links li { margin-bottom: 0.35rem; }
 .cards.atlases { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); margin: 1rem 0 2rem; }
 .cards.atlases h2 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+/* contributions and votes (SPEC §14) */
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
+a.button, button { font: inherit; }
+a.button { display: inline-block; border: 1px solid var(--brand); color: var(--brand); border-radius: 0.35rem; padding: 0.1rem 0.6rem; text-decoration: none; }
+a.button:hover { background: color-mix(in oklab, var(--brand) 10%, transparent); }
+.votes { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+button.vote { border: 1px solid currentColor; border-radius: 999px; background: none; padding: 0 0.6rem; cursor: pointer; font-size: 0.85rem; line-height: 1.7; color: inherit; }
+button.vote.confirm[aria-pressed="true"] { color: var(--proved); font-weight: 600; }
+button.vote.doubt[aria-pressed="true"] { color: var(--open); font-weight: 600; }
+.doubt-form { flex-basis: 100%; display: grid; gap: 0.3rem; max-width: 32rem; }
+.vote-error { color: var(--open); font-size: 0.85rem; }
+form.contribute fieldset { display: grid; gap: 0.25rem; margin: 0 0 1rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
+form.contribute label { margin-top: 0.4rem; font-weight: 500; }
+form.contribute input, form.contribute select, form.contribute textarea { font: inherit; padding: 0.25rem 0.4rem; max-width: 100%; }
+form.contribute label.consent { font-weight: normal; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+ol.submissions > li, ol.votelist > li { margin-bottom: 1rem; border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent); }
+ol.submissions dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.badge.sub-pending { color: var(--open); } .badge.sub-published, .badge.sub-accepted { color: var(--proved); } .badge.sub-rejected { color: var(--conjecture); }
+.filter button[aria-pressed="true"] { font-weight: 600; }
+li.resolved { color: color-mix(in oklab, currentColor 60%, transparent); }
+/* moderation (/mod/, behind basic auth) */
+.modnav { margin-bottom: 1rem; }
+table.modlist { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+table.modlist td, table.modlist th { border-bottom: 1px solid color-mix(in oklab, currentColor 15%, transparent); padding: 0.2rem 0.4rem; text-align: left; vertical-align: top; }
+textarea.yaml, pre.yaml, pre.diff, pre.notes { width: 100%; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; }
+form.modform { margin: 0.6rem 0; display: grid; gap: 0.4rem; }
+form.modform .buttons { display: flex; gap: 0.6rem; }
+dl.fields dd { white-space: pre-wrap; overflow-wrap: anywhere; margin-left: 1rem; }
+.result .ok { color: var(--proved); } .result .error, .finding.error, li.error { color: var(--open); }
+form.modform.inline { display: inline-flex; margin: 0 0 0 0.5rem; }
+fieldset.readcheck { display: grid; gap: 0.3rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }

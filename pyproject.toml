@@ -3,7 +3,7 @@ name = "motivic-sphere-atlas"
 version = "0.1.0"
 description = "Tooling for the Atlas of Spheres: validation, formatting, browser bundle, Lean stub sync"
 requires-python = ">=3.13,<3.14"
-dependencies = ["ruamel.yaml==0.19.1", "jsonschema==4.26.0"]
+dependencies = ["ruamel.yaml==0.19.1", "jsonschema==4.26.0", "anthropic==2.14.0"]
 
 [dependency-groups]
 dev = ["pytest==9.2.0"]
@@ -13,4 +13,4 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts"]
+pythonpath = ["scripts", "."]

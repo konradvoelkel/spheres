@@ -102,9 +102,25 @@ function propsText(props) {
   return props.map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} <a href="${itemUrl(p.by)}">by ${esc(p.by)}</a>`).join("; ");
 }
 
+// ---------- contributions and expert votes (SPEC §14) ----------
+// The buttons are filled in by app.js from /api/votes; without JavaScript only the link remains.
+function contribUrl({ atlas, target, source, base, item }) {
+  const q = new URLSearchParams();
+  const idx = (o) => Object.entries(o).map(([k, x]) => `${k}=${x}`).join(",");
+  if (atlas) q.set("atlas", atlas);
+  if (target && Object.keys(target).length) q.set("target", idx(target));
+  if (source && Object.keys(source).length) q.set("source", idx(source));
+  if (base) q.set("base", base);
+  if (item) q.set("item", item);
+  return `/contribute/?${q.toString()}`;
+}
+const votes = (key) => `<span class="votes" data-vote-key="${esc(key)}"></span>`;
+const actions = (it, cell = true) => `<p class="actions"><a class="button" href="${esc(contribUrl({ atlas: it.atlas,
+  target: cell ? it.target : null, source: cell ? it.source : null, base: it.base?.id, item: it.id }))}">Add information</a> ${votes(it.id)}</p>`;
+
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
-  ["/refs/", "References"], ["/conventions/", "Conventions"], ["/about/", "About"]];
+  ["/refs/", "References"], ["/conventions/", "Conventions"], ["/contribute/", "Contribute"], ["/about/", "About"]];
 const pages = new Map();
 function page(path, { title, description, body, narrow = false, script = false, canonical = path }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
@@ -133,7 +149,7 @@ ${body}
 </main>
 <footer>
 Dataset ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
-<a href="/atlas.json">atlas.json</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
+<a href="/atlas.json">atlas.json</a> · <a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · <a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
 </html>
@@ -242,7 +258,7 @@ function explorerBody(a, pg, isIndex) {
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       props: (l.props || []).map((p) => `${PROP_LABEL[p.property]}${p.qualifier ? ` (${p.qualifier})` : ""} by ${p.by}`) }));
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
-    return { id: cellId(c.target, c.source, a), xy: c.xy, title: h(c.group_tex, "title"), v, links,
+    return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links,
       coords: Object.entries(c.coords).map(([k, x]) => `${k} = ${x}`).join(", ") };
   });
   const ranges = pg.ranges || a.ranges;
@@ -377,6 +393,7 @@ for (const e of B.entries) {
 <h1>${titleHtml(e)}</h1>
 <p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
 <p>${statusBadge(e.status)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
+${actions(e)}
 ${valueBlock(e, e.rendered)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${Object.entries(e.coords).map(([k, x]) => `${k} = ${x}`).join(", ")}</dd>
 <dt>Group</dt><dd>${esc(e.group_kind.replace("_", " "))}</dd><dt>Added</dt><dd>${esc(e.added)}</dd>${verifNote(e)}</dl>
@@ -400,6 +417,7 @@ for (const f of B.families) {
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
   const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
 <p>${statusBadge(f.status)} ${verifBadge(f.verification)} <span class="badge">${esc(f.level)}</span></p>
+${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
 <dt>Base</dt><dd>${baseFacts(f)}</dd>${verifNote(f)}</dl>
@@ -415,11 +433,12 @@ ${citeBox(f)}`;
 for (const t of B.tables) {
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
 <p>${statusBadge(t.status)} ${verifBadge(t.verification)}</p>
+${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
-<h2>Values</h2><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
-    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td></tr>`).join("")}</tbody></table></div>
+<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
+    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { title: titlePlain(t), description: `${titlePlain(t)}: published values in the ${SITE}.`, body, script: true });
 }
@@ -427,6 +446,7 @@ ${citeBox(t)}`;
 for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>
+${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
 <dt>Base</dt><dd>${baseFacts(r)}</dd><dt>Cells produced</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
@@ -455,7 +475,8 @@ page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}</td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></td></tr>`).join("")}</tbody></table></div>`,
+  script: true,
 });
 
 // ---------- open problems ----------
@@ -512,6 +533,76 @@ page("/refs/", {
   }).join("")}</ol>`,
 });
 
+// ---------- contribute, submissions, votes (SPEC §14) ----------
+const VOTE_HELP = {
+  confirm: "I, as an expert, confirm that this is true, or stated so in the cited literature.",
+  doubt: "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not transcribed correctly.",
+};
+// What the list pages need to name and link items; read by app.js. No user input in here.
+const lookup = `<script type="application/json" id="lookup">${JSON.stringify({
+  atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
+  bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
+  items: Object.fromEntries(Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]])),
+}).replace(/</g, "\\u003c")}</script>`;
+const atlasOptions = B.atlases.map((a) => `<option value="${a.id}" data-tk="${a.target_keys.join(",")}" data-sk="${a.source_keys.join(",")}">${esc(plainLabel(a.label))}</option>`).join("");
+const sel = (name, opts, first) => `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
+page("/contribute/", {
+  title: "Add information", narrow: true, script: true,
+  description: "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
+  body: `<h1>Add information</h1>
+<p class="lede">Suggest a value, a correction or a source. A literature reference and a few words on what is in it are enough; a moderator reads the source and turns it into an entry, or amends an existing one.</p>
+<p id="started-from" class="legend" hidden></p>
+<form id="contribute" class="contribute" method="post" action="/api/submit">
+<fieldset><legend>Where in the atlases</legend>
+<p class="legend">Prefilled from where you came from. Change anything: another atlas, the unstable instead of the stable group, another cell.</p>
+<label for="f-atlas">Atlas</label>${sel("atlas", atlasOptions, "not sure, or several")}
+<label for="f-target">Sphere (indices of the target)</label><input id="f-target" name="target" maxlength="200" placeholder="for example p=3,q=2" pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">
+<label for="f-source">Group (indices of the source)</label><input id="f-source" name="source" maxlength="200" placeholder="for example a=2,b=1" pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">
+<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>.</p>
+<label for="f-base">Base</label>${sel("base", V.bases.map((b) => `<option value="${b.id}">${esc(plainLabel(b.label))}</option>`).join(""), "no particular base")}
+<label for="f-item">Existing result to amend (its id, if any)</label><input id="f-item" name="item" maxlength="80">
+</fieldset>
+<fieldset><legend>The source (required)</legend>
+<label for="f-reference">Literature reference</label><textarea id="f-reference" name="reference" required maxlength="2000" rows="3" placeholder="Authors, title, journal and year, or an arXiv id"></textarea>
+<label for="f-ref_id">arXiv id, DOI or URL (optional)</label><input id="f-ref_id" name="ref_id" maxlength="300" placeholder="2001.04511, 10.1007/…, https://…">
+<label for="f-locator">Where in the source (optional)</label><input id="f-locator" name="locator" maxlength="300" placeholder="Theorem 4.2, Table 3, p. 17">
+</fieldset>
+<fieldset><legend>What it says (required)</legend>
+<label for="f-description">Description, in plain words; rough is fine</label><textarea id="f-description" name="description" required maxlength="6000" rows="6" placeholder="What does the source prove or conjecture, and how does it relate to the atlas?"></textarea>
+<label for="f-proposed_value">Value, if you have one (LaTeX welcome)</label><input id="f-proposed_value" name="proposed_value" maxlength="2000">
+<label for="f-proposed_status">Status</label>${sel("proposed_status", Object.entries(STATUS_LABEL).map(([k, l]) => `<option value="${k}">${l}</option>`).join(""), "not sure")}
+</fieldset>
+<fieldset><legend>You (optional)</legend>
+<label for="f-name">Name, for credit</label><input id="f-name" name="name" maxlength="200" autocomplete="name">
+<p class="legend">Shown with your submission on the <a href="/submissions/">submissions page</a> once it is accepted. Leave it empty to stay anonymous.</p>
+<label for="f-email">E-mail, for questions</label><input id="f-email" type="email" name="email" maxlength="200" autocomplete="email">
+<p class="legend">Only the moderators see it; it is not published and not passed on.</p>
+</fieldset>
+<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p><label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that what I enter is stored for moderation as the <a href="/privacy/">privacy notice</a> describes: the reference and the cell are listed publicly at once, the description and value once a moderator has decided.</label></p>
+<p><button type="submit">Submit for moderation</button></p>
+</form>
+<p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
+});
+page("/submissions/", {
+  title: "Submissions", narrow: false, script: true,
+  description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
+  body: `<h1>Submissions</h1>
+<p class="lede">Everything readers have suggested, newest first. Pending submissions show their reference and cell; the description and value appear once a moderator has decided. Accepted submissions link to what they became.</p>
+<p><a class="button" href="/contribute/">Add information</a></p>
+<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs JavaScript.</p></div>${lookup}`,
+});
+for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Doubts"]], ["doubt", "Doubts", ["confirmations", "Confirmations"]]]) {
+  page(`/votes/${kind === "confirm" ? "confirmations" : "doubts"}/`, {
+    title: `Expert votes: ${title.toLowerCase()}`, script: true,
+    description: `${title} by experts of statements in the Atlas of Spheres.`,
+    body: `<h1>Expert votes: ${title.toLowerCase()}</h1>
+<p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “${esc(VOTE_HELP.confirm)}” <strong>⚑ doubt</strong>: “${esc(VOTE_HELP.doubt)}”</p>
+<p>${kind === "doubt" ? "Doubts are the list of what to investigate. A reason given with a doubt appears here once a moderator has read it. Once a doubt is cleared (the entry corrected, or the source re-read and confirmed), a moderator marks it resolved with a comment; it then moves to the end of this list." : "Confirmations are counts, not proofs."} Votes are anonymous: the server keeps one vote per browser and statement, a hash of a random number your browser made up, and no names. They sort, they do not prove. See also: <a href="/votes/${other[0]}/">${other[1].toLowerCase()}</a>.</p>
+<div id="votelist" data-kind="${kind}"><p class="legend">The list is loaded from the server and needs JavaScript.</p></div>${lookup}`,
+  });
+}
+
 // ---------- text pages ----------
 const textVars = {
   contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
@@ -541,6 +632,9 @@ cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/ka
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
 cpSync(join(ROOT, "node_modules/katex/LICENSE"), join(OUT, "assets/katex/LICENSE.txt"));
 cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
+// The server's rebuild after an accepted contribution has no Lean toolchain; it reads the audit back
+// from the live site (site/build-server.sh).
+if (existsSync(join(dirname(BUNDLE), "lean-audit.json"))) cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

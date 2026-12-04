@@ -1,0 +1,464 @@
+"""The write path (SPEC §14): store, limits, public API, Claude drafting (fake client only),
+moderation, publisher. No test talks to the network or to the Claude API."""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import threading
+import urllib.error
+import urllib.parse
+import urllib.request
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+
+from service import drafting, mod as modmod, web
+from service.fake_claude import FakeClient
+from service.limits import Limiter, Limits
+from service.publish import Publisher
+from service.store import Store
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRIB = (ROOT / "tests/fixtures/contribution_ok.yaml").read_text(encoding="utf-8")
+TOKEN_A, TOKEN_B = "a" * 32, "b" * 32
+
+
+@pytest.fixture
+def store(tmp_path):
+    return Store(tmp_path / "s.db")
+
+
+def serve(handler):
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def req(url, data=None, headers=None, method=None):
+    h = {"Sec-Fetch-Site": "same-origin", **(headers or {})}
+    if isinstance(data, dict):
+        data = urllib.parse.urlencode(data).encode()
+        h.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    elif isinstance(data, (list, tuple)) or data is None:
+        pass
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(r) as resp:
+            return resp.status, resp.read().decode()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode()
+
+
+def post_json(url, obj, **kw):
+    return req(url, json.dumps(obj).encode(), {"Content-Type": "application/json", **kw.get("headers", {})})
+
+
+# ---------- limits ----------------------------------------------------------------------
+def test_limiter_window_and_both_or_none():
+    t = [0.0]
+    lim = Limiter(2, 10, clock=lambda: t[0])
+    assert lim.take("x") and lim.take("x") and not lim.take("x")
+    t[0] = 10.5
+    assert lim.take("x")
+    per, overall = Limiter(5, 10, clock=lambda: t[0]), Limiter(1, 10, clock=lambda: t[0])
+    ls = Limits(per, overall)
+    assert ls.take("c1") and not ls.take("c2")
+    assert len(per.events["c2"]) == 0          # the refused request was not counted per client
+
+
+# ---------- store -------------------------------------------------------------------------
+def test_votes_one_per_browser(store):
+    assert store.vote("e1", TOKEN_A, "confirm", None) == {"confirm": 1, "doubt": 0, "doubt_resolved": 0}
+    assert store.vote("e1", TOKEN_A, "confirm", None)["confirm"] == 1          # idempotent
+    assert store.vote("e1", TOKEN_A, "doubt", "wrong sign") == {"confirm": 0, "doubt": 1, "doubt_resolved": 0}
+    assert store.vote("e1", TOKEN_B, "doubt", None)["doubt"] == 2
+    assert store.resolve_doubts("e1", "re-read, fine") == 2
+    assert store.counts(["e1"])["e1"] == {"confirm": 0, "doubt": 0, "doubt_resolved": 2}
+    assert store.vote("e1", TOKEN_B, "doubt", "still")["doubt"] == 1           # a new doubt reopens
+    assert store.vote("e1", TOKEN_B, None, None)["doubt"] == 0                 # withdrawn
+    rows = store.vote_list("doubt")
+    assert rows and all("token" not in r for r in rows)
+    with store.connect() as c:                                                 # never the token itself
+        assert TOKEN_A not in json.dumps([dict(r) for r in c.execute("SELECT * FROM votes")])
+
+
+def test_public_submissions_hide_until_decided(store):
+    sid = store.add_submission({"reference": "R", "description": "secret D", "name": "N. N.", "email": "n@x",
+                                "target": json.dumps({"p": 2, "q": 1})})
+    pub = store.public_submissions()[0]
+    assert pub["target"] == {"p": 2, "q": 1} and "description" not in pub and "credit" not in pub and "email" not in pub
+    store.decide(sid, "rejected", "not a source")
+    pub = store.public_submissions()[0]
+    assert pub["description"] == "secret D" and pub["reason"] == "not a source" and "credit" not in pub
+    store.update_submission(sid, status="failed")
+    pub = store.public_submissions()[0]
+    assert pub["status"] == "accepted" and pub["credit"] == "N. N." and "email" not in pub and "error" not in pub
+
+
+def test_ledger_cap_is_hard(store):
+    a = store.reserve(5.0, 1.5, 1, "m")
+    b = store.reserve(5.0, 1.5, 2, "m")
+    c = store.reserve(5.0, 1.5, 3, "m")
+    assert a and b and c and store.reserve(5.0, 1.5, 4, "m") is None
+    store.settle(a, 0.2, {"input_tokens": 10})
+    assert store.spent_today() == pytest.approx(3.2)
+    assert store.reserve(5.0, 1.5, 4, "m") is not None
+
+
+# ---------- public API ----------------------------------------------------------------------
+@pytest.fixture
+def api(tmp_path, store):
+    aj = tmp_path / "atlas.json"
+    aj.write_text(json.dumps({"atlases": [{"id": "mot"}], "entries": [{"id": "e1"}], "tables": [{"id": "t1"}]}))
+    app = web.App(store, web.Keys(aj), None)
+    srv, base = serve(web.make_handler(app))
+    yield base, store, app
+    srv.shutdown()
+
+
+FORM = {"reference": "Morel 2012", "description": "says so", "consent": "yes", "atlas": "mot",
+        "target": "p=2, q=1", "source": "a=1,b=0", "name": "Ann", "email": "ann@example.org"}
+
+
+def test_submit(api):
+    base, store, _ = api
+    assert req(base + "/api/submit", {**FORM, "consent": ""})[0] == 400
+    assert req(base + "/api/submit", {**FORM, "target": "p=2;rm -rf"})[0] == 400
+    assert req(base + "/api/submit", FORM, {"Sec-Fetch-Site": "cross-site"})[0] == 403
+    assert req(base + "/api/submit", {**FORM, "website": "spam"})[0] == 200
+    st, body = req(base + "/api/submit", FORM)
+    assert st == 200 and "#1" in body
+    s = store.submission(1)
+    assert json.loads(s["target"]) == {"p": 2, "q": 1} and s["email"] == "ann@example.org"
+    assert len(store.submissions()) == 1                      # the honeypot one was dropped
+
+
+def test_submit_rate_limit(api):
+    base, store, _ = api
+    codes = [req(base + "/api/submit", FORM)[0] for _ in range(11)]
+    assert codes[:10] == [200] * 10 and codes[10] == 429
+
+
+def test_vote_api(api):
+    base, store, _ = api
+    assert post_json(base + "/api/vote", {"key": "e1", "token": "short", "kind": "confirm"})[0] == 400
+    assert post_json(base + "/api/vote", {"key": "nope", "token": TOKEN_A, "kind": "confirm"})[0] == 400
+    assert post_json(base + "/api/vote", {"key": "e1#1.2", "token": TOKEN_A, "kind": "confirm"})[0] == 400   # cells only for tables
+    assert post_json(base + "/api/vote", {"key": "e1", "token": TOKEN_A, "kind": "confirm"}, headers={"Sec-Fetch-Site": "cross-site"})[0] == 403
+    st, body = post_json(base + "/api/vote", {"key": "t1#_.3.0", "token": TOKEN_A, "kind": "doubt", "reason": "typo"})
+    assert st == 200 and json.loads(body)["counts"]["doubt"] == 1
+    post_json(base + "/api/vote", {"key": "e1", "token": TOKEN_A, "kind": "confirm"})
+    st, body = req(base + "/api/votes?keys=" + urllib.parse.quote("e1,t1#_.3.0,bogus"))
+    assert json.loads(body) == {"e1": {"confirm": 1, "doubt": 0, "doubt_resolved": 0},
+                                "t1#_.3.0": {"confirm": 0, "doubt": 1, "doubt_resolved": 0}}
+    st, body = req(base + "/api/votes/doubts")
+    assert json.loads(body)[0]["reason"] is None and "typo" not in body and "token" not in body   # not yet read
+    store.set_reason_public(store.vote_list("doubt", moderation=True)[0]["id"], True)
+    st, body = req(base + "/api/votes/doubts")
+    assert json.loads(body)[0]["reason"] == "typo"
+
+
+# ---------- drafting (fake client) -------------------------------------------------------------
+def test_draft_with_fake_claude(store):
+    sid = store.add_submission({"reference": "Morel 2012", "description": "D", "name": "Secret Name", "email": "secret@x"})
+    fake = FakeClient()
+    drafting.run(store, sid, ROOT, lambda: fake)
+    s = store.submission(sid)
+    assert s["draft_state"] == "done"
+    d = json.loads(s["draft"])
+    assert d["yaml"].startswith("changes:") and "Notes for the moderator" in d["notes"]
+    call = fake.calls[0]
+    assert call["model"] == "claude-opus-5-5" and call["fallbacks"] == "default"
+    assert call["output_config"] == {"effort": "high"} and "server-side-fallback-2026-07-01" in call["betas"]
+    sent = json.dumps(call["messages"]) + json.dumps(call["system"])
+    assert "Secret Name" not in sent and "secret@x" not in sent and "Morel 2012" in sent
+    led = store.ledger()[0]
+    assert led["settled"] == 1 and led["dollars"] == pytest.approx(1000 * 4e-6 + 500 * 20e-6 + 30000 * 5e-6)
+
+
+def test_draft_over_cap_does_not_call(store):
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    fake = FakeClient()
+    drafting.run(store, sid, ROOT, lambda: fake, cap=1.0)
+    assert store.submission(sid)["draft_state"].startswith("over_cap") and not fake.calls
+
+
+def test_draft_error_is_recorded_and_settled(store):
+    sid = store.add_submission({"reference": "R", "description": "D"})
+
+    def boom():
+        raise RuntimeError("network down")
+    drafting.run(store, sid, ROOT, boom)
+    assert store.submission(sid)["draft_state"].startswith("error: RuntimeError")
+    assert store.ledger()[0]["settled"] == 1 and store.spent_today() == 0
+
+
+# ---------- moderation ---------------------------------------------------------------------------
+@pytest.fixture
+def moderation(tmp_path, store):
+    m = modmod.Mod(store, ROOT, b"k" * 32, FakeClient)
+    srv, base = serve(modmod.make_handler(m))
+    yield base, store, m
+    srv.shutdown()
+
+
+def test_mod_accept_needs_valid_yaml_and_tokens(moderation):
+    base, store, m = moderation
+    sid = store.add_submission({"reference": "R", "description": "D", "item": "pi_1_0_of_s_2_1"})
+    st, page = req(f"{base}/mod/s/{sid}")
+    assert st == 200 and "action: replace" in page            # skeleton from the item it started from
+    acc = f"/mod/s/{sid}/accept"
+    assert req(base + acc, {"yaml": CONTRIB, "csrf2": "wrong"})[0] == 403
+    assert req(base + acc, {"yaml": CONTRIB, "csrf2": m.csrf(acc)}, {"Sec-Fetch-Site": "cross-site"})[0] == 403
+    st, page = req(base + acc, {"yaml": "changes: [{action: add, collection: entries, item: {id: x}}]", "csrf2": m.csrf(acc)})
+    assert st == 200 and "error" in page and store.submission(sid)["status"] == "pending"
+    st, _ = req(base + acc, {"yaml": CONTRIB, "csrf2": m.csrf(acc)})
+    s = store.submission(sid)
+    assert s["status"] == "accepted" and s["final_yaml"] == CONTRIB
+    assert json.loads(s["applied"]) == [["add", "references", "TestRef2026"], ["add", "entries", "test_pi_4_0_of_s_3_2"]]
+
+
+def test_mod_reject_and_resolve(moderation):
+    base, store, m = moderation
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    rej = f"/mod/s/{sid}/reject"
+    req(base + rej, {"reason": "", "csrf": m.csrf(rej)})
+    assert store.submission(sid)["status"] == "pending"        # a rejection needs a public reason
+    req(base + rej, {"reason": "no such theorem", "csrf": m.csrf(rej)})
+    assert store.submission(sid)["status"] == "rejected"
+    store.vote("e1", TOKEN_A, "doubt", "?")
+    vid = store.vote_list("doubt", moderation=True)[0]["id"]
+    req(base + "/mod/doubts/reason", {"id": str(vid), "public": "1", "csrf": "forged"})
+    assert store.vote_list("doubt")[0]["reason"] is None
+    req(base + "/mod/doubts/reason", {"id": str(vid), "public": "1", "csrf": m.csrf("/mod/doubts/reason")})
+    assert store.vote_list("doubt")[0]["reason"] == "?"
+    req(base + "/mod/doubts/resolve", {"key": "e1", "resolution": "fixed in abc", "csrf": m.csrf("/mod/doubts/resolve")})
+    assert store.vote_list("doubt")[0]["resolution"] == "fixed in abc"
+
+
+# ---------- publisher -------------------------------------------------------------------------------
+def git(cwd, *a):
+    return subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True).stdout
+
+
+@pytest.fixture
+def repos(tmp_path):
+    origin = tmp_path / "origin.git"
+    subprocess.run(["git", "init", "--bare", "-q", "-b", "main", str(origin)], check=True)
+    seed = tmp_path / "seed"
+    (seed / "data").mkdir(parents=True)
+    (seed / "schema").mkdir()
+    shutil.copy(ROOT / "data/atlas.yaml", seed / "data/atlas.yaml")
+    shutil.copy(ROOT / "schema/atlas.schema.json", seed / "schema/atlas.schema.json")
+    git(seed.parent, "init", "-q", "-b", "main", str(seed))
+    git(seed, "add", ".")
+    git(seed, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "seed")
+    git(seed, "remote", "add", "origin", str(origin))
+    git(seed, "push", "-q", "origin", "main")
+    clone = tmp_path / "clone"
+    subprocess.run(["git", "clone", "-q", str(origin), str(clone)], check=True)
+    return origin, clone
+
+
+def test_publisher_commits_pushes_and_builds(store, repos, tmp_path):
+    origin, clone = repos
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(sid, "accepted", None, CONTRIB)
+    built = tmp_path / "built"
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["touch", str(built)])
+    assert p.run_once()
+    s = store.submission(sid)
+    assert s["status"] == "published", s["error"]
+    log = git(origin, "log", "-1", "--format=%an|%s", "main")
+    assert log.startswith("Atlas of Spheres moderation|Contribution #1: add references/TestRef2026")
+    assert git(origin, "rev-parse", "main").strip() == s["commit_sha"] and built.exists()
+    assert "test_pi_4_0_of_s_3_2" in git(origin, "show", "main:data/atlas.yaml")
+    assert not p.run_once()
+
+
+def test_publisher_fails_cleanly_and_retries_build_without_recommitting(store, repos, tmp_path):
+    origin, clone = repos
+    s1 = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(s1, "accepted", None, CONTRIB)
+    s2 = store.add_submission({"reference": "R2", "description": "D2"})
+    store.decide(s2, "accepted", None, CONTRIB)                 # the same ids again: cannot apply twice
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["false"])
+    p.run_once()
+    a = store.submission(s1)
+    assert a["status"] == "failed" and a["commit_sha"] and "build" in a["error"]
+    p.run_once()
+    assert store.submission(s2)["status"] == "failed" and "already has id" in store.submission(s2)["error"]
+    head = git(origin, "rev-parse", "main")
+    store.update_submission(s1, status="accepted")              # the moderator's "retry"
+    p.build_cmd = ["true"]
+    p.run_once()
+    assert store.submission(s1)["status"] == "published" and git(origin, "rev-parse", "main") == head
+
+
+def test_rebuild_request_is_served_once(store, repos, tmp_path):
+    origin, clone = repos
+    inc = tmp_path / "incoming"
+    inc.mkdir()
+    calls = tmp_path / "calls"
+    p = Publisher(store, clone, tmp_path / "www", incoming=inc, build_cmd=["sh", "-c", f"echo x >> {calls}"])
+    assert not p.run_once()
+    (inc / "rebuild").touch()
+    assert p.run_once() and not p.run_once()
+    assert calls.read_text().count("x") == 1 and "built" in p.marker.read_text()
+
+
+def test_contacts_are_purged_after_the_decision(store):
+    sid = store.add_submission({"reference": "R", "description": "D", "email": "a@b", "name": "A"})
+    store.decide(sid, "rejected", "r")
+    assert store.purge_contacts(180) == 0
+    store.update_submission(sid, decided_at="2020-01-01T00:00:00+00:00")
+    assert store.purge_contacts(180) == 1
+    s = store.submission(sid)
+    assert s["email"] is None and s["name"] == "A"
+
+
+def test_changed_reason_needs_moderation_again(store):
+    store.vote("e1", TOKEN_A, "doubt", "first")
+    store.set_reason_public(store.vote_list("doubt", moderation=True)[0]["id"], True)
+    store.vote("e1", TOKEN_A, "doubt", "first")                       # same text: stays published
+    assert store.vote_list("doubt")[0]["reason"] == "first"
+    store.vote("e1", TOKEN_A, "doubt", "something else")
+    assert store.vote_list("doubt")[0]["reason"] is None
+
+
+def test_migration_adds_columns(tmp_path):
+    import sqlite3
+    db = tmp_path / "old.db"
+    c = sqlite3.connect(db)
+    c.execute("CREATE TABLE votes (key TEXT NOT NULL, token TEXT NOT NULL, kind TEXT NOT NULL, reason TEXT, "
+              "created TEXT NOT NULL, updated TEXT NOT NULL, resolved_at TEXT, resolution TEXT, PRIMARY KEY (key, token))")
+    c.execute("INSERT INTO votes VALUES ('e1', 'h', 'doubt', 'r', 't', 't', NULL, NULL)")
+    c.commit()
+    c.close()
+    st = Store(db)
+    assert st.vote_list("doubt")[0]["reason"] is None and st.vote_list("doubt", moderation=True)[0]["reason_public"] == 0
+
+
+def test_limit_key_buckets_ipv6_by_64():
+    from service.httputil import limit_key
+    assert limit_key("2001:db8:1:2:aaaa::1") == limit_key("2001:db8:1:2:bbbb::7") == "2001:db8:1:2::/64"
+    assert limit_key("2001:db8:1:3::1") != limit_key("2001:db8:1:2::1")
+    assert limit_key("::ffff:192.0.2.7") == "192.0.2.7" and limit_key("192.0.2.7") == "192.0.2.7"
+    assert limit_key("not an ip") == "not an ip"
+
+
+def test_bounded_server_caps_handler_threads():
+    import socket
+    import time
+    from http.server import BaseHTTPRequestHandler
+    from service.httputil import BoundedServer
+    inside, peak, lock = [0], [0], threading.Lock()
+
+    class Slow(BaseHTTPRequestHandler):
+        timeout = 5
+
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            with lock:
+                inside[0] += 1
+                peak[0] = max(peak[0], inside[0])
+            time.sleep(0.2)
+            with lock:
+                inside[0] -= 1
+            self.send_response(204)
+            self.end_headers()
+
+    srv = BoundedServer(("127.0.0.1", 0), Slow, at_once=2)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/"
+    ts = [threading.Thread(target=lambda: urllib.request.urlopen(url).read()) for _ in range(6)]
+    [t.start() for t in ts]
+    [t.join() for t in ts]
+    assert peak[0] == 2
+    # a client that connects and says nothing is dropped after the handler's timeout, freeing its place
+    Slow.timeout = 0.3
+    s1 = socket.create_connection(srv.server_address)
+    s2 = socket.create_connection(srv.server_address)
+    time.sleep(0.6)
+    assert urllib.request.urlopen(url, timeout=3).status == 204
+    s1.close(); s2.close()
+    srv.shutdown()
+
+
+VERIFIED = CONTRIB.replace("verification: {level: unverified, note: test}",
+                           "verification: {level: citation_checked, by: konrad, date: 2026-12-04}")
+
+
+def test_accept_refuses_raised_verification_without_statement(moderation, store, repos, tmp_path):
+    base, store, m = moderation
+    assert VERIFIED != CONTRIB
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    acc = f"/mod/s/{sid}/accept"
+    st, page = req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc)})
+    assert "Not accepted" in page and "test_pi_4_0_of_s_3_2 (citation_checked)" in page
+    assert store.submission(sid)["status"] == "pending"
+    req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc), "read_locator": "yes", "read_note": ""})
+    assert store.submission(sid)["status"] == "pending"                       # the note is required too
+    req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc), "read_locator": "yes", "read_note": "TestRef v2, Thm 1, p. 3"})
+    s = store.submission(sid)
+    assert s["status"] == "accepted" and s["read_note"] == "TestRef v2, Thm 1, p. 3"
+    # the publisher writes the note into docs/VERIFICATION.md in the same commit
+    origin, clone = repos
+    Publisher(store, clone, tmp_path / "www", build_cmd=["true"]).run_once()
+    assert store.submission(sid)["status"] == "published"
+    changed = git(origin, "show", "--name-only", "--format=", "main").split()
+    assert sorted(changed) == ["data/atlas.yaml", "docs/VERIFICATION.md"]
+    log = git(origin, "show", "main:docs/VERIFICATION.md")
+    assert "contribution #1" in log and "> TestRef v2, Thm 1, p. 3" in log and "`test_pi_4_0_of_s_3_2` (citation_checked)" in log
+
+
+def test_unverified_contribution_needs_no_statement(moderation):
+    base, store, m = moderation
+    sid = store.add_submission({"reference": "R", "description": "D"})
+    req(f"{base}/mod/s/{sid}/accept", {"yaml": CONTRIB, "csrf2": m.csrf(f"/mod/s/{sid}/accept")})
+    s = store.submission(sid)
+    assert s["status"] == "accepted" and s["read_note"] is None
+
+
+def test_mod_on_a_socket_file(tmp_path, store):
+    import http.client
+    import os
+    import socket
+    import stat
+    from service.httputil import BoundedUnixServer
+    path = tmp_path / "mod.sock"
+    path.write_text("stale")                     # a regular file is never removed
+    with pytest.raises(OSError):
+        BoundedUnixServer(str(path), modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)))
+    path.unlink()
+    srv = BoundedUnixServer(str(path), modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    assert stat.S_IMODE(os.stat(path).st_mode) == 0o660
+
+    class Conn(http.client.HTTPConnection):
+        def connect(self):
+            self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            self.sock.connect(str(path))
+    c = Conn("localhost")
+    c.request("GET", "/mod/")
+    r = c.getresponse()
+    assert r.status == 200 and b"Moderation" in r.read()
+    srv.shutdown()
+    srv.server_close()
+    srv2 = BoundedUnixServer(str(path), modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)))   # stale socket replaced
+    srv2.server_close()
+
+
+@pytest.mark.skipif(shutil.which("uv") is None, reason="needs uv")
+def test_server_requirements_match_the_lockfile():
+    """site/deploy-app.sh installs service/requirements.txt on the server; it must be uv.lock's."""
+    want = subprocess.run(["uv", "export", "--frozen", "--no-dev", "--no-emit-project", "--format",
+                           "requirements-txt", "--no-header"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    have = "".join(l for l in (ROOT / "service/requirements.txt").read_text().splitlines(keepends=True) if not l.startswith("#"))
+    assert have == want, "re-export service/requirements.txt (command in its first lines)"
+    assert "--hash=sha256:" in have

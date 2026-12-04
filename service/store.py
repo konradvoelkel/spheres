@@ -1,0 +1,235 @@
+"""SQLite state shared by the web, moderation and publisher processes (SPEC §14.5).
+
+Nothing personal is stored beyond what a submitter types in on purpose (name, e-mail: optional,
+never public, never sent to the Claude API). Votes keep only a hash of the browser's random token.
+IP addresses are never written; the rate limiter keeps them in memory for an hour.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import sqlite3
+import threading
+from pathlib import Path
+from typing import Any
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS submissions (
+  id INTEGER PRIMARY KEY,
+  created TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','accepted','published','rejected','failed')),
+  atlas TEXT, target TEXT, source TEXT, base TEXT, item TEXT,
+  reference TEXT NOT NULL, ref_id TEXT, description TEXT NOT NULL,
+  proposed_value TEXT, proposed_status TEXT, locator TEXT,
+  name TEXT, email TEXT,
+  decided_at TEXT, reason TEXT,
+  draft TEXT, draft_meta TEXT, draft_state TEXT,
+  final_yaml TEXT, applied TEXT, commit_sha TEXT, error TEXT
+);
+CREATE TABLE IF NOT EXISTS votes (
+  key TEXT NOT NULL, token TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('confirm','doubt')),
+  reason TEXT, created TEXT NOT NULL, updated TEXT NOT NULL,
+  resolved_at TEXT, resolution TEXT,
+  reason_public INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (key, token)
+);
+CREATE TABLE IF NOT EXISTS ledger (
+  id INTEGER PRIMARY KEY, day TEXT NOT NULL, created TEXT NOT NULL, submission INTEGER,
+  model TEXT, reserved REAL NOT NULL, dollars REAL, input_tokens INTEGER, output_tokens INTEGER,
+  cache_read INTEGER, cache_write INTEGER, web_searches INTEGER, web_fetches INTEGER,
+  settled INTEGER NOT NULL DEFAULT 0, note TEXT
+);
+"""
+
+# Columns added after the first version: a state directory from before gets them on start.
+MIGRATIONS = (
+    ("votes", "reason_public", "INTEGER NOT NULL DEFAULT 0"),
+    ("submissions", "read_note", "TEXT"),
+)
+
+PUBLIC_PENDING = ("id", "created", "status", "atlas", "target", "source", "base", "item", "reference", "ref_id")
+PUBLIC_DECIDED = PUBLIC_PENDING + ("description", "proposed_value", "proposed_status", "locator",
+                                   "decided_at", "reason", "applied", "commit_sha")
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def today() -> str:
+    return dt.datetime.now(dt.timezone.utc).date().isoformat()
+
+
+def token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode("ascii")).hexdigest()
+
+
+class Store:
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        self.lock = threading.Lock()
+        with self.connect() as c:
+            c.executescript(SCHEMA)
+            for table, col, decl in MIGRATIONS:
+                if col not in {r["name"] for r in c.execute(f"PRAGMA table_info({table})")}:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {decl}")
+
+    def connect(self) -> sqlite3.Connection:
+        c = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        c.row_factory = sqlite3.Row
+        c.execute("PRAGMA journal_mode=WAL")
+        c.execute("PRAGMA busy_timeout=10000")
+        return c
+
+    # ---- submissions -----------------------------------------------------------------
+    def add_submission(self, fields: dict[str, Any]) -> int:
+        cols = ["created", "status", *fields]
+        vals = [now(), "pending", *fields.values()]
+        with self.connect() as c:
+            cur = c.execute(f"INSERT INTO submissions ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", vals)
+            return int(cur.lastrowid)
+
+    def submission(self, sid: int) -> dict | None:
+        with self.connect() as c:
+            r = c.execute("SELECT * FROM submissions WHERE id = ?", (sid,)).fetchone()
+            return dict(r) if r else None
+
+    def submissions(self, status: str | None = None) -> list[dict]:
+        with self.connect() as c:
+            if status:
+                rows = c.execute("SELECT * FROM submissions WHERE status = ? ORDER BY id DESC", (status,)).fetchall()
+            else:
+                rows = c.execute("SELECT * FROM submissions ORDER BY id DESC").fetchall()
+            return [dict(r) for r in rows]
+
+    def public_submissions(self) -> list[dict]:
+        out = []
+        for s in self.submissions():
+            keys = PUBLIC_PENDING if s["status"] == "pending" else PUBLIC_DECIDED
+            row = {k: s[k] for k in keys}
+            if s["status"] in ("accepted", "published", "failed") and s.get("name"):
+                row["credit"] = s["name"]          # typed in for credit, shown once accepted
+            if row["status"] == "failed":
+                row["status"] = "accepted"        # publishing will be retried; not a public state of its own
+            for k in ("target", "source", "applied"):
+                if row.get(k):
+                    row[k] = json.loads(row[k])
+            out.append(row)
+        return out
+
+    def update_submission(self, sid: int, **fields: Any) -> None:
+        sets = ",".join(f"{k} = ?" for k in fields)
+        with self.connect() as c:
+            c.execute(f"UPDATE submissions SET {sets} WHERE id = ?", (*fields.values(), sid))
+
+    def decide(self, sid: int, status: str, reason: str | None, final_yaml: str | None = None) -> None:
+        assert status in ("accepted", "rejected")
+        self.update_submission(sid, status=status, reason=reason, final_yaml=final_yaml, decided_at=now(), error=None)
+
+    def purge_contacts(self, days: int = 180) -> int:
+        """E-mail addresses are for questions about a submission; they go once it is long decided
+        (privacy notice: six months after the decision)."""
+        cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).replace(microsecond=0).isoformat()
+        with self.connect() as c:
+            return c.execute("UPDATE submissions SET email = NULL WHERE email IS NOT NULL AND decided_at IS NOT NULL "
+                             "AND decided_at < ?", (cutoff,)).rowcount
+
+    def next_accepted(self) -> dict | None:
+        with self.connect() as c:
+            r = c.execute("SELECT * FROM submissions WHERE status = 'accepted' ORDER BY decided_at, id LIMIT 1").fetchone()
+            return dict(r) if r else None
+
+    # ---- votes -----------------------------------------------------------------------
+    def vote(self, key: str, token: str, kind: str | None, reason: str | None) -> dict:
+        """kind None withdraws this browser's vote. One vote per browser and statement."""
+        th = token_hash(token)
+        with self.lock, self.connect() as c:
+            if kind is None:
+                c.execute("DELETE FROM votes WHERE key = ? AND token = ?", (key, th))
+            else:
+                t = now()
+                c.execute("""INSERT INTO votes (key, token, kind, reason, created, updated) VALUES (?,?,?,?,?,?)
+                             ON CONFLICT(key, token) DO UPDATE SET kind = excluded.kind, reason = excluded.reason,
+                             updated = excluded.updated, resolved_at = NULL, resolution = NULL,
+                             reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END""",
+                          (key, th, kind, reason if kind == "doubt" else None, t, t))
+        return self.counts([key])[key]
+
+    def counts(self, keys: list[str]) -> dict[str, dict]:
+        out = {k: {"confirm": 0, "doubt": 0, "doubt_resolved": 0} for k in keys}
+        if not keys:
+            return out
+        with self.connect() as c:
+            q = f"SELECT key, kind, resolved_at IS NOT NULL AS res, COUNT(*) AS n FROM votes WHERE key IN ({','.join('?' * len(keys))}) GROUP BY key, kind, res"
+            for r in c.execute(q, keys):
+                if r["kind"] == "confirm":
+                    out[r["key"]]["confirm"] += r["n"]
+                elif r["res"]:
+                    out[r["key"]]["doubt_resolved"] += r["n"]
+                else:
+                    out[r["key"]]["doubt"] += r["n"]
+        return out
+
+    def vote_list(self, kind: str, moderation: bool = False) -> list[dict]:
+        """Public lists: no token, ever, and a doubt's reason only once a moderator has published
+        it (it is free text from anyone; hAInrich2 D4/D6). The moderation view gets every reason
+        and the row id to publish or hide it by."""
+        with self.connect() as c:
+            rows = c.execute("SELECT rowid AS id, key, kind, reason, reason_public, created, updated, resolved_at, resolution "
+                             "FROM votes WHERE kind = ? ORDER BY resolved_at IS NOT NULL, updated DESC", (kind,)).fetchall()
+        out = [dict(r) for r in rows]
+        if not moderation:
+            for r in out:
+                if not r.pop("reason_public"):
+                    r["reason"] = None
+                del r["id"]
+        return out
+
+    def set_reason_public(self, vote_id: int, public: bool) -> None:
+        with self.connect() as c:
+            c.execute("UPDATE votes SET reason_public = ? WHERE rowid = ?", (1 if public else 0, vote_id))
+
+    def resolve_doubts(self, key: str, resolution: str) -> int:
+        with self.connect() as c:
+            cur = c.execute("UPDATE votes SET resolved_at = ?, resolution = ? WHERE key = ? AND kind = 'doubt' AND resolved_at IS NULL",
+                            (now(), resolution, key))
+            return cur.rowcount
+
+    # ---- ledger ------------------------------------------------------------------------
+    def spent_today(self) -> float:
+        with self.connect() as c:
+            r = c.execute("SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
+                          (today(),)).fetchone()
+            return float(r[0])
+
+    def reserve(self, cap: float, amount: float, submission: int, model: str) -> int | None:
+        """Book the worst case before any money can flow; None if it would pass the daily cap.
+        Check and booking happen in one transaction, so two clicks cannot both slip under the cap."""
+        with self.lock, self.connect() as c:
+            c.execute("BEGIN IMMEDIATE")
+            try:
+                r = c.execute("SELECT COALESCE(SUM(CASE WHEN settled THEN dollars ELSE reserved END), 0) FROM ledger WHERE day = ?",
+                              (today(),)).fetchone()
+                if float(r[0]) + amount > cap:
+                    c.execute("ROLLBACK")
+                    return None
+                cur = c.execute("INSERT INTO ledger (day, created, submission, model, reserved) VALUES (?,?,?,?,?)",
+                                (today(), now(), submission, model, amount))
+                c.execute("COMMIT")
+                return int(cur.lastrowid)
+            except Exception:
+                c.execute("ROLLBACK")
+                raise
+
+    def settle(self, lid: int, dollars: float, usage: dict, note: str | None = None) -> None:
+        with self.connect() as c:
+            c.execute("""UPDATE ledger SET dollars = ?, settled = 1, input_tokens = ?, output_tokens = ?, cache_read = ?,
+                         cache_write = ?, web_searches = ?, web_fetches = ?, note = ? WHERE id = ?""",
+                      (dollars, usage.get("input_tokens"), usage.get("output_tokens"), usage.get("cache_read"),
+                       usage.get("cache_write"), usage.get("web_searches"), usage.get("web_fetches"), note, lid))
+
+    def ledger(self, days: int = 7) -> list[dict]:
+        with self.connect() as c:
+            return [dict(r) for r in c.execute("SELECT * FROM ledger ORDER BY id DESC LIMIT ?", (days * 50,))]

@@ -1,0 +1,429 @@
+"""The moderation app under /mod/ (SPEC §14.2). Caddy puts basic_auth in front of it; this process
+listens on 127.0.0.1 only. It is the only process with a way out (to api.anthropic.com).
+
+    uv run python -m service.mod --state DIR --repo /srv/spheres/repo [--port 4325 | --socket PATH] [--anthropic-key-file F]
+
+On the server it listens on a socket file only Caddy may open (--socket): on a port, every other local
+service could reach the moderation past basic auth.
+"""
+from __future__ import annotations
+
+import argparse
+import difflib
+import hashlib
+import hmac
+import io
+import json
+import re
+import secrets
+import sys
+import threading
+import urllib.parse
+from http.server import BaseHTTPRequestHandler
+from pathlib import Path
+
+from service import drafting
+from service.httputil import HANDLER_TIMEOUT, BodyTooLarge, BoundedServer, BoundedUnixServer, esc, page, parse_form, read_body, same_origin, send
+from service.store import Store, today
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from atlas import contrib  # noqa: E402
+from atlas.loader import yaml_rt  # noqa: E402
+
+HTML = "text/html; charset=utf-8"
+COLLECTION_OF = ("entries", "families", "tables", "rules", "map_rules", "references")
+
+
+def secret_of(state: Path) -> bytes:
+    f = state / "mod-secret"
+    if not f.exists():
+        f.write_text(secrets.token_hex(32), encoding="ascii")
+        f.chmod(0o600)
+    return f.read_text(encoding="ascii").strip().encode()
+
+
+def find_item(atlas_text: str, item_id: str) -> tuple[str, object] | None:
+    doc = yaml_rt().load(atlas_text)
+    for coll in COLLECTION_OF:
+        for it in doc.get(coll) or []:
+            if isinstance(it, dict) and it.get("id") == item_id:
+                return coll, it
+    return None
+
+
+def skeleton(s: dict, atlas_text: str) -> str:
+    """A starting point for the moderator when there is no Claude draft: the item the submitter
+    started from as a `replace`, else a new entry filled from the form."""
+    y = yaml_rt()
+    note = f"from submission #{s['id']}"
+    if s.get("item"):
+        found = find_item(atlas_text, s["item"])
+        if found:
+            coll, it = found
+            buf = io.StringIO()
+            y.dump({"changes": [{"action": "replace", "collection": coll, "item": it}]}, buf)
+            return f"# {note}: the item the submitter started from, to amend\n" + buf.getvalue()
+    tgt = json.loads(s["target"]) if s.get("target") else {}
+    src = json.loads(s["source"]) if s.get("source") else {}
+    flow = (lambda d: "{" + ", ".join(f"{k}: {v}" for k, v in d.items()) + "}")
+    val = (s.get("proposed_value") or "").replace("'", "''")
+    loc = (s.get("locator") or "TODO").replace("'", "''")
+    return f"""# {note}: fill in, then Validate
+changes:
+  - action: add
+    collection: entries
+    item:
+      id: TODO_new_id
+      atlas: {s.get('atlas') or 'TODO'}
+      title: TODO
+      target: {flow(tgt) if tgt else '{}'}
+      source: {flow(src) if src else '{}'}
+      base: {{id: {s.get('base') or 'TODO'}}}
+      level: TODO
+      group_kind: TODO
+      regime: TODO
+      status: {s.get('proposed_status') or 'TODO'}
+      value: {{latex: '{val}'}}
+      statement: TODO
+      techniques: []
+      citations:
+        - {{ref: TODO, locator: '{loc}'}}
+      verification: {{level: unverified, note: '{note}; not yet checked against the source'}}
+      lean: {{status: none}}
+      added: {today()}
+"""
+
+
+class Mod:
+    def __init__(self, store: Store, repo: Path, secret: bytes, client_factory, origin: str | None = None,
+                 cap: float = drafting.DAILY_CAP) -> None:
+        self.store, self.repo, self.secret = store, Path(repo), secret
+        self.client_factory, self.origin, self.cap = client_factory, origin, cap
+        self.threads: dict[int, threading.Thread] = {}
+        for s in store.submissions("pending"):        # a draft cannot survive a restart of this process
+            if s.get("draft_state") == "running":
+                store.update_submission(s["id"], draft_state="interrupted (the moderation process restarted)")
+
+    # -- helpers --------------------------------------------------------------------------
+    @property
+    def schema(self) -> Path:
+        return self.repo / "schema/atlas.schema.json"
+
+    def atlas_text(self) -> str:
+        return (self.repo / "data/atlas.yaml").read_text(encoding="utf-8")
+
+    def csrf(self, action: str) -> str:
+        return hmac.new(self.secret, action.encode(), hashlib.sha256).hexdigest()[:32]
+
+    def form(self, action: str, inner: str, label: str, cls: str = "") -> str:
+        return (f'<form method="post" action="{esc(action)}" class="modform {cls}">'
+                f'<input type="hidden" name="csrf" value="{self.csrf(action)}">{inner}'
+                f'<button type="submit">{esc(label)}</button></form>')
+
+    def check(self, h, action: str) -> dict | None:
+        if not same_origin(h, self.origin):
+            return None
+        try:
+            f = parse_form(read_body(h, 400_000))
+        except BodyTooLarge:
+            return None
+        if not hmac.compare_digest(f.get("csrf", ""), self.csrf(action)):
+            return None
+        return f
+
+    def out(self, h, title: str, body: str, status: int = 200, head: str = "") -> None:
+        nav = ('<nav class="modnav"><a href="/mod/">Queue</a> · <a href="/mod/doubts">Doubts</a> · '
+               '<a href="/mod/ledger">Claude ledger</a> · <a href="/submissions/">Public list</a></nav>')
+        send(h, status, page(title, nav + body, head=head), HTML)
+
+    def redirect(self, h, to: str) -> None:
+        send(h, 303, b"", HTML, {"Location": to})
+
+    # -- pages ----------------------------------------------------------------------------
+    def index(self, h) -> None:
+        rows = self.store.submissions()
+        groups: dict[str, list] = {}
+        for s in rows:
+            groups.setdefault(s["status"], []).append(s)
+        spent = self.store.spent_today()
+        body = [f"<h1>Moderation</h1><p>Claude drafts today: ${spent:.2f} of ${self.cap:.2f}.</p>"]
+        for st in ("pending", "failed", "accepted", "published", "rejected"):
+            items = groups.get(st, [])
+            body.append(f"<h2>{st.capitalize()} ({len(items)})</h2>")
+            if not items:
+                continue
+            body.append("<table class=\"modlist\"><tr><th>#</th><th>Received</th><th>Atlas · cell</th><th>Reference</th><th>Draft</th></tr>")
+            for s in items:
+                cell = " ".join(x for x in (s["atlas"], s["target"], s["source"]) if x)
+                body.append(f"<tr><td><a href=\"/mod/s/{s['id']}\">#{s['id']}</a></td><td>{esc(s['created'][:16])}</td>"
+                            f"<td>{esc(cell)}</td><td>{esc(s['reference'][:120])}</td><td>{esc(s['draft_state'] or '')}</td></tr>")
+            body.append("</table>")
+        self.out(h, "Moderation", "".join(body))
+
+    def detail(self, h, sid: int, yaml_text: str | None = None, result_html: str = "") -> None:
+        s = self.store.submission(sid)
+        if not s:
+            return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+        fields = ("status", "created", "atlas", "target", "source", "base", "item", "reference", "ref_id",
+                  "description", "proposed_value", "proposed_status", "locator", "name", "email",
+                  "decided_at", "reason", "commit_sha", "error")
+        dl = "".join(f"<dt>{k}</dt><dd>{esc(s[k])}</dd>" for k in fields if s.get(k))
+        draft = json.loads(s["draft"]) if s.get("draft") else None
+        meta = json.loads(s["draft_meta"]) if s.get("draft_meta") else {}
+        state = s.get("draft_state") or ""
+        head = '<meta http-equiv="refresh" content="5">' if state == "running" else ""
+        parts = [f"<h1>Submission #{sid}</h1><dl class=\"fields\">{dl}</dl>",
+                 "<p class=\"muted\">Name and e-mail are private. The public list shows the reference and cell now, "
+                 "the rest after the decision; a name, if given, is shown as credit once accepted.</p>"]
+        # Claude
+        parts.append("<h2>Claude draft</h2>")
+        if state == "running":
+            parts.append("<p>Claude is reading the source. This page reloads every 5 seconds.</p>")
+        else:
+            if state:
+                parts.append(f"<p>State: <strong>{esc(state)}</strong>"
+                             + (f" · {esc(meta.get('model'))} · ${meta.get('dollars', 0):.2f}"
+                                f" · {meta.get('web_fetches', 0)} fetches, {meta.get('web_searches', 0)} searches"
+                                + (" · served by the fallback model" if meta.get("fallback") else "") if meta.get("model") else "")
+                             + "</p>")
+            if draft and draft.get("notes"):
+                parts.append(f"<pre class=\"notes\">{esc(draft['notes'])}</pre>")
+            if meta.get("sources"):
+                parts.append("<p>Fetched: " + ", ".join(esc(u) for u in meta["sources"]) + "</p>")
+            if s["status"] == "pending":
+                left = self.cap - self.store.spent_today()
+                parts.append(self.form(f"/mod/s/{sid}/draft", "", "Draft with Claude" if not draft else "Draft again with Claude")
+                             + f"<p class=\"muted\">Sends the submission (not name or e-mail), the dataset, the schema and the "
+                               f"conventions to {drafting.MODEL}; it may fetch the cited paper. About $0.30–1.50; "
+                               f"${max(left, 0):.2f} left today.</p>")
+        # Edit / validate / decide
+        if s["status"] == "pending":
+            text = yaml_text if yaml_text is not None else (draft or {}).get("yaml") or skeleton(s, self.atlas_text())
+            parts.append("<h2 id=\"contribution\">Contribution</h2>" + result_html)
+            ta = f'<textarea name="yaml" rows="30" spellcheck="false" class="yaml">{esc(text)}</textarea>'
+            parts.append(f'<form method="post" class="modform" action="/mod/s/{sid}/validate#contribution">'
+                         f'<input type="hidden" name="csrf" value="{self.csrf(f"/mod/s/{sid}/validate")}">{ta}'
+                         '<fieldset class="readcheck"><legend>Verification above <code>unverified</code></legend>'
+                         '<p class="muted">Only needed if an item in the YAML says <code>citation_checked</code> or '
+                         '<code>expert_reviewed</code> (the one rule of CLAUDE.md). The note goes into docs/VERIFICATION.md '
+                         'with the commit.</p>'
+                         '<label><input type="checkbox" name="read_locator" value="yes"> I read each cited statement at its '
+                         'locator in the source, for every item marked above <code>unverified</code>.</label>'
+                         '<label>What was read (source version, theorem/table, pages)<textarea name="read_note" rows="3"></textarea></label>'
+                         '</fieldset>'
+                         f'<div class="buttons"><button type="submit">Validate</button>'
+                         f'<button type="submit" formaction="/mod/s/{sid}/accept#contribution" name="csrf2" value="{self.csrf(f"/mod/s/{sid}/accept")}">'
+                         f'Validate and accept</button></div></form>')
+            parts.append("<h2>Reject</h2>" + self.form(f"/mod/s/{sid}/reject",
+                         '<label>Public reason<textarea name="reason" rows="3" required></textarea></label>', "Reject"))
+        elif s.get("final_yaml"):
+            parts.append(f"<h2>Accepted contribution</h2><pre class=\"yaml\">{esc(s['final_yaml'])}</pre>")
+        if s["status"] == "failed":
+            parts.append(self.form(f"/mod/s/{sid}/retry", "", "Retry publishing"))
+        self.out(h, f"Submission #{sid}", "".join(parts), head=head)
+
+    def validate(self, text: str) -> tuple[bool, str, contrib.Result | None]:
+        before = self.atlas_text()
+        try:
+            r = contrib.apply(before, text, self.schema)
+        except contrib.ContributionError as ex:
+            return False, f"<div class=\"finding error\">Cannot apply: {esc(ex)}</div>", None
+        rows = "".join(f"<li class=\"{esc(f['severity'])}\"><code>{esc(f['code'])}</code> line {f['line']} "
+                       f"{esc(f['path'])}: {esc(f['message'])}</li>" for f in r.findings)
+        diff = "".join(difflib.unified_diff(before.splitlines(True), r.text.splitlines(True),
+                                            "data/atlas.yaml", "data/atlas.yaml (after)", n=2))
+        verdict = ("<p class=\"ok\">Valid: no errors.</p>" if r.ok else
+                   f"<p class=\"error\">{len(r.errors)} error(s): not accepted.</p>")
+        applied = ", ".join(f"{a} {c}/{i}" for a, c, i in r.applied)
+        html_ = (f"<div class=\"result\">{verdict}<p>Changes: {esc(applied)}</p>"
+                 + (f"<ul class=\"findings\">{rows}</ul>" if rows else "")
+                 + f"<details open><summary>Diff</summary><pre class=\"diff\">{esc(diff[:200_000])}</pre></details></div>")
+        return r.ok, html_, r
+
+    # -- actions ----------------------------------------------------------------------------
+    def post(self, h, path: str) -> None:
+        m = re.fullmatch(r"/mod/s/(\d+)/(draft|validate|accept|reject|retry)", path)
+        if m:
+            sid, act = int(m.group(1)), m.group(2)
+            s = self.store.submission(sid)
+            if not s:
+                return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+            if act == "accept":
+                # the accept button submits the validate form with a second token
+                f = self.check_accept(h, sid)
+            else:
+                f = self.check(h, path)
+            if f is None:
+                return self.out(h, "Refused", "<h1>Refused</h1><p>Stale or foreign form.</p>", 403)
+            return getattr(self, "do_" + act)(h, s, f)
+        if path == "/mod/doubts/reason":
+            f = self.check(h, path)
+            if f is None:
+                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
+            if (f.get("id") or "").isdigit():
+                self.store.set_reason_public(int(f["id"]), f.get("public") == "1")
+            return self.redirect(h, "/mod/doubts")
+        if path == "/mod/doubts/resolve":
+            f = self.check(h, path)
+            if f is None:
+                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
+            res = (f.get("resolution") or "").strip()
+            if f.get("key") and res:
+                self.store.resolve_doubts(f["key"], res[:2000])
+            return self.redirect(h, "/mod/doubts")
+        return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+
+    def check_accept(self, h, sid: int) -> dict | None:
+        if not same_origin(h, self.origin):
+            return None
+        try:
+            f = parse_form(read_body(h, 400_000))
+        except BodyTooLarge:
+            return None
+        if not hmac.compare_digest(f.get("csrf2", ""), self.csrf(f"/mod/s/{sid}/accept")):
+            return None
+        return f
+
+    def do_draft(self, h, s, f) -> None:
+        sid = s["id"]
+        t = self.threads.get(sid)
+        if s["status"] != "pending" or (t and t.is_alive()) or s.get("draft_state") == "running":
+            return self.redirect(h, f"/mod/s/{sid}")
+        t = threading.Thread(target=drafting.run, args=(self.store, sid, self.repo, self.client_factory, self.cap), daemon=True)
+        self.threads[sid] = t
+        self.store.update_submission(sid, draft_state="running")
+        t.start()
+        return self.redirect(h, f"/mod/s/{sid}")
+
+    def do_validate(self, h, s, f) -> None:
+        _, html_, _ = self.validate(f.get("yaml", ""))
+        return self.detail(h, s["id"], f.get("yaml", ""), html_)
+
+    def do_accept(self, h, s, f) -> None:
+        if s["status"] != "pending":
+            return self.redirect(h, f"/mod/s/{s['id']}")
+        ok, html_, r = self.validate(f.get("yaml", ""))
+        if not ok:
+            return self.detail(h, s["id"], f.get("yaml", ""), html_)
+        raised = contrib.verified_items(f["yaml"])
+        note = (f.get("read_note") or "").strip()
+        if raised and (f.get("read_locator") != "yes" or not note):
+            msg = ("<div class=\"result\"><p class=\"error\">Not accepted: "
+                   + esc(", ".join(f"{i} ({lvl})" for i, lvl in raised))
+                   + " would be marked above <code>unverified</code>. Tick that you read each cited statement at its "
+                     "locator and say what was read, or set the items to <code>unverified</code>.</p></div>")
+            return self.detail(h, s["id"], f.get("yaml", ""), msg + html_)
+        self.store.decide(s["id"], "accepted", None, f["yaml"])
+        self.store.update_submission(s["id"], applied=json.dumps(r.applied), read_note=note[:4000] if raised else None)
+        return self.redirect(h, f"/mod/s/{s['id']}")
+
+    def do_reject(self, h, s, f) -> None:
+        reason = (f.get("reason") or "").strip()
+        if s["status"] == "pending" and reason:
+            self.store.decide(s["id"], "rejected", reason[:2000])
+        return self.redirect(h, f"/mod/s/{s['id']}")
+
+    def do_retry(self, h, s, f) -> None:
+        if s["status"] == "failed":
+            self.store.update_submission(s["id"], status="accepted", error=None)
+        return self.redirect(h, f"/mod/s/{s['id']}")
+
+    def doubts(self, h) -> None:
+        open_: dict[str, list] = {}
+        done = []
+        for v in self.store.vote_list("doubt", moderation=True):
+            (done if v["resolved_at"] else open_.setdefault(v["key"], [])).append(v)
+        parts = ["<h1>Doubts</h1><p>Open doubts by statement. A reason is free text from anyone: it stays private until "
+                 "you publish it. Resolve a statement's doubts once they are cleared (the item fixed, or the source re-read); "
+                 "the resolution is public on the doubts page.</p>"]
+
+        def reason_row(v) -> str:
+            if not v["reason"]:
+                return f"<li>{esc(v['updated'][:10])}: (no reason given)</li>"
+            flip = "Hide reason" if v["reason_public"] else "Publish reason"
+            state = "public" if v["reason_public"] else "private"
+            return (f"<li>{esc(v['updated'][:10])} <span class=\"badge\">{state}</span> {esc(v['reason'])}"
+                    + self.form("/mod/doubts/reason", f'<input type="hidden" name="id" value="{v["id"]}">'
+                                f'<input type="hidden" name="public" value="{0 if v["reason_public"] else 1}">', flip, "inline")
+                    + "</li>")
+        for key, vs in sorted(open_.items(), key=lambda kv: -len(kv[1])):
+            parts.append(f"<h3><code>{esc(key)}</code> · {len(vs)}</h3><ul>{''.join(reason_row(v) for v in vs)}</ul>"
+                         + self.form("/mod/doubts/resolve", f'<input type="hidden" name="key" value="{esc(key)}">'
+                                     '<label>Resolution (public)<textarea name="resolution" rows="2" required></textarea></label>',
+                                     "Resolve these doubts"))
+        if not open_:
+            parts.append("<p>No open doubts.</p>")
+        parts.append(f"<h2>Resolved ({len(done)})</h2><ul>" + "".join(
+            f"<li><code>{esc(v['key'])}</code> {esc(v['resolved_at'][:10])}: {esc(v['resolution'])}"
+            + (f" <span class=\"muted\">(reason, {'public' if v['reason_public'] else 'private'}: {esc(v['reason'])})</span>" if v["reason"] else "")
+            + "</li>" for v in done) + "</ul>")
+        self.out(h, "Doubts", "".join(parts))
+
+    def ledger(self, h) -> None:
+        rows = self.store.ledger()
+        t = "".join(f"<tr><td>{esc(r['created'][:16])}</td><td>#{r['submission']}</td><td>{esc(r['model'])}</td>"
+                    f"<td>{'$%.2f' % r['dollars'] if r['settled'] else 'booked $%.2f' % r['reserved']}</td>"
+                    f"<td>{r['input_tokens'] or 0}/{r['cache_read'] or 0}/{r['cache_write'] or 0}/{r['output_tokens'] or 0}</td>"
+                    f"<td>{r['web_fetches'] or 0}/{r['web_searches'] or 0}</td><td>{esc(r['note'] or '')}</td></tr>" for r in rows)
+        self.out(h, "Claude ledger", f"<h1>Claude ledger</h1><p>Today ${self.store.spent_today():.2f} of ${self.cap:.2f} (hard cap, UTC day).</p>"
+                 "<table class=\"modlist\"><tr><th>When</th><th>Submission</th><th>Model</th><th>Cost</th>"
+                 f"<th>Tokens in/cache read/cache write/out</th><th>Fetches/searches</th><th>Note</th></tr>{t}</table>")
+
+    def get(self, h, path: str) -> None:
+        if path in ("/mod", "/mod/"):
+            return self.index(h)
+        m = re.fullmatch(r"/mod/s/(\d+)", path)
+        if m:
+            return self.detail(h, int(m.group(1)))
+        if path == "/mod/doubts":
+            return self.doubts(h)
+        if path == "/mod/ledger":
+            return self.ledger(h)
+        return self.out(h, "Not found", "<h1>Not found</h1>", 404)
+
+
+def make_handler(mod: Mod):
+    class Handler(BaseHTTPRequestHandler):
+        timeout = HANDLER_TIMEOUT
+
+        def version_string(self) -> str:
+            return "spheres"
+
+        def log_message(self, *args) -> None:
+            pass
+
+        def do_GET(self) -> None:
+            return mod.get(self, urllib.parse.urlsplit(self.path).path)
+
+        def do_POST(self) -> None:
+            return mod.post(self, urllib.parse.urlsplit(self.path).path)
+    return Handler
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--state", type=Path, required=True)
+    ap.add_argument("--repo", type=Path, required=True, help="the publisher's clone; read-only here")
+    ap.add_argument("--port", type=int, default=4325)
+    ap.add_argument("--socket", type=Path, default=None, help="a socket file instead of the port (on the server)")
+    ap.add_argument("--origin", default=None)
+    ap.add_argument("--anthropic-key-file", type=Path, default=None)
+    ap.add_argument("--cap", type=float, default=drafting.DAILY_CAP)
+    args = ap.parse_args(argv)
+    args.state.mkdir(parents=True, exist_ok=True)
+    mod = Mod(Store(args.state / "spheres.db"), args.repo, secret_of(args.state),
+              drafting.anthropic_client_factory(args.anthropic_key_file), args.origin, args.cap)
+    if args.socket:
+        srv = BoundedUnixServer(str(args.socket), make_handler(mod), at_once=8)
+    else:
+        srv = BoundedServer(("127.0.0.1", args.port), make_handler(mod), at_once=8)
+    print(f"spheres mod on {args.socket or f'127.0.0.1:{args.port}'}", file=sys.stderr)
+    srv.serve_forever()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -80,3 +80,68 @@ test("every page in the sitemap is HTML with one h1", async ({ request, baseURL 
     expect(((await r.text()).match(/<h1[ >]/g) || []).length, p).toBe(1);
   }
 });
+
+// ---------- write path (SPEC §14); local dev server only ----------
+const LIVE = !!process.env.SMOKE_BASE_URL;
+
+test("add information: prefilled from a cell, submitted, listed without its description", async ({ page, baseURL }) => {
+  test.skip(LIVE, "never submit to a live site");
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-unstable/?base=C&level=sections");
+  await page.locator('#grid button.cell[aria-label*="a = 6, b = 4"]').click();
+  await page.locator("#drawer a", { hasText: "Add information" }).click();
+  await expect(page).toHaveURL(/\/contribute\/\?/);
+  await expect(page.locator("#f-atlas")).toHaveValue("motivic_unstable");
+  await expect(page.locator("#f-base")).toHaveValue("C");
+  await expect(page.locator("#f-source")).toHaveValue("a=6,b=4");
+  await expect(page.locator("#started-from")).toBeVisible();
+  await page.selectOption("#f-atlas", "classical_unstable");               // the reader may switch atlas
+  await expect(page.locator("#keys-hint")).toContainText("indices n");
+  await page.fill("#f-reference", "Toda, Composition methods, 1962");
+  await page.fill("#f-description", "e2e: the classical group, for comparison");
+  await page.check('input[name="consent"]');
+  await page.click('button[type="submit"]');
+  await expect(page.locator("h1")).toHaveText("Thank you");
+  await page.goto("/submissions/");
+  const sub = page.locator("ol.submissions > li").first();
+  await expect(sub).toContainText("Toda, Composition methods");
+  await expect(sub).toContainText("pending");
+  await expect(sub).not.toContainText("e2e: the classical group");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
+test("expert votes: one per browser, switchable, listed", async ({ page, baseURL }) => {
+  test.skip(LIVE, "never vote on a live site");
+  const w = watch(page, baseURL);
+  await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
+  const box = page.locator(".actions .votes").first();
+  const confirm = box.locator("button.vote.confirm");
+  await expect(confirm).toHaveText("✓ confirm 0");
+  // privacy notice: nothing is stored in the browser before the first vote (assess's storage test)
+  const stored = () => page.evaluate(() => ({ local: { ...localStorage }, session: sessionStorage.length, cookies: document.cookie }));
+  expect(await stored()).toEqual({ local: {}, session: 0, cookies: "" });
+  await confirm.click();
+  await expect(confirm).toHaveText("✓ confirm 1");
+  await expect(confirm).toHaveAttribute("aria-pressed", "true");
+  const after = await stored();
+  expect(Object.keys(after.local).sort()).toEqual(["spheres-token", "spheres-votes"]);
+  expect(after.local["spheres-token"]).toMatch(/^[0-9a-f]{32}$/);
+  expect(after.cookies).toBe("");
+  await box.locator("button.vote.doubt").click();
+  await box.locator("textarea").fill("e2e doubt");
+  await box.locator("button", { hasText: "Send doubt" }).click();
+  await expect(box.locator("button.vote.doubt")).toHaveText("⚑ doubt 1");
+  await expect(confirm).toHaveText("✓ confirm 0");
+  await page.reload();
+  await expect(page.locator(".actions .votes button.vote.doubt").first()).toHaveAttribute("aria-pressed", "true");
+  await page.goto("/votes/doubts/");
+  await expect(page.locator("#votelist")).toContainText("1 open");
+  await expect(page.locator("#votelist")).not.toContainText("e2e doubt");     // private until a moderator publishes it
+  await page.goto("/mod/doubts");
+  await page.locator("form.modform.inline button", { hasText: "Publish reason" }).click();
+  await page.goto("/votes/doubts/");
+  await expect(page.locator("#votelist")).toContainText("e2e doubt");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
