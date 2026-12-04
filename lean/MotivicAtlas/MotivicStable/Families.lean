@@ -41,6 +41,16 @@ theorem rso_first_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hchar :
   sorry
 -- ATLAS-STUB-END: rso_first_stem_vanishing
 
+-- ATLAS-STUB-BEGIN: or_eta_periodic_witt  sha256:92d08893454471a4
+/-- Atlas family `or_eta_periodic_witt`: Witt groups in the η-periodic range, Milnor–Witt stems $\equiv0,3\pmod4$.
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: finite_cd_level_4).
+Value: W. See https://spheres.konradvoelkel.com/motivic-stable/f/or_eta_periodic_witt/ -/
+theorem or_eta_periodic_witt (k : Type*) [Field k] [CharZero k] (hcd : FiniteCdLevelFour k) (m w : ℤ) (h : m ≥ 0 ∧ (m % 4 = 0 ∨ m % 4 = 3) ∧ w ≥ (3 * m) + 5 ∧ w ≥ 4 * m) :
+    Nonempty ((StablePi k (m + w) w).sections ≃+ (WittSheaf k).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: or_eta_periodic_witt
+
 -- ATLAS-STUB-BEGIN: rondigs_char2_zero_line  sha256:2a194e84311df30a
 /-- Atlas family `rondigs_char2_zero_line`: Morel's zero line in characteristic $2$.
 Status proved; verification citation_checked; base field k of characteristic 2 (requires: none).

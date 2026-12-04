@@ -129,6 +129,7 @@ vocabularies:
     - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
     - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
     - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite]}
+    - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -807,6 +808,19 @@ references:
     volume: '189'
     arxiv: '1604.00365'
     note: Read as arXiv v2 (14 Aug 2018).
+  - id: OrmsbyRondigs2020
+    type: article
+    authors: [Kyle Ormsby, Oliver Röndigs]
+    title: The homotopy groups of the η-periodic motivic sphere spectrum
+    year: 2020
+    venue: Pacific Journal of Mathematics
+    volume: '306'
+    pages: 679–697
+    arxiv: '1906.11670'
+    doi: 10.2140/pjm.2020.306.679
+    note: >-
+      Read as arXiv v2 (24 Sep 2019); journal data from the arXiv record. Its $\pi_{m+n\alpha}$ is the atlas's
+      $\pi_{m+n,n}$ (as in Ormsby–Röndigs–Østvær).
   - id: OrmsbyRondigsOstvaer2017
     type: preprint
     authors: [Kyle Ormsby, Oliver Röndigs, Paul Arne Østvær]
@@ -1410,6 +1424,39 @@ families:
         The theorem writes the kernel as K^M_{⋆+2}/12; its proof identifies π_{1+(⋆)}(1_F[1/2]) with π_{0+(⋆−2)}HZ_F/3,
         which is K^M_{2−n}/3 in weight n, as in the atlas's other first-stem families. That reading of the index is
         the atlas's.
+    added: '2026-12-04'
+  - id: or_eta_periodic_witt
+    atlas: motivic_stable
+    title: Witt groups in the η-periodic range, Milnor–Witt stems $\equiv0,3\pmod4$
+    params: [m, w]
+    where: m >= 0 and (m % 4 == 0 or m % 4 == 3) and w >= 3*m + 5 and w >= 4*m
+    source: {s: m + w, w: w}
+    base: {id: char0_field, requires: [finite_cd_level_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      For a field $k$ of characteristic $0$ of finite cohomological dimension in which $-1$ is a sum of four squares,
+      $\pi_{m+w,w}(\mathbb{1}_k)\cong\pi_{m+w,w}(\eta^{-1}\mathbb{1}_k)\cong W(k)$ for $m\geq0$, $m\equiv0,3\pmod4$ and
+      $w\geq\max\{3m+5,4m\}$: a bi-infinite range of the motivic stable stems. In the same range the groups with
+      $m\equiv1,2\pmod4$ vanish; the atlas records that vanishing by the wider rule `oro_vanishing_nonreal`.
+    sketch: >-
+      The $\eta$-periodic stems are $W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$ with $|\sigma|=3+4\alpha$, $|\mu|=4+5\alpha$,
+      so $W(k)$ in Milnor–Witt stems $\equiv0,3\pmod4$, $m\geq0$; the comparison with the sphere holds above the line.
+      For $m=0$ this agrees with Morel's $\pi_{w,w}=W(k)$, $w>0$.
+    techniques: [{id: slice_spectral_sequence, role: primary}]
+    citations:
+      - {ref: OrmsbyRondigs2020, locator: 'Corollary 4.9 (v2, p. 12)'}
+      - {ref: OrmsbyRondigs2020, locator: 'Main Theorem (= Theorem 4.8) (v2, p. 2)', note: 'W(k) if m ≥ 0 and m ≡ 0 or 3 (mod 4), 0 otherwise'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Corollary 4.9 states the range as n ≥ max{3m+5, 4m} (the introduction writes 2n ≥ max); the atlas records the
+        Corollary's narrower range, and m ≥ 0 from the Main Theorem. Characteristic 0 only: the comparison it rests on (ORØ Theorem 5.5) inverts the characteristic.
     added: '2026-12-04'
   - id: rso_first_stem
     atlas: motivic_stable

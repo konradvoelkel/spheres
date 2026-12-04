@@ -104,6 +104,9 @@ axiom GWSheaf (k : Type u) [Field k] (j n : ℤ) : AbSheaf k
 /-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
 axiom PiF0KQ (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
 
+/-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`. -/
+axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
+
 /-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
 axiom GWtilde (k : Type u) [Field k] : Type
 
