@@ -979,7 +979,8 @@ const problems = [];
 for (const f of files.filter((x) => x.endsWith(".html"))) {
   const html = readFileSync(f, "utf8");
   if (/__[A-Z_]+__|\{\{\w+\}\}/.test(html)) problems.push(`${relative(OUT, f)}: unfilled placeholder`);
-  if (/&lt;\/?(br|p|a|em|strong|code|div|span|ul|li)\b/.test(html)) problems.push(`${relative(OUT, f)}: escaped HTML tag visible as text`);
+  // TeX sources in KaTeX annotations may contain "a<p" (escaped as a&lt;p): not a tag shown as text
+  if (/&lt;\/?(br|p|a|em|strong|code|div|span|ul|li)\b/.test(html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, ""))) problems.push(`${relative(OUT, f)}: escaped HTML tag visible as text`);
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     const t = m[1];
     const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
