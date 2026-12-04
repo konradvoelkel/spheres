@@ -15,7 +15,7 @@
 | `scripts/apply_contribution.py` | apply a contribution to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
 | `lean/` | Core placeholders, 4 stubs (motivic unstable), mathlib `v4.36.0` | `lake build`; axiom audit consistent |
 | `site/deploy-app.sh` | delivers the service code and its dependencies, restarts the three units | dry run against an unreachable host only; never run against the server |
-| deploy | live as staging at spheres.konradvoelkel.com since 2026-12-04; `9c2666a` (console, first campaign values, technique summaries, wider tables, every cell clickable) since 2026-12-04 (night), built without the write path (`SPHERES_WRITE=0`) | live smoke 2026-12-04 after `9c2666a`: 7 passed, the 2 write-path tests skip on a live origin |
+| deploy | live as staging at spheres.konradvoelkel.com since 2026-12-04; `8c62640` (console, first campaign values, technique summaries, wider tables, every cell clickable, numerology notes) since 2026-12-04 (night), built without the write path (`SPHERES_WRITE=0`) | live smoke 2026-12-04 after `8c62640`: 8 passed (incl. the stem-19 notes), the 2 write-path tests skip on a live origin |
 | server | role `spheres` with the write path applied (server `a648f05`, `6ac327b`), switch `spheres_write` off: `make site` changed nothing | `make check`, `make dry`/`make site TAGS=spheres` changed=0 |
 
 ## Not done / not checked
