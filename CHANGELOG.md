@@ -9,6 +9,11 @@
 - Röndigs, *Remarks on motivic Moore spectra* (arXiv 1910.00834v1): entries $\pi_{1,0}(\mathbb{1})=\KM_2/24\oplus\mathbb{Z}/2\oplus\KM_1/2$ (as abelian groups) and $\pi_{2,1}(\mathbb{1})=\mathbb{Z}/2\oplus\KM_1/24$, the second stem $\pi_{w+2,w}=\KM_{4-w}/2$ for $w=2,3$ and $0$ for $w\geq5$ (Theorem 2.5, (2.3), Theorem 2.7, Proposition 4.1), characteristic 0; a second citation on $\pi_{6,4}$; citation-checked.
 - Toda, *Composition Methods in Homotopy Groups of Spheres* (Annals of Math. Studies 49, 1962), Chapter XIV, read on the page images: new table `toda_1962_unstable_tables` with 222 values $\pi_{n+k}(S^n)$, $k\leq19$, $n\leq20$ (Tables I–III, pp. 186–188); Toda added as the original source of `toda_unstable_table` (all 49 overlapping cells agree with Hatcher) and of `toda_stable_stems`, whose cells now carry Toda's generators (p. 189). The display window of the classical unstable atlas grows to $n\leq20$, $k\leq19$ so that the whole table is shown.
 - Morel, *On the motivic $\pi_0$ of the sphere spectrum* (in Axiomatic, Enriched and Motivic Homotopy Theory, Kluwer 2004, pp. 219–260), read as a scan: cited as the earlier statement of $\pi_{0,0}(\mathbb{1})\cong\mathrm{GW}(k)$ and $\pi_{w,w}(\mathbb{1})\cong\KMW_{-w}(k)$ on `morel_stable_zero_line` (Theorems 1.1.3, 6.2.1, 6.2.2), and new family `morel_stable_zero_line_sheaf`, the same line as sheaves (Corollary 6.4.1).
+- Asok–Fasel–Williams, *Motivic spheres and the image of the Suslin–Hurewicz map* (Invent. Math. 2020, arXiv 1804.05030v2):
+  $\pi_4((\mathbb{P}^1)^{\wedge3})\cong\KM_5/24\mathbin{.}\GWsh^3_4$ in characteristic $\neq2,3$ (supersedes `pi_4_0_of_s_6_3`),
+  $\pi_{9,5}=\mathbb{Z}/24$ and $\pi_{10,6}=0$ there, the family $\KM_{n+2}/24\subset\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$ for $n\geq4$,
+  and two real-realization map rules (surjectivity on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$ and on $\pi_3(\mathbb{A}^3\smallsetminus0)$),
+  with the real realization of the Brouwer degree and of $\eta$ now recorded on two existing entries.
 
 ## 2026-12-04 (night) — Lean for every item (SPEC §15, M8)
 

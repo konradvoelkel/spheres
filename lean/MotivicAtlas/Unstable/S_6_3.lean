@@ -22,4 +22,37 @@ theorem pi_4_0_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar
   sorry
 -- ATLAS-STUB-END: pi_4_0_of_s_6_3
 
+-- ATLAS-STUB-BEGIN: afw_pi_10_6_of_s_6_3  sha256:af0d10126464dab2
+/-- Atlas `afw_pi_10_6_of_s_6_3`: A vanishing sheaf of $(\mathbb{P}^1)^{\wedge3}$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Value: 0. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_10_6_of_s_6_3/ -/
+theorem afw_pi_10_6_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 10 6) (ZeroSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_pi_10_6_of_s_6_3
+
+-- ATLAS-STUB-BEGIN: afw_pi_4_0_of_s_6_3  sha256:40e1ff266a76d3d2
+/-- Atlas `afw_pi_4_0_of_s_6_3`: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
+Value: K^M_5/24 . GW^3_4. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_4_0_of_s_6_3/ -/
+theorem afw_pi_4_0_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) :
+    AbSheaf.IsExtension (AbSheaf.modN (KM k 5) 24) (UnstablePi k (MotSphere k 6 3) 4 0) (GWSheaf k 3 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_pi_4_0_of_s_6_3
+
+-- ATLAS-STUB-BEGIN: afw_pi_9_5_of_s_6_3  sha256:4eb0464ea26d8e76
+/-- Atlas `afw_pi_9_5_of_s_6_3`: $\pi_{9,5}$ of $(\mathbb{P}^1)^{\wedge3}$.
+Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
+Value: Z/24. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_9_5_of_s_6_3/ -/
+theorem afw_pi_9_5_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 6 3) 9 5) (AbSheaf.const k (ZMod 24)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_pi_9_5_of_s_6_3
+
 end MotivicAtlas.Unstable

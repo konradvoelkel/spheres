@@ -63,6 +63,7 @@ REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",
     "char_ne_2": "(hchar : ringChar k ≠ 2)",
+    "char_ne_3": "(hchar3 : ringChar k ≠ 3)",
     "char_0": "[CharZero k]",
     "nonreal": "(hnonreal : ¬ IsFormallyReal k)",
     "finite_cd_level_4": "(hcd : FiniteCdLevelFour k)",

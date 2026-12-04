@@ -51,4 +51,24 @@ theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0
   sorry
 -- ATLAS-STUB-END: freudenthal_iso
 
+-- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:18369890682f67af
+/-- Atlas map rule `afw_real_a3_minus_0`: surjective for real_unstable.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem afw_real_a3_minus_0 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a - b = 3 ∧ b ≤ 4) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_real_a3_minus_0
+
+-- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:e39749da6696df1e
+/-- Atlas map rule `afw_real_mw_line`: surjective for real_unstable.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a - b = q - 1 ∧ b ≥ 1 ∧ b ≤ q) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afw_real_mw_line
+
 end MotivicAtlas.Maps
