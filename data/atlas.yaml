@@ -10384,6 +10384,7 @@ notes:
       by: claude
       date: '2026-12-04'
       note: The values of β_k and the identity a_n = 2·den(β_{2n}/2n), checked against Hatcher's table for n ≤ 6, are the atlas's arithmetic.
+    discovered: 1966
   - id: zeta_values_and_j
     kind: numerology
     title: The zeta function at negative odd integers
@@ -10406,6 +10407,7 @@ notes:
       by: claude
       date: '2026-12-04'
       note: Euler's formula ζ(1−2n) = −β_{2n}/2n is standard but was not read at a locator; Baez's slides give only the case n = 1.
+    discovered: 1966
   - id: framed_manifolds_and_lie_groups
     kind: interpretation
     title: Framed manifolds, and Lie groups as generators
@@ -10431,6 +10433,7 @@ notes:
       level: citation_checked
       by: claude
       date: '2026-12-04'
+    discovered: 1950
   - id: k3_and_twenty_four
     kind: interpretation
     title: Why 24 times $\nu$ is zero — the K3 surface
@@ -10477,6 +10480,7 @@ notes:
       by: claude
       date: '2026-12-04'
       note: Mondal's Theorem 5.2 is misstated (it says "null cobordant"); its proof shows the torus has Arf invariant 1, as used here. Mondal is expository and revisits Pontryagin; Pontryagin's own papers were not read.
+    discovered: 1950
   - id: exotic_spheres_and_zeta
     kind: interpretation
     title: Exotic spheres — the numerators
@@ -10604,8 +10608,8 @@ notes:
         and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
         without $[1/\eta]$), not read.
   - id: beyond_eta_completed_stems
-    kind: interpretation
-    title: Beyond the atlas — stems completed at ℓ and η
+    kind: beyond
+    title: Stems completed at ℓ and η
     text: >-
       The motivic Adams spectral sequence at a prime $\ell$ computes the sphere completed at $\ell$ and $\eta$,
       $\operatorname{holim}\mathbb{1}/(\ell^n,\eta^n)$ (Hu, Kriz and Ormsby). For $\ell=2$ over fields with
@@ -10642,8 +10646,8 @@ notes:
         Kylling–Wilson's $\pi_{-n,-n}$, $n<0$, is the atlas's $(s,w)=(w,w)$, $w>0$. The sentence on what the atlas admits,
         and the example cells, are the atlas's.
   - id: beyond_eta_periodic_stems
-    kind: interpretation
-    title: Beyond the atlas — the η-periodic stems over every field
+    kind: beyond
+    title: The η-periodic stems over every field
     text: >-
       The note `eta_inverted_sphere` describes Milnor–Witt stems 0 to 2 of $\mathbb{1}[\eta^{-1}]$. Bachmann and Hopkins
       compute every stem over every field $k$ of characteristic $\neq2$. Localized at 2, $\mathbb{1}[\eta^{-1}]$ is the
@@ -10675,8 +10679,8 @@ notes:
         paraphrase of Bachmann–Hopkins p. 3, and the pointer to `or_eta_periodic_witt` are the atlas's. Depends on the note
         `eta_inverted_sphere` (G-06).
   - id: beyond_k1_local_sphere
-    kind: interpretation
-    title: Beyond the atlas — a motivic K(1)-local sphere
+    kind: beyond
+    title: A motivic K(1)-local sphere
     text: >-
       Classically, the K(1)-local sphere at 2 is the fibre of $\psi^3-1$ on 2-completed real K-theory, and it sees the image
       of J. Balderrama, Ormsby and Quigley prove the motivic analogue over every base scheme containing $1/2$: the
@@ -10701,8 +10705,8 @@ notes:
         and Kong–Quigley are named as Remark 1.1 cites them, not read. The comparison with the $\eta$-periodic resolution
         is made in the paper's introduction (p. 1, quoting Bachmann–Hopkins); the example cells are the atlas's.
   - id: beyond_number_rings_localized
-    kind: interpretation
-    title: Beyond the atlas — the sphere over $\mathbb{Z}[1/2]$, localized at 2
+    kind: beyond
+    title: The sphere over $\mathbb{Z}[1/2]$, localized at 2
     text: >-
       Bachmann and Østvær assemble the 2-completed stable invariants of $\mathbb{Z}[1/2]$ from those of $\mathbb{R}$,
       $\mathbb{F}_3$ and $\mathbb{C}$: for every cellular motivic spectrum, the 2-completed sections over $\mathbb{Z}[1/2]$
@@ -10730,8 +10734,8 @@ notes:
         $\mu_\ell\subset F$, or $F=\mathbb{Q}$ with $\ell$ regular; the note says only the latter. $c$ counts pairs of complex
         embeddings. The comparison with the atlas's bases and kinds of value is the atlas's.
   - id: beyond_characteristic_p_at_p
-    kind: interpretation
-    title: Beyond the atlas — characteristic $p$, completed at $p$
+    kind: beyond
+    title: Characteristic $p$, completed at $p$
     text: >-
       Voevodsky's Steenrod operations, and with them most computations of motivic stems, need coefficients prime to the
       characteristic; over a field of characteristic $p$ the prime $p$ itself long resisted. Bachmann and Hopkins build new
@@ -10760,8 +10764,8 @@ notes:
         pages read). Most computations need $\ell\neq p$ is a paraphrase of §1.1 about Steenrod operations, extended by the
         atlas to stem computations. The last sentence is the atlas's.
   - id: beyond_real_closed_fields
-    kind: interpretation
-    title: Beyond the atlas — real closed fields, 2-completed, stems 0 to 8
+    kind: beyond
+    title: Real closed fields, 2-completed, stems 0 to 8
     text: >-
       Over a real closed field $k$, such as $\mathbb{R}$, Heller and Ormsby show that the Galois functor from
       $C_2$-spectra to motivic spectra over $k$ is fully faithful after completing at a prime $p$ and $\eta$; by Hu, Kriz

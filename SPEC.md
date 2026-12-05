@@ -799,12 +799,20 @@ redirects (staging only, so nothing external depends on them yet).
 Konrad: entries like $\mathbb{Z}/264\oplus\mathbb{Z}/2$ should say how 264 arises, and the atlas could
 keep a list of such numerological facts; interpretation (framed cobordism, the sphere spectrum as a
 basis below the integers) is a further kind of the same. Implemented as top-level `notes`:
-`{id, kind: numerology | interpretation, title, text, about, citations, verification}`, where
+`{id, kind: numerology | interpretation | beyond, title, text, about, citations, verification}`, where
 `about` lists cells as `{atlas, source, target?}` (a cell without `target` in a paged atlas means
 every target). Written by Claude from the cited passages, under E046 (≤160 words, short quotations,
 a locator on every citation), with the same verification levels as results. Shown under "Why this
 number?" (numerology) or "What it means" (interpretation) in the drawer of each cell named in
 `about`, and all together on `/notes/`.
+
+2026-12-05 (Konrad): a third kind `beyond` holds what the literature knows that the atlases do not
+show as cells (other completions, localizations, bases); the drawer heads it "Beyond the atlas".
+`/notes/` has three sections (Numerology, Interpretation, Beyond the atlas), each ordered like a
+textbook from the oldest discovery to the newest: by the year of the oldest `original` (or role-less)
+source cited, else of the oldest source, shown next to the title. The line about quotations is not
+repeated under each note; the page says once that the notes are written by Claude from the cited
+passages.
 
 ### 13.8 The selected cell, carried across atlases (Konrad, 2026-12-04)
 

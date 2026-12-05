@@ -596,7 +596,7 @@ function initGrid(D) {
       }
     }
     const notes = (c.n || []).map((id) => document.getElementById("note-" + id)).filter(Boolean);
-    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"], ["problem", "Problems about this cell"]]) {
+    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"], ["beyond", "Beyond the atlas"], ["problem", "Problems about this cell"]]) {
       const ns = notes.filter((tpl) => tpl.dataset.kind === kind);
       if (!ns.length) continue;
       const h3 = document.createElement("h3");

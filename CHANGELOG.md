@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — the Notes page in three sections
+
+- `/notes/` is now in three sections, Numerology, Interpretation and Beyond the atlas, each ordered like a textbook from the oldest discovery to the newest; the year stands beside each title. It is the year of the oldest original source cited, or a note's new optional `discovered` year where it cites only later expositions (Bernoulli denominators and ζ-values 1966, framed manifolds and the Arf invariant in stems 1 and 2 1950). The six "Beyond the atlas" notes have their own kind `beyond` (schema, SPEC §13.7) and their own heading in the drawer. The line "quotations are marked and kept short" is gone from every note and technique summary; the page says once that the notes are written by Claude from the passages cited.
+
 ## 2026-12-04 (late night) — both values in a cell, and a coefficients view
 
 - No value is hidden any more (Konrad: "Why does anyone have to 'win'? Can we not have both?", SPEC §13.11): the resolver still puts an integral value first, but the bundle keeps every other value known on a cell, level and base (`others`, best first). A cell with an integral and a localized value shows the integral one and, as a small second line, the localized one with its mark (`∧₂ ℤ/8`); the drawer lists all values ("All values here": value, localization, status, verification, source). No data is localized yet, so the real site looks the same; checked on a scratch atlas.

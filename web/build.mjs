@@ -431,14 +431,28 @@ function itemTemplate(id) {
 // ---------- notes (SPEC §13.9): numerology and interpretation, attached to cells ----------
 const NOTES = B.notes || [];
 const NOTES_BY_ID = byId(NOTES);
-const NOTE_KIND = { numerology: "Numerology", interpretation: "Interpretation" };
+// The sections of /notes/ in this order, each with a line of introduction (Konrad, 2026-12-05).
+const NOTE_KIND = {
+  numerology: ["Numerology", "Where a number in the tables comes from."],
+  interpretation: ["Interpretation", "What an element or a group is: manifolds, maps, structure."],
+  beyond: ["Beyond the atlas", "Results the literature has for homotopy groups of spheres that the atlases do not yet show as cells: other completions, localizations and bases."],
+};
 const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
   && (!c.target || sameIdx(c.target, target)))).map((n) => n.id);
-const NOTE_LEGEND = "Written by Claude from the passages cited below; quotations are marked and kept short.";
+// When a note's subject was found: its `discovered` year if set, else the year of its oldest original source (role `original`, or no role), else of its
+// oldest source at all. /notes/ lists each section in that order, old to new, like a textbook.
+function noteYear(n) {
+  if (Number.isInteger(n.discovered)) return n.discovered;
+  const years = (pick) => n.citations.filter(pick).map((c) => refs[c.ref]?.year).filter((y) => Number.isFinite(y) && y > 0);
+  const own = years((c) => !c.role || c.role === "original");
+  const all = own.length ? own : years(() => true);
+  return all.length ? Math.min(...all) : 9999;
+}
 function noteBody(n, h = "h3") {
-  return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)} <span class="badge">${esc(n.kind)}</span> ${verifBadge(n.verification)}</${h}>` +
-    `<p>${inline(n.text, n.id)}</p><p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}`;
+  const y = noteYear(n);
+  return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)}${y < 9999 ? ` <span class="note-year">${y}</span>` : ""} ${verifBadge(n.verification)}</${h}>` +
+    `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}`;
 }
 /** Markdown with $math$ split after its first sentence: a full stop outside math, followed by a space and a capital,
  *  a digit or math, and not ending a common abbreviation. [first, rest]; rest is "" for a one-sentence text. */
@@ -462,7 +476,7 @@ function noteTemplate(id) {
   const [first, rest] = splitFirstSentence(n.text);
   return `<template id="note-${id}" data-kind="${esc(n.kind)}"><details class="note"><summary><strong>${inline(n.title, n.id)}</strong> ` +
     `${verifBadge(n.verification)}<span class="note-first">${inline(first, n.id)}</span></summary>` +
-    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}<p class="legend">${NOTE_LEGEND}</p>${citeList(n.citations, n.id)}` +
+    `${rest ? `<p>${inline(rest, n.id)}</p>` : ""}${citeList(n.citations, n.id)}` +
     `<p><a href="/notes/#${esc(id)}">All notes →</a></p></details></template>`;
 }
 
@@ -1121,7 +1135,7 @@ for (const t of V.techniques) {
     body: `<p class="legend"><a href="/techniques/">Techniques</a> › ${esc(V.technique_categories.find((c) => c.id === t.category).label)}</p><h1>${esc(t.label)}</h1>` +
       `${t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : ""}` +
       (t.summary ? `<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2><p>${inline(t.summary.text, t.id)}</p>` +
-        `<p class="legend">Written by Claude from the passages cited below; quotations are marked and kept short. ${verifBadge(t.summary.verification)}</p>` +
+        `<p class="legend">Written by Claude from the passages cited below. ${verifBadge(t.summary.verification)}</p>` +
         `<h3>Sources</h3>${citeList(t.summary.citations, t.id)}</section>` : "") +
       `${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
       `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>${u.map(([id, it]) => `<li>${itemLink(id)} <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
@@ -1129,10 +1143,13 @@ for (const t of V.techniques) {
 }
 page("/notes/", {
   title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.",
-  body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, and what it means. ` +
-    `Each note is shown in the drawer of the cells it is about.</p>` + Object.entries(NOTE_KIND).map(([k, label]) => {
-    const ns = NOTES.filter((n) => n.kind === k);
-    return ns.length ? `<h2>${label}</h2>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
+  body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, what it means, ` +
+    `and what the literature knows beyond the cells shown. Each section runs from the oldest discovery to the newest; the year is that of ` +
+    `the oldest original source cited. Written by Claude from the cited passages; each note is also shown in the drawer of the cells it is about.</p>` +
+    `<nav class="toc"><ul>${Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
+      .map(([k, [label]]) => `<li><a href="#notes-${k}">${label}</a></li>`).join("")}</ul></nav>` + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
+    const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
+    return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
       const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
       return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
     }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
