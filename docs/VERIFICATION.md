@@ -1622,3 +1622,27 @@ Not entered from Toda 1966: Section 8 (periodicity of $\pi_i(Q_2^{2m-1}:p)$, The
 unstable elements' existence theorems 10.3–10.8, used only through 11.1); Section 12 (metastable groups, Theorems 12.1, 12.5;
 corrected in Part III; outside the window); the generators and relations (11.10)–(11.12) (the cells hold groups only); the
 $p$-components for $p=3$, $k\le19$ (in the atlas integrally from Toda's book) and for even spheres (see notes.md).
+
+## Log, 2026-12-04 (Claude, 3-primary components of odd spheres in stems 33–42: Toda, On iterated suspensions III)
+
+Read on the journal scan (J. Math. Kyoto Univ. 8-1 (1968) 101–130, received December 28, 1967). The table was read on a
+300 dpi rendering of pp. 124–125 (PDF pp. 24–25), cell by cell, and entered from that reading; the text layer was not used.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1968 (journal) | Introduction (p. 101) | Theorem 15.2 determines $\pi_{2m+1+k}(S^{2m+1}:p)$ for $2p^2(p-1)-1\le k<2(p^2+p)(p-1)-5$; for $k=2p^2(p-1)-3,-2$ two cases (I) $\alpha_1\beta_1^p=0$, (II) $\alpha_1\beta_1^p\ne0$; case (II) is negative by the author's note in Proc. Japan Acad. | choice of the starred values; `Toda1968` |
+| Toda 1968 | Theorem 15.1 (p. 119) | the groups for $k=h-2$, $h-1$ ($h=2p^2(p-1)-1$) in cases (I) and (II) | citation of the table |
+| Toda 1968 | Theorem 15.2 (i), (ii) and the table (pp. 124–125) | 3-primary $\pi_{n+k}(S^n:3)$, $n$ odd, $33\le k\le42$; rows $n=3,\dots,17$ and $n\ge19$ ($k\le37$), $n=3,\dots,21$ and $n\ge23$ ($k\ge38$); $*$ marks case (I); generators of the stable rows $\alpha''_9$, $\beta_1\beta_2$, $\varepsilon'_1$, $\varepsilon_1$, $\alpha_{10}$, $\alpha_1\beta_1\beta_2$, $\beta_1^4$, $\varepsilon_2$ | `toda_1968_3_primary_stems_33_42` (88 cells), the four `toda_1968_3_primary_*` families |
+
+The atlas's own checks: the stable rows ($n\ge19$, $n\ge23$) equal the 3-parts of Isaksen–Wang–Xu's integral stems 33–42
+in the atlas (0, 0, $\mathbb{Z}/27$, $\mathbb{Z}/3$, $\mathbb{Z}/3$, $\mathbb{Z}/3$, $(\mathbb{Z}/3)^2$, $\mathbb{Z}/3$, 0,
+$\mathbb{Z}/3$), which also confirms case (I) stably ($\pi^s_{33}$, $\pi^s_{34}$ have no 3-torsion). On the branch code
+`validate_atlas --strict` 0/0.
+
+Misprints and illegible cells, left out: $k=40$, $n=3$ is printed "$Z_2$" in a 3-primary table; $k=42$, $n=15$ is printed
+"$Z_3+Z_ʒ$" with a damaged subscript (probably $Z_3+Z_3$); the row label "$n+19$" ($k\ge38$) is read as $n=19$.
+
+Not entered from Toda 1968: §13 (stable mod $p$ homotopy of a special complex), §14 (Theorem 14.1, unstable elements of the
+fourth type; Theorem 14.2, the corrected Theorem 12.5 for metastable groups: general $p$, stated by generators, outside the
+window for $p\ge5$ except as already covered by Part II), Theorem 15.2 for $p\ge5$ (stems $\ge 2p^2(p-1)\ge200$), the
+generators and relations of Proposition 15.6.

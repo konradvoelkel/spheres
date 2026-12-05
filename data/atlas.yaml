@@ -1987,6 +1987,20 @@ references:
       determines the $p$-primary components $\pi_{2m+1+k}(S^{2m+1}:p)$, $p$ odd, for $k<2p^2(p-1)-3$, as a direct sum of a
       stable part $A(m,k)+B(m,k)$ and four kinds of unstable elements $U_t(m,k)$, each a sum of cyclic groups given by
       explicit formulas (11.3)–(11.9).
+  - id: Toda1968
+    type: article
+    authors: [Hirosi Toda]
+    title: On iterated suspensions III
+    year: 1968
+    venue: Journal of Mathematics of Kyoto University
+    volume: '8'
+    pages: 101–130
+    note: >-
+      Read on the journal scan (J. Math. Kyoto Univ. 8-1 (1968), received December 28, 1967); text layer unreliable, numbers
+      read on page images. Third part of the series (Part II: `Toda1966`). Theorem 15.1 gives $\pi_{2m+1+k}(S^{2m+1}:p)$ for
+      $k=2p^2(p-1)-3,\,2p^2(p-1)-2$ in two cases, (I) $\alpha_1\beta_1^p=0$ and (II) $\alpha_1\beta_1^p\ne0$; Theorem 15.2 the
+      groups for $2p^2(p-1)\le k<2(p^2+p)(p-1)-5$; the table on pp. 124–125 lists the 3-primary groups for $33\le k\le42$. The
+      Introduction (p. 101) says case (II) is negative by the author's note in Proc. Japan Acad. (1967).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4634,6 +4648,126 @@ families:
       date: '2026-12-04'
       note: read on the page images (150 dpi)
     added: '2026-12-04'
+  - id: toda_1968_3_primary_stable_rows_zero
+    atlas: classical_unstable
+    title: 'Vanishing 3-primary rows of stems 33, 34 and 41 (Toda)'
+    params: [n, k]
+    where: '((k == 33 or k == 34) and n >= 19 or k == 41 and n >= 23) and n % 2 == 1'
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $0$ for odd $n$ in
+      the rows "$n\ge19$" of $k=33,34$ (case (I)) and "$n\ge23$" of $k=41$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
+    techniques: []
+    citations:
+      - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
+        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+    added: '2026-12-04'
+    localization: {kind: completion, at: 3}
+  - id: toda_1968_3_primary_stable_rows_z3
+    atlas: classical_unstable
+    title: '3-primary rows Z/3 in stems 36–42 (Toda)'
+    params: [n, k]
+    where: '((k == 36 or k == 37) and n >= 19 or (k == 38 or k == 40 or k == 42) and n >= 23) and n % 2 == 1'
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}
+    statement: >-
+      **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $\mathbb{Z}/3$ for odd $n$ in
+      the rows "$n\ge19$" of $k=36,37$ and "$n\ge23$" of $k=38,40,42$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
+    techniques: []
+    citations:
+      - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
+        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+    added: '2026-12-04'
+    localization: {kind: completion, at: 3}
+  - id: toda_1968_3_primary_stem_35_row
+    atlas: classical_unstable
+    title: '3-primary row Z/27 in stem 35 (Toda)'
+    params: [n, k]
+    where: 'k == 35 and n >= 19 and n % 2 == 1'
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}
+    statement: >-
+      **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $\mathbb{Z}/27$ for odd $n$ in
+      the row "$n\ge19$" of $k=35$ ($\alpha''_9$) of Toda's table: from there on the 3-primary group no longer changes with $n$.
+    techniques: []
+    citations:
+      - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
+        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+    added: '2026-12-04'
+    localization: {kind: completion, at: 3}
+  - id: toda_1968_3_primary_stem_39_row
+    atlas: classical_unstable
+    title: '3-primary row (Z/3)^2 in stem 39 (Toda)'
+    params: [n, k]
+    where: 'k == 39 and n >= 23 and n % 2 == 1'
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}
+    statement: >-
+      **The 3-primary component** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral group) is $(\mathbb{Z}/3)^{2}$ for odd $n$ in
+      the row "$n\ge23$" of $k=39$ of Toda's table: from there on the 3-primary group no longer changes with $n$.
+    techniques: []
+    citations:
+      - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'rows n ≥ 19 and n ≥ 23 (n odd)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
+        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+    added: '2026-12-04'
+    localization: {kind: completion, at: 3}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -7244,6 +7378,125 @@ tables:
       - {target: {n: 33}, source: {i: 68}, value: {latex: '\mathbb{Z}/19', plain: 'Z/19'}, note: '19-primary component'}
       - {target: {n: 35}, source: {i: 70}, value: {latex: '\mathbb{Z}/19', plain: 'Z/19'}, note: '19-primary component'}
     localization: {kind: completion, at: 19}
+  - id: toda_1968_3_primary_stems_33_42
+    atlas: classical_unstable
+    title: 3-primary components of odd spheres, stems 33–42 (Toda, iterated suspensions III)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$ and
+      $33\le k\le42$, as tabulated by Toda: the rows $n=3,\dots,17$ ($k\le37$) and $n=3,\dots,21$ ($k\ge38$). For $k=33,34$
+      (and $n=9$, $k=41,42$) the table gives two values depending on whether $\alpha_1\beta_1^3$ vanishes; the value of the case
+      $\alpha_1\beta_1^3=0$ is entered, which Toda says holds. The rows "$n\ge19$" and "$n\ge23$" are the families
+      `toda_1968_3_primary_*`. Two printed cells are left out: $k=40$, $n=3$ is printed $Z_2$ (a misprint in a 3-primary
+      table) and $k=42$, $n=15$ has a damaged second summand.
+    techniques: []
+    citations:
+      - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'transcribed from here; * marks case (I)'}
+      - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)', note: 'the two cases (I), (II); case (II) is negative by Toda''s note in Proc. Japan Acad. (not read)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
+        gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 38}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 42}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 44}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 46}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 15}, source: {i: 48}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 17}, source: {i: 50}, value: {latex: '0', plain: '0'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 3}, source: {i: 37}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 39}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 41}, value: {latex: '\mathbb{Z}/27\oplus\mathbb{Z}/3', plain: 'Z/27 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 43}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 45}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 47}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 49}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 17}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 3}, source: {i: 38}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 40}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 42}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 44}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 46}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 48}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 50}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 52}, value: {latex: '\mathbb{Z}/27', plain: 'Z/27'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 39}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 41}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 43}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 45}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 47}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 49}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 53}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 40}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 42}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 44}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 46}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 48}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 50}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 52}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 54}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 41}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 43}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 45}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 47}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 49}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 53}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 55}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 57}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 42}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 44}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 46}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 48}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 50}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 52}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 54}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 60}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 45}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 47}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 49}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 53}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 55}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 57}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 61}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 44}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 46}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 48}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 50}, value: {latex: '0', plain: '0'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 11}, source: {i: 52}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 54}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 56}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 58}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 60}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 62}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 45}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 47}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 49}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
+      - {target: {n: 11}, source: {i: 53}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 55}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 59}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+    localization: {kind: completion, at: 3}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

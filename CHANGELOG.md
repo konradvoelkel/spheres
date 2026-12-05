@@ -134,6 +134,9 @@
 - Toda, *On iterated suspensions II* (J. Math. Kyoto Univ. 5, 1966): the odd-primary components of $\pi_{n+k}(S^n)$ for odd
   $n$ — 3-primary for stems 20–32 (172 cells), and the nonzero $p$-primary components for $p=5,7,11,13,17,19$ in stems
   20–42 — evaluated from Theorem 11.1, marked as localized at $p$; the classical unstable window grows to stem 42.
+- Toda, *On iterated suspensions III* (J. Math. Kyoto Univ. 8, 1968): the 3-primary components of $\pi_{n+k}(S^n)$ for odd
+  $n$ and stems 33–42 from Toda's table (88 cells and four families for the rows $n\ge19$, $n\ge23$), marked as localized
+  at 3; where the table gives two cases, the one Toda says holds ($\alpha_1\beta_1^3=0$).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
