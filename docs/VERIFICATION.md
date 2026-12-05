@@ -1347,3 +1347,25 @@ window ($5\le n\le20$ resp. $6\le n\le20$); the strict validator finds nothing.
 Not entered from Serre CMH: §§1–4 (the cohomology of Eilenberg–MacLane complexes, Steenrod squares and the
 transgression; no atlas for them); the theorem of §3 (no cell form for "nonzero for infinitely many $i$"; see notes.md);
 the generators.
+
+## Log, 2026-12-04 (Claude, the 20-stem at all primes: Mimura–Toda 1963)
+
+Read on the page images of the journal version (J. Math. Kyoto Univ. 3-1 (1963), 37–58, received July 10, 1963), a scan
+whose text layer is an unreliable OCR. Every group entered was read on a 300 dpi rendering of pp. 37–38; the text layer
+was used only to find the passages.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura–Toda 1963 (journal) | Theorem (pp. 37–38) | the integral groups $\pi_{n+20}(S^n)$ for $2\le n\le22$, and $G_{20}\cong\mathbb{Z}/24$ for the stable group; $Z_m$ is cyclic of order $m$ | `mimura_toda_1963_stem_20` (all 21 cells), `MimuraToda1963` (reference record) |
+| Mimura–Toda 1963 | Introduction (p. 38) and §XVI (i) (pp. 45–55) | the 2-primary components $\pi^n_{n+20}$ are computed in §XVI (i) | citation of `mimura_toda_1963_stem_20`; replaced citation of `mimura_toda_stem_20` |
+| Mimura–Toda 1963 | §XVI (ii), Theorems 16.7 and 16.8 (pp. 55–57) | odd components: for $S^{2m+1}$ the 3-component is $0$ ($m=1$) or $\mathbb{Z}/3$ ($m\ge2$), the $p$-components for $p\ge5$ vanish; for $S^{2m}$ the odd components are $\mathbb{Z}/3$ ($m=6,8$, $m\ge10$), $(\mathbb{Z}/3)^2$ ($m=4,9$), $\mathbb{Z}/15\oplus\mathbb{Z}/3$ ($m=3,7$), $\mathbb{Z}/33$ ($m=1$), $\mathbb{Z}/63\oplus\mathbb{Z}/3$ ($m=5$), $0$ ($m=2$) | citation of `mimura_toda_1963_stem_20` |
+
+The atlas's own checks, in Python on the transcription: the 2-part of every integral group equals the 2-primary group of
+A-06's `mimura_toda_stem_20` (21 of 21; Yang et al., Appendix B.2.1); the odd part of every integral group equals the
+group of Theorem 16.7 or 16.8 (21 of 21); $\pi_{22}(S^2)\cong\mathbb{Z}/132\oplus\mathbb{Z}/2$ equals Toda's
+$\pi_{22}(S^3)$ (Hopf); $\pi_{42}(S^{22})\cong\mathbb{Z}/24$ equals $G_{20}$ and the integral stable cell
+$\pi^s_{20}\cong\mathbb{Z}/24$ already in the atlas (K-03, and A-08's 2- and 3-parts).
+
+Not entered from Mimura–Toda: the generators of the groups (the cells hold groups only); the relations among compositions
+and Toda brackets of §§I–XV (the atlas has no compositions); the groups $\pi_{n+i}(S^n)$, $i<20$, used along the way
+(Toda's tables, already in the atlas).

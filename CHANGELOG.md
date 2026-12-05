@@ -94,6 +94,9 @@
 - Serre, *Cohomologie modulo 2 des complexes d'Eilenberg-MacLane* (Comment. Math. Helv. 27, 1953), read: the 3- and
   4-stems as families ($\pi_{n+3}(S^n)\cong\mathbb{Z}/24$ for $n\ge5$, $\pi_{n+4}(S^n)=0$ for $n\ge6$), and Serre's
   original computations of $\pi_6(S^3)$, $\pi_7(S^4)$, $\pi_7(S^3)$, $\pi_8(S^4)$, $\pi_9(S^5)$ cited at Hatcher's table.
+- Mimura and Toda, *The $(n+20)$-th homotopy groups of $n$-spheres* (J. Math. Kyoto Univ. 3, 1963), read in the original:
+  the integral groups $\pi_{n+20}(S^n)$ for $2\le n\le22$ (21 cells, the first integral column beyond Toda's tables), and
+  the original citation added to the 2-primary table of the same stem.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

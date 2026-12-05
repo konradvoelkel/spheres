@@ -1709,7 +1709,9 @@ references:
     venue: Journal of Mathematics of Kyoto University
     volume: '3'
     pages: 37–58
-    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+    doi: 10.1215/kjm/1250524854
+    note: >-
+      Read in the journal version (J. Math. Kyoto Univ. 3-1 (1963), received July 10, 1963), on the page images of a scan. The Theorem on pp. 37–38 lists the integral groups $\pi_{n+20}(S^n)$ for $2\le n\le22$ and the stable group $G_{20}\cong\mathbb{Z}/24$; the 2-primary components are computed in §XVI (i) (pp. 45–55), the odd components in §XVI (ii) (pp. 55–57, ending in Theorems 16.7 and 16.8). Notation: $Z_m$ is cyclic of order $m$, $\pi^n_{n+k}$ the 2-primary component of $\pi_{n+k}(S^n)$.
   - id: Mimura1965
     type: article
     authors: [Mamoru Mimura]
@@ -5422,40 +5424,41 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+20}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le22$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura–Toda (1963). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+      **2-primary components, not the integral groups:** $\pi_{n+20}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le22$, computed by Mimura and Toda (1963, §XVI (i)) and summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara. $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The integral groups are in the table `mimura_toda_1963_stem_20`.
     techniques: []
     citations:
+      - {ref: MimuraToda1963, locator: '§XVI (i), pp. 45–55; Theorem (pp. 37–38)', note: 'original computation, read: all 21 groups agree with the 2-parts of the Theorem'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.2.1, stem 20 (v4, pp. 258–259)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: MimuraToda1963, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+      note: >-
+        values read on the rendered page images of Yang et al. v4 and compared with the PDF text layer; checked against the original (Mimura–Toda 1963, the Theorem on pp. 37–38 and §XVI (i)): all 21 agree
     added: '2026-12-04'
     cells:
-      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
-      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 5}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4', plain: Z/32 + Z/4}}
-      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 9}, source: {i: 29}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 10}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/8 + Z/8}}
-      - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 12}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
-      - {target: {n: 13}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
-      - {target: {n: 14}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8', plain: Z/16 + Z/8}}
-      - {target: {n: 15}, source: {i: 35}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 16}, source: {i: 36}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 17}, source: {i: 37}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 18}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: Z/8 + Z/4}}
-      - {target: {n: 19}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
-      - {target: {n: 20}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 21}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
-      - {target: {n: 22}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}, note: '2-primary component; the integral group is $\mathbb{Z}/132\oplus\mathbb{Z}/2$'}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 2-primary component}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4', plain: Z/32 + Z/4}, note: 2-primary component}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 29}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 10}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/8 + Z/8}, note: 2-primary component}
+      - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: 2-primary component}
+      - {target: {n: 12}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 13}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 14}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8', plain: Z/16 + Z/8}, note: 2-primary component}
+      - {target: {n: 15}, source: {i: 35}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 16}, source: {i: 36}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 17}, source: {i: 37}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
+      - {target: {n: 18}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: Z/8 + Z/4}, note: 2-primary component}
+      - {target: {n: 19}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}, note: 2-primary component}
+      - {target: {n: 20}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: 2-primary component}
+      - {target: {n: 21}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}, note: 2-primary component}
+      - {target: {n: 22}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: 2-primary component}
   - id: mimura_stems_21_22
     atlas: classical_unstable
     title: 2-primary unstable groups in the 21- and 22-stems (Mimura)
@@ -6068,6 +6071,50 @@ tables:
       - {source: {k: 81}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + Z/4 + Z/8 + (Z/3)^2 + (Z/2)^2}}
       - {source: {k: 88}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: (Z/2)^4 + Z/4 + Z/2}}
       - {source: {k: 89}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + (Z/2)^2}}
+  - id: mimura_toda_1963_stem_20
+    atlas: classical_unstable
+    title: Unstable groups in the 20-stem (Mimura–Toda)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The integral groups $\pi_{n+20}(S^n)$ for $2\le n\le22$, as stated by Mimura and Toda (1963); $n=22$ is the stable group $\pi^s_{20}\cong\mathbb{Z}/24$. The 2-primary parts are computed in §XVI (i) of the paper and agree with the table `mimura_toda_stem_20`; the odd parts come from §XVI (ii): $\mathbb{Z}/3$ for odd $n\ge5$, nothing at odd primes for $n=3$, and for $n=2m$ the groups of Theorem 16.8.
+    techniques: []
+    citations:
+      - {ref: MimuraToda1963, locator: Theorem (pp. 37–38), note: 'transcribed from here, read on the page images'}
+      - {ref: MimuraToda1963, locator: '§XVI (i), pp. 45–55', note: 2-primary components; agree with the 2-parts of the cells}
+      - {ref: MimuraToda1963, locator: 'Theorems 16.7 and 16.8, p. 57', note: odd primary components; agree with the odd parts of the cells}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        every group read on the 300 dpi page images of pp. 37–38; the 2- and odd-primary parts checked against §XVI (i) and Theorems 16.7, 16.8 and against the 2-primary table `mimura_toda_stem_20` (all 21 agree)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/132\oplus\mathbb{Z}/2', plain: Z/132 + Z/2}}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 5}, source: {i: 25}, value: {latex: '\mathbb{Z}/6\oplus(\mathbb{Z}/2)^{2}', plain: Z/6 + (Z/2)^2}}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/480\oplus\mathbb{Z}/12', plain: Z/480 + Z/12}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/3', plain: Z/24 + Z/3}}
+      - {target: {n: 9}, source: {i: 29}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 10}, source: {i: 30}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/24', plain: Z/504 + Z/24}}
+      - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: Z/24 + (Z/2)^2}}
+      - {target: {n: 12}, source: {i: 32}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{5}', plain: Z/24 + (Z/2)^5}}
+      - {target: {n: 13}, source: {i: 33}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{3}', plain: Z/24 + (Z/2)^3}}
+      - {target: {n: 14}, source: {i: 34}, value: {latex: '\mathbb{Z}/240\oplus\mathbb{Z}/24', plain: Z/240 + Z/24}}
+      - {target: {n: 15}, source: {i: 35}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 16}, source: {i: 36}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 17}, source: {i: 37}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
+      - {target: {n: 18}, source: {i: 38}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/12', plain: Z/24 + Z/12}}
+      - {target: {n: 19}, source: {i: 39}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: Z/24 + Z/2}}
+      - {target: {n: 20}, source: {i: 40}, value: {latex: '\mathbb{Z}/24\oplus(\mathbb{Z}/2)^{2}', plain: Z/24 + (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 41}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/2', plain: Z/24 + Z/2}}
+      - {target: {n: 22}, source: {i: 42}, value: {latex: '\mathbb{Z}/24', plain: Z/24}, note: 'stable range ($n\ge k+2$): the stable group $G_{20}\cong\mathbb{Z}/24$ (Theorem, p. 38)'}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

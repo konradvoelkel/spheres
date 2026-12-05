@@ -2981,4 +2981,214 @@ theorem toda_1962_unstable_tables.n9_i28 :
   sorry
 -- ATLAS-STUB-END: toda_1962_unstable_tables.n9_i28
 
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n10_i30  sha256:d06fec77e44df2df
+/-- Atlas table cell `mimura_toda_1963_stem_20.n10_i30`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/504 + Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n10_i30 :
+    Nonempty (Additive (SpherePi 10 30) ≃+ ZMod 504 × ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n10_i30
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n11_i31  sha256:90f63c0120e3f246
+/-- Atlas table cell `mimura_toda_1963_stem_20.n11_i31`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n11_i31 :
+    Nonempty (Additive (SpherePi 11 31) ≃+ ZMod 24 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n11_i31
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n12_i32  sha256:4fd67b72ab9152c2
+/-- Atlas table cell `mimura_toda_1963_stem_20.n12_i32`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^5. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n12_i32 :
+    Nonempty (Additive (SpherePi 12 32) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n12_i32
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n13_i33  sha256:1cd46fc35522ba2a
+/-- Atlas table cell `mimura_toda_1963_stem_20.n13_i33`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^3. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n13_i33 :
+    Nonempty (Additive (SpherePi 13 33) ≃+ ZMod 24 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n13_i33
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n14_i34  sha256:aee00bfcb4cc68b6
+/-- Atlas table cell `mimura_toda_1963_stem_20.n14_i34`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/240 + Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n14_i34 :
+    Nonempty (Additive (SpherePi 14 34) ≃+ ZMod 240 × ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n14_i34
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n15_i35  sha256:d0739c5ec34e3c16
+/-- Atlas table cell `mimura_toda_1963_stem_20.n15_i35`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n15_i35 :
+    Nonempty (Additive (SpherePi 15 35) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n15_i35
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n16_i36  sha256:756d93b0663e9e45
+/-- Atlas table cell `mimura_toda_1963_stem_20.n16_i36`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n16_i36 :
+    Nonempty (Additive (SpherePi 16 36) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n16_i36
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n17_i37  sha256:7294ea9a21bf423b
+/-- Atlas table cell `mimura_toda_1963_stem_20.n17_i37`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n17_i37 :
+    Nonempty (Additive (SpherePi 17 37) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n17_i37
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n18_i38  sha256:95cafc87dada8a9a
+/-- Atlas table cell `mimura_toda_1963_stem_20.n18_i38`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/12. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n18_i38 :
+    Nonempty (Additive (SpherePi 18 38) ≃+ ZMod 24 × ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n18_i38
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n19_i39  sha256:51ea9d6cb42342e0
+/-- Atlas table cell `mimura_toda_1963_stem_20.n19_i39`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n19_i39 :
+    Nonempty (Additive (SpherePi 19 39) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n19_i39
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n20_i40  sha256:ec5fe80b1dd83af8
+/-- Atlas table cell `mimura_toda_1963_stem_20.n20_i40`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n20_i40 :
+    Nonempty (Additive (SpherePi 20 40) ≃+ ZMod 24 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n20_i40
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n21_i41  sha256:dea2f2072b2b060a
+/-- Atlas table cell `mimura_toda_1963_stem_20.n21_i41`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n21_i41 :
+    Nonempty (Additive (SpherePi 21 41) ≃+ ZMod 24 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n21_i41
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n22_i42  sha256:fe98b02233ff117d
+/-- Atlas table cell `mimura_toda_1963_stem_20.n22_i42`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n22_i42 :
+    Nonempty (Additive (SpherePi 22 42) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n22_i42
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n2_i22  sha256:44ddd80b696a6f7e
+/-- Atlas table cell `mimura_toda_1963_stem_20.n2_i22`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/132 + Z/2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n2_i22 :
+    Nonempty (Additive (SpherePi 2 22) ≃+ ZMod 132 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n2_i22
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n3_i23  sha256:05f2728930440b80
+/-- Atlas table cell `mimura_toda_1963_stem_20.n3_i23`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n3_i23 :
+    Nonempty (Additive (SpherePi 3 23) ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n3_i23
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n4_i24  sha256:3cea92db5c3aabaf
+/-- Atlas table cell `mimura_toda_1963_stem_20.n4_i24`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n4_i24 :
+    Nonempty (Additive (SpherePi 4 24) ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n4_i24
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n5_i25  sha256:eaa67b1f96bd791d
+/-- Atlas table cell `mimura_toda_1963_stem_20.n5_i25`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/6 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n5_i25 :
+    Nonempty (Additive (SpherePi 5 25) ≃+ ZMod 6 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n5_i25
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n6_i26  sha256:500718f20a6dadb2
+/-- Atlas table cell `mimura_toda_1963_stem_20.n6_i26`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/480 + Z/12. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n6_i26 :
+    Nonempty (Additive (SpherePi 6 26) ≃+ ZMod 480 × ZMod 12) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n6_i26
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n7_i27  sha256:115c5a4718a2ef92
+/-- Atlas table cell `mimura_toda_1963_stem_20.n7_i27`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n7_i27 :
+    Nonempty (Additive (SpherePi 7 27) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n7_i27
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n8_i28  sha256:62147fcb60881f98
+/-- Atlas table cell `mimura_toda_1963_stem_20.n8_i28`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24 + Z/3. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n8_i28 :
+    Nonempty (Additive (SpherePi 8 28) ≃+ ZMod 24 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n8_i28
+
+-- ATLAS-STUB-BEGIN: mimura_toda_1963_stem_20.n9_i29  sha256:a7cdeb8a066e4eee
+/-- Atlas table cell `mimura_toda_1963_stem_20.n9_i29`: Unstable groups in the 20-stem (Mimura–Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/t/mimura_toda_1963_stem_20/ -/
+theorem mimura_toda_1963_stem_20.n9_i29 :
+    Nonempty (Additive (SpherePi 9 29) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mimura_toda_1963_stem_20.n9_i29
+
 end MotivicAtlas.ClassicalUnstable
