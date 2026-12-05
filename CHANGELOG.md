@@ -45,6 +45,9 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   Levine 2008, Bachmann–Elmanto–Morrow 2025) and convergence of the slice tower (Conjecture 13; refuted as stated and
   proved over fields of finite cohomological dimension, Levine 2013) — and the prediction $\pi_{p,0}(\mathbb{1})=\pi^s_p$
   as a source of `levine_weight_zero`.
+- Morel, *On the motivic $\pi_0$ of the sphere spectrum* (2002/2004), Conjecture 1.1.4: the finite generation
+  conjecture for stable motivic homotopy groups over finite fields as an open problem, with Wilson–Østvær 2017
+  ($\ell$-primary finiteness, the weight-zero stems with $p$ inverted up to $n=18$) as partial progress.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

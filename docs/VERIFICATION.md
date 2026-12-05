@@ -2442,3 +2442,20 @@ were read on the page images of the local cache copies (`/media/konrad/xtraspace
 Not read: Voevodsky, On the zero slice of the sphere spectrum (2004), entered second hand from Levine 2008 p. 5. Levine
 2008 Theorem 9.0.3 (slice tower = homotopy coniveau tower) read only as stated in the introduction. Spitzweck (slices
 over Dedekind domains), Hopkins–Morel, Hoyois, Bachmann–Elmanto–Østvær (derived convergence) not read.
+
+## Log, 2026-12-05 (Claude, motivic stable: Morel's finite generation conjecture over finite fields)
+
+Morel, *On the motivic $\pi_0$ of the sphere spectrum*, read in two versions: Konrad's DjVu scan of the NATO volume
+(`greenlees04 -  - axiomatic, enriched and motivic homotopy theory.djvu`, SHA-256 310bda412cb8e2be…, DjVu pages 116–117
+= printed pp. 220–223) and the Newton Institute preprint of September 2002 (`morel-newton.pdf`, SHA-256
+ec64c0558ab41a6e…, pp. 5–6), all on page images. Wilson–Østvær, arXiv 1601.06398v2 (cache), page images of pp. 3, 15–16.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Morel 2004 (printed) / preprint 2002 | Conjecture 1.1.4 (p. 222; preprint pp. 5–6) | for a finite field $k$ (or a regular scheme of finite type over $\mathrm{Spec}\,\mathbb{Z}$) and smooth $X$, the groups $[S^n,\Sigma^\infty(X_+)]$ are of finite type; same wording in both versions | problem `morel_finite_generation_conjecture` (statement, history 2002) |
+| Morel 2004 | p. 221, paragraph before the conjecture (preprint p. 5) | the analogue of Serre's finiteness is the third fundamental point, much more difficult, perhaps the main conjecture of the area; it seems out of reach | problem (statement) |
+| Wilson–Østvær 2017 (arXiv v2) | Proposition 5.14 (pp. 15–16) | $F$ of characteristic $p$, finite mod-$\ell$ cohomological dimension, finite $H^{s,w}(F;\mathbb{Z}/\ell)$, a vanishing line (e.g. $F$ finite): the $\ell$-primary part of $\pi_{s,w}(F)$ is finite for $s>w\ge0$, $\ell\neq p$ | problem (history 2017) |
+| Wilson–Østvær 2017 | Theorem 1.3 and its proof, Remark 1.4 (p. 3) | assuming Morel's connectivity over $\mathbb{F}_q$: $\pi_{n,0}(\mathbb{F}_q)[p^{-1}]\cong(\pi^s_n\oplus\pi^s_{n+1})[p^{-1}]$, $0\le n\le18$; $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ (Scharlau) | problem (statement, history 2017) |
+
+Checks made by the atlas: reading $[S^n,\Sigma^\infty(X_+)]$ for $X$ a point as $\pi_{n,0}$ (Morel writes $\mathbb{G}_m$
+separately, as in Theorem 6.2.1); that the known results leave the $p$-primary parts and general finite generation open.

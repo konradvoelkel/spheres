@@ -1113,7 +1113,8 @@ references:
     note: >-
       Lecture notes announcing, with a sketched proof (§6.3), the theorem $\pi_0(S^0)_*\cong K^{MW}_*$ proved in Morel's
       papers [20] there. Read as a scan; page numbers are the printed ones. $[S^0,\mathbb{G}_m^{\wedge n}]$ is the atlas's
-      $\pi_{-n,-n}(\mathbb{1})$.
+      $\pi_{-n,-n}(\mathbb{1})$. Conjecture 1.1.4 (finite generation over finite fields, p. 222) was also read in the
+      Newton Institute preprint of September 2002 (pp. 5–6), with the same wording.
   - id: AsokFasel2014Duke
     type: article
     authors: [Aravind Asok, Jean Fasel]
@@ -13621,6 +13622,40 @@ problems:
         restates Voevodsky's Conjecture 13 over a perfect field). Kriz's example is as Levine reports it. Later work
         (Bachmann–Elmanto–Østvær, a derived variant) was not read at a locator and is not entered. The status `partly`
         is the atlas's reading: refuted as stated, proved in a large case.
+    added: '2026-12-05'
+  - id: morel_finite_generation_conjecture
+    title: Morel's finite generation conjecture over finite fields
+    status: open
+    statement: >-
+      Morel conjectures that for a finite field $k$, or more generally a regular scheme of finite type over
+      $\mathrm{Spec}(\mathbb{Z})$, and every smooth $k$-scheme $X$, the stable $\mathbb{A}^1$-homotopy groups
+      $[S^n,\Sigma^\infty(X_+)]$ are finitely generated. He presents it as the analogue of Serre's finiteness theorem, the
+      third fundamental point after Voevodsky's work and his own $\pi_0$, and as possibly the main conjecture of the area,
+      one that "seems unreachable up to now". For $X$ the point and $S^n$ the simplicial sphere it concerns the weight-zero
+      stems $\pi_{n,0}(\mathbb{1})$ over $\mathbb{F}_q$. Known there: $\pi_{0,0}=\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$;
+      for $s>w\ge0$ the $\ell$-primary part of $\pi_{s,w}$ is finite for every prime $\ell\neq p$; and for $n\le18$,
+      $\pi_{n,0}(\mathbb{F}_q)[1/p]\cong(\pi^s_n\oplus\pi^s_{n+1})[1/p]$, a finite group for $n>0$. The $p$-primary parts, and
+      finite generation in general, remain open as far as the atlas knows.
+    history:
+      - {date: '2002-09', event: 'stated, in lecture notes of the Newton Institute; printed with the same wording in 2004', ref: Morel2004Pi0, locator: 'Conjecture 1.1.4 and the paragraph before it (p. 222, and p. 221; Newton Institute preprint of September 2002, pp. 5–6)'}
+      - {date: 2017, event: 'over F_q, q = p^ν odd: the ℓ-primary part of π_{s,w} is finite for ℓ ≠ p and s > w ≥ 0; π_{n,0}[1/p] ≅ (π^s_n ⊕ π^s_{n+1})[1/p] for n ≤ 18', ref: WilsonOstvaer2017, locator: 'Proposition 5.14 (v2, pp. 15–16); Theorem 1.3 and its proof (v2, p. 3)', note: 'proved assuming Morel''s connectivity theorem over F_q (Remark 1.4), since established (Hogadi–Kulkarni, Druzhinin); the paper does not mention the conjecture'}
+    about:
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: 1, w: 0}}
+      - {atlas: motivic_stable, source: {s: 2, w: 0}}
+      - {atlas: motivic_stable, source: {s: 19, w: 0}}
+      - {atlas: motivic_stable, source: {s: 20, w: 0}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Morel read on the page images of the printed pp. 220–223 (Konrad's DjVu scan of the NATO volume) and of pp. 5–6
+        of the Newton Institute preprint (Konrad's local PDF); the wording of Conjecture 1.1.4 is the same in both. That
+        $[S^n,\Sigma^\infty(X_+)]$ with $S^n$ the simplicial sphere is $\pi_{n,0}$ for $X$ a point is the atlas's reading of
+        Morel's notation ($\mathbb{G}_m$ is written separately, Theorem 6.2.1). Wilson–Østvær read on the page images of
+        arXiv 1601.06398v2, pp. 3 and 15–16. $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ is quoted there
+        (Theorem 1.3, proof). That these results do not settle the conjecture, and the choice of cells, are the atlas's.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript
