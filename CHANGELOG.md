@@ -137,6 +137,8 @@
 - Toda, *On iterated suspensions III* (J. Math. Kyoto Univ. 8, 1968): the 3-primary components of $\pi_{n+k}(S^n)$ for odd
   $n$ and stems 33–42 from Toda's table (88 cells and four families for the rows $n\ge19$, $n\ge23$), marked as localized
   at 3; where the table gives two cases, the one Toda says holds ($\alpha_1\beta_1^3=0$).
+- Cohen, Moore and Neisendorfer, *Torsion in homotopy groups* and *The double suspension and exponents of the homotopy groups of
+  spheres* (Ann. of Math. 109, 110, 1979): two references and a note on the exponent $p^n$ of $S^{2n+1}$ for $p>3$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

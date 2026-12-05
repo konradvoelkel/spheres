@@ -1646,3 +1646,20 @@ Not entered from Toda 1968: §13 (stable mod $p$ homotopy of a special complex),
 fourth type; Theorem 14.2, the corrected Theorem 12.5 for metastable groups: general $p$, stated by generators, outside the
 window for $p\ge5$ except as already covered by Part II), Theorem 15.2 for $p\ge5$ (stems $\ge 2p^2(p-1)\ge200$), the
 generators and relations of Proposition 15.6.
+
+## Log, 2026-12-04 (Claude, odd-primary exponents for p > 3: Cohen–Moore–Neisendorfer 1979, two papers)
+
+Read on the JSTOR scans (Annals of Math. 109 (1979) 121–168; 110 (1979) 549–565), page images.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| CMN, Torsion in homotopy groups (JSTOR) | Introduction (p. 122); Corollary 1.10 and the paragraph after it (p. 124) | $p>3$: $p^3\pi_*(\Omega^2S^{2n+1})\subset p^2\cdot$ image of the double suspension; $S^{2n+1}$ has exponent $p^{n+1}$; the kernel of $\Sigma^2_*$ has exponent $p$; Toda had $p^{2n}$ | `CohenMooreNeisendorfer1979Torsion`, note `odd_primary_exponents_p_gt_3` |
+| CMN, The double suspension and exponents (JSTOR) | Introduction (p. 549) | James ($p=2$) and Toda ($p$ odd) gave $p^{2n}$; Barratt conjectured $p^n$; no smaller power works by Gray; Selick proved $n=1$ | reference note, note text |
+| same | §1, Theorem 1.1, Corollaries 1.2, 1.3 (p. 550) | $p>3$: $\pi\colon\Omega^2S^{2n+1}\to S^{2n-1}$ with $\pi\Sigma^2\simeq p$ and $\Sigma^2\pi\simeq\Omega^2p$; kernel and cokernel of $\Sigma^2_*$ annihilated by $p$; $S^{2n+1}$ has exponent $p^n$ at $p$ | note `odd_primary_exponents_p_gt_3` |
+
+The atlas's own check: no 5-, 7-, 11-, 13-, 17- or 19-primary cell of the atlas (Toda's tables, A-40) on a row $S^{2m+1}$
+has an element of order above $p^m$; the bound is reached at $p=5$ in $\pi_{10}(S^3)$ and $\pi_{44}(S^5)$.
+
+Not entered: the Moore-space results (exponents of $P^n(p^r)$, product decompositions of $\Omega P^{2n+1}(p^r)$, Theorems
+1.1–1.8 of the first paper; Corollaries 1.5, 1.6 and §§2–5 of the second: multiplicative exponents, $C(n)$), which are about
+other spaces.

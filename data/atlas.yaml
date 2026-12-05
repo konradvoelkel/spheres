@@ -2001,6 +2001,31 @@ references:
       $k=2p^2(p-1)-3,\,2p^2(p-1)-2$ in two cases, (I) $\alpha_1\beta_1^p=0$ and (II) $\alpha_1\beta_1^p\ne0$; Theorem 15.2 the
       groups for $2p^2(p-1)\le k<2(p^2+p)(p-1)-5$; the table on pp. 124–125 lists the 3-primary groups for $33\le k\le42$. The
       Introduction (p. 101) says case (II) is negative by the author's note in Proc. Japan Acad. (1967).
+  - id: CohenMooreNeisendorfer1979Torsion
+    type: article
+    authors: [Frederick R. Cohen, John C. Moore, Joseph A. Neisendorfer]
+    title: Torsion in homotopy groups
+    year: 1979
+    venue: Annals of Mathematics (2)
+    volume: '109'
+    pages: 121–168
+    note: >-
+      Read on the JSTOR scan (pp. 121–124). For $p>3$: $S^{2n+1}$ has exponent $p^{n+1}$ at $p$ (Corollary 1.10 and the
+      paragraph after it, p. 124), improving Toda's $p^{2n}$; the kernel of the double suspension has exponent $p$. The
+      sharp exponent $p^n$ is the sequel, `CohenMooreNeisendorfer1979DoubleSuspension`.
+  - id: CohenMooreNeisendorfer1979DoubleSuspension
+    type: article
+    authors: [Frederick R. Cohen, John C. Moore, Joseph A. Neisendorfer]
+    title: The double suspension and exponents of the homotopy groups of spheres
+    year: 1979
+    venue: Annals of Mathematics (2)
+    volume: '110'
+    pages: 549–565
+    note: >-
+      Read on the JSTOR scan (pp. 549–550). For $p>3$ and spaces localized at $p$: a map $\pi\colon\Omega^2S^{2n+1}\to S^{2n-1}$
+      whose composite with the double suspension is the degree-$p$ map (Theorem 1.1); kernel and cokernel of the double
+      suspension are annihilated by $p$ (Corollary 1.2); with Selick's exponent $p$ for $S^3$, $S^{2n+1}$ has exponent $p^n$ at
+      $p$ (Corollary 1.3, p. 550), which is best possible by Gray (Introduction, p. 549).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10199,6 +10224,31 @@ notes:
       note: >-
         The theorem read on the page image (p. 103). The passage to homotopy groups (an equivalence induces isomorphisms,
         so $\bar f_*$ is onto in positive degrees), and $B\Sigma_2=\mathbb{R}P^\infty$ are the atlas's.
+  - id: odd_primary_exponents_p_gt_3
+    kind: numerology
+    title: The odd-primary exponent $p^n$ of $S^{2n+1}$ ($p>3$)
+    text: >-
+      For a prime $p>3$ no element of $p$-power order in any $\pi_i(S^{2n+1})$ has order larger than $p^n$: $p^n$
+      annihilates the $p$-primary components of all homotopy groups of $S^{2n+1}$. Cohen, Moore and Neisendorfer first
+      proved $p^{n+1}$, improving Toda's $p^{2n}$, and then $p^n$: they build a map $\Omega^2S^{2n+1}\to S^{2n-1}$ whose
+      composite with the double suspension $S^{2n-1}\to\Omega^2S^{2n+1}$ is the degree-$p$ map, so $p$ kills the kernel and
+      cokernel of the double suspension, and induct from Selick's exponent $p$ for $S^3$. The bound cannot be lowered (Gray).
+      In the atlas at $p=5$: order $5$ in $\pi_{10}(S^3)\cong\mathbb{Z}/15$ and order $25$ in the 5-primary part of
+      $\pi_{44}(S^5)$; no 5-primary order above $5^m$ occurs on any row $S^{2m+1}$.
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 10}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 44}}
+    citations:
+      - {ref: CohenMooreNeisendorfer1979Torsion, locator: 'Corollary 1.10 and the paragraph after it (p. 124): exponent p^{n+1} for p > 3'}
+      - {ref: CohenMooreNeisendorfer1979DoubleSuspension, locator: 'Introduction (p. 549); Theorem 1.1, Corollaries 1.2 and 1.3 (p. 550): exponent p^n, best possible by Gray'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Both papers read on the JSTOR scans at the stated pages. Selick's and Gray's results are as Cohen–Moore–Neisendorfer
+        state them (p. 549), not read there. The two example orders and the check of every 5-primary row of the atlas's
+        window are the atlas's arithmetic on its own cells (Toda's table for $\pi_{10}(S^3)$, package A-40 for $\pi_{44}(S^5)$).
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
