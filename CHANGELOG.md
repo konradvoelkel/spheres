@@ -23,6 +23,10 @@
   and five families of nonvanishing, 2-completed: Adams' $v_1$-periodic classes $v_1^{4i}\eta$, $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$
   over $\mathbb{F}_q$ and $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$ over number fields are nonzero (Theorem 4.5), in cells
   $(8i+1,4i+1)$, $(8i+2,4i+1)$, $(8i+3,4i+2)$, $i\ge1$; the groups stay open.
+- Asok–Fasel 2015 (`AsokFasel2015JAMS`, arXiv 1209.5631v4), §5: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\W$ over infinite perfect
+  fields of characteristic $\neq2$ (Proposition 5.2.1) and $\mathbb{Z}/24$ over $\mathbb{C}$, realized isomorphically onto $\pi_8(S^5)$ (Corollary 5.3.1);
+  the map rule that real realization $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)$ is onto for $j\ge0$ (Corollary 5.4.1), which also
+  sources the real implication of `pi_3_0_of_s_5_3`.
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 

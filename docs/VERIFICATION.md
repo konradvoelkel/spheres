@@ -2193,3 +2193,20 @@ and $v_1^4\eta\in\pi_{9,5}$ (p. 3). The bidegrees of the families are the atlas'
 
 Read but not entered: Theorems 4.1, 4.2, 4.6 (Mahowald invariants of $2^i$ and $(2+\rho\eta)^i$: no cell), Example 1.1 (over $\mathbb{R}$, reported
 from Dugger–Isaksen and Belmont–Isaksen), the $8\sigma$ family (outside the display window, notes.md).
+
+## Log, 2026-12-05 (Claude, motivic unstable: Asok–Fasel 2015, π_{3,5}(A³∖0) and its realizations, lane D)
+
+Read as arXiv 1209.5631v4 (11 Jun 2014, 33 pp.; sha256 168a5c4b…193c, fetched today by `lit.py start --force`; the version
+the atlas's reference `AsokFasel2015JAMS` names) on the page images of pp. 6, 21, 22, 23 and 24; p. 3 (Theorem 3) in the text
+layer. Indexing (§2.1, p. 6): $\pi^{\mathbb{A}^1}_{i,j}$ is the sheaf of $S^i_s\wedge\mathbf{G}_m^{\wedge j}$, the atlas's $\pi_{i+j,j}$; $\mathbb{A}^3\smallsetminus0=S^{5,3}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel (arXiv 1209.5631v4) | §2.1 (p. 6) | the indexing above; $k$ perfect throughout, infinite for the appeals to Morel's Theorem 2.2.1 | all items (index translation) |
+| Asok–Fasel v4 | Lemma 5.1.1 (p. 21) | for even $n$, $(\mathbf{T}_{2n+1})_{-2n}\cong(\mathbf{F}_{2n+1})_{-2n}$, a fibre product of $\mathbf{I}$ and $\mathbf{K}^M_1/(2n)!$ over $\mathbf{K}^M_1/2$ | `pi_8_5_of_s_5_3` |
+| Asok–Fasel v4 | Proposition 5.2.1 and proof (pp. 22–23) | $\pi^{\mathbb{A}^1}_{3,5}(\mathbb{A}^3\smallsetminus0)\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$, generated as a $\mathbf{K}^{MW}_0(k)$-module by $\delta$; proof: $(\mathbf{GW}^3_4)_{-5}=0$, so the group is $(\mathbf{F}_5)_{-5}$, then Lemma 5.1.1 | `pi_8_5_of_s_5_3` (value written as the extension $\mathbb{Z}/12\,.\,\W$, the atlas's rewriting) |
+| Asok–Fasel v4 | §5.3 (p. 23); Corollary 5.3.1 and proof (p. 24) | over $\mathbb{C}$, realization of $\mathbb{A}^3\smallsetminus0\to X_3\to\mathrm{SL}_5/\mathrm{SL}_4$ is $S^5\to SU(6)/Sp(6)\to S^9$, $\pi_8(SU/Sp)=0$; $\pi^{\mathbb{A}^1}_{3,5}(\mathbb{A}^3\smallsetminus0)(\mathbb{C})\to\pi_8(S^5)=\mathbb{Z}/24$ is an isomorphism, $\delta\mapsto u\Sigma\nu^{top}$ | `pi_8_5_of_s_5_3_c` |
+| Asok–Fasel v4 | §5.4, Corollary 5.4.1 and proof (p. 24) | real points: $S^2\to SO(6)/U(3)\to S^4$, connecting map the Hopf map; for every $j\ge0$, real realization $\pi^{\mathbb{A}^1}_{3,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)=\mathbb{Z}$ is surjective | `af_real_realization_a3_onto_pi3_s2`; implication of `pi_3_0_of_s_5_3` (unknown → surjective); implication of `pi_8_5_of_s_5_3` |
+
+Read but not entered: Remark 5.3.2, Remark 5.4.2 (expects $\pi^{\mathbb{A}^1}_{4,5}(\mathbb{P}^{1\wedge3})=\mathbb{Z}/24$, "should": an expectation, not a theorem),
+Remark 5.1.3 (classical $\pi_{4n}(X_n(\mathbb{C}))$), Theorem 2 (splitting of vector bundles).

@@ -231,4 +231,14 @@ theorem af_sl2_realization_onto_pi_2p_s3 (p q a b : ℤ) (h : p = 3 ∧ q = 2 �
   sorry
 -- ATLAS-STUB-END: af_sl2_realization_onto_pi_2p_s3
 
+-- ATLAS-STUB-BEGIN: af_real_realization_a3_onto_pi3_s2  sha256:5fa251a703f02e18
+/-- Atlas map rule `af_real_realization_a3_onto_pi3_s2`: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in every weight.
+Status proved; verification citation_checked; base \mathbb{R} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem af_real_realization_a3_onto_pi3_s2 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a = b + 3 ∧ b ≥ 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
+    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: af_real_realization_a3_onto_pi3_s2
+
 end MotivicAtlas.Maps

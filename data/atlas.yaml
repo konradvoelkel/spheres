@@ -3548,6 +3548,35 @@ map_rules:
         proof's diagram evaluates at C. The proof is a sketch ("it will only be sketched", §3.3, p. 9). Cell (12,7) on
         S^{5,3} is the atlas's translation of the paper's (5,7).
     added: '2026-12-05'
+  - id: af_real_realization_a3_onto_pi3_s2
+    title: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in every weight
+    map: real_unstable
+    where: p == 5 and q == 3 and a == b + 3 and b >= 0
+    property: surjective
+    base: {id: R}
+    level: sections
+    status: proved
+    statement: >-
+      For every $j\geq0$, real realization $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)=\mathbb{Z}$ is surjective:
+      the real points of $\mathbb{A}^3\smallsetminus0\to\mathrm{SL}_6/\mathrm{Sp}_6\to\mathbb{A}^5\smallsetminus0$ give $S^2\to SO(6)/U(3)\to S^4$, whose
+      connecting map is the Hopf map $\eta$, and the factor $\mathbf{I}^5$ of $\mathbf{F}_5$ carries it in every contraction.
+    sketch: >-
+      $\pi_3(SO(6)/U(3))=\pi_4(O)=0$, so $\pi_3(\Omega S^4)\to\pi_3(S^2)$ is an isomorphism and the composite $S^3\to\Omega S^4\to S^2$ is $\eta$;
+      $\mathbf{I}^i(\mathbb{R})=\mathbb{Z}$ for $i\le5$, so every contraction of $\mathbf{F}_5$ is nonzero over $\mathbb{R}$ and the real realization of the
+      connecting map lifts the generator.
+    techniques:
+      - {id: real_realization, role: primary}
+      - {id: symplectic_fiber_sequences, role: contributory}
+    citations:
+      - {ref: AsokFasel2015JAMS, locator: 'Corollary 5.4.1 and its proof; §5.4 (v4, p. 24)', note: 'for any j ≥ 0, real realization π^{A¹}_{3,j}(A³ ∖ 0)(R) → π₃(S²) = Z is surjective'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Corollary 5.4.1 and §5.4 read on the page image of arXiv 1209.5631v4, p. 24. The paper's (3, j) is the atlas's
+        (3 + j, j) on S^{5,3}; real realization π_{a,b}(S^{p,q}) → π_{a−b}(S^{p−q}) as in the conventions.
+    added: '2026-12-05'
 families:
   - id: etale_s1_aspherical
     atlas: etale
@@ -9341,10 +9370,98 @@ entries:
       - {ref: AsokFasel2015JAMS, locator: 'Theorem 3 (= Thm 4.4.1 and Lemma 5.1.1)'}
     implications:
       - {via: complex_unstable, at_base: C, property: zero, note: 'the target π_3(S⁵) is 0'}
-      - {via: real_unstable, at_base: R, property: unknown, note: not yet sourced}
+      - {via: real_unstable, at_base: R, property: surjective, note: 'π_{3,0}(A³ ∖ 0)(R) → π₃(S²) = Z is onto (Corollary 5.4.1, j = 0)', citations: [{ref: AsokFasel2015JAMS, locator: 'Corollary 5.4.1 (v4, p. 24)'}]}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean: {status: none}
     added: 2026-12-04
+  - id: pi_8_5_of_s_5_3_c
+    atlas: motivic_unstable
+    title: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$ over $\mathbb{C}$
+    target: {p: 5, q: 3}
+    source: {a: 8, b: 5}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/24', plain: Z/24}
+    statement: >-
+      $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/24$, and complex realization maps it isomorphically onto
+      $\pi_8(S^5)=\mathbb{Z}/24$, sending the generator $\delta$ to a unit multiple of $\Sigma\nu$.
+    sketch: >-
+      With $W(\mathbb{C})=\mathbb{Z}/2$ the fibre product $\mathbb{Z}/24\times_{\mathbb{Z}/2}W(\mathbb{C})$ is $\mathbb{Z}/24$. On complex points
+      $\mathbb{A}^3\smallsetminus0\to\mathrm{SL}_6/\mathrm{Sp}_6\to\mathbb{A}^5\smallsetminus0$ becomes $S^5\to SU(6)/Sp(6)\to S^9$, and
+      $\pi_8(SU/Sp)=\pi_{10}(O)=0$ makes the connecting map onto $\pi_8(S^5)$; $\delta$ realizes to that connecting map.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: complex_realization, role: verification}
+    citations:
+      - {ref: AsokFasel2015JAMS, locator: 'Corollary 5.3.1 and its proof (v4, p. 24)', note: 'π^{A¹}_{3,5}(A³ ∖ 0)(C) → π₈(S⁵) = Z/24 an isomorphism, δ ↦ uΣν^top'}
+      - {ref: AsokFasel2015JAMS, locator: '§5.3 (v4, p. 23)', note: 'the realized fibre sequence and π₈(SU/Sp) = 0'}
+      - {ref: AsokFasel2015JAMS, locator: 'Proposition 5.2.1 (v4, p. 22)'}
+    derived_from: [{entry: pi_8_5_of_s_5_3, via: other}]
+    implications:
+      - via: complex_unstable
+        at_base: C
+        property: iso
+        citations: [{ref: AsokFasel2015JAMS, locator: 'Corollary 5.3.1 (v4, p. 24)'}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Corollary 5.3.1 and its proof read on the page image of arXiv 1209.5631v4, p. 24 (§5.3 on p. 23). The proof writes the
+        group over C as Z/24 (realization "yields a homomorphism Z/24 → Z/24").
+    lean: {status: none}
+    added: '2026-12-05'
+  - id: pi_8_5_of_s_5_3
+    atlas: motivic_unstable
+    title: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$, the $24$ of $\nu$ glued to the Witt sheaf
+    target: {p: 5, q: 3}
+    source: {a: 8, b: 5}
+    base: {id: perfect_field, requires: [infinite, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\mathbb{Z}/12\mathbin{.}\W'
+      plain: 'Z/12 . W'
+      extension: {sub: '\mathbb{Z}/12', quotient: '\W', split: unknown, note: 'the fibre product Z/24 ×_{Z/2} W of Proposition 5.2.1, written as an extension (the kernel of Z/24 → Z/2 is Z/12); whether it splits depends on k: over C it is Z/24'}
+    statement: >-
+      For $k$ infinite perfect of characteristic $\neq2$: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\W$, the fibre
+      product of the constant sheaf $\mathbb{Z}/24$ and the Witt sheaf over $\mathbb{Z}/2$ (reduction mod 2, and $\W\to\W/\mathbf{I}=\mathbb{Z}/2$).
+      Its sections are generated as a $\mathrm{GW}(k)$-module by the connecting map $\delta$ of $\mathbb{A}^3\smallsetminus0\to\mathrm{SL}_6/\mathrm{Sp}_6\to\mathbb{A}^5\smallsetminus0$.
+      This is the fifth contraction of $\pi_{3,0}$ (`pi_3_0_of_s_5_3`); the $24$ is that of $\nu\in\pi^s_3$.
+    sketch: >-
+      $\pi_{8,5}=(\pi^{\mathbb{A}^1}_3)_{-5}$; the quotient $\GWsh^3_4$ of `pi_3_0_of_s_5_3` vanishes after five contractions, so the group is
+      $(\mathbf{F}_5)_{-5}$, and $(\mathbf{T}_5)_{-4}\to(\mathbf{F}_5)_{-4}$ is an isomorphism onto the fibre product of $\KM_1/24$ and $\mathbf{I}$ over $\KM_1/2$
+      (Lemma 5.1.1), which contracts once more to $\mathbb{Z}/24\times_{\mathbb{Z}/2}\W$. The index translation and the description of the two maps
+      to $\mathbb{Z}/2$ (contractions of $\KM_1/24\to\KM_1/2$ and $\mathbf{I}\to\KM_1/2$) are the atlas's.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: symplectic_fiber_sequences, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2015JAMS, locator: 'Proposition 5.2.1 and its proof (v4, pp. 22–23)', note: 'π^{A¹}_{3,5}(A³ ∖ 0) ≅ Z/24 ×_{Z/2} W, generated as a K^MW_0(k)-module by δ'}
+      - {ref: AsokFasel2015JAMS, locator: 'Lemma 5.1.1 (v4, p. 21)', note: '(T_{2n+1})_{−2n} ≅ (F_{2n+1})_{−2n}, a fibre product of K^M_1/(2n)! and I over K^M_1/2'}
+      - {ref: AsokFasel2015JAMS, locator: '§2.1 (v4, p. 6)', note: 'π^{A¹}_{i,j} is the sheaf of S^i_s ∧ G_m^{∧j}: the atlas''s π_{i+j,j}; k perfect throughout, infinite for Theorem 2.2.1'}
+    implications:
+      - via: real_unstable
+        at_base: R
+        property: surjective
+        note: 'π_{8,5}(A³ ∖ 0)(R) → π₃(S²) = Z is onto (Corollary 5.4.1, j = 5)'
+        citations: [{ref: AsokFasel2015JAMS, locator: 'Corollary 5.4.1 (v4, p. 24)'}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Proposition 5.2.1 and its proof, Lemma 5.1.1 and §2.1 read on the page images of arXiv 1209.5631v4, pp. 6, 21–23. The
+        hypotheses (infinite perfect, char ≠ 2) are those of Theorem 4.4.1, on which the proof rests (p. 3). The cell
+        (8,5) on S^{5,3} is the atlas's translation of the paper's (3,5).
+    lean: {status: none}
+    added: '2026-12-05'
   - id: afw_pi_4_0_of_s_6_3
     atlas: motivic_unstable
     title: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$
