@@ -6,6 +6,9 @@
   characteristic $\neq2$, $-1$ a sum of four squares) is cited as an earlier confirmation of Bachmann–Hopkins' families and
   the connectivity rule; over $\mathbb{C}$ it prints the integral groups, so `bh_eta_periodic_over_c` and
   `bh_eta_periodic_over_c_zero` are now `citation_checked`. No value, base or status changed.
+- Culver–Quigley, *kq-resolutions I* (arXiv 1905.11952v3): new reference `CulverQuigley2020kq`; its Theorem 5.3 (the
+  2-complete η-periodic stems over algebraically closed fields of characteristic 0, $\mathbb{F}_2[\eta^{\pm1},v_1^4]\{x,y\}$) is cited as a
+  confirmation on the two $\mathbb{C}$ families of the η-periodic atlas.
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 

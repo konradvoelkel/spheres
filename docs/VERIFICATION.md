@@ -2119,3 +2119,19 @@ the atlas's $\pi_{m+n,n}$; for $\eta^{-1}\mathrm{S}$ it does not depend on $n$ a
 Read but not entered: Theorem 4.7 (characteristic 0 with slice profile $\{r_k\}$: $W(k)/2^{r_k}$ in stem $4\ell-1$, ${}_{2^{r_k}}W(k)$ in
 stem $4\ell$, $k=\nu_2(4\ell)$, for $\mathrm{sc}(\eta^{-1}\mathrm{S})$), Conjecture 4.10 (profile $\{3,4,5,\dots\}$ over $\mathbb{Q}$) and the formula it
 implies (p. 13), Conjecture 4.11 ($\eta^{-1}\mathrm{S}^\wedge_2\simeq\mathrm{jw}_3$). Corollary 4.9 is already cited by `or_eta_periodic_witt`.
+
+## Log, 2026-12-05 (Claude, η-periodic: Culver–Quigley, kq-resolutions I, lane C)
+
+Read as arXiv 1905.11952v3 (28 Dec 2020, 56 pp.; the campaign's fetch `pdf/1905.11952v3.pdf`) on the page images of pp. 1–3
+and 39; p. 7 in the text layer. Setting (p. 2): from Theorem C on, an algebraically closed field of characteristic 0, in
+2-complete cellular motivic spectra; p. 7 (4): the results hold for every such field. Indices: $\pi^F_{t,u}$ is the atlas's
+$\pi_{t,u}$; with $\eta$ inverted the η-periodic atlas's stem is $m=t-u$, so $x$ $(0,0)$ is in stem 0, $y$ $(8,5)$ in stem 3, $v_1^4$ $(8,4)$ adds 4.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Culver–Quigley (arXiv 1905.11952v3) | Theorem 5.3 and proof (p. 39); Theorem E (p. 3) | $\pi_{**}(\eta^{-1}S^{0,0})\cong\mathbb{F}_2[h_1^{\pm1},v_1^4]\{x,y\}$, $\lvert\eta\rvert=(1,1)$, $\lvert v_1^4\rvert=(8,4)$, $x$ detected in ${}^{kq}E_\infty^{0,0,0}$, $y$ in ${}^{kq}E_\infty^{1,9,5}$, $\lvert y\rvert=(8,5)$; recovers Andrews–Miller | `bh_eta_periodic_over_c`, `bh_eta_periodic_over_c_zero` (citation, role `confirmation`) |
+| Culver–Quigley v3 | §1 (p. 2); Remark list (4) (p. 7) | the conventions above | the same |
+
+Read but not entered: Theorem B = 2.4 (Milnor–Witt stems 0 and 1 via $kq$, a reinterpretation of Morel and Röndigs–Spitzweck–Østvær,
+whose identification with $K^{MW}_*$ and $K^M_*/24$ uses those works), Theorem C = 5.7 (the $v_1$-torsion-free component of the
+$\mathbb{C}$-motivic stems; notes.md), Theorem D = 7.13 (the spectrum $j_o$).

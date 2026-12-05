@@ -2477,6 +2477,16 @@ references:
       Hopf invariant and the Gysin sequence; the 1-coherent symmetric monoidal structure of the smash product
       (Proposition 4.1.2, p. 90) is "essentially admitted", with a sketch. The thesis was not formalized in a proof
       assistant (p. 1); some of its ingredients were, in the HoTT libraries for Coq, Agda and Lean (p. 2).
+  - id: CulverQuigley2020kq
+    type: preprint
+    authors:
+      - Dominic Leon Culver
+      - J. D. Quigley
+    title: $kq$-resolutions I
+    year: 2020
+    arxiv: '1905.11952'
+    note: >-
+      Read as arXiv v3 (28 Dec 2020); the campaign's state has no journal reference and a published version was not checked. Its $\pi^F_{t,u}(S^{0,0})$ is the atlas's $\pi_{t,u}(\mathbb{1}_F)$ ($\eta\in\pi_{1,1}$, $\nu\in\pi_{3,2}$); from §1 on it works over an algebraically closed field of characteristic 0 in 2-complete cellular motivic spectra (p. 2), and says the results hold for every such field (p. 7, (4)).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5503,12 +5513,17 @@ families:
         role: confirmation
         note: >-
           W(C) ≅ Z/2, and "Over C" the groups are Z/2 for m ≥ 0, m ≡ 0 or 3 (mod 4), reporting Andrews–Miller and Guillou–Isaksen (the line writes π_{m+nα}S for the η-periodic sphere)
+      - ref: CulverQuigley2020kq
+        locator: Theorem 5.3 (v3, p. 39); Theorem E (v3, p. 3)
+        role: confirmation
+        note: >-
+          over an algebraically closed field of characteristic 0, 2-complete and cellular: π_{**}(η⁻¹S^{0,0}) ≅ F₂[η^±1, v₁⁴]{x, y}, |v₁⁴| = (8, 4), |x| = (0, 0), |y| = (8, 5); so F₂ in Milnor–Witt stems m ≥ 0, m ≡ 0, 3 (mod 4). Recovers Andrews–Miller, by the kq-resolution
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-05'
       note: >-
-        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C, and W(C) ≅ Z/2 on p. 1: they print the integral groups over C, Z/2 in these stems. Bachmann–Hopkins' Theorem 8.1 specialized to W(C) = Z/2 gives the same. The 2-completed computations over C (Guillou–Isaksen, Andrews–Miller) are not read.
+        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C, and W(C) ≅ Z/2 on p. 1: they print the integral groups over C, Z/2 in these stems. Bachmann–Hopkins' Theorem 8.1 specialized to W(C) = Z/2 gives the same. The 2-completed computations over C (Guillou–Isaksen, Andrews–Miller) are not read. Culver–Quigley, Theorem 5.3, read on the page image of arXiv 1905.11952v3, p. 39 (Theorem E, p. 3), agrees 2-completed (claude-opus-5-5, 2026-12-05).
     added: '2026-12-05'
   - id: bh_eta_periodic_over_c_zero
     atlas: eta_periodic
@@ -5533,12 +5548,17 @@ families:
         role: confirmation
         note: >-
           k = C satisfies the hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞; cd C = 0, −1 a square): π_{m+nα}(η⁻¹S) = 0 for m ≡ 1, 2 (mod 4) ("otherwise"); integral
+      - ref: CulverQuigley2020kq
+        locator: Theorem 5.3 (v3, p. 39); Theorem E (v3, p. 3)
+        role: confirmation
+        note: >-
+          over an algebraically closed field of characteristic 0, 2-complete and cellular: π_{**}(η⁻¹S^{0,0}) ≅ F₂[η^±1, v₁⁴]{x, y} with x, y in stems 0 and 3 and v₁⁴ in stem 4, so nothing in stems ≡ 1, 2 (mod 4)
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-05'
       note: >-
-        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C: 0 in stems ≡ 1, 2 (mod 4), printed for every k meeting its hypotheses, C among them. Bachmann–Hopkins' Theorem 8.1 with W(C)[1/2] = 0 gives the same.
+        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C: 0 in stems ≡ 1, 2 (mod 4), printed for every k meeting its hypotheses, C among them. Bachmann–Hopkins' Theorem 8.1 with W(C)[1/2] = 0 gives the same. Culver–Quigley, Theorem 5.3, read on the page image of arXiv 1905.11952v3, p. 39 (Theorem E, p. 3), agrees 2-completed (claude-opus-5-5, 2026-12-05).
     added: '2026-12-05'
   - id: bh_eta_periodic_over_r_4n_minus_1
     atlas: eta_periodic
