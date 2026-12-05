@@ -95,6 +95,7 @@ FOLDER = {
     "c2_unstable": "C2Unstable",
     "c2_stable": "C2Stable",
     "etale": "Etale",
+    "eta_periodic": "EtaPeriodic",
 }
 # kind -> Lean hypotheses (over ℤ index variables) for a cell of the kind
 VALID: dict[str, Callable[[Mapping[str, str]], list[str]]] = {
@@ -117,6 +118,7 @@ VALID: dict[str, Callable[[Mapping[str, str]], list[str]]] = {
     "motivic_stable": lambda v: [],
     "c2_stable": lambda v: [],
     "classical_stable": lambda v: [],
+    "eta_periodic": lambda v: [],
 }
 # kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §1.3)
 COORDS: dict[str, Callable[[Mapping[str, str]], dict[str, str]]] = {
@@ -139,6 +141,7 @@ COORDS: dict[str, Callable[[Mapping[str, str]], dict[str, str]]] = {
     "classical_unstable": lambda v: {"k": f"({v['i']} - {v['n']})"},
     "etale": lambda v: {"k": f"({v['i']} - {v['n']})"},
     "classical_stable": lambda v: {},
+    "eta_periodic": lambda v: {},
 }
 
 
@@ -358,6 +361,10 @@ def cell(
         k = need_field(ctx, "the motivic atlas")
         sh = f"StablePi {k} {zexpr(s['s'])} {zexpr(s['w'])}"
         return (sh if level == "sheaf" else f"({sh}).sections"), True
+    if kind == "eta_periodic":
+        k = need_field(ctx, "the η-periodic atlas")
+        sh = f"EtaPeriodicPi {k} {zexpr(s['m'])}"
+        return (sh if level == "sheaf" else f"({sh}).sections"), True
     if level == "sheaf":
         raise Unexpressible(f"no sheaves in the {kind} atlas", "level")
     if kind == "classical_unstable":
@@ -409,7 +416,11 @@ def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
         return out
 
     kind = ctx.kinds[spec["atlas"]]
-    if level == "sheaf" and kind not in ("motivic_unstable", "motivic_stable"):
+    if level == "sheaf" and kind not in (
+        "motivic_unstable",
+        "motivic_stable",
+        "eta_periodic",
+    ):
         g, _ = cell(
             kind,
             "sections",

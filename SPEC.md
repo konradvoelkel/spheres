@@ -730,6 +730,7 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `equivariant_unstable` | $\pi^G_V(S^W)$ | $V, W \in RO(G)$ | the group $G$ ($C_2$ first, then $C_p$, …) | Araki–Iriye (C₂); later literature |
 | `equivariant_stable` | $\pi^G_V(\mathbb{S})$ | $V\in RO(G)$ | $G$ | Araki–Iriye; Bredon; Landweber |
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
+| `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 
 Each atlas declares its own index names, coordinates for its grid, validity condition (what an
 "unstable sphere" is there), and default view. The YAML grows one level: `atlases:` with the
@@ -1124,6 +1125,45 @@ nor a prime.
   besides W068.
 - **Not in the toggle.** Inverting an element ($\eta$, $\rho$, $\tau$) or completing at $(2,\eta)$ changes the object,
   not the coefficients of its groups; such theories belong to atlases of their own, later, joined to these by maps.
+
+### 13.16 The η-periodic atlas (Konrad, 2026-12-05)
+
+Konrad asked whether any of the "Beyond the atlas" results should become an atlas of its own; of the six, the
+$\eta$-periodic stems were recommended and he agreed ("start the η-periodic atlas"). The others stay notes, or wait to
+become bases or localizations of the motivic stable atlas (real closed fields; $\mathbb{Z}[1/2]$ at 2; completion at
+the characteristic).
+
+- **Atlas** `eta_periodic` (kind `eta_periodic`, path `/eta-periodic/`): the groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$
+  of the $\eta$-periodic motivic sphere. Since $\eta\colon\mathbb{G}_m\wedge\mathbb{1}\to\mathbb{1}$ is inverted,
+  $\pi_{s,w}(\mathbb{1}[\eta^{-1}])$ depends only on the Milnor–Witt stem $m=s-w$; the atlas has the one index $m$ and a
+  grid of one row per base, like the classical stable atlas. In Bachmann–Hopkins' notation (§2.4.2, §2.4.7) the group is
+  $\pi_m(\mathbb{1}[\eta^{-1}])_0(k)=\pi_{m,0}$, and $\pi_m(-)_j$ does not depend on $j$.
+- **Bases**: those of the motivic stable atlas that are fields of characteristic $\neq2$ (perfect $k$ with the
+  requirement $\operatorname{char}k\neq2$, characteristic 0, $\mathbb{C}$, $\mathbb{R}$, number fields, $\mathbb{F}_q$).
+  Bachmann–Hopkins need no perfectness; the atlas's general base is perfect, which only narrows the claim. The
+  algebraically closed base is left out: it does not exclude characteristic 2. A map may now list the source bases
+  on which it exists (`bases`); E024 checks those against the target atlas.
+- **Map** `eta_periodization` (kind `eta_periodization`, motivic stable → η-periodic, same base):
+  $\pi_{s,w}(\mathbb{1})\to\pi_{s-w}(\mathbb{1}[\eta^{-1}])$. Where Ormsby–Röndigs prove it an isomorphism
+  (`or_eta_periodic_witt`'s range: characteristic 0, finite cohomological dimension, $-1$ a sum of four squares,
+  $w\geq\max\{3m+5,4m\}$), a map rule could say so; not yet, because the two sides' values are written differently
+  ($W$ against $W[1/2]\otimes\pi^s_m\oplus W/2^{\nu}$, equal only under that hypothesis) and W065 would compare them.
+- **Values**: Bachmann–Hopkins, Theorem 8.1, over every field of characteristic $\neq2$: $W$ in stem 0;
+  $W[1/2]\otimes\pi^s_m\oplus\operatorname{coker}(8n\colon W_{(2)}\to W_{(2)})$ in stem $m=4n-1>0$;
+  $W[1/2]\otimes\pi^s_m\oplus\ker(8n\colon W_{(2)}\to W_{(2)})$ in stem $m=4n>0$; $W[1/2]\otimes\pi^s_m$ otherwise
+  (so $0$ for $m<0$). The cokernel is $W\otimes\mathbb{Z}/2^{\nu_2(8n)}$, the kernel the $2^{\nu_2(8n)}$-torsion of $W$.
+  New symbols: $W[1/2]\otimes\pi^s_m$ (`W_half_pi_s`), the $N$-torsion ${}_N W$ (`W_tors`), the odd part
+  $\pi^s_m[1/2]$ of a classical stem (`pi_s_odd`). Over $\mathbb{C}$ ($W=\mathbb{Z}/2$) and $\mathbb{R}$ ($W=\mathbb{Z}$)
+  the families are written out, as specializations that the source does not print: `unverified` with that reason until
+  the specializations are checked. The display window is fixed at stems $-1$ to $24$: every stem has a value, so the
+  build's widening to the first open column does not apply. The expression language gains `two_part(n)`, the largest power of 2 dividing $n$.
+- **Lean**: placeholder `EtaPeriodicPi k m : AbSheaf k`; statements generated like the motivic stable ones.
+- **Not yet**: the history before Bachmann–Hopkins (Guillou–Isaksen and Andrews–Miller over $\mathbb{C}$, Guillou–Isaksen
+  over $\mathbb{R}$, Wilson over $\mathbb{Q}$ and fields with $\mathrm{cd}_2\le2$, Ormsby–Röndigs) as confirmations, read at
+  their locators; the real realization $\mathbb{1}_{\mathbb{R}}[\eta^{-1}]\to\mathbb{S}[1/2]$ ($\eta\mapsto\pm2$) as a map
+  to the classical stable atlas; Röndigs' vanishing in stems 1 and 2 as a confirmation.
+
+---
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

@@ -16,10 +16,10 @@ test("home opens on the classical unstable atlas and lists every atlas", async (
   const w = watch(page, baseURL);
   await page.goto("/");
   await expect(page.locator("h1")).toHaveText("Atlas of Spheres");
-  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(7);
+  await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(8);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
-  await expect(page.locator(".cards.atlases .card")).toHaveCount(7);
+  await expect(page.locator(".cards.atlases .card")).toHaveCount(8);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });

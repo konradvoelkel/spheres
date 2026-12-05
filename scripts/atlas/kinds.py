@@ -64,6 +64,10 @@ def _cls_coords(t: Idx, s: Idx) -> Idx:
     return {"k": s["k"], "row": 0}
 
 
+def _eta_coords(t: Idx, s: Idx) -> Idx:
+    return {"m": s["m"], "row": 0}
+
+
 def _rep(n: int, m: int) -> str:
     if m == 0:
         return str(n)
@@ -136,6 +140,20 @@ KINDS: dict[str, Kind] = {
         sphere_tex=lambda t: r"\mathbb{S}",
         group_tex=lambda t, s: f"\\pi^s_{{{s['k']}}}",
         vanishing_names=frozenset({"k"}),
+    ),
+    "eta_periodic": Kind(
+        target=(),
+        source=("m",),
+        coords=_eta_coords,
+        valid=lambda t, s: True,
+        modes={"stem": ("m", "row")},
+        mode_labels={"stem": ("Milnor–Witt stem m = s − w", "")},
+        paged=False,
+        sphere_tex=lambda t: r"\mathbb{1}[\eta^{-1}]",
+        group_tex=lambda t, s: (
+            f"\\pi_{{{s['m']}}}(\\mathbb{{1}}[\\eta^{{-1}}])"
+        ),
+        vanishing_names=frozenset({"m"}),
     ),
     "c2_unstable": Kind(
         target=("p", "q"),
@@ -212,6 +230,10 @@ MAPS: dict[
         "etale",
         lambda t, s: ({"n": t["p"]}, {"i": s["a"]}),
     ),
+    ("eta_periodization", "motivic_stable"): (
+        "eta_periodic",
+        lambda t, s: ({}, {"m": s["s"] - s["w"]}),
+    ),
     ("stabilization", "motivic_unstable"): (
         "motivic_stable",
         lambda t, s: ({}, {"s": s["a"] - t["p"], "w": s["b"] - t["q"]}),
@@ -264,6 +286,8 @@ def _stem(kind: str, t: Idx, s: Idx) -> tuple[int, ...]:
         return (s["s"], s["w"])
     if kind in ("classical_unstable", "etale"):
         return (s["i"] - t["n"],)
+    if kind == "eta_periodic":
+        return (s["m"],)
     return (s["k"],)
 
 

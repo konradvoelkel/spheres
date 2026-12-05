@@ -9,6 +9,8 @@ import MotivicAtlas.ClassicalStable.Tables
 import MotivicAtlas.ClassicalUnstable.Families
 import MotivicAtlas.ClassicalUnstable.Rules
 import MotivicAtlas.ClassicalUnstable.Tables
+import MotivicAtlas.EtaPeriodic.Families
+import MotivicAtlas.EtaPeriodic.Rules
 import MotivicAtlas.Etale.Families
 import MotivicAtlas.Maps
 import MotivicAtlas.MotivicStable.Entries

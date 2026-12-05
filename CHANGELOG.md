@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — the η-periodic atlas
+
+- An eighth atlas, `/eta-periodic/` ("Motivic, η inverted", SPEC §13.16; Konrad: "start the η-periodic atlas"): the groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$, indexed by the Milnor–Witt stem $m$ alone, stems −1 to 24, one row per base (fields of characteristic $\neq2$: perfect, characteristic 0, ℂ, ℝ, number fields, $\mathbb{F}_q$). Values from Bachmann–Hopkins, *η-periodic motivic stable homotopy theory over fields* (arXiv 2005.06778v4, Theorem 8.1), `citation_checked` over every field of characteristic $\neq2$: $W$ in stem 0, $W[1/2]\otimes\pi^s_m\oplus W/2^{\nu_2(8n)}$ in stem $4n-1$, $W[1/2]\otimes\pi^s_m\oplus{}_{2^{\nu_2(8n)}}W$ in stem $4n$, $W[1/2]\otimes\pi^s_m$ otherwise, 0 below stem 0; the ℂ and ℝ specializations written out, `unverified` until checked. A map `eta_periodization` from the motivic stable atlas ($m=s-w$); maps may now list the `bases` they exist over. New symbols ($W[1/2]\otimes\pi^s_m$, ${}_NW$, $\pi^s_m[1/2]$), the expression function `two_part(n)`, the Lean placeholder `EtaPeriodicPi`. The note on the η-periodic stems moved from "Beyond the atlas" to Interpretation.
+
 ## 2026-12-05 — the Notes page in three sections
 
 - `/notes/` is now in three sections, Numerology, Interpretation and Beyond the atlas, each ordered like a textbook from the oldest discovery to the newest; the year stands beside each title. It is the year of the oldest original source cited, or a note's new optional `discovered` year where it cites only later expositions (Bernoulli denominators and ζ-values 1966, framed manifolds and the Arf invariant in stems 1 and 2 1950). The six "Beyond the atlas" notes have their own kind `beyond` (schema, SPEC §13.7) and their own heading in the drawer. The line "quotations are marked and kept short" is gone from every note and technique summary; the page says once that the notes are written by Claude from the passages cited.

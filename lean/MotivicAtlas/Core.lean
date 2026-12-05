@@ -80,6 +80,10 @@ axiom ZeroSheaf (k : Type u) [Field k] : AbSheaf k
 /-- Placeholder: the motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)`. -/
 axiom StablePi (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
 
+/-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
+`π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
+axiom EtaPeriodicPi (k : Type u) [Field k] (m : ℤ) : AbSheaf k
+
 /-- Placeholder: the direct sum of two sheaves. -/
 axiom AbSheaf.sum {k : Type u} [Field k] : AbSheaf k → AbSheaf k → AbSheaf k
 

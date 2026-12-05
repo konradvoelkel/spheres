@@ -21,6 +21,15 @@ atlases:
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z, Spec_Z_p]
     display: {m_min: -1, m_max: 20, w_min: -5, w_max: 6}
+  - id: eta_periodic
+    label: Motivic, η inverted
+    kind: eta_periodic
+    path: eta-periodic
+    description: >-
+      Homotopy groups $\pi_m(\mathbb{1}_k[\eta^{-1}])$ of the $\eta$-periodic motivic sphere over a field of
+      characteristic $\neq2$; with $\eta$ inverted, $\pi_{s,w}$ depends only on the Milnor–Witt stem $m=s-w$.
+    bases: [perfect_field, char0_field, C, R, number_field, F_q]
+    display: {m_min: -1, m_max: 24}
   - id: classical_unstable
     label: Classical, unstable
     kind: classical_unstable
@@ -837,6 +846,19 @@ vocabularies:
         by: claude-opus-5-5
         date: '2026-12-04'
         note: "AFW's (−)^∧_ℓ is read as the ℓ-profinite completion; which construction they use was not checked further"
+    - id: eta_periodization
+      label: Inverting η
+      kind: eta_periodization
+      from: motivic_stable
+      to: eta_periodic
+      requires_property: null
+      bases: [perfect_field, char0_field, C, R, number_field, F_q]
+      to_base: same
+      description: >-
+        $\mathbb{1}\to\mathbb{1}[\eta^{-1}]=\operatorname{colim}(\mathbb{1}\xrightarrow{\eta}\mathbb{G}_m^{\wedge-1}\xrightarrow{\eta}\cdots)$;
+        $\pi_{s,w}(\mathbb{1})\to\pi_{s-w}(\mathbb{1}[\eta^{-1}])$.
+      citations: [{ref: BachmannHopkins2020EtaPeriodic, locator: '§1.1 (v4, p. 2)', note: 'the η-periodization E ↦ E[η⁻¹], left adjoint to the inclusion of η-periodic spectra'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
   sheaves:
     - id: KMW
       latex: \KMW_{#}
@@ -986,6 +1008,24 @@ vocabularies:
       role: cell
       cell: {atlas: classical_unstable, source: {i: '#0'}, target: {n: '#1'}}
       description: The classical homotopy group $\pi_i(S^n)$, a cell of the classical unstable atlas.
+    - id: W_half_pi_s
+      plain: W[1/2] (x) pi^s_#0
+      latex: \W[1/2]\otimes\pi^s_{#0}
+      role: sheaf
+      description: >-
+        The Witt sheaf with 2 inverted, tensored with the classical stable stem $\pi^s_m$. Its sections over $k$ are
+        $C(\operatorname{Sper}k,\mathbb{Z}[1/2])\otimes\pi^s_m$: $0$ if $k$ has no ordering, the odd part of $\pi^s_m$
+        ($m>0$) over $\mathbb{R}$.
+    - id: W_tors
+      plain: W[#0]
+      latex: '{}_{#0}\W'
+      role: sheaf
+      description: The $N$-torsion of the Witt sheaf, the kernel of multiplication by $N$.
+    - id: pi_s_odd
+      plain: pi^s_#0[1/2]
+      latex: \pi^s_{#0}[1/2]
+      role: group
+      description: The classical stable stem $\pi^s_m$ with 2 inverted; for $m>0$ its odd-primary part.
 references:
   - id: Morel2012
     type: book
@@ -2729,6 +2769,20 @@ rules:
         summands of prime order.
     added: '2026-12-04'
     exponent: {prime: odd, power: 1}
+  - id: bh_eta_periodic_negative
+    atlas: eta_periodic
+    title: The η-periodic sphere is connective
+    kind: vanishing
+    where: m < 0
+    base: {id: perfect_field, requires: [char_ne_2]}
+    status: proved
+    statement: >-
+      $\pi_m(\mathbb{1}_k[\eta^{-1}])=0$ for $m<0$ over every field of characteristic $\neq2$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 and the first line of its proof (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in the remaining degrees, which vanishes for * < 0; "The cases * ≤ 0 are clear."'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
+    added: '2026-12-05'
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -5206,6 +5260,201 @@ families:
         with every cell the atlas has on these spheres (integral $k\le19$, 2-primary $20\le k\le33$: all nonzero); the open
         status of the groups is the atlas's.
     added: '2026-12-04'
+  - id: bh_eta_periodic_stem_0
+    atlas: eta_periodic
+    title: Stem 0 is the Witt sheaf
+    params: [m]
+    where: m == 0
+    source: {m: m}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: W}
+    statement: >-
+      $\pi_0(\mathbb{1}_k[\eta^{-1}])\cong W$, the sheaf of unramified Witt rings; its sections over $k$ are $W(k)$.
+    sketch: >-
+      Morel: $\pi_0(\mathbb{1})_*\cong K^{MW}_*$, and inverting $\eta$ turns $K^{MW}_*$ into $W[\eta^{\pm1}]$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'π_*(1_k[η⁻¹]) ≅ W for * = 0'}
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: '§2.4.6 (v4, p. 10)', note: 'π_0(1)_* ≅ K^MW_* [Mor04a, Thm 6.2.1], hence π_0(1[η⁻¹])_* ≅ W[η^±1] [Mor12, Lemma 3.10]'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
+    added: '2026-12-05'
+  - id: bh_eta_periodic_stems_4n_minus_1
+    atlas: eta_periodic
+    title: Stems $4n-1$, an image of J in the Witt ring
+    params: [n]
+    where: n >= 1
+    source: {m: 4*n - 1}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\W[1/2]\otimes\pi^s_{@{4*n-1}}\oplus\W/@{two_part(8*n)}', plain: 'W[1/2] (x) pi^s_@{4*n-1} + W/@{two_part(8*n)}'}
+    statement: >-
+      For $n\geq1$, $\pi_{4n-1}(\mathbb{1}_k[\eta^{-1}])\cong W[1/2]\otimes\pi^s_{4n-1}\oplus\operatorname{coker}(8n\colon
+      W_{(2)}\to W_{(2)})$, and the cokernel is $W/2^{\nu_2(8n)}$.
+    sketch: >-
+      Rationally the $\eta$-periodic sphere is $W\otimes\mathbb{Q}$ in stem 0, so the higher stems are torsion and split
+      into the part with 2 inverted, $W[1/2]\otimes\pi^s_*$ (real étale descent), and the 2-local part. 2-locally
+      $\mathbb{1}[\eta^{-1}]$ is the fibre of $\varphi\colon\mathrm{kw}\to\Sigma^4\mathrm{kw}$ lifting $\psi^3-1$; on
+      $\pi_{4n}\mathrm{kw}=W$ it is multiplication by $9^n-1$, which has the 2-adic valuation of $8n$. As classically
+      for the K(1)-local sphere, the cokernel sits in stem $4n-1$ and the kernel in stem $4n$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ coker(8n : W_(2) → W_(2)) for * = 4n − 1 > 0'}
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 1.1 and Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: the fibre sequence 1[η⁻¹]_(2) → kw_(2) → Σ⁴kw_(2); coker(8n) in degree 4n − 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: 'coker(8n) on W_(2) written as W/2^ν₂(8n), the 2-part of 8n (the odd part acts invertibly on W_(2)); the atlas''s rewriting'
+    added: '2026-12-05'
+  - id: bh_eta_periodic_stems_4n
+    atlas: eta_periodic
+    title: Stems $4n$, the torsion of the Witt ring
+    params: [n]
+    where: n >= 1
+    source: {m: 4*n}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\W[1/2]\otimes\pi^s_{@{4*n}}\oplus{}_{@{two_part(8*n)}}\W', plain: 'W[1/2] (x) pi^s_@{4*n} + W[@{two_part(8*n)}]'}
+    statement: >-
+      For $n\geq1$, $\pi_{4n}(\mathbb{1}_k[\eta^{-1}])\cong W[1/2]\otimes\pi^s_{4n}\oplus\ker(8n\colon W_{(2)}\to W_{(2)})$,
+      and the kernel is the $2^{\nu_2(8n)}$-torsion of $W$.
+    sketch: See `bh_eta_periodic_stems_4n_minus_1`; the kernel of $9^n-1$ on $\pi_{4n}\mathrm{kw}=W$ lands in stem $4n$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ ker(8n : W_(2) → W_(2)) for * = 4n > 0'}
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: ker(8n) in degree 4n'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: 'ker(8n) on W_(2) written as the 2^ν₂(8n)-torsion of W (W_(2) has no odd torsion, and the odd part of 8n acts invertibly); the atlas''s rewriting'
+    added: '2026-12-05'
+  - id: bh_eta_periodic_stems_odd_only
+    atlas: eta_periodic
+    title: Stems $\equiv1,2\pmod4$, the part away from 2
+    params: [n, r]
+    where: n >= 0 and (r == 1 or r == 2)
+    source: {m: 4*n + r}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\W[1/2]\otimes\pi^s_{@{4*n+r}}', plain: 'W[1/2] (x) pi^s_@{4*n+r}'}
+    statement: >-
+      For $m>0$ with $m\equiv1,2\pmod4$, $\pi_m(\mathbb{1}_k[\eta^{-1}])\cong W[1/2]\otimes\pi^s_m$; it vanishes when $k$
+      has no ordering, and 2-locally always.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in the degrees not 0, 4n − 1, 4n'}
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
+    added: '2026-12-05'
+  - id: bh_eta_periodic_over_c
+    atlas: eta_periodic
+    title: Over $\mathbb{C}$, $\mathbb{Z}/2$ in stems $\equiv0,3\pmod4$
+    params: [m]
+    where: m >= 1 and (m % 4 == 0 or m % 4 == 3)
+    source: {m: m}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      Over $\mathbb{C}$, $\pi_m(\mathbb{1}[\eta^{-1}])\cong\mathbb{Z}/2$ for $m>0$, $m\equiv0,3\pmod4$; the other positive
+      stems vanish (`bh_eta_periodic_stems_odd_only`, with $W(\mathbb{C})[1/2]=0$), and stem 0 is $W(\mathbb{C})=\mathbb{Z}/2$.
+    sketch: >-
+      Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{C})=\mathbb{Z}/2$: $W[1/2]=0$, and multiplication by $8n$ on
+      $\mathbb{Z}/2$ is zero, so its cokernel and its kernel are both $\mathbb{Z}/2$. This is the pattern
+      $\mathbb{F}_2[\eta^{\pm1},\sigma,\mu_9]/(\eta\sigma^2)$ found 2-completed by Guillou–Isaksen and Andrews–Miller.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to C'}
+      - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
+    verification:
+      level: unverified
+      note: 'the atlas''s specialization of Theorem 8.1 to W(C) = Z/2; Bachmann–Hopkins do not print the groups over C. The 2-completed computations over C (Guillou–Isaksen, Andrews–Miller) are not yet read.'
+    added: '2026-12-05'
+  - id: bh_eta_periodic_over_c_zero
+    atlas: eta_periodic
+    title: Over $\mathbb{C}$, nothing in stems $\equiv1,2\pmod4$
+    params: [m]
+    where: m >= 1 and (m % 4 == 1 or m % 4 == 2)
+    source: {m: m}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: Over $\mathbb{C}$, $\pi_m(\mathbb{1}[\eta^{-1}])=0$ for $m>0$, $m\equiv1,2\pmod4$.
+    sketch: $W(\mathbb{C})[1/2]=0$ in Bachmann–Hopkins' Theorem 8.1.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in these degrees'}
+      - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
+    verification:
+      level: unverified
+      note: 'the atlas''s specialization of Theorem 8.1 to W(C) = Z/2; not printed in this form'
+    added: '2026-12-05'
+  - id: bh_eta_periodic_over_r_4n_minus_1
+    atlas: eta_periodic
+    title: Over $\mathbb{R}$, stems $4n-1$ — the image of J
+    params: [n]
+    where: n >= 1
+    source: {m: 4*n - 1}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{4*n-1}}[1/2]\oplus\mathbb{Z}/@{two_part(8*n)}', plain: 'pi^s_@{4*n-1}[1/2] + Z/@{two_part(8*n)}'}
+    statement: >-
+      Over $\mathbb{R}$, $\pi_{4n-1}(\mathbb{1}[\eta^{-1}])\cong\pi^s_{4n-1}[1/2]\oplus\mathbb{Z}/2^{\nu_2(8n)}$: the odd part
+      of the classical stem and the 2-primary image of J ($\mathbb{Z}/8$, $\mathbb{Z}/16$, $\mathbb{Z}/8$, $\mathbb{Z}/32$ in
+      stems 3, 7, 11, 15).
+    sketch: Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{R})=\mathbb{Z}$ (the signature), so $W[1/2]=\mathbb{Z}[1/2]$ and $W_{(2)}=\mathbb{Z}_{(2)}$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
+    verification:
+      level: unverified
+      note: 'the atlas''s specialization of Theorem 8.1 to W(R) = Z; W(R) = Z is a textbook fact (Lam) whose locator is not yet read'
+    added: '2026-12-05'
+  - id: bh_eta_periodic_over_r_other
+    atlas: eta_periodic
+    title: Over $\mathbb{R}$, the other positive stems — the odd part of $\pi^s_m$
+    params: [m]
+    where: m >= 1 and m % 4 != 3
+    source: {m: m}
+    base: {id: R}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\pi^s_{@{m}}[1/2]', plain: 'pi^s_@{m}[1/2]'}
+    statement: >-
+      Over $\mathbb{R}$, $\pi_m(\mathbb{1}[\eta^{-1}])\cong\pi^s_m[1/2]$ for $m>0$, $m\not\equiv3\pmod4$: in stems $4n$ the
+      kernel of $8n$ on $\mathbb{Z}_{(2)}$ is $0$.
+    sketch: Bachmann–Hopkins' Theorem 8.1 with $W(\mathbb{R})=\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to R'}
+    verification:
+      level: unverified
+      note: 'the atlas''s specialization of Theorem 8.1 to W(R) = Z; W(R) = Z is a textbook fact (Lam) whose locator is not yet read'
+    added: '2026-12-05'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -10646,8 +10895,8 @@ notes:
         Kylling–Wilson's $\pi_{-n,-n}$, $n<0$, is the atlas's $(s,w)=(w,w)$, $w>0$. The sentence on what the atlas admits,
         and the example cells, are the atlas's.
   - id: beyond_eta_periodic_stems
-    kind: beyond
-    title: The η-periodic stems over every field
+    kind: interpretation
+    title: The η-periodic sphere, a K(1)-local sphere for the Witt ring
     text: >-
       The note `eta_inverted_sphere` describes Milnor–Witt stems 0 to 2 of $\mathbb{1}[\eta^{-1}]$. Bachmann and Hopkins
       compute every stem over every field $k$ of characteristic $\neq2$. Localized at 2, $\mathbb{1}[\eta^{-1}]$ is the
@@ -10657,12 +10906,15 @@ notes:
       $W(k)[1/2]\otimes\pi^s_*$, which needs an ordering of $k$. Earlier, 2-completed:
       Guillou–Isaksen and Andrews–Miller over $\mathbb{C}$, Guillou–Isaksen over $\mathbb{R}$, Wilson over $\mathbb{Q}$ and
       over fields with $\mathrm{cd}_2\le2$, including finite fields; integrally, Ormsby–Röndigs where $-1$ is a sum of four
-      squares. These are groups of another spectrum. They agree with the sphere's only in high weight, which the atlas
-      records (`or_eta_periodic_witt`); elsewhere they are outside it.
+      squares. They are the groups of another spectrum, shown since 2026-12-05 as the atlas "Motivic, η inverted"; they
+      agree with the sphere's own groups only in high weight (`or_eta_periodic_witt`).
     about:
       - {atlas: motivic_stable, source: {s: 6, w: 6}}
       - {atlas: motivic_stable, source: {s: 9, w: 6}}
       - {atlas: motivic_stable, source: {s: 10, w: 6}}
+      - {atlas: eta_periodic, source: {m: 3}}
+      - {atlas: eta_periodic, source: {m: 4}}
+      - {atlas: eta_periodic, source: {m: 7}}
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 1.1 (= Theorem 7.8) (v4, pp. 3, 48): the fibre sequence 1[η⁻¹]₍₂₎ → kw₍₂₎ → Σ⁴kw₍₂₎'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: '§8.1 and Theorem 8.1 (v4, pp. 48–49): earlier work; π_*(1[η⁻¹]) in every stem'}
@@ -10677,7 +10929,8 @@ notes:
         LaTeX). The papers of Guillou–Isaksen, Andrews–Miller and Ormsby–Röndigs are named as these two review them;
         Ormsby–Röndigs is in the atlas. That $W(k)[1/2]\neq0$ needs an ordering of $k$ (Pfister), the K(1) comparison as
         paraphrase of Bachmann–Hopkins p. 3, and the pointer to `or_eta_periodic_witt` are the atlas's. Depends on the note
-        `eta_inverted_sphere` (G-06).
+        `eta_inverted_sphere` (G-06) 2026-12-05: kind changed from beyond to interpretation and
+        the last sentence rewritten for the new atlas; no new reading.
   - id: beyond_k1_local_sphere
     kind: beyond
     title: A motivic K(1)-local sphere

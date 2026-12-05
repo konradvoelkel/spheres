@@ -2004,3 +2004,23 @@ SHA-256 f3a092a9…8a65; not an arXiv paper, no download).
 
 Check made by the atlas: $|\beta_s|=16s-6$ at $p=3$ ($|\beta_{s/j}|=(sp+s-j)q-2$, $q=4$) gives 74 for $\beta_5$ and 94
 for $\beta_1^2\beta_5$; the table's own stems 10, 26, 42, 74, 90 for $\beta_1,\beta_2,\beta_3,\beta_5,\beta_6$ agree.
+
+## Log, 2026-12-05 (Claude, the η-periodic atlas: Bachmann–Hopkins, η-periodic motivic stable homotopy theory over fields)
+
+Read in the text layer of arXiv 2005.06778v4 (3 May 2021; SHA-256 4201d4fe…44a1), pp. 2–3, 9–10 and 48–49, downloaded
+from arxiv.org into the session's scratch directory.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bachmann–Hopkins (arXiv 2005.06778v4) | §1.1 (p. 2) | the η-periodization $E\mapsto E[\eta^{-1}]$, a colimit along $\eta$, is left adjoint to the inclusion of η-periodic spectra; Morel: $\pi_0(\mathbb{1}[\eta^{-1}])\cong W(k)$ | map `eta_periodization` |
+| BH v4 | §2.4.2 and §2.4.7 (pp. 9–10) | $\underline{\pi}_i(E)_j$ is the sheaf of maps from $\Sigma^i$ to $E\wedge\mathbb{G}_m^{\wedge j}$; $\pi_{i,j}=\underline{\pi}_{i-j}(E)_{-j}$, so $\pi_m(E)_0=\pi_{m,0}$ | SPEC §13.16 (indexing) |
+| BH v4 | §2.4.6 (p. 10) | $\underline{\pi}_0(\mathbb{1})_*\cong K^{MW}_*$ (Morel), hence $\underline{\pi}_0(\mathbb{1}[\eta^{-1}])_*\cong W[\eta^{\pm1}]$ | family `bh_eta_periodic_stem_0` |
+| BH v4 | Theorem 1.1, Corollary 1.3 (1) (p. 3) | over a field of characteristic $\neq2$, $\mathbb{1}[\eta^{-1}]_{(2)}$ is the fibre of $\varphi\colon\mathrm{kw}_{(2)}\to\Sigma^4\mathrm{kw}_{(2)}$ ($\beta\varphi=\psi^3-1$); 2-locally the stems are $W_{(2)}$, coker and ker of $8n$, and 0 | families `bh_eta_periodic_stems_4n_minus_1`, `_4n` |
+| BH v4 | Theorem 8.1 and proof (pp. 48–49) | integrally: $W$ in stem 0; $W[1/2]\otimes\pi^s_*\oplus\operatorname{coker}(8n)$ in stem $4n-1>0$; $\oplus\ker(8n)$ in stem $4n>0$; $W[1/2]\otimes\pi^s_*$ otherwise; "the cases $*\le0$ are clear"; $\varphi$ is $9^n-1$ on $\pi_{4n}\mathrm{kw}$, and $\nu_2(9^n-1)=\nu_2(8n)$ (Lemma 8.2) | all families and the rule `bh_eta_periodic_negative` |
+
+The atlas's own steps: $\operatorname{coker}(8n)$ on $W_{(2)}$ written as $W/2^{\nu_2(8n)}$ and $\ker(8n)$ as the
+$2^{\nu_2(8n)}$-torsion of $W$ (the odd part of $8n$ is a unit on $W_{(2)}$, and $W_{(2)}$ has no odd torsion); the
+families over $\mathbb{C}$ and $\mathbb{R}$ specialize Theorem 8.1 with $W(\mathbb{C})=\mathbb{Z}/2$ and $W(\mathbb{R})=\mathbb{Z}$
+and stay `unverified` (the paper prints no groups over a particular field). The perfect base with $\operatorname{char}\neq2$
+narrows the theorem, which needs no perfectness; algebraically closed fields are left out of the atlas's bases because
+the base does not exclude characteristic 2.

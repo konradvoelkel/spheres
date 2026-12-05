@@ -507,6 +507,7 @@
             "c2_unstable",
             "classical_stable",
             "classical_unstable",
+            "eta_periodic",
             "etale",
             "motivic_stable",
             "motivic_unstable"
@@ -729,6 +730,7 @@
             "c2_betti",
             "completion",
             "complex_betti",
+            "eta_periodization",
             "etale",
             "fixed_points",
             "real_betti",
@@ -751,6 +753,13 @@
             "string",
             "null"
           ]
+        },
+        "bases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The source atlas's bases on which the map exists, when not all of them (e.g. inverting η: fields of characteristic ≠ 2 only). With to_base 'same', E024 asks these to be bases of the target atlas."
         },
         "to_base": {
           "type": "string"

@@ -8,7 +8,14 @@ import pytest
 from atlas import domain
 from atlas import lean as L
 from atlas import terms as T
-from atlas.expr import ExprError, adams_m, compile_expr, landweber_b, names_read
+from atlas.expr import (
+    ExprError,
+    adams_m,
+    compile_expr,
+    landweber_b,
+    names_read,
+    two_part,
+)
 from conftest import CHECKED, ValidateCodes, minimal
 
 VOC = T.Vocabulary({})
@@ -230,3 +237,19 @@ def test_bundle_shows_the_exponent_on_its_cells() -> None:
     assert hit[0]["constraints"][0]["text"] == "3¹ kills the 3-primary part"
     (rule,) = [r for r in b["rules"] if r["id"] == "selick"]
     assert rule["cell_count"] == 4
+
+
+def test_two_part_is_the_2_adic_part() -> None:
+    assert [two_part(8 * n) for n in range(1, 9)] == [
+        8,
+        16,
+        8,
+        32,
+        8,
+        16,
+        8,
+        64,
+    ]
+    assert compile_expr("two_part(8*n)", {"n"})({"n": 6}) == 16
+    with pytest.raises(ExprError):
+        two_part(0)

@@ -38,7 +38,7 @@ ORIGIN_RANK = {
     "transport": 3,
     "rule_vanishing": 4,
 }
-MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable"}
+MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
 
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
@@ -505,6 +505,9 @@ class Atlas:
         elif k == "classical_stable":
             for kk in range(d.get("k_min", 0), d.get("k_max", 0) + 1):
                 out.append(({}, {"k": kk}))
+        elif k == "eta_periodic":
+            for m in range(d.get("m_min", 0), d.get("m_max", 0) + 1):
+                out.append(({}, {"m": m}))
         return out
 
     def in_window(self, atlas_id: str, t: Idx, s: Idx) -> bool:
@@ -819,11 +822,15 @@ class Atlas:
     def map_bases(self, m: dict[str, Any]) -> list[str]:
         """Bases of the source atlas on which the map exists."""
         need = m.get("requires_property")
+        only = m.get("bases")
         return [
             b
             for b in self.atlas_bases(m["from"])
-            if not need
-            or need in (self.bases.get(b) or {}).get("properties", [])
+            if (
+                not need
+                or need in (self.bases.get(b) or {}).get("properties", [])
+            )
+            and (only is None or b in only)
         ]
 
     def map_level(self, m: dict[str, Any]) -> tuple[str, str]:

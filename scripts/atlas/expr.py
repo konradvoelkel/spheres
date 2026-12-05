@@ -2,7 +2,7 @@
 
 Grammar: integer constants, names from an allowlist, + - * %, integer division `//` by a positive
 constant, unary -, comparisons (chained), and / or / not, and calls of the functions in FUNCS
-(`adams_m(k)`, `landweber_b(n)`) on one argument. Interpreted node by node; nothing is ever passed
+(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`) on one argument. Interpreted node by node; nothing is ever passed
 to eval().
 """
 
@@ -75,9 +75,17 @@ def landweber_b(n: int) -> int:
     return int(2**theta * (4 if n % 4 == 0 else 2))
 
 
+def two_part(n: int) -> int:
+    """The largest power of 2 dividing n, 2^nu_2(n): two_part(24) = 8 (Bachmann–Hopkins' 8n, SPEC §13.16)."""
+    if n < 1:
+        raise ExprError(f"two_part({n}): n must be positive")
+    return n & -n
+
+
 FUNCS: dict[str, Callable[[int], int]] = {
     "adams_m": adams_m,
     "landweber_b": landweber_b,
+    "two_part": two_part,
 }
 
 

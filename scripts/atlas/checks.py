@@ -289,7 +289,7 @@ def check_vocab(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 )
             tb = m.get("to_base")
             if tb == "same":
-                if set(A.atlas_bases(m["from"])) - set(A.atlas_bases(m["to"])):
+                if set(A.map_bases(m)) - set(A.atlas_bases(m["to"])):
                     out.append(
                         Finding(
                             "E024",
