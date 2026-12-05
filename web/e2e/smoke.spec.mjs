@@ -198,7 +198,7 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   // one group per atlas; links about whose map nothing is recorded are folded away
   await expect(d.locator("section.links > h4")).toHaveText(["Motivic, stable", "C₂-equivariant, stable", "Classical, unstable"]);
   const more = d.locator("section.links > details.more").first();
-  await expect(more.locator("summary")).toContainText(/^\+\d+ more \(nothing recorded about the map\)$/);  // the count grows with the data
+  await expect(more.locator("summary")).toContainText(/^\+\d+ more \((\d+ with )?nothing recorded about the map\)$/);  // counts grow with the data; some links may have a recorded map
   await expect(more.locator("ul.links")).toBeHidden();
   await expect(d).not.toContainText("motivic_stable_pi_3_1_c");               // titles, not ids
   // notes: title and first sentence; the rest on demand
