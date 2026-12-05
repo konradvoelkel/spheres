@@ -122,6 +122,10 @@
 - Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (2nd ed., AMS Chelsea 2003): the 2-primary stable
   stems 34–39 and 41–45 (Table A3.3 with the $v_1$-periodic summands added), the technique "Adams–Novikov spectral
   sequence", and Ravenel's odd-primary tables as the read source for the odd-primary vanishing in $\pi^s_{61}=0$.
+- Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (2nd ed.), Tables A3.4–A3.5: the 3-primary
+  components of the stable stems 91–106 and the 5-primary components of 91–126, marked as completed at 3 and at 5 (the
+  first odd-primary localized values in the classical stable atlas; no integral values follow, the 2-primary parts are
+  not known to the atlas there).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

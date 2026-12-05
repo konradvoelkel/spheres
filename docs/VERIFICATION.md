@@ -1528,3 +1528,32 @@ prime; coker $J$ has nothing in 61 at 3 and 5 (Tables A3.4, A3.5) and nothing be
 Not entered from Ravenel here: stems $\le33$ of Table A3.3 (Toda's table and the 2-primary cells of A-06, A-07 hold them;
 they agree), the figures and the Adams/Adams–Novikov names, Toda's unstable table A3.6 (in the atlas from Toda), and the
 rest of the book. The odd-primary tables go in A-31.
+
+## Log, 2026-12-04 (Claude, classical stable stems: Ravenel's 3- and 5-primary tables, stems 91–126)
+
+Read on the rendered pages (pdftoppm, 150–300 dpi) of the author's online PDF of the second edition of Ravenel's green
+book (PDF of 6 March 2008); page numbers are the book's printed ones.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ravenel, 2nd ed. (online PDF) | Table A3.4 and footnote (p. 369) | 3-primary stable homotopy excluding im $J$, stems 10–108; order 3 unless indicated ($x_{45}$, $x_{75}$, $x_{93}$ of order 9) | `ravenel_three_primary_stems_91_106` |
+| Ravenel | Table A3.5 (pp. 370–375) | 5-primary stable homotopy excluding im $J$ to stem 999; in 91–126 the elements $\alpha_1\beta_2$ (93), $\beta_1^3$ (114), $\alpha_1\beta_1^3$ (121), $\beta_1\beta_2$ (124) | `ravenel_five_primary_stems_91_126` |
+| Ravenel | Appendix 3, p. 366 | the omitted $v_1$-periodic part at $p=3,5$ is exactly im $J$: $\mathbb{Z}/p^{m+1}$ in stem $(2p-2)t-1$, $t=sp^m$, $p\nmid s$ | both tables (im $J$ summands) |
+| Ravenel | Theorem 1.1.13 (p. 5) | im $J$ in stem $4k-1$ is cyclic with $p$-component $\mathbb{Z}_{(p)}/(pk)$ if $(p-1)\mid 2k$, else 0; it is a direct summand (text after the theorem) | both tables |
+| Ravenel | Theorem 1.1.14 (p. 5) | the $p$-component of coker $J$ in dimensions $\le3pq-6$: seven generators of order $p$ | `ravenel_five_primary_stems_91_126` (order 5 through stem 114) |
+| Ravenel | Theorem 7.5.3, list $O$ (pp. 278–279) | the $p=3$ computation behind Table A3.4, printed to stem 106 | `ravenel_three_primary_stems_91_106` |
+| Ravenel | §7.6 opening (p. 281), Theorem 7.6.5 first installment (p. 284) | the $p=5$ computation reaches the 1000-stem; list $O$ has 93, 114, 121, 124 in this range | `ravenel_five_primary_stems_91_126` |
+
+The atlas's own steps: each cell is the coker $J$ part of the table plus the im $J$ summand; the order 5 of
+$\alpha_1\beta_1^3$ and $\beta_1\beta_2$ (beyond Theorem 1.1.14's range) because $\alpha_1$ and $\beta_1$ have order 5.
+Check of the method (script, atlas's): the odd-primary parts predicted from Tables A3.4, A3.5 and Theorems 1.1.13,
+1.1.14 (for $p\ge7$: coker $J$ only $\beta_1$ in stem $pq-2$ and $\alpha_1\beta_1$ in $(p+1)q-3$ below 126) agree with
+the odd-primary parts of columns 2 and 3 of Isaksen–Wang–Xu's Table 1 (arXiv 2001.04247v1, pp. 3–5, page images) in
+**every stem 1–90**.
+
+Left out: stem 101 at $p=3$ (Table A3.4: $\beta_1^2\gamma_2$, $\beta_1^2x_{81}$; Theorem 7.5.3 lists only
+$\underline2\beta_1^2\beta_5=\beta_1^2x_{81}$ at 101, and prints a second, dimensionally impossible line
+$\underline2\beta_1^2\beta_5$ under 100); stems 107 and 108 at $p=3$ (in the table, beyond the end of the printed list
+$O$); stem 116 at $p=5$ (value $0$; the validator compares it with the open integral family
+`bbq_192_periodic_tmf_detected_simple_torsion` of A-05 and reports E062, see notes); $p\ge7$ (no tables entered; see
+notes).
