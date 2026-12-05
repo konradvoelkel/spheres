@@ -104,6 +104,10 @@
 - Inoue and Mukai, *The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres* (arXiv 1210.0995v1, 2012),
   read: the original determination of $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$ (2-primary), which Oda left open, now cited at
   Theorem 1.1 on the two cells of the 2-primary 25–31-stem table (values unchanged, both agree).
+- Mimura, *On the generalized Hopf homomorphism and the higher composition. Part II* (J. Math. Kyoto Univ. 4, 1965),
+  read in the original: the integral groups $\pi_{n+k}(S^n)$ for $k=21,22$, $2\le n\le k+2$ (45 cells of the classical
+  unstable atlas, odd parts quoted there from Toda), and the original credited as read on the 2-primary table of the
+  same stems; one misprint of the paper's appendix ($\pi_{36}(S^{14})$) is corrected from its Theorem B.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

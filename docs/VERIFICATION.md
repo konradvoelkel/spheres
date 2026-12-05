@@ -1405,3 +1405,33 @@ alternatives (1.1), (1.2) on p. 1 in the text layer.
 
 The 2-part of A-42's integral $\pi_{40}(S^9)\cong\mathbb{Z}/4080\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^3$ is
 $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^4$, the same group (the atlas's arithmetic).
+
+## Log, 2026-12-04 (Claude, classical unstable stems 21 and 22: Mimura 1965)
+
+Read on the 300 dpi page images of the journal version (J. Math. Kyoto Univ. 4-2 (1965) 301–326), a scan supplied by
+Konrad; the text layer is OCR and was not used for any number. Printed page numbers (PDF p. 1 is p. 301).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura 1965 (journal) | Introduction, Theorem A (pp. 301–302) | the 2-primary components $\pi^n_{n+21}$, $2\le n\le23$, with generators, and $(G_{21}:2)\cong(\mathbb{Z}/2)^2$; $\pi^{22}_{43}\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^2$ | `mimura_1965_stems_21_22`, `mimura_stems_21_22` |
+| Mimura 1965 | Theorem B (pp. 302–303) | the 2-primary components $\pi^n_{n+22}$, $2\le n\le24$, and $(G_{22}:2)\cong(\mathbb{Z}/2)^2$; $\pi^{14}_{36}\cong\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$ | `mimura_1965_stems_21_22`, `mimura_stems_21_22` |
+| Mimura 1965 | §8, p. 321 | $\pi^{14}_{36}=\{\sigma^{*\prime\prime},\omega_{14}\nu^2_{30},\varepsilon_{14}\kappa_{22},\nu_{14}\bar\sigma_{17}\}\cong\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$ in the computation | `mimura_1965_stems_21_22` (cell $n=14$, $i=36$) |
+| Mimura 1965 | Appendix, p. 325 | odd components quoted from Toda, "On iterated suspensions" (then to appear): of $\pi_{2m+22}(S^{2m+1})$: $\mathbb{Z}/3$ for $m=2,3,4$, else $0$; of $\pi_{2m+23}(S^{2m+1})$: $\mathbb{Z}/105,\mathbb{Z}/45,\mathbb{Z}/9,\mathbb{Z}/9,\mathbb{Z}/3$ for $m=1,\dots,5$, $0$ for $m\ge6$; even $n$ by Serre's isomorphism | `mimura_1965_stems_21_22` |
+| Mimura 1965 | Appendix, Table of $\pi_{n+21}(S^n)$ and $\pi_{n+22}(S^n)$ (pp. 325–326) | the integral groups for $n=1,\dots,23$ and $n\ge24$ | `mimura_1965_stems_21_22` (transcribed from here) |
+
+One disagreement inside the paper: the Appendix table prints $\pi_{36}(S^{14})\cong16+(2)^2$, Theorem B and the
+computation on p. 321 give $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$ (four generators); neither has an odd part. The atlas
+enters Theorem B's group and says so in the cell's note; Yang et al. (Appendix B.3.2, as transcribed in A-06) agree with
+Theorem B.
+
+The atlas's own checks, in Python on the transcription: the 2-parts of all 45 Appendix groups ($2\le n\le k+2$) equal
+Theorems A and B except $\pi_{36}(S^{14})$; the odd parts for odd $n$ equal the quoted odd components; for even $n=2m$ the
+odd parts equal those of $\pi_{n+k-1}(S^{n-1})\oplus\pi_{n+k}(S^{4m-1})$ (Serre's isomorphism) computed from this table,
+Toda's tables, the stable stems and $\pi_{23}(S^3)$ of Mimura–Toda (all 23 even cells agree); Theorems A and B agree with
+all 45 cells of `mimura_stems_21_22` (Yang et al.); the stable cells ($(\mathbb{Z}/2)^2$ in both stems) agree with
+Isaksen–Wang–Xu; every odd-primary part of $\pi_k(S^3)$ is of exponent $p$ (Selick).
+
+Not entered from Mimura 1965: the generators and composition relations (§§1–6; the atlas has no compositions); the
+generalized Hopf homomorphism and higher compositions as tools; the column $n=1$ ($0$, already the family
+`pi_i_s1_vanishing`); the stable groups $\pi^s_{21}$, $\pi^s_{22}$ as stable entries (the stable cells are Isaksen–Wang–Xu's
+already; Mimura's are the cells $n=k+2$ of the table).
