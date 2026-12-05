@@ -1946,6 +1946,20 @@ references:
       printed ones in that file: Theorems 1.1.13–1.1.14 on p. 5, Theorem 7.5.3 on pp. 278–279, Appendix 3 tables on
       pp. 366–375. Volume, year and DOI from the lead record (doi 10.1090/chel/347), not checked against the printed
       AMS volume, whose pagination may differ.
+  - id: Kochman1990
+    type: book
+    authors: [Stanley O. Kochman]
+    title: 'Stable Homotopy Groups of Spheres: A Computer-Assisted Approach'
+    year: 1990
+    venue: Lecture Notes in Mathematics, Springer
+    volume: '1423'
+    doi: 10.1007/BFb0083795
+    note: >-
+      Read as a scan of the printed book (Springer, 1990); page numbers are the printed ones (Appendix 1, "The stable
+      stems", pp. 294–296). Works only at the prime 2 (preface, p. iv), so its stems are 2-primary components. Later
+      work corrects several of its stems from 51 on (Isaksen, Stable stems, arXiv 1407.8418v2, §1.4: π₅₆ has order 2,
+      not 4; π₅₇ order 8, not 16; Wang–Xu: π₆₁ = 0); the atlas takes over only stems that agree with Isaksen–Wang–Xu.
+      DOI from the lead record, not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6441,13 +6455,16 @@ tables:
       - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', note: 'transcribed from here, read on the page images; the group column writes ⊗ for ⊕ in stems 23 and 34 (the elements listed show a direct sum)'}
       - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the list of omitted v₁-periodic summands', note: 'added to each stem by the atlas'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, columns 1 and 3 (v1, pp. 3–4)', note: 'later confirmation: the 2-primary components agree in all stems entered here'}
+      - {ref: Kochman1990, locator: 'Appendix 1 (p. 295)', note: 'independent confirmation (computer-assisted, Atiyah–Hirzebruch spectral sequence for BP): the same 2-primary groups in stems 34–39 and 41–45; in stem 40 Kochman, like Ravenel, has order 2⁷'}
+      - {ref: BarrattMahowaldTangora1970, locator: null, note: 'original computation through stem 45 with Mahowald–Tangora (Topology 6, 1967) as corrected by Bruner (Topology 23, 1984), as attributed by Kochman, §1.1 (p. 1); not read'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
         Table A3.3 and the list on p. 366 read on the rendered pages; the sums and the comparison with
-        Isaksen–Wang–Xu (Table 1 read on the page image of arXiv 2001.04247v1, p. 4) are the atlas's.
+        Isaksen–Wang–Xu (Table 1 read on the page image of arXiv 2001.04247v1, p. 4) are the atlas's. Kochman's
+        Appendix 1 and his attribution on p. 1 read on the page images of the printed book (A-32).
     added: '2026-12-04'
     cells:
       - {source: {k: 34}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}, note: '2-primary component. Table A3.3: Z/4 ⊕ (Z/2)² (printed with ⊗); plus Z/2 (stem ≡ 2 mod 8)'}
@@ -6588,6 +6605,46 @@ tables:
       - {source: {k: 125}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
       - {source: {k: 126}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
     localization: {kind: completion, at: 5}
+  - id: kochman_stable_stems_46_59_two_primary
+    atlas: classical_stable
+    title: 2-primary stable stems 46 to 59, after Kochman
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **2-primary components.** The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $46\le k\le50$,
+      $k=52,53,58,59$, from Kochman's table of the first 64 stems (he works only at the prime 2). Each agrees with
+      the 2-primary part of Isaksen–Wang–Xu's Table 1. Kochman's other stems from 46 to 64 are not taken over: 51,
+      55, 56, 57, 61, 62 and 64 disagree with later work, 54 and 63 are given only up to an extension, and 60 is
+      already in the atlas (Wang–Xu).
+    sketch: >-
+      Kochman computes the Atiyah–Hirzebruch spectral sequence $H_*(BP;\pi^s_*)\Rightarrow\pi_*BP$ inductively by
+      computer, using that $\pi_*BP\to H_*BP$ is injective, and solves extensions with Toda brackets.
+    techniques: []
+    citations:
+      - {ref: Kochman1990, locator: 'Appendix 1 (pp. 295–296)', note: 'transcribed from here, read on the page images of the scan; each group is written as a sum of cyclic groups with named generators'}
+      - {ref: Kochman1990, locator: 'Preface (pp. iii–iv)', note: 'works exclusively at the prime two; the method through the Atiyah–Hirzebruch spectral sequence for BP'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, columns 1 and 3 (v1, p. 4)', note: 'later confirmation: the 2-primary components agree in every stem entered here'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Appendix 1 and the preface read on the page images of the scan (the text layer is poor); the comparison with
+        Isaksen–Wang–Xu (Table 1 read on the page image of arXiv 2001.04247v1, p. 4) is the atlas's.
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 46}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component. Kochman: four Z/2 (ηD[45], ηA[45,1], ηA[45,2], η²C[44]); IWX: 2⁴'}
+      - {source: {k: 47}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/32 + Z/4 + (Z/2)^3'}, note: '2-primary component. Kochman: Z/4 B[47], three Z/2, Z/32 γ₅; IWX: 2³·4 and 32'}
+      - {source: {k: 48}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: 'Z/4 + (Z/2)^4'}, note: '2-primary component. Kochman: Z/4 νD[45], four Z/2; IWX: 2³·4 and 2'}
+      - {source: {k: 49}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component. Kochman: α₆, η²γ₅; IWX: 0 and 2²'}
+      - {source: {k: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component. Kochman: A[50,1], A[50,2], ηα₆; IWX: 2² and 2'}
+      - {source: {k: 52}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component. Kochman: A[52,1], A[52,2], ησC[44]; IWX: 2³'}
+      - {source: {k: 53}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component. Kochman: four Z/2; IWX: 2⁴'}
+      - {source: {k: 58}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component. Kochman: ηA[57], ηα₇; IWX: 2 and 2'}
+      - {source: {k: 59}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-primary component. Kochman: A[59,1], A[59,2], Z/8 β₇; IWX: 2² and 8'}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable

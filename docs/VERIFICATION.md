@@ -1557,3 +1557,25 @@ $\underline2\beta_1^2\beta_5$ under 100); stems 107 and 108 at $p=3$ (in the tab
 $O$); stem 116 at $p=5$ (value $0$; the validator compares it with the open integral family
 `bbq_192_periodic_tmf_detected_simple_torsion` of A-05 and reports E062, see notes); $p\ge7$ (no tables entered; see
 notes).
+
+## Log, 2026-12-04 (Claude, classical stable stems: Kochman, LNM 1423, 2-primary stems 46–59)
+
+Read on the page images (pdftoppm, 100–200 dpi) of a scan of the printed book (Springer LNM 1423, 1990; the text layer is
+poor and was used only to find pages); page numbers are the printed ones. Isaksen–Wang–Xu's Table 1 read on the page
+images of arXiv 2001.04247v1 (pp. 3–5); Isaksen's *Stable stems* read in arXiv 1407.8418v2 (text, §1.4).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kochman, LNM 1423 (scan) | Preface, pp. iii–iv | computes the first 64 stems by the Atiyah–Hirzebruch spectral sequence for $BP$; works exclusively at the prime two | `kochman_stable_stems_46_59_two_primary` (2-primary reading) |
+| Kochman | Appendix 1, "The stable stems" (pp. 294–296) | the groups of stems 0–64 as sums of cyclic groups with named generators; composition series only in 54, 62, 63 | `kochman_stable_stems_46_59_two_primary`; confirmation on `ravenel_stable_stems_34_45_two_primary` |
+| Kochman | §1.1, p. 1 | the first 45 stems by Barratt–Mahowald–Tangora and Mahowald–Tangora, as corrected by Bruner | original attribution on `ravenel_stable_stems_34_45_two_primary` |
+| Isaksen–Wang–Xu, PNAS (arXiv 2001.04247v1) | Table 1, columns 1 and 3 (pp. 3–5) | 2-primary components | comparison |
+| Isaksen, *Stable stems* (arXiv 1407.8418v2) | §1.4 | calculations inconsistent with Kochman: $d_3(Q_2)=gt$, so $\pi_{56}$ has order 2, not 4, and $\pi_{57}$ order 8, not 16; hidden extensions in 45, 50 | the stems left out (notes) |
+
+Comparison (atlas's): Kochman's 2-primary groups agree with Isaksen–Wang–Xu in stems 1–39, 41–50, 52, 53, 58, 59, 60;
+they differ in 40 (Kochman order $2^7$, IWX $2^6$; Ravenel agrees with Kochman), 51 (Kochman
+$\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8$, IWX and Wang–Xu $\mathbb{Z}/2\oplus(\mathbb{Z}/8)^2$), 55
+($\mathbb{Z}/2\oplus\mathbb{Z}/16$ vs $\mathbb{Z}/16$), 56 ($(\mathbb{Z}/2)^3$ vs $\mathbb{Z}/2$), 57 ($(\mathbb{Z}/2)^4$
+vs $(\mathbb{Z}/2)^3$), 61 ($(\mathbb{Z}/2)^2$ vs 0), 62 (order $2^7$ vs $2^4$), 64 ($(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^2$
+vs $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$, same order); 54 and 63 are composition series (orders 8 and $2^{11}$, as in
+IWX). Entered: 46–50, 52, 53, 58, 59.

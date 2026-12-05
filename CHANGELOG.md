@@ -126,6 +126,9 @@
   components of the stable stems 91–106 and the 5-primary components of 91–126, marked as completed at 3 and at 5 (the
   first odd-primary localized values in the classical stable atlas; no integral values follow, the 2-primary parts are
   not known to the atlas there).
+- Kochman, *Stable Homotopy Groups of Spheres: A Computer-Assisted Approach* (LNM 1423, 1990): the 2-primary stable
+  stems 46–50, 52, 53, 58, 59 (the stems of his table that later work confirms), and Kochman with the original
+  attribution to Barratt–Mahowald–Tangora on Ravenel's 2-primary table of stems 34–45.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
