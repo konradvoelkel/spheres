@@ -101,6 +101,9 @@
   original: the announcements of the 2-primary stems 25–31 and of parts of the stems 32 and 33 confirm 185 of the
   186 groups the atlas has from Yang et al. and Yang–Wu; they are cited at the cells. The one disagreement,
   $\pi_{39}(S^6)$ (order $2^7$ announced, $2^8$ in the later literature), is marked at the cell.
+- Inoue and Mukai, *The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres* (arXiv 1210.0995v1, 2012),
+  read: the original determination of $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$ (2-primary), which Oda left open, now cited at
+  Theorem 1.1 on the two cells of the 2-primary 25–31-stem table (values unchanged, both agree).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

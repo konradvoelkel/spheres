@@ -1865,6 +1865,14 @@ references:
     doi: 10.3792/pjaa.53.215
     note: >-
       Read in the journal version (No. 7, communicated Dec. 12, 1977) on the page images. An announcement without proofs, continuing part I: $\pi^n_{n+29}$ and $\pi^n_{n+30}$ for all $n$, $\pi^n_{n+31}$ for $n\le29$, and $\pi^n_{n+32}$, $\pi^n_{n+33}$ for $n\le8$ (again without $n=2,4,8$); §§5–8. Left open there (p. 215): one summand of $\pi^9_{40}$, and the extensions of $\pi^{10}_{41}$ and of $\pi^n_{n+33}$ for $n=6,7,8$. §6 says "the remaining part of the 31-stem" where the groups computed are those of the 30-stem (p. 217).
+  - id: InoueMukai2012
+    type: preprint
+    authors: [Tomohisa Inoue, Juno Mukai]
+    title: The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres
+    year: 2012
+    arxiv: '1210.0995'
+    note: >-
+      Read as arXiv v1 (3 Oct 2012), the only version, on the page images (pp. 1–2). Theorem 1.1 determines the 2-primary components $\pi^9_{40}$ and $\pi^{10}_{41}$ that Oda (1979, Theorem 3(c), quoted on p. 1) left open: $\pi^9_{40}\cong(\mathbb{Z}/2)^4\oplus\mathbb{Z}/16$ (the summand $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is $0$) and $\pi^{10}_{41}\cong\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4$ ($\delta_{10}\sigma_{34}=2\kappa^*_{10}$). Here $\pi^n_k$ is the torsion-free part plus the 2-primary component of $\pi_k(S^n)$. The journal version with the same title (`InoueMiyauchiMukai2015`, J. Fac. Sci. Shinshu Univ. 46, with Miyauchi as a third author per Yang et al.'s bibliography) was not read.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5628,7 +5636,7 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      **2-primary components, not the integral groups:** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $25\le k\le31$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Oda (1979); the groups $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$, whose extensions Oda left open, from Inoue–Miyauchi–Mukai (2015). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given. The groups for $n\ne2,4,8$ (and, in the 31-stem, $n\le29$) were first announced, with generators, by Oda (1977, parts I and II); they agree with the values here, except that Oda left one summand of $\pi_{40}(S^9)$ and the extension of $\pi_{41}(S^{10})$ open.
+      **2-primary components, not the integral groups:** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $25\le k\le31$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Oda (1979); the groups $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$, whose extensions Oda left open, from Inoue–Miyauchi–Mukai (2015; Theorem 1.1 of the arXiv preprint of Inoue and Mukai, 2012). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given. The groups for $n\ne2,4,8$ (and, in the 31-stem, $n\le29$) were first announced, with generators, by Oda (1977, parts I and II); they agree with the values here, except that Oda left one summand of $\pi_{40}(S^9)$ and the extension of $\pi_{41}(S^{10})$ open.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.5.1, stem 25 (v4, p. 263); Appendix B.5.2, stem 26 (v4, pp. 263–264); Appendix B.5.3, stem 27 (v4, pp. 264–265); Appendix B.5.4, stem 28 (v4, p. 265); Appendix B.5.5, stem 29 (v4, p. 266); Appendix B.5.6, stem 30 (v4, pp. 266–267); Appendix B.5.7, stem 31 (v4, pp. 267–268)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
@@ -5636,13 +5644,14 @@ tables:
       - {ref: Oda1979, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
       - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'announcement of the stems 25–28 for n ≠ 2, 4, 8, read: all groups agree'}
       - {ref: Oda1977II, locator: '§§5–7, pp. 215–218', note: 'announcement of the stems 29, 30 and of the 31-stem for n ≤ 29 (n ≠ 2, 4, 8), read: all groups agree; π_40(S^9) and π_41(S^10) left partly open (p. 217)'}
-      - {ref: InoueMiyauchiMukai2015, locator: Theorem 1.1, note: resolves the extensions of π_40(S^9) and π_41(S^10) left open by Oda; attributed in the book (p. 30); not read}
+      - {ref: InoueMiyauchiMukai2015, locator: Theorem 1.1, note: 'resolves the extensions of π_40(S^9) and π_41(S^10) left open by Oda; attributed in the book (p. 30); the journal version was not read, its arXiv preprint (InoueMukai2012, same title) was'}
+      - {ref: InoueMukai2012, locator: 'Theorem 1.1 (v1, p. 2)', note: 'original determination of π_40(S^9) and π_41(S^10), read on the page image: (Z/2)^4 + Z/16 and Z/8 + Z/16 + Z/4, as here'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); checked against the announcements Oda 1977 I and II (read on the page images): every group they give agrees
+        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); checked against the announcements Oda 1977 I and II (read on the page images): every group they give agrees; the cells π_40(S^9) and π_41(S^10) checked against Theorem 1.1 of Inoue–Mukai (arXiv 1210.0995v1, p. 2, read on the page image): both agree
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
@@ -5823,8 +5832,8 @@ tables:
       - {target: {n: 6}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/8 + Z/2 + Z/4 + Z/2 + Z/2 + Z/4}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
       - {target: {n: 7}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
       - {target: {n: 8}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/8', plain: (Z/2)^10 + Z/8}, note: 2-primary component}
-      - {target: {n: 9}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: (Z/2)^4 + Z/16}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves one summand open ($0$ or $\\mathbb{Z}/2$); the value here (with $0$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30)"}
-      - {target: {n: 10}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: Z/8 + Z/16 + Z/4}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves the extension open ($\\mathbb{Z}/4$ or $(\\mathbb{Z}/2)^2$); the value here (with $\\mathbb{Z}/4$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30)"}
+      - {target: {n: 9}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: (Z/2)^4 + Z/16}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves one summand open ($0$ or $\\mathbb{Z}/2$); the value here (with $0$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30); Inoue–Mukai determine it in Theorem 1.1 of their arXiv preprint (2012, v1, p. 2), read: $(\\mathbb{Z}/2)^4 \\oplus \\mathbb{Z}/16$, as here"}
+      - {target: {n: 10}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: Z/8 + Z/16 + Z/4}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves the extension open ($\\mathbb{Z}/4$ or $(\\mathbb{Z}/2)^2$); the value here (with $\\mathbb{Z}/4$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30); Inoue–Mukai determine it in Theorem 1.1 of their arXiv preprint (2012, v1, p. 2), read: $\\mathbb{Z}/8 \\oplus \\mathbb{Z}/16 \\oplus \\mathbb{Z}/4$, as here"}
       - {target: {n: 11}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/2 + Z/16}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
       - {target: {n: 12}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/16}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
       - {target: {n: 13}, source: {i: 44}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: Z/2 + Z/32}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}

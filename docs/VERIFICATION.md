@@ -1392,3 +1392,16 @@ $\pi_{39}(S^6)$, of order $2^7$ in Oda II, §8, and $\mathbb{Z}/4\oplus(\mathbb{
 
 Not entered from Oda 1977: the generators and their Hopf invariants, the relations among compositions, and the Toda
 brackets defining new elements (the atlas has no compositions); the groups for $n=2,4,8$ (not given there).
+
+## Log, 2026-12-04 (Claude, lane G: Inoue–Mukai 2012, the 31-stem on S^9 and S^10)
+
+Read in arXiv 1210.0995v1 (3 Oct 2012, the only version); Theorem 1.1 on the 300 dpi page image of p. 2, Oda's open
+alternatives (1.1), (1.2) on p. 1 in the text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Inoue–Mukai (arXiv 1210.0995v1) | Introduction, (1.1)–(1.2), p. 1 | Oda (1979, Theorem 3(c)) leaves a summand $G_1\in\{\mathbb{Z}/2,0\}$ of $\pi^9_{40}$ and $G_2\in\{(\mathbb{Z}/2)^2,\mathbb{Z}/4\}$ in $\pi^{10}_{41}$ open; $\pi^n_k$ = torsion-free part plus 2-primary component | reference `InoueMukai2012` |
+| Inoue–Mukai (arXiv 1210.0995v1) | Theorem 1.1, p. 2 | (i) $\bar\nu_9\nu_{17}\bar\kappa_{20}=0$ and $\pi^9_{40}\cong(\mathbb{Z}/2)^4\oplus\mathbb{Z}/16$; (ii) $\delta_{10}\sigma_{34}=2\kappa^*_{10}$ and $\pi^{10}_{41}\cong\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4$ | `oda_stems_25_31`, cells $(n,i)=(9,40)$, $(10,41)$ (citation added; values unchanged, both agree) |
+
+The 2-part of A-42's integral $\pi_{40}(S^9)\cong\mathbb{Z}/4080\oplus\mathbb{Z}/6\oplus(\mathbb{Z}/2)^3$ is
+$\mathbb{Z}/16\oplus(\mathbb{Z}/2)^4$, the same group (the atlas's arithmetic).
