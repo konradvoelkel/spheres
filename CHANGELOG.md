@@ -116,6 +116,9 @@
   announcement of the 2-primary 23- and 24-stems agrees with all 49 groups the atlas has from Yang et al. and is cited at
   the cells; the 2-primary stable stems 20 and 23–29 now cite their original sources (Mimura–Toda, Mimura–Mori–Oda,
   Oda).
+- Selick, *Odd primary torsion in $\pi_k(S^3)$* (Topology 17, 1978): the first exponent rule of the atlas: for an odd
+  prime $p$ the $p$-primary part of $\pi_i(S^3)$, $i>3$, has exponent $p$ (Barratt's conjecture; Toda had $p^2$), checked by
+  the validator (E069) against every value the atlas has on $S^3$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

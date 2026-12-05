@@ -1482,3 +1482,21 @@ stable groups of Remark 1.3 and of the stable rows of Oda I/II agree with A-06's
 
 Not entered: the generators; Theorem 2.1 and its corollaries (bounds only, and on low spheres in stems beyond the
 display window for most $s$).
+
+## Log, 2026-12-04 (Claude, odd exponents of the 3-sphere: Selick 1978)
+
+Read on the 300 dpi page image of p. 407 of the journal version (Topology 17 (1978) 407–412), a scan supplied by Konrad;
+DOI checked against Crossref (title, author, volume, pages agree).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Selick 1978 (journal) | Theorem, §1, p. 407 | $p$ odd prime: in the $p$-component of $\pi_k(S^3)$, $k>3$, all nonzero elements have order $p$; improves Toda's exponent $p^2$, answering Barratt's conjecture | rule `selick_odd_exponent_s3` (kind `exponent`) |
+| Selick 1978 | §1, p. 407 | method: $\pi_k(S^3)_{(p)}$ is a retract of $\pi_{k+1}(S^{2p+1};\mathbb{Z}/p\mathbb{Z})$ for $k>3$ | — |
+
+The atlas's own check: every integral cell $\pi_k(S^3)$, $k>3$, in the atlas after the lane-A packages (Toda's tables,
+Mimura–Toda's $\pi_{23}(S^3)$, Mimura's $\pi_{24}(S^3)\cong\mathbb{Z}/2$, $\pi_{25}(S^3)\cong\mathbb{Z}/210$): 22 cells, every
+odd-primary cyclic summand of prime order (no $\mathbb{Z}/9$, $\mathbb{Z}/25$, …). Agrees.
+
+Not entered from Selick: the
+construction of the maps $\Omega^2S^3\langle3\rangle_{(p)}\rightleftarrows\Omega^2S^{2p+1}\{p\}$ (§§3–5, tools); the
+Cohen–Moore–Neisendorfer exponent $p^n$ for $\pi_*(S^{2n+1})$, $p>3$, quoted on p. 407 (second hand).

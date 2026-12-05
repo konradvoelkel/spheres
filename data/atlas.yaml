@@ -1895,6 +1895,21 @@ references:
     pages: 277–280
     note: >-
       Read in the journal version (No. 4, communicated April 18, 1974) on the page images. An announcement without proofs: Theorem 1.2 (pp. 277–279) gives the 2-components $\pi^n_{n+23}$ and $\pi^n_{n+24}$ for all $n$, with generators; Remark 1.3 (p. 279) the 2-primary stable stems 23 and 24; §2 (pp. 279–280) an unstable periodicity (Theorem 2.1, direct summands $\mathbb{Z}/2,\dots,\mathbb{Z}/16$ in the stems $8s-1,\dots,8s+3$, proved with Adams's $d$- and $e$-invariants) and Corollaries 2.3, 2.4 (non-vanishing of $\pi_{n+2}(S^2)$, $\pi_{n+3}(S^3)$, $\pi_{n+4}(S^4)$ for some residues of $n$ mod 8). A footnote to Theorem 1.2 says the results were obtained independently by Barratt and Mahowald. The detailed calculations are announced for the paper [7] of its bibliography, published as Mimura–Mori–Oda (1975).
+  - id: Selick1978
+    type: article
+    authors: [Paul Selick]
+    title: Odd primary torsion in $\pi_k(S^3)$
+    year: 1978
+    venue: Topology
+    volume: '17'
+    pages: 407–412
+    doi: 10.1016/0040-9383(78)90007-1
+    note: >-
+      Read in the journal version (received 10 March 1978) on the page images of a scan supplied by Konrad. The
+      Theorem (§1, p. 407): for an odd prime $p$, every nonzero element of the $p$-component of $\pi_k(S^3)$, $k>3$,
+      has order $p$ (Barratt's conjecture; Toda had the exponent $p^2$). Proved by exhibiting
+      $\pi_k(S^3)_{(p)}$ as a retract of $\pi_{k+1}(S^{2p+1};\mathbb{Z}/p)$. Entered as the exponent rule
+      `selick_odd_exponent_s3`.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2219,6 +2234,30 @@ rules:
         The adjunction read first-hand in May 1996 (manuscript), I (2.3); the orbit space of $S^{a,1}$ and the passage to
         homotopy classes are the atlas's, as the sketch says.
     added: '2026-12-04'
+  - id: selick_odd_exponent_s3
+    atlas: classical_unstable
+    title: Odd-primary exponent of the 3-sphere
+    kind: exponent
+    where: n == 3 and i > 3
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For every odd prime $p$ and $i>3$, every element of the $p$-primary part of $\pi_i(S^3)$ has order $p$: no
+      $\mathbb{Z}/p^2$ occurs as a summand. This answers Barratt's conjecture; Toda had the exponent $p^2$. Selick proves it
+      by exhibiting $\pi_i(S^3)_{(p)}$ as a retract of $\pi_{i+1}(S^{2p+1};\mathbb{Z}/p)$.
+    techniques: []
+    citations:
+      - {ref: Selick1978, locator: 'Theorem, §1, p. 407'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the 300 dpi page image of p. 407 of the journal version (scan supplied by Konrad). The atlas's own check:
+        every integral cell $\pi_i(S^3)$, $i>3$, of the atlas after the lane-A packages has only cyclic odd-primary
+        summands of prime order.
+    added: '2026-12-04'
+    exponent: {prime: odd, power: 1}
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
