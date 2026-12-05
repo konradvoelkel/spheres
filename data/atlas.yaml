@@ -13559,6 +13559,8 @@ efforts:
       - nilpotence
       - nilpotence_ravenel
       - telescope_conjecture
+      - serre_finiteness
+      - etale_s1_aspherical
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
@@ -13567,7 +13569,10 @@ efforts:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HomotopySpheres/STATUS.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableHomotopyKTheoryPartII/README.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ChromaticHomotopyTheory/README.md
-    note: 'HomotopySpheres STATUS (2026-12-03): no layer complete; Layer 3 partial (James reduced product, James–Hopf map, parallelizable-spheres steps); remaining: cones and stems, James equivalence, EHP, Toda brackets, Hopf invariant via cone K-theory; Layer 4 (stable J, Bott) partial. Committers are not necessarily authors. EtaleHomotopyTypes roadmap not read: unconfirmed.'
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicTopology/STATUS.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EtaleHomotopyTypes/STATUS.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RationalHomotopyModels/STATUS.md
+    note: 'HomotopySpheres STATUS (2026-12-03): no layer complete; Layer 3 partial (James reduced product, James–Hopf map, parallelizable-spheres steps); remaining: cones and stems, James equivalence, EHP, Toda brackets, Hopf invariant via cone K-theory; Layer 4 (stable J, Bott) partial. Committers are not necessarily authors. EtaleHomotopyTypes roadmap not read: unconfirmed. Status 2026-12-05 (STATUS.md files of the roadmaps): HomotopySpheres STATUS (2026-12-05): no layer complete; layer 3 has the James reduced product, the James–Hopf map and most steps of the parallelizable-spheres argument except the Hopf invariant itself; layers 4 and 9A one finite ingredient each; h-cobordism, Θ_n, stable stems, Bott periodicity, framed bordism, surgery and the Kervaire–Milnor sequence not begun. AlgebraicTopology: layer 1 (van Kampen via fundamental groupoids) done; Poincaré duality, absolute Hurewicz, Whitehead, Künneth spectral sequence and non-freeness of C_p × C_p actions on spheres other than S¹ proved; relative Hurewicz and others open. EtaleHomotopyTypes: only the profinite completion of pro-groups; pro-space homotopy theory not begun. RationalHomotopyModels: Sullivan algebras and lifting (layer 1) done; minimal models, spaces, formality not begun.'
   - id: vilin97_homotopy_groups_lean
     kind: formalization
     title: Homotopy Groups in Lean (benchmark, tracker and atlas)
@@ -15238,6 +15243,454 @@ efforts:
         - https://github.com/eliasrg/emcm
     note: 'Last activity: unconfirmed.'
     unconfirmed: true
+  - id: formal_conjectures_project
+    kind: formalization
+    title: 'Formal Conjectures (Google DeepMind): open conjectures stated in Lean 4 over mathlib'
+    system: lean4_project
+    status: project_in_progress
+    what: "A Lean 4 + mathlib repository of formal *statements* (proofs are `sorry`) of open conjectures and of solved variants, sourced from Erdős problems, Wikipedia, MathOverflow, OEIS, arXiv papers, Ben Green's list, Kourovka, Hilbert/Millennium problems, books and papers. Every statement has a `@[category research open|research solved|textbook|API|test]` tag and AMS subject tags; `@[question]` / `@[question value]` encode yes/no questions and unknown values (`<thm>.answer : T := sorry`); `@[formal_proof using <kind> at \"<url>\"]` links solutions, and for research problems that link must be a Palomar entry (enforced by linter `formal_proof_palomar`). Definitions not in mathlib go to `FormalConjecturesForMathlib` (with API tests and proofs). Tagged benchmark snapshots `bench-v{N}-lean4.X.Y`, immutable; misformalization fixes go into the next version. At this commit: 1894 `research open` and 3261 `research solved` tags under FormalConjectures/ (tag counts, not files)."
+    where:
+      - url: https://github.com/google-deepmind/formal-conjectures
+      - url: https://google-deepmind.github.io/formal-conjectures/
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/main/CONTRIBUTING.md
+      - url: https://arxiv.org/abs/2605.13171
+      - url: https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    people:
+      - Moritz Firsching
+      - Paul Lezeau
+      - Salvatore Mercuri
+      - Miklós Z. Horváth
+      - Yaël Dillies
+      - Calle Sönne
+      - Eric Wieser
+      - Fred Zhang
+      - Thomas Hubert
+      - Blaise Agüera y Arcas
+      - Pushmeet Kohli (paper authors
+      - arXiv 2605.13171); many outside contributors
+    year: 2025
+    about:
+      - smooth_structures_on_spheres
+      - rondigs_second_stem
+      - motivic_stable_pi_1_0
+      - exotic_spheres_and_zeta
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-conjectures
+        - https://github.com/google-deepmind/formal-conjectures/blob/main/CONTRIBUTING.md
+        - https://arxiv.org/abs/2605.13171
+        - https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    note: "License Apache-2.0; contributions by GitHub PR after signing the Google CLA and opening an issue; every PR is reviewed; AI usage follows mathlib's conventions. Rules relevant to atlas contributions: open problems only (solved problems are out of scope except solved variants of open conjectures and solved items from dedicated problem lists); no placeholder definitions (`def foo : Type := sorry`, `opaque`), no new axioms; bespoke definitions are *allowed* if they clarify the statement and come with API tests — so the rule is \"everything referenced must exist and be honest\", not strictly \"mathlib definitions only\". Proofs longer than about 25–50 lines belong elsewhere, linked by `formal_proof`. The Xena post asks formalization projects to reuse these vetted statements. The arXiv paper (2605.13171) was not read; the AnnalsChallenge paper reports 3604 statements and 511 misformalization fixes as of 2026-10-02 (second hand). The atlas already has the Milnor-K record `formal_conjectures_milnor_k`; this record is the project itself."
+  - id: formal_conjectures_poincare_smooth
+    kind: formalization
+    title: 'formal-conjectures: (generalized, smooth) Poincaré conjecture; smooth Poincaré holds exactly in dimensions 1, 2, 3, 5, 6, 12, 56, 61 (n ≠ 4)'
+    system: lean4_project
+    status: project_in_progress
+    what: '`ConjectureFor n`: every Hausdorff topological n-manifold (ChartedSpace (ℝ^n)) homotopy equivalent to the unit sphere of EuclideanSpace ℝ (Fin (n+1)) is homeomorphic to it; `SmoothConjectureFor n`: same with a smooth (IsManifold (𝓡 n) ∞) structure and diffeomorphism. Stated: Poincaré in dimension 3 (research solved), dimensions 2, 4, ≥5 (textbook), smooth case n = 3, `SmoothTrueValues = {1,2,3,5,6,12,56,61}` with `smooth_known_cases` (research solved), `smooth_dimension_four` (research open) and `smooth_other_cases`: for n > 4 outside SmoothTrueValues the smooth conjecture fails (research open; Wang–Xu Conjecture 1.17). All proofs `sorry`.'
+    where:
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/4cd9f908559b43f5c381bd90efdee87d94377ad2/FormalConjectures/Millennium/Poincare.lean
+        label: FormalConjectures/Millennium/Poincare.lean
+        decls:
+          - PoincareConjecture.ConjectureFor
+          - PoincareConjecture.SmoothConjectureFor
+          - poincare_conjecture
+          - poincare_conjecture.variants.dimension_two
+          - poincare_conjecture.variants.dimension_four
+          - poincare_conjecture.variants.dimension_ge_five
+          - poincare_conjecture.variants.smooth_for_three
+          - poincare_conjecture.variants.smooth_implication
+          - poincare_conjecture.variants.smooth_known_cases
+          - poincare_conjecture.variants.smooth_dimension_four
+          - poincare_conjecture.variants.smooth_other_cases
+          - SmoothTrueValues
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/Poincare.lean
+    people:
+      - formal-conjectures contributors; file says it is based on formalisations by Junyan Xu in mathlib4
+    year: 2025
+    about:
+      - smooth_structures_on_spheres
+      - exotic_spheres_and_coker_j
+      - kervaire_invariant_one
+      - classical_stable_pi_125_nonzero
+      - classical_stable_pi_126_theta6
+    translatable:
+      to_mathlib: yes
+      note: mathlib-only statements (homotopy equivalence ≃ₕ, Metric.sphere, ChartedSpace, IsManifold, Diffeomorph). The atlas problem `smooth_structures_on_spheres` can cite these declarations directly as its formal statement (for n ≥ 5, SmoothConjectureFor n ⇔ Θ_n = 0 needs the h-cobordism theorem, which is not formalized).
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/Poincare.lean
+    note: "The only formal-conjectures file found that touches the atlas's classical side. Its value set agrees with the atlas problem (odd n: 1,3,5,61 by Wang–Xu; even n < 140: 2,6,12,56 and possibly 4 by Behrens–Hill–Hopkins–Mahowald, 126 excluded using Isaksen–Wang–Xu). The file cites only Wang 2017 (Annals 186), the Clay page and MO 296171 — the even-dimensional evidence (BHHM 2020, IWX 2023) is not referenced: a referencing PR is an easy contribution (see contribution_candidates). Hausdorffness is assumed; second countability is not, which I believe is harmless here (homotopy equivalence to Sⁿ forces compactness) but did not check formally."
+  - id: formal_conjectures_bernoulli_regular_primes
+    kind: formalization
+    title: 'formal-conjectures: infinitely many regular primes; Kummer–Vandiver; Agoh–Giuga, Wolstenholme (Bernoulli numbers)'
+    system: lean4_project
+    status: project_in_progress
+    what: "Regular primes via mathlib's `IsRegularPrime`; `isRegularPrime_iff_Bernoulli` (Kummer's criterion, textbook, sorry), infinitude of irregular primes (research solved), `regularprime_conjecture` (infinitely many regular primes, research open); `kummer_vandiver` (p ∤ h⁺ of ℚ(ζ_p), research open). Related Bernoulli files: Wikipedia/AgohGiuga.lean, Wikipedia/WolstenholmePrime.lean."
+    where:
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RegularPrimes.lean
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/KummerVandiver.lean
+    people:
+      - formal-conjectures contributors
+    year: 2025
+    about:
+      - exotic_spheres_and_zeta
+      - bernoulli_denominators
+      - beyond_number_rings_localized
+    translatable:
+      to_mathlib: yes
+      note: (mathlib-only statements).
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RegularPrimes.lean
+        - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/KummerVandiver.lean
+    note: "Where: FormalConjectures/Wikipedia/RegularPrimes.lean (not_isRegularPrime_37, regularPrimes, irregularPrimes, isRegularPrime_iff_Bernoulli, infinitude_of_irregularprimes, RegularPrimeConjecture, regularprime_conjecture); FormalConjectures/Wikipedia/KummerVandiver.lean (kummer_vandiver). Bearing on the atlas is indirect and is my reading: irregular primes are the primes dividing numerators of B_{2k}, which enter |bP_{4k}| (note `exotic_spheres_and_zeta`); regular primes are the hypothesis of Bachmann–Østvær's odd-primary statement in `beyond_number_rings_localized`. Not homotopy statements."
+    unconfirmed: true
+  - id: formal_conjectures_quadratic_forms_u_invariant
+    kind: formalization
+    title: 'formal-conjectures: u-invariant (Kaplansky), Pythagoras number (Pfister), anisotropic dimensions of quadratic forms'
+    system: lean4_project
+    status: project_in_progress
+    what: "`anisotropicDims F` (dimensions of anisotropic nondegenerate forms over a field), API lemmas (`Anisotropic.nondegenerate`, `anisotropicDims_eq_univ` for ordered fields), the question of which values the u-invariant takes (`u_invariant_values`, research open, question value) and Kaplansky's conjecture variant (solved: u can be 6, Merkurjev); Pfister's Pythagoras-number statements. Palomar entry PALOMAR-2026-11-30-000026 (Yoo) proves u ∉ {3,5,7} for these statement names."
+    where:
+      - url: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/KaplanskyUInvariant.lean
+      - url: https://data.palomar-registry.org/api/v1/results?msc=11E
+    people:
+      - formal-conjectures contributors; Eonwoo Yoo (Palomar proof)
+    year: 2026
+    about:
+      - morel_stable_zero_line
+      - or_eta_periodic_witt
+    translatable:
+      to_mathlib: yes
+      note: field-level quadratic-form API on mathlib's QuadraticForm, compatible with TauCeti's Witt ring.
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/KaplanskyUInvariant.lean
+        - https://data.palomar-registry.org/api/v1/results?msc=11E
+    note: 'Where: FormalConjecturesForMathlib/LinearAlgebra/QuadraticForm/UInvariant.lean; FormalConjectures/Paper/KaplanskyUInvariant.lean (IsUInvariant, u_invariant_values, u_invariant_values.variants.kaplansky_conjecture); FormalConjectures/Paper/PfisterPythagorasNumber.lean; FormalConjecturesForMathlib/Algebra/Ring/PythagorasNumber.lean. Peripheral: the atlas needs W(k), GW(k), I(k)ⁿ (zero line, η-periodic Witt groups); u-invariant statements are a neighbouring use of the same objects. The atlas-side link is my reading.'
+    unconfirmed: true
+  - id: annals_challenge_project
+    kind: formalization
+    title: 'AnnalsChallenge (Imperial College London): main theorems of 2020s Annals papers, stated in Lean 4/mathlib, proofs sorry'
+    system: lean4_project
+    status: project_in_progress
+    what: 'Batch 1 (v1.0.0, 2026-08-13): 50 Lean files under AnnalsChallenge/AnnalsOfMathematics/, one per paper (`<year>-<volume>-<issue>-<Title>.lean`), each with one or more sorried main theorems and their informal statements; matching the paper (arXiv 2610.18301): 50 benchmark statements chosen from the 207 papers of volumes 191–203, rated 1–5 for difficulty against mathlib (36 of level 1, 11 of level 2, 3 of level 3). Proofs are the challenge; per the paper, LeanEval submissions had proved 40 of the 50.'
+    where:
+      - url: https://github.com/ImperialCollegeLondon/AnnalsChallenge
+      - url: https://arxiv.org/abs/2610.18301
+      - url: https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    people:
+      - Kevin Buzzard (lead)
+      - Thomas Browning
+      - Katerina Hristova
+      - David Ledvinka
+      - Justus Springer
+      - Hang Lu Su
+      - Jack McKoen
+      - Bhavik Mehta
+      - Mathias Stout
+    year: 2026
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/ImperialCollegeLondon/AnnalsChallenge
+        - https://arxiv.org/abs/2610.18301
+        - https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    note: "License Apache-2.0; funded by Renaissance Philanthropy's AI for Math Fund. External contributions of new statements are NOT accepted; error reports via issues only. No paper in batch 1 is in homotopy theory: the closest are 2024-199-1-MotivicInvariants (Lin–Shinder, motivic invariants of birational maps — Grothendieck ring of varieties, not A¹-homotopy) and two 'manifolds and cell complexes' papers. Hill–Hopkins–Ravenel (Annals 184, 2016), Wang–Xu (Annals 186, 2017) and Röndigs–Spitzweck–Østvær (Annals 189, 2019), the atlas's Annals sources, all predate the challenge window (vol. 191 onward), so none can be in it. In-window homotopy-theory Annals papers exist, e.g. Hahn–Wilson, Redshift and multiplication for truncated Brown–Peterson spectra (Annals 196(3), 2022, doi 10.4007/annals.2022.196.3.6, confirmed); they are among the 157 not yet stated. The paper lists ∞-categories among areas \"often essentially impossible to even state right now\" and plans to use Tau Ceti definitions for later batches and to add other journals. Jack McKoen (author) is the mathlib ∞-cosmos / model-category contributor already in the atlas (mathlib_prs_infinity_cosmos_mckoen)."
+  - id: tauceti_annals_definitions
+    kind: formalization
+    title: "Tau Ceti AnnalsDefinitions: status of Buzzard's 100 definitions needed to state 2020–mid-2026 Annals theorems"
+    system: lean4_project
+    status: project_in_progress
+    what: 'A tracking repository (not a roadmap): for each of 100 definitions Buzzard listed as missing from mathlib for stating Annals main theorems (about 50 of 207 papers statable with mathlib alone, about 50 more with these 100, about 60 more partly), its status against mathlib, Tau Ceti code, merged roadmaps and roadmap PRs, with per-definition evidence (census/NNN.md) and a per-paper index (papers.md, 71 papers).'
+    where:
+      - url: https://github.com/TauCetiProject/AnnalsDefinitions
+    people:
+      - Kevin Buzzard (definition list); Tau Ceti agents and maintainers (census)
+    year: 2026
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/AnnalsDefinitions
+    note: "Homotopy-theoretic content of the 100: only #6 'Convergence of a spectral sequence' (in Tau Ceti: CategoryTheory.SpectralSequence.StrongConvergence etc.) and #48 (π₃ of a compact Lie group as the instanton number). No spectra, stable homotopy groups, ∞-categories, bordism or K-theory spectra among the 100 — so the Annals pipeline will not by itself produce the definitions the atlas needs. Zulip thread 'Roadmaps for Annals theorem statements' in the Tau Ceti channel (not read)."
+  - id: tauceti_project
+    kind: formalization
+    title: 'Tau Ceti: AI-written Lean 4 library downstream of mathlib, human-written roadmaps'
+    system: lean4_project
+    status: project_in_progress
+    what: 'An open library aiming at all of mathematics, written by AI agents and reviewed by AI agents against public adversarial rubrics (TauCetiReview), on human-written and human-approved roadmaps (TauCetiRoadmap, 910 roadmap directories at the snapshot). CI: no sorry, no new axioms, mathlib linters; merge when the build passes and every rubric approves; releases tagged after a security audit (latest v4.37.0-rc1, 2026-11-20). Size per library-counts.json (2026-12-05): 663,635 theorems, 107,960 definitions, 25,678 instances. The website has its own statement-review tool (humans or agents mark declarations as correctly stated).'
+    where:
+      - url: https://taucetiproject.org/
+      - url: https://github.com/TauCetiProject
+      - url: https://taucetiproject.github.io/TauCeti/docs/
+      - url: https://taucetiproject.org/data/library-counts.json
+      - url: https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    people:
+      - incubated by Lean FRO and Mathlib Initiative; roadmap committers seen earlier include Kim Morrison
+      - Paul Lezeau
+      - Chris Birkbeck
+      - David Roe
+      - Jack McCarthy; site has a people page (not read)
+    year: 2026
+    about:
+      - toda_unstable_table
+      - toda_stable_stems
+      - freudenthal_iso
+      - serre_finiteness
+      - classical_hopf_iso
+      - morel_stable_zero_line
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://taucetiproject.org/
+        - https://taucetiproject.org/data/library-counts.json
+        - https://github.com/TauCetiProject
+        - https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/
+    note: "License Apache-2.0 (TauCetiWorker and some infra repos show no license). Contribution routes: write or review roadmaps (or file a target on TauCetiRoadmapJobs, where 'humans file targets, agents plan'); run TauCetiWorker (uv; uses a Claude or Codex subscription and the contributor's GitHub account; Lean jobs need Linux); donate compute; review statements in the browser. An Anthropic grant was announced 2026-10-30 (site news, not read). Palomar allows Challenge statements to import Tau Ceti (marked 'qualified statement dependencies'). The atlas's existing records tauceti_spheres_homotopy … tauceti_roadmaps_homotopy cover the library content; this record is the project. Naming clash: Tau Ceti's site has a 'Roadmap atlas' (taucetiproject.org/atlas/), unrelated to this atlas."
+  - id: tauceti_roadmap_generalized_cohomology
+    kind: formalization
+    title: "TauCeti roadmap GeneralizedCohomology: Kan–Quillen, symmetric spectra, stable homotopy category, Freudenthal, Brown representability, Serre's rational stable stems"
+    system: lean4_project
+    status: project_in_progress
+    what: 'Plan: the Kan–Quillen model structure on simplicial sets; the stable model structure on symmetric spectra of simplicial sets and the stable homotopy category with sphere spectrum as unit; Freudenthal for (k−1)-connected pointed CW complexes (iso for 1 ≤ i ≤ 2k−2, onto for i = 2k−1; π₃S² → π₄S³ onto, not injective), from homotopy excision; Brown representability by Ω-spectra; comparison theorem; Thom isomorphism; Serre: positive stable stems are torsion (every element of π_{k+n+1}(S^k) has finite order for k ≥ n+3); rational Hurewicz for spectra and in the unstable range. STATUS (2026-12-05): point-set symmetric spectra nearly complete, quasicategorical foundation exists; layers 1, 2, 4 partial; no model structure yet, hence no stable category; layers 3 and 5 not begun.'
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeneralizedCohomology/README.md
+      - url: https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/AlgebraicTopology/Spectra
+    people:
+      - Tau Ceti agents; roadmap authors not read
+    year: 2026
+    about:
+      - freudenthal_iso
+      - freudenthal_edge
+      - serre_finiteness
+      - serre_stem_1
+      - toda_stable_stems
+      - classical_hopf_iso
+    translatable:
+      to_mathlib: yes
+      note: in principle (TauCeti on mathlib); not yet built.
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/GeneralizedCohomology/README.md
+        - https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/AlgebraicTopology/Spectra
+    note: This is the roadmap that would give the atlas a stable stem π_n^s as a spectrum-level object; TauCeti.stableStem (colimit over suspensions, already in code) is the unstable-side definition. Roadmap people not read.
+    unconfirmed: true
+  - id: tauceti_roadmap_elliptic_cohomology_sphere_inputs
+    kind: formalization
+    title: 'TauCeti roadmap EllipticCohomology: tmf, Gap Theorem, and an independent computation of stable stems (κ in stem 14, π₂₀S₍₂₎ ≅ ℤ/8, π₂₉S₍₂₎ = 0, β₁ at 3, π₃S ≅ ℤ/24)'
+    system: lean4_project
+    status: project_in_progress
+    what: "Plan: O^top on the étale site of M̄_ell; TMF, Tmf, tmf; the Gap Theorem π_n Tmf = 0 for −21 < n < 0; integral coefficient rings with π_*tmf[1/6] ≅ ℤ[1/6][c₄,c₆]; the String orientation MString → tmf. Section E4.S ('Independent sphere inputs') owns sphere computations via the Adams–Novikov E₂ (BP cobar): η, ν, ε, κ detected and permanent, κ in stem 14 with 2κ = 0; the Toda bracket ⟨κ,2,η,ν⟩ ⊂ π₂₀S₍₂₎ with π₂₀S₍₂₎ cyclic of order 8 and 4κ̄ = ν²κ; ηκ ∈ ⟨2ν,ν,ε⟩; π₂₉S₍₂₎ = 0; at p = 3: α₁ (stem 3), β₁ (stem 10), β₁ ∈ ⟨α₁,α₁,α₁⟩, Toda's d₅(β₃/₃) = ±α₁β₁³; π₃S ≅ ℤ/24 with generator ν, and π₁₂(S⁹) ≅ π₃S (used by StringOrientation). STATUS: algebraic core of layer 1 (Deligne's integral modular forms, q-expansions, height strata) in place; nothing spectral; layers 3–6 untouched."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EllipticCohomology/README.md
+    people:
+      - Tau Ceti agents; route follows Carrick–Davies–van Nigtevecht (synthetic spectra)
+    year: 2026
+    about:
+      - toda_stable_stems
+      - stable_stems_20_32_two_primary
+      - serre_stem_3_stable
+      - image_of_j_orders
+      - bbq_192_periodic_not_tmf_detected
+      - bbq_192_periodic_tmf_detected_simple_torsion
+    translatable:
+      to_mathlib: partly
+      note: needs spectra, ANSS and E∞ machinery that neither mathlib nor TauCeti has yet.
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EllipticCohomology/README.md
+    note: "Most direct overlap with atlas *values* found in this survey: once E4.S is built, stems 3, 14, 15, 20 and 29 (2-primary) and stems 3, 10 (3-primary) of toda_stable_stems / stable_stems_20_32_two_primary would have Lean witnesses on TauCeti's sphere spectrum. Note the roadmap insists on 'the same spectral sphere', not a private stable-stem carrier — the atlas Lean layer should target that object. Not started."
+  - id: tauceti_roadmap_string_tangential_bordism
+    kind: formalization
+    title: 'TauCeti roadmaps StringOrientation and TangentialBordism: Ω^fr_n ≅ π_nS, Ω₃^fr ≅ ℤ/24, J onto π₃S with kernel 24ℤ, η³ = 12ν, Arf invariant of Spin surfaces'
+    system: lean4_project
+    status: project_in_progress
+    what: "StringOrientation: Pontryagin–Thom Ω^fr_n ≅ π_nS; Ω₃^String ≅ Ω₃^fr ≅ ℤ/24; J: π₃SO → π₃S onto with kernel 24ℤ via the e-invariant ½p₁ mod 24; π₁₂(S⁹) ≅ ℤ/24 and π₈(S⁵) taken from EllipticCohomology; Witten genus. TangentialBordism: geometric bordism Ω^ξ_n(X,A) as a homology theory, Pontryagin–Thom ≅ π_n(Mξ ∧ Σ^∞X/A); ΩO_*, Wall's ΩSO_*, tables of ΩO, ΩSO, ΩSpin for n ≤ 4 (ΩSpin₂ ≅ ℤ/2 detected by the Arf invariant); ABS map MSpin → ko iso below 8; η the Lie-framed circle, η³ = 12ν ≠ 0 in π₃S via the mod-2 Adams E₂ in stems ≤ 5. Explicitly not owned: integral Hopf invariant one and parallelizable spheres. STATUS: StringOrientation — no layer finished (layer 3 furthest); TangentialBordism — only differential- topology foundations of layer 2 begun."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StringOrientation/README.md
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/TangentialBordism/README.md
+    people:
+      - Tau Ceti agents
+    year: 2026
+    about:
+      - serre_stem_3_stable
+      - image_of_j_orders
+      - framed_manifolds_and_lie_groups
+      - k3_and_twenty_four
+      - arf_invariant_stems_1_2
+      - toda_stable_stems
+    translatable:
+      to_mathlib: partly
+      note: (manifold and bordism parts on mathlib's manifolds; the stable parts need spectra).
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StringOrientation/README.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/TangentialBordism/README.md
+    note: The framed-manifold reading of stems 1–3 (atlas notes framed_manifolds_and_lie_groups, k3_and_twenty_four, arf_invariant_stems_1_2) is exactly what these roadmaps plan. Not started in substance.
+  - id: tauceti_roadmap_bordism_formal_groups
+    kind: formalization
+    title: 'TauCeti roadmap BordismFormalGroups: Lazard, complex orientations, MU/BP, Adams–Novikov spectral sequence, Toda brackets'
+    system: lean4_project
+    status: project_in_progress
+    what: "Plan: Lazard's classification of formal group laws, heights, Lubin–Tate deformations; complex orientations, MU, BP, comodules over BP_*BP; the Adams–Novikov spectral sequence; three-fold Toda brackets of pointed CW spaces (F4.1) and Massey/Toda comparison on cobar complexes (F4.5); Borel–Tate constructions. STATUS: formal- group algebra of F1 done except p-typical theory; F2, F3, F5 algebraic inputs only; no topology yet (no complex orientations, MU, BP); F4 and F6 untouched."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/BordismFormalGroups/README.md
+    people:
+      - Tau Ceti agents
+    year: 2026
+    about:
+      - toda_stable_stems
+      - nilpotence
+      - nilpotence_ravenel
+      - telescope_conjecture
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/BordismFormalGroups/README.md
+    note: 'Toda brackets are a technique the atlas records on many cells; this is where a Lean Toda bracket would come from. Bearing on nilpotence/telescope items is via MU/BP and chromatic inputs: my reading.'
+    unconfirmed: true
+  - id: tauceti_roadmap_quadratic_forms_milnor_conjecture
+    kind: formalization
+    title: 'TauCeti roadmaps QuadraticFormInvariants (complete) and Part II: Milnor conjecture for the Witt ring following Morel, Arason–Pfister Hauptsatz, Pfister invariants'
+    system: lean4_project
+    status: project_in_progress
+    what: "Part I (QuadraticFormInvariants): STATUS 2026-12-05 says all ten layers are proved, including the four-fold splitting criterion, the local classification and Kahn's relative Stiefel–Whitney formula in degree two. Part II (plan): characteristic-two Witt groups; quadratic Pfister forms; Arason–Pfister Hauptsatz in every characteristic; the Milnor conjecture for the Witt ring K_n^M(F)/2 ≅ Iⁿ/Iⁿ⁺¹ for char F ≠ 2, 'proved here following Morel' (Morel's injectivity proof, layer 3), with the norm-residue isomorphism Iⁿ/Iⁿ⁺¹ ≅ Hⁿ(G_F,𝔽₂); Kato's characteristic-two analogue; invariant-zero criterion for Pfister forms; Dittmann–Pop dimension theorem."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/QuadraticFormInvariants
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariantsPartII/README.md
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariants/STATUS.md
+    people:
+      - roadmap Part I committed by David Roe and Kim Morrison (earlier record); Tau Ceti agents
+    year: 2026
+    about:
+      - morel_stable_zero_line
+      - motivic_stable_pi_0_0_r
+      - or_eta_periodic_witt
+      - or_eta_periodic_witt_fq
+      - eta_inverted_sphere
+      - bh_eta_periodic_stem_0
+      - bh_eta_periodic_stems_4n
+      - bh_eta_periodic_stems_4n_minus_1
+      - motivic_stable_pi_1_0
+      - rondigs_second_stem
+    translatable:
+      to_mathlib: yes
+      note: (field-level, on mathlib's QuadraticForm).
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariantsPartII/README.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariants/STATUS.md
+    note: "Extends the record tauceti_witt_ring_quadratic_forms. The Milnor conjecture (Iⁿ/Iⁿ⁺¹ ≅ K^M_n/2) is the input that identifies the Witt/Milnor–Witt pieces of the motivic zero line over fields with Galois cohomology — the bridge between TauCeti's GW/W/K^M (fields) and the atlas's π_{n,n} = K^MW_{-n} cells. Still field-level: no GW or K^MW *sheaves*, no A¹-homotopy. 'All ten layers proved' is TauCeti's own STATUS claim, not checked by me."
+    unconfirmed: true
+  - id: tauceti_roadmap_hermitian_k_theory
+    kind: formalization
+    title: 'TauCeti roadmap HermitianKTheoryOfPoincareCategories: Grothendieck–Witt and L-spectra of rings without inverting 2, Karoubi periodicity'
+    system: lean4_project
+    status: announced
+    what: "Plan: Poincaré ∞-categories; genuine quadratic/even/symmetric GW- and L-spectra of a ring; Ranicki's L-groups as genuine symmetric L-theory; fibre sequence K(R;M)_{hC₂} → GW^s_cl(R;M) → L^short(R;M); comparison of genuine and homotopy symmetric theories by global dimension; Karoubi periodicity without inverting 2; algebraic surgery."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HermitianKTheoryOfPoincareCategories/README.md
+    people:
+      - Tau Ceti agents; follows Calmès–Dotto–Harpaz–Hebestreit–Land–Moi–Nardin–Nikolaus–Steimle (per roadmap references
+      - not read)
+    year: 2026
+    about:
+      - rondigs_spec_z_first_stem
+      - rondigs_z_p_first_stem
+      - rso_second_stem_kernel
+      - beyond_number_rings_localized
+    translatable:
+      to_mathlib: no
+      note: near-term (∞-categorical).
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HermitianKTheoryOfPoincareCategories/README.md
+    note: "Hermitian K-theory of rings is the source of kq/KQ, onto which the atlas's first Milnor–Witt stems over Spec ℤ and ℤ_(p) map; the link to motivic kq is my reading. STATUS of this roadmap not read; status 'announced' assumed: unconfirmed."
+    unconfirmed: true
+  - id: tauceti_roadmap_k_theory_fields_and_integers
+    kind: formalization
+    title: 'TauCeti roadmaps KTheoryFiniteLocalFields, ArithmeticKTheory, StableHomotopyKTheory: K_*(𝔽_q), motivic complexes, norm residue, K-groups of S-integers and Bernoulli numbers, Barratt–Priddy–Quillen'
+    system: lean4_project
+    status: project_in_progress
+    what: "KTheoryFiniteLocalFields (plan): Quillen's K_*(𝔽_q) (K_{2i−1} cyclic of order q^i − 1, even groups zero) with finite coefficients and Bott elements; Izhboldin; Moore's theorem on K₂ of local fields; Milnor K of local fields; Nisnevich excision and cycle complexes ℤ(i), norm-residue comparison ℤ/m(i) ≃ τ≤i Rε_*μ_m^{⊗i} (Merkurjev–Suslin in degree 2); products on K(R;ℤ/ℓ^ν) via Moore spectra. ArithmeticKTheory (plan): K-groups of S-integers of number fields; layer 7 'Bernoulli numbers, regular primes', with conventions matched to mathlib's `bernoulli` and inputs from AINTLIB's FltRegularBernoulli (Kummer congruences). STATUS: only ring-theoretic layer 1 and the unit/class-group sequence; 'No K-group appears anywhere yet'. StableHomotopyKTheory (plan): classifying spaces, Quillen's Theorems A and B, plus construction, group completion B(S⁻¹S) ≃ K₀(R) × BGL(R)⁺, the Barratt–Priddy–Quillen–Segal theorem (K(FinSet*) ≃ sphere spectrum). STATUS: classifying spaces and homotopy pullbacks; Theorems A/B not proved; plus construction not begun."
+    where:
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KTheoryFiniteLocalFields/README.md
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticKTheory/README.md
+      - url: https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableHomotopyKTheory/README.md
+    people:
+      - Tau Ceti agents; AINTLIB by Chris Birkbeck et al. (not read directly)
+    year: 2026
+    about:
+      - ormsby_ostvaer_finite_field_first_stem
+      - or_eta_periodic_witt_fq
+      - rso_first_stem_char_p
+      - bernoulli_denominators
+      - zeta_values_and_j
+      - image_of_j_orders
+      - toda_stable_stems
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KTheoryFiniteLocalFields/README.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticKTheory/README.md
+        - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableHomotopyKTheory/README.md
+    note: "K_*(𝔽_q) is an input of the atlas's finite-field motivic stems (Ormsby–Østvær), and the image of J in K_{4k−1}(ℤ) is the K-theory face of Adams' image of J (Bernoulli denominators). These links are my reading. AINTLIB (https://github.com/CBirkbeck/AINTLIB, project FltRegularBernoulli, namespace BernoulliRegular, Kummer's congruences) was seen only as cited by the roadmap: unconfirmed, possibly worth its own record next to mathlib_pr_kummer_congruence."
+    unconfirmed: true
+  - id: palomar_registry
+    kind: formalization
+    title: 'Palomar: public registry of Lean 4 results machine-checked at a pinned commit (Comparator + formalization.yaml provenance)'
+    system: lean4_project
+    status: project_in_progress
+    what: "Registers *proved* results, not bare statements: an exact commit of a public GitHub repository with a small Challenge module (the statement a reader audits) and a Solution module; Comparator checks that the Solution proves the Challenge declarations with the same types using only permitted axioms, the proof is re-checked by Lean's kernel and the independent NanoDa checker; an AI editorial review looks for blocking problems (statement vs informal description, research interest); provenance comes from a `formalization.yaml` (sources with relationship formalizes/adapts/independently-proves/background/other, related formalizations, authorship, automation, review, gaps). The submitter sees the review and decides to register; entries get permanent versioned ids PALOMAR-YYYY-MM-DD-NNNNNN. Challenge imports are restricted to Lean core, mathlib, Tau Ceti or CSLib at verified revisions; Solutions may use any public repo. At revision 2006 (2026-12-05): 2094 results from 1580 projects."
+    where:
+      - url: https://palomar-registry.org/
+      - url: https://data.palomar-registry.org/api/v1/results
+      - url: https://data.palomar-registry.org/schema-v3.json
+      - url: https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md
+      - url: https://submit.palomar-registry.org/
+      - url: https://github.com/leanprover/comparator
+      - url: https://github.com/mathlib-initiative/formalization.yaml
+      - url: https://palomar-registry.org/llms.txt
+      - url: https://palomar-registry.org/about
+    people:
+      - incubated by Lean FRO and ICARM; technical maintainers Terence Tao
+      - Matthew Ballard
+      - Nestor Guillen
+      - Jaume de Dios (per About page); moderators and a scientific advisory board
+    year: 2026
+    checked:
+      on: '2026-12-05'
+      by: claude-opus-5-5
+      sources:
+        - https://palomar-registry.org/llms.txt
+        - https://palomar-registry.org/about
+        - https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md
+        - https://data.palomar-registry.org/api/v1/results
+        - https://github.com/mathlib-initiative/formalization.yaml
+    note: "Registry metadata CC0. Suitability: results that could warrant a research paper or note; excludes trivial results, definitions engineered for the conclusion, unsupported claims of famous problems, repackaged work. Searches (keywords homotopy, sphere(s), Hopf, Kervaire, Freudenthal, Hurewicz, Adams, Toda, Steenrod, motivic, Grothendieck–Witt, Witt, Milnor, cobordism, spectral sequence, model/infinity category, Bernoulli, Kummer; MSC 55*, 57Q, 57R, 19, 14F42, 18G, 18N, 11E, 11B68): NO entry on homotopy groups of spheres, stable stems, Hopf invariant one, Kervaire invariant, image of J, Adams conjecture, motivic or A¹-homotopy, Milnor–Witt K-theory, or tmf. Nearest: π₁ infrastructure (classical Seifert–van Kampen for fundamental groupoids, PALOMAR-2026-09-25-000004; π₁ invariance under attaching cells of dimension ≥ 3, PALOMAR-2026-10-05-000001, both Ramos et al.), Bartholdi–Mikhailov on Whitehead's asphericity problem (PALOMAR-2026-10-09-000008), a free Klein-four action on S^∞ and a mapping path space without CW structure (Correia), Kaplansky u ∉ {3,5,7} (Yoo), Wolstenholme primes via Bernoulli numbers, Ramanujan congruences. formal-conjectures requires research proofs to be linked through a Palomar entry. Atlas use: (a) a cross-check source — an atlas value with a Palomar entry can cite it as a machine-checked witness (versioned id + commit); (b) the atlas Lean layer could register Challenge/Solution pairs for its proved cells (e.g. π_k(Sⁿ)=0 for k<n) once statements import only mathlib or TauCeti — the atlas's own MotivicAtlas definitions could not appear in a Challenge; (c) the atlas's efforts schema maps naturally onto formalization.yaml fields (sources/relationship, related_formalizations, automation)."
 formalization_targets:
   - item: toda_unstable_table
     why: π₁(S¹)≅ℤ for the unit circle in EuclideanSpace ℝ (Fin 2). mathlib has π₁(AddCircle p)≃*ℤ; only transport along Metric.sphere ≃ₜ Circle ≃ₜ AddCircle and a group-compatible π_1 ≃* FundamentalGroup are missing. Port from TauCeti/Vilin97.
@@ -15357,3 +15810,28 @@ formalization_targets:
       - FiniteField.exists_nonsquare
       - ZMod
       - AddCommGroup
+  - item: two_primary_exponents_of_odd_spheres
+    why: 'Statable today in pure mathlib and a natural formal-conjectures entry: for n ≥ 1 and i ≥ 2, every element of 2-power order of HomotopyGroup.Pi i (Metric.sphere (0 : EuclideanSpace ℝ (Fin (2n+2))) 1) x has order dividing 2^{e(n)} (Barratt–Mahowald exponents 4, 8, 8, 16, …); open only for n ≡ 3 mod 4 (Selick 1984). Gives the atlas a formal statement for a numerology note even before any value is proved.'
+    needs:
+      - HomotopyGroup.Pi
+      - HomotopyGroup.commGroup
+      - CommGroup.primaryComponent
+      - orderOf
+      - Metric.sphere
+    note: Statement only; the proof is far out of reach.
+  - item: smooth_structures_on_spheres
+    why: 'Link, not new work: formal-conjectures already states the smooth Poincaré conjecture by dimension (PoincareConjecture.SmoothConjectureFor, SmoothTrueValues = {1,2,3,5,6,12,56,61}, smooth_other_cases). The atlas problem can point at these declarations as its formal statement; the remaining gap to Θ_n is the h-cobordism theorem (TauCeti HomotopySpheres, not begun).'
+    needs:
+      - PoincareConjecture.SmoothConjectureFor
+      - PoincareConjecture.SmoothTrueValues
+      - ContinuousMap.HomotopyEquiv
+      - Diffeomorph
+  - item: toda_stable_stems
+    why: "Open-cell-style stable-stem statements without defining π^s: by Freudenthal, π_{n+k}(Sⁿ) is stable for n ≥ k+2, so 'the 2-primary part of π_{2k+2}(S^{k+2}) has order N' is a mathlib-only statement (Nat.card of CommGroup.primaryComponent). Usable for the atlas's open stems (51, 60 odd part; 70, 71, 82–87, 90 two-primary; 112 three-primary) as `@[question value]` items, and for TauCeti's E4.S targets (stems 14, 20, 29)."
+    needs:
+      - HomotopyGroup.Pi
+      - HomotopyGroup.commGroup
+      - CommGroup.primaryComponent
+      - Nat.card
+      - Metric.sphere
+    note: Checking that mathlib's `CommGroup.primaryComponent` applies to the multiplicative CommGroup on HomotopyGroup was done only by reading names (Mathlib/GroupTheory/Torsion.lean line ~450; HomotopyGroup.lean line 605).

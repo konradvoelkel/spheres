@@ -1,6 +1,22 @@
 # Changelog
 
+## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
+
+- 15 new `efforts` records (SPEC §13.17) from the sources of the Xena post of 2026-10-16 ("How to formalize all of
+  mathematics"): the formal-conjectures project and its smooth Poincaré file (`FormalConjectures/Millennium/Poincare.lean`,
+  the formal statement of `smooth_structures_on_spheres`; it cites only Wang–Xu), two formal-conjectures files of
+  indirect bearing (regular primes and Kummer–Vandiver; Kaplansky's u-invariant), the Annals Challenge (no homotopy
+  theory among its 50 statements), Tau Ceti as a project with its AnnalsDefinitions and six roadmaps not yet recorded
+  (generalized cohomology, elliptic cohomology with the planned stems 3, 14, 20, 29, string orientation and tangential
+  bordism with η³ = 12ν, bordism and formal groups, quadratic forms with the Milnor conjecture for the Witt ring,
+  hermitian K-theory, K-theory of fields and integers), and the Palomar registry (no entry on spheres or stems).
+- The record `tauceti_roadmaps_homotopy` carries the roadmaps' status of 2026-12-05.
+- 3 new autoformalization targets: the Barratt–Mahowald exponents of odd spheres and the open stable stems as
+  mathlib-only statements (through the stable range π_{2k+2}(S^{k+2})), and the link of `smooth_structures_on_spheres`
+  to the formal-conjectures declarations.
+
 ## 2026-12-05 (night) — literature packages: Ormsby–Röndigs, Culver–Quigley, Asok–Fasel (two), Asok–Fasel–Hopkins, Quigley, Ananyevskiy–Elmanto–Röndigs–Yakerson
+
 - Ormsby–Röndigs, *The homotopy groups of the η-periodic motivic sphere spectrum* (Pacific J. Math. 2020, arXiv
   1906.11670v2), on the η-periodic atlas: its Theorem 4.8 ($W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$ for $\operatorname{cd}k<\infty$,
   characteristic $\neq2$, $-1$ a sum of four squares) is cited as an earlier confirmation of Bachmann–Hopkins' families and
