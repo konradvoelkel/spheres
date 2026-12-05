@@ -2085,3 +2085,21 @@ $k\ge2$, as on p. 1, while $k=1$, $p=3$ would contradict $\pi_5(S^3)\cong\mathbb
 atlas's cells of $S^3$ (and $S^2$ where present): every recorded group or primary part for $3\le i\le45$ is nonzero;
 $\mathbb{Z}/3$ lies in $\pi_9,\pi_{13},\pi_{21}$ and the 3-primary parts of $\pi_{29},\pi_{37},\pi_{45}$; $\mathbb{Z}/3$ and
 $\mathbb{Z}/5$ in $\pi_{17}\cong\mathbb{Z}/30$, $\pi_{25}\cong\mathbb{Z}/210$ and the odd parts of $\pi_{33}$, $\pi_{41}$.
+
+## Log, 2026-12-05 (Claude, classical unstable: Brunerie, the homotopy groups of spheres in homotopy type theory)
+
+Read as arXiv 1606.05916v1 (19 Jun 2016, PhD thesis, 187 pp., SHA-256 df0f1654…c7cc) on the page images of PDF pages
+1, 9–10, 65, 72, 91, 98 and 133 (printed pp. 1–2, 57, 64, 83, 90, 125; printed = PDF − 8); the abstract, pp. 3 and 84
+(Proposition 3.4.4), §5.4 (pp. 115–116), the conclusion (pp. 127–128) and Appendix B in the extracted text only.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Brunerie (arXiv 1606.05916v1) | Theorem 1 and the paragraphs after it (pp. 1–2) | $\pi_4(S^3)\cong\mathbb{Z}/2$ in homotopy type theory; classically due to Freudenthal (1937); the thesis is not formalized, some intermediate results are, in the HoTT libraries for Coq, Agda and Lean | family `serre_stem_1`; reference note |
+| Brunerie v1 | Corollary 6.3.3 and proof (p. 125) | $\pi_4(S^3)\cong\mathbb{Z}/2$ and $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$, from Corollary 5.4.7 (Hopf invariant $\pm1$ of the Hopf map, by the Gysin sequence of $\mathbb{C}P^2$) and Corollary 3.4.2 | family `serre_stem_1` |
+| Brunerie v1 | Proposition 4.1.2 (p. 90) | the smash product is a 1-coherent symmetric monoidal product; "essentially admitted", only a sketch of proof | `serre_stem_1` (citation note); reference note |
+| Brunerie v1 | Propositions 2.4.1, 2.4.2 (p. 57) | $\pi_k(S^n)$ trivial for $k<n$; $S^n$ is $(n-1)$-connected | rule `classical_vanishing` |
+| Brunerie v1 | Proposition 2.6.8 (p. 64) | $\pi_2(S^2)\cong\mathbb{Z}$ and $\pi_k(S^2)\cong\pi_k(S^3)$ for $k\ge3$, from the Hopf fibration | rule `classical_hopf_iso` |
+| Brunerie v1 | Proposition 3.4.1, Corollary 3.4.2 (p. 83) | $\pi_{n+k}(S^n)\to\pi_{n+k+1}(S^{n+1})$ iso for $n\ge k+2$, onto for $n=k+1$; $\pi_n(S^n)\cong\mathbb{Z}$ for $n\ge2$ | map rules `freudenthal_iso`, `freudenthal_edge` |
+| Brunerie v1 | §5.4, Propositions 5.4.5–5.4.6, Corollary 5.4.7 (text only) | $\pi_{4n-1}(S^{2n})$ infinite (Hopf invariant of $[\iota_{2n},\iota_{2n}]$ is 2); the $n$ of $\pi_4(S^3)\cong\mathbb{Z}/n$ is 1 or 2, and 2 iff a map of Hopf invariant $\pm1$ exists | `serre_stem_1` (statement); not entered otherwise |
+
+Indices: Brunerie's $\pi_{n+k}(S^n)$ with $n\ge k+2$ is the atlas's $\pi_i(S^n)$ with $i<2n-1$; $n=k+1$ is $i=2n-1$.

@@ -12,6 +12,9 @@
 - Ivanov–Mikhailov–Wu, *On nontriviality of certain homotopy groups of spheres* (HHA 2016, arXiv 1506.00952): π_i(S²)
   and π_i(S³) are nonzero for all i ≥ 2 (a family of bounds), with Z/3 in the stems i ≡ 1 mod 4 and Z/15 in i ≡ 1 mod 8
   from i = 9 and 17 on (two families); an erratum for the misprint "k ≥ 1" in the proof (false at π₅(S³)).
+- Brunerie, *On the homotopy groups of spheres in homotopy type theory* (PhD thesis, Nice 2016, arXiv 1606.05916): cited
+  as a synthetic, constructive second proof of π_{n+1}(S^n) ≅ Z/2 (n ≥ 3), of the connectivity of spheres, of the Hopf
+  isomorphism π_i(S^2) ≅ π_i(S^3) and of the Freudenthal suspension theorem. No values changed.
 
 ## 2026-12-05 — the η-periodic atlas
 

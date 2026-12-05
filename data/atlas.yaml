@@ -2462,6 +2462,21 @@ references:
       pp. 1–2 and 5–6; page numbers are those of that version. DOI from the arXiv record; journal title, volume, issue
       2 and pages from the Crossref record of that DOI. The authors note (p. 2) that Gray (Math. Proc. Cambridge
       Philos. Soc. 96, 1984, Theorem 12(e)) had already covered the stems $\equiv1\pmod 8$ by another method.
+  - id: Brunerie2016
+    type: thesis
+    authors: [Guillaume Brunerie]
+    title: On the homotopy groups of spheres in homotopy type theory
+    year: 2016
+    venue: PhD thesis, Université de Nice Sophia Antipolis (defended 15 June 2016; advisor Carlos Simpson)
+    arxiv: '1606.05916'
+    note: >-
+      Read as arXiv v1 (19 Jun 2016, 187 pp.) on the page images of the printed pp. 1–2, 57, 64, 83, 90 and 125
+      (printed page = PDF page − 8). Works in homotopy type theory (univalence and higher inductive types), so the
+      proofs are synthetic and constructive; $\pi_k(S^n)$ is the 0-truncation of the $k$-fold loop space. The main
+      theorem $\pi_4(S^3)\cong\mathbb{Z}/2$ (Theorem 1, p. 1; Corollary 6.3.3, p. 125) uses the James construction, the
+      Hopf invariant and the Gysin sequence; the 1-coherent symmetric monoidal structure of the smash product
+      (Proposition 4.1.2, p. 90) is "essentially admitted", with a sketch. The thesis was not formalized in a proof
+      assistant (p. 1); some of its ingredients were, in the HoTT libraries for Coq, Agda and Lean (p. 2).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -2515,8 +2530,14 @@ rules:
     status: proved
     statement: $\pi_i(S^n)=0$ for $i<n$.
     techniques: []
-    citations: [{ref: Hatcher2002, locator: Corollary 4.9}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: Hatcher2002, locator: Corollary 4.9}
+      - {ref: Brunerie2016, locator: 'Propositions 2.4.1 and 2.4.2 (v1, p. 57)', note: 'in homotopy type theory: S^n is (n − 1)-connected'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: Brunerie's Propositions 2.4.1–2.4.2 read on the page image of arXiv 1606.05916v1, p. 57 (claude-opus-5-5, 2026-12-05).
     added: 2026-12-04
   - id: classical_hopf_iso
     atlas: classical_unstable
@@ -2528,8 +2549,14 @@ rules:
     status: proved
     statement: The Hopf bundle $S^1\to S^3\to S^2$ gives $\pi_i(S^3)\cong\pi_i(S^2)$ for $i\geq3$.
     techniques: [{id: hopf_fiber_sequences, role: primary}]
-    citations: [{ref: Hatcher2002, locator: Example 4.51}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: Hatcher2002, locator: Example 4.51}
+      - {ref: Brunerie2016, locator: 'Proposition 2.6.8 (v1, p. 64)', note: 'in homotopy type theory, from the Hopf fibration S^1 → S^3 → S^2 of §2.5'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: Brunerie's Proposition 2.6.8 read on the page image of arXiv 1606.05916v1, p. 64 (claude-opus-5-5, 2026-12-05).
     added: 2026-12-04
   - id: motivic_stable_vanishing
     atlas: motivic_stable
@@ -2860,8 +2887,14 @@ map_rules:
     base: {id: integral}
     status: proved
     statement: The suspension $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})$ is an isomorphism for $i<2n-1$, so $\pi_i(S^n)\cong\pi^s_{i-n}$ there.
-    citations: [{ref: Hatcher2002, locator: Corollary 4.24}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: Hatcher2002, locator: Corollary 4.24}
+      - {ref: Brunerie2016, locator: 'Proposition 3.4.1 (v1, p. 83)', note: 'in homotopy type theory: π_{n+k}(S^n) → π_{n+k+1}(S^{n+1}) is an isomorphism for n ≥ k + 2'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: Brunerie's Proposition 3.4.1 read on the page image of arXiv 1606.05916v1, p. 83 (claude-opus-5-5, 2026-12-05).
     added: 2026-12-04
   - id: freudenthal_edge
     title: Freudenthal suspension, edge of the stable range
@@ -2871,8 +2904,14 @@ map_rules:
     base: {id: integral}
     status: proved
     statement: The suspension $\pi_i(S^n)\to\pi_{i+1}(S^{n+1})$ is surjective for $i=2n-1$.
-    citations: [{ref: Hatcher2002, locator: Corollary 4.24}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: Hatcher2002, locator: Corollary 4.24}
+      - {ref: Brunerie2016, locator: 'Proposition 3.4.1 (v1, p. 83)', note: 'in homotopy type theory: surjective for n = k + 1'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: Brunerie's Proposition 3.4.1 read on the page image of arXiv 1606.05916v1, p. 83 (claude-opus-5-5, 2026-12-05).
     added: 2026-12-04
   - id: dugger_isaksen_iso
     title: R-motivic and C₂-equivariant stems agree in a range
@@ -5060,14 +5099,20 @@ families:
     value: {latex: '\mathbb{Z}/2', plain: Z/2}
     statement: >-
       $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$. Serre derives $\pi_4(S^3)\cong\mathbb{Z}/2$ from his Proposition 7 (the $p$-components of $\pi_i(S^3)$) and the rest by suspension.
+      Brunerie gives a proof in homotopy type theory: the James construction gives $\pi_4(S^3)\cong\mathbb{Z}/n$ with $n$
+      the image of the Whitehead product $[\iota_2,\iota_2]$ in $\pi_3(S^2)\cong\mathbb{Z}$, and the Hopf invariant and the
+      Gysin sequence of $\mathbb{C}P^2$ show $n=2$.
     techniques: []
     citations:
       - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 and its proof (p. 284)'}
+      - {ref: Brunerie2016, locator: 'Corollary 6.3.3 and its proof (v1, p. 125); Theorem 1 (p. 1)', note: 'in homotopy type theory; the thesis names Freudenthal (1937) as the original source of π_4(S^3) ≅ Z/2; one ingredient, Proposition 4.1.2 (p. 90), is essentially admitted'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: read on the page image (250 dpi)
+      note: >-
+        read on the page image (250 dpi); Brunerie's Corollary 6.3.3 (p. 125), Theorem 1 (p. 1) and Proposition 4.1.2
+        (p. 90) read on the page images of arXiv 1606.05916v1 (claude-opus-5-5, 2026-12-05)
     added: '2026-12-04'
   - id: serre_stem_2
     atlas: classical_unstable
