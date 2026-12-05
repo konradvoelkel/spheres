@@ -1894,3 +1894,24 @@ Read in a scan of the journal version (Topology 16, 1977, received 25 June 1976)
 
 Consistency: the atlas has nonzero 2-primary classes in stems 8, 16, 32, 64 (Toda; Isaksen–Wang–Xu), consistent with
 $\eta_j\ne0$. The DOI was not checked, so the reference has none.
+
+## Log, 2026-12-04 (Claude, mistakes in the literature: errata from the campaign)
+
+Nothing was read anew for these errata except Yiğit pp. 10–11 (re-read on the journal PDF) and Błaszczyk–Marzantowicz–Singh v2
+pp. 1–4 (to check their citations of tom Dieck); each side rests on a reading logged with the item named.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura 1965 (journal, page images) | Appendix, p. 326, column $n=14$, row $\pi_{n+22}$ | $16+(2)^2$ | `mimura_1965_pi_36_s_14` (as logged for `mimura_1965_stems_21_22`) |
+| Mimura 1965 | Theorem B (pp. 302–303); §8, p. 321 | $\pi^{14}_{36}\cong\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$, four generators | `mimura_1965_pi_36_s_14` |
+| Yang et al. (v4, page images) | Appendix B.3.2 (p. 260) | the same group at $\pi_{36}(S^{14})$ | `mimura_1965_pi_36_s_14` (as logged for `mimura_stems_21_22`) |
+| Oda 1977 II (journal page images) | §8, p. 218 | $\pi^6_{39}$ with seven generators, order $2^7$, one extension open; $\bar\sigma_7\circ\sigma_{26}^2$ listed in $\pi^7_{40}$ | `oda_1977_pi_39_s_6` (as logged for the Oda 1977 replaces) |
+| Yang–Wu (arXiv 2406.08621v5) | Theorem 1.1 (p. 2); Proposition 2.5 (p. 5) | $\pi_{39}(S^6)_{(2)}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, generators after Oda 1979 | `oda_1977_pi_39_s_6` (as logged for `stem_33_low_spheres`) |
+| Yiğit 2021 (journal PDF) | p. 11, (3.3), (3.4), (3.6) and after; Lemma 15, p. 10 | $\pi_{2+\sigma}(S^{3+\sigma})\cong\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$ "by [1]"; (3.3) with $S^{\lvert V\rvert\sigma+\sigma}$, Lemma 15 and (3.4) with $S^{V\otimes\rho}$, $S^{V\otimes\rho+\sigma}$ | `yigit_2021_pi_2_sigma_s_4sigma` |
+| Błaszczyk–Marzantowicz–Singh (arXiv 1704.01656v2) | Theorem 3.2(2) (pp. 3–4) | two $G$-maps $X\to Y$ are $G$-homotopic when each $Y^H$ is $d_H(X)$-connected and simple | `yigit_2021_pi_2_sigma_s_4sigma` (as logged for `c2_unstable_vanishing`) |
+| Dugger–Isaksen (arXiv 1603.09305v1) | Table 1 (p. 10), column 12, row 6; column 13, row 7; §1.2 (p. 2) | $2^2\cdot\pi_6$; $48$; the fixed point map is split for $s\geq2w$ | `dugger_isaksen_table_1_12_6`, `dugger_isaksen_table_1_13_6` (as logged for the wider $C_2$ grid) |
+| Guillou–Isaksen (arXiv 2404.14627v1) | Figure 14.5 (pp. 91–99), coweights 6 and 7, stems 12 and 13 | the classes from which the atlas reads $(\mathbb{Z}/2)^2$ and $(\mathbb{Z}/16)^2$, 2-completed | the same two errata (as logged for `gi_c2_stable_stems`) |
+
+The atlas's own steps (said in the items' verification notes): the translation of Yiğit's $RO(C_2)$ indices into $\pi^{C_2}_{a,b}(S^{p,q})$
+and the diagnosis via Lemma 15; that $48\cdot\pi_7$ was meant; the group structures read from Guillou–Isaksen's chart. Not read:
+Oda 1979, Araki–Iriye (both only as quoted).

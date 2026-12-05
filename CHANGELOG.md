@@ -172,6 +172,7 @@
 - Kervaire–Milnor, *Groups of homotopy spheres: I* (Ann. of Math. 1963): a note relating exotic spheres to the cokernel
   of J on the stems 2, 6, 7, 8, and the original source for the orders 28, 992, 8128 in the note on exotic spheres.
 - Mahowald, *A new infinite family in ₂π_*^S* (Topology 1977): a note on the family η_j in the stems 8, 16, 32, 64.
+- Mistakes in the literature: five more errata from the literature campaign. Mimura 1965's Appendix table prints $\pi_{36}(S^{14})$ with one $\mathbb{Z}/2$ too few (resolved by his Theorem B); Oda's 1977 announcement and Yang–Wu disagree on the order of the 2-component of $\pi_{39}(S^6)$ (open until Oda 1979 is read); Yiğit's example $\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$ (Topology Appl. 2021) against the vanishing of both cells (open); Dugger–Isaksen's Table 1 of Araki–Iriye's announced groups against Guillou–Isaksen at $\pi^{C_2}_{12,6}$ (open) and a lost $\pi_7$ at $\pi^{C_2}_{13,6}$ (resolved). New reference Yiğit 2021.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
