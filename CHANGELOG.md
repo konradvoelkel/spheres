@@ -146,6 +146,8 @@
   on $S^3,\dots,S^9$.
 - Gray, *On the sphere of origin of infinite families in the homotopy groups of spheres* (Topology 8, 1969): reference and a
   note on where the odd-primary image of J is born ($\mathbb{Z}/p^t$ on $S^{2t+1}$), with the cells where the atlas shows it.
+- James, *On the suspension sequence* (Ann. of Math. 65, 1957): reference (the EHP sequence of the classical unstable atlas)
+  and a note on James's bound for 2-primary orders on spheres.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

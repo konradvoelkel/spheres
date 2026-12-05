@@ -1712,3 +1712,18 @@ agree with the atlas's values.
 
 Not entered: Theorems 5.4, 5.8, 6.1 (maps between Moore spaces and spheres, Toda brackets), §§2–4 (multiplications in Moore
 spaces): not cells.
+
+## Log, 2026-12-04 (Claude, the suspension sequence and 2-primary orders: James 1957)
+
+Read on the JSTOR scan (Annals of Math. 65 (1957) 74–107), page images of pp. 74 and 79–80.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| James 1957 | §1 Introduction (p. 74), Theorems (1.1), (1.2) | the suspension sequence of $S^n$ (exact sequence of the suspension triad, $E$, $i$, $\Delta$); $h\colon\pi_{r+1}(S^{n+1};E_+,E_-)\to\pi_{r+1}(S^{2n+1})$ an isomorphism for $n$ odd, kernel and cokernel of odd order for $n$ even (from the author's earlier papers) | `James1957`; proposed citation of `ehp_spectral_sequence` |
+| same | Theorem (1.21), Corollaries (1.22), (1.23) (p. 80) | $n$ even: $2m\pi_{r+1}(S^{n+1})\subset E\pi_r(S^n)$, $4m\pi_{r+1}(S^{n+1})\subset E^2\pi_{r-1}(S^{n-1})$ for some odd $m$; $\pi_*(S^{n+1})$ has no element of order $2^k$, $k=n+1$ ($n$ even) or $2n+2$ ($n$ odd); the stable $i$-stem has no element of order $2^{i+1}$ | note `james_two_primary_orders` |
+
+The atlas's own check: no cell of the atlas (main + A-01 … A-09 + A-40 … A-42) has an element of order $2^k$ forbidden by
+Corollary 1.22.
+
+Not entered: Theorems (1.3)–(1.20), (1.25) and §§2–6 (compositions, Whitehead products, the Hopf construction, the triad
+groups): relations between elements, not groups.

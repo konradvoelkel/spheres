@@ -2066,6 +2066,19 @@ references:
       are $2k(p-1)-1$, with values $-1/p^t$ if $p^{t-1}\mid k$ (p. 220). Main Theorem 6.2: in the $2k(p-1)-1$ stem of the
       $p$-component there are elements with $e\equiv-1/p^t\pmod{\mathbb{Z}}$ on $S^{2t+1}$ but not on $S^{2t}$ if $p^{t-1}\mid k$;
       their nonexistence on $S^{2t}$ is Hoffman's. Hence $\pi_*(S^{2t+1})$ has elements of order $p^t$.
+  - id: James1957
+    type: article
+    authors: [I. M. James]
+    title: On the suspension sequence
+    year: 1957
+    venue: Annals of Mathematics (2)
+    volume: '65'
+    pages: 74–107
+    note: >-
+      Read on the JSTOR scan (pp. 74, 79–80). The suspension sequence of $S^n$ is the exact sequence of the suspension triad,
+      $\pi_r(S^n)\xrightarrow{E}\pi_{r+1}(S^{n+1})\to\pi_{r+1}(S^{n+1};E_+,E_-)\xrightarrow{\Delta}\pi_{r-1}(S^n)$; the triad
+      groups map to $\pi_{r+1}(S^{2n+1})$ by $h$, an isomorphism for $n$ odd (Theorem 1.1, from the author's earlier papers),
+      which makes it the EHP sequence. Theorem 1.21 and Corollaries 1.22, 1.23 (p. 80) bound the orders of 2-primary elements.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10362,6 +10375,28 @@ notes:
         Read on the publisher's scan (pp. 219–220). That an element with e-invariant $-1/p^t$ has order at least $p^t$, and
         the matching of the four cells (values from Toda's tables and packages A-40, A-41), are the atlas's own reading; Gray's
         conjecture that his elements lie in the image of J (p. 219) is not used. Hoffman's result is as Gray cites it.
+  - id: james_two_primary_orders
+    kind: numerology
+    title: No element of order $2^{2m+1}$ on $S^{2m+1}$ (James)
+    text: >-
+      James's suspension sequence bounds the 2-primary orders sphere by sphere. For $n$ even, $4m$ times
+      $\pi_{r+1}(S^{n+1})$ lies in the image of the double suspension from $S^{n-1}$, for an odd $m$ (Theorem 1.21); by
+      induction $\pi_*(S^{n+1})$ has no element of order $2^{n+1}$ when $n$ is even and none of order $2^{2n+2}$ when $n$ is
+      odd (Corollary 1.22), and the stable $i$-stem has none of order $2^{i+1}$ (Corollary 1.23). So the 2-primary orders on
+      $S^3$ are at most 4, on $S^5$ at most 16: $\pi_6(S^3)\cong\mathbb{Z}/12$ reaches 4, while the largest 2-primary order on $S^5$
+      in the atlas's window is 8 ($\pi_8(S^5)\cong\mathbb{Z}/24$), below James's bound and equal to Selick's.
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 6}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 8}}
+    citations:
+      - {ref: James1957, locator: 'Theorem 1.21, Corollaries 1.22 and 1.23 (p. 80)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the JSTOR scan (p. 80). The example orders and the check that no cell of the atlas exceeds the bounds of
+        Corollary 1.22 are the atlas's own arithmetic. "Equal to Selick's" refers to Selick's bound $2^3$ for $S^5$ (A-45).
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
