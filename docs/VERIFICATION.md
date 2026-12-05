@@ -1786,3 +1786,18 @@ Toda cells $n=5,11,13,19$, $k\le19$; 2-primary cells of A-06/A-07 for $20\le k\l
 
 Not entered: Theorem 8.4 (sphere of origin of the image of J, p. 109; misprinted, see notes); the Conjectures 1–3 of §9
 (pp. 109–110; exponent conjectures, no cells); Theorems 1.0–1.5 as cells (statements about $v_1$-localized homotopy).
+
+## Log, 2026-12-04 (Claude, classical stable: Ravenel's conjectures, 1984)
+
+Read in a JSTOR scan of the journal version (Amer. J. Math. 106, 1984), §10 (pp. 400–411): page images of pp. 401, 404 and
+409, text of the rest of §10.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ravenel 1984 (journal) | §10 opening and 10.1 (p. 400), remark after 10.1 (p. 401) | list of conjectures; 10.1 nilpotence (a) a self-map of a finite spectrum zero in $MU_*$ is nilpotent, (b), (c); Nishida's theorem is a special case of 10.1(a) | note `telescope_conjecture`; note `nilpotence` (A-56) |
+| Ravenel 1984 | 10.5 Telescope conjecture (p. 404) | for $X$ as in 10.1(c) and $\hat X$ the telescope of its $K(n)_*$-equivalence $g$, $\langle\hat X\rangle$ depends only on $n$ and equals $\langle K(n)\rangle$ | note `telescope_conjecture` |
+| Ravenel 1984 | Theorem 10.12 and its proof (p. 409) | 10.1(c), 10.5, 10.6, 10.7 true for $n=1$; at $p=2$ the proof uses that the e-invariant detects a summand of $\pi_{8k-1}$ (Adams conjecture or Adams's arguments) | note `telescope_conjecture`; technique `adams_conjecture` (A-57) |
+| Ravenel 1984 | summary (pp. 410–411) | the list 10.1–10.8 and the known implications | notes.md (open-problems proposal) |
+
+Not entered: §§1–9 (Bousfield classes, $E(n)$-localization, the Boolean algebra; no cells) and the conjectures other than
+10.1 and 10.5 (no cells; listed in the open-problems proposal of A-55's notes).

@@ -2198,6 +2198,21 @@ references:
       localized at 2. A correction appeared in Annals 120 (1984), 399; it was not available and was not read, so the
       atlas cannot say which statements it affects. Theorem 8.4 (p. 109, the sphere of origin of the image of J) is
       printed with evident misprints and is not entered.
+  - id: Ravenel1984
+    type: article
+    authors: [Douglas C. Ravenel]
+    title: Localization with respect to certain periodic homology theories
+    year: 1984
+    venue: American Journal of Mathematics
+    volume: '106'
+    pages: 351–414
+    doi: 10.2307/2374308
+    note: >-
+      Read in a JSTOR scan of the journal version, §10 "Some conjectures" (pp. 400–411) on the page images of pp. 401,
+      404 and 409 and in the text. The conjectures: 10.1 nilpotence (three parts; Nishida's theorem is a special case of
+      10.1(a), p. 401), 10.2 realizability, 10.4 class invariance, 10.5 telescope (p. 404), 10.6 smashing, 10.7
+      localization, 10.8 Boolean algebra; Theorem 10.12 (p. 409) proves 10.1(c), 10.5, 10.6 and 10.7 for $n=1$; summary
+      on pp. 410–411.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10595,6 +10610,35 @@ notes:
         of every dimension from 254 on is now cited first-hand. The attribution of 62 to Barratt, Jones and Mahowald is as
         Lin–Wang–Xu and HHR (p. 2) give it; the original was not read. Browder's introduction mentions only an announcement
         by Barratt and Mahowald for 62.
+  - id: telescope_conjecture
+    kind: interpretation
+    title: Periodic families and the telescope conjecture
+    text: >-
+      Ravenel (1984) proposed to read the stable stems at a prime $p$ by periodicity: at height $n$ live the families
+      that repeat under a $v_n$-self-map of a finite complex. At $p=2$ the $v_1$-periodic classes are the image of J and
+      its relatives, those Mahowald's bo-resolution sees in filtrations 0 and 1. Among Ravenel's conjectures, the
+      telescope conjecture (10.5) says that inverting such a self-map gives a spectrum with the same Bousfield class as
+      Morava K-theory $K(n)$, so that the $v_n$-periodic part of the stems could be computed $K(n)$-locally. Ravenel
+      proved it for $n=1$.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 15}}
+      - {atlas: classical_stable, source: {k: 19}}
+    citations:
+      - {ref: Ravenel1984, locator: '10.5 Telescope conjecture (p. 404), with the setting of 10.1(c) (pp. 400–401)'}
+      - {ref: Ravenel1984, locator: 'Theorem 10.12 and its proof (p. 409): true for n = 1'}
+      - {ref: Mahowald1981bo, locator: 'Theorem 1.1 (pp. 365–366) and Theorem 6.3 (p. 382): the v₁-periodic classes at p = 2'}
+      - {ref: Mahowald1982, locator: 'Theorem 8.3 and the paragraph after it (p. 109): this v₁-periodic homotopy is the image of J'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page images of Ravenel pp. 401, 404, 409 and of Mahowald pp. 365–366, and in the text of Mahowald §6.
+        "The image of J and its relatives" summarizes Mahowald's bo-resolutions, Theorem 1.1, with "The image of J in the EHP
+        sequence", Theorem 8.3 (read on the page image of p. 109). The wording is the atlas's.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

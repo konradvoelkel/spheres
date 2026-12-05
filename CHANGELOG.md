@@ -158,6 +158,8 @@
   determines the $v_1$-periodic 2-primary stable stems.
 - Mahowald, *The image of J in the EHP sequence* (Annals 1982): a family of the classical unstable atlas, $\pi_{n+k}(S^n)\neq0$
   for $n\equiv3,5\pmod 8$, $n>3$, $k\ge n$; the technique "EHP sequence".
+- Ravenel, *Localization with respect to certain periodic homology theories* (Amer. J. Math. 1984): the original statement
+  of the telescope and nilpotence conjectures, in a note on periodic families on the image-of-J stems.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
