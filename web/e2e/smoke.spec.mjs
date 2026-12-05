@@ -205,10 +205,11 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   const note = d.locator("details.note").first();
   await expect(note.locator("summary")).toContainText("the image of J");
   await expect(note).not.toHaveAttribute("open", "");
+  // the drawer, everything collapsed, is far shorter than its 4,700 px before the review (measured before a note opens:
+  // an open note's length is the note's, not the drawer's)
+  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3000);
   await note.locator("summary").click();
   await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
-  // the drawer is far shorter than its 4,700 px before the review
-  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3000);
   // the value row needs no scrollbar
   const dd = d.locator("dd").nth(1);
   expect(await dd.evaluate((n) => n.scrollHeight - n.clientHeight)).toBeLessThanOrEqual(1);
