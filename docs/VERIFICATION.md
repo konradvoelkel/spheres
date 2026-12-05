@@ -1579,3 +1579,17 @@ $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8$, IWX and Wang–Xu $\math
 vs $(\mathbb{Z}/2)^3$), 61 ($(\mathbb{Z}/2)^2$ vs 0), 62 (order $2^7$ vs $2^4$), 64 ($(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^2$
 vs $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$, same order); 54 and 63 are composition series (orders 8 and $2^{11}$, as in
 IWX). Entered: 46–50, 52, 53, 58, 59.
+
+## Log, 2026-12-04 (Claude, Kahn–Priddy 1978: the note "Every 2-primary stem comes from RP^∞")
+
+Read on the page images (pdftoppm, 150 dpi) of the publisher's PDF (Math. Proc. Camb. Phil. Soc. 83 (1978), 103–111).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kahn–Priddy 1978 (publisher's PDF) | Introduction, the Theorem (p. 103) | spaces localized at $p$; there is $t\colon Q_0S^0\to QB\Sigma_p$ with $\bar f\circ t$ an equivalence at $p$ for every $f\colon B\Sigma_p\to Q_0S^0$ nontrivial on $H_{2p-3}(-;\mathbb{Z}/p)$; also with $B\mathbb{Z}/p$ | note `kahn_priddy_stems_from_rp_infinity` |
+| Kahn–Priddy 1978 | §2, end of the proof (p. 110) | $\bar f\cdot t\simeq r\cdot i=\mathrm{id}$, so $\bar f\cdot t$ is an equivalence | same |
+
+The atlas's steps: an equivalence induces isomorphisms on $\pi_k$, and $\pi_k(QB\Sigma_p)=\pi^s_k(B\Sigma_p)$,
+$\pi_k(Q_0S^0)=\pi^s_k$ for $k\ge1$, so $\bar f_*$ is onto the $p$-primary part; $B\Sigma_2=\mathbb{R}P^\infty$. The
+paper does not name the transfer as the map $f$ (the lead's "transfer $\mathbb{R}P^\infty\to S^0$" is the 1972
+announcement, Bull. AMS 78, lead L127, not read); the note does not say it either.

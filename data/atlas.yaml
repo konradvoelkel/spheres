@@ -1960,6 +1960,19 @@ references:
       work corrects several of its stems from 51 on (Isaksen, Stable stems, arXiv 1407.8418v2, §1.4: π₅₆ has order 2,
       not 4; π₅₇ order 8, not 16; Wang–Xu: π₆₁ = 0); the atlas takes over only stems that agree with Isaksen–Wang–Xu.
       DOI from the lead record, not checked.
+  - id: KahnPriddy1978
+    type: article
+    authors: [Daniel S. Kahn, Stewart B. Priddy]
+    title: The transfer and stable homotopy theory
+    year: 1978
+    venue: Mathematical Proceedings of the Cambridge Philosophical Society
+    volume: '83'
+    pages: 103–111
+    doi: 10.1017/S0305004100054335
+    note: >-
+      Read in the publisher's PDF (Cambridge University Press); journal data and DOI as printed on its pages. The
+      theorem was announced in Kahn–Priddy, Bull. Amer. Math. Soc. 78 (1972), 981–987 (not read). Cited by the note
+      `kahn_priddy_stems_from_rp_infinity`, which the merger adds by hand (contributions carry no notes).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9322,6 +9335,31 @@ notes:
         Read on the page images of pp. 496–498. The examples are the atlas's: the groups are those of Toda's tables and of
         Isaksen–Wang–Xu's table (stem 23: a summand $\mathbb{Z}/13$), and the link to the image of J uses the rule of the
         note on the image of J. Serre's statement is for the $p$-primary part, so it says nothing about the 2-part.
+  - id: kahn_priddy_stems_from_rp_infinity
+    kind: interpretation
+    title: Every 2-primary stem comes from $\mathbb{R}P^\infty$ — the Kahn–Priddy theorem
+    text: >-
+      Localize at a prime $p$. Kahn and Priddy construct a map $t\colon Q_0S^0\to QB\Sigma_p$ such that
+      $\bar f\circ t$ is an equivalence for every map $f\colon B\Sigma_p\to Q_0S^0$ that is nonzero on
+      $H_{2p-3}(-;\mathbb{Z}/p)$, where $\bar f$ is the infinite loop map induced by $f$; the theorem also holds with
+      $B\mathbb{Z}/p$ in place of $B\Sigma_p$. On homotopy groups in positive degrees, $\bar f_*\colon\pi^s_k(B\Sigma_p)\to\pi^s_k$
+      is then onto the $p$-primary part of the stem. For $p=2$ the space is $B\Sigma_2=\mathbb{R}P^\infty$: every element
+      of the 2-primary part of a positive stem comes from a stable map of a sphere into $\mathbb{R}P^\infty$, so the stable
+      homotopy of this one space maps onto all 2-primary stems.
+    about:
+      - {atlas: classical_stable, source: {k: 1}}
+      - {atlas: classical_stable, source: {k: 2}}
+      - {atlas: classical_stable, source: {k: 3}}
+    citations:
+      - {ref: KahnPriddy1978, locator: 'Introduction, the Theorem (p. 103)'}
+      - {ref: KahnPriddy1978, locator: '§2, end of the proof (p. 110)', note: 'the proof ends with f̄·t ≃ id, so f̄·t is an equivalence (spaces localized at p)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        The theorem read on the page image (p. 103). The passage to homotopy groups (an equivalence induces isomorphisms,
+        so $\bar f_*$ is onto in positive degrees), and $B\Sigma_2=\mathbb{R}P^\infty$ are the atlas's.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

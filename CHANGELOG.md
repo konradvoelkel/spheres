@@ -129,6 +129,8 @@
 - Kochman, *Stable Homotopy Groups of Spheres: A Computer-Assisted Approach* (LNM 1423, 1990): the 2-primary stable
   stems 46–50, 52, 53, 58, 59 (the stems of his table that later work confirms), and Kochman with the original
   attribution to Barratt–Mahowald–Tangora on Ravenel's 2-primary table of stems 34–45.
+- Kahn–Priddy, *The transfer and stable homotopy theory* (Math. Proc. Camb. Phil. Soc. 1978): the note "Every 2-primary
+  stem comes from $\mathbb{R}P^\infty$" (the Kahn–Priddy theorem) on the classical stable stems.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
