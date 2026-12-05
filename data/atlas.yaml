@@ -722,6 +722,29 @@ vocabularies:
             pp. 234, 244, 262–263). The last sentence (a loop space of a simply connected sphere is a pathwise connected
             homotopy-associative H-space with unit, and the degree shift) is the atlas's step; the paper does not mention
             spheres.
+    - id: chromatic_spectral_sequence
+      label: Chromatic spectral sequence
+      category: spectral_sequence
+      description: >-
+        A spectral sequence converging to the Adams–Novikov $E_2$-term $H^*(BP_*)$ at a prime $p$, whose $n$-th column is the
+        cohomology of the $v_n$-local comodule $M^n$; it sorts the $E_2$-term by periodicity (the image of J, the β family,
+        the γ family, …).
+      references: [MillerRavenelWilson1977]
+      summary:
+        text: >-
+          Miller, Ravenel and Wilson resolve $BP_*$ by a long exact sequence of comodules
+          $0\to BP_*\to M^0\to M^1\to M^2\to\cdots$, where $M^n$ is $v_n$-local and $v_i$-torsion for $i<n$. Applying
+          $H^*$ gives a spectral sequence converging to $H^*(BP_*)$, with $E_1^{n,*}=H^*(M^n)$, reached from Morava's
+          cohomology groups by Bockstein spectral sequences. The $n$-th column is the $n$-th order periodic part: the image of
+          J first order, the β family second, the γ family third. So $H^2(BP_*)$ reduces to computing $H^0(M^2)$.
+        citations:
+          - {ref: MillerRavenelWilson1977, locator: 'Introduction (pp. 470–471)'}
+          - {ref: MillerRavenelWilson1977, locator: '§3 A, (3.1)–(3.2) (pp. 480–481)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-05'
+          note: Written by Claude from the cited passages, read 2026-12-05 on the page images of Konrad's JSTOR scan.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -2714,6 +2737,32 @@ references:
       Mathematics style with placeholder header (Volume 00), pages numbered 1–30 like the published pages; the published
       version was not compared; volume, pages and DOI are from Crossref (lead L109). A survey: the image of J, the EHP sequence,
       Mahowald's Memoir (1967), the family $\eta_j$ (1977) and the image of J in the EHP sequence (1982).
+  - id: MillerRavenelWilson1977
+    type: article
+    authors: [Haynes R. Miller, Douglas C. Ravenel, W. Stephen Wilson]
+    title: Periodic phenomena in the Adams–Novikov spectral sequence
+    year: 1977
+    venue: Annals of Mathematics (2)
+    volume: '106'
+    pages: 469–516
+    url: https://www.jstor.org/stable/1971064
+    note: >-
+      Read in Konrad's local copy of the JSTOR scan (No. 3, November 1977; received April 7, 1976) on the page images of
+      pp. 469–481 (introduction, §1, §2 "Statement of results", the start of §3) and the bibliography (pp. 515–516). The
+      proofs (§§3–10) were not read. At an odd prime $p$ it builds the chromatic spectral sequence converging to the
+      Adams–Novikov $E_2$-term $H^*(BP_*)$, computes $H^1$ (Novikov) and $H^2$, shows that $\gamma_t\neq0$ in $H^3$,
+      and deduces nonvanishing results in the $p$-primary stable stems (Theorems 2.12–2.15).
+  - id: Smith1970
+    type: article
+    authors: [Larry Smith]
+    title: On realizing complex cobordism modules
+    year: 1970
+    venue: American Journal of Mathematics
+    volume: '92'
+    pages: 793–856
+    note: >-
+      Not read. Recorded as the original source of the nonvanishing of $\beta_t$ for $p\ge5$, as Miller–Ravenel–Wilson
+      attribute it (Theorem 2.12 b), reference [29]; title, volume and pages as in their bibliography (p. 516).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6536,6 +6585,114 @@ families:
         atlas's step (a nonzero element of a finite 2-group gives one of order 2), not the paper's. The open status of
         the groups is the atlas's; Table 1 (pp. 9–12, tmf-homology) was not read.
     added: '2026-12-05'
+  - id: mrw_beta_family_nonzero
+    atlas: classical_stable
+    title: The β family is nonzero for p ≥ 5 (Smith; Miller–Ravenel–Wilson)
+    params: [p, t]
+    where: >-
+      t >= 1 and (p == 5 or p == 7 or p == 11 or p == 13 or p == 17 or p == 19 or p == 23 or p == 29 or p == 31 or
+      p == 37 or p == 41 or p == 43 or p == 47)
+    source: {k: 2*(p*p - 1)*t - 2*p}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/@{p}']
+        note: 'the @{p}-primary class β_@{t} is nonzero (Smith; Miller–Ravenel–Wilson, Theorem 2.12 b)'
+    statement: >-
+      For every prime $p\geq5$ and every $t\geq1$ the element $\beta_t$ of the $p$-component of
+      $\pi^s_{2(p^2-1)t-2(p-1)-2}$ is nonzero, and $p$ does not divide it (Theorem 2.12 b, b'). So the stem
+      $k=2(p^2-1)t-2p$ contains $\mathbb{Z}/p$: $38, 86, 134,\dots$ at $p=5$, $82, 178,\dots$ at $p=7$. The groups themselves
+      are not determined. The family lists the primes up to 47, since the expression language has no primality test; the
+      statement holds for every prime $p\geq5$, and the primes above 47 give stems above 4000. The same theorem proves the
+      third-order analogue: for $p\geq7$ and $t\geq1$ Toda's $\gamma_t$ is nonzero in the $p$-component of
+      $\pi^s_{2(p^3-1)t-2(p^2-1)-2(p-1)-3}$ (Theorem 2.12 c), from stem 573 on ($\gamma_1$ at $p=7$), beyond the atlas's window.
+    sketch: >-
+      $\beta_t=\partial_0\partial_1(\phi_1^t\iota)$ is built from Smith's self-map $\phi_1$ of $V(1)$, which induces
+      multiplication by $v_2$ in $BP$-homology, so it survives the Adams–Novikov spectral sequence to the class of the same
+      name (Lemma 2.10, from Johnson–Miller–Wilson–Zahler). Its class in $H^2(BP_*)$ is nonzero (Theorem 2.6) and cannot be
+      hit by a differential, since by sparseness the homological degree is too low. That $p$ never divides $\beta_t$
+      comes from the structure of $H^2(BP_*)$ in Theorem 2.6.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: chromatic_spectral_sequence, role: contributory}
+    citations:
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.12 b), b'') (p. 479)', role: confirmation, note: 'β_t ≠ 0 in π_*(S^0) for p ≥ 5, t ≥ 1, attributed to Smith [29]; p does not divide β_t'}
+      - {ref: MillerRavenelWilson1977, locator: '(2.11) and the definition of β_t, Lemma 2.10 (p. 478); the paragraph before Theorem 2.12 (pp. 478–479)', note: 'the construction and why the classes survive and are not hit'}
+      - {ref: MillerRavenelWilson1977, locator: 'Introduction (p. 469)', note: 'β_t lies in the p-component of the (2(p^2−1)t − 2(p−1) − 2)-stem'}
+      - {ref: Smith1970, locator: 'as cited in Miller–Ravenel–Wilson, Theorem 2.12 b)', role: original, second_hand: true}
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.12 c) (p. 479); Theorem 2.7 (p. 477); Introduction (p. 470)', note: 'γ_t ≠ 0 in π_*(S^0) for p ≥ 7, t ≥ 1 (in the statement only; stems ≥ 573); γ_t ≠ 0 in H^3 BP_* for every odd p'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of Konrad's JSTOR scan, pp. 469, 476–479. The stem $2(p^2-1)t-2p$ is the introduction's
+        $2(p^2-1)t-2(p-1)-2$; it also follows from the internal degree $2(p^2-1)sp^n-2(p-1)j$ of $\beta_{sp^n/j}$ (p. 477,
+        $s=t$, $n=0$, $j=1$) and filtration 2. That a nonzero element of the $p$-component gives a subgroup
+        $\mathbb{Z}/p$ is the atlas's step. Checked against the atlas: $\pi^s_{38}$ and $\pi^s_{86}$ contain
+        $\mathbb{Z}/5$, $\pi^s_{82}$ contains $\mathbb{Z}/7$. Smith's paper was not read; the open status is the atlas's.
+        Theorem 2.12 c) and the stem of $\gamma_t$ read on pp. 470 and 479; the value 573 ($p=7$, $t=1$) is the atlas's
+        arithmetic.
+    added: '2026-12-05'
+  - id: mrw_alpha1_beta_products_nonzero
+    atlas: classical_stable
+    title: Nonzero products α₁β_s for p ≥ 5 (Miller–Ravenel–Wilson)
+    params: [s, p]
+    where: >-
+      (p == 5 or p == 7 or p == 11 or p == 13 or p == 17 or p == 19 or p == 23 or p == 29 or p == 31 or p == 37 or
+      p == 41 or p == 43 or p == 47) and s >= 1 and s % p != 0 and (s % p != p - 1 or s % (p*p) == p*p - 1 or
+      s == p - 1)
+    source: {k: 2*(p*p - 1)*s - 3}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/@{p}']
+        note: 'the @{p}-primary product α₁β_@{s} is nonzero (Miller–Ravenel–Wilson, Theorem 2.13, n = 0)'
+    statement: >-
+      For a prime $p\geq5$, $n\geq0$ and $p\nmid s\geq1$, the product $\alpha_1\beta_{sp^n}$ is nonzero in the
+      $p$-component of $\pi^s_{2(p^2-1)sp^n-3}$ if $s\not\equiv-1\pmod p$, or $s\equiv-1\pmod{p^{n+2}}$, or $s=p-1$
+      (Theorem 2.13). The family enters the case $n=0$: stems $45, 93, 141,\dots$ at $p=5$ and $93, 189,\dots$ at $p=7$;
+      the cases $n\geq1$ lie in stems above 230 and are in this statement only. Stem 93 carries both, $\alpha_1\beta_2$ at
+      $p=5$ and $\alpha_1\beta_1$ at $p=7$; the family shows the bound $\mathbb{Z}/7$ there, while the 5-primary
+      $\mathbb{Z}/5$ is in Ravenel's table. Theorem 2.15 gives further nonzero products $\alpha_1\beta_{sp/j}$
+      ($3\le j\le p-1$) and $\alpha_1\beta_{sp^2/j}$ ($p+1\le j\le2p-2$), in stems above 200; they are not entered. The
+      family lists the primes up to 47, since the expression language has no primality test.
+    sketch: >-
+      $\alpha_1$ and $\beta_s$ are homotopy classes (Theorem 2.12 a, b; for $n\geq1$, $\beta_{sp^n}$ survives by Smith and
+      Zahler, as cited on p. 479). The Adams–Novikov spectral sequence is multiplicative (Moss), and Theorem 2.8 b) says
+      that $\alpha_1\beta_{sp^n}\neq0$ in $H^3(BP_*)$ exactly under the stated conditions; by sparseness no differential
+      hits $H^3(BP_*)$, so the product is nonzero in homotopy.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: chromatic_spectral_sequence, role: contributory}
+    citations:
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.13 and the paragraph before it (p. 479)', note: 'α₁β_{sp^n} ≠ 0 in π_*S^0 for p ≥ 5 under conditions i)–iii)'}
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.8 b) (p. 477)', note: 'the condition in H^3 BP_*'}
+      - {ref: MillerRavenelWilson1977, locator: '(2.5) and Theorem 2.6 (p. 477); §1, p. 470', note: 'internal degree of β_{sp^n/j}; |v_1| = 2(p − 1), so α₁ is in stem 2p − 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of Konrad's JSTOR scan, pp. 470, 476–479. The stem $2(p^2-1)sp^n-3$ is the atlas's sum
+        of the stems of $\alpha_1$ ($2p-3$) and $\beta_{sp^n}$ ($2(p^2-1)sp^n-2p$); the restriction of the conditions to
+        $n=0$ ($s\not\equiv-1\pmod p$, or $s\equiv-1\pmod{p^2}$, or $s=p-1$) is the atlas's reading. That a nonzero
+        $p$-primary element gives $\mathbb{Z}/p$ is the atlas's step. Checked against the atlas: $\pi^s_{45}$ contains
+        $\mathbb{Z}/5$ (Isaksen–Wang–Xu), the 5-primary $\pi^s_{93}$ is $\mathbb{Z}/5$, $\alpha_1\beta_2$ (Ravenel); the
+        7-primary part of $\pi^s_{93}$ is new to the atlas.
+    added: '2026-12-05'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -8593,7 +8750,7 @@ tables:
     cells:
       - {source: {k: 91}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
       - {source: {k: 92}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
-      - {source: {k: 93}, value: {latex: '\mathbb{Z}/5', plain: Z/5}, note: '5-primary component only. α₁β₂'}
+      - {source: {k: 93}, value: {latex: '\mathbb{Z}/5', plain: Z/5}, note: '5-primary component only. α₁β₂', citations: [{ref: MillerRavenelWilson1977, locator: 'Theorem 2.13 (p. 479)', role: confirmation, note: 'α₁β₂ ≠ 0 in π_*S^0 at p = 5 (s = 2, n = 0)'}]}
       - {source: {k: 94}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
       - {source: {k: 95}, value: {latex: '\mathbb{Z}/5', plain: Z/5}, note: '5-primary component only. im J Z/5 (t = 12)'}
       - {source: {k: 96}, value: {latex: '0', plain: '0'}, note: '5-primary component only. Nothing in Table A3.5; no im J (stem ≢ 7 mod 8)'}
@@ -9413,6 +9570,7 @@ tables:
           2-primary image of J there (Figure 2, p. 12; p. 13); the solution of the Adams conjecture splits Q_0S^0 = J × C,
           so π_*J is a direct summand (p. 12); Mahowald (Bull. AMS 76, 1970) resolved the ambiguous factor 2 (pp. 6, 13),
           details in Davis–Mahowald (Topology 28, 1989)
+      - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.2 a) and Remark 2.3 (p. 476)', role: exposition, note: 'odd p: the Adams–Novikov 1-line H^1 BP_* is generated by α_{sp^n/n+1} of order p^{n+1} and, by Novikov, is isomorphic to the p-primary image of J; nonvanishing of α_t for p ≥ 3 attributed to Toda (Theorem 2.12 a, p. 479)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5

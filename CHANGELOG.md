@@ -36,6 +36,10 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 - Miller–Ravenel, *Mark Mahowald's work on the homotopy groups of spheres* (Contemp. Math. 146, 1993): an exposition
   source for the image-of-J table (the 2-primary order $2^{\nu(k)+4}$ in stems $8k-1$, the splitting off of $\pi_*J$) and
   for the note on Mahowald's family $\eta_j$.
+- Miller–Ravenel–Wilson, *Periodic phenomena in the Adams–Novikov spectral sequence* (Ann. of Math. 106, 1977): the β
+  family is nonzero for $p\ge5$ (Smith's theorem, with Smith 1970 as second-hand original) and the products
+  $\alpha_1\beta_s$ for $p\ge5$, as two families of open cells of the classical stable atlas (new: $\mathbb{Z}/7$ in
+  $\pi^s_{93}$); the γ family ($p\ge7$, from stem 573) in the statement; the technique "chromatic spectral sequence".
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the
