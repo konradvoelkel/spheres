@@ -9,6 +9,11 @@
 - Culver–Quigley, *kq-resolutions I* (arXiv 1905.11952v3): new reference `CulverQuigley2020kq`; its Theorem 5.3 (the
   2-complete η-periodic stems over algebraically closed fields of characteristic 0, $\mathbb{F}_2[\eta^{\pm1},v_1^4]\{x,y\}$) is cited as a
   confirmation on the two $\mathbb{C}$ families of the η-periodic atlas.
+- Asok–Fasel, *Algebraic vs. topological vector bundles on spheres* (J. Ramanujan Math. Soc. 2017, arXiv 1402.4156v2):
+  new reference `AsokFasel2017Spheres`; two map rules for complex realization over $\mathbb{C}$, onto $\pi_{10}(S^3)=\mathbb{Z}/15$
+  from $\pi_{10,6}(\mathbb{A}^2\smallsetminus0)$ (with $p=3$, onto $\pi_6(S^3)$) and onto $\pi_{12}(S^5)=\mathbb{Z}/30$ from
+  $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$ (Theorems 3.2.1, 3.3.1); the problem `af_lifting_first_p_torsion` (their Question 6,
+  answered for odd $p$ by Asok–Fasel–Hopkins' Proposition 2.2.5).
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 

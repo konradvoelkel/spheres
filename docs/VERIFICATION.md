@@ -2135,3 +2135,24 @@ $\pi_{t,u}$; with $\eta$ inverted the η-periodic atlas's stem is $m=t-u$, so $x
 Read but not entered: Theorem B = 2.4 (Milnor–Witt stems 0 and 1 via $kq$, a reinterpretation of Morel and Röndigs–Spitzweck–Østvær,
 whose identification with $K^{MW}_*$ and $K^M_*/24$ uses those works), Theorem C = 5.7 (the $v_1$-torsion-free component of the
 $\mathbb{C}$-motivic stems; notes.md), Theorem D = 7.13 (the spectrum $j_o$).
+
+## Log, 2026-12-05 (Claude, motivic unstable: Asok–Fasel, algebraic vs. topological vector bundles on spheres, lane D)
+
+Read as arXiv 1402.4156v2 (5 Jun 2017, 14 pp.; sha256 12de6e09…696a, the campaign's fetch) on the page images of pp. 1–3
+and 8–10; pp. 4–7 in the text layer (the spectral sequences of §2 and Proposition 3.1.1). Index translation (p. 3):
+$\pi^{\mathbb{A}^1}_{i,j}$ is the sheaf of $S^i_s\wedge\mathbb{G}_m^{\wedge j}$, the atlas's $\pi_{i+j,j}$; $\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0=S^{3,2}$,
+$\mathbb{A}^3\smallsetminus0=S^{5,3}$. Complex realization $\pi_{a,b}(S^{p,q})\to\pi_a(S^p)$ as in the conventions.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel (arXiv 1402.4156v2) | Theorem 5 (p. 2) | $\pi^{\mathbb{A}^1}_{4,6}(\mathrm{SL}_2)(\mathbb{C})\to\pi_{10}(S^3)\cong\mathbb{Z}/15$ is surjective | `af_sl2_realization_onto_pi_2p_s3` |
+| Asok–Fasel v2 | Theorem 3.2.1 and proof (pp. 8–9) | for $p=3,5$, $\pi^{\mathbb{A}^1}_{p-1,p+1}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\to\pi_{2p}(S^3)$ is surjective; $p=3$ from [AF14b, Theorem 7.5]; $p=5$ by comparing the symplectic spectral sequence with the topological one, using $\pi^{\mathbb{A}^1}_{3,5}(\mathbb{A}^3\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/24$ [AF15, Prop. 5.2.1] | `af_sl2_realization_onto_pi_2p_s3` (cells $(6,4)$, $(10,6)$ on $S^{3,2}$) |
+| Asok–Fasel v2 | Theorem 3.3.1 and proof (p. 10); §3.3 (p. 9) | $\pi^{\mathbb{A}^1}_{5,7}(\mathbb{A}^3\smallsetminus0)\to\pi_{12}(S^5)\cong\mathbb{Z}/30$ is surjective (evaluated at $\mathbb{C}$ in the proof); proof only sketched, via the anti-symmetric spectral sequence | `af_a3_realization_onto_pi_12_s5` (cell $(12,7)$ on $S^{5,3}$) |
+| Asok–Fasel v2 | Question 6 (p. 3) and the sentence before it (p. 2) | is $\pi^{\mathbb{A}^1}_{p-1,p+1}(\mathrm{SL}_2)(\mathbb{C})\to\pi_{2p}(S^3)$ surjective on $p$-components for every prime $p$? Positive for $p\le5$ | `af_lifting_first_p_torsion` |
+| Asok–Fasel–Hopkins (arXiv 2008.03363v3) | Proposition 2.2.5 (2) and proof (pp. 15–16) | $k$ not formally real, char $\neq2$, $p$ odd: a $p_\epsilon$-torsion class $\alpha_1\in\pi^{\mathbb{A}^1}_{p-1,p+1}(S^{1,2})$; in characteristic 0 its complex realization generates the $p$-torsion ($\cong\mathbb{Z}/p$) of $\pi_{2p}(S^3)$ | `af_lifting_first_p_torsion` (answer for odd $p$; the link to Question 6 is the atlas's) |
+| Asok–Fasel–Hopkins v3 | Bibliography [AF17] (p. 19, text layer) | Asok–Fasel, J. Ramanujan Math. Soc. 32(3), 201–216 | reference `AsokFasel2017Spheres` (journal data) |
+
+Read but not entered: Theorem 1 ($\mathfrak{R}_{2,Q_{11}}$ surjective: rank 2 bundles on $Q_{11}$), Remarks 2–4, §4 (stable triviality of
+the bundles), Propositions 2.1.1, 2.2.1, 2.3.1 and Corollaries 2.2.2, 2.3.2 (Grothendieck–Witt sheaves of $\mathrm{Sp}$ and
+$\mathrm{GL}/\mathrm{Sp}$), Proposition 3.1.1 (topological). Recalled from [AF15, Proposition 5.2.1], not entered:
+$\pi_{8,5}(\mathbb{A}^3\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/24$ (p. 9).

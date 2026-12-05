@@ -211,4 +211,24 @@ theorem afh_hopf_quadrics_complex (p q a b : ℤ) (h : q ≥ 2 ∧ p = (2 * q) -
   sorry
 -- ATLAS-STUB-END: afh_hopf_quadrics_complex
 
+-- ATLAS-STUB-BEGIN: af_a3_realization_onto_pi_12_s5  sha256:35d6ee807f43548f
+/-- Atlas map rule `af_a3_realization_onto_pi_12_s5`: Complex realization is onto $\pi_{12}(S^5)$ from $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem af_a3_realization_onto_pi_12_s5 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a = 12 ∧ b = 7) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: af_a3_realization_onto_pi_12_s5
+
+-- ATLAS-STUB-BEGIN: af_sl2_realization_onto_pi_2p_s3  sha256:c078382730be0255
+/-- Atlas map rule `af_sl2_realization_onto_pi_2p_s3`: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem af_sl2_realization_onto_pi_2p_s3 (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ ((a = 6 ∧ b = 4) ∨ (a = 10 ∧ b = 6))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: af_sl2_realization_onto_pi_2p_s3
+
 end MotivicAtlas.Maps
