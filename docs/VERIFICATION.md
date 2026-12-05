@@ -1813,3 +1813,14 @@ Read in arXiv 2310.17459v1 (26 Oct 2023), pp. 1–4, on the rendered text; refer
 
 Not entered: Theorems B–E (cyclotomic asymptotic constancy, $T(2)$-local K-theory of $K(1)$-local Galois extensions; not
 groups of spheres). The Clay Research Award mentioned in a seed was not checked and is not entered.
+
+## Log, 2026-12-04 (Claude, classical stable: Nishida, nilpotence)
+
+Read in the publisher's PDF of the journal version (J. Math. Soc. Japan 25, 1973), on the page images of pp. 707, 718
+and 731.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Nishida 1973 (journal) | §0 Introduction (p. 707) | proves Barratt's conjecture: every element of positive stem of the stable stems is nilpotent; extended powers $D_n(X)$; the general method gives large exponents, Corollary 4.2 better ones | note `nilpotence` |
+| Nishida 1973 | Theorem 4.1, Corollary 4.2 (p. 718) | $\gamma\in\pi^s_*(S^0;p)$ of order $p$: $\gamma^{n+1}=0$ for the least $n$ with stem $\gamma<[(2p-3)n/p]-1$ | note `nilpotence` |
+| Nishida 1973 | Corollaries 8.2, 8.4 (p. 731) | every element of $\pi^s_i(S^0;2)$ and of $\pi^s_i(S^0;p)$, $i>0$, is nilpotent | note `nilpotence` |

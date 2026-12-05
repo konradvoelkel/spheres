@@ -2224,6 +2224,20 @@ references:
       Only the introduction (pp. 1–4) was read. arXiv lists no journal reference; a published version was not checked.
       The paper writes the height as $n+1$; Theorem A (p. 3): for every prime and every height $n+1\ge2$, the
       $K(n+1)$-local and $T(n+1)$-local categories of spectra differ.
+  - id: Nishida1973
+    type: article
+    authors: [Goro Nishida]
+    title: The nilpotency of elements of the stable homotopy groups of spheres
+    year: 1973
+    venue: Journal of the Mathematical Society of Japan
+    volume: '25'
+    pages: 707–732
+    doi: 10.2969/jmsj/02540707
+    note: >-
+      Read in the publisher's PDF of the journal version, on the page images of pp. 707, 718 and 731. Introduction (p. 707):
+      Barratt's conjecture that every element of positive stem is nilpotent; Corollary 4.2 (p. 718): an exponent for
+      elements of order $p$; Corollaries 8.2 and 8.4 (p. 731): every element of positive stem in the 2-component and
+      in the $p$-component is nilpotent. The method is the theory of extended powers $D_n(X)$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10654,6 +10668,36 @@ notes:
         Read on the page images of Ravenel pp. 401, 404, 409, of Mahowald (1981) pp. 365–366 and (1982) p. 109, and in
         arXiv 2310.17459v1, pp. 1–4. Miller's and Devinatz–Hopkins–Smith's papers were not read; their parts are as
         Burklund–Hahn–Levy–Schlank state them. The wording is the atlas's.
+  - id: nilpotence
+    kind: interpretation
+    title: Every element of positive stem is nilpotent
+    text: >-
+      Composition makes the stable stems a graded ring, and in positive degrees every element is nilpotent: some power of
+      it is zero. Barratt conjectured this, and Nishida proved it in 1973, one prime at a time, with extended powers of
+      spheres and Moore spaces; his bounds on the exponent are explicit but large. In low stems the tables show it
+      directly: $\eta^4$ lies in $\pi^s_4=0$ and $\nu^4$ in $\pi^s_{12}=0$. Ravenel (1984) conjectured a far-reaching
+      generalization, that a self-map of a finite spectrum which is zero in complex cobordism is nilpotent, with
+      Nishida's theorem as a special case; Devinatz, Hopkins and Smith proved it.
+    about:
+      - {atlas: classical_stable, source: {k: 1}}
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 4}}
+      - {atlas: classical_stable, source: {k: 12}}
+    citations:
+      - {ref: Nishida1973, locator: 'Introduction (p. 707): Barratt''s conjecture; extended powers; the exponent'}
+      - {ref: Nishida1973, locator: 'Corollaries 8.2 and 8.4 (p. 731): the 2-component and the p-component'}
+      - {ref: Nishida1973, locator: 'Theorem 4.1, Corollary 4.2 (p. 718): an explicit exponent for elements of order p'}
+      - {ref: Ravenel1984, locator: '10.1 Nilpotence conjecture (p. 400) and the remark on Nishida''s theorem (p. 401)'}
+      - {ref: BurklundHahnLevySchlank2023, locator: 'Introduction (v1, p. 3): Ravenel''s conjectures mostly proved by Devinatz–Hopkins–Smith'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page images of Nishida pp. 707, 718, 731 and Ravenel p. 401. Combining the $p$-components into the
+        statement for every element uses Serre's finiteness of the positive stems, the atlas's step; so do the examples
+        $\eta^4$, $\nu^4$, which use only the degrees and Toda's groups. That Devinatz–Hopkins–Smith proved 10.1(a) is
+        taken from Burklund–Hahn–Levy–Schlank's general statement; their paper was not read.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -10725,6 +10769,20 @@ problems:
       date: '2026-12-04'
       note: >-
         Mahowald 1982, §9 read for A-52. Its present status was not checked against later literature: `open` is the state the source gives.
+    added: '2026-12-04'
+  - id: nilpotence_barratt
+    title: Barratt's nilpotence conjecture
+    status: proved
+    statement: Every element of positive stem of the stable stems is nilpotent. Proved by Nishida.
+    history:
+      - {date: 1973, event: proved, ref: Nishida1973, locator: 'Introduction (p. 707); Corollaries 8.2, 8.4 (p. 731)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Nishida read on the page images of pp. 707 and 731 (A-56, docs/VERIFICATION.md).
     added: '2026-12-04'
 errata:
   - id: aww_conjecture_5_2_10_subscript
