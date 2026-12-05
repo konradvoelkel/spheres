@@ -9,6 +9,10 @@
   $\pi_{2n-1}(S^n)\to\pi^s_{n-1}$ is an isomorphism for $n=1,3,7$ (a map rule), and a note on the splitting
   $\pi_{i+1}(S^m)\cong\pi_i(S^{m-1})\oplus\pi_{i+1}(S^{2m-1})$ along the Hopf fiberings, $m=2,4,8$, checked against the
   atlas's groups of $S^4$ and $S^8$.
+- Carrick–Davies, *On periodic families in the stable stems of height two* (arXiv 2506.20507, 2025): 125 nonzero
+  192-periodic families that vanish in TMF, in nineteen classes of stems mod 192, as three families of open cells of the
+  classical stable atlas by the order of their elements (8 in stems 23, 71, 170; 4 in 47, 74, 119; 2 in the other
+  thirteen classes).
 
 ## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
 
