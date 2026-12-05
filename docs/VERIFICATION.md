@@ -1185,3 +1185,35 @@ Not entered from BBQ: the Corollary and Conjecture 1.2 on very exotic spheres (p
 the conjecture is about manifolds, not a cell value), the $T(2)$- and $K(2)$-local stems as such (Theorems 3.11–3.15; no
 such atlas), the tmf-homology computations of §2 (homotopy of $\mathit{tmf}\wedge X$, not of spheres), and Table 1
 (periodicities of known families, quoted from the literature).
+
+## Log, 2026-12-04 (Claude, classical unstable stems 20–33 at the prime 2: Yang–Hirato–Lee–Miyauchi–Mukai–Ohara)
+
+Read on the rendered PDF pages of arXiv 2610.28447v4 (20 Nov 2026), a 291-page book; printed page numbers (printed p. 252
+is PDF p. 270). Every group was read on the page image and then compared, by script, with the PDF's text layer; the one
+disagreement of the first transcription ($\pi_{36}(S^4)$: four summands $\mathbb{Z}/2$ between $\mathbb{Z}/8$ and
+$\mathbb{Z}/4$, not five) was settled on a 250 dpi crop of p. 268, as were six other lines where the text layer was garbled.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Yang et al. (arXiv 2610.28447v4) | Appendix B, preamble (p. 252) | everything 2-local: $\pi_i(S^n)\cong\pi_i(S^n_{\mathrm{int}})\otimes\mathbb{Z}_{(2)}$, stable groups $(\operatorname{colim}_k\pi_{k+r}(S^k_{\mathrm{int}}))\otimes\mathbb{Z}_{(2)}$; an ordered decomposition lists cyclic $\mathbb{Z}_{(2)}$-modules | all tables below |
+| Yang et al. v4 | §3.2, Table 3.1 and the paragraphs after it (pp. 29–30) | sources: Toda (stems 0–19), Mimura–Toda 1963 (20), Mimura 1965 (21, 22), Mimura–Mori–Oda 1975 (23, 24), Oda 1979 (25–31, except $\pi_{40}(S^9)$, $\pi_{41}(S^{10})$, resolved by Inoue–Miyauchi–Mukai 2015), Miyauchi–Mukai 2017 (32); stem 33 for $2\le n\le8$ from Oda 1979, Prop. 9.20, extensions for $n=6,7,8$ resolved by Yang–Wu 2025, $n=9$ from Miyauchi–Mukai 2017 | citations of all tables (originals at second hand, not read) |
+| Yang et al. v4 | Appendix B.2.1 (pp. 258–259) | $\pi_{n+20}(S^n)$, $2\le n\le22$, and $\pi^S_{20}=\mathbb{Z}/8$ | `mimura_toda_stem_20`, `stable_stems_20_32_two_primary` |
+| Yang et al. v4 | Appendix B.3.1–B.3.2 (pp. 259–260) | $\pi_{n+k}(S^n)$, $k=21,22$, $2\le n\le k+2$, and $\pi^S_{21}$, $\pi^S_{22}$ | `mimura_stems_21_22`, `stable_stems_20_32_two_primary` |
+| Yang et al. v4 | Appendix B.4.1–B.4.2 (pp. 260–262) | $\pi_{n+k}(S^n)$, $k=23,24$, $2\le n\le k+2$, and $\pi^S_{23}$, $\pi^S_{24}$ | `mimura_mori_oda_stems_23_24`, `stable_stems_20_32_two_primary` |
+| Yang et al. v4 | Appendix B.5.1–B.5.7 (pp. 263–268) | $\pi_{n+k}(S^n)$, $25\le k\le31$, $2\le n\le k+2$, and $\pi^S_{25},\dots,\pi^S_{31}$ | `oda_stems_25_31`, `stable_stems_20_32_two_primary` |
+| Yang et al. v4 | Appendix B.6.1 (pp. 268–269) | $\pi_{n+32}(S^n)$, $2\le n\le34$, and $\pi^S_{32}=(\mathbb{Z}/2)^4$ | `miyauchi_mukai_stem_32`, `stable_stems_20_32_two_primary` |
+| Yang et al. v4 | Appendix B.7 (p. 269) | $\pi_{n+33}(S^n)$, $2\le n\le9$ | `stem_33_low_spheres` |
+
+The atlas's own checks, in Python on the transcription: every stem $20\le k\le32$ has a group for each $2\le n\le k+2$ and
+the group at $n=k+2$ equals the listed stable group; $\pi_{k+2}(S^2)$ equals $\pi_{k+1}(S^3)$ of the previous stem
+(Hopf) for $21\le k\le33$, and $\pi_{22}(S^2)=\mathbb{Z}/4\oplus\mathbb{Z}/2$ is the 2-part of Toda's
+$\pi_{22}(S^3)=\mathbb{Z}/132\oplus\mathbb{Z}/2$; a $\mathbb{Z}_{(2)}$ summand occurs exactly at $n=k+1$ for odd $k$.
+The stable 30-stem ($\mathbb{Z}/2$) agrees with `classical_stable_pi_30_two_primary` and is not repeated in the table.
+
+Not entered from Yang et al.: the main results, the 2-primary groups $\pi_i(SO(n))$ for $23\le i\le28$ and some
+$\pi_{29}(SO(n))$ (Chapters 8–14; no atlas for Lie groups); the theory of Toda brackets and its exercises (Chapters 1–7);
+Appendix A (generator names and composition relations; the atlas has no compositions); the generators of the groups in
+Appendix B (the names depend on Appendix A and on Oda's renamings, p. 262; the cells hold the groups only); the stems 0–19
+of Appendix B (already in the atlas integrally from Toda's tables, whose 2-primary parts they are; not compared cell by
+cell); Oda's 1986 orders of generators in the 18-stem (p. 30; stem 18 is in Toda's table); Chapter 15 on the unstable
+Adams spectral sequence (no values).

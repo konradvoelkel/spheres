@@ -69,6 +69,11 @@
 - Bhattacharya–Bobkova–Quigley, *New infinite families in the stable homotopy groups of spheres* (Geom. Topol. 2026):
   seven 192-periodic families of order-2 elements outside the tmf Hurewicz image and nine tmf-detected families with
   simple 2-torsion lifts, as families of open cells of the classical stable atlas.
+- Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, *The Art of Toda Brackets* (arXiv 2610.28447, 2026): the 2-primary
+  unstable groups $\pi_{n+k}(S^n)$ for stems $20\le k\le32$, $2\le n\le k+2$, and the known groups of stem 33 for
+  $2\le n\le9$ (359 cells in six tables, each crediting its original computation: Mimura–Toda, Mimura, Mimura–Mori–Oda,
+  Oda, Inoue–Miyauchi–Mukai, Miyauchi–Mukai, Yang–Wu), and the 2-primary stable stems 20–32; the classical unstable atlas
+  gets the base `two_primary` and a display window up to stem 33 and $S^{34}$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

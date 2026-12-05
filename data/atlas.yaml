@@ -26,7 +26,7 @@ atlases:
     kind: classical_unstable
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
-    bases: [integral]
+    bases: [integral, two_primary]
     display: {n_max: 35, k_min: -1, k_max: 42}
   - id: classical_stable
     label: Classical, stable
@@ -1695,6 +1695,78 @@ references:
       starts the families at $i=0$). In the proof of Theorem 1 (p. 22) the degree lists read 119 and 114 where
       Theorem 1, Remark 1.1 and Remark 3.6 ($8\Delta^5$, degree 120) give the family in stem 119 = 125 − 6; the
       atlas follows Theorem 1.
+  - id: YangHiratoLeeMiyauchiMukaiOhara2026
+    type: preprint
+    authors: [Juxin Yang, Yoshihiro Hirato, Jin-ho Lee, Toshiyuki Miyauchi, Juno Mukai, Mariko Ohara]
+    title: 'The Art of Toda Brackets: A Journey through the Homotopy Groups of SO(n) in Degrees 23–29'
+    year: 2026
+    arxiv: '2610.28447'
+    note: >
+      Read as arXiv v4 (20 Nov 2026), a 291-page book; page numbers are the printed ones of that version (printed p. 252 is PDF p. 270). arXiv lists no journal reference. Everything in it is 2-local: $\pi_i(S^n)$ means $\pi_i(S^n_{\mathrm{int}})\otimes\mathbb{Z}_{(2)}$ (Appendix B, p. 252). Its main results are the 2-primary groups $\pi_i(SO(n))$, $23\le i\le28$; Appendix B summarizes the 2-primary unstable groups of spheres in stems 0–32 and the known ones in stem 33, with generators, from the original computations listed in its Table 3.1 (p. 30).
+  - id: MimuraToda1963
+    type: article
+    authors: [Mamoru Mimura, Hirosi Toda]
+    title: The $(n+20)$-th homotopy groups of $n$-spheres
+    year: 1963
+    venue: Journal of Mathematics of Kyoto University
+    volume: '3'
+    pages: 37–58
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: Mimura1965
+    type: article
+    authors: [Mamoru Mimura]
+    title: On the generalized Hopf homomorphism and the higher composition. Part II. $\pi_{n+i}(S^n)$ for $i=21$ and $22$
+    year: 1965
+    venue: Journal of Mathematics of Kyoto University
+    volume: '4'
+    pages: 301–326
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: MimuraMoriOda1975
+    type: article
+    authors: [Mamoru Mimura, M. Mori, N. Oda]
+    title: Determination of 2-components of the 23 and 24-stems in homotopy groups of spheres
+    year: 1975
+    venue: Memoirs of the Faculty of Science, Kyushu University, Series A
+    volume: '29'
+    pages: 1–42
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: Oda1979
+    type: article
+    authors: [N. Oda]
+    title: Unstable homotopy groups of spheres
+    year: 1979
+    venue: Bulletin of the Institute for Advanced Research of Fukuoka University
+    volume: '44'
+    pages: 49–152
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: InoueMiyauchiMukai2015
+    type: article
+    authors: [T. Inoue, Toshiyuki Miyauchi, Juno Mukai]
+    title: The 2-components of the 31-stem homotopy groups of the 9 and 10-spheres
+    year: 2015
+    venue: Journal of the Faculty of Science, Shinshu University
+    volume: '46'
+    pages: 1–19
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: MiyauchiMukai2017
+    type: article
+    authors: [Toshiyuki Miyauchi, Juno Mukai]
+    title: Determination of the 2-primary components of the 32-stem homotopy groups of $S^n$
+    year: 2017
+    venue: Boletín de la Sociedad Matemática Mexicana (3)
+    volume: '23'
+    pages: 319–387
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: YangWu2025
+    type: article
+    authors: [Juxin Yang, Jie Wu]
+    title: Oda's extension problem in the 33-stem homotopy group of the 6-sphere
+    year: 2025
+    venue: Homology, Homotopy and Applications
+    volume: 27(2)
+    pages: 53–60
+    doi: 10.4310/HHA.2025.v27.n2.a3
+    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5160,6 +5232,538 @@ tables:
       - {source: {s: 9, w: 12}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {source: {s: 10, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {source: {s: 11, w: 14}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+  - id: mimura_toda_stem_20
+    atlas: classical_unstable
+    title: 2-primary unstable groups in the 20-stem (Mimura–Toda)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+20}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le22$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura–Toda (1963). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.2.1, stem 20 (v4, pp. 258–259)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: MimuraToda1963, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 22}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
+      - {target: {n: 3}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 4}, source: {i: 24}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 5}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 6}, source: {i: 26}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4', plain: Z/32 + Z/4}}
+      - {target: {n: 7}, source: {i: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 8}, source: {i: 28}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 9}, source: {i: 29}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 10}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/8 + Z/8}}
+      - {target: {n: 11}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 12}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
+      - {target: {n: 13}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
+      - {target: {n: 14}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8', plain: Z/16 + Z/8}}
+      - {target: {n: 15}, source: {i: 35}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 16}, source: {i: 36}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 17}, source: {i: 37}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 18}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4', plain: Z/8 + Z/4}}
+      - {target: {n: 19}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
+      - {target: {n: 20}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
+      - {target: {n: 22}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+  - id: mimura_stems_21_22
+    atlas: classical_unstable
+    title: 2-primary unstable groups in the 21- and 22-stems (Mimura)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $k=21,22$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura (1965). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.3.1, stem 21 (v4, pp. 259–260); Appendix B.3.2, stem 22 (v4, p. 260)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: Mimura1965, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 23}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 3}, source: {i: 24}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 4}, source: {i: 25}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
+      - {target: {n: 5}, source: {i: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 6}, source: {i: 27}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 7}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 8}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
+      - {target: {n: 9}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 10}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 11}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 12}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 13}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
+      - {target: {n: 14}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: (Z/2)^2 + Z/4}}
+      - {target: {n: 15}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 16}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 17}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 18}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 19}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 20}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 21}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 22}, source: {i: 43}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: Z_2 + (Z/2)^2}}
+      - {target: {n: 23}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 2}, source: {i: 24}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 4}, source: {i: 26}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 5}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 6}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 7}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
+      - {target: {n: 8}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/32 + Z/2}}
+      - {target: {n: 9}, source: {i: 31}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
+      - {target: {n: 10}, source: {i: 32}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + (Z/2)^2}}
+      - {target: {n: 11}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + (Z/2)^2}}
+      - {target: {n: 12}, source: {i: 34}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/32 + Z/4 + (Z/2)^2}}
+      - {target: {n: 13}, source: {i: 35}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + (Z/2)^2}}
+      - {target: {n: 14}, source: {i: 36}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
+      - {target: {n: 15}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
+      - {target: {n: 16}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/16 + (Z/2)^3}}
+      - {target: {n: 17}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
+      - {target: {n: 18}, source: {i: 40}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + (Z/2)^2}}
+      - {target: {n: 19}, source: {i: 41}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + (Z/2)^2}}
+      - {target: {n: 20}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/16 + Z/2 + Z/2 + Z/4}}
+      - {target: {n: 21}, source: {i: 43}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 44}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
+      - {target: {n: 23}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 24}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+  - id: mimura_mori_oda_stems_23_24
+    atlas: classical_unstable
+    title: 2-primary unstable groups in the 23- and 24-stems (Mimura–Mori–Oda)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $k=23,24$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura–Mori–Oda (1975). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.4.1, stem 23 (v4, pp. 260–261); Appendix B.4.2, stem 24 (v4, pp. 261–262)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: MimuraMoriOda1975, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}}
+      - {target: {n: 5}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 6}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/4 + Z/4 + Z/2}}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/8 + (Z/2)^4}}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/8 + (Z/2)^7}}
+      - {target: {n: 9}, source: {i: 32}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
+      - {target: {n: 10}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/4}}
+      - {target: {n: 11}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 12}, source: {i: 35}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 13}, source: {i: 36}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 14}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 15}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
+      - {target: {n: 16}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: Z/16 + Z/8 + (Z/2)^6}}
+      - {target: {n: 17}, source: {i: 40}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
+      - {target: {n: 18}, source: {i: 41}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}}
+      - {target: {n: 19}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 20}, source: {i: 43}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 44}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 45}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
+      - {target: {n: 23}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
+      - {target: {n: 24}, source: {i: 47}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}_{2}', plain: Z/16 + Z/8 + Z/2 + Z_2}}
+      - {target: {n: 25}, source: {i: 48}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 5}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 6}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}}
+      - {target: {n: 9}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
+      - {target: {n: 10}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: (Z/2)^3 + Z/4 + Z/32}}
+      - {target: {n: 11}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
+      - {target: {n: 12}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 13}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 14}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
+      - {target: {n: 15}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 16}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}}
+      - {target: {n: 17}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 18}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: (Z/2)^3 + Z/16}}
+      - {target: {n: 19}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 20}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: (Z/2)^2 + Z/4}}
+      - {target: {n: 23}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 24}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 25}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 26}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+  - id: oda_stems_25_31
+    atlas: classical_unstable
+    title: 2-primary unstable groups in the 25- to 31-stems (Oda)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $25\le k\le31$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Oda (1979); the groups $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$, whose extensions Oda left open, from Inoue–Miyauchi–Mukai (2015). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.5.1, stem 25 (v4, p. 263); Appendix B.5.2, stem 26 (v4, pp. 263–264); Appendix B.5.3, stem 27 (v4, pp. 264–265); Appendix B.5.4, stem 28 (v4, p. 265); Appendix B.5.5, stem 29 (v4, p. 266); Appendix B.5.6, stem 30 (v4, pp. 266–267); Appendix B.5.7, stem 31 (v4, pp. 267–268)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: Oda1979, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: InoueMiyauchiMukai2015, locator: Theorem 1.1, note: resolves the extensions of π_40(S^9) and π_41(S^10) left open by Oda; attributed in the book (p. 30); not read}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}}
+      - {target: {n: 5}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/2 + Z/2 + Z/8 + (Z/2)^3}}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/8 + (Z/2)^3}}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/8 + (Z/2)^3}}
+      - {target: {n: 9}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/4 + (Z/2)^2}}
+      - {target: {n: 10}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}}
+      - {target: {n: 11}, source: {i: 36}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + (Z/2)^3}}
+      - {target: {n: 12}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 13}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 14}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 15}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}}
+      - {target: {n: 16}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^2 + Z/8 + (Z/2)^2}}
+      - {target: {n: 17}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}}
+      - {target: {n: 18}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
+      - {target: {n: 19}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 20}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 23}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 24}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 25}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 26}, source: {i: 51}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: Z_2 + (Z/2)^2}}
+      - {target: {n: 27}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}}
+      - {target: {n: 5}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
+      - {target: {n: 6}, source: {i: 32}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + Z/4 + Z/8 + (Z/2)^3}}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^2 + Z/8 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^3}}
+      - {target: {n: 9}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: (Z/2)^2 + Z/8 + (Z/2)^4}}
+      - {target: {n: 10}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/4 + (Z/2)^3}}
+      - {target: {n: 11}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 12}, source: {i: 38}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: Z/64 + Z/4 + (Z/2)^5}}
+      - {target: {n: 13}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 14}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 15}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 16}, source: {i: 42}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}}
+      - {target: {n: 17}, source: {i: 43}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 18}, source: {i: 44}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 19}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 20}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/4 + (Z/2)^2}}
+      - {target: {n: 21}, source: {i: 47}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 48}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 23}, source: {i: 49}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 24}, source: {i: 50}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}}
+      - {target: {n: 25}, source: {i: 51}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 26}, source: {i: 52}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
+      - {target: {n: 27}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 28}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: (Z/2)^10 + Z/4}}
+      - {target: {n: 5}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
+      - {target: {n: 6}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/16 + Z/4 + Z/2 + Z/8}}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/8 + Z/2 + Z/8}}
+      - {target: {n: 9}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}}
+      - {target: {n: 10}, source: {i: 37}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/4 + Z/8 + Z/8}}
+      - {target: {n: 11}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8 + Z/8}}
+      - {target: {n: 12}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/4 + Z/8}}
+      - {target: {n: 13}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/4 + Z/8}}
+      - {target: {n: 14}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
+      - {target: {n: 15}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 16}, source: {i: 43}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 17}, source: {i: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 18}, source: {i: 45}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 19}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
+      - {target: {n: 20}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
+      - {target: {n: 21}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
+      - {target: {n: 22}, source: {i: 49}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}}
+      - {target: {n: 23}, source: {i: 50}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
+      - {target: {n: 24}, source: {i: 51}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
+      - {target: {n: 25}, source: {i: 52}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
+      - {target: {n: 26}, source: {i: 53}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 27}, source: {i: 54}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 28}, source: {i: 55}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/8', plain: Z_2 + Z/8}}
+      - {target: {n: 29}, source: {i: 56}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 2}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
+      - {target: {n: 3}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/4 + (Z/2)^7}}
+      - {target: {n: 5}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
+      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
+      - {target: {n: 9}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 10}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 11}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 12}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
+      - {target: {n: 13}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 14}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
+      - {target: {n: 15}, source: {i: 43}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 16}, source: {i: 44}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 17}, source: {i: 45}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 18}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
+      - {target: {n: 19}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 20}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 21}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 22}, source: {i: 50}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/16 + Z/2}}
+      - {target: {n: 23}, source: {i: 51}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 24}, source: {i: 52}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 25}, source: {i: 53}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 26}, source: {i: 54}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
+      - {target: {n: 27}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 28}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 29}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 30}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 3}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: (Z/2)^3 + Z/8 + (Z/2)^6}}
+      - {target: {n: 5}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 6}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 8}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^4}}
+      - {target: {n: 9}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + (Z/2)^4}}
+      - {target: {n: 10}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/16 + Z/2}}
+      - {target: {n: 11}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/2 + Z/16 + Z/2}}
+      - {target: {n: 12}, source: {i: 41}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/2 + Z/16}}
+      - {target: {n: 13}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
+      - {target: {n: 14}, source: {i: 43}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
+      - {target: {n: 15}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 16}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 17}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 18}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 19}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 20}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 21}, source: {i: 50}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
+      - {target: {n: 22}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
+      - {target: {n: 23}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 24}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 25}, source: {i: 54}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 26}, source: {i: 55}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 27}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 28}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 29}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 30}, source: {i: 59}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}}
+      - {target: {n: 31}, source: {i: 60}, value: {latex: '0', plain: '0'}}
+      - {target: {n: 2}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/2}}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
+      - {target: {n: 6}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/4 + Z/4 + Z/8 + Z/2}}
+      - {target: {n: 7}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/8 + Z/2}}
+      - {target: {n: 8}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2 + Z/2 + Z/8 + Z/2}}
+      - {target: {n: 9}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}}
+      - {target: {n: 10}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/16 + Z/4 + Z/2}}
+      - {target: {n: 11}, source: {i: 41}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/16 + (Z/2)^2}}
+      - {target: {n: 12}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/32 + Z/4 + (Z/2)^2}}
+      - {target: {n: 13}, source: {i: 43}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
+      - {target: {n: 14}, source: {i: 44}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
+      - {target: {n: 15}, source: {i: 45}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
+      - {target: {n: 16}, source: {i: 46}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/128 + Z/16 + (Z/2)^3}}
+      - {target: {n: 17}, source: {i: 47}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
+      - {target: {n: 18}, source: {i: 48}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
+      - {target: {n: 19}, source: {i: 49}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
+      - {target: {n: 20}, source: {i: 50}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/4', plain: Z/128 + Z/4}}
+      - {target: {n: 21}, source: {i: 51}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
+      - {target: {n: 22}, source: {i: 52}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}}
+      - {target: {n: 23}, source: {i: 53}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}}
+      - {target: {n: 24}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/8 + Z/64 + Z/2}}
+      - {target: {n: 25}, source: {i: 55}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
+      - {target: {n: 26}, source: {i: 56}, value: {latex: '\mathbb{Z}/32', plain: Z/32}}
+      - {target: {n: 27}, source: {i: 57}, value: {latex: '\mathbb{Z}/32', plain: Z/32}}
+      - {target: {n: 28}, source: {i: 58}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: Z/4 + Z/32}}
+      - {target: {n: 29}, source: {i: 59}, value: {latex: '\mathbb{Z}/16', plain: Z/16}}
+      - {target: {n: 30}, source: {i: 60}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {target: {n: 31}, source: {i: 61}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
+      - {target: {n: 32}, source: {i: 62}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 4}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
+      - {target: {n: 5}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 6}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/8 + Z/2 + Z/4 + Z/2 + Z/2 + Z/4}}
+      - {target: {n: 7}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
+      - {target: {n: 8}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/8', plain: (Z/2)^10 + Z/8}}
+      - {target: {n: 9}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: (Z/2)^4 + Z/16}, note: 'extension resolved by Inoue–Miyauchi–Mukai 2015 (book, p. 30)'}
+      - {target: {n: 10}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: Z/8 + Z/16 + Z/4}, note: 'extension resolved by Inoue–Miyauchi–Mukai 2015, with κ*_10 of order 4 (book, p. 30)'}
+      - {target: {n: 11}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/2 + Z/16}}
+      - {target: {n: 12}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/16}}
+      - {target: {n: 13}, source: {i: 44}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: Z/2 + Z/32}}
+      - {target: {n: 14}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/8 + Z/2 + Z/64}}
+      - {target: {n: 15}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}}
+      - {target: {n: 16}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/64', plain: (Z/2)^7 + Z/64}}
+      - {target: {n: 17}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}}
+      - {target: {n: 18}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
+      - {target: {n: 19}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 20}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 21}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 22}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 23}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
+      - {target: {n: 24}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/64', plain: (Z/2)^6 + Z/64}}
+      - {target: {n: 25}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
+      - {target: {n: 26}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/64', plain: (Z/2)^3 + Z/64}}
+      - {target: {n: 27}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 28}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 29}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 30}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 31}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 32}, source: {i: 63}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z_2 + Z/2 + Z/2 + Z/64}}
+      - {target: {n: 33}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+  - id: miyauchi_mukai_stem_32
+    atlas: classical_unstable
+    title: 2-primary unstable groups in the 32-stem (Miyauchi–Mukai)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+32}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le34$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Miyauchi–Mukai (2017). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.6.1, stem 32 (v4, pp. 268–269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
+      - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^2}}
+      - {target: {n: 5}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
+      - {target: {n: 6}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/4 + Z/2 + Z/2 + Z/8 + Z/2}}
+      - {target: {n: 7}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: (Z/2)^2 + Z/8 + Z/2}}
+      - {target: {n: 8}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2}}
+      - {target: {n: 9}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
+      - {target: {n: 10}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/4 + Z/2}}
+      - {target: {n: 11}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 12}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 13}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 14}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
+      - {target: {n: 15}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
+      - {target: {n: 16}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}}
+      - {target: {n: 17}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
+      - {target: {n: 18}, source: {i: 50}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/32 + Z/4 + (Z/2)^4}}
+      - {target: {n: 19}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}}
+      - {target: {n: 20}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 21}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 22}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
+      - {target: {n: 23}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 24}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}}
+      - {target: {n: 25}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 26}, source: {i: 58}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
+      - {target: {n: 27}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 28}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 29}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 30}, source: {i: 62}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
+      - {target: {n: 31}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 32}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 33}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 34}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+  - id: stem_33_low_spheres
+    atlas: classical_unstable
+    title: 2-primary groups in the 33-stem on low spheres
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      The 2-primary components $\pi_{n+33}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le9$, the known unstable groups of the 33-stem, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara: Oda (1979) for $n\le8$, with the extensions for $n=6,7,8$ resolved by Yang–Wu (2025), and Miyauchi–Mukai (2017) for $n=9$. The groups for $n\ge10$ and the odd-primary components are not given.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.7, stem 33 (v4, p. 269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
+      - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30); not read'}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30); not read'}
+      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'resolve the extensions for n = 6, 7, 8, as given in the book (p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/2}}
+      - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
+      - {target: {n: 4}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/2 + Z/2 + Z/8 + (Z/2)^4}}
+      - {target: {n: 5}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 6}, source: {i: 39}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/4 + (Z/2)^6}}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}}
+      - {target: {n: 8}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/8 + Z/4 + (Z/2)^6}}
+      - {target: {n: 9}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+  - id: stable_stems_20_32_two_primary
+    atlas: classical_stable
+    title: 2-primary stable stems 20 to 32, after the Toda school
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $20\le k\le32$, listed at the end of each stem in Appendix B of Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, with the originals as in the unstable tables of the same stems (Mimura–Toda, Mimura, Mimura–Mori–Oda, Oda, Miyauchi–Mukai). Each agrees with the book's group $\pi_{n+k}(S^n)$ at $n=k+2$. The 30-stem, $\mathbb{Z}/2$ in the book as well, is the entry `classical_stable_pi_30_two_primary` and is not repeated here.
+    techniques: []
+    citations:
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.2.1, stem 20, last line (v4, p. 259); Appendix B.3.1, stem 21, last line (v4, p. 260); Appendix B.3.2, stem 22, last line (v4, p. 260); Appendix B.4.1, stem 23, last line (v4, p. 261); Appendix B.4.2, stem 24, last line (v4, p. 262); Appendix B.5.1, stem 25, last line (v4, p. 263); Appendix B.5.2, stem 26, last line (v4, p. 264); Appendix B.5.3, stem 27, last line (v4, p. 265); Appendix B.5.4, stem 28, last line (v4, p. 265); Appendix B.5.5, stem 29, last line (v4, p. 266); Appendix B.5.6, stem 30, last line (v4, p. 267); Appendix B.5.7, stem 31, last line (v4, p. 268); Appendix B.6.1, stem 32, last line (v4, p. 269)', note: 'transcribed from here, read on the page images'}
+      - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252)', note: the stable groups are 2-local; generators from the range n ≥ k + 2}
+      - {ref: MimuraToda1963, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: Mimura1965, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: MimuraMoriOda1975, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: Oda1979, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: values read on the rendered page images of v4; originals not read
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 20}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {source: {k: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 23}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
+      - {source: {k: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {source: {k: 28}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 29}, value: {latex: '0', plain: '0'}}
+      - {source: {k: 31}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/2 + Z/2 + Z/64}}
+      - {source: {k: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
