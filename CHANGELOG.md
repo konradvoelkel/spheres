@@ -171,6 +171,7 @@
   $m(2s)$ computed from Bernoulli numbers; the same theorems agree with all 84 known integral stems below 91.
 - Kervaire–Milnor, *Groups of homotopy spheres: I* (Ann. of Math. 1963): a note relating exotic spheres to the cokernel
   of J on the stems 2, 6, 7, 8, and the original source for the orders 28, 992, 8128 in the note on exotic spheres.
+- Mahowald, *A new infinite family in ₂π_*^S* (Topology 1977): a note on the family η_j in the stems 8, 16, 32, 64.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

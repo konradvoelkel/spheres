@@ -1880,3 +1880,17 @@ Read in a JSTOR scan of the journal version (Ann. of Math. 77, 1963, received 19
 Part II was not read. The consistency of the table with the atlas (stems 2, 6, 8 have a class outside im J; stem 7 is all
 im J) was checked against the atlas's values $\pi^s_2=\mathbb{Z}/2$, $\pi^s_6=\mathbb{Z}/2$,
 $\pi^s_7=\mathbb{Z}/240$, $\pi^s_8=(\mathbb{Z}/2)^2$: consistent.
+
+## Log, 2026-12-04 (Claude, classical stable: Mahowald, the family η_j)
+
+Read in a scan of the journal version (Topology 16, 1977, received 25 June 1976) from Konrad's local papers
+(`~/files/math/papers/motivic-hz-as-thom/mahowald77.pdf`): page image of p. 249, text of pp. 249–250.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1977 (journal) | Theorem 1, Theorem 1′ (p. 249) | for $i\ne2$ there is $\eta_i\in\pi^S_{2^i}$ detected by $h_1h_i$; $h_1h_i$ is a permanent cycle | note `eta_j_family` |
+| Mahowald 1977 | paragraphs between the theorems, Theorem 2 (p. 249) | not in the image of J; construction via a finite complex mapping to the sphere and a secondary operation | note `eta_j_family` |
+| Lin–Wang–Xu 2024 (arXiv v2) | proof of Corollary 1.5 (p. 3) | Mahowald proved that $h_1h_j$ survives for $j\ge3$ | note `eta_j_family` |
+
+Consistency: the atlas has nonzero 2-primary classes in stems 8, 16, 32, 64 (Toda; Isaksen–Wang–Xu), consistent with
+$\eta_j\ne0$. The DOI was not checked, so the reference has none.

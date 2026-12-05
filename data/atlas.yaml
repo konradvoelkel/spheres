@@ -2304,6 +2304,19 @@ references:
       the table after it (pp. 511–512): $\Theta_n/bP_{n+1}$ embeds in $\pi^s_n/\operatorname{im}J$, which is tabulated
       for $n\le8$; the orders of $bP_{n+1}$ for odd $n\le19$ (p. 512); Corollary 7.6 and the formulas after it
       (pp. 530–531). Part II was not read.
+  - id: Mahowald1977
+    type: article
+    authors: [Mark Mahowald]
+    title: A new infinite family in ${}_2\pi_*^S$
+    year: 1977
+    venue: Topology
+    volume: '16'
+    pages: 249–256
+    note: >-
+      Read in a scan of the journal version (received 25 June 1976) from Konrad's local papers, on the page image of
+      p. 249 and in the text of pp. 249–250. Theorem 1 and Theorem 1' (p. 249): for each $i\neq2$ there is
+      $\eta_i\in\pi^S_{2^i}$ detected by $h_1h_i$, i.e. $h_1h_i$ is a permanent cycle; Theorem 2 (p. 249) is the
+      construction. Only the prime 2. The DOI was not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10838,6 +10851,32 @@ notes:
         Read on the page images of pp. 504 and 512 and in the text of pp. 505–511. $p(S^n)$ is the image of J (Remarks,
         p. 512); "the first exotic sphere that the stems detect" reads the table ($\Theta_n/bP_{n+1}=0$ for $n\le7$); that
         $\Theta_7=bP_8$ combines the table's $\Theta_7/bP_8=0$ with $|bP_8|=28$. The wording is the atlas's.
+  - id: eta_j_family
+    kind: numerology
+    title: Stems 8, 16, 32, 64 — Mahowald's family η_j
+    text: >-
+      In 1977 Mahowald found an infinite family in the 2-primary stable stems: for each $j\ge3$ an element
+      $\eta_j\in\pi^s_{2^j}$, detected by the class $h_1h_j$ in filtration 2 of the Adams spectral sequence. The class
+      $h_1h_j$ is nonzero on the $E_2$-page and cannot be hit by a differential, so once it survives it detects a nonzero
+      element. Mahowald remarks that the family is not in the image of J, which has only finitely many classes in each
+      filtration. The proof is short: for each $j$ a finite complex of dimension $2^j-1$ maps to the sphere so that a
+      secondary operation is nonzero in the mapping cone. Inside the atlas's range the family lives in stems 8, 16, 32
+      and 64.
+    about:
+      - {atlas: classical_stable, source: {k: 8}}
+      - {atlas: classical_stable, source: {k: 16}}
+      - {atlas: classical_stable, source: {k: 32}}
+      - {atlas: classical_stable, source: {k: 64}}
+    citations:
+      - {ref: Mahowald1977, locator: 'Theorems 1, 1'' and 2 and the paragraphs between them (p. 249)'}
+      - {ref: LinWangXu2024, locator: 'proof of Corollary 1.5 (v2, p. 3): Mahowald proved that h_1h_j survives for j ≥ 3'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page image of p. 249. Theorem 1 is stated for $i\neq2$; for $i=0,1$ the classes are $h_1h_0=0$ and
+        $h_1^2$ (detecting $\eta^2$), nothing new, so the note starts at $j=3$ as Lin–Wang–Xu do. The stems in the atlas's range are the atlas's arithmetic.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
