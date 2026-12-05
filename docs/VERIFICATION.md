@@ -2558,3 +2558,26 @@ motivic cohomology $H^{n}(-,\mathbb{Q}(i))$ gives. Not entered as an erratum (a 
 For the problem: Morel conjectures Nisnevich cohomology of $S$ with $\underline{W}\otimes\mathbb{Q}$; DFKJ prove Zariski cohomology
 of $S_\mathbb{Q}$ with their $\underline{W}$ and call it Morel's formula. The atlas records the status `proved` on the
 authors' word and says in the verification note that it has not compared the two forms.
+
+## Log, 2026-12-05 (Claude, motivic unstable: Asok–Doran–Fasel, smooth models of motivic spheres, lane D)
+
+Read as arXiv 1408.0413v3 (27 Nov 2015; the campaign's fetch `pdf/1408.0413v3.pdf`) on the page images of pp. 2–3 and
+9–10. Not read: §2.1–2.2 before Theorem 2.2.5 (the proof's ingredients), §§3–4 (contractible subvarieties, clutching).
+Journal data from the bibliography of Asok–Fasel–Hopkins 2025 (arXiv 2008.03363v3, p. 19, page image): IMRN 2017, no. 6,
+1890–1925; arXiv records no journal reference and lists the title without "and the clutching construction"; the
+published version was not read. Indices: their $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the atlas's $S^{i+j,j}$ (SPEC §1.1).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| ADF (arXiv 1408.0413v3) | Question 1 (p. 2) | which spheres $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ have the $\mathbb{A}^1$-homotopy type of a smooth scheme? | problem `smooth_models_of_motivic_spheres` |
+| ADF v3 | definition of $Q_{2m-1}$, $Q_{2m}$; Theorem 2 (p. 2) | split quadrics, smooth over $\operatorname{Spec}k$; for a commutative unital ring $k$, $Q_{2m-1}\sim S^{m-1}_s\wedge\mathbb{G}_m^{\wedge m}$, $Q_{2m}\sim S^m_s\wedge\mathbb{G}_m^{\wedge m}$; the odd case "well-known" (Morel–Voevodsky, Example 2.20) | reference note; problem; map rule `afh_hopf_quadrics_complex` (citation) |
+| ADF v3 | Theorem 2.2.5 (p. 9) | for any base ring, $Q_{2n}\to(\mathbb{P}^1)^{\wedge n}$ is an isomorphism in $\mathcal{H}_\bullet(k)$ | same |
+| ADF v3 | Proposition 4 (p. 3) = Proposition 2.3.1 (p. 9) | for integers $i>j$, $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ has not the homotopy type of a smooth scheme (intro: "smooth (affine)"); proof via a nonzero class in $H^{i+j,j}$, zero on smooth schemes for $i>j$ | problem |
+| ADF v3 | Conjecture 2.3.3 (p. 10) | for $i,j\in\mathbb{N}$, $i<j-1$: no smooth model | problem |
+| AFH 2022 (arXiv 1909.05185v3) | p. 46 (§5.1) | $Q_{2n}$ (written with $z(1-z)$) is $\mathbb{A}^1$-equivalent to $(\mathbb{P}^1)^{\wedge n}$ by [ADF17, Theorem 2], over $\operatorname{Spec}\mathbb{Z}$ | reference note `AsokFaselHopkins2022Localization` |
+| AFH 2025 (arXiv 2008.03363v3) | References (p. 19) | [ADF17] IMRN 6:1890–1925, 2017; [AFH22] Compos. Math. 158(3):654–720, 2022 | reference data of both |
+| AFH 2025 v3 | Introduction (p. 4), text layer only | $Q_{2n-1}$, $Q_{2n}$ have the homotopy types of motivic spheres [ADF17, Theorem 2] | map rule citation note |
+
+The atlas's steps: $i>j$ is $p>2q$, $i<j-1$ is $p<2q-1$, so the open range ($i\ge0$) is $q\le p\le2q-2$; the cells named in
+`about` (the zeroth Milnor–Witt stem $\pi_{p,q}(S^{p,q})$ of $S^{2,2}$, $S^{3,2}$, $S^{4,2}$, $S^{5,2}$). Later literature on
+Conjecture 2.3.3 was not searched; `partly` is the state the source gives.

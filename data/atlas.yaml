@@ -2574,16 +2574,21 @@ references:
       version was not read. Its $\pi^{\mathbb{A}^1}_{i,j}$ is the sheaf of $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ (p. 3), the atlas's
       $\pi_{i+j,j}$; $\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$ is the atlas's $S^{3,2}$ and $\mathbb{A}^3\smallsetminus0$ its $S^{5,3}$.
   - id: AsokFaselHopkins2022Localization
-    type: preprint
+    type: article
     authors: [Aravind Asok, Jean Fasel, Michael J. Hopkins]
     title: Localization and nilpotent spaces in $\mathbb{A}^1$-homotopy theory
     year: 2022
+    venue: Compositio Mathematica
+    volume: '158'
+    pages: 654–720
     arxiv: '1909.05185'
     note: >-
-      Read as arXiv v3 (18 Feb 2022); first version Sept 2019. arXiv records no journal reference in the campaign's
-      state, and a published version was not checked. Its split quadrics $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0\simeq\Sigma^{n-1}\mathbb{G}_m^{\wedge n}$ and
-      $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$ (pp. 3, 57, 59) are the atlas's $S^{2n-1,n}$ and $S^{2n,n}$; its
-      $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$ (the sheaf, not contracted).
+      Read as arXiv v3 (18 Feb 2022); first version Sept 2019. Journal data (vol. 158, no. 3) from the bibliography of
+      Asok–Fasel–Hopkins 2025 (arXiv 2008.03363v3, p. 19, as [AFH22]); the published version was not read. Its split
+      quadrics $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0\simeq\Sigma^{n-1}\mathbb{G}_m^{\wedge n}$ and
+      $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$ (pp. 3, 46, 57, 59; the even case cited on p. 46 to Asok–Doran–Fasel,
+      Theorem 2) are the atlas's $S^{2n-1,n}$ and $S^{2n,n}$; its $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$ (the
+      sheaf, not contracted).
   - id: Quigley2019Mahowald
     type: preprint
     authors: [J. D. Quigley]
@@ -2915,6 +2920,22 @@ references:
       $\mathbb{1}(i)[n]$ is the atlas's $S^{n,i}$ and $\mathrm{Hom}(\mathbb{1},\mathbb{1}(i)[n])$ is $\pi_{-n,-i}(\mathbb{1})$:
       $s=-n$, $w=-i$, Milnor–Witt stem $m=i-n$. Its $S_{\mathbb{Q}}$ is the characteristic-zero fibre
       $S\times_{\mathrm{Spec}\,\mathbb{Z}}\mathrm{Spec}\,\mathbb{Q}$ (§2.1, p. 12).
+  - id: AsokDoranFasel2017
+    type: article
+    authors: [Aravind Asok, Brent Doran, Jean Fasel]
+    title: Smooth models of motivic spheres and the clutching construction
+    year: 2017
+    venue: International Mathematics Research Notices
+    volume: '2017'
+    pages: 1890–1925
+    arxiv: '1408.0413'
+    note: >-
+      Read as arXiv v3 (27 Nov 2015; v1 Aug 2014, titled "Smooth models of motivic spheres" on arXiv), pp. 2–3 and
+      9–10. Journal data (IMRN 2017, no. 6, pp. 1890–1925) from the bibliography of Asok–Fasel–Hopkins (arXiv
+      2008.03363v3, p. 19, as [ADF17]); the published version was not read. Its $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the
+      atlas's $S^{i+j,j}$; its split quadrics $Q_{2m-1}$ ($\sum x_iy_i=1$) and $Q_{2m}$ ($\sum x_iy_i=z(1+z)$) are smooth
+      over any commutative ring, with $Q_{2m-1}\simeq S^{2m-1,m}$ and $Q_{2m}\simeq(\mathbb{P}^1)^{\wedge m}=S^{2m,m}$
+      (Theorem 2, Theorem 2.2.5).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3990,13 +4011,15 @@ map_rules:
     citations:
       - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)'}
       - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5); Introduction before Theorem 7 (v3, p. 4)', note: 'S^{a,b} = S^a ∧ G_m^{∧b}; Q_{2n−1}, Q_{2n} have the A¹-homotopy types of motivic spheres'}
+      - {ref: AsokDoranFasel2017, locator: 'Theorem 2 (v3, p. 2) = Theorem 2.2.5 (v3, p. 9)', note: 'the quadric models: Q_{2n} ≃ (P¹)^{∧n} over any commutative ring, the original source (cited by AFH as [ADF17, Theorem 2], p. 4); Q_{2m−1} ≃ A^m ∖ 0 recalled there from Morel–Voevodsky'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
         Read on the rendered pages 4, 5 and 14 of arXiv 2008.03363v3. The proof writes out $i=0$; the statement is for every $i\geq0$.
-        The cells are the atlas's translation of the quadrics.
+        The cells are the atlas's translation of the quadrics. Asok–Doran–Fasel read on the page images of arXiv
+        1408.0413v3, pp. 2 and 9 (claude-opus-5-5, 2026-12-05).
     added: '2026-12-04'
   - id: af_sl2_realization_onto_pi_2p_s3
     title: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$
@@ -14249,6 +14272,37 @@ problems:
         images of arXiv 2005.10147v3, pp. 8, 9 and 24. Morel's conjecture names Nisnevich cohomology of $S$; the proof
         gives Zariski cohomology of $S_{\mathbb{Q}}$; that the authors' remark identifies the two as the same formula is
         their reading; the atlas has not compared them. The choice of cells is the atlas's.
+    added: '2026-12-05'
+  - id: smooth_models_of_motivic_spheres
+    title: Which motivic spheres are smooth schemes?
+    status: partly
+    statement: >-
+      Asok, Doran and Fasel ask which motivic spheres $S^{p,q}=S^{p-q}_s\wedge\mathbb{G}_m^{\wedge q}$ have the
+      $\mathbb{A}^1$-homotopy type of a smooth scheme. Over any commutative ring, the split affine quadrics give smooth
+      models of $S^{2q-1,q}\simeq\mathbb{A}^q\smallsetminus0$ and $S^{2q,q}\simeq(\mathbb{P}^1)^{\wedge q}$, that is, for
+      simplicial degree $p-q$ equal to $q-1$ or $q$. They prove that no smooth scheme has the homotopy type of $S^{p,q}$
+      when $p-q>q$: such a sphere carries a nonzero motivic cohomology class $H^{p,q}$, which vanishes on smooth schemes in
+      that range. They conjecture that there is none when $p-q<q-1$ either, so that the quadrics are the only smooth
+      models. Open as far as the atlas knows: $q\le p\le2q-2$, the first case being $\mathbb{G}_m^{\wedge2}=S^{2,2}$.
+    history:
+      - {date: '2014-08', event: 'asked (Question 1); smooth models S^{2q−1,q} and S^{2q,q} (Theorem 2); none for p − q > q (Proposition 4)', ref: AsokDoranFasel2017, locator: 'Question 1, Theorem 2, Proposition 4 (v3, pp. 2–3); Theorem 2.2.5, Proposition 2.3.1 (v3, p. 9)', note: 'dated by arXiv v1 (2 Aug 2014); read in v3, v1 not compared'}
+      - {date: '2015-11', event: 'conjectured: no smooth model for p − q < q − 1', ref: AsokDoranFasel2017, locator: 'Conjecture 2.3.3 (v3, p. 10)', note: 'dated by arXiv v3, the version read; whether v1 or v2 state it was not checked'}
+    about:
+      - {atlas: motivic_unstable}
+      - {atlas: motivic_unstable, target: {p: 2, q: 2}, source: {a: 2, b: 2}}
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 2}}
+      - {atlas: motivic_unstable, target: {p: 4, q: 2}, source: {a: 4, b: 2}}
+      - {atlas: motivic_unstable, target: {p: 5, q: 2}, source: {a: 5, b: 2}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 1408.0413v3, pp. 2–3 and 9–10. Their $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ is the
+        atlas's $S^{i+j,j}$; so $i>j$ is $p>2q$, $i<j-1$ is $p<2q-1$, and the open range ($i,j\geq0$) is $q\le p\le2q-2$:
+        the translation and the choice of cells (the zeroth Milnor–Witt stem of each sphere named) are the atlas's. The introduction's Proposition 4 says
+        "smooth (affine) schemes", Proposition 2.3.1 "a smooth scheme". The odd quadric's model is recalled there from
+        Morel–Voevodsky (Example 2.20), not proved anew. Later literature on the conjecture was not searched.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

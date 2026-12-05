@@ -48,6 +48,11 @@
   $K_{m-w}\otimes\mathbb{Q}$ of the base, over $\operatorname{Spec}\mathbb{Z}$ and over fields); the problem
   `morel_rational_witt_cohomology_conjecture` (Morel 2002/2004, after Theorem 5.2.2; proved by them in 2020); a second
   citation for the note `motivic_serre_finiteness`.
+- Asok–Doran–Fasel, *Smooth models of motivic spheres and the clutching construction* (IMRN 2017; arXiv 1408.0413v3):
+  new reference `AsokDoranFasel2017`, cited as the original source of the quadric model $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$
+  (map rule `afh_hopf_quadrics_complex`, reference note of `AsokFaselHopkins2022Localization`, which also gets its journal
+  data, Compos. Math. 158, 2022), and the problem `smooth_models_of_motivic_spheres` (partly: smooth models for
+  $S^{2q-1,q}$ and $S^{2q,q}$, none for $p>2q$, conjectured none for $p<2q-1$).
 
 ## 2026-12-05 (evening) — modelling: completed map rules, rationalized values, direct sums, unnamed exponent bounds, p-adic base
 
