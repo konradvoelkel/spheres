@@ -1839,3 +1839,27 @@ up to Theorem 1.6, and the reference list.
 
 Quillen states no consequence for the stable stems; the link to the image of J is Ravenel's sentence (and Adams's J(X)
 papers, not read here).
+
+## Log, 2026-12-04 (Claude, the image of J in the stable stems: Adams, J(X) IV)
+
+Read on the page images of pp. 21–22 of the journal version (Topology 5 (1966), 21–71, received 6 July 1965), where §1
+states the results on the stable stems. The proofs (§§2–12) were not read; the statements are cited as the paper's
+theorems.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Adams 1966 (journal) | Theorem 1.1 (p. 21) | for $r\equiv0\pmod 8$, $r>0$: $J$ is mono and its image ($\mathbb{Z}/2$) is a direct summand of $\pi^S_r$ | cells $k=96,104,112,120$ |
+| Adams 1966 | Theorem 1.2 (p. 21) | for $r\equiv1,2\pmod 8$: $\pi^S_r$ contains an element $\mu_r$ of order 2, detected by real $K$-theory | cells $k\equiv1,2$ |
+| Adams 1966 | Theorems 1.3, 1.4 (p. 22) | $r\equiv1\pmod8$, $r>1$: a direct summand $\mathbb{Z}/2\oplus\mathbb{Z}/2$ spanned by $\mu_r$ and the image of $J$; $r\equiv2\pmod8$: a direct summand $\mathbb{Z}/2$ spanned by $\mu_r$ | cells $k=97,105,113,121$ and $98,106,114,122$ |
+| Adams 1966 | Theorem 1.5 and the definition of $m(t)$ (p. 22) | $r=4s-1\equiv3\pmod8$: the image of $J$ is cyclic of order $m(2s)$ and a direct summand; $m(2s)$ is the denominator of $B_s/4s$ ($B_s$ the $s$-th Bernoulli number, old indexing) | cells $k=91,99,107,115,123$ |
+| Adams 1966 | Theorem 1.6 and the paragraph after it (p. 22) | $r=4s-1\equiv7\pmod8$: the image of $J$ is cyclic of order $m(2s)$ or $2m(2s)$; $e'_R\colon\pi^S_r\to\mathbb{Z}/m(2s)$ with $e'_RJ$ onto; the odd part of the image of $J$ is a direct summand | cells $k=95,103,111,119$ |
+
+The atlas's own steps, in Python: $m(2s)$ for $s=23,\dots,31$ computed from exact Bernoulli numbers as the denominator of
+$B_{2s}/4s$ and checked against $2^{3+\nu_2(s)}\prod p^{1+\nu_p(2s)}$ over odd primes $p$ with $(p-1)\mid 2s$ (von
+Staudt–Clausen); e.g. $m(46)=1128$, $m(48)=4455360$, $m(60)=6814407600$, $m(62)=24$. The same check on the 84 stems
+$1\le k\le90$ with integral values in the atlas (after A-01 to A-09): every one has the summands Theorems 1.1–1.6 require
+(for $k\equiv7$ the 2-part of order $m(2s)_2$ or twice it). No mismatch.
+
+Not entered from Adams: the stems $k\le90$ (the atlas has their groups or open entries; the image of $J$ is visible in
+them); the $e$-invariants and the $d$-invariant; §§2–12 (the machinery: Adams operations, the $J$-groups of spheres,
+Theorem 1.7 on maps of Moore spaces); stems $k\ge127$ (outside the display window, $k_{\max}=126$).

@@ -166,6 +166,9 @@
   every element of positive stem is nilpotent (Barratt's conjecture), with Ravenel's generalization and its proof; and Barratt's nilpotence conjecture as a problem on /open/, proved by Nishida.
 - Quillen, *The Adams conjecture* (Topology 1971): the technique "Adams conjecture", which controls the image of the
   J-homomorphism in the stable stems.
+- Adams, *On the groups $J(X)$—IV* (Topology 5, 1966), read: for the stems 91–124, where the atlas has no groups yet, the
+  direct summands from the image of $J$ and the elements $\mu_k$ (21 cells with bounds, status open), with the orders
+  $m(2s)$ computed from Bernoulli numbers; the same theorems agree with all 84 known integral stems below 91.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
