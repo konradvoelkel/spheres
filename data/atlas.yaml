@@ -2512,6 +2512,16 @@ references:
       state, and a published version was not checked. Its split quadrics $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0\simeq\Sigma^{n-1}\mathbb{G}_m^{\wedge n}$ and
       $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$ (pp. 3, 57, 59) are the atlas's $S^{2n-1,n}$ and $S^{2n,n}$; its
       $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$ (the sheaf, not contracted).
+  - id: Quigley2019Mahowald
+    type: preprint
+    authors: [J. D. Quigley]
+    title: Motivic Mahowald invariants over general base fields
+    year: 2019
+    arxiv: '1905.03902'
+    note: >-
+      Read as arXiv v2; the campaign's state has no journal reference and a published version was not checked. Its
+      $\pi^F_{s,w}(S^{0,0})$ is the atlas's $\pi_{s,w}(\mathbb{1}_F)$ ($\sigma\in\pi_{7,4}$, $v_1^4\eta\in\pi_{9,5}$, p. 3); everything is
+      implicitly $(2,\eta)$-complete (§1.2 (5), p. 4), which over $\mathbb{F}_q$ and number fields is the $2$-completion (Hu–Kriz–Ormsby).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5814,6 +5824,196 @@ families:
         atlas's cells of $S^3$: $\pi_{17}\cong\mathbb{Z}/30$ and the 3- and 5-primary parts of $\pi_{25}$, $\pi_{33}$,
         $\pi_{41}$ are nonzero.
     added: '2026-12-05'
+  - id: quigley_v1_periodic_eta_fq
+    atlas: motivic_stable
+    title: '$v_1^{4i}\eta$ is nonzero over $\mathbb{F}_q$, $2$-completed'
+    params: [i]
+    where: i >= 1
+    source: {s: 8*i + 1, w: 4*i + 1}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: contains the class $v_1^{4i}\eta$ detected by $P^ih_1$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+    statement: >-
+      **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\eta$, detected by $P^ih_1$ in the motivic Adams spectral
+      sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
+      whose stems agree with the $\mathbb{C}$-motivic ones. The groups themselves are not determined. The family starts at $i=1$:
+      for $i=0$ the cell is a low stem the atlas already holds.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (1) and its proof; Definition 4.4 (v2, p. 13)'}
+      - {ref: Quigley2019Mahowald, locator: 'Introduction, Theorem 4.5 as stated there (v2, pp. 2–3)', note: 'σ ∈ π_{7,4}; Ph₁ detects v₁⁴η ∈ π_{9,5} over C'}
+      - {ref: Quigley2019Mahowald, locator: '§1.2 (5) (v2, p. 4)', note: 'everything implicitly (2, η)-complete'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 4.5, Definition 4.4 and the proof read on the page image of arXiv 1905.03902v2, p. 13, the introduction on
+        pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
+        τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
+        2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta2_fq
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^2$ is nonzero over $\mathbb{F}_q$, $2$-completed'
+    params: [i]
+    where: i >= 1
+    source: {s: 8*i + 2, w: 4*i + 1}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+    statement: >-
+      **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\tau\eta^2$, detected by $P^i\tau h_1^2$ in the motivic Adams spectral
+      sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
+      whose stems agree with the $\mathbb{C}$-motivic ones. The groups themselves are not determined. The family starts at $i=1$:
+      for $i=0$ the cell is a low stem the atlas already holds.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (1) and its proof; Definition 4.4 (v2, p. 13)'}
+      - {ref: Quigley2019Mahowald, locator: 'Introduction, Theorem 4.5 as stated there (v2, pp. 2–3)', note: 'σ ∈ π_{7,4}; Ph₁ detects v₁⁴η ∈ π_{9,5} over C'}
+      - {ref: Quigley2019Mahowald, locator: '§1.2 (5) (v2, p. 4)', note: 'everything implicitly (2, η)-complete'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 4.5, Definition 4.4 and the proof read on the page image of arXiv 1905.03902v2, p. 13, the introduction on
+        pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
+        τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
+        2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_fq
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over $\mathbb{F}_q$, $2$-completed'
+    params: [i]
+    where: i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: F_q}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+    statement: >-
+      **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\tau\eta^3$, detected by $P^i\tau h_1^3$ in the motivic Adams spectral
+      sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
+      whose stems agree with the $\mathbb{C}$-motivic ones. The groups themselves are not determined. The family starts at $i=1$:
+      for $i=0$ the cell is a low stem the atlas already holds.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (1) and its proof; Definition 4.4 (v2, p. 13)'}
+      - {ref: Quigley2019Mahowald, locator: 'Introduction, Theorem 4.5 as stated there (v2, pp. 2–3)', note: 'σ ∈ π_{7,4}; Ph₁ detects v₁⁴η ∈ π_{9,5} over C'}
+      - {ref: Quigley2019Mahowald, locator: '§1.2 (5) (v2, p. 4)', note: 'everything implicitly (2, η)-complete'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 4.5, Definition 4.4 and the proof read on the page image of arXiv 1905.03902v2, p. 13, the introduction on
+        pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
+        τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
+        2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta2_number_field
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^2$ is nonzero over number fields, $2$-completed'
+    params: [i]
+    where: i >= 1
+    source: {s: 8*i + 2, w: 4*i + 1}
+    base: {id: number_field}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
+    statement: >-
+      **2-completed.** Over every field of characteristic $0$ (here number fields), the $v_1$-periodic class $v_1^{4i}\tau\eta^2$, detected by $P^i\tau h_1^2$ in the motivic Adams spectral
+      sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
+      whose stems agree with the $\mathbb{C}$-motivic ones. The groups themselves are not determined. The family starts at $i=1$:
+      for $i=0$ the cell is a low stem the atlas already holds.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) and its proof; Definition 4.4 (v2, p. 13)'}
+      - {ref: Quigley2019Mahowald, locator: 'Introduction, Theorem 4.5 as stated there (v2, pp. 2–3)', note: 'σ ∈ π_{7,4}; Ph₁ detects v₁⁴η ∈ π_{9,5} over C'}
+      - {ref: Quigley2019Mahowald, locator: '§1.2 (5) (v2, p. 4)', note: 'everything implicitly (2, η)-complete'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 4.5, Definition 4.4 and the proof read on the page image of arXiv 1905.03902v2, p. 13, the introduction on
+        pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
+        τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
+        2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: quigley_v1_periodic_tau_eta3_number_field
+    atlas: motivic_stable
+    title: '$v_1^{4i}\tau\eta^3$ is nonzero over number fields, $2$-completed'
+    params: [i]
+    where: i >= 1
+    source: {s: 8*i + 3, w: 4*i + 2}
+    base: {id: number_field}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
+    statement: >-
+      **2-completed.** Over every field of characteristic $0$ (here number fields), the $v_1$-periodic class $v_1^{4i}\tau\eta^3$, detected by $P^i\tau h_1^3$ in the motivic Adams spectral
+      sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
+      whose stems agree with the $\mathbb{C}$-motivic ones. The groups themselves are not determined. The family starts at $i=1$:
+      for $i=0$ the cell is a low stem the atlas already holds.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: rho_bockstein_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Quigley2019Mahowald, locator: 'Theorem 4.5 (2) and its proof; Definition 4.4 (v2, p. 13)'}
+      - {ref: Quigley2019Mahowald, locator: 'Introduction, Theorem 4.5 as stated there (v2, pp. 2–3)', note: 'σ ∈ π_{7,4}; Ph₁ detects v₁⁴η ∈ π_{9,5} over C'}
+      - {ref: Quigley2019Mahowald, locator: '§1.2 (5) (v2, p. 4)', note: 'everything implicitly (2, η)-complete'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 4.5, Definition 4.4 and the proof read on the page image of arXiv 1905.03902v2, p. 13, the introduction on
+        pp. 2–4. The theorem names no bidegrees: the cell is the atlas's, from P = (8, 4) in (stem, weight), h₁ = (1, 1),
+        τ = (0, −1), h₀ = (0, 0), h₃ = (7, 4), anchored by v₁⁴η ∈ π_{9,5} on p. 3. Reading (2, η)-completion as
+        2-completion on this base is the atlas's (Hu–Kriz–Ormsby).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

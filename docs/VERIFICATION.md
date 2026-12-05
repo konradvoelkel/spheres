@@ -2176,3 +2176,20 @@ $\pi_{i,0}(X)$.
 Read but not entered: Theorem 3 = Theorem 5.2.1 ($\mathrm{SL}_n\simeq\prod Q_{2i-1}$ after inverting $(n-1)!$; not read at its locator),
 Corollary 5.3.9 (cohomology of $K(\mathbb{Z}(n),2n-1)$ with coefficients in a strictly $\mathbb{A}^1$-invariant $\mathbb{Q}$-sheaf), Theorem 5.1.1 (Morel's
 degree, already in the atlas).
+
+## Log, 2026-12-05 (Claude, motivic stable: Quigley, motivic Mahowald invariants over general base fields, lane C)
+
+Read as arXiv 1905.03902v2 (the campaign's fetch `pdf/1905.03902v2.pdf`, 14 pp.) on the page images of pp. 2–4, 12 and 13.
+Pages 5–11 (motivic Lin theorem, Section 3) not read; Theorem 3.1 (algebraically closed fields vs. $\mathbb{C}$, after Wilson and
+Wilson–Østvær) is used by the proof and not re-read. Indices: $\pi^F_{s,w}(S^{0,0})$ is the atlas's $\pi_{s,w}(\mathbb{1}_F)$; $\sigma\in\pi_{7,4}$, $16\sigma\in\pi_{7,4}$
+and $v_1^4\eta\in\pi_{9,5}$ (p. 3). The bidegrees of the families are the atlas's, from $P=(8,4)$, $h_1=(1,1)$, $\tau=(0,-1)$, $h_3=(7,4)$ in
+(stem, weight).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Quigley (arXiv 1905.03902v2) | Definition 4.4, Theorem 4.5 and proof (p. 13) | char $F>2$: the classes $v_1^{4i}\eta$, $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$, $v_1^{4i}8\sigma$ of $\pi^F_{**}(S^{0,0})$, detected by $P^ih_1$, $P^i\tau h_1^2$, $P^i\tau h_1^3$, $P^ih_0^3h_3$, are nonzero; char $F=0$: $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$ nonzero; proof by base change along $k\to F\to L$ and $\pi^L_{**}\cong\pi^{\mathbb{C}}_{**}$ (Theorem 3.1) | the five `quigley_v1_periodic_*` families |
+| Quigley v2 | Introduction (pp. 2–3) | the same theorem; $v_1^4\eta\in\pi_{9,5}$ detected by $Ph_1$ over $\mathbb{C}$; over $\mathbb{R}$, $16\sigma\in\pi_{7,4}$ is nonzero (from Dugger–Isaksen) | index anchors |
+| Quigley v2 | §1.2 (5) (p. 4) | everything implicitly $(2,\eta)$-complete | localization marker (completion at 2, read as 2-completion over $\mathbb{F}_q$ and number fields by Hu–Kriz–Ormsby, as in the atlas's note `beyond_eta_completed_stems`; HKO not re-read) |
+
+Read but not entered: Theorems 4.1, 4.2, 4.6 (Mahowald invariants of $2^i$ and $(2+\rho\eta)^i$: no cell), Example 1.1 (over $\mathbb{R}$, reported
+from Dugger–Isaksen and Belmont–Isaksen), the $8\sigma$ family (outside the display window, notes.md).

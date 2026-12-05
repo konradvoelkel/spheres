@@ -19,6 +19,10 @@
   formally real, $S^{2n-1,n}$ is rationally $K(\mathbb{Z}(n),2n-1)$ and $S^{2n,n}\to K(\mathbb{Z}(n),2n)\to K(\mathbb{Z}(2n),4n)$ a rational
   fibre sequence, §5.3) and the problem `afh_rational_vanishing_punctured_affine_space` (rational vanishing of the higher
   homotopy sheaves of $\mathbb{A}^n\smallsetminus0$, equivalent to Beilinson–Soulé, Corollary 5.3.7).
+- Quigley, *Motivic Mahowald invariants over general base fields* (arXiv 1905.03902v2): new reference `Quigley2019Mahowald`
+  and five families of nonvanishing, 2-completed: Adams' $v_1$-periodic classes $v_1^{4i}\eta$, $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$
+  over $\mathbb{F}_q$ and $v_1^{4i}\tau\eta^2$, $v_1^{4i}\tau\eta^3$ over number fields are nonzero (Theorem 4.5), in cells
+  $(8i+1,4i+1)$, $(8i+2,4i+1)$, $(8i+3,4i+2)$, $i\ge1$; the groups stay open.
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 
