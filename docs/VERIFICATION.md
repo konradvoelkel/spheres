@@ -1435,3 +1435,28 @@ Not entered from Mimura 1965: the generators and composition relations (§§1–
 generalized Hopf homomorphism and higher compositions as tools; the column $n=1$ ($0$, already the family
 `pi_i_s1_vanishing`); the stable groups $\pi^s_{21}$, $\pi^s_{22}$ as stable entries (the stable cells are Isaksen–Wang–Xu's
 already; Mimura's are the cells $n=k+2$ of the table).
+
+## Log, 2026-12-04 (Claude, 2-components of the 23- and 24-stems: Mimura–Mori–Oda 1975)
+
+Read on the 300 dpi page images of the journal version (Mem. Fac. Sci. Kyushu Univ. Ser. A 29 (1975) 1–42), a scan
+supplied by Konrad without a text layer; printed page numbers (PDF p. 1 is p. 1). For each group the number of cyclic
+summands was checked against the number of generators listed with it.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura–Mori–Oda 1975 (journal) | §1, p. 1 and footnote 1 | $\pi^n_{n+k}$ is the 2-component of $\pi_{n+k}(S^n)$; the work was announced in [MMO] (Proc. Japan Acad. 1974) | `mimura_mori_oda_1975_stems_23_24` (convention) |
+| Mimura–Mori–Oda 1975 | Theorem 1.1 (a), pp. 2–3 | $\pi^n_{n+23}$ for all $n\ge2$, with generators; $\pi^{24}_{47}\cong\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}$; $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ for $n\ge25$ | `mimura_mori_oda_1975_stems_23_24` |
+| Mimura–Mori–Oda 1975 | Theorem 1.1 (b), pp. 3–5 | $\pi^n_{n+24}$ for all $n\ge2$, with generators; $(\mathbb{Z}/2)^2$ for $n\ge26$ | `mimura_mori_oda_1975_stems_23_24` |
+| Mimura–Mori–Oda 1975 | Theorem 1.2, p. 5 | ${}_2\pi^S_{23}\cong\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ (generators $\bar\rho$, $\nu\bar\kappa$, $\eta^*\sigma$), ${}_2\pi^S_{24}\cong(\mathbb{Z}/2)^2$ | `mimura_mori_oda_1975_stems_23_24` (cells $n=k+2$) |
+
+The atlas's own checks, in Python on the transcription: all 49 groups ($2\le n\le k+2$) equal the cells of
+`mimura_mori_oda_stems_23_24` (Yang et al., A-06); the stable groups equal the 2-parts of Isaksen–Wang–Xu's integral
+$\pi^s_{23}$, $\pi^s_{24}$ (A-08); $\pi_{25}(S^2)$, $\pi_{26}(S^2)$ (2-components $\mathbb{Z}/2$, $\mathbb{Z}/4$) equal
+$\pi_{25}(S^3)$ (2-part of Mimura's $\mathbb{Z}/210$) and $\pi_{26}(S^3)$ of this table (Hopf fibration). The values are
+2-components: the table carries the localization marker (completion at 2), and $\pi_{47}(S^{24})$ is written with
+$\mathbb{Z}_2$ for the printed $Z$.
+
+Not entered from Mimura–Mori–Oda: the generators and the relations among them (§§2–5; the atlas has no compositions);
+the stable 2-components as a stable table (they are the cells $n=k+2$ here, and the stable cells over the base
+`two_primary` are A-06's, citing the announcement through A-12); Remark 1.3 (decomposability of $\phi$ and $\delta$,
+Mahowald–Tangora's names, at second hand); the overlap with Mahowald's metastable computations (p. 5, a remark).

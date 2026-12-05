@@ -108,6 +108,10 @@
   read in the original: the integral groups $\pi_{n+k}(S^n)$ for $k=21,22$, $2\le n\le k+2$ (45 cells of the classical
   unstable atlas, odd parts quoted there from Toda), and the original credited as read on the 2-primary table of the
   same stems; one misprint of the paper's appendix ($\pi_{36}(S^{14})$) is corrected from its Theorem B.
+- Mimura, Mori and Oda, *Determination of 2-components of the 23 and 24-stems in homotopy groups of spheres* (Mem. Fac.
+  Sci. Kyushu Univ. 29, 1975), read in the original: the 2-components of $\pi_{n+k}(S^n)$, $k=23,24$, $2\le n\le k+2$
+  (49 cells of the classical unstable atlas, marked as completed at 2, with $\mathbb{Z}_2$ in $\pi_{47}(S^{24})$); all
+  agree with the 2-primary table taken from Yang et al.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
