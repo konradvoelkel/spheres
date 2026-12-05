@@ -1930,3 +1930,30 @@ Not entered: the ℝ-motivic groups for $s-w\le11$ (the paper's subject), becaus
 Bockstein and Adams differentials, Tables 7, 8, 14–16 hidden extensions, Table 17 hidden values of extension of scalars;
 the groups are in the external charts [7]. The Mahowald invariants (Theorem 1.5, Table 1, p. 3; Table 3, p. 25) have no
 place in the schema.
+
+## Log, 2026-12-05 (Claude, classical stable: Behrens–Hill–Hopkins–Mahowald, Detecting exotic spheres using coker J)
+
+Read as arXiv 1708.06854v4 (2 Nov 2019, 52 pp., SHA-256 1cfed656…6a95) on the page images of pp. 1–4, 12–14 and 43–48,
+and the bibliography in the text of pp. 49–52. Not read: Sections 2, 3 (except p. 12), 5–11 (the tmf and
+$M(8,v_1^8)$ computations behind the classes $v_2^{16}x$).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BHHM (arXiv 1708.06854v4) | Theorem 1.2, Corollary 1.3 (p. 4) | for every even $k<140$ except 2, 4, 6, 12, 56, coker $J_k$ has a nonzero element of Kervaire invariant 0; the spheres below 140 with a unique smooth structure are in dimensions 1, 2, 3, 5, 6, 12, 56, 61 and perhaps 4 | table `bhhm_coker_j_two_primary_stems_96_122`, problem `smooth_structures_on_spheres` |
+| BHHM v4 | Introduction (p. 4) | dimension 126 is due to Isaksen and Xu (Theorem 12.6); whether coker $J_{140}$ has a nonzero class is not known | entry `classical_stable_pi_126_two_primary_coker_j_kervaire_zero`, problem `smooth_structures_on_spheres` |
+| BHHM v4 | Section 4, Proposition 4.2 (p. 13) | the even homotopy of $SO$ is $\mathbb{Z}/2$ in degrees $8k$ only, where $J$ is nonzero; $v_1^{-1}$coker $J_{8k+2}=\mathbb{Z}/2\{P^kh_1^2\}$; $\Theta_{8k+2}\neq0$ for $k>1$ | table, cells 98, 106, 114, 122; the image of $J$ in cells 96, 104, 120 |
+| BHHM v4 | Section 3 (p. 12) | $\beta_{k/j,i}$ defined as $v_2$-periodic composites, nonzero where they exist (Miller–Ravenel–Wilson) | entry `classical_stable_pi_112_three_primary_coker_j` |
+| BHHM v4 | Section 12 opening (p. 43); Table 1 (p. 44); Table 2 (p. 45) | nonzero elements of (coker $J_{4k}$)$_{(p)}$ and, of Kervaire invariant 0, of (coker $J_{8k-2}$)$_{(p)}$ for $p=2,3,5$; 0 means known zero; the 3- and 5-primary classes are $v_2$-periodic | table (column $p=2$, rows 96–120); entry 112 (row 112, $p=3$) |
+| BHHM v4 | p. 44 after Table 1; dim 96, 100, 108, 120, 126 paragraphs (pp. 45–46) | the classes $v_2^{16}x$ are detected by the tmf-Hurewicz map; $\eta_6\{d_1\}$ and $\eta_6\{g_2\}$ are detected by $h_6h_1d_1$, $h_6h_1g_2$, which no differential can hit; $\bar\kappa^5$ is nonzero in $\pi_*\mathit{tmf}$ | table, cells 96–120 |
+| BHHM v4 | Proposition 12.1 and proof (pp. 46–47) | $\bar\kappa^6$ is nonzero in $\pi^s_{120}$: its image in $\pi_*F(3)$ is nonzero | table, cell 120 |
+| BHHM v4 | Theorem 12.6 and proof (pp. 47–48) | coker $J_{126}$ has a nonzero element of Kervaire invariant 0: $\theta_5\eta_6$, or else an element of $\langle\theta_5,2,\{X_2+C'\}\rangle$ detected by $h_6(X_2+C')$; uses an analysis of the 63-stem that the authors say is not published | entry `classical_stable_pi_126_two_primary_coker_j_kervaire_zero` |
+| Wang–Xu (arXiv 1601.02184v4), text | Corollary 1.13 (p. 4) | the only odd-dimensional spheres with a unique smooth structure are $S^1,S^3,S^5,S^{61}$ (as read for A-01) | problem `smooth_structures_on_spheres` |
+
+Checks made by the atlas. The degrees of the 3-primary classes of the tables were recomputed from
+$|\beta_{s/j}|=(sp+s-j)q-2$, $q=4$: all agree except row 94 of Table 2, which prints $\beta_5$ (stem 74); Ravenel's
+Table A3.4, as transcribed in `ravenel_three_primary_stems_91_106`, has $\beta_1^2\beta_5$ in stem 94. The 3-primary
+entries of rows 92, 96, 100, 102 and the 5-primary entries of rows 92–126 agree with the atlas's Ravenel tables. Every
+row of Tables 1 and 2 below 90 was compared with the atlas's integral values: each listed class lies in a nonzero
+$p$-primary part beyond the image of $J$, and each 0 is a $p$-part equal to the image of $J$; the 0 at $p=2$ in rows 6
+and 30 of Table 2 matches $\pi^s_6=\mathbb{Z}/2\{\nu^2\}$ and $\pi^s_{30}{}_{(2)}=\mathbb{Z}/2\{\theta_4\}$, classes of
+Kervaire invariant one. No conflict.

@@ -177,6 +177,10 @@
   for $s-w\le11$ are not printed in the paper (they are in the authors' separate Adams charts, not on arXiv), so only the
   one group it states outright enters: $\pi_{15,5}\cong\mathbb{Z}/32\oplus\mathbb{Z}/2$ over $\mathbb{C}$, 2-completed
   (`belmont_isaksen_c_motivic_pi_15_5`).
+- Behrens–Hill–Hopkins–Mahowald, *Detecting exotic spheres in low dimensions using coker J* (J. London Math. Soc.
+  2020, arXiv 1708.06854): nonzero 2-primary cokernel of J in the even stems 96–122 (a table of bounds, base 2-primary),
+  the 3-primary class β_{6/3}β_1³ in stem 112, a class of Kervaire invariant 0 in stem 126 (Isaksen–Xu, resting on an
+  unpublished analysis), and the problem "Which spheres have a unique smooth structure?" with its history.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
