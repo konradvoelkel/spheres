@@ -10277,7 +10277,7 @@ entries:
     added: '2026-12-04'
   - id: classical_stable_pi_126_two_primary_coker_j_kervaire_zero
     atlas: classical_stable
-    title: The 126-stem has a class of Kervaire invariant 0 outside the image of J (resting on unpublished input)
+    title: The 126-stem has a class of Kervaire invariant 0 outside the image of J
     source: {k: 126}
     base: {id: two_primary}
     level: sections
@@ -10289,17 +10289,19 @@ entries:
       plain: '?'
       bounds:
         contains: ['\mathbb{Z}/2']
-        note: 'contains θ_5η_6 or an element of ⟨θ_5, 2, {X_2 + C′}⟩, of Kervaire invariant 0; the argument uses an analysis of the 63-stem that the paper calls unpublished'
+        note: 'contains θ_5η_6 or an element of ⟨θ_5, 2, {X_2 + C′}⟩, of Kervaire invariant 0; the 63-stem input, unpublished when BHHM wrote, is in Isaksen–Wang–Xu (Lemmas 5.40, 7.19)'
     statement: >-
       Theorem 12.6 (Isaksen–Xu, in Behrens–Hill–Hopkins–Mahowald): the cokernel of $J$ in dimension 126 has a nonzero
-      2-primary element of Kervaire invariant $0$, so $S^{126}$ has an exotic smooth structure. **The proof rests on an
-      analysis of the 2-primary stems near 63 by Isaksen–Wang–Xu that the paper says was not published at the time.**
-      The group is not determined. Together with the class $\theta_6$ of Kervaire invariant one (Lin–Wang–Xu, entry
-      `classical_stable_pi_126_theta6`) the 2-primary part has at least four elements; that combination is the atlas's
-      step.
+      2-primary element of Kervaire invariant $0$, so $S^{126}$ has an exotic smooth structure. The proof uses an
+      analysis of the 2-primary 63-stem that Behrens–Hill–Hopkins–Mahowald call unpublished at the time; it has since
+      appeared in Isaksen–Wang–Xu (Publ. IHÉS 2023, Lemmas 5.40 and 7.19). The group is not determined. Together with
+      the class $\theta_6$ of Kervaire invariant one (Lin–Wang–Xu, entry `classical_stable_pi_126_theta6`) the
+      2-primary part has at least four elements; that combination is the atlas's step.
     sketch: >-
       If $\theta_5\eta_6\neq0$ it is such an element. Otherwise the Toda bracket $\langle\theta_5,2,\{X_2+C'\}\rangle$
-      is defined, where $\{X_2+C'\}\in\pi^s_{63}$ has order 2 by the unpublished analysis; it is detected by
+      is defined, where $\{X_2+C'\}\in\pi^s_{63}$ has order 2: Isaksen–Wang–Xu show that $\tau X_2+\tau C'$ is nonzero
+      in the $\mathbb{C}$-motivic Adams $E_\infty$-page (Lemma 5.40) and supports no hidden 2 extension (Lemma 7.19),
+      and the classical spectral sequence is obtained by inverting $\tau$ (Corollary 1.2). The bracket is detected by
       $h_6(X_2+C')$. Of the two possible sources of a differential hitting that class, $x_{6,99}$ is excluded by
       $h_2x_{6,99}=0\neq h_2(X_2+C')$; under the assumption $\theta_5\eta_6=0$, $h_6^2h_1$ detects
       $\langle2,\theta_5,\eta_6\rangle$ and so is a permanent cycle.
@@ -10309,16 +10311,22 @@ entries:
       - {ref: BehrensHillHopkinsMahowald2020, locator: 'Theorem 12.6 and its proof (v4, pp. 47–48)'}
       - {ref: BehrensHillHopkinsMahowald2020, locator: 'Introduction (v4, p. 4)', note: 'the 126 case is due to Isaksen and Xu'}
       - {ref: BehrensHillHopkinsMahowald2020, locator: 'Table 2, row 126 (v4, p. 45)', note: '⟨θ_5, 2, {X_2 + C′}⟩ or θ_5η_6 at p = 2; 0 at p = 5'}
+      - {ref: IsaksenWangXu2023, locator: 'Lemma 5.40 and its proof (v3, p. 44)', note: 'd_4(τX_2) = d_4(τC′) = τMh_2d_0, so τX_2 + τC′ (63, 7, 33) is nonzero in the C-motivic E_∞-page'}
+      - {ref: IsaksenWangXu2023, locator: 'Lemma 7.19(2) (v3, p. 69); Table 16 (p. 126)', note: 'no hidden 2 extension on τX_2 + τC′; listed among the null hidden 2 extensions'}
+      - {ref: IsaksenWangXu2023, locator: 'Corollary 1.2 (v3, p. 4)', note: 'the classical Adams spectral sequence is obtained by inverting τ'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-05'
       note: >-
-        Read on the page images of arXiv v4, pp. 4, 45, 47–48. The paper's caution (p. 47) that the analysis of the
-        63-stem was not published is reported, not checked; whether Isaksen–Wang–Xu (Publ. IHÉS 2023) now contains it
-        was not checked. In either case the element is detected in the 2-primary Adams spectral sequence, so the
-        2-primary part is nonzero and contains $\mathbb{Z}/2$; this and the count with $\theta_6$ are the atlas's
-        steps.
+        BHHM read on the page images of arXiv v4, pp. 4, 45, 47–48; Isaksen–Wang–Xu on the page images of arXiv v3,
+        pp. 4, 15, 44, 69, 126 (claude-opus-5-5, 2026-12-05). What BHHM need (p. 47: $X_2+C'$ a permanent cycle
+        detecting an element of order 2 in $\pi^s_{63}$) is read off Lemmas 5.40 and 7.19(2) by the atlas: by IWX's
+        Definition 2.10 (p. 15) a hidden 2 extension presupposes $h_0\cdot(\tau X_2+\tau C')=0$ in $E_\infty$, so
+        with none some element detected by it has order 2; inverting $\tau$ gives the classical class. IWX do not
+        mention BHHM's Theorem 12.6 themselves. In either case of the theorem the element is detected in the
+        2-primary Adams spectral sequence, so the 2-primary part is nonzero and contains $\mathbb{Z}/2$; this and the
+        count with $\theta_6$ are the atlas's steps.
     lean: {status: none}
     added: '2026-12-05'
 notes:
@@ -11240,13 +11248,14 @@ problems:
       For which $n$ is $\Theta_n=0$, that is, for which $n$ has $S^n$ a unique smooth structure? For $n\ge5$
       Kervaire–Milnor relate $\Theta_n$ to the cokernel of $J$ (and, in dimensions $4k+2$, the Kervaire invariant). Among odd $n$ only $1,3,5,61$
       (Wang–Xu); among even $n<140$ only $2,6,12,56$ and perhaps $4$ (Behrens–Hill–Hopkins–Mahowald, the case 126
-      resting on an unpublished analysis). Open: dimension 4, and even dimensions from 140 on; the general belief is
-      that there are finitely many such $n$.
+      using an analysis of the 63-stem published later by Isaksen–Wang–Xu). Open: dimension 4, and even dimensions
+      from 140 on; the general belief is that there are finitely many such $n$.
     history:
       - {date: 1963, event: 'Θ_n/bP_{n+1} embeds in the cokernel of J, so the stable stems bound the exotic spheres', ref: KervaireMilnor1963, locator: 'Theorem 4.1 and its proof (pp. 511–512)'}
       - {date: 2017, event: 'odd dimensions settled: only 1, 3, 5 and 61', ref: WangXu2017, locator: 'Corollary 1.13 (v4, p. 4)'}
-      - {date: 2020, event: 'even dimensions below 140: only 2, 6, 12, 56 and perhaps 4; dimension 126 rests on an unpublished analysis', ref: BehrensHillHopkinsMahowald2020, locator: 'Theorem 1.2, Corollary 1.3 (v4, p. 4); Theorem 12.6 (pp. 47–48)'}
+      - {date: 2020, event: 'even dimensions below 140: only 2, 6, 12, 56 and perhaps 4; dimension 126 rests on an analysis of the 63-stem not yet published', ref: BehrensHillHopkinsMahowald2020, locator: 'Theorem 1.2, Corollary 1.3 (v4, p. 4); Theorem 12.6 (pp. 47–48)'}
       - {date: 2020, event: 'still open: whether coker J_140 has a nonzero class', ref: BehrensHillHopkinsMahowald2020, locator: 'Introduction (v4, p. 4)'}
+      - {date: 2023, event: 'the 63-stem input for dimension 126 published: X_2 + C′ survives and detects an element of order 2', ref: IsaksenWangXu2023, locator: 'Lemma 5.40 (v3, p. 44); Lemma 7.19(2) (p. 69); Corollary 1.2 (p. 4)'}
     about:
       - {atlas: classical_stable}
       - {atlas: classical_stable, source: {k: 56}}
@@ -11260,7 +11269,9 @@ problems:
       note: >-
         Behrens–Hill–Hopkins–Mahowald read on the page images of arXiv v4, pp. 1–4, 47–48; Wang–Xu's Corollary 1.13
         read in the text of arXiv v4 (p. 4), as for A-01; Kervaire–Milnor's Theorem 4.1 read for A-58
-        (docs/VERIFICATION.md). The general belief in finitely many such $n$ is reported on p. 2.
+        (docs/VERIFICATION.md); Isaksen–Wang–Xu read on the page images of arXiv v3, pp. 4, 15, 44, 69, 126 (A-61;
+        that their lemmas give the order-2 class BHHM need is the atlas's reading, see the entry for stem 126). The
+        general belief in finitely many such $n$ is reported on p. 2.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

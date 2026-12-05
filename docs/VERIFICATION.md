@@ -1970,3 +1970,21 @@ lemma). Published in Ann. K-Theory 6 (2021) 651–671 (arXiv record); the publis
 | Druzhinin v6 | §5.1 (p. 8) | Garkusha–Panin give $\pi^{n,n}_s\cong h^0(\mathbb{Z}F(\Delta\times-,\mathbf{G}_m^n))$ over a perfect field; Neshitov proved $\mathrm{K}^{\mathrm{MW}}\cong\pi^{n,n}_s$ in characteristic 0, Druzhinin–Kylling for perfect fields of characteristic $\neq2$ | citation notes (what the proof rests on) |
 | Druzhinin v6 | Theorem 5.8 and proof (p. 9) | if $k$ is perfect, or of characteristic $\neq2$, the homomorphisms of sheaves $\mathrm{K}^{\mathrm{MW}}_n\to h^0(\mathbb{Z}F(\Delta\times-,\mathbf{G}_m^n))\to\pi^{n,n}_s$ are isomorphisms, $n\in\mathbb{Z}$; the proof passes from $n\ge0$ to all $n$ by $\pi^{n,n}_s(\mathbf{G}_m)\cong\pi^{n-1,n-1}_s(pt)$ | families `morel_stable_zero_line`, `morel_stable_zero_line_sheaf` (citation, role `confirmation`) |
 | Druzhinin v6 | §5.2 (pp. 9–10) | summarises known proofs of the strict $\mathbb{A}^1$-invariance of $\mathrm{K}^{\mathrm{MW}}_n$ (Morel's, for char $\neq2$ and for perfect fields; Milnor–Witt cycle modules; Chow–Witt correspondences) on which Lemmas 5.3, 5.4 rest | citation notes ("partly alternative") |
+
+## Log, 2026-12-05 (Claude, classical stable: Isaksen–Wang–Xu, the 63-stem behind Behrens–Hill–Hopkins–Mahowald's Theorem 12.6)
+
+Read as arXiv 2001.04511v3 (19 Jan 2023, 144 pp., SHA-256 f79cf973…5bcc) on the page images of the printed pp. 2–4,
+15, 44, 69 and 126; the rest searched in the extracted text only. BHHM read again on the page images of arXiv
+1708.06854v4, pp. 47–48.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BHHM (arXiv 1708.06854v4) | proof of Theorem 12.6 (p. 47) | the input needed: $X_2+C'\in\operatorname{Ext}^{7,63+7}$ is a permanent cycle and detects an element of order 2 in $\pi^s_{63}$, from an analysis by Isaksen–Wang–Xu not published at the time | entry `classical_stable_pi_126_two_primary_coker_j_kervaire_zero`, problem `smooth_structures_on_spheres` |
+| Isaksen–Wang–Xu (arXiv 2001.04511v3) | Lemma 5.40 and proof (p. 44) | $d_4(\tau X_2)=\tau Mh_2d_0$; since $d_4(C')=Mh_2d_0$, the element $\tau X_2+\tau C'$ in $(63,7,33)$ is nonzero on the $\mathbb{C}$-motivic $E_\infty$-page | entry (citation, sketch), problem (2023 step) |
+| IWX v3 | Lemma 7.19(2) (p. 69); Table 16 (p. 126) | there is no hidden 2 extension on $\tau X_2+\tau C'$; it heads the table of null hidden 2 extensions | entry, problem |
+| IWX v3 | Definition 2.10 (p. 15) | a hidden extension from $b$ requires $ab=0$ in $E_\infty$; so the lemma presupposes $h_0(\tau X_2+\tau C')=0$ there | entry (verification note: the step to "order 2" is the atlas's) |
+| IWX v3 | Corollary 1.2 (p. 4); §1, step (7) (p. 2) | the classical Adams spectral sequence and classical stems are obtained by inverting $\tau$ | entry (classical $X_2+C'$) |
+| IWX v3 | §1 (p. 2) | they anticipate their method may reach the Kervaire problem in dimension 126 but have not carried out a careful analysis; BHHM's Theorem 12.6 is not mentioned | notes.md (IWX do not claim to supply BHHM's input) |
+
+Names: IWX Table 4 lists $X_2$ and $C'$ in $(63,7,34)$ (Isaksen's naming, which BHHM's Figure 12.1, "courtesy of Dan
+Isaksen", uses); BHHM's $\operatorname{Ext}^{7,63+7}$ is the same degree.

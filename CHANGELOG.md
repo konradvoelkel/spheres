@@ -186,6 +186,10 @@
   $\mathrm{K}^{\mathrm{MW}}_n\cong\pi_{-n,-n}(\mathbb{1})$ over a perfect field or one of characteristic $\neq2$, via framed
   correspondences) is cited as a confirmation on the families `morel_stable_zero_line` and `morel_stable_zero_line_sheaf`.
   No value, base or status changed.
+- Stem 126 (Behrens–Hill–Hopkins–Mahowald, Theorem 12.6): the 63-stem input that BHHM called unpublished is in
+  Isaksen–Wang–Xu (Publ. IHÉS 2023, arXiv 2001.04511v3, Lemmas 5.40 and 7.19(2)); the entry
+  `classical_stable_pi_126_two_primary_coker_j_kervaire_zero` and the problem `smooth_structures_on_spheres` cite it
+  and drop the "unpublished" caveat (new history step, 2023). Values and statuses unchanged.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
