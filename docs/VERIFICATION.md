@@ -2210,3 +2210,21 @@ layer. Indexing (§2.1, p. 6): $\pi^{\mathbb{A}^1}_{i,j}$ is the sheaf of $S^i_s
 
 Read but not entered: Remark 5.3.2, Remark 5.4.2 (expects $\pi^{\mathbb{A}^1}_{4,5}(\mathbb{P}^{1\wedge3})=\mathbb{Z}/24$, "should": an expectation, not a theorem),
 Remark 5.1.3 (classical $\pi_{4n}(X_n(\mathbb{C}))$), Theorem 2 (splitting of vector bundles).
+
+## Log, 2026-12-05 (Claude, motivic stable: Ananyevskiy–Elmanto–Röndigs–Yakerson, the motivic Adams conjecture, lane C)
+
+Read as arXiv 2310.00974v2 (8 May 2025, 26 pp.; the campaign's fetch `pdf/2310.00974v2.pdf`) on the page images of
+pp. 4, 22 and 23. Sections 2–6 (the Adams conjecture proper) and the case $e=2$ of the proof of Theorem A.2 (p. 24) not
+read. Indices: the notation table (p. 4) defines $\Sigma^p_s,\Sigma^p_t,\Sigma^p_T$ as the $p$-fold simplicial,
+$(\mathbb{G}_m,1)$- and $T$-suspensions, so $\pi_{s+(w)}(\mathbb{1})=\mathrm{Hom}(\Sigma^w_t\Sigma^s_s\mathbb{1},\mathbb{1})$ is the atlas's
+$\pi_{s+w,w}$, Milnor–Witt stem $m=s$ (paper's $s$), weight $w$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AERY (arXiv 2310.00974v2) | Theorem A.2 (p. 22) | $F$ a field of exponential characteristic $e$; for "0 < s, w ∈ N" there is $N$ depending only on $s,w$, not on $F$, with $\pi_{s+(w)}\mathbb{1}[1/e]$ $N$-torsion; no value of $N$ | note `uniform_torsion_bound_motivic_stems` |
+| AERY v2 | Proof of Theorem A.2, case $e\neq2$ (p. 23) | $\eta$-arithmetic square; $\eta$-inverted part torsion by Bachmann–Hopkins (Theorem 8.1); $\eta$-complete part by the slice spectral sequence, a finite filtration whose last piece is $0$, $W(F)/2^a$ or ${}_{2^a}W(F)$ | note |
+| AERY v2 | Notation table (p. 4) | $\Sigma_t$ is the $(\mathbb{G}_m,1)$-suspension | reference note, note |
+
+Read but not entered: Lemma A.1 (torsion of the Witt group, cited from EKM), the remark on $\nu$ (p. 2, finding f2; agrees
+with the atlas's $\mathbb{Z}/24$ at $\pi_{3,2}$, a remark without proof). The range "0 < s, w ∈ N" is ambiguous about $w=0$;
+the note states $w\ge1$, the narrower reading.

@@ -2522,6 +2522,17 @@ references:
       Read as arXiv v2; the campaign's state has no journal reference and a published version was not checked. Its
       $\pi^F_{s,w}(S^{0,0})$ is the atlas's $\pi_{s,w}(\mathbb{1}_F)$ ($\sigma\in\pi_{7,4}$, $v_1^4\eta\in\pi_{9,5}$, p. 3); everything is
       implicitly $(2,\eta)$-complete (§1.2 (5), p. 4), which over $\mathbb{F}_q$ and number fields is the $2$-completion (Hu–Kriz–Ormsby).
+  - id: AnanyevskiyElmantoRondigsYakerson2023
+    type: preprint
+    authors: [Alexey Ananyevskiy, Elden Elmanto, Oliver Röndigs, Maria Yakerson]
+    title: The motivic Adams conjecture
+    year: 2023
+    arxiv: '2310.00974'
+    note: >-
+      Read as arXiv v2 (8 May 2025), pp. 4 and 22–23; first version Oct 2023. No journal reference in the campaign's
+      state; a published version was not checked. Its $\pi_{s+(w)}(\mathbb{1})=\mathrm{Hom}(\Sigma^w_t\Sigma^s_s\mathbb{1},\mathbb{1})$,
+      with $\Sigma_t$ the $(\mathbb{G}_m,1)$-suspension (notation table, p. 4), is the atlas's $\pi_{s+w,w}$: the paper's $s$
+      is the Milnor–Witt stem.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -12171,6 +12182,35 @@ notes:
         Read on the page images of arXiv 1909.05185v3, pp. 1–3 and 57–62. Serre's classical statements as the paper recalls
         them (p. 3); Serre not read. The about cells are the atlas's choice: π_{2,0}, π_{3,0} of S^{3,2} (rationally H^{1,2}
         and H^{0,2}) and the open cell π_{5,2}(S^{4,2}).
+  - id: uniform_torsion_bound_motivic_stems
+    kind: interpretation
+    title: A torsion bound for the higher motivic stems that does not depend on the field
+    text: >-
+      Ananyevskiy, Levine and Panin show that $\pi_{s,w}(\mathbb{1})$ is torsion off the zero line for $w\ge0$ (note
+      `motivic_serre_finiteness`). Ananyevskiy, Elmanto, Röndigs and Yakerson sharpen this above the zero line: for a field
+      $F$ of exponential characteristic $e$ and each Milnor–Witt stem $m=s-w\ge1$ and weight $w\ge1$ there is one number
+      $N(m,w)$, the same for every field, that kills $\pi_{s,w}(\mathbb{1}_F)[1/e]$. In characteristic $0$ nothing is
+      inverted. No value of $N$ is given, so the atlas cannot state it as an exponent rule. The proof splits $\mathbb{1}$ by
+      the $\eta$-arithmetic square: the $\eta$-inverted part by Bachmann–Hopkins, the $\eta$-complete part by the slice
+      spectral sequence, whose filtration quotients are finite or quotients and subgroups of $W(F)$ killed by a power of
+      $2$. It is the motivic analogue of the input to Brown's proof of the Adams conjecture.
+    about:
+      - {atlas: motivic_stable, source: {s: 2, w: 1}}
+      - {atlas: motivic_stable, source: {s: 3, w: 1}}
+      - {atlas: motivic_stable, source: {s: 3, w: 2}}
+      - {atlas: motivic_stable, source: {s: 6, w: 4}}
+    citations:
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Theorem A.2 (v2, p. 22): π_{s+(w)}1[1/e] is N-torsion, N depending only on s and w'}
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Proof of Theorem A.2, case e ≠ 2 (v2, p. 23): η-arithmetic square, slice filtration'}
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Notation table (v2, p. 4): Σ_t is the (G_m, 1)-suspension'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 2310.00974v2, pp. 4, 22 and 23. The paper writes the range as
+        "0 < s, w ∈ N"; read here as both positive (a reading with $w\ge0$ would only widen it). Translation
+        $\pi_{s+(w)}=\pi_{s+w,w}$ and the about cells are the atlas's. The proof's case $e=2$ (p. 24) was not read.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture

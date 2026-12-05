@@ -27,6 +27,10 @@
   fields of characteristic $\neq2$ (Proposition 5.2.1) and $\mathbb{Z}/24$ over $\mathbb{C}$, realized isomorphically onto $\pi_8(S^5)$ (Corollary 5.3.1);
   the map rule that real realization $\pi_{3+j,j}(\mathbb{A}^3\smallsetminus0)(\mathbb{R})\to\pi_3(S^2)$ is onto for $j\ge0$ (Corollary 5.4.1), which also
   sources the real implication of `pi_3_0_of_s_5_3`.
+- Ananyevskiy–Elmanto–Röndigs–Yakerson, *The motivic Adams conjecture* (arXiv 2310.00974v2): new reference
+  `AnanyevskiyElmantoRondigsYakerson2023` and the note `uniform_torsion_bound_motivic_stems` (Theorem A.2: above the zero
+  line, Milnor–Witt stem and weight both positive, $\pi_{s,w}(\mathbb{1}_F)[1/e]$ is killed by one number $N(s-w,w)$ for all
+  fields $F$; no value of $N$ given).
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 
