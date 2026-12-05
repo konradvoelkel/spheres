@@ -165,6 +165,36 @@ def test_names_and_ids() -> None:
     )
 
 
+def test_title_key_reads_latex_and_greek() -> None:
+    # the two papers that came out "unavailable" on 2026-12-05 for want of these
+    k = lit.title_key
+    assert k(r"$\mathbb{R}$-motivic $v_1$-periodic homotopy") == k(
+        "R-motivic v1-periodic homotopy"
+    )
+    assert k("Witt sheaves and the $η$-inverted sphere") == k(
+        r"Witt sheaves and the $\eta$-inverted sphere"
+    )
+    assert k(r"The stable $\mathbb{A}^1$-connectivity theorems") == k(
+        "The stable A1-connectivity theorems"
+    )
+    assert k("Motivic stable stems") != k(
+        "Motivic stable stems over finite fields"
+    )
+    adf = {
+        "title": "Smooth models of motivic spheres and the clutching construction",
+        "authors": ["Aravind Asok"],
+    }
+    arx = {
+        "title": "Smooth models of motivic spheres",
+        "authors": ["A. Asok", "B. Doran", "J. Fasel"],
+    }
+    assert lit.same_work(adf, arx)
+    assert not lit.same_work(adf, {**arx, "authors": ["Someone Else"]})
+    assert not lit.same_work(
+        {"title": "Motivic spheres", "authors": ["A. Asok"]}, arx
+    )  # under three words
+
+
 def test_parse_atom() -> None:
     total, rows = lit.parse_atom(ATOM)
     assert total == 2 and len(rows) == 2
@@ -852,3 +882,39 @@ def test_backup_refuses_without_room_or_destination(
     dest = tmp_path / "backup"  # created when its parent exists
     assert backup(camp, dest, min_free=2**62) == 1
     assert dest.is_dir() and list(dest.iterdir()) == []
+
+
+def test_lead_matches_journal_year_of_its_arxiv_title(
+    camp: lit.Campaign,
+) -> None:
+    """arXiv 2016, journal 2018, same first author: one candidate, so it matches; a closed duplicate
+    does not count, another surname does not match."""
+    p = camp.add_paper(
+        title="On the $\\eta$-inverted sphere",
+        authors=["Oliver Röndigs"],
+        year=2018,
+        depth=1,
+        via="v",
+    )
+    q = camp.add_paper(
+        title="On the eta inverted sphere!",
+        authors=["O. Rondigs"],
+        year=2018,
+        depth=1,
+        via="w",
+    )
+    assert p is not None
+    if q is not None and q["id"] != p["id"]:
+        q["state"], q["relevance_reason"] = "skipped", f"duplicate of {p['id']}"
+    lead = {
+        "id": "L9",
+        "title": "On the eta-inverted sphere",
+        "year": 2016,
+        "authors": ["Oliver Röndigs"],
+    }
+    out, amb = lit.match_leads(camp, [lead])
+    assert out == {"L9": (p["id"], "title")} and not amb
+    out, amb = lit.match_leads(camp, [{**lead, "authors": ["Someone Else"]}])
+    assert not out and "L9" in amb
+    out, amb = lit.match_leads(camp, [{**lead, "year": 2005}])
+    assert not out and "L9" in amb

@@ -161,10 +161,27 @@ def arxiv_query_for(name: str) -> str:
     return f'"{sur}, {given}"' if given else f'"{sur}"'
 
 
+GREEK = {
+    "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "ζ": "zeta",
+    "η": "eta", "θ": "theta", "κ": "kappa", "λ": "lambda", "μ": "mu", "ν": "nu", "ξ": "xi",
+    "π": "pi", "ρ": "rho", "σ": "sigma", "τ": "tau", "φ": "phi", "χ": "chi", "ψ": "psi",
+    "ω": "omega", "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Π": "Pi",
+    "Σ": "Sigma", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega",
+}  # fmt: skip
+_TEX_FONT = re.compile(
+    r"\\(?:mathbb|mathrm|mathcal|mathbf|mathit|mathsf|mathfrak|operatorname|text|textrm|textbf|textit|emph|bf|rm|it)\b\s*"
+)
+
+
 def title_key(title: str) -> str:
-    return " ".join(
-        re.sub(r"[^a-z0-9]+", " ", fold(title).lower().replace("$", "")).split()
-    )
+    """A title for matching: LaTeX and Unicode spellings of one title give one key, so arXiv's
+    `$\\mathbb{R}$-motivic $v_1$-periodic` matches a reference list's `R-motivic v1-periodic`, and
+    `$\\eta$`, `$η$` and `eta` agree."""
+    t = "".join(GREEK.get(ch, ch) for ch in title)
+    t = _TEX_FONT.sub("", t)
+    t = re.sub(r"\\([A-Za-z]+)", r" \1 ", t)  # \eta -> eta
+    t = re.sub(r"[$_^{}]", "", t)  # v_1 -> v1, A^1 -> A1, {R} -> R
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", fold(t).lower()).split())
 
 
 def paper_id_for(
@@ -662,6 +679,24 @@ def fetched_text(c: Campaign, p: dict[str, Any]) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
+def same_work(p: dict[str, Any], r: dict[str, Any]) -> bool:
+    """A journal title that extends the arXiv title (or the other way round), by the same first author:
+    'Smooth models of motivic spheres' and '... and the clutching construction'. At least three words in
+    common, on a word boundary."""
+    a, b = sorted(
+        (title_key(p.get("title") or ""), title_key(r.get("title") or "")),
+        key=len,
+    )
+    if len(a.split()) < 3 or not (b == a or b.startswith(a + " ")):
+        return False
+    pa, ra = p.get("authors") or [], r.get("authors") or []
+    if not pa or not ra:
+        return False
+    return (
+        fold(split_name(pa[0])[1]).lower() == fold(split_name(ra[0])[1]).lower()
+    )
+
+
 def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
     tp = text_path(c, p)
     if tp is not None and tp.exists():
@@ -674,7 +709,7 @@ def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
         hit = next(
             (r for r in rows if title_key(r["title"]) == title_key(p["title"])),
             None,
-        )
+        ) or next((r for r in rows if same_work(p, r)), None)
         if not hit:
             raise LookupError("no arXiv version found")
         old = p["id"]
@@ -1391,21 +1426,45 @@ def match_leads(
             continue
         tk = title_key(str(lead.get("title") or ""))
         ly = _year(lead.get("year"))
-        same, why = [], []
+        lsur = [
+            fold(split_name(str(x))[1]).lower()
+            for x in (lead.get("authors") or [])[:1]
+        ]
+        same, near, why = [], [], []
         for pid in by_title.get(tk, []) if tk else []:
             p = c.papers[pid]
+            if str(p.get("relevance_reason") or "").startswith("duplicate of "):
+                continue  # closed as a duplicate: its twin is the candidate
             pa, py = norm_arxiv(p.get("arxiv")), _year(p.get("year"))
+            psur = [
+                fold(split_name(x)[1]).lower()
+                for x in (p.get("authors") or [])[:1]
+            ]
             if a and pa and pa != a:
                 why.append(f"{pid} has arXiv {pa}, the lead {a}")
-            elif ly is None or py is None or ly != py:
-                why.append(f"{pid} is from {py}, the lead from {ly}")
-            else:
+            elif ly is not None and py is not None and ly == py:
                 same.append(pid)
+            elif (
+                ly is not None
+                and py is not None
+                and abs(ly - py) <= 5
+                and lsur
+                and lsur == psur
+            ):
+                near.append(
+                    pid
+                )  # arXiv year against journal year, same first author
+            else:
+                why.append(f"{pid} is from {py}, the lead from {ly}")
         if len(same) == 1:
             out[lid] = (same[0], "title")
-        elif same or why:
+        elif not same and len(near) == 1 and not why:
+            out[lid] = (near[0], "title")
+        elif same or near or why:
             amb[lid] = f"title {str(lead.get('title'))[:60]!r} matches " + (
-                ", ".join(sorted(same)) if same else "; ".join(why)
+                ", ".join(sorted(same or near))
+                if same or near
+                else "; ".join(why)
             )
     return out, amb
 
