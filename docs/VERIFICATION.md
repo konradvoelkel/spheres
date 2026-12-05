@@ -1283,3 +1283,20 @@ brackets in the $\mathbb{F}_2$-synthetic Adams spectral sequence; the atlas hold
 that a hidden 2-extension in IWX's Table 15 (stem 70) is incorrect (no atlas item holds it); Lemma 2.x and the
 6-cell complex of §2 (construction, no values); the $\mathbb{C}$-motivic remarks in §3 (statements about
 differentials and extensions, not groups).
+
+## Log, 2026-12-04 (Claude, classical unstable: Serre's thesis, 1951)
+
+Read in a JSTOR scan of the journal version (Annals 54, 1951), Chapter V: page images of pp. 494, 496–498, text of
+pp. 489–493.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Serre 1951 (journal) | Ch. V, no. 1 (pp. 489–490) | the spaces $X_n$, $T_n$: universal covers and loop spaces killing $\pi_1,\dots,\pi_n$; $\pi_i(X_n)=\pi_{i+n}(X)$ | note `serre_finiteness` |
+| Serre 1951 | Ch. V, Proposition 3 and its proof (p. 494) | $\pi_i(S^n)$ finite for $i>n$, $n$ odd; rationally the higher homotopy vanishes | note `serre_finiteness` |
+| Serre 1951 | Ch. V, Proposition 4 and the Example (pp. 496–497) | $m\ge3$ odd: $\pi_i(S^m)\otimes\mathbb{F}_p=0$ for $m<i<m+2p-3$, $=\mathbb{F}_p$ for $i=m+2p-3$; $\pi_6(S^3)\otimes\mathbb{F}_3=\mathbb{F}_3$, known to Steenrod (unpublished) | note `first_p_torsion` |
+| Serre 1951 | Ch. V, no. 6, Lemma 7, Corollaries 1–4 (pp. 497–498) | the Stiefel manifold $W_{2m-1}$ of unit tangent vectors; $\pi_i(S^m)$, $m$ even, finite except $\pi_{2m-1}(S^m)=\mathbb{Z}\oplus$ finite; $p$-components | note `serre_finiteness`, note `first_p_torsion` |
+| Serre 1951 | Ch. V, Proposition 5 (p. 498) | summary: finite except $\pi_{2n-1}(S^n)$, $n$ even; $p$-component of $\pi_i(S^n)$ ($n\ge3$) zero for $i<n+2p-3$, cyclic of order $p^k$, $k\ge1$, for $i=n+2p-3$ | both notes |
+
+Not entered as values: the paper determines no group $\pi_i(S^n)$ completely (only finiteness, the vanishing of
+$p$-components below stem $2p-3$ and a nonzero cyclic $p$-component in stem $2p-3$). Chapters I–IV (the spectral sequence
+itself, loop-space homology) and VI (Eilenberg–MacLane spaces) are not about the groups of spheres.

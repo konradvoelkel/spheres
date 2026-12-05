@@ -85,6 +85,9 @@
 - Burklund–Isaksen–Xu, *Classical stable homotopy groups of spheres via F₂-synthetic methods* (arXiv 2408.00987): the
   stable stems 82 and 83 determined (2-primary and integrally, superseding the open entries from Isaksen–Wang–Xu);
   their statement on the 70- and 71-stems added to the open entries, which stay open (not proved there).
+- Serre, *Homologie singulière des espaces fibrés. Applications* (Annals 1951, his thesis): the original source of the
+  finiteness of $\pi_i(S^n)$ (except $\pi_{4m-1}(S^{2m})$) and of "the prime $p$ first appears in stem $2p-3$", as two notes
+  on the classical atlases.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

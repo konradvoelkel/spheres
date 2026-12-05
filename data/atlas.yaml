@@ -1804,6 +1804,22 @@ references:
     year: 2024
     arxiv: '2408.00987'
     note: Read as arXiv v1 (2 Aug 2024, 21 pp.); page numbers are those of that version. No journal reference on arXiv. Determines the 2-primary stems 82 and 83 (Theorem 1.1) by showing that h_6 g + h_2 e_2 is a permanent cycle in the Adams spectral sequence, with F2-synthetic methods; also corrects the values of the 70- and 71-stems given by Isaksen–Wang–Xu (IsaksenWangXu2023), on the strength of announced machine computations.
+  - id: Serre1951
+    type: article
+    authors: [Jean-Pierre Serre]
+    title: Homologie singulière des espaces fibrés. Applications
+    year: 1951
+    venue: Annals of Mathematics (2)
+    volume: '54'
+    pages: 425–505
+    doi: 10.2307/1969485
+    note: >-
+      Serre's thesis. Read in a JSTOR scan of the journal version, Chapter V (pp. 489–499) on the page images of
+      pp. 494–498. Chapter V, no. 1 describes the method (killing homotopy groups by loop spaces and universal covers);
+      Proposition 3 (p. 494): $\pi_i(S^n)$ finite for $i>n$, $n$ odd; Proposition 4 and the Example after it
+      (pp. 496–497): for $m\ge3$ odd, $\pi_i(S^m)\otimes\mathbb{F}_p=0$ for $m<i<m+2p-3$ and $=\mathbb{F}_p$ for
+      $i=m+2p-3$; Lemma 7 and Corollaries 1–4 (pp. 497–498) for even spheres; Proposition 5 (p. 498) summarizes. No
+      group $\pi_i(S^n)$ is determined completely in this paper.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -8532,6 +8548,69 @@ notes:
         findings file of 1401.4728: $m=0$ is $\mathbb{Z}^2$, $m=7$ is $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$,
         $m=8$ is $(\mathbb{Z}/2)^7$). Their $\pi_m(\mathbb{S}_k)$ is the atlas's $\pi_{m,0}$. HKO Theorem 1 is stated for
         characteristic 0, which real closed fields have. The comparison with the atlas's items and window is the atlas's.
+  - id: serre_finiteness
+    kind: interpretation
+    title: Why almost every homotopy group of a sphere is finite
+    text: >-
+      In his thesis (1951) Serre proved that $\pi_i(S^n)$ is finite for $i>n$, with one exception: for $n$ even,
+      $\pi_{2n-1}(S^n)$ is $\mathbb{Z}$ plus a finite group. So the infinite groups of the table sit on the diagonal
+      $\pi_n(S^n)$ and at $\pi_{4m-1}(S^{2m})$, and every stable stem of positive degree is finite. His tool was the
+      spectral sequence of a fibration: kill the homotopy groups of a sphere one at a time by universal covers and loop
+      spaces, and compute the homology of each stage with coefficients in a field. With rational coefficients the higher
+      homotopy of an odd sphere vanishes; for $S^m$ with $m$ even he used the fibration of unit tangent vectors,
+      $S^{m-1}\to W_{2m-1}\to S^m$, whose total space has the homology of $S^{2m-1}$ up to a $\mathbb{Z}/2$.
+    about:
+      - {atlas: classical_unstable, target: {n: 2}, source: {i: 3}}
+      - {atlas: classical_unstable, target: {n: 4}, source: {i: 7}}
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 11}}
+      - {atlas: classical_unstable, target: {n: 8}, source: {i: 15}}
+      - {atlas: classical_unstable, target: {n: 10}, source: {i: 19}}
+      - {atlas: classical_unstable, target: {n: 12}, source: {i: 23}}
+      - {atlas: classical_unstable, target: {n: 14}, source: {i: 27}}
+      - {atlas: classical_unstable, target: {n: 16}, source: {i: 31}}
+      - {atlas: classical_unstable, target: {n: 18}, source: {i: 35}}
+      - {atlas: classical_unstable, target: {n: 20}, source: {i: 39}}
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, no. 1, Méthode générale (pp. 489–490): the spaces X_n, T_n'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 3 and its proof (p. 494): odd spheres'}
+      - {ref: Serre1951, locator: 'Ch. V, no. 6, Lemma 7 (p. 497) and Corollary 2 (p. 498): even spheres, the Stiefel manifold W_{2m−1}'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498): the summary'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page images of pp. 494–498 and in the text of pp. 489–491. "Every stable stem of positive degree is
+        finite" applies Proposition 5 in the stable range, the atlas's step; the homology of $W_{2m-1}$ is Stiefel's,
+        as quoted by Serre on p. 497.
+  - id: first_p_torsion
+    kind: numerology
+    title: A prime p first appears in stem 2p − 3
+    text: >-
+      Serre proved in 1951 that for $n\ge3$ the $p$-primary part of $\pi_{n+k}(S^n)$ is zero for $k<2p-3$, and cyclic and
+      nonzero for $k=2p-3$. So the prime 3 first appears in stem 3 ($\pi_6(S^3)=\mathbb{Z}/12$, $\pi^s_3=\mathbb{Z}/24$),
+      5 in stem 7 ($\pi^s_7=\mathbb{Z}/240$), 7 in stem 11 ($504=8\cdot9\cdot7$), 11 in stem 19 ($264=8\cdot3\cdot11$) and
+      13 in stem 23. These are the odd primes of the image of J: stem $2p-3$ is the stem $4n-1$ with $n=(p-1)/2$, the
+      first $n$ that $(p-1)/2$ divides. Serre noted that Steenrod already knew, unpublished, that 3 divides the order of
+      $\pi_6(S^3)$.
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 6}}
+      - {atlas: classical_stable, source: {k: 3}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+      - {atlas: classical_stable, source: {k: 19}}
+      - {atlas: classical_stable, source: {k: 23}}
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 4 and the Example after it (pp. 496–497): odd spheres; π_6(S^3) ⊗ F_3 = F_3, Steenrod unpublished'}
+      - {ref: Serre1951, locator: 'Ch. V, Corollary 4 and Proposition 5 (p. 498): all n ≥ 3, cyclic of order p^k, k ≥ 1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page images of pp. 496–498. The examples are the atlas's: the groups are those of Toda's tables and of
+        Isaksen–Wang–Xu's table (stem 23: a summand $\mathbb{Z}/13$), and the link to the image of J uses the rule of the
+        note on the image of J. Serre's statement is for the $p$-primary part, so it says nothing about the 2-part.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
