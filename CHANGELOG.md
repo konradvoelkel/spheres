@@ -33,6 +33,9 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   (stated 1963 with two cases proved; Quillen 1971), and a citation on the image-of-J table.
 - Adams, *On the groups J(X)—III* (Topology 1965): the reference and, in the history of the Adams conjecture, Theorem 1.1
   ($J'(X)=J''(X)$ for every finite complex, so the conjecture would determine $J(X)$).
+- Miller–Ravenel, *Mark Mahowald's work on the homotopy groups of spheres* (Contemp. Math. 146, 1993): an exposition
+  source for the image-of-J table (the 2-primary order $2^{\nu(k)+4}$ in stems $8k-1$, the splitting off of $\pi_*J$) and
+  for the note on Mahowald's family $\eta_j$.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

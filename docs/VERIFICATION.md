@@ -2375,3 +2375,20 @@ Read in Konrad's local PDF `J-III.pdf` (SHA-256 d02ff275a2122d11…), the journa
 
 Check made by the atlas: "so the conjecture would determine $J(X)$" combines Theorem 1.1 with J(X) I, p. 182 ($J'$ a
 lower bound for all $X$; $J''$ an upper bound where the conjecture holds, p. 183).
+
+## Log, 2026-12-05 (Claude, classical stable: Miller–Ravenel, Mark Mahowald's work on the homotopy groups of spheres)
+
+Read in Konrad's local scan `miller-ravenel.pdf` (SHA-256 be0ad0cdf3b637ca…), on the page images of all 30 pages. The scan
+is the authors' typescript in the Contemporary Mathematics style (header "Volume 00, 0000"), pages 1–30; the published
+version, Contemp. Math. 146 (1993) 1–30, doi 10.1090/conm/146/01212 (Crossref, lead L109), was not compared.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Miller–Ravenel (typescript) | §2, pp. 6–7 | Mahowald's class $\beta_{4k-1}$ in stem $8k-1$ has order $2^{\nu(k)+4}$, the 2-part of $16k$; Mahowald (Bull. AMS 1970) resolved the ambiguous factor 2 in the image of J, details by Davis–Mahowald (1989) | table `adams_image_of_j_stems_91_124` (citation, role exposition) |
+| Miller–Ravenel | §4.1, Figure 2 (pp. 11–12), p. 13 | $\pi_nJ$ at 2 for $n\le11$ ($\mathbb{Z}/8$, $\mathbb{Z}/16$, $\mathbb{Z}/2$, $(\mathbb{Z}/2)^2$, $\mathbb{Z}/2$, $\mathbb{Z}/8$ in $n=3,7,8,9,10,11$); the Adams conjecture gives $Q_0S^0=J\times C$, so $\pi_*J$ is a direct summand; Mahowald's classes are identified with $\pi_*J$ | same citation |
+| Miller–Ravenel | §3, pp. 9–10 | Mahowald's theorem: every $h_1h_j$ survives to a class $\eta_j\in\pi^s_{2^j}$; the construction via Brown–Gitler spectra | note `eta_j_family` (citation, paste) |
+| Miller–Ravenel | pp. 8, 19, 24–25 | Mahowald's Memoir conjecture on $[\iota_n,\beta_j]$; Mahowald invariant; BJM's theorem relating the Kervaire invariant to $j_*P$ | not entered (see notes.md) |
+
+Checks made by the atlas: $2^{\nu(k)+4}$ equals the 2-part of $m(4k)$ in the table's cells: stems 95, 103, 111, 119
+($k=12,13,14,15$) give $2^6,2^4,2^5,2^4$, as in the cells ($\mathbb{Z}/64$, $\mathbb{Z}/16$, $\mathbb{Z}/32$, $\mathbb{Z}/16$);
+Figure 2 agrees with the integral stems 3–11.

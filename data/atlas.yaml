@@ -2698,6 +2698,22 @@ references:
       pp. 193 and 218; the rest in the text only. Theorem 1.1: $J'(X)=J''(X)$ for every finite CW-complex $X$. §7 (pp. 218–222)
       is a heuristic discussion, explicitly not stated as theorems. The id leaves `Adams1965II` free for Part II (Topology
       3 (1965) 137–172).
+  - id: MillerRavenel1993
+    type: incollection
+    authors:
+      - Haynes R. Miller
+      - Douglas C. Ravenel
+    title: Mark Mahowald's work on the homotopy groups of spheres
+    year: 1993
+    venue: Contemporary Mathematics, American Mathematical Society
+    volume: '146'
+    pages: 1–30
+    doi: 10.1090/conm/146/01212
+    note: >-
+      Read in Konrad's local scan, on the page images of all 30 pages. The scan is the authors' typescript in the Contemporary
+      Mathematics style with placeholder header (Volume 00), pages numbered 1–30 like the published pages; the published
+      version was not compared; volume, pages and DOI are from Crossref (lead L109). A survey: the image of J, the EHP sequence,
+      Mahowald's Memoir (1967), the family $\eta_j$ (1977) and the image of J in the EHP sequence (1982).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9389,6 +9405,14 @@ tables:
           the Adams conjecture, stated here; Theorem 1.4 proves it over S^{2n} for bundles from K_C, which Part II turns into
           the upper bound on the image of J (p. 183); the upper bound J″(X) is proved there only for favourable X, among them
           S^m with m ≢ 0 mod 8 (p. 182)
+      - ref: MillerRavenel1993
+        locator: §2 (pp. 6–7), §4.1 (pp. 11–13)
+        role: exposition
+        note: >-
+          at 2, Mahowald's class β_{4k−1} in stem 8k − 1 has order 2^{ν(k)+4}, the 2-part of 16k (p. 7), and generates the
+          2-primary image of J there (Figure 2, p. 12; p. 13); the solution of the Adams conjecture splits Q_0S^0 = J × C,
+          so π_*J is a direct summand (p. 12); Mahowald (Bull. AMS 76, 1970) resolved the ambiguous factor 2 (pp. 6, 13),
+          details in Davis–Mahowald (Topology 28, 1989)
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -12976,6 +13000,7 @@ notes:
     citations:
       - {ref: Mahowald1977, locator: 'Theorems 1, 1'' and 2 and the paragraphs between them (p. 249)'}
       - {ref: LinWangXu2024, locator: 'proof of Corollary 1.5 (v2, p. 3): Mahowald proved that h_1h_j survives for j ≥ 3'}
+      - {ref: MillerRavenel1993, locator: '§3 (pp. 9–10): Mahowald''s theorem that every h_1h_j, j ≥ 3, survives to a class η_j ∈ π^s_{2^j}; an exposition of the construction'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
