@@ -2048,3 +2048,20 @@ its $\pi_{s,w}(S)$ is the atlas's $\pi_{s,w}(\mathbb{1})$; $\pi_{d,d}\cong K^{MW
 Read but not entered (see notes.md): Theorem 1.3 = Theorem 3.2 ($\pi_{*,*}S[\eta^{-1},\mu_9^{-1}]\to\pi_{*,*}KT$ onto, kernel $\pi_{*,*}KT$
 shifted by $(7,4)$, over $\mathbb{C}$), Lemma 2.9 ($\epsilon$, $\rho$ not nilpotent over $\mathbb{R}$), Propositions 2.3–2.6 (motivic power
 operations), Theorem 2.8's second bullet (conditional on an unproved unstable lift of $\mu_9$), Corollary 1.2(ii), (iii).
+
+## Log, 2026-12-05 (Claude, classical stable: Clausen, p-adic J-homomorphisms and a product formula)
+
+Read as arXiv 1110.5851v2 (28 Jan 2012, 42 pp., SHA-256 c3512835…2d97) on the page images of pp. 3 and 12–14; the
+rest searched in the extracted text only.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Clausen (arXiv 1110.5851v2) | Theorem 0.1 (p. 3) | for $k>0$, after completion at an odd prime $\ell$, every $J_{\mathbb{Q}_p}$ ($p\le\infty$) has the same image on $\pi_{4k}$, mapping isomorphically to $\pi_{4k-1}$ of the $E(1)$-local sphere | reference `Clausen2011` (note) |
+| Clausen v2 | §4.2, items 1–3 (p. 12) | for a generator $u$ of $\mathbb{Z}_\ell^\times$: $\pi_{2k-1}L_{K(1)}S\cong\mathbb{Z}_\ell/(u^k-1)$, $\pi_0\cong\mathbb{Z}_\ell$, other degrees zero (recalled as classical) | table `adams_image_of_j_stems_91_124` (citation) |
+| Clausen v2 | Definition 4.3, Theorem 4.4 (p. 13) | for $n>0$ the subgroup $\mathrm{Im}(J)_n\subseteq\pi_nS_{\hat\ell}$ maps isomorphically to $\pi_nL_{K(1)}S$; each $\mathrm{Im}(J_{\mathbb{Q}_p})_n$ equals it, except possibly $p=\ell$, $n$ even | table (citation, statement) |
+| Clausen v2 | after Theorem 4.4 and the proof, case $p=\infty$ (p. 14) | the statement about $J_{\mathbb{R}}$ is essentially classical (Adams); the proof is new, via Rezk's logarithm; $\mathrm{Im}(J_{\mathbb{R}})_n=\mathrm{Im}(J)_n$ | table (that $\mathrm{Im}(J)_n$ is the real image of J) |
+| Clausen v2 | §0.2 (p. 3) | the author withdraws a claim made at Oberwolfach (Sept. 2011) for degrees not divisible by four | reference note |
+
+Check made by the atlas: the composite $\mathrm{Im}(J)_n\to\pi_nS_{\hat\ell}\to\pi_nL_{K(1)}S$ is an isomorphism, so the
+$\ell$-part of the image of J is a direct summand; $\nu_\ell(u^{2s}-1)=1+\nu_\ell(2s)$ if $\ell-1\mid2s$ and $0$ otherwise,
+which is the odd part of Adams's $m(2s)$ (e.g. stem 107, $s=27$: $3^4$, $7$, $19$; the table has $\mathbb{Z}/81\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19$).

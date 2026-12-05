@@ -6,6 +6,9 @@
   integral group is the 2-completed one, so $\mu_9$ lifts uniquely; complex realization is nonzero on it), and the problem
   `motivic_nishida_nilpotence` on /open/ (Question 2.1; fails over $\mathbb{C}$ by $\eta$ and $\mu_9$, settled on the zero line by
   Zibrowius, linked to the failure of an unstable motivic Kahn–Priddy theorem at $p=2$).
+- Clausen, *p-adic J-homomorphisms and a product formula* (arXiv 1110.5851, 2011): a new reference, cited on Adams's
+  image-of-J table (stems 91–124) as a second proof of the odd-primary part (Theorem 4.4: the ℓ-completed image of J maps
+  isomorphically to the homotopy of the K(1)-local sphere). No values changed.
 
 ## 2026-12-05 — the η-periodic atlas
 

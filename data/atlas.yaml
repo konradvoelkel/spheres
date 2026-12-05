@@ -2434,6 +2434,19 @@ references:
       the appendix are not in v1, v2 and v3 were not compared. Its grading is the usual one, $S^{1,0}$ the simplicial
       circle and $S^{1,1}$ the punctured affine line (p. 2), so its $\pi_{s,w}(S)$ is the atlas's $\pi_{s,w}(\mathbb{1})$.
       Its $L_{S/p}S\simeq\operatorname{holim}S/p^n$ (p. 11, after Hu–Kriz–Ormsby) is the $p$-completed sphere.
+  - id: Clausen2011
+    type: preprint
+    authors: [Dustin Clausen]
+    title: p-adic J-homomorphisms and a product formula
+    year: 2011
+    arxiv: '1110.5851'
+    note: >-
+      Read as arXiv v2 (28 Jan 2012), page images of pp. 3 and 12–14; no journal version is known to the atlas.
+      Defines $J_{\mathbb{Q}_p}\colon K(\mathbb{Q}_p)_{\ge2}\to\mathrm{Pic}(\mathrm{Sp})$ for every prime $p$ besides the real
+      $J_{\mathbb{R}}$ (Theorem 0.1: after completion at an odd prime $\ell$ all have the same image on $\pi_{4k}$, isomorphic to
+      $\pi_{4k-1}L_{K(1)}S$; Theorem 0.2: their product over all $p\le\infty$ is canonically trivial, refining Hilbert
+      reciprocity). Its $\mathrm{Im}(J)_n\subseteq\pi_nS_{\hat\ell}$ (Definition 4.3) is the $\ell$-completed image of the real $J$.
+      The author withdraws, in §0.2, a claim made at Oberwolfach (September 2011) that the images vanish in degrees not divisible by 4.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -8206,19 +8219,20 @@ tables:
     regime: stable
     status: open_unknown
     statement: >-
-      For $91\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. For $k\equiv0\pmod 8$ the image of the stable $J$-homomorphism is a summand $\mathbb{Z}/2$; for $k\equiv1$ the image of $J$ and the element $\mu_k$ span a summand $(\mathbb{Z}/2)^2$; for $k\equiv2$, $\mu_k$ spans a summand $\mathbb{Z}/2$. For $k=4s-1$ the image of $J$ is cyclic: of order $m(2s)$, the denominator of $B_{2s}/4s$, and a direct summand when $k\equiv3\pmod 8$; of order $m(2s)$ or $2m(2s)$ when $k\equiv7\pmod 8$, where an invariant $e'_R$ maps $\pi^s_k$ onto $\mathbb{Z}/m(2s)$. Stems $k\equiv4,5,6\pmod 8$ get nothing ($\pi_k(SO)=0$). Each cell holds these bounds only; the $m(2s)$ are written in primary parts. The same theorems hold in every stem below 91, where the atlas has the full groups; they agree with all 84 known integral stems.
+      For $91\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. For $k\equiv0\pmod 8$ the image of the stable $J$-homomorphism is a summand $\mathbb{Z}/2$; for $k\equiv1$ the image of $J$ and the element $\mu_k$ span a summand $(\mathbb{Z}/2)^2$; for $k\equiv2$, $\mu_k$ spans a summand $\mathbb{Z}/2$. For $k=4s-1$ the image of $J$ is cyclic: of order $m(2s)$, the denominator of $B_{2s}/4s$, and a direct summand when $k\equiv3\pmod 8$; of order $m(2s)$ or $2m(2s)$ when $k\equiv7\pmod 8$, where an invariant $e'_R$ maps $\pi^s_k$ onto $\mathbb{Z}/m(2s)$. Stems $k\equiv4,5,6\pmod 8$ get nothing ($\pi_k(SO)=0$). Each cell holds these bounds only; the $m(2s)$ are written in primary parts. The same theorems hold in every stem below 91, where the atlas has the full groups; they agree with all 84 known integral stems. At an odd prime $\ell$ Clausen gives a second proof that the $\ell$-part of the image of $J$ maps isomorphically onto $\pi_k L_{K(1)}S$, through Rezk's $K(1)$-local logarithm; so it is a direct summand, cyclic of order $\ell^{1+\nu_\ell(2s)}$ in stem $4s-1$ when $\ell-1\mid 2s$, and zero otherwise.
     techniques:
       - {id: adams_conjecture, role: contributory}
     citations:
       - {ref: Adams1966, locator: Theorems 1.1–1.4 (pp. 21–22), note: 'the summands Z/2 and (Z/2)^2 for k ≡ 0, 1, 2 mod 8'}
       - {ref: Adams1966, locator: 'Theorems 1.5 and 1.6, and the definition of m(t) (p. 22)', note: the image of J for k = 4s − 1; m(2s) is the denominator of B_s/4s in the old indexing of Bernoulli numbers}
       - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)', note: 'the Adams conjecture, which makes the image of J in stems 8k−1 a direct summand of the stated order (Adams, J(X) I–IV)'}
+      - {ref: Clausen2011, locator: 'Theorem 4.4(1) (v2, p. 13); §4.2, item 2 (p. 12)', note: 'for an odd prime ℓ and n > 0 the ℓ-completed image of J maps isomorphically to π_n L_K(1)S = Z_ℓ/(u^k − 1) for n = 2k − 1 and 0 for n even; a new proof of the odd-primary part of Adams (p. 14)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        theorems read on the page images of pp. 21–22; the numbers m(2s) are the atlas's computation (denominators of B_{2s}/4s from exact Bernoulli numbers, checked against the von Staudt–Clausen formula 2^{3+ν_2(s)}·∏ p^{1+ν_p(2s)} over odd p with p − 1 | 2s); the open status of the groups is the atlas's
+        theorems read on the page images of pp. 21–22; the numbers m(2s) are the atlas's computation (denominators of B_{2s}/4s from exact Bernoulli numbers, checked against the von Staudt–Clausen formula 2^{3+ν_2(s)}·∏ p^{1+ν_p(2s)} over odd p with p − 1 | 2s); the open status of the groups is the atlas's; Clausen (arXiv 1110.5851v2) read on the page images of pp. 3 and 12–14 (claude-opus-5-5, 2026-12-05): the splitting (Im J)_ℓ → π_k S_ℓ → π_k L_K(1)S and the orders ℓ^{1+ν_ℓ(2s)} (ℓ-adic valuation of u^{2s} − 1 for a topological generator u of Z_ℓ^×) are the atlas's reading, and agree with the odd parts of m(2s)
     added: '2026-12-04'
     cells:
       - {source: {k: 91}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/47'], note: 'a direct summand: the image of J, cyclic of order m(46) = 1128 (Theorem 1.5)'}}}
