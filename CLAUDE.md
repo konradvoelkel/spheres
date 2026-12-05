@@ -1,4 +1,4 @@
-# Atlas of Spheres (repo `motivic-sphere-atlas`)
+# Atlas of Spheres, short "spheres" (repo `spheres`, named `motivic-sphere-atlas` until 2026-12-05)
 
 A family of curated, citeable atlases of homotopy groups of spheres, one per homotopy theory
 (motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,

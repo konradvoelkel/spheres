@@ -69,7 +69,7 @@ Made on 2026-12-04 in a throwaway clone of `~/files/work/server` on top of its c
   `DEPLOY_MODE=rebuild`, which drops `lean-audit.json` into `/srv/spheres/incoming` (admin-owned, 0755)
   and touches `incoming/rebuild`. Switching back off returns the docroot to `admin`.
 - **The clone**: the role only creates the empty `/srv/spheres/repo` (0750). The publisher clones
-  `git@github.com:konradvoelkel/motivic-sphere-atlas.git` (branch `main`) itself on its first start
+  `git@github.com:konradvoelkel/spheres.git` (branch `main`) itself on its first start
   (`ExecStartPre`), because only it can read the deploy key. Until the key is on GitHub that start fails;
   after 5 failures in 30 min the unit is `failed` and the watchdog reports it.
 - **Build environment of the publisher**: `UV_PYTHON_DOWNLOADS=never`, `UV_PYTHON_PREFERENCE=only-system`
@@ -113,9 +113,9 @@ steps and decisions.
 3. **GitHub deploy key** (after the first `make site` with the switch on): the run prints
    "Oeffentlicher Teil des Deploy-Keys …" (`ssh-ed25519 … spheres-publish@server`); also readable with
    `ssh <server> sudo cat /etc/spheres/deploy_key.pub`. Add it at
-   <https://github.com/konradvoelkel/motivic-sphere-atlas/settings/keys> → *Add deploy key*, title
+   <https://github.com/konradvoelkel/spheres/settings/keys> → *Add deploy key*, title
    `spheres-publish@server`, **tick "Allow write access"**. Or:
-   `gh repo deploy-key add deploy_key.pub --repo konradvoelkel/motivic-sphere-atlas --allow-write --title spheres-publish@server`.
+   `gh repo deploy-key add deploy_key.pub --repo konradvoelkel/spheres --allow-write --title spheres-publish@server`.
    The private key never leaves the server and is in no backup; after a rebuild of the machine a new one
    is generated and the old one is removed on GitHub.
 

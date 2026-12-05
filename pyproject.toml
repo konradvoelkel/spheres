@@ -1,5 +1,5 @@
 [project]
-name = "motivic-sphere-atlas"
+name = "spheres"
 version = "0.1.0"
 description = "Tooling for the Atlas of Spheres: validation, formatting, browser bundle, Lean stub sync"
 requires-python = ">=3.13,<3.14"

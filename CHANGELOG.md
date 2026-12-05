@@ -1,30 +1,12 @@
 # Changelog
 
-## 2026-12-05 (evening) — modelling: completed map rules, rationalized values, direct sums, unnamed exponent bounds, p-adic base
+## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka
 
-Approved by Konrad ("Atlas modelling: yes to all your suggestions").
-
-- One core, `coefficients.localize_nf`, brings an integral value to a completion at a prime, an inverted characteristic or a
-  rationalization; W068, transport and direct sums use it. It fixes a latent bug: an isomorphism rule with a localization
-  relabelled an integral value as localized without localizing it.
-- Map rules and implications after localization (SPEC §13.19): field `localization` on them; along an isomorphism after
-  2-completion a value arrives 2-completed ($\mathbb{Z}/24$ as $\mathbb{Z}/8$, marked ∧₂), never as an integral value;
-  W065 compares both sides completed; E081 for a misplaced one. `dugger_isaksen_iso`, `dugger_isaksen_inj` and the
-  implication of `motivic_stable_pi_3_2` now say `{kind: completion, at: 2}` instead of "after 2-completion"; the
-  Belmont–Guillou–Isaksen rules keep "after completion at 2 and η". Their Lean skip category is now `localized`.
-- Rationalized values (SPEC §13.20): `{kind: rationalization}`, the atom `Q`, E036 and E037, the mark ℚ, proved values in
-  the coefficients view ⊗ℚ. No data uses it yet.
-- Direct-sum rules (SPEC §2.4.2): `kind: direct_sum` with `summands`; a cell without a value gets the sum of its summands'
-  values, a cell with one is compared (W065, W066). New rule `hopf_splitting_s4_s8` (Mimura–Toda, Theorem 6.5):
-  $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$ for $n=4,8$; it agrees with all 33 cells it can check and
-  fills 12 cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed.
-- Exponent rules with an unnamed bound (SPEC §2.4.1): `exponent: {bound: unnamed, depends_on: [...]}`, E056 for a free,
-  $p$-adic or rational summand. The note `uniform_torsion_bound_motivic_stems` (Ananyevskiy–Elmanto–Röndigs–Yakerson,
-  Theorem A.2) became the rule `aery_uniform_torsion_bound`.
-- Base `p_adic_field` on the motivic stable atlas, requirement `residue_char_odd` (SPEC §13.18); no values of its own yet.
-- Asok–Bachmann–Hopkins: `abh_first_stem_punctured` and `abh_first_stem_s3` restricted to $j\geq d-3$ resp. $r\geq d-3$,
-  where Theorem 7.2.2(3) makes the right map onto, as `abh_first_stem_suspended` already was. 15 cells lost their only
-  value and are open; 4 cells now show only the Asok–Wickelgren–Williams conjecture.
+- Konrad: the project is "Atlas of Spheres", short "spheres". The GitHub repository `konradvoelkel/motivic-sphere-atlas`
+  is renamed to `konradvoelkel/spheres` (still private; GitHub redirects the old URL); the Python and npm package
+  names follow (`spheres`, `spheres-web`).
+- Plain-text titles (drawer, maps page, aria labels) render $\tau$, $\eta$, $\leq$ and $\frac{a}{b}$; the drawer of
+  $\pi^s_3$ said "the -local region".
 - Barratt–Jones–Mahowald, *Relations amongst Toda brackets and the Kervaire invariant in dimension 62* (J. London Math.
   Soc. 1984): the original construction of $\theta_5\in\pi^s_{62}$ (Theorem 2.1) on the $\theta_5$ entry and in the
   history of the Kervaire invariant problem; second sources, with their original attributions (Mahowald–Tangora 1967,
@@ -59,6 +41,32 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   $Z_{16}$ against Araki–Iriye's $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$.
 - Gheorghe–Isaksen, *The structure of motivic homotopy groups* (Bol. Soc. Mat. Mex., arXiv 1505.01476v1), over ℂ and after 2-completion: complex realization is an isomorphism on the whole τ-local region $w\leq\frac12s+1$ (map rule `gheorghe_isaksen_tau_local_betti`; it fills the motivic stable grid over ℂ with the 2-complete classical stems: 175 open cells in the old window, and the window widens to $m\leq64$), inverting η changes nothing above $w=\frac35s+1$ (map rule `gheorghe_isaksen_eta_local`, the first on η-periodization), and there is no homotopy in negative stems (vanishing rule `gheorghe_isaksen_negative_stems`).
 - Gheorghe–Isaksen–Krause–Ricka, *C-motivic modular forms* (arXiv 1810.11050v1): Lemma 6.1 (Betti realization in non-positive weight over ℂ, 2-complete) as a second source on `gheorghe_isaksen_tau_local_betti`.
+
+## 2026-12-05 (evening) — modelling: completed map rules, rationalized values, direct sums, unnamed exponent bounds, p-adic base
+
+Approved by Konrad ("Atlas modelling: yes to all your suggestions").
+
+- One core, `coefficients.localize_nf`, brings an integral value to a completion at a prime, an inverted characteristic or a
+  rationalization; W068, transport and direct sums use it. It fixes a latent bug: an isomorphism rule with a localization
+  relabelled an integral value as localized without localizing it.
+- Map rules and implications after localization (SPEC §13.19): field `localization` on them; along an isomorphism after
+  2-completion a value arrives 2-completed ($\mathbb{Z}/24$ as $\mathbb{Z}/8$, marked ∧₂), never as an integral value;
+  W065 compares both sides completed; E081 for a misplaced one. `dugger_isaksen_iso`, `dugger_isaksen_inj` and the
+  implication of `motivic_stable_pi_3_2` now say `{kind: completion, at: 2}` instead of "after 2-completion"; the
+  Belmont–Guillou–Isaksen rules keep "after completion at 2 and η". Their Lean skip category is now `localized`.
+- Rationalized values (SPEC §13.20): `{kind: rationalization}`, the atom `Q`, E036 and E037, the mark ℚ, proved values in
+  the coefficients view ⊗ℚ. No data uses it yet.
+- Direct-sum rules (SPEC §2.4.2): `kind: direct_sum` with `summands`; a cell without a value gets the sum of its summands'
+  values, a cell with one is compared (W065, W066). New rule `hopf_splitting_s4_s8` (Mimura–Toda, Theorem 6.5):
+  $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$ for $n=4,8$; it agrees with all 33 cells it can check and
+  fills 12 cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed.
+- Exponent rules with an unnamed bound (SPEC §2.4.1): `exponent: {bound: unnamed, depends_on: [...]}`, E056 for a free,
+  $p$-adic or rational summand. The note `uniform_torsion_bound_motivic_stems` (Ananyevskiy–Elmanto–Röndigs–Yakerson,
+  Theorem A.2) became the rule `aery_uniform_torsion_bound`.
+- Base `p_adic_field` on the motivic stable atlas, requirement `residue_char_odd` (SPEC §13.18); no values of its own yet.
+- Asok–Bachmann–Hopkins: `abh_first_stem_punctured` and `abh_first_stem_s3` restricted to $j\geq d-3$ resp. $r\geq d-3$,
+  where Theorem 7.2.2(3) makes the right map onto, as `abh_first_stem_suspended` already was. 15 cells lost their only
+  value and are open; 4 cells now show only the Asok–Wickelgren–Williams conjecture.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

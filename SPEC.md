@@ -746,7 +746,7 @@ Wilson–Østvær), more bases and stems.
   before marking `citation_checked`; what cannot be confirmed stays `unverified` with a reason.
   `expert_reviewed` is Konrad's.
 - **[Q3] Web stack:** static, no framework, KaTeX at build time, one vanilla ES module.
-- **[Q4] Repository:** private GitHub repo `konradvoelkel/motivic-sphere-atlas`; code MIT, data
+- **[Q4] Repository:** private GitHub repo `konradvoelkel/spheres` (named `motivic-sphere-atlas` until 2026-12-05); code MIT, data
   CC BY 4.0; staging with `noindex` until a pre-publication audit.
 
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
