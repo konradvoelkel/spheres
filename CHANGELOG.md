@@ -139,6 +139,8 @@
   at 3; where the table gives two cases, the one Toda says holds ($\alpha_1\beta_1^3=0$).
 - Cohen, Moore and Neisendorfer, *Torsion in homotopy groups* and *The double suspension and exponents of the homotopy groups of
   spheres* (Ann. of Math. 109, 110, 1979): two references and a note on the exponent $p^n$ of $S^{2n+1}$ for $p>3$.
+- Neisendorfer, *3-primary exponents* (Math. Proc. Camb. Phil. Soc. 90, 1981): reference and a note on the exponent $3^n$ of
+  $S^{2n+1}$, with the cells where 3, 9 and 27 are reached.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

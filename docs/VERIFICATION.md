@@ -1663,3 +1663,18 @@ has an element of order above $p^m$; the bound is reached at $p=5$ in $\pi_{10}(
 Not entered: the Moore-space results (exponents of $P^n(p^r)$, product decompositions of $\Omega P^{2n+1}(p^r)$, Theorems
 1.1–1.8 of the first paper; Corollaries 1.5, 1.6 and §§2–5 of the second: multiplicative exponents, $C(n)$), which are about
 other spaces.
+
+## Log, 2026-12-04 (Claude, 3-primary exponents: Neisendorfer 1981)
+
+Read on the publisher's scan (Math. Proc. Camb. Phil. Soc. 90 (1981) 63–83), page images of pp. 63 and 71.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Neisendorfer 1981 | Introduction (p. 63) | $3^n$ annihilates the 3-primary component of $\pi_*(S^{2n+1})$; the methods of Cohen–Moore–Neisendorfer extended to $p=3$, where Samelson products in mod 3 homotopy fail the Jacobi identity | note `three_primary_exponents` |
+| same | §4, Theorem 4-1, Corollaries 4-2, 4-3 (p. 71) | $\pi\Sigma^2\simeq p$, $\Sigma^2\pi\simeq\Omega^2p$; kernel and cokernel of $\Sigma^2_*$ annihilated by $p$; for $p$ odd the $p$-primary component of $\pi_*(S^{2n+1})$ is annihilated by $p^n$; the case $n=1$ first by Selick | same |
+
+The atlas's own check: no 3-primary cell on a row $S^{2m+1}$ has an element of order above $3^m$; the maxima 3, 9, 27 on
+$S^3$, $S^5$, $S^7$ are reached in $\pi_6(S^3)$, $\pi_{16}(S^5)$, $\pi_{42}(S^7)$ (A-41).
+
+Not entered: §§1–3, 5–6 (Samelson products, higher torsion in Moore spaces, decompositions of loop spaces, Bockstein
+formulas) and Theorem 4-4 (null-homotopic power maps of $\Omega^{2n}S^{2n+1}\langle2n+1\rangle$ and $C(n)$): not cells.
