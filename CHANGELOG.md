@@ -17,6 +17,7 @@
   as a synthetic, constructive second proof of π_{n+1}(S^n) ≅ Z/2 (n ≥ 3), of the connectivity of spheres, of the Hopf
   isomorphism π_i(S^2) ≅ π_i(S^3) and of the Freudenthal suspension theorem. No values changed.
 - The literature campaign reads works without an arXiv version from Konrad's local library: `lit.py start ID --pdf PATH` (the PDF copied into the cache under its hash, `source_version: local:FILE (sha256 …)`); first use: James, *Reduced product spaces* (1955).
+- `scripts/frontier.py` ranks the cells without a known value for a systematic literature search (Konrad: are they unknown, or only not yet found?): 6859 cells of the display windows, one row per cell with the bases where it is unknown, ranked by known neighbours, values carried by maps from other atlases, recorded bounds, size and base; 447 cells are `derivable` (an isomorphism from another atlas carries a proved value). Searches go to a local, gitignored record; "not found" means not found by our search on that date.
 
 ## 2026-12-05 — the η-periodic atlas
 
