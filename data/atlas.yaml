@@ -2683,6 +2683,21 @@ references:
       181–184; the rest in the text only. Conjecture 1.2 (p. 183) is the Adams conjecture; Theorems 1.3 and 1.4 prove it
       for combinations of $O(1)$- and $O(2)$-bundles and over $S^{2n}$ for bundles in the image of $K_C\to K_R$. Parts II–IV:
       Topology 3 (1965) 137–172 and 193–222, Topology 5 (1966) 21–71 (`Adams1966`).
+  - id: Adams1965III
+    type: article
+    authors:
+      - J. F. Adams
+    title: On the groups $J(X)$—III
+    year: 1965
+    venue: Topology
+    volume: '3'
+    pages: 193–222
+    doi: 10.1016/0040-9383(65)90054-6
+    note: >-
+      Received 25 November 1963. Read in Konrad's local copy of the journal version (Elsevier PDF) on the page images of
+      pp. 193 and 218; the rest in the text only. Theorem 1.1: $J'(X)=J''(X)$ for every finite CW-complex $X$. §7 (pp. 218–222)
+      is a heuristic discussion, explicitly not stated as theorems. The id leaves `Adams1965II` free for Part II (Topology
+      3 (1965) 137–172).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -13248,6 +13263,7 @@ problems:
       $8k-1$ is a direct summand of the order predicted by the Bernoulli denominators.
     history:
       - {date: 1963, event: 'stated; proved for combinations of O(1)- and O(2)-bundles and over S^{2n} for bundles from K_C', ref: Adams1963, locator: 'Conjecture 1.2, Theorems 1.3 and 1.4 (p. 183)'}
+      - {date: 1965, event: 'the lower bound J′(X) equals the conjectured upper bound J″(X) for every finite CW-complex X, so the conjecture would determine J(X)', ref: Adams1965III, locator: 'Theorem 1.1 and the paragraph before it (p. 193)'}
       - {date: 1971, event: proved for real vector bundles over finite complexes, ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
     about:
       - {atlas: classical_stable}

@@ -31,6 +31,8 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   Barratt–Mahowald–Tangora 1970, Tangora 1970), for the 2-primary stems 30, 41 and 45.
 - Adams, *On the groups J(X)—I* (Topology 1963): the Adams conjecture as an open-problems entry with its history
   (stated 1963 with two cases proved; Quillen 1971), and a citation on the image-of-J table.
+- Adams, *On the groups J(X)—III* (Topology 1965): the reference and, in the history of the Adams conjecture, Theorem 1.1
+  ($J'(X)=J''(X)$ for every finite complex, so the conjecture would determine $J(X)$).
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

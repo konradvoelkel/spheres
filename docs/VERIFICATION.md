@@ -2362,3 +2362,16 @@ Read in Konrad's local PDF `1-s2.0-0040938363900016-main.pdf` (SHA-256 07aa3fdd3
 
 Not read anew: Quillen 1971, Theorem 1.1 (history line 1971), as read earlier for the reference `Quillen1971`. The last
 sentence of the problem's statement restates the table `adams_image_of_j_stems_91_124` (Adams 1966, Quillen 1971).
+
+## Log, 2026-12-05 (Claude, classical stable: Adams, On the groups J(X)—III)
+
+Read in Konrad's local PDF `J-III.pdf` (SHA-256 d02ff275a2122d11…), the journal version: Topology 3 (1965) 193–222
+(received 25 November 1963), on the page images of pp. 193 and 218; the rest in the extracted text only.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Adams, J(X) III (journal) | §1, Theorem 1.1 and the paragraph before it (p. 193) | $J'(X)$ is a lower bound, $J''(X)$ conjecturally an upper bound for $J(X)$; Theorem 1.1: $J'(X)=J''(X)$ for every finite CW-complex $X$ (the subgroups $V(X)=W(X)$) | problem `adams_conjecture_problem` (history 1965) |
+| Adams, J(X) III | §1 (p. 193), §7 (p. 218) | announces for Part IV that the image of the stable J-homomorphism in stem $8m+3$ is a direct summand; §7 is a heuristic generalisation, explicitly not theorems | not entered (Part IV, `Adams1966`, is already cited for the summand) |
+
+Check made by the atlas: "so the conjecture would determine $J(X)$" combines Theorem 1.1 with J(X) I, p. 182 ($J'$ a
+lower bound for all $X$; $J''$ an upper bound where the conjecture holds, p. 183).
