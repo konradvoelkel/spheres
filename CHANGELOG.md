@@ -25,6 +25,10 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 - Asok–Bachmann–Hopkins: `abh_first_stem_punctured` and `abh_first_stem_s3` restricted to $j\geq d-3$ resp. $r\geq d-3$,
   where Theorem 7.2.2(3) makes the right map onto, as `abh_first_stem_suspended` already was. 15 cells lost their only
   value and are open; 4 cells now show only the Asok–Wickelgren–Williams conjecture.
+- Barratt–Jones–Mahowald, *Relations amongst Toda brackets and the Kervaire invariant in dimension 62* (J. London Math.
+  Soc. 1984): the original construction of $\theta_5\in\pi^s_{62}$ (Theorem 2.1) on the $\theta_5$ entry and in the
+  history of the Kervaire invariant problem; second sources, with their original attributions (Mahowald–Tangora 1967,
+  Barratt–Mahowald–Tangora 1970, Tangora 1970), for the 2-primary stems 30, 41 and 45.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

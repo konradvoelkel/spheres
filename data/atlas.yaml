@@ -2627,6 +2627,47 @@ references:
       23 and 120 likely coincide with those of BBQ; as printed the two sentences disagree about 120, and
       BBQ's Theorem 1 has 23 and 95 (and 119, not 120) among its classes, so the second "120" is probably meant
       to be 95. Corollary 1.5 agrees that BBQ had nothing in 120 mod 192.
+  - id: BarrattJonesMahowald1984
+    type: article
+    authors:
+      - M. G. Barratt
+      - J. D. S. Jones
+      - M. E. Mahowald
+    title: Relations amongst Toda brackets and the Kervaire invariant in dimension 62
+    year: 1984
+    venue: Journal of the London Mathematical Society (2)
+    volume: '30'
+    pages: 533–550
+    doi: 10.1112/jlms/s2-30.3.533
+    note: >-
+      Received 19 November 1982, revised 8 December 1983 and 27 February 1984. Read in Konrad's local copy of the journal
+      version (Wiley Online Library PDF) on the page images of pp. 533–538 and 540–545. Theorem 2.1 constructs $\theta_5\in\pi^s_{62}$,
+      detected by the secondary operation $\phi_{5,5}$; §3 discusses the 2-primary stems 45–47. The appendix (a vanishing
+      theorem for Toda brackets $\langle\alpha,\beta,\alpha\rangle$) was read in the text only.
+  - id: MahowaldTangora1967
+    type: article
+    authors:
+      - M. E. Mahowald
+      - M. C. Tangora
+    title: Some differentials in the Adams spectral sequence
+    year: 1967
+    venue: Topology
+    volume: '6'
+    pages: 349–369
+    note: >-
+      Not read: the record is taken from the reference lists of Barratt–Jones–Mahowald 1984 (ref. [13]) and Miller–Ravenel
+      1993 (ref. [59]), which agree.
+  - id: Tangora1970Extensions
+    type: incollection
+    authors:
+      - M. C. Tangora
+    title: Some extension questions in the Adams spectral sequence
+    year: 1970
+    venue: >-
+      Proceedings of the Advanced Study Institute on Algebraic Topology, Aarhus, August 1970, Vol. III (Aarhus University)
+    note: >-
+      Not read: the record is taken from the reference list of Barratt–Jones–Mahowald 1984 (ref. [21]), who attribute to
+      its part 2 the 2-primary group $\pi^s_{45}$ and several products in stems 45–49.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -8275,51 +8316,144 @@ tables:
   - id: ravenel_stable_stems_34_45_two_primary
     atlas: classical_stable
     title: 2-primary stable stems 34 to 45, after Ravenel
-    base: {id: two_primary}
+    base:
+      id: two_primary
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
     statement: >-
-      **2-primary components.** The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $34\le k\le45$,
-      $k\neq40$. Ravenel's Table A3.3 lists the 2-component of $\pi^s_k$ for $k\le45$ without the $v_1$-periodic
-      summands (the image of $J$ and the $\mu$-family), which he lists separately on p. 366: $\mathbb{Z}/2^{m+4}$ in
-      stem $8t-1$ for $t$ an odd multiple of $2^m$, $\mathbb{Z}/2$ in stems $\equiv0,2$, $(\mathbb{Z}/2)^2$ in stems
-      $\equiv1$ and $\mathbb{Z}/8$ in stems $\equiv3 \bmod 8$ (for $k>7$). Each value here is the table's group plus
-      these summands; the sum is the atlas's step. Stem 43 is absent from the table and has only its $v_1$-periodic
-      summand. Stem 40 is left out: Ravenel's group there has order $2^7$, Isaksen–Wang–Xu's Table 1 gives $2^6$.
+      **2-primary components.** The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $34\le k\le45$, $k\neq40$.
+      Ravenel's Table A3.3 lists the 2-component of $\pi^s_k$ for $k\le45$ without the $v_1$-periodic summands (the image
+      of $J$ and the $\mu$-family), which he lists separately on p. 366: $\mathbb{Z}/2^{m+4}$ in stem $8t-1$ for $t$ an
+      odd multiple of $2^m$, $\mathbb{Z}/2$ in stems $\equiv0,2$, $(\mathbb{Z}/2)^2$ in stems $\equiv1$ and $\mathbb{Z}/8$
+      in stems $\equiv3 \bmod 8$ (for $k>7$). Each value here is the table's group plus these summands; the sum is the atlas's
+      step. Stem 43 is absent from the table and has only its $v_1$-periodic summand. Stem 40 is left out: Ravenel's group
+      there has order $2^7$, Isaksen–Wang–Xu's Table 1 gives $2^6$.
     sketch: >-
-      Adams spectral sequence at the prime 2, with the names of Tangora's thesis; Ravenel adds the Adams–Novikov
-      names. The 2-primary parts of the integral stems of Isaksen–Wang–Xu agree in every stem entered here.
+      Adams spectral sequence at the prime 2, with the names of Tangora's thesis; Ravenel adds the Adams–Novikov names.
+      The 2-primary parts of the integral stems of Isaksen–Wang–Xu agree in every stem entered here.
     techniques:
-      - {id: adams_spectral_sequence, role: primary}
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', note: 'transcribed from here, read on the page images; the group column writes ⊗ for ⊕ in stems 23 and 34 (the elements listed show a direct sum)'}
-      - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the list of omitted v₁-periodic summands', note: 'added to each stem by the atlas'}
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, columns 1 and 3 (v1, pp. 3–4)', note: 'later confirmation: the 2-primary components agree in all stems entered here'}
-      - {ref: Kochman1990, locator: 'Appendix 1 (p. 295)', note: 'independent confirmation (computer-assisted, Atiyah–Hirzebruch spectral sequence for BP): the same 2-primary groups in stems 34–39 and 41–45; in stem 40 Kochman, like Ravenel, has order 2⁷'}
-      - {ref: BarrattMahowaldTangora1970, locator: null, note: 'original computation through stem 45 with Mahowald–Tangora (Topology 6, 1967) as corrected by Bruner (Topology 23, 1984), as attributed by Kochman, §1.1 (p. 1); not read'}
+      - ref: Ravenel2003
+        locator: Appendix 3, Table A3.3 (pp. 366–368)
+        note: >-
+          transcribed from here, read on the page images; the group column writes ⊗ for ⊕ in stems 23 and 34 (the elements
+          listed show a direct sum)
+      - ref: Ravenel2003
+        locator: Appendix 3, p. 366, the list of omitted v₁-periodic summands
+        note: added to each stem by the atlas
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, columns 1 and 3 (v1, pp. 3–4)
+        note: 'later confirmation: the 2-primary components agree in all stems entered here'
+      - ref: Kochman1990
+        locator: Appendix 1 (p. 295)
+        note: >-
+          independent confirmation (computer-assisted, Atiyah–Hirzebruch spectral sequence for BP): the same 2-primary groups
+          in stems 34–39 and 41–45; in stem 40 Kochman, like Ravenel, has order 2⁷
+      - ref: BarrattMahowaldTangora1970
+        locator: null
+        note: >-
+          original computation through stem 45 with Mahowald–Tangora (Topology 6, 1967) as corrected by Bruner (Topology 23,
+          1984), as attributed by Kochman, §1.1 (p. 1); not read
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Table A3.3 and the list on p. 366 read on the rendered pages; the sums and the comparison with
-        Isaksen–Wang–Xu (Table 1 read on the page image of arXiv 2001.04247v1, p. 4) are the atlas's. Kochman's
-        Appendix 1 and his attribution on p. 1 read on the page images of the printed book (A-32).
+        Table A3.3 and the list on p. 366 read on the rendered pages; the sums and the comparison with Isaksen–Wang–Xu (Table
+        1 read on the page image of arXiv 2001.04247v1, p. 4) are the atlas's. Kochman's Appendix 1 and his attribution
+        on p. 1 read on the page images of the printed book (A-32).
     added: '2026-12-04'
     cells:
-      - {source: {k: 34}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}, note: '2-primary component. Table A3.3: Z/4 ⊕ (Z/2)² (printed with ⊗); plus Z/2 (stem ≡ 2 mod 8)'}
-      - {source: {k: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, note: '2-primary component. Table A3.3: (Z/2)²; plus Z/8 (stem ≡ 3 mod 8)'}
-      - {source: {k: 36}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component. Table A3.3: Z/2 (t); no v₁-periodic summand'}
-      - {source: {k: 37}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component. Table A3.3: (Z/2)²; no v₁-periodic summand'}
-      - {source: {k: 38}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}, note: '2-primary component. Table A3.3: Z/4 ⊕ Z/2; no v₁-periodic summand'}
-      - {source: {k: 39}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}, note: '2-primary component. Table A3.3: (Z/2)⁵; plus Z/16 (stem 8·5 − 1, image of J)'}
-      - {source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: '2-primary component. Table A3.3: (Z/2)³; plus (Z/2)² (stem ≡ 1 mod 8)'}
-      - {source: {k: 42}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-primary component. Table A3.3: Z/8 ⊕ Z/2; plus Z/2 (stem ≡ 2 mod 8)'}
-      - {source: {k: 43}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component. Not in Table A3.3; Z/8 (stem ≡ 3 mod 8)'}
-      - {source: {k: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component. Table A3.3: Z/8 (g₂); no v₁-periodic summand'}
-      - {source: {k: 45}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/16 + (Z/2)^3'}, note: '2-primary component. Table A3.3: Z/16 ⊕ (Z/2)³; no v₁-periodic summand'}
+      - source:
+          k: 34
+        value:
+          latex: \mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}
+          plain: Z/4 + (Z/2)^3
+        note: '2-primary component. Table A3.3: Z/4 ⊕ (Z/2)² (printed with ⊗); plus Z/2 (stem ≡ 2 mod 8)'
+      - source:
+          k: 35
+        value:
+          latex: (\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8
+          plain: (Z/2)^2 + Z/8
+        note: '2-primary component. Table A3.3: (Z/2)²; plus Z/8 (stem ≡ 3 mod 8)'
+      - source:
+          k: 36
+        value:
+          latex: \mathbb{Z}/2
+          plain: Z/2
+        note: '2-primary component. Table A3.3: Z/2 (t); no v₁-periodic summand'
+      - source:
+          k: 37
+        value:
+          latex: (\mathbb{Z}/2)^{2}
+          plain: (Z/2)^2
+        note: '2-primary component. Table A3.3: (Z/2)²; no v₁-periodic summand'
+      - source:
+          k: 38
+        value:
+          latex: \mathbb{Z}/4\oplus\mathbb{Z}/2
+          plain: Z/4 + Z/2
+        note: '2-primary component. Table A3.3: Z/4 ⊕ Z/2; no v₁-periodic summand'
+      - source:
+          k: 39
+        value:
+          latex: (\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16
+          plain: (Z/2)^5 + Z/16
+        note: '2-primary component. Table A3.3: (Z/2)⁵; plus Z/16 (stem 8·5 − 1, image of J)'
+      - source:
+          k: 41
+        value:
+          latex: (\mathbb{Z}/2)^{5}
+          plain: (Z/2)^5
+        note: '2-primary component. Table A3.3: (Z/2)³; plus (Z/2)² (stem ≡ 1 mod 8)'
+        citations:
+          - ref: BarrattJonesMahowald1984
+            locator: proof of Lemma 2.4(i), the parenthetical N.B. (p. 544)
+            note: >-
+              π_41 = (Z/2)^5 (2-primary), by the corrections of Barratt–Mahowald–Tangora (ref. [3]) to Mahowald–Tangora (ref.
+              [13]); read on the page image
+          - ref: BarrattMahowaldTangora1970
+            locator: as cited by Barratt–Jones–Mahowald 1984, p. 544 (ref. [3])
+            role: original
+            second_hand: true
+      - source:
+          k: 42
+        value:
+          latex: \mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}
+          plain: Z/8 + (Z/2)^2
+        note: '2-primary component. Table A3.3: Z/8 ⊕ Z/2; plus Z/2 (stem ≡ 2 mod 8)'
+      - source:
+          k: 43
+        value:
+          latex: \mathbb{Z}/8
+          plain: Z/8
+        note: 2-primary component. Not in Table A3.3; Z/8 (stem ≡ 3 mod 8)
+      - source:
+          k: 44
+        value:
+          latex: \mathbb{Z}/8
+          plain: Z/8
+        note: '2-primary component. Table A3.3: Z/8 (g₂); no v₁-periodic summand'
+      - source:
+          k: 45
+        value:
+          latex: \mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}
+          plain: Z/16 + (Z/2)^3
+        note: '2-primary component. Table A3.3: Z/16 ⊕ (Z/2)³; no v₁-periodic summand'
+        citations:
+          - ref: BarrattJonesMahowald1984
+            locator: Theorem 3.3(ii) (p. 542)
+            note: >-
+              π_45 = Z/16 ⊕ Z/2 ⊕ Z/2 ⊕ Z/2 (2-primary), with generators of orders 16, 2, 2, 2 in 3.3(iii); (i) and (ii) are
+              attributed to part 2 of Tangora (ref. [21]); read on the page image
+          - ref: Tangora1970Extensions
+            locator: part 2, as cited by Barratt–Jones–Mahowald 1984, Theorem 3.3 (p. 542)
+            role: original
+            second_hand: true
   - id: ravenel_three_primary_stems_91_106
     atlas: classical_stable
     title: 3-primary stable stems 91 to 106, after Ravenel
@@ -10784,30 +10918,53 @@ entries:
   - id: classical_stable_pi_30_two_primary
     atlas: classical_stable
     title: The 30-stem at the prime 2
-    source: {k: 30}
-    base: {id: two_primary}
+    source:
+      k: 30
+    base:
+      id: two_primary
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
     value:
-      latex: '\mathbb{Z}/2'
+      latex: \mathbb{Z}/2
       plain: Z/2
-      generators: [latex: '\theta_4']
+      generators:
+        - latex: \theta_4
     statement: >-
-      At the prime 2, $\pi^s_{30}$ is $\mathbb{Z}/2$, generated by the Kervaire invariant class $\theta_4$
-      (Barratt–Mahowald–Tangora). At the prime 3 the cokernel of $J$ in dimension 30 is $\mathbb{Z}/3$ (May), so $S^{30}$
-      has no unique smooth structure.
-    techniques: [{id: adams_spectral_sequence, role: primary}]
+      At the prime 2, $\pi^s_{30}$ is $\mathbb{Z}/2$, generated by the Kervaire invariant class $\theta_4$ (Barratt–Mahowald–Tangora).
+      At the prime 3 the cokernel of $J$ in dimension 30 is $\mathbb{Z}/3$ (May), so $S^{30}$ has no unique smooth structure.
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: WangXu2017, locator: 'proof of Corollary 1.15 (v4, p. 5)', note: 'quoting Barratt–Mahowald–Tangora (Topology 9, 1970, reference [9]) and May (thesis, 1964, reference [34]); the originals were not read'}
-      - {ref: Browder1969, locator: 'Theorem 7.1 and its Corollary (p. 178)', note: 'a framed 30-manifold of Kervaire invariant one exists, since h_4² persists to E_∞ (Mahowald–Tangora, Topology 6 (1967), quoted there, not read); so a class θ_4 exists. Original source for the existence of θ_4, not for the group'}
+      - ref: WangXu2017
+        locator: proof of Corollary 1.15 (v4, p. 5)
+        note: >-
+          quoting Barratt–Mahowald–Tangora (Topology 9, 1970, reference [9]) and May (thesis, 1964, reference [34]); the originals
+          were not read
+      - ref: Browder1969
+        locator: Theorem 7.1 and its Corollary (p. 178)
+        note: >-
+          a framed 30-manifold of Kervaire invariant one exists, since h_4² persists to E_∞ (Mahowald–Tangora, Topology 6
+          (1967), quoted there, not read); so a class θ_4 exists. Original source for the existence of θ_4, not for the group
+      - ref: BarrattJonesMahowald1984
+        locator: §2, after Theorem 2.1 (p. 537)
+        note: >-
+          θ_4 is the unique nontrivial element of π_30 = Z/2 (2-primary), citing Mahowald–Tangora (ref. [13]); read on the
+          page image
+      - ref: MahowaldTangora1967
+        locator: as cited by Barratt–Jones–Mahowald 1984, p. 537 (ref. [13])
+        second_hand: true
+        note: >-
+          the source Barratt–Jones–Mahowald give for π_30 = Z/2; Wang–Xu attribute the group to Barratt–Mahowald–Tangora 1970
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'secondary statement: Wang–Xu quote Barratt–Mahowald–Tangora, in a passage about the prime 2'
-    lean: {status: none}
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_33_two_primary
     atlas: classical_stable
@@ -11114,8 +11271,10 @@ entries:
   - id: classical_stable_pi_62_theta5
     atlas: classical_stable
     title: The 62-stem contains a Kervaire class of order 2
-    source: {k: 62}
-    base: {id: integral}
+    source:
+      k: 62
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
@@ -11124,28 +11283,52 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
-        contains: ['\mathbb{Z}/2']
-        note: 'generated by a Kervaire invariant class θ_5 with 2θ_5 = 0'
+        contains:
+          - \mathbb{Z}/2
+        note: generated by a Kervaire invariant class θ_5 with 2θ_5 = 0
     statement: >-
       The Kervaire invariant class $\theta_5\in\pi^s_{62}$ exists and can be chosen with $2\theta_5=0$, so $\pi^s_{62}$
-      contains a subgroup $\mathbb{Z}/2$ generated by a class detected by $h_5^2$ (the strong Kervaire invariant
-      problem in dimension 62). The group $\pi^s_{62}$ itself is not determined in the cited source.
+      contains a subgroup $\mathbb{Z}/2$ generated by a class detected by $h_5^2$ (the strong Kervaire invariant problem
+      in dimension 62). The group $\pi^s_{62}$ itself is not determined in the cited source.
     sketch: >-
       $\theta_4^2=0$, proved with a 4-fold Toda bracket built on Isaksen's computation of $\langle\theta_4,2,\sigma^2\rangle$;
       by Barratt–Jones–Mahowald, $2\theta_4=0$ and $\theta_4^2=0$ give a $\theta_5$ with $2\theta_5=0$. A second proof of
       the existence of $\theta_5$ maps $S^{62}$ through a 4-cell complex.
-    techniques: [{id: adams_spectral_sequence, role: contributory}]
+    techniques:
+      - id: adams_spectral_sequence
+        role: contributory
     citations:
-      - {ref: Xu2016, locator: 'Corollary 1.3 (v1, p. 2)', note: '"θ_5 exists and there exists a θ_5 such that 2θ_5 = 0."'}
-      - {ref: Xu2016, locator: 'Theorem 1.2 (v1, p. 1); proof in §2 (v1, p. 3)', note: 'θ_4² = 0'}
-      - {ref: Xu2016, locator: 'Theorem 1.1 (v1, p. 1)', note: 'Barratt–Jones–Mahowald: θ_n with 2θ_n = 0 and θ_n² = 0 gives θ_{n+1} with 2θ_{n+1} = 0; quoted, not read in the original'}
-      - {ref: Xu2016, locator: 'Theorem 1.6 (v1, p. 2)', note: 'second proof of the existence of θ_5 through a 4-cell complex'}
+      - ref: Xu2016
+        locator: Corollary 1.3 (v1, p. 2)
+        note: '"θ_5 exists and there exists a θ_5 such that 2θ_5 = 0."'
+      - ref: Xu2016
+        locator: Theorem 1.2 (v1, p. 1); proof in §2 (v1, p. 3)
+        note: θ_4² = 0
+      - ref: Xu2016
+        locator: Theorem 1.1 (v1, p. 1)
+        note: >-
+          Barratt–Jones–Mahowald: θ_n with 2θ_n = 0 and θ_n² = 0 gives θ_{n+1} with 2θ_{n+1} = 0; quoted, not read in the
+          original
+      - ref: Xu2016
+        locator: Theorem 1.6 (v1, p. 2)
+        note: second proof of the existence of θ_5 through a 4-cell complex
+      - ref: BarrattJonesMahowald1984
+        locator: Theorem 2.1 (pp. 536–537); Introduction (p. 533)
+        role: original
+        note: >-
+          the original construction: θ_5 ∈ π_62 (2-primary) exists, detected by φ_{5,5}; that 2θ_5 = 0 is not proved here
+          (p. 538 refers it to refs. [11, 4])
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'that θ_5 is nonzero (it is detected by the nonzero permanent cycle h_5²) is the definition recalled on p. 1; the open status of the group is the atlas''s'
-    lean: {status: none}
+      note: >-
+        that θ_5 is nonzero (it is detected by the nonzero permanent cycle h_5²) is the definition recalled on p. 1; the
+        open status of the group is the atlas's; Barratt–Jones–Mahowald 1984 read on the page images of pp. 533–538 (A-69):
+        Theorem 2.1 gives the existence only; that φ_{5,5} is the class h_5² is the classical identification, the atlas's
+        step
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_70_iwx
     atlas: classical_stable
@@ -12419,6 +12602,7 @@ notes:
       - {ref: LinWangXu2024, locator: 'proof of Corollary 1.5 (v2, p. 3): Barratt–Jones–Mahowald proved that h_5² survives; Hill–Hopkins–Ravenel that h_j² supports a nonzero differential for j ≥ 7'}
       - {ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 and the paragraph after it (v4, p. 2): θ_j does not exist for j ≥ 7; dimensions 2, 6, 14, 30, 62 and possibly 126'}
       - {ref: Miller2010Bourbaki, locator: 'Theorem 0.1 (p. 1029-02, v2) and §1.3 (p. 1029-05): an exposition; HHR amounts to h_j² supporting a differential for j > 6'}
+      - {ref: BarrattJonesMahowald1984, locator: 'Introduction (p. 533) and Theorem 2.1 (pp. 536–537): a 62-dimensional framed manifold of Kervaire invariant one exists'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -12655,6 +12839,7 @@ problems:
       2, 6, 14, 30, 62 and 126.
     history:
       - {date: 1969, event: 'reduced to dimensions 2^{j+1} − 2 and the survival of h_j²', ref: Browder1969, locator: 'Theorem 7.1 (p. 178)'}
+      - {date: 1984, event: 'dimension 62: a class θ_5 ∈ π_62 detected by φ_{5,5} exists, built from relations amongst Toda brackets', ref: BarrattJonesMahowald1984, locator: 'Theorem 2.1 (pp. 536–537)'}
       - {date: 2024, event: 'dimension 126 exists; so exactly 2, 6, 14, 30, 62, 126', ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
       - {date: 2024, event: 'still open: a θ_6 of order 2; a θ_5 with θ_5² = 0', ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)'}
     about: [{atlas: classical_stable, source: {k: 126}}]

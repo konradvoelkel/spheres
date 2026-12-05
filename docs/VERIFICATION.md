@@ -2328,3 +2328,23 @@ above; nothing was read for them.
 | rule `aery_uniform_torsion_bound` (`citation_checked`) | AERY, Theorem A.2 (p. 22) and its proof for $e\neq2$ (p. 23), as logged for the note `uniform_torsion_bound_motivic_stems` | the note became an exponent rule with an unnamed bound (`m >= 1 and w >= 1`, base `perfect_field`, the characteristic inverted); the note is removed. E056 finds no free summand among the 42 concrete values in its region |
 | map rules `dugger_isaksen_iso`, `dugger_isaksen_inj`; the implication of `motivic_stable_pi_3_2` | Dugger–Isaksen, Theorem 1.5 / 4.1, as logged | "after 2-completion" moved from `qualifier` to `localization: {kind: completion, at: 2}`; verification unchanged |
 | families `abh_first_stem_punctured`, `abh_first_stem_s3` | ABH Theorems 7.2.1, 7.2.2(3), as logged | restricted to $j\geq d-3$ resp. $r\geq d-3$, as `abh_first_stem_suspended`; verification unchanged. That Röndigs–Spitzweck–Østvær give the quotient below $d-3$ as $\pi_{-3,-4}f_0\mathrm{KQ}$ is from the frontier search of 2026-12-05, not read at a locator |
+
+## Log, 2026-12-05 (Claude, classical stable: Barratt–Jones–Mahowald 1984, θ_5 and the 2-primary stems 30, 41, 45)
+
+Read in Konrad's local PDF `Journal of London Math Soc - December 1984 - Barratt - Relations Amongst Toda Brackets and
+the Kervaire Invariant in.pdf` (SHA-256 d0876e8816e55527…), the journal version: J. London Math. Soc. (2) 30 (1984)
+533–550, doi 10.1112/jlms/s2-30.3.533 (received 19 Nov. 1982, revised 8 Dec. 1983 and 27 Feb. 1984). Page images of
+pp. 533–538 and 540–545; pp. 539 and 546–550 (incl. the appendix and the references) in the extracted text only.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BJM 1984 (journal) | Introduction (p. 533); Theorem 2.1 (pp. 536–537) | a stable complex $X$ and maps $f\colon S^{62}\to X$, $g\colon X\to S^0$ with $gf=\theta_5\in\pi_{62}$ (2-primary), detected by $\phi_{5,5}$; so a 62-dimensional framed manifold of Kervaire invariant one exists | entry `classical_stable_pi_62_theta5` (citation, role original); problem `kervaire_invariant_problem` (history 1984); note `kervaire_invariant_one` (citation) |
+| BJM 1984 | p. 538 | $\theta_4^2=0$ is not proved here; the better argument giving $\theta_5$ with $2\theta_5=0$ is referred to refs. [11, 4] | entry `classical_stable_pi_62_theta5` (citation note: existence only) |
+| BJM 1984 | §2, p. 537 | $\theta_4$ is the unique nontrivial element of $\pi_{30}=\mathbb{Z}/2$ (2-primary), citing Mahowald–Tangora 1967 | entry `classical_stable_pi_30_two_primary` (citation; Mahowald–Tangora second hand) |
+| BJM 1984 | Theorem 3.3(ii), (iii) (p. 542) | $\pi_{45}=\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2$ (2-primary), generators of orders 16, 2, 2, 2; (i), (ii) proved in part 2 of Tangora (Aarhus 1970) | table `ravenel_stable_stems_34_45_two_primary`, cell $k=45$ (cell citations; Tangora second hand, original) |
+| BJM 1984 | proof of Lemma 2.4(i), N.B. (p. 544) | $\pi_{41}=(\mathbb{Z}/2)^5$ (2-primary), by the corrections of Barratt–Mahowald–Tangora to Mahowald–Tangora | same table, cell $k=41$ (cell citations; BMT second hand, original) |
+| BJM 1984 | pp. 540, 544, 545 | $\pi_{29}=0$, $\pi_{18}=\mathbb{Z}/8\oplus\mathbb{Z}/2$, $\pi_{16}=\mathbb{Z}/2\oplus\mathbb{Z}/2$ (2-primary), used in proofs | not entered (agree with the atlas; well sourced already) |
+
+Checks made by the atlas: the cells agree ($\pi^s_{45}$ 2-primary $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$, $\pi^s_{41}$
+2-primary $(\mathbb{Z}/2)^5$, $\pi^s_{30}$ 2-primary $\mathbb{Z}/2$, and $\pi^s_{29}$, $\pi^s_{18}$, $\pi^s_{16}$). That
+$\phi_{5,5}$ detects the same classes as $h_5^2$ is the classical identification (Adams), the atlas's step.
