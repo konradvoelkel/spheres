@@ -1885,6 +1885,16 @@ references:
     arxiv: '1210.0995'
     note: >-
       Read as arXiv v1 (3 Oct 2012), the only version, on the page images (pp. 1–2). Theorem 1.1 determines the 2-primary components $\pi^9_{40}$ and $\pi^{10}_{41}$ that Oda (1979, Theorem 3(c), quoted on p. 1) left open: $\pi^9_{40}\cong(\mathbb{Z}/2)^4\oplus\mathbb{Z}/16$ (the summand $\bar\nu_9\nu_{17}\bar\kappa_{20}$ is $0$) and $\pi^{10}_{41}\cong\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4$ ($\delta_{10}\sigma_{34}=2\kappa^*_{10}$). Here $\pi^n_k$ is the torsion-free part plus the 2-primary component of $\pi_k(S^n)$. The journal version with the same title (`InoueMiyauchiMukai2015`, J. Fac. Sci. Shinshu Univ. 46, with Miyauchi as a third author per Yang et al.'s bibliography) was not read.
+  - id: MimuraMoriOda1974
+    type: article
+    authors: [Mamoru Mimura, Masamitsu Mori, Nobuyuki Oda]
+    title: On the homotopy groups of spheres
+    year: 1974
+    venue: Proceedings of the Japan Academy
+    volume: '50'
+    pages: 277–280
+    note: >-
+      Read in the journal version (No. 4, communicated April 18, 1974) on the page images. An announcement without proofs: Theorem 1.2 (pp. 277–279) gives the 2-components $\pi^n_{n+23}$ and $\pi^n_{n+24}$ for all $n$, with generators; Remark 1.3 (p. 279) the 2-primary stable stems 23 and 24; §2 (pp. 279–280) an unstable periodicity (Theorem 2.1, direct summands $\mathbb{Z}/2,\dots,\mathbb{Z}/16$ in the stems $8s-1,\dots,8s+3$, proved with Adams's $d$- and $e$-invariants) and Corollaries 2.3, 2.4 (non-vanishing of $\pi_{n+2}(S^2)$, $\pi_{n+3}(S^3)$, $\pi_{n+4}(S^4)$ for some residues of $n$ mod 8). A footnote to Theorem 1.2 says the results were obtained independently by Barratt and Mahowald. The detailed calculations are announced for the paper [7] of its bibliography, published as Mimura–Mori–Oda (1975).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5582,68 +5592,70 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $k=23,24$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura–Mori–Oda (1975). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+      **2-primary components, not the integral groups:** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $k=23,24$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Mimura–Mori–Oda (1975). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given. The groups were first announced, for all $n$ and with generators, by Mimura, Mori and Oda (1974, Theorem 1.2); all 49 agree with the values here.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.4.1, stem 23 (v4, pp. 260–261); Appendix B.4.2, stem 24 (v4, pp. 261–262)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: MimuraMoriOda1975, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: MimuraMoriOda1975, locator: 'Theorem 1.1, pp. 2–5', note: 'original computation, read (A-21): all 49 groups agree'}
+      - {ref: MimuraMoriOda1974, locator: 'Theorem 1.2 (a), (b), pp. 277–279', note: 'the announcement of the same computation, read: all 49 groups agree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+      note: >-
+        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); checked against the announcement Mimura–Mori–Oda 1974, Theorem 1.2 (read on the page images): all 49 groups agree
     added: '2026-12-04'
     cells:
-      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
-      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}}
-      - {target: {n: 5}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 6}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/4 + Z/4 + Z/2}}
-      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/8 + (Z/2)^4}}
-      - {target: {n: 8}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/8 + (Z/2)^7}}
-      - {target: {n: 9}, source: {i: 32}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
-      - {target: {n: 10}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/4}}
-      - {target: {n: 11}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 12}, source: {i: 35}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 13}, source: {i: 36}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 14}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 15}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
-      - {target: {n: 16}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: Z/16 + Z/8 + (Z/2)^6}}
-      - {target: {n: 17}, source: {i: 40}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}}
-      - {target: {n: 18}, source: {i: 41}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}}
-      - {target: {n: 19}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 20}, source: {i: 43}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 21}, source: {i: 44}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 22}, source: {i: 45}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
-      - {target: {n: 23}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
-      - {target: {n: 24}, source: {i: 47}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}_{2}', plain: Z/16 + Z/8 + Z/2 + Z_2}}
-      - {target: {n: 25}, source: {i: 48}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
-      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
-      - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 4}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 5}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 6}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}}
-      - {target: {n: 7}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
-      - {target: {n: 8}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}}
-      - {target: {n: 9}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
-      - {target: {n: 10}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: (Z/2)^3 + Z/4 + Z/32}}
-      - {target: {n: 11}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
-      - {target: {n: 12}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 13}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 14}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
-      - {target: {n: 15}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 16}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}}
-      - {target: {n: 17}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 18}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: (Z/2)^3 + Z/16}}
-      - {target: {n: 19}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 20}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 21}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 22}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: (Z/2)^2 + Z/4}}
-      - {target: {n: 23}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 24}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 25}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 26}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {target: {n: 2}, source: {i: 25}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 3}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 4}, source: {i: 27}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 5}, source: {i: 28}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 6}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/4 + Z/4 + Z/2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 7}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 8}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/8 + (Z/2)^7}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 9}, source: {i: 32}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 10}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 11}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 12}, source: {i: 35}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 13}, source: {i: 36}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 14}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 15}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 16}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: Z/16 + Z/8 + (Z/2)^6}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 17}, source: {i: 40}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 18}, source: {i: 41}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 19}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 20}, source: {i: 43}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 21}, source: {i: 44}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 22}, source: {i: 45}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 23}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 24}, source: {i: 47}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}_{2}', plain: Z/16 + Z/8 + Z/2 + Z_2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 25}, source: {i: 48}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 2}, source: {i: 26}, value: {latex: '\mathbb{Z}/4', plain: Z/4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 3}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 4}, source: {i: 28}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 5}, source: {i: 29}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 6}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 7}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 8}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 9}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 10}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: (Z/2)^3 + Z/4 + Z/32}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 11}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 12}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 13}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 14}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 15}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 16}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 17}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 18}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16', plain: (Z/2)^3 + Z/16}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 19}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 20}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 21}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 22}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4', plain: (Z/2)^2 + Z/4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 23}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 24}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 25}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
+      - {target: {n: 26}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Mimura–Mori–Oda 1974, Theorem 1.2'}
   - id: oda_stems_25_31
     atlas: classical_unstable
     title: 2-primary unstable groups in the 25- to 31-stems (Oda)
@@ -5976,35 +5988,39 @@ tables:
     regime: stable
     status: proved
     statement: >-
-      The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $20\le k\le32$, listed at the end of each stem in Appendix B of Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, with the originals as in the unstable tables of the same stems (Mimura–Toda, Mimura, Mimura–Mori–Oda, Oda, Miyauchi–Mukai). Each agrees with the book's group $\pi_{n+k}(S^n)$ at $n=k+2$. The 30-stem, $\mathbb{Z}/2$ in the book as well, is the entry `classical_stable_pi_30_two_primary` and is not repeated here.
+      **2-primary components, not the integral groups:** $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $20\le k\le32$, listed at the end of each stem in Appendix B of Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, with the originals as in the unstable tables of the same stems (Mimura–Toda, Mimura, Mimura–Mori–Oda, Oda, Miyauchi–Mukai). Each agrees with the book's group $\pi_{n+k}(S^n)$ at $n=k+2$. The 30-stem, $\mathbb{Z}/2$ in the book as well, is the entry `classical_stable_pi_30_two_primary` and is not repeated here. Read in the originals: the 20-stem ($\pi^s_{20}\cong\mathbb{Z}/24$, Mimura–Toda 1963), the 23- and 24-stems (Mimura–Mori–Oda 1974, Remark 1.3) and the stems 25–29 (the groups $\pi_{n+k}(S^n)$, $n=k+2$, in Oda 1977, parts I and II).
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.2.1, stem 20, last line (v4, p. 259); Appendix B.3.1, stem 21, last line (v4, p. 260); Appendix B.3.2, stem 22, last line (v4, p. 260); Appendix B.4.1, stem 23, last line (v4, p. 261); Appendix B.4.2, stem 24, last line (v4, p. 262); Appendix B.5.1, stem 25, last line (v4, p. 263); Appendix B.5.2, stem 26, last line (v4, p. 264); Appendix B.5.3, stem 27, last line (v4, p. 265); Appendix B.5.4, stem 28, last line (v4, p. 265); Appendix B.5.5, stem 29, last line (v4, p. 266); Appendix B.5.6, stem 30, last line (v4, p. 267); Appendix B.5.7, stem 31, last line (v4, p. 268); Appendix B.6.1, stem 32, last line (v4, p. 269)', note: 'transcribed from here, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252)', note: the stable groups are 2-local; generators from the range n ≥ k + 2}
-      - {ref: MimuraToda1963, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
-      - {ref: Mimura1965, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
-      - {ref: MimuraMoriOda1975, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: MimuraToda1963, locator: Theorem (p. 38), note: 'G_20 ≅ Z/24, whose 2-part is the cell k = 20; read'}
+      - {ref: Mimura1965, locator: 'Theorems A and B, pp. 302–303', note: '(G_21:2) ≅ (G_22:2) ≅ (Z/2)^2; read (A-20), agree'}
+      - {ref: MimuraMoriOda1975, locator: 'Theorem 1.2, p. 5', note: 'original computation of the stems 23, 24, read (A-21); agree'}
+      - {ref: MimuraMoriOda1974, locator: 'Remark 1.3, p. 279', note: '2-primary stable 23- and 24-stems: Z/16 + Z/8 + Z/2, and two generators whose orders 2, 2 are in Theorem 1.2 (b) for n ≥ 26; read'}
       - {ref: Oda1979, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'the stable groups of the stems 25–28 as the groups π_{n+k}(S^n) for n = k + 2; read, they agree'}
+      - {ref: Oda1977II, locator: '§5, pp. 215–216', note: 'π_{60}(S^{31}) = 0, the stable 29-stem; read'}
       - {ref: MiyauchiMukai2017, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4; originals not read
+      note: >-
+        values read on the rendered page images of v4; the stems 20, 23, 24 and 25–29 checked against the originals or their announcements (Mimura–Toda 1963, Mimura–Mori–Oda 1974, Oda 1977 I and II), all agree; Mimura 1965, Oda 1979 and Miyauchi–Mukai 2017 not read
     added: '2026-12-04'
     cells:
-      - {source: {k: 20}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {source: {k: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 23}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}}
-      - {source: {k: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {k: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {source: {k: 28}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {k: 29}, value: {latex: '0', plain: '0'}}
-      - {source: {k: 31}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/2 + Z/2 + Z/64}}
-      - {source: {k: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {source: {k: 20}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; integral group $\mathbb{Z}/24$ (Mimura–Toda 1963, Theorem, p. 38)'}
+      - {source: {k: 21}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 2-primary component}
+      - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: 2-primary component}
+      - {source: {k: 23}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2}, note: '2-primary component; as in Mimura–Mori–Oda 1974, Remark 1.3'}
+      - {source: {k: 24}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as in Mimura–Mori–Oda 1974, Remark 1.3'}
+      - {source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as $\pi_{52}(S^{27})$ in Oda 1977 I, §1'}
+      - {source: {k: 26}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as $\pi_{54}(S^{28})$ in Oda 1977 I, §2'}
+      - {source: {k: 27}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as $\pi_{56}(S^{29})$ in Oda 1977 I, §3'}
+      - {source: {k: 28}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as $\pi_{58}(S^{30})$ in Oda 1977 I, §4'}
+      - {source: {k: 29}, value: {latex: '0', plain: '0'}, note: '2-primary component; as $\pi_{60}(S^{31})$ in Oda 1977 II, §5'}
+      - {source: {k: 31}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/2 + Z/2 + Z/64}, note: 2-primary component}
+      - {source: {k: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
   - id: yang_wu_stem_33_near_stable
     atlas: classical_unstable
     title: 2-primary groups in the 33-stem near the stable range (Yang–Wu)

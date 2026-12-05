@@ -1460,3 +1460,25 @@ Not entered from Mimura–Mori–Oda: the generators and the relations among the
 the stable 2-components as a stable table (they are the cells $n=k+2$ here, and the stable cells over the base
 `two_primary` are A-06's, citing the announcement through A-12); Remark 1.3 (decomposability of $\phi$ and $\delta$,
 Mahowald–Tangora's names, at second hand); the overlap with Mahowald's metastable computations (p. 5, a remark).
+
+## Log, 2026-12-04 (Claude, the 2-primary 23- and 24-stems: Mimura–Mori–Oda's announcement of 1974)
+
+Read on the page images of the journal version (Proc. Japan Acad. 50 (1974), No. 4, pp. 277–280, communicated April 18,
+1974). Every group was read on 300 dpi crops (the text layer is OCR and unusable for subscripts) and compared by script
+with A-06's cells.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura–Mori–Oda 1974 (journal) | introduction and §1 (p. 277) | announces the 2-components $\pi^n_{n+23}$, $\pi^n_{n+24}$ for all $n$, by Toda's composition method and the EHP sequence; details in a paper in preparation (their [7]) | `MimuraMoriOda1974` |
+| Mimura–Mori–Oda 1974 | Theorem 1.2 (a), (b) (pp. 277–279) and its footnote | the groups of the 23- and 24-stems for every $n$, with generators; obtained independently by Barratt and Mahowald | cell notes and citation of `mimura_mori_oda_stems_23_24` |
+| Mimura–Mori–Oda 1974 | Remark 1.3 (p. 279) | ${}_2\pi^S_{23}\cong Z_{16}\oplus Z_8\oplus Z_2$ and ${}_2\pi^S_{24}=\{\delta\}\oplus\{\bar\mu\circ\sigma\}$ | stable cells $k=23,24$ of `stable_stems_20_32_two_primary` |
+| Mimura–Mori–Oda 1974 | §2, Theorem 2.1, Remark 2.2, Corollaries 2.3, 2.4 (pp. 279–280) | unstable periodicity: direct summands $\mathbb{Z}/2,\mathbb{Z}/4,\mathbb{Z}/8,\mathbb{Z}/16$ in stems $8s-1,\dots,8s+3$ on low spheres, via Adams's $d$- and $e$-invariants; non-vanishing of $\pi_{n+2}(S^2)$, $\pi_{n+3}(S^3)$, $\pi_{n+4}(S^4)$ for some $n$ mod 8 | not entered (see notes.md) |
+| Mimura–Toda 1963 | Theorem (p. 38) | $G_{20}\cong\mathbb{Z}/24$ | stable cell $k=20$ (read for A-10) |
+| Oda 1977 I, II | §§1–5 | the groups $\pi_{n+k}(S^n)$ at $n=k+2$ for $k=25,\dots,29$ | stable cells $k=25,\dots,29$ (read for A-11) |
+
+The atlas's own step, in Python: all 49 groups of Theorem 1.2 agree with A-06's `mimura_mori_oda_stems_23_24`; the
+stable groups of Remark 1.3 and of the stable rows of Oda I/II agree with A-06's `stable_stems_20_32_two_primary`
+($k=23,\dots,29$), and with the 2-parts of A-08's integral stable stems.
+
+Not entered: the generators; Theorem 2.1 and its corollaries (bounds only, and on low spheres in stems beyond the
+display window for most $s$).

@@ -112,6 +112,10 @@
   Sci. Kyushu Univ. 29, 1975), read in the original: the 2-components of $\pi_{n+k}(S^n)$, $k=23,24$, $2\le n\le k+2$
   (49 cells of the classical unstable atlas, marked as completed at 2, with $\mathbb{Z}_2$ in $\pi_{47}(S^{24})$); all
   agree with the 2-primary table taken from Yang et al.
+- Mimura, Mori and Oda, *On the homotopy groups of spheres* (Proc. Japan Acad. 50, 1974), read in the original: the
+  announcement of the 2-primary 23- and 24-stems agrees with all 49 groups the atlas has from Yang et al. and is cited at
+  the cells; the 2-primary stable stems 20 and 23–29 now cite their original sources (Mimura–Toda, Mimura–Mori–Oda,
+  Oda).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
