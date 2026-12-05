@@ -29,6 +29,8 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   Soc. 1984): the original construction of $\theta_5\in\pi^s_{62}$ (Theorem 2.1) on the $\theta_5$ entry and in the
   history of the Kervaire invariant problem; second sources, with their original attributions (Mahowald–Tangora 1967,
   Barratt–Mahowald–Tangora 1970, Tangora 1970), for the 2-primary stems 30, 41 and 45.
+- Adams, *On the groups J(X)—I* (Topology 1963): the Adams conjecture as an open-problems entry with its history
+  (stated 1963 with two cases proved; Quillen 1971), and a citation on the image-of-J table.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

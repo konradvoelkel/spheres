@@ -2348,3 +2348,17 @@ pp. 533–538 and 540–545; pp. 539 and 546–550 (incl. the appendix and the r
 Checks made by the atlas: the cells agree ($\pi^s_{45}$ 2-primary $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^3$, $\pi^s_{41}$
 2-primary $(\mathbb{Z}/2)^5$, $\pi^s_{30}$ 2-primary $\mathbb{Z}/2$, and $\pi^s_{29}$, $\pi^s_{18}$, $\pi^s_{16}$). That
 $\phi_{5,5}$ detects the same classes as $h_5^2$ is the classical identification (Adams), the atlas's step.
+
+## Log, 2026-12-05 (Claude, classical stable: Adams, On the groups J(X)—I, the Adams conjecture)
+
+Read in Konrad's local PDF `1-s2.0-0040938363900016-main.pdf` (SHA-256 07aa3fdd369dcb82…), the journal version: Topology
+2 (1963) 181–195 (received 29 May 1963), on the page images of pp. 181–184; §§2–4 in the extracted text only.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Adams, J(X) I (journal) | §1, p. 181 | $J(X)=K_R(X)/T(X)$; for a sphere, $\tilde J(X)$ is the image of the classical J-homomorphism (Atiyah) | reference note; problem `adams_conjecture_problem` (statement) |
+| Adams, J(X) I | §1, p. 182 | $J'(X)$ is a lower bound for every $X$; $J''(X)$ an upper bound, proved so far for $\mathbb{R}P^n$, $\mathbb{C}P^n$ and $S^m$ with $m\not\equiv0\bmod 8$ | table `adams_image_of_j_stems_91_124` (citation note) |
+| Adams, J(X) I | §1, Conjecture 1.2, Theorems 1.3, 1.4 (p. 183) | the Adams conjecture: $k^e(\Psi^k-1)y\mapsto0$ in $J(X)$; true for combinations of $O(1)$-, $O(2)$-bundles, and over $S^{2n}$ for $y$ in the image of $K_C(S^{2n})\to K_R(S^{2n})$; Part II turns 1.4 into the result on the J-homomorphism; if 1.2 holds, $J''(X)$ is an upper bound | problem `adams_conjecture_problem` (history 1963); table `adams_image_of_j_stems_91_124` (citation) |
+
+Not read anew: Quillen 1971, Theorem 1.1 (history line 1971), as read earlier for the reference `Quillen1971`. The last
+sentence of the problem's statement restates the table `adams_image_of_j_stems_91_124` (Adams 1966, Quillen 1971).

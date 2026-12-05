@@ -2668,6 +2668,21 @@ references:
     note: >-
       Not read: the record is taken from the reference list of Barratt–Jones–Mahowald 1984 (ref. [21]), who attribute to
       its part 2 the 2-primary group $\pi^s_{45}$ and several products in stems 45–49.
+  - id: Adams1963
+    type: article
+    authors:
+      - J. F. Adams
+    title: On the groups $J(X)$—I
+    year: 1963
+    venue: Topology
+    volume: '2'
+    pages: 181–195
+    doi: 10.1016/0040-9383(63)90001-6
+    note: >-
+      Received 29 May 1963. Read in Konrad's local copy of the journal version (Elsevier PDF) on the page images of pp.
+      181–184; the rest in the text only. Conjecture 1.2 (p. 183) is the Adams conjecture; Theorems 1.3 and 1.4 prove it
+      for combinations of $O(1)$- and $O(2)$-bundles and over $S^{2n}$ for bundles in the image of $K_C\to K_R$. Parts II–IV:
+      Topology 3 (1965) 137–172 and 193–222, Topology 5 (1966) 21–71 (`Adams1966`).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9315,49 +9330,272 @@ tables:
   - id: adams_image_of_j_stems_91_124
     atlas: classical_stable
     title: Image of J in the stems 91 to 124 (Adams)
-    base: {id: integral}
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
     status: open_unknown
     statement: >-
-      For $91\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. For $k\equiv0\pmod 8$ the image of the stable $J$-homomorphism is a summand $\mathbb{Z}/2$; for $k\equiv1$ the image of $J$ and the element $\mu_k$ span a summand $(\mathbb{Z}/2)^2$; for $k\equiv2$, $\mu_k$ spans a summand $\mathbb{Z}/2$. For $k=4s-1$ the image of $J$ is cyclic: of order $m(2s)$, the denominator of $B_{2s}/4s$, and a direct summand when $k\equiv3\pmod 8$; of order $m(2s)$ or $2m(2s)$ when $k\equiv7\pmod 8$, where an invariant $e'_R$ maps $\pi^s_k$ onto $\mathbb{Z}/m(2s)$. Stems $k\equiv4,5,6\pmod 8$ get nothing ($\pi_k(SO)=0$). Each cell holds these bounds only; the $m(2s)$ are written in primary parts. The same theorems hold in every stem below 91, where the atlas has the full groups; they agree with all 84 known integral stems. At an odd prime $\ell$ Clausen gives a second proof that the $\ell$-part of the image of $J$ maps isomorphically onto $\pi_k L_{K(1)}S$, through Rezk's $K(1)$-local logarithm; so it is a direct summand, cyclic of order $\ell^{1+\nu_\ell(2s)}$ in stem $4s-1$ when $\ell-1\mid 2s$, and zero otherwise.
+      For $91\le k\le124$ the groups $\pi^s_k$ are not determined; Adams (J(X) IV, §1) gives direct summands. For $k\equiv0\pmod
+      8$ the image of the stable $J$-homomorphism is a summand $\mathbb{Z}/2$; for $k\equiv1$ the image of $J$ and the element
+      $\mu_k$ span a summand $(\mathbb{Z}/2)^2$; for $k\equiv2$, $\mu_k$ spans a summand $\mathbb{Z}/2$. For $k=4s-1$ the
+      image of $J$ is cyclic: of order $m(2s)$, the denominator of $B_{2s}/4s$, and a direct summand when $k\equiv3\pmod
+      8$; of order $m(2s)$ or $2m(2s)$ when $k\equiv7\pmod 8$, where an invariant $e'_R$ maps $\pi^s_k$ onto $\mathbb{Z}/m(2s)$.
+      Stems $k\equiv4,5,6\pmod 8$ get nothing ($\pi_k(SO)=0$). Each cell holds these bounds only; the $m(2s)$ are written
+      in primary parts. The same theorems hold in every stem below 91, where the atlas has the full groups; they agree with
+      all 84 known integral stems. At an odd prime $\ell$ Clausen gives a second proof that the $\ell$-part of the image
+      of $J$ maps isomorphically onto $\pi_k L_{K(1)}S$, through Rezk's $K(1)$-local logarithm; so it is a direct summand,
+      cyclic of order $\ell^{1+\nu_\ell(2s)}$ in stem $4s-1$ when $\ell-1\mid 2s$, and zero otherwise.
     techniques:
-      - {id: adams_conjecture, role: contributory}
+      - id: adams_conjecture
+        role: contributory
     citations:
-      - {ref: Adams1966, locator: Theorems 1.1–1.4 (pp. 21–22), note: 'the summands Z/2 and (Z/2)^2 for k ≡ 0, 1, 2 mod 8'}
-      - {ref: Adams1966, locator: 'Theorems 1.5 and 1.6, and the definition of m(t) (p. 22)', note: the image of J for k = 4s − 1; m(2s) is the denominator of B_s/4s in the old indexing of Bernoulli numbers}
-      - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)', note: 'the Adams conjecture, which makes the image of J in stems 8k−1 a direct summand of the stated order (Adams, J(X) I–IV)'}
-      - {ref: Clausen2011, locator: 'Theorem 4.4(1) (v2, p. 13); §4.2, item 2 (p. 12)', note: 'for an odd prime ℓ and n > 0 the ℓ-completed image of J maps isomorphically to π_n L_K(1)S = Z_ℓ/(u^k − 1) for n = 2k − 1 and 0 for n even; a new proof of the odd-primary part of Adams (p. 14)'}
+      - ref: Adams1966
+        locator: Theorems 1.1–1.4 (pp. 21–22)
+        note: the summands Z/2 and (Z/2)^2 for k ≡ 0, 1, 2 mod 8
+      - ref: Adams1966
+        locator: Theorems 1.5 and 1.6, and the definition of m(t) (p. 22)
+        note: >-
+          the image of J for k = 4s − 1; m(2s) is the denominator of B_s/4s in the old indexing of Bernoulli numbers
+      - ref: Quillen1971
+        locator: Theorem 1.1 (p. 68)
+        note: >-
+          the Adams conjecture, which makes the image of J in stems 8k−1 a direct summand of the stated order (Adams, J(X)
+          I–IV)
+      - ref: Clausen2011
+        locator: Theorem 4.4(1) (v2, p. 13); §4.2, item 2 (p. 12)
+        note: >-
+          for an odd prime ℓ and n > 0 the ℓ-completed image of J maps isomorphically to π_n L_K(1)S = Z_ℓ/(u^k − 1) for n
+          = 2k − 1 and 0 for n even; a new proof of the odd-primary part of Adams (p. 14)
+      - ref: Adams1963
+        locator: §1, Conjecture 1.2 and Theorem 1.4 (pp. 182–183)
+        note: >-
+          the Adams conjecture, stated here; Theorem 1.4 proves it over S^{2n} for bundles from K_C, which Part II turns into
+          the upper bound on the image of J (p. 183); the upper bound J″(X) is proved there only for favourable X, among them
+          S^m with m ≢ 0 mod 8 (p. 182)
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        theorems read on the page images of pp. 21–22; the numbers m(2s) are the atlas's computation (denominators of B_{2s}/4s from exact Bernoulli numbers, checked against the von Staudt–Clausen formula 2^{3+ν_2(s)}·∏ p^{1+ν_p(2s)} over odd p with p − 1 | 2s); the open status of the groups is the atlas's; Clausen (arXiv 1110.5851v2) read on the page images of pp. 3 and 12–14 (claude-opus-5-5, 2026-12-05): the splitting (Im J)_ℓ → π_k S_ℓ → π_k L_K(1)S and the orders ℓ^{1+ν_ℓ(2s)} (ℓ-adic valuation of u^{2s} − 1 for a topological generator u of Z_ℓ^×) are the atlas's reading, and agree with the odd parts of m(2s)
+        theorems read on the page images of pp. 21–22; the numbers m(2s) are the atlas's computation (denominators of B_{2s}/4s
+        from exact Bernoulli numbers, checked against the von Staudt–Clausen formula 2^{3+ν_2(s)}·∏ p^{1+ν_p(2s)} over odd
+        p with p − 1 | 2s); the open status of the groups is the atlas's; Clausen (arXiv 1110.5851v2) read on the page images
+        of pp. 3 and 12–14 (claude-opus-5-5, 2026-12-05): the splitting (Im J)_ℓ → π_k S_ℓ → π_k L_K(1)S and the orders
+        ℓ^{1+ν_ℓ(2s)} (ℓ-adic valuation of u^{2s} − 1 for a topological generator u of Z_ℓ^×) are the atlas's reading, and
+        agree with the odd parts of m(2s)
     added: '2026-12-04'
     cells:
-      - {source: {k: 91}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/47'], note: 'a direct summand: the image of J, cyclic of order m(46) = 1128 (Theorem 1.5)'}}}
-      - {source: {k: 95}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/64\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/17'], surjects_onto: ['\mathbb{Z}/64\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/17'], note: 'the image of J is cyclic of order m(48) = 4455360 or twice that, and e′_R maps π^S_95 onto Z/4455360 (Theorem 1.6); its odd part is a direct summand'}}}
-      - {source: {k: 96}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand: the image of J (Theorem 1.1)'}}}
-      - {source: {k: 97}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'a direct summand, generated by μ_k and the image of J (Theorem 1.3)'}}}
-      - {source: {k: 98}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand generated by μ_k (Theorems 1.2, 1.4)'}}}
-      - {source: {k: 99}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/11'], note: 'a direct summand: the image of J, cyclic of order m(50) = 264 (Theorem 1.5)'}}}
-      - {source: {k: 103}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/53'], surjects_onto: ['\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/53'], note: 'the image of J is cyclic of order m(52) = 12720 or twice that, and e′_R maps π^S_103 onto Z/12720 (Theorem 1.6); its odd part is a direct summand'}}}
-      - {source: {k: 104}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand: the image of J (Theorem 1.1)'}}}
-      - {source: {k: 105}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'a direct summand, generated by μ_k and the image of J (Theorem 1.3)'}}}
-      - {source: {k: 106}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand generated by μ_k (Theorems 1.2, 1.4)'}}}
-      - {source: {k: 107}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/81\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19'], note: 'a direct summand: the image of J, cyclic of order m(54) = 86184 (Theorem 1.5)'}}}
-      - {source: {k: 111}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29'], surjects_onto: ['\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29'], note: 'the image of J is cyclic of order m(56) = 13920 or twice that, and e′_R maps π^S_111 onto Z/13920 (Theorem 1.6); its odd part is a direct summand'}}}
-      - {source: {k: 112}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand: the image of J (Theorem 1.1)'}}}
-      - {source: {k: 113}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'a direct summand, generated by μ_k and the image of J (Theorem 1.3)'}}}
-      - {source: {k: 114}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand generated by μ_k (Theorems 1.2, 1.4)'}}}
-      - {source: {k: 115}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/59'], note: 'a direct summand: the image of J, cyclic of order m(58) = 1416 (Theorem 1.5)'}}}
-      - {source: {k: 119}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/31\oplus\mathbb{Z}/61'], surjects_onto: ['\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/31\oplus\mathbb{Z}/61'], note: 'the image of J is cyclic of order m(60) = 6814407600 or twice that, and e′_R maps π^S_119 onto Z/6814407600 (Theorem 1.6); its odd part is a direct summand'}}}
-      - {source: {k: 120}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand: the image of J (Theorem 1.1)'}}}
-      - {source: {k: 121}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'a direct summand, generated by μ_k and the image of J (Theorem 1.3)'}}}
-      - {source: {k: 122}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'a direct summand generated by μ_k (Theorems 1.2, 1.4)'}}}
-      - {source: {k: 123}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/8\oplus\mathbb{Z}/3'], note: 'a direct summand: the image of J, cyclic of order m(62) = 24 (Theorem 1.5)'}}}
+      - source:
+          k: 91
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/47
+            note: 'a direct summand: the image of J, cyclic of order m(46) = 1128 (Theorem 1.5)'
+      - source:
+          k: 95
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - >-
+                \mathbb{Z}/64\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/17
+            surjects_onto:
+              - >-
+                \mathbb{Z}/64\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/17
+            note: >-
+              the image of J is cyclic of order m(48) = 4455360 or twice that, and e′_R maps π^S_95 onto Z/4455360 (Theorem
+              1.6); its odd part is a direct summand
+      - source:
+          k: 96
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: 'a direct summand: the image of J (Theorem 1.1)'
+      - source:
+          k: 97
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - (\mathbb{Z}/2)^{2}
+            note: a direct summand, generated by μ_k and the image of J (Theorem 1.3)
+      - source:
+          k: 98
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: a direct summand generated by μ_k (Theorems 1.2, 1.4)
+      - source:
+          k: 99
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/11
+            note: 'a direct summand: the image of J, cyclic of order m(50) = 264 (Theorem 1.5)'
+      - source:
+          k: 103
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/53
+            surjects_onto:
+              - \mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/53
+            note: >-
+              the image of J is cyclic of order m(52) = 12720 or twice that, and e′_R maps π^S_103 onto Z/12720 (Theorem 1.6);
+              its odd part is a direct summand
+      - source:
+          k: 104
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: 'a direct summand: the image of J (Theorem 1.1)'
+      - source:
+          k: 105
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - (\mathbb{Z}/2)^{2}
+            note: a direct summand, generated by μ_k and the image of J (Theorem 1.3)
+      - source:
+          k: 106
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: a direct summand generated by μ_k (Theorems 1.2, 1.4)
+      - source:
+          k: 107
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/8\oplus\mathbb{Z}/81\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19
+            note: 'a direct summand: the image of J, cyclic of order m(54) = 86184 (Theorem 1.5)'
+      - source:
+          k: 111
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29
+            surjects_onto:
+              - \mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29
+            note: >-
+              the image of J is cyclic of order m(56) = 13920 or twice that, and e′_R maps π^S_111 onto Z/13920 (Theorem 1.6);
+              its odd part is a direct summand
+      - source:
+          k: 112
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: 'a direct summand: the image of J (Theorem 1.1)'
+      - source:
+          k: 113
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - (\mathbb{Z}/2)^{2}
+            note: a direct summand, generated by μ_k and the image of J (Theorem 1.3)
+      - source:
+          k: 114
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: a direct summand generated by μ_k (Theorems 1.2, 1.4)
+      - source:
+          k: 115
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/59
+            note: 'a direct summand: the image of J, cyclic of order m(58) = 1416 (Theorem 1.5)'
+      - source:
+          k: 119
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - >-
+                \mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/31\oplus\mathbb{Z}/61
+            surjects_onto:
+              - >-
+                \mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/25\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/13\oplus\mathbb{Z}/31\oplus\mathbb{Z}/61
+            note: >-
+              the image of J is cyclic of order m(60) = 6814407600 or twice that, and e′_R maps π^S_119 onto Z/6814407600
+              (Theorem 1.6); its odd part is a direct summand
+      - source:
+          k: 120
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: 'a direct summand: the image of J (Theorem 1.1)'
+      - source:
+          k: 121
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - (\mathbb{Z}/2)^{2}
+            note: a direct summand, generated by μ_k and the image of J (Theorem 1.3)
+      - source:
+          k: 122
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/2
+            note: a direct summand generated by μ_k (Theorems 1.2, 1.4)
+      - source:
+          k: 123
+        value:
+          latex: '?'
+          plain: '?'
+          bounds:
+            contains:
+              - \mathbb{Z}/8\oplus\mathbb{Z}/3
+            note: 'a direct summand: the image of J, cyclic of order m(62) = 24 (Theorem 1.5)'
   - id: bhhm_coker_j_two_primary_stems_96_122
     atlas: classical_stable
     title: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald)
@@ -12996,6 +13234,31 @@ problems:
         Corollary 5.3.7, its proof and Remark 5.3.8 read on the page images of arXiv 1909.05185v3, pp. 58–59; the
         classical statement on p. 3. That the first concerned cell for n = 2 is π_{3,0}(S^{3,2}) (i = 3 = 2n − 1, the
         uncontracted sheaf) is the atlas's translation. The comparison with the classical vanishing is the atlas's.
+    added: '2026-12-05'
+  - id: adams_conjecture_problem
+    title: The Adams conjecture
+    status: proved
+    statement: >-
+      Adams conjectured that for every integer $k$, every finite CW-complex $X$ and every real virtual bundle $y$ over
+      $X$, some power $k^e$ kills $(\Psi^k-1)y$ in $J(X)$, the group of real vector bundles up to fibre homotopy
+      equivalence of their sphere bundles. He proved two cases: combinations of $O(1)$- and $O(2)$-bundles, and bundles
+      over an even sphere $S^{2n}$ that come from complex ones; the second leads, in his Part II, to his result on
+      the stable $J$-homomorphism. If the conjecture holds, his computable group $J''(X)$ is an upper bound for $J(X)$.
+      Quillen proved the conjecture for real vector bundles over finite complexes. With it the image of $J$ in the stems
+      $8k-1$ is a direct summand of the order predicted by the Bernoulli denominators.
+    history:
+      - {date: 1963, event: 'stated; proved for combinations of O(1)- and O(2)-bundles and over S^{2n} for bundles from K_C', ref: Adams1963, locator: 'Conjecture 1.2, Theorems 1.3 and 1.4 (p. 183)'}
+      - {date: 1971, event: proved for real vector bundles over finite complexes, ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
+    about:
+      - {atlas: classical_stable}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Adams 1963 read on the page images of pp. 181–184 (A-70); Quillen's Theorem 1.1 as read for the reference
+        `Quillen1971` (docs/VERIFICATION.md). The last sentence is the atlas's table `adams_image_of_j_stems_91_124`
+        (Adams 1966, Quillen 1971), not read anew here.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript
