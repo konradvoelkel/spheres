@@ -2459,3 +2459,31 @@ ec64c0558ab41a6e…, pp. 5–6), all on page images. Wilson–Østvær, arXiv 16
 
 Checks made by the atlas: reading $[S^n,\Sigma^\infty(X_+)]$ for $X$ a point as $\pi_{n,0}$ (Morel writes $\mathbb{G}_m$
 separately, as in Theorem 6.2.1); that the known results leave the $p$-primary parts and general finite generation open.
+
+## Log, 2026-12-05 (Claude, C₂ stable: Araki–Iriye 1982, the original of `araki_iriye_low_stems`, lane D)
+
+Read the journal version (Osaka J. Math. 19 (1982), 1–55; received April 28, 1980) on the page images of Konrad's scan
+(local `araki-iriye82.pdf`, 56 pp.; the text layer is unusable). Pages 1–4, 18, 22–35, 38, 53–55 were read; pp. 31, 32, 34, 38 and 54 also at
+300 dpi. Indexing (p. 1, p. 3): $\pi^S_{p,q}$ (Landweber's notation, Bredon's $\pi_{p+q,p}$) $=\operatorname{colim}[\Sigma^{k+p,l+q},\Sigma^{k,l}]$,
+with forgetful map $\psi\colon\pi^S_{p,q}\to\pi^S_{p+q}$ and fixed point map $\phi\colon\pi^S_{p,q}\to\pi^S_q$. So $p$ counts sign and $q$ trivial
+coordinates, and **$\pi^S_{p,q}=\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$** (Milnor–Witt degree $s-w=q$), as `/conventions/` says. Their
+"$k$ stem" is $p+q=s$; each stem has one theorem listing $\pi^S_{p,k-p}$ for all $p$, by $p$ mod 4, 8 or 16.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Araki–Iriye (journal scan) | Introduction (p. 1); §1 (p. 3) | the indexing above; stems $p+q\le8$ in this paper, up to 13 announced | `araki_iriye_low_stems` (index translation) |
+| Araki–Iriye | Proposition 4.8 (p. 18) | $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$, split by $\chi^{q-p}\circ Sq$ | the $\pi^s_k$ summands; erratum `araki_iriye_1982_theorem_13_12_v` |
+| Araki–Iriye | Proposition 7.0 (p. 22) | $\phi\colon\pi^S_{p,q}\cong\pi^S_q$ for $p+q<0$ | cells $s=-2,-1$ (14) |
+| Araki–Iriye | Theorem 7.6 (p. 23) | stem 0: $\pi_{0,0}=A$; $\pi_{1,-1}=0$; $\pi_{2n,-2n}\cong\mathbb{Z}\oplus\pi_{-2n}$; $\pi_{2n+1,-2n-1}\cong\mathbb{Z}/2\oplus\pi_{-2n-1}$ ($n\ne0$) | cells $s=0$ |
+| Araki–Iriye | Theorem 8.7 (p. 25) | stem 1, items i)–vi) | cells $s=1$ |
+| Araki–Iriye | Theorem 9.6 (pp. 27–28) | stem 2, items i)–vi) | cells $s=2$ |
+| Araki–Iriye | Theorem 10.11 (p. 31) | stem 3, items i)–ix) | cells $s=3$ |
+| Araki–Iriye | Theorem 11.3 (p. 32) | stem 4, items i)–ix) | cells $s=4$ |
+| Araki–Iriye | Theorem 12.4 (p. 34) | stem 5, items i)–x) | cells $s=5$ |
+| Araki–Iriye | Theorem 13.12 (p. 38) | stem 6, items i)–xii); item v) prints the summand $\pi^S_{n+6}$, read as $\pi^S_{-8n+6}$ | cells $s=6$; erratum `araki_iriye_1982_theorem_13_12_v` |
+| Araki–Iriye | Theorem 15.26 iv) (p. 54) | $\pi^S_{8,0}=\mathbb{Z}\oplus(\mathbb{Z}/2)^4$ (generators $\hat\eta y_7$; $\mathring\eta_8\sigma$, $\rho\mathring\eta_8\sigma$, $\mathring\varepsilon_8$, $\rho\mathring\varepsilon_8$) | not entered (cell $(8,8)$ of `araki_iriye_more_stems` agrees; coordinator's check of Bredon's "Z_16") |
+
+Comparison: all 63 cells of `araki_iriye_low_stems` ($-2\le s\le6$, $-3\le s-w\le3$) agree with the original at the item
+and $n$ named in each cell's citation; the summands marked $\pi^s_k$ are exactly the $\pi^S_q$ summands of the theorems.
+Read but not entered: Theorem 7.6–13.12 at $q=4$ (the row $s-w=4$ of `araki_iriye_more_stems`, $s\le6$: all agree), Theorems
+8.8, 9.7, 10.12, 11.4 (relations), Propositions 8.3–13.11 (the restricted groups $\lambda$).

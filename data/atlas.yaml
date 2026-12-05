@@ -2836,6 +2836,20 @@ references:
       Read as arXiv v1 (13 Aug 2025) on the page images of pp. 5–6. Defines $\mathbb{A}^1$-invariant motivic
       cohomology of a qcqs scheme $X$ through $H\mathbb{Z}^{\mathbb{A}}_X:=s^0\mathrm{KGL}_X$ (Definition 1.5) and
       proves that the unit map induces $s^0(\mathbb{1}_X)\simeq H\mathbb{Z}^{\mathbb{A}}_X$ (Theorem 1.6).
+  - id: ArakiIriye1982
+    type: article
+    authors: [Shôrô Araki, Kouyemon Iriye]
+    title: Equivariant stable homotopy groups of spheres with involutions. I
+    year: 1982
+    venue: Osaka Journal of Mathematics
+    volume: '19'
+    pages: 1–55
+    note: >-
+      Read on the page images of a scan of the journal version (received April 28, 1980); the scan's text layer is
+      unusable. $\pi^S_{p,q}$ is Landweber's notation, Bredon's $\pi_{p+q,p}$ (p. 1); the forgetful map goes to
+      $\pi^S_{p+q}$ and the fixed point map to $\pi^S_q$, so $\pi^S_{p,q}$ is the atlas's $\pi^{C_2}_{s,w}$ with $s=p+q$,
+      $w=p$. The stems $p+q\leq8$ are computed here, one theorem per stem (Proposition 7.0 and Theorems 7.6, 8.7, 9.6,
+      10.11, 11.3, 12.4, 13.12, 14.18, 15.26); the stems up to 13 were announced for later parts.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -7159,76 +7173,281 @@ tables:
     group_kind: abelian
     regime: stable
     status: proved
-    statement: $\pi^{C_2}_{s,w}$ for $-2\leq s\leq6$ and Milnor–Witt degree $-3\leq s-w\leq3$, from Dugger–Isaksen's Table 1, which summarizes Araki–Iriye. $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed.
+    statement: >-
+      $\pi^{C_2}_{s,w}$ for $-2\leq s\leq6$ and Milnor–Witt degree $-3\leq s-w\leq3$, from Dugger–Isaksen's Table 1,
+      which summarizes Araki–Iriye; every cell is stated in Araki–Iriye's Part I, whose $\pi^S_{p,q}$ is
+      $\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$. $\pi^s_k$ marks a summand split off by the fixed point map; groups are
+      not completed.
     techniques: []
     citations:
-      - {ref: DuggerIsaksen2017, locator: Table 1, note: summarizing Araki–Iriye 1982 and Iriye 1982}
-    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: values read off the rendered page; Araki–Iriye not read}
+      - {ref: DuggerIsaksen2017, locator: Table 1, role: transcribed_from, note: summarizing Araki–Iriye 1982 and Iriye 1982}
+      - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22); Theorems 7.6 (p. 23), 8.7 (p. 25), 9.6 (pp. 27–28), 10.11 (p. 31), 11.3 (p. 32), 12.4 (p. 34), 13.12 (p. 38)', role: original, note: 'one statement per stem p + q; each cell names its item and n'}
+      - {ref: ArakiIriye1982, locator: 'Introduction (p. 1)', role: original, note: 'ψ: π_{p,q} → π_{p+q}, φ: π_{p,q} → π_q; Bredon''s π_{p+q,p}: hence s = p + q, w = p'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1, the splitting by the squaring operation Sq'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Dugger–Isaksen's Table 1 was read off the rendered page (2026-12-04). Araki–Iriye Part I read on the page
+        images of the journal scan, pp. 1–4, 18, 22–35, 38 and 53–55 (2026-12-05): all 63 cells agree with the
+        original. In Theorem 13.12 v) (p. 38) the printed summand $\pi^S_{n+6}$ is read as $\pi^S_{-8n+6}$ (erratum
+        `araki_iriye_1982_theorem_13_12_v`); of this table only the cell $(6,8)$ depends on that reading. Iriye's
+        Part II is not needed for these stems.
     added: '2026-12-04'
     cells:
-      - {source: {s: -2, w: -5}, value: {latex: '\pi^s_{3}', plain: pi^s_3}}
-      - {source: {s: -1, w: -4}, value: {latex: '\pi^s_{3}', plain: pi^s_3}}
-      - {source: {s: 0, w: -3}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{3}', plain: Z/2 + pi^s_3}}
-      - {source: {s: 1, w: -2}, value: {latex: '\mathbb{Z}/4\oplus\pi^s_{3}', plain: Z/4 + pi^s_3}}
-      - {source: {s: 2, w: -1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
-      - {source: {s: 3, w: 0}, value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/24 + Z/8 + pi^s_3}}
-      - {source: {s: 4, w: 1}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
-      - {source: {s: 5, w: 2}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
-      - {source: {s: 6, w: 3}, value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: Z/8 + pi^s_3}}
-      - {source: {s: -2, w: -4}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
-      - {source: {s: -1, w: -3}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
-      - {source: {s: 0, w: -2}, value: {latex: '\mathbb{Z}\oplus\pi^s_{2}', plain: Z + pi^s_2}}
-      - {source: {s: 1, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: Z/2 + pi^s_2}}
-      - {source: {s: 2, w: 0}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{2}', plain: (Z/2)^2 + pi^s_2}}
-      - {source: {s: 3, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: Z/2 + pi^s_2}}
-      - {source: {s: 4, w: 2}, value: {latex: '\pi^s_{2}', plain: pi^s_2}}
-      - {source: {s: 5, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 6, w: 4}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: -2, w: -3}, value: {latex: '\pi^s_{1}', plain: pi^s_1}}
-      - {source: {s: -1, w: -2}, value: {latex: '\pi^s_{1}', plain: pi^s_1}}
-      - {source: {s: 0, w: -1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: Z/2 + pi^s_1}}
-      - {source: {s: 1, w: 0}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{1}', plain: (Z/2)^2 + pi^s_1}}
-      - {source: {s: 2, w: 1}, value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: Z/2 + pi^s_1}}
-      - {source: {s: 3, w: 2}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
-      - {source: {s: 4, w: 3}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 5, w: 4}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 6, w: 5}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -2, w: -2}, value: {latex: '\pi^s_{0}', plain: pi^s_0}}
-      - {source: {s: -1, w: -1}, value: {latex: '\pi^s_{0}', plain: pi^s_0}}
-      - {source: {s: 0, w: 0}, value: {latex: '\mathbb{Z}\oplus\pi^s_{0}', plain: Z + pi^s_0}}
-      - {source: {s: 1, w: 1}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 2, w: 2}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 3, w: 3}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 4, w: 4}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 5, w: 5}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 6, w: 6}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: Z + Z/2}}
-      - {source: {s: -2, w: -1}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -1, w: 0}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 0, w: 1}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 1, w: 2}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 2, w: 3}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 3, w: 4}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
-      - {source: {s: 4, w: 5}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 5, w: 6}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 6, w: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: -2, w: 0}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -1, w: 1}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 0, w: 2}, value: {latex: '\mathbb{Z}', plain: Z}}
-      - {source: {s: 1, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 2, w: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {s: 3, w: 5}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {s: 4, w: 6}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 5, w: 7}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 6, w: 8}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {s: -2, w: 1}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -1, w: 2}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 0, w: 3}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 1, w: 4}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {source: {s: 2, w: 5}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 3, w: 6}, value: {latex: '\mathbb{Z}/12', plain: Z/12}}
-      - {source: {s: 4, w: 7}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 5, w: 8}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 6, w: 9}, value: {latex: '0', plain: '0'}}
+      - source: {s: -2, w: -5}
+        value: {latex: '\pi^s_{3}', plain: 'pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-5,3)'}
+      - source: {s: -1, w: -4}
+        value: {latex: '\pi^s_{3}', plain: 'pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-4,3)'}
+      - source: {s: 0, w: -3}
+        value: {latex: '\mathbb{Z}/2\oplus\pi^s_{3}', plain: 'Z/2 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 iv), n = -2 (p. 23)', role: original, note: '(p,q) = (-3,3)'}
+      - source: {s: 1, w: -2}
+        value: {latex: '\mathbb{Z}/4\oplus\pi^s_{3}', plain: 'Z/4 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 v), n = -1 (p. 25)', role: original, note: '(p,q) = (-2,3)'}
+      - source: {s: 2, w: -1}
+        value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: 'Z/8 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 vi), n = -1 (p. 28)', role: original, note: '(p,q) = (-1,3)'}
+      - source: {s: 3, w: 0}
+        value: {latex: '\mathbb{Z}/24\oplus\mathbb{Z}/8\oplus\pi^s_{3}', plain: 'Z/24 + Z/8 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 iv), n = 0 (p. 31)', role: original, note: '(p,q) = (0,3)'}
+      - source: {s: 4, w: 1}
+        value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: 'Z/8 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 v), n = 0 (p. 32)', role: original, note: '(p,q) = (1,3)'}
+      - source: {s: 5, w: 2}
+        value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: 'Z/8 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 vii), n = 0 (p. 34)', role: original, note: '(p,q) = (2,3)'}
+      - source: {s: 6, w: 3}
+        value: {latex: '\mathbb{Z}/8\oplus\pi^s_{3}', plain: 'Z/8 + pi^s_3'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 viii), n = 0 (p. 38)', role: original, note: '(p,q) = (3,3)'}
+      - source: {s: -2, w: -4}
+        value: {latex: '\pi^s_{2}', plain: 'pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-4,2)'}
+      - source: {s: -1, w: -3}
+        value: {latex: '\pi^s_{2}', plain: 'pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-3,2)'}
+      - source: {s: 0, w: -2}
+        value: {latex: '\mathbb{Z}\oplus\pi^s_{2}', plain: 'Z + pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 iii), n = -1 (p. 23)', role: original, note: '(p,q) = (-2,2)'}
+      - source: {s: 1, w: -1}
+        value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: 'Z/2 + pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 vi), n = -1 (p. 25)', role: original, note: '(p,q) = (-1,2)'}
+      - source: {s: 2, w: 0}
+        value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{2}', plain: '(Z/2)^2 + pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 iii), n = 0 (p. 27)', role: original, note: '(p,q) = (0,2)'}
+      - source: {s: 3, w: 1}
+        value: {latex: '\mathbb{Z}/2\oplus\pi^s_{2}', plain: 'Z/2 + pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 v), n = 0 (p. 31)', role: original, note: '(p,q) = (1,2)'}
+      - source: {s: 4, w: 2}
+        value: {latex: '\pi^s_{2}', plain: 'pi^s_2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 vi), n = 0 (p. 32)', role: original, note: '(p,q) = (2,2)'}
+      - source: {s: 5, w: 3}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 i) (p. 34)', role: original, note: '(p,q) = (3,2)'}
+      - source: {s: 6, w: 4}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 i) (p. 38)', role: original, note: '(p,q) = (4,2)'}
+      - source: {s: -2, w: -3}
+        value: {latex: '\pi^s_{1}', plain: 'pi^s_1'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-3,1)'}
+      - source: {s: -1, w: -2}
+        value: {latex: '\pi^s_{1}', plain: 'pi^s_1'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-2,1)'}
+      - source: {s: 0, w: -1}
+        value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: 'Z/2 + pi^s_1'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 iv), n = -1 (p. 23)', role: original, note: '(p,q) = (-1,1)'}
+      - source: {s: 1, w: 0}
+        value: {latex: '(\mathbb{Z}/2)^{2}\oplus\pi^s_{1}', plain: '(Z/2)^2 + pi^s_1'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 iii), n = 0 (p. 25)', role: original, note: '(p,q) = (0,1)'}
+      - source: {s: 2, w: 1}
+        value: {latex: '\mathbb{Z}/2\oplus\pi^s_{1}', plain: 'Z/2 + pi^s_1'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 iv), n = 0 (p. 28)', role: original, note: '(p,q) = (1,1)'}
+      - source: {s: 3, w: 2}
+        value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 i) (p. 31)', role: original, note: '(p,q) = (2,1)'}
+      - source: {s: 4, w: 3}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 i) (p. 32)', role: original, note: '(p,q) = (3,1)'}
+      - source: {s: 5, w: 4}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 ii) (p. 34)', role: original, note: '(p,q) = (4,1)'}
+      - source: {s: 6, w: 5}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 ii) (p. 38)', role: original, note: '(p,q) = (5,1)'}
+      - source: {s: -2, w: -2}
+        value: {latex: '\pi^s_{0}', plain: 'pi^s_0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-2,0)'}
+      - source: {s: -1, w: -1}
+        value: {latex: '\pi^s_{0}', plain: 'pi^s_0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-1,0)'}
+      - source: {s: 0, w: 0}
+        value: {latex: '\mathbb{Z}\oplus\pi^s_{0}', plain: 'Z + pi^s_0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 i) (p. 23)', role: original, note: '(p,q) = (0,0); A = Z·1 ⊕ Z·ρ, the Burnside ring'}
+      - source: {s: 1, w: 1}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 i) (p. 25)', role: original, note: '(p,q) = (1,0)'}
+      - source: {s: 2, w: 2}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 i) (p. 27)', role: original, note: '(p,q) = (2,0)'}
+      - source: {s: 3, w: 3}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 ii) (p. 31)', role: original, note: '(p,q) = (3,0)'}
+      - source: {s: 4, w: 4}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 ii) (p. 32)', role: original, note: '(p,q) = (4,0)'}
+      - source: {s: 5, w: 5}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 iii) (p. 34)', role: original, note: '(p,q) = (5,0)'}
+      - source: {s: 6, w: 6}
+        value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 iii) (p. 38)', role: original, note: '(p,q) = (6,0)'}
+      - source: {s: -2, w: -1}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (-1,-1)'}
+      - source: {s: -1, w: 0}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (0,-1)'}
+      - source: {s: 0, w: 1}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 ii) (p. 23)', role: original, note: '(p,q) = (1,-1)'}
+      - source: {s: 1, w: 2}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 ii) (p. 25)', role: original, note: '(p,q) = (2,-1)'}
+      - source: {s: 2, w: 3}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 ii) (p. 27)', role: original, note: '(p,q) = (3,-1)'}
+      - source: {s: 3, w: 4}
+        value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 iii) (p. 31)', role: original, note: '(p,q) = (4,-1)'}
+      - source: {s: 4, w: 5}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 iii) (p. 32)', role: original, note: '(p,q) = (5,-1)'}
+      - source: {s: 5, w: 6}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 iv) (p. 34)', role: original, note: '(p,q) = (6,-1)'}
+      - source: {s: 6, w: 7}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 iv) (p. 38)', role: original, note: '(p,q) = (7,-1)'}
+      - source: {s: -2, w: 0}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (0,-2)'}
+      - source: {s: -1, w: 1}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (1,-2)'}
+      - source: {s: 0, w: 2}
+        value: {latex: '\mathbb{Z}', plain: 'Z'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 iii), n = 1 (p. 23)', role: original, note: '(p,q) = (2,-2)'}
+      - source: {s: 1, w: 3}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 vi), n = 0 (p. 25)', role: original, note: '(p,q) = (3,-2)'}
+      - source: {s: 2, w: 4}
+        value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 iii), n = 1 (p. 27)', role: original, note: '(p,q) = (4,-2)'}
+      - source: {s: 3, w: 5}
+        value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 ix), n = 0 (p. 31)', role: original, note: '(p,q) = (5,-2)'}
+      - source: {s: 4, w: 6}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 ix), n = 0 (p. 32)', role: original, note: '(p,q) = (6,-2)'}
+      - source: {s: 5, w: 7}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 x), n = 0 (p. 34)', role: original, note: '(p,q) = (7,-2)'}
+      - source: {s: 6, w: 8}
+        value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 v), n = 1 (p. 38)', role: original, note: '(p,q) = (8,-2); the printed summand π^S_{n+6} read as π^S_{-8n+6} = 0 (misprint, erratum araki_iriye_1982_theorem_13_12_v)'}
+      - source: {s: -2, w: 1}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (1,-3)'}
+      - source: {s: -1, w: 2}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: original, note: '(p,q) = (2,-3)'}
+      - source: {s: 0, w: 3}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 7.6 iv), n = 1 (p. 23)', role: original, note: '(p,q) = (3,-3)'}
+      - source: {s: 1, w: 4}
+        value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 8.7 iii), n = 1 (p. 25)', role: original, note: '(p,q) = (4,-3)'}
+      - source: {s: 2, w: 5}
+        value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 9.6 iv), n = 1 (p. 28)', role: original, note: '(p,q) = (5,-3)'}
+      - source: {s: 3, w: 6}
+        value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 10.11 vi), n = 1 (p. 31)', role: original, note: '(p,q) = (6,-3)'}
+      - source: {s: 4, w: 7}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 11.3 vii), n = 1 (p. 32)', role: original, note: '(p,q) = (7,-3)'}
+      - source: {s: 5, w: 8}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 12.4 v), n = 2 (p. 34)', role: original, note: '(p,q) = (8,-3)'}
+      - source: {s: 6, w: 9}
+        value: {latex: '0', plain: '0'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 13.12 vi), n = 1 (p. 38)', role: original, note: '(p,q) = (9,-3)'}
   - id: iwx_stable_stems_20_21
     atlas: classical_stable
     title: Stable stems 20 and 21, after Isaksen–Wang–Xu
@@ -14010,6 +14229,38 @@ errata:
         atlas's reading of the proof.
     added: '2026-12-05'
 
+  - id: araki_iriye_1982_theorem_13_12_v
+    kind: misprint
+    title: Araki–Iriye, Theorem 13.12 v), the summand $\pi^S_{n+6}$
+    statement: >-
+      Theorem 13.12 v) prints $\pi^S_{8n,-8n+6}\approx\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\pi^S_{n+6}$ for any integer
+      $n$. The fixed point map goes to $\pi^S_q=\pi^S_{-8n+6}$, and every other item of the theorem ends in
+      $\pi^S_q$; read literally, $n=1$ would give $\pi^{C_2}_{6,8}$ a summand $\pi^s_7\cong\mathbb{Z}/240$, although
+      $q=-2<-1$, where Proposition 4.8 gives $\lambda_{8,-2}\oplus\pi^S_{-2}$. The subscript was meant to be
+      $-8n+6$; for $n=0$ both readings agree.
+    sources:
+      - {ref: ArakiIriye1982, locator: 'Theorem 13.12 v) (p. 38)', says: 'the last summand is printed as $\pi^S_{n+6}$, for any integer $n$'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', says: '$\pi^S_{p,q}\approx\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$'}
+    about:
+      - {atlas: c2_stable, source: {s: 6, w: 8}}
+    resolution:
+      state: resolved
+      text: >-
+        The paper's own Proposition 4.8 and the pattern of the other eleven items settle it: the summand is
+        $\pi^S_{-8n+6}$, which is $0$ for $n\geq1$. The atlas's transcription of Dugger–Isaksen's Table 1 has
+        $(\mathbb{Z}/2)^2$ at $(6,8)$, the corrected reading.
+      by:
+        - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
+    atlas_choice: >-
+      The table `araki_iriye_low_stems` keeps $(\mathbb{Z}/2)^2$ at $(6,8)$, with a cell citation naming this reading.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem 13.12 and Proposition 4.8 read on the page images of the scan (pp. 18, 38; p. 38 at 300 dpi). That the
+        subscript is a misprint is the atlas's reading, drawn from Proposition 4.8 and the other items.
+    added: '2026-12-05'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

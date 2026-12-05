@@ -48,6 +48,10 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
 - Morel, *On the motivic $\pi_0$ of the sphere spectrum* (2002/2004), Conjecture 1.1.4: the finite generation
   conjecture for stable motivic homotopy groups over finite fields as an open problem, with Wilson–Østvær 2017
   ($\ell$-primary finiteness, the weight-zero stems with $p$ inverted up to $n=18$) as partial progress.
+- Araki–Iriye 1982 (`ArakiIriye1982`, Osaka J. Math. 19, 1–55), read on the page images of the journal scan: the original of
+  `araki_iriye_low_stems` (Proposition 7.0, Theorems 7.6–13.12), now cited on the table and on each of its 63 cells with the theorem
+  item and $n$; Dugger–Isaksen's Table 1 becomes the `transcribed_from` source. All 63 values agree. A misprint in Theorem 13.12 v)
+  ($\pi^S_{n+6}$ for $\pi^S_{-8n+6}$) is recorded as the erratum `araki_iriye_1982_theorem_13_12_v`.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the
