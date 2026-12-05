@@ -1767,3 +1767,22 @@ of pp. 365–366 and in the text of pp. 367 and 381–383.
 
 Not entered: the $E_\infty$-term as cells (a spectral-sequence term is not a group; the groups it describes in stems
 $4k-1$ are the image of J, which is A-14's from Adams J(X) IV); the unstable and Moore-spectrum statements of §§2–5.
+
+## Log, 2026-12-04 (Claude, classical unstable: Mahowald, the image of J in the EHP sequence)
+
+Read in a JSTOR scan of the journal version (Annals 116, 1982), on the page images of pp. 67–68 and 109, and in the text
+of pp. 65–69 and 108–110. The correction (Annals 120, 1984, 399) was not available and was not read.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1982 (journal) | §1 (pp. 65–66) | James's 2-local fibration $S^n\to\Omega S^{n+1}\to\Omega S^{2n+1}$; the filtration of $QS^0$ by $\Omega^nS^n$ and its spectral sequence with $E_1$ the homotopy of odd spheres; the stable EHP sequence via Snaith's maps | technique `ehp_spectral_sequence` |
+| Mahowald 1982 | Theorems 1.1–1.4 (pp. 67–68) | after inverting $v_1$ the EHP and stable EHP spectral sequences are isomorphic; $v_1^{-1}\pi_*$ of odd spheres and stunted projective spaces | technique `ehp_spectral_sequence` |
+| Mahowald 1982 | Theorem 1.5 (p. 68) | $\pi_j(\Omega^{2n+1}S^{2n+1})\to J_j(P^{2n})$ onto for $j\ge2n+1$, $j\not\equiv-2$ mod 8 (with an exception tied to the Kervaire problem) | family (sketch) |
+| Mahowald 1982 | Theorem 1.6 (p. 68) and the paragraph after it (p. 69) | $n\equiv3,5$ mod 8, $n>3$: $\pi_{j+n}(S^n)\neq0$ for all $j\ge n$; follows from 1.5 and the table after 7.9 | `mahowald_image_of_j_nonvanishing` |
+| Mahowald 1982 | Theorems 8.2, 8.3 and the paragraph after 8.3 (pp. 108–109) | Adams filtrations of the image of J generators in stems $8k$, $8k+1$, $8k+3$; the $v_1$-periodic homotopy studied is the image of J | note `telescope_conjecture` (A-54/A-55) |
+
+Checked against the atlas: every cell the atlas has on $S^n$, $n\equiv3,5$ mod 8, in stems $k\ge n$ is nonzero (integral
+Toda cells $n=5,11,13,19$, $k\le19$; 2-primary cells of A-06/A-07 for $20\le k\le33$).
+
+Not entered: Theorem 8.4 (sphere of origin of the image of J, p. 109; misprinted, see notes); the Conjectures 1–3 of §9
+(pp. 109–110; exponent conjectures, no cells); Theorems 1.0–1.5 as cells (statements about $v_1$-localized homotopy).

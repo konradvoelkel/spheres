@@ -621,6 +621,32 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version. The slope
             $1/5$ rewrites Theorem 1.1(c), $E_\infty^{s,t}=0$ for $6s>t+12$, in the coordinates (stem $t-s$, filtration $s$);
             that rewriting is the atlas's.
+    - id: ehp_spectral_sequence
+      label: EHP sequence (classical)
+      category: spectral_sequence
+      description: >-
+        James's 2-local fibrations $S^n\to\Omega S^{n+1}\to\Omega S^{2n+1}$ (suspension E, Hopf invariant H, boundary P),
+        assembled into a spectral sequence from the unstable groups of odd spheres to the stable stems.
+      references: [Mahowald1982, James1957]
+      summary:
+        text: >-
+          James showed that, localized at 2, there are fibrations $S^n\to\Omega S^{n+1}\to\Omega S^{2n+1}$, whose maps are called
+          E (suspension), H (Hopf invariant) and P (the boundary). Mahowald assembles them into one spectral sequence: filtering
+          $QS^0$ by $\Omega^nS^n$ gives an $E_1$-term made of the homotopy of odd spheres and an abutment the stable stems, recording
+          on which sphere a class is born. Comparing it after inverting $v_1$ with a stable version built from projective spaces
+          computes the image of J in the homotopy of odd spheres.
+        citations:
+          - {ref: Mahowald1982, locator: '§1, Introduction (pp. 65–66)'}
+          - {ref: Mahowald1982, locator: Theorem 1.1 (p. 67)}
+          - {ref: James1957, locator: '§1 Introduction (p. 74): the suspension sequence; Theorem (1.1)'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version (JSTOR), and
+            James 1957 as read for A-47 (the original of the exact EHP sequence). The
+            last sentence paraphrases Theorems 1.1–1.4 (the $v_1$-periodic homotopy of odd spheres).
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -2158,6 +2184,20 @@ references:
       bo-resolution of the sphere in filtrations 0 and 1 and a vanishing line; Theorem 6.3 says these are the only
       $v_1$-periodic classes. The infinite family $\eta_j$ in stems $2^j$ is not in this paper (it is Mahowald,
       Topology 16 (1977), reference [5] there).
+  - id: Mahowald1982
+    type: article
+    authors: [Mark Mahowald]
+    title: The image of J in the EHP sequence
+    year: 1982
+    venue: Annals of Mathematics (2)
+    volume: '116'
+    pages: 65–112
+    doi: 10.2307/2007048
+    note: >-
+      Read in a JSTOR scan of the journal version, on the page images of pp. 65–68 and 108–110. All spaces are
+      localized at 2. A correction appeared in Annals 120 (1984), 399; it was not available and was not read, so the
+      atlas cannot say which statements it affects. Theorem 8.4 (p. 109, the sphere of origin of the image of J) is
+      printed with evident misprints and is not entered.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4925,6 +4965,46 @@ families:
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
+  - id: mahowald_image_of_j_nonvanishing
+    atlas: classical_unstable
+    title: Nonzero unstable groups on the spheres S^n, n ≡ 3, 5 mod 8 (Mahowald)
+    params: [n, i]
+    where: (n % 8 == 3 or n % 8 == 5) and n > 3 and i >= 2*n
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero: an element of 2-power order coming from the image of J (Mahowald 1982, Theorem 1.6)'}
+    statement: >-
+      For $n\equiv3,5\pmod 8$, $n>3$, the group $\pi_{n+k}(S^n)$ is nonzero for every stem $k\ge n$. Where the atlas
+      knows the group (Toda's tables up to stem 19) it is nonzero, as are the 2-primary groups of stems 20–33; elsewhere
+      the family records only that the group is nonzero.
+    sketch: >-
+      Localized at 2, Mahowald compares the EHP spectral sequence with a stable EHP sequence built from stunted
+      projective spaces and the image-of-J spectrum, after inverting $v_1$. Theorem 1.5 lifts the classes of
+      $J_j(P^{2n})$ to $\pi_j(\Omega^{2n+1}S^{2n+1})$; for $n\equiv3,5\pmod 8$ the calculations of §7 show that these
+      groups are nonzero in every degree $j\ge n$.
+    techniques:
+      - {id: ehp_spectral_sequence, role: primary}
+      - {id: bo_resolution, role: contributory}
+    citations:
+      - {ref: Mahowald1982, locator: 'Theorem 1.6 (p. 68)', note: 'π_{j+n}(S^n) ≠ 0 for all j ≥ n when n ≡ 3, 5 mod 8, n > 3 (2-local throughout the paper)'}
+      - {ref: Mahowald1982, locator: 'Theorem 1.5 (p. 68) and the paragraph after Theorem 1.6 (p. 69)', note: 'Theorem 1.6 follows from 1.5 and the calculations of §7 (the table after 7.9), not read in detail'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Theorem 1.6 read on the page image (p. 68). The correction (Annals 120, 1984, 399) was not read. The theorem agrees
+        with every cell the atlas has on these spheres (integral $k\le19$, 2-primary $20\le k\le33$: all nonzero); the open
+        status of the groups is the atlas's.
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

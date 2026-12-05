@@ -156,6 +156,8 @@
   now cited first-hand (Theorem 1.1; Theorem 0.1) in the note "Kervaire invariant one — dimensions 2, 6, 14, 30, 62, 126".
 - Mahowald, *bo-resolutions* (Pacific J. Math. 1981): the technique "bo-resolution", the spectral sequence that
   determines the $v_1$-periodic 2-primary stable stems.
+- Mahowald, *The image of J in the EHP sequence* (Annals 1982): a family of the classical unstable atlas, $\pi_{n+k}(S^n)\neq0$
+  for $n\equiv3,5\pmod 8$, $n>3$, $k\ge n$; the technique "EHP sequence".
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
