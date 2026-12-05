@@ -82,6 +82,9 @@
   classical stable atlas, integrally (2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part); the
   stems 51, 60 and 62 now determined (superseding the 2-primary-only entries), and the nine stems with remaining
   alternatives (70, 71, 82–87, 90) as open entries with the alternatives as bounds.
+- Burklund–Isaksen–Xu, *Classical stable homotopy groups of spheres via F₂-synthetic methods* (arXiv 2408.00987): the
+  stable stems 82 and 83 determined (2-primary and integrally, superseding the open entries from Isaksen–Wang–Xu);
+  their statement on the 70- and 71-stems added to the open entries, which stay open (not proved there).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

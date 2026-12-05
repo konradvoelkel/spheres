@@ -1260,3 +1260,26 @@ agrees); Table 2 (the 2-primary $v_1$-periodic groups, quoted from Adams; they a
 Figure 1 (a chart); Theorem 1.1 (classical structure results already in the atlas: $\pi_k=0$ for $k<0$, $\pi_0=\mathbb{Z}$,
 finiteness); Theorem 6.1 and the description of the method (§§4–6, no values); the separate 2-primary cells for
 $34\le k\le90$ (they follow from the integral cells, which hold more).
+
+## Log, 2026-12-04 (Claude, stems 82 and 83 at 2; 70 and 71: Burklund–Isaksen–Xu)
+
+Read on the rendered PDF pages of arXiv 2408.00987v1 (2 Aug 2024); pages 1, 2, 5 and 14 as images, the rest in the
+text layer.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Burklund–Isaksen–Xu (arXiv 2408.00987v1) | Theorem 1.1 (p. 1) | the 2-primary component of $\pi_{82}$ is $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/8$, that of $\pi_{83}$ is $(\mathbb{Z}/2)^3\oplus(\mathbb{Z}/8)^2$ | `classical_stable_pi_82_two_primary`, `classical_stable_pi_83_two_primary`, `classical_stable_pi_82_bix`, `classical_stable_pi_83_bix` |
+| BIX v1 | Table 1 (p. 2); Theorem 2.17 (p. 14) | $h_6g+h_2e_2$ in stem 83 detects a synthetic class, so it is a permanent cycle ($d_9=0$) | the two 2-primary entries |
+| BIX v1 | §1.2 (p. 5) | the IHÉS values of $\pi_{70}$, $\pi_{71}$ are incorrect; the 2-primary $v_1$-torsion is $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$ and $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$; the underlying $d_5$ is "not proved in this manuscript" (machine computations, a personal communication) | `classical_stable_pi_70_iwx`, `classical_stable_pi_71_iwx` (replaced: citation added, still open) |
+| Isaksen–Wang–Xu, PNAS (arXiv 2001.04247v1) | Table 1, rows 82, 83 (p. 5) | the odd-primary and $v_1$-periodic columns (read for A-08) | the two integral entries |
+
+Atlas checks: BIX's 2-primary values are PNAS alternative (1) for 82 and 83 (column 1 plus the 2-part of column 3:
+$\mathbb{Z}/2$ in 82, $\mathbb{Z}/8$ in 83) and alternative (2) for 70 and 71, consistent with the pair linkage of
+PNAS §7 (orders 256/64 for 82/83, 256/1024 for 70/71). The integral sums are the atlas's own combination of the two
+sources.
+
+Not entered from Burklund–Isaksen–Xu: Tables 1–4 (Adams differentials, hidden extensions, synthetic elements and Toda
+brackets in the $\mathbb{F}_2$-synthetic Adams spectral sequence; the atlas holds groups, not these); the remark in §1.2
+that a hidden 2-extension in IWX's Table 15 (stem 70) is incorrect (no atlas item holds it); Lemma 2.x and the
+6-cell complex of §2 (construction, no values); the $\mathbb{C}$-motivic remarks in §3 (statements about
+differentials and extensions, not groups).

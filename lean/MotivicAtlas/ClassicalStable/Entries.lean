@@ -55,4 +55,26 @@ theorem classical_stable_pi_62_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_62_iwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_82_bix  sha256:fd3f141dd87b07da
+/-- Atlas `classical_stable_pi_82_bix`: The 82-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/8 + Z/3 + Z/7. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_82_bix/ -/
+theorem classical_stable_pi_82_bix :
+    Nonempty (StableStem 82 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 7) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_82_bix
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_83_bix  sha256:7a5c5ae41edb0fc3
+/-- Atlas `classical_stable_pi_83_bix`: The 83-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2 + Z/5 + Z/9 + Z/49 + Z/43. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_83_bix/ -/
+theorem classical_stable_pi_83_bix :
+    Nonempty (StableStem 83 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 5 × ZMod 9 × ZMod 49 × ZMod 43) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_83_bix
+
 end MotivicAtlas.ClassicalStable

@@ -1794,6 +1794,16 @@ references:
     volume: '9'
     pages: 309–316
     note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [6]), which quotes p. 315 for the 33-stem.'
+  - id: BurklundIsaksenXu2024
+    type: preprint
+    authors:
+      - Robert Burklund
+      - Daniel C. Isaksen
+      - Zhouli Xu
+    title: Classical stable homotopy groups of spheres via F2-synthetic methods
+    year: 2024
+    arxiv: '2408.00987'
+    note: Read as arXiv v1 (2 Aug 2024, 21 pp.); page numbers are those of that version. No journal reference on arXiv. Determines the 2-primary stems 82 and 83 (Theorem 1.1) by showing that h_6 g + h_2 e_2 is a permanent cycle in the Adams spectral sequence, with F2-synthetic methods; also corrects the values of the 70- and 71-stems given by Isaksen–Wang–Xu (IsaksenWangXu2023), on the strength of announced machine computations.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -7589,8 +7599,10 @@ entries:
   - id: classical_stable_pi_70_iwx
     atlas: classical_stable
     title: The 70-stem (2-primary part not determined)
-    source: {k: 70}
-    base: {id: integral}
+    source:
+      k: 70
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
@@ -7599,26 +7611,35 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
-        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/4)^2 / (Z/2)^6 + Z/4; linked to the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024; the other two parts are 0'
-    statement: >-
-      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{70}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024.
+        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/4)^2 / (Z/2)^6 + Z/4; linked to the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024; the other two parts are 0; Burklund–Isaksen–Xu (§1.2) state alternative (2), (Z/2)^6 + Z/4, from announced machine computations, not proved there'
+    statement: 'Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{70}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024. Burklund, Isaksen and Xu state that the value of $\pi_{70}$ in the IHÉS paper of Isaksen–Wang–Xu is incorrect, because of a non-zero Adams differential $d_5(h_1p_1)$ previously believed zero, and that the 2-primary $v_1$-torsion is $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$, which is alternative (2) of the PNAS table; they say this rests on announced machine computations and is not proved in their manuscript, so the entry stays open.'
     techniques:
-      - {id: adams_spectral_sequence, role: primary}
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 70 (v1, p. 4)'}
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 70 (v1, p. 4)
+      - ref: IsaksenWangXu2020PNAS
+        locator: Section 7 (v1, pp. 11–12)
+        note: the remaining uncertainties
+      - ref: BurklundIsaksenXu2024
+        locator: Section 1.2 (v1, p. 5)
+        note: states the value, citing a personal communication of machine computations; "not proved in this manuscript"
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives"
-    lean: {status: none}
+      note: "the open status is the source's: Table 1 lists alternatives, and the later determination is announced, not proved"
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_71_iwx
     atlas: classical_stable
     title: The 71-stem (2-primary part not determined)
-    source: {k: 71}
-    base: {id: integral}
+    source:
+      k: 71
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
@@ -7627,21 +7648,63 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
-        contains: ['\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37']
-        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + Z/4 + Z/8 / (Z/2)^5 + Z/4 + Z/8; linked to the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
-    statement: >-
-      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{71}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256.
+        contains:
+          - \mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37
+        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + Z/4 + Z/8 / (Z/2)^5 + Z/4 + Z/8; linked to the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256; the odd-primary v1-torsion and the v1-periodic part are known direct summands; Burklund–Isaksen–Xu (§1.2) state alternative (2), (Z/2)^5 + Z/4 + Z/8, from announced machine computations, not proved there'
+    statement: 'Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{71}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256. Burklund, Isaksen and Xu state that the value of $\pi_{71}$ in the IHÉS paper of Isaksen–Wang–Xu is incorrect, because of a non-zero Adams differential $d_5(h_1p_1)$ previously believed zero, and that the 2-primary $v_1$-torsion is $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$, which is alternative (2) of the PNAS table; they say this rests on announced machine computations and is not proved in their manuscript, so the entry stays open.'
     techniques:
-      - {id: adams_spectral_sequence, role: primary}
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 71 (v1, p. 4)'}
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 71 (v1, p. 4)
+      - ref: IsaksenWangXu2020PNAS
+        locator: Section 7 (v1, pp. 11–12)
+        note: the remaining uncertainties
+      - ref: BurklundIsaksenXu2024
+        locator: Section 1.2 (v1, p. 5)
+        note: states the value, citing a personal communication of machine computations; "not proved in this manuscript"
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives"
-    lean: {status: none}
+      note: "the open status is the source's: Table 1 lists alternatives, and the later determination is announced, not proved"
+    lean:
+      status: none
+    added: '2026-12-04'
+  - id: classical_stable_pi_82_bix
+    atlas: classical_stable
+    title: The 82-stem
+    source:
+      k: 82
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7
+      plain: (Z/2)^6 + Z/8 + Z/3 + Z/7
+    statement: '$\pi^s_{82}\cong(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/7$. The 2-primary component is Burklund–Isaksen–Xu, Theorem 1.1(1); the odd-primary part $\mathbb{Z}/3\oplus\mathbb{Z}/7$ is Isaksen–Wang–Xu (PNAS, Table 1, row 82). The combination is the atlas’s own: the 2-primary component of the PNAS row is its first column plus the 2-part $\mathbb{Z}/2$ of the $v_1$-periodic column, and Theorem 1.1 picks the first of the three alternatives there, $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/8$. Supersedes the open entry from Isaksen–Wang–Xu.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 1.1 (v1, p. 1)
+        note: the 2-primary component
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 82 (v1, p. 5)
+        note: the odd-primary part and the v1-periodic part
+    supersedes: classical_stable_pi_82_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: both parts read at their locators; the sum is the atlas’s own combination
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_82_iwx
     atlas: classical_stable
@@ -7672,6 +7735,71 @@ entries:
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_82_two_primary
+    atlas: classical_stable
+    title: The 82-stem at the prime 2
+    source:
+      k: 82
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8
+      plain: (Z/2)^6 + Z/8
+    statement: The 2-primary component of $\pi^s_{82}$ is $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/8$ (Burklund–Isaksen–Xu, Theorem 1.1(1)). The proof shows that $h_6g+h_2e_2$ is a permanent cycle in the Adams spectral sequence (Theorem 2.17), using the $\mathbb{F}_2$-synthetic Adams spectral sequence; before it, the group was known only up to a factor $\mathbb{Z}/2$.
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 1.1 (v1, p. 1)
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 2.17 (v1, p. 14) and Table 1 (v1, p. 2)
+        note: h_6 g + h_2 e_2 detects a synthetic class, hence is a permanent cycle; Table 1 lists d_9 of it as 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+    lean:
+      status: none
+    added: '2026-12-04'
+  - id: classical_stable_pi_83_bix
+    atlas: classical_stable
+    title: The 83-stem
+    source:
+      k: 83
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/9\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43
+      plain: (Z/2)^3 + (Z/8)^2 + Z/5 + Z/9 + Z/49 + Z/43
+    statement: '$\pi^s_{83}\cong(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}\oplus\mathbb{Z}/5\oplus\mathbb{Z}/9\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43$. The 2-primary component is Burklund–Isaksen–Xu, Theorem 1.1(2); the odd-primary parts $\mathbb{Z}/5$ ($v_1$-torsion) and $\mathbb{Z}/9\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43$ ($v_1$-periodic) are Isaksen–Wang–Xu (PNAS, Table 1, row 83). The combination is the atlas’s own: the 2-primary component of the PNAS row is its first column plus the 2-part $\mathbb{Z}/8$ of the $v_1$-periodic column, and Theorem 1.1 picks the first of the two alternatives there, $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8$. Supersedes the open entry from Isaksen–Wang–Xu.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 1.1 (v1, p. 1)
+        note: the 2-primary component
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 83 (v1, p. 5)
+        note: the odd-primary parts and the v1-periodic part
+    supersedes: classical_stable_pi_83_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: both parts read at their locators; the sum is the atlas’s own combination
+    lean:
+      status: none
+    added: '2026-12-04'
   - id: classical_stable_pi_83_iwx
     atlas: classical_stable
     title: The 83-stem (2-primary part not determined)
@@ -7700,6 +7828,37 @@ entries:
       date: '2026-12-04'
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_83_two_primary
+    atlas: classical_stable
+    title: The 83-stem at the prime 2
+    source:
+      k: 83
+    base:
+      id: two_primary
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}
+      plain: (Z/2)^3 + (Z/8)^2
+    statement: The 2-primary component of $\pi^s_{83}$ is $(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/8)^{2}$ (Burklund–Isaksen–Xu, Theorem 1.1(2)). The proof shows that $h_6g+h_2e_2$ is a permanent cycle in the Adams spectral sequence (Theorem 2.17), using the $\mathbb{F}_2$-synthetic Adams spectral sequence; before it, the group was known only up to a factor $\mathbb{Z}/2$.
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 1.1 (v1, p. 1)
+      - ref: BurklundIsaksenXu2024
+        locator: Theorem 2.17 (v1, p. 14) and Table 1 (v1, p. 2)
+        note: h_6 g + h_2 e_2 detects a synthetic class, hence is a permanent cycle; Table 1 lists d_9 of it as 0
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_84_iwx
     atlas: classical_stable
