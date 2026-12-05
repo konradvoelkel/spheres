@@ -1843,6 +1843,28 @@ references:
     pages: 198–232
     note: >-
       Read on the page images of a scan of the whole volume 27 (the article is on PDF pages 203–237; received 16 January 1953). §2 computes $H^*(K(\Pi,q);\mathbb{Z}/2)$, §3 shows that a simply connected finite polyhedron with nonzero mod 2 homology has infinitely many $i$ with $\pi_i(X)$ containing $\mathbb{Z}$ or $\mathbb{Z}/2$, §5 (nos 34–42, pp. 225–231) computes $\pi_{n+3}(S^n)$ and $\pi_{n+4}(S^n)$ for all $n$ (Théorème, p. 231). Footnote 10 (p. 229) notes the announcements of Barratt–Paechter ($\pi_6(S^3)$ contains $\mathbb{Z}/4$, which with the order 12 gives $\mathbb{Z}/12$) and of Rokhlin (results equivalent to no. 40).
+  - id: Oda1977I
+    type: article
+    authors: [Nobuyuki Oda]
+    title: On the 2-components of the unstable homotopy groups of spheres. I
+    year: 1977
+    venue: Proceedings of the Japan Academy, Series A
+    volume: '53'
+    pages: 202–205
+    doi: 10.3792/pjaa.53.202
+    note: >-
+      Read in the journal version (No. 6, communicated Nov. 12, 1977) on the page images. An announcement without proofs: the 2-components $\pi^n_{n+k}$ of $\pi_{n+k}(S^n)$ for $25\le k\le28$ and all $n$ except $n=2,4,8$ (footnote, p. 202: these follow from Toda's Proposition 4.4), with generators; §§1–4 treat the stems 25, 26, 27, 28. The proofs appeared in Oda (1979).
+  - id: Oda1977II
+    type: article
+    authors: [Nobuyuki Oda]
+    title: On the 2-components of the unstable homotopy groups of spheres. II
+    year: 1977
+    venue: Proceedings of the Japan Academy, Series A
+    volume: '53'
+    pages: 215–218
+    doi: 10.3792/pjaa.53.215
+    note: >-
+      Read in the journal version (No. 7, communicated Dec. 12, 1977) on the page images. An announcement without proofs, continuing part I: $\pi^n_{n+29}$ and $\pi^n_{n+30}$ for all $n$, $\pi^n_{n+31}$ for $n\le29$, and $\pi^n_{n+32}$, $\pi^n_{n+33}$ for $n\le8$ (again without $n=2,4,8$); §§5–8. Left open there (p. 215): one summand of $\pi^9_{40}$, and the extensions of $\pi^{10}_{41}$ and of $\pi^n_{n+33}$ for $n=6,7,8$. §6 says "the remaining part of the 31-stem" where the groups computed are those of the 30-stem (p. 217).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5606,223 +5628,226 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $25\le k\le31$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Oda (1979); the groups $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$, whose extensions Oda left open, from Inoue–Miyauchi–Mukai (2015). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+      **2-primary components, not the integral groups:** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(2)}$ for $25\le k\le31$ and $2\le n\le k+2$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Oda (1979); the groups $\pi_{40}(S^9)$ and $\pi_{41}(S^{10})$, whose extensions Oda left open, from Inoue–Miyauchi–Mukai (2015). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given. The groups for $n\ne2,4,8$ (and, in the 31-stem, $n\le29$) were first announced, with generators, by Oda (1977, parts I and II); they agree with the values here, except that Oda left one summand of $\pi_{40}(S^9)$ and the extension of $\pi_{41}(S^{10})$ open.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.5.1, stem 25 (v4, p. 263); Appendix B.5.2, stem 26 (v4, pp. 263–264); Appendix B.5.3, stem 27 (v4, pp. 264–265); Appendix B.5.4, stem 28 (v4, p. 265); Appendix B.5.5, stem 29 (v4, p. 266); Appendix B.5.6, stem 30 (v4, pp. 266–267); Appendix B.5.7, stem 31 (v4, pp. 267–268)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
       - {ref: Oda1979, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'announcement of the stems 25–28 for n ≠ 2, 4, 8, read: all groups agree'}
+      - {ref: Oda1977II, locator: '§§5–7, pp. 215–218', note: 'announcement of the stems 29, 30 and of the 31-stem for n ≤ 29 (n ≠ 2, 4, 8), read: all groups agree; π_40(S^9) and π_41(S^10) left partly open (p. 217)'}
       - {ref: InoueMiyauchiMukai2015, locator: Theorem 1.1, note: resolves the extensions of π_40(S^9) and π_41(S^10) left open by Oda; attributed in the book (p. 30); not read}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+      note: >-
+        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); checked against the announcements Oda 1977 I and II (read on the page images): every group they give agrees
     added: '2026-12-04'
     cells:
-      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 3}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
-      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}}
-      - {target: {n: 5}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/2 + Z/2 + Z/8 + (Z/2)^3}}
-      - {target: {n: 7}, source: {i: 32}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/8 + (Z/2)^3}}
-      - {target: {n: 8}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/8 + (Z/2)^3}}
-      - {target: {n: 9}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/4 + (Z/2)^2}}
-      - {target: {n: 10}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}}
-      - {target: {n: 11}, source: {i: 36}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + (Z/2)^3}}
-      - {target: {n: 12}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 13}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 14}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 15}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}}
-      - {target: {n: 16}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^2 + Z/8 + (Z/2)^2}}
-      - {target: {n: 17}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}}
-      - {target: {n: 18}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
-      - {target: {n: 19}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 20}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 21}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 22}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 23}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 24}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 25}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 26}, source: {i: 51}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: Z_2 + (Z/2)^2}}
-      - {target: {n: 27}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
-      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
-      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}}
-      - {target: {n: 5}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
-      - {target: {n: 6}, source: {i: 32}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + Z/4 + Z/8 + (Z/2)^3}}
-      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}}
-      - {target: {n: 8}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^2 + Z/8 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^3}}
-      - {target: {n: 9}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: (Z/2)^2 + Z/8 + (Z/2)^4}}
-      - {target: {n: 10}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/4 + (Z/2)^3}}
-      - {target: {n: 11}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 12}, source: {i: 38}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: Z/64 + Z/4 + (Z/2)^5}}
-      - {target: {n: 13}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 14}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 15}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 16}, source: {i: 42}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}}
-      - {target: {n: 17}, source: {i: 43}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 18}, source: {i: 44}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 19}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 20}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/4 + (Z/2)^2}}
-      - {target: {n: 21}, source: {i: 47}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 22}, source: {i: 48}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 23}, source: {i: 49}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 24}, source: {i: 50}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}}
-      - {target: {n: 25}, source: {i: 51}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 26}, source: {i: 52}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
-      - {target: {n: 27}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 28}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
-      - {target: {n: 3}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
-      - {target: {n: 4}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: (Z/2)^10 + Z/4}}
-      - {target: {n: 5}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
-      - {target: {n: 6}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/16 + Z/4 + Z/2 + Z/8}}
-      - {target: {n: 7}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}}
-      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/8 + Z/2 + Z/8}}
-      - {target: {n: 9}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}}
-      - {target: {n: 10}, source: {i: 37}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/4 + Z/8 + Z/8}}
-      - {target: {n: 11}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8 + Z/8}}
-      - {target: {n: 12}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/4 + Z/8}}
-      - {target: {n: 13}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/4 + Z/8}}
-      - {target: {n: 14}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
-      - {target: {n: 15}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 16}, source: {i: 43}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 17}, source: {i: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 18}, source: {i: 45}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 19}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
-      - {target: {n: 20}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
-      - {target: {n: 21}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}}
-      - {target: {n: 22}, source: {i: 49}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}}
-      - {target: {n: 23}, source: {i: 50}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
-      - {target: {n: 24}, source: {i: 51}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
-      - {target: {n: 25}, source: {i: 52}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
-      - {target: {n: 26}, source: {i: 53}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 27}, source: {i: 54}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 28}, source: {i: 55}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/8', plain: Z_2 + Z/8}}
-      - {target: {n: 29}, source: {i: 56}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 2}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}}
-      - {target: {n: 3}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 4}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/4 + (Z/2)^7}}
-      - {target: {n: 5}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}}
-      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}}
-      - {target: {n: 7}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 8}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
-      - {target: {n: 9}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 10}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 11}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 12}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
-      - {target: {n: 13}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 14}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
-      - {target: {n: 15}, source: {i: 43}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 16}, source: {i: 44}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 17}, source: {i: 45}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 18}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}}
-      - {target: {n: 19}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 20}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 21}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 22}, source: {i: 50}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/16 + Z/2}}
-      - {target: {n: 23}, source: {i: 51}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 24}, source: {i: 52}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 25}, source: {i: 53}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 26}, source: {i: 54}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
-      - {target: {n: 27}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 28}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 29}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 30}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 2}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 3}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 4}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: (Z/2)^3 + Z/8 + (Z/2)^6}}
-      - {target: {n: 5}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 6}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}}
-      - {target: {n: 7}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 8}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^4}}
-      - {target: {n: 9}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + (Z/2)^4}}
-      - {target: {n: 10}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/16 + Z/2}}
-      - {target: {n: 11}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/2 + Z/16 + Z/2}}
-      - {target: {n: 12}, source: {i: 41}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/2 + Z/16}}
-      - {target: {n: 13}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}}
-      - {target: {n: 14}, source: {i: 43}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
-      - {target: {n: 15}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 16}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 17}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 18}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 19}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 20}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 21}, source: {i: 50}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
-      - {target: {n: 22}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
-      - {target: {n: 23}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 24}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 25}, source: {i: 54}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 26}, source: {i: 55}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 27}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 28}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
-      - {target: {n: 29}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 30}, source: {i: 59}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}}
-      - {target: {n: 31}, source: {i: 60}, value: {latex: '0', plain: '0'}}
-      - {target: {n: 2}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
-      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/2}}
-      - {target: {n: 5}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
-      - {target: {n: 6}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/4 + Z/4 + Z/8 + Z/2}}
-      - {target: {n: 7}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/8 + Z/2}}
-      - {target: {n: 8}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2 + Z/2 + Z/8 + Z/2}}
-      - {target: {n: 9}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}}
-      - {target: {n: 10}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/16 + Z/4 + Z/2}}
-      - {target: {n: 11}, source: {i: 41}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/16 + (Z/2)^2}}
-      - {target: {n: 12}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/32 + Z/4 + (Z/2)^2}}
-      - {target: {n: 13}, source: {i: 43}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
-      - {target: {n: 14}, source: {i: 44}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
-      - {target: {n: 15}, source: {i: 45}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
-      - {target: {n: 16}, source: {i: 46}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/128 + Z/16 + (Z/2)^3}}
-      - {target: {n: 17}, source: {i: 47}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}}
-      - {target: {n: 18}, source: {i: 48}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
-      - {target: {n: 19}, source: {i: 49}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
-      - {target: {n: 20}, source: {i: 50}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/4', plain: Z/128 + Z/4}}
-      - {target: {n: 21}, source: {i: 51}, value: {latex: '\mathbb{Z}/64', plain: Z/64}}
-      - {target: {n: 22}, source: {i: 52}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}}
-      - {target: {n: 23}, source: {i: 53}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}}
-      - {target: {n: 24}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/8 + Z/64 + Z/2}}
-      - {target: {n: 25}, source: {i: 55}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}}
-      - {target: {n: 26}, source: {i: 56}, value: {latex: '\mathbb{Z}/32', plain: Z/32}}
-      - {target: {n: 27}, source: {i: 57}, value: {latex: '\mathbb{Z}/32', plain: Z/32}}
-      - {target: {n: 28}, source: {i: 58}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: Z/4 + Z/32}}
-      - {target: {n: 29}, source: {i: 59}, value: {latex: '\mathbb{Z}/16', plain: Z/16}}
-      - {target: {n: 30}, source: {i: 60}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
-      - {target: {n: 31}, source: {i: 61}, value: {latex: '\mathbb{Z}/4', plain: Z/4}}
-      - {target: {n: 32}, source: {i: 62}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}}
-      - {target: {n: 3}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 4}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
-      - {target: {n: 5}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 6}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/8 + Z/2 + Z/4 + Z/2 + Z/2 + Z/4}}
-      - {target: {n: 7}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}}
-      - {target: {n: 8}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/8', plain: (Z/2)^10 + Z/8}}
-      - {target: {n: 9}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: (Z/2)^4 + Z/16}, note: 'extension resolved by Inoue–Miyauchi–Mukai 2015 (book, p. 30)'}
-      - {target: {n: 10}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: Z/8 + Z/16 + Z/4}, note: 'extension resolved by Inoue–Miyauchi–Mukai 2015, with κ*_10 of order 4 (book, p. 30)'}
-      - {target: {n: 11}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/2 + Z/16}}
-      - {target: {n: 12}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/16}}
-      - {target: {n: 13}, source: {i: 44}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: Z/2 + Z/32}}
-      - {target: {n: 14}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/8 + Z/2 + Z/64}}
-      - {target: {n: 15}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}}
-      - {target: {n: 16}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/64', plain: (Z/2)^7 + Z/64}}
-      - {target: {n: 17}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}}
-      - {target: {n: 18}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
-      - {target: {n: 19}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 20}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 21}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 22}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 23}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
-      - {target: {n: 24}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/64', plain: (Z/2)^6 + Z/64}}
-      - {target: {n: 25}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}}
-      - {target: {n: 26}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/64', plain: (Z/2)^3 + Z/64}}
-      - {target: {n: 27}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 28}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 29}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 30}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 31}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
-      - {target: {n: 32}, source: {i: 63}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z_2 + Z/2 + Z/2 + Z/64}}
-      - {target: {n: 33}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}}
+      - {target: {n: 2}, source: {i: 27}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 4}, source: {i: 29}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 6}, source: {i: 31}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/2 + Z/2 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 7}, source: {i: 32}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 8}, source: {i: 33}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/8 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 10}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 11}, source: {i: 36}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 12}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 13}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 14}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 15}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 16}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^2 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 17}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 18}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 19}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 20}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 21}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 22}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 23}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 24}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 25}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 26}, source: {i: 51}, value: {latex: '\mathbb{Z}_{2}\oplus(\mathbb{Z}/2)^{2}', plain: Z_2 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 27}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§1, pp. 202–203)'}
+      - {target: {n: 2}, source: {i: 28}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 4}, source: {i: 30}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 31}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 6}, source: {i: 32}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/2 + Z/4 + Z/4 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 7}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^3 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 8}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: (Z/2)^2 + Z/8 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: (Z/2)^2 + Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 10}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + Z/4 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 11}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 12}, source: {i: 38}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{5}', plain: Z/64 + Z/4 + (Z/2)^5}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 13}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 14}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 15}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 16}, source: {i: 42}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 17}, source: {i: 43}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 18}, source: {i: 44}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 19}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 20}, source: {i: 46}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 21}, source: {i: 47}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 22}, source: {i: 48}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 23}, source: {i: 49}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 24}, source: {i: 50}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 25}, source: {i: 51}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 26}, source: {i: 52}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 27}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 28}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§2, pp. 203–204)'}
+      - {target: {n: 2}, source: {i: 29}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 4}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/4', plain: (Z/2)^10 + Z/4}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 6}, source: {i: 33}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/16 + Z/4 + Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 7}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 8}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/8 + Z/2 + Z/8}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/8 + Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 10}, source: {i: 37}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: Z/4 + Z/8 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 11}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 12}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/4 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 13}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/4 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 14}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 15}, source: {i: 42}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 16}, source: {i: 43}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 17}, source: {i: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 18}, source: {i: 45}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 19}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 20}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 21}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: (Z/2)^2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 22}, source: {i: 49}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/8', plain: Z/4 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 23}, source: {i: 50}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 24}, source: {i: 51}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 25}, source: {i: 52}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 26}, source: {i: 53}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 27}, source: {i: 54}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 28}, source: {i: 55}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/8', plain: Z_2 + Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 29}, source: {i: 56}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 I (§3, p. 204)'}
+      - {target: {n: 2}, source: {i: 30}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4', plain: (Z/2)^3 + Z/4}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 4}, source: {i: 32}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{7}', plain: Z/8 + Z/4 + (Z/2)^7}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: Z/4 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 6}, source: {i: 34}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/16 + Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 7}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 8}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 37}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 10}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 11}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 12}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 13}, source: {i: 41}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 14}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 15}, source: {i: 43}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 16}, source: {i: 44}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 17}, source: {i: 45}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 18}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 19}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 20}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 21}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 22}, source: {i: 50}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/16 + Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 23}, source: {i: 51}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 24}, source: {i: 52}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 25}, source: {i: 53}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 26}, source: {i: 54}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 27}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 28}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 29}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 30}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 I (§4, pp. 204–205)'}
+      - {target: {n: 2}, source: {i: 31}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 4}, source: {i: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{6}', plain: (Z/2)^3 + Z/8 + (Z/2)^6}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 6}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 7}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 8}, source: {i: 37}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + Z/2 + Z/2 + Z/2 + Z/8 + (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{4}', plain: Z/16 + (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 10}, source: {i: 39}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/16 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 11}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: Z/2 + Z/16 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 12}, source: {i: 41}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/2 + Z/16}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 13}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8', plain: Z/2 + Z/8}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 14}, source: {i: 43}, value: {latex: '\mathbb{Z}/4', plain: Z/4}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 15}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 16}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 17}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 18}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 19}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 20}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 21}, source: {i: 50}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 22}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 23}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 24}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 25}, source: {i: 54}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 26}, source: {i: 55}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 27}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 28}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 29}, source: {i: 58}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 30}, source: {i: 59}, value: {latex: '\mathbb{Z}_{2}', plain: Z_2}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 31}, source: {i: 60}, value: {latex: '0', plain: '0'}, note: '2-primary component; as announced in Oda 1977 II (§5, pp. 215–216)'}
+      - {target: {n: 2}, source: {i: 32}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 4}, source: {i: 34}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/8 + Z/8 + Z/2 + Z/4 + Z/2}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 6}, source: {i: 36}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/4 + Z/4 + Z/8 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 7}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/8 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 8}, source: {i: 38}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2 + Z/2 + Z/8 + Z/2}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 39}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + Z/8 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 10}, source: {i: 40}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/16 + Z/4 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 11}, source: {i: 41}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + Z/16 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 12}, source: {i: 42}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/32 + Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 13}, source: {i: 43}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 14}, source: {i: 44}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 15}, source: {i: 45}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 16}, source: {i: 46}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/128 + Z/16 + (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 17}, source: {i: 47}, value: {latex: '\mathbb{Z}/64\oplus(\mathbb{Z}/2)^{2}', plain: Z/64 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 18}, source: {i: 48}, value: {latex: '\mathbb{Z}/64', plain: Z/64}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 19}, source: {i: 49}, value: {latex: '\mathbb{Z}/64', plain: Z/64}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 20}, source: {i: 50}, value: {latex: '\mathbb{Z}/128\oplus\mathbb{Z}/4', plain: Z/128 + Z/4}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 21}, source: {i: 51}, value: {latex: '\mathbb{Z}/64', plain: Z/64}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 22}, source: {i: 52}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 23}, source: {i: 53}, value: {latex: '\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/64 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 24}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/64\oplus\mathbb{Z}/2', plain: Z/8 + Z/64 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 25}, source: {i: 55}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/2', plain: Z/32 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 26}, source: {i: 56}, value: {latex: '\mathbb{Z}/32', plain: Z/32}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 27}, source: {i: 57}, value: {latex: '\mathbb{Z}/32', plain: Z/32}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 28}, source: {i: 58}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/32', plain: Z/4 + Z/32}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 29}, source: {i: 59}, value: {latex: '\mathbb{Z}/16', plain: Z/16}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 30}, source: {i: 60}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 31}, source: {i: 61}, value: {latex: '\mathbb{Z}/4', plain: Z/4}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 32}, source: {i: 62}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component; as announced in Oda 1977 II (§6, pp. 216–217)'}
+      - {target: {n: 2}, source: {i: 33}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/4 + Z/2}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 4}, source: {i: 35}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 6}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/8 + Z/2 + Z/4 + Z/2 + Z/2 + Z/4}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 7}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8', plain: (Z/2)^4 + Z/8}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 8}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{10}\oplus\mathbb{Z}/8', plain: (Z/2)^10 + Z/8}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/16', plain: (Z/2)^4 + Z/16}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves one summand open ($0$ or $\\mathbb{Z}/2$); the value here (with $0$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30)"}
+      - {target: {n: 10}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/4', plain: Z/8 + Z/16 + Z/4}, note: "2-primary component; Oda 1977 II (§7, p. 217) leaves the extension open ($\\mathbb{Z}/4$ or $(\\mathbb{Z}/2)^2$); the value here (with $\\mathbb{Z}/4$) is the book's, from Inoue–Miyauchi–Mukai 2015 (book, p. 30)"}
+      - {target: {n: 11}, source: {i: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/2 + Z/16}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 12}, source: {i: 43}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/16', plain: Z/4 + Z/2 + Z/16}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 13}, source: {i: 44}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/32', plain: Z/2 + Z/32}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 14}, source: {i: 45}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/8 + Z/2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 15}, source: {i: 46}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 16}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/64', plain: (Z/2)^7 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 17}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/64', plain: (Z/2)^5 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 18}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 19}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 20}, source: {i: 51}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 21}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 22}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 23}, source: {i: 54}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 24}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/64', plain: (Z/2)^6 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 25}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/64', plain: (Z/2)^4 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 26}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/64', plain: (Z/2)^3 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 27}, source: {i: 58}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 28}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 29}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: '2-primary component; as announced in Oda 1977 II (§7, pp. 217–218)'}
+      - {target: {n: 30}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: 2-primary component}
+      - {target: {n: 31}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: 2-primary component}
+      - {target: {n: 32}, source: {i: 63}, value: {latex: '\mathbb{Z}_{2}\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z_2 + Z/2 + Z/2 + Z/64}, note: 2-primary component}
+      - {target: {n: 33}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64', plain: (Z/2)^2 + Z/64}, note: 2-primary component}
   - id: miyauchi_mukai_stem_32
     atlas: classical_unstable
     title: 2-primary unstable groups in the 32-stem (Miyauchi–Mukai)
@@ -5832,52 +5857,54 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+32}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le34$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Miyauchi–Mukai (2017). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given.
+      **2-primary components, not the integral groups:** $\pi_{n+32}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le34$, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara from Miyauchi–Mukai (2017). $\mathbb{Z}_{(2)}$ is the 2-local integers; $\pi_{n+k}(S^n)$ for $n\ge k+2$ is the stable group. The odd-primary components are not given. The groups for $n=3,5,6,7$ were first announced by Oda (1977, part II, §8) and agree with the values here.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.6.1, stem 32 (v4, pp. 268–269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
       - {ref: MiyauchiMukai2017, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+32}(S^n) for n = 3, 5, 6, 7, read: all four agree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+      note: >-
+        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); the cells n = 3, 5, 6, 7 checked against Oda 1977 II, §8 (read on the page image): they agree
     added: '2026-12-04'
     cells:
-      - {target: {n: 2}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 3}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}}
-      - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^2}}
-      - {target: {n: 5}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}}
-      - {target: {n: 6}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/4 + Z/2 + Z/2 + Z/8 + Z/2}}
-      - {target: {n: 7}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: (Z/2)^2 + Z/8 + Z/2}}
-      - {target: {n: 8}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2}}
-      - {target: {n: 9}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
-      - {target: {n: 10}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/4 + Z/2}}
-      - {target: {n: 11}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 12}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 13}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 14}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}}
-      - {target: {n: 15}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
-      - {target: {n: 16}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}}
-      - {target: {n: 17}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}}
-      - {target: {n: 18}, source: {i: 50}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/32 + Z/4 + (Z/2)^4}}
-      - {target: {n: 19}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}}
-      - {target: {n: 20}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 21}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 22}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}}
-      - {target: {n: 23}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 24}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}}
-      - {target: {n: 25}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 26}, source: {i: 58}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}}
-      - {target: {n: 27}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 28}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 29}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 30}, source: {i: 62}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}}
-      - {target: {n: 31}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 32}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
-      - {target: {n: 33}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
-      - {target: {n: 34}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {target: {n: 2}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/4 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 4}, source: {i: 36}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/4 + (Z/2)^2}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: Z/8 + (Z/2)^2}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 6}, source: {i: 38}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/4 + Z/2 + Z/2 + Z/8 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 7}, source: {i: 39}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: (Z/2)^2 + Z/8 + Z/2}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 8}, source: {i: 40}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: Z/8 + Z/2 + Z/2 + Z/2 + Z/2 + Z/2 + Z/8 + Z/2}, note: 2-primary component}
+      - {target: {n: 9}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 10}, source: {i: 42}, value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/16 + Z/8 + Z/4 + Z/2}, note: 2-primary component}
+      - {target: {n: 11}, source: {i: 43}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 12}, source: {i: 44}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 13}, source: {i: 45}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 14}, source: {i: 46}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{5}', plain: Z/8 + (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 15}, source: {i: 47}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}, note: 2-primary component}
+      - {target: {n: 16}, source: {i: 48}, value: {latex: '(\mathbb{Z}/2)^{12}', plain: (Z/2)^12}, note: 2-primary component}
+      - {target: {n: 17}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{8}', plain: (Z/2)^8}, note: 2-primary component}
+      - {target: {n: 18}, source: {i: 50}, value: {latex: '\mathbb{Z}/32\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/32 + Z/4 + (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 19}, source: {i: 51}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 20}, source: {i: 52}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 21}, source: {i: 53}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 22}, source: {i: 54}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 23}, source: {i: 55}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: 2-primary component}
+      - {target: {n: 24}, source: {i: 56}, value: {latex: '(\mathbb{Z}/2)^{9}', plain: (Z/2)^9}, note: 2-primary component}
+      - {target: {n: 25}, source: {i: 57}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: 2-primary component}
+      - {target: {n: 26}, source: {i: 58}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: Z/16 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 27}, source: {i: 59}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 28}, source: {i: 60}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 29}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 30}, source: {i: 62}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{3}', plain: Z/8 + (Z/2)^3}, note: 2-primary component}
+      - {target: {n: 31}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 32}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: 2-primary component}
+      - {target: {n: 33}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: 2-primary component}
+      - {target: {n: 34}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
   - id: stem_33_low_spheres
     atlas: classical_unstable
     title: 2-primary groups in the 33-stem on low spheres
@@ -5887,34 +5914,33 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+33}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le9$, the known unstable groups of the
-      33-stem on low spheres: Oda (1979) for $n\le8$, with the extensions for $n=6,7,8$ resolved by Yang and Wu, and
-      Miyauchi–Mukai (2017) for $n=9$; as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, and
-      tabulated by Yang and Wu. The odd-primary components are not given.
+      **2-primary components, not the integral groups:** $\pi_{n+33}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le9$, the known unstable groups of the 33-stem on low spheres: Oda (1979) for $n\le8$, with the extensions for $n=6,7,8$ resolved by Yang and Wu, and Miyauchi–Mukai (2017) for $n=9$; as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, and tabulated by Yang and Wu. The odd-primary components are not given. Oda (1977, part II, §8) announced the groups for $n=3,5,6,7$: they agree for $n=3,5,7$, but for $n=6$ the announcement lists a group of order $2^7$, one $\mathbb{Z}/2$ fewer than the order $2^8$ here (see the cell note).
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.7, stem 33 (v4, p. 269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: YangWu2024, locator: 'Theorem 1.1 (v5, p. 2); Proposition 2.5 (v5, p. 5)', note: 'original for n = 6, 7, 8 (Oda''s extension problems): Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read'}
+      - {ref: YangWu2024, locator: 'Theorem 1.1 (v5, p. 2); Proposition 2.5 (v5, p. 5)', note: "original for n = 6, 7, 8 (Oda's extension problems): Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read"}
       - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the same eight groups for 2 ≤ n ≤ 9; read, they agree with the book'}
       - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
       - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
       - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'cited by the book (p. 30) for the extensions for n = 6, 7, 8; not read (see the note of YangWu2024)'}
+      - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+33}(S^n) for n = 3, 5, 6, 7, read: n = 3, 5, 7 agree (n = 7 up to the extension Oda left open); n = 6 has order 2^7 there, 2^8 here'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of the book (v4) and of Yang–Wu (v5), which agree cell by cell; Oda and Miyauchi–Mukai were not read
+      note: >-
+        values read on the rendered page images of the book (v4) and of Yang–Wu (v5), which agree cell by cell; Oda and Miyauchi–Mukai were not read; the cells n = 3, 5, 6, 7 checked against Oda 1977 II, §8 (read on the page image): n = 6 disagrees in order, see its cell note
     added: '2026-12-04'
     cells:
-      - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/2}}
-      - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}}
-      - {target: {n: 4}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/2 + Z/2 + Z/8 + (Z/2)^4}}
-      - {target: {n: 5}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
-      - {target: {n: 6}, source: {i: 39}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/4 + (Z/2)^6}}
-      - {target: {n: 7}, source: {i: 40}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}}
-      - {target: {n: 8}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/8 + Z/4 + (Z/2)^6}}
-      - {target: {n: 9}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/2}, note: 2-primary component}
+      - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 4}, source: {i: 37}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{4}', plain: Z/8 + Z/2 + Z/2 + Z/8 + (Z/2)^4}, note: 2-primary component}
+      - {target: {n: 5}, source: {i: 38}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: '2-primary component; as announced in Oda 1977 II (§8, p. 218)'}
+      - {target: {n: 6}, source: {i: 39}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/4 + (Z/2)^6}, note: '2-primary component; Oda 1977 II (§8, p. 218) announces $(\mathbb{Z}/2)^3\oplus(\mathbb{Z}/2\oplus\mathbb{Z}/2$ or $\mathbb{Z}/4)\oplus(\mathbb{Z}/2)^2$, of order $2^7$; the value here (Yang–Wu, from Oda 1979) has order $2^8$, so the announcement lacks a summand $\mathbb{Z}/2$'}
+      - {target: {n: 7}, source: {i: 40}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}', plain: Z/4 + (Z/2)^4}, note: '2-primary component; Oda 1977 II (§8, p. 218) announces $(\mathbb{Z}/2)^2\oplus(\mathbb{Z}/2\oplus\mathbb{Z}/2$ or $\mathbb{Z}/4)\oplus(\mathbb{Z}/2)^2$; the value here takes $\mathbb{Z}/4$ (Yang–Wu)'}
+      - {target: {n: 8}, source: {i: 41}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{6}', plain: Z/8 + Z/4 + (Z/2)^6}, note: '2-primary component; not listed in Oda 1977 II, whose introduction (p. 215) says this extension is not settled'}
+      - {target: {n: 9}, source: {i: 42}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}, note: 2-primary component}
   - id: stable_stems_20_32_two_primary
     atlas: classical_stable
     title: 2-primary stable stems 20 to 32, after the Toda school

@@ -1369,3 +1369,26 @@ $\pi^s_{20}\cong\mathbb{Z}/24$ already in the atlas (K-03, and A-08's 2- and 3-p
 Not entered from Mimura–Toda: the generators of the groups (the cells hold groups only); the relations among compositions
 and Toda brackets of §§I–XV (the atlas has no compositions); the groups $\pi_{n+i}(S^n)$, $i<20$, used along the way
 (Toda's tables, already in the atlas).
+
+## Log, 2026-12-04 (Claude, the 2-primary stems 25–33: Oda's announcements of 1977)
+
+Read on the page images of the journal versions (Proc. Japan Acad. 53, Ser. A, No. 6, pp. 202–205, communicated
+Nov. 12, 1977; No. 7, pp. 215–218, communicated Dec. 12, 1977). The text layer is OCR and garbles most subscripts;
+every group was read on 300 dpi crops and transcribed by hand, then compared by script with the cells of A-06 and A-07.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Oda 1977 I (journal) | introduction and footnote (p. 202) | announces, with generators, the 2-components $\pi^n_{n+k}$ for $25\le k\le28$ and all $n$, omitting $n=2,4,8$ (immediate from Toda's Proposition 4.4); proofs to follow | `Oda1977I`, statement of `oda_stems_25_31` |
+| Oda 1977 I | §1 (pp. 202–203), §2 (pp. 203–204), §3 (p. 204), §4 (pp. 204–205) | the groups of the 25-, 26-, 27- and 28-stems | cell notes and citation of `oda_stems_25_31`; stable cells $k=25,\dots,28$ in A-12 |
+| Oda 1977 II (journal) | introduction (p. 215) | $\pi^n_{n+29}$, $\pi^n_{n+30}$ for all $n$, $\pi^n_{n+31}$ for $n\le29$, $\pi^n_{n+32}$, $\pi^n_{n+33}$ for $n\le8$; $\pi^9_{40}$ not determined completely, extensions of $\pi^{10}_{41}$ and of $\pi^n_{n+33}$ ($n=6,7,8$) not settled | `Oda1977II`, statements |
+| Oda 1977 II | §5 (pp. 215–216), §6 (pp. 216–217), §7 (pp. 217–218) | the 29-, 30- and 31-stems; in §7 $\pi^9_{40}$ with a summand "0 or $Z_2$" and $\pi^{10}_{41}$ with "$Z_4$ or $Z_2\oplus Z_2$" (p. 217) | cell notes and citation of `oda_stems_25_31`; stable cell $k=29$ in A-12 |
+| Oda 1977 II | §8 (p. 218) | $\pi^n_{n+32}$ for $n=3,5,6,7$; $\pi^n_{n+33}$ for $n=3,5$, and for $n=6,7$ with an extension "$Z_2\oplus Z_2$ or $Z_4$" left open | `miyauchi_mukai_stem_32`, `stem_33_low_spheres` |
+
+The atlas's own step, in Python on the transcription: 186 groups compared with the 2-primary cells of A-06
+(`oda_stems_25_31`, `miyauchi_mukai_stem_32`) and A-07 (`stem_33_low_spheres`) as multisets of cyclic orders. 185
+agree (for $\pi_{40}(S^9)$, $\pi_{41}(S^{10})$, $\pi_{40}(S^7)$ one of Oda's alternatives). One disagrees:
+$\pi_{39}(S^6)$, of order $2^7$ in Oda II, §8, and $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, of order $2^8$, in A-07
+(Yang–Wu, from Oda 1979, Proposition 9.20). Not settled here; recorded in the cell note and in notes.md.
+
+Not entered from Oda 1977: the generators and their Hopf invariants, the relations among compositions, and the Toda
+brackets defining new elements (the atlas has no compositions); the groups for $n=2,4,8$ (not given there).

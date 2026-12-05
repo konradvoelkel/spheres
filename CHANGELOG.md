@@ -97,6 +97,10 @@
 - Mimura and Toda, *The $(n+20)$-th homotopy groups of $n$-spheres* (J. Math. Kyoto Univ. 3, 1963), read in the original:
   the integral groups $\pi_{n+20}(S^n)$ for $2\le n\le22$ (21 cells, the first integral column beyond Toda's tables), and
   the original citation added to the 2-primary table of the same stem.
+- Oda, *On the 2-components of the unstable homotopy groups of spheres* I, II (Proc. Japan Acad. 53, 1977), read in the
+  original: the announcements of the 2-primary stems 25–31 and of parts of the stems 32 and 33 confirm 185 of the
+  186 groups the atlas has from Yang et al. and Yang–Wu; they are cited at the cells. The one disagreement,
+  $\pi_{39}(S^6)$ (order $2^7$ announced, $2^8$ in the later literature), is marked at the cell.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
