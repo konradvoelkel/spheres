@@ -1,6 +1,7 @@
 # Changelog
 
-## 2026-12-05 (afternoon) — literature packages: Hornbostel, Clausen, Ivanov–Mikhailov–Wu, Brunerie
+## 2026-12-05 (afternoon) — literature packages: Hornbostel, Clausen, Ivanov–Mikhailov–Wu, Brunerie; local PDFs
+
 - Hornbostel, *Some comments on motivic nilpotence* (arXiv 1511.07292v4, 2017, with an appendix by Zibrowius): an integral
   value at $(9,5)$ over $\mathbb{C}$, $\pi_{9,5}(\mathbb{1}_{\mathbb{C}})\cong(\mathbb{Z}/2)^3$ (Lemma 2.10: the
   integral group is the 2-completed one, so $\mu_9$ lifts uniquely; complex realization is nonzero on it), and the problem
@@ -15,6 +16,7 @@
 - Brunerie, *On the homotopy groups of spheres in homotopy type theory* (PhD thesis, Nice 2016, arXiv 1606.05916): cited
   as a synthetic, constructive second proof of π_{n+1}(S^n) ≅ Z/2 (n ≥ 3), of the connectivity of spheres, of the Hopf
   isomorphism π_i(S^2) ≅ π_i(S^3) and of the Freudenthal suspension theorem. No values changed.
+- The literature campaign reads works without an arXiv version from Konrad's local library: `lit.py start ID --pdf PATH` (the PDF copied into the cache under its hash, `source_version: local:FILE (sha256 …)`); first use: James, *Reduced product spaces* (1955).
 
 ## 2026-12-05 — the η-periodic atlas
 

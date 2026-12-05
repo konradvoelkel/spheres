@@ -918,3 +918,63 @@ def test_lead_matches_journal_year_of_its_arxiv_title(
     assert not out and "L9" in amb
     out, amb = lit.match_leads(camp, [{**lead, "year": 2005}])
     assert not out and "L9" in amb
+
+
+def test_start_with_a_local_pdf(
+    camp: lit.Campaign, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`start ID --pdf PATH` reads a work without an arXiv version from the local library: the PDF is
+    copied into the cache under its hash, its path recorded, and nothing is fetched."""
+    p = camp.add_paper(
+        title="A classic without arXiv",
+        authors=["Heinz Hopf"],
+        year=1931,
+        depth=1,
+        via="ref:x",
+    )
+    assert p is not None
+    p["state"], p["unavailable_reason"] = (
+        "unavailable",
+        "no arXiv version found",
+    )
+    src = tmp_path / "library" / "hopf31.pdf"
+    src.parent.mkdir()
+    src.write_bytes(b"%PDF-1.4 a classic")
+
+    def fake_pdftotext(cmd: list[str], **_: Any) -> None:
+        Path(cmd[-1]).write_text(
+            "Satz 1. pi_3(S^2)\fpage two", encoding="utf-8"
+        )
+
+    def no_network(*_: Any, **__: Any) -> bytes:
+        raise AssertionError("no download for a local PDF")
+
+    monkeypatch.setattr(lit.subprocess, "run", fake_pdftotext)
+    monkeypatch.setattr(lit, "http_get", no_network)
+    ns = argparse.Namespace(
+        id=p["id"], by="t", limit=5, force=False, pdf=str(src)
+    )
+    assert lit.cmd_start(camp, ns) == 0
+    f = p["fetched"]
+    assert p["state"] == "reading" and "unavailable_reason" not in p
+    assert f["source_version"].startswith("local:hopf31.pdf (sha256 ")
+    assert f["local_path"] == str(src.resolve()) and f["pages"] == 1
+    assert (camp.cache / f["pdf"]).read_bytes() == src.read_bytes()
+    assert "pi_3" in lit.fetched_text(camp, p)
+
+
+def test_start_refuses_a_local_file_that_is_not_a_pdf(
+    camp: lit.Campaign, tmp_path: Path
+) -> None:
+    p = camp.add_paper(
+        title="A classic", authors=["A B"], year=1950, depth=1, via="ref:x"
+    )
+    assert p is not None
+    p["state"] = "triaged"
+    html = tmp_path / "mahowald76.pdf"
+    html.write_bytes(b"<html>not a paper</html>")
+    ns = argparse.Namespace(
+        id=p["id"], by="t", limit=5, force=False, pdf=str(html)
+    )
+    assert lit.cmd_start(camp, ns) == 2
+    assert p["state"] == "triaged" and "fetched" not in p

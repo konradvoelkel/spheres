@@ -700,6 +700,65 @@ def same_work(p: dict[str, Any], r: dict[str, Any]) -> bool:
     )
 
 
+def fetch_local(c: Campaign, p: dict[str, Any], src: Path) -> dict[str, Any]:
+    """Use a PDF from the local library (`lit.py start ID --pdf PATH`) instead of arXiv: for the works
+    that have no arXiv version (classics, books, journal-only papers). The file is copied into the cache
+    under its SHA-256, so the campaign never depends on where the library keeps it; the original path is
+    recorded. The PDF is data: it is only read by pdftotext, never opened otherwise."""
+    if not src.is_file():
+        raise LookupError(f"no such file: {src}")
+    data = src.read_bytes()
+    if not data.startswith(b"%PDF"):
+        raise LookupError(f"not a PDF: {src}")
+    sha = hashlib.sha256(data).hexdigest()
+    stem = f"local-{sha[:16]}"
+    pdf = c.cache / "pdf" / f"{stem}.pdf"
+    txt = c.cache / "text" / f"{stem}.txt"
+    pdf.parent.mkdir(parents=True, exist_ok=True)
+    txt.parent.mkdir(parents=True, exist_ok=True)
+    if not pdf.exists():
+        tmp = pdf.with_suffix(".part")
+        tmp.write_bytes(data)
+        tmp.replace(pdf)
+    return _extract(
+        c,
+        p,
+        pdf,
+        txt,
+        f"local:{src.name} (sha256 {sha[:12]})",
+        local_path=str(src.resolve()),
+    )
+
+
+def _extract(
+    c: Campaign,
+    p: dict[str, Any],
+    pdf: Path,
+    txt: Path,
+    source_version: str,
+    local_path: str | None = None,
+) -> dict[str, Any]:
+    subprocess.run(
+        ["pdftotext", "-enc", "UTF-8", str(pdf), str(txt)],
+        check=True,
+        timeout=300,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+    )
+    text = txt.read_text(encoding="utf-8", errors="replace")
+    p["fetched"] = {
+        "pdf": str(pdf.relative_to(c.cache)),
+        "text": str(txt.relative_to(c.cache)),
+        "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
+        "pages": text.count("\f") or 1,
+        "on": today(),
+        "source_version": source_version,
+    }
+    if local_path:
+        p["fetched"]["local_path"] = local_path
+    return p
+
+
 def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
     tp = text_path(c, p)
     if tp is not None and tp.exists():
@@ -771,23 +830,9 @@ def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
         tmp = pdf.with_suffix(".part")
         tmp.write_bytes(data)
         tmp.replace(pdf)
-    subprocess.run(
-        ["pdftotext", "-enc", "UTF-8", str(pdf), str(txt)],
-        check=True,
-        timeout=300,
-        stdin=subprocess.DEVNULL,
-        capture_output=True,
+    return _extract(
+        c, p, pdf, txt, f"arXiv:{p['arxiv']}{p.get('version') or ''}"
     )
-    text = txt.read_text(encoding="utf-8", errors="replace")
-    p["fetched"] = {
-        "pdf": str(pdf.relative_to(c.cache)),
-        "text": str(txt.relative_to(c.cache)),
-        "sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
-        "pages": text.count("\f") or 1,
-        "on": today(),
-        "source_version": f"arXiv:{p['arxiv']}{p.get('version') or ''}",
-    }
-    return p
 
 
 TEMPLATE = """\
@@ -822,6 +867,13 @@ def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 2
+    if getattr(args, "pdf", None):
+        try:
+            p = fetch_local(c, p, Path(args.pdf).expanduser())
+        except LookupError as ex:
+            print(f"lit: {ex}", file=sys.stderr)
+            return 2
+        c.log(f"local pdf {p['id']}: {p['fetched']['local_path']}")
     try:
         p = fetch(c, p)
     except (LookupError, urllib.error.HTTPError) as ex:
@@ -1329,7 +1381,10 @@ def cmd_library(c: Campaign, args: argparse.Namespace) -> int:
             f"{c.priority(p):>4}  {p['id']}: {', '.join(p['authors'][:4])}, {p['title']} ({p.get('year')})"
             f"{'  [' + p['unavailable_reason'] + ']' if p.get('unavailable_reason') else ''}"
         )
-    print(f"({len(rows)} works without an arXiv text)")
+    print(
+        f"({len(rows)} works without an arXiv text; read one from a local copy with"
+        " `lit.py start ID --pdf PATH`)"
+    )
     return 0
 
 
@@ -1913,6 +1968,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--by")
     s.add_argument("--limit", type=int, default=60)
     s.add_argument("--force", action="store_true")
+    s.add_argument(
+        "--pdf",
+        help="read this local PDF instead of the arXiv version (works without one)",
+    )
     s = sub.add_parser("sync-leads")
     s.add_argument("--write", action="store_true")
     s = sub.add_parser("backup")
