@@ -1680,6 +1680,21 @@ references:
       Read as arXiv v2 (22 Feb 2025); page numbers are those of that version. arXiv lists no journal reference and a
       published version was not checked. Uses the Adams spectral sequence at the prime 2; $\theta_j\in\pi_{2^{j+1}-2}$
       denotes a class detected by $h_j^2$.
+  - id: BhattacharyaBobkovaQuigley2026
+    type: article
+    authors: [Prasit Bhattacharya, Irina Bobkova, J. D. Quigley]
+    title: New infinite families in the stable homotopy groups of spheres
+    year: 2026
+    venue: Geometry & Topology
+    volume: '30'
+    pages: 2367–2393
+    arxiv: '2404.10062'
+    note: >-
+      Read as arXiv v3 (26 Feb 2026); page numbers are those of that version. Journal data from the arXiv record;
+      the DOI was not checked. All statements are 2-primary; $\mathbb{N}$ includes $0$ (the proof of Theorem 3.5
+      starts the families at $i=0$). In the proof of Theorem 1 (p. 22) the degree lists read 119 and 114 where
+      Theorem 1, Remark 1.1 and Remark 3.6 ($8\Delta^5$, degree 120) give the family in stem 119 = 125 − 6; the
+      atlas follows Theorem 1.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4130,6 +4145,82 @@ families:
         The adjunction read first-hand in May 1996 (manuscript), I (2.3); the orbit space of $S^{a,2}$, the group
         structure and the underlying map are the atlas's, as the sketch says. Where `c2_freudenthal_iso` also applies
         ($a=p$, $p\geq2$) the stable value $\pi^{C_2}_{0,2}=\mathbb{Z}$ agrees with $\pi_p(S^p)$.
+    added: '2026-12-04'
+  - id: bbq_192_periodic_not_tmf_detected
+    atlas: classical_stable
+    title: Seven 192-periodic families of order-2 elements outside the tmf Hurewicz image
+    params: [m, j]
+    where: j >= 0 and (m == 23 or m == 47 or m == 71 or m == 74 or m == 95 or m == 119 or m == 167)
+    source: {k: m + 192*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/2']
+        note: 'an element of order 2 with trivial tmf-Hurewicz image, nonzero in the T(2)- and K(2)-local stems'
+    statement: >-
+      For $m\in\{23,47,71,74,95,119,167\}$ and every $j\geq0$, $\pi^s_{m+192j}$ contains an element of order $2$ whose
+      image under the Hurewicz map to $\pi_*\mathit{tmf}$ is trivial; it stays nonzero after $T(2)$- and
+      $K(2)$-localization at $p=2$. These are the first infinite families known not to be in the tmf Hurewicz image.
+      The groups themselves are not determined.
+    sketch: >-
+      The elements come from the type 2 complex $A_1$ through the pinch map $A_1\to\Sigma^6\mathbb{S}$: classes of
+      $\mathit{tmf}_*A_1$ map to nonzero classes of $\mathit{tmf}_*M$ that lift along $\mathit{tmf}\to\mathit{tmf}\wedge M$
+      to $8\Delta,4\Delta^2,8\Delta^3,(\eta\Delta)^3,2\Delta^4,8\Delta^5,8\Delta^7$, which are not in the Hurewicz
+      image; so the composite to $\pi_*\mathbb{S}$ is nonzero, of order 2 because it factors through the mod 2 Moore
+      spectrum. The $v_2^{32}$-self-map of $A_1$ (detected by $\Delta^8$) makes each family 192-periodic.
+    techniques: []
+    citations:
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 1 (v3, p. 2)'}
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 2 (v3, p. 3) = Theorems 3.11, 3.14', note: 'nonzero in the T(2)- and K(2)-local stable stems at p = 2'}
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 3.5, proof of Theorem 1, Remark 3.6 (v3, pp. 21–23)', note: 'the degree lists in the proof read 119, 114 for 125, 120; see the reference note'}
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Remark 1.1 (v3, p. 2)', note: 'Ph_1d_0, h_1²·(Δh_1g), h_1²·(Δ²h_1g), d_0g³, (Δh_1)³g, Δ⁴h_1³g, Δ⁶h_1³g suggested as detecting the elements in stems 23, …, 167 (a comparison, not a theorem)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'that the families start at j = 0 is read from the proof of Theorem 3.5 (i ∈ N, base element at i = 0); the open status of the groups is the atlas''s'
+    added: '2026-12-04'
+  - id: bbq_192_periodic_tmf_detected_simple_torsion
+    atlas: classical_stable
+    title: 192-periodic families detected by tmf with simple 2-torsion lifts
+    params: [m, j]
+    where: j >= 0 and not (m == 17 and j == 0) and (m == 17 or m == 20 or m == 42 or m == 65 or m == 68 or m == 80 or m == 90 or m == 116 or m == 164)
+    source: {k: m + 192*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/2']
+        note: 'a simple 2-torsion element with tmf-Hurewicz image Δ^{8j}x'
+    statement: >-
+      For each $x\in\{\kappa\nu,\,4\bar\kappa,\,\bar\kappa^2\eta^2,\,\eta\Delta\bar\kappa^2,\,4\Delta^2\bar\kappa,\,\bar\kappa^4,\,
+      \eta^2\Delta^2\bar\kappa^2,\,2\Delta^4\cdot2\bar\kappa,\,4\Delta^6\bar\kappa\}$ of $\pi_*\mathit{tmf}$ and every $j\geq0$
+      there is an element of order $2$ in the stable stems with tmf-Hurewicz image $\Delta^{8j}x$; in stems
+      $m+192j$ with $m=17,20,42,65,68,80,90,116,164$. These families were known (Behrens–Mahowald–Quigley); the new
+      information is that they have simple 2-torsion lifts. The groups themselves are not determined.
+    sketch: >-
+      The elements in the image of $p_1$ from the mod 2 Moore spectrum are simple 2-torsion; Table 2 of the paper places
+      these Hurewicz images there.
+    techniques: []
+    citations:
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Theorem 3 and the paragraph before it (v3, p. 5)'}
+      - {ref: BhattacharyaBobkovaQuigley2026, locator: 'Remark 1.3 (v3, p. 5)', note: 'for κν and κ̄²η² also by factorization'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'the cell π^s_17 (m = 17, j = 0) is left to Toda''s table, where the group is known; the stems m are the atlas''s arithmetic from the degrees |η| = 1, |ν| = 3, |κ| = 14, |κ̄| = 20, |Δ| = 24 in tmf_*; the paper lists the classes x, not the stems'
     added: '2026-12-04'
 tables:
   - id: toda_unstable_table

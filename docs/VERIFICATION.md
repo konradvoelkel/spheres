@@ -1165,3 +1165,23 @@ the extension spectral sequence, the generalized Leibniz rule and Mahowald trick
 of the Appendix (methods and Adams data, not groups), and Questions 1.6, 1.7 (questions, not conjectures; quoted in the
 entry's statement and citations). The group $\pi^s_{126}$ is not determined in the paper, so the entry is
 `open_unknown` with the class $\theta_6$ as a bound.
+
+## Log, 2026-12-04 (Claude, classical stems: Bhattacharya–Bobkova–Quigley, 192-periodic families)
+
+Read on the rendered PDF pages of arXiv 2404.10062v3 (26 Feb 2026).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BBQ (arXiv 2404.10062v3) | Theorem 1, Remark 1.1 (p. 2) | for $m\in\{23,47,71,74,95,119,167\}$, $k\in\mathbb{N}$: an element of order 2 in stem $m+192k$ with trivial tmf-Hurewicz image; suggested detecting classes in the Adams chart | `bbq_192_periodic_not_tmf_detected` |
+| BBQ v3 | Theorem 2 (p. 3); Theorems 3.11, 3.14 named there | the elements of Theorem 1 are nonzero in the $T(2)$- and $K(2)$-local stems at $p=2$ | `bbq_192_periodic_not_tmf_detected` (statement) |
+| BBQ v3 | Theorem 3.5, proof of Theorem 1, Remark 3.6 (pp. 21–23) | the families $\{\bar s_{k-6+192i}:i\in\mathbb{N}\}$ start at $i=0$; Case (II) gives nonzero elements outside the Hurewicz image; the lifts $8\Delta,4\Delta^2,8\Delta^3,(\eta\Delta)^3,2\Delta^4,8\Delta^5,8\Delta^7$; the degree lists of the proof read 119, 114 where Theorem 1 and Remark 3.6 give 125, 120 | `bbq_192_periodic_not_tmf_detected` |
+| BBQ v3 | Theorem 3, Remark 1.3 and the paragraph before them (p. 5) | elements of [BMQ] have order at most 8; there are simple 2-torsion elements with Hurewicz image $\Delta^{8k}x$, $k\ge0$, for nine listed $x$ | `bbq_192_periodic_tmf_detected_simple_torsion` |
+
+The stems $m=17,20,42,65,68,80,90,116,164$ of Theorem 3 are the atlas's arithmetic from the degrees of the classes $x$
+in $\pi_*\mathit{tmf}$; the cell $m=17$, $j=0$ is left out of that family because Toda's table determines $\pi^s_{17}$
+(which contains $\mathbb{Z}/2$, consistent with the family).
+
+Not entered from BBQ: the Corollary and Conjecture 1.2 on very exotic spheres (pp. 3–4; no atlas of exotic spheres, and
+the conjecture is about manifolds, not a cell value), the $T(2)$- and $K(2)$-local stems as such (Theorems 3.11–3.15; no
+such atlas), the tmf-homology computations of §2 (homotopy of $\mathit{tmf}\wedge X$, not of spheres), and Table 1
+(periodicities of known families, quoted from the literature).

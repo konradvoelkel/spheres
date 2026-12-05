@@ -66,6 +66,9 @@
 - Lin–Wang–Xu, *On the last Kervaire invariant problem* (arXiv 2024): $h_6^2$ survives, so $\pi^s_{126}$ contains a
   Kervaire invariant class $\theta_6$ and Kervaire invariant one occurs exactly in dimensions 2, 6, 14, 30, 62, 126; an
   open entry of the classical stable atlas.
+- Bhattacharya–Bobkova–Quigley, *New infinite families in the stable homotopy groups of spheres* (Geom. Topol. 2026):
+  seven 192-periodic families of order-2 elements outside the tmf Hurewicz image and nine tmf-detected families with
+  simple 2-torsion lifts, as families of open cells of the classical stable atlas.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
