@@ -2040,6 +2040,19 @@ references:
       products in mod 3 homotopy fail the Jacobi identity: for every odd prime $p$ the $p$-primary component of
       $\pi_*(S^{2n+1})$ is annihilated by $p^n$ (Corollary 4-3, p. 71); kernel and cokernel of the double suspension are
       annihilated by $p$ (Corollary 4-2).
+  - id: Selick1984
+    type: article
+    authors: [Paul Selick]
+    title: 2-primary exponents for the homotopy groups of spheres
+    year: 1984
+    venue: Topology
+    volume: '23'
+    pages: 97–99
+    note: >-
+      Read on the publisher's scan (pp. 97–99). Theorem 1 (p. 98): if $2^r$ annihilates $\pi_q(S^{4n-1})$ for $q>4n-1$, then
+      $2^{r+1}$ annihilates $\pi_q(S^{4n+1})$ for $q>4n+1$; so $\exp_2\pi_*(S^{2n+1})\le2\exp_2\pi_*(S^{2n-1})$ for $n$ even
+      (the introduction says $n\equiv0\pmod4$, p. 97). With James's factor 4 for the other steps this gives the Corollary
+      (p. 99), printed as $2^{(3/2)n+\epsilon}\pi_q(S^{2n+1})=0$, $q>2n+1$, $\epsilon=0$ ($n$ even), $1$ ($n$ odd).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10287,6 +10300,30 @@ notes:
         Read on the publisher's scan at the stated pages. The example cells and the check of every 3-primary row of the atlas's
         window (no order above $3^m$ on $S^{2m+1}$) are the atlas's own arithmetic on its cells (Hatcher/Toda, Toda's tables,
         package A-41).
+  - id: two_primary_exponents_of_odd_spheres
+    kind: numerology
+    title: 4, 8, 8, 16 — 2-primary exponents of odd spheres
+    text: >-
+      James proved that the 2-primary exponent of $\pi_*(S^{2n+1})$ is at most 4 times that of $\pi_*(S^{2n-1})$, so at most
+      $2^{2n}$. Barratt and Mahowald conjectured the exact growth: the factor is 4, 2, 1, 2 as $n\equiv1,2,3,0\pmod4$, which
+      gives $4, 8, 8, 16, 64,\dots$ for $S^3, S^5, S^7, S^9, S^{11},\dots$; Mahowald showed these orders do occur. Selick proved
+      the factor 2 for every even $n$ (Theorem 1), leaving $n\equiv3\pmod4$ open, and deduced the exponent $2^{3n/2}$ for even $n$. In the
+      atlas's window (stems up to 33) the largest 2-primary orders on $S^3$, $S^5$, $S^7$, $S^9$ are exactly 4, 8, 8, 16: for
+      example $\mathbb{Z}/12=\pi_6(S^3)$ and $\mathbb{Z}/24=\pi_8(S^5)$.
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 6}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 8}}
+    citations:
+      - {ref: Selick1984, locator: '§1 Introduction (p. 97): James''s factor 4, the Barratt–Mahowald scheme, Mahowald''s lower bound, the reduction to n ≡ 3 (mod 4)'}
+      - {ref: Selick1984, locator: 'Theorem 1 (p. 98) and Corollary (p. 99)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the publisher's scan. James's and Mahowald's results and the conjecture are as Selick states them (p. 97), not
+        read in their sources. The printed exponent $(3/2)n+\epsilon$ is not an integer for odd $n$; the note uses it only for
+        even $n$. The maxima 4, 8, 8, 16 are the atlas's arithmetic on its own tables (stems at most 33), not a theorem.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

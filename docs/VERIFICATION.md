@@ -1678,3 +1678,20 @@ $S^3$, $S^5$, $S^7$ are reached in $\pi_6(S^3)$, $\pi_{16}(S^5)$, $\pi_{42}(S^7)
 
 Not entered: §§1–3, 5–6 (Samelson products, higher torsion in Moore spaces, decompositions of loop spaces, Bockstein
 formulas) and Theorem 4-4 (null-homotopic power maps of $\Omega^{2n}S^{2n+1}\langle2n+1\rangle$ and $C(n)$): not cells.
+
+## Log, 2026-12-04 (Claude, 2-primary exponents: Selick 1984)
+
+Read on the publisher's scan (Topology 23 (1984) 97–99), all three pages, the formulas on 300 dpi renderings.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Selick 1984 | §1 Introduction (p. 97) | James: $\exp_2\pi_*(S^{2n+1})\le4\exp_2\pi_*(S^{2n-1})$, so $2^{2n}$; Cohen: $2^{2n-2}$ for $n\ge4$; Barratt–Mahowald conjecture with factors 4, 2, 1 for $n\equiv1$; $0,2$; $3\pmod4$; Mahowald: at least that large; this paper: factor 2 for $n\equiv0\pmod4$ | note `two_primary_exponents_of_odd_spheres` |
+| same | Theorem 1 (p. 98) | if $2^r\pi_q(S^{4n-1})=0$ for $q>4n-1$ then $2^{r+1}\pi_q(S^{4n+1})=0$ for $q>4n+1$ (cases $n=1,2$ earlier by Cohen) | same |
+| same | Corollary (p. 99) | printed: $2^{(3/2)n+\epsilon}\pi_q(S^{2n+1})=0$ for $q>2n+1$, $\epsilon=0$ ($n$ even), $1$ ($n$ odd) | same (even $n$ only) |
+
+Two readings to flag: Theorem 1 gives the factor 2 for every even $n$ (from $S^{4n-1}$ to $S^{4n+1}$), while the Introduction
+says $n\equiv0\pmod4$; and the Corollary's exponent is not an integer for odd $n$ as printed. The note uses Theorem 1 and the
+Corollary for even $n$ only. The atlas's own check: the largest 2-primary orders on $S^3,S^5,S^7,S^9$ in the window (stems
+$\le33$) are 4, 8, 8, 16, the Barratt–Mahowald values; no cell exceeds Selick's or James's bound.
+
+Not entered: the proof's fibrations (the space $Q$, the splitting of $\Omega^3S^{4n+1}\{2\}$), Barratt's and Cohen's history.

@@ -141,6 +141,9 @@
   spheres* (Ann. of Math. 109, 110, 1979): two references and a note on the exponent $p^n$ of $S^{2n+1}$ for $p>3$.
 - Neisendorfer, *3-primary exponents* (Math. Proc. Camb. Phil. Soc. 90, 1981): reference and a note on the exponent $3^n$ of
   $S^{2n+1}$, with the cells where 3, 9 and 27 are reached.
+- Selick, *2-primary exponents for the homotopy groups of spheres* (Topology 23, 1984): reference and a note on the 2-primary
+  exponents of odd spheres (James's $2^{2n}$, the Barratt–Mahowald scheme, Selick's factor 2), with the orders 4, 8, 8, 16 seen
+  on $S^3,\dots,S^9$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
