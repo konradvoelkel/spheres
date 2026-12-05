@@ -41,6 +41,13 @@
   $Z_{16}$ against Araki–Iriye's $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$.
 - Gheorghe–Isaksen, *The structure of motivic homotopy groups* (Bol. Soc. Mat. Mex., arXiv 1505.01476v1), over ℂ and after 2-completion: complex realization is an isomorphism on the whole τ-local region $w\leq\frac12s+1$ (map rule `gheorghe_isaksen_tau_local_betti`; it fills the motivic stable grid over ℂ with the 2-complete classical stems: 175 open cells in the old window, and the window widens to $m\leq64$), inverting η changes nothing above $w=\frac35s+1$ (map rule `gheorghe_isaksen_eta_local`, the first on η-periodization), and there is no homotopy in negative stems (vanishing rule `gheorghe_isaksen_negative_stems`).
 - Gheorghe–Isaksen–Krause–Ricka, *C-motivic modular forms* (arXiv 1810.11050v1): Lemma 6.1 (Betti realization in non-positive weight over ℂ, 2-complete) as a second source on `gheorghe_isaksen_tau_local_betti`.
+- Déglise–Fasel–Khan–Jin, *On the rational motivic homotopy category* (J. Éc. polytech. Math. 8, 2021; arXiv
+  2005.10147v3): new reference `DegliseFaselKhanJin2021`, the symbol `KadamsQ` and the first rationalized data
+  (SPEC §13.20): families `dfjk_rational_stems_spec_z` and `dfjk_rational_stems_fields` (Corollary 6.2: in Milnor–Witt
+  stems $m\geq1$ and weights $w\leq-1$, $\pi_{s,w}(\mathbb{1})\otimes\mathbb{Q}$ is the Adams weight $-w$ piece of
+  $K_{m-w}\otimes\mathbb{Q}$ of the base, over $\operatorname{Spec}\mathbb{Z}$ and over fields); the problem
+  `morel_rational_witt_cohomology_conjecture` (Morel 2002/2004, after Theorem 5.2.2; proved by them in 2020); a second
+  citation for the note `motivic_serre_finiteness`.
 
 ## 2026-12-05 (evening) — modelling: completed map rules, rationalized values, direct sums, unnamed exponent bounds, p-adic base
 

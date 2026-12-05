@@ -1089,6 +1089,14 @@ vocabularies:
       latex: \pi^s_{#0}[1/2]
       role: group
       description: The classical stable stem $\pi^s_m$ with 2 inverted; for $m>0$ its odd-primary part.
+    - id: KadamsQ
+      plain: KQ^(#0)_#1
+      latex: K^{(#0)}_{#1}\otimes\mathbb{Q}
+      role: group
+      description: >-
+        The Adams weight $i$ piece $K^{(i)}_j\otimes\mathbb{Q}$ of the rational algebraic K-theory $K_j\otimes\mathbb{Q}$ of the
+        base (the field, or $\mathbb{Z}$ over $\operatorname{Spec}\mathbb{Z}$): rational motivic
+        cohomology $H^{2i-j}(-,\mathbb{Q}(i))$. Used for rationalized values only.
 references:
   - id: Morel2012
     type: book
@@ -2891,6 +2899,22 @@ references:
       checked. Builds a topological model of cellular 2-complete $\mathbb{C}$-motivic stable homotopy theory
       ($\Gamma_\star S^0$-modules, Theorem 6.12) and a motivic modular forms spectrum; no new stems. Its $S^{p,q}$ realizes
       to $S^p$ and $\tau\colon S^{0,-1}\to S^{0,0}$: the atlas's indexing.
+  - id: DegliseFaselKhanJin2021
+    type: article
+    authors: [Frédéric Déglise, Jean Fasel, Adeel A. Khan, Fangzhou Jin]
+    title: On the rational motivic homotopy category
+    year: 2021
+    venue: Journal de l'École polytechnique — Mathématiques
+    volume: '8'
+    pages: 533–583
+    arxiv: '2005.10147'
+    doi: 10.5802/jep.153
+    note: >-
+      Read as arXiv v3 (29 Jan 2021), pp. 5, 8, 9, 12 and 24; journal data from the arXiv record (published version
+      not read). Its Tate sphere is $\mathbb{1}(1)=\mathrm{Th}(\mathbb{A}^1)[-2]$ (p. 5, footnote 4), so
+      $\mathbb{1}(i)[n]$ is the atlas's $S^{n,i}$ and $\mathrm{Hom}(\mathbb{1},\mathbb{1}(i)[n])$ is $\pi_{-n,-i}(\mathbb{1})$:
+      $s=-n$, $w=-i$, Milnor–Witt stem $m=i-n$. Its $S_{\mathbb{Q}}$ is the characteristic-zero fibre
+      $S\times_{\mathrm{Spec}\,\mathbb{Z}}\mathrm{Spec}\,\mathbb{Q}$ (§2.1, p. 12).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6962,6 +6986,86 @@ families:
         $\mathbb{Z}/5$ (Isaksen–Wang–Xu), the 5-primary $\pi^s_{93}$ is $\mathbb{Z}/5$, $\alpha_1\beta_2$ (Ravenel); the
         7-primary part of $\pi^s_{93}$ is new to the atlas.
     added: '2026-12-05'
+  - id: dfjk_rational_stems_spec_z
+    atlas: motivic_stable
+    title: Rationally, the positive Milnor–Witt stems over $\operatorname{Spec}\mathbb{Z}$ are rational K-theory of $\mathbb{Z}$
+    params: [m, w]
+    where: m >= 1 and w <= -1
+    source: {s: m + w, w: w}
+    base: {id: Spec_Z}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: 'K^{(@{-w})}_{@{m-w}}\otimes\mathbb{Q}', plain: 'KQ^(@{-w})_@{m-w}'}
+    statement: >-
+      **Rationalized.** For every regular scheme $S$, $\pi_{s,w}(\mathbb{1}_S)\otimes\mathbb{Q}$ is the Adams weight $-w$
+      piece of $K_{m-w}(S)\otimes\mathbb{Q}$ plus $H^{-m}_{\mathrm{Zar}}(S_{\mathbb{Q}},\mathbf{W})\otimes\mathbb{Q}$, with
+      $S_{\mathbb{Q}}$ the characteristic-zero fibre. For $S=\operatorname{Spec}\mathbb{Z}$ and $m\geq1$ the Witt summand is
+      cohomology of the point $\operatorname{Spec}\mathbb{Q}$ in negative degree, so
+      $\pi_{s,w}(\mathbb{1}_{\mathbb{Z}})\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(\mathbb{Z})\otimes\mathbb{Q}$. Recorded for
+      weight $w\leq-1$, where the Adams weight is positive. Borel's computation of $K_*(\mathbb{Z})\otimes\mathbb{Q}$ would
+      make these groups explicit; the atlas has not read it.
+    sketch: >-
+      The unit $\mathbb{1}_S\otimes\mathbb{Q}\to\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S=\mathbf{H}_{\mathrm{M}}\mathbb{Q}_S\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}_S$
+      is an isomorphism (Corollary 6.2): the plus part is Beilinson motivic cohomology, rational K-theory in one Adams
+      weight; the minus part is the Witt spectrum (Theorem 5.13), which by the Key Lemma only sees the
+      characteristic-zero fibre.
+    techniques: []
+    citations:
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'Hom_{SH(S)_Q}(1_S, 1_S(i)[n]) ≅ K^{(i)}_{2i−n}(S) ⊕ H^{n−i}_Zar(S_Q, W) ⊗ Q, S regular'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'the same formula, written [1_S, 1_S(i)[n]] ⊗_Z Q; the intro prints the Adams weight as (n), Corollary 6.2 as (i)'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4; §2.1 (v3, p. 12)', note: '1(1) := Th(A¹)[−2]; X_Q = X ×_Spec(Z) Spec(Q)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9, 12 and 24. The atlas's steps: $\mathbb{1}(i)[n]=S^{n,i}$
+        (from footnote 4 and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$), so the group is $\pi_{-n,-i}$, and with
+        $i=-w$, $n=-s$ the K-theory degree $2i-n$ is $m-w$ and the Witt degree $n-i$ is $-m$; Zariski cohomology vanishes
+        in negative degree; $\mathrm{Hom}$ in $\mathrm{SH}(S)_{\mathbb{Q}}$ is $\pi_{s,w}\otimes\mathbb{Q}$ as the introduction
+        writes it.
+    added: '2026-12-05'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
+  - id: dfjk_rational_stems_fields
+    atlas: motivic_stable
+    title: Rationally, the positive Milnor–Witt stems of negative weight over a field are rational K-theory
+    params: [m, w]
+    where: m >= 1 and w <= -1
+    source: {s: m + w, w: w}
+    base: {id: perfect_field}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: 'K^{(@{-w})}_{@{m-w}}\otimes\mathbb{Q}', plain: 'KQ^(@{-w})_@{m-w}'}
+    statement: >-
+      **Rationalized.** Over a field $k$, for Milnor–Witt stem $m\geq1$ and weight $w\leq-1$,
+      $\pi_{s,w}(\mathbb{1}_k)\otimes\mathbb{Q}\cong K^{(-w)}_{m-w}(k)\otimes\mathbb{Q}$, the Adams weight $-w$ piece of rational
+      K-theory, which is rational motivic cohomology $H^{-s}(k,\mathbb{Q}(-w))$. The Witt summand of the general formula is
+      Zariski cohomology of a field in negative degree and vanishes. Over number fields these groups are not zero (note
+      `motivic_serre_finiteness`); for $w\geq0$, $m\neq0$ the groups are torsion (Ananyevskiy–Levine–Panin), not recorded
+      here.
+    sketch: >-
+      Corollary 6.2 for $S=\operatorname{Spec}k$, a regular scheme: the rational sphere is
+      $\mathbf{H}_{\mathrm{M}}\mathbb{Q}\oplus\mathbf{H}_{\mathrm{W}}\mathbb{Q}$. It generalizes Ananyevskiy–Levine–Panin's
+      Remark 4.5 over a field.
+    techniques: []
+    citations:
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24)', note: 'S regular; here S = Spec k'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Introduction, (V) Comparison (v3, p. 9)', note: 'generalizes [ALP17, Remark 4.5]; over a field it recovers Morel''s stable stems'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'p. 5, footnote 4 (v3)', note: '1(1) := Th(A¹)[−2]'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 2005.10147v3, pp. 5, 8, 9 and 24. Index translation as for
+        `dfjk_rational_stems_spec_z` (the atlas's). That $K^{(i)}_{2i-n}$ is motivic cohomology $H^n(-,\mathbb{Q}(i))$ is
+        how the paper defines its plus part (Beilinson motivic cohomology, p. 8); it is not a separate step.
+    added: '2026-12-05'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -13067,6 +13171,7 @@ notes:
       - {ref: AnanyevskiyLevinePanin2017, locator: 'Introduction, Theorem and the Remark after it (v1, p. 2): torsion for n > 0 as long as q ≥ 0; S[1/2] = S⁺ ⊕ S⁻, S⁻ = S[1/2, η⁻¹]'}
       - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 5 (v1, p. 9): S[η⁻¹]_Q ≅ EM(W_Q)'}
       - {ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 6 and its proof; Remark 5 (v1, pp. 9–10): torsion for a ≠ b, b ≥ 0; for 0 > a > b nonzero in characteristic 0; zero for a < b'}
+      - {ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 (v3, p. 24); Introduction, (V) Comparison (v3, p. 9)', role: confirmation, note: 'over every regular scheme S: π_{s,w}(1_S) ⊗ Q ≅ K^{(−w)}_{s−2w}(S)_Q ⊕ H^{w−s}_Zar(S_Q, W)_Q (the atlas''s indices); generalizes ALP''s Remark 4.5 (as DFJK number it)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -14112,6 +14217,38 @@ problems:
         Bredon pp. 271–272 and Landweber pp. 125–126 read on the page images (2026-12-05); Landweber's reference [7]
         (p. 137) is Bredon's announcement. That $b_n$ equals Bredon's $a_n$ for $1\leq n\leq14$ is the atlas's count of
         $\theta(n)$; Landweber's own $a_n$ is a different number ($2^{\theta(n)}$).
+    added: '2026-12-05'
+  - id: morel_rational_witt_cohomology_conjecture
+    title: Morel's conjecture on the rational stable stems over a regular base
+    status: proved
+    statement: >-
+      Over a regular noetherian scheme $S$ of finite dimension, Morel quotes that the rationalized stable groups
+      $[S^i,\mathbb{G}_m^{\wedge j}]\otimes\mathbb{Q}$ are Beilinson's rational motivic cohomology when $-1$ is a sum of
+      squares, and in general split off a further summand $A_{i,j}(S)$, independent of $j$. He calls these the rational
+      Witt cohomology groups of $S$ and conjectures that they are Nisnevich cohomology with coefficients in unramified
+      Witt groups tensored with $\mathbb{Q}$. Ananyevskiy, Levine and Panin proved the corresponding statement over a
+      field. Déglise, Fasel, Khan and Jin prove the formula over every regular scheme, in the form: the rational sphere
+      is rational K-theory (Adams pieces) plus Zariski cohomology of the Witt sheaf of the characteristic-zero fibre
+      $S_{\mathbb{Q}}$, and they say that this formula was conjectured by Morel.
+    history:
+      - {date: '2002-09', event: 'conjectured, in lecture notes of the Newton Institute; printed in 2004', ref: Morel2004Pi0, locator: 'Theorem 5.2.2 and the paragraph after it (pp. 248–249; Newton Institute preprint of September 2002, pp. 33–34)'}
+      - {date: 2017, event: 'over a field: the rational minus part of the sphere is the Witt sheaf tensored with Q', ref: AnanyevskiyLevinePanin2017, locator: 'Theorem 5 (v1, p. 9)', note: 'that this is the field case of the conjecture is how Déglise–Fasel–Khan–Jin present it (p. 8: "an analogous statement ... over a field")'}
+      - {date: '2020-05', event: 'proved over every regular scheme, with Zariski cohomology of the Witt sheaf of S_Q', ref: DegliseFaselKhanJin2021, locator: 'Corollary 6.2 and the remark after it (v3, p. 24)', note: 'dated by arXiv v1 (20 May 2020); read in v3'}
+    about:
+      - {atlas: motivic_stable}
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: -1, w: -3}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Morel read on the page image of printed pp. 248–249 (Konrad's DjVu scan of the NATO volume, DjVu page 130); the
+        Newton Institute preprint (pp. 33–34) only in the text layer, same wording. Ananyevskiy–Levine–Panin's Theorem 5
+        as logged for the note `motivic_serre_finiteness` (nothing re-read). Déglise–Fasel–Khan–Jin read on the page
+        images of arXiv 2005.10147v3, pp. 8, 9 and 24. Morel's conjecture names Nisnevich cohomology of $S$; the proof
+        gives Zariski cohomology of $S_{\mathbb{Q}}$; that the authors' remark identifies the two as the same formula is
+        their reading; the atlas has not compared them. The choice of cells is the atlas's.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

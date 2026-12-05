@@ -2527,3 +2527,34 @@ statements mod the class of finite 2-groups (p. 272), the equivariant maps $(S^n
 | Gheorghe–Isaksen v1 | §1, The τ-local region (p. 2); §2, first paragraph (p. 3) | weight zero is Levine's Theorem 6.7, "even before 2-completion", quoted, not reproved (so not cited on `levine_betti_weight_zero`); "Our results extend to any other algebraically closed field of characteristic zero", without proof: the rules are entered over $\mathbb{C}$ only | — |
 
 | Gheorghe–Isaksen–Krause–Ricka, C-motivic modular forms (arXiv 1810.11050v1, the only version; page images of pp. 22–23) | §6, first paragraphs, Lemma 6.1 and its proof (p. 22) | in cellular 2-complete $\mathbb{C}$-motivic spectra, $B(S^{p,q})=S^p$, $\tau\colon S^{0,-1}\to S^{0,0}$ realizes to the identity; for $p\leq q$ Betti realization gives $\mathrm{Map}(S^{0,p},S^{0,q})\simeq\mathrm{Map}(S^0,S^0)$; the proof attributes this to Gheorghe–Isaksen ("Betti realization induces an isomorphism" $\pi_{s,w}\to\pi_s$ for $w\leq0$). That $\pi_k\mathrm{Map}(S^{0,p},S^{0,q})=\pi_{k,p-q}$, so the lemma is the case $w\leq0$ of `gheorghe_isaksen_tau_local_betti`, is the atlas's reading | `gheorghe_isaksen_tau_local_betti` (confirmation) |
+
+## Log, 2026-12-05 (Claude, motivic stable: Déglise–Fasel–Khan–Jin, the rational motivic homotopy category, lane C)
+
+Read as arXiv 2005.10147v3 (29 Jan 2021; the campaign's fetch `pdf/2005.10147v3.pdf`) on the page images of pp. 5, 8,
+9, 12 and 24. Not read: §§3–5 apart from what pp. 8–9 summarize, §§7–8, the appendices. Journal data (J. Éc. polytech.
+Math. 8 (2021), 533–583, doi 10.5802/jep.153) from the arXiv record; the published version was not read. Indices: the
+Tate sphere is $\mathbb{1}(1)=\mathrm{Th}(\mathbb{A}^1)[-2]$ (p. 5, footnote 4) and $\mathrm{Th}(\mathbb{A}^1)=\mathbb{P}^1=S^{2,1}$, so
+$\mathbb{1}(i)[n]=S^{n,i}$ and $\mathrm{Hom}(\mathbb{1},\mathbb{1}(i)[n])=\pi_{-n,-i}(\mathbb{1})$: $s=-n$, $w=-i$, Milnor–Witt stem
+$m=i-n$; the K-theory degree $2i-n$ is $m-w$, the Witt degree $n-i$ is $-m$. (The reader's findings had $s=i-n$; that
+was wrong, as the lead said.)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| DFKJ (arXiv 2005.10147v3) | Corollary 6.2 (p. 24) | for any scheme $S$, $\mathbb{1}_S\otimes\mathbb{Q}\simeq\mathbf{H}_{\mathrm{MW}}\mathbb{Q}_S$; for $S$ regular, $\mathrm{Hom}_{\mathrm{SH}(S)_\mathbb{Q}}(\mathbb{1}_S,\mathbb{1}_S(i)[n])\cong K^{(i)}_{2i-n}(S)\oplus H^{n-i}_{\mathrm{Zar}}(S_\mathbb{Q},\underline{W})\otimes\mathbb{Q}$ for all $(n,i)$ | families `dfjk_rational_stems_spec_z`, `dfjk_rational_stems_fields`; note `motivic_serre_finiteness` (citation) |
+| DFKJ v3 | Introduction, (V) Comparison (pp. 8–9) | the same formula written $[\mathbb{1}_S,\mathbb{1}_S(i)[n]]\otimes_\mathbb{Z}\mathbb{Q}$; generalizes ALP Remark 4.5; over a field recovers Morel's stems; plus part = Beilinson motivic cohomology; $\underline{W}_S$ is the Zariski sheaf of $X\mapsto W(X_\mathbb{Q})$ | both families, note |
+| DFKJ v3 | p. 5, footnote 4 | $\mathbb{1}_X(1):=\mathrm{Th}(\mathbb{A}^1_X)[-2]$ | reference note, both families |
+| DFKJ v3 | §2.1 and Key Lemma 2.2 (p. 12) | $X_\mathbb{Q}=X\times_{\mathrm{Spec}\,\mathbb{Z}}\mathrm{Spec}\,\mathbb{Q}$; a continuous motivic category vanishing on fields of positive characteristic only sees $X_\mathbb{Q}$ | `dfjk_rational_stems_spec_z` ($S_\mathbb{Q}=\mathrm{Spec}\,\mathbb{Q}$) |
+| DFKJ v3 | remark after Corollary 6.2 (p. 24) | the formula was conjectured by Morel (discussion after Theorem 5.2.2 of [Mor04]) | problem `morel_rational_witt_cohomology_conjecture` |
+| Morel 2004 (printed, Konrad's DjVu scan of the NATO volume, DjVu page 130) | Theorem 5.2.2 and the paragraph after it (pp. 248–249) | quotes $[S^i,\mathbb{G}_m^{\wedge j}]\otimes\mathbb{Q}\cong H^{j-i}(S;\mathbb{Q}(j))$ when $-1$ is a sum of squares, else a further summand $A_{i,j}(S)$; names $H^n_W(S;\mathbb{Q}):=A_{-n,j}(S)$ the rational Witt cohomology and conjectures it is $H^n_{\mathrm{Nis}}(S;\underline{W}\otimes\mathbb{Q})$ | problem |
+| Morel, Newton Institute preprint (Sept 2002), text layer only | pp. 33–34 | the same wording | problem |
+| ALP (arXiv 1504.04860v1) | Theorem 5 (p. 9) | as logged for the note `motivic_serre_finiteness`; not re-read | problem (field case) |
+
+The atlas's steps: the index translation above; Zariski cohomology vanishes in negative degree, so for $m\geq1$ the Witt
+summand is $0$ (over $\mathbb{Z}$, $S_\mathbb{Q}=\operatorname{Spec}\mathbb{Q}$; over a field, the field or the empty scheme);
+$\mathrm{Hom}$ in $\mathrm{SH}(S)_\mathbb{Q}$ is $\pi_{s,w}\otimes\mathbb{Q}$, as the introduction writes it. Misprint noticed: the
+introduction (p. 9) prints the Adams weight as $K^{(n)}_{2i-n}$; Corollary 6.2 has $K^{(i)}_{2i-n}$, which is what Beilinson
+motivic cohomology $H^{n}(-,\mathbb{Q}(i))$ gives. Not entered as an erratum (a superscript in an introduction summary).
+
+For the problem: Morel conjectures Nisnevich cohomology of $S$ with $\underline{W}\otimes\mathbb{Q}$; DFKJ prove Zariski cohomology
+of $S_\mathbb{Q}$ with their $\underline{W}$ and call it Morel's formula. The atlas records the status `proved` on the
+authors' word and says in the verification note that it has not compared the two forms.
