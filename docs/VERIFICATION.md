@@ -1593,3 +1593,32 @@ The atlas's steps: an equivalence induces isomorphisms on $\pi_k$, and $\pi_k(QB
 $\pi_k(Q_0S^0)=\pi^s_k$ for $k\ge1$, so $\bar f_*$ is onto the $p$-primary part; $B\Sigma_2=\mathbb{R}P^\infty$. The
 paper does not name the transfer as the map $f$ (the lead's "transfer $\mathbb{R}P^\infty\to S^0$" is the 1972
 announcement, Bull. AMS 78, lead L127, not read); the note does not say it either.
+
+## Log, 2026-12-04 (Claude, odd-primary components of odd spheres: Toda, On iterated suspensions II)
+
+Read on the journal scan (J. Math. Kyoto Univ. 5-3 (1966) 209–250, received May 6, 1966). Its text layer is an OCR that
+garbles formulas; every formula used was read on 300 dpi renderings of pp. 236–240 (PDF pp. 28–32), the clauses of (11.9)
+twice (the fourth clause reads $m\not\equiv0\pmod p$; a first reading as $m\equiv0$ was caught by the cross-check below).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1966 (journal) | Theorem 11.1 (pp. 236–237) | for $m\ge1$, $k<2p^2(p-1)-3$, $p$ odd: $\pi_{2m+1+k}(S^{2m+1}:p)=A(m,k)+B(m,k)+\sum_{t=1}^4U_t(m,k)$, $A+B$ mapped isomorphically into the stable group | all `toda_1966_*_primary_*` tables |
+| Toda 1966 | (11.3) (p. 237) | $A$: $\mathbb{Z}/p^2$ on $\alpha'_{sp}$ in stem $2sp(p-1)-1$ for $m\ge2$, $1\le s<p$; $\mathbb{Z}/p$ on $\alpha_r$ in stem $2r(p-1)-1$ for $m=1$ and for $r\not\equiv0$; else $0$ | same |
+| Toda 1966 | (11.4) (p. 238) | $B$: $\beta_1^r\beta_s$ in stem $2((r+s)p+s-1)(p-1)-2(r+1)$ for $m\ge p-1$ ($r\ge1$), $m\ge p$ ($r=0,s=1$), $m\ge p+1$ ($r=0,s\ge2$); $\alpha_1\beta_1^r\beta_s$ in stem $2((r+s)p+s)(p-1)-2(r+1)-1$ for $m\ge1$ ($r\ge1$ or $s=1$), $m\ge2$ ($r=0,s\ge2$); each $\mathbb{Z}/p$ | same |
+| Toda 1966 | (11.6), (11.7) (p. 239) and the note on p. 240 | $U_4$ ($l\ge1$, $s\ge2$, $s+l<p$; empty for $p=3$ and outside the window for $p\ge5$), $U_3$ ($u_3$, $\bar u_3$ with their ranges of $l$, $j$), each $\mathbb{Z}/p$ | same |
+| Toda 1966 | (11.8) (p. 240) | $U_2$ in stem $2sp(p-1)-2$: $\mathbb{Z}/p^2$ on $\gamma_s(2m+1)$ for $2\le m<sp-1$ and $m=p-1$, $s=1$; $\mathbb{Z}/p$ for $m=1$ and for $m=sp-1$, $s\ge2$ | same |
+| Toda 1966 | (11.9) (p. 240) | $U_1$: five clauses, each $\mathbb{Z}/p$ (the first $\mathbb{Z}/p\oplus\mathbb{Z}/p$), with conditions $1\le m<p-1$; $1\le m<r$, $r\not\equiv0$, $r-m\ne p^2-p$; $m\not\equiv-1$ except $(r,s)=(p-2,1)$ and $m=1,r=0,s\ge2$; $m\not\equiv0$ except $m=1,r=0,s\ge2$; $2\le m<t$ | same |
+| Toda 1966 | Lemma 11.3 (p. 238); proof of 11.1 (pp. 243–245) | $A+B$ are direct factors; the remaining quotient is $U_2$ or produces $\bar u_3$, $u_4$, $U_1$; no further summands | same |
+
+The atlas's own work, in Python: a script enumerates, for each odd prime $p$ and each $(m,k)$, the generators of the
+clauses above and takes their direct sum. Checks: the $p$-parts ($p=3,\dots,23$, inside Toda's range) of every odd-sphere
+cell of Toda's tables in the atlas ($k\le19$) and of the stable stems 1–90 (Toda; Isaksen–Wang–Xu, odd columns) agree,
+1661 comparisons, no disagreement; the odd parts of Mimura–Toda's integral 20-stem (A-10) and Mimura's 21- and 22-stems
+(A-20) agree on all odd spheres; with Serre's splitting for even spheres, also the odd parts of every even-sphere cell of
+Toda's tables, A-10 and A-20 (1218 comparisons). On the branch code (localization markers in place) `validate_atlas
+--strict` raises no W068 against A-10 and A-20, and a deliberately wrong cell is flagged.
+
+Not entered from Toda 1966: Section 8 (periodicity of $\pi_i(Q_2^{2m-1}:p)$, Theorem 8.1; not spheres); Sections 9–10 (the
+unstable elements' existence theorems 10.3–10.8, used only through 11.1); Section 12 (metastable groups, Theorems 12.1, 12.5;
+corrected in Part III; outside the window); the generators and relations (11.10)–(11.12) (the cells hold groups only); the
+$p$-components for $p=3$, $k\le19$ (in the atlas integrally from Toda's book) and for even spheres (see notes.md).

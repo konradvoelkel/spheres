@@ -131,6 +131,9 @@
   attribution to Barratt–Mahowald–Tangora on Ravenel's 2-primary table of stems 34–45.
 - Kahn–Priddy, *The transfer and stable homotopy theory* (Math. Proc. Camb. Phil. Soc. 1978): the note "Every 2-primary
   stem comes from $\mathbb{R}P^\infty$" (the Kahn–Priddy theorem) on the classical stable stems.
+- Toda, *On iterated suspensions II* (J. Math. Kyoto Univ. 5, 1966): the odd-primary components of $\pi_{n+k}(S^n)$ for odd
+  $n$ — 3-primary for stems 20–32 (172 cells), and the nonzero $p$-primary components for $p=5,7,11,13,17,19$ in stems
+  20–42 — evaluated from Theorem 11.1, marked as localized at $p$; the classical unstable window grows to stem 42.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
