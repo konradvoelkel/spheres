@@ -5,6 +5,10 @@
   rational homotopy of a connected homotopy-associative H-space as the Lie algebra (Samelson product) whose universal
   enveloping algebra is its rational homology (Appendix, p. 263); background for the rational groups of spheres via
   $\Omega S^{n+1}$. No cells.
+- Mimura–Toda, *Topology of Lie Groups, I and II* (AMS Transl. Math. Monographs 91, 1991): the suspension
+  $\pi_{2n-1}(S^n)\to\pi^s_{n-1}$ is an isomorphism for $n=1,3,7$ (a map rule), and a note on the splitting
+  $\pi_{i+1}(S^m)\cong\pi_i(S^{m-1})\oplus\pi_{i+1}(S^{2m-1})$ along the Hopf fiberings, $m=2,4,8$, checked against the
+  atlas's groups of $S^4$ and $S^8$.
 
 ## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
 

@@ -2245,3 +2245,25 @@ Read in Konrad's local library file `milnor-moore65 - On the structure of hopf a
 
 The atlas's step: $\Omega S^{n+1}$ ($n\ge1$) is a pathwise connected homotopy-associative H-space with unit and
 $\pi_q(\Omega S^{n+1})=\pi_{q+1}(S^{n+1})$; said so in the technique's verification note. The paper does not mention spheres.
+
+## Log, 2026-12-05 (Claude, classical unstable: Mimura–Toda, Topology of Lie Groups, the Hopf fiberings and the suspension)
+
+Read in Konrad's local DjVu scan `mimuratodatopology91 - mimura and toda - topology of lie groups. i, ii.djvu` (SHA-256
+bb177956ba6195c1…), the AMS edition (Translations of Mathematical Monographs 91, 1991; translated from the Japanese of
+1978; ISBN 0-8218-4541-1 on the copyright page), on the page images of pp. 212–215 and 218–219; the rest of Ch. IV §6 and
+the table of contents in the extracted text only. Page numbers are the printed ones.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mimura–Toda (AMS 1991) | Ch. IV, Theorem 6.5 (p. 213) | (1) for $n=2,4,8$ the bundle $SO(n)\to S^{n-1}$ has a cross section; (2) given a cross section, there is a fibre bundle $S^{n-1}\to S^{2n-1}\xrightarrow{h}S^n$ with $\pi_i(S^{n-1})\oplus\pi_{i+1}(S^{2n-1})\cong\pi_{i+1}(S^n)$, $(\alpha,\beta)\mapsto S\alpha+h_*\beta$ | map rule `hopf_edge_suspension_iso` (sketch); note `hopf_fibration_splittings` |
+| Mimura–Toda | Ch. IV, 6.7 and 6.7′ (p. 214) | 6.7: $S$ onto for $k\le2n-1$, iso for $k<2n-1$; 6.7′: for $n=1,3,7$, $S\colon\pi_k(S^n)\to\pi_{k+1}(S^{n+1})$ is a monomorphism, in particular $\pi_{2n-1}(S^n)\cong\pi_{2n}(S^{n+1})$ | map rule `hopf_edge_suspension_iso`; note |
+| Mimura–Toda | Ch. IV, (6.8), 6.9, Theorem 6.10 (p. 215) | $\pi_k(S^3)\cong\pi_k(S^2)$, $k\ge3$; $\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$ resp. $n\ge2$; Serre's finiteness theorem | note (citation for $m=2$); otherwise not entered (in the atlas from Serre, Toda) |
+| Mimura–Toda | Ch. IV, Table 4.2 (p. 219) | $\pi_k(Sp(1))=\pi_k(S^3)$ for $3\le k\le8$: $\mathbb{Z},\mathbb{Z}/2,\mathbb{Z}/2,\mathbb{Z}/12,\mathbb{Z}/2,\mathbb{Z}/2$ | not entered; agrees with `toda_unstable_table` |
+
+Checks made by the atlas: the composite $\pi_{2n-1}(S^n)\to\pi^s_{n-1}$ is an isomorphism for $n=1,3,7$ by 6.7′ and 6.7
+($\pi_{2n}(S^{n+1})$ lies in the stable range); the cells agree ($\pi_1(S^1)=\pi^s_0=\mathbb{Z}$,
+$\pi_5(S^3)=\pi_6(S^4)=\mathbb{Z}/2$, $\pi_{13}(S^7)=\pi_{14}(S^8)=\mathbb{Z}/2$). The splitting for $m=4,8$ was checked as
+abstract groups against every integral cell of data/atlas.yaml (2026-12-05) where the cell and both summands are
+recorded: $\pi_i(S^4)$ for $6\le i\le26$ and $\pi_i(S^8)$ for $26\le i\le30$, all agree (e.g. $\pi_{18}(S^4)\cong
+\mathbb{Z}/2520\oplus\mathbb{Z}/6\oplus\mathbb{Z}/2\cong\mathbb{Z}/30\oplus\mathbb{Z}/504\oplus\mathbb{Z}/2$,
+$\pi_{30}(S^8)\cong\mathbb{Z}/1440\oplus\mathbb{Z}/24\oplus(\mathbb{Z}/2)^4\cong\pi_{29}(S^7)\oplus\pi_{30}(S^{15})$).

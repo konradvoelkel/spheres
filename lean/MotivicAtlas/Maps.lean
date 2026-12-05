@@ -241,4 +241,14 @@ theorem af_real_realization_a3_onto_pi3_s2 (p q a b : ℤ) (h : p = 5 ∧ q = 3 
   sorry
 -- ATLAS-STUB-END: af_real_realization_a3_onto_pi3_s2
 
+-- ATLAS-STUB-BEGIN: hopf_edge_suspension_iso  sha256:366e2417da1ec506
+/-- Atlas map rule `hopf_edge_suspension_iso`: Suspension at the edge of the stable range is an isomorphism for $S^1$, $S^3$, $S^7$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem hopf_edge_suspension_iso (n i : ℤ) (h : i = (2 * n) - 1 ∧ (n = 1 ∨ n = 3 ∨ n = 7)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Bijective (AtlasMap "stab_classical" (Additive (SpherePi n.toNat i.toNat)) (StableStem (-n + i))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hopf_edge_suspension_iso
+
 end MotivicAtlas.Maps
