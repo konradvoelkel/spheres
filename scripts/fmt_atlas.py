@@ -48,6 +48,7 @@ COMMON = [
     "params",
     "where",
     "between",
+    "summands",
     "property",
     "qualifier",
     "target",

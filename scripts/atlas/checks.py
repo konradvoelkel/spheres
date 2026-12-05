@@ -9,16 +9,18 @@ from typing import Any
 from . import domain
 from . import lean as L
 from . import terms as T
-from .coefficients import Char, characteristic, invert_char
+from .coefficients import Char, characteristic, localize_nf
 from .expr import ExprError, compile_expr
 from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
 from .lean import FOLDER
 from .model import (
+    LOCALIZABLE_PROPS,
     Atlas,
     Candidate,
     bounds_texts,
     levels_of,
+    localization_label,
     proved_props,
     same_localization,
     template_exprs,
@@ -55,6 +57,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_lean(A, plain)
     out += check_implications(A, plain)
     out += check_maps_agree(A)
+    out += check_direct_sums(A)
     out += check_map_constraints(A, plain)
     out += check_citation_roles(plain)
     if not any(f.severity == "error" for f in out):
@@ -844,21 +847,37 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 )
             )
         elif r.get("kind") == "exponent":
-            try:
-                compile_expr(r["exponent"].get("power"), k.vanishing_names)
-            except ExprError as e:
-                out.append(
-                    Finding("E050", str(e), ("rules", i, "exponent", "power"))
+            out += _exponent_shape(r["exponent"], k, ("rules", i, "exponent"))
+        if (r.get("kind") == "direct_sum") != ("summands" in r):
+            out.append(
+                Finding(
+                    "E050",
+                    "`summands` belong to a rule of kind direct_sum, and it needs them",
+                    ("rules", i),
                 )
-            pr = r["exponent"].get("prime")
-            if isinstance(pr, int) and not T.is_prime(pr):
-                out.append(
-                    Finding(
-                        "E050",
-                        f"exponent at {pr}, which is not a prime",
-                        ("rules", i, "exponent", "prime"),
+            )
+        elif r.get("kind") == "direct_sum":
+            for j, sm in enumerate(r["summands"]):
+                SP: Path = ("rules", i, "summands", j)
+                if set(sm.get("target") or {}) != set(k.target) or set(
+                    sm.get("source") or {}
+                ) != set(k.source):
+                    out.append(
+                        Finding(
+                            "E050",
+                            f"a summand needs the indices {[*k.target, *k.source]} of the atlas kind",
+                            SP,
+                        )
                     )
-                )
+                    continue
+                for side in ("target", "source"):
+                    for key, v in (sm.get(side) or {}).items():
+                        try:
+                            compile_expr(v, k.vanishing_names)
+                        except ExprError as e:
+                            out.append(
+                                Finding("E050", str(e), SP + (side, key))
+                            )
         if r.get("kind") == "isomorphism" and len(r.get("between") or []) != 2:
             out.append(
                 Finding(
@@ -912,6 +931,55 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                             ("vocabularies", "sheaves", i, key, j, "when"),
                         )
                     )
+    return out
+
+
+def _exponent_shape(ex: dict[str, Any], k: Any, P: Path) -> list[Finding]:
+    """E050 for an exponent rule's `exponent` (SPEC §2.4.1): a power that compiles and a prime
+    that is one; or, for an unnamed bound, no power, no single prime, and `depends_on` naming
+    coordinates of the atlas kind."""
+    out: list[Finding] = []
+    if ex.get("bound") == "unnamed":
+        if "power" in ex or ex.get("prime", "all") != "all":
+            out.append(
+                Finding(
+                    "E050",
+                    "an unnamed bound has no power and speaks of all primes",
+                    P,
+                )
+            )
+        bad = sorted(set(ex.get("depends_on") or []) - set(k.vanishing_names))
+        if bad:
+            out.append(
+                Finding(
+                    "E050",
+                    f"depends_on names {bad}, not coordinates of the atlas kind "
+                    f"({', '.join(sorted(k.vanishing_names))})",
+                    P + ("depends_on",),
+                )
+            )
+        return out
+    if "depends_on" in ex:
+        out.append(
+            Finding(
+                "E050",
+                "depends_on belongs to an unnamed bound",
+                P + ("depends_on",),
+            )
+        )
+    try:
+        compile_expr(ex.get("power"), k.vanishing_names)
+    except ExprError as e:
+        out.append(Finding("E050", str(e), P + ("power",)))
+    pr = ex.get("prime")
+    if isinstance(pr, int) and not T.is_prime(pr):
+        out.append(
+            Finding(
+                "E050",
+                f"exponent at {pr}, which is not a prime",
+                P + ("prime",),
+            )
+        )
     return out
 
 
@@ -1176,7 +1244,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     regions = {
         r["id"]: len(A.region(r))
         for r in A.rules.values()
-        if r.get("kind") == "exponent"
+        if r.get("kind") in ("exponent", "direct_sum")
     }
     for rid, n in regions.items():
         if not n:
@@ -1274,7 +1342,10 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     """E069: a value whose p-primary part has a summand Z/p^f with f > e inside the region of an
     exponent rule `p^e` (SPEC §2.4.1). Checked against entries, table cells and family values on
     a base the rule applies to. A value completed at q has no p-part for p != q; a rule completed
-    at q speaks only of q; an inverted characteristic is not checked (the prime is unknown)."""
+    at q speaks only of q; an inverted characteristic is not checked (the prime is unknown).
+    E056: a free, p-adic, ℓ-adic or rational summand inside the region of a rule with an unnamed
+    bound (the groups there are torsion); checked whatever the localizations, since completing,
+    rationalizing or inverting a prime keeps a torsion group torsion (or makes it 0)."""
     rules = [r for r in A.rules.values() if r.get("kind") == "exponent"]
     if not rules:
         return []
@@ -1295,6 +1366,9 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             continue  # check_cells reports the expansion
     for r in rules:
         RP: Path = ("rules", list(A.rules).index(r["id"]))
+        if (r.get("exponent") or {}).get("bound") == "unnamed":
+            out += _unnamed_bound(A, r, vals)
+            continue
         rloc = A.localization(r)
         if rloc and rloc.get("kind") != "completion":
             continue
@@ -1308,7 +1382,7 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             neg = [
                 K.group_tex(t, s)
                 for t, s in A.region(r)
-                if A.exponent_of(r, t, s)[1] < 0
+                if (A.exponent_of(r, t, s)[1] or 0) < 0
             ]
         except ExprError:
             continue  # check_expressions reports it
@@ -1339,7 +1413,7 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     ps = [p for p in ps if p == loc["at"]]
             for p in ps:
                 f = T.p_exponent(nf, p)
-                if f > e:
+                if e is not None and f > e:
                     out.append(
                         Finding(
                             "E069",
@@ -1348,6 +1422,41 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                             P + ("value",),
                         )
                     )
+    return out
+
+
+def _unnamed_bound(
+    A: Atlas,
+    r: dict[str, Any],
+    vals: list[tuple[Candidate, Path, dict[str, Any]]],
+) -> list[Finding]:
+    """E056 for one exponent rule with an unnamed bound (SPEC §2.4.1)."""
+    K = KINDS[A.kind(r["atlas"])]
+    try:
+        where = compile_expr(r["where"], K.vanishing_names)
+    except ExprError:
+        return []  # check_expressions reports it
+    app = A.applicable_bases(r["base"], r["atlas"])
+    out: list[Finding] = []
+    for c, P, it in vals:
+        if c.atlas != r["atlas"] or it["base"]["id"] not in app:
+            continue
+        if c.term is None or not where(K.coords(c.target, c.source)):
+            continue
+        try:
+            nf = T.normalize(c.term, A.voc)
+        except (T.TermError, ExprError):
+            continue
+        free = nf.rank + nf.lrank + len(nf.padic) + nf.qrank
+        if free:
+            out.append(
+                Finding(
+                    "E056",
+                    f"{c.plain!r} has a summand that is not torsion; rule {r['id']!r} says "
+                    "some N kills every group there",
+                    P + ("value",),
+                )
+            )
     return out
 
 
@@ -1626,31 +1735,30 @@ def compare_loc_terms(
     ra: T.Resolver | None = None,
     rb: T.Resolver | None = None,
     char: Char | None = None,
+    at: dict[str, Any] | None = None,
 ) -> str:
     """As compare_localized; `char` is the characteristic of the base the two values meet on,
-    for a value with the characteristic inverted (SPEC §13.15); without it that is skipped."""
-    if same_localization(la, lb):
-        return compare_values(A, ta, pa, tb, pb, ra, rb)
-    if la and lb:
+    for a value with the characteristic inverted (SPEC §13.15); without it that is skipped.
+    With `at`, both values are first brought to that localization (a map rule that holds after
+    completion, SPEC §13.19); without it, the integral one to the other's."""
+    if at is None:
+        if same_localization(la, lb):
+            return compare_values(A, ta, pa, tb, pb, ra, rb)
+        if la and lb:
+            return "skip"
+        to = la or lb
+    else:
+        to = at
+        if same_localization(la, to) and same_localization(lb, to):
+            return compare_values(A, ta, pa, tb, pb, ra, rb)
+    if ta is None or tb is None:
         return "skip"
-    loc = la or lb
-    assert loc is not None
-    inv = loc.get("kind") == "inversion"
-    if (inv and char is None) or ta is None or tb is None:
-        return "skip"
-    if la:  # put the integral value first
-        ta, tb, ra, rb = tb, ta, rb, ra
     try:
-        n = T.normalize(ta, A.voc, ra)
-        a = (
-            invert_char(n, char)
-            if inv and char is not None
-            else T.localize(n, int(loc["at"]))
-        )
-        b = T.normalize(tb, A.voc, rb)
+        a = localize_nf(T.normalize(ta, A.voc, ra), to, la, char)
+        b = localize_nf(T.normalize(tb, A.voc, rb), to, lb, char)
     except (T.TermError, ExprError):
         return "skip"
-    if a is None:
+    if a is None or b is None:
         return "skip"
     how = T.compare(a, b)
     return how if how in ("equal", "different", "open") else "skip"
@@ -1669,11 +1777,28 @@ def _padics(t: T.Term) -> set[int]:
     return set()
 
 
+def _has_rat(t: T.Term) -> bool:
+    """A `Q` anywhere in a term."""
+    if isinstance(t, T.Rat):
+        return True
+    if isinstance(t, T.Sum):
+        return any(_has_rat(p) for p in t.parts)
+    if isinstance(t, T.Ext):
+        return _has_rat(t.sub) or _has_rat(t.quot)
+    if isinstance(t, T.Quot | T.Pow | T.Compl):
+        return _has_rat(t.base)
+    return False
+
+
 def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     """E034 a localization that is not well placed (completion at a number that is not a prime,
     given on an item and on its base, a base specializing one with another localization, a base
     characteristic that is neither 0 nor a prime);
-    E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11)."""
+    E035 a p-adic integer Z_p in a value of an item that is not completed at p (SPEC §13.11);
+    E036 `Q` in a value of an item that is not rationalized, E037 a rationalized value with a
+    summand Z, Z/n or Z_p (SPEC §13.20); E081 a map rule's or an implication's localization on a
+    property that is not an isomorphism, injection or surjection, an inversion, or beside a
+    qualifier (SPEC §13.19)."""
     out: list[Finding] = []
     v = d.get("vocabularies") or {}
 
@@ -1740,6 +1865,7 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                     vals.append(
                         (c.get("value"), (coll, i, "cells", j, "value"))
                     )
+            rational = (eff or {}).get("kind") == "rationalization"
             for val, VP in vals:
                 if not isinstance(val, dict) or "sheaf" in val:
                     continue
@@ -1753,6 +1879,89 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                             VP,
                         )
                     )
+                if t is not None and not rational and _has_rat(t):
+                    out.append(
+                        Finding(
+                            "E036",
+                            "Q in a value of an item not rationalized",
+                            VP,
+                        )
+                    )
+                if t is not None and rational:
+                    try:
+                        nf = T.normalize(T.instantiate(t, _ones(t)), A.voc)
+                    except (T.TermError, ExprError, KeyError):
+                        continue
+                    if (
+                        nf.rank
+                        or nf.torsion
+                        or nf.padic
+                        or nf.lrank
+                        or nf.ltorsion
+                    ):
+                        out.append(
+                            Finding(
+                                "E037",
+                                f"a rationalized value with an integral, finite or p-adic summand: "
+                                f"{T.nf_plain(nf)}",
+                                VP,
+                            )
+                        )
+    out += _map_rule_localizations(d)
+    return out
+
+
+def _ones(t: T.Term) -> dict[str, int]:
+    """An environment giving 1 to every name of a family's templates in t (to read its shape)."""
+    names: set[str] = set()
+
+    def walk(x: T.Term) -> None:
+        if isinstance(x, T.Sym | T.Quot):
+            for i in x.idx if isinstance(x, T.Sym) else (x.n,):
+                if isinstance(i, str):
+                    names.update(re.findall(r"[A-Za-z_]\w*", i))
+        if isinstance(x, T.Sum):
+            for p in x.parts:
+                walk(p)
+        elif isinstance(x, T.Ext):
+            walk(x.sub)
+            walk(x.quot)
+        elif isinstance(x, T.Quot | T.Pow | T.Compl):
+            walk(x.base)
+
+    walk(t)
+    return dict.fromkeys(names, 1)
+
+
+def _map_rule_localizations(d: dict[str, Any]) -> list[Finding]:
+    """E081 (SPEC §13.19) on map rules and on entries' implications."""
+    out: list[Finding] = []
+    places: list[tuple[dict[str, Any], Path]] = [
+        (r, ("map_rules", i)) for i, r in _items(d, "map_rules")
+    ]
+    for i, e in _items(d, "entries"):
+        places += [
+            (im, ("entries", i, "implications", j))
+            for j, im in enumerate(e.get("implications") or [])
+            if isinstance(im, dict)
+        ]
+    for it, P in places:
+        loc = it.get("localization")
+        if not loc:
+            continue
+        why = None
+        if loc.get("kind") == "inversion":
+            why = "the characteristic of which base? an inversion is not carried along a map"
+        elif it.get("property") not in LOCALIZABLE_PROPS:
+            why = f"property {it.get('property')!r} carries no value"
+        elif it.get("qualifier"):
+            why = "a qualifier beside a localization"
+        elif loc.get("kind") == "completion" and not (
+            isinstance(loc.get("at"), int) and T.is_prime(loc["at"])
+        ):
+            why = "completion at a number that is not a prime"
+        if why:
+            out.append(Finding("E081", why, P + ("localization",)))
     return out
 
 
@@ -1855,7 +2064,9 @@ def check_map_constraints(A: Atlas, d: dict[str, Any]) -> list[Finding]:
         mine = [
             p
             for p in ed["props"]
-            if p["by"] in rules and not p.get("qualifier")
+            if p["by"] in rules
+            and not p.get("qualifier")
+            and not p.get("localization")
         ]
         if not mine:
             continue
@@ -1883,7 +2094,11 @@ def check_map_constraints(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             others = [
                 p
                 for p in ed["props"]
-                if not p.get("qualifier") and p["base"] in A.ancestors(base)
+                if not p.get("qualifier")
+                and not p.get(
+                    "localization"
+                )  # onto only after completion: not here
+                and p["base"] in A.ancestors(base)
             ]
             for p in here:
                 if p["property"] == "nonzero":
@@ -1925,7 +2140,9 @@ def check_map_constraints(A: Atlas, d: dict[str, Any]) -> list[Finding]:
 
 def check_maps_agree(A: Atlas) -> list[Finding]:
     """W065: two cells joined by a proved, unqualified isomorphism carry different values, or
-    an ℓ-completion's target cell does not hold the completion of its source cell's value."""
+    an ℓ-completion's target cell does not hold the completion of its source cell's value. An
+    isomorphism after localization compares both values brought to that localization (SPEC
+    §13.19); an integral one is preferred where both hold."""
     out: list[Finding] = []
     try:
         table = A.resolve(A.base_candidates())
@@ -1938,8 +2155,10 @@ def check_maps_agree(A: Atlas) -> list[Finding]:
                 continue
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
             for base in ed["bases"]:
-                if not any(p["base"] in A.ancestors(base) for p in props):
+                here = [p for p in props if p["base"] in A.ancestors(base)]
+                if not here:
                     continue
+                at = here[0].get("localization")
                 tb = base if ed["to_base"] == "same" else ed["to_base"]
                 a = A.group_value(table, ed["from"], cell_key(t0, s0), base)
                 b = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
@@ -1961,15 +2180,70 @@ def check_maps_agree(A: Atlas) -> list[Finding]:
                     lb,
                     cell_resolver(A, table, base),
                     cell_resolver(A, table, tb),
+                    at=at,
+                )
+                code = {"different": "W065", "incomparable": "W066"}.get(how)
+                if code:
+                    after = f" after {localization_label(at)}" if at else ""
+                    out.append(
+                        Finding(
+                            code,
+                            f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
+                            f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} "
+                            f"({label}{after} by {here[0]['by']})",
+                        )
+                    )
+    return out
+
+
+def check_direct_sums(A: Atlas) -> list[Finding]:
+    """W065 (SPEC §2.4.2): a cell in the region of a direct-sum rule holds a value other than the
+    sum of its summands' values; W066 where the two cannot be compared. Both come from the base
+    candidates (entries, tables, families, isomorphism and vanishing rules), never from transport."""
+    rules = [r for r in A.rules.values() if r.get("kind") == "direct_sum"]
+    if not rules:
+        return []
+    out: list[Finding] = []
+    try:
+        table = A.resolve(A.base_candidates())
+    except (ExprError, KeyError):
+        return out
+    for r in rules:
+        K = KINDS[A.kind(r["atlas"])]
+        P: Path = ("rules", list(A.rules).index(r["id"]))
+        app = A.applicable_bases(r["base"], r["atlas"])
+        try:
+            region = [(t, s, A.summand_cells(r, t, s)) for t, s in A.region(r)]
+        except (ExprError, KeyError):
+            continue  # check_expressions reports it
+        for t, s, cells in region:
+            for b in sorted(app):
+                have = A.group_value(table, r["atlas"], cell_key(t, s), b)
+                if not have:
+                    continue
+                d = A.direct_sum(r, cells, b, table)
+                if d is None:
+                    continue
+                how = compare_loc_terms(
+                    A,
+                    A.plain_term(str(have["plain"])),
+                    str(have["plain"]),
+                    have["cand"].localization,
+                    d["term"],
+                    d["plain"],
+                    d["localization"],
+                    cell_resolver(A, table, b),
+                    cell_resolver(A, table, b),
+                    char=characteristic(A.bases.get(b) or {}),
                 )
                 code = {"different": "W065", "incomparable": "W066"}.get(how)
                 if code:
                     out.append(
                         Finding(
                             code,
-                            f"{ed['map']}: {KINDS[A.kind(ed['from'])].group_tex(t0, s0)} = {a['plain']} "
-                            f"but {KINDS[A.kind(ed['to'])].group_tex(t1, s1)} = {b['plain']} "
-                            f"({label} by {props[0]['by']})",
+                            f"{K.group_tex(t, s)} = {have['plain']} ({have['cand'].origin_id}), "
+                            f"but the direct sum {r['id']!r} gives {d['plain']}",
+                            P,
                         )
                     )
     return out

@@ -17,7 +17,7 @@ import deal
 
 from . import terms as T
 from .kinds import KINDS
-from .model import Atlas, levels_of
+from .model import LOCALIZABLE_PROPS, Atlas, levels_of
 
 STATUSES = (
     "proved",
@@ -71,6 +71,8 @@ def _loc_ok(loc: Mapping[str, Any] | None) -> bool:
         return True
     if loc.get("kind") == "completion":
         return isinstance(loc.get("at"), int) and T.is_prime(int(loc["at"]))
+    if loc.get("kind") == "rationalization":
+        return "at" not in loc
     return loc.get("kind") == "inversion" and loc.get("at") == "char"
 
 
@@ -125,7 +127,8 @@ class Item:
     techniques: tuple[str, ...]
     statement: str
     level: str | None
-    # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} (SPEC §13.11)
+    # None (integral) or {kind: completion, at: p} / {kind: inversion, at: char} /
+    # {kind: rationalization} (SPEC §13.11, §13.20)
     localization: Mapping[str, Any] | None
 
     def __post_init__(self) -> None:
@@ -167,17 +170,30 @@ class Family(Item):
 
 @dataclass(frozen=True)
 class Rule(Item):
-    kind: str  # vanishing | isomorphism | exponent
+    kind: str  # vanishing | isomorphism | exponent | direct_sum
     where: str
     between: tuple[Idx, ...]
-    # kind exponent: {prime: p | odd | all, power: e} (SPEC §2.4.1)
+    # kind exponent: {prime: p | odd | all, power: e} or {bound: unnamed, depends_on: [...]}
+    # (SPEC §2.4.1)
     exponent: Mapping[str, Any] | None = None
+    # kind direct_sum: the summed cells, (target, source) with templated indices (SPEC §2.4.2)
+    summands: tuple[tuple[Template, Template], ...] = ()
 
     def __post_init__(self) -> None:
         super().__post_init__()
         _inv(
             (self.kind == "exponent") == (self.exponent is not None),
             f"{self.id}: exponent iff kind exponent",
+        )
+        _inv(
+            (self.kind == "direct_sum") == (len(self.summands) >= 2),
+            f"{self.id}: two or more summands iff kind direct_sum",
+        )
+        _inv(
+            self.exponent is None
+            or (self.exponent.get("bound") == "unnamed")
+            != ("power" in self.exponent),
+            f"{self.id}: an exponent is a power or an unnamed bound",
         )
 
 
@@ -194,11 +210,22 @@ class MapRule:
     title: str = ""
     # property image_in: the image lies in multiple · target (an int or an expression, SPEC §13.12)
     multiple: int | str | None = None
+    # the property holds after this completion or rationalization (SPEC §13.19)
+    localization: Mapping[str, Any] | None = None
 
     def __post_init__(self) -> None:
         _inv(
             (self.property == "image_in") == (self.multiple is not None),
             f"{self.id}: image_in iff a multiple",
+        )
+        _inv(_loc_ok(self.localization), f"{self.id}: localization")
+        _inv(
+            self.localization is None
+            or (
+                self.property in LOCALIZABLE_PROPS
+                and self.localization.get("kind") != "inversion"
+            ),
+            f"{self.id}: a localization on {self.property} (E081)",
         )
 
 
@@ -504,6 +531,10 @@ def build(plain: Mapping[str, Any]) -> Domain:
             where=str(r.get("where", "")),
             between=tuple(_frozen(x) for x in r.get("between") or []),
             exponent=_frozen(r["exponent"]) if r.get("exponent") else None,
+            summands=tuple(
+                (_frozen(x.get("target")), _frozen(x.get("source")))
+                for x in r.get("summands") or []
+            ),
         )
         for r in plain.get("rules") or []
     ]
@@ -519,6 +550,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
             _cites(m.get("citations")),
             str(m.get("title") or ""),
             (m.get("image_in") or {}).get("multiple"),
+            _frozen(m["localization"]) if m.get("localization") else None,
         )
         for m in plain.get("map_rules") or []
     ]

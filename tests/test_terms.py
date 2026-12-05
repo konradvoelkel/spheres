@@ -106,7 +106,7 @@ def test_latex(atlas: Atlas) -> None:
     )
 
 
-@pytest.mark.parametrize("bad", ["Z/0", "Q", "(Z/2", "Z +", "Z/2)^x", "K^MW_"])
+@pytest.mark.parametrize("bad", ["Z/0", "R", "(Z/2", "Z +", "Z/2)^x", "K^MW_"])
 def test_parse_errors(bad: str, atlas: Atlas) -> None:
     with pytest.raises(T.TermError):
         T.normalize(T.parse(bad, atlas.voc), atlas.voc)
@@ -233,3 +233,22 @@ def test_complete_as_written_in_a_cell(
         assert T.normalize(done, atlas.voc) == T.normalize(
             T.Compl(t), atlas.voc
         )
+
+
+def test_rationals(atlas: Atlas) -> None:
+    """`Q` is a built-in atom (SPEC §13.20): a summand of its own, never integral."""
+    voc = atlas.voc
+    t = T.parse("Q + Q", voc)
+    assert t == T.Sum((T.Rat(), T.Rat()))
+    assert T.render_plain(t, voc) == "Q + Q"
+    assert T.render_latex(T.Rat(), voc) == r"\mathbb{Q}"
+    n = T.normalize(t, voc)
+    assert n == T.NF(qrank=2)
+    assert not n.integral and not n.zero
+    assert T.normalize(T.parse("Q/2", voc), voc).zero  # Q ⊗ Z/2 = 0
+    assert T.nf_plain(n) == "Q + Q"
+    assert T.compare(n, T.normalize(T.parse("Z + Z", voc), voc)) == "different"
+    assert T.rationalize(T.normalize(T.parse("Z + Z/24 + Z", voc), voc)) == n
+    assert T.rationalize(T.normalize(T.parse("Z/24", voc), voc)) == T.NF()
+    assert T.rationalize(T.normalize(T.parse("Z_2", voc), voc)) is None
+    assert T.localize(n, 2) is None  # Q ⊗ Z_2 is not finitely generated

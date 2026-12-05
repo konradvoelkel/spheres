@@ -120,12 +120,14 @@ export function asFg(g, coef, p) {
 const sameFg = (a, b) => a[0] === b[0] && JSON.stringify([...a[1]].sort((x, y) => x - y)) === JSON.stringify([...b[1]].sort((x, y) => x - y))
   && JSON.stringify([...(a[2] || [])].sort()) === JSON.stringify([...(b[2] || [])].sort());
 
-/** Does a value's localization mark (lz from build.mjs: k "completion" | "inversion", at) say it is proved for this view? */
+/** Does a value's localization mark (lz from build.mjs: k "completion" | "inversion" | "rationalization", at) say it is
+ * proved for this view? */
 export function markMatches(lz, coef, p) {
   if (!lz) return false;
   if (coef === "comp") return lz.k === "completion" && lz.at === p;
   if (coef === "inv") return lz.k === "inversion";
-  return false;                                              // no data marker for ⊗ℚ or ⊗ℤ_(p) (yet)
+  if (coef === "Q") return lz.k === "rationalization";
+  return false;                                              // no data marker for ⊗ℤ_(p) (yet)
 }
 
 /**

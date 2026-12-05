@@ -8,9 +8,10 @@ Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `M
 extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
-item whose values are localized (completed at a prime or with the characteristic inverted, SPEC
-§13.11, on the item or on its base) has no statement: its values are not those of the integral
-groups the placeholders name. At
+item whose values are localized (completed at a prime, rationalized or with the characteristic
+inverted, SPEC §13.11, on the item or on its base) has no statement: its values are not those of
+the integral groups the placeholders name; nor has a map rule that holds only after a completion
+or rationalization (SPEC §13.19). At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the others their placeholders.
@@ -159,7 +160,7 @@ class Unexpressible(Exception):
 SKIP_CATEGORIES: dict[str, str] = {
     "open": "the value is open",
     "free_text": "the value is free text, not a term (W067)",
-    "localized": "the value is localized: completed at a prime or with the characteristic inverted (SPEC §13.11)",
+    "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §13.11, §13.19)",
     "completed": "a completed value outside an ℓ-adic statement",
     "symbol": "a symbol of the value has no Lean rendering",
     "base": "the base is not a field the placeholders know",
@@ -170,6 +171,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "name": "a name clashes with the base field",
     "expression": "a condition has no Lean rendering",
     "exponent": "an exponent bound has no Lean rendering yet",
+    "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
     "other": "other",
 }
 
@@ -835,8 +837,13 @@ def rule_block(
     path = dom.atlases[r.atlas].path
     if r.kind == "exponent":
         raise Unexpressible(
-            "an exponent bound (p^e kills the p-primary part) has no Lean rendering yet",
+            "an exponent bound (p^e, or some N, kills the group) has no Lean rendering yet",
             "exponent",
+        )
+    if r.kind == "direct_sum":
+        raise Unexpressible(
+            "a direct sum of cells needs `≃*` and products of the placeholders; no rendering yet",
+            "direct_sum",
         )
     if r.kind == "vanishing":
         names = [*K.target, *K.source]
@@ -1083,6 +1090,8 @@ def inventory(
             how = (
                 f"completed at {loc['at']}"
                 if loc["kind"] == "completion"
+                else "rationalized"
+                if loc["kind"] == "rationalization"
                 else "characteristic inverted"
             )
             skipped.append(
@@ -1117,6 +1126,24 @@ def inventory(
         if not localized(r, "rule"):
             take("rule", r.id, r.atlas, partial(rule_block, dom, r, symbols))
     for mr in dom.map_rules.values():
+        if mr.localization:
+            loc = mr.localization
+            how = (
+                f"after completion at {loc['at']}"
+                if loc["kind"] == "completion"
+                else "after rationalization"
+            )
+            skipped.append(
+                Skip(
+                    mr.id,
+                    mr.id,
+                    "map_rule",
+                    dom.maps[mr.map].from_,
+                    f"holds {how}, not on the integral groups",
+                    "localized",
+                )
+            )
+            continue
         take(
             "map_rule",
             mr.id,

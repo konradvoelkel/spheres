@@ -110,8 +110,13 @@ def test_statements_name_their_item() -> None:
 def test_skips_carry_a_category() -> None:
     sk = {s["key"]: s for s in REP["skipped"]}
     assert sk["pi1_s1_gm_open"]["category"] == "open"
-    assert sk["dugger_isaksen_iso"]["category"] == "qualifier"
+    # a map rule after 2-completion is localized (SPEC §13.19); one after (2, η)-completion is
+    # still a qualifier in words
+    assert sk["dugger_isaksen_iso"]["category"] == "localized"
     assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
+    assert sk["bgi_iso"]["category"] == "qualifier"
+    assert sk["hopf_splitting_s4_s8"]["category"] == "direct_sum"
+    assert sk["aery_uniform_torsion_bound"]["category"] == "localized"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
     assert any(s["category"] == "base" for s in REP["skipped"])
 

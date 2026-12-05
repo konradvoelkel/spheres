@@ -6,7 +6,7 @@
 |---|---|---|
 | `SPEC.md` v0.3 | family of atlases (§13), decisions of 2026-12-04 | Konrad's answers |
 | `schema/atlas.schema.json` | schema 2: atlases, maps, map rules, tables | `tests/test_codes.py` (E001) |
-| `scripts/validate_atlas.py` | 56 finding codes with file:line; cross-atlas check W065 (isomorphisms and ℓ-completion); values compared as terms (W063, W065, W066, W067); localized values (SPEC §13.11: `localization` on items and bases, E034, E035, W068; ranked below integral values, no Lean, marked ∧₂ / [1/p] in the grid; no data uses it yet); builds the typed domain after a clean run | one mutation per code; real atlas clean with `--strict` |
+| `scripts/validate_atlas.py` | 61 finding codes with file:line; cross-atlas check W065 (isomorphisms and ℓ-completion); values compared as terms (W063, W065, W066, W067); localized values (SPEC §13.11: `localization` on items and bases, E034, E035, W068; ranked below integral values, no Lean, marked ∧₂ / [1/p] in the grid; no data uses it yet); builds the typed domain after a clean run | one mutation per code; real atlas clean with `--strict` |
 | `scripts/atlas/terms.py`, `domain.py` | values as terms (SPEC §15.2), the typed domain (§15.3), `deal` contracts on the core (§15.4); ruff and mypy `strict` on every Python file | `tests/test_terms.py` (33), `tests/test_contracts.py` (30, Hypothesis), `tests/test_domain.py` (11); every atlas value parses and round-trips |
 | `data/atlas.yaml` | 8 atlases (display windows widened 2026-12-04; the η-periodic atlas since 2026-12-05, SPEC §13.16; 8170 cells in the bundle), 15 maps (6 citation-checked), 8 map rules, 19 entries, 20 families, 8 rules, 4 tables (380 values), 23 references, 15 techniques with summaries, 29 notes (11 numerology, 12 interpretation, 6 beyond the atlas; `/notes/` in three sections, oldest discovery first) | 58 of 59 results, the 15 technique summaries and 6 of 7 notes `citation_checked` (E046 keeps quotations short); maps partly `unverified` with notes; log in `docs/VERIFICATION.md` |
 | `errata` (SPEC §13.14) | mistakes in the literature: misprints, errors, disagreements, wrong citations, each with sources at locators, cells, resolution (open/resolved) and the atlas's choice; validator E048; `apply_contribution` adds/replaces them; page `/dissent/` ("Dissent"), a line in the cell drawer, "Dissent here" on `/refs/`; 1 erratum (Asok–Wickelgren–Williams, Conjecture 5.2.10) | `tests/test_errata.py`, `tests/test_codes.py` (E048); Playwright smoke test written, not yet run |
@@ -34,6 +34,23 @@
 - Problems without a cell (`problems`, SPEC §13.13): status open/proved/refuted/partly, dated history with located sources, `about` atlases or cells; E014, E020, E023, E025, E045, E046, W087; on `/open/`, in the drawer of the cells named, under "Cited by" on `/refs/`; contributions may add them. Not in the typed domain (`domain.py`) yet. Checked by `tests/test_problems.py` and a scratch build.
 - Citation roles (`role`, `second_hand`) and a table cell's own `citations` (SPEC §13.10): E088, E089, E014; drawer, table page, citation lists, `/refs/`. The Toda tables do not use them yet. Checked by `tests/test_cell_citations.py`.
 - Lean polish: placeholder doc strings on `/lean/` render their notation with KaTeX (names stay code); repeated or weaker lower bounds dropped from the hypotheses (`(h : n ≥ 1) (h1 : 1 ≤ n)` → one); map-rule doc strings carry the rule's title. 17 statements regenerated; `lake build` passes (2026-12-04, worktree). Checked by `tests/test_lean_render.py`, `web/test/lean.test.mjs`.
+- Modelling of 2026-12-05 (evening), approved by Konrad: one core `coefficients.localize_nf` brings an integral value
+  to a completion, an inverted characteristic or a rationalization, shared by W068, transport and direct sums (it also
+  fixes `iso_candidates`, which relabelled an integral value as localized without localizing it). Rationalized values
+  (`{kind: rationalization}`, atom `Q`, E036, E037; ℚ mark; proved values in the ⊗ℚ view; SPEC §13.20; no data uses it
+  yet). Map rules and implications after completion (`localization` on them, E081; values carried completed, W065
+  compares completed values; SPEC §13.19): `dugger_isaksen_iso`, `dugger_isaksen_inj` and the implication of
+  `motivic_stable_pi_3_2` migrated, the BGI rules keep their qualifier. Direct-sum rules (`kind: direct_sum`, origin
+  `rule_sum`, W065/W066 against the cells, SPEC §2.4.2): `hopf_splitting_s4_s8` agrees with all 33 cells it can check
+  and fills 12 cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed. Exponent rules with an unnamed bound (E056, SPEC
+  §2.4.1): the note `uniform_torsion_bound_motivic_stems` became the rule `aery_uniform_torsion_bound`. Base
+  `p_adic_field` on the motivic stable atlas with requirement `residue_char_odd` (SPEC §13.18; it takes 80 cell values
+  of the characteristic-0 items, no value of its own). ABH: `abh_first_stem_punctured` and `abh_first_stem_s3`
+  restricted to $r\geq d-3$; 15 cells lost their only value (open now on the four bases of characteristic 0), 4 more now
+  show only the Asok–Wickelgren–Williams conjecture. Checked by `tests/test_direct_sum.py` (10), new cases in
+  `tests/test_localization.py`, `test_exponent.py`, `test_terms.py`, `test_coefficients.py`, `test_domain.py`,
+  `test_atlas.py`, `test_codes.py` (E036, E037, E056, E081) and `web/test/coef.test.mjs`; Lean skip categories
+  `direct_sum` and `localized` (map rules); `./check.sh` green.
 - SPEC §13.11 says over which fields the motivic Adams completion is the 2-completion (Hu–Kriz–Ormsby, in the atlas since 2026-12-05 as `HuKrizOrmsby2011`); text only, no `eta` flag.
 
 ## Not done / not checked

@@ -8,7 +8,9 @@ such groups); everything else (GW(k), K^MW_n(k), extensions, `?`) gets no comput
 Here, the Python half: the structured form of a value that the browser computes from
 (`fg_form`, shipped in the bundle), the characteristic a base fixes (`characteristic`), and the
 inversion of that characteristic (`invert_char`), which W068 uses for values with the
-characteristic inverted. The display arithmetic for every view is `web/assets/coef.js`; both
+characteristic inverted, and `localize_nf`, which brings an integral value to any localization of
+SPEC §13.11 (completion, inversion, rationalization): W068, transport along a map rule that holds
+after localization (§13.19) and direct sums (§2.4.2) share it. The display arithmetic for every view is `web/assets/coef.js`; both
 follow the cases in `tests/fixtures/coefficients.json`.
 """
 
@@ -71,9 +73,14 @@ def _prime_of(q: int) -> int:
 @deal.ensure(lambda nf, result: result is None or len(result) in (2, 3))
 def fg_form(nf: T.NF) -> FG | None:
     """[rank, torsion] (plus [primes of Z_p summands] if any) of an explicit finitely generated
-    group; None for anything else (opaque or unknown summands, ℓ-adic parts)."""
+    group; [rank, []] of a rationalized value Q^rank (SPEC §13.20); None for anything else
+    (opaque or unknown summands, ℓ-adic parts, Q beside Z, Z/n or Z_p)."""
     if not nf.concrete or nf.lrank or nf.ltorsion:
         return None
+    if nf.qrank:
+        if nf.rank or nf.torsion or nf.padic:
+            return None
+        return [nf.qrank, []]
     out: FG = [nf.rank, list(nf.torsion)]
     if nf.padic:
         out.append(list(nf.padic))
@@ -96,3 +103,42 @@ def invert_char(nf: T.NF, ch: Char) -> T.NF | None:
     if any(_prime_of(q) >= ch.at_least for q in nf.torsion):
         return None
     return T.NF(rank=nf.rank, torsion=nf.torsion)
+
+
+def _same(a: Mapping[str, Any] | None, b: Mapping[str, Any] | None) -> bool:
+    if not a or not b:
+        return not a and not b
+    return (a.get("kind"), a.get("at")) == (b.get("kind"), b.get("at"))
+
+
+@deal.pre(lambda nf, to, frm=None, char=None: T.nf_ok(nf))
+@deal.post(lambda r: r is None or T.nf_ok(r))
+@deal.ensure(
+    lambda nf, to, frm=None, char=None, result=None: (
+        not _same(frm, to) or result == nf
+    )
+)
+def localize_nf(
+    nf: T.NF,
+    to: Mapping[str, Any] | None,
+    frm: Mapping[str, Any] | None = None,
+    char: Char | None = None,
+) -> T.NF | None:
+    """A value's normal form, written at the localization `frm` (None: integral), brought to the
+    localization `to` (SPEC §13.11): unchanged where the two agree; from an integral value,
+    completed at p (`T.localize`), with the characteristic inverted (`invert_char`, given the
+    base's characteristic `char`) or rationalized (`T.rationalize`). None where that is not
+    determined: another localization to start from, opaque summands, an inversion without a
+    characteristic, or `to` integral."""
+    if _same(frm, to):
+        return nf
+    if frm or not to:
+        return None
+    kind = to.get("kind")
+    if kind == "completion":
+        return T.localize(nf, int(to["at"]))
+    if kind == "inversion":
+        return invert_char(nf, char) if char is not None else None
+    if kind == "rationalization":
+        return T.rationalize(nf)
+    return None

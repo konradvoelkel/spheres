@@ -28,6 +28,11 @@ def test_shared_cases(case: dict[str, Any]) -> None:
     r, t = case["fg"][0], tuple(case["fg"][1])
     n = T.NF(rank=r, torsion=t)
     got: T.NF | None
+    if case["coef"] == "Q":
+        got = T.rationalize(n)
+        assert got is not None
+        assert [got.qrank, [], []] == case["expect"]
+        return
     if case["coef"] == "comp":
         got = T.localize(n, case["p"])
     elif case["char"] is None:
@@ -51,6 +56,8 @@ def test_fg_form() -> None:
     assert fg_form(nf("?")) is None
     assert fg_form(nf("(Z/12)^_l")) is None  # ℓ-adic: not an integral group
     assert fg_form(nf("Z . Z/2")) is None  # an extension that need not split
+    assert fg_form(nf("Q + Q")) == [2, []]  # a rationalized value (SPEC §13.20)
+    assert fg_form(nf("Q + Z/2")) is None  # not a rationalized value (E037)
     voc = T.Vocabulary({"GW": T.make_symbol("GW", "GW", r"\GW")})
     assert fg_form(nf("GW + Z", voc)) is None
 

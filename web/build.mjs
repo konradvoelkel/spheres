@@ -56,6 +56,11 @@ const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "su
   nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)", image_in: "image in n·ℤ" };
 /** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
 const propLabel = (p) => (p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property]);
+/** What a property holds after, plain text: its qualifier, or its localization (SPEC §13.19); "" for neither. */
+const afterText = (p) => (p.qualifier ? p.qualifier
+  : p.localization?.kind === "completion" ? `after ${p.localization.at}-completion`
+  : p.localization?.kind === "rationalization" ? "after rationalization" : "");
+const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
@@ -176,6 +181,7 @@ function locMark(loc) {
     return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`, k: "completion", at: loc.at,
       w: `${p}-complete value: a group of the ${p}-completed sphere, not the integral group` };
   }
+  if (loc.kind === "rationalization") return { m: "ℚ", k: "rationalization", w: "rationalized value (⊗ ℚ), not the integral group" };
   return { m: "[1/p]", k: "inversion", w: "value with the characteristic p of the base inverted, not the integral group" };
 }
 const PH = [];
@@ -287,7 +293,7 @@ function itemLink(id) {
 }
 function propsText(props) {
   if (!props || !props.length) return "nothing recorded about the map";
-  return props.map((p) => `${esc(propLabel(p))}${p.qualifier ? ` (${esc(p.qualifier)})` : ""} by ${itemLink(p.by)}`).join("; ");
+  return props.map((p) => `${esc(propLabel(p))}${esc(afterParen(p))} by ${itemLink(p.by)}`).join("; ");
 }
 
 // ---------- contributions and expert votes (SPEC §14) ----------
@@ -636,7 +642,7 @@ function explorerBody(a, pg, isIndex, home = false) {
       to: l.atlas, r: MAP_RANK(l.map), ab: l.dir === "out" ? l.at_base || null : null, ...(l.dir === "out" && l.bases ? { abs: l.bases } : {}),
       pv: PREVIEW_XY.get(`${l.atlas}#${tid}`) || null,
       // [what is known, by which item]: app.js names the item by its title (D.items), the id only in the tooltip
-      props: (l.props || []).map((p) => [`${propLabel(p)}${p.qualifier ? ` (${p.qualifier})` : ""}`, p.by]) };
+      props: (l.props || []).map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]) };
     });
     for (const l of c.links || []) for (const p of l.props || []) if (allItems[p.by]) used.add(p.by);
     const g = {};
@@ -754,7 +760,7 @@ ${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">p
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
@@ -935,7 +941,7 @@ for (const e of B.entries) {
   // An entry may also record how far a human formalization has got (lean.status) and the notions it names.
   const leanBox = leanSection(e.id, lean.status === "none" ? "" : `<dt>Formalization status</dt><dd>${esc(lean.status)}</dd>` +
     `<dt>Missing mathlib notions</dt><dd>${(lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") || "none"}</dd>`);
-  const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${im.qualifier ? ` (${esc(im.qualifier)})` : ""}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
+  const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${esc(afterParen(im))}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
 <p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
@@ -998,6 +1004,11 @@ ${citeBox(t)}`;
 /** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
 function exponentFacts(r) {
   const x = r.exponent;
+  if (x.bound === "unnamed") {
+    const dep = (x.depends_on || []).map((n) => `<code>${esc(n)}</code>`).join(", ");
+    return `some number ${tex("N", false, r.id)}${dep ? `, depending only on ${dep}` : ""} and the same for every base, annihilates each group: the groups are torsion, with a bound the source does not name` +
+      `${x.note ? `. ${inline(x.note, r.id)}` : ""}`;
+  }
   const p = typeof x.prime === "number" ? String(x.prime) : "p";
   const which = x.prime === "odd" ? ", for every odd prime p" : x.prime === "all" ? ", for every prime p" : "";
   const e = typeof x.power === "number" ? String(x.power) : "e";
@@ -1010,6 +1021,7 @@ for (const r of B.rules) {
 ${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
 ${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
+${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
 <dt>Base</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : "Cells produced"}</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
@@ -1054,9 +1066,9 @@ ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].
 // ---------- maps ----------
 page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
-  body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across; a qualified one (for instance after 2-completion) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
+  body: `<h1>Maps between atlases</h1><p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across. One that holds after a completion at a prime or after rationalization carries them too, brought to that localization first: across a 2-complete isomorphism ℤ/24 arrives as the 2-complete ℤ/8, marked ∧₂. One with a qualifier in words (for instance after completion at 2 and η) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${r.qualifier ? ` (${esc(r.qualifier)})` : ""}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
 

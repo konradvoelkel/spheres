@@ -150,3 +150,27 @@ def test_completion_never_goes_backwards(
         if c.via == "completion" and c.atlas != "etale"
     ]
     assert back == []
+
+
+# ---- the p-adic base (SPEC §13.18) ---------------------------------------------------------
+
+
+def test_p_adic_fields_take_the_char_0_items_and_their_own(
+    plain: dict[str, Any],
+) -> None:
+    A = Atlas(plain)
+    assert "p_adic_field" in A.atlas_bases("motivic_stable")
+    assert "p_adic_field" not in A.atlas_bases("motivic_unstable")
+    # an item over fields of characteristic 0 specializes to p-adic fields
+    assert "p_adic_field" in A.applicable_bases(
+        {"id": "char0_field"}, "motivic_stable"
+    )
+    # not yet marked nonreal or of cd <= 2: such items stay away (SPEC §13.18)
+    for req in ("nonreal", "cd_le_2", "finite_cd_level_4"):
+        assert "p_adic_field" not in A.applicable_bases(
+            {"id": "perfect_field", "requires": [req]}, "motivic_stable"
+        )
+    # an item on p-adic fields of odd residue characteristic applies there and nowhere else
+    own = {"id": "p_adic_field", "requires": ["residue_char_odd"]}
+    assert A.applicable_bases(own, "motivic_stable") == {"p_adic_field": 0}
+    assert not A.satisfies("p_adic_field", ["residue_char_odd"])

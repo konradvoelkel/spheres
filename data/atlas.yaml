@@ -19,7 +19,7 @@ atlases:
     kind: motivic_stable
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
-    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, F_q, char2_field, Spec_Z, Spec_Z_p]
+    bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field, Spec_Z, Spec_Z_p]
     display: {m_min: -1, m_max: 20, w_min: -5, w_max: 6}
   - id: eta_periodic
     label: Motivic, η inverted
@@ -100,6 +100,17 @@ vocabularies:
       properties: [field, perfect, char_0, infinite, complex_embedding]
       characteristic: 0
       specializes: [char0_field]
+    - id: p_adic_field
+      label: $p$-adic field $F$ (finite over $\mathbb{Q}_p$)
+      description: >-
+        A finite extension $F$ of $\mathbb{Q}_p$, as in Ormsby's computation of the 2-complete motivic stems over such
+        fields. Results with an odd residue characteristic require `residue_char_odd`. Not yet marked nonreal or of
+        cohomological dimension $\leq2$ (both true), so that items with those requirements do not specialize here
+        unreviewed (SPEC §13.18).
+      symbol: F
+      properties: [field, perfect, char_0, infinite, p_adic]
+      characteristic: 0
+      specializes: [char0_field]
     - id: F_q
       label: finite field $\mathbb{F}_q$, $q$ odd
       symbol: \mathbb{F}_q
@@ -174,6 +185,7 @@ vocabularies:
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
     - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite]}
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
+    - {id: residue_char_odd, label: 'residue characteristic $p$ odd', satisfied_by: [residue_char_odd]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -2975,6 +2987,71 @@ rules:
         summands of prime order.
     added: '2026-12-04'
     exponent: {prime: odd, power: 1}
+  - id: hopf_splitting_s4_s8
+    atlas: classical_unstable
+    title: The Hopf fibrations split $\pi_i(S^4)$ and $\pi_i(S^8)$
+    kind: direct_sum
+    where: (n == 4 or n == 8) and i >= 1
+    summands:
+      - {target: {n: n - 1}, source: {i: i - 1}}
+      - {target: {n: 2*n - 1}, source: {i: i}}
+    base: {id: integral}
+    status: proved
+    statement: >-
+      For $n=4$ and $n=8$ and $i\geq1$, $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$: for the Hopf fibering
+      $h\colon S^{2n-1}\to S^n$ with fibre $S^{n-1}$, $(\alpha,\beta)\mapsto E\alpha+h_*\beta$ is an isomorphism. The atlas
+      derives a cell from its two summands where both hold a value and the cell holds none, and compares the sum with the
+      cell's value where it has one.
+    sketch: >-
+      Multiplication of quaternions and of Cayley numbers gives a cross section of $SO(n)\to S^{n-1}$ for $n=4,8$; from it
+      Mimura and Toda build the Hopf fibering and the splitting of its homotopy sequence (Theorem 6.5). The case $n=2$ is
+      $\pi_i(S^3)\cong\pi_i(S^2)$, $i\geq3$, and is not a sum of two cells of the atlas.
+    techniques:
+      - {id: hopf_fiber_sequences, role: primary}
+    citations:
+      - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.5 (p. 213)', note: 'cross sections for n = 2, 4, 8, and the splitting π_i(S^{n−1}) ⊕ π_{i+1}(S^{2n−1}) ≅ π_{i+1}(S^n)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Rests on the reading of Theorem 6.5 logged for the note `hopf_fibration_splittings` (page images of pp. 212–215
+        of the AMS edition, local DjVu scan); nothing re-read for the rule. The atlas's own steps: the theorem's
+        $\pi_{i+1}(S^n)$ written as the cell $\pi_i(S^n)$, $i\geq1$, and the cases $n=4,8$ only.
+    added: '2026-12-05'
+  - id: aery_uniform_torsion_bound
+    atlas: motivic_stable
+    title: The higher motivic stems are torsion, with a bound that does not depend on the field
+    kind: exponent
+    where: m >= 1 and w >= 1
+    base: {id: perfect_field}
+    status: proved
+    statement: >-
+      For a field $F$ of exponential characteristic $e$ and each Milnor–Witt stem $m=s-w\geq1$ and weight $w\geq1$ there
+      is one number $N(m,w)$, the same for every field, that kills $\pi_{s,w}(\mathbb{1}_F)[1/e]$. In characteristic $0$
+      nothing is inverted. No value of $N$ is given. This sharpens Ananyevskiy, Levine and Panin's finiteness off the zero
+      line (note `motivic_serre_finiteness`). The atlas's base is the perfect field; the theorem asks for none.
+    sketch: >-
+      The proof splits $\mathbb{1}$ by the $\eta$-arithmetic square: the $\eta$-inverted part by Bachmann–Hopkins, the
+      $\eta$-complete part by the slice spectral sequence, whose filtration quotients are finite or quotients and subgroups
+      of $W(F)$ killed by a power of $2$. It is the motivic analogue of the input to Brown's proof of the Adams conjecture.
+    techniques: []
+    citations:
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Theorem A.2 (v2, p. 22)', note: 'π_{s+(w)}1[1/e] is N-torsion, N depending only on s and w'}
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Proof of Theorem A.2, case e ≠ 2 (v2, p. 23)', note: 'η-arithmetic square, slice filtration'}
+      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Notation table (v2, p. 4)', note: 'Σ_t is the (G_m, 1)-suspension'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 2310.00974v2, pp. 4, 22 and 23, for the note `uniform_torsion_bound_motivic_stems`,
+        which became this rule on 2026-12-05 (nothing re-read). The paper writes the range as "0 < s, w ∈ N"; read here as
+        both positive (a reading with $w\ge0$ would only widen it). Translation $\pi_{s+(w)}=\pi_{s+w,w}$ is the atlas's. The
+        proof's case $e=2$ (p. 24) was not read.
+    added: '2026-12-05'
+    exponent: {bound: unnamed, depends_on: [m, w]}
+    localization: {kind: inversion, at: char}
   - id: bh_eta_periodic_negative
     atlas: eta_periodic
     title: The η-periodic sphere is connective
@@ -3061,25 +3138,25 @@ map_rules:
     map: c2_stable_realization
     where: s >= 3*w - 5 or s <= -1
     property: iso
-    qualifier: after 2-completion
     base: {id: R}
     status: proved
     statement: The realization $\hat\pi^{\mathbb{R}}_{s,w}\to\hat\pi^{C_2}_{s,w}$ of 2-completed stems is an isomorphism for $s\geq3w-5$ or $s\leq-1$.
     citations: [{ref: DuggerIsaksen2017, locator: 'Theorem 1.5 (= Theorems 4.1, 4.2)'}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
+    localization: {kind: completion, at: 2}
   - id: dugger_isaksen_inj
     title: R-motivic to C₂-equivariant, injective edge
     map: c2_stable_realization
     where: s == 3*w - 6
     property: injective
-    qualifier: after 2-completion
     base: {id: R}
     status: proved
     statement: The realization of 2-completed stems is injective for $s=3w-6$.
     citations: [{ref: DuggerIsaksen2017, locator: Theorem 4.1}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
+    localization: {kind: completion, at: 2}
   - id: bgi_iso
     title: R-motivic and C₂-equivariant stems agree in a wider range
     map: c2_stable_realization
@@ -3857,7 +3934,7 @@ families:
     atlas: motivic_unstable
     title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
     params: [d, j]
-    where: d >= 4 and j >= 0 and j <= d + 2
+    where: d >= 4 and j >= 0 and j >= d - 3 and j <= d + 2
     target: {p: 2*d - 1, q: d}
     source: {a: d + j, b: j}
     base: {id: char0_field}
@@ -3869,7 +3946,10 @@ families:
     statement: >-
       Over a field of characteristic $0$ and for $d\geq4$ there is an exact sequence
       $0\to\KM_{d+2-j}/24\xrightarrow{(\nu_d)_*}\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$,
-      "which is an isomorphism if $j\geq d-3$" (wording of the source). $A.B$ denotes an extension.
+      "which is an isomorphism if $j\geq d-3$" (wording of the source). $A.B$ denotes an extension. The atlas enters the
+      value for $j\geq d-3$ only, the range where Theorem 7.2.2(3) makes the right map onto (as in
+      `abh_first_stem_suspended`); below $d-3$, Röndigs–Spitzweck–Østvær give the quotient as $\pi_{-3,-4}f_0\mathrm{KQ}$,
+      which need not be $\GWsh$ (frontier search 2026-12-05, not read at a locator).
     sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
     techniques:
       - {id: p1_freudenthal, role: primary}
@@ -3884,7 +3964,7 @@ families:
     atlas: motivic_unstable
     title: First stem of $S^{3+d,d}$
     params: [d, r]
-    where: d >= 2 and r >= 0 and r <= d + 2
+    where: d >= 2 and r >= 0 and r >= d - 3 and r <= d + 2
     target: {p: 3 + d, q: d}
     source: {a: 4 + r, b: r}
     base: {id: char0_field}
@@ -3896,7 +3976,9 @@ families:
     statement: >-
       Over a field of characteristic $0$ and for $d\geq2$ there is an exact sequence
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, where the right map is surjective
-      for $r\geq d-3$.
+      for $r\geq d-3$. The atlas enters the value for $r\geq d-3$ only (as in `abh_first_stem_suspended`); below $d-3$,
+      Röndigs–Spitzweck–Østvær give the quotient as $\pi_{-3,-4}f_0\mathrm{KQ}$, which need not be $\GWsh$ (frontier
+      search 2026-12-05, not read at a locator).
     techniques:
       - {id: motivic_ehp, role: primary}
       - {id: p1_freudenthal, role: contributory}
@@ -10411,7 +10493,7 @@ entries:
       - via: c2_stable_realization
         at_base: R
         property: iso
-        qualifier: after 2-completion
+        localization: {kind: completion, at: 2}
         note: in the Dugger–Isaksen range ($3\geq3\cdot2-5$)
         citations: [{ref: DuggerIsaksen2017, locator: Theorem 1.5}]
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
@@ -12495,35 +12577,6 @@ notes:
         Read on the page images of arXiv 1909.05185v3, pp. 1–3 and 57–62. Serre's classical statements as the paper recalls
         them (p. 3); Serre not read. The about cells are the atlas's choice: π_{2,0}, π_{3,0} of S^{3,2} (rationally H^{1,2}
         and H^{0,2}) and the open cell π_{5,2}(S^{4,2}).
-  - id: uniform_torsion_bound_motivic_stems
-    kind: interpretation
-    title: A torsion bound for the higher motivic stems that does not depend on the field
-    text: >-
-      Ananyevskiy, Levine and Panin show that $\pi_{s,w}(\mathbb{1})$ is torsion off the zero line for $w\ge0$ (note
-      `motivic_serre_finiteness`). Ananyevskiy, Elmanto, Röndigs and Yakerson sharpen this above the zero line: for a field
-      $F$ of exponential characteristic $e$ and each Milnor–Witt stem $m=s-w\ge1$ and weight $w\ge1$ there is one number
-      $N(m,w)$, the same for every field, that kills $\pi_{s,w}(\mathbb{1}_F)[1/e]$. In characteristic $0$ nothing is
-      inverted. No value of $N$ is given, so the atlas cannot state it as an exponent rule. The proof splits $\mathbb{1}$ by
-      the $\eta$-arithmetic square: the $\eta$-inverted part by Bachmann–Hopkins, the $\eta$-complete part by the slice
-      spectral sequence, whose filtration quotients are finite or quotients and subgroups of $W(F)$ killed by a power of
-      $2$. It is the motivic analogue of the input to Brown's proof of the Adams conjecture.
-    about:
-      - {atlas: motivic_stable, source: {s: 2, w: 1}}
-      - {atlas: motivic_stable, source: {s: 3, w: 1}}
-      - {atlas: motivic_stable, source: {s: 3, w: 2}}
-      - {atlas: motivic_stable, source: {s: 6, w: 4}}
-    citations:
-      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Theorem A.2 (v2, p. 22): π_{s+(w)}1[1/e] is N-torsion, N depending only on s and w'}
-      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Proof of Theorem A.2, case e ≠ 2 (v2, p. 23): η-arithmetic square, slice filtration'}
-      - {ref: AnanyevskiyElmantoRondigsYakerson2023, locator: 'Notation table (v2, p. 4): Σ_t is the (G_m, 1)-suspension'}
-    verification:
-      level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-05'
-      note: >-
-        Read on the page images of arXiv 2310.00974v2, pp. 4, 22 and 23. The paper writes the range as
-        "0 < s, w ∈ N"; read here as both positive (a reading with $w\ge0$ would only widen it). Translation
-        $\pi_{s+(w)}=\pi_{s+w,w}$ and the about cells are the atlas's. The proof's case $e=2$ (p. 24) was not read.
   - id: hopf_fibration_splittings
     kind: interpretation
     title: Why π_i(S^4) and π_i(S^8) contain π_{i−1}(S^3) and π_{i−1}(S^7)

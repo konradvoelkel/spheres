@@ -420,12 +420,14 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "kind",
-        "at"
+        "kind"
       ],
-      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion) or with the exponential characteristic of the base inverted (kind inversion, at `char`). A localized value never supersedes an integral one, has no Lean statement, is compared with integral values only after localizing them, and is marked in the grid.",
+      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion), with the exponential characteristic of the base inverted (kind inversion, at `char`), or rationalized (kind rationalization, without `at`: the groups tensored with Q, SPEC §13.20). A localized value never supersedes an integral one, has no Lean statement, is compared with integral values only after localizing them, and is marked in the grid. On a map rule or an implication (SPEC §13.19) the property holds after this localization (completion or rationalization only).",
       "oneOf": [
         {
+          "required": [
+            "at"
+          ],
           "properties": {
             "kind": {
               "const": "completion"
@@ -437,6 +439,9 @@
           }
         },
         {
+          "required": [
+            "at"
+          ],
           "properties": {
             "kind": {
               "const": "inversion"
@@ -445,13 +450,26 @@
               "const": "char"
             }
           }
+        },
+        {
+          "not": {
+            "required": [
+              "at"
+            ]
+          },
+          "properties": {
+            "kind": {
+              "const": "rationalization"
+            }
+          }
         }
       ],
       "properties": {
         "kind": {
           "enum": [
             "completion",
-            "inversion"
+            "inversion",
+            "rationalization"
           ]
         },
         "at": {
@@ -1260,7 +1278,10 @@
                   "string",
                   "null"
                 ],
-                "description": "e.g. 'after 2-completion'; a qualified iso is never used to transport values."
+                "description": "e.g. 'after completion at 2 and η'; free text, so a qualified property is never used to transport values. A completion at a prime or a rationalization goes into `localization` instead (SPEC §13.19)."
+              },
+              "localization": {
+                "$ref": "#/$defs/localization"
               },
               "note": {
                 "type": [
@@ -1792,7 +1813,8 @@
           "enum": [
             "vanishing",
             "isomorphism",
-            "exponent"
+            "exponent",
+            "direct_sum"
           ]
         },
         "where": {
@@ -1812,17 +1834,52 @@
             }
           }
         },
+        "summands": {
+          "type": "array",
+          "minItems": 2,
+          "description": "For kind direct_sum (SPEC §2.4.2): the cells whose groups sum to the group of each cell in the region `where`. Each index is an integer or an expression in the coordinates of the atlas kind (as in `where`), evaluated at the summed cell.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source"
+            ],
+            "properties": {
+              "target": {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[a-z][a-z0-9]?$"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              },
+              "source": {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[a-z][a-z0-9]?$"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        },
         "localization": {
           "$ref": "#/$defs/localization"
         },
         "exponent": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "prime",
-            "power"
-          ],
-          "description": "For kind exponent (SPEC §2.4.1): for every prime p named by `prime`, p^power annihilates the p-primary torsion of every group in the region `where`.",
+          "required": [],
+          "description": "For kind exponent (SPEC §2.4.1): for every prime p named by `prime`, p^power annihilates the p-primary torsion of every group in the region `where`; or, with `bound: unnamed`, some number N that depends only on the coordinates `depends_on` annihilates every group there (the groups are torsion with a bound nobody names).",
           "properties": {
             "prime": {
               "oneOf": [
@@ -1846,11 +1903,61 @@
               ],
               "description": "The exponent e, a non-negative integer or an expression in the coordinates of the atlas kind (as in `where`)."
             },
+            "bound": {
+              "const": "unnamed",
+              "description": "Some N kills every group of the region; N is not named by the source."
+            },
+            "depends_on": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]?$"
+              },
+              "description": "The coordinates N depends on (names of the atlas kind, as in `where`); N does not depend on the base."
+            },
             "note": {
               "type": "string",
               "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
             }
-          }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "prime",
+                "power"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "bound"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "depends_on"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "bound"
+              ],
+              "not": {
+                "required": [
+                  "power"
+                ]
+              },
+              "properties": {
+                "prime": {
+                  "const": "all"
+                }
+              }
+            }
+          ]
         }
       }
     },
@@ -1993,7 +2100,11 @@
           "type": [
             "string",
             "null"
-          ]
+          ],
+          "description": "Free text (e.g. 'after completion at 2 and η'): a qualified property is shown but never carries a value. A completion at a prime or a rationalization goes into `localization` instead (SPEC §13.19)."
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
         },
         "image_in": {
           "type": "object",

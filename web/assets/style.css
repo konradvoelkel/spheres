@@ -103,11 +103,11 @@ button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3p
 .cell[data-status="conjecture"] { outline: 1px dashed var(--conjecture); outline-offset: -4px; }
 .cell[data-status="open_unknown"] .glyph { color: var(--open); }
 .cell[data-origin="rule_vanishing"] { color: var(--muted); }
-.cell[data-origin="family"], .cell[data-origin="rule_iso"] { font-style: normal; }
+.cell[data-origin="family"], .cell[data-origin="rule_iso"], .cell[data-origin="rule_sum"] { font-style: normal; }
 .cell.fallback { color: var(--muted); }
 .cell.fallback::before { content: "sh"; position: absolute; left: 3px; top: 1px; font-size: 0.6rem; color: var(--muted); }
 .cell.unverified { text-decoration: underline dotted var(--open); }
-/* a localized value (SPEC §13.11): completed at a prime (∧₂) or with the characteristic inverted ([1/p]) */
+/* a localized value (SPEC §13.11): completed at a prime (∧₂), rationalized (ℚ) or with the characteristic inverted ([1/p]) */
 /* Two values in one cell (SPEC §13.11): the integral value, and a localized one as a small second line. */
 .cell.two { flex-direction: column; gap: 0; line-height: 1.15; }
 .cell .alt { display: block; font-size: 0.68rem; color: var(--muted); white-space: nowrap; font-weight: normal; }

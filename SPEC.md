@@ -95,11 +95,13 @@ specialized to `C`, `R`, `F_q` with $q$ odd, but not to `F_q` with $q$ even).
 | `C` | $\mathbb{C}$ | char 0, alg. closed, complex embedding |
 | `R` | $\mathbb{R}$ | char 0, real embedding (hence complex too via $\mathbb{R}\subset\mathbb{C}$) |
 | `number_field` | number field $F$ | char 0, perfect; real/complex places vary |
+| `p_adic_field` | $p$-adic field $F$, finite over $\mathbb{Q}_p$ | char 0, perfect, infinite, $p$-adic; motivic stable atlas only (§13.18) |
 | `F_q` | finite field $\mathbb{F}_q$ | perfect, char $p$; parity of $q$ as a parameter |
 | `Spec_Z` | $\mathrm{Spec}\,\mathbb{Z}$ | not a field; Morel's field theorems do **not** apply automatically |
 
 Requirement vocabulary (initial): `perfect`, `infinite`, `char_ne_2`, `char_0`,
-`char_ne_2_3` (some 3-local statements). Over `Spec_Z` most unstable cells will be
+`char_ne_2_3` (some 3-local statements); since 2026-12-05 also `residue_char_odd`, for items
+over `p_adic_field` (§13.18). Over `Spec_Z` most unstable cells will be
 `open_unknown`; that is an honest, useful answer and the UI shows it as such.
 
 ---
@@ -314,6 +316,49 @@ part of $\pi_k(S^3)$, $k>3$, $p$ odd; Cohen–Moore–Neisendorfer: $p^n$ for $S
   compile or is negative in the region, a `prime` that is not one; W052: no cell in the window.
 - Lean: no statement yet (skip category `exponent`); a later rendering would be
   `∀ x : G, (∃ k, p ^ k • x = 0) → p ^ e • x = 0`.
+- **Unnamed bound** (2026-12-05). Some sources prove the groups of a region torsion with a bound they do not name
+  (Ananyevskiy–Elmanto–Röndigs–Yakerson: one $N(m,w)$, the same for every field, kills $\pi_{s,w}(\mathbb{1})[1/e]$
+  for $m,w\geq1$). Such a rule writes `exponent: {bound: unnamed, depends_on: [m, w]}`: no `power`, no single prime
+  (`prime` absent or `all`); `depends_on` names coordinates of the atlas kind. The drawer says "some N, depending only
+  on m, w (the same for every base), kills the group". **E056**: a value in the region, on a base the rule applies to,
+  with a free, $\mathbb{Z}_p$, ℓ-adic or $\mathbb{Q}$ summand. Opaque summands are not checked. Unlike $p^e$, the check
+  runs whatever the localizations: completing, rationalizing or inverting a prime keeps a torsion group torsion (or
+  makes it 0), and $\mathbb{Z}[1/e]$ is still not torsion. E050: `depends_on` naming no coordinate, or on a rule with a
+  power. A later Lean rendering: `∃ N, 0 < N ∧ ∀ x, N • x = 0`.
+
+#### 2.4.2 Direct-sum rules (2026-12-05)
+
+A rule of `kind: direct_sum` says that each cell of its region is the direct sum of other cells of the same atlas
+(Mimura–Toda, Theorem 6.5: the Hopf fibrations give $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$ for
+$n=4,8$).
+
+```yaml
+- id: hopf_splitting_s4_s8
+  atlas: classical_unstable
+  kind: direct_sum
+  where: (n == 4 or n == 8) and i >= 1
+  summands:                                       # two or more cells; each index an integer or an
+    - {target: {n: n - 1}, source: {i: i - 1}}    #   expression in the coordinates of the summed cell
+    - {target: {n: 2*n - 1}, source: {i: i}}
+  base: {id: integral}
+  ...
+```
+
+- **Values.** Over each base the rule applies to, a cell of the region that holds no value gets the sum of its
+  summands' values, origin `rule_sum` (ranked between `rule_iso` and transport), status and verification the weakest
+  of the rule and the summands. Every summand must lie in the window and hold a concrete value there: no `?`, no
+  opaque summand, no free text. The values come from the base candidates (entries, tables, families, isomorphism and
+  vanishing rules), never from transported or other derived values: one pass, like transport. Zero summands drop out.
+  Localized summands must share one localization; integral ones are brought to it (§13.11), and the sum is localized.
+  No summand is inferred by cancellation, although for finitely generated groups that would be valid.
+- **Checks.** A cell of the region that holds a value is compared with the sum: **W065** where they differ,
+  **W066** where they cannot be compared. E050 for `summands` missing or on another kind, a summand without the
+  kind's indices, an expression that does not compile; W052 for a region without a cell in the window.
+- **Display.** The rule page shows the isomorphism over the index names and how many cells it fills; the drawer
+  names the origin "direct-sum rule" and the summed cells.
+- **Lean.** No statement yet (skip category `direct_sum`): the classical $\pi_i$ are mathlib's homotopy groups,
+  multiplicative, so a statement needs `≃*` and products of the placeholders.
+- The case $n=2$ ($\pi_i(S^3)\cong\pi_i(S^2)$, $i\geq3$) is not a sum of two cells and is not entered this way.
 
 ### 2.5 Realizations, implications, external targets
 
@@ -934,7 +979,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   there is localized: `{kind: completion, at: <prime>}` (the groups of the sphere completed at $p$; the
   $H\mathbb{F}_2$-nilpotent completion of the motivic Adams spectral sequence counts as completion at 2 only over
   the fields where it is one, see "Which completion" below) or
-  `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), with an optional `note`.
+  `{kind: inversion, at: char}` (the exponential characteristic of the base inverted), or, since 2026-12-05,
+  `{kind: rationalization}` (the groups tensored with $\mathbb{Q}$, no `at`, §13.20), with an optional `note`.
   A candidate is localized when its item or its item's base is. The value is written as the localized group
   itself: `Z_2` for $\mathbb{Z}_2$ (a built-in atom, §15.2), `Z/8` for the 2-part of $\mathbb{Z}/24$, `0` when the
   localized group vanishes.
@@ -943,8 +989,9 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   usual order holds. Ranking only orders the values; none is dropped (Konrad, 2026-12-04: "Why does anyone have to
   'win'? Can we not have both?"): the bundle keeps, per cell, level and base, every other value known there, best
   first (`others`, `model.ranked`).
-  Transport along an isomorphism keeps the localization; no ℓ-completion is made of a localized value; a cell
-  symbol (`pi^s_k`) is never resolved to a localized value.
+  Transport along an isomorphism keeps the localization; along an isomorphism that holds only after a completion
+  or rationalization, the value is brought to that localization first (§13.19); no ℓ-completion is made of a
+  localized value; a cell symbol (`pi^s_k`) is never resolved to a localized value.
 - **Comparison**: the same localization compares as usual; an integral value is completed at $p$ before it is
   compared with a value completed at $p$ ($\mathbb{Z}\mapsto\mathbb{Z}_p$, $\mathbb{Z}/q$ kept for $q$ a power of $p$
   and dropped otherwise), so `Z/24` agrees with a 2-complete `Z/8` and disagrees with `Z/4` (**W068**). Different
@@ -1002,7 +1049,8 @@ the shape only; its regions and multiples are not checked against the paper.
 
 - `nonzero`: the map is not zero on any cell of the region. `image_in: {multiple: n}`: its image lies in $n\cdot B$,
   $B$ the target group ($n\mathbb{Z}$ for $B=\mathbb{Z}$); $n$ is evaluated per cell and recorded on the edge.
-- Neither carries a value: transport uses only `iso` and `completion`.
+- Neither carries a value: transport uses only `iso` and `completion`. An `iso`, `surjective` or `split_surjective`
+  that holds only after a completion (§13.19) does not count for E085: the map need not be onto integrally.
 - Checks, one finding per map rule: **E085** a nonzero map whose source or target is $0$ there, or that an entry's
   implication calls `zero`; an `image_in` with $n>1$ on an edge where an unqualified `iso`, `surjective` or
   `split_surjective` holds onto a nonzero target. **W086** an `image_in` whose target is known and is not $\mathbb{Z}$.
@@ -1086,8 +1134,9 @@ characteristic.
 In a view other than ℤ every cell shows, in this order of preference:
 
 1. **Proved**: a value of the cell whose localization marker (§13.11) matches the view: `{kind: completion, at: p}` for
-   ∧ₚ, `{kind: inversion, at: char}` for [1/char]. The data has no marker for ⊗ℚ or ⊗ℤ₍ₚ₎ (yet), so these views have
-   no proved values. Shown as entered, with the view's mark at the bottom left.
+   ∧ₚ, `{kind: inversion, at: char}` for [1/char], and, since 2026-12-05, `{kind: rationalization}` for ⊗ℚ (§13.20).
+   The data has no marker for ⊗ℤ₍ₚ₎ (yet), so that view has no proved values. Shown as entered, with the view's mark at
+   the bottom left.
 2. **Computed by the atlas**: the group functor applied to the cell's integral value, only where that is legitimate:
    the integral value is a finitely generated abelian group given explicitly (ℤ, ℤ/n, sums, powers; family values
    evaluated per cell; cell symbols such as `pi^s_3` resolved to integral values of their cells, as W065 does). Then
@@ -1192,6 +1241,74 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   systems"; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
   honest definition of the classical stable stems, and algebra around $GW$, $W$, $K^M$, $K^{MW}$.
+
+### 13.18 p-adic fields (Konrad, 2026-12-05)
+
+Konrad approved a base for $p$-adic fields (Ormsby 2011 computes the 2-complete motivic stems over them, as bounds
+and in terms of the size of the residue field).
+
+- **Base** `p_adic_field`: a finite extension $F$ of $\mathbb{Q}_p$; properties field, perfect, char 0, infinite,
+  `p_adic`; characteristic 0; it specializes `char0_field`, so every item over fields of characteristic 0 without
+  further requirements applies there. No complex or real embedding: no realization evaluates there. On the motivic
+  stable atlas only.
+- **Odd residue characteristic** is a requirement of the items, not part of the base: `residue_char_odd`, satisfied
+  by no property. As with `q_1_mod_4` over $\mathbb{F}_q$, such an item applies to `p_adic_field` itself and to no
+  other base.
+- **Not yet**: the properties `nonreal`, `cd_le_2` and `finite_cd_level_4` hold for $p$-adic fields ($-1$ is a sum of
+  four squares, $\operatorname{cd}F=2$), but are not given now: the items that require them would specialize to the new
+  base unreviewed. Open point: review those items, then add the properties.
+- **Values**: Ormsby's values depend on the residue field ($\nu_2(q-1)$ and similar), so they can enter only as
+  bounds or opaque symbols, 2-complete (§13.11; over $p$-adic fields $\operatorname{cd}_2(F[i])$ is finite, so the
+  $H\mathbb{F}_2$-nilpotent completion is the 2-completion). None is entered yet; the literature campaign enters them
+  after reading the source. A Lean binder for the base is not needed until an integral item lives there.
+
+### 13.19 Map rules after localization (Konrad, 2026-12-05)
+
+Many comparison theorems hold only after completion: Dugger–Isaksen's $\mathbb{R}$-motivic to $C_2$-equivariant
+isomorphism is one of 2-completed stems. Written as a `qualifier` in words, such a rule carried nothing. Now:
+
+- **Field** `localization` on a map rule or on an entry's implication, as on items (§13.11): `{kind: completion, at:
+  p}` or `{kind: rationalization}`. Only on `iso`, `injective`, `surjective` and `split_surjective`. A `qualifier` stays
+  free text for what is not a completion at a prime or a rationalization (the completion at 2 and $\eta$ of
+  Belmont–Guillou–Isaksen) and still blocks transport.
+- **Transport.** Along a proved isomorphism after localization, a value is brought to that localization before it is
+  carried (`localize_nf`, shared with W068): $\mathbb{Z}/24$ arrives as the 2-complete $\mathbb{Z}/8$, marked ∧₂, and
+  ranks below every integral value. A value that is not concrete (opaque summands, free text, `?`) or is localized
+  otherwise is not carried. An integral candidate never comes from a localized isomorphism. Where an integral and a
+  localized isomorphism both hold on an edge, the integral one is used.
+- **Assumption.** For completion at $p$ the atlas computes $A\otimes\mathbb{Z}_p$ of the integral group $A$. That is
+  the group of the $p$-completed sphere only when the group one degree lower is finitely generated (§13.15): the same
+  assumption W068 makes. The rule's citation is to the completed statement; the atlas's step is this computation.
+- **Checks.** W065 and W066 compare the two cells of such an edge after bringing both values to the rule's
+  localization (a 2-complete $\mathbb{Z}/8$ agrees with an integral $\mathbb{Z}/24$). The map-rule checks E085 and
+  W086 do not use a localized isomorphism or surjection. **E081**: a localization on a map rule or implication that is an
+  inversion (of which base's characteristic?), on a property that carries no value (`completion`, `nonzero`,
+  `image_in`, `zero`, `unknown`), or beside a `qualifier`.
+- **Data.** `dugger_isaksen_iso`, `dugger_isaksen_inj` and the implication of `motivic_stable_pi_3_2` along the
+  $C_2$-realization carry `{kind: completion, at: 2}` instead of the qualifier "after 2-completion".
+  `bgi_iso` and `bgi_inj` keep their qualifier "after completion at 2 and η".
+- **Display.** `/maps/`, the drawer and entry pages say "(after 2-completion)". **Lean**: no statement (skip category
+  `localized`).
+
+### 13.20 Rationalized values (Konrad, 2026-12-05)
+
+Some results hold only rationally (Asok–Fasel–Hopkins: rationally, the homotopy of $\mathbb{A}^n\smallsetminus0$ is
+motivic cohomology). A third localization kind marks them.
+
+- **Field** `localization: {kind: rationalization}` (no `at`) on an item or a base: every value there is the group
+  tensored with $\mathbb{Q}$. Values are written with the built-in atom `Q` ($\mathbb{Q}$; `Q + Q` for
+  $\mathbb{Q}^2$, `0` for a torsion group) or with opaque symbols.
+- **Terms.** `Q` is a summand of its own in the normal form (`qrank`); it is never integral, $\mathbb{Q}\otimes\mathbb{Z}/n=0$,
+  and its ℓ-adic completion is kept opaque. `rationalize` sends $\mathbb{Z}$ and $\mathbb{Q}$ to $\mathbb{Q}$ and torsion to
+  0; it gives nothing for opaque, ℓ-adic or $p$-adic summands.
+- **Comparison.** As for the other localizations: an integral value is rationalized before it is compared with a
+  rationalized one (W068: $\mathbb{Z}\oplus\mathbb{Z}/2$ agrees with $\mathbb{Q}$). **E036**: `Q` in a value of an item
+  that is not rationalized. **E037**: a rationalized value with a summand $\mathbb{Z}$, $\mathbb{Z}/n$ or $\mathbb{Z}_p$.
+- **Grid.** The mark is ℚ (legend, screen readers, drawer). In the coefficients view ⊗ℚ (§13.15) a rationalized value
+  is a proved value; ⚠ where the value computed from the integral one differs. The bundle's structured form of $\mathbb{Q}^r$
+  is `[r, []]`.
+- Ranked below integral values; no Lean statement (skip category `localized`). No data uses it yet: the
+  Asok–Fasel–Hopkins family waits for the literature campaign's reading.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
@@ -1499,6 +1616,10 @@ E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
 E088, E089: citation roles and second-hand attributions (§13.10).
 E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
+E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).
+W065 also for a cell that differs from the direct sum of its summands (§2.4.2).
+E081: a map rule's or implication's localization misplaced (§13.19).
+E036, E037: `Q` outside a rationalized item; a rationalized value with an integral, finite or $p$-adic summand (§13.20).
 
 ### 15.8 Order (milestones M5–M9)
 

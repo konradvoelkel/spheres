@@ -145,6 +145,48 @@ def m_e035(d: dict[str, Any]) -> None:
     }
 
 
+def m_e036(d: dict[str, Any]) -> None:
+    # the rationals in a table that is not rationalized
+    d["tables"][0]["cells"][0]["value"] = {"latex": "\\mathbb{Q}", "plain": "Q"}
+
+
+def m_e037(d: dict[str, Any]) -> None:
+    # a rationalized table that writes Z where it means Q
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="rational",
+        localization={"kind": "rationalization"},
+        cells=[
+            {
+                "target": {"n": 3},
+                "source": {"i": 3},
+                "value": {"latex": "\\mathbb{Z}", "plain": "Z"},
+            }
+        ],
+    )
+    d["tables"].append(tb)
+
+
+def m_e056(d: dict[str, Any]) -> None:
+    # pi_3(S^3) = Z where a rule says some N kills every group
+    d["rules"].append(
+        {
+            **d["rules"][0],
+            "id": "torsion",
+            "atlas": "cl",
+            "kind": "exponent",
+            "where": "n == 3",
+            "exponent": {"bound": "unnamed", "depends_on": ["n", "i"]},
+            "base": {"id": "integral"},
+        }
+    )
+
+
+def m_e081(d: dict[str, Any]) -> None:
+    # an isomorphism "after inverting the characteristic": of which base?
+    d["map_rules"][0]["localization"] = {"kind": "inversion", "at": "char"}
+
+
 def m_e040(d: dict[str, Any]) -> None:
     entry(d)["status"] = "conditional"
 

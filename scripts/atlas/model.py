@@ -1,11 +1,12 @@
 """The family of atlases as data (SPEC §13): vocabularies, bases, values, cells, maps between cells.
 
 A cell position is (atlas, cell key, level). Candidates come from entries and tables (explicit),
-families, isomorphism rules, vanishing rules, and transport along a proved isomorphism of a map.
-For every base the winning candidate is recorded (explicit on that base > explicit on a more general
-base > family > isomorphism rule > transport > vanishing). A localized candidate (its item or its
-item's base completed at a prime or with the characteristic inverted, SPEC §13.11) ranks below
-every integral one: it is shown only where no integral value is known.
+families, isomorphism rules, vanishing rules, direct-sum rules (SPEC §2.4.2), and transport along a
+proved isomorphism of a map. For every base the winning candidate is recorded (explicit on that base
+> explicit on a more general base > family > isomorphism rule > direct sum > transport > vanishing).
+A localized candidate (its item or its item's base completed at a prime, rationalized or with the
+characteristic inverted, SPEC §13.11) ranks below every integral one: it is shown only where no
+integral value is known.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from typing import Any
 import deal
 
 from . import terms as T
+from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
@@ -35,20 +37,25 @@ ORIGIN_RANK = {
     "table": 0,
     "family": 1,
     "rule_iso": 2,
-    "transport": 3,
-    "rule_vanishing": 4,
+    "rule_sum": 3,
+    "transport": 4,
+    "rule_vanishing": 5,
 }
+# map-rule and implication properties that may hold only after localization (SPEC §13.19)
+LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
 MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
 
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
 
 def localization_label(loc: dict[str, Any] | None) -> str | None:
-    """'2-complete', 'characteristic inverted', or None for an integral value."""
+    """'2-complete', 'rational', 'characteristic inverted', or None for an integral value."""
     if not loc:
         return None
     if loc.get("kind") == "completion":
         return f"{loc.get('at')}-complete"
+    if loc.get("kind") == "rationalization":
+        return "rational"
     return "characteristic inverted"
 
 
@@ -118,21 +125,28 @@ def weaker(order: list[str], *vals: str) -> str:
 
 
 def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
-    """The recorded properties `prop` of an edge that may carry a value: proved, unqualified."""
-    return [
-        p
-        for p in ed["props"]
-        if p["property"] == prop
-        and not p.get("qualifier")
-        and p["status"] == "proved"
-    ]
+    """The recorded properties `prop` of an edge that may carry a value: proved, unqualified;
+    those without a localization first (a property after completion carries values completed,
+    SPEC §13.19)."""
+    return sorted(
+        (
+            p
+            for p in ed["props"]
+            if p["property"] == prop
+            and not p.get("qualifier")
+            and p["status"] == "proved"
+        ),
+        key=lambda p: 1 if p.get("localization") else 0,
+    )
 
 
 def _unique(cands: list[Candidate]) -> list[Candidate]:
-    """One candidate per cell position and set of bases (the first one)."""
+    """One candidate per cell position, set of bases and localization (the first one): a value
+    carried after completion never hides an integral one carried along another map."""
     seen, out = set(), []
     for c in cands:
-        k = (c.pos, tuple(c.bases))
+        loc = c.localization or {}
+        k = (c.pos, tuple(c.bases), loc.get("kind"), loc.get("at"))
         if k not in seen:
             seen.add(k)
             out.append(c)
@@ -403,6 +417,38 @@ class Atlas:
             "bounds": fill_bounds(value.get("bounds"), env),
         }
 
+    def localized_value(
+        self,
+        gv: dict[str, Any],
+        to: dict[str, Any] | None,
+        char: Any = None,
+    ) -> dict[str, Any] | None:
+        """A value (`group_value`'s dict: cand, latex, plain, ...) brought to the localization `to`
+        (SPEC §13.19): itself where its candidate has that localization already; else its normal
+        form localized (`localize_nf`) and rendered again. None for free text, opaque summands,
+        `?`, or a value at another localization."""
+        c = gv["cand"]
+        if same_localization(c.localization, to):
+            return {"zero": str(gv["latex"]).strip() == "0", **gv}
+        t = self.plain_term(str(gv["plain"]))
+        if t is None:
+            return None
+        try:
+            done = localize_nf(
+                T.normalize(t, self.voc), to, c.localization, char
+            )
+        except (T.TermError, ExprError):
+            return None
+        if done is None or done.unknown:
+            return None
+        term = T.parse(T.nf_plain(done), self.voc)
+        return {
+            **gv,
+            "latex": T.render_latex(term, self.voc),
+            "plain": T.render_plain(term, self.voc),
+            "zero": done.zero,
+        }
+
     def plain_term(self, plain: str) -> T.Term | None:
         """A concrete value written in plain notation, as a term; None if it is not one."""
         try:
@@ -668,15 +714,19 @@ class Atlas:
 
     def exponent_of(
         self, r: dict[str, Any], t: Idx, s: Idx
-    ) -> tuple[list[int] | str, int]:
-        """An exponent rule at a cell: the primes it names (a list, or 'odd' / 'all') and e."""
+    ) -> tuple[list[int] | str, int | None]:
+        """An exponent rule at a cell: the primes it names (a list, or 'odd' / 'all') and e;
+        e is None for an unnamed bound (some N kills the group, SPEC §2.4.1)."""
         kind = KINDS[self.kind(r["atlas"])]
         ex = r["exponent"]
+        p = ex.get("prime", "all")
+        primes = [int(p)] if isinstance(p, int) else str(p)
+        if ex.get("bound") == "unnamed":
+            return primes, None
         e = int(
             compile_expr(ex["power"], kind.vanishing_names)(kind.coords(t, s))
         )
-        p = ex["prime"]
-        return ([int(p)] if isinstance(p, int) else str(p)), e
+        return primes, e
 
     def vanishing_candidates(self, r: dict[str, Any]) -> list[Candidate]:
         kind = KINDS[self.kind(r["atlas"])]
@@ -716,6 +766,7 @@ class Atlas:
         )
         s1, s2 = [dict(x) for x in r["between"]]
         app = self.applicable_bases(r["base"], r["atlas"])
+        rloc = self.localization(r)
         out = []
         for c in existing:
             if (
@@ -723,6 +774,12 @@ class Atlas:
                 or c.origin not in ("entry", "table", "family")
                 or not where(c.source)
             ):
+                continue
+            # a localized rule carries the value localized, never as written (SPEC §13.19)
+            lv = self.localized_value(
+                {"cand": c, "latex": c.latex, "plain": c.plain}, rloc
+            )
+            if lv is None:
                 continue
             for src, dst in ((s1, s2), (s2, s1)):
                 if c.target != src or not self.in_window(
@@ -746,10 +803,12 @@ class Atlas:
                                 c.verification,
                                 r["verification"]["level"],
                             ),
-                            latex=c.latex,
-                            plain=c.plain,
-                            zero=c.zero,
-                            sheaf=c.sheaf,
+                            latex=lv["latex"],
+                            plain=lv["plain"],
+                            zero=c.zero
+                            if lv["plain"] == c.plain
+                            else lv["zero"],
+                            sheaf=c.sheaf if lv["plain"] == c.plain else None,
                             n=c.n,
                             group_kind=c.group_kind,
                             bases=bases,
@@ -762,7 +821,7 @@ class Atlas:
                                 set(c.hypotheses)
                                 | set(r["base"].get("requires", []) or [])
                             ),
-                            localization=self.localization(r) or c.localization,
+                            localization=rloc or c.localization,
                         )
                     )
         return out
@@ -872,6 +931,7 @@ class Atlas:
                             {
                                 "property": r["property"],
                                 "qualifier": r.get("qualifier"),
+                                "localization": r.get("localization"),
                                 "by": r["id"],
                                 "kind": "map_rule",
                                 "status": r["status"],
@@ -893,6 +953,7 @@ class Atlas:
                                 {
                                     "property": im["property"],
                                     "qualifier": im.get("qualifier"),
+                                    "localization": im.get("localization"),
                                     "by": e["id"],
                                     "kind": "entry",
                                     "status": e["status"],
@@ -961,11 +1022,17 @@ class Atlas:
         return None
 
     def candidates(self) -> list[Candidate]:
-        """Base candidates plus values transported along proved, unqualified isomorphisms (one pass),
-        then values completed along proved, unqualified ℓ-completions (one pass, forward only)."""
+        """Base candidates plus values of direct-sum rules (one pass, from the base candidates),
+        plus values transported along proved, unqualified isomorphisms (one pass; along an
+        isomorphism after localization, localized first, SPEC §13.19), then values completed along
+        proved, unqualified ℓ-completions (one pass, forward only)."""
         cands = self.base_candidates()
         table = self.resolve(cands)
         edges = self.edges()
+        sums: list[Candidate] = []
+        for r in self.rules.values():
+            if r.get("kind") == "direct_sum":
+                sums += self.sum_candidates(r, table)
         extra: list[Candidate] = []
         for ed in edges:
             iso = proved_props(ed, "iso")
@@ -982,19 +1049,165 @@ class Atlas:
                 )
                 dst = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
                 if src and not dst:
-                    extra.append(
-                        self._transport(
-                            src, ed["to"], t1, s1, [tb], ed["map"], hits[0]
-                        )
-                    )
+                    gv, to, t, s, bs = src, ed["to"], t1, s1, [tb]
                 elif dst and not src:
-                    extra.append(
-                        self._transport(
-                            dst, ed["from"], t0, s0, [base], ed["map"], hits[0]
-                        )
-                    )
-        out = cands + _unique(extra)
+                    gv, to, t, s, bs = dst, ed["from"], t0, s0, [base]
+                else:
+                    continue
+                loc = hits[0].get("localization")
+                lv = self.localized_value(gv, loc) if loc else gv
+                if lv is None:
+                    continue  # free text or opaque: not localized, not carried
+                extra.append(
+                    self._transport(lv, to, t, s, bs, ed["map"], hits[0])
+                )
+        out = cands + _unique(sums) + _unique(extra)
         return out + _unique(self._completions(self.resolve(out), edges))
+
+    # ---- direct sums (SPEC §2.4.2) ------------------------------------------------------
+    def summand_cells(
+        self, r: dict[str, Any], t: Idx, s: Idx
+    ) -> list[tuple[Idx, Idx]]:
+        """The cells a direct-sum rule sums at the cell (t, s), its `summands` evaluated over the
+        cell's coordinates."""
+        K = KINDS[self.kind(r["atlas"])]
+        env = K.coords(t, s)
+        out = []
+        for sm in r.get("summands") or []:
+            tt = {
+                k: int(compile_expr(v, K.vanishing_names)(env))
+                for k, v in (sm.get("target") or {}).items()
+            }
+            ss = {
+                k: int(compile_expr(v, K.vanishing_names)(env))
+                for k, v in (sm.get("source") or {}).items()
+            }
+            out.append((tt, ss))
+        return out
+
+    def direct_sum(
+        self,
+        r: dict[str, Any],
+        cells: list[tuple[Idx, Idx]],
+        base: str,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+    ) -> dict[str, Any] | None:
+        """The sum of the values the base table holds in `cells` over `base`: {latex, plain, term,
+        zero, status, verification, localization, parts}. None unless every summand is in the
+        window and holds a concrete value (no `?`, no opaque summand, no free text); localized
+        summands must share one localization, to which the integral ones are brought."""
+        K = KINDS[self.kind(r["atlas"])]
+        parts: list[tuple[dict[str, Any], T.NF]] = []
+        for tt, ss in cells:
+            if not (K.valid(tt, ss) and self.in_window(r["atlas"], tt, ss)):
+                return None
+            gv = self.group_value(table, r["atlas"], cell_key(tt, ss), base)
+            if gv is None or gv["cand"].origin == "transport":
+                return None
+            t = self.plain_term(str(gv["plain"]))
+            if t is None:
+                return None
+            try:
+                nf = T.normalize(t, self.voc)
+            except (T.TermError, ExprError):
+                return None
+            if not nf.concrete:
+                return None
+            parts.append((gv, nf))
+        locs = [gv["cand"].localization for gv, _ in parts]
+        loc = next((x for x in locs if x), None)
+        if any(x and not same_localization(x, loc) for x in locs):
+            return None
+        char = characteristic(self.bases.get(base) or {})
+        terms: list[T.Term] = []
+        for gv, _ in parts:
+            lv = self.localized_value(gv, loc, char)
+            if lv is None:
+                return None
+            t = self.plain_term(str(lv["plain"]))
+            if t is None:
+                return None
+            if not T.normalize(t, self.voc).zero:
+                terms.append(t)
+        value: T.Term = (
+            T.Zero()
+            if not terms
+            else terms[0]
+            if len(terms) == 1
+            else T.canon(T.Sum(tuple(terms)))
+        )
+        return {
+            "latex": T.render_latex(value, self.voc),
+            "plain": T.render_plain(value, self.voc),
+            "term": value,
+            "zero": not terms,
+            "status": weaker(
+                STATUS_ORDER,
+                r["status"],
+                *(gv["cand"].status for gv, _ in parts),
+            ),
+            "verification": weaker(
+                VERIF_ORDER,
+                r["verification"]["level"],
+                *(gv["verification"] for gv, _ in parts),
+            ),
+            "localization": dict(loc) if loc else None,
+            "parts": [gv for gv, _ in parts],
+        }
+
+    def sum_candidates(
+        self, r: dict[str, Any], table: dict[tuple[Any, ...], dict[str, Any]]
+    ) -> list[Candidate]:
+        """A direct-sum rule's values on the cells of its region that hold no value over a base
+        (`check_direct_sums` compares the others): one pass over the base table, never from
+        transported or derived values, no summand inferred by cancellation (SPEC §2.4.2)."""
+        app = self.applicable_bases(r["base"], r["atlas"])
+        level = "sections"  # a sum of groups (group_value reads sections)
+        out: list[Candidate] = []
+        for t, s in self.region(r):
+            cells = self.summand_cells(r, t, s)
+            for b in sorted(app):
+                if self.group_value(table, r["atlas"], cell_key(t, s), b):
+                    continue
+                d = self.direct_sum(r, cells, b, table)
+                if d is None:
+                    continue
+                c0 = d["parts"][0]["cand"]
+                out.append(
+                    Candidate(
+                        atlas=r["atlas"],
+                        target=dict(t),
+                        source=dict(s),
+                        level=level,
+                        origin="rule_sum",
+                        origin_id=r["id"],
+                        via=None,
+                        status=d["status"],
+                        verification=d["verification"],
+                        latex=d["latex"],
+                        plain=d["plain"],
+                        zero=d["zero"],
+                        sheaf=None,
+                        n=None,
+                        group_kind=r.get("group_kind") or c0.group_kind,
+                        bases=[b],
+                        specificity={b: app[b]},
+                        techniques=list(r.get("techniques", [])),
+                        hypotheses=list(r["base"].get("requires", []) or []),
+                        note="the direct sum of the cells "
+                        + " and ".join(
+                            "("
+                            + ", ".join(
+                                f"{k} = {v}" for k, v in {**tt, **ss}.items()
+                            )
+                            + ")"
+                            for tt, ss in cells
+                        ),
+                        term=d["term"],
+                        localization=d["localization"],
+                    )
+                )
+        return out
 
     def _completions(
         self,
@@ -1080,5 +1293,6 @@ class Atlas:
             hypotheses=[],
             note=f"{how} from {c.origin_id} along {mid}",
             term=self.plain_term(str(gv["plain"])),
-            localization=c.localization,
+            # along an isomorphism after completion the value arrives completed (SPEC §13.19)
+            localization=prop.get("localization") or c.localization,
         )

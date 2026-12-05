@@ -324,3 +324,182 @@ def test_bundle_keeps_the_localized_value_beside_the_integral_one() -> None:
     assert others[0]["plain"] == "Z/2"
     # a cell with one value has no `others`
     assert "others" not in cells[(3, 3)]["view"]["sections"]["integral"]
+
+
+# ---- the shared core: localize_nf (SPEC §13.11, §13.19, §13.20) ----------------------------
+
+RAT = {"kind": "rationalization"}
+
+
+def test_localize_nf() -> None:
+    from atlas.coefficients import Char, localize_nf
+
+    n = nf("Z + Z/24")
+    assert localize_nf(n, None) == n  # integral to integral: unchanged
+    assert localize_nf(n, AT2) == nf("Z_2 + Z/8")
+    assert localize_nf(n, RAT) == nf("Q")
+    inv = {"kind": "inversion", "at": "char"}
+    assert localize_nf(n, inv) is None  # whose characteristic?
+    assert localize_nf(n, inv, char=Char(exact=2)) == nf("Z + Z/3")
+    assert localize_nf(nf("Z/8"), AT2, AT2) == nf("Z/8")  # already there
+    assert localize_nf(nf("Z/8"), RAT, AT2) is None  # from another localization
+    assert localize_nf(nf("Z/8"), None, AT2) is None  # never back to integral
+
+
+# ---- rationalized values (SPEC §13.20) -----------------------------------------------------
+
+
+def with_rational_table(plain: str) -> dict[str, Any]:
+    d: dict[str, Any] = minimal()
+    tb = dict(d["tables"][0])
+    tb.update(
+        id="rational",
+        localization=RAT,
+        cells=[
+            {
+                "target": {"n": 3},
+                "source": {"i": 3},
+                "value": {"latex": plain, "plain": plain},
+            },
+            {
+                "target": {"n": 4},
+                "source": {"i": 5},
+                "value": {"latex": "0", "plain": "0"},
+            },
+        ],
+    )
+    d["tables"].append(tb)
+    return d
+
+
+def test_rational_values_agree_with_the_integral_ones(
+    validate_codes: ValidateCodes,
+) -> None:
+    # π_3(S^3) = Z rationalizes to Q, π_5(S^4) = Z/2 to 0
+    assert validate_codes(with_rational_table("Q")) == []
+    assert "W068" in validate_codes(with_rational_table("Q + Q"))
+    assert "W068" in validate_codes(with_rational_table("0"))
+
+
+def test_rational_value_ranks_below_and_reaches_the_bundle() -> None:
+    from build_browser_data import build
+
+    d = with_rational_table("Q")
+    A = Atlas(d)
+    (q, _) = A.table_candidates(A.tables["rational"])
+    assert q.localization == RAT
+    table = A.resolve(A.candidates())
+    slot = table[q.pos]
+    assert slot["cands"][slot["pick"]["integral"]].origin_id == "tab"
+    cl = next(a for a in build(d, None)["atlases"] if a["id"] == "cl")
+    shown = [
+        v
+        for pg in cl["pages"]
+        for cell in pg["cells"]
+        if cell["source"] == {"i": 3} and cell["target"] == {"n": 3}
+        for v in [cell["view"]["sections"]["integral"]]
+    ]
+    (main,) = shown
+    (other,) = [o for o in main["others"] if o["plain"] == "Q"]
+    assert other["fg"] == [1, []]
+    _, skipped = L.blocks(domain.build(d), d)
+    assert any(
+        s.startswith("rational: localized (rationalized)") for s in skipped
+    )
+
+
+# ---- map rules after localization (SPEC §13.19) --------------------------------------------
+
+
+def completed_suspension(*cells: tuple[int, int, str]) -> dict[str, Any]:
+    """The fixture's Freudenthal suspension, as an isomorphism after 2-completion, and cells of S^n."""
+    d: dict[str, Any] = minimal()
+    d["map_rules"][0]["localization"] = dict(AT2)
+    for n, i, plain in cells:
+        d["tables"][0]["cells"].append(
+            {
+                "target": {"n": n},
+                "source": {"i": i},
+                "value": {"latex": plain, "plain": plain},
+            }
+        )
+    return d
+
+
+def stable(A: Atlas, k: int) -> list[Candidate]:
+    return [
+        c for c in A.candidates() if c.atlas == "cls" and c.source == {"k": k}
+    ]
+
+
+def test_a_completed_isomorphism_carries_the_completed_value() -> None:
+    A = Atlas(completed_suspension((5, 8, "Z/24"), (5, 7, "GW")))
+    (c,) = stable(A, 3)
+    assert (c.plain, c.origin, c.localization) == ("Z/8", "transport", AT2)
+    assert c.origin_id == "freud"
+    assert stable(A, 2) == []  # GW: opaque, nothing carried
+    # never an integral value from a completed isomorphism
+    assert all(c.localization for c in A.candidates() if c.origin_id == "freud")
+
+
+def test_a_completed_isomorphism_compares_completed_values(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = completed_suspension((5, 8, "Z/24"))
+    d["tables"].append(
+        {
+            **d["tables"][0],
+            "id": "stable",
+            "atlas": "cls",
+            "cells": [
+                {"source": {"k": 3}, "value": {"latex": "Z/8", "plain": "Z/8"}}
+            ],
+        }
+    )
+    assert validate_codes(d) == []  # Z/24 and Z/8 agree at 2
+    d["tables"][-1]["cells"][0]["value"] = {"latex": "Z/4", "plain": "Z/4"}
+    assert "W065" in validate_codes(d)
+    d["map_rules"][0].pop(
+        "localization"
+    )  # integrally, Z/24 against Z/8 differs
+    d["tables"][-1]["cells"][0]["value"] = {"latex": "Z/8", "plain": "Z/8"}
+    assert "W065" in validate_codes(d)
+
+
+def test_a_completed_map_rule_has_no_lean_statement() -> None:
+    d = completed_suspension()
+    blocks, skipped = L.blocks(domain.build(d), d)
+    assert not any(b.key == "freud" for b in blocks)
+    assert any(
+        s.startswith("freud: holds after completion at 2") for s in skipped
+    )
+
+
+def test_a_completed_implication_is_shown_and_carries(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["entries"][0]["implications"][0]["localization"] = dict(AT2)
+    assert validate_codes(d) == []
+    d["entries"][0]["implications"][0]["qualifier"] = "after 2-completion"
+    assert "E081" in validate_codes(d)  # said twice
+
+
+def test_a_localized_isomorphism_rule_localizes_what_it_carries() -> None:
+    """The latent bug of iso_candidates: a completed rule relabelled an integral value."""
+    d = minimal()
+    d["rules"].append(
+        {
+            **d["rules"][0],
+            "id": "iso35",
+            "atlas": "cl",
+            "kind": "isomorphism",
+            "where": "i == 3",
+            "between": [{"n": 3}, {"n": 4}],
+            "base": {"id": "integral"},
+            "localization": dict(AT2),
+        }
+    )
+    A = Atlas(d)
+    (c,) = [x for x in A.candidates() if x.origin_id == "iso35"]
+    assert (c.target, c.plain, c.localization) == ({"n": 4}, "Z_2", AT2)

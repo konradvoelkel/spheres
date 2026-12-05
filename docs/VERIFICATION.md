@@ -2316,3 +2316,15 @@ $(\mathbb{Z}/2)^2$). Carrick–Davies (arXiv 2506.20507v2, Table 1, p. 3) have f
 Not entered: Theorem B (fifteen tmf-detected families with simple $\eta$-torsion lifts; the nonvanishing in those stems is
 Behrens–Mahowald–Quigley's, and "simple $\eta$-torsion" is not a cell bound), Remark 1.3 ($T(2)$-, $K(2)$-local
 nonvanishing, stated as easy without proof), Corollary 1.5 (exotic spheres).
+
+## Log, 2026-12-05 evening (Claude, modelling changes: nothing read anew)
+
+The modelling changes of SPEC §2.4.1 (unnamed bound), §2.4.2 (direct sums), §13.18–§13.20 rest on readings logged
+above; nothing was read for them.
+
+| Record | Rests on | What changed |
+|---|---|---|
+| rule `hopf_splitting_s4_s8` (`citation_checked`) | Mimura–Toda, Ch. IV, Theorem 6.5 (p. 213), as logged for the note `hopf_fibration_splittings` | new direct-sum rule; the cell $\pi_i(S^n)$, $i\geq1$, for the theorem's $\pi_{i+1}(S^n)$ and the cases $n=4,8$ only are the atlas's. The rule agrees with all 33 cells of the window that hold a value and both summands (31 integral, 2 at 2-completion) and fills 12 empty cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed |
+| rule `aery_uniform_torsion_bound` (`citation_checked`) | AERY, Theorem A.2 (p. 22) and its proof for $e\neq2$ (p. 23), as logged for the note `uniform_torsion_bound_motivic_stems` | the note became an exponent rule with an unnamed bound (`m >= 1 and w >= 1`, base `perfect_field`, the characteristic inverted); the note is removed. E056 finds no free summand among the 42 concrete values in its region |
+| map rules `dugger_isaksen_iso`, `dugger_isaksen_inj`; the implication of `motivic_stable_pi_3_2` | Dugger–Isaksen, Theorem 1.5 / 4.1, as logged | "after 2-completion" moved from `qualifier` to `localization: {kind: completion, at: 2}`; verification unchanged |
+| families `abh_first_stem_punctured`, `abh_first_stem_s3` | ABH Theorems 7.2.1, 7.2.2(3), as logged | restricted to $j\geq d-3$ resp. $r\geq d-3$, as `abh_first_stem_suspended`; verification unchanged. That Röndigs–Spitzweck–Østvær give the quotient below $d-3$ as $\pi_{-3,-4}f_0\mathrm{KQ}$ is from the frontier search of 2026-12-05, not read at a locator |

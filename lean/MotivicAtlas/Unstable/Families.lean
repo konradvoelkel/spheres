@@ -21,21 +21,21 @@ theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b 
   sorry
 -- ATLAS-STUB-END: a2_minus_0_line
 
--- ATLAS-STUB-BEGIN: abh_first_stem_punctured  sha256:cccc88e0684b9b9a
+-- ATLAS-STUB-BEGIN: abh_first_stem_punctured  sha256:03cb531e311f8130
 /-- Atlas family `abh_first_stem_punctured`: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{d+2-j}/24 . GW^@{d-j}_@{d+1-j}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_punctured/ -/
-theorem abh_first_stem_punctured (k : Type*) [Field k] [CharZero k] (d j : ℤ) (h : d ≥ 4 ∧ j ≥ 0 ∧ j ≤ d + 2) (h1 : 0 ≤ (2 * d) - 1) (h2 : 0 ≤ d) (h3 : 0 ≤ d + j) (h4 : 0 ≤ j) :
+theorem abh_first_stem_punctured (k : Type*) [Field k] [CharZero k] (d j : ℤ) (h : d ≥ 4 ∧ j ≥ 0 ∧ j ≥ d - 3 ∧ j ≤ d + 2) (h1 : 0 ≤ (2 * d) - 1) (h2 : 0 ≤ d) (h3 : 0 ≤ d + j) (h4 : 0 ≤ j) :
     AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - j)) 24) (UnstablePi k (MotSphere k (Int.toNat ((2 * d) - 1)) d.toNat) (Int.toNat (d + j)) j.toNat) (GWSheaf k (d - j) ((d + 1) - j)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_first_stem_punctured
 
--- ATLAS-STUB-BEGIN: abh_first_stem_s3  sha256:db2fbe599649edfe
+-- ATLAS-STUB-BEGIN: abh_first_stem_s3  sha256:f3999331d186f4d4
 /-- Atlas family `abh_first_stem_s3`: First stem of $S^{3+d,d}$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_s3/ -/
-theorem abh_first_stem_s3 (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d ≥ 2 ∧ r ≥ 0 ∧ r ≤ d + 2) (h1 : 0 ≤ 3 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 4 + r) (h4 : 0 ≤ r) :
+theorem abh_first_stem_s3 (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d ≥ 2 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ 3 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 4 + r) (h4 : 0 ≤ r) :
     AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

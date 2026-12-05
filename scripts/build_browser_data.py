@@ -156,8 +156,15 @@ def with_others(
 SUPER = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 
 
-def exponent_text(primes: list[int] | str, e: int) -> str:
-    """'3¹ kills the 3-primary part', 'pᵉ kills the p-primary part for every odd prime p'."""
+def exponent_text(
+    primes: list[int] | str, e: int | None, depends_on: list[str] | None = None
+) -> str:
+    """'3¹ kills the 3-primary part', 'pᵉ kills the p-primary part for every odd prime p'; for an
+    unnamed bound 'some N, depending only on m, w (the same for every base), kills the group'."""
+    if e is None:
+        dep = ", ".join(depends_on or [])
+        on = f", depending only on {dep}" if dep else ""
+        return f"some N{on} (the same for every base), kills the group"
     sup = str(e).translate(SUPER)
     if isinstance(primes, list):
         return " and ".join(
@@ -180,12 +187,32 @@ def constraints(A: Atlas) -> dict[tuple[Any, ...], list[dict[str, Any]]]:
                 {
                     "rule": r["id"],
                     "kind": "exponent",
-                    "text": exponent_text(primes, e),
+                    "text": exponent_text(
+                        primes, e, r["exponent"].get("depends_on")
+                    ),
                     "status": r["status"],
                     "bases": bases,
                 }
             )
     return out
+
+
+def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
+    """A direct-sum rule as TeX over the kind's index names (SPEC §2.4.2), e.g.
+    `π_i(S^n) ≅ π_{i-1}(S^{n-1}) ⊕ π_i(S^{2n-1})`; `*` is dropped from the expressions."""
+    K = KINDS[A.kind(r["atlas"])]
+    tex: Any = (
+        K.group_tex
+    )  # called with expressions for indices: only formatted
+
+    def idx(d: dict[str, Any] | None) -> dict[str, str]:
+        return {k: str(v).replace("*", "") for k, v in (d or {}).items()}
+
+    cell = tex({n: n for n in K.target}, {n: n for n in K.source})
+    parts = [
+        tex(idx(x.get("target")), idx(x.get("source"))) for x in r["summands"]
+    ]
+    return f"{cell}\\cong " + "\\oplus ".join(parts)
 
 
 def build(
@@ -478,6 +505,7 @@ def build(
             "cell_count": len(A.region(r))
             if r.get("kind") == "exponent"
             else sum(1 for c in cands_all if c.origin_id == r["id"]),
+            **({"sum_tex": sum_tex(A, r)} if r.get("summands") else {}),
         }
         for r in A.rules.values()
     ]

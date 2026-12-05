@@ -43,6 +43,8 @@ test("marks", () => {
   assert.ok(!markMatches({ k: "completion", at: 2 }, "comp", 3));
   assert.ok(!markMatches({ k: "completion", at: 2 }, "loc", 2));     // completed is not localized
   assert.ok(markMatches({ k: "inversion" }, "inv", 2));
+  assert.ok(markMatches({ k: "rationalization" }, "Q", 2));         // a rationalized value is proved for ⊗ℚ
+  assert.ok(!markMatches({ k: "rationalization" }, "loc", 2));
 });
 
 const TWO = { k: "completion", at: 2, m: "∧₂" };
@@ -89,4 +91,13 @@ test("the coefficients view lives in the address bar", () => {
   assert.equal(parseState("?coef=inv", D).coef, "inv");
   assert.equal(parseState("?coef=inv", { ...D, chars: { integral: null } }).coef, "Z");  // no base fixes a characteristic
   assert.equal(serializeState(parseState("", D), D), "");
+});
+
+test("a rationalized value is proved in the ℚ view, with ⚠ when the computed value differs", () => {
+  const RAT = { k: "rationalization", m: "ℚ" };
+  const integral = { h: 0, pl: "Z + Z/2", st: "proved", fg: [1, [2]] };
+  const ok = coefView({ ...integral, al: [{ h: 1, pl: "Q", st: "proved", lz: RAT, fg: [1, []] }] }, "Q", 2, null);
+  assert.deepEqual([ok.kind, ok.x.h, ok.warn], ["proved", 1, false]);
+  const bad = coefView({ ...integral, al: [{ h: 1, pl: "Q + Q", st: "proved", lz: RAT, fg: [2, []] }] }, "Q", 2, null);
+  assert.deepEqual([bad.kind, bad.warn], ["proved", true]);
 });

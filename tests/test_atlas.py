@@ -287,3 +287,36 @@ def test_an_etale_value_against_its_completion_is_checked() -> None:
     found = check_maps_agree(Atlas(plain))
     assert found and {f.code for f in found} == {"W065"}
     assert "ℓ-completion by bousfield_kan_completion" in found[0].message
+
+
+def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
+    """The cells the note `hopf_fibration_splittings` checked by hand: each integral value of
+    pi_i(S^4), 6 <= i <= 26, and pi_i(S^8), 26 <= i <= 30, is the sum of its two summands
+    (SPEC §2.4.2); the rule finds no conflict and fills only cells without a value."""
+    from atlas.checks import check_direct_sums, compare_values
+
+    base = atlas.resolve(atlas.base_candidates())
+    r = atlas.rules["hopf_splitting_s4_s8"]
+    hand = [(4, i) for i in range(6, 27)] + [(8, i) for i in range(26, 31)]
+    for n, i in hand:
+        t, s = {"n": n}, {"i": i}
+        have = atlas.group_value(
+            base, "classical_unstable", cell_key(t, s), "integral"
+        )
+        assert have and not have["cand"].localization, (n, i)
+        d = atlas.direct_sum(r, atlas.summand_cells(r, t, s), "integral", base)
+        assert d is not None and d["localization"] is None, (n, i)
+        how = compare_values(
+            atlas,
+            atlas.plain_term(have["plain"]),
+            have["plain"],
+            d["term"],
+            d["plain"],
+        )
+        assert how == "equal", (n, i, have["plain"], d["plain"])
+    assert check_direct_sums(atlas) == []
+    derived = [c for c in atlas.candidates() if c.origin_id == r["id"]]
+    assert derived and all(
+        atlas.group_value(base, c.atlas, c.key, "integral") is None
+        for c in derived
+    )

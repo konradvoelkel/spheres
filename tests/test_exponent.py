@@ -253,3 +253,103 @@ def test_two_part_is_the_2_adic_part() -> None:
     assert compile_expr("two_part(8*n)", {"n"})({"n": 6}) == 16
     with pytest.raises(ExprError):
         two_part(0)
+
+
+# ---- unnamed bounds (SPEC §2.4.1, 2026-12-05) ------------------------------------------------
+
+
+def unnamed(**kw: Any) -> dict[str, Any]:
+    args: dict[str, Any] = {
+        "id": "torsion",
+        "where": "n == 4 and i > 4",
+        "exponent": {"bound": "unnamed", "depends_on": ["n", "i"]},
+    }
+    return exponent_rule(**{**args, **kw})
+
+
+def test_unnamed_bound_on_torsion_groups_is_clean(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["rules"].append(unnamed())
+    with_cell(d, 4, 6, "Z/2")
+    assert validate_codes(d) == []
+
+
+@pytest.mark.parametrize("plain", ["Z + Z/12", "Z_2", "Q"])
+def test_unnamed_bound_against_a_group_that_is_not_torsion(
+    plain: str, validate_codes: ValidateCodes
+) -> None:
+    """A free summand, a p-adic one (in a 2-complete table) or Q (in a rationalized one)."""
+    d = minimal()
+    d["rules"].append(unnamed())
+    if plain == "Z + Z/12":
+        with_cell(d, 4, 7, plain)
+    else:
+        loc = (
+            {"kind": "completion", "at": 2}
+            if plain == "Z_2"
+            else {"kind": "rationalization"}
+        )
+        tb = dict(d["tables"][0])
+        tb.update(id="loc", localization=loc, cells=[])
+        d["tables"].append(tb)
+        tb["cells"].append(
+            {
+                "target": {"n": 4},
+                "source": {"i": 7},
+                "value": {"latex": plain, "plain": plain},
+            }
+        )
+    assert "E056" in validate_codes(d)
+
+
+@pytest.mark.parametrize(
+    "exponent",
+    [
+        {"bound": "unnamed", "depends_on": ["x"]},  # not a coordinate
+        {
+            "prime": 2,
+            "power": 1,
+            "depends_on": ["n"],
+        },  # only for an unnamed bound
+    ],
+)
+def test_bad_unnamed_bound(
+    exponent: dict[str, Any], validate_codes: ValidateCodes
+) -> None:
+    d = minimal()
+    d["rules"].append(unnamed(exponent=exponent))
+    assert {"E050", "E001"} & set(validate_codes(d))
+
+
+def test_unnamed_bound_with_a_power_is_a_schema_error(
+    validate_codes: ValidateCodes,
+) -> None:
+    d = minimal()
+    d["rules"].append(
+        unnamed(exponent={"bound": "unnamed", "power": 2, "prime": 3})
+    )
+    assert "E001" in validate_codes(d)
+
+
+def test_unnamed_bound_in_the_bundle_and_in_lean() -> None:
+    from build_browser_data import build
+
+    d = minimal()
+    d["rules"].append(unnamed())
+    dom = domain.build(d)
+    _, skipped = L.inventory(dom, d)
+    (s,) = [x for x in skipped if x.item == "torsion"]
+    assert s.category == "exponent"
+    b = build(d, None)
+    (cl,) = [a for a in b["atlases"] if a["id"] == "cl"]
+    texts = {
+        k["text"]
+        for pg in cl["pages"]
+        for c in pg["cells"]
+        for k in c["constraints"]
+    }
+    assert texts == {
+        "some N, depending only on n, i (the same for every base), kills the group"
+    }
