@@ -709,6 +709,18 @@ def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
         if p.get("authors"):
             q += f' AND au:"{split_name(p["authors"][0])[1]}"'
         _, rows = arxiv_search(q, c.cache, 0, 5)
+        if not rows and p.get("authors"):
+            # arXiv keeps LaTeX in titles ("The $C_2$-equivariant $K(1)$-local sphere"), so the exact
+            # phrase misses: ask for the first author and the three longest plain words instead
+            words = sorted(
+                {w for w in re.findall(r"[A-Za-z]{4,}", fold(p["title"]))},
+                key=lambda w: (-len(w), w),
+            )[:3]
+            if words:
+                q = f'au:"{split_name(p["authors"][0])[1]}"' + "".join(
+                    f" AND ti:{w}" for w in words
+                )
+                _, rows = arxiv_search(q, c.cache, 0, 10)
         hit = next(
             (r for r in rows if title_key(r["title"]) == title_key(p["title"])),
             None,
