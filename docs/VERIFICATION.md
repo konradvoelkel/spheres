@@ -1727,3 +1727,18 @@ Corollary 1.22.
 
 Not entered: Theorems (1.3)–(1.20), (1.25) and §§2–6 (compositions, Whitehead products, the Hopf construction, the triad
 groups): relations between elements, not groups.
+
+## Log, 2026-12-04 (Claude, classical stems: Browder 1969, the Kervaire invariant)
+
+Read in a JSTOR scan of the journal version (Annals 90, 1969), on the page images; Lin–Wang–Xu in arXiv 2412.10879v2.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Browder 1969 (journal, scan) | Introduction (pp. 157–158) | Kervaire invariant zero in dimensions $\neq2^k-2$; in dimension $2^k-2$ a framed manifold of invariant one exists iff $h_{k-1}^2$ persists to $E_\infty$; Barratt–Mahowald announced $h_5^2$ persists (footnote); the invariant is the Arf invariant of a quadratic function | note `kervaire_invariant_one` |
+| Browder 1969 | Theorem 7.1, its Corollary and the paragraph after it (p. 178) | Kervaire invariant one in dimension $2q$ iff $q=2^l-1$ and $h_l^2$ represents a stable class; with Mahowald–Tangora's $h_4^2$, a framed 30-manifold of invariant one; with Pontrjagin's $S^1\times S^1$, $S^3\times S^3$, $S^7\times S^7$: dimensions 2, 6, 14, 30 | `classical_stable_pi_126_theta6`, `classical_stable_pi_30_two_primary` (citations added), note `kervaire_invariant_one` |
+| Lin–Wang–Xu (arXiv 2412.10879v2) | Theorem 1.1, Corollary 1.2 (p. 1); Theorem 1.3 (p. 2); proof of Corollary 1.5 (p. 3) | dimension 126; exactly 2, 6, 14, 30, 62, 126; $\theta_j$ the classes detected by $h_j^2$; Barratt–Jones–Mahowald: $h_5^2$ survives; Hill–Hopkins–Ravenel: $h_j^2$ supports a nonzero differential for $j\ge7$ | note `kervaire_invariant_one` |
+
+Not entered from Browder: the Wu-cospectra theory and the quadratic operation (§§1–6, foundations); Corollaries 1–3 of the
+introduction (statements on $\Theta_n$, $bP_{n+1}$ and Poincaré complexes, not cells; see the Kervaire–Milnor package A-57
+for $\Theta_n$); the existence of $\theta_4$ is entered only as a citation on the 2-primary 30-stem, since the group itself is
+Barratt–Mahowald–Tangora's (quoted by Wang–Xu).

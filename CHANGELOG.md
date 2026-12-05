@@ -148,6 +148,9 @@
   note on where the odd-primary image of J is born ($\mathbb{Z}/p^t$ on $S^{2t+1}$), with the cells where the atlas shows it.
 - James, *On the suspension sequence* (Ann. of Math. 65, 1957): reference (the EHP sequence of the classical unstable atlas)
   and a note on James's bound for 2-primary orders on spheres.
+- Browder, *The Kervaire invariant of framed manifolds and its generalization* (Annals 1969): the original source of the
+  criterion "Kervaire invariant one in dimension $2^{j+1}-2$ iff $h_j^2$ survives", cited on the 126- and 30-stem entries;
+  a note on the Kervaire invariant one dimensions 2, 6, 14, 30, 62, 126.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

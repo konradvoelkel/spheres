@@ -2079,6 +2079,19 @@ references:
       $\pi_r(S^n)\xrightarrow{E}\pi_{r+1}(S^{n+1})\to\pi_{r+1}(S^{n+1};E_+,E_-)\xrightarrow{\Delta}\pi_{r-1}(S^n)$; the triad
       groups map to $\pi_{r+1}(S^{2n+1})$ by $h$, an isomorphism for $n$ odd (Theorem 1.1, from the author's earlier papers),
       which makes it the EHP sequence. Theorem 1.21 and Corollaries 1.22, 1.23 (p. 80) bound the orders of 2-primary elements.
+  - id: Browder1969
+    type: article
+    authors: [William Browder]
+    title: The Kervaire invariant of framed manifolds and its generalization
+    year: 1969
+    venue: Annals of Mathematics (2)
+    volume: '90'
+    pages: 157–186
+    doi: 10.2307/1970686
+    note: >-
+      Read in a JSTOR scan of the journal version, on the page images of pp. 157–158 and 178. Theorem 7.1 (p. 178):
+      a framed manifold $M^{2q}$ of Kervaire invariant one exists if and only if $q=2^l-1$ and $h_l^2$ survives the
+      Adams spectral sequence, so dimension $2^{l+1}-2$. The DOI is the Crossref record of the article.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -8908,6 +8921,7 @@ entries:
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: WangXu2017, locator: 'proof of Corollary 1.15 (v4, p. 5)', note: 'quoting Barratt–Mahowald–Tangora (Topology 9, 1970, reference [9]) and May (thesis, 1964, reference [34]); the originals were not read'}
+      - {ref: Browder1969, locator: 'Theorem 7.1 and its Corollary (p. 178)', note: 'a framed 30-manifold of Kervaire invariant one exists, since h_4² persists to E_∞ (Mahowald–Tangora, Topology 6 (1967), quoted there, not read); so a class θ_4 exists. Original source for the existence of θ_4, not for the group'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -9717,6 +9731,7 @@ entries:
     citations:
       - {ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
       - {ref: LinWangXu2024, locator: 'Theorem 1.3 (Browder), Theorem 1.4 (v2, p. 2)', note: 'h_6² survives to E_∞; θ_j denotes the classes it detects'}
+      - {ref: Browder1969, locator: 'Theorem 7.1 (p. 178)', note: 'original source of the criterion: Kervaire invariant one in dimension 2q iff q = 2^l − 1 and h_l² persists; read'}
       - {ref: LinWangXu2024, locator: 'Theorem 7.1 (v2, p. 41); Proposition 7.8 and the proof of Theorem 7.1 (v2, p. 44)'}
       - {ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)', note: 'whether a θ_6 of order 2 exists, and a θ_5 with θ_5² = 0, are open'}
     verification:
@@ -10397,6 +10412,40 @@ notes:
       note: >-
         Read on the JSTOR scan (p. 80). The example orders and the check that no cell of the atlas exceeds the bounds of
         Corollary 1.22 are the atlas's own arithmetic. "Equal to Selick's" refers to Selick's bound $2^3$ for $S^5$ (A-45).
+  - id: kervaire_invariant_one
+    kind: interpretation
+    title: Kervaire invariant one — dimensions 2, 6, 14, 30, 62, 126
+    text: >-
+      A framed manifold of dimension $4k+2$ has a Kervaire invariant in $\mathbb{Z}/2$, the Arf invariant of a quadratic
+      function on its middle homology mod 2. Browder showed in 1969 that it is zero unless the dimension is $2^{j+1}-2$,
+      and that in dimension $2^{j+1}-2$ a framed manifold of Kervaire invariant one exists if and only if the class
+      $h_j^2$ of the Adams spectral sequence survives; the classes it then detects are called $\theta_j$, in the stem
+      $2^{j+1}-2$. Pontryagin's framings of $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ give stems 2, 6 and 14,
+      and Mahowald and Tangora's survival of $h_4^2$ gives stem 30. Barratt, Jones and Mahowald added 62, Hill, Hopkins
+      and Ravenel excluded every dimension from 254 on, and Lin, Wang and Xu showed that $h_6^2$ survives: the dimensions
+      are exactly 2, 6, 14, 30, 62 and 126.
+    about:
+      - {atlas: classical_stable, source: {k: 2}}
+      - {atlas: classical_stable, source: {k: 6}}
+      - {atlas: classical_stable, source: {k: 14}}
+      - {atlas: classical_stable, source: {k: 30}}
+      - {atlas: classical_stable, source: {k: 62}}
+      - {atlas: classical_stable, source: {k: 126}}
+    citations:
+      - {ref: Browder1969, locator: 'Introduction (pp. 157–158): zero in dimensions other than 2^k − 2; the Arf invariant of a quadratic function'}
+      - {ref: Browder1969, locator: 'Theorem 7.1, its Corollary and the paragraph after it (p. 178): the criterion; Pontrjagin''s S^1×S^1, S^3×S^3, S^7×S^7; Mahowald–Tangora for 30'}
+      - {ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1): dimension 126; exactly 2, 6, 14, 30, 62, 126 (Barratt–Jones–Mahowald, Hill–Hopkins–Ravenel as cited there)'}
+      - {ref: LinWangXu2024, locator: 'Theorem 1.3 (v2, p. 2): θ_j, the classes detected by h_j²'}
+      - {ref: LinWangXu2024, locator: 'proof of Corollary 1.5 (v2, p. 3): Barratt–Jones–Mahowald proved that h_5² survives; Hill–Hopkins–Ravenel that h_j² supports a nonzero differential for j ≥ 7'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Browder read on the page images (pp. 157–158, 178); Lin–Wang–Xu read in arXiv v2 (pp. 1–3). The attributions to
+        Barratt–Jones–Mahowald (62) and Hill–Hopkins–Ravenel ($j\ge7$, so every dimension from 254 on) are as Lin–Wang–Xu
+        give them; the originals were not read. Browder's introduction mentions only an announcement by Barratt and
+        Mahowald for 62.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
