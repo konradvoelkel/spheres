@@ -9,6 +9,9 @@
 - Clausen, *p-adic J-homomorphisms and a product formula* (arXiv 1110.5851, 2011): a new reference, cited on Adams's
   image-of-J table (stems 91–124) as a second proof of the odd-primary part (Theorem 4.4: the ℓ-completed image of J maps
   isomorphically to the homotopy of the K(1)-local sphere). No values changed.
+- Ivanov–Mikhailov–Wu, *On nontriviality of certain homotopy groups of spheres* (HHA 2016, arXiv 1506.00952): π_i(S²)
+  and π_i(S³) are nonzero for all i ≥ 2 (a family of bounds), with Z/3 in the stems i ≡ 1 mod 4 and Z/15 in i ≡ 1 mod 8
+  from i = 9 and 17 on (two families); an erratum for the misprint "k ≥ 1" in the proof (false at π₅(S³)).
 
 ## 2026-12-05 — the η-periodic atlas
 

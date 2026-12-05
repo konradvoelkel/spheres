@@ -2065,3 +2065,23 @@ rest searched in the extracted text only.
 Check made by the atlas: the composite $\mathrm{Im}(J)_n\to\pi_nS_{\hat\ell}\to\pi_nL_{K(1)}S$ is an isomorphism, so the
 $\ell$-part of the image of J is a direct summand; $\nu_\ell(u^{2s}-1)=1+\nu_\ell(2s)$ if $\ell-1\mid2s$ and $0$ otherwise,
 which is the odd part of Adams's $m(2s)$ (e.g. stem 107, $s=27$: $3^4$, $7$, $19$; the table has $\mathbb{Z}/81\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19$).
+
+## Log, 2026-12-05 (Claude, classical unstable: Ivanov–Mikhailov–Wu, nontriviality of the homotopy groups of S^2)
+
+Read as arXiv 1506.00952v1 (2 Jun 2015, 8 pp., SHA-256 dd07df95…0163) on the page images of pp. 1–2 and 5–6; pp. 3–4
+(the lambda algebra, Lemma 3) and 6–7 (the closing remark) in the extracted text only. The journal version (Homology
+Homotopy Appl. 18 (2016) 337–344, titled "On nontriviality of certain homotopy groups of spheres") was not read.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ivanov–Mikhailov–Wu (arXiv 1506.00952v1) | Theorem 1 and the next paragraph (p. 1) | $\pi_n(S^2)\neq0$ for $n\ge2$; hence $\pi_n(S^3)\neq0$ for $n\ge3$ | family `imw_s2_s3_nonvanishing` |
+| IMW v1 | display after Theorem 1, "In particular" (p. 1) | for odd $p$ and $n\ge2$, $\mathbb{Z}/p\subseteq\pi_{(2p-2)n+1}(S^3)$; so $\mathbb{Z}/3\subseteq\pi_{4n+1}(S^3)$ and $\mathbb{Z}/15\subseteq\pi_{8n+1}(S^3)$ | families `imw_s2_s3_contains_z3`, `imw_s2_s3_contains_z15`; erratum (by) |
+| IMW v1 | Introduction (pp. 1–2) | Curtis: $\pi_n(S^2)\neq0$ for $n\not\equiv1\pmod 8$; the 2-components of $\pi_9(S^3)$, $\pi_{10}(S^3)$ vanish; Gray (1984, Thm. 12(e)) covered the stems $\equiv1\pmod 8$ before, by another method; Conjecture 1 (2-component of $\pi_n(S^3)$ nonzero for $n>10$) | nonvanishing family (statement, citation note); reference note |
+| IMW v1 | §3, (A) and (B), and the display combining them (p. 6) | (A) $\mathbb{Z}/p\subseteq\pi_{2(p-1)k+1}(S^3)$ for $k\not\equiv1$ mod $p$, from $\alpha_{k-1}$ and the CMN fibration; (B) the same for $k\not\equiv0$ mod $p$, from Toda's element with $H_p$-image $\alpha_{k-2}$ and Proposition 2; combined display printed for $k\ge1$; a "$\mathbb{Z}/15$-summand" in $\pi_{8l+1}(S^2)$, $l\ge2$ | the three families (sketch); erratum `imw_2015_k_at_least_1` |
+| IMW v1 | §3, items (1)–(3) (p. 5) | the inputs: $\alpha_k$ not $p$-divisible for $k\not\equiv0$; the CMN fibre sequence with $\pi_*\Sigma^2$ = multiplication by $p$; Toda's map $I$ with $I$ after the boundary $=H_p$ | sketch |
+
+Checks made by the atlas: (A) uses $\alpha_{k-1}$, so $k\ge2$; (B) uses Toda's element for $k-1\ge2$, so $k\ge3$; together
+$k\ge2$, as on p. 1, while $k=1$, $p=3$ would contradict $\pi_5(S^3)\cong\mathbb{Z}/2$ (Serre, `serre_stem_2`). Against the
+atlas's cells of $S^3$ (and $S^2$ where present): every recorded group or primary part for $3\le i\le45$ is nonzero;
+$\mathbb{Z}/3$ lies in $\pi_9,\pi_{13},\pi_{21}$ and the 3-primary parts of $\pi_{29},\pi_{37},\pi_{45}$; $\mathbb{Z}/3$ and
+$\mathbb{Z}/5$ in $\pi_{17}\cong\mathbb{Z}/30$, $\pi_{25}\cong\mathbb{Z}/210$ and the odd parts of $\pi_{33}$, $\pi_{41}$.

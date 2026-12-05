@@ -2447,6 +2447,21 @@ references:
       $\pi_{4k-1}L_{K(1)}S$; Theorem 0.2: their product over all $p\le\infty$ is canonically trivial, refining Hilbert
       reciprocity). Its $\mathrm{Im}(J)_n\subseteq\pi_nS_{\hat\ell}$ (Definition 4.3) is the $\ell$-completed image of the real $J$.
       The author withdraws, in §0.2, a claim made at Oberwolfach (September 2011) that the images vanish in degrees not divisible by 4.
+  - id: IvanovMikhailovWu2016
+    type: article
+    authors: [Sergei O. Ivanov, Roman Mikhailov, Jie Wu]
+    title: On nontriviality of certain homotopy groups of spheres
+    year: 2016
+    venue: Homology, Homotopy and Applications
+    volume: '18'
+    pages: 337–344
+    arxiv: '1506.00952'
+    doi: 10.4310/HHA.2016.v18.n2.a18
+    note: >-
+      Read as arXiv v1 (2 Jun 2015, titled "On nontriviality of homotopy groups of spheres") on the page images of
+      pp. 1–2 and 5–6; page numbers are those of that version. DOI from the arXiv record; journal title, volume, issue
+      2 and pages from the Crossref record of that DOI. The authors note (p. 2) that Gray (Math. Proc. Cambridge
+      Philos. Soc. 96, 1984, Theorem 12(e)) had already covered the stems $\equiv1\pmod 8$ by another method.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5480,6 +5495,124 @@ families:
     verification:
       level: unverified
       note: 'the atlas''s specialization of Theorem 8.1 to W(R) = Z; W(R) = Z is a textbook fact (Lam) whose locator is not yet read'
+    added: '2026-12-05'
+  - id: imw_s2_s3_nonvanishing
+    atlas: classical_unstable
+    title: π_i(S^2) and π_i(S^3) are nonzero for all i ≥ 2 (Ivanov–Mikhailov–Wu)
+    params: [n, i]
+    where: (n == 2 or n == 3) and i >= n
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'nonzero (Ivanov–Mikhailov–Wu, Theorem 1); in the stems ≡ 1 mod 8 by odd torsion'}
+    statement: >-
+      $\pi_i(S^2)\neq0$ for every $i\ge2$, and so $\pi_i(S^3)\cong\pi_i(S^2)\neq0$ for every $i\ge3$. Where the atlas
+      knows the group (integral in low degrees, 2-primary or odd-primary parts further) it is nonzero; elsewhere the
+      family records only that it is nonzero. Earlier, Curtis showed $\pi_i(S^2)\neq0$ for $i\not\equiv1\pmod 8$; the
+      remaining stems need odd primes, since the 2-components of $\pi_9(S^3)$ and $\pi_{10}(S^3)$ vanish.
+    sketch: >-
+      For an odd prime $p$ and $k\ge2$ the authors find $\mathbb{Z}/p\subseteq\pi_{2(p-1)k+1}(S^3)$ (families
+      `imw_s2_s3_contains_z3` and `imw_s2_s3_contains_z15`), in two overlapping cases: for $k\not\equiv1\pmod p$ the Toda
+      element $\alpha_{k-1}$ on $S^{2p-1}$ maps nontrivially to $\pi_*(S^3)$ along the Cohen–Moore–Neisendorfer fibration,
+      since $\alpha_{k-1}$ is not $p$-divisible stably; for $k\not\equiv0\pmod p$ an element of Toda that hits
+      $\alpha_{k-2}$ under the Hopf invariant $H_p$ maps nontrivially to $S^3$, by a lambda-algebra computation
+      (Proposition 2). With $p=5$ this fills the stems $\equiv1\pmod 8$, the rest being Curtis's.
+    techniques:
+      - {id: ehp_spectral_sequence, role: contributory}
+    citations:
+      - {ref: IvanovMikhailovWu2016, locator: 'Theorem 1 and the following paragraph (v1, p. 1)'}
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction (v1, pp. 1–2)', note: 'Curtis 1969 for i ≢ 1 mod 8; the 2-components of π_9(S^3), π_10(S^3) vanish; Gray 1984, Theorem 12(e), covered the stems ≡ 1 mod 8 earlier'}
+      - {ref: IvanovMikhailovWu2016, locator: '§3, proof of Theorem 1, statements (A) and (B) (v1, pp. 5–6)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv v1, pp. 1–2 and 5–6. Curtis's and Gray's results are as the authors cite them
+        (not read). The agreement with the atlas's cells (all nonzero for $S^2$ and $S^3$ wherever a group or a primary
+        part is recorded, up to $\pi_{45}(S^3)$) is the atlas's check; the open status of the groups is the atlas's.
+    added: '2026-12-05'
+  - id: imw_s2_s3_contains_z3
+    atlas: classical_unstable
+    title: Z/3 in π_i(S^2) and π_i(S^3) for i ≡ 1 mod 4, i ≥ 9 (Ivanov–Mikhailov–Wu)
+    params: [n, i]
+    where: (n == 2 or n == 3) and i >= 9 and i % 4 == 1 and not (i % 8 == 1 and i >= 17)
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'the case p = 3 of Z/p ⊆ π_{2(p−1)k+1}(S^3), k ≥ 2 (Ivanov–Mikhailov–Wu); for i ≡ 1 mod 8, i ≥ 17 see the family with Z/15'
+    statement: >-
+      For every odd prime $p$ and $k\ge2$, $\pi_{2(p-1)k+1}(S^3)$ contains $\mathbb{Z}/p$; for $p=3$ this is
+      $\mathbb{Z}/3\subseteq\pi_{4k+1}(S^3)$, $k\ge2$, and the same for $S^2$ by the Hopf fibration. The cells with
+      $i\equiv1\pmod 8$, $i\ge17$, are in the family `imw_s2_s3_contains_z15`. The bound fails for $k=1$:
+      $\pi_5(S^3)\cong\mathbb{Z}/2$.
+    techniques:
+      - {id: ehp_spectral_sequence, role: contributory}
+    citations:
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction, display after Theorem 1 and "In particular" (v1, p. 1)', note: 'Z/p ⊆ π_{(2p−2)n+1}(S^3) for odd p and n ≥ 2; Z/3 ⊆ π_{4n+1}(S^3)'}
+      - {ref: IvanovMikhailovWu2016, locator: '§3, statements (A) and (B) (v1, p. 6)', note: 'the proof; its last display prints k ≥ 1, see the erratum imw_2015_k_at_least_1'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv v1, pp. 1 and 5–6. That (A) needs $k\ge2$ ($\alpha_{k-1}$) and (B) $k\ge3$
+        (Toda's element for $k-1\ge2$), so that together they cover $k\ge2$, is the atlas's reading of the proof. Checked
+        against the atlas's cells of $S^3$: $\pi_9$, $\pi_{13}$, $\pi_{21}$ (integral) and the 3-primary parts of
+        $\pi_{29}$, $\pi_{37}$, $\pi_{45}$ contain $\mathbb{Z}/3$.
+    added: '2026-12-05'
+  - id: imw_s2_s3_contains_z15
+    atlas: classical_unstable
+    title: Z/15 in π_i(S^2) and π_i(S^3) for i ≡ 1 mod 8, i ≥ 17 (Ivanov–Mikhailov–Wu)
+    params: [n, i]
+    where: (n == 2 or n == 3) and i >= 17 and i % 8 == 1
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/15']
+        note: 'the cases p = 3 and p = 5 of Z/p ⊆ π_{2(p−1)k+1}(S^3), k ≥ 2 (Ivanov–Mikhailov–Wu)'
+    statement: >-
+      For $i=8l+1$, $l\ge2$, the group $\pi_i(S^3)\cong\pi_i(S^2)$ contains $\mathbb{Z}/3$ (the case $p=3$, $k=2l$) and
+      $\mathbb{Z}/5$ (the case $p=5$, $k=l$), hence $\mathbb{Z}/15$. These are the stems where the 2-primary arguments
+      of Curtis do not reach.
+    techniques:
+      - {id: ehp_spectral_sequence, role: contributory}
+    citations:
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction, "In particular" (v1, p. 1)', note: 'Z/15 ⊆ π_{8n+1}(S^3), stated for n ≥ 2 as in the display before it'}
+      - {ref: IvanovMikhailovWu2016, locator: '§3, end of the proof of Theorem 1 (v1, p. 6)', note: 'the authors say Z/15-summand; what the proof gives is a subgroup'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv v1, pp. 1 and 6. The proof shows only that $\mathbb{Z}/p$ is a subgroup, so
+        the atlas records "contains", not the "summand" of p. 6. Checked against the
+        atlas's cells of $S^3$: $\pi_{17}\cong\mathbb{Z}/30$ and the 3- and 5-primary parts of $\pi_{25}$, $\pi_{33}$,
+        $\pi_{41}$ are nonzero.
     added: '2026-12-05'
 tables:
   - id: toda_unstable_table
@@ -11959,4 +12092,35 @@ errata:
         BHHM read on the page images of arXiv 1708.06854v4, pp. 43–45; Ravenel's Table A3.4 read on the page image of
         p. 369 of the author's PDF of the second edition (the file read for A-30). The degree formula is the atlas's
         check, confirmed by the table's own stems for $\beta_1,\beta_2,\beta_3,\beta_5,\beta_6$ (10, 26, 42, 74, 90).
+    added: '2026-12-05'
+  - id: imw_2015_k_at_least_1
+    kind: misprint
+    title: Ivanov–Mikhailov–Wu, the range of $k$ in $\mathbb{Z}/p\subseteq\pi_{2(p-1)k+1}(S^3)$
+    statement: >-
+      The last display of the proof of Theorem 1 states $\mathbb{Z}/p\subseteq\pi_{2(p-1)k+1}(S^3)$ for all $k\ge1$. For
+      $k=1$, $p=3$ this would put $\mathbb{Z}/3$ in $\pi_5(S^3)\cong\mathbb{Z}/2$. The two cases (A) and (B) it combines
+      need $k\ge2$; the introduction states the result for $n\ge2$.
+    sources:
+      - {ref: IvanovMikhailovWu2016, locator: '§3, the display after (A) and (B) (v1, p. 6)', says: '$\mathbb{Z}/p\subseteq\pi_{2(p-1)k+1}(S^3)$ for $k\ge1$'}
+      - {ref: IvanovMikhailovWu2016, locator: 'Introduction, display after Theorem 1 (v1, p. 1)', says: 'the same inclusion for any odd prime $p$ and $n\ge2$'}
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 and its proof (p. 284)', says: '$\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$, so $\pi_5(S^3)\cong\mathbb{Z}/2$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 5}}
+    resolution:
+      state: resolved
+      text: >-
+        A misprint: the paper's own introduction gives $n\ge2$, and (A) uses $\alpha_{k-1}$ ($k\ge2$) while (B) uses
+        Toda's element for $k-1\ge2$. Theorem 1 is not affected, since $\pi_5(S^3)\neq0$ anyway.
+      by:
+        - {ref: IvanovMikhailovWu2016, locator: 'Introduction, display after Theorem 1 (v1, p. 1)'}
+    atlas_choice: >-
+      The families `imw_s2_s3_contains_z3` and `imw_s2_s3_contains_z15` start at $k=2$ ($i\ge9$ and $i\ge17$).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv v1, pp. 1 and 6; whether the journal version corrects it was not checked.
+        Serre's Proposition 10 as read for `serre_stem_2` (docs/VERIFICATION.md). The range each case needs is the
+        atlas's reading of the proof.
     added: '2026-12-05'
