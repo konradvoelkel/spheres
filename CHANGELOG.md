@@ -14,6 +14,11 @@
   from $\pi_{10,6}(\mathbb{A}^2\smallsetminus0)$ (with $p=3$, onto $\pi_6(S^3)$) and onto $\pi_{12}(S^5)=\mathbb{Z}/30$ from
   $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$ (Theorems 3.2.1, 3.3.1); the problem `af_lifting_first_p_torsion` (their Question 6,
   answered for odd $p$ by Asok–Fasel–Hopkins' Proposition 2.2.5).
+- Asok–Fasel–Hopkins, *Localization and nilpotent spaces in $\mathbb{A}^1$-homotopy theory* (arXiv 1909.05185v3): new
+  reference `AsokFaselHopkins2022Localization`; the note `beyond_rational_motivic_spheres` (over fields that are not
+  formally real, $S^{2n-1,n}$ is rationally $K(\mathbb{Z}(n),2n-1)$ and $S^{2n,n}\to K(\mathbb{Z}(n),2n)\to K(\mathbb{Z}(2n),4n)$ a rational
+  fibre sequence, §5.3) and the problem `afh_rational_vanishing_punctured_affine_space` (rational vanishing of the higher
+  homotopy sheaves of $\mathbb{A}^n\smallsetminus0$, equivalent to Beilinson–Soulé, Corollary 5.3.7).
 
 ## 2026-12-05 (evening) — formalizations and computational tools
 

@@ -2501,6 +2501,17 @@ references:
       Asok–Fasel–Hopkins (arXiv 2008.03363v3, p. 19, as [AF17]); arXiv records no journal reference and the published
       version was not read. Its $\pi^{\mathbb{A}^1}_{i,j}$ is the sheaf of $S^i_s\wedge\mathbb{G}_m^{\wedge j}$ (p. 3), the atlas's
       $\pi_{i+j,j}$; $\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$ is the atlas's $S^{3,2}$ and $\mathbb{A}^3\smallsetminus0$ its $S^{5,3}$.
+  - id: AsokFaselHopkins2022Localization
+    type: preprint
+    authors: [Aravind Asok, Jean Fasel, Michael J. Hopkins]
+    title: Localization and nilpotent spaces in $\mathbb{A}^1$-homotopy theory
+    year: 2022
+    arxiv: '1909.05185'
+    note: >-
+      Read as arXiv v3 (18 Feb 2022); first version Sept 2019. arXiv records no journal reference in the campaign's
+      state, and a published version was not checked. Its split quadrics $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0\simeq\Sigma^{n-1}\mathbb{G}_m^{\wedge n}$ and
+      $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$ (pp. 3, 57, 59) are the atlas's $S^{2n-1,n}$ and $S^{2n,n}$; its
+      $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$ (the sheaf, not contracted).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -11812,6 +11823,37 @@ notes:
       note: >-
         Read on the page image of p. 249. Theorem 1 is stated for $i\neq2$; for $i=0,1$ the classes are $h_1h_0=0$ and
         $h_1^2$ (detecting $\eta^2$), nothing new, so the note starts at $j=3$ as Lin–Wang–Xu do. The stems in the atlas's range are the atlas's arithmetic.
+  - id: beyond_rational_motivic_spheres
+    kind: beyond
+    title: Rational homotopy of motivic spheres
+    text: >-
+      Serre showed that rationally $S^{2n-1}$ is $K(\mathbb{Z},2n-1)$ and that $S^{2n}\to K(\mathbb{Z},2n)\to K(\mathbb{Z},4n)$
+      is a fibre sequence. Asok, Fasel and Hopkins prove motivic analogues over every field $k$ that is not formally real.
+      For $n\geq2$ the fundamental class $\mathbb{A}^n\smallsetminus0=S^{2n-1,n}\to K(\mathbb{Z}(n),2n-1)$ is a rational
+      $\mathbb{A}^1$-equivalence (an equivalence for $n=1$), so the rational homotopy sheaves of $S^{2n-1,n}$ are motivic
+      cohomology: on a field $L/k$, $\pi^{\mathbb{A}^1}_i$ becomes $H^{2n-1-i,n}(L,\mathbb{Q})$. For $S^{2n,n}=(\mathbb{P}^1)^{\wedge n}$,
+      $S^{2n,n}\to K(\mathbb{Z}(n),2n)\to K(\mathbb{Z}(2n),4n)$ is a rational fibre sequence, and the $\mathbb{A}^1$-EHP sequence
+      splits once 2 is inverted. Complex realization gives back Serre's statements. Vanishing above the expected degree is
+      the Beilinson–Soulé conjecture (problem `afh_rational_vanishing_punctured_affine_space`). The atlas holds no
+      rationalized values.
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 2, b: 0}}
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 0}}
+      - {atlas: motivic_unstable, target: {p: 4, q: 2}, source: {a: 5, b: 2}}
+    citations:
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5 (v3, pp. 3–4); Theorem 5.3.3 (v3, p. 57): Q_{2n−1} → K(Z(n), 2n−1) a Q-A¹-weak equivalence for n > 1, an equivalence for n = 1'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Corollary 5.3.7 and its proof (v3, p. 58): π_i(K(Z(n), 2n−1))(L) = H^{2n−1−i,n}(L, Z); the equivalence with Beilinson–Soulé'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Proposition 5.3.10 (v3, pp. 59–60): the A¹-EHP sequence Q_{2n−1} → ΩQ_{2n} → ΩQ_{4n−1} splits R-locally, 2 ∈ R invertible'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5.3.11 (v3, p. 60): the Q-A¹-fibre sequence Q_{2n} → K(Z(n), 2n) → K(Z(2n), 4n)'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Remarks 5.3.4 (p. 57) and 5.3.13 (p. 62): complex realization gives the classical maps'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 1909.05185v3, pp. 1–3 and 57–62. Serre's classical statements as the paper recalls
+        them (p. 3); Serre not read. The about cells are the atlas's choice: π_{2,0}, π_{3,0} of S^{3,2} (rationally H^{1,2}
+        and H^{0,2}) and the open cell π_{5,2}(S^{4,2}).
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -11987,6 +12029,33 @@ problems:
         on p. 2), Proposition 2.2.5 and its proof on the page images of arXiv 2008.03363v3, pp. 15–16. AFH work with the
         paper's π^{A¹}_{p−1,p+1}(S^{1,2}), the same group (their S^{1,2} is A² ∖ 0). The case p = 2 rests on Asok–Fasel's
         own statement; AFH Remark 2.2.7 (p. 17) treats p = 2 differently (W, not constant) and was not used.
+    added: '2026-12-05'
+  - id: afh_rational_vanishing_punctured_affine_space
+    title: Rational vanishing of the higher homotopy sheaves of $\mathbb{A}^n\smallsetminus0$
+    status: partly
+    statement: >-
+      Classically the rational homotopy of $S^{2n-1}$ vanishes above degree $2n-1$. Over a field $k$ that is not formally
+      real and for $n\geq2$, Asok, Fasel and Hopkins show that the rationalized sheaf
+      $\pi^{\mathbb{A}^1}_i(\mathbb{A}^n\smallsetminus0)_{\mathbb{Q}}$ vanishes on an extension $L/k$ for all $i\geq2n-1$ exactly when the
+      Beilinson–Soulé vanishing conjecture holds in weight $n$ for every subfield of $L$, and exactly when the rational
+      $\mathbb{A}^1$-homology of $\mathbb{A}^n\smallsetminus0$ vanishes there in the same degrees. As they recall, the conjecture is known for
+      finite fields, totally imaginary number fields and function fields of curves over finite fields, which makes the
+      rational sections computable there; in general it is open. For $\mathbb{A}^2\smallsetminus0=S^{3,2}$ the first cell concerned is
+      $\pi_{3,0}$. Integrally, vanishing of the $\mathbb{A}^1$-homology of $\mathbb{A}^n\smallsetminus0$ above degree $2n-1$ is a case of a
+      conjecture of Morel.
+    history:
+      - {date: 2019-09, event: 'rational vanishing shown equivalent to the Beilinson–Soulé conjecture in weight n; known over finite fields, totally imaginary number fields, function fields of curves over finite fields', ref: AsokFaselHopkins2022Localization, locator: 'Corollary 5.3.7 and Remark 5.3.8 (v3, pp. 58–59)', note: 'dated by arXiv v1 (Sept 2019); read in v3; v1 not compared. Beilinson–Soulé and Morel''s Conjecture 6.34 are cited there, not read'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 0}}
+      - {atlas: motivic_unstable}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Corollary 5.3.7, its proof and Remark 5.3.8 read on the page images of arXiv 1909.05185v3, pp. 58–59; the
+        classical statement on p. 3. That the first concerned cell for n = 2 is π_{3,0}(S^{3,2}) (i = 3 = 2n − 1, the
+        uncontracted sheaf) is the atlas's translation. The comparison with the classical vanishing is the atlas's.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

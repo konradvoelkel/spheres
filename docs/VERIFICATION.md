@@ -2156,3 +2156,23 @@ Read but not entered: Theorem 1 ($\mathfrak{R}_{2,Q_{11}}$ surjective: rank 2 bu
 the bundles), Propositions 2.1.1, 2.2.1, 2.3.1 and Corollaries 2.2.2, 2.3.2 (Grothendieck–Witt sheaves of $\mathrm{Sp}$ and
 $\mathrm{GL}/\mathrm{Sp}$), Proposition 3.1.1 (topological). Recalled from [AF15, Proposition 5.2.1], not entered:
 $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/24$ (p. 9).
+
+## Log, 2026-12-05 (Claude, motivic unstable: Asok–Fasel–Hopkins, localization and nilpotent spaces, lane D)
+
+Read as arXiv 1909.05185v3 (18 Feb 2022, 63 pp.; the campaign's fetch `pdf/1909.05185v3.pdf`) on the page images of
+pp. 1–3 and 57–62 (§5.3 and the start of the bibliography). Sections 2–4 and 5.1–5.2 not read. Indices: $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0
+\simeq\Sigma^{n-1}\mathbb{G}_m^{\wedge n}$ is the atlas's $S^{2n-1,n}$, $Q_{2n}\simeq(\mathbb{P}^1)^{\wedge n}$ its $S^{2n,n}$; $\pi^{\mathbb{A}^1}_i(X)$ is the atlas's
+$\pi_{i,0}(X)$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel–Hopkins (arXiv 1909.05185v3) | Theorem 5 (pp. 3–4); Theorem 5.3.3 and proof (p. 57) | $k$ not formally real: $Q_{2n-1}\to K(\mathbb{Z}(n),2n-1)$ (fundamental class) an $\mathbb{A}^1$-equivalence for $n=1$, a $\mathbb{Q}$-$\mathbb{A}^1$-weak equivalence for $n\ge2$ | note `beyond_rational_motivic_spheres` |
+| AFH v3 | Remarks 5.3.4, 5.3.5 (p. 57) | complex realization gives $S^{2n-1}\to K(\mathbb{Z},2n-1)$; stable variant due to Morel | note |
+| AFH v3 | Corollary 5.3.7 and proof (p. 58) | $k$ not formally real, $n>1$, $L/k$: Beilinson–Soulé in weight $n$ for all subfields of $L$ ⇔ $\pi^{\mathbb{A}^1}_i(\mathbb{A}^n\smallsetminus0)_{\mathbb{Q}}(L)=0$ for $i\ge2n-1$ ⇔ $\mathbf{H}^{\mathbb{A}^1}_i(\mathbb{A}^n\smallsetminus0,\mathbb{Q})(L)=0$ for $i\ge2n-1$; proof: $\pi^{\mathbb{A}^1}_i(K(\mathbb{Z}(n),2n-1))(L)=H^{2n-1-i,n}(L,\mathbb{Z})$ | problem `afh_rational_vanishing_punctured_affine_space`, note |
+| AFH v3 | Remark 5.3.8 (p. 59) | Beilinson–Soulé known for finite fields, totally imaginary number fields, function fields of curves over finite fields; integral $\mathbb{A}^1$-homology vanishing of $\mathbb{A}^n\smallsetminus0$ above $2n-1$ is a case of Morel's Conjecture 6.34 | problem |
+| AFH v3 | Proposition 5.3.10 and proof (pp. 59–60) | $k$ not formally real, $R\subset\mathbb{Q}$ with $2$ invertible: the $\mathbb{A}^1$-EHP sequence $Q_{2n-1}\to\Omega Q_{2n}\to\Omega Q_{4n-1}$ splits, $\Omega Q_{2n}\simeq Q_{2n-1}\times\Omega Q_{4n-1}$ $R$-locally | note |
+| AFH v3 | Theorem 5.3.11 (p. 60); Remark 5.3.13 (p. 62) | $k$ not formally real, $n\ge1$: $\mathbb{Q}$-$\mathbb{A}^1$-fibre sequence $Q_{2n}\to K(\mathbb{Z}(n),2n)\to K(\mathbb{Z}(2n),4n)$; realizes to Serre's | note |
+
+Read but not entered: Theorem 3 = Theorem 5.2.1 ($\mathrm{SL}_n\simeq\prod Q_{2i-1}$ after inverting $(n-1)!$; not read at its locator),
+Corollary 5.3.9 (cohomology of $K(\mathbb{Z}(n),2n-1)$ with coefficients in a strictly $\mathbb{A}^1$-invariant $\mathbb{Q}$-sheaf), Theorem 5.1.1 (Morel's
+degree, already in the atlas).
