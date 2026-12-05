@@ -173,6 +173,10 @@
   of J on the stems 2, 6, 7, 8, and the original source for the orders 28, 992, 8128 in the note on exotic spheres.
 - Mahowald, *A new infinite family in ₂π_*^S* (Topology 1977): a note on the family η_j in the stems 8, 16, 32, 64.
 - Mistakes in the literature: five more errata from the literature campaign. Mimura 1965's Appendix table prints $\pi_{36}(S^{14})$ with one $\mathbb{Z}/2$ too few (resolved by his Theorem B); Oda's 1977 announcement and Yang–Wu disagree on the order of the 2-component of $\pi_{39}(S^6)$ (open until Oda 1979 is read); Yiğit's example $\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$ (Topology Appl. 2021) against the vanishing of both cells (open); Dugger–Isaksen's Table 1 of Araki–Iriye's announced groups against Guillou–Isaksen at $\pi^{C_2}_{12,6}$ (open) and a lost $\pi_7$ at $\pi^{C_2}_{13,6}$ (resolved). New reference Yiğit 2021.
+- Belmont–Isaksen, *ℝ-motivic stable stems* (J. Topol. 2022, arXiv 2001.03606v1): new reference; its ℝ-motivic groups
+  for $s-w\le11$ are not printed in the paper (they are in the authors' separate Adams charts, not on arXiv), so only the
+  one group it states outright enters: $\pi_{15,5}\cong\mathbb{Z}/32\oplus\mathbb{Z}/2$ over $\mathbb{C}$, 2-completed
+  (`belmont_isaksen_c_motivic_pi_15_5`).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
