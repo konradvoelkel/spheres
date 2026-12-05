@@ -1238,3 +1238,25 @@ Not entered from Yang–Wu: the Toda-bracket relations and the generators (Lemma
 as spans; the atlas has no compositions, and the groups of Remark 2.1 are already in A-06's tables, from the book);
 Thomeier's theorem as a family for every $k$ (quoted, not read; better entered from Thomeier itself, and for $k=1,2$ its
 cells are Toda's); the problem in §2.5 (a question, not a conjecture).
+
+## Log, 2026-12-04 (Claude, stable stems to 90: Isaksen–Wang–Xu, PNAS)
+
+Read on the rendered PDF pages of arXiv 2001.04247v1 (13 Jan 2020); journal data from the bibliography of
+Burklund–Isaksen–Xu (arXiv 2408.00987v1), DOI from the arXiv record.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Isaksen–Wang–Xu, PNAS (arXiv 2001.04247v1) | Theorem 2.1 and the paragraphs after it (p. 3) | Table 1 describes $\pi_k$ for $k\le90$; $n$ is $\mathbb{Z}/n$, $n\cdot m$ a direct sum, $n^j$ $j$ copies; each group is the direct sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic part; columns 1 and 3 give the 2-primary component | all items below |
+| IWX PNAS v1 | Table 1 (pp. 3–5) | the three columns for $k=1,\dots,90$; alternatives ("or") in rows 70, 71, 82–87, 90 | `iwx_stable_stems_20_90`; `classical_stable_pi_{51,60,62}_iwx`; the open entries `classical_stable_pi_{70,71,82,…,87,90}_iwx` |
+| IWX PNAS v1 | Section 7 (pp. 11–12) | four undetermined Adams differentials; the alternatives come in linked pairs 70/71, 82/83, 84/85, 86/87 (orders of the 2-primary $v_1$-torsion) | the open entries (statements, bounds) |
+
+Every row was read on the page images and compared, by script, with the PDF text layer (they agree; the four rows
+that wrap over two lines were checked by eye). The atlas's own checks: rows 1–19 agree with Toda's table
+(`toda_stable_stems`) after normalizing the groups; the 2-primary parts of rows 20–33, 51, 56, 60, 61 agree with the
+2-primary cells of A-01, A-02, A-06 and A-07; row 61 ($0$) agrees with `classical_stable_pi_61`.
+
+Not entered from Isaksen–Wang–Xu (PNAS): rows 1–19 (Toda's table holds them and agrees) and row 61 (in the atlas,
+agrees); Table 2 (the 2-primary $v_1$-periodic groups, quoted from Adams; they are the third column's 2-parts);
+Figure 1 (a chart); Theorem 1.1 (classical structure results already in the atlas: $\pi_k=0$ for $k<0$, $\pi_0=\mathbb{Z}$,
+finiteness); Theorem 6.1 and the description of the method (§§4–6, no values); the separate 2-primary cells for
+$34\le k\le90$ (they follow from the integral cells, which hold more).

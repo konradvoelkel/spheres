@@ -231,4 +231,564 @@ theorem iwx_stable_stems_20_21.k21 :
   sorry
 -- ATLAS-STUB-END: iwx_stable_stems_20_21.k21
 
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k22  sha256:31147dc1f9f60b39
+/-- Atlas table cell `iwx_stable_stems_20_90.k22`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k22 :
+    Nonempty (StableStem 22 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k22
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k23  sha256:13d7898ca9e93bfa
+/-- Atlas table cell `iwx_stable_stems_20_90.k23`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + Z/3 + Z/16 + Z/9 + Z/5 + Z/7 + Z/13. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k23 :
+    Nonempty (StableStem 23 ≃+ ZMod 2 × ZMod 8 × ZMod 3 × ZMod 16 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k23
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k24  sha256:80c47db3f0d5aafa
+/-- Atlas table cell `iwx_stable_stems_20_90.k24`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k24 :
+    Nonempty (StableStem 24 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k24
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k25  sha256:d7adff7a119dd99a
+/-- Atlas table cell `iwx_stable_stems_20_90.k25`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k25 :
+    Nonempty (StableStem 25 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k25
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k26  sha256:08cd486cab7cf5e0
+/-- Atlas table cell `iwx_stable_stems_20_90.k26`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k26 :
+    Nonempty (StableStem 26 ≃+ ZMod 2 × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k26
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k27  sha256:4d1747d234fc20b7
+/-- Atlas table cell `iwx_stable_stems_20_90.k27`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k27 :
+    Nonempty (StableStem 27 ≃+ ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k27
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k28  sha256:95ef0722657da275
+/-- Atlas table cell `iwx_stable_stems_20_90.k28`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k28 :
+    Nonempty (StableStem 28 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k28
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k29  sha256:aab774a445792586
+/-- Atlas table cell `iwx_stable_stems_20_90.k29`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k29 :
+    Nonempty (StableStem 29 ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k29
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k30  sha256:3ecb8b4e5ba77441
+/-- Atlas table cell `iwx_stable_stems_20_90.k30`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k30 :
+    Nonempty (StableStem 30 ≃+ ZMod 2 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k30
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k31  sha256:0dbd1cd0b3f6c50f
+/-- Atlas table cell `iwx_stable_stems_20_90.k31`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/64 + Z/3 + Z/5 + Z/17. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k31 :
+    Nonempty (StableStem 31 ≃+ (ZMod 2 × ZMod 2) × ZMod 64 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k31
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k32  sha256:090d7c3a1d68a1b5
+/-- Atlas table cell `iwx_stable_stems_20_90.k32`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k32 :
+    Nonempty (StableStem 32 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k32
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k33  sha256:704a1cf8f84db07d
+/-- Atlas table cell `iwx_stable_stems_20_90.k33`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k33 :
+    Nonempty (StableStem 33 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k33
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k34  sha256:a2d7033760fb1c3c
+/-- Atlas table cell `iwx_stable_stems_20_90.k34`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4 + (Z/2)^2 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k34 :
+    Nonempty (StableStem 34 ≃+ ZMod 4 × (ZMod 2 × ZMod 2) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k34
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k35  sha256:8852ea047ba51b07
+/-- Atlas table cell `iwx_stable_stems_20_90.k35`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k35 :
+    Nonempty (StableStem 35 ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 27 × ZMod 7 × ZMod 19) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k35
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k36  sha256:cd7809b162dfbe47
+/-- Atlas table cell `iwx_stable_stems_20_90.k36`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k36 :
+    Nonempty (StableStem 36 ≃+ ZMod 2 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k36
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k37  sha256:0b585b65a30d7c9f
+/-- Atlas table cell `iwx_stable_stems_20_90.k37`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k37 :
+    Nonempty (StableStem 37 ≃+ (ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k37
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k38  sha256:33b5c3059fc1c837
+/-- Atlas table cell `iwx_stable_stems_20_90.k38`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4 + Z/3 + Z/5. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k38 :
+    Nonempty (StableStem 38 ≃+ ZMod 2 × ZMod 4 × ZMod 3 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k38
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k39  sha256:c8b1a020365a7ba8
+/-- Atlas table cell `iwx_stable_stems_20_90.k39`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/3 + Z/16 + Z/3 + Z/25 + Z/11. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k39 :
+    Nonempty (StableStem 39 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3 × ZMod 16 × ZMod 3 × ZMod 25 × ZMod 11) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k39
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k40  sha256:d3f1f22be63dc077
+/-- Atlas table cell `iwx_stable_stems_20_90.k40`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k40 :
+    Nonempty (StableStem 40 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k40
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k41  sha256:53fd7f310bc16681
+/-- Atlas table cell `iwx_stable_stems_20_90.k41`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k41 :
+    Nonempty (StableStem 41 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k41
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k42  sha256:37c69cfa278c28af
+/-- Atlas table cell `iwx_stable_stems_20_90.k42`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k42 :
+    Nonempty (StableStem 42 ≃+ ZMod 2 × ZMod 8 × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k42
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k43  sha256:b20e2f531064289d
+/-- Atlas table cell `iwx_stable_stems_20_90.k43`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8 + Z/3 + Z/23. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k43 :
+    Nonempty (StableStem 43 ≃+ ZMod 8 × ZMod 3 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k43
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k44  sha256:9976a018efb83f6b
+/-- Atlas table cell `iwx_stable_stems_20_90.k44`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/8. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k44 :
+    Nonempty (StableStem 44 ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k44
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k45  sha256:fcbda42716d3c120
+/-- Atlas table cell `iwx_stable_stems_20_90.k45`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/16 + Z/9 + Z/5. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k45 :
+    Nonempty (StableStem 45 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16 × ZMod 9 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k45
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k46  sha256:03c7d1d1c21a4d46
+/-- Atlas table cell `iwx_stable_stems_20_90.k46`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k46 :
+    Nonempty (StableStem 46 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k46
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k47  sha256:cdd304e0348aba47
+/-- Atlas table cell `iwx_stable_stems_20_90.k47`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/3 + Z/32 + Z/9 + Z/5 + Z/7 + Z/13. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k47 :
+    Nonempty (StableStem 47 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3 × ZMod 32 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k47
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k48  sha256:48a7c58d0c47551b
+/-- Atlas table cell `iwx_stable_stems_20_90.k48`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k48 :
+    Nonempty (StableStem 48 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k48
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k49  sha256:9b413bdf527e52a8
+/-- Atlas table cell `iwx_stable_stems_20_90.k49`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k49 :
+    Nonempty (StableStem 49 ≃+ ZMod 3 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k49
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k50  sha256:03d30d8c9a2895f5
+/-- Atlas table cell `iwx_stable_stems_20_90.k50`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k50 :
+    Nonempty (StableStem 50 ≃+ (ZMod 2 × ZMod 2) × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k50
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k52  sha256:c4f5835eaa920fc9
+/-- Atlas table cell `iwx_stable_stems_20_90.k52`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k52 :
+    Nonempty (StableStem 52 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k52
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k53  sha256:e28f9656ebb5eeec
+/-- Atlas table cell `iwx_stable_stems_20_90.k53`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k53 :
+    Nonempty (StableStem 53 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k53
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k54  sha256:02f76540be3051a1
+/-- Atlas table cell `iwx_stable_stems_20_90.k54`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/4. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k54 :
+    Nonempty (StableStem 54 ≃+ ZMod 2 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k54
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k55  sha256:50c1d24e7dd7838f
+/-- Atlas table cell `iwx_stable_stems_20_90.k55`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3 + Z/16 + Z/3 + Z/5 + Z/29. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k55 :
+    Nonempty (StableStem 55 ≃+ ZMod 3 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 29) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k55
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k56  sha256:c538126aa91c07e3
+/-- Atlas table cell `iwx_stable_stems_20_90.k56`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k56 :
+    Nonempty (StableStem 56 ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k56
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k57  sha256:3cb7389639f2a232
+/-- Atlas table cell `iwx_stable_stems_20_90.k57`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k57 :
+    Nonempty (StableStem 57 ≃+ ZMod 2 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k57
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k58  sha256:eb7855da7076d659
+/-- Atlas table cell `iwx_stable_stems_20_90.k58`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k58 :
+    Nonempty (StableStem 58 ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k58
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k59  sha256:60c1d1dcc59db0cd
+/-- Atlas table cell `iwx_stable_stems_20_90.k59`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k59 :
+    Nonempty (StableStem 59 ≃+ (ZMod 2 × ZMod 2) × ZMod 8 × ZMod 9 × ZMod 7 × ZMod 11 × ZMod 31) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k59
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k63  sha256:38c2ccc2735e9e88
+/-- Atlas table cell `iwx_stable_stems_20_90.k63`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k63 :
+    Nonempty (StableStem 63 ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 128 × ZMod 3 × ZMod 5 × ZMod 17) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k63
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k64  sha256:cc12a4eeb6ba1eec
+/-- Atlas table cell `iwx_stable_stems_20_90.k64`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k64 :
+    Nonempty (StableStem 64 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k64
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k65  sha256:f9dbf6bda31a1924
+/-- Atlas table cell `iwx_stable_stems_20_90.k65`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/4 + Z/3 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k65 :
+    Nonempty (StableStem 65 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 3 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k65
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k66  sha256:46a2cc10770f4e0c
+/-- Atlas table cell `iwx_stable_stems_20_90.k66`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/8 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k66 :
+    Nonempty (StableStem 66 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k66
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k67  sha256:8e3ee169986a2450
+/-- Atlas table cell `iwx_stable_stems_20_90.k67`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k67 :
+    Nonempty (StableStem 67 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k67
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k68  sha256:c95d45e54b2d572f
+/-- Atlas table cell `iwx_stable_stems_20_90.k68`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k68 :
+    Nonempty (StableStem 68 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k68
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k69  sha256:95177aa9fe6e71fb
+/-- Atlas table cell `iwx_stable_stems_20_90.k69`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k69 :
+    Nonempty (StableStem 69 ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k69
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k72  sha256:b5a08a0fe8bbf245
+/-- Atlas table cell `iwx_stable_stems_20_90.k72`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^7 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k72 :
+    Nonempty (StableStem 72 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k72
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k73  sha256:ee018af31ca90f89
+/-- Atlas table cell `iwx_stable_stems_20_90.k73`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k73 :
+    Nonempty (StableStem 73 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k73
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k74  sha256:952446a439ff966b
+/-- Atlas table cell `iwx_stable_stems_20_90.k74`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/4)^3 + Z/3 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k74 :
+    Nonempty (StableStem 74 ≃+ (ZMod 4 × ZMod 4 × ZMod 4) × ZMod 3 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k74
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k75  sha256:e926ed4d021206ea
+/-- Atlas table cell `iwx_stable_stems_20_90.k75`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/9 + Z/8 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k75 :
+    Nonempty (StableStem 75 ≃+ ZMod 2 × ZMod 9 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k75
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k76  sha256:d1216f12044cf19f
+/-- Atlas table cell `iwx_stable_stems_20_90.k76`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^2 + Z/4 + Z/5. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k76 :
+    Nonempty (StableStem 76 ≃+ (ZMod 2 × ZMod 2) × ZMod 4 × ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k76
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k77  sha256:5a7815e9f181d734
+/-- Atlas table cell `iwx_stable_stems_20_90.k77`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k77 :
+    Nonempty (StableStem 77 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k77
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k78  sha256:9056a3975f6312bd
+/-- Atlas table cell `iwx_stable_stems_20_90.k78`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/4)^2 + Z/3. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k78 :
+    Nonempty (StableStem 78 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 4 × ZMod 4) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k78
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k79  sha256:e35c56a52dc09d7b
+/-- Atlas table cell `iwx_stable_stems_20_90.k79`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k79 :
+    Nonempty (StableStem 79 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 32 × ZMod 3 × ZMod 25 × ZMod 11 × ZMod 41) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k79
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k80  sha256:8406e9bcc720c79d
+/-- Atlas table cell `iwx_stable_stems_20_90.k80`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^8 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k80 :
+    Nonempty (StableStem 80 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k80
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k81  sha256:be172db4fefd5274
+/-- Atlas table cell `iwx_stable_stems_20_90.k81`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/4 + Z/8 + (Z/3)^2 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k81 :
+    Nonempty (StableStem 81 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × (ZMod 3 × ZMod 3) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k81
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k88  sha256:e4dfd9e3e360198d
+/-- Atlas table cell `iwx_stable_stems_20_90.k88`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/4 + Z/2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k88 :
+    Nonempty (StableStem 88 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k88
+
+-- ATLAS-STUB-BEGIN: iwx_stable_stems_20_90.k89  sha256:7d4017bb597bd9ef
+/-- Atlas table cell `iwx_stable_stems_20_90.k89`: Stable stems 20 to 90, after Isaksen–Wang–Xu.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + (Z/2)^2. See https://spheres.konradvoelkel.com/classical-stable/t/iwx_stable_stems_20_90/ -/
+theorem iwx_stable_stems_20_90.k89 :
+    Nonempty (StableStem 89 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iwx_stable_stems_20_90.k89
+
 end MotivicAtlas.ClassicalStable

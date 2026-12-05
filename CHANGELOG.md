@@ -78,6 +78,10 @@
   $\pi_{n+33}(S^n)$ for $28\le n\le35$ (new cells) and, as the read original, Oda's three extension problems
   ($n=6,7,8$) in the table of the 33-stem on low spheres; the 2-primary stable 33-stem $(\mathbb{Z}/2)^5$ (quoting
   Barratt–Mahowald–Tangora); the classical unstable display window widened to $S^{35}$.
+- Isaksen–Wang–Xu, *Stable homotopy groups of spheres* (PNAS 2020): the stable stems $\pi^s_k$ for $20\le k\le90$ in the
+  classical stable atlas, integrally (2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part); the
+  stems 51, 60 and 62 now determined (superseding the 2-primary-only entries), and the nine stems with remaining
+  alternatives (70, 71, 82–87, 90) as open entries with the alternatives as bounds.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

@@ -1138,15 +1138,13 @@ references:
     authors: [Daniel C. Isaksen, Guozhen Wang, Zhouli Xu]
     title: Stable homotopy groups of spheres
     year: 2020
-    venue: Proceedings of the National Academy of Sciences
-    volume: '117'
+    venue: Proceedings of the National Academy of Sciences of the USA
+    volume: 117 (40)
     pages: 24757–24763
     arxiv: '2001.04247'
     doi: 10.1073/pnas.2012335117
     note: >-
-      Read as arXiv v1 (January 2020); page numbers are those of that version. Table 1 lists $\pi_k$ for
-      $k\leq90$ as a sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic
-      part.
+      Read as arXiv v1 (13 Jan 2020); page numbers are those of that version. Journal data from the bibliography of Burklund–Isaksen–Xu (arXiv 2408.00987v1, reference [13]), the DOI from the arXiv record. A survey with the table of $\pi^s_k$ for $k\le90$ (Theorem 2.1, Table 1), each group as the direct sum of its 2-primary $v_1$-torsion, its odd-primary $v_1$-torsion and its $v_1$-periodic part; the computations behind it are in Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90* (IsaksenWangXu2023).
   - id: Cazanave2012
     type: article
     authors: [Christophe Cazanave]
@@ -5836,6 +5834,86 @@ tables:
       - {target: {n: 33}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
       - {target: {n: 34}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}_{2}', plain: (Z/2)^5 + Z_2}}
       - {target: {n: 35}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+  - id: iwx_stable_stems_20_90
+    atlas: classical_stable
+    title: Stable stems 20 to 90, after Isaksen–Wang–Xu
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      $\pi^s_k$ for $20\le k\le90$ as given by Isaksen, Wang and Xu (Theorem 2.1, Table 1), written as the sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic part, in that order. The cells of stems 20 and 21 are in the table `iwx_stable_stems_20_21` (same source, same values). In Table 1 an integer $n$ is $\mathbb{Z}/n$, $n\cdot m$ is $\mathbb{Z}/n\oplus\mathbb{Z}/m$ and $n^j$ is $(\mathbb{Z}/n)^j$; each group is the direct sum of the three columns. Left out here: the stems where Table 1 gives alternatives (70, 71, 82–87, 90), which are separate open entries, and the stems 51, 60, 61, 62, which have their own entries. The computations up to stem 61 summarize earlier work; from stem 62 on they are new in the authors' work.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', note: read on the rendered pages; the notation is explained on p. 3}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 2, paragraph after Theorem 2.1 (v1, p. 3)', note: 'the first and third columns are the 2-primary component, the second and third the odd-primary components'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Remaining uncertainties, Section 7 (v1, pp. 11–12)', note: 'the stems with alternatives, left out of this table'}
+      - {ref: IsaksenWangXu2023, locator: null, note: the full computation behind Table 1; not read for this table}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: each row read on the page images and compared with the PDF text layer; the 2-primary parts agree with the 2-primary cells of the atlas in stems 20–33, 51, 56 (checked by script)
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 23}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: Z/2 + Z/8 + Z/3 + Z/16 + Z/9 + Z/5 + Z/7 + Z/13}}
+      - {source: {k: 24}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {source: {k: 25}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
+      - {source: {k: 26}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: Z/2 + Z/3 + Z/2}}
+      - {source: {k: 27}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: Z/8 + Z/3}}
+      - {source: {k: 28}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 29}, value: {latex: '\mathbb{Z}/3', plain: Z/3}}
+      - {source: {k: 30}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: Z/2 + Z/3}}
+      - {source: {k: 31}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/64\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: (Z/2)^2 + Z/64 + Z/3 + Z/5 + Z/17}}
+      - {source: {k: 32}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/2', plain: (Z/2)^3 + Z/2}}
+      - {source: {k: 33}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + (Z/2)^2}}
+      - {source: {k: 34}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/2', plain: Z/4 + (Z/2)^2 + Z/2}}
+      - {source: {k: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/27\oplus\mathbb{Z}/7\oplus\mathbb{Z}/19', plain: (Z/2)^2 + Z/8 + Z/27 + Z/7 + Z/19}}
+      - {source: {k: 36}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: Z/2 + Z/3}}
+      - {source: {k: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: (Z/2)^2 + Z/3}}
+      - {source: {k: 38}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: Z/2 + Z/4 + Z/3 + Z/5}}
+      - {source: {k: 39}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: (Z/2)^5 + Z/3 + Z/16 + Z/3 + Z/25 + Z/11}}
+      - {source: {k: 40}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/2)^3 + Z/4 + Z/3 + Z/2}}
+      - {source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + (Z/2)^2}}
+      - {source: {k: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: Z/2 + Z/8 + Z/3 + Z/2}}
+      - {source: {k: 43}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: Z/8 + Z/3 + Z/23}}
+      - {source: {k: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}}
+      - {source: {k: 45}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/16\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5', plain: (Z/2)^3 + Z/16 + Z/9 + Z/5}}
+      - {source: {k: 46}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: (Z/2)^4 + Z/3}}
+      - {source: {k: 47}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/32\oplus\mathbb{Z}/9\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13', plain: (Z/2)^3 + Z/4 + Z/3 + Z/32 + Z/9 + Z/5 + Z/7 + Z/13}}
+      - {source: {k: 48}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: (Z/2)^3 + Z/4 + Z/2}}
+      - {source: {k: 49}, value: {latex: '\mathbb{Z}/3\oplus(\mathbb{Z}/2)^{2}', plain: Z/3 + (Z/2)^2}}
+      - {source: {k: 50}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/2)^2 + Z/3 + Z/2}}
+      - {source: {k: 52}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: (Z/2)^3 + Z/3}}
+      - {source: {k: 53}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {source: {k: 54}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4', plain: Z/2 + Z/4}}
+      - {source: {k: 55}, value: {latex: '\mathbb{Z}/3\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/29', plain: Z/3 + Z/16 + Z/3 + Z/5 + Z/29}}
+      - {source: {k: 56}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
+      - {source: {k: 57}, value: {latex: '\mathbb{Z}/2\oplus(\mathbb{Z}/2)^{2}', plain: Z/2 + (Z/2)^2}}
+      - {source: {k: 58}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
+      - {source: {k: 59}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/7\oplus\mathbb{Z}/11\oplus\mathbb{Z}/31', plain: (Z/2)^2 + Z/8 + Z/9 + Z/7 + Z/11 + Z/31}}
+      - {source: {k: 63}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/17', plain: (Z/2)^2 + Z/4 + Z/128 + Z/3 + Z/5 + Z/17}}
+      - {source: {k: 64}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: (Z/2)^5 + Z/4 + Z/2}}
+      - {source: {k: 65}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^7 + Z/4 + Z/3 + (Z/2)^2}}
+      - {source: {k: 66}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2', plain: (Z/2)^5 + Z/8 + Z/2}}
+      - {source: {k: 67}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: (Z/2)^3 + Z/4 + Z/8 + Z/3}}
+      - {source: {k: 68}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/3', plain: (Z/2)^3 + Z/3}}
+      - {source: {k: 69}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+      - {source: {k: 72}, value: {latex: '(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/2)^7 + Z/3 + Z/2}}
+      - {source: {k: 73}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^5 + (Z/2)^2}}
+      - {source: {k: 74}, value: {latex: '(\mathbb{Z}/4)^{3}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/4)^3 + Z/3 + Z/2}}
+      - {source: {k: 75}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: Z/2 + Z/9 + Z/8 + Z/3}}
+      - {source: {k: 76}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/5', plain: (Z/2)^2 + Z/4 + Z/5}}
+      - {source: {k: 77}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4', plain: (Z/2)^5 + Z/4}}
+      - {source: {k: 78}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/4)^{2}\oplus\mathbb{Z}/3', plain: (Z/2)^3 + (Z/4)^2 + Z/3}}
+      - {source: {k: 79}, value: {latex: '(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/32\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11\oplus\mathbb{Z}/41', plain: (Z/2)^6 + Z/4 + Z/32 + Z/3 + Z/25 + Z/11 + Z/41}}
+      - {source: {k: 80}, value: {latex: '(\mathbb{Z}/2)^{8}\oplus\mathbb{Z}/2', plain: (Z/2)^8 + Z/2}}
+      - {source: {k: 81}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + Z/4 + Z/8 + (Z/3)^2 + (Z/2)^2}}
+      - {source: {k: 88}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: (Z/2)^4 + Z/4 + Z/2}}
+      - {source: {k: 89}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + (Z/2)^2}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -7238,6 +7316,29 @@ entries:
       note: 'only the 2-primary part is stated (entry classical_stable_pi_51_two_primary); the open status is the atlas''s (odd primes not read)'
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_51_iwx
+    atlas: classical_stable
+    title: The 51-stem
+    source: {k: 51}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: Z/2 + Z/8 + Z/8 + Z/3}
+    statement: >-
+      $\pi^s_{51}\cong \mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3$ (Isaksen–Wang–Xu, Table 1: 2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part). The earlier entry from Wang–Xu (2018) has only the 2-primary part $(\mathbb{Z}/8)^2\oplus\mathbb{Z}/2$, which agrees; this entry supersedes it.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 51 (v1, p. 4)'}
+    supersedes: classical_stable_pi_51
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+    lean: {status: none}
+    added: '2026-12-04'
   - id: classical_stable_pi_51_two_primary
     atlas: classical_stable
     title: The 51-stem at the prime 2
@@ -7325,6 +7426,29 @@ entries:
       note: 'only the 2-primary part is stated (entry classical_stable_pi_60_two_primary); the open status is the atlas''s (odd primes not read)'
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_60_iwx
+    atlas: classical_stable
+    title: The 60-stem
+    source: {k: 60}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Z}/4', plain: Z/4}
+    statement: >-
+      $\pi^s_{60}\cong \mathbb{Z}/4$ (Isaksen–Wang–Xu, Table 1: 2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part). The earlier entry from Wang–Xu (2017) has only the 2-primary part $\mathbb{Z}/4$, which agrees; this entry supersedes it.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 60 (v1, p. 4)'}
+    supersedes: classical_stable_pi_60
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+    lean: {status: none}
+    added: '2026-12-04'
   - id: classical_stable_pi_60_two_primary
     atlas: classical_stable
     title: The 60-stem at the prime 2
@@ -7403,6 +7527,29 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_62_iwx
+    atlas: classical_stable
+    title: The 62-stem
+    source: {k: 62}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3', plain: (Z/2)^4 + Z/3}
+    statement: >-
+      $\pi^s_{62}\cong (\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/3$ (Isaksen–Wang–Xu, Table 1: 2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part). The earlier entry from Xu (2016) records a Kervaire invariant class $\theta_5$ of order 2 in this group, consistent with this value; this entry supersedes it.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 62 (v1, p. 4)'}
+    supersedes: classical_stable_pi_62_theta5
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+    lean: {status: none}
+    added: '2026-12-04'
   - id: classical_stable_pi_62_theta5
     atlas: classical_stable
     title: The 62-stem contains a Kervaire class of order 2
@@ -7437,6 +7584,266 @@ entries:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'that θ_5 is nonzero (it is detected by the nonzero permanent cycle h_5²) is the definition recalled on p. 1; the open status of the group is the atlas''s'
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_70_iwx
+    atlas: classical_stable
+    title: The 70-stem (2-primary part not determined)
+    source: {k: 70}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/4)^2 / (Z/2)^6 + Z/4; linked to the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024; the other two parts are 0'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{70}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 70 (v1, p. 4)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_71_iwx
+    atlas: classical_stable
+    title: The 71-stem (2-primary part not determined)
+    source: {k: 71}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + Z/4 + Z/8 / (Z/2)^5 + Z/4 + Z/8; linked to the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{71}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 2048 in π_71 with order 512 in π_70, or (2) 1024 with 256.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 71 (v1, p. 4)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_82_iwx
+    atlas: classical_stable
+    title: The 82-stem (2-primary part not determined)
+    source: {k: 82}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3\oplus\mathbb{Z}/7\oplus\mathbb{Z}/2']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + Z/8 / (Z/2)^4 + Z/8 / (Z/2)^3 + Z/4 + Z/8; linked to the neighbouring stem: (1) order 256 in π_82 with order 64 in π_83, or (2) 128 with 32; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{82}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$. The odd-primary $v_1$-torsion is $\mathbb{Z}/3\oplus\mathbb{Z}/7$ and the $v_1$-periodic part $\mathbb{Z}/2$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 256 in π_82 with order 64 in π_83, or (2) 128 with 32.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 82 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_83_iwx
+    atlas: classical_stable
+    title: The 83-stem (2-primary part not determined)
+    source: {k: 83}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/5\oplus\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^3 + Z/8 / (Z/2)^3 + Z/4; linked to the neighbouring stem: (1) order 64 in π_83 with order 256 in π_82, or (2) 32 with 128; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{83}$ only up to alternatives: $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $\mathbb{Z}/5$ and the $v_1$-periodic part $\mathbb{Z}/8\oplus\mathbb{Z}/9\oplus\mathbb{Z}/49\oplus\mathbb{Z}/43$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 64 in π_83 with order 256 in π_82, or (2) 32 with 128.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 83 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_84_iwx
+    atlas: classical_stable
+    title: The 84-stem (2-primary part not determined)
+    source: {k: 84}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['(\mathbb{Z}/3)^{2}']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^6 / (Z/2)^5 / (Z/2)^4 + Z/4; linked to the neighbouring stem: (1) order 64 in π_84 with order 1024 in π_85, or (2) 32 with 512; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{84}$ only up to alternatives: $(\mathbb{Z}/2)^{6}$ or $(\mathbb{Z}/2)^{5}$ or $(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 64 in π_84 with order 1024 in π_85, or (2) 32 with 512.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 84 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_85_iwx
+    atlas: classical_stable
+    title: The 85-stem (2-primary part not determined)
+    source: {k: 85}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['(\mathbb{Z}/3)^{2}']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + (Z/4)^2 / (Z/2)^5 + (Z/4)^2 / (Z/2)^4 + (Z/4)^3; linked to the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{85}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{3}$. The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 85 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_86_iwx
+    atlas: classical_stable
+    title: The 86-stem (2-primary part not determined)
+    source: {k: 86}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3\oplus\mathbb{Z}/5']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/8)^2 / (Z/2)^4 + (Z/8)^2 / (Z/2)^3 + Z/4 + (Z/8)^2 / (Z/2)^2 + Z/4 + (Z/8)^2; linked to the neighbouring stem: (1) order 2048 in π_86 with order 256 in π_87, or (2) 1024 with 128; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{86}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}$. The odd-primary $v_1$-torsion is $\mathbb{Z}/3\oplus\mathbb{Z}/5$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 2048 in π_86 with order 256 in π_87, or (2) 1024 with 128.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 86 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_87_iwx
+    atlas: classical_stable
+    title: The 87-stem (2-primary part not determined)
+    source: {k: 87}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23']
+        note: 'the 2-primary v1-torsion is one of (Z/2)^8 / (Z/2)^7 / (Z/2)^6 + Z/4 / (Z/2)^5 + Z/4; linked to the neighbouring stem: (1) order 256 in π_87 with order 2048 in π_86, or (2) 128 with 1024; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{87}$ only up to alternatives: $(\mathbb{Z}/2)^{8}$ or $(\mathbb{Z}/2)^{7}$ or $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$ or $(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 256 in π_87 with order 2048 in π_86, or (2) 128 with 1024.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 87 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_90_iwx
+    atlas: classical_stable
+    title: The 90-stem (2-primary part not determined)
+    source: {k: 90}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3\oplus\mathbb{Z}/2']
+        note: the 2-primary v1-torsion is one of (Z/2)^3 + Z/8 / (Z/2)^2 + Z/8; the odd-primary v1-torsion and the v1-periodic part are known direct summands
+    statement: >-
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{90}$ only up to alternatives: $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8$ or $(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8$. The odd-primary $v_1$-torsion is $\mathbb{Z}/3$ and the $v_1$-periodic part $\mathbb{Z}/2$. Section 7 does not discuss this stem.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 90 (v1, p. 5)'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 2, paragraph before Table 1 (v1, p. 3)', note: the remaining uncertainties}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
   - id: classical_stable_pi_125_nonzero

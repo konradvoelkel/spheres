@@ -22,4 +22,37 @@ theorem classical_stable_pi_61 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_61
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_51_iwx  sha256:c9b9d3ba8f666351
+/-- Atlas `classical_stable_pi_51_iwx`: The 51-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2 + Z/8 + Z/8 + Z/3. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_51_iwx/ -/
+theorem classical_stable_pi_51_iwx :
+    Nonempty (StableStem 51 ≃+ ZMod 2 × ZMod 8 × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_51_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_60_iwx  sha256:cd005c4cc741ae47
+/-- Atlas `classical_stable_pi_60_iwx`: The 60-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/4. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_60_iwx/ -/
+theorem classical_stable_pi_60_iwx :
+    Nonempty (StableStem 60 ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_60_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_62_iwx  sha256:f76bf42e80014169
+/-- Atlas `classical_stable_pi_62_iwx`: The 62-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^4 + Z/3. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_62_iwx/ -/
+theorem classical_stable_pi_62_iwx :
+    Nonempty (StableStem 62 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_62_iwx
+
 end MotivicAtlas.ClassicalStable
