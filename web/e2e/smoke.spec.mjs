@@ -98,7 +98,7 @@ test("the drawer of stem 19 explains 264, and the notes page lists the note", as
   await expect(d).toBeVisible();
   await expect(d).toContainText("Why this number?");
   await expect(d).toContainText("Why Bernoulli numbers");
-  await expect(d).not.toContainText("What it means");
+  // ("What it means" appears on stem 19 too since Ravenel's periodic families; stem 7 below checks that section)
   await d.locator("details.note > summary").first().click();               // notes open on demand
   await d.getByRole("link", { name: "All notes →" }).first().click();
   await expect(page.locator("h1")).toHaveText("Notes");
