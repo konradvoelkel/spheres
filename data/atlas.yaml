@@ -2288,6 +2288,22 @@ references:
     doi: 10.1016/0040-9383(66)90004-8
     note: >-
       Read in the journal version (received 6 July 1965) on the page images of pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$: Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$). $m(t)$ is defined on p. 22: $m(2s)$ is the denominator of $B_s/4s$, with $B_s$ the $s$-th Bernoulli number in the old indexing ($B_1=1/6$, $B_2=1/30$), i.e. of $B_{2s}/4s$ today. The proofs (§§7–12) were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+  - id: KervaireMilnor1963
+    type: article
+    authors: [Michel A. Kervaire, John W. Milnor]
+    title: 'Groups of homotopy spheres: I'
+    year: 1963
+    venue: Annals of Mathematics (2)
+    volume: '77'
+    pages: 504–537
+    doi: 10.2307/1970128
+    note: >-
+      Read in a JSTOR scan of the journal version (received 19 April 1962), on the page images of pp. 504, 512, 530 and
+      531 and in the text of pp. 505–511. Theorems 1.1, 1.2 (p. 504): homotopy $n$-spheres up to h-cobordism form an
+      abelian group $\Theta_n$, finite for $n\neq3$, with the orders for $n\le18$ announced for Part II; Theorem 4.1 and
+      the table after it (pp. 511–512): $\Theta_n/bP_{n+1}$ embeds in $\pi^s_n/\operatorname{im}J$, which is tabulated
+      for $n\le8$; the orders of $bP_{n+1}$ for odd $n\le19$ (p. 512); Corollary 7.6 and the formulas after it
+      (pp. 530–531). Part II was not read.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10189,14 +10205,13 @@ notes:
     citations:
       - {ref: IsaksenWangXu2023, locator: 'Theorem 1.5 (Kervaire–Milnor) and the values of b_k, pp. 9–10'}
       - {ref: Freed2012Bordism, locator: 'p. 8: J is surjective in stem 7'}
+      - {ref: KervaireMilnor1963, locator: 'table of the orders of bP_{n+1} (p. 512): 28, 992, 8128 for n = 7, 11, 15', note: the original source}
+      - {ref: KervaireMilnor1963, locator: 'Corollary 7.6 and the formulas (1), (2) after it (pp. 530–531): |bP_{4m}| = 2^{2m−2}(2^{2m−1} − 1) numerator(4B_m/m) for m odd', note: 'the original source of the formula (old indexing of Bernoulli numbers); that the order is exactly σ_m/8, and the exact sequence, are announced there for Part II'}
     verification:
       level: citation_checked
       by: claude
       date: '2026-12-04'
-      note: >-
-        The values 28, 992, 8128 are in IWX (p. 10) and were recomputed from ζ(−3) = 1/120, ζ(−5) = −1/252,
-        ζ(−7) = 1/240. The comparison with the image of J and |Θ_7| = 28 combine the cited statements with the
-        note zeta_values_and_j; that combination is the atlas's.
+      note: The values 28, 992, 8128 are in IWX (p. 10) and were recomputed from ζ(−3) = 1/120, ζ(−5) = −1/252, ζ(−7) = 1/240. The comparison with the image of J and |Θ_7| = 28 combine the cited statements with the note zeta_values_and_j; that combination is the atlas's. On 2026-12-04 (claude-opus-5-5) the values 28, 992, 8128 and the order formula were read in Kervaire–Milnor (pp. 512, 530–531).
   - id: bredon_landweber_coweight_zero
     kind: numerology
     title: Coweight zero, fixed points and the powers of 2
@@ -10795,6 +10810,34 @@ notes:
         statement for every element uses Serre's finiteness of the positive stems, the atlas's step; so do the examples
         $\eta^4$, $\nu^4$, which use only the degrees and Toda's groups. That Devinatz–Hopkins–Smith proved 10.1(a) is
         taken from Burklund–Hahn–Levy–Schlank's general statement; their paper was not read.
+  - id: exotic_spheres_and_coker_j
+    kind: interpretation
+    title: Exotic spheres and the cokernel of J
+    text: >-
+      Kervaire and Milnor (1963) showed that homotopy $n$-spheres up to h-cobordism form an abelian group $\Theta_n$
+      under connected sum, finite for $n\neq3$; by Smale's work, for $n\ge5$ these are the smooth structures on $S^n$.
+      Those that bound a parallelizable manifold form a subgroup $bP_{n+1}$, and the Pontryagin–Thom construction embeds
+      $\Theta_n/bP_{n+1}$ into $\pi^s_n/\operatorname{im}J$, the cokernel of the J-homomorphism. So the stable stems
+      bound the exotic spheres. Their table for $n\le8$ gives $\pi^s_n/\operatorname{im}J$ as $\mathbb{Z}/2$ for
+      $n=2,6,8$ and $0$ otherwise, and $\Theta_8/bP_9=\mathbb{Z}/2$: the first exotic sphere that the stems detect is in
+      dimension 8. In dimension 7 the group $\Theta_7=bP_8$ has order 28.
+    about:
+      - {atlas: classical_stable, source: {k: 2}}
+      - {atlas: classical_stable, source: {k: 6}}
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 8}}
+    citations:
+      - {ref: KervaireMilnor1963, locator: 'Theorems 1.1, 1.2 and the table of the orders of Θ_n (p. 504); the Remark on Smale (p. 505)'}
+      - {ref: KervaireMilnor1963, locator: 'Lemma 4.5, Theorem 4.1 and its proof (pp. 511–512): Θ_n/bP_{n+1} → Π_n/p(S^n)'}
+      - {ref: KervaireMilnor1963, locator: 'Remarks and table after the proof of Theorem 4.1 (p. 512): Π_n, Π_n/p(S^n), Θ_n/bP_{n+1} for n ≤ 8; orders of bP_{n+1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the page images of pp. 504 and 512 and in the text of pp. 505–511. $p(S^n)$ is the image of J (Remarks,
+        p. 512); "the first exotic sphere that the stems detect" reads the table ($\Theta_n/bP_{n+1}=0$ for $n\le7$); that
+        $\Theta_7=bP_8$ combines the table's $\Theta_7/bP_8=0$ with $|bP_8|=28$. The wording is the atlas's.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture

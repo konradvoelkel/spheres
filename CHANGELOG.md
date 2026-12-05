@@ -169,6 +169,8 @@
 - Adams, *On the groups $J(X)$—IV* (Topology 5, 1966), read: for the stems 91–124, where the atlas has no groups yet, the
   direct summands from the image of $J$ and the elements $\mu_k$ (21 cells with bounds, status open), with the orders
   $m(2s)$ computed from Bernoulli numbers; the same theorems agree with all 84 known integral stems below 91.
+- Kervaire–Milnor, *Groups of homotopy spheres: I* (Ann. of Math. 1963): a note relating exotic spheres to the cokernel
+  of J on the stems 2, 6, 7, 8, and the original source for the orders 28, 992, 8128 in the note on exotic spheres.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

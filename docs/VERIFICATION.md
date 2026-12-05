@@ -1863,3 +1863,20 @@ $1\le k\le90$ with integral values in the atlas (after A-01 to A-09): every one 
 Not entered from Adams: the stems $k\le90$ (the atlas has their groups or open entries; the image of $J$ is visible in
 them); the $e$-invariants and the $d$-invariant; §§2–12 (the machinery: Adams operations, the $J$-groups of spheres,
 Theorem 1.7 on maps of Moore spaces); stems $k\ge127$ (outside the display window, $k_{\max}=126$).
+
+## Log, 2026-12-04 (Claude, classical stable: Kervaire–Milnor, Groups of homotopy spheres I)
+
+Read in a JSTOR scan of the journal version (Ann. of Math. 77, 1963, received 19 April 1962): page images of pp. 504,
+512, 530 and 531, text of pp. 505–511.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kervaire–Milnor 1963 (journal) | Theorems 1.1, 1.2, table (p. 504) | $\Theta_n$ is an abelian group under connected sum, finite for $n\neq3$; orders for $n\le18$ tabulated, proofs announced for Part II | note `exotic_spheres_and_coker_j` |
+| Kervaire–Milnor 1963 | Remark (p. 505) | by Smale, for $n\ne3,4$ h-cobordism classes are diffeomorphism classes | note `exotic_spheres_and_coker_j` |
+| Kervaire–Milnor 1963 | Lemma 4.5, Theorem 4.1 and proof (pp. 511–512) | $bP_{n+1}$ is a subgroup; $\Theta_n/bP_{n+1}$ embeds in $\Pi_n/p(S^n)$ | note `exotic_spheres_and_coker_j` |
+| Kervaire–Milnor 1963 | Remarks and table after Theorem 4.1 (p. 512) | $p(S^n)$ is the image of J; for $n\le8$: $\Pi_n/p(S^n)=\mathbb{Z}/2$ for $n=2,6,8$, else 0; $\Theta_8/bP_9=\mathbb{Z}/2$; orders of $bP_{n+1}$: 28, 992, 8128 for $n=7,11,15$ | notes `exotic_spheres_and_coker_j`, `exotic_spheres_and_zeta` |
+| Kervaire–Milnor 1963 | Corollary 7.6, formulas (1), (2) (pp. 530–531) | the order formula for $bP_{4m}$ with Bernoulli numbers (old indexing); exactness announced for Part II | note `exotic_spheres_and_zeta` |
+
+Part II was not read. The consistency of the table with the atlas (stems 2, 6, 8 have a class outside im J; stem 7 is all
+im J) was checked against the atlas's values $\pi^s_2=\mathbb{Z}/2$, $\pi^s_6=\mathbb{Z}/2$,
+$\pi^s_7=\mathbb{Z}/240$, $\pi^s_8=(\mathbb{Z}/2)^2$: consistent.
