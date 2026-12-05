@@ -2849,6 +2849,11 @@ rules:
     techniques: []
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 and the first line of its proof (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in the remaining degrees, which vanishes for * < 0; "The cases * ≤ 0 are clear."'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12); Main Theorem (v2, p. 2)
+        role: confirmation
+        note: >-
+          under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: 0 for m < 0. Earlier (2019) than Bachmann–Hopkins, by another method
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
     added: '2026-12-05'
 map_rules:
@@ -5366,6 +5371,11 @@ families:
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'π_*(1_k[η⁻¹]) ≅ W for * = 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: '§2.4.6 (v4, p. 10)', note: 'π_0(1)_* ≅ K^MW_* [Mor04a, Thm 6.2.1], hence π_0(1[η⁻¹])_* ≅ W[η^±1] [Mor12, Lemma 3.10]'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12); Main Theorem (v2, p. 2)
+        role: confirmation
+        note: >-
+          under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: W(k) in stem 0. Earlier (2019) than Bachmann–Hopkins, by another method
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
     added: '2026-12-05'
   - id: bh_eta_periodic_stems_4n_minus_1
@@ -5393,6 +5403,11 @@ families:
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ coker(8n : W_(2) → W_(2)) for * = 4n − 1 > 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 1.1 and Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: the fibre sequence 1[η⁻¹]_(2) → kw_(2) → Σ⁴kw_(2); coker(8n) in degree 4n − 1'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12); Main Theorem (v2, p. 2)
+        role: confirmation
+        note: >-
+          under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: W[1/2] = 0 and W/2^ν₂(8n) = W(k) in stem 4n − 1. Earlier (2019) than Bachmann–Hopkins, by another method
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -5419,6 +5434,11 @@ families:
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* ⊕ ker(8n : W_(2) → W_(2)) for * = 4n > 0'}
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Corollary 1.3 (1) (v4, p. 3)', note: '2-locally: ker(8n) in degree 4n'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12); Main Theorem (v2, p. 2)
+        role: confirmation
+        note: >-
+          under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: W[1/2] = 0 and the 2^ν₂(8n)-torsion is all of W(k) in stem 4n. Earlier (2019) than Bachmann–Hopkins, by another method
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -5443,6 +5463,11 @@ families:
     techniques: []
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in the degrees not 0, 4n − 1, 4n'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12); Main Theorem (v2, p. 2)
+        role: confirmation
+        note: >-
+          under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: W[1/2] = 0 in stems ≡ 1, 2 (mod 4). Earlier (2019) than Bachmann–Hopkins, by another method
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
     added: '2026-12-05'
   - id: bh_eta_periodic_over_c
@@ -5468,9 +5493,22 @@ families:
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'over every field of characteristic ≠ 2; here specialized to C'}
       - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12), with k = C
+        role: confirmation
+        note: >-
+          k = C satisfies the hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞; cd C = 0, −1 a square): π_{m+nα}(η⁻¹S) ≅ W(C) for m ≥ 0, m ≡ 0, 3 (mod 4); integral, by the α₁-periodic slice spectral sequence
+      - ref: OrmsbyRondigs2020
+        locator: §1, p. 1 (v2)
+        role: confirmation
+        note: >-
+          W(C) ≅ Z/2, and "Over C" the groups are Z/2 for m ≥ 0, m ≡ 0 or 3 (mod 4), reporting Andrews–Miller and Guillou–Isaksen (the line writes π_{m+nα}S for the η-periodic sphere)
     verification:
-      level: unverified
-      note: 'the atlas''s specialization of Theorem 8.1 to W(C) = Z/2; Bachmann–Hopkins do not print the groups over C. The 2-completed computations over C (Guillou–Isaksen, Andrews–Miller) are not yet read.'
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C, and W(C) ≅ Z/2 on p. 1: they print the integral groups over C, Z/2 in these stems. Bachmann–Hopkins' Theorem 8.1 specialized to W(C) = Z/2 gives the same. The 2-completed computations over C (Guillou–Isaksen, Andrews–Miller) are not read.
     added: '2026-12-05'
   - id: bh_eta_periodic_over_c_zero
     atlas: eta_periodic
@@ -5490,9 +5528,17 @@ families:
     citations:
       - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'W[1/2] ⊗ π^s_* in these degrees'}
       - {ref: AsokFasel2014Duke, locator: 'proof of Theorem 7.5 ("W(C) = Z/2")'}
+      - ref: OrmsbyRondigs2020
+        locator: Theorem 4.8 (v2, p. 12), with k = C
+        role: confirmation
+        note: >-
+          k = C satisfies the hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞; cd C = 0, −1 a square): π_{m+nα}(η⁻¹S) = 0 for m ≡ 1, 2 (mod 4) ("otherwise"); integral
     verification:
-      level: unverified
-      note: 'the atlas''s specialization of Theorem 8.1 to W(C) = Z/2; not printed in this form'
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Ormsby–Röndigs, Theorem 4.8 read on the page image of arXiv 1906.11670v2, p. 12, with k = C: 0 in stems ≡ 1, 2 (mod 4), printed for every k meeting its hypotheses, C among them. Bachmann–Hopkins' Theorem 8.1 with W(C)[1/2] = 0 gives the same.
     added: '2026-12-05'
   - id: bh_eta_periodic_over_r_4n_minus_1
     atlas: eta_periodic

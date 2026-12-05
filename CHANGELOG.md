@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 (night) — literature packages: Ormsby–Röndigs, Culver–Quigley, Asok–Fasel (two), Asok–Fasel–Hopkins, Quigley, Ananyevskiy–Elmanto–Röndigs–Yakerson
+- Ormsby–Röndigs, *The homotopy groups of the η-periodic motivic sphere spectrum* (Pacific J. Math. 2020, arXiv
+  1906.11670v2), on the η-periodic atlas: its Theorem 4.8 ($W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$ for $\operatorname{cd}k<\infty$,
+  characteristic $\neq2$, $-1$ a sum of four squares) is cited as an earlier confirmation of Bachmann–Hopkins' families and
+  the connectivity rule; over $\mathbb{C}$ it prints the integral groups, so `bh_eta_periodic_over_c` and
+  `bh_eta_periodic_over_c_zero` are now `citation_checked`. No value, base or status changed.
+
 ## 2026-12-05 (evening) — formalizations and computational tools
 
 - What exists towards a Lean-checked atlas, and who works on it (Konrad, SPEC §13.17): a new collection `efforts` with 73 formalizations (20 in or near mathlib, 23 other Lean 4 projects, 30 in other systems: Cubical Agda, the Coq/Rocq HoTT library, UniMath, HoTT-Agda, agda-unimath, Lean 2, Isabelle, HOL Light, Mizar, Metamath, Arend, Rzk) and 22 computational tools (Ext and Adams-chart programs, lambda-algebra programs, Kenzo, GAP HAP, Sage), each with what it states or computes, where (repository, file, declarations, pull request), who, the atlas items it bears on, and the date and sources checked; 34 records are marked partly unconfirmed. 15 `formalization_targets`: atlas statements well posed with mathlib's own definitions, for formalization and autoformalization groups.

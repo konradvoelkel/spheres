@@ -2103,3 +2103,19 @@ Read as arXiv 1606.05916v1 (19 Jun 2016, PhD thesis, 187 pp., SHA-256 df0f1654�
 | Brunerie v1 | §5.4, Propositions 5.4.5–5.4.6, Corollary 5.4.7 (text only) | $\pi_{4n-1}(S^{2n})$ infinite (Hopf invariant of $[\iota_{2n},\iota_{2n}]$ is 2); the $n$ of $\pi_4(S^3)\cong\mathbb{Z}/n$ is 1 or 2, and 2 iff a map of Hopf invariant $\pm1$ exists | `serre_stem_1` (statement); not entered otherwise |
 
 Indices: Brunerie's $\pi_{n+k}(S^n)$ with $n\ge k+2$ is the atlas's $\pi_i(S^n)$ with $i<2n-1$; $n=k+1$ is $i=2n-1$.
+
+## Log, 2026-12-05 (Claude, η-periodic: Ormsby–Röndigs, the homotopy groups of the η-periodic motivic sphere spectrum, lane C)
+
+Read as arXiv 1906.11670v2 (24 Sep 2019, 15 pp.; sha256 9e2d152f…8301, the campaign's fetch) on the page images of
+pp. 1, 2, 12 and 13. Index translation (p. 1): $\pi_{m+n\alpha}\mathrm{S}=[(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n},\mathrm{S}]$,
+the atlas's $\pi_{m+n,n}$; for $\eta^{-1}\mathrm{S}$ it does not depend on $n$ and is the η-periodic atlas's $\pi_m$ (Milnor–Witt stem $m$).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Ormsby–Röndigs (arXiv 1906.11670v2) | Theorem 4.8 and proof (p. 12) | for $k$ not of characteristic 2 with $-1$ a sum of four squares, $\pi_\star\mathrm{sc}(\eta^{-1}\mathrm{S})\cong W(k)[\eta^{\pm1},\sigma,\mu]/(\sigma^2)$, $\lvert\sigma\rvert=3+4\alpha$, $\lvert\mu\rvert=4+5\alpha$; if moreover $\operatorname{cd}k<\infty$, $\mathrm{sc}(\eta^{-1}\mathrm{S})\simeq\eta^{-1}\mathrm{S}$; the proof reduces to characteristic 0 (Proposition 3.4) and uses collapse (Theorem 4.5) and convergence (Theorem 4.6) | `bh_eta_periodic_negative`, `bh_eta_periodic_stem_0`, `bh_eta_periodic_stems_4n_minus_1`, `bh_eta_periodic_stems_4n`, `bh_eta_periodic_stems_odd_only` (citation, role `confirmation`); `bh_eta_periodic_over_c`, `bh_eta_periodic_over_c_zero` (with $k=\mathbb{C}$; now `citation_checked`) |
+| Ormsby–Röndigs v2 | Main Theorem (p. 2) | the same, written out: $W(k)$ for $m\ge0$, $m\equiv0,3\pmod4$, and $0$ otherwise, for $k$ of finite cohomological dimension, characteristic $\neq2$, $-1$ a sum of four squares | the same five items |
+| Ormsby–Röndigs v2 | §1 (p. 1) | over $\mathbb{C}$, $W(\mathbb{C})\cong\mathbb{Z}/2$ in the stems $m\ge0$, $m\equiv0,3\pmod4$, reporting Andrews–Miller and Guillou–Isaksen (the line writes $\pi_{m+n\alpha}\mathrm{S}$; the paragraph is about $\eta^{-1}\mathrm{S}$) | `bh_eta_periodic_over_c` |
+
+Read but not entered: Theorem 4.7 (characteristic 0 with slice profile $\{r_k\}$: $W(k)/2^{r_k}$ in stem $4\ell-1$, ${}_{2^{r_k}}W(k)$ in
+stem $4\ell$, $k=\nu_2(4\ell)$, for $\mathrm{sc}(\eta^{-1}\mathrm{S})$), Conjecture 4.10 (profile $\{3,4,5,\dots\}$ over $\mathbb{Q}$) and the formula it
+implies (p. 13), Conjecture 4.11 ($\eta^{-1}\mathrm{S}^\wedge_2\simeq\mathrm{jw}_3$). Corollary 4.9 is already cited by `or_eta_periodic_witt`.

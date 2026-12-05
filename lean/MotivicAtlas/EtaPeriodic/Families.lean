@@ -11,9 +11,9 @@ namespace MotivicAtlas.EtaPeriodic
 
 open MotivicAtlas
 
--- ATLAS-STUB-BEGIN: bh_eta_periodic_over_c  sha256:a76407f91b242a2a
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_over_c  sha256:6cc200d5d2a13888
 /-- Atlas family `bh_eta_periodic_over_c`: Over $\mathbb{C}$, $\mathbb{Z}/2$ in stems $\equiv0,3\pmod4$.
-Status proved; verification unverified; base \mathbb{C} (requires: none).
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: Z/2. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_over_c/ -/
 theorem bh_eta_periodic_over_c (m : ℤ) (h : m ≥ 1 ∧ (m % 4 = 0 ∨ m % 4 = 3)) :
     Nonempty ((EtaPeriodicPi ℂ m).sections ≃+ ZMod 2) := by
@@ -21,9 +21,9 @@ theorem bh_eta_periodic_over_c (m : ℤ) (h : m ≥ 1 ∧ (m % 4 = 0 ∨ m % 4 =
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_over_c
 
--- ATLAS-STUB-BEGIN: bh_eta_periodic_over_c_zero  sha256:9e4f6eac87b31bd1
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_over_c_zero  sha256:05cddee9ef200c5f
 /-- Atlas family `bh_eta_periodic_over_c_zero`: Over $\mathbb{C}$, nothing in stems $\equiv1,2\pmod4$.
-Status proved; verification unverified; base \mathbb{C} (requires: none).
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_over_c_zero/ -/
 theorem bh_eta_periodic_over_c_zero (m : ℤ) (h : m ≥ 1 ∧ (m % 4 = 1 ∨ m % 4 = 2)) :
     Nonempty ((EtaPeriodicPi ℂ m).sections ≃+ Unit) := by
