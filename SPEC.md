@@ -1165,6 +1165,34 @@ the characteristic).
 
 ---
 
+### 13.17 Machine efforts: formalizations and computational tools (Konrad, 2026-12-05)
+
+Konrad, after a report on the Lean side: the end goal is the whole atlas checked in Lean; where it is really cheap,
+the atlas gives full mathlib-based proofs itself. Until then it records what exists, to coordinate rather than
+duplicate: what has landed in mathlib, who works where on what, and formal work in other proof systems (homotopy type
+theory in Coq/Rocq and Agda, Cubical Agda), which a translation to mathlib can follow. Computational tools (Ext
+programs, spectral-sequence calculators, effective homology) are recorded the same way, since much of the atlas was
+computed by machine and such programs may later be extended to give more. 𝔸¹-homotopy theory is not formalized here.
+
+- **`efforts`** (top level): one record per formalization or tool: `kind` (`formalization` | `tool`), `system`
+  (mathlib, a Lean 4 project, Lean 2/3, Coq/Rocq and its HoTT library, UniMath, HoTT-Agda, agda-unimath, Cubical Agda,
+  Isabelle, another prover; `program` for tools), `status` (in mathlib, pull request open, complete, in progress,
+  announced, abandoned; tools: available, not maintained), `what` it states or computes, `where` (URLs, with
+  declaration names), `people` as publicly credited, `about` (atlas item ids), `notions`, `translatable.to_mathlib`,
+  for tools `range`, `language`, `license`, `maintained`, `extend`; and `checked` (date, by, sources read). A record
+  states what its sources say on that date; it is never a proof of an atlas value, and a value computed by a program
+  enters the atlas only through the publication that reports it.
+- **`formalization_targets`**: atlas statements offered to formalization and autoformalization groups: well posed
+  with mathlib's own definitions (no placeholder of `Core.lean`), with `why` they are within reach, what they `need`,
+  and a rough `difficulty`.
+- **Validation**: E090 for an effort or target naming an unknown item; E014 for an unknown reference; the schema ties
+  `kind` to `system` and `status`.
+- **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
+  `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
+  systems"; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
+- **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
+  honest definition of the classical stable stems, and algebra around $GW$, $W$, $K^M$, $K^{MW}$.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

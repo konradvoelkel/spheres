@@ -949,7 +949,7 @@ def test_start_with_a_local_pdf(
     def no_network(*_: Any, **__: Any) -> bytes:
         raise AssertionError("no download for a local PDF")
 
-    monkeypatch.setattr(lit.subprocess, "run", fake_pdftotext)
+    monkeypatch.setattr(subprocess, "run", fake_pdftotext)
     monkeypatch.setattr(lit, "http_get", no_network)
     ns = argparse.Namespace(
         id=p["id"], by="t", limit=5, force=False, pdf=str(src)

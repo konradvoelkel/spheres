@@ -404,6 +404,11 @@ def m_e089(d: dict[str, Any]) -> None:
     d["tables"][0]["citations"][0]["second_hand"] = True
 
 
+def m_e090(d: dict[str, Any]) -> None:
+    # a formalization target naming no atlas item
+    d["formalization_targets"] = [{"item": "nowhere", "why": "w"}]
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [

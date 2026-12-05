@@ -62,6 +62,7 @@ CODES: dict[str, str] = {
     "E085": "map rule contradicts its cells: nonzero where a group is 0 or the map is zero, or an image in n·B of a map onto B",
     "E088": "a citation both `transcribed_from` and `second_hand`",
     "E089": "citation_checked resting on second-hand citations only",
+    "E090": "an effort or formalization target names an unknown atlas item",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",
 }

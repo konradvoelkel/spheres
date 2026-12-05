@@ -529,6 +529,50 @@ def _about_cell(
     return []
 
 
+def _efforts(A: Atlas, d: dict[str, Any]) -> list[Finding]:
+    """SPEC §13.17: efforts and formalization targets name known items (E090) and references (E014); an effort id
+    is used once (E020)."""
+    out: list[Finding] = []
+    items = {
+        str(it.get("id"))
+        for key in (*ITEM_LISTS, "map_rules", "problems", "notes")
+        for _, it in _items(d, key)
+    }
+    seen: set[str] = set()
+    for i, ef in _items(d, "efforts"):
+        P = ("efforts", i)
+        if ef.get("id") in seen:
+            out.append(
+                Finding("E020", f"duplicate id {ef.get('id')!r}", P + ("id",))
+            )
+        seen.add(str(ef.get("id")))
+        for j, it in enumerate(ef.get("about") or []):
+            if it not in items:
+                out.append(
+                    Finding(
+                        "E090", f"unknown atlas item {it!r}", P + ("about", j)
+                    )
+                )
+        if ef.get("reference") and ef["reference"] not in A.references:
+            out.append(
+                Finding(
+                    "E014",
+                    f"unknown reference {ef['reference']!r}",
+                    P + ("reference",),
+                )
+            )
+    for i, t in _items(d, "formalization_targets"):
+        if t.get("item") not in items:
+            out.append(
+                Finding(
+                    "E090",
+                    f"unknown atlas item {t.get('item')!r}",
+                    ("formalization_targets", i, "item"),
+                )
+            )
+    return out
+
+
 def _erratum(A: Atlas, er: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
     """SPEC §13.14: references known (E014), cells valid and shown (E023, E025, E030, E032), short quotations (E046),
     a disagreement between at least two sources and a resolution that names what settles it (E048)."""
@@ -727,6 +771,7 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
         out += _problem(A, pr, ("problems", i))
     for i, er in _items(d, "errata"):
         out += _erratum(A, er, ("errata", i))
+    out += _efforts(A, d)
     for i, r in _items(d, "map_rules"):
         P = ("map_rules", i)
         if r.get("map") not in A.maps:

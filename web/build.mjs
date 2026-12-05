@@ -307,7 +307,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
   target: cell ? it.target : null, source: cell ? it.source : null, base: it.base?.id, item: it.id }))}">Add information</a> ${votes(it.id)}</p>`;
 
 // ---------- page frame ----------
-const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/techniques/", "Techniques"],
+const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/tools/", "Tools"], ["/techniques/", "Techniques"],
   ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
@@ -857,6 +857,48 @@ const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
 }).join("");
 const stmtCode = (s, withDoc) => `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n  ${s.proof === "sorry" ? "sorry" : "…"}`;
 const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
+// ---------- efforts (SPEC §13.17): formalizations elsewhere and computational tools ----------
+const EFFORTS = B.efforts || [];
+const writeLater = []; // [path under the site root, contents]: files that are not pages
+const TARGETS = B.formalization_targets || [];
+const EFFORTS_BY = {};
+for (const ef of EFFORTS) for (const id of ef.about || []) (EFFORTS_BY[id] ||= []).push(ef);
+const SYSTEM_LABEL = { lean4_mathlib: "mathlib", lean4_project: "Lean 4 project", lean3: "Lean 3", lean2_hott: "Lean 2 (HoTT)",
+  coq: "Coq/Rocq", coq_hott: "Coq/Rocq HoTT library", unimath: "UniMath (Coq/Rocq)", agda_hott: "HoTT-Agda", agda_unimath: "agda-unimath",
+  cubical_agda: "Cubical Agda", isabelle: "Isabelle/HOL", other_prover: "other prover", program: "program" };
+const EFFORT_STATUS = { in_mathlib: "in mathlib", mathlib_pr_open: "pull request to mathlib open", project_in_progress: "in progress",
+  project_complete: "complete", announced: "announced", available: "available", unmaintained: "not maintained", abandoned: "abandoned" };
+const urlLabel = (u) => u.replace(/^https:\/\//, "").replace(/\/$/, "");
+const whereHtml = (ef) => ef.where.map((w) => `<a href="${esc(w.url)}">${esc(w.label || urlLabel(w.url))}</a>` +
+  (w.decls?.length ? ` <span class="legend">${w.decls.map((d) => `<code>${esc(d)}</code>`).join(", ")}</span>` : "")).join("<br>");
+const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ");
+const effortTable = (efs, tool = false) => !efs.length ? "<p>None recorded yet.</p>" :
+  `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">${tool ? "Computes" : "States"}</th>` +
+  `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th scope="col">Atlas items</th></tr></thead><tbody>${efs.map((ef) =>
+    `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>${ef.unconfirmed ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see the note.">partly unconfirmed</span>` : ""}${ef.year ? ` <span class="legend">${ef.year}</span>` : ""}</th>` +
+    `<td>${inline(ef.what, ef.id)}${ef.translatable ? `<br><span class="legend">To mathlib: ${esc(ef.translatable.to_mathlib)}${ef.translatable.note ? `, ${inline(ef.translatable.note, ef.id)}` : ""}</span>` : ""}` +
+    `${tool && ef.extend ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>` : ""}${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>` +
+    `<td>${tool ? `${ef.range ? inline(ef.range, ef.id) : ""}${ef.language ? `<br><span class="legend">${esc(ef.language)}${ef.license ? `, ${esc(ef.license)}` : ""}${ef.maintained === false ? ", not maintained" : ""}</span>` : ""}` : esc(SYSTEM_LABEL[ef.system])}</td>` +
+    `<td>${whereHtml(ef)}</td><td>${esc((ef.people || []).join(", "))}</td><td>${aboutHtml(ef)}</td></tr>`).join("")}</tbody></table></div>` +
+  `<p class="legend">Each row was checked against its sources on the date given there (${[...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ")}); what happened since may be missing. Corrections are welcome.</p>`;
+const STATUS_RANK = Object.keys(EFFORT_STATUS);
+EFFORTS.sort((a, b) => STATUS_RANK.indexOf(a.status) - STATUS_RANK.indexOf(b.status) || (b.year || 0) - (a.year || 0));
+const FORMAL = EFFORTS.filter((ef) => ef.kind === "formalization");
+const LEAN4 = FORMAL.filter((ef) => ef.system === "lean4_mathlib" || ef.system === "lean4_project");
+const OTHER_SYSTEMS = FORMAL.filter((ef) => !LEAN4.includes(ef));
+const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+// Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
+const targetRows = TARGETS.map((t) => {
+  const [, it] = kindOf(t.item);
+  return { ...t, it, stmts: LEAN_BY.statements[t.item] || [] };
+});
+const TARGETS_JSON = targetRows.map((t) => ({
+  item: t.item, title: metaText((t.it || NOTES_BY_ID[t.item])?.title || t.item), url: ORIGIN + (t.it ? itemUrl(t.item) : `/notes/#${t.item}`), status: t.it?.status,
+  verification: t.it?.verification?.level, why: t.why, needs: t.needs || [], difficulty: t.difficulty || null,
+  lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs })),
+  sources: ((t.it || NOTES_BY_ID[t.item])?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
+}));
+
 function leanSection(id, facts = "") {
   const ss = LEAN_BY.statements[id] || [], sk = LEAN_BY.skipped[id] || [];
   const out = [];
@@ -880,6 +922,8 @@ function leanSection(id, facts = "") {
     out.push(`<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
       (sk.length > 5 ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>` : `<ul>${lis}</ul>`));
   }
+  const efs = EFFORTS_BY[id] || [];
+  if (efs.length) out.push(`<p>Formalized or computed elsewhere:</p><ul>${efs.map((ef) => `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> <span class="legend">(${esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})</span></li>`).join("")}</ul>`);
   if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item without a statement.</p>`;
   return `${out.join("\n")}<p class="legend">Generated from the data by <code>scripts/sync_lean_stubs.py</code> and type-checked by <code>lake build</code>; ` +
     `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while it depends on a placeholder or on <code>sorry</code>.</p>`;
@@ -1086,6 +1130,14 @@ page("/lean/", {
     const sm = atlasSummary(LN, aid);
     return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
   }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
+<h2 id="mathlib">In mathlib and on the way</h2>
+<p>What mathlib and other Lean 4 projects already have that bears on the atlas, and who works on what: recorded so that work can be coordinated, not duplicated. The end goal is every statement of the atlas checked in Lean.</p>
+${effortTable(LEAN4)}
+<h2 id="targets">Targets for autoformalization</h2>
+<p>Statements of the atlas that are well posed with mathlib's own definitions (no placeholder) and plausibly within reach: for formalization and autoformalization groups looking for honest targets with a literature source. The same list as JSON, with the Lean statements and the sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>
+${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th><th scope="col">Difficulty</th></tr></thead><tbody>${targetRows.map((t) =>
+  `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
+  `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td><td>${esc(t.difficulty || "")}</td></tr>`).join("")}</tbody></table></div>`}
 <h2 id="placeholders">What mathlib would need</h2>
 <p>Each placeholder is an <code>axiom</code> in <code>lean/MotivicAtlas/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
@@ -1110,7 +1162,18 @@ ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summ
 <dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
 <dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry, proved modulo placeholders, or proved. ${LN.audited
     ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")}.`
-    : "This build has no audit; the proof states above are read from the files."}</dd></dl>`,
+    : "This build has no audit; the proof states above are read from the files."}</dd></dl>
+<h2 id="other-systems">Other proof systems</h2>
+<p>Homotopy groups of spheres have also been formalized synthetically, in homotopy type theory (Coq/Rocq, Agda, Cubical Agda), and elsewhere. These proofs do not port to mathlib directly, but they are worked-out formal arguments that a translation can follow.</p>
+${effortTable(OTHER_SYSTEMS)}`,
+});
+writeLater.push(["lean/targets.json", JSON.stringify({ generated: B.version, targets: TARGETS_JSON }, null, 1)]);
+
+// ---------- computational tools ----------
+page("/tools/", {
+  title: "Computational tools", description: "Programs that compute Ext groups, spectral sequences and homotopy groups: what they compute, how far they got, where they are, which atlas values came from them.",
+  body: `<h1>Computational tools</h1><p class="lede">Much of what is known about the stems was computed by machine: minimal resolutions and Ext groups, Adams differentials, effective homology. These are the programs, what they reached, where to find them, and which items of the atlas rest on them. A value computed by a program enters the atlas only through the publication that reports it.</p>
+${effortTable(TOOLS, true)}`,
 });
 
 // ---------- techniques, references ----------
@@ -1296,6 +1359,10 @@ for (const [path, html] of pages) {
 }
 page("/404/", { title: "Not found", description: "Page not found.", canonical: null, noindex: true, body: `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a href="/refs/">references</a>.</p>`, narrow: true });
 writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
+for (const [path, text] of writeLater) {
+  mkdirSync(dirname(join(OUT, path)), { recursive: true });
+  writeFileSync(join(OUT, path), text);
+}
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
