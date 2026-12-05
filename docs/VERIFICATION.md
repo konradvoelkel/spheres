@@ -1801,3 +1801,15 @@ Read in a JSTOR scan of the journal version (Amer. J. Math. 106, 1984), §10 (pp
 
 Not entered: §§1–9 (Bousfield classes, $E(n)$-localization, the Boolean algebra; no cells) and the conjectures other than
 10.1 and 10.5 (no cells; listed in the open-problems proposal of A-55's notes).
+
+## Log, 2026-12-04 (Claude, classical stable: Burklund–Hahn–Levy–Schlank, the telescope conjecture)
+
+Read in arXiv 2310.17459v1 (26 Oct 2023), pp. 1–4, on the rendered text; reference list pp. 98–100.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BHLS (arXiv 2310.17459v1) | Introduction (p. 3) | Ravenel's conjectures [Rav84] mostly proved by Devinatz–Hopkins–Smith [DHS88] and Hopkins–Smith [HS98]; the telescope conjecture remained; for height 1 proved by Mahowald at $p=2$ ([Mah81] = bo-resolutions) and Miller for $p>2$ | note `telescope_conjecture`; note `nilpotence` (A-56) |
+| BHLS | Theorem A (p. 3) | every prime $p$, $n+1\ge2$: $L_{T(n+1)}K(BP\langle n\rangle^{hp^k\mathbb{Z}})$ is not $K(n+1)$-local; so $\mathrm{Sp}_{K(n+1)}\neq\mathrm{Sp}_{T(n+1)}$ | note `telescope_conjecture` |
+
+Not entered: Theorems B–E (cyclotomic asymptotic constancy, $T(2)$-local K-theory of $K(1)$-local Galois extensions; not
+groups of spheres). The Clay Research Award mentioned in a seed was not checked and is not entered.

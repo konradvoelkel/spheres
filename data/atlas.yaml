@@ -2213,6 +2213,17 @@ references:
       10.1(a), p. 401), 10.2 realizability, 10.4 class invariance, 10.5 telescope (p. 404), 10.6 smashing, 10.7
       localization, 10.8 Boolean algebra; Theorem 10.12 (p. 409) proves 10.1(c), 10.5, 10.6 and 10.7 for $n=1$; summary
       on pp. 410–411.
+  - id: BurklundHahnLevySchlank2023
+    type: preprint
+    authors: [Robert Burklund, Jeremy Hahn, Ishan Levy, Tomer M. Schlank]
+    title: K-theoretic counterexamples to Ravenel's telescope conjecture
+    year: 2023
+    arxiv: '2310.17459'
+    note: >-
+      Read as arXiv v1 (26 Oct 2023), the only version on arXiv on 2026-12-04; page numbers are those of that version.
+      Only the introduction (pp. 1–4) was read. arXiv lists no journal reference; a published version was not checked.
+      The paper writes the height as $n+1$; Theorem A (p. 3): for every prime and every height $n+1\ge2$, the
+      $K(n+1)$-local and $T(n+1)$-local categories of spectra differ.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10616,10 +10627,12 @@ notes:
     text: >-
       Ravenel (1984) proposed to read the stable stems at a prime $p$ by periodicity: at height $n$ live the families
       that repeat under a $v_n$-self-map of a finite complex. At $p=2$ the $v_1$-periodic classes are the image of J and
-      its relatives, those Mahowald's bo-resolution sees in filtrations 0 and 1. Among Ravenel's conjectures, the
-      telescope conjecture (10.5) says that inverting such a self-map gives a spectrum with the same Bousfield class as
-      Morava K-theory $K(n)$, so that the $v_n$-periodic part of the stems could be computed $K(n)$-locally. Ravenel
-      proved it for $n=1$.
+      its relatives, those Mahowald's bo-resolution sees in filtrations 0 and 1. Ravenel's telescope conjecture (10.5)
+      says that inverting such a self-map gives the same localization as Morava K-theory $K(n)$, so that the
+      $v_n$-periodic part of the stems could be computed $K(n)$-locally. It holds at height 1 (Ravenel; Mahowald at
+      $p=2$, Miller at odd primes). Most of Ravenel's other conjectures were proved by Devinatz, Hopkins and Smith. In
+      2023 Burklund, Hahn, Levy and Schlank disproved the telescope conjecture at every prime and every height $n\ge2$,
+      using algebraic K-theory.
     about:
       - {atlas: classical_stable, source: {k: 3}}
       - {atlas: classical_stable, source: {k: 7}}
@@ -10631,14 +10644,88 @@ notes:
       - {ref: Ravenel1984, locator: 'Theorem 10.12 and its proof (p. 409): true for n = 1'}
       - {ref: Mahowald1981bo, locator: 'Theorem 1.1 (pp. 365–366) and Theorem 6.3 (p. 382): the v₁-periodic classes at p = 2'}
       - {ref: Mahowald1982, locator: 'Theorem 8.3 and the paragraph after it (p. 109): this v₁-periodic homotopy is the image of J'}
+      - {ref: BurklundHahnLevySchlank2023, locator: 'Introduction (v1, p. 3): height 1 by Mahowald (p = 2) and Miller (p > 2); Ravenel''s conjectures mostly proved by Devinatz–Hopkins–Smith'}
+      - {ref: BurklundHahnLevySchlank2023, locator: 'Theorem A (v1, p. 3): Sp_{K(n+1)} ≠ Sp_{T(n+1)} for every prime and n + 1 ≥ 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Read on the page images of Ravenel pp. 401, 404, 409 and of Mahowald pp. 365–366, and in the text of Mahowald §6.
-        "The image of J and its relatives" summarizes Mahowald's bo-resolutions, Theorem 1.1, with "The image of J in the EHP
-        sequence", Theorem 8.3 (read on the page image of p. 109). The wording is the atlas's.
+        Read on the page images of Ravenel pp. 401, 404, 409, of Mahowald (1981) pp. 365–366 and (1982) p. 109, and in
+        arXiv 2310.17459v1, pp. 1–4. Miller's and Devinatz–Hopkins–Smith's papers were not read; their parts are as
+        Burklund–Hahn–Levy–Schlank state them. The wording is the atlas's.
+problems:
+  - id: ravenel_telescope_conjecture
+    title: Ravenel's telescope conjecture
+    status: refuted
+    statement: >-
+      For a finite $p$-local complex of type $n$ and a $v_n$-self-map $g$, the telescope $g^{-1}X$ has the Bousfield class
+      of $K(n)$; equivalently the $T(n)$-local and $K(n)$-local categories agree. True for $n=1$; false at every prime for
+      every height $n\ge2$.
+    history:
+      - {date: 1984, event: stated (10.5), ref: Ravenel1984, locator: '10.5 (p. 404)'}
+      - {date: 1984, event: 'true for n = 1', ref: Ravenel1984, locator: 'Theorem 10.12 (p. 409)'}
+      - {date: 2023, event: 'false for every prime and every n ≥ 2', ref: BurklundHahnLevySchlank2023, locator: 'Theorem A (v1, p. 3)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Every step read at its locator (Ravenel 1984 for A-54, Burklund–Hahn–Levy–Schlank for A-55; docs/VERIFICATION.md). The note `telescope_conjecture` tells the same story on cells; this item gives it a status and dates.
+    added: '2026-12-04'
+  - id: nilpotence_ravenel
+    title: Ravenel's nilpotence conjecture
+    status: proved
+    statement: >-
+      A self-map of a finite spectrum that induces zero in complex cobordism is nilpotent (Ravenel's 10.1(a), with the
+      companion statements (b), (c)). Proved by Devinatz, Hopkins and Smith.
+    history:
+      - {date: 1984, event: stated (10.1), ref: Ravenel1984, locator: '10.1 (p. 400)'}
+      - {date: 1988, event: 'proved by Devinatz–Hopkins–Smith', ref: BurklundHahnLevySchlank2023, locator: 'Introduction (v1, p. 3)', second_hand: true}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Ravenel's 10.1 read for A-54; the proof by Devinatz–Hopkins–Smith is known only from Burklund–Hahn–Levy–Schlank's introduction (second hand, the original not read).
+    added: '2026-12-04'
+  - id: kervaire_invariant_problem
+    title: The Kervaire invariant one problem
+    status: proved
+    statement: >-
+      In which dimensions do framed manifolds of Kervaire invariant one exist? Browder reduced the question to the
+      dimensions $2^{j+1}-2$ and the survival of $h_j^2$ in the Adams spectral sequence; they exist exactly in dimensions
+      2, 6, 14, 30, 62 and 126.
+    history:
+      - {date: 1969, event: 'reduced to dimensions 2^{j+1} − 2 and the survival of h_j²', ref: Browder1969, locator: 'Theorem 7.1 (p. 178)'}
+      - {date: 2024, event: 'dimension 126 exists; so exactly 2, 6, 14, 30, 62, 126', ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
+      - {date: 2024, event: 'still open: a θ_6 of order 2; a θ_5 with θ_5² = 0', ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)'}
+    about: [{atlas: classical_stable, source: {k: 126}}]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Browder read for A-50, Lin–Wang–Xu for A-04 (docs/VERIFICATION.md). The exclusion of dimensions 254 and higher (Hill–Hopkins–Ravenel) is in the note `kervaire_invariant_one`, not a step here.
+    added: '2026-12-04'
+  - id: mahowald_v1_exponent
+    title: Mahowald's v₁-exponent conjecture for odd spheres
+    status: open
+    statement: >-
+      The homotopy of the fiber $S^{2l+1}\{h_0,v_1\}$ (Mahowald's notation) is annihilated by $v_1^{k(l)}$ for some
+      $k(l)$; Mahowald knew no bound even for $S^3$. He states two companion conjectures in the same section.
+    history:
+      - {date: 1982, event: 'stated (§9, Conjecture 1); also Conjectures 2 and 3', ref: Mahowald1982, locator: '§9, pp. 109–110'}
+    about: [atlas: classical_unstable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Mahowald 1982, §9 read for A-52. Its present status was not checked against later literature: `open` is the state the source gives.
+    added: '2026-12-04'
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

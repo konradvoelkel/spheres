@@ -160,6 +160,8 @@
   for $n\equiv3,5\pmod 8$, $n>3$, $k\ge n$; the technique "EHP sequence".
 - Ravenel, *Localization with respect to certain periodic homology theories* (Amer. J. Math. 1984): the original statement
   of the telescope and nilpotence conjectures, in a note on periodic families on the image-of-J stems.
+- Burklund–Hahn–Levy–Schlank, *K-theoretic counterexamples to Ravenel's telescope conjecture* (arXiv 2023): the
+  refutation at every prime and every height $\ge2$, added to the note on periodic families and the telescope conjecture; and the first four problems with a history on /open/: Ravenel's telescope and nilpotence conjectures, the Kervaire invariant one problem and Mahowald's $v_1$-exponent conjecture.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
