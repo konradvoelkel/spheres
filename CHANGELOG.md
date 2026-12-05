@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
+- Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the
+  rational homotopy of a connected homotopy-associative H-space as the Lie algebra (Samelson product) whose universal
+  enveloping algebra is its rational homology (Appendix, p. 263); background for the rational groups of spheres via
+  $\Omega S^{n+1}$. No cells.
+
 ## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
 
 - 15 new `efforts` records (SPEC §13.17) from the sources of the Xena post of 2026-10-16 ("How to formalize all of

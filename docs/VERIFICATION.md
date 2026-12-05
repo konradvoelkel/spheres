@@ -2228,3 +2228,20 @@ $\pi_{s+w,w}$, Milnor–Witt stem $m=s$ (paper's $s$), weight $w$.
 Read but not entered: Lemma A.1 (torsion of the Witt group, cited from EKM), the remark on $\nu$ (p. 2, finding f2; agrees
 with the atlas's $\mathbb{Z}/24$ at $\pi_{3,2}$, a remark without proof). The range "0 < s, w ∈ N" is ambiguous about $w=0$;
 the note states $w\ge1$, the narrower reading.
+
+## Log, 2026-12-05 (Claude, classical unstable: Milnor–Moore, rational homotopy of H-spaces; technique only)
+
+Read in Konrad's local library file `milnor-moore65 - On the structure of hopf algebras.pdf` (55 pp., SHA-256
+1b938a561d31bd5c…), the JSTOR scan of the journal version: Annals of Mathematics, Second Series, Vol. 81, No. 2
+(Mar. 1965), pp. 211–264, stable URL jstor.org/stable/1970615; received June 27, 1963 (p. 264). Page images of pp. 211,
+234, 244, 262, 263, 264; other pages only in the extracted text (to locate 4.18 and 5.18).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Milnor–Moore (Annals 81, JSTOR scan) | p. 211, introduction | the eight sections; §5: in characteristic 0 graded Lie algebras correspond to primitively generated Hopf algebras; an appendix on characteristic-0 homology of H-spaces | reference note |
+| Milnor–Moore | Corollary 4.18 (p. 234) | for a connected quasi Hopf algebra over a field of characteristic 0, the comultiplication is commutative and associative iff $P(A)\to Q(A)$ is onto | technique `milnor_moore` (citation 2) |
+| Milnor–Moore | Theorem 5.18 (p. 244) | in characteristic 0, $PU$ is the identity of graded Lie algebras and $UP$ the identity of primitively generated Hopf algebras | technique `milnor_moore` (summary, sentence 1) |
+| Milnor–Moore | Appendix (pp. 262–263) and its Theorem (p. 263) | for a connected homotopy-associative H-space $G$ with unit, $H_*(G;K)=U(P(H_*(G;K)))$; the Samelson product on $\pi_*(G)\otimes K$ satisfies (1)–(3), the Hurewicz map is a Lie map; its image is exactly the primitives (Cartan–Serre); hence $U(\pi_*(G)\otimes K)\to H_*(G;K)$ is an isomorphism of Hopf algebras; topological groups qualify | technique `milnor_moore` (summary, sentence 2); reference note |
+
+The atlas's step: $\Omega S^{n+1}$ ($n\ge1$) is a pathwise connected homotopy-associative H-space with unit and
+$\pi_q(\Omega S^{n+1})=\pi_{q+1}(S^{n+1})$; said so in the technique's verification note. The paper does not mention spheres.
