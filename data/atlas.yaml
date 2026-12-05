@@ -2864,6 +2864,21 @@ references:
       involution whose fixed set has codimension $r$; the doubly stable group $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ has forgetful
       map to $\pi_n$ and fixed point map to $\pi_{n-k}$, so it is the atlas's $\pi^{C_2}_{s,w}$ with $s=n$, $w=k$
       (Araki–Iriye and Landweber write it $\pi^S_{k,n-k}$). Bredon writes $Z_m$ for $\mathbb{Z}/m$.
+  - id: GheorgheIsaksen2016
+    type: article
+    authors: [Bogdan Gheorghe, Daniel C. Isaksen]
+    title: The structure of motivic homotopy groups
+    year: 2016
+    venue: Boletín de la Sociedad Matemática Mexicana
+    pages: 1–9
+    arxiv: '1505.01476'
+    note: >-
+      Read as arXiv v1 (6 May 2015, the only version) on the page images of pp. 1–7. Venue, year and pages as cited by
+      Gheorghe–Isaksen–Krause–Ricka (arXiv 1810.11050v1, [GI16]) and Isaksen (arXiv 1701.04877v1, [GI16]): the online
+      version; the volume of the printed issue was not checked. The stable groups $\pi_{s,w}$ of the 2-completed
+      motivic sphere over $\mathbb{C}$ ($s$ the stem, $w$ the weight, $\tau\in\pi_{0,-1}$, $\eta\in\pi_{1,1}$: the
+      atlas's indexing) fall into four regions: vanishing, $\tau$-local (the classical stems), $\eta$-local, and one not
+      understood.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3308,6 +3323,38 @@ rules:
           under narrower hypotheses (char k ≠ 2, −1 a sum of four squares, cd k < ∞): π_{m+nα}(η⁻¹S) ≅ W(k) for m ≥ 0, m ≡ 0, 3 (mod 4), and 0 otherwise, as a ring W(k)[η^±1, σ, μ]/(σ²), |σ| = 3+4α, |μ| = 4+5α; the groups over k, by the α₁-periodic slice spectral sequence. For such k, W(k) is 2-primary torsion killed by 8 (level ≤ 4; standard, not read here), so Theorem 8.1 gives the same: 0 for m < 0. Earlier (2019) than Bachmann–Hopkins, by another method
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-05'}
     added: '2026-12-05'
+  - id: gheorghe_isaksen_negative_stems
+    atlas: motivic_stable
+    title: No homotopy in negative stems over $\mathbb{C}$, after 2-completion
+    kind: vanishing
+    where: s < 0
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      The groups $\pi_{s,w}$ of the 2-completed motivic sphere over $\mathbb{C}$ vanish for $s<0$, whatever the
+      weight. The other half of the theorem, $\pi_{s,w}=0$ for $w>s$, is Morel's connectivity, which the atlas holds
+      integrally over every perfect field (`motivic_stable_vanishing`). The bound is sharp: $\tau^k\neq0$ in
+      $\pi_{0,-k}$. Integrally the groups with $s<0\leq m$ need not vanish ($\pi_{-1,-1}(\mathbb{1}_{\mathbb{C}})=K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$,
+      a divisible group).
+    sketch: >-
+      The motivic May $E_1$-page is a polynomial algebra over $\mathbb{F}_2[\tau]$ on generators $h_{ij}$ in
+      non-negative stems, so the May and hence the motivic Adams $E_2$-page vanish in negative stems, and with them
+      the homotopy of the 2-completed sphere, to which the motivic Adams spectral sequence converges.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.2 and its proof (v1, p. 5)', note: 'π_{s,w} = 0 if w > s or s < 0, for the 2-completed sphere over C (p. 1)'}
+      - {ref: GheorgheIsaksen2016, locator: 'Remark 4.3 (v1, p. 5)', note: 'sharp: τ^k on the line s = 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page image of arXiv 1505.01476v1, p. 5; the proof of the case $s<0$ is one sentence ("a similar
+        argument"). The example $\pi_{-1,-1}=\mathbb{C}^\times$ and its 2-completion are the atlas's, not the paper's.
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2, note: 'the groups of the 2-completed motivic sphere over $\mathbb{C}$ (Gheorghe–Isaksen, p. 1)'}
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -4043,6 +4090,86 @@ map_rules:
         $\pi_{13}(S^7)=\pi_{14}(S^8)=\mathbb{Z}/2$. The book attributes the splitting to no one; the original source is
         not recorded.
     added: '2026-12-05'
+  - id: gheorghe_isaksen_tau_local_betti
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 2-completion
+    map: complex_stable
+    where: (s > 0 and 2*w <= s + 2) or (s == 0 and w <= 0)
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For the 2-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
+      $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$, and in
+      this region Betti realization $\pi_{s,w}\to\pi^s_s$ is an isomorphism onto the 2-completed classical stem. In
+      particular it is one for every $s\geq0$ and $w\leq0$; at $w=0$ Levine's integral isomorphism
+      (`levine_betti_weight_zero`) holds without completion. The slope is sharp: the classes detected by $P^kh_1^4$
+      in degrees $(8k+4,4k+4)$ lie on $w=\frac12s+2$ and are killed by $\tau$. The paper says the results extend to
+      every algebraically closed field of characteristic $0$, without a proof there; the rule is entered over
+      $\mathbb{C}$ only.
+    sketch: >-
+      By Proposition 3.1 (Isaksen) $\pi_{s,w}(C\tau)$ is the classical Adams–Novikov $E_2^{s,2w-s}$, which vanishes for
+      $2w-s\leq0$ except $\pi_{0,0}(C\tau)=\mathbb{Z}_2$ (Corollary 3.2); the long exact sequence of
+      $S^{0,-1}\xrightarrow{\tau}S^{0,0}\to C\tau$ then makes $\tau$ an isomorphism for $w\leq\frac12s+1$. Since the
+      region is closed under lowering $w$, each $\pi_{s,w}$ there is its own $\tau$-localization, and Betti
+      realization induces $\tau$-localization on homotopy (Isaksen, Stable stems, Proposition 3.0.2). For $s=0$,
+      $\pi_{0,*}=\mathbb{Z}_2[\tau]$.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: adams_novikov_spectral_sequence, role: contributory}
+    citations:
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.5 and its proof (v1, p. 6)', note: 'τ: π_{s,w} → π_{s,w−1} iso if w ≤ s/2 + 1 and s > 0, or w ≤ 0 and s = 0; π_{s,w} ≅ π_s there, via realization (last line of the proof)'}
+      - {ref: GheorgheIsaksen2016, locator: 'Section 1, The τ-local region (v1, p. 2)', note: 'each π_{s,w} in the region is isomorphic to its τ-localization, the classical (2-completed) π_s'}
+      - {ref: GheorgheIsaksen2016, locator: 'Example 4.6 (v1, p. 6)', note: 'P^k h_1^4 in degrees (4,4,4) + k(8,4,4), on w = s/2 + 2, annihilated by τ: the slope is sharp'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 1505.01476v1, pp. 1–7. The paper's $\pi_{s,w}$ ($s$ stem, $w$ weight, $\tau$ in
+        degree $(0,-1)$) is the atlas's. The theorem says "isomorphic to the classical group"; that the isomorphism is
+        Betti realization is the atlas's reading of the proof's last sentence (realization induces $\tau$-localization)
+        together with the region being closed under $w\mapsto w-1$. The classical side is the 2-completed stem (p. 2).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
+  - id: gheorghe_isaksen_eta_local
+    title: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 2-completion
+    map: eta_periodization
+    where: 5*w > 3*s + 5
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For the 2-completed motivic sphere over $\mathbb{C}$, multiplication by $\eta$, $\pi_{s,w}\to\pi_{s+1,w+1}$, is an
+      isomorphism if $w>\frac35s+1$. The region is closed under $(s,w)\mapsto(s+1,w+1)$, so there each $\pi_{s,w}$ is
+      its own $\eta$-localization: the map to $\pi_{s-w}(\mathbb{1}[\eta^{-1}])$ is an isomorphism after 2-completion,
+      and the groups with $\frac35s+1<w\leq s$ are those of $\mathbb{F}_2[\eta^{\pm1},\sigma,\mu_9]/\sigma^2$ ($\mathbb{Z}/2$ in
+      Milnor–Witt stems $m\equiv0,3\pmod4$, $m\geq0$, else $0$); above $w=s$ both sides vanish. Both bounds are sharp:
+      $\eta^k$ lies on $w=s$, and the $w_1$-periodic classes detected by $h_2^3g^k$, on $w=\frac35s+\frac35$, are killed
+      by $\eta$.
+    sketch: >-
+      A nonzero element of the motivic Adams–Novikov $E_2$-page has $s+f-2w\geq0$ (Proposition 2.1), so $w>\frac35s+1$
+      forces $s<5f-10$, where the $E_2$-page agrees with its $\alpha_1$-localization (Andrews–Miller, Proposition 2.3);
+      the survivors are $\eta$-local.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.8 and its proof (v1, p. 6)', note: 'η: π_{s,w} → π_{s+1,w+1} iso if w > 3s/5 + 1'}
+      - {ref: GheorgheIsaksen2016, locator: 'Section 1, The η-local region (v1, pp. 2–3); Remark 4.10 (v1, p. 6)', note: 'every element of π_{s,w} is η-local for 3s/5 + 1 < w ≤ s; every group there is known'}
+      - {ref: GheorgheIsaksen2016, locator: 'Proposition 2.4(3) (v1, p. 4)', note: 'π_{*,*}S^{0,0}[η^{-1}] ≅ F_2[η^{±1}, σ, μ_9]/σ², quoting Andrews–Miller'}
+      - {ref: GheorgheIsaksen2016, locator: 'Example 4.11 (v1, p. 7)', note: 'h_2^3 g^k in degrees (9,3,6) + k(20,4,12), on w = 3s/5 + 3/5, killed by η: the slope is sharp; η^k on w = s'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images of arXiv 1505.01476v1, pp. 2–7; the slope is $\frac35$ on the page (the text layer has
+        "53"). The paper states the $\eta$-multiplication; that the region is closed under $(s,w)\mapsto(s+1,w+1)$, so
+        that $\pi_{s,w}$ maps isomorphically to its $\eta$-localization, is the atlas's step (p. 3 of the paper says
+        the elements there are $\eta$-local). So is the identification of the paper's $\eta$-localized 2-completed
+        sphere with the 2-completion of $\mathbb{1}[\eta^{-1}]$ (they agree mod 2, and by Proposition 2.4(3) the former
+        has finite 2-torsion homotopy groups, so it is 2-complete).
+    added: '2026-12-05'
+    localization: {kind: completion, at: 2}
 families:
   - id: etale_s1_aspherical
     atlas: etale

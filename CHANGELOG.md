@@ -57,6 +57,7 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   7.0, 4.8, 4.2, 5.2), for the cells $\pi^{C_2}_{n,n}$, $1\le n\le7$, and for the note `bredon_landweber_coweight_zero`; the problem
   `bredon_fixed_point_image_conjecture` (stated 1967, proved by Landweber 1969). At $(8,8)$ a cell note sets Bredon's printed kernel
   $Z_{16}$ against Araki–Iriye's $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$.
+- Gheorghe–Isaksen, *The structure of motivic homotopy groups* (Bol. Soc. Mat. Mex., arXiv 1505.01476v1), over ℂ and after 2-completion: complex realization is an isomorphism on the whole τ-local region $w\leq\frac12s+1$ (map rule `gheorghe_isaksen_tau_local_betti`; it fills the motivic stable grid over ℂ with the 2-complete classical stems: 175 open cells in the old window, and the window widens to $m\leq64$), inverting η changes nothing above $w=\frac35s+1$ (map rule `gheorghe_isaksen_eta_local`, the first on η-periodization), and there is no homotopy in negative stems (vanishing rule `gheorghe_isaksen_negative_stems`).
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the
