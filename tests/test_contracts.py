@@ -25,7 +25,9 @@ VOC = ATLAS.voc
 FAST = settings(
     max_examples=150,
     deadline=None,
-    suppress_health_check=[HealthCheck.too_slow],
+    # filter_too_much: `cells` keeps only valid cells, and for motivic_unstable most random tuples are invalid;
+    # the health check failed one pre-push run in about ten (2026-12-06), the property itself never did
+    suppress_health_check=[HealthCheck.too_slow, HealthCheck.filter_too_much],
 )
 
 
