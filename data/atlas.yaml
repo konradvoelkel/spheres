@@ -1670,6 +1670,16 @@ references:
       Read as arXiv v1 (22 Oct 2014), the only version; page numbers are those of that version. Journal data and DOI
       from the arXiv record. $\theta_n\in\pi^s_{2^{n+1}-2}$ denotes a class detected by $h_n^2$ in the Adams spectral
       sequence at the prime 2.
+  - id: LinWangXu2024
+    type: preprint
+    authors: [Weinan Lin, Guozhen Wang, Zhouli Xu]
+    title: On the last Kervaire invariant problem
+    year: 2024
+    arxiv: '2412.10879'
+    note: >-
+      Read as arXiv v2 (22 Feb 2025); page numbers are those of that version. arXiv lists no journal reference and a
+      published version was not checked. Uses the Adams spectral sequence at the prime 2; $\theta_j\in\pi_{2^{j+1}-2}$
+      denotes a class detected by $h_j^2$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6664,6 +6674,44 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_126_theta6
+    atlas: classical_stable
+    title: The 126-stem contains a Kervaire invariant class
+    source: {k: 126}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {note: 'contains a nonzero class θ_6 detected by h_6²; whether some θ_6 has order 2 is open (Question 1.6)'}
+    statement: >-
+      The element $h_6^2$ survives the Adams spectral sequence, so $\pi^s_{126}$ contains a nonzero Kervaire invariant
+      class $\theta_6$, and framed manifolds of Kervaire invariant one exist in dimension 126. With the earlier results
+      of Browder, Mahowald–Tangora, Barratt–Jones–Mahowald and Hill–Hopkins–Ravenel, such manifolds exist exactly in
+      dimensions 2, 6, 14, 30, 62 and 126. Whether some $\theta_6$ has order 2 is open, and the group
+      $\pi^s_{126}$ is not determined.
+    sketch: >-
+      Browder: Kervaire invariant one in dimension $2^{j+1}-2$ exists if and only if $h_j^2$ survives. Burklund–Xu's
+      synthetic form of the Barratt–Jones–Mahowald induction reduces the survival of $h_6^2$ to a statement about
+      $\theta_5^2$; machine computations of Adams $E_2$-pages and $d_2$-differentials (Lin's program), a generalized
+      Leibniz rule and a generalized Mahowald trick leave one possible differential, $d_{12}(h_6^2)=h_1h_4x_{109,12}$,
+      which an analysis of extensions near stem 125 excludes.
+    techniques: [{id: adams_spectral_sequence, role: primary}]
+    citations:
+      - {ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
+      - {ref: LinWangXu2024, locator: 'Theorem 1.3 (Browder), Theorem 1.4 (v2, p. 2)', note: 'h_6² survives to E_∞; θ_j denotes the classes it detects'}
+      - {ref: LinWangXu2024, locator: 'Theorem 7.1 (v2, p. 41); Proposition 7.8 and the proof of Theorem 7.1 (v2, p. 44)'}
+      - {ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)', note: 'whether a θ_6 of order 2 exists, and a θ_5 with θ_5² = 0, are open'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'that θ_6 is nonzero follows from its detection by the nonzero permanent cycle h_6²; the open status of the group is the atlas''s'
+    lean: {status: none}
+    added: '2026-12-04'
 notes:
   - id: image_of_j_orders
     kind: numerology
@@ -6789,14 +6837,14 @@ notes:
     kind: interpretation
     title: Stems 1 and 2 — a twisted circle and the Arf invariant
     text: >-
-      Pontryagin computed the first two stems with framed manifolds. The Hopf map corresponds to a circle whose
-      normal framing twists once around it and does not extend over a disk; stably it generates
-      $\pi^s_1=\mathbb{Z}/2$. On a framed surface $M$, framed curves define a function $q$ on
-      $H_1(M;\mathbb{Z}/2)$ with $q(x+y)=q(x)+q(y)+x\cdot y$, a quadratic refinement of the intersection form.
-      Its Arf invariant $\sum_i q(a_i)q(b_i)$, over a symplectic basis, is a framed bordism invariant, and the
-      torus representing $\eta^2$ has Arf invariant 1, so $\pi^s_2=\mathbb{Z}/2$. In every dimension
-      $n\equiv2 \pmod 4$ a Kervaire invariant $\pi^s_n\to\mathbb{Z}/2$ enters the classification of exotic spheres;
-      the last open case of the Kervaire invariant problem is dimension 126.
+      Pontryagin computed the first two stems with framed manifolds. The Hopf map corresponds to a circle whose normal
+      framing twists once around it and does not extend over a disk; stably it generates $\pi^s_1=\mathbb{Z}/2$. On a
+      framed surface $M$, framed curves define a function $q$ on $H_1(M;\mathbb{Z}/2)$ with $q(x+y)=q(x)+q(y)+x\cdot y$,
+      a quadratic refinement of the intersection form. Its Arf invariant $\sum_i q(a_i)q(b_i)$, over a symplectic basis,
+      is a framed bordism invariant, and the torus representing $\eta^2$ has Arf invariant 1, so $\pi^s_2=\mathbb{Z}/2$.
+      In every dimension $n\equiv2 \pmod 4$ a Kervaire invariant $\pi^s_n\to\mathbb{Z}/2$ enters the classification of
+      exotic spheres; it is nonzero exactly in dimensions 2, 6, 14, 30, 62 and 126, the last case settled by Lin, Wang
+      and Xu.
     about:
       - {atlas: classical_stable, source: {k: 1}}
       - {atlas: classical_stable, source: {k: 2}}
@@ -6804,6 +6852,7 @@ notes:
       - {ref: Mondal2025, locator: '§4, pp. 17–18: the framed circle of the Hopf map'}
       - {ref: Mondal2025, locator: '§5, Theorems 5.1 and 5.2, pp. 21–23: the Arf invariant of framed surfaces, the torus'}
       - {ref: IsaksenWangXu2023, locator: 'Theorem 1.5(3), p. 10: the Kervaire invariant Φ; p. 2: dimension 126'}
+      - {ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
     verification:
       level: citation_checked
       by: claude

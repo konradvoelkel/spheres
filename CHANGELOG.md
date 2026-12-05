@@ -63,6 +63,9 @@
   integral cell.
 - Xu, *The strong Kervaire invariant problem in dimension 62* (Geom. Topol. 2016): $\pi^s_{62}$ contains a Kervaire
   class $\theta_5$ of order 2, as a bound on an open entry of the classical stable atlas.
+- Lin–Wang–Xu, *On the last Kervaire invariant problem* (arXiv 2024): $h_6^2$ survives, so $\pi^s_{126}$ contains a
+  Kervaire invariant class $\theta_6$ and Kervaire invariant one occurs exactly in dimensions 2, 6, 14, 30, 62, 126; an
+  open entry of the classical stable atlas.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
