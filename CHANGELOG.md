@@ -91,6 +91,9 @@
 - Serre, *Groupes d'homotopie et classes de groupes abéliens* (Ann. of Math. 58, 1953), read: the 1- and 2-stems as
   families ($\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for all $n\ge3$), and Serre's statements on
   $\pi_6(S^3),\dots,\pi_{10}(S^3)$ cited at Hatcher's table.
+- Serre, *Cohomologie modulo 2 des complexes d'Eilenberg-MacLane* (Comment. Math. Helv. 27, 1953), read: the 3- and
+  4-stems as families ($\pi_{n+3}(S^n)\cong\mathbb{Z}/24$ for $n\ge5$, $\pi_{n+4}(S^n)=0$ for $n\ge6$), and Serre's
+  original computations of $\pi_6(S^3)$, $\pi_7(S^4)$, $\pi_7(S^3)$, $\pi_8(S^4)$, $\pi_9(S^5)$ cited at Hatcher's table.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

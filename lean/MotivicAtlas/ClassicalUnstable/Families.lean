@@ -41,4 +41,24 @@ theorem serre_stem_2 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 2) [NeZero (Int.toN
   sorry
 -- ATLAS-STUB-END: serre_stem_2
 
+-- ATLAS-STUB-BEGIN: serre_stem_3_stable  sha256:f0ab2a03a7f7111b
+/-- Atlas family `serre_stem_3_stable`: The 3-stem: π_{n+3}(S^n) ≅ Z/24 for n ≥ 5.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_3_stable/ -/
+theorem serre_stem_3_stable (n : ℤ) (h : n ≥ 5) (h1 : 0 ≤ n + 3) [NeZero (Int.toNat (n + 3))] :
+    Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + 3))) ≃+ ZMod 24) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_stem_3_stable
+
+-- ATLAS-STUB-BEGIN: serre_stem_4_stable  sha256:d67c2923d2f47508
+/-- Atlas family `serre_stem_4_stable`: The 4-stem: π_{n+4}(S^n) = 0 for n ≥ 6.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_4_stable/ -/
+theorem serre_stem_4_stable (n : ℤ) (h : n ≥ 6) (h1 : 0 ≤ n + 4) [NeZero (Int.toNat (n + 4))] :
+    Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + 4))) ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_stem_4_stable
+
 end MotivicAtlas.ClassicalUnstable
