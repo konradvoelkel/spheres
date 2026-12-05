@@ -2092,6 +2092,31 @@ references:
       Read in a JSTOR scan of the journal version, on the page images of pp. 157–158 and 178. Theorem 7.1 (p. 178):
       a framed manifold $M^{2q}$ of Kervaire invariant one exists if and only if $q=2^l-1$ and $h_l^2$ survives the
       Adams spectral sequence, so dimension $2^{l+1}-2$. The DOI is the Crossref record of the article.
+  - id: HillHopkinsRavenel2016
+    type: article
+    authors: [Michael A. Hill, Michael J. Hopkins, Douglas C. Ravenel]
+    title: On the non-existence of elements of Kervaire invariant one
+    year: 2016
+    venue: Annals of Mathematics
+    volume: '184'
+    arxiv: '0908.3724'
+    note: >-
+      Read as arXiv v4 (25 May 2015), p. 2. Theorem 1.1: for $j\ge7$ the class $h_j^2$ does not represent an element of
+      the stable stems, so the Kervaire invariant elements $\theta_j$ do not exist for $j\ge7$; framed manifolds of
+      Kervaire invariant one exist only in dimensions 2, 6, 14, 30, 62 and possibly 126 (126 left open there). The
+      journal data (Ann. of Math. 184, 2016) are not taken from the arXiv record, which has none, and were not checked.
+  - id: Miller2010Bourbaki
+    type: incollection
+    authors: [Haynes Miller]
+    title: Kervaire invariant one [after M. A. Hill, M. J. Hopkins, and D. C. Ravenel]
+    year: 2010
+    venue: Séminaire Bourbaki, 63e année, exposé no. 1029 (November 2010)
+    arxiv: '1104.4523'
+    note: >-
+      Read as arXiv v2 (5 Jun 2012), pp. 1029-01 to 1029-05. An exposition of Hill–Hopkins–Ravenel: Theorem 0.1 states
+      their result (the Kervaire invariant on $\pi^s_{4k+2}$ is trivial unless $4k+2=2,6,14,30,62$ or possibly 126), §1.2
+      recalls Browder's theorem, §1.3 says HHR amounts to $h_j^2$ supporting a differential for $j>6$. The venue is
+      as printed on p. 1029-01; a later publication in Astérisque was not checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10437,15 +10462,18 @@ notes:
       - {ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1): dimension 126; exactly 2, 6, 14, 30, 62, 126 (Barratt–Jones–Mahowald, Hill–Hopkins–Ravenel as cited there)'}
       - {ref: LinWangXu2024, locator: 'Theorem 1.3 (v2, p. 2): θ_j, the classes detected by h_j²'}
       - {ref: LinWangXu2024, locator: 'proof of Corollary 1.5 (v2, p. 3): Barratt–Jones–Mahowald proved that h_5² survives; Hill–Hopkins–Ravenel that h_j² supports a nonzero differential for j ≥ 7'}
+      - {ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 and the paragraph after it (v4, p. 2): θ_j does not exist for j ≥ 7; dimensions 2, 6, 14, 30, 62 and possibly 126'}
+      - {ref: Miller2010Bourbaki, locator: 'Theorem 0.1 (p. 1029-02, v2) and §1.3 (p. 1029-05): an exposition; HHR amounts to h_j² supporting a differential for j > 6'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Browder read on the page images (pp. 157–158, 178); Lin–Wang–Xu read in arXiv v2 (pp. 1–3). The attributions to
-        Barratt–Jones–Mahowald (62) and Hill–Hopkins–Ravenel ($j\ge7$, so every dimension from 254 on) are as Lin–Wang–Xu
-        give them; the originals were not read. Browder's introduction mentions only an announcement by Barratt and
-        Mahowald for 62.
+        Browder read on the page images (pp. 157–158, 178); Lin–Wang–Xu read in arXiv v2 (pp. 1–3); Hill–Hopkins–Ravenel read
+        in arXiv 0908.3724v4 (p. 2) and Miller's Bourbaki exposé in arXiv 1104.4523v2 (pp. 1029-02, 1029-05), so the exclusion
+        of every dimension from 254 on is now cited first-hand. The attribution of 62 to Barratt, Jones and Mahowald is as
+        Lin–Wang–Xu and HHR (p. 2) give it; the original was not read. Browder's introduction mentions only an announcement
+        by Barratt and Mahowald for 62.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

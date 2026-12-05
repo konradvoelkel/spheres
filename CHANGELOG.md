@@ -151,6 +151,9 @@
 - Browder, *The Kervaire invariant of framed manifolds and its generalization* (Annals 1969): the original source of the
   criterion "Kervaire invariant one in dimension $2^{j+1}-2$ iff $h_j^2$ survives", cited on the 126- and 30-stem entries;
   a note on the Kervaire invariant one dimensions 2, 6, 14, 30, 62, 126.
+- Hill, Hopkins and Ravenel, *On the non-existence of elements of Kervaire invariant one* (arXiv 0908.3724v4), and
+  Miller's Bourbaki exposé on it (arXiv 1104.4523v2), read: the exclusion of Kervaire invariant one from dimension 254 on is
+  now cited first-hand (Theorem 1.1; Theorem 0.1) in the note "Kervaire invariant one — dimensions 2, 6, 14, 30, 62, 126".
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

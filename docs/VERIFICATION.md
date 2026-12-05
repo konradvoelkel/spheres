@@ -1742,3 +1742,14 @@ Not entered from Browder: the Wu-cospectra theory and the quadratic operation (�
 introduction (statements on $\Theta_n$, $bP_{n+1}$ and Poincaré complexes, not cells; see the Kervaire–Milnor package A-57
 for $\Theta_n$); the existence of $\theta_4$ is entered only as a citation on the 2-primary 30-stem, since the group itself is
 Barratt–Mahowald–Tangora's (quoted by Wang–Xu).
+
+## Log, 2026-12-04 (Claude, lane G: Hill–Hopkins–Ravenel and Miller's Bourbaki exposé)
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hill–Hopkins–Ravenel (arXiv 0908.3724v4) | Theorem 1.1 and the paragraph after it, p. 2 | for $j\ge7$, $h_j^2$ does not represent a stable class: no $\theta_j$, $j\ge7$; framed Kervaire-one manifolds only in dimensions 2, 6, 14, 30, 62 and possibly 126 (126 open at the time) | note `kervaire_invariant_one` (citation added) |
+| Hill–Hopkins–Ravenel (v4) | Introduction, p. 2 | $\theta_4$ seen in computations and built by Jones; $\theta_5$ by Barratt–Mahowald and Barratt–Jones–Mahowald (printed "$\pi_{60}$", evidently for $\pi_{62}$) | verification note of `kervaire_invariant_one` (attribution of 62, secondary) |
+| Miller, Bourbaki exposé 1029 (arXiv 1104.4523v2) | Theorem 0.1, p. 1029-02 | the Kervaire invariant on $\Omega^{fr}_{4k+2}$ is trivial unless $4k+2=2,6,14,30,62$ or possibly 126 | note `kervaire_invariant_one` (exposition) |
+| Miller (v2) | §1.2, Theorem 1.1 (Browder), p. 1029-04; §1.3, p. 1029-05 | Browder: vanishes except in dimensions $2(2^j-1)$, detected by $h_j^2$; HHR amounts to $h_j^2$ supporting a differential for all $j>6$ | note `kervaire_invariant_one` (exposition) |
+
+Both read in the text layer (LaTeX sources, clean); Miller's Theorem 0.1 also on the page image (150 dpi).
