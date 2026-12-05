@@ -1001,3 +1001,71 @@ def test_start_refuses_a_local_file_that_is_not_a_pdf(
     )
     assert lit.cmd_start(camp, ns) == 2
     assert p["state"] == "triaged" and "fetched" not in p
+
+
+def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
+    camp: lit.Campaign, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """2026-12-06: a cited work whose arXiv title is longer (or shorter) stayed `triaged` next to its
+    arXiv record, so `next` offered it again after the arXiv record was checked, and `start` claimed the
+    checked record a second time. Now the arXiv record absorbs it and `start` says it was read."""
+    arx = camp.add_paper(
+        title="Three-manifolds class field theory (Homology of coverings)",
+        authors=["Alexander Reznikov"],
+        year=1997,
+        depth=1,
+        via="author:r",
+        arxiv="dg-ga/9602006",
+        version="v1",
+    )
+    ref = camp.add_paper(
+        title="Three-manifolds class field theory",
+        authors=["A. Reznikov"],
+        year=1997,
+        depth=1,
+        via="cited-by:arxiv-y",
+    )
+    assert arx is not None and ref is not None and ref["id"] != arx["id"]
+    arx["state"] = "checked"
+    ref["state"], ref["relevance"] = "triaged", "low"
+    row = {
+        "title": arx["title"],
+        "authors": arx["authors"],
+        "arxiv": "dg-ga/9602006",
+        "version": "v1",
+        "abstract": "",
+        "categories": ["math.GT"],
+    }
+    monkeypatch.setattr(lit, "arxiv_search", lambda *_, **__: (1, [row]))
+
+    def no_network(*_: Any, **__: Any) -> bytes:
+        raise AssertionError("nothing to download for a paper read already")
+
+    monkeypatch.setattr(lit, "http_get", no_network)
+    ns = argparse.Namespace(
+        id=ref["id"], by="t", limit=5, force=False, pdf=None
+    )
+    assert lit.cmd_start(camp, ns) == 0
+    assert ref["id"] not in camp.papers and arx["state"] == "checked"
+    assert "claimed" not in arx and arx["aliases"] == [ref["id"]]
+    assert "cited-by:arxiv-y" in arx["via"] and arx["relevance"] == "low"
+    assert (
+        camp.find_paper(None, "Three-manifolds class field theory") == arx["id"]
+    )
+    assert all(ref["id"] not in j[2] for j in lit.jobs(camp))
+    camp.save()
+    again = lit.Campaign(camp.dir, cache=camp.cache)
+    assert (
+        again.find_paper(None, "Three-manifolds class field theory")
+        == arx["id"]
+    )
+    cited = again.add_paper(
+        title="Three-manifolds class field theory",
+        authors=["A. Reznikov"],
+        year=1997,
+        depth=2,
+        via="cited-by:arxiv-z",
+    )
+    assert (
+        cited is not None and cited["id"] == arx["id"]
+    )  # a later citation lands on it

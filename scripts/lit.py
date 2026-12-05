@@ -271,6 +271,12 @@ class Campaign:
             for pid, p in self.papers.items()
             if p.get("title")
         }
+        for (
+            pid,
+            p,
+        ) in self.papers.items():  # titles of absorbed cited works (absorb)
+            for t in p.get("alias_titles", []):
+                self._titles.setdefault(title_key(t), pid)
 
     # -- io
     @staticmethod
@@ -388,6 +394,27 @@ class Campaign:
             if pid in self.papers:
                 return pid
         return self._titles.get(title_key(title)) if title else None
+
+    def absorb(self, ref: dict[str, Any], p: dict[str, Any]) -> None:
+        """A cited work whose arXiv version has another title ('... and the clutching construction', or an
+        arXiv record that already existed): the arXiv record takes over its citations, depth and triage,
+        and the cited work's record goes, so `next` does not offer it again (2026-12-06: the tmf book and
+        Reznikov came back after their arXiv records were checked)."""
+        for v in ref.get("via", []):
+            if v not in p["via"] and len(p["via"]) < 12:
+                p["via"].append(v)
+        p["via_count"] = p.get("via_count", 1) + ref.get("via_count", 1) - 1
+        p["depth"] = min(p["depth"], ref["depth"])
+        for k in ("relevance", "relevance_reason", "cite_note"):
+            if ref.get(k) and not p.get(k):
+                p[k] = ref[k]
+        if p["state"] == "new" and ref["state"] != "new":
+            p["state"] = ref["state"]
+        p.setdefault("aliases", []).append(ref["id"])
+        if title_key(ref["title"]) != title_key(p["title"]):
+            p.setdefault("alias_titles", []).append(ref["title"])
+        del self.papers[ref["id"]]
+        self._titles[title_key(ref["title"])] = p["id"]
 
     def add_paper(
         self,
@@ -807,11 +834,16 @@ def fetch(c: Campaign, p: dict[str, Any]) -> dict[str, Any]:
             abstract=hit["abstract"][:1500],
             categories=hit["categories"],
         )
+        ref = p
         p = c.papers[paper_id_for(hit["arxiv"])]
         if old != p["id"] and (c.dir / "findings" / f"{old}.yaml").exists():
             raise LookupError(
                 f"renamed {old} -> {p['id']}: rename its findings file"
             )
+        if old != p["id"] and old in c.papers:
+            c.absorb(ref, p)
+        if p["state"] not in ("new", "triaged", "reading", "unavailable"):
+            return p  # read already (or skipped): nothing to fetch; cmd_start says so
     if not p.get("version"):
         _, rows = parse_atom(
             http_get(
@@ -901,6 +933,13 @@ def cmd_start(c: Campaign, args: argparse.Namespace) -> int:
         return 0
     for k in ("unavailable_reason", "unavailable_at", "unavailable_code"):
         p.pop(k, None)
+    if p["id"] != args.id and p["state"] not in ("new", "triaged", "reading"):
+        c.save()
+        c.log(f"start {args.id}: is {p['id']}, already {p['state']}")
+        print(
+            f"{args.id} is {p['id']}, already {p['state']}; run `lit.py next` again"
+        )
+        return 0
     p["state"], p["claimed"] = (
         "reading",
         {"by": args.by or "agent", "at": now()},
