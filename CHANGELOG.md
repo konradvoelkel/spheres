@@ -119,6 +119,9 @@
 - Selick, *Odd primary torsion in $\pi_k(S^3)$* (Topology 17, 1978): the first exponent rule of the atlas: for an odd
   prime $p$ the $p$-primary part of $\pi_i(S^3)$, $i>3$, has exponent $p$ (Barratt's conjecture; Toda had $p^2$), checked by
   the validator (E069) against every value the atlas has on $S^3$.
+- Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres* (2nd ed., AMS Chelsea 2003): the 2-primary stable
+  stems 34–39 and 41–45 (Table A3.3 with the $v_1$-periodic summands added), the technique "Adams–Novikov spectral
+  sequence", and Ravenel's odd-primary tables as the read source for the odd-primary vanishing in $\pi^s_{61}=0$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

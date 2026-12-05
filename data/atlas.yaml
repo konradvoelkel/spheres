@@ -573,6 +573,28 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-04'
           note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 1601.02184v4.
+    - id: adams_novikov_spectral_sequence
+      label: Adams–Novikov spectral sequence
+      category: spectral_sequence
+      description: The Adams spectral sequence based on complex cobordism (or $BP$ at a prime), converging to the $p$-local stable stems.
+      references: [Ravenel2003]
+      summary:
+        text: >-
+          Adams's spectral sequence starts from what mod $p$ cohomology operations see. Novikov (1967) replaced mod $p$
+          cohomology by complex cobordism. The resulting $E_2$-term carries more information, so fewer differentials are
+          left to find, and through Quillen's theorem it is computed with formal group laws. At odd primes it streamlined
+          the computation of the stable stems; Ravenel's tables of the 3- and 5-primary stems come from it, while at the
+          prime 2 the classical Adams spectral sequence remained the main tool.
+        citations:
+          - ref: Ravenel2003
+            locator: §1.2, p. 6
+          - ref: Ravenel2003
+            locator: Appendix 3, p. 366 (Tables A3.4 and A3.5 recapitulate the computations of Chapter 7)
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: Written by Claude from the cited passage, read 2026-12-04 on the page image (author's online PDF of the second edition).
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -1910,6 +1932,20 @@ references:
       has order $p$ (Barratt's conjecture; Toda had the exponent $p^2$). Proved by exhibiting
       $\pi_k(S^3)_{(p)}$ as a retract of $\pi_{k+1}(S^{2p+1};\mathbb{Z}/p)$. Entered as the exponent rule
       `selick_odd_exponent_s3`.
+  - id: Ravenel2003
+    type: book
+    authors: [Douglas C. Ravenel]
+    title: Complex Cobordism and Stable Homotopy Groups of Spheres
+    year: 2003
+    venue: AMS Chelsea Publishing (second edition; first edition Academic Press, 1986)
+    volume: '347'
+    doi: 10.1090/chel/347
+    note: >-
+      Read in the author's online PDF of the second edition (418 PDF pages; the title page carries no date or edition
+      statement, the preface to the second edition identifies it; PDF dated 6 March 2008). Page numbers are the book's
+      printed ones in that file: Theorems 1.1.13–1.1.14 on p. 5, Theorem 7.5.3 on pp. 278–279, Appendix 3 tables on
+      pp. 366–375. Volume, year and DOI from the lead record (doi 10.1090/chel/347), not checked against the printed
+      AMS volume, whose pagination may differ.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6380,6 +6416,51 @@ tables:
       - {target: {n: 25}, source: {i: 49}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: (Z/2)^3}, note: '2-primary component (Theorem 1.1 (b)), not the integral group'}
       - {target: {n: 26}, source: {i: 50}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component (Theorem 1.1 (b)), not the integral group; the stable range, equal to ${}_2\pi^S_{24}$ (Theorem 1.2)'}
     localization: {kind: completion, at: 2}
+  - id: ravenel_stable_stems_34_45_two_primary
+    atlas: classical_stable
+    title: 2-primary stable stems 34 to 45, after Ravenel
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    statement: >-
+      **2-primary components.** The 2-primary stable stems $\pi^s_k\otimes\mathbb{Z}_{(2)}$ for $34\le k\le45$,
+      $k\neq40$. Ravenel's Table A3.3 lists the 2-component of $\pi^s_k$ for $k\le45$ without the $v_1$-periodic
+      summands (the image of $J$ and the $\mu$-family), which he lists separately on p. 366: $\mathbb{Z}/2^{m+4}$ in
+      stem $8t-1$ for $t$ an odd multiple of $2^m$, $\mathbb{Z}/2$ in stems $\equiv0,2$, $(\mathbb{Z}/2)^2$ in stems
+      $\equiv1$ and $\mathbb{Z}/8$ in stems $\equiv3 \bmod 8$ (for $k>7$). Each value here is the table's group plus
+      these summands; the sum is the atlas's step. Stem 43 is absent from the table and has only its $v_1$-periodic
+      summand. Stem 40 is left out: Ravenel's group there has order $2^7$, Isaksen–Wang–Xu's Table 1 gives $2^6$.
+    sketch: >-
+      Adams spectral sequence at the prime 2, with the names of Tangora's thesis; Ravenel adds the Adams–Novikov
+      names. The 2-primary parts of the integral stems of Isaksen–Wang–Xu agree in every stem entered here.
+    techniques:
+      - {id: adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', note: 'transcribed from here, read on the page images; the group column writes ⊗ for ⊕ in stems 23 and 34 (the elements listed show a direct sum)'}
+      - {ref: Ravenel2003, locator: 'Appendix 3, p. 366, the list of omitted v₁-periodic summands', note: 'added to each stem by the atlas'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, columns 1 and 3 (v1, pp. 3–4)', note: 'later confirmation: the 2-primary components agree in all stems entered here'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Table A3.3 and the list on p. 366 read on the rendered pages; the sums and the comparison with
+        Isaksen–Wang–Xu (Table 1 read on the page image of arXiv 2001.04247v1, p. 4) are the atlas's.
+    added: '2026-12-04'
+    cells:
+      - {source: {k: 34}, value: {latex: '\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/4 + (Z/2)^3'}, note: '2-primary component. Table A3.3: Z/4 ⊕ (Z/2)² (printed with ⊗); plus Z/2 (stem ≡ 2 mod 8)'}
+      - {source: {k: 35}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/8', plain: '(Z/2)^2 + Z/8'}, note: '2-primary component. Table A3.3: (Z/2)²; plus Z/8 (stem ≡ 3 mod 8)'}
+      - {source: {k: 36}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: '2-primary component. Table A3.3: Z/2 (t); no v₁-periodic summand'}
+      - {source: {k: 37}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}, note: '2-primary component. Table A3.3: (Z/2)²; no v₁-periodic summand'}
+      - {source: {k: 38}, value: {latex: '\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: 'Z/4 + Z/2'}, note: '2-primary component. Table A3.3: Z/4 ⊕ Z/2; no v₁-periodic summand'}
+      - {source: {k: 39}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/16', plain: '(Z/2)^5 + Z/16'}, note: '2-primary component. Table A3.3: (Z/2)⁵; plus Z/16 (stem 8·5 − 1, image of J)'}
+      - {source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}, note: '2-primary component. Table A3.3: (Z/2)³; plus (Z/2)² (stem ≡ 1 mod 8)'}
+      - {source: {k: 42}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/2)^{2}', plain: 'Z/8 + (Z/2)^2'}, note: '2-primary component. Table A3.3: Z/8 ⊕ Z/2; plus Z/2 (stem ≡ 2 mod 8)'}
+      - {source: {k: 43}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component. Not in Table A3.3; Z/8 (stem ≡ 3 mod 8)'}
+      - {source: {k: 44}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component. Table A3.3: Z/8 (g₂); no v₁-periodic summand'}
+      - {source: {k: 45}, value: {latex: '\mathbb{Z}/16\oplus(\mathbb{Z}/2)^{3}', plain: 'Z/16 + (Z/2)^3'}, note: '2-primary component. Table A3.3: Z/16 ⊕ (Z/2)³; no v₁-periodic summand'}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -7955,12 +8036,17 @@ entries:
     sketch: >-
       In the Adams spectral sequence three differentials, $d_3(D_3)=B_3$ (proved by pulling back along the algebraic
       Kahn–Priddy map to $\mathbb{R}P^\infty$), $d_5(A')=h_1B_{21}$, and a differential killing $gz$, leave nothing in
-      the $E_\infty$-page of the 61-stem. At odd primes the cokernel of $J$ vanishes in this stem (Ravenel's tables).
+      the $E_\infty$-page of the 61-stem. At an odd prime $p$ the image of $J$ lives only in stems $(2p-2)t-1$, and
+      $62$ has no even divisor $2p-2$ with $p$ an odd prime; coker $J$ has no element in stem 61 at $p=3$ (Table
+      A3.4) or $p=5$ (Table A3.5), and none below stem $p(2p-2)-2\ge82$ for $p\ge7$ (Theorem 1.1.14). This
+      arithmetic is the atlas's.
     techniques: [{id: adams_spectral_sequence, role: primary}]
     citations:
       - {ref: WangXu2017, locator: 'Theorem 1.9 (v4, p. 3)', note: '"The 2-primary π_61 = 0, and therefore the sphere S^61 has a unique smooth structure."'}
       - {ref: WangXu2017, locator: '§2, proof of the first claim of Theorem 1.9 (v4, p. 9)', note: 'the three differentials; "There are no elements left in the E∞-page of the 61-stem."'}
-      - {ref: WangXu2017, locator: 'proof of the second claim of Theorem 1.9 (v4, p. 3)', note: 'the cokernel of J in dimension 61 vanishes at all odd primes, from Ravenel''s table (Appendix A3 of the green book), not read'}
+      - {ref: WangXu2017, locator: 'proof of the second claim of Theorem 1.9 (v4, p. 3)', note: 'the cokernel of J in dimension 61 vanishes at all odd primes, from Ravenel''s table'}
+      - {ref: Ravenel2003, locator: 'Appendix 3, Tables A3.4 (p. 369) and A3.5 (p. 370), and the omitted im J summands (p. 366)', note: 'no element in stem 61 at p = 3, 5; im J at p only in stems (2p − 2)t − 1'}
+      - {ref: Ravenel2003, locator: 'Theorem 1.1.14 (p. 5)', note: 'for p ≥ 3 the p-component of coker J in dimensions ≤ 3pq − 6 (q = 2p − 2) is generated by β₁ in dimension pq − 2 and six later classes'}
       - {ref: OrmsbyRondigsOstvaer2017, locator: 'Example 1.6 (v1, p. 3)', note: 'π_61[1/2] = 0 by Ravenel; read for the rule oro_vanishing_real'}
       - {ref: WangXu2017, locator: 'Corollary 1.13 (v4, p. 4)', note: 'the only odd-dimensional spheres with a unique smooth structure are S^1, S^3, S^5 and S^61'}
     verification:
@@ -7968,8 +8054,9 @@ entries:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        The integral value combines Theorem 1.9 (2-primary) with the odd-primary vanishing as quoted from Ravenel in
-        ORØ Example 1.6; that combination is the atlas's. Ravenel's tables were not read.
+        The integral value combines Theorem 1.9 (2-primary) with the odd-primary vanishing; that combination is the
+        atlas's. Ravenel's Tables A3.4, A3.5, p. 366 and Theorem 1.1.14 read on the page images on 2026-12-04
+        (A-30); they give the odd-primary vanishing directly.
     lean: {status: none}
     added: '2026-12-04'
   - id: classical_stable_pi_61_two_primary
