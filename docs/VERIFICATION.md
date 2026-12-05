@@ -2292,3 +2292,27 @@ $\pi^s_{47}\supseteq\mathbb{Z}/4$, $\pi^s_{74}\supseteq\mathbb{Z}/4$, and stems 
 Not entered: Corollary B (exotic spheres in dimensions 72, 144, 168 mod 192, very exotic in 143, 145, 169; no atlas of
 exotic spheres), the $T(2)$- and $K(2)$-local nonvanishing as such, the Questions of §5.4, the number of families per
 stem (only the order of one element per stem is a cell bound).
+
+## Log, 2026-12-05 (Claude, classical stable: Bobkova–Quigley, simple η-torsion families)
+
+Read as arXiv 2410.21181v3 (3 Apr 2026) on the page images of pp. 1–6 and 12–13. Pp. 7–12 (Lemmas 2.4–2.7, Table 1 of
+tmf-homology classes) not read. Earlier arXiv versions and any published version not read.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bobkova–Quigley (arXiv 2410.21181v3) | Theorem A (p. 2) | for $m\in\{23,73,95,120,145\}$ and $k\in\mathbb{N}$ there is a simple $\eta$-torsion element in stem $m+192k$ with trivial tmf-Hurewicz image (2-local, §2) | `bq_192_periodic_simple_eta_torsion` |
+| BQ v3 | Remark 1.1 (p. 2) | BBQ constructed no elements in 73, 120, 145 mod 192, so these are new; the elements in 23 and 120 mod 192 likely coincide with BBQ's (contradictory about 120 as printed; see notes.md) | reference note, family statement (only "new: 73, 120, 145") |
+| BQ v3 | Remark 1.2 (p. 2) | for $k=0$ the elements in 23 and 73 are expected to be detected by $gh_1^3$ and $\Delta h_1d_0e_0^2$ in the Adams spectral sequence (no proof) | citation note only |
+| BQ v3 | Theorem 2.1 and its proof, (4)–(11) (pp. 5–6) | the cofiber sequences $S\to C\to Y\to A_1$; case (1) gives a 192-periodic family $\{\bar s_{k-6+192i}:i\in\mathbb{N}\}$ of nonzero simple $\eta$-torsion elements with trivial Hurewicz image, the first in $\pi_{k-6}S$ | family (start at $j=0$, sketch) |
+| BQ v3 | proof of Theorem A (p. 12) | the classes $y_{26,4},y_{76,10},y_{98,4},y_{123,11},y_{148,18}\in\mathit{tmf}_*Y$ satisfy the hypotheses of Theorem 2.1(1) | family (sketch; stems 23, 73, 95, 120, 145 by $s\mapsto s-3$) |
+| BQ v3 | Corollary 1.5 (p. 3) | very exotic spheres in at least 100 classes mod 192; BBQ and earlier work did not cover 120 mod 192 | reference note (supports reading Remark 1.1 as "new in 120") |
+
+Checks made by the atlas: the stems from the classes $y_s$ ($c=p_2(y_s)\in\mathit{tmf}_{s-1}C$, element in $\pi_{s-3}S$) agree
+with Theorem A. A nonzero 2-local element of the finite group $\pi^s_d$ ($d>0$) gives $\mathbb{Z}/2\subseteq\pi^s_d$; "simple
+$\eta$-torsion" does not by itself bound the order, so only $\mathbb{Z}/2$ is entered. Against the atlas: the 2-primary
+$\pi^s_{23}$ and $\pi^s_{73}$ are nonzero; stems 95 and 120 are open there (at 120 the 2-primary cokernel of J contains
+$(\mathbb{Z}/2)^2$). Carrick–Davies (arXiv 2506.20507v2, Table 1, p. 3) have families of order 2 or more in all five classes.
+
+Not entered: Theorem B (fifteen tmf-detected families with simple $\eta$-torsion lifts; the nonvanishing in those stems is
+Behrens–Mahowald–Quigley's, and "simple $\eta$-torsion" is not a cell bound), Remark 1.3 ($T(2)$-, $K(2)$-local
+nonvanishing, stated as easy without proof), Corollary 1.5 (exotic spheres).

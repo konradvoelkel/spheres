@@ -2600,6 +2600,21 @@ references:
       with $x_0=x$ (Definition 2.1), so a family generated in degree $d$ has elements in the stems $d+192t$, $t\ge0$;
       "nonzero" means every element is nonzero. The rows of Table 1 count families "in a maximal sense" (§1.2):
       families with equal generators share a subfamily (Theorem 2.2) but need not agree.
+  - id: BobkovaQuigley2024
+    type: preprint
+    authors: [Irina Bobkova, J. D. Quigley]
+    title: New simple η-torsion families of elements in the stable stems
+    year: 2024
+    arxiv: '2410.21181'
+    note: >-
+      Read as arXiv v3 (3 Apr 2026) on the page images of pp. 1–6 and 12–13; page numbers are those of that version.
+      arXiv lists no journal reference and a published version was not checked; earlier versions were not read.
+      Everything is 2-local. The families of Theorem A start at $k=0$ (Theorem 2.1 indexes them by $i\in\mathbb{N}$
+      with the first element in the stem of the class $c$; Remark 1.2 discusses $k=0$). Remark 1.1 says that
+      Bhattacharya–Bobkova–Quigley (BBQ) constructed no elements in the classes 73, 120, 145 mod 192, and also that the elements in the classes
+      23 and 120 likely coincide with those of BBQ; as printed the two sentences disagree about 120, and
+      BBQ's Theorem 1 has 23 and 95 (and 119, not 120) among its classes, so the second "120" is probably meant
+      to be 95. Corollary 1.5 agrees that BBQ had nothing in 120 mod 192.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -6301,6 +6316,56 @@ families:
         $j=0$ as for `cd_192_periodic_order_8`. Checked against the atlas: the 2-primary groups in stems 26, 48, 72, 73
         are nonzero; stems 95, 120, 122 are open there (at 120 and 122 the 2-primary cokernel of J contains
         $(\mathbb{Z}/2)^2$ and $\mathbb{Z}/2$).
+    added: '2026-12-05'
+  - id: bq_192_periodic_simple_eta_torsion
+    atlas: classical_stable
+    title: Five 192-periodic families of simple η-torsion elements outside the tmf Hurewicz image
+    params: [m, j]
+    where: j >= 0 and (m == 23 or m == 73 or m == 95 or m == 120 or m == 145)
+    source: {k: m + 192*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/2']
+        note: 'a nonzero 2-local element x with ηx = 0 and trivial tmf-Hurewicz image (Bobkova–Quigley, Theorem A); Z/2 because the 2-primary part is then nonzero'
+    statement: >-
+      For $m\in\{23,73,95,120,145\}$ and every $j\geq0$, the 2-local stem $\pi^s_{m+192j}$ contains a nonzero
+      simple $\eta$-torsion element (one in the image of the pinch map from the cofiber of $\eta$, so $\eta x=0$) whose
+      image under the Hurewicz map to $\pi_*\mathit{tmf}$ is trivial; hence $\pi^s_{m+192j}$ contains
+      $\mathbb{Z}/2$. The classes 73, 120 and 145 mod 192 are new against Bhattacharya–Bobkova–Quigley
+      (`bbq_192_periodic_not_tmf_detected`), which has families in 23 and 95 as well; whether those are the same
+      elements is not proved (Remark 1.1 expects it for 23 and, as printed, 120; see the reference note). The groups
+      themselves are not determined.
+    sketch: >-
+      Instead of the cofiber sequences of $2$, then $\eta$ on the Moore spectrum (as in BBQ), $A_1$ is built from the
+      sphere through the cofiber $C$ of $\eta$, then $Y=C/2$, then $A_1=Y/v_1$. Since $\pi_*A_1\to\mathit{tmf}_*A_1$
+      is onto (Pham), a class $a\in\mathit{tmf}_kA_1$ whose image $c$ in $\mathit{tmf}_{k-4}C$ is nonzero, maps to zero
+      in $\mathit{tmf}_{k-6}S$, and has no preimage in $\mathit{tmf}_{k-4}S$ inside the Hurewicz image gives a
+      nonzero element of $\pi_{k-6}S$ in the image of the pinch $C\to\Sigma^2S$ with trivial Hurewicz image
+      (Theorem 2.1(1)); 192-periodicity of $\mathit{tmf}$ makes it a family. The classes are $y_{26,4}$, $y_{76,10}$,
+      $y_{98,4}$, $y_{123,11}$, $y_{148,18}$ of $\mathit{tmf}_*Y$ (proof of Theorem A).
+    techniques: []
+    citations:
+      - {ref: BobkovaQuigley2024, locator: 'Theorem A (v3, p. 2)'}
+      - {ref: BobkovaQuigley2024, locator: 'Theorem 2.1 and its proof (v3, pp. 5–6)', note: 'the family {s̄_{k−6+192i} : i ∈ N} starts at i = 0'}
+      - {ref: BobkovaQuigley2024, locator: 'proof of Theorem A (v3, p. 12)', note: 'from y_{26,4}, y_{76,10}, y_{98,4}, y_{123,11}, y_{148,18} in tmf_*Y, giving the stems 23, 73, 95, 120, 145'}
+      - {ref: BobkovaQuigley2024, locator: 'Remarks 1.1, 1.2 (v3, p. 2)', note: 'comparison with BBQ (contradictory as printed about 120, see the reference note); expected Adams detection gh_1^3 and Δh_1d_0e_0^2 for k = 0 in stems 23 and 73'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Theorem A, Theorem 2.1 and the proof of Theorem A read on the page images of arXiv v3, pp. 2, 5–6 and 12. That
+        the stems are $k-6$ for $y_{k-3}$, i.e. 23, 73, 95, 120, 145, is the atlas's arithmetic from Theorem 2.1
+        ($c\in\mathit{tmf}_{k-4}C$, element in $\pi_{k-6}S$); it agrees with Theorem A. The bound $\mathbb{Z}/2$ is the
+        atlas's step (a nonzero element of a finite 2-group gives one of order 2), not the paper's. The open status of
+        the groups is the atlas's; Table 1 (pp. 9–12, tmf-homology) was not read.
     added: '2026-12-05'
 tables:
   - id: toda_unstable_table

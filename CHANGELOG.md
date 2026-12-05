@@ -13,6 +13,10 @@
   192-periodic families that vanish in TMF, in nineteen classes of stems mod 192, as three families of open cells of the
   classical stable atlas by the order of their elements (8 in stems 23, 71, 170; 4 in 47, 74, 119; 2 in the other
   thirteen classes).
+- Bobkova–Quigley, *New simple η-torsion families of elements in the stable stems* (arXiv 2410.21181, 2024): five
+  192-periodic families of nonzero simple η-torsion elements outside the tmf Hurewicz image (stems 23, 73, 95, 120, 145
+  mod 192; 73, 120, 145 new against Bhattacharya–Bobkova–Quigley), as a family of open cells of the classical stable
+  atlas.
 
 ## 2026-12-05 (night) — formalization registers: formal-conjectures, Annals Challenge, Tau Ceti, Palomar
 
