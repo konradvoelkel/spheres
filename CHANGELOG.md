@@ -40,6 +40,11 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   family is nonzero for $p\ge5$ (Smith's theorem, with Smith 1970 as second-hand original) and the products
   $\alpha_1\beta_s$ for $p\ge5$, as two families of open cells of the classical stable atlas (new: $\mathbb{Z}/7$ in
   $\pi^s_{93}$); the γ family ($p\ge7$, from stem 573) in the statement; the technique "chromatic spectral sequence".
+- Voevodsky, *Open problems in the motivic stable homotopy theory, I* (1998/2002): three problems with their history —
+  the slices of the motivic sphere (Conjecture 9; Levine), $s_0(\mathbb{1})=H\mathbb{Z}$ (Conjecture 10; Voevodsky,
+  Levine 2008, Bachmann–Elmanto–Morrow 2025) and convergence of the slice tower (Conjecture 13; refuted as stated and
+  proved over fields of finite cohomological dimension, Levine 2013) — and the prediction $\pi_{p,0}(\mathbb{1})=\pi^s_p$
+  as a source of `levine_weight_zero`.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

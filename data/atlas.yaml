@@ -2763,6 +2763,78 @@ references:
     note: >-
       Not read. Recorded as the original source of the nonvanishing of $\beta_t$ for $p\ge5$, as Miller–Ravenel–Wilson
       attribute it (Theorem 2.12 b), reference [29]; title, volume and pages as in their bibliography (p. 516).
+  - id: Voevodsky2002
+    type: incollection
+    authors: [Vladimir Voevodsky]
+    title: Open problems in the motivic stable homotopy theory, I
+    year: 2002
+    venue: Motives, Polylogarithms and Hodge Theory, Part I (Irvine, CA, 1998), Int. Press Lect. Ser. 3, I, International Press, Somerville, MA
+    pages: 3–34
+    note: >-
+      Read in Konrad's scan (an OCR copy) on the page images; the printed page numbers are those of the volume, pp. 3–34.
+      The scan has no title page of the volume: venue, series and pages from the bibliographies of Levine
+      (arXiv 1201.0283v4, [37]) and Bachmann–Elmanto–Morrow (arXiv 2508.09915v1, [156]). Seventeen conjectures on the
+      slice filtration of $\mathrm{SH}(S)$ and on "rigid" homotopy groups; Conjectures 9, 10 and 13 concern the sphere
+      spectrum. Its $\Sigma_T=\Sigma^{2,1}$ and $\pi_{p,q}$ are the atlas's.
+  - id: Voevodsky2004ZeroSlice
+    type: article
+    authors: [Vladimir Voevodsky]
+    title: On the zero slice of the sphere spectrum
+    year: 2004
+    venue: Trudy Matematicheskogo Instituta imeni V. A. Steklova (Proc. Steklov Inst. Math.)
+    volume: '246'
+    pages: 106–115
+    note: >-
+      Not read. Recorded as the proof of $s_0(\mathbb{1})=H\mathbb{Z}$ in characteristic $0$, as Levine reports it
+      (The homotopy coniveau tower, arXiv v1, p. 5; preprint of 19 December 2002 there); journal data from the
+      bibliography of Bachmann–Elmanto–Morrow (arXiv 2508.09915v1, [159]).
+  - id: Levine2008
+    type: article
+    authors: [Marc Levine]
+    title: The homotopy coniveau tower
+    year: 2008
+    venue: Journal of Topology
+    volume: '1'
+    pages: 217–267
+    arxiv: math/0510334
+    note: >-
+      Read as arXiv v1 (16 Oct 2005) on the page images of pp. 5 and 59–60; theorem numbers are those of v1, the
+      published version was not compared. Journal data from the bibliographies of Levine (arXiv 1201.0279v2, [10]) and
+      Bachmann–Elmanto–Morrow ([110]). Identifies the slice tower over a perfect field with the homotopy coniveau
+      tower and proves $\sigma_0\mathbb{1}\cong H\mathbb{Z}$ (Theorem 10.5.1).
+  - id: Levine2013
+    type: article
+    authors: [Marc Levine]
+    title: Convergence of Voevodsky's slice tower
+    year: 2013
+    venue: Documenta Mathematica
+    volume: '18'
+    pages: 907–941
+    arxiv: '1201.0279'
+    note: >-
+      Read as arXiv v2 (7 Mar 2013) on the page images of pp. 2–4. Journal data from the bibliography of
+      Bachmann–Elmanto–Østvær (arXiv 2003.04006v3, [Lev13]). Its $\Pi_{a,b}$ is the atlas's $\pi_{a+b,b}$ (as in
+      Levine2014).
+  - id: Levine2013AdamsNovikov
+    type: preprint
+    authors: [Marc Levine]
+    title: The Adams–Novikov spectral sequence and Voevodsky's slice tower
+    year: 2013
+    arxiv: '1311.4179'
+    note: >-
+      Read as arXiv v3 (3 Oct 2015) on the page images of pp. 1–3; a published version was not checked. Over an
+      algebraically closed field of characteristic $0$ the Betti realization of the slice spectral sequence of the
+      motivic sphere is the Adams–Novikov spectral sequence after reindexing (Theorem 1).
+  - id: BachmannElmantoMorrow2025
+    type: preprint
+    authors: [Tom Bachmann, Elden Elmanto, Matthew Morrow]
+    title: A¹-invariant motivic cohomology of schemes
+    year: 2025
+    arxiv: '2508.09915'
+    note: >-
+      Read as arXiv v1 (13 Aug 2025) on the page images of pp. 5–6. Defines $\mathbb{A}^1$-invariant motivic
+      cohomology of a qcqs scheme $X$ through $H\mathbb{Z}^{\mathbb{A}}_X:=s^0\mathrm{KGL}_X$ (Definition 1.5) and
+      proves that the unit map induces $s^0(\mathbb{1}_X)\simeq H\mathbb{Z}^{\mathbb{A}}_X$ (Theorem 1.6).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4877,6 +4949,7 @@ families:
       - {ref: Levine2014, locator: 'Corollary 2 (v4, p. 2)', note: 'c: π_n(S) → Π_{n,0}S_k(k) an isomorphism for all n ∈ Z'}
       - {ref: Levine2014, locator: 'Theorem 1 (v4, p. 2)', note: c fully faithful}
       - {ref: Levine2014, locator: 'Lemmas 6.5, 6.6 and Theorem 6.7 (v4, pp. 20–21)', note: the proof}
+      - {ref: Voevodsky2002, locator: '§7, after (7.7) (p. 27)', note: 'the prediction π_{p,0}(1) = π^s_p(S^0) over an algebraically closed field of characteristic 0, from his conjectures (the weight-0 slice spectral sequence is the Adams–Novikov one); a conjecture there, not a proof'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -13458,6 +13531,96 @@ problems:
         Adams 1963 read on the page images of pp. 181–184 (A-70); Quillen's Theorem 1.1 as read for the reference
         `Quillen1971` (docs/VERIFICATION.md). The last sentence is the atlas's table `adams_image_of_j_stems_91_124`
         (Adams 1966, Quillen 1971), not read anew here.
+    added: '2026-12-05'
+  - id: voevodsky_slices_of_the_sphere
+    title: Voevodsky's conjecture on the slices of the motivic sphere spectrum
+    status: partly
+    statement: >-
+      Voevodsky's Conjecture 9: the slices of the motivic sphere spectrum are
+      $s_q(\mathbb{1})=\Sigma^q_TH_{\pi_{2q}N(MU)}$, the Eilenberg–MacLane spectrum of the complex of abelian groups
+      $\pi_{2q}N(MU)$ from the cosimplicial spectrum of $MU$, whose cohomology is
+      $\mathrm{Ext}^*_{MU_*MU}(MU_*,MU_*)_{2q}$, the Adams–Novikov $E_2$-term. He deduces it from his Conjectures 1 and 6
+      and credits the description to Charles Rezk. Over an algebraically closed field of characteristic $0$ it makes
+      the weight-$0$ slice spectral sequence the Adams–Novikov spectral sequence and predicts
+      $\pi_{p,0}(\mathbb{1})=\pi^s_p$, later proved by Levine (`levine_weight_zero`). Levine wrote out the proof of
+      the conjecture from the Hopkins–Morel computation of the slices of $\mathrm{MGL}$ (completed by Hoyois), over
+      the fields of his paper, and later identified the two spectral sequences after reindexing. Other base
+      schemes are not recorded here.
+    history:
+      - {date: 2002, event: 'stated (Conjecture 9), deduced from Conjectures 1 and 6; the description of the slices credited to Rezk', ref: Voevodsky2002, locator: '§3.4, Conjecture 9 (pp. 11–12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
+      - {date: 2002, event: 'predicted consequence: over an algebraically closed field of characteristic 0, π_{p,0}(1) = π^s_p', ref: Voevodsky2002, locator: '§7, after (7.7) (p. 27)'}
+      - {date: 2013, event: 'proof written out from the Hopkins–Morel theorem (Conjecture 8.1, its proof, Theorem 8.6), without claim to originality; E_2-terms compared over an algebraically closed field of characteristic 0 (Theorem 8.3)', ref: Levine2014, locator: '§8 (v4, pp. 23–29)', note: 'the field hypotheses of §8 are not restated there; the Hopkins–Morel theorem is cited from Hoyois'' preprint'}
+      - {date: 2013, event: 'the Betti realization of the slice spectral sequence of the sphere is the Adams–Novikov spectral sequence after reindexing, k algebraically closed of characteristic 0', ref: Levine2013AdamsNovikov, locator: 'Introduction and Theorem 1 (v3, pp. 1–2)'}
+    about:
+      - {atlas: motivic_stable}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Every step read at its locator on the page images: Voevodsky's scan pp. 4, 11–12, 27; Levine arXiv
+        1201.0283v4 pp. 23–25, 28–29; arXiv 1311.4179v3 pp. 1–2. The status `partly` is the atlas's: the sources read
+        settle the conjecture over fields (Levine's setting) and say nothing about other bases (Spitzweck's work over
+        Dedekind domains is not in the atlas).
+    added: '2026-12-05'
+  - id: voevodsky_zero_slice
+    title: The zero slice of the motivic sphere spectrum is HZ (Voevodsky's Conjecture 10)
+    status: proved
+    statement: >-
+      Voevodsky's Conjecture 10: $s_0(\mathbb{1})=H\mathbb{Z}$, the zeroth slice of the motivic sphere spectrum is the
+      motivic Eilenberg–MacLane spectrum. He splits it into a divisibility part (the fiber of $\mathbb{1}\to
+      H\mathbb{Z}$ lies in $\Sigma^1_T\mathrm{SH}^{\mathrm{eff}}$) and T-rigidity, says the divisibility part is
+      unknown even over a field of characteristic $0$, and calls the conjecture fundamental: it gives every slice a
+      natural $H\mathbb{Z}$-module structure. Voevodsky proved it in characteristic $0$; Levine proved it over every
+      perfect field, through the homotopy coniveau tower. Over an arbitrary qcqs scheme, Bachmann, Elmanto and Morrow
+      take $H\mathbb{Z}:=s^0\mathrm{KGL}$ as the definition of $\mathbb{A}^1$-invariant motivic cohomology and prove
+      that the unit induces $s^0(\mathbb{1})\simeq H\mathbb{Z}$; with this definition they establish Conjectures 10
+      and 17, and Conjecture 12 by their weight-zero equivalence.
+    history:
+      - {date: 2002, event: 'stated (Conjecture 10); divisibility part unknown even over a field of characteristic 0', ref: Voevodsky2002, locator: 'Conjecture 10 and the paragraph after it (p. 12); Introduction (p. 4)', note: 'lecture at Irvine, 1998; published 2002'}
+      - {date: 2004, event: 'proved over fields of characteristic 0', ref: Voevodsky2004ZeroSlice, locator: 'as reported by Levine, The homotopy coniveau tower (arXiv v1, p. 5)', second_hand: true}
+      - {date: 2008, event: 'proved over perfect fields: σ_0 1 ≅ HZ, the 0th layer of the homotopy coniveau tower, which is the slice tower', ref: Levine2008, locator: 'Theorem 10.5.1 (arXiv v1, p. 59); Introduction (p. 5)'}
+      - {date: 2025, event: 'over every qcqs scheme, with HZ defined as s^0 KGL: the unit induces s^0(1) ≃ HZ; Conjectures 10, 12 and 17 established', ref: BachmannElmantoMorrow2025, locator: 'Theorem 1.6(1) (v1, p. 5); Remark 1.7 (p. 6)'}
+    about:
+      - {atlas: motivic_stable}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images: Voevodsky's scan pp. 4, 12; Levine arXiv math/0510334v1 pp. 5, 59; Bachmann–Elmanto–Morrow
+        arXiv 2508.09915v1 pp. 5–6. Voevodsky's 2004 paper was not read; that step is Levine's report. That Levine's
+        $\sigma_0$ is the zeroth slice rests on his identification of the two towers over a perfect field (p. 5,
+        Theorem 9.0.3, not read in full).
+    added: '2026-12-05'
+  - id: voevodsky_slice_convergence
+    title: Convergence of the slice filtration for finite spectra (Voevodsky's Conjecture 13)
+    status: partly
+    statement: >-
+      Voevodsky's Conjecture 13: every finite motivic spectrum $E$, in particular the sphere spectrum, is convergent
+      for the slice filtration, that is $\bigcap_{i\geq0}f_{q+i}\pi_{p,n}(f_qE)=0$ for all $p,n,q$ (Definition 7.1),
+      so that the slice spectral sequence computes $\pi_{p,n}(E)$. Modulo his other conjectures he shows it
+      equivalent to convergence of the motivic Adams spectral sequence for finite spectra, notes that the rational
+      Moore spectrum is not convergent, and calls the convergence conjectures guesses. As stated it is false: over
+      $\mathbb{R}$, for the mod-$\ell$ Moore spectrum, $\ell$ odd, the filtration on $\pi_{0,0}$ is constant and
+      nonzero (Kriz, in Levine). Levine proves it over perfect fields of finite cohomological dimension after
+      inverting the exponential characteristic: the filtration is finite on every stalk. For fields of finite
+      virtual cohomological dimension, such as $\mathbb{R}$, he conjectures convergence of the completed tower.
+    history:
+      - {date: 2002, event: 'stated (Conjecture 13), with the definition of convergence (Definition 7.1)', ref: Voevodsky2002, locator: 'Definition 7.1 (p. 22); Conjecture 13 and Lemmas 7.3, 7.4 (pp. 23–25); Introduction (pp. 4–5)', note: 'lecture at Irvine, 1998; published 2002'}
+      - {date: 2013, event: 'false as stated: over R the mod-ℓ Moore spectrum (ℓ odd) is not convergent (Kriz)', ref: Levine2013, locator: 'Remarks 1, item 2 (v2, p. 3)'}
+      - {date: 2013, event: 'true over perfect fields of finite cohomological dimension after inverting the exponential characteristic; conjectured for the completed tower over fields of finite virtual cohomological dimension', ref: Levine2013, locator: 'Theorem 4, Remarks 2 and Conjecture 5 (v2, p. 4)'}
+    about:
+      - {atlas: motivic_stable}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Read on the page images: Voevodsky's scan pp. 4, 22–25; Levine arXiv 1201.0279v2 pp. 2–4 (Levine's Conjecture 1
+        restates Voevodsky's Conjecture 13 over a perfect field). Kriz's example is as Levine reports it. Later work
+        (Bachmann–Elmanto–Østvær, a derived variant) was not read at a locator and is not entered. The status `partly`
+        is the atlas's reading: refuted as stated, proved in a large case.
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

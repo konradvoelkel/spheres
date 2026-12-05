@@ -2419,3 +2419,26 @@ $\alpha_1\beta_2$ at $p=5$ and $\alpha_1\beta_1$ at $p=7$ both in 93. A nonzero 
 subgroup $\mathbb{Z}/p$. Against the atlas: $\mathbb{Z}/5$ in $\pi^s_{38}$, $\pi^s_{45}$ (Isaksen–Wang–Xu), $\pi^s_{86}$
 (bounds), $\mathbb{Z}/7$ in $\pi^s_{82}$, 5-primary $\pi^s_{93}=\mathbb{Z}/5$ (Ravenel, $\alpha_1\beta_2$); the 7-primary
 part of $\pi^s_{93}$ was not in the atlas. No conflict.
+
+## Log, 2026-12-05 (Claude, motivic stable: Voevodsky's open problems, Conjectures 9, 10, 13, and their resolutions)
+
+Voevodsky read in Konrad's scan (OCR copy, sha256 6cab8f8a3d6e… of the original scan per the reader's findings), always on
+the page images; printed pages 3–34 of the volume (PDF page = printed page − 2): pp. 3–5, 11–12, 22–27. The other sources
+were read on the page images of the local cache copies (`/media/konrad/xtraspace/caches/spheres-literature/`).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Voevodsky, Open problems I (Int. Press Lect. Ser. 3, 2002) | Introduction (pp. 4–5); §2 (p. 5) | main conjecture is Conjecture 10; the description of the slices of the sphere first suggested by Rezk; the convergence conjectures are guesses; $S$ a Noetherian scheme | all three problems |
+| Voevodsky 2002 | §3.4, Conjecture 6 (p. 11), Conjecture 9 (p. 12) | Conjectures 1 and 6 give $s_q(\mathbb{1})=\Sigma^q_TH_{\pi_{2q}N(MU)}$; cohomology of $\pi_{2q}N(MU)$ is $\mathrm{Ext}_{MU_*MU}(MU_*,MU_*)_{2q}$ | `voevodsky_slices_of_the_sphere` |
+| Voevodsky 2002 | Conjecture 10 and the paragraph after it (p. 12) | $s_0(\mathbb{1})=H\mathbb{Z}$; equivalent to divisibility plus T-rigidity; divisibility unknown even over a field of characteristic 0 | `voevodsky_zero_slice` |
+| Voevodsky 2002 | Definition 7.1 (p. 22); Conjecture 13, Lemmas 7.3–7.4 (pp. 23–25) | convergence: $\bigcap_{i\ge0}f_{q+i}\pi_{p,n}(f_qE)=0$; every finite spectrum convergent; $\mathbb{1}_\mathbb{Q}$ is not; equivalent modulo the rest to convergence of the motivic Adams spectral sequence | `voevodsky_slice_convergence` |
+| Voevodsky 2002 | §7, (7.6)–(7.7) and the display after (p. 27) | for $k$ algebraically closed of characteristic 0 the weight-0 slice spectral sequence becomes the Adams–Novikov one; prediction $\pi_{p,0}(\mathbb{1})=\pi^s_p(S^0)$ | `voevodsky_slices_of_the_sphere`; citation on `levine_weight_zero` |
+| Levine, A comparison … (arXiv 1201.0283v4) | §8, Conjecture 8.1, Theorem 8.3, proof of 8.1, Theorem 8.6 (pp. 23–25, 28–29) | Voevodsky's Conjecture 9 restated and proved from Hopkins–Morel (via Hoyois), "without any claim to originality"; $E_2$ comparison for $k$ algebraically closed of characteristic 0 | `voevodsky_slices_of_the_sphere` |
+| Levine, The Adams–Novikov spectral sequence and Voevodsky's slice tower (arXiv 1311.4179v3) | Introduction, Theorem 1 (pp. 1–2) | $k$ algebraically closed, characteristic 0: the slice (Atiyah–Hirzebruch) spectral sequence for $\pi_{*,0}$ and the Adams–Novikov spectral sequence agree after reindexing | `voevodsky_slices_of_the_sphere` |
+| Levine, The homotopy coniveau tower (arXiv math/0510334v1) | Introduction (p. 5); Theorem 10.5.1 (p. 59) | over a perfect field, rev: $H\mathbb{Z}\to\sigma_0\mathbb{1}$ an isomorphism; Voevodsky proved the characteristic-0 case by another method | `voevodsky_zero_slice` |
+| Bachmann–Elmanto–Morrow (arXiv 2508.09915v1) | Definition 1.5, Theorem 1.6 (p. 5); Remark 1.7 (p. 6) | qcqs $X$: $H\mathbb{Z}^{\mathbb{A}}_X:=s^0\mathrm{KGL}_X$; the unit induces $s^0(\mathbb{1}_X)\simeq H\mathbb{Z}^{\mathbb{A}}_X$; with this definition Conjectures 10, 17 established, 12 by the weight-zero equivalence, 1, 7 vacuous | `voevodsky_zero_slice` |
+| Levine, Convergence of Voevodsky's slice tower (arXiv 1201.0279v2) | Conjecture 1 (p. 2); Remarks 1, item 2 (p. 3); Theorem 4, Remarks 2, Conjecture 5 (p. 4) | restates Conjecture 13 over a perfect field; false over $\mathbb{R}$ for $\mathbb{S}_k/\ell$ (Kriz); true over perfect fields of finite cohomological dimension after inverting the exponential characteristic | `voevodsky_slice_convergence` |
+
+Not read: Voevodsky, On the zero slice of the sphere spectrum (2004), entered second hand from Levine 2008 p. 5. Levine
+2008 Theorem 9.0.3 (slice tower = homotopy coniveau tower) read only as stated in the introduction. Spitzweck (slices
+over Dedekind domains), Hopkins–Morel, Hoyois, Bachmann–Elmanto–Østvær (derived convergence) not read.
