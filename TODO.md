@@ -10,6 +10,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Decide: split the site build out of the unit that holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a change in `service/publish.py` and the role.
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Contact for both formal-conjectures and the Tau Ceti homotopy roadmaps: Paul Lezeau. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list. Details: the formalization register of 2026-12-05 (scratchpad, not in git).
 - [ ] Papers to obtain for the literature campaign: 37, best first, with bibliographic data, in `research/literature/for-konrad-pdfs.md` (local, 2026-12-05). No page needs Konrad's eyes: every page called "garbled" has a legible image (Mahowald's Memoir 72 Table 4.2 too; its layout, not the scan, defers lead L087).
+- [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 - [ ] Publication (leave staging): pre-publication audit (PLAYBOOK §5.10), then `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
 
 ## Data
@@ -20,6 +21,9 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side): read a source at a locator.
 - [ ] Original sources for tables (SPEC §13.10; roles, cell citations and E088/E089 are built): bring the two Toda tables up to it (Toda 1962 as a reference, its chapter locators, `role: original`; Hatcher as `transcribed_from`).
 - [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt. Each with its original attributions (SPEC §13.10).
+- [ ] Explicit rational stems over Spec ℤ (proposal in queue package C-25): with Borel 1974 ($K_j(\mathbb{Z})\otimes\mathbb{Q}$) and Soulé 1979
+  (Adams weight of the Borel classes) read at a locator, DFJK Cor. 6.2 gives $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$
+  for $k\geq1$ and $0$ at every other cell with $m\geq1$. Neither source is on arXiv (Weibel's K-theory handbook chapter would do).
 - [ ] Enter the values the modelling of 2026-12-05 made possible, each after reading its source at the locator:
   Ormsby 2011 (bounds over `p_adic_field`, residue characteristic odd), Asok–Fasel–Hopkins Theorem 5.3.3 (a rationalized
   family).
@@ -53,6 +57,8 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
   `is_prime(p) and p >= 5` instead of listing the primes 5…47.
 - [ ] Technique `adams_conjecture`: add `Adams1963` to its references (label "Adams 1963; proved by Quillen, Sullivan").
 - [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
+- [ ] `lit.py` `same_work`: a three-word title prefix plus the first author's name matched the tmf book (Douglas et al.,
+  2014) to arXiv 1103.4187 (Douglas–Henriques, a different work); also compare the year or the author list.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 

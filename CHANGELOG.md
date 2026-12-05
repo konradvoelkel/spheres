@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka
+## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
 - Konrad: the project is "Atlas of Spheres", short "spheres". The GitHub repository `konradvoelkel/motivic-sphere-atlas`
   is renamed to `konradvoelkel/spheres` (still private; GitHub redirects the old URL); the Python and npm package
