@@ -1753,3 +1753,17 @@ Barratt–Mahowald–Tangora's (quoted by Wang–Xu).
 | Miller (v2) | §1.2, Theorem 1.1 (Browder), p. 1029-04; §1.3, p. 1029-05 | Browder: vanishes except in dimensions $2(2^j-1)$, detected by $h_j^2$; HHR amounts to $h_j^2$ supporting a differential for all $j>6$ | note `kervaire_invariant_one` (exposition) |
 
 Both read in the text layer (LaTeX sources, clean); Miller's Theorem 0.1 also on the page image (150 dpi).
+
+## Log, 2026-12-04 (Claude, classical stems: Mahowald, bo-resolutions)
+
+Read in the journal version (Pacific J. Math. 92, 1981, PDF from Mathematical Sciences Publishers), on the page images
+of pp. 365–366 and in the text of pp. 367 and 381–383.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1981 (journal) | Theorem 1.1 (pp. 365–366) | 2-locally, $E_\infty^{0,t}$ of the bo-resolution is $\mathbb{Z}$ ($t=0$), $\mathbb{Z}/2$ ($t\equiv1,2$ mod 8), else 0; $E_\infty^{1,t}$ is $\mathbb{Z}/2^{\rho(k)}$ ($t=4k$, $4k\equiv2^{\rho(k)-1}$ mod $2^{\rho(k)}$), $\mathbb{Z}/2$ ($t\equiv1,2$ mod 8), else 0, all $v_1$-periodic; $E_\infty^{s,t}=0$ for $6s>t+12$ and an $\mathbb{F}_2$-vector space for $s>1$ | technique `bo_resolution` |
+| Mahowald 1981 | Theorem 2.4 (p. 367) | $bo\wedge bo\simeq\Omega^+\wedge bo$, $\Omega^+$ a wedge of suspended Thom spectra $B(i)$ | technique `bo_resolution` |
+| Mahowald 1981 | Theorem 6.3 (p. 382) | the only $v_1$-periodic elements of $\pi_*(S^0)$ are those in $E_\infty^{0,*}$ and $E_\infty^{1,*}$ | technique `bo_resolution` |
+
+Not entered: the $E_\infty$-term as cells (a spectral-sequence term is not a group; the groups it describes in stems
+$4k-1$ are the image of J, which is A-14's from Adams J(X) IV); the unstable and Moore-spectrum statements of §§2–5.

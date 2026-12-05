@@ -154,6 +154,8 @@
 - Hill, Hopkins and Ravenel, *On the non-existence of elements of Kervaire invariant one* (arXiv 0908.3724v4), and
   Miller's Bourbaki exposé on it (arXiv 1104.4523v2), read: the exclusion of Kervaire invariant one from dimension 254 on is
   now cited first-hand (Theorem 1.1; Theorem 0.1) in the note "Kervaire invariant one — dimensions 2, 6, 14, 30, 62, 126".
+- Mahowald, *bo-resolutions* (Pacific J. Math. 1981): the technique "bo-resolution", the spectral sequence that
+  determines the $v_1$-periodic 2-primary stable stems.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
