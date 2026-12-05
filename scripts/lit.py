@@ -179,8 +179,11 @@ def title_key(title: str) -> str:
     `$\\eta$`, `$η$` and `eta` agree."""
     t = "".join(GREEK.get(ch, ch) for ch in title)
     t = _TEX_FONT.sub("", t)
-    t = re.sub(r"\\([A-Za-z]+)", r" \1 ", t)  # \eta -> eta
+    t = re.sub(r"\\([A-Za-z]+)", r"\1", t)  # \eta -> eta
     t = re.sub(r"[$_^{}]", "", t)  # v_1 -> v1, A^1 -> A1, {R} -> R
+    t = re.sub(
+        r"(?<=\w)[-\u2010\u2011](?=\w)", "", t
+    )  # non-existence = nonexistence, eta-inverted = η-inverted
     return " ".join(re.sub(r"[^a-z0-9]+", " ", fold(t).lower()).split())
 
 
