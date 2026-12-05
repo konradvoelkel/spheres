@@ -67,7 +67,8 @@ const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note ||
 
 const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
   [/\\mathbb\{R\}/g, "ℝ"], [/\\mathbb\{Z\}/g, "ℤ"], [/\\mathbb\{F\}/g, "𝔽"], [/\\smallsetminus\s*/g, "∖"], [/\\wedge\s*/g, "∧"],
-  [/\\geq\s*/g, "≥"], [/\\neq\s*/g, "≠"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\sigma/g, "σ"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
+  [/\\geq\s*/g, "≥"], [/\\leq?(?![a-zA-Z])\s*/g, "≤"], [/\\neq\s*/g, "≠"], [/\\frac\s*(?:\{([^{}]*)\}|(\w))\s*(?:\{([^{}]*)\}|(\w))/g, "$1$2/$3$4"],
+  [/\\tau/g, "τ"], [/\\eta/g, "η"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\sigma/g, "σ"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
   [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);

@@ -206,8 +206,9 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   await expect(note.locator("summary")).toContainText("the image of J");
   await expect(note).not.toHaveAttribute("open", "");
   // the drawer, everything collapsed, is far shorter than its 4,700 px before the review (measured before a note opens:
-  // an open note's length is the note's, not the drawer's)
-  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3000);
+  // an open note's length is the note's, not the drawer's). 3,300 since 2026-12-05: with Gheorghe–Isaksen each motivic
+  // link of this cell names two maps (about 2,200 px after the review, 3,080 px then)
+  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3300);
   await note.locator("summary").click();
   await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
   // the value row needs no scrollbar
