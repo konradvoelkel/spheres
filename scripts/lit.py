@@ -685,7 +685,10 @@ def fetched_text(c: Campaign, p: dict[str, Any]) -> str:
 def same_work(p: dict[str, Any], r: dict[str, Any]) -> bool:
     """A journal title that extends the arXiv title (or the other way round), by the same first author:
     'Smooth models of motivic spheres' and '... and the clutching construction'. At least three words in
-    common, on a word boundary."""
+    common, on a word boundary. When both records list two or more authors, the surnames must agree as sets:
+    'Topological modular forms' (Douglas, Francis, Henriques, Hill; the book) is not '... and conformal nets'
+    (Douglas, Henriques). A record with a single author (often a bibliography's first author only) is
+    compared by that author alone."""
     a, b = sorted(
         (title_key(p.get("title") or ""), title_key(r.get("title") or "")),
         key=len,
@@ -695,9 +698,15 @@ def same_work(p: dict[str, Any], r: dict[str, Any]) -> bool:
     pa, ra = p.get("authors") or [], r.get("authors") or []
     if not pa or not ra:
         return False
-    return (
-        fold(split_name(pa[0])[1]).lower() == fold(split_name(ra[0])[1]).lower()
-    )
+
+    def sur(name: str) -> str:
+        return fold(split_name(name)[1]).lower()
+
+    if sur(pa[0]) != sur(ra[0]):
+        return False
+    if len(pa) > 1 and len(ra) > 1:
+        return {sur(x) for x in pa} == {sur(x) for x in ra}
+    return True
 
 
 def fetch_local(c: Campaign, p: dict[str, Any], src: Path) -> dict[str, Any]:

@@ -57,8 +57,6 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
   `is_prime(p) and p >= 5` instead of listing the primes 5…47.
 - [ ] Technique `adams_conjecture`: add `Adams1963` to its references (label "Adams 1963; proved by Quillen, Sullivan").
 - [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
-- [ ] `lit.py` `same_work`: a three-word title prefix plus the first author's name matched the tmf book (Douglas et al.,
-  2014) to arXiv 1103.4187 (Douglas–Henriques, a different work); also compare the year or the author list.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 

@@ -193,6 +193,29 @@ def test_title_key_reads_latex_and_greek() -> None:
     assert not lit.same_work(
         {"title": "Motivic spheres", "authors": ["A. Asok"]}, arx
     )  # under three words
+    assert lit.same_work(
+        {**adf, "authors": ["Aravind Asok", "Brent Doran", "Jean Fasel"]}, arx
+    )  # full author lists that agree
+    assert lit.same_work(
+        {**adf, "authors": ["Asok, Aravind", "Doran, Brent", "Fasel, Jean"]},
+        arx,
+    )
+    # the tmf book (2026-12-06): same first author, three-word prefix, different work
+    book = {
+        "title": "Topological modular forms",
+        "authors": [
+            "Christopher L. Douglas",
+            "John Francis",
+            "Andre G. Henriques",
+            "Michael A. Hill",
+        ],
+    }
+    nets = {
+        "title": "Topological modular forms and conformal nets",
+        "authors": ["Christopher L. Douglas", "André G. Henriques"],
+    }
+    assert not lit.same_work(book, nets)
+    assert not lit.same_work(nets, book)
 
 
 def test_parse_atom() -> None:
