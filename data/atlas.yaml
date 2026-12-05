@@ -647,6 +647,32 @@ vocabularies:
             Written by Claude from the cited passages, read 2026-12-04 on the page images of the journal version (JSTOR), and
             James 1957 as read for A-47 (the original of the exact EHP sequence). The
             last sentence paraphrases Theorems 1.1–1.4 (the $v_1$-periodic homotopy of odd spheres).
+    - id: adams_conjecture
+      label: Adams conjecture (Quillen, Sullivan)
+      category: operations
+      description: >-
+        For a vector bundle $x$ over a finite complex and an integer $k$, some power $k^n$ kills $J(\psi^kx-x)$; proved by
+        Quillen and by Sullivan. It controls the image of the stable J-homomorphism.
+      references: [Quillen1971]
+      summary:
+        text: >-
+          Adams conjectured that for every integer $k$ and every real vector bundle $x$ over a finite complex,
+          $k^nJ(\psi^kx-x)=0$ for some $n$, where $\psi^k$ is the Adams operation and $J$ sends a bundle to its sphere
+          bundle up to fiber homotopy. Quillen proved it by reducing to bundles with finite structure group, where Brauer
+          induction applies, and by lifting modular representations of $GL_n(\mathbb{F}_q)$ and $O_n(\mathbb{F}_q)$ to get
+          enough such bundles. With it, the e-invariant detects a direct summand of $\pi^s_{8k-1}$.
+        citations:
+          - {ref: Quillen1971, locator: '§0 Introduction (p. 67); Theorem 1.1 (p. 68)'}
+          - {ref: Quillen1971, locator: 'Proposition 1.2, (1.3)–(1.5), Theorem 1.6 (pp. 68–69)'}
+          - {ref: Ravenel1984, locator: 'proof of Theorem 10.12 (p. 409): the e-invariant detects a direct summand of π_{8k−1}, from the Adams conjecture or Adams''s more delicate arguments'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-04'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-04 (Quillen on the page images of pp. 67–68 and in the text of p. 69; Ravenel on
+            the page image of p. 409). Adams's papers J(X) I–IV, where the consequences for the stems are drawn, were not read
+            for this technique.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -2238,6 +2264,19 @@ references:
       Barratt's conjecture that every element of positive stem is nilpotent; Corollary 4.2 (p. 718): an exponent for
       elements of order $p$; Corollaries 8.2 and 8.4 (p. 731): every element of positive stem in the 2-component and
       in the $p$-component is nilpotent. The method is the theory of extended powers $D_n(X)$.
+  - id: Quillen1971
+    type: article
+    authors: [Daniel Quillen]
+    title: The Adams conjecture
+    year: 1971
+    venue: Topology
+    volume: '10'
+    pages: 67–80
+    doi: 10.1016/0040-9383(71)90018-8
+    note: >-
+      Read in a scan of the journal version (received 3 July 1970): pp. 67–68 on the page images, p. 69 (to Theorem 1.6) in the text, and
+      the reference list. Theorem 1.1 (p. 68) is the Adams conjecture for real vector bundles; the paper states no
+      consequence for the stable stems.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable

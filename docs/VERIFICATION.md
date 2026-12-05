@@ -1824,3 +1824,18 @@ and 731.
 | Nishida 1973 (journal) | §0 Introduction (p. 707) | proves Barratt's conjecture: every element of positive stem of the stable stems is nilpotent; extended powers $D_n(X)$; the general method gives large exponents, Corollary 4.2 better ones | note `nilpotence` |
 | Nishida 1973 | Theorem 4.1, Corollary 4.2 (p. 718) | $\gamma\in\pi^s_*(S^0;p)$ of order $p$: $\gamma^{n+1}=0$ for the least $n$ with stem $\gamma<[(2p-3)n/p]-1$ | note `nilpotence` |
 | Nishida 1973 | Corollaries 8.2, 8.4 (p. 731) | every element of $\pi^s_i(S^0;2)$ and of $\pi^s_i(S^0;p)$, $i>0$, is nilpotent | note `nilpotence` |
+
+## Log, 2026-12-04 (Claude, classical stable: Quillen, the Adams conjecture)
+
+Read in a scan of the journal version (Topology 10, 1971, received 3 July 1970): page images of pp. 67–68, text of p. 69
+up to Theorem 1.6, and the reference list.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Quillen 1971 (journal) | §0 Introduction (p. 67) | the Adams conjecture: $k^nJ(\psi^kx-x)=0$ for some $n$; Sullivan's independent proof; the method via finite structure groups | technique `adams_conjecture` |
+| Quillen 1971 | Theorem 1.1 (p. 68) | the conjecture for real vector bundles over a finite complex | technique `adams_conjecture` |
+| Quillen 1971 | Proposition 1.2, (1.3)–(1.5), Theorem 1.6 (pp. 68–69) | reduction to bundles with finite structure group (Brauer induction); lifting modular representations of $GL_n(\mathbb{F}_q)$, $O_n(\mathbb{F}_q)$ | technique `adams_conjecture` |
+| Ravenel 1984 (journal) | proof of Theorem 10.12 (p. 409, page image) | the e-invariant detects a direct summand of $\pi_{8k-1}$, via the Adams conjecture or Adams's arguments | technique `adams_conjecture` (last sentence of the summary) |
+
+Quillen states no consequence for the stable stems; the link to the image of J is Ravenel's sentence (and Adams's J(X)
+papers, not read here).

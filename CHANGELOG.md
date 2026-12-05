@@ -164,6 +164,8 @@
   refutation at every prime and every height $\ge2$, added to the note on periodic families and the telescope conjecture; and the first four problems with a history on /open/: Ravenel's telescope and nilpotence conjectures, the Kervaire invariant one problem and Mahowald's $v_1$-exponent conjecture.
 - Nishida, *The nilpotency of elements of the stable homotopy groups of spheres* (J. Math. Soc. Japan 1973): a note that
   every element of positive stem is nilpotent (Barratt's conjecture), with Ravenel's generalization and its proof; and Barratt's nilpotence conjecture as a problem on /open/, proved by Nishida.
+- Quillen, *The Adams conjecture* (Topology 1971): the technique "Adams conjecture", which controls the image of the
+  J-homomorphism in the stable stems.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
