@@ -52,6 +52,11 @@ Approved by Konrad ("Atlas modelling: yes to all your suggestions").
   `araki_iriye_low_stems` (Proposition 7.0, Theorems 7.6–13.12), now cited on the table and on each of its 63 cells with the theorem
   item and $n$; Dugger–Isaksen's Table 1 becomes the `transcribed_from` source. All 63 values agree. A misprint in Theorem 13.12 v)
   ($\pi^S_{n+6}$ for $\pi^S_{-8n+6}$) is recorded as the erratum `araki_iriye_1982_theorem_13_12_v`.
+- Bredon 1967 (`Bredon1967`, Bull. AMS 73, 269–273), an announcement read on the page images: the original attribution for the
+  $C_2$ fixed point map rules `fixed_points_negative` and `fixed_points_split` (now also cited to Araki–Iriye's proofs, Propositions
+  7.0, 4.8, 4.2, 5.2), for the cells $\pi^{C_2}_{n,n}$, $1\le n\le7$, and for the note `bredon_landweber_coweight_zero`; the problem
+  `bredon_fixed_point_image_conjecture` (stated 1967, proved by Landweber 1969). At $(8,8)$ a cell note sets Bredon's printed kernel
+  $Z_{16}$ against Araki–Iriye's $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$.
 
 ## 2026-12-05 (night) — literature packages: Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley
 - Milnor–Moore, *On the structure of Hopf algebras* (Annals of Math. 81 (1965) 211–264): the technique `milnor_moore`, the

@@ -2850,6 +2850,20 @@ references:
       $\pi^S_{p+q}$ and the fixed point map to $\pi^S_q$, so $\pi^S_{p,q}$ is the atlas's $\pi^{C_2}_{s,w}$ with $s=p+q$,
       $w=p$. The stems $p+q\leq8$ are computed here, one theorem per stem (Proposition 7.0 and Theorems 7.6, 8.7, 9.6,
       10.11, 11.3, 12.4, 13.12, 14.18, 15.26); the stems up to 13 were announced for later parts.
+  - id: Bredon1967
+    type: article
+    authors: [Glen E. Bredon]
+    title: Equivariant stable stems
+    year: 1967
+    venue: Bulletin of the American Mathematical Society
+    volume: '73'
+    pages: 269–273
+    note: >-
+      An announcement without proofs ("The proofs of these results will be published elsewhere", p. 272), communicated
+      November 14, 1966; read on the page images of a scan of the journal pages. $S^n(r)$ is the $n$-sphere with an
+      involution whose fixed set has codimension $r$; the doubly stable group $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ has forgetful
+      map to $\pi_n$ and fixed point map to $\pi_{n-k}$, so it is the atlas's $\pi^{C_2}_{s,w}$ with $s=n$, $w=k$
+      (Araki–Iriye and Landweber write it $\pi^S_{k,n-k}$). Bredon writes $Z_m$ for $\mathbb{Z}/m$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3420,8 +3434,18 @@ map_rules:
     base: {id: C2}
     status: proved
     statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is an isomorphism for $s<0$.
-    citations: [{ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Araki–Iriye, Proposition 7.0'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Araki–Iriye not read'}
+    citations:
+      - {ref: Bredon1967, locator: 'Proposition (p. 271)', role: original, note: 'announced without proof: if n < 0, φ: π_{n,k} → π_{n−k} is an isomorphism'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22)', role: confirmation, note: 'φ: π^S_{p,q} ≅ π^S_q for p + q < 0, from the (−1,−1)-connectivity of the τ-spectrum SR; s = p + q, s − w = q'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Araki–Iriye, Proposition 7.0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Bredon's Proposition (p. 271) and Araki–Iriye's Proposition 7.0 (p. 22) read on the page images of the journal
+        scans (2026-12-05); Dugger–Isaksen §1.2 read on 2026-12-04. Bredon gives no proof; Araki–Iriye's is two lines,
+        citing Araki–Murayama (not read).
     added: 2026-12-04
   - id: fixed_points_split
     title: Geometric fixed points split
@@ -3431,8 +3455,22 @@ map_rules:
     base: {id: C2}
     status: proved
     statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is split for $s\geq2w$.
-    citations: [{ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Bredon, p. 284'}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'secondary statement; Bredon not read'}
+    citations:
+      - {ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Bredon, p. 284 (Bredon''s 1968 Tulane paper, not read)'}
+      - {ref: Bredon1967, locator: 'Proposition (p. 271)', role: original, note: 'announced without proof: φ: π_{n,k} → π_{n−k} is onto if n ≥ 2k, and onto and split if k ≤ 0; the splitting for all s ≥ 2w is not stated here'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: confirmation, note: 'π^S_{p,q} ≅ λ^S_{p,q} ⊕ π^S_q for p < q or q < −1, split by χ^{q−p}∘Sq: the part s > 2w'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.2 (p. 15)', role: confirmation, note: 'φ∘Sq = id on π^S_n for Sq: π^S_n → π^S_{n,n}; Sq is not additive (sum formula there), so for s = 2w this gives onto, not a splitting'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 5.2 (p. 18)', role: confirmation, note: 'θ: π^S_n → π^S_{0,n} is a ring homomorphism with φ∘θ = id: the split for w = 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Secondary statement for $s=2w$: Dugger–Isaksen §1.2 (read 2026-12-04) quote Bredon's 1968 paper, which was not read.
+        Read first-hand on page images (2026-12-05): Bredon 1967's Proposition, which announces onto for $s\geq2w$ and a
+        splitting for $w\leq0$ (with $s\geq0$ this lies in $s\geq2w$; for $s<0$ the map is an isomorphism); Araki–Iriye's
+        Propositions 4.8, 4.2 and 5.2, which prove the splitting for $s>2w$ and surjectivity for $s=2w$. That these
+        statements combine to cover the rule except the splitting at $s=2w$ is the atlas's reading.
     added: 2026-12-04
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -7183,6 +7221,7 @@ tables:
       - {ref: DuggerIsaksen2017, locator: Table 1, role: transcribed_from, note: summarizing Araki–Iriye 1982 and Iriye 1982}
       - {ref: ArakiIriye1982, locator: 'Proposition 7.0 (p. 22); Theorems 7.6 (p. 23), 8.7 (p. 25), 9.6 (pp. 27–28), 10.11 (p. 31), 11.3 (p. 32), 12.4 (p. 34), 13.12 (p. 38)', role: original, note: 'one statement per stem p + q; each cell names its item and n'}
       - {ref: ArakiIriye1982, locator: 'Introduction (p. 1)', role: original, note: 'ψ: π_{p,q} → π_{p+q}, φ: π_{p,q} → π_q; Bredon''s π_{p+q,p}: hence s = p + q, w = p'}
+      - {ref: Bredon1967, locator: 'p. 271', role: original, note: 'announced without proof: the cells (n,n), 1 ≤ n ≤ 7, through the fixed point map; each such cell names the statement'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1, the splitting by the squaring operation Sq'}
     verification:
       level: citation_checked
@@ -7193,7 +7232,8 @@ tables:
         images of the journal scan, pp. 1–4, 18, 22–35, 38 and 53–55 (2026-12-05): all 63 cells agree with the
         original. In Theorem 13.12 v) (p. 38) the printed summand $\pi^S_{n+6}$ is read as $\pi^S_{-8n+6}$ (erratum
         `araki_iriye_1982_theorem_13_12_v`); of this table only the cell $(6,8)$ depends on that reading. Iriye's
-        Part II is not needed for these stems.
+        Part II is not needed for these stems. Bredon's announcement (pp. 269–272) read on the page images
+        (2026-12-05): his $\pi_{n,n}$ is the atlas's $(n,n)$; the cells $(1,1)$ to $(6,6)$ agree with it.
     added: '2026-12-04'
     cells:
       - source: {s: -2, w: -5}
@@ -7320,26 +7360,32 @@ tables:
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 8.7 i) (p. 25)', role: original, note: '(p,q) = (1,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: φ maps π_{1,1} isomorphically onto 2π_0, so Z'}
       - source: {s: 2, w: 2}
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 9.6 i) (p. 27)', role: original, note: '(p,q) = (2,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: φ maps π_{2,2} isomorphically onto 4π_0, so Z'}
       - source: {s: 3, w: 3}
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 10.11 ii) (p. 31)', role: original, note: '(p,q) = (3,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: φ maps π_{3,3} isomorphically onto 8π_0, so Z'}
       - source: {s: 4, w: 4}
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 11.3 ii) (p. 32)', role: original, note: '(p,q) = (4,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: φ maps π_{4,4} isomorphically onto 16π_0, so Z'}
       - source: {s: 5, w: 5}
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 12.4 iii) (p. 34)', role: original, note: '(p,q) = (5,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: φ maps π_{5,5} isomorphically onto 16π_0, so Z'}
       - source: {s: 6, w: 6}
         value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/2', plain: 'Z + Z/2'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 13.12 iii) (p. 38)', role: original, note: '(p,q) = (6,0)'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: 0 → Z_2 → π_{6,6} → 16π_0 → 0 by φ, so Z ⊕ Z/2 (the extension splits as 16π_0 is free: the atlas''s step)'}
       - source: {s: -2, w: -1}
         value: {latex: '0', plain: '0'}
         citations:
@@ -7490,7 +7536,9 @@ tables:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read off the rendered page (450 dpi); Araki–Iriye not read
+      note: >-
+        Values read off the rendered page (450 dpi). Araki–Iriye read on the page images for the cells $(7,7)$ and $(8,8)$
+        only (Theorems 14.18 iv) and 15.26 iv), 2026-12-05): both agree; Bredon's announcement read there too.
     added: '2026-12-04'
     cells:
       - {source: {s: -2, w: -6}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
@@ -7522,8 +7570,20 @@ tables:
       - {source: {s: 9, w: 8}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: '(Z/2)^6'}}
       - {source: {s: 10, w: 9}, value: {latex: '(\mathbb{Z}/2)^{3}', plain: '(Z/2)^3'}}
       - {source: {s: 11, w: 10}, value: {latex: '\mathbb{Z}/504\oplus\mathbb{Z}/2', plain: 'Z/504 + Z/2'}}
-      - {source: {s: 7, w: 7}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
-      - {source: {s: 8, w: 8}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}}
+      - source: {s: 7, w: 7}
+        value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 14.18 iv) (p. 45)', role: original, note: '(p,q) = (7,0): Z·y₇ ⊕ Z/2 ⊕ Z/2'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: 0 → Z_2 ⊕ Z_2 → π_{7,7} → 16π_0 → 0 by φ, so Z ⊕ (Z/2)^2 (splits as 16π_0 is free: the atlas''s step)'}
+      - source: {s: 8, w: 8}
+        value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{4}', plain: 'Z + (Z/2)^4'}
+        note: >-
+          Bredon prints the kernel of the fixed point map here as $Z_{16}$; Araki–Iriye's group is $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$,
+          whose torsion $(\mathbb{Z}/2)^4$ is that kernel (it has order 16 but is not cyclic). The atlas's reading: $\phi$
+          lands in the torsion-free $\pi_0$ and is nonzero here.
+        citations:
+          - {ref: ArakiIriye1982, locator: 'Theorem 15.26 iv) (p. 54)', role: original, note: '(p,q) = (8,0): Z·η̂y₇ ⊕ (Z/2)^4'}
+          - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', note: 'announced without proof: 0 → Z_16 → π_{8,8} → 16π_0 → Z_2 by φ; the image (index 2 in 16π_0) agrees, the kernel as printed is cyclic'}
       - {source: {s: 9, w: 9}, value: {latex: '\mathbb{Z}\oplus(\mathbb{Z}/2)^{2}', plain: 'Z + (Z/2)^2'}}
       - {source: {s: 10, w: 10}, value: {latex: '\mathbb{Z}\oplus\mathbb{Z}/3', plain: 'Z + Z/3'}}
       - {source: {s: 7, w: 8}, value: {latex: '\mathbb{Z}/120\oplus\mathbb{Z}/2', plain: 'Z/120 + Z/2'}}
@@ -12826,6 +12886,8 @@ notes:
     citations:
       - {ref: Landweber1969, locator: 'Theorem 2.2 with the definitions of a_n and b_n (pp. 125–126)', note: 'φ: π^S_{n,0} → π^S_0 ≅ Z has image b_n π^S_0 for n > 0; b_n = 2a_n if n ≢ 0 (4), 4a_n if n ≡ 0 (4); a_n = 2^{θ(n)}, θ(n) the number of 0 < k < n with k ≡ 0, 1, 2, 4 (8)'}
       - {ref: Landweber1969, locator: 'Introduction (p. 125); §4, first paragraph (p. 130)', note: 'verifies a conjecture of Bredon, who had proved the divisibility up to a factor 2 for n ≡ 0 (4) and checked n = 4, 8, 12'}
+      - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: the image is 2^n π_0 for 1 ≤ n ≤ 4, 16π_0 for n = 5, 6, 7, of index 2 in 16π_0 for n = 8, and lies in 16π_0 for n ≥ 4'}
+      - {ref: Bredon1967, locator: 'Note added in proof (p. 272)', role: original, note: 'the conjecture a_8 = a_9 = 2^5, a_10 = 2^6, a_11 = 2^7, a_12 = a_13 = a_14 = 2^8 (problem bredon_fixed_point_image_conjecture)'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Corollary 1.2 (v1, p. 2): the image of φ; Landweber, Theorem 2.2, conjectured by Bredon'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Theorem 1.1 (v1, p. 2): η^k divisible by ρ^{k−1} for k = 4j, by ρ^{4j} for k = 4j + ε, 1 ≤ ε ≤ 3, and no higher power'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Introduction (v1, p. 1): φ(η^5) = −32, φ(π_{5,5}) = 16Z; proof of Corollary 1.2 (p. 9): φ(ρ) = 1, φ(η) = −2'}
@@ -12837,8 +12899,9 @@ notes:
         Landweber's Theorem 2.2 read first-hand (JSTOR scan): it is integral, and its $b_n$ equals the power of 2 in the
         text for every $n\le64$ (checked by the formula). Guillou–Isaksen's statements are 2-completed. The $\mathbb{Z}$
         summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of $\eta^k=\rho^i\alpha$ as a class in stem
-        $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1, $k=4$). Bredon's announcement was
-        not read.
+        $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1, $k=4$). Bredon's announcement
+        read on the page images (pp. 271–272) by claude-opus-5-5 on 2026-12-05: his values for $n\le8$ and his conjecture
+        for $8\le n\le14$ agree with Landweber's $b_n$.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
@@ -13875,6 +13938,37 @@ problems:
         Morel's notation ($\mathbb{G}_m$ is written separately, Theorem 6.2.1). Wilson–Østvær read on the page images of
         arXiv 1601.06398v2, pp. 3 and 15–16. $\mathrm{GW}(\mathbb{F}_q)\cong\mathbb{Z}\oplus\mathbb{Z}/2$ is quoted there
         (Theorem 1.3, proof). That these results do not settle the conjecture, and the choice of cells, are the atlas's.
+    added: '2026-12-05'
+  - id: bredon_fixed_point_image_conjecture
+    title: Bredon's conjecture on the image of the fixed points of $\pi^{C_2}_{n,n}$
+    status: proved
+    statement: >-
+      The image of the fixed point map $\phi\colon\pi^{C_2}_{n,n}\to\pi_0\cong\mathbb{Z}$ is $a_n\pi_0$. Bredon announced
+      $a_n=2^n$ for $1\leq n\leq4$ and $a_5=a_6=a_7=2^4$, and an image of index 2 in $16\pi_0$ for $n=8$; comparing his
+      methods with the Hoo–Mahowald tables, he conjectured $a_8=a_9=2^5$, $a_{10}=2^6$, $a_{11}=2^7$ and
+      $a_{12}=a_{13}=a_{14}=2^8$. Landweber determined the image for every $n>0$: it is $b_n\pi_0$, $b_n=2^{\theta(n)+1}$, or
+      $2^{\theta(n)+2}$ for $n\equiv0\pmod4$, with $\theta(n)$ the number of $0<k<n$ with $k\equiv0,1,2,4\pmod 8$; for
+      $n\leq14$ this is Bredon's $a_n$.
+    history:
+      - {date: 1967, event: 'the image announced for n ≤ 8', ref: Bredon1967, locator: 'p. 271, the special results after the Proposition'}
+      - {date: 1967, event: 'conjectured for 8 ≤ n ≤ 14', ref: Bredon1967, locator: 'Note added in proof (p. 272)'}
+      - {date: 1969, event: 'proved for every n > 0, "thereby verifying a conjecture of Bredon"', ref: Landweber1969, locator: 'Introduction (p. 125); Theorem 2.2 with the definitions of a_n and b_n (pp. 125–126)'}
+    about:
+      - {atlas: c2_stable, source: {s: 8, w: 8}}
+      - {atlas: c2_stable, source: {s: 9, w: 9}}
+      - {atlas: c2_stable, source: {s: 10, w: 10}}
+      - {atlas: c2_stable, source: {s: 11, w: 11}}
+      - {atlas: c2_stable, source: {s: 12, w: 12}}
+      - {atlas: c2_stable, source: {s: 13, w: 13}}
+      - {atlas: c2_stable, source: {s: 14, w: 14}}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        Bredon pp. 271–272 and Landweber pp. 125–126 read on the page images (2026-12-05); Landweber's reference [7]
+        (p. 137) is Bredon's announcement. That $b_n$ equals Bredon's $a_n$ for $1\leq n\leq14$ is the atlas's count of
+        $\theta(n)$; Landweber's own $a_n$ is a different number ($2^{\theta(n)}$).
     added: '2026-12-05'
 errata:
   - id: aww_conjecture_5_2_10_subscript

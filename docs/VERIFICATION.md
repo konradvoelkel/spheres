@@ -2487,3 +2487,35 @@ Comparison: all 63 cells of `araki_iriye_low_stems` ($-2\le s\le6$, $-3\le s-w\l
 and $n$ named in each cell's citation; the summands marked $\pi^s_k$ are exactly the $\pi^S_q$ summands of the theorems.
 Read but not entered: Theorem 7.6–13.12 at $q=4$ (the row $s-w=4$ of `araki_iriye_more_stems`, $s\le6$: all agree), Theorems
 8.8, 9.7, 10.12, 11.4 (relations), Propositions 8.3–13.11 (the restricted groups $\lambda$).
+
+## Log, 2026-12-05 (Claude, C₂ stable: Bredon 1967, the original announcement of the fixed point map results, lane D)
+
+Read Bredon, *Equivariant stable stems*, Bull. AMS 73 (1967), 269–273 (communicated November 14, 1966; an announcement,
+"The proofs of these results will be published elsewhere", p. 272) on the page images of Konrad's scan (5 pp., all read;
+p. 271 also at 400 dpi). Indexing (p. 269): $S^n(r)$ has fixed set of codimension $r$; $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ with
+$\psi\colon\pi_{n,k}\to\pi_n$ and $\phi\colon\pi_{n,k}\to\pi_{n-k}$, so **$\pi_{n,k}=\pi^{C_2}_{s,w}$ with $s=n$, $w=k$**
+(Landweber p. 126: Araki–Iriye's/Landweber's $\pi^S_{p,q}$ is Bredon's $\pi_{p+q,p}$). Also read for this package:
+Araki–Iriye 1982 pp. 14–18 and 45 (Propositions 4.2, 4.8, 5.2; Theorem 14.18), and Landweber 1969 (JSTOR scan)
+pp. 125–126, 136–137.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bredon 1967 (journal scan) | p. 269 | the indexing above | all items (index translation) |
+| Bredon 1967 | Proposition (p. 271) | $\phi$ onto if $n\ge2k$; onto and split if $k\le0$; iso if $n<0$ (announced) | `fixed_points_negative`, `fixed_points_split` |
+| Bredon 1967 | p. 271, after the Proposition | $\phi$ maps $\pi_{n,n}$ isomorphically onto $2^n\pi_0$ ($1\le n\le4$), onto $16\pi_0$ ($n=5$); kernels $Z_2$, $Z_2\oplus Z_2$ for $n=6,7$ with image $16\pi_0$; for $n=8$ kernel printed $Z_{16}$, cokernel of the image in $16\pi_0$ is $Z_2$ | cells $(1,1)$–$(7,7)$ of `araki_iriye_low_stems`, `araki_iriye_more_stems`; cell note at $(8,8)$; note `bredon_landweber_coweight_zero`; problem `bredon_fixed_point_image_conjecture` |
+| Bredon 1967 | Note added in proof (p. 272) | conjecture: image $a_n\pi_0$ with $a_8=a_9=2^5$, $a_{10}=2^6$, $a_{11}=2^7$, $a_{12}=a_{13}=a_{14}=2^8$ | problem `bredon_fixed_point_image_conjecture`; note `bredon_landweber_coweight_zero` |
+| Araki–Iriye 1982 | Proposition 4.2 (p. 15) | $Sq\colon\pi^S_n\to\pi^S_{n,n}$ with $\phi\circ Sq=\mathrm{id}$, $\psi\circ Sq(x)=x^2$; $Sq$ additive only up to a correction term | `fixed_points_split` (onto at $s=2w$) |
+| Araki–Iriye 1982 | Proposition 4.8 (p. 18) | $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$ | `fixed_points_split` ($s>2w$) |
+| Araki–Iriye 1982 | Proposition 5.2 (p. 18) | $\theta\colon\pi^S_n\to\pi^S_{0,n}$ a ring homomorphism with $\psi\theta=\phi\theta=\mathrm{id}$ | `fixed_points_split` ($w=0$) |
+| Araki–Iriye 1982 | Proposition 7.0 (p. 22) | $\phi$ an isomorphism for $p+q<0$ | `fixed_points_negative` |
+| Araki–Iriye 1982 | Theorem 14.18 iv) (p. 45); Theorem 15.26 iv) (p. 54) | $\pi^S_{7,0}=\mathbb{Z}\oplus(\mathbb{Z}/2)^2$; $\pi^S_{8,0}=\mathbb{Z}\oplus(\mathbb{Z}/2)^4$ | cells $(7,7)$, $(8,8)$ of `araki_iriye_more_stems` |
+| Landweber 1969 (JSTOR scan) | Introduction (p. 125); Theorem 2.2 and the definitions of $a_n$, $b_n$ (pp. 125–126); references (p. 137) | the image of $\phi$ on $\pi_{n,n}$ is $b_n\pi_0$, "verifying a conjecture of Bredon"; [7] is Bredon 1967 | problem `bredon_fixed_point_image_conjecture` |
+
+Comparison: the cells $(n,n)$, $1\le n\le7$, agree with Bredon (his extensions split because the image in $\pi_0$ is free:
+the atlas's step). At $(8,8)$ Bredon's kernel $Z_{16}$ is cyclic as printed, while Araki–Iriye's $\pi_{8,0}$ has torsion
+$(\mathbb{Z}/2)^4$, which is the kernel of $\phi$ since $\phi$ is nonzero into the torsion-free $\pi_0$ (Bredon's own image is
+nonzero): the atlas keeps Araki–Iriye's group and records the difference in a cell note (atlas's reading). Bredon's $a_n$
+($n\le14$) equals Landweber's $b_n$ (the atlas's count of $\theta(n)$).
+Read but not entered: the suspension ranges (p. 269), the periodicity theorem for $\pi_n(r,q;t)$ and $\pi^*_{n,k}$ (p. 270),
+the isomorphism (8) with Stiefel manifold groups (p. 271), $\phi$ on $\pi_{n,n-j}$ for $j=1,2,3$ (pp. 271–272), the odd-primary
+statements mod the class of finite 2-groups (p. 272), the equivariant maps $(S^n,A)\to(O,T_k)$ (p. 272).
