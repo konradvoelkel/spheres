@@ -181,6 +181,11 @@
   2020, arXiv 1708.06854): nonzero 2-primary cokernel of J in the even stems 96–122 (a table of bounds, base 2-primary),
   the 3-primary class β_{6/3}β_1³ in stem 112, a class of Kervaire invariant 0 in stem 126 (Isaksen–Xu, resting on an
   unpublished analysis), and the problem "Which spheres have a unique smooth structure?" with its history.
+- Druzhinin, *The homomorphism of presheaves $\mathrm{K}^{\mathrm{MW}}_*\to\pi^{*,*}_s$ over a base* (Ann. K-Theory 2021,
+  arXiv 1809.00087v6): new reference `Druzhinin2021KMW`; its Theorem 5.8 (a partly alternative proof of Morel's
+  $\mathrm{K}^{\mathrm{MW}}_n\cong\pi_{-n,-n}(\mathbb{1})$ over a perfect field or one of characteristic $\neq2$, via framed
+  correspondences) is cited as a confirmation on the families `morel_stable_zero_line` and `morel_stable_zero_line_sheaf`.
+  No value, base or status changed.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

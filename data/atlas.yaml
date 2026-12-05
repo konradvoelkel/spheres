@@ -2364,6 +2364,23 @@ references:
       $p$-primary part. The 2-primary arguments use the Adams spectral sequence and the tmf-Hurewicz homomorphism.
       In Table 2 the 3-primary entry of row 94 reads $\beta_5$, a class of stem 74; Ravenel's table has
       $\beta_1^2\beta_5$ there.
+  - id: Druzhinin2021KMW
+    type: article
+    authors: [Andrei Druzhinin]
+    title: The homomorphism of presheaves $\mathrm{K}^{\mathrm{MW}}_*\to\pi^{*,*}_s$ over a base
+    year: 2021
+    venue: Annals of K-Theory
+    volume: '6'
+    pages: 651–671
+    arxiv: '1809.00087'
+    doi: 10.2140/akt.2021.6.651
+    note: >-
+      Read as arXiv v6 (13 Dec 2018); journal reference and DOI from the arXiv record, the published version was not
+      read. Its $\pi^{n,n}_s$ is written with upper indices and receives $\mathrm{K}^{\mathrm{MW}}_n$, the symbol $[x]$
+      going to a class in $[pt,\mathbf{G}_m^{\wedge1}]_{\mathbf{SH}(S)}$ (Theorem 1.2, p. 1): so
+      $\pi^{n,n}_s=[\mathbb{1},\mathbf{G}_m^{\wedge n}]$ is the atlas's $\pi_{-n,-n}(\mathbb{1})$, and the proof of
+      Theorem 5.8 (p. 9) uses $\pi^{n,n}_s(\mathbf{G}_m)\cong\pi^{n-1,n-1}_s(pt)$ in this sense. The paper calls its
+      argument over a field a partly alternative proof of Morel's theorem (abstract).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -3549,7 +3566,15 @@ families:
       - {ref: Morel2012, locator: 'Introduction, Corollary 25', note: '[S⁰, (G_m)^{∧n}] ≅ K_n^MW(k), n ∈ Z'}
       - {ref: Morel2004Pi0, locator: 'Theorems 6.2.1, 6.2.2 (p. 254)', note: 'the earlier statement: K^MW_*(k) ≅ [S⁰, G_m^{∧*}] as graded rings and GW(k) ≅ [S⁰, S⁰], k perfect, char k ≠ 2; quoted from [20] there, proof sketched in §6.3'}
       - {ref: Morel2004Pi0, locator: 'Theorem 1.1.3 (p. 221)', note: 'π_0(S⁰) ≅ GW(k) for k of characteristic ≠ 2 (perfectness not stated there)'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'Morel 2004 read on the scanned pages 221 and 254 (claude-opus-5-5, 2026-12-04)'}
+      - ref: Druzhinin2021KMW
+        locator: 'Theorem 5.8 (v6, p. 9)'
+        role: confirmation
+        note: >-
+          the sheaves K^MW_n ≅ π_s^{n,n} (the atlas's π_{-n,-n}) for all n ∈ Z, hence the sections over k; a partly
+          alternative proof through framed correspondences, which still uses the strict A¹-invariance of K^MW from
+          Morel's work (§5.2). Hypotheses: k perfect, or k of characteristic ≠ 2. The first is this family's base;
+          the second also covers imperfect fields of characteristic ≠ 2, beyond the atlas's base
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'Morel 2004 read on the scanned pages 221 and 254 (claude-opus-5-5, 2026-12-04); Druzhinin read at Theorem 5.8 on the page image of arXiv v6, p. 9 (claude-opus-5-5, 2026-12-05)'}
     added: 2026-12-04
   - id: morel_stable_zero_line_sheaf
     atlas: motivic_stable
@@ -3565,8 +3590,18 @@ families:
     value: {sheaf: KMW, index: -w}
     statement: 'The homotopy module $\underline{\pi}_0(\mathbb{1})_*$ is $\KMW_*$: the sheaf $\pi_{w,w}(\mathbb{1})$ is $\KMW_{-w}$.'
     techniques: [{id: milnor_witt_k_theory, role: primary}]
-    citations: [{ref: Morel2004Pi0, locator: 'Corollary 6.4.1 (p. 257)', note: 'π_0^{A¹}(S⁰)_* = K^MW_* in Π_*(k), drawn from the proof of Theorem 6.2.1 (k perfect, char k ≠ 2)'}]
-    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: read on the scanned page 257}
+    citations:
+      - {ref: Morel2004Pi0, locator: 'Corollary 6.4.1 (p. 257)', note: 'π_0^{A¹}(S⁰)_* = K^MW_* in Π_*(k), drawn from the proof of Theorem 6.2.1 (k perfect, char k ≠ 2)'}
+      - ref: Druzhinin2021KMW
+        locator: 'Theorem 5.8 (v6, p. 9)'
+        role: confirmation
+        note: >-
+          the homomorphisms of Nisnevich sheaves K^MW_n → h^0(ZF(Δ^• × −, G_m^n)) → π_s^{n,n} (the atlas's π_{-n,-n})
+          are isomorphisms for all n ∈ Z; a partly alternative proof through framed correspondences, which still uses
+          the strict A¹-invariance of K^MW from Morel's work (§5.2). Hypotheses: k perfect, or k of characteristic ≠ 2,
+          either one sufficing; so it covers this family's base (perfect, char ≠ 2) and, beyond it, perfect fields of
+          characteristic 2 and imperfect fields of characteristic ≠ 2
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the scanned page 257; Druzhinin read at Theorem 5.8 on the page image of arXiv v6, p. 9 (claude-opus-5-5, 2026-12-05)'}
     added: '2026-12-04'
   - id: rondigs_spec_z_zero_line
     atlas: motivic_stable

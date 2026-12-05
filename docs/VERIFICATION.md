@@ -1957,3 +1957,16 @@ row of Tables 1 and 2 below 90 was compared with the atlas's integral values: ea
 $p$-primary part beyond the image of $J$, and each 0 is a $p$-part equal to the image of $J$; the 0 at $p=2$ in rows 6
 and 30 of Table 2 matches $\pi^s_6=\mathbb{Z}/2\{\nu^2\}$ and $\pi^s_{30}{}_{(2)}=\mathbb{Z}/2\{\theta_4\}$, classes of
 Kervaire invariant one. No conflict.
+
+## Log, 2026-12-05 (Claude, motivic stable: Druzhinin, the homomorphism K^MW_* → π^{*,*}_s over a base)
+
+Read as arXiv 1809.00087v6 (13 Dec 2018, 15 pp., SHA-256 ba33dc43…d004) on the page images of pp. 1–3, 8–11 and the
+bibliography (pp. 14–15). Not read: Sections 2–4 and 6–8 beyond p. 11 (the relations over a base, Neshitov's moving
+lemma). Published in Ann. K-Theory 6 (2021) 651–671 (arXiv record); the published version was not read.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Druzhinin (arXiv 1809.00087v6) | Abstract, Theorem 1.2 (p. 1) | a homomorphism of presheaves $\mathrm{K}^{\mathrm{MW}}_*\to\pi^{*,*}_s$ over any base scheme $S$, $[x]$ going to $pt\mapsto x$ in $[pt,\mathbf{G}_m^{\wedge1}]_{\mathbf{SH}(S)}$; the abstract calls the argument over a field a partly alternative proof of Morel's isomorphism | reference `Druzhinin2021KMW` (index translation: $\pi^{n,n}_s$ is the atlas's $\pi_{-n,-n}$) |
+| Druzhinin v6 | §5.1 (p. 8) | Garkusha–Panin give $\pi^{n,n}_s\cong h^0(\mathbb{Z}F(\Delta\times-,\mathbf{G}_m^n))$ over a perfect field; Neshitov proved $\mathrm{K}^{\mathrm{MW}}\cong\pi^{n,n}_s$ in characteristic 0, Druzhinin–Kylling for perfect fields of characteristic $\neq2$ | citation notes (what the proof rests on) |
+| Druzhinin v6 | Theorem 5.8 and proof (p. 9) | if $k$ is perfect, or of characteristic $\neq2$, the homomorphisms of sheaves $\mathrm{K}^{\mathrm{MW}}_n\to h^0(\mathbb{Z}F(\Delta\times-,\mathbf{G}_m^n))\to\pi^{n,n}_s$ are isomorphisms, $n\in\mathbb{Z}$; the proof passes from $n\ge0$ to all $n$ by $\pi^{n,n}_s(\mathbf{G}_m)\cong\pi^{n-1,n-1}_s(pt)$ | families `morel_stable_zero_line`, `morel_stable_zero_line_sheaf` (citation, role `confirmation`) |
+| Druzhinin v6 | §5.2 (pp. 9–10) | summarises known proofs of the strict $\mathbb{A}^1$-invariance of $\mathrm{K}^{\mathrm{MW}}_n$ (Morel's, for char $\neq2$ and for perfect fields; Milnor–Witt cycle modules; Chow–Witt correspondences) on which Lemmas 5.3, 5.4 rest | citation notes ("partly alternative") |
