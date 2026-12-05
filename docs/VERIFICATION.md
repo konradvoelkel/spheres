@@ -2024,3 +2024,27 @@ families over $\mathbb{C}$ and $\mathbb{R}$ specialize Theorem 8.1 with $W(\math
 and stay `unverified` (the paper prints no groups over a particular field). The perfect base with $\operatorname{char}\neq2$
 narrows the theorem, which needs no perfectness; algebraically closed fields are left out of the atlas's bases because
 the base does not exclude characteristic 2.
+
+## Log, 2026-12-05 (Claude, Hornbostel, motivic nilpotence, with Zibrowius's appendix, lane D)
+
+Read as arXiv 1511.07292v4 (24 Jan 2017, 21 pp.; sha256 4305a848…, the same file as the campaign's fetch): pages 2, 5, 9,
+11, 12, 13 and 18 on the rendered page, the rest in the text layer. v1 (23 Nov 2015, 13 pp.) compared in its text layer for
+Question 2.1, Corollary 1.2 and Corollary 2.8. Grading (p. 2): $S^{1,0}$ simplicial, $S^{1,1}$ the punctured affine line, so
+its $\pi_{s,w}(S)$ is the atlas's $\pi_{s,w}(\mathbb{1})$; $\pi_{d,d}\cong K^{MW}_{-d}$ (p. 18), as in the atlas.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hornbostel (arXiv 1511.07292v4) | §1 after Theorem 1.1 (p. 2) | grading as above; $\mu_9\in\pi_{9,5}$, first defined after 2-completion, exists integrally (Lemma 2.10), detected by $Ph_1$, $2\mu_9=0$ | `hornbostel_pi_9_5_c`, `Hornbostel2017` |
+| Hornbostel v4 | §2 before Lemma 2.10 (p. 11) | $S^\wedge_p:=L_{S/p}S\simeq\operatorname{holim}S/p^n$ (after Hu–Kriz–Ormsby) | `hornbostel_pi_9_5_c` |
+| Hornbostel v4 | Lemma 2.10 and proof (p. 11) | over $\mathbb{C}$, $\pi_{9,5}(S)\to\pi_{9,5}(L_{S/2}S)$ is an isomorphism, so $\mu_9$ has a unique integral lift; proof: arithmetic square "at the prime 2" ($L_{S\mathbb{Q}}$, $L_{S/2}$), $\pi_{9,5}$, $\pi_{8,5}$ of $L_{S/2}S$ finite 2-torsion, $\pi_{9,5}(L_{S\mathbb{Q}}S)=0$ by Morel and $H^{-9,-5}_{\mathrm{mot}}(\mathbb{C})=0$ | `hornbostel_pi_9_5_c` |
+| Hornbostel v4 | Theorem 3.2, proof (p. 13) | complex realization takes $\mu_9$ to the topological $\mu_9\in\pi_9$, which maps to the nonzero element of $KO_9^{top}=\mathbb{Z}/2$ (Adams, J(X) IV) | `hornbostel_pi_9_5_c` (implication `nonzero`) |
+| Hornbostel v4 | Question 2.1 and the discussion after it (p. 5) | for which $k$ and bidegrees is every torsion element nilpotent?; over $\mathbb{C}$ no in general ($\eta$, $\mu_9$ torsion, not nilpotent), yes in weight $0$; odd-primary torsion suggested | `motivic_nishida_nilpotence` |
+| Hornbostel v4 | Corollary 1.2(i) (p. 2) | over $\mathbb{C}$, $\mu_9$ is not nilpotent (from Andrews–Miller's Theorem 1.1) | `motivic_nishida_nilpotence` |
+| Hornbostel v4 | Definition 2.2 (p. 6, text layer); Theorems 2.7, 2.8 (p. 9) | unstable motivic Kahn–Priddy at $p$ ⇒ $p$-power torsion in $\pi_{s,t}$, $s\ge1$, nilpotent; at $p=2$ it fails: $(\tau_2)_*\colon\pi_{9,2w+1}(D_2S^{4,w})\to\pi_{9,2w+1}(S^{8,2w})$ not 2-locally onto, $w=1,2,3$, $k$ not formally real | `motivic_nishida_nilpotence` |
+| Hornbostel v4 | Corollary 2.11 (p. 12); §2 (p. 5) | over $\mathbb{R}$, $d_1\in\pi_{32,18}(L_{S/2}S)$ lifts to a unique non-nilpotent element of $\pi_{32,18}(S)$; rests on unpublished computations of Isaksen; $4d_1=0$ reported from Isaksen | `motivic_nishida_nilpotence` |
+| Zibrowius, appendix to Hornbostel v4 | statement before Prop. A.1 and Proposition A.1 (p. 18) | perfect field of char $\ne2$: Nishida nilpotence holds in $\pi_{d,d}(S)$ for $d\le0$, and for all $d$ iff the field is formally real; for non-real fields $\eta\in K^{MW}_{-1}$ is torsion and not nilpotent | `motivic_nishida_nilpotence` |
+| Hornbostel v1 (arXiv 1511.07292v1) | Question 2.1 (p. 3); Corollary 1.2; Corollary 2.8 | Question 2.1 and the discussion after it as in v4; Corollary 2.8 there: Kahn–Priddy fails over $\mathbb{C}$ at $p=2$, with $(\tau_2)_*\colon\pi_{9,9}(D_2S^{4,4})\to\pi_{9,9}(S^{8,8})$ | dates in `motivic_nishida_nilpotence` |
+
+Read but not entered (see notes.md): Theorem 1.3 = Theorem 3.2 ($\pi_{*,*}S[\eta^{-1},\mu_9^{-1}]\to\pi_{*,*}KT$ onto, kernel $\pi_{*,*}KT$
+shifted by $(7,4)$, over $\mathbb{C}$), Lemma 2.9 ($\epsilon$, $\rho$ not nilpotent over $\mathbb{R}$), Propositions 2.3–2.6 (motivic power
+operations), Theorem 2.8's second bullet (conditional on an unproved unstable lift of $\mu_9$), Corollary 1.2(ii), (iii).
