@@ -2053,6 +2053,19 @@ references:
       $2^{r+1}$ annihilates $\pi_q(S^{4n+1})$ for $q>4n+1$; so $\exp_2\pi_*(S^{2n+1})\le2\exp_2\pi_*(S^{2n-1})$ for $n$ even
       (the introduction says $n\equiv0\pmod4$, p. 97). With James's factor 4 for the other steps this gives the Corollary
       (p. 99), printed as $2^{(3/2)n+\epsilon}\pi_q(S^{2n+1})=0$, $q>2n+1$, $\epsilon=0$ ($n$ even), $1$ ($n$ odd).
+  - id: Gray1969
+    type: article
+    authors: [Brayton Gray]
+    title: On the sphere of origin of infinite families in the homotopy groups of spheres
+    year: 1969
+    venue: Topology
+    volume: '8'
+    pages: 219–232
+    note: >-
+      Read on the publisher's scan (pp. 219–220). For $p>2$ the stems with possibly nonzero e-invariant in the $p$-component
+      are $2k(p-1)-1$, with values $-1/p^t$ if $p^{t-1}\mid k$ (p. 220). Main Theorem 6.2: in the $2k(p-1)-1$ stem of the
+      $p$-component there are elements with $e\equiv-1/p^t\pmod{\mathbb{Z}}$ on $S^{2t+1}$ but not on $S^{2t}$ if $p^{t-1}\mid k$;
+      their nonexistence on $S^{2t}$ is Hoffman's. Hence $\pi_*(S^{2t+1})$ has elements of order $p^t$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -10324,6 +10337,31 @@ notes:
         Read on the publisher's scan. James's and Mahowald's results and the conjecture are as Selick states them (p. 97), not
         read in their sources. The printed exponent $(3/2)n+\epsilon$ is not an integer for odd $n$; the note uses it only for
         even $n$. The maxima 4, 8, 8, 16 are the atlas's arithmetic on its own tables (stems at most 33), not a theorem.
+  - id: sphere_of_origin_image_of_j_odd
+    kind: numerology
+    title: Where the odd-primary image of J is born
+    text: >-
+      At an odd prime $p$ the image of J lives in the stems $2k(p-1)-1$, cyclic of order $p^{t}$ where $p^{t-1}$ is the power
+      of $p$ in $k$, detected by the e-invariant $-1/p^t$. Gray showed that such an element already exists on $S^{2t+1}$
+      (but not on $S^{2t}$, by Hoffman): the sphere of origin grows with the order. So $S^{2t+1}$ carries elements of order
+      $p^t$, and the exponent $p^t$ of $S^{2t+1}$ (Cohen–Moore–Neisendorfer, Neisendorfer) is best possible. In the atlas at
+      $p=3$: $\mathbb{Z}/3$ in $\pi_6(S^3)$ ($k=1$), $\mathbb{Z}/9$ in $\pi_{16}(S^5)$ ($k=3$), $\mathbb{Z}/27$ in the 3-primary
+      part of $\pi_{42}(S^7)$ ($k=9$); at $p=5$: $\mathbb{Z}/25$ in the 5-primary part of $\pi_{44}(S^5)$ ($k=5$).
+    about:
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 6}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 16}}
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: 42}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 44}}
+    citations:
+      - {ref: Gray1969, locator: 'p. 220: the e-invariant values -1/p^t for p^{t-1} | k; Main Theorem 6.2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        Read on the publisher's scan (pp. 219–220). That an element with e-invariant $-1/p^t$ has order at least $p^t$, and
+        the matching of the four cells (values from Toda's tables and packages A-40, A-41), are the atlas's own reading; Gray's
+        conjecture that his elements lie in the image of J (p. 219) is not used. Hoffman's result is as Gray cites it.
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error

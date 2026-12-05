@@ -1695,3 +1695,20 @@ Corollary for even $n$ only. The atlas's own check: the largest 2-primary orders
 $\le33$) are 4, 8, 8, 16, the Barratt–Mahowald values; no cell exceeds Selick's or James's bound.
 
 Not entered: the proof's fibrations (the space $Q$, the splitting of $\Omega^3S^{4n+1}\{2\}$), Barratt's and Cohen's history.
+
+## Log, 2026-12-04 (Claude, sphere of origin of the odd-primary image of J: Gray 1969)
+
+Read on the publisher's scan (Topology 8 (1969) 219–232), page images of pp. 219–220 and 232.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Gray 1969 | §1 (p. 219) | the e-invariant $e\colon G_r\to\mathbb{Q}/\mathbb{Z}$, $G_r\cong(\operatorname{Im}J)\oplus(\ker e)$ for $p>2$; conjecture that the constructed elements lie in the image of J; Theorems 5.4, 5.8, 6.1 (constructions in Moore spaces) | reference note |
+| same | p. 220, Main Theorem 6.2 | in the $p$-component, $p>2$, only stems $2k(p-1)-1$ can have nonzero e-invariant, with values $-1/p^t$ iff $p^{t-1}\mid k$; in that stem there are elements with $e\equiv-1/p^t$ on $S^{2t+1}$ but not on $S^{2t}$ if $p^{t-1}\mid k$ (nonexistence on $S^{2t}$: Hoffman) | note `sphere_of_origin_image_of_j_odd` |
+
+The atlas's own reading: an element with $e=-1/p^t$ has order at least $p^t$; with the exponent theorem (A-43, A-44) its
+order on $S^{2t+1}$ is exactly $p^t$. The cells named: $p=3$: $k=1,3,9$ give $\pi_6(S^3)$, $\pi_{16}(S^5)$, $\pi_{42}(S^7)$ with
+$\mathbb{Z}/3$, $\mathbb{Z}/9$, $\mathbb{Z}/27$ in their 3-parts; $p=5$: $k=5$ gives $\pi_{44}(S^5)$ with $\mathbb{Z}/25$. All
+agree with the atlas's values.
+
+Not entered: Theorems 5.4, 5.8, 6.1 (maps between Moore spaces and spheres, Toda brackets), §§2–4 (multiplications in Moore
+spaces): not cells.

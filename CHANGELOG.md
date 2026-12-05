@@ -144,6 +144,8 @@
 - Selick, *2-primary exponents for the homotopy groups of spheres* (Topology 23, 1984): reference and a note on the 2-primary
   exponents of odd spheres (James's $2^{2n}$, the Barratt–Mahowald scheme, Selick's factor 2), with the orders 4, 8, 8, 16 seen
   on $S^3,\dots,S^9$.
+- Gray, *On the sphere of origin of infinite families in the homotopy groups of spheres* (Topology 8, 1969): reference and a
+  note on where the odd-primary image of J is born ($\mathbb{Z}/p^t$ on $S^{2t+1}$), with the cells where the atlas shows it.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
