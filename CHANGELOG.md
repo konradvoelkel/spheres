@@ -74,6 +74,10 @@
   $2\le n\le9$ (359 cells in six tables, each crediting its original computation: Mimura–Toda, Mimura, Mimura–Mori–Oda,
   Oda, Inoue–Miyauchi–Mukai, Miyauchi–Mukai, Yang–Wu), and the 2-primary stable stems 20–32; the classical unstable atlas
   gets the base `two_primary` and a display window up to stem 33 and $S^{34}$.
+- Yang–Wu, *On the extension problems for three 33-stem homotopy groups* (arXiv 2406.08621, 2024): the 2-primary
+  $\pi_{n+33}(S^n)$ for $28\le n\le35$ (new cells) and, as the read original, Oda's three extension problems
+  ($n=6,7,8$) in the table of the 33-stem on low spheres; the 2-primary stable 33-stem $(\mathbb{Z}/2)^5$ (quoting
+  Barratt–Mahowald–Tangora); the classical unstable display window widened to $S^{35}$.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 

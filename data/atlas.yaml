@@ -1767,6 +1767,35 @@ references:
     pages: 53–60
     doi: 10.4310/HHA.2025.v27.n2.a3
     note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+  - id: YangWu2024
+    type: preprint
+    authors: [Juxin Yang, Jie Wu]
+    title: On the extension problems for three 33-stem homotopy groups
+    year: 2024
+    arxiv: '2406.08621'
+    note: >-
+      Read as arXiv v5 (4 Jul 2024), 6 pages. arXiv lists no journal reference. Everything is localized at 2. The
+      bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara cites a paper of the same authors on the same extension
+      problem, Homology Homotopy Appl. 27(2) (2025), 53–60 (the reference YangWu2025), under another title; whether it
+      is the published version of this preprint was not checked.
+  - id: Thomeier1966
+    type: article
+    authors: [S. Thomeier]
+    title: Einige Ergebnisse über Homotopiegruppen von Sphären
+    year: 1966
+    venue: Mathematische Annalen
+    volume: '164'
+    pages: 225–250
+    note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [5]), which quotes its Satz 1.2.'
+  - id: BarrattMahowaldTangora1970
+    type: article
+    authors: [M. G. Barratt, M. E. Mahowald, M. C. Tangora]
+    title: Some differentials in the Adams spectral sequence. II
+    year: 1970
+    venue: Topology
+    volume: '9'
+    pages: 309–316
+    note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [6]), which quotes p. 315 for the 33-stem.'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5703,19 +5732,24 @@ tables:
     regime: unstable
     status: proved
     statement: >-
-      The 2-primary components $\pi_{n+33}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le9$, the known unstable groups of the 33-stem, as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara: Oda (1979) for $n\le8$, with the extensions for $n=6,7,8$ resolved by Yang–Wu (2025), and Miyauchi–Mukai (2017) for $n=9$. The groups for $n\ge10$ and the odd-primary components are not given.
+      The 2-primary components $\pi_{n+33}(S^n)\otimes\mathbb{Z}_{(2)}$ for $2\le n\le9$, the known unstable groups of the
+      33-stem on low spheres: Oda (1979) for $n\le8$, with the extensions for $n=6,7,8$ resolved by Yang and Wu, and
+      Miyauchi–Mukai (2017) for $n=9$; as summarized with generators by Yang, Hirato, Lee, Miyauchi, Mukai and Ohara, and
+      tabulated by Yang and Wu. The odd-primary components are not given.
     techniques: []
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.7, stem 33 (v4, p. 269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30); not read'}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30); not read'}
-      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'resolve the extensions for n = 6, 7, 8, as given in the book (p. 30); not read'}
+      - {ref: YangWu2024, locator: 'Theorem 1.1 (v5, p. 2); Proposition 2.5 (v5, p. 5)', note: 'original for n = 6, 7, 8 (Oda''s extension problems): Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read'}
+      - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the same eight groups for 2 ≤ n ≤ 9; read, they agree with the book'}
+      - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
+      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'cited by the book (p. 30) for the extensions for n = 6, 7, 8; not read (see the note of YangWu2024)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1)
+      note: values read on the rendered page images of the book (v4) and of Yang–Wu (v5), which agree cell by cell; Oda and Miyauchi–Mukai were not read
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/2}}
@@ -5764,6 +5798,44 @@ tables:
       - {source: {k: 29}, value: {latex: '0', plain: '0'}}
       - {source: {k: 31}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/64', plain: Z/2 + Z/2 + Z/64}}
       - {source: {k: 32}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}}
+  - id: yang_wu_stem_33_near_stable
+    atlas: classical_unstable
+    title: 2-primary groups in the 33-stem near the stable range (Yang–Wu)
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      Localized at 2, $\pi_{n+33}(S^n)$ for $28\le n\le35$: $(\mathbb{Z}/2)^5$ for $n=28,29,30$ and $n=35$ (the stable
+      group), $(\mathbb{Z}/2)^6$ for $n=31,33$, $(\mathbb{Z}/2)^7$ for $n=32$, and $(\mathbb{Z}/2)^5\oplus\mathbb{Z}_{(2)}$
+      for $n=34$. These are the eight groups below the stable range that Thomeier's theorem gives from
+      $\pi^s_{33}\otimes\mathbb{Z}_{(2)}\cong(\mathbb{Z}/2)^5$ (Barratt–Mahowald–Tangora). The groups for $10\le n\le27$ are not
+      determined in the source.
+    sketch: >-
+      Thomeier (as quoted): for $G=\pi^s_{8k+1}$, $\pi_{n+8k+1}(S^n)$ is $G$ for $n=8k+3,8k-2,8k-3,8k-4$, $G\oplus\mathbb{Z}/2$
+      for $n=8k+1,8k-1$, $G\oplus(\mathbb{Z}/2)^2$ for $n=8k$ and $G\oplus\mathbb{Z}$ for $n=8k+2$; here $k=4$.
+    techniques: []
+    citations:
+      - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the table lists n = 28, …, 35; its caption says n ≥ 27, but n = 27 has no column and the text puts 10 ≤ n ≤ 27 in a project in progress, so n = 27 is not entered'}
+      - {ref: YangWu2024, locator: 'Lemma 2.6 and the paragraph after it (v5, p. 5)', note: 'Thomeier''s Satz 1.2 and π^S_33 ≅ (Z/2)^5, both quoted'}
+      - {ref: Thomeier1966, locator: Satz 1.2, note: 'original of the eight-groups theorem, as quoted by Yang–Wu; not read'}
+      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'original of the stable 33-stem at 2, as quoted by Yang–Wu; not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'Table 1 read on the rendered page; the eight values also follow from Lemma 2.6 with G = (Z/2)^5 (checked by the atlas); Thomeier and Barratt–Mahowald–Tangora not read'
+    added: '2026-12-04'
+    cells:
+      - {target: {n: 28}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 29}, source: {i: 62}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 30}, source: {i: 63}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
+      - {target: {n: 31}, source: {i: 64}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 32}, source: {i: 65}, value: {latex: '(\mathbb{Z}/2)^{7}', plain: (Z/2)^7}}
+      - {target: {n: 33}, source: {i: 66}, value: {latex: '(\mathbb{Z}/2)^{6}', plain: (Z/2)^6}}
+      - {target: {n: 34}, source: {i: 67}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}_{2}', plain: (Z/2)^5 + Z_2}}
+      - {target: {n: 35}, source: {i: 68}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -7102,6 +7174,30 @@ entries:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: 'secondary statement: Wang–Xu quote Barratt–Mahowald–Tangora, in a passage about the prime 2'
+    lean: {status: none}
+    added: '2026-12-04'
+  - id: classical_stable_pi_33_two_primary
+    atlas: classical_stable
+    title: The 33-stem at the prime 2
+    source: {k: 33}
+    base: {id: two_primary}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}
+    statement: >-
+      The 2-primary part of $\pi^s_{33}$ is $(\mathbb{Z}/2)^5$ (Barratt–Mahowald–Tangora, as quoted by Yang and Wu); the
+      stable images of $\mu_{6,6}$ and $\eta_6\mu_{3,7}\sigma_{32}$ span a direct summand $(\mathbb{Z}/2)^2$.
+    techniques: []
+    citations:
+      - {ref: YangWu2024, locator: 'proof of Lemma 2.4 (v5, p. 4); paragraph after Lemma 2.6 and Table 1, n = 35 (v5, p. 5)', note: '"In fact, π^S_33(S^0) ≈ (Z/2)^5, (see [6, pp. 315])"; the direct summand is quoted there from Oda'}
+      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'the original, as quoted by Yang–Wu; not read'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: 'secondary statement: Yang–Wu quote Barratt–Mahowald–Tangora; the source is localized at 2 throughout'
     lean: {status: none}
     added: '2026-12-04'
   - id: classical_stable_pi_51

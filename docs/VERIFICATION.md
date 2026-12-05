@@ -1217,3 +1217,24 @@ Appendix B (the names depend on Appendix A and on Oda's renamings, p. 262; the c
 of Appendix B (already in the atlas integrally from Toda's tables, whose 2-primary parts they are; not compared cell by
 cell); Oda's 1986 orders of generators in the 18-stem (p. 30; stem 18 is in Toda's table); Chapter 15 on the unstable
 Adams spectral sequence (no values).
+
+## Log, 2026-12-04 (Claude, the 33-stem at the prime 2: Yang–Wu)
+
+Read on the rendered PDF pages of arXiv 2406.08621v5 (4 Jul 2024), 6 pages.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Yang–Wu (arXiv 2406.08621v5) | Theorem 1.1 (p. 2); Proposition 2.5 (p. 5) | localized at 2: $\pi_{39}(S^6)\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$ with $\kappa'_6$ of order 4, $\pi_{40}(S^7)\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$, $\pi_{41}(S^8)\cong\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$ (Oda's extension problems) | `stem_33_low_spheres` (citation) |
+| Yang–Wu v5 | Lemma 2.4 and its proof (p. 4) | $2\kappa'_6=\nu_6\sigma_9\nu_{16}\bar\kappa_{19}$; "In fact, $\pi^S_{33}(S^0)\approx(\mathbb{Z}/2)^5$" (quoting Barratt–Mahowald–Tangora, p. 315) | `classical_stable_pi_33_two_primary` |
+| Yang–Wu v5 | Lemma 2.6 and the paragraph after it (p. 5) | Thomeier's Satz 1.2 (quoted): from $G=\pi^S_{8k+1}$ the eight groups $\pi_{n+8k+1}(S^n)$, $8k-4\le n\le8k+3$, are $G$, $G\oplus\mathbb{Z}/2$, $G\oplus(\mathbb{Z}/2)^2$ or $G\oplus\mathbb{Z}$; $\pi^S_{33}\approx(\mathbb{Z}/2)^5$ again | `yang_wu_stem_33_near_stable` (sketch) |
+| Yang–Wu v5 | Corollary 2.7, Table 1 (p. 5) | localized at 2, $\pi_{33+n}(S^n)$ for $2\le n\le9$ and $28\le n\le35$; the caption says "$n\ge27$" but the table starts at $n=28$ | `yang_wu_stem_33_near_stable`, `stem_33_low_spheres` (citation) |
+
+The atlas's own checks: the eight groups for $28\le n\le35$ are what Lemma 2.6 gives with $k=4$, $G=(\mathbb{Z}/2)^5$; the
+lemma also reproduces Toda's tables in stems 9 and 17 (all 16 cells) and the book's stem 25 at the prime 2 (A-06). The
+groups for $2\le n\le9$ in Table 1 equal those of the book's Appendix B.7, and Remark 2.1 (p. 3: $\pi_{34}(S^5)$,
+$\pi_{35}(S^6)$, $\pi_{36}(S^7)$, $\pi_{36}(S^4)$) agrees with the book's stems 29 and 32 (A-06).
+
+Not entered from Yang–Wu: the Toda-bracket relations and the generators (Lemmas 2.2–2.4, Remark 2.1, Proposition 2.5
+as spans; the atlas has no compositions, and the groups of Remark 2.1 are already in A-06's tables, from the book);
+Thomeier's theorem as a family for every $k$ (quoted, not read; better entered from Thomeier itself, and for $k=1,2$ its
+cells are Toda's); the problem in §2.5 (a question, not a conjecture).
