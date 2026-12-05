@@ -1988,3 +1988,19 @@ Read as arXiv 2001.04511v3 (19 Jan 2023, 144 pp., SHA-256 f79cf973…5bcc) on th
 
 Names: IWX Table 4 lists $X_2$ and $C'$ in $(63,7,34)$ (Isaksen's naming, which BHHM's Figure 12.1, "courtesy of Dan
 Isaksen", uses); BHHM's $\operatorname{Ext}^{7,63+7}$ is the same degree.
+
+## Log, 2026-12-05 (Claude, Dissent: Behrens–Hill–Hopkins–Mahowald, Table 2, row 94)
+
+BHHM read on the page images of arXiv 1708.06854v4 (SHA-256 1cfed656…6a95), pp. 43–45. Ravenel read on the page image
+of p. 369 of the author's PDF of the second edition (the file read for A-30, in Konrad's folder of 2026-12-04;
+SHA-256 f3a092a9…8a65; not an arXiv paper, no download).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BHHM (arXiv 1708.06854v4) | Table 2, row 94, column $p=3$ (p. 45) | $\beta_5$ as a non-trivial element of $(\operatorname{coker}J_{94})_{(3)}$ of Kervaire invariant 0 | erratum `bhhm_2020_table_2_row_94_p3` |
+| BHHM v4 | Table 1, row 84, column $p=3$ (p. 44) | $\beta_5\beta_1$ in dimension 84 | erratum (by) |
+| BHHM v4 | §12 opening (p. 43) | for $p=3$ below 104 the elements are in Ravenel's book (Rav86); all 3- and 5-primary entries are $v_2$-periodic | erratum (why Ravenel settles it) |
+| Ravenel 2003 (author's PDF, 2nd ed.) | Appendix 3, Table A3.4 (p. 369) | 3-primary stable homotopy excluding im $J$: $\beta_5$ in stem 74; stem 94: $\alpha_1\beta_1\gamma_2$, $\beta_1^2\beta_5$; all of order 3 unless said | erratum (source, by); agrees with the atlas's `ravenel_three_primary_stems_91_106`, cell 94 |
+
+Check made by the atlas: $|\beta_s|=16s-6$ at $p=3$ ($|\beta_{s/j}|=(sp+s-j)q-2$, $q=4$) gives 74 for $\beta_5$ and 94
+for $\beta_1^2\beta_5$; the table's own stems 10, 26, 42, 74, 90 for $\beta_1,\beta_2,\beta_3,\beta_5,\beta_6$ agree.

@@ -11549,3 +11549,48 @@ errata:
         Table 1 read at 600 dpi and §1.2 read; Figure 14.5 read from the PDF's vector data and at 300 dpi. That $48\cdot\pi_7$
         was meant is the atlas's reading; the group structure from the chart is the atlas's reading too.
     added: '2026-12-04'
+  - id: bhhm_2020_table_2_row_94_p3
+    kind: misprint
+    title: Behrens–Hill–Hopkins–Mahowald, Table 2, the 3-primary entry in dimension 94
+    statement: >-
+      Table 2 of Behrens–Hill–Hopkins–Mahowald (non-trivial elements of $(\operatorname{coker}J_{8k-2})_{(p)}$) prints
+      $\beta_5$ in row 94, column $p=3$. At $p=3$ the class $\beta_5$ lies in stem 74 ($|\beta_s|=16s-6$), as in
+      Ravenel's Table A3.4, which in stem 94 lists $\alpha_1\beta_1\gamma_2$ and $\beta_1^2\beta_5$, both of order 3.
+      The same paper's Table 1 writes $\beta_5\beta_1$ in row 84, in the right stem. So the entry has lost a factor:
+      most likely $\beta_1^2\beta_5$ was meant, the printed name being its last factor. The paper's claim, a nonzero
+      3-primary element of coker $J$ in dimension 94, is not affected.
+    sources:
+      - ref: BehrensHillHopkinsMahowald2020
+        locator: 'Table 2, row 94, column p = 3 (v4, p. 45)'
+        says: '$\beta_5$'
+      - ref: BehrensHillHopkinsMahowald2020
+        locator: 'Table 1, row 84, column p = 3 (v4, p. 44)'
+        says: '$\beta_5\beta_1$ in dimension 84, that is $\beta_5$ in stem 74 times $\beta_1$ in stem 10'
+      - ref: Ravenel2003
+        locator: 'Appendix 3, Table A3.4 (p. 369)'
+        says: '$\beta_5$ in stem 74; in stem 94 the elements $\alpha_1\beta_1\gamma_2$ and $\beta_1^2\beta_5$, of order 3'
+    about:
+      - {atlas: classical_stable, source: {k: 94}}
+    resolution:
+      state: resolved
+      text: >-
+        Ravenel's table places $\beta_5$ in stem 74 and gives the 3-primary coker $J$ in stem 94 as
+        $\alpha_1\beta_1\gamma_2,\ \beta_1^2\beta_5$; the paper's own Table 1 uses $\beta_5$ in the stem 74 reading. Which
+        of the two elements of stem 94 the authors meant is the atlas's guess ($\beta_1^2\beta_5$); either one is a
+        nonzero element of order 3 in coker $J_{94}$.
+      by:
+        - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.4 (p. 369)'}
+        - {ref: BehrensHillHopkinsMahowald2020, locator: 'Table 1, row 84 (v4, p. 44)'}
+    atlas_choice: >-
+      The atlas takes the 3-primary part of stem 94 from Ravenel's Table A3.4 (table
+      `ravenel_three_primary_stems_91_106`: $(\mathbb{Z}/3)^2$, $\alpha_1\beta_1\gamma_2$ and $\beta_1^2\beta_5$); the
+      $p=3$ column of the paper's Table 2 is not transcribed.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-05'
+      note: >-
+        BHHM read on the page images of arXiv 1708.06854v4, pp. 43–45; Ravenel's Table A3.4 read on the page image of
+        p. 369 of the author's PDF of the second edition (the file read for A-30). The degree formula is the atlas's
+        check, confirmed by the table's own stems for $\beta_1,\beta_2,\beta_3,\beta_5,\beta_6$ (10, 26, 42, 74, 90).
+    added: '2026-12-05'

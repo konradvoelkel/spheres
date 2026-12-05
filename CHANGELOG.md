@@ -190,6 +190,9 @@
   Isaksen–Wang–Xu (Publ. IHÉS 2023, arXiv 2001.04511v3, Lemmas 5.40 and 7.19(2)); the entry
   `classical_stable_pi_126_two_primary_coker_j_kervaire_zero` and the problem `smooth_structures_on_spheres` cite it
   and drop the "unpublished" caveat (new history step, 2023). Values and statuses unchanged.
+- Dissent: misprint in Behrens–Hill–Hopkins–Mahowald, Table 2, row 94, $p=3$ (`bhhm_2020_table_2_row_94_p3`): the paper
+  prints $\beta_5$, which lies in stem 74; Ravenel's Table A3.4 has $\alpha_1\beta_1\gamma_2$ and $\beta_1^2\beta_5$ in
+  stem 94, probably $\beta_1^2\beta_5$ was meant. Resolved by Ravenel and the paper's own Table 1 (row 84, $\beta_5\beta_1$).
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
