@@ -21,4 +21,24 @@ theorem pi_i_s1_vanishing (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] :
   sorry
 -- ATLAS-STUB-END: pi_i_s1_vanishing
 
+-- ATLAS-STUB-BEGIN: serre_stem_1  sha256:63202cc755c40714
+/-- Atlas family `serre_stem_1`: The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_1/ -/
+theorem serre_stem_1 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 1) [NeZero (Int.toNat (n + 1))] :
+    Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + 1))) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_stem_1
+
+-- ATLAS-STUB-BEGIN: serre_stem_2  sha256:60c1d37f683bd616
+/-- Atlas family `serre_stem_2`: The 2-stem: π_{n+2}(S^n) ≅ Z/2 for n ≥ 3.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_2/ -/
+theorem serre_stem_2 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 2) [NeZero (Int.toNat (n + 2))] :
+    Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + 2))) ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_stem_2
+
 end MotivicAtlas.ClassicalUnstable

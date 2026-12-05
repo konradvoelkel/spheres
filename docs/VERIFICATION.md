@@ -1300,3 +1300,28 @@ pp. 489–493.
 Not entered as values: the paper determines no group $\pi_i(S^n)$ completely (only finiteness, the vanishing of
 $p$-components below stem $2p-3$ and a nonzero cyclic $p$-component in stem $2p-3$). Chapters I–IV (the spectral sequence
 itself, loop-space homology) and VI (Eilenberg–MacLane spaces) are not about the groups of spheres.
+
+## Log, 2026-12-04 (Claude, Serre's class theory applied to spheres: Annals 58, 1953)
+
+Read on the page images (250 dpi for the statements used) of a JSTOR scan of the journal version (Ann. of Math. 58
+(1953), 258–294); Chapter IV (pp. 278–287) in full, the rest for orientation. The text layer is OCR; statements were
+checked on the image.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Serre 1953 (Annals, journal) | Ch. IV, Proposition 7 (p. 283) | the $p$-component of $\pi_i(S^3)$ is $0$ for $i<2p$ and $\mathbb{Z}/p$ for $i=2p$ | not entered ($p$-primary; see notes.md) |
+| Serre 1953 | Ch. IV, Proposition 10 and its proof (p. 284) | $\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$; $\pi_6(S^3)$ has 12 elements | `serre_stem_1`, `serre_stem_2`; citation of `toda_unstable_table` |
+| Serre 1953 | Ch. IV, Remark 3 after Proposition 10 (p. 285) | the method does not show that $\pi_6(S^3)$ is cyclic | citation note of `toda_unstable_table` |
+| Serre 1953 | Ch. IV, Proposition 11 (p. 285) | for $n\ge3$ odd and $p$ an odd prime: the $p$-component of $\pi_i(S^n)$ is $0$ for $i<n+2p-3$, $\mathbb{Z}/p$ at $i=n+2p-3$, $0$ for $n+2p-3<i<n+4p-6$; the $p$-components of $\pi_{4p-3}(S^3)$, $\pi_{4p-2}(S^3)$ are $\mathbb{Z}/p$ | not entered ($p$-primary) |
+| Serre 1953 | Ch. IV, Corollary to Proposition 11 (p. 285) | $\pi_7(S^3)$, $\pi_8(S^3)$ are 2-groups; $\pi_9(S^3)\cong\mathbb{Z}/3\oplus$ 2-group; $\pi_{10}(S^3)\cong\mathbb{Z}/15\oplus$ 2-group | citation of `toda_unstable_table` |
+| Serre 1953 | Ch. IV, Note (p. 286) | the results were first obtained (and announced) by H. Cartan; J. C. Moore found the proof independently | citation note of `toda_unstable_table`, reference note |
+
+The atlas's own step: the families $\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$, $n\ge3$, agree with every
+explicit integral cell in the window (Hatcher's and Toda's tables, $n\le20$); the cells $\pi_i(S^3)$, $i\le10$, of
+Hatcher's table are consistent with Proposition 10 and the Corollary to Proposition 11. The strict validator compares the
+families with the explicit cells (W063/E062): no finding.
+
+Not entered from Serre 1953: Propositions 7 and 11 and their consequences for even spheres (Remark 4, p. 286) and the
+splitting of Proposition 3, Corollary 2 (all $p$-primary: the atlas has no $p$-local base yet); Chapter V on Lie groups
+(no atlas); the class theory of Chapters I–III (foundations, no values). The finiteness of $\pi_i(S^n)$ is not in this
+paper (it is quoted from Serre's thesis).

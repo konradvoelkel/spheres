@@ -1820,6 +1820,17 @@ references:
       (pp. 496–497): for $m\ge3$ odd, $\pi_i(S^m)\otimes\mathbb{F}_p=0$ for $m<i<m+2p-3$ and $=\mathbb{F}_p$ for
       $i=m+2p-3$; Lemma 7 and Corollaries 1–4 (pp. 497–498) for even spheres; Proposition 5 (p. 498) summarizes. No
       group $\pi_i(S^n)$ is determined completely in this paper.
+  - id: Serre1953
+    type: article
+    authors: [Jean-Pierre Serre]
+    title: Groupes d'homotopie et classes de groupes abéliens
+    year: 1953
+    venue: Annals of Mathematics
+    volume: '58'
+    pages: 258–294
+    doi: 10.2307/1969789
+    note: >-
+      Read in a JSTOR scan of the journal version, on the page images. Class theory (Chapters I–III) and its applications to spheres (Chapter IV) and to Lie groups (Chapter V). Chapter IV, §6 (pp. 284–286): Proposition 10 ($\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$; $\pi_6(S^3)$ has 12 elements), Proposition 11 (for $n\ge3$ odd and $p$ an odd prime, the $p$-component of $\pi_i(S^n)$ vanishes for $i<n+2p-3$, is $\mathbb{Z}/p$ at $i=n+2p-3$ and vanishes for $n+2p-3<i<n+4p-6$) and its Corollary (the odd parts of $\pi_7,\dots,\pi_{10}(S^3)$). A note on p. 286 says H. Cartan obtained these results first (announced) and J. C. Moore found the proof independently. The finiteness theorem for $\pi_i(S^n)$ is not stated in this paper.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4347,6 +4358,54 @@ families:
       date: '2026-12-04'
       note: 'the cell π^s_17 (m = 17, j = 0) is left to Toda''s table, where the group is known; the stems m are the atlas''s arithmetic from the degrees |η| = 1, |ν| = 3, |κ| = 14, |κ̄| = 20, |Δ| = 24 in tmf_*; the paper lists the classes x, not the stems'
     added: '2026-12-04'
+  - id: serre_stem_1
+    atlas: classical_unstable
+    title: 'The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3'
+    params: [n]
+    where: n >= 3
+    target: {n: n}
+    source: {i: n + 1}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$. Serre derives $\pi_4(S^3)\cong\mathbb{Z}/2$ from his Proposition 7 (the $p$-components of $\pi_i(S^3)$) and the rest by suspension.
+    techniques: []
+    citations:
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 and its proof (p. 284)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: read on the page image (250 dpi)
+    added: '2026-12-04'
+  - id: serre_stem_2
+    atlas: classical_unstable
+    title: 'The 2-stem: π_{n+2}(S^n) ≅ Z/2 for n ≥ 3'
+    params: [n]
+    where: n >= 3
+    target: {n: n}
+    source: {i: n + 2}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/2', plain: Z/2}
+    statement: >-
+      $\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$. Serre computes $\pi_5(S^3)\cong\mathbb{Z}/2$ through the space $S^4\cup_2e^5$ (his $S_4|2$; Propositions 8 and 9) and suspends. ($\pi_4(S^2)\cong\mathbb{Z}/2$ as well, by the Hopf fibration; the family starts where the source does.)
+    techniques: []
+    citations:
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 and its proof (p. 284)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: read on the page image (250 dpi)
+    added: '2026-12-04'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -4356,12 +4415,20 @@ tables:
     group_kind: abelian
     regime: unstable
     status: proved
-    statement: $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). Hatcher writes $\mathbb{Z}_n$ for the cyclic group of order $n$; the atlas writes $\mathbb{Z}/n$.
+    statement: >-
+      $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). Hatcher writes $\mathbb{Z}_n$ for the cyclic group of order $n$; the atlas writes $\mathbb{Z}/n$.
     techniques: []
     citations:
       - {ref: Hatcher2002, locator: '§4.1, table on p. 339', note: 'extracted from [Toda 1962]'}
       - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
-    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) the cells n ≥ 2, k ≥ 1 checked against Toda, Table I'}
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 (p. 284)', note: 'π_{n+1}(S^n) ≅ π_{n+2}(S^n) ≅ Z/2 for n ≥ 3, and π_6(S^3) of order 12 (cyclicity left open there, Remark 3, p. 285); read, they agree'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollary to Proposition 11 (p. 285); Note (p. 286)', note: 'π_7(S^3), π_8(S^3) are 2-groups, π_9(S^3) = Z/3 + 2-group, π_10(S^3) = Z/15 + 2-group; read, they agree. Credited by Serre to H. Cartan (announced) and J. C. Moore'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: >-
+        values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) the cells n ≥ 2, k ≥ 1 checked against Toda, Table I; on 2026-12-04 (claude-opus-5-5) the cells π_{n+1}(S^n), π_{n+2}(S^n) (n ≥ 3) and π_i(S^3), i ≤ 10, checked against Serre 1953, Ch. IV, Proposition 10 and the Corollary to Proposition 11: consistent
     added: '2026-12-04'
     cells:
       - {target: {n: 1}, source: {i: 1}, value: {latex: '\mathbb{Z}', plain: Z}}

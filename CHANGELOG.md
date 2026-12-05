@@ -88,6 +88,9 @@
 - Serre, *Homologie singulière des espaces fibrés. Applications* (Annals 1951, his thesis): the original source of the
   finiteness of $\pi_i(S^n)$ (except $\pi_{4m-1}(S^{2m})$) and of "the prime $p$ first appears in stem $2p-3$", as two notes
   on the classical atlases.
+- Serre, *Groupes d'homotopie et classes de groupes abéliens* (Ann. of Math. 58, 1953), read: the 1- and 2-stems as
+  families ($\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for all $n\ge3$), and Serre's statements on
+  $\pi_6(S^3),\dots,\pi_{10}(S^3)$ cited at Hatcher's table.
 
 ## 2026-12-04 (late night) — schema requests from the literature lanes
 
