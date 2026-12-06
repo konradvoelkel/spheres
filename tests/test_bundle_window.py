@@ -38,3 +38,62 @@ def test_columns_beyond_the_probe_count_as_open() -> None:
 def test_growth_is_capped() -> None:
     cols = dict.fromkeys(range(30), False)
     assert first_open_column(cols, 0, 5) == 5
+
+
+def test_a_window_does_not_keep_columns_another_probe_filled(
+    monkeypatch: Any,
+) -> None:
+    """The probe widens every window at once. Values carried out of the widened motivic window
+    (up to its column m) fill the classical columns up to m there, not in the bundle shipped."""
+    import build_browser_data as B
+
+    real = {"X": 7, "Y": 4}  # the last column each atlas fills by itself
+    builds: list[dict[str, int]] = []
+
+    def fake(plain: dict[str, Any], audit: Any) -> dict[str, Any]:
+        ends = {
+            a["id"]: next(iter(a["display"].values())) for a in plain["atlases"]
+        }
+        builds.append(ends)
+        full = {"X": max(real["X"], ends["Y"]), "Y": real["Y"]}
+        return {
+            "atlases": [
+                {
+                    "id": aid,
+                    "pages": [
+                        {
+                            "cells": [
+                                {
+                                    "coords": {"k": k},
+                                    "cands": [{"plain": "Z"}]
+                                    if k <= full[aid]
+                                    else [],
+                                }
+                                for k in range(end + 1)
+                            ]
+                        }
+                    ],
+                }
+                for aid, end in ends.items()
+            ]
+        }
+
+    monkeypatch.setattr(B, "build", fake)
+    monkeypatch.setattr(
+        B, "FIT_AXIS", {"cs": ("k_max", "k"), "ms": ("m_max", "k")}
+    )
+    plain = {
+        "atlases": [
+            {"id": "X", "kind": "cs", "display": {"k_max": 5}},
+            {"id": "Y", "kind": "ms", "display": {"m_max": 3}},
+        ]
+    }
+    _, out, grown = B.fit_windows(plain, None)
+    assert grown == {"X": (5, 8), "Y": (3, 5)}
+    assert [a["display"] for a in out["atlases"]] == [
+        {"k_max": 8},
+        {"m_max": 5},
+    ]
+    assert builds[1] == {"X": 5 + B.FIT_MAX, "Y": 3 + B.FIT_MAX}  # the probe
+    assert builds[-1] == {"X": 8, "Y": 5}
+    assert plain["atlases"][0]["display"] == {"k_max": 5}  # the data stays

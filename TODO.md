@@ -56,14 +56,8 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
 - [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups; the Spec ℤ entries need placeholders over a base scheme.
 - [ ] Site: the drawer of a cell shows no Lean statement yet (the `/lean/` page and the item pages do, SPEC §5.5); and the `.lean` files are not linked, since the repository is private.
-- [ ] Transport drops sheaf-level values along sheaf-level isomorphisms (`model.candidates`/`group_value` carry only values that evaluate to sections on the base): e.g. `abh_p1_freudenthal_iso` cannot carry `rso_first_stem` to the 12 unstable cells over ℂ with p = 10–14, q = 5–7 (frontier search 2026-12-05). Also the 447 cells `frontier.py` marks `derivable`.
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
-- [ ] `build_browser_data.fit_windows` probes all windows at once, so `levine_betti_weight_zero` carries placeholders
-  back to classical stems 127–140 and widens `classical_stable` to 142 with empty columns (seen in the C-23 test build).
-- [ ] Expression language: an `is_prime(p)` in `scripts/atlas/expr.py` would let the Miller–Ravenel–Wilson families say
-  `is_prime(p) and p >= 5` instead of listing the primes 5…47.
 - [ ] Technique `adams_conjecture`: add `Adams1963` to its references (label "Adams 1963; proved by Quillen, Sullivan").
-- [ ] Transport runs one pass; chains (e.g. motivic → classical → stable) need a fixed point iteration with cycle guard.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 

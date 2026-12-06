@@ -12,6 +12,7 @@ from atlas.expr import (
     ExprError,
     adams_m,
     compile_expr,
+    is_prime,
     landweber_b,
     names_read,
     two_part,
@@ -83,6 +84,30 @@ def test_landweber_b() -> None:
         16,
         32,
     ]
+
+
+def test_is_prime() -> None:
+    assert [n for n in range(-5, 50) if is_prime(n)] == [
+        2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47,
+    ]  # fmt: skip
+    assert is_prime(7919) and not is_prime(7917)
+
+
+def test_is_prime_in_a_family_condition() -> None:
+    # the Miller–Ravenel–Wilson families: every prime p >= 5, not a list of them
+    f = compile_expr("is_prime(p) and p >= 5", {"p"})
+    assert [p for p in range(-60, 60) if f({"p": p})] == [
+        5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59,
+    ]  # fmt: skip
+    listed = compile_expr(
+        "p == 5 or p == 7 or p == 11 or p == 13 or p == 17 or p == 19 or "
+        "p == 23 or p == 29 or p == 31 or p == 37 or p == 41 or p == 43 or "
+        "p == 47",
+        {"p"},
+    )
+    assert all(f({"p": p}) == listed({"p": p}) for p in range(-60, 48))
+    with pytest.raises(ExprError):
+        compile_expr("is_prime(p, 2)", {"p"})
 
 
 def test_functions_and_floor_division_in_expressions() -> None:

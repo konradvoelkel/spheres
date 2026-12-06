@@ -237,7 +237,7 @@ agrees for a positive divisor), and two functions of one argument, computed exac
 `adams_m(k)`, Adams' $m(2s)$ for the stem $k=4s-1$ (the denominator of $B_{2s}/4s$, so 24, 240, 504, 480, 264 for
 $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
-$4\mid n$). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
+$4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
 
 #### 2.3.1 Templated bounds (2026-12-04)
 
@@ -348,7 +348,7 @@ $n=4,8$).
   summands' values, origin `rule_sum` (ranked between `rule_iso` and transport), status and verification the weakest
   of the rule and the summands. Every summand must lie in the window and hold a concrete value there: no `?`, no
   opaque summand, no free text. The values come from the base candidates (entries, tables, families, isomorphism and
-  vanishing rules), never from transported or other derived values: one pass, like transport. Zero summands drop out.
+  vanishing rules), never from transported or other derived values: one pass. Zero summands drop out.
   Localized summands must share one localization; integral ones are brought to it (§13.11), and the sum is localized.
   No summand is inferred by cancellation, although for finitely generated groups that would be valid.
 - **Checks.** A cell of the region that holds a value is compared with the sum: **W065** where they differ,
@@ -820,9 +820,14 @@ status and verification along it, never silently as values. A conjecture is chec
 - New item kinds: **tables** (values taken over from a published table: one source, one
   verification, many cells) and **map rules** (what a map does on a region, e.g. Freudenthal,
   Dugger–Isaksen). Entry implications are `{via: <map>, property, qualifier}`.
-- **Transport**: one pass along proved, unqualified isomorphisms (map rules or entry implications),
-  in both directions, marked "↔" with the weaker status and verification. Then one pass along proved
-  map rules with property `completion` (classical → étale, `bousfield_kan_completion`), forward only: a value
+- **Transport**: along proved, unqualified isomorphisms (map rules or entry implications),
+  in both directions, marked "↔" with the weaker status and verification; and along proved
+  map rules with property `completion` (classical → étale, `bousfield_kan_completion`), forward only. Since
+  2026-12-06 these passes repeat until nothing new comes (at most 16 maps far), so a value goes along a chain
+  (motivic → classical → stable) with the weakest status and verification of the chain and `via` naming the
+  maps; it never returns to a slot it passed through, and a value that names its own target cell (`pi^s_k` at
+  stem $k$) is not carried. A map rule with `level: sheaf` between motivic atlases carries sheaf values too, at
+  sheaf level. Completion: a value
   $A$ becomes `T.complete(A)` ($\mathbb{Z}\mapsto\mathbb{Z}_\ell$, $\mathbb{Z}/n\mapsto(\mathbb{Z}/n)^\wedge_\ell$, summand
   by summand). **W065** reports two cells joined by such an isomorphism that hold different values, or an
   étale cell that is not the completion of its classical cell; symbolic `\pi^s_k` in a value is

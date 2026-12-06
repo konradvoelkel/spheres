@@ -2,6 +2,13 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Transport repeats until nothing new comes, so values travel along chains of maps (motivic → classical → stable),
+  with the weakest status and verification of the chain and a cycle guard; map rules of homotopy sheaves carry sheaf
+  values (`abh_p1_freudenthal_iso` now carries `rso_first_stem` to the unstable cells over ℂ). About 760 values are
+  new or changed, none in conflict with a proved value. `frontier.py` counts a cell as derivable only along an
+  unqualified isomorphism over its own base (now 0, the 711 before were misreadings); the windows no longer keep
+  columns that only placeholders filled. `is_prime` in the expression language, used by the Miller–Ravenel–Wilson
+  families.
 - The literature campaign files a disagreement the literature has already settled (a misprint corrected later) as
   `compare: conflicts_settled` with the source that settles it; it goes to a verifier, not to Konrad. `lit.py check`
   keeps a proposal a verifier edited and writes its new draft beside it.

@@ -86,3 +86,46 @@ def test_searched_cells_drop_out(tmp_path: Path, capsys: Any) -> None:
     assert "n=1 i=1" not in out and "1 searched" in out
     assert F.main(["--bundle", str(b), "--searches", str(s), "--all"]) == 0
     assert "[not_found 2026-12-05]" in capsys.readouterr().out
+
+
+def test_an_isomorphism_over_another_base_does_not_make_a_cell_derivable() -> (
+    None
+):
+    """ABH's isomorphism holds over fields of characteristic 0: it says nothing over a perfect
+    field, nor does a qualified isomorphism (after completion at 2 and eta) say anything."""
+    iso = {
+        "dir": "out",
+        "at_base": "perfect_field",
+        "map": "m",
+        "value": "Z",
+        "value_status": "proved",
+        "props": [{"property": "iso", "status": "proved", "base": "char0"}],
+    }
+    c = cell(8, 0, links=[iso])
+    anc = F.ancestors(
+        {
+            "vocabularies": {
+                "bases": [
+                    {"id": "perfect_field"},
+                    {"id": "char0", "specializes": ["perfect_field"]},
+                    {"id": "C", "specializes": ["char0"]},
+                ]
+            }
+        }
+    )
+    assert anc["C"] == {"C", "char0", "perfect_field"}
+    assert F._said(c, "perfect_field", anc) == (["m"], False)
+    c["links"][0]["at_base"] = "C"
+    assert F._said(c, "C", anc) == (["m"], True)
+    c["links"][0]["props"][0]["qualifier"] = "after completion at 2 and eta"
+    assert F._said(c, "C", anc) == (["m"], False)
+    # a link into the cell counts over the base the map sends its source base to
+    into = {
+        **iso,
+        "dir": "in",
+        "at_base": "C",
+        "props": [{"property": "iso", "status": "proved", "base": "C"}],
+    }
+    maps = {"m": {"to_base": "integral"}}
+    assert F._said(cell(8, 0, links=[into]), "integral", anc, maps)[1]
+    assert not F._said(cell(8, 0, links=[into]), "C", anc, maps)[1]

@@ -219,7 +219,8 @@ def build(
     plain: dict[str, Any], lean_audit: dict[str, Any] | None
 ) -> dict[str, Any]:
     A = Atlas(plain)
-    table = A.resolve(A.candidates())
+    cands_all = A.candidates()
+    table = A.resolve(cands_all)
     edges = A.edges()
     cons = constraints(A)
 
@@ -498,7 +499,6 @@ def build(
         }
         for tb in A.tables.values()
     ]
-    cands_all = A.candidates()
     rules = [
         {
             **r,
@@ -630,16 +630,23 @@ def first_open_column(cols: dict[int, bool], last: int, limit: int) -> int:
 def fit_windows(
     plain: dict[str, Any], audit: dict[str, Any] | None
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, tuple[int, int]]]:
-    """Build the bundle; widen windows whose last column is full (one probe build, one final)."""
+    """Build the bundle; widen windows whose last column is full.
+
+    One probe build widens every such window by FIT_MAX at once and gives each its first open
+    column. The probe can overstate: a value it carries along a map out of one widened window into
+    another (the weight-zero stems `pi^s_k` of the motivic window into the classical one) is gone
+    once the first window ends where it will. So the bundle is built with those ends and every end
+    moves back to the first open column of that bundle, until none moves (ends only move back, so
+    this stops): the columns a window gains are full in the bundle that is shipped."""
     bundle = build(plain, audit)
-    need = []
+    need: dict[str, int] = {}
     for a in plain["atlases"]:
         ax = FIT_AXIS.get(a["kind"])
         if ax:
             key, coord = ax
             last = a["display"].get(key, 0)
             if not open_columns(bundle, a["id"], coord).get(last, True):
-                need.append(a["id"])
+                need[a["id"]] = last
     if not need:
         return bundle, plain, {}
     probe = copy.deepcopy(plain)
@@ -647,18 +654,30 @@ def fit_windows(
         if a["id"] in need:
             a["display"][FIT_AXIS[a["kind"]][0]] += FIT_MAX
     pb = build(probe, audit)
-    out = copy.deepcopy(plain)
-    grown: dict[str, tuple[int, int]] = {}
-    for a in out["atlases"]:
-        if a["id"] in need:
-            key, coord = FIT_AXIS[a["kind"]]
-            last = a["display"][key]
-            new = first_open_column(
-                open_columns(pb, a["id"], coord), last, FIT_MAX
+    kinds = {a["id"]: a["kind"] for a in plain["atlases"]}
+    ends = {
+        aid: first_open_column(
+            open_columns(pb, aid, FIT_AXIS[kinds[aid]][1]), last, FIT_MAX
+        )
+        for aid, last in need.items()
+    }
+    while True:
+        out = copy.deepcopy(plain)
+        for a in out["atlases"]:
+            if a["id"] in ends:
+                a["display"][FIT_AXIS[a["kind"]][0]] = ends[a["id"]]
+        bundle = build(out, audit)
+        moved = False
+        for aid, last in need.items():
+            back = first_open_column(
+                open_columns(bundle, aid, FIT_AXIS[kinds[aid]][1]),
+                last,
+                ends[aid] - last,
             )
-            a["display"][key] = new
-            grown[a["id"]] = (last, new)
-    return build(out, audit), out, grown
+            if back < ends[aid]:
+                ends[aid], moved = back, True
+        if not moved:
+            return bundle, out, {aid: (need[aid], ends[aid]) for aid in need}
 
 
 def main(argv: list[str] | None = None) -> int:

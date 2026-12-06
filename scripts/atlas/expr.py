@@ -2,8 +2,8 @@
 
 Grammar: integer constants, names from an allowlist, + - * %, integer division `//` by a positive
 constant, unary -, comparisons (chained), and / or / not, and calls of the functions in FUNCS
-(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`) on one argument. Interpreted node by node; nothing is ever passed
-to eval().
+(`adams_m(k)`, `landweber_b(n)`, `two_part(n)`, `is_prime(n)`) on one argument. Interpreted
+node by node; nothing is ever passed to eval().
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import operator
 from collections.abc import Callable, Mapping
 from fractions import Fraction
 from functools import cache
-from math import comb
+from math import comb, isqrt
 from typing import Any
 
 import deal
@@ -82,10 +82,17 @@ def two_part(n: int) -> int:
     return n & -n
 
 
+def is_prime(n: int) -> bool:
+    """Whether n is a prime number; False for every n < 2, negative n included, so a family may
+    say `is_prime(p) and p >= 5` while its parameters run over negative values too."""
+    return n >= 2 and all(n % d for d in range(2, isqrt(n) + 1))
+
+
 FUNCS: dict[str, Callable[[int], int]] = {
     "adams_m": adams_m,
     "landweber_b": landweber_b,
     "two_part": two_part,
+    "is_prime": is_prime,
 }
 
 

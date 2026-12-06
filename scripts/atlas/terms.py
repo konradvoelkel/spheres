@@ -38,6 +38,7 @@ from dataclasses import dataclass, field
 import deal
 
 from .expr import ExprError, compile_expr
+from .expr import is_prime as is_prime  # re-exported: T.is_prime
 
 Index = (
     int | str
@@ -283,10 +284,6 @@ class _Parser:
 
 
 _PADIC = re.compile(r"Z_(\d+)")
-
-
-def is_prime(n: int) -> bool:
-    return n >= 2 and all(n % d for d in range(2, math.isqrt(n) + 1))
 
 
 def _index(src: str) -> Index:

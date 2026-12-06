@@ -60,23 +60,65 @@ def _value(cell: dict[str, Any], base: str) -> dict[str, Any] | None:
     ).get(base)
 
 
-def _said(cell: dict[str, Any], base: str) -> tuple[list[str], bool]:
+def ancestors(bundle: dict[str, Any]) -> dict[str, set[str]]:
+    """Every base of the bundle's vocabulary with the bases it specializes, itself included."""
+    bases = {
+        str(b["id"]): b
+        for b in (bundle.get("vocabularies") or {}).get("bases") or []
+    }
+    out: dict[str, set[str]] = {}
+    for bid in bases:
+        seen, todo = {bid}, [bid]
+        while todo:
+            for parent in bases.get(todo.pop(), {}).get("specializes") or []:
+                if parent not in seen:
+                    seen.add(parent)
+                    todo.append(parent)
+        out[bid] = seen
+    return out
+
+
+def _said(
+    cell: dict[str, Any],
+    base: str,
+    anc: dict[str, set[str]] | None = None,
+    maps: dict[str, dict[str, Any]] | None = None,
+) -> tuple[list[str], bool]:
     """What other atlases say about the cell over this base: the maps carrying a proved value without a `?`,
-    and whether one of them is an isomorphism (then the value is derivable by transport, not unknown)."""
-    maps, iso = [], False
+    and whether one of them is an isomorphism there (then the value is derivable by transport, not unknown).
+
+    A link's `at_base` is a base of the map's source atlas. The cell over `base` is reached from it when the cell
+    is the map's source over that base, or when the map sends that base to `base`. An isomorphism counts only
+    unqualified and over that source base or a base it specializes (an isomorphism over fields of characteristic
+    0 says nothing over a perfect field)."""
+    maps_, iso = [], False
     for lnk in cell.get("links", []):
-        if lnk.get("at_base") not in (base, None):
+        src = lnk.get("at_base")
+        if lnk.get("dir") == "in":
+            to = ((maps or {}).get(str(lnk.get("map"))) or {}).get("to_base")
+            if not (src == base if to == "same" else to in (None, base)):
+                continue
+        elif src not in (base, None):
             continue
+        else:
+            src = base
         val = lnk.get("value")
         if not val or "?" in val or lnk.get("value_status") in OPEN:
             continue
-        maps.append(str(lnk.get("map")))
+        maps_.append(str(lnk.get("map")))
         if any(
-            pr.get("property") == "iso" and pr.get("status") not in OPEN
+            pr.get("property") == "iso"
+            and pr.get("status") not in OPEN
+            and not pr.get("qualifier")
+            and (
+                anc is None
+                or pr.get("base") is None
+                or pr["base"] in anc.get(str(src), {str(src)})
+            )
             for pr in lnk.get("props") or []
         ):
             iso = True
-    return sorted(set(maps)), iso
+    return sorted(set(maps_)), iso
 
 
 def frontier(
@@ -87,6 +129,11 @@ def frontier(
     """Every unknown cell of the display windows, one row per cell (its bases listed), best first."""
     want_a = set(atlases) if atlases else None
     want_b = set(bases) if bases else None
+    anc = ancestors(bundle)
+    vmaps = {
+        str(m["id"]): m
+        for m in (bundle.get("vocabularies") or {}).get("maps") or []
+    }
     rows: list[dict[str, Any]] = []
     for a in bundle["atlases"]:
         if want_a and a["id"] not in want_a:
@@ -113,7 +160,7 @@ def frontier(
                     (pk, x + dx, y + dy) in known[base]
                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                 )
-                maps, iso = _said(c, base)
+                maps, iso = _said(c, base, anc, vmaps)
                 bounded = bool(c.get("constraints")) or bool(
                     v and v.get("latex") not in (None, "?")
                 )

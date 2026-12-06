@@ -44,6 +44,8 @@ ORIGIN_RANK = {
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
 MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
+# transport goes along chains of at most this many maps (a guard: the passes stop when nothing new comes)
+MAX_PASSES = 16
 
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
@@ -225,6 +227,11 @@ class Candidate:
     bounds: dict[str, Any] | None = None
     # a table cell's own sources, where they differ from the table's (SPEC §13.10)
     citations: list[dict[str, Any]] | None = None
+    # a transported value: the item it was first carried from, the maps it went along, and the
+    # (atlas, cell key, level, base) slots it passed through, its first one included (the cycle guard)
+    root: str | None = field(default=None, compare=False)
+    chain: tuple[str, ...] = field(default=(), compare=False)
+    trail: tuple[tuple[Any, ...], ...] = field(default=(), compare=False)
 
     @property
     def key(self) -> tuple[Any, ...]:
@@ -236,8 +243,8 @@ class Candidate:
 
     def to_json(self) -> dict[str, Any]:
         d = asdict(self)
-        d.pop("specificity", None)
-        d.pop("term", None)
+        for k in ("specificity", "term", "root", "chain", "trail"):
+            d.pop(k, None)
         for k in ("bounds", "citations"):
             if d.get(k) is None:
                 d.pop(k, None)
@@ -943,6 +950,12 @@ class Atlas:
                                 "base": r["base"]["id"],
                                 "verification": r["verification"]["level"],
                                 **self._multiple(r, fk, c),
+                                # sheaf: a map of homotopy sheaves, so it carries sheaf values
+                                **(
+                                    {"level": r["level"]}
+                                    if r.get("level")
+                                    else {}
+                                ),
                             }
                         )
                 for e in self.active_entries():
@@ -1026,11 +1039,85 @@ class Atlas:
                 }
         return None
 
+    def sheaf_value(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        atlas_id: str,
+        key: tuple[Any, ...],
+        base: str,
+    ) -> dict[str, Any] | None:
+        """The homotopy sheaf a cell of a motivic atlas has over a base (its sheaf pick), as
+        `group_value` gives groups; None for a cell without one or with an open value."""
+        if self.kind(atlas_id) not in MOTIVIC_KINDS:
+            return None
+        slot = table.get((atlas_id, key, "sheaf"))
+        if not slot or base not in slot["pick"]:
+            return None
+        c = slot["cands"][slot["pick"][base]]
+        if c.status == "open_unknown":
+            return None
+        return {
+            "cand": c,
+            "latex": c.latex,
+            "plain": c.plain,
+            "verification": c.verification,
+        }
+
+    def cell_ref(self, s: T.Sym) -> tuple[str, tuple[Any, ...]] | None:
+        """The cell a cell symbol names (`pi^s_k` is the cell k of the classical stable atlas):
+        (atlas, cell key); None for any other symbol, or one whose indices are not numbers."""
+        cell = (self.symbols.get(s.id) or {}).get("cell")
+        if not cell:
+            return None
+
+        def fill(idx: dict[str, Any]) -> dict[str, int] | None:
+            out: dict[str, int] = {}
+            for k, v in idx.items():
+                m = re.fullmatch(r"#(\d+)", str(v))
+                if not m:
+                    out[k] = int(v)
+                    continue
+                i = int(m.group(1))
+                if i >= len(s.idx) or not isinstance(s.idx[i], int):
+                    return None
+                out[k] = int(s.idx[i])
+            return out
+
+        t, src = fill(cell.get("target") or {}), fill(cell.get("source") or {})
+        if t is None or src is None:
+            return None
+        return str(cell.get("atlas")), cell_key(t, src)
+
+    def names_cell(
+        self, plain: str, atlas_id: str, key: tuple[Any, ...]
+    ) -> bool:
+        """Whether a value written in plain notation names the cell itself (`pi^s_127` at the stem
+        127): carried there, it would only say that the group is itself (a placeholder)."""
+        t = self.plain_term(plain)
+        if t is None:
+            return False
+        stack: list[T.Term] = [t]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, T.Sym):
+                if self.cell_ref(x) == (atlas_id, key):
+                    return True
+            elif isinstance(x, T.Sum):
+                stack += list(x.parts)
+            elif isinstance(x, T.Ext):
+                stack += [x.sub, x.quot]
+            elif isinstance(x, T.Quot | T.Pow | T.Compl):
+                stack.append(x.base)
+        return False
+
     def candidates(self) -> list[Candidate]:
         """Base candidates plus values of direct-sum rules (one pass, from the base candidates),
-        plus values transported along proved, unqualified isomorphisms (one pass; along an
-        isomorphism after localization, localized first, SPEC §13.19), then values completed along
-        proved, unqualified ℓ-completions (one pass, forward only)."""
+        then, until nothing new comes, values transported along proved, unqualified isomorphisms
+        (along an isomorphism after localization, localized first, SPEC §13.19; along one of
+        homotopy sheaves, sheaf values too) and values completed along proved, unqualified
+        ℓ-completions (forward only). Each pass reads the values of the passes before it, so a
+        value goes along a chain of maps (motivic → classical → stable); it fills only a slot that
+        holds no value, never one it already passed through, and at most MAX_PASSES maps far."""
         cands = self.base_candidates()
         table = self.resolve(cands)
         edges = self.edges()
@@ -1038,39 +1125,82 @@ class Atlas:
         for r in self.rules.values():
             if r.get("kind") == "direct_sum":
                 sums += self.sum_candidates(r, table)
+        out = cands + _unique(sums)
+        seen = {_carried(c) for c in out}
+        for _ in range(MAX_PASSES):
+            table = self.resolve(out)
+            new = [
+                c
+                for c in _unique(self._isomorphisms(table, edges))
+                + _unique(self._completions(table, edges))
+                if _carried(c) not in seen
+            ]
+            if not new:
+                break
+            seen.update(_carried(c) for c in new)
+            out += new
+        return out
+
+    def _isomorphisms(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        edges: list[dict[str, Any]],
+    ) -> list[Candidate]:
+        """One pass of transport along proved, unqualified isomorphisms, both ways, into slots
+        that hold no value (or only a rationalized one, SPEC §13.20). Groups always (a sheaf
+        value only where its evaluation on the base is concrete, `group_value`); along an
+        isomorphism of homotopy sheaves between motivic atlases (a map rule with `level: sheaf`,
+        no localization) the sheaf values too, at sheaf level."""
         extra: list[Candidate] = []
         for ed in edges:
             iso = proved_props(ed, "iso")
             if not iso:
                 continue
             (t0, s0), (t1, s1) = ed["source_cell"], ed["target_cell"]
+            k0, k1 = cell_key(t0, s0), cell_key(t1, s1)
             for base in ed["bases"]:
                 hits = [p for p in iso if p["base"] in self.ancestors(base)]
                 if not hits:
                     continue
                 tb = base if ed["to_base"] == "same" else ed["to_base"]
-                src = self.group_value(
-                    table, ed["from"], cell_key(t0, s0), base
-                )
-                dst = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
-                # a rationalized value does not stand in the way of a value that is not (SPEC §13.20)
-                if src and (not dst or (_rational(dst) and not _rational(src))):
-                    gv, to, t, s, bs = src, ed["to"], t1, s1, [tb]
-                elif dst and (
-                    not src or (_rational(src) and not _rational(dst))
-                ):
-                    gv, to, t, s, bs = dst, ed["from"], t0, s0, [base]
-                else:
-                    continue
-                loc = hits[0].get("localization")
-                lv = self.localized_value(gv, loc) if loc else gv
-                if lv is None:
-                    continue  # free text or opaque: not localized, not carried
-                extra.append(
-                    self._transport(lv, to, t, s, bs, ed["map"], hits[0])
-                )
-        out = cands + _unique(sums) + _unique(extra)
-        return out + _unique(self._completions(self.resolve(out), edges))
+                levels: list[tuple[str, Any, dict[str, Any]]] = [
+                    ("sections", self.group_value, hits[0])
+                ]
+                sheafy = [
+                    p
+                    for p in hits
+                    if p.get("level") == "sheaf" and not p.get("localization")
+                ]
+                if sheafy:
+                    levels.append(("sheaf", self.sheaf_value, sheafy[0]))
+                for level, value, prop in levels:
+                    src = value(table, ed["from"], k0, base)
+                    dst = value(table, ed["to"], k1, tb)
+                    # a rationalized value does not stand in the way of one that is not (SPEC §13.20)
+                    if src and (
+                        not dst or (_rational(dst) and not _rational(src))
+                    ):
+                        gv, fb, to, t, s, b = src, base, ed["to"], t1, s1, tb
+                    elif dst and (
+                        not src or (_rational(src) and not _rational(dst))
+                    ):
+                        gv, fb, to, t, s, b = dst, tb, ed["from"], t0, s0, base
+                    else:
+                        continue
+                    if (to, cell_key(t, s), b) in _passed(gv["cand"]):
+                        continue  # the cycle guard: never back where it has been
+                    if self.names_cell(str(gv["plain"]), to, cell_key(t, s)):
+                        continue  # a placeholder there (`pi^s_k` at the stem k)
+                    loc = prop.get("localization")
+                    lv = self.localized_value(gv, loc) if loc else gv
+                    if lv is None:
+                        continue  # free text or opaque: not localized, not carried
+                    extra.append(
+                        self._transport(
+                            lv, to, t, s, [b], ed["map"], prop, fb, level=level
+                        )
+                    )
+        return extra
 
     # ---- direct sums (SPEC §2.4.2) ------------------------------------------------------
     def summand_cells(
@@ -1245,6 +1375,8 @@ class Atlas:
                 there = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
                 if there and not _rational(there):
                     continue
+                if (ed["to"], cell_key(t1, s1), tb) in _passed(src["cand"]):
+                    continue  # the cycle guard
                 term = self.plain_term(str(src["plain"]))
                 if term is None:
                     continue  # free text (W067) is not completed
@@ -1262,6 +1394,7 @@ class Atlas:
                         [tb],
                         ed["map"],
                         hits[0],
+                        base,
                         "ℓ-completed",
                     )
                 )
@@ -1276,33 +1409,61 @@ class Atlas:
         bases: list[str],
         mid: str,
         prop: dict[str, Any],
+        from_base: str,
         how: str = "transported",
+        level: str = "sections",
     ) -> Candidate:
+        """The value `gv` (read over `from_base`) carried along the map `mid` by `prop` into the
+        cell (t, s) of `atlas_id` over `bases`: status and verification the weaker of the value's
+        and the map's, marked `transport` with the map as `via` (the maps of the whole chain, for a
+        value carried more than once). At sheaf level a sheaf value keeps its sheaf, so that its
+        evaluations on a base still apply; a sections value is a group, never a sheaf."""
         c = gv["cand"]
+        root = c.root or c.origin_id
+        chain = (*c.chain, mid)
+        start = c.trail or ((c.atlas, c.key, from_base),)
+        same = level == "sheaf" and gv["plain"] == c.plain
         return Candidate(
             atlas=atlas_id,
             target=dict(t),
             source=dict(s),
-            level="sections",
+            level=level,
             origin="transport",
             origin_id=prop["by"],
-            via=mid,
+            via=" → ".join(chain),
             status=weaker(STATUS_ORDER, c.status, prop["status"]),
             verification=weaker(
                 VERIF_ORDER, gv["verification"], prop["verification"]
             ),
             latex=gv["latex"],
             plain=gv["plain"],
-            zero=gv["latex"].strip() == "0",
-            sheaf=None,
-            n=None,
+            zero=c.zero if same else gv["latex"].strip() == "0",
+            sheaf=c.sheaf if same else None,
+            n=c.n if same else None,
             group_kind=c.group_kind,
             bases=bases,
             specificity={b: 0 for b in bases},
             techniques=list(c.techniques),
             hypotheses=[],
-            note=f"{how} from {c.origin_id} along {mid}",
+            note=f"{how} from {root} along {', then '.join(chain)}",
             term=self.plain_term(str(gv["plain"])),
             # along an isomorphism after completion the value arrives completed (SPEC §13.19)
             localization=prop.get("localization") or c.localization,
+            root=root,
+            chain=chain,
+            trail=(*start, *((atlas_id, cell_key(t, s), b) for b in bases)),
         )
+
+
+def _carried(c: Candidate) -> tuple[Any, ...]:
+    """What makes a derived candidate new: its slot, bases, localization and value."""
+    loc = c.localization or {}
+    return (c.pos, tuple(c.bases), loc.get("kind"), loc.get("at"), c.plain)
+
+
+def _passed(c: Candidate) -> set[tuple[Any, ...]]:
+    """The (atlas, cell key, base) a value has been at: a transported one its trail, any other the
+    cell it is written in, over each of its bases."""
+    if c.trail:
+        return set(c.trail)
+    return {(c.atlas, c.key, b) for b in c.bases}
