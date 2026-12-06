@@ -2814,3 +2814,17 @@ Comparison: the region is exactly Gheorghe–Isaksen's at 2 (`gheorghe_isaksen_t
 the isomorphism is Betti realization is the atlas's reading, as there. Not entered: the real case (Proposition 5.7, $\theta$
 in place of $\tau$), Example 5.11 (an $E_\infty$ class, not a group), and the end of §5.3 over $\mathbb{R}$, where the printed
 weight of $\alpha_1$ ("$\pi_{2l-3,2}$") fits only $l=3$; that point is left for Konrad.
+
+## Log, 2026-12-06 (Claude, motivic stable: Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, verifier of the literature campaign)
+
+Read Röndigs–Spitzweck–Østvær, *The second stable homotopy groups of motivic spheres*, arXiv 2103.17116v1, on the page image
+of p. 3. Their $\pi_{t,w}$ is the atlas's $\pi_{s,w}$ ($t=s$), so $\pi_{n+1,n}$ is the 1-line, the cells of `rso_first_stem`.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| RSØ 2024, arXiv v1 | Theorem 1.1 and (1.4) (p. 3) | characteristic 0, every $n$: $0\to\mathbf{K}^M_{2-n}(F)/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}\mathbf{kq}\to0$; at $n=0$ Morel's $\pi_1$-conjecture | family `rso_first_stem` (citation, statement) |
+| RSØ 2024, arXiv v1 | p. 3, before (1.3) | over a perfect field $\mathbf{kq}$ is $f_0(\mathbf{KQ}_{\geq0})$ | the same |
+
+The family's value keeps $f_0\mathbf{KQ}$ from the 2019 paper; whether $\pi_{n+1,n}f_0\mathbf{KQ}$ and $\pi_{n+1,n}\mathbf{kq}$
+agree for every $n$ was not checked, so the value is not rewritten. RSØ 2024 calls its theorem a refinement of
+"[RSØ19, Theorem 5.6]", while the family cites Theorem 5.5 of RSØ 2019: the version behind that locator was not re-checked.

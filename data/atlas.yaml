@@ -5057,10 +5057,22 @@ families:
     value: {latex: '\KM_{@{2-n}}/24\mathbin{.}\pi_{@{n+1},@{n}}f_0\mathbf{KQ}', plain: 'K^M_@{2-n}/24 . pi_{@{n+1},@{n}} f0 KQ'}
     statement: >-
       Exact sequence $0\to\KM_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}f_0\mathbf{KQ}$, the right map surjective
-      for $n\geq-4$ (in characteristic $p\neq2$ with $p$ inverted).
+      for $n\geq-4$ (in characteristic $p\neq2$ with $p$ inverted). Röndigs–Spitzweck–Østvær later sharpened this: in
+      characteristic $0$ the sequence with the very effective cover $\mathbf{kq}$ (over a perfect field $f_0(\mathbf{KQ}_{\geq0})$)
+      is short exact for every $n$; at $n=0$ that is Morel's $\pi_1$-conjecture,
+      $0\to\KM_2/24\to\pi_{1,0}\mathbb{1}\to F^\times/2\oplus\mathbb{Z}/2\to0$.
     techniques: [{id: slice_spectral_sequence, role: primary}, {id: hermitian_k_theory, role: contributory}]
-    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}
+      - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 and (1.4) (v1, p. 3)', note: 'char 0: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0 for every n; Morel''s π_1-conjecture at n = 0; a refinement of [RSØ19, Theorem 5.6]'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
+      note: >-
+        On 2026-12-06 (claude-opus-5-5) Theorem 1.1 of Röndigs–Spitzweck–Østvær 2024 read on the page image of arXiv
+        2103.17116v1, p. 3, with the description of $\mathbf{kq}$ on the same page; it is cited for the sharper statement
+        only, the value (with $f_0\mathbf{KQ}$) is unchanged.
     added: 2026-12-04
   - id: rso_first_stem_vanishing
     atlas: motivic_stable

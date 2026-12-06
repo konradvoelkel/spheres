@@ -72,6 +72,8 @@
 - Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes* (arXiv v2): over $\mathbb{C}$ at odd $\ell$,
   $\tau$ is an isomorphism on the $\ell$-completed stems for $w\leq\frac12s+1$ (Proposition 5.9), Gheorghe–Isaksen's region at
   $\ell=2$; map rules `stahn_tau_local_betti_3`, `_5`, `_7` (complex realization an isomorphism there after $\ell$-completion).
+- Röndigs–Spitzweck–Østvær, *The second stable homotopy groups of motivic spheres*, Theorem 1.1: cited on `rso_first_stem` for
+  the sharper statement (short exact with $\mathbf{kq}$ for every $n$ in characteristic 0; Morel's $\pi_1$-conjecture).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
