@@ -2682,3 +2682,135 @@ authors' version, not the typeset issue. For the erratum, Barratt–Mahowald–T
 day) gives the current groups in stems 33, 34, 41; who first corrected 37 and 38 was not traced. The orders in stems 38,
 40, 41 are the atlas's reading of the table's `?` notation (explained under it). Mahowald–Tangora's §§3–8 (the
 differentials) were not checked.
+
+## Log, 2026-12-06 (Claude, C₂ stable: Bredon 1968, *Equivariant homotopy*, verifier of the literature campaign)
+
+Read Bredon, *Equivariant homotopy*, Proceedings of the Conference on Transformation Groups (New Orleans 1967), Springer
+1968, pp. 281–292, in the proceedings volume from Konrad's library (`978-3-642-46141-5.pdf`, sha256 a04e1a8e75f0; PDF
+pp. 294–305), on page images of pp. 281–291. Proofs are left out (p. 281), so its results count as announced. Indexing:
+$S^n(r)$ negates $r$ coordinates (p. 281), the atlas's $S^{n,r}$; $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ (p. 290, (7)) is
+$\pi^{C_2}_{s,w}$ with $s=n$, $w=k$; a map $S^{r+k+j}(r)\to S^{t+k}(t)$ has $s=d=r+j-t$ and $s-w=j$. Also read: Dugger–Isaksen,
+arXiv 1603.09305v1, p. 2 (§1.2), downloaded from arXiv.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bredon 1968 (proceedings) | Theorem A and the paragraph after it (p. 283) | $\deg f^G$ divisible by $2^{\Phi(d-1)+1}$, best possible for $d\not\equiv0\ (4)$; by $2^{\Phi(d-1)+2}$ for $d=4,8,12$; conjectured for $d\equiv0\ (4)$, Landweber's proof added in proof | note `bredon_landweber_coweight_zero`, problem `bredon_fixed_point_image_conjecture` |
+| Bredon 1968 | Theorem B (p. 283) | $\{f^G\}=0$ for $j=1$, $d\geq4$ and for $j=2$, $d\geq7$; in $2\pi_3$, $4\pi_3$, $8\pi_3$ for $j=3$, $d=8,9,\geq10$; best possible stably | note `bredon_fixed_and_underlying_images` |
+| Bredon 1968 | p. 284, before Theorem C | $g\wedge g$ makes every class of $\pi_j$ a fixed point map when $d\leq2j$ (not additive) | the same note; `fixed_points_split`; erratum `dugger_isaksen_2017_split_citation` |
+| Bredon 1968 | Theorem C, Corollary (pp. 284–285) | the forgetful image vanishes, or lies in $2\pi_3$ or $12\pi_3$, according to $j\in\{1,2,3,6\}$ and $k$ mod 4 or 8; exceptions $(j,k)=(1,1),(2,2),(3,2),(3,3),(6,4)$ from nonzero $f^G$ | note `bredon_fixed_and_underlying_images` |
+| Bredon 1968 | (11), (12) (p. 291) | $\phi$ onto and split for $k\leq0$; onto for $n\geq2k$ or $k\leq0$ | `fixed_points_split`; the erratum |
+| Bredon 1968 | p. 291, after (14) | in $k-1\leq n\leq2k-2$, $n\leq6$, the only nonzero $\tilde\pi_{n,k}=\ker\phi$ are $\tilde\pi_{3,4}=Z_{12}$, $\tilde\pi_{6,6}=Z_2$, $\tilde\pi_{6,7}=Z_2$; $0\to\tilde\pi_{3,2}\to\pi_{3,2}\to\pi_1\to0$ does not split, $\psi\colon\pi_{3,2}\cong\pi_3$, so $\pi_{3,2}\cong Z_{24}$ | cells $(3,2)$, $(3,4)$, $(6,6)$, $(6,7)$ of `araki_iriye_low_stems` |
+| Dugger–Isaksen, arXiv 1603.09305v1 | §1.2 (p. 2) | $\phi$ "is known to be split for $s\geq2w$", citing Bredon, p. 284 | `fixed_points_split`; the erratum |
+
+Comparison: Bredon's four values agree with Araki–Iriye's ($\pi_{3,4}$ and $\pi_{6,7}$ are their kernels, as $\pi_{-1}=0$:
+the atlas's step). Theorems B and C are properties of maps, and the atlas's map rules have no property `zero`, so they went
+into a note, not into map rules. For $s=2w$, $w\geq1$, no source read states that $\phi$ splits. Read but not entered: the
+Smith-theory argument (pp. 281–282), the braid diagram and the spectral sequences (pp. 286–288), the periodicity (5)–(8) and
+Theorem D (pp. 288–290).
+
+## Log, 2026-12-06 (Claude, motivic unstable: Asok–Fasel–Hopkins 2025, §2.2, verifier of the literature campaign)
+
+Read Asok–Fasel–Hopkins, *Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory*, arXiv 2008.03363v3, on page
+images of pp. 5 and 14–19 (the conventions and §2.2), and Asok–Fasel, arXiv 1204.0770v5, pp. 2 and 28 (Theorem 3, Lemma 7.2)
+for the hypotheses of the exact sequence in Example 2.2.8. Indexing (p. 5): $S^{a,b}=S^a\wedge\mathbb{G}_m^{\wedge b}$, the
+atlas's $S^{a+b,b}$, and $\pi^{\mathbb{A}^1}_{a,b}$ is the atlas's $\pi_{a+b,b}$; so $S^{1,2}=\mathbb{A}^2\smallsetminus0$ is the
+atlas's $S^{3,2}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AFH, arXiv v3 | Proposition 2.2.4 and its proof (p. 15) | over a field that is not formally real, the rational sheaves $\pi^{\mathbb{A}^1}_{i,j}(\mathbb{A}^m\smallsetminus0)_{\mathbb{Q}}$ vanish for $j>m$ | rule `afh_rational_vanishing_above_weight` |
+| AFH, arXiv v3 | Proposition 2.2.5 and its proof (pp. 15–16) | the class $\alpha_1\in\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ from the $p$-local splitting of $\mathrm{SL}_p$, and its realization | map rule `afh_alpha1_squared_realization_onto_pi_9_s3` |
+| AFH, arXiv v3 | Example 2.2.8 (p. 17) | $\mathbf{I}\to\pi^{\mathbb{A}^1}_{2,4}(\mathrm{SL}_2)\to\mathbb{Z}/12\to0$; with $-1$ a sum of squares $\mathbf{I}$ is 2-primary torsion, so the 3-primary part is $\mathbb{Z}/3$ | entry `pi_6_4_of_s_3_2_three_part` |
+| AFH, arXiv v3 | Lemma 2.2.10 and its proof (p. 17) | $\alpha_1^2$ in weight $2p$ and $\tau\alpha_1^2$ in weight $2p-1$ are nonzero $p_\epsilon$-torsion; over a subfield of $\mathbb{C}$ both realize to $\alpha_1^{2}$ of topology | the map rule |
+| Asok–Fasel, arXiv v5 | Theorem 3 (p. 2); Lemma 7.2 (p. 28) | the description of $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$ and its contractions, over perfect fields of characteristic $\neq2$ | the entry's base |
+
+Comparison: over $\mathbb{C}$ the entry's $\mathbb{Z}/3$ is the 3-part of `pi_6_4_of_s_3_2_c` ($\mathbb{Z}/12$); the map rule's
+target $\pi_9(S^3)=\mathbb{Z}/3$ is Toda's cell. Steps that are the atlas's: that $\alpha_1^{2,\mathrm{top}}$ generates
+$\pi_9(S^3)$, so realization is onto; writing a 3-primary part as the 3-completion; taking Asok–Fasel's hypotheses for
+Example 2.2.8, which states none of its own; narrowing "not formally real" to perfect fields. Elman–Karpenko–Merkurjev
+(Prop. 31.4, for $\mathbf{I}$ being 2-primary torsion) was not read. Not entered: the cases $p\geq5$ of Lemma 2.2.10 (they
+reach only the $p$-part of $\pi_{4p-3}(S^3)$, so no surjectivity); Theorem 2.1.11 and the rest of §2.1.
+
+## Log, 2026-12-06 (Claude, classical stable: Cohen 1966 and Toda 1967, verifier of the literature campaign)
+
+Read J. M. Cohen, *Some results on the stable homotopy groups of spheres*, MIT PhD thesis, May 1966 (a scan from Konrad's
+library, sha256 af0a268c37a7; thesis page = scan page − 1), on page images of thesis pp. 68–69 and 95; and H. Toda, *An
+important relation in homotopy groups of spheres*, Proc. Japan Acad. 43 (1967), 839–842 (journal scan, sha256 13c6dac47b74),
+on page images of pp. 839–840. Both use the stable stem $k$ as the atlas does; $q=2(p-1)$, so for $p=3$ Cohen's $p^2q-2$ is 34
+and Toda's $2p^2(p-1)-3$ is 33.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Cohen 1966 | Theorem 4, §4.6 (pp. 68–69) | for $p=3$, $n\leq56$: indecomposables of order 3, among them $\gamma\in\pi_{34}$; the products $\beta_s\beta_1^j\alpha_1$ (so $\alpha_1\beta_1^3$ in stem 33) nonzero; also $\rho\in\pi_{57}$ | erratum `cohen_1966_three_primary_stems_33_34` |
+| Cohen 1966 | Theorem 4 of §5.4, Main Theorem (p. 95) | the same for every odd $p$, $\gamma$ in dimension $p^2q-2$ | the erratum |
+| Toda 1967 | §1, Theorem, Corollary and the paragraph after it (p. 839) | Cohen announced the stem $2p^2(p-1)-3$ to be $Z_p$, i.e. $\alpha_1\beta_1^p\neq0$; Corollary $\alpha_1\beta_1^p=0$; $\gamma$ does not exist | the erratum; `toda_1968_3_primary_stems_33_42` and the `toda_1968_3_primary_*` families (case (I)) |
+| Toda 1967 | Proposition 1 (p. 839) | generators of the $p$-primary stems for $k<2(p^2+2p)(p-1)-4$ with their degrees | the erratum (no generator in degrees 33, 34 at $p=3$: the atlas's reading) |
+
+Comparison: Isaksen–Wang–Xu have no 3-torsion at $k=33,34$, in agreement with Toda. The Toda 1968 items said "Toda's note
+in Proc. Japan Acad. (not read)"; that note is now read and cited there. Not taken up: Cohen's $\rho\in\pi_{57}$, the proof of
+Toda's Theorem (pp. 840–841) and his unstable list (p. 842).
+
+## Log, 2026-12-06 (Claude, classical stable: Thomas–Zahler 1974, verifier of the literature campaign)
+
+Read E. Thomas and R. S. Zahler, *Nontriviality of the stable homotopy element $\gamma_1$*, J. Pure Appl. Algebra 4 (1974),
+189–203 (journal PDF, sha256 dd008d21ed43), on page images of pp. 189–190. The paper's stem $(p^2-1)q-3$, $q=2(p-1)$, is the
+atlas's $k=2p^3-2p^2-2p-1$ (the atlas's arithmetic: 189 at $p=5$, 573 at $p=7$).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Thomas–Zahler 1974 | Introduction and Main Theorem (p. 189) | $\gamma_1\neq0$; $\gamma_t$ constructible for $p\geq7$, only $\gamma_1$ for $p=5$; Toda announced $\gamma_1=0$ in October 1971; proofs exchanged, no serious error found in either | note `thomas_zahler_gamma_1` |
+| Thomas–Zahler 1974 | diagram (1) and the paragraph after it (p. 190) | $\gamma_1$ defined through Smith's $V(n)$ and $\phi_2$ (for $p=5$ through $g_2$); the $p$-primary stem $(p^2-1)q-3$ "is known to be" $Z_p$, generated by $\alpha_1\beta_{p-1}$ | the note |
+
+Comparison: the stem is that of $\alpha_1\beta_{p-1}$ in `mrw_alpha1_beta_products_nonzero` ($s=p-1$), which already gives
+$\mathbb{Z}/p$ there; for $p\geq7$ Miller–Ravenel–Wilson's Theorem 2.12 c) agrees with $\gamma_1\neq0$. The claim that the
+$p$-component is exactly $\mathbb{Z}/p$ comes without a reference and is not entered as a value. The proof (pp. 191–203) was
+not read, and no source read here says how Toda's contrary claim was settled for $p=5$.
+
+## Log, 2026-12-06 (Claude, classical stable: Oka 1976, verifier of the literature campaign)
+
+Read S. Oka, *A new family in the stable homotopy groups of spheres II*, Hiroshima Math. J. 6 (1976), 331–342 (journal PDF,
+sha256 661efbbc6d46), on page images of pp. 331–332 (Statement of Results), the subscript of Theorem AII again at 300 dpi.
+$G_k$ is the stable stem, the atlas's $k$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Oka 1976 | Theorem AII and the Remark (p. 331) | nonzero $\rho_{t,0}\in G_{(tp+t-1)pq-2}$ of order $p$ with $\rho_{t,1}\in\langle\rho_{t,0},p,\alpha_1\rangle$; none for $t=1$ (equivalent to a nonzero Adams differential, Toda); $\rho_{2,0}$ is Nakamura–Oka's $\rho_0$ | note `oka_rho_family` |
+| Oka 1976 | Theorems BII, CII (pp. 331–332) | companion elements in the stable homotopy rings of Moore spaces, for $t\geq2$ | the range of $t$ |
+
+The re-typeset scan prints the range in Theorem AII as "$t=2$"; $t\geq2$ is read from Theorems BII and CII and from the
+remark that $\rho_{2,0}$ is the first element. Every stem of the family lies above the window ($k\leq126$; first 438), so a
+family would have no displayed cell (W052): the statement went into a note. Part I and the proofs (§§8–10) were not read.
+
+## Log, 2026-12-06 (Claude, classical unstable: Toda 1952, verifier of the literature campaign)
+
+Read H. Toda, *Generalized Whitehead products and homotopy groups of spheres*, J. Inst. Polytech. Osaka City Univ. Ser. A 3
+(1952), 43–82 (repository scan, sha256 ca335d7e8e91), on page images of pp. 43 and 81. $\pi_r(S^n)$ is the atlas's
+$\pi_i(S^n)$ with $i=r$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1952 | Theorem i)–vi) (Introduction, p. 43) | $\pi_{n+3}=Z_{24}$ ($n\geq5$), $\pi_{n+4}=0$ ($n\geq6$), $\pi_{n+5}=0$ ($n\geq7$), $\pi_{n+6}=Z_2$ or $Z_2+Z_2$ ($n\geq8$), stems 7, 8 up to the order of the 2-part | erratum `toda_1952_pi_6_s_2` (stem 4) |
+| Toda 1952 | Appendix 2 c)–f) (p. 81) | the groups of $S^2,\dots,S^7$ in stems 2–5 with generators; e) prints $\pi_6(S^2)=Z_2=\{\eta_2\circ\alpha_3\}$ and "$\pi_{n+4}(S^n)=$ for $n\geq6$" | `toda_unstable_table` (citation); the erratum |
+
+Comparison: the 22 cells of `toda_unstable_table` in stems 2–5 with $n\leq8$ that Appendix 2 lists agree, except
+$\pi_6(S^2)$, where d) on the same page ($\pi_6(S^3)=Z_{12}=\{\alpha_3\}$) and the isomorphism $\eta_{2*}$ give
+$\mathbb{Z}/12$. Theorem iv) leaves stem 6 open between $Z_2$ and $Z_2+Z_2$; it does not conflict with the atlas's
+$\mathbb{Z}/2$ and is not entered.
+
+## Log, 2026-12-06 (Claude, motivic stable: Stahn 2016, verifier of the literature campaign)
+
+Read S.-T. Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes*, arXiv 1606.06085v2 (22 Jan 2021),
+on page images of pp. 16–17 (Propositions 5.6–5.9); Definition 2.1 (p. 2) and §3 (p. 6) for the conventions, in the text
+layer, which is clean there. $S^{p,q}=(S^{1,0})^{\wedge(p-q)}\wedge(S^{1,1})^{\wedge q}$ is the atlas's sphere, so $\pi_{s',u}$
+is the atlas's $\pi_{s,w}$; $S^\wedge_l$ is the Bousfield localization at $S/l$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Stahn, arXiv v2 | Proposition 5.9 and its proof (p. 17) | over $\mathbb{C}$, $l$ odd: $\tau$ on $\pi_{s',u}(S^\wedge_l)$ is an isomorphism for $u\leq\frac{s'}2+1$, $s'>0$, or $s'=0$, $u\leq0$; weight 0 is classical by Levine | map rules `stahn_tau_local_betti_3`, `_5`, `_7` |
+| Stahn, arXiv v2 | Proposition 5.6 (p. 16) | the $E_r$-page is the classical $E_r\otimes\mathbb{Z}_l[\tau]$ in weight $t/2$ plus $\tau$-primary torsion from classical differentials | the rules' sketch |
+| Stahn, arXiv v2 | Proposition 5.8 (p. 17) | $\pi_{s',u}(S^\wedge_l)=0$ for $u>s'$ | not entered (Morel's vanishing holds integrally) |
+
+Comparison: the region is exactly Gheorghe–Isaksen's at 2 (`gheorghe_isaksen_tau_local_betti`, Theorem 4.5 there). That
+the isomorphism is Betti realization is the atlas's reading, as there. Not entered: the real case (Proposition 5.7, $\theta$
+in place of $\tau$), Example 5.11 (an $E_\infty$ class, not a group), and the end of §5.3 over $\mathbb{R}$, where the printed
+weight of $\alpha_1$ ("$\pi_{2l-3,2}$") fits only $l=3$; that point is left for Konrad.

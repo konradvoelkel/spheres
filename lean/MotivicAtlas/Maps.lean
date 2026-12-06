@@ -251,4 +251,14 @@ theorem hopf_edge_suspension_iso (n i : ℤ) (h : i = (2 * n) - 1 ∧ (n = 1 ∨
   sorry
 -- ATLAS-STUB-END: hopf_edge_suspension_iso
 
+-- ATLAS-STUB-BEGIN: afh_alpha1_squared_realization_onto_pi_9_s3  sha256:dfd815050f57e9aa
+/-- Atlas map rule `afh_alpha1_squared_realization_onto_pi_9_s3`: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem afh_alpha1_squared_realization_onto_pi_9_s3 (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ a = 9 ∧ (b = 6 ∨ b = 5)) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: afh_alpha1_squared_realization_onto_pi_9_s3
+
 end MotivicAtlas.Maps

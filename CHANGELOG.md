@@ -45,6 +45,33 @@
   (W068): no warning. Rationalized values appear in the grid only in the ℚ view and no longer widen windows (SPEC
   §13.20): the classical stable window ends at stem 127, not 142 (stems 127–141 held rational values only); the motivic
   stable window keeps stem 64 as its configured end.
+- Bredon, *Equivariant homotopy* (Proceedings of the Conference on Transformation Groups, 1968), read from the
+  proceedings volume Konrad supplied: Dugger–Isaksen cite its p. 284 for the splitting of the $C_2$ fixed point map for
+  $s\geq2w$, but Bredon states only that it is onto there, and split for $w\leq0$; erratum
+  `dugger_isaksen_2017_split_citation` (open: no source read splits it on $s=2w$, $w\geq1$). A note `beyond` on which
+  classes the fixed point and underlying maps can reach (Theorems B and C, announced); his values at $(3,2)$, $(3,4)$,
+  $(6,6)$, $(6,7)$ cited on the Araki–Iriye cells (all agree), and Theorem A in the history of Bredon's conjecture.
+- Asok–Fasel–Hopkins, *Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory* (arXiv 2008.03363v3): complex realization is onto
+  $\pi_9(S^3)=\mathbb{Z}/3$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$ (Lemma 2.2.10, map rule
+  `afh_alpha1_squared_realization_onto_pi_9_s3`); rationally, $\mathbb{A}^q\smallsetminus0$ has no sheaves of weight above $q$
+  over nonreal fields (Proposition 2.2.4, rule `afh_rational_vanishing_above_weight`); the 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$
+  is $\mathbb{Z}/3$ over nonreal perfect fields of characteristic $\neq2$ (Example 2.2.8, entry `pi_6_4_of_s_3_2_three_part`).
+- Cohen's MIT thesis (1966) and Toda, *An important relation in homotopy groups of spheres* (Proc. Japan Acad. 1967): the
+  thesis's nonzero 3-primary classes in the stable stems 33 ($\alpha_1\beta_1^3$) and 34 ($\gamma$) as a resolved erratum
+  (`cohen_1966_three_primary_stems_33_34`), settled by Toda's Corollary $\alpha_1\beta_1^p=0$; the Toda 1968 3-primary tables
+  now cite the note they relied on, which had not been read.
+- Thomas–Zahler, *Nontriviality of the stable homotopy element $\gamma_1$* (JPAA 1974): a note `beyond`
+  (`thomas_zahler_gamma_1`) on $\gamma_1\neq0$ for $p\geq5$, its stem $2p^3-2p^2-2p-1$ (189 at $p=5$), and Toda's
+  contrary announcement of 1971; no new subgroup, since $\alpha_1\beta_{p-1}$ already marks that stem.
+- Oka, *A new family in the stable homotopy groups of spheres II* (Hiroshima Math. J. 1976): a note `beyond` (`oka_rho_family`)
+  on the nonzero elements $\rho_{t,0}$ of order $p$ in the stems $(tp+t-1)pq-2$, $p\geq5$, $t\geq2$ (from 438 on, beyond the
+  window).
+- Toda, *Generalized Whitehead products and homotopy groups of spheres* (1952): Appendix 2 cited on `toda_unstable_table`
+  for stems 2–5 (all agree), and a misprint erratum (`toda_1952_pi_6_s_2`): e) prints $\pi_6(S^2)=Z_2$ where its own d)
+  gives $\mathbb{Z}/12$.
+- Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes* (arXiv v2): over $\mathbb{C}$ at odd $\ell$,
+  $\tau$ is an isomorphism on the $\ell$-completed stems for $w\leq\frac12s+1$ (Proposition 5.9), Gheorghe–Isaksen's region at
+  $\ell=2$; map rules `stahn_tau_local_betti_3`, `_5`, `_7` (complex realization an isomorphism there after $\ell$-completion).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
