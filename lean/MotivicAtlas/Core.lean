@@ -26,6 +26,13 @@ the unit sphere (`SpherePi`), so its statements can be proved outright. The grou
 denote (SPEC §15.5) are real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN`
 (`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
 `TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`).
+
+Where a placeholder has a real counterpart outside mathlib, its docstring names it. Most are in
+Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on the same Lean and mathlib as this
+project), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
+`research/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
+cites it, and may mirror a definition here once that definition has been read for fidelity, because
+PaperLib is machine-generated.
 -/
 
 namespace MotivicAtlas
@@ -59,19 +66,22 @@ axiom UnstablePi (k : Type u) [Field k] (X : MotSpace k) (a b : ℕ) : AbSheaf k
 /-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
 axiom KMW (k : Type u) [Field k] (n : ℤ) : AbSheaf k
 
-/-- Placeholder: unramified Milnor K-theory `𝐊^{M}_n`. -/
+/-- Placeholder: unramified Milnor K-theory `𝐊^{M}_n`. Its sections over a field: PaperLib's
+`TauCeti.MilnorKGroup k n` (`ℕ`-graded; effort `paperlib_milnor_k_grothendieck_witt`). -/
 axiom KM (k : Type u) [Field k] (n : ℤ) : AbSheaf k
 
-/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. -/
+/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. Its sections over a field: PaperLib's
+`HermitianKTheory.ringGW0 k` (symmetric bilinear forms modulo metabolic ones). -/
 axiom GW (k : Type u) [Field k] : AbSheaf k
 
-/-- Placeholder: the Witt sheaf `𝐖`. -/
+/-- Placeholder: the Witt sheaf `𝐖`. Its sections over a field: PaperLib's
+`HermitianKTheory.ringWittGroup k`. -/
 axiom WittSheaf (k : Type u) [Field k] : AbSheaf k
 
 /-- Placeholder: the constant sheaf `ℤ`. -/
 axiom ZSheaf (k : Type u) [Field k] : AbSheaf k
 
-/-- Placeholder: the sheaf of units `𝔾ₘ`. -/
+/-- Placeholder: the sheaf of units `𝔾ₘ`. Its sections over a field: mathlib's `Additive kˣ`. -/
 axiom GmSheaf (k : Type u) [Field k] : AbSheaf k
 
 /-- Placeholder: the zero sheaf. -/
@@ -111,10 +121,12 @@ axiom GWSheaf (k : Type u) [Field k] (j n : ℤ) : AbSheaf k
 /-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
 axiom PiF0KQ (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
 
-/-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`. -/
+/-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`.
+The second half is PaperLib's `Ring.stufe k ≤ 4`; neither PaperLib nor mathlib defines `cd`. -/
 axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
 
-/-- Placeholder: `k` contains a quadratically closed subfield. -/
+/-- Placeholder: `k` contains a quadratically closed subfield. Definable in mathlib alone, as
+`∃ K : Subfield k, ∀ x : K, IsSquare x`. -/
 axiom ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop
 
 /-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
@@ -130,14 +142,18 @@ noncomputable instance (k : Type u) [Field k] : AddCommGroup (GWtilde k) := GWti
 /-- The unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` (mathlib). -/
 abbrev Sphere (n : ℕ) : Type := Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-/-- The base point `e₀` of `Sⁿ`. -/
+/-- The base point `e₀` of `Sⁿ`. TauCeti and PaperLib use the last basis vector instead
+(`TauCeti.sphereNorthPole`); results taken from them need a change of base point. -/
 noncomputable def Sphere.pt (n : ℕ) : Sphere n :=
   ⟨EuclideanSpace.single 0 1, by simp⟩
 
 /-- `πᵢ(Sⁿ)`, mathlib's homotopy group at the base point (a group for `i ≥ 1`). -/
 abbrev SpherePi (n i : ℕ) : Type := HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)
 
-/-- Placeholder: the stable stem `π^s_k` (mathlib has no stable homotopy groups). -/
+/-- Placeholder: the stable stem `π^s_k` (mathlib has no stable homotopy groups). PaperLib defines
+it as `PaperLib.TopSequentialSpectrum.stableHomotopyGroup AlgebraicTopology.sphereSequentialSpectrum k`,
+the colimit of the groups `πᵢ(Sⁿ)` of the spheres `Sphere n` above (effort
+`paperlib_stable_homotopy_groups`); mirroring it here needs a reduced suspension, which mathlib lacks. -/
 axiom StableStem (k : ℤ) : Type
 
 /-- Placeholder: its group structure. -/

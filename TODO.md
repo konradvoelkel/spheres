@@ -22,8 +22,8 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Import more published tables. Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
   differentials, hidden extensions and charts only), so their $\mathbb{C}$-motivic stems need the atlas's own reading of
   the $E_\infty$ charts, a derivation rather than a transcription: wait for the range rule (Stable-range imports, M4).
-  Dugger–Isaksen's Table 1 is in the atlas except three cells beyond the window's $w_{\max}=14$: $(12,15)$ "0",
-  $(13,15)$ "16·2", $(13,16)$ "3" (Konrad: widen `c2_stable` to $w_{\max}=16$?).
+  Dugger–Isaksen's Table 1 is complete in the atlas. The $C_2$-stable rows $w=15,16$ (stems $14\leq s\leq23$) have no
+  value yet: Guillou–Isaksen's charts would give the 2-completed groups (`gi_c2_stable_stems` stops at $w=14$).
 - [ ] Explicit rational stems over Spec ℤ (proposal in queue package C-25): with Borel 1974 ($K_j(\mathbb{Z})\otimes\mathbb{Q}$) and Soulé 1979
   (Adams weight of the Borel classes) read at a locator, DFJK Cor. 6.2 gives $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$
   for $k\geq1$ and $0$ at every other cell with $m\geq1$. Neither source is on arXiv (Weibel's K-theory handbook chapter would do).
@@ -61,6 +61,10 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 
+- [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/lean-paperlib-comparison.md`):
+  mirror its `adamsDenom` to kernel-check `adams_m` for $s=4,\dots,22$ (mathlib only, Apache-2.0 attribution); define
+  `ContainsQuadClosedSubfield` in mathlib; a mirror of its stable stem needs a reduced suspension first. Each
+  definition is read for fidelity before it is mirrored (PaperLib is machine-generated).
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 - [ ] CI on the owner's runner `ci-eu` (needs the runner line in `ci-server` first, PLAYBOOK §3.7).
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.

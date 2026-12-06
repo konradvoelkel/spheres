@@ -60,7 +60,7 @@ atlases:
     path: c2-stable
     description: $RO(C_2)$-graded stable stems $\pi^{C_2}_{s,w}$, indexed as in Dugger–Isaksen.
     bases: [C2]
-    display: {m_min: -3, m_max: 7, w_min: -9, w_max: 14}
+    display: {m_min: -3, m_max: 7, w_min: -9, w_max: 16}
   - id: etale
     label: Étale ($\ell$-adic)
     kind: etale
@@ -8918,7 +8918,7 @@ tables:
     statement: >-
       $\pi^{C_2}_{s,w}$ for the stems $s=12,13$ in Milnor–Witt degree $-1\leq s-w\leq6$, as Iriye's Table 1 prints them
       (integral groups; Iriye's $\pi^S_{p,q}$ is $\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$, so the printed column $q$ is $s-w$),
-      and the three cells $(12,14)$, $(12,5)$, $(13,6)$ of the display window outside that range, where Araki–Iriye's
+      and the six cells $(12,14)$, $(12,15)$, $(13,15)$, $(13,16)$, $(12,5)$, $(13,6)$ of the display window outside that range, where Araki–Iriye's
       Proposition 4.8 splits $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ ($p<q$ or $q<-1$) and Iriye's Table 2 gives
       $\lambda$. $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed. Iriye proves these
       two stems in one sentence only (they are like the stems 4 and 5, since $\pi^s_{12}=0$ and
@@ -8938,7 +8938,8 @@ tables:
       date: '2026-12-06'
       note: >-
         Iriye's Tables 1 and 2 read on the page images of the journal scan at 300 dpi, the introduction at 150 dpi
-        (2026-12-06). The three cells from Table 2 combine it with Proposition 4.8 of Part I (read 2026-12-05); that step,
+        (2026-12-06; Table 2 again for the cells $(12,15)$, $(13,15)$, $(13,16)$ when the window grew to $w\leq16$). The six
+        cells from Table 2 combine it with Proposition 4.8 of Part I (read 2026-12-05); that step,
         and the residues of $q$ it needs, are the atlas's. Dugger–Isaksen's columns 12 and 13 were not compared cell by
         cell (no copy at hand); see the errata `dugger_isaksen_table_1_12_6` and `dugger_isaksen_table_1_13_6`.
     added: '2026-12-06'
@@ -8970,6 +8971,24 @@ tables:
         citations:
           - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 12, column 6, 126(128)', role: original, note: 'λ = Z/16 ⊕ Z/2'}
           - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'q = −2 < −1'}
+      - source: {s: 12, w: 15}
+        value: {latex: '0', plain: '0'}
+        note: '$(p,q)=(15,-3)$, $q<-1$: $\lambda\oplus\pi^s_{-3}=\lambda$; Table 2, row 12, $q\equiv5$ mod 8: 0'
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 12, column 5', role: original, note: 'λ = 0'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'q = −3 < −1'}
+      - source: {s: 13, w: 15}
+        value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}
+        note: '$(p,q)=(15,-2)$, $q<-1$: $\lambda\oplus\pi^s_{-2}=\lambda$; Table 2, row 13, $q\equiv126$ mod 128: 16+2'
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 13, column 6, 126(128)', role: original, note: 'λ = Z/16 ⊕ Z/2'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'q = −2 < −1'}
+      - source: {s: 13, w: 16}
+        value: {latex: '\mathbb{Z}/3', plain: Z/3}
+        note: '$(p,q)=(16,-3)$, $q<-1$: $\lambda\oplus\pi^s_{-3}=\lambda$; Table 2, row 13, $q\equiv5$ mod 8: 3'
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 13, column 5', role: original, note: 'λ = Z/3'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'q = −3 < −1'}
       - source: {s: 12, w: 5}
         value: {latex: '\mathbb{Z}/16\oplus\pi^s_{7}', plain: 'Z/16 + pi^s_7'}
         note: '$(p,q)=(5,7)$, $p<q$: $\lambda\oplus\pi^s_7$; Table 2, row 12, $q\equiv7$ mod 16: 16'
@@ -19045,6 +19064,150 @@ efforts:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableHomotopyKTheory/README.md
     note: "K_*(𝔽_q) is an input of the atlas's finite-field motivic stems (Ormsby–Østvær), and the image of J in K_{4k−1}(ℤ) is the K-theory face of Adams' image of J (Bernoulli denominators). These links are my reading. AINTLIB (https://github.com/CBirkbeck/AINTLIB, project FltRegularBernoulli, namespace BernoulliRegular, Kummer's congruences) was seen only as cited by the roadmap: unconfirmed, possibly worth its own record next to mathlib_pr_kummer_congruence."
     unconfirmed: true
+  - id: paperlib_stable_homotopy_groups
+    kind: formalization
+    title: 'PaperLib: stable homotopy groups of a sequential spectrum, and the sphere spectrum'
+    system: lean4_project
+    status: project_in_progress
+    what: 'π_k^st(E) as the direct limit of π_{d₀(k)+r+2}(E_{n₀(k)+r}) for k ∈ ℤ, with the insertions of the stages; the sequential sphere spectrum, whose level spaces are mathlib''s unit spheres (the atlas''s `Sphere n`); Freudenthal only as a class `IsFreudenthalStabilized` with its consequence, no instance for spheres.'
+    where:
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/Spectra/StableHomotopyGroup.lean
+        label: PaperLib/AlgebraicTopology/Spectra/StableHomotopyGroup.lean
+        decls:
+          - PaperLib.TopSequentialSpectrum.stableHomotopyGroup
+          - PaperLib.TopSequentialSpectrum.stableHomotopyGroupOf
+          - PaperLib.TopSequentialSpectrum.IsFreudenthalStabilized
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/DyerLashof/InfiniteLoopSpace.lean
+        label: PaperLib/AlgebraicTopology/DyerLashof/InfiniteLoopSpace.lean
+        decls:
+          - AlgebraicTopology.sphereSequentialSpectrum
+    people:
+      - Google DeepMind Formal Papers (generated by Gemini, agent-reviewed)
+    year: 2026
+    about:
+      - toda_stable_stems
+      - freudenthal_iso
+      - freudenthal_edge
+    translatable:
+      to_mathlib: partly
+      note: >-
+        The definition the atlas's `axiom StableStem` and the map `"stab_classical"` (Core.lean, Maps.lean) could mirror
+        without depending on PaperLib; it builds on TauCeti's reduced suspension, which mathlib does not have.
+    checked:
+      on: '2026-12-06'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886/PaperLib
+    note: >-
+      Read in a local clone at the pinned commit, not built (Konrad, 2026-12-06: reference and reuse, no dependency). The
+      index offsets were checked to give stem k. The library is machine-generated; its README warns that definitions may
+      diverge from the mathematics, so each one is read before the atlas mirrors it. Its own toolchain and mathlib pin are
+      the atlas's (Lean v4.36.0, mathlib fc4f59e5).
+  - id: paperlib_hopf_pi3s2
+    kind: formalization
+    title: 'PaperLib: π₃(S³) ≅ π₃(S²) through the Hopf map, and π₃(S²) ≅ ℤ'
+    system: lean4_project
+    status: project_in_progress
+    what: 'The Hopf fibration''s isomorphism on π₃, stated on mathlib''s unit spheres S³ and S², and π₃(S², x) ≃+ ℤ at any base point.'
+    where:
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/Sphere/HopfHomotopy.lean
+        label: PaperLib/AlgebraicTopology/Sphere/HopfHomotopy.lean
+        decls:
+          - TauCeti.sphere3ToSphere2PiMulEquiv
+          - TauCeti.piThreeSphereTwoAddEquiv
+    people:
+      - Google DeepMind Formal Papers (generated by Gemini, agent-reviewed)
+    year: 2026
+    about:
+      - classical_hopf_iso
+      - toda_unstable_table
+    translatable:
+      to_mathlib: partly
+      note: Would prove `classical_hopf_iso` and the cell n2_i3 of `toda_unstable_table` (after a change of base point on S²); it rests on TauCeti v4.36.
+    checked:
+      on: '2026-12-06'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/Sphere/HopfHomotopy.lean
+    note: >-
+      Read in a local clone at the pinned commit, not built. The declarations sit in TauCeti's namespace although they are
+      PaperLib's; TauCeti has its own versions only on its main branch.
+  - id: paperlib_milnor_k_grothendieck_witt
+    kind: formalization
+    title: 'PaperLib: Milnor K-groups, GW and W of a field, and the level of a field'
+    system: lean4_project
+    status: project_in_progress
+    what: 'K^M_n(F) of a field (ℕ-graded), symmetric bilinear forms modulo metabolic as GW₀ and W (also in characteristic 2), GW(ℝ) ≃+ ℤ×ℤ, GW(ℂ) ≃+* ℤ, GW(F_q) ≃+ ℤ×ℤ/2 for odd q, W(ℝ) ≃+* ℤ, and the level (Stufe) of a ring.'
+    where:
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicGeometry/Motives/MilnorKTheory.lean
+        label: PaperLib/AlgebraicGeometry/Motives/MilnorKTheory.lean
+        decls:
+          - TauCeti.MilnorKGroup
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Algebra/KTheory/ProjectiveBilinearSpace.lean
+        label: PaperLib/Algebra/KTheory/ProjectiveBilinearSpace.lean
+        decls:
+          - HermitianKTheory.ringGW0
+          - HermitianKTheory.ringWittGroup
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Algebra/KTheory/HermitianGrothendieckWitt.lean
+        label: PaperLib/Algebra/KTheory/HermitianGrothendieckWitt.lean
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/FieldTheory/QuadraticForm/PythagorasLevel.lean
+        label: PaperLib/FieldTheory/QuadraticForm/PythagorasLevel.lean
+        decls:
+          - Ring.stufe
+    people:
+      - Google DeepMind Formal Papers (generated by Gemini, agent-reviewed)
+    year: 2026
+    about:
+      - motivic_stable_pi_3_1
+      - motivic_stable_pi_1_0
+      - motivic_stable_pi_2_1
+      - rondigs_second_stem
+      - motivic_stable_pi_0_0_r
+      - or_eta_periodic_witt
+      - pi_3_2_of_s_3_2_sections
+    translatable:
+      to_mathlib: partly
+      note: >-
+        Real groups for the sections over Spec k of the atlas's placeholders `KM`, `GW` and `WittSheaf`, and the level half
+        of `FiniteCdLevelFour`; the sheaves themselves stay placeholders. The Milnor K-group is ℕ-graded, the atlas's
+        ℤ-indexed.
+    checked:
+      on: '2026-12-06'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886/PaperLib
+    note: Read in a local clone at the pinned commit, not built. A second, ring-level Milnor K-group is in PaperLib/AlgebraicTopology/HigherKTheoryChromatic/MilnorKTheory.lean.
+  - id: paperlib_adams_denominator
+    kind: formalization
+    title: 'PaperLib: the Adams denominator m(2k) as the denominator of B₂ₖ/4k'
+    system: lean4_project
+    status: project_in_progress
+    what: 'A computable product M_k and the theorem den(B₂ₖ/4k) = M_k, with M₁, …, M₆ = 24, 240, 504, 480, 264, 65520 proved; needs mathlib only.'
+    where:
+      - url: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/ChromaticHomotopy/AdamsDenominator.lean
+        label: PaperLib/AlgebraicTopology/ChromaticHomotopy/AdamsDenominator.lean
+        decls:
+          - AlgebraicTopology.adamsDenom
+          - AlgebraicTopology.den_bernoulli_div_four_mul_eq_adamsDenom
+    people:
+      - Google DeepMind Formal Papers (generated by Gemini, agent-reviewed)
+    year: 2026
+    about:
+      - adams_image_of_j_summand
+      - adams_image_of_j_stems_91_124
+      - image_of_j_orders
+      - bernoulli_denominators
+    translatable:
+      to_mathlib: yes
+      note: >-
+        A kernel check of the atlas's `adams_m` (scripts/atlas/expr.py) against Bernoulli denominators; the module imports
+        mathlib only, so it could be mirrored in the atlas's Lean without the rest of PaperLib.
+    checked:
+      on: '2026-12-06'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/AlgebraicTopology/ChromaticHomotopy/AdamsDenominator.lean
+    note: Read in a local clone at the pinned commit, not built.
   - id: palomar_registry
     kind: formalization
     title: 'Palomar: public registry of Lean 4 results machine-checked at a pinned commit (Comparator + formalization.yaml provenance)'

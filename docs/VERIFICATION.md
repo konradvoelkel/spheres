@@ -2979,3 +2979,28 @@ Adams differentials, Toda brackets, hidden extensions) and of the PNAS survey ar
 only) was searched in the text layer: neither tabulates $\mathbb{C}$-motivic groups $\pi_{s,w}$. Isaksen's *Stable stems*
 (arXiv 1407.8418v2) has no such table either. A $\mathbb{C}$-motivic import would be the atlas's own reading of the
 $E_\infty$ charts with the hidden extensions, so none was made.
+
+## Log, 2026-12-06 (Claude, C₂ stable: the window to weight 16, three cells after Iriye's Table 2)
+
+Konrad widened `c2_stable` to $w_{\max}=16$. Iriye's Table 2 (p. 743) re-read on the page image of the journal scan at
+220 dpi (`ojm19_04_03.pdf`, sha256 8886bccca249), rows $p+q=12,13$. All three cells have $q=s-w<-1$, so by Araki–Iriye's
+Proposition 4.8 (read 2026-12-05, not re-read) $\pi^S_{p,q}=\lambda^S_{p,q}\oplus\pi^s_q=\lambda^S_{p,q}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Iriye 1982 (journal scan) | Table 2 (p. 743), row 12, column $q\equiv5$ (8) | $\lambda=0$ | `iriye_stems_12_13` at $(12,15)$, $q=-3$ |
+| Iriye 1982 | Table 2, row 13, column 6, entry 126(128) | $\lambda=\mathbb{Z}/16\oplus\mathbb{Z}/2$ | `iriye_stems_12_13` at $(13,15)$, $q=-2$ |
+| Iriye 1982 | Table 2, row 13, column $q\equiv5$ (8) | $\lambda=\mathbb{Z}/3$ | `iriye_stems_12_13` at $(13,16)$, $q=-3$ |
+
+The three agree with what Dugger–Isaksen's Table 1 prints there ($0$, $16\cdot2$, $3$; log above). The other new cells
+of the window ($w=15,16$, stems $14\leq s\leq23$) have no integral source; Guillou–Isaksen's charts would give their
+2-completed groups and were not read for them.
+
+## Log, 2026-12-06 (Claude, Lean: PaperLib referenced, not depended on)
+
+Konrad, 2026-12-06: PaperLib need not be run; skim it, reference it, perhaps reuse its definitions. Four `efforts`
+records `paperlib_*` name its declarations at commit `91adefe`, read in a local clone and not built (the comparison is
+`research/lean-paperlib-comparison.md`): the stable homotopy groups of a sequential spectrum and the sphere spectrum
+(index offsets checked to give stem $k$), the Hopf isomorphism on $\pi_3$ and $\pi_3(S^2)\cong\mathbb{Z}$, Milnor K, GW,
+W and the level of a field, and the Adams denominator. `Core.lean`'s docstrings point each placeholder at its
+counterpart; no placeholder was replaced and nothing imports PaperLib.

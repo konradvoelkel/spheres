@@ -1741,4 +1741,34 @@ theorem iriye_stems_12_13.s13_w9 :
   sorry
 -- ATLAS-STUB-END: iriye_stems_12_13.s13_w9
 
+-- ATLAS-STUB-BEGIN: iriye_stems_12_13.s12_w15  sha256:2d6f7d7446ad1c24
+/-- Atlas table cell `iriye_stems_12_13.s12_w15`: $C_2$-equivariant stable stems 12 and 13, after Iriye.
+Status announced; verification citation_checked; base the group C_2 (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_stems_12_13/ -/
+theorem iriye_stems_12_13.s12_w15 :
+    Nonempty (C2StablePi 12 15 ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iriye_stems_12_13.s12_w15
+
+-- ATLAS-STUB-BEGIN: iriye_stems_12_13.s13_w15  sha256:945f93060d88cbc7
+/-- Atlas table cell `iriye_stems_12_13.s13_w15`: $C_2$-equivariant stable stems 12 and 13, after Iriye.
+Status announced; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/16 + Z/2. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_stems_12_13/ -/
+theorem iriye_stems_12_13.s13_w15 :
+    Nonempty (C2StablePi 13 15 ≃+ ZMod 16 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iriye_stems_12_13.s13_w15
+
+-- ATLAS-STUB-BEGIN: iriye_stems_12_13.s13_w16  sha256:ca7938325bc1e32e
+/-- Atlas table cell `iriye_stems_12_13.s13_w16`: $C_2$-equivariant stable stems 12 and 13, after Iriye.
+Status announced; verification citation_checked; base the group C_2 (requires: none).
+Value: Z/3. See https://spheres.konradvoelkel.com/c2-stable/t/iriye_stems_12_13/ -/
+theorem iriye_stems_12_13.s13_w16 :
+    Nonempty (C2StablePi 13 16 ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: iriye_stems_12_13.s13_w16
+
 end MotivicAtlas.C2Stable

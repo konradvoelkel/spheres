@@ -2,6 +2,11 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- The $C_2$-stable window reaches weight 16 (Konrad). Three cells of Iriye's Table 2 enter `iriye_stems_12_13`:
+  $(12,15)=0$, $(13,15)=\mathbb{Z}/16\oplus\mathbb{Z}/2$, $(13,16)=\mathbb{Z}/3$, as Dugger–Isaksen's Table 1 prints them.
+- PaperLib (Google DeepMind's `formal-papers`) is referenced, not depended on (Konrad): four `efforts` records
+  `paperlib_*` (stable homotopy groups, the Hopf isomorphism, Milnor K / GW / W and the level of a field, the Adams
+  denominator), and `Core.lean`'s placeholders name their counterparts there and in mathlib.
 - Transport repeats until nothing new comes, so values travel along chains of maps (motivic → classical → stable),
   with the weakest status and verification of the chain and a cycle guard; map rules of homotopy sheaves carry sheaf
   values (`abh_p1_freudenthal_iso` now carries `rso_first_stem` to the unstable cells over ℂ). About 760 values are
