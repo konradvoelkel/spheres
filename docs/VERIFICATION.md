@@ -2660,3 +2660,25 @@ Serre's thesis, 1951"). The atlas's steps: a finite group tensored with $\mathbb
 gives $\mathbb{Q}$; $\pi_i(S^n)=0$ for $i<n$; in the stable range Proposition 5 gives the finiteness of $\pi^s_k$, $k>0$.
 The validator compares every integral value of the two classical atlases with these families after rationalizing (W068):
 no disagreement.
+
+## Log, 2026-12-06 (Claude, classical: Miyauchi–Mukai 2017, Yang–Wu 2025, Mahowald–Tangora 1967, first read)
+
+All three were "sources not yet seen". Konrad supplied copies on 2026-12-06 (`~/files/math/docs/new-in-2026-part3/`:
+`s40590-016-0154-2.pdf`, `5947.pdf`, `1-s2.0-0040938367900237-main.pdf`); the statements were read on rendered page
+images.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Miyauchi–Mukai, Bol. Soc. Mat. Mex. 23 (2017), printed | Theorem 1.1 (pp. 320–321) | the 2-primary components of $\pi_{n+32}(S^n)$ for every $n$, stable $(\mathbb{Z}/2)^4$ for $n\geq34$; agrees with all 33 cells | `miyauchi_mukai_stem_32`, `stable_stems_20_32_two_primary` (stem 32) |
+| same | p. 320 | for $n\leq8$ the groups are Oda's (1979) | `miyauchi_mukai_stem_32` (citation note) |
+| same | §5 (p. 361) | $\pi_{42}(S^9)\cong(\mathbb{Z}/2)^6$ | `stem_33_low_spheres`, cell $n=9$ |
+| Yang–Wu, Homology Homotopy Appl. 27(2) (2025), authors' version (8 pp., revised 27 Aug 2024) | Theorem 1.1 (p. 2) | $2\kappa'_6=\nu_6\sigma_9\nu_{16}\bar\kappa_{19}$ in $\pi_{39}(S^6)$, localized at 2 | `stem_33_low_spheres` |
+| same | Corollary 1.2 (p. 2) | $\pi_{39}(S^6)$, $\pi_{40}(S^7)$, $\pi_{41}(S^8)$ at 2: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$, $\mathbb{Z}/8\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$; agrees | `stem_33_low_spheres`, cells $n=6,7,8$ |
+| Mahowald–Tangora, Topology 6 (1967), printed | Theorem 1.1.1, Table 1.1.2 (p. 349) | the 2-primary stable stems 29–45; agrees with the atlas in 29–32, 35, 36, 39, 42–44 (45 up to an open extension); differs in 33, 34, 37, 38, 40, 41 | erratum `mahowald_tangora_1967_table_1_1_2` |
+| same | Theorem 2.2.2 (p. 356); §4.3, after Corollary 4.3.2 (p. 360) | $h_0^2k=\delta_3(r)$; with 1.1.5 this "settles" $\pi_{30}=\mathbb{Z}_2$; $h_4^2$ a permanent cycle (8.1.1) | the $\pi_{30}$ entry of the classical stable atlas |
+
+The 32-stem cells and the cell $n=9$ of the 33-stem now cite their original first hand; the Yang–Wu 2025 copy is the
+authors' version, not the typeset issue. For the erratum, Barratt–Mahowald–Tangora §4 (pp. 315–316, read earlier the same
+day) gives the current groups in stems 33, 34, 41; who first corrected 37 and 38 was not traced. The orders in stems 38,
+40, 41 are the atlas's reading of the table's `?` notation (explained under it). Mahowald–Tangora's §§3–8 (the
+differentials) were not checked.

@@ -10,6 +10,11 @@
   mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
 - Barratt–Mahowald–Tangora 1970 and Thomeier 1966, from copies Konrad found, read at the cited places (pp. 315–316;
   Satz 1.2): the 33-stem and stem 41 at 2 and the eight-groups theorem agree; both leave "Sources not yet seen".
+- Miyauchi–Mukai 2017, Yang–Wu 2025 and Mahowald–Tangora 1967, from copies Konrad found, read at the cited places: the
+  32-stem (every cell), $\pi_{42}(S^9)$, the 33-stem for $n=6,7,8$ and $\pi_{30}=\mathbb{Z}/2$ agree, and the citations are
+  first hand; all three leave "Sources not yet seen". Mahowald–Tangora's Table 1.1.2 differs from the current groups in
+  the stems 33, 34, 37, 38, 40, 41: erratum `mahowald_tangora_1967_table_1_1_2`, settled by Barratt–Mahowald–Tangora
+  1970 and Isaksen–Wang–Xu.
 - Hoyois, *Remarks on the motivic sphere without A¹-invariance* (arXiv 2410.16757): a note `beyond` on the motivic
   stable zero line (the Milnor–Witt relations hold before A¹-localization; over a field $K^{MW}_n$ is a direct summand of
   its non-A¹-invariant counterpart; rationally the plus part is Hℚ) and the open problem whether ⟨−1⟩ = 1 over ℤ/4

@@ -1983,10 +1983,10 @@ references:
     venue: Boletín de la Sociedad Matemática Mexicana (3)
     volume: '23'
     pages: 319–387
-    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
-    not_seen:
-      wanted: The 2-primary components of the 32-stem groups $\pi_{n+32}(S^n)$, which the atlas takes from Yang–Hirato–Lee–Miyauchi–Mukai–Ohara.
-      searched: '2026-12-06: no arXiv version found by title.'
+    doi: 10.1007/s40590-016-0154-2
+    note: >-
+      Read on the page images of pp. 319–321 (Theorem 1.1) and p. 361 (§5, $\pi^9_{42}$), 2026-12-06, from a copy supplied
+      by Konrad. Everything is localized at 2. For $n\leq8$ the paper credits Oda (1979) with the groups (p. 320).
   - id: YangWu2025
     type: article
     authors: [Juxin Yang, Jie Wu]
@@ -1996,10 +1996,10 @@ references:
     volume: 27(2)
     pages: 53–60
     doi: 10.4310/HHA.2025.v27.n2.a3
-    note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
-    not_seen:
-      wanted: Theorem 1.1 and Corollary 1.2 on Oda's extension problem in $\pi_{39}(S^6)$.
-      searched: "2026-12-06: no arXiv version under this title; arXiv 2406.02713 by the same authors (On rectangular Toda brackets and Oda's extension problems) may be a preprint of it, not compared."
+    note: >-
+      Read 2026-12-06 in the authors' version supplied by Konrad (8 pp., received 22 July 2024, revised 27 August 2024,
+      journal placeholders in the header), not in the typeset issue; pages below are those of that version. Theorem 1.1
+      and Corollary 1.2 (p. 2) read. Everything is localized at 2.
   - id: YangWu2024
     type: preprint
     authors: [Juxin Yang, Jie Wu]
@@ -2009,8 +2009,9 @@ references:
     note: >-
       Read as arXiv v5 (4 Jul 2024), 6 pages. arXiv lists no journal reference. Everything is localized at 2. The
       bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara cites a paper of the same authors on the same extension
-      problem, Homology Homotopy Appl. 27(2) (2025), 53–60 (the reference YangWu2025), under another title; whether it
-      is the published version of this preprint was not checked.
+      problem, Homology Homotopy Appl. 27(2) (2025), 53–60 (the reference YangWu2025), under another title. Both were
+      read (2026-12-06): they give the same three groups for $n=6,7,8$; whether one grew out of the other was not
+      checked.
   - id: Thomeier1966
     type: article
     authors: [S. Thomeier]
@@ -2703,10 +2704,9 @@ references:
     volume: '6'
     pages: 349–369
     note: >-
-      Not read: the record is taken from the reference lists of Barratt–Jones–Mahowald 1984 (ref. [13]) and Miller–Ravenel
-      1993 (ref. [59]), which agree.
-    not_seen:
-      wanted: The Adams differentials that give the 2-primary $\pi^s_{30}$, as Barratt–Jones–Mahowald cite them.
+      Read on the page images of pp. 349–350 (Theorem 1.1.1, Table 1.1.2), 356 (§2) and 360 (§4.3), 2026-12-06, from a
+      copy supplied by Konrad. Table 1.1.2 differs from the current groups in six stems (erratum
+      `mahowald_tangora_1967_table_1_1_2`).
   - id: Tangora1970Extensions
     type: incollection
     authors:
@@ -8955,14 +8955,16 @@ tables:
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.6.1, stem 32 (v4, pp. 268–269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read', second_hand: true}
+      - {ref: MiyauchiMukai2017, locator: 'Theorem 1.1 (pp. 320–321)', role: original, note: 'the 2-primary components of π_{n+32}(S^n) for all n, stable (Z/2)^4 for n ≥ 34; read on the page images, they agree with every cell; for n ≤ 8 the paper credits Oda 1979 (p. 320)'}
       - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+32}(S^n) for n = 3, 5, 6, 7, read: all four agree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
+      date: '2026-12-06'
       note: >-
-        values read on the rendered page images of v4 and compared with the PDF text layer; the original computations were not read (attribution as given in the book, Table 3.1); the cells n = 3, 5, 6, 7 checked against Oda 1977 II, §8 (read on the page image): they agree
+        values read on the rendered page images of v4 and compared with the PDF text layer; the cells n = 3, 5, 6, 7 checked
+        against Oda 1977 II, §8 (read on the page image): they agree. 2026-12-06: the original, Miyauchi–Mukai 2017,
+        Theorem 1.1, read on the page images: it agrees with every cell.
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 34}, value: {latex: '(\mathbb{Z}/2)^{4}', plain: (Z/2)^4}, note: 2-primary component}
@@ -9015,15 +9017,17 @@ tables:
       - {ref: YangWu2024, locator: 'Theorem 1.1 (v5, p. 2); Proposition 2.5 (v5, p. 5)', note: "original for n = 6, 7, 8 (Oda's extension problems): Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read"}
       - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the same eight groups for 2 ≤ n ≤ 9; read, they agree with the book'}
       - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30) and by Yang–Wu (p. 2); not read', second_hand: true}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30) and by Yang–Wu (p. 2); not read', second_hand: true}
-      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'cited by the book (p. 30) for the extensions for n = 6, 7, 8; not read (see the note of YangWu2024)', second_hand: true}
+      - {ref: MiyauchiMukai2017, locator: '§5, p. 361', role: original, note: 'π_{42}(S^9) ≅ (Z/2)^6, the cell n = 9; read on the page image, it agrees'}
+      - {ref: YangWu2025, locator: 'Theorem 1.1 and Corollary 1.2 (p. 2, authors'' version)', note: 'the extensions for n = 6, 7, 8: Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read, they agree'}
       - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+33}(S^n) for n = 3, 5, 6, 7, read: n = 3, 5, 7 agree (n = 7 up to the extension Oda left open); n = 6 has order 2^7 there, 2^8 here'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
+      date: '2026-12-06'
       note: >-
-        values read on the rendered page images of the book (v4) and of Yang–Wu (v5), which agree cell by cell; Oda and Miyauchi–Mukai were not read; the cells n = 3, 5, 6, 7 checked against Oda 1977 II, §8 (read on the page image): n = 6 disagrees in order, see its cell note
+        values read on the rendered page images of the book (v4) and of Yang–Wu (v5), which agree cell by cell; Oda 1979 was
+        not read; the cells n = 3, 5, 6, 7 checked against Oda 1977 II, §8 (read on the page image): n = 6 disagrees in
+        order, see its cell note. 2026-12-06: Miyauchi–Mukai 2017 (n = 9) and Yang–Wu 2025 (n = 6, 7, 8) read: they agree.
     added: '2026-12-04'
     cells:
       - {target: {n: 2}, source: {i: 35}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2', plain: Z/2 + Z/4 + Z/2}, note: 2-primary component}
@@ -9055,13 +9059,15 @@ tables:
       - {ref: Oda1979, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read', second_hand: true}
       - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'the stable groups of the stems 25–28 as the groups π_{n+k}(S^n) for n = k + 2; read, they agree'}
       - {ref: Oda1977II, locator: '§5, pp. 215–216', note: 'π_{60}(S^{31}) = 0, the stable 29-stem; read'}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read', second_hand: true}
+      - {ref: MiyauchiMukai2017, locator: 'Theorem 1.1, n ≥ 34 (p. 321)', role: original, note: 'the stable 32-stem at 2, (Z/2)^4; read on the page image, it agrees'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
+      date: '2026-12-06'
       note: >-
-        values read on the rendered page images of v4; the stems 20, 23, 24 and 25–29 checked against the originals or their announcements (Mimura–Toda 1963, Mimura–Mori–Oda 1974, Oda 1977 I and II), all agree; Mimura 1965, Oda 1979 and Miyauchi–Mukai 2017 not read
+        values read on the rendered page images of v4; the stems 20, 23, 24 and 25–29 checked against the originals or their
+        announcements (Mimura–Toda 1963, Mimura–Mori–Oda 1974, Oda 1977 I and II), all agree; Mimura 1965 and Oda 1979 not
+        read. 2026-12-06: the stem 32 checked against Miyauchi–Mukai 2017, Theorem 1.1: it agrees.
     added: '2026-12-04'
     cells:
       - {source: {k: 20}, value: {latex: '\mathbb{Z}/8', plain: Z/8}, note: '2-primary component; integral group $\mathbb{Z}/24$ (Mimura–Toda 1963, Theorem, p. 38)'}
@@ -9442,7 +9448,8 @@ tables:
         locator: §4, generators for the stems 30 to 45 (pp. 315–316)
         role: original
         note: >-
-          original computation through stem 45, with Mahowald–Tangora (Topology 6, 1967; not read) as corrected by Bruner
+          original computation through stem 45, with Mahowald–Tangora (Topology 6, 1967; see the erratum
+          `mahowald_tangora_1967_table_1_1_2`) as corrected by Bruner
           (Topology 23, 1984), as attributed by Kochman, §1.1 (p. 1). §4 read on the page images; compared with the table in
           stems 33 and 41 only
     verification:
@@ -12266,22 +12273,26 @@ entries:
         locator: Theorem 7.1 and its Corollary (p. 178)
         note: >-
           a framed 30-manifold of Kervaire invariant one exists, since h_4² persists to E_∞ (Mahowald–Tangora, Topology 6
-          (1967), quoted there, not read); so a class θ_4 exists. Original source for the existence of θ_4, not for the group
+          (1967), quoted there); so a class θ_4 exists. Original source for the existence of θ_4, not for the group
       - ref: BarrattJonesMahowald1984
         locator: §2, after Theorem 2.1 (p. 537)
         note: >-
           θ_4 is the unique nontrivial element of π_30 = Z/2 (2-primary), citing Mahowald–Tangora (ref. [13]); read on the
           page image
       - ref: MahowaldTangora1967
-        locator: as cited by Barratt–Jones–Mahowald 1984, p. 537 (ref. [13])
-        second_hand: true
+        locator: Theorem 1.1.1, Table 1.1.2 (p. 349); Theorem 2.2.2 (p. 356); §4.3, after Corollary 4.3.2 (p. 360)
+        role: original
         note: >-
-          the source Barratt–Jones–Mahowald give for π_30 = Z/2; Wang–Xu attribute the group to Barratt–Mahowald–Tangora 1970
+          π_30 = Z/2 (2-primary) in the table; h_4² is a permanent cycle (8.1.1, quoted on p. 356), and the differentials of
+          2.2.2 and 4.3.2 settle the group (p. 360). Read on the page images. Barratt–Jones–Mahowald cite it for the group;
+          Wang–Xu attribute the group to Barratt–Mahowald–Tangora 1970
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: 'secondary statement: Wang–Xu quote Barratt–Mahowald–Tangora, in a passage about the prime 2'
+      date: '2026-12-06'
+      note: >-
+        Wang–Xu quote Barratt–Mahowald–Tangora, in a passage about the prime 2. 2026-12-06: the original, Mahowald–Tangora
+        1967, read on the page images of pp. 349, 356 and 360.
     lean:
       status: none
     added: '2026-12-04'
@@ -15055,6 +15066,50 @@ errata:
         Theorem 13.12 and Proposition 4.8 read on the page images of the scan (pp. 18, 38; p. 38 at 300 dpi). That the
         subscript is a misprint is the atlas's reading, drawn from Proposition 4.8 and the other items.
     added: '2026-12-05'
+  - id: mahowald_tangora_1967_table_1_1_2
+    kind: error
+    title: Mahowald–Tangora 1967, Table 1.1.2, in the stems 33, 34, 37, 38, 40 and 41
+    statement: >-
+      Theorem 1.1.1 lists the 2-primary stable stems 29 to 45 (Table 1.1.2, with `?` for extensions left open). In six
+      stems the table does not fit the groups the atlas carries: 33: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$, now
+      $(\mathbb{Z}/2)^5$; 34: $\mathbb{Z}/8\oplus(\mathbb{Z}/2)^3$, now $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$; 37:
+      $(\mathbb{Z}/2)^3$, now $(\mathbb{Z}/2)^2$; 38: order 16, now $\mathbb{Z}/4\oplus\mathbb{Z}/2$; 40: order $2^9$, now
+      $2^6$ or $2^7$ (a dissent of its own); 41: order $2^7$, now $(\mathbb{Z}/2)^5$. The stems 29–32, 35, 36, 39 and
+      42–44 agree; in stem 45 the order agrees and the table leaves the extension open.
+    sources:
+      - {ref: MahowaldTangora1967, locator: 'Theorem 1.1.1, Table 1.1.2 (p. 349)', says: 'the 2-primary groups of the stems 29–45, extensions in 38, 40, 41, 45 left open'}
+      - {ref: BarrattMahowaldTangora1970, locator: '§4, generators for the stems 30 to 45 (pp. 315–316)', says: 'five generators of order 2 in stems 33 and 41; Z/4 and three of order 2 in stem 34'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', says: 'the current groups in all six stems'}
+      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', says: 'the current 2-primary groups in the stems 34, 37, 38, 41 (stem 40 omitted)'}
+    about:
+      - {atlas: classical_stable, source: {k: 33}}
+      - {atlas: classical_stable, source: {k: 34}}
+      - {atlas: classical_stable, source: {k: 37}}
+      - {atlas: classical_stable, source: {k: 38}}
+      - {atlas: classical_stable, source: {k: 40}}
+      - {atlas: classical_stable, source: {k: 41}}
+    resolution:
+      state: resolved
+      text: >-
+        The table is superseded. Barratt–Mahowald–Tangora, the sequel by the same two authors with Barratt, list generators giving the
+        current groups in the stems 33, 34 and 41; their list still has three generators in stem 37, a group of order 16
+        in stem 38 (the extension there called non-trivial in a note added in proof) and order $2^7$ in stem 40. The current groups in 37 and 38 are those of Ravenel and of
+        Isaksen–Wang–Xu; which paper first corrected them (Kochman credits Bruner 1984) was not traced.
+      by:
+        - {ref: BarrattMahowaldTangora1970, locator: '§4, stems (33), (34), (41) (pp. 315–316)'}
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
+    atlas_choice: >-
+      The atlas takes no value from Table 1.1.2 in these stems; it cites Mahowald–Tangora only for $\pi_{30}$, where the
+      table agrees. The cells keep the values of Isaksen–Wang–Xu and Ravenel.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Table 1.1.2 read on the page image of p. 349; Barratt–Mahowald–Tangora §4 on the page images of pp. 315–316; the
+        current groups as the atlas carries them (tables `iwx_stable_stems_20_90` and `ravenel_stable_stems_34_45_two_primary`).
+        The orders in stems 38, 40, 41 are the atlas's reading of the `?` notation explained under the table.
+    added: '2026-12-06'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
