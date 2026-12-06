@@ -33,6 +33,33 @@ from validate_atlas import validate  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def cff_citation(path: Path = ROOT / "CITATION.cff") -> dict[str, Any]:
+    """How to cite the atlas as a whole, from CITATION.cff: the one place to change (a DOI at M14).
+    The site's BibTeX (item pages, About, "Cite this cell" in the drawer) is made from this."""
+    from ruamel.yaml import YAML
+
+    cff = YAML(typ="safe").load(path.read_text(encoding="utf-8"))
+    return {
+        "title": cff["title"],
+        "authors": [
+            {"family": a["family-names"], "given": a.get("given-names", "")}
+            for a in cff["authors"]
+        ],
+        "url": cff["url"],
+        **({"doi": cff["doi"]} if cff.get("doi") else {}),
+    }
+
+
+def dataset_header(version: dict[str, Any]) -> dict[str, Any]:
+    """The top-level fields that atlas.json carries before the data: which build it is.
+    `built` is the commit date, as in the footer, so that a build is reproducible."""
+    return {
+        "release": version.get("release"),
+        "commit": f"{version['commit']}{'+dirty' if version.get('dirty') else ''}",
+        "built": version.get("date") or None,
+    }
+
+
 def git_version() -> dict[str, Any]:
     def run(*a: str) -> str:
         try:
@@ -567,6 +594,7 @@ def build(
             "schema_version": plain["schema_version"],
             "conventions_version": plain["conventions_version"],
         },
+        "citation": cff_citation(),
         "title": plain["title"],
         "license": plain["license"],
         "atlases": atlases,
@@ -727,8 +755,15 @@ def main(argv: list[str] | None = None) -> int:
         encoding="utf-8",
     )
     plain_out = args.plain_out or args.out.with_name("atlas.json")
+    # release, commit and build date first, then the data (atlas.schema.json allows the three).
     plain_out.write_text(
-        json.dumps(plain, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        json.dumps(
+            {**dataset_header(bundle["version"]), **plain},
+            ensure_ascii=False,
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
     )
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")

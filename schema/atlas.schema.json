@@ -26,6 +26,18 @@
     "conventions_version": {
       "const": 2
     },
+    "release": {
+      "description": "Written by the build into the published atlas.json, never in data/atlas.yaml: the release tag (\"v1.0.0\", or \"v1.0.0+3\" for a build 3 commits after it), null before the first release.",
+      "type": ["string", "null"]
+    },
+    "commit": {
+      "description": "Written by the build into the published atlas.json: the commit the data was built from (12 hex digits, \"+dirty\" for uncommitted changes).",
+      "type": "string"
+    },
+    "built": {
+      "description": "Written by the build into the published atlas.json: the date of that commit (YYYY-MM-DD), so that a build is reproducible.",
+      "type": ["string", "null"]
+    },
     "title": {
       "type": "string"
     },

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-06 — cite a cell; atlas.json names its build; Source, Reliability, Completeness
+
+- From the UX review (LMFDB editors, Pieter Belmans; SPEC §13.23): every cell's drawer has "Cite this cell", a
+  plain-text citation and a BibTeX `@misc` with the cell (π_{6,4}(S^{3,2}) over ℂ, motivic unstable), its stable
+  address, release, commit and the reader's access date, with copy buttons. Item pages and About (the atlas as a whole)
+  use the same `@misc`, from one module (`web/assets/cite.js`); author, title and a future DOI come from
+  `CITATION.cff`.
+- `atlas.json` starts with `release`, `commit` and `built` (the commit date, so builds stay reproducible); the schema
+  allows them. Item pages print their id; `/tables/` and the rows of a table page print theirs.
+- Each atlas page has a box "About these values" under the grid: Source (the tables and the range each covers, the
+  works cited), Reliability (verification levels of the atlas's results, and that all checks so far are Claude's) and
+  Completeness (cells with a value, partial, open, nothing catalogued, for the base shown), all computed from the data.
+  The coverage sentence moved there from the grid caption.
+
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
 - From a UX review with twelve personas and an SEO audit: the badges and the drawer say who set a verification

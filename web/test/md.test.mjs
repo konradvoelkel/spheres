@@ -41,3 +41,8 @@ test("html variables are inserted after rendering, text variables are escaped", 
   assert.match(h, /<p>Name<br>Street 1<\/p>/);
   assert.match(h, /Mail: a &lt;b&gt;/);
 });
+
+test("an html variable alone in its paragraph stands as a block, not inside <p>", () => {
+  const h = blocks("Before.\n\n{{box}}\n\nAfter.", "t", { box: { html: "<pre>x</pre>" } });
+  assert.match(h, /<p>Before\.<\/p>\n<pre>x<\/pre>\n<p>After\.<\/p>/);
+});

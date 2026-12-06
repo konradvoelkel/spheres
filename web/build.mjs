@@ -8,6 +8,8 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
+import { bibText, citeMisc, citePlain } from "./assets/cite.js";
+import { variantFor } from "./assets/grid-core.js";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -441,13 +443,16 @@ ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
 const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]));
 
 // ---------- citation box ----------
-const TEX_ACCENTS = { "ä": '{\\"a}', "ö": '{\\"o}', "ü": '{\\"u}', "Ä": '{\\"A}', "Ö": '{\\"O}', "Ü": '{\\"U}',
-  "ß": "{\\ss}", "é": "{\\'e}", "è": "{\\`e}", "ø": "{\\o}", "Ø": "{\\O}", "å": "{\\aa}", "–": "--", "—": "---" };
-const TEX_SYMBOLS = [[/A¹/g, "$\\mathbb{A}^1$"], [/P¹/g, "$\\mathbb{P}^1$"], [/¹/g, "$^1$"], [/²/g, "$^2$"], [/∖/g, "$\\smallsetminus$"]];
-function bibText(s) {
-  let out = String(s);
-  for (const [re, to] of TEX_SYMBOLS) out = out.replace(re, to);
-  return out.replace(/[äöüÄÖÜßéèøØå–—]/g, (c) => TEX_ACCENTS[c]);
+// How to cite the atlas, a page or a cell (web/assets/cite.js): author, title, URL and DOI from CITATION.cff (the bundle's
+// `citation`), release and commit of this build. The access date is the build's commit date in the HTML; app.js puts in
+// the reader's today wherever an element carries data-accessed.
+const CIT = B.citation;
+const citeArgs = (key, title, path) => ({ key, title, url: `${ORIGIN}${path}`, release: RELEASE, commit: VERSION, date: VDATE, accessed: VDATE });
+/** Plain text and BibTeX of a citation, with copy buttons; `id` names the <pre>. */
+function citeBlock(id, args, what) {
+  return `<p class="cite-plain" id="${id}-txt" data-accessed="${esc(VDATE)}">${esc(citePlain(CIT, args))}</p>` +
+    `<pre id="${id}" data-accessed="${esc(VDATE)}">${esc(citeMisc(CIT, args))}</pre>` +
+    `<p><button type="button" data-copy="${id}" hidden>Copy BibTeX of ${what}</button> <button type="button" data-copy="${id}-txt" hidden>Copy as text</button></p>`;
 }
 function refBibtex(r) {
   const f = [];
@@ -462,15 +467,6 @@ function refBibtex(r) {
   if (r.url && !r.doi && !r.arxiv) add("url", r.url);
   return `@${{ article: "article", book: "book" }[r.type] || "misc"}{${r.id},\n${f.join("\n").replace(/,$/, "")}\n}`;
 }
-function itemBibtex(it) {
-  const month = VDATE ? ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"][Number(VDATE.slice(5, 7)) - 1] : "";
-  return `@misc{spheres:${it.id},
-  author       = {${bibText(env.SITE_AUTHOR)}},
-  title        = {{${bibText(it.title)}}},
-  howpublished = {${SITE}, \\url{${ORIGIN}${itemUrl(it.id)}}},
-  year         = {${(VDATE || "2026").slice(0, 4)}},${month ? `\n  month        = ${month},` : ""}
-}`.replace(/,\n}$/, "\n}");
-}
 function citeBox(it) {
   const cits = (it.citations || []).filter((c) => refs[c.ref]);
   const keys = [...new Set(cits.map((c) => c.ref))];
@@ -480,8 +476,8 @@ function citeBox(it) {
   return `<h2>How to cite</h2>
 <p>The mathematics belongs to its authors: cite the sources, with the locator where the statement is.${keys.length ? "" : " This item has no source yet."}</p>
 ${ms}${keys.length ? `<pre id="cite-${it.id}">${esc(cmds)}</pre><pre id="srcbib-${it.id}">${esc(keys.map((k) => refBibtex(refs[k])).join("\n\n"))}</pre><p><button type="button" data-copy="srcbib-${it.id}" hidden>Copy BibTeX of the sources</button></p>` : ""}
-<p>To point readers to this page of the atlas as well:</p>
-<pre id="bib-${it.id}">${esc(itemBibtex(it))}</pre><p><button type="button" data-copy="bib-${it.id}" hidden>Copy BibTeX of this page</button></p>`;
+<p>To point readers to this page of the atlas as well (release, commit and the day you read it):</p>
+${citeBlock(`bib-${it.id}`, citeArgs(`spheres:${it.id}`, it.title, itemUrl(it.id)), "this page")}`;
 }
 
 // ---------- items (for counters and drawer templates) ----------
@@ -668,6 +664,83 @@ function coordsOf(a, c) {
   const rest = Object.keys(c.coords).filter((k) => !own.includes(k) && k !== "row").sort();
   return { coords: fmt(own), ...(rest.length ? { cx: fmt(rest) } : {}) };
 }
+// ---------- Source / Reliability / Completeness (UX review 2026-12-06; LMFDB shows these three per section) ----------
+// All from the data: the tables and works behind the values on the page, the verification levels of the atlas's items
+// and who set them, and how many cells of the range shown have a value, per base and level (app.js shows the one the
+// grid shows).
+const ATLAS_ITEMS = (aid) => [...B.entries, ...B.families, ...B.rules, ...B.tables].filter((it) => it.atlas === aid);
+/** "value", "partial" (a value with an unknown part, π^s_n.?), "open" ("?") or null for nothing catalogued. */
+const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.includes("?") ? "partial" : "value");
+function completeness(cells, mode, ranges, level, base) {
+  const { xs, ys, at } = layout(cells, mode, ranges);
+  const n = { value: 0, zero: 0, partial: 0, open: 0, none: 0, all: xs.length * ys.length };
+  for (const x of xs) for (const y of ys) {
+    const c = at.get(x + "," + y);
+    const v = c && variantFor(c, { level, base });
+    const k = cellKind(v);
+    n[k || "none"]++;
+    if (k === "value" && v.o === "rule_vanishing") n.zero++;
+  }
+  return n;
+}
+const completeText = (n) => `${plural(n.value, "cell")} with a value${n.zero ? ` (${n.zero} of them zero by a vanishing range)` : ""}, ` +
+  `${n.partial} partial (a value with an unknown part), ${n.open} open, ${n.none} with nothing catalogued`;
+const minus = (x) => String(x).replace("-", "−");
+function dataBox(a, pg, cells, here, st) {
+  // Source: the atlas's tables on this page and what they cover (outside it an empty cell means "not entered", not
+  // "unknown"; UX review 2026-12-04), the works the results used here cite, the values carried over by the maps
+  const onPage = (tc) => !a.paged || sameIdx(tc.target, pg.target);
+  const tbls = B.tables.filter((t) => t.atlas === a.id && t.cells.some(onPage));
+  const span = (t) => {
+    const cs = t.cells.filter(onPage);
+    const ks = [...a.target_keys, ...a.source_keys].filter((k) => !a.paged || !a.target_keys.includes(k));
+    return ks.map((k) => {
+      const xs = cs.map((tc) => (tc.source?.[k] ?? tc.target?.[k])).filter((x) => x !== undefined);
+      return xs.length ? `${minus(Math.min(...xs))} ≤ ${k} ≤ ${minus(Math.max(...xs))}` : null;
+    }).filter(Boolean).join(", ");
+  };
+  const works = new Map();
+  for (const id of here) {
+    const [, it] = kindOf(id);
+    for (const c of [...(it?.citations || []), ...(it?.cells || []).flatMap((x) => x.citations || [])]) if (refs[c.ref]) works.set(c.ref, refs[c.ref]);
+  }
+  const ws = [...works.values()].sort((x, y) => x.year - y.year || shortRef(x).localeCompare(shortRef(y)));
+  const SHOW = 8;
+  const carried = cells.some((c) => Object.values(c.v).some((v) => v.o === "transport"));
+  const source = `${tbls.length ? `${plural(tbls.length, "source table")}: ${tbls.map((t) => `<a href="${itemUrl(t.id)}">${titleHtml(t)}</a> (${esc(span(t))})`).join("; ")}` +
+    `; outside these ranges an empty cell means not entered yet, not unknown (<a href="/tables/#tables-${a.id}">all tables of this atlas</a>).` : `No source table of this atlas on this page (<a href="/tables/">Source tables</a>).`}` +
+    ` The ${plural(here.length, "result")} used here cite ${plural(ws.length, "work")}${ws.length ? `: ${ws.slice(0, SHOW).map((r) => `<a href="/refs/#ref-${esc(r.id)}">${esc(shortRef(r))}</a>`).join(", ")}` +
+      `${ws.length > SHOW ? ` and ${ws.length - SHOW} more` : ""}` : ""}; each cell's drawer names its own, with theorem and page (<a href="/refs/">References</a>).` +
+    `${carried ? " Values marked ↔ are carried over from another atlas along a <a href=\"/maps/\">map</a>." : ""}`;
+  // Reliability: the verification levels of the atlas's items, and who set them
+  const its = ATLAS_ITEMS(a.id);
+  const lv = (l) => its.filter((it) => it.verification.level === l);
+  const checked = lv("citation_checked"), expert = lv("expert_reviewed").length, byClaude = checked.filter((it) => byModel(it.verification)).length;
+  const reliability = its.length
+    ? `Of the ${plural(its.length, "result")} of this atlas (entries, parameterized results, rules, tables), ${checked.length} ${checked.length === 1 ? "is" : "are"} citation checked` +
+      `${checked.length ? ` (${byClaude === checked.length ? (checked.length === 1 ? "by Claude" : "all by Claude") : `${byClaude} by Claude, ${checked.length - byClaude} by a person`}, reading the cited statement at its locator)` : ""}, ` +
+      `${lv("unverified").length || "none"} unverified, ${expert ? `${expert} expert reviewed` : "none expert reviewed yet"}. ` +
+      `<a href="/about/#how-the-content-is-made-and-checked">How the checks are made</a>.`
+    : "Nothing is catalogued in this atlas yet: no result to check.";
+  // Completeness: per level and base over the range the grid shows first; app.js shows the one of the current view
+  const r = (pg.ranges || a.ranges)[st.axes];
+  const [xl, yl] = a.mode_labels[st.axes];
+  const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${minus(r.y[0])}…${minus(r.y[1])}` : ""}`;
+  const spans = a.levels.flatMap((level) => a.bases.map((b) => {
+    const n = completeness(cells, st.axes, pg.ranges || a.ranges, level, b);
+    const show = level === st.level && b === st.base;
+    return `<span data-view="${level}|${b}"${show ? "" : " hidden"}>Over ${esc(plainLabel(bases[b].label))}${a.levels.length > 1 ? ` (${level === "sheaf" ? "sheaves" : "sections"})` : ""}, ` +
+      `of the ${n.all} cells in the range shown (${esc(range)}): ${completeText(n)}.</span>`;
+  })).join("");
+  return `<section class="databox" aria-labelledby="databox-${a.id}"><h2 id="databox-${a.id}">About these values</h2><dl class="facts">` +
+    `<dt>Source</dt><dd>${source}</dd><dt>Reliability</dt><dd>${reliability}</dd><dt>Completeness</dt><dd data-complete>${spans}</dd></dl></section>`;
+}
+
+/** What the drawer's "Cite this cell" needs (app.js): the atlas's citation, this build, the page's canonical address, and
+ *  the atlas and its bases in words (plain) and in TeX (BibTeX). */
+const citeData = (a, pg) => JSON.stringify({ cite: CIT, origin: ORIGIN, path: pageUrl(a.id, pg.key), release: RELEASE, commit: VERSION, date: VDATE,
+  atlas: atlasWords(a.id), atlasTex: atlases[a.id].label.replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase()), bases: Object.fromEntries(a.bases.map((b) => [b, bases[b].label])) }).replace(/</g, "\\u003c");
+
 function explorerBody(a, pg, isIndex, home = false) {
   const htmlIdx = new Map();
   const H = [];
@@ -753,22 +826,8 @@ function explorerBody(a, pg, isIndex, home = false) {
       ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(vn.length ? { vn } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
-  // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
-  // (UX review 2026-12-04).
-  const onPage = (tc) => !a.paged || sameIdx(tc.target, pg.target);
-  const cover = B.tables.filter((t) => t.atlas === a.id && t.cells.some(onPage)).map((t) => {
-    const cs = t.cells.filter(onPage);
-    const ks = [...a.target_keys, ...a.source_keys].filter((k) => !a.paged || !a.target_keys.includes(k));
-    const span = ks.map((k) => {
-      const xs = cs.map((tc) => (tc.source?.[k] ?? tc.target?.[k])).filter((x) => x !== undefined);
-      const m = (x) => String(x).replace("-", "−");
-      return xs.length ? `${m(Math.min(...xs))} ≤ ${k} ≤ ${m(Math.max(...xs))}` : null;
-    }).filter(Boolean);
-    return `the table “${titlePlain(t)}” covers ${span.join(", ")}`;
-  });
-  const coverText = cover.length ? ` ${cover.join("; ").replace(/^t/, "T")}; outside it, an empty cell means not entered yet, not unknown.` : "";
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
-    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText,
+    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
     primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])),
@@ -791,7 +850,7 @@ function explorerBody(a, pg, isIndex, home = false) {
     const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
     return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
+  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
@@ -852,12 +911,14 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
 <p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+${dataBox(a, pg, cells, here, st)}
 <h2>Results used here</h2>${listing}
 </div>
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2><button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div><div data-body></div></aside>
 <script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
 <script type="application/json" id="preview-data">${PREVIEW}</script>
+<script type="application/json" id="cite-data">${citeData(a, pg)}</script>
 ${here.map(itemTemplate).join("\n")}
 ${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n")}
 ${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
@@ -934,7 +995,8 @@ function itemMeta(it, kind, what) {
   return { title: itemTitle(it), ld: breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]]),
     description: base.length + tail.length <= 160 ? base + tail : clip(base, 160) };
 }
-const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind}</p>`;
+// The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
+const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
 const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "");
 
 // ---------- Lean on item pages: the generated statement(s), or why there is none ----------
@@ -1090,8 +1152,8 @@ ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
-<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own.</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
-    `<tr><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
+    `<tr id="cell-${cellId(c.target, c.source, atlases[t.atlas])}"><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
@@ -1366,7 +1428,7 @@ page("/tables/", {
     `Each table has its own page with every cell and its sources.</p>` +
     ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid)).map((aid) => `<h2 id="tables-${aid}">${inline(atlases[aid].label, aid)}</h2>` +
       `<div class="tablewrap"><table><thead><tr><th>Table</th><th>Original</th><th>Transcribed from</th><th>Other sources</th><th>Range</th><th>Cells</th><th>Status</th></tr></thead><tbody>` +
-      B.tables.filter((t) => t.atlas === aid).map((t) => `<tr id="table-${t.id}"><td><a href="${itemUrl(t.id)}">${titleHtml(t)}</a></td>` +
+      B.tables.filter((t) => t.atlas === aid).map((t) => `<tr id="table-${t.id}"><td><a href="${itemUrl(t.id)}">${titleHtml(t)}</a><br><code class="item-id">${esc(t.id)}</code></td>` +
         `<td>${tableSources(t, "original") || "—"}</td><td>${tableSources(t, "transcribed_from") || "—"}</td><td>${tableSources(t, null) || "—"}</td>` +
         `<td>${esc(tableRange(t))}</td><td>${t.cells.length}</td><td>${statusBadge(t.status)} ${verifBadge(t.verification)}</td></tr>`).join("") +
       `</tbody></table></div>`).join(""),
@@ -1536,6 +1598,7 @@ const textVars = {
   expert: B.counts.by_verification.expert_reviewed || 0,
 };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
+textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
 // their own; they do not nest.
@@ -1546,7 +1609,8 @@ for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and 
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
   ["privacy", "Privacy", WRITE ? "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
     : "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no storage, no access logs."]]) {
-  page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true });
+  // About has the atlas's citation with copy buttons and the reader's access date (app.js)
+  page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true, script: slug === "about" });
 }
 
 // ---------- write ----------
@@ -1564,7 +1628,7 @@ for (const [path, text] of writeLater) {
 }
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "cite.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });

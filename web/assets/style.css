@@ -367,3 +367,15 @@ table.open-cells td:nth-child(2) { min-width: 11rem; }
   tr, td, th { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Citing and data (UX review 2026-12-06, LMFDB and Belmans): ids, "Cite this cell", the Source / Reliability /
+   Completeness box under the grid. */
+code.item-id { font-size: 0.8em; color: var(--muted); background: none; padding: 0; overflow-wrap: anywhere; }
+.cite-plain { font-size: 0.9rem; overflow-wrap: anywhere; }
+pre[data-accessed], details.cite-cell pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.8rem; }
+details.cite-cell { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.5rem; }
+details.cite-cell summary { cursor: pointer; font-weight: 600; }
+.databox { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.4rem 0.8rem; margin: 1rem 0; font-size: 0.9rem; max-width: 60rem; }
+.databox h2 { font-size: 1rem; margin: 0.3rem 0; }
+.databox dl.facts { margin: 0.3rem 0; }
+@media (max-width: 40rem) { .databox dl.facts { display: block; } .databox dl.facts dd { margin: 0 0 0.5rem; } }

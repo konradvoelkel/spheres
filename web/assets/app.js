@@ -2,6 +2,7 @@
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
 import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
+import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -109,6 +110,7 @@ function initGrid(D) {
     render();
     retarget();
     foldSummary();
+    showCompleteness(st);
   }
 
   /** The one line a folded console shows (phones): atlas, base, view. */
@@ -646,6 +648,7 @@ function initGrid(D) {
       body.append(h3);
       for (const tpl of errata) body.append(tpl.content.cloneNode(true));
     }
+    body.append(citeCell(D, c, st));
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);
@@ -788,6 +791,59 @@ function initGrid(D) {
       table.querySelector("td.selected button")?.focus();
     }
   }
+}
+
+// ---------- citing (web/assets/cite.js; UX review 2026-12-06) ----------
+/** "Cite this cell": the cell by atlas, base and indices, its stable address, release, commit and today's date, as text
+ *  and as BibTeX, each with a copy button. Collapsed: the drawer is about the mathematics first. */
+function citeCell(D, c, st) {
+  const X = JSON.parse(document.getElementById("cite-data")?.textContent || "null");
+  const box = el("details", "cite-cell");
+  if (!X) return box;
+  box.append(el("summary", null, "Cite this cell"));
+  // the group as TeX, from the KaTeX annotation of the drawer's title (π_{6,4}(S^{3,2}))
+  const tmp = document.createElement("template");
+  tmp.innerHTML = D.html[c.title] || "";
+  const gt = tmp.content.querySelector("annotation")?.textContent || c.id;
+  const def = parseState("", D).base;
+  const url = `${X.origin}${X.path}${st.base === def ? "" : `?base=${encodeURIComponent(st.base)}`}#cell=${c.id}`;
+  const args = { key: `spheres:${D.atlas}:${c.id}`, url, release: X.release, commit: X.commit, date: X.date, accessed: today() };
+  const baseTex = X.bases[st.base] || st.base;
+  const text = citePlain(X.cite, { ...args, title: `${texPlain(gt)} over ${D.baseLabels[st.base]}, ${X.atlas}` });
+  const bib = citeMisc(X.cite, { ...args, title: `$${gt}$ over ${baseTex}, ${X.atlasTex}` });
+  const id = `cite-cell-${c.id}`;
+  const p = el("p", "cite-plain", text);
+  p.id = `${id}-txt`;
+  const pre = el("pre", null, bib);
+  pre.id = id;
+  const btns = el("p");
+  for (const [target, label] of [[id, "Copy BibTeX"], [`${id}-txt`, "Copy as text"]]) {
+    const b = el("button", null, label);
+    b.type = "button";
+    b.addEventListener("click", () => copyText(b, document.getElementById(target).textContent));
+    btns.append(b, " ");
+  }
+  box.append(el("p", "legend", "Cite the sources first (above); this points readers to the atlas's cell as of this release."), p, pre, btns);
+  return box;
+}
+async function copyText(b, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    b.textContent = "Copied";
+  } catch {
+    b.textContent = "Select and copy manually";
+  }
+}
+/** The atlas page's Completeness line for the base and level the grid shows (build.mjs dataBox). */
+function showCompleteness(st) {
+  document.querySelectorAll("[data-complete] [data-view]").forEach((s) => { s.hidden = s.dataset.view !== `${st.level}|${st.base}`; });
+}
+/** Citations in the HTML carry the build's date as their access date; the reader's today replaces it. */
+function initAccessed() {
+  const d = today();
+  document.querySelectorAll("[data-accessed]").forEach((n) => {
+    if (n.dataset.accessed) n.textContent = n.textContent.split(n.dataset.accessed).join(d);
+  });
 }
 
 function initCopy() {
@@ -1062,6 +1118,7 @@ function initRefSort() {
 // Start last: everything above (consts included) is initialized by now.
 const dataEl = document.getElementById("grid-data");
 if (dataEl) initGrid(JSON.parse(dataEl.textContent));
+initAccessed();
 initCopy();
 mountVotes(document);
 initContribute();
