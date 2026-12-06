@@ -72,6 +72,22 @@
 - Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes* (arXiv v2): over $\mathbb{C}$ at odd $\ell$,
   $\tau$ is an isomorphism on the $\ell$-completed stems for $w\leq\frac12s+1$ (Proposition 5.9), Gheorghe–Isaksen's region at
   $\ell=2$; map rules `stahn_tau_local_betti_3`, `_5`, `_7` (complex realization an isomorphism there after $\ell$-completion).
+- Röndigs–Spitzweck–Østvær, *The second stable homotopy groups of motivic spheres*, Theorem 1.1: cited on `rso_first_stem` for
+  the sharper statement (short exact with $\mathbf{kq}$ for every $n$ in characteristic 0; Morel's $\pi_1$-conjecture).
+- Ormsby–Röndigs–Østvær, *Vanishing in stable motivic homotopy sheaves*, Theorems 1.2 and 1.4: the wider $p$-local vanishing
+  range for odd $p$ stated on `oro_vanishing_nonreal`, with a citation; not entered as cells (no $p$-local marker).
+- Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, Corollary 1.5: exotic spheres in 53 even classes mod 192,
+  a step in the history of the problem `smooth_structures_on_spheres`.
+- Kervaire–Milnor, *Bernoulli numbers, homotopy groups, and a theorem of Rohlin* (ICM 1958): the first lower bound for the
+  image of J (denominator of $B_n/4n$) and the conjecture that it is exact, cited on the note `image_of_j_orders`.
+- Mahowald, *On the order of the image of J* (Topology 1967): the 2-primary Kervaire–Milnor order in stems $8j-1$ in ranges
+  (Theorems A–C), cited on the same note as history.
+- Toda, *p-primary components of homotopy groups IV* (1959), Theorem 4.15: the original of $\beta_t$ and $\alpha_1\beta_t$ for
+  $t\leq p-1$, where the $p$-component is exactly $\mathbb{Z}/p$; cited as original on `mrw_beta_family_nonzero` and
+  `mrw_alpha1_beta_products_nonzero`.
+- Heller–Ormsby, *Galois equivariance and stable motivic homotopy theory*, Proposition 2.12: rationally the $C_2$-equivariant
+  stems of weight 0 are $\mathbb{Q}\oplus\mathbb{Q}$ in degree 0 and vanish otherwise (families
+  `heller_ormsby_rational_c2_zero`, `heller_ormsby_rational_c2_integer_degrees`, ℚ view).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

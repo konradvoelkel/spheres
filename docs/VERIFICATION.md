@@ -2814,3 +2814,93 @@ Comparison: the region is exactly Gheorghe–Isaksen's at 2 (`gheorghe_isaksen_t
 the isomorphism is Betti realization is the atlas's reading, as there. Not entered: the real case (Proposition 5.7, $\theta$
 in place of $\tau$), Example 5.11 (an $E_\infty$ class, not a group), and the end of §5.3 over $\mathbb{R}$, where the printed
 weight of $\alpha_1$ ("$\pi_{2l-3,2}$") fits only $l=3$; that point is left for Konrad.
+
+## Log, 2026-12-06 (Claude, motivic stable: Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, verifier of the literature campaign)
+
+Read Röndigs–Spitzweck–Østvær, *The second stable homotopy groups of motivic spheres*, arXiv 2103.17116v1, on the page image
+of p. 3. Their $\pi_{t,w}$ is the atlas's $\pi_{s,w}$ ($t=s$), so $\pi_{n+1,n}$ is the 1-line, the cells of `rso_first_stem`.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| RSØ 2024, arXiv v1 | Theorem 1.1 and (1.4) (p. 3) | characteristic 0, every $n$: $0\to\mathbf{K}^M_{2-n}(F)/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}\mathbf{kq}\to0$; at $n=0$ Morel's $\pi_1$-conjecture | family `rso_first_stem` (citation, statement) |
+| RSØ 2024, arXiv v1 | p. 3, before (1.3) | over a perfect field $\mathbf{kq}$ is $f_0(\mathbf{KQ}_{\geq0})$ | the same |
+
+The family's value keeps $f_0\mathbf{KQ}$ from the 2019 paper; whether $\pi_{n+1,n}f_0\mathbf{KQ}$ and $\pi_{n+1,n}\mathbf{kq}$
+agree for every $n$ was not checked, so the value is not rewritten. RSØ 2024 calls its theorem a refinement of
+"[RSØ19, Theorem 5.6]", while the family cites Theorem 5.5 of RSØ 2019: the version behind that locator was not re-checked.
+
+## Log, 2026-12-06 (Claude, motivic stable: Ormsby–Röndigs–Østvær 2017, Theorems 1.2 and 1.4, verifier of the literature campaign)
+
+Re-read Ormsby–Röndigs–Østvær, *Vanishing in stable motivic homotopy sheaves*, arXiv 1704.04744v1, on page images of pp. 2–3.
+$\pi_{m+n\alpha}$ is the atlas's $\pi_{m+n,n}$ (reference note), so $n$ is the weight $w$ and $m$ the Milnor–Witt stem.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| ORØ, arXiv v1 | Theorem 1.2 (p. 2) | $p$ odd, $p\neq\operatorname{char}F$: the $\eta$-completion of $\mathbb{1}_{(p)}$ has $\pi_{m+n\alpha}=0$ for $m<0$, or $m\geq0$ and $(p-2)n>(p-1)m$ | rule `oro_vanishing_nonreal` (statement, citation) |
+| ORØ, arXiv v1 | Theorem 1.4, last sentence (p. 3) | for nonreal $F$ (perfect of finite cohomological dimension if $q>2$), $\pi_{m+n\alpha}\mathbb{1}_{(p)}$ vanishes in that range | the same |
+
+The atlas's localizations are completion, rationalization and inversion of the characteristic; $p$-localization is none of
+them, so the range is stated, not entered. Theorem 1.5 (formally real fields, $p$-local part) is not taken up.
+
+## Log, 2026-12-06 (Claude, classical stable: Behrens–Mahowald–Quigley, Corollary 1.5, verifier of the literature campaign)
+
+Read Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, arXiv 2011.08956v4, on the page image of p. 5.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BMQ, arXiv v4 | Corollary 1.5 and the paragraphs before it (p. 5) | exotic spheres exist in the listed even classes mod 192 ($n\geq8$), from the 192-periodic families of Theorem 1.2 that are outside Im J with Kervaire invariant 0; in all $n=8k+2\geq10$ from Adams' $\mu_{8k+2}$ | problem `smooth_structures_on_spheres` (history) |
+
+The list has 53 classes (the atlas's count; the paper says "over half of the even dimensions"). Theorem 1.2 itself and the
+lifting argument were not read.
+
+## Log, 2026-12-06 (Claude, classical stable: Kervaire–Milnor 1958, verifier of the literature campaign)
+
+Read Milnor–Kervaire, *Bernoulli numbers, homotopy groups, and a theorem of Rohlin*, Proc. ICM 1958, pp. 454–458 (scan,
+sha256 a4c3acf77246, no text layer), on page images of pp. 454–458. $\pi_{m+4n-1}(S^m)$, $m>4n$, is the stable stem
+$k=4n-1$; $B_n$ is in the old indexing.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kervaire–Milnor 1958 | Theorem 4, the examples after it, Lemma 3 (p. 457) | the order $j_n$ of the stable image of J in stem $4n-1$ is a multiple of the denominator of $B_na_n/4n$; $j_2=240$, $j_3=252$ or $504$; conjecture: $j_n$ equals the denominator of $B_n/4n$ | note `image_of_j_orders` (citation) |
+| Kervaire–Milnor 1958 | added in proof (p. 458) | for $n$ odd Hirzebruch shows $\hat A[M^{4n}]$ even, so $a_n$ can be cancelled | the same |
+
+The note's orders rest on Adams and Quillen; this is cited as history only.
+
+## Log, 2026-12-06 (Claude, classical stable: Mahowald 1967, verifier of the literature campaign)
+
+Read M. Mahowald, *On the order of the image of J*, Topology 6 (1967), 371–378 (journal PDF, sha256 925a4a439177), on page
+images of pp. 371–372. Two-primary throughout; the stem $8j-1$ is the atlas's $k$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1967 | §1, the paragraph before Theorem A (p. 371) | Kervaire–Milnor give a multiple of $2^{p(j)+1}$, Adams shows the 2-primary order is $2^{p(j)+1}$ or $2^{p(j)+2}$ | note `image_of_j_orders` (citation) |
+| Mahowald 1967 | Theorems A–C (p. 371) | the order is $2^{p(j)+1}$ for $8j$ a power of 2, and in the ranges of Theorem B; Theorem C: $8j\leq2^{15}$ ($j\equiv0,1$ mod 4) or $8j\leq2^{12}$ ($j\equiv2,3$) | the same |
+
+History only: the note's orders rest on Adams and Quillen. The proofs (§§2–5) were not read.
+
+## Log, 2026-12-06 (Claude, classical stable: Toda 1959, p-primary components IV, verifier of the literature campaign)
+
+Read H. Toda, *p-primary components of homotopy groups IV. Compositions and toric constructions*, Mem. Coll. Sci. Univ.
+Kyoto Ser. A 32 (1959) (journal scan, sha256 bb5db711b11f), on page images of pp. 297 and 318–321. $G_k$ is the stable
+stem $k$, $\pi_k(\mathfrak{S};p)$ its $p$-component, $p$ odd.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1959 | Theorem 4.15 (p. 321; also p. 297) | for $k<2p^2(p-1)-3$: $\pi_{2(rp+s)(p-1)-2(r-s)}=\mathbb{Z}/p=\{\beta_1^{r-s-1}\beta_{s+1}\}$ and $\pi_{2(rp+s+1)(p-1)-2(r-s)-1}=\mathbb{Z}/p=\{\alpha_1\beta_1^{r-s-1}\beta_{s+1}\}$ ($0\leq s<r\leq p-1$, the latter for $r-s\neq p-1$), with the $\alpha$'s and $\beta_1^p$; 0 otherwise | `mrw_beta_family_nonzero`, `mrw_alpha1_beta_products_nonzero` (original citations; $r-s=1$) |
+| Toda 1959 | p. 297 | $\beta_s$ ($1\leq s<p$) generates $\pi_{2(sp+s-1)(p-1)-2}(\mathfrak{S};p)=\mathbb{Z}/p$ | the same |
+
+The campaign's findings file transcribed the degrees with $q$ and got them 2 too low; the page image gives the degrees
+above, which match Miller–Ravenel–Wilson's stems. The rest of Theorem 4.15 (the $\alpha'_{rp}$, $\beta_1^r\beta_s$ for $r\geq1$)
+is not entered: the atlas has no odd-primary base. The toric construction (§§1–3) was not read.
+
+## Log, 2026-12-06 (Claude, C₂ stable: Heller–Ormsby, Proposition 2.12, verifier of the literature campaign)
+
+Read Heller–Ormsby, arXiv 1401.4728v3, on the page image of p. 10 (§2.2). $\pi_n(\mathbb{S}_{C_2})$ is $[S^n,-]_{C_2}$ with
+trivial action, the atlas's $\pi^{C_2}_{n,0}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Heller–Ormsby, arXiv v3 | Proposition 2.12 and the paragraph before it (p. 10) | $\pi_0(\mathbb{S}_{C_2})_{\mathbb{Q}}=\mathbb{Q}\oplus\mathbb{Q}$, $\pi_n(\mathbb{S}_{C_2})_{\mathbb{Q}}=0$ for $n\neq0$; $[Y,X_{\mathbb{Q}}]=[Y,X]\otimes\mathbb{Q}$ for compact $Y$ | families `heller_ormsby_rational_c2_zero`, `heller_ormsby_rational_c2_integer_degrees` |
+
+Only the weight $w=0$ is covered; the other weights of the rational $C_2$-sphere are not entered. Agrees with the integral
+$\pi^{C_2}_{0,0}=\mathbb{Z}\oplus\mathbb{Z}$ (Araki–Iriye) and with the finiteness of the other cells of weight 0 in the tables.
