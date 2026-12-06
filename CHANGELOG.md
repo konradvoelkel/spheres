@@ -50,6 +50,10 @@
   `afh_alpha1_squared_realization_onto_pi_9_s3`); rationally, $\mathbb{A}^q\smallsetminus0$ has no sheaves of weight above $q$
   over nonreal fields (Proposition 2.2.4, rule `afh_rational_vanishing_above_weight`); the 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$
   is $\mathbb{Z}/3$ over nonreal perfect fields of characteristic $\neq2$ (Example 2.2.8, entry `pi_6_4_of_s_3_2_three_part`).
+- Cohen's MIT thesis (1966) and Toda, *An important relation in homotopy groups of spheres* (Proc. Japan Acad. 1967): the
+  thesis's nonzero 3-primary classes in the stable stems 33 ($\alpha_1\beta_1^3$) and 34 ($\gamma$) as a resolved erratum
+  (`cohen_1966_three_primary_stems_33_34`), settled by Toda's Corollary $\alpha_1\beta_1^p=0$; the Toda 1968 3-primary tables
+  now cite the note they relied on, which had not been read.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

@@ -2189,6 +2189,30 @@ references:
       determines the $p$-primary components $\pi_{2m+1+k}(S^{2m+1}:p)$, $p$ odd, for $k<2p^2(p-1)-3$, as a direct sum of a
       stable part $A(m,k)+B(m,k)$ and four kinds of unstable elements $U_t(m,k)$, each a sum of cyclic groups given by
       explicit formulas (11.3)–(11.9).
+  - id: Toda1967
+    type: article
+    authors: [Hirosi Toda]
+    title: An important relation in homotopy groups of spheres
+    year: 1967
+    venue: Proceedings of the Japan Academy
+    volume: '43'
+    pages: 839–842
+    note: >-
+      Read on the page images of the journal scan (No. 9, communicated Nov. 13, 1967); four pages, the text layer garbled at
+      the formulas. An announcement: the Theorem (a four-cell complex) is proved, Proposition 1 (generators of the
+      $p$-primary stable stems for $k<2(p^2+2p)(p-1)-4$, $p$ odd) only stated. Its Corollary $\alpha_1\beta_1^p=0$ is case (I)
+      of Theorem 15.1 of `Toda1968` and contradicts Cohen's thesis (`Cohen1966`).
+  - id: Cohen1966
+    type: thesis
+    authors: [Joel M. Cohen]
+    title: Some results on the stable homotopy groups of spheres
+    year: 1966
+    venue: PhD thesis, Massachusetts Institute of Technology
+    note: >-
+      Read on the page images of a scan of the thesis (May 1966, 103 pp.); thesis page numbers are the scan's page minus 1.
+      Announced under the same title in Bull. Amer. Math. Soc. 72 (1966), not read. Determines, by a spectral sequence with
+      $E^2=H_*(K;\pi_*(L_p))$, the $p$-primary stable stems for odd $p$ up to $(p^2+2p)q-4$, $q=2(p-1)$; for $p=3$ the
+      statement (Theorem 4, p. 68) asserts nonzero classes in stems 33 and 34 that Toda (`Toda1967`) showed do not exist.
   - id: Toda1968
     type: article
     authors: [Hirosi Toda]
@@ -6271,7 +6295,7 @@ families:
       note: >-
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
@@ -6301,7 +6325,7 @@ families:
       note: >-
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
@@ -6331,7 +6355,7 @@ families:
       note: >-
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
@@ -6361,7 +6385,7 @@ families:
       note: >-
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     localization: {kind: completion, at: 3}
@@ -10396,7 +10420,8 @@ tables:
     techniques: []
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'transcribed from here; * marks case (I)'}
-      - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)', note: 'the two cases (I), (II); case (II) is negative by Toda''s note in Proc. Japan Acad. (not read)'}
+      - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)', note: 'the two cases (I), (II); case (II) is negative by Toda''s note in Proc. Japan Acad.'}
+      - {ref: Toda1967, locator: 'Corollary (p. 839)', note: 'α₁β₁^p = 0 for odd p: case (I) holds'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -10404,7 +10429,7 @@ tables:
       note: >-
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
-        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (not read). The rows
+        Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
         $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
     added: '2026-12-04'
     cells:
@@ -14887,6 +14912,50 @@ errata:
         Both sides read on the rendered pages: Asok–Fasel arXiv 1204.0770v5 p. 29, Asok–Fasel–Hopkins arXiv 2008.03363v3 p. 14.
         The authors are the same; the correction is theirs. Logged with D-11.
     added: '2026-12-04'
+  - id: cohen_1966_three_primary_stems_33_34
+    kind: error
+    title: Cohen 1966, nonzero 3-primary classes in the stable stems 33 and 34
+    statement: >-
+      Cohen's thesis states for $p=3$ (Theorem 4) that the 3-primary stable stems up to 56 are generated by classes of order 3,
+      among them an indecomposable $\gamma$ in $\pi^s_{34}$, and that the products $\beta_s\beta_1^j\alpha_1$ are nonzero; with
+      $s=1$, $j=2$ that is $\alpha_1\beta_1^3\neq0$ in $\pi^s_{33}$. So the 3-primary parts of $\pi^s_{33}$ and $\pi^s_{34}$
+      would each contain $\mathbb{Z}/3$. Toda showed $\alpha_1\beta_1^p=0$ for every odd $p$: the class $\gamma$ does not
+      exist, and both 3-primary groups are $0$.
+    sources:
+      - ref: Cohen1966
+        locator: Theorem 4 (§4.6, thesis pp. 68–69)
+        says: 'for $n\leq56$: indecomposables of order 3 $\alpha_n$, $\beta_r\in\pi_{16r-6}$, $\gamma\in\pi_{34}$, $\epsilon_n\in\pi_{34+4n}$; products (i)–(vi) nonzero, among them $\beta_s\beta_1^j\alpha_1$'
+      - ref: Cohen1966
+        locator: 'Theorem 4 of §5.4, Main Theorem (thesis p. 95)'
+        says: the same for every odd prime, with $\gamma$ in dimension $p^2q-2$
+      - ref: Toda1967
+        locator: '§1, first paragraph, Theorem and Corollary (p. 839)'
+        says: 'Cohen announced the $p$-primary stem $2p^2(p-1)-3$ to be $Z_p$, equivalent to $\alpha_1\beta_1^p\neq0$; Corollary: $\alpha_1\beta_1^p=0$; the element $\gamma$ of stem $2p^2(p-1)-2$ "does not exist"'
+    about:
+      - {atlas: classical_stable, source: {k: 33}}
+      - {atlas: classical_stable, source: {k: 34}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's Corollary decides against the thesis: in May's Adams spectral sequence the differential cancels $h_0b^p$ with
+        $b_1$, so $\gamma$ is not there and $\alpha_1\beta_1^p$ is zero. For $p=3$, Toda's Proposition 1 lists no generator in
+        degrees 33 and 34, and Isaksen–Wang–Xu's table has no 3-torsion in these stems.
+      by:
+        - {ref: Toda1967, locator: 'Theorem, Corollary and the paragraph after it (p. 839)'}
+        - {ref: Toda1967, locator: 'Proposition 1 (p. 839)'}
+        - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)'}
+    atlas_choice: >-
+      The atlas keeps the values of Isaksen–Wang–Xu at $k=33,34$ (no odd torsion) and Toda's case (I) in the 3-primary
+      unstable tables (`toda_1968_3_primary_stems_33_42`); nothing from Cohen's Theorem 4 is entered.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Cohen read on page images of thesis pp. 68–69 and 95; Toda read on the
+        page images of pp. 839–840. That Proposition 1 has no generator in degrees 33, 34 for $p=3$ is the atlas's reading of
+        the degree formulas printed there. Cohen's class $\rho\in\pi_{57}$ is not taken up: no source read here addresses it.
+    added: '2026-12-06'
   - id: mimura_1965_pi_36_s_14
     kind: misprint
     title: Mimura 1965, the Appendix table at $\pi_{36}(S^{14})$

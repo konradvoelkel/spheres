@@ -2730,3 +2730,22 @@ $\pi_9(S^3)$, so realization is onto; writing a 3-primary part as the 3-completi
 Example 2.2.8, which states none of its own; narrowing "not formally real" to perfect fields. Elman–Karpenko–Merkurjev
 (Prop. 31.4, for $\mathbf{I}$ being 2-primary torsion) was not read. Not entered: the cases $p\geq5$ of Lemma 2.2.10 (they
 reach only the $p$-part of $\pi_{4p-3}(S^3)$, so no surjectivity); Theorem 2.1.11 and the rest of §2.1.
+
+## Log, 2026-12-06 (Claude, classical stable: Cohen 1966 and Toda 1967, verifier of the literature campaign)
+
+Read J. M. Cohen, *Some results on the stable homotopy groups of spheres*, MIT PhD thesis, May 1966 (a scan from Konrad's
+library, sha256 af0a268c37a7; thesis page = scan page − 1), on page images of thesis pp. 68–69 and 95; and H. Toda, *An
+important relation in homotopy groups of spheres*, Proc. Japan Acad. 43 (1967), 839–842 (journal scan, sha256 13c6dac47b74),
+on page images of pp. 839–840. Both use the stable stem $k$ as the atlas does; $q=2(p-1)$, so for $p=3$ Cohen's $p^2q-2$ is 34
+and Toda's $2p^2(p-1)-3$ is 33.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Cohen 1966 | Theorem 4, §4.6 (pp. 68–69) | for $p=3$, $n\leq56$: indecomposables of order 3, among them $\gamma\in\pi_{34}$; the products $\beta_s\beta_1^j\alpha_1$ (so $\alpha_1\beta_1^3$ in stem 33) nonzero; also $\rho\in\pi_{57}$ | erratum `cohen_1966_three_primary_stems_33_34` |
+| Cohen 1966 | Theorem 4 of §5.4, Main Theorem (p. 95) | the same for every odd $p$, $\gamma$ in dimension $p^2q-2$ | the erratum |
+| Toda 1967 | §1, Theorem, Corollary and the paragraph after it (p. 839) | Cohen announced the stem $2p^2(p-1)-3$ to be $Z_p$, i.e. $\alpha_1\beta_1^p\neq0$; Corollary $\alpha_1\beta_1^p=0$; $\gamma$ does not exist | the erratum; `toda_1968_3_primary_stems_33_42` and the `toda_1968_3_primary_*` families (case (I)) |
+| Toda 1967 | Proposition 1 (p. 839) | generators of the $p$-primary stems for $k<2(p^2+2p)(p-1)-4$ with their degrees | the erratum (no generator in degrees 33, 34 at $p=3$: the atlas's reading) |
+
+Comparison: Isaksen–Wang–Xu have no 3-torsion at $k=33,34$, in agreement with Toda. The Toda 1968 items said "Toda's note
+in Proc. Japan Acad. (not read)"; that note is now read and cited there. Not taken up: Cohen's $\rho\in\pi_{57}$, the proof of
+Toda's Theorem (pp. 840–841) and his unstable list (p. 842).
