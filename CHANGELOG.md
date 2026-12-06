@@ -54,6 +54,9 @@
   thesis's nonzero 3-primary classes in the stable stems 33 ($\alpha_1\beta_1^3$) and 34 ($\gamma$) as a resolved erratum
   (`cohen_1966_three_primary_stems_33_34`), settled by Toda's Corollary $\alpha_1\beta_1^p=0$; the Toda 1968 3-primary tables
   now cite the note they relied on, which had not been read.
+- Thomas–Zahler, *Nontriviality of the stable homotopy element $\gamma_1$* (JPAA 1974): a note `beyond`
+  (`thomas_zahler_gamma_1`) on $\gamma_1\neq0$ for $p\geq5$, its stem $2p^3-2p^2-2p-1$ (189 at $p=5$), and Toda's
+  contrary announcement of 1971; no new subgroup, since $\alpha_1\beta_{p-1}$ already marks that stem.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
