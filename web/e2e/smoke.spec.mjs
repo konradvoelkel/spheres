@@ -562,8 +562,9 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   // the degree beside it, π_{3,2}(S^{3,2}) over Spec ℤ, is still open and guessed from the stable stem
   await expect(page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
   const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
-  // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06)
-  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\pi^s_{0}");
+  // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06; shown as its group ℤ,
+  // read from the classical stable atlas, SPEC §13.23)
+  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\mathbb{Z}");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
@@ -596,5 +597,51 @@ test("what's new, the source tables, the release in the footer, and the image of
   // the console says in words what the coefficient buttons do, and links to the legend
   await expect(page.locator('nav.lcars [data-coef="comp"]')).toContainText("complete at p");
   await expect(page.locator('nav.lcars a[href="/conventions/#legend-of-the-grid"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗ℚ, normalized, guesses (UX review 2026-12-06)", async ({ page, baseURL }) => {
+  const { errors } = watch(page, baseURL);
+  const drawer = page.locator("#drawer");
+  const dd = (k) => drawer.locator("dt", { hasText: new RegExp(`^${k}$`) }).locator("xpath=following-sibling::dd[1]");
+  // ℤ view: π₃₃(S⁸) has only a 3-primary 0 and a rationalized 0; the cell is muted, the drawer says so
+  await page.goto("/classical-unstable/#cell=8_33");
+  const c33 = page.locator('#grid button.cell[aria-label^="i = 33, n = 8:"]');
+  await expect(c33).toHaveClass(/partial/);
+  await expect(c33).toHaveAttribute("aria-label", /not catalogued integrally; only 0/);
+  await expect(dd("Value")).toHaveText("not catalogued integrally");
+  await expect(dd("Localized value")).toContainText("3-complete value");
+  await expect(dd("Status")).toHaveText("proved (the 3-complete value)");
+  // the localization's note is typeset, not raw TeX
+  await page.goto("/classical-unstable/?coef=Q#cell=8_33");
+  await expect(dd("Localized")).toContainText("rationalized value");
+  await expect(drawer).not.toContainText("$\\mathbb");
+  await expect(drawer).not.toContainText("zero sheaf");
+  // π_{6,4}(S^{3,2}) = ℤ/3 needs char ≠ 2 and k nonreal: the Base row says so, the cell carries †
+  await page.goto("/motivic-unstable/s/3-2/#cell=3.2_6.4");
+  await expect(dd("Base")).toContainText("perfect field k, with char");
+  await expect(dd("Base")).toContainText("nonreal");
+  await expect(page.locator("#grid td.selected .glyph .hyp")).toHaveText("†");
+  // motivic stable over ℂ, weight 0: the classical stem, not π^s_3; the family's writing stays in the drawer
+  await page.goto("/motivic-stable/?base=C#cell=_.3.0");
+  await expect(page.locator("#grid td.selected button.cell")).toHaveAttribute("aria-label", /: Z\/24; proved/);
+  // (KaTeX's text holds the TeX of each formula)
+  await expect(dd("Value")).toContainText("\\mathbb{Z}/24");
+  await expect(dd("As printed")).toContainText("\\pi^s_{3}");
+  await expect(dd("Read from")).toContainText("Stable stems");
+  // a rationalized value along a link is marked ⊗ℚ, not "="
+  await page.goto("/motivic-unstable/s/1-1/#cell=1.1_2.0");
+  const kq = drawer.locator("ul.links li li", { hasText: "(1)" }).first();
+  await expect(kq).toContainText("⊗ℚ:");
+  await expect(kq).not.toContainText(" = ");
+  // stem 33 is (ℤ/2)⁵; the drawer keeps the table's (ℤ/2)³⊕(ℤ/2)²
+  await page.goto("/classical-stable/#cell=_.33");
+  await expect(page.locator('#grid button.cell[aria-label^="k = 33:"]')).toHaveAttribute("aria-label", /^k = 33: \(Z\/2\)\^5;/);
+  await expect(dd("Value")).toContainText("(\\mathbb{Z}/2)^{5}");
+  await expect(dd("As printed")).toContainText("(\\mathbb{Z}/2)^{3}\\oplus(\\mathbb{Z}/2)^{2}");
+  // a wild guess says "guess" in the cell
+  await page.goto("/c2-unstable/");
+  await page.locator("nav.lcars [data-guess]").hover();
+  await expect(page.locator("#grid .cell.guess").first()).toContainText("guess");
   expect(errors).toEqual([]);
 });

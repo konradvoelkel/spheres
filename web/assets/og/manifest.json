@@ -1,7 +1,7 @@
 {
  "atlas-classical-unstable": {
   "path": "/classical-unstable/",
-  "inputs": "f332ccb0a1e3322d"
+  "inputs": "6cf8896d4f199f6f"
  },
  "atlas-classical-stable": {
   "path": "/classical-stable/",
@@ -9,15 +9,15 @@
  },
  "atlas-motivic-unstable": {
   "path": "/motivic-unstable/",
-  "inputs": "6cc99eb5182aa784"
+  "inputs": "3577b2e77d61d37a"
  },
  "atlas-motivic-stable": {
   "path": "/motivic-stable/",
-  "inputs": "21e74174bb50cea5"
+  "inputs": "41ae5e9770c36ba3"
  },
  "atlas-eta-periodic": {
   "path": "/eta-periodic/",
-  "inputs": "60951a662b0c7ec1"
+  "inputs": "74ea2f3bc9e88dc5"
  },
  "atlas-c2-unstable": {
   "path": "/c2-unstable/",
@@ -25,11 +25,11 @@
  },
  "atlas-c2-stable": {
   "path": "/c2-stable/",
-  "inputs": "d1a5f2eda648f5b0"
+  "inputs": "40d18eeb316b8c9d"
  },
  "atlas-etale": {
   "path": "/etale/",
-  "inputs": "9f693554833d8d32"
+  "inputs": "70af82245a46031f"
  },
  "section-maps": {
   "path": "/maps/",

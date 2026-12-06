@@ -652,10 +652,22 @@ function linksHtml(links, where) {
 // atlas's own order (coords: also the start of every cell's aria-label), then the derived ones the grid's axes use
 // (cx), without the layout-only "row" of the stable atlases.
 /** Another value of a cell for the grid data: formula index, status, verification, origin, item, how derived, localization. */
+// The localization's note as HTML (it may hold TeX: "the groups tensored with $\mathbb{Q}$", UX review 2026-12-06).
+const locNote = (loc, where) => (loc.note ? inline(loc.note, where) : null);
+// What the bundle adds to a shown value (build_browser_data.finish, UX review 2026-12-06): the value as the source
+// prints it where the site shows it tidied (hp), the cell symbols read from other atlases ([symbol, value, item]: rd),
+// and the hypotheses on the base the item needs and the base shown lacks (rq).
+const shownExtras = (o, h) => ({
+  ...(o.printed ? { hp: h(o.printed, "as printed") } : {}),
+  ...(o.read ? { rd: o.read.map(([sym, val, by]) => [h(sym, "read from"), h(val, "read from"), by]) } : {}),
+  ...(o.requires ? { rq: o.requires } : {}) });
+// The base hypotheses an item can require (`requires`), as [HTML, plain text], for the drawer and the grid's mark.
+const REQ = Object.fromEntries(V.requirements.map((r) => [r.id, [inline(r.label, r.id), plainLabel(r.label)]]));
 function otherVariant(cand, o, h) {
   return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id,
     ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}), ...(o.fg ? { fg: o.fg } : {}),
-    ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+    ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
+    ...shownExtras(o, h),
     // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
     ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length)
       ? { bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null] } : {}),
@@ -691,7 +703,8 @@ function explorerBody(a, pg, isIndex, home = false) {
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
           ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
-          ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+          ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
+          ...shownExtras(s, h),
           // the value as an explicit finitely generated group, for the coefficients view (SPEC §13.15)
           ...(s.fg ? { fg: s.fg } : {}),
           // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
@@ -713,6 +726,8 @@ function explorerBody(a, pg, isIndex, home = false) {
       const tid = cellId(l.target, l.source, atlases[l.atlas]);
       return { dir: l.dir, label: plainLabel(l.label), atlas: plainLabel(atlases[l.atlas].label),
       url: `${pageUrl(l.atlas, l.page)}${tb ? `?base=${tb}` : ""}#cell=${tid}`, g: h(l.group_tex, "link"), val: l.value ? h(l.value, "link value") : null,
+      // a localized value says so before it ("⊗ℚ: …"), so that it is not read as the group (UX review 2026-12-06)
+      ...(l.value && l.value_localization ? { vl: locMark(l.value_localization) } : {}),
       base: l.at_base ? plainLabel(bases[l.at_base].label) : null,
       // for the corresponding cell when the reader switches atlas (app.js correspond): target atlas, map rank,
       // the base of this atlas the map starts from, and the place in the target's preview
@@ -768,7 +783,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   });
   const coverText = cover.length ? ` ${cover.join("; ").replace(/^t/, "T")}; outside it, an empty cell means not entered yet, not unknown.` : "";
   const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
-    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText,
+    modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText, req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
     primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])),
@@ -789,7 +804,7 @@ function explorerBody(a, pg, isIndex, home = false) {
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
     const sv = secondValue(v);
     const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
-    return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
+    return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
@@ -851,7 +866,7 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>

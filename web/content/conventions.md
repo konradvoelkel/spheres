@@ -28,7 +28,7 @@ $\pi_i(S^n)$ for $n\geq1$; grid columns the stem $k=i-n$, rows the dimension $n$
 
 ## $C_2$-equivariant spheres
 
-As in Dugger–Isaksen: $S^{p,q}$ is the one-point compactification of $p-q$ copies of the trivial and $q$ copies of the sign representation, that is $S^{(p-q)+q\sigma}$. The unstable atlas lists $\pi^{C_2}_{a,b}(S^{p,q})$, the stable one the $RO(C_2)$-graded stems $\pi^{C_2}_{s,w}$, with the same grids as the motivic atlases. In values, $\pi^s_k$ marks a summand that the fixed point map splits off. Araki–Iriye index by $(p,q)$ with $s=p+q$ and $w=p$.
+As in Dugger–Isaksen: $S^{p,q}$ is the one-point compactification of $p-q$ copies of the trivial and $q$ copies of the sign representation, that is $S^{(p-q)+q\sigma}$. The unstable atlas lists $\pi^{C_2}_{a,b}(S^{p,q})$, the stable one the $RO(C_2)$-graded stems $\pi^{C_2}_{s,w}$, with the same grids as the motivic atlases. In values, $\pi^s_k$ marks a summand that the fixed point map splits off. A value that is $\pi^s_k$ alone is shown as the group of that stem; the drawer keeps the symbol. Araki–Iriye index by $(p,q)$ with $s=p+q$ and $w=p$.
 
 *Coweight*: $C_2$-equivariant sources (Guillou–Isaksen, for instance) call $s-w$ the coweight. It is the Milnor–Witt stem $m=s-w$ of the grids here; the atlas uses the word only as a synonym of $m$.
 
@@ -96,11 +96,13 @@ A cell whose only value is localized differently shows nothing in that view. Rat
 | dotted underline | unverified |
 | grey value | a vanishing given by a rule |
 | sh (top left) | the sheaf, shown in the sections view because no evaluation on the base is recorded |
-| ∧₂, ℚ, [1/p] (bottom left) | a localized value: 2-complete, rationalized, characteristic inverted; as a small second line under the integral value when the cell has both |
+| ∧₂, ℚ, [1/p] before a muted value | the cell has no integral value, only a localized one: 2-complete, rationalized (only in the ⊗ℚ view), characteristic inverted; it is not the group |
+| ∧₂, ℚ, [1/p] (small second line) | a localized value under the integral value, when the cell has both |
+| † before the status mark | the value holds only with more hypotheses on the base than the base shown gives (char ≠ 2, $k$ nonreal, …); the drawer names them |
 | view's mark in colour (bottom left) | in a coefficients view: computed by the atlas from the integral value |
 | ℤ, muted (bottom left) | in a coefficients view: the integral value, nothing computed |
 | ⚠ (top left) | a proved value differs from the one the atlas computes |
 | · | nothing here, but a map from another atlas lands on this cell |
 | hatched | nothing catalogued (click for details) |
-| ⚂ | a wild guess, shown only while the pointer is on its button: a value another atlas has there, as if the map were an isomorphism; not mathematics |
+| ⚂, "guess" | a wild guess, shown only while the pointer is on its button: a value another atlas has there, as if the map were an isomorphism; not mathematics |
 | frame | the selected cell; the atlas buttons open the corresponding cell |

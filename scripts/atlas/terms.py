@@ -795,3 +795,93 @@ def p_exponent(nf: NF, p: int) -> int:
         if q == 1:
             out = max(out, e)
     return out
+
+
+# ---- display form (UX review 2026-12-06) ---------------------------------------------------
+
+
+def _summands(t: Term) -> list[Term]:
+    """The summands of a value as a flat list (sums and powers unfolded, zeros dropped)."""
+    if isinstance(t, Zero):
+        return []
+    if isinstance(t, Sum):
+        return [q for p in t.parts for q in _summands(p)]
+    if isinstance(t, Pow):
+        return _summands(t.base) * t.k
+    if isinstance(t, Quot) and isinstance(t.base, Int) and isinstance(t.n, int):
+        n = abs(t.n)
+        return [] if n == 1 else [Int()] if n == 0 else [Quot(Int(), n)]
+    return [t]
+
+
+def _has_unknown(t: Term) -> bool:
+    if isinstance(t, Unknown):
+        return True
+    if isinstance(t, Sum):
+        return any(_has_unknown(p) for p in t.parts)
+    if isinstance(t, Ext):
+        return _has_unknown(t.sub) or _has_unknown(t.quot)
+    if isinstance(t, Quot | Pow | Compl):
+        return _has_unknown(t.base)
+    return False
+
+
+def _prime_of(q: int) -> int | None:
+    """p for q = p^e (e >= 1), else None."""
+    pp = prime_powers(q)
+    if len(pp) != 1:
+        return None
+    p = 2
+    while q % p:
+        p += 1
+    return p
+
+
+def _display_key(t: Term) -> tuple[int, ...] | None:
+    """Where a summand goes when every summand is elementary: Z, Q, then by prime (Z_p before the
+    Z/p^e, those from the largest exponent down, as Toda writes Z/8 + Z/2); None for any other
+    summand."""
+    if isinstance(t, Int):
+        return (0,)
+    if isinstance(t, Rat):
+        return (1,)
+    if isinstance(t, PAdic):
+        return (2, t.p, 0)
+    if isinstance(t, Quot) and isinstance(t.base, Int) and isinstance(t.n, int):
+        p = _prime_of(t.n)
+        return None if p is None else (2, p, 1, -t.n)
+    return None
+
+
+@deal.pre(lambda t, resolve=None: is_concrete(t))
+@deal.post(lambda r: is_concrete(r))
+@deal.safe
+def tidy(t: Term, resolve: Resolver | None = None) -> Term:
+    """The form a value is displayed in (UX review 2026-12-06): the same group, its summands
+    flattened, zeros dropped and equal summands merged into one power ((Z/2)^3 + (Z/2)^2 is
+    (Z/2)^5). When every summand is Z, Q, Z_p or Z/q with q a prime power, they are ordered Z, Q,
+    then by prime, each prime from the largest exponent down (Z/16 + Z/8 + Z/2 + Z/9 + Z/3 + ...);
+    otherwise each keeps the place of its first occurrence (Z/264 + Z/2 stays as written).
+    Extensions, completions and symbols are single summands, not looked into. A value that is a
+    bare cell symbol (`pi^s_3`) is first replaced by its cell's value where `resolve` gives one
+    without an unknown part; only the whole value, since in a sum a symbol may mark where its
+    summand comes from (the fixed points in the C2 atlases)."""
+    for _ in range(20):
+        if not (isinstance(t, Sym) and resolve is not None):
+            break
+        r = resolve(t)
+        if r is None or not is_concrete(r) or _has_unknown(r):
+            break
+        t = r
+    parts = _summands(t)
+    counts: dict[Term, int] = {}
+    for p in parts:
+        counts[p] = counts.get(p, 0) + 1
+    order = list(counts)
+    keys = {p: _display_key(p) for p in order}
+    if all(k is not None for k in keys.values()):
+        order.sort(key=lambda p: keys[p] or ())
+    out = tuple(p if counts[p] == 1 else Pow(p, counts[p]) for p in order)
+    if not out:
+        return Zero()
+    return out[0] if len(out) == 1 else Sum(out)

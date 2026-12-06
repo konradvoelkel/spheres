@@ -252,3 +252,60 @@ def test_rationals(atlas: Atlas) -> None:
     assert T.rationalize(T.normalize(T.parse("Z/24", voc), voc)) == T.NF()
     assert T.rationalize(T.normalize(T.parse("Z_2", voc), voc)) is None
     assert T.localize(n, 2) is None  # Q ⊗ Z_2 is not finitely generated
+
+
+# ---- the display form (UX review 2026-12-06) -------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "text,shown",
+    [
+        # stem 33: equal summands merge
+        ("(Z/2)^3 + (Z/2)^2", "(Z/2)^5"),
+        ("(Z/2)^3 + Z/2", "(Z/2)^4"),
+        # stem 23: summands sorted by prime, each from the largest exponent down
+        (
+            "Z/2 + Z/8 + Z/3 + Z/16 + Z/9 + Z/5 + Z/7 + Z/13",
+            "Z/16 + Z/8 + Z/2 + Z/9 + Z/3 + Z/5 + Z/7 + Z/13",
+        ),
+        ("Z/2 + Z/4", "Z/4 + Z/2"),
+        ("Z/4 + (Z/2)^2 + Z/2", "Z/4 + (Z/2)^3"),
+        ("Z/2 + Z/3 + Z/2", "(Z/2)^2 + Z/3"),
+        ("Z/3 + Z + Z_2", "Z + Z_2 + Z/3"),
+        # a cyclic summand of composite order keeps the order as written
+        ("Z/264 + Z/2", "Z/264 + Z/2"),
+        ("Z/24", "Z/24"),
+        ("0", "0"),
+        ("Z/2 + 0", "Z/2"),
+        ("pi^s_3 . ?", "pi^s_3 . ?"),
+    ],
+)
+def test_tidy_merges_and_sorts_summands(
+    atlas: Atlas, text: str, shown: str
+) -> None:
+    t = T.parse(text, atlas.voc)
+    out = T.tidy(t)
+    assert T.render_plain(out, atlas.voc) == shown
+    # the same group
+    assert T.compare(
+        T.normalize(t, atlas.voc), T.normalize(out, atlas.voc)
+    ) in (
+        "equal",
+        "open",
+    )
+
+
+def test_tidy_resolves_a_bare_cell_symbol(atlas: Atlas) -> None:
+    """Motivic stable over C, weight 0: pi^s_3 is shown as the classical stem Z/24 (UX review)."""
+    table = atlas.resolve(atlas.base_candidates())
+    res = cell_resolver(atlas, table, "C")
+    assert (
+        T.render_plain(T.tidy(T.parse("pi^s_3", atlas.voc), res), atlas.voc)
+        == "Z/24"
+    )
+    # an extension with an unknown part is not looked into
+    t = T.parse("pi^s_3 . ?", atlas.voc)
+    assert T.tidy(t, res) == t
+    # nor a symbol that is one summand of several (in the C2 atlases it marks the fixed-point summand)
+    t = T.parse("Z/2 + pi^s_3", atlas.voc)
+    assert T.tidy(t, res) == t
