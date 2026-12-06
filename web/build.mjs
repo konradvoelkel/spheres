@@ -362,13 +362,26 @@ function subnav(label, rows) {
       `<li><a class="lc" href="${href}"${fam ? ` data-family="${fam}"` : ""}><span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
 }
 const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
+// Preview images (og:image), drawn by web/og.mjs from a built site and committed: an atlas's pages get its
+// grid's corner, a section its card, every other page the default card.
+const OG_DIR = join(ROOT, "web/assets/og");
+const OG = new Set(existsSync(OG_DIR) ? readdirSync(OG_DIR).filter((f) => f.endsWith(".png")).map((f) => f.slice(0, -4)) : []);
+const OG_LOGO = "The logo of the Atlas of Spheres (a figure pushing a sphere up a staircase of books)";
+function ogImage(path) {
+  const seg = path.split("/")[1];
+  const a = atlasesByPath[seg];
+  if (a && OG.has(`atlas-${seg}`)) return [`atlas-${seg}`, `${plainLabel(a.label)}: a corner of the grid at low indices, as the Atlas of Spheres shows it`];
+  if (OG.has(`section-${seg}`)) return [`section-${seg}`, `${OG_LOGO} and the heading of the section`];
+  return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
+}
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "" }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
   const fullT = fullTitle ? title : `${title} · ${SITE}`;
   const robots = STAGING ? "noindex, nofollow" : noindex ? "noindex" : "";
-  pageMeta.set(path, { title: fullT, description, canonical, noindex });
+  const og = ogImage(path);
+  pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0] });
   pages.set(path, `<!doctype html>
 <html lang="en">
 <head>
@@ -380,14 +393,18 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<me
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}${og ? `<meta property="og:image" content="${ORIGIN}/assets/og/${og[0]}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(og[1])}">
+<meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 ${body.includes('class="katex"') ? KATEX_PRELOAD : ""}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 ${ld ? jsonLd(ld) : ""}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
-<a class="brand" href="/">${SITE}</a>
+<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </header>
 <main id="main"${narrow ? ' class="narrow"' : ""}>
@@ -1500,7 +1517,8 @@ for (const [path, text] of writeLater) {
 }
 pages.delete("/404/");
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
 cpSync(join(ROOT, "node_modules/katex/LICENSE"), join(OUT, "assets/katex/LICENSE.txt"));

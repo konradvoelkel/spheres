@@ -6,6 +6,11 @@ sections below follow it.
 
 ## M10 — Ready to show
 
+- [ ] Konrad: the logo (`web/assets/logo.svg`, drawn by `scripts/logo.py`) and the preview images (`web/assets/og/`).
+  Still to make: a raster rendering of the logo (Konrad: improved by a diffusion model, from the SVG), and from it
+  `apple-touch-icon.png` (180 px) and a square avatar for the repository.
+- [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
+  cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
 - [ ] Pages of sane size (as decided 2026-12-06): simple group values as plain HTML in KaTeX's font (10 of the
   15 MB), the grid data out of the HTML into one cacheable JSON per atlas, `/` loading the same JSON; no HTML
   page above 2 MB.
@@ -30,11 +35,19 @@ sections below follow it.
 
 ## M12 — Submissions
 
-- [ ] Konrad: moderators (suggested: Konrad alone), abuse limits (suggested: as they are) and the go-live test
-  draft (suggested: one, at go-live), questions 16, 19, 20.
-- [ ] Decide: `spheres.db` in a backup or not (votes and pending submissions exist only there; a backup would keep e-mail addresses longer than the six months the privacy notice promises).
-- [ ] Decide: split the site build out of the unit that holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a change in `service/publish.py` and the role.
-- [ ] Write path go-live on the staging site (SPEC §14; server TODO B57), in this order, each on Konrad's word: review the new privacy text and Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording); vault entries `spheres_mod_hash` and `spheres_anthropic_key`, `spheres_write: true`, `make site TAGS=spheres,web,restic`, the GitHub deploy key at the repository `spheres` (steps 3–4 in the server repo, `ansible/roles/spheres/README.md`); `site/deploy-app.sh` (dry run first); `DEPLOY_MODE=rebuild` in `site/deploy.local.env` and a rebuild request; one real "Draft with Claude" on a test submission (costs up to $1.50) and a check of `/mod/ledger`; then the Playwright smoke against the live origin, plus a manual submit and vote there.
+- [ ] Konrad: moderators (suggested: Konrad alone) and the go-live test draft (suggested: one, at go-live),
+  questions 16 and 20.
+- [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
+  and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then one real
+  "Draft with Claude" on Konrad's word (up to $1.50) and a check of `/mod/ledger`, then the Playwright smoke
+  against the live origin. Konrad: review the new privacy text and Impressum line (Claude API paragraph:
+  Anthropic's DPA/SCC wording).
+- [ ] The Anthropic API key is hAInrich2's for now; Konrad wants a separate key for spheres eventually (server
+  vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
+- [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
+  holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
+  change in `service/publish.py` and the role.
+- [ ] Before going public (M14): a new `/mod` password (the current one is for staging).
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 

@@ -69,6 +69,13 @@ uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.j
 npm ci --ignore-scripts && node web/build.mjs
 ```
 
+Logo and preview images: `scripts/logo.py` writes the three logo SVGs; after the site build, `web/og.mjs` redraws the
+committed preview images in `web/assets/og/` (`--check` fails when they are out of date, `check.sh` runs it):
+
+```bash
+uv run python scripts/logo.py && node web/og.mjs
+```
+
 ```bash
 uv run python scripts/sync_lean_stubs.py --check
 ```

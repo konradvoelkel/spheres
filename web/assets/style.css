@@ -48,6 +48,7 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: va
 @media (prefers-color-scheme: dark) { .staging { background: #3d3000; color: #fff3c4; } }
 header.site { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; padding: 0.9rem 1rem; border-bottom: 3px solid var(--brand); }
 header.site .brand { font-weight: 700; text-decoration: none; color: var(--ink); }
+header.site .brand img { vertical-align: -8px; margin-right: 0.45rem; }
 header.site nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.95rem; }
 header.site nav a { text-decoration: none; }
 header.site nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }

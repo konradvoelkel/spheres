@@ -1,0 +1,196 @@
+// Preview images (og:image, 1200×630) for the pages of the site, drawn by a browser from the built site in
+// dist/: for each atlas a corner of its grid at low indices, as the site shows it in the default view; for each
+// main section a card with its heading; a default card for the rest. The PNGs are committed in web/assets/og/
+// (the server has no browser); web/build.mjs copies them and links each page to its image.
+//
+//   node web/build.mjs && node web/og.mjs            # draw them all, write web/assets/og/
+//   node web/og.mjs --check                          # fail if a card would show something else (no drawing)
+//
+// --check compares what each card shows (the excerpt's text, the headings, the logo, this file) with
+// web/assets/og/manifest.json, so a change of a low-index cell, of a heading or of the logo is noticed.
+
+import { chromium } from "@playwright/test";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = join(ROOT, "dist");
+const OUTDIR = join(ROOT, "web/assets/og");
+const MANIFEST = join(OUTDIR, "manifest.json");
+const CHECK = process.argv.includes("--check");
+const W = 1200, H = 630;
+const ROWS = 5, COLS = 7;
+const HOST = "http://og.invalid";
+// The sections with a card of their own (the main navigation without the atlases).
+export const SECTIONS = ["maps", "open", "lean", "tools", "techniques", "tables", "notes", "dissent", "refs", "conventions", "contribute", "about", "news", "submissions", "votes"];
+
+const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json", ".png": "image/png" };
+const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
+
+if (!existsSync(join(DIST, "index.html"))) {
+  console.error("og.mjs: no dist/index.html; build the site first (node web/build.mjs)");
+  process.exit(2);
+}
+const logo = readFileSync(join(ROOT, "web/assets/logo.svg"), "utf8");
+const self = readFileSync(fileURLToPath(import.meta.url), "utf8");
+
+if (!CHECK) mkdirSync(OUTDIR, { recursive: true });
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: W, height: H }, colorScheme: "light", reducedMotion: "reduce" });
+// dist/ through the router: no server needed, nothing leaves the machine
+await ctx.route("**/*", (route) => {
+  const url = new URL(route.request().url());
+  if (url.origin !== HOST) return route.abort();
+  let file = join(DIST, decodeURIComponent(url.pathname));
+  if (url.pathname.endsWith("/")) file = join(file, "index.html");
+  if (!file.startsWith(DIST) || !existsSync(file)) return route.fulfill({ status: 404, body: "" });
+  return route.fulfill({ status: 200, contentType: TYPES[extname(file)] || "application/octet-stream", body: readFileSync(file) });
+});
+const page = await ctx.newPage();
+
+// The atlases, in the order of the site's switcher.
+await page.goto(`${HOST}/`);
+const atlases = await page.$$eval('nav[aria-label^="Atlases"] a.lc', (as) =>
+  [...new Set(as.map((a) => new URL(a.href).pathname.split("/")[1]).filter(Boolean))]);
+
+// The card: logo and name on the left, then the heading, then (for an atlas) the grid's corner.
+const CARD_CSS = `
+  html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; background: var(--bg); }
+  body > :not(#og) { display: none !important; }
+  #og { box-sizing: border-box; width: ${W}px; height: ${H}px; padding: 34px 48px 30px; display: flex; flex-direction: column; gap: 14px;
+        border-top: 14px solid var(--brand); font-family: inherit; color: var(--ink); }
+  #og header { display: flex; align-items: center; gap: 22px; }
+  #og header svg { height: 92px; width: auto; flex: none; }
+  #og .site { font-size: 26px; color: var(--brand); font-weight: 700; letter-spacing: .01em; }
+  #og h1 { font-size: 44px; margin: 2px 0 0; line-height: 1.15; }
+  #og .desc { font-size: 26px; color: var(--muted); line-height: 1.35; margin: 0; max-width: 1080px; }
+  #og .excerpt { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  #og .excerpt table.grid { transform-origin: center; }
+  #og .excerpt table.grid caption { display: none; }
+  #og .big { flex: 1; display: flex; align-items: center; gap: 48px; }
+  #og .big svg { height: 330px; width: auto; flex: none; }
+  #og footer { font-size: 22px; color: var(--muted); }
+`;
+
+async function card({ title, desc = "", excerpt = false, big = false }) {
+  return page.evaluate(({ css, logo, title, desc, excerpt, big, rows, cols }) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.append(style);
+    let shown = "";
+    let table = null;
+    if (excerpt) {
+      // the lowest rows and the first non-negative columns, as the grid lays them out
+      const src = document.querySelector("table#grid");
+      table = src.cloneNode(true);
+      table.removeAttribute("id");
+      const num = (th) => Number(th.textContent.trim().replace("−", "-"));
+      const head = [...table.tHead.rows[0].cells];
+      const body = [...table.tBodies[0].rows];
+      // a grid of one or two rows (the stable stems) shows more stems instead
+      const ncols = body.length <= 2 ? 2 * cols - 2 : cols;
+      const keepCols = new Set([0, ...head.map((th, i) => [i, num(th)]).filter(([i, v]) => i > 0 && v >= 0).sort((a, b) => a[1] - b[1]).slice(0, ncols).map(([i]) => i)]);
+      // of the windows of consecutive rows, the one with the most values, then the one nearest index 0
+      const sorted = body.map((tr) => [tr, num(tr.cells[0])]).filter(([, v]) => !Number.isNaN(v)).sort((a, b) => a[1] - b[1]);
+      const filled = ([tr]) => [...tr.cells].filter((c, i) => keepCols.has(i) && i > 0 && c.querySelector(".katex")).length;
+      // windows through the row nearest index 0 (the corner experts look for), then the fullest of them
+      const zero = sorted.reduce((b, r) => (Math.abs(r[1]) < Math.abs(b[1]) ? r : b), sorted[0]);
+      let best = null;
+      for (let s = 0; s + Math.min(rows, sorted.length) <= sorted.length; s++) {
+        const win = sorted.slice(s, s + rows);
+        if (!win.includes(zero)) continue;
+        const score = [win.reduce((n, r) => n + filled(r), 0), -win.reduce((n, [, v]) => n + Math.abs(v), 0)];
+        if (!best || score[0] > best.score[0] || (score[0] === best.score[0] && score[1] > best.score[1])) best = { win, score };
+      }
+      const keepRows = new Set(best.win.map(([tr]) => tr));
+      for (const tr of body) if (!keepRows.has(tr)) tr.remove();
+      for (const tr of [table.tHead.rows[0], ...table.tBodies[0].rows]) [...tr.cells].forEach((c, i) => keepCols.has(i) || c.remove());
+      table.querySelectorAll("[aria-pressed], .sel, .hl").forEach((e) => e.classList.remove("sel", "hl"));
+    }
+    const og = document.createElement("div");
+    og.id = "og";
+    const h = document.createElement("h1");
+    h.innerHTML = title;
+    const d = document.createElement("p");
+    d.className = "desc";
+    d.innerHTML = desc;
+    if (big) {
+      og.innerHTML = `<div class="big">${logo}<div><div class="site">Atlas of Spheres</div></div></div><footer>spheres.konradvoelkel.com</footer>`;
+      og.querySelector(".big > div").append(h, d);
+    } else {
+      og.innerHTML = `<header>${logo}<div><div class="site">Atlas of Spheres</div></div></header>`;
+      og.querySelector("header > div").append(h);
+      if (desc) og.append(d);
+      if (table) {
+        const box = document.createElement("div");
+        box.className = "excerpt";
+        box.append(table);
+        og.append(box);
+      }
+    }
+    document.body.append(og);
+    if (table) {
+      const fit = () => {
+        const box = table.parentElement.getBoundingClientRect();
+        const r = table.getBoundingClientRect();
+        return Math.min(box.width / r.width, box.height / r.height, 2.4);
+      };
+      // a wide row loses columns from the right until its formulas are large enough to read
+      let s = fit();
+      while (s < 1.5 && table.tHead.rows[0].cells.length > 6) {
+        for (const tr of table.rows) tr.lastElementChild.remove();
+        s = fit();
+      }
+      table.style.transform = `scale(${s})`;
+      shown = table.textContent.replace(/\s+/g, " ").trim();
+    }
+    return { shown, title: h.textContent, desc: d.textContent };
+  }, { css: CARD_CSS, logo, title, desc, excerpt, big, rows: ROWS, cols: COLS });
+}
+
+const jobs = [];
+for (const a of atlases) jobs.push({ name: `atlas-${a}`, path: `/${a}/`, excerpt: true });
+for (const s of SECTIONS) if (existsSync(join(DIST, s, "index.html"))) jobs.push({ name: `section-${s}`, path: `/${s}/` });
+jobs.push({ name: "default", path: "/", big: true });
+
+const manifest = {};
+for (const job of jobs) {
+  await page.goto(`${HOST}${job.path}`);
+  await page.evaluate(() => document.fonts.ready);
+  const h1 = await page.$eval("main h1", (e) => e.innerHTML);
+  let title = h1, desc;
+  if (job.excerpt) {
+    // the atlas's name as on its switcher button ("Motivic, unstable"); the page heading when it says more
+    title = await page.$eval('nav[aria-label^="Atlases"] a.lc[aria-current]', (a) => [...a.children].map((s) => s.textContent.trim()).filter(Boolean).join(", "));
+    // "S^{3,2} in Motivic, unstable": the sphere alone below the atlas's name
+    desc = await page.$eval("main h1", (e) => (/ in /.test(e.textContent) && e.querySelector(".katex")?.outerHTML) || "");
+  } else if (job.name === "default") {
+    title = "Homotopy groups of spheres";
+    desc = "Homotopy groups of spheres in eight homotopy theories, joined by the maps between them, each value with its source.";
+  } else desc = await page.$eval('meta[name="description"]', (m) => m.content);
+  const shown = await card({ title, desc, excerpt: job.excerpt, big: !job.excerpt });
+  manifest[job.name] = { path: job.path, inputs: sha(JSON.stringify(shown) + logo + self) };
+  if (!CHECK) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: join(OUTDIR, `${job.name}.png`), clip: { x: 0, y: 0, width: W, height: H } });
+  }
+}
+await browser.close();
+
+const text = JSON.stringify(manifest, null, 1) + "\n";
+if (CHECK) {
+  const old = existsSync(MANIFEST) ? readFileSync(MANIFEST, "utf8") : "";
+  const want = JSON.parse(old || "{}");
+  const stale = Object.keys({ ...want, ...manifest }).filter((k) => want[k]?.inputs !== manifest[k]?.inputs);
+  if (stale.length) {
+    console.error(`og.mjs: preview images out of date: ${stale.join(", ")}; run node web/og.mjs and commit web/assets/og/`);
+    process.exit(1);
+  }
+  console.log(`og.mjs --check: ${Object.keys(manifest).length} preview images up to date`);
+} else {
+  for (const f of readdirSync(OUTDIR)) if (f.endsWith(".png") && !manifest[f.slice(0, -4)]) rmSync(join(OUTDIR, f));
+  writeFileSync(MANIFEST, text);
+  console.log(`og.mjs: ${Object.keys(manifest).length} preview images in web/assets/og/`);
+}

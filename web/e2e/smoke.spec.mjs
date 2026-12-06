@@ -182,6 +182,25 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   expect(xml).not.toContain("/contribute/</loc>");
 });
 
+test("preview images: every page links one, 1200×630, an atlas's pages the corner of its grid", async ({ request }) => {
+  const og = (html) => new URL(html.match(/<meta property="og:image" content="([^"]*)"/)[1]).pathname;
+  const locs = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const seen = new Map();
+  for (const path of locs) {
+    const html = await (await request.get(path)).text();
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    seen.set(path, og(html));
+  }
+  for (const img of new Set(seen.values())) {
+    const png = await (await request.get(img)).body();
+    expect(png.subarray(1, 4).toString()).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  }
+  expect(seen.get("/motivic-unstable/e/pi_1_0_of_s_2_1/")).toBe("/assets/og/atlas-motivic-unstable.png");
+  expect(seen.get("/refs/")).toBe("/assets/og/section-refs.png");
+  expect(seen.get("/")).toBe("/assets/og/default.png");
+});
+
 test("drawer: value and source, then the other atlases grouped by atlas, then statement and notes, collapsed", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-stable/#cell=_.3");

@@ -2,6 +2,12 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- A logo (Konrad's idea): Sisyphus pushing a wireframe sphere up a staircase from old to new (leather tomes, cloth
+  books, a stack of tablets on top), drawn by `scripts/logo.py` in three sizes (`logo.svg`, `logo-mark.svg` without the figure, `favicon.svg`); the mark stands in the header.
+- Preview images for every page (`og:image`, 1200×630, `twitter:card`): each atlas's pages show a corner of its grid at
+  low indices as the site draws it, each main section a card with its heading, the rest a default card. `web/og.mjs`
+  draws them with Playwright from the built site; they are committed in `web/assets/og/` (the server has no
+  browser), and `check.sh` fails when a card would show something else (`node web/og.mjs --check`).
 - Write path decisions (Konrad, M12): abuse limits as they are; `spheres.db` is backed up (restic, at most six
   months; the privacy page says so in a new section "Backups"); splitting the site build from the deploy key comes later.
 - The resolver ranks an open item that gives only "?" (with bounds or without) after every candidate with a value:

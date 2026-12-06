@@ -31,5 +31,7 @@ fi
 npm test
 # The site with the write path, as the end-to-end tests need it; no compressed siblings (no test reads them).
 PRECOMPRESS=0 site/build.sh
+# the committed preview images still show what this build would draw (web/og.mjs)
+node web/og.mjs --check
 npx playwright test
 echo "check.sh: all green"

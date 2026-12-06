@@ -34,7 +34,7 @@ Every change runs the whole check before it is published. Rough times on a 16-th
 | Python: expanding families, rules and the maps into the cells of the site | about 1 min | ~20 % |
 | Lean: compiling the statements against mathlib, and the audit of their axioms | about 10 s (plus a one-time download of mathlib's compiled library, several GB) | ~3 % |
 | JavaScript: rendering the {{atlases}} atlases and every page, unit tests | about 10 s | ~3 % |
-| a browser clicking through the site (22 scenarios) | about 35 s | ~12 % |
+| a browser clicking through the site (23 scenarios) | about 35 s | ~12 % |
 
 So most of the time is spent in Python, checking the data against itself; Lean is fast because every proof is still `sorry`.
 
