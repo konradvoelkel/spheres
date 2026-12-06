@@ -1531,9 +1531,11 @@ const textVars = {
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
-  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
+  // over the same collections as counts.by_verification (map rules included)
+  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
   expert: B.counts.by_verification.expert_reviewed || 0,
 };
+textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
 // their own; they do not nest.
