@@ -1,64 +1,82 @@
-# Status (2026-12-05)
+# Status
+
+What exists, what is checked, what is not. The numbers below are generated from `data/atlas.yaml` by
+`scripts/status_numbers.py` (`tests/test_status_numbers.py` fails when they are stale). What happened when is
+in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
+
+## The data in numbers
+
+<!-- status-numbers:begin -->
+| What | Count |
+|---|---|
+| Atlases | 8: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale |
+| Entries | 78 (proved 60, open_unknown 18) |
+| Families | 95 |
+| Tables | 39, with 1674 values |
+| Rules | 20 |
+| Maps | 16 |
+| Map rules | 34 |
+| References | 161 (3 not yet seen) |
+| Techniques | 28 |
+| Notes | 37 (interpretation 14, numerology 13, beyond 10) |
+| Problems | 18 (proved 8, partly 6, open 3, refuted 1) |
+| Errata | 19 (resolved 15, open 4) |
+| Efforts | 114 (formalization 92, tool 22; 41 partly unconfirmed) |
+| Formalization targets | 18 |
+| Lean statements | 731 generated, 161 items skipped (localized 83, open 54, base 11, symbol 6, expression 3, qualifier 2, direct_sum 1, exponent 1) |
+
+Verification levels (`verification.level`, docs/VERIFICATION.md):
+
+| Section | `citation_checked` | `expert_reviewed` | `unverified` |
+|---|---:|---:|---:|
+| Entries | 77 | 0 | 1 |
+| Families | 93 | 0 | 2 |
+| Tables | 38 | 0 | 1 |
+| Rules | 20 | 0 | 0 |
+| Map rules | 34 | 0 | 0 |
+| Maps | 9 | 0 | 7 |
+| Notes | 36 | 0 | 1 |
+| Problems | 18 | 0 | 0 |
+| Errata | 19 | 0 | 0 |
+<!-- status-numbers:end -->
 
 ## What exists
 
-| Part | State | Checked by |
+| Part | What it is | Checked by |
 |---|---|---|
-| `SPEC.md` v0.3 | family of atlases (§13), decisions of 2026-12-04 | Konrad's answers |
-| `schema/atlas.schema.json` | schema 2: atlases, maps, map rules, tables | `tests/test_codes.py` (E001) |
-| `scripts/validate_atlas.py` | 61 finding codes with file:line; cross-atlas check W065 (isomorphisms and ℓ-completion); values compared as terms (W063, W065, W066, W067); localized values (SPEC §13.11: `localization` on items and bases, E034, E035, W068; ranked below integral values, no Lean, marked ∧₂ / [1/p] in the grid; no data uses it yet); builds the typed domain after a clean run | one mutation per code; real atlas clean with `--strict` |
-| `scripts/atlas/terms.py`, `domain.py` | values as terms (SPEC §15.2), the typed domain (§15.3), `deal` contracts on the core (§15.4); ruff and mypy `strict` on every Python file | `tests/test_terms.py` (33), `tests/test_contracts.py` (30, Hypothesis), `tests/test_domain.py` (11); every atlas value parses and round-trips |
-| `data/atlas.yaml` | 8 atlases (display windows widened 2026-12-04; the η-periodic atlas since 2026-12-05, SPEC §13.16; 8170 cells in the bundle), 15 maps (6 citation-checked), 8 map rules, 19 entries, 20 families, 8 rules, 4 tables (380 values), 23 references, 15 techniques with summaries, 29 notes (11 numerology, 12 interpretation, 6 beyond the atlas; `/notes/` in three sections, oldest discovery first) | 58 of 59 results, the 15 technique summaries and 6 of 7 notes `citation_checked` (E046 keeps quotations short); maps partly `unverified` with notes; log in `docs/VERIFICATION.md` |
-| `errata` (SPEC §13.14) | mistakes in the literature: misprints, errors, disagreements, wrong citations, each with sources at locators, cells, resolution (open/resolved) and the atlas's choice; validator E048; `apply_contribution` adds/replaces them; page `/dissent/` ("Dissent"), a line in the cell drawer, "Dissent here" on `/refs/`; 1 erratum (Asok–Wickelgren–Williams, Conjecture 5.2.10) | `tests/test_errata.py`, `tests/test_codes.py` (E048); Playwright smoke test written, not yet run |
-| `scripts/build_browser_data.py` | per-atlas pages and cells, links between atlases, transport, open cells | Python goldens |
-| `web/` | 160 static pages: home (opens on the classical unstable explorer), 7 atlas explorers with the console (atlas, base, show; hover previews; hover-only wild guesses; a selected cell carried to the corresponding cell of another atlas; folds to one line on a phone), a sphere selector next to the heading of paged atlases, a drawer grouped by atlas with collapsed notes, entry/family/table/rule pages, maps, open problems (with the wild guess beside each open cell), Lean roadmap, a subnavigation on `/open/`, `/lean/`, `/notes/`, `/dissent/` (SPEC §13.22), contribute, submissions, vote lists; vote buttons and Add information | Node unit tests (14), Playwright smoke (16, incl. console previews and guesses, the selection across atlases, bases on cross-atlas links, search metadata, drawer order, sphere selector, phone width; the subnavigation and the guesses on `/open/`, 2026-12-06), link/script/escape and search-metadata checks in the build (titles, descriptions, canonicals, sitemap, JSON-LD); looked at in light, dark and phone width |
-| `service/` | write path (SPEC §14): public API, moderation with Claude drafts, publisher, dev runner | `tests/test_service.py` (25, fake Claude, temp git remotes, thread cap, IPv6 /64, migrations, mod on a socket file, requirements equal to `uv.lock`), Caddy 2 in a container in front of `service.mod --socket` (401/200/403, 2026-12-04), Playwright write-path tests (2, incl. storage before the first vote) against `service.dev` |
-| `scripts/lit.py`, `research/literature/` | literature campaign: crawl, triage, read (subagent `literature-reader`), mechanical checks, proposals; `sync-leads` holds back papers handled via `leads/leads.yaml` and writes their `campaign_state`, `next` skips papers already in the atlas or a queue package; `backup DEST` snapshots the campaign data at session end; data local and gitignored | `tests/test_lit.py` (27, offline; works without arXiv read from a local PDF with `start --pdf`; one-off HTTP errors retried, unavailable papers rechecked after 24 h; leads matched by arXiv id or title and year, leads.yaml round-trips unchanged; backup snapshots with zstd or gzip, pruned to the newest N); seeds crawled 2026-12-04; pilot: one paper read by the Sonnet reader; its two proposed values verified at the PDF and applied (`motivic_stable_pi_6_4`, `motivic_stable_pi_3_1`, plus `_c` at C); its range and map findings not yet drafted |
-| `efforts`, `formalization_targets` (SPEC §13.17) | 73 formalizations and 22 computational tools, checked against their sources on 2026-12-05 (34 partly unconfirmed); 15 targets for autoformalization; on `/lean/` (three new sections, `/lean/targets.json`) and `/tools/` | `tests/test_efforts.py` (3), `tests/test_codes.py` (E090); looked at in the preview |
-| `scripts/frontier.py` | the unknown cells ranked for a literature search (6859 on 2026-12-05, 447 derivable by an isomorphism); searches recorded locally (`research/literature/frontier-searches.yaml`) | `tests/test_frontier.py` (2) |
-| `scripts/apply_contribution.py` | apply a contribution to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
-| `lean/` | Core placeholders per atlas kind; 701 generated statements (2026-12-05, with the η-periodic atlas; 128 items skipped with a reason; the counts below are of 2026-12-04) for entries, table cells, families, rules and map rules in all atlases (300 on mathlib notions only, the classical unstable ones; 17 items skipped with a reason); mathlib `v4.36.0`; shown on `/lean/` and every item page from `build/lean.json` (`scripts/atlas/lean_report.py`, SPEC §5.5) | `lake build`; axiom audit 2026-12-04 (all `sorry`; the placeholders `lean_report` computes agree with it on all 441 audited statements); `tests/test_lean_sync.py` (10), `tests/test_lean_render.py` (35), `tests/test_lean_report.py` (13), `web/test/lean.test.mjs` (6) |
-| `site/deploy-app.sh` | delivers the service code and its dependencies, restarts the three units | dry run against an unreachable host only; never run against the server |
-| deploy | live as staging at spheres.konradvoelkel.com since 2026-12-04; `1c806ad` since 2026-12-06 00:00: Déglise–Fasel–Khan–Jin (the first rationalized stems, over Spec ℤ and over fields) and Asok–Doran–Fasel (the problem on smooth models of motivic spheres); `fd1cd36` since 2026-12-05 22:21: Gheorghe–Isaksen and Gheorghe–Isaksen–Krause–Ricka (the τ-local Betti rule over ℂ, motivic stable window to m = 64) and plain-text τ, η in titles; `9886585` since 21:11: the modelling extensions (`1beed6d`: completed map rules, rationalized values, direct sums, unnamed exponent bounds, `p_adic_field`) and nine literature packages (Barratt–Jones–Mahowald, Adams J(X) I and III, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky's open problems, Morel's finite-generation conjecture, Araki–Iriye, Bredon); `ff47023` since 18:52: the formalization registers (formal-conjectures, Annals Challenge, Tau Ceti, Palomar) and four literature packages (Milnor–Moore, Mimura–Toda, Carrick–Davies, Bobkova–Quigley); `4950b01` since 13:45: seven literature packages (Ormsby–Röndigs, Culver–Quigley, Asok–Fasel twice, Asok–Fasel–Hopkins, Quigley, Ananyevskiy–Elmanto–Röndigs–Yakerson) on top of `62304d8` (13:25: `lit.py start --pdf`, `scripts/frontier.py`, the efforts register and `/tools/`); `faca618` since 12:05: the η-periodic atlas (`a26ef0b`, 11:38) and four literature packages (Hornbostel, Clausen, Ivanov–Mikhailov–Wu, Brunerie), before that `c1d91cf` (the literature backlog of 2026-12-04/05 in batches of ten, wider windows, Dissent, the coefficients view), built without the write path (`SPHERES_WRITE=0`) | live smoke after every batch, last 2026-12-06 after `1c806ad`: 18 passed, the 2 write-path tests skip on a live origin; `lake build` (5682 jobs) before each push |
-| server | role `spheres` with the write path applied (server `a648f05`, `6ac327b`), switch `spheres_write` off: `make site` changed nothing | `make check`, `make dry`/`make site TAGS=spheres` changed=0 |
+| `SPEC.md` v0.3 | the specification: conventions (§1), data model (§2), the family of atlases (§13), write path (§14), contracts and Lean (§15) | Konrad's decisions, dated in the text |
+| `data/atlas.yaml`, `schema/atlas.schema.json` | the single source of truth, schema 2 | the validator; `scripts/fmt_atlas.py --check` |
+| `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
+| `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
+| `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer; selection carried across atlases; hover-only wild guesses), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/notes/`, `/dissent/`, `/refs/`, text pages; with the write path also `/contribute/`, `/submissions/`, `/votes/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD); looked at in light, dark and phone width |
+| `lean/` | `Core.lean` placeholders per atlas kind and one generated statement per item or table cell that can be stated, every proof `sorry`; mathlib pinned | `lake build`; `scripts/sync_lean_stubs.py --check`; the axiom audit (`--status-from-lean`); `tests/test_lean_*.py` |
+| `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/` | `tests/test_efforts.py`, E090 |
+| `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
+| `scripts/lit.py`, `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
+| `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
+| `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
+| `site/` | build, quick check, deploy of the static tree (`DEPLOY_MODE=files`), delivery of the service code (`deploy-app.sh`) | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
 
-## Schema features for the literature lanes (2026-12-04; in use since the backlog of 2026-12-05)
+## What is live
 
-- Exponent rules (`kind: exponent`, SPEC §2.4.1): E069 against entries, tables and families; drawer and rule page; no Lean; expressions gain `//` and `adams_m`, `landweber_b`. Checked by `tests/test_exponent.py`, a scratch build with Selick and Cohen–Moore–Neisendorfer rules (the Toda tables satisfy both).
-- Status `announced` (SPEC §2.2.1): between proved and conditional; may stand beside a proved value on its cell (W043 if they differ), which the resolver prefers; `✓*`, badge, legend, filter, contribution form, conventions. Checked by `tests/test_announced.py`.
-- Templated bounds for families (SPEC §2.3.1): `@{expr}` in `value.bounds`, filled per cell, in the drawer ("Known"), on family and table pages. Checked by `tests/test_family_bounds.py` and a scratch build with an Adams image-of-J family.
-- Map-rule properties `nonzero` and `image_in: {multiple}` (SPEC §13.12): E085, W086, E050; `/maps/`, drawer, Lean (`≠ 0`, `(n : ℤ) • y`; no data uses them, three sample statements on the real placeholders type-check with `lake env lean`, 2026-12-04). Checked by `tests/test_map_constraints.py`.
-- Both values in a cell (SPEC §13.11, 2026-12-04): the bundle keeps every value of a cell and base (`others`, `model.ranked`); a localized value shows as a small second line under the integral one, the drawer lists all ("All values here"). Checked by `tests/test_localization.py`, `web/test/grid.test.mjs` and a scratch build with a 2-complete table; no data uses it yet.
-- Coefficients view (SPEC §13.15, 2026-12-04): console row ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char] with a prime, in the URL; proved / computed by the atlas / integral with the reason; ⚠ on disagreement; base `characteristic`, W068 for inverted characteristics, E034 for a bad characteristic. Checked by `tests/test_coefficients.py`, `web/test/coef.test.mjs` (both on `tests/fixtures/coefficients.json`) and a headless look at a scratch build (C₂ stable at ∧₂, ℚ, ℤ₍₃₎, ∧₃; motivic stable over 𝔽q at [1/char]); a Playwright smoke test (`coefficients: …`), run against `service.dev` on another port with `SMOKE_BASE_URL` (17 passed, the 2 write-path tests skipped that way; the Lean roadmap test times out there, as it does on the commit before).
-- Families against localized values (SPEC §13.11): E062 and W063 only for equal localizations, otherwise W068 after localizing; an open integral family against a 5-primary 0 is clean (A-31's stem 116 may now be entered). Checked by `tests/test_localization.py` (9 cases).
-- Problems without a cell (`problems`, SPEC §13.13): status open/proved/refuted/partly, dated history with located sources, `about` atlases or cells; E014, E020, E023, E025, E045, E046, W087; on `/open/`, in the drawer of the cells named, under "Cited by" on `/refs/`; contributions may add them. Not in the typed domain (`domain.py`) yet. Checked by `tests/test_problems.py` and a scratch build.
-- Citation roles (`role`, `second_hand`) and a table cell's own `citations` (SPEC §13.10): E088, E089, E014; drawer, table page, citation lists, `/refs/`. The Toda tables do not use them yet. Checked by `tests/test_cell_citations.py`.
-- Sources not yet seen (`not_seen`, SPEC §13.10): 8 references at first, 3 left (Oda 1979, Tangora 1970, Smith 1970) after Konrad found copies of the others on 2026-12-06; E091; a section and badges on `/refs/`. Checked by `tests/test_codes.py` and the Playwright test `references: …`.
-- Lean polish: placeholder doc strings on `/lean/` render their notation with KaTeX (names stay code); repeated or weaker lower bounds dropped from the hypotheses (`(h : n ≥ 1) (h1 : 1 ≤ n)` → one); map-rule doc strings carry the rule's title. 17 statements regenerated; `lake build` passes (2026-12-04, worktree). Checked by `tests/test_lean_render.py`, `web/test/lean.test.mjs`.
-- Modelling of 2026-12-05 (evening), approved by Konrad: one core `coefficients.localize_nf` brings an integral value
-  to a completion, an inverted characteristic or a rationalization, shared by W068, transport and direct sums (it also
-  fixes `iso_candidates`, which relabelled an integral value as localized without localizing it). Rationalized values
-  (`{kind: rationalization}`, atom `Q`, E036, E037; ℚ mark; proved values in the ⊗ℚ view; SPEC §13.20; first data: the DFJK families
-  `dfjk_rational_stems_spec_z`, `dfjk_rational_stems_fields`). Map rules and implications after completion (`localization` on them, E081; values carried completed, W065
-  compares completed values; SPEC §13.19): `dugger_isaksen_iso`, `dugger_isaksen_inj` and the implication of
-  `motivic_stable_pi_3_2` migrated, the BGI rules keep their qualifier. Direct-sum rules (`kind: direct_sum`, origin
-  `rule_sum`, W065/W066 against the cells, SPEC §2.4.2): `hopf_splitting_s4_s8` agrees with all 33 cells it can check
-  and fills 12 cells $\pi_i(S^8)$, $33\le i\le49$, 3-completed. Exponent rules with an unnamed bound (E056, SPEC
-  §2.4.1): the note `uniform_torsion_bound_motivic_stems` became the rule `aery_uniform_torsion_bound`. Base
-  `p_adic_field` on the motivic stable atlas with requirement `residue_char_odd` (SPEC §13.18; it takes 80 cell values
-  of the characteristic-0 items, no value of its own). ABH: `abh_first_stem_punctured` and `abh_first_stem_s3`
-  restricted to $r\geq d-3$; 15 cells lost their only value (open now on the four bases of characteristic 0), 4 more now
-  show only the Asok–Wickelgren–Williams conjecture. Checked by `tests/test_direct_sum.py` (10), new cases in
-  `tests/test_localization.py`, `test_exponent.py`, `test_terms.py`, `test_coefficients.py`, `test_domain.py`,
-  `test_atlas.py`, `test_codes.py` (E036, E037, E056, E081) and `web/test/coef.test.mjs`; Lean skip categories
-  `direct_sum` and `localized` (map rules); `./check.sh` green.
-- SPEC §13.11 says over which fields the motivic Adams completion is the 2-completion (Hu–Kriz–Ormsby, in the atlas since 2026-12-05 as `HuKrizOrmsby2011`); text only, no `eta` flag.
+The static site at `spheres.konradvoelkel.com` is staging (`noindex`). It is built without the write path
+(`SPHERES_WRITE=0`): no vote buttons, no "Add information", no `/api`. The server role has the write path, behind a
+switch that is off.
 
-## Not done / not checked
+## What is checked
 
-- The write path is not live: the server role has it, but the switch is off (vault entries, deploy key and the switch are Konrad's); `site/deploy-app.sh` has never run against the server; no real Claude API call has been made (only the fake client); the new privacy text awaits Konrad's review.
+- Every item at `citation_checked` was read at its locator; `docs/VERIFICATION.md` records what was read. The table
+  above gives the counts per section; `expert_reviewed` is Konrad's and not yet set anywhere.
+- Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
+- The Lean statements type-check against the placeholders. None is proved: every proof is `sorry`.
 
+## What is not
+
+- The write path is not live: `site/deploy-app.sh` has never run against the server, no real Claude API call has been
+  made (only the fake client), and the privacy text for the write path awaits Konrad's review.
+- The items left `unverified` (table above) say why in their `verification.note`; several maps are among them.
 - The $C_2$-unstable atlas has structure and links but no sourced values of its own. The étale atlas is filled by
-  ℓ-completion of the classical values (map rule `bousfield_kan_completion`, family `etale_s1_aspherical`); Galois weights
-  over finite fields are not modelled.
-- See `TODO.md`.
+  ℓ-completion of the classical values; Galois weights over finite fields are not modelled.
+- Problems (`problems`) are not in the typed domain (`scripts/atlas/domain.py`) yet.
+- Computed values in the coefficients view and on completed bases are display only: no statement, no transport, no
+  Lean.

@@ -1,8 +1,13 @@
-# Unstable Motivic Homotopy Atlas — Specification v0.2
+# Atlas of Spheres — Specification v0.3
 
-Draft of 2026-12-04, expanding the v0.1 brief (repository layout, YAML + JSON Schema,
-Lean stubs, static browser). Staging target: **https://spheres.konradvoelkel.com**
-(`noindex`, banner, `robots.txt` disallows everything until publication is decided).
+Repository `spheres` (named `motivic-sphere-atlas` until 2026-12-05). This text began on 2026-12-04 as
+v0.2 of the "Unstable Motivic Homotopy Atlas", expanding the v0.1 brief (repository layout, YAML + JSON
+Schema, Lean stubs, static browser). v0.3 (§13, the same day) widened it to a family of atlases; later
+sections are dated. Where an early passage no longer holds, it says "replaced on <date> by …" and points
+to the section that holds now. Section numbers are stable: other files cite them.
+
+Staging target: **https://spheres.konradvoelkel.com** (`noindex`, banner, `robots.txt` disallows
+everything until publication is decided).
 
 Markers used below: **⚠ verify** = a mathematical claim or locator that must be checked
 against the primary source before any entry carrying it may leave `verification: unverified`.
@@ -17,12 +22,17 @@ unstable $\mathbb{A}^1$-homotopy sheaves and groups $\pi_{a,b}(S^{p,q})$ of moti
 over various bases: the value (or the best known bounds or extension), the hypotheses, the
 literature with theorem-level locators, the techniques used, and what each result says
 downstream about classical, real, $C_2$-equivariant and stable homotopy groups.
+Since v0.3 (§13) the same holds for every atlas of the family (motivic, $\eta$-periodic,
+classical, $C_2$-equivariant, étale; unstable and stable), each first-class.
 
 **Non-goals.**
 - Not a computation engine: no spectral sequence solver, no automatic derivation beyond a
   small, explicit set of declared rules (§2.4).
-- Not a reproduction of stable charts. Stable results enter only where they say something
-  about unstable groups (stable range) or as the target of the stabilization implication.
+- Not a reproduction of stable charts. v0.2 let stable results enter only where they say
+  something about unstable groups; replaced on 2026-12-04 by §13: the stable atlases are
+  first-class and hold groups taken from published tables and theorems (the classical stable
+  window reaches stem 126). The atlas records groups with sources at locators, not Adams charts;
+  where a group is read off a published chart, the item's sketch says how.
 - The Lean track does not formalize $\mathbb{A}^1$-homotopy theory. It is a *statement
   registry* plus a *roadmap of missing mathlib notions* (§5). Nothing in the atlas may claim
   "proved in Lean" while a statement depends on placeholder axioms.
@@ -36,7 +46,11 @@ them, and a change of convention bumps it and requires a migration script.
 
 ### 1.1 Spheres
 
-$$S^{p,q} := S^{p-q}_s \wedge \mathbb{G}_m^{\wedge q}, \qquad s := p-q \ (\text{simplicial degree}),\quad w := q \ (\text{weight}).$$
+$$S^{p,q} := S^{p-q}_s \wedge \mathbb{G}_m^{\wedge q}, \qquad p-q \ (\text{simplicial degree}),\quad w := q \ (\text{weight}).$$
+
+v0.2 wrote $s := p-q$ for the simplicial degree. Since v0.3 the letter $s$ means only the
+topological degree (the stem) of the stable groups $\pi_{s,w}(\mathbb{1})$ and $\pi^{C_2}_{s,w}$ (§13.1);
+the simplicial degree is written $p-q$.
 
 So $S^{1,0} = S^1_s$, $S^{1,1} = \mathbb{G}_m$, $S^{2,1} \simeq \mathbb{P}^1 \simeq \mathbb{A}^1/\mathbb{G}_m$,
 $\mathbb{A}^n\smallsetminus 0 \simeq S^{2n-1,n}$.
@@ -116,18 +130,27 @@ CI fails on unformatted input.
 
 ### 2.1 Top level
 
+Schema 1 (a top-level `display`, `realizations`, `external_targets`) was replaced on 2026-12-04
+by schema 2 (§13.5). The top level now:
+
 ```yaml
-schema_version: 1
-conventions_version: 1
-title: Unstable Motivic Homotopy Atlas
-license: {data: CC-BY-4.0, code: MIT}      # [Q4]
-display: {p_max: 10, q_max: 6}             # window in which families are expanded
-vocabularies: {bases, requirements, techniques, technique_categories, realizations, sheaves}
-references: [...]
+schema_version: 2
+conventions_version: 2
+title: Atlas of Spheres
+license: {data: CC-BY-4.0, code: MIT}
+atlases: [...]        # id, label, kind, path, bases, display window, default sphere (§13.1, §13.5)
+vocabularies: {bases, requirements, technique_categories, techniques, maps, sheaves, symbols}
+references: [...]     # §2.6
 rules: [...]          # derived-cell rules, §2.4
+map_rules: [...]      # what a map does on a region, §13.5, §13.12, §13.19
 families: [...]       # parameterized entries, §2.3
+tables: [...]         # values taken over from a published table, §13.5, §13.10
 entries: [...]        # individual entries, §2.2
-external_targets: [...]  # classical / C2 / stable groups referenced by implications, §2.5
+notes: [...]          # §13.7
+problems: [...]       # §13.13
+errata: [...]         # §13.14
+efforts: [...]        # formalizations and tools, §13.17
+formalization_targets: [...]  # §13.17
 ```
 
 ### 2.2 Entry
@@ -362,6 +385,11 @@ $n=4,8$).
 
 ### 2.5 Realizations, implications, external targets
 
+Replaced on 2026-12-04 by the maps between atlases (§13.2, §13.5): realizations are entries of
+`vocabularies.maps`, implications link two cells of two atlases, and `external_targets` are gone
+(their values are entries and tables of the classical and stable atlases). The table below still
+gives the index transformations; `scripts/atlas/kinds.py` holds them for every map.
+
 The image of a cell under each realization is **computed**, not typed:
 
 | realization | applies when base has | $S^{p,q}\mapsto$ | $\pi_{a,b}(S^{p,q}) \to$ |
@@ -393,8 +421,8 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
 1. **Schema** (`schema/atlas.schema.json`, Draft 2020-12): required keys, enums
    (`status`, `role`, `lean.status`, `level`, `group_kind`, `regime`, `verification.level`,
    `implications[*].map`), id pattern, no unknown keys (`additionalProperties: false`).
-2. **Referential integrity**: bases, requirements, techniques, references, realizations,
-   `conditional_on`, `derived_from`, `supersedes`, `external_targets` all resolve;
+2. **Referential integrity**: bases, requirements, techniques, references, maps (schema 1:
+   realizations and `external_targets`), `conditional_on`, `derived_from`, `supersedes` all resolve;
    `conditional_on` and `derived_from` graphs are acyclic; ids unique across entries,
    families and rules.
 3. **Index sanity**: unstable ⇒ $p\ge q\ge 0$, $a\ge b\ge 0$ (**error**); `group_kind`
@@ -409,8 +437,8 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
    checks its sides and its resolution.
 5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
    specialization edges respect requirements; no duplicate cells.
-6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.Unstable.`,
-   file path matches the target sphere unless overridden.
+6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.<Atlas>.`
+   (`MotivicAtlas.Unstable.` for the motivic unstable atlas), file path as in §5.2 unless overridden.
 7. **LaTeX**: every `latex`, `statement`, `sketch` renders under KaTeX `strict: "error"` with
    the shared macro set (done by the Node build, wired into the same CI job).
 8. **Formatting**: `fmt_atlas.py --check` is clean.
@@ -464,7 +492,9 @@ the audit enforces that.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
-- **File mapping**: `lean/MotivicAtlas/Unstable/S_<p>_<q>.lean`, or `lean.file`.
+- **File mapping**: `lean/MotivicAtlas/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
+  schema 2 one folder per atlas (`ClassicalUnstable/`, `MotivicStable/`, `EtaPeriodic/`, …) with
+  `Entries.lean`, `Tables.lean`, `Families.lean`, `Rules.lean`, and the map rules in `Maps.lean`; or `lean.file`.
 - **Marker blocks** with an ownership split:
   ```lean
   -- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:<hash of the generated docstring and statement>
@@ -536,19 +566,27 @@ little gain here.
 
 ### 6.2 Pages
 
+The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<id>/` and
+`/projection/`; replaced on 2026-12-04 by the per-atlas addresses of §13.5. Now:
+
 | path | content |
 |---|---|
-| `/` | grid explorer for one target sphere at a time (default $S^{3,2}\simeq\mathbb{A}^2\smallsetminus0$) |
-| `/s/<p>-<q>/` | static grid page per target sphere (no-JS fallback, linkable) |
-| `/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
-| `/f/<id>/` | family page with its parameter constraints and expanded cells |
+| `/` | the classical unstable explorer, with the atlas cards below (§6.3) |
+| `/<atlas-path>/` | explorer of one atlas; a paged atlas (one grid per sphere) opens on its default sphere ($S^{3,2}\simeq\mathbb{A}^2\smallsetminus0$ in the motivic unstable atlas) |
+| `/<atlas-path>/s/<p>-<q>/` | grid page per target sphere of a paged atlas (no-JS fallback, linkable) |
+| `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
+| `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
+| `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
+| `/open/` | open problems (§13.4, §13.13, §13.22) |
+| `/tools/` | computational tools (§13.17) |
+| `/dissent/` | mistakes in the literature (§13.14) |
 | `/techniques/`, `/techniques/<id>/` | technique index; per technique a brief summary written from its sources (with locators and verification badge) and its coverage |
 | `/notes/` | notes (§13.7): numerology, later interpretation; each also shown in the drawer of the cells it is about |
 | `/refs/` | bibliography with backlinks |
-| `/projection/` | reverse view: classical / real / $C_2$ / stable targets → motivic sources |
 | `/lean/` | formalization roadmap: every generated statement, placeholders by count, skipped items with reasons, toolchain (§5.5) |
 | `/conventions/` | §1, normative |
-| `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4] |
+| `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
+| `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
 | `/atlas.json`, `/atlas.schema.json` | the bundle and the schema, for reuse |
 
 ### 6.3 Grid explorer
@@ -562,8 +600,10 @@ little gain here.
   ◇ conjecture, ? open); derived cells (family/rule/specialization) visibly lighter with
   their origin in the tooltip; the `morel_vanishing` region hatched, labelled once.
 - Clicking a cell opens the entry drawer (same content as `/e/<id>/`, which it links to).
-- The whole state lives in the URL query (shareable views); `localStorage` only for UI
-  conveniences.
+- The whole state lives in the URL query (shareable views); the explorer stores nothing in the
+  browser (§11a). v0.2 allowed `localStorage` for UI conveniences; none is used. The only browser
+  storage is the write path's: the vote token (`spheres-token`) and the list of one's own votes
+  (`spheres-votes`) in `localStorage`, written on the first vote (§14.3, the privacy page).
 - Accessibility: a real `<table>` with row/column headers, roving-tabindex keyboard
   navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
 - **The console** (Konrad, 2026-12-04; a quiet nod to LCARS, toned down the same day): above every
@@ -587,6 +627,9 @@ little gain here.
 
 ### 6.4 Implications and projection view
 
+Replaced on 2026-12-04 by §13: the drawer's "In other atlases" (§13.9) and `/maps/` show the links
+between cells; `external_targets` and `/projection/` are gone. The v0.2 text:
+
 Entry pages show the implication strip (complex, real, $C_2$, étale, stable) with the
 computed target, the known map property and the target's own value from
 `external_targets`. `/projection/` lists every external target that has at least one
@@ -596,7 +639,7 @@ incoming edge, grouped by kind, each with the motivic entries that map to it.
 
 - `site/site.env`: `SITE_ORIGIN=https://spheres.konradvoelkel.com`, author, contact,
   address, `STAGING=1` (noindex meta, `robots.txt` disallow all, banner on every page).
-- `site/build.sh` (or `tools/build.mjs`): assemble into `dist/`, stamp version and date from
+- `site/build.sh` (runs `web/build.mjs`): assemble into `dist/`, stamp version and date from
   git, fail on unfilled placeholders, precompress `.br`/`.zst`/`.gz`.
 - `site/deploy.sh`: completeness check of `dist/`, then the canonical
   `rsync -a --chmod=D755,F644 --delete --itemize-changes ${DRY_RUN:+--dry-run} …`;
@@ -610,27 +653,36 @@ incoming edge, grouped by kind, each with the motivic entries that map to it.
 
 ---
 
-## 7. Repository layout (revised)
+## 7. Repository layout (revised 2026-12-06)
 
 ```text
-spheregroups/                      # repo name [Q4]
-├── CLAUDE.md  STATUS.md  DEVELOPMENT_PLAN.md  CHANGELOG.md  TODO.md  SPEC.md  LICENSE
+spheres/                           # repository `spheres` [Q4]
+├── README.md  CLAUDE.md  SPEC.md  DEVELOPMENT_PLAN.md  STATUS.md  CHANGELOG.md  TODO.md
+├── SECURITY.md  LICENSE  LICENSE-DATA.md  check.sh
 ├── data/atlas.yaml
 ├── schema/atlas.schema.json
 ├── scripts/                       # Python 3.13, uv, pinned (pyproject.toml + uv.lock)
-│   ├── atlas/                     # package: load (ruamel), model, expressions, cells, errors
-│   ├── validate_atlas.py
-│   ├── fmt_atlas.py
-│   ├── build_browser_data.py
-│   └── sync_lean_stubs.py
-├── tests/                         # pytest; fixtures/bad/E0xx_*.yaml, goldens
+│   ├── atlas/                     # package: loader, model, terms, domain, checks, kinds, coefficients, lean, contrib, …
+│   ├── validate_atlas.py  fmt_atlas.py  build_browser_data.py  sync_lean_stubs.py
+│   └── apply_contribution.py  frontier.py  lit.py  status_numbers.py
+├── tests/                         # pytest; fixtures/
+├── service/                       # the write path (§14): web, mod, publish, dev, store, drafting, fake_claude
 ├── lean/
-│   ├── lean-toolchain  lakefile.toml  lake-manifest.json
-│   └── MotivicAtlas/{Core.lean, Unstable/S_<p>_<q>.lean}
+│   ├── lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
+│   └── MotivicAtlas/              # Core.lean, Maps.lean, one folder per atlas:
+│                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
+│                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/ (Entries, Tables, Families, Rules)
 ├── web/                           # Node, pinned (package-lock), build-time KaTeX
-│   ├── build.mjs  katex-macros.json  templates/  assets/{app.js, style.css}
-│   └── test/                      # node:test for filters + a Playwright smoke
-├── site/{site.env, build.sh, deploy.sh}   # deploy.local.env gitignored
+│   ├── build.mjs  katex-macros.json  lib/{md.mjs, lean.mjs}
+│   ├── assets/{app.js, grid-core.js, coef.js, style.css, favicon.svg}
+│   ├── content/                   # about, conventions, impressum, privacy (Markdown with {{placeholders}})
+│   ├── test/                      # node:test
+│   └── e2e/                       # the Playwright smoke
+├── site/{site.env, build.sh, build-server.sh, quick-check.sh, deploy.sh, deploy-app.sh}   # deploy.local.env gitignored
+├── docs/VERIFICATION.md           # what was read, per item (§12 [Q2])
+├── docs/server/                   # the server-repo patches for role `spheres`
+├── research/                      # lean-paperlib-comparison.md; literature/ (README.md tracked, the campaign data local)
+├── .claude/{agents, skills}/      # the literature reader and the /literature skill
 └── .github/workflows/ci.yml
 ```
 
@@ -647,6 +699,10 @@ Actions pinned by SHA; same steps runnable locally via a pre-push hook.
    (grid renders, filter changes the URL, entry page works with JS disabled, no
    third-party requests).
 
+As built: two jobs, `data-and-site` (ruff, mypy, formatter, validator `--strict`, pytest, Lean sync,
+Node tests, site build, Playwright smoke) and `lean` (`lake build`, axiom audit). `./check.sh` runs
+the same locally and from the pre-push hook.
+
 ---
 
 ## 9. Seed content (Milestone 1) — candidates, all ⚠ verify
@@ -658,7 +714,7 @@ here; each becomes an entry only after its source has been read at a locator.** 
 | id (draft) | cell / content | source to check |
 |---|---|---|
 | `morel_vanishing` (rule) | $\pi_{a,b}(S^{p,q})=0$ for $m<0$ | Morel 2012 (unstable connectivity) |
-| `morel_line` (family) | $\pi_{s+b,b}(S^{s+q,q})\cong\mathbf{K}^{MW}_{q-b}$, $s\ge2$ or $s=1,q\ge2$ | Morel 2012 |
+| `morel_line` (family) | $\pi_{s+b,b}(S^{s+q,q})\cong\mathbf{K}^{MW}_{q-b}$, $s\ge2$ or $s=1,q\ge2$ ($s=p-q$ here, as in v0.2) | Morel 2012 |
 | `hopf_iso` (rule) | $\pi_{a,b}(S^{2,1})\cong\pi_{a,b}(S^{3,2})$, $a-b\ge2$ | Morel 2012 / Asok–Fasel |
 | `pi1_p1_extension` | $1\to\mathbf{K}^{MW}_2\to\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)\to\mathbb{G}_m\to1$, non-abelian | Morel 2012 |
 | `pi_2_1_of_s_2_1` | $[\mathbb{P}^1,\mathbb{P}^1]_* \cong \mathrm{GW}(k)\times_{k^\times/k^{\times2}}k^\times$ | Morel 2012; Cazanave 2012 (naive) |
@@ -699,10 +755,12 @@ status codes — playbook §4/§6).
 audit, `/lean/` roadmap page, Lean CI job. *Done when* `lake build` is green and the audit
 matches YAML.
 
-**M4 — Projection and expansion.** `external_targets` with sourced classical / stable
-values, `/projection/`, `freudenthal_range` imports from stable computations (over
-$\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over $\mathbb{F}_q$:
-Wilson–Østvær), more bases and stems.
+**M4 — Comparison and expansion.** Redefined on 2026-12-04 by §13 (v0.2: `external_targets`
+with sourced classical / stable values and `/projection/`). Sourced classical and stable values
+in atlases of their own, the maps between atlases with transport and cross-atlas checks (§13.5),
+`/maps/`; done. Open: the `freudenthal_range` rule and the imports from stable computations it
+allows (over $\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over
+$\mathbb{F}_q$: Wilson–Østvær), more bases and stems (`TODO.md`).
 
 ---
 
@@ -721,10 +779,11 @@ Wilson–Østvær), more bases and stems.
 
 ## 11a. As implemented (2026-12-04)
 
-- Display windows (`display` in the YAML; widened 2026-12-04): motivic unstable $p\le14$, $q\le7$, $m\in[-1,4]$,
-  $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable $m\in[-1,4]$,
-  $w\in[-5,6]$; $C_2$ stable $m\in[-3,4]$, $w\in[-6,10]$; classical unstable and étale $n\le10$, $k\in[-1,13]$;
-  classical stable $k\in[-1,21]$. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
+- Display windows (`atlases[].display` in the YAML; as of 2026-12-06): motivic unstable $p\le14$, $q\le7$,
+  $m\in[-1,4]$, $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable
+  $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,7]$, $w\in[-9,16]$; classical
+  unstable $n\le35$, $k\in[-1,42]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
+  authoritative. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
 - The boundary of the known stays visible (Konrad, 2026-12-04): `display` is the minimum window. If the last
   column (stem $k$ of the classical and étale atlases, Milnor–Witt stem $m$ of the stable motivic and $C_2$ atlases) has no
   cell without a value, `build_browser_data` widens the window to the first column that has one (looking at most 120
@@ -732,7 +791,8 @@ Wilson–Østvær), more bases and stems.
 - Titles may contain `$math$`; HTML renders it, `<title>` and the drawer get a Unicode rendering.
 - Rule pages live at `/r/<id>/`; families at `/f/<id>/`; entries at `/e/<id>/`.
 - The explorer embeds its data per sphere page (no fetch at runtime, `connect-src` can stay narrow)
-  and keeps its whole state in the URL; nothing is stored in the browser.
+  and keeps its whole state in the URL; nothing is stored in the browser (the write path's vote
+  token aside, §6.3, §14.3).
 - Lean: placeholders are `axiom`s in `Core.lean`; mathlib pinned to `v4.36.0`; the audit runs
   `#print axioms` and classifies `sorry` / `proved modulo placeholders` / `proved` / `foreign axioms`.
 - CI runs on GitHub's `ubuntu-24.04` runner; moving to `ci-eu` needs a line in `ci-server` first.
@@ -750,8 +810,9 @@ Wilson–Østvær), more bases and stems.
   CC BY 4.0; staging with `noindex` until a pre-publication audit.
 
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
-(default: chosen from what the sources support, flagged for review); default target sphere on
-`/` ($S^{3,2}$); display windows (§11a).
+(default: chosen from what the sources support, flagged for review); display windows (§11a).
+The default sphere on `/` ($S^{3,2}$) was replaced on 2026-12-04: `/` opens on the classical
+unstable explorer; the motivic unstable explorer opens on $S^{3,2}$ (§6.2).
 
 ---
 
@@ -772,8 +833,8 @@ known statements to formalize in Lean, and open conjectures to prove.
 | `classical_stable` | $\pi_k^s$ | stem $k$ | integral, $p$-complete | Toda; Isaksen–Wang–Xu |
 | `motivic_unstable` | $\pi_{a,b}(S^{p,q})$ | as §1 | field / scheme, as §1.5 | Morel; Asok–Fasel; ABH (the current seed) |
 | `motivic_stable` | $\pi_{s,w}(\mathbb{1}_k)$ | stem $s$, weight $w$ | field / scheme | Morel; Röndigs–Spitzweck–Østvær; Dugger–Isaksen; Isaksen–Wang–Xu; Belmont–Isaksen; Wilson–Østvær |
-| `equivariant_unstable` | $\pi^G_V(S^W)$ | $V, W \in RO(G)$ | the group $G$ ($C_2$ first, then $C_p$, …) | Araki–Iriye (C₂); later literature |
-| `equivariant_stable` | $\pi^G_V(\mathbb{S})$ | $V\in RO(G)$ | $G$ | Araki–Iriye; Bredon; Landweber |
+| `equivariant_unstable` (as built: `c2_unstable`) | $\pi^G_V(S^W)$ | $V, W \in RO(G)$ | the group $G$ ($C_2$ first, then $C_p$, …) | Araki–Iriye (C₂); later literature |
+| `equivariant_stable` (as built: `c2_stable`) | $\pi^G_V(\mathbb{S})$ | $V\in RO(G)$ | $G$ | Araki–Iriye; Bredon; Landweber |
 | `etale` | $\pi_a(S^p)^\wedge_\ell$ with Galois action | as classical, plus weight | finite field / $\ell$ | from comparison theorems |
 | `eta_periodic` (2026-12-05, §13.16) | $\pi_m(\mathbb{1}_k[\eta^{-1}])$ | Milnor–Witt stem $m$ | field, char $\neq2$ | Bachmann–Hopkins; Ormsby–Röndigs; Guillou–Isaksen; Andrews–Miller; Wilson |
 
@@ -811,8 +872,9 @@ status and verification along it, never silently as values. A conjecture is chec
 ### 13.5 As implemented (schema 2, 2026-12-04)
 
 - Name **Atlas of Spheres** (Konrad). Atlases: `motivic_unstable`, `motivic_stable`,
-  `classical_unstable`, `classical_stable`, `c2_unstable`, `c2_stable`, `etale`; kinds, indices,
-  grids and the index transforms of every map are in `scripts/atlas/kinds.py`.
+  `classical_unstable`, `classical_stable`, `c2_unstable`, `c2_stable`, `etale`, and since 2026-12-05
+  `eta_periodic` (§13.16): eight; kinds, indices, grids and the index transforms of every map are in
+  `scripts/atlas/kinds.py`.
 - $C_2$ atlases use Dugger–Isaksen's indexing ($S^{p,q}$ with $p-q$ trivial and $q$ sign
   representations; stems $\pi^{C_2}_{s,w}$), which makes $C_2$-realization the identity on indices.
 - The étale atlas is indexed like the classical one ($\ell$-completed $S^n$); Galois weights over
@@ -834,7 +896,8 @@ status and verification along it, never silently as values. A conjecture is chec
   resolved against the classical stable atlas before comparing.
 - URLs `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/`;
   `/maps/`, `/open/`, `/lean/`. No redirects from the schema-1 addresses (Konrad: staging only).
-- `external_targets` are gone; their values now come from Hatcher's tables in the classical atlases.
+- `external_targets` are gone; their values now come from the tables of the classical atlases (transcribed
+  from Hatcher's tables; since 2026-12-06 with Toda 1962 cited as their original source).
 
 ### 13.6 Migration (done)
 

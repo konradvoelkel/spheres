@@ -30,8 +30,9 @@ order of work.
 
 ## 2. Milestones
 
-M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (projection and expansion) is
-implemented as a view over the seed; growing the data is the open work in `TODO.md`.
+M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (comparison and expansion, redefined by
+SPEC §13: atlases of their own, maps with transport, `/maps/`) is done except the `freudenthal_range`
+rule and the stable-range imports it allows; growing the data is the open work in `TODO.md`.
 M5–M9 (SPEC §15.8): code quality, value terms, typed domain and contracts, Lean for all items,
 derivations as certificates. M5–M8 are done (2026-12-04); M9 is under way, and the engine moves
 onto the typed domain with it.

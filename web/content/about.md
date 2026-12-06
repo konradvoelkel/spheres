@@ -1,10 +1,10 @@
 # About the Atlas of Spheres
 
-The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories at once: motivic (unstable and stable, over many bases), classical (unstable and stable), $C_2$-equivariant (unstable and stable), and étale. Each is an atlas of its own, with its own grid, entries and sources. They are joined by the maps between the theories: complex and real realization, $C_2$-realization, étale realization, stabilization, fixed points, the underlying space, $\ell$-completion.
+The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories at once: motivic (unstable and stable, over many bases, and the η-periodic stems, with η inverted), classical (unstable and stable), $C_2$-equivariant (unstable and stable), and étale. Each is an atlas of its own, with its own grid, entries and sources. They are joined by the maps between the theories: complex and real realization, $C_2$-realization, étale realization, stabilization, fixed points, the underlying space, $\ell$-completion.
 
 ## Why all of them together
 
-A value in one atlas says something in the others. A proved isomorphism carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are open; a conjecture can be held against everything the other theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, Hatcher's unstable table and his table of stable stems are checked against each other along the Freudenthal range.
+A value in one atlas says something in the others. A proved isomorphism carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are open; a conjecture can be held against everything the other theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, the classical unstable table and the table of stable stems are checked against each other along the Freudenthal range; both are transcribed from Hatcher's tables, whose original is Toda's book of 1962, and cite both.
 
 Two roadmaps come out of this:
 
@@ -13,7 +13,7 @@ Two roadmaps come out of this:
 
 ## How to read it
 
-- Start from the [list of atlases](/). Each atlas is a grid; filters choose the base, sheaves or groups, statuses and techniques, and the address bar keeps the view so it can be shared.
+- Start from the [list of atlases](/). Each atlas is a grid; the buttons above it choose the base, the coefficients (ℤ, ℚ, a prime) and sheaves or groups, filters choose statuses and techniques, and the address bar keeps the view so it can be shared.
 - Clicking a cell shows its value, status, source, and the cells it is linked to in the other atlases.
 - Each result has its own page. **Entries** are single results, **families** are parameterized ones, **tables** are values taken over from a published table, **rules** relate cells within an atlas, **map rules** say what a map does on a region.
 - The [conventions](/conventions/) fix the indexing of every atlas. Read them before comparing with a paper.
@@ -24,9 +24,9 @@ Entries are drafted with the help of a language model (Claude, by Anthropic) and
 
 ## Contributing
 
-Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
-
-If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser; a reason given with a doubt is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.
+{{^write}}Corrections, missing sources and values are welcome by e-mail to {{contact}}: name the source, with the theorem or table, and the cell or result it is about. Suggestions through the site and expert votes are not open yet.{{/write}}{{#write}}Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
+{{/write}}
+{{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser; a reason given with a doubt is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
 
 Right now the atlas holds {{atlases}} atlases and {{maps}} maps, with {{entries}} entries, {{families}} families, {{tables}} tables ({{table_cells}} values), {{rules}} rules and {{map_rules}} map rules.
 
@@ -36,4 +36,4 @@ The Atlas of Spheres is compiled and maintained by Konrad Völkel (Düsseldorf, 
 
 ## Licences and versions
 
-The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code under the MIT licence. What readers write into a suggestion or a doubt's reason they dedicate to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so it can enter the dataset; accepted suggestions credit their sender by name if they gave one. The mathematics belongs to its authors: cite them, with the locator; each page shows how. Every page names the dataset version (commit {{commit}}, {{date}}); the whole dataset is available as [atlas.json](/atlas.json) with its [schema](/atlas.schema.json). Formulas are typeset with [KaTeX](https://katex.org/) (MIT) when the site is built; the site loads nothing from other servers.
+The data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code under the MIT licence. {{#write}}What readers write into a suggestion or a doubt's reason they dedicate to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so it can enter the dataset; accepted suggestions credit their sender by name if they gave one. {{/write}}The mathematics belongs to its authors: cite them, with the locator; each page shows how. Every page names the dataset version (commit {{commit}}, {{date}}); the whole dataset is available as [atlas.json](/atlas.json) with its [schema](/atlas.schema.json). Formulas are typeset with [KaTeX](https://katex.org/) (MIT) when the site is built; the site loads nothing from other servers.

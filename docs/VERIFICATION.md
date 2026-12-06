@@ -15,8 +15,12 @@ Rules:
 
 1. Record the source version that was read (arXiv version, author manuscript, edition).
 2. Quote, don't interpret, when a statement is ambiguous; flag it in `verification.note`.
-3. Never copy a locator from a secondary source as if it had been read. If only a citing paper was
-   read, say so in the citation `note` and leave the item `unverified`.
+3. Never copy a locator from a secondary source as if it had been read. A citation taken from a citing
+   paper is marked `second_hand: true`, and its `locator` or `note` names the citing paper; it supports no
+   verification level (E088, E089). An item cited **only** second-hand stays `unverified`. An item may be
+   `citation_checked` with a second-hand citation beside a citation that was read (an original attributed
+   by the source that was read); what rests on the second-hand citation alone, such as a dated event in a
+   problem's history, is named in `verification.note`.
 4. A derived item (contraction, specialization, fiber sequence) cites every statement it uses.
 
 ## Morel 2012: which numbering

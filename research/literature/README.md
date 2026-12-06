@@ -31,8 +31,9 @@ authors ──crawl──▶ papers: new ──triage──▶ triaged ──sta
   runs dry in practice, so the order is what matters; stopping anywhere leaves the most important work done.
 - **Mechanical checks** stand behind every judgement the reading model makes: a quote must occur in the
   extracted text (`check` finds its PDF page), a drafted entry must validate against the schema as a
-  contribution to the current atlas, entries can only be `unverified`, and a conflict with the atlas always
-  goes to Konrad.
+  contribution to the current atlas, entries can only be `unverified`, and a conflict with the atlas goes
+  to Konrad unless the literature has already settled it (`conflicts_settled`, below): a settled conflict
+  goes to a verifier.
 
 ## Files
 

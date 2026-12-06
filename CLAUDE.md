@@ -2,7 +2,7 @@
 
 A family of curated, citeable atlases of homotopy groups of spheres, one per homotopy theory
 (motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,
-étale), joined by the maps between them (realizations, stabilization, fixed points, completion).
+étale, η-periodic), joined by the maps between them (realizations, stabilization, fixed points, completion).
 Values, hypotheses, literature with theorem locators, techniques; constraints carried across maps.
 Static site at `spheres.konradvoelkel.com` (staging, `noindex`). Responsible: Konrad Völkel privately.
 Design: `SPEC.md` §13 (schema 2).
@@ -14,13 +14,18 @@ is managed only from `~/files/work/server` (role `spheres`); this repo only deli
 
 | File | Purpose |
 |---|---|
-| `SPEC.md` | The specification (v0.2) and the decisions of 2026-12-04. Section numbers are stable. |
+| `README.md` | What the atlas is, the architecture in one paragraph, quick start, licences. |
+| `SPEC.md` | The specification (v0.3) and the decisions since 2026-12-04. Section numbers are stable. |
 | `DEVELOPMENT_PLAN.md` | Decisions and milestones as they stand. |
-| `STATUS.md` | What exists, what is checked, what is not. Same commit as the work. |
+| `STATUS.md` | What exists, what is checked, what is not. Same commit as the work. Its numbers come from `scripts/status_numbers.py`. |
 | `CHANGELOG.md` | Dated, important changes only. |
 | `TODO.md` | Open tasks only; finished items leave it. |
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
+| `SECURITY.md` | What the site exposes and how to report a security problem. |
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
+| `docs/server/README.md` | The server-repo patches for role `spheres`, their state, and the write path's go-live steps. |
+| `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs; Konrad's decision of 2026-12-06 (referenced, not a dependency). |
+| `.claude/agents/literature-reader.md` | The subagent that reads one paper for the literature campaign (Sonnet, effort medium). |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |
 
 ## The one rule about the mathematics
@@ -65,6 +70,13 @@ npm ci --ignore-scripts && node web/build.mjs
 uv run python scripts/sync_lean_stubs.py --check
 ```
 
+Regenerate the numbers in `STATUS.md` after a change of the data or of the Lean generator (`--check` fails
+if they are stale; `tests/test_status_numbers.py` runs it):
+
+```bash
+uv run python scripts/status_numbers.py
+```
+
 ```bash
 cd lean && lake exe cache get && lake build
 ```
@@ -92,6 +104,17 @@ SPHERES_WRITE=0 site/build.sh
 
 ```bash
 DRY_RUN=1 site/deploy.sh
+```
+
+Deploy before push (Konrad, 2026-12-06; files mode, committed data only): the fast check, then the deploy, then
+the push right after it (the pre-push hook runs the full check):
+
+```bash
+site/quick-check.sh
+```
+
+```bash
+DRY_RUN=1 DEPLOY_BEFORE_PUSH=1 site/deploy.sh
 ```
 
 The write path's code (`service/`, `scripts/atlas/`) goes separately and restarts the three units

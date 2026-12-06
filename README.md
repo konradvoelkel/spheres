@@ -1,0 +1,63 @@
+# Atlas of Spheres
+
+The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories:
+motivic (unstable, stable and η-periodic), classical (unstable and stable), $C_2$-equivariant (unstable and
+stable) and étale. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
+locators and techniques; the atlases are joined by the maps between the theories (realizations, stabilization,
+fixed points, completion), along which values are carried and checked. Every value says whether its source was
+read at the stated locator. The site is a preview: <https://spheres.konradvoelkel.com> (not indexed, please do
+not cite yet).
+
+## Architecture
+
+One hand-edited YAML file, `data/atlas.yaml`, is the source of truth. `scripts/validate_atlas.py` checks it
+against `schema/atlas.schema.json` and against itself (references, indices, status logic, values as terms,
+consistency within and across atlases). `scripts/build_browser_data.py` expands families, rules and transport
+along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
+little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
+every item that can be stated, against placeholder notions in `lean/MotivicAtlas/Core.lean`; every proof is
+`sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
+commits and rebuilds) exists but is not live; the public site is built without it.
+
+## Quick start
+
+Python 3.13 with `uv`, Node with `npm`; Lean and mathlib only for the Lean build.
+
+```bash
+uv sync --frozen
+uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json
+uv run python scripts/fmt_atlas.py data/atlas.yaml
+uv run pytest
+uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json
+npm ci --ignore-scripts && node web/build.mjs        # the site in dist/
+uv run python scripts/sync_lean_stubs.py --check
+uv run python scripts/status_numbers.py               # the numbers in STATUS.md
+cd lean && lake exe cache get && lake build
+```
+
+The write path locally, with a fake Claude (build the site first): `uv run python -m service.dev`.
+Everything at once, as CI runs it: `./check.sh`.
+
+## Documents
+
+| File | What it holds |
+|---|---|
+| `SPEC.md` | The specification (v0.3): conventions, data model, the family of atlases, write path, Lean. |
+| `DEVELOPMENT_PLAN.md` | Decisions and milestones as they stand. |
+| `STATUS.md` | What exists, what is checked, what is not; numbers generated from the data. |
+| `CHANGELOG.md` | Dated, important changes. |
+| `TODO.md` | Open tasks only. |
+| `docs/VERIFICATION.md` | How an item becomes `citation_checked`, and the log of what was read. |
+| `SECURITY.md` | What the site exposes; how to report a problem. |
+| `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
+| `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs, and the decision. |
+
+## Licences
+
+Code: MIT, in `LICENSE`. Data (`data/`): CC BY 4.0, in `LICENSE-DATA.md`. The mathematics belongs to its
+authors; cite them, with the locator.
+
+## How to cite
+
+A DOI for the dataset will follow. Until then, please do not cite the preview; for corrections, write to the
+contact address in the site's [Impressum](https://spheres.konradvoelkel.com/impressum/).

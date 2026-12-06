@@ -2,6 +2,19 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Write path hardened (review of 2026-12-06): a contribution can no longer add or change Lean source
+  (`lean.statement`), and data text cannot leave a Lean doc comment; a Claude draft that fails after its request
+  keeps its reservation booked, so failures cannot get around the $5 cap; one failing item no longer stops the
+  publisher; oversized request bodies are drained before the 413, and server errors leave one line with the error's
+  class, no traceback; the rate limiter forgets past clients once per window; the moderator's starting YAML is
+  built as data.
+- Faster checks: `check.sh` and CI build the site without the compressed siblings (`PRECOMPRESS=0`), `check.sh`
+  runs `npm ci` only when the lockfile changed, CI caches npm; deploy builds compress in parallel. `deploy.sh`
+  refuses a tree not built from HEAD with a clean tree; `deploy-app.sh` refuses uncommitted or unpushed code.
+- Documentation refreshed: a README; `STATUS.md` with numbers generated from the data (`scripts/status_numbers.py`,
+  checked by a test); SPEC v0.3 without the stale v0.2 passages; the about, Impressum and privacy pages describe the
+  write path only where it runs; the conventions page has a legend of the grid marks, the coefficients view, the
+  η-periodic atlas and one meaning per letter.
 - The $C_2$-stable window reaches weight 16 (Konrad). Three cells of Iriye's Table 2 enter `iriye_stems_12_13`:
   $(12,15)=0$, $(13,15)=\mathbb{Z}/16\oplus\mathbb{Z}/2$, $(13,16)=\mathbb{Z}/3$, as Dugger–Isaksen's Table 1 prints them.
 - PaperLib (Google DeepMind's `formal-papers`) is referenced, not depended on (Konrad): four `efforts` records

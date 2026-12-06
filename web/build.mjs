@@ -1428,11 +1428,16 @@ const textVars = {
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE,
 };
+// The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
+// dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
+// their own; they do not nest.
+const writeOnly = (src) => src.replace(/\{\{([#^])write\}\}([\s\S]*?)\{\{\/write\}\}/g, (_m, k, text) => ((k === "#") === WRITE ? text : ""));
 for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
   ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
-  ["privacy", "Privacy", "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no storage, no access logs."]]) {
-  page(`/${slug}/`, { title, description: desc, body: blocks(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8"), slug, textVars), narrow: true });
+  ["privacy", "Privacy", WRITE ? "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
+    : "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no storage, no access logs."]]) {
+  page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true });
 }
 
 // ---------- write ----------
