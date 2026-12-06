@@ -2473,6 +2473,17 @@ references:
     doi: 10.1016/0040-9383(66)90004-8
     note: >-
       Read in the journal version (received 6 July 1965) on the page images of pp. 21–22, where §1 states the results on the stable stems $\pi^S_r$: Theorems 1.1–1.6 (image of the stable $J$-homomorphism $J:\pi_r(SO)\to\pi^S_r$ and the elements $\mu_r$). $m(t)$ is defined on p. 22: $m(2s)$ is the denominator of $B_s/4s$, with $B_s$ the $s$-th Bernoulli number in the old indexing ($B_1=1/6$, $B_2=1/30$), i.e. of $B_{2s}/4s$ today. The proofs (§§7–12) were not read; a correction appeared in Topology 7 (1968), 331 (not read).
+  - id: KervaireMilnor1958
+    type: incollection
+    authors: [John W. Milnor, Michel A. Kervaire]
+    title: Bernoulli numbers, homotopy groups, and a theorem of Rohlin
+    year: 1958
+    venue: Proceedings of the International Congress of Mathematicians (Edinburgh, 1958)
+    pages: 454–458
+    note: >-
+      Read on the page images of a scan of the proceedings, pp. 454–458; the venue is taken from the scan's source, not from
+      a title page. $B_n$ is the $n$-th Bernoulli number in the old indexing ($B_1=1/6$, $B_2=1/30$), $B_{2n}$ in today's.
+      Theorem 4 bounds the image of J from below; an added-in-proof note drops the factor $a_n$.
   - id: KervaireMilnor1963
     type: article
     authors: [Michel A. Kervaire, John W. Milnor]
@@ -13602,11 +13613,15 @@ notes:
       - {ref: Hatcher2002, locator: '§4.2, pp. 386–387: the dyadic and p-adic rulers, Im J'}
       - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)'}
       - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
+      - {ref: KervaireMilnor1958, locator: 'Theorem 4, the examples after it and Lemma 3 (p. 457); added in proof (p. 458)', note: 'the first bound: the order j_n of the stable image of J in stem 4n − 1 is a multiple of the denominator of B_n a_n/4n (old indexing; a_n = 2 for n odd, 1 for n even, a factor later dropped); j_2 = 240, j_3 = 252 or 504; conjecture: j_n is that denominator'}
     verification:
       level: citation_checked
       by: claude
       date: '2026-12-04'
-      note: The factorization of 264 and "twice as large" (|π^s_15| = 960, |π^s_19| = 528 from the table) are the atlas's arithmetic.
+      note: >-
+        The factorization of 264 and "twice as large" (|π^s_15| = 960, |π^s_19| = 528 from the table) are the atlas's
+        arithmetic. On 2026-12-06 (claude-opus-5-5) Kervaire–Milnor 1958 read on the page images of pp. 454–458, as
+        history of the orders; it is not needed for the values.
   - id: bernoulli_denominators
     kind: numerology
     title: Why Bernoulli numbers

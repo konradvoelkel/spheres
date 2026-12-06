@@ -2852,3 +2852,16 @@ Read Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, arXiv 
 
 The list has 53 classes (the atlas's count; the paper says "over half of the even dimensions"). Theorem 1.2 itself and the
 lifting argument were not read.
+
+## Log, 2026-12-06 (Claude, classical stable: Kervaire–Milnor 1958, verifier of the literature campaign)
+
+Read Milnor–Kervaire, *Bernoulli numbers, homotopy groups, and a theorem of Rohlin*, Proc. ICM 1958, pp. 454–458 (scan,
+sha256 a4c3acf77246, no text layer), on page images of pp. 454–458. $\pi_{m+4n-1}(S^m)$, $m>4n$, is the stable stem
+$k=4n-1$; $B_n$ is in the old indexing.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kervaire–Milnor 1958 | Theorem 4, the examples after it, Lemma 3 (p. 457) | the order $j_n$ of the stable image of J in stem $4n-1$ is a multiple of the denominator of $B_na_n/4n$; $j_2=240$, $j_3=252$ or $504$; conjecture: $j_n$ equals the denominator of $B_n/4n$ | note `image_of_j_orders` (citation) |
+| Kervaire–Milnor 1958 | added in proof (p. 458) | for $n$ odd Hirzebruch shows $\hat A[M^{4n}]$ even, so $a_n$ can be cancelled | the same |
+
+The note's orders rest on Adams and Quillen; this is cited as history only.

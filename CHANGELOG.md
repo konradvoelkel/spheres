@@ -78,6 +78,8 @@
   range for odd $p$ stated on `oro_vanishing_nonreal`, with a citation; not entered as cells (no $p$-local marker).
 - Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, Corollary 1.5: exotic spheres in 53 even classes mod 192,
   a step in the history of the problem `smooth_structures_on_spheres`.
+- Kervaire–Milnor, *Bernoulli numbers, homotopy groups, and a theorem of Rohlin* (ICM 1958): the first lower bound for the
+  image of J (denominator of $B_n/4n$) and the conjecture that it is exact, cited on the note `image_of_j_orders`.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
