@@ -2484,6 +2484,18 @@ references:
       Read on the page images of a scan of the proceedings, pp. 454–458; the venue is taken from the scan's source, not from
       a title page. $B_n$ is the $n$-th Bernoulli number in the old indexing ($B_1=1/6$, $B_2=1/30$), $B_{2n}$ in today's.
       Theorem 4 bounds the image of J from below; an added-in-proof note drops the factor $a_n$.
+  - id: Mahowald1967
+    type: article
+    authors: [Mark Mahowald]
+    title: On the order of the image of J
+    year: 1967
+    venue: Topology
+    volume: '6'
+    pages: 371–378
+    note: >-
+      Read on the page images of pp. 371–372 (received 25 July 1966). Two-primary throughout: Theorems A–C say that the
+      2-primary image of J in the stem $8j-1$ has the Kervaire–Milnor order $2^{p(j)+1}$ ($8j\equiv2^{p(j)}$ mod $2^{p(j)+1}$)
+      for $8j$ a power of 2 and in ranges near the Adams edge, before Adams' J(X) IV and Quillen settled it in general.
   - id: KervaireMilnor1963
     type: article
     authors: [Michel A. Kervaire, John W. Milnor]
@@ -13614,14 +13626,15 @@ notes:
       - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)'}
       - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
       - {ref: KervaireMilnor1958, locator: 'Theorem 4, the examples after it and Lemma 3 (p. 457); added in proof (p. 458)', note: 'the first bound: the order j_n of the stable image of J in stem 4n − 1 is a multiple of the denominator of B_n a_n/4n (old indexing; a_n = 2 for n odd, 1 for n even, a factor later dropped); j_2 = 240, j_3 = 252 or 504; conjecture: j_n is that denominator'}
+      - {ref: Mahowald1967, locator: 'Theorems A–C and the paragraph before them (p. 371)', note: '2-primary: the image of J in stem 8j − 1 has the Kervaire–Milnor order 2^{p(j)+1} for 8j a power of 2 and in ranges (8j ≤ 2^15 resp. 2^12); Adams had left 2^{p(j)+1} or 2^{p(j)+2}'}
     verification:
       level: citation_checked
       by: claude
       date: '2026-12-04'
       note: >-
         The factorization of 264 and "twice as large" (|π^s_15| = 960, |π^s_19| = 528 from the table) are the atlas's
-        arithmetic. On 2026-12-06 (claude-opus-5-5) Kervaire–Milnor 1958 read on the page images of pp. 454–458, as
-        history of the orders; it is not needed for the values.
+        arithmetic. On 2026-12-06 (claude-opus-5-5) Kervaire–Milnor 1958 read on the page images of pp. 454–458 and
+        Mahowald 1967 on those of pp. 371–372, as history of the orders; neither is needed for the values.
   - id: bernoulli_denominators
     kind: numerology
     title: Why Bernoulli numbers

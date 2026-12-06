@@ -2865,3 +2865,15 @@ $k=4n-1$; $B_n$ is in the old indexing.
 | Kervaire–Milnor 1958 | added in proof (p. 458) | for $n$ odd Hirzebruch shows $\hat A[M^{4n}]$ even, so $a_n$ can be cancelled | the same |
 
 The note's orders rest on Adams and Quillen; this is cited as history only.
+
+## Log, 2026-12-06 (Claude, classical stable: Mahowald 1967, verifier of the literature campaign)
+
+Read M. Mahowald, *On the order of the image of J*, Topology 6 (1967), 371–378 (journal PDF, sha256 925a4a439177), on page
+images of pp. 371–372. Two-primary throughout; the stem $8j-1$ is the atlas's $k$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Mahowald 1967 | §1, the paragraph before Theorem A (p. 371) | Kervaire–Milnor give a multiple of $2^{p(j)+1}$, Adams shows the 2-primary order is $2^{p(j)+1}$ or $2^{p(j)+2}$ | note `image_of_j_orders` (citation) |
+| Mahowald 1967 | Theorems A–C (p. 371) | the order is $2^{p(j)+1}$ for $8j$ a power of 2, and in the ranges of Theorem B; Theorem C: $8j\leq2^{15}$ ($j\equiv0,1$ mod 4) or $8j\leq2^{12}$ ($j\equiv2,3$) | the same |
+
+History only: the note's orders rest on Adams and Quillen. The proofs (§§2–5) were not read.

@@ -80,6 +80,8 @@
   a step in the history of the problem `smooth_structures_on_spheres`.
 - Kervaire–Milnor, *Bernoulli numbers, homotopy groups, and a theorem of Rohlin* (ICM 1958): the first lower bound for the
   image of J (denominator of $B_n/4n$) and the conjecture that it is exact, cited on the note `image_of_j_orders`.
+- Mahowald, *On the order of the image of J* (Topology 1967): the 2-primary Kervaire–Milnor order in stems $8j-1$ in ranges
+  (Theorems A–C), cited on the same note as history.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
