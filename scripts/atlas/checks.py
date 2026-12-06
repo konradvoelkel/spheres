@@ -1530,7 +1530,7 @@ def check_citation_roles(d: dict[str, Any]) -> list[Finding]:
 
 
 def lean_ns(kind: str) -> str:
-    return f"MotivicAtlas.{FOLDER.get(kind, 'Unstable')}"
+    return f"AtlasOfSpheres.{FOLDER.get(kind, 'Unstable')}"
 
 
 def check_lean(A: Atlas, d: dict[str, Any]) -> list[Finding]:

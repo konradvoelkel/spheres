@@ -66,9 +66,9 @@ Done when a homotopy theorist can land on any page, understand what it says and 
 Done when nothing in the repository or its history should stay private, and the release metadata exist.
 
 1. **Secret scan** of the whole history (gitleaks or similar; its download needs Konrad's word).
-2. **Operational notes out of the repository.** `docs/server/` (server patches, vault steps) belongs to the
-   server repo; local paths (home directory, library, external disk) leave CLAUDE.md, SPEC, the runbook,
-   the skill, the deploy scripts and `docs/VERIFICATION.md` (a library copy is named by title and SHA-256).
+2. **Operational notes out of the repository** (done 2026-12-06 for the tree): the server notes are out of git
+   and go to the server repo; local paths live in the gitignored `CLAUDE.local.md`, and `docs/VERIFICATION.md`
+   names a library copy by its SHA-256.
 3. **History (Konrad decides):** rewrite it to drop those paths and notes, or publish it as it is.
 4. **Names that are hard to change once cited:** the Lean library and namespace are `AtlasOfSpheres`
    (renamed 2026-12-06); the GitHub repository becomes `spheres`, and the server patch's repository remote

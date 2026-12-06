@@ -537,9 +537,9 @@ def test_publisher_commits_pushes_and_builds(
     assert "test_pi_4_0_of_s_3_2" in git(origin, "show", "main:data/atlas.yaml")
     # the new entry's Lean statement is in the same commit (SPEC §15.5)
     changed = git(origin, "show", "--name-only", "--format=", "main")
-    assert "lean/MotivicAtlas/Unstable/S_3_2.lean" in changed, changed
+    assert "lean/AtlasOfSpheres/Unstable/S_3_2.lean" in changed, changed
     assert "theorem test_pi_4_0_of_s_3_2" in git(
-        origin, "show", "main:lean/MotivicAtlas/Unstable/S_3_2.lean"
+        origin, "show", "main:lean/AtlasOfSpheres/Unstable/S_3_2.lean"
     )
     assert not p.run_once()
 
@@ -777,7 +777,7 @@ def test_accept_refuses_raised_verification_without_statement(
     assert sorted(changed) == [
         "data/atlas.yaml",
         "docs/VERIFICATION.md",
-        "lean/MotivicAtlas/Unstable/S_3_2.lean",  # the new entry's statement
+        "lean/AtlasOfSpheres/Unstable/S_3_2.lean",  # the new entry's statement
     ]
     log = git(origin, "show", "main:docs/VERIFICATION.md")
     assert (

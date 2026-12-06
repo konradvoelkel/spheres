@@ -234,7 +234,7 @@ MINIMAL: dict[str, Any] = {
             "verification": dict(CHECKED),
             "lean": {
                 "status": "stub",
-                "declaration": "MotivicAtlas.Unstable.deg",
+                "declaration": "AtlasOfSpheres.Unstable.deg",
                 "mathlib_targets": ["gw"],
             },
             "added": "2026-12-04",

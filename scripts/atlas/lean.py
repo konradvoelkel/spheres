@@ -676,14 +676,12 @@ def entry_file(e: Entry, kind: str) -> str:
     if e.lean.get("file"):
         return str(e.lean["file"])
     if kind == "motivic_unstable":
-        return (
-            f"lean/MotivicAtlas/Unstable/S_{e.target['p']}_{e.target['q']}.lean"
-        )
-    return f"lean/MotivicAtlas/{FOLDER[kind]}/Entries.lean"
+        return f"lean/AtlasOfSpheres/Unstable/S_{e.target['p']}_{e.target['q']}.lean"
+    return f"lean/AtlasOfSpheres/{FOLDER[kind]}/Entries.lean"
 
 
 def namespace(kind: str) -> str:
-    return f"MotivicAtlas.{FOLDER[kind]}"
+    return f"AtlasOfSpheres.{FOLDER[kind]}"
 
 
 def entry_block(
@@ -775,7 +773,7 @@ def _table_cell(
     )
     return Block(
         key=key,
-        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Tables.lean",
+        file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Tables.lean",
         namespace=namespace(kind),
         title=f"tables of the {kind} atlas",
         doc=doc,
@@ -822,7 +820,7 @@ def family_block(
     )
     return Block(
         key=f.id,
-        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Families.lean",
+        file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Families.lean",
         namespace=namespace(kind),
         title=f"families of the {kind} atlas",
         doc=doc,
@@ -899,7 +897,7 @@ def rule_block(
     )
     return Block(
         key=r.id,
-        file=f"lean/MotivicAtlas/{FOLDER[kind]}/Rules.lean",
+        file=f"lean/AtlasOfSpheres/{FOLDER[kind]}/Rules.lean",
         namespace=namespace(kind),
         title=f"rules of the {kind} atlas",
         doc=doc,
@@ -1057,8 +1055,8 @@ def map_rule_block(
     )
     return Block(
         key=mr.id,
-        file="lean/MotivicAtlas/Maps.lean",
-        namespace="MotivicAtlas.Maps",
+        file="lean/AtlasOfSpheres/Maps.lean",
+        namespace="AtlasOfSpheres.Maps",
         title="map rules",
         doc=doc,
         binders=_binders(

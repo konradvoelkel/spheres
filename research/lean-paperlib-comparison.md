@@ -1,7 +1,7 @@
 # PaperLib for the Atlas of Spheres: what it offers, what it costs
 
 > **Decision (Konrad, 2026-12-06):** no dependency and no test build. The atlas references PaperLib (efforts
-> `paperlib_*` in `data/atlas.yaml`, docstrings in `lean/MotivicAtlas/Core.lean`) and may mirror single definitions
+> `paperlib_*` in `data/atlas.yaml`, docstrings in `lean/AtlasOfSpheres/Core.lean`) and may mirror single definitions
 > after reading them. §§3–5 below record the dependency option as it was weighed.
 
 Research of 2026-12-06, read-only. Sources read: PaperLib at commit
@@ -73,7 +73,7 @@ Verdicts:
 - **RHS**: the sheaf stays a placeholder, but its sections over `Spec k` can be a real group.
 - **none**: nothing usable exists.
 
-### 2a. Placeholders in `lean/MotivicAtlas/Core.lean`
+### 2a. Placeholders in `lean/AtlasOfSpheres/Core.lean`
 
 | Ours (file:line) | Best target | Verdict |
 |---|---|---|

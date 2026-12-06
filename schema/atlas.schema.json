@@ -1336,14 +1336,14 @@
                 "string",
                 "null"
               ],
-              "pattern": "^MotivicAtlas\\.Unstable\\.[A-Za-z_][A-Za-z0-9_]*$"
+              "pattern": "^AtlasOfSpheres\\.Unstable\\.[A-Za-z_][A-Za-z0-9_]*$"
             },
             "file": {
               "type": [
                 "string",
                 "null"
               ],
-              "pattern": "^lean/MotivicAtlas/Unstable/[A-Za-z0-9_]+\\.lean$"
+              "pattern": "^lean/AtlasOfSpheres/Unstable/[A-Za-z0-9_]+\\.lean$"
             },
             "statement": {
               "type": [

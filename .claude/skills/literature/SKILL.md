@@ -21,7 +21,7 @@ Then loop:
    or 5 author crawls, or `next` says DONE, or a command fails twice in the same way.
 
 Finish with `uv run python scripts/lit.py note "session: ..."` (what was read, triaged, anything odd), then
-`uv run python scripts/lit.py backup /media/konrad/xtraspace/caches/spheres-literature/backup` (if it refuses,
+`uv run python scripts/lit.py backup DEST` with the backup directory named in `CLAUDE.local.md` (if it refuses,
 say why in the report; do not back up elsewhere), and a three-line report to the user: what was done, what
 `lit.py status` says now, anything for Konrad.
 

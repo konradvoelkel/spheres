@@ -44,7 +44,7 @@ authors ──crawl──▶ papers: new ──triage──▶ triaged ──sta
 | `findings/<paper>.yaml` (local) | what a reading found: quotes, locators, comparisons, drafted entries, cited works | the reading agent |
 | `proposals/<paper>.yaml` (local) | contribution files for `scripts/apply_contribution.py`, built by `check` | `scripts/lit.py` only |
 | `LOG.md` (local) | every state change, with time; session notes | `scripts/lit.py` (and `lit.py note`) |
-| cache (`seeds.yaml: cache`, now `/media/konrad/xtraspace/caches/spheres-literature`) | PDFs and extracted text, with SHA-256 in the state | `scripts/lit.py` only |
+| cache (`seeds.yaml: cache`, a local directory with room; the path is in `CLAUDE.local.md`) | PDFs and extracted text, with SHA-256 in the state | `scripts/lit.py` only |
 
 Progress is not written by hand anywhere: `uv run python scripts/lit.py status` computes it from the state.
 
@@ -102,7 +102,7 @@ parent is missing (the disk is not mounted) or has less than 1 GB free; then say
 rather than backing up somewhere else.
 
 ```bash
-uv run python scripts/lit.py backup /media/konrad/xtraspace/caches/spheres-literature/backup
+uv run python scripts/lit.py backup "$LIT_BACKUP_DIR"
 ```
 
 Jobs:
@@ -146,7 +146,7 @@ statement lines with their PDF pages. A work without an arXiv version (classics,
 `lit.py library`) is read from a local copy that Konrad keeps, never from another website:
 
 ```bash
-uv run python scripts/lit.py start ref-james-1955-reduced-product-spaces --pdf ~/files/math/papers/x/james54.pdf
+uv run python scripts/lit.py start ref-james-1955-reduced-product-spaces --pdf path/to/james54.pdf
 ```
 
 The PDF must start with `%PDF` (some files in the library are saved HTML pages); it is copied into the cache under

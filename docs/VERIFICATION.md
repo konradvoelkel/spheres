@@ -1887,8 +1887,8 @@ $\pi^s_7=\mathbb{Z}/240$, $\pi^s_8=(\mathbb{Z}/2)^2$: consistent.
 
 ## Log, 2026-12-04 (Claude, classical stable: Mahowald, the family η_j)
 
-Read in a scan of the journal version (Topology 16, 1977, received 25 June 1976) from Konrad's local papers
-(`~/files/math/papers/motivic-hz-as-thom/mahowald77.pdf`): page image of p. 249, text of pp. 249–250.
+Read in a scan of the journal version (Topology 16, 1977, received 25 June 1976) from Konrad's library
+(SHA-256 `9982f6312e2eaa57…`): page image of p. 249, text of pp. 249–250.
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
 |---|---|---|---|
@@ -2428,7 +2428,7 @@ part of $\pi^s_{93}$ was not in the atlas. No conflict.
 
 Voevodsky read in Konrad's scan (OCR copy, sha256 6cab8f8a3d6e… of the original scan per the reader's findings), always on
 the page images; printed pages 3–34 of the volume (PDF page = printed page − 2): pp. 3–5, 11–12, 22–27. The other sources
-were read on the page images of the local cache copies (`/media/konrad/xtraspace/caches/spheres-literature/`).
+were read on the page images of the literature campaign's local cache copies.
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
 |---|---|---|---|
@@ -2589,7 +2589,7 @@ Conjecture 2.3.3 was not searched; `partly` is the state the source gives.
 ## Log, 2026-12-06 (Claude, classical: Barratt–Mahowald–Tangora 1970 and Thomeier 1966, first read)
 
 Both were "sources not yet seen" (cited at second hand through Yang–Wu and Barratt–Jones–Mahowald). Konrad supplied scans
-on 2026-12-06 (`~/files/math/docs/new-in-2026-part3/barratt-mahowald-tangora-topology-1970.pdf`, `BF01360248.pdf`); the
+on 2026-12-06 (SHA-256 `95ca7855fb55e912…` and `bc9c5e91ef2ca31c…`); the
 text layers are poor, so the statements were read on rendered page images (100–110 dpi).
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |
@@ -2667,8 +2667,8 @@ no disagreement.
 
 ## Log, 2026-12-06 (Claude, classical: Miyauchi–Mukai 2017, Yang–Wu 2025, Mahowald–Tangora 1967, first read)
 
-All three were "sources not yet seen". Konrad supplied copies on 2026-12-06 (`~/files/math/docs/new-in-2026-part3/`:
-`s40590-016-0154-2.pdf`, `5947.pdf`, `1-s2.0-0040938367900237-main.pdf`); the statements were read on rendered page
+All three were "sources not yet seen". Konrad supplied copies on 2026-12-06 (SHA-256
+`46ebb68741842bbb…`, `3bec32b9370d1335…`, `b8cbf417a0b644fd…`); the statements were read on rendered page
 images.
 
 | Source (version read) | Locator | What it says (paraphrase) | Used by |

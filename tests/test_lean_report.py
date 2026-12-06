@@ -16,7 +16,7 @@ from atlas.loader import load_rt, to_plain
 ROOT = Path(__file__).resolve().parents[1]
 PLAIN: dict[str, Any] = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
 DOM = domain.build(PLAIN)
-CORE = (ROOT / "lean" / "MotivicAtlas" / "Core.lean").read_text(
+CORE = (ROOT / "lean" / "AtlasOfSpheres" / "Core.lean").read_text(
     encoding="utf-8"
 )
 PHS = R.core_placeholders(CORE)
@@ -157,7 +157,7 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
         tmp_path / "lean",
         ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
     )
-    f = tmp_path / "lean" / "MotivicAtlas" / "ClassicalStable" / "Tables.lean"
+    f = tmp_path / "lean" / "AtlasOfSpheres" / "ClassicalStable" / "Tables.lean"
     text = f.read_text(encoding="utf-8")
     block = re.search(
         r"-- ATLAS-PROOF \(human-owned below this line\)\n  sorry\n-- ATLAS-STUB-END: toda_stable_stems\.k0\n",
@@ -177,7 +177,7 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     assert by["toda_stable_stems.k1"]["audit"] == "sorry"
     assert by["toda_stable_stems.k2"]["audit"] is None
     assert rep["audited"] and rep["summary"]["audit"] == {"sorry": 1}
-    (tmp_path / "lean" / "MotivicAtlas" / "Maps.lean").unlink()
+    (tmp_path / "lean" / "AtlasOfSpheres" / "Maps.lean").unlink()
     rep = R.report(DOM, PLAIN, tmp_path / "lean")
     assert {
         s["proof"] for s in rep["statements"] if s["kind"] == "map_rule"

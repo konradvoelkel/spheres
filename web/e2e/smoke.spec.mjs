@@ -534,3 +534,30 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   expect(w.errors).toEqual([]);
   await ctx.close();
 });
+
+test("what's new, the source tables, the release in the footer, and the image of J as a bound (M10)", async ({ page, request, baseURL }) => {
+  const news = await (await request.get("/news/")).text();
+  expect(news).toContain("Initial release, v1.0.0 — not yet released");
+  // the footer of every page names the release (or "Unreleased") and links to what's new
+  expect(news).toMatch(/<footer>\s*<a href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a> · commit /);
+  const tables = await (await request.get("/tables/")).text();
+  const rows = [...tables.matchAll(/<tr id="table-([a-z0-9_]+)">/g)].map((m) => m[1]);
+  expect(rows.length).toBeGreaterThan(30);
+  expect(rows).toContain("toda_unstable_table");
+  for (const id of rows.slice(0, 5)) expect(tables).toMatch(new RegExp(`<tr id="table-${id}"><td><a href="/[a-z0-9-]+/t/${id}/">`));
+  // the image of J is a summand of known groups in stems 15–87: "bound only", not an open problem
+  const fam = await (await request.get("/classical-stable/f/adams_image_of_j_summand/")).text();
+  expect(fam).toContain(">bound only</span>");
+  expect(await (await request.get("/open/")).text()).not.toContain("adams_image_of_j_summand");
+  // in the drawer of stem 23 the summand ℤ/65520 is a bound beside the known group, not "open / unknown"
+  const { errors } = watch(page, baseURL);
+  await page.goto("/classical-stable/#cell=_.23");
+  const drawer = page.locator("#drawer");
+  await expect(drawer).toContainText("65520");
+  await expect(drawer).toContainText("bound only; the group is the value above");
+  await expect(drawer).not.toContainText("open / unknown");
+  // the console says in words what the coefficient buttons do, and links to the legend
+  await expect(page.locator('nav.lcars [data-coef="comp"]')).toContainText("complete at p");
+  await expect(page.locator('nav.lcars a[href="/conventions/#legend-of-the-grid"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});

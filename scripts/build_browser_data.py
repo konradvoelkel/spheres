@@ -46,7 +46,15 @@ def git_version() -> dict[str, Any]:
         except (subprocess.CalledProcessError, FileNotFoundError):
             return ""
 
+    # The last release tag vMAJOR.MINOR.PATCH and the commits since it ("v1.0.0", "v1.0.0+3"); None
+    # before the first release.
+    described = run("describe", "--tags", "--match", "v[0-9]*", "--long")
+    release = None
+    if described:
+        tag, since, _ = described.rsplit("-", 2)
+        release = tag if since == "0" else f"{tag}+{since}"
     return {
+        "release": release,
         "commit": run("rev-parse", "--short=12", "HEAD") or "uncommitted",
         "date": run("log", "-1", "--format=%cs") or "",
         "dirty": bool(

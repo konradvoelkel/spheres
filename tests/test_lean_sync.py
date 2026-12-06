@@ -22,7 +22,9 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     )
     monkeypatch.setattr(S, "ROOT", tmp_path)
     monkeypatch.setattr(S, "LEAN", tmp_path / "lean")
-    monkeypatch.setattr(S, "ROOT_FILE", tmp_path / "lean" / "MotivicAtlas.lean")
+    monkeypatch.setattr(
+        S, "ROOT_FILE", tmp_path / "lean" / "AtlasOfSpheres.lean"
+    )
     return tmp_path
 
 
@@ -59,12 +61,12 @@ def test_header_drift_is_rewritten_when_proof_is_sorry(repo: Path) -> None:
     apply(files)
     assert (
         "Renamed"
-        in (repo / "lean/MotivicAtlas/Unstable/S_2_1.lean").read_text()
+        in (repo / "lean/AtlasOfSpheres/Unstable/S_2_1.lean").read_text()
     )
 
 
 def test_human_proof_is_never_overwritten(repo: Path) -> None:
-    f = repo / "lean/MotivicAtlas/Unstable/S_2_1.lean"
+    f = repo / "lean/AtlasOfSpheres/Unstable/S_2_1.lean"
     f.write_text(
         f.read_text().replace(
             "(human-owned below this line)\n  sorry",
@@ -116,7 +118,7 @@ def test_tracked_entry_without_statement_is_an_error(repo: Path) -> None:
 
 
 def test_missing_declaration_is_generated(repo: Path) -> None:
-    f = repo / "lean/MotivicAtlas/Unstable/S_3_2.lean"
+    f = repo / "lean/AtlasOfSpheres/Unstable/S_3_2.lean"
     f.unlink()
     files, drift, _ = S.plan(atlas(), force=False)
     assert any("file missing" in d for d in drift)
@@ -127,11 +129,11 @@ def test_missing_declaration_is_generated(repo: Path) -> None:
 @pytest.mark.parametrize(
     "axioms,expected",
     [
-        (["propext", "sorryAx", "MotivicAtlas.GW"], "sorry"),
-        (["propext", "MotivicAtlas.GW"], "proved modulo placeholders"),
+        (["propext", "sorryAx", "AtlasOfSpheres.GW"], "sorry"),
+        (["propext", "AtlasOfSpheres.GW"], "proved modulo placeholders"),
         (["propext", "Classical.choice", "Quot.sound"], "proved"),
         (["propext", "Evil.axiom"], "foreign axioms"),
     ],
 )
 def test_classify(axioms: list[str], expected: str) -> None:
-    assert S.classify(axioms, {"MotivicAtlas.GW"})[0] == expected
+    assert S.classify(axioms, {"AtlasOfSpheres.GW"})[0] == expected

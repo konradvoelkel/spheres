@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor } from "../lib/lean.mjs";
 
 const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
-  ({ key, item, kind, atlas, head, needs, file: `lean/MotivicAtlas/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
+  ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
 const LN = {
   statements: [
     st("t.n2_i3", "t", "table", "cu", "theorem t.n2_i3 :\n    Nonempty (Additive (SpherePi 2 3) ≃+ ℤ)"),

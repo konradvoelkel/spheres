@@ -32,7 +32,7 @@ _SECTION = re.compile(r"^/-!\s*##\s*(?P<title>.*?)\s*-/", re.M)
 
 @dataclass(frozen=True)
 class Placeholder:
-    name: str  # without the namespace MotivicAtlas
+    name: str  # without the namespace AtlasOfSpheres
     doc: str
     signature: str  # what follows the name on the axiom's line
     section: str  # the Core.lean section it is declared in
@@ -137,7 +137,7 @@ def report(
     """Everything the /lean/ page and the item pages show of the Lean track."""
     blocks, skipped = L.inventory(dom, plain)
     phs = core_placeholders(
-        (lean_dir / "MotivicAtlas" / "Core.lean").read_text(encoding="utf-8")
+        (lean_dir / "AtlasOfSpheres" / "Core.lean").read_text(encoding="utf-8")
     )
     needs = Needs(phs)
     proofs: dict[str, dict[str, str]] = {}
@@ -195,7 +195,7 @@ def report(
         ph_rows.append(
             {
                 "name": p.name,
-                "decl": f"MotivicAtlas.{p.name}",
+                "decl": f"AtlasOfSpheres.{p.name}",
                 "doc": p.doc,
                 "section": p.section,
                 # set for an axiom that only gives its group a group structure

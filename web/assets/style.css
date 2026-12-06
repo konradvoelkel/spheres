@@ -254,6 +254,7 @@ nav.lcars .lc-guess { --c: var(--lc-red); color: var(--lc-red); background: tran
 nav.lcars .lc-guess span + span { color: inherit; }
 nav.lcars .lc-guess.nope { animation: lc-nope 0.4s; }
 nav.lcars .lc-status { margin: 0; min-height: 1.2rem; padding-left: 4.5rem; color: var(--muted); font-size: 0.8rem; }
+nav.lcars .lc-legend { margin: 0; padding-left: 4.5rem; font-size: 0.8rem; }
 nav.lcars[data-mode="guess"] .lc-status { color: var(--lc-red); }
 @keyframes lc-nope { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { nav.lcars .lc-guess.nope { animation: none; } }
@@ -262,6 +263,7 @@ nav.lcars[data-mode="guess"] .lc-status { color: var(--lc-red); }
   nav.lcars .lc-cap { text-align: left; }
   nav.lcars .lc-row .lc-guess { justify-self: start; }
   nav.lcars .lc-status { padding-left: 0; }
+  nav.lcars .lc-legend { padding-left: 0; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 h2.atlas-heading { font-size: 1.4rem; margin-top: 0.4rem; }

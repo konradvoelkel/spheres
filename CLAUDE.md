@@ -7,8 +7,9 @@ Values, hypotheses, literature with theorem locators, techniques; constraints ca
 Static site at `spheres.konradvoelkel.com` (staging, `noindex`). Responsible: Konrad Völkel privately.
 Design: `SPEC.md` §13 (schema 2).
 
-Cross-project rules: `~/files/work/PLAYBOOK.md` (§5 fresh-project list, §3.10 deploy). The server
-is managed only from `~/files/work/server` (role `spheres`); this repo only delivers files.
+Cross-project rules: the playbook (§5 fresh-project list, §3.10 deploy). The server is managed only from the
+server repo (role `spheres`); this repo only delivers files. Their paths, and the other paths of this machine,
+are in the gitignored `CLAUDE.local.md`.
 
 ## Documents
 
@@ -20,10 +21,12 @@ is managed only from `~/files/work/server` (role `spheres`); this repo only deli
 | `STATUS.md` | What exists, what is checked, what is not. Same commit as the work. Its numbers come from `scripts/status_numbers.py`. |
 | `CHANGELOG.md` | Dated, important changes only. |
 | `TODO.md` | Open tasks only; finished items leave it. |
+| `CITATION.cff` | How to cite the atlas as a whole (a dataset; data CC BY 4.0, code MIT). |
+| `THIRD_PARTY_NOTICES.md` | Third-party components and their licences, generated from the lockfiles by `scripts/third_party.py`. |
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 | `SECURITY.md` | What the site exposes and how to report a security problem. |
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
-| `docs/server/README.md` | The server-repo patches for role `spheres`, their state, and the write path's go-live steps. |
+| `CLAUDE.local.md` | Local, gitignored: paths of this machine (playbook, server repo, literature cache, library) and the server notes. |
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs; Konrad's decision of 2026-12-06 (referenced, not a dependency). |
 | `.claude/agents/literature-reader.md` | The subagent that reads one paper for the literature campaign (Sonnet, effort medium). |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |
@@ -119,7 +122,8 @@ DRY_RUN=1 DEPLOY_BEFORE_PUSH=1 site/deploy.sh
 
 The write path's code (`service/`, `scripts/atlas/`) goes separately and restarts the three units
 (same rules; only once the server patch `0003` is applied). After a dependency change, re-export
-`service/requirements.txt` (command in its first lines; a test checks it):
+`service/requirements.txt` (command in its first lines; a test checks it) and `THIRD_PARTY_NOTICES.md`
+(`uv run python scripts/third_party.py`; `tests/test_third_party.py` checks it):
 
 ```bash
 DRY_RUN=1 site/deploy-app.sh

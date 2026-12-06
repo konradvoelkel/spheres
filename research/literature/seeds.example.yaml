@@ -47,4 +47,4 @@ limits:
   triage_batch: 20
 
 # Where PDFs and extracted text go, first writable wins (LIT_CACHE overrides). Never in the repo.
-cache: [/media/konrad/xtraspace/caches/spheres-literature]
+cache: [/path/to/a/disk/with/room/spheres-literature]

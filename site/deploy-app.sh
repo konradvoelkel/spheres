@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deliver the write path's code (SPEC §14) to /srv/spheres/app, set up its Python environment from
 # service/requirements.txt and restart spheres-web, spheres-mod and spheres-publish. Users, units,
-# Caddy, secrets and the deploy key belong to the server repo (~/files/work/server, role spheres);
+# Caddy, secrets and the deploy key belong to the server repo (role spheres);
 # this script touches none of them and never the service's state (/var/lib/spheres). Modelled on
 # compete's site/deploy-app.sh. Every real run needs Konrad's go-ahead, always the dry run first.
 #

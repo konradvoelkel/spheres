@@ -199,8 +199,8 @@ formalization_targets: [...]  # §13.17
     note: null
   lean:
     status: stub                      # none | stub | partial | proved
-    declaration: MotivicAtlas.Unstable.pi_3_2_of_s_2_1
-    file: null                        # default: lean/MotivicAtlas/Unstable/S_2_1.lean
+    declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_2_1
+    file: null                        # default: lean/AtlasOfSpheres/Unstable/S_2_1.lean
     statement: null                   # optional hand-written Lean statement, §5.2
     mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
   added: 2026-12-04
@@ -437,8 +437,8 @@ backlinks to the entries citing it, and each entry page offers a BibTeX export.
    checks its sides and its resolution.
 5. **Cell consistency** (§2.4): no contradictions between entries, families and rules;
    specialization edges respect requirements; no duplicate cells.
-6. **Lean naming** when `lean.status != none`: declaration under `MotivicAtlas.<Atlas>.`
-   (`MotivicAtlas.Unstable.` for the motivic unstable atlas), file path as in §5.2 unless overridden.
+6. **Lean naming** when `lean.status != none`: declaration under `AtlasOfSpheres.<Atlas>.`
+   (`AtlasOfSpheres.Unstable.` for the motivic unstable atlas), file path as in §5.2 unless overridden.
 7. **LaTeX**: every `latex`, `statement`, `sketch` renders under KaTeX `strict: "error"` with
    the shared macro set (done by the Node build, wired into the same CI job).
 8. **Formatting**: `fmt_atlas.py --check` is clean.
@@ -479,7 +479,7 @@ coverage bar. Deterministic output (sorted keys, stable order) so it can be diff
 
 mathlib has no $\mathbb{A}^1$-homotopy theory, no Milnor–Witt $K$-theory and (as far as
 checked so far ⚠ verify) no Grothendieck–Witt ring. The Lean files therefore declare
-**opaque placeholders** in `MotivicAtlas/Core.lean` (`MotSphere k p q`,
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`MotSphere k p q`,
 `UnstablePi k a b X`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
@@ -492,7 +492,7 @@ the audit enforces that.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
-- **File mapping**: `lean/MotivicAtlas/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
+- **File mapping**: `lean/AtlasOfSpheres/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
   schema 2 one folder per atlas (`ClassicalUnstable/`, `MotivicStable/`, `EtaPeriodic/`, …) with
   `Entries.lean`, `Tables.lean`, `Families.lean`, `Rules.lean`, and the map rules in `Maps.lean`; or `lean.file`.
 - **Marker blocks** with an ownership split:
@@ -527,7 +527,7 @@ only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, 
 `lean-toolchain` and the mathlib dependency pinned to a mathlib release tag (`lakefile.toml`,
 `lake-manifest.json` committed); `lake exe cache get` in CI. mathlib is only needed for
 `Field`/`PerfectField` today and for future targets; the cache is several GB, so local work
-checks `df -h` first and puts it on `xtraspace` if needed.
+checks `df -h` first and puts it on a larger disk if needed.
 
 ### 5.5 What the site shows of it (2026-12-04)
 
@@ -644,7 +644,7 @@ incoming edge, grouped by kind, each with the motivic entries that map to it.
 - `site/deploy.sh`: completeness check of `dist/`, then the canonical
   `rsync -a --chmod=D755,F644 --delete --itemize-changes ${DRY_RUN:+--dry-run} …`;
   accepts only `DRY_RUN=1` or unset; first output line says which.
-- **Server repo** (`~/files/work/server`): DNS `A`/`AAAA` for `spheres` (and `MX` if the
+- **Server repo**: DNS `A`/`AAAA` for `spheres` (and `MX` if the
   impressum address lives there) in `dns/zones/konradvoelkel.com.yml`; role `spheres`
   (Caddy block, docroot `/srv/spheres/www`, strict CSP compatible with build-time KaTeX,
   `X-Robots-Tag: noindex` while staging). Prepared as a diff; **DNS first, then Caddy,
@@ -669,7 +669,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── service/                       # the write path (§14): web, mod, publish, dev, store, drafting, fake_claude
 ├── lean/
 │   ├── lean-toolchain  lakefile.toml  lake-manifest.json  AtlasAudit.lean
-│   └── MotivicAtlas/              # Core.lean, Maps.lean, one folder per atlas:
+│   └── AtlasOfSpheres/              # Core.lean, Maps.lean, one folder per atlas:
 │                                  # Unstable/S_<p>_<q>.lean, ClassicalUnstable/, ClassicalStable/, MotivicStable/,
 │                                  # EtaPeriodic/, C2Unstable/, C2Stable/, Etale/ (Entries, Tables, Families, Rules)
 ├── web/                           # Node, pinned (package-lock), build-time KaTeX
@@ -680,7 +680,6 @@ spheres/                           # repository `spheres` [Q4]
 │   └── e2e/                       # the Playwright smoke
 ├── site/{site.env, build.sh, build-server.sh, quick-check.sh, deploy.sh, deploy-app.sh}   # deploy.local.env gitignored
 ├── docs/VERIFICATION.md           # what was read, per item (§12 [Q2])
-├── docs/server/                   # the server-repo patches for role `spheres`
 ├── research/                      # lean-paperlib-comparison.md; literature/ (README.md tracked, the campaign data local)
 ├── .claude/{agents, skills}/      # the literature reader and the /literature skill
 └── .github/workflows/ci.yml
@@ -778,7 +777,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, publ
    server-repo diff).
 5. Server-repo changes are prepared as a diff and applied only on your go-ahead (DNS first,
    then the role); every deploy runs `DRY_RUN=1` first and needs your word.
-6. The working directory stays `~/files/work/__drafts/spheregroups`.
+6. The working directory stays where it is.
 
 ## 11a. As implemented (2026-12-04)
 
@@ -1565,7 +1564,7 @@ None of them combines expert endorsement votes with literature-level error track
 - Local: `uv run python -m service.dev` serves `dist/`, `/api` and `/mod` on one port with a fake
   Claude (the Playwright smoke runs against it); `--real-claude KEY_FILE` costs money.
 - E-mail addresses are deleted six months after the decision; names are kept as credit.
-- The server side is a patch for the server repo (`docs/server/`, role `spheres`); legal texts
+- The server side is a patch for the server repo (role `spheres`); legal texts
   (privacy, Impressum) are updated in the same commit as the code and go live with it.
 
 ## 15. Contracts and Lean extraction (Konrad, 2026-12-04)
@@ -1684,7 +1683,7 @@ Contracts stay on in tests, `check.sh` and CI; the site build may switch them of
   propositions over `ℤ`; an index slot over `ℕ` takes `Int.toNat e` with the hypothesis `0 ≤ e`);
   a map rule states that the map is bijective on the cells it covers; maps are placeholder
   homomorphisms between the cells' groups.
-- Files: `lean/MotivicAtlas/<Atlas>/…` per atlas, generated with the marker blocks of §5.2.
+- Files: `lean/AtlasOfSpheres/<Atlas>/…` per atlas, generated with the marker blocks of §5.2.
 
 As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
 

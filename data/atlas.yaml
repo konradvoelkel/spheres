@@ -11433,7 +11433,7 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: derivation by the atlas from read statements}
     lean:
       status: stub
-      declaration: MotivicAtlas.Unstable.pi_3_2_of_s_2_1
+      declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_2_1
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
     added: 2026-12-04
   - id: abh_pi_5_2_of_s_3_1_c
@@ -11607,7 +11607,7 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
       status: stub
-      declaration: MotivicAtlas.Unstable.pi_3_2_of_s_3_2_sections
+      declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_3_2_sections
       mathlib_targets: [grothendieck_witt_ring, a1_homotopy_category, brouwer_degree]
     added: 2026-12-04
   - id: pi_5_3_of_s_3_2_c
@@ -11656,7 +11656,7 @@ entries:
         Remark 2.2.2 read on the rendered page (arXiv 2008.03363v3, p. 14). Iso from "hits the generator of Z/2" is the atlas's step.
     lean:
       status: stub
-      declaration: MotivicAtlas.Unstable.pi_5_3_of_s_3_2_c
+      declaration: AtlasOfSpheres.Unstable.pi_5_3_of_s_3_2_c
       statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2)
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
@@ -11688,7 +11688,7 @@ entries:
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
       status: stub
-      declaration: MotivicAtlas.Unstable.pi_6_4_of_s_3_2_c
+      declaration: AtlasOfSpheres.Unstable.pi_6_4_of_s_3_2_c
       statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12)
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
@@ -19239,7 +19239,7 @@ efforts:
         - https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md
         - https://data.palomar-registry.org/api/v1/results
         - https://github.com/mathlib-initiative/formalization.yaml
-    note: "Registry metadata CC0. Suitability: results that could warrant a research paper or note; excludes trivial results, definitions engineered for the conclusion, unsupported claims of famous problems, repackaged work. Searches (keywords homotopy, sphere(s), Hopf, Kervaire, Freudenthal, Hurewicz, Adams, Toda, Steenrod, motivic, Grothendieck–Witt, Witt, Milnor, cobordism, spectral sequence, model/infinity category, Bernoulli, Kummer; MSC 55*, 57Q, 57R, 19, 14F42, 18G, 18N, 11E, 11B68): NO entry on homotopy groups of spheres, stable stems, Hopf invariant one, Kervaire invariant, image of J, Adams conjecture, motivic or A¹-homotopy, Milnor–Witt K-theory, or tmf. Nearest: π₁ infrastructure (classical Seifert–van Kampen for fundamental groupoids, PALOMAR-2026-09-25-000004; π₁ invariance under attaching cells of dimension ≥ 3, PALOMAR-2026-10-05-000001, both Ramos et al.), Bartholdi–Mikhailov on Whitehead's asphericity problem (PALOMAR-2026-10-09-000008), a free Klein-four action on S^∞ and a mapping path space without CW structure (Correia), Kaplansky u ∉ {3,5,7} (Yoo), Wolstenholme primes via Bernoulli numbers, Ramanujan congruences. formal-conjectures requires research proofs to be linked through a Palomar entry. Atlas use: (a) a cross-check source — an atlas value with a Palomar entry can cite it as a machine-checked witness (versioned id + commit); (b) the atlas Lean layer could register Challenge/Solution pairs for its proved cells (e.g. π_k(Sⁿ)=0 for k<n) once statements import only mathlib or TauCeti — the atlas's own MotivicAtlas definitions could not appear in a Challenge; (c) the atlas's efforts schema maps naturally onto formalization.yaml fields (sources/relationship, related_formalizations, automation)."
+    note: "Registry metadata CC0. Suitability: results that could warrant a research paper or note; excludes trivial results, definitions engineered for the conclusion, unsupported claims of famous problems, repackaged work. Searches (keywords homotopy, sphere(s), Hopf, Kervaire, Freudenthal, Hurewicz, Adams, Toda, Steenrod, motivic, Grothendieck–Witt, Witt, Milnor, cobordism, spectral sequence, model/infinity category, Bernoulli, Kummer; MSC 55*, 57Q, 57R, 19, 14F42, 18G, 18N, 11E, 11B68): NO entry on homotopy groups of spheres, stable stems, Hopf invariant one, Kervaire invariant, image of J, Adams conjecture, motivic or A¹-homotopy, Milnor–Witt K-theory, or tmf. Nearest: π₁ infrastructure (classical Seifert–van Kampen for fundamental groupoids, PALOMAR-2026-09-25-000004; π₁ invariance under attaching cells of dimension ≥ 3, PALOMAR-2026-10-05-000001, both Ramos et al.), Bartholdi–Mikhailov on Whitehead's asphericity problem (PALOMAR-2026-10-09-000008), a free Klein-four action on S^∞ and a mapping path space without CW structure (Correia), Kaplansky u ∉ {3,5,7} (Yoo), Wolstenholme primes via Bernoulli numbers, Ramanujan congruences. formal-conjectures requires research proofs to be linked through a Palomar entry. Atlas use: (a) a cross-check source — an atlas value with a Palomar entry can cite it as a machine-checked witness (versioned id + commit); (b) the atlas Lean layer could register Challenge/Solution pairs for its proved cells (e.g. π_k(Sⁿ)=0 for k<n) once statements import only mathlib or TauCeti — the atlas's own AtlasOfSpheres definitions could not appear in a Challenge; (c) the atlas's efforts schema maps naturally onto formalization.yaml fields (sources/relationship, related_formalizations, automation)."
 formalization_targets:
   - item: toda_unstable_table
     why: π₁(S¹)≅ℤ for the unit circle in EuclideanSpace ℝ (Fin 2). mathlib has π₁(AddCircle p)≃*ℤ; only transport along Metric.sphere ≃ₜ Circle ≃ₜ AddCircle and a group-compatible π_1 ≃* FundamentalGroup are missing. Port from TauCeti/Vilin97.

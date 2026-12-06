@@ -15,7 +15,7 @@ against `schema/atlas.schema.json` and against itself (references, indices, stat
 consistency within and across atlases). `scripts/build_browser_data.py` expands families, rules and transport
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
-every item that can be stated, against placeholder notions in `lean/MotivicAtlas/Core.lean`; every proof is
+every item that can be stated, against placeholder notions in `lean/AtlasOfSpheres/Core.lean`; every proof is
 `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
 commits and rebuilds) exists but is not live; the public site is built without it.
 

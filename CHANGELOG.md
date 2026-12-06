@@ -2,6 +2,17 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Going-public groundwork (M10, M11): the Lean library and namespace are `AtlasOfSpheres` (were `MotivicAtlas`,
+  after the old repository), with the schema's file pattern and the data's declarations; the server notes are out
+  of git and local paths out of the tracked files (they live in the gitignored `CLAUDE.local.md`;
+  `docs/VERIFICATION.md` names library copies by SHA-256); `CITATION.cff`; `THIRD_PARTY_NOTICES.md`, generated
+  from the lockfiles and checked by a test.
+- The site: every footer names the release ("Unreleased" until the first tag `v1.0.0`) and the commit; a page
+  "What's new" (`/news/`) whose first entry is the initial release, not yet made; an index of the 39 source tables
+  (`/tables/`) with original, copy read, range and cell count; the coefficient buttons say in words what they do,
+  and the console links to the legend. Open items whose bounds hold while their cells take the group from other
+  sources are labelled "bound only", not "open" (the image of J in stems 15–87, and 14 more), and are no longer
+  listed among the open problems.
 - Write path hardened (review of 2026-12-06): a contribution can no longer add or change Lean source
   (`lean.statement`), and data text cannot leave a Lean doc comment; a Claude draft that fails after its request
   keeps its reservation booked, so failures cannot get around the $5 cap; one failing item no longer stops the

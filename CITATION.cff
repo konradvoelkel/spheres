@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use the Atlas of Spheres, please cite it as below, and cite the original sources of the values you
+  use: every entry names them, with theorem and page.
+type: dataset
+title: "Atlas of Spheres"
+abstract: >-
+  A curated, citeable family of atlases of homotopy groups of spheres, one per homotopy theory (motivic,
+  classical, C2-equivariant, étale and η-periodic; unstable and stable), joined by the maps between them.
+  Each value states its hypotheses and its sources with theorem locators, its status in the literature and
+  how far the atlas has verified it; Lean 4 statements accompany the entries.
+authors:
+  - family-names: Völkel
+    given-names: Konrad
+url: "https://spheres.konradvoelkel.com"
+repository-code: "https://github.com/konradvoelkel/spheres"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - homotopy groups of spheres
+  - stable homotopy theory
+  - motivic homotopy theory
+  - equivariant homotopy theory
+  - Lean 4

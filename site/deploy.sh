@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deliver the site. Caddy, DNS, headers and the certificate belong to the server repo
-# (~/files/work/server, role spheres); this script only delivers. Every real run needs Konrad's
+# (role spheres); this script only delivers. Every real run needs Konrad's
 # go-ahead. Two modes (DEPLOY_MODE in site/deploy.local.env):
 #
 #   files    (until the write path is live) upload the tree built by site/build.sh to the docroot.

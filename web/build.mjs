@@ -43,6 +43,8 @@ const atlases = byId(B.atlases), entries = byId(B.entries), families = byId(B.fa
 const tables = byId(B.tables), mapRules = byId(B.map_rules);
 const VERSION = `${B.version.commit}${B.version.dirty ? "+dirty" : ""}`;
 const VDATE = B.version.date || "";
+// The release tag ("v1.0.0", or "v1.0.0+3" for a build 3 commits after it); "unreleased" before the first one.
+const RELEASE = B.version.release || "";
 // The Lean track (scripts/atlas/lean_report.py), written beside the bundle by build_browser_data.py.
 const LEANF = join(dirname(BUNDLE), "lean.json");
 if (!existsSync(LEANF)) throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
@@ -63,6 +65,14 @@ const afterText = (p) => (p.qualifier ? p.qualifier
 const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
 const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
+// An open item that carries bounds but gives the value of none of its cells (another item gives the group there):
+// it states a bound, so "open" would mislead (M10: the image of J in stems 15–87, where the groups are known).
+// Its badge says "bound only"; /open/ does not list it.
+const BOUND_ONLY = new Set([...B.entries, ...B.families, ...B.tables]
+  .filter((it) => it.status === "open_unknown" && it.value?.bounds && !B.open_cells.some((c) => c.origin_id === it.id)).map((it) => it.id));
+const itemBadge = (it) => (BOUND_ONLY.has(it.id)
+  ? `<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take their value from other sources.">bound only</span>`
+  : statusBadge(it.status));
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
 
 const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
@@ -132,21 +142,24 @@ function consoleBar(a) {
 <button type="button" class="lc-toggle" data-lc-toggle data-js hidden aria-expanded="true"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
 <div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
-<div class="lc-row" data-js hidden><span class="lc-cap">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
+<div class="lc-row" data-js hidden><span class="lc-cap" title="Coefficients">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
 <div class="lc-row" data-js hidden><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div>` +
   `<button type="button" class="lc lc-guess" data-guess aria-describedby="lc-guess-note"><span>Wild</span><span>guesses</span></button></div>
 <p class="lc-status" id="lc-status" aria-live="polite"></p>
+<p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the cells mean</a></p>
 <p id="lc-guess-note" class="sr-only">Hover over this button, or focus it, to fill every cell without a known value with a wild guess taken from the other atlases. It cannot be pressed. Guesses are not mathematics.</p>
 </nav>`;
 }
 
 // The coefficients toggle (SPEC §13.15; Konrad, 2026-12-04: "a toggle to rationalize, localize and complete the groups at
 // primes"): ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ · [1/char], with the prime p chosen beside them. The integral view is the default.
-const COEF_BUTTONS = [["Z", "ℤ", "integral groups"], ["Q", "ℚ", "rationalized: ⊗ ℚ"], ["loc", "ℤ₍ₚ₎", "localized at p: ⊗ ℤ_(p)"],
-  ["comp", "∧ₚ", "completed at p: ⊗ ℤ_p"], ["inv", "[1/char]", "the characteristic of the base inverted"]];
+// Each button says in words what it does (M10: "∧ₚ" alone was cryptic); the symbol stays on its first line.
+const COEF_BUTTONS = [["Z", "ℤ", "integral", "integral groups"], ["Q", "ℚ", "rational", "rationalized: ⊗ ℚ"],
+  ["loc", "ℤ₍ₚ₎", "local at p", "localized at p: ⊗ ℤ_(p)"], ["comp", "∧ₚ", "complete at p", "completed at p: ⊗ ℤ_p"],
+  ["inv", "[1/char]", "char. inverted", "the characteristic of the base inverted"]];
 function coefButtons(a) {
   const btns = COEF_BUTTONS.filter(([k]) => k !== "inv" || a.bases.some((b) => baseChar(b)))
-    .map(([k, label, title]) => `<button type="button" class="lc" data-coef="${k}" aria-pressed="false" title="${esc(title)}"><span>${esc(label)}</span></button>`).join("");
+    .map(([k, label, words, title]) => `<button type="button" class="lc" data-coef="${k}" aria-pressed="false" title="${esc(title)}"><span>${esc(label)}</span><span>${esc(words)}</span></button>`).join("");
   const opts = ATLAS_PRIMES.get(a.id).map((p) => `<option value="${p}">${p}</option>`).join("");
   return `${btns}<label class="lc-prime">p = <select data-prime aria-label="the prime p">${opts}</select></label>`;
 }
@@ -321,7 +334,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/tools/", "Tools"], ["/techniques/", "Techniques"],
-  ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/tables/", "Tables"], ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
@@ -381,7 +394,7 @@ ${STAGING ? '<p class="staging">Preview: content under review. Please do not cit
 ${sub}${body}
 </main>
 <footer>
-Dataset ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
+<a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
 <a href="/atlas.json">atlas.json</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
@@ -448,7 +461,7 @@ for (const r of Object.values(mapRules)) allItems[r.id] = { kind: "map rule", ti
 function itemTemplate(id) {
   const [kind, it] = kindOf(id);
   if (!it) return "";
-  return `<template id="item-${id}"><h3>${titleHtml(it)} ${statusBadge(it.status)} ${verifBadge(it.verification)}</h3>` +
+  return `<template id="item-${id}"><h3>${titleHtml(it)} ${itemBadge(it)} ${verifBadge(it.verification)}</h3>` +
     `<div>${inline(it.statement, `${kind} ${id}`)}</div><h4>Citations</h4>${citeList(it.citations, id)}</template>`;
 }
 
@@ -740,7 +753,7 @@ ${fs("Axes", Object.keys(a.modes).map((m) => `<label><input type="radio" name="a
 ${Object.keys(a.modes).length > 1 ? "" : `<input type="hidden" name="axes" value="${Object.keys(a.modes)[0]}">`}
 ${fs("Status", Object.entries(STATUS_LABEL).map(([k, l]) => `<label><input type="checkbox" name="status" value="${k}"> ${l}</label>`).join("") +
     `<label>Verification <select name="verif"><option value="all">all</option><option value="checked">only checked</option></select></label>`)}
-${fs("Techniques", `<label>Highlight <select name="hl"><option value="primary">primary only</option><option value="contrib">primary + contributory</option><option value="dim">dim the rest</option></select></label>${cats}<p><button type="button" data-clear-tech>Clear techniques</button></p>`)}
+${fs("Techniques", `<label>Highlight the cells that use the techniques ticked below <select name="hl"><option value="primary">as their main technique</option><option value="contrib">as main or supporting technique</option><option value="dim">as main or supporting technique, and dim the rest</option></select></label>${cats}<p><button type="button" data-clear-tech>Clear techniques</button></p>`)}
 </form></details>`;
 
   // The sphere selector sits next to the S^{p,q} heading (UX review 2026-12-04: it was a collapsed table at the bottom of
@@ -862,7 +875,7 @@ const firstSource = (it) => { const c = (it.citations || []).find((x) => refs[x.
 const STATUS_WORD = { proved: "Proved", announced: "Announced (no proof published)", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
 function itemMeta(it, kind, what) {
   const src = firstSource(it);
-  const base = `${what}. ${STATUS_WORD[it.status]}, ${kind} in the ${atlasWords(it.atlas)} atlas${src ? `; source: ${src}` : ""}.`;
+  const base = `${what}. ${BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status]}, ${kind} in the ${atlasWords(it.atlas)} atlas${src ? `; source: ${src}` : ""}.`;
   const tail = " With BibTeX and the links to the other atlases.";
   return { title: itemTitle(it), ld: breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]]),
     description: base.length + tail.length <= 160 ? base + tail : clip(base, 160) };
@@ -969,7 +982,7 @@ for (const e of B.entries) {
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
 <p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
-<p>${statusBadge(e.status)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
+<p>${itemBadge(e)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
 ${valueBlock(e, e.rendered)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${(({ coords, cx }) => `${coords}${cx ? ` <span class="legend">(${cx})</span>` : ""}`)(coordsOf(a, e))}</dd>
@@ -993,7 +1006,7 @@ for (const f of B.families) {
   for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
   const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
-<p>${statusBadge(f.status)} ${verifBadge(f.verification)} <span class="badge">${esc(f.level)}</span></p>
+<p>${itemBadge(f)} ${verifBadge(f.verification)} <span class="badge">${esc(f.level)}</span></p>
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
@@ -1013,7 +1026,7 @@ for (const t of B.tables) {
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
   const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}">statement</a>` : `<span class="legend">none</span>`; };
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
-<p>${statusBadge(t.status)} ${verifBadge(t.verification)}</p>
+<p>${itemBadge(t)} ${verifBadge(t.verification)}</p>
 ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
@@ -1069,7 +1082,7 @@ page("/", {
     author,
     { "@type": "Dataset", "@id": `${ORIGIN}/#dataset`, name: SITE, url: `${ORIGIN}/`, description: HOME_DESC + " Values, hypotheses, references with theorem locators, techniques, and the maps between the atlases.",
       creator: { "@id": author["@id"] }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true, inLanguage: "en",
-      version: VERSION, ...(VDATE ? { dateModified: VDATE } : {}),
+      version: RELEASE || VERSION, ...(VDATE ? { dateModified: VDATE } : {}),
       keywords: ["homotopy groups of spheres", "stable homotopy groups of spheres", "motivic homotopy theory", "A1-homotopy theory",
         "C2-equivariant homotopy theory", "étale homotopy theory", "algebraic topology"],
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` }] },
@@ -1097,7 +1110,7 @@ page("/maps/", {
 });
 
 // ---------- open problems ----------
-const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status));
+const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status) && !BOUND_ONLY.has(it.id));
 const openByAtlas = {};
 // One row per cell, value and status, with the bases it holds over (UX review 2026-12-04: one row per base repeated
 // the cell up to seven times); the links are the same over every base.
@@ -1170,9 +1183,9 @@ const atlasLean = (aid) => {
     (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
     (rows.length ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")})</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Statements</th><th scope="col">Placeholders</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>${rows.map((r) => {
       const [, it] = kindOf(r.item);
-      return `<tr><th scope="row"><a href="${itemUrl(r.item)}#lean" title="${esc(r.item)}">${titleHtml(it)}</a> ${statusBadge(it.status)}</th><td>${esc(KIND_WORDS[r.kind][0])}</td>` +
+      return `<tr><th scope="row"><a href="${itemUrl(r.item)}#lean" title="${esc(r.item)}">${titleHtml(it)}</a> ${itemBadge(it)}</th><td>${esc(KIND_WORDS[r.kind][0])}</td>` +
         `<td>${r.statements.length}${r.skipped ? ` <span class="legend">(${r.skipped} without)</span>` : ""}</td><td>${needsHtml([...r.needs])}</td><td>${proofSummary(r.statements)}</td>` +
-        `<td>${[...r.files].map((f) => `<code>${esc(f.replace(/^lean\/MotivicAtlas\//, ""))}</code>`).join(", ")}</td></tr>`;
+        `<td>${[...r.files].map((f) => `<code>${esc(f.replace(/^lean\/AtlasOfSpheres\//, ""))}</code>`).join(", ")}</td></tr>`;
     }).join("")}</tbody></table></div></details>` : "");
 };
 const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
@@ -1187,7 +1200,7 @@ page("/lean/", {
   title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.", sub: LEAN_SUB,
   body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib. mathlib has no 𝔸¹-homotopy theory and no stable homotopy groups yet, so most statements are stated against opaque placeholders, and every proof is still <code>sorry</code>: nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="cards lean-summary">
-<div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/MotivicAtlas/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
+<div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
 <div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention mathlib notions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere; a proof of one of these would be a proof in Lean</p></div>
 <div class="card"><h3><span class="num">${LS.with_placeholders}</span> need placeholders</h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
 <div class="card"><h3><span class="num">${LS.skipped}</span> without a statement</h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
@@ -1205,14 +1218,14 @@ ${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><ta
   `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
   `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td><td>${esc(t.difficulty || "")}</td></tr>`).join("")}</tbody></table></div>`}
 <h2 id="placeholders">What mathlib would need</h2>
-<p>Each placeholder is an <code>axiom</code> in <code>lean/MotivicAtlas/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
+<p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
     `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${leanDoc(c.doc, c.name)}</span>`).join("")}</th><td>${leanDoc(p.doc, p.name)}</td>` +
     `<td>${p.statements || `0 <span class="legend">(declared, not used yet)</span>`}</td><td>${itemsCell(p.items)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="by-atlas">Statements by atlas</h2>
-<p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/MotivicAtlas/</code>.</p>
+<p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/AtlasOfSpheres/</code>.</p>
 ${leanAtlases.map(atlasLean).join("\n")}
-<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/MotivicAtlas/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property.</p>
+<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property.</p>
 ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemLink(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
 <h2 id="skipped">Without a statement</h2>
 <p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: each case is listed with the reason the generator gave.</p>
@@ -1270,6 +1283,33 @@ for (const t of V.techniques) {
       `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>${u.map(([id, it]) => `<li>${itemLink(id)} <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
   });
 }
+// ---------- source tables: an index of the published tables taken over, by atlas (M10) ----------
+/** The range a table covers, per index: "n 1–8, i 1–12". */
+function tableRange(t) {
+  const lo = {}, hi = {};
+  for (const c of t.cells) for (const [k, x] of Object.entries({ ...(c.target || {}), ...(c.source || {}) })) {
+    if (typeof x !== "number") continue;
+    lo[k] = Math.min(lo[k] ?? x, x); hi[k] = Math.max(hi[k] ?? x, x);
+  }
+  return Object.keys(lo).map((k) => `${k} ${lo[k] === hi[k] ? lo[k] : `${lo[k]}–${hi[k]}`}`).join(", ");
+}
+const tableSources = (t, role) => (t.citations || []).filter((c) => refs[c.ref] && (role ? c.role === role : !["original", "transcribed_from"].includes(c.role)))
+  .map((c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`).join("; ");
+const TABLES_SUB = subnav("Atlases on this page", [["Atlas", ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid))
+  .map((aid) => [`#tables-${aid}`, plainLabel(atlases[aid].label), plural(B.tables.filter((t) => t.atlas === aid).length, "table")])]]);
+page("/tables/", {
+  title: "Source tables", sub: TABLES_SUB,
+  description: `The ${B.tables.length} published tables the atlases take values from, by atlas: original source, the copy read, range and verification.`,
+  body: `<h1>Source tables</h1><p class="lede">The published tables whose values the atlases take over, ${B.tables.length} in all. ` +
+    `The original is the work where the values were first computed; a table transcribed from a later copy (a book, a survey) names both. ` +
+    `Each table has its own page with every cell and its sources.</p>` +
+    ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid)).map((aid) => `<h2 id="tables-${aid}">${inline(atlases[aid].label, aid)}</h2>` +
+      `<div class="tablewrap"><table><thead><tr><th>Table</th><th>Original</th><th>Transcribed from</th><th>Other sources</th><th>Range</th><th>Cells</th><th>Status</th></tr></thead><tbody>` +
+      B.tables.filter((t) => t.atlas === aid).map((t) => `<tr id="table-${t.id}"><td><a href="${itemUrl(t.id)}">${titleHtml(t)}</a></td>` +
+        `<td>${tableSources(t, "original") || "—"}</td><td>${tableSources(t, "transcribed_from") || "—"}</td><td>${tableSources(t, null) || "—"}</td>` +
+        `<td>${esc(tableRange(t))}</td><td>${t.cells.length}</td><td>${statusBadge(t.status)} ${verifBadge(t.verification)}</td></tr>`).join("") +
+      `</tbody></table></div>`).join(""),
+});
 // The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06).
 const NOTES_SUB = subnav("Chapters of this page", [["Chapter", Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
   .map(([k, [label]]) => [`#notes-${k}`, label, plural(NOTES.filter((n) => n.kind === k).length, "note")])]]);
@@ -1426,13 +1466,14 @@ const textVars = {
   contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
-  map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE,
+  map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
 };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
 // their own; they do not nest.
 const writeOnly = (src) => src.replace(/\{\{([#^])write\}\}([\s\S]*?)\{\{\/write\}\}/g, (_m, k, text) => ((k === "#") === WRITE ? text : ""));
 for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
+  ["news", "What's new", "What changed in each release of the Atlas of Spheres; the first, the initial release, is still to come."],
   ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
   ["privacy", "Privacy", WRITE ? "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."

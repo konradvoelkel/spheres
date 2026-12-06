@@ -149,7 +149,7 @@ class Publisher:
 
     def regenerate_lean(self, atlas_text: str) -> list[str]:
         """Every item has a Lean statement (SPEC §15.5): new items get theirs in the same commit."""
-        if not (self.repo / "lean/MotivicAtlas.lean").exists():
+        if not (self.repo / "lean/AtlasOfSpheres.lean").exists():
             return []
         import sync_lean_stubs
         from atlas.loader import to_plain, yaml_rt

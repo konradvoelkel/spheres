@@ -367,7 +367,7 @@ def m_w065(d: dict[str, Any]) -> None:
 
 
 def m_e070(d: dict[str, Any]) -> None:
-    entry(d)["lean"]["declaration"] = "MotivicAtlas.Unstable.other"
+    entry(d)["lean"]["declaration"] = "AtlasOfSpheres.Unstable.other"
 
 
 def m_e071(d: dict[str, Any]) -> None:
@@ -378,7 +378,7 @@ def m_e071(d: dict[str, Any]) -> None:
 def m_e072(d: dict[str, Any]) -> None:
     entry(d)["lean"] = {
         "status": "none",
-        "declaration": "MotivicAtlas.Unstable.deg",
+        "declaration": "AtlasOfSpheres.Unstable.deg",
     }
 
 

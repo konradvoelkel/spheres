@@ -660,7 +660,10 @@ function initGrid(D) {
       const val = document.createElement("span");
       // an open value with bounds says what is known instead of a bare "?" (the image of J in stem 23: ℤ/65520)
       val.innerHTML = x !== v && x.bd && (x.bd[0].length || x.bd[1].length) ? boundsText([x.bd[0], x.bd[1], null]) : D.html[x.h];
-      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${STATUS_LABEL[x.st]}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
+      // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
+      const bound = x !== v && x.st === "open_unknown" && x.bd && (x.bd[0].length || x.bd[1].length);
+      const st = bound ? (v.st === "open_unknown" ? "bound only" : "bound only; the group is the value above") : STATUS_LABEL[x.st];
+      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
       const it = D.items[x.i];
       if (it?.url) {
         const a = document.createElement("a");
