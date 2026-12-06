@@ -166,3 +166,32 @@ export function cellShows(cell, st, fill) {
   }
   return { full, v, filled: null };
 }
+
+/**
+ * What a link knows about its map, with rules that differ only in the completion prime merged (batch 1 of 2026-12-06:
+ * the τ-local region after 2-, 3-, 5- and 7-completion made one link four lines long). props: [[what, by]] from
+ * build.mjs; title(by): the item's title. Returns [{what, by}] for a single property and
+ * [{what: "… (after p-completion)", title (the shared title without its prime), primes: [[p, by]]}] for a merged group.
+ * Only properties of the form "X (after N-completion)" whose items' titles agree once the prime is cut off are merged.
+ */
+export function mergePrimes(props, title) {
+  const RE = /^(.*) \(after (\d+)-completion\)$/;
+  const cut = (t) => String(t || "").replace(/,? after \d+-completion.*$/, "");
+  const out = [];
+  const at = new Map();
+  for (const [what, by] of props) {
+    const m = RE.exec(what);
+    const key = m && `${m[1]}\u0000${cut(title(by))}`;
+    if (m && cut(title(by)) !== String(title(by) || "") && at.has(key)) {
+      at.get(key).primes.push([Number(m[2]), by]);
+      continue;
+    }
+    const e = { what, by };
+    if (m && cut(title(by)) !== String(title(by) || "")) {
+      e.group = { what: `${m[1]} (after p-completion)`, title: cut(title(by)), primes: [[Number(m[2]), by]] };
+      at.set(key, e.group);
+    }
+    out.push(e);
+  }
+  return out.map((e) => (e.group && e.group.primes.length > 1 ? e.group : { what: e.what, by: e.by }));
+}

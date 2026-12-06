@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -122,4 +122,19 @@ test("rationalized values stay in the ℚ view; a completed base is filled from 
   const own = { v: { ...tor.v, "sections|two_primary": { h: 3, pl: "Z/8", st: "proved", lz: TWO } } };
   assert.equal(cellShows(own, st("?base=two_primary"), fill).v.h, 3);
   assert.equal(cellShows(own, st("?base=two_primary"), fill).filled, null);
+});
+
+test("rules that differ only in the completion prime share one clause", () => {
+  const T = { a: "Realization is an isomorphism in weight zero", g: "Realization is an isomorphism in the τ-local region, after 2-completion",
+    s3: "Realization is an isomorphism in the τ-local region, after 3-completion (Stahn)",
+    s5: "Realization is an isomorphism in the τ-local region, after 5-completion (Stahn)", o: "Something else after 3-completion" };
+  const props = [["isomorphism", "a"], ["isomorphism (after 2-completion)", "g"], ["isomorphism (after 3-completion)", "s3"],
+    ["isomorphism (after 5-completion)", "s5"], ["injective (after 3-completion)", "o"]];
+  assert.deepEqual(mergePrimes(props, (by) => T[by]), [
+    { what: "isomorphism", by: "a" },
+    { what: "isomorphism (after p-completion)", title: "Realization is an isomorphism in the τ-local region", primes: [[2, "g"], [3, "s3"], [5, "s5"]] },
+    { what: "injective (after 3-completion)", by: "o" },
+  ]);
+  // a single rule after a completion stays as it was
+  assert.deepEqual(mergePrimes([["isomorphism (after 2-completion)", "g"]], (by) => T[by]), [{ what: "isomorphism (after 2-completion)", by: "g" }]);
 });

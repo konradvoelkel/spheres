@@ -1,6 +1,6 @@
 // Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
@@ -743,17 +743,22 @@ function initGrid(D) {
       const meta = document.createElement("span");
       meta.className = "legend";
       meta.append(" — ");
-      l.props.forEach(([what, by], i) => {
-        if (i) meta.append("; ");
+      const itemLink = (by, text) => {
         const it = D.items[by];
-        meta.append(`${what} by `);
-        if (it?.url) {
-          const ia = document.createElement("a");
-          ia.href = it.url;
-          ia.title = by;
-          ia.textContent = it.title;
-          meta.append(ia);
-        } else meta.append(it?.title || by);
+        if (!it?.url) return text ?? it?.title ?? by;
+        const ia = document.createElement("a");
+        ia.href = it.url;
+        ia.title = text === undefined ? by : `${it.title} (${by})`;
+        ia.textContent = text ?? it.title;
+        return ia;
+      };
+      // rules that differ only in the completion prime share one clause: "… after p-completion, for p = 2, 3, 5, 7"
+      mergePrimes(l.props, (by) => D.items[by]?.title).forEach((e, i) => {
+        if (i) meta.append("; ");
+        meta.append(`${e.what} by `);
+        if (!e.primes) { meta.append(itemLink(e.by)); return; }
+        meta.append(`${e.title}, for p = `);
+        e.primes.forEach(([p, by], j) => { if (j) meta.append(", "); meta.append(itemLink(by, String(p))); });
       });
       li.append(meta);
     }
