@@ -2,6 +2,9 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- The literature campaign files a disagreement the literature has already settled (a misprint corrected later) as
+  `compare: conflicts_settled` with the source that settles it; it goes to a verifier, not to Konrad. `lit.py check`
+  keeps a proposal a verifier edited and writes its new draft beside it.
 - The two tables after Hatcher (`toda_unstable_table`, `toda_stable_stems`) now follow SPEC §13.10: Hatcher is
   `transcribed_from`, Toda's *Composition Methods* `original`, with its Chapter XIV and, at chapter level, the chapters
   where the groups are computed (IV–VII, X, XII, XIII; located by the Contents and Introduction, not read);
