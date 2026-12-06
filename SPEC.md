@@ -305,7 +305,10 @@ Rules are like families but state *relations* rather than values:
 that base > explicit entry on a more general base (specialized) > family > rule. If two
 sources disagree (e.g. an explicit nonzero value inside `morel_vanishing`) the validator
 fails with both ids. Two explicit entries on the same cell are an error unless one
-`supersedes` the other.
+`supersedes` the other. An open item that gives no value, only "?" (with or without bounds), ranks after
+every candidate with a value on the same cell, base and localization, whatever their origins: a bound does not hide
+a group derived elsewhere, for example along an isomorphism rule; it stays shown beside the value (Konrad,
+2026-12-06, after π₂₅(S²) showed "?" beside π₂₅(S³) = ℤ/210).
 
 #### 2.4.1 Exponent rules (2026-12-04)
 

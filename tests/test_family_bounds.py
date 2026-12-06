@@ -133,3 +133,56 @@ def test_the_image_of_j_is_a_cyclic_summand_of_every_known_stem() -> None:
             assert e in known[k], (k, e, known[k])
         checked += 1
     assert checked >= 15  # every stem 15..83 but 71 (and 87, open)
+
+
+def test_a_bound_does_not_hide_a_value_carried_by_an_isomorphism() -> None:
+    """Konrad, 2026-12-06: pi_25(S^2) showed "?" (a family with the bound Z/15) beside pi_25(S^3) = Z/210, though
+    the Hopf isomorphism carries the value across. A valueless candidate ranks after every candidate with a value
+    (SPEC §2.4); the bound stays beside it."""
+    from atlas.kinds import cell_key
+
+    d = minimal()
+    d["rules"].append(
+        {
+            "id": "hopf",
+            "atlas": "cl",
+            "title": "Hopf",
+            "kind": "isomorphism",
+            "where": "i >= 3",
+            "between": [{"n": 2}, {"n": 3}],
+            "base": {"id": "integral"},
+            "status": "proved",
+            "statement": "s",
+            "techniques": [],
+            "citations": [{"ref": "Ref1", "locator": "Ex 4.51"}],
+            "verification": dict(CHECKED),
+            "added": "2026-12-06",
+        }
+    )
+    fam = image_of_j()
+    fam.update(
+        {
+            "id": "bound_s2",
+            "atlas": "cl",
+            "params": ["i"],
+            "where": "i == 3",
+            "target": {"n": 2},
+            "source": {"i": "i"},
+            "group_kind": "abelian",
+            "regime": "unstable",
+        }
+    )
+    fam["value"]["bounds"] = {"contains": ["\\mathbb{Z}/2"]}
+    d["families"].append(fam)
+    A = Atlas(d)
+    slot = A.resolve(A.candidates())[
+        ("cl", cell_key({"n": 2}, {"i": 3}), "sections")
+    ]
+    pick = slot["cands"][slot["pick"]["integral"]]
+    assert (pick.origin, pick.origin_id) == (
+        "rule_iso",
+        "hopf",
+    ) and pick.plain != "?"
+    assert any(
+        c.origin_id == "bound_s2" for c in slot["cands"]
+    )  # shown beside it, not dropped

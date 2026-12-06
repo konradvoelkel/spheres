@@ -256,11 +256,18 @@ def _rational(gv: dict[str, Any]) -> bool:
     return (gv["cand"].localization or {}).get("kind") == "rationalization"
 
 
-def _rank(c: Candidate, b: str) -> tuple[int, int, int, int]:
-    """Integral before localized, then by origin, then a proved (or conjectured...) value before
-    an announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
+def _valueless(c: Candidate) -> bool:
+    """An open item that gives no value, only "?" (perhaps with bounds)."""
+    return c.plain.strip() == "?"
+
+
+def _rank(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
+    """Integral before localized, then a value before a "?" (a bound does not hide a value derived
+    elsewhere, SPEC §13.11), then by origin, then a proved (or conjectured...) value before an
+    announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
     return (
         1 if c.localization else 0,
+        1 if _valueless(c) else 0,
         ORIGIN_RANK[c.origin],
         1 if c.status == "announced" else 0,
         c.specificity.get(b, 99),
@@ -876,6 +883,7 @@ class Atlas:
             cs.sort(
                 key=lambda c: (
                     1 if c.localization else 0,
+                    1 if _valueless(c) else 0,
                     ORIGIN_RANK[c.origin],
                     1 if c.status == "announced" else 0,
                     min(c.specificity.values(), default=99),
