@@ -2877,3 +2877,18 @@ images of pp. 371–372. Two-primary throughout; the stem $8j-1$ is the atlas's 
 | Mahowald 1967 | Theorems A–C (p. 371) | the order is $2^{p(j)+1}$ for $8j$ a power of 2, and in the ranges of Theorem B; Theorem C: $8j\leq2^{15}$ ($j\equiv0,1$ mod 4) or $8j\leq2^{12}$ ($j\equiv2,3$) | the same |
 
 History only: the note's orders rest on Adams and Quillen. The proofs (§§2–5) were not read.
+
+## Log, 2026-12-06 (Claude, classical stable: Toda 1959, p-primary components IV, verifier of the literature campaign)
+
+Read H. Toda, *p-primary components of homotopy groups IV. Compositions and toric constructions*, Mem. Coll. Sci. Univ.
+Kyoto Ser. A 32 (1959) (journal scan, sha256 bb5db711b11f), on page images of pp. 297 and 318–321. $G_k$ is the stable
+stem $k$, $\pi_k(\mathfrak{S};p)$ its $p$-component, $p$ odd.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1959 | Theorem 4.15 (p. 321; also p. 297) | for $k<2p^2(p-1)-3$: $\pi_{2(rp+s)(p-1)-2(r-s)}=\mathbb{Z}/p=\{\beta_1^{r-s-1}\beta_{s+1}\}$ and $\pi_{2(rp+s+1)(p-1)-2(r-s)-1}=\mathbb{Z}/p=\{\alpha_1\beta_1^{r-s-1}\beta_{s+1}\}$ ($0\leq s<r\leq p-1$, the latter for $r-s\neq p-1$), with the $\alpha$'s and $\beta_1^p$; 0 otherwise | `mrw_beta_family_nonzero`, `mrw_alpha1_beta_products_nonzero` (original citations; $r-s=1$) |
+| Toda 1959 | p. 297 | $\beta_s$ ($1\leq s<p$) generates $\pi_{2(sp+s-1)(p-1)-2}(\mathfrak{S};p)=\mathbb{Z}/p$ | the same |
+
+The campaign's findings file transcribed the degrees with $q$ and got them 2 too low; the page image gives the degrees
+above, which match Miller–Ravenel–Wilson's stems. The rest of Theorem 4.15 (the $\alpha'_{rp}$, $\beta_1^r\beta_s$ for $r\geq1$)
+is not entered: the atlas has no odd-primary base. The toric construction (§§1–3) was not read.

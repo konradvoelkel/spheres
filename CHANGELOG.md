@@ -82,6 +82,9 @@
   image of J (denominator of $B_n/4n$) and the conjecture that it is exact, cited on the note `image_of_j_orders`.
 - Mahowald, *On the order of the image of J* (Topology 1967): the 2-primary Kervaire–Milnor order in stems $8j-1$ in ranges
   (Theorems A–C), cited on the same note as history.
+- Toda, *p-primary components of homotopy groups IV* (1959), Theorem 4.15: the original of $\beta_t$ and $\alpha_1\beta_t$ for
+  $t\leq p-1$, where the $p$-component is exactly $\mathbb{Z}/p$; cited as original on `mrw_beta_family_nonzero` and
+  `mrw_alpha1_beta_products_nonzero`.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
