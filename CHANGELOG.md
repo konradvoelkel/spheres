@@ -2,6 +2,13 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Notes on the lowest stems (Konrad): "Stem 0 — degree, winding number, orientation" (classical stable stem 0 and
+  $\pi_1(S^1)$), "Stem 1 — the rotation a spin structure sees" (its own note: the Arf note had no words left), and
+  "$\pi_3(S^2)$ — the Hopf invariant, a linking number" (unverified: Hopf 1931 not yet read). An unstable cell's drawer
+  also shows the notes of the stem that a proved, unlocalized suspension isomorphism sends it to, labelled "via
+  suspension" (never the other way: a note about an unstable sphere says nothing about the stem).
+- Lean placeholders over commutative rings, not only fields: the items over $\operatorname{Spec}\mathbb{Z}$ and
+  $\mathbb{Z}_{(p)}$ get Lean statements (738, were 731).
 - A logo (Konrad's idea): Sisyphus pushing a wireframe sphere up a staircase from old to new (leather tomes, cloth
   books, a stack of tablets on top), drawn by `scripts/logo.py` in three sizes (`logo.svg`, `logo-mark.svg` without the figure, `favicon.svg`); the mark stands in the header.
 - Preview images for every page (`og:image`, 1200×630, `twitter:card`): each atlas's pages show a corner of its grid at

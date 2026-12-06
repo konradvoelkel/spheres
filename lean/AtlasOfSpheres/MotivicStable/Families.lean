@@ -101,4 +101,24 @@ theorem levine_weight_zero (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (n
   sorry
 -- ATLAS-STUB-END: levine_weight_zero
 
+-- ATLAS-STUB-BEGIN: rondigs_spec_z_zero_line  sha256:da0025c8116466cb
+/-- Atlas family `rondigs_spec_z_zero_line`: The zeroth Milnor–Witt stem over $\operatorname{Spec}\mathbb{Z}$, weight $\neq0$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_spec_z_zero_line/ -/
+theorem rondigs_spec_z_zero_line (w : ℤ) (h : w ≠ 0) :
+    Nonempty ((StablePi ℤ w w).sections ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_spec_z_zero_line
+
+-- ATLAS-STUB-BEGIN: rondigs_z_p_witt_line  sha256:bd7eaea2c942320b
+/-- Atlas family `rondigs_z_p_witt_line`: The Witt line over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
+Value: W. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_z_p_witt_line/ -/
+theorem rondigs_z_p_witt_line (r : ℕ) [Fact r.Prime] (hr : 5 < r) (w : ℤ) (h : w > 0) :
+    Nonempty ((StablePi (IntLocalization r) w w).sections ≃+ (WittSheaf (IntLocalization r)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_z_p_witt_line
+
 end AtlasOfSpheres.MotivicStable

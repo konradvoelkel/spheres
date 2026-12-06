@@ -64,6 +64,9 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "integral": (None, ""),
     "C2": (None, ""),
     "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
+    # not fields: the placeholders take a commutative ring (Core.lean)
+    "Spec_Z": ("ℤ", ""),
+    "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
 }
 # base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
 BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
@@ -147,7 +150,7 @@ COORDS: dict[str, Callable[[Mapping[str, str]], dict[str, str]]] = {
 
 
 class Unexpressible(Exception):
-    """The item has no Lean statement (open value, free text, a base that is not a field...).
+    """The item has no Lean statement (open value, free text, a base the placeholders do not know...).
 
     `category` is one of the keys of SKIP_CATEGORIES; the message says what exactly."""
 
@@ -163,7 +166,7 @@ SKIP_CATEGORIES: dict[str, str] = {
     "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §13.11, §13.19)",
     "completed": "a completed value outside an ℓ-adic statement",
     "symbol": "a symbol of the value has no Lean rendering",
-    "base": "the base is not a field the placeholders know",
+    "base": "the placeholders know no ring for the base",
     "qualifier": "the map rule's qualifier has no Lean rendering",
     "index": "an index outside the range where the group is defined",
     "level": "the atlas has no sheaves",
@@ -576,7 +579,7 @@ def _ctx(
 ) -> tuple[Ctx, str]:
     if base not in BASE_FIELD:
         raise Unexpressible(
-            f"base {base} is not a field the placeholders know", "base"
+            f"the placeholders know no ring for the base {base}", "base"
         )
     fld, binder = BASE_FIELD[base]
     kinds = {a.id: a.kind for a in dom.atlases.values()}

@@ -10,6 +10,8 @@ import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.Int.Basic
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -39,87 +41,97 @@ namespace AtlasOfSpheres
 
 universe u
 
-/-- Placeholder: pointed motivic spaces over the field `k`. -/
-axiom MotSpace (k : Type u) [Field k] : Type (u + 1)
+/-- `(r)` is a prime ideal of `ℤ` when `r` is a prime number. -/
+instance intSpanPrime (r : ℕ) [Fact r.Prime] : (Ideal.span {(r : ℤ)}).IsPrime :=
+  (Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : r.Prime).ne_zero)).2
+    (Nat.prime_iff_prime_int.mp Fact.out)
+
+/-- The integers localized at the prime `r`, `ℤ_(r)`: the ring of the base `Spec_Z_p`. A real definition. -/
+abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
+  Localization.AtPrime (Ideal.span {(r : ℤ)})
+
+/-- Placeholder: pointed motivic spaces over `Spec k`, for a commutative ring `k`: a field for most
+bases, `ℤ` for `Spec_Z`, `IntLocalization r` for `Spec_Z_p`. -/
+axiom MotSpace (k : Type u) [CommRing k] : Type (u + 1)
 
 /-- Placeholder: the motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}`. -/
-axiom MotSphere (k : Type u) [Field k] (p q : ℕ) : MotSpace k
+axiom MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k
 
 /-- Placeholder: Nisnevich sheaves of abelian groups on smooth `k`-schemes. -/
-axiom AbSheaf (k : Type u) [Field k] : Type (u + 1)
+axiom AbSheaf (k : Type u) [CommRing k] : Type (u + 1)
 
 /-- Placeholder: isomorphism of such sheaves. -/
-axiom AbSheaf.Iso {k : Type u} [Field k] : AbSheaf k → AbSheaf k → Prop
+axiom AbSheaf.Iso {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → Prop
 
 /-- Placeholder: sections over `Spec k`. -/
-axiom AbSheaf.sections {k : Type u} [Field k] : AbSheaf k → Type u
+axiom AbSheaf.sections {k : Type u} [CommRing k] : AbSheaf k → Type u
 
 /-- Placeholder: the group structure on sections. -/
-axiom AbSheaf.sectionsGroup {k : Type u} [Field k] (F : AbSheaf k) : AddCommGroup F.sections
+axiom AbSheaf.sectionsGroup {k : Type u} [CommRing k] (F : AbSheaf k) : AddCommGroup F.sections
 
-noncomputable instance {k : Type u} [Field k] (F : AbSheaf k) : AddCommGroup F.sections :=
+noncomputable instance {k : Type u} [CommRing k] (F : AbSheaf k) : AddCommGroup F.sections :=
   AbSheaf.sectionsGroup F
 
 /-- Placeholder: the homotopy sheaf `π_{a,b}(X)`. -/
-axiom UnstablePi (k : Type u) [Field k] (X : MotSpace k) (a b : ℕ) : AbSheaf k
+axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ) : AbSheaf k
 
 /-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
-axiom KMW (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+axiom KMW (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-- Placeholder: unramified Milnor K-theory `𝐊^{M}_n`. Its sections over a field: PaperLib's
 `TauCeti.MilnorKGroup k n` (`ℕ`-graded; effort `paperlib_milnor_k_grothendieck_witt`). -/
-axiom KM (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+axiom KM (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. Its sections over a field: PaperLib's
 `HermitianKTheory.ringGW0 k` (symmetric bilinear forms modulo metabolic ones). -/
-axiom GW (k : Type u) [Field k] : AbSheaf k
+axiom GW (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the Witt sheaf `𝐖`. Its sections over a field: PaperLib's
 `HermitianKTheory.ringWittGroup k`. -/
-axiom WittSheaf (k : Type u) [Field k] : AbSheaf k
+axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the constant sheaf `ℤ`. -/
-axiom ZSheaf (k : Type u) [Field k] : AbSheaf k
+axiom ZSheaf (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the sheaf of units `𝔾ₘ`. Its sections over a field: mathlib's `Additive kˣ`. -/
-axiom GmSheaf (k : Type u) [Field k] : AbSheaf k
+axiom GmSheaf (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the zero sheaf. -/
-axiom ZeroSheaf (k : Type u) [Field k] : AbSheaf k
+axiom ZeroSheaf (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)`. -/
-axiom StablePi (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
+axiom StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
 `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
-axiom EtaPeriodicPi (k : Type u) [Field k] (m : ℤ) : AbSheaf k
+axiom EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k
 
 /-- Placeholder: the direct sum of two sheaves. -/
-axiom AbSheaf.sum {k : Type u} [Field k] : AbSheaf k → AbSheaf k → AbSheaf k
+axiom AbSheaf.sum {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → AbSheaf k
 
 /-- Placeholder: `F ⊗ ℤ/n` for a sheaf `F`. -/
-axiom AbSheaf.modN {k : Type u} [Field k] : AbSheaf k → ℕ → AbSheaf k
+axiom AbSheaf.modN {k : Type u} [CommRing k] : AbSheaf k → ℕ → AbSheaf k
 
 /-- Placeholder: the constant sheaf of an abelian group. -/
-axiom AbSheaf.const (k : Type u) [Field k] (A : Type) [AddCommGroup A] : AbSheaf k
+axiom AbSheaf.const (k : Type u) [CommRing k] (A : Type) [AddCommGroup A] : AbSheaf k
 
 /-- Placeholder: `0 → F → G → H → 0` is exact. -/
-axiom AbSheaf.IsExtension {k : Type u} [Field k] : AbSheaf k → AbSheaf k → AbSheaf k → Prop
+axiom AbSheaf.IsExtension {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → AbSheaf k → Prop
 
 /-- Placeholder: Asok–Fasel's sheaf `𝐓'_n`. -/
-axiom TprimeSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+axiom TprimeSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-- Placeholder: unramified symplectic K-theory `𝐊^{Sp}_n`. -/
-axiom KSpSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+axiom KSpSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-- Placeholder: Asok–Fasel's sheaf `𝐅_n`. -/
-axiom FSheaf (k : Type u) [Field k] (n : ℤ) : AbSheaf k
+axiom FSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-- Placeholder: the sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`. -/
-axiom GWSheaf (k : Type u) [Field k] (j n : ℤ) : AbSheaf k
+axiom GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k
 
 /-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
-axiom PiF0KQ (k : Type u) [Field k] (s w : ℤ) : AbSheaf k
+axiom PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
 
 /-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`.
 The second half is PaperLib's `Ring.stufe k ≤ 4`; neither PaperLib nor mathlib defines `cd`. -/
@@ -130,12 +142,12 @@ axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
 axiom ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop
 
 /-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
-axiom GWtilde (k : Type u) [Field k] : Type
+axiom GWtilde (k : Type u) [CommRing k] : Type
 
 /-- Placeholder: its group structure. -/
-axiom GWtilde.group (k : Type u) [Field k] : AddCommGroup (GWtilde k)
+axiom GWtilde.group (k : Type u) [CommRing k] : AddCommGroup (GWtilde k)
 
-noncomputable instance (k : Type u) [Field k] : AddCommGroup (GWtilde k) := GWtilde.group k
+noncomputable instance (k : Type u) [CommRing k] : AddCommGroup (GWtilde k) := GWtilde.group k
 
 /-! ## Classical, `C₂`-equivariant and étale -/
 

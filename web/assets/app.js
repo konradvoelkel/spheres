@@ -623,14 +623,20 @@ function initGrid(D) {
         body.append(p);
       }
     }
-    const notes = (c.n || []).map((id) => document.getElementById("note-" + id)).filter(Boolean);
+    // the cell's own notes, then those of the cells suspension carries it to isomorphically, marked so
+    const notes = [...(c.n || []).map((id) => [id, false]), ...(c.vn || []).map((id) => [id, true])]
+      .map(([id, via]) => [document.getElementById("note-" + id), via]).filter(([tpl]) => tpl);
     for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"], ["beyond", "Beyond the atlas"], ["problem", "Problems about this cell"]]) {
-      const ns = notes.filter((tpl) => tpl.dataset.kind === kind);
+      const ns = notes.filter(([tpl]) => tpl.dataset.kind === kind);
       if (!ns.length) continue;
       const h3 = document.createElement("h3");
       h3.textContent = heading;
       body.append(h3);
-      for (const tpl of ns) body.append(tpl.content.cloneNode(true));
+      for (const [tpl, via] of ns) {
+        const frag = tpl.content.cloneNode(true);
+        if (via) frag.querySelector("summary")?.prepend(el("span", "legend via", "via suspension "));
+        body.append(frag);
+      }
     }
     // Dissent about this cell (SPEC §13.14, the errata collection): one line each, linked to /dissent/.
     const errata = (c.er || []).map((id) => document.getElementById("erratum-" + id)).filter(Boolean);

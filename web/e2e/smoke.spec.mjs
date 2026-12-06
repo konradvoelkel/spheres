@@ -236,6 +236,10 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   const dd = d.locator("dd").nth(1);
   expect(await dd.evaluate((n) => n.scrollHeight - n.clientHeight)).toBeLessThanOrEqual(1);
   expect(await dd.evaluate((n) => getComputedStyle(n).overflowY)).toBe("hidden");
+  // notes cross a proved suspension isomorphism from the stem to the unstable cell, never back
+  await expect(d.locator("details.note .via")).toHaveCount(0);
+  await page.goto("/classical-unstable/#cell=5_5");
+  await expect(d.locator("details.note").first().locator("summary")).toContainText(/^via suspension Stem 0/);
   expect(w.errors).toEqual([]);
 });
 

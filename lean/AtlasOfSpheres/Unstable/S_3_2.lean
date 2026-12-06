@@ -55,4 +55,15 @@ theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar
   sorry
 -- ATLAS-STUB-END: pi_2_0_of_s_3_2
 
+-- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:ad8541655e654f50
+/-- Atlas `spec_z_pi_2_2_of_s_3_2`: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
+Value: 0. Missing mathlib notions: none.
+See https://spheres.konradvoelkel.com/motivic-unstable/e/spec_z_pi_2_2_of_s_3_2/ -/
+theorem spec_z_pi_2_2_of_s_3_2 :
+    AbSheaf.Iso (UnstablePi ℤ (MotSphere ℤ 3 2) 2 2) (ZeroSheaf ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: spec_z_pi_2_2_of_s_3_2
+
 end AtlasOfSpheres.Unstable

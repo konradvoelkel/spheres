@@ -41,4 +41,24 @@ theorem oro_vanishing_real (s w : ℤ) (h : (s - w = 1 ∨ s - w = 2 ∨ s - w =
   sorry
 -- ATLAS-STUB-END: oro_vanishing_real
 
+-- ATLAS-STUB-BEGIN: rondigs_spec_z_vanishing  sha256:9c3a89f8a70b30d1
+/-- Atlas vanishing rule `rondigs_spec_z_vanishing`: Stable connectivity of the motivic sphere over $\operatorname{Spec}\mathbb{Z}$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/rondigs_spec_z_vanishing/ -/
+theorem rondigs_spec_z_vanishing (s w : ℤ) (h : s - w < 0) :
+    Nonempty ((StablePi ℤ s w).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_spec_z_vanishing
+
+-- ATLAS-STUB-BEGIN: rondigs_z_p_vanishing  sha256:9a014d5d92e02fb0
+/-- Atlas vanishing rule `rondigs_z_p_vanishing`: Stable connectivity of the motivic sphere over $\operatorname{Spec}\mathbb{Z}_{(p)}$.
+Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
+Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/r/rondigs_z_p_vanishing/ -/
+theorem rondigs_z_p_vanishing (r : ℕ) [Fact r.Prime] (hr : 5 < r) (s w : ℤ) (h : s - w < 0) :
+    Nonempty ((StablePi (IntLocalization r) s w).sections ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: rondigs_z_p_vanishing
+
 end AtlasOfSpheres.MotivicStable

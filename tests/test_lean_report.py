@@ -118,7 +118,10 @@ def test_skips_carry_a_category() -> None:
     assert sk["hopf_splitting_s4_s8"]["category"] == "direct_sum"
     assert sk["aery_uniform_torsion_bound"]["category"] == "localized"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
-    assert any(s["category"] == "base" for s in REP["skipped"])
+    # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
+    assert not any(s["category"] == "base" for s in REP["skipped"])
+    keys = {s["key"] for s in REP["statements"]}
+    assert {"spec_z_pi_2_2_of_s_3_2", "motivic_stable_pi_0_0_spec_z_p"} <= keys
 
 
 def test_placeholders_are_ranked_with_their_items() -> None:

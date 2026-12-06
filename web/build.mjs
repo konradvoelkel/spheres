@@ -710,12 +710,23 @@ function explorerBody(a, pg, isIndex, home = false) {
     }
     const n = [...notesFor(a.id, c.target, c.source), ...problemsFor(a.id, c.target, c.source)];
     n.forEach((id) => usedNotes.add(id));
+    // The notes of the cells a proved isomorphism along suspension ties this cell to, in either direction (Konrad,
+    // 2026-12-06): pi_n(S^n) shows the note on stem 0, pi_{n+1}(S^n) in the stable range those on stem 1.
+    // Notes of the stable cell a proved, unlocalized suspension isomorphism sends this one to ("via suspension"):
+    // only that way round, since a note about an unstable sphere (an exponent, James's orders) says nothing
+    // about the stem.
+    const vn = [];
+    for (const l of c.links || []) {
+      if (!l.map.startsWith("stab") || l.dir !== "out" || !(l.props || []).some((p) => p.property === "iso" && p.status === "proved" && !p.localization)) continue;
+      for (const id of notesFor(l.atlas, l.target, l.source)) if (!n.includes(id) && !vn.includes(id)) vn.push(id);
+    }
+    vn.forEach((id) => usedNotes.add(id));
     // What a rule says about the cell without giving a value (an exponent, SPEC §2.4.1): [rule, text, status, bases].
     const x = (c.constraints || []).map((k) => { used.add(k.rule); return [k.rule, k.text, k.status, k.bases]; });
     const er = errataFor(a.id, c.target, c.source);
     er.forEach((id) => usedErrata.add(id));
     return { id: cellId(c.target, c.source, a), t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), v, links, g,
-      ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
+      ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(vn.length ? { vn } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
   // What the source tables cover, for the caption: outside it an empty cell means "not entered", not "unknown"
