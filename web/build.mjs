@@ -601,7 +601,10 @@ function linksHtml(links, where) {
 function otherVariant(cand, o, h) {
   return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id,
     ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}), ...(o.fg ? { fg: o.fg } : {}),
-    ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}) };
+    ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
+    // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
+    ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length)
+      ? { bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null] } : {}) };
 }
 function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere

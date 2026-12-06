@@ -33,6 +33,11 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
   quotient $\pi_{-3,-4}f_0\mathrm{KQ}$ and enter what is known there as bounds.
 - [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).
 
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are the
+  3-primary classes from stem 31 on (36, 37, 38, 40, 42, …; Ravenel's Table A3.4 names them), most 2-primary summands
+  outside the image of J and the $\mu$ family ($\mathbb{Z}/8$ in 18, 20, 44; $\mathbb{Z}/4$ in 34, 38, 40, 60; the
+  many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so), and the image of J's "open / unknown"
+  status label on cells whose group is known (the label belongs to the group, not to the summand).
 - [ ] Frontier (`scripts/frontier.py`, searches in `research/literature/frontier-searches.yaml`): the first 32 cells searched were nearly all gaps of the atlas itself, not of the literature. Fix: tables whose stated range exceeds their cells (`dugger_isaksen_c_motivic_mw_stems_3_4` has no cell at (−1,−4); `dugger_isaksen_r_motivic_negative_stems` states every s < 0 but stops at weight −5); contraction families that stop after one step (π_{b+1,b}(P¹) = W for b ≥ 3, Morel 2012 Cor. 6.34, Lemma 1.48); Guillou–Isaksen 2024 Tables 12.1, 13.1, 13.2 for the C₂ cells (15,12), (16,12), (17,12) and Belmont–Isaksen 2022 for (15,8); Dugger–Isaksen 2017 Table 1 at (12,14), "16 · 2", announced (Araki–Iriye), after a look at the rendered page; tom Dieck, *Transformation Groups* II.4 for the C₂ self-maps of low fixed dimension. Then the next cells of the list.
 - [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
 - [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).

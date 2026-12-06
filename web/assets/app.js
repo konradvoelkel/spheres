@@ -572,11 +572,7 @@ function initGrid(D) {
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);
-      if (v.bd) {
-        const [cs, ss, note] = v.bd;
-        const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
-        row("Known", parts.join("; ") + (note ? ` — ${note}` : ""), true);
-      }
+      if (v.bd) row("Known", boundsText(v.bd), true);
     } else if (filled) {
       row("Value", `nothing recorded on this base (${D.baseLabels[st.base]})`);
       const x = filled.x;
@@ -650,13 +646,20 @@ function initGrid(D) {
 
   /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
    *  decides the order (SPEC §13.11); the first is the one the grid shows. */
+  /** "contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note]. */
+  function boundsText([cs, ss, note]) {
+    const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
+    return parts.join("; ") + (note ? ` — ${note}` : "");
+  }
+
   function allValues(v) {
     const ol = document.createElement("ol");
     ol.className = "all-values";
     for (const x of [v, ...v.al]) {
       const li = document.createElement("li");
       const val = document.createElement("span");
-      val.innerHTML = D.html[x.h];
+      // an open value with bounds says what is known instead of a bare "?" (the image of J in stem 23: ℤ/65520)
+      val.innerHTML = x !== v && x.bd && (x.bd[0].length || x.bd[1].length) ? boundsText([x.bd[0], x.bd[1], null]) : D.html[x.h];
       li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${STATUS_LABEL[x.st]}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
       const it = D.items[x.i];
       if (it?.url) {

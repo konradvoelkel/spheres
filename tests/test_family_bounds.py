@@ -86,3 +86,50 @@ def test_bundle_carries_the_bounds() -> None:
         c for pg in cls["pages"] for c in pg["cells"] if c["source"] == {"k": 3}
     ]
     assert cell["cands"][0]["bounds"]["contains"] == ["\\mathbb{Z}/24"]
+
+
+def test_the_image_of_j_is_a_cyclic_summand_of_every_known_stem() -> None:
+    """Konrad, 2026-12-06 ("why 8?"): the family `adams_image_of_j_summand` names the image of J in every stem
+    4s - 1 from 15 to 87. Where a table gives the whole integral group, each prime-power part of m(2s) is one of its
+    elementary divisors, i.e. Z/m(2s) is a cyclic direct summand, as Adams and Quillen say."""
+    from atlas import terms as T
+    from atlas.coefficients import fg_form
+    from atlas.expr import adams_m
+    from conftest import ATLAS
+    from ruamel.yaml import YAML
+
+    d = YAML(typ="safe").load(ATLAS.read_text("utf-8"))
+    fam = next(
+        f for f in d["families"] if f["id"] == "adams_image_of_j_summand"
+    )
+    stems = [c.source["k"] for c in Atlas(d).family_candidates(fam)]
+    assert stems == list(range(15, 88, 4))
+    voc = T.Vocabulary({})
+    known: dict[int, list[int]] = {}
+    for t in d["tables"]:
+        if t["atlas"] != "classical_stable" or t["base"]["id"] != "integral":
+            continue
+        for c in t["cells"]:
+            v = c["value"]
+            if v.get("latex", "?") == "?":
+                continue
+            g = fg_form(T.normalize(T.parse(v["plain"], voc), voc))
+            if g is not None and g[0] == 0:
+                known[c["source"]["k"]] = g[1]
+    checked = 0
+    for k in stems:
+        if k not in known:
+            continue
+        m, parts, q = adams_m(k), [], 2
+        while m > 1:
+            if m % q == 0:
+                e = 1
+                while m % q == 0:
+                    m //= q
+                    e *= q
+                parts.append(e)
+            q += 1
+        for e in parts:
+            assert e in known[k], (k, e, known[k])
+        checked += 1
+    assert checked >= 15  # every stem 15..83 but 71 (and 87, open)

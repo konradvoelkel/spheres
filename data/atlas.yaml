@@ -6450,6 +6450,49 @@ families:
         $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
     added: '2026-12-06'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: adams_image_of_j_summand
+    atlas: classical_stable
+    title: The image of J in stem $4s-1$, of order the denominator of $B_{2s}/4s$ (Adams, Quillen)
+    params: [s]
+    where: s >= 4 and s <= 22
+    source: {k: 4*s - 1}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/@{adams_m(4*s-1)}']
+        note: >-
+          a direct summand: the image of J, cyclic of order m(2s), the denominator of B_{2s}/4s, computed by the atlas
+          (Adams, J(X) IV, Theorems 1.5 and 1.6; the factor 2 left open there is settled by the Adams conjecture)
+    statement: >-
+      For $s\geq1$ the image of the stable $J$-homomorphism $\pi_{4s-1}(SO)\cong\mathbb{Z}\to\pi^s_{4s-1}$ is a cyclic
+      direct summand of order $m(2s)$, the denominator of $B_{2s}/4s$: its 2-part is $\mathbb{Z}_{(2)}/(8s)$, and for an
+      odd prime $p$ its $p$-part is $\mathbb{Z}_{(p)}/(ps)$ if $(p-1)\mid 2s$ and $0$ otherwise. This family records the
+      summand in the stems $15\leq4s-1\leq87$, also where the whole group is known, so that each such stem shows the
+      number $m(2s)$ itself (in stems 3, 7 and 11 it is the whole group): $65520$ in stem 23, where the group is written in primary parts. From stem 91 on, the table
+      `adams_image_of_j_stems_91_124` records it.
+    techniques:
+      - {id: adams_conjecture, role: contributory}
+    citations:
+      - {ref: Ravenel2003, locator: 'Theorem 1.1.13 and the paragraph after it (p. 5)', note: 'J(π_{4k−1}SO) cyclic with 2-component Z_(2)/(8k) and p-component Z_(p)/(pk) if (p − 1) | 2k, 0 otherwise; a direct summand; its order a_k is the denominator of B_k/4k (old indexing), tabulated for k ≤ 10'}
+      - {ref: Adams1966, locator: 'Theorems 1.5 and 1.6, and the definition of m(t) (p. 22)', role: original, note: 'the order m(2s), up to a factor 2 in stems 8k − 1'}
+      - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)', note: 'the Adams conjecture, which settles the factor 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Ravenel's Theorem 1.1.13 read on the page image of p. 5 (online PDF of the second edition, 6 March 2008), its
+        table of $a_k$ ($k\leq10$) compared with the atlas's $m(2s)$; Adams and Quillen as read for the table
+        `adams_image_of_j_stems_91_124` (2026-12-04, logged in docs/VERIFICATION.md), not re-read. The numbers
+        $m(2s)$ are the atlas's computation (`adams_m` in scripts/atlas/expr.py); they agree with the integral values of
+        every known stem $4s-1\leq83$.
+    added: '2026-12-06'
   - id: serre_stem_1
     atlas: classical_unstable
     title: 'The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3'
@@ -13682,7 +13725,8 @@ notes:
     text: >-
       In stem $4n-1$ the J-homomorphism $\pi_{4n-1}(O)\cong\mathbb{Z}\to\pi^s_{4n-1}$ has cyclic image of order
       $a_n$: $24, 240, 504, 480, 264, 65520$ for $n=1,\dots,6$. In stems 3, 7 and 11 this is the whole group; in
-      stems 15 and 19 the group is twice as large. The prime factors of $a_n$ follow two rules. The power of $2$ in
+      stems 15 and 19 the group is twice as large; from stem 23 on it is one summand among others, and the drawer of
+      each stem $4n-1$ shows its order (family `adams_image_of_j_summand`, from stem 15). The prime factors of $a_n$ follow two rules. The power of $2$ in
       $a_n$ is $2^{\ell+3}$, where $2^\ell$ is the power of $2$ in $n$. An odd prime $p$ divides $a_n$ exactly when
       $(p-1)/2$ divides $n$, and then to the power $p^{\ell+1}$, where $p^\ell$ is the power of $p$ in $n$. For
       $n=5$: $2^3$ because $5$ is odd, $3$ because $1\mid5$, $11$ because $5\mid5$, and no $5$ or $7$; so
@@ -13694,8 +13738,35 @@ notes:
       - {atlas: classical_stable, source: {k: 11}}
       - {atlas: classical_stable, source: {k: 15}}
       - {atlas: classical_stable, source: {k: 19}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 27}}
+      - {atlas: classical_stable, source: {k: 31}}
+      - {atlas: classical_stable, source: {k: 35}}
+      - {atlas: classical_stable, source: {k: 39}}
+      - {atlas: classical_stable, source: {k: 43}}
+      - {atlas: classical_stable, source: {k: 47}}
+      - {atlas: classical_stable, source: {k: 51}}
+      - {atlas: classical_stable, source: {k: 55}}
+      - {atlas: classical_stable, source: {k: 59}}
+      - {atlas: classical_stable, source: {k: 63}}
+      - {atlas: classical_stable, source: {k: 67}}
+      - {atlas: classical_stable, source: {k: 71}}
+      - {atlas: classical_stable, source: {k: 75}}
+      - {atlas: classical_stable, source: {k: 79}}
+      - {atlas: classical_stable, source: {k: 83}}
+      - {atlas: classical_stable, source: {k: 87}}
+      - {atlas: classical_stable, source: {k: 91}}
+      - {atlas: classical_stable, source: {k: 95}}
+      - {atlas: classical_stable, source: {k: 99}}
+      - {atlas: classical_stable, source: {k: 103}}
+      - {atlas: classical_stable, source: {k: 107}}
+      - {atlas: classical_stable, source: {k: 111}}
+      - {atlas: classical_stable, source: {k: 115}}
+      - {atlas: classical_stable, source: {k: 119}}
+      - {atlas: classical_stable, source: {k: 123}}
     citations:
       - {ref: HatcherVBKT, locator: 'Chapter 4, introduction (p. 107): the table of a_n and the two rules'}
+      - {ref: Ravenel2003, locator: 'Theorem 1.1.13 and the table after it (p. 5)', note: 'the orders a_k for k ≤ 10: 24, 240, 504, 480, 264, 65,520, 24, 16,320, 28,728, 13,200'}
       - {ref: Hatcher2002, locator: '§4.2, pp. 386–387: the dyadic and p-adic rulers, Im J'}
       - {ref: Adams1966, locator: 'Theorems 1.1–1.6 (pp. 21–22)'}
       - {ref: Quillen1971, locator: 'Theorem 1.1 (p. 68)'}
@@ -13726,6 +13797,32 @@ notes:
       - {atlas: classical_stable, source: {k: 11}}
       - {atlas: classical_stable, source: {k: 15}}
       - {atlas: classical_stable, source: {k: 19}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 27}}
+      - {atlas: classical_stable, source: {k: 31}}
+      - {atlas: classical_stable, source: {k: 35}}
+      - {atlas: classical_stable, source: {k: 39}}
+      - {atlas: classical_stable, source: {k: 43}}
+      - {atlas: classical_stable, source: {k: 47}}
+      - {atlas: classical_stable, source: {k: 51}}
+      - {atlas: classical_stable, source: {k: 55}}
+      - {atlas: classical_stable, source: {k: 59}}
+      - {atlas: classical_stable, source: {k: 63}}
+      - {atlas: classical_stable, source: {k: 67}}
+      - {atlas: classical_stable, source: {k: 71}}
+      - {atlas: classical_stable, source: {k: 75}}
+      - {atlas: classical_stable, source: {k: 79}}
+      - {atlas: classical_stable, source: {k: 83}}
+      - {atlas: classical_stable, source: {k: 87}}
+      - {atlas: classical_stable, source: {k: 91}}
+      - {atlas: classical_stable, source: {k: 95}}
+      - {atlas: classical_stable, source: {k: 99}}
+      - {atlas: classical_stable, source: {k: 103}}
+      - {atlas: classical_stable, source: {k: 107}}
+      - {atlas: classical_stable, source: {k: 111}}
+      - {atlas: classical_stable, source: {k: 115}}
+      - {atlas: classical_stable, source: {k: 119}}
+      - {atlas: classical_stable, source: {k: 123}}
     citations:
       - {ref: HatcherVBKT, locator: 'Theorem 4.7 (p. 112)'}
       - {ref: HatcherVBKT, locator: 'Theorem 4.9 (p. 115), Bernoulli denominators'}
@@ -13751,6 +13848,32 @@ notes:
       - {atlas: classical_stable, source: {k: 11}}
       - {atlas: classical_stable, source: {k: 15}}
       - {atlas: classical_stable, source: {k: 19}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 27}}
+      - {atlas: classical_stable, source: {k: 31}}
+      - {atlas: classical_stable, source: {k: 35}}
+      - {atlas: classical_stable, source: {k: 39}}
+      - {atlas: classical_stable, source: {k: 43}}
+      - {atlas: classical_stable, source: {k: 47}}
+      - {atlas: classical_stable, source: {k: 51}}
+      - {atlas: classical_stable, source: {k: 55}}
+      - {atlas: classical_stable, source: {k: 59}}
+      - {atlas: classical_stable, source: {k: 63}}
+      - {atlas: classical_stable, source: {k: 67}}
+      - {atlas: classical_stable, source: {k: 71}}
+      - {atlas: classical_stable, source: {k: 75}}
+      - {atlas: classical_stable, source: {k: 79}}
+      - {atlas: classical_stable, source: {k: 83}}
+      - {atlas: classical_stable, source: {k: 87}}
+      - {atlas: classical_stable, source: {k: 91}}
+      - {atlas: classical_stable, source: {k: 95}}
+      - {atlas: classical_stable, source: {k: 99}}
+      - {atlas: classical_stable, source: {k: 103}}
+      - {atlas: classical_stable, source: {k: 107}}
+      - {atlas: classical_stable, source: {k: 111}}
+      - {atlas: classical_stable, source: {k: 115}}
+      - {atlas: classical_stable, source: {k: 119}}
+      - {atlas: classical_stable, source: {k: 123}}
     citations:
       - {ref: Baez2008Numbers, locator: 'slides 3, 9 and 14: ζ(−1) = −1/12 and the bosonic string in 26 = 24 + 2 dimensions'}
     verification:
@@ -14607,6 +14730,104 @@ notes:
       note: >-
         Read on the page image of p. 249. Theorem 1 is stated for $i\neq2$; for $i=0,1$ the classes are $h_1h_0=0$ and
         $h_1^2$ (detecting $\eta^2$), nothing new, so the note starts at $j=3$ as Lin–Wang–Xu do. The stems in the atlas's range are the atlas's arithmetic.
+  - id: real_j_and_mu_family
+    kind: numerology
+    title: The $\mathbb{Z}/2$ of stems $8k$, $8k+1$, $8k+2$ — real K-theory and the elements $\mu$
+    text: >-
+      Bott periodicity gives $\pi_r(SO)=\mathbb{Z}/2$ for $r\equiv0,1\pmod8$, and Adams showed that $J$ is injective
+      there: the image of $J$ is a summand $\mathbb{Z}/2$ in every stem $8k$ and $8k+1$ ($k\geq1$), generated by
+      $\eta x_{2k}$ and $\eta^2x_{2k}$, where $x_{2k}$ generates the image of $J$ in stem $8k-1$. Adams also found
+      elements $\mu_r$ for $r\equiv1,2\pmod8$, seen by real K-theory (his invariants $d$ and $e$): in stem $8k+1$
+      the image of $J$ and $\mu_{8k+1}$ span a summand $(\mathbb{Z}/2)^2$, in stem $8k+2$ the element $\mu_{8k+2}$ spans
+      a summand $\mathbb{Z}/2$. So real K-theory accounts for two of the three $\mathbb{Z}/2$ of stem 9, the
+      $\mathbb{Z}/2$ in the $\mathbb{Z}/6$ of stem 10 (the $\mathbb{Z}/3$ is $\beta_1$, see the note on odd torsion), two
+      of the four in stem 17 and a summand $\mathbb{Z}/2$ of $\mathbb{Z}/8\oplus\mathbb{Z}/2$ in stem 18.
+    about:
+      - {atlas: classical_stable, source: {k: 8}}
+      - {atlas: classical_stable, source: {k: 9}}
+      - {atlas: classical_stable, source: {k: 10}}
+      - {atlas: classical_stable, source: {k: 16}}
+      - {atlas: classical_stable, source: {k: 17}}
+      - {atlas: classical_stable, source: {k: 18}}
+      - {atlas: classical_stable, source: {k: 24}}
+      - {atlas: classical_stable, source: {k: 25}}
+      - {atlas: classical_stable, source: {k: 26}}
+      - {atlas: classical_stable, source: {k: 32}}
+      - {atlas: classical_stable, source: {k: 33}}
+      - {atlas: classical_stable, source: {k: 34}}
+      - {atlas: classical_stable, source: {k: 40}}
+      - {atlas: classical_stable, source: {k: 41}}
+      - {atlas: classical_stable, source: {k: 42}}
+      - {atlas: classical_stable, source: {k: 48}}
+      - {atlas: classical_stable, source: {k: 49}}
+      - {atlas: classical_stable, source: {k: 50}}
+      - {atlas: classical_stable, source: {k: 56}}
+      - {atlas: classical_stable, source: {k: 57}}
+      - {atlas: classical_stable, source: {k: 58}}
+      - {atlas: classical_stable, source: {k: 64}}
+      - {atlas: classical_stable, source: {k: 65}}
+      - {atlas: classical_stable, source: {k: 66}}
+      - {atlas: classical_stable, source: {k: 72}}
+      - {atlas: classical_stable, source: {k: 73}}
+      - {atlas: classical_stable, source: {k: 74}}
+      - {atlas: classical_stable, source: {k: 80}}
+      - {atlas: classical_stable, source: {k: 81}}
+      - {atlas: classical_stable, source: {k: 82}}
+      - {atlas: classical_stable, source: {k: 88}}
+      - {atlas: classical_stable, source: {k: 89}}
+      - {atlas: classical_stable, source: {k: 90}}
+    citations:
+      - {ref: Adams1966, locator: 'Theorems 1.1–1.4 (pp. 21–22)', note: 'J a monomorphism onto a direct summand for r ≡ 0, 1 mod 8; the elements μ_r for r ≡ 1, 2 mod 8 and the summands they span'}
+      - {ref: Ravenel2003, locator: 'Theorems 1.1.13 and 1.1.14 (p. 5)', note: 'ηx_{2k} and η²x_{2k} generate im J in dimensions 8k and 8k + 1; μ ∈ π_9 and ημ ∈ π_10 among the generators of the 2-component of coker J'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Ravenel p. 5 read on the page image (2026-12-06); Adams's Theorems 1.1–1.4 as read for the table
+        `adams_image_of_j_stems_91_124` (page images pp. 21–22, 2026-12-04, logged), not re-read. Bott periodicity is
+        standard and not cited at a locator. Which summands of stems 9, 10, 17, 18 these are is the atlas's comparison
+        with its values.
+  - id: odd_torsion_outside_image_of_j
+    kind: numerology
+    title: $\mathbb{Z}/3$ in stem 10, $\mathbb{Z}/5$ in stem 38, $\mathbb{Z}/7$ in stem 82 — odd torsion outside the image of J
+    text: >-
+      At an odd prime $p$ the image of $J$ gives the $p$-torsion of the stems $4s-1$ with $(p-1)\mid2s$, starting with
+      $\alpha_1$ in stem $2p-3$. Write $q=2p-2$. The first $p$-torsion outside it is $\beta_1$ in stem $pq-2$: stem 10
+      at $p=3$, 38 at $p=5$, 82 at $p=7$. Up to stem $3pq-6$ six more classes follow, each of order $p$:
+      $\alpha_1\beta_1$, $\beta_1^2$, $\alpha_1\beta_1^2$, $\beta_2$, $\alpha_1\beta_2$, $\beta_1^3$ in stems
+      $(p+1)q-3$, $2pq-4$, $(2p+1)q-5$, $(2p+1)q-2$, $(2p+2)q-3$, $3pq-6$. At $p=3$ these are the $\mathbb{Z}/3$ of stems
+      13, 20, 23, 26, 29, 30 outside the image of $J$; at $p=5$ the $\mathbb{Z}/5$ of stems 45, 76, 83 (and 86, 93,
+      114, where the atlas lacks the whole group). With the image of $J$ this accounts for every $\mathbb{Z}/3$ below
+      stem 31 and every summand of order a power of $p\geq5$ below stem 91. From stem 31 on, more 3-primary classes
+      appear (Ravenel's Table A3.4).
+    about:
+      - {atlas: classical_stable, source: {k: 10}}
+      - {atlas: classical_stable, source: {k: 13}}
+      - {atlas: classical_stable, source: {k: 20}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 26}}
+      - {atlas: classical_stable, source: {k: 29}}
+      - {atlas: classical_stable, source: {k: 30}}
+      - {atlas: classical_stable, source: {k: 38}}
+      - {atlas: classical_stable, source: {k: 45}}
+      - {atlas: classical_stable, source: {k: 76}}
+      - {atlas: classical_stable, source: {k: 82}}
+      - {atlas: classical_stable, source: {k: 83}}
+      - {atlas: classical_stable, source: {k: 86}}
+    citations:
+      - {ref: Ravenel2003, locator: 'Theorem 1.1.14 (p. 5)', note: 'for p ≥ 3 the generators of the p-component of coker J in dimensions ≤ 3pq − 6, each of order p: β₁, α₁β₁, β₁², α₁β₁², β₂, α₁β₂, β₁³'}
+      - {ref: Toda1959, locator: 'Theorem 4.15 (p. 321)', role: original, note: 'the classes β_t (1 ≤ t ≤ p − 1) and α₁β_s, every odd p'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Ravenel's Theorem 1.1.14 read on the page image of p. 5 (online PDF of the second edition, 6 March 2008); Toda's
+        Theorem 4.15 as read by the verifier for `mrw_beta_family_nonzero` (2026-12-06, logged), not re-read. The stems
+        ($q=4$: 10, 13, 20, 23, 26, 29, 30; $q=8$: 38, 45, 76, 83, 86, 93, 114; $p=7$: 82) and the comparison with the
+        atlas's values (every $\mathbb{Z}/3$ below 31, every $p$-power summand for $p\geq5$ below 91) are the
+        atlas's arithmetic.
   - id: beyond_rational_motivic_spheres
     kind: beyond
     title: Rational homotopy of motivic spheres

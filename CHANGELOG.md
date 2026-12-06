@@ -2,6 +2,14 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Konrad: every number in the stable stems should have a "why". The image of J is now recorded in the stems
+  $15\leq4s-1\leq87$ (family `adams_image_of_j_summand`, from `adams_m`), so each drawer names its order: $\mathbb{Z}/65520$
+  in stem 23, $\mathbb{Z}/16320$ in stem 31; the drawer lists an open value's bounds instead of a bare "?". The three
+  image-of-J notes now cover every stem $4s-1$ to 123. Two new numerology notes after Ravenel's Theorems 1.1.13–1.1.14
+  (read on p. 5): `real_j_and_mu_family` (the $\mathbb{Z}/2$ of stems $8k$, $8k+1$, $8k+2$) and
+  `odd_torsion_outside_image_of_j` ($\beta_1$, $\alpha_1\beta_1$, …: every $\mathbb{Z}/3$ below stem 31 and every
+  $p$-power summand, $p\geq5$, below stem 91, together with the image of J). The drawer merges map rules that differ
+  only in the completion prime ("for p = 2, 3, 5, 7").
 - Konrad: `/open/`, `/lean/`, `/notes/` and `/dissent/` get a subnavigation below the main menu in the console's look (links to the sections, no JavaScript needed), and `/open/` shows beside each open cell the explorer's wild guess, marked ⚂ "wild guess, not mathematics" (SPEC §13.22; Playwright test `subnavigation on …`).
 - Konrad: works the atlas cites but nobody here has read, for want of a copy, are listed on `/refs/` under "Sources not
   yet seen", with what a copy would settle and where it was looked for, so that volunteers can help. Reference field
