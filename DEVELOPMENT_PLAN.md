@@ -54,10 +54,11 @@ certificates, the engine on the typed domain) continues alongside M13.
 
 Done when a homotopy theorist can land on any page, understand what it says and trust what it claims.
 
-1. **Pages of sane size, and zoom and pan.** Today `/` is 19.6 MB of HTML, 15 MB of it inline grid data, and
-   repeats `/classical-unstable/`. Simple group values become plain HTML in KaTeX's font; the grid data goes into
-   one cacheable JSON per atlas, which `/` loads too. The grid becomes a map moved by zoom and pan, drawing only
-   the cells in view; the plain table stays on its own page `/<atlas>/table/`. Target: no HTML page above 2 MB.
+1. **Pages of sane size, and zoom and pan.** Pages of sane size done 2026-12-06: `/` was 20 MB of HTML (15.6 MB
+   inline grid data) and is 0.9 MB; simple formulas are plain HTML in KaTeX's fonts, the grid data is one module
+   per atlas (per sphere in the paged atlases) with a hashed name, which `/` shares with `/classical-unstable/`;
+   the build fails on a page above 2 MB (SPEC §13.23). Still to do: the grid becomes a map moved by zoom and pan,
+   drawing only the cells in view; the plain table moves to its own page `/<atlas>/table/`.
 2. **The shipped build is tested.** The end-to-end smoke runs on the `SPHERES_WRITE=0` tree too, as deployed.
 3. **The site explains itself** (done 2026-12-06): console labels in words, `/tables/`, "What's new", the
    release in every footer, the image of J as "bound only".

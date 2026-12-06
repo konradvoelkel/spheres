@@ -4,9 +4,10 @@
 // unexpected scripts, missing env keys; for search: invalid JSON-LD, duplicate titles, descriptions outside
 // 50–170 characters, canonicals to non-canonical pages, a sitemap that is not exactly the indexable pages.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
+import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
@@ -50,6 +51,22 @@ const LEANF = join(dirname(BUNDLE), "lean.json");
 if (!existsSync(LEANF)) throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
 const LN = JSON.parse(readFileSync(LEANF, "utf8"));
 const LEAN_BY = byItem(LN);
+
+// ---------- data modules ----------
+// The explorer's data (the cells of a grid, the console's previews) is not in the page but in a file of its own
+// beside app.js, assets/data/<name>.<hash>.js (M10 "pages of sane size", Konrad 2026-12-06): `/` and the classical
+// unstable atlas share one, and a reader's browser keeps it between pages. The name carries a hash of the content, so
+// a cached copy is never stale. An ES module rather than JSON: the server's CSP (connect-src 'none' while the write
+// path is off) forbids fetch, and import() needs only script-src 'self'. app.js finds it relative to itself.
+const DATA = new Map();
+function dataModule(stem, obj) {
+  const text = `export default ${JSON.stringify(obj)};\n`;
+  const name = `${stem.replace(/[^\w-]/g, "_")}.${createHash("sha256").update(text).digest("hex").slice(0, 12)}.js`;
+  DATA.set(name, text);
+  return name;
+}
+// No HTML page above this (M10); the build fails otherwise.
+const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 
 // ---------- helpers ----------
 const STATUS_LABEL = { proved: "proved", announced: "announced", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
@@ -251,7 +268,7 @@ for (const a of B.atlases) {
   const mode = Object.keys(a.modes)[0];
   for (const c of defaultPage(a).cells) PREVIEW_XY.set(`${a.id}#${cellId(c.target, c.source, a)}`, c.xy[mode]);
 }
-const PREVIEW = JSON.stringify({ html: PH, atlases: previews }).replace(/</g, "\\u003c");
+const PREVIEW_SRC = dataModule("preview", { html: PH, atlases: previews });
 
 // Wild guesses (hover only): for a cell without a known value, what another atlas says there, as if the map in
 // between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
@@ -349,8 +366,9 @@ const pages = new Map();
 const pageMeta = new Map();
 // The two KaTeX fonts nearly every formula uses; preloaded where formulas are, since katex.min.css sets
 // font-display: block (formulas stay invisible until their font is there).
-const KATEX_PRELOAD = ["KaTeX_Main-Regular", "KaTeX_Math-Italic"].map((f) =>
-  `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
+// Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
+const KATEX_PRELOAD = (body) => (/class="katex[ "]/.test(body) ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])] : [])
+  .map((f) => `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>\n`;
 /** BreadcrumbList for a trail of [name, path] pairs; the last one is the page itself. */
 const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, path], i) =>
@@ -418,7 +436,7 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(og[1])}">
 <meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-${body.includes('class="katex"') ? KATEX_PRELOAD : ""}<link rel="stylesheet" href="/assets/katex/katex.min.css">
+${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 ${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
 <body>
@@ -789,7 +807,10 @@ function explorerBody(a, pg, isIndex, home = false) {
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
     const sv = secondValue(v);
     const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
-    return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}">${H[v.h]}${two}${lz}</a></td>`;
+    // the value as plain text too ("Z/84 + (Z/2)^2"): the link's name for screen readers, as in the explorer's grid, and
+    // for readers that take the page's text, where a superscript of the typeset value would be lost (M10)
+    const said = `${v.pl}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`;
+    return `<td><a class="cell${sv ? " two" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.h]}${two}${lz}<span class="sr-only">${esc(said)}</span></a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}.${esc(coverText)} <a href="/conventions/">Indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
@@ -849,15 +870,13 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
 <div>${controls}</div>
 <div>
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
-<div class="gridwrap"><table id="grid" class="grid">${grid}</table></div>
+<div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
 <p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; bottom left when the cell has no integral value, as a small second line under the integral value when it has both</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <h2>Results used here</h2>${listing}
 </div>
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2><button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div><div data-body></div></aside>
-<script type="application/json" id="grid-data">${JSON.stringify(D).replace(/</g, "\\u003c")}</script>
-<script type="application/json" id="preview-data">${PREVIEW}</script>
 ${here.map(itemTemplate).join("\n")}
 ${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n")}
 ${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
@@ -1570,6 +1589,8 @@ for (const [path, text] of writeLater) {
   writeFileSync(join(OUT, path), text);
 }
 pages.delete("/404/");
+mkdirSync(join(OUT, "assets/data"), { recursive: true });
+for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
@@ -1603,6 +1624,8 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
     const ok = existsSync(join(OUT, t)) && (statSync(join(OUT, t)).isFile() || existsSync(join(OUT, t, "index.html")));
     if (!ok) problems.push(`${relative(OUT, f)}: broken link ${t}`);
   }
+  if (Buffer.byteLength(html) > MAX_PAGE_BYTES) problems.push(`${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`);
+  for (const m of html.matchAll(/data-(?:src|preview)="([^"]*)"/g)) if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (/<script(?![^>]*(type="module" src="\/assets\/app\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { if (JSON.parse(m[1])["@context"] !== "https://schema.org") throw new Error("no @context"); } catch (e) { problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`); }
@@ -1631,4 +1654,7 @@ if (problems.length) {
   console.error(problems.slice(0, 40).join("\n"));
   throw new Error(`build: ${problems.length} problem(s)`);
 }
-console.log(`build: ${pages.size + 1} pages, ${files.length} files, ${texCount()} formulas, ${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`);
+const ts = texStats();
+const big = files.filter((f) => f.endsWith(".html")).map((f) => [statSync(f).size, relative(OUT, f)]).sort((x, y) => y[0] - x[0])[0];
+console.log(`build: ${pages.size + 1} pages, ${files.length} files, ${texCount()} formulas (${ts.plain} inline as plain HTML, ${ts.katex} by KaTeX` +
+  `${ts.mismatch.length ? `, ${ts.mismatch.length} of them read differently by plainmath.mjs` : ""}), largest page ${big[1]} ${(big[0] / 1048576).toFixed(2)} MB, ${DATA.size} data modules, ${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`);

@@ -3,9 +3,12 @@
 // Inline: $math$, `code`, **bold**, *em*, [text](url). Everything else is escaped.
 import katex from "katex";
 import { readFileSync } from "node:fs";
+import { plainTex, compareShape } from "./plainmath.mjs";
 
 const MACROS = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
 const cache = new Map();
+// How the inline formulas were written: as plain HTML in KaTeX's fonts (plainmath.mjs), or by KaTeX.
+const stats = { plain: 0, katex: 0, mismatch: [] };
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -17,9 +20,20 @@ export function tex(src, display = false, where = "") {
   if (cache.has(key)) return cache.get(key);
   let html;
   try {
+    // KaTeX checks every formula (strict), also the ones written as plain HTML below
     html = katex.renderToString(src, { displayMode: display, throwOnError: true, strict: "error", macros: { ...MACROS }, output: "htmlAndMathml" });
   } catch (e) {
     throw new Error(`KaTeX failed${where ? " in " + where : ""}: ${e.message}\n  source: ${src}`);
+  }
+  // A simple inline formula as plain HTML (M10 "pages of sane size"), if it has the structure and the fonts of
+  // KaTeX's own reading of it (its MathML); otherwise KaTeX's markup.
+  const plain = display ? null : plainTex(src, MACROS);
+  if (plain && plain.shape === compareShape(html)) {
+    html = plain.html;
+    stats.plain++;
+  } else {
+    if (plain) stats.mismatch.push(src);
+    stats.katex++;
   }
   cache.set(key, html);
   return html;
@@ -27,6 +41,11 @@ export function tex(src, display = false, where = "") {
 
 export function texCount() {
   return cache.size;
+}
+
+/** { plain, katex, mismatch: [sources] }: how many formulas plainmath.mjs wrote, how many KaTeX. */
+export function texStats() {
+  return stats;
 }
 
 function inlineText(s) {

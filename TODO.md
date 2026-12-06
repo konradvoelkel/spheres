@@ -11,17 +11,17 @@ sections below follow it.
   `apple-touch-icon.png` (180 px) and a square avatar for the repository.
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
-- [ ] Pages of sane size (as decided 2026-12-06): simple group values as plain HTML in KaTeX's font (10 of the
-  15 MB), the grid data out of the HTML into one cacheable JSON per atlas, `/` loading the same JSON; no HTML
-  page above 2 MB.
+- [ ] Server (role `spheres`, server repo): `/assets/data/*` may be cached for good (`Cache-Control: public,
+  max-age=31536000, immutable`): the names carry a hash of the content. Today they are revalidated like every page.
 - [ ] End-to-end smoke on the `SPHERES_WRITE=0` tree as deployed (CI and `check.sh` test only the tree with the
   write path).
 - [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
   `date-released` in `CITATION.cff`; at `v1.0.0` the first entry loses "not yet released".
 - [ ] Zoom and pan for the grids instead of scrollbars (Konrad, 2026-12-06; as the map of assess, `web/karte.js`: one
-  world moved by a CSS transform, pointer, wheel, pinch and keys, coarser marks when zoomed out). Together with the
-  page size: only the cells in view are drawn. The static HTML table moves to its own page `/<atlas>/table/`,
-  linked from the map, for readers without JavaScript and for language models, beside `atlas.json`.
+  world moved by a CSS transform, pointer, wheel, pinch and keys, coarser marks when zoomed out): only the cells in
+  view are drawn. The static HTML table of the default view (in the atlas page since M10's page size, each value also
+  as plain text) moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for
+  language models, beside `atlas.json`.
 - [ ] Konrad: review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Konrad: a first review sample beyond the seed (one table per atlas, the maps); the site says what is reviewed.
 

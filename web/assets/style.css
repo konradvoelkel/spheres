@@ -371,3 +371,20 @@ table.open-cells td:nth-child(2) { min-width: 11rem; }
 /* the large logo on /about/ (Konrad, 2026-12-06): beside the first paragraphs, above them on a phone */
 img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margin: 0 0 1rem 1.5rem; }
 @media (max-width: 600px) { img.about-logo { float: none; display: block; max-width: 70%; margin: 0 auto 1rem; } }
+
+/* Simple formulas as plain HTML in KaTeX's fonts (web/lib/plainmath.mjs; M10 "pages of sane size"). The font and the
+   classes mathnormal, mathbb, mathbf, amsrm come from katex.min.css; here the scripts and TeX's spaces between atoms. */
+.katex.ktx { white-space: nowrap; }
+/* TeX's positions in text style: a superscript 0.413em up, a subscript 0.15em down, both at once 0.413em and 0.247em;
+   0.05em after each script (\scriptspace). Lengths in a script's own em, which is 0.7 of the outer one. */
+.katex.ktx sup, .katex.ktx sub { font-size: 0.7em; line-height: 0; vertical-align: baseline; position: relative; margin-right: 0.0714em; }
+.katex.ktx sup { top: -0.59em; }
+.katex.ktx sub { top: 0.2143em; }
+.katex.ktx .ss { display: inline-block; vertical-align: -0.3529em; font-size: 0.7em; line-height: 1; text-align: left; margin-right: 0.0714em; }
+.katex.ktx .ss > sup, .katex.ktx .ss > sub { display: block; font-size: 1em; line-height: 0.943; top: 0; margin-right: 0; }
+.katex.ktx .s1 { margin-right: 0.1667em; }
+.katex.ktx .s2 { margin-right: 0.2222em; }
+.katex.ktx .s3 { margin-right: 0.2778em; }
+.katex.ktx .s4 { margin-right: 1em; }
+.katex.ktx .s5 { margin-right: 2em; }
+.katex.ktx .sn { margin-right: -0.1667em; }
