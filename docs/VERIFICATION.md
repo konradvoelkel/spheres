@@ -2892,3 +2892,15 @@ stem $k$, $\pi_k(\mathfrak{S};p)$ its $p$-component, $p$ odd.
 The campaign's findings file transcribed the degrees with $q$ and got them 2 too low; the page image gives the degrees
 above, which match Miller–Ravenel–Wilson's stems. The rest of Theorem 4.15 (the $\alpha'_{rp}$, $\beta_1^r\beta_s$ for $r\geq1$)
 is not entered: the atlas has no odd-primary base. The toric construction (§§1–3) was not read.
+
+## Log, 2026-12-06 (Claude, C₂ stable: Heller–Ormsby, Proposition 2.12, verifier of the literature campaign)
+
+Read Heller–Ormsby, arXiv 1401.4728v3, on the page image of p. 10 (§2.2). $\pi_n(\mathbb{S}_{C_2})$ is $[S^n,-]_{C_2}$ with
+trivial action, the atlas's $\pi^{C_2}_{n,0}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Heller–Ormsby, arXiv v3 | Proposition 2.12 and the paragraph before it (p. 10) | $\pi_0(\mathbb{S}_{C_2})_{\mathbb{Q}}=\mathbb{Q}\oplus\mathbb{Q}$, $\pi_n(\mathbb{S}_{C_2})_{\mathbb{Q}}=0$ for $n\neq0$; $[Y,X_{\mathbb{Q}}]=[Y,X]\otimes\mathbb{Q}$ for compact $Y$ | families `heller_ormsby_rational_c2_zero`, `heller_ormsby_rational_c2_integer_degrees` |
+
+Only the weight $w=0$ is covered; the other weights of the rational $C_2$-sphere are not entered. Agrees with the integral
+$\pi^{C_2}_{0,0}=\mathbb{Z}\oplus\mathbb{Z}$ (Araki–Iriye) and with the finiteness of the other cells of weight 0 in the tables.

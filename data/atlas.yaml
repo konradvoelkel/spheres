@@ -6336,6 +6336,61 @@ families:
         $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
     added: '2026-12-06'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: heller_ormsby_rational_c2_zero
+    atlas: c2_stable
+    title: 'Rationally, $\pi^{C_2}_{0,0}$ is $\mathbb{Q}\oplus\mathbb{Q}$ (Heller–Ormsby)'
+    params: [s, w]
+    where: s == 0 and w == 0
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Q}\oplus\mathbb{Q}', plain: 'Q + Q'}
+    statement: >-
+      **Rationalized.** $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$.
+    techniques: []
+    citations:
+      - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.12 (v3, p. 10)', note: 'π_0(S_{C2})_Q = Q ⊕ Q, π_n(S_{C2})_Q = 0 for every integer n ≠ 0; X_Q the Bousfield localization at MQ, [Y, X_Q] = [Y, X] ⊗ Q for compact Y'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page image of arXiv 1401.4728v3, p. 10. Their $\pi_n$ is $[S^n,-]_{C_2}$ with trivial action, the
+        atlas's $\pi^{C_2}_{n,0}$; that for the sphere the homotopy of $\mathbb{S}_{\mathbb{Q}}$ is $\pi_*\otimes\mathbb{Q}$ is
+        their remark on compact $Y$. The proposition covers only the weight $w=0$.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: heller_ormsby_rational_c2_integer_degrees
+    atlas: c2_stable
+    title: 'Rationally, the $C_2$-equivariant stems of weight $0$ vanish in nonzero degree (Heller–Ormsby)'
+    params: [s, w]
+    where: w == 0 and s != 0
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      **Rationalized.** $\pi^{C_2}_{s,0}\otimes\mathbb{Q}=0$ for every integer $s\neq0$: in the integer grading the
+      rational $C_2$-sphere has homotopy only in degree $0$. Other weights are not covered by the source.
+    techniques: []
+    citations:
+      - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.12 (v3, p. 10)', note: 'π_0(S_{C2})_Q = Q ⊕ Q, π_n(S_{C2})_Q = 0 for every integer n ≠ 0; X_Q the Bousfield localization at MQ, [Y, X_Q] = [Y, X] ⊗ Q for compact Y'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page image of arXiv 1401.4728v3, p. 10. Their $\pi_n$ is $[S^n,-]_{C_2}$ with trivial action, the
+        atlas's $\pi^{C_2}_{n,0}$; that for the sphere the homotopy of $\mathbb{S}_{\mathbb{Q}}$ is $\pi_*\otimes\mathbb{Q}$ is
+        their remark on compact $Y$. The proposition covers only the weight $w=0$.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: serre_rational_stable_q
     atlas: classical_stable
     title: 'Rationally, $\pi^s_0$ is $\mathbb{Q}$ (Serre)'

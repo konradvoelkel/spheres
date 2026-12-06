@@ -85,6 +85,9 @@
 - Toda, *p-primary components of homotopy groups IV* (1959), Theorem 4.15: the original of $\beta_t$ and $\alpha_1\beta_t$ for
   $t\leq p-1$, where the $p$-component is exactly $\mathbb{Z}/p$; cited as original on `mrw_beta_family_nonzero` and
   `mrw_alpha1_beta_products_nonzero`.
+- Heller–Ormsby, *Galois equivariance and stable motivic homotopy theory*, Proposition 2.12: rationally the $C_2$-equivariant
+  stems of weight 0 are $\mathbb{Q}\oplus\mathbb{Q}$ in degree 0 and vanish otherwise (families
+  `heller_ormsby_rational_c2_zero`, `heller_ormsby_rational_c2_integer_degrees`, ℚ view).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
