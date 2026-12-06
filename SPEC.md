@@ -1345,6 +1345,23 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
 - **Code.** `fillBases` (web/build.mjs) gives the page `fill = {base: [from, p]}`; `cellShows` (web/assets/grid-core.js)
   decides per cell what the grid shows (§13.20, this section); tests in `web/test/grid.test.mjs`.
 
+### 13.22 Subnavigation, and wild guesses on `/open/` (Konrad, 2026-12-06; implemented the same day)
+
+- **Subnavigation.** The long pages `/open/`, `/lean/`, `/notes/` and `/dissent/` start, right below the main menu, with
+  a subnavigation in the console's look (§6.3, `nav.lcars`): rows with a caption and rounded buttons, a second line
+  saying what or how much is there, atlas buttons in their family's hue. It holds plain links to the page's own sections
+  (anchors), so it works without JavaScript and with the keyboard; it is a `<nav>` with its own label, each row a list;
+  nothing in it is pressed or current. Rows wrap on a phone; the colours are the site's, light and dark. `/open/`: the
+  three parts and the atlases with open cells; `/lean/`: its sections and the atlases; `/notes/`: the three chapters
+  (formerly a plain list); `/dissent/`: open and resolved, by kind. Code: `subnav()` and the `sub` option of `page()` in
+  `web/build.mjs`; Playwright test `subnavigation on …` (no JavaScript, every anchor lands, Enter, phone, dark).
+- **Wild guesses on `/open/`.** Each open cell without a value (`open_unknown`) shows, in its own column, the wild guess
+  the explorer's hover-only button shows there (§6.3): the same `guessFor`, the same reason, per base, bases with the
+  same guess on one line. Muted, in a dashed outline, with the die ⚂ and the words "wild guess, not mathematics", never
+  in the colours of a value; a conjectured cell has a value and gets none. The rule is unchanged: the best-ranked link
+  with a value (a conjecture first, then a link at the same base, then stabilization before realizations), else ℤ/2.
+  So where every other atlas says 0, the guess is 0 ($\pi_{2,2}(S^{3,2})$ over Spec ℤ). Display only: no statement, no data.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

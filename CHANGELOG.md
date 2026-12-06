@@ -2,6 +2,7 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Konrad: `/open/`, `/lean/`, `/notes/` and `/dissent/` get a subnavigation below the main menu in the console's look (links to the sections, no JavaScript needed), and `/open/` shows beside each open cell the explorer's wild guess, marked ⚂ "wild guess, not mathematics" (SPEC §13.22; Playwright test `subnavigation on …`).
 - Konrad: works the atlas cites but nobody here has read, for want of a copy, are listed on `/refs/` under "Sources not
   yet seen", with what a copy would settle and where it was looked for, so that volunteers can help. Reference field
   `not_seen` (SPEC §13.10), E091 (a citation of such a work must be `second_hand`). First eight: Oda 1979 and Smith

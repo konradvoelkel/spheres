@@ -40,7 +40,7 @@ function initGrid(D) {
   let from = null;
   writeForm(st);
   const P = JSON.parse(document.getElementById("preview-data")?.textContent || "null");
-  const lc = document.querySelector("nav.lcars");
+  const lc = document.querySelector("nav.lcars:not(.subnav)");
   const lcStatus = document.getElementById("lc-status");
   // The heading names the previewed atlas while a console preview shows; render() puts it back.
   const heading = document.querySelector(".atlas-heading");

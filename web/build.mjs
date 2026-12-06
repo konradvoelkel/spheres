@@ -338,7 +338,18 @@ const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: tr
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap.
  * ld: schema.org data for this page (without @context).
  */
-function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null }) {
+/**
+ * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
+ * links to the page's own sections, right below the main menu. Links only, so it works without JavaScript and with the
+ * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas family?], …]].
+ */
+function subnav(label, rows) {
+  return `<nav class="lcars subnav" aria-label="${esc(label)}">${rows.filter(([, ls]) => ls.length).map(([cap, ls]) =>
+    `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, fam]) =>
+      `<li><a class="lc" href="${href}"${fam ? ` data-family="${fam}"` : ""}><span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
+}
+const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
+function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "" }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
@@ -367,7 +378,7 @@ ${STAGING ? '<p class="staging">Preview: content under review. Please do not cit
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </header>
 <main id="main"${narrow ? ' class="narrow"' : ""}>
-${body}
+${sub}${body}
 </main>
 <footer>
 Dataset ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
@@ -1095,15 +1106,38 @@ for (const c of B.open_cells) {
 }
 // A title that already ends in its status ("…, conjecture") gets no second badge saying the same.
 const statusAfter = (it) => (plainLabel(it.title).toLowerCase().endsWith(STATUS_LABEL[it.status]) ? "" : ` ${statusBadge(it.status)}`);
+// Beside each open cell, the wild guess the explorer's "Wild guesses" button shows there (Konrad, 2026-12-06; SPEC §13.22):
+// guessFor, the same rule and the same reason, per base; bases with the same guess share a line. A conjectured cell has a
+// value of its own, so it gets no guess, as in the explorer.
+function openGuess(c) {
+  if (c.status !== "open_unknown") return "";
+  const gs = new Map();
+  for (const b of c.bases) {
+    const [latex, why] = guessFor(c, b);
+    const k = JSON.stringify([latex, why]);
+    if (!gs.has(k)) gs.set(k, { latex, why, bases: [] });
+    gs.get(k).bases.push(b);
+  }
+  return [...gs.values()].map((g) => `<p class="open-guess"><span class="guess-val">${tex(g.latex, false, "open guess")}` +
+    `<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">wild guess, not mathematics: ${esc(g.why)}` +
+    `${gs.size > 1 ? ` (over ${g.bases.map(baseLabel).join(", ")})` : ""}</span></p>`).join("");
+}
+const openAtlases = ATLAS_ORDER.filter((aid) => openByAtlas[aid]);
+const openCellCount = B.open_cells.length;
+const OPEN_SUB = subnav("Sections of this page", [
+  ["Page", [...(PROBLEMS.length ? [["#problems", "Problems", plural(PROBLEMS.length, "with history", "with history")]] : []),
+    ["#conjectures", "Conjectures", "and open results"], ["#open-cells", "Open cells", "by atlas, with guesses"]]],
+  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#open-${aid}`, fam, kind, familyOf(aid)]; })],
+]);
 page("/open/", {
-  title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
+  title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.", sub: OPEN_SUB,
   body: `<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
-${PROBLEMS.length ? `<h2>Problems and their history</h2><p>Problems of the field that have no cell of their own, open or settled, with the steps that settled them.</p>` +
+${PROBLEMS.length ? `<h2 id="problems">Problems and their history</h2><p>Problems of the field that have no cell of their own, open or settled, with the steps that settled them.</p>` +
   PROBLEMS.map((p) => `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
     `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
-<h2>Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
-<h2>Open cells by atlas</h2>${Object.entries(openByAtlas).map(([aid, cs]) => `<h3>${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table><thead><tr><th>Cell</th><th>Bases</th><th>Status</th><th>What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
-    `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
+<h2 id="conjectures">Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
+<h2 id="open-cells">Open cells by atlas</h2><p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the “Wild guesses” button of the explorer shows there: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>${openAtlases.map((aid) => [aid, openByAtlas[aid]]).map(([aid, cs]) => `<h3 id="open-${aid}">${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span></th><th scope="col">Bases</th><th scope="col">Status</th><th scope="col">What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
+    `<tr><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${openGuess(c)}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
 });
 
 // ---------- lean ----------
@@ -1139,8 +1173,15 @@ const atlasLean = (aid) => {
     }).join("")}</tbody></table></div></details>` : "");
 };
 const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
+const LEAN_SUB = subnav("Sections of this page", [
+  ["Page", [["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#placeholders", "Placeholders", "what mathlib needs"],
+    ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} without a statement`], ["#named", "Named", "by hand"],
+    ["#toolchain", "Toolchain", "and checks"], ["#other-systems", "Other systems", "HoTT and more"]]],
+  ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, familyOf(aid)]; }),
+    ...(mapRuleStmts.length ? [["#map-rules", "Map rules", plural(mapRuleStmts.length, "statement")]] : [])]],
+]);
 page("/lean/", {
-  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.",
+  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.", sub: LEAN_SUB,
   body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib. mathlib has no 𝔸¹-homotopy theory and no stable homotopy groups yet, so most statements are stated against opaque placeholders, and every proof is still <code>sorry</code>: nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="cards lean-summary">
 <div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/MotivicAtlas/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
@@ -1226,13 +1267,15 @@ for (const t of V.techniques) {
       `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>${u.map(([id, it]) => `<li>${itemLink(id)} <span class="badge">${it.kind}</span> <span class="badge">${it.tp.includes(t.id) ? "primary" : "contributory"}</span></li>`).join("")}</ul>`,
   });
 }
+// The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06).
+const NOTES_SUB = subnav("Chapters of this page", [["Chapter", Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
+  .map(([k, [label]]) => [`#notes-${k}`, label, plural(NOTES.filter((n) => n.kind === k).length, "note")])]]);
 page("/notes/", {
-  title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.",
+  title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.", sub: NOTES_SUB,
   body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, what it means, ` +
     `and what the literature knows beyond the cells shown. Each section runs from the oldest discovery to the newest; the year is that of ` +
     `the oldest original source cited. Written by Claude from the cited passages; each note is also shown in the drawer of the cells it is about.</p>` +
-    `<nav class="toc"><ul>${Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
-      .map(([k, [label]]) => `<li><a href="#notes-${k}">${label}</a></li>`).join("")}</ul></nav>` + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
+    Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
     const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
     return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
       const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
@@ -1242,17 +1285,21 @@ page("/notes/", {
 });
 // Open errata first (disagreements first), then the resolved ones; within a state by kind (Konrad, 2026-12-04).
 const errataIn = (state, kind) => ERRATA.filter((e) => e.resolution.state === state && e.kind === kind);
+const DISSENT_STATES = [["open", "Open"], ["resolved", "Resolved"]];
+const DISSENT_SUB = subnav("Sections of this page", DISSENT_STATES.map(([state, label]) => [label, Object.entries(ERRATUM_KIND)
+  .map(([k, kl]) => [k, kl, errataIn(state, k).length]).filter(([, , n]) => n)
+  .map(([k, kl, n]) => [`#dissent-${state}-${k}`, kl, `${n} ${state}`])]));
 page("/dissent/", {
-  title: "Dissent",
+  title: "Dissent", sub: DISSENT_SUB,
   description: "Misprints, errors, wrong citations and open disagreements in the literature on homotopy groups of spheres, and what the atlas enters.",
   body: `<h1>Dissent</h1><p class="lede">Mistakes and open disagreements in the literature that came up while the atlases were checked ` +
     `against it: misprints, errors, wrong attributions, sources that disagree. For each: what the source says at its locator, whether it is ` +
     `settled who is right, and what the atlas enters. Slips of this kind come with every long computation; nothing here belittles the authors, on whose work the atlases rest. ` +
     `Each erratum is also shown in the drawer of the cells it is about.</p>` +
     (ERRATA.length ? "" : "<p>Nothing recorded yet.</p>") +
-    [["open", "Open"], ["resolved", "Resolved"]].map(([state, label]) => {
-      const groups = Object.entries(ERRATUM_KIND).map(([k, kl]) => [kl, errataIn(state, k)]).filter(([, es]) => es.length);
-      return groups.length ? `<h2>${label}</h2>` + groups.map(([kl, es]) => `<h3>${kl}</h3>` +
+    DISSENT_STATES.map(([state, label]) => {
+      const groups = Object.entries(ERRATUM_KIND).map(([k, kl]) => [k, kl, errataIn(state, k)]).filter(([, , es]) => es.length);
+      return groups.length ? `<h2 id="dissent-${state}">${label}</h2>` + groups.map(([k, kl, es]) => `<h3 id="dissent-${state}-${k}">${kl}</h3>` +
         es.map((e) => `<section class="note erratum">${erratumBody(e)}</section>`).join("")).join("") : "";
     }).join(""),
 });
