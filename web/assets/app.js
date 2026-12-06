@@ -1,5 +1,6 @@
-// Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
-// build time; every HTML string in it is KaTeX output produced by our own build, never user input.
+// Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
+// table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
+// formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
 import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 
@@ -22,7 +23,7 @@ const DERIVED = {
 };
 
 
-function initGrid(D) {
+function initGrid(D, P) {
   const form = document.getElementById("controls");
   const table = document.getElementById("grid");
   const counter = document.getElementById("counter");
@@ -39,7 +40,6 @@ function initGrid(D) {
   let sel = null;
   let from = null;
   writeForm(st);
-  const P = JSON.parse(document.getElementById("preview-data")?.textContent || "null");
   const lc = document.querySelector("nav.lcars:not(.subnav)");
   const lcStatus = document.getElementById("lc-status");
   // The heading names the previewed atlas while a console preview shows; render() puts it back.
@@ -1059,9 +1059,25 @@ function initRefSort() {
   if (k) { apply(k); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
 }
 
+/** Load the grid's data (and the console's previews, shared by every atlas page) and start the explorer. Until then,
+ *  and if loading fails, the page shows the static grid of the default view, as without JavaScript. */
+async function loadGrid(table) {
+  const load = (name) => import(new URL(`data/${name}`, import.meta.url).href).then((m) => m.default);
+  let D, P;
+  try {
+    [D, P] = await Promise.all([load(table.dataset.src), table.dataset.preview ? load(table.dataset.preview).catch(() => null) : null]);
+  } catch {
+    const note = document.querySelector(".nojs");
+    if (note) note.textContent = "The grid's data could not be loaded; the grid shows the default view. Reloading the page may help.";
+    return;
+  }
+  initGrid(D, P);
+  document.documentElement.dataset.grid = "ready";
+}
+
 // Start last: everything above (consts included) is initialized by now.
-const dataEl = document.getElementById("grid-data");
-if (dataEl) initGrid(JSON.parse(dataEl.textContent));
+const gridTable = document.querySelector("table#grid[data-src]");
+if (gridTable) loadGrid(gridTable);
 initCopy();
 mountVotes(document);
 initContribute();

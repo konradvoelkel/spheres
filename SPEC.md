@@ -599,7 +599,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   localization, geometric).
 - Highlight modes: *primary only*, *primary + contributory*, *dim non-matching*.
 - Live counters: "14 of 42 cells involve `hopf_fiber_sequences` or `motivic_ehp`".
-- Cells: short KaTeX value; status by **colour and glyph** (✓ proved, ◐ conditional,
+- Cells: short value, typeset at build time (plain HTML in KaTeX's fonts where simple, §13.23); status by **colour and glyph** (✓ proved, ◐ conditional,
   ◇ conjecture, ? open); derived cells (family/rule/specialization) visibly lighter with
   their origin in the tooltip; the `morel_vanishing` region hatched, labelled once.
 - Clicking a cell opens the entry drawer (same content as `/e/<id>/`, which it links to).
@@ -613,8 +613,8 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   explorer, in place of the breadcrumb, rows of rounded buttons (a fourth, *Coeff.*, since §13.15). *Atlas*: one per atlas,
   classical unstable first, the current one filled; they are links. *Base* and *Show*
   (sections or sheaves): the current choice filled. Hovering or focusing a button shows its
-  view at once in the grid (another atlas: its default view, values typeset at build time and
-  embedded in every explorer page, `preview-data`); clicking keeps it. Rows with one choice show it
+  view at once in the grid (another atlas: its default view, values typeset at build time, in one
+  data module shared by every explorer page, §13.23); clicking keeps it. Rows with one choice show it
   disabled. The default level is **sections** wherever an atlas has both; the home page opens on
   the classical unstable explorer, with the atlas cards below.
 - **Coefficients** (Konrad, 2026-12-04): a fourth console row, *Coeff.*, between *Base* and *Show*: ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ ·
@@ -1434,6 +1434,31 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
   in the colours of a value; a conjectured cell has a value and gets none. The rule is unchanged: the best-ranked link
   with a value (a conjecture first, then a link at the same base, then stabilization before realizations), else ℤ/2.
   So where every other atlas says 0, the guess is 0 ($\pi_{2,2}(S^{3,2})$ over Spec ℤ). Display only: no statement, no data.
+
+### 13.23 Pages of sane size (Konrad, 2026-12-06; implemented the same day)
+
+`/` was 20 MB of HTML (`/classical-unstable/` the same again, `/motivic-stable/` 17 MB, 131 pages above 2 MB, `dist/`
+416 MB): every explorer page carried its grid's data inline (15.6 MB on `/`, two thirds of it KaTeX markup, about 2 kB
+for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
+
+- **Simple formulas as plain HTML** (`web/lib/plainmath.mjs`). An inline formula made of letters, digits, Greek
+  letters, `\mathbb` `\mathbf` `\mathrm` `\operatorname` `\mathbin`, the usual operators and relations, groups and
+  sub- and superscripts is written as text in KaTeX's fonts and classes (`<span class="katex ktx">`), with TeX's
+  spaces between atoms, KaTeX's italic corrections and `<sub>`/`<sup>` at TeX's offsets (`style.css`). KaTeX still
+  checks every formula (strict); a plain formula is used only if its characters, fonts and scripts are those of
+  KaTeX's own MathML for it, else KaTeX's markup (fractions, `\colon`, `\neq`, primes, accents, display math).
+  12,422 of 12,774 formulas are plain. Screen readers get the value as plain text (`Z/84 + (Z/2)^2`): the explorer's
+  cells had it as their label already, the static table now too, and as visually hidden text for readers that take
+  the page's text (a superscript would otherwise be lost there).
+- **The grid's data in a module per atlas**, `assets/data/<atlas>[-<sphere>].<hash>.js` (`export default {…}`), and
+  the previews in one, `assets/data/preview.<hash>.js`. The table names them (`data-src`, `data-preview`); app.js
+  imports them relative to itself, so the paths hold wherever the site is copied (M14). The hash of the content in the
+  name keeps caches right. `/` and `/classical-unstable/` load the same module. An ES module and not JSON: while the
+  write path is off the server's CSP says `connect-src 'none'`, and `import()` needs only `script-src 'self'`.
+- **Without JavaScript** the page shows the static table of the default view, each cell linked to its source, as
+  before; until the module is loaded the reader sees that table. If loading fails, the page says so and keeps it.
+- **The check.** `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module; the
+  Playwright test `pages of sane size …` checks the sizes, the shared module and the table without JavaScript.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

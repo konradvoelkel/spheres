@@ -158,6 +158,8 @@ jobs.push({ name: "default", path: "/", big: true });
 const manifest = {};
 for (const job of jobs) {
   await page.goto(`${HOST}${job.path}`);
+  // the explorer's data comes as a module after the page (M10): the excerpt is of the grid as app.js draws it
+  if (job.excerpt) await page.waitForSelector("html[data-grid=ready]");
   await page.evaluate(() => document.fonts.ready);
   const h1 = await page.$eval("main h1", (e) => e.innerHTML);
   let title = h1, desc;

@@ -2,6 +2,12 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Pages of sane size (M10, SPEC §13.23): `/` from 20.0 MB of HTML to 0.9 MB (gzip 463 kB to 69 kB, plus 184 kB for
+  its grid's data, which `/classical-unstable/` shares and the browser keeps), `/motivic-stable/` from 17.1 to 0.6 MB,
+  `dist/` from 416 to 65 MB; no page above 2 MB (were 131), and the build fails on one. Simple formulas (12,422 of
+  12,774) are plain HTML in KaTeX's fonts, checked against KaTeX's own reading of each; the grid's data and the
+  console's previews are modules with hashed names beside app.js. The static table for readers without JavaScript
+  stays, each value also as plain text. The preview images are redrawn (a pixel here and there).
 - From a UX review with twelve personas and an SEO audit: the badges and the drawer say who set a verification
   level ("citation checked by Claude": so far all 262 checks; About counts them, none is expert reviewed yet); the
   home page says so too, with a "New here?" line to the stem-0 and Hopf notes. A value with an unknown part

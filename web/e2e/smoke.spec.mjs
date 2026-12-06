@@ -563,7 +563,8 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   await expect(page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
   const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
   // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06)
-  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\pi^s_{0}");
+  // (a simple formula is plain HTML in KaTeX's fonts since M10: π, then s over 0, then the die)
+  await expect(row.locator(".open-guess .guess-val")).toHaveText("πs0⚂");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();
@@ -597,4 +598,44 @@ test("what's new, the source tables, the release in the footer, and the image of
   await expect(page.locator('nav.lcars [data-coef="comp"]')).toContainText("complete at p");
   await expect(page.locator('nav.lcars a[href="/conventions/#legend-of-the-grid"]')).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("pages of sane size: no page above 2 MB, the grid's data in a shared module, values for readers without JavaScript (M10)", async ({ browser, request, baseURL }) => {
+  // the largest pages: the home page (it shows the classical unstable atlas) and the big atlases
+  for (const p of ["/", "/classical-unstable/", "/motivic-stable/", "/classical-stable/", "/open/"]) {
+    const r = await request.get(p);
+    expect(r.ok(), p).toBeTruthy();
+    expect((await r.body()).length, p).toBeLessThan(2 * 1024 * 1024);
+  }
+  // with JavaScript: the grid's data is one module per atlas beside app.js, its name hashed; / and its atlas share it
+  const ctx = await browser.newContext({ baseURL });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  const modules = [];
+  page.on("request", (r) => { if (/\/assets\/data\//.test(r.url())) modules.push(new URL(r.url()).pathname); });
+  for (const p of ["/", "/classical-unstable/"]) {
+    await page.goto(p);
+    await expect(page.locator("html[data-grid=ready]")).toHaveCount(1);
+    await expect(page.locator("#grid button.cell").first()).toBeVisible();
+  }
+  const grids = [...new Set(modules.filter((m) => !/\/preview\./.test(m)))];
+  expect(grids).toHaveLength(1);
+  expect(grids[0]).toMatch(/^\/assets\/data\/classical-unstable\.[0-9a-f]{12}\.js$/);
+  expect(modules.some((m) => /^\/assets\/data\/preview\.[0-9a-f]{12}\.js$/.test(m))).toBeTruthy();
+  // simple values are plain HTML in KaTeX's fonts, no KaTeX markup
+  const cell = page.locator("#grid button.cell .katex").first();
+  await expect(cell).toHaveClass(/ktx/);
+  expect(await cell.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/^KaTeX_Main/);
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+  // without JavaScript: the static grid of the default view, each value also as plain text, linked to its source
+  const nojs = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const np = await nojs.newPage();
+  await np.goto("/");
+  const a = np.locator('#grid a.cell[aria-label^="i = 4, n = 3:"]');
+  await expect(a).toHaveAttribute("aria-label", /: Z\/2; proved/);
+  await expect(a.locator(".sr-only")).toHaveText("Z/2");
+  expect(await np.locator("#grid a.cell").count()).toBeGreaterThan(500);
+  await nojs.close();
 });
