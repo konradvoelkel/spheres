@@ -2765,3 +2765,18 @@ Comparison: the stem is that of $\alpha_1\beta_{p-1}$ in `mrw_alpha1_beta_produc
 $\mathbb{Z}/p$ there; for $p\geq7$ Miller–Ravenel–Wilson's Theorem 2.12 c) agrees with $\gamma_1\neq0$. The claim that the
 $p$-component is exactly $\mathbb{Z}/p$ comes without a reference and is not entered as a value. The proof (pp. 191–203) was
 not read, and no source read here says how Toda's contrary claim was settled for $p=5$.
+
+## Log, 2026-12-06 (Claude, classical stable: Oka 1976, verifier of the literature campaign)
+
+Read S. Oka, *A new family in the stable homotopy groups of spheres II*, Hiroshima Math. J. 6 (1976), 331–342 (journal PDF,
+sha256 661efbbc6d46), on page images of pp. 331–332 (Statement of Results), the subscript of Theorem AII again at 300 dpi.
+$G_k$ is the stable stem, the atlas's $k$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Oka 1976 | Theorem AII and the Remark (p. 331) | nonzero $\rho_{t,0}\in G_{(tp+t-1)pq-2}$ of order $p$ with $\rho_{t,1}\in\langle\rho_{t,0},p,\alpha_1\rangle$; none for $t=1$ (equivalent to a nonzero Adams differential, Toda); $\rho_{2,0}$ is Nakamura–Oka's $\rho_0$ | note `oka_rho_family` |
+| Oka 1976 | Theorems BII, CII (pp. 331–332) | companion elements in the stable homotopy rings of Moore spaces, for $t\geq2$ | the range of $t$ |
+
+The re-typeset scan prints the range in Theorem AII as "$t=2$"; $t\geq2$ is read from Theorems BII and CII and from the
+remark that $\rho_{2,0}$ is the first element. Every stem of the family lies above the window ($k\leq126$; first 438), so a
+family would have no displayed cell (W052): the statement went into a note. Part I and the proofs (§§8–10) were not read.

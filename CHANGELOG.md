@@ -57,6 +57,9 @@
 - Thomas–Zahler, *Nontriviality of the stable homotopy element $\gamma_1$* (JPAA 1974): a note `beyond`
   (`thomas_zahler_gamma_1`) on $\gamma_1\neq0$ for $p\geq5$, its stem $2p^3-2p^2-2p-1$ (189 at $p=5$), and Toda's
   contrary announcement of 1971; no new subgroup, since $\alpha_1\beta_{p-1}$ already marks that stem.
+- Oka, *A new family in the stable homotopy groups of spheres II* (Hiroshima Math. J. 1976): a note `beyond` (`oka_rho_family`)
+  on the nonzero elements $\rho_{t,0}$ of order $p$ in the stems $(tp+t-1)pq-2$, $p\geq5$, $t\geq2$ (from 438 on, beyond the
+  window).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

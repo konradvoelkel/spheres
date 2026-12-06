@@ -1192,6 +1192,19 @@ references:
     note: >-
       Read on the page images of the journal PDF, pp. 189–190 (introduction, the definition of $\gamma_1$, the Main Theorem);
       the proof by Brown–Peterson operations (pp. 191–203) was not read. Received 30 July 1973; communicated by J. F. Adams.
+  - id: Oka1976
+    type: article
+    authors: [Shichirō Oka]
+    title: A new family in the stable homotopy groups of spheres II
+    year: 1976
+    venue: Hiroshima Mathematical Journal
+    volume: '6'
+    pages: 331–342
+    note: >-
+      Read on the page images of the journal PDF (received December 27, 1975), pp. 331–332, the statement of results; the
+      proofs (§§8–10) were not read. A sequel to Part I (same title, 1975, not read), whose notation it uses. The PDF is a
+      re-typeset scan: in Theorem AII the range of $t$ prints as "$t=2$", read as $t\geq2$ from Theorems BII and CII on
+      the same pages, which print $t\geq2$, and from the remark that $\rho_{2,0}$ is the first element.
   - id: Toda1962
     type: book
     authors: [Hirosi Toda]
@@ -13678,6 +13691,29 @@ notes:
         atlas's arithmetic), the stem of $\alpha_1\beta_{p-1}$ in `mrw_alpha1_beta_products_nonzero`. That the
         $p$-component is $\mathbb{Z}/p$ is stated there as known, without a reference, so the atlas does not enter it as a
         value. Whether Toda's claim was withdrawn is not settled by the pages read.
+  - id: oka_rho_family
+    kind: beyond
+    title: Oka's family $\rho_{t,0}$ for $p\geq5$, beyond the window
+    text: >-
+      For a prime $p\geq5$, $q=2(p-1)$ and every $t\geq2$, Oka constructs a nonzero element $\rho_{t,0}$ of order $p$ in the
+      stable stem $(tp+t-1)pq-2$, with $\rho_{t,1}\in\langle\rho_{t,0},p,\alpha_1\rangle$. So that stem contains $\mathbb{Z}/p$:
+      438 and 678 at $p=5$, 1258 at $p=7$, all beyond the atlas's window ($k\leq126$), which is why this is a note and not a
+      family. The first element, $\rho_{2,0}$, is the element $\rho_0$ of Nakamura–Oka. For $t=1$ there is no such element:
+      that is equivalent to a nonzero differential in the Adams spectral sequence, proved by Toda.
+    about:
+      - {atlas: classical_stable, source: {k: 438}}
+    citations:
+      - {ref: Oka1976, locator: 'Theorem AII and the Remark after it (p. 331)', note: 'nonzero ρ_{t,0} ∈ G_{(tp+t−1)pq−2} of order p, t ≥ 2 (printed "t = 2"), ρ_{t,1} ∈ ⟨ρ_{t,0}, p, α₁⟩; none for t = 1; ρ_{2,0} is Nakamura–Oka''s ρ₀'}
+      - {ref: Oka1976, locator: 'Theorems BII and CII (pp. 331–332)', note: 'the companion elements ρ₀(t) ∈ 𝒜_{(tp+t−1)pq−1}(M) and R(p)^{(t)}, t ≥ 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of pp. 331–332, the subscript of Theorem AII at 300 dpi. $G_k$ is the stable stem
+        $\pi^s_k$, so the stem is the atlas's $k$; the values 438, 678 and 1258 are the atlas's arithmetic. The range
+        $t\geq2$ is read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element of
+        order $p$ gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
