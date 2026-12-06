@@ -1963,6 +1963,9 @@ references:
     volume: '44'
     pages: 49–152
     note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+    not_seen:
+      wanted: Proposition 9.20 (pp. 144–145) and the 2-primary groups of stems 25–31 and 33 that the atlas cites from it through Yang–Hirato–Lee–Miyauchi–Mukai–Ohara. Reading it would also settle the open disagreement about $\pi_{39}(S^6)$ between Oda's 1977 announcement and Yang–Wu.
+      searched: '2026-12-06: no digital copy found on the open web or on arXiv.'
   - id: InoueMiyauchiMukai2015
     type: article
     authors: [T. Inoue, Toshiyuki Miyauchi, Juno Mukai]
@@ -1981,6 +1984,9 @@ references:
     volume: '23'
     pages: 319–387
     note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+    not_seen:
+      wanted: The 2-primary components of the 32-stem groups $\pi_{n+32}(S^n)$, which the atlas takes from Yang–Hirato–Lee–Miyauchi–Mukai–Ohara.
+      searched: '2026-12-06: no arXiv version found by title.'
   - id: YangWu2025
     type: article
     authors: [Juxin Yang, Jie Wu]
@@ -1991,6 +1997,9 @@ references:
     pages: 53–60
     doi: 10.4310/HHA.2025.v27.n2.a3
     note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
+    not_seen:
+      wanted: Theorem 1.1 and Corollary 1.2 on Oda's extension problem in $\pi_{39}(S^6)$.
+      searched: "2026-12-06: no arXiv version under this title; arXiv 2406.02713 by the same authors (On rectangular Toda brackets and Oda's extension problems) may be a preprint of it, not compared."
   - id: YangWu2024
     type: preprint
     authors: [Juxin Yang, Jie Wu]
@@ -2011,6 +2020,8 @@ references:
     volume: '164'
     pages: 225–250
     note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [5]), which quotes its Satz 1.2.'
+    not_seen:
+      wanted: Satz 1.2, which Yang–Wu quote for the 33-stem near the stable range.
   - id: BarrattMahowaldTangora1970
     type: article
     authors: [M. G. Barratt, M. E. Mahowald, M. C. Tangora]
@@ -2020,6 +2031,8 @@ references:
     volume: '9'
     pages: 309–316
     note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [6]), which quotes p. 315 for the 33-stem.'
+    not_seen:
+      wanted: p. 315 (the 33-stem) and the differentials for stems 34–45 that Barratt–Jones–Mahowald and Yang–Wu attribute to it.
   - id: BurklundIsaksenXu2024
     type: preprint
     authors:
@@ -2694,6 +2707,8 @@ references:
     note: >-
       Not read: the record is taken from the reference lists of Barratt–Jones–Mahowald 1984 (ref. [13]) and Miller–Ravenel
       1993 (ref. [59]), which agree.
+    not_seen:
+      wanted: The Adams differentials that give the 2-primary $\pi^s_{30}$, as Barratt–Jones–Mahowald cite them.
   - id: Tangora1970Extensions
     type: incollection
     authors:
@@ -2705,6 +2720,8 @@ references:
     note: >-
       Not read: the record is taken from the reference list of Barratt–Jones–Mahowald 1984 (ref. [21]), who attribute to
       its part 2 the 2-primary group $\pi^s_{45}$ and several products in stems 45–49.
+    not_seen:
+      wanted: 'Part 2: the 2-primary $\pi^s_{45}$ and products in stems 45–49, as Barratt–Jones–Mahowald attribute them.'
   - id: Adams1963
     type: article
     authors:
@@ -2777,6 +2794,9 @@ references:
     note: >-
       Not read. Recorded as the original source of the nonvanishing of $\beta_t$ for $p\ge5$, as Miller–Ravenel–Wilson
       attribute it (Theorem 2.12 b), reference [29]; title, volume and pages as in their bibliography (p. 516).
+    not_seen:
+      wanted: Where and in what form it proves $\beta_t\ne0$ for $p\ge5$, which Miller–Ravenel–Wilson (Theorem 2.12 b) attribute to it.
+      searched: '2026-12-06: no digital copy found on the open web.'
   - id: Voevodsky2002
     type: incollection
     authors: [Vladimir Voevodsky]
@@ -8468,7 +8488,7 @@ tables:
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.5.1, stem 25 (v4, p. 263); Appendix B.5.2, stem 26 (v4, pp. 263–264); Appendix B.5.3, stem 27 (v4, pp. 264–265); Appendix B.5.4, stem 28 (v4, p. 265); Appendix B.5.5, stem 29 (v4, p. 266); Appendix B.5.6, stem 30 (v4, pp. 266–267); Appendix B.5.7, stem 31 (v4, pp. 267–268)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: Oda1979, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: Oda1979, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read', second_hand: true}
       - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'announcement of the stems 25–28 for n ≠ 2, 4, 8, read: all groups agree'}
       - {ref: Oda1977II, locator: '§§5–7, pp. 215–218', note: 'announcement of the stems 29, 30 and of the 31-stem for n ≤ 29 (n ≠ 2, 4, 8), read: all groups agree; π_40(S^9) and π_41(S^10) left partly open (p. 217)'}
       - {ref: InoueMiyauchiMukai2015, locator: Theorem 1.1, note: 'resolves the extensions of π_40(S^9) and π_41(S^10) left open by Oda; attributed in the book (p. 30); the journal version was not read, its arXiv preprint (InoueMukai2012, same title) was'}
@@ -8698,7 +8718,7 @@ tables:
     citations:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B.6.1, stem 32 (v4, pp. 268–269)', note: 'transcribed from here: the 2-localized groups as printed, read on the page images'}
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read'}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation, attributed in the book (Table 3.1, p. 30); not read', second_hand: true}
       - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+32}(S^n) for n = 3, 5, 6, 7, read: all four agree'}
     verification:
       level: citation_checked
@@ -8757,9 +8777,9 @@ tables:
       - {ref: YangHiratoLeeMiyauchiMukaiOhara2026, locator: 'Appendix B, preamble (v4, p. 252); §3.2, Table 3.1 and the paragraphs after it (v4, pp. 29–30)', note: 2-local convention; the original sources and their ranges}
       - {ref: YangWu2024, locator: 'Theorem 1.1 (v5, p. 2); Proposition 2.5 (v5, p. 5)', note: "original for n = 6, 7, 8 (Oda's extension problems): Z/4 + (Z/2)^6, Z/4 + (Z/2)^4, Z/8 + Z/4 + (Z/2)^6; read"}
       - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the same eight groups for 2 ≤ n ≤ 9; read, they agree with the book'}
-      - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30) and by Yang–Wu (p. 2); not read'}
-      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'cited by the book (p. 30) for the extensions for n = 6, 7, 8; not read (see the note of YangWu2024)'}
+      - {ref: Oda1979, locator: Proposition 9.20 (pp. 144–145), note: 'original for 2 ≤ n ≤ 8, with extensions left open for n = 6, 7, 8; locator as given in the book (p. 30) and by Yang–Wu (p. 2); not read', second_hand: true}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original for n = 9, as given in the book (p. 30) and by Yang–Wu (p. 2); not read', second_hand: true}
+      - {ref: YangWu2025, locator: 'Theorem 1.1, Corollary 1.2', note: 'cited by the book (p. 30) for the extensions for n = 6, 7, 8; not read (see the note of YangWu2024)', second_hand: true}
       - {ref: Oda1977II, locator: '§8, p. 218', note: 'announcement of π_{n+33}(S^n) for n = 3, 5, 6, 7, read: n = 3, 5, 7 agree (n = 7 up to the extension Oda left open); n = 6 has order 2^7 there, 2^8 here'}
     verification:
       level: citation_checked
@@ -8795,10 +8815,10 @@ tables:
       - {ref: Mimura1965, locator: 'Theorems A and B, pp. 302–303', note: '(G_21:2) ≅ (G_22:2) ≅ (Z/2)^2; read (A-20), agree'}
       - {ref: MimuraMoriOda1975, locator: 'Theorem 1.2, p. 5', note: 'original computation of the stems 23, 24, read (A-21); agree'}
       - {ref: MimuraMoriOda1974, locator: 'Remark 1.3, p. 279', note: '2-primary stable 23- and 24-stems: Z/16 + Z/8 + Z/2, and two generators whose orders 2, 2 are in Theorem 1.2 (b) for n ≥ 26; read'}
-      - {ref: Oda1979, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: Oda1979, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read', second_hand: true}
       - {ref: Oda1977I, locator: '§§1–4, pp. 202–205', note: 'the stable groups of the stems 25–28 as the groups π_{n+k}(S^n) for n = k + 2; read, they agree'}
       - {ref: Oda1977II, locator: '§5, pp. 215–216', note: 'π_{60}(S^{31}) = 0, the stable 29-stem; read'}
-      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read'}
+      - {ref: MiyauchiMukai2017, locator: null, note: 'original computation of the stems it covers (book, Table 3.1, p. 30); not read', second_hand: true}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -8840,8 +8860,8 @@ tables:
     citations:
       - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the table lists n = 28, …, 35; its caption says n ≥ 27, but n = 27 has no column and the text puts 10 ≤ n ≤ 27 in a project in progress, so n = 27 is not entered'}
       - {ref: YangWu2024, locator: 'Lemma 2.6 and the paragraph after it (v5, p. 5)', note: 'Thomeier''s Satz 1.2 and π^S_33 ≅ (Z/2)^5, both quoted'}
-      - {ref: Thomeier1966, locator: Satz 1.2, note: 'original of the eight-groups theorem, as quoted by Yang–Wu; not read'}
-      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'original of the stable 33-stem at 2, as quoted by Yang–Wu; not read'}
+      - {ref: Thomeier1966, locator: Satz 1.2, note: 'original of the eight-groups theorem, as quoted by Yang–Wu; not read', second_hand: true}
+      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'original of the stable 33-stem at 2, as quoted by Yang–Wu; not read', second_hand: true}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -9184,6 +9204,7 @@ tables:
         note: >-
           original computation through stem 45 with Mahowald–Tangora (Topology 6, 1967) as corrected by Bruner (Topology 23,
           1984), as attributed by Kochman, §1.1 (p. 1); not read
+        second_hand: true
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -12040,7 +12061,7 @@ entries:
     techniques: []
     citations:
       - {ref: YangWu2024, locator: 'proof of Lemma 2.4 (v5, p. 4); paragraph after Lemma 2.6 and Table 1, n = 35 (v5, p. 5)', note: '"In fact, π^S_33(S^0) ≈ (Z/2)^5, (see [6, pp. 315])"; the direct summand is quoted there from Oda'}
-      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'the original, as quoted by Yang–Wu; not read'}
+      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'the original, as quoted by Yang–Wu; not read', second_hand: true}
     verification:
       level: citation_checked
       by: claude-opus-5-5

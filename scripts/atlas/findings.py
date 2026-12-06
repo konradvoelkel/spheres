@@ -67,6 +67,7 @@ CODES: dict[str, str] = {
     "E088": "a citation both `transcribed_from` and `second_hand`",
     "E089": "citation_checked resting on second-hand citations only",
     "E090": "an effort or formalization target names an unknown atlas item",
+    "E091": "a citation of a reference marked `not_seen` that is not `second_hand`",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",
 }

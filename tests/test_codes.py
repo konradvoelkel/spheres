@@ -451,6 +451,11 @@ def m_e090(d: dict[str, Any]) -> None:
     d["formalization_targets"] = [{"item": "nowhere", "why": "w"}]
 
 
+def m_e091(d: dict[str, Any]) -> None:
+    # a reference nobody has read, cited as if it had been
+    d["references"][0]["not_seen"] = {"wanted": "w"}
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [

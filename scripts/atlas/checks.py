@@ -1487,10 +1487,21 @@ def _all_citations(
 def check_citation_roles(d: dict[str, Any]) -> list[Finding]:
     """SPEC §13.10. E088: a citation marked both `transcribed_from` and `second_hand` (the source
     the values were read off has been read). E089: an item at `citation_checked` whose own
-    citations are all second hand (an attribution taken at second hand never raises the level)."""
+    citations are all second hand (an attribution taken at second hand never raises the level).
+    E091: a citation of a reference marked `not_seen` (no version of it was read) that is not
+    `second_hand`."""
     out: list[Finding] = []
+    unseen = {r["id"] for r in d.get("references") or [] if r.get("not_seen")}
     for P, it, cits in _all_citations(d):
         for j, c in enumerate(cits):
+            if c.get("ref") in unseen and not c.get("second_hand"):
+                out.append(
+                    Finding(
+                        "E091",
+                        f"{c.get('ref')!r} is marked not_seen, so this citation is second hand",
+                        P + (j,),
+                    )
+                )
             if c.get("second_hand") and c.get("role") == "transcribed_from":
                 out.append(
                     Finding(

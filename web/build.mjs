@@ -1264,6 +1264,18 @@ for (const e of ERRATA) for (const s of [...e.sources, ...(e.resolution.by || []
 const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.join(" ")} ${r.year}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const refUses = (r) => (citedBy[r.id] || new Set()).size;
 const refsNewest = [...B.references].sort((a, b) => (b.year - a.year) || refAlpha(a).localeCompare(refAlpha(b)));
+// Works cited only at second hand because nobody here has a copy (`not_seen`): a call for help below the list.
+const refCite = (r) => `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}.`;
+const UNSEEN = [...B.references].filter((r) => r.not_seen).sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
+const unseenSection = !UNSEEN.length ? "" :
+  `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
+  `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not found a copy. ` +
+  `If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ` +
+  `please ${WRITE ? `use <a href="/contribute/">Add information</a> or ` : ""}write to the address in the <a href="/impressum/">Impressum</a>. ` +
+  `A statement checked by a reader is recorded as such; the atlas marks a citation as checked only once its own maintainers have read it.</p>` +
+  `<ol class="unseen">${UNSEEN.map((r) => `<li id="unseen-${esc(r.id)}">${refCite(r)} <a href="#ref-${esc(r.id)}">In the list</a>` +
+    `<br>Would settle: ${inline(r.not_seen.wanted, r.id)}` +
+    `<br><span class="legend">${r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet."}</span></li>`).join("")}</ol>`;
 page("/refs/", {
   title: "References", description: "The literature cited by the atlases, with the results that cite each source.", script: true,
   body: `<h1>References</h1><p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
@@ -1271,10 +1283,11 @@ page("/refs/", {
     `<ol id="reflist">${refsNewest.map((r) => {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
-    return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}"><strong>${esc(r.authors.join(", "))}</strong>, <em>${esc(r.title)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}. ${refLinks(r)}` +
+    return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">${refCite(r)} ${refLinks(r)}` +
+      `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
       `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
       `${errataOf[r.id] ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</li>`;
-  }).join("")}</ol>`,
+  }).join("")}</ol>` + unseenSection,
 });
 
 // ---------- contribute, submissions, votes (SPEC §14) ----------

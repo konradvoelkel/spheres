@@ -968,6 +968,11 @@ references and locators below show the shape only):
   cell's citations. The cell's citations do not change the table's verification level, which stays the table's.
 - Shown with every citation list ("(original; second hand, not read)"), in the drawer ("Sources of this cell"), in the
   note column of the table page, and under "Cited by" on `/refs/` (as the table).
+- **Sources not yet seen** (Konrad, 2026-12-06): a reference of which no version has been read, because no copy is at
+  hand, carries `not_seen: {wanted, searched}`: what reading it would settle, and where and when it was looked for.
+  Every citation of it is `second_hand` (**E091**). `/refs/` lists these works in a section of their own below the
+  references ("Sources not yet seen"), with a badge in the list, so that a reader with access can help. The flag is
+  dropped once a copy has been read.
 
 ### 13.11 Localized values (Konrad, 2026-12-04; implemented the same day)
 
@@ -1614,7 +1619,7 @@ map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
 rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
-E088, E089: citation roles and second-hand attributions (§13.10).
+E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
 E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).
 W065 also for a cell that differs from the direct sum of its summands (§2.4.2).

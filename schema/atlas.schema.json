@@ -1041,6 +1041,24 @@
         "note": {
           "type": "string",
           "description": "Markdown with $...$ math, rendered by KaTeX with web/katex-macros.json."
+        },
+        "not_seen": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wanted"
+          ],
+          "description": "No version of this work has been read: no copy at hand. Every citation of it is second hand (E091). Listed on /refs/ under 'Sources not yet seen', so that a reader with access can help.",
+          "properties": {
+            "wanted": {
+              "type": "string",
+              "description": "What reading it would settle for the atlas: the statements and cells it is cited for. Markdown with $...$ math."
+            },
+            "searched": {
+              "type": "string",
+              "description": "Where a copy was looked for, and when; absent if nobody has looked yet."
+            }
+          }
         }
       }
     },

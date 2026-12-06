@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
+
+- Konrad: works the atlas cites but nobody here has read, for want of a copy, are listed on `/refs/` under "Sources not
+  yet seen", with what a copy would settle and where it was looked for, so that volunteers can help. Reference field
+  `not_seen` (SPEC §13.10), E091 (a citation of such a work must be `second_hand`). First eight: Oda 1979 and Smith
+  1970 (not found by Konrad), Thomeier 1966, Mahowald–Tangora 1967, Barratt–Mahowald–Tangora 1970, Tangora 1970,
+  Miyauchi–Mukai 2017, Yang–Wu 2025; eleven citations marked second hand. Reference titles on `/refs/` render their
+  mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
+- Tables on a wide screen wrap long URLs, Lean names and paths instead of hiding a horizontal scrollbar at their
+  bottom (Konrad, `/tools/`); a table that still scrolls (on a phone) shows a shadow at the edge.
+- `strickland_toda_mathematica`: Strickland's `Toda.m` cross-checked against the atlas's Toda tables cell by cell, 391
+  of 394 agree; the three others are slips in `Toda.m` (one checked against Toda's Theorem 12.7).
+
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
 - Konrad: the project is "Atlas of Spheres", short "spheres". The GitHub repository `konradvoelkel/motivic-sphere-atlas`

@@ -439,6 +439,12 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   expect((await col("uses")).map(Number)).toEqual(uses);                           // the order survives a reload
   await page.getByRole("button", { name: "newest first" }).click();
   await expect(page).toHaveURL(/\/refs\/$/);
+  // works nobody here has a copy of: a badge in the list leads to the call for help below it, and back
+  const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
+  await badge.click();
+  await expect(page).toHaveURL(/#unseen-Oda1979$/);
+  await expect(page.locator("#unseen-Oda1979")).toContainText("Would settle:");
+  await expect(page.locator("#reflist a.badge", { hasText: "not yet seen" })).toHaveCount(await page.locator("ol.unseen > li").count());
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
