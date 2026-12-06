@@ -2964,3 +2964,18 @@ Roles now: Hatcher's two tables (§4.1, p. 339; §4.2, p. 384) are `transcribed_
 the Introduction locate them; the chapters themselves were not read. The citations of Toda 1952 and Serre on
 `toda_unstable_table` keep no role: who first computed each low cell (Freudenthal, Pontryagin, G. W. Whitehead, Serre,
 Toda) was not traced.
+
+## Log, 2026-12-06 (Claude, C₂ stable and ℂ-motivic: what is left to import from Dugger–Isaksen and Isaksen–Wang–Xu; nothing entered)
+
+Dugger–Isaksen's Table 1 (arXiv 1603.09305v1, p. 10) re-read on the page image at 200 dpi, columns $s=-2,\dots,13$, rows
+$s-w=-3,\dots,7$: every cell inside the `c2_stable` window ($-9\leq w\leq14$) has an integral value in the atlas
+(`araki_iriye_low_stems`, `araki_iriye_more_stems`, `araki_iriye_wide_stems`, `iriye_stems_12_13`; checked by a script
+over `data/atlas.yaml`). Outside the window are $(s,w)=(12,15)$ printed $0$, $(13,15)$ printed $16\cdot2$ and $(13,16)$
+printed $3$; not entered (window). The cell $(12,14)$, printed $16\cdot2$, is in `iriye_stems_12_13` with Iriye's
+$\lambda=\mathbb{Z}/16\oplus\mathbb{Z}/2$ and agrees.
+
+Isaksen–Wang–Xu: the list of tables of arXiv 2001.04511v3 (§8, Tables 1–24: notation for $\pi_{*,*}$, Ext generators,
+Adams differentials, Toda brackets, hidden extensions) and of the PNAS survey arXiv 2001.04247v1 (Table 1, classical
+only) was searched in the text layer: neither tabulates $\mathbb{C}$-motivic groups $\pi_{s,w}$. Isaksen's *Stable stems*
+(arXiv 1407.8418v2) has no such table either. A $\mathbb{C}$-motivic import would be the atlas's own reading of the
+$E_\infty$ charts with the hidden extensions, so none was made.
