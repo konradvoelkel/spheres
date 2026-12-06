@@ -762,6 +762,8 @@ in atlases of their own, the maps between atlases with transport and cross-atlas
 allows (over $\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over
 $\mathbb{F}_q$: Wilson–Østvær), more bases and stems (`TODO.md`).
 
+The milestones after M9 (going public M10–M12, submissions M13, data M14) are in `DEVELOPMENT_PLAN.md` §2.
+
 ---
 
 ## 11. Assumptions taken unless you say otherwise
