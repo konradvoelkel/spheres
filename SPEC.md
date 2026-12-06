@@ -590,7 +590,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/conventions/` | §1, normative |
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
 | `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
-| `/atlas.json`, `/atlas.schema.json` | the bundle and the schema, for reuse |
+| `/atlas.json`, `/atlas.schema.json` | the data with its release, commit and build date (§13.25), and the schema, for reuse |
 
 ### 6.3 Grid explorer
 
@@ -992,9 +992,9 @@ sphere picker hidden. Implemented:
 - **Empty atlases** say so above the grid ("Nothing is catalogued in this atlas yet"), and their home
   cards say "nothing catalogued yet; maps from other atlases only". Home cards count cells *with a
   value* at some level and base (classical unstable: 97, as the grid shows), and say "1 result".
-- **Coverage.** The grid caption says what each source table on the page covers ("… covers
-  $1\le n\le8$, $1\le i\le12$; outside it, an empty cell means not entered yet, not unknown") and
-  links to the conventions.
+- **Coverage.** What each source table on the page covers ("… ($1\le n\le8$, $1\le i\le12$); outside these
+  ranges an empty cell means not entered yet, not unknown") stands in the Source line of the box under the grid
+  (§13.25); the grid caption links to it and to the conventions.
 - **Phone width.** The console folds to one line ("Atlas: Classical unstable · spaces · groups ▾")
   below 40rem; row and column numbers of the grid are sticky inside its scroll box (at most 85% of the
   window high); legend items wrap.
@@ -1495,6 +1495,37 @@ level in the data changes.
 - **Code.** `tidy` in `scripts/atlas/terms.py`; `finish`, `display_form`, `link_value` in `scripts/build_browser_data.py`;
   `shownExtras` and `REQ` in `web/build.mjs`; `cellButton`, `openDrawer`, `linkItem`, `guessCell` in `web/assets/app.js`.
   Tests: `tests/test_terms.py` (tidy), `tests/test_display_values.py`, Playwright "values read as what they are".
+
+### 13.25 Citing, and Source / Reliability / Completeness (UX review 2026-12-06; implemented the same day)
+
+From the LMFDB editors and Pieter Belmans in the UX review: cite one object, not only the site; say in the data which
+release it is; say per section where the values come from, how far they are checked, and how much is there.
+
+- **One citation format** (`web/assets/cite.js`, used by `web/build.mjs` and `app.js`): a BibTeX `@misc` with the
+  author and title of the atlas from `CITATION.cff` (read by `scripts/build_browser_data.py` into the bundle's
+  `citation`, with its `doi` once there is one, M14), the object's title, its address in `\url{}` (`#` and `%`
+  escaped), year and month of the build's commit, `version` and a `note` with the release ("unreleased" before the
+  first tag) and the commit, and `urldate` (the access date); and the same as one line of text. The HTML carries the
+  commit date as the access date; `app.js` puts in the reader's today wherever an element has `data-accessed`, so the
+  build stays reproducible.
+- **Where:** each item page ("To point readers to this page of the atlas as well", below the sources' BibTeX);
+  About, for the atlas as a whole; and the drawer's **Cite this cell** (collapsed, last): the cell by its group in TeX
+  (from the KaTeX annotation of the drawer's title), its base and atlas ("$\pi_{6,4}(S^{3,2})$ over $\mathbb{C}$,
+  motivic unstable"), its stable address (the sphere's own page, `?base=` unless the default base, `#cell=<id>`), key
+  `spheres:<atlas>:<cell id>`, with buttons to copy the BibTeX or the text. The sources come first: the drawer says so.
+- **Ids.** Item pages print the item's id in the breadcrumb line (`code.item-id`); `/tables/` prints each table's id
+  under its title; a table page gives each value row `id="cell-<cell id>"` and prints the cell id under the group.
+- **`atlas.json`** starts with `release` (null before the first tag), `commit` (`+dirty` as in the footer) and `built`
+  (the commit date, not the wall clock), then the data; `atlas.schema.json` allows the three (written by the build,
+  never in `data/atlas.yaml`), and a test validates the published file against it.
+- **Source / Reliability / Completeness** ("About these values", under the grid's legend, `dataBox()` in
+  `web/build.mjs`), all from the data. *Source*: the atlas's tables with cells on the page and the range each covers,
+  the number of results used on the page and the works they cite (the first eight by year, linked to `/refs/`), and
+  "↔" values carried over along maps. *Reliability*: the atlas's entries, families, rules and tables by verification
+  level, and who set the checks ("all by Claude" while that is so, computed as About does). *Completeness*: of the
+  cells in the range the grid shows first, those with a value (and how many of them are zero by a vanishing range),
+  partial (a value with an unknown part, π^s_n.?), open ("?") and with nothing catalogued, per base and level; `app.js`
+  shows the line of the base and level the grid shows.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

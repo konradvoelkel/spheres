@@ -128,9 +128,6 @@ Finding one's way:
 - [ ] No `/api/votes` request when the write path is off (two 404s per drawer).
 
 Citing and data (LMFDB, Belmans):
-- [ ] Cite one cell: a "Cite this cell" block in the drawer; `@misc` with release and access date everywhere.
-- [ ] `atlas.json` with release, commit and build date; item ids printed on item pages; ids on table rows.
-- [ ] Per atlas a Source / Reliability / Completeness box (the coverage sentence under the grid as a list).
 - [ ] Copy and print: KaTeX copy-tex (pasted values are TeX), CSV/LaTeX of a grid, table pages in Toda's n×k layout.
 
 Lean and AI provers:

@@ -228,8 +228,9 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   // an open note's length is the note's, not the drawer's). 3,300 since 2026-12-05: with Gheorghe–Isaksen each motivic
   // link of this cell names two maps (about 2,200 px after the review, 3,080 px then). Stahn's rules for p = 3, 5, 7
   // (2026-12-06) share one clause with the 2-complete rule (grid-core.js mergePrimes); listed singly they made it 3,760 px.
-  // 3,600 since 2026-12-06: Toda 1962 joined Hatcher as the table's original source, with its chapters (about 3,500 px)
-  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3600);
+  // 3,600 since 2026-12-06: Toda 1962 joined Hatcher as the table's original source, with its chapters (about 3,500 px).
+  // 3,700 since the same day: the collapsed "Cite this cell" closes every drawer (about 50 px; 3,610 px then)
+  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3700);
   await note.locator("summary").click();
   await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
   // the value row needs no scrollbar
@@ -702,4 +703,47 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await page.locator("nav.lcars [data-guess]").hover();
   await expect(page.locator("#grid .cell.guess").first()).toContainText("guess");
   expect(errors).toEqual([]);
+});
+
+test("citing: a cell, an item page, the atlas; atlas.json names its build; Source, Reliability, Completeness", async ({ page, context, request, baseURL }) => {
+  const w = watch(page, baseURL);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; });
+  // the drawer: "Cite this cell", with the cell's canonical address (the sphere's page, the base), release, commit, today
+  await page.goto("/motivic-unstable/?base=C#cell=3.2_6.4");
+  const cite = page.locator("#drawer details.cite-cell");
+  await cite.locator("summary").click();
+  await expect(cite.locator(".cite-plain")).toContainText("π_{6,4}(S^{3,2}) over ℂ, motivic unstable. In: Atlas of Spheres, release ");
+  await expect(cite.locator(".cite-plain")).toContainText(`/motivic-unstable/s/3-2/?base=C#cell=3.2_6.4 (accessed ${today}).`);
+  const bib = cite.locator("pre");
+  await expect(bib).toContainText("@misc{spheres:motivic_unstable:3.2_6.4,");
+  await expect(bib).toContainText("$\\pi_{6,4}(S^{3,2})$ over $\\mathbb{C}$, motivic unstable");
+  await expect(bib).toContainText(`urldate      = {${today}}`);
+  await cite.getByRole("button", { name: "Copy BibTeX" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(await bib.textContent());
+  // the box under the grid, from the data; the completeness line follows the base
+  const box = page.locator(".databox");
+  await expect(box.locator("dt")).toHaveText(["Source", "Reliability", "Completeness"]);
+  await expect(box).toContainText("by Claude");
+  await expect(box.locator('[data-complete] [data-view]:visible')).toHaveCount(1);
+  await expect(box.locator('[data-complete] [data-view]:visible')).toContainText("Over ℂ");
+  await page.locator('nav.lcars button[data-base="R"]').click();
+  await expect(box.locator('[data-complete] [data-view]:visible')).toContainText("Over ℝ");
+  // a table page: its id, the ids of its rows, its @misc with today's access date
+  await page.goto("/classical-stable/t/iwx_stable_stems_20_21/");
+  await expect(page.locator("main p.legend code.item-id").first()).toHaveText("iwx_stable_stems_20_21");
+  await expect(page.locator("tr#cell-_\\.20 code.item-id")).toHaveText("_.20");
+  await expect(page.locator("pre[data-accessed]")).toContainText("@misc{spheres:iwx_stable_stems_20_21,");
+  await expect(page.locator("pre[data-accessed]")).toContainText(`urldate      = {${today}}`);
+  // About: the atlas as a whole, from CITATION.cff
+  await page.goto("/about/");
+  await expect(page.locator("pre#cite-atlas")).toContainText("@misc{spheres,");
+  await expect(page.locator("#cite-atlas-txt")).toContainText("Konrad Völkel. Atlas of Spheres, release ");
+  // atlas.json starts with release, commit and the build's date, the commit date the footer shows
+  const data = await (await request.get("/atlas.json")).json();
+  expect(Object.keys(data).slice(0, 3)).toEqual(["release", "commit", "built"]);
+  const footer = await page.locator("footer").textContent();
+  expect(footer).toContain(`commit ${data.commit}`);
+  if (data.built) expect(footer).toContain(`(${data.built})`);
+  expect(w.errors).toEqual([]);
 });

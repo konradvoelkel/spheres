@@ -3,6 +3,7 @@
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
 import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
+import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -113,6 +114,7 @@ function initGrid(D, P) {
     render();
     retarget();
     foldSummary();
+    showCompleteness(st);
   }
 
   /** The one line a folded console shows (phones): atlas, base, view. */
@@ -311,7 +313,7 @@ function initGrid(D, P) {
     conv.href = "/conventions/";
     conv.textContent = "Indexing conventions";
     const co = s.coef === "Z" ? "" : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
-    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}.${D.cover || ""} `, conv, ".");
+    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}. `, conv, ".");
     table.append(cap);
     const key = s.level + "|" + s.base;
     const guessed = new Map();
@@ -693,6 +695,7 @@ function initGrid(D, P) {
       body.append(h3);
       for (const tpl of errata) body.append(tpl.content.cloneNode(true));
     }
+    body.append(citeCell(D, c, st));
     drawer.hidden = false;
     drawer.querySelector("[data-close]").focus();
     mountVotes(body);
@@ -840,6 +843,57 @@ function initGrid(D, P) {
       table.querySelector("td.selected button")?.focus();
     }
   }
+}
+
+// ---------- citing (web/assets/cite.js; UX review 2026-12-06) ----------
+/** "Cite this cell": the cell by atlas, base and indices, its stable address, release, commit and today's date, as text
+ *  and as BibTeX, each with a copy button. Collapsed: the drawer is about the mathematics first. */
+function citeCell(D, c, st) {
+  const X = JSON.parse(document.getElementById("cite-data")?.textContent || "null");
+  const box = el("details", "cite-cell");
+  if (!X) return box;
+  box.append(el("summary", null, "Cite this cell"));
+  // the group as TeX (π_{6,4}(S^{3,2})): the cell's title TeX, since its HTML may be plain (no KaTeX annotation, M10)
+  const gt = c.tt || c.id;
+  const def = parseState("", D).base;
+  const url = `${X.origin}${X.path}${st.base === def ? "" : `?base=${encodeURIComponent(st.base)}`}#cell=${c.id}`;
+  const args = { key: `spheres:${D.atlas}:${c.id}`, url, release: X.release, commit: X.commit, date: X.date, accessed: today() };
+  const baseTex = X.bases[st.base] || st.base;
+  const text = citePlain(X.cite, { ...args, title: `${texPlain(gt)} over ${D.baseLabels[st.base]}, ${X.atlas}` });
+  const bib = citeMisc(X.cite, { ...args, title: `$${gt}$ over ${baseTex}, ${X.atlasTex}` });
+  const id = `cite-cell-${c.id}`;
+  const p = el("p", "cite-plain", text);
+  p.id = `${id}-txt`;
+  const pre = el("pre", null, bib);
+  pre.id = id;
+  const btns = el("p");
+  for (const [target, label] of [[id, "Copy BibTeX"], [`${id}-txt`, "Copy as text"]]) {
+    const b = el("button", null, label);
+    b.type = "button";
+    b.addEventListener("click", () => copyText(b, document.getElementById(target).textContent));
+    btns.append(b, " ");
+  }
+  box.append(el("p", "legend", "Cite the sources first (above); this points readers to the atlas's cell as of this release."), p, pre, btns);
+  return box;
+}
+async function copyText(b, text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    b.textContent = "Copied";
+  } catch {
+    b.textContent = "Select and copy manually";
+  }
+}
+/** The atlas page's Completeness line for the base and level the grid shows (build.mjs dataBox). */
+function showCompleteness(st) {
+  document.querySelectorAll("[data-complete] [data-view]").forEach((s) => { s.hidden = s.dataset.view !== `${st.level}|${st.base}`; });
+}
+/** Citations in the HTML carry the build's date as their access date; the reader's today replaces it. */
+function initAccessed() {
+  const d = today();
+  document.querySelectorAll("[data-accessed]").forEach((n) => {
+    if (n.dataset.accessed) n.textContent = n.textContent.split(n.dataset.accessed).join(d);
+  });
 }
 
 function initCopy() {
@@ -1136,6 +1190,7 @@ async function loadGrid(table) {
 // Start last: everything above (consts included) is initialized by now.
 const gridTable = document.querySelector("table#grid[data-src]");
 if (gridTable) loadGrid(gridTable);
+initAccessed();
 initCopy();
 mountVotes(document);
 initContribute();

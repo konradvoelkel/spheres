@@ -91,7 +91,7 @@ export function slug(s) {
 
 /** Block markdown. `vars` replaces {{name}} before parsing; a leftover {{...}} is an error.
  *  A value given as {html: "..."} is trusted, pre-built HTML: it is put in after the markdown is
- *  rendered, so it is neither parsed nor escaped. Plain values are text and get escaped as usual. */
+ *  rendered, so it is neither parsed nor escaped; alone in its paragraph it stands as a block, without <p>. Plain values are text and get escaped as usual. */
 export function blocks(src, where = "", vars = {}) {
   const raw = [];
   let s = String(src ?? "").replace(/\{\{(\w+)\}\}/g, (m, k) => {
@@ -141,7 +141,9 @@ export function blocks(src, where = "", vars = {}) {
     }
     const para = [];
     while (i < lines.length && lines[i].trim() && !/^(#{1,3}\s|- |\||\$\$$)/.test(lines[i])) para.push(lines[i++]);
-    out.push(`<p>${inline(para.join(" "), where)}</p>`);
+    // a block of pre-built HTML alone on its lines (a <pre>, a box) is not wrapped in a paragraph
+    const one = para.join(" ").trim();
+    out.push(/^\u0000RAW\d+\u0000$/.test(one) ? one : `<p>${inline(one, where)}</p>`);
   }
   return out.join("\n").replace(/\u0000RAW(\d+)\u0000/g, (_m, i) => raw[Number(i)]);
 }
