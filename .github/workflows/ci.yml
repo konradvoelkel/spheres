@@ -36,7 +36,7 @@ jobs:
         run: uv run python scripts/fmt_atlas.py --check data/atlas.yaml
       - name: Validate
         run: uv run python scripts/validate_atlas.py data/atlas.yaml schema/atlas.schema.json --strict --format github
-      - run: uv run pytest -q
+      - run: uv run pytest -q -n auto
       - name: Lean stubs in sync
         run: uv run python scripts/sync_lean_stubs.py --check
       - run: npm ci --ignore-scripts

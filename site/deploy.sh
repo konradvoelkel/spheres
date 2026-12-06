@@ -18,6 +18,8 @@
 #   VPS_WWW        /srv/spheres/www                       (files)
 #   VPS_INCOMING   /srv/spheres/incoming                  (rebuild)
 #   SPHERES_OUT    the built tree, default dist/          (files)
+#   DEPLOY_BEFORE_PUSH=1  (files mode) deploy committed data that is not pushed yet, after site/quick-check.sh;
+#                the push, with the full check of the pre-push hook, follows right after
 #   DRY_RUN=1    show what rsync would do, upload nothing. Any other non-empty value is refused:
 #                DRY_RUN=0 would still be a dry run (PLAYBOOK §3.10). The real run: env -u DRY_RUN site/deploy.sh
 set -euo pipefail
@@ -72,8 +74,14 @@ if [ -z "${SPHERES_OUT-}" ]; then
     exit 1
   fi
   if ! git diff --quiet origin/main -- ../data; then
-    echo "deploy.sh: data/ differs from origin/main; commit and push first, or the server's next rebuild drops it" >&2
-    exit 1
+    # DEPLOY_BEFORE_PUSH=1 (Konrad, 2026-12-06: deploy first, push afterwards): only for committed data, and only
+    # while no publisher rebuilds origin/main (files mode); the push with its full check must follow at once.
+    if [ "${DEPLOY_BEFORE_PUSH-}" = 1 ] && git diff --quiet HEAD -- ../data; then
+      echo "deploy.sh: data/ is committed but not pushed (DEPLOY_BEFORE_PUSH=1); push right after this deploy" >&2
+    else
+      echo "deploy.sh: data/ differs from origin/main; commit and push first, or the server's next rebuild drops it" >&2
+      exit 1
+    fi
   fi
 fi
 if ! grep -q 'name="spheres-write" content="off"' "$out/index.html"; then

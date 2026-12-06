@@ -118,7 +118,8 @@ Jobs:
 
 ## Triage
 
-`lit.py triage-batch` shows 20 papers with title, authors, categories and abstract. Decide each:
+`lit.py triage-batch` shows 20 papers with title, authors, categories and abstract (`--shard K/N`: only the papers
+whose id hashes to K mod N, so N agents can triage at once without overlap). Decide each:
 
 ```bash
 uv run python scripts/lit.py triage arxiv-2101.00001 high "computes the 1-line of motivic stable stems"
@@ -159,8 +160,10 @@ the file is the work named before reading further. Then:
    families, rules, tables and maps, with bases and verification (keys: `p q a b` motivic unstable, `s w` or the
    stem `m` motivic stable, `n i` or `k` classical unstable, `k` classical stable; `lit.py vocab` lists atlas,
    base and technique ids). "Nothing known" means an open cell.
-4. Write the findings file (format below). Low-relevance papers: introduction, statements and bibliography only;
-   say `coverage: partial` and which pages in `note`.
+4. Write the findings file (format below). Low- and medium-relevance papers (Konrad, 2026-12-06): a skim, i.e.
+   introduction, statements and bibliography only, unless a statement about homotopy groups of spheres turns up,
+   which is then read fully; say `coverage: partial` and which pages in `note`. Papers are offered for reading by
+   relevance first (every high before every medium before every low), then by depth, keywords and citations.
 5. Fill `cites:` from the bibliography: every cited work that is somewhat related to homotopy theory, with
    authors as "Given Surname", title, year, and the arXiv id if the bibliography prints it.
 6. `uv run python scripts/lit.py check ID` until it passes.
@@ -219,7 +222,9 @@ A proposal is `unverified` by construction. A session with a strong model, or Ko
 3. on success sets `verification: {level: citation_checked, by: ..., date: ...}` in the proposal and adds a line
    to the log in `docs/VERIFICATION.md` (source version, locator, what it says, used by), per CLAUDE.md;
 4. applies it, on Konrad's word: `uv run python scripts/apply_contribution.py research/literature/proposals/ID.yaml`
-   (dry run), then with `--write`, then `./check.sh`.
+   (dry run), then with `--write`, then `./check.sh`;
+5. closes the paper in the queue: `uv run python scripts/lit.py merged ID entered|noted|dropped "why"` (also for
+   papers dropped without an entry, e.g. because the atlas already has the values).
 
 `needs_konrad` papers are listed by `lit.py status`; their findings files say why.
 

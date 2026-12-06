@@ -466,7 +466,9 @@ class Campaign:
 
     def priority(self, p: dict[str, Any]) -> int:
         score = {0: 100, 1: 60, 2: 30}.get(p["depth"], 10)
-        score += {"high": 80, "medium": 30, "low": -20, "none": -100}.get(
+        # relevance first (Konrad, 2026-12-06): the depth and keyword terms stay below 200, so every high paper comes
+        # before every medium one and every medium before every low one
+        score += {"high": 400, "medium": 200, "low": -20, "none": -500}.get(
             p.get("relevance") or "", 0
         )
         hay = fold((p.get("title", "") + " " + p.get("abstract", "")).lower())
@@ -661,8 +663,17 @@ def cmd_crawl(c: Campaign, args: argparse.Namespace) -> int:
 
 
 def cmd_triage_batch(c: Campaign, args: argparse.Namespace) -> int:
+    k, n = (int(x) for x in args.shard.split("/")) if args.shard else (0, 1)
+    if not 0 <= k < n:
+        print("lit: --shard K/N needs 0 <= K < N", file=sys.stderr)
+        return 2
     rows = sorted(
-        (p for p in c.papers.values() if p["state"] == "new"),
+        (
+            p
+            for p in c.papers.values()
+            if p["state"] == "new"
+            and int(hashlib.sha256(p["id"].encode()).hexdigest(), 16) % n == k
+        ),
         key=lambda p: -c.priority(p),
     )[: args.n]
     for p in rows:
@@ -1409,6 +1420,25 @@ def cmd_reopen(c: Campaign, args: argparse.Namespace) -> int:
     return 0
 
 
+MERGE_OUTCOMES = ("entered", "noted", "dropped")
+
+
+def cmd_merged(c: Campaign, args: argparse.Namespace) -> int:
+    """A verifier is done with a paper's findings: entered into the atlas, kept as a note only, or dropped."""
+    p = c.papers.get(args.id)
+    if not p or args.outcome not in MERGE_OUTCOMES:
+        print(
+            f"lit: unknown paper, or outcome not one of {', '.join(MERGE_OUTCOMES)}",
+            file=sys.stderr,
+        )
+        return 2
+    p["merged"] = {"outcome": args.outcome, "why": args.why, "date": today()}
+    c.save()
+    c.log(f"merged {p['id']}: {args.outcome} ({args.why})")
+    print(f"{p['id']}: merged ({args.outcome})")
+    return 0
+
+
 def cmd_note(c: Campaign, args: argparse.Namespace) -> int:
     c.log("note: " + " ".join(args.text))
     return 0
@@ -2007,6 +2037,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("slug")
     s = sub.add_parser("triage-batch")
     s.add_argument("n", nargs="?", type=int, default=20)
+    s.add_argument(
+        "--shard",
+        help="K/N: only the papers whose id hashes to K mod N (parallel triage)",
+    )
     s = sub.add_parser("triage")
     s.add_argument("id")
     s.add_argument("rel")
@@ -2046,6 +2080,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("why")
     s = sub.add_parser("library")
     s.add_argument("n", nargs="?", type=int, default=50)
+    s = sub.add_parser("merged")
+    s.add_argument("id")
+    s.add_argument("outcome", help="entered | noted | dropped")
+    s.add_argument("why")
     s = sub.add_parser("note")
     s.add_argument("text", nargs="+")
     args = ap.parse_args(argv)

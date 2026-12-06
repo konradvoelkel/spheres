@@ -11,6 +11,11 @@
   mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
 - Barratt–Mahowald–Tangora 1970 and Thomeier 1966, from copies Konrad found, read at the cited places (pp. 315–316;
   Satz 1.2): the 33-stem and stem 41 at 2 and the eight-groups theorem agree; both leave "Sources not yet seen".
+- Faster checks and deploys (Konrad: "we have to speed this up"): pytest runs in parallel (`pytest-xdist`, about 2
+  instead of 8 minutes); `check.sh` builds Lean only when `lean/` changed; `site/quick-check.sh` and
+  `DEPLOY_BEFORE_PUSH=1 site/deploy.sh` put committed data online before its push, whose full check follows. The
+  literature campaign reads by relevance first, skims medium papers, triages in shards (`triage-batch --shard K/N`)
+  and closes verified papers with `lit.py merged`.
 - Miyauchi–Mukai 2017, Yang–Wu 2025 and Mahowald–Tangora 1967, from copies Konrad found, read at the cited places: the
   32-stem (every cell), $\pi_{42}(S^9)$, the 33-stem for $n=6,7,8$ and $\pi_{30}=\mathbb{Z}/2$ agree, and the citations are
   first hand; all three leave "Sources not yet seen". Mahowald–Tangora's Table 1.1.2 differs from the current groups in

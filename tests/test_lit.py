@@ -1069,3 +1069,58 @@ def test_start_of_a_cited_work_whose_arxiv_record_is_read_already(
     assert (
         cited is not None and cited["id"] == arx["id"]
     )  # a later citation lands on it
+
+
+def test_relevance_before_depth_shards_and_merged(
+    camp: lit.Campaign, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Konrad, 2026-12-06: every medium paper is read before every low one, whatever the depth
+    deep = camp.add_paper(
+        title="Deep but medium",
+        authors=["A"],
+        year=1,
+        depth=1,
+        via="v",
+        arxiv="3",
+    )
+    near = camp.add_paper(
+        title="Homotopy groups of spheres, near but low",
+        authors=["B"],
+        year=1,
+        depth=0,
+        via="v",
+        arxiv="4",
+    )
+    assert deep is not None and near is not None
+    deep["relevance"], near["relevance"] = "medium", "low"
+    assert camp.priority(deep) > camp.priority(near)
+    # triage shards: every new paper in exactly one shard
+    for i in range(5, 15):
+        camp.add_paper(
+            title=f"P{i}", authors=["C"], year=1, depth=1, via="v", arxiv=str(i)
+        )
+    seen: list[str] = []
+    for k in range(3):
+        lit.cmd_triage_batch(camp, argparse.Namespace(n=100, shard=f"{k}/3"))
+        seen += [
+            ln.split()[1]
+            for ln in capsys.readouterr().out.splitlines()
+            if ln.startswith("## ")
+        ]
+    new = sorted(p["id"] for p in camp.papers.values() if p["state"] == "new")
+    assert sorted(seen) == new
+    assert lit.cmd_triage_batch(camp, argparse.Namespace(n=5, shard="3/3")) == 2
+    # the verifier closes a paper
+    assert (
+        lit.cmd_merged(
+            camp, argparse.Namespace(id=deep["id"], outcome="dropped", why="w")
+        )
+        == 0
+    )
+    assert deep["merged"]["outcome"] == "dropped"
+    assert (
+        lit.cmd_merged(
+            camp, argparse.Namespace(id=deep["id"], outcome="x", why="w")
+        )
+        == 2
+    )
