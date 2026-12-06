@@ -8,6 +8,8 @@
   1970 (not found by Konrad), Thomeier 1966, Mahowald–Tangora 1967, Barratt–Mahowald–Tangora 1970, Tangora 1970,
   Miyauchi–Mukai 2017, Yang–Wu 2025; eleven citations marked second hand. Reference titles on `/refs/` render their
   mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
+- Barratt–Mahowald–Tangora 1970 and Thomeier 1966, from copies Konrad found, read at the cited places (pp. 315–316;
+  Satz 1.2): the 33-stem and stem 41 at 2 and the eight-groups theorem agree; both leave "Sources not yet seen".
 - Tables on a wide screen wrap long URLs, Lean names and paths instead of hiding a horizontal scrollbar at their
   bottom (Konrad, `/tools/`); a table that still scrolls (on a phone) shows a shadow at the edge.
 - `strickland_toda_mathematica`: Strickland's `Toda.m` cross-checked against the atlas's Toda tables cell by cell, 391

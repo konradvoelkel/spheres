@@ -2581,3 +2581,20 @@ published version was not read. Indices: their $S^i_s\wedge\mathbb{G}_m^{\wedge 
 The atlas's steps: $i>j$ is $p>2q$, $i<j-1$ is $p<2q-1$, so the open range ($i\ge0$) is $q\le p\le2q-2$; the cells named in
 `about` (the zeroth Milnor–Witt stem $\pi_{p,q}(S^{p,q})$ of $S^{2,2}$, $S^{3,2}$, $S^{4,2}$, $S^{5,2}$). Later literature on
 Conjecture 2.3.3 was not searched; `partly` is the state the source gives.
+
+## Log, 2026-12-06 (Claude, classical: Barratt–Mahowald–Tangora 1970 and Thomeier 1966, first read)
+
+Both were "sources not yet seen" (cited at second hand through Yang–Wu and Barratt–Jones–Mahowald). Konrad supplied scans
+on 2026-12-06 (`~/files/math/docs/new-in-2026-part3/barratt-mahowald-tangora-topology-1970.pdf`, `BF01360248.pdf`); the
+text layers are poor, so the statements were read on rendered page images (100–110 dpi).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Barratt–Mahowald–Tangora, Topology 9 (1970), printed | §4, opening paragraph (p. 315) | generators for the stable stems 30–45; every group listed is Z₂ unless stated otherwise | table attribution in the 2-primary stable table |
+| same | §4, stem (33) (p. 315) | five generators (ηη₄, νθ₄, η[[q]], η²J₃₁, μ₄), none with a stated order: $(\mathbb{Z}/2)^5$ | `classical_stable_pi_33_two_primary`, `yang_wu_stem_33_near_stable` |
+| same | §4, stem (41) (p. 316) | five generators of order 2 (η{f₁}, η⟨θ₄,2ι,μ⟩, ηκ̄², η²J₃₉, μ₅): $(\mathbb{Z}/2)^5$ | cell k = 41 of the 2-primary stable table |
+| same | note added in proof (p. 316) | the extension in π₃₈ is non-trivial; an element of order 16 in π₄₅ | not used (agrees with the table) |
+| Thomeier, Math. Ann. 164 (1966), printed | Satz 1.2 (p. 227) | for k ≥ 1, the last unstable groups of the (8k+1)-stem: $G\oplus\mathbb{Z}$ at n = 8k+2, $G\oplus\mathbb{Z}/2$ at 8k+1 and 8k−1, $G\oplus(\mathbb{Z}/2)^2$ at 8k, $G$ at 8k−2, 8k−3, 8k−4 (with $G^q_r=\pi_{2r+q+2}(S^{r+q+2})$, p. 226) | `yang_wu_stem_33_near_stable` (its sketch agrees) |
+
+The differentials of BMT §3 were not checked, and §4 was compared with the atlas only in stems 33 and 41. Both references
+lose `not_seen`; their citations are first hand.

@@ -2019,9 +2019,7 @@ references:
     venue: Mathematische Annalen
     volume: '164'
     pages: 225–250
-    note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [5]), which quotes its Satz 1.2.'
-    not_seen:
-      wanted: Satz 1.2, which Yang–Wu quote for the 33-stem near the stable range.
+    note: 'Read on the page images of pp. 225–227 (Introduction, § 1 up to Satz 1.4), 2026-12-06, from a copy supplied by Konrad.'
   - id: BarrattMahowaldTangora1970
     type: article
     authors: [M. G. Barratt, M. E. Mahowald, M. C. Tangora]
@@ -2030,9 +2028,9 @@ references:
     venue: Topology
     volume: '9'
     pages: 309–316
-    note: 'Not read: the record is taken from the bibliography of Yang–Wu (arXiv 2406.08621v5, reference [6]), which quotes p. 315 for the 33-stem.'
-    not_seen:
-      wanted: p. 315 (the 33-stem) and the differentials for stems 34–45 that Barratt–Jones–Mahowald and Yang–Wu attribute to it.
+    note: >-
+      Read on the page images of pp. 315–316 (§4, generators for the stems 30 to 45, and the note added in proof), 2026-12-06,
+      from a copy supplied by Konrad. The differentials of §3 were not checked.
   - id: BurklundIsaksenXu2024
     type: preprint
     authors:
@@ -8860,13 +8858,15 @@ tables:
     citations:
       - {ref: YangWu2024, locator: 'Corollary 2.7 and Table 1 (v5, p. 5)', note: 'the table lists n = 28, …, 35; its caption says n ≥ 27, but n = 27 has no column and the text puts 10 ≤ n ≤ 27 in a project in progress, so n = 27 is not entered'}
       - {ref: YangWu2024, locator: 'Lemma 2.6 and the paragraph after it (v5, p. 5)', note: 'Thomeier''s Satz 1.2 and π^S_33 ≅ (Z/2)^5, both quoted'}
-      - {ref: Thomeier1966, locator: Satz 1.2, note: 'original of the eight-groups theorem, as quoted by Yang–Wu; not read', second_hand: true}
-      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'original of the stable 33-stem at 2, as quoted by Yang–Wu; not read', second_hand: true}
+      - {ref: Thomeier1966, locator: 'Satz 1.2 (p. 227)', note: 'original of the eight-groups theorem; read on the page image, it agrees with the sketch'}
+      - {ref: BarrattMahowaldTangora1970, locator: '§4, stem (33) (p. 315)', note: 'original of the stable 33-stem at 2: five generators, each of order 2; read on the page image'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: 'Table 1 read on the rendered page; the eight values also follow from Lemma 2.6 with G = (Z/2)^5 (checked by the atlas); Thomeier and Barratt–Mahowald–Tangora not read'
+      date: '2026-12-06'
+      note: >-
+        Table 1 of Yang–Wu read on the rendered page; the eight values also follow from Lemma 2.6 with G = (Z/2)^5 (checked by
+        the atlas). 2026-12-06: Thomeier's Satz 1.2 and Barratt–Mahowald–Tangora p. 315 read on the page images.
     added: '2026-12-04'
     cells:
       - {target: {n: 28}, source: {i: 61}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: (Z/2)^5}}
@@ -9200,11 +9200,12 @@ tables:
           independent confirmation (computer-assisted, Atiyah–Hirzebruch spectral sequence for BP): the same 2-primary groups
           in stems 34–39 and 41–45; in stem 40 Kochman, like Ravenel, has order 2⁷
       - ref: BarrattMahowaldTangora1970
-        locator: null
+        locator: §4, generators for the stems 30 to 45 (pp. 315–316)
+        role: original
         note: >-
-          original computation through stem 45 with Mahowald–Tangora (Topology 6, 1967) as corrected by Bruner (Topology 23,
-          1984), as attributed by Kochman, §1.1 (p. 1); not read
-        second_hand: true
+          original computation through stem 45, with Mahowald–Tangora (Topology 6, 1967; not read) as corrected by Bruner
+          (Topology 23, 1984), as attributed by Kochman, §1.1 (p. 1). §4 read on the page images; compared with the table in
+          stems 33 and 41 only
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -9264,9 +9265,9 @@ tables:
               π_41 = (Z/2)^5 (2-primary), by the corrections of Barratt–Mahowald–Tangora (ref. [3]) to Mahowald–Tangora (ref.
               [13]); read on the page image
           - ref: BarrattMahowaldTangora1970
-            locator: as cited by Barratt–Jones–Mahowald 1984, p. 544 (ref. [3])
+            locator: §4, stem (41) (p. 316)
             role: original
-            second_hand: true
+            note: five generators, each of order 2; read on the page image
       - source:
           k: 42
         value:
@@ -12061,12 +12062,14 @@ entries:
     techniques: []
     citations:
       - {ref: YangWu2024, locator: 'proof of Lemma 2.4 (v5, p. 4); paragraph after Lemma 2.6 and Table 1, n = 35 (v5, p. 5)', note: '"In fact, π^S_33(S^0) ≈ (Z/2)^5, (see [6, pp. 315])"; the direct summand is quoted there from Oda'}
-      - {ref: BarrattMahowaldTangora1970, locator: p. 315, note: 'the original, as quoted by Yang–Wu; not read', second_hand: true}
+      - {ref: BarrattMahowaldTangora1970, locator: '§4, stem (33) (p. 315)', role: original, note: 'five generators, each of order 2 ("All groups are Z₂ unless explicitly stated otherwise"); read on the page image'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: 'secondary statement: Yang–Wu quote Barratt–Mahowald–Tangora; the source is localized at 2 throughout'
+      date: '2026-12-06'
+      note: >-
+        Yang–Wu quote Barratt–Mahowald–Tangora; the source is localized at 2 throughout. The original read on the page image
+        of p. 315 (2026-12-06).
     lean: {status: none}
     added: '2026-12-04'
   - id: classical_stable_pi_51
