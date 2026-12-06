@@ -22,6 +22,22 @@ Two roadmaps come out of this:
 
 Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. *Expert reviewed* is set by the editor alone; everything else is marked *unverified*. Misprints, errors and disagreements found in the literature along the way are listed under [Dissent](/dissent/), each with what the atlas enters. Errors of the atlas are still possible; please report them with the page's address to {{contact}}.
 
+## Size, and how long the checks take
+
+This build has {{atlases}} atlases with {{cells}} cells shown, {{open_cells}} of them open; behind them {{entries}} entries, {{families}} families, {{rules}} rules, {{tables}} source tables ({{table_cells}} cells) and {{map_rules}} map rules along {{maps}} maps. Of the entries, families, rules and tables, {{checked}} are *citation checked* and {{unverified}} *unverified*. They cite {{refs}} works; {{errata}} misprints and disagreements are recorded under [Dissent](/dissent/), and {{efforts}} formalizations and computer tools elsewhere are listed. There are {{lean_statements}} Lean statements.
+
+Every change runs the whole check before it is published. Rough times on a 16-thread desktop (December 2026), about five minutes in all:
+
+| part | time | share |
+|---|---|---|
+| Python: validating the data, about 570 tests of the data and the code, linting and type checks | about 2¾ min | ~55 % |
+| Python: expanding families, rules and the maps into the cells of the site | about 1 min | ~20 % |
+| Lean: compiling the statements against mathlib, and the audit of their axioms | about 10 s (plus a one-time download of mathlib's compiled library, several GB) | ~3 % |
+| JavaScript: rendering the {{atlases}} atlases and every page, unit tests | about 10 s | ~3 % |
+| a browser clicking through the site (22 scenarios) | about 35 s | ~12 % |
+
+So most of the time is spent in Python, checking the data against itself; Lean is fast because every proof is still `sorry`.
+
 ## Contributing
 
 {{^write}}Corrections, missing sources and values are welcome by e-mail to {{contact}}: name the source, with the theorem or table, and the cell or result it is about. Suggestions through the site and expert votes are not open yet.{{/write}}{{#write}}Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).

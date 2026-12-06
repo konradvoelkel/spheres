@@ -12,6 +12,10 @@ follow it.
   write path).
 - [ ] "What's new" (`web/content/news.md`): at each release, an entry in readers' terms; at `v1.0.0` the first
   entry loses "not yet released".
+- [ ] Zoom and pan for the grids instead of scrollbars (Konrad, 2026-12-06; as the map of assess, `web/karte.js`: one
+  world moved by a CSS transform, pointer, wheel, pinch and keys, coarser marks when zoomed out). Together with the
+  page size: only the cells in view are drawn. The static HTML tables stay, for readers without JavaScript and
+  for language models, beside `atlas.json`.
 - [ ] Konrad: review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Konrad: a first review sample beyond the seed (one table per atlas, the maps); the site says what is reviewed.
 
@@ -94,7 +98,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
 - [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups; the Spec ℤ entries need placeholders over a base scheme.
-- [ ] Site: the drawer of a cell shows no Lean statement yet (the `/lean/` page and the item pages do, SPEC §5.5); and the `.lean` files are not linked, since the repository is private.
+- [ ] Site: the `.lean` files are not linked yet, since the repository is private (once public, link each statement to its line).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Technique `adams_conjecture`: add `Adams1963` to its references (label "Adams 1963; proved by Quillen, Sullivan").
 

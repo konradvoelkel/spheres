@@ -556,6 +556,8 @@ test("what's new, the source tables, the release in the footer, and the image of
   await expect(drawer).toContainText("65520");
   await expect(drawer).toContainText("bound only; the group is the value above");
   await expect(drawer).not.toContainText("open / unknown");
+  // the value's item has Lean statements, and the drawer links to them
+  await expect(drawer.locator('a[href$="#lean"]')).toContainText("in Lean 4");
   // the console says in words what the coefficient buttons do, and links to the legend
   await expect(page.locator('nav.lcars [data-coef="comp"]')).toContainText("complete at p");
   await expect(page.locator('nav.lcars a[href="/conventions/#legend-of-the-grid"]')).toBeVisible();

@@ -569,6 +569,7 @@ function initGrid(D) {
       row("Verification", v.vf.replace("_", " "));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
+      if (item.ln && item.url) row("Lean", `<a href="${item.url}#lean">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);

@@ -457,6 +457,8 @@ for (const [kind, coll] of [["entry", entries], ["family", families], ["rule", r
   }
 }
 for (const r of Object.values(mapRules)) allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
+// The drawer links a value to its item's Lean section (M10): ln is the number of Lean statements of the item.
+for (const [id, it] of Object.entries(allItems)) { const n = (LEAN_BY.statements[id] || []).length; if (n) it.ln = n; }
 
 function itemTemplate(id) {
   const [kind, it] = kindOf(id);
@@ -1467,6 +1469,8 @@ const textVars = {
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
+  cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
+  checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
 };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of

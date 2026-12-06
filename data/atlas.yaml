@@ -669,12 +669,12 @@ vocabularies:
             James 1957 as read for A-47 (the original of the exact EHP sequence). The
             last sentence paraphrases Theorems 1.1–1.4 (the $v_1$-periodic homotopy of odd spheres).
     - id: adams_conjecture
-      label: Adams conjecture (Quillen, Sullivan)
+      label: Adams conjecture (Adams 1963; proved by Quillen, Sullivan)
       category: operations
       description: >-
         For a vector bundle $x$ over a finite complex and an integer $k$, some power $k^n$ kills $J(\psi^kx-x)$; proved by
         Quillen and by Sullivan. It controls the image of the stable J-homomorphism.
-      references: [Quillen1971]
+      references: [Adams1963, Quillen1971]
       summary:
         text: >-
           Adams conjectured that for every integer $k$ and every real vector bundle $x$ over a finite complex,
