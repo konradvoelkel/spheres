@@ -1124,3 +1124,75 @@ def test_relevance_before_depth_shards_and_merged(
         )
         == 2
     )
+
+
+def test_a_settled_conflict_goes_to_a_verifier_not_to_konrad(
+    camp: lit.Campaign,
+) -> None:
+    """2026-12-06: a conflict the literature has settled is `conflicts_settled`, with the source that settles it."""
+    p = started(camp)
+    settled = {
+        "result": "conflicts_settled",
+        "entries": ["x"],
+        "note": "Toda's table misprints the 2-part; Mimura corrects it",
+    }
+    findings(
+        camp, p["id"], [finding(compare=settled, action="note", entry=None)]
+    )
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert any("settled_by" in e for e in p["check_errors"])
+    by = {"ref": "NoSuchRef2099", "locator": "Table 1"}
+    findings(
+        camp,
+        p["id"],
+        [
+            finding(
+                compare=dict(settled, settled_by=by), action="note", entry=None
+            )
+        ],
+    )
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    assert any("not an atlas reference" in e for e in p["check_errors"])
+    by = {
+        "work": "Mimura 1965, On the generalized Hopf homomorphism",
+        "locator": "p. 3",
+    }
+    findings(
+        camp,
+        p["id"],
+        [finding(compare=dict(settled, settled_by=by), action="propose")],
+    )
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 1
+    findings(
+        camp,
+        p["id"],
+        [
+            finding(
+                compare=dict(settled, settled_by=by),
+                action="propose_later",
+                entry=None,
+            )
+        ],
+    )
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert p["state"] == "checked"
+    assert p["findings"]["settled_conflicts"] == ["f1"]
+
+
+def test_check_keeps_a_proposal_edited_by_hand(camp: lit.Campaign) -> None:
+    p = started(camp)
+    findings(camp, p["id"], [finding()])
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    prop = camp.dir / "proposals" / f"{p['id']}.yaml"
+    assert "# generated-sha256: " in prop.read_text(encoding="utf-8")
+    # unchanged: a second check rewrites it in place
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert not prop.with_suffix(".new.yaml").exists()
+    # edited by a verifier: kept, the new draft goes beside it
+    edited = (
+        prop.read_text(encoding="utf-8") + "# verifier: locator corrected\n"
+    )
+    prop.write_text(edited, encoding="utf-8")
+    assert lit.cmd_check(camp, argparse.Namespace(id=p["id"])) == 0
+    assert prop.read_text(encoding="utf-8") == edited
+    assert prop.with_suffix(".new.yaml").exists()

@@ -196,7 +196,11 @@ cites:
 ```
 
 - `compare.result`: `new` (the atlas has nothing at that cell for that base), `agrees`, `refines` (more
-  precise, or a wider base), `conflicts`, `unclear`.
+  precise, or a wider base), `conflicts`, `conflicts_settled`, `unclear`. `conflicts_settled` is a disagreement
+  (with the atlas, or between sources) that the literature has already settled, for instance a misprint in a
+  table that a later paper corrects: give `settled_by: {ref: <atlas reference id> | work: 'Authors Year, Title',
+  locator: …}` and action `note`, `propose_later` (an erratum or a correction to record) or `needs_konrad`. It
+  goes to a verifier, not to Konrad. An unsettled conflict stays `conflicts` with `needs_konrad`.
 - `action: propose` needs an `entry:` written like the entries in `data/atlas.yaml` (fields: `id atlas title
   target source base level group_kind regime status value statement citations`; optional `sketch techniques`).
   Cite the paper as `{ref: THIS, locator: ...}`; `check` substitutes the reference id, adds the reference,
@@ -207,7 +211,7 @@ cites:
   `π_{6,4} ≅ ℤ/2` over a field of characteristic 0) is `propose` with an `entry:`, not `propose_later`.
 - `action: note` records a statement without proposing an entry (already in the atlas, a relation between
   elements, or a lemma worth knowing).
-- `action: needs_konrad` only for a conflict with the atlas, an index translation you are unsure about, or a
+- `action: needs_konrad` only for an unsettled conflict with the atlas, an index translation you are unsure about, or a
   statement whose text is unreadable at the crucial point. Say why in `compare.note`.
 - Statements with conditions (a field of characteristic $\neq2$, a conjecture assumed) carry them in `claim`
   and in `base`/`status: conditional` of the entry.
@@ -221,6 +225,8 @@ A proposal is `unverified` by construction. A session with a strong model, or Ko
 2. checks the index translation against `web/content/conventions.md`;
 3. on success sets `verification: {level: citation_checked, by: ..., date: ...}` in the proposal and adds a line
    to the log in `docs/VERIFICATION.md` (source version, locator, what it says, used by), per CLAUDE.md;
+   Edits to a proposal are safe: `check` remembers what it wrote (`# generated-sha256:`) and, if the file was
+   changed since, keeps it and writes its new draft beside it as `ID.new.yaml`.
 4. applies it, on Konrad's word: `uv run python scripts/apply_contribution.py research/literature/proposals/ID.yaml`
    (dry run), then with `--write`, then `./check.sh`;
 5. closes the paper in the queue: `uv run python scripts/lit.py merged ID entered|noted|dropped "why"` (also for

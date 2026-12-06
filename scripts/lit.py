@@ -1141,7 +1141,17 @@ FINDING_KINDS = (
     "method",
     "other",
 )
-COMPARE = ("new", "agrees", "refines", "conflicts", "unclear")
+# conflicts_settled: the paper disagrees with the atlas (or with another source), and the literature has settled
+# which is right; `compare.settled_by` names that source. It goes to a verifier, not to Konrad (2026-12-06).
+COMPARE = (
+    "new",
+    "agrees",
+    "refines",
+    "conflicts",
+    "conflicts_settled",
+    "unclear",
+)
+SETTLED_ACTIONS = ("note", "propose_later", "needs_konrad")
 ACTIONS = ("propose", "propose_later", "note", "needs_konrad")
 
 
@@ -1252,7 +1262,33 @@ def check_findings(
         if cmp == "conflicts" and act != "needs_konrad":
             errs.append(
                 f"{w}.action: a conflict with the atlas is needs_konrad"
+                " (or conflicts_settled, with the source that settles it)"
             )
+        if cmp == "conflicts_settled":
+            sb = (x.get("compare") or {}).get("settled_by")
+            if (
+                not isinstance(sb, dict)
+                or not str(sb.get("locator") or "").strip()
+                or not (
+                    str(sb.get("ref") or "").strip()
+                    or str(sb.get("work") or "").strip()
+                )
+            ):
+                errs.append(
+                    f"{w}.compare.settled_by: {{ref: atlas reference id, or work: 'Authors Year, Title', "
+                    f"locator: where it is settled}}"
+                )
+            elif sb.get("ref") and str(sb["ref"]) not in {
+                r["id"] for r in doc.get("references") or []
+            }:
+                errs.append(
+                    f"{w}.compare.settled_by.ref: {sb['ref']!r} is not an atlas reference; use work: instead"
+                )
+            if act not in SETTLED_ACTIONS:
+                errs.append(
+                    f"{w}.action: a settled conflict is one of {SETTLED_ACTIONS}"
+                    " (propose_later when the atlas or an erratum should record it)"
+                )
         if act == "propose":
             e = x.get("entry")
             if not isinstance(e, dict):
@@ -1306,6 +1342,20 @@ def check_findings(
     return errs, finds, contribution
 
 
+def body_hash(body: str) -> str:
+    return hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+
+
+def proposal_hand_edited(path: Path) -> bool:
+    """Whether a proposal file differs from what `check` wrote: its body no longer matches the recorded hash, or
+    it has none (written before the hash existed, so possibly edited)."""
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"^# generated-sha256: ([0-9a-f]+)\n", text, re.M)
+    if not m:
+        return True
+    return body_hash(text[m.end() :]) != m.group(1)
+
+
 def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
     from atlas.contrib import ContributionError, apply
     from ruamel.yaml import YAML
@@ -1346,16 +1396,29 @@ def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
         for e in errs:
             print(f"  - {e}")
         return 1
+    kept = None
     if contribution:
         prop_path.parent.mkdir(exist_ok=True)
         y = YAML()
         y.width = 4096
-        with prop_path.open("w", encoding="utf-8") as fh:
+        buf = io.StringIO()
+        y.dump(contribution, buf)
+        body = buf.getvalue()
+        target = prop_path
+        if prop_path.exists() and proposal_hand_edited(prop_path):
+            # a verifier edited it: never overwrite, write the new draft beside it
+            target = prop_path.with_suffix(".new.yaml")
+            kept = prop_path.name
+        rel = (
+            target.relative_to(ROOT) if target.is_relative_to(ROOT) else target
+        )
+        with target.open("w", encoding="utf-8") as fh:
             fh.write(
                 f"# Proposal from the literature campaign, {p['fetched']['source_version']}. Not applied.\n"
-                f"# Verify each entry (README: Verifying), then: uv run python scripts/apply_contribution.py {prop_path.relative_to(ROOT) if prop_path.is_relative_to(ROOT) else prop_path}\n"
+                f"# Verify each entry (README: Verifying), then: uv run python scripts/apply_contribution.py {rel}\n"
+                f"# generated-sha256: {body_hash(body)}\n"
             )
-            y.dump(contribution, fh)
+            fh.write(body)
     # cited works and, from the seeds' and coauthors' works, their authors
     f = Campaign._yaml(c.dir / "findings" / f"{p['id']}.yaml")
     new_p = new_a = 0
@@ -1386,6 +1449,11 @@ def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
             x["id"] for x in finds if x.get("action") == "propose_later"
         ],
         "needs_konrad": flagged,
+        "settled_conflicts": [
+            x["id"]
+            for x in finds
+            if (x.get("compare") or {}).get("result") == "conflicts_settled"
+        ],
         "proposal": prop_path.name if contribution else None,
     }
     p["checked"] = today()
@@ -1395,6 +1463,8 @@ def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
         f"{len(p['findings']['to_draft'])} to draft"
         f"{', needs Konrad: ' + ', '.join(flagged) if flagged else ''}), {new_p} new cited works, {new_a} new authors"
     )
+    if kept:
+        msg += f"; {kept} was edited by hand and is kept, the new draft is {prop_path.with_suffix('.new.yaml').name}"
     c.log(msg)
     print(msg)
     return 0
@@ -1986,11 +2056,12 @@ def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
         if (
             (p.get("findings") or {}).get("proposal")
             or (p.get("findings") or {}).get("to_draft")
+            or (p.get("findings") or {}).get("settled_conflicts")
         )
         and not p.get("merged")
     ]
     print(
-        f"papers waiting for a verifier (proposals, findings to draft): {len(props)}"
+        f"papers waiting for a verifier (proposals, findings to draft, settled conflicts): {len(props)}"
         + (" (" + ", ".join(p["id"] for p in props[:8]) + ")" if props else "")
     )
     nk = [p["id"] for p in c.papers.values() if p["state"] == "needs_konrad"]
