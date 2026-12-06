@@ -4,12 +4,23 @@ The Atlas of Spheres collects what is known about homotopy groups of spheres in 
 
 ## Why all of them together
 
-A value in one atlas says something in the others. A proved isomorphism carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are open; a conjecture can be held against everything the other theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, the classical unstable table and the table of stable stems are checked against each other along the Freudenthal range; both are transcribed from Hatcher's tables, whose original is Toda's book of 1962, and cite both.
+A value in one atlas constrains the others. A [proved isomorphism](/maps/) carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are [open](/open/#open-cells); a conjecture can be held against everything the neighbouring theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, the [classical unstable table](/classical-unstable/) and the [stable stems](/classical-stable/) are checked against each other along the Freudenthal range; both are transcribed from [Hatcher's tables](/refs/#ref-Hatcher2002), whose original is [Toda's book of 1962](/refs/#ref-Toda1962), and cite both (see the [source tables](/tables/)).
 
-Two roadmaps come out of this:
+## Why formalize an atlas
 
-- the [open problems](/open/): conjectures, conditional results and undetermined cells, each with what the other atlases say about it;
-- the [formalization roadmap](/lean/): proved statements as Lean stubs, with the notions mathlib would need to state them for real.
+A table of homotopy groups is not one large conjecture but a dense grid of sharp claims, each of which can be checked on its own. That makes it good ground for formalization by people and machines together.
+
+- **A goal in every cell.** Each cell states a group up to isomorphism, under stated hypotheses, with a source and a locator. Its [Lean statement](/lean/#by-atlas) is a precise goal even while the proof is still `sorry`, and the [targets for autoformalization](/lean/#targets) name where to begin.
+- **Where a number comes from.** For each value the atlas records the source, the [techniques](/techniques/) it rests on, and the rule or [map rule](/maps/) that carried it from another cell. A formal proof would complete this into a dependency graph: which exact sequence, which differential, which extension produced the value.
+- **Theory on demand.** Computing the stems brought about the Freudenthal suspension theorem, Whitehead products, the [EHP sequence](/techniques/ehp_spectral_sequence/) and Toda brackets. Proving single cells pulls just these notions into Lean, as they are needed; [what mathlib would need](/lean/#placeholders) lists them, ranked by how many statements wait for each.
+- **Deduction apart from computation.** Many values rest on machine computation: minimal resolutions, Ext groups, differentials found by computer (see the [computational tools](/tools/)). Recording which claims rest on a computation and which on deduction alone would give exact specifications for programs that produce certificates; the atlas does not record this yet.
+- **Beyond homotopy theory.** The stems reach into [framed manifolds](/notes/#framed_manifolds_and_lie_groups), [spin structures](/notes/#stem_1_spin), [exotic spheres](/notes/#exotic_spheres_and_coker_j), the homology of symmetric groups (Barratt–Priddy–Quillen, and [Kahn–Priddy](/notes/#kahn_priddy_stems_from_rp_infinity)), and through bordism the classification of topological phases in physics. A checked table with its sources makes [patterns and periodicities](/notes/#notes-numerology) easier to look up from those fields too.
+
+## Roadmaps
+
+- the [open problems](/open/): [conjectures](/open/#conjectures), conditional results and [undetermined cells](/open/#open-cells), each with what the other atlases say about it, and the [history of the big problems](/open/#problems);
+- the [formalization roadmap](/lean/): proved statements as Lean stubs, with the notions [mathlib would need](/lean/#placeholders) to state them for real, and what is [already in mathlib or on the way](/lean/#mathlib);
+- a computational roadmap, not started: which claims rest on a computation, and which certified programs would check them.
 
 ## How to read it
 

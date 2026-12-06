@@ -103,10 +103,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
-- [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups; the Spec ℤ entries need placeholders over a base scheme.
+- [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups.
 - [ ] Site: the `.lean` files are not linked yet, since the repository is private (once public, link each statement to its line).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
-- [ ] Technique `adams_conjecture`: add `Adams1963` to its references (label "Adams 1963; proved by Quillen, Sullivan").
+- [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
+  (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
+  produce certificates for them; then a page beside `/lean/`.
 
 - [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/lean-paperlib-comparison.md`):
   mirror its `adamsDenom` to kernel-check `adams_m` for $s=4,\dots,22$ (mathlib only, Apache-2.0 attribution); define
