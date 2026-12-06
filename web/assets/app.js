@@ -566,7 +566,7 @@ function initGrid(D) {
       if (v.d && DERIVED[v.d]) row("Derived", DERIVED[v.d]);
       row("Base", D.baseLabels[st.base]);
       row("Status", STATUS_LABEL[v.st]);
-      row("Verification", v.vf.replace("_", " "));
+      row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
       if (item.ln && item.url) row("Lean", `<a href="${item.url}#lean">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
@@ -666,11 +666,12 @@ function initGrid(D) {
       const li = document.createElement("li");
       const val = document.createElement("span");
       // an open value with bounds says what is known instead of a bare "?" (the image of J in stem 23: ℤ/65520)
-      val.innerHTML = x !== v && x.bd && (x.bd[0].length || x.bd[1].length) ? boundsText([x.bd[0], x.bd[1], null]) : D.html[x.h];
+      const hasBd = x.bd && (x.bd[0].length || x.bd[1].length);
+      val.innerHTML = x !== v && hasBd ? boundsText([x.bd[0], x.bd[1], null]) : x !== v && x.nz ? "≠ 0" : D.html[x.h];
       // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
-      const bound = x !== v && x.st === "open_unknown" && x.bd && (x.bd[0].length || x.bd[1].length);
+      const bound = x !== v && x.st === "open_unknown" && (hasBd || x.nz);
       const st = bound ? (v.st === "open_unknown" ? "bound only" : "bound only; the group is the value above") : STATUS_LABEL[x.st];
-      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}; ${ORIGIN[x.o]}: `);
+      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}${D.items[x.i]?.vb ? " by Claude" : ""}; ${ORIGIN[x.o]}: `);
       const it = D.items[x.i];
       if (it?.url) {
         const a = document.createElement("a");

@@ -44,10 +44,10 @@ theorem pi_6_4_of_s_3_2_c :
   sorry
 -- ATLAS-STUB-END: pi_6_4_of_s_3_2_c
 
--- ATLAS-STUB-BEGIN: pi_2_0_of_s_3_2  sha256:55102d4131eb955e
+-- ATLAS-STUB-BEGIN: pi_2_0_of_s_3_2  sha256:9dd3d6477f0c61d3
 /-- Atlas `pi_2_0_of_s_3_2`: $\pi_2$ of $\mathbb{A}^2\smallsetminus0$ (equivalently of $\mathrm{SL}_2$).
 Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
-Value: T'_4 . KSp_3. Missing mathlib notions: none.
+Value: T'_4 . KSp_3.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_0_of_s_3_2/ -/
 theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) :
     AbSheaf.IsExtension (TprimeSheaf k 4) (UnstablePi k (MotSphere k 3 2) 2 0) (KSpSheaf k 3) := by
@@ -55,10 +55,10 @@ theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar
   sorry
 -- ATLAS-STUB-END: pi_2_0_of_s_3_2
 
--- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:ad8541655e654f50
+-- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:bea9f61c26dc63b1
 /-- Atlas `spec_z_pi_2_2_of_s_3_2`: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
-Value: 0. Missing mathlib notions: none.
+Value: 0.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/spec_z_pi_2_2_of_s_3_2/ -/
 theorem spec_z_pi_2_2_of_s_3_2 :
     AbSheaf.Iso (UnstablePi ℤ (MotSphere ℤ 3 2) 2 2) (ZeroSheaf ℤ) := by

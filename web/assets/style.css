@@ -150,7 +150,9 @@ table.grid.preview td.selected::after { border-style: dashed; }
 .lg-sel { border: 2px solid var(--sel); padding: 0 0.3rem; }
 #counter { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
 .legend { color: var(--muted); font-size: 0.85rem; }
-.legend > span.lg { margin-right: 1rem; white-space: nowrap; }
+/* an item stays in one piece on its line, but a long one wraps inside itself instead of widening the page (UX review
+   2026-12-06: the coverage sentence made the atlas pages 1,835 px wide at 1,280) */
+.legend > span.lg { margin-right: 1rem; display: inline-block; max-width: 100%; }
 #drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(30rem, 100vw); background: var(--bg); border-left: 3px solid var(--brand); box-shadow: -6px 0 24px rgb(0 0 0 / 0.15); padding: 1rem 1.2rem; overflow-y: auto; z-index: 5; }
 #drawer dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 0.8rem; }
 #drawer dt { color: var(--muted); }
@@ -353,3 +355,15 @@ nav.lcars.subnav .lc:active span + span { color: inherit; }
 .open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
 @media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
 table.open-cells td:nth-child(2) { min-width: 11rem; }
+
+/* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
+@media print {
+  .staging, header.site, footer, nav.lcars, .skip, #filters, .explorer > div:first-child, #drawer, button, .nojs,
+  details.sphere-pick, .newhere { display: none !important; }
+  .explorer { display: block !important; }
+  .gridwrap, .tablewrap { overflow: visible !important; max-height: none !important; }
+  table.grid { font-size: 7pt; }
+  thead { display: table-header-group; }
+  tr, td, th { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

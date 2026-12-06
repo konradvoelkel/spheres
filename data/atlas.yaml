@@ -13996,8 +13996,9 @@ notes:
     title: The zeta function at negative odd integers
     text: >-
       Bernoulli numbers are values of the Riemann zeta function: Euler's formula $\zeta(1-2n)=-\beta_{2n}/2n$
-      turns the previous note into $a_n=$ denominator of $\zeta(1-2n)/2$. For $n=1$ this is Euler's famous
-      $1+2+3+\cdots=\zeta(-1)=-1/12$, whose half has denominator $24=|\pi^s_3|$; the same $1/12$ is behind the
+      turns the previous note into $a_n=$ denominator of $\zeta(1-2n)/2$. For $n=1$ this is $\zeta(-1)=-1/12$,
+      the value zeta regularization gives the divergent series $1+2+3+\cdots$ (Euler's famous formal identity);
+      its half has denominator $24=|\pi^s_3|$; the same $1/12$ is behind the
       critical dimension of the bosonic string. So the orders of the image of J are special values of
       $\zeta$, the start of a long story connecting the sphere spectrum with arithmetic.
     about:
@@ -16568,7 +16569,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: "Where: Mathlib/LinearAlgebra/QuadraticForm/Real.lean: QuadraticForm.equivalent_one_neg_one_weighted_sum_squared, equivalent_signType_weighted_sum_squared; AlgClosed.lean: equivalent_sum_squares; Signature.lean: sigPos, sigNeg, QuadraticMap.Equivalent.sigPos_eq, sigNeg_eq, sigPos_add_sigNeg_add_radical; PR #34204. Signature.lean credits ETH students Keller, Schumann, Trutmann (per subagent). Kexing Ying as author of Real.lean is from memory: unconfirmed. mathlib's WittVector is unrelated to the Witt ring of forms."
+    note: "Where: Mathlib/LinearAlgebra/QuadraticForm/Real.lean: QuadraticForm.equivalent_one_neg_one_weighted_sum_squared, equivalent_signType_weighted_sum_squared; AlgClosed.lean: equivalent_sum_squares; Signature.lean: sigPos, sigNeg, QuadraticMap.Equivalent.sigPos_eq, sigNeg_eq, sigPos_add_sigNeg_add_radical; PR #34204. Signature.lean credits ETH students Keller, Schumann, Trutmann (not re-checked). Kexing Ying as author of Real.lean: unconfirmed. mathlib's WittVector is unrelated to the Witt ring of forms."
     unconfirmed: true
   - id: mathlib_bernoulli_zeta
     kind: formalization
@@ -16622,7 +16623,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/46042
-    note: Merged one day after the atlas's pinned mathlib commit (2026-11-16), so not yet available to lean/. Read by subagent; not re-checked by me.
+    note: Merged one day after the atlas's pinned mathlib commit (2026-11-16), so not yet available to lean/. Not re-checked.
     unconfirmed: true
   - id: mathlib_galois_profinite_etale
     kind: formalization
@@ -16668,7 +16669,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/42435
-    note: "OPEN, last updated 2026-11-27; labels WIP, blocked-by-other-PR, merge-conflict, large-import (labels per subagent). Riou's other open PRs in the same programme: #41735 homotopy cartesian squares, #41744 proper model categories, #41750/#41772 trivial bundles, #44464/#45532 subdivision, #45533 horns, #42495/#42587 fundamental groupoid, #41318 LES of a triple, #46171 spectral sequence convergence (updated 2026-12-04)."
+    note: "OPEN, last updated 2026-11-27; labels WIP, blocked-by-other-PR, merge-conflict, large-import (labels not re-checked). Riou's other open PRs in the same programme: #41735 homotopy cartesian squares, #41744 proper model categories, #41750/#41772 trivial bundles, #44464/#45532 subdivision, #45533 horns, #42495/#42587 fundamental groupoid, #41318 LES of a triple, #46171 spectral sequence convergence (updated 2026-12-04)."
   - id: mathlib_pr_28246_sphere_simply_connected
     kind: formalization
     title: The n-sphere is simply connected for n > 1
@@ -16689,7 +16690,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/28246
-    note: 'Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN, last updated 2026-09-02, awaiting-author and merge-conflict (labels per subagent). Stalled; TauCeti has a self-contained proof (tauceti_spheres_homotopy) that could unblock it. Supervision detail per subagent: unconfirmed.'
+    note: 'Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN, last updated 2026-09-02, awaiting-author and merge-conflict (labels not re-checked). Stalled; TauCeti has a self-contained proof (tauceti_spheres_homotopy) that could unblock it. Supervision detail per subagent: unconfirmed.'
     unconfirmed: true
   - id: mathlib_pr_kummer_congruence
     kind: formalization
@@ -16711,7 +16712,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/42304
-    note: '#42304 OPEN, updated 2026-11-30. The p-integrality of B_k/k for (p−1)∤k, needed for bernoulli_denominators, is a consequence of Kummer/Voronoi-type congruences. #43625 state per subagent.'
+    note: '#42304 OPEN, updated 2026-11-30. The p-integrality of B_k/k for (p−1)∤k, needed for bernoulli_denominators, is a consequence of Kummer/Voronoi-type congruences. #43625 state (not re-checked).'
   - id: mathlib_prs_topology_misc_open
     kind: formalization
     title: Open mathlib PRs adjacent to homotopy of spheres (universal cover, relative singular homology, invariance of domain, isotopy)
@@ -16731,7 +16732,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: States and dates from the subagent's gh queries; not re-checked individually. Yang's PRs stalled since 2026-07.
+    note: States and dates from GitHub queries; not re-checked individually. Yang's PRs stalled since 2026-07.
     unconfirmed: true
   - id: mathlib_prs_infinity_cosmos_mckoen
     kind: formalization
@@ -16748,7 +16749,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: '#44254 updated 2026-12-03 per subagent.'
+    note: '#44254 updated 2026-12-03 (not re-checked).'
     unconfirmed: true
   - id: mathlib_pr_44556_nisnevich
     kind: formalization
@@ -16770,7 +16771,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/44556
-    note: Closed without merge 2026-12-04 (labelled LLM-generated, will-close-soon per subagent). The only A¹-adjacent mathlib PR found. TauCeti has a Nisnevich site (tauceti_nisnevich).
+    note: Closed without merge 2026-12-04 (labelled LLM-generated, will-close-soon; not re-checked). The only A¹-adjacent mathlib PR found. TauCeti has a Nisnevich site (tauceti_nisnevich).
   - id: zulip_homotopy_groups_of_spheres_2025
     kind: formalization
     title: Zulip discussion "Homotopy groups of spheres" (intent to work on πₖ(Sⁿ) in mathlib)
@@ -17130,7 +17131,7 @@ efforts:
       sources:
         - https://github.com/Vilin97/homotopy-groups-lean (README)
         - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
-    note: "Cells: toda_unstable_table n3_i4. Direct sibling of the Atlas (its own source registry and display atlas overlap ours). Inventory reviewed 2026-08-15; last push 2026-08-16. I did not build it; 'kernel-checked' is the repo's own claim. README says the diagonal suspension step was conditional in one entry and closed in another; the diagonal claim is therefore unconfirmed. Also links 'Lean Pool' (github.com/Vilin97/lean-pool), an archive of independent formalizations."
+    note: "Cells: toda_unstable_table n3_i4. Direct sibling of the Atlas (its own source registry and display atlas overlap ours). Inventory reviewed 2026-08-15; last push 2026-08-16. Not built for the atlas; 'kernel-checked' is the repo's own claim. README says the diagonal suspension step was conditional in one entry and closed in another; the diagonal claim is therefore unconfirmed. Also links 'Lean Pool' (github.com/Vilin97/lean-pool), an archive of independent formalizations."
     unconfirmed: true
   - id: riou_topcat_model_category
     kind: formalization
@@ -17154,7 +17155,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/joelriou/topcat-model-category
-    note: Completeness from README/Test.lean per subagent; no build by me (unconfirmed). Last push 2026-10-02. Riou noted on Zulip (2025-06-29) that the Kan-fibration LES formally gives the Serre-fibration LES.
+    note: Completeness from README/Test.lean, not built for the atlas (unconfirmed). Last push 2026-10-02. Riou noted on Zulip (2025-06-29) that the Kan-fibration LES formally gives the Serre-fibration LES.
     unconfirmed: true
   - id: riou_excision
     kind: formalization
@@ -17198,7 +17199,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/jzxia/WhiteheadTheorem
-    note: 'README says completely formalized (per subagent); no build: unconfirmed. Last push 2026-05-23.'
+    note: 'README says completely formalized (not re-checked); no build: unconfirmed. Last push 2026-05-23.'
     unconfirmed: true
   - id: kervaire126
     kind: formalization
@@ -17227,7 +17228,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/GAIR-NLP/Kervaire126
-    note: Created 2026-11-05, last push 2026-11-06. People from README per subagent. A natural partner for the atlas's 126-stem entries.
+    note: Created 2026-11-05, last push 2026-11-06. People from the README (not re-checked). A natural partner for the atlas's 126-stem entries.
   - id: kmilnorwitt_carlier
     kind: formalization
     title: Milnor–Witt K-theory of fields (KMilnorWitt)
@@ -17258,7 +17259,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/robin-carlier/KMilnorWitt
-    note: The only Milnor–Witt K-theory formalization found anywhere. Last push 2026-06-13. Content per subagent's README/file read; partial.
+    note: The only Milnor–Witt K-theory formalization found anywhere. Last push 2026-06-13. Content from its README and files; partial.
   - id: formal_conjectures_milnor_k
     kind: formalization
     title: DeepMind formal-conjectures — Milnor K-theory mod ℓ, symbol length, u-invariant
@@ -17303,7 +17304,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/kangxyz/motivic
-    note: Content per subagent; repo metadata confirmed (last push 2026-10-29). Real name not public.
+    note: Content not re-checked; repo metadata confirmed (last push 2026-10-29). Real name not public.
     unconfirmed: true
   - id: pi1_etale_merten
     kind: formalization
@@ -17353,7 +17354,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/emilyriehl/infinity-cosmos
-    note: 'Contributors partly from GitHub handles via subagent: unconfirmed. Infrastructure only; no atlas statement depends on it directly.'
+    note: 'Contributors partly from GitHub handles: unconfirmed. Infrastructure only; no atlas statement depends on it directly.'
     unconfirmed: true
   - id: quadratic_forms_misc_lean
     kind: formalization
@@ -17376,7 +17377,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: Not read by me; Heald's code location unknown. Witt cancellation is now also in TauCeti.
+    note: Not read for the atlas; Heald's code location unknown. Witt cancellation is now also in TauCeti.
     unconfirmed: true
   - id: axiom_supersingular_congruences
     kind: formalization
@@ -17395,7 +17396,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: Tangential (β-family / Q(ℓ)-type questions); not read by me.
+    note: Tangential (β-family / Q(ℓ)-type questions); not read for the atlas.
     unconfirmed: true
   - id: ground_zero
     kind: formalization
@@ -17436,7 +17437,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: The only Lean Steenrod-algebra code found; not read by me.
+    note: The only Lean Steenrod-algebra code found; not read for the atlas.
     unconfirmed: true
   - id: lean3_hott3
     kind: formalization
@@ -17502,7 +17503,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover/lean2/tree/master/hott/homotopy
-    note: 'Cells: toda_unstable_table n2_i2, toda_unstable_table n2_i3. Archived repository and abandoned system. von Raumer from memory of the subagent: unconfirmed.'
+    note: 'Cells: toda_unstable_table n2_i2, toda_unstable_table n2_i3. Archived repository and abandoned system. von Raumer as a contributor: unconfirmed.'
   - id: lean2_spectral
     kind: formalization
     title: Spectral — spectral sequences in HoTT (Serre, Atiyah–Hirzebruch), spectra, smash
@@ -17953,7 +17954,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/UniMath/agda-unimath/tree/master/src/synthetic-homotopy-theory
-    note: 'Cells: toda_unstable_table n1_i1. No Hopf fibration, Freudenthal or πₙ(Sⁿ) on master; PR #2011 (H-space structure on the circle) open per subagent.'
+    note: 'Cells: toda_unstable_table n1_i1. No Hopf fibration, Freudenthal or πₙ(Sⁿ) on master; PR #2011 (H-space structure on the circle) open (not re-checked).'
   - id: codex_pi3s2_agda_unimath
     kind: formalization
     title: Autoformalizing the calculation of π₃(S²) (Codex, on agda-unimath)
@@ -18880,7 +18881,7 @@ efforts:
       sources:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/RegularPrimes.lean
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/KummerVandiver.lean
-    note: "Where: FormalConjectures/Wikipedia/RegularPrimes.lean (not_isRegularPrime_37, regularPrimes, irregularPrimes, isRegularPrime_iff_Bernoulli, infinitude_of_irregularprimes, RegularPrimeConjecture, regularprime_conjecture); FormalConjectures/Wikipedia/KummerVandiver.lean (kummer_vandiver). Bearing on the atlas is indirect and is my reading: irregular primes are the primes dividing numerators of B_{2k}, which enter |bP_{4k}| (note `exotic_spheres_and_zeta`); regular primes are the hypothesis of Bachmann–Østvær's odd-primary statement in `beyond_number_rings_localized`. Not homotopy statements."
+    note: "Where: FormalConjectures/Wikipedia/RegularPrimes.lean (not_isRegularPrime_37, regularPrimes, irregularPrimes, isRegularPrime_iff_Bernoulli, infinitude_of_irregularprimes, RegularPrimeConjecture, regularprime_conjecture); FormalConjectures/Wikipedia/KummerVandiver.lean (kummer_vandiver). Bearing on the atlas is indirect and is the atlas's reading: irregular primes are the primes dividing numerators of B_{2k}, which enter |bP_{4k}| (note `exotic_spheres_and_zeta`); regular primes are the hypothesis of Bachmann–Østvær's odd-primary statement in `beyond_number_rings_localized`. Not homotopy statements."
     unconfirmed: true
   - id: formal_conjectures_quadratic_forms_u_invariant
     kind: formalization
@@ -18906,7 +18907,7 @@ efforts:
       sources:
         - https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/KaplanskyUInvariant.lean
         - https://data.palomar-registry.org/api/v1/results?msc=11E
-    note: 'Where: FormalConjecturesForMathlib/LinearAlgebra/QuadraticForm/UInvariant.lean; FormalConjectures/Paper/KaplanskyUInvariant.lean (IsUInvariant, u_invariant_values, u_invariant_values.variants.kaplansky_conjecture); FormalConjectures/Paper/PfisterPythagorasNumber.lean; FormalConjecturesForMathlib/Algebra/Ring/PythagorasNumber.lean. Peripheral: the atlas needs W(k), GW(k), I(k)ⁿ (zero line, η-periodic Witt groups); u-invariant statements are a neighbouring use of the same objects. The atlas-side link is my reading.'
+    note: 'Where: FormalConjecturesForMathlib/LinearAlgebra/QuadraticForm/UInvariant.lean; FormalConjectures/Paper/KaplanskyUInvariant.lean (IsUInvariant, u_invariant_values, u_invariant_values.variants.kaplansky_conjecture); FormalConjectures/Paper/PfisterPythagorasNumber.lean; FormalConjecturesForMathlib/Algebra/Ring/PythagorasNumber.lean. Peripheral: the atlas needs W(k), GW(k), I(k)ⁿ (zero line, η-periodic Witt groups); u-invariant statements are a neighbouring use of the same objects. The link to the atlas is the atlas''s own reading.'
     unconfirmed: true
   - id: annals_challenge_project
     kind: formalization
@@ -19158,7 +19159,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/HermitianKTheoryOfPoincareCategories/README.md
-    note: "Hermitian K-theory of rings is the source of kq/KQ, onto which the atlas's first Milnor–Witt stems over Spec ℤ and ℤ_(p) map; the link to motivic kq is my reading. STATUS of this roadmap not read; status 'announced' assumed: unconfirmed."
+    note: "Hermitian K-theory of rings is the source of kq/KQ, onto which the atlas's first Milnor–Witt stems over Spec ℤ and ℤ_(p) map; the link to motivic kq is the atlas's reading. STATUS of this roadmap not read; status 'announced' assumed: unconfirmed."
     unconfirmed: true
   - id: tauceti_roadmap_k_theory_fields_and_integers
     kind: formalization
@@ -19188,7 +19189,7 @@ efforts:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/KTheoryFiniteLocalFields/README.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticKTheory/README.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/StableHomotopyKTheory/README.md
-    note: "K_*(𝔽_q) is an input of the atlas's finite-field motivic stems (Ormsby–Østvær), and the image of J in K_{4k−1}(ℤ) is the K-theory face of Adams' image of J (Bernoulli denominators). These links are my reading. AINTLIB (https://github.com/CBirkbeck/AINTLIB, project FltRegularBernoulli, namespace BernoulliRegular, Kummer's congruences) was seen only as cited by the roadmap: unconfirmed, possibly worth its own record next to mathlib_pr_kummer_congruence."
+    note: "K_*(𝔽_q) is an input of the atlas's finite-field motivic stems (Ormsby–Østvær), and the image of J in K_{4k−1}(ℤ) is the K-theory face of Adams' image of J (Bernoulli denominators). These links are the atlas's reading. AINTLIB (https://github.com/CBirkbeck/AINTLIB, project FltRegularBernoulli, namespace BernoulliRegular, Kummer's congruences) was seen only as cited by the roadmap: unconfirmed, possibly worth its own record next to mathlib_pr_kummer_congruence."
     unconfirmed: true
   - id: paperlib_stable_homotopy_groups
     kind: formalization

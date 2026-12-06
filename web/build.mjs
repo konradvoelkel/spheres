@@ -73,13 +73,22 @@ const BOUND_ONLY = new Set([...B.entries, ...B.families, ...B.tables]
 const itemBadge = (it) => (BOUND_ONLY.has(it.id)
   ? `<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take their value from other sources.">bound only</span>`
   : statusBadge(it.status));
-const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(v.note || "")}">${VERIF_LABEL[v.level]}</span>`;
+// Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
+const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");
+const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(plainLabel([v.by && v.level !== "unverified" ? `${VERIF_LABEL[v.level]} by ${v.by}${v.date ? ` on ${v.date}` : ""}.` : "", v.note || ""].filter(Boolean).join(" ")))}">${VERIF_LABEL[v.level]}${byModel(v) ? " by Claude" : ""}</span>`;
 
-const UNI = [[/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
+const UNI = [
+  // whole commands first, so that \beta and \zeta are not read as \b + η (UX review 2026-12-06: "ℓ-completion … is -ℤℓ"
+  // had lost its ⊗)
+  ...[["otimes", "⊗"], ["oplus", "⊕"], ["times", "×"], ["to", "→"], ["infty", "∞"], ["cong", "≅"], ["simeq", "≃"], ["zeta", "ζ"],
+    ["theta", "θ"], ["beta", "β"], ["rho", "ρ"], ["alpha", "α"], ["gamma", "γ"], ["mu", "μ"], ["Sigma", "Σ"], ["Omega", "Ω"], ["Phi", "Φ"]]
+    .map(([c, u]) => [new RegExp(`\\\\${c}(?![a-zA-Z])\\s*`, "g"), u]),
+  [/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
   [/\\mathbb\{R\}/g, "ℝ"], [/\\mathbb\{Z\}/g, "ℤ"], [/\\mathbb\{F\}/g, "𝔽"], [/\\smallsetminus\s*/g, "∖"], [/\\wedge\s*/g, "∧"],
   [/\\geq\s*/g, "≥"], [/\\leq?(?![a-zA-Z])\s*/g, "≤"], [/\\neq\s*/g, "≠"], [/\\frac\s*(?:\{([^{}]*)\}|(\w))\s*(?:\{([^{}]*)\}|(\w))/g, "$1$2/$3$4"],
   [/\\tau/g, "τ"], [/\\eta/g, "η"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\sigma/g, "σ"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
-  [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"]];
+  [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"],
+  [/\\pmod\s*\{?(\w+)\}?/g, " (mod $1)"], [/\\bmod\s*/g, " mod "], [/\\equiv\s*/g, "≡ "]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
 // Sub- and superscripts in Unicode where a character has one (π₃,₂, 𝔾ₘ, (ℙ¹)∧ⁿ); others stay as they are.
@@ -374,11 +383,22 @@ function ogImage(path) {
   if (OG.has(`section-${seg}`)) return [`section-${seg}`, `${OG_LOGO} and the heading of the section`];
   return OG.has("default") ? ["default", `${OG_LOGO} and its subtitle, “Homotopy groups of spheres”`] : null;
 }
+// Sections whose pages have subpages of their own (/techniques/<id>/, /votes/doubts/).
+const SECTION_TITLES = { techniques: "Techniques", votes: "Expert votes" };
+/** The breadcrumb trail of a page that brings none: the atlas or the section it belongs to, then the page. */
+function defaultTrail(path, title) {
+  const top = path.split("/")[1];
+  const trail = [["Atlases", "/"]];
+  if (atlasesByPath[top] && path !== `/${top}/`) trail.push([atlasHead(atlasesByPath[top].id), atlasCanon(atlasesByPath[top].id)]);
+  else if (top && path !== `/${top}/` && SECTION_TITLES[top]) trail.push([SECTION_TITLES[top], `/${top}/`]);
+  return [...trail, [plainLabel(title), null]];
+}
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "" }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
-  const fullT = fullTitle ? title : `${title} · ${SITE}`;
+  // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
+  const fullT = fullTitle || title.length > 50 ? title : `${title} · ${SITE}`;
   const robots = STAGING ? "noindex, nofollow" : noindex ? "noindex" : "";
   const og = ogImage(path);
   pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0] });
@@ -400,7 +420,7 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 <meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 ${body.includes('class="katex"') ? KATEX_PRELOAD : ""}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
-${ld ? jsonLd(ld) : ""}</head>
+${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
@@ -476,6 +496,8 @@ for (const [kind, coll] of [["entry", entries], ["family", families], ["rule", r
 for (const r of Object.values(mapRules)) allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
 // The drawer links a value to its item's Lean section (M10): ln is the number of Lean statements of the item.
 for (const [id, it] of Object.entries(allItems)) { const n = (LEAN_BY.statements[id] || []).length; if (n) it.ln = n; }
+// vb: the item's level was set by Claude (the drawer's Verification row says so)
+for (const coll of [entries, families, rules, tables, mapRules]) for (const it of Object.values(coll)) if (byModel(it.verification)) allItems[it.id].vb = 1;
 
 function itemTemplate(id) {
   const [kind, it] = kindOf(id);
@@ -636,7 +658,9 @@ function otherVariant(cand, o, h) {
     ...(cand.localization ? { lz: locMark(cand.localization), lzn: cand.localization.note || null } : {}),
     // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
     ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length)
-      ? { bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null] } : {}) };
+      ? { bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null] } : {}),
+    // a bound that only says "nonzero" (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ (UX review 2026-12-06)
+    ...(/\bnonzero\b/.test(cand.bounds?.note || "") ? { nz: 1 } : {}) };
 }
 function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere
@@ -961,15 +985,20 @@ const LEAN4 = FORMAL.filter((ef) => ef.system === "lean4_mathlib" || ef.system =
 const OTHER_SYSTEMS = FORMAL.filter((ef) => !LEAN4.includes(ef));
 const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
+const hasDiff = TARGETS.some((t) => t.difficulty);
 const targetRows = TARGETS.map((t) => {
   const [, it] = kindOf(t.item);
   return { ...t, it, stmts: LEAN_BY.statements[t.item] || [] };
 });
+// a target is an item, a note or a problem (/open/#problem-…)
+const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
+const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
 const TARGETS_JSON = targetRows.map((t) => ({
-  item: t.item, title: metaText((t.it || NOTES_BY_ID[t.item])?.title || t.item), url: ORIGIN + (t.it ? itemUrl(t.item) : `/notes/#${t.item}`), status: t.it?.status,
+  item: t.item, title: metaText(targetObj(t)?.title || t.item),
+  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`), status: t.it?.status,
   verification: t.it?.verification?.level, why: t.why, needs: t.needs || [], difficulty: t.difficulty || null,
   lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs })),
-  sources: ((t.it || NOTES_BY_ID[t.item])?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
+  sources: (targetObj(t)?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
 }));
 
 function leanSection(id, facts = "") {
@@ -1119,6 +1148,7 @@ page("/", {
   ] },
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
+<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model${(B.counts.by_verification.expert_reviewed || 0) ? "" : ", and none is expert reviewed yet"}: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 <h2>The atlases</h2>
 <div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
@@ -1244,9 +1274,9 @@ page("/lean/", {
 ${effortTable(LEAN4)}
 <h2 id="targets">Targets for autoformalization</h2>
 <p>Statements of the atlas that are well posed with mathlib's own definitions (no placeholder) and plausibly within reach: for formalization and autoformalization groups looking for honest targets with a literature source. The same list as JSON, with the Lean statements and the sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>
-${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th><th scope="col">Difficulty</th></tr></thead><tbody>${targetRows.map((t) =>
+${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th>${hasDiff ? '<th scope="col">Difficulty</th>' : ""}</tr></thead><tbody>${targetRows.map((t) =>
   `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
-  `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td><td>${esc(t.difficulty || "")}</td></tr>`).join("")}</tbody></table></div>`}
+  `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td>${hasDiff ? `<td>${esc(t.difficulty || "")}</td>` : ""}</tr>`).join("")}</tbody></table></div>`}
 <h2 id="placeholders">What mathlib would need</h2>
 <p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
@@ -1265,12 +1295,13 @@ ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summ
 <p>Some entries also record, by hand, the mathlib notions a proof would need (<code>lean.mathlib_targets</code>) and how far a human formalization has got.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Notion</th><th scope="col">Entries</th></tr></thead><tbody>${Object.entries(B.lean_targets).map(([t, n]) => `<tr id="t-${t}"><th scope="row"><code>${esc(t)}</code></th><td>${n}: ${leanEntries.filter((e) => (e.lean.mathlib_targets || []).includes(t)).map((e) => `${itemLink(e.id)} <span class="legend">(${esc(e.lean.status)})</span>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="toolchain">Toolchain and checks</h2>
-<dl class="facts"><dt>Lean</dt><dd><code>${esc(TC.lean_toolchain)}</code> (<code>lean/lean-toolchain</code>)</dd>
+<dl class="facts"><dt>Sources</dt><dd>the Lean files are generated into the repository under <code>lean/AtlasOfSpheres/</code>; the repository becomes public with the first public release, until then the statements are on the item pages</dd>
+<dt>Lean</dt><dd><code>${esc(TC.lean_toolchain)}</code> (<code>lean/lean-toolchain</code>)</dd>
 <dt>mathlib</dt><dd><code>${esc(TC.mathlib)}</code>, commit <code>${esc(TC.mathlib_commit.slice(0, 12))}</code> (<code>lean/lake-manifest.json</code>)</dd>
 <dt>In sync with the data</dt><dd><code>scripts/sync_lean_stubs.py --check</code> in CI and before every push: no statement missing, drifted or orphaned</dd>
 <dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
 <dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry, proved modulo placeholders, or proved. ${LN.audited
-    ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")}.`
+    ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")} (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).`
     : "This build has no audit; the proof states above are read from the files."}</dd></dl>
 <h2 id="other-systems">Other proof systems</h2>
 <p>Homotopy groups of spheres have also been formalized synthetically, in homotopy type theory (Coq/Rocq, Agda, Cubical Agda), and elsewhere. These proofs do not port to mathlib directly, but they are worked-out formal arguments that a translation can follow.</p>
@@ -1499,6 +1530,9 @@ const textVars = {
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
+  // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
+  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
+  expert: B.counts.by_verification.expert_reviewed || 0,
 };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of

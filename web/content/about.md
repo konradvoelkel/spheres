@@ -4,7 +4,7 @@ The Atlas of Spheres collects what is known about homotopy groups of spheres in 
 
 ## Why all of them together
 
-A value in one atlas constrains the others. A [proved isomorphism](/maps/) carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are [open](/open/#open-cells); a conjecture can be held against everything the neighbouring theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, the [classical unstable table](/classical-unstable/) and the [stable stems](/classical-stable/) are checked against each other along the Freudenthal range; both are transcribed from [Hatcher's tables](/refs/#ref-Hatcher2002), whose original is [Toda's book of 1962](/refs/#ref-Toda1962), and cite both (see the [source tables](/tables/)).
+A value in one atlas constrains the others. A [proved isomorphism](/maps/) carries a value across, a surjection bounds it, a vanishing forces it. Put side by side, the atlases show which values are determined, which are only constrained, and which are [open](/open/#open-cells); a conjecture can be held against everything the neighbouring theories already know. The build does part of this itself: values cross proved isomorphisms, and two atlases that disagree across one are reported. That is how, for instance, the [classical unstable table](/classical-unstable/) and the [stable stems](/classical-stable/) are checked against each other along the Freudenthal range; both are transcribed from [Hatcher's tables](/refs/#ref-Hatcher2002), whose original is [Toda's book of 1962](/refs/#ref-Toda1962), and the unstable groups up to stem 19 also directly from Toda's own tables (see the [source tables](/tables/)).
 
 ## Why formalize an atlas
 
@@ -31,7 +31,7 @@ A table of homotopy groups is not one large conjecture but a dense grid of sharp
 
 ## How the content is made and checked
 
-Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. *Expert reviewed* is set by the editor alone; everything else is marked *unverified*. Misprints, errors and disagreements found in the literature along the way are listed under [Dissent](/dissent/), each with what the atlas enters. Errors of the atlas are still possible; please report them with the page's address to {{contact}}.
+Entries are drafted with the help of a language model (Claude, by Anthropic) and checked against the sources: an entry is marked *citation checked* only when the cited statement was read at the stated theorem number or table, and the log of what was read is kept with the data. Each check records who made it and when: so far {{checked_by_claude}} of the {{checked}} citation checks were made by Claude reading the cited page (the others by a person), and the badges say "citation checked by Claude" where that is so. *Expert reviewed* is set by the editor alone ({{expert}} so far); everything else is marked *unverified*. Misprints, errors and disagreements found in the literature along the way are listed under [Dissent](/dissent/), each with what the atlas enters. Errors of the atlas are still possible; please report them with the page's address to {{contact}}.
 
 ## Size, and how long the checks take
 
@@ -55,11 +55,10 @@ So most of the time is spent in Python, checking the data against itself; Lean i
 {{/write}}
 {{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser, and they change nothing in the data by themselves. Confirmations count at once; a doubt counts once a moderator has looked at it, and a reason given with it is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
 
-Right now the atlas holds {{atlases}} atlases and {{maps}} maps, with {{entries}} entries, {{families}} families, {{tables}} tables ({{table_cells}} values), {{rules}} rules and {{map_rules}} map rules.
 
 ## Who runs it
 
-The Atlas of Spheres is compiled and maintained by [Konrad Völkel](https://konradvoelkel.com) (Düsseldorf, Germany). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
+The Atlas of Spheres is compiled and maintained by [Konrad Völkel](https://www.konradvoelkel.com/) (Düsseldorf, Germany; [ORCID 0000-0002-4144-4199](https://orcid.org/0000-0002-4144-4199)). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
 
 ## Licences and versions
 

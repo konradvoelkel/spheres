@@ -66,5 +66,5 @@ Until then, please do not cite the preview; for corrections, write to the contac
 
 ## Acknowledgements
 
-Compiled and maintained by [Konrad Völkel](https://konradvoelkel.com). Entries, code and checks are drafted with
+Compiled and maintained by [Konrad Völkel](https://www.konradvoelkel.com/). Entries, code and checks are drafted with
 the help of Claude (Anthropic) and checked against the cited sources as `docs/VERIFICATION.md` records.

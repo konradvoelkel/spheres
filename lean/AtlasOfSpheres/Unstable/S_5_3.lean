@@ -11,10 +11,10 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_3_0_of_s_5_3  sha256:019bf61b77f7b69f
+-- ATLAS-STUB-BEGIN: pi_3_0_of_s_5_3  sha256:036ae5cc56b52869
 /-- Atlas `pi_3_0_of_s_5_3`: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
-Value: F_5 . GW^3_4. Missing mathlib notions: none.
+Value: F_5 . GW^3_4.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_0_of_s_5_3/ -/
 theorem pi_3_0_of_s_5_3 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
     AbSheaf.IsExtension (FSheaf k 5) (UnstablePi k (MotSphere k 5 3) 3 0) (GWSheaf k 3 4) := by
@@ -22,10 +22,10 @@ theorem pi_3_0_of_s_5_3 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hch
   sorry
 -- ATLAS-STUB-END: pi_3_0_of_s_5_3
 
--- ATLAS-STUB-BEGIN: pi_8_5_of_s_5_3  sha256:3bcc20ca2def6e16
+-- ATLAS-STUB-BEGIN: pi_8_5_of_s_5_3  sha256:994ac4270c380622
 /-- Atlas `pi_8_5_of_s_5_3`: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$, the $24$ of $\nu$ glued to the Witt sheaf.
 Status proved; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
-Value: Z/12 . W. Missing mathlib notions: none.
+Value: Z/12 . W.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_8_5_of_s_5_3/ -/
 theorem pi_8_5_of_s_5_3 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) :
     AbSheaf.IsExtension (AbSheaf.const k (ZMod 12)) (UnstablePi k (MotSphere k 5 3) 8 5) (WittSheaf k) := by
@@ -33,10 +33,10 @@ theorem pi_8_5_of_s_5_3 (k : Type*) [Field k] [PerfectField k] [Infinite k] (hch
   sorry
 -- ATLAS-STUB-END: pi_8_5_of_s_5_3
 
--- ATLAS-STUB-BEGIN: pi_8_5_of_s_5_3_c  sha256:feff259ddb1d43da
+-- ATLAS-STUB-BEGIN: pi_8_5_of_s_5_3_c  sha256:dd0270d17c2c4720
 /-- Atlas `pi_8_5_of_s_5_3_c`: $\pi_{8,5}(\mathbb{A}^3\smallsetminus0)$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: Z/24. Missing mathlib notions: none.
+Value: Z/24.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_8_5_of_s_5_3_c/ -/
 theorem pi_8_5_of_s_5_3_c :
     Nonempty ((UnstablePi ℂ (MotSphere ℂ 5 3) 8 5).sections ≃+ ZMod 24) := by

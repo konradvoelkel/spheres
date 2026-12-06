@@ -11,10 +11,10 @@ namespace AtlasOfSpheres.ClassicalStable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_61  sha256:87ecde841d564aec
+-- ATLAS-STUB-BEGIN: classical_stable_pi_61  sha256:a151d7f9f76e548d
 /-- Atlas `classical_stable_pi_61`: The 61-stem is trivial.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: 0. Missing mathlib notions: none.
+Value: 0.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_61/ -/
 theorem classical_stable_pi_61 :
     Nonempty (StableStem 61 ≃+ Unit) := by
@@ -22,10 +22,10 @@ theorem classical_stable_pi_61 :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_61
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_51_iwx  sha256:c9b9d3ba8f666351
+-- ATLAS-STUB-BEGIN: classical_stable_pi_51_iwx  sha256:0c0fd646c4d2de52
 /-- Atlas `classical_stable_pi_51_iwx`: The 51-stem.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: Z/2 + Z/8 + Z/8 + Z/3. Missing mathlib notions: none.
+Value: Z/2 + Z/8 + Z/8 + Z/3.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_51_iwx/ -/
 theorem classical_stable_pi_51_iwx :
     Nonempty (StableStem 51 ≃+ ZMod 2 × ZMod 8 × ZMod 8 × ZMod 3) := by
@@ -33,10 +33,10 @@ theorem classical_stable_pi_51_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_51_iwx
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_60_iwx  sha256:cd005c4cc741ae47
+-- ATLAS-STUB-BEGIN: classical_stable_pi_60_iwx  sha256:f23b2a0f7cf97bf9
 /-- Atlas `classical_stable_pi_60_iwx`: The 60-stem.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: Z/4. Missing mathlib notions: none.
+Value: Z/4.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_60_iwx/ -/
 theorem classical_stable_pi_60_iwx :
     Nonempty (StableStem 60 ≃+ ZMod 4) := by
@@ -44,10 +44,10 @@ theorem classical_stable_pi_60_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_60_iwx
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_62_iwx  sha256:f76bf42e80014169
+-- ATLAS-STUB-BEGIN: classical_stable_pi_62_iwx  sha256:6d01f39ff04434f6
 /-- Atlas `classical_stable_pi_62_iwx`: The 62-stem.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/2)^4 + Z/3. Missing mathlib notions: none.
+Value: (Z/2)^4 + Z/3.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_62_iwx/ -/
 theorem classical_stable_pi_62_iwx :
     Nonempty (StableStem 62 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 3) := by
@@ -55,10 +55,10 @@ theorem classical_stable_pi_62_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_62_iwx
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_82_bix  sha256:fd3f141dd87b07da
+-- ATLAS-STUB-BEGIN: classical_stable_pi_82_bix  sha256:eb895205008b878b
 /-- Atlas `classical_stable_pi_82_bix`: The 82-stem.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/2)^6 + Z/8 + Z/3 + Z/7. Missing mathlib notions: none.
+Value: (Z/2)^6 + Z/8 + Z/3 + Z/7.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_82_bix/ -/
 theorem classical_stable_pi_82_bix :
     Nonempty (StableStem 82 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3 × ZMod 7) := by
@@ -66,10 +66,10 @@ theorem classical_stable_pi_82_bix :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_82_bix
 
--- ATLAS-STUB-BEGIN: classical_stable_pi_83_bix  sha256:7a5c5ae41edb0fc3
+-- ATLAS-STUB-BEGIN: classical_stable_pi_83_bix  sha256:4c5d52f5e476a584
 /-- Atlas `classical_stable_pi_83_bix`: The 83-stem.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/2)^3 + (Z/8)^2 + Z/5 + Z/9 + Z/49 + Z/43. Missing mathlib notions: none.
+Value: (Z/2)^3 + (Z/8)^2 + Z/5 + Z/9 + Z/49 + Z/43.
 See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_83_bix/ -/
 theorem classical_stable_pi_83_bix :
     Nonempty (StableStem 83 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8) × ZMod 5 × ZMod 9 × ZMod 49 × ZMod 43) := by

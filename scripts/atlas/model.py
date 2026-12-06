@@ -261,13 +261,20 @@ def _valueless(c: Candidate) -> bool:
     return c.plain.strip() == "?"
 
 
+def _partial(c: Candidate) -> bool:
+    """A value with an unknown part, such as an extension with an unknown quotient (π^s_n.?)."""
+    return not _valueless(c) and "?" in c.plain
+
+
 def _rank(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
-    """Integral before localized, then a value before a "?" (a bound does not hide a value derived
-    elsewhere, SPEC §13.11), then by origin, then a proved (or conjectured...) value before an
-    announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
+    """Integral before localized, then a complete value before one with an unknown part (π^s_n.? over
+    char 0 hid the classical stem over ℂ and GW(k), UX review 2026-12-06) before a "?" (a bound does
+    not hide a value derived elsewhere, SPEC §13.11), then by origin, then a proved (or
+    conjectured...) value before an announced one of the same origin (SPEC §2.2.1), then the most
+    specific base first."""
     return (
         1 if c.localization else 0,
-        1 if _valueless(c) else 0,
+        2 if _valueless(c) else 1 if _partial(c) else 0,
         ORIGIN_RANK[c.origin],
         1 if c.status == "announced" else 0,
         c.specificity.get(b, 99),

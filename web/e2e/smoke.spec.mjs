@@ -562,7 +562,8 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   // the degree beside it, π_{3,2}(S^{3,2}) over Spec ℤ, is still open and guessed from the stable stem
   await expect(page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
   const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
-  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\pi^s_{0}\\mathbin{.}?");
+  // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06)
+  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\pi^s_{0}");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();

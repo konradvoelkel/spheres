@@ -2,6 +2,17 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- From a UX review with twelve personas and an SEO audit: the badges and the drawer say who set a verification
+  level ("citation checked by Claude": so far all 262 checks; About counts them, none is expert reviewed yet); the
+  home page says so too, with a "New here?" line to the stem-0 and Hopf notes. A value with an unknown part
+  (π^s_n.? over fields of characteristic 0) now ranks after a complete one: over ℂ weight 0 shows π^s_n, over a field
+  of characteristic 0 π_{0,0} shows GW(k). Bounds that only say "nonzero" read "≠ 0, bound only" instead of "? —
+  open". Every page has a breadcrumb trail as structured data; long titles drop the site's name; Lean docstrings no
+  longer say "Missing mathlib notions: none" above placeholders; `/lean/` links the axiom audit, says where the Lean
+  sources are, names the problem among its targets and drops the empty Difficulty column; the efforts' notes lose
+  their first-person research voice; plain-text labels keep ⊗, ⊕, →, ≡ and Greek letters (\beta was read as \b+η);
+  long legend lines no longer widen the atlas pages; print styles; the ζ note says that −1/12 is the regularized value.
+  The larger findings are in TODO (M13).
 - Notes on the lowest stems (Konrad): "Stem 0 — degree, winding number, orientation" (classical stable stem 0 and
   $\pi_1(S^1)$), "Stem 1 — the rotation a spin structure sees" (its own note: the Arf note had no words left), and
   "$\pi_3(S^2)$ — the Hopf invariant, a linking number" (unverified: Hopf 1931 not yet read). An unstable cell's drawer

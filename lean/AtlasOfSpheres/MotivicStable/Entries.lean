@@ -11,10 +11,10 @@ namespace AtlasOfSpheres.MotivicStable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1  sha256:063730616559490a
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1  sha256:ae51ce807e0beb68
 /-- Atlas `motivic_stable_pi_3_1`: The motivic stable group $\pi_{3,1}(\mathbb{1})$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: K^M_3/2 + mu_24. Missing mathlib notions: none.
+Value: K^M_3/2 + mu_24.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_1/ -/
 theorem motivic_stable_pi_3_1 (k : Type*) [Field k] [CharZero k] :
     Nonempty ((StablePi k 3 1).sections ≃+ ModN ((KM k 3).sections) 2 × Additive (rootsOfUnity 24 k)) := by
@@ -22,10 +22,10 @@ theorem motivic_stable_pi_3_1 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_3_1
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1_c  sha256:25751f31ac455f1e
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1_c  sha256:09bdf10d36cc8541
 /-- Atlas `motivic_stable_pi_3_1_c`: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: Z/24. Missing mathlib notions: none.
+Value: Z/24.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_1_c/ -/
 theorem motivic_stable_pi_3_1_c :
     Nonempty ((StablePi ℂ 3 1).sections ≃+ ZMod 24) := by
@@ -33,10 +33,10 @@ theorem motivic_stable_pi_3_1_c :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_3_1_c
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_3_2  sha256:06e1ea8a53697c7a
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_2  sha256:578491841b8fe157
 /-- Atlas `motivic_stable_pi_3_2`: The motivic $\nu$-stem $\pi_{3,2}(\mathbb{1})$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: Z/24. Missing mathlib notions: none.
+Value: Z/24.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_2/ -/
 theorem motivic_stable_pi_3_2 (k : Type*) [Field k] [CharZero k] :
     AbSheaf.Iso (StablePi k 3 2) (AbSheaf.const k (ZMod 24)) := by
@@ -44,10 +44,10 @@ theorem motivic_stable_pi_3_2 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_3_2
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_6_4  sha256:376371e5fb57d315
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_6_4  sha256:e7f6dd958e71cc20
 /-- Atlas `motivic_stable_pi_6_4`: The motivic stable group $\pi_{6,4}(\mathbb{1})$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: Z/2. Missing mathlib notions: none.
+Value: Z/2.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_6_4/ -/
 theorem motivic_stable_pi_6_4 (k : Type*) [Field k] [CharZero k] :
     Nonempty ((StablePi k 6 4).sections ≃+ ZMod 2) := by
@@ -55,10 +55,10 @@ theorem motivic_stable_pi_6_4 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_6_4
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0  sha256:33bd7eac010a79a5
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0  sha256:d364c366d4fdbe93
 /-- Atlas `motivic_stable_pi_1_0`: The motivic stable group $\pi_{1,0}(\mathbb{1})$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: K^M_2/24 + Z/2 + K^M_1/2. Missing mathlib notions: none.
+Value: K^M_2/24 + Z/2 + K^M_1/2.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0/ -/
 theorem motivic_stable_pi_1_0 (k : Type*) [Field k] [CharZero k] :
     Nonempty ((StablePi k 1 0).sections ≃+ ModN ((KM k 2).sections) 24 × ZMod 2 × ModN ((KM k 1).sections) 2) := by
@@ -66,10 +66,10 @@ theorem motivic_stable_pi_1_0 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_0
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1  sha256:dcf1ea19524ad532
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1  sha256:031b252fb7945e7f
 /-- Atlas `motivic_stable_pi_2_1`: The motivic stable group $\pi_{2,1}(\mathbb{1})$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: Z/2 + K^M_1/24. Missing mathlib notions: none.
+Value: Z/2 + K^M_1/24.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_2_1/ -/
 theorem motivic_stable_pi_2_1 (k : Type*) [Field k] [CharZero k] :
     Nonempty ((StablePi k 2 1).sections ≃+ ZMod 2 × ModN ((KM k 1).sections) 24) := by
@@ -77,10 +77,10 @@ theorem motivic_stable_pi_2_1 (k : Type*) [Field k] [CharZero k] :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_2_1
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_c  sha256:69f3d64f41372734
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_c  sha256:2f90195363994e69
 /-- Atlas `motivic_stable_pi_1_0_c`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: pi^s_1. Missing mathlib notions: none.
+Value: pi^s_1.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_c/ -/
 theorem motivic_stable_pi_1_0_c :
     Nonempty ((StablePi ℂ 1 0).sections ≃+ StableStem 1) := by
@@ -88,10 +88,10 @@ theorem motivic_stable_pi_1_0_c :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_0_c
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_r  sha256:0eca2f296e59a8da
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_r  sha256:95a6377272508091
 /-- Atlas `motivic_stable_pi_0_0_r`: $\pi_{0,0}(\mathbb{1})$ over $\mathbb{R}$, the Burnside ring of $C_2$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
-Value: GW. Missing mathlib notions: none.
+Value: GW.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_0_r/ -/
 theorem motivic_stable_pi_0_0_r :
     Nonempty ((StablePi ℝ 0 0).sections ≃+ (GW ℝ).sections) := by
@@ -99,10 +99,10 @@ theorem motivic_stable_pi_0_0_r :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_0_0_r
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_r  sha256:d9dbc9e51b76ef87
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_0_r  sha256:b063c1a3d453a5b1
 /-- Atlas `motivic_stable_pi_1_0_r`: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over $\mathbb{R}$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
-Value: Z/2 + Z/2 + Z/2. Missing mathlib notions: none.
+Value: Z/2 + Z/2 + Z/2.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_0_r/ -/
 theorem motivic_stable_pi_1_0_r :
     Nonempty ((StablePi ℝ 1 0).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
@@ -110,10 +110,10 @@ theorem motivic_stable_pi_1_0_r :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_0_r
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1_r  sha256:e7072b6570597fa5
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_2_1_r  sha256:1fd625ac0d029257
 /-- Atlas `motivic_stable_pi_2_1_r`: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over $\mathbb{R}$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
-Value: Z/2 + Z/2. Missing mathlib notions: none.
+Value: Z/2 + Z/2.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_2_1_r/ -/
 theorem motivic_stable_pi_2_1_r :
     Nonempty ((StablePi ℝ 2 1).sections ≃+ ZMod 2 × ZMod 2) := by
@@ -121,10 +121,10 @@ theorem motivic_stable_pi_2_1_r :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_2_1_r
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1_r  sha256:9a6304e75ab4612b
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_3_1_r  sha256:5a93d19fde9ee859
 /-- Atlas `motivic_stable_pi_3_1_r`: The motivic stable group $\pi_{3,1}(\mathbb{1})$ over $\mathbb{R}$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
-Value: Z/2 + Z/2. Missing mathlib notions: none.
+Value: Z/2 + Z/2.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_3_1_r/ -/
 theorem motivic_stable_pi_3_1_r :
     Nonempty ((StablePi ℝ 3 1).sections ≃+ ZMod 2 × ZMod 2) := by
@@ -132,10 +132,10 @@ theorem motivic_stable_pi_3_1_r :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_3_1_r
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_1_m1_c  sha256:35bd6909a884bcf6
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_1_m1_c  sha256:c7b61d4686550a44
 /-- Atlas `motivic_stable_pi_1_m1_c`: The motivic stable group $\pi_{1,-1}(\mathbb{1})$ over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: pi^s_1. Missing mathlib notions: none.
+Value: pi^s_1.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_1_m1_c/ -/
 theorem motivic_stable_pi_1_m1_c :
     Nonempty ((StablePi ℂ 1 (-1)).sections ≃+ StableStem 1) := by
@@ -143,10 +143,10 @@ theorem motivic_stable_pi_1_m1_c :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_m1_c
 
--- ATLAS-STUB-BEGIN: hornbostel_pi_9_5_c  sha256:0f05e613cc1e085c
+-- ATLAS-STUB-BEGIN: hornbostel_pi_9_5_c  sha256:66abec8d6d02b116
 /-- Atlas `hornbostel_pi_9_5_c`: $\pi_{9,5}$ over $\mathbb{C}$, integrally.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: (Z/2)^3. Missing mathlib notions: none.
+Value: (Z/2)^3.
 See https://spheres.konradvoelkel.com/motivic-stable/e/hornbostel_pi_9_5_c/ -/
 theorem hornbostel_pi_9_5_c :
     Nonempty ((StablePi ℂ 9 5).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
@@ -154,10 +154,10 @@ theorem hornbostel_pi_9_5_c :
   sorry
 -- ATLAS-STUB-END: hornbostel_pi_9_5_c
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z  sha256:1567dbb98ba46580
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z  sha256:71113c521f2003da
 /-- Atlas `motivic_stable_pi_0_0_spec_z`: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
-Value: Z + Z. Missing mathlib notions: none.
+Value: Z + Z.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_0_spec_z/ -/
 theorem motivic_stable_pi_0_0_spec_z :
     Nonempty ((StablePi ℤ 0 0).sections ≃+ ℤ × ℤ) := by
@@ -165,10 +165,10 @@ theorem motivic_stable_pi_0_0_spec_z :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_0_0_spec_z
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z_p  sha256:190fcaadd9d3f41c
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z_p  sha256:fdf64744e8bc1409
 /-- Atlas `motivic_stable_pi_0_0_spec_z_p`: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
-Value: GW. Missing mathlib notions: none.
+Value: GW.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_0_spec_z_p/ -/
 theorem motivic_stable_pi_0_0_spec_z_p (r : ℕ) [Fact r.Prime] (hr : 5 < r) :
     Nonempty ((StablePi (IntLocalization r) 0 0).sections ≃+ (GW (IntLocalization r)).sections) := by

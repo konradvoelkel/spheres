@@ -699,15 +699,18 @@ def entry_block(
     else:
         lhs, comm = cell(kind, level, dict(e.target), dict(e.source), ctx)
         stmt = iso(lhs, e.value, level, comm, ctx)
-    tg = ", ".join(e.lean.get("mathlib_targets") or []) or "none"
+    # the notions named by hand in the data; without them the sentence is left out (it said "none" above a statement
+    # full of placeholders, UX review 2026-12-06)
+    tg = ", ".join(e.lean.get("mathlib_targets") or [])
     path = dom.atlases[e.atlas].path
     base = _base_label(dom, e.base.id, e.base.requires)
     doc = (
         f"/-- Atlas `{e.id}`: {_doc_text(e.title)}.\n"
         f"Status {e.status}; verification {e.verification.level}; "
         f"base {_doc_text(base)}.\n"
-        f"Value: {_doc_text(e.value.plain)}. "
-        f"Missing mathlib notions: {_doc_text(tg)}.\n"
+        f"Value: {_doc_text(e.value.plain)}."
+        + (f" Missing mathlib notions: {_doc_text(tg)}." if tg else "")
+        + "\n"
         f"See {SITE}/{path}/e/{e.id}/ -/"
     )
     return Block(

@@ -98,6 +98,60 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).
 
+### From the UX review with twelve personas (2026-12-06; findings in the local `UX-REVIEW-2026-12-06.md`)
+
+Display (correctness first):
+- [ ] ℤ view: a cell with only a p-primary or rational value looks integral (π₃₃(S⁸) "0" is the 3-primary part); show it
+  muted with the mark at full size, and let the drawer's Value line say "not catalogued integrally" instead of the
+  rational 0 with "Status proved".
+- [ ] Drawer and grid drop the base's extra hypotheses (`requires`): π_{6,4}(S^{3,2}) = ℤ/3 shows under "perfect field
+  k"; put them in the Base row (as entry pages do) and mark such cells in the grid.
+- [ ] Motivic stable over ℂ, weight 0: print the classical group (ℤ/24 at k = 3), not π^s_k.
+- [ ] Rationalized link values read as groups ("π_{14,−1}(𝟙) = K_16^{(1)}⊗ℚ"): prefix "⊗ℚ:", evaluate known vanishings;
+  render the Localized row's note with KaTeX; "zero", not "zero sheaf", in classical atlases.
+- [ ] Normalize displayed groups: merge (ℤ/2)³⊕(ℤ/2)², sort summands by prime (stems 23, 32, 33); keep "as printed"
+  in the drawer.
+
+Finding one's way:
+- [ ] Classical unstable: open the grid at low n (n = 1…8 visible), not at n = 35.
+- [ ] Drawer: "Why this number: N notes ↓" under Source (the notes start about 2,270 px down); carry the line "Written
+  by Claude from the cited passages" into the drawer's notes.
+- [ ] `/notes/`: the two beginner notes first (or a "Start here" box); one figure (orders of the image of J per prime
+  against the stem); notes "beyond": 240 and E8, K₃(ℤ) = ℤ/48, π₃ tmf and Δ, where the pattern breaks; date the K3 note
+  by Atiyah's argument, not Freed 2012.
+- [ ] A diagram of the theories and the maps between them (functors), linked from `/maps/` and About; nLab links per
+  atlas, map and technique.
+- [ ] `/open/`: open problems first (only 3 of 18 are open); a "Known parts" column (2-complete, rational) for open
+  cells, and no wild guess that contradicts a known p-completion (π₂₆(S²): ℤ/4 at 2, guess ℤ/2⊕ℤ/2).
+- [ ] Wild guesses: write "guess" in the cell, so screenshots cannot pass for values.
+- [ ] Entry pages: "In the other atlases" collapsed, one line per map (π₅₁ repeats one rule 48×).
+- [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
+  cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
+- [ ] The cell hash is `n_i` while the drawer says "i = 14, n = 6": document it in Conventions or accept `i,n`.
+- [ ] No `/api/votes` request when the write path is off (two 404s per drawer).
+
+Citing and data (LMFDB, Belmans):
+- [ ] Cite one cell: a "Cite this cell" block in the drawer; `@misc` with release and access date everywhere.
+- [ ] `atlas.json` with release, commit and build date; item ids printed on item pages; ids on table rows.
+- [ ] Per atlas a Source / Reliability / Completeness box (the coverage sentence under the grid as a list).
+- [ ] Copy and print: KaTeX copy-tex (pasted values are TeX), CSV/LaTeX of a grid, table pages in Toda's n×k layout.
+
+Lean and AI provers:
+- [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
+  without a statement or with placeholders in a list of their own.
+- [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements; a route to report a proof
+  (contribute takes a link to a Lean proof, `/lean/#targets` says where).
+
+Mathematics (to read before entering):
+- [ ] `/conventions/`: a section on bases (SH(S) over Spec ℤ, ℤ₍ₚ₎; finite fields; char 2), "geometric fixed points
+  Φ^{C₂}", "complex realization = Betti realization".
+- [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
+  underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
+
+Needs Konrad:
+- [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10): say
+  so on the entry ("argument drafted by Claude, not expert reviewed"), and whether the authors were told.
+
 ### Code
 
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
@@ -124,3 +178,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
   README, `CITATION.cff` and the about page.
 - [ ] Konrad: the announcement (where, when).
+- [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
+  of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
+  of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
+  computed from the grid (Playwright, locally like the preview images; attached to the release, not committed); all of
+  it in the Zenodo record beside `atlas.json`. A page "Keep a copy" (linked from About and the footer): unzip and
+  serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. Needs the page weight first: the
+  built site is 419 MB, each atlas page inlines its whole prerendered grid (start page 20 MB HTML, about 0.5 MB
+  gzipped); share the grid data between pages or load it per base and level.

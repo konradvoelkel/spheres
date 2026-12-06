@@ -11,10 +11,10 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: gm_pi_0_0  sha256:bca85397bdc127b0
+-- ATLAS-STUB-BEGIN: gm_pi_0_0  sha256:4e610c644b8f9d86
 /-- Atlas `gm_pi_0_0`: $\pi^{\mathbb{A}^1}_0(\mathbb{G}_m)$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
-Value: G_m. Missing mathlib notions: none.
+Value: G_m.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/gm_pi_0_0/ -/
 theorem gm_pi_0_0 (k : Type*) [Field k] [PerfectField k] :
     AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) 0 0) (GmSheaf k) := by
@@ -22,10 +22,10 @@ theorem gm_pi_0_0 (k : Type*) [Field k] [PerfectField k] :
   sorry
 -- ATLAS-STUB-END: gm_pi_0_0
 
--- ATLAS-STUB-BEGIN: gm_pi_1_1  sha256:6cb1005bd10f4556
+-- ATLAS-STUB-BEGIN: gm_pi_1_1  sha256:47af61ecf9adeeb1
 /-- Atlas `gm_pi_1_1`: $\pi_{1,1}(\mathbb{G}_m)$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
-Value: Z. Missing mathlib notions: none.
+Value: Z.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/gm_pi_1_1/ -/
 theorem gm_pi_1_1 (k : Type*) [Field k] [PerfectField k] :
     AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) 1 1) (ZSheaf k) := by
