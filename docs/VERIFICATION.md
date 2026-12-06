@@ -2923,3 +2923,26 @@ parts; the stems of Theorem 1.1.14 are 10, 13, 20, 23, 26, 29, 30 ($p=3$), 38, 4
 outside the integral table), so that with im $J$ they account for every $\mathbb{Z}/3$ below stem 31 and every summand
 of $p$-power order, $p\geq5$, below stem 91. Adams's J(X) IV (Theorems 1.1–1.6) and Toda 1959 (Theorem 4.15) are cited
 as read before (2026-12-04 and 2026-12-06), not re-read.
+
+## Log, 2026-12-06 (Claude, classical stable: Kochman 1990 and its corrections, four errata)
+
+Read on page images (pdftoppm, 110–150 dpi). Kochman's book in Konrad's scan (`BFb0083795.pdf`, sha256 c6082ba28107);
+Kochman–Mahowald in the publisher's PDF (`kochman-mahowald-conm181-1995.pdf`, sha256 88cb46ba921a); Isaksen, *Stable
+stems*, arXiv 1407.8418v2; Wang–Xu, arXiv 1601.02184v4 and 1707.01620v2; Isaksen–Wang–Xu, arXiv 2001.04247v1. All groups
+are 2-primary.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Kochman, LNM 1423 (scan) | Appendix 1 (p. 296), rows 51 and 54–64 | 51: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8$; 55: $\mathbb{Z}/2\,\eta A[54,2]\oplus\mathbb{Z}/16$; 56: $(\mathbb{Z}/2)^3$; 57: $(\mathbb{Z}/2)^4$; 61: $(\mathbb{Z}/2)^2$; 54, 62, 63 composition series; 64: $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^2$ | errata `kochman_1990_stems_55_64`, `kochman_1990_stem_51` |
+| Kochman–Mahowald, Contemp. Math. 181 (publisher's PDF) | §1 (p. 299) | Mahowald observed $\eta A[54,2]=0$ in $\pi_{55}$, against the book; the error spreads to 56–64; §§2–3 replace the book's pp. 226–253 | `kochman_1990_stems_55_64`; reference `KochmanMahowald1995` (new) |
+| Kochman–Mahowald | §5, tables (p. 312) | 54: $\mathbb{Z}/4\oplus\mathbb{Z}/2$; 55: $\mathbb{Z}/16$; 56: $(\mathbb{Z}/2)^2$ ($\nu^2A[50,2]$ detected by $gt$); 57: $(\mathbb{Z}/2)^4$ ($A[57]$ by $Q_2$); 58: $(\mathbb{Z}/2)^2$; 59: $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8$; 60: $\mathbb{Z}/4$; 61: 0; 62: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$; 63: $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/128$; 64: $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$ | `kochman_1990_stems_55_64`, `kochman_mahowald_1995_stems_56_64` |
+| Isaksen, *Stable stems* (arXiv v2) | §1.4 (pp. 4–5) | where its calculations disagree with Kochman [24] and Kochman–Mahowald [25]: (1) $d_3(Q_2)=gt$, so $\pi_{56}$ has order 2, not 4, $\pi_{57}$ order 8, not 16; (2), (3) no hidden $\eta$-extension $h_1g_2\to N$ (45-stem) or $C\to gn$ (50-stem); (4) [24]'s claims on $h_2h_5d_0$ and $h_0h_3g_2$ are incompatible; the order of $\pi_{51}$ is settled, not its group; the hidden 2-extension in the 62-stem of [25] appears implausible | `kochman_mahowald_1995_stems_56_64`, `kochman_1990_stem_51`, `isaksen_stable_stems_eta_extensions_45_50` |
+| Wang–Xu, Annals 2017 (arXiv v4) | §2 (p. 7) | Kochman–Mahowald corrected the book in 52–64; Isaksen proved a new differential in the 57-stem, which corrects $\pi_{56}$ and $\pi_{57}$ | `kochman_mahowald_1995_stems_56_64` |
+| Wang–Xu, AGT 2018 (arXiv v2) | Proposition 1.1, Corollary 1.2, Proposition 1.3, Corollary 1.4, Remark 1.5 (pp. 1–2); Remark 2.3 (p. 4) | the 2-extension $h_0h_3g_2\to gn$ and the $\nu$-extension $h_2h_5d_0\to gn$ hold, $\pi_{51}\cong\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ at 2; the $\eta$-extensions on $h_1g_2$ and $C$ hold; Isaksen's Lemmas 4.2.47, 4.2.52 rest on Lemma 3.3.45, which overlooks an indeterminacy | `kochman_1990_stem_51`, `isaksen_stable_stems_eta_extensions_45_50` |
+| Isaksen–Wang–Xu, PNAS (arXiv v1) | Table 1, columns 1 and 3 (p. 4) | 2-primary parts: 51: $2\cdot8$ and 8; 55: 16; 56: 2; 57: $2\cdot2^2$; 61: 0; 62: $2^4$; 63: $2^2\cdot4$ and 128; 64: $2^5\cdot4$ and 2 | the resolutions of the three Kochman errata |
+
+The comparisons of groups and orders are the atlas's. Isaksen's references [24], [25] are Kochman's book and
+Kochman–Mahowald (bibliography of v2). Kochman–Mahowald's §§2–3 (the proofs) and §6 (the charts) were not read; where
+their account of stems 63 and 64 goes wrong was not traced. Isaksen's published Memoir was not checked for corrections of
+§1.4. Stem 40, where Kochman (with Ravenel) has order $2^7$ and Isaksen–Wang–Xu $2^6$, is not one of these errata: no
+source read here attributes the difference.

@@ -2208,9 +2208,24 @@ references:
     note: >-
       Read as a scan of the printed book (Springer, 1990); page numbers are the printed ones (Appendix 1, "The stable
       stems", pp. 294–296). Works only at the prime 2 (preface, p. iv), so its stems are 2-primary components. Later
-      work corrects several of its stems from 51 on (Isaksen, Stable stems, arXiv 1407.8418v2, §1.4: π₅₆ has order 2,
-      not 4; π₅₇ order 8, not 16; Wang–Xu: π₆₁ = 0); the atlas takes over only stems that agree with Isaksen–Wang–Xu.
-      DOI from the lead record, not checked.
+      work corrects several of its stems from 51 on: Kochman–Mahowald (1995) replace its pp. 226–253 (stems 55–64),
+      Isaksen (Stable stems, arXiv 1407.8418v2, §1.4) and Wang–Xu correct the stems 51, 56 and 57 further (errata
+      `kochman_1990_stems_55_64`, `kochman_mahowald_1995_stems_56_64`, `kochman_1990_stem_51`); the atlas takes over
+      only stems that agree with Isaksen–Wang–Xu. DOI from the lead record, not checked.
+  - id: KochmanMahowald1995
+    type: incollection
+    authors: [Stanley O. Kochman, Mark E. Mahowald]
+    title: On the computation of stable stems
+    year: 1995
+    venue: 'The Čech centennial (Boston, MA, 1993), Contemporary Mathematics, American Mathematical Society'
+    volume: '181'
+    pages: 299–316
+    doi: 10.1090/conm/181/02039
+    note: >-
+      Read in the publisher's PDF from Konrad's library (sha256 88cb46ba921a), on the page images of p. 299 (§1) and
+      p. 312 (§5, the table of the 2-primary stems 54–64). All spectra are localized at 2. Corrects Kochman's 1990 book
+      in the stems 54–64 (its §§2–3 replace pp. 226–253 there). DOI as printed on p. 299; the volume's title from the
+      bibliography of Isaksen–Wang–Xu (arXiv 2001.04511v3, reference [39]).
   - id: KahnPriddy1978
     type: article
     authors: [Daniel S. Kahn, Stewart B. Priddy]
@@ -15989,6 +16004,152 @@ errata:
         Table 1.1.2 read on the page image of p. 349; Barratt–Mahowald–Tangora §4 on the page images of pp. 315–316; the
         current groups as the atlas carries them (tables `iwx_stable_stems_20_90` and `ravenel_stable_stems_34_45_two_primary`).
         The orders in stems 38, 40, 41 are the atlas's reading of the `?` notation explained under the table.
+    added: '2026-12-06'
+  - id: kochman_1990_stems_55_64
+    kind: error
+    title: Kochman 1990, Appendix 1, in the 2-primary stems 55 to 64
+    statement: >-
+      Kochman's table of the 2-primary stable stems gives $\pi_{55}$ as $\mathbb{Z}/2\oplus\mathbb{Z}/16$, with the
+      summand $\eta A[54,2]$. Kochman and Mahowald later observed that $\eta A[54,2]=0$; since the book computes the
+      stems recursively, its stems 56 to 64 are affected too. Their table gives $\mathbb{Z}/16$ in stem 55, $0$ in
+      stem 61 (the book: $(\mathbb{Z}/2)^2$), and other groups in 56, 62, 63 and 64. Stem 57 keeps the group
+      $(\mathbb{Z}/2)^4$ with one generator changed, and stems 58 to 60 keep their groups.
+    sources:
+      - {ref: Kochman1990, locator: 'Appendix 1, "The stable stems" (p. 296), rows 54–64', says: 'π₅₅ = Z/2 ηA[54,2] ⊕ Z/16 γ₆; π₅₆ = (Z/2)³; π₅₇ = (Z/2)⁴; π₆₁ = (Z/2)²; 62 and 63 as composition series'}
+      - {ref: KochmanMahowald1995, locator: '§1 (p. 299)', says: 'ηA[54,2] = 0 in π₅₅, contradicting the book; the error spreads to stems 56–64, and §§2–3 replace pp. 226–253'}
+      - {ref: KochmanMahowald1995, locator: '§5, the table of the stable stems 54–64 (p. 312)', says: 'π₅₅ = Z/16 γ₆, π₆₁ = 0; the corrected groups of every stem from 54 to 64'}
+    about:
+      - {atlas: classical_stable, source: {k: 55}}
+      - {atlas: classical_stable, source: {k: 56}}
+      - {atlas: classical_stable, source: {k: 61}}
+      - {atlas: classical_stable, source: {k: 62}}
+      - {atlas: classical_stable, source: {k: 63}}
+      - {atlas: classical_stable, source: {k: 64}}
+    resolution:
+      state: resolved
+      text: >-
+        Corrected by Kochman and Mahowald themselves. Their stems 55, 58–61 agree with Isaksen–Wang–Xu; their stems 56,
+        57 and 62–64 were corrected once more (erratum `kochman_mahowald_1995_stems_56_64`).
+      by:
+        - {ref: KochmanMahowald1995, locator: '§1 (p. 299); §5, the table of the stable stems (p. 312)'}
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, column 1 and 3 (v1, p. 4)'}
+    atlas_choice: >-
+      The atlas takes none of Kochman's stems from 54 on (table `kochman_stable_stems_46_59_two_primary` stops at the
+      stems that agree with Isaksen–Wang–Xu); the cells keep the values of Isaksen–Wang–Xu and Wang–Xu.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Kochman's Appendix 1 read on the page image of p. 296 (scan, sha256 c6082ba28107); Kochman–Mahowald on the page
+        images of pp. 299 and 312; Isaksen–Wang–Xu's Table 1 on the page image of arXiv 2001.04247v1, p. 4. The
+        comparison of the groups is the atlas's.
+    added: '2026-12-06'
+  - id: kochman_mahowald_1995_stems_56_64
+    kind: error
+    title: Kochman–Mahowald 1995, the 2-primary stems 56, 57 and 62–64
+    statement: >-
+      Kochman–Mahowald's table gives the 2-primary $\pi_{56}\cong(\mathbb{Z}/2)^2$ and $\pi_{57}\cong(\mathbb{Z}/2)^4$.
+      Isaksen proves a differential $d_3(Q_2)=gt$ that is not in their account, so $\pi_{56}$ has order 2 and $\pi_{57}$
+      order 8. In stem 62 Isaksen finds their hidden 2-extension (their $\mathbb{Z}/4\,B[62]$) implausible. Isaksen–Wang–Xu
+      give $(\mathbb{Z}/2)^4$ in 62, $(\mathbb{Z}/2)^2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/128$ in 63 and
+      $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$ in 64, where Kochman–Mahowald have $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$,
+      $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/128$ and $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^5$.
+    sources:
+      - {ref: KochmanMahowald1995, locator: '§5, the table of the stable stems 54–64 (p. 312)', says: 'π₅₆ = Z/2 ν²A[50,2] ⊕ Z/2 ηγ₆, the first detected by gt; π₅₇ with four summands, A[57] detected by Q₂; π₆₂, π₆₃, π₆₄ as above'}
+      - {ref: Isaksen2019StableStems, locator: '§1.4, item (1) and the last paragraph (v2, pp. 4–5)', says: 'd₃(Q₂) = gt, so π₅₆ has order 2, not 4, and π₅₇ order 8, not 16; the hidden 2 extension in the 62-stem appears implausible'}
+      - {ref: WangXu2017, locator: '§2, the paragraphs on Kochman and on Isaksen (v4, p. 7)', says: 'Kochman–Mahowald corrected the book in stems 52–64; Isaksen proved a new differential in the 57-stem, correcting π₅₆ and π₅₇'}
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, column 1 and 3 (v1, p. 4)', says: 'the 2-primary groups 2, 2·2², 2⁴, 2²·4·128 and 2⁵·4·2 in stems 56, 57, 62, 63, 64'}
+    about:
+      - {atlas: classical_stable, source: {k: 56}}
+      - {atlas: classical_stable, source: {k: 57}}
+      - {atlas: classical_stable, source: {k: 62}}
+      - {atlas: classical_stable, source: {k: 63}}
+      - {atlas: classical_stable, source: {k: 64}}
+    resolution:
+      state: resolved
+      text: >-
+        Isaksen's differential settles 56 and 57, and Isaksen–Wang–Xu's computation, with proofs in their IHÉS paper,
+        settles 62–64. Where Kochman–Mahowald's account of 63 and 64 goes wrong was not traced here.
+      by:
+        - {ref: Isaksen2019StableStems, locator: '§1.4, item (1) (v2, p. 4)'}
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, column 1 and 3 (v1, p. 4)'}
+    atlas_choice: >-
+      The atlas carries Isaksen's $\mathbb{Z}/2$ in stem 56 (`classical_stable_pi_56_two_primary`) and Isaksen–Wang–Xu's
+      groups in the other stems; nothing is taken from Kochman–Mahowald.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Kochman–Mahowald read on the page image of p. 312; Isaksen's §1.4 on the page images of v2, pp. 4–5; Wang–Xu §2
+        on the page image of v4, p. 7; Isaksen–Wang–Xu's Table 1 on the page image of arXiv 2001.04247v1, p. 4. The
+        orders and the comparison are the atlas's.
+    added: '2026-12-06'
+  - id: kochman_1990_stem_51
+    kind: error
+    title: Kochman 1990, the 2-primary stem 51
+    statement: >-
+      Kochman's table gives the 2-primary $\pi_{51}$ as $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2\oplus\mathbb{Z}/8$. Isaksen
+      notes that the book claims a hidden $\nu$-extension from $h_2h_5d_0$ to $gn$ but no hidden 2-extension on
+      $h_0h_3g_2$, and that these two claims are incompatible. Wang and Xu prove both extensions, so the group is
+      $\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$, of the same order $2^7$.
+    sources:
+      - {ref: Kochman1990, locator: 'Appendix 1, "The stable stems" (p. 296), row 51', says: 'Z/4 σC[44] ⊕ Z/2 ηA[50,2] ⊕ Z/2 ν²D[45] ⊕ Z/8 β₆'}
+      - {ref: Isaksen2019StableStems, locator: '§1.4, item (4), and p. 5 on the 51-stem (v2, pp. 4–5)', says: 'the book''s two claims on h₂h₅d₀ and h₀h₃g₂ cannot both hold; the order of π₅₁ is settled, its group structure not'}
+      - {ref: WangXu2018, locator: 'Proposition 1.1, Corollaries 1.2 and 1.4(2) (v2, pp. 1–2)', says: 'a 2-extension from h₀h₃g₂ to gn and a ν-extension from h₂h₅d₀ to gn; π₅₁ at 2 is Z/8 ⊕ Z/8 ⊕ Z/2'}
+    about:
+      - {atlas: classical_stable, source: {k: 51}}
+    resolution:
+      state: resolved
+      text: >-
+        Wang and Xu prove the 2-extension on $h_0h_3g_2$, which the book denies; the hidden $\nu$-extension the book claims
+        holds. Isaksen–Wang–Xu's Table 1 agrees.
+      by:
+        - {ref: WangXu2018, locator: 'Proposition 1.1, Corollary 1.2 (v2, pp. 1–2)'}
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, column 1 and 3 (v1, p. 4)'}
+    atlas_choice: >-
+      The atlas carries Wang–Xu's $\mathbb{Z}/8\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ (`classical_stable_pi_51_two_primary`)
+      and takes nothing from Kochman in this stem.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Kochman's row 51 read on the page image of p. 296; Isaksen's §1.4 on the page images of v2, pp. 4–5; Wang–Xu on
+        the page images of v2, pp. 1–2. That the group in the book misses the 2-extension, given the same generators, is the
+        atlas's reading of Isaksen's item (4).
+    added: '2026-12-06'
+  - id: isaksen_stable_stems_eta_extensions_45_50
+    kind: error
+    title: Isaksen's *Stable stems*, the hidden $\eta$-extensions on $h_1g_2$ and $C$
+    statement: >-
+      Isaksen lists among his disagreements with Kochman that $h_1g_2$ in the 45-stem supports no hidden
+      $\eta$-extension to $N$, and $C$ in the 50-stem none to $gn$. Wang and Xu prove both extensions, so the
+      book's claims stand; Isaksen's argument rests on a motivic Massey product whose indeterminacy it overlooks.
+    sources:
+      - {ref: Isaksen2019StableStems, locator: '§1.4, items (2) and (3) (v2, p. 4)', says: 'no hidden η extension from h₁g₂ to N, nor from C to gn'}
+      - {ref: WangXu2018, locator: 'Proposition 1.3(2), Corollary 1.4(1), Remark 1.5 (v2, p. 2); Remark 2.3 (p. 4)', says: 'both η-extensions are nontrivial; Isaksen''s Lemmas 4.2.47, 4.2.52 rest on Lemma 3.3.45, which neglects an indeterminacy'}
+    about:
+      - {atlas: classical_stable, source: {k: 45}}
+      - {atlas: classical_stable, source: {k: 50}}
+    resolution:
+      state: resolved
+      text: >-
+        Wang–Xu's proof by the $\mathbb{R}P^\infty$ technique settles both extensions. They change multiplicative
+        relations, not the groups.
+      by:
+        - {ref: WangXu2018, locator: 'Proposition 1.3(2), Corollary 1.4(1), Remark 1.5 (v2, p. 2); Remark 2.3 (p. 4)'}
+    atlas_choice: >-
+      Nothing changes in the cells: the atlas records groups, and the groups of stems 45, 46, 50, 51 do not depend on these
+      extensions. Recorded because the atlas cites Isaksen's §1.4.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Isaksen's §1.4 read on the page image of v2, p. 4; Wang–Xu on the page images of v2, pp. 2 and 4. The published
+        Memoir was not checked for a correction.
     added: '2026-12-06'
 efforts:
   - id: mathlib_homotopy_group

@@ -2,6 +2,13 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Kochman's 1990 stems and their corrections, read at the cited places (Kochman's Appendix 1, Kochman–Mahowald 1995,
+  Isaksen's *Stable stems* §1.4, Wang–Xu 2017 and 2018, Isaksen–Wang–Xu): four errata, all resolved.
+  `kochman_1990_stems_55_64` (corrected by Kochman–Mahowald), `kochman_mahowald_1995_stems_56_64` (Isaksen's
+  $d_3(Q_2)=gt$, Isaksen–Wang–Xu), `kochman_1990_stem_51` (Wang–Xu's 2-extension) and
+  `isaksen_stable_stems_eta_extensions_45_50` (Wang–Xu prove two $\eta$-extensions Isaksen had denied). New reference
+  `KochmanMahowald1995`. The other errata the TODO listed (Mimura 1965, Oda 1977, Yiğit 2021, Dugger–Isaksen at
+  $(12,6)$ and $(13,6)$) were already in the atlas since 2026-12-04.
 - Konrad: every number in the stable stems should have a "why". The image of J is now recorded in the stems
   $15\leq4s-1\leq87$ (family `adams_image_of_j_summand`, from `adams_m`), so each drawer names its order: $\mathbb{Z}/65520$
   in stem 23, $\mathbb{Z}/16320$ in stem 31; the drawer lists an open value's bounds instead of a bare "?". The three
