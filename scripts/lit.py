@@ -277,6 +277,12 @@ class Campaign:
         ) in self.papers.items():  # titles of absorbed cited works (absorb)
             for t in p.get("alias_titles", []):
                 self._titles.setdefault(title_key(t), pid)
+        # ids of records that another record took over (absorb, a cited work found on arXiv)
+        self._alias_ids = {
+            a: pid
+            for pid, p in self.papers.items()
+            for a in p.get("aliases", [])
+        }
 
     # -- io
     @staticmethod
@@ -410,7 +416,9 @@ class Campaign:
                 p[k] = ref[k]
         if p["state"] == "new" and ref["state"] != "new":
             p["state"] = ref["state"]
-        p.setdefault("aliases", []).append(ref["id"])
+        for a in [*ref.get("aliases", []), ref["id"]]:
+            p.setdefault("aliases", []).append(a)
+            self._alias_ids[a] = p["id"]
         if title_key(ref["title"]) != title_key(p["title"]):
             p.setdefault("alias_titles", []).append(ref["title"])
         del self.papers[ref["id"]]
@@ -430,6 +438,20 @@ class Campaign:
         if depth > self.cfg("max_paper_depth", 3):
             return None
         pid = self.find_paper(arxiv, title)
+        if not pid:
+            # The title missed but the id it makes is taken (same first author, year and first six
+            # title words, e.g. "J-homomorphism" against "J-homomorphisms"): the same work. Without
+            # this the new record replaced the old one, and a checked paper went back to `new`
+            # (2026-12-06: Mahowald 1970, Heard 2015, Miller 1981).
+            guess = paper_id_for(arxiv, title, authors, year)
+            pid = guess if guess in self.papers else self._alias_ids.get(guess)
+            pid = pid if pid in self.papers else None
+            if pid and title and title_key(title) not in self._titles:
+                if title_key(title) != title_key(self.papers[pid]["title"]):
+                    self.papers[pid].setdefault("alias_titles", []).append(
+                        " ".join(title.split())
+                    )
+                self._titles[title_key(title)] = pid
         if pid:
             p = self.papers[pid]
             if arxiv and not p.get(
@@ -437,8 +459,13 @@ class Campaign:
             ):  # a cited work that turned out to be on arXiv
                 del self.papers[pid]
                 p["id"], p["arxiv"] = paper_id_for(arxiv), arxiv
+                p.setdefault("aliases", []).append(pid)
+                for a in p["aliases"]:
+                    self._alias_ids[a] = p["id"]
                 self.papers[p["id"]] = p
                 self._titles[title_key(p["title"])] = p["id"]
+                for t in p.get("alias_titles", []):
+                    self._titles[title_key(t)] = p["id"]
             p["depth"] = min(p["depth"], depth)
             if via not in p["via"]:
                 p["via"].append(via) if len(p["via"]) < 12 else None

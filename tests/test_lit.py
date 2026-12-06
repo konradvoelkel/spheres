@@ -294,6 +294,63 @@ def test_init_and_dedupe(camp: lit.Campaign) -> None:
     assert camp.add_author("Somebody Else", 3, "v") is None
 
 
+def test_a_cite_whose_title_differs_does_not_replace_the_record(
+    camp: lit.Campaign,
+) -> None:
+    """2026-12-06: a cite with the same author, year and first six title words but another title
+    made the same id and replaced the checked record with a fresh `new` one."""
+    first = camp.add_paper(
+        title="The order of the image of the J-homomorphism",
+        authors=["Mark Mahowald"],
+        year=1970,
+        depth=1,
+        via="cited-by:arxiv-a",
+    )
+    assert first is not None
+    first["state"], first["findings"] = "checked", {"notes": 3}
+    again = camp.add_paper(
+        title="The order of the image of the J-homomorphisms",
+        authors=["M. Mahowald"],
+        year=1970,
+        depth=2,
+        via="cited-by:arxiv-b",
+    )
+    assert again is first and len(camp.papers) == 1
+    assert first["state"] == "checked" and first["findings"] == {"notes": 3}
+    assert first["via"] == ["cited-by:arxiv-a", "cited-by:arxiv-b"]
+    assert first["alias_titles"] == [
+        "The order of the image of the J-homomorphisms"
+    ]
+    camp.save()
+    reloaded = lit.Campaign(camp.dir, cache=camp.cache)
+    assert (
+        reloaded.find_paper(
+            None, "The order of the image of the J-homomorphisms"
+        )
+        == first["id"]
+    )
+    # the id of a record another one took over leads to that one, not to a new record
+    old_id = first["id"]
+    moved = camp.add_paper(
+        title="The order of the image of the J-homomorphism",
+        authors=["Mark Mahowald"],
+        year=1970,
+        depth=1,
+        via="cited-by:arxiv-c",
+        arxiv="7001.00001",
+    )
+    assert moved is first and first["id"] == "arxiv-7001.00001"
+    assert first["aliases"] == [old_id]
+    back = camp.add_paper(
+        title="The order of the image of the J-homomorphism, revisited",
+        authors=["Mark Mahowald"],
+        year=1970,
+        depth=2,
+        via="cited-by:arxiv-d",
+    )
+    assert back is first and len(camp.papers) == 1
+
+
 def test_priority_and_jobs(camp: lit.Campaign) -> None:
     lit.cmd_init(camp, argparse.Namespace())
     js = lit.jobs(camp)
