@@ -15584,7 +15584,7 @@ errata:
       text: >-
         That the conjecture fails as printed for $i\geq1$ follows from Morel's theorems; what the authors meant is not
         settled. Reading it as $\pi_{n+i}$ is the atlas's guess, not the authors' statement; no correction by the authors
-        was found.
+        was found. Argument drafted by Claude, not expert reviewed.
     atlas_choice: >-
       The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`), where it is consistent
       with Morel's theorems and with Asok–Bachmann–Hopkins, and keeps Morel's values on the cells with $i\geq1$. The version
@@ -15828,7 +15828,7 @@ errata:
       text: >-
         The atlas's rules give $0$ in both cells, and so does the elementary argument above; where the example goes wrong
         (the third term of (3.3), or the value quoted from Araki–Iriye, which was not read) is the atlas's reading and not
-        confirmed by the author.
+        confirmed by the author. Argument drafted by Claude, not expert reviewed.
     atlas_choice: >-
       The atlas keeps $0$ in both cells (rules `c2_unstable_sign_target_vanishing` and `c2_unstable_vanishing`) and enters
       nothing from the example.

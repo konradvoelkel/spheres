@@ -149,8 +149,8 @@ Mathematics (to read before entering):
   underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
 
 Needs Konrad:
-- [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10): say
-  so on the entry ("argument drafted by Claude, not expert reviewed"), and whether the authors were told.
+- [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10):
+  whether the authors were told (the entries say "Argument drafted by Claude, not expert reviewed" since 2026-12-06).
 
 ### Code
 

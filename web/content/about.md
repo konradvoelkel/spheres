@@ -1,5 +1,7 @@
 # About the Atlas of Spheres
 
+{{logo}}
+
 The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories at once: motivic (unstable and stable, over many bases, and the η-periodic stems, with η inverted), classical (unstable and stable), $C_2$-equivariant (unstable and stable), and étale. Each is an atlas of its own, with its own grid, entries and sources. They are joined by the maps between the theories: complex and real realization, $C_2$-realization, étale realization, stabilization, fixed points, the underlying space, $\ell$-completion.
 
 ## Why all of them together

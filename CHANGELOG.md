@@ -2,6 +2,10 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Dissent (Konrad): each open entry has a "Resolve this" button to the contribution form, prefilled with the entry
+  (a moderator amends it by its id) and its first cell, so that an author or an expert can settle it in a few words.
+  The two open entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10) say
+  "Argument drafted by Claude, not expert reviewed". About shows the large logo.
 - From a UX review with twelve personas and an SEO audit: the badges and the drawer say who set a verification
   level ("citation checked by Claude": so far all 262 checks; About counts them, none is expert reviewed yet); the
   home page says so too, with a "New here?" line to the stem-0 and Hopf notes. A value with an unknown part

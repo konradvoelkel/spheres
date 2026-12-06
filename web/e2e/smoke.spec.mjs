@@ -318,6 +318,23 @@ test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, 
 // ---------- write path (SPEC §14); local dev server only ----------
 const LIVE = !!process.env.SMOKE_BASE_URL;
 
+test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a resolved one has none", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/dissent/");
+  const open = page.locator("section.erratum", { has: page.locator('h4[id="oda_1977_pi_39_s_6"]') });
+  await expect(page.locator("#dissent-resolved ~ section.erratum a.button", { hasText: "Resolve this" })).toHaveCount(0);
+  await open.locator("a.button", { hasText: "Resolve this" }).click();
+  await expect(page).toHaveURL(/\/contribute\/\?/);
+  await expect(page.locator("#f-atlas")).toHaveValue("classical_unstable");
+  await expect(page.locator("#f-target")).toHaveValue("n=6");
+  await expect(page.locator("#f-source")).toHaveValue("i=39");
+  await expect(page.locator("#f-item")).toHaveValue("oda_1977_pi_39_s_6");
+  await expect(page.locator("#started-from")).toContainText("dissent entry");
+  await expect(page.locator("#started-from")).toContainText("Say what settles it");
+  await expect(page.locator("#f-description")).toHaveValue(/^About the dissent entry “/);
+  expect(w.errors).toEqual([]);
+});
+
 test("add information: prefilled from a cell, submitted, listed without its description", async ({ page, baseURL }) => {
   test.skip(LIVE, "never submit to a live site");
   const w = watch(page, baseURL);

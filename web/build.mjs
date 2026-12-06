@@ -1387,6 +1387,11 @@ page("/notes/", {
     }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
   }).join(""),
 });
+// An open erratum gets a button to the form, prefilled with the erratum (amendable by its id, service/mod.py) and its
+// first cell, so that an author or an expert can settle it in a few words (Konrad, 2026-12-06).
+const settleButton = (e) => !WRITE ? "" : `<p class="actions"><a class="button" href="${esc(contribUrl({ atlas: e.about?.[0]?.atlas,
+  target: e.about?.[0]?.target, source: e.about?.[0]?.source, item: e.id }))}">Resolve this</a> <span class="legend">Know the answer, ` +
+  `or a correction by the authors? Say what settles it; a moderator reads the source.</span></p>`;
 // Open errata first (disagreements first), then the resolved ones; within a state by kind (Konrad, 2026-12-04).
 const errataIn = (state, kind) => ERRATA.filter((e) => e.resolution.state === state && e.kind === kind);
 const DISSENT_STATES = [["open", "Open"], ["resolved", "Resolved"]];
@@ -1404,7 +1409,7 @@ page("/dissent/", {
     DISSENT_STATES.map(([state, label]) => {
       const groups = Object.entries(ERRATUM_KIND).map(([k, kl]) => [k, kl, errataIn(state, k)]).filter(([, , es]) => es.length);
       return groups.length ? `<h2 id="dissent-${state}">${label}</h2>` + groups.map(([k, kl, es]) => `<h3 id="dissent-${state}-${k}">${kl}</h3>` +
-        es.map((e) => `<section class="note erratum">${erratumBody(e)}</section>`).join("")).join("") : "";
+        es.map((e) => `<section class="note erratum">${erratumBody(e)}${state === "open" ? settleButton(e) : ""}</section>`).join("")).join("") : "";
     }).join(""),
 });
 const citedBy = {};
@@ -1459,7 +1464,8 @@ const VOTE_HELP = {
 const lookup = `<script type="application/json" id="lookup">${JSON.stringify({
   atlases: Object.fromEntries(B.atlases.map((a) => [a.id, plainLabel(a.label)])),
   bases: Object.fromEntries(V.bases.map((b) => [b.id, plainLabel(b.label)])),
-  items: Object.fromEntries(Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]])),
+  items: Object.fromEntries([...Object.entries(allItems).map(([id, it]) => [id, [it.url, it.title, it.kind]]),
+    ...ERRATA.map((e) => [e.id, [`/dissent/#${e.id}`, plainLabel(e.title), "dissent entry"]])]),
 }).replace(/</g, "\\u003c")}</script>`;
 const atlasOptions = B.atlases.map((a) => `<option value="${a.id}" data-tk="${a.target_keys.join(",")}" data-sk="${a.source_keys.join(",")}">${esc(plainLabel(a.label))}</option>`).join("");
 const sel = (name, opts, first) => `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
@@ -1526,6 +1532,7 @@ for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Dou
 const textVars = {
   contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
+  logo: { html: `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" width="300" height="236">` },
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,

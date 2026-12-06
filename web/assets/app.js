@@ -916,6 +916,12 @@ function initContribute() {
     const a = el("a", null, it[1]); a.href = it[0];
     p.append("You came from ", a, ` (${it[2]}). Everything below can be changed.`);
     p.hidden = false;
+    // from /dissent/: say what settles it (the moderator amends the dissent entry by its id)
+    if (it[2] === "dissent entry") {
+      p.append(" Say what settles it: the source and where in it, or why one side is right.");
+      const d = F("description");
+      if (!d.value) d.value = `About the dissent entry “${it[1]}”: `;
+    }
   }
   const hint = document.getElementById("keys-hint");
   const keys = () => {
