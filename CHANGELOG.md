@@ -60,6 +60,9 @@
 - Oka, *A new family in the stable homotopy groups of spheres II* (Hiroshima Math. J. 1976): a note `beyond` (`oka_rho_family`)
   on the nonzero elements $\rho_{t,0}$ of order $p$ in the stems $(tp+t-1)pq-2$, $p\geq5$, $t\geq2$ (from 438 on, beyond the
   window).
+- Toda, *Generalized Whitehead products and homotopy groups of spheres* (1952): Appendix 2 cited on `toda_unstable_table`
+  for stems 2–5 (all agree), and a misprint erratum (`toda_1952_pi_6_s_2`): e) prints $\pi_6(S^2)=Z_2$ where its own d)
+  gives $\mathbb{Z}/12$.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

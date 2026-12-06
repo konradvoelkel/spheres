@@ -2780,3 +2780,19 @@ $G_k$ is the stable stem, the atlas's $k$.
 The re-typeset scan prints the range in Theorem AII as "$t=2$"; $t\geq2$ is read from Theorems BII and CII and from the
 remark that $\rho_{2,0}$ is the first element. Every stem of the family lies above the window ($k\leq126$; first 438), so a
 family would have no displayed cell (W052): the statement went into a note. Part I and the proofs (§§8–10) were not read.
+
+## Log, 2026-12-06 (Claude, classical unstable: Toda 1952, verifier of the literature campaign)
+
+Read H. Toda, *Generalized Whitehead products and homotopy groups of spheres*, J. Inst. Polytech. Osaka City Univ. Ser. A 3
+(1952), 43–82 (repository scan, sha256 ca335d7e8e91), on page images of pp. 43 and 81. $\pi_r(S^n)$ is the atlas's
+$\pi_i(S^n)$ with $i=r$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1952 | Theorem i)–vi) (Introduction, p. 43) | $\pi_{n+3}=Z_{24}$ ($n\geq5$), $\pi_{n+4}=0$ ($n\geq6$), $\pi_{n+5}=0$ ($n\geq7$), $\pi_{n+6}=Z_2$ or $Z_2+Z_2$ ($n\geq8$), stems 7, 8 up to the order of the 2-part | erratum `toda_1952_pi_6_s_2` (stem 4) |
+| Toda 1952 | Appendix 2 c)–f) (p. 81) | the groups of $S^2,\dots,S^7$ in stems 2–5 with generators; e) prints $\pi_6(S^2)=Z_2=\{\eta_2\circ\alpha_3\}$ and "$\pi_{n+4}(S^n)=$ for $n\geq6$" | `toda_unstable_table` (citation); the erratum |
+
+Comparison: the 22 cells of `toda_unstable_table` in stems 2–5 with $n\leq8$ that Appendix 2 lists agree, except
+$\pi_6(S^2)$, where d) on the same page ($\pi_6(S^3)=Z_{12}=\{\alpha_3\}$) and the isomorphism $\eta_{2*}$ give
+$\mathbb{Z}/12$. Theorem iv) leaves stem 6 open between $Z_2$ and $Z_2+Z_2$; it does not conflict with the atlas's
+$\mathbb{Z}/2$ and is not entered.
