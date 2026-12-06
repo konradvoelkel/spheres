@@ -76,6 +76,8 @@
   the sharper statement (short exact with $\mathbf{kq}$ for every $n$ in characteristic 0; Morel's $\pi_1$-conjecture).
 - Ormsby–Röndigs–Østvær, *Vanishing in stable motivic homotopy sheaves*, Theorems 1.2 and 1.4: the wider $p$-local vanishing
   range for odd $p$ stated on `oro_vanishing_nonreal`, with a citation; not entered as cells (no $p$-local marker).
+- Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, Corollary 1.5: exotic spheres in 53 even classes mod 192,
+  a step in the history of the problem `smooth_structures_on_spheres`.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

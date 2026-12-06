@@ -2722,6 +2722,16 @@ references:
       with $x_0=x$ (Definition 2.1), so a family generated in degree $d$ has elements in the stems $d+192t$, $t\ge0$;
       "nonzero" means every element is nonzero. The rows of Table 1 count families "in a maximal sense" (§1.2):
       families with equal generators share a subfamily (Theorem 2.2) but need not agree.
+  - id: BehrensMahowaldQuigley2020
+    type: preprint
+    authors: [Mark Behrens, Mark Mahowald, J. D. Quigley]
+    title: The 2-primary Hurewicz image of tmf
+    year: 2020
+    arxiv: '2011.08956'
+    note: >-
+      Read as arXiv v4 (20 Nov 2021); page numbers are those of that version. Journal data not checked. Determines the image
+      of the Hurewicz map $\pi_*S\to\pi_*\mathrm{tmf}$ at 2 (Theorem 1.2) and draws consequences for exotic spheres
+      (Corollary 1.5, p. 5).
   - id: BobkovaQuigley2024
     type: preprint
     authors: [Irina Bobkova, J. D. Quigley]
@@ -14697,6 +14707,7 @@ problems:
       - {date: 2017, event: 'odd dimensions settled: only 1, 3, 5 and 61', ref: WangXu2017, locator: 'Corollary 1.13 (v4, p. 4)'}
       - {date: 2020, event: 'even dimensions below 140: only 2, 6, 12, 56 and perhaps 4; dimension 126 rests on an analysis of the 63-stem not yet published', ref: BehrensHillHopkinsMahowald2020, locator: 'Theorem 1.2, Corollary 1.3 (v4, p. 4); Theorem 12.6 (pp. 47–48)'}
       - {date: 2020, event: 'still open: whether coker J_140 has a nonzero class', ref: BehrensHillHopkinsMahowald2020, locator: 'Introduction (v4, p. 4)'}
+      - {date: 2020, event: 'exotic spheres exist in every even dimension n ≥ 8 in 53 of the 96 even classes mod 192, from 192-periodic tmf-Hurewicz families outside Im J with Kervaire invariant 0; in all n = 8k + 2 ≥ 10 by Adams'' μ', ref: BehrensMahowaldQuigley2020, locator: 'Corollary 1.5 and the paragraphs before it (v4, p. 5)'}
       - {date: 2023, event: 'the 63-stem input for dimension 126 published: X_2 + C′ survives and detects an element of order 2', ref: IsaksenWangXu2023, locator: 'Lemma 5.40 (v3, p. 44); Lemma 7.19(2) (p. 69); Corollary 1.2 (p. 4)'}
     about:
       - {atlas: classical_stable}
@@ -14713,7 +14724,8 @@ problems:
         read in the text of arXiv v4 (p. 4), as for A-01; Kervaire–Milnor's Theorem 4.1 read for A-58
         (docs/VERIFICATION.md); Isaksen–Wang–Xu read on the page images of arXiv v3, pp. 4, 15, 44, 69, 126 (A-61;
         that their lemmas give the order-2 class BHHM need is the atlas's reading, see the entry for stem 126). The
-        general belief in finitely many such $n$ is reported on p. 2.
+        general belief in finitely many such $n$ is reported on p. 2. Behrens–Mahowald–Quigley's Corollary 1.5 read on the
+        page image of arXiv 2011.08956v4, p. 5 (2026-12-06); the count 53 of the listed classes is the atlas's.
     added: '2026-12-05'
   - id: motivic_nishida_nilpotence
     title: Motivic Nishida nilpotence

@@ -2841,3 +2841,14 @@ $\pi_{m+n\alpha}$ is the atlas's $\pi_{m+n,n}$ (reference note), so $n$ is the w
 
 The atlas's localizations are completion, rationalization and inversion of the characteristic; $p$-localization is none of
 them, so the range is stated, not entered. Theorem 1.5 (formally real fields, $p$-local part) is not taken up.
+
+## Log, 2026-12-06 (Claude, classical stable: Behrens–Mahowald–Quigley, Corollary 1.5, verifier of the literature campaign)
+
+Read Behrens–Mahowald–Quigley, *The 2-primary Hurewicz image of tmf*, arXiv 2011.08956v4, on the page image of p. 5.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| BMQ, arXiv v4 | Corollary 1.5 and the paragraphs before it (p. 5) | exotic spheres exist in the listed even classes mod 192 ($n\geq8$), from the 192-periodic families of Theorem 1.2 that are outside Im J with Kervaire invariant 0; in all $n=8k+2\geq10$ from Adams' $\mu_{8k+2}$ | problem `smooth_structures_on_spheres` (history) |
+
+The list has 53 classes (the atlas's count; the paper says "over half of the even dimensions"). Theorem 1.2 itself and the
+lifting argument were not read.
