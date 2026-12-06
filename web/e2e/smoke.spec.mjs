@@ -482,3 +482,53 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
+
+test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside the open cells", async ({ browser, baseURL }) => {
+  // Links only: everything below runs with JavaScript off.
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  for (const path of ["/open/", "/lean/", "/notes/", "/dissent/"]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(path);
+    const sn = page.locator("main > nav.lcars.subnav");
+    await expect(sn).toBeVisible();
+    await expect(page.locator("main > :first-child")).toHaveClass(/subnav/);          // right below the main menu
+    const hrefs = await sn.locator("a.lc").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(hrefs.length).toBeGreaterThan(1);
+    for (const h of hrefs) {
+      expect(h).toMatch(/^#/);
+      await expect(page.locator(`[id="${h.slice(1)}"]`), `${path}${h}`).toHaveCount(1);   // every anchor lands
+    }
+    // keyboard: a focused link opens its section with Enter
+    const last = sn.locator("a.lc").last();
+    await last.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`${hrefs.at(-1)}$`));
+    await expect(page.locator(`[id="${hrefs.at(-1).slice(1)}"]`)).toBeInViewport();
+    // a phone: the rows wrap, nothing sticks out sideways
+    await page.setViewportSize({ width: 375, height: 812 });
+    const box = await sn.boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(375);
+    // the dark theme: the panel follows the site's colours
+    await page.emulateMedia({ colorScheme: "dark" });
+    expect(await sn.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe("rgb(26, 31, 36)");
+    await page.emulateMedia({ colorScheme: "light" });
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/notes/");
+  await expect(page.locator("nav.toc")).toHaveCount(0);                                 // the old chapter list is gone
+  // /open/: every open cell without a value has its wild guess beside it, marked as such; a conjecture has none
+  await page.goto("/open/");
+  const guesses = page.locator("table.open-cells .open-guess");
+  expect(await guesses.count()).toBeGreaterThan(100);
+  await expect(guesses.first()).toContainText("⚂");
+  await expect(guesses.first()).toContainText("wild guess, not mathematics:");
+  await expect(page.locator("table.open-cells tr:has(.badge.conjecture) .open-guess")).toHaveCount(0);
+  // Konrad's example: π_{2,2}(S^{3,2}) over Spec ℤ, where every other atlas says 0, is guessed 0
+  const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])').filter({ has: page.locator(".open-guess") });
+  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("0");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+});

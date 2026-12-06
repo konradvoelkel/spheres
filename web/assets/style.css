@@ -59,7 +59,6 @@ h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 0.5rem; }
 h2 { font-size: 1.2rem; margin-top: 2rem; }
 .lede { color: var(--muted); max-width: 48rem; }
 .note-year { color: var(--muted); font-weight: normal; font-size: 0.85em; font-variant-numeric: tabular-nums; }
-nav.toc ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
 .badge { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.55rem; font-size: 0.8rem; line-height: 1.6; white-space: nowrap; }
 .badge.proved { color: var(--proved); } .badge.conditional { color: var(--conditional); }
 .badge.announced { color: var(--announced); border-style: dotted; }
@@ -335,3 +334,19 @@ nav.lcars .lc-toggle { display: none; }
 #drawer ul.links ul li { margin-bottom: 0.15rem; }
 details.sphere-pick thead th:first-child { white-space: nowrap; }
 @media (max-width: 40rem) { .legend > span.lg { white-space: normal; } }
+
+/* The subnavigation of /open/, /lean/, /notes/ and /dissent/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as
+   plain links to the page's sections, below the main menu. Nothing is pressed or current: the page is one page. */
+nav.lcars.subnav { margin: 0.2rem 0 0.8rem; }
+nav.lcars.subnav ul.lc-btns { list-style: none; margin: 0; padding: 0; }
+nav.lcars.subnav .lc { text-decoration: none; min-width: 0; }
+nav.lcars.subnav .lc:active { background: var(--c, var(--brand)); color: var(--bg); }
+nav.lcars.subnav .lc:active span + span { color: inherit; }
+:target { scroll-margin-top: 0.8rem; }
+/* Wild guesses on /open/: muted, with the explorer's die; never in the colours of a value. */
+.open-guess { margin: 0; color: var(--muted); font-size: 0.9em; }
+.open-guess + .open-guess { margin-top: 0.3rem; }
+.open-guess .guess-val { font-style: italic; white-space: nowrap; padding: 0 0.35rem; border: 1px dashed color-mix(in oklab, var(--muted) 60%, transparent); border-radius: 999px; }
+.open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
+@media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
+table.open-cells td:nth-child(2) { min-width: 11rem; }
