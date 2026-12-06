@@ -2881,6 +2881,24 @@ references:
       $\pi^S_{p+q}$ and the fixed point map to $\pi^S_q$, so $\pi^S_{p,q}$ is the atlas's $\pi^{C_2}_{s,w}$ with $s=p+q$,
       $w=p$. The stems $p+q\leq8$ are computed here, one theorem per stem (Proposition 7.0 and Theorems 7.6, 8.7, 9.6,
       10.11, 11.3, 12.4, 13.12, 14.18, 15.26); the stems up to 13 were announced for later parts.
+  - id: Iriye1982
+    type: article
+    authors: [Kouyemon Iriye]
+    title: Equivariant stable homotopy groups of spheres with involutions. II
+    year: 1982
+    venue: Osaka Journal of Mathematics
+    volume: '19'
+    pages: 733–743
+    doi: 10.18910/5531
+    note: >-
+      Read on the page images of a scan of the journal version (received October 31, 1980; the version of record as
+      the University of Osaka's repository serves it, whose cover sheet gives the DOI); the scan's text layer is
+      unusable. Same indexing as Part I (`ArakiIriye1982`): $\pi^S_{p,q}$ is the atlas's $\pi^{C_2}_{s,w}$ with
+      $s=p+q$, $w=p$. Computes the stems $p+q=9,10,11$ (Theorems 1.9, 2.2, 3.16) and ends with two tables: $\pi^S_{p,q}$
+      for $0\leq p+q\leq13$, $-1\leq q\leq p$ (Table 1), and $\lambda^S_{p,q}$ for $0\leq p+q\leq13$ by the residue of
+      $q$ (Table 2). The stems 12 and 13 are given in the tables only, with one sentence of proof in the introduction:
+      they are like the stems 4 and 5, since $\pi^s_{12}=0$ and $\pi^s_{13}=\mathbb{Z}/3$, and follow from the forgetful
+      exact sequence.
   - id: Bredon1967
     type: article
     authors: [Glen E. Bredon]
@@ -7520,6 +7538,7 @@ tables:
       - {ref: ArakiIriye1982, locator: 'Introduction (p. 1)', role: original, note: 'ψ: π_{p,q} → π_{p+q}, φ: π_{p,q} → π_q; Bredon''s π_{p+q,p}: hence s = p + q, w = p'}
       - {ref: Bredon1967, locator: 'p. 271', role: original, note: 'announced without proof: the cells (n,n), 1 ≤ n ≤ 7, through the fixed point map; each such cell names the statement'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1, the splitting by the squaring operation Sq'}
+      - {ref: Iriye1982, locator: 'Table 1 (p. 742); Table 2 (p. 743), rows 0–6', role: confirmation, note: 'every cell agrees: those with −1 ≤ q ≤ p with Table 1, those with p < q or q < −1 with λ of Table 2 plus π^S_q'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -7823,19 +7842,25 @@ tables:
       $\pi^{C_2}_{s,w}$ for stems $7\leq s\leq11$ and Milnor–Witt degree $-3\leq s-w\leq4$, and for $-2\leq s\leq6$ and
       $s-w=4$, as far as the atlas's grid reaches (weight $w\leq10$): the rest of Dugger–Isaksen's Table 1, which
       summarizes Araki–Iriye (the low part is `araki_iriye_low_stems`). $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed.
-      The stems $s=12,13$ of the same table are not entered: Araki–Iriye announced them without proof.
+      The stems $7\leq s\leq11$ beyond Part I are computed in Iriye's Part II (Theorems 1.9, 2.2, 3.16); the stems
+      $s=12,13$, given there with one sentence of proof, are in `iriye_stems_12_13`.
     techniques: []
     citations:
       - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
       - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
       - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, pp. 1–2)', note: 'π_{p,q} = [S^{p,q}, S^{0,0}], computed by Araki–Iriye for p ≤ 13, p = 12 and 13 announced without proof'}
+      - {ref: Iriye1982, locator: 'Theorems 1.9 (pp. 736–737), 2.2 (pp. 737–738), 3.16 (pp. 741–742)', role: original, note: 'the stems p + q = 9, 10, 11, one theorem per stem, by p mod 8 up to 128 for the periodic families'}
+      - {ref: Iriye1982, locator: 'Table 1 (p. 742); Table 2 (p. 743)', role: original, note: 'π^S_{p,q} for −1 ≤ q ≤ p and λ^S_{p,q}, stems 0–13; Proposition 4.8 of Part I adds π^S_q to λ for p < q or q < −1'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
         Values read off the rendered page (450 dpi). Araki–Iriye read on the page images for the cells $(7,7)$ and $(8,8)$
-        only (Theorems 14.18 iv) and 15.26 iv), 2026-12-05): both agree; Bredon's announcement read there too.
+        only (Theorems 14.18 iv) and 15.26 iv), 2026-12-05): both agree; Bredon's announcement read there too. Iriye's
+        Part II read on the page images (2026-12-06): every cell of stems 9–11 agrees with Theorems 1.9 i)–vi), 2.2 i)–vi)
+        and 3.16 i)–vii), every cell with $-1\leq s-w\leq w$ with Table 1 (p. 742), and every cell with $w<s-w$ with
+        $\lambda$ of Table 2 (p. 743) plus $\pi^s_{s-w}$.
     added: '2026-12-04'
     cells:
       - {source: {s: -2, w: -6}, value: {latex: '\pi^s_{4}', plain: pi^s_4}}
@@ -8135,8 +8160,8 @@ tables:
       stems $s\geq12$ up to weight $w\leq14$, read from Guillou–Isaksen's Adams charts. These are not the integral
       groups: odd torsion is invisible, and $\mathbb{Z}_2$ (the 2-adic integers) stands where the integral group
       has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts leave an
-      extension by 2 undecided there. Araki–Iriye's integral values for $s=12,13$ (Dugger–Isaksen, Table 1)
-      were announced without proof and are not compared here.
+      extension by 2 undecided there. Iriye's integral values for $s=12,13$ (`iriye_stems_12_13`, announced with one
+      sentence of proof) have these groups as their 2-primary parts at all 18 cells where both are known.
     sketch: >-
       Guillou and Isaksen compute the $E_\infty$-page of the $C_2$-equivariant Adams spectral sequence, sorted by
       coweight, and say the groups can be read from these charts "in the usual way". The atlas reads them: one copy of
@@ -8226,18 +8251,24 @@ tables:
       $\pi^{C_2}_{s,w}$ for $-2\leq s\leq11$ in Milnor–Witt degree $5\leq s-w\leq7$, and for $8\leq s\leq11$ in weight
       $11\leq w\leq14$ (degrees $-3\leq s-w\leq0$): the part of Dugger–Isaksen's Table 1, which summarizes Araki–Iriye,
       that lies outside `araki_iriye_low_stems` and `araki_iriye_more_stems`. $\pi^s_k$ marks a summand split off by the
-      fixed point map; groups are not completed. The stems $s=12,13$ of the same table are not entered: Araki–Iriye
-      announced them without proof.
+      fixed point map; groups are not completed. The stems $9\leq s\leq11$ are computed in Iriye's Part II; the stems
+      $s=12,13$, given there with one sentence of proof, are in `iriye_stems_12_13`.
     techniques: []
     citations:
       - {ref: DuggerIsaksen2017, locator: 'Table 1 (v1, p. 10)', note: 'summarizing Araki–Iriye 1982 and Iriye 1982; columns the stem s, rows the Milnor–Witt degree s − w'}
       - {ref: DuggerIsaksen2017, locator: '§5 (v1, p. 9)', note: 'notation: ∞ = Z, n = Z/n, n·m = Z/n ⊕ Z/m, n^k = (Z/n)^k; π_k a split classical summand; red entries are exceptions to periodicity'}
       - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, pp. 1–2)', note: 'π_{p,q} = [S^{p,q}, S^{0,0}], computed by Araki–Iriye for p ≤ 13, p = 12 and 13 announced without proof'}
+      - {ref: Iriye1982, locator: 'Theorems 1.9 (pp. 736–737), 2.2 (pp. 737–738), 3.16 (pp. 741–742)', role: original, note: 'the stems p + q = 9, 10, 11, one theorem per stem, by p mod 8 up to 128 for the periodic families'}
+      - {ref: Iriye1982, locator: 'Table 1 (p. 742); Table 2 (p. 743)', role: original, note: 'π^S_{p,q} for −1 ≤ q ≤ p and λ^S_{p,q}, stems 0–13; Proposition 4.8 of Part I adds π^S_q to λ for p < q or q < −1'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: values read off the rendered page (600 dpi); Araki–Iriye not read
+      note: >-
+        Values read off the rendered page (600 dpi). Araki–Iriye's Part I not read for these cells; Iriye's Part II read
+        on the page images (2026-12-06): every cell of stems 9–11 agrees with the families of Theorems 1.9, 2.2 and 3.16
+        at the $n$ that gives it, and every cell with $s-w<-1$ or $w<s-w$, stems 0–11, with $\lambda$ of Table 2 plus
+        $\pi^s_{s-w}$.
     added: '2026-12-04'
     cells:
       - {source: {s: -2, w: -9}, value: {latex: '\pi^s_{7}', plain: 'pi^s_7'}}
@@ -8292,6 +8323,83 @@ tables:
       - {source: {s: 9, w: 12}, value: {latex: '(\mathbb{Z}/2)^{5}', plain: '(Z/2)^5'}}
       - {source: {s: 10, w: 13}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}}
       - {source: {s: 11, w: 14}, value: {latex: '\mathbb{Z}/504', plain: 'Z/504'}}
+  - id: iriye_stems_12_13
+    atlas: c2_stable
+    title: $C_2$-equivariant stable stems 12 and 13, after Iriye
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: announced
+    statement: >-
+      $\pi^{C_2}_{s,w}$ for the stems $s=12,13$ in Milnor–Witt degree $-1\leq s-w\leq6$, as Iriye's Table 1 prints them
+      (integral groups; Iriye's $\pi^S_{p,q}$ is $\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$, so the printed column $q$ is $s-w$),
+      and the three cells $(12,14)$, $(12,5)$, $(13,6)$ of the display window outside that range, where Araki–Iriye's
+      Proposition 4.8 splits $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ ($p<q$ or $q<-1$) and Iriye's Table 2 gives
+      $\lambda$. $\pi^s_k$ marks a summand split off by the fixed point map; groups are not completed. Iriye proves these
+      two stems in one sentence only (they are like the stems 4 and 5, since $\pi^s_{12}=0$ and
+      $\pi^s_{13}=\mathbb{Z}/3$, and follow from the forgetful exact sequence), and Dugger–Isaksen call them announced
+      without proof, so they are entered as announced. Their 2-primary parts agree with Guillou–Isaksen's 2-completed
+      groups, which have proofs, at all 18 cells where both are known (`gi_c2_stable_stems`).
+    techniques: []
+    citations:
+      - {ref: Iriye1982, locator: 'Table 1 (p. 742), rows p + q = 12, 13', role: transcribed_from, note: 'rows the stem s, columns q = s − w from −1 to 6; ∞ = Z, n = Z/n, n^k = (Z/n)^k, + the direct sum (p. 742, above the table)'}
+      - {ref: Iriye1982, locator: 'Introduction (p. 733)', role: original, note: 'the stems 12 and 13 are like the stems 4 and 5 since π^s_12 = 0 and π^s_13 = Z/3, and follow from the forgetful exact sequence; no further proof'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743), rows p + q = 12, 13', role: original, note: 'λ^S_{p,q} by the residue of q; used for the cells (12,14), (12,5), (13,6)'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'π_{p,q} ≅ λ_{p,q} ⊕ π_q for p < q or q < −1'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, pp. 1–2)', note: 'the calculations for p = 12 and 13 announced without proof'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Iriye's Tables 1 and 2 read on the page images of the journal scan at 300 dpi, the introduction at 150 dpi
+        (2026-12-06). The three cells from Table 2 combine it with Proposition 4.8 of Part I (read 2026-12-05); that step,
+        and the residues of $q$ it needs, are the atlas's. Dugger–Isaksen's columns 12 and 13 were not compared cell by
+        cell (no copy at hand); see the errata `dugger_isaksen_table_1_12_6` and `dugger_isaksen_table_1_13_6`.
+    added: '2026-12-06'
+    cells:
+      - {source: {s: 12, w: 13}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 12, column −1'}
+      - {source: {s: 12, w: 12}, value: {latex: '\mathbb{Z}', plain: Z}, note: 'Table 1, row 12, column 0'}
+      - {source: {s: 12, w: 11}, value: {latex: '\mathbb{Z}/2', plain: Z/2}, note: 'Table 1, row 12, column 1'}
+      - {source: {s: 12, w: 10}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 12, column 2'}
+      - {source: {s: 12, w: 9}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3', plain: 'Z/8 + Z/3'}, note: 'Table 1, row 12, column 3: 8+3'}
+      - {source: {s: 12, w: 8}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 12, column 4'}
+      - {source: {s: 12, w: 7}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 12, column 5'}
+      - source: {s: 12, w: 6}
+        value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}
+        note: >-
+          Table 1, row 12, column 6: $2^2$. Table 2 gives $\lambda=\mathbb{Z}/2$ here ($q=6\equiv6$ mod 16), so this is
+          $\lambda\oplus\pi^s_6$, as at $(2,1)$, $(4,2)$, $(6,3)$; Dugger–Isaksen print $2^2\cdot\pi_6$ (erratum
+          `dugger_isaksen_table_1_12_6`).
+      - {source: {s: 13, w: 14}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: 'Table 1, row 13, column −1'}
+      - {source: {s: 13, w: 13}, value: {latex: '\mathbb{Z}', plain: Z}, note: 'Table 1, row 13, column 0'}
+      - {source: {s: 13, w: 12}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/3', plain: 'Z/2 + Z/3'}, note: 'Table 1, row 13, column 1: 2+3'}
+      - {source: {s: 13, w: 11}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 13, column 2'}
+      - {source: {s: 13, w: 10}, value: {latex: '\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/8 + (Z/3)^2'}, note: 'Table 1, row 13, column 3: 8+3²'}
+      - {source: {s: 13, w: 9}, value: {latex: '0', plain: '0'}, note: 'Table 1, row 13, column 4'}
+      - {source: {s: 13, w: 8}, value: {latex: '\mathbb{Z}/3', plain: Z/3}, note: 'Table 1, row 13, column 5'}
+      - {source: {s: 13, w: 7}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: '(Z/2)^2'}, note: 'Table 1, row 13, column 6: 2²'}
+      - source: {s: 12, w: 14}
+        value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/2', plain: 'Z/16 + Z/2'}
+        note: '$(p,q)=(14,-2)$, $q<-1$: $\lambda\oplus\pi^s_{-2}=\lambda$; Table 2, row 12, $q\equiv126$ mod 128: 16+2'
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 12, column 6, 126(128)', role: original, note: 'λ = Z/16 ⊕ Z/2'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'q = −2 < −1'}
+      - source: {s: 12, w: 5}
+        value: {latex: '\mathbb{Z}/16\oplus\pi^s_{7}', plain: 'Z/16 + pi^s_7'}
+        note: '$(p,q)=(5,7)$, $p<q$: $\lambda\oplus\pi^s_7$; Table 2, row 12, $q\equiv7$ mod 16: 16'
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 12, column 7, 7(16)', role: original, note: 'λ = Z/16'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'p = 5 < q = 7'}
+      - source: {s: 13, w: 6}
+        value: {latex: '\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\pi^s_{7}', plain: 'Z/16 + Z/3 + pi^s_7'}
+        note: >-
+          $(p,q)=(6,7)$, $p<q$: $\lambda\oplus\pi^s_7$; Table 2, row 13, $q\equiv7$ mod 16: 16+3, that is
+          $\lambda=\mathbb{Z}/48$, the $48$ of Dugger–Isaksen's Table 1 (erratum `dugger_isaksen_table_1_13_6`).
+        citations:
+          - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 13, column 7, 7(16)', role: original, note: 'λ = Z/16 ⊕ Z/3'}
+          - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: original, note: 'p = 6 < q = 7'}
   - id: mimura_toda_stem_20
     atlas: classical_unstable
     title: 2-primary unstable groups in the 20-stem (Mimura–Toda)
@@ -14613,24 +14721,36 @@ errata:
         says: >-
           one class in filtration 4 and the $\rho$-multiple of $h_3^2$; read from the chart by the atlas as
           $(\mathbb{Z}/2)^2$, 2-completed
+      - ref: Iriye1982
+        locator: Table 1 (p. 742), row 12, column 6; Table 2 (p. 743), row 12, 6(16)
+        says: >-
+          $\pi^S_{6,6}$ is $2^2$, and $\lambda^S_{6,6}$ is $2$; at $p=q$ Table 1's entries include the summand
+          $\pi^S_q$ (as at $\pi^S_{3,3}$, $24+8$ against $\lambda=8$)
     about:
       - {atlas: c2_stable, source: {s: 12, w: 6}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Guillou–Isaksen's computation has proofs, the announcement had none, so their value is the likelier one; but the
-        group is read from their chart by the atlas, and the odd part of the integral group is not known to the atlas. An
-        expert's reading of the chart would settle it.
+        Iriye's Table 1, the announcement Dugger–Isaksen summarize, prints $2^2$ here, which with $\lambda=\mathbb{Z}/2$
+        from Table 2 is $\lambda\oplus\pi_6$; Dugger–Isaksen's $2^2\cdot\pi_6$ counts $\pi_6$ twice. The original thus
+        agrees with Guillou–Isaksen's group of order 4, which has proofs. (Iriye's own value rests on one sentence of
+        proof; its odd part, $0$, is not checked by Guillou–Isaksen.)
+      by:
+        - {ref: Iriye1982, locator: 'Table 1 (p. 742), row 12, column 6; Table 2 (p. 743), row 12, 6(16)'}
+        - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99), coweight 6, stem 12'}
     atlas_choice: >-
-      The atlas enters Guillou–Isaksen's $(\mathbb{Z}/2)^2$ as a 2-completed value (table `gi_c2_stable_stems`) and does not
-      enter Table 1's columns 12 and 13.
+      The atlas enters Iriye's integral $(\mathbb{Z}/2)^2$ (table `iriye_stems_12_13`, announced) and keeps
+      Guillou–Isaksen's $(\mathbb{Z}/2)^2$ as a 2-completed value (table `gi_c2_stable_stems`); Dugger–Isaksen's entry is
+      not entered.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
+      date: '2026-12-06'
       note: >-
         Table 1 read at 600 dpi, column by column; Figure 14.5 read from the PDF's vector data and at 300 dpi. The group
-        structure is the atlas's reading of the chart (method in the sketch of `gi_c2_stable_stems`).
+        structure is the atlas's reading of the chart (method in the sketch of `gi_c2_stable_stems`). Iriye's Tables 1 and
+        2 read on the page images at 300 dpi (2026-12-06); that Dugger–Isaksen added $\pi_6$ to a total that contains it
+        already is the atlas's reading, drawn from Table 2 and the other cells with $p=q$.
     added: '2026-12-04'
   - id: dugger_isaksen_table_1_13_6
     kind: misprint
@@ -14650,27 +14770,60 @@ errata:
       - ref: GuillouIsaksen2024
         locator: Figure 14.5 (v1, pp. 91–99), coweight 7, stem 13
         says: $\mathbb{Z}/16$ and four $\rho$-periodic classes; read from the chart by the atlas as $(\mathbb{Z}/16)^2$, 2-completed
+      - ref: Iriye1982
+        locator: Table 2 (p. 743), row 13, 7(16)
+        says: $\lambda^S_{6,7}$ is $16+3$, that is $\mathbb{Z}/48$; Table 1 stops at $q\leq p$
+      - ref: ArakiIriye1982
+        locator: Proposition 4.8 (p. 18)
+        says: $\pi^S_{p,q}\approx\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$
     about:
       - {atlas: c2_stable, source: {s: 13, w: 6}}
     resolution:
       state: resolved
       text: >-
         The splitting stated in §1.2 of the same paper rules out $48$ alone; Guillou–Isaksen's 2-completed group agrees with
-        $48\cdot\pi_7$. The odd part of the integral group rests on the announcement only.
+        $48\cdot\pi_7$. The original source confirms it: Iriye's Table 2 gives $\lambda=\mathbb{Z}/48$ at this cell, and
+        Proposition 4.8 of Part I adds $\pi_7$, so the printed $48$ is $\lambda$ alone. The odd part of the integral group
+        rests on Iriye's one sentence of proof only.
       by:
         - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)'}
         - {ref: GuillouIsaksen2024, locator: 'Figure 14.5 (v1, pp. 91–99), coweight 7, stem 13'}
+        - {ref: Iriye1982, locator: 'Table 2 (p. 743), row 13, 7(16)'}
     atlas_choice: >-
-      The atlas enters Guillou–Isaksen's $(\mathbb{Z}/16)^2$ as a 2-completed value (table `gi_c2_stable_stems`) and does not
-      enter Table 1's columns 12 and 13.
+      The atlas enters Iriye's integral $\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\pi^s_7$ (table `iriye_stems_12_13`,
+      announced) and keeps Guillou–Isaksen's $(\mathbb{Z}/16)^2$ as a 2-completed value (table `gi_c2_stable_stems`).
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
+      date: '2026-12-06'
       note: >-
         Table 1 read at 600 dpi and §1.2 read; Figure 14.5 read from the PDF's vector data and at 300 dpi. That $48\cdot\pi_7$
-        was meant is the atlas's reading; the group structure from the chart is the atlas's reading too.
+        was meant is the atlas's reading; the group structure from the chart is the atlas's reading too. Iriye's Table 2
+        read on the page image at 300 dpi and Part I's Proposition 4.8 on p. 18 (2026-12-06).
     added: '2026-12-04'
+  - id: iriye_1982_theorem_1_9_x
+    kind: misprint
+    title: Iriye, Theorem 1.9 x), the second index $-32+15$
+    statement: >-
+      Theorem 1.9 lists $\pi^S_{p,q}$ with $p+q=9$. Item x) prints the group as $\pi^S_{32n-6,-32+15}$, for any integer
+      $n$; the indices add up to $9$ only if the second is $-32n+15$, which is also the index of the summand
+      $\pi^S_{-32n+15}$ that the same item splits off. No cell of the atlas's display window lies in this family.
+    sources:
+      - {ref: Iriye1982, locator: 'Theorem 1.9 x) (p. 736)', says: 'the group is printed as $\pi^S_{32n-6,-32+15}$, with the summand $\pi^S_{-32n+15}$'}
+    resolution:
+      state: resolved
+      text: >-
+        The theorem's own heading ($p+q=9$) and the summand $\pi^S_{-32n+15}$ settle it: the group meant is
+        $\pi^S_{32n-6,-32n+15}$.
+      by:
+        - {ref: Iriye1982, locator: 'Theorem 1.9 x) (p. 736)'}
+    atlas_choice: The atlas enters nothing from this family; it lies outside the display window ($s-w=-32n+15$, $w=32n-6$).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: Theorem 1.9 read on the page image at 300 dpi; that $n$ is missing is the atlas's reading.
+    added: '2026-12-06'
   - id: bhhm_2020_table_2_row_94_p3
     kind: misprint
     title: Behrens–Hill–Hopkins–Mahowald, Table 2, the 3-primary entry in dimension 94

@@ -18,6 +18,13 @@
   bottom (Konrad, `/tools/`); a table that still scrolls (on a phone) shows a shadow at the edge.
 - `strickland_toda_mathematica`: Strickland's `Toda.m` cross-checked against the atlas's Toda tables cell by cell, 391
   of 394 agree; the three others are slips in `Toda.m` (one checked against Toda's Theorem 12.7).
+- Iriye, *Equivariant stable homotopy groups of spheres with involutions. II* (Osaka J. Math. 1982), from a scan Konrad
+  supplied: the $C_2$-equivariant stable stems 12 and 13 enter (`iriye_stems_12_13`, 19 integral cells, status
+  `announced`: one sentence of proof), from Table 1 and, at $(12,14)$, $(12,5)$, $(13,6)$, from Table 2 with Part I's
+  Proposition 4.8. Their 2-primary parts agree with Guillou–Isaksen's 2-completed groups at all 18 shared cells. Iriye
+  is now the cited original of the stems 9–11 (Theorems 1.9, 2.2, 3.16; every cell agrees), and his tables confirm all
+  of stems 0–11. The two errata on Dugger–Isaksen's columns 12 and 13 are resolved by the original ($(12,6)$: $2^2$,
+  not $2^2\cdot\pi_6$; $(13,6)$: $48=\lambda$, to which $\pi_7$ is added); a new misprint `iriye_1982_theorem_1_9_x`.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

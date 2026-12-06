@@ -2617,3 +2617,36 @@ kind `beyond`).
 The note names the zero line $s=w$ of the motivic stable display window, where the atlas holds $K^{MW}_{-w}$ over a perfect
 field. Sections 2–4 and 6–7 (the proofs) were read by the literature campaign, not here. Later work on the question of
 Remark 5.7 was not searched.
+
+## Log, 2026-12-06 (Claude, C₂ stable: Iriye 1982, Part II, the stems 9–13)
+
+Read the journal version (Osaka J. Math. 19 (1982), 733–743; received October 31, 1980) on the page images of Konrad's scan
+(local `ojm19_04_03.pdf`, SHA-256 8886bccc…1b44, 13 pp.: a repository cover sheet, then the printed pp. 733–743; the last
+PDF page is empty; the text layer is unusable). All printed pages were read at 150 dpi; pp. 736, 741–743 also at 300 dpi.
+Indexing as in Part I: $\pi^S_{p,q}=\pi^{C_2}_{s,w}$ with $s=p+q$, $w=p$, so Table 1's column $q$ is $s-w$ and its row is
+$s$. Every table cell below was transcribed by hand and compared by a script with the atlas's values (scratch only).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Iriye (journal scan) | Introduction (p. 733) | stems 9, 10, 11 computed here; tables of $\pi^S_{p,q}$ ($0\le p+q\le13$, $-1\le q\le p$) and $\lambda^S_{p,q}$ at the end; the stems 12 and 13 are like 4 and 5 since $\pi^s_{12}=0$, $\pi^s_{13}=\mathbb{Z}/3$, "easily obtained by the forgetful exact sequence"; no further proof | `iriye_stems_12_13` (status `announced`), reference `Iriye1982` |
+| Iriye | Proposition 1.8 i) (p. 736) | $\pi^S_{9,0}=\mathbb{Z}\cdot y_9\oplus\mathbb{Z}/2\oplus\mathbb{Z}/2$ | cell $(9,9)$ of `araki_iriye_more_stems` (agrees) |
+| Iriye | Theorem 1.9 i)–xx) (pp. 736–737) | stem 9: $\pi_{5,4},\dots,\pi_{10,-1}$ and the periodic families; x) prints $\pi^S_{32n-6,-32+15}$ | cells $s=9$ of `araki_iriye_more_stems`, `araki_iriye_wide_stems` (agree); erratum `iriye_1982_theorem_1_9_x` |
+| Iriye | Theorem 2.2 i)–xx) (pp. 737–738) | stem 10: $\pi_{6,4},\dots,\pi_{11,-1}$ and the periodic families | cells $s=10$ (agree) |
+| Iriye | Theorem 3.16 i)–xxiv) (pp. 741–742) | stem 11: $\pi_{6,5},\dots,\pi_{12,-1}$ and the periodic families (xxiii) prints $\pi^S_{8n+6-8n+5}$, a missing comma) | cells $s=11$ (agree) |
+| Iriye | Table 1 (p. 742) | $\pi^S_{p,q}$, rows $p+q=0..13$, columns $q=-1..6$; $\infty=\mathbb{Z}$, $n=\mathbb{Z}/n$, $n^k=(\mathbb{Z}/n)^k$, $+$ the direct sum | rows 0–11: 54 cells, all agree with `araki_iriye_low_stems`, `_more_stems`, `_wide_stems`; rows 12–13: the 16 cells of `iriye_stems_12_13` |
+| Iriye | Table 2 (p. 743) | $\lambda^S_{p,q}$ by $p+q$ and the residue of $q$ (mod 8, refined mod 16 to 128 in the columns 6 and 7) | with Part I's Proposition 4.8: 78 cells with $w<s-w$ or $s-w<-1$, stems 0–11, all agree; cells $(12,14)$, $(12,5)$, $(13,6)$ of `iriye_stems_12_13`; errata `dugger_isaksen_table_1_12_6`, `dugger_isaksen_table_1_13_6` |
+| Araki–Iriye (journal scan) | Proposition 4.8 (p. 18; read 2026-12-05) | $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$ | the three cells from Table 2 |
+
+Rows 12 and 13 against Guillou–Isaksen (`gi_c2_stable_stems`, 2-completed): at all 18 cells where both are known the
+2-primary part of Iriye's group is Guillou–Isaksen's (the validator compares them; no W068). The two errata about Dugger–
+Isaksen's columns 12 and 13 are now resolved by the original: at $(12,6)$ Iriye prints $2^2$, which is
+$\lambda\oplus\pi_6$ with $\lambda=\mathbb{Z}/2$ from Table 2 (at $p=q$ Table 1 includes $\pi_q$, as at $(2,1)$, $(4,2)$,
+$(6,3)$), while Dugger–Isaksen print $2^2\cdot\pi_6$; at $(13,6)$ Table 2 gives $\lambda=16+3=\mathbb{Z}/48$, Dugger–Isaksen's
+$48$, to which Proposition 4.8 adds $\pi_7$. Both readings are the atlas's.
+
+Iriye added as `original` to `araki_iriye_more_stems` and `araki_iriye_wide_stems` (stems 9–11 are first computed in this
+paper) and as `confirmation` to `araki_iriye_low_stems`; their notes that stems 12–13 are not entered now point to
+`iriye_stems_12_13`. Status `announced` for the new table: one sentence of proof, and Dugger–Isaksen (§1.2) call these
+calculations announced without proof. Not read or not used: the proofs and generators of §§1–3 (Propositions 1.2–1.7,
+1.10, 2.1, 2.3, 3.7, 3.8, 3.15, 3.17 were looked at, not checked); the families' members outside the display window;
+Dugger–Isaksen's columns 12 and 13 cell by cell (no copy at hand in this session).
