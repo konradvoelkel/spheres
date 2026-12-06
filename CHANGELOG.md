@@ -10,6 +10,10 @@
   mathematics. Checked by `tests/test_codes.py` (E091) and the Playwright test `references: …`.
 - Barratt–Mahowald–Tangora 1970 and Thomeier 1966, from copies Konrad found, read at the cited places (pp. 315–316;
   Satz 1.2): the 33-stem and stem 41 at 2 and the eight-groups theorem agree; both leave "Sources not yet seen".
+- Hoyois, *Remarks on the motivic sphere without A¹-invariance* (arXiv 2410.16757): a note `beyond` on the motivic
+  stable zero line (the Milnor–Witt relations hold before A¹-localization; over a field $K^{MW}_n$ is a direct summand of
+  its non-A¹-invariant counterpart; rationally the plus part is Hℚ) and the open problem whether ⟨−1⟩ = 1 over ℤ/4
+  with 2 inverted (Konrad: "as if there was a non-A¹-local atlas").
 - Tables on a wide screen wrap long URLs, Lean names and paths instead of hiding a horizontal scrollbar at their
   bottom (Konrad, `/tools/`); a table that still scrolls (on a phone) shows a shadow at the edge.
 - `strickland_toda_mathematica`: Strickland's `Toda.m` cross-checked against the atlas's Toda tables cell by cell, 391

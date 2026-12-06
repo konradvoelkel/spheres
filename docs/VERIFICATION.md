@@ -2598,3 +2598,22 @@ text layers are poor, so the statements were read on rendered page images (100�
 
 The differentials of BMT §3 were not checked, and §4 was compared with the atlas only in stems 33 and 41. Both references
 lose `not_seen`; their citations are first hand.
+
+## Log, 2026-12-06 (Claude, motivic stable: Hoyois, the motivic sphere without A¹-invariance)
+
+Read as arXiv 2410.16757v1 (22 Oct 2024; the campaign's text cache, typeset PDF), pp. 1–2 and 10. Konrad, 2026-12-06: the
+open question goes in as a problem, and what follows for cells goes in "as if there was a non-A¹-local atlas" (a note of
+kind `beyond`).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Hoyois (arXiv 2410.16757v1) | Introduction (p. 1) | in $\mathrm{MS}_S$ the Tate circle is $\Sigma^{-1}\mathbb{P}^1$, a summand of $\mathbb{G}_m$, which is not ⊗-invertible; η, ε, [a], ⟨a⟩ defined there, ⟨a⟩ = η[a] + 1, ε = −⟨−1⟩ | note `hoyois_sphere_without_a1` |
+| same | Theorem 1.1 (p. 1) | the Milnor–Witt relations (Steinberg, [ab], η[a] = [a]η, ηh = 0) hold in $\pi_0\mathrm{Map}(\mathbb{1},(\Sigma^{-1}\mathbb{P}^1)^{\otimes *})$ over any derived scheme | note |
+| same | Theorem 1.2 (p. 2) = Corollary 5.3 (p. 10) | the Grothendieck–Witt relations hold in $\pi_0\mathrm{Map}(\mathbb{1},\mathbb{1})$ | note |
+| same | Theorem 1.3 (p. 2) and the paragraph before it | $\mathbb{1}^+_\mathbb{Q}=H\mathbb{Q}$ in $\mathrm{MS}_S$ for every derived scheme; Morel showed it for $L_{\mathbb{A}^1}$ over regular noetherian schemes | note |
+| same | Proposition 5.6, Remark 5.7 (p. 10) | ⟨−1⟩ = 1 in $\mathrm{MS}_S[1/2]$ if −1 is a unit sum of squares in each henselian local ring of $S$; the property fails in $\mathbb{Z}/4$; "We do not know whether ⟨−1⟩ = 1" there | problem `hoyois_minus_one_over_z4` |
+| same | Remark 5.8(i) (p. 10) | a ring map $K^{MW}_*(S)\to\pi_0\mathrm{Map}(\mathbb{1}_S,(\Sigma^{-1}\mathbb{P}^1)^{\otimes *})$; for $S$ a field or a regular local ring over an infinite field of characteristic ≠ 2, $\mathbb{A}^1$-localization provides a retraction (Morel; Gille–Scully–Zhong) | note ("direct summand" is the atlas's reading of the retraction) |
+
+The note names the zero line $s=w$ of the motivic stable display window, where the atlas holds $K^{MW}_{-w}$ over a perfect
+field. Sections 2–4 and 6–7 (the proofs) were read by the literature campaign, not here. Later work on the question of
+Remark 5.7 was not searched.

@@ -2954,6 +2954,15 @@ references:
       atlas's $S^{i+j,j}$; its split quadrics $Q_{2m-1}$ ($\sum x_iy_i=1$) and $Q_{2m}$ ($\sum x_iy_i=z(1+z)$) are smooth
       over any commutative ring, with $Q_{2m-1}\simeq S^{2m-1,m}$ and $Q_{2m}\simeq(\mathbb{P}^1)^{\wedge m}=S^{2m,m}$
       (Theorem 2, Theorem 2.2.5).
+  - id: Hoyois2024MotivicSphere
+    type: preprint
+    authors: [Marc Hoyois]
+    title: Remarks on the motivic sphere without $\mathbb{A}^1$-invariance
+    year: 2024
+    arxiv: '2410.16757'
+    note: >-
+      Read as arXiv 2410.16757v1 (22 Oct 2024). Works in the category $\mathrm{MS}_S$ of non-$\mathbb{A}^1$-invariant motivic
+      spectra over a derived scheme (Annala–Hoyois–Iwasa); no cell of the atlas takes a value from it.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -13880,6 +13889,44 @@ notes:
         Read on the page images of pp. 212–215 of the AMS edition (local DjVu scan). The examples are the atlas's: every
         integral cell $\pi_i(S^4)$, $6\le i\le26$, and $\pi_i(S^8)$, $26\le i\le30$, for which the atlas also holds the
         two summands agrees with the splitting as an abstract group (checked on data/atlas.yaml, 2026-12-05).
+  - id: hoyois_sphere_without_a1
+    kind: beyond
+    title: The zero line before $\mathbb{A}^1$-localization
+    text: >-
+      Without $\mathbb{A}^1$-invariance, in the category $\mathrm{MS}_S$ of motivic spectra over a derived scheme $S$
+      (Annala–Hoyois–Iwasa), the Tate circle is $\Sigma^{-1}\mathbb{P}^1$ and $\mathbb{G}_m$ is no longer a sphere. Hoyois
+      shows that $\eta$, $[a]$ and $\langle a\rangle$ exist there and satisfy the Milnor–Witt and the Grothendieck–Witt
+      relations, so Milnor–Witt K-theory of $S$ maps to the graded ring
+      $\pi_0\mathrm{Map}(\mathbb{1},(\Sigma^{-1}\mathbb{P}^1)^{\otimes *})$. Over a field, or a regular local ring over an infinite
+      field of characteristic $\neq2$, $\mathbb{A}^1$-localization retracts this map: $K^{MW}_n$, the group in these cells,
+      is a direct summand of its non-$\mathbb{A}^1$-invariant counterpart, which is not computed. Rationally, the plus part of
+      the sphere is $H\mathbb{Q}$ over every derived scheme, as Morel showed after $\mathbb{A}^1$-localization over regular
+      bases. Whether $\langle-1\rangle=1$ over $\mathbb{Z}/4$ with $2$ inverted is open (problem `hoyois_minus_one_over_z4`).
+    about:
+      - {atlas: motivic_stable, source: {s: -5, w: -5}}
+      - {atlas: motivic_stable, source: {s: -4, w: -4}}
+      - {atlas: motivic_stable, source: {s: -3, w: -3}}
+      - {atlas: motivic_stable, source: {s: -2, w: -2}}
+      - {atlas: motivic_stable, source: {s: -1, w: -1}}
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - {atlas: motivic_stable, source: {s: 1, w: 1}}
+      - {atlas: motivic_stable, source: {s: 2, w: 2}}
+      - {atlas: motivic_stable, source: {s: 3, w: 3}}
+      - {atlas: motivic_stable, source: {s: 4, w: 4}}
+      - {atlas: motivic_stable, source: {s: 5, w: 5}}
+      - {atlas: motivic_stable, source: {s: 6, w: 6}}
+    citations:
+      - {ref: Hoyois2024MotivicSphere, locator: 'Introduction (p. 1): the Tate circle and the elements η, ε, [a], ⟨a⟩; Theorem 1.1 (p. 1)'}
+      - {ref: Hoyois2024MotivicSphere, locator: 'Theorem 1.2 (p. 2) = Corollary 5.3 (p. 10)'}
+      - {ref: Hoyois2024MotivicSphere, locator: 'Remark 5.8(i) (p. 10): the map from Milnor–Witt K-theory and its retraction by A¹-localization'}
+      - {ref: Hoyois2024MotivicSphere, locator: 'Theorem 1.3 (p. 2) = Corollary 6.3, with the paragraph before it on Morel'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read in arXiv 2410.16757v1, pp. 1–2 and 10 (text layer, typeset). "Direct summand" is the atlas's reading of a
+        retraction. The about cells are the atlas's choice: the zero line $s=w$ of the display window.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -14328,6 +14375,26 @@ problems:
         "smooth (affine) schemes", Proposition 2.3.1 "a smooth scheme". The odd quadric's model is recalled there from
         Morel–Voevodsky (Example 2.20), not proved anew. Later literature on the conjecture was not searched.
     added: '2026-12-05'
+  - id: hoyois_minus_one_over_z4
+    title: Is $\langle-1\rangle=1$ in non-$\mathbb{A}^1$-invariant motivic spectra over $\mathbb{Z}/4$, with $2$ inverted?
+    status: open
+    statement: >-
+      In $\mathrm{MS}_{\mathbb{Z}/4}[1/2]$ (motivic spectra without $\mathbb{A}^1$-invariance, Annala–Hoyois–Iwasa), is the
+      involution $\langle-1\rangle$ of the sphere the identity? It is whenever $-1$ is a unit sum of squares in every henselian
+      local ring of the base; over $\mathbb{Z}/4$ that property fails, while over the henselization of $\mathbb{Z}[i]$ at
+      $(1+i)$ it holds.
+    history:
+      - {date: 2024, event: 'asked; the sufficient condition (Proposition 5.6) fails over Z/4', ref: Hoyois2024MotivicSphere, locator: 'Proposition 5.6 and Remark 5.7 (p. 10)'}
+    about: [atlas: motivic_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Hoyois 2024 (arXiv 2410.16757v1), p. 10 read. Later literature not searched: `open` is the state the source gives.
+        The atlas has no base $\mathbb{Z}/4$ and no non-$\mathbb{A}^1$-invariant atlas; the problem is filed under the motivic
+        stable atlas, whose involution $\langle-1\rangle$ it lifts.
+    added: '2026-12-06'
 errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
