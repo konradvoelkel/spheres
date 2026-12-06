@@ -45,6 +45,11 @@
   `dugger_isaksen_2017_split_citation` (open: no source read splits it on $s=2w$, $w\geq1$). A note `beyond` on which
   classes the fixed point and underlying maps can reach (Theorems B and C, announced); his values at $(3,2)$, $(3,4)$,
   $(6,6)$, $(6,7)$ cited on the Araki–Iriye cells (all agree), and Theorem A in the history of Bredon's conjecture.
+- Asok–Fasel–Hopkins, *Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory* (arXiv 2008.03363v3): complex realization is onto
+  $\pi_9(S^3)=\mathbb{Z}/3$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$ (Lemma 2.2.10, map rule
+  `afh_alpha1_squared_realization_onto_pi_9_s3`); rationally, $\mathbb{A}^q\smallsetminus0$ has no sheaves of weight above $q$
+  over nonreal fields (Proposition 2.2.4, rule `afh_rational_vanishing_above_weight`); the 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$
+  is $\mathbb{Z}/3$ over nonreal perfect fields of characteristic $\neq2$ (Example 2.2.8, entry `pi_6_4_of_s_3_2_three_part`).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

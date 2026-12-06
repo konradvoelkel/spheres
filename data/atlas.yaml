@@ -3015,6 +3015,38 @@ rules:
       - {ref: Morel2012, locator: ms Thm 5.13, note: '$\mathbb{G}_m$-loops of a 0-connected space are 0-connected; contraction'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
+  - id: afh_rational_vanishing_above_weight
+    atlas: motivic_unstable
+    title: Rationally, the sheaves of $\mathbb{A}^q\smallsetminus0$ vanish in weight above $q$
+    kind: vanishing
+    where: p == 2*q - 1 and q >= 1 and b > q
+    base: {id: perfect_field, requires: [nonreal]}
+    level: sheaf
+    status: proved
+    statement: >-
+      Over a field that is not formally real, $\pi_{a,b}(\mathbb{A}^q\smallsetminus0)\otimes\mathbb{Q}=0$ for every $b>q$:
+      rationally, $S^{2q-1,q}$ has no homotopy sheaves of weight above its own. So every class in such a sheaf is torsion,
+      for instance $\alpha_1$ in $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$.
+    sketch: >-
+      $\mathbb{A}^q\smallsetminus0\to K(\mathbb{Z}(q),2q-1)$ is a $\mathbb{Q}$-$\mathbb{A}^1$-equivalence (Asok–Fasel–Hopkins
+      2022, Theorem 5.3.3), so the rational sheaves are those of motivic cohomology, $\mathbf{H}^{2q-1-i,q}_{\mathbb{Q}}$; by the
+      Tate suspension isomorphism the $j$-fold contraction is $\mathbf{H}^{2q-1-i-j,q-j}_{\mathbb{Q}}$, which vanishes for $j>q$
+      because motivic cohomology of negative weight is $0$.
+    techniques:
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.4 and its proof (v3, p. 15)', note: 'π^{A¹}_{i,j}(A^m ∖ 0)_Q vanishes for j > m, k not formally real'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5)', note: 'π^{A¹}_{i,j} the sheaf of S^i ∧ G_m^{∧j}, the atlas''s π_{i+j,j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 2008.03363v3, pp. 5 and 15. The paper's $\pi^{\mathbb{A}^1}_{i,j}$ is the atlas's
+        $\pi_{i+j,j}$, so $j>m$ is $b>q$ on $S^{2q-1,q}$, every $a$. The paper allows any field that is not formally real;
+        the atlas's base is perfect, which only narrows it.
+    added: '2026-12-06'
+    localization: {kind: rationalization}
   - id: hopf_iso
     atlas: motivic_unstable
     title: Hopf fibration isomorphism
@@ -4084,6 +4116,43 @@ map_rules:
         The cells are the atlas's translation of the quadrics. Asok–Doran–Fasel read on the page images of arXiv
         1408.0413v3, pp. 2 and 9 (claude-opus-5-5, 2026-12-05).
     added: '2026-12-04'
+  - id: afh_alpha1_squared_realization_onto_pi_9_s3
+    title: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$
+    map: complex_unstable
+    where: p == 3 and q == 2 and a == 9 and (b == 6 or b == 5)
+    property: surjective
+    base: {id: C}
+    level: sections
+    status: proved
+    statement: >-
+      Over $\mathbb{C}$, the composite $\alpha_1^2\in\pi_{9,6}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})$ and every lift
+      $\tau\alpha_1^2\in\pi_{9,5}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})$ realize to $\alpha_1^2$ of topology, which generates
+      $\pi_9(S^3)\cong\mathbb{Z}/3$; so complex realization is onto at both cells, and both groups are nonzero. This is the case
+      $p=3$ of a statement for every odd prime $p$: over a field that is not formally real, of characteristic $\neq2,p$, there
+      are nontrivial $p_\epsilon$-torsion classes $\alpha_1^2$ in $\pi_{4p-3,2p}(\mathbb{A}^2\smallsetminus0)(k)$ and, with a
+      primitive $p$-th root of unity, $\tau\alpha_1^2$ in $\pi_{4p-3,2p-1}$; for $p\geq5$ they reach only the $p$-part of
+      $\pi_{4p-3}(S^3)$.
+    sketch: >-
+      $\alpha_1\in\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ is the projection of a generator of $\pi_{6,4}(\mathrm{SL}_p)\cong\mathbb{Z}/p$
+      ($(p-1)!$ inverted) under the $p$-local splitting of $\mathrm{SL}_p$ into odd-dimensional quadrics (Proposition 2.2.5);
+      $\alpha_1^2=\alpha_1\circ\Sigma^{p-2,p-1}\alpha_1$. The weight-shifting class $\tau$ of $p_\epsilon$-torsion classes
+      (Theorem 2.1.11) gives $\tau\alpha_1^2$; realization is functorial and sends $\tau$ to the identity (Lemma 2.1.12).
+    techniques:
+      - {id: complex_realization, role: primary}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Lemma 2.2.10 and its proof (v3, p. 17)', note: 'α_1² ∈ π^{A¹}_{2p−3,2p}(S^{1,2})(k), τα_1² ∈ π^{A¹}_{2p−2,2p−1}(S^{1,2})(k) nontrivial p_ε-torsion; for k ⊂ C both realize to α_1^{2,top}; π_{4p−3}(S³) ≅ Z/p by Serre (p-primary)'}
+      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.5 and its proof (v3, pp. 15–16)', note: 'the class α_1 and its realization'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5)', note: 'S^{a,b} = S^a ∧ G_m^{∧b}, π^{A¹}_{a,b} its sheaf'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 2008.03363v3, pp. 5 and 15–17. The paper's $S^{1,2}$ is $\mathbb{A}^2\smallsetminus0$,
+        the atlas's $S^{3,2}$, and its $\pi^{\mathbb{A}^1}_{2p-3,2p}$, $\pi^{\mathbb{A}^1}_{2p-2,2p-1}$ are the atlas's $\pi_{4p-3,2p}$,
+        $\pi_{4p-3,2p-1}$: $(9,6)$ and $(9,5)$ for $p=3$. That the realization is onto $\pi_9(S^3)=\mathbb{Z}/3$ (the atlas's
+        Toda cell) is the atlas's step from "coincide with $\alpha_1^{2,\mathrm{top}}$", which generates it.
+    added: '2026-12-06'
   - id: af_sl2_realization_onto_pi_2p_s3
     title: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$
     map: complex_unstable
@@ -11232,6 +11301,47 @@ entries:
       statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12)
       mathlib_targets: [a1_homotopy_sheaf, complex_realization]
     added: 2026-12-04
+  - id: pi_6_4_of_s_3_2_three_part
+    atlas: motivic_unstable
+    title: The 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over nonreal fields
+    target: {p: 3, q: 2}
+    source: {a: 6, b: 4}
+    base: {id: perfect_field, requires: [char_ne_2, nonreal]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}/3', plain: Z/3}
+    statement: >-
+      Over a perfect field of characteristic $\neq2$ in which $-1$ is a sum of squares, there is an exact sequence
+      $\mathbf{I}\to\pi_{6,4}(\mathbb{A}^2\smallsetminus0)\to\mathbb{Z}/12\to0$, and $\mathbf{I}$ is 2-primary torsion (Pfister),
+      so the 3-primary part of the sheaf is exactly $\mathbb{Z}/3$. It is generated by the morphism adjoint to
+      $\mathrm{Sp}_4/\mathrm{Sp}_2\to B\mathrm{Sp}_2$ that classifies the $\mathrm{Sp}_2$-torsor $\mathrm{Sp}_4\to\mathrm{Sp}_4/\mathrm{Sp}_2$
+      ($\mathrm{Sp}_2\cong\mathrm{SL}_2\simeq\mathbb{A}^2\smallsetminus0$), the class $\alpha_1$ at $p=3$. Over $\mathbb{C}$ the whole
+      group is $\mathbb{Z}/12$ (`pi_6_4_of_s_3_2_c`).
+    sketch: >-
+      The exact sequence comes from Asok–Fasel's description of $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$ (Theorem 3.3) and its
+      contractions (Lemma 7.2). Since $\mathbf{I}$ is 2-primary torsion, inverting 2 kills it, and the 3-part of $\mathbb{Z}/12$
+      remains.
+    techniques:
+      - {id: symplectic_fiber_sequences, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFaselHopkins2025, locator: 'Example 2.2.8 (v3, p. 17)', note: 'I → π^{A¹}_{2,4}(SL₂) → Z/12 → 0; −1 a sum of squares ⇒ I 2-primary torsion [EKM08, Prop. 31.4]; the 3-primary part is exactly Z/3'}
+      - {ref: AsokFaselHopkins2025, locator: 'Conventions (v3, p. 5)', note: 'π^{A¹}_{2,4} is the sheaf of S² ∧ G_m^{∧4}, the atlas''s π_{6,4}'}
+      - {ref: AsokFasel2014Duke, locator: 'Theorem 3 (= Theorem 3.3 and Lemma 7.1) (arXiv v5, p. 2); Lemma 7.2 (v5, p. 28)', note: 'the hypotheses: k perfect, char k ≠ 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 2008.03363v3, pp. 5 and 17, and of Asok–Fasel arXiv 1204.0770v5, pp. 2 and 28 for the
+        hypotheses (perfect, characteristic $\neq2$); Elman–Karpenko–Merkurjev not read. Example 2.2.8 states no field
+        hypotheses of its own; the atlas takes Asok–Fasel's. Writing the 3-primary part as the 3-completion is the atlas's
+        step: a 2-primary torsion sheaf contributes nothing to either.
+    lean: {status: none}
+    added: '2026-12-06'
+    localization: {kind: completion, at: 3, note: 'the 3-primary part; the rest is 2-primary torsion'}
   - id: pi_3_0_of_s_5_3
     atlas: motivic_unstable
     title: $\pi_3$ of $\mathbb{A}^3\smallsetminus0$

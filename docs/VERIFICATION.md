@@ -2707,3 +2707,26 @@ the atlas's step). Theorems B and C are properties of maps, and the atlas's map 
 into a note, not into map rules. For $s=2w$, $w\geq1$, no source read states that $\phi$ splits. Read but not entered: the
 Smith-theory argument (pp. 281–282), the braid diagram and the spectral sequences (pp. 286–288), the periodicity (5)–(8) and
 Theorem D (pp. 288–290).
+
+## Log, 2026-12-06 (Claude, motivic unstable: Asok–Fasel–Hopkins 2025, §2.2, verifier of the literature campaign)
+
+Read Asok–Fasel–Hopkins, *Algebraic vector bundles and $p$-local $\mathbb{A}^1$-homotopy theory*, arXiv 2008.03363v3, on page
+images of pp. 5 and 14–19 (the conventions and §2.2), and Asok–Fasel, arXiv 1204.0770v5, pp. 2 and 28 (Theorem 3, Lemma 7.2)
+for the hypotheses of the exact sequence in Example 2.2.8. Indexing (p. 5): $S^{a,b}=S^a\wedge\mathbb{G}_m^{\wedge b}$, the
+atlas's $S^{a+b,b}$, and $\pi^{\mathbb{A}^1}_{a,b}$ is the atlas's $\pi_{a+b,b}$; so $S^{1,2}=\mathbb{A}^2\smallsetminus0$ is the
+atlas's $S^{3,2}$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| AFH, arXiv v3 | Proposition 2.2.4 and its proof (p. 15) | over a field that is not formally real, the rational sheaves $\pi^{\mathbb{A}^1}_{i,j}(\mathbb{A}^m\smallsetminus0)_{\mathbb{Q}}$ vanish for $j>m$ | rule `afh_rational_vanishing_above_weight` |
+| AFH, arXiv v3 | Proposition 2.2.5 and its proof (pp. 15–16) | the class $\alpha_1\in\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ from the $p$-local splitting of $\mathrm{SL}_p$, and its realization | map rule `afh_alpha1_squared_realization_onto_pi_9_s3` |
+| AFH, arXiv v3 | Example 2.2.8 (p. 17) | $\mathbf{I}\to\pi^{\mathbb{A}^1}_{2,4}(\mathrm{SL}_2)\to\mathbb{Z}/12\to0$; with $-1$ a sum of squares $\mathbf{I}$ is 2-primary torsion, so the 3-primary part is $\mathbb{Z}/3$ | entry `pi_6_4_of_s_3_2_three_part` |
+| AFH, arXiv v3 | Lemma 2.2.10 and its proof (p. 17) | $\alpha_1^2$ in weight $2p$ and $\tau\alpha_1^2$ in weight $2p-1$ are nonzero $p_\epsilon$-torsion; over a subfield of $\mathbb{C}$ both realize to $\alpha_1^{2}$ of topology | the map rule |
+| Asok–Fasel, arXiv v5 | Theorem 3 (p. 2); Lemma 7.2 (p. 28) | the description of $\pi^{\mathbb{A}^1}_2(\mathrm{SL}_2)$ and its contractions, over perfect fields of characteristic $\neq2$ | the entry's base |
+
+Comparison: over $\mathbb{C}$ the entry's $\mathbb{Z}/3$ is the 3-part of `pi_6_4_of_s_3_2_c` ($\mathbb{Z}/12$); the map rule's
+target $\pi_9(S^3)=\mathbb{Z}/3$ is Toda's cell. Steps that are the atlas's: that $\alpha_1^{2,\mathrm{top}}$ generates
+$\pi_9(S^3)$, so realization is onto; writing a 3-primary part as the 3-completion; taking Asok–Fasel's hypotheses for
+Example 2.2.8, which states none of its own; narrowing "not formally real" to perfect fields. Elman–Karpenko–Merkurjev
+(Prop. 31.4, for $\mathbf{I}$ being 2-primary torsion) was not read. Not entered: the cases $p\geq5$ of Lemma 2.2.10 (they
+reach only the $p$-part of $\pi_{4p-3}(S^3)$, so no surjectivity); Theorem 2.1.11 and the rest of §2.1.
