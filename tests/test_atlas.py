@@ -316,7 +316,13 @@ def test_hopf_splitting_agrees_with_the_tables(atlas: Atlas) -> None:
         assert how == "equal", (n, i, have["plain"], d["plain"])
     assert check_direct_sums(atlas) == []
     derived = [c for c in atlas.candidates() if c.origin_id == r["id"]]
-    assert derived and all(
-        atlas.group_value(base, c.atlas, c.key, "integral") is None
-        for c in derived
-    )
+
+    def free(c: Any) -> bool:
+        # no value there, or only a rationalized one (Serre's, SPEC §13.20), which does not block the rule
+        gv = atlas.group_value(base, c.atlas, c.key, "integral")
+        return (
+            gv is None
+            or (gv["cand"].localization or {}).get("kind") == "rationalization"
+        )
+
+    assert derived and all(free(c) for c in derived)

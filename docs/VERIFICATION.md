@@ -2650,3 +2650,13 @@ paper) and as `confirmation` to `araki_iriye_low_stems`; their notes that stems 
 calculations announced without proof. Not read or not used: the proofs and generators of §§1–3 (Propositions 1.2–1.7,
 1.10, 2.1, 2.3, 3.7, 3.8, 3.15, 3.17 were looked at, not checked); the families' members outside the display window;
 Dugger–Isaksen's columns 12 and 13 cell by cell (no copy at hand in this session).
+
+## Log, 2026-12-06 (Claude, classical: Serre's rational groups as families)
+
+Nothing re-read: the families `serre_rational_unstable_q`, `serre_rational_unstable_zero`, `serre_rational_stable_q` and
+`serre_rational_stable_zero` (rationalized, both classical atlases) cite Serre 1951, Ch. V, Propositions 3 and 5 and Lemma
+7 with Corollary 2, as read on the page images for the note `serre_finiteness` (log of 2026-12-04, "classical unstable:
+Serre's thesis, 1951"). The atlas's steps: a finite group tensored with $\mathbb{Q}$ is $0$ and $\mathbb{Z}\oplus$finite
+gives $\mathbb{Q}$; $\pi_i(S^n)=0$ for $i<n$; in the stable range Proposition 5 gives the finiteness of $\pi^s_k$, $k>0$.
+The validator compares every integral value of the two classical atlases with these families after rationalizing (W068):
+no disagreement.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -95,4 +95,31 @@ test("a localized value shows on a second line beside the integral one", () => {
   assert.equal(secondValue({ h: 0, al: [{ h: 1 }, { h: 2, lz: two }] }).h, 2);    // the first localized one
   assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 2, lz: two }] }), null);     // main value already 2-complete
   assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 3, lz: { m: "∧₃" } }] }).h, 3);
+});
+
+test("rationalized values stay in the ℚ view; a completed base is filled from the integral one (SPEC §13.20, §13.21)", () => {
+  const Q = { k: "rationalization", m: "ℚ" };
+  const TWO = { k: "completion", at: 2, m: "∧₂" };
+  const D2 = { bases: ["integral", "two_primary"], levels: ["sections"], modes: { nk: ["k", "n"] }, techniques: [], primes: [2, 3] };
+  const fill = { two_primary: ["integral", 2] };
+  const st = (q) => parseState(q, D2);
+  // only a rationalized value: the grid shows nothing outside ℚ, the drawer keeps it
+  const rat = { v: { "sections|integral": { h: 0, pl: "0", st: "proved", lz: Q, fg: [0, []] } } };
+  assert.equal(cellShows(rat, st(""), fill).v, null);
+  assert.equal(cellShows(rat, st(""), fill).full.h, 0);
+  assert.equal(cellShows(rat, st("?coef=Q"), fill).v.h, 0);
+  // a rationalized main value gives way to a 2-complete one
+  const both = { v: { "sections|integral": { h: 0, pl: "0", st: "proved", lz: Q, al: [{ h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO }] } } };
+  assert.equal(cellShows(both, st(""), fill).v.h, 1);
+  // no second line for a rationalized value
+  assert.equal(secondValue({ h: 0, al: [{ h: 1, lz: Q }] }), null);
+  // the 2-primary base, nothing of its own: the 2-completion of the integral value, computed
+  const tor = { v: { "sections|integral": { h: 2, pl: "Z/24", st: "proved", fg: [0, [3, 8]] } } };
+  const f = cellShows(tor, st("?base=two_primary"), fill).filled;
+  assert.deepEqual([f.x.h, f.g.t, f.p], [2, [8], 2]);
+  assert.equal(cellShows(tor, st("?base=two_primary&coef=Q"), fill).filled, null);   // only in ℤ and ∧₂
+  // a value of its own wins
+  const own = { v: { ...tor.v, "sections|two_primary": { h: 3, pl: "Z/8", st: "proved", lz: TWO } } };
+  assert.equal(cellShows(own, st("?base=two_primary"), fill).v.h, 3);
+  assert.equal(cellShows(own, st("?base=two_primary"), fill).filled, null);
 });

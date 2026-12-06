@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, rea
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount } from "./lib/md.mjs";
-import { parseState, variantFor, layout, secondValue } from "./assets/grid-core.js";
+import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -152,6 +152,12 @@ function coefButtons(a) {
 }
 /** The characteristic a base fixes, as the browser reads it: [1, null] characteristic 0, [p, null] a prime, [null, n] an
  *  unknown prime ≥ n, null where the base does not fix it. */
+function fillBases(a) {
+  const from = a.bases.find((b) => !bases[b].localization);
+  if (!from) return {};
+  return Object.fromEntries(a.bases.filter((b) => bases[b].localization?.kind === "completion")
+    .map((b) => [b, [from, bases[b].localization.at]]));
+}
 function baseChar(b) {
   const c = bases[b]?.characteristic;
   if (c === undefined || c === null) return null;
@@ -684,7 +690,10 @@ function explorerBody(a, pg, isIndex, home = false) {
     modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, cover: coverText,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
-    primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])) };
+    primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])),
+    // a base that is the p-completion of the atlas's unlocalized base shows that base's values completed where it has
+    // none of its own (SPEC §13.21; the 2-primary base of the classical atlases): {base: [from, p]}
+    fill: fillBases(a) };
 
   // static grid for readers without JavaScript: default state
   const st = parseState("", D);
@@ -693,7 +702,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   const [xl, yl] = a.mode_labels[mode];
   const rows = ys.map((y) => `<tr><th scope="row">${y}</th>` + xs.map((x) => {
     const c = at.get(x + "," + y);
-    const v = c && variantFor(c, st);
+    const v = c && cellShows(c, st, D.fill).v;
     if (!v) return `<td class="empty"></td>`;
     const url = allItems[v.i]?.url || "#";
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";

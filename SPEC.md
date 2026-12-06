@@ -1157,7 +1157,10 @@ In a view other than ℤ every cell shows, in this order of preference:
    and the group of the localized sphere where localization is exact; for ∧ₚ it is the group of the $p$-completed sphere
    only when the group one degree lower is finitely generated too ($\operatorname{Hom}(\mathbb{Z}/p^\infty,\pi_{n-1})=0$),
    which the drawer says and the atlas does not check.
-3. **Nothing computed**: for a value that is not finitely generated or not explicit ($\mathrm{GW}(k)$,
+3. **Nothing computed**, with no integral value at all (a cell that has only a value localized otherwise, say 2-complete
+   in the ℚ view): the cell shows nothing in this view, and the drawer says why. Such a value is not shown in the
+   integral value's place (Konrad, 2026-12-06: a grey $(\mathbb{Z}/2)^2$ under ℚ "doesn't make sense").
+4. **Nothing computed**: for a value that is not finitely generated or not explicit ($\mathrm{GW}(k)$,
    $\mathrm{K}^{\mathrm{MW}}_n(k)$, $\mathrm{W}(k)$, an extension that need not split, `π^s_3 · ?`, `?`), the cell shows the
    integral value, muted, with the mark ℤ; the drawer says why and, for ∧ₚ, that completing the sphere and completing
    that group may differ (the Ext and lim¹ terms of $0\to\operatorname{Ext}(\mathbb{Z}/p^\infty,\pi_n)\to
@@ -1312,8 +1315,35 @@ motivic cohomology). A third localization kind marks them.
 - **Grid.** The mark is ℚ (legend, screen readers, drawer). In the coefficients view ⊗ℚ (§13.15) a rationalized value
   is a proved value; ⚠ where the value computed from the integral one differs. The bundle's structured form of $\mathbb{Q}^r$
   is `[r, []]`.
-- Ranked below integral values; no Lean statement (skip category `localized`). No data uses it yet: the
-  Asok–Fasel–Hopkins family waits for the literature campaign's reading.
+- Ranked below integral values; no Lean statement (skip category `localized`). Data: Déglise–Fasel–Khan–Jin's rational
+  stems (motivic stable, 2026-12-05); Serre's rational groups on both classical atlases, $\mathbb{Q}$ at $\pi_n(S^n)$ and,
+  for $n$ even, $\pi_{2n-1}(S^n)$, $0$ elsewhere (`serre_rational_*`, 2026-12-06), so the ℚ view has a value in every
+  classical cell and W068 checks every integral value of those atlases against Serre.
+- **Shown in the ℚ view only** (Konrad, 2026-12-06). Outside ⊗ℚ the grid shows no rationalized value: not as a cell's
+  value (the next value that is not rationalized takes its place; with none the cell looks empty), not as a second line.
+  The drawer lists it among all values. A rationalized value does not fill a column either when the build widens a
+  window to its first open column (it would fill every column of the classical atlases); the motivic stable window,
+  which rationalized values had widened to stem 64, keeps 64 as its configured end.
+- **Does not block.** A rationalized value does not count as "a value there" for the rules that fill only empty cells:
+  transport along an isomorphism, ℓ-completion along a map, and direct-sum rules fill a cell whose only value is
+  rationalized (`_rational` in `scripts/atlas/model.py`).
+
+### 13.21 A completed base filled from the integral one (Konrad, 2026-12-06)
+
+Konrad found the 2-primary base of the classical atlases empty below stem 20 ("I thought we could infer values from the
+base spaces easily"): it showed only values a source states 2-primarily, while Toda's tables up to stem 19 are integral.
+He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
+
+- A base whose `localization` is `{kind: completion, at: p}` in an atlas that also has a base without localization (the
+  2-primary base and `integral` of the two classical atlases) shows, in each cell with no value of its own, the
+  $p$-completion of that cell's explicit integral value: computed by the atlas exactly as the ∧ₚ view computes it
+  (§13.15, item 2), drawn as such (formula font, mark ∧ₚ in colour), the drawer naming the integral value and its source.
+  A value of the base's own always wins; W068 already compares it with the integral one.
+- Only in the views ℤ and ∧ₚ (the same $p$); in another coefficients view the base shows only its own values.
+- Display only, like every computed value: no statement, no transport, no Lean. The base stays what its description in `data/atlas.yaml` says (not a
+  specialization of `integral`, no map evaluates there).
+- **Code.** `fillBases` (web/build.mjs) gives the page `fill = {base: [from, p]}`; `cellShows` (web/assets/grid-core.js)
+  decides per cell what the grid shows (§13.20, this section); tests in `web/test/grid.test.mjs`.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

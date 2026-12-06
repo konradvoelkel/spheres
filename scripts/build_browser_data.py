@@ -599,7 +599,8 @@ FIT_MAX = 120
 def open_columns(
     bundle: dict[str, Any], atlas_id: str, coord: str
 ) -> dict[int, bool]:
-    """Column -> whether it has a cell with no candidate at all, for one atlas of a bundle."""
+    """Column -> whether it has a cell with no candidate at all, for one atlas of a bundle. A rationalized
+    value does not count (SPEC §13.20): Serre's rational groups fill every column of the classical atlases."""
     cols: dict[int, bool] = {}
     for a in bundle["atlases"]:
         if a["id"] != atlas_id:
@@ -607,7 +608,11 @@ def open_columns(
         for pg in a["pages"]:
             for c in pg["cells"]:
                 x = c["coords"][coord]
-                cols[x] = cols.get(x, False) or not c["cands"]
+                cols[x] = cols.get(x, False) or not any(
+                    (k.get("localization") or {}).get("kind")
+                    != "rationalization"
+                    for k in c["cands"]
+                )
     return cols
 
 

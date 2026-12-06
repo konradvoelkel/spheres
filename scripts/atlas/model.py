@@ -244,6 +244,11 @@ class Candidate:
         return d
 
 
+def _rational(gv: dict[str, Any]) -> bool:
+    """Whether a picked group value is rationalized (SPEC §13.20)."""
+    return (gv["cand"].localization or {}).get("kind") == "rationalization"
+
+
 def _rank(c: Candidate, b: str) -> tuple[int, int, int, int]:
     """Integral before localized, then by origin, then a proved (or conjectured...) value before
     an announced one of the same origin (SPEC §2.2.1), then the most specific base first."""
@@ -1048,9 +1053,12 @@ class Atlas:
                     table, ed["from"], cell_key(t0, s0), base
                 )
                 dst = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
-                if src and not dst:
+                # a rationalized value does not stand in the way of a value that is not (SPEC §13.20)
+                if src and (not dst or (_rational(dst) and not _rational(src))):
                     gv, to, t, s, bs = src, ed["to"], t1, s1, [tb]
-                elif dst and not src:
+                elif dst and (
+                    not src or (_rational(src) and not _rational(dst))
+                ):
                     gv, to, t, s, bs = dst, ed["from"], t0, s0, [base]
                 else:
                     continue
@@ -1167,7 +1175,8 @@ class Atlas:
         for t, s in self.region(r):
             cells = self.summand_cells(r, t, s)
             for b in sorted(app):
-                if self.group_value(table, r["atlas"], cell_key(t, s), b):
+                there = self.group_value(table, r["atlas"], cell_key(t, s), b)
+                if there and not _rational(there):
                     continue
                 d = self.direct_sum(r, cells, b, table)
                 if d is None:
@@ -1233,7 +1242,8 @@ class Atlas:
                 )
                 if not src or src["cand"].localization:
                     continue  # an ℓ-completion of a localized value: not done here
-                if self.group_value(table, ed["to"], cell_key(t1, s1), tb):
+                there = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
+                if there and not _rational(there):
                     continue
                 term = self.plain_term(str(src["plain"]))
                 if term is None:

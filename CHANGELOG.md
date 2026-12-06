@@ -25,6 +25,15 @@
   is now the cited original of the stems 9–11 (Theorems 1.9, 2.2, 3.16; every cell agrees), and his tables confirm all
   of stems 0–11. The two errata on Dugger–Isaksen's columns 12 and 13 are resolved by the original ($(12,6)$: $2^2$,
   not $2^2\cdot\pi_6$; $(13,6)$: $48=\lambda$, to which $\pi_7$ is added); a new misprint `iriye_1982_theorem_1_9_x`.
+- Konrad: the 2-primary base of the classical atlases was empty below stem 20, though the 2-primary part follows from
+  Toda's integral values. A completed base now shows, where it has no value of its own, the completion of the integral
+  value, marked as computed by the atlas (SPEC §13.21). In the ℚ view a cell with only a 2-complete value showed it
+  muted as "the integral value"; it now shows nothing, and Serre's rational groups (`serre_rational_*`, Serre 1951,
+  Ch. V, Proposition 5) give every classical cell its value there: $\mathbb{Q}$ at $\pi_n(S^n)$ and, for $n$ even,
+  $\pi_{2n-1}(S^n)$, else $0$. The validator now checks every integral value of the classical atlases against Serre
+  (W068): no warning. Rationalized values appear in the grid only in the ℚ view and no longer widen windows (SPEC
+  §13.20): the classical stable window ends at stem 127, not 142 (stems 127–141 held rational values only); the motivic
+  stable window keeps stem 64 as its configured end.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

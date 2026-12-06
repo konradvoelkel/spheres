@@ -1,5 +1,5 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
-import { COEFS, NEEDS_PRIME } from "./coef.js";
+import { COEFS, NEEDS_PRIME, applyCoef } from "./coef.js";
 // `D` describes one atlas page: {bases, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
@@ -135,5 +135,34 @@ export function correspond(cell, variant, st, to, last = null) {
  */
 export function secondValue(variant) {
   if (!variant?.al) return null;
-  return variant.al.find((o) => o.lz && o.lz.m !== variant.lz?.m) || null;
+  // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §13.20)
+  return variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m) || null;
+}
+
+const isRational = (x) => x?.lz?.k === "rationalization";
+
+/**
+ * What a grid cell shows for a state (SPEC §13.15, §13.20, §13.21). Returns {full, v, filled}:
+ *  - full: the cell's variant as variantFor gives it (the drawer lists all its values);
+ *  - v: the value the grid shows, or null. Outside the ℚ view a rationalized value is not shown in the grid: the next
+ *    value that is not rationalized takes its place, and with none the cell looks empty (the drawer still has it);
+ *  - filled: on a base that is the p-completion of another (`fill[base] = [from, p]`, the 2-primary base of the classical
+ *    atlases), a cell with no value of its own shows the p-completion of the integral value on `from`, computed by the
+ *    atlas: {x (the integral value), g (the group, coef.js form), p}. Only in the views ℤ and ∧ₚ for the same p.
+ */
+export function cellShows(cell, st, fill) {
+  const full = variantFor(cell, st);
+  let v = full;
+  if (v && st.coef !== "Q" && isRational(v)) {
+    const rest = (v.al || []).filter((x) => !isRational(x));
+    v = rest.length ? { ...rest[0], al: [v, ...rest.slice(1), ...(v.al || []).filter((x) => isRational(x))], fallback: full.fallback } : null;
+  }
+  const f = fill?.[st.base];
+  if (!v && f && (st.coef === "Z" || (st.coef === "comp" && st.p === f[1]))) {
+    const from = variantFor(cell, { ...st, base: f[0] });
+    const x = from && [from, ...(from.al || [])].find((y) => !y.lz && y.fg);
+    const g = x && applyCoef(x.fg, "comp", f[1], null);
+    if (g) return { full, v: null, filled: { x, g, p: f[1] } };
+  }
+  return { full, v, filled: null };
 }

@@ -150,5 +150,9 @@ export function coefView(v, coef, p, ch) {
     return { kind: "proved", x, computed: g, from: integral, warn };
   }
   if (g) return { kind: "computed", x: integral, g };
-  return { kind: "none", x: integral || v, why: integral ? whyNot(integral.fg, coef, ch) : "no integral value is known here" };
+  if (integral) return { kind: "none", x: integral, why: whyNot(integral.fg, coef, ch) };
+  // No integral value: a value localized otherwise (2-complete, say) is not shown as if it were one; the cell shows
+  // nothing in this view (Konrad, 2026-12-06: a grey (ℤ/2)² under ℚ "doesn't make sense").
+  const loc = all.find((x) => x.lz);
+  return { kind: "none", x: null, why: loc ? `the cell has no integral value, only a ${(loc.lz.w || "localized value").split(/[:,]/)[0]}` : "no integral value is known here" };
 }

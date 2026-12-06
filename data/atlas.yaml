@@ -20,7 +20,7 @@ atlases:
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field, Spec_Z, Spec_Z_p]
-    display: {m_min: -1, m_max: 20, w_min: -5, w_max: 6}
+    display: {m_min: -1, m_max: 64, w_min: -5, w_max: 6}
   - id: eta_periodic
     label: Motivic, η inverted
     kind: eta_periodic
@@ -5934,6 +5934,128 @@ families:
       date: '2026-12-04'
       note: 'the cell π^s_17 (m = 17, j = 0) is left to Toda''s table, where the group is known; the stems m are the atlas''s arithmetic from the degrees |η| = 1, |ν| = 3, |κ| = 14, |κ̄| = 20, |Δ| = 24 in tmf_*; the paper lists the classes x, not the stems'
     added: '2026-12-04'
+  - id: serre_rational_unstable_q
+    atlas: classical_unstable
+    title: 'Rationally, $\pi_i(S^n)$ is $\mathbb{Q}$ for $i=n$ and, for $n$ even, $i=2n-1$ (Serre)'
+    params: [n, k]
+    where: n >= 1 and (k == 0 or (n % 2 == 0 and k == n - 1))
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Q}', plain: Q}
+    statement: >-
+      **Rationalized.** $\pi_n(S^n)\otimes\mathbb{Q}\cong\mathbb{Q}$ for $n\geq1$, and
+      $\pi_{2n-1}(S^n)\otimes\mathbb{Q}\cong\mathbb{Q}$ for $n$ even: Serre's theorem that these are the only infinite
+      homotopy groups of spheres, each $\mathbb{Z}$ plus a finite group.
+    techniques: []
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498)', note: 'π_i(S^n) finite for i > n, except π_{2n−1}(S^n), n even, which is Z plus a finite group'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 3 and its proof (p. 494)', note: 'odd spheres: rationally the higher homotopy vanishes'}
+      - {ref: Serre1951, locator: 'Ch. V, no. 6, Lemma 7 and Corollary 2 (pp. 497–498)', note: 'even spheres: the Stiefel manifold W_{2m−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        As read for the note `serre_finiteness` (page images of pp. 494, 497–498, 2026-12-04; logged in
+        docs/VERIFICATION.md); nothing re-read. Tensoring with $\mathbb{Q}$ (a finite group goes to $0$, $\mathbb{Z}$ to
+        $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: serre_rational_unstable_zero
+    atlas: classical_unstable
+    title: 'Rationally, every other $\pi_i(S^n)$ vanishes (Serre)'
+    params: [n, k]
+    where: n >= 1 and k >= -1 and n + k >= 1 and k != 0 and not (n % 2 == 0 and k == n - 1)
+    target: {n: n}
+    source: {i: n + k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      **Rationalized.** $\pi_i(S^n)\otimes\mathbb{Q}=0$ for $i\geq1$ except $i=n$ and, for $n$ even, $i=2n-1$: below $n$
+      the group is $0$, above it finite (Serre), apart from $\pi_{2n-1}(S^n)$ for $n$ even.
+    techniques: []
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498)', note: 'π_i(S^n) finite for i > n, except π_{2n−1}(S^n), n even, which is Z plus a finite group'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 3 and its proof (p. 494)', note: 'odd spheres: rationally the higher homotopy vanishes'}
+      - {ref: Serre1951, locator: 'Ch. V, no. 6, Lemma 7 and Corollary 2 (pp. 497–498)', note: 'even spheres: the Stiefel manifold W_{2m−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        As read for the note `serre_finiteness` (page images of pp. 494, 497–498, 2026-12-04; logged in
+        docs/VERIFICATION.md); nothing re-read. Tensoring with $\mathbb{Q}$ (a finite group goes to $0$, $\mathbb{Z}$ to
+        $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: serre_rational_stable_q
+    atlas: classical_stable
+    title: 'Rationally, $\pi^s_0$ is $\mathbb{Q}$ (Serre)'
+    params: [k]
+    where: k == 0
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\mathbb{Q}', plain: Q}
+    statement: >-
+      **Rationalized.** $\pi^s_0\otimes\mathbb{Q}\cong\mathbb{Q}$, from $\pi_n(S^n)\cong\mathbb{Z}$.
+    techniques: []
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498)', note: 'π_i(S^n) finite for i > n, except π_{2n−1}(S^n), n even, which is Z plus a finite group'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 3 and its proof (p. 494)', note: 'odd spheres: rationally the higher homotopy vanishes'}
+      - {ref: Serre1951, locator: 'Ch. V, no. 6, Lemma 7 and Corollary 2 (pp. 497–498)', note: 'even spheres: the Stiefel manifold W_{2m−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        As read for the note `serre_finiteness` (page images of pp. 494, 497–498, 2026-12-04; logged in
+        docs/VERIFICATION.md); nothing re-read. Tensoring with $\mathbb{Q}$ (a finite group goes to $0$, $\mathbb{Z}$ to
+        $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: serre_rational_stable_zero
+    atlas: classical_stable
+    title: 'Rationally, the stable stems vanish in nonzero degree (Serre)'
+    params: [k]
+    where: k >= -1 and k != 0
+    source: {k: k}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      **Rationalized.** $\pi^s_k\otimes\mathbb{Q}=0$ for $k\neq0$: the stable stems of positive degree are finite
+      (Serre's theorem in the stable range), those of negative degree vanish.
+    techniques: []
+    citations:
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 5 (p. 498)', note: 'π_i(S^n) finite for i > n, except π_{2n−1}(S^n), n even, which is Z plus a finite group'}
+      - {ref: Serre1951, locator: 'Ch. V, Proposition 3 and its proof (p. 494)', note: 'odd spheres: rationally the higher homotopy vanishes'}
+      - {ref: Serre1951, locator: 'Ch. V, no. 6, Lemma 7 and Corollary 2 (pp. 497–498)', note: 'even spheres: the Stiefel manifold W_{2m−1}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        As read for the note `serre_finiteness` (page images of pp. 494, 497–498, 2026-12-04; logged in
+        docs/VERIFICATION.md); nothing re-read. Tensoring with $\mathbb{Q}$ (a finite group goes to $0$, $\mathbb{Z}$ to
+        $\mathbb{Q}$) and $\pi_i(S^n)=0$ for $i<n$ are the atlas's steps.
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: serre_stem_1
     atlas: classical_unstable
     title: 'The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3'

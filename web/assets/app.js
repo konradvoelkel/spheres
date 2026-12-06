@@ -1,6 +1,6 @@
 // Explorer behaviour. Data comes from <script type="application/json" id="grid-data"> written at
 // build time; every HTML string in it is KaTeX output produced by our own build, never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
@@ -337,16 +337,20 @@ function initGrid(D) {
         const c = at.get(x + "," + y);
         if (!c) { td.className = "empty"; continue; }
         if (c === sel) td.classList.add("selected");
-        const v = variantFor(c, s);
+        const { full, v, filled } = cellShows(c, s, D.fill);
         const gu = opts.guess && c.g && c.g[key];
-        if (gu && (!v || v.st === "open_unknown")) {
+        if (gu && ((!v && !filled) || v?.st === "open_unknown")) {
           td.append(guessCell(c, gu));
           guessed.set(gu[1], (guessed.get(gu[1]) || 0) + 1);
           continue;
         }
+        if (filled) {
+          td.append(filledButton(c, filled, s));
+          continue;
+        }
         if (!v) {
           td.className = "empty";
-          td.append(cellButton(c, null));
+          td.append(cellButton(c, null, s, full));
           continue;
         }
         td.append(cellButton(c, v, s));
@@ -382,18 +386,20 @@ function initGrid(D) {
     return sp;
   }
 
-  function cellButton(c, v, s = st) {
+  function cellButton(c, v, s = st, full = null) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cell";
     if (!v) {
-      // Every cell in the window can be opened, so there is always a place to add what is known.
+      // Every cell in the window can be opened, so there is always a place to add what is known. `full`: a value the
+      // grid does not show here (a rationalized one outside the ℚ view, SPEC §13.20); the drawer lists it.
       const linked = c.links.length > 0;
       btn.classList.add(linked ? "linkonly" : "nothing");
       btn.textContent = linked ? "·" : "";
-      btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here${linked ? "; links to other atlases" : ""}`);
+      const only = full ? `; only a rationalized value, ${full.pl} (the ℚ view shows it)` : "";
+      btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here${only}${linked ? "; links to other atlases" : ""}`);
       if (c === sel) btn.setAttribute("aria-current", "true");
-      btn.addEventListener("click", () => { from = null; openDrawer(c, null); });
+      btn.addEventListener("click", () => { from = null; openDrawer(c, full); });
       return btn;
     }
     btn.dataset.status = v.st;
@@ -439,9 +445,18 @@ function initGrid(D) {
 
   /** A cell in a coefficients view: "proved" (a source states it for this localization), "computed" (by the atlas, from
    *  an explicit integral value) or "none" (the integral value, dimmed: nothing is computed from it). */
-  function coefButton(c, v, s, cv, btn) {
+  function coefButton(c, v, s, cv, btn, filled = null) {
     const mark = coefMark(s.coef, s.p);
     const x = cv.x;
+    if (!x) {
+      // nothing for this view: no integral value to compute from, and none proved for it (SPEC §13.15)
+      btn.classList.add("nothing");
+      btn.dataset.coef = "none";
+      btn.setAttribute("aria-label", `${c.coords}: nothing in this view: ${cv.why}`);
+      if (c === sel) btn.setAttribute("aria-current", "true");
+      btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
+      return btn;
+    }
     btn.dataset.status = x.st;
     btn.dataset.origin = x.o;
     btn.dataset.coef = cv.kind;
@@ -479,8 +494,18 @@ function initGrid(D) {
     btn.append(g);
     btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
-    btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
+    btn.addEventListener("click", () => { from = null; openDrawer(c, filled ? null : v, filled); });
     return btn;
+  }
+
+  /** A cell of a completed base with no value of its own, filled with the completion of the integral value (SPEC §13.21):
+   *  drawn as a computed value of the ∧ₚ view. */
+  function filledButton(c, f, s) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cell";
+    if (!visible(f.x, s)) btn.classList.add("filtered");
+    return coefButton(c, f.x, { ...s, coef: "comp", p: f.p }, { kind: "computed", x: f.x, g: f.g }, btn, f);
   }
 
   /** The coefficients view in the drawer: what the cell shows there and why (SPEC §13.15). */
@@ -501,7 +526,7 @@ function initGrid(D) {
     }
     if (cv.warn) row("Warning", "The proved value differs from the integral value localized (as W068 would say). One of them is wrong, or the localizations are not the same.");
     if (cv.kind === "none") {
-      row("Not computed", `${cv.why}. The cell shows the integral value.`);
+      row("Not computed", `${cv.why}. ${cv.x ? "The cell shows the integral value." : "The cell shows nothing in this view."}`);
       if (st.coef === "comp") row("Note", `Completing the sphere and completing this group may differ: π_n of the ${st.p}-completion sits between Ext(ℤ/${st.p}^∞, π_n) and Hom(ℤ/${st.p}^∞, π_{n−1}) (Ext and lim¹ terms), which is π_n ⊗ ℤ_${st.p} only for finitely generated groups.`);
     }
   }
@@ -512,13 +537,13 @@ function initGrid(D) {
     const c = D.cells.find((x) => x.id === m[2]);
     if (!c) return;
     from = m[3] ? { atlas: m[3], id: m[4] } : null;
-    if (m[1] === "cell") openDrawer(c, variantFor(c, st));
+    if (m[1] === "cell") { const cs = cellShows(c, st, D.fill); openDrawer(c, cs.full, cs.v || cs.full ? null : cs.filled); }
     else { drawer.hidden = true; select(c, false); }
     // bring the outlined cell into view (the grid scrolls sideways on narrow screens)
     table.querySelector("td.selected")?.scrollIntoView({ block: "nearest", inline: "center" });
   }
 
-  function openDrawer(c, v) {
+  function openDrawer(c, v, filled = null) {
     if (copyLink) copyLink.textContent = "Copy link";
     drawer.hidden = false;      // before select(): the atlas buttons then carry the open drawer along
     select(c, true);
@@ -552,6 +577,12 @@ function initGrid(D) {
         const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
         row("Known", parts.join("; ") + (note ? ` — ${note}` : ""), true);
       }
+    } else if (filled) {
+      row("Value", `nothing recorded on this base (${D.baseLabels[st.base]})`);
+      const x = filled.x;
+      row("Computed by the atlas", `${groupHtml(filled.g)} — the ${filled.p}-completion of the integral value ${D.html[x.h]} ` +
+        `(${esc(STATUS_LABEL[x.st])}; ${esc(`${ORIGIN[x.o]}: ${D.items[x.i]?.title || x.i}`)})`, true);
+      row("Note", `For a finitely generated group this is its ${filled.p}-primary part (a ℤ becomes ℤ_${filled.p}). It is the group of the ${filled.p}-completed sphere when the group one degree lower is finitely generated too, as it is for spheres; the integral base has the source.`);
     } else {
       row("Value", "nothing catalogued in this atlas yet");
     }

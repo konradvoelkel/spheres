@@ -72,7 +72,9 @@ test("a cell in a coefficients view: proved, computed, none, and the warning", (
   assert.match(n.why, /not a finitely generated group given explicitly/);
   // only a localized value, of another kind: nothing integral to compute from
   const only = { h: 3, pl: "Z/8", st: "proved", lz: TWO, fg: [0, [8]] };
-  assert.equal(coefView(only, "Q", 2, null).kind, "none");
+  const none = coefView(only, "Q", 2, null);
+  assert.deepEqual([none.kind, none.x], ["none", null]);             // not shown as if it were the integral value
+  assert.match(none.why, /no integral value/);
   assert.equal(coefView(only, "comp", 2, null).kind, "proved");
   // a 2-complete ℤ₂ against the integral ℤ
   const z = { h: 0, pl: "Z", st: "proved", fg: [1, []], al: [{ h: 1, lz: TWO, fg: [0, [], [2]] }] };
