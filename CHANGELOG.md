@@ -11,8 +11,9 @@
 - Faster checks: `check.sh` and CI build the site without the compressed siblings (`PRECOMPRESS=0`), `check.sh`
   runs `npm ci` only when the lockfile changed, CI caches npm; deploy builds compress in parallel. `deploy.sh`
   refuses a tree not built from HEAD with a clean tree; `deploy-app.sh` refuses uncommitted or unpushed code.
-- One roadmap (Konrad): `DEVELOPMENT_PLAN.md` §2 orders the work as M10–M12 (going public, write path off), M13
-  (submissions) and M14 (data); `TODO.md` is sorted under these milestones.
+- One roadmap (Konrad): `DEVELOPMENT_PLAN.md` §2 orders the work as M10 (the site ready to show), M11 (the
+  repository ready to publish), M12 (submissions, live on the staging site), M13 (public, `v1.0.0` with a DOI) and
+  M14 (data); `TODO.md` is sorted under these milestones.
 - Documentation refreshed: a README; `STATUS.md` with numbers generated from the data (`scripts/status_numbers.py`,
   checked by a test); SPEC v0.3 without the stale v0.2 passages; the about, Impressum and privacy pages describe the
   write path only where it runs; the conventions page has a legend of the grid marks, the coefficients view, the

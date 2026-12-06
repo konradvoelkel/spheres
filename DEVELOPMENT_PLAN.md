@@ -27,9 +27,10 @@ order of work.
 | 2026-12-04 | Claude drafts use `claude-opus-5-5` with server-side `fallbacks: "default"`, `web_fetch`/`web_search`; the publisher is the docroot's only writer, Konrad's deploy becomes a rebuild request | implementation |
 | 2026-12-04 | Python code quality as in the EiPy notes: ruff (E, F, I, UP, B; line length 80), mypy `strict`, both in `check.sh` and CI; `.python-version` | Konrad |
 | 2026-12-04 | Design by contract and Lean extraction (SPEC §15): values as terms, a typed domain, `deal` contracts on the pure core, Lean statements for every item and atlas, derivations as Lean certificates; in the order M5–M9 | Konrad |
-| 2026-12-06 | Order of work: going public first (M10–M12, write path off), then the submissions feature (M13), then back to the data (M14) | Konrad |
+| 2026-12-06 | Order of work: the site and the repository ready (M10, M11), then the submissions feature (M12), then public with a DOI (M13), then back to the data (M14); no DOI before the submissions are built | Konrad |
 | 2026-12-06 | Lean: PaperLib is referenced (efforts `paperlib_*`) and single definitions may be mirrored after reading; no dependency, no test build | Konrad |
 | 2026-12-06 | Aim for a public repository and a Zenodo DOI per release | Konrad |
+| 2026-12-06 | Lean library and namespace `AtlasOfSpheres` (was `MotivicAtlas`, after the old repository) | Konrad |
 
 ## 2. Milestones
 
@@ -53,7 +54,8 @@ Done when a homotopy theorist can land on any page, understand what it says and 
    atlas page. Target: no HTML page above 2 MB.
 2. **The shipped build is tested.** The end-to-end smoke runs on the `SPHERES_WRITE=0` tree too, as deployed.
 3. **The site explains itself.** Console labels in words (or with a tooltip that links to the legend on
-   `/conventions/`); an index of the source tables; a "what's new" page from the CHANGELOG.
+   `/conventions/`); an index of the source tables; a "what's new" page, one entry per release, the first the
+   initial release (not yet made); every page shows its version.
 4. **Nothing misleading on a cell.** The image of J's family shows "open" on cells whose group is known
    (the status belongs to the group, not to the summand); fix the label.
 5. **Expert review, a first round (Konrad).** The seed items in `TODO.md` and a sample (one table per atlas,
@@ -68,24 +70,14 @@ Done when nothing in the repository or its history should stay private, and the 
    server repo; local paths (home directory, library, external disk) leave CLAUDE.md, SPEC, the runbook,
    the skill, the deploy scripts and `docs/VERIFICATION.md` (a library copy is named by title and SHA-256).
 3. **History (Konrad decides):** rewrite it to drop those paths and notes, or publish it as it is.
-4. **Names that are hard to change once cited (Konrad decides):** the Lean library and namespace
-   `MotivicAtlas` (named after the old repository), together with the schema's file pattern; the server
-   patch's repository remote still says `motivic-sphere-atlas`.
+4. **Names that are hard to change once cited:** the Lean library and namespace are `AtlasOfSpheres`
+   (renamed 2026-12-06); the GitHub repository becomes `spheres`, and the server patch's repository remote
+   follows it (server repo).
 5. **Release metadata.** `CITATION.cff`; `.zenodo.json` (a dataset, CC BY 4.0 for the data, MIT for the code
    named in the description); third-party notices (KaTeX and its fonts; the licences of the locked
    dependencies); versions as tags `vMAJOR.MINOR.PATCH`, the site shows tag and commit.
 
-### M12 — Public
-
-Done when the site is indexed, the repository is public and the first release has a DOI.
-
-1. Repository public on GitHub (Konrad).
-2. Zenodo linked to the repository (Konrad's Zenodo account).
-3. Tag `v1.0.0`: Zenodo mints the DOI; it goes into README, `CITATION.cff` and the about page.
-4. The site built with `STAGING=0`, `spheres_noindex: false` in the server inventory, deployed (Konrad's word).
-5. Announcement (Konrad: where and when).
-
-### M13 — Submissions (the write path, SPEC §14)
+### M12 — Submissions (the write path, SPEC §14)
 
 Done when readers can vote on statements and suggest information, a moderator can accept it, and an
 accepted suggestion reaches the site without Konrad's hands on a terminal.
@@ -95,10 +87,20 @@ accepted suggestion reaches the site without Konrad's hands on a terminal.
    suggestions), what the counts show and where, whether votes rank anything (open cells, the review
    queue), and the abuse limits.
 2. **Build** what the design changes, with tests, on the hardened write path (2026-12-06).
-3. **Go live** in the order of the `TODO.md` item (privacy text, vault, server patch 0003, `deploy-app.sh`,
-   `DEPLOY_MODE=rebuild`, one real draft, the live smoke), each on Konrad's word; the decisions on the
-   database backup and on splitting the build from the deploy key come first.
-4. A release `v1.1.0`, so Zenodo has the version with the write path.
+3. **Go live** on the staging site (`noindex`), in the order of the `TODO.md` item (privacy text, vault,
+   server patch 0003, `deploy-app.sh`, `DEPLOY_MODE=rebuild`, one real draft, the live smoke), each on Konrad's word; the decisions on the
+   database backup and on splitting the build from the deploy key come first. The first public release
+   (M13) then has the write path.
+
+### M13 — Public
+
+Done when the site is indexed, the repository is public and the first release has a DOI. Not before M12.
+
+1. Repository public on GitHub (Konrad).
+2. Zenodo linked to the repository (Konrad's Zenodo account).
+3. Tag `v1.0.0`, the first release, with the write path: Zenodo mints the DOI; it goes into README, `CITATION.cff` and the about page.
+4. The site built with `STAGING=0`, `spheres_noindex: false` in the server inventory, deployed (Konrad's word).
+5. Announcement (Konrad: where and when).
 
 ### M14 — Back to the data
 

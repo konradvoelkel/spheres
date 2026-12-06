@@ -1,7 +1,8 @@
 # TODO
 
 Open tasks only. Finished work goes to `CHANGELOG.md`. The order of work is `DEVELOPMENT_PLAN.md` §2:
-M10–M12 (going public), M13 (submissions), M14 (data); the sections below follow it.
+M10 (the site), M11 (the repository), M12 (submissions), M13 (public, DOI), M14 (data); the sections below
+follow it.
 
 ## M10 — Ready to show
 
@@ -25,27 +26,26 @@ M10–M12 (going public), M13 (submissions), M14 (data); the sections below foll
   (home directory, library, external disk) out of CLAUDE.md, SPEC, `research/literature/README.md`, the
   literature skill, `site/deploy*.sh` and `docs/VERIFICATION.md` (a library copy by title and SHA-256).
 - [ ] Konrad decides: rewrite the history to drop those paths and notes, or publish it as it is.
-- [ ] Konrad decides: rename the Lean library and namespace `MotivicAtlas` (with the schema's file pattern)
-  before anyone cites declaration names; the server patch 0003 still pushes to `motivic-sphere-atlas.git`.
+- [ ] GitHub repository `motivic-sphere-atlas` → `spheres` (Konrad), then the server patch 0003's remote (server repo).
 - [ ] Release metadata: `CITATION.cff`, `.zenodo.json` (dataset; CC BY 4.0 data, MIT code), third-party notices
   (KaTeX and its fonts, the locked dependencies), tags `vMAJOR.MINOR.PATCH` with the tag shown on the site.
 
-## M12 — Public
-
-- [ ] Leave staging after M11: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
-- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
-  README, `CITATION.cff` and the about page.
-- [ ] Konrad: the announcement (where, when).
-
-## M13 — Submissions
+## M12 — Submissions
 
 - [ ] Design pass with Konrad: what the "upvote/downvote" idea adds to the ✓/⚑ votes (what is voted on, what the
   counts show and where, whether votes rank open cells or the review queue, abuse limits); then build it, with tests.
 - [ ] Decide: `spheres.db` in a backup or not (votes and pending submissions exist only there; a backup would keep e-mail addresses longer than the six months the privacy notice promises).
 - [ ] Decide: split the site build out of the unit that holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a change in `service/publish.py` and the role.
-- [ ] Write path go-live (SPEC §14; server TODO B57), in this order, each on Konrad's word: review the new privacy text and Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording); vault entries `spheres_mod_hash` and `spheres_anthropic_key`, `spheres_write: true`, `make site TAGS=spheres,web,restic`, the GitHub deploy key (steps 3–4 in `docs/server/README.md`); `site/deploy-app.sh` (dry run first); `DEPLOY_MODE=rebuild` in `site/deploy.local.env` and a rebuild request; one real "Draft with Claude" on a test submission (costs up to $1.50) and a check of `/mod/ledger`; then the Playwright smoke against the live origin, plus a manual submit and vote there.
+- [ ] Write path go-live on the staging site (SPEC §14; server TODO B57), in this order, each on Konrad's word: review the new privacy text and Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording); vault entries `spheres_mod_hash` and `spheres_anthropic_key`, `spheres_write: true`, `make site TAGS=spheres,web,restic`, the GitHub deploy key (steps 3–4 in `docs/server/README.md`); `site/deploy-app.sh` (dry run first); `DEPLOY_MODE=rebuild` in `site/deploy.local.env` and a rebuild request; one real "Draft with Claude" on a test submission (costs up to $1.50) and a check of `/mod/ledger`; then the Playwright smoke against the live origin, plus a manual submit and vote there.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
+
+## M13 — Public (after M12)
+
+- [ ] Leave staging after M12: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
+- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
+  README, `CITATION.cff` and the about page.
+- [ ] Konrad: the announcement (where, when).
 
 ## M14 — Data, and the rest
 

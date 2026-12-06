@@ -15,3 +15,6 @@ lean/AtlasAudit.lean
 research/literature/*
 !research/literature/README.md
 !research/literature/seeds.example.yaml
+
+# Questions for Konrad: local working document.
+/QUESTIONS-FOR-KONRAD.md
