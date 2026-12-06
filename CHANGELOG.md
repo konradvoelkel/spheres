@@ -63,6 +63,9 @@
 - Toda, *Generalized Whitehead products and homotopy groups of spheres* (1952): Appendix 2 cited on `toda_unstable_table`
   for stems 2–5 (all agree), and a misprint erratum (`toda_1952_pi_6_s_2`): e) prints $\pi_6(S^2)=Z_2$ where its own d)
   gives $\mathbb{Z}/12$.
+- Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes* (arXiv v2): over $\mathbb{C}$ at odd $\ell$,
+  $\tau$ is an isomorphism on the $\ell$-completed stems for $w\leq\frac12s+1$ (Proposition 5.9), Gheorghe–Isaksen's region at
+  $\ell=2$; map rules `stahn_tau_local_betti_3`, `_5`, `_7` (complex realization an isomorphism there after $\ell$-completion).
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 

@@ -2988,6 +2988,17 @@ references:
       $S^n$ with $r$ coordinates negated, fixed set $S^{n-r}$, the atlas's $S^{n,r}$; $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ is the
       atlas's $\pi^{C_2}_{s,w}$ with $s=n$, $w=k$, as in Bredon 1967. A stable class of $f\colon S^{r+k+j}(r)\to S^{t+k}(t)$
       lies in $\pi^{C_2}_{s,w}$ with $s=d=r+j-t$, $w=r-t$, so $s-w=j$.
+  - id: Stahn2016
+    type: preprint
+    authors: [Sven-Torben Stahn]
+    title: The motivic Adams and Adams–Novikov spectral sequences at odd primes
+    year: 2016
+    arxiv: '1606.06085'
+    note: >-
+      Read as arXiv v2 (22 Jan 2021); page numbers are those of that version. No journal reference on arXiv. $S^{p,q}$ is the
+      atlas's (Definition 2.1, p. 2), and $\pi_{s',u}$ is the atlas's $\pi_{s,w}$ with $s=s'$, $w=u$; $S^\wedge_l$ is the Bousfield
+      localization at the mod-$l$ Moore spectrum, the $l$-completion (§3, p. 6). Over $\mathbb{C}$ and $\mathbb{R}$ at an
+      odd prime the classical Adams–Novikov spectral sequence determines the motivic one (Propositions 5.6, 5.7).
   - id: GheorgheIsaksen2016
     type: article
     authors: [Bogdan Gheorghe, Daniel C. Isaksen]
@@ -4387,6 +4398,120 @@ map_rules:
         $\tau\colon S^{0,-1}\to S^{0,0}$ as there), so the lemma is the case $w\leq0$, every $s$.
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
+  - id: stahn_tau_local_betti_3
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 3-completion (Stahn)
+    map: complex_stable
+    where: (s > 0 and 2*w <= s + 2) or (s == 0 and w <= 0)
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
+      $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
+      groups of weight $0$ are the completed classical stems (Levine), the groups in this region are the $\ell$-completed
+      classical stems, and Betti realization is the isomorphism. This rule is the case $\ell=3$. The region is
+      Gheorghe–Isaksen's at $\ell=2$ (`gheorghe_isaksen_tau_local_betti`). The proposition holds for every odd $\ell$; the
+      atlas enters $\ell=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Over $\mathbb{C}$ the $E_2$-page of the $\ell$-completed motivic Adams–Novikov spectral sequence is the classical one
+      tensored with $\mathbb{Z}_\ell[\tau]$, a class of classical degree $(s,t)$ in weight $t/2$. $\tau$-primary torsion
+      arises only from classical differentials (Proposition 5.6); with sparseness the lowest weight where it can occur in
+      stem $s'$ is $\frac12s'+2$, from a differential with source on the 1-line. Below that weight $\tau$ is an isomorphism
+      down to weight $0$.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: complex_realization, role: contributory}
+    citations:
+      - {ref: Stahn2016, locator: 'Proposition 5.9 and its proof (v2, p. 17)', note: 'k = C, l ≠ 2: τ on π_{s′,u}(S^∧_l) iso if u ≤ s′/2 + 1 and s′ > 0, or s′ = 0 and u ≤ 0; weight 0 is classical by [Lev]'}
+      - {ref: Stahn2016, locator: 'Proposition 5.6 (v2, p. 16)', note: 'the E_r-page: classical E_r ⊗ Z_l[τ] in weight t/2, plus τ-primary torsion from classical differentials d_r′, r′ = nq + 1'}
+      - {ref: Stahn2016, locator: '§3, first paragraph (v2, p. 6)', note: 'S^∧_l is the Bousfield localization at S/l; the MANSS converges to it'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1606.06085v2, pp. 16–17; §3 (p. 6) and Definition 2.1 for the conventions in the text layer, which is clean there. The
+        paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
+        atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
+        $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    added: '2026-12-06'
+    localization: {kind: completion, at: 3}
+  - id: stahn_tau_local_betti_5
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 5-completion (Stahn)
+    map: complex_stable
+    where: (s > 0 and 2*w <= s + 2) or (s == 0 and w <= 0)
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
+      $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
+      groups of weight $0$ are the completed classical stems (Levine), the groups in this region are the $\ell$-completed
+      classical stems, and Betti realization is the isomorphism. This rule is the case $\ell=5$. The region is
+      Gheorghe–Isaksen's at $\ell=2$ (`gheorghe_isaksen_tau_local_betti`). The proposition holds for every odd $\ell$; the
+      atlas enters $\ell=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Over $\mathbb{C}$ the $E_2$-page of the $\ell$-completed motivic Adams–Novikov spectral sequence is the classical one
+      tensored with $\mathbb{Z}_\ell[\tau]$, a class of classical degree $(s,t)$ in weight $t/2$. $\tau$-primary torsion
+      arises only from classical differentials (Proposition 5.6); with sparseness the lowest weight where it can occur in
+      stem $s'$ is $\frac12s'+2$, from a differential with source on the 1-line. Below that weight $\tau$ is an isomorphism
+      down to weight $0$.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: complex_realization, role: contributory}
+    citations:
+      - {ref: Stahn2016, locator: 'Proposition 5.9 and its proof (v2, p. 17)', note: 'k = C, l ≠ 2: τ on π_{s′,u}(S^∧_l) iso if u ≤ s′/2 + 1 and s′ > 0, or s′ = 0 and u ≤ 0; weight 0 is classical by [Lev]'}
+      - {ref: Stahn2016, locator: 'Proposition 5.6 (v2, p. 16)', note: 'the E_r-page: classical E_r ⊗ Z_l[τ] in weight t/2, plus τ-primary torsion from classical differentials d_r′, r′ = nq + 1'}
+      - {ref: Stahn2016, locator: '§3, first paragraph (v2, p. 6)', note: 'S^∧_l is the Bousfield localization at S/l; the MANSS converges to it'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1606.06085v2, pp. 16–17; §3 (p. 6) and Definition 2.1 for the conventions in the text layer, which is clean there. The
+        paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
+        atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
+        $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    added: '2026-12-06'
+    localization: {kind: completion, at: 5}
+  - id: stahn_tau_local_betti_7
+    title: Complex realization is an isomorphism in the $\tau$-local region over $\mathbb{C}$, after 7-completion (Stahn)
+    map: complex_stable
+    where: (s > 0 and 2*w <= s + 2) or (s == 0 and w <= 0)
+    property: iso
+    base: {id: C}
+    status: proved
+    statement: >-
+      For an odd prime $\ell$ and the $\ell$-completed motivic sphere over $\mathbb{C}$, multiplication by $\tau$,
+      $\pi_{s,w}\to\pi_{s,w-1}$, is an isomorphism if $s>0$ and $w\leq\frac12s+1$, or if $s=0$ and $w\leq0$; since the
+      groups of weight $0$ are the completed classical stems (Levine), the groups in this region are the $\ell$-completed
+      classical stems, and Betti realization is the isomorphism. This rule is the case $\ell=7$. The region is
+      Gheorghe–Isaksen's at $\ell=2$ (`gheorghe_isaksen_tau_local_betti`). The proposition holds for every odd $\ell$; the
+      atlas enters $\ell=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Over $\mathbb{C}$ the $E_2$-page of the $\ell$-completed motivic Adams–Novikov spectral sequence is the classical one
+      tensored with $\mathbb{Z}_\ell[\tau]$, a class of classical degree $(s,t)$ in weight $t/2$. $\tau$-primary torsion
+      arises only from classical differentials (Proposition 5.6); with sparseness the lowest weight where it can occur in
+      stem $s'$ is $\frac12s'+2$, from a differential with source on the 1-line. Below that weight $\tau$ is an isomorphism
+      down to weight $0$.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: complex_realization, role: contributory}
+    citations:
+      - {ref: Stahn2016, locator: 'Proposition 5.9 and its proof (v2, p. 17)', note: 'k = C, l ≠ 2: τ on π_{s′,u}(S^∧_l) iso if u ≤ s′/2 + 1 and s′ > 0, or s′ = 0 and u ≤ 0; weight 0 is classical by [Lev]'}
+      - {ref: Stahn2016, locator: 'Proposition 5.6 (v2, p. 16)', note: 'the E_r-page: classical E_r ⊗ Z_l[τ] in weight t/2, plus τ-primary torsion from classical differentials d_r′, r′ = nq + 1'}
+      - {ref: Stahn2016, locator: '§3, first paragraph (v2, p. 6)', note: 'S^∧_l is the Bousfield localization at S/l; the MANSS converges to it'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1606.06085v2, pp. 16–17; §3 (p. 6) and Definition 2.1 for the conventions in the text layer, which is clean there. The
+        paper says the weight-0 groups "determine" those in the region; that the isomorphism is Betti realization is the
+        atlas's reading, as for Gheorghe–Isaksen (realization induces $\tau$-localization, and the region is closed under
+        $w\mapsto w-1$). The cases $\ell=3,5,7$ are the atlas's choice of primes.
+    added: '2026-12-06'
+    localization: {kind: completion, at: 7}
   - id: gheorghe_isaksen_eta_local
     title: Inverting $\eta$ changes nothing above the line $w=\frac35s+1$ over $\mathbb{C}$, after 2-completion
     map: eta_periodization

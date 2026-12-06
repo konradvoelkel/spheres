@@ -2796,3 +2796,21 @@ Comparison: the 22 cells of `toda_unstable_table` in stems 2–5 with $n\leq8$ t
 $\pi_6(S^2)$, where d) on the same page ($\pi_6(S^3)=Z_{12}=\{\alpha_3\}$) and the isomorphism $\eta_{2*}$ give
 $\mathbb{Z}/12$. Theorem iv) leaves stem 6 open between $Z_2$ and $Z_2+Z_2$; it does not conflict with the atlas's
 $\mathbb{Z}/2$ and is not entered.
+
+## Log, 2026-12-06 (Claude, motivic stable: Stahn 2016, verifier of the literature campaign)
+
+Read S.-T. Stahn, *The motivic Adams and Adams–Novikov spectral sequences at odd primes*, arXiv 1606.06085v2 (22 Jan 2021),
+on page images of pp. 16–17 (Propositions 5.6–5.9); Definition 2.1 (p. 2) and §3 (p. 6) for the conventions, in the text
+layer, which is clean there. $S^{p,q}=(S^{1,0})^{\wedge(p-q)}\wedge(S^{1,1})^{\wedge q}$ is the atlas's sphere, so $\pi_{s',u}$
+is the atlas's $\pi_{s,w}$; $S^\wedge_l$ is the Bousfield localization at $S/l$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Stahn, arXiv v2 | Proposition 5.9 and its proof (p. 17) | over $\mathbb{C}$, $l$ odd: $\tau$ on $\pi_{s',u}(S^\wedge_l)$ is an isomorphism for $u\leq\frac{s'}2+1$, $s'>0$, or $s'=0$, $u\leq0$; weight 0 is classical by Levine | map rules `stahn_tau_local_betti_3`, `_5`, `_7` |
+| Stahn, arXiv v2 | Proposition 5.6 (p. 16) | the $E_r$-page is the classical $E_r\otimes\mathbb{Z}_l[\tau]$ in weight $t/2$ plus $\tau$-primary torsion from classical differentials | the rules' sketch |
+| Stahn, arXiv v2 | Proposition 5.8 (p. 17) | $\pi_{s',u}(S^\wedge_l)=0$ for $u>s'$ | not entered (Morel's vanishing holds integrally) |
+
+Comparison: the region is exactly Gheorghe–Isaksen's at 2 (`gheorghe_isaksen_tau_local_betti`, Theorem 4.5 there). That
+the isomorphism is Betti realization is the atlas's reading, as there. Not entered: the real case (Proposition 5.7, $\theta$
+in place of $\tau$), Example 5.11 (an $E_\infty$ class, not a group), and the end of §5.3 over $\mathbb{R}$, where the printed
+weight of $\alpha_1$ ("$\pi_{2l-3,2}$") fits only $l=3$; that point is left for Konrad.
