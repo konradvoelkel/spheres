@@ -3237,7 +3237,9 @@ rules:
     statement: >-
       For a nonreal field of characteristic $0$, $\pi_{s,w}(\mathbb{1})=0$ whenever the Milnor–Witt stem $m=s-w>0$ is
       $\equiv1$ or $2\pmod4$ and $2w>\max\{3m+5,4m\}$. The same holds over a perfect nonreal field of finite cohomological
-      dimension and characteristic $q>2$ after inverting $q$ (not recorded as a cell value here).
+      dimension and characteristic $q>2$ after inverting $q$ (not recorded as a cell value here). For an odd prime
+      $p\neq q$ the $p$-localized sheaves $\pi_{s,w}(\mathbb{1}_{(p)})$ vanish in a wider range, $m\geq0$ and $(p-2)w>(p-1)m$,
+      on the same fields (Theorems 1.2 and 1.4); the atlas has no $p$-local marker, so that range is not entered as cells.
     sketch: >-
       Slice spectral sequence for the $\eta$-complete sphere (Theorem 1.1), which is the sphere itself over perfect fields
       of finite cohomological dimension (Theorem 1.3); base change reaches nonreal fields of characteristic $0$ of
@@ -3246,7 +3248,14 @@ rules:
     citations:
       - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.4 (v1, p. 3)', note: 'in the range of Theorem 1.1'}
       - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.1 (v1, p. 2)', note: 'the range: m > 0, m ≡ 1 or 2 (mod 4), 2n > max{3m+5, 4m}'}
-    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04'}
+      - {ref: OrmsbyRondigsOstvaer2017, locator: 'Theorem 1.2 (v1, p. 2); Theorem 1.4, last sentence (v1, p. 3)', note: 'p odd, p ≠ q: the η-completion of 1_(p) vanishes for m < 0 or m ≥ 0 and (p − 2)n > (p − 1)m; for nonreal F so does 1_(p)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-04'
+      note: >-
+        On 2026-12-06 Theorems 1.2 and 1.4 re-read on the page images of arXiv 1704.04744v1, pp. 2–3, for the $p$-local
+        sentence of the statement; $n$ is the weight $w$ (reference note).
     added: '2026-12-04'
   - id: oro_vanishing_real
     atlas: motivic_stable

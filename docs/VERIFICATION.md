@@ -2828,3 +2828,16 @@ of p. 3. Their $\pi_{t,w}$ is the atlas's $\pi_{s,w}$ ($t=s$), so $\pi_{n+1,n}$ 
 The family's value keeps $f_0\mathbf{KQ}$ from the 2019 paper; whether $\pi_{n+1,n}f_0\mathbf{KQ}$ and $\pi_{n+1,n}\mathbf{kq}$
 agree for every $n$ was not checked, so the value is not rewritten. RSØ 2024 calls its theorem a refinement of
 "[RSØ19, Theorem 5.6]", while the family cites Theorem 5.5 of RSØ 2019: the version behind that locator was not re-checked.
+
+## Log, 2026-12-06 (Claude, motivic stable: Ormsby–Röndigs–Østvær 2017, Theorems 1.2 and 1.4, verifier of the literature campaign)
+
+Re-read Ormsby–Röndigs–Østvær, *Vanishing in stable motivic homotopy sheaves*, arXiv 1704.04744v1, on page images of pp. 2–3.
+$\pi_{m+n\alpha}$ is the atlas's $\pi_{m+n,n}$ (reference note), so $n$ is the weight $w$ and $m$ the Milnor–Witt stem.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| ORØ, arXiv v1 | Theorem 1.2 (p. 2) | $p$ odd, $p\neq\operatorname{char}F$: the $\eta$-completion of $\mathbb{1}_{(p)}$ has $\pi_{m+n\alpha}=0$ for $m<0$, or $m\geq0$ and $(p-2)n>(p-1)m$ | rule `oro_vanishing_nonreal` (statement, citation) |
+| ORØ, arXiv v1 | Theorem 1.4, last sentence (p. 3) | for nonreal $F$ (perfect of finite cohomological dimension if $q>2$), $\pi_{m+n\alpha}\mathbb{1}_{(p)}$ vanishes in that range | the same |
+
+The atlas's localizations are completion, rationalization and inversion of the characteristic; $p$-localization is none of
+them, so the range is stated, not entered. Theorem 1.5 (formally real fields, $p$-local part) is not taken up.
