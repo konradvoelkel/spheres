@@ -1238,8 +1238,10 @@ references:
     venue: Annals of Mathematics Studies, Princeton University Press
     volume: '49'
     note: >-
-      Read as a scan of the reprint (ISBN 9781400882625); page numbers are the printed ones. Chapter XIV
-      (pp. 186–189) tabulates $\pi_{n+k}(S^n)$ for $k\leq19$ and the stable groups $G_k$ with generators.
+      Read as a scan of the reprint (ISBN 9781400882625; Konrad's file, sha256 5d45d036e7f1); page numbers are the printed
+      ones. Chapter XIV (pp. 186–189) tabulates $\pi_{n+k}(S^n)$ for $k\leq19$ and the stable groups $G_k$ with generators.
+      By the Contents and the Introduction (pp. 3–4), the 2-primary components are computed in Chapters IV–VII ($k\leq13$),
+      X ($k=14,15$) and XII ($16\leq k\leq19$), the odd components in Chapter XIII; those chapters were not read.
   - id: Baez2008Numbers
     type: misc
     authors: [John C. Baez]
@@ -7728,8 +7730,9 @@ tables:
       $\pi_i(S^n)$ for $1\leq n\leq8$, $i\leq12$, as tabulated by Hatcher from Toda's *Composition Methods* (1962). Hatcher writes $\mathbb{Z}_n$ for the cyclic group of order $n$; the atlas writes $\mathbb{Z}/n$.
     techniques: []
     citations:
-      - {ref: Hatcher2002, locator: '§4.1, table on p. 339', note: 'extracted from [Toda 1962]'}
-      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
+      - {ref: Hatcher2002, locator: '§4.1, table on p. 339', role: transcribed_from, note: 'extracted from [Toda 1962]'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', role: original, note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
+      - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
       - {ref: Toda1952, locator: 'Appendix 2, c)–f) (p. 81)', note: 'π_{n+k}(S^n) for k = 2, …, 5, n ≤ 7 and the stable rows; read, they agree, except π_6(S^2), printed Z_2 (erratum toda_1952_pi_6_s_2)'}
       - {ref: Serre1951, locator: 'Ch. V, Proposition 4 and the Example after it (pp. 496–497)', note: 'the 3-part of π_6(S^3) is nonzero (π_6(S^3) ⊗ F_3 = F_3), the first odd torsion; known to Steenrod, unpublished; read'}
       - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 (p. 284)', note: 'π_{n+1}(S^n) ≅ π_{n+2}(S^n) ≅ Z/2 for n ≥ 3, and π_6(S^3) of order 12 (cyclicity left open there, Remark 3, p. 285); read, they agree'}
@@ -7836,9 +7839,10 @@ tables:
       columns, $\pi_{n+k}(S^n)$ is the stable group by Freudenthal.
     techniques: []
     citations:
-      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', note: 'k ≤ 10, n = 2..11; notation explained on the same page'}
-      - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187', note: 'k = 11..19, n = 2..11'}
-      - {ref: Toda1962, locator: 'Ch. XIV, Table III, p. 188', note: 'k = 11..19, n = 12..20'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', role: transcribed_from, note: 'k ≤ 10, n = 2..11; notation explained on the same page'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table II, p. 187', role: transcribed_from, note: 'k = 11..19, n = 2..11'}
+      - {ref: Toda1962, locator: 'Ch. XIV, Table III, p. 188', role: transcribed_from, note: 'k = 11..19, n = 12..20'}
+      - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'each row read on the scanned page images (pp. 186–188) and re-read once before entry; index translation i = n + k'}
     added: '2026-12-04'
     cells:
@@ -8075,8 +8079,9 @@ tables:
     statement: $\pi^s_k$ for $k\leq19$, as tabulated by Hatcher from Toda (1962).
     techniques: []
     citations:
-      - {ref: Hatcher2002, locator: '§4.2, table on p. 384', note: 'taken from [Toda 1962]'}
-      - {ref: Toda1962, locator: 'Ch. XIV, table of $G_k$ with generators, p. 189', note: 'the original source; Toda lists $G_k$ for $k\neq4,5,12$ as sums of cyclic groups of prime-power order; $G_4=G_5=G_{12}=0$ from the column $n>k+1$ of Tables I and III, pp. 186, 188'}
+      - {ref: Hatcher2002, locator: '§4.2, table on p. 384', role: transcribed_from, note: 'taken from [Toda 1962]'}
+      - {ref: Toda1962, locator: 'Ch. XIV, table of $G_k$ with generators, p. 189', role: original, note: 'the original source; Toda lists $G_k$ for $k\neq4,5,12$ as sums of cyclic groups of prime-power order; $G_4=G_5=G_{12}=0$ from the column $n>k+1$ of Tables I and III, pp. 186, 188'}
+      - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the table are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
     verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) every cell and the generators checked against Toda, pp. 186–189'}
     added: '2026-12-04'
     cells:

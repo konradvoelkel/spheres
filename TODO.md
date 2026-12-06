@@ -19,7 +19,6 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Étale atlas: model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
 - [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side): read a source at a locator.
-- [ ] Original sources for tables (SPEC §13.10; roles, cell citations and E088/E089 are built): bring the two Toda tables up to it (Toda 1962 as a reference, its chapter locators, `role: original`; Hatcher as `transcribed_from`).
 - [ ] Import more published tables: Isaksen–Wang–Xu (classical and $\mathbb{C}$-motivic stable stems to 90), the rest of Dugger–Isaksen's Table 1, Toda beyond Hatcher's excerpt. Each with its original attributions (SPEC §13.10).
 - [ ] Explicit rational stems over Spec ℤ (proposal in queue package C-25): with Borel 1974 ($K_j(\mathbb{Z})\otimes\mathbb{Q}$) and Soulé 1979
   (Adams weight of the Borel classes) read at a locator, DFJK Cor. 6.2 gives $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$

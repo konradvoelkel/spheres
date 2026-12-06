@@ -2946,3 +2946,21 @@ Kochman–Mahowald (bibliography of v2). Kochman–Mahowald's §§2–3 (the pro
 their account of stems 63 and 64 goes wrong was not traced. Isaksen's published Memoir was not checked for corrections of
 §1.4. Stem 40, where Kochman (with Ravenel) has order $2^7$ and Isaksen–Wang–Xu $2^6$, is not one of these errata: no
 source read here attributes the difference.
+
+## Log, 2026-12-06 (Claude, classical: Toda 1962 as the original of the two tables after Hatcher, SPEC §13.10)
+
+Read on page images (pdftoppm, 120 dpi) of Konrad's scan of the reprint (ISBN 9781400882625, sha256 5d45d036e7f1): the
+Contents (unnumbered, PDF p. 4) and the Introduction, pp. 3–4. The tables of Chapter XIV (pp. 186–189) were read on 2026-12-04
+(above) and not re-read.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Toda 1962 (scan of the reprint) | Contents | Chapter IV (p. 34) the suspension sequence mod 2; V (p. 39) $\pi_{n+k}(S^n;2)$, $1\leq k\leq7$; VI (p. 51); VII (p. 61) 2-primary components, $8\leq k\leq13$; X (p. 95) $k=14,15$; XII (p. 135) $16\leq k\leq19$; XIII (p. 172) odd components; XIV (p. 186) tables | citations with `role: original` on `toda_unstable_table`, `toda_stable_stems`, `toda_1962_unstable_tables` |
+| Toda 1962 | Introduction, pp. 3–4 | Chapters V–VII compute the 2-primary components for $k\leq13$, X and XII for $14\leq k\leq19$; Chapter XIII the odd components for $k\leq19$, used to complete the table of Chapter XIV | the same |
+
+Roles now: Hatcher's two tables (§4.1, p. 339; §4.2, p. 384) are `transcribed_from` on `toda_unstable_table` and
+`toda_stable_stems`, Toda's Chapter XIV `original`; on `toda_1962_unstable_tables` Toda's Tables I–III are
+`transcribed_from`. The chapters where Toda computes the groups are cited at chapter level only, as the Contents and
+the Introduction locate them; the chapters themselves were not read. The citations of Toda 1952 and Serre on
+`toda_unstable_table` keep no role: who first computed each low cell (Freudenthal, Pontryagin, G. W. Whitehead, Serre,
+Toda) was not traced.

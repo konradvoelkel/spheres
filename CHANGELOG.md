@@ -2,6 +2,10 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- The two tables after Hatcher (`toda_unstable_table`, `toda_stable_stems`) now follow SPEC §13.10: Hatcher is
+  `transcribed_from`, Toda's *Composition Methods* `original`, with its Chapter XIV and, at chapter level, the chapters
+  where the groups are computed (IV–VII, X, XII, XIII; located by the Contents and Introduction, not read);
+  `toda_1962_unstable_tables` marks Toda's Tables I–III as `transcribed_from`.
 - Kochman's 1990 stems and their corrections, read at the cited places (Kochman's Appendix 1, Kochman–Mahowald 1995,
   Isaksen's *Stable stems* §1.4, Wang–Xu 2017 and 2018, Isaksen–Wang–Xu): four errata, all resolved.
   `kochman_1990_stems_55_64` (corrected by Kochman–Mahowald), `kochman_mahowald_1995_stems_56_64` (Isaksen's
