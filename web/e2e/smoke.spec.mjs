@@ -273,11 +273,14 @@ test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, 
   await expect(lc.locator("select[data-prime]")).toBeDisabled();
   await lc.locator('button[data-coef="Q"]').click();
   await expect(page).toHaveURL(/\?coef=Q$/);
-  await expect(stem3).toHaveAttribute("data-coef", "computed");
-  await expect(stem3).toHaveAttribute("aria-label", /^k = 3: 0, computed by the atlas from the integral value Z\/24/);
+  // Serre's rational groups are in the atlas: under ⊗ℚ the cell shows a proved value (SPEC §13.20)
+  await expect(stem3).toHaveAttribute("data-coef", "proved");
+  await expect(stem3).toHaveAttribute("aria-label", /^k = 3: 0, proved for this localization/);
   await lc.locator('button[data-coef="comp"]').click();
   await lc.locator("select[data-prime]").selectOption("3");
   await expect(page).toHaveURL(/\?coef=comp&p=3$/);
+  await expect(stem3).toHaveAttribute("data-coef", "computed");
+  await expect(stem3).toHaveAttribute("aria-label", /^k = 3: .*computed by the atlas from the integral value Z\/24/);
   await expect(stem3.locator(".cv")).toHaveText("ℤ/3");
   await stem3.click();
   await expect(page.locator("#drawer")).toContainText("Computed by the atlas");
