@@ -19,8 +19,7 @@ Open tasks only. Finished work goes to `CHANGELOG.md`.
 - [ ] Étale atlas: model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
 - [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side): read a source at a locator.
-- [ ] Import more published tables: Toda beyond Hatcher's excerpt, with its original attributions (SPEC §13.10).
-  Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
+- [ ] Import more published tables. Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
   differentials, hidden extensions and charts only), so their $\mathbb{C}$-motivic stems need the atlas's own reading of
   the $E_\infty$ charts, a derivation rather than a transcription: wait for the range rule (Stable-range imports, M4).
   Dugger–Isaksen's Table 1 is in the atlas except three cells beyond the window's $w_{\max}=14$: $(12,15)$ "0",
