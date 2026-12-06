@@ -1,51 +1,44 @@
 # TODO
 
 Open tasks only. Finished work goes to `CHANGELOG.md`. The order of work is `DEVELOPMENT_PLAN.md` §2:
-M10 (the site), M11 (the repository), M12 (submissions), M13 (public, DOI), M14 (data); the sections below
-follow it.
+M10 (the site), M11 (the repository), M12 (submissions), M13 (data, as much as possible), M14 (public, DOI); the
+sections below follow it.
 
 ## M10 — Ready to show
 
-- [ ] Pages of sane size: the grid data out of the HTML into one cacheable JSON per atlas (`/` is 19.6 MB, 15 MB
-  of it inline `grid-data`), and `/` no longer a copy of `/classical-unstable/`; no HTML page above 2 MB.
+- [ ] Pages of sane size (as decided 2026-12-06): simple group values as plain HTML in KaTeX's font (10 of the
+  15 MB), the grid data out of the HTML into one cacheable JSON per atlas, `/` loading the same JSON; no HTML
+  page above 2 MB.
 - [ ] End-to-end smoke on the `SPHERES_WRITE=0` tree as deployed (CI and `check.sh` test only the tree with the
   write path).
-- [ ] "What's new" (`web/content/news.md`): at each release, an entry in readers' terms; at `v1.0.0` the first
-  entry loses "not yet released".
+- [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
+  `date-released` in `CITATION.cff`; at `v1.0.0` the first entry loses "not yet released".
 - [ ] Zoom and pan for the grids instead of scrollbars (Konrad, 2026-12-06; as the map of assess, `web/karte.js`: one
   world moved by a CSS transform, pointer, wheel, pinch and keys, coarser marks when zoomed out). Together with the
-  page size: only the cells in view are drawn. The static HTML tables stay, for readers without JavaScript and
-  for language models, beside `atlas.json`.
+  page size: only the cells in view are drawn. The static HTML table moves to its own page `/<atlas>/table/`,
+  linked from the map, for readers without JavaScript and for language models, beside `atlas.json`.
 - [ ] Konrad: review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
 - [ ] Konrad: a first review sample beyond the seed (one table per atlas, the maps); the site says what is reviewed.
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 
-- [ ] Secret scan of the whole history (gitleaks or similar; downloading the tool needs Konrad's word).
-- [ ] The server notes (local `docs/server/`, out of git since 2026-12-06) into the server repo (a session there).
-- [ ] Konrad decides: rewrite the history to drop those paths and notes, or publish it as it is.
-- [ ] GitHub repository `motivic-sphere-atlas` → `spheres` (Konrad), then the server patch 0003's remote (server repo).
-- [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code), and the ORCID in
-  `CITATION.cff` (Konrad).
+- [ ] Secret scan of the whole history: gitleaks, the pinned release binary from GitHub checked against the
+  release's checksums file, unpacked in the scratch directory and run over all refs (download approved 2026-12-06).
+- [ ] Right before going public (M14), after the scan: `git filter-repo` drops `docs/server/` and the local path
+  strings from the history (decided 2026-12-06).
+- [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code).
 
 ## M12 — Submissions
 
-- [ ] Design pass with Konrad: what the "upvote/downvote" idea adds to the ✓/⚑ votes (what is voted on, what the
-  counts show and where, whether votes rank open cells or the review queue, abuse limits); then build it, with tests.
+- [ ] Konrad: moderators (suggested: Konrad alone), abuse limits (suggested: as they are) and the go-live test
+  draft (suggested: one, at go-live), questions 16, 19, 20.
 - [ ] Decide: `spheres.db` in a backup or not (votes and pending submissions exist only there; a backup would keep e-mail addresses longer than the six months the privacy notice promises).
 - [ ] Decide: split the site build out of the unit that holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a change in `service/publish.py` and the role.
-- [ ] Write path go-live on the staging site (SPEC §14; server TODO B57), in this order, each on Konrad's word: review the new privacy text and Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording); vault entries `spheres_mod_hash` and `spheres_anthropic_key`, `spheres_write: true`, `make site TAGS=spheres,web,restic`, the GitHub deploy key (steps 3–4 of the local server notes); `site/deploy-app.sh` (dry run first); `DEPLOY_MODE=rebuild` in `site/deploy.local.env` and a rebuild request; one real "Draft with Claude" on a test submission (costs up to $1.50) and a check of `/mod/ledger`; then the Playwright smoke against the live origin, plus a manual submit and vote there.
+- [ ] Write path go-live on the staging site (SPEC §14; server TODO B57), in this order, each on Konrad's word: review the new privacy text and Impressum line (Claude API paragraph: Anthropic's DPA/SCC wording); vault entries `spheres_mod_hash` and `spheres_anthropic_key`, `spheres_write: true`, `make site TAGS=spheres,web,restic`, the GitHub deploy key at the repository `spheres` (steps 3–4 in the server repo, `ansible/roles/spheres/README.md`); `site/deploy-app.sh` (dry run first); `DEPLOY_MODE=rebuild` in `site/deploy.local.env` and a rebuild request; one real "Draft with Claude" on a test submission (costs up to $1.50) and a check of `/mod/ledger`; then the Playwright smoke against the live origin, plus a manual submit and vote there.
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 
-## M13 — Public (after M12)
-
-- [ ] Leave staging after M12: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
-- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
-  README, `CITATION.cff` and the about page.
-- [ ] Konrad: the announcement (where, when).
-
-## M14 — Data, and the rest
+## M13 — Data, and the rest (before going public)
 
 Also the work that runs alongside the milestones (M9, Lean, efforts).
 
@@ -109,3 +102,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 - [ ] CI on the owner's runner `ci-eu` (needs the runner line in `ci-server` first, PLAYBOOK §3.7).
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.
+
+## M14 — Public (after M13)
+
+- [ ] Leave staging after M13: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
+- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
+  README, `CITATION.cff` and the about page.
+- [ ] Konrad: the announcement (where, when).

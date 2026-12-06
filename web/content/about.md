@@ -42,13 +42,13 @@ So most of the time is spent in Python, checking the data against itself; Lean i
 
 {{^write}}Corrections, missing sources and values are welcome by e-mail to {{contact}}: name the source, with the theorem or table, and the cell or result it is about. Suggestions through the site and expert votes are not open yet.{{/write}}{{#write}}Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
 {{/write}}
-{{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser; a reason given with a doubt is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
+{{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser, and they change nothing in the data by themselves. Confirmations count at once; a doubt counts once a moderator has looked at it, and a reason given with it is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
 
 Right now the atlas holds {{atlases}} atlases and {{maps}} maps, with {{entries}} entries, {{families}} families, {{tables}} tables ({{table_cells}} values), {{rules}} rules and {{map_rules}} map rules.
 
 ## Who runs it
 
-The Atlas of Spheres is compiled and maintained by Konrad Völkel (Düsseldorf, Germany). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
+The Atlas of Spheres is compiled and maintained by [Konrad Völkel](https://konradvoelkel.com) (Düsseldorf, Germany). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
 
 ## Licences and versions
 

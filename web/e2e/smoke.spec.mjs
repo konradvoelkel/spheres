@@ -322,7 +322,7 @@ test("add information: prefilled from a cell, submitted, listed without its desc
   expect(w.errors).toEqual([]);
 });
 
-test("expert votes: one per browser, switchable, listed", async ({ page, baseURL }) => {
+test("expert votes: one per browser, switchable, doubts after moderation, listed", async ({ page, baseURL }) => {
   test.skip(LIVE, "never vote on a live site");
   const w = watch(page, baseURL);
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
@@ -342,13 +342,21 @@ test("expert votes: one per browser, switchable, listed", async ({ page, baseURL
   await box.locator("button.vote.doubt").click();
   await box.locator("textarea").fill("e2e doubt");
   await box.locator("button", { hasText: "Send doubt" }).click();
-  await expect(box.locator("button.vote.doubt")).toHaveText("⚑ doubt 1");
+  await expect(box.locator("button.vote.doubt")).toHaveText("⚑ doubt 0");     // counted once a moderator shows it
+  await expect(box).toContainText("counted once a moderator has looked at it");
   await expect(confirm).toHaveText("✓ confirm 0");
-  await page.reload();
+  await page.goto("/votes/doubts/");
+  await expect(page.locator("#votelist")).toContainText("No doubts yet.");
+  await page.goto("/mod/doubts");
+  await expect(page.locator("main")).toContainText("1 waiting");
+  await page.locator("form.modform.inline button", { hasText: "Show" }).click();
+  await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
+  await expect(page.locator(".actions .votes button.vote.doubt").first()).toHaveText("⚑ doubt 1");
   await expect(page.locator(".actions .votes button.vote.doubt").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".actions .votes").first()).not.toContainText("counted once");  // the note only right after sending
   await page.goto("/votes/doubts/");
   await expect(page.locator("#votelist")).toContainText("1 open");
-  await expect(page.locator("#votelist")).not.toContainText("e2e doubt");     // private until a moderator publishes it
+  await expect(page.locator("#votelist")).not.toContainText("e2e doubt");     // the reason stays private until a moderator publishes it
   await page.goto("/mod/doubts");
   await page.locator("form.modform.inline button", { hasText: "Publish reason" }).click();
   await page.goto("/votes/doubts/");
@@ -537,7 +545,8 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
 
 test("what's new, the source tables, the release in the footer, and the image of J as a bound (M10)", async ({ page, request, baseURL }) => {
   const news = await (await request.get("/news/")).text();
-  expect(news).toContain("Initial release, v1.0.0 — not yet released");
+  expect(news).toContain("First public release, v1.0.0 — not yet released");
+  expect(news).toContain("v0.1.0 — 6 December 2026");
   // the footer of every page names the release (or "Unreleased") and links to what's new
   expect(news).toMatch(/<footer>\s*<a href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a> · commit /);
   const tables = await (await request.get("/tables/")).text();

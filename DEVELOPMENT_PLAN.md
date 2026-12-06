@@ -27,7 +27,12 @@ order of work.
 | 2026-12-04 | Claude drafts use `claude-opus-5-5` with server-side `fallbacks: "default"`, `web_fetch`/`web_search`; the publisher is the docroot's only writer, Konrad's deploy becomes a rebuild request | implementation |
 | 2026-12-04 | Python code quality as in the EiPy notes: ruff (E, F, I, UP, B; line length 80), mypy `strict`, both in `check.sh` and CI; `.python-version` | Konrad |
 | 2026-12-04 | Design by contract and Lean extraction (SPEC §15): values as terms, a typed domain, `deal` contracts on the pure core, Lean statements for every item and atlas, derivations as Lean certificates; in the order M5–M9 | Konrad |
-| 2026-12-06 | Order of work: the site and the repository ready (M10, M11), then the submissions feature (M12), then public with a DOI (M13), then back to the data (M14); no DOI before the submissions are built | Konrad |
+| 2026-12-06 | Order of work: the site and the repository ready (M10, M11), the submissions (M12), then as much data work as Konrad can think of (M13), then public with a DOI (M14), so that the project can pause after publication | Konrad |
+| 2026-12-06 | Releases: tags `vMAJOR.MINOR.PATCH`; `v0.1.0` now, on the staging site; `v1.0.0` is the first public release, with the write path and the DOI | Konrad |
+| 2026-12-06 | Votes: confirm and doubt only, no "I want this"; votes change nothing (no status, level or order); confirmations are shown at once, doubts once a moderator has shown them | Konrad |
+| 2026-12-06 | History: a secret scan (gitleaks, the pinned release binary checked against its checksums), then right before going public `git filter-repo` drops `docs/server/` and the local path strings | Konrad |
+| 2026-12-06 | Pages: simple group values as plain HTML in KaTeX's font, the grid data in one JSON per atlas, `/` loads the same JSON; zoom and pan with only the cells in view drawn; the plain table on its own page `/<atlas>/table/` | Konrad |
+| 2026-12-06 | `CITATION.cff`: Konrad alone, with ORCID, affiliation and website as on konradvoelkel.com; Claude in the README's acknowledgements | Konrad |
 | 2026-12-06 | Lean: PaperLib is referenced (efforts `paperlib_*`) and single definitions may be mirrored after reading; no dependency, no test build | Konrad |
 | 2026-12-06 | Aim for a public repository and a Zenodo DOI per release | Konrad |
 | 2026-12-06 | Lean library and namespace `AtlasOfSpheres` (was `MotivicAtlas`, after the old repository) | Konrad |
@@ -41,39 +46,36 @@ This section is the one roadmap: the order of work and what "done" means for eac
 
 M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (comparison and expansion, redefined by
 SPEC §13: atlases of their own, maps with transport, `/maps/`) is done except the `freudenthal_range`
-rule and the stable-range imports it allows (moved to M14). M5–M8 of SPEC §15.8 (code quality, value
+rule and the stable-range imports it allows (moved to M13). M5–M8 of SPEC §15.8 (code quality, value
 terms, typed domain and contracts, Lean for all items) are done (2026-12-04). M9 (derivations as Lean
-certificates, the engine on the typed domain) continues alongside M14.
+certificates, the engine on the typed domain) continues alongside M13.
 
 ### M10 — Ready to show (the site)
 
 Done when a homotopy theorist can land on any page, understand what it says and trust what it claims.
 
-1. **Pages of sane size.** Today `/` is 19.6 MB of HTML, 15 MB of it inline grid data, and repeats
-   `/classical-unstable/`. The grid data goes into one cacheable JSON per atlas; `/` stops duplicating an
-   atlas page. Target: no HTML page above 2 MB.
+1. **Pages of sane size, and zoom and pan.** Today `/` is 19.6 MB of HTML, 15 MB of it inline grid data, and
+   repeats `/classical-unstable/`. Simple group values become plain HTML in KaTeX's font; the grid data goes into
+   one cacheable JSON per atlas, which `/` loads too. The grid becomes a map moved by zoom and pan, drawing only
+   the cells in view; the plain table stays on its own page `/<atlas>/table/`. Target: no HTML page above 2 MB.
 2. **The shipped build is tested.** The end-to-end smoke runs on the `SPHERES_WRITE=0` tree too, as deployed.
-3. **The site explains itself.** Console labels in words (or with a tooltip that links to the legend on
-   `/conventions/`); an index of the source tables; a "what's new" page, one entry per release, the first the
-   initial release (not yet made); every page shows its version.
-4. **Nothing misleading on a cell.** The image of J's family shows "open" on cells whose group is known
-   (the status belongs to the group, not to the summand); fix the label.
-5. **Expert review, a first round (Konrad).** The seed items in `TODO.md` and a sample (one table per atlas,
+3. **The site explains itself** (done 2026-12-06): console labels in words, `/tables/`, "What's new", the
+   release in every footer, the image of J as "bound only".
+4. **Expert review, a first round (Konrad).** The seed items in `TODO.md` and a sample (one table per atlas,
    the maps), set to `expert_reviewed` or corrected. Not every item: the site says what is reviewed.
 
 ### M11 — Ready to publish the repository (audit, PLAYBOOK §5.10)
 
 Done when nothing in the repository or its history should stay private, and the release metadata exist.
 
-1. **Secret scan** of the whole history (gitleaks or similar; its download needs Konrad's word).
+1. **Secret scan** of the whole history (gitleaks, approved 2026-12-06).
 2. **Operational notes out of the repository** (done 2026-12-06 for the tree): the server notes are out of git
    and go to the server repo; local paths live in the gitignored `CLAUDE.local.md`, and `docs/VERIFICATION.md`
    names a library copy by its SHA-256.
-3. **History (Konrad decides):** rewrite it to drop those paths and notes, or publish it as it is.
-4. **Names that are hard to change once cited:** the Lean library and namespace are `AtlasOfSpheres`
-   (renamed 2026-12-06); the GitHub repository becomes `spheres`, and the server patch's repository remote
-   follows it (server repo).
-5. **Release metadata.** `CITATION.cff`; `.zenodo.json` (a dataset, CC BY 4.0 for the data, MIT for the code
+3. **History:** after the scan, right before going public (M14), `git filter-repo` drops those notes and paths.
+4. **Names that are hard to change once cited** (done 2026-12-06): the Lean library `AtlasOfSpheres`, the
+   GitHub repository `spheres`, the server's remote for it.
+5. **Release metadata.** `CITATION.cff` (done); `.zenodo.json` (a dataset, CC BY 4.0 for the data, MIT for the code
    named in the description); third-party notices (KaTeX and its fonts; the licences of the locked
    dependencies); versions as tags `vMAJOR.MINOR.PATCH`, the site shows tag and commit.
 
@@ -82,31 +84,34 @@ Done when nothing in the repository or its history should stay private, and the 
 Done when readers can vote on statements and suggest information, a moderator can accept it, and an
 accepted suggestion reaches the site without Konrad's hands on a terminal.
 
-1. **Design pass (Konrad with Claude).** What the "upvote/downvote" idea adds to the existing ✓/⚑ votes
-   (confirm/doubt per statement, one per browser): what is voted on (statements, cell values,
-   suggestions), what the counts show and where, whether votes rank anything (open cells, the review
-   queue), and the abuse limits.
-2. **Build** what the design changes, with tests, on the hardened write path (2026-12-06).
+1. **Design** (Konrad, 2026-12-06): the ✓/⚑ votes stay as they are, without an "I want this" vote; votes
+   change nothing; confirmations count at once, doubts once a moderator has shown them (built the same day).
+   Still open: moderators, the database backup, splitting the build from the deploy key, the abuse limits, the
+   go-live test draft (questions 16–20).
+2. **Build** what the remaining answers change, with tests.
 3. **Go live** on the staging site (`noindex`), in the order of the `TODO.md` item (privacy text, vault,
    server patch 0003, `deploy-app.sh`, `DEPLOY_MODE=rebuild`, one real draft, the live smoke), each on Konrad's word; the decisions on the
    database backup and on splitting the build from the deploy key come first. The first public release
-   (M13) then has the write path.
+   (M14) then has the write path.
 
-### M13 — Public
+### M13 — The data, before going public
 
-Done when the site is indexed, the repository is public and the first release has a DOI. Not before M12.
+Done when the data work Konrad can think of is done (Konrad, 2026-12-06: as much as possible before going
+public, so that the project can pause after publication). The literature campaign
+(`research/literature/README.md`) and the papers still to obtain; the $C_2$-unstable and étale atlases; the
+numerology "whys"; Guillou–Isaksen's charts at weights 15 and 16; the `freudenthal_range` rule and the
+stable-range imports (the rest of M4); the PaperLib mirrors on the Lean side; the expert review. Releases
+`v0.x` on the staging site as the data grows.
+
+### M14 — Public
+
+Done when the site is indexed, the repository is public and the first release has a DOI. After M13, so that the project can pause after it.
 
 1. Repository public on GitHub (Konrad).
 2. Zenodo linked to the repository (Konrad's Zenodo account).
-3. Tag `v1.0.0`, the first release, with the write path: Zenodo mints the DOI; it goes into README, `CITATION.cff` and the about page.
+3. Tag `v1.0.0`, the first public release, with the write path: Zenodo mints the DOI; it goes into README, `CITATION.cff` and the about page.
 4. The site built with `STAGING=0`, `spheres_noindex: false` in the server inventory, deployed (Konrad's word).
 5. Announcement (Konrad: where and when).
-
-### M14 — Back to the data
-
-The literature campaign (`research/literature/README.md`); the $C_2$-unstable and étale atlases; the
-numerology "whys"; Guillou–Isaksen's charts at weights 15 and 16; the `freudenthal_range` rule and the
-stable-range imports (the rest of M4); the PaperLib mirrors on the Lean side. Releases as the data grows.
 
 ## 3. How an entry is added
 

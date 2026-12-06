@@ -807,7 +807,7 @@ const lookup = () => JSON.parse(document.getElementById("lookup")?.textContent |
 // browser only; the server stores a hash of it. Counts come from /api/votes.
 const VOTE_HELP = {
   confirm: "I, as an expert, confirm that this is true, or stated so in the cited literature.",
-  doubt: "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not transcribed correctly.",
+  doubt: "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not transcribed correctly. A doubt is counted here once a moderator has looked at it.",
 };
 const votesState = { counts: {}, mine: readJSON("spheres-votes") };
 function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } }
@@ -852,6 +852,8 @@ function renderVotes(n) {
   };
   n.append(b("confirm", "✓"), " ", b("doubt", "⚑"));
   if (c.doubt_resolved) n.append(el("span", "legend", ` (${c.doubt_resolved} resolved)`));
+  // Doubts count only once a moderator has shown them (Konrad, 2026-12-06): say so to the sender.
+  if (mine === "doubt" && n.dataset.justDoubted) n.append(el("span", "legend vote-note", " Thank you. Your doubt is counted once a moderator has looked at it."));
 }
 
 function askDoubt(n) {
@@ -882,6 +884,7 @@ async function cast(n, kind, reason) {
     if (!r.ok) throw new Error(j.error || "failed");
     votesState.counts[key] = j.counts;
     if (kind) votesState.mine[key] = kind; else delete votesState.mine[key];
+    document.querySelectorAll("[data-vote-key]").forEach((m) => { if (m.dataset.voteKey === key) { if (kind === "doubt") m.dataset.justDoubted = "1"; else delete m.dataset.justDoubted; } });
     try { localStorage.setItem("spheres-votes", JSON.stringify(votesState.mine)); } catch { /* private mode */ }
     document.querySelectorAll("[data-vote-key]").forEach((m) => { if (m.dataset.voteKey === key && m.dataset.mounted) renderVotes(m); });
   } catch (e) {

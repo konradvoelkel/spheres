@@ -475,6 +475,16 @@ class Mod:
                     int(f["id"]), f.get("public") == "1"
                 )
             return self.redirect(h, "/mod/doubts")
+        if path in ("/mod/doubts/show", "/mod/doubts/discard"):
+            f = self.check(h, path)
+            if f is None:
+                return self.out(h, "Refused", "<h1>Refused</h1>", 403)
+            if (f.get("id") or "").isdigit():
+                if path.endswith("show"):
+                    self.store.show_doubt(int(f["id"]))
+                else:
+                    self.store.discard_doubt(int(f["id"]))
+            return self.redirect(h, "/mod/doubts")
         if path == "/mod/doubts/resolve":
             f = self.check(h, path)
             if f is None:
@@ -576,31 +586,53 @@ class Mod:
                 done if v["resolved_at"] else open_.setdefault(v["key"], [])
             ).append(v)
         parts = [
-            "<h1>Doubts</h1><p>Open doubts by statement. A reason is free text from anyone: it stays private until "
-            "you publish it. Resolve a statement's doubts once they are cleared (the item fixed, or the source re-read); "
-            "the resolution is public on the doubts page.</p>"
+            "<h1>Doubts</h1><p>Open doubts by statement. A doubt is counted and listed in public only once you "
+            "show it; until then nobody but you sees it. Discard spam. A reason is free text from anyone: it stays "
+            "private until you publish it, also on a shown doubt. Resolve a statement's doubts once they are cleared "
+            "(the item fixed, or the source re-read); the resolution is public on the doubts page.</p>"
         ]
 
+        def idform(vid: int, action: str, label: str, extra: str = "") -> str:
+            return self.form(
+                action,
+                f'<input type="hidden" name="id" value="{vid}">' + extra,
+                label,
+                "inline",
+            )
+
         def reason_row(v: dict[str, Any]) -> str:
+            moderation = (
+                '<span class="badge">shown</span>'
+                if v["shown"]
+                else '<span class="badge">waiting</span>'
+                + idform(v["id"], "/mod/doubts/show", "Show")
+                + idform(v["id"], "/mod/doubts/discard", "Discard")
+            )
             if not v["reason"]:
-                return f"<li>{esc(v['updated'][:10])}: (no reason given)</li>"
+                return f"<li>{esc(v['updated'][:10])} {moderation}: (no reason given)</li>"
             flip = "Hide reason" if v["reason_public"] else "Publish reason"
-            state = "public" if v["reason_public"] else "private"
+            state = "reason public" if v["reason_public"] else "reason private"
             return (
-                f'<li>{esc(v["updated"][:10])} <span class="badge">{state}</span> {esc(v["reason"])}'
-                + self.form(
+                f'<li>{esc(v["updated"][:10])} {moderation} <span class="badge">{state}</span> {esc(v["reason"])}'
+                + idform(
+                    v["id"],
                     "/mod/doubts/reason",
-                    f'<input type="hidden" name="id" value="{v["id"]}">'
-                    f'<input type="hidden" name="public" value="{0 if v["reason_public"] else 1}">',
                     flip,
-                    "inline",
+                    f'<input type="hidden" name="public" value="{0 if v["reason_public"] else 1}">',
                 )
                 + "</li>"
             )
 
         for key, vs in sorted(open_.items(), key=lambda kv: -len(kv[1])):
             parts.append(
-                f"<h3><code>{esc(key)}</code> · {len(vs)}</h3><ul>{''.join(reason_row(v) for v in vs)}</ul>"
+                f"<h3><code>{esc(key)}</code> · {len(vs)}"
+                + (
+                    f" · {sum(1 for v in vs if not v['shown'])} waiting"
+                    if any(not v["shown"] for v in vs)
+                    else ""
+                )
+                + "</h3>"
+                f"<ul>{''.join(reason_row(v) for v in vs)}</ul>"
                 + self.form(
                     "/mod/doubts/resolve",
                     f'<input type="hidden" name="key" value="{esc(key)}">'

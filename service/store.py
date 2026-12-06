@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS votes (
   reason TEXT, created TEXT NOT NULL, updated TEXT NOT NULL,
   resolved_at TEXT, resolution TEXT,
   reason_public INTEGER NOT NULL DEFAULT 0,
+  shown INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key, token)
 );
 CREATE TABLE IF NOT EXISTS ledger (
@@ -59,6 +60,8 @@ MIGRATIONS = (
         "reason_licence",
         "TEXT",
     ),  # of the doubt's reason: CC0-1.0 when there is one
+    # a doubt counts and is listed in public only once a moderator has shown it (Konrad, 2026-12-06)
+    ("votes", "shown", "INTEGER NOT NULL DEFAULT 0"),
 )
 
 PUBLIC_PENDING = (
@@ -242,7 +245,9 @@ class Store:
                              ON CONFLICT(key, token) DO UPDATE SET kind = excluded.kind, reason = excluded.reason,
                              reason_licence = excluded.reason_licence,
                              updated = excluded.updated, resolved_at = NULL, resolution = NULL,
-                             reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END""",
+                             reason_public = CASE WHEN votes.reason IS excluded.reason THEN votes.reason_public ELSE 0 END,
+                             shown = CASE WHEN votes.kind = excluded.kind AND votes.reason IS excluded.reason
+                                          THEN votes.shown ELSE 0 END""",
                     (
                         key,
                         th,
@@ -260,7 +265,7 @@ class Store:
         if not keys:
             return out
         with self.connect() as c:
-            q = f"SELECT key, kind, resolved_at IS NOT NULL AS res, COUNT(*) AS n FROM votes WHERE key IN ({','.join('?' * len(keys))}) GROUP BY key, kind, res"
+            q = f"SELECT key, kind, resolved_at IS NOT NULL AS res, COUNT(*) AS n FROM votes WHERE key IN ({','.join('?' * len(keys))}) AND (kind = 'confirm' OR shown = 1) GROUP BY key, kind, res"
             for r in c.execute(q, keys):
                 if r["kind"] == "confirm":
                     out[r["key"]]["confirm"] += r["n"]
@@ -273,13 +278,15 @@ class Store:
     def vote_list(
         self, kind: str, moderation: bool = False
     ) -> list[dict[str, Any]]:
-        """Public lists: no token, ever, and a doubt's reason only once a moderator has published
-        it (it is free text from anyone; hAInrich2 D4/D6). The moderation view gets every reason
-        and the row id to publish or hide it by."""
+        """Public lists: no token, ever; a doubt only once a moderator has shown it, and its reason
+        only once a moderator has published it (it is free text from anyone; hAInrich2 D4/D6).
+        Confirmations need no moderation. The moderation view gets every doubt, its reason and the
+        row id to show, discard or publish by."""
+        shown = "" if moderation or kind == "confirm" else " AND shown = 1"
         with self.connect() as c:
             rows = c.execute(
-                "SELECT rowid AS id, key, kind, reason, reason_public, created, updated, resolved_at, resolution "
-                "FROM votes WHERE kind = ? ORDER BY resolved_at IS NOT NULL, updated DESC",
+                "SELECT rowid AS id, key, kind, reason, reason_public, shown, created, updated, resolved_at, resolution "
+                f"FROM votes WHERE kind = ?{shown} ORDER BY resolved_at IS NOT NULL, updated DESC",
                 (kind,),
             ).fetchall()
         out = [dict(r) for r in rows]
@@ -287,8 +294,23 @@ class Store:
             for r in out:
                 if not r.pop("reason_public"):
                     r["reason"] = None
-                del r["id"]
+                del r["id"], r["shown"]
         return out
+
+    def show_doubt(self, vote_id: int) -> None:
+        with self.connect() as c:
+            c.execute(
+                "UPDATE votes SET shown = 1 WHERE rowid = ? AND kind = 'doubt'",
+                (vote_id,),
+            )
+
+    def discard_doubt(self, vote_id: int) -> None:
+        """Spam or abuse: the doubt goes, and its browser may cast a new one."""
+        with self.connect() as c:
+            c.execute(
+                "DELETE FROM votes WHERE rowid = ? AND kind = 'doubt'",
+                (vote_id,),
+            )
 
     def set_reason_public(self, vote_id: int, public: bool) -> None:
         with self.connect() as c:

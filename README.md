@@ -59,5 +59,12 @@ authors; cite them, with the locator.
 
 ## How to cite
 
-A DOI for the dataset will follow. Until then, please do not cite the preview; for corrections, write to the
-contact address in the site's [Impressum](https://spheres.konradvoelkel.com/impressum/).
+`CITATION.cff` says how to cite the atlas as a whole; releases are the tags `vMAJOR.MINOR.PATCH`, and every page
+of the site names the release it was built from. A DOI for the dataset will follow with the first public release.
+Until then, please do not cite the preview; for corrections, write to the contact address in the site's
+[Impressum](https://spheres.konradvoelkel.com/impressum/).
+
+## Acknowledgements
+
+Compiled and maintained by [Konrad Völkel](https://konradvoelkel.com). Entries, code and checks are drafted with
+the help of Claude (Anthropic) and checked against the cited sources as `docs/VERIFICATION.md` records.

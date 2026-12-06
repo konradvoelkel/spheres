@@ -761,7 +761,7 @@ in atlases of their own, the maps between atlases with transport and cross-atlas
 allows (over $\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over
 $\mathbb{F}_q$: Wilson–Østvær), more bases and stems (`TODO.md`).
 
-The milestones after M9 (the site M10, the repository M11, submissions M12, public M13, data M14) are in
+The milestones after M9 (the site M10, the repository M11, submissions M12, data M13, public M14) are in
 `DEVELOPMENT_PLAN.md` §2.
 
 ---
@@ -1510,7 +1510,12 @@ None of them combines expert endorsement votes with literature-level error track
   correctly". Statements: entries, families, rules, map rules, tables, and each value of a table.
 - A doubt's optional reason carries the same declaration next to its Send button (at least 18, CC0
   1.0); the API takes a reason only with `consent: "2"` and stores `reason_licence`.
-- `/votes/confirmations/` and `/votes/doubts/` list all of them; doubts are the investigation queue.
+- Confirmations count and are listed at once. A doubt counts and is listed only once a moderator has
+  **shown** it (or **discarded** it as spam); until then only the moderator sees it (Konrad,
+  2026-12-06). Changing a doubt's reason, or turning a confirmation into a doubt, puts it back to waiting.
+- Votes change nothing in the data: no status, no verification level, no order (Konrad, 2026-12-06).
+  There is no "I want this" vote.
+- `/votes/confirmations/` and `/votes/doubts/` list them; doubts are the investigation queue.
   A moderator can **resolve** a doubt (with a comment, admin-only for now) once it is cleared, which
   moves it out of the open list but keeps it in the history.
 - Without accounts a vote cannot be verified; the counts sort, they do not prove (hAInrich2 D21).
@@ -1536,7 +1541,7 @@ None of them combines expert endorsement votes with literature-level error track
     rate limits checked and counted in one step (submissions 10/h per address and 200/day overall,
     votes 200/h per address and 5000/h overall), vote keys checked against the published
     `atlas.json` (a table value is `<table id>#<cell id>`). Votes store `sha256(token)`, never the
-    token; a doubt carries an optional reason, private until a moderator publishes it (free text from anyone, hAInrich2 D4/D6); resolving keeps it in the history.
+    token; a doubt is counted and listed only once a moderator shows it, and its optional reason stays private until a moderator publishes it (free text from anyone, hAInrich2 D4/D6); resolving keeps it in the history.
   - `service.mod` (`/mod/*`): the only process with the Anthropic key and a way out (to
     `api.anthropic.com`). Forms carry an HMAC token and need `Sec-Fetch-Site: same-origin`.
     Accept refuses a contribution that marks an item above `unverified` unless the moderator ticks

@@ -2,6 +2,13 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- First release tag `v0.1.0`, a preview on the staging site (Konrad: tags `vMAJOR.MINOR.PATCH`, start at 0.1.0;
+  `v1.0.0` is the first public release). New order of work: the data (now M13) before going public (now M14), so
+  that the project can pause after publication. `CITATION.cff` with version, ORCID, affiliation and website; the
+  about page and the README link konradvoelkel.com; the README acknowledges Claude.
+- Votes (M12 design, Konrad): no "I want this" vote, and votes change nothing. A doubt is counted and listed only
+  once a moderator has shown it in `/mod/doubts` (or discarded it as spam); a changed reason waits again.
+  Confirmations count at once. Column `votes.shown`, migrated on start.
 - The about page states the size of the atlas (from the build's own counts) and roughly how long the checks take,
   split into Python, Lean, JavaScript and the browser (Konrad). A cell's drawer links its value to the item's
   Lean statements. The technique "Adams conjecture" cites Adams 1963 too.
