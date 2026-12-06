@@ -1619,12 +1619,16 @@ def check_implications(A: Atlas, d: dict[str, Any]) -> list[Finding]:
 
 
 def cell_resolver(
-    A: Atlas, table: dict[tuple[Any, ...], dict[str, Any]], base: str
+    A: Atlas,
+    table: dict[tuple[Any, ...], dict[str, Any]],
+    base: str,
+    seen: list[tuple[T.Sym, dict[str, Any]]] | None = None,
 ) -> T.Resolver:
     """Resolve a cell symbol (`pi^s_k`, `stable pi_{a,b}`) to the value its cell holds, if known.
 
     A cell of an atlas over the same base is looked up over that base; an atlas without that
-    base (the classical ones) over any of its bases."""
+    base (the classical ones) over any of its bases. `seen`, if given, collects each symbol
+    resolved with the value (`group_value`'s dict) it was resolved to."""
 
     def resolve(s: T.Sym) -> T.Term | None:
         sym = A.symbols.get(s.id) or {}
@@ -1653,7 +1657,10 @@ def cell_resolver(
         for b in [base] if base in bases else bases:
             gv = A.group_value(table, aid, key, b)
             if gv and not gv["cand"].localization:
-                return A.plain_term(str(gv["plain"]))
+                out = A.plain_term(str(gv["plain"]))
+                if out is not None and seen is not None:
+                    seen.append((s, gv))
+                return out
         return None
 
     return resolve

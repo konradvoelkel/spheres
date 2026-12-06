@@ -12,6 +12,15 @@
   12,774) are plain HTML in KaTeX's fonts, checked against KaTeX's own reading of each; the grid's data and the
   console's previews are modules with hashed names beside app.js. The static table for readers without JavaScript
   stays, each value also as plain text. The preview images are redrawn (a pixel here and there).
+- Values read as what they are (UX review, SPEC §13.24). In the ℤ view a cell with only a $p$-primary or rationalized
+  value is muted with its mark before it (π₃₃(S⁸): "∧₃ 0"), and its drawer says "not catalogued integrally". A value
+  that needs more of the base than the base gives carries † and names it in the drawer's Base row (π_{6,4}(S^{3,2}) =
+  ℤ/3 under "perfect field k, with char k ≠ 2, k nonreal"). Groups are shown with equal summands merged and ordered
+  by prime ((ℤ/2)³⊕(ℤ/2)² is (ℤ/2)⁵ in stem 33), and a bare cell symbol as the value of its cell: motivic stable over
+  ℂ in weight 0 shows ℤ/24 at k = 3, not π^s_3; the drawer keeps the source's writing ("As printed") and names the
+  cell read. Localized values along links say "⊗ℚ:" or "∧₂:" instead of "="; the localization's note is typeset; the
+  classical atlases say "zero", not "zero sheaf"; a wild guess has the word "guess" in its cell. Display only: no
+  value or verification changed.
 - From a UX review with twelve personas and an SEO audit: the badges and the drawer say who set a verification
   level ("citation checked by Claude": so far all 262 checks; About counts them, none is expert reviewed yet); the
   home page says so too, with a "New here?" line to the stem-0 and Hopf notes. A value with an unknown part

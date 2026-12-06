@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,7 +28,15 @@ from atlas.checks import cell_resolver  # noqa: E402
 from atlas.coefficients import fg_form  # noqa: E402
 from atlas.expr import ExprError  # noqa: E402
 from atlas.kinds import KINDS, cell_key  # noqa: E402
-from atlas.model import Atlas, Candidate, levels_of, ranked  # noqa: E402
+from atlas.model import (  # noqa: E402
+    STATUS_ORDER,
+    VERIF_ORDER,
+    Atlas,
+    Candidate,
+    levels_of,
+    ranked,
+    weaker,
+)
 from validate_atlas import validate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,6 +117,59 @@ def show(
 
 
 OTHER_KEYS = ("c", "latex", "plain", "status", "verification", "derived")
+# set only where they apply (display_form, with_others)
+OPTIONAL_KEYS = ("printed", "read", "requires")
+
+
+def display_form(
+    A: Atlas,
+    c: Candidate,
+    d: dict[str, Any],
+    base: str,
+    table: dict[tuple[Any, ...], dict[str, Any]] | None,
+) -> None:
+    """The value of a shown dict (`show`) in the form the site displays it (UX review 2026-12-06,
+    `terms.tidy`): equal summands merged, summands ordered by prime, and on a group (not a sheaf,
+    not a localized value) a summand that is a bare cell symbol replaced by its cell's value
+    (pi^s_3 over C is the classical stem Z/24). The form as written stays under `printed`; the
+    symbols read from other cells under `read` as [symbol LaTeX, value LaTeX, item id], and the
+    status and verification become the weaker of the value's and those cells'. In place."""
+    t = A.plain_term(str(d["plain"]))
+    if t is None:
+        return
+    seen: list[tuple[T.Sym, dict[str, Any]]] = []
+    rs = (
+        cell_resolver(A, table, base, seen)
+        if table is not None and not c.localization
+        else None
+    )
+    try:
+        shown = T.tidy(t, rs)
+    except (T.TermError, ExprError):
+        return
+    if shown == T.canon(t):
+        return
+    d["printed"] = d["latex"]
+    # Z^2, not (Z)^2: the term grammar has powers of parenthesized terms only
+    d["latex"] = re.sub(
+        r"\((\\mathbb\{[ZQ]\}(?:_\{\d+\})?)\)\^",
+        r"\1^",
+        T.render_latex(shown, A.voc),
+    )
+    d["plain"] = T.render_plain(shown, A.voc)
+    if seen:
+        d["read"] = [
+            [T.render_latex(sym, A.voc), str(gv["latex"]), gv["cand"].origin_id]
+            for sym, gv in seen
+        ]
+        d["status"] = weaker(
+            STATUS_ORDER, d["status"], *(gv["cand"].status for _, gv in seen)
+        )
+        d["verification"] = weaker(
+            VERIF_ORDER,
+            d["verification"],
+            *(gv["verification"] for _, gv in seen),
+        )
 
 
 def fg_of(
@@ -126,6 +188,21 @@ def fg_of(
     return fg_form(nf)
 
 
+def finish(
+    A: Atlas,
+    c: Candidate,
+    d: dict[str, Any],
+    base: str,
+    table: dict[tuple[Any, ...], dict[str, Any]] | None,
+) -> None:
+    """Display form (`display_form`) and the unmet hypotheses on the base (UX review 2026-12-06:
+    pi_{6,4}(S^{3,2}) = Z/3 needs char != 2 and k nonreal, and showed under "perfect field k")."""
+    display_form(A, c, d, base, table)
+    req = [r for r in c.hypotheses if not A.satisfies(base, [r])]
+    if req:
+        d["requires"] = req
+
+
 def with_others(
     A: Atlas,
     cands: list[Any],
@@ -133,14 +210,18 @@ def with_others(
     base: str,
     sections: bool,
     resolve: T.Resolver | None = None,
+    table: dict[tuple[Any, ...], dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """The value a cell shows on a base (the first slot's pick), with every other value known
     there under `others`, best first (SPEC §13.11: no value is dropped, ranking only orders them).
-    `slots` are (offset into cands, resolver slot); the sections slot comes before the sheaf slot."""
+    `slots` are (offset into cands, resolver slot); the sections slot comes before the sheaf slot.
+    Each value is in display form (`display_form`; cell symbols resolved through `table` on groups
+    only), with the base's extra hypotheses the item needs and the base lacks under `requires`."""
     off, slot = slots[0]
     main = show(A, cands, off + slot["pick"][base], base, sections)
     if main is None:
         return None
+    finish(A, cands[main["c"]], main, base, table if sections else None)
     fg = fg_of(A, cands[main["c"]], main["plain"], resolve)
     if fg is not None:
         main["fg"] = fg
@@ -151,7 +232,8 @@ def with_others(
                 continue
             o = show(A, cands, off + i, base, sections)
             if o is not None:
-                other = {k: o[k] for k in OTHER_KEYS}
+                finish(A, cands[off + i], o, base, table if sections else None)
+                other = {k: o[k] for k in OTHER_KEYS + OPTIONAL_KEYS if k in o}
                 fg = fg_of(A, cands[off + i], o["plain"], resolve)
                 if fg is not None:
                     other["fg"] = fg
@@ -223,6 +305,24 @@ def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
     return f"{cell}\\cong " + "\\oplus ".join(parts)
 
 
+def link_value(
+    A: Atlas,
+    gv: dict[str, Any],
+    base: str,
+    table: dict[tuple[Any, ...], dict[str, Any]],
+) -> dict[str, Any]:
+    """A value a link shows (`group_value`'s dict) in display form (`display_form`)."""
+    d = {
+        "c": 0,
+        "latex": gv["latex"],
+        "plain": gv["plain"],
+        "status": gv["cand"].status,
+        "verification": gv["verification"],
+    }
+    display_form(A, gv["cand"], d, base, table)
+    return {**gv, "latex": d["latex"], "plain": d["plain"]}
+
+
 def build(
     plain: dict[str, Any], lean_audit: dict[str, Any] | None
 ) -> dict[str, Any]:
@@ -243,10 +343,10 @@ def build(
             tb = base if ed["to_base"] == "same" else ed["to_base"]
             gv = A.group_value(table, ed["to"], cell_key(t1, s1), tb)
             if gv and out_val is None:
-                out_val, out_base = gv, base
+                out_val, out_base = link_value(A, gv, tb, table), base
             gs = A.group_value(table, ed["from"], cell_key(t0, s0), base)
             if gs and in_val is None:
-                in_val, in_base = gs, base
+                in_val, in_base = link_value(A, gs, base, table), base
         props = ed["props"]
         fk, tk = A.kind(ed["from"]), A.kind(ed["to"])
         if out_val or props:
@@ -262,6 +362,10 @@ def build(
                     "group_tex": KINDS[tk].group_tex(t1, s1),
                     "value": out_val["latex"] if out_val else None,
                     "value_status": out_val["cand"].status if out_val else None,
+                    # a localized value (UX review 2026-12-06: a rationalized one read as the group)
+                    "value_localization": out_val["cand"].localization
+                    if out_val
+                    else None,
                     "at_base": out_base,
                     "props": props,
                     "bases": ed["bases"],
@@ -280,6 +384,10 @@ def build(
                     "group_tex": KINDS[fk].group_tex(t0, s0),
                     "value": in_val["latex"] if in_val else None,
                     "value_status": in_val["cand"].status if in_val else None,
+                    # a localized value (UX review 2026-12-06: a rationalized one read as the group)
+                    "value_localization": in_val["cand"].localization
+                    if in_val
+                    else None,
                     "at_base": in_base,
                     "props": props,
                     "bases": ed["bases"],
@@ -352,15 +460,16 @@ def build(
                             base,
                             False,
                             rs,
+                            table,
                         )
                 if sect and base in sect["pick"]:
                     order = [(offs["sections"], sect)]
                     if sl is not None:
                         order.append((offs["sheaf"], sl))
-                    v = with_others(A, cands, order, base, True, rs)
+                    v = with_others(A, cands, order, base, True, rs, table)
                 elif sl is not None and base in sl["pick"]:
                     v = with_others(
-                        A, cands, [(offs["sheaf"], sl)], base, True, rs
+                        A, cands, [(offs["sheaf"], sl)], base, True, rs, table
                     )
                 else:
                     v = None

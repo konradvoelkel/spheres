@@ -101,16 +101,14 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 ### From the UX review with twelve personas (2026-12-06; findings in the local `UX-REVIEW-2026-12-06.md`)
 
 Display (correctness first):
-- [ ] ℤ view: a cell with only a p-primary or rational value looks integral (π₃₃(S⁸) "0" is the 3-primary part); show it
-  muted with the mark at full size, and let the drawer's Value line say "not catalogued integrally" instead of the
-  rational 0 with "Status proved".
-- [ ] Drawer and grid drop the base's extra hypotheses (`requires`): π_{6,4}(S^{3,2}) = ℤ/3 shows under "perfect field
-  k"; put them in the Base row (as entry pages do) and mark such cells in the grid.
-- [ ] Motivic stable over ℂ, weight 0: print the classical group (ℤ/24 at k = 3), not π^s_k.
-- [ ] Rationalized link values read as groups ("π_{14,−1}(𝟙) = K_16^{(1)}⊗ℚ"): prefix "⊗ℚ:", evaluate known vanishings;
-  render the Localized row's note with KaTeX; "zero", not "zero sheaf", in classical atlases.
-- [ ] Normalize displayed groups: merge (ℤ/2)³⊕(ℤ/2)², sort summands by prime (stems 23, 32, 33); keep "as printed"
-  in the drawer.
+- [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field (2,017 links from the motivic unstable atlas, and
+  the cells of `dfjk_rational_stems_*` in weight −1) still print unevaluated: they vanish for $j\neq1$ since
+  $H^n(k,\mathbb{Q}(1))=0$ for $n\neq1$ (π_{14,−1}(𝟙_ℂ)⊗ℚ = K_16^{(1)}(ℂ)⊗ℚ = 0). Needs a data change: a rule or an
+  evaluation for the symbol `KadamsQ`, read at a locator (Mazza–Voevodsky–Weibel, Theorem 4.1, or the like). In
+  higher Adams weight the vanishing for $n\leq0$ is Beilinson–Soulé, a conjecture over general fields.
+- [ ] Konrad: π^s_23 now shows its summands by prime (ℤ/16⊕ℤ/8⊕ℤ/2⊕ℤ/9⊕ℤ/3⊕ℤ/5⊕ℤ/7⊕ℤ/13, eight lines in a grid cell);
+  the invariant factors ℤ/65520⊕ℤ/24⊕ℤ/2, as Toda's and Ravenel's tables write it, would be three. Keep the order by
+  prime, or show invariant factors where every summand is cyclic?
 
 Finding one's way:
 - [ ] Classical unstable: open the grid at low n (n = 1…8 visible), not at n = 35.
@@ -123,7 +121,6 @@ Finding one's way:
   atlas, map and technique.
 - [ ] `/open/`: open problems first (only 3 of 18 are open); a "Known parts" column (2-complete, rational) for open
   cells, and no wild guess that contradicts a known p-completion (π₂₆(S²): ℤ/4 at 2, guess ℤ/2⊕ℤ/2).
-- [ ] Wild guesses: write "guess" in the cell, so screenshots cannot pass for values.
 - [ ] Entry pages: "In the other atlases" collapsed, one line per map (π₅₁ repeats one rule 48×).
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
   cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".

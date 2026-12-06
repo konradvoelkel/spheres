@@ -1460,6 +1460,42 @@ for ℤ/2 ⊕ ℤ/24) and the console's previews (1.7 MB). Now:
 - **The check.** `web/build.mjs` fails on an HTML page above 2 MB and on a `data-src` without its module; the
   Playwright test `pages of sane size …` checks the sizes, the shared module and the table without JavaScript.
 
+### 13.24 Values shown as what they are (UX review 2026-12-06; implemented the same day)
+
+The review found values that read as something they are not. Display only: no value, status rule or verification
+level in the data changes.
+
+- **No integral value.** In the ℤ view a cell whose value is localized (a source gives only its $p$-primary part, or
+  only $\otimes\mathbb{Q}$) is muted, with its mark (∧ₚ, ℚ, [1/p]) at full size before the value: $\pi_{33}(S^8)$ shows
+  "∧₃ 0", not "0". Its drawer says "Value: not catalogued integrally", gives the localized value on its own row with its
+  mark and meaning, and the status as that value's ("proved (the 3-complete value)"). A link `#cell=` opens the drawer
+  on the value the cell shows (§13.20: outside ⊗ℚ not a rationalized one where another exists).
+- **Hypotheses on the base.** An item may need more of a base than the base itself gives (`base.requires`, §2.2). Where
+  the base shown lacks one (Atlas.satisfies), the bundle keeps it with the value (`requires`), the drawer's Base row
+  reads "perfect field $k$, with char $k\neq2$, $k$ nonreal ($-1$ a sum of squares)" as entry pages do, and the cell
+  carries † before its status glyph (legend; screen readers: "only with …"). $\pi_{6,4}(S^{3,2})=\mathbb{Z}/3$.
+- **Display form** (`terms.tidy`, applied by `build_browser_data.finish`): the same group, its summands flattened,
+  zeros dropped and equal summands merged into one power ($(\mathbb{Z}/2)^3\oplus(\mathbb{Z}/2)^2$ is
+  $(\mathbb{Z}/2)^5$); when every summand is $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Z}_p$ or $\mathbb{Z}/p^e$, ordered
+  $\mathbb{Z}$, $\mathbb{Q}$, then by prime, each prime from the largest exponent down (stem 23:
+  $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/3\oplus\cdots$); a cyclic summand of
+  composite order keeps the order as printed ($\mathbb{Z}/264\oplus\mathbb{Z}/2$). On a group (not a sheaf, not a
+  localized value) a value that is a bare cell symbol is replaced by the value its cell holds (the whole value only: in a
+  sum the $C_2$ atlases' $\pi^s_k$ marks the summand the fixed point map splits off), through the symbol's
+  `cell` in the vocabulary (`cell_resolver`, as the checks resolve it): over ℂ, weight 0 of the motivic stable atlas
+  shows $\mathbb{Z}/24$ at $k=3$, read from the classical stable atlas, not $\pi^s_3$. Status and verification are then
+  the weaker of the two. The drawer keeps the source's writing ("As printed") and names the cells read ("Read from").
+  Links to other atlases show their values in the same form.
+- **Localized values along links** carry their mark instead of "=": "$\pi_{1,-1}(\mathbb{1})$ ⊗ℚ:
+  $K^{(1)}_3\otimes\mathbb{Q}$", "∧₂: …". The localization's note is typeset (it may hold TeX). A vanishing is evaluated
+  only where the terms know it (a resolved cell, a torsion group tensored with $\mathbb{Q}$); that
+  $K^{(i)}_j(k)\otimes\mathbb{Q}$ vanishes for most $(i,j)$ is not in the data.
+- **Words.** The classical, $C_2$ and étale atlases have no sheaves: a vanishing there is "zero (a vanishing statement)",
+  not "zero sheaf". A wild guess (§6.3) carries the word "guess" in its cell, beside the die.
+- **Code.** `tidy` in `scripts/atlas/terms.py`; `finish`, `display_form`, `link_value` in `scripts/build_browser_data.py`;
+  `shownExtras` and `REQ` in `web/build.mjs`; `cellButton`, `openDrawer`, `linkItem`, `guessCell` in `web/assets/app.js`.
+  Tests: `tests/test_terms.py` (tidy), `tests/test_display_values.py`, Playwright "values read as what they are".
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

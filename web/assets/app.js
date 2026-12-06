@@ -21,6 +21,10 @@ const DERIVED = {
   constant: "constant sheaf: same group over every base",
   zero: "zero sheaf",
 };
+// An atlas without sheaves (classical, C₂, étale) has no "zero sheaf" (UX review 2026-12-06).
+const derivedWords = (d, levels) => (d === "zero" && !levels.includes("sheaf") ? "zero (a vanishing statement)" : DERIVED[d]);
+// The mark a localized value carries before it where it stands beside a group ("⊗ℚ: K…", UX review 2026-12-06).
+const valueMark = (lz) => (lz.k === "rationalization" ? "⊗ℚ" : lz.m);
 
 
 function initGrid(D, P) {
@@ -279,7 +283,7 @@ function initGrid(D, P) {
             continue;
           }
           const s = document.createElement("span");
-          s.className = "cell" + (c[5] ? " fallback" : "");
+          s.className = "cell" + (c[5] ? " fallback" : "") + (c[6] ? " partial" : "");
           s.dataset.status = c[3];
           s.dataset.origin = c[4];
           s.innerHTML = P.html[c[2]];
@@ -380,10 +384,28 @@ function initGrid(D, P) {
     gl.className = "glyph";
     gl.setAttribute("aria-hidden", "true");
     gl.textContent = "⚂";      // a die: not "?", which means open / unknown
-    sp.append(gl);
+    // the word in the cell itself, so that a screenshot cannot pass for a value (UX review 2026-12-06)
+    const w = document.createElement("span");
+    w.className = "guess-word";
+    w.setAttribute("aria-hidden", "true");
+    w.textContent = "guess";
+    sp.append(gl, w);
     sp.setAttribute("aria-label", `${c.coords}: wild guess, ${D.why[gu[1]]}`);
     sp.setAttribute("role", "img");
     return sp;
+  }
+
+  /** The hypotheses on the base an item needs and the base shown lacks (π_{6,4}(S^{3,2}) = ℤ/3 needs char ≠ 2 and k
+   *  nonreal; UX review 2026-12-06), in words; "" for none. */
+  function hypWords(v) {
+    return (v.rq || []).map((r) => D.req?.[r]?.[1] || r).join(", ");
+  }
+  function hypMark(words) {
+    const m = document.createElement("span");
+    m.className = "hyp";
+    m.title = `only with ${words}`;
+    m.textContent = "†";
+    return m;
   }
 
   function cellButton(c, v, s = st, full = null) {
@@ -405,6 +427,10 @@ function initGrid(D, P) {
     btn.dataset.status = v.st;
     btn.dataset.origin = v.o;
     if (v.fallback) btn.classList.add("fallback");
+    // ℤ view, no integral value: a localized one only (π₃₃(S⁸): the 3-primary 0), muted with its mark at full size, so
+    // that it is not read as the group (UX review 2026-12-06)
+    const partial = s.coef === "Z" && !!v.lz;
+    if (partial) btn.classList.add("partial");
     if (v.vf === "unverified") btn.classList.add("unverified");
     const tc = techClass(v, s);
     if (tc) btn.classList.add(tc);
@@ -436,8 +462,10 @@ function initGrid(D, P) {
     g.className = "glyph";
     g.setAttribute("aria-hidden", "true");
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
+    const hyp = hypWords(v);
+    if (hyp) g.prepend(hypMark(hyp));
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
@@ -491,8 +519,10 @@ function initGrid(D, P) {
     g.className = "glyph";
     g.setAttribute("aria-hidden", "true");
     g.textContent = (x.o === "transport" ? "↔" : "") + GLYPH[x.st];
+    const hyp = hypWords(x);
+    if (hyp) g.prepend(hypMark(hyp));
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}${hyp ? `; only with ${hyp}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, filled ? null : v, filled); });
     return btn;
@@ -537,7 +567,8 @@ function initGrid(D, P) {
     const c = D.cells.find((x) => x.id === m[2]);
     if (!c) return;
     from = m[3] ? { atlas: m[3], id: m[4] } : null;
-    if (m[1] === "cell") { const cs = cellShows(c, st, D.fill); openDrawer(c, cs.full, cs.v || cs.full ? null : cs.filled); }
+    // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
+    if (m[1] === "cell") { const cs = cellShows(c, st, D.fill); openDrawer(c, cs.v || cs.full, cs.v || cs.full ? null : cs.filled); }
     else { drawer.hidden = true; select(c, false); }
     // bring the outlined cell into view (the grid scrolls sideways on narrow screens)
     table.querySelector("td.selected")?.scrollIntoView({ block: "nearest", inline: "center" });
@@ -560,12 +591,28 @@ function initGrid(D, P) {
     row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
     if (v) {
       const item = D.items[v.i] || {};
-      row("Value", D.html[v.h], true);
-      if (v.lz) row("Localized", v.lz.w + (v.lzn ? `. ${v.lzn}` : ""));
+      // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)
+      const partial = st.coef === "Z" && !!v.lz;
+      const locWords = v.lz ? esc(v.lz.w) + (v.lzn ? `. ${v.lzn}` : "") : "";
+      if (partial) {
+        row("Value", "not catalogued integrally");
+        row("Localized value", `${esc(valueMark(v.lz))}: ${D.html[v.h]} — ${locWords}`, true);
+      } else {
+        row("Value", D.html[v.h], true);
+        if (v.lz) row("Localized", locWords, true);
+      }
+      // the source's own writing where the site shows the group tidied (summands merged and ordered by prime, a
+      // cell symbol replaced by its value)
+      if (v.hp !== undefined) row("As printed", `${D.html[v.hp]} (as the source writes it)`, true);
+      if (v.rd) {
+        row("Read from", v.rd.map(([sym, val, by]) => `${D.html[sym]} = ${D.html[val]} (${D.items[by]?.url
+          ? `<a href="${esc(D.items[by].url)}">${esc(D.items[by].title)}</a>` : esc(D.items[by]?.title || by)})`).join("; "), true);
+      }
       if (v.fallback) row("Note", "No value on sections recorded; this is the sheaf.");
-      if (v.d && DERIVED[v.d]) row("Derived", DERIVED[v.d]);
-      row("Base", D.baseLabels[st.base]);
-      row("Status", STATUS_LABEL[v.st]);
+      if (v.d && DERIVED[v.d]) row("Derived", derivedWords(v.d, D.levels));
+      const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
+      row("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""), true);
+      row("Status", STATUS_LABEL[v.st] + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
       row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
@@ -680,7 +727,8 @@ function initGrid(D, P) {
         li.append(a);
       } else li.append(it?.title || x.i);
       if (x.via) li.append(` (via ${D.items[x.via]?.title || x.via})`);
-      if (x.d && DERIVED[x.d]) li.append(`; ${DERIVED[x.d]}`);
+      if (x.d && DERIVED[x.d]) li.append(`; ${derivedWords(x.d, D.levels)}`);
+      if (x.rq) li.append(`; only with ${hypWords(x)}`);
       ol.append(li);
     }
     return ol;
@@ -750,7 +798,11 @@ function initGrid(D, P) {
     li.append(a);
     if (l.val !== null) {
       const s = document.createElement("span");
-      s.innerHTML = " = " + D.html[l.val];
+      // a localized value is not the group: "⊗ℚ: K…", "∧₂: ℤ/8" (UX review 2026-12-06)
+      if (l.vl) {
+        s.title = l.vl.w;
+        s.innerHTML = ` ${esc(valueMark(l.vl))}: ` + D.html[l.val];
+      } else s.innerHTML = " = " + D.html[l.val];
       li.append(s);
     }
     if (l.props.length) {
