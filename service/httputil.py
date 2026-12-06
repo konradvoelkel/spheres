@@ -9,6 +9,7 @@ import os
 import socket
 import socketserver
 import stat
+import sys
 import threading
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,12 +30,25 @@ class BodyTooLarge(Exception):
     pass
 
 
+DRAIN_CEILING = 1 << 20  # bytes of an oversized body read and dropped
+
+
 def read_body(h: BaseHTTPRequestHandler, limit: int) -> bytes:
     try:
         n = int(h.headers.get("Content-Length") or 0)
     except ValueError:
         n = 0
     if n < 0 or n > limit:
+        # Read (a bounded part of) the body before answering 413: closing a socket with unread
+        # data makes the kernel send a reset, and the client may never see the answer
+        # (PLAYBOOK §3.10). The connection is closed after the answer either way.
+        h.close_connection = True
+        left = min(max(n, 0), DRAIN_CEILING)
+        while left > 0:
+            chunk = h.rfile.read(min(left, 65536))
+            if not chunk:
+                break
+            left -= len(chunk)
         raise BodyTooLarge()
     return h.rfile.read(n) if n else b""
 
@@ -81,6 +95,15 @@ class BoundedServer(ThreadingHTTPServer):
         except BaseException:
             self.places.release()
             raise
+
+    def handle_error(self, request: Any, client_address: Any) -> None:
+        """One line with the error's class, no traceback: a traceback in the journal can carry
+        request data (a submitter's text, an address)."""
+        kind = sys.exc_info()[0]
+        print(
+            f"server: {kind.__name__ if kind else 'error'} while handling a request",
+            file=sys.stderr,
+        )
 
     def process_request_thread(self, request: Any, client_address: Any) -> None:
         try:

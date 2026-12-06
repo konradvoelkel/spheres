@@ -25,6 +25,8 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from typing import Any
 
+from ruamel.yaml.comments import CommentedMap, CommentedSeq
+
 from service import drafting
 from service.httputil import (
     HANDLER_TIMEOUT,
@@ -102,35 +104,61 @@ def skeleton(s: dict[str, Any], atlas_text: str) -> str:
     tgt = json.loads(s["target"]) if s.get("target") else {}
     src = json.loads(s["source"]) if s.get("source") else {}
 
-    def flow(d: dict[str, Any]) -> str:
-        return "{" + ", ".join(f"{k}: {v}" for k, v in d.items()) + "}"
+    def flow(d: dict[str, Any]) -> CommentedMap:
+        m = CommentedMap(d)
+        m.fa.set_flow_style()
+        return m
 
-    val = (s.get("proposed_value") or "").replace("'", "''")
-    loc = (s.get("locator") or "TODO").replace("'", "''")
-    return f"""# {note}: fill in, then Validate
-changes:
-  - action: add
-    collection: entries
-    item:
-      id: TODO_new_id
-      atlas: {s.get("atlas") or "TODO"}
-      title: TODO
-      target: {flow(tgt) if tgt else "{}"}
-      source: {flow(src) if src else "{}"}
-      base: {{id: {s.get("base") or "TODO"}}}
-      level: TODO
-      group_kind: TODO
-      regime: TODO
-      status: {s.get("proposed_status") or "TODO"}
-      value: {{latex: '{val}'}}
-      statement: TODO
-      techniques: []
-      citations:
-        - {{ref: TODO, locator: '{loc}'}}
-      verification: {{level: unverified, note: '{note}; not yet checked against the source'}}
-      lean: {{status: none}}
-      added: {today()}
-"""
+    # Built as data and dumped, never pasted into YAML text: what the submitter typed (atlas,
+    # base, cells, value, locator) cannot change the document's structure.
+    item = CommentedMap(
+        [
+            ("id", "TODO_new_id"),
+            ("atlas", str(s.get("atlas") or "TODO")),
+            ("title", "TODO"),
+            ("target", flow(tgt if isinstance(tgt, dict) else {})),
+            ("source", flow(src if isinstance(src, dict) else {})),
+            ("base", flow({"id": str(s.get("base") or "TODO")})),
+            ("level", "TODO"),
+            ("group_kind", "TODO"),
+            ("regime", "TODO"),
+            ("status", str(s.get("proposed_status") or "TODO")),
+            ("value", flow({"latex": str(s.get("proposed_value") or "")})),
+            ("statement", "TODO"),
+            ("techniques", CommentedSeq()),
+            (
+                "citations",
+                CommentedSeq(
+                    [
+                        flow(
+                            {
+                                "ref": "TODO",
+                                "locator": str(s.get("locator") or "TODO"),
+                            }
+                        )
+                    ]
+                ),
+            ),
+            (
+                "verification",
+                flow(
+                    {
+                        "level": "unverified",
+                        "note": f"{note}; not yet checked against the source",
+                    }
+                ),
+            ),
+            ("lean", flow({"status": "none"})),
+            ("added", today()),
+        ]
+    )
+    item["techniques"].fa.set_flow_style()
+    buf = io.StringIO()
+    y.dump(
+        {"changes": [{"action": "add", "collection": "entries", "item": item}]},
+        buf,
+    )
+    return f"# {note}: fill in, then Validate\n" + buf.getvalue()
 
 
 def _ledger_amount(r: dict[str, Any]) -> str:

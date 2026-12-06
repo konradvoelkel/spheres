@@ -41,6 +41,16 @@ VPS_VENV=${VPS_VENV:-/srv/spheres/venv}
 VPS_UV=${VPS_UV:-/usr/local/bin/uv}
 UNITS=(spheres-web spheres-mod spheres-publish)
 
+# What goes to the server is committed and pushed: uncommitted code would run there untested and unrecorded.
+if [ -n "$(git status --porcelain -- service/ scripts/ schema/ pyproject.toml uv.lock)" ]; then
+  echo "deploy-app.sh: uncommitted changes in service/, scripts/, schema/ or the lockfile; commit them first" >&2
+  exit 1
+fi
+git fetch --quiet origin main
+if ! git merge-base --is-ancestor HEAD origin/main; then
+  echo "deploy-app.sh: HEAD is not pushed to origin/main; push first (the full check runs on the push)" >&2
+  exit 1
+fi
 # The requirements must be the lockfile's: a stale export would install something nobody tested.
 if ! diff -q <(uv export --frozen --no-dev --no-emit-project --format requirements-txt --no-header) \
              <(grep -v '^#' service/requirements.txt) >/dev/null; then

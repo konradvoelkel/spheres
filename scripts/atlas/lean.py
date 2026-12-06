@@ -642,6 +642,12 @@ def _binders(
     return " ".join(out)
 
 
+def _doc_text(text: str) -> str:
+    """Text from the data, made safe inside a Lean doc comment: Lean's block comments nest, so
+    neither `/-` (opens a nested comment) nor `-/` (closes the doc comment) may stay intact."""
+    return text.replace("-/", "- /").replace("/-", "/ -")
+
+
 def _doc(
     kind: str,
     iid: str,
@@ -653,11 +659,11 @@ def _doc(
     url: str,
     extra: str = "",
 ) -> str:
-    title = title.replace("-/", "- /")
     return (
-        f"/-- Atlas {kind} `{iid}`: {title}.\n"
-        f"Status {status}; verification {level}; base {base}.{extra}\n"
-        f"Value: {value}. See {url} -/"
+        f"/-- Atlas {kind} `{iid}`: {_doc_text(title)}.\n"
+        f"Status {status}; verification {level}; base {_doc_text(base)}."
+        f"{_doc_text(extra)}\n"
+        f"Value: {_doc_text(value)}. See {url} -/"
     )
 
 
@@ -694,10 +700,13 @@ def entry_block(
         stmt = iso(lhs, e.value, level, comm, ctx)
     tg = ", ".join(e.lean.get("mathlib_targets") or []) or "none"
     path = dom.atlases[e.atlas].path
+    base = _base_label(dom, e.base.id, e.base.requires)
     doc = (
-        f"/-- Atlas `{e.id}`: {e.title}.\n"
-        f"Status {e.status}; verification {e.verification.level}; base {_base_label(dom, e.base.id, e.base.requires)}.\n"
-        f"Value: {e.value.plain}. Missing mathlib notions: {tg}.\n"
+        f"/-- Atlas `{e.id}`: {_doc_text(e.title)}.\n"
+        f"Status {e.status}; verification {e.verification.level}; "
+        f"base {_doc_text(base)}.\n"
+        f"Value: {_doc_text(e.value.plain)}. "
+        f"Missing mathlib notions: {_doc_text(tg)}.\n"
         f"See {SITE}/{path}/e/{e.id}/ -/"
     )
     return Block(

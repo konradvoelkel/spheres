@@ -369,6 +369,20 @@ def test_draft_error_is_recorded_and_settled(store: Store) -> None:
     assert store.ledger()[0]["settled"] == 1 and store.spent_today() == 0
 
 
+def test_a_draft_that_fails_midway_keeps_its_reservation(store: Store) -> None:
+    """The API may have charged for a call that then failed: book the worst case, not $0."""
+    sid = store.add_submission({"reference": "R", "description": "D"})
+
+    class Broken:
+        @property
+        def beta(self) -> Any:
+            raise TimeoutError("stream cut off")
+
+    drafting.run(store, sid, ROOT, Broken)
+    assert sub(store, sid)["draft_state"].startswith("error: TimeoutError")
+    assert store.spent_today() == drafting.RESERVE
+
+
 # ---------- moderation ---------------------------------------------------------------------------
 @pytest.fixture
 def moderation(
@@ -557,6 +571,28 @@ def test_publisher_fails_cleanly_and_retries_build_without_recommitting(
         sub(store, s1)["status"] == "published"
         and git(origin, "rev-parse", "main") == head
     )
+
+
+def test_an_unexpected_error_fails_the_item_not_the_publisher(
+    store: Store,
+    repos: tuple[Path, Path],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A bug in one item (here a KeyError from commit) marks it failed; the next item is served."""
+    _, clone = repos
+    s1 = store.add_submission({"reference": "R", "description": "D"})
+    store.decide(s1, "accepted", None, CONTRIB)
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["true"])
+
+    def broken(_s: dict[str, Any]) -> tuple[str, list[Any]]:
+        raise KeyError("lean")
+
+    monkeypatch.setattr(p, "commit", broken)
+    p.run_once()
+    a = sub(store, s1)
+    assert a["status"] == "failed" and "unexpected KeyError" in a["error"]
+    assert not p.run_once()  # nothing left: the failed item is not picked again
 
 
 def test_rebuild_request_is_served_once(

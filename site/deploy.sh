@@ -84,6 +84,14 @@ if [ -z "${SPHERES_OUT-}" ]; then
     fi
   fi
 fi
+# What ships is what was built from HEAD, committed: the pages carry the commit the build saw.
+if [ -z "${SPHERES_OUT-}" ]; then
+  head=$(git rev-parse --short=12 HEAD)
+  if ! grep -q "$head" "$out/about/index.html" || grep -q "$head+dirty" "$out/about/index.html"; then
+    echo "deploy.sh: $out was not built from HEAD ($head) with a clean tree; rebuild, then deploy" >&2
+    exit 1
+  fi
+fi
 if ! grep -q 'name="spheres-write" content="off"' "$out/index.html"; then
   echo "deploy.sh: $out was built with the write path; this server has none yet. SPHERES_WRITE=0 site/build.sh, then deploy" >&2
   exit 1

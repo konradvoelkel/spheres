@@ -262,14 +262,17 @@ def run(
     )
     dollars, note = 0.0, None
     usage: dict[str, int] = {}
+    sent = False  # once the request may have reached the API, money may have flowed
     try:
         system = context_blocks(
             (repo / "data/atlas.yaml").read_text(encoding="utf-8"),
             (repo / "schema/atlas.schema.json").read_text(encoding="utf-8"),
             (repo / "web/content/conventions.md").read_text(encoding="utf-8"),
         )
+        client = client_factory()
+        sent = True
         text, meta, dollars, usage = call_claude(
-            client_factory(), system, submission_message(s)
+            client, system, submission_message(s)
         )
         meta.update({"finished": now(), "dollars": dollars, **usage})
         if meta.get("refused"):
@@ -290,6 +293,10 @@ def run(
         )
     except Exception as ex:  # report, never crash the moderation process
         note = f"{type(ex).__name__}: {ex}"[:500]
+        if sent:
+            # The cost of a call that failed midway (after web fetches, or a stream cut off) is
+            # unknown: keep the worst case booked, so failures cannot get around the daily cap.
+            dollars = max(dollars, RESERVE)
         store.update_submission(
             sid,
             draft_state="error: " + note,

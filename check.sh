@@ -22,8 +22,14 @@ if [ "${LEAN:-auto}" = 1 ] || { [ "${LEAN:-auto}" = auto ] && lean_changed; }; t
 else
   echo "check.sh: Lean build skipped (lean/ unchanged against origin/main; LEAN=1 forces it)"
 fi
-npm ci --ignore-scripts
+# npm ci only when package-lock.json changed since the last install (a stamp in node_modules/).
+lock=$(sha256sum package-lock.json | cut -c1-64)
+if [ "$(cat node_modules/.spheres-lock-sha256 2>/dev/null)" != "$lock" ]; then
+  npm ci --ignore-scripts
+  echo "$lock" >node_modules/.spheres-lock-sha256
+fi
 npm test
-site/build.sh
+# The site with the write path, as the end-to-end tests need it; no compressed siblings (no test reads them).
+PRECOMPRESS=0 site/build.sh
 npx playwright test
 echo "check.sh: all green"

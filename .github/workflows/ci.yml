@@ -25,8 +25,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
-      - name: Tools for precompression
-        run: sudo apt-get update -q && sudo apt-get install -y -q brotli zstd
+          cache: npm
       - run: uv sync --frozen
       - name: Lint and format (ruff)
         run: uv run ruff check --output-format github . && uv run ruff format --check .
@@ -41,8 +40,8 @@ jobs:
         run: uv run python scripts/sync_lean_stubs.py --check
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Build site
-        run: site/build.sh
+      - name: Build site (no precompression: no test reads the compressed siblings)
+        run: PRECOMPRESS=0 site/build.sh
       - name: Smoke test
         run: |
           npx playwright install --with-deps chromium

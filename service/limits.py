@@ -21,6 +21,7 @@ class Limiter:
         self.clock = clock
         self.events: dict[str, deque[float]] = defaultdict(deque)
         self.lock = threading.Lock()
+        self.next_sweep = clock() + window_s
 
     def take(self, key: str) -> bool:
         """True and counted if under the limit; False and not counted otherwise."""
@@ -32,11 +33,18 @@ class Limiter:
             if len(q) >= self.max:
                 return False
             q.append(t)
-            if (
-                len(self.events) > 50_000
-            ):  # keep memory bounded under a flood of addresses
-                for k in [k for k, v in self.events.items() if not v][:10_000]:
+            if t >= self.next_sweep:
+                # At most one sweep per window: forget every key whose last event has left the
+                # window, so memory follows the clients of the last window, and no call scans
+                # the whole table again and again under a flood of addresses.
+                stale = [
+                    k
+                    for k, v in self.events.items()
+                    if not v or v[-1] <= t - self.window
+                ]
+                for k in stale:
                     del self.events[k]
+                self.next_sweep = t + self.window
             return True
 
 

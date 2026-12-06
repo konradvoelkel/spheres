@@ -226,6 +226,13 @@ class Publisher:
             self.store.update_submission(
                 sid, status="failed", error=f"{now()} {ex}"[:2000]
             )
+        except Exception as ex:  # one bad item must not stop the publisher
+            # (it would crash-loop: after a restart the same item comes first)
+            self.store.update_submission(
+                sid,
+                status="failed",
+                error=f"{now()} unexpected {type(ex).__name__}: {ex}"[:2000],
+            )
 
     def rebuild_requested(self) -> bool:
         if not self.incoming:

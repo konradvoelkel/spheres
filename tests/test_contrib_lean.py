@@ -1,0 +1,84 @@
+"""Contributions cannot carry Lean source, and data text cannot break out of a Lean doc comment.
+
+The Lean build compiles what `scripts/atlas/lean.py` generates, and Lean can run code at build time
+(`#eval`, `run_cmd`), so text that a reader contributed must never become Lean source.
+"""
+
+from __future__ import annotations
+
+import io
+from typing import Any
+
+import pytest
+from atlas import lean
+from atlas.contrib import ContributionError, apply
+from atlas.loader import to_plain, yaml_rt
+from conftest import ATLAS, SCHEMA
+
+HOSTILE = 'run_cmd IO.Process.run {cmd := "true"} -- payload'
+
+
+def _entries() -> list[dict[str, Any]]:
+    doc = to_plain(yaml_rt().load(ATLAS.read_text(encoding="utf-8")))
+    return list(doc["entries"])
+
+
+def _contribution(action: str, item: dict[str, Any]) -> str:
+    buf = io.StringIO()
+    yaml_rt().dump(
+        {
+            "changes": [
+                {"action": action, "collection": "entries", "item": item}
+            ]
+        },
+        buf,
+    )
+    return buf.getvalue()
+
+
+def test_a_contribution_cannot_add_a_lean_statement() -> None:
+    e = next(
+        x for x in _entries() if not (x.get("lean") or {}).get("statement")
+    )
+    e["lean"] = {**(e.get("lean") or {"status": "stub"}), "statement": HOSTILE}
+    with pytest.raises(ContributionError, match="Lean source"):
+        apply(
+            ATLAS.read_text(encoding="utf-8"),
+            _contribution("replace", e),
+            SCHEMA,
+        )
+
+
+def test_a_new_entry_cannot_bring_a_lean_statement() -> None:
+    e = next(
+        x for x in _entries() if not (x.get("lean") or {}).get("statement")
+    )
+    e["id"] = "hostile_new_entry"
+    e["lean"] = {"status": "stub", "statement": HOSTILE}
+    with pytest.raises(ContributionError, match="Lean source"):
+        apply(
+            ATLAS.read_text(encoding="utf-8"), _contribution("add", e), SCHEMA
+        )
+
+
+def test_a_contribution_may_keep_an_existing_lean_statement() -> None:
+    kept = [x for x in _entries() if (x.get("lean") or {}).get("statement")]
+    if not kept:
+        pytest.skip("no entry carries a hand-written Lean statement")
+    e = kept[0]
+    e["title"] = str(e["title"]) + " (reworded)"
+    r = apply(
+        ATLAS.read_text(encoding="utf-8"), _contribution("replace", e), SCHEMA
+    )
+    assert r.applied == [("replace", "entries", e["id"])]
+
+
+@pytest.mark.parametrize(
+    "text", ["a -/ run_cmd x /-", "/- nested", "ends with -/", "-/-/"]
+)
+def test_doc_comments_stay_closed(text: str) -> None:
+    doc = lean._doc(
+        "entry", "x", text, "proved", "unverified", text, text, "u", text
+    )
+    body = doc.removeprefix("/--").removesuffix("-/")
+    assert "-/" not in body and "/-" not in body

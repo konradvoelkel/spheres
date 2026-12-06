@@ -39,6 +39,9 @@ COLLECTIONS = (
 )
 ACTIONS = ("add", "replace")
 MAX_CHANGES = 20
+# Lean source in the data is compiled by the Lean build, and Lean can run code at build time, so
+# no contribution may add or change it: the maintainers write Lean statements (SPEC §14.2).
+LEAN_CODE_FIELDS = ("statement",)
 
 
 class ContributionError(ValueError):
@@ -187,6 +190,7 @@ def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
             ),
             None,
         )
+        seq_old = seq[idx] if idx is not None else None
         if ch["action"] == "add":
             if idx is not None:
                 raise ContributionError(
@@ -206,6 +210,18 @@ def apply(atlas_text: str, contribution_text: str, schema_path: Path) -> Result:
                     f"changes[{i}]: {coll} has no id {item['id']!r}; use action: add"
                 )
             seq[idx] = item
+        old_lean = (
+            (seq_old.get("lean") or {}) if isinstance(seq_old, dict) else {}
+        )
+        new_lean = item.get("lean") or {}
+        for name in LEAN_CODE_FIELDS:
+            if isinstance(new_lean, dict) and new_lean.get(name) != (
+                old_lean.get(name) if isinstance(old_lean, dict) else None
+            ):
+                raise ContributionError(
+                    f"changes[{i}]: `lean.{name}` is Lean source; contributions "
+                    "cannot add or change it"
+                )
         applied.append((ch["action"], coll, item["id"]))
     doc = canonical(doc)
     problems = order_problems(doc)

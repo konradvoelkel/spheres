@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Build the site tree that site/deploy.sh uploads: validate, bundle, render, precompress.
 # Output: dist/ (what was checked is what ships). Needs uv, node (after npm ci), brotli, zstd, gzip.
+# PRECOMPRESS=0 skips the compressed siblings (checks and CI: no test reads them, and they cost minutes);
+# site/deploy.sh refuses such a tree.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,12 +13,19 @@ audit=()
 uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.json "${audit[@]}"
 node web/build.mjs
 
+if [ "${PRECOMPRESS:-1}" = 0 ]; then
+  echo "build.sh: not precompressed (PRECOMPRESS=0); this tree is for checks, not for deploy.sh"
+  exit 0
+fi
 # Caddy serves these with `precompressed br zstd gzip`; a file without siblings would serve stale text.
-n=0
-while IFS= read -r -d '' f; do
-  brotli -f -q 11 -o "$f.br" "$f"
-  zstd -q -f -19 -o "$f.zst" "$f"
-  gzip -f -9 -k -n "$f"
-  n=$((n + 1))
-done < <(find dist -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.svg' -o -name '*.xml' -o -name '*.txt' \) -print0)
+# One file per job, as many jobs as cores: brotli -q 11 on the biggest pages takes seconds each.
+compress() {
+  brotli -f -q 11 -o "$1.br" "$1" && zstd -q -f -19 -o "$1.zst" "$1" && gzip -f -9 -k -n "$1"
+}
+export -f compress
+list=$(mktemp)
+trap 'rm -f "$list"' EXIT
+find dist -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.svg' -o -name '*.xml' -o -name '*.txt' \) -print0 >"$list"
+n=$(tr -cd '\0' <"$list" | wc -c)
+xargs -0 -n 1 -P "$(nproc)" bash -c 'compress "$0"' <"$list"
 echo "build.sh: precompressed $n files in dist/"
