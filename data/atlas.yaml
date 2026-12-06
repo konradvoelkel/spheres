@@ -17101,6 +17101,8 @@ efforts:
     status: available
     what: Organizes Toda's unstable results up to the 19-stem (generators, compositions) with consistency checks; no independent calculation.
     where:
+      - url: https://strickland1.org/toda/
+        label: strickland1.org/toda (original, Toda.m of January 2004)
       - url: https://github.com/Mathics3/Mathics3-Package-Toda
     people:
       - Neil P. Strickland (author)
@@ -17108,17 +17110,19 @@ efforts:
     about:
       - toda_unstable_table
       - toda_1962_unstable_tables
+      - toda_stable_stems
     range: unstable stems ≤19
     language: Wolfram Language (Mathematica/Mathics3)
     license: CC0-1.0
     maintained: null
-    extend: Cross-check its table against toda_1962_unstable_tables cell by cell.
+    extend: Report the three slips found in the cross-check (see the note) to the Mathics3 package.
     checked:
-      on: '2026-12-05'
+      on: '2026-12-06'
       by: claude-opus-5-5
       sources:
+        - https://strickland1.org/toda/
         - https://github.com/Mathics3/Mathics3-Package-Toda
-    note: 'Last activity: 2026-10-20.'
+    note: 'Last activity: 2026-10-20. Cross-checked 2026-12-06 against the atlas: the original Toda.m, parsed as text (not run), gives the 2-primary group of all 820 cells π_{n+k}(S^n), k ≤ 19, n ≤ 41; of the 394 the atlas has, 391 agree, and all 610 stable-range cells agree with toda_stable_stems. The three that differ are slips in Toda.m, not in Toda or the atlas: (1) π_23(S^6): Toda.m gives ν_6∘κ_9 order 4, citing Toda Theorem 12.7, which prints {ν_6∘κ_9} as a Z_2 summand and π^6_23 ≅ (Z_2)^4 (p. 139, read on the scan); (2) π_24(S^7): ν_7∘κ_10 has no order rule, so it counts as Z; (3) π_36(S^17): the order 2 is set on ω_17∘ν_32 instead of ω_17∘ν_33. Its stem-19 reference strings are also crossed (both conditions read m ≤ 9). The Mathics3 version was not compared.'
   - id: ehp_proof_tracer
     kind: tool
     title: EHP Proof Tracer (GitHub user akebono03)
