@@ -10,13 +10,13 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | What | Count |
 |---|---|
 | Atlases | 8: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale |
-| Entries | 78 (proved 60, open_unknown 18) |
+| Entries | 78 (proved 61, open_unknown 17) |
 | Families | 95 |
 | Tables | 39, with 1674 values |
 | Rules | 20 |
 | Maps | 16 |
 | Map rules | 34 |
-| References | 161 (3 not yet seen) |
+| References | 163 (3 not yet seen) |
 | Techniques | 28 |
 | Notes | 37 (interpretation 14, numerology 13, beyond 10) |
 | Problems | 18 (proved 8, partly 6, open 3, refuted 1) |

@@ -2,6 +2,15 @@
 
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked
 
+- Write path decisions (Konrad, M12): abuse limits as they are; `spheres.db` is backed up (restic, at most six
+  months; the privacy page says so in a new section "Backups"); splitting the site build from the deploy key comes later.
+- The resolver ranks an open item that gives only "?" (with bounds or without) after every candidate with a value:
+  $\pi_{25}(S^2)$ showed "?" from the Ivanov–Mikhailov–Wu bound beside $\pi_{25}(S^3)=\mathbb{Z}/210$, which the Hopf
+  isomorphism carries across (Konrad). It was the only cell this changed.
+- Over $\operatorname{Spec}\mathbb{Z}$ (Konrad): $\mathbb{A}^2\smallsetminus0$ is $\mathbb{A}^1$-connected (Antieau–Elmanto,
+  after Morel–Voevodsky), so `spec_z_pi_2_2_of_s_3_2` is proved; the base notes Bouis–Kundu's shifted unstable
+  connectivity over any qcqs base (2025); the degree $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ stays open,
+  its note naming the stable $\pi_{0,0}(\mathbb{1}_{\mathbb{Z}})\cong\mathrm{GW}(\mathbb{Z})$ (Röndigs 2026).
 - First release tag `v0.1.0`, a preview on the staging site (Konrad: tags `vMAJOR.MINOR.PATCH`, start at 0.1.0;
   `v1.0.0` is the first public release). New order of work: the data (now M13) before going public (now M14), so
   that the project can pause after publication. `CITATION.cff` with version, ORCID, affiliation and website; the

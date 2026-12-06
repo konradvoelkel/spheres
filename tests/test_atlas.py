@@ -150,12 +150,14 @@ def test_motivic_unstable_cells(
 
 
 def test_spec_z_is_not_filled_by_field_theorems(table: Table) -> None:
-    assert (
-        pick(
-            table, "motivic_unstable", *mot(3, 2, 2, 2), "sheaf", "Spec_Z"
-        ).latex
-        == "?"
+    # the degree over Z stays open: Morel's GW(k) over a perfect field does not reach it
+    deg = pick(
+        table, "motivic_unstable", *mot(3, 2, 3, 2), "sections", "Spec_Z"
     )
+    assert deg.latex == "?" and deg.origin_id == "spec_z_pi_3_2_of_s_3_2"
+    # pi_0 of A^2 minus 0 over Z is trivial by its own entry (Antieau-Elmanto), not by a field theorem
+    c = pick(table, "motivic_unstable", *mot(3, 2, 2, 2), "sheaf", "Spec_Z")
+    assert (c.origin_id, c.plain) == ("spec_z_pi_2_2_of_s_3_2", "0")
 
 
 def test_hopf_rules_transport_within_atlases(table: Table) -> None:

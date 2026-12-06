@@ -3008,3 +3008,21 @@ records `paperlib_*` name its declarations at commit `91adefe`, read in a local 
 (index offsets checked to give stem $k$), the Hopf isomorphism on $\pi_3$ and $\pi_3(S^2)\cong\mathbb{Z}$, Milnor K, GW,
 W and the level of a field, and the Adams denominator. `Core.lean`'s docstrings point each placeholder at its
 counterpart; no placeholder was replaced and nothing imports PaperLib.
+
+## Log, 2026-12-06 (Claude, motivic unstable over $\operatorname{Spec}\mathbb{Z}$: the connectivity of $\mathbb{A}^2\smallsetminus0$)
+
+Konrad pointed out that `spec_z_pi_2_2_of_s_3_2` is known and that the shifted unstable connectivity theorem is now
+proved over arbitrary bases. Read on arXiv (downloaded 2026-12-06, text layer and page numbers checked):
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Antieau–Elmanto, arXiv 1605.00929v2 | Proposition 4.40 (p. 35) | $\mathbb{A}^n\smallsetminus0\simeq S^{2n-1,n}$ for $n\geq1$; the case $n=2$ is $S^1\wedge\mathbb{G}_m^{\wedge2}$ | `spec_z_pi_2_2_of_s_3_2` |
+| Antieau–Elmanto | Corollary 4.30 (p. 32); §4 preamble (qcqs base) | $\pi_0^{\mathrm{Nis}}X\to\pi_0^{\mathbb{A}^1}X$ is an epimorphism, so $\pi_0^{\mathrm{Nis}}X=\ast$ gives $X$ $\mathbb{A}^1$-connected | `spec_z_pi_2_2_of_s_3_2` |
+| Bouis–Kundu, arXiv 2512.10712v2 | Theorem 3.9 (p. 5) = Theorem 1.2 (p. 1) | over a qcqs base of valuative dimension $d$, an $n$-connective space has $(n-d)$-connective motivic localization | the base `Spec_Z`, both Spec Z entries |
+| Bouis–Kundu | Introduction (p. 1) | Ayoub's counterexamples to the unshifted (stable) form over positive-dimensional bases; the shifted stable form by Schmidt–Strunk, Deshmukh–Hogadi–Kulkarni–Yadav, Druzhinin | the base `Spec_Z` |
+
+The cell is set `proved`, value $0$: a simplicial suspension has trivial $\pi_0^{\mathrm{Nis}}$, and contractions of a
+trivial sheaf are trivial (the atlas's steps). `spec_z_pi_3_2_of_s_3_2` stays open and `unverified`; its note now
+names the stable analogue $\pi_{0,0}(\mathbb{1}_{\mathbb{Z}})\cong\mathrm{GW}(\mathbb{Z})$ (Röndigs 2026, read 2026-12-04), which the
+text Konrad quoted called unknown. Konrad's further claim that $[\mathbb{A}^n\smallsetminus0,\mathbb{A}^n\smallsetminus0]\cong\mathrm{GW}(k)$
+over every field (perfection removed) is not entered: no source named yet.

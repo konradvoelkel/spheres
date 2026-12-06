@@ -535,9 +535,11 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   await expect(guesses.first()).toContainText("⚂");
   await expect(guesses.first()).toContainText("wild guess, not mathematics:");
   await expect(page.locator("table.open-cells tr:has(.badge.conjecture) .open-guess")).toHaveCount(0);
-  // Konrad's example: π_{2,2}(S^{3,2}) over Spec ℤ, where every other atlas says 0, is guessed 0
-  const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])').filter({ has: page.locator(".open-guess") });
-  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("0");
+  // Konrad's first example, π_{2,2}(S^{3,2}) over Spec ℤ (guessed 0), was proved 0 on 2026-12-06 and left the list;
+  // the degree beside it, π_{3,2}(S^{3,2}) over Spec ℤ, is still open and guessed from the stable stem
+  await expect(page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
+  const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
+  await expect(row.locator(".open-guess .guess-val annotation")).toHaveText("\\pi^s_{0}\\mathbin{.}?");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
   await ctx.close();

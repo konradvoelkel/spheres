@@ -128,8 +128,12 @@ vocabularies:
     - id: Spec_Z
       label: $\operatorname{Spec}\mathbb{Z}$
       description: >-
-        Not a field. Morel's theorems are proved over perfect fields; whether his unstable
-        connectivity theorem holds over a Dedekind base is open (Morel 2012, Introduction, Remark 19).
+        Not a field; of valuative dimension $1$. Morel's theorems are proved over perfect fields. Bouis–Kundu (2025,
+        Theorem 3.9) prove his unstable connectivity theorem over any qcqs base with a shift by the valuative
+        dimension $d$: an $n$-connective space becomes $(n-d)$-connective after motivic localization, so over
+        $\mathbb{Z}$ one degree is lost. The unshifted form, which Morel asks about for Dedekind bases (Morel 2012,
+        Introduction, Remark 19), is not settled over $\mathbb{Z}$ by the sources the atlas has read; at $n=1$ no shift
+        is needed (a simplicially connected space is $\mathbb{A}^1$-connected over any base).
       symbol: \mathbb{Z}
       properties: [dedekind]
     - id: alg_closed
@@ -1281,7 +1285,23 @@ references:
     venue: Annals of K-Theory
     volume: '3'
     arxiv: '1602.08356'
-    note: Not yet read; cited only as the stable counterpart of an open unstable question.
+    note: Not yet read. Bouis–Kundu (2025, p. 1) cite it for the shifted stable connectivity over Dedekind schemes with infinite residue fields.
+  - id: AntieauElmanto2016
+    type: preprint
+    authors: [Benjamin Antieau, Elden Elmanto]
+    title: A primer for unstable motivic homotopy theory
+    year: 2016
+    arxiv: '1605.00929'
+    note: >-
+      Read as arXiv v2 (7 Nov 2016). Its §4 works over a quasi-compact quasi-separated base scheme; most results there
+      are Morel–Voevodsky's, as the authors say.
+  - id: BouisKundu2025
+    type: preprint
+    authors: [Tess Bouis, Arnab Kundu]
+    title: $\mathbb{A}^1$-connectivity of motivic spaces
+    year: 2025
+    arxiv: '2512.10712'
+    note: Read as arXiv v2 (28 Jul 2026); no journal reference on arXiv.
   - id: DuggerIsaksen2017
     type: article
     authors: [Daniel Dugger, Daniel C. Isaksen]
@@ -11538,18 +11558,29 @@ entries:
     level: sheaf
     group_kind: pointed_set
     regime: unstable
-    status: open_unknown
-    value: {latex: '?', plain: '?'}
+    status: proved
+    value: {latex: '0', plain: '0'}
     statement: >-
-      Over a field this cell is trivial by unstable connectivity. Over $\operatorname{Spec}\mathbb{Z}$ the unstable
-      connectivity theorem is not known; Morel suggests it could hold over Dedekind bases. The stable analogue
-      is a theorem of Schmidt–Strunk (not yet read by the atlas).
+      $\mathbb{A}^2\smallsetminus0$ is $\mathbb{A}^1$-connected over $\operatorname{Spec}\mathbb{Z}$, so this contraction of its
+      $\pi_0$ is trivial. Over any qcqs base $\mathbb{A}^2\smallsetminus0\simeq S^1\wedge\mathbb{G}_m^{\wedge2}$, a simplicial
+      suspension, whose $\pi_0^{\mathrm{Nis}}$ is trivial; and $\mathbb{A}^1$-localization does not lower connectedness at this
+      level, over any base (Morel–Voevodsky), so no dimension shift is needed here. The general unstable connectivity
+      theorem over $\mathbb{Z}$ holds with a shift by one (Bouis–Kundu), which says nothing at this level.
     techniques:
-      - {id: unstable_connectivity, role: contributory}
+      - {id: unstable_connectivity, role: primary}
     citations:
-      - {ref: Morel2012, locator: 'Introduction, Remark 19'}
-      - {ref: SchmidtStrunk2018, locator: null, note: stable version; not yet read}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'Remark 19 read; later literature on the unstable Dedekind case not checked'}
+      - {ref: AntieauElmanto2016, locator: 'Proposition 4.40 (v2, p. 35)', note: 'A^n ∖ 0 ≃ S^{2n−1,n} for n ≥ 1; for n = 2, A^2 ∖ 0 ≃ S^1 ∧ G_m^{∧2}'}
+      - {ref: AntieauElmanto2016, locator: 'Corollary 4.30 (v2, p. 32)', note: 'unstable A¹-connectivity: π_0^Nis X → π_0^{A¹} X is an epimorphism; if π_0^Nis X = ∗ then X is A¹-connected'}
+      - {ref: BouisKundu2025, locator: 'Theorem 3.9 (v2, p. 5); Theorem 1.2 (p. 1)', note: 'shifted unstable connectivity over a qcqs base of valuative dimension d: n-connective ↦ (n − d)-connective'}
+      - {ref: Morel2012, locator: 'Introduction, Remark 19', note: Morel's question for Dedekind bases}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Antieau–Elmanto Proposition 4.40 and Corollary 4.30 and Bouis–Kundu Theorem 3.9 read at the locators (arXiv v2
+        each). That a simplicial suspension has trivial $\pi_0^{\mathrm{Nis}}$, and that a trivial $\pi_0$ has trivial
+        contractions, are the atlas's steps. Pointed out by Konrad, 2026-12-06.
     lean: {status: none}
     added: 2026-12-04
   - id: spec_z_pi_3_2_of_s_3_2
@@ -11565,12 +11596,18 @@ entries:
     value: {latex: '?', plain: '?'}
     statement: >-
       $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ over $\operatorname{Spec}\mathbb{Z}$: Morel's computation
-      ($\mathrm{GW}(k)$ over a perfect field) does not apply. Not determined in the sources the atlas has read.
+      ($\mathrm{GW}(k)$ over a perfect field) does not apply. The stable analogue is known:
+      $\pi_{0,0}(\mathbb{1}_{\mathbb{Z}})\cong\mathrm{GW}(\mathbb{Z})$ (Röndigs 2026; entry `motivic_stable_pi_0_0_spec_z`). Passing from it to
+      this unstable group needs a Freudenthal-type stabilization over $\mathbb{Z}$, for which the atlas knows no source;
+      the unstable connectivity over $\mathbb{Z}$ holds only with a shift (Bouis–Kundu). Not determined in the sources the
+      atlas has read.
     techniques:
       - {id: a1_hurewicz, role: contributory}
     citations:
       - {ref: Morel2012, locator: 'Introduction, Remark 19'}
-    verification: {level: unverified, note: 'needs a literature search on motivic homotopy over Z'}
+      - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'the stable π_{0,0} over Z; read for motivic_stable_pi_0_0_spec_z'}
+      - {ref: BouisKundu2025, locator: 'Theorem 3.9 (v2, p. 5)', note: shifted unstable connectivity}
+    verification: {level: unverified, note: 'open in the sources read; a Freudenthal theorem over Z not searched for systematically'}
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_3_2_sections
