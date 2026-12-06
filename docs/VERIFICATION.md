@@ -2682,3 +2682,28 @@ authors' version, not the typeset issue. For the erratum, Barratt–Mahowald–T
 day) gives the current groups in stems 33, 34, 41; who first corrected 37 and 38 was not traced. The orders in stems 38,
 40, 41 are the atlas's reading of the table's `?` notation (explained under it). Mahowald–Tangora's §§3–8 (the
 differentials) were not checked.
+
+## Log, 2026-12-06 (Claude, C₂ stable: Bredon 1968, *Equivariant homotopy*, verifier of the literature campaign)
+
+Read Bredon, *Equivariant homotopy*, Proceedings of the Conference on Transformation Groups (New Orleans 1967), Springer
+1968, pp. 281–292, in the proceedings volume from Konrad's library (`978-3-642-46141-5.pdf`, sha256 a04e1a8e75f0; PDF
+pp. 294–305), on page images of pp. 281–291. Proofs are left out (p. 281), so its results count as announced. Indexing:
+$S^n(r)$ negates $r$ coordinates (p. 281), the atlas's $S^{n,r}$; $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ (p. 290, (7)) is
+$\pi^{C_2}_{s,w}$ with $s=n$, $w=k$; a map $S^{r+k+j}(r)\to S^{t+k}(t)$ has $s=d=r+j-t$ and $s-w=j$. Also read: Dugger–Isaksen,
+arXiv 1603.09305v1, p. 2 (§1.2), downloaded from arXiv.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Bredon 1968 (proceedings) | Theorem A and the paragraph after it (p. 283) | $\deg f^G$ divisible by $2^{\Phi(d-1)+1}$, best possible for $d\not\equiv0\ (4)$; by $2^{\Phi(d-1)+2}$ for $d=4,8,12$; conjectured for $d\equiv0\ (4)$, Landweber's proof added in proof | note `bredon_landweber_coweight_zero`, problem `bredon_fixed_point_image_conjecture` |
+| Bredon 1968 | Theorem B (p. 283) | $\{f^G\}=0$ for $j=1$, $d\geq4$ and for $j=2$, $d\geq7$; in $2\pi_3$, $4\pi_3$, $8\pi_3$ for $j=3$, $d=8,9,\geq10$; best possible stably | note `bredon_fixed_and_underlying_images` |
+| Bredon 1968 | p. 284, before Theorem C | $g\wedge g$ makes every class of $\pi_j$ a fixed point map when $d\leq2j$ (not additive) | the same note; `fixed_points_split`; erratum `dugger_isaksen_2017_split_citation` |
+| Bredon 1968 | Theorem C, Corollary (pp. 284–285) | the forgetful image vanishes, or lies in $2\pi_3$ or $12\pi_3$, according to $j\in\{1,2,3,6\}$ and $k$ mod 4 or 8; exceptions $(j,k)=(1,1),(2,2),(3,2),(3,3),(6,4)$ from nonzero $f^G$ | note `bredon_fixed_and_underlying_images` |
+| Bredon 1968 | (11), (12) (p. 291) | $\phi$ onto and split for $k\leq0$; onto for $n\geq2k$ or $k\leq0$ | `fixed_points_split`; the erratum |
+| Bredon 1968 | p. 291, after (14) | in $k-1\leq n\leq2k-2$, $n\leq6$, the only nonzero $\tilde\pi_{n,k}=\ker\phi$ are $\tilde\pi_{3,4}=Z_{12}$, $\tilde\pi_{6,6}=Z_2$, $\tilde\pi_{6,7}=Z_2$; $0\to\tilde\pi_{3,2}\to\pi_{3,2}\to\pi_1\to0$ does not split, $\psi\colon\pi_{3,2}\cong\pi_3$, so $\pi_{3,2}\cong Z_{24}$ | cells $(3,2)$, $(3,4)$, $(6,6)$, $(6,7)$ of `araki_iriye_low_stems` |
+| Dugger–Isaksen, arXiv 1603.09305v1 | §1.2 (p. 2) | $\phi$ "is known to be split for $s\geq2w$", citing Bredon, p. 284 | `fixed_points_split`; the erratum |
+
+Comparison: Bredon's four values agree with Araki–Iriye's ($\pi_{3,4}$ and $\pi_{6,7}$ are their kernels, as $\pi_{-1}=0$:
+the atlas's step). Theorems B and C are properties of maps, and the atlas's map rules have no property `zero`, so they went
+into a note, not into map rules. For $s=2w$, $w\geq1$, no source read states that $\phi$ splits. Read but not entered: the
+Smith-theory argument (pp. 281–282), the braid diagram and the spectral sequences (pp. 286–288), the periodicity (5)–(8) and
+Theorem D (pp. 288–290).

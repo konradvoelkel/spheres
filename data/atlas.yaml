@@ -2913,6 +2913,20 @@ references:
       involution whose fixed set has codimension $r$; the doubly stable group $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ has forgetful
       map to $\pi_n$ and fixed point map to $\pi_{n-k}$, so it is the atlas's $\pi^{C_2}_{s,w}$ with $s=n$, $w=k$
       (Araki–Iriye and Landweber write it $\pi^S_{k,n-k}$). Bredon writes $Z_m$ for $\mathbb{Z}/m$.
+  - id: Bredon1968
+    type: incollection
+    authors: [Glen E. Bredon]
+    title: Equivariant homotopy
+    year: 1968
+    venue: Proceedings of the Conference on Transformation Groups (New Orleans, 1967), Springer
+    pages: 281–292
+    mr: MR0250303
+    note: >-
+      A report with the proofs left out ("much too complicated by details to be given here", p. 281); its results count as
+      announced. Read on the page images of the proceedings volume (PDF pp. 294–305 = printed pp. 281–292). $S^n(r)$ is
+      $S^n$ with $r$ coordinates negated, fixed set $S^{n-r}$, the atlas's $S^{n,r}$; $\pi_{n,k}=\lim_t\pi_n(t+k;t)$ is the
+      atlas's $\pi^{C_2}_{s,w}$ with $s=n$, $w=k$, as in Bredon 1967. A stable class of $f\colon S^{r+k+j}(r)\to S^{t+k}(t)$
+      lies in $\pi^{C_2}_{s,w}$ with $s=d=r+j-t$, $w=r-t$, so $s-w=j$.
   - id: GheorgheIsaksen2016
     type: article
     authors: [Bogdan Gheorghe, Daniel C. Isaksen]
@@ -3605,8 +3619,9 @@ map_rules:
     status: proved
     statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is split for $s\geq2w$.
     citations:
-      - {ref: DuggerIsaksen2017, locator: '§1.2', note: 'quoting Bredon, p. 284 (Bredon''s 1968 Tulane paper, not read)'}
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'split for s ≥ 2w, citing Bredon 1968, p. 284, which states onto only (erratum dugger_isaksen_2017_split_citation)'}
       - {ref: Bredon1967, locator: 'Proposition (p. 271)', role: original, note: 'announced without proof: φ: π_{n,k} → π_{n−k} is onto if n ≥ 2k, and onto and split if k ≤ 0; the splitting for all s ≥ 2w is not stated here'}
+      - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C; (11) and (12) (p. 291)', role: original, note: 'announced: every class of π_j is the fixed point map of an equivariant g ∧ g when d ≤ 2j, so φ is onto for n ≥ 2k or k ≤ 0 (12); onto and split for k ≤ 0 (11); no splitting for 0 < 2k ≤ n'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: confirmation, note: 'π^S_{p,q} ≅ λ^S_{p,q} ⊕ π^S_q for p < q or q < −1, split by χ^{q−p}∘Sq: the part s > 2w'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.2 (p. 15)', role: confirmation, note: 'φ∘Sq = id on π^S_n for Sq: π^S_n → π^S_{n,n}; Sq is not additive (sum formula there), so for s = 2w this gives onto, not a splitting'}
       - {ref: ArakiIriye1982, locator: 'Proposition 5.2 (p. 18)', role: confirmation, note: 'θ: π^S_n → π^S_{0,n} is a ring homomorphism with φ∘θ = id: the split for w = 0'}
@@ -3619,7 +3634,10 @@ map_rules:
         Read first-hand on page images (2026-12-05): Bredon 1967's Proposition, which announces onto for $s\geq2w$ and a
         splitting for $w\leq0$ (with $s\geq0$ this lies in $s\geq2w$; for $s<0$ the map is an isomorphism); Araki–Iriye's
         Propositions 4.8, 4.2 and 5.2, which prove the splitting for $s>2w$ and surjectivity for $s=2w$. That these
-        statements combine to cover the rule except the splitting at $s=2w$ is the atlas's reading.
+        statements combine to cover the rule except the splitting at $s=2w$ is the atlas's reading. Bredon 1968, the page
+        Dugger–Isaksen cite, read on the page images (pp. 284, 291) on 2026-12-06: it says onto, and split only for $w\leq0$;
+        so the splitting at $s=2w$, $w\geq1$, rests on Dugger–Isaksen's sentence alone (erratum
+        `dugger_isaksen_2017_split_citation`).
     added: 2026-12-04
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -7770,6 +7788,7 @@ tables:
         value: {latex: '\mathbb{Z}/24', plain: 'Z/24'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 10.11 i) (p. 31)', role: original, note: '(p,q) = (2,1)'}
+          - {ref: Bredon1968, locator: 'p. 291, after (14)', role: original, note: 'announced without proof: 0 → π̃_{3,2} → π_{3,2} → π_1 → 0 with π̃_{3,2} = Z_12, not split; ψ: π_{3,2} → π_3 an isomorphism, so Z/24'}
       - source: {s: 4, w: 3}
         value: {latex: '0', plain: '0'}
         citations:
@@ -7824,6 +7843,7 @@ tables:
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 13.12 iii) (p. 38)', role: original, note: '(p,q) = (6,0)'}
           - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: 0 → Z_2 → π_{6,6} → 16π_0 → 0 by φ, so Z ⊕ Z/2 (the extension splits as 16π_0 is free: the atlas''s step)'}
+          - {ref: Bredon1968, locator: 'p. 291, after (14)', note: 'announced without proof: π̃_{6,6} = Z_2, the kernel of φ'}
       - source: {s: -2, w: -1}
         value: {latex: '0', plain: '0'}
         citations:
@@ -7848,6 +7868,7 @@ tables:
         value: {latex: '\mathbb{Z}/12', plain: 'Z/12'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 10.11 iii) (p. 31)', role: original, note: '(p,q) = (4,-1)'}
+          - {ref: Bredon1968, locator: 'p. 291, after (14)', role: original, note: 'announced without proof: π̃_{3,4} = Z_12, the kernel of φ into π_{−1} = 0, so the whole group'}
       - source: {s: 4, w: 5}
         value: {latex: '0', plain: '0'}
         citations:
@@ -7860,6 +7881,7 @@ tables:
         value: {latex: '\mathbb{Z}/2', plain: 'Z/2'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 13.12 iv) (p. 38)', role: original, note: '(p,q) = (7,-1)'}
+          - {ref: Bredon1968, locator: 'p. 291, after (14)', role: original, note: 'announced without proof: π̃_{6,7} = Z_2, the kernel of φ into π_{−1} = 0, so the whole group'}
       - source: {s: -2, w: 0}
         value: {latex: '0', plain: '0'}
         citations:
@@ -13432,6 +13454,7 @@ notes:
       - {ref: Landweber1969, locator: 'Introduction (p. 125); §4, first paragraph (p. 130)', note: 'verifies a conjecture of Bredon, who had proved the divisibility up to a factor 2 for n ≡ 0 (4) and checked n = 4, 8, 12'}
       - {ref: Bredon1967, locator: 'p. 271, the special results after the Proposition', role: original, note: 'announced without proof: the image is 2^n π_0 for 1 ≤ n ≤ 4, 16π_0 for n = 5, 6, 7, of index 2 in 16π_0 for n = 8, and lies in 16π_0 for n ≥ 4'}
       - {ref: Bredon1967, locator: 'Note added in proof (p. 272)', role: original, note: 'the conjecture a_8 = a_9 = 2^5, a_10 = 2^6, a_11 = 2^7, a_12 = a_13 = a_14 = 2^8 (problem bredon_fixed_point_image_conjecture)'}
+      - {ref: Bredon1968, locator: 'Theorem A and the paragraph after it (p. 283)', note: 'announced: for f: S^{r+k}(r) → S^{t+k}(t), d = r − t, deg f^G is divisible by 2^{Φ(d−1)+1}, best possible for d ≢ 0 (4); by 2^{Φ(d−1)+2} for d = 4, 8, 12; conjectured for every d ≡ 0 (4), "Added in proof": Landweber has a proof'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Corollary 1.2 (v1, p. 2): the image of φ; Landweber, Theorem 2.2, conjectured by Bredon'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Theorem 1.1 (v1, p. 2): η^k divisible by ρ^{k−1} for k = 4j, by ρ^{4j} for k = 4j + ε, 1 ≤ ε ≤ 3, and no higher power'}
       - {ref: GuillouIsaksen2019BredonLandweber, locator: 'Introduction (v1, p. 1): φ(η^5) = −32, φ(π_{5,5}) = 16Z; proof of Corollary 1.2 (p. 9): φ(ρ) = 1, φ(η) = −2'}
@@ -13445,7 +13468,43 @@ notes:
         summand (a nonzero subgroup of $\pi_0$ splits off) and the reading of $\eta^k=\rho^i\alpha$ as a class in stem
         $k+i$ are the atlas's; for $n=5$, $\eta^4$ is divisible by $\rho^3$ (Theorem 1.1, $k=4$). Bredon's announcement
         read on the page images (pp. 271–272) by claude-opus-5-5 on 2026-12-05: his values for $n\le8$ and his conjecture
-        for $8\le n\le14$ agree with Landweber's $b_n$.
+        for $8\le n\le14$ agree with Landweber's $b_n$. Bredon 1968, Theorem A (p. 283), read on the page image on
+        2026-12-06: $2^{\Phi(n-1)+1}$, and $2^{\Phi(n-1)+2}$ for $n=4,8,12$, are Landweber's $b_n$ ($\Phi(n-1)=\theta(n)$, the
+        atlas's count).
+  - id: bredon_fixed_and_underlying_images
+    kind: beyond
+    title: Which classes the fixed point and the underlying map can reach (Bredon)
+    text: >-
+      Bredon announced, with the proofs left out, which stable classes occur as the fixed points or as the underlying
+      map of a $C_2$-map. For $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ (Theorem B): in coweight $s-w=1$, $\phi=0$ for
+      $s\geq4$; in coweight 2, $\phi=0$ for $s\geq7$; in coweight 3 the image lies in $2\pi_3$, $4\pi_3$, $8\pi_3$ for
+      $s=8$, $9$, $\geq10$; best possible stably. For $s\geq2w$ every class of $\pi_{s-w}$ is reached, by a map
+      $g\wedge g$. For $\psi\colon\pi^{C_2}_{s,w}\to\pi_s$ (Theorem C): $\psi=0$ for $s=1$ unless $w=1$ or $4\mid w$; for
+      $s=2$ unless $w=2$ or $w\equiv0,1\pmod4$; for $s=6$ unless $w=4$ or $w\equiv0,2,3\pmod8$; for $s=3$ the image lies
+      in $2\pi_3$ or $12\pi_3$, or is $0$, according to $w$. The exceptions come from nonzero fixed point maps. For maps from an
+      antipodal sphere to a trivial one, the case $s=1$ goes back to J. H. C. Whitehead (1941). These are properties of
+      maps, not cells, so they stay here.
+    about:
+      - {atlas: c2_stable, source: {s: 4, w: 3}}
+      - {atlas: c2_stable, source: {s: 7, w: 5}}
+      - {atlas: c2_stable, source: {s: 10, w: 7}}
+      - {atlas: c2_stable, source: {s: 1, w: 2}}
+      - {atlas: c2_stable, source: {s: 3, w: 2}}
+      - {atlas: c2_stable, source: {s: 3, w: 4}}
+    citations:
+      - {ref: Bredon1968, locator: 'Theorem B and the paragraph after it (p. 283)', note: 'f: S^{r+k+j}(r) → S^{t+k}(t), d = r + j − t: {f^G} = 0 in π_1 for j = 1, d ≥ 4; = 0 in π_2 for j = 2, d ≥ 7; in 2π_3, 4π_3, 8π_3 for j = 3 and d = 8, 9, ≥ 10; for j = 1, d < 4 every value occurs'}
+      - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C', note: 'for d ≤ 2j every element of π_j is {f^G}: g ∧ g on S^{2n}(n) → S^{2m}(m), restricted for smaller d'}
+      - {ref: Bredon1968, locator: 'Theorem C, the paragraph after it, and the Corollary (pp. 284–285)', note: 'f: S^{n+j}(t+k) → S^n(t): j = 1, k ≠ 1, k ≢ 0 (4) ⇒ 0; j = 2, k ≠ 2, k ≢ 0, 1 (4) ⇒ 0; j = 3: k even ≠ 2, k ≢ 0 (8) ⇒ in 2π_3; k odd ≠ 3, k ≢ 1 (4) ⇒ 0; otherwise k odd ⇒ in 12π_3; j = 6, k ≠ 4, k ≢ 0, 2, 3 (8) ⇒ 0; best possible; the Corollary is t = 0, t + k = n + j + 1, the case j = 1 Whitehead 1941, Conner–Floyd 1962'}
+      - {ref: Bredon1967, locator: 'pp. 271–272, φ on π_{n,n−j} for j = 1, 2, 3', role: original, note: 'the fixed point statements announced a year earlier'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Bredon 1968 read on the page images, pp. 281–285 and 291. The translation to $(s,w)$ is the reference note's:
+        Theorem B's $d$ and $j$ are $s$ and $s-w$, Theorem C's $j$ and $k$ are $s$ and $w$. Theorem C allows any $k$;
+        the note does not restrict $w$. Bredon 1967's coweight 1–3 statements (pp. 271–272) were read on 2026-12-05 and not
+        compared line by line with Theorem B here.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
@@ -14535,6 +14594,7 @@ problems:
     history:
       - {date: 1967, event: 'the image announced for n ≤ 8', ref: Bredon1967, locator: 'p. 271, the special results after the Proposition'}
       - {date: 1967, event: 'conjectured for 8 ≤ n ≤ 14', ref: Bredon1967, locator: 'Note added in proof (p. 272)'}
+      - {date: 1968, event: 'restated as divisibility by 2^{Φ(n−1)+2} for n ≡ 0 (mod 4), announced for n = 4, 8, 12; Landweber''s proof noted in proof', ref: Bredon1968, locator: 'Theorem A and the paragraph after it (p. 283)'}
       - {date: 1969, event: 'proved for every n > 0, "thereby verifying a conjecture of Bredon"', ref: Landweber1969, locator: 'Introduction (p. 125); Theorem 2.2 with the definitions of a_n and b_n (pp. 125–126)'}
     about:
       - {atlas: c2_stable, source: {s: 8, w: 8}}
@@ -14551,7 +14611,9 @@ problems:
       note: >-
         Bredon pp. 271–272 and Landweber pp. 125–126 read on the page images (2026-12-05); Landweber's reference [7]
         (p. 137) is Bredon's announcement. That $b_n$ equals Bredon's $a_n$ for $1\leq n\leq14$ is the atlas's count of
-        $\theta(n)$; Landweber's own $a_n$ is a different number ($2^{\theta(n)}$).
+        $\theta(n)$; Landweber's own $a_n$ is a different number ($2^{\theta(n)}$). Bredon 1968, Theorem A (p. 283), read on
+        the page image on 2026-12-06: $\Phi(n-1)$ there is $\theta(n)$, so $2^{\Phi(n-1)+1}$ and $2^{\Phi(n-1)+2}$ are Landweber's
+        $b_n$ (the atlas's count).
     added: '2026-12-05'
   - id: morel_rational_witt_cohomology_conjecture
     title: Morel's conjecture on the rational stable stems over a regular base
@@ -15066,6 +15128,42 @@ errata:
         Theorem 13.12 and Proposition 4.8 read on the page images of the scan (pp. 18, 38; p. 38 at 300 dpi). That the
         subscript is a misprint is the atlas's reading, drawn from Proposition 4.8 and the other items.
     added: '2026-12-05'
+  - id: dugger_isaksen_2017_split_citation
+    kind: citation
+    title: Dugger–Isaksen, §1.2, the splitting of the fixed point map for $s\geq2w$ attributed to Bredon
+    statement: >-
+      Dugger and Isaksen write that $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is known to be split for $s\geq2w$, citing
+      Bredon's 1968 report, p. 284. That page shows that every class of $\pi_{s-w}$ is the fixed point map of an
+      equivariant $g\wedge g$ when $s\geq2w$; the construction is not additive, and Bredon concludes only that $\phi$ is
+      onto there, (12) on p. 291. He states a splitting for $w\leq0$ only, (11). Araki and Iriye prove the splitting for
+      $s>2w$ (Proposition 4.8). For $s=2w$ with $w\geq1$ no source read states one.
+    sources:
+      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', says: '$\phi$ "is known to be split for $s\geq2w$", citing Bredon, p. 284'}
+      - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C', says: 'every element of $\pi_j$ is $\{f^G\}$ for $d\leq2j$, via $g\wedge g$'}
+      - {ref: Bredon1968, locator: '(11) and (12) (p. 291)', says: '$\phi$ onto and split for $k\leq0$; onto for $n\geq2k$ or $k\leq0$'}
+      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', says: '$\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$, that is $s>2w$ or $w<0$'}
+    about:
+      - {atlas: c2_stable, source: {s: 2, w: 1}}
+      - {atlas: c2_stable, source: {s: 4, w: 2}}
+      - {atlas: c2_stable, source: {s: 6, w: 3}}
+    resolution:
+      state: open
+      text: >-
+        What Bredon states is settled by reading him: onto for $s\geq2w$, split for $w\leq0$. Whether $\phi$ splits at
+        $s=2w$, $w\geq1$, is not settled by the sources read; Araki–Iriye's squaring $Sq$ is a set-theoretic section there,
+        additive only up to a correction term (Proposition 4.2).
+    atlas_choice: >-
+      The map rule `fixed_points_split` keeps the region $s\geq2w$ as Dugger–Isaksen state it; its verification note
+      says that the line $s=2w$, $w\geq1$, rests on their sentence alone.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: >-
+        Dugger–Isaksen arXiv 1603.09305v1, p. 2, and Bredon 1968, pp. 284 and 291, read on page images on 2026-12-06;
+        Araki–Iriye's Propositions 4.2 and 4.8 read on 2026-12-05. That no read source covers $s=2w$, $w\geq1$, is the
+        atlas's reading.
+    added: '2026-12-06'
   - id: mahowald_tangora_1967_table_1_1_2
     kind: error
     title: Mahowald–Tangora 1967, Table 1.1.2, in the stems 33, 34, 37, 38, 40 and 41

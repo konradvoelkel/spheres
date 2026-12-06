@@ -39,6 +39,12 @@
   (W068): no warning. Rationalized values appear in the grid only in the ℚ view and no longer widen windows (SPEC
   §13.20): the classical stable window ends at stem 127, not 142 (stems 127–141 held rational values only); the motivic
   stable window keeps stem 64 as its configured end.
+- Bredon, *Equivariant homotopy* (Proceedings of the Conference on Transformation Groups, 1968), read from the
+  proceedings volume Konrad supplied: Dugger–Isaksen cite its p. 284 for the splitting of the $C_2$ fixed point map for
+  $s\geq2w$, but Bredon states only that it is onto there, and split for $w\leq0$; erratum
+  `dugger_isaksen_2017_split_citation` (open: no source read splits it on $s=2w$, $w\geq1$). A note `beyond` on which
+  classes the fixed point and underlying maps can reach (Theorems B and C, announced); his values at $(3,2)$, $(3,4)$,
+  $(6,6)$, $(6,7)$ cited on the Araki–Iriye cells (all agree), and Theorem A in the history of Bredon's conjecture.
 
 ## 2026-12-05 (late) — the repository is `spheres`; literature packages: Barratt–Jones–Mahowald, Adams, Miller–Ravenel, Miller–Ravenel–Wilson, Voevodsky, Morel, Araki–Iriye, Bredon, Gheorghe–Isaksen, Gheorghe–Isaksen–Krause–Ricka, Déglise–Fasel–Khan–Jin, Asok–Doran–Fasel
 
