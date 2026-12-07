@@ -85,7 +85,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   Asok–Fasel–Hopkins Theorem 5.3.3 (a rationalized family).
 - [ ] Toda's Part I (1965) and Part II (1966) disagree at two 3-primary cells, $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$ (open
   Dissent entry `toda_1965_1966_three_primary_stem_30_32`; the atlas keeps Part II). A modern 3-primary unstable table
-  would settle it: Toda 2003 (Himeji Dokkyo Univ. Econoinformatics 29), not in the library.
+  would settle it: Toda, *Unstable 3-primary homotopy groups of spheres*, Econoinformatics 29 (Himeji Dokkyo Univ.,
+  2003), stems up to 80; a scan is on Ravenel's Rochester page (`otherpapers/Toda03-ocr.pdf`), not yet fetched.
 - [ ] `p_adic_field` (SPEC §13.18): review the items that require `nonreal`, `cd_le_2` or `finite_cd_level_4`, then give
   the base those properties.
 - [ ] ABH first stem below $r=d-3$ (15 cells opened on 2026-12-05): read Röndigs–Spitzweck–Østvær at a locator for the

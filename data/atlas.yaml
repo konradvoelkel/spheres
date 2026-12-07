@@ -2227,6 +2227,20 @@ references:
       has order $p$ (Barratt's conjecture; Toda had the exponent $p^2$). Proved by exhibiting
       $\pi_k(S^3)_{(p)}$ as a retract of $\pi_{k+1}(S^{2p+1};\mathbb{Z}/p)$. Entered as the exponent rule
       `selick_odd_exponent_s3`.
+  - id: Selick1977
+    type: thesis
+    authors: [Paul Selick]
+    title: Odd primary torsion in the homotopy groups of spheres
+    year: 1977
+    venue: PhD thesis, Princeton University
+    note: >-
+      Not read. Recorded as the thesis behind `Selick1978`, as Cohen–Moore–Neisendorfer cite it (the exponent $p$ of
+      $S^3$ at odd $p$). The atlas cites the journal version, which was read.
+    not_seen:
+      wanted: >-
+        Whether the thesis proves more than the journal version `Selick1978` (the exponent $p$ of $\pi_k(S^3)$ at odd
+        primes): further odd-primary torsion results in the homotopy groups of spheres that the atlas could enter.
+      searched: '2026-12-07: no digital copy found on the open web; listed by ProQuest (Ann Arbor, 1977), not in Konrad''s library.'
   - id: Ravenel2003
     type: book
     authors: [Douglas C. Ravenel]
