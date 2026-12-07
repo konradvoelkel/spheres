@@ -28,6 +28,7 @@ are in the gitignored `CLAUDE.local.md`.
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
 | `CLAUDE.local.md` | Local, gitignored: paths of this machine (playbook, server repo, literature cache, library) and the server notes. |
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs; Konrad's decision of 2026-12-06 (referenced, not a dependency). |
+| `research/lean-tauceti-comparison.md` | TauCeti for the Lean side; Konrad's decision of 2026-12-07: a dependency, pinned to a nightly tag (SPEC §5.4), adapter `lean/AtlasOfSpheres/TauCeti.lean`. |
 | `.claude/agents/literature-reader.md` | The subagent that reads one paper for the literature campaign (Sonnet, effort medium). |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |
 

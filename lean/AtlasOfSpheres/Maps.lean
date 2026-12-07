@@ -31,22 +31,22 @@ theorem fixed_points_split (s w : ℤ) (h : s ≥ 2 * w) :
   sorry
 -- ATLAS-STUB-END: fixed_points_split
 
--- ATLAS-STUB-BEGIN: freudenthal_edge  sha256:3811ce0984a4bbd0
+-- ATLAS-STUB-BEGIN: freudenthal_edge  sha256:eebf7862c01fdb64
 /-- Atlas map rule `freudenthal_edge`: Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_edge (n i : ℤ) (h : i = (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
-    Function.Surjective (AtlasMap "stab_classical" (Additive (SpherePi n.toNat i.toNat)) (StableStem (-n + i))) := by
+    Function.Surjective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: freudenthal_edge
 
--- ATLAS-STUB-BEGIN: freudenthal_iso  sha256:60797bc873bb5756
+-- ATLAS-STUB-BEGIN: freudenthal_iso  sha256:b904c68ebda1920f
 /-- Atlas map rule `freudenthal_iso`: Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
-    Function.Bijective (AtlasMap "stab_classical" (Additive (SpherePi n.toNat i.toNat)) (StableStem (-n + i))) := by
+    Function.Bijective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: freudenthal_iso
@@ -241,12 +241,12 @@ theorem af_real_realization_a3_onto_pi3_s2 (p q a b : ℤ) (h : p = 5 ∧ q = 3 
   sorry
 -- ATLAS-STUB-END: af_real_realization_a3_onto_pi3_s2
 
--- ATLAS-STUB-BEGIN: hopf_edge_suspension_iso  sha256:366e2417da1ec506
+-- ATLAS-STUB-BEGIN: hopf_edge_suspension_iso  sha256:6a498bbd3b147277
 /-- Atlas map rule `hopf_edge_suspension_iso`: Suspension at the edge of the stable range is an isomorphism for $S^1$, $S^3$, $S^7$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem hopf_edge_suspension_iso (n i : ℤ) (h : i = (2 * n) - 1 ∧ (n = 1 ∨ n = 3 ∨ n = 7)) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
-    Function.Bijective (AtlasMap "stab_classical" (Additive (SpherePi n.toNat i.toNat)) (StableStem (-n + i))) := by
+    Function.Bijective (stabClassical n.toNat i.toNat (-n + i)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hopf_edge_suspension_iso

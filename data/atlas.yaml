@@ -17767,6 +17767,9 @@ efforts:
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/SimplyConnected.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Sphere.lean
       - url: https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json (entry lean4-tauceti-circle)
+      - url: https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology
+        label: tag main-2026-12-06, the atlas's pin
+        decls: [TauCeti.subsingleton_homotopyGroup_sphere_of_lt, TauCeti.homotopyGroupSphereAddEquiv, TauCeti.EuclideanSpace.subsingleton_homotopyGroup_sphere, TauCeti.EuclideanSpace.sphereHomeomorphCircle, Circle.fundamentalGroupMulEquiv]
     people:
       - AI contributors under the Tau Ceti project (Lean FRO / Mathlib Initiative incubation); roadmap commits by Paul Lezeau
       - Kim Morrison
@@ -17779,17 +17782,18 @@ efforts:
       - toda_unstable_table
     translatable:
       to_mathlib: yes
-      note: Lean 4 on mathlib with mathlib's HomotopyGroup and Metric.sphere (the atlas's exact model); porting is upstreaming, mainly a review-capacity question.
+      note: Lean 4 on mathlib with mathlib's HomotopyGroup and Metric.sphere (the atlas's exact model). The atlas depends on TauCeti since 2026-12-07 and proves with it the cells listed below and the rules classical_vanishing and pi_i_s1_vanishing. TauCeti says it does not upstream to mathlib, so getting these into mathlib would be a separate port.
     checked:
-      on: '2026-12-05'
+      on: '2026-12-07'
       by: claude-opus-5-5
       sources:
+        - https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology
         - https://github.com/TauCetiProject/TauCeti (README)
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/HomotopyGroup.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/SimplyConnected.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Sphere.lean
         - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json (entry lean4-tauceti-circle)
-    note: "Cells: toda_unstable_table n1_i1, toda_unstable_table n2_i1, toda_unstable_table n3_i2, toda_unstable_table n4_i3, toda_unstable_table n5_i4, toda_unstable_table n6_i5, toda_unstable_table n7_i6, toda_unstable_table n8_i7, toda_unstable_table n2_i2, toda_unstable_table n3_i3, toda_unstable_table n4_i4, toda_unstable_table n5_i5, toda_unstable_table n6_i6, toda_unstable_table n7_i7, toda_unstable_table n8_i8, toda_unstable_table n1_i2. Biggest find of this survey. TauCeti is an AI-written library downstream of mathlib, humans own the roadmaps (TauCetiRoadmap), CI runs axiom audits per README. Very active (push 2026-12-05). Sphere statements live on EuclideanSpace ℝ (Fin (n+1)) unit spheres, i.e. directly comparable to the atlas's SpherePi. The circle file was read only via Vilin97's inventory, so its declaration names are unconfirmed. I did not build TauCeti."
+    note: "Cells: toda_unstable_table n1_i1, toda_unstable_table n2_i1, toda_unstable_table n3_i2, toda_unstable_table n4_i3, toda_unstable_table n5_i4, toda_unstable_table n6_i5, toda_unstable_table n7_i6, toda_unstable_table n8_i7, toda_unstable_table n2_i2, toda_unstable_table n3_i3, toda_unstable_table n4_i4, toda_unstable_table n5_i5, toda_unstable_table n6_i6, toda_unstable_table n7_i7, toda_unstable_table n8_i8, toda_unstable_table n1_i2. Biggest find of this survey. TauCeti is an AI-written library downstream of mathlib, humans own the roadmaps (TauCetiRoadmap), CI runs axiom audits per README. Very active (push 2026-12-05). Sphere statements live on EuclideanSpace ℝ (Fin (n+1)) unit spheres, i.e. directly comparable to the atlas's SpherePi. Built from source at tag main-2026-12-06 on 2026-12-07 and used by lean/AtlasOfSpheres/TauCeti.lean: the declarations named under where elaborate, and the proofs built on them depend only on the three standard axioms."
   - id: tauceti_hopf_fibrations
     kind: formalization
     title: 'TauCeti: complex and quaternionic Hopf fibrations, π₃(S²)≅ℤ, π_k(S³)≅π_k(S²)'
@@ -17800,6 +17804,9 @@ efforts:
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Topology/ComplexProjectiveSpace/Hopf/Sphere2.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Topology/ComplexProjectiveSpace/Hopf/Exact.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Topology/QuaternionicProjectiveSpace/Hopf/Exact.lean
+      - url: https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/Topology/ComplexProjectiveSpace/Hopf/Sphere2.lean
+        label: tag main-2026-12-06, the atlas's pin
+        decls: [TauCeti.hopfSphere2HomotopyGroupMulEquiv, TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2]
     people:
       - AI contributors under the Tau Ceti project
     year: 2026
@@ -17808,7 +17815,7 @@ efforts:
       - toda_unstable_table
     translatable:
       to_mathlib: yes
-      note: same foundations as the atlas; classical_hopf_iso is exactly bijective_homotopyGroupMap_hopfSphere2 up to the ℤ-indexing of the atlas statement.
+      note: same foundations as the atlas; classical_hopf_iso is exactly bijective_homotopyGroupMap_hopfSphere2 up to the ℤ-indexing of the atlas statement. Since 2026-12-07 the atlas proves classical_hopf_iso and the cell toda_unstable_table n2_i3 with it, moving base points by a reflection. TauCeti does not upstream to mathlib.
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
@@ -17826,6 +17833,9 @@ efforts:
     where:
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Suspension.lean
+      - url: https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
+        label: tag main-2026-12-06, the atlas's pin
+        decls: [TauCeti.stableStem, TauCeti.stableStem.ι, TauCeti.sphereSuspensionHom, TauCeti.sphereNorthPole]
     people:
       - AI contributors under the Tau Ceti project
     year: 2026
@@ -17835,14 +17845,14 @@ efforts:
       - toda_stable_stems
     translatable:
       to_mathlib: yes
-      note: this is a real definition that could replace the atlas's `axiom StableStem` and `AtlasMap "stab_classical"` placeholders in Core.lean/Maps.lean.
+      note: a real definition; since 2026-12-07 it replaces the atlas's `axiom StableStem` and `AtlasMap "stab_classical"` (lean/AtlasOfSpheres/TauCeti.lean, `StableStem` and `stabClassical`). TauCeti does not upstream to mathlib.
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
       sources:
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/StableHomotopy/StableStem.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/Suspension.lean
-    note: "Cells: toda_stable_stems k0, toda_stable_stems k1. Coordination point: the atlas Lean layer should import or mirror TauCeti.stableStem and TauCeti.sphereSuspensionHom rather than invent its own. Freudenthal itself is scheduled in TauCeti's HomotopySpheres roadmap (Layer 3A.4)."
+    note: "Cells: toda_stable_stems k0, toda_stable_stems k1. The atlas's Lean layer imports TauCeti.stableStem and TauCeti.sphereSuspensionHom since 2026-12-07. Freudenthal itself is scheduled in TauCeti's HomotopySpheres roadmap (Layer 3A.4) and its GeneralizedCohomology roadmap (G2.5); until it lands, freudenthal_iso, freudenthal_edge and the stable stem values stay sorry."
   - id: tauceti_hurewicz_whitehead_fibrations
     kind: formalization
     title: "TauCeti: Hurewicz theorem (incl. Serre's mod-C version), Whitehead theorem, LES of Serre fibrations, Whitehead tower"
@@ -18059,7 +18069,7 @@ efforts:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicTopology/STATUS.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/EtaleHomotopyTypes/STATUS.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/RationalHomotopyModels/STATUS.md
-    note: 'HomotopySpheres STATUS (2026-12-03): no layer complete; Layer 3 partial (James reduced product, James–Hopf map, parallelizable-spheres steps); remaining: cones and stems, James equivalence, EHP, Toda brackets, Hopf invariant via cone K-theory; Layer 4 (stable J, Bott) partial. Committers are not necessarily authors. EtaleHomotopyTypes roadmap not read: unconfirmed. Status 2026-12-05 (STATUS.md files of the roadmaps): HomotopySpheres STATUS (2026-12-05): no layer complete; layer 3 has the James reduced product, the James–Hopf map and most steps of the parallelizable-spheres argument except the Hopf invariant itself; layers 4 and 9A one finite ingredient each; h-cobordism, Θ_n, stable stems, Bott periodicity, framed bordism, surgery and the Kervaire–Milnor sequence not begun. AlgebraicTopology: layer 1 (van Kampen via fundamental groupoids) done; Poincaré duality, absolute Hurewicz, Whitehead, Künneth spectral sequence and non-freeness of C_p × C_p actions on spheres other than S¹ proved; relative Hurewicz and others open. EtaleHomotopyTypes: only the profinite completion of pro-groups; pro-space homotopy theory not begun. RationalHomotopyModels: Sullivan algebras and lifting (layer 1) done; minimal models, spaces, formality not begun.'
+    note: 'HomotopySpheres STATUS (2026-12-03): no layer complete; Layer 3 partial (James reduced product, James–Hopf map, parallelizable-spheres steps); remaining: cones and stems, James equivalence, EHP, Toda brackets, Hopf invariant via cone K-theory; Layer 4 (stable J, Bott) partial. Committers are not necessarily authors. EtaleHomotopyTypes roadmap not read: unconfirmed. Status 2026-12-05 (STATUS.md files of the roadmaps): HomotopySpheres STATUS (2026-12-05): no layer complete; layer 3 has the James reduced product, the James–Hopf map and most steps of the parallelizable-spheres argument except the Hopf invariant itself; layers 4 and 9A one finite ingredient each; h-cobordism, Θ_n, stable stems, Bott periodicity, framed bordism, surgery and the Kervaire–Milnor sequence not begun. AlgebraicTopology: layer 1 (van Kampen via fundamental groupoids) done; Poincaré duality, absolute Hurewicz, Whitehead, Künneth spectral sequence and non-freeness of C_p × C_p actions on spheres other than S¹ proved; relative Hurewicz and others open. EtaleHomotopyTypes: only the profinite completion of pro-groups; pro-space homotopy theory not begun. RationalHomotopyModels: Sullivan algebras and lifting (layer 1) done; minimal models, spaces, formality not begun. Named targets in HomotopySpheres (read 2026-12-06): layer 9.1–9.4 the stems 0–6 (sphere_homotopyGroup_fourthStem, sphere_homotopyGroup_fifthStem, nonempty_sphere_homotopyGroup_sixthStem), 9A.1 nonempty_sphere_homotopyGroup_seventhStem (ℤ/240 for n ≥ 9), Freudenthal in 3A.4; the atlas depends on TauCeti since 2026-12-07, so each that lands proves the matching cells once the pin moves (research/lean-tauceti-comparison.md).'
   - id: vilin97_homotopy_groups_lean
     kind: formalization
     title: Homotopy Groups in Lean (benchmark, tracker and atlas)

@@ -493,6 +493,13 @@ state each atlas entry against them, proof `sorry`. The value of the track is:
 Consequently `lean.status: proved` is unreachable while a statement mentions a placeholder;
 the audit enforces that.
 
+The classical atlases are the exception (2026-12-07): their objects are real definitions in the
+hand-written `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the unit spheres
+(`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
+stabilization between them (`stabClassical`, the map of `stab_classical`; the other atlas maps stay
+the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
+with helper lemmas in that file; the audit (§5.3) reports these as proved.
+
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
 - **File mapping**: `lean/AtlasOfSpheres/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
@@ -525,12 +532,22 @@ declaration, runs `lake env lean`, and classifies: depends on `sorryAx` ⇒ `stu
 only on `Core.lean` placeholder axioms ⇒ "proved modulo placeholders" (shown, but not
 `proved`); only on the standard three axioms ⇒ `proved`. Mismatches with YAML are reported.
 
-### 5.4 Toolchain
+### 5.4 Toolchain (loosened 2026-12-07)
 
-`lean-toolchain` and the mathlib dependency pinned to a mathlib release tag (`lakefile.toml`,
-`lake-manifest.json` committed); `lake exe cache get` in CI. mathlib is only needed for
-`Field`/`PerfectField` today and for future targets; the cache is several GB, so local work
-checks `df -h` first and puts it on a larger disk if needed.
+Lean's dependency is **TauCeti** (`github.com/TauCetiProject/TauCeti`, Apache-2.0), pinned to one of
+its nightly tags `main-YYYY-MM-DD` in `lakefile.toml`; `lean-toolchain` and mathlib follow TauCeti's
+pin (`lake-manifest.json` committed, mathlib `inherited`). Before 2026-12-07 the rule was a mathlib
+release tag; Konrad loosened it to TauCeti nightlies because TauCeti's toolchain tags lag far behind
+its homotopy theory (`research/lean-tauceti-comparison.md`). Nightlies may run on a Lean release
+candidate. The tag moves by hand, in a commit of its own, after `lake update` and a full
+`lake build` and audit (§5.3); the TauCeti declarations the adapter uses are listed in
+`AtlasOfSpheres/TauCeti.lean`.
+
+TauCeti is **built from source**: its own olean fetcher runs unpinned remote code and is not used.
+mathlib comes from `lake exe cache get`; CI caches the other packages' builds keyed on
+`lake-manifest.json` and `lean-toolchain`, so a new pin costs one TauCeti build (a few minutes). The
+packages are several GB, so local work checks `df -h` first and puts them on a larger disk if
+needed.
 
 ### 5.5 What the site shows of it (2026-12-04)
 

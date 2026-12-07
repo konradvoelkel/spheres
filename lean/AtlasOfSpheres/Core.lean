@@ -12,6 +12,7 @@ import Mathlib.NumberTheory.Padics.PadicIntegers
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Int.Basic
+import AtlasOfSpheres.TauCeti
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -23,15 +24,18 @@ stated and kept in sync (SPEC §5). A statement that depends on these placeholde
 proved. Replacing a placeholder by a real mathlib definition is exactly the formalization roadmap
 listed on the site's `/lean/` page.
 
-The classical unstable atlas needs no placeholder: its groups are mathlib's homotopy groups of
-the unit sphere (`SpherePi`), so its statements can be proved outright. The groups that values
-denote (SPEC §15.5) are real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN`
-(`A ⊗ ℤ/n` as `A/nA`), `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
+The classical atlases need no placeholder. Their groups are real definitions, in
+`AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
+stable stems (`StableStem`, a colimit along TauCeti's suspension homomorphisms) and the
+stabilization between them (`stabClassical`), so their statements can be proved outright, and
+those that TauCeti already proves are (SPEC §5.4). The groups that values denote (SPEC §15.5) are
+real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN` (`A ⊗ ℤ/n` as `A/nA`),
+`IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
 `TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`).
 
 Where a placeholder has a real counterpart outside mathlib, its docstring names it. Most are in
-Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on the same Lean and mathlib as this
-project), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
+Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
+project's pin until 2026-12-07), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
 `research/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
 cites it, and may mirror a definition here once that definition has been read for fidelity, because
 PaperLib is machine-generated.
@@ -151,27 +155,8 @@ noncomputable instance (k : Type u) [CommRing k] : AddCommGroup (GWtilde k) := G
 
 /-! ## Classical, `C₂`-equivariant and étale -/
 
-/-- The unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` (mathlib). -/
-abbrev Sphere (n : ℕ) : Type := Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
-
-/-- The base point `e₀` of `Sⁿ`. TauCeti and PaperLib use the last basis vector instead
-(`TauCeti.sphereNorthPole`); results taken from them need a change of base point. -/
-noncomputable def Sphere.pt (n : ℕ) : Sphere n :=
-  ⟨EuclideanSpace.single 0 1, by simp⟩
-
-/-- `πᵢ(Sⁿ)`, mathlib's homotopy group at the base point (a group for `i ≥ 1`). -/
-abbrev SpherePi (n i : ℕ) : Type := HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)
-
-/-- Placeholder: the stable stem `π^s_k` (mathlib has no stable homotopy groups). PaperLib defines
-it as `PaperLib.TopSequentialSpectrum.stableHomotopyGroup AlgebraicTopology.sphereSequentialSpectrum k`,
-the colimit of the groups `πᵢ(Sⁿ)` of the spheres `Sphere n` above (effort
-`paperlib_stable_homotopy_groups`); mirroring it here needs a reduced suspension, which mathlib lacks. -/
-axiom StableStem (k : ℤ) : Type
-
-/-- Placeholder: its group structure. -/
-axiom StableStem.group (k : ℤ) : AddCommGroup (StableStem k)
-
-noncomputable instance (k : ℤ) : AddCommGroup (StableStem k) := StableStem.group k
+/-! `Sphere`, `SpherePi`, `StableStem` and the stabilization `stabClassical` are real definitions,
+in `AtlasOfSpheres/TauCeti.lean` (mathlib and TauCeti). -/
 
 /-- Placeholder: the `C₂`-equivariant unstable group `π^{C₂}_{a,b}(S^{p,q})`. -/
 axiom C2Pi (p q a b : ℕ) : Type

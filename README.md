@@ -15,13 +15,14 @@ against `schema/atlas.schema.json` and against itself (references, indices, stat
 consistency within and across atlases). `scripts/build_browser_data.py` expands families, rules and transport
 along the maps into a bundle, and `web/build.mjs` renders the static site from it (KaTeX at build time, a
 little vanilla JavaScript, nothing loaded from other servers). `scripts/sync_lean_stubs.py` generates a Lean 4 statement for
-every item that can be stated, against placeholder notions in `lean/AtlasOfSpheres/Core.lean`; every proof is
-`sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
+every item that can be stated: the classical ones against real definitions from mathlib and TauCeti
+(`lean/AtlasOfSpheres/TauCeti.lean`), 30 of them proved with TauCeti's theorems; the others against placeholder
+notions in `lean/AtlasOfSpheres/Core.lean`, proof `sorry`. The write path in `service/` (suggestions, moderation with Claude drafts, expert votes, a publisher that
 commits and rebuilds) exists but is not live; the public site is built without it.
 
 ## Quick start
 
-Python 3.13 with `uv`, Node with `npm`; Lean and mathlib only for the Lean build.
+Python 3.13 with `uv`, Node with `npm`; Lean, TauCeti and mathlib only for the Lean build (TauCeti is built from source, a few minutes).
 
 ```bash
 uv sync --frozen
@@ -51,6 +52,7 @@ Everything at once, as CI runs it: `./check.sh`.
 | `SECURITY.md` | What the site exposes; how to report a problem. |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs, and the decision. |
+| `research/lean-tauceti-comparison.md` | TauCeti for the Lean side: coverage, fit, the experiment, and the decision to depend on it. |
 
 ## Licences
 

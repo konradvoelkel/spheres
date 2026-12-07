@@ -530,11 +530,12 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   const w = watch(page, baseURL);
   await page.goto("/lean/");
   await expect(page.locator("h1")).toHaveText("Formalization roadmap");
-  await expect(page.locator("main")).toContainText("nothing here is “proved in Lean” while it depends on a placeholder or on sorry");
+  await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while it depends on a placeholder or on sorry");
   const cards = page.locator(".cards.lean-summary .card");
   await expect(cards).toHaveCount(4);
   await expect(cards.first().locator("h3")).toHaveText(/^\d+ Lean statements$/);
   await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
+  await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
   // the placeholder of the C₂-equivariant stable stems: its group structure folded in, its items linked to their Lean sections
   const row = page.locator("#ph-C2StablePi");
   await expect(row).toContainText("C2StablePi.group");
@@ -547,9 +548,9 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   const cell = page.locator('td a[href^="#lean-"]').first();
   const target = (await cell.getAttribute("href")).slice(1);
   await expect(page.locator(`pre#${target}`)).toContainText("C2StablePi");
-  // a family on mathlib's homotopy groups only, and an entry without a statement, with the reason
+  // a family on mathlib's homotopy groups only, proved with TauCeti, and an entry without a statement, with the reason
   await page.goto("/classical-unstable/f/pi_i_s1_vanishing/");
-  await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib notions");
+  await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
   await expect(page.locator("#lean-pi_i_s1_vanishing")).toContainText("theorem pi_i_s1_vanishing");
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
   await expect(page.locator("h2#lean + p")).toContainText("No Lean statement");

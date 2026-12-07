@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-07 — Lean on TauCeti: the classical spheres are real, 30 statements proved
+
+- Konrad: the Lean track depends on TauCeti (`github.com/TauCetiProject/TauCeti`, Apache-2.0), pinned to the nightly
+  tag `main-2026-12-06`; Lean `v4.37.0-rc1` and mathlib follow TauCeti's pin. SPEC §5.4 loosened from "a mathlib
+  release tag" to a TauCeti nightly, moved by hand. TauCeti is built from source (its olean fetcher runs unpinned
+  remote code); CI caches its build keyed on the manifest and the toolchain. Assessment:
+  `research/lean-tauceti-comparison.md`.
+- `lean/AtlasOfSpheres/TauCeti.lean` (hand-written): `Sphere`, `SpherePi` (base point now TauCeti's north pole),
+  `StableStem` as TauCeti's colimit of the $\pi_{k+j+2}(S^{j+2})$, and `stabClassical`, the real stabilization. The
+  placeholders `axiom StableStem`, `StableStem.group` and `AtlasMap "stab_classical"` are gone: the 84 classical stable
+  values and the three Freudenthal map rules are stated without placeholders (457 of 740 statements now need none).
+- 30 statements proved with TauCeti's theorems, the audit finding only the three standard axioms: the rules
+  `classical_vanishing` and `classical_hopf_iso`, the family `pi_i_s1_vanishing`, and 27 cells of Toda's table
+  ($\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$, the circle row, $\pi_3(S^2)\cong\mathbb{Z}$). `/lean/` says so.
+- The efforts `tauceti_*` point at the pinned tag and name the declarations used.
+
 ## 2026-12-07 — "Download raw data [JSON]" and "Download PDF" on every page
 
 - Konrad: each page ends with two buttons. *Download raw data [JSON]* gives the page's own file under `/data/`

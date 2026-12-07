@@ -14,7 +14,9 @@ the integral groups the placeholders name; nor has a map rule that holds only af
 or rationalization (SPEC §13.19). At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
-classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the others their placeholders.
+classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
+stable stems (`StableStem`), the others their placeholders. The map `stab_classical` is the real
+stabilization `stabClassical`; the other maps are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`.
@@ -1046,7 +1048,7 @@ def map_rule_block(
         }
 
     b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
-    f = f'AtlasMap "{m.id}" ({a}) ({b})'
+    f = map_term(m.id, a, b)
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     doc = _doc(
@@ -1227,6 +1229,21 @@ def decl(b: Block) -> str:
 
 
 # ---- entries, for the validator and the bundle ----------------------------------------------
+
+
+def map_term(map_id: str, a: str, b: str) -> str:
+    """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`: a real definition
+    where `AtlasOfSpheres/TauCeti.lean` has one (`stabClassical`), else the placeholder
+    `AtlasMap`."""
+    if map_id == "stab_classical":
+        src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
+        dst = re.fullmatch(r"StableStem (.+)", b)
+        if src is None or dst is None:
+            raise ValueError(
+                f"stab_classical between unexpected cells: {a!r} → {b!r}"
+            )
+        return f"stabClassical {src[1]} {src[2]} ({dst[1].strip('()')})"
+    return f'AtlasMap "{map_id}" ({a}) ({b})'
 
 
 def lean_entries(A: Atlas) -> list[dict[str, Any]]:

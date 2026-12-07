@@ -49,7 +49,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
 | `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
 | `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer, with a wild guess for a cell without a known value; selection carried across atlases), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/tables/`, `/notes/`, `/dissent/`, `/refs/`, text pages (with `/news/`, what's new); the release or "Unreleased" and the commit in every footer; "Cite this cell" in the drawer and the same `@misc` on item pages and About; per atlas a Source / Reliability / Completeness box; `atlas.json` with release, commit and build date; `/data/` with every cell as JSON, one file for all atlases and one per atlas, and each page's raw data, schema-checked (`tests/test_export_cells.py`, `tests/test_export_pages.py`), readable from other sites (CORS); "Download raw data [JSON]" and "Download PDF" (print layout) at the end of every page; with the write path also `/contribute/`, `/submissions/`, `/votes/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD, no page above 2 MB, every plain-HTML formula read as KaTeX reads it); looked at in light, dark and phone width |
-| `lean/` | `Core.lean` placeholders per atlas kind and one generated statement per item or table cell that can be stated, every proof `sorry`; mathlib pinned | `lake build`; `scripts/sync_lean_stubs.py --check`; the axiom audit (`--status-from-lean`); `tests/test_lean_*.py` |
+| `lean/` | `Core.lean` placeholders for the motivic, $C_2$ and étale atlases; `TauCeti.lean` the classical objects on TauCeti (homotopy groups of spheres, stable stems, stabilization); one generated statement per item or table cell that can be stated; 30 classical proofs from TauCeti, the rest `sorry`; TauCeti pinned to a nightly tag, mathlib through it | `lake build`; `scripts/sync_lean_stubs.py --check`; the axiom audit (`--status-from-lean`); `tests/test_lean_*.py` |
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/` | `tests/test_efforts.py`, E090 |
 | `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
 | `scripts/lit.py`, `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
@@ -68,7 +68,9 @@ switch that is off.
 - Every item at `citation_checked` was read at its locator; `docs/VERIFICATION.md` records what was read. The table
   above gives the counts per section; `expert_reviewed` is Konrad's and not yet set anywhere.
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against the placeholders. None is proved: every proof is `sorry`.
+- The Lean statements type-check against mathlib, TauCeti and the placeholders. 30 are proved, all classical unstable:
+  $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$, the circle, $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf isomorphism
+  $\pi_i(S^2)\cong\pi_i(S^3)$; the audit finds only the three standard axioms under them. Every other proof is `sorry`.
 
 ## What is not
 
@@ -80,3 +82,5 @@ switch that is off.
 - Problems (`problems`) are not in the typed domain (`scripts/atlas/domain.py`) yet.
 - Computed values in the coefficients view and on completed bases are display only: no statement, no transport, no
   Lean.
+- The Lean job's TauCeti cache in CI (keyed on `lean/lake-manifest.json` and `lean/lean-toolchain`) has not run on
+  GitHub yet; the build was checked locally only.

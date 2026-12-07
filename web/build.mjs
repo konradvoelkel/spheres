@@ -1069,7 +1069,7 @@ const PH_ROW_OF = {};
 for (const r of PH_ROWS) { PH_ROW_OF[r.name] = r.name; r.companions.forEach((c) => { PH_ROW_OF[c.name] = r.name; }); }
 const phList = (needs) => [...new Set(needs.map((n) => PH_ROW_OF[n] || n))].sort();
 const needsHtml = (needs) => phList(needs).map((n) => `<a href="/lean/#${phAnchor(n)}"><code>${esc(n)}</code></a>`).join(", ") ||
-  "none: only mathlib notions";
+  "none: only mathlib and TauCeti definitions";
 const countOf = (xs) => xs.reduce((o, x) => ({ ...o, [x]: (o[x] || 0) + 1 }), {});
 /** A placeholder's doc string: its Unicode notation in backticks as math (KaTeX), names as code; a formula KaTeX
  *  refuses stays code (the Lean source is the authority, not this rendering). */
@@ -1391,12 +1391,13 @@ const LEAN_SUB = subnav("Sections of this page", [
   ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, familyOf(aid)]; }),
     ...(mapRuleStmts.length ? [["#map-rules", "Map rules", plural(mapRuleStmts.length, "statement")]] : [])]],
 ]);
+const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 page("/lean/", {
   title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.", sub: LEAN_SUB,
-  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib. mathlib has no 𝔸¹-homotopy theory and no stable homotopy groups yet, so most statements are stated against opaque placeholders, and every proof is still <code>sorry</code>: nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
+  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} mathlib has no 𝔸¹-homotopy theory, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="cards lean-summary">
 <div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
-<div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention mathlib notions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere; a proof of one of these would be a proof in Lean</p></div>
+<div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention real definitions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere and π<sup>s</sup><sub>k</sub> as TauCeti's stable stem; a proof of one of these is a proof in Lean</p></div>
 <div class="card"><h3><span class="num">${LS.with_placeholders}</span> need placeholders</h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
 <div class="card"><h3><span class="num">${LS.skipped}</span> without a statement</h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
 </div>
@@ -1420,7 +1421,7 @@ ${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><ta
 <h2 id="by-atlas">Statements by atlas</h2>
 <p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/AtlasOfSpheres/</code>.</p>
 ${leanAtlases.map(atlasLean).join("\n")}
-<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property.</p>
+<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property. The stabilization from the classical unstable to the classical stable atlas is a real definition instead, <code>stabClassical</code>: TauCeti's map into the colimit.</p>
 ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemLink(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
 <h2 id="skipped">Without a statement</h2>
 <p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: each case is listed with the reason the generator gave.</p>
@@ -1432,9 +1433,10 @@ ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summ
 <h2 id="toolchain">Toolchain and checks</h2>
 <dl class="facts"><dt>Sources</dt><dd>the Lean files are generated into the repository under <code>lean/AtlasOfSpheres/</code>; the repository becomes public with the first public release, until then the statements are on the item pages</dd>
 <dt>Lean</dt><dd><code>${esc(TC.lean_toolchain)}</code> (<code>lean/lean-toolchain</code>)</dd>
-<dt>mathlib</dt><dd><code>${esc(TC.mathlib)}</code>, commit <code>${esc(TC.mathlib_commit.slice(0, 12))}</code> (<code>lean/lake-manifest.json</code>)</dd>
+<dt>TauCeti</dt><dd><code>${esc(TC.tauceti)}</code>, commit <code>${esc(TC.tauceti_commit.slice(0, 12))}</code> (<code>lean/lakefile.toml</code>), built from source; a nightly tag, moved by hand</dd>
+<dt>mathlib</dt><dd>through TauCeti: <code>${esc(TC.mathlib)}</code>, commit <code>${esc(TC.mathlib_commit.slice(0, 12))}</code> (<code>lean/lake-manifest.json</code>)</dd>
 <dt>In sync with the data</dt><dd><code>scripts/sync_lean_stubs.py --check</code> in CI and before every push: no statement missing, drifted or orphaned</dd>
-<dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
+<dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib, TauCeti and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
 <dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry, proved modulo placeholders, or proved. ${LN.audited
     ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")} (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).`
     : "This build has no audit; the proof states above are read from the files."}</dd></dl>

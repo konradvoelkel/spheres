@@ -36,8 +36,8 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     assert {p.section for p in PHS} >= {"Motivic"}
 
 
-# What `#print axioms` reported for these declarations (build/lean-audit.json, 2026-12-04),
-# without the standard axioms and sorryAx.
+# What `#print axioms` reported for these declarations (build/lean-audit.json, 2026-12-04; the
+# classical stable ones since TauCeti, 2026-12-07), without the standard axioms and sorryAx.
 @pytest.mark.parametrize(
     ("key", "axioms"),
     [
@@ -50,9 +50,10 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
             "AbSheaf AbSheaf.IsExtension AbSheaf.modN GWSheaf KM MotSpace"
             " MotSphere UnstablePi",
         ),
-        ("toda_stable_stems.k3", "StableStem StableStem.group"),
+        ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
-        ("freudenthal_iso", "AtlasMap StableStem StableStem.group"),
+        ("freudenthal_iso", ""),
+        ("fixed_points_negative", "AtlasMap C2StablePi C2StablePi.group"),
     ],
 )
 def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
@@ -83,8 +84,15 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sum(sm["skipped_by_category"].values()) == sm["skipped"]
     assert set(REP["categories"]) == set(sm["skipped_by_category"])
     assert set(REP["categories"]) <= set(L.SKIP_CATEGORIES)
-    # the committed files are in sync (CI checks it), so every proof is read and is `sorry`
-    assert sm["proof"] == {"sorry": sm["statements"]}
+    # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
+    # the classical unstable statements TauCeti proves (2026-12-07; the audit checks them)
+    edited = [s for s in REP["statements"] if s["proof"] == "edited"]
+    assert sm["proof"] == {
+        "sorry": sm["statements"] - len(edited),
+        "edited": len(edited),
+    }
+    assert len(edited) == 30
+    assert {s["atlas"] for s in edited} == {"classical_unstable"}
     assert not REP["audited"]
 
 
@@ -102,9 +110,16 @@ def test_statements_name_their_item() -> None:
         assert s["head"].startswith(f"theorem {s['key']}")
         assert ("cell" in s) == (s["kind"] == "table")
         assert ("doc" in s) != (s["kind"] == "table")
-    # the classical unstable atlas is stated on mathlib's homotopy groups only
-    cu = [s for s in REP["statements"] if s["atlas"] == "classical_unstable"]
-    assert [s for s in cu if s["kind"] != "map_rule" and s["needs"]] == []
+    # the classical atlases are stated on mathlib's and TauCeti's definitions only, the
+    # stabilization included (`stabClassical`, SPEC §5.4); maps into other atlases are not
+    cl = [
+        s
+        for s in REP["statements"]
+        if s["atlas"] in ("classical_unstable", "classical_stable")
+        and (s["kind"] != "map_rule" or "stabClassical" in s["head"])
+    ]
+    assert cl and [s for s in cl if s["needs"]] == []
+    assert any("stabClassical" in s["head"] for s in cl)
 
 
 def test_skips_carry_a_category() -> None:
@@ -130,14 +145,16 @@ def test_placeholders_are_ranked_with_their_items() -> None:
         (r["statements"] for r in rows), reverse=True
     )
     by = {r["name"]: r for r in rows}
-    assert by["StableStem.group"]["instance_of"] == ["StableStem"]
+    # StableStem is a real definition since 2026-12-07 (TauCeti), no placeholder
+    assert "StableStem" not in by
+    assert by["C2StablePi.group"]["instance_of"] == ["C2StablePi"]
     assert by["AbSheaf.sectionsGroup"]["instance_of"] == ["AbSheaf.sections"]
-    assert by["StableStem"]["statements"] == sum(
-        1 for s in REP["statements"] if "StableStem" in s["needs"]
+    assert by["C2StablePi"]["statements"] == sum(
+        1 for s in REP["statements"] if "C2StablePi" in s["needs"]
     )
     assert (
-        sum(by["StableStem"]["items"].values())
-        == by["StableStem"]["statements"]
+        sum(by["C2StablePi"]["items"].values())
+        == by["C2StablePi"]["statements"]
     )
     # the C2-unstable atlas has sourced values now (Błaszczyk–Marzantowicz–Singh, Yavuz): counted like the others
     assert by["C2Pi"]["statements"] == sum(
@@ -149,9 +166,13 @@ def test_placeholders_are_ranked_with_their_items() -> None:
 def test_toolchain_is_read_from_the_pins() -> None:
     tc = REP["toolchain"]
     lakefile = (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8")
-    assert f'rev = "{tc["mathlib"]}"' in lakefile
+    # TauCeti is pinned to a nightly tag; mathlib comes through its manifest (SPEC §5.4)
+    assert f'rev = "{tc["tauceti"]}"' in lakefile
+    assert re.fullmatch(r"main-\d{4}-\d{2}-\d{2}", tc["tauceti"])
+    assert "mathlib" not in re.findall(r'^name = "(\w+)"', lakefile, re.M)
     assert tc["lean_toolchain"].endswith(tc["lean"])
     assert re.fullmatch(r"[0-9a-f]{40}", tc["mathlib_commit"])
+    assert re.fullmatch(r"[0-9a-f]{40}", tc["tauceti_commit"])
 
 
 def test_audit_and_edited_proofs(tmp_path: Path) -> None:

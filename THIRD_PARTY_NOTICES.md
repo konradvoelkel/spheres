@@ -75,12 +75,13 @@ The statements in `lean/` import mathlib; nothing of it is copied.
 
 | Package | Version | Licence | Repository |
 |---|---|---|---|
-| `mathlib` | v4.36.0 (fc4f59e577fe) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
-| `plausible` | main (054b228ce0ac) | Apache-2.0 | https://github.com/leanprover-community/plausible |
-| `LeanSearchClient` | main (4fb58e749ef3) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |
-| `importGraph` | main (8370c640afcd) | Apache-2.0 | https://github.com/leanprover-community/import-graph |
-| `proofwidgets` | main (2f0f3520daea) | Apache-2.0 | https://github.com/leanprover-community/ProofWidgets4 |
-| `aesop` | master (66ff77cf0c4c) | Apache-2.0 | https://github.com/leanprover-community/aesop |
-| `Qq` | master (ff055a2fcc83) | Apache-2.0 | https://github.com/leanprover-community/quote4 |
-| `batteries` | main (b4b25a3886a1) | Apache-2.0 | https://github.com/leanprover-community/batteries |
-| `Cli` | v4.36.0 (50810f72af76) | MIT | https://github.com/leanprover/lean4-cli |
+| `TauCeti` | main-2026-12-06 (79495949403d) | Apache-2.0 | https://github.com/TauCetiProject/TauCeti |
+| `mathlib` | master (9a422c5b432b) | Apache-2.0 | https://github.com/leanprover-community/mathlib4 |
+| `plausible` | main (0d8633efc105) | Apache-2.0 | https://github.com/leanprover-community/plausible |
+| `LeanSearchClient` | main (146200e1ecbf) | Apache-2.0 | https://github.com/leanprover-community/LeanSearchClient |
+| `importGraph` | main (cf947504529b) | Apache-2.0 | https://github.com/leanprover-community/import-graph |
+| `proofwidgets` | main (197b8bdfd8bb) | Apache-2.0 | https://github.com/leanprover-community/ProofWidgets4 |
+| `aesop` | master (637fdbb8689a) | Apache-2.0 | https://github.com/leanprover-community/aesop |
+| `Qq` | master (ad0c9f87cfe7) | Apache-2.0 | https://github.com/leanprover-community/quote4 |
+| `batteries` | main (3b21c6952933) | Apache-2.0 | https://github.com/leanprover-community/batteries |
+| `Cli` | v4.37.0-rc1 (c830de39b67d) | MIT | https://github.com/leanprover/lean4-cli |

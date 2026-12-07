@@ -18,7 +18,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i1 :
     Nonempty (Additive (SpherePi 1 1) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_one
 -- ATLAS-STUB-END: toda_unstable_table.n1_i1
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i10  sha256:6f8a75c31b1532c0
@@ -28,7 +28,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i10 :
     Nonempty (Additive (SpherePi 1 10) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i10
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i11  sha256:4bd74d0478c63e96
@@ -38,7 +38,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i11 :
     Nonempty (Additive (SpherePi 1 11) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i11
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i12  sha256:858b13cd40fecdf4
@@ -48,7 +48,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i12 :
     Nonempty (Additive (SpherePi 1 12) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i12
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i2  sha256:5ae60c502408af4e
@@ -58,7 +58,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i2 :
     Nonempty (Additive (SpherePi 1 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i2
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i3  sha256:f8201ea85b5f3fc3
@@ -68,7 +68,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i3 :
     Nonempty (Additive (SpherePi 1 3) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i3
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i4  sha256:0a3867e9af94907f
@@ -78,7 +78,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i4 :
     Nonempty (Additive (SpherePi 1 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i4
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i5  sha256:a4eb975f370e6e02
@@ -88,7 +88,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i5 :
     Nonempty (Additive (SpherePi 1 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i6  sha256:4c81381705d58073
@@ -98,7 +98,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i6 :
     Nonempty (Additive (SpherePi 1 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i6
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i7  sha256:52436df630b2a58c
@@ -108,7 +108,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i7 :
     Nonempty (Additive (SpherePi 1 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i7
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i8  sha256:56d38ad5fd482c9f
@@ -118,7 +118,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i8 :
     Nonempty (Additive (SpherePi 1 8) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i8
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n1_i9  sha256:082297ed95ad0c9b
@@ -128,7 +128,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n1_i9 :
     Nonempty (Additive (SpherePi 1 9) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n1_i9
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i1  sha256:4def69735631405c
@@ -138,7 +138,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n2_i1 :
     Nonempty (Additive (SpherePi 2 1) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n2_i1
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i10  sha256:f1721288fd5a916b
@@ -178,7 +178,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n2_i2 :
     Nonempty (Additive (SpherePi 2 2) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 0
 -- ATLAS-STUB-END: toda_unstable_table.n2_i2
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i3  sha256:14291f8e2a5bffbb
@@ -188,7 +188,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n2_i3 :
     Nonempty (Additive (SpherePi 2 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_two_three
 -- ATLAS-STUB-END: toda_unstable_table.n2_i3
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n2_i4  sha256:9ad6e3e589541493
@@ -288,7 +288,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n3_i2 :
     Nonempty (Additive (SpherePi 3 2) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n3_i2
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n3_i3  sha256:7aa76a598432c552
@@ -298,7 +298,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n3_i3 :
     Nonempty (Additive (SpherePi 3 3) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 1
 -- ATLAS-STUB-END: toda_unstable_table.n3_i3
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n3_i4  sha256:e51dacab9152b07a
@@ -398,7 +398,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n4_i3 :
     Nonempty (Additive (SpherePi 4 3) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n4_i3
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n4_i4  sha256:cc19f56b9a6e323e
@@ -408,7 +408,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n4_i4 :
     Nonempty (Additive (SpherePi 4 4) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 2
 -- ATLAS-STUB-END: toda_unstable_table.n4_i4
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n4_i5  sha256:7846b20030a68e5a
@@ -498,7 +498,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n5_i4 :
     Nonempty (Additive (SpherePi 5 4) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n5_i4
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n5_i5  sha256:f712bf19c0c6c332
@@ -508,7 +508,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n5_i5 :
     Nonempty (Additive (SpherePi 5 5) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 3
 -- ATLAS-STUB-END: toda_unstable_table.n5_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n5_i6  sha256:740bd54dc65454eb
@@ -588,7 +588,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n6_i5 :
     Nonempty (Additive (SpherePi 6 5) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n6_i5
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n6_i6  sha256:fed9322c8f7c47e9
@@ -598,7 +598,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n6_i6 :
     Nonempty (Additive (SpherePi 6 6) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 4
 -- ATLAS-STUB-END: toda_unstable_table.n6_i6
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n6_i7  sha256:cfef610248725776
@@ -668,7 +668,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n7_i6 :
     Nonempty (Additive (SpherePi 7 6) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n7_i6
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n7_i7  sha256:3c01c2c792470979
@@ -678,7 +678,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n7_i7 :
     Nonempty (Additive (SpherePi 7 7) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 5
 -- ATLAS-STUB-END: toda_unstable_table.n7_i7
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n7_i8  sha256:6305916ee8b4ea87
@@ -738,7 +738,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n8_i7 :
     Nonempty (Additive (SpherePi 8 7) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by norm_num)
 -- ATLAS-STUB-END: toda_unstable_table.n8_i7
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n8_i8  sha256:6f27b7c0466928aa
@@ -748,7 +748,7 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_unstab
 theorem toda_unstable_table.n8_i8 :
     Nonempty (Additive (SpherePi 8 8) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_self 6
 -- ATLAS-STUB-END: toda_unstable_table.n8_i8
 
 -- ATLAS-STUB-BEGIN: toda_unstable_table.n8_i9  sha256:4e0142fccdad1952

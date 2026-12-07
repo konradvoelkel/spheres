@@ -18,7 +18,7 @@ Value: isomorphic cells. See https://spheres.konradvoelkel.com/classical-unstabl
 theorem classical_hopf_iso (i : ℤ) (h : i ≥ 3) [NeZero i.toNat] :
     Nonempty (Additive (SpherePi 2 i.toNat) ≃+ Additive (SpherePi 3 i.toNat)) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_two_addEquiv_three (by omega)
 -- ATLAS-STUB-END: classical_hopf_iso
 
 -- ATLAS-STUB-BEGIN: classical_vanishing  sha256:8661592706794de1
@@ -28,7 +28,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/r/classical_v
 theorem classical_vanishing (n i : ℤ) (h : i - n < 0) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     Nonempty (Additive (SpherePi n.toNat i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_unit_of_lt (by omega)
 -- ATLAS-STUB-END: classical_vanishing
 
 end AtlasOfSpheres.ClassicalUnstable

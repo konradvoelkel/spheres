@@ -2,10 +2,13 @@ name = "AtlasOfSpheres"
 version = "0.1.0"
 defaultTargets = ["AtlasOfSpheres"]
 
+# TauCeti brings mathlib (and its toolchain) with it: mathlib is pinned through TauCeti's
+# manifest, not here. A nightly tag `main-YYYY-MM-DD` (security-audited by TauCeti), moved
+# by hand; SPEC §5.4.
 [[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.36.0"
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "main-2026-12-06"
 
 [[lean_lib]]
 name = "AtlasOfSpheres"

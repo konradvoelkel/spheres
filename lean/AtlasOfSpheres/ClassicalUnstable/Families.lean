@@ -18,7 +18,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/f/pi_i_s1_van
 theorem pi_i_s1_vanishing (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] :
     Nonempty (Additive (SpherePi 1 i.toNat) ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact spherePi_one_unit (by omega)
 -- ATLAS-STUB-END: pi_i_s1_vanishing
 
 -- ATLAS-STUB-BEGIN: serre_stem_1  sha256:63202cc755c40714

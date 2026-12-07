@@ -171,8 +171,13 @@ Needs Konrad:
 
 - [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/lean-paperlib-comparison.md`):
   mirror its `adamsDenom` to kernel-check `adams_m` for $s=4,\dots,22$ (mathlib only, Apache-2.0 attribution); define
-  `ContainsQuadClosedSubfield` in mathlib; a mirror of its stable stem needs a reduced suspension first. Each
-  definition is read for fidelity before it is mirrored (PaperLib is machine-generated).
+  `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
+  machine-generated).
+- [ ] Lean on TauCeti (SPEC §5.4, `research/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
+  HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
+  `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and
+  prove the matching cells (about 56 by the comparison).
+- [ ] Lean CI: watch the first GitHub run of the TauCeti cache (cache miss builds TauCeti from source; then a hit).
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 - [ ] CI on the owner's runner `ci-eu` (needs the runner line in `ci-server` first, PLAYBOOK §3.7).
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.

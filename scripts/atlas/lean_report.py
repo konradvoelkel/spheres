@@ -112,12 +112,16 @@ def toolchain(lean_dir: Path) -> dict[str, str]:
     manifest = json.loads(
         (lean_dir / "lake-manifest.json").read_text(encoding="utf-8")
     )
-    ml = next(p for p in manifest["packages"] if p["name"] == "mathlib")
+    pk = {p["name"]: p for p in manifest["packages"]}
+    ml, tauceti = pk["mathlib"], pk["TauCeti"]
     return {
         "lean": tc.rpartition(":")[2],
         "lean_toolchain": tc,
+        # mathlib comes through TauCeti's manifest (SPEC §5.4): its rev there is a branch
         "mathlib": ml.get("inputRev") or "",
         "mathlib_commit": ml["rev"],
+        "tauceti": tauceti.get("inputRev") or "",
+        "tauceti_commit": tauceti["rev"],
     }
 
 
