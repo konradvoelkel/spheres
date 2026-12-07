@@ -1208,9 +1208,9 @@ ${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
 
 // ---------- group pages: one per classical sphere, one per stable stem (SEO audit 2026-12-07, item 5) ----------
 // No page stated a single classical group: its value lived only in the grid, behind #cell=. Now /classical-unstable/s/<n>/
-// lists π_{n+k}(S^n) for every k, /classical-stable/stem/<k>/ the stem π_k^s, each value with status and source. A stem
-// whose integral value an entry gives has that entry's page instead. Here the addresses (the explorer links them);
-// the pages are written after the item pages.
+// lists π_{n+k}(S^n) for every k, /classical-stable/stem/<k>/ the stem π_k^s, each value with status and source. Every
+// stem has its page, a stem with entries of its own too, which it lists (SEO audit 2026-12-07, second pass: π₆₁ˢ and
+// the Kervaire stems had none). Here the addresses (the explorer links them); the pages are written after the item pages.
 const GU = atlases.classical_unstable, GS = atlases.classical_stable;
 const BASE_LOC = Object.fromEntries(V.bases.map((b) => [b.id, b.localization || null]));
 const sphereUrl = (n) => `${atlasPath(GU.id)}s/${n}/`;
@@ -1219,10 +1219,11 @@ if (GU) for (const pg of GU.pages) for (const c of pg.cells) if (c.source.i >= c
 for (const cs of SPHERE_CELLS.values()) cs.sort((x, y) => x.source.i - y.source.i);
 const SPHERE_NS = [...SPHERE_CELLS.keys()].sort((x, y) => x - y);
 const STEM_CELLS = new Map(GS ? GS.pages.flatMap((pg) => pg.cells).filter((c) => c.source.k >= 0).sort((x, y) => x.source.k - y.source.k).map((c) => [c.source.k, c]) : []);
-/** The entry that gives a stem's integral value, if one does: its page states the stem. */
-const stemEntry = (c) => { const s = c.view?.sections?.[GS.bases[0]]; const cand = s && c.cands[s.c]; return cand?.origin === "entry" ? cand.origin_id : null; };
-const STEM_PAGE = new Map([...STEM_CELLS].filter(([, c]) => !stemEntry(c)).map(([k]) => [k, `${atlasPath(GS.id)}stem/${k}/`]));
-const stemUrl = (k) => STEM_PAGE.get(k) || (STEM_CELLS.has(k) ? itemUrl(stemEntry(STEM_CELLS.get(k))) : null);
+const STEM_PAGE = new Map([...STEM_CELLS.keys()].map((k) => [k, `${atlasPath(GS.id)}stem/${k}/`]));
+const stemUrl = (k) => STEM_PAGE.get(k) || null;
+/** The entries of the classical stable atlas about one stem: integral, at a prime, superseded (each its own page). */
+const STEM_ENTRIES = new Map();
+if (GS) for (const e of B.entries) if (e.atlas === GS.id && Number.isInteger(e.source?.k)) (STEM_ENTRIES.get(e.source.k) ?? STEM_ENTRIES.set(e.source.k, []).get(e.source.k)).push(e);
 // For the drawer (app.js): the page of the cell's sphere or stem, keyed by the index it is found under.
 const groupPages = (a) => (a.id === GU?.id ? { from: "t", key: "n", what: "sphere", urls: Object.fromEntries(SPHERE_NS.map((n) => [n, sphereUrl(n)])) }
   : a.id === GS?.id ? { from: "s", key: "k", what: "stem", urls: Object.fromEntries(STEM_PAGE) } : null);
@@ -1233,7 +1234,7 @@ function groupIndex(a) {
       `${SPHERE_NS.map((n) => `<a href="${sphereUrl(n)}">S<sup>${n}</sup></a>`).join(" · ")}</p>`;
   }
   if (a.id === GS?.id && STEM_CELLS.size) {
-    return `<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub><sup>s</sup>, with its value, status and source; a stem whose value an entry gives links that entry: ` +
+    return `<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub><sup>s</sup>, with its value, status and source, and the entries of the atlas about it: ` +
       `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>`;
   }
   return "";
@@ -1831,8 +1832,20 @@ ${GRID_NOTE(a)}
   if (thin) groupPageCounts.noindex++;
 }
 
+/** The entries about a stem, as a list: the current ones first (integral, then at a prime), then the superseded ones,
+ *  each with what it states, its status and, if superseded, the entry that replaces it. */
+function stemEntriesHtml(k) {
+  const es = [...(STEM_ENTRIES.get(k) || [])].sort((x, y) => !!SUPERSEDED_BY[x.id] - !!SUPERSEDED_BY[y.id] ||
+    GS.bases.indexOf(x.base.id) - GS.bases.indexOf(y.base.id) || x.id.localeCompare(y.id));
+  if (!es.length) return "";
+  const li = (e) => {
+    const st = valueStmt(e, overBase(e)), sup = SUPERSEDED_BY[e.id];
+    return `<li><a href="${itemUrl(e.id)}">${titleHtml(e)}</a>${st ? `: ${esc(st)}` : ""} <span class="legend">(${baseLabel(e.base.id)})</span> ${itemBadge(e)}` +
+      `${sup ? ` <span class="badge superseded-badge">superseded</span> by <a href="${itemUrl(sup)}">${titleHtml(entries[sup])}</a>` : ""}</li>`;
+  };
+  return `<h2 id="entries">Entries about this stem</h2><p>The atlas's own ${es.length === 1 ? "entry" : `${es.length} entries`} for π<sub>${k}</sub><sup>s</sup>, each with its statement, citations and Lean statement; a superseded one is kept with a pointer to the entry that replaces it.</p><ul class="stem-entries">${es.map(li).join("")}</ul>`;
+}
 for (const [k, c] of STEM_CELLS) {
-  if (!STEM_PAGE.has(k)) continue;
   const a = GS;
   const used = new Set();
   const vals = cellValues(c, a.bases, BASE_LOC);
@@ -1870,6 +1883,7 @@ for (const [k, c] of STEM_CELLS) {
 <thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
 ${table}
 </tbody></table></div>
+${stemEntriesHtml(k)}
 ${uRows ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's page, with the source.</p>
 <div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead><tbody>${uRows}</tbody></table></div>` : ""}
 ${groupSources(used)}
@@ -2621,6 +2635,8 @@ for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "sc
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
+// It promises /stem/<k>/ for every k of a range: the stems are that range, without a gap (checked below).
+const STEM_KS = [...STEM_PAGE.keys()].sort((x, y) => x - y);
 writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 
 > Curated, citable atlases of the homotopy groups of spheres, one per homotopy theory (classical, motivic,
@@ -2641,7 +2657,7 @@ ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/data/${a.path}-cell
 ## Pages
 
 ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/${a.path}/): the grid`).join("\n")}
-${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}${sphereUrl(SPHERE_NS[0])}): ${ORIGIN}${atlasPath(GU.id)}s/<n>/ for n = ${SPHERE_NS[0]} to ${SPHERE_NS.at(-1)}, every group pi_{n+k}(S^n) with value, status and source\n` : ""}${STEM_PAGE.size ? `- [Stable stems, one page per stem](${ORIGIN}${STEM_PAGE.values().next().value}): ${ORIGIN}${atlasPath(GS.id)}stem/<k>/, the stem pi_k^s with value, status and source; a stem whose value an entry gives has the entry's page instead (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n` : ""}- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
+${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}${sphereUrl(SPHERE_NS[0])}): ${ORIGIN}${atlasPath(GU.id)}s/<n>/ for n = ${SPHERE_NS[0]} to ${SPHERE_NS.at(-1)}, every group pi_{n+k}(S^n) with value, status and source\n` : ""}${STEM_PAGE.size ? `- [Stable stems, one page per stem](${ORIGIN}${STEM_PAGE.values().next().value}): ${ORIGIN}${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_KS[0]} to ${STEM_KS.at(-1)}, the stem pi_k^s with value, status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n` : ""}- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
 - [Lean](${ORIGIN}/lean/): the Lean statements and which are proved
 - [References](${ORIGIN}/refs/)
 
@@ -2706,6 +2722,8 @@ for (const [p, m] of pageMeta) {
   indexable.add(p);
   if (m.description.length < 50 || m.description.length > 170) problems.push(`${p}: description has ${m.description.length} characters, not 50–170`);
 }
+if (STEM_KS.some((k, i) => k !== STEM_KS[0] + i)) problems.push(`llms.txt: the stem pages ${STEM_KS[0]}–${STEM_KS.at(-1)} have a gap`);
+for (const k of STEM_KS) if (!pages.has(STEM_PAGE.get(k))) problems.push(`${STEM_PAGE.get(k)}: no stem page`);
 const katexCss = readFileSync(join(OUT, "assets/katex/katex.min.css"), "utf8");
 if (/font-display:\s*(?!swap)/.test(katexCss) || !katexCss.includes("font-display:swap")) problems.push("assets/katex/katex.min.css: a font-display other than swap");
 const sm = readFileSync(join(OUT, "sitemap.xml"), "utf8");

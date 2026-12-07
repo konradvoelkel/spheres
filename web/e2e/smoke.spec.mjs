@@ -232,7 +232,7 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
 });
 
 // Group pages (SEO audit 2026-12-07, item 5): a page per classical sphere and per stable stem states each group with its
-// value, status and source, without JavaScript; a stem that an entry gives links the entry; thin pages stay out of search.
+// value, status and source, without JavaScript; a stem page lists the stem's entries; thin pages stay out of search.
 test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰, stems, the drawer's link, thin pages noindex", async ({ page, request, baseURL }) => {
   const w = watch(page, baseURL);
   const canon = (html) => new URL(html.match(/<link rel="canonical" href="([^"]*)"/)[1]).pathname;
@@ -257,16 +257,33 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   // the row's source links the full citation list below the table, with the locators of the table
   await row.locator('a[href="#src-toda_1962_unstable_tables"]').click();
   await expect(page.locator("#src-toda_1962_unstable_tables")).toContainText("Ch. XIV, Table I, p. 186");
-  // a stem page; a stem that an entry gives has no page of its own, the atlas page lists both kinds
+  // a stem page for every stem (second pass: the stems with entries of their own had none), which lists those entries
   const stem = await (await request.get("/classical-stable/stem/17/")).text();
   expect(canon(stem)).toBe("/classical-stable/stem/17/");
   expect(stem).toContain("<title>π₁₇ˢ: the 17th stable homotopy group of spheres · Atlas of Spheres</title>");
   expect(stem).toContain('<a href="/classical-unstable/s/10/#pi-27">');
   expect(xml).toContain("/classical-stable/stem/17/</loc>");
-  expect(readdirSync("dist/classical-stable/stem")).not.toContain("61");
+  const llms = await (await request.get("/llms.txt")).text();
+  const [, k0, k1] = llms.match(/\/classical-stable\/stem\/<k>\/ for k = (\d+) to (\d+)/);
+  for (let k = +k0; k <= +k1; k++) expect(readdirSync(`dist/classical-stable/stem/${k}`), `stem ${k}`).toContain("index.html");
+  for (const k of [51, 60, 61, 62, 70, 71, 82, 83, 84, 85, 86, 87, 90, 125, 126]) expect(xml, `stem ${k}`).toContain(`/classical-stable/stem/${k}/</loc>`);
+  await page.goto("/classical-stable/stem/61/");
+  await expect(page.locator("p.lede")).toContainText(/^π₆₁ˢ = 0: the 61st stable homotopy group of spheres, proved \(Wang–Xu 2017\)/);
+  await expect(page.locator('ul.stem-entries a[href="/classical-stable/e/classical_stable_pi_61/"]')).toHaveCount(1);
+  await expect(page.locator('ul.stem-entries a[href="/classical-stable/e/classical_stable_pi_61_two_primary/"]')).toHaveCount(1);
+  await page.goto("/classical-stable/stem/82/");
+  const old82 = page.locator("ul.stem-entries li", { has: page.locator('a[href="/classical-stable/e/classical_stable_pi_82_iwx/"]') });
+  await expect(old82).toContainText("superseded by The 82-stem");
+  await expect(page.locator("ul.stem-entries li").first()).toContainText("π₈₂ˢ = (ℤ/2)⁶ ⊕ ℤ/8 ⊕ ℤ/3 ⊕ ℤ/7");
+  await page.goto("/classical-stable/stem/126/");
+  await expect(page.locator("ul.stem-entries li")).toHaveCount(3);
+  // prev/next go stem to stem; the atlas page links every stem's page
+  await page.goto("/classical-stable/stem/59/");
+  await expect(page.getByText("Neighbouring stems").locator('a[href="/classical-stable/stem/60/"]')).toHaveCount(1);
   await page.goto("/classical-stable/");
-  await expect(page.locator('#by-stem ~ p a[href="/classical-stable/e/classical_stable_pi_61/"]')).toHaveText("61");
+  await expect(page.locator('#by-stem ~ p a[href="/classical-stable/stem/61/"]')).toHaveText("61");
   await expect(page.locator('#by-stem ~ p a[href="/classical-stable/stem/17/"]')).toHaveText("17");
+  await expect(page.locator('#by-stem ~ p a[href*="/e/"]')).toHaveCount(0);
   // nothing beyond rational information: noindex, out of the sitemap
   const thin = await (await request.get("/classical-stable/stem/127/")).text();
   expect(thin).toContain('<meta name="robots" content="noindex">');
