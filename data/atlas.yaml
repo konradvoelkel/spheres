@@ -368,7 +368,13 @@ vocabularies:
       category: comparison
       references: [AsokBachmannHopkins2023, AsokWickelgrenWilliams2017, James1955]
       summary:
-        text: The simplicial EHP sequence of Asok, Wickelgren and Williams (2017) is a motivic analogue of the classical EHP sequence for simplicial suspension, built from the James model of $\Omega\Sigma X$. Asok, Bachmann and Hopkins combine its exact sequence and its $d^1$-differential, zero for $d$ even and multiplication by $h$ for $d$ odd, with $\mathbb{P}^1$-stabilization to compute the first stem of $S^{3+d,d}$.
+        text: >-
+          The simplicial EHP sequence of Asok, Wickelgren and Williams (2017) is a motivic analogue of the classical EHP
+          sequence for simplicial suspension, built from the James model of $\Omega\Sigma X$. For $S^{p+q,q}$ with $p>1$,
+          $q\geq1$ its $E_1$-differential $\mathrm{HP}$ on $\KMW_{2q}$ is multiplication by
+          $1-(-1)^p\epsilon^q\in\mathrm{GW}(k)$, $\epsilon=-\langle-1\rangle$: $0$, $2$, $h$ or $1+\epsilon$ by the parities
+          of $p$ and $q$. Asok, Bachmann and Hopkins combine the sequence, its differential for $p=2$ and
+          $\mathbb{P}^1$-stabilization to compute first stems of $S^{2+d,d}$ and $S^{3+d,d}$.
         citations:
           - ref: AsokBachmannHopkins2023
             locator: proof of Theorem 7.2.2 (v3, p. 71)
@@ -379,11 +385,17 @@ vocabularies:
             note: 'the classical James construction: a canonical map from the reduced product A_∞ to ΩΣA induces an isomorphism of the homotopy sequences of (A_∞, A) and (ΩΣA, A); the motivic James model is its analogue'
           - ref: AsokWickelgrenWilliams2017
             locator: Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)
+          - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4.4.1 and its proof (v2, pp. 38–39)', note: 'HP = 1 − (−1)^p ε^q ∈ K^MW_0(k) for S^{p+qα}, p > 1, q ≥ 1, k perfect; equivalently 0, 2, h, 1 + ε'}
+          - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 2 (v2, p. 3)', note: 'the same element as ⟨1⟩ + (−1)^{p+1+q}⟨−1⟩^q ∈ GW(k)'}
         verification:
           level: citation_checked
           by: claude
           date: '2026-12-04'
-          note: Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3. James (Annals 1955) read on the JSTOR scan (pp. 170, 183) by claude-opus-5-5, 2026-12-04, for the classical James construction only.
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-04 in arXiv 2306.04631v3. James (Annals 1955) read on the
+            JSTOR scan (pp. 170, 183) by claude-opus-5-5, 2026-12-04, for the classical James construction only. The sentence on
+            HP from AWW Theorems 4.4.1 and 2, read on the page images of arXiv 1507.05152v2 (pp. 3, 38–39) by claude-opus,
+            2026-12-06; its specialization p = 2 matching ABH's d^1 is the atlas's.
     - id: slice_spectral_sequence
       label: Slices and stable stems
       category: spectral_sequence
@@ -16289,6 +16301,7 @@ errata:
       was probably meant to be $n+i$, the first unstable stem of every sphere in the family.
     sources:
       - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)', says: 'for $n\geq4$ and all $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.2.9 and the paragraph after it; heading of the subsection (v2, p. 51)', says: 'the sequence $\KM_{n+2}/24\to\pi_{n+1}(S^{n+n\alpha})\to\GWsh^n_{n+1}$ that the conjecture refines, that is $i=1$ with subscript $n+i$; the heading prints $\pi_{n+1}(S^{n-1+n\alpha})$'}
       - {ref: Morel2012, locator: 'Introduction, Theorem 18; ms Thm 5.38', says: 'unstable $\mathbb{A}^1$-connectivity: a simplicially $(m-1)$-connected space is $\mathbb{A}^1$-$(m-1)$-connected'}
       - {ref: Morel2012, locator: ms Remark 5.42, says: '$\pi_m(S^m\wedge\mathbb{G}_m^{\wedge j})\cong\KMW_j$ for $m\geq2$, $j\geq1$'}
     about:
@@ -16298,8 +16311,9 @@ errata:
       state: open
       text: >-
         That the conjecture fails as printed for $i\geq1$ follows from Morel's theorems; what the authors meant is not
-        settled. Reading it as $\pi_{n+i}$ is the atlas's guess, not the authors' statement; no correction by the authors
-        was found. Argument drafted by Claude, not expert reviewed.
+        settled. Reading it as $\pi_{n+i}$ is the atlas's guess. Theorem 5.2.9, just before the conjecture, supports it:
+        the sequence built there is the case $i=1$ with subscript $n+1$. But the subsection's heading indexes the group
+        differently again, and no correction by the authors was found. Argument drafted by Claude, not expert reviewed.
     atlas_choice: >-
       The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`), where it is consistent
       with Morel's theorems and with Asok–Bachmann–Hopkins, and keeps Morel's values on the cells with $i\geq1$. The version
@@ -16311,6 +16325,7 @@ errata:
       note: >-
         Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for
         `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's.
+        Theorem 5.2.9 and the heading on p. 51 read on the page image by claude-opus, 2026-12-06.
     added: '2026-12-04'
   - id: asok_fasel_2014_thm_7_4_proof
     kind: error

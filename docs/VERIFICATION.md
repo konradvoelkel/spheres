@@ -3264,3 +3264,18 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   m > n" | erratum (the source Behrens–Shah cite).
 - 2026-12-06 | BehrensShah2020, v3 | Theorem 1.2, p. 3, and the bigrading S^{i,j} (topological degree i, weight j),
   p. 2 (rendered pages) | Be_R: π^R_{i,j}X[ρ^{-1}] ≅ π_{i−j}Be_R(X) for all X ∈ SH(R) (Bachmann) | map real_stable.
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Asok–Wickelgren–Williams, Theorem 4.4.1; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | AsokWickelgrenWilliams2017, arXiv:1507.05152v2 | Theorem 4.4.1 and proof, pp. 38–39 (rendered pages) |
+  for k perfect, p > 1, q ≥ 1, HP: K^MW_{2q} = π_{2p+2}J((S^{p+1+qα})^∧2) → π_{2p}J((S^{p+qα})^∧2) = K^MW_{2q} "is
+  given by 1 − (−1)^p ε^q", i.e. 0, 2, h, 1 + ε for (p,q) even/even, odd/even, even/odd, odd/odd; ε = −⟨−1⟩ (p. 38) |
+  technique motivic_ehp.
+- 2026-12-06 | AWW, v2 | Theorem 2, p. 3 (rendered page) | the same element written ⟨1⟩ + (−1)^{p+1+q}⟨−1⟩^q ∈ GW(k);
+  equal to 1 − (−1)^p ε^q since ε^q = (−1)^q⟨−1⟩^q | same.
+- 2026-12-06 | AWW, v2 | Theorem 5.2.9 and the following paragraph, p. 51 (rendered page) | (ν_n)_*: K^M_{n+2}/24 →
+  π_{n+1}(S^{n+nα}) non-trivial, n ≥ 4; the composite K^MW_{n+2} → π_{n+1}(S^{n+nα}) → GW^n_{n+1} is trivial; section
+  heading "On the structure of π_{n+1}(S^{n−1+nα})" | erratum aww_conjecture_5_2_10_subscript (evidence, not resolution).
