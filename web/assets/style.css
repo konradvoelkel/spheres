@@ -111,6 +111,11 @@ table.values-matrix caption { caption-side: bottom; text-align: left; padding-to
 .tablewrap table.values-matrix td, .tablewrap table.values-matrix th { text-align: center; vertical-align: middle; padding: 0.3rem 0.45rem; white-space: nowrap; }
 .tablewrap table.values-matrix td { border: 1px solid var(--line); }
 table.values-matrix td a { text-decoration: none; color: inherit; }
+/* the value is text; the arrow beside it leads to its row (SEO audit 2026-12-07) */
+table.values-matrix td a.to-row { color: var(--muted); font-size: 0.7em; margin-left: 0.15em; vertical-align: super; }
+table.values-matrix td a.to-row:hover, table.values-matrix td a.to-row:focus-visible { color: var(--brand); }
+/* an item page's first sentence: what it states, with its source (SEO audit 2026-12-07) */
+p.answer { font-size: 1.1rem; max-width: 48rem; margin: 0.4rem 0 0.7rem; }
 table.values-matrix td a:hover, table.values-matrix td a:focus-visible { text-decoration: underline; }
 
 /* Explorer */

@@ -179,7 +179,7 @@ test("entry pages work without JavaScript", async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto("/motivic-unstable/e/pi_3_2_of_s_2_1/");
   await expect(page.locator("h1")).toContainText("Hopf");
-  await expect(page.locator(".value .katex")).toBeVisible();
+  await expect(page.locator(".answer .answer-value .katex")).toBeVisible();
   await expect(page.locator("ul.links").first()).toContainText("Complex realization");
   await page.goto("/classical-unstable/");
   await expect(page.locator("#grid a.cell").first()).toBeVisible();
@@ -971,8 +971,8 @@ test("what's new, the source tables, the release in the footer, and the image of
   await expect(drawer).toContainText("65520");
   await expect(drawer).toContainText("bound only; the group is the value above");
   await expect(drawer).not.toContainText("open / unknown");
-  // the value's item has Lean statements, and the drawer links to them
-  await expect(drawer.locator('a[href$="#lean"]')).toContainText("in Lean 4");
+  // the value's item has Lean statements, and the drawer links to them (a table's are on its Lean page)
+  await expect(drawer.locator('a[href$="#lean"], a[href$="/lean/"]').first()).toContainText("in Lean 4");
   // the console says in words what the coefficient buttons do, and links to the legend
   await expect(page.locator('nav.lcars [data-coef="comp"]')).toContainText("complete at p");
   await expect(page.locator('nav.lcars a[href="/conventions/#legend-of-the-grid"]')).toBeVisible();
@@ -1411,6 +1411,45 @@ test("table pages: the values as Toda's n×k table first, the Lean statements on
   await page.goto("/classical-stable/t/toda_stable_stems/");
   await expect(page.locator("table.values-matrix tbody th")).toHaveText(["0", "10"]);
   await expect(page.locator("table.values-matrix tbody tr").first().locator("td").nth(7)).toContainText(/[ℤZ]\/240/);
+});
+
+// SEO audit 2026-12-07, second round: the answer before the controls on item pages. The heading, one sentence with the
+// value, its status and its source with the locator, then badges and facts; "Add information" and the votes after the
+// mathematics. A table: one sentence, then the values, as text (a grid of links only was dropped by text extraction).
+test("item pages: the answer first, the controls after the mathematics; a table's values as text", async ({ request }) => {
+  const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
+  const at = (s) => html.indexOf(s);
+  const answer = html.slice(at('<p class="answer">'), html.indexOf("</p>", at('<p class="answer">')));
+  expect(at("</h1>")).toBeLessThan(at('<p class="answer">'));
+  expect(at('<p class="answer">')).toBeLessThan(at('class="badge proved"'));
+  expect(answer).toContain("proved. Sources: ");
+  expect(answer).toContain("Wang–Xu 2017</a>, Theorem 1.9");
+  expect(at("<h2>Statement</h2>")).toBeLessThan(at('<p class="actions">'));
+  expect(at("<h2>In the other atlases</h2>")).toBeLessThan(at('<p class="actions">'));
+  expect(at('<p class="actions">')).toBeLessThan(at('<h2 id="lean">'));
+  // the bare value is gone: the answer says it
+  expect(html).not.toContain('<div class="value">');
+  // an open entry says so, with what is known
+  const open = await (await request.get("/classical-stable/e/classical_stable_pi_60/")).text();
+  expect(open.slice(open.indexOf('<p class="answer">'))).toMatch(/^<p class="answer">.*: a bound only; contains /);
+  // a family and a rule: the first sentence of the statement
+  const fam = await (await request.get("/classical-unstable/f/pi_i_s1_vanishing/")).text();
+  expect(fam.indexOf('<p class="answer">')).toBeLessThan(fam.indexOf('class="badge proved"'));
+  expect(fam.indexOf("<h2>Statement</h2>")).toBeLessThan(fam.indexOf('<p class="actions">'));
+  // Toda's table: one sentence, then the values; each value is text with a small link named by its group
+  const url = "/classical-unstable/t/toda_unstable_table/";
+  const t = await (await request.get(url)).text();
+  const ta = (s) => t.indexOf(s);
+  expect(t.slice(ta('<p class="answer">'))).toMatch(/^<p class="answer">This table gives 75 classical unstable homotopy groups of spheres, for n from 1 to 8 and stems k from −1 to 11, laid out as in its source\. Sources: /);
+  expect(ta("</h1>")).toBeLessThan(ta('<p class="answer">'));
+  expect(ta('<p class="answer">')).toBeLessThan(ta('<h2 id="values">'));
+  expect(ta('<h2 id="values">')).toBeLessThan(ta('class="badge proved"'));
+  expect(ta('<table class="values-matrix">')).toBeLessThan(ta('<p class="actions">'));
+  const grid = t.slice(ta('<table class="values-matrix">'), t.indexOf("</table>", ta('<table class="values-matrix">')));
+  expect(grid).toContain('<a class="to-row" href="#cell-2_3" aria-label="π₃(S²): note, sources, Lean">↓</a>');
+  // the link text is a sliver of the grid's text: no extractor drops it as a block of links
+  const linkText = [...grid.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]).join(" ");
+  expect(extractedWords(linkText) / extractedWords(grid)).toBeLessThan(0.5);
 });
 
 // SEO audit 2026-12-07, second round: the Lean boilerplate once. TauCeti.lean's definitions are a glossary on /lean/,

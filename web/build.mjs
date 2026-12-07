@@ -428,6 +428,8 @@ function refLinks(r) {
   if (r.url) out.push(`<a href="${esc(r.url)}">link</a>`);
   return out.join(" · ");
 }
+// Citations that only explain or confirm: a value's source line and an item's answer name the others first.
+const SRC_SKIP = new Set(["exposition", "confirmation"]);
 const ROLE_LABEL = { transcribed_from: "transcribed from", original: "original", exposition: "exposition", confirmation: "confirmation" };
 /** What a citation is for, and whether it was read: "(original; second hand)". */
 const citeRole = (c) => {
@@ -1298,15 +1300,17 @@ for (const a of B.atlases) {
 }
 
 // ---------- item pages ----------
-function valueBlock(it, rendered) {
+/** The value in display math with its extension, generators and bounds; `inAnswer`: the answer sentence above gives
+ *  the value and its bounds, so only the extension and the generators follow. */
+function valueBlock(it, rendered, inAnswer = false) {
   const v = it.value;
-  let out = `<div class="value">${tex(rendered.latex, true, `value ${it.id}`)}</div>`;
+  let out = inAnswer ? "" : `<div class="value">${tex(rendered.latex, true, `value ${it.id}`)}</div>`;
   if (v.extension) {
     const x = v.extension;
     out += `<p>Extension: subobject ${tex(x.sub, false, it.id)}, quotient ${tex(x.quotient, false, it.id)}${x.central !== undefined ? `, ${x.central ? "central" : "not central"}` : ""}${x.split ? `, split: ${x.split}` : ""}.${x.note ? ` ${inline(x.note, it.id)}` : ""}</p>`;
   }
   if (v.generators?.length) out += `<p>Generators: ${v.generators.map((g) => tex(g.latex, false, it.id) + (g.note ? ` (${esc(g.note)})` : "")).join(", ")}</p>`;
-  if (v.bounds) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
+  if (v.bounds && !inAnswer) out += `<p>Known: ${boundsHtml(v.bounds, it.id)}</p>`;
   return out;
 }
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
@@ -1677,6 +1681,36 @@ ${LEAN_LEGEND}`,
   });
 }
 
+// ---------- the answer first (SEO audit 2026-12-07, second round) ----------
+// An item page opened with its badges, "Add information" and the votes, a bare value and the facts; the sentence that
+// says what the item states came after all that. Now: the heading, one sentence that answers (the value, its status,
+// its source with the locator), then badges and facts; the controls follow the mathematics.
+const STATUS_PHRASE = { proved: "proved", announced: "announced, no proof published", conditional: "proved conditionally", conjecture: "conjectured" };
+/** The sources an answer names: the works cited other than as exposition or confirmation (else all), two of them with
+ *  the locator of their first citation, the rest counted; "" without a citation. No final full stop. */
+function answerSources(it) {
+  const cits = (it.citations || []).filter((c) => refs[c.ref]);
+  const main = cits.filter((c) => !SRC_SKIP.has(c.role));
+  const xs = (main.length ? main : cits).filter((c, i, all) => all.findIndex((x) => x.ref === c.ref) === i);
+  if (!xs.length) return "";
+  const one = (c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`;
+  return `${xs.length === 1 ? "source" : "sources"}: ${xs.slice(0, 2).map(one).join("; ")}${xs.length > 2 ? `; and ${xs.length - 2} more <a href="#citations">below</a>` : ""}`;
+}
+const answerP = (first, it) => { const src = answerSources(it); return `<p class="answer">${first}.${src ? ` ${cap(src)}.` : ""}</p>`; };
+/** An entry's answer: "π₆₁ˢ = 0, proved. Sources: …", or what is known of an open group. */
+function entryAnswer(e) {
+  const g = `<a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a>`;
+  if (e.status === "open_unknown" || BOUND_ONLY.has(e.id)) {
+    const b = e.value?.bounds;
+    return answerP(`${g}${esc(overBase(e))}: ${BOUND_ONLY.has(e.id) ? "a bound only" : "open"}${b ? `; ${boundsHtml(b, e.id)}` : ""}`, e);
+  }
+  const loc = e.localization || bases[e.base.id]?.localization;
+  const lw = loc && LOC_WORD[loc.kind] ? ` (${esc(LOC_WORD[loc.kind](loc))})` : "";
+  return answerP(`${g} = <span class="answer-value">${tex(e.rendered.latex, false, e.id)}</span>${esc(overBase(e))}${lw}, ${STATUS_PHRASE[e.status]}`, e);
+}
+/** A family's or rule's answer: the first sentence of its statement, and its sources. */
+const statementAnswer = (it) => answerP(inline(splitFirstSentence(it.statement)[0].replace(/\.$/, ""), it.id), it);
+
 for (const e of B.entries) {
   const a = atlases[e.atlas];
   const lean = e.lean || { status: "none" };
@@ -1686,20 +1720,20 @@ for (const e of B.entries) {
   const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${esc(afterParen(im))}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
   const body = `${crumb(e, "entry")}
 <h1>${itemH1(e, "entry")}</h1>
-${supersededBanner(e)}<p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
+${supersededBanner(e)}${entryAnswer(e)}
 <p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)}${levelBadge(e)} <span class="badge">${esc(e.regime)}</span></p>
-${actions(e)}
-${valueBlock(e, e.rendered)}
+${valueBlock(e, e.rendered, true)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${(({ coords, cx }) => `${coords}${cx ? ` <span class="legend">(${cx})</span>` : ""}`)(coordsOf(a, e))}</dd>
 <dt>Group</dt><dd>${esc(e.group_kind.replace("_", " "))}</dd><dt>Added</dt><dd>${esc(e.added)}</dd>${verifNote(e)}</dl>
 <h2>Statement</h2><p>${inline(e.statement, e.id)}</p>
 ${e.sketch ? `<h2>Sketch</h2><p>${inline(e.sketch, e.id)}</p>` : ""}
 ${relatedList(e)}
-<h2>Citations</h2>${citeList(e.citations, e.id)}
+<h2 id="citations">Citations</h2>${citeList(e.citations, e.id)}
 <h2>Techniques</h2>${techList(e.techniques)}
 <h2>In the other atlases</h2>
 ${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
 ${linksHtml(e.links, e.id)}
+${actions(e)}
 <h2 id="lean">Lean</h2>${leanBox}
 ${citeBox(e)}`;
   page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry"), body, script: true });
@@ -1711,21 +1745,33 @@ for (const f of B.families) {
   for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
   const body = `${crumb(f, "family")}<h1>${itemH1(f, "parameterized result")}</h1>
+${statementAnswer(f)}
 <p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)}${levelBadge(f)}</p>
-${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
 <dt>Base</dt><dd>${baseFacts(f)}</dd>${f.value.bounds ? `<dt>Known on each cell</dt><dd>${boundsHtml(f.value.bounds, f.id, true)} <span class="legend">(@{…} is evaluated per cell; the drawer shows the result)</span></dd>` : ""}${verifNote(f)}</dl>
 <h2>Statement</h2><p>${inline(f.statement, f.id)}</p>${f.sketch ? `<h2>Sketch</h2><p>${inline(f.sketch, f.id)}</p>` : ""}
-<h2>Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}
+<h2 id="citations">Citations</h2>${citeList(f.citations, f.id)}<h2>Techniques</h2>${techList(f.techniques)}
 <h2>Cells shown (${f.cells.length})</h2><div class="tablewrap"><table><tbody>${Object.entries(byPage).map(([pk, cs]) =>
     `<tr><td><a href="${pageUrl(f.atlas, pk)}">${a.paged ? tex(a.pages.find((p) => p.key === pk)?.sphere_tex || "", false, f.id) : inline(a.label, f.id)}</a></td><td>${cs.map((c) =>
       `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
+${actions(f, false)}
 <h2 id="lean">Lean</h2>${leanSection(f.id)}
 ${citeBox(f)}`;
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "family"), body, script: true });
 }
 
+/** A table's answer: how many groups it gives, over which indices, laid out how, from which source. */
+function tableAnswer(t, matrix) {
+  const a = atlases[t.atlas], cs = t.cells_rendered, sk = a.source_keys, tk = a.target_keys;
+  const span = (v, xs) => { const lo = Math.min(...xs), hi = Math.max(...xs); return lo === hi ? `${v} = ${minus(lo)}` : `${v} from ${minus(lo)} to ${minus(hi)}`; };
+  const scope = !cs.length ? "" : sk.length === 1 && tk.length === 1
+    ? `, for ${span(tk[0], cs.map((c) => c.target[tk[0]]))} and stems ${span("k", cs.map((c) => c.source[sk[0]] - c.target[tk[0]]))}`
+    : sk.length === 1 && !tk.length ? `, in stems ${span(sk[0], cs.map((c) => c.source[sk[0]]))}` : "";
+  const st = BOUND_ONLY.has(t.id) ? ", bounds only" : t.status !== "proved" && STATUS_PHRASE[t.status] ? `, ${STATUS_PHRASE[t.status]}` : "";
+  return answerP(`This table gives ${fmtN(cs.length)} ${esc(atlasWords(t.atlas))} homotopy group${cs.length === 1 ? "" : "s"} of spheres${scope}${st}, ` +
+    `${matrix ? "laid out as in its source" : "as its source gives them"}`, t);
+}
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
  *  under the statement and above 222 Lean theorems): spheres with rows n and columns k = i − n, as Toda's tables;
  *  stable stems in rows of ten, stem = row + column. Each value links to its row in the list below (note, sources, Lean).
@@ -1747,26 +1793,30 @@ function valuesMatrix(t) {
   const head = cols.map((k) => `<th scope="col">${tk ? minus(k) : `+${k}`}</th>`).join("");
   const body = rows.map((r) => `<tr><th scope="row">${minus(r)}</th>${cols.map((k) => {
     const c = at.get(`${r},${k}`);
-    return c ? `<td><a href="#cell-${cellId(c.target, c.source, a)}">${tex(c.latex, false, t.id)}</a></td>` : "<td></td>";
+    // the value as text and a small link to its row (SEO audit 2026-12-07, second round: a grid of links only was dropped
+    // by text extraction as link-dense, and with it every value); the link is named by its group
+    return c ? `<td>${tex(c.latex, false, t.id)}<a class="to-row" href="#cell-${cellId(c.target, c.source, a)}" aria-label="${esc(plainLabel(c.group_tex))}: note, sources, Lean">↓</a></td>` : "<td></td>";
   }).join("")}</tr>`).join("");
-  return `<div class="tablewrap"><table class="values-matrix"><caption class="legend">${caption} Each value links to its row in the list below, with its note, sources and Lean statement.</caption>` +
+  return `<div class="tablewrap"><table class="values-matrix"><caption class="legend">${caption} The arrow beside each value leads to its row in the list below, with its note, sources and Lean statement.</caption>` +
     `<thead><tr><th scope="col">${esc(corner)}</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 for (const t of B.tables) {
-  // Each value links to its Lean statement (in the collapsed list below), or says why it has none.
+  // Each value links to its Lean statement (on the table's Lean page), or says why it has none.
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
   const matrix = valuesMatrix(t);
   const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="${leanHref(t.id, leanAnchor(s.key))}" title="${esc(s.decl)}"${s.audit === "proved" ? ' class="lean-ok"' : ""}>${esc(proofShort(s))}</a>` : `<span class="legend">no statement</span>`; };
+  // the heading, one sentence, the values; badges and facts after them (SEO audit 2026-12-07, second round)
   const body = `${crumb(t, "table")}<h1>${itemH1(t, "table")}</h1>
-<p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
-${actions(t, false)}
-<dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
+${tableAnswer(t, !!matrix)}
 ${matrix ? `<h2 id="values">Values</h2>${matrix}` : ""}
+<p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
+<dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
-<h2>Citations</h2>${citeList(t.citations, t.id)}
+<h2 id="citations">Citations</h2>${citeList(t.citations, t.id)}
 <h2>${matrix ? "Each value: note, sources, Lean" : "Values"}</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
     `<tr id="cell-${cellId(c.target, c.source, atlases[t.atlas])}"><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
+${actions(t, false)}
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
   page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table"), body, script: true });
@@ -1789,21 +1839,21 @@ function exponentFacts(r) {
 }
 for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${itemH1(r, "rule")}</h1>
+${statementAnswer(r)}
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}${leanBadge(r.id)}</p>
-${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
 ${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
 ${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
 <dt>Base</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : "Cells produced"}</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
-<h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
+<h2 id="citations">Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
+${actions(r, false)}
 <h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
   page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule"), body, script: true });
 }
 
 // ---------- group pages (written here, after the item pages they link; addresses above, before the explorer) ----------
 // Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
-const SRC_SKIP = new Set(["exposition", "confirmation"]);
 /** The item a value comes from: a value carried along a map rule names the item it was carried from. */
 const valueItem = (cand) => (cand.origin === "transport" && cand.root && kindOf(cand.root)[1] ? cand.root : cand.origin_id);
 const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${esc(c.locator)}` : ""}`;
