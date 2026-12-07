@@ -103,6 +103,14 @@ table { border-collapse: collapse; }
 .tablewrap th, .tablewrap td, table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
 .display { overflow-x: auto; }
 
+/* A table page's values as the source lays them out (build.mjs valuesMatrix): rows n, columns k */
+table.values-matrix { width: auto; }
+table.values-matrix caption { caption-side: bottom; text-align: left; padding-top: 0.4rem; }
+.tablewrap table.values-matrix td, .tablewrap table.values-matrix th { text-align: center; vertical-align: middle; padding: 0.3rem 0.45rem; white-space: nowrap; }
+.tablewrap table.values-matrix td { border: 1px solid var(--line); }
+table.values-matrix td a { text-decoration: none; color: inherit; }
+table.values-matrix td a:hover, table.values-matrix td a:focus-visible { text-decoration: underline; }
+
 /* Explorer */
 /* One column: the grid at full width, the filters folded under it (SEO audit 2026-12-07: the grid started 700 px down,
    beside an open filter column). */

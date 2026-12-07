@@ -1485,17 +1485,46 @@ ${citeBox(f)}`;
   page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${itemTitle(f)}: values of ${f.cells.length} cells`), body, script: true });
 }
 
+/** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
+ *  under the statement and above 222 Lean theorems): spheres with rows n and columns k = i − n, as Toda's tables;
+ *  stable stems in rows of ten, stem = row + column. Each value links to its row in the list below (note, sources, Lean).
+ *  "" for a table of another shape (two target or source indices). */
+function valuesMatrix(t) {
+  const a = atlases[t.atlas];
+  const cs = t.cells_rendered;
+  const sk = a.source_keys[0], tk = a.target_keys[0];
+  if (a.source_keys.length !== 1 || a.target_keys.length > 1 || !cs.length) return "";
+  // the indices the table has, in order (the odd spheres of a p-primary table, the stems k ≡ 0, 1 mod 4 of Toda 2003)
+  const range = (xs) => [...new Set(xs)].sort((x, y) => x - y);
+  // [row, column] of a cell, the row and column labels, the corner, the caption
+  const [pos, rows, cols, corner, caption] = tk
+    ? [(c) => [c.target[tk], c.source[sk] - c.target[tk]], range(cs.map((c) => c.target[tk])), range(cs.map((c) => c.source[sk] - c.target[tk])),
+      `${tk} \\ k`, `Rows: the sphere dimension ${tk}; columns: the stem k = ${sk} − ${tk}; each cell is π<sub>${tk}+k</sub>(S<sup>${tk}</sup>).`]
+    : [(c) => [Math.floor(c.source[sk] / 10) * 10, c.source[sk] - Math.floor(c.source[sk] / 10) * 10],
+      range(cs.map((c) => Math.floor(c.source[sk] / 10) * 10)), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], sk, `Stem ${sk} = row + column.`];
+  const at = new Map(cs.map((c) => [pos(c).join(","), c]));
+  const head = cols.map((k) => `<th scope="col">${tk ? minus(k) : `+${k}`}</th>`).join("");
+  const body = rows.map((r) => `<tr><th scope="row">${minus(r)}</th>${cols.map((k) => {
+    const c = at.get(`${r},${k}`);
+    return c ? `<td><a href="#cell-${cellId(c.target, c.source, a)}">${tex(c.latex, false, t.id)}</a></td>` : "<td></td>";
+  }).join("")}</tr>`).join("");
+  return `<div class="tablewrap"><table class="values-matrix"><caption class="legend">${caption} Each value links to its row in the list below, with its note, sources and Lean statement.</caption>` +
+    `<thead><tr><th scope="col">${esc(corner)}</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 for (const t of B.tables) {
   // Each value links to its Lean statement (in the collapsed list below), or says why it has none.
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
+  const matrix = valuesMatrix(t);
   const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}"${s.audit === "proved" ? ' class="lean-ok"' : ""}>${esc(proofShort(s))}</a>` : `<span class="legend">no statement</span>`; };
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
 <p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
 ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
+${matrix ? `<h2 id="values">Values</h2>${matrix}` : ""}
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
 <h2>Citations</h2>${citeList(t.citations, t.id)}
-<h2>Values</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
+<h2>${matrix ? "Each value: note, sources, Lean" : "Values"}</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>${t.cells_rendered.map((c, i) =>
     `<tr id="cell-${cellId(c.target, c.source, atlases[t.atlas])}"><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;

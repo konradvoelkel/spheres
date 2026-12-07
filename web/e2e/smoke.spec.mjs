@@ -1220,6 +1220,34 @@ test("item page: the other atlases in a few lines, under a quarter of the page's
   expect(sec).toContain("π₆₂(S¹)");                              // every cell is still named, as text
 });
 
+// SEO audit 2026-12-07, fix 12: a table page shows its values as the source lays them out (Toda: rows n, columns k),
+// first; the list of every value with its note follows, and the Lean statements stay folded.
+test("table pages: the values as Toda's n×k table first, the Lean statements folded", async ({ page, request }) => {
+  const url = "/classical-unstable/t/toda_1962_unstable_tables/";
+  const html = await (await request.get(url)).text();
+  const at = (s) => html.indexOf(s);
+  expect(at('<table class="values-matrix">')).toBeGreaterThan(0);
+  expect(at('<table class="values-matrix">')).toBeLessThan(at("<h2>Statement</h2>"));
+  expect(at("<h2>Statement</h2>")).toBeLessThan(at("Each value: note, sources, Lean"));
+  expect(at("Each value: note, sources, Lean")).toBeLessThan(at('<div class="lean-stmt"'));
+  // every Lean statement inside the fold
+  const fold = html.slice(at('<details class="lean"><summary>The '));
+  expect(fold.slice(0, fold.indexOf("</details>")).match(/<div class="lean-stmt"/g).length).toBe(html.match(/<div class="lean-stmt"/g).length);
+  await page.goto(url);
+  const m = page.locator("table.values-matrix");
+  const heads = await m.locator("thead th").allTextContents();
+  expect(heads[0]).toBe("n \\ k");
+  // π₁₇(S¹⁰) = ℤ/240: row n = 10, column k = 7, linked to its row in the list
+  const cell = m.locator("tbody tr", { has: page.locator('th:text-is("10")') }).locator("td").nth(heads.indexOf("7") - 1);
+  await expect(cell).toContainText(/[ℤZ]\/240/);
+  await expect(cell.locator("a")).toHaveAttribute("href", "#cell-10_17");
+  await expect(page.locator("tr#cell-10_17")).toHaveCount(1);
+  // the stable stems after Toda: rows of ten
+  await page.goto("/classical-stable/t/toda_stable_stems/");
+  await expect(page.locator("table.values-matrix tbody th")).toHaveText(["0", "10"]);
+  await expect(page.locator("table.values-matrix tbody tr").first().locator("td").nth(7)).toContainText(/[ℤZ]\/240/);
+});
+
 // SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
 test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
   const css = await (await request.get("/assets/katex/katex.min.css")).text();
