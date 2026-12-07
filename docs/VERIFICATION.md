@@ -3181,3 +3181,24 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.13 and proof, p. 18 (rendered page) | "The algebra Γ survives to E∞ of the motivic Adams-Novikov spectral sequence and represents a copy of (HZ2)★ in π★1^2"; Γ in filtration 0 | ormsby_padic_hz_quotient
 - 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.8, p. 16 (rendered page) | π★BPGL⟨0⟩^2: Z/w_i in dimension (i−1)(1−α)−εα, i ≥ 1, ε = 1, 2; w_i = 2^a (i odd), 2^{λ−1+ν(i)} (i even), a = ν2(q−1), λ = ν2(q²−1) | ormsby_padic_hz_quotient
 - 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.12, p. 17; p. 1; p. 2 (rendered pages) | E2 of the motivic ANSS is topE2^s ⊗ Γ ⊕ Tor1(topE2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^2 = π★HZ2; "over a p-adic field, p > 2"; S^{m+nα} = (S¹)^∧m ∧ (A¹∖0)^∧n | ormsby_padic_hz_quotient, Ormsby2011Padic
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Asok–Fasel, the KO-degree map; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Theorem 5, p. 4 (rendered page) | "The morphism Ψ_{n,n,j} is an
+  epimorphism for j ≥ n − 3 or j = 0 and n ≤ 3, i.e., the homomorphism π_n(A^n∖0) → GW^n_{n+1} becomes an epimorphism
+  after (n − 3)-fold contraction" | af_ko_degree_onto_punctured
+- 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | §4.4, Theorem 4.4.1 and the display after Remark 4.4.2, p. 33
+  (rendered page) | "π_{i,j}(X) := π_i(RΩ^j_{G_m} X) = π_i(X)_{−j}"; "Ψ_{n,n,j} : π_{n,j}(A^n∖0) ≅ π_n(Q_{2n−1}) →
+  π_{n,j}(Ω^{−n}_{P¹}O) ≅ GW^{n−j}_{n+1−j}" | af_ko_degree_onto_punctured (index translation)
+- 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Theorem 4.4.5, Examples 4.4.3–4.4.4, p. 34 (rendered page) |
+  "(Ψ_{n,n})_{3−n} : π_{n,n−3}(A^n∖0) → (GW^n_{n+1})_{3−n} ≅ GW^3_4 is surjective" (n ≥ 4); n = 2, 3 are AF14b Thm 3.3,
+  AF15b Prop 4.2.2 | af_ko_degree_onto_punctured
+- 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Corollary 6 and the display before it, p. 4 (rendered page) |
+  "For j ≤ 3, there are epimorphisms π^{sA¹}_{1,j}(S^0_k) → GW^{−j}_{1−j}", with π^{sA¹}_{1,j}(S^0_k) = colim_n
+  π_{n+1,n+j}(P^{1∧n}) | af_ko_degree_onto_first_stem (range narrowed, see note 2)
+- 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Notation/Conventions and footnote 1, p. 5 (rendered page) |
+  "Throughout the paper k will be a field having characteristic unequal to 2"; footnote: a cautious reader may assume k
+  infinite and perfect | base of both families

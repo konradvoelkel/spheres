@@ -3206,6 +3206,21 @@ references:
       $S^{m+n\alpha}$ is $(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$ (p. 2), the atlas's $S^{m+n,n}$, so
       its degree $m+n\alpha$ is the atlas's $(s,w)=(m+n,n)$. All results are over a $p$-adic field with $p>2$ (p. 1),
       $2$-complete; $q$ is the order of the residue field.
+  - id: AsokFasel2017KOdegree
+    type: article
+    authors: [Aravind Asok, Jean Fasel]
+    title: An explicit KO-degree map and applications
+    year: 2017
+    venue: Journal of Topology
+    volume: '10'
+    pages: 268–300
+    arxiv: '1403.4588'
+    note: >-
+      Read as arXiv v2 (6 Jan 2017). Journal data (vol. 10, no. 1) from the bibliography of Wickelgren–Williams
+      (arXiv 1902.08857v1, p. 35); arXiv's first page records none and the published version was not read. Its
+      $\pi^{\mathbb{A}^1}_{i,j}(\mathcal{X})=\pi^{\mathbb{A}^1}_i(\mathcal{X})_{-j}$ (Theorem 4.4.1, p. 33) is the atlas's
+      $\pi_{i+j,j}$; $\mathbb{A}^n\smallsetminus0\simeq Q_{2n-1}$ is the atlas's $S^{2n-1,n}$. Fields of characteristic
+      $\neq2$ throughout (p. 5).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -7878,6 +7893,93 @@ families:
         $(0,0)$, $(-1,-1)$, $(-2,-2)$ of the same theorem are covered by Morel's $\KMW$ line and are not entered.
     added: '2026-12-06'
     localization: {kind: completion, at: 2, note: 'the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)'}
+  - id: af_ko_degree_onto_punctured
+    atlas: motivic_unstable
+    title: The KO-degree map of $\mathbb{A}^n\smallsetminus0$ is onto after $(n-3)$-fold contraction (Asok–Fasel)
+    params: [n, j]
+    where: n >= 2 and j >= 1 and j >= n - 3 and j <= n + 2
+    target: {p: 2*n - 1, q: n}
+    source: {a: n + j, b: j}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\GWsh^{@{n-j}}_{@{n+1-j}}'], note: 'the $j$-fold contraction of the KO-degree map $\pi_n(\mathbb{A}^n\smallsetminus0)\to\GWsh^n_{n+1}$, given by Suslin matrices; onto for $j\geq n-3$'}
+    statement: >-
+      Over a field of characteristic $\neq2$, the degree map in Hermitian K-theory,
+      $\Psi_{n,n,j}\colon\pi_{n+j,j}(S^{2n-1,n})\to\GWsh^{n-j}_{n+1-j}$, induced by Suslin's explicit matrices on
+      $Q_{2n-1}\simeq\mathbb{A}^n\smallsetminus0$, is an epimorphism for $j\geq n-3$: the map
+      $\pi^{\mathbb{A}^1}_n(\mathbb{A}^n\smallsetminus0)\to\GWsh^n_{n+1}$ becomes onto after $(n-3)$-fold contraction. For
+      $n=2,3$ it is onto already for $j=0$ (the atlas's `pi_2_0_of_s_3_2`, `pi_3_0_of_s_5_3`); recorded here for $j\geq1$.
+      The kernel is not determined; in characteristic $0$ and $n\geq4$ it is $\KM_{n+2-j}/24$
+      (`abh_first_stem_punctured`). Recorded for $j\leq n+2$, as there.
+    sketch: >-
+      For $n\geq4$, $\Psi_n$ restricted along the unit $\mathbb{A}^3\smallsetminus0\to\Omega^{n-3}_{\mathbb{P}^1}(\mathbb{A}^n\smallsetminus0)$
+      is $\Psi_3$ up to a unit of $\mathrm{GW}(k)$ (Theorem 3.3.6), so $(\Psi_{n,n})_{3-n}=\Psi_{n,n,n-3}$ is onto because
+      $\Psi_{3,3}$ is (Asok–Fasel 2015, Theorem 4.4.1). Contraction is exact on strictly $\mathbb{A}^1$-invariant sheaves,
+      which gives every $j\geq n-3$.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokFasel2017KOdegree, locator: 'Theorem 5 (v2, p. 4)', note: 'Ψ_{n,n,j} an epimorphism for j ≥ n − 3, or j = 0 and n ≤ 3'}
+      - {ref: AsokFasel2017KOdegree, locator: '§4.4, Theorem 4.4.1 and the display after Remark 4.4.2 (v2, p. 33)', note: 'π_{i,j}(X) = π_i(X)_{−j}; Ψ_{n,n,j} : π_{n,j}(A^n∖0) → GW^{n−j}_{n+1−j}'}
+      - {ref: AsokFasel2017KOdegree, locator: 'Theorem 4.4.5 and Examples 4.4.3–4.4.4 (v2, p. 34)', note: '(Ψ_{n,n})_{3−n} onto GW^3_4 for n ≥ 4; n = 2, 3 from Asok–Fasel 2014, Thm 3.3, and 2015, Prop. 4.2.2'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the rendered pages 4, 5, 33 and 34 of arXiv 1403.4588v2. The index translation is the paper's own
+        definition (p. 33). The restriction to $j\geq1$ for $n=2,3$ and the cap $j\leq n+2$ are the atlas's. Footnote 1
+        (p. 5): Morel's Lemma 1.15 is published for infinite fields, so "a cautious reader may want to furthermore
+        assume $k$ is infinite and perfect"; the atlas follows the theorem as stated.
+    added: '2026-12-06'
+  - id: af_ko_degree_onto_first_stem
+    atlas: motivic_stable
+    title: The first Milnor–Witt stem maps onto $\mathbf{GW}^{-j}_{1-j}$ (Asok–Fasel)
+    params: [j]
+    where: j >= -3 and j <= 3
+    source: {s: 1 + j, w: j}
+    base: {id: perfect_field, requires: [char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {surjects_onto: ['\GWsh^{@{-j}}_{@{1-j}}'], note: 'the stabilized KO-degree map; for $j=0$ the epimorphism $\pi_{1,0}\to\GWsh^0_1$ of Morel''s conjecture'}
+    statement: >-
+      Over a field of characteristic $\neq2$, the stabilized KO-degree map gives epimorphisms
+      $\pi_{1+j,j}(\mathbb{1})\to\GWsh^{-j}_{1-j}$, integrally and without inverting the characteristic; for $j=0$ this is
+      the surjection of $\pi_{1,0}$ onto $\GWsh^0_1$ in Morel's conjectured extension of $\GWsh^0_1$ by $\KM_2/24$.
+      Recorded for $-3\leq j\leq3$: the source prints "$j\leq3$", while its definition of the stable groups and Theorem 5
+      give $j\geq-3$. In characteristic $0$ the whole group is Röndigs–Spitzweck–Østvær's (`rso_first_stem`).
+    sketch: >-
+      Morel's $\mathbb{A}^1$-Freudenthal theorem identifies $\pi_n(\mathbb{A}^n\smallsetminus0)$ with
+      $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$ for $n\geq4$; the degree maps are compatible with $\mathbb{P}^1$-suspension, so
+      the epimorphisms of Theorem 5 pass to the colimit.
+    techniques:
+      - {id: hermitian_k_theory, role: primary}
+      - {id: p1_freudenthal, role: contributory}
+    citations:
+      - {ref: AsokFasel2017KOdegree, locator: 'Corollary 6 and the display before it (v2, p. 4)', note: 'π^{sA¹}_{1,j}(S^0_k) = colim_n π_{n+1,n+j}(P^{1∧n}); "For j ≤ 3, there are epimorphisms π^{sA¹}_{1,j}(S^0_k) → GW^{−j}_{1−j}"'}
+      - {ref: AsokFasel2017KOdegree, locator: 'Theorem 5 (v2, p. 4); Theorem 4.4.1 (v2, p. 33)', note: 'the unstable epimorphism for unstable index n + j ≥ n − 3, and π_{i,j} = (π_i)_{−j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the rendered pages 4 and 33 of arXiv 1403.4588v2. The printed range "$j\leq3$" conflicts with the printed
+        definition $\pi^{s\mathbb{A}^1}_{1,j}=\operatorname{colim}_n\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})$ and Theorem 5,
+        which give $j\geq-3$ (and Remark 4.4.6 doubts surjectivity below); the atlas records the overlap
+        $-3\leq j\leq3$. The translation to $\pi_{1+j,j}(\mathbb{1})$ is the atlas's (stabilization as in the conventions).
+    added: '2026-12-06'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
