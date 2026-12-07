@@ -3654,6 +3654,19 @@ references:
       by a map of Hopf invariant 2 (Proposition 4 and its Corollary), and, from the homology of $Q_3$ and results of Hilton,
       $\pi_8(S^3)=\mathbb{Z}/2$, $\pi_9(S^3)=\mathbb{Z}/3$ or $\mathbb{Z}/6$ (Proposition 6) and the 5-stem (its Corollary,
       p. 1342). The general forms of Propositions 3 and 4 are in Serre's Annals paper (`Serre1953`, Ch. IV, Propositions 4 and 5).
+  - id: Serre1953CRAS
+    type: article
+    authors: [Jean-Pierre Serre]
+    title: Quelques calculs de groupes d'homotopie
+    year: 1953
+    venue: Comptes Rendus de l'Académie des Sciences, Paris
+    volume: '236'
+    pages: 2475–2477
+    note: >-
+      A note of the séance of 29 June 1953, presented by J. Hadamard. Read on the page images of a scan of the tome. With
+      the space $Q_3$ of Serre's earlier note (Comptes rendus 234, 1952) it computes $\pi_9$, $\pi_{10}$, $\pi_{11}$ of $S^3$
+      (Théorème 1) and, with $\pi_7$ and $\pi_8$ of $SO(n)$, the groups $\pi_{n+6}$, $\pi_{n+7}$, $\pi_{n+8}$ of $S^n$
+      (Théorèmes 2–4, pp. 2476–2477). Théorème 2 prints $\pi_{10}(S^4)=Z_2+Z_{24}$ (erratum `serre_1953_cras_pi_10_s4`).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -19334,6 +19347,38 @@ errata:
         Bredon's p. 271 read on the page image of the journal scan (150 dpi rendering, 2026-12-07); Araki–Iriye's
         Theorem 15.26 iv) as read for the table `araki_iriye_more_stems`. That the kernel is the torsion subgroup is the
         atlas's step, as in the cell note.
+    added: '2026-12-07'
+  - id: serre_1953_cras_pi_10_s4
+    kind: misprint
+    title: Serre 1953 (Comptes rendus), Théorème 2, $\pi_{10}(S^4)$ printed $Z_2+Z_{24}$
+    statement: >-
+      Théorème 2 of the note prints $\pi_{10}(S^4)=Z_2+Z_{24}$. The same page derives it from Théorème 1, which gives
+      $\pi_9(S^3)=Z_3$. Since $\pi_{10}(S^4)\cong\pi_9(S^3)\oplus\pi_{10}(S^7)$ by the quaternionic Hopf fibration, and
+      $\pi_{10}(S^7)=\mathbb{Z}/24$, the group is $\mathbb{Z}/3\oplus\mathbb{Z}/24$: the subscript 2 of the first summand
+      stands for 3. The rest of the theorem, $\pi_{n+6}(S^n)=\mathbb{Z}/2$ for $n\geq5$, agrees with Toda.
+    sources:
+      - {ref: Serre1953CRAS, locator: 'Théorème 2 (p. 2476)', says: '$\pi_{10}(S_4)=Z_2+Z_{24}$, $\pi_{n+6}(S_n)=Z_2$ for $n\geq5$'}
+      - {ref: Serre1953CRAS, locator: 'Théorème 1 and §3 (p. 2476)', says: '$\pi_9(S_3)=Z_3$; Théorème 2 follows from Théorème 1 with the Freudenthal suspension and $\pi_6(SO(n))=0$ for $n\geq5$'}
+    about:
+      - {atlas: classical_unstable, target: {n: 4}, source: {i: 10}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the note itself: its Théorème 1 gives the summand $\mathbb{Z}/3$ through the Hopf splitting of
+        $\pi_{10}(S^4)$, and Toda's table gives $\pi_{10}(S^4)=\mathbb{Z}/24\oplus\mathbb{Z}/3$.
+      by:
+        - {ref: Serre1953CRAS, locator: 'Théorème 1 (p. 2476)'}
+        - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186'}
+    atlas_choice: >-
+      The atlas keeps $\pi_{10}(S^4)=\mathbb{Z}/24\oplus\mathbb{Z}/3$ in `toda_unstable_table`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Théorèmes 1 and 2 read on the page image of p. 2476 (150 dpi; the line of Théorème 2 at 400 dpi, where the first
+        subscript is the glyph 2). The Hopf splitting is the rule `hopf_splitting_s4_s8`; applying it to Serre's
+        $\pi_9(S^3)$ is the atlas's step. Toda's Table I as read for `toda_unstable_table`, not re-read.
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group

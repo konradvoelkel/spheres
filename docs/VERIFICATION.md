@@ -3526,3 +3526,12 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   π_{i−1}(S_{n−1}) and π_i(S_{2n−1}); Prop. 5: n odd, E²π_i(S_n) has index a power of 2 in E(π_{i+1}(S_{n+1})), with
   u = [i, i] | serre_odd_primes_even_and_odd_spheres
 - 2026-12-07 | Serre1952, same | title, author, "Séance du 24 mars 1952", pp. 1340–1342 | reference Serre1952
+- 2026-12-07 | Serre1953CRAS, cut of Konrad's scan of C. R. Acad. Sci. Paris 236 (the literature cache's `library-cuts/
+  serre-1953-quelques-calculs-CRAS236-pp2477-2480.pdf`, sha256 c8ca50a112d08d51; printed pp. 2475–2477 = cut pp. 1–3) |
+  Théorème 2, p. 2476, 110 dpi and the line at 400 dpi | "π_10(S_4) = Z_2 + Z_24, π_{n+6}(S_n) = Z_2 si n ≥ 5"; the first
+  subscript is the glyph 2 | erratum serre_1953_cras_pi_10_s4
+- 2026-12-07 | Serre1953CRAS, same | Théorème 1 and §3, p. 2476, 110 dpi | π_9(S_3) = Z_3, π_10(S_3) = Z_15, π_11(S_3) = Z_2;
+  Théorème 2 follows "assez facilement du théorème 1" with the Freudenthal suspension and π_6(SO(n)) = 0 for n ≥ 5 |
+  erratum serre_1953_cras_pi_10_s4
+- 2026-12-07 | Serre1953CRAS, same | title, author, "Séance du 29 juin 1953", pp. 2475–2477 (Théorèmes 3, 4 on pp.
+  2476–2477) | reference Serre1953CRAS

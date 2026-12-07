@@ -138,6 +138,9 @@ From the second SEO audit's action plan (fixes 6–12).
 - Serre, *Sur la suspension de Freudenthal* (C. R. Acad. Sci. Paris 234, 1952): reference `Serre1952`, cited on
   `toda_unstable_table` (π_7–π_9 of S³ and the 5-stem, Proposition 6 and its Corollary) and on the note
   `serre_odd_primes_even_and_odd_spheres` (Propositions 3–5, the first announcement).
+- Serre, *Quelques calculs de groupes d'homotopie* (C. R. Acad. Sci. Paris 236, 1953): reference `Serre1953CRAS` and
+  the resolved Dissent entry `serre_1953_cras_pi_10_s4` (misprint: Théorème 2 prints π₁₀(S⁴) = Z₂ + Z₂₄; it is
+  Z/3 ⊕ Z/24, by the note's own Théorème 1 and the Hopf splitting).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
