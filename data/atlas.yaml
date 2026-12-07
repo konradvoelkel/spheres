@@ -2885,6 +2885,7 @@ references:
       its part 2 the 2-primary group $\pi^s_{45}$ and several products in stems 45–49.
     not_seen:
       wanted: 'Part 2: the 2-primary $\pi^s_{45}$ and products in stems 45–49, as Barratt–Jones–Mahowald attribute them.'
+      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
   - id: Adams1963
     type: article
     authors:
@@ -3358,6 +3359,52 @@ references:
       page image. Whitehead products and their suspension ($E[\alpha,\beta]=0$, Theorem 3.11); Hopf invariant one is
       equivalent to $[\iota,\iota]=0$ (Theorem 3.12). Its Appendix, example 2 (p. 474) uses $\pi_5(S^3)=0$, which is wrong
       (erratum `pontryagin_pi_5_s_3_zero`).
+  - id: May1964Thesis
+    type: thesis
+    authors:
+      - J. P. May
+    title: The cohomology of restricted Lie algebras and of Hopf algebras; application to the Steenrod algebra
+    year: 1964
+    venue: Princeton University
+    note: >-
+      Not read. The literature campaign read its two published parts instead: the announcement *The cohomology of the
+      Steenrod algebra; stable homotopy groups of spheres* (Bull. AMS 71, 1965) and *The cohomology of restricted Lie
+      algebras and of Hopf algebras* (J. Algebra 3, 1966). The atlas cites neither for a value.
+    not_seen:
+      wanted: >-
+        The computations behind May's 1965 announcement: the May spectral sequence for the cohomology of the Steenrod
+        algebra in the range the announcement summarizes, which later papers (Moss 1970 among them) cite from the thesis.
+      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
+  - id: BarrattJonesMahowald1983
+    type: incollection
+    authors:
+      - M. G. Barratt
+      - J. D. S. Jones
+      - M. E. Mahowald
+    title: The Kervaire invariant problem
+    year: 1983
+    venue: Contemporary Mathematics 19 (American Mathematical Society)
+    pages: 9–23
+    note: >-
+      Not read: the record is taken from the reference lists of the papers that cite it, among them Barratt–Jones–Mahowald
+      1984 (`BarrattJonesMahowald1984`, read).
+    not_seen:
+      wanted: >-
+        The earlier case of the cup-one formula for the Kervaire invariant elements, which the later papers on
+        $\theta_5\in\pi^s_{62}$ cite from it.
+      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
+  - id: Abe1940
+    type: article
+    authors:
+      - M. Abe
+    title: Über die stetigen Abbildungen der n-Sphäre in einem metrischen Raume
+    year: 1940
+    note: >-
+      Not read: the record (author, title, year) is taken from the reference list of Barratt's *Track groups I* (1955);
+      the venue was not recorded there.
+    not_seen:
+      wanted: Abe's homotopy groups of maps of spheres, an early source on the homotopy groups of spheres that Barratt cites.
+      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable

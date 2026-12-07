@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Four sources not yet seen; Konrad's part5 delivery read
+
+- Konrad found no copy of four works; each is now a reference marked `not_seen` and listed on `/refs/` under
+  "Sources not yet seen": Tangora's Aarhus 1970 extension questions (`Tangora1970Extensions`, now with the search
+  recorded), May's 1964 thesis (`May1964Thesis`; its two published parts are read), Barratt–Jones–Mahowald 1983
+  (`BarrattJonesMahowald1983`) and Abe 1940 (`Abe1940`).
+- The literature campaign read the 24 papers of Konrad's delivery of 2026-12-07 (Tangora 1970, Shimomura,
+  L. Smith I, II, IV and Smith–Zahler, Thomas–Zahler, Iriye 1989, Hilton, Brouwer 1912, Hopf 1926/27, Freudenthal
+  1935, Eilenberg 1940, J. H. C. Whitehead, Barratt–Hilton, Steenrod–Whitehead and others); no new value for the
+  grids, the values they state agree with the atlas.
+
 ## 2026-12-07 — UX review, second pass: per-cell Lean proofs, Completeness, Lean targets
 
 - "Proved in Lean" is now shown per value, not per item. A value carries it when its own Lean statement is proved:
