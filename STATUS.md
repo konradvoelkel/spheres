@@ -55,13 +55,14 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `scripts/lit.py`, `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
 | `scripts/frontier.py` | the unknown cells ranked for a literature search | `tests/test_frontier.py` |
 | `scripts/apply_contribution.py` | applies a contribution file to `data/atlas.yaml` | `tests/test_service.py`, fixture `tests/fixtures/contribution_ok.yaml` |
-| `site/` | build, quick check, deploy of the static tree (`DEPLOY_MODE=files`), delivery of the service code (`deploy-app.sh`) | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
+| `site/` | build, quick check, deploy (`DEPLOY_MODE=rebuild`: the server's publisher builds `origin/main`; `files` uploaded the static tree before the write path), delivery of the service code (`deploy-app.sh`) | `./check.sh` (CI and pre-push hook); live smoke after each deploy |
 
 ## What is live
 
-The static site at `spheres.konradvoelkel.com` is staging (`noindex`). It is built without the write path
-(`SPHERES_WRITE=0`): no vote buttons, no "Add information", no `/api`. The server role has the write path, behind a
-switch that is off.
+The site at `spheres.konradvoelkel.com` is staging (`noindex`), with the write path on since 2026-12-06 (server TODO
+B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
+builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
+server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
 
 ## What is checked
 
@@ -75,8 +76,9 @@ switch that is off.
 
 ## What is not
 
-- The write path is not live: `site/deploy-app.sh` has never run against the server, no real Claude API call has been
-  made (only the fake client), and the privacy text for the write path awaits Konrad's review.
+- The write path's live checks (a vote and a doubt through moderation, a test submission rejected, the Playwright smoke
+  against the live origin) and the first real "Draft with Claude" are still to do (`TODO.md`); the privacy text for
+  the write path awaits Konrad's review.
 - The items left `unverified` (table above) say why in their `verification.note`; several maps are among them.
 - The $C_2$-unstable atlas has structure and links but no sourced values of its own. The étale atlas is filled by
   ℓ-completion of the classical values; Galois weights over finite fields are not modelled.
