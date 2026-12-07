@@ -9,6 +9,8 @@
 - The print layout printed the grids empty (their cells are buttons, and buttons were hidden on paper) and cut wide
   grids at the right edge: cells now print as text, a wide grid is scaled to the paper's width, and a line at the end
   names the page's address, release and commit (SPEC §13.26).
+- Each page's head names the same file, `<link rel="alternate" type="application/json">`, for programs and agents
+  that read the HTML. Konrad decided against an MCP server and an agent write path (`research/data-api.md`).
 
 ## 2026-12-07 — the cells as data: `/data/`
 

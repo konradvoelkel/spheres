@@ -1569,7 +1569,10 @@ key, nothing counted.
   server (Konrad chose this over prebuilt PDFs). Print layout (`@media print`): no header, console, drawer, buttons or
   "Add information"; the grid's cells print as text, and a grid wider than the paper is scaled to 680 CSS px on
   `beforeprint` (vector, so a PDF reader can zoom in); a print-only line names the site, the page's address, release,
-  commit and licence.
+  commit and licence. The same JSON file is in the page's head, `<link rel="alternate" type="application/json">`, so a
+  program or agent that reads the HTML finds it without guessing (Konrad, 2026-12-07).
+- **No MCP server, no agent write path** (Konrad, 2026-12-07): reading is served by the static files (programs load and
+  filter them; a chat agent fetches a page's file), writing goes through the contribution form and its moderation.
 - **Checks**: `tests/test_export_cells.py` (files, schema, split, sources, the real values π₃ˢ = ℤ/24,
   π₆(S³) = ℤ/12, π₆,₄(S³,²) over ℂ and its 3-primary part); `tests/test_export_pages.py` (a file per page with data,
   both schemas, the spheres split the atlas, an item's own values only); Playwright "citing" reads `/data/cells.json`, a

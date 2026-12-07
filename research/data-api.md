@@ -112,7 +112,7 @@ the atlas's URL path as the site's pages are). The proposal for the rest, unless
 `/atlas.json` and `/atlas.schema.json` stay where they are, since About and "What's new" already link them, and the
 `/data/` page lists them beside the cells files.
 
-Still open: whether an MCP server is wanted at all before M14.
+Whether an MCP server is wanted: decided below (no).
 
 **Built (2026-12-07, live the same day):** `scripts/export_cells.py` (called by `build_browser_data.py`),
 `schema/cells.schema.json`, the page `/data/` (`web/content/data.md`), "Data" in the footer, `cells.json` in the home
@@ -129,3 +129,12 @@ cells file of that sphere); an atlas's page links its cells file; text pages hav
 print stylesheet over prebuilt PDF files: the button opens the browser's print dialog, so the PDF is always the page
 as built and nothing extra is stored or rebuilt on the server. Prebuilt PDFs per release stay part of the M14
 keep-a-copy item. SPEC §13.26.
+
+**Decided (Konrad, 2026-12-07): no MCP server, local or remote, and no agent write path.** Reading: programs and agents
+that run code load the `/data/` files and filter them; a chat agent with a fetch tool reads a page's own file (a sphere's
+is about 100 kB); a local MCP server would reach neither group better, and a remote one is ruled out above. Writing:
+contributions written by agents will come through the existing form, so the moderation and its rate limits carry that,
+not a separate path; Konrad expects agents writing on people's behalf to matter in a year at the earliest. Done instead:
+every page's head links its JSON file, `<link rel="alternate" type="application/json">`, so an agent that reads the HTML
+finds the data without guessing. Still useful at going public (M14): `/llms.txt` pointing at `/data/`, and `robots.txt`
+letting agents in, which today's staging `Disallow: /` keeps out.

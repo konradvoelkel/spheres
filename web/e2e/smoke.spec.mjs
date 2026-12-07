@@ -781,6 +781,9 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   const dl = page.locator(".downloads a.dl");
   await expect(dl).toHaveText("Download raw data [JSON]");
   await expect(dl).toHaveAttribute("href", "/data/classical-stable/t/toda_stable_stems.json");
+  // the same file in the head, for programs and agents that read the HTML
+  await expect(page.locator('head link[rel="alternate"][type="application/json"]'))
+    .toHaveAttribute("href", "/data/classical-stable/t/toda_stable_stems.json");
   const item = await (await request.get("/data/classical-stable/t/toda_stable_stems.json")).json();
   expect([item.kind, item.item.id, item.commit]).toEqual(["table", "toda_stable_stems", data.commit]);
   expect(item.cells.some((c) => c.id === "_.3")).toBe(true);
@@ -795,6 +798,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   await page.emulateMedia({ media: "screen" });
   await page.goto("/about/");
   await expect(page.locator(".downloads a.dl")).toHaveCount(0);                   // a text page: the PDF only
+  await expect(page.locator('head link[rel="alternate"][type="application/json"]')).toHaveCount(0);
   await expect(page.locator(".downloads button[data-print]")).toBeVisible();
   expect(w.errors).toEqual([]);
 });

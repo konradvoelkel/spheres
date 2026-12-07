@@ -425,6 +425,8 @@ function page(path, { title, fullTitle = false, description, body, narrow = fals
   const fullT = fullTitle || title.length > 50 ? title : `${title} · ${SITE}`;
   const robots = STAGING ? "noindex, nofollow" : noindex ? "noindex" : "";
   const og = ogImage(path);
+  // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
+  const alt = path === "/404/" ? null : dataHref(path);
   pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0] });
   pages.set(path, `<!doctype html>
 <html lang="en">
@@ -433,7 +435,7 @@ function page(path, { title, fullTitle = false, description, body, narrow = fals
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullT)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}${canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : ""}<meta property="og:site_name" content="${SITE}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}${canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : ""}${alt ? `<link rel="alternate" type="application/json" href="${alt}" title="This page's raw data (JSON, CC BY 4.0)">\n` : ""}<meta property="og:site_name" content="${SITE}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
