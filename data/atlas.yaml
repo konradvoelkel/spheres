@@ -3440,8 +3440,9 @@ references:
     venue: Princeton University
     note: >-
       Not read. The literature campaign read its two published parts instead: the announcement *The cohomology of the
-      Steenrod algebra; stable homotopy groups of spheres* (Bull. AMS 71, 1965) and *The cohomology of restricted Lie
-      algebras and of Hopf algebras* (J. Algebra 3, 1966). The atlas cites neither for a value.
+      Steenrod algebra; stable homotopy groups of spheres* (Bull. AMS 71, 1965; `May1965`) and *The cohomology of
+      restricted Lie algebras and of Hopf algebras* (J. Algebra 3, 1966). The atlas cites the announcement only for its
+      2-primary stem 23, which the later literature corrects (erratum `may_1965_stem_23`).
     not_seen:
       wanted: >-
         The computations behind May's 1965 announcement: the May spectral sequence for the cohomology of the Steenrod
@@ -3727,6 +3728,20 @@ references:
       $p$-component shown in `Toda1967`), and the nilpotence of $\beta_s$, $1\leq s\leq p-1$ (Corollary 2). Theorem 3 with
       $\gamma=\beta_1$ gives $\alpha_1\beta_1^p=0$, the Corollary of `Toda1967`; p. 201 says the construction proves the
       main theorem of `Toda1967`.
+  - id: May1965
+    type: article
+    authors: [J. Peter May]
+    title: The cohomology of the Steenrod algebra; stable homotopy groups of spheres
+    year: 1965
+    venue: Bulletin of the American Mathematical Society
+    volume: '71'
+    pages: 377–380
+    note: >-
+      An announcement (communicated November 6, 1964) of results of May's Princeton thesis, without proofs. Read on the
+      page images of pp. 377–379: Theorem 1 (p. 378) gives $H^k(A)$ and the 2-primary stable stems $\pi_k(S,2)$ for $18\leq k\leq31$,
+      claiming a complete determination for $k\leq28$ and giving only bounds for $k=29,30,31$; Theorem 2 (p. 379) lists
+      generators of $E_4$ at odd primes. $\pi_k(S,p)$ is the stable stem modulo elements of order prime to $p$ (p. 377).
+      Stem 23 disagrees with the later literature (erratum `may_1965_stem_23`); stems 18–22 and 24–28 agree with the 2-primary parts of the atlas's cells. The values for $k=30,31$ rest, p. 379 says, on unpublished results of Maunder.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -19614,6 +19629,42 @@ errata:
       note: >-
         Freudenthal 1938, pp. 300–301, and Hopf 1935, pp. 431 and 438, read on the page images. That footnote 4 means
         Satz VII is the atlas's reading; the numbering of Hopf's paper is the one Freudenthal uses on p. 301 ("431, Satz II′").
+    added: '2026-12-07'
+  - id: may_1965_stem_23
+    kind: error
+    title: May 1965, Theorem 1, the 2-primary stable 23-stem
+    statement: >-
+      Theorem 1 of May's announcement gives the 2-primary part of $\pi^s_{23}$ as
+      $\mathbb{Z}/2\oplus\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16$, of order 512, within the range $k\leq28$ that
+      the text calls completely determined. Every later computation gives
+      $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$, of order 256: one summand $\mathbb{Z}/2$ fewer. The Ext column of
+      the same row also has four summands.
+    sources:
+      - {ref: May1965, locator: 'Theorem 1, row $k=23$ (p. 378)', says: '$H^{23}(A)=Z_2+Z_4+Z_8+Z_{16}$ and $\pi_{23}(S,2)=Z_2+Z_2+Z_8+Z_{16}$'}
+      - {ref: May1965, locator: 'p. 378, the paragraph before Theorem 1', says: 'enough relations to determine $\pi_k(S,2)$ completely for $k\leq28$'}
+      - {ref: MimuraMoriOda1974, locator: 'Remark 1.3 (p. 279)', says: 'the 2-primary stable 23-stem is $Z_{16}+Z_8+Z_2$'}
+    about:
+      - {atlas: classical_stable, source: {k: 23}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the later computations: Mimura–Mori–Oda's 2-primary 23-stem and Isaksen–Wang–Xu's table both give
+        $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$. Which class of May's list does not survive is not said in
+        the sources read.
+      by:
+        - {ref: MimuraMoriOda1974, locator: 'Remark 1.3 (p. 279)'}
+        - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)'}
+    atlas_choice: >-
+      The atlas keeps $\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$ as the 2-primary 23-stem
+      (`stable_stems_20_32_two_primary`) and the 2-primary part of the integral group in `iwx_stable_stems_20_90`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        May's Theorem 1, row $k=23$, read on the page image of p. 378 (150 dpi, the row at 400 dpi) and p. 377 for the
+        meaning of $\pi_k(S,2)$. Mimura–Mori–Oda's Remark 1.3 as read for `stable_stems_20_32_two_primary` and Isaksen–Wang–Xu's
+        Table 1 as read for `iwx_stable_stems_20_90`, not re-read.
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group

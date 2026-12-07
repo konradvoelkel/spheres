@@ -158,6 +158,9 @@ From the second SEO audit's action plan (fixes 6–12).
 - Toda, *Extended p-th powers of complexes and applications to homotopy theory* (Proc. Japan Acad. 44, 1968):
   reference `Toda1968PJA`; Corollary 1 (the p-component of the stem 2(p²+2p)(p−1)−4 vanishes, stem 56 at p = 3) cited
   on the table `iwx_stable_stems_20_90`, whose row 56 has no 3-primary summand.
+- May, *The cohomology of the Steenrod algebra; stable homotopy groups of spheres* (Bull. AMS 71, 1965): reference
+  `May1965` and the resolved Dissent entry `may_1965_stem_23` (kind error: Theorem 1 gives the 2-primary stable 23-stem
+  as Z/2 ⊕ Z/2 ⊕ Z/8 ⊕ Z/16; every later computation has Z/16 ⊕ Z/8 ⊕ Z/2).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

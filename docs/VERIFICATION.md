@@ -3588,3 +3588,13 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   3-primary summand), reference Toda1968PJA
 - 2026-12-07 | Toda1968PJA, same | title, p. 198, and references, p. 203, 110 dpi | paper 46, "Comm. by Zyoiti Suetuna,
   M.J.A., April 12, 1968"; [7] is Toda, Proc. Japan Acad. 43(9), 839–842 (1967) | reference Toda1968PJA
+- 2026-12-07 | May1965, Bull. Amer. Math. Soc. 71 (the literature cache's `pdf/local-c7a1ffe824891b07.pdf`, sha256
+  c7a1ffe824891b07; printed page = PDF page + 376) | Theorem 1 and the paragraph before it, p. 378, 150 dpi (row k = 23 at
+  400 dpi) | H^23(A) = Z2+Z4+Z8+Z16, π_23(S,2) = Z2+Z2+Z8+Z16; "enough relations to allow complete determination of
+  π_k(S,2), k ≤ 28"; rows 18–22 and 24–28 agree with the atlas's 2-primary cells | erratum may_1965_stem_23, reference
+  May1965
+- 2026-12-07 | May1965, same | p. 377, property (3) of the Adams spectral sequence, 150 dpi | π_k(S, p) is π_k(S) modulo
+  the elements of finite order prime to p; "Communicated by W. S. Massey, November 6, 1964"; footnote 2: the work is in
+  May's Princeton thesis | erratum may_1965_stem_23, reference May1965
+- 2026-12-07 | May1965, same | Remarks and Theorem 2, p. 379, 130 dpi | the facts on π_30(S,2), π_31(S,2) follow from
+  unpublished results of Maunder; Theorem 2 lists generators of E_4 for p > 2, 0 < k ≤ 2(p−1)(p²+2p)−4 | reference May1965
