@@ -281,6 +281,19 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   expect(w.errors).toEqual([]);
 });
 
+// SEO audit 2026-12-07 (second pass), fix 3: a grid cell's value once in the page's text, its plain form in the link's name.
+test("static grids: every cell names its value in aria-label and has no hidden second copy", async ({ request }) => {
+  for (const p of ["/", "/classical-unstable/", "/classical-stable/", "/motivic-stable/", "/c2-stable/", "/motivic-unstable/s/2-1/"]) {
+    const html = await (await request.get(p)).text();
+    const cells = [...html.matchAll(/<a class="cell[^"]*"[^>]*>([\s\S]*?)<\/a><\/td>/g)];
+    expect(cells.length, p).toBeGreaterThan(5);
+    for (const [all, inner] of cells) {
+      expect(all, p).toMatch(/aria-label="[^"]+: [^"]+; [^"]+"/);
+      expect(inner, p).not.toContain("sr-only");
+    }
+  }
+});
+
 // SEO audit 2026-12-07, fixes 7–9: schema.org for the dataset and the items, dates of their own, titles and
 // descriptions that say what a page answers.
 const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -931,7 +944,10 @@ test("pages of sane size: no page above 2 MB, the grid's data in a shared module
   await np.goto("/");
   const a = np.locator('#grid a.cell[aria-label^="i = 4, n = 3:"]');
   await expect(a).toHaveAttribute("aria-label", /: Z\/2; proved/);
-  await expect(a.locator(".sr-only")).toHaveText("Z/2");
+  // the value once in the page's text (the typeset ℤ/2, a Z in the font of ℤ), its plain form only in the link's name
+  // (SEO audit 2026-12-07: a hidden copy made extracted text read "Z/2Z/2")
+  await expect(a.locator(".sr-only")).toHaveCount(0);
+  expect(await a.textContent()).toBe("Z/2");
   expect(await np.locator("#grid a.cell").count()).toBeGreaterThan(500);
   // the console's JavaScript rows stay out (assets/nojs.css), the atlas links show, on a phone unfolded
   for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 800 }]) {

@@ -1111,10 +1111,11 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
     const sv = secondValue(v);
     const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.ch ?? sv.h]}</span>` : "";
-    // the value as plain text too ("Z/84 + (Z/2)^2"): the link's name for screen readers, as in the explorer's grid, and
-    // for readers that take the page's text, where a superscript of the typeset value would be lost (M10)
+    // the value as plain text ("Z/84 + (Z/2)^2") in the link's name, for screen readers, as in the explorer's grid. Not a
+    // second time in the cell (SEO audit 2026-12-07: a hidden copy beside the typeset value made extracted text read
+    // "Z/24Z/24", 1,819 times on /); the typeset value carries its _ and ^ in hidden <u> (plainmath.mjs)
     const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
-    return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.ch ?? v.h]}${two}${lz}<span class="sr-only">${esc(said)}</span></a></td>`;
+    return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.ch ?? v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>${wrap ? `${esc(cap(xl))} = row + column` : `Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}`}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
 <thead><tr><th scope="col">${wrap ? esc(a.modes[mode][0]) : ""}</th>${xs.map((x) => `<th scope="col">${wrap ? `+${x}` : x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
