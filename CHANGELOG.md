@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
+
+- Konrad: the motivic values get placeholder-free "companions". `lean/AtlasOfSpheres/Companions.lean` proves, on
+  TauCeti's definitions, GW(ℝ) ≅ ℤ² (by the numbers of positive and negative squares), W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2 and
+  K₂ᴹ(𝔽_q) = 0 (Kₙᴹ for all n ≥ 2), all with Lean's standard axioms only. Each names the items it backs
+  (`motivic_stable_pi_0_0_r`, Morel's zero line, the η-periodic stem 0, `or_eta_periodic_witt`); the item pages show
+  it under the statements, `/lean/#companions` lists them, and the audit checks them (SPEC §5.6). No statement's
+  proof status changes.
+- Axiom's formalized Stacks project is not a dependency: it would bring a third mathlib pin, it has no tags or cache,
+  and TauCeti has every field-level notion the placeholders could use (`research/lean-stacks-comparison.md`). The
+  site and `Core.lean` now say "what mathlib and TauCeti are missing", and each placeholder names the TauCeti part
+  that exists.
+
 ## 2026-12-07 — Dissent: the open questions of the old review packet
 
 - The review packet and the decision list of 2026-12-06 predate "no expert review" and "Didn't understand"; their

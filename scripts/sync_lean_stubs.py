@@ -185,10 +185,20 @@ def audit(plain: dict[str, Any]) -> int:
     tracked = {e["id"]: e for e in L.lean_entries(Atlas(plain))}
     audit_file = LEAN / "AtlasAudit.lean"
     modules = sorted({module_name(b.file) for b in blocks})
+    # the companions (SPEC §5.6): hand-written, audited like the statements
+    comp_path = LEAN / lean_report.COMPANIONS
+    comps = (
+        lean_report.companions(comp_path.read_text(encoding="utf-8"))
+        if comp_path.exists()
+        else []
+    )
+    if comps:
+        modules.append(lean_report.COMPANION_NS)
     audit_file.write_text(
         "".join(f"import {m}\n" for m in modules)
         + "\n"
-        + "".join(f"#print axioms {L.decl(b)}\n" for b in blocks),
+        + "".join(f"#print axioms {L.decl(b)}\n" for b in blocks)
+        + "".join(f"#print axioms {c['decl']}\n" for c in comps),
         encoding="utf-8",
     )
     r = subprocess.run(
@@ -232,7 +242,43 @@ def audit(plain: dict[str, Any]) -> int:
         result.setdefault(
             b.key, {"axioms": [], "classification": "proved", "foreign": []}
         )
+    comp_result: dict[str, dict[str, Any]] = {}
+    for c in comps:
+        hit = re.search(
+            rf"'{re.escape(c['decl'])}' depends on axioms: \[([^\]]*)\]", out
+        )
+        if hit:
+            axioms = sorted(
+                a.strip() for a in hit.group(1).split(",") if a.strip()
+            )
+        elif re.search(
+            rf"'{re.escape(c['decl'])}' does not depend on any axioms", out
+        ):
+            axioms = []
+        else:
+            continue
+        cls, unknown = classify(axioms, placeholders)
+        comp_result[c["name"]] = {
+            "axioms": axioms,
+            "classification": cls,
+            "foreign": unknown,
+        }
     bad = 0
+    for c in comps:
+        got = comp_result.get(c["name"])
+        if got is None:
+            print(
+                f"audit: companion {c['name']}: no #print axioms output",
+                file=sys.stderr,
+            )
+            bad += 1
+        elif got["classification"] != "proved":
+            # a companion is placeholder-free and proved, or it does not belong in the file
+            print(
+                f"audit: companion {c['name']}: {got['classification']}, not proved",
+                file=sys.stderr,
+            )
+            bad += 1
     for b in blocks:
         if b.key not in result:
             print(f"audit: {b.key}: no #print axioms output", file=sys.stderr)
@@ -257,11 +303,16 @@ def audit(plain: dict[str, Any]) -> int:
             bad += 1
     (ROOT / "build").mkdir(exist_ok=True)
     (ROOT / "build" / "lean-audit.json").write_text(
-        json.dumps({"entries": result}, indent=1, sort_keys=True) + "\n",
+        json.dumps(
+            {"entries": result, "companions": comp_result},
+            indent=1,
+            sort_keys=True,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(
-        f"sync_lean_stubs: audited {len(result)} declaration(s), {bad} inconsistent; wrote build/lean-audit.json"
+        f"sync_lean_stubs: audited {len(result)} declaration(s) and {len(comp_result)} companion(s), {bad} inconsistent; wrote build/lean-audit.json"
     )
     return 1 if bad else 0
 

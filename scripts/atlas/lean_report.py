@@ -191,6 +191,51 @@ class Uses:
             need |= more
 
 
+COMPANIONS = "AtlasOfSpheres/Companions.lean"
+COMPANION_NS = "AtlasOfSpheres.Companions"
+_COMPANION_OF = re.compile(
+    r"^Companion of:\s*(?P<ids>[^\n]*?)\s*(?:-/)?\s*$", re.M
+)
+
+
+def companions(text: str) -> list[dict[str, Any]]:
+    """The theorems of the hand-written `Companions.lean` (SPEC §5.6), in file order: each with the
+    atlas items its doc string's `Companion of: id, id` line names, its text without that line,
+    and the file's other declarations it uses (as text, closed under their own code)."""
+    decls = adapter_decls(text)
+    helpers = {
+        n: d for n, d in decls.items() if not _COMPANION_OF.search(d["text"])
+    }
+    uses = Uses(helpers)
+    out = []
+    for name, d in sorted(decls.items(), key=lambda kv: kv[1]["line"]):
+        m = _COMPANION_OF.search(d["text"])
+        if not m or d["kind"] not in ("theorem", "lemma"):
+            continue
+        body = d["text"][: m.start()].rstrip() + (
+            " -/"
+            if d["text"][m.start() : m.end()].rstrip().endswith("-/")
+            else ""
+        )
+        body += d["text"][m.end() :]
+        out.append(
+            {
+                "name": name,
+                "decl": f"{COMPANION_NS}.{name}",
+                "line": d["line"],
+                "items": [
+                    i.strip() for i in m.group("ids").split(",") if i.strip()
+                ],
+                "text": body,
+                "uses": [
+                    {"name": n, "text": helpers[n]["text"]}
+                    for n in uses(d["code"])
+                ],
+            }
+        )
+    return out
+
+
 def toolchain(lean_dir: Path) -> dict[str, str]:
     tc = (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip()
     manifest = json.loads(
@@ -273,6 +318,24 @@ def report(
         else:
             st["doc"] = b.doc
         statements.append(st)
+    known = {b.item for b in blocks} | {s.item for s in skipped}
+    comp_path = lean_dir / COMPANIONS
+    comps = (
+        companions(comp_path.read_text(encoding="utf-8"))
+        if comp_path.exists()
+        else []
+    )
+    audited_comps = (audit or {}).get("companions") or {}
+    for c in comps:
+        # an id that is not an item of this data is listed, not linked (test fixtures have fewer
+        # items; tests/test_lean_report.py checks that the real data has none)
+        c["unknown"] = [i for i in c["items"] if i not in known]
+        c["items"] = [i for i in c["items"] if i in known]
+        c["file"] = f"lean/{COMPANIONS}"
+        got = audited_comps.get(c["name"]) or {}
+        c["audit"] = got.get("classification")
+        if "axioms" in got:
+            c["axioms"] = got["axioms"]
     skips = [
         {
             "key": s.key,
@@ -341,4 +404,6 @@ def report(
         },
         "statements": statements,
         "skipped": skips,
+        # placeholder-free statements of the values, on TauCeti's definitions (SPEC §5.6)
+        "companions": comps,
     }

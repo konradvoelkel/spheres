@@ -255,3 +255,63 @@ def test_adapter_declarations_and_what_each_statement_uses() -> None:
     assert set(rep["adapter"]["decls"]) == {
         n for st in rep["statements"] for n in st["uses"]
     }
+
+
+def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
+    """Companions.lean (SPEC §5.6): each theorem with a `Companion of:` line backs the items it names;
+    the line is cut from the text the page shows; helper definitions come along; an unknown id is
+    listed, not linked, and the real data has none."""
+    comps = {c["name"]: c for c in REP["companions"]}
+    assert {"witt_real", "witt_complex", "gw_real", "milnorK_finite"} <= set(
+        comps
+    )
+    gw = comps["gw_real"]
+    assert gw["items"] == ["motivic_stable_pi_0_0_r", "morel_stable_zero_line"]
+    assert gw["decl"] == "AtlasOfSpheres.Companions.gw_real"
+    assert "Companion of" not in gw["text"] and gw["text"].startswith(
+        "/-- **GW(ℝ)"
+    )
+    assert re.search(r"\(Sylvester\).*-/\ntheorem gw_real", gw["text"], re.S)
+    assert [u["name"] for u in gw["uses"]] == ["gwNegOne", "gwRealOfInt"]
+    # helpers are not companions; every named item has a statement or a skip reason
+    assert "gwRealOfInt" not in comps
+    known = {s["item"] for s in REP["statements"]} | {
+        s["item"] for s in REP["skipped"]
+    }
+    assert all(i in known for c in comps.values() for i in c["items"])
+    assert all(c["unknown"] == [] for c in comps.values())
+    assert gw["audit"] is None
+    rep = R.report(
+        DOM,
+        PLAIN,
+        ROOT / "lean",
+        {
+            "entries": {},
+            "companions": {
+                "gw_real": {"classification": "proved", "axioms": ["propext"]}
+            },
+        },
+    )
+    got = {c["name"]: c for c in rep["companions"]}["gw_real"]
+    assert got["audit"] == "proved" and got["axioms"] == ["propext"]
+    shutil.copytree(
+        ROOT / "lean",
+        tmp_path / "lean",
+        ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
+    )
+    f = tmp_path / "lean" / R.COMPANIONS
+    f.write_text(
+        f.read_text(encoding="utf-8").replace(
+            "Companion of: motivic_stable_pi_0_0_r,",
+            "Companion of: no_such_item,",
+        ),
+        encoding="utf-8",
+    )
+    got = {
+        c["name"]: c
+        for c in R.report(DOM, PLAIN, tmp_path / "lean")["companions"]
+    }
+    assert got["gw_real"]["unknown"] == ["no_such_item"]
+    assert got["gw_real"]["items"] == ["morel_stable_zero_line"]
+    f.unlink()
+    assert R.report(DOM, PLAIN, tmp_path / "lean")["companions"] == []

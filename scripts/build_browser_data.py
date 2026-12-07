@@ -906,6 +906,12 @@ def main(argv: list[str] | None = None) -> int:
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")
     rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)
+    for c in rep["companions"]:
+        if c["unknown"]:
+            print(
+                f"build_browser_data: companion {c['name']} names {', '.join(c['unknown'])}, not in this data",
+                file=sys.stderr,
+            )
     lean_out.write_text(
         json.dumps(rep, ensure_ascii=False, sort_keys=True, indent=None) + "\n",
         encoding="utf-8",

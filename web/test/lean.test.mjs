@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byItem, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor } from "../lib/lean.mjs";
+import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor } from "../lib/lean.mjs";
 
 const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
   ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
@@ -14,6 +14,7 @@ const LN = {
   ],
   skipped: [{ key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" },
     { key: "open1", item: "open1", kind: "entry", atlas: "ms", reason: "the value is open", category: "open" }],
+  companions: [{ name: "gw_real", items: ["e1", "open1"] }],
   placeholders: [
     { name: "StableStem", instance_of: [], statements: 2, items: {} },
     { name: "StableStem.group", instance_of: ["StableStem"], statements: 2, items: {} },
@@ -64,6 +65,14 @@ test("statements and skips by item", () => {
   const { statements, skipped } = byItem(LN);
   assert.deepEqual(statements.t.map((s) => s.key), ["t.n2_i3", "t.n3_i3"]);
   assert.equal(skipped.open1[0].category, "open");
+});
+
+test("companions by the items they back; their anchors have no dots or primes", () => {
+  const { companions } = byItem(LN);
+  assert.deepEqual(companions.e1.map((c) => c.name), ["gw_real"]);
+  assert.deepEqual(companions.open1.map((c) => c.name), ["gw_real"]);
+  assert.equal(byItem({ statements: [], skipped: [] }).companions.e1, undefined);
+  assert.equal(companionAnchor("K.two'"), "lean-companion-K-two-");
 });
 
 test("the representative prefers an entry, then a family, then the shortest of its kind", () => {

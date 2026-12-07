@@ -12,7 +12,7 @@ import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { variantFor } from "./assets/grid-core.js";
-import { byItem, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
+import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -1107,6 +1107,16 @@ const adapterBlock = (ss) => {
   return `<details class="lean"><summary>What the names mean: ${used.length === 1 ? "the definition" : `the ${used.length} definitions and lemmas`} used here, from <code>${esc(ADAPTER.file)}</code></summary>` +
     `<p class="legend">Written by hand on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}); linked names are defined in this file, every other name comes from mathlib or TauCeti.</p>${pres}</details>`;
 };
+// A companion (SPEC §5.6): the value of a motivic statement on TauCeti's definitions, placeholder-free, with the
+// helper definitions it uses from the same file.
+const companionBlock = (c) => {
+  const names = c.uses.map((u) => u.name);
+  const helpers = c.uses.map((u) => `<pre>${esc(u.text)}</pre>`).join("");
+  return `<div class="lean-stmt lean-companion" id="${companionAnchor(c.name)}"><p class="lean-proof">${proofNote({ ...c, proof: "edited" })}</p>` +
+    `<pre>${linkDecls(esc(c.text), [])}</pre>${helpers ? `<details class="lean"><summary>${names.length === 1 ? "The definition" : `The ${names.length} definitions`} it uses: ${names.map((n) => `<code>${esc(n)}</code>`).join(", ")}</summary>${helpers}</details>` : ""}</div>`;
+};
+const companionsHtml = (cs) => !cs.length ? "" :
+  `<h3 id="lean-companions">The value, on TauCeti's definitions</h3><p class="legend">${cs.length === 1 ? "A companion" : `${cs.length} companions`} in <code>${esc(cs[0].file)}</code>: the group this statement names, stated over a field on TauCeti's definitions, without placeholders, and proved. ${cs.length === 1 ? "It does" : "They do"} not prove the statement above, which needs 𝔸¹-homotopy theory; ${cs.length === 1 ? "it shows" : "they show"} that its value is the group the atlas writes down.</p>${cs.map(companionBlock).join("")}`;
 const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
 // ---------- efforts (SPEC §13.17): formalizations elsewhere and computational tools ----------
 const EFFORTS = B.efforts || [];
@@ -1174,6 +1184,7 @@ function leanSection(id, facts = "") {
     out.push(adapterBlock(ss));
   }
   else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
+  out.push(companionsHtml(LEAN_BY.companions[id] || []));
   if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
   else if (sk.length) {
     const lis = sk.map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`).join("");
@@ -1314,7 +1325,7 @@ ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>
 <ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the other atlases say about them.</li>
-<li><a href="/lean/">Formalization</a>: the atlases' statements as Lean stubs, and the notions mathlib would need for them.</li></ul>
+<li><a href="/lean/">Formalization</a>: the atlases' statements as Lean stubs, and the notions mathlib and TauCeti are missing for them.</li></ul>
 <p>Start with the <a href="/conventions/">conventions</a> before comparing with a paper; indexing differs across the literature.</p>`,
 });
 
@@ -1415,8 +1426,10 @@ const atlasLean = (aid) => {
     }).join("")}</tbody></table></div></details>` : "");
 };
 const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
+const COMPS = LN.companions || [];
 const LEAN_SUB = subnav("Sections of this page", [
-  ["Page", [["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#placeholders", "Placeholders", "what mathlib needs"],
+  ["Page", [["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#placeholders", "Placeholders", "what mathlib and TauCeti lack"],
+    ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
     ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} without a statement`], ["#named", "Named", "by hand"],
     ["#toolchain", "Toolchain", "and checks"], ["#other-systems", "Other systems", "HoTT and more"]]],
   ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, familyOf(aid)]; }),
@@ -1424,8 +1437,8 @@ const LEAN_SUB = subnav("Sections of this page", [
 ]);
 const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 page("/lean/", {
-  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders mathlib would need to replace, and what is skipped and why.", sub: LEAN_SUB,
-  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} mathlib has no 𝔸¹-homotopy theory, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
+  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders for what mathlib and TauCeti are missing, and what is skipped and why.", sub: LEAN_SUB,
+  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="cards lean-summary">
 <div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
 <div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention real definitions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere and π<sup>s</sup><sub>k</sub> as TauCeti's stable stem; a proof of one of these is a proof in Lean</p></div>
@@ -1444,11 +1457,16 @@ ${effortTable(LEAN4)}
 ${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th>${hasDiff ? '<th scope="col">Difficulty</th>' : ""}</tr></thead><tbody>${targetRows.map((t) =>
   `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
   `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td>${hasDiff ? `<td>${esc(t.difficulty || "")}</td>` : ""}</tr>`).join("")}</tbody></table></div>`}
-<h2 id="placeholders">What mathlib would need</h2>
-<p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real mathlib definition is where a formalization would start. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
+<h2 id="placeholders">What mathlib and TauCeti are missing</h2>
+<p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real definition, in mathlib or TauCeti, is where a formalization would start; where they already have a part (a site, the groups over a field), the placeholder's description names it. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
     `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${leanDoc(c.doc, c.name)}</span>`).join("")}</th><td>${leanDoc(p.doc, p.name)}</td>` +
     `<td>${p.statements || `0 <span class="legend">(declared, not used yet)</span>`}</td><td>${itemsCell(p.items)}</td></tr>`).join("")}</tbody></table></div>
+${COMPS.length ? `<h2 id="companions">Companions: the values, on TauCeti's definitions</h2>
+<p>A motivic statement needs placeholders, but the group it names is often one that TauCeti defines over a field: the Grothendieck–Witt ring, the Witt ring, Milnor K-theory. A companion, written by hand in <code>${esc(COMPS[0].file)}</code>, states that group without placeholders and proves what the atlas says it is. It does not prove the motivic statement and never changes its proof status. Each companion is shown on the pages of the items it backs.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Companion</th><th scope="col">Proof</th><th scope="col">Backs</th></tr></thead><tbody>${COMPS.map((c) =>
+    `<tr><th scope="row"><code>${esc(c.name)}</code><br><span class="legend">${leanDoc(c.text.match(/\*\*([^*]+)\*\*/)?.[1] ?? "", c.name)}</span></th><td>${esc(proofShort({ ...c, proof: "edited" }))}</td>` +
+    `<td>${c.items.map((id) => `<a href="${itemUrl(id)}#${companionAnchor(c.name)}">${esc(id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : ""}
 <h2 id="by-atlas">Statements by atlas</h2>
 <p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/AtlasOfSpheres/</code>.</p>
 ${leanAtlases.map(atlasLean).join("\n")}

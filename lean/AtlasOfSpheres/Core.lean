@@ -17,12 +17,13 @@ import AtlasOfSpheres.TauCeti
 /-!
 # Placeholders for the Atlas of Spheres
 
-mathlib has no `𝔸¹`-homotopy theory. Nothing in this file defines it: every declaration below is an
+Neither mathlib nor TauCeti has `𝔸¹`-homotopy theory. Nothing in this file defines it: every declaration below is an
 `axiom` that only gives the atlas's statements a type, so that each entry of `data/atlas.yaml` can be
 stated and kept in sync (SPEC §5). A statement that depends on these placeholders is at best
 "proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
-proved. Replacing a placeholder by a real mathlib definition is exactly the formalization roadmap
-listed on the site's `/lean/` page.
+proved. Replacing a placeholder by a real definition, in mathlib or TauCeti, is exactly the
+formalization roadmap listed on the site's `/lean/` page ("what mathlib and TauCeti are missing").
+Where they already have a part (the groups over a field, a site), the placeholder's doc names it.
 
 The classical atlases need no placeholder. Their groups are real definitions, in
 `AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
@@ -61,7 +62,10 @@ axiom MotSpace (k : Type u) [CommRing k] : Type (u + 1)
 /-- Placeholder: the motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}`. -/
 axiom MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k
 
-/-- Placeholder: Nisnevich sheaves of abelian groups on smooth `k`-schemes. -/
+/-- Placeholder: Nisnevich sheaves of abelian groups on smooth `k`-schemes. TauCeti has the
+Nisnevich topology (`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology` on all schemes,
+`AlgebraicGeometry.Scheme.smallNisnevichTopology` on the small étale site), but not the site of smooth
+`k`-schemes. -/
 axiom AbSheaf (k : Type u) [CommRing k] : Type (u + 1)
 
 /-- Placeholder: isomorphism of such sheaves. -/
@@ -82,16 +86,16 @@ axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ) : AbShea
 /-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
 axiom KMW (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
-/-- Placeholder: unramified Milnor K-theory `𝐊^{M}_n`. Its sections over a field: PaperLib's
-`TauCeti.MilnorKGroup k n` (`ℕ`-graded; effort `paperlib_milnor_k_grothendieck_witt`). -/
+/-- Placeholder: unramified Milnor K-theory `𝐊^{M}_n`. Its sections over a field: TauCeti's
+`TauCeti.MilnorK.degree n` in the graded ring `TauCeti.MilnorK k` (`ℕ`-graded). -/
 axiom KM (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
-/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. Its sections over a field: PaperLib's
-`HermitianKTheory.ringGW0 k` (symmetric bilinear forms modulo metabolic ones). -/
+/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. Its sections over a field: TauCeti's
+`TauCeti.WittGrothendieckRing k`, with its rank and signature. -/
 axiom GW (k : Type u) [CommRing k] : AbSheaf k
 
-/-- Placeholder: the Witt sheaf `𝐖`. Its sections over a field: PaperLib's
-`HermitianKTheory.ringWittGroup k`. -/
+/-- Placeholder: the Witt sheaf `𝐖`. Its sections over a field with `2` invertible: TauCeti's
+`TauCeti.WittRing k` (`≅ ℤ` for real closed fields, `≅ ℤ/2` for separably closed ones). -/
 axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
 
 /-- Placeholder: the constant sheaf `ℤ`. -/
@@ -138,7 +142,9 @@ axiom GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k
 axiom PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
 
 /-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`.
-The second half is PaperLib's `Ring.stufe k ≤ 4`; neither PaperLib nor mathlib defines `cd`. -/
+Neither mathlib nor TauCeti defines the level (`Stufe`) or the cohomological dimension of a field;
+TauCeti has the cohomological dimension of profinite groups, from which `cd k` (of the absolute
+Galois group) could be defined. -/
 axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
 
 /-- Placeholder: `k` contains a quadratically closed subfield. Definable in mathlib alone, as

@@ -73,6 +73,8 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
 - The Lean statements type-check against mathlib, TauCeti and the placeholders. 30 are proved, all classical unstable:
   $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$, the circle, $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf isomorphism
   $\pi_i(S^2)\cong\pi_i(S^3)$; the audit finds only the three standard axioms under them. Every other proof is `sorry`.
+- Four companions (SPEC §5.6, `lean/AtlasOfSpheres/Companions.lean`) prove motivic values on TauCeti's definitions,
+  without placeholders: GW(ℝ) ≅ ℤ², W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2, K₂ᴹ(𝔽_q) = 0. They back items, not prove them.
 
 ## What is not
 
@@ -85,5 +87,5 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
 - Problems (`problems`) are not in the typed domain (`scripts/atlas/domain.py`) yet.
 - Computed values in the coefficients view and on completed bases are display only: no statement, no transport, no
   Lean.
-- The Lean job's TauCeti cache in CI (keyed on `lean/lake-manifest.json` and `lean/lean-toolchain`) has not run on
-  GitHub yet; the build was checked locally only.
+- The Lean job's TauCeti cache in CI (keyed on `lean/lake-manifest.json`, `lean/lean-toolchain` and the imports of
+  `TauCeti.lean` and `Companions.lean`) has not run on GitHub yet; the build was checked locally only.

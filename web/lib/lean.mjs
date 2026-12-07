@@ -4,6 +4,8 @@
 /** Anchor of a statement on its item page (dots in table-cell keys would need escaping in selectors). */
 export const leanAnchor = (key) => `lean-${key.replace(/\./g, "-")}`;
 /** Anchor of a definition or lemma of the hand-written adapter (TauCeti.lean) on the page that shows it. */
+export const companionAnchor = (name) => `lean-companion-${name.replace(/[.']/g, "-")}`;
+
 export const leanDefAnchor = (name) => `lean-def-${name.replace(/[.']/g, "-")}`;
 /** Anchor of a placeholder's row on /lean/. */
 export const phAnchor = (name) => `ph-${name.replace(/\./g, "-")}`;
@@ -14,10 +16,11 @@ export const KIND_WORDS = { entry: ["entry", "entries"], family: ["family", "fam
 
 /** Statements and skipped items by item id. */
 export function byItem(LN) {
-  const statements = {}, skipped = {};
+  const statements = {}, skipped = {}, companions = {};
   for (const s of LN.statements) (statements[s.item] ??= []).push(s);
   for (const s of LN.skipped) (skipped[s.item] ??= []).push(s);
-  return { statements, skipped };
+  for (const c of LN.companions || []) for (const id of c.items) (companions[id] ??= []).push(c);
+  return { statements, skipped, companions };
 }
 
 /**

@@ -481,8 +481,9 @@ coverage bar. Deterministic output (sorted keys, stable order) so it can be diff
 
 ### 5.1 What it is, honestly
 
-mathlib has no $\mathbb{A}^1$-homotopy theory, no Milnor–Witt $K$-theory and (as far as
-checked so far ⚠ verify) no Grothendieck–Witt ring. The Lean files therefore declare
+Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt $K$-theory
+(2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
+rings of a field, but no sheaves of them on smooth schemes). The Lean files therefore declare
 **opaque placeholders** in `AtlasOfSpheres/Core.lean` (`MotSphere k p q`,
 `UnstablePi k a b X`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
@@ -567,7 +568,7 @@ missing); a statement also carries the audit's axioms and the adapter's declarat
 proof use, closed under their own code.
 
 `/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
-reason; per atlas and kind), the placeholders as "what mathlib would need" with the items that need
+reason; per atlas and kind), the placeholders as "what mathlib and TauCeti are missing" (2026-12-07; before: "what mathlib would need") with the items that need
 each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
 item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
 table, family and rule page has a Lean section with its statement(s) or the reason there is none; a
@@ -577,6 +578,26 @@ proved, with the audited axioms, or "not proved yet" for `sorry`; a table's Lean
 per cell. Below the statements, the adapter's definitions and lemmas they use (`SpherePi`,
 `spherePi_one_one`, …), with their names linked in the statements and proofs. The page never calls a
 statement proved while it depends on a placeholder or on `sorry`.
+
+### 5.6 Companions (Konrad, 2026-12-07)
+
+A motivic statement needs placeholders, but the group it names is often one TauCeti defines over a
+field. A **companion** states that group on TauCeti's definitions, without placeholders, and proves
+the value the atlas gives: GW(ℝ) ≅ ℤ², W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2, K₂ᴹ(𝔽_q) = 0. Companions are
+hand-written in `lean/AtlasOfSpheres/Companions.lean`, outside the generator. Each one's doc string
+ends with a line `Companion of: id, id, …` naming the atlas items it backs. An id that is not an item
+with a statement or a skip reason is listed as unknown and not linked; a test fails on any in the
+real data.
+
+- The audit (§5.3) prints their axioms too. A companion that is not "proved" fails the audit, since it
+  has no business in the file otherwise.
+- The site shows each companion on the pages of the items it backs, under the statements, as "the
+  value, on TauCeti's definitions", with the file's helper definitions it uses. `/lean/#companions`
+  lists them all.
+- A companion never proves the atlas statement and never changes its proof status or verification
+  level: it shows that the value is the group the atlas writes down, nothing about π.
+- A companion backs an item only where its field satisfies the item's hypotheses (W(ℝ) does not back
+  `or_eta_periodic_witt`: −1 is not a sum of squares in ℝ).
 
 ---
 
