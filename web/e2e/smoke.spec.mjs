@@ -255,7 +255,8 @@ test("drawer: value and source, then the other atlases grouped by atlas, then st
   // (2026-12-06) share one clause with the 2-complete rule (grid-core.js mergePrimes); listed singly they made it 3,760 px.
   // 3,600 since 2026-12-06: Toda 1962 joined Hatcher as the table's original source, with its chapters (about 3,500 px).
   // 3,700 since the same day: the collapsed "Cite this cell" closes every drawer (about 50 px; 3,610 px then)
-  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(3700);
+  // 4,000 since 2026-12-07: the notes on K₃(ℤ) and on tmf are about stem 3 (two folded notes, 128 px each; 3,899 px then)
+  expect(await d.locator("[data-body]").evaluate((n) => n.scrollHeight)).toBeLessThan(4000);
   await note.locator("summary").click();
   await expect(note.getByRole("link", { name: "All notes →" })).toBeVisible();
   // the value row needs no scrollbar

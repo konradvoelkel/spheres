@@ -94,7 +94,7 @@
   a formula written as plain HTML may break after a relation or a binary operator, as KaTeX's own inline math does
   (grid cells stay on one line) or a comma, and a long list in braces rendered by KaTeX also after its spaced commas;
   any other long word in running text breaks too. Before, `/contribute/` was 537 px wide, `/open/` 554, `/notes/`
-  470, item pages up to 570. A smoke test checks eight pages at 375 px.
+  470, item pages up to 570. A scan of all 424 pages at 375 px found none wider; a smoke test checks eight of them.
   A badge's tooltip no longer turns an entry id in its note into subscripts ("classicalₛtableₚi₅1…").
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
