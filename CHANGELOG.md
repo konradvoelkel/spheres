@@ -14,6 +14,7 @@
 - Konrad: a grid cell whose value is long by prime shows its invariant factors, as Toda's and Ravenel's tables write
   it: $\pi^s_{23}=\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2$ instead of eight summands. The drawer keeps
   the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
+- Konrad approved the logo (`web/assets/logo.svg`, `scripts/logo.py`) and the preview images (`web/assets/og/`).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

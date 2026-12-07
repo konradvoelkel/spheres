@@ -6,9 +6,8 @@ sections below follow it.
 
 ## M10 — Ready to show
 
-- [ ] Konrad: the logo (`web/assets/logo.svg`, drawn by `scripts/logo.py`) and the preview images (`web/assets/og/`).
-  Still to make: a raster rendering of the logo (Konrad: improved by a diffusion model, from the SVG), and from it
-  `apple-touch-icon.png` (180 px) and a square avatar for the repository.
+- [ ] A raster rendering of the logo (`web/assets/logo.svg`; Konrad: improved by a diffusion model, from the SVG), and
+  from it `apple-touch-icon.png` (180 px) and a square avatar for the repository.
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
 - [ ] Server (role `spheres`, server repo): `/assets/data/*` may be cached for good (`Cache-Control: public,
