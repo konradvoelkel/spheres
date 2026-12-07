@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — The site: "Start here" on the notes, and smaller fixes from the UX reviews
+
+- `/notes/` opens with a "Start here" box: the three beginner notes (stem 0, stem 1, the Hopf invariant) in reading
+  order, above the chapters, and first in the page's subnavigation.
+
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
 - Konrad: the site leaves staging before the repository is public. `STAGING=0`: no `noindex`, no "do not cite yet"

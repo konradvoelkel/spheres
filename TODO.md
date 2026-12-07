@@ -147,9 +147,8 @@ Display (correctness first):
 Finding one's way:
 - [ ] Drawer: "Why this number: N notes ↓" under Source (the notes start about 2,270 px down); carry the line "Written
   by Claude from the cited passages" into the drawer's notes.
-- [ ] `/notes/`: the beginner notes (stem 0, stem 1, the Hopf invariant) first, or a "Start here" box; one figure
-  (orders of the image of J per prime against the stem), and one on the home page (the Hopf fibration, or the stem-k
-  diagonal of the grid).
+- [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
+  Hopf fibration, or the stem-k diagonal of the grid).
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/`: fold the open-cells tables per atlas, with a count (the page is about 179,000 px tall on a phone, the
   open cells start near 31,000 px); a "Known parts" column (2-complete, rational) beside each open cell.

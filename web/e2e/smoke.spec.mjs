@@ -688,6 +688,16 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/notes/");
   await expect(page.locator("nav.toc")).toHaveCount(0);                                 // the old chapter list is gone
+  // "Start here" (UX review 2026-12-07): the beginner notes in reading order, above the first chapter, each link landing
+  const start = page.locator("section.start-here");
+  await expect(start.locator("h2")).toHaveText("Start here");
+  expect(await start.locator("li a").evaluateAll((as) => as.map((a) => a.getAttribute("href"))))
+    .toEqual(["#degree_winding_number_orientation", "#stem_1_spin", "#hopf_invariant_linking_number"]);
+  expect(await page.evaluate(() => document.querySelector("section.start-here").compareDocumentPosition(document.querySelector("h2[id^='notes-']"))
+    & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
+  await start.getByRole("link", { name: /Stem 1/ }).click();
+  await expect(page).toHaveURL(/#stem_1_spin$/);
+  await expect(page.locator("h3#stem_1_spin")).toBeInViewport();
   // /open/: every open cell without a value has its wild guess beside it, marked as such; a conjecture has none
   await page.goto("/open/");
   const guesses = page.locator("table.open-cells .open-guess");

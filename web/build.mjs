@@ -1777,15 +1777,22 @@ page("/tables/", {
         `<td>${esc(tableRange(t))}</td><td>${t.cells.length}</td><td>${statusBadge(t.status)} ${verifBadge(t.verification)}</td></tr>`).join("") +
       `</tbody></table></div>`).join(""),
 });
-// The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06).
-const NOTES_SUB = subnav("Chapters of this page", [["Chapter", Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
-  .map(([k, [label]]) => [`#notes-${k}`, label, plural(NOTES.filter((n) => n.kind === k).length, "note")])]]);
+// The notes a newcomer reads first, in this order, in a "Start here" box above the chapters (UX review 2026-12-07:
+// the chapters run by year of discovery, so stem 0 and the Hopf invariant were lost among the rest).
+const START_NOTES = ["degree_winding_number_orientation", "stem_1_spin", "hopf_invariant_linking_number"].filter((id) => NOTES_BY_ID[id]);
+const startHere = () => !START_NOTES.length ? "" : `<section class="start-here" aria-labelledby="start-here"><h2 id="start-here">Start here</h2>` +
+  `<p>New to homotopy groups of spheres? These notes begin at the beginning; read them in this order, then any chapter below.</p><ol>` +
+  START_NOTES.map((id) => `<li><a href="#${esc(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") + `</ol></section>`;
+// The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06), after "Start here".
+const NOTES_SUB = subnav("Chapters of this page", [["Chapter", [...(START_NOTES.length ? [["#start-here", "Start here", plural(START_NOTES.length, "note")]] : []),
+  ...Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
+    .map(([k, [label]]) => [`#notes-${k}`, label, plural(NOTES.filter((n) => n.kind === k).length, "note")])]]]);
 page("/notes/", {
   title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.", sub: NOTES_SUB,
   body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, what it means, ` +
     `and what the literature knows beyond the cells shown. Each section runs from the oldest discovery to the newest; the year is that of ` +
     `the oldest original source cited. Written by Claude from the cited passages; each note is also shown in the drawer of the cells it is about.</p>` +
-    Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
+    startHere() + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
     const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
     return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
       const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
