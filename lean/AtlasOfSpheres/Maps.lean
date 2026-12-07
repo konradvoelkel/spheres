@@ -281,4 +281,14 @@ theorem complex_realization_morel_eta_eta2 (p q a b : ℤ) (h : a - b = p - q �
   sorry
 -- ATLAS-STUB-END: complex_realization_morel_eta_eta2
 
+-- ATLAS-STUB-BEGIN: freudenthal_even_sphere_2n_surjective  sha256:cd32eb6418b01853
+/-- Atlas map rule `freudenthal_even_sphere_2n_surjective`: Freudenthal suspension one step past the edge, for even $n$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem freudenthal_even_sphere_2n_surjective (n i : ℤ) (h : i = 2 * n ∧ n % 2 = 0 ∧ n ≥ 2) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Function.Surjective (stabClassical n.toNat i.toNat (-n + i)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: freudenthal_even_sphere_2n_surjective
+
 end AtlasOfSpheres.Maps

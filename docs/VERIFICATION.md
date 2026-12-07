@@ -3549,3 +3549,22 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   hopf_edge_suspension_iso, problem hopf_invariant_one (step 1935, now first hand)
 - 2026-12-07 | Hopf1935, same | Satz VIII, p. 440, 180 dpi | fibrations of S^3, S^7, S^15 by great spheres of dimension
   1, 3, 7 over S^2, S^4, S^8, the fibre map with γ = 1 | hopf_splitting_s4_s8
+- 2026-12-07 | Freudenthal1938, numdam scan of Compositio Math. 5 (the literature cache's `pdf/local-a0b6dfa4b87484c6.pdf`,
+  sha256 a0b6dfa4b87484c6; printed page = PDF page + 297) | Einleitung, p. 299, 160 dpi | the Hopf invariant c on (d^e) =
+  π_e(S^d) for d ≥ k + 1, k = e − d, zero for d > k + 1; its kernel (d^e)_0 is all of (d^e) for d > k + 1 and for odd
+  d = k + 1 (footnote 3: Hopf II, Satz I); footnote 2: Hopf, Fund. Math. 25 (1935), 427–440 |
+  freudenthal_even_sphere_2n_surjective, reference Hopf1935
+- 2026-12-07 | Freudenthal1938, same | Satz I with its "Oder:" reformulation, Satz II (1., 2., 3a., 3b.) and footnote 4,
+  p. 300, 160 dpi | E(d^e) = (d+1^{e+1})_0 for d ≥ k; all classes are suspensions for d > k + 1 and odd d = k + 1; E maps
+  (d^e)_0 isomorphically for d > k + 1, for even d = k + 1, and for odd d = k + 1 if (d+1^{e+2}) has an element of
+  invariant 1, which holds for d = 1, 3, 7 (footnote 4: "Hopf II, Satz II′") | freudenthal_iso, freudenthal_edge,
+  freudenthal_even_sphere_2n_surjective, hopf_edge_suspension_iso, erratum freudenthal_1938_footnote_4_citation
+- 2026-12-07 | Freudenthal1938, same | the consequence of Satz I, II and Satz III, p. 301, 160 dpi | every k-stem constant
+  from d = k + 2 on; the step d = k + 1 → k + 2, and for even k also d = k → k + 1, at most makes the group smaller;
+  Satz III, even d = k + 1: c(g) odd implies Eg ≠ 0, and for every c ∈ c(d^e) some h with c(h) = 2c, Eh = 0; all even
+  values of the invariant occur ("Hopf II, 431, Satz II′") | freudenthal_iso, freudenthal_edge,
+  freudenthal_even_sphere_2n_surjective, erratum freudenthal_1938_footnote_4_citation
+- 2026-12-07 | Freudenthal1938, same | p. 302, 160 dpi | Satz I for d > k and Satz II for d > k + 1 are elementary; where the
+  Hopf invariant enters (d = k, d = k + 1) Hopf's transfer theorem is needed | freudenthal_even_sphere_2n_surjective
+  (the range d ≥ k of Satz I is meant)
+- 2026-12-07 | Freudenthal1938, same | p. 314, 160 dpi | "Eingegangen den 4. September 1937" | reference Freudenthal1938
