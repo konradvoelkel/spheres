@@ -568,7 +568,7 @@ missing); a statement also carries the audit's axioms and the adapter's declarat
 proof use, closed under their own code.
 
 `/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
-reason; per atlas and kind), the placeholders as "what mathlib and TauCeti are missing" (2026-12-07; before: "what mathlib would need") with the items that need
+reason; per atlas and kind, a map rule under the atlas it starts from, or under its target when only the target needs placeholders, 2026-12-07), the placeholders as "what mathlib and TauCeti are missing" (2026-12-07; before: "what mathlib would need") with the items that need
 each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
 item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
 table, family and rule page has a Lean section with its statement(s) or the reason there is none; a

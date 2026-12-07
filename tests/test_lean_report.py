@@ -322,3 +322,17 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
     assert got["gw_real"]["items"] == ["morel_stable_zero_line"]
     f.unlink()
     assert R.report(DOM, PLAIN, tmp_path / "lean")["companions"] == []
+
+
+def test_classical_statements_need_no_placeholder() -> None:
+    """The classical atlases are stated on real definitions only (Konrad's first Lean goal,
+    2026-12-07); a map rule into a placeholder atlas counts for that atlas, so the ℓ-completion
+    rule is an étale statement."""
+    classical = [
+        s
+        for s in REP["statements"]
+        if s["atlas"] in ("classical_unstable", "classical_stable")
+    ]
+    assert classical and all(not s["needs"] for s in classical)
+    assert BY_KEY["bousfield_kan_completion"]["atlas"] == "etale"
+    assert BY_KEY["freudenthal_iso"]["atlas"] == "classical_unstable"

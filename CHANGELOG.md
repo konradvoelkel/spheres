@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Lean: map rules into a placeholder atlas count for that atlas
+
+- Konrad: a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders.
+  The ℓ-completion rule `bousfield_kan_completion` is now an étale statement, and the classical atlases have no
+  statement on a placeholder: 458 on mathlib and TauCeti, 97 items still without a statement.
+
 ## 2026-12-07 — Lean: negative stable stems are colimits, their vanishing a theorem
 
 - Konrad: the adapter defined $\pi^s_k$ for $k<0$ as the zero group, so "$\pi^s_k=0$ for $k<0$" held by definition.

@@ -983,6 +983,20 @@ PROPERTY = {
 }
 
 
+# the atlases whose cells are real definitions (AtlasOfSpheres/TauCeti.lean); the others' are placeholders
+REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
+
+
+def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
+    """The atlas a map rule counts for: the one it starts from, unless that atlas is stated on real
+    definitions and the target on placeholders; then the target, whose placeholder the statement
+    needs (Konrad, 2026-12-07: `bousfield_kan_completion` is an étale statement, not a classical
+    one)."""
+    m = dom.maps[mr.map]
+    fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
+    return m.to if fk in REAL_KINDS and tk not in REAL_KINDS else m.from_
+
+
 def map_rule_block(
     dom: Domain,
     mr: MapRule,
@@ -1073,7 +1087,7 @@ def map_rule_block(
         statement=stmt,
         item=mr.id,
         item_kind="map_rule",
-        atlas=m.from_,
+        atlas=map_rule_atlas(dom, mr),
     )
 
 
@@ -1153,7 +1167,7 @@ def inventory(
                     mr.id,
                     mr.id,
                     "map_rule",
-                    dom.maps[mr.map].from_,
+                    map_rule_atlas(dom, mr),
                     f"holds {how}, not on the integral groups",
                     "localized",
                 )
@@ -1162,7 +1176,7 @@ def inventory(
         take(
             "map_rule",
             mr.id,
-            dom.maps[mr.map].from_,
+            map_rule_atlas(dom, mr),
             partial(map_rule_block, dom, mr, quals.get(mr.id), symbols),
         )
     return out, skipped
