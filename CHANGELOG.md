@@ -168,6 +168,9 @@ From the second SEO audit's action plan (fixes 6–12).
 - Oka–Shimomura, *On products of the β-elements in the stable homotopy of spheres* (Hiroshima Math. J. 12, 1982):
   reference `OkaShimomura1982` and the note `oka_shimomura_beta_products` (kind beyond): which products β_sβ_{tp/r},
   p ≥ 5, vanish (Theorem A) and which are nonzero (Theorem B); every stem lies beyond the window, from 244 on at p = 5.
+- Hopkins–Mahowald, *From elliptic curves to homotopy theory* (preliminary report, 1998): reference
+  `HopkinsMahowald1998` and the family `hm_kappa_bar_192_periodic` (Proposition 11.3: κ̄ is v_2^32-periodic as an
+  element of order 8, so π^s_{20+192j} contains Z/8).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

@@ -3799,6 +3799,17 @@ references:
       Propositions 3.1 and 3.4 (p. 618), Theorem 5.6 with the proof of Theorem B (p. 623) and §6 to Lemma 6.3 (p. 624).
       Throughout $p\geq5$ and $q=2(p-1)$; $\pi^S_*$ is the ring of stable stems. The proofs of Theorem A (§§2–3) and the
       computations in the Morava stabilizer algebra (§§4–5) were not read.
+  - id: HopkinsMahowald1998
+    type: misc
+    authors: [Michael J. Hopkins, Mark Mahowald]
+    title: From elliptic curves to homotopy theory
+    year: 1998
+    venue: Preliminary report, dated July 20, 1998
+    note: >-
+      Read on the page images of a local copy (30 pp.): the title page (p. 1, dated July 20, 1998) and pp. 24–25 (Section 11). The 2-primary spectrum $EO_2=E_2^{hG}$ for
+      the supersingular curve over $\mathbb{F}_4$; Section 11 constructs $v_2^{32}$-periodic families in the 2-primary stable
+      stems from classes detected in $EO_2$, period 192. A version appears in the book Topological modular forms (AMS
+      Mathematical Surveys and Monographs 201, 2014), not read or compared.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9180,6 +9191,45 @@ families:
         $8j-1$ for $p=3$ and $p=5$, and the step from two elements of orders 3 and 5 to a subgroup $\mathbb{Z}/15$, are
         the atlas's. Checked against the atlas's cells with the family `toda_1960_alpha_contains_z3` (2026-12-07): no
         disagreement.
+    added: '2026-12-07'
+  - id: hm_kappa_bar_192_periodic
+    atlas: classical_stable
+    title: The 192-periodic family of $\bar\kappa$ has order $8$ (Hopkins–Mahowald)
+    params: [j]
+    where: j >= 0
+    source: {k: 20 + 192*j}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/8']
+        note: 'the element $v_2^{32j}\bar\kappa$, of order at least $8$ since $v_2^{32j}\cdot4\bar\kappa\neq0$'
+    statement: >-
+      **2-primary.** The class $\bar\kappa\in\pi^s_{20}$ of order $8$ is $v_2^{32}$-periodic: the elements
+      $v_2^{32j}\bar\kappa$, built through a $v_2^{32}$-self map of a Moore spectrum, are nonzero in stem $20+192j$, and so
+      are $v_2^{32j}\cdot4\bar\kappa=v_2^{32j}\nu^2\kappa$. So $\pi^s_{20+192j}$ contains $\mathbb{Z}/8$. The groups
+      themselves are not determined.
+    sketch: >-
+      Theorem 11.1 makes a class periodic when its Adams representative maps to a nonzero cycle in
+      $\mathrm{Ext}_{A(2)}$; for $\bar\kappa$, of order 8, the argument is redone with the Moore spectra $M(2,4)$ and $M(2)$
+      and the map to $EO_2$ (Proposition 11.3).
+    techniques: []
+    citations:
+      - {ref: HopkinsMahowald1998, locator: 'Proposition 11.3 and its proof (pp. 24–25)', note: '"κ̄ is v_2^32-periodic"; "κ̄ as an element of order 8 is v_2^32-periodic"; "4κ̄ = ν²κ is v_2^32-periodic"'}
+      - {ref: HopkinsMahowald1998, locator: 'Theorem 11.1 (p. 24)', note: 'v_2^{32k}α ≠ 0 for α detected in Ext_{A(2)}; the self map of degree 192'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the preliminary report, pp. 24–25 (140 dpi). The stems $20+192j$, the case $j=0$ (where
+        $\pi^s_{20}=\mathbb{Z}/24$ contains $\mathbb{Z}/8$) and the step from "order 8" to the bound "contains
+        $\mathbb{Z}/8$" are the atlas's. The report sketches its proofs.
     added: '2026-12-07'
 tables:
   - id: toda_unstable_table

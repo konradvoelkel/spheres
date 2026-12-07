@@ -111,4 +111,14 @@ theorem mrw_beta_family_nonzero (p t : ℤ) (h : Nat.Prime (Int.toNat p) ∧ p �
   sorry
 -- ATLAS-STUB-END: mrw_beta_family_nonzero
 
+-- ATLAS-STUB-BEGIN: hm_kappa_bar_192_periodic  sha256:6759ffd7e3cb2a14
+/-- Atlas family `hm_kappa_bar_192_periodic`: The 192-periodic family of $\bar\kappa$ has order $8$ (Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8). See https://spheres.konradvoelkel.com/classical-stable/f/hm_kappa_bar_192_periodic/ -/
+theorem hm_kappa_bar_192_periodic (j : ℤ) (h : j ≥ 0) :
+    ∃ f : ZMod 8 →+ StableStem (20 + (192 * j)), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hm_kappa_bar_192_periodic
+
 end AtlasOfSpheres.ClassicalStable
