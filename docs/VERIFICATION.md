@@ -3161,3 +3161,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   "The result pi^3_35 = Z3 is verified from an exact sequence" (Toda's notation pi^n_i = pi_i(S^n:3)) | same erratum
 - 2026-12-06 | Toda1966 | (11.9), p. 240 (rendered page, 300 dpi) | U_1(m, 2r(p-1)-2) excludes r - m = p^2 - p; the
   p_*Q^{m+1}(beta_1^r beta_s) clause excludes m = 1, r = 0, s >= 2; the Z_p + Z_p clause needs 1 <= m < p-1 | same erratum
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Ormsby–Østvær, stable π₁ of low-dimensional fields; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Theorem 7.1, last case, p. 23 (rendered page) | "If k is low-dimensional with p = 2, then π1S[1/2] ≅ K^M_2(k)/3, consisting of K^MW_2(k)-multiples of ν" | motivic_stable_pi_1_0_low_dim_char2
+- 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Theorem 5.13, p. 20 (rendered page) | "Over a 2-low-dimensional field k, π1S∧2 fits into a short exact sequence 0 → K^M_2(k)/8 → π1S∧2 → k^M_1(k) ⊕ Z/2 → 0" | motivic_stable_pi_1_0_low_dim_2_complete
+- 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Theorems 4.1, 4.2, p. 13 (rendered page) | "If k is 3-low-dimensional, then π1S∧3 ≅ K^M_2(k)/3"; π1S∧ℓ = 0 for ℓ > 3 | motivic_stable_pi_1_0_low_dim_3_complete
+- 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Lemma 6.3, Proposition 6.5, p. 22 (rendered page) | "If k is nonreal, then πm+nαSQ = 0 vanishes in the same range as πm+nαMQ stated in Lemma 6.3" | oo_rational_vanishing_nonreal
+- 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Main Theorem p. 3, Theorem 7.1 p. 23 (rendered pages); Rondigs2019Moore v1 p. 5 after (2.3) | OO: "In general, the sequence does not split"; Röndigs: "(2.3) splits as a sequence of abelian groups, but not as a sequence of K^MW_0-modules" | motivic_stable_pi_1_0_low_dim (statement sentence)

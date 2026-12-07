@@ -3710,6 +3710,39 @@ rules:
         argument"). The example $\pi_{-1,-1}=\mathbb{C}^\times$ and its 2-completion are the atlas's, not the paper's.
     added: '2026-12-05'
     localization: {kind: completion, at: 2, note: 'the groups of the 2-completed motivic sphere over $\mathbb{C}$ (Gheorghe–Isaksen, p. 1)'}
+  - id: oo_rational_vanishing_nonreal
+    atlas: motivic_stable
+    title: Rationally, the stems of weight $\geq-1$ vanish over nonreal fields
+    kind: vanishing
+    where: w >= -1 and m >= 0 and not (m == 0 and w <= 0)
+    base: {id: perfect_field, requires: [nonreal]}
+    level: sections
+    status: proved
+    statement: >-
+      **Rationalized.** Over a nonreal field $k$, $\pi_{s,w}(\mathbb{1})\otimes\mathbb{Q}=0$ for every weight $w\geq-1$ and
+      Milnor–Witt stem $m=s-w\geq0$, except $(s,w)=(0,0)$ and $(-1,-1)$; in particular the first stem
+      $\pi_{w+1,w}\otimes\mathbb{Q}$ vanishes for $w\geq-1$. For $m<0$ the integral groups vanish already.
+    sketch: >-
+      Over a nonreal field the rational sphere is rational motivic cohomology, $\mathbb{1}_{\mathbb{Q}}\simeq M\mathbb{Q}$
+      (Morel, Cisinski–Déglise), and $\pi_{s,w}M\mathbb{Q}=H^{-s,-w}(k;\mathbb{Q})$ vanishes for $w\geq-1$ outside
+      $(0,0)$ and $(-1,-1)$: in negative weight, and in weights $0$ and $1$ outside the degrees of $\mathbb{Q}$ and
+      $k^\times\otimes\mathbb{Q}$.
+    techniques: []
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Proposition 6.5 (v2, p. 22)'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Lemma 6.3 (v2, p. 22)', note: 'π_{m+nα}MQ = 0 for n ≥ −1 and m + nα ≠ 0, −α, any field'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 6.2 and Proposition 6.1 (v2, pp. 21–22)', note: 'S_Q ≃ MQ for k nonreal; π★(E ∧ S_Q) = π★E ⊗ Q'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1310.2970v2, pp. 21–22. The paper's degree m + nα is the atlas's (s, w) =
+        (m + n, n), so its m is the Milnor–Witt stem and n ≥ −1 is w ≥ −1; "m + nα ≠ 0 or −α" is read as "neither 0 nor
+        −α". The paper allows any nonreal field; the atlas's base is perfect, which only narrows it. The region m < 0
+        is left out of `where` (integral vanishing, `motivic_stable_vanishing`).
+    added: '2026-12-06'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ ($\pi_\star(E\wedge\mathbb{S}_{\mathbb{Q}})\cong\pi_\star E\otimes\mathbb{Q}$, Proposition 6.1)'}
 map_rules:
   - id: bousfield_kan_completion
     title: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy
@@ -12318,6 +12351,47 @@ entries:
     verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'the split value is the abelian-group splitting stated after (2.3); the generators in parentheses are the atlas''s reading of Theorem 2.5'}
     lean: {status: none}
     added: '2026-12-04'
+  - id: motivic_stable_pi_1_0_low_dim_char2
+    atlas: motivic_stable
+    title: The motivic stable group $\pi_{1,0}(\mathbb{1}[1/2])$ over a low-dimensional field of characteristic $2$
+    source: {s: 1, w: 0}
+    base: {id: char2_field, requires: [cd_le_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \KM_2/3
+      plain: K^M_2/3
+      generators: [{latex: \nu, note: 'the group consists of the $K^{MW}_2(k)$-multiples of $\nu$'}]
+    statement: >-
+      For a field $k$ of characteristic $2$ with $\operatorname{cd}k\leq2$, $\pi_{1,0}\mathbb{1}[1/2]\cong K^M_2(k)/3$,
+      consisting of the $K^{MW}_2(k)$-multiples of $\nu$. With $2$ inverted the $2$-primary part of
+      `motivic_stable_pi_1_0_low_dim` disappears and only the $3$-primary part $K^M_2/3$ of $K^M_2/24$ remains. This agrees
+      with `rondigs_char2_first_stem`, where after inverting $2$ the kernel of the unit map to $\mathbf{kq}$ is $K^M_2/3$.
+    sketch: >-
+      Arithmetic fracture: the $\ell$-complete first stems vanish for $\ell>3$ and are $K^M_2/3$ for $\ell=3$ (Theorems
+      4.1, 4.2), and the rational part vanishes over the nonreal field $k$ (Propositions 6.5, 6.6). The authors leave the
+      details of the cases $p=2,3$ to the reader.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 7.1, last case (v2, p. 23)'}
+      - {ref: OrmsbyOstvaer2014, locator: 'proof of Theorem 7.1 (v2, p. 23)', note: 'the cases p = 2, 3 are "similar (and easier)" and left to the reader'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Definition 1.1 (v2, p. 3)', note: 'low-dimensional: cd k ≤ 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1310.2970v2, pp. 3 and 23: "If k is low-dimensional with p = 2, then
+        π1S[1/2] ≅ K^M_2(k)/3, consisting of K^MW_2(k)-multiples of ν", p the exponential characteristic. The proof
+        is written out only for p ≠ 2, 3. Theorem 7.1 says "any low-dimensional field", without perfectness, as the
+        base char2_field. The technique entry is the classical Adams–Novikov spectral sequence; the paper runs its
+        motivic analogue.
+    lean: {status: none}
+    added: '2026-12-06'
+    localization: {kind: inversion, at: char}
   - id: motivic_stable_pi_1_0_low_dim
     atlas: motivic_stable
     title: The motivic stable group $\pi_{1,0}(\mathbb{1})$ over a low-dimensional field
@@ -12335,23 +12409,109 @@ entries:
       The $\mathbb{Z}/2\{\eta_s\}$ summand splits, and $[u]\eta\eta_s+[v]\eta\eta_s=[uv]\eta\eta_s-12[u,v]\nu$. For $p=3$
       the same holds with $K^M_2(k)/8$ (which is $K^M_2/24$ with $3$ inverted). Over a field of characteristic $p>2$, such as $\mathbb{F}_q$,
       the value is for the sphere spectrum with $p$ inverted, $\pi_{1,0}\mathbb{1}[1/p]$, as the paper states (Theorem 7.1, p. 23);
-      examples are algebraically closed fields, finite fields and nonreal number fields.
+      examples are algebraically closed fields, finite fields and nonreal number fields. The paper adds that "in general,
+      the sequence does not split"; as abelian groups it does: with $v=u$ the relation gives
+      $2[u]\eta\eta_s=-12[u,-1]\nu\in2\cdot K^M_2(k)/24$, so every class of $K^M_1(k)/2$ lifts to an element of order $2$.
+      What fails is a splitting of $K^{MW}_0$-modules, as Röndigs states over fields of characteristic $0$
+      (`motivic_stable_pi_1_0`). The characteristic-$2$ case is `motivic_stable_pi_1_0_low_dim_char2`.
     techniques:
       - {id: slice_spectral_sequence, role: contributory}
     citations:
       - {ref: OrmsbyOstvaer2014, locator: 'Theorem 7.1 (v2, p. 23)'}
       - {ref: OrmsbyOstvaer2014, locator: 'Main Theorem and Definition 1.1 (v2, p. 3)'}
+      - {ref: Rondigs2019Moore, locator: 'paragraph after (2.3) (v1, p. 5)', note: '(2.3) splits as a sequence of abelian groups, but not of K^MW_0-modules'}
     verification:
       level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-04'
+      by: claude-opus
+      date: '2026-12-06'
       note: >-
-        The theorem says "In general, the sequence does not split"; the atlas's value is the extension and does not
-        claim a splitting. Computed with the motivic Adams–Novikov spectral sequence one prime at a time and arithmetic
-        fracture; the atlas has no technique entry for the motivic Adams–Novikov spectral sequence.
+        Theorem 7.1 and the Main Theorem re-read on the page images (v2, pp. 3, 23) on 2026-12-06, and Röndigs 2019 v1
+        p. 5. The theorem says "In general, the sequence does not split", the Main Theorem "As a short exact sequence
+        of abelian groups, the Z/2{η_s}-summand splits, while ... [the relation]". That the sequence nevertheless splits
+        as abelian groups is the atlas's step from the relation with v = u ([u²]ηη_s = (⟨u²⟩−1)η_s = 0, [u,u] = [u,−1]);
+        it agrees with Röndigs. Computed with the motivic Adams–Novikov spectral sequence one prime at a time and
+        arithmetic fracture; the atlas has no technique entry for the motivic Adams–Novikov spectral sequence.
     lean: {status: none}
     added: '2026-12-04'
     localization: {kind: inversion, at: char}
+  - id: motivic_stable_pi_1_0_low_dim_2_complete
+    atlas: motivic_stable
+    title: The $2$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_2)$ over a low-dimensional field
+    source: {s: 1, w: 0}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_2]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_2/8\mathbin{.}(\KM_1/2\oplus\mathbb{Z}/2)', plain: 'K^M_2/8 . (K^M_1/2 + Z/2)'}
+    statement: >-
+      For a field $k$ of characteristic $\neq2$ with $\operatorname{cd}_2k\leq2$ there is a short exact sequence
+      $0\to K^M_2(k)/8\to\pi_{1,0}\mathbb{1}^\wedge_2\xrightarrow{e}K^M_1(k)/2\oplus\mathbb{Z}/2\to0$, $e$ induced by the unit
+      map to Hermitian K-theory: the subgroup consists of the $K^{MW}_2(k)^\wedge_2$-multiples of $\nu$, and
+      $\langle u\rangle\eta_s\mapsto([u],1)$. The $\mathbb{Z}/2\{\eta_s\}$ summand splits, and
+      $[u]\eta\eta_s+[v]\eta\eta_s=[uv]\eta\eta_s-4[u,v]\nu$. It holds in characteristic $3$ as well, where
+      `motivic_stable_pi_1_0_low_dim` inverts $3$. Recorded for $\operatorname{cd}k\leq2$, which only narrows it.
+    sketch: >-
+      Motivic Adams–Novikov spectral sequence at $2$: on $E_\infty$ the kernel of $e$ is
+      $\mathbb{Z}/4\{\alpha_{2/2}\}\otimes\pi_{-2\alpha}M\mathbb{Z}_2$ and $\mathbb{Z}/2\{\alpha_1^3\}\otimes\pi_{1-3\alpha}M\mathbb{Z}_2$,
+      joined by a hidden extension (Proposition 5.10) into $K^M_2(k)/8$; $e$ is onto by Lemma 5.12.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 5.13 (v2, p. 20)'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Lemma 5.12 (v2, p. 20)', note: 'the unit map S → KO induces a surjection onto K^M_1(k)/2 ⊕ Z/2'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Definition 1.1 (v2, p. 3)', note: '2-low-dimensional: cd_2 k ≤ 2 and 2 ≠ p'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1310.2970v2, pp. 3 and 20. The paper's $k^M_1(k)$ is $K^M_1(k)/2$. Its
+        $S^\wedge_\ell$ is the $\ell$-completion (p. 6), which the motivic ANSS reaches through the $M\mathbb{F}_\ell$-nilpotent
+        completion (p. 10). The requirement cd k ≤ 2 instead of cd_2 k ≤ 2 is the atlas's narrowing. The technique entry
+        is the classical Adams–Novikov spectral sequence; the paper runs its motivic analogue.
+    lean: {status: none}
+    added: '2026-12-06'
+    localization: {kind: completion, at: 2}
+  - id: motivic_stable_pi_1_0_low_dim_3_complete
+    atlas: motivic_stable
+    title: The $3$-complete motivic stable group $\pi_{1,0}(\mathbb{1}^\wedge_3)$ over a low-dimensional field
+    source: {s: 1, w: 0}
+    base: {id: perfect_field, requires: [cd_le_2, char_ne_3]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \KM_2/3
+      plain: K^M_2/3
+      generators: [{latex: \nu, note: 'detected by $\alpha_1\otimes K^M_2(k)^\wedge_3$ in the motivic Adams–Novikov spectral sequence'}]
+    statement: >-
+      For a field $k$ of characteristic $\neq3$ with $\operatorname{cd}_3k\leq2$, $\pi_{1,0}\mathbb{1}^\wedge_3\cong K^M_2(k)/3$.
+      For a prime $\ell>3$ different from the characteristic and $\operatorname{cd}_\ell k\leq2$ the group
+      $\pi_{1,0}\mathbb{1}^\wedge_\ell$ vanishes (Theorem 4.1). It holds in characteristic $2$ as well (compare
+      `motivic_stable_pi_1_0_low_dim_char2`). Recorded for $\operatorname{cd}k\leq2$, which only narrows it.
+    sketch: >-
+      In the $3$-primary motivic Adams–Novikov spectral sequence the only contribution to the $1$-column is
+      ${}^{\mathrm{top}}E_2^{1,4}\otimes\pi_{-2\alpha}M\mathbb{Z}_3=\mathbb{Z}/3\{\alpha_1\}\otimes K^M_2(k)^\wedge_3$, which survives.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 4.2 and §4.2 (v2, p. 13)'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Theorem 4.1 (v2, p. 13)', note: 'π1S∧ℓ = 0 for ℓ > 3, k ℓ-low-dimensional'}
+      - {ref: OrmsbyOstvaer2014, locator: 'Definition 1.1 (v2, p. 3)', note: 'ℓ-low-dimensional: cd_ℓ k ≤ 2 and ℓ ≠ p'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1310.2970v2, pp. 3 and 13. The requirement cd k ≤ 2 instead of cd_3 k ≤ 2 is
+        the atlas's narrowing; char_ne_3 is the paper's ℓ ≠ p. The generator ν is the atlas's reading of α_1 (as in
+        Theorem 7.1, where K^M_2/24 is the K^MW_2-multiples of ν).
+    lean: {status: none}
+    added: '2026-12-06'
+    localization: {kind: completion, at: 3}
   - id: motivic_stable_pi_2_1_r
     atlas: motivic_stable
     title: The motivic stable group $\pi_{2,1}(\mathbb{1})$ over $\mathbb{R}$
