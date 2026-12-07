@@ -118,6 +118,13 @@ Still open: whether an MCP server is wanted at all before M14.
 `schema/cells.schema.json`, the page `/data/` (`web/content/data.md`), "Data" in the footer, `cells.json` in the home
 page's Dataset metadata, `tests/test_export_cells.py` and a check in the Playwright "citing" test; SPEC §13.26. The
 files are larger than estimated in §2 because each value carries its sources and each cell what it shows per base:
-6,058 cells with 13,431 values, `cells.json` 17.6 MB raw and about 0.6 MB gzipped (motivic unstable 9.1 MB / 313 kB;
-the smallest, η-periodic, 77 kB / 4 kB). Each shown value repeats its `localization`: over an algebraically closed
+6,058 cells with 13,431 values, `cells.json` 19.9 MB raw and about 0.65 MB gzipped (motivic unstable 9.9 MB / 326 kB;
+the smallest, η-periodic, 81 kB / 4 kB). Each shown value repeats its `localization`: over an algebraically closed
 field, $\pi_{6,4}(S^{3,2})$ shows the rational 0, which is not the group 0. CORS stays a server-repo task (TODO).
+
+**Then (Konrad, 2026-12-07): "Download raw data [JSON]" and "Download PDF" on every page.** Each page with data has
+its own file, `/data/<page path>.json` (`scripts/export_pages.py`, schema `page.schema.json`; a sphere's page gives a
+cells file of that sphere); an atlas's page links its cells file; text pages have the PDF button only. Konrad chose the
+print stylesheet over prebuilt PDF files: the button opens the browser's print dialog, so the PDF is always the page
+as built and nothing extra is stored or rebuilt on the server. Prebuilt PDFs per release stay part of the M14
+keep-a-copy item. SPEC §13.26.

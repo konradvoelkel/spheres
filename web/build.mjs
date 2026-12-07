@@ -18,6 +18,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 // Relative paths are taken from the repository root, absolute ones as they are.
 const BUNDLE = resolve(ROOT, arg("--bundle", "build/atlas-bundle.json"));
+// /data/: the cells files and each page's raw data, written beside the bundle (scripts/export_cells.py, export_pages.py)
+const DATA_DIR = join(dirname(BUNDLE), "data");
 const OUT = resolve(ROOT, arg("--out", "dist"));
 const ENVF = resolve(ROOT, arg("--env", "site/site.env"));
 // OUT is deleted before writing: never the repository or a folder above it.
@@ -451,16 +453,39 @@ ${STAGING ? '<p class="staging">Preview: content under review. Please do not cit
 </header>
 <main id="main"${narrow ? ' class="narrow"' : ""}>
 ${sub}${body}
-</main>
+${downloads(path, canonical)}</main>
 <footer>
 <a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
 <a href="/data/">Data</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
-${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
+${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}<script type="module" src="/assets/download.js"></script>
+</body>
 </html>
 `);
 }
 const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]));
+// "Download raw data [JSON]" and "Download PDF" on every page (Konrad, 2026-12-07). The JSON: the page's own file under
+// /data/ (scripts/export_pages.py); an atlas's page and / its atlas's cells file; /data/ all cells; /lean/ its targets;
+// text pages have none. The PDF: the print stylesheet, through the browser's print dialog (assets/download.js), so it
+// is always the page as built; on paper a line names the page, release and commit.
+function dataHref(path) {
+  if (path === "/") return `/data/${atlases[ATLAS_ORDER[0]].path}-cells.json`;
+  if (path === "/data/") return "/data/cells.json";
+  if (path === "/lean/") return "/lean/targets.json";
+  const a = atlasesByPath[path.split("/")[1]];
+  if (a && path === `/${a.path}/`) return `/data/${a.path}-cells.json`;
+  const rel = path.replace(/^\/|\/$/g, "") + ".json";
+  return existsSync(join(DATA_DIR, rel)) ? `/data/${rel}` : null;
+}
+function downloads(path, canonical) {
+  if (path === "/404/") return "";
+  const href = dataHref(path);
+  const name = `atlas-of-spheres-${href ? href.replace(/^\/(data\/)?|\.json$/g, "").replace(/\//g, "-") : ""}.json`;
+  return `<p class="downloads">${href ? `<a class="dl" href="${href}" download="${name}" type="application/json">Download raw data [JSON]</a> ` : ""}` +
+    `<button type="button" class="dl" data-print hidden title="Opens your browser's print dialog: choose “Save as PDF”">Download PDF</button></p>
+<p class="print-only">${esc(SITE)}, ${ORIGIN}${canonical || path} · ${RELEASE ? `release ${esc(RELEASE)}` : "unreleased"}, commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data CC BY 4.0</p>
+`;
+}
 
 // ---------- citation box ----------
 // How to cite the atlas, a page or a cell (web/assets/cite.js): author, title, URL and DOI from CITATION.cff (the bundle's
@@ -1654,7 +1679,6 @@ textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
 // /data/ (research/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
 // one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
-const DATA_DIR = join(dirname(BUNDLE), "data");
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
 for (const f of CELL_FILES) if (!existsSync(join(DATA_DIR, f))) throw new Error(`build/data/${f} is missing: run scripts/build_browser_data.py`);
 const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} kB`);
@@ -1709,7 +1733,7 @@ pages.delete("/404/");
 mkdirSync(join(OUT, "assets/data"), { recursive: true });
 for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "cite.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "app.js", "grid-core.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
@@ -1720,8 +1744,8 @@ cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
 if (existsSync(join(dirname(BUNDLE), "lean-audit.json"))) cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
 mkdirSync(join(OUT, "data"), { recursive: true });
-for (const f of CELL_FILES) cpSync(join(DATA_DIR, f), join(OUT, "data", f));
-cpSync(join(ROOT, "schema/cells.schema.json"), join(OUT, "data/cells.schema.json"));
+cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
+for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
@@ -1746,7 +1770,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   }
   if (Buffer.byteLength(html) > MAX_PAGE_BYTES) problems.push(`${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`);
   for (const m of html.matchAll(/data-(?:src|preview)="([^"]*)"/g)) if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
-  if (/<script(?![^>]*(type="module" src="\/assets\/app\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
+  if (/<script(?![^>]*(type="module" src="\/assets\/(app|download)\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { if (JSON.parse(m[1])["@context"] !== "https://schema.org") throw new Error("no @context"); } catch (e) { problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`); }
   }

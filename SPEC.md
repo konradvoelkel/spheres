@@ -591,7 +591,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
 | `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
 | `/atlas.json`, `/atlas.schema.json` | the data with its release, commit and build date (§13.25), and the schema, for reuse |
-| `/data/`, `/data/cells.json`, `/data/<atlas-path>-cells.json`, `/data/cells.schema.json` | the cells with their values as data (§13.26), and a page that explains the files |
+| `/data/`, `/data/cells.json`, `/data/<atlas-path>-cells.json`, `/data/<page path>.json`, `/data/{cells,page}.schema.json` | the cells with their values as data, and each page's raw data (§13.26), and a page that explains the files |
 
 ### 6.3 Grid explorer
 
@@ -1553,9 +1553,27 @@ key, nothing counted.
 - **Page** `/data/` (`web/content/data.md`): the files with counts and sizes, what a cell holds, a Python example,
   versions, citing; the footer links it as "Data", About names it, and the home page's schema.org Dataset lists
   `cells.json` as a second distribution. The grid modules under `/assets/data/` stay internal.
+- **Each page's raw data** (Konrad, 2026-12-07: "Download raw data [JSON]" and "Download PDF" on each page;
+  `scripts/export_pages.py`): `/data/<page path>.json`. A sphere's page: a cells file of that sphere (the spheres'
+  files split the atlas's). An item's page (entry, family, table, rule): the item as in `atlas.json`, the cells with
+  values resting on it (from it, first carried from it, or carried by a rule from it), each with those values only and
+  their `index` among the cell's values. A technique's page: the technique and the items using it. The list pages
+  (`/maps/`, `/open/` with the open cells, `/refs/`, `/notes/`, `/dissent/`, `/techniques/`, `/tools/`, `/tables/`):
+  their list. Each with the build's head, `page`, `kind`, and `references` (every work it cites, in full); schema
+  `schema/page.schema.json`. An atlas's page and `/` link the atlas's cells file, `/data/` all cells, `/lean/`
+  `/lean/targets.json`; the text pages (About, News, Conventions, Impressum, Privacy, Contribute, Submissions, votes)
+  have no JSON. 410 files, 70 MB in all (gzipped a small fraction).
+- **Download buttons** (`downloads()` in `web/build.mjs`, at the end of every page's `main`): "Download raw data
+  [JSON]" (`download="atlas-of-spheres-….json"`) and "Download PDF", which opens the print dialog (`assets/download.js`;
+  hidden without JavaScript): the PDF is the page in its print layout, always the page as built, no PDF files on the
+  server (Konrad chose this over prebuilt PDFs). Print layout (`@media print`): no header, console, drawer, buttons or
+  "Add information"; the grid's cells print as text, and a grid wider than the paper is scaled to 680 CSS px on
+  `beforeprint` (vector, so a PDF reader can zoom in); a print-only line names the site, the page's address, release,
+  commit and licence.
 - **Checks**: `tests/test_export_cells.py` (files, schema, split, sources, the real values π₃ˢ = ℤ/24,
-  π₆(S³) = ℤ/12, π₆,₄(S³,²) over ℂ and its 3-primary part); Playwright "citing" reads `/data/cells.json` and a per-atlas
-  file from the built site.
+  π₆(S³) = ℤ/12, π₆,₄(S³,²) over ℂ and its 3-primary part); `tests/test_export_pages.py` (a file per page with data,
+  both schemas, the spheres split the atlas, an item's own values only); Playwright "citing" reads `/data/cells.json`, a
+  per-atlas file and an item page's file, presses "Download PDF", and checks the print layout.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

@@ -1,0 +1,209 @@
+"""Raw data per page (Konrad, 2026-12-07: "Download raw data [JSON]" on each page): `/data/<page path>.json` beside
+the cells files, so that /motivic-unstable/s/3-2/ has /data/motivic-unstable/s/3-2.json and /refs/ has
+/data/refs.json. Written by build_browser_data.py; web/build.mjs links a page to its file where there is one
+(`dataHref`). An atlas's own page links its cells file (/data/<atlas path>-cells.json), text pages have none.
+
+- a sphere's page: a cells file (schema cells.schema.json) with that sphere's cells;
+- an item's page (entry, family, table, rule): the item as in atlas.json, the cells with values that rest on it (from
+  it, first carried from it, or carried by a rule from it), each with those values only, and the references it cites;
+- a technique's page: the technique, the items that use it and the references;
+- the list pages (/maps/, /open/, /refs/, /notes/, /dissent/, /techniques/, /tools/, /tables/): their list.
+
+Every file but the cells files has the head of a cells file without atlases and counts, then `page`, `kind` and its
+content (schema/page.schema.json, published as /data/page.schema.json); `references` holds every work the content
+cites, in full.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+import export_cells as C
+
+PAGE_SCHEMA = "page.schema.json"
+ITEM_PATH = {"entries": "e", "families": "f", "tables": "t", "rules": "r"}
+ITEM_KIND = {
+    "entries": "entry",
+    "families": "family",
+    "tables": "table",
+    "rules": "rule",
+}
+
+
+def cited(obj: Any, out: set[str]) -> set[str]:
+    """Every reference id in an object: values of "ref" and members of "references" lists."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "ref" and isinstance(v, str):
+                out.add(v)
+            elif k == "references" and isinstance(v, list):
+                out.update(x for x in v if isinstance(x, str))
+            else:
+                cited(v, out)
+    elif isinstance(obj, list):
+        for x in obj:
+            cited(x, out)
+    return out
+
+
+def rests_on(cells: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Item id -> the cells with a value from it (first carried from it, or carried by a rule from it), each with
+    only those values, beside their place among the cell's values (`index`): the whole cell is in the atlas's file."""
+    out: dict[str, list[dict[str, Any]]] = {}
+    for c in cells:
+        per: dict[str, list[dict[str, Any]]] = {}
+        for i, v in enumerate(c["values"]):
+            ids = {v["origin"]["id"]}
+            if v.get("root"):
+                ids.add(v["root"])
+            if v["via"] and v["origin"]["kind"] == "rule_iso":
+                ids.add(v["via"])
+            for item in ids:
+                per.setdefault(item, []).append({"index": i, **v})
+        for item, vals in sorted(per.items()):
+            out.setdefault(item, []).append(
+                {k: c[k] for k in ("atlas", "id", "group", "url")}
+                | {"values": vals}
+            )
+    return out
+
+
+def documents(
+    bundle: dict[str, Any],
+    plain: dict[str, Any],
+    header: dict[str, Any],
+    pages: dict[str, dict[str, list[dict[str, Any]]]],
+) -> dict[str, str]:
+    """Path under /data/ -> file text, for every page with raw data of its own. `pages` is atlas id ->
+    export_cells.cells_by_page."""
+    origin = C.origin_of(bundle)
+    refs = {r["id"]: r for r in plain.get("references", [])}
+    by_id = {a["id"]: a for a in bundle["atlases"]}
+    out: dict[str, str] = {}
+
+    def head(path: str, kind: str, title: str) -> dict[str, Any]:
+        return {
+            **header,
+            "format_version": C.FORMAT_VERSION,
+            "schema": f"{origin}/data/{PAGE_SCHEMA}",
+            "title": f"{bundle['title']}: {title}",
+            "license": bundle["license"],
+            "citation": bundle["citation"],
+            "items": f"{origin}/atlas.json",
+            "page": f"{origin}{path}",
+            "kind": kind,
+        }
+
+    def write(
+        path: str,
+        doc: dict[str, Any],
+        cells: list[dict[str, Any]] | None = None,
+    ) -> None:
+        """Content first, then `references` in full, then the cells (one per line) where the page has some."""
+        ids = cited(doc, set())
+        for c in cells or []:
+            cited(c, ids)
+        doc["references"] = [refs[i] for i in sorted(ids) if i in refs]
+        rel = path.strip("/") + ".json"
+        if cells is None:
+            out[rel] = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+        else:
+            out[rel] = C.render(doc, cells)
+
+    # the spheres of a paged atlas
+    for aid, per in pages.items():
+        a = by_id[aid]
+        if not a["paged"]:
+            continue
+        sphere = {
+            pg["key"]: pg.get("sphere_tex") or pg["key"] for pg in a["pages"]
+        }
+        for key, cells in per.items():
+            path = C.page_path(a, key)
+            doc = C.cells_head(
+                bundle,
+                header,
+                [a],
+                cells,
+                f"cells of ${sphere[key]}$, {a['label']}",
+            )
+            out[path.strip("/") + ".json"] = C.render(doc, cells)
+
+    # items with a page of their own
+    every = [c for per in pages.values() for cs in per.values() for c in cs]
+    on = rests_on(every)
+    paths = {a["id"]: a["path"] for a in plain["atlases"]}
+    for coll, letter in ITEM_PATH.items():
+        for it in plain.get(coll, []):
+            path = f"/{paths[it['atlas']]}/{letter}/{it['id']}/"
+            doc = head(path, ITEM_KIND[coll], it["id"])
+            doc["item"] = it
+            write(path, doc, on.get(it["id"], []))
+
+    # techniques
+    voc = plain["vocabularies"]
+    users: dict[str, list[dict[str, Any]]] = {}
+    for coll in ("entries", "families", "tables", "rules"):
+        for it in plain.get(coll, []):
+            for t in it.get("techniques", []):
+                users.setdefault(t["id"], []).append(
+                    {
+                        "id": it["id"],
+                        "kind": ITEM_KIND[coll],
+                        "atlas": it["atlas"],
+                        "role": t["role"],
+                    }
+                )
+    for t in voc.get("techniques", []):
+        path = f"/techniques/{t['id']}/"
+        doc = head(path, "technique", t["id"])
+        doc["item"] = t
+        doc["used_by"] = users.get(t["id"], [])
+        write(path, doc)
+
+    # the list pages
+    open_cells = [
+        {
+            k: oc[k]
+            for k in (
+                "atlas",
+                "target",
+                "source",
+                "base",
+                "level",
+                "group_tex",
+                "latex",
+                "status",
+                "origin_id",
+            )
+        }
+        for oc in bundle.get("open_cells", [])
+    ]
+    lists: dict[str, tuple[str, dict[str, Any]]] = {
+        "/maps/": (
+            "maps",
+            {"maps": voc.get("maps", []), "list": plain.get("map_rules", [])},
+        ),
+        "/open/": (
+            "problems",
+            {"list": plain.get("problems", []), "open_cells": open_cells},
+        ),
+        "/refs/": ("references", {"list": plain.get("references", [])}),
+        "/notes/": ("notes", {"list": plain.get("notes", [])}),
+        "/dissent/": ("errata", {"list": plain.get("errata", [])}),
+        "/techniques/": (
+            "techniques",
+            {
+                "categories": voc.get("technique_categories", []),
+                "list": voc.get("techniques", []),
+            },
+        ),
+        "/tools/": ("efforts", {"list": plain.get("efforts", [])}),
+        "/tables/": ("tables", {"list": plain.get("tables", [])}),
+    }
+    for path, (kind, content) in lists.items():
+        doc = head(path, kind, kind)
+        doc.update(content)
+        write(path, doc)
+    return out

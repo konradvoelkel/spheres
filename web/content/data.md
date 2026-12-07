@@ -18,6 +18,12 @@ A cell that is not in the file has no value in the atlas. The schema: [cells.sch
 
 {{data_example}}
 
+## Each page's data
+
+Every page with data ends with **Download raw data [JSON]**: its own file, at the page's address under `/data/`. A sphere's page gives that sphere's cells, in the layout above (/motivic-unstable/s/3-2/ has `/data/motivic-unstable/s/3-2.json`); a result's page gives the result as written in the atlas, the cells with values that rest on it (only those values) and the works it cites; the lists (references, notes, open problems, maps, techniques, tables, dissent, tools) give their lists. An atlas's page gives its cells file. The schema: [page.schema.json](/data/page.schema.json).
+
+**Download PDF** opens your browser's print dialog: choose “Save as PDF”. The print layout leaves out the menus and buttons, fits a wide grid to the page (zoom in on the PDF to read it), and ends with the page's address, release and commit.
+
 ## The results and the sources
 
 [atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).

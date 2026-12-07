@@ -28,7 +28,7 @@ def test_files_per_atlas_and_one_for_all(tmp_path: Path) -> None:
     src.write_text(json.dumps(minimal(), ensure_ascii=False), encoding="utf-8")
     assert B.main([str(src), str(tmp_path / "atlas-bundle.json")]) == 0
     data = tmp_path / "data"
-    names = sorted(p.name for p in data.iterdir())
+    names = sorted(p.name for p in data.glob("*cells.json"))
     paths = [a["path"] for a in minimal()["atlases"]]
     assert names == sorted(["cells.json", *(f"{p}-cells.json" for p in paths)])
     v = validator()

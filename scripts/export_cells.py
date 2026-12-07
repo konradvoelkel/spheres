@@ -176,16 +176,18 @@ def atlas_header(a: dict[str, Any], origin: str) -> dict[str, Any]:
     }
 
 
-def cells_of(
+def cells_by_page(
     a: dict[str, Any], origin: str, items: dict[str, dict[str, Any]]
-) -> list[dict[str, Any]]:
-    out = []
+) -> dict[str, list[dict[str, Any]]]:
+    """The atlas's cells with a value, per page of the site ("" for an atlas on one page; "3-2" for S^{3,2})."""
+    out: dict[str, list[dict[str, Any]]] = {}
     for pg in a["pages"]:
+        cells = out.setdefault(pg["key"], [])
         for c in pg["cells"]:
             if not c["cands"]:
                 continue  # in the grid's window, but nothing is catalogued
             cid = cell_id(a, c["target"], c["source"])
-            out.append(
+            cells.append(
                 {
                     "atlas": a["id"],
                     "id": cid,
@@ -201,37 +203,62 @@ def cells_of(
     return out
 
 
+def origin_of(bundle: dict[str, Any]) -> str:
+    return str(bundle["citation"]["url"]).rstrip("/")
+
+
+def cells_head(
+    bundle: dict[str, Any],
+    header: dict[str, Any],
+    atlases: list[dict[str, Any]],
+    cells: list[dict[str, Any]],
+    title: str = "cells",
+) -> dict[str, Any]:
+    """The head of a cells file: the build (`header`, atlas.json's release, commit, built), format, licence, citation,
+    the atlases it covers and its counts."""
+    origin = origin_of(bundle)
+    return {
+        **header,
+        "format_version": FORMAT_VERSION,
+        "schema": f"{origin}/data/{SCHEMA_NAME}",
+        "title": f"{bundle['title']}: {title}",
+        "license": bundle["license"],
+        "citation": bundle["citation"],
+        "items": f"{origin}/atlas.json",
+        "atlases": [atlas_header(a, origin) for a in atlases],
+        "counts": {
+            "cells": len(cells),
+            "values": sum(len(c["values"]) for c in cells),
+        },
+    }
+
+
 def documents(
-    bundle: dict[str, Any], plain: dict[str, Any], header: dict[str, Any]
+    bundle: dict[str, Any],
+    plain: dict[str, Any],
+    header: dict[str, Any],
+    pages: dict[str, dict[str, list[dict[str, Any]]]] | None = None,
 ) -> dict[str, tuple[dict[str, Any], list[dict[str, Any]]]]:
-    """File name -> (header, cells): cells.json with every atlas, then one file per atlas with the same header
-    restricted to it. `header` is atlas.json's (release, commit, built)."""
-    origin = str(bundle["citation"]["url"]).rstrip("/")
-    items = item_index(plain)
-    per = {a["id"]: cells_of(a, origin, items) for a in bundle["atlases"]}
-
-    def head(
-        atlases: list[dict[str, Any]], cells: list[dict[str, Any]]
-    ) -> dict[str, Any]:
-        return {
-            **header,
-            "format_version": FORMAT_VERSION,
-            "schema": f"{origin}/data/{SCHEMA_NAME}",
-            "title": f"{bundle['title']}: cells",
-            "license": bundle["license"],
-            "citation": bundle["citation"],
-            "items": f"{origin}/atlas.json",
-            "atlases": [atlas_header(a, origin) for a in atlases],
-            "counts": {
-                "cells": len(cells),
-                "values": sum(len(c["values"]) for c in cells),
-            },
+    """File name -> (head, cells): cells.json with every atlas, then one file per atlas with the same head
+    restricted to it. `pages` (atlas id -> cells_by_page) when the caller has them already."""
+    origin = origin_of(bundle)
+    if pages is None:
+        items = item_index(plain)
+        pages = {
+            a["id"]: cells_by_page(a, origin, items) for a in bundle["atlases"]
         }
-
+    per = {
+        aid: [c for cs in pp.values() for c in cs] for aid, pp in pages.items()
+    }
     every = [c for a in bundle["atlases"] for c in per[a["id"]]]
-    out = {ALL_NAME: (head(bundle["atlases"], every), every)}
+    out = {
+        ALL_NAME: (cells_head(bundle, header, bundle["atlases"], every), every)
+    }
     for a in bundle["atlases"]:
-        out[file_name(a["path"])] = (head([a], per[a["id"]]), per[a["id"]])
+        out[file_name(a["path"])] = (
+            cells_head(bundle, header, [a], per[a["id"]]),
+            per[a["id"]],
+        )
     return out
 
 

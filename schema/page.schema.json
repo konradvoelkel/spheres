@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spheres.konradvoelkel.com/data/page.schema.json",
+  "title": "Atlas of Spheres: the raw data of one page (format 1)",
+  "description": "What a page's \"Download raw data [JSON]\" gives, at /data/<page path>.json, for an item's page, a technique's page and the list pages. A sphere's page gives a cells file instead (cells.schema.json). The objects under item and list are those of /atlas.json (atlas.schema.json describes them); the values under cells are those of the cells files. Written by scripts/export_pages.py. Data CC BY 4.0.",
+  "type": "object",
+  "required": ["release", "commit", "built", "format_version", "schema", "title", "license", "citation", "items", "page", "kind", "references"],
+  "additionalProperties": false,
+  "properties": {
+    "release": { "type": ["string", "null"] },
+    "commit": { "type": "string" },
+    "built": { "type": ["string", "null"] },
+    "format_version": { "const": 1 },
+    "schema": { "type": "string", "format": "uri" },
+    "title": { "type": "string" },
+    "license": { "type": "object", "required": ["data", "code"] },
+    "citation": { "type": "object", "required": ["title", "authors", "url"] },
+    "items": { "type": "string", "format": "uri", "description": "/atlas.json, where every id here is defined." },
+    "page": { "type": "string", "format": "uri", "description": "The page this is the data of." },
+    "kind": {
+      "enum": ["entry", "family", "table", "rule", "technique", "maps", "problems", "references", "notes", "errata", "techniques", "efforts", "tables"]
+    },
+    "item": { "type": "object", "required": ["id"], "description": "entry, family, table, rule: the item as in /atlas.json; technique: its entry in vocabularies.techniques." },
+    "used_by": {
+      "type": "array",
+      "description": "technique: the items that use it, with the technique's role there.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "atlas", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["entry", "family", "table", "rule"] },
+          "atlas": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "list": { "type": "array", "items": { "type": "object" }, "description": "A list page: its objects as in /atlas.json." },
+    "maps": { "type": "array", "items": { "type": "object" }, "description": "maps: the maps between the atlases (vocabularies.maps); list holds their map rules." },
+    "categories": { "type": "array", "items": { "type": "object" }, "description": "techniques: the categories." },
+    "open_cells": {
+      "type": "array",
+      "description": "problems: every open cell, per base and level, with the item that leaves it open.",
+      "items": {
+        "type": "object",
+        "required": ["atlas", "target", "source", "base", "level", "group_tex", "latex", "status", "origin_id"]
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "Every work cited in this file, in full, as in /atlas.json.",
+      "items": { "type": "object", "required": ["id"] }
+    },
+    "cells": {
+      "type": "array",
+      "description": "entry, family, table, rule: the cells with values that rest on the item (from it, first carried from it, or carried by a rule from it), with those values only; index is the value's place among the cell's values in the cells files.",
+      "items": {
+        "type": "object",
+        "required": ["atlas", "id", "group", "url", "values"],
+        "additionalProperties": false,
+        "properties": {
+          "atlas": { "type": "string" },
+          "id": { "type": "string" },
+          "group": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "object", "required": ["index", "level", "bases", "tex", "plain", "status", "verification", "origin", "sources"] }
+          }
+        }
+      }
+    }
+  }
+}

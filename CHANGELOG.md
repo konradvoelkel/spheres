@@ -1,12 +1,22 @@
 # Changelog
 
+## 2026-12-07 — "Download raw data [JSON]" and "Download PDF" on every page
+
+- Konrad: each page ends with two buttons. *Download raw data [JSON]* gives the page's own file under `/data/`
+  (`/data/motivic-unstable/s/3-2.json` for $S^{3,2}$, `/data/refs.json` for the references, an item page's item with the
+  values that rest on it; 410 files, schema `/data/page.schema.json`); text pages have none. *Download PDF* opens the
+  browser's print dialog ("Save as PDF"), Konrad's choice over prebuilt PDF files: always current, nothing to store.
+- The print layout printed the grids empty (their cells are buttons, and buttons were hidden on paper) and cut wide
+  grids at the right edge: cells now print as text, a wide grid is scaled to the paper's width, and a line at the end
+  names the page's address, release and commit (SPEC §13.26).
+
 ## 2026-12-07 — the cells as data: `/data/`
 
 - Konrad: a `/data/` folder with one file of every cell and one per atlas (`/data/cells.json`,
   `/data/motivic-unstable-cells.json`, …), the static answer to "should we serve the data via an API"
   (`research/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
   transport, as the grids show them, with sources and locators, status and verification, localization, and each cell's
-  address. 6,058 cells and 13,431 values; 17.6 MB, about 0.6 MB gzipped. Schema `/data/cells.schema.json`
+  address. 6,058 cells and 13,431 values; 19.9 MB, about 0.65 MB gzipped. Schema `/data/cells.schema.json`
   (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26).
 
 ## 2026-12-07 — wild guesses in the drawer, not over the grid

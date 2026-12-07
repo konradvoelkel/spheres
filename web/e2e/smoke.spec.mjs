@@ -776,5 +776,25 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   const one = await (await request.get("/data/classical-stable-cells.json")).json();
   expect(one.cells.find((c) => c.id === "_.3").shown.sections.integral.plain).toBe("Z/24");
   expect((await request.get("/data/cells.schema.json")).ok()).toBe(true);
+  // every page ends with "Download raw data [JSON]" (its own file) and "Download PDF" (the print dialog; Konrad 2026-12-07)
+  await page.goto("/classical-stable/t/toda_stable_stems/");
+  const dl = page.locator(".downloads a.dl");
+  await expect(dl).toHaveText("Download raw data [JSON]");
+  await expect(dl).toHaveAttribute("href", "/data/classical-stable/t/toda_stable_stems.json");
+  const item = await (await request.get("/data/classical-stable/t/toda_stable_stems.json")).json();
+  expect([item.kind, item.item.id, item.commit]).toEqual(["table", "toda_stable_stems", data.commit]);
+  expect(item.cells.some((c) => c.id === "_.3")).toBe(true);
+  await expect(page.locator(".downloads button[data-print]")).toBeVisible();
+  await page.evaluate(() => { window.print = () => { window.printed = true; }; });
+  await page.locator(".downloads button[data-print]").click();
+  expect(await page.evaluate(() => window.printed)).toBe(true);
+  // on paper: no buttons, a line with the page's address and the build instead
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".downloads")).toBeHidden();
+  await expect(page.locator(".print-only")).toContainText("/classical-stable/t/toda_stable_stems/");
+  await page.emulateMedia({ media: "screen" });
+  await page.goto("/about/");
+  await expect(page.locator(".downloads a.dl")).toHaveCount(0);                   // a text page: the PDF only
+  await expect(page.locator(".downloads button[data-print]")).toBeVisible();
   expect(w.errors).toEqual([]);
 });

@@ -5,7 +5,8 @@
 
 Refuses to build from an atlas that does not validate. Also writes the validated data as
 build/atlas.json (the downloadable dataset), the cells as build/data/cells.json and one
-build/data/<atlas path>-cells.json per atlas (scripts/export_cells.py), and the Lean track as
+build/data/<atlas path>-cells.json per atlas (scripts/export_cells.py), each page's raw data as
+build/data/<page path>.json (scripts/export_pages.py), and the Lean track as
 build/lean.json (statements, skipped items, placeholders, toolchain; scripts/atlas/lean_report.py),
 which web/build.mjs reads.
 """
@@ -24,6 +25,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import export_cells  # noqa: E402
+import export_pages  # noqa: E402
 from atlas import domain, lean_report  # noqa: E402
 from atlas import lean as leanmod  # noqa: E402
 from atlas import terms as T  # noqa: E402
@@ -878,18 +880,29 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    # The cells as data (/data/, research/data-api.md): every atlas in one file and one file per atlas.
+    # The cells as data (/data/, research/data-api.md): every atlas in one file and one file per atlas;
+    # and each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first.
     data_out = args.data_out or args.out.with_name("data")
     data_out.mkdir(parents=True, exist_ok=True)
-    for old in data_out.glob("*cells.json"):
+    for old in data_out.rglob("*.json"):
         old.unlink()
-    docs = export_cells.documents(
-        bundle, plain, dataset_header(bundle["version"])
-    )
-    for name, (head, cells) in docs.items():
-        (data_out / name).write_text(
-            export_cells.render(head, cells), encoding="utf-8"
-        )
+    header = dataset_header(bundle["version"])
+    items = export_cells.item_index(plain)
+    origin = export_cells.origin_of(bundle)
+    pages = {
+        a["id"]: export_cells.cells_by_page(a, origin, items)
+        for a in bundle["atlases"]
+    }
+    files = {
+        name: export_cells.render(head, cells)
+        for name, (head, cells) in export_cells.documents(
+            bundle, plain, header, pages
+        ).items()
+    }
+    files.update(export_pages.documents(bundle, plain, header, pages))
+    for name, text in files.items():
+        (data_out / name).parent.mkdir(parents=True, exist_ok=True)
+        (data_out / name).write_text(text, encoding="utf-8")
     # The Lean track for /lean/ and the item pages, beside the bundle (read at build time only).
     lean_out = args.lean_out or args.out.with_name("lean.json")
     rep = lean_report.report(domain.build(plain), plain, args.lean_dir, audit)

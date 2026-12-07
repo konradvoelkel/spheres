@@ -54,6 +54,14 @@ header.site nav a { text-decoration: none; }
 header.site nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
 main.narrow { max-width: 48rem; }
+/* "Download raw data [JSON]" and "Download PDF" at the end of every page (Konrad, 2026-12-07); on paper a line that
+   names the page, release and commit takes their place */
+.downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 0; font-size: 0.85rem; }
+.downloads .dl { font: inherit; display: inline-block; border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.25rem 0.75rem;
+  background: none; color: var(--brand); text-decoration: none; cursor: pointer; line-height: 1.5; }
+.downloads .dl:hover { background: var(--brand-ground); }
+.downloads .dl:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+.print-only { display: none; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; padding: 1rem; text-align: center; }
 footer a { color: var(--muted); }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0.5rem 0 0.5rem; }
@@ -350,14 +358,18 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
 @media print {
-  .staging, header.site, footer, nav.lcars, .skip, #filters, .explorer > div:first-child, #drawer, button, .nojs,
+  .staging, header.site, footer, nav.lcars, .skip, #filters, .explorer > div:first-child, #drawer, button:not(.cell), .nojs,
   details.sphere-pick, .newhere { display: none !important; }
   .explorer { display: block !important; }
   .gridwrap, .tablewrap { overflow: visible !important; max-height: none !important; }
   table.grid { font-size: 7pt; }
+  /* the grid's cells are buttons: on paper they are text (download.js scales the grid to the paper's width) */
+  button.cell { border: 0; background: none !important; color: inherit; padding: 0; font: inherit; }
   thead { display: table-header-group; }
   tr, td, th { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
+  .downloads, a.button { display: none !important; }
+  .print-only { display: block !important; margin-top: 2rem; padding-top: 0.5rem; border-top: 1px solid #999; font-size: 8pt; color: #444; }
 }
 
 /* the large logo on /about/ (Konrad, 2026-12-06): beside the first paragraphs, above them on a phone */
