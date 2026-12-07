@@ -3191,6 +3191,21 @@ references:
       Read on the journal scan (J. Math. Kyoto Univ. 5-1 (1965), received October 21, 1965); the text layer is an unreliable
       OCR, so Section 7 (pp. 132–141) was read on page images. Theorems 7.1–7.6 give the $p$-primary components
       $\pi_{2m-1+k}(S^{2m-1}:p)$, $p$ odd, for $k<6p(p-1)-7$ ($p\geq5$) and $k<33$ ($p=3$). Part II is `Toda1966`.
+  - id: Ormsby2011Padic
+    type: article
+    authors: [Kyle M. Ormsby]
+    title: Motivic invariants of p-adic fields
+    year: 2011
+    venue: Journal of K-Theory
+    volume: '7'
+    pages: 597–618
+    arxiv: '1002.5007'
+    doi: 10.1017/is011004017jkt153
+    note: >-
+      Read as arXiv v2 (1 Nov 2012); journal data from the arXiv record, the published version was not checked. Its
+      $S^{m+n\alpha}$ is $(S^1)^{\wedge m}\wedge(\mathbb{A}^1\smallsetminus0)^{\wedge n}$ (p. 2), the atlas's $S^{m+n,n}$, so
+      its degree $m+n\alpha$ is the atlas's $(s,w)=(m+n,n)$. All results are over a $p$-adic field with $p>2$ (p. 1),
+      $2$-complete; $q$ is the order of the residue field.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -7807,6 +7822,62 @@ families:
         how the paper defines its plus part (Beilinson motivic cohomology, p. 8); it is not a separate step.
     added: '2026-12-05'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
+  - id: ormsby_padic_hz_quotient
+    atlas: motivic_stable
+    title: Motivic cohomology as a quotient of the $2$-complete stems over a $p$-adic field
+    params: [m, s]
+    where: m >= 1 and (s == -1 or s == -2)
+    source: {s: s, w: s - m}
+    base: {id: p_adic_field, requires: [residue_char_odd]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\mathbb{Z}/2^{\nu_2(q^{@{m+1}}-1)}']
+        note: >-
+          $q$ the order of the residue field; Ormsby's $\mathbb{Z}/w_{@{m+1}}$, which is $\mathbb{Z}/2^a$ for $m+1$ odd and
+          $\mathbb{Z}/2^{\lambda-1+\nu_2(m+1)}$ for $m+1$ even ($a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$); never $0$
+    statement: >-
+      **2-complete.** Let $F$ be a $p$-adic field, $p>2$, with residue field $\mathbb{F}_q$, and $i\geq2$. The groups
+      $\pi_{-1,-i}(\mathbb{1}^\wedge_2)$ and $\pi_{-2,-i-1}(\mathbb{1}^\wedge_2)$ (Milnor–Witt stem $m=i-1$) map onto
+      $\pi_{-1,-i}H\mathbb{Z}_2=\pi_{-2,-i-1}H\mathbb{Z}_2=\mathbb{Z}/w_i$, where $w_i$ is the $2$-part of $q^i-1$: $2^a$ for $i$
+      odd and $2^{\lambda-1+\nu_2(i)}$ for $i$ even, $a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$. So these stems are not zero, and
+      they depend on the residue field. Ormsby states that the motivic cohomology $\pi_\star H\mathbb{Z}_2$ survives the motivic
+      Adams–Novikov spectral sequence and "represents a copy" of itself in $\pi_\star\mathbb{1}^\wedge_2$; the atlas records
+      this as a quotient. The groups themselves are not determined.
+    sketch: >-
+      Over $F$ the $E_2$-term of the motivic Adams–Novikov spectral sequence is the classical one tensored with
+      $\Gamma=\pi_\star\mathrm{BPGL}\langle0\rangle^\wedge_2=\pi_\star H\mathbb{Z}_2$, plus a Tor term (Theorem 5.12). $\Gamma$ sits in
+      filtration $0$ and classical Adams degrees $0,-1,-2$, so it supports no differentials and is hit by none (Theorem
+      5.13). Filtration $0$ of $E_\infty$ is the image of the Hurewicz map to $\pi_\star\mathrm{BPGL}^\wedge_2=\Gamma[v_1,v_2,\dots]$,
+      which equals $\Gamma$ for $s=-1,-2$ since each $v_i$ has $s=2(2^i-1)$; so the Hurewicz map is onto there. This last
+      step, and writing $w_i$ as the $2$-part of $q^i-1$, are the atlas's. $\Gamma$ is computed with the motivic Adams
+      spectral sequence (Theorem 5.8).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+      - {id: motivic_adams_spectral_sequence, role: contributory}
+    citations:
+      - {ref: Ormsby2011Padic, locator: 'Theorem 5.13 and its proof (v2, p. 18)', note: 'Γ survives to E∞ and "represents a copy of (HZ_2)★ in π★1^_2"'}
+      - {ref: Ormsby2011Padic, locator: 'Theorem 5.12 (v2, p. 17)', note: 'E_2 of the motivic ANSS: topE_2^s ⊗ Γ ⊕ Tor_1(topE_2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^_2 = π★HZ_2'}
+      - {ref: Ormsby2011Padic, locator: 'Theorem 5.8 (v2, p. 16)', note: 'π★BPGL⟨0⟩^_2: Z/w_i in dimension (i−1)(1−α) − εα, i ≥ 1, ε = 1, 2; π★BPGL⟨n⟩^_2 = (π★BPGL⟨0⟩^_2)[v_1, v_2, ...], |v_i| = (2^i − 1)(1 + α)'}
+      - {ref: Ormsby2011Padic, locator: 'p. 1', note: 'over a p-adic field, p > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of arXiv 1002.5007v2, pp. 1, 2, 15–18. Index translation: dimension $(i-1)(1-\alpha)-\epsilon\alpha$
+        is $m'+n\alpha$ with $m'=i-1$, $n=-(i-1)-\epsilon$, so $(s,w)=(-\epsilon,-i+1-\epsilon)$: $(-1,-i)$ and $(-2,-i-1)$,
+        Milnor–Witt stem $i-1$ (checked against Figure 3, p. 15: $\gamma_1$ at $1-2\alpha$ with $v_0^\lambda$). The bound
+        `surjects_onto` instead of the paper's "copy" is the atlas's reading (the proof places Γ in filtration 0 of
+        E∞, a quotient of π★), and so is the uniform form $2^{\nu_2(q^i-1)}$ of Theorem 5.8's $w_i$. Cells
+        $(0,0)$, $(-1,-1)$, $(-2,-2)$ of the same theorem are covered by Morel's $\KMW$ line and are not entered.
+    added: '2026-12-06'
+    localization: {kind: completion, at: 2, note: 'the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)'}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

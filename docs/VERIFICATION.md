@@ -3172,3 +3172,12 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Theorems 4.1, 4.2, p. 13 (rendered page) | "If k is 3-low-dimensional, then π1S∧3 ≅ K^M_2(k)/3"; π1S∧ℓ = 0 for ℓ > 3 | motivic_stable_pi_1_0_low_dim_3_complete
 - 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Lemma 6.3, Proposition 6.5, p. 22 (rendered page) | "If k is nonreal, then πm+nαSQ = 0 vanishes in the same range as πm+nαMQ stated in Lemma 6.3" | oo_rational_vanishing_nonreal
 - 2026-12-06 | OrmsbyOstvaer2014, arXiv:1310.2970v2 | Main Theorem p. 3, Theorem 7.1 p. 23 (rendered pages); Rondigs2019Moore v1 p. 5 after (2.3) | OO: "In general, the sequence does not split"; Röndigs: "(2.3) splits as a sequence of abelian groups, but not as a sequence of K^MW_0-modules" | motivic_stable_pi_1_0_low_dim (statement sentence)
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Ormsby 2011, p-adic fields, Theorem 5.13; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.13 and proof, p. 18 (rendered page) | "The algebra Γ survives to E∞ of the motivic Adams-Novikov spectral sequence and represents a copy of (HZ2)★ in π★1^2"; Γ in filtration 0 | ormsby_padic_hz_quotient
+- 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.8, p. 16 (rendered page) | π★BPGL⟨0⟩^2: Z/w_i in dimension (i−1)(1−α)−εα, i ≥ 1, ε = 1, 2; w_i = 2^a (i odd), 2^{λ−1+ν(i)} (i even), a = ν2(q−1), λ = ν2(q²−1) | ormsby_padic_hz_quotient
+- 2026-12-06 | Ormsby2011Padic, arXiv:1002.5007v2 | Theorem 5.12, p. 17; p. 1; p. 2 (rendered pages) | E2 of the motivic ANSS is topE2^s ⊗ Γ ⊕ Tor1(topE2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^2 = π★HZ2; "over a p-adic field, p > 2"; S^{m+nα} = (S¹)^∧m ∧ (A¹∖0)^∧n | ormsby_padic_hz_quotient, Ormsby2011Padic
