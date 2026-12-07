@@ -3482,3 +3482,12 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-07 | Whitehead1950GHI, same scan | Section 9, title and first paragraph, p. 233, 110 dpi | "Proof of the
   non-existence of elements of π_{8k+3}(S^{4k+2}) with Hopf invariant 1", for k > 0, answering Hopf's question in the
   negative | problem hopf_invariant_one (step 1950)
+- 2026-12-07 | Adams1958, scan of Bull. AMS (the literature cache's `pdf/local-c74e049233ae704e.pdf`, sha256
+  c74e049233ae704e) | Theorem 1, p. 279; references, p. 282, 110 dpi | (a) S^{n−1} is not an H-space unless n = 2, 4, or 8;
+  (b) no element of Hopf invariant one in π_{2n−1}(S^n) unless n = 2, 4, or 8; the theorem "results from reasonings with
+  secondary cohomology operations", no proof in the note | problem hopf_invariant_one (step 1958), reference Adams1958
+- 2026-12-07 | Adams1960, JSTOR scan of Ann. of Math. 72 (`pdf/local-b3e1450fa6e667aa.pdf`, sha256 b3e1450fa6e667aa) |
+  Theorem 1.1.1 and the paragraph after it, p. 20, 110 dpi | unless n = 1, 2, 4 or 8: (a) S^{n−1} is not an H-space,
+  (b) [ι_{n−1}, ι_{n−1}] ≠ 0 in π_{2n−3}(S^{n−1}), (c) no element of Hopf invariant one in π_{2n−1}(S^n), (d) Sq^n is zero
+  on H^m(S^m ∪ E^{m+n}; Z_2); "classical" that the four are equivalent and false for n = 2, 4, 8 (complex numbers,
+  quaternions, Cayley numbers); n = 1 "trivial and exceptional" | problem hopf_invariant_one (statement, step 1960)

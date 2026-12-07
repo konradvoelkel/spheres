@@ -125,6 +125,9 @@ From the second SEO audit's action plan (fixes 6–12).
 
 - G. W. Whitehead, *A generalization of the Hopf invariant* (Ann. of Math. 51, 1950): reference `Whitehead1950GHI`;
   the parity misprint of its introduction (kernel of the suspension at the edge) is recorded in the reference note.
+- Adams, *On the nonexistence of elements of Hopf invariant one* (Bull. AMS 64, 1958) and the proof (Ann. of Math. 72,
+  1960): references `Adams1958`, `Adams1960` and the problem `hopf_invariant_one` with its history (Hopf 1935 as
+  G. W. Whitehead reports it, Whitehead 1950, Adams 1958, Adams 1960).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
