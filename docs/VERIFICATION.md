@@ -3535,3 +3535,17 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   erratum serre_1953_cras_pi_10_s4
 - 2026-12-07 | Serre1953CRAS, same | title, author, "Séance du 29 juin 1953", pp. 2475–2477 (Théorèmes 3, 4 on pp.
   2476–2477) | reference Serre1953CRAS
+- 2026-12-07 | Hopf1935, scan of Fund. Math. 25 (the literature cache's `pdf/local-d5d77a7b72872d92.pdf`, sha256
+  d5d77a7b72872d92; double-page spreads) | Satz I, p. 430, 180 dpi | for odd n, γ = 0 for every map S^{2n−1} → M^n; for odd n
+  the question whether essential maps S^{2n−1} → S^n exist stays open | problem hopf_invariant_one (step 1935); rule
+  freudenthal_even_sphere_2n_surjective (Freudenthal 1938 commit)
+- 2026-12-07 | Hopf1935, same | Satz II, II′, III, IV, p. 431, 180 dpi | II′: for every k ≥ 1 maps S^{4k−1} → S^{2k} with
+  γ = 2; III: a map S^r × S^r → S^r of type (c_1, c_2) gives a map S^{2r+1} → S^{r+1} with γ = c_1·c_2; IV: type (1, 2) for
+  odd r | hopf_splitting_s4_s8; erratum freudenthal_1938_footnote_4_citation (Freudenthal 1938 commit)
+- 2026-12-07 | Hopf1935, same | Satz V, VI and its proof, pp. 436–437, 180 dpi | for r = 1, 3, 7 maps S^r × S^r → S^r of
+  type (1, 1), from complex numbers, quaternions and Cayley numbers | hopf_splitting_s4_s8, problem hopf_invariant_one
+- 2026-12-07 | Hopf1935, same | Satz VII, VII′ and the sentence after them, p. 438, 180 dpi | maps S^3 → S^2, S^7 → S^4,
+  S^15 → S^8 with γ = 1; whether γ = 1 occurs in other cases is not known to Hopf | hopf_splitting_s4_s8,
+  hopf_edge_suspension_iso, problem hopf_invariant_one (step 1935, now first hand)
+- 2026-12-07 | Hopf1935, same | Satz VIII, p. 440, 180 dpi | fibrations of S^3, S^7, S^15 by great spheres of dimension
+  1, 3, 7 over S^2, S^4, S^8, the fibre map with γ = 1 | hopf_splitting_s4_s8

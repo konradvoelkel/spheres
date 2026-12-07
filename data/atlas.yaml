@@ -3667,6 +3667,22 @@ references:
       the space $Q_3$ of Serre's earlier note (Comptes rendus 234, 1952) it computes $\pi_9$, $\pi_{10}$, $\pi_{11}$ of $S^3$
       (Théorème 1) and, with $\pi_7$ and $\pi_8$ of $SO(n)$, the groups $\pi_{n+6}$, $\pi_{n+7}$, $\pi_{n+8}$ of $S^n$
       (Théorèmes 2–4, pp. 2476–2477). Théorème 2 prints $\pi_{10}(S^4)=Z_2+Z_{24}$ (erratum `serre_1953_cras_pi_10_s4`).
+  - id: Hopf1935
+    type: article
+    authors: [Heinz Hopf]
+    title: Über die Abbildungen von Sphären auf Sphären niedrigerer Dimension
+    year: 1935
+    venue: Fundamenta Mathematicae
+    volume: '25'
+    pages: 427–440
+    note: >-
+      Read on the page images of a scan of the journal (pp. 430–431, 436–438, 440). The invariant $\gamma$ of maps
+      $S^{2n-1}\to S^n$ by linking numbers, zero for odd $n$ (Satz I); maps $S^{4k-1}\to S^{2k}$ with $\gamma=2$ for every
+      $k$ (Satz II′); the construction of a map $S^{2r+1}\to S^{r+1}$ with $\gamma=c_1c_2$ from a map
+      $S^r\times S^r\to S^r$ of type $(c_1,c_2)$ (Satz III); maps $S^3\to S^2$, $S^7\to S^4$, $S^{15}\to S^8$ with
+      $\gamma=1$ from complex numbers, quaternions and Cayley numbers (Satz VI, VII), and the fibrations of $S^3$,
+      $S^7$, $S^{15}$ by great spheres (Satz VIII). Volume and pages as Freudenthal 1938 cites them (footnote 2); no DOI
+      checked.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4114,6 +4130,7 @@ rules:
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.5 (p. 213)', note: 'cross sections for n = 2, 4, 8, and the splitting π_i(S^{n−1}) ⊕ π_{i+1}(S^{2n−1}) ≅ π_{i+1}(S^n)'}
       - {ref: Serre1953, locator: 'Ch. IV, Proposition 5 and Corollary 1 (pp. 281–282)', note: 'n even and u ∈ π_{2n−1}(S^n) of Hopf invariant 1: (α, β) ↦ Eα + u∘β is an isomorphism π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1}) ≅ π_i(S^n); Serre compares it with a classical result of Hurewicz–Steenrod (not read); existence of u for n = 4, 8 not stated there'}
+      - {ref: Hopf1935, locator: 'Satz III (p. 431), Satz VI (p. 436), Satz VII (p. 438), Satz VIII (p. 440)', role: original, note: 'the u of Serre''s Corollary 1 for n = 4, 8: the multiplications of quaternions and Cayley numbers have type (1, 1) (VI), and a map S^r × S^r → S^r of type (c1, c2) gives S^{2r+1} → S^{r+1} with γ = c1·c2 (III); so S^7 → S^4 and S^15 → S^8 with γ = 1 (VII), the fibre maps of fibrations by great spheres S^3, S^7 (VIII)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -4123,6 +4140,8 @@ rules:
         of the AMS edition, local DjVu scan); nothing re-read for the rule. The atlas's own steps: the theorem's
         $\pi_{i+1}(S^n)$ written as the cell $\pi_i(S^n)$, $i\geq1$, and the cases $n=4,8$ only. On 2026-12-06
         (claude-opus) Serre 1953, Proposition 5 and Corollary 1, read on the page images of pp. 281–282 of a JSTOR scan.
+        On 2026-12-07 (claude-opus-5-5) Hopf 1935, Satz III, VI, VII and VIII, read on the page images (pp. 431, 436–438,
+        440); that Hopf's linking-number invariant $\gamma$ is the Hopf invariant of Serre's Corollary 1 is the atlas's step.
     added: '2026-12-05'
   - id: aery_uniform_torsion_bound
     atlas: motivic_stable
@@ -17789,7 +17808,7 @@ problems:
       numbers, quaternions and Cayley numbers give such elements for $n=2,4,8$. Adams proved that there are no others,
       apart from the trivial case $n=1$.
     history:
-      - {date: 1935, event: 'posed by Hopf, who found elements of Hopf invariant one for n = 2, 4, 8', ref: Whitehead1950GHI, locator: 'Introduction (pp. 192–193)', second_hand: true, note: 'Hopf, Fund. Math. 25 (1935), 427–440, as Whitehead reports it; not read'}
+      - {date: 1935, event: 'Hopf finds elements of Hopf invariant one for n = 2, 4, 8, shows the invariant is 0 for odd n, and leaves other n open', ref: Hopf1935, locator: 'Satz I (p. 430); Satz VI (p. 436); Satz VII and the sentence after it (p. 438)', note: 'maps S^3 → S^2, S^7 → S^4, S^15 → S^8 with γ = 1, from complex numbers, quaternions and Cayley numbers; Hopf does not know whether γ = 1 occurs in other cases. G. W. Whitehead (1950, Introduction, pp. 192–193) credits Hopf with the problem'}
       - {date: 1950, event: 'none for n ≡ 2 (mod 4), n > 2', ref: Whitehead1950GHI, locator: 'Section 9, title and first paragraph (p. 233); Introduction (p. 193)', note: 'stated as π_{8k+3}(S^{4k+2}), k > 0; so S^{4k+1} is not an H-space'}
       - {date: 1958, event: 'announced: none unless n = 2, 4, 8', ref: Adams1958, locator: 'Theorem 1 (p. 279)', note: 'an announcement without proof; part (a) is the H-space form'}
       - {date: 1960, event: 'proved: none unless n = 1, 2, 4, 8', ref: Adams1960, locator: 'Theorem 1.1.1 and the paragraph after it (p. 20)', note: 'with the equivalent forms (a), (b), (d)'}
@@ -17803,8 +17822,9 @@ problems:
       date: '2026-12-07'
       note: >-
         Adams 1958 Theorem 1 read on the page image of p. 279, Adams 1960 Theorem 1.1.1 on the page image of p. 20, Whitehead
-        1950 on the page images of pp. 192–193 and 233. The 1935 step is second hand: Hopf's paper was not read. The
-        equivalences and the existence for n = 2, 4, 8 are stated as Adams states them (p. 20); their proofs were not read.
+        1950 on the page images of pp. 192–193 and 233, Hopf 1935 Satz I, VI and VII on the page images of pp. 430, 436
+        and 438. That Hopf's linking-number invariant $\gamma$ is the Hopf invariant of Adams is the atlas's step. The
+        equivalences are stated as Adams states them (p. 20); their proofs were not read.
     added: '2026-12-07'
 errata:
   - id: aww_conjecture_5_2_10_subscript

@@ -141,6 +141,9 @@ From the second SEO audit's action plan (fixes 6–12).
 - Serre, *Quelques calculs de groupes d'homotopie* (C. R. Acad. Sci. Paris 236, 1953): reference `Serre1953CRAS` and
   the resolved Dissent entry `serre_1953_cras_pi_10_s4` (misprint: Théorème 2 prints π₁₀(S⁴) = Z₂ + Z₂₄; it is
   Z/3 ⊕ Z/24, by the note's own Théorème 1 and the Hopf splitting).
+- Hopf, *Über die Abbildungen von Sphären auf Sphären niedrigerer Dimension* (Fund. Math. 25, 1935): reference
+  `Hopf1935`, the original source of the maps of Hopf invariant one on `hopf_splitting_s4_s8`; the 1935 step of
+  `hopf_invariant_one` now cites Hopf directly instead of second hand.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
