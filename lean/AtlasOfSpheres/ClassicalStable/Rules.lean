@@ -18,7 +18,7 @@ Value: 0. See https://spheres.konradvoelkel.com/classical-stable/r/classical_sta
 theorem classical_stable_vanishing (k : ℤ) (h : k < 0) :
     Nonempty (StableStem k ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact stableStem_unit_of_neg h
 -- ATLAS-STUB-END: classical_stable_vanishing
 
 end AtlasOfSpheres.ClassicalStable

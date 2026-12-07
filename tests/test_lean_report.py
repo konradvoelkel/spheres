@@ -91,8 +91,15 @@ def test_report_counts_agree_with_the_generator() -> None:
         "sorry": sm["statements"] - len(edited),
         "edited": len(edited),
     }
-    assert len(edited) == 30
-    assert {s["atlas"] for s in edited} == {"classical_unstable"}
+    assert len(edited) == 31
+    assert {s["atlas"] for s in edited} == {
+        "classical_unstable",
+        "classical_stable",
+    }
+    # the one classical stable proof: pi^s_k = 0 for k < 0, from connectivity, not by definition
+    assert [s["key"] for s in edited if s["atlas"] == "classical_stable"] == [
+        "classical_stable_vanishing"
+    ]
     assert not REP["audited"]
 
 

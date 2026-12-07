@@ -15,9 +15,10 @@ mathlib and from TauCeti (`github.com/TauCetiProject/TauCeti`, pinned in `lakefi
 * `Sphere n`: the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`, based at TauCeti's north pole `e_last`;
 * `SpherePi n i`: mathlib's homotopy group `πᵢ(Sⁿ)` at that base point;
 * `StableStem k`: TauCeti's stable stem `π^s_k = colim_j πₖ₊ⱼ₊₂(Sʲ⁺²)` along its suspension
-  homomorphisms, and the zero group for `k < 0`;
+  homomorphisms for `k ≥ 0`, and the colimit of the same kind, `negStableStem`, for `k < 0` (its
+  vanishing is the theorem `stableStem_subsingleton_of_neg`, not a definition);
 * `stabClassical n i k`: the stabilization `πᵢ(Sⁿ) → π^s_{i-n}`, the colimit inclusion (after one
-  suspension for `n = 1`), and `0` where it is not that map.
+  suspension for `n = 1` and for `i = 1`), and `0` where it is not that map.
 
 The base point is TauCeti's so that its suspension homomorphisms and stable stems apply without a
 change of base point; `sphereMove` moves base points where a TauCeti result is stated elsewhere.
@@ -50,20 +51,47 @@ abbrev SpherePi (n i : ℕ) : Type := HomotopyGroup.Pi i (Sphere n) (Sphere.pt n
 
 /-! ## The stable stems -/
 
-/-- The stable stem `π^s_k`: TauCeti's `stableStem k`, the colimit in `AddCommGrpCat` of the groups
-`πₖ₊ⱼ₊₂(Sʲ⁺²)` under suspension, for `k ≥ 0`; the zero group for `k < 0`. -/
+/-- The sequence `πⱼ₊₂(Sᵐ⁺³⁺ʲ) → πⱼ₊₃(Sᵐ⁺⁴⁺ʲ) → ⋯` of suspension homomorphisms, for the stem
+`k = -(m + 1)`: TauCeti's `stableStemSequence`, shifted to negative stems (TauCeti defines `k ≥ 0`
+only). It starts in degree 2, so that every term is abelian; omitting finitely many terms does not
+change the colimit. -/
+noncomputable def negStableStemSequence (m : ℕ) : CategoryTheory.Functor ℕ AddCommGrpCat.{0} :=
+  CategoryTheory.Functor.ofSequence
+    (X := fun j ↦ AddCommGrpCat.of (Additive (SpherePi (m + 3 + j) (j + 2))))
+    fun j ↦
+      haveI : NeZero (m + 3 + j) := ⟨by omega⟩
+      AddCommGrpCat.ofHom (TauCeti.sphereSuspensionHom (m + 3 + j) (j + 1)).toAdditive
+
+/-- The stable stem `π^s_k` for `k = -(m + 1) < 0`: the colimit of `negStableStemSequence m`, built
+like TauCeti's stable stems. Its vanishing is a theorem (`stableStem_subsingleton_of_neg`), from the
+connectivity of spheres, not part of the definition. -/
+noncomputable def negStableStem (m : ℕ) : AddCommGrpCat.{0} :=
+  CategoryTheory.Limits.colimit (negStableStemSequence m)
+
+/-- The colimit inclusion `πⱼ₊₂(Sᵐ⁺³⁺ʲ) → π^s_{-(m+1)}`. -/
+noncomputable def negStableStem.ι (m j : ℕ) : (negStableStemSequence m).obj j ⟶ negStableStem m :=
+  CategoryTheory.Limits.colimit.ι (negStableStemSequence m) j
+
+/-- The stable stem `π^s_k`, for every integer `k`: the colimit in `AddCommGrpCat` of the groups
+`πₖ₊ₙ(Sⁿ)` under suspension. For `k ≥ 0` it is TauCeti's `stableStem k`, for `k < 0` the colimit
+`negStableStem` of the same kind. -/
 def StableStem : ℤ → Type
   | .ofNat k => TauCeti.stableStem k
-  | .negSucc _ => Unit
+  | .negSucc m => negStableStem m
 
 noncomputable instance : (k : ℤ) → AddCommGroup (StableStem k)
   | .ofNat k => inferInstanceAs (AddCommGroup (TauCeti.stableStem k))
-  | .negSucc _ => inferInstanceAs (AddCommGroup Unit)
+  | .negSucc m => inferInstanceAs (AddCommGroup (negStableStem m))
 
 /-- `πᵢ(Sⁿ)` along an equality of degrees. -/
 noncomputable def SpherePi.castHom {n i i' : ℕ} [NeZero i] [NeZero i'] (h : i = i') :
     Additive (SpherePi n i) →+ Additive (SpherePi n i') := by
   subst h; exact AddMonoidHom.id _
+
+/-- `πᵢ(Sⁿ)` along equalities of dimension and degree. -/
+noncomputable def SpherePi.castHom₂ {n n' i i' : ℕ} [NeZero i] [NeZero i'] (hn : n = n')
+    (hi : i = i') : Additive (SpherePi n i) →+ Additive (SpherePi n' i') := by
+  subst hn hi; exact AddMonoidHom.id _
 
 /-- `π^s_k` along an equality of stems. -/
 noncomputable def StableStem.castHom {k k' : ℤ} (h : k = k') : StableStem k →+ StableStem k' := by
@@ -74,10 +102,19 @@ noncomputable def stableStemι (k j : ℕ) :
     Additive (SpherePi (j + 2) (k + j + 2)) →+ StableStem (k : ℤ) :=
   (TauCeti.stableStem.ι k j).hom
 
-/-- The stabilization `πᵢ(Sⁿ) → π^s_k` for `k = i - n`: the colimit inclusion for `n ≥ 2`, the
-suspension `π_i(S¹) → π_{i+1}(S²)` followed by it for `n = 1`. It is `0` where `k ≠ i - n`, for
-`n = 0` and for `i < n`; there the source is trivial or the map is not the stabilization. This is
-the map of the atlas map `stab_classical`. -/
+/-- The colimit inclusion `πᵢ(Sⁿ) → π^s_{i-n}` for `2 ≤ i < n`. -/
+noncomputable def negStableStemι (n i : ℕ) [NeZero i] (h : 2 ≤ i ∧ i < n) :
+    Additive (SpherePi n i) →+ StableStem ((i : ℤ) - n) :=
+  (StableStem.castHom (k := Int.negSucc (n - i - 1)) (k' := (i : ℤ) - n)
+    (by rw [Int.negSucc_eq]; omega)).comp
+    ((negStableStem.ι (n - i - 1) (i - 2)).hom.comp
+      (SpherePi.castHom₂ (n' := n - i - 1 + 3 + (i - 2)) (i' := i - 2 + 2) (by omega) (by omega)))
+
+/-- The stabilization `πᵢ(Sⁿ) → π^s_k` for `k = i - n`: for `n ≥ 2` the colimit inclusion, into
+TauCeti's stable stem for `i ≥ n` and into `negStableStem` for `2 ≤ i < n`; for `i = 1 < n` and for
+`n = 1`, one suspension (`π₁(Sⁿ) → π₂(Sⁿ⁺¹)`, `πᵢ(S¹) → πᵢ₊₁(S²)`) followed by it. It is `0` where
+`k ≠ i - n`, where it is not a stabilization, and for `n = 0`, which no statement uses. This is the
+map of the atlas map `stab_classical`. -/
 noncomputable def stabClassical : (n i : ℕ) → [NeZero i] → (k : ℤ) →
     Additive (SpherePi n i) →+ StableStem k
   | 0, _, _, _ => 0
@@ -93,6 +130,16 @@ noncomputable def stabClassical : (n i : ℕ) → [NeZero i] → (k : ℤ) →
       (StableStem.castHom (k := ((i - (j + 2) : ℕ) : ℤ)) (k' := k) (by omega)).comp
         ((stableStemι (i - (j + 2)) j).comp
         (SpherePi.castHom (n := j + 2) (by omega)))
+    else if h2 : 2 ≤ i ∧ i < j + 2 ∧ k = (i : ℤ) - (j + 2 : ℕ) then
+      (StableStem.castHom (k := (i : ℤ) - (j + 2 : ℕ)) (k' := k) h2.2.2.symm).comp
+        (negStableStemι (j + 2) i ⟨h2.1, h2.2.1⟩)
+    else if h1 : i = 1 ∧ k = (1 : ℤ) - (j + 2 : ℕ) then
+      (StableStem.castHom (k := Int.negSucc j) (k' := k)
+        (by rw [Int.negSucc_eq]; omega)).comp
+        ((negStableStem.ι j 0).hom.comp
+        ((SpherePi.castHom₂ (n := j + 2 + 1) (n' := j + 3 + 0) (i := 2) (i' := 0 + 2) rfl rfl).comp
+        ((TauCeti.sphereSuspensionHom (j + 2) 0).toAdditive.comp
+          (SpherePi.castHom (n := j + 2) (i := i) (i' := 1) h1.1))))
     else 0
 
 /-! ## Helpers for proofs -/
@@ -151,6 +198,30 @@ theorem spherePi_unit_of_lt {n i : ℕ} [NeZero i] (h : i < n) :
   have : Subsingleton (Additive (SpherePi n i)) :=
     TauCeti.subsingleton_homotopyGroup_sphere_of_lt (n := n) (by simp) (by simpa using h) _
   exact ⟨addEquivUnitOfSubsingleton _⟩
+
+/-- `π^s_k = 0` for `k < 0`: every element of the colimit comes from some `πⱼ₊₂(Sᵐ⁺³⁺ʲ)`, which is
+`0` (TauCeti: cellular approximation). -/
+theorem stableStem_subsingleton_of_neg {k : ℤ} (hk : k < 0) : Subsingleton (StableStem k) := by
+  obtain ⟨m, rfl⟩ := Int.exists_eq_neg_ofNat hk.le
+  cases m with
+  | zero => simp at hk
+  | succ m =>
+    change Subsingleton (negStableStem m)
+    have h0 : ∀ z : negStableStem m, z = 0 := by
+      intro z
+      obtain ⟨j, a, rfl⟩ :=
+        CategoryTheory.Limits.Concrete.colimit_exists_rep (negStableStemSequence m) z
+      have : Subsingleton (Additive (SpherePi (m + 3 + j) (j + 2))) :=
+        TauCeti.subsingleton_homotopyGroup_sphere_of_lt (n := m + 3 + j) (by simp)
+          (by simp; omega) _
+      have ha : a = 0 := Subsingleton.elim (α := Additive (SpherePi (m + 3 + j) (j + 2))) a 0
+      rw [ha]; exact map_zero _
+    exact ⟨fun x y => (h0 x).trans (h0 y).symm⟩
+
+/-- `π^s_k ≅ 0` for `k < 0`. -/
+theorem stableStem_unit_of_neg {k : ℤ} (hk : k < 0) : Nonempty (StableStem k ≃+ Unit) :=
+  have := stableStem_subsingleton_of_neg hk
+  ⟨addEquivUnitOfSubsingleton _⟩
 
 /-- `πₙ(Sⁿ) ≅ ℤ` for `n ≥ 2` (TauCeti: the degree). -/
 theorem spherePi_self (m : ℕ) : Nonempty (Additive (SpherePi (m + 2) (m + 2)) ≃+ ℤ) :=

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Lean: negative stable stems are colimits, their vanishing a theorem
+
+- Konrad: the adapter defined $\pi^s_k$ for $k<0$ as the zero group, so "$\pi^s_k=0$ for $k<0$" held by definition.
+  `StableStem k` for $k<0$ is now the colimit of $\pi_{k+n}(S^n)$ under suspension, built like TauCeti's stable
+  stems (`negStableStem`), and its vanishing is proved from the connectivity of spheres
+  (`stableStem_subsingleton_of_neg`); `classical_stable_vanishing` is proved with it. The stabilization
+  `stabClassical` is the colimit inclusion for $i<n$ too, no longer `0` by definition. 31 statements are proved.
+
 ## 2026-12-07 — The atlas as a benchmark for autoformalization (proposal, nothing built)
 
 - Max Völkel's idea, brought by Konrad: the atlas also as a benchmark for language models that write Lean proofs.
