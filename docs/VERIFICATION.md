@@ -3598,3 +3598,15 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   May's Princeton thesis | erratum may_1965_stem_23, reference May1965
 - 2026-12-07 | May1965, same | Remarks and Theorem 2, p. 379, 130 dpi | the facts on π_30(S,2), π_31(S,2) follow from
   unpublished results of Maunder; Theorem 2 lists generators of E_4 for p > 2, 0 < k ≤ 2(p−1)(p²+2p)−4 | reference May1965
+- 2026-12-07 | AroneMahowald1999, journal version, Invent. Math. 135 (Konrad's copy; the literature cache's
+  `pdf/local-e8ce1b87b60a0f35.pdf`, sha256 e8ce1b87b60a0f35; printed page = PDF page + 742) | Theorem 0.1 and Theorem 4.1,
+  p. 747, 110 dpi | for an odd sphere X, D_n(X) ≃ * unless n is a prime power, D_{p^k}(X) has only p-primary torsion;
+  localized at p, X → P_{p^k}(X) is a v_j-periodic equivalence for all k ≥ 0 and 0 ≤ j ≤ k; for even spheres the tower is
+  finite but "twice as long" | technique goodwillie_tower
+- 2026-12-07 | AroneMahowald1999, same | Theorem 4.1 restated, p. 778, 110 dpi | S^{2s+1} → R_k is a v_i-periodic
+  equivalence for all k ≥ 0, i ≤ k; the proof assumes p = 2, "the odd primary case is only marginally more complicated" |
+  technique goodwillie_tower
+- 2026-12-07 | AroneMahowald1999, same | Introduction, pp. 744–746, 110 dpi | only the layers at powers of p are
+  nontrivial; k + 1 layers in v_k-periodic homotopy; Serre: X → Ω^∞Σ^∞X a v_0-equivalence; Mahowald–Thompson: X → P_2(X)
+  a v_1-equivalence, P_2 the fibre of the stable James–Hopf map; P_1(X) ≃ Q(X); D_n(X) ≃ Ω^∞((C_n ∧ X^{∧n})_{hΣ_n}),
+  C_n the n-th derivative of the identity (Johnson's Δ_n) | technique goodwillie_tower, reference AroneMahowald1999

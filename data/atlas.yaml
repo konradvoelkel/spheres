@@ -766,6 +766,35 @@ vocabularies:
           by: claude-opus-5-5
           date: '2026-12-05'
           note: Written by Claude from the cited passages, read 2026-12-05 on the page images of Konrad's JSTOR scan.
+    - id: goodwillie_tower
+      label: Goodwillie tower of the identity
+      category: foundations
+      description: >-
+        Goodwillie's calculus of functors applied to the identity functor of pointed spaces: a tower of fibrations under $X$,
+        starting from $P_1(X)\simeq\Omega^\infty\Sigma^\infty X$, whose layers are infinite loop spaces. For spheres it resolves
+        unstable periodic homotopy by finitely many stable pieces.
+      references: [AroneMahowald1999]
+      summary:
+        text: >-
+          Goodwillie's calculus approximates the identity functor of pointed spaces by a tower of $P_n(X)$ under $X$, from
+          $P_1(X)\simeq\Omega^\infty\Sigma^\infty X$; its layers $D_n(X)$ are infinite loop spaces built from $X^{\wedge n}$.
+          Arone and Mahowald show that for an odd sphere localized at $p$ only the layers $D_{p^k}$ are nontrivial, and that
+          $S^{2s+1}\to P_{p^k}(S^{2s+1})$ is a $v_j$-periodic equivalence for $0\leq j\leq k$: $k+1$ infinite loop spaces
+          resolve the unstable $v_k$-periodic homotopy. For $k=0$ this is Serre's rational theorem, for $k=1$ that of
+          Mahowald and Thompson. For even spheres the tower is twice as long.
+        citations:
+          - {ref: AroneMahowald1999, locator: 'Theorem 4.1 (p. 747); restated and proved on p. 778', note: 'X → P_{p^k}(X) is a v_j-periodic equivalence for all k ≥ 0 and 0 ≤ j ≤ k, X an odd sphere localized at p; p. 778 states it for S^{2s+1} → R_k and writes the proof for p = 2'}
+          - {ref: AroneMahowald1999, locator: 'Theorem 0.1 (p. 747)', note: 'D_n(X) ≃ * unless n is a prime power; D_{p^k}(X) has only p-primary torsion'}
+          - {ref: AroneMahowald1999, locator: 'Introduction (pp. 744–746)', note: 'layers at powers of p only; Serre for v_0, Mahowald–Thompson for v_1 with P_2 the fibre of the stable James–Hopf map; D_n(X) ≃ Ω^∞((C_n ∧ X^{∧n})_{hΣ_n}) (Johnson)'}
+          - {ref: AroneMahowald1999, locator: 'Introduction, last paragraph (p. 747)', note: 'for even spheres the tower is still finite, but twice as long'}
+        verification:
+          level: citation_checked
+          by: claude-opus-5-5
+          date: '2026-12-07'
+          note: >-
+            Written by Claude from the cited passages, read 2026-12-07 on the page images of the journal version (Konrad's
+            copy, sha256 e8ce1b87b60a), pp. 744–747 and 778. Serre's and Mahowald–Thompson's theorems are as Arone and
+            Mahowald state them, not read in the originals.
   maps:
     - id: complex_unstable
       label: Complex realization
@@ -3742,6 +3771,20 @@ references:
       claiming a complete determination for $k\leq28$ and giving only bounds for $k=29,30,31$; Theorem 2 (p. 379) lists
       generators of $E_4$ at odd primes. $\pi_k(S,p)$ is the stable stem modulo elements of order prime to $p$ (p. 377).
       Stem 23 disagrees with the later literature (erratum `may_1965_stem_23`); stems 18–22 and 24–28 agree with the 2-primary parts of the atlas's cells. The values for $k=30,31$ rest, p. 379 says, on unpublished results of Maunder.
+  - id: AroneMahowald1999
+    type: article
+    authors: [Gregory Arone, Mark Mahowald]
+    title: The Goodwillie tower of the identity functor and the unstable periodic homotopy of spheres
+    year: 1999
+    venue: Inventiones Mathematicae
+    volume: '135'
+    pages: 743–788
+    doi: 10.1007/s002229900898
+    note: >-
+      Read in the journal version (Konrad's copy), on the page images of pp. 744–747 and 778. For an odd sphere localized at
+      $p$, only the layers $D_{p^k}$ of the Goodwillie tower of the identity are nontrivial (Theorem 0.1), and the tower
+      converges after finitely many stages in $v_k$-periodic homotopy (Theorem 4.1); for even spheres it is twice as long.
+      No homotopy group of a sphere is computed.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable

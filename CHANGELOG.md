@@ -161,6 +161,10 @@ From the second SEO audit's action plan (fixes 6–12).
 - May, *The cohomology of the Steenrod algebra; stable homotopy groups of spheres* (Bull. AMS 71, 1965): reference
   `May1965` and the resolved Dissent entry `may_1965_stem_23` (kind error: Theorem 1 gives the 2-primary stable 23-stem
   as Z/2 ⊕ Z/2 ⊕ Z/8 ⊕ Z/16; every later computation has Z/16 ⊕ Z/8 ⊕ Z/2).
+- Arone–Mahowald, *The Goodwillie tower of the identity functor and the unstable periodic homotopy of spheres*
+  (Invent. Math. 135, 1999): reference `AroneMahowald1999` and the new technique `goodwillie_tower` (for an odd sphere
+  at p only the layers D_{p^k} are nontrivial, and P_{p^k} captures the v_j-periodic homotopy for j ≤ k). No entry uses
+  the technique yet.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
