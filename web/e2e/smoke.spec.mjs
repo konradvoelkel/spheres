@@ -48,7 +48,7 @@ test("motivic explorer: filters drive the URL, drawer opens and closes, picker k
   expect(w.errors).toEqual([]);
 });
 
-test("console: hovering an atlas previews it, the guess button only works by hovering", async ({ page, baseURL }) => {
+test("console: hovering an atlas previews it; no wild-guess button, the guess is in the drawer of an open cell", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/classical-unstable/");
   const grid = page.locator("#grid");
@@ -61,20 +61,43 @@ test("console: hovering an atlas previews it, the guess button only works by hov
   await page.locator("p.lede").hover();
   await expect(grid).not.toHaveClass(/preview/);
   await expect(page.locator(".atlas-heading")).toHaveText("Classical, unstable");
-  await expect(grid.locator(".cell.guess")).toHaveCount(0);
-  await page.goto("/c2-unstable/");                                              // the classical tables are full now; this atlas still has open cells
-  await expect(grid.locator("caption")).toContainText("Showing groups");
-  await expect(grid.locator(".cell.guess")).toHaveCount(0);
-  const g = page.locator("nav.lcars [data-guess]");
-  await g.hover();
-  await expect(grid.locator(".cell.guess").first()).toBeVisible();                // after the 250 ms hover delay
-  expect(await grid.locator(".cell.guess").count()).toBeGreaterThan(3);
-  await expect(page.locator("#counter")).toContainText("wild guesses, not mathematics");
-  await g.click();
-  await expect(page).toHaveURL(/\/c2-unstable\/$/);                           // pressing does nothing
-  await expect(page.locator("#lc-status")).toContainText("cannot be pressed");
-  await page.locator("h1").hover();
-  await expect(grid.locator(".cell.guess")).toHaveCount(0);
+  // Konrad, 2026-12-07: the hover-only "Wild guesses" button is gone; an open cell's drawer ends with its wild guess
+  await expect(page.locator("nav.lcars [data-guess]")).toHaveCount(0);
+  await expect(page.locator("nav.lcars")).not.toContainText("Wild");
+  const drawer = page.locator("#drawer");
+  const dt = drawer.locator("dt");
+  await grid.locator('button.cell[aria-label^="i = 30, n = 2:"]').click();      // π₃₀(S²): open / unknown
+  await expect(drawer).toBeVisible();
+  await expect(drawer.locator("dt", { hasText: /^Status$/ }).locator("xpath=following-sibling::dd[1]")).toHaveText("open / unknown");
+  // after "All values here" and "Known", then the link to /open/ last
+  expect((await dt.allTextContents()).slice(-4)).toEqual(["All values here", "Known", "Wild guess", "Open problems"]);
+  const guess = drawer.locator("dt", { hasText: /^Wild guess$/ }).locator("xpath=following-sibling::dd[1]");
+  await expect(guess.locator(".open-guess .guess-val")).toContainText("Z/2");
+  await expect(guess).toContainText("⚂");
+  await expect(guess).toContainText("not mathematics: as if suspension (stabilization) were an isomorphism here");
+  // ... and links to its own row on /open/ (Konrad, 2026-12-07)
+  const openLink = drawer.locator("dt", { hasText: /^Open problems$/ }).locator("xpath=following-sibling::dd[1]//a");
+  await expect(openLink).toHaveAttribute("href", "/open/#cell-classical_unstable-2_30");
+  // a cell with a known value has none
+  await drawer.locator("[data-close]").click();
+  await grid.locator('button.cell[aria-label^="i = 3, n = 2:"]').click();       // π₃(S²) = ℤ
+  await expect(drawer.locator("dt", { hasText: /^Value$/ })).toBeVisible();
+  await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
+  await expect(drawer.locator("dt", { hasText: /^Open problems$/ })).toHaveCount(0);
+  // the row on /open/ exists, once, and is the target
+  await page.goto("/open/#cell-classical_unstable-2_30");
+  const openRow = page.locator('tr[id="cell-classical_unstable-2_30"]');
+  await expect(openRow).toHaveCount(1);
+  await expect(openRow).toBeInViewport();
+  await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
+  // a map rule's Lean statement: one "#", to its anchor on /lean/ (not /maps/#rule-…#lean)
+  await page.goto("/classical-unstable/?coef=loc#cell=27_50");
+  const lean = drawer.locator("dt", { hasText: /^Lean$/ }).locator("xpath=following-sibling::dd[1]//a");
+  const href = await lean.getAttribute("href");
+  expect(href.split("#").length).toBe(2);
+  expect(href).toMatch(/^\/lean\/#lean-/);
+  await page.goto(href);
+  await expect(page.locator(`[id="${href.split("#")[1]}"]`)).toHaveCount(1);
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
 });
@@ -698,10 +721,10 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(page.locator('#grid button.cell[aria-label^="k = 33:"]')).toHaveAttribute("aria-label", /^k = 33: \(Z\/2\)\^5;/);
   await expect(dd("Value")).toHaveText("(Z/2)5");
   await expect(dd("As printed")).toContainText("(Z/2)3⊕(Z/2)2");
-  // a wild guess says "guess" in the cell
-  await page.goto("/c2-unstable/");
-  await page.locator("nav.lcars [data-guess]").hover();
-  await expect(page.locator("#grid .cell.guess").first()).toContainText("guess");
+  // a wild guess is never in a cell of the grid, only in the drawer, marked "not mathematics"
+  await page.goto("/motivic-unstable/s/4-3/#cell=4.3_1.0");                     // π_{1,0}(S^{4,3}): open / unknown
+  await expect(page.locator("#grid .cell.guess")).toHaveCount(0);
+  await expect(dd("Wild guess")).toContainText("not mathematics:");
   expect(errors).toEqual([]);
 });
 

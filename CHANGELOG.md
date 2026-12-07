@@ -9,6 +9,15 @@
   address. 6,058 cells and 13,431 values; 17.6 MB, about 0.6 MB gzipped. Schema `/data/cells.schema.json`
   (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26).
 
+## 2026-12-07 — wild guesses in the drawer, not over the grid
+
+- Konrad: the hover-only "Wild guesses" button of the console is gone. The drawer of a cell without a known value ends,
+  after "All values here" and "Known", with a row *Wild guess*: the guess, the die ⚂ and its reason, "not
+  mathematics", in the muted look of `/open/` (SPEC §6.3). Display only: no statement, no data.
+- Konrad: a cell listed on `/open/` links from its drawer to its own row there (*Open problems*; rows have anchors
+  `#cell-<atlas>-<cell>`). The drawer's Lean link of a map rule went to `/maps/#rule-…#lean`; it now goes to the
+  statement on `/lean/`.
+
 ## 2026-12-07 — sixteen papers from the literature campaign's verifier
 
 Konrad: "Include as suggested". One commit per paper, each read on the rendered pages, logged in `docs/VERIFICATION.md`:

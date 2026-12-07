@@ -221,15 +221,15 @@ form.modform.inline { display: inline-flex; margin: 0 0 0 0.5rem; }
 fieldset.readcheck { display: grid; gap: 0.3rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
 
 /* The console: rows of rounded buttons above every explorer, a quiet nod to LCARS (Konrad, 2026-12-04: the idea,
-   then "tone it down"). Hover shows, click keeps; the wild-guess button only works by hovering. Site colours only:
+   then "tone it down"). Hover shows, click keeps. Site colours only:
    a muted hue per atlas family, solid for the selected button. */
 nav.lcars {
-  --lc-classical: #a4652c; --lc-motivic: #7a5c9c; --lc-c2: #4f6aa6; --lc-etale: #8d7350; --lc-red: #b0443a;
+  --lc-classical: #a4652c; --lc-motivic: #7a5c9c; --lc-c2: #4f6aa6; --lc-etale: #8d7350;
   display: grid; gap: 0.35rem; background: var(--panel); border: 1px solid var(--line); border-left: 0.55rem solid var(--brand);
   border-radius: 1.1rem 0.4rem 0.4rem 1.1rem; padding: 0.55rem 0.7rem; margin: 0.6rem 0 1.1rem; font-size: 0.85rem;
 }
 @media (prefers-color-scheme: dark) {
-  nav.lcars { --lc-classical: #e0a46c; --lc-motivic: #b99bdc; --lc-c2: #93aee6; --lc-etale: #cdb38d; --lc-red: #f08a80; }
+  nav.lcars { --lc-classical: #e0a46c; --lc-motivic: #b99bdc; --lc-c2: #93aee6; --lc-etale: #cdb38d; }
 }
 nav.lcars .lc-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
 nav.lcars .lc-row[hidden] { display: none; }
@@ -253,32 +253,22 @@ nav.lcars .lc:focus-visible { outline: 3px solid var(--brand); outline-offset: 2
 nav.lcars .lc[aria-current="page"], nav.lcars .lc[aria-pressed="true"] { background: var(--c, var(--brand)); border-color: var(--c, var(--brand)); color: var(--bg); font-weight: 600; }
 nav.lcars .lc[aria-current="page"] span + span, nav.lcars .lc[aria-pressed="true"] span + span { color: inherit; opacity: 0.85; }
 nav.lcars .lc:disabled { cursor: default; }
-nav.lcars .lc-guess { --c: var(--lc-red); color: var(--lc-red); background: transparent; border-style: dashed; cursor: help; align-items: center; }
-nav.lcars .lc-guess span + span { color: inherit; }
-nav.lcars .lc-guess.nope { animation: lc-nope 0.4s; }
 nav.lcars .lc-status { margin: 0; min-height: 1.2rem; padding-left: 4.5rem; color: var(--muted); font-size: 0.8rem; }
 nav.lcars .lc-legend { margin: 0; padding-left: 4.5rem; font-size: 0.8rem; }
-nav.lcars[data-mode="guess"] .lc-status { color: var(--lc-red); }
-@keyframes lc-nope { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-@media (prefers-reduced-motion: reduce) { nav.lcars .lc-guess.nope { animation: none; } }
 @media (max-width: 40rem) {
   nav.lcars .lc-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   nav.lcars .lc-cap { text-align: left; }
-  nav.lcars .lc-row .lc-guess { justify-self: start; }
   nav.lcars .lc-status { padding-left: 0; }
   nav.lcars .lc-legend { padding-left: 0; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 h2.atlas-heading { font-size: 1.4rem; margin-top: 0.4rem; }
-/* previews and guesses in the grid */
+/* previews in the grid */
 span.cell { cursor: default; }
 table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 .atlas-heading.previewing { color: var(--muted); }
 .atlas-heading.previewing + .lede { opacity: 0.35; }
 .atlas-heading .pv-tag { font-size: 0.7em; vertical-align: middle; color: var(--brand); border: 2px dashed var(--brand); border-radius: 999px; padding: 0 0.5rem; }
-.cell.guess { color: #a33d33; font-style: italic; background: repeating-linear-gradient(-45deg, rgb(176 68 58 / 0.08) 0 6px, transparent 6px 12px); }
-.cell.guess .glyph { color: #a33d33; font-style: normal; }
-@media (prefers-color-scheme: dark) { .cell.guess, .cell.guess .glyph { color: #ff8a80; } }
 .note { border-left: 3px solid var(--muted); padding-left: 0.8rem; margin: 1rem 0; }
 /* Errata (SPEC §13.14): open in the colour of open cells, resolved in the brand colour. */
 .badge.e-open { color: var(--open); } .badge.e-resolved { color: var(--brand); }
@@ -349,13 +339,14 @@ nav.lcars.subnav .lc { text-decoration: none; min-width: 0; }
 nav.lcars.subnav .lc:active { background: var(--c, var(--brand)); color: var(--bg); }
 nav.lcars.subnav .lc:active span + span { color: inherit; }
 :target { scroll-margin-top: 0.8rem; }
-/* Wild guesses on /open/: muted, with the explorer's die; never in the colours of a value. */
+/* Wild guesses on /open/ and in the drawer of an open cell: muted, with a die; never in the colours of a value. */
 .open-guess { margin: 0; color: var(--muted); font-size: 0.9em; }
 .open-guess + .open-guess { margin-top: 0.3rem; }
 .open-guess .guess-val { font-style: italic; white-space: nowrap; padding: 0 0.35rem; border: 1px dashed color-mix(in oklab, var(--muted) 60%, transparent); border-radius: 999px; }
 .open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
 @media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
 table.open-cells td:nth-child(2) { min-width: 11rem; }
+table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 12%, transparent); }
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
 @media print {
@@ -392,11 +383,10 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
 
 /* Values that read as something they are not (UX review 2026-12-06). A cell of the ℤ view with only a localized value
    (π₃₃(S⁸): the 3-primary 0): muted, its mark at full size before the value. A value that needs hypotheses on the base
-   the base shown lacks: † before the status glyph. A wild guess says "guess" in the cell itself. */
+   the base shown lacks: † before the status glyph. */
 .cell.partial { color: var(--muted); }
 .cell.partial .loc { position: static; order: -1; font-size: 0.85em; line-height: inherit; color: var(--brand); }
 .cell .glyph .hyp { color: var(--conditional); margin-right: 0.1rem; }
-.cell.guess .guess-word { position: absolute; left: 3px; bottom: 1px; font-size: 0.6rem; line-height: 1; font-style: normal; letter-spacing: 0.02em; }
 
 /* Citing and data (UX review 2026-12-06, LMFDB and Belmans): ids, "Cite this cell", the Source / Reliability /
    Completeness box under the grid. */

@@ -620,14 +620,17 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   the classical unstable explorer, with the atlas cards below.
 - **Coefficients** (Konrad, 2026-12-04): a fourth console row, *Coeff.*, between *Base* and *Show*: ℤ · ℚ · ℤ₍ₚ₎ · ∧ₚ ·
   [1/char] and the prime $p$; proved, computed and integral values as in §13.15.
-- **Wild guesses** (hover only, for fun): a button at the end of the *Show* row fills every cell
-  without a known value (empty, or `open_unknown`) with a guess while the pointer or focus is on
-  it, and cannot be pressed (a click only says so). The guess for a cell is a value another atlas
+- **Wild guesses** (for fun): the drawer of a cell without a known value (empty, or `open_unknown`)
+  on the base and level shown ends, after "All values here", "Known" and any exponent, with a row
+  *Wild guess*: the guess and its reason. The guess for a cell is a value another atlas
   has there, as if the map in between were an isomorphism: a conjecture from the literature first,
   then a link at the same base, stabilization before realization and underlying, completion and
   $C_2$ maps, real realization and fixed points last; with no link, $\mathbb{Z}/2$. Guesses are
-  computed at build time (`g` per cell and state, reasons in `why`), drawn hatched and italic with
-  ⚂ (a die; not "?", which means open), and the counter says how many and why: "not mathematics".
+  computed at build time (`g` per cell and state, reasons in `why`), drawn muted and italic in a
+  dashed outline with ⚂ (a die; not "?", which means open) and the words "not mathematics", as on
+  `/open/` (§13.22). A cell listed on `/open/` then links to its own row there (*Open problems*,
+  anchor `#cell-<atlas>-<cell id>` on the cell's first row). Until 2026-12-07 a hover-only button in the *Show* row filled the grid with
+  them; Konrad dropped it: the drawer is enough.
 
 ### 6.4 Implications and projection view
 
@@ -1430,7 +1433,7 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
   (formerly a plain list); `/dissent/`: open and resolved, by kind. Code: `subnav()` and the `sub` option of `page()` in
   `web/build.mjs`; Playwright test `subnavigation on …` (no JavaScript, every anchor lands, Enter, phone, dark).
 - **Wild guesses on `/open/`.** Each open cell without a value (`open_unknown`) shows, in its own column, the wild guess
-  the explorer's hover-only button shows there (§6.3): the same `guessFor`, the same reason, per base, bases with the
+  the explorer's drawer shows for it (§6.3): the same `guessFor`, the same reason, per base, bases with the
   same guess on one line. Muted, in a dashed outline, with the die ⚂ and the words "wild guess, not mathematics", never
   in the colours of a value; a conjectured cell has a value and gets none. The rule is unchanged: the best-ranked link
   with a value (a conjecture first, then a link at the same base, then stabilization before realizations), else ℤ/2.
@@ -1492,9 +1495,9 @@ level in the data changes.
   only where the terms know it (a resolved cell, a torsion group tensored with $\mathbb{Q}$); that
   $K^{(i)}_j(k)\otimes\mathbb{Q}$ vanishes for most $(i,j)$ is not in the data.
 - **Words.** The classical, $C_2$ and étale atlases have no sheaves: a vanishing there is "zero (a vanishing statement)",
-  not "zero sheaf". A wild guess (§6.3) carries the word "guess" in its cell, beside the die.
+  not "zero sheaf".
 - **Code.** `tidy` in `scripts/atlas/terms.py`; `finish`, `display_form`, `link_value` in `scripts/build_browser_data.py`;
-  `shownExtras` and `REQ` in `web/build.mjs`; `cellButton`, `openDrawer`, `linkItem`, `guessCell` in `web/assets/app.js`.
+  `shownExtras` and `REQ` in `web/build.mjs`; `cellButton`, `openDrawer`, `linkItem` in `web/assets/app.js`.
   Tests: `tests/test_terms.py` (tidy), `tests/test_display_values.py`, Playwright "values read as what they are".
 
 ### 13.25 Citing, and Source / Reliability / Completeness (UX review 2026-12-06; implemented the same day)

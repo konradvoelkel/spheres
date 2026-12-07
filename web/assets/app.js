@@ -171,7 +171,7 @@ function initGrid(D, P) {
     return u.pathname + u.search + u.hash;
   }
 
-  // ---- the console: hover shows, click keeps (atlas buttons are links; the guess button cannot be pressed) ----
+  // ---- the console: hover shows, click keeps (atlas buttons are links) ----
   function setupConsole() {
     if (!lc) return;
     lc.querySelectorAll("[data-js]").forEach((n) => { n.hidden = false; });
@@ -225,17 +225,6 @@ function initGrid(D, P) {
       st = readForm();
       update();
     });
-    const g = lc.querySelector("[data-guess]");
-    if (g) {
-      hoverable(g, () => { lc.dataset.mode = "guess"; render(st, { guess: true }); });
-      g.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        g.classList.remove("nope");
-        void g.offsetWidth;                      // restart the animation
-        g.classList.add("nope");
-        say("This button cannot be pressed. Hover over it.");
-      });
-    }
 
     function previewAtlas(id) {
       const p = P.atlases[id];
@@ -301,7 +290,7 @@ function initGrid(D, P) {
     }
   }
 
-  function render(s = st, opts = {}) {
+  function render(s = st) {
     const { xs, ys, at } = layout(D.cells, s.axes, D.ranges);
     const [xn, yn] = D.modes[s.axes];
     const [xl, yl] = D.modeLabels[s.axes];
@@ -315,8 +304,6 @@ function initGrid(D, P) {
     const co = s.coef === "Z" ? "" : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
     cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}. `, conv, ".");
     table.append(cap);
-    const key = s.level + "|" + s.base;
-    const guessed = new Map();
     const [sx, sy] = sel ? sel.xy[s.axes] : [];
     const head = table.createTHead().insertRow();
     const corner = document.createElement("th");
@@ -344,12 +331,6 @@ function initGrid(D, P) {
         if (!c) { td.className = "empty"; continue; }
         if (c === sel) td.classList.add("selected");
         const { full, v, filled } = cellShows(c, s, D.fill);
-        const gu = opts.guess && c.g && c.g[key];
-        if (gu && ((!v && !filled) || v?.st === "open_unknown")) {
-          td.append(guessCell(c, gu));
-          guessed.set(gu[1], (guessed.get(gu[1]) || 0) + 1);
-          continue;
-        }
         if (filled) {
           td.append(filledButton(c, filled, s));
           continue;
@@ -362,39 +343,12 @@ function initGrid(D, P) {
         td.append(cellButton(c, v, s));
       }
     }
-    if (opts.guess) {
-      const total = [...guessed.values()].reduce((x, y) => x + y, 0);
-      counter.textContent = total
-        ? `⚂ ${total} wild guesses, not mathematics: ` + [...guessed].map(([w, n]) => `${n} ${D.why[w]}`).join("; ") + "."
-        : "Nothing to guess here: every cell shown has a value.";
-      lcStatus.textContent = total ? `Guessing ${total} cells.` : "Nothing to guess here.";
-      return;
-    }
     const n = counts(D.cells, D.items, s);
     const techs = [...st.techs];
     counter.textContent = techs.length
       ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${techs.join(" or ")}` +
         (st.hl === "primary" ? " as a primary technique." : ".")
       : `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
-  }
-
-  function guessCell(c, gu) {
-    const sp = document.createElement("span");
-    sp.className = "cell guess";
-    sp.innerHTML = D.html[gu[0]];
-    const gl = document.createElement("span");
-    gl.className = "glyph";
-    gl.setAttribute("aria-hidden", "true");
-    gl.textContent = "⚂";      // a die: not "?", which means open / unknown
-    // the word in the cell itself, so that a screenshot cannot pass for a value (UX review 2026-12-06)
-    const w = document.createElement("span");
-    w.className = "guess-word";
-    w.setAttribute("aria-hidden", "true");
-    w.textContent = "guess";
-    sp.append(gl, w);
-    sp.setAttribute("aria-label", `${c.coords}: wild guess, ${D.why[gu[1]]}`);
-    sp.setAttribute("role", "img");
-    return sp;
   }
 
   /** The hypotheses on the base an item needs and the base shown lacks (π_{6,4}(S^{3,2}) = ℤ/3 needs char ≠ 2 and k
@@ -618,7 +572,10 @@ function initGrid(D, P) {
       row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
-      if (item.ln && item.url) row("Lean", `<a href="${item.url}#lean">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
+      // An item page has its statements under #lean; a map rule's url is already an anchor on /maps/, and its statement
+      // sits on /lean/ (leanAnchor in web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07).
+      const leanUrl = item.url?.includes("#") ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : `${item.url}#lean`;
+      if (item.ln && item.url) row("Lean", `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);
@@ -635,6 +592,26 @@ function initGrid(D, P) {
     // Constraints without a value (exponent rules, SPEC §2.4.1), for the base shown.
     for (const [rid, text, status, bases] of c.x || []) {
       if (bases.includes(st.base)) row("Exponent", `${text} (${D.items[rid]?.title || rid}; ${STATUS_LABEL[status]})`);
+    }
+    // The wild guess of a cell without a known value (empty, or open_unknown) on the base and level shown, last, after
+    // everything that is known (Konrad, 2026-12-07: in the drawer instead of a hover-only button over the grid). Muted,
+    // with the die ⚂ and the words "not mathematics", never in the colours of a value (as on /open/).
+    const gu = c.g?.[`${st.level}|${st.base}`];
+    if (gu && !filled && (!v || v.st === "open_unknown")) {
+      const wg = el("p", "open-guess");
+      const gv = el("span", "guess-val");
+      gv.innerHTML = D.html[gu[0]];
+      const die = el("span", "glyph", "⚂");      // a die: not "?", which means open / unknown
+      die.setAttribute("aria-hidden", "true");
+      gv.append(die);
+      wg.append(gv, " ", el("span", "legend", `not mathematics: ${D.why[gu[1]]}`));
+      row("Wild guess", wg);
+    }
+    // An open cell links to its own row on /open/ (Konrad, 2026-12-07), where its guess and the other atlases stand too.
+    if (c.op) {
+      const a = el("a", null, "this cell among the open cells →");
+      a.href = `/open/#cell-${D.atlas}-${c.id}`;
+      row("Open problems", a);
     }
     body.append(dl);
     if (WRITE) {

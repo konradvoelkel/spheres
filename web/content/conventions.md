@@ -104,5 +104,4 @@ A cell whose only value is localized differently shows nothing in that view. Rat
 | ⚠ (top left) | a proved value differs from the one the atlas computes |
 | · | nothing here, but a map from another atlas lands on this cell |
 | hatched | nothing catalogued (click for details) |
-| ⚂, "guess" | a wild guess, shown only while the pointer is on its button: a value another atlas has there, as if the map were an isomorphism; not mathematics |
 | frame | the selected cell; the atlas buttons open the corresponding cell |
