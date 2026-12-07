@@ -211,7 +211,7 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   const entry = await (await request.get("/motivic-unstable/e/pi_1_0_of_s_2_1/")).text();
   const crumbs = ld(entry)[0]["@graph"].find((x) => x["@type"] === "BreadcrumbList");
   expect(crumbs.itemListElement.map((x) => x.name)).toEqual(["Atlases", "Motivic unstable homotopy groups of spheres", "The 𝔸¹-fundamental sheaf of ℙ¹"]);
-  expect(await (await request.get("/c2-unstable/s/2-2/")).text()).toContain("<title>Homotopy groups of S^{2σ}, C₂-equivariant unstable");
+  expect(await (await request.get("/c2-unstable/s/2-2/")).text()).toContain("<title>Homotopy groups of S^(2σ), C₂-equivariant unstable");
   // a paged atlas's landing page is its own canonical and in the sitemap (SEO audit 2026-12-07)
   for (const a of ["/motivic-unstable/", "/c2-unstable/"]) expect(canon(await (await request.get(a)).text())).toBe(a);
   const xml = readFileSync("dist/sitemap.xml", "utf8");
@@ -245,7 +245,7 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   expect(html).toMatch(/<meta name="description" content="Homotopy groups of the 10-sphere: π₁₀\(S¹⁰\) = ℤ, π₁₁\(S¹⁰\) = ℤ\/2, /);
   expect(xml).toContain("/classical-unstable/s/10/</loc>");
   await page.goto("/classical-unstable/s/10/");
-  await expect(page).toHaveTitle(/^π_\{10\+k\}\(S¹⁰\): homotopy groups of the 10-sphere/);
+  await expect(page).toHaveTitle(/^π₁₀₊ₖ\(S¹⁰\): homotopy groups of the 10-sphere/);
   await expect(page.locator("h1")).toContainText("Homotopy groups of the 10-sphere");
   const row = page.locator("tr#pi-17");
   await expect(row).toContainText("π17(S10)");
@@ -358,6 +358,21 @@ test("titles and descriptions: the value first, the searched words, no echo of t
   expect(metaOf(await (await request.get("/classical-unstable/t/oda_stems_25_31/")).text()).title).toContain("table");
   const one = metaOf(await (await request.get("/c2-stable/f/heller_ormsby_rational_c2_zero/")).text());
   expect(one.description).toContain("the value of one cell");
+  // second pass (SEO audit 2026-12-07): the searched words in the home title, no TeX braces in titles, sibling pages
+  // with descriptions of their own, techniques described in whole sentences with their formulas
+  expect(metaOf(await (await request.get("/")).text()).title).toBe("Homotopy groups of spheres: tables in 8 atlases · Atlas of Spheres");
+  expect(metaOf(await (await request.get("/classical-unstable/s/17/")).text()).title).toMatch(/^π₁₇₊ₖ\(S¹⁷\): /);
+  expect(metaOf(await (await request.get("/motivic-unstable/f/afw_nu_kernel/")).text()).title).toMatch(/^Kᴹₙ₊₂\/24 inside /);
+  const [zp, z] = await Promise.all(["rondigs_z_p_first_stem", "rondigs_spec_z_first_stem"].map(async (id) => metaOf(await (await request.get(`/motivic-stable/f/${id}/`)).text()).description));
+  expect(zp).not.toBe(z);
+  expect(zp).toContain("Spec ℤ₍ₚ₎");
+  const hopf = metaOf(await (await request.get("/techniques/hopf_fiber_sequences/")).text()).description;
+  expect(hopf).toContain("η: 𝔸²∖0→ℙ¹ is a 𝔾ₘ-torsor");
+  for (const t of readdirSync("dist/techniques").filter((d) => !d.includes("."))) {
+    const { title, description } = metaOf(readFileSync(`dist/techniques/${t}/index.html`, "utf8"));
+    expect(description, t).toMatch(/[.)]$/);
+    expect(`${title} ${description}`, t).not.toMatch(/[{}\\]/);
+  }
   // every item page: a description of at most 160 characters that does not start with the title, has no TeX brace,
   // and ends with a whole sentence, not "…"
   const locs = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => /\/[eftr]\/[^/]+\/$/.test(p));

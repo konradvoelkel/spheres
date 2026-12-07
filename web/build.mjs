@@ -131,8 +131,17 @@ const UNI = [
   // whole commands first, so that \beta and \zeta are not read as \b + η (UX review 2026-12-06: "ℓ-completion … is -ℤℓ"
   // had lost its ⊗)
   ...[["otimes", "⊗"], ["oplus", "⊕"], ["times", "×"], ["to", "→"], ["infty", "∞"], ["cong", "≅"], ["simeq", "≃"], ["zeta", "ζ"],
-    ["theta", "θ"], ["beta", "β"], ["rho", "ρ"], ["alpha", "α"], ["gamma", "γ"], ["mu", "μ"], ["Sigma", "Σ"], ["Omega", "Ω"], ["Phi", "Φ"]]
+    ["theta", "θ"], ["beta", "β"], ["rho", "ρ"], ["alpha", "α"], ["gamma", "γ"], ["mu", "μ"], ["Sigma", "Σ"], ["Omega", "Ω"], ["Phi", "Φ"],
+    // (SEO audit 2026-12-07: "ν∈π₃,₂𝟙" had become "νπ₃,₂𝟙", "ψᵏ" "ᵏ", "M²→⋯" "M²→")
+    ["in", "∈"], ["psi", "ψ"], ["phi", "ϕ"], ["varphi", "φ"], ["lambda", "λ"], ["delta", "δ"], ["epsilon", "ϵ"], ["varepsilon", "ε"],
+    ["omega", "ω"], ["chi", "χ"], ["xi", "ξ"], ["kappa", "κ"], ["Gamma", "Γ"], ["Delta", "Δ"], ["Lambda", "Λ"], ["Pi", "Π"], ["Psi", "Ψ"],
+    ["cdots", "⋯"], ["ldots", "…"], ["dots", "…"], ["cdot", "⋅"], ["circ", "∘"], ["partial", "∂"], ["ast", "∗"], ["pm", "±"],
+    ["subseteq", "⊆"], ["subset", "⊂"], ["setminus", "∖"], ["vee", "∨"], ["approx", "≈"], ["sim", "∼"], ["ne", "≠"], ["mid", "∣"],
+    ["twoheadrightarrow", "↠"], ["hookrightarrow", "↪"], ["rightarrow", "→"], ["leftarrow", "←"], ["mapsto", "↦"], ["emptyset", "∅"]]
     .map(([c, u]) => [new RegExp(`\\\\${c}(?![a-zA-Z])\\s*`, "g"), u]),
+  // the macros of katex-macros.json (SEO audit 2026-12-07: "$\KM_{n+2}/24$ inside …" lost its K, "a $\Gm$-torsor" its 𝔾ₘ)
+  ...[["KMW", "Kᴹᵂ"], ["KM", "Kᴹ"], ["GWsh", "GW"], ["GW", "GW"], ["W", "W"], ["Gm", "𝔾ₘ"]].map(([c, u]) => [new RegExp(`\\\\${c}(?![a-zA-Z])`, "g"), u]),
+  [/\\colon\s*/g, ": "],
   [/\\mathbb\{A\}/g, "𝔸"], [/\\mathbb\{P\}/g, "ℙ"], [/\\mathbb\{G\}/g, "𝔾"], [/\\mathbb\{C\}/g, "ℂ"],
   [/\\mathbb\{R\}/g, "ℝ"], [/\\mathbb\{Z\}/g, "ℤ"], [/\\mathbb\{F\}/g, "𝔽"], [/\\smallsetminus\s*/g, "∖"], [/\\wedge\s*/g, "∧"],
   [/\\geq\s*/g, "≥"], [/\\leq?(?![a-zA-Z])\s*/g, "≤"], [/\\neq\s*/g, "≠"], [/\\frac\s*(?:\{([^{}]*)\}|(\w))\s*(?:\{([^{}]*)\}|(\w))/g, "$1$2/$3$4"],
@@ -158,11 +167,12 @@ function metaText(md) {
   s = s.replace(/\\[a-zA-Z]+/g, "").replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => ([...x.trim()].length > 1 ? `${op}\u0001${x.trim()}\u0002` : op + x.trim()));
   return s.replace(/[{}]/g, "").replace(/\u0001/g, "{").replace(/\u0002/g, "}").replace(/\s+/g, " ").trim();
 }
-/** For meta descriptions, after metaText: no braces in a search snippet (SEO audit 2026-12-07, 197 had them). A group
- *  index goes to Unicode where each of its characters has one (π₃,₂, S²,¹), else into parentheses (S^(n+σ)). */
+/** For titles and meta descriptions, after metaText: no braces in a search result (SEO audit 2026-12-07, 197 had them).
+ *  A group index goes to Unicode where each of its characters has one (π₃,₂, S²,¹, π₁₇₊ₖ; a smash power ∧ stays on the
+ *  line: 𝔾_m∧³), else into parentheses (S^(n+σ)). */
 const descText = (s) => s.replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => {
   const t = op === "_" ? SUB : SUP;
-  return [...x].every((ch) => t[ch] || ch === ",") ? [...x].map((ch) => t[ch] || ch).join("") : `${op}(${x})`;
+  return [...x].every((ch) => t[ch] || ch === "," || ch === "∧") ? [...x].map((ch) => t[ch] || ch).join("") : `${op}(${x})`;
 }).replace(/[{}]/g, "");
 /** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
 const atlasWords = (aid) => metaText(atlases[aid].label).replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
@@ -476,7 +486,7 @@ const KATEX_PRELOAD = (body) => (/class="katex[ "]/.test(body) ? ["KaTeX_Main-Re
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c")}</script>\n`;
 /** BreadcrumbList for a trail of [name, path] pairs; the last one is the page itself. */
 const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, path], i) =>
-  ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: ORIGIN + path } : {}) })) });
+  ({ "@type": "ListItem", position: i + 1, name: descText(name), ...(path ? { item: ORIGIN + path } : {}) })) });
 /**
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap.
@@ -517,6 +527,7 @@ function defaultTrail(path, title) {
 }
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
+  title = descText(title);
   description = descText(description);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
@@ -1361,24 +1372,48 @@ function sourceFit(it, room) {
   return tries.find((x) => x.length <= room) || who;
 }
 const STATUS_WORD = { proved: "Proved", announced: "Announced (no proof published)", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
-/** Title, description, lastmod and schema.org of an item page. `lead`: what the item gives, without its title
- *  (SEO audit 2026-12-07: 97 descriptions repeated the title, 207 were cut inside their source). */
-function itemMeta(it, kind, lead) {
-  const title = seoTitle(it, kind);
-  const head = `${BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status]}: ${lead}.`;
-  const src = sourceFit(it, 160 - head.length - " Source: .".length);
-  let description = src ? `${head} Source: ${src}.` : head;
+/** The kind of an item in words, and what it gives, without its title: the start of its page's description. */
+const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", table: "table", rule: "rule" };
+const itemLead = (it, k) => (k === "entry" ? valueStmt(it, overBase(it)) || lcFirst(stemWords(metaText(it.title)))
+  : k === "family" ? `${it.value.bounds ? "bounds on" : it.cells.length === 1 ? "the value of" : "the values of"} ${it.cells.length === 1 ? "one cell" : `${fmtN(it.cells.length)} cells`}`
+  : k === "table" ? `${fmtN(it.cells.length)} published values, laid out as in the source`
+  : `${it.exponent ? "bounds the exponent of" : "determines"} ${plural(it.cell_count, "cell")}`);
+/** An item page's description: status, what it gives, its source, then what fits. `distinct`: the item's title after
+ *  the status, for items whose description would otherwise be another's (SEO audit 2026-12-07: 11 were shared by
+ *  sibling pages, such as the Röndigs results over Spec ℤ and over ℤ₍ₚ₎). */
+function itemDesc(it, k, distinct = false) {
+  const kind = KIND_WORDS_OF[k], lead = itemLead(it, k);
+  const status = BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status];
+  const named = lcFirst(stemWords(itemTitle(it)));
+  // the first head that leaves room for the source
+  const heads = distinct ? [`${status}: ${named}; ${lead}.`, `${status}: ${named}.`] : [`${status}: ${lead}.`];
+  const withSrc = (head) => { const src = sourceFit(it, 160 - head.length - " Source: .".length); return src ? `${head} Source: ${src}.` : head; };
+  let description = heads.map(withSrc).find((d) => d.length <= 160) || heads.at(-1);
   for (const more of [` ${cap(kind === "entry" ? "an entry" : `a ${kind}`)} of the ${atlasWords(it.atlas)} atlas.`, " With BibTeX and the links to the other atlases."])
     if (description.length + more.length <= 160) description += more;
-  description = clip(description, 160);
+  return clip(description, 160);
+}
+const ITEM_KINDS = [["entry", B.entries], ["family", B.families], ["table", B.tables], ["rule", B.rules]];
+const DISTINCT_DESC = new Set();
+{
+  const byDesc = new Map();
+  for (const [k, xs] of ITEM_KINDS) for (const it of xs) { const d = descText(itemDesc(it, k)); byDesc.set(d, [...(byDesc.get(d) || []), it.id]); }
+  for (const ids of byDesc.values()) if (ids.length > 1) ids.forEach((id) => DISTINCT_DESC.add(id));
+}
+/** Title, description, lastmod and schema.org of an item page (SEO audit 2026-12-07: 97 descriptions repeated the
+ *  title, 207 were cut inside their source). */
+function itemMeta(it, k) {
+  const kind = KIND_WORDS_OF[k];
+  const title = seoTitle(it, kind);
+  const description = itemDesc(it, k, DISTINCT_DESC.has(it.id));
   const path = itemUrl(it.id), date = itemDate(it);
   const cites = (it.citations || []).filter((c) => refs[c.ref]);
   const works = [...new Map(cites.map((c) => [c.ref, refs[c.ref]])).values()];
   // where the claim first appeared: the citation marked original, else the oldest work cited
   const first = refs[cites.find((c) => c.role === "original")?.ref] || [...works].sort((x, y) => x.year - y.year)[0];
-  const claim = { "@type": "Claim", name: metaText(it.title), text: ldText(it.statement || it.title),
+  const claim = { "@type": "Claim", name: descText(metaText(it.title)), text: ldText(it.statement || it.title),
     ...(first ? { firstAppearance: workLd(first) } : {}), ...(works.length ? { appearance: works.map(workLd) } : {}) };
-  const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: title, description: descText(description),
+  const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: descText(title), description: descText(description),
     inLanguage: "en", isPartOf: { "@id": `${ORIGIN}/#website` }, dateModified: date, mainEntity: claim };
   return { title, lastmod: date, description,
     ld: { "@graph": [webPage, breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
@@ -1557,7 +1592,7 @@ ${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
 ${linksHtml(e.links, e.id)}
 <h2 id="lean">Lean</h2>${leanBox}
 ${citeBox(e)}`;
-  page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry", valueStmt(e, overBase(e)) || lcFirst(stemWords(metaText(e.title)))), body, script: true });
+  page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry"), body, script: true });
 }
 
 for (const f of B.families) {
@@ -1578,7 +1613,7 @@ ${actions(f, false)}
       `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(f.id)}
 ${citeBox(f)}`;
-  page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${f.value.bounds ? "bounds on" : f.cells.length === 1 ? "the value of" : "the values of"} ${f.cells.length === 1 ? "one cell" : `${fmtN(f.cells.length)} cells`}`), body, script: true });
+  page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "family"), body, script: true });
 }
 
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
@@ -1624,7 +1659,7 @@ ${matrix ? `<h2 id="values">Values</h2>${matrix}` : ""}
     `<tr id="cell-${cellId(c.target, c.source, atlases[t.atlas])}"><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
-  page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${fmtN(t.cells.length)} published values, laid out as in the source`), body, script: true });
+  page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table"), body, script: true });
 }
 
 /** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
@@ -1652,7 +1687,7 @@ ${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
 <h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
-  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${r.exponent ? "bounds the exponent of" : "determines"} ${plural(r.cell_count, "cell")}`), body, script: true });
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule"), body, script: true });
 }
 
 // ---------- group pages (written here, after the item pages they link; addresses above, before the explorer) ----------
@@ -1916,7 +1951,8 @@ const DATASET_PUBLISHED = "2026-12-06";
 const NEW_HERE = `<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
 `;
 page("/", {
-  title: `${SITE}: homotopy groups of spheres, with sources`, fullTitle: true, description: HOME_DESC,
+  // the searched words first (SEO audit 2026-12-07)
+  title: `Homotopy groups of spheres: tables in ${ATLAS_ORDER.length} atlases`, description: HOME_DESC,
   script: true,
   // The atlas as a dataset (CC BY 4.0, atlas.json); schema.org Dataset, as Google Dataset Search reads it.
   ld: { "@graph": [
@@ -2182,11 +2218,31 @@ page("/techniques/", {
     return ts.length ? `<h2>${esc(cat.label)}</h2><ul>${ts.map((t) => { const u = usesOf(t.id); return `<li><a href="/techniques/${t.id}/">${esc(t.label)}</a>: ${u.length} result${u.length === 1 ? "" : "s"} (${u.filter(([, it]) => it.tp.includes(t.id)).length} primary)</li>`; }).join("")}</ul>` : "";
   }).join(""),
 });
+/** As many whole sentences as fit in `max` characters ("" if the first does not). */
+const sentencesFit = (text, max) => {
+  let out = "";
+  for (const x of text.split(/(?<=[.!?])\s+(?=[\p{Lu}\d])/u)) {
+    const next = out ? `${out} ${x}` : x;
+    if (next.length > max) break;
+    out = next;
+  }
+  return out;
+};
+/** A technique's description: whole sentences of its summary, else of its one-line description, else what the page
+ *  holds (SEO audit 2026-12-07: 28 were cut off with "…", one inside a formula; a sentence cut at a comma can say
+ *  something else than the whole, so none is cut). */
+function techDesc(t, n) {
+  // not plainLabel: a script without a Unicode form keeps its ^ (Ω^VΣ^VY, not ΩVΣVY)
+  const txt = (md) => metaText(md).replace(/([_^])([^\s{}\\])/g, (m, op, ch) => (op === "_" ? SUB : SUP)[ch] ?? m);
+  const sum = t.summary ? txt(t.summary.text) : "", one = t.description ? txt(t.description).replace(/([^.])$/, "$1.") : "";
+  for (const d of [sentencesFit(sum, 160), sentencesFit(one, 160)]) if (d.length >= 50) return d;
+  return `How the ${SITE} uses ${t.label}: the method in brief, its sources${n ? `, and the ${n === 1 ? "result that uses" : `${n} results that use`} it` : ""}.`;
+}
 for (const t of V.techniques) {
   const u = usesOf(t.id);
   page(`/techniques/${t.id}/`, {
     title: t.label,
-    description: t.summary ? clip(plainLabel(t.summary.text), 155) : `${t.label}: where this technique is used in the ${SITE}.`,
+    description: techDesc(t, u.length),
     body: `<p class="legend"><a href="/techniques/">Techniques</a> › ${esc(V.technique_categories.find((c) => c.id === t.category).label)}</p><h1>${esc(t.label)}</h1>` +
       `${t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : ""}` +
       (t.summary ? `<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2><p>${inline(t.summary.text, t.id)}</p>` +
@@ -2596,7 +2652,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 }
 // Search: every indexable page has a title of its own and a description of a useful length; canonicals point to
 // pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.
-const seen = new Map();
+const seen = new Map(), seenDesc = new Map();
 const indexable = new Set();
 for (const [p, m] of pageMeta) {
   if (p === "/404/") continue;
@@ -2605,7 +2661,8 @@ for (const [p, m] of pageMeta) {
   // table, or states a value (π₆₁ˢ = 0).
   const own = m.title.replace(` · ${SITE}`, "");
   if (m.description === own || m.description.startsWith(own)) problems.push(`${p}: description repeats the title`);
-  if (/[{}]/.test(m.description)) problems.push(`${p}: description has a brace: ${m.description}`);
+  if (/[{}\\]/.test(m.description)) problems.push(`${p}: description has a brace or backslash: ${m.description}`);
+  if (/[{}\\]/.test(m.title)) problems.push(`${p}: title has a brace or backslash: ${m.title}`);
   if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);
   const [top, kindDir] = p.split("/").slice(1);
   if (atlasesByPath[top] && (p === `/${top}/` || ["e", "f", "r", "t", "s"].includes(kindDir)) && !(/homotopy groups?\b|\btables?\b/i.test(own) || /^π[^:]* = /.test(own)))
@@ -2614,6 +2671,8 @@ for (const [p, m] of pageMeta) {
   if (m.noindex || m.canonical !== p) continue;
   if (seen.has(m.title)) problems.push(`${p}: title "${m.title}" also on ${seen.get(m.title)}`);
   seen.set(m.title, p);
+  if (seenDesc.has(m.description)) problems.push(`${p}: description also on ${seenDesc.get(m.description)}`);
+  seenDesc.set(m.description, p);
   indexable.add(p);
   if (m.description.length < 50 || m.description.length > 170) problems.push(`${p}: description has ${m.description.length} characters, not 50–170`);
 }
