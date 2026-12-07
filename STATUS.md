@@ -16,10 +16,10 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 20 |
 | Maps | 16 |
 | Map rules | 34 |
-| References | 164 (3 not yet seen) |
+| References | 166 (3 not yet seen) |
 | Techniques | 28 |
 | Notes | 40 (interpretation 17, numerology 13, beyond 10) |
-| Problems | 18 (proved 8, partly 6, open 3, refuted 1) |
+| Problems | 19 (proved 8, partly 6, open 4, refuted 1) |
 | Errata | 21 (resolved 15, open 6) |
 | Efforts | 114 (formalization 92, tool 22; 41 partly unconfirmed) |
 | Formalization targets | 18 |
@@ -36,7 +36,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Map rules | 34 | 0 | 0 |
 | Maps | 14 | 0 | 2 |
 | Notes | 38 | 0 | 2 |
-| Problems | 18 | 0 | 0 |
+| Problems | 19 | 0 | 0 |
 | Errata | 21 | 0 | 0 |
 <!-- status-numbers:end -->
 

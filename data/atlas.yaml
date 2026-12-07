@@ -3159,6 +3159,26 @@ references:
     note: >-
       Read as arXiv 2410.16757v1 (22 Oct 2024). Works in the category $\mathrm{MS}_S$ of non-$\mathbb{A}^1$-invariant motivic
       spectra over a derived scheme (Annala–Hoyois–Iwasa); no cell of the atlas takes a value from it.
+  - id: LiShiWangXu2017
+    type: preprint
+    authors: [Guchuan Li, XiaoLin Danny Shi, Guozhen Wang, Zhouli Xu]
+    title: Hurewicz images of real bordism theory and real Johnson–Wilson theories
+    year: 2017
+    arxiv: '1707.03438'
+    note: >-
+      Read as arXiv v2 (31 Oct 2018); page numbers are those of that version. A journal version was not checked. The
+      main theorem (Theorem 1.2) detects the Hopf, Kervaire and $\bar\kappa$ families in the $C_2$-fixed points of Real
+      bordism; Conjecture 1.7 (p. 5) states Minami's New Doomsday Conjecture.
+  - id: BurklundXu2023
+    type: preprint
+    authors: [Robert Burklund, Zhouli Xu]
+    title: The Adams differentials on the classes $h_j^3$
+    year: 2023
+    arxiv: '2302.11869'
+    note: >-
+      Read as arXiv v3 (9 Nov 2024); page numbers are those of that version. A journal version was not checked. Theorem
+      1.11: $d_4(h_j^3)=h_0^3g_{j-2}\neq0$ for $j\geq6$ (Mahowald's conjecture, in Lin's refined form); Theorem 1.15:
+      $h_6^2$ survives to $E_9$; Conjecture 1.20 and Remark 1.21 (p. 4): Minami's New Doomsday Conjecture and its status.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -15564,6 +15584,35 @@ problems:
         Hoyois 2024 (arXiv 2410.16757v1), p. 10 read. Later literature not searched: `open` is the state the source gives.
         The atlas has no base $\mathbb{Z}/4$ and no non-$\mathbb{A}^1$-invariant atlas; the problem is filed under the motivic
         stable atlas, whose involution $\langle-1\rangle$ it lifts.
+    added: '2026-12-06'
+  - id: minami_new_doomsday_conjecture
+    title: Minami's New Doomsday Conjecture
+    status: open
+    statement: >-
+      The algebraic Steenrod operation $\mathrm{Sq}^0$ on the $E_2$-page $\operatorname{Ext}_{\mathcal{A}}(\mathbb{F}_2,\mathbb{F}_2)$
+      of the classical Adams spectral sequence turns a class $x$ into a family $x,\mathrm{Sq}^0x,(\mathrm{Sq}^0)^2x,\dots$;
+      examples are $\{h_j\}$, $\{h_j^2\}$, $\{h_j^3\}$ and $\{g_k\}$. Minami conjectured in 1995 that in every such family
+      only finitely many classes survive to $E_\infty$, that is, detect elements of the 2-primary stable stems. It
+      replaced the Doomsday Conjecture (finitely many permanent cycles in each Adams filtration), which Mahowald's
+      $\eta_j$ had refuted on the 2-line. The new conjecture holds on the 1-line (Hopf invariant one) and on the 2-line,
+      where the Kervaire classes $h_j^2$ were the last case; on the 3-line the family $h_j^3$ is settled. On the 3-line
+      and above it is open.
+    history:
+      - {date: 1977, event: 'the original Doomsday Conjecture refuted: infinitely many permanent cycles on the 2-line', ref: LiShiWangXu2017, locator: 'Introduction, before Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Mahowald 1977 (entry Mahowald1977: η_i detected by h_1h_i)'}
+      - {date: 1995, event: 'stated by Minami', ref: LiShiWangXu2017, locator: 'Conjecture 1.7 (v2, p. 5)', second_hand: true, note: 'Minami, The Adams spectral sequence and the triple transfer (1995), not read; also Burklund–Xu, Conjecture 1.20 (v3, p. 4)'}
+      - {date: 2009, event: 'the family h_j²: no survivor for j ≥ 7', ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 (v4, p. 2)'}
+      - {date: 2023, event: 'true on the 1-line (Adams) and the 2-line (Hill–Hopkins–Ravenel the last case); the family h_j³: d_4(h_j³) = h_0³g_{j−2} ≠ 0 for j ≥ 6', ref: BurklundXu2023, locator: 'Theorem 1.11 (v3, p. 3); the paragraph after Conjecture 1.20 (p. 4)'}
+      - {date: 2023, event: 'still open on the 3-line and above; on the 3-line only the families {h_j²h_{j+k+1} + h_{j+1}h_{j+k}²}, k ≥ 2, remain', ref: BurklundXu2023, locator: 'Remark 1.21 (v3, p. 4)'}
+    about: [atlas: classical_stable]
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Li–Shi–Wang–Xu p. 5 (arXiv 1707.03438v2), Burklund–Xu pp. 3–4 (arXiv 2302.11869v3) and Hill–Hopkins–Ravenel p. 2
+        (arXiv 0908.3724v4) read on the rendered pages. Minami's paper and Mahowald's refutation of the original
+        conjecture are second hand (Li–Shi–Wang–Xu); that the 1- and 2-lines are settled is Burklund–Xu's statement, the
+        originals for the 2-line families other than $h_j^2$ were not read.
     added: '2026-12-06'
 errata:
   - id: aww_conjecture_5_2_10_subscript

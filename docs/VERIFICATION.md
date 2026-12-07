@@ -3094,3 +3094,17 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 
 - 2026-12-06 | HillHopkinsRavenel2016, arXiv:0908.3724v4 | Theorem 1.1 and the paragraph after it, p. 2 (rendered page) |
   "the Kervaire invariant elements θ_j do not exist for j ≥ 7"; "possibly 126" | kervaire_invariant_problem (history step)
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Li–Shi–Wang–Xu, Conjecture 1.7; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | LiShiWangXu2017, arXiv:1707.03438v2 | Conjecture 1.7 and the paragraph before it, p. 5 (rendered page) |
+  "only finitely many elements survive to the E∞-page"; Doomsday refuted by Mahowald in 1977; Minami 1995 |
+  minami_new_doomsday_conjecture
+- 2026-12-06 | BurklundXu2023, arXiv:2302.11869v3 | Theorem 1.11 (p. 3), Recollection 1.17, Conjecture 1.20, the paragraph
+  after it and Remark 1.21 (p. 4) (rendered pages) | "On the Adams 3-line and above, Conjecture 1.20 remains open." |
+  minami_new_doomsday_conjecture
+- 2026-12-06 | HillHopkinsRavenel2016, arXiv:0908.3724v4 | Theorem 1.1, p. 2 (rendered page) | h_j² does not survive for
+  j ≥ 7 | minami_new_doomsday_conjecture (history step)
