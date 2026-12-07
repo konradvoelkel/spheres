@@ -219,6 +219,10 @@ From the second SEO audit's action plan (fixes 6–12).
   reference `OkaToda1975`, cited on the note `thomas_zahler_gamma_1` (Main Theorem and Corollary 1, p. 115). Their
   introduction settles the history the note left open: the paper was meant to prove $\gamma_1=0$, and Oka and Toda
   concluded the opposite, so Toda's 1971 announcement is withdrawn.
+- Oka, *A new family in the stable homotopy groups of spheres* (Hiroshima Math. J. 5, 1975), Part I of `Oka1976`:
+  reference `Oka1975`, Theorem A (p. 87) cited on the note `oka_rho_family`, which now also names the elements
+  $\rho_{t,r}$ of order $p$ ($p\geq5$, $t\geq1$, $r=1,\dots,p-1$) in the stems $(tp^2+(t-1)p+r)q-2$, ending in
+  $\beta_{tp}$; from stem 206 at $p=5$ on, beyond the window.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

@@ -3735,3 +3735,8 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   paper was intended to prove γ₁ = 0", postponed by the contradiction with Thomas–Zahler, "we have concluded the opposite
   result"; Corollary 1: α₁β_{p−1}β_s = 0 for s ≥ 3 and the consequences for α₁β₁β_k, α₁β₂β_{k−1}, α₁β₁²β_k | note
   thomas_zahler_gamma_1 (Toda's 1971 announcement withdrawn), reference OkaToda1975
+- 2026-12-07 | Oka1975, journal scan of Hiroshima Math. J. 5 (Konrad's copy `Oka 1975.pdf`, sha256 ad2fc55ebbe5da88;
+  printed page = PDF page + 86) | Introduction and Theorem A, p. 87, 110 dpi, the subscript at 300 dpi; Theorems B and
+  C, p. 88, 110 dpi | for every prime p ≥ 5 and t ≥ 1 there are p − 1 elements ρ_{t,r} ∈ G_{(tp²+(t−1)p+r)q−2},
+  r = 1, …, p − 1, of order p, with ρ_{t,r+s} ∈ ⟨ρ_{t,r}, p, α_s⟩ for r + s ≤ p − 1, and ρ_{t,p−1} = β_{tp}; for t = 1
+  these are Oka's earlier ε_r | note oka_rho_family, reference Oka1975

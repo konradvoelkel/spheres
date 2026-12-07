@@ -1268,9 +1268,21 @@ references:
     pages: 331–342
     note: >-
       Read on the page images of the journal PDF (received December 27, 1975), pp. 331–332, the statement of results; the
-      proofs (§§8–10) were not read. A sequel to Part I (same title, 1975, not read), whose notation it uses. The PDF is a
+      proofs (§§8–10) were not read. A sequel to Part I (`Oka1975`), whose notation it uses. The PDF is a
       re-typeset scan: in Theorem AII the range of $t$ prints as "$t=2$", read as $t\geq2$ from Theorems BII and CII on
       the same pages, which print $t\geq2$, and from the remark that $\rho_{2,0}$ is the first element.
+  - id: Oka1975
+    type: article
+    authors: [Shichirō Oka]
+    title: A new family in the stable homotopy groups of spheres
+    year: 1975
+    venue: Hiroshima Mathematical Journal
+    volume: '5'
+    pages: 87–114
+    note: >-
+      Received September 9, 1974. Read on the page images of the journal PDF, pp. 87–88: the introduction and the
+      statements of Theorems A, B and C. The constructions and proofs (§§1–7) were not read. $G_k$ is the $k$-th stable
+      stem; $\mathcal{A}_k(M)$ is the stable homotopy of the mod $p$ Moore space $M$. Part II is `Oka1976`.
   - id: OkaToda1975
     type: article
     authors: [Shichirō Oka, Hirosi Toda]
@@ -16849,27 +16861,34 @@ notes:
         one of them has proved, is stated there without proof and not entered.
   - id: oka_rho_family
     kind: beyond
-    title: Oka's family $\rho_{t,0}$ for $p\geq5$, beyond the window
+    title: Oka's families $\rho_{t,r}$ and $\rho_{t,0}$ for $p\geq5$, beyond the window
     text: >-
-      For a prime $p\geq5$, $q=2(p-1)$ and every $t\geq2$, Oka constructs a nonzero element $\rho_{t,0}$ of order $p$ in the
-      stable stem $(tp+t-1)pq-2$, with $\rho_{t,1}\in\langle\rho_{t,0},p,\alpha_1\rangle$. So that stem contains $\mathbb{Z}/p$:
-      438 and 678 at $p=5$, 1258 at $p=7$, all beyond the atlas's window ($k\leq126$), which is why this is a note and not a
-      family. The first element, $\rho_{2,0}$, is the element $\rho_0$ of Nakamura–Oka. For $t=1$ there is no such element:
-      that is equivalent to a nonzero differential in the Adams spectral sequence, proved by Toda.
+      For a prime $p\geq5$ and $q=2(p-1)$, Oka constructs elements of order $p$ in the stable stems. For every $t\geq1$
+      there are $p-1$ elements $\rho_{t,r}$, $r=1,\dots,p-1$, in the stem $(tp^2+(t-1)p+r)q-2$, with
+      $\rho_{t,r+s}\in\langle\rho_{t,r},p,\alpha_s\rangle$; the last one, $\rho_{t,p-1}$, is the element $\beta_{tp}$ of
+      Smith and Toda. For every $t\geq2$ there is a further element $\rho_{t,0}$ in the stem $(tp+t-1)pq-2$, with
+      $\rho_{t,1}\in\langle\rho_{t,0},p,\alpha_1\rangle$. So each of these stems contains $\mathbb{Z}/p$: at $p=5$ from 206
+      ($\rho_{1,1}$) to 230 ($\rho_{1,4}=\beta_5$), and 438 and 678 ($\rho_{2,0}$, $\rho_{3,0}$); at $p=7$ from 598 on; all
+      beyond the atlas's window ($k\leq126$), which is why this is a note and not a family. The element $\rho_{2,0}$ is
+      $\rho_0$ of Nakamura–Oka. For $t=1$ there is no $\rho_{1,0}$: that is equivalent to a nonzero differential in the
+      Adams spectral sequence, proved by Toda.
     about:
+      - {atlas: classical_stable, source: {k: 206}}
       - {atlas: classical_stable, source: {k: 438}}
     citations:
+      - {ref: Oka1975, locator: 'Theorem A (p. 87)', note: 'for every prime p ≥ 5 and t ≥ 1, p − 1 elements ρ_{t,r} ∈ G_{(tp²+(t−1)p+r)q−2} of order p, r = 1, …, p − 1, with ρ_{t,r+s} ∈ ⟨ρ_{t,r}, p, α_s⟩ for r + s ≤ p − 1; ρ_{t,p−1} = β_{tp} of Smith and Toda; for t = 1 Oka''s earlier ε_r'}
       - {ref: Oka1976, locator: 'Theorem AII and the Remark after it (p. 331)', note: 'nonzero ρ_{t,0} ∈ G_{(tp+t−1)pq−2} of order p, t ≥ 2 (printed "t = 2"), ρ_{t,1} ∈ ⟨ρ_{t,0}, p, α₁⟩; none for t = 1; ρ_{2,0} is Nakamura–Oka''s ρ₀'}
       - {ref: Oka1976, locator: 'Theorems BII and CII (pp. 331–332)', note: 'the companion elements ρ₀(t) ∈ 𝒜_{(tp+t−1)pq−1}(M) and R(p)^{(t)}, t ≥ 2'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-06'
+      date: '2026-12-07'
       note: >-
-        Read on the page images of pp. 331–332, the subscript of Theorem AII at 300 dpi. $G_k$ is the stable stem
-        $\pi^s_k$, so the stem is the atlas's $k$; the values 438, 678 and 1258 are the atlas's arithmetic. The range
-        $t\geq2$ is read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element of
-        order $p$ gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
+        Part II read on the page images of pp. 331–332, the subscript of Theorem AII at 300 dpi; Part I read on the page
+        images of pp. 87–88, the subscript of Theorem A at 300 dpi (2026-12-07). $G_k$ is the stable stem $\pi^s_k$, so
+        the stem is the atlas's $k$; the values 206, 230, 438, 598, 678 are the atlas's arithmetic. The range $t\geq2$ of
+        Theorem AII is read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element
+        of order $p$ gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness
