@@ -3279,3 +3279,16 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | AWW, v2 | Theorem 5.2.9 and the following paragraph, p. 51 (rendered page) | (ν_n)_*: K^M_{n+2}/24 →
   π_{n+1}(S^{n+nα}) non-trivial, n ≥ 4; the composite K^MW_{n+2} → π_{n+1}(S^{n+nα}) → GW^n_{n+1} is trivial; section
   heading "On the structure of π_{n+1}(S^{n−1+nα})" | erratum aww_conjecture_5_2_10_subscript (evidence, not resolution).
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Bachmann 2022, §1.2; Bachmann–Hopkins §1.8; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Bachmann2022Strictly, arXiv:2111.02320v2 | §1.2 Background, p. 2 (rendered page) | "π_{2w−s,w}((1_{F_p})^∧_p)
+  ≃ Ext^{s,2w}_{MU_*MU}(MU_*)^∧_p"; "K^M_n is placed in bidegree (−n,−n) ... L_{2n} is placed in bidegree (2n,n)";
+  "π_{*,0}((1_{F_p})^∧_p) ≃ Z_p for * = 0, 0 else"; all "Assuming the equivalence in SH(F_p)" MGL/(p,t_1,t_2,…) → HZ/p |
+  `beyond_characteristic_p_at_p`
+- 2026-12-06 | BachmannHopkins2026Characteristic, arXiv:2611.02320v1 | §1.8 Notation, p. 6 (rendered page) | "S^{a,b} ... The
+  motivic sphere of bidegree (a,b) ... Ω^{1,1} = Ω_{G_m} and Ω^{2,1} = Ω_{P^1}"; Theorem 7.6, p. 58: "π_{2*,*}MGL ≃ L_*" |
+  `beyond_characteristic_p_at_p`
