@@ -604,8 +604,11 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(page.locator("h1")).toHaveText("Formalization roadmap");
   await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while it depends on a placeholder or on sorry");
   const cards = page.locator(".cards.lean-summary .card");
-  await expect(cards).toHaveCount(4);
-  await expect(cards.first().locator("h3")).toHaveText(/^\d+ Lean statements$/);
+  await expect(cards).toHaveCount(5);
+  // proved first, then what is stated but not proved, and the counts add up to every statement
+  await expect(cards.nth(0).locator("h3")).toHaveText(/^\d+ formally proved with Lean$/);
+  await expect(cards.nth(1).locator("h3")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
+  await expect(cards.nth(4).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
   await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
   await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
   // the placeholder of the C₂-equivariant stable stems: its group structure folded in, its items linked to their Lean sections

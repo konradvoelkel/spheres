@@ -1317,7 +1317,7 @@ function leanSection(id, facts = "") {
   }
   const efs = EFFORTS_BY[id] || [];
   if (efs.length) out.push(`<p>Formalized or computed elsewhere:</p><ul>${efs.map((ef) => `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> <span class="legend">(${esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})</span></li>`).join("")}</ul>`);
-  if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item without a statement.</p>`;
+  if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item whose statement is not formalized here.</p>`;
   return `${out.join("\n")}<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written by hand below them, ` +
     `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
     `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while it depends on a placeholder or on <code>sorry</code>.</p>`;
@@ -1629,9 +1629,9 @@ const atlasLean = (aid) => {
   const ex = representative(LN.statements.filter((s) => s.atlas === aid && s.kind !== "map_rule"));
   const kinds = ["entry", "table", "family", "rule", "map_rule"].filter((k) => sm.kinds[k]).map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
   const head = `<h3 id="atlas-${aid}">${inline(atlases[aid].label, aid)}</h3>`;
-  if (!sm.statements) return `${head}<p>No statements${sm.skipped ? `; ${plural(sm.skipped, "item")} without a statement (<a href="#skipped">see below</a>)` : ": nothing with a value is catalogued here yet"}.</p>`;
+  if (!sm.statements) return `${head}<p>No statements${sm.skipped ? `; ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)` : ": nothing with a value is catalogued here yet"}.</p>`;
   return `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}. ${sm.mathlibOnly === sm.statements ? "None needs a placeholder."
-    : sm.mathlibOnly ? `${sm.mathlibOnly} need no placeholder, ${sm.statements - sm.mathlibOnly} do.` : "Every one needs a placeholder."}${sm.skipped ? ` ${plural(sm.skipped, "item")} without a statement (<a href="#skipped">see below</a>).` : ""}</p>` +
+    : sm.mathlibOnly ? `${sm.mathlibOnly} need no placeholder, ${sm.statements - sm.mathlibOnly} do.` : "Every one needs a placeholder."}${sm.skipped ? ` ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>).` : ""}</p>` +
     (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
     (rows.length ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")})</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Statements</th><th scope="col">Placeholders</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>${rows.map((r) => {
       const [, it] = kindOf(r.item);
@@ -1645,20 +1645,23 @@ const COMPS = LN.companions || [];
 const LEAN_SUB = subnav("Sections of this page", [
   ["Page", [["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#placeholders", "Placeholders", "what mathlib and TauCeti lack"],
     ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
-    ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} without a statement`], ["#named", "Named", "by hand"],
+    ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} not formalized here`], ["#named", "Named", "by hand"],
     ["#toolchain", "Toolchain", "and checks"], ["#other-systems", "Other systems", "HoTT and more"]]],
   ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, familyOf(aid)]; }),
     ...(mapRuleStmts.length ? [["#map-rules", "Map rules", plural(mapRuleStmts.length, "statement")]] : [])]],
 ]);
 const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
+// proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this number first)
+const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;
 page("/lean/", {
   title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders for what mathlib and TauCeti are missing, and what is skipped and why.", sub: LEAN_SUB,
   body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="cards lean-summary">
-<div class="card"><h3><span class="num">${LS.statements}</span> Lean statements</h3><p>in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; ${allSorry ? "every proof is <code>sorry</code>" : proofSummary(LN.statements)}</p></div>
+<div class="card"><h3><span class="num">${nProvedLean}</span> formally proved with Lean</h3></div>
+<div class="card"><h3><span class="num">${LS.statements - nProvedLean}</span> formalized with Lean, not proved yet</h3><p>${nProvedLean ? `of ${LS.statements} statements ` : ""}in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>
 <div class="card"><h3><span class="num">${LS.mathlib_only}</span> need no placeholder</h3><p>they mention real definitions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere and π<sup>s</sup><sub>k</sub> as TauCeti's stable stem; a proof of one of these is a proof in Lean</p></div>
 <div class="card"><h3><span class="num">${LS.with_placeholders}</span> need placeholders</h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
-<div class="card"><h3><span class="num">${LS.skipped}</span> without a statement</h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
+<div class="card"><h3><span class="num">${LS.skipped}</span> statement not formalized here</h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
 </div>
 <div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
     const sm = atlasSummary(LN, aid);
