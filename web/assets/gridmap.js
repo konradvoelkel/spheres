@@ -156,8 +156,15 @@ export function mountMap(wrap, table, cover = null) {
   }
 
   const whole = () => ({ z: minZ, tx: offX(minZ), ty: offY(minZ) });
-  // The start: zoom 1 at the bottom left, where the rows and columns begin (rows run top-down from the largest).
-  const start = () => ({ z: 1, tx: 0, ty: vh - H });
+  // The start: zoom 1 with the start cell (build.mjs, data-start: π_n(S^n) of the smallest sphere, or stem 0) in the
+  // middle of the view; without one the bottom left, where the rows and columns begin (rows run top-down).
+  function start() {
+    const td = table.querySelector("td[data-start]");
+    if (!td) return { z: 1, tx: offX(1), ty: clampPan(vh - H, vh, H, 1, offY(1)) };
+    const rx = headW, ry = headH;
+    const to = { z: 1, tx: rx + (vw - rx) / 2 - (td.offsetLeft + td.offsetWidth / 2), ty: ry + (vh - ry) / 2 - (td.offsetTop + td.offsetHeight / 2) };
+    return { z: 1, tx: clampPan(to.tx, vw, W, 1, offX(1)), ty: clampPan(to.ty, vh, H, 1, offY(1)) };
+  }
   function zoomBy(f, px = vw / 2, py = vh / 2) {
     cancelAnimationFrame(flight);
     v = zoomAbout(v, f, px, py, minZ);
