@@ -9,7 +9,10 @@
 |---|---|
 | `unverified` | Not yet checked against a source, or checked and not confirmed. The `note` says which. |
 | `citation_checked` | The cited statement was read **at the stated locator**, in the source version named below, and it says what the item says. A consequence the atlas draws itself is allowed only if the item says so in its `sketch` or `verification.note`. |
-| `expert_reviewed` | Konrad (or a reviewer he names) has read the item. Set by Konrad only. |
+
+There is no third level (Konrad, 2026-12-07): no expert review. The step after `citation_checked` is a Lean proof;
+the site marks an item *proved in Lean* when the proof audit (SPEC §5.3) finds every Lean statement of it proved on
+mathlib and TauCeti, with the standard axioms only (no `sorry`, no placeholder).
 
 Rules:
 

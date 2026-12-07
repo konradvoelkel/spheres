@@ -22,8 +22,6 @@ sections below follow it.
   view are drawn. The static HTML table of the default view (in the atlas page since M10's page size, each value also
   as plain text) moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for
   language models, beside `atlas.json`.
-- [ ] Konrad: review the seed (`expert_reviewed`), first `abh_first_stem_punctured` (quoted clause "which is an isomorphism if j ≥ d − 3"), `pi_3_2_of_s_2_1` and `hopf_iso` (consequences drawn by the atlas).
-- [ ] Konrad: a first review sample beyond the seed (one table per atlas, the maps); the site says what is reviewed.
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 

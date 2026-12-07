@@ -37,7 +37,8 @@ are in the gitignored `CLAUDE.local.md`.
 `status` is the state of mathematics; `verification.level` is the state of this atlas. Never mark
 an entry `citation_checked` without having read the cited statement at the stated locator, and
 record what was read (source version, theorem number) in `docs/VERIFICATION.md`. Anything not
-confirmed stays `unverified` with a reason. `expert_reviewed` is set by Konrad only.
+confirmed stays `unverified` with a reason. There is no expert-review level (Konrad, 2026-12-07): the step after
+`citation_checked` is a sorry-free Lean proof on mathlib and TauCeti, shown as "proved in Lean".
 
 ## The write path
 

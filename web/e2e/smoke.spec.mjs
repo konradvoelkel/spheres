@@ -554,8 +554,12 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(page.locator("#lean-pi_i_s1_vanishing")).toContainText("theorem pi_i_s1_vanishing");
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
   await expect(page.locator("h2#lean + p")).toContainText("No Lean statement");
+  // the top of the trust ladder (Konrad, 2026-12-07: no expert review): every Lean statement proved, so the badge
+  await expect(page.locator(".badge.lean_proved")).toHaveText("proved in Lean");
+  await expect(page.locator("main")).not.toContainText("expert reviewed");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
+  await expect(page.locator(".badge.lean_proved")).toHaveCount(0);
 });
 
 test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside the open cells", async ({ browser, baseURL }) => {

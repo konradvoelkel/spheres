@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07 — No expert review: the last step is a Lean proof
+
+- Konrad: there is no expert-review step. `expert_reviewed` is retired from the schema, the cells schema, the code
+  and the moderation texts (no item ever had it); the levels are `unverified` and `citation_checked`. Above them the
+  site marks an item **proved in Lean** when the proof audit finds every Lean statement of it proved on mathlib and
+  TauCeti with the standard axioms only (3 items so far: `classical_vanishing`, `classical_hopf_iso`,
+  `pi_i_s1_vanishing`): a badge on item pages, "; proved in Lean" in a cell's Verification row, the count in each
+  atlas's Reliability box and on About. CLAUDE.md, SPEC §2.2, `docs/VERIFICATION.md`, `/conventions/` and the plan
+  say so; the TODO's two review items for Konrad are gone.
+
 ## 2026-12-07 — Lean on TauCeti: the classical spheres are real, 30 statements proved
 
 - Konrad: the Lean track depends on TauCeti (`github.com/TauCetiProject/TauCeti`, Apache-2.0), pinned to the nightly

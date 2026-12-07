@@ -27,17 +27,17 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
-| Section | `citation_checked` | `expert_reviewed` | `unverified` |
-|---|---:|---:|---:|
-| Entries | 80 | 0 | 1 |
-| Families | 97 | 0 | 2 |
-| Tables | 38 | 0 | 1 |
-| Rules | 21 | 0 | 0 |
-| Map rules | 41 | 0 | 1 |
-| Maps | 14 | 0 | 2 |
-| Notes | 40 | 0 | 2 |
-| Problems | 19 | 0 | 0 |
-| Errata | 23 | 0 | 0 |
+| Section | `citation_checked` | `unverified` |
+|---|---:|---:|
+| Entries | 80 | 1 |
+| Families | 97 | 2 |
+| Tables | 38 | 1 |
+| Rules | 21 | 0 |
+| Map rules | 41 | 1 |
+| Maps | 14 | 2 |
+| Notes | 40 | 2 |
+| Problems | 19 | 0 |
+| Errata | 23 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
@@ -66,7 +66,8 @@ switch that is off.
 ## What is checked
 
 - Every item at `citation_checked` was read at its locator; `docs/VERIFICATION.md` records what was read. The table
-  above gives the counts per section; `expert_reviewed` is Konrad's and not yet set anywhere.
+  above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
+  statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
 - The Lean statements type-check against mathlib, TauCeti and the placeholders. 30 are proved, all classical unstable:
   $\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$, the circle, $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf isomorphism

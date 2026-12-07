@@ -376,8 +376,8 @@ class Mod:
                 f'<form method="post" class="modform" action="/mod/s/{sid}/validate#contribution">'
                 f'<input type="hidden" name="csrf" value="{self.csrf(f"/mod/s/{sid}/validate")}">{ta}'
                 '<fieldset class="readcheck"><legend>Verification above <code>unverified</code></legend>'
-                '<p class="muted">Only needed if an item in the YAML says <code>citation_checked</code> or '
-                "<code>expert_reviewed</code> (the one rule of CLAUDE.md). The note goes into docs/VERIFICATION.md "
+                '<p class="muted">Only needed if an item in the YAML says <code>citation_checked</code> '
+                "(the one rule of CLAUDE.md). The note goes into docs/VERIFICATION.md "
                 "with the commit.</p>"
                 '<label><input type="checkbox" name="read_locator" value="yes"> I read each cited statement at its '
                 "locator in the source, for every item marked above <code>unverified</code>.</label>"

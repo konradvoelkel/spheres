@@ -31,7 +31,7 @@ STATUS_ORDER = [
     "conjecture",
     "open_unknown",
 ]
-VERIF_ORDER = ["expert_reviewed", "citation_checked", "unverified"]
+VERIF_ORDER = ["citation_checked", "unverified"]
 ORIGIN_RANK = {
     "entry": 0,
     "table": 0,

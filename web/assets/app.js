@@ -569,7 +569,7 @@ function initGrid(D, P) {
       const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
       row("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""), true);
       row("Status", STATUS_LABEL[v.st] + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
-      row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : ""));
+      row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : "") + (item.lp ? "; proved in Lean" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
       // An item page has its statements under #lean; a map rule's url is already an anchor on /maps/, and its statement

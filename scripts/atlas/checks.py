@@ -140,7 +140,7 @@ def _citations(A: Atlas, cits: Any, path: tuple[Any, ...]) -> list[Finding]:
 
 
 def _verification(v: dict[str, Any], path: tuple[Any, ...]) -> list[Finding]:
-    if v.get("level") in ("citation_checked", "expert_reviewed") and (
+    if v.get("level") == "citation_checked" and (
         not v.get("by") or not v.get("date")
     ):
         return [

@@ -243,8 +243,7 @@
     "verification": {
       "enum": [
         "unverified",
-        "citation_checked",
-        "expert_reviewed"
+        "citation_checked"
       ],
       "description": "The state of the atlas's own check, not of the mathematics (docs/VERIFICATION.md)."
     },

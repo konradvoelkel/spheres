@@ -26,7 +26,7 @@ STATUSES = (
     "conjecture",
     "open_unknown",
 )
-LEVELS = ("expert_reviewed", "citation_checked", "unverified")
+LEVELS = ("citation_checked", "unverified")
 ERRATUM_KINDS = ("misprint", "error", "disagreement", "citation")
 ERRATUM_STATES = ("open", "resolved")
 

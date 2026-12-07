@@ -60,6 +60,10 @@ const LEAN_BY = byItem(LN);
 // ---------- data modules ----------
 // The explorer's data (the cells of a grid, the console's previews) is not in the page but in a file of its own
 // beside app.js, assets/data/<name>.<hash>.js (M10 "pages of sane size", Konrad 2026-12-06): `/` and the classical
+// The top of the trust ladder (Konrad, 2026-12-07): every Lean statement of the item proved, by the audit's
+// classification (standard axioms only: no sorry, no placeholder). Above citation checked; no expert step.
+const leanProved = (id) => { const ss = LEAN_BY.statements[id] || []; return ss.length > 0 && ss.every((s) => s.audit === "proved"); };
+const leanBadge = (id) => (leanProved(id) ? ` <span class="badge lean_proved" title="Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no placeholder.">proved in Lean</span>` : "");
 // unstable atlas share one, and a reader's browser keeps it between pages. The name carries a hash of the content, so
 // a cached copy is never stale. An ES module rather than JSON: the server's CSP (connect-src 'none' while the write
 // path is off) forbids fetch, and import() needs only script-src 'self'. app.js finds it relative to itself.
@@ -75,7 +79,7 @@ const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 
 // ---------- helpers ----------
 const STATUS_LABEL = { proved: "proved", announced: "announced", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
-const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked", expert_reviewed: "expert reviewed" };
+const VERIF_LABEL = { unverified: "unverified", citation_checked: "citation checked" };
 const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "surjective", split_surjective: "split surjective",
   nonzero: "non-zero", zero: "zero", unknown: "unknown", completion: "ℓ-completion (⊗ ℤ_ℓ)", image_in: "image in n·ℤ" };
 /** A recorded property in words; an image_in on an edge names its multiple ("image in 16ℤ"), plain text. */
@@ -538,14 +542,14 @@ for (const [kind, coll] of [["entry", entries], ["family", families], ["rule", r
 }
 for (const r of Object.values(mapRules)) allItems[r.id] = { kind: "map rule", title: titlePlain(r), url: itemUrl(r.id), tp: [], tc: [] };
 // The drawer links a value to its item's Lean section (M10): ln is the number of Lean statements of the item.
-for (const [id, it] of Object.entries(allItems)) { const n = (LEAN_BY.statements[id] || []).length; if (n) it.ln = n; }
+for (const [id, it] of Object.entries(allItems)) { const n = (LEAN_BY.statements[id] || []).length; if (n) it.ln = n; if (leanProved(id)) it.lp = 1; }
 // vb: the item's level was set by Claude (the drawer's Verification row says so)
 for (const coll of [entries, families, rules, tables, mapRules]) for (const it of Object.values(coll)) if (byModel(it.verification)) allItems[it.id].vb = 1;
 
 function itemTemplate(id) {
   const [kind, it] = kindOf(id);
   if (!it) return "";
-  return `<template id="item-${id}"><h3>${titleHtml(it)} ${itemBadge(it)} ${verifBadge(it.verification)}</h3>` +
+  return `<template id="item-${id}"><h3>${titleHtml(it)} ${itemBadge(it)} ${verifBadge(it.verification)}${leanBadge(id)}</h3>` +
     `<div>${inline(it.statement, `${kind} ${id}`)}</div><h4>Citations</h4>${citeList(it.citations, id)}</template>`;
 }
 
@@ -774,11 +778,11 @@ function dataBox(a, pg, cells, here, st) {
   // Reliability: the verification levels of the atlas's items, and who set them
   const its = ATLAS_ITEMS(a.id);
   const lv = (l) => its.filter((it) => it.verification.level === l);
-  const checked = lv("citation_checked"), expert = lv("expert_reviewed").length, byClaude = checked.filter((it) => byModel(it.verification)).length;
+  const checked = lv("citation_checked"), inLean = its.filter((it) => leanProved(it.id)).length, byClaude = checked.filter((it) => byModel(it.verification)).length;
   const reliability = its.length
     ? `Of the ${plural(its.length, "result")} of this atlas (entries, parameterized results, rules, tables), ${checked.length} ${checked.length === 1 ? "is" : "are"} citation checked` +
       `${checked.length ? ` (${byClaude === checked.length ? (checked.length === 1 ? "by Claude" : "all by Claude") : `${byClaude} by Claude, ${checked.length - byClaude} by a person`}, reading the cited statement at its locator)` : ""}, ` +
-      `${lv("unverified").length || "none"} unverified, ${expert ? `${expert} expert reviewed` : "none expert reviewed yet"}. ` +
+      `${lv("unverified").length || "none"} unverified; ${inLean ? `${inLean} proved in Lean` : "none proved in Lean yet"}. ` +
       `<a href="/about/#how-the-content-is-made-and-checked">How the checks are made</a>.`
     : "Nothing is catalogued in this atlas yet: no result to check.";
   // Completeness: per level and base over the range the grid shows first; app.js shows the one of the current view
@@ -1167,7 +1171,7 @@ for (const e of B.entries) {
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
 <p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
-<p>${itemBadge(e)} ${verifBadge(e.verification)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
+<p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
 ${valueBlock(e, e.rendered)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${(({ coords, cx }) => `${coords}${cx ? ` <span class="legend">(${cx})</span>` : ""}`)(coordsOf(a, e))}</dd>
@@ -1191,7 +1195,7 @@ for (const f of B.families) {
   for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
   const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
-<p>${itemBadge(f)} ${verifBadge(f.verification)} <span class="badge">${esc(f.level)}</span></p>
+<p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)} <span class="badge">${esc(f.level)}</span></p>
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
@@ -1211,7 +1215,7 @@ for (const t of B.tables) {
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
   const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}">statement</a>` : `<span class="legend">none</span>`; };
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
-<p>${itemBadge(t)} ${verifBadge(t.verification)}</p>
+<p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
 ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
 <h2>Statement</h2><p>${inline(t.statement, t.id)}</p>
@@ -1239,7 +1243,7 @@ function exponentFacts(r) {
 }
 for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
-<p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>
+<p>${statusBadge(r.status)} ${verifBadge(r.verification)}${leanBadge(r.id)}</p>
 ${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
 ${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
@@ -1275,7 +1279,7 @@ page("/", {
   ] },
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
-<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model${(B.counts.by_verification.expert_reviewed || 0) ? "" : ", and none is expert reviewed yet"}: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
+<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
 <h2>The atlases</h2>
 <div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
@@ -1677,7 +1681,8 @@ const textVars = {
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
   // over the same collections as counts.by_verification (map rules included)
   checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
-  expert: B.counts.by_verification.expert_reviewed || 0,
+  // the top rung: items whose Lean statements are all proved (leanProved)
+  lean_proved: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => leanProved(it.id)).length,
 };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };

@@ -75,7 +75,8 @@ h2 { font-size: 1.2rem; margin-top: 2rem; }
 ol.history { padding-left: 1.2em; } ol.history li { margin: .2em 0; }
 .badge.conjecture { color: var(--conjecture); } .badge.open_unknown { color: var(--open); }
 .badge.unverified { color: var(--open); border-style: dashed; }
-.badge.citation_checked, .badge.expert_reviewed { color: var(--brand); }
+.badge.citation_checked, .badge.lean_proved { color: var(--brand); }
+.badge.lean_proved { font-weight: 600; }
 .tablewrap { overflow-x: auto; }
 /* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
    scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/) */

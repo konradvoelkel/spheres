@@ -198,8 +198,7 @@
         "level": {
           "enum": [
             "unverified",
-            "citation_checked",
-            "expert_reviewed"
+            "citation_checked"
           ]
         },
         "by": {

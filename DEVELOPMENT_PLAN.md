@@ -9,6 +9,7 @@ order of work.
 |---|---|---|
 | 2026-12-04 | Seeds: drop the v0.1 cells on $S^{2,2}=\mathbb{G}_m^{\wedge2}$; core seeds are the degree, the Hopf map, $\pi_1(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line | Konrad |
 | 2026-12-04 | Verification: Claude reads each cited statement at its locator before `citation_checked`; `expert_reviewed` is Konrad's | Konrad |
+| 2026-12-07 | No expert review: `expert_reviewed` is retired; after `citation_checked` the last step is a sorry-free Lean proof on mathlib and TauCeti ("proved in Lean") | Konrad |
 | 2026-12-04 | Web: static, no framework, KaTeX at build time, one vanilla ES module | Konrad |
 | 2026-12-04 | Repository: private GitHub `konradvoelkel/motivic-sphere-atlas`; code MIT, data CC BY 4.0; staging with `noindex` | Konrad |
 | 2026-12-05 | Project name "Atlas of Spheres", short "spheres"; GitHub repo renamed to `konradvoelkel/spheres` before going public | Konrad |
@@ -62,8 +63,7 @@ Done when a homotopy theorist can land on any page, understand what it says and 
 2. **The shipped build is tested.** The end-to-end smoke runs on the `SPHERES_WRITE=0` tree too, as deployed.
 3. **The site explains itself** (done 2026-12-06): console labels in words, `/tables/`, "What's new", the
    release in every footer, the image of J as "bound only".
-4. **Expert review, a first round (Konrad).** The seed items in `TODO.md` and a sample (one table per atlas,
-   the maps), set to `expert_reviewed` or corrected. Not every item: the site says what is reviewed.
+4. ~~Expert review, a first round~~: dropped 2026-12-07 (no expert review; the last step is a Lean proof).
 
 ### M11 — Ready to publish the repository (audit, PLAYBOOK §5.10)
 
@@ -101,7 +101,7 @@ Done when the data work Konrad can think of is done (Konrad, 2026-12-06: as much
 public, so that the project can pause after publication). The literature campaign
 (`research/literature/README.md`) and the papers still to obtain; the $C_2$-unstable and étale atlases; the
 numerology "whys"; Guillou–Isaksen's charts at weights 15 and 16; the `freudenthal_range` rule and the
-stable-range imports (the rest of M4); the PaperLib mirrors on the Lean side; the expert review. Releases
+stable-range imports (the rest of M4); the PaperLib mirrors on the Lean side. Releases
 `v0.x` on the staging site as the data grows.
 
 ### M14 — Public

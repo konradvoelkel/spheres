@@ -31,7 +31,7 @@ DATA = ROOT / "data" / "atlas.yaml"
 STATUS = ROOT / "STATUS.md"
 BEGIN = "<!-- status-numbers:begin -->"
 END = "<!-- status-numbers:end -->"
-LEVELS = ("citation_checked", "expert_reviewed", "unverified")
+LEVELS = ("citation_checked", "unverified")
 # Sections with a `verification` on every item, in the order of the table.
 VERIFIED = (
     ("entries", "Entries"),

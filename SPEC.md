@@ -193,7 +193,7 @@ formalization_targets: [...]  # §13.17
     - {realization: stabilization, map: surjective,
        note: 'GW → W = π_{1,1}(1); the hyperbolic form dies'}  # ⚠ verify
   verification:
-    level: unverified                 # unverified | citation_checked | expert_reviewed
+    level: unverified                 # unverified | citation_checked
     by: null
     date: null
     note: null
@@ -215,7 +215,8 @@ New relative to v0.1: `level` refined, `group_kind`, `regime`, `value.extension`
 cited theorem says what the entry says?). An entry can be `proved` and `unverified` at the
 same time, and the UI shows both. Seed content drafted by Claude starts `unverified`; it
 reaches `citation_checked` only after the cited statement has been read at the stated
-locator; `expert_reviewed` is reserved for Konrad (or a named reviewer). [Q2]
+locator. There is no third level (Konrad, 2026-12-07; `expert_reviewed` retired): the last step is a Lean proof,
+and the UI marks an item "proved in Lean" when the audit (§5.3) finds all its Lean statements proved. [Q2]
 
 #### 2.2.1 Status `announced` (2026-12-04)
 
@@ -830,7 +831,7 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
   $\pi_1^{\mathbb{A}^1}(\mathbb{P}^1)$, $[\mathbb{P}^1,\mathbb{P}^1]$ and Morel's line as a family.
 - **[Q2] Verification:** Claude drafts entries and reads each cited source at the stated locator
   before marking `citation_checked`; what cannot be confirmed stays `unverified` with a reason.
-  `expert_reviewed` is Konrad's.
+  `expert_reviewed` was Konrad's until 2026-12-07, when he retired it: no expert review, the last step is Lean.
 - **[Q3] Web stack:** static, no framework, KaTeX at build time, one vanilla ES module.
 - **[Q4] Repository:** private GitHub repo `konradvoelkel/spheres` (named `motivic-sphere-atlas` until 2026-12-05); code MIT, data
   CC BY 4.0; staging with `noindex` until a pre-publication audit.
@@ -1613,7 +1614,7 @@ No interactive, citeable database of homotopy groups of spheres was found. What 
 | SpectralSequences/`sseq`, SeqSee, MassProg | compute and draw Ext and spectral sequences | a "computed by" provenance kind later; not a competitor |
 | π-Base (topological counterexamples) | community database; contributions as GitHub issues that must cite a peer-reviewed reference; automated deduction from theorems | the reference requirement for submissions; deduction ≈ our transport along maps |
 | LMFDB knowls | per-version review status with reviewer and timestamp; public issue reporting | review state per version; the public submissions list |
-| Manifold Atlas (MPIM, now offline) | wiki plus separately refereed pages | the split between the editable atlas and `expert_reviewed` |
+| Manifold Atlas (MPIM, now offline) | wiki plus separately refereed pages | the split between the editable atlas and refereed pages (here: Lean proofs instead of referees) |
 | erdosproblems.com and its GitHub database | problem status tracked in a data file, forum per problem, status updated by maintainers | open-problem status with dates; the `/open/` roadmap |
 | Google DeepMind *formal-conjectures* | open conjectures stated in Lean 4 + mathlib, with categories and "formal_proof" links | the Lean roadmap could export our conjectures in that shape |
 | Lean HoTT library | $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf fibration formalized in HoTT, not in mathlib | the first classical Lean targets are genuinely new for mathlib |

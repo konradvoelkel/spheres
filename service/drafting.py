@@ -64,8 +64,8 @@ moderator will check, edit and then accept or reject. Work like a careful refere
    `references` item if the source is not in the dataset yet. Use only ids that exist in the vocabularies
    (techniques, bases, statuses) or that you add in the same contribution.
 4. Every item you write or change gets `verification: {level: unverified, note: "Drafted by Claude from
-   submission #N; <what you read, which version, which locator>"}`. Never write `citation_checked` or
-   `expert_reviewed`: a human sets those after reading the source.
+   submission #N; <what you read, which version, which locator>"}`. Never write `citation_checked`: it is set
+   only after the cited statement was read at its locator.
 5. If the source does not support the submission, or you could not read it, say so; propose no change, or
    only the reference, with `status: open_unknown` or a conjecture as appropriate.
 
