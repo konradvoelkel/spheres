@@ -42,6 +42,7 @@ order of work.
 | 2026-12-07 | Pull requests: what a pull request adds is licensed like the form, CC0 1.0 for data, MIT for code (`CONTRIBUTING.md`); a CI guard (`scripts/check_levels.py`) refuses any rise of a verification level in a pull request | Konrad |
 | 2026-12-07 | `v1.0.0` includes the write path; Konrad is the only moderator for now; a separate Anthropic key when the project takes off | Konrad |
 | 2026-12-07 | The site leaves staging now, before the repository is public: `STAGING=0`, `spheres_noindex: false`, robots of every kind allowed (except `/api/`, `/mod/`), `/llms.txt`, the sitemap submitted to Google and Bing; imprint data in the gitignored `site/site.local.env` | Konrad |
+| 2026-12-07 | Lean, motivic side: new placeholders are welcome; better still, small Lean fragments that define the notions honestly (on mathlib and TauCeti, no axioms) where a statement needs no proof | Konrad |
 
 ## 2. Milestones
 

@@ -14,6 +14,13 @@
   rises against the base branch, since `citation_checked` is set only by the atlas's own commits.
 - Decided with it: `v1.0.0` includes the write path; Konrad is the only moderator for now.
 
+## 2026-12-07 — "Proved in the literature", and Lean statements that open from their link
+
+- Konrad, on /maps/: a map rule said "proved" beside a Lean link whose statement was `sorry`. The status badge now
+  reads "proved in the literature" (site-wide, also in the drawer), and the Lean link on /maps/ says how far Lean is
+  ("not proved yet"). A link to a collapsed statement on /lean/ opens it (every page), and the map-rule statements
+  there have their title as text in the summary, with the link inside, so a click on the summary opens it.
+
 ## 2026-12-07 — The bound `nonzero` for open values
 
 - Konrad: open values whose only knowledge was "nonzero" in a note now say so in a field, `bounds: {nonzero: true}`

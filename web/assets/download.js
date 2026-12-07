@@ -17,3 +17,17 @@ addEventListener("beforeprint", () => {
 addEventListener("afterprint", () => {
   for (const w of document.querySelectorAll(".gridwrap")) w.style.zoom = "";
 });
+
+// Every page (this is the one script each page loads): a link to a collapsed <details>, such as a statement on
+// /lean/#lean-<rule>, opens it and its enclosing ones, so that the target is visible (Konrad, 2026-12-07).
+function openTarget() {
+  const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!t) return;
+  let opened = false;
+  for (let d = t.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
+    if (!d.open) { d.open = true; opened = true; }
+  }
+  if (opened) t.scrollIntoView();
+}
+openTarget();
+addEventListener("hashchange", openTarget);

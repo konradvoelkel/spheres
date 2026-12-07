@@ -102,7 +102,12 @@ const afterText = (p) => (p.qualifier ? p.qualifier
   : p.localization?.kind === "rationalization" ? "after rationalization" : "");
 const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 const KIND_PREFIX = { entry: "e", family: "f", rule: "r", table: "t" };
-const statusBadge = (s) => `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
+// "proved" is the state of the mathematics (the cited source proves it), not of Lean: beside a Lean link that says
+// "not proved yet" a bare "proved" read as a contradiction (Konrad, 2026-12-07, on /maps/). The Lean side has its own
+// badge, "proved in Lean".
+const statusBadge = (s) => (s === "proved"
+  ? `<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, &quot;proved in Lean&quot;.">proved in the literature</span>`
+  : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`);
 // An open item that carries bounds but gives the value of none of its cells (another item gives the group there):
 // it states a bound, so "open" would mislead (M10: the image of J in stems 15–87, where the groups are known).
 // Its badge says "bound only"; /open/ does not list it.
@@ -400,6 +405,12 @@ function techList(ts) {
   return `<ul>${ts.map((t) => `<li><a href="/techniques/${t.id}/">${esc(techniques[t.id].label)}</a> <span class="badge">${t.role}</span></li>`).join("")}</ul>`;
 }
 /** A link to a catalogued item, named by its title; the internal id stays in the tooltip (UX review 2026-12-04). */
+/** An item's title without a link, for a <summary>: a link there navigates instead of opening the details (Konrad,
+ *  2026-12-07, on /lean/#map-rules). */
+function itemTitleText(id) {
+  const [, it] = kindOf(id);
+  return it ? inline(plainLabel(it.title), id) : `<code>${esc(id)}</code>`;
+}
 function itemLink(id) {
   const [, it] = kindOf(id);
   const n = NOTES_BY_ID[id];
@@ -1529,7 +1540,7 @@ page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1>${CONCEPT_MAP}<p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across. One that holds after a completion at a prime or after rationalization carries them too, brought to that localization first: across a 2-complete isomorphism ℤ/24 arrives as the 2-complete ℤ/8, marked ∧₂. One with a qualifier in words (for instance after completion at 2 and η) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
 <div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
+<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
 
@@ -1674,7 +1685,7 @@ ${COMPS.length ? `<h2 id="companions">Companions: the values, on TauCeti's defin
 <p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/AtlasOfSpheres/</code>.</p>
 ${leanAtlases.map(atlasLean).join("\n")}
 <h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a map between two atlases is a placeholder homomorphism <code>AtlasMap</code> between the cells' groups, and the rule states its property. The stabilization from the classical unstable to the classical stable atlas is a real definition instead, <code>stabClassical</code>: TauCeti's map into the colimit.</p>
-${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemLink(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
+${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemTitleText(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><p>${itemLink(s.item)}</p><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
 <h2 id="skipped">Without a statement</h2>
 <p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: each case is listed with the reason the generator gave.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Atlas</th><th scope="col">Why</th></tr></thead><tbody>${Object.keys(LS.skipped_by_category).map((cat) => `<tr><th scope="rowgroup" colspan="3">${esc(cap(LN.categories[cat]))} (${skipCount(cat)})</th></tr>` +

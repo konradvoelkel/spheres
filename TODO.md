@@ -68,8 +68,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 79 items without a statement. Classical, 1:
-  `adams_image_of_j_summand` (`adams_m` in Lean). The other 78: are new motivic placeholders welcome (localized
-  sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1)?
+  `adams_image_of_j_summand` (`adams_m` in Lean). The other 78 (localized sheaves 54, open sheaf values 14, symbols 7,
+  qualifiers 2, `two_part` 1): new motivic placeholders are welcome, small honest definitions better (Konrad,
+  2026-12-07); first a study of which notions a statement can get without a proof obligation.
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow

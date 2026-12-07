@@ -94,6 +94,17 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
+  // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
+  await page.goto("/maps/");
+  const ho = page.locator("tr#rule-heller_ormsby_iso");
+  await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
+  await expect(ho).toContainText("Lean statement (not proved yet)");
+  // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
+  await page.goto("/lean/#lean-heller_ormsby_iso");
+  const st = page.locator("details#lean-heller_ormsby_iso");
+  await expect(st).toHaveJSProperty("open", true);
+  await expect(st.locator("pre")).toBeInViewport();
+  await expect(st.locator("summary a")).toHaveCount(0);
   // a map rule's Lean statement: one "#", to its anchor on /lean/ (not /maps/#rule-…#lean)
   await page.goto("/classical-unstable/?coef=loc#cell=27_50");
   const lean = drawer.locator("dt", { hasText: /^Lean$/ }).locator("xpath=following-sibling::dd[1]//a");
@@ -775,7 +786,7 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(c33).toHaveAttribute("aria-label", /not catalogued integrally; only 0/);
   await expect(dd("Value")).toHaveText("not catalogued integrally");
   await expect(dd("Localized value")).toContainText("3-complete value");
-  await expect(dd("Status")).toHaveText("proved (the 3-complete value)");
+  await expect(dd("Status")).toHaveText("proved in the literature (the 3-complete value)");
   // the localization's note is typeset, not raw TeX
   await page.goto("/classical-unstable/?coef=Q#cell=8_33");
   await expect(dd("Localized")).toContainText("rationalized value");

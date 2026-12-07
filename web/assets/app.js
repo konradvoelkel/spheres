@@ -11,7 +11,7 @@ import { mountMap } from "./gridmap.js";
 const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
 // announced (SPEC §2.2.1): stated without a published proof
 const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
-const STATUS_LABEL = { proved: "proved", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
+const STATUS_LABEL = { proved: "proved in the literature", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_sum: "direct-sum rule", rule_vanishing: "vanishing rule",
   transport: "carried over from another atlas" };
 // The coefficients view (SPEC §13.15): a computed group as text (screen readers), plain escaping.
