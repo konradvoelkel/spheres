@@ -111,7 +111,8 @@ class Value:
     term: T.Term | None
     sheaf: str | None = None
     index: int | str | None = None
-    # an open value's bounds (SPEC §2.3.1): (kind, LaTeX) with kind `contains` or `surjects_onto`
+    # an open value's bounds (SPEC §2.3.1): (kind, LaTeX) with kind `contains` or `surjects_onto`, and
+    # ("nonzero", "") for `nonzero: true`
     bounds: tuple[tuple[str, str], ...] = ()
 
 
@@ -459,7 +460,7 @@ def _value(A: Atlas, v: Mapping[str, Any]) -> Value:
         (k, str(x))
         for k in ("contains", "surjects_onto")
         for x in b.get(k) or []
-    )
+    ) + ((("nonzero", ""),) if b.get("nonzero") else ())
     return Value(str(v["latex"]), str(v["plain"]), term, bounds=bounds)
 
 

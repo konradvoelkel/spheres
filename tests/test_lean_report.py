@@ -137,7 +137,7 @@ def test_skips_carry_a_category() -> None:
     assert sk["dugger_isaksen_iso"]["category"] == "localized"
     assert sk["dugger_isaksen_iso"]["kind"] == "map_rule"
     assert sk["bgi_iso"]["category"] == "qualifier"
-    assert sk["classical_stable_pi_125_nonzero"]["category"] == "open"
+    assert sk["adams_image_of_j_summand"]["category"] == "expression"
     assert sk["aery_uniform_torsion_bound"]["category"] == "localized"
     assert sk["pi_1_0_of_s_2_1"]["category"] == "symbol"
     # every base of the data has a ring in the placeholders, Spec ℤ and ℤ_(p) included
@@ -150,6 +150,7 @@ def test_skips_carry_a_category() -> None:
         "imw_s2_s3_contains_z15",
         "selick_odd_exponent_s3",
         "hopf_splitting_s4_s8",
+        "classical_stable_pi_125_nonzero",  # `nonzero` as `Nontrivial G`
     } <= keys
 
 

@@ -474,6 +474,17 @@ def m_e093(d: dict[str, Any]) -> None:
     entry(d)["conditional_on"] = ["unaudited_release"]
 
 
+def m_e094(d: dict[str, Any]) -> None:
+    # an open value bounded nonzero inside a vanishing region (SPEC §2.3.1)
+    add_entry(
+        d,
+        level="sheaf",
+        source={"a": 2, "b": 2},
+        status="open_unknown",
+        value={"latex": "?", "plain": "?", "bounds": {"nonzero": True}},
+    )
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [

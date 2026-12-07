@@ -141,4 +141,24 @@ theorem toda_1968_3_primary_stem_39_row (n k : ℤ) (h : k = 39 ∧ n ≥ 23 ∧
   sorry
 -- ATLAS-STUB-END: toda_1968_3_primary_stem_39_row
 
+-- ATLAS-STUB-BEGIN: imw_s2_s3_nonvanishing  sha256:a3623abbaec1a40e
+/-- Atlas family `imw_s2_s3_nonvanishing`: $\pi_i(S^2)$ and $\pi_i(S^3)$ are nonzero for all $i\geq2$ (Ivanov–Mikhailov–Wu).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (nonzero). See https://spheres.konradvoelkel.com/classical-unstable/f/imw_s2_s3_nonvanishing/ -/
+theorem imw_s2_s3_nonvanishing (n i : ℤ) (h : (n = 2 ∨ n = 3) ∧ i ≥ n) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nontrivial (Additive (SpherePi n.toNat i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: imw_s2_s3_nonvanishing
+
+-- ATLAS-STUB-BEGIN: mahowald_image_of_j_nonvanishing  sha256:c0927a629dc988de
+/-- Atlas family `mahowald_image_of_j_nonvanishing`: Nonzero unstable groups on the spheres $S^n$, $n\equiv3,5\bmod 8$ (Mahowald).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (nonzero). See https://spheres.konradvoelkel.com/classical-unstable/f/mahowald_image_of_j_nonvanishing/ -/
+theorem mahowald_image_of_j_nonvanishing (n i : ℤ) (h : (n % 8 = 3 ∨ n % 8 = 5) ∧ n > 3 ∧ i ≥ 2 * n) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    Nontrivial (Additive (SpherePi n.toNat i.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: mahowald_image_of_j_nonvanishing
+
 end AtlasOfSpheres.ClassicalUnstable

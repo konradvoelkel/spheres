@@ -292,6 +292,12 @@ The validator compiles every template (E050); a function outside its domain on a
 expansion (E050). Every candidate carries its bounds (entries and table cells as written, family cells filled); the
 drawer shows them as "Known", the family page shows the templates, a table page the bounds of each cell.
 
+`nonzero: true` (Konrad, 2026-12-07) says that the group is not 0, for an open value that names no subgroup or
+quotient (Ivanov–Mikhailov–Wu: $\pi_i(S^2)$, $\pi_i(S^3)$ nonzero for $i\geq2$; the 70-stem, whose two alternatives
+are both nonzero). The note says why. The drawer shows "≠ 0" for such a value; in Lean it is `Nontrivial G` (§5.7).
+**E094**: an open value bounded `nonzero` on a cell where an entry, table cell, family or vanishing rule says 0, on a
+shared base and in the same localization.
+
 ### 2.4 Rules (derived cells)
 
 Rules are like families but state *relations* rather than values:
@@ -605,7 +611,8 @@ real data.
 ### 5.7 Localized values, bounds and the remaining rules (2026-12-07)
 
 Konrad's first goal for the Lean track (2026-12-07): every statement the atlas makes stated in Lean, on notions that
-are themselves formalized. On the classical side 97 items had no statement; since this section, 6 have none.
+are themselves formalized. On the classical side 97 items had no statement; since this section, 1 has none
+(`adams_image_of_j_summand`, whose order needs `adams_m` in Lean).
 
 - **Localized classical values** (§13.11, §13.20). The cell of an item completed at $p$ (on the item, or on its base,
   as `two_primary`) is `TensorProduct ℤ G ℤ_[p]`; a rationalized one is `TensorProduct ℤ G ℚ`. The groups of spheres
@@ -619,9 +626,9 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
   their completion. Localized rules and map rules stay unstated too.
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
   `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
-  (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter. A bound with a function (`adams_m`) has
-  no statement (category `expression`); an open value whose bounds are only a `note` has none (category `open`):
-  "nonzero" in words is not yet a field.
+  (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound
+  with a function (`adams_m`) has no statement (category `expression`); an open value whose bounds are only a `note`
+  has none (category `open`).
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 
 ---
@@ -2031,6 +2038,7 @@ rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
 W092: mathematics outside `$…$` in a title (UX review 2026-12-07).
+E094: an open value bounded `nonzero` where a value or a vanishing rule says 0 (§2.3.1).
 E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
 E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).

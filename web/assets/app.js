@@ -701,9 +701,9 @@ function initGrid(D, P) {
 
   /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
    *  decides the order (SPEC §13.11); the first is the one the grid shows. */
-  /** "contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note]. */
-  function boundsText([cs, ss, note]) {
-    const parts = [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
+  /** "nonzero; contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note, nonzero]. */
+  function boundsText([cs, ss, note, nz]) {
+    const parts = [...(nz ? ["nonzero"] : []), ...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
     return parts.join("; ") + (note ? ` — ${note}` : "");
   }
 

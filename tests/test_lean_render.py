@@ -98,6 +98,9 @@ def test_bounds_become_injections_and_surjections() -> None:
         "(∃ f : ZMod 8 × (ZMod 3 × ZMod 3) →+ G, Function.Injective f)"
         " ∧ (∃ f : G →+ ZMod 2, Function.Surjective f)"
     )
+    # `nonzero` is `Nontrivial G`; an open value without bounds has no statement
+    nz = domain.Value("?", "?", T.Unknown(), bounds=(("nonzero", ""),))
+    assert L.iso("G", nz, "sections", True, ctx()) == "Nontrivial (G)"
     # a templated order in a family reads the parameter; a computed one has no rendering
     c = ctx()
     c.env = {"p": "p"}

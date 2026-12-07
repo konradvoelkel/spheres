@@ -110,6 +110,8 @@ def fill_bounds(
         for k in BOUND_KEYS
         if bounds.get(k)
     }
+    if bounds.get("nonzero"):
+        out["nonzero"] = True
     if bounds.get("note"):
         out["note"] = fill_template(str(bounds["note"]), env)
     return out
@@ -223,7 +225,7 @@ class Candidate:
     term: T.Term | None = field(default=None, compare=False)
     # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
     localization: dict[str, Any] | None = None
-    # what is known of an open value (contains, surjects_onto, note), templates filled (SPEC §2.3.1)
+    # what is known of an open value (contains, surjects_onto, nonzero, note), templates filled (SPEC §2.3.1)
     bounds: dict[str, Any] | None = None
     # a table cell's own sources, where they differ from the table's (SPEC §13.10)
     citations: list[dict[str, Any]] | None = None

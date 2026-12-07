@@ -12,7 +12,8 @@ item of a classical atlas completed at p (rationalized) states its cell as `Tens
 (`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any other localized
 item (motivic, C₂, η-periodic, étale; the characteristic inverted; a rule) has no statement, nor has
 a map rule that holds only after a completion or rationalization (SPEC §13.19). An open value with
-bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A). At
+bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A;
+`nonzero`: `Nontrivial G`). At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
@@ -567,11 +568,14 @@ def _bound(latex: str, ctx: Ctx) -> str:
 
 def bounds_statement(lhs: str, value: Value, ctx: Ctx) -> str:
     """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
-    G → A (SPEC §2.3.1). Without bounds the value is open and has no statement."""
+    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). Without bounds the value is open and has no statement."""
     if not value.bounds:
         raise Unexpressible("the value is open", "open")
     parts = []
     for k, latex in value.bounds:
+        if k == "nonzero":
+            parts.append(f"Nontrivial ({lhs})")
+            continue
         a = _bound(latex, ctx)
         parts.append(
             f"∃ f : {a} →+ {lhs}, Function.Injective f"
@@ -832,7 +836,7 @@ def _value_text(value: Value, ctx: Ctx) -> str:
         out += (
             " ("
             + "; ".join(
-                f"{k.replace('_', ' ')} {bound_plain(x)}"
+                f"{k.replace('_', ' ')} {bound_plain(x)}".strip()
                 for k, x in value.bounds
             )
             + ")"

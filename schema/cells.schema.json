@@ -478,6 +478,10 @@
                 "type": "string"
               }
             },
+            "nonzero": {
+              "const": true,
+              "description": "The group is not 0."
+            },
             "note": {
               "type": "string"
             }

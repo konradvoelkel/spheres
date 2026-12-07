@@ -363,4 +363,37 @@ theorem classical_stable_pi_90_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_90_iwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_125_nonzero  sha256:706348a14e0bfbbf
+/-- Atlas `classical_stable_pi_125_nonzero`: The 125-stem is not in the image of J.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (nonzero).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_125_nonzero/ -/
+theorem classical_stable_pi_125_nonzero :
+    Nontrivial (StableStem 125) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_125_nonzero
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_126_theta6  sha256:838664e655dbe4a0
+/-- Atlas `classical_stable_pi_126_theta6`: The 126-stem contains a Kervaire invariant class.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (nonzero).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_theta6/ -/
+theorem classical_stable_pi_126_theta6 :
+    Nontrivial (StableStem 126) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_126_theta6
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_70_iwx  sha256:677e183657b87a0d
+/-- Atlas `classical_stable_pi_70_iwx`: The 70-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (nonzero).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_70_iwx/ -/
+theorem classical_stable_pi_70_iwx :
+    Nontrivial (StableStem 70) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_70_iwx
+
 end AtlasOfSpheres.ClassicalStable

@@ -1185,6 +1185,50 @@ def check_graph(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     return out
 
 
+def _nonzero_against_zero(
+    A: Atlas,
+    explicit: list[tuple[Any, ...]],
+    fam: dict[str, list[Candidate]],
+    van: dict[str, list[Candidate]],
+) -> list[Finding]:
+    """E094: an open value bounded `nonzero` (SPEC §2.3.1) on a cell where an entry, table cell,
+    family or vanishing rule says 0, on a shared base and in the same localization."""
+    fams = list(A.families)
+    bounded: list[tuple[Candidate, Path]] = [
+        (c, P + ("value", "bounds", "nonzero"))
+        for c, P, _it in explicit
+        if (c.bounds or {}).get("nonzero")
+    ]
+    for fid, cs in fam.items():
+        for c in cs:
+            if (c.bounds or {}).get("nonzero"):
+                fp: Path = ("families", fams.index(fid), "value", "bounds")
+                bounded.append((c, fp + ("nonzero",)))
+    zeros: dict[tuple[Any, ...], list[Candidate]] = {}
+    for c, _P, _it in explicit:
+        if c.zero:
+            zeros.setdefault(c.pos, []).append(c)
+    for cs in [*fam.values(), *van.values()]:
+        for c in cs:
+            if c.zero:
+                zeros.setdefault(c.pos, []).append(c)
+    out = []
+    for c, P in bounded:
+        for z in zeros.get(c.pos, []):
+            if same_localization(z.localization, c.localization) and set(
+                z.bases
+            ) & set(c.bases):
+                out.append(
+                    Finding(
+                        "E094",
+                        f"{c.origin_id!r} is bounded nonzero, but {z.origin_id!r} says 0 here",
+                        P,
+                    )
+                )
+                break
+    return out
+
+
 def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
     index = {e.get("id"): i for i, e in _items(d, "entries")}
@@ -1280,6 +1324,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
         }
     except (ExprError, KeyError) as ex:
         return out + [Finding("E050", f"expansion failed: {ex}")]
+    out += _nonzero_against_zero(A, explicit, fam, van)
     for fid, cs in fam.items():
         if not cs:
             out.append(

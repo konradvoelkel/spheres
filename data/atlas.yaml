@@ -7421,7 +7421,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: an element of 2-power order coming from the image of J (Mahowald 1982, Theorem 1.6)'}
+      bounds: {nonzero: true, note: 'nonzero: an element of 2-power order coming from the image of J (Mahowald 1982, Theorem 1.6)'}
     statement: >-
       For $n\equiv3,5\pmod 8$, $n>3$, the group $\pi_{n+k}(S^n)$ is nonzero for every stem $k\ge n$. Where the atlas
       knows the group (Toda's tables up to stem 19) it is nonzero, as are the 2-primary groups of stems 20–33; elsewhere
@@ -7707,7 +7707,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero (Ivanov–Mikhailov–Wu, Theorem 1); in the stems ≡ 1 mod 8 by odd torsion'}
+      bounds: {nonzero: true, note: 'nonzero (Ivanov–Mikhailov–Wu, Theorem 1); in the stems ≡ 1 mod 8 by odd torsion'}
     statement: >-
       $\pi_i(S^2)\neq0$ for every $i\ge2$, and so $\pi_i(S^3)\cong\pi_i(S^2)\neq0$ for every $i\ge3$. Where the atlas
       knows the group (integral in low degrees, 2-primary or odd-primary parts further) it is nonzero; elsewhere the
@@ -7824,7 +7824,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: contains the class $v_1^{4i}\eta$ detected by $P^ih_1$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+      bounds: {nonzero: true, note: 'nonzero: contains the class $v_1^{4i}\eta$ detected by $P^ih_1$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
     statement: >-
       **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\eta$, detected by $P^ih_1$ in the motivic Adams spectral
       sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
@@ -7862,7 +7862,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+      bounds: {nonzero: true, note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
     statement: >-
       **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\tau\eta^2$, detected by $P^i\tau h_1^2$ in the motivic Adams spectral
       sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
@@ -7900,7 +7900,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
+      bounds: {nonzero: true, note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (1)); 2-completed'}
     statement: >-
       **2-completed.** Over every field of characteristic $>2$ (here $\mathbb{F}_q$, $q$ odd), the $v_1$-periodic class $v_1^{4i}\tau\eta^3$, detected by $P^i\tau h_1^3$ in the motivic Adams spectral
       sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
@@ -7938,7 +7938,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
+      bounds: {nonzero: true, note: 'nonzero: contains the class $v_1^{4i}\tau\eta^2$ detected by $P^i\tau h_1^2$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
     statement: >-
       **2-completed.** Over every field of characteristic $0$ (here number fields), the $v_1$-periodic class $v_1^{4i}\tau\eta^2$, detected by $P^i\tau h_1^2$ in the motivic Adams spectral
       sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
@@ -7976,7 +7976,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
+      bounds: {nonzero: true, note: 'nonzero: contains the class $v_1^{4i}\tau\eta^3$ detected by $P^i\tau h_1^3$ in the motivic Adams spectral sequence (Quigley, Theorem 4.5 (2)); 2-completed'}
     statement: >-
       **2-completed.** Over every field of characteristic $0$ (here number fields), the $v_1$-periodic class $v_1^{4i}\tau\eta^3$, detected by $P^i\tau h_1^3$ in the motivic Adams spectral
       sequence, is nonzero for every $i\geq0$ (Quigley); it base-changes to the class of the same name over the algebraic closure,
@@ -14665,6 +14665,7 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
+        nonzero: true
         note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/4)^2 / (Z/2)^6 + Z/4; linked to the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024; the other two parts are 0; Burklund–Isaksen–Xu (§1.2) state alternative (2), (Z/2)^6 + Z/4, from announced machine computations, not proved there'
     statement: 'Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{70}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$. The odd-primary $v_1$-torsion is $0$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 512 in π_70 with order 2048 in π_71, or (2) 256 with 1024. Burklund, Isaksen and Xu state that the value of $\pi_{70}$ in the IHÉS paper of Isaksen–Wang–Xu is incorrect, because of a non-zero Adams differential $d_5(h_1p_1)$ previously believed zero, and that the 2-primary $v_1$-torsion is $(\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4$, which is alternative (2) of the PNAS table; they say this rests on announced machine computations and is not proved in their manuscript, so the entry stays open.'
     techniques:
@@ -15253,7 +15254,7 @@ entries:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'contains the nonzero class κ̄⁴{w}, which maps nontrivially to π_125 tmf and so lies outside the image of J'}
+      bounds: {nonzero: true, note: 'contains the nonzero class κ̄⁴{w}, which maps nontrivially to π_125 tmf and so lies outside the image of J'}
     statement: >-
       $\pi^s_{125}$ contains a nonzero class $\bar\kappa^4\{w\}$ outside the image of $J$, where $\{w\}\in\pi^s_{45}$ is
       detected by $w$ in Adams filtration 9 and $\bar\kappa\in\pi^s_{20}$. Hence $S^{125}$ does not have a unique smooth
@@ -15279,7 +15280,7 @@ entries:
     value:
       latex: '?'
       plain: '?'
-      bounds: {note: 'contains a nonzero class θ_6 detected by h_6²; whether some θ_6 has order 2 is open (Question 1.6)'}
+      bounds: {nonzero: true, note: 'contains a nonzero class θ_6 detected by h_6²; whether some θ_6 has order 2 is open (Question 1.6)'}
     statement: >-
       The element $h_6^2$ survives the Adams spectral sequence, so $\pi^s_{126}$ contains a nonzero Kervaire invariant
       class $\theta_6$, and framed manifolds of Kervaire invariant one exist in dimension 126. With the earlier results

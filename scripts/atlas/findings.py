@@ -68,6 +68,7 @@ CODES: dict[str, str] = {
     "E089": "citation_checked resting on second-hand citations only",
     "E090": "an effort or formalization target names an unknown atlas item",
     "E091": "a citation of a reference marked `not_seen` that is not `second_hand`",
+    "E094": "an open value bounded `nonzero` where a value or a vanishing rule says 0",
     "E093": "an item conditional on an effort not yet in mathlib or complete is not `unverified` (SPEC §13.27)",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",

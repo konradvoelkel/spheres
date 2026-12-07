@@ -795,8 +795,8 @@ function otherVariant(cand, o, h, lean = {}) {
     // an open value's bounds, so that the drawer lists "contains ℤ/65520" rather than "?" (the image of J, stem 23)
     ...(cand.bounds && (cand.bounds.contains?.length || cand.bounds.surjects_onto?.length)
       ? { bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null] } : {}),
-    // a bound that only says "nonzero" (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ (UX review 2026-12-06)
-    ...(/\bnonzero\b/.test(cand.bounds?.note || "") ? { nz: 1 } : {}) };
+    // a bound that only says `nonzero` (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ (UX review 2026-12-06)
+    ...(cand.bounds?.nonzero ? { nz: 1 } : {}) };
 }
 function coordsOf(a, c) {
   const own = [...a.source_keys, ...a.target_keys];      // as in π_i(S^n): the group, then the sphere
@@ -922,10 +922,11 @@ function explorerBody(a, pg, isIndex, home = false) {
           ...shownExtras(s, h),
           // the value as an explicit finitely generated group, for the coefficients view (SPEC §13.15)
           ...(s.fg ? { fg: s.fg } : {}),
-          // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, and the note as HTML
+          // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, the note as HTML,
+          // and 1 for `nonzero`
           ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
             (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
-            cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null] } : {}),
+            cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null, cand.bounds.nonzero ? 1 : 0] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
           // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
@@ -1127,7 +1128,8 @@ function valueBlock(it, rendered) {
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
 function boundsHtml(b, where, template = false) {
   const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
-  return [...(b.contains || []).map((x) => `contains ${f(x)}`), ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)].join("; ") +
+  return [...(b.nonzero ? ["nonzero"] : []), ...(b.contains || []).map((x) => `contains ${f(x)}`),
+    ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)].join("; ") +
     (b.note ? ` — ${template ? esc(b.note) : inline(b.note, where)}` : "");
 }
 function baseFacts(it) {

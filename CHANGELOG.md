@@ -14,6 +14,15 @@
   rises against the base branch, since `citation_checked` is set only by the atlas's own commits.
 - Decided with it: `v1.0.0` includes the write path; Konrad is the only moderator for now.
 
+## 2026-12-07 — The bound `nonzero` for open values
+
+- Konrad: open values whose only knowledge was "nonzero" in a note now say so in a field, `bounds: {nonzero: true}`
+  (SPEC §2.3.1). Ten items carry it: Ivanov–Mikhailov–Wu ($\pi_i(S^2)$, $\pi_i(S^3)$), Mahowald's image of $J$, the
+  stems 70, 125 and 126, and Quigley's five motivic $v_1$-periodic families. **E094** catches such a value where
+  another value or a vanishing rule says 0. The drawer reads the field instead of searching the note for "nonzero".
+  In Lean the bound is `Nontrivial G`: the five classical ones are stated, so one classical item is left without a
+  statement (`adams_image_of_j_summand`, `adams_m`).
+
 ## 2026-12-07 — Lean: localized classical values, bounds and the last rules are stated
 
 - Konrad ("Start on them", on the 97 classical items without a Lean statement): 91 of them are stated now, all on

@@ -355,6 +355,10 @@
                 "type": "string"
               }
             },
+            "nonzero": {
+              "const": true,
+              "description": "The group is not 0 (SPEC §2.3.1): what an open value knows when it names no subgroup or quotient. E094 where a value or a vanishing rule says 0."
+            },
             "note": {
               "type": [
                 "string",

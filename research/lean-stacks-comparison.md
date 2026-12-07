@@ -144,5 +144,6 @@ has a reason on `/lean/#skipped`.
 2. ~~Companions~~: built (§3).
 3. Gaps: build in the order of §4 (classical localized, then bounds, then the small renderings)?
    And are new motivic placeholders welcome for the rest? **Classical side built** (Konrad, 2026-12-07:
-   "Start on them"; SPEC §5.7): 2127 statements, 84 items without one, 6 of them classical. The motivic
+   "Start on them"; SPEC §5.7): 2127 statements, 84 items without one, 6 of them classical; with the bound
+   `nonzero` (the same day) 79, 1 of them classical. The motivic
    placeholders are still his question.
