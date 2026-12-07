@@ -60,14 +60,14 @@ const LEANF = join(dirname(BUNDLE), "lean.json");
 if (!existsSync(LEANF)) throw new Error(`build: ${LEANF} missing; scripts/build_browser_data.py writes it beside the bundle`);
 const LN = JSON.parse(readFileSync(LEANF, "utf8"));
 const LEAN_BY = byItem(LN);
-
-// ---------- data modules ----------
-// The explorer's data (the cells of a grid, the console's previews) is not in the page but in a file of its own
-// beside app.js, assets/data/<name>.<hash>.js (M10 "pages of sane size", Konrad 2026-12-06): `/` and the classical
 // The top of the trust ladder (Konrad, 2026-12-07): every Lean statement of the item proved, by the audit's
 // classification (standard axioms only: no sorry, no placeholder). Above citation checked; no expert step.
 const leanProved = (id) => { const ss = LEAN_BY.statements[id] || []; return ss.length > 0 && ss.every((s) => s.audit === "proved"); };
 const leanBadge = (id) => (leanProved(id) ? ` <span class="badge lean_proved" title="Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no placeholder.">proved in Lean</span>` : "");
+
+// ---------- data modules ----------
+// The explorer's data (the cells of a grid, the console's previews) is not in the page but in a file of its own
+// beside app.js, assets/data/<name>.<hash>.js (M10 "pages of sane size", Konrad 2026-12-06): `/` and the classical
 // unstable atlas share one, and a reader's browser keeps it between pages. The name carries a hash of the content, so
 // a cached copy is never stale. An ES module rather than JSON: the server's CSP (connect-src 'none' while the write
 // path is off) forbids fetch, and import() needs only script-src 'self'. app.js finds it relative to itself.
