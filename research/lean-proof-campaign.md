@@ -1,8 +1,9 @@
 # A Lean proof campaign for the classical atlases
 
-> **Proposal, 2026-12-07. Not decided.** Konrad asked what it would take to get from today's
-> 30 proved Lean statements to "a bunch of Lean code that proves the statements". §5 lists the
-> decisions that are his.
+> **Proposal of 2026-12-07; decided the same day: no to all five decisions of §5, for now (Konrad).**
+> What stays is A, watch and wait: the pin moves by hand when TauCeti lands Freudenthal or a stem
+> (`TODO.md`, "Lean on TauCeti"). Konrad had asked what it would take to get from today's 30 proved
+> Lean statements to "a bunch of Lean code that proves the statements".
 
 This note continues `research/lean-tauceti-comparison.md` (§3b, §3c, §6). Upstream facts were checked on
 2026-12-07:
@@ -120,6 +121,8 @@ Expected yield: zero new proofs until step 1 lands upstream; then 3 at once; the
 landed stem group, mostly without hand work if item 2 is done.
 
 ## 5. Decisions for Konrad
+
+All five answered no, for now (Konrad, 2026-12-07).
 
 1. Should Claude draft a `TauCetiRoadmap` pull request for Konrad to open under his own name (B)?
 2. Should the watch at each TauCeti tag be added (A), in CI or only on demand?

@@ -37,6 +37,8 @@ order of work.
 | 2026-12-06 | Lean: PaperLib is referenced (efforts `paperlib_*`) and single definitions may be mirrored after reading; no dependency, no test build | Konrad |
 | 2026-12-06 | Aim for a public repository and a Zenodo DOI per release | Konrad |
 | 2026-12-06 | Lean library and namespace `AtlasOfSpheres` (was `MotivicAtlas`, after the old repository) | Konrad |
+| 2026-12-07 | Lean builds on mathlib and TauCeti; Axiom's formalized Stacks project is not a dependency (`research/lean-stacks-comparison.md`); placeholder-free companions state the motivic values on TauCeti's definitions (SPEC §5.6) | Konrad |
+| 2026-12-07 | Lean proof campaign (`research/lean-proof-campaign.md` §5): no roadmap pull request to TauCeti, no tag watch, no generated proofs, no agent on TauCeti targets, no request for further roadmaps, for now; the pin moves by hand when TauCeti lands Freudenthal or a stem | Konrad |
 
 ## 2. Milestones
 

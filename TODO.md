@@ -71,11 +71,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
-- [ ] Lean proof campaign (`research/lean-proof-campaign.md` §5, a proposal): should Claude draft a `TauCetiRoadmap`
-  pull request (Freudenthal first, named targets with atlas ids) for Konrad to open under his name; should a watch list
-  matching declarations at each TauCeti tag, in CI or on demand; may the generator emit proofs for cells of a known
-  shape (an exception to SPEC §5.2's "human-owned below `ATLAS-PROOF`"); should an agent work TauCeti targets, and
-  with what spending cap; should TauCeti be asked for roadmaps of Toda's tables and certified computations.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6): the build order for the 170 items without a statement
   (proposed: the 42 classical localized values with mathlib, then about 54 bounds as injective/surjective
   statements, then the 4 small renderings), and whether new motivic placeholders are welcome for the remaining
