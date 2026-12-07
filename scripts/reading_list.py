@@ -22,6 +22,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -72,9 +73,9 @@ def atlas_titles(atlas_text: str) -> set[str]:
     }
 
 
-def build(c: lit.Campaign, atlas_text: str, today: str) -> dict:
+def build(c: lit.Campaign, atlas_text: str, today: str) -> dict[str, Any]:
     known = atlas_titles(atlas_text)
-    lists: dict[str, list[dict]] = {"to_read": [], "to_find": []}
+    lists: dict[str, list[dict[str, Any]]] = {"to_read": [], "to_find": []}
     for p in c.papers.values():
         st, rel = p.get("state"), p.get("relevance")
         if st == "triaged" and rel == "low":

@@ -3,22 +3,24 @@
 import json
 import sys
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import lit  # noqa: E402
 import reading_list  # noqa: E402
 
 ATLAS = "entries: []\nreferences:\n  - id: Known2001\n    title: A work already in the atlas\n"
 
 
 class FakeCampaign:
-    def __init__(self, papers):
+    def __init__(self, papers: list[dict[str, Any]]) -> None:
         self.papers = {p["id"]: p for p in papers}
 
 
-def paper(pid, **kw):
+def paper(pid: str, **kw: Any) -> dict[str, Any]:
     base = {
         "id": pid,
         "title": f"Title of {pid}",
@@ -34,13 +36,13 @@ def paper(pid, **kw):
 
 
 @pytest.fixture
-def no_holds(monkeypatch):
-    monkeypatch.setattr(
-        reading_list.lit, "held_back", lambda c, p: p.get("lead")
-    )
+def no_holds(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(lit, "held_back", lambda c, p: p.get("lead"))
 
 
-def test_only_low_triaged_and_unavailable_and_nothing_internal(no_holds):
+def test_only_low_triaged_and_unavailable_and_nothing_internal(
+    no_holds: None,
+) -> None:
     c = FakeCampaign(
         [
             paper("ref-a"),
@@ -56,7 +58,7 @@ def test_only_low_triaged_and_unavailable_and_nothing_internal(no_holds):
             ),
         ]
     )
-    d = reading_list.build(c, ATLAS, "2026-12-07")
+    d = reading_list.build(cast(lit.Campaign, c), ATLAS, "2026-12-07")
     assert [r["id"] for r in d["to_read"]] == ["ref-a", "ref-note"]
     assert [r["id"] for r in d["to_find"]] == ["ref-gone"]
     assert d["to_find"][0]["missing"]
@@ -66,7 +68,7 @@ def test_only_low_triaged_and_unavailable_and_nothing_internal(no_holds):
         assert r["cited_by"] == 1
 
 
-def test_committed_file_has_only_the_public_fields():
+def test_committed_file_has_only_the_public_fields() -> None:
     f = ROOT / "web" / "contribute" / "reading-list.json"
     if not f.exists():
         pytest.skip("no reading list in this tree")
