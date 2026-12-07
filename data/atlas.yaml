@@ -3284,6 +3284,20 @@ references:
       $\mathrm{MGL}/(p,t_1,t_2,\dots)\to H\mathbb{Z}/p$ in $\mathrm{SH}(\mathbb{F}_p)$, the bigrading of the $p$-completed stems
       over $\mathbb{F}_p$; same indexing as the atlas ($K^M_n$ in bidegree $(-n,-n)$, $L_{2n}$ in $(2n,n)$). The main
       theorem (Theorem 1.1) is structural. A published version was not checked. Cited by a note only.
+  - id: Bachmann2022Dedekind
+    type: article
+    authors: [Tom Bachmann]
+    title: $\eta$-periodic motivic stable homotopy theory over Dedekind domains
+    year: 2022
+    venue: Journal of Topology
+    volume: '15'
+    pages: 950–971
+    arxiv: '2006.02086'
+    doi: 10.1112/topo.12234
+    note: >-
+      Read as arXiv v3, pp. 11–12. Journal data (vol. 15, no. 2) and DOI from the bibliography of arXiv 2409.16962v4;
+      the published version was not read. Its $\underline{\pi}_*$ of an $\eta$-periodic spectrum is indexed by the
+      Milnor–Witt stem, as in the atlas's $\eta$-periodic atlas. In §5, 2 is invertible on all schemes.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -15134,6 +15148,40 @@ notes:
         Read in arXiv v2 pp. 1–2 and 18–19, text layer (clean LaTeX). Theorem 5.4 needs $F$ $\ell$-regular with
         $\mu_\ell\subset F$, or $F=\mathbb{Q}$ with $\ell$ regular; the note says only the latter. $c$ counts pairs of complex
         embeddings. The comparison with the atlas's bases and kinds of value is the atlas's.
+  - id: beyond_eta_periodic_z_half
+    kind: beyond
+    title: The $\eta$-periodic sphere over $\mathbb{Z}[1/2]$
+    text: >-
+      Bachmann carries Bachmann–Hopkins's computation of the $\eta$-periodic sphere from fields to schemes $S$
+      essentially smooth over a Dedekind scheme on which 2 is invertible: the homotopy sheaves of
+      $\mathbb{1}_S[\eta^{-1}]$ have the same form as over a field, $\underline{W}$ in degree 0,
+      $\underline{W}[1/2]\otimes\pi^s_*\oplus\operatorname{coker}(8n\colon\underline{W}_{(2)}\to\underline{W}_{(2)})$ in
+      degree $4n-1>0$, the same with the kernel in degree $4n>0$, and $\underline{W}[1/2]\otimes\pi^s_*$ otherwise. Over
+      $\mathbb{Z}[1/2]$ the Witt sheaf has no higher cohomology, so the groups are $\mathrm{W}(\mathbb{Z}[1/2])$ in degree 0,
+      $\pi^s_*[1/2]$ plus the cokernel or kernel of $8n$ on $\mathrm{W}(\mathbb{Z}[1/2])_{(2)}$ in degrees $4n-1$ and $4n$,
+      and $\pi^s_*[1/2]$ otherwise, with $\mathrm{W}(\mathbb{Z}[1/2])\cong\mathbb{Z}[g]/(g^2,2g)$, $g=\langle2\rangle-1$.
+      As groups: $\mathbb{Z}\oplus\mathbb{Z}/2$ in degree 0, $\pi^s_{4n-1}[1/2]\oplus\mathbb{Z}/2^{\nu_2(8n)}\oplus\mathbb{Z}/2$
+      in degree $4n-1$ (for $n=1$: $\mathbb{Z}/3\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2$), $\pi^s_{4n}[1/2]\oplus\mathbb{Z}/2$ in
+      degree $4n$; the extra $\mathbb{Z}/2$ against $\mathbb{R}$ is the class $g$. The atlas's $\eta$-periodic bases are
+      fields, where these are the values of the families `bh_eta_periodic_*`; $\mathbb{Z}[1/2]$ is not among them. The
+      evaluation of kernel and cokernel from $\mathrm{W}(\mathbb{Z}[1/2])$ is the atlas's.
+    about:
+      - {atlas: eta_periodic, source: {m: 0}}
+      - {atlas: eta_periodic, source: {m: 3}}
+      - {atlas: eta_periodic, source: {m: 4}}
+    citations:
+      - {ref: Bachmann2022Dedekind, locator: 'Proposition 5.2 (v3, p. 11)', note: 'S essentially smooth over a Dedekind scheme, 2 invertible (§5): π_*(1_S[η^{-1}]) as over fields; proof: "The proof of [BH20, Theorem 8.1] now goes through unchanged"'}
+      - {ref: Bachmann2022Dedekind, locator: 'Lemma 5.3, Example 5.4 (v3, pp. 11–12)', note: 'H^*(D, W) = 0 for * > 0 for D a localization of Z; the groups over Z[1/2], using W(Z[1/2])[1/2] ≃ Z[1/2]'}
+      - {ref: Bachmann2022Dedekind, locator: 'Remark 5.5 (v3, p. 12)', note: 'W(Z[1/2]) ≃ Z[g]/(g², 2g), g = ⟨2⟩ − 1; cited there as [BW21, proof of Theorem 5.11]'}
+      - {ref: BachmannHopkins2020EtaPeriodic, locator: 'Theorem 8.1 (v4, p. 48)', note: 'the case of fields'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Proposition 5.2, Lemma 5.3, Example 5.4 and Remark 5.5 read on the rendered pages 11–12 of arXiv 2006.02086v3. The
+        groups "as groups" (kernel $\mathbb{Z}/2$, cokernel $\mathbb{Z}/2^{\nu_2(8n)}\oplus\mathbb{Z}/2$, the case $n=1$
+        with $\pi^s_3[1/2]=\mathbb{Z}/3$) and the comparison with $\mathbb{R}$ are the atlas's.
   - id: beyond_characteristic_p_at_p
     kind: beyond
     title: Characteristic $p$, completed at $p$

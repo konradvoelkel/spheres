@@ -3292,3 +3292,15 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | BachmannHopkins2026Characteristic, arXiv:2611.02320v1 | §1.8 Notation, p. 6 (rendered page) | "S^{a,b} ... The
   motivic sphere of bidegree (a,b) ... Ω^{1,1} = Ω_{G_m} and Ω^{2,1} = Ω_{P^1}"; Theorem 7.6, p. 58: "π_{2*,*}MGL ≃ L_*" |
   `beyond_characteristic_p_at_p`
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Bachmann, η-periodic over Dedekind domains; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Bachmann2022Dedekind, arXiv:2006.02086v3 | Proposition 5.2, p. 11 (rendered page) | S essentially smooth
+  over a Dedekind scheme (2 invertible, §5): π_*(1_S[η^{-1}]) ≅ W (* = 0); W[1/2]⊗π^s_* ⊕ coker(8n: W_(2) → W_(2))
+  (* = 4n−1 > 0); W[1/2]⊗π^s_* ⊕ ker(8n: W_(2) → W_(2)) (* = 4n > 0); W[1/2]⊗π^s_* (else) | beyond_eta_periodic_z_half
+- 2026-12-06 | Bachmann2022Dedekind, arXiv:2006.02086v3 | Example 5.4 (pp. 11–12) and Remark 5.5 (p. 12), rendered
+  pages | π_*(1_{Z[1/2]}[η^{-1}]): W(Z[1/2]) at 0, π^s_*[1/2] ⊕ coker / ker of 8n on W(Z[1/2])_(2) at 4n−1 / 4n,
+  π^s_*[1/2] else; "W(Z[1/2]) ≃ Z[g]/(g², 2g)", g = ⟨2⟩ − 1 | beyond_eta_periodic_z_half
