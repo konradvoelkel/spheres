@@ -968,14 +968,18 @@ vocabularies:
           latex: \mathbb{Z}\oplus\mathbb{Z}
           plain: Z+Z
           note: rank and signature
-          citations: []
-          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+          citations:
+            - {ref: BachmannOstvaer2022, locator: 'proof of Theorem 5.3 (v2, p. 18)', note: 'GW(R) ≃ Z ⊕ Z{⟨−1⟩}, citing Lam 1973, Theorem 4.1 (not read)'}
+            - {ref: Levine2013, locator: 'Remarks 1.2 (v2, p. 3)', note: 'GW(R) = Z ⊕ Z via virtual rank and index'}
+          verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'read on the rendered pages; both cite the textbook fact, the original (Lam) not read'}
         - base: F_q
           latex: \mathbb{Z}\oplus\mathbb{Z}/2
           plain: Z+Z/2
           note: rank and discriminant, $q$ odd
-          citations: []
-          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+          citations:
+            - {ref: BachmannOstvaer2022, locator: 'proof of Theorem 5.3 (v2, p. 18)', note: 'GW(F_q) ≃ Z ⊕ Z/2 for the residue fields of O_F[1/2] (q odd), citing Lam 1973, Theorem 4.1 (not read)'}
+            - {ref: WilsonOstvaer2017, locator: 'proof of Theorem 1.3 (v2, p. 3)', note: 'GW(F_q) ≅ Z ⊕ Z/2, citing Scharlau, Ch. 2, 3.3 (not read)'}
+          verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'read on the rendered pages; the originals (Lam, Scharlau) not read'}
     - id: W
       latex: \W
       plain: W
@@ -991,8 +995,9 @@ vocabularies:
           latex: \mathbb{Z}
           plain: Z
           note: signature
-          citations: []
-          verification: {level: unverified, note: 'textbook fact (Lam, Ch. II); locator not yet read'}
+          citations:
+            - {ref: BachmannHopkins2020EtaPeriodic, locator: 'proof of Lemma 3.9(2) (v4, p. 16)', note: 'π_n(KO) ≃ W(R) ≃ Z for n ≡ 0 (mod 4), stated in passing'}
+          verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'read on the rendered page; the original (Sylvester''s law of inertia, Lam) not read'}
     - id: Z
       latex: \mathbb{Z}
       plain: Z

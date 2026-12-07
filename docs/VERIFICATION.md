@@ -3438,3 +3438,16 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   abh_p1_freudenthal_iso, abh_p1_freudenthal_edge, unchanged. The rule the TODO asked for was already in the data; the
   derivation (fibre (min(2s − 2, p − 2))-connected, iso for m ≤ min(s, w) − 2, onto at m = min(s, w) − 1) was redone and
   agrees; only SPEC §2.4, §10 M4, DEVELOPMENT_PLAN and the table row above still called it "not implemented"
+- 2026-12-07 | BachmannOstvaer2022, arXiv:2102.01618v2 (the literature cache's PDF) | proof of Theorem 5.3 (p. 18),
+  rendered | presentations of GW of fields of characteristic ≠ 2 (citing Lam 1973, Theorem 4.1) give GW(R) ≃ Z ⊕ Z{⟨−1⟩},
+  GW(C) ≃ Z, GW(F_q) ≃ Z ⊕ Z/2, the F_q being residue fields of O_F[1/2] (q odd); a non-square a can be −1 iff
+  q ≡ 3 mod 4 | evaluations GW at R, GW at F_q (vocabularies.sheaves). Second-hand: Lam not read
+- 2026-12-07 | Levine2013, arXiv:1201.0279v2 | Remarks 1.2 (p. 3), rendered | for k = R, GW(R) = Z ⊕ Z, by virtual rank
+  and index | evaluation GW at R (second source)
+- 2026-12-07 | WilsonOstvaer2017, arXiv:1601.06398v2 | proof of Theorem 1.3 (p. 3), rendered | n = 0 via Morel's
+  π_0 = GW, "GW(F_q) ≅ Z ⊕ Z/2 as shown by Scharlau" (Ch. 2, 3.3, not read) | evaluation GW at F_q (second source)
+- 2026-12-07 | BachmannHopkins2020EtaPeriodic, arXiv:2005.06778v4 | proof of Lemma 3.9(2) (p. 16), rendered | in passing:
+  π_n(KO) ≃ W(R) ≃ Z if n ≡ 0 mod 4 | evaluation W at R. Second-hand: the original (Sylvester, Lam) not read
+- 2026-12-07 | Kelly, arXiv:1608.02913v1 | Example 35 (p. 13), rendered | q odd: K^MW_0(F_q) ≅ Z ⊕ Z/2; K^MW_{−n}(F_q),
+  n > 0, i.e. W(F_q), is Z/4 for q ≡ 3 mod 4 and Z/2[ε]/ε² for q ≡ 1 mod 4 (citing Lam 2005) | nothing entered: the
+  base F_q (q odd) does not fix q mod 4, so W at F_q has no single value (TODO)

@@ -123,7 +123,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so).
 - [ ] Frontier (`scripts/frontier.py`, searches in `research/literature/frontier-searches.yaml`): the first 32 cells searched were nearly all gaps of the atlas itself, not of the literature. Fix: tables whose stated range exceeds their cells (`dugger_isaksen_c_motivic_mw_stems_3_4` has no cell at (−1,−4); `dugger_isaksen_r_motivic_negative_stems` states every s < 0 but stops at weight −5); contraction families that stop after one step (π_{b+1,b}(P¹) = W for b ≥ 3, Morel 2012 Cor. 6.34, Lemma 1.48); Guillou–Isaksen 2024 Tables 12.1, 13.1, 13.2 for the C₂ cells (15,12), (16,12), (17,12) and Belmont–Isaksen 2022 for (15,8); tom Dieck, *Transformation Groups* II.4 for the C₂ self-maps of low fixed dimension. Then the next cells of the list.
 - [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
-- [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
+- [ ] $\W(\mathbb{F}_q)$ has no evaluation: it is $\mathbb{Z}/4$ for $q\equiv3$ and $\mathbb{Z}/2[\epsilon]/\epsilon^2$ for
+  $q\equiv1\bmod4$ (arXiv 1608.02913v1, Example 35, read 2026-12-07), and the base `F_q` ($q$ odd) does not fix $q\bmod4$.
+  Needs two bases (or a value depending on $q$) first; the evaluations of GW at ℝ, 𝔽_q and of W at ℝ are cited at second
+  hand (Lam, Scharlau not read).
 - [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic

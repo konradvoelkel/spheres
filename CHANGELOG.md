@@ -35,6 +35,13 @@
   the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
 - Konrad approved the logo (`web/assets/logo.svg`, `scripts/logo.py`) and the preview images (`web/assets/og/`).
 
+## 2026-12-07 — GW and W of $\mathbb{R}$ and $\mathbb{F}_q$ at a locator
+
+- The evaluations $\GW(\mathbb{R})=\mathbb{Z}\oplus\mathbb{Z}$, $\GW(\mathbb{F}_q)=\mathbb{Z}\oplus\mathbb{Z}/2$ and
+  $\W(\mathbb{R})=\mathbb{Z}$ are now cited at locators read on the page (Bachmann–Østvær 2022, Levine 2013,
+  Wilson–Østvær 2017, Bachmann–Hopkins) and `citation_checked`; the textbook originals (Lam, Scharlau) were not read.
+  $\W(\mathbb{F}_q)$ stays without a value: it depends on $q\bmod4$, which the base `F_q` does not fix.
+
 ## 2026-12-07 — The $\mathbb{P}^1$-Freudenthal range rule is in place
 
 - The TODO item "`freudenthal_range` rule" was already done on 2026-12-04 as the map rules `abh_p1_freudenthal_iso`
