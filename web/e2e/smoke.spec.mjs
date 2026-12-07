@@ -518,7 +518,12 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   expect((await col("uses")).map(Number)).toEqual(uses);                           // the order survives a reload
   await page.getByRole("button", { name: "newest first" }).click();
   await expect(page).toHaveURL(/\/refs\/$/);
-  // works nobody here has a copy of: a badge in the list leads to the call for help below it, and back
+  // works nobody here has a copy of: a link at the top and a badge in the list lead to the call for help below it
+  const jump = page.locator("#unseen-jump a");
+  await expect(jump).toHaveText(`Sources not yet seen (${await page.locator("ol.unseen > li").count()})`);
+  await jump.click();
+  await expect(page).toHaveURL(/#not-seen$/);
+  await expect(page.locator(".wanted")).toContainText("Wanted");
   const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
   await badge.click();
   await expect(page).toHaveURL(/#unseen-Oda1979$/);
@@ -820,6 +825,9 @@ test("pull requests: with PUBLIC_REPO empty no page links the repository, and /c
   await expect(page.locator("h1")).toHaveText("Add information");
   await expect(page.locator("#pull-request")).toHaveCount(0);
   await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
+  // finding a source not yet seen is a way to contribute, with or without the form and the repository
+  await expect(page.locator('#find-source a[href="/refs/#not-seen"]')).toBeVisible();
+  await expect(page.locator('#find-source a[href="/refs/#unseen-Oda1979"]')).toHaveText("Oda 1979");
   await page.goto("/about/");
   await expect(page.locator("main")).not.toContainText("pull request");
   await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
@@ -860,6 +868,7 @@ test.describe("pull requests, once the repository is public", () => {
     await expect(pr).toContainText("a source with its locator");
     await expect(pr).toContainText("unverified until the cited statement has been read at its locator");
     await expect(pr).toContainText("CC0 1.0");
+    await expect(page.locator("#pull-request ~ #find-source h2")).toHaveText("Find a source we have not seen");   // after the pull requests
     await page.goto("/about/");
     await expect(page.locator(`#contributing ~ p a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toBeVisible();
     await expect(page.locator("main")).toContainText("pull request");

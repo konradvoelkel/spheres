@@ -1578,6 +1578,10 @@ const refsNewest = [...B.references].sort((a, b) => (b.year - a.year) || refAlph
 const refCite = (r) => `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}.`;
 const UNSEEN = [...B.references].filter((r) => r.not_seen).sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
 const unseenSection = !UNSEEN.length ? "" :
+  // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
+  `<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>` +
+  `<p class="wanted-sub">Dead or alive, preferably as a PDF</p>` +
+  `<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>` +
   `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
   `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not found a copy. ` +
   `If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ` +
@@ -1588,7 +1592,8 @@ const unseenSection = !UNSEEN.length ? "" :
     `<br><span class="legend">${r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet."}</span></li>`).join("")}</ol>`;
 page("/refs/", {
   title: "References", description: "The literature cited by the atlases, with the results that cite each source.", script: true,
-  body: `<h1>References</h1><p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
+  body: `<h1>References</h1>${UNSEEN.length ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
+    `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>` : ""}<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
     `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
     `<ol id="reflist">${refsNewest.map((r) => {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
@@ -1622,6 +1627,12 @@ const writePage = (path, o) => page(path, WRITE ? { ...o, body: o.body + (o.tail
 const PULL_REQUEST = !REPO ? "" : `\n<section id="pull-request">
 <h2>As a pull request</h2>
 <p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until the cited statement has been read at its locator (so far every such check was made by Claude); the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the MIT licence.</p>
+</section>`;
+// Finding a copy of a work cited only at second hand is a contribution too (the list is on /refs/); shown with the write
+// path off as well.
+const FIND_SOURCE = !UNSEEN.length ? "" : `\n<section id="find-source">
+<h2>Find a source we have not seen</h2>
+<p>The atlas cites ${UNSEEN.length === 1 ? "one work" : `${UNSEEN.length} works`} only at second hand, as other sources quote them, because nobody here has found a copy: ${UNSEEN.map((r) => `<a href="/refs/#unseen-${esc(r.id)}">${esc((r.authors[0] || "").split(/\s+/).pop())} ${r.year}</a>`).join(", ")}. If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ${WRITE ? "use the form above or " : ""}write to the address in the <a href="/impressum/">Impressum</a>. What each would settle is in the list of <a href="/refs/#not-seen">sources not yet seen</a>.</p>
 </section>`;
 writePage("/contribute/", {
   title: "Add information", narrow: true, script: true, noindex: true,
@@ -1660,7 +1671,7 @@ writePage("/contribute/", {
 <p><button type="submit">Submit for moderation</button></p>
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
-  tail: PULL_REQUEST,
+  tail: PULL_REQUEST + FIND_SOURCE,
 });
 writePage("/submissions/", {
   title: "Submissions", narrow: false, script: true, noindex: true,

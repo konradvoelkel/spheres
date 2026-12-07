@@ -412,3 +412,14 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .databox h2 { font-size: 1rem; margin: 0.3rem 0; }
 .databox dl.facts { margin: 0.3rem 0; }
 @media (max-width: 40rem) { .databox dl.facts { display: block; } .databox dl.facts dd { margin: 0 0 0.5rem; } }
+/* "Most wanted" poster above "Sources not yet seen" on /refs/. */
+.wanted { max-width: 22rem; margin: 2.5rem auto 0.5rem; padding: 1rem 1.25rem 1.1rem; text-align: center; transform: rotate(-1.5deg);
+  background: #f4e4bc; color: #3b2a14; border: 3px double #6b4f2a; border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
+  font-family: Rockwell, "Roboto Slab", "Courier New", Georgia, serif; }
+.wanted p { margin: 0; }
+.wanted-most { font-size: 1.1rem; letter-spacing: 0.5em; text-transform: uppercase; }
+.wanted-big { font-size: 2.6rem; line-height: 1.05; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.wanted-sub { margin-top: 0.35rem !important; font-style: italic; border-top: 1px solid #6b4f2a; padding-top: 0.35rem; }
+.wanted-reward { margin-top: 0.35rem !important; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+@media (prefers-color-scheme: dark) { .wanted { background: #3a2f1c; color: #f1e2bf; border-color: #c9a66b; } .wanted-sub { border-top-color: #c9a66b; } }
+@media print { .wanted { transform: none; box-shadow: none; } }
