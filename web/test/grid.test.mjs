@@ -95,6 +95,9 @@ test("a localized value shows on a second line beside the integral one", () => {
   assert.equal(secondValue({ h: 0, al: [{ h: 1 }, { h: 2, lz: two }] }).h, 2);    // the first localized one
   assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 2, lz: two }] }), null);     // main value already 2-complete
   assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 3, lz: { m: "∧₃" } }] }).h, 3);
+  // a localized zero is not a second line (π^s₁₂₆: "∧₅ 0" under "?"); the next localized value is
+  assert.equal(secondValue({ h: 0, al: [{ h: 1, pl: "0", lz: { m: "∧₅" } }] }), null);
+  assert.equal(secondValue({ h: 0, al: [{ h: 1, pl: "0", lz: { m: "∧₅" } }, { h: 2, pl: "Z/2", lz: two }] }).h, 2);
 });
 
 test("rationalized values stay in the ℚ view; a completed base is filled from the integral one (SPEC §13.20, §13.21)", () => {

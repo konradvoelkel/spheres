@@ -3048,3 +3048,41 @@ Not entered: that the stable J-homomorphism sends a reflection to $-1\in\pi^s_0$
 $\pi_0O\to\pi^s_0$, from $\mathbb{Z}/2$ into $\mathbb{Z}$, hence zero; the units $\pm1$ come from the map of spaces
 $O\to QS^0$, which no source read here states. The note on stem 0 says only what the signs of the degree count. The
 linking-number definition of the Hopf invariant (Hopf 1931) was not read; that note stays `unverified`.
+
+## Log, 2026-12-06 (Claude, sources for the maps between the atlases)
+
+Five map definitions had no source, or one not yet read. Read in the literature cache (arXiv text layers, page numbers checked
+against the form feeds):
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Asok–Fasel–Williams, arXiv 1804.05030v2 | §3.1, "Real realization of endomorphism rings" (p. 14) | for $k\subset\mathbb{R}$, $X\mapsto X(\mathbb{R})$ extends to $\mathrm{H}_\bullet(k)\to\mathrm{H}_\bullet$ (MV99 §3, DI04 §5.3); $\mathbb{G}_m$ realizes to $S^0$, so $S^{p+q\alpha}$ realizes to $S^p$ | map `real_unstable` |
+| Heller–Ormsby, arXiv 1401.4728v3 | §4.4, Proposition 4.8 and the definition after it (p. 21) | the $C_2$-Betti realization is a strong symmetric monoidal left Quillen functor from $\mathbb{P}^1$-spectra over $\mathbb{R}$ to $S^{1+\sigma}$-spectra, $\mathbb{P}^1\mapsto S^{1+\sigma}$; $\mathrm{Re}^{C_2}_{B,\varphi}=\mathrm{Re}^{C_2}_B\circ\varphi^*$ | map `real_stable` |
+| Heller–Ormsby | §4.5, before Proposition 4.13, and Proposition 4.13 (p. 23) | for $k$ formally real, $\psi\colon k[i]\hookrightarrow\mathbb{C}$ gives the Betti realization $\mathrm{Re}_{B,\psi}=\psi^*\mathrm{Re}_B\colon\mathrm{SH}_{k[i]}\to\mathrm{SH}$; restriction $\mathrm{res}^{C_2}_{e}$ after $\mathrm{Re}^{C_2}_{B,\varphi}$ equals $\mathrm{Re}_{B,\psi}$ after base change | maps `complex_stable`, `underlying_c2_stable` |
+| Heller–Ormsby | proof of Lemma 4.14 (p. 24) | geometric fixed points of a suspension spectrum are the suspension spectrum of the fixed points; the $C_2$-geometric fixed points of the realized $\Sigma^\infty X_+$ give $\Sigma^\infty X(\mathbb{R})_+$ | map `real_stable` |
+| May 1996 (manuscript, read 2026-12-04, see that log) | I (2.2), (2.3) (ms p. 15) | the fixed point functor $X\mapsto X^G$ on based $G$-spaces, right adjoint to the trivial action | map `fixed_points_c2_unstable` |
+
+The atlas's own steps: AFW's $S^{p+q\alpha}$ is the atlas's $S^{p+q,q}$; the stable real realization is read as $\Phi^{C_2}$ after
+$C_2$-Betti realization, which sends $S^{p,q}$ to $S^{p-q}$; $(S^{p,q})^{C_2}=S^{p-q}$, the trivial summand of $\mathbb{R}^{p,q}$.
+Not read: Panin–Pimenov–Röndigs (the construction Heller–Ormsby follow for the complex case), Morel–Voevodsky §3.3.
+Still without a source: `stab_motivic` and `underlying_c2_unstable` (definitions; the atlas names none).
+
+## Log, 2026-12-06 (Claude, the two tables of Isaksen–Wang–Xu side by side)
+
+Read on arXiv (cache copies, `pdftotext -layout`): the survey 2001.04247v1 (the atlas's `IsaksenWangXu2020PNAS`), Table 1
+(pp. 3–5), and the paper 2001.04511v3 (`IsaksenWangXu2023`), Table 1 (printed pp. 5–7) and §1.2 (p. 5). Rows 20–90 compared
+column by column (2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-periodic part). They differ in seven rows:
+
+| Stem | 2020 survey (v1) | 2023 paper (v3) | In the atlas |
+|---|---|---|---|
+| 40 | $2^3\cdot4$ | $2^4\cdot4$ | the survey's value; open Dissent entry `iwx_stem_40_two_versions` |
+| 70 | $2^5\cdot4^2$ or $2^6\cdot4$ | $2^5\cdot4^2$ | open, after Burklund–Isaksen–Xu 2024, which revise the stem |
+| 71 | $2^6\cdot4\cdot8$ or $2^5\cdot4\cdot8$ | $2^6\cdot4\cdot8$ | open, as for 70 |
+| 84 | $2^6$ or $2^5$ or $2^4\cdot4$ | $2^6$ or $2^5$ | open, three alternatives (the survey's) |
+| 85 | three alternatives | the same three and $2^7\cdot4$ | open, now four; open Dissent entry `iwx_stem_85_alternatives` |
+| 86 | four alternatives | $2^4\cdot8^2$ or $2^2\cdot4\cdot8^2$ | open, the survey's four |
+| 87 | $2^8$ or $2^7$ or $2^6\cdot4$ or $2^5\cdot4$ | $2^5\cdot4$ | open, the survey's four |
+
+Rows 82 and 83 differ as well, but the atlas already has the values of Burklund–Isaksen–Xu 2024, which agree with the 2023
+paper. Not changed: stems 84, 86 and 87 (the 2023 table narrows them, and in 87 it determines the group). The published PNAS
+text was not read.

@@ -59,14 +59,20 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Contact for both formal-conjectures and the Tau Ceti homotopy roadmaps: Paul Lezeau. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list. Details: the formalization register of 2026-12-05 (scratchpad, not in git).
 - [ ] Papers to obtain for the literature campaign: 8 left after Konrad's batches of 2026-12-06 (Oda 1979, Tangora 1970, Smith's series, Oka 1975/1977, Thomas–Zahler 1976, Liulevicius's Memoir, Barratt–Jones–Mahowald 1983, and the lower-priority rest), in `research/literature/for-konrad-pdfs.md` (local), section B; section C maps the received files to campaign ids. No page needs Konrad's eyes: every page called "garbled" has a legible image (Mahowald's Memoir 72 Table 4.2 too; its layout, not the scan, defers lead L087).
+- [ ] Isaksen–Wang–Xu's 2023 table against the 2020 survey (decisions 36–37, local sheet): stem 40 (open Dissent entry
+  `iwx_stem_40_two_versions`; the 2023 value agrees with Ravenel and Kochman), and stems 84, 86, 87, which the 2023 table
+  narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 ### Data
 
 - [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them.
+  The author crawl stops (Konrad, 2026-12-06); instead, once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on
+  homotopy groups of spheres in the atlases' theories and triage them. Next look: early January 2027.
 - [ ] Étale atlas: model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
-- [ ] Maps marked `unverified` (real realization, complex/real realization of stable stems, fixed points and underlying on the unstable side): read a source at a locator.
+- [ ] Maps without a source: `stab_motivic` and `underlying_c2_unstable` (definitions; read one at a locator). Not read:
+  Panin–Pimenov–Röndigs, the construction of the stable complex realization that Heller–Ormsby follow.
 - [ ] Import more published tables. Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
   differentials, hidden extensions and charts only), so their $\mathbb{C}$-motivic stems need the atlas's own reading of
   the $E_\infty$ charts, a derivation rather than a transcription: wait for the range rule (Stable-range imports, M4).
@@ -93,7 +99,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
 - [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
 - [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
-- [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries.
+- [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries. The ranges look
+  wrong: (1) says $d\geq0$, (3) says $d\geq2$ but its proof uses Theorem 7.2.1 ($d\geq4$); the $d=2$ cells of
+  `abh_first_stem_s3` rest on (3) alone (Konrad's decision 38, local sheet).
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær, once the range rule exists.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).

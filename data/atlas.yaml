@@ -769,7 +769,7 @@ vocabularies:
       to_base: integral
       description: $X\mapsto X(\mathbb{R})$; $S^{p,q}\mapsto S^{p-q}$, $\pi_{a,b}\to\pi_{a-b}$.
       citations: [{ref: AsokFaselWilliams2020, locator: 'p. 14, Real realization of endomorphism rings (v2)', note: 'the functor H•(k) → H• for k ⊂ R (citing MV99 §3, DI04 §5.3); the real realization of S^{p+qα} is S^p'}]
-      verification: {level: unverified, note: 'standard (Morel–Voevodsky §3.3); not yet read at a locator'}
+      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: 'AFW write S^{p+qα} for the atlas S^{p+q,q}, so S^{p,q} goes to S^{p−q} (the atlas translation)'}
     - id: c2_unstable_realization
       label: $C_2$-realization
       kind: c2_betti
@@ -808,8 +808,8 @@ vocabularies:
       requires_property: complex_embedding
       to_base: integral
       description: $\pi_{s,w}(\mathbb{1}_{\mathbb{C}})\to\pi^s_s$.
-      citations: []
-      verification: {level: unverified, note: 'standard; not yet read at a locator'}
+      citations: [{ref: HellerOrmsby2014Galois, locator: '§4.5, before Proposition 4.13 (v3, p. 23)', note: 'the stable Betti realization Re_{B,ψ} = ψ* Re_B : SH_{k[i]} → SH for a complex embedding ψ; the construction they follow is Panin–Pimenov–Röndigs'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: 'Panin–Pimenov–Röndigs not read'}
     - id: real_stable
       label: Real realization
       kind: real_betti
@@ -818,8 +818,8 @@ vocabularies:
       requires_property: real_embedding
       to_base: integral
       description: $\pi_{s,w}(\mathbb{1}_{\mathbb{R}})\to\pi^s_{s-w}$.
-      citations: []
-      verification: {level: unverified, note: 'standard; not yet read at a locator'}
+      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading'}
     - id: c2_stable_realization
       label: $C_2$-realization
       kind: c2_betti
@@ -873,8 +873,8 @@ vocabularies:
       requires_property: null
       to_base: integral
       description: $(S^{p,q})^{C_2}=S^{p-q}$.
-      citations: []
-      verification: {level: unverified, note: definition}
+      citations: [{ref: May1996, locator: 'I (2.2), (2.3) (ms p. 15)', note: 'the fixed point functor X ↦ X^G on based G-spaces, right adjoint to giving a based space the trivial action'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: '(S^{p,q})^{C₂} = S^{p−q} (the trivial summand of R^{p,q}) is the atlas step; May read 2026-12-04'}
     - id: underlying_c2_stable
       label: Underlying
       kind: underlying
@@ -883,8 +883,8 @@ vocabularies:
       requires_property: null
       to_base: integral
       description: Forgetting the action; $\pi^{C_2}_{s,w}\to\pi^s_s$.
-      citations: []
-      verification: {level: unverified, note: definition}
+      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.13 (v3, p. 23)', note: 'the restriction res^{C₂}_{e} : SH_{C₂} → SH; after C₂-Betti realization it is the complex Betti realization of the base change to k[i]'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: 'HO use the restriction functor, they do not define it there'}
     - id: underlying_c2_unstable
       label: Underlying
       kind: underlying
@@ -13539,19 +13539,20 @@ entries:
       plain: '?'
       bounds:
         contains: ['(\mathbb{Z}/3)^{2}']
-        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + (Z/4)^2 / (Z/2)^5 + (Z/4)^2 / (Z/2)^4 + (Z/4)^3; linked to the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + (Z/4)^2 / (Z/2)^5 + (Z/4)^2 / (Z/2)^4 + (Z/4)^3 / (Z/2)^7 + Z/4 (the last one only in the 2023 paper); linked to the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
     statement: >-
-      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{85}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{3}$. The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32.
+      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{85}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{3}$; their 2023 paper adds a fourth, $(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4$ (see the open Dissent entry `iwx_stem_85_alternatives`). The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32.
     techniques:
       - {id: adams_spectral_sequence, role: primary}
     citations:
       - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 85 (v1, p. 5)'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 85 (v3, p. 7)', note: 'four alternatives for the 2-primary v1-torsion, the fourth (Z/2)^7 + Z/4'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives"
+      note: "the open status is the source's: Table 1 lists alternatives; the 2023 row read 2026-12-06"
     lean: {status: none}
     added: '2026-12-04'
   - id: classical_stable_pi_86_iwx
@@ -16294,6 +16295,64 @@ errata:
       note: >-
         Isaksen's §1.4 read on the page image of v2, p. 4; Wang–Xu on the page images of v2, pp. 2 and 4. The published
         Memoir was not checked for a correction.
+    added: '2026-12-06'
+  - id: iwx_stem_40_two_versions
+    kind: disagreement
+    title: Isaksen–Wang–Xu, the 2-primary part of $\pi^s_{40}$ in the 2020 survey and in the 2023 paper
+    statement: >-
+      The two tables of Isaksen, Wang and Xu differ in stem 40. The survey (arXiv v1 of the PNAS paper) gives the
+      2-primary $v_1$-torsion as $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$, so the 2-primary part of $\pi^s_{40}$ has order
+      $2^6$; the 2023 paper gives $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$, order $2^7$. Both add the $v_1$-periodic
+      $\mathbb{Z}/2$ and the odd-primary $\mathbb{Z}/3$. Ravenel's and Kochman's tables also have order $2^7$. The published
+      PNAS text has not been read.
+    sources:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1, Table 1, row 40 (v1, p. 4)', says: '2-primary $v_1$-torsion $2^3\cdot4$, odd-primary 3, $v_1$-periodic 2'}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 40 (v3, p. 6)', says: '2-primary $v_1$-torsion $2^4\cdot4$, odd-primary 3, $v_1$-periodic 2'}
+      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', says: 'a 2-primary group of order $2^7$ in stem 40, with the omitted $v_1$-periodic summand'}
+      - {ref: Kochman1990, locator: 'Appendix 1 (p. 295)', says: 'order $2^7$ in stem 40'}
+    about:
+      - {atlas: classical_stable, source: {k: 40}}
+    resolution:
+      state: open
+      text: >-
+        Three sources against one: the 2023 paper, Ravenel and Kochman agree on order $2^7$, which suggests a slip in the
+        2020 table. Whether the published PNAS version corrects it is not known here.
+    atlas_choice: >-
+      The cell keeps the value of the 2020 table, $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$, from
+      `iwx_stable_stems_20_90`, until the published PNAS text is read; the 2023 value would be
+      $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
+      note: the two Isaksen–Wang–Xu rows read on arXiv; Ravenel and Kochman as the table `ravenel_stable_stems_34_45_two_primary` records them
+    added: '2026-12-06'
+  - id: iwx_stem_85_alternatives
+    kind: disagreement
+    title: Isaksen–Wang–Xu, the alternatives for $\pi^s_{85}$ in the 2020 survey and in the 2023 paper
+    statement: >-
+      The 2020 survey (arXiv v1 of the PNAS paper) lists three possibilities for the 2-primary $v_1$-torsion of
+      $\pi^s_{85}$: $(\mathbb{Z}/2)^6\oplus(\mathbb{Z}/4)^2$, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ or
+      $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^3$. The 2023 paper lists these three and a fourth,
+      $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$ (order $2^9$, like the second). In the neighbouring stems 84, 86 and 87 the
+      2023 table has fewer alternatives than the survey.
+    sources:
+      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1, Table 1, row 85 (v1, p. 5)', says: three alternatives}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 85 (v3, p. 7)', says: 'four alternatives, the fourth $2^7\cdot4$'}
+      - {ref: IsaksenWangXu2023, locator: '§1.2 (v3, p. 5)', says: 'from stem 84 on, uncertainties remain in the 2-primary $v_1$-torsion'}
+    about:
+      - {atlas: classical_stable, source: {k: 85}}
+    resolution:
+      state: open
+      text: >-
+        The group stays undetermined in both. Neither text read says whether the survey left a possibility out or the
+        paper keeps one that the survey had excluded.
+    atlas_choice: >-
+      The open entry `classical_stable_pi_85_iwx` lists all four alternatives: the wider list is the safe reading.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-06'
     added: '2026-12-06'
 efforts:
   - id: mathlib_homotopy_group

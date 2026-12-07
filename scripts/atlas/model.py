@@ -848,6 +848,11 @@ class Atlas:
                                 | set(r["base"].get("requires", []) or [])
                             ),
                             localization=rloc or c.localization,
+                            # an open "?" with bounds keeps them across the isomorphism ("nonzero" from
+                            # Ivanov–Mikhailov–Wu at π₄(S²) carries over to π₄(S³)); a localized copy does not
+                            bounds=c.bounds
+                            if _valueless(c) and not rloc
+                            else None,
                         )
                     )
         return out

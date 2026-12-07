@@ -135,8 +135,9 @@ export function correspond(cell, variant, st, to, last = null) {
  */
 export function secondValue(variant) {
   if (!variant?.al) return null;
-  // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §13.20)
-  return variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m) || null;
+  // a rationalized value is not a second line: it belongs to the ℚ view (SPEC §13.20). Nor is a localized zero: "∧₅ 0"
+  // under an open "?" read as the answer (π^s₁₂₆, cross-check of 2026-12-06); that a p-part vanishes stays in the drawer
+  return variant.al.find((o) => o.lz && o.lz.k !== "rationalization" && o.lz.m !== variant.lz?.m && o.pl !== "0") || null;
 }
 
 const isRational = (x) => x?.lz?.k === "rationalization";

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-06 (late) — map sources, two Isaksen–Wang–Xu tables, "≠ 0" across the Hopf fibration
+
+- Five of the seven maps that named no source, or an unread one, now cite one read at a locator (log in
+  `docs/VERIFICATION.md`): real realization (Asok–Fasel–Williams p. 14), complex and real realization of the stable stems
+  and the underlying map (Heller–Ormsby 2014, Prop. 4.8, 4.13, Lemma 4.14), fixed points on the unstable side (May
+  1996, I (2.2)). Motivic stabilization and the unstable underlying map are still definitions without one.
+- The 2020 survey and the 2023 paper of Isaksen–Wang–Xu compared row by row: they differ in stems 40, 70, 71 and
+  82–87. Two open Dissent entries: stem 40 (order $2^6$ in the survey, which the atlas follows, against $2^7$ in the
+  paper, Ravenel and Kochman) and stem 85 (the paper adds a fourth alternative, now listed in the cell).
+- An open "?" with bounds keeps them across an isomorphism rule: π₄(S³) and π₆(S³) no longer list a bare "?" from the
+  Hopf fibration beside their values, but "≠ 0", Ivanov–Mikhailov–Wu's bound.
+- A localized zero is not a second line under an open cell (π^s₁₂₆ showed "∧₅ 0" under "?"); the drawer still lists it.
+
 ## 2026-12-06 — sources not yet seen; tables that wrap; Strickland's Toda.m cross-checked; pages of sane size; cite a cell
 
 - From the UX review (LMFDB editors, Pieter Belmans; SPEC §13.25): every cell's drawer has "Cite this cell", a
