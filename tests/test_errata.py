@@ -179,7 +179,13 @@ def test_didnt_understand(validate_codes: ValidateCodes) -> None:
     # "Didn't understand" (Konrad, 2026-12-07): one source is enough, open until an expert settles the reading
     d = with_erratum(
         kind="unclear",
-        sources=[{"ref": "Ref1", "locator": "Thm 2", "says": "a range printed as d ≥ 0"}],
+        sources=[
+            {
+                "ref": "Ref1",
+                "locator": "Thm 2",
+                "says": "a range printed as d ≥ 0",
+            }
+        ],
         resolution={"state": "open", "text": "Two readings; for an expert."},
         verification={"level": "unverified"},
     )
