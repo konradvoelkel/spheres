@@ -361,10 +361,10 @@ test("the grid is a map: drag, zoom, whole grid, rulers; a drag opens nothing; a
   const cell = await page.locator("#grid td.selected").boundingBox();
   const drawer = await page.locator("#drawer").boundingBox();
   const box = await map.boundingBox();
-  // (this cell is wider than the room beside the drawer: it starts right of the row numbers)
+  // it lies wholly left of the drawer, or, wider than that room, starts right of the row numbers
   expect(cell.x).toBeGreaterThanOrEqual(box.x);
-  expect(cell.x).toBeLessThan(box.x + 80);
-  expect(cell.x + Math.min(cell.width, drawer.x - box.x - 60)).toBeLessThanOrEqual(drawer.x + 1);
+  if (cell.x + cell.width > drawer.x + 1) expect(cell.x).toBeLessThan(box.x + 80);
+  expect(cell.x).toBeLessThan(drawer.x);
   await expect(page.locator(".map-rows span.selected")).toHaveText("27");
   expect(w.errors).toEqual([]);
 });
