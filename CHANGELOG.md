@@ -4,6 +4,8 @@
 
 - `/notes/` opens with a "Start here" box: the three beginner notes (stem 0, stem 1, the Hopf invariant) in reading
   order, above the chapters, and first in the page's subnavigation.
+- A grid cell that shows a sheaf on its base names the base by its label for screen readers ("W(perfect field k)"),
+  no longer by its id ("W(perfect_field)").
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

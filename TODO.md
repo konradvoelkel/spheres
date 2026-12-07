@@ -158,7 +158,6 @@ Finding one's way:
   prime" beside "char 0", "ℂ"): short labels, the long form as tooltip.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
-- [ ] Grid cells' `aria-label` names base ids ("W(perfect_field)", "GW(char0_field)"): use the base's label.
 - [ ] The "proved in Lean" badge on item pages is not a link to their `#lean`; `/news/`, "What the first release will
   contain", names neither `/data/` nor the Lean proofs.
 - [ ] Entry pages: "In the other atlases" collapsed, one line per map (π₅₁ repeats one rule 48×).

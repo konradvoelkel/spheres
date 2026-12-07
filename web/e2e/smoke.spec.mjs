@@ -817,6 +817,11 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(dd("Value")).toHaveText("Z/24");
   await expect(dd("As printed")).toContainText("πs3");
   await expect(dd("Read from")).toContainText("Stable stems");
+  // a sheaf with no evaluation on the base names the base by its label, not its id (UX review 2026-12-07)
+  await page.goto("/motivic-stable/#cell=_.6.6");
+  const w66 = page.locator("#grid td.selected button.cell");
+  await expect(w66).toHaveAttribute("aria-label", /^s = 6, w = 6: W\(perfect field k\); /);
+  await expect(w66).not.toHaveAttribute("aria-label", /perfect_field/);
   // a rationalized value along a link is marked ⊗ℚ, not "="
   await page.goto("/motivic-unstable/s/1-1/#cell=1.1_2.0");
   const kq = drawer.locator("ul.links li li", { hasText: "(1)" }).first();

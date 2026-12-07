@@ -801,8 +801,13 @@ function leanOf(a, c, cand) {
   const own = !cand.via && !["transport", "rule_iso", "rule_sum"].includes(cand.origin);
   return own && leanProved(cand.origin_id) ? { lq: leanAnchor(LEAN_BY.statements[cand.origin_id][0].key) } : {};
 }
+// A sheaf on a base with no recorded evaluation is "W(perfect_field)" in the bundle (model.py sections_value, origin
+// "formal"); the grid's aria-label and the static table name the base by its label, "W(perfect field k)" (UX review
+// 2026-12-07).
+const shownPlain = (o) => (o.derived !== "formal" ? o.plain
+  : o.plain.replace(/\(([A-Za-z0-9_]+)\)$/, (m, id) => (bases[id] ? `(${plainLabel(bases[id].label)})` : m)));
 function otherVariant(cand, o, h, lean = {}) {
-  return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id, ...lean,
+  return { h: h(o.latex), pl: shownPlain(o), st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id, ...lean,
     ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}), ...(o.fg ? { fg: o.fg } : {}),
     ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
     ...shownExtras(o, h),
@@ -929,7 +934,7 @@ function explorerBody(a, pg, isIndex, home = false) {
         const cand = c.cands[s.c];
         used.add(cand.origin_id);
         if (cand.via && allItems[cand.via]) used.add(cand.via);
-        v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
+        v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: shownPlain(s), st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note, ...leanOf(a, c, cand),
           ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
