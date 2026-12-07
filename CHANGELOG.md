@@ -128,6 +128,11 @@ From the second SEO audit's action plan (fixes 6–12).
 - Adams, *On the nonexistence of elements of Hopf invariant one* (Bull. AMS 64, 1958) and the proof (Ann. of Math. 72,
   1960): references `Adams1958`, `Adams1960` and the problem `hopf_invariant_one` with its history (Hopf 1935 as
   G. W. Whitehead reports it, Whitehead 1950, Adams 1958, Adams 1960).
+- G. W. Whitehead, *On the homotopy groups of spheres and rotation groups* (Ann. of Math. 43, 1942) and *The
+  (n+2)nd homotopy group of the n-sphere* (Ann. of Math. 52, 1950): references `Whitehead1942`, `Whitehead1950Stem2`.
+  The 1942 paper takes the 2-stem as 0 after Pontrjagin's 1938 announcement: a fourth source of the existing Dissent
+  entry `pontryagin_pi_5_s_3_zero` (instead of the new erratum the proposal drafted), the 1950 note part of its
+  resolution.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

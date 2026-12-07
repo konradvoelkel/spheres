@@ -3491,3 +3491,12 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   (b) [ι_{n−1}, ι_{n−1}] ≠ 0 in π_{2n−3}(S^{n−1}), (c) no element of Hopf invariant one in π_{2n−1}(S^n), (d) Sq^n is zero
   on H^m(S^m ∪ E^{m+n}; Z_2); "classical" that the four are equivalent and false for n = 2, 4, 8 (complex numbers,
   quaternions, Cayley numbers); n = 1 "trivial and exceptional" | problem hopf_invariant_one (statement, step 1960)
+- 2026-12-07 | Whitehead1942, JSTOR scan of Ann. of Math. 43 (the literature cache's `pdf/local-15c071bbb5fc3144.pdf`,
+  sha256 15c071bbb5fc3144) | Theorem 4 and its proof, p. 638; Introduction and footnote 5, p. 634, 110 dpi | "But
+  π_{n+3}(S^{n+1}) = 0 for n > 1⁵, and hence H_{2,n} maps π_2(R_n) on π_{n+3}(S^{n+1})"; Theorem 4: H_{m,n} maps π_m(R_n)
+  onto π_{m+n+1}(S^{n+1}) for m = 1 and for m = 2, n > 1; footnote 5: Pontrjagin, C. R. Acad. Sci. URSS 19 (1938),
+  147–149, 361–363 | erratum pontryagin_pi_5_s_3_zero (fourth source, widened), reference Whitehead1942
+- 2026-12-07 | Whitehead1950Stem2, scan of Ann. of Math. 52 (`library-cuts/whitehead-1950-gww7-ocr.pdf`, sha256
+  82d7d736730c189b) | first paragraph and footnote 1, p. 245, 110 dpi | π_{n+2}(S^n) is cyclic of order two for all n ≥ 2,
+  "This contradicts a result announced by Pontrjagin in 1938"; footnote 1: obtained also by Pontrjagin, C. R. Acad. Sci.
+  URSS 70 (1950), 957–959, by an entirely different proof | erratum pontryagin_pi_5_s_3_zero (resolution)
