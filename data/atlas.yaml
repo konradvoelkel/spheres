@@ -20,7 +20,7 @@ atlases:
     path: motivic-stable
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field, Spec_Z, Spec_Z_p]
-    display: {m_min: -1, m_max: 64, w_min: -5, w_max: 6}
+    display: {m_min: -1, m_max: 64, w_min: -5, w_max: 18}
   - id: eta_periodic
     label: Motivic, η inverted
     kind: eta_periodic
@@ -3891,8 +3891,9 @@ references:
       version was not compared. Journal data from the bibliography of Quigley (arXiv 1905.03902v2), not checked against the
       journal. Over $\mathbb{C}$ at the prime $2$, 2-completed: a non-nilpotent self map $w_1^4$ of $\mathbb{1}/\eta$ of
       bidegree $(20,12)$, and six $w_1$-periodic families of nonzero classes (Theorem 3.12). Its $\pi_{a,b}$ is the atlas's
-      $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$, Definition 3.1). The families are in the note
-      `andrews_w1_periodic_families`.
+      $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$, Definition 3.1). The six families are
+      `andrews_w1_periodic_nu_c`, `andrews_w1_periodic_nu2_c`, `andrews_w1_periodic_nu3_c`,
+      `andrews_w1_periodic_eta2_eta4_c`, `andrews_w1_periodic_sigmabar_c` and `andrews_w1_periodic_sigmabar_nu_c`.
   - id: WendtWittich2026
     type: preprint
     authors: [Matthias Wendt, Thor Wittich]
@@ -9554,6 +9555,236 @@ families:
         $0\to I^2\to I\to I/I^2\to0$ along $F^\times\to F^\times/F^{\times2}$, and the obstruction on the 2-primary roots of
         unity vanishes). $I(F)^2\cong\mathbb{Z}/2$ is the atlas's computation from the ring $\mathrm{W}(F)$ of Theorem 1.44.
     added: '2026-12-07'
+  - id: andrews_w1_periodic_nu_c
+    atlas: motivic_stable
+    title: '$P^n(\nu)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 1
+    source: {s: 3 + 20*n, w: 2 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\nu)$, detected by $P^n(\alpha_{2/2})$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\nu)$ in
+      $\pi_{3+20n,2+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=1$: for $n=0$ the class is $\nu$ in $\pi_{3,2}$, a cell the atlas already holds ($\mathbb{Z}/24$).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: andrews_w1_periodic_nu2_c
+    atlas: motivic_stable
+    title: '$P^n(\nu^2)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 1
+    source: {s: 6 + 20*n, w: 4 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\nu^2)$, detected by $P^n(\alpha_{2/2}^2)$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\nu^2)$ in
+      $\pi_{6+20n,4+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=1$: for $n=0$ the class is $\nu^2$ in $\pi_{6,4}$, a cell the atlas already holds ($\mathbb{Z}/2$).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: andrews_w1_periodic_nu3_c
+    atlas: motivic_stable
+    title: '$P^n(\nu^3)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 1
+    source: {s: 9 + 20*n, w: 6 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\nu^3)$, detected by $P^n(\alpha_{2/2}^3)$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\nu^3)$ in
+      $\pi_{9+20n,6+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=1$: for $n=0$ the class is $\nu^3=\eta^2\sigma+\eta\epsilon$ in $\pi_{9,6}$, a cell the atlas already holds (2-completed $(\mathbb{Z}/2)^2$).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: andrews_w1_periodic_eta2_eta4_c
+    atlas: motivic_stable
+    title: '$P^n(\eta^2\eta_4)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 0
+    source: {s: 18 + 20*n, w: 11 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\eta^2\eta_4)$, detected by $P^n(\alpha_1^2\beta_{4/3})$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\eta^2\eta_4)$ in
+      $\pi_{18+20n,11+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=0$: for $n=0$ the class is $\eta^2\eta_4$ (Proposition 3.3). So $\eta_4\in\pi_{16,9}$, which Andrews defines as the unique
+      class detected by $\beta_{4/3}$ (Definition 3.2), is nonzero too; the atlas does not enter that cell separately.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: 'Definition 3.2 (p. 5); Proposition 3.3 (p. 7)', note: 'β_{4/3} ∈ H^{2,18,9} detects a unique class η_4 ∈ π_{16,9}; η²η_4 is the composite S^{18,11} → Σ^{18,11}1/η → Σ^{−2,−1}1/η → S^{0,0} through w_1^4'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: andrews_w1_periodic_sigmabar_c
+    atlas: motivic_stable
+    title: '$P^n(\bar\sigma)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 0
+    source: {s: 19 + 20*n, w: 11 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\bar\sigma)$, detected by $P^n(z_{19})$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\bar\sigma)$ in
+      $\pi_{19+20n,11+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=0$: for $n=0$ the class is $\bar\sigma=\langle\nu,\sigma,\eta\sigma\rangle$ (Definition 3.6).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: andrews_w1_periodic_sigmabar_nu_c
+    atlas: motivic_stable
+    title: '$P^n(\bar\sigma\nu)$ is nonzero over $\mathbb{C}$, $2$-completed'
+    params: [n]
+    where: n >= 0
+    source: {s: 22 + 20*n, w: 13 + 12*n}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains the $w_1$-periodic class $P^n(\bar\sigma\nu)$, detected by $P^n(z_{19}\alpha_{2/2})$ in the motivic Adams–Novikov spectral sequence (Andrews, Theorem 3.12 and Lemma 3.14); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
+      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\bar\sigma\nu)$ in
+      $\pi_{22+20n,13+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
+      sphere are nonzero. The groups themselves are not determined there. The family starts at $n=0$: for $n=0$ the class is $\bar\sigma\nu$.
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
+      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Definition 3.11, Theorem 3.12 and Lemma 3.14 read on the page image (p. 8, 110 dpi, the bidegrees at 300 dpi) of the
+        2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16); §2 on pp. 3–4, Definitions 3.1, 3.2, 3.6 and Proposition
+        3.3 on pp. 5 and 7, the proof of Theorem 3.12 on p. 10 (100 dpi). The paper's
+        $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). The published version (Proc.
+        AMS 2018) was not read; its numbering may differ.
+    added: '2026-12-07'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -18042,40 +18273,6 @@ notes:
         degrees in (2.4), (2.5), checked against the paper's own dimensions in Corollary 6.2 and Lemma 6.3; the values
         244, 388 and 524 at $p=5$ are the atlas's. "A nonzero $p$-component" from a nonzero element, and "cyclic,
         generated by this product" from Lemma 6.3, are the atlas's steps. Nakamura–Oka was not read.
-  - id: andrews_w1_periodic_families
-    kind: beyond
-    title: Six $w_1$-periodic families over $\mathbb{C}$ (Andrews), beyond the window
-    text: >-
-      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews builds a non-nilpotent self map
-      $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates six families of classes, for every
-      $n\geq0$: $P^n(\nu)\in\pi_{3+20n,2+12n}$, $P^n(\nu^2)\in\pi_{6+20n,4+12n}$, $P^n(\nu^3)\in\pi_{9+20n,6+12n}$,
-      $P^n(\eta^2\eta_4)\in\pi_{18+20n,11+12n}$, $P^n(\bar\sigma)\in\pi_{19+20n,11+12n}$ and
-      $P^n(\bar\sigma\nu)\in\pi_{22+20n,13+12n}$. All of them are nonzero (Theorem 3.12), so these groups of the 2-completed
-      sphere are nonzero; the groups themselves are not determined there. The classes are detected in the motivic
-      Adams–Novikov spectral sequence by classes that map to the classical Adams classes $P^n(h_1)$, $P^n(h_1^2)$,
-      $P^n(h_1^3)$, $P^n(h_0^3h_3)$, $P^n(c_0)$, $P^n(c_0h_1)$. Here $\bar\sigma=\langle\nu,\sigma,\eta\sigma\rangle\in\pi_{19,11}$,
-      and $\eta_4\in\pi_{16,9}$ is the class detected by $\beta_{4/3}$, nonzero since $\eta^2\eta_4$ is. For $n=0$ the first
-      three families give $\nu$, $\nu^2$, $\nu^3$ in the cells $(3,2)$, $(6,4)$, $(9,6)$, which the atlas holds; every
-      other member has weight at least $11$, above the atlas's window ($w\leq6$), which is why this is a note and not six
-      families.
-    about:
-      - {atlas: motivic_stable, source: {s: 3, w: 2}}
-      - {atlas: motivic_stable, source: {s: 6, w: 4}}
-      - {atlas: motivic_stable, source: {s: 9, w: 6}}
-    citations:
-      - {ref: Andrews2018, locator: 'Definition 3.11 and Theorem 3.12 (preprint of 18 Oct 2014, p. 8)', note: 'the six classes, their bidegrees and their non-triviality'}
-      - {ref: Andrews2018, locator: 'Lemma 3.14 (p. 8); proof of Theorem 3.12 (p. 10)', note: 'the detecting classes, which map to the classical Adams classes P^n(h_1), P^n(h_1^2), P^n(h_1^3), P^n(h_0^3h_3), P^n(c_0), P^n(c_0h_1)'}
-      - {ref: Andrews2018, locator: 'Definition 3.2 (p. 5); Proposition 3.3, Definition 3.6 (p. 7)', note: 'β_{4/3} ∈ H^{2,18,9} detects a unique class η_4 ∈ π_{16,9}; η²η_4 is the composite S^{18,11} → Σ^{18,11}1/η → Σ^{−2,−1}1/η → S^{0,0} through w_1^4; σ̄ = ⟨ν, σ, ησ⟩ ∈ π_{19,11}, no indeterminacy, nonzero'}
-      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
-    verification:
-      level: citation_checked
-      by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Read on the page images of the 2014 preprint (Konrad's local copy, sha256 4ddb7b95bb16), pp. 1, 3–5, 7–8 and 10
-        (110 dpi). The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). That
-        $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step. The published version (Proc. AMS 2018) was not
-        read; its numbering may differ.
   - id: beyond_c2_a_torsion_period
     kind: beyond
     title: The period in the weight of the $a$-torsion of the $C_2$-equivariant stems

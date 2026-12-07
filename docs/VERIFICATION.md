@@ -3756,3 +3756,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   Theorems 2.5c, 2.6c; Theorem 8.4: for j ≥ 15 the origin of the generator of im J in the j-stem is 3, 2, 5 for
   j ≡ 0, 1, 3 (8); for j = 8k − 1 the element of order 2^a has sphere of origin 5+8b, 6+8b, 7+8b, 1+8b for a = 1+4b,
   2+4b, 3+4b, 4b | reference note Mahowald1982 (the statement not entered)
+- 2026-12-07 | Andrews2018, preprint of 18 October 2014 (the literature cache's `pdf/local-4ddb7b95bb165d55.pdf`, sha256
+  4ddb7b95bb165d55) | Definitions 3.9–3.11, Theorem 3.12, Definition 3.13, Lemma 3.14, p. 8, 110 dpi (the bidegrees at
+  300 dpi) | for n ≥ 0: P^n(ν) ∈ π_{3+20n,2+12n}, P^n(ν²) ∈ π_{6+20n,4+12n}, P^n(ν³) ∈ π_{9+20n,6+12n}, P^n(η²η_4) ∈
+  π_{18+20n,11+12n}, P^n(σ̄) ∈ π_{19+20n,11+12n}, P^n(σ̄ν) ∈ π_{22+20n,13+12n}, "non trivial"; detected by P^n(α_{2/2}),
+  P^n(α_{2/2}²), P^n(α_{2/2}³), P^n(α_1²β_{4/3}), P^n(z_19), P^n(z_19α_{2/2}) | families andrews_w1_periodic_nu_c,
+  _nu2_c, _nu3_c, _eta2_eta4_c, _sigmabar_c, _sigmabar_nu_c
+- 2026-12-07 | Andrews2018, same | §2 (pp. 3–4), Definitions 3.1, 3.2 (p. 5), Proposition 3.3, Lemma 3.5, Definition 3.6,
+  Corollary 3.8 (p. 7), Lemma 4.7 and the proof of Theorem 3.12 (p. 10), 100 dpi | ground field always C, prime 2; the
+  MANSS converges to π_{t−s,w}(X^_2); η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}; η_4 ∈ π_{16,9} the unique class detected by
+  β_{4/3}; η²η_4 factors through w_1^4; σ̄ = ⟨ν, σ, ησ⟩ ∈ π_{19,11}, no indeterminacy, nonzero; the six detecting classes
+  map to P^n(h_1), P^n(h_1²), P^n(h_1³), P^n(h_0³h_3), P^n(c_0), P^n(c_0h_1) ≠ 0 | the same six families

@@ -232,6 +232,12 @@ From the second SEO audit's action plan (fixes 6–12).
   says what the author's correction (Ann. of Math. 120, 1984, 399–400, read) changes: none of the theorems the atlas
   cites; Theorem 8.4, printed garbled, is restated there (the sphere of origin of the image-of-J generators in stems
   $j\geq15$). The note names the restated theorem; it is not entered as an item.
+- The motivic stable grid's window grows from weight $w\leq6$ to $w\leq18$ (Konrad: "widening the window is fine"), so
+  that Andrews's six $w_1$-periodic families over $\mathbb{C}$ (2-completed; Theorem 3.12 of `Andrews2018`) enter as
+  families with cells: `andrews_w1_periodic_nu_c`, `andrews_w1_periodic_nu2_c`, `andrews_w1_periodic_nu3_c` (from
+  $n=1$), `andrews_w1_periodic_eta2_eta4_c`, `andrews_w1_periodic_sigmabar_c`, `andrews_w1_periodic_sigmabar_nu_c` (from
+  $n=0$), each "nonzero". The beyond note `andrews_w1_periodic_families` leaves. The wider window adds 792 grid cells
+  and 21 open cells (15 from families already in the data, 6 from the new ones).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
