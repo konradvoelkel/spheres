@@ -59,6 +59,14 @@
   plain wheel still moves the grid and hands over to the page at its edge. Without JavaScript the grid scrolls as
   before; printing is unchanged. Still to do: drawing only the cells in view, and the plain table on its own page.
 
+## 2026-12-07 — Beyond the atlas: the K(2)- and E(2)-local spheres; results out of scope are recorded
+
+- New note `beyond_k2_local_sphere` (kind `beyond`): the chromatic tower and spectral sequence, Behrens's $\pi_*S_{E(2)}$
+  at $p\geq5$ and Beaudry's $\alpha$-family in the $K(2)$-local sphere at $p=2$, read as lower bounds for the classical
+  stable stems (cells 7, 23, 38); two new references (`Behrens2012SE2`, `Beaudry2017AlphaFamily`).
+- The literature runbook says it now (Konrad: such results "might/will influence entries in our atlases"): a result
+  outside every atlas that bears on cells is `action: note` and goes to a Beyond note, not dropped.
+
 ## 2026-12-07 — Four sources not yet seen; Konrad's part5 delivery read
 
 - Konrad found no copy of four works; each is now a reference marked `not_seen` and listed on `/refs/` under

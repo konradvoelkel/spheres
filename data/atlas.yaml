@@ -2960,6 +2960,26 @@ references:
       Mathematics style with placeholder header (Volume 00), pages numbered 1–30 like the published pages; the published
       version was not compared; volume, pages and DOI are from Crossref (lead L109). A survey: the image of J, the EHP sequence,
       Mahowald's Memoir (1967), the family $\eta_j$ (1977) and the image of J in the EHP sequence (1982).
+  - id: Behrens2012SE2
+    type: article
+    authors: [Mark Behrens]
+    title: The homotopy groups of $S_{E(2)}$ at $p\geq5$ revisited
+    year: 2012
+    venue: Advances in Mathematics
+    volume: '230'
+    pages: 458–492
+    arxiv: '1002.0807'
+    note: >-
+      Read as arXiv v4 (23 Mar 2012), Introduction (pp. 1–2); journal data from Beaudry's reference list. Recomputes
+      Shimomura–Yabe's $\pi_*S_{E(2)}$ at $p\geq5$, corrects bookkeeping errors in it (Remarks 6.4–6.6) and deduces the
+      $K(2)$-local groups (Theorem 7.7).
+  - id: Beaudry2017AlphaFamily
+    type: preprint
+    authors: [Agnès Beaudry]
+    title: The $\alpha$-family in the $K(2)$-local sphere at the prime 2
+    year: 2017
+    arxiv: '1712.09083'
+    note: Read as arXiv v1, the Theorem of the introduction (p. 3) and Corollary 4.17 (p. 17).
   - id: MillerRavenelWilson1977
     type: article
     authors: [Haynes R. Miller, Douglas C. Ravenel, W. Stephen Wilson]
@@ -15824,6 +15844,35 @@ notes:
         Read in arXiv v3 pp. 1–3, text layer (clean LaTeX). The paper works at the prime 2 throughout (p. 2). Belmont–Isaksen–Kong
         and Kong–Quigley are named as Remark 1.1 cites them, not read. The comparison with the $\eta$-periodic resolution
         is made in the paper's introduction (p. 1, quoting Bachmann–Hopkins); the example cells are the atlas's.
+  - id: beyond_k2_local_sphere
+    kind: beyond
+    title: The $K(2)$- and $E(2)$-local spheres
+    text: >-
+      The $p$-local sphere is the limit of its chromatic tower $\cdots\to S_{E(2)}\to S_{E(1)}\to S_{E(0)}$
+      (Hopkins–Ravenel), and the chromatic spectral sequence $\pi_kM_nS\Rightarrow\pi_kS_{(p)}$ assembles the stable
+      stems from the monochromatic layers (`chromatic_spectral_sequence`). The first layer is the image of J
+      ($\pi_*S_{E(1)}$); the second holds the Miller–Ravenel–Wilson $\beta$-family (`mrw_beta_family_nonzero`, stem 38 at
+      $p=5$). Behrens recomputes Shimomura–Yabe's $\pi_*S_{E(2)}$ at $p\geq5$, correcting it, and deduces
+      $\pi_*S_{K(2)}$; at $p=2$, Beaudry shows that the topological $\alpha$-family (the image of J, stem 7 for instance)
+      maps nontrivially to $\pi_*S_{K(2)}$. For the classical stable atlas these results bound from below: a class of
+      $\pi^s_k$ whose image in a $K(2)$- or $E(2)$-local sphere is nonzero is itself nonzero. The families of
+      `bbq_192_periodic_not_tmf_detected` (stem 23 and its 192-periodic companions) are nonzero in the $K(2)$-local stems
+      at $p=2$ as well. The atlas holds no chromatic localizations, so none of these local groups is a value here.
+    about:
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 23}}
+      - {atlas: classical_stable, source: {k: 38}}
+    citations:
+      - {ref: Behrens2012SE2, locator: 'Introduction (v4, pp. 1–2): the chromatic tower, chromatic convergence [HR92], the chromatic spectral sequence; π_*S_{E(1)} the image of J, the β-family H⁰(M₀²); [SY95] computed π_*S_{E(2)} at p ≥ 5, corrected in Remarks 6.4–6.6'}
+      - {ref: Beaudry2017AlphaFamily, locator: 'Theorem (introduction, v1, p. 3) and Corollary 4.17 (p. 17): at p = 2 the family detected by the α''s in π_*S maps non-trivially to π_*S_{K(2)}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Behrens read on the page images of arXiv v4, pp. 1–2; Beaudry on the page images of arXiv v1, pp. 3 and 17. The
+        lower-bound reading (a nonzero image forces a nonzero class), the stems 7, 23, 38 and the link to the
+        `bbq_192_periodic_not_tmf_detected` family are the atlas's; Behrens's Theorems 7.6 and 7.7 themselves were not read.
   - id: beyond_number_rings_localized
     kind: beyond
     title: The sphere over $\mathbb{Z}[1/2]$, localized at 2

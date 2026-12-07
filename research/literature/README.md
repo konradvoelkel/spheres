@@ -212,6 +212,14 @@ cites:
   `π_{6,4} ≅ ℤ/2` over a field of characteristic 0) is `propose` with an `entry:`, not `propose_later`.
 - `action: note` records a statement without proposing an entry (already in the atlas, a relation between
   elements, or a lemma worth knowing).
+- **A result outside every atlas is still a finding** (Konrad, 2026-12-07: such results "might/will influence entries
+  in our atlases"). A chromatic localization ($K(n)$- or $E(n)$-local spheres, the chromatic layers), a completion the
+  atlas lacks (at $\eta$, at a prime where the atlas has no base) or a related theory ($\mathit{tmf}$, $\mathit{KO}$) is
+  `action: note`, never left out: say in `claim` what it implies for the atlas's cells, if anything (a class with a
+  nonzero image there is nonzero in the stems, a lower bound; a periodic family; a layer of the chromatic spectral
+  sequence), and name the nearest cells in `compare.note`. The verifier collects such notes into a "Beyond the atlas"
+  note in `data/atlas.yaml` (`kind: beyond`, for example `beyond_k2_local_sphere`). Results that touch no atlas at all
+  (finite-group cohomology, say) stay as they are.
 - `action: needs_konrad` only for an unsettled conflict with the atlas, an index translation you are unsure about, or a
   statement whose text is unreadable at the crucial point. Say why in `compare.note`.
 - Statements with conditions (a field of characteristic $\neq2$, a conjecture assumed) carry them in `claim`

@@ -3392,3 +3392,8 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   130 dpi | k infinite perfect, char k != 2: the Pontryagin–Thom map A^u(Gamma_k) -> pi_0(S_k)(k) is a surjective ring
   map with kernel ker(d), hence pi_0(S_k)(k) = GW(k); "does not use Morel's computation of pi_0" | morel_stable_zero_line
   (confirming citation, w = 0; Konrad's request)
+- 2026-12-07 | Behrens2012SE2 (arXiv 1002.0807v4), Beaudry2017AlphaFamily (arXiv 1712.09083v1), the literature cache's
+  PDFs | Behrens pp. 1–2 (introduction); Beaudry p. 3 (Theorem) and p. 17 (Corollary 4.17), 110 dpi | the chromatic
+  tower and spectral sequence pi_k M_n S => pi_k S_(p), pi_*S_E(1) the image of J, the beta family H^0(M_0^2), SY95
+  corrected; at p = 2 the alpha family in pi_*S maps non-trivially to pi_*S_K(2) | beyond_k2_local_sphere (new; Konrad's
+  request, relayed 2026-12-07)
