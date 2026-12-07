@@ -134,7 +134,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which the atlas has no rule yet.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
-- [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).
+- [ ] Errata `wu_table_pi_25_s_7`, `wu_table_pi_17_s_9` (entered 2026-12-07, unverified): re-read the web table
+  (reference `WuSpheresTable`) at both cells to check its side (needs web access), and settle its `year`: the page is
+  undated, the record carries 2026, the year of the atlas's reading.
 
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 

@@ -3461,3 +3461,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   is Morel's η (his definition), and Σ^∞ keeps identities. Not claimed: that the degree map is an isomorphism (both sides
   are GW(k), but no source read compares the two identifications). Also read in the text layer of Morel 2012 (ms),
   Introduction, Corollaries 24–25: the same stable groups, η "the (suspension of the) Hopf map"
+- 2026-12-07 | Toda1962, scan of the reprint (Konrad's copy, SHA-256 5d45d036e7f12a82, PDF pages 193–194 = printed
+  pp. 186–187), rendered at 110 and 300 dpi | Chapter XIV, Table I (p. 186), row k = 8: n = 7 (2)³, n = 8 (2)⁴, n = 9
+  (2)³, n = 10 (2)², stable (2)²; Table II (p. 187), row k = 18: n = 7 "24 + 2", n = 9 "24 + 2", n = 10 "24 + (2)²" |
+  errata wu_table_pi_25_s_7 (π₂₅(S⁷) = Z/24 ⊕ Z/2) and wu_table_pi_17_s_9 (π₁₇(S⁹) = (Z/2)³), against the web table
+  (reference WuSpheresTable), whose values come from the campaign's cross-check of 2026-12-04, not re-read here (no web
+  access): both errata stay unverified for that side

@@ -1273,6 +1273,20 @@ references:
       ones. Chapter XIV (pp. 186–189) tabulates $\pi_{n+k}(S^n)$ for $k\leq19$ and the stable groups $G_k$ with generators.
       By the Contents and the Introduction (pp. 3–4), the 2-primary components are computed in Chapters IV–VII ($k\leq13$),
       X ($k=14,15$) and XII ($16\leq k\leq19$), the odd components in Chapter XIII; those chapters were not read.
+  - id: WuSpheresTable
+    type: misc
+    authors: [Jie Wu]
+    title: Table of the homotopy groups $\pi_{n+k}(S^n)$ (web page)
+    year: 2026
+    venue: web page, saved copy at Bielefeld of Wu's page at the National University of Singapore
+    url: https://www.math.uni-bielefeld.de/~sek/top/hopf/spheres.htm
+    note: >-
+      Undated: the year is that of the atlas's reading (2026-12-04), not of the page. A saved copy of Jie Wu's page
+      `www.math.nus.edu.sg/~matwujie/homotopy_groups_sphere.html` (named in its HTML), "with an extra color (lime) indicating
+      the stable part"; rows $k=0..19$, columns $n=1..20$ and the stable column; it names Toda's book as its source and
+      cites nothing else. Wikipedia's article on the homotopy groups of spheres bases its table on the NUS page. The title
+      is descriptive. Read once by the literature campaign on 2026-12-04 (the cross-check of 260 cells against the atlas);
+      not re-read since (no web access in the task of 2026-12-07).
   - id: Baez2008Numbers
     type: misc
     authors: [John C. Baez]
@@ -17815,6 +17829,66 @@ errata:
         atlas's step (exact sequence of the Hopf fibration, $\pi_i(S^1)=0$ for $i\geq2$); Toda's Table I as read for
         `toda_unstable_table`.
     added: '2026-12-06'
+  - id: wu_table_pi_25_s_7
+    kind: error
+    title: The web table of Wu at $\pi_{25}(S^7)$
+    statement: >-
+      The web table (Wu, saved copy at Bielefeld) gives $\pi_{25}(S^7)$ as $8+2^2+3$, that is $\mathbb{Z}/24\oplus(\mathbb{Z}/2)^2$. Toda's Chapter XIV, Table II, p. 187, row $k=18$, column $n=7$
+      gives $\mathbb{Z}/24\oplus\mathbb{Z}/2$, as does the atlas. Wikipedia's table, also based on Wu's page, agrees with Toda.
+    sources:
+      - ref: WuSpheresTable
+        locator: 'the table, row $k=18$, column $n=7$'
+        says: '8+2^2+3, i.e. Z/24 ⊕ (Z/2)^2'
+      - ref: Toda1962
+        locator: 'Chapter XIV, Table II, p. 187 (row $k=18$, column $n=7$)'
+        says: '24 + 2, i.e. Z/24 ⊕ Z/2'
+    about:
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: 25}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's table, the page's stated source, gives $\mathbb{Z}/24\oplus\mathbb{Z}/2$; the web table differs from its own source here.
+      by:
+        - {ref: Toda1962, locator: 'Chapter XIV, Table II, p. 187 (row $k=18$, column $n=7$)'}
+    atlas_choice: >-
+      The atlas keeps Toda's $\mathbb{Z}/24\oplus\mathbb{Z}/2$ (`toda_1962_unstable_tables`).
+    verification:
+      level: unverified
+      note: >-
+        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82);
+        the web table was read only by the literature campaign on 2026-12-04 (cross-check), not in this task: the web
+        side is second hand.
+    added: '2026-12-07'
+  - id: wu_table_pi_17_s_9
+    kind: error
+    title: The web table of Wu at $\pi_{17}(S^9)$
+    statement: >-
+      The web table (Wu, saved copy at Bielefeld) gives $\pi_{17}(S^9)$ as $2^2$, that is $(\mathbb{Z}/2)^2$. Toda's Chapter XIV, Table I, p. 186, row $k=8$, column $n=9$
+      gives $(\mathbb{Z}/2)^3$, as does the atlas. Wikipedia's table agrees with Toda; $(\mathbb{Z}/2)^2$ is the stable 8-stem, which $S^9$ exceeds by one class.
+    sources:
+      - ref: WuSpheresTable
+        locator: 'the table, row $k=8$, column $n=9$'
+        says: '2^2, i.e. (Z/2)^2'
+      - ref: Toda1962
+        locator: 'Chapter XIV, Table I, p. 186 (row $k=8$, column $n=9$)'
+        says: '(2)^3, i.e. (Z/2)^3'
+    about:
+      - {atlas: classical_unstable, target: {n: 9}, source: {i: 17}}
+    resolution:
+      state: resolved
+      text: >-
+        Toda's table, the page's stated source, gives $(\mathbb{Z}/2)^3$; the web table differs from its own source here.
+      by:
+        - {ref: Toda1962, locator: 'Chapter XIV, Table I, p. 186 (row $k=8$, column $n=9$)'}
+    atlas_choice: >-
+      The atlas keeps Toda's $(\mathbb{Z}/2)^3$ (`toda_1962_unstable_tables`).
+    verification:
+      level: unverified
+      note: >-
+        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82);
+        the web table was read only by the literature campaign on 2026-12-04 (cross-check), not in this task: the web
+        side is second hand.
+    added: '2026-12-07'
   - id: mimura_1965_pi_36_s_14
     kind: misprint
     title: Mimura 1965, the Appendix table at $\pi_{36}(S^{14})$

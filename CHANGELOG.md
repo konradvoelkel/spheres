@@ -35,6 +35,15 @@
   the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
 - Konrad approved the logo (`web/assets/logo.svg`, `scripts/logo.py`) and the preview images (`web/assets/og/`).
 
+## 2026-12-07 — Stabilization of η and of the degree; the web table of Wu at two cells
+
+- The last two implications marked `unknown` (the $\mathbb{P}^1$-stabilization of the Hopf class and of the
+  $\mathbb{A}^1$-degree) are now `nonzero` over fields of characteristic $\neq2$ (Morel 2004, §6.1, Theorem 6.2.2,
+  Corollary 6.4.5).
+- New reference `WuSpheresTable` (Jie Wu's table, the saved copy at Bielefeld; undated) and two errata where it differs
+  from Toda's tables, its stated source: $\pi_{25}(S^7)=\mathbb{Z}/24\oplus\mathbb{Z}/2$ and
+  $\pi_{17}(S^9)=(\mathbb{Z}/2)^3$ (Toda, Tables I–II, pp. 186–187, re-read). The web side is second hand (unverified).
+
 ## 2026-12-07 — GW and W of $\mathbb{R}$ and $\mathbb{F}_q$ at a locator
 
 - The evaluations $\GW(\mathbb{R})=\mathbb{Z}\oplus\mathbb{Z}$, $\GW(\mathbb{F}_q)=\mathbb{Z}\oplus\mathbb{Z}/2$ and
