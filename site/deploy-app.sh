@@ -7,7 +7,8 @@
 #
 # What ships is an allowlist, not the repo: the service modules (without the local dev server and
 # the fake Claude), scripts/atlas/ and the three scripts it imports (fmt_atlas, validate_atlas,
-# sync_lean_stubs). The publisher builds the site from
+# sync_lean_stubs), and the leads pipeline (scripts/leads/, find_leads, leads_pr, lit, status_numbers,
+# schema/leads.schema.json; its units are oneshot timers and need no restart). The publisher builds the site from
 # its own clone of origin/main; it does not need anything from here.
 #
 # All steps share one SSH connection: `ufw limit` counts new connections on port 22 and refuses the
@@ -80,6 +81,12 @@ cp service/requirements.txt "$out/service/"
 cp scripts/atlas/*.py "$out/scripts/atlas/"
 # imported lazily by atlas.contrib (apply) and the publisher (Lean statements of new items)
 cp scripts/fmt_atlas.py scripts/validate_atlas.py scripts/sync_lean_stubs.py "$out/scripts/"
+# the leads pipeline (research/leads-pipeline.md; units spheres-leads and spheres-leads-pr of the role):
+# its package with configuration, its two programs, the scripts it imports, and its file schema
+mkdir -p "$out/scripts/leads" "$out/schema"
+cp scripts/leads/*.py scripts/leads/config.yaml "$out/scripts/leads/"
+cp scripts/find_leads.py scripts/leads_pr.py scripts/lit.py scripts/status_numbers.py "$out/scripts/"
+cp schema/leads.schema.json "$out/schema/"
 
 step='connect'
 state="nothing transferred. 'Connection refused' is almost always ufw limit: wait a minute, do not retry at once"

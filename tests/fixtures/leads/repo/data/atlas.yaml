@@ -1,0 +1,37 @@
+# A synthetic atlas for the leads tests: invented references, items and Lean names. Not the real data.
+references:
+  - id: Alpha2020
+    authors: [Ada Alpha, Bert Beta]
+    title: Toy stems in a toy range
+    arxiv: '2001.00001'
+  - id: Beta2021
+    authors: [Bert Beta, Ada Alpha]
+    title: A second toy paper
+    doi: 10.1000/beta.2021
+  - id: Gamma2019
+    authors: [Carla Gamma]
+    title: The toy spectral sequence revisited
+    doi: 10.1000/gamma.2019
+  - id: Hopf1931
+    authors: [Heinz Hopf]
+    title: A classic everybody cites
+    doi: 10.1000/hopf.1931
+entries:
+  - id: toy.entry.one
+    citations: [{ref: Alpha2020, locator: Theorem 1}]
+  - id: toy.entry.two
+    citations: [{ref: Beta2021, locator: Theorem 2}, {ref: Gamma2019, locator: Table 3}]
+tables:
+  - id: toy.table
+    cells: [{value: '0', citations: [{ref: Gamma2019, locator: Table 3}]}]
+formalization_targets:
+  - item: toy.entry.one
+    why: Needs TauCeti.Sphere.fooBar from TauCeti.
+    needs: [ToyNeed.hurewiczIso]
+efforts:
+  - id: toy.effort.open
+    status: mathlib_pr_open
+    where: [{url: 'https://github.com/leanprover-community/mathlib4/pull/40001'}]
+  - id: toy.effort.merged
+    status: in_mathlib
+    where: [{url: 'https://github.com/leanprover-community/mathlib4/pull/39000'}]

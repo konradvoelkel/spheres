@@ -1,0 +1,27 @@
+{
+ "meta": {
+  "count": 3
+ },
+ "results": [
+  {
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Carla Gamma"
+     }
+    }
+   ],
+   "doi": null,
+   "id": "https://openalex.org/W9003",
+   "locations": [],
+   "primary_location": {
+    "landing_page_url": "https://arxiv.org/abs/2611.80001v1"
+   },
+   "publication_date": "2026-12-02",
+   "referenced_works": [
+    "https://openalex.org/W1001"
+   ],
+   "title": "A survey without the words"
+  }
+ ]
+}

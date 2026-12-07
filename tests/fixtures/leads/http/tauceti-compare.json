@@ -1,0 +1,16 @@
+{
+ "files": [
+  {
+   "filename": "TauCeti/Sphere.lean",
+   "patch": "@@ -1,2 +1,3 @@\n+theorem Sphere.fooBar : True := trivial\n+theorem homotopyGroup_sphere_one : True := trivial\n"
+  },
+  {
+   "filename": "TauCeti/Old.lean",
+   "patch": "@@ -1,1 +0,0 @@\n-def usedThing : Nat := 0\n"
+  },
+  {
+   "filename": "README.md",
+   "patch": "+theorem notLean : True := trivial\n"
+  }
+ ]
+}

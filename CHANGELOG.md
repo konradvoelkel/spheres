@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-07 — leads pipeline: new papers, mathlib and TauCeti progress, weekly PRs (built, not live)
+
+- `research/leads-pipeline.md`: a daily program without AI finds leads, a weekly run with Claude turns them into a
+  reviewed PR. Nothing runs on the server yet; the role steps are prepared in the server repo, the secrets and the
+  machine user are Konrad's (TODO M13).
+- A, daily (`scripts/find_leads.py`, `scripts/leads/`): arXiv (math.AT, AG, KT, GT, CT, LO, cs.LO; one request every
+  3 s), OpenAlex citations of the atlas's references, mathlib commits and pull requests, TauCeti tags against the pin;
+  matched against curated keywords (`scripts/leads/config.yaml`), the references' authors, the formalization targets
+  and efforts; scored, de-duplicated against earlier days and the atlas, written as schema-checked JSON Lines
+  (`schema/leads.schema.json`). Contracts with `deal`; tests replay synthetic recorded answers. A live run on
+  2026-12-07 gave 16 leads from 407 papers after tuning (classics like Hopf 1931 give no citation signal).
+- B, C, weekly (`scripts/leads_pr.py`): triage and one draft per paper by Sonnet 5.5 from the arXiv PDF, levels
+  clamped by code (`citation_checked` only with a read-log row at the item's own locator), contributions applied and
+  validated strictly, Lean stubs and status numbers regenerated, a PR by a machine user; review by Opus 5.5 in JSON,
+  approve only if every check passes. Every call books in the project's ledger ($5/day cap; estimate ≈ $3.50 a week).
+  Dry run with a fake Claude and a fake GitHub.
+- D, the gate (`.github/workflows/leads-gate.yml`, `scripts/leads_gate.py`): a bot PR merges only with allowed paths,
+  ≤ 20 items, no removals, no `lean.statement`, human proofs untouched, `VERIFICATION.md` append-only and naming every
+  newly checked item, the status numbers changed only in their block, and the label `leads-approved`.
+
 ## 2026-12-07 — The 2026 resolution release: recorded, nothing rests on it
 
 - Konrad asked to record the release of 6 December 2026 on Bhatt's IAS pages: an unsigned Lean 4 project (about 4.5

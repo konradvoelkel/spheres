@@ -1,0 +1,23 @@
+{
+ "meta": {
+  "count": 4
+ },
+ "results": [
+  {
+   "doi": "https://doi.org/10.48550/arxiv.2001.00001",
+   "id": "https://openalex.org/W1001"
+  },
+  {
+   "doi": "https://doi.org/10.1000/beta.2021",
+   "id": "https://openalex.org/W1002"
+  },
+  {
+   "doi": "https://doi.org/10.1000/gamma.2019",
+   "id": "https://openalex.org/W1003"
+  },
+  {
+   "doi": "https://doi.org/10.1000/hopf.1931",
+   "id": "https://openalex.org/W1004"
+  }
+ ]
+}

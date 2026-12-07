@@ -1,0 +1,14 @@
+{
+ "https://api.github.com/repos/TauCetiProject/TauCeti/compare/main-2026-12-01...main-2026-12-06": "tauceti-compare.json",
+ "https://api.github.com/repos/TauCetiProject/TauCeti/tags?per_page=100": "tauceti-tags.json",
+ "https://api.github.com/repos/leanprover-community/mathlib4/commits/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "mathlib-commit-a.json",
+ "https://api.github.com/repos/leanprover-community/mathlib4/commits/cccccccccccccccccccccccccccccccccccccccc": "mathlib-commit-c.json",
+ "https://api.github.com/repos/leanprover-community/mathlib4/commits/dddddddddddddddddddddddddddddddddddddddd": "mathlib-commit-d.json",
+ "https://api.github.com/repos/leanprover-community/mathlib4/commits?since=2026-12-05T00:00:00Z&until=2026-12-07T00:00:00Z&per_page=100&page=1": "mathlib-commits.json",
+ "https://api.github.com/repos/leanprover-community/mathlib4/pulls/40001": "mathlib-pull-40001.json",
+ "https://api.openalex.org/works?filter=cites:W1001|W1002|W1003|W1004,from_publication_date:2026-11-07&per-page=2&page=1&select=id,doi,title,publication_date,authorships,referenced_works,primary_location,locations&sort=publication_date:desc": "openalex-cites-p1.json",
+ "https://api.openalex.org/works?filter=cites:W1001|W1002|W1003|W1004,from_publication_date:2026-11-07&per-page=2&page=2&select=id,doi,title,publication_date,authorships,referenced_works,primary_location,locations&sort=publication_date:desc": "openalex-cites-p2.json",
+ "https://api.openalex.org/works?filter=doi:10.1000%2Fbeta.2021|10.1000%2Fgamma.2019|10.1000%2Fhopf.1931|10.48550%2Farxiv.2001.00001&per-page=2&page=1&select=id,doi&sort=publication_date:desc": "openalex-resolve.json",
+ "https://export.arxiv.org/api/query?search_query=%28cat%3Amath.AT+OR+cat%3Amath.GT%29+AND+submittedDate%3A%5B202611300000+TO+202612070000%5D&start=0&max_results=4&sortBy=submittedDate&sortOrder=ascending": "arxiv-p1.xml",
+ "https://export.arxiv.org/api/query?search_query=%28cat%3Amath.AT+OR+cat%3Amath.GT%29+AND+submittedDate%3A%5B202611300000+TO+202612070000%5D&start=4&max_results=4&sortBy=submittedDate&sortOrder=ascending": "arxiv-p2.xml"
+}

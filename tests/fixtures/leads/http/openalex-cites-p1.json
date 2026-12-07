@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "count": 3
+ },
+ "results": [
+  {
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Ada Alpha"
+     }
+    }
+   ],
+   "doi": "https://doi.org/10.48550/arxiv.2612.90001",
+   "id": "https://openalex.org/W9001",
+   "locations": [],
+   "primary_location": null,
+   "publication_date": "2026-12-02",
+   "referenced_works": [
+    "https://openalex.org/W1002",
+    "https://openalex.org/W1003"
+   ],
+   "title": "Toda brackets and the stable stems in a toy range"
+  },
+  {
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Paula Physics"
+     }
+    }
+   ],
+   "doi": "https://doi.org/10.1234/physics.1",
+   "id": "https://openalex.org/W9002",
+   "locations": [],
+   "primary_location": null,
+   "publication_date": "2026-12-02",
+   "referenced_works": [
+    "https://openalex.org/W1004"
+   ],
+   "title": "Monopoles and fluids"
+  }
+ ]
+}

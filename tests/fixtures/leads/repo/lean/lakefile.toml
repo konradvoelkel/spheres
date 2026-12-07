@@ -1,0 +1,6 @@
+name = "AtlasOfSpheres"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "main-2026-12-01"

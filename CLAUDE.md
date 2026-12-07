@@ -33,6 +33,7 @@ are in the gitignored `CLAUDE.local.md`.
 | `research/lean-tauceti-comparison.md` | TauCeti for the Lean side; Konrad's decision of 2026-12-07: a dependency, pinned to a nightly tag (SPEC §5.4), adapter `lean/AtlasOfSpheres/TauCeti.lean`. |
 | `research/lean-stacks-comparison.md` | Axiom's formalized Stacks project (not a dependency, 2026-12-07), placeholder-free companions (built: SPEC §5.6, `lean/AtlasOfSpheres/Companions.lean`), the gaps of the Lean track (not decided). |
 | `.claude/agents/literature-reader.md` | The subagent that reads one paper for the literature campaign (Sonnet, effort medium). |
+| `research/leads-pipeline.md` | The leads pipeline: daily leads without AI (`scripts/find_leads.py`), weekly PRs drafted and reviewed by Claude (`scripts/leads_pr.py`), the merge gate (`leads-gate`). |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |
 
 ## The one rule about the mathematics
@@ -100,6 +101,18 @@ Apply a contribution file (dry run shows the diff; `--write` changes `data/atlas
 
 ```bash
 uv run python scripts/apply_contribution.py CONTRIBUTION.yaml
+```
+
+Leads (research/leads-pipeline.md): the daily program replayed on the synthetic fixtures, and the weekly run as a
+dry run (copy of the repository, fake Claude, fake GitHub). A real weekly run costs money: never `--claude real`
+without Konrad's word.
+
+```bash
+uv run python scripts/find_leads.py --date 2026-12-07 --out /tmp/leads --repo tests/fixtures/leads/repo --config tests/fixtures/leads/config.yaml --replay tests/fixtures/leads/http
+```
+
+```bash
+uv run python scripts/leads_pr.py run --dry-run --leads /tmp/leads --out /tmp/leads-pr --today 2026-12-07 --replay tests/fixtures/leads/pdf
 ```
 
 The write path locally (site, `/api`, `/mod` with a fake Claude; build the site first):

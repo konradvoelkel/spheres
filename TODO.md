@@ -73,6 +73,15 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 - [ ] The 2026 resolution release (SPEC §13.27): should `conditional_on` also accept an effort id (`resolution_lean_2026`), so that a value resting on the release can be entered as conditional? Not built. No such value exists yet.
 
+- [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
+  fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
+  auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels); `weekly.bot_login`
+  in `scripts/leads/config.yaml` set to the machine user's login; then `site/deploy-app.sh` and `spheres_leads: true`
+  in the server inventory (role steps prepared in the server repo, committed, not applied). The first real weekly run
+  only on Konrad's word (it spends about $3.50); then `spheres_leads_pr: true`.
+- [ ] Leads pipeline, open decision: its ledger shares `spheres.db` with the submissions (group `spheres` can read
+  e-mail addresses); split the ledger into its own database (`service/store.py`, `service/mod.py`) or accept it.
+
 ### Data
 
 - [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):

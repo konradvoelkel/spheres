@@ -1,0 +1,118 @@
+# Configuration of the leads pipeline (research/leads-pipeline.md). Curated by hand from the atlas:
+# its atlases, techniques and problems. Read by scripts/find_leads.py and scripts/leads_pr.py.
+# Changing it changes tomorrow's leads, never earlier files.
+
+min_score: 3
+
+arxiv:
+  # math.AT core; math.AG and math.KT for the motivic side; math.GT, math.CT for foundations and
+  # geometric topology; math.LO, cs.LO for formalized and synthetic homotopy theory (§3.1).
+  categories: [math.AT, math.AG, math.KT, math.GT, math.CT, math.LO, cs.LO]
+  core: [math.AT, math.AG, math.KT]  # an author signal alone counts only here
+  window_days: 7
+  page_size: 200
+  max_pages: 5
+
+openalex:
+  window_days: 30
+  per_page: 200
+  max_pages: 3
+
+github:
+  mathlib_window_days: 2
+  max_commit_details: 10
+
+authors:
+  core_weight: 2   # an author of at least two atlas references
+  weight: 1
+  max_counted: 2   # so an author signal alone needs two core authors to pass the threshold
+
+# Classics cited across mathematics and physics: a citation of these says nothing (seen in the first
+# live run, 2026-12-07: Hopf 1931 cited by papers on monopoles and fluid flows).
+citation_ignore: [Hopf1931, MilnorMoore1965, KervaireMilnor1963, Adams1963, Adams1966, Browder1969,
+                  Serre1951, Serre1953, Quillen1971]
+
+# A phrase, its weight (1-3), and the atlases it points to. Matched on lit.title_key normal forms
+# (LaTeX, Unicode and ASCII spellings agree), as whole words, in the title (weight x2) and the abstract.
+keywords:
+  - {term: homotopy groups of spheres, weight: 3}
+  - {term: stable homotopy groups of spheres, weight: 3, atlases: [classical_stable]}
+  - {term: unstable homotopy groups, weight: 2, atlases: [classical_unstable]}
+  - {term: stable stems, weight: 3, atlases: [classical_stable, motivic_stable]}
+  - {term: stable stem, weight: 3, atlases: [classical_stable, motivic_stable]}
+  - {term: motivic stable stems, weight: 3, atlases: [motivic_stable]}
+  - {term: motivic sphere, weight: 3, atlases: [motivic_unstable, motivic_stable]}
+  - {term: motivic spheres, weight: 3, atlases: [motivic_unstable, motivic_stable]}
+  - {term: motivic homotopy, weight: 2, atlases: [motivic_unstable, motivic_stable]}
+  - {term: motivic stable homotopy, weight: 2, atlases: [motivic_stable]}
+  - {term: A^1-homotopy, weight: 2, atlases: [motivic_unstable]}
+  - {term: A^1-homotopy sheaves, weight: 3, atlases: [motivic_unstable]}
+  - {term: A^1-algebraic topology, weight: 3, atlases: [motivic_unstable]}
+  - {term: punctured affine space, weight: 3, atlases: [motivic_unstable]}
+  - {term: Milnor-Witt K-theory, weight: 2, atlases: [motivic_unstable, motivic_stable]}
+  - {term: Grothendieck-Witt, weight: 1, atlases: [motivic_stable]}
+  - {term: C_2-equivariant, weight: 2, atlases: [c2_unstable, c2_stable]}
+  - {term: equivariant stable stems, weight: 3, atlases: [c2_stable]}
+  - {term: R-motivic, weight: 2, atlases: [motivic_stable]}
+  - {term: C-motivic, weight: 2, atlases: [motivic_stable]}
+  - {term: eta-periodic, weight: 3, atlases: [eta_periodic]}
+  - {term: eta-inverted, weight: 3, atlases: [eta_periodic]}
+  - {term: etale homotopy, weight: 2, atlases: [etale]}
+  - {term: EHP sequence, weight: 3, atlases: [classical_unstable]}
+  - {term: EHP spectral sequence, weight: 3, atlases: [classical_unstable]}
+  - {term: Toda bracket, weight: 3}
+  - {term: Toda brackets, weight: 3}
+  - {term: Adams spectral sequence, weight: 2}
+  - {term: Adams-Novikov spectral sequence, weight: 2}
+  - {term: motivic Adams spectral sequence, weight: 3, atlases: [motivic_stable]}
+  - {term: slice spectral sequence, weight: 1, atlases: [motivic_stable]}
+  - {term: Kervaire invariant, weight: 2, atlases: [classical_stable]}
+  - {term: image of J, weight: 2, atlases: [classical_stable]}
+  - {term: J-homomorphism, weight: 2, atlases: [classical_stable]}
+  - {term: v_1-periodic, weight: 2}
+  - {term: Freudenthal suspension, weight: 2, atlases: [classical_unstable]}
+  - {term: P^1-Freudenthal, weight: 3, atlases: [motivic_unstable]}
+  - {term: Hopf invariant, weight: 2}
+  - {term: Hopf fibration, weight: 1}
+  - {term: James periodicity, weight: 2}
+  - {term: lambda algebra, weight: 2}
+  - {term: cofiber of tau, weight: 2, atlases: [motivic_stable]}
+  - {term: synthetic homotopy theory, weight: 1}
+  - {term: Brunerie, weight: 2, atlases: [classical_unstable]}
+
+# Lean: words in mathlib commit titles and TauCeti declaration names that touch the atlas's
+# formalization targets (formalization_targets, efforts). Matched like the keywords.
+lean_keywords:
+  - HomotopyGroup
+  - homotopy group
+  - homotopy groups
+  - sphere
+  - Hurewicz
+  - Freudenthal
+  - CW complex
+  - CWComplex
+  - singularHomology
+  - singular homology
+  - Eilenberg-Steenrod
+  - fundamental group
+  - FundamentalGroup
+  - covering map
+  - IsCoveringMap
+  - Serre fibration
+  - suspension
+  - loop space
+  - Hopf
+  - stableStem
+  - stable stem
+  - Grothendieck-Witt
+  - Witt ring
+
+# The weekly draft and review (B, C)
+weekly:
+  weekday: 1            # ISO weekday on or after which a week's PR is drafted (1 = Monday)
+  max_leads: 40         # sent to the triage
+  max_papers: 3         # PDFs read per week
+  budget_per_run: 4.00  # dollars this run may spend, below the project's daily cap
+  bot_login: spheres-leads-bot
+  reviewer_login: konradvoelkel
+  repository: konradvoelkel/spheres
