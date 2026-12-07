@@ -16,7 +16,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 22 |
 | Maps | 16 |
 | Map rules | 42 |
-| References | 195 (7 not yet seen) |
+| References | 196 (7 not yet seen) |
 | Techniques | 28 |
 | Notes | 47 (interpretation 18, numerology 15, beyond 14) |
 | Problems | 19 (proved 8, partly 6, open 4, refuted 1) |

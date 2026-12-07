@@ -121,6 +121,10 @@ From the second SEO audit's action plan (fixes 6–12).
   Theorems 7.2.1 and 7.2.2(3) is now an open value (`abh_first_stem_s3_low`, new; `abh_first_stem_punctured_low`, which
   wrote $\KM/24\mathbin{.}?$), so the stable value reaches the cells with $n\geq-5$: six cells of
   $\mathbb{A}^d\smallsetminus0$ gained it. Beyond the stable window ($n\leq-6$) the cells show the bound only.
+## 2026-12-07 — Campaign proposals applied
+
+- G. W. Whitehead, *A generalization of the Hopf invariant* (Ann. of Math. 51, 1950): reference `Whitehead1950GHI`;
+  the parity misprint of its introduction (kernel of the suspension at the edge) is recorded in the reference note.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
