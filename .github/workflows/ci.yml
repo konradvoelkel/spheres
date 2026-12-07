@@ -27,6 +27,13 @@ jobs:
           node-version: "24"
           cache: npm
       - run: uv sync --frozen
+      - name: No verification level rises in a pull request (scripts/check_levels.py)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags --depth=1 origin "+refs/heads/$BASE_REF:refs/remotes/origin/$BASE_REF"
+          uv run python scripts/check_levels.py --base "origin/$BASE_REF"
       - name: Lint and format (ruff)
         run: uv run ruff check --output-format github . && uv run ruff format --check .
       - name: Types (mypy)
@@ -40,8 +47,10 @@ jobs:
         run: uv run python scripts/sync_lean_stubs.py --check
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Build site (no precompression: no test reads the compressed siblings)
-        run: PRECOMPRESS=0 site/build.sh
+      - name: Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)
+        run: |
+          cp site/site.local.env.example site/site.local.env
+          PRECOMPRESS=0 site/build.sh
       - name: Smoke test
         run: |
           npx playwright install --with-deps chromium

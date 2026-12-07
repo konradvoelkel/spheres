@@ -25,8 +25,14 @@ const ENVF = resolve(ROOT, arg("--env", "site/site.env"));
 if ((ROOT + sep).startsWith(OUT + sep) || OUT === dirname(OUT)) throw new Error(`--out ${OUT}: refusing to replace a folder that contains the repository`);
 
 // ---------- configuration ----------
-const env = Object.fromEntries(readFileSync(ENVF, "utf8").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"))
+const readEnv = (f) => Object.fromEntries(readFileSync(f, "utf8").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"))
   .map((l) => [l.slice(0, l.indexOf("=")).trim(), l.slice(l.indexOf("=") + 1).trim()]));
+// The imprint data (author, contact, postal address) lives in a gitignored file beside site.env (PLAYBOOK §3.10):
+// site/site.local.env, or the file SITE_LOCAL_ENV names (the server's publisher: /etc/spheres/site.local.env).
+// Copy site/site.local.env.example to start; the build stops without it.
+const LOCALF = resolve(ROOT, arg("--local-env", process.env.SITE_LOCAL_ENV || "site/site.local.env"));
+if (!existsSync(LOCALF)) throw new Error(`${relative(ROOT, LOCALF)} is missing: copy site/site.local.env.example and fill in the imprint data`);
+const env = { ...readEnv(ENVF), ...readEnv(LOCALF) };
 for (const k of ["SITE_ORIGIN", "SITE_AUTHOR", "SITE_CONTACT", "SITE_ADDRESS", "STAGING"]) {
   if (!env[k]) throw new Error(`site.env: ${k} is missing or empty`);
 }
@@ -2032,6 +2038,37 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+// /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/data-api.md).
+writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
+
+> Curated, citable atlases of the homotopy groups of spheres, one per homotopy theory (classical, motivic,
+> C2-equivariant, étale, η-periodic; unstable and stable), joined by the maps between them. Every value cites its
+> source with a locator and states its hypotheses; \`status\` is the state of mathematics, \`verification.level\` the
+> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code MIT.
+
+Read the JSON files below instead of the HTML pages: every page also links its own data in its head
+(\`<link rel="alternate" type="application/json">\`). Cite a release and commit (${RELEASE || "unreleased"}, ${VERSION}).
+
+## Data
+
+- [All cells](${ORIGIN}/data/cells.json): every cell of every atlas with value, status, sources and verification ([schema](${ORIGIN}/data/cells.schema.json))
+${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/data/${a.path}-cells.json): the cells of one atlas`).join("\n")}
+- [The whole dataset](${ORIGIN}/atlas.json): entries, families, rules, maps, references, techniques ([schema](${ORIGIN}/atlas.schema.json))
+- [Data overview](${ORIGIN}/data/): what each file holds, and which fields are stable
+
+## Pages
+
+${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/${a.path}/): the grid`).join("\n")}
+- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
+- [Lean](${ORIGIN}/lean/): the Lean statements and which are proved
+- [References](${ORIGIN}/refs/)
+
+## Optional
+
+- [Open problems](${ORIGIN}/open/)
+- [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature
+- [Contribute](${ORIGIN}/contribute/)
+`);
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

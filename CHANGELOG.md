@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
+
+- Konrad: the site leaves staging before the repository is public. `STAGING=0`: no `noindex`, no "do not cite yet"
+  banner; `robots.txt` lets every robot in, except on `/api/` and `/mod/`, and names the sitemap; the server stops
+  sending `X-Robots-Tag: noindex` (`spheres_noindex: false`, server repo). New `/llms.txt` (llmstxt.org) points
+  programs and agents at `/data/cells.json`, the per-atlas cell files and `atlas.json`.
+- The imprint data (author, contact, postal address) moved out of the tracked `site/site.env` into the gitignored
+  `site/site.local.env`, with `site/site.local.env.example` beside it; the build stops without it. On the server the
+  role writes `/etc/spheres/site.local.env`, which `site/build-server.sh` passes on; CI builds with the example.
+- Pull requests: what one adds is licensed like the form (CC0 1.0 data, MIT code), as `CONTRIBUTING.md` says
+  (Konrad). New CI step for pull requests, `scripts/check_levels.py`: it fails when an item's `verification.level`
+  rises against the base branch, since `citation_checked` is set only by the atlas's own commits.
+- Decided with it: `v1.0.0` includes the write path; Konrad is the only moderator for now.
+
 ## 2026-12-07 — Lean: map rules into a placeholder atlas count for that atlas
 
 - Konrad: a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders.

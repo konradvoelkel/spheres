@@ -1036,3 +1036,21 @@ test.describe("pull requests, once the repository is public", () => {
     expect(w.errors).toEqual([]);
   });
 });
+
+// Out of staging (2026-12-07): robots of every kind may read the site, except the write path; /llms.txt points agents at
+// the data files. Skipped for a staging build, which disallows everything.
+test("robots.txt lets robots in and names the sitemap; /llms.txt points at the data", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  test.skip(robots.includes("Disallow: /\n"), "a staging build");
+  expect(robots).toContain("User-agent: *\nAllow: /\n");
+  expect(robots).toContain("Disallow: /api/");
+  expect(robots).toMatch(/^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
+  const llms = await request.get("/llms.txt");
+  expect(llms.ok()).toBe(true);
+  const t = await llms.text();
+  expect(t).toMatch(/^# Atlas of Spheres\n/);
+  for (const f of ["/data/cells.json", "/data/classical-stable-cells.json", "/atlas.json"]) expect(t).toContain(f);
+  expect(t).not.toContain("$");
+  // every data file it names exists
+  for (const m of t.matchAll(/\]\(https?:\/\/[^/]+(\/(?:data\/[^)]*\.json|atlas\.json))\)/g)) expect((await request.get(m[1])).ok(), m[1]).toBe(true);
+});

@@ -32,24 +32,18 @@ sections below follow it.
   session branches and worktrees are merged or dropped, with `v0.1.0` moved along and the cited commit ids remapped;
   push the result to a new repository (the old one renamed, private), with a new deploy key for the publisher
   (`research/going-public.md` §3 B).
-- [ ] Pull requests (`research/going-public.md` §1; `CONTRIBUTING.md`, the templates and `CODEOWNERS` are in place):
-  Konrad decides the licence of what a pull request adds (`CONTRIBUTING.md` is written for CC0 1.0 for data, as the
-  form, and MIT for code).
-- [ ] A CI guard for pull requests, `scripts/check_levels.py` (step in `ci.yml`, a test): fails when an item's
-  `verification.level` rises between the merge base and the head.
 - [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code).
 
 ## M12 — Submissions
 
-- [ ] Konrad: moderators (suggested: Konrad alone) and the go-live test draft (suggested: one, at go-live),
-  questions 16 and 20.
+- [ ] Konrad: the go-live test draft (suggested: one, at go-live), question 20.
 - [ ] Write path on the staging site, switched on 2026-12-06 (server TODO B57): the live checks (page shows vote
   and submit, `/mod` login, a vote and a doubt through moderation, a test submission rejected), then one real
   "Draft with Claude" on Konrad's word (up to $1.50) and a check of `/mod/ledger`, then the Playwright smoke
   against the live origin. Konrad: review the new privacy text and Impressum line (Claude API paragraph:
   Anthropic's DPA/SCC wording).
-- [ ] The Anthropic API key is hAInrich2's for now; Konrad wants a separate key for spheres eventually (server
-  vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
+- [ ] The Anthropic API key is hAInrich2's for now; Konrad supplies a separate key for spheres when the project takes
+  off (server vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
@@ -229,8 +223,6 @@ Needs Konrad:
 
 ## M14 — Public (after M13)
 
-- [ ] Leave staging after M13: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
-  With it an `/llms.txt` that points programs and agents at `/data/` and `atlas.json` (`research/data-api.md`).
 - [ ] Konrad: make the GitHub repository public and link it to Zenodo; then publish `v1.0.0` as a GitHub release
   (Zenodo archives releases, not bare tags), and the concept DOI goes into README, `CITATION.cff` and the about page.
 - [ ] Right after the flip (`research/going-public.md` §3 C): Konrad switches the GitHub settings (a ruleset on `main`
@@ -244,6 +236,5 @@ Needs Konrad:
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
   computed from the grid (Playwright, locally like the preview images; attached to the release, not committed); all of
   it in the Zenodo record beside `atlas.json` and the `/data/` files. A page "Keep a copy" (linked from About and the footer): unzip and
-  serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. Needs the page weight first: the
-  built site is 419 MB, each atlas page inlines its whole prerendered grid (start page 20 MB HTML, about 0.5 MB
-  gzipped); share the grid data between pages or load it per base and level.
+  serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. The built site is 172 MB, its largest
+  page 1.8 MB (2026-12-07; the build stops above 2 MB).

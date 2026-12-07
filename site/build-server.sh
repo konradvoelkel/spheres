@@ -19,6 +19,8 @@ if [ ! -f "$stamp" ] || [ "$(cat "$stamp")" != "$want" ]; then
   npm ci --ignore-scripts --no-audit --no-fund --silent
   echo "$want" > "$stamp"
 fi
+# the imprint data (gitignored in the repository): the role spheres writes it outside the clone
+export SITE_LOCAL_ENV=${SITE_LOCAL_ENV:-/etc/spheres/site.local.env}
 site/build.sh
 for f in index.html atlas.json assets/app.js index.html.br; do
   [ -f "dist/$f" ] || { echo "build-server.sh: dist/$f missing" >&2; exit 1; }

@@ -124,6 +124,9 @@ uv run python -m service.dev
 
 Everything at once, as CI and the pre-push hook run it: `./check.sh`.
 
+A fresh checkout or worktree needs the gitignored `site/site.local.env` (the imprint data) before it can build: copy
+it from the main checkout, or from `site/site.local.env.example`.
+
 Deploy (needs Konrad's go-ahead every time; `DRY_RUN=1` first, the real run with the variable unset).
 While the server's write path is off (`DEPLOY_MODE=files`), build the tree without it first:
 

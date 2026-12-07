@@ -21,8 +21,8 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
    and is entered as such.
 2. **Hypotheses stated.** Base, coefficients, completion or localization, range of validity: what the source
    assumes, the entry says.
-3. **`verification.level: unverified`.** Leave every item you add or change at `unverified`, with a note on what
-   you read (source version, theorem number, page). The level rises to `citation_checked` only in
+3. **`verification.level: unverified`.** Leave every item you add or change at `unverified` (CI fails a pull request
+   that raises a level, `scripts/check_levels.py`), with a note on what you read (source version, theorem number, page). The level rises to `citation_checked` only in
    a commit of the atlas's own, after the cited statement has been read at its locator (so far every such check was
    made by Claude), with what was read logged in `docs/VERIFICATION.md`. The
    step after that is a Lean proof on mathlib and TauCeti, without `sorry`. Pull requests that raise a level are

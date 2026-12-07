@@ -690,8 +690,12 @@ incoming edge, grouped by kind, each with the motivic entries that map to it.
 
 ### 6.5 Site build and deploy (playbook §3.10, §5)
 
-- `site/site.env`: `SITE_ORIGIN=https://spheres.konradvoelkel.com`, author, contact,
-  address, `STAGING=1` (noindex meta, `robots.txt` disallow all, banner on every page).
+- `site/site.env`: `SITE_ORIGIN=https://spheres.konradvoelkel.com`, `STAGING` (1: noindex meta, `robots.txt`
+  disallow all, banner on every page; 0 since 2026-12-07: `robots.txt` allows every robot except on `/api/` and
+  `/mod/`, names the sitemap; `/llms.txt` points programs and agents at `/data/` and `atlas.json`), `PUBLIC_REPO`.
+  The imprint data (author, contact, address) is in the gitignored `site/site.local.env` (start from
+  `site/site.local.env.example`; the server's publisher reads `/etc/spheres/site.local.env`, written by the role);
+  the build stops without it.
 - `site/build.sh` (runs `web/build.mjs`): assemble into `dist/`, stamp version and date from
   git, fail on unfilled placeholders, precompress `.br`/`.zst`/`.gz`.
 - `site/deploy.sh`: completeness check of `dist/`, then the canonical

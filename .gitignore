@@ -5,6 +5,7 @@ node_modules/
 build/
 dist/
 site/deploy.local.env
+site/site.local.env
 lean/.lake/
 test-results/
 playwright-report/
