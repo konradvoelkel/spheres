@@ -1056,6 +1056,9 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
   expect(robots).toContain("User-agent: *\nAllow: /\n");
   expect(robots).toContain("Disallow: /api/");
   expect(robots).toMatch(/^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
+  // Bing's ownership check sits on the home page only
+  expect(await (await request.get("/")).text()).toMatch(/<meta name="msvalidate\.01" content="[0-9A-F]{32}">/);
+  expect(await (await request.get("/about/")).text()).not.toContain("msvalidate.01");
   const llms = await request.get("/llms.txt");
   expect(llms.ok()).toBe(true);
   const t = await llms.text();

@@ -48,6 +48,9 @@ const WRITE = process.env.SPHERES_WRITE !== "0";
 const REPO = (env.PUBLIC_REPO ?? "").replace(/\/$/, "");
 if (REPO && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(REPO)) throw new Error("site.env: PUBLIC_REPO must be empty or https://github.com/<owner>/<repo>");
 const ORIGIN = env.SITE_ORIGIN.replace(/\/$/, "");
+// Bing Webmaster Tools' ownership check: a meta tag on the home page (site.env BING_SITE_VERIFICATION; Konrad 2026-12-07)
+const BING = (env.BING_SITE_VERIFICATION ?? "").trim();
+if (BING && !/^[0-9A-F]{32}$/.test(BING)) throw new Error("site.env: BING_SITE_VERIFICATION must be 32 hex digits");
 const SITE = "Atlas of Spheres";
 
 const B = JSON.parse(readFileSync(BUNDLE, "utf8"));
@@ -514,7 +517,7 @@ function page(path, { title, fullTitle = false, description, body, narrow = fals
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullT)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}${canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : ""}${alt ? `<link rel="alternate" type="application/json" href="${alt}" title="This page's raw data (JSON, CC BY 4.0)">\n` : ""}<meta property="og:site_name" content="${SITE}">
+${path === "/" && BING ? `<meta name="msvalidate.01" content="${BING}">\n` : ""}${robots ? `<meta name="robots" content="${robots}">\n` : ""}${WRITE ? "" : '<meta name="spheres-write" content="off">\n'}${canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : ""}${alt ? `<link rel="alternate" type="application/json" href="${alt}" title="This page's raw data (JSON, CC BY 4.0)">\n` : ""}<meta property="og:site_name" content="${SITE}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
