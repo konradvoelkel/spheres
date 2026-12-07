@@ -133,6 +133,8 @@ From the second SEO audit's action plan (fixes 6–12).
   The 1942 paper takes the 2-stem as 0 after Pontrjagin's 1938 announcement: a fourth source of the existing Dissent
   entry `pontryagin_pi_5_s_3_zero` (instead of the new erratum the proposal drafted), the 1950 note part of its
   resolution.
+- G. W. Whitehead, *On the Freudenthal theorems* (Ann. of Math. 57, 1953): reference `WhiteheadG1953`; his integral
+  exact EHP sequence (Theorem 1) in the summary of the technique `ehp_spectral_sequence`.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
