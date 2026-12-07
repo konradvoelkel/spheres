@@ -88,7 +88,8 @@
   stable below, stabilization between them, realizations from the motivic column, ℓ-completion to étale, inverting
   η. Each box links its atlas and counts its cells with a value, each label links the map on `/maps/`. It stands at
   the top of `/maps/` and under "The atlases" on the home page, and as a standalone file `/assets/atlas-map.svg`
-  with its own colours, for use elsewhere.
+  with its own colours, for use elsewhere. The preview image of `/maps/` (og:image) shows it too, without the cell
+  counts, so that it goes out of date only when an atlas or a map changes.
 - Phones (UX review N4): no page is wider than a 375 px screen any more. The form on `/contribute/` no longer takes
   the width of its longest option; long identifiers and paths in `code` break; display math scrolls in its own box;
   a formula written as plain HTML may break after a relation or a binary operator, as KaTeX's own inline math does

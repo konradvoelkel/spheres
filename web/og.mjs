@@ -1,5 +1,6 @@
 // Preview images (og:image, 1200×630) for the pages of the site, drawn by a browser from the built site in
-// dist/: for each atlas a corner of its grid at low indices, as the site shows it in the default view; for each
+// dist/: for each atlas a corner of its grid at low indices, as the site shows it in the default view; for /maps/ the
+// concept map of the atlases and their maps (without its cell counts, which change with the data); for each other
 // main section a card with its heading; a default card for the rest. The PNGs are committed in web/assets/og/
 // (the server has no browser); web/build.mjs copies them and links each page to its image.
 //
@@ -69,13 +70,16 @@ const CARD_CSS = `
   #og .excerpt { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
   #og .excerpt table.grid { transform-origin: center; }
   #og .excerpt table.grid caption { display: none; }
+  #og.figure header svg { height: 64px; }
+  #og.figure h1 { font-size: 40px; }
+  #og .excerpt svg { width: 100%; height: 100%; min-width: 0; max-width: none; }
   #og .big { flex: 1; display: flex; align-items: center; gap: 48px; }
   #og .big svg { height: 330px; width: auto; flex: none; }
   #og footer { font-size: 22px; color: var(--muted); }
 `;
 
-async function card({ title, desc = "", excerpt = false, big = false }) {
-  return page.evaluate(({ css, logo, title, desc, excerpt, big, rows, cols }) => {
+async function card({ title, desc = "", excerpt = false, big = false, figure = "" }) {
+  return page.evaluate(({ css, logo, title, desc, excerpt, big, figure, rows, cols }) => {
     const style = document.createElement("style");
     style.textContent = css;
     document.head.append(style);
@@ -109,8 +113,20 @@ async function card({ title, desc = "", excerpt = false, big = false }) {
       for (const tr of [table.tHead.rows[0], ...table.tBodies[0].rows]) [...tr.cells].forEach((c, i) => keepCols.has(i) || c.remove());
       table.querySelectorAll("[aria-pressed], .sel, .hl").forEach((e) => e.classList.remove("sel", "hl"));
     }
+    let fig = null;
+    if (figure) {
+      fig = document.querySelector(figure).cloneNode(true);
+      fig.querySelectorAll(".cm-count").forEach((e) => e.remove());
+      fig.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+      fig.removeAttribute("aria-labelledby");
+      // the arrowheads point to the page's own marker, which the card hides: the clone keeps a copy
+      fig.querySelectorAll("[marker-end]").forEach((e) => e.setAttribute("marker-end", "url(#og-arrow)"));
+      fig.querySelector("marker")?.setAttribute("id", "og-arrow");
+      shown = [...fig.querySelectorAll("text")].map((t) => t.textContent).join(" | ");
+    }
     const og = document.createElement("div");
     og.id = "og";
+    if (fig) og.className = "figure";
     const h = document.createElement("h1");
     h.innerHTML = title;
     const d = document.createElement("p");
@@ -123,10 +139,10 @@ async function card({ title, desc = "", excerpt = false, big = false }) {
       og.innerHTML = `<header>${logo}<div><div class="site">Atlas of Spheres</div></div></header>`;
       og.querySelector("header > div").append(h);
       if (desc) og.append(d);
-      if (table) {
+      if (table || fig) {
         const box = document.createElement("div");
         box.className = "excerpt";
-        box.append(table);
+        box.append(table || fig);
         og.append(box);
       }
     }
@@ -147,12 +163,14 @@ async function card({ title, desc = "", excerpt = false, big = false }) {
       shown = table.textContent.replace(/\s+/g, " ").trim();
     }
     return { shown, title: h.textContent, desc: d.textContent };
-  }, { css: CARD_CSS, logo, title, desc, excerpt, big, rows: ROWS, cols: COLS });
+  }, { css: CARD_CSS, logo, title, desc, excerpt, big, figure, rows: ROWS, cols: COLS });
 }
 
 const jobs = [];
 for (const a of atlases) jobs.push({ name: `atlas-${a}`, path: `/${a}/`, excerpt: true });
-for (const s of SECTIONS) if (existsSync(join(DIST, s, "index.html"))) jobs.push({ name: `section-${s}`, path: `/${s}/` });
+// a section whose page has a figure of its own shows it (the selector names the figure's SVG)
+const FIGURES = { maps: "figure.concept-map svg" };
+for (const s of SECTIONS) if (existsSync(join(DIST, s, "index.html"))) jobs.push({ name: `section-${s}`, path: `/${s}/`, figure: FIGURES[s] || "" });
 jobs.push({ name: "default", path: "/", big: true });
 
 const manifest = {};
@@ -171,8 +189,8 @@ for (const job of jobs) {
   } else if (job.name === "default") {
     title = "Homotopy groups of spheres";
     desc = "Homotopy groups of spheres in eight homotopy theories, joined by the maps between them, each value with its source.";
-  } else desc = await page.$eval('meta[name="description"]', (m) => m.content);
-  const shown = await card({ title, desc, excerpt: job.excerpt, big: !job.excerpt });
+  } else if (!job.figure) desc = await page.$eval('meta[name="description"]', (m) => m.content);
+  const shown = await card({ title, desc, excerpt: job.excerpt, big: !job.excerpt && !job.figure, figure: job.figure });
   manifest[job.name] = { path: job.path, inputs: sha(JSON.stringify(shown) + logo + self) };
   if (!CHECK) {
     await page.evaluate(() => document.fonts.ready);
