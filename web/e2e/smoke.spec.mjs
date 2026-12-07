@@ -1433,7 +1433,10 @@ test("atlas landings: the atlas's heading and what it holds before the picker; m
   }
   // a sphere's own page keeps the sphere in its heading
   const sp = await (await request.get("/motivic-unstable/s/2-1/")).text();
-  expect(sp.slice(sp.indexOf("<h1"), sp.indexOf("</h1>"))).toContain("in Motivic, unstable");
+  const spH1 = sp.slice(sp.indexOf("<h1"), sp.indexOf("</h1>"));
+  expect(spH1).toContain("Homotopy groups of");
+  expect(spH1).toContain("2,1");
+  expect(spH1).toContain(", motivic unstable");
   // motivic stable: over ℂ by default, hundreds of values in the grid without JavaScript
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
