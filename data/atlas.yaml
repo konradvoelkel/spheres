@@ -15136,6 +15136,7 @@ problems:
     history:
       - {date: 1969, event: 'reduced to dimensions 2^{j+1} − 2 and the survival of h_j²', ref: Browder1969, locator: 'Theorem 7.1 (p. 178)'}
       - {date: 1984, event: 'dimension 62: a class θ_5 ∈ π_62 detected by φ_{5,5} exists, built from relations amongst Toda brackets', ref: BarrattJonesMahowald1984, locator: 'Theorem 2.1 (pp. 536–537)'}
+      - {date: 2009, event: 'h_j² does not survive for j ≥ 7: no θ_j, so only dimensions 2, 6, 14, 30, 62 and possibly 126', ref: HillHopkinsRavenel2016, locator: 'Theorem 1.1 and the paragraph after it (v4, p. 2)', note: 'arXiv 0908.3724 (2009); published in the Annals in 2016; 126 left open there'}
       - {date: 2024, event: 'dimension 126 exists; so exactly 2, 6, 14, 30, 62, 126', ref: LinWangXu2024, locator: 'Theorem 1.1, Corollary 1.2 (v2, p. 1)'}
       - {date: 2024, event: 'still open: a θ_6 of order 2; a θ_5 with θ_5² = 0', ref: LinWangXu2024, locator: 'Questions 1.6, 1.7 (v2, p. 3)'}
     about: [{atlas: classical_stable, source: {k: 126}}]
@@ -15144,7 +15145,9 @@ problems:
       by: claude-opus-5-5
       date: '2026-12-04'
       note: >-
-        Browder read for A-50, Lin–Wang–Xu for A-04 (docs/VERIFICATION.md). The exclusion of dimensions 254 and higher (Hill–Hopkins–Ravenel) is in the note `kervaire_invariant_one`, not a step here.
+        Browder read for A-50, Lin–Wang–Xu for A-04 (docs/VERIFICATION.md). On 2026-12-06 (claude-opus) Hill–Hopkins–Ravenel
+        Theorem 1.1 read on the rendered p. 2 of arXiv 0908.3724v4 and entered as the 2009 step; the note
+        `kervaire_invariant_one` tells the same story on the cells.
     added: '2026-12-04'
   - id: mahowald_v1_exponent
     title: Mahowald's v₁-exponent conjecture for odd spheres

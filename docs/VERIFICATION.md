@@ -3086,3 +3086,11 @@ column by column (2-primary $v_1$-torsion, odd-primary $v_1$-torsion, $v_1$-peri
 Rows 82 and 83 differ as well, but the atlas already has the values of Burklund–Isaksen–Xu 2024, which agree with the 2023
 paper. Not changed: stems 84, 86 and 87 (the 2023 table narrows them, and in 87 it determines the group). The published PNAS
 text was not read.
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Hill–Hopkins–Ravenel 2009, Theorem 1.1; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | HillHopkinsRavenel2016, arXiv:0908.3724v4 | Theorem 1.1 and the paragraph after it, p. 2 (rendered page) |
+  "the Kervaire invariant elements θ_j do not exist for j ≥ 7"; "possibly 126" | kervaire_invariant_problem (history step)
