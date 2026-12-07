@@ -9,11 +9,11 @@
  },
  "atlas-motivic-unstable": {
   "path": "/motivic-unstable/",
-  "inputs": "298f92c97be06b67"
+  "inputs": "33f3eb67cc771456"
  },
  "atlas-motivic-stable": {
   "path": "/motivic-stable/",
-  "inputs": "c762b757d9eb423c"
+  "inputs": "a9615861cc8e614d"
  },
  "atlas-eta-periodic": {
   "path": "/eta-periodic/",
