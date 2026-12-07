@@ -32,6 +32,7 @@ are in the gitignored `CLAUDE.local.md`.
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs; Konrad's decision of 2026-12-06 (referenced, not a dependency). |
 | `research/lean-tauceti-comparison.md` | TauCeti for the Lean side; Konrad's decision of 2026-12-07: a dependency, pinned to a nightly tag (SPEC §5.4), adapter `lean/AtlasOfSpheres/TauCeti.lean`. |
 | `research/lean-stacks-comparison.md` | Axiom's formalized Stacks project (not a dependency, 2026-12-07), placeholder-free companions (built: SPEC §5.6, `lean/AtlasOfSpheres/Companions.lean`), the gaps of the Lean track (not decided). |
+| `research/llm-benchmark.md` | The atlas as a benchmark for autoformalization (Max Völkel's idea, 2026-12-07): proposal and open questions, not decided, nothing built. |
 | `.claude/agents/literature-reader.md` | The subagent that reads one paper for the literature campaign (Sonnet, effort medium). |
 | `research/leads-pipeline.md` | The leads pipeline: daily leads without AI (`scripts/find_leads.py`), weekly PRs drafted and reviewed by Claude (`scripts/leads_pr.py`), the merge gate (`leads-gate`). |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`, `/literature`, subagent `literature-reader`). Seeds, state, findings and proposals there are local and gitignored: never add them to git. |

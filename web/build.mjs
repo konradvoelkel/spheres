@@ -1949,6 +1949,8 @@ const textVars = {
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
   lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
+  // About's benchmark paragraph (research/llm-benchmark.md): the statements a proof of which is a proof in Lean
+  lean_mathlib_only: LS.mathlib_only,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
   // over the same collections as counts.by_verification (map rules included)
   checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,

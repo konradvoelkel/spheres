@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — The atlas as a benchmark for autoformalization (proposal, nothing built)
+
+- Max Völkel's idea, brought by Konrad: the atlas also as a benchmark for language models that write Lean proofs.
+  About has a new section, "A benchmark for autoformalization", with the counts taken from the build
+  (`{{lean_mathlib_only}}` is new beside `{{lean_statements}}` and `{{lean_proofs}}`; the smoke test checks it against
+  `/lean/`). `research/llm-benchmark.md` has the proposal: what exists, what would be measured (cells per budget,
+  which cells, new code per cell, tools), the rules (frozen releases, the axiom audit, changed statements,
+  contamination, reporting), what would have to be built, and the open questions for Konrad.
+
 ## 2026-12-07 — Values may rest on a machine effort (`conditional_on` an effort)
 
 - Konrad: build it. `conditional_on` now also names an effort (SPEC §13.27), so a value resting on the 2026

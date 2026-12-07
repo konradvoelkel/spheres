@@ -926,6 +926,14 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   // the logo's easter egg
   await expect(page.locator("img.about-logo")).toHaveAttribute("title", "Il faut imaginer Sisyphe heureux");
   await expect(page.locator("#cite-atlas-txt")).toContainText("Konrad Völkel. Atlas of Spheres, release ");
+  // the benchmark paragraph (research/llm-benchmark.md): its count of placeholder-free statements is /lean/'s
+  await expect(page.locator("main")).toContainText("the idea is Max Völkel's");
+  await expect(page.locator('main a[href="/lean/targets.json"]')).toHaveCount(1);
+  await page.goto("/lean/");
+  const mathlibOnly = (await page.locator(".card h3", { hasText: "need no placeholder" }).locator(".num").textContent()).trim();
+  expect(mathlibOnly).toMatch(/^\d+$/);
+  await page.goto("/about/");
+  await expect(page.locator("main")).toContainText(`${mathlibOnly} of them use only definitions of mathlib and TauCeti`);
   // atlas.json starts with release, commit and the build's date, the commit date the footer shows
   const data = await (await request.get("/atlas.json")).json();
   expect(Object.keys(data).slice(0, 3)).toEqual(["release", "commit", "built"]);
