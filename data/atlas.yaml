@@ -818,8 +818,8 @@ vocabularies:
       requires_property: real_embedding
       to_base: integral
       description: $\pi_{s,w}(\mathbb{1}_{\mathbb{R}})\to\pi^s_{s-w}$.
-      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}]
-      verification: {level: citation_checked, by: claude-opus-5-5, date: 2026-12-06, note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading'}
+      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}, {ref: Bachmann2018, locator: 'Corollary 38, p. 22 (v3); indexing p. 2', note: 'π_i(E)(R)[ρ^{-1}] = π_i(RE) for E ∈ SH(R), R real realization; with π_i(E)_n(R) = [1[i], E ∧ G_m^{∧n}] = π_{i−n,−n}(E): after inverting ρ, π_{s,w}(1_R) becomes π^s_{s−w}'}]
+      verification: {level: citation_checked, by: claude-opus, date: '2026-12-06', note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading Bachmann Cor. 38 and the indexing on p. 2 read on the rendered pages; the specialization to E = 1 and the translation to (s,w) are the atlas''s'}
     - id: c2_stable_realization
       label: $C_2$-realization
       kind: c2_betti
@@ -3233,6 +3233,20 @@ references:
       Read as arXiv v1 (23 Feb 2019), a survey. Book data from the bibliography of arXiv 2607.26190v1 ("[WW20]"); the
       published chapter was not read. Its $S^{n+m\alpha}$ is the atlas's
       $S^{n+m,m}$ and $\pi_{n+m\alpha}$ the atlas's $\pi_{n+m,m}$.
+  - id: Bachmann2018
+    type: article
+    authors: [Tom Bachmann]
+    title: Motivic and real étale stable homotopy theory
+    year: 2018
+    venue: Compositio Mathematica
+    volume: '154'
+    pages: 883–917
+    arxiv: '1608.08855'
+    doi: 10.1112/S0010437X17007710
+    note: >-
+      Read as arXiv v3 (12 Jan 2018). Journal data as in arXiv's journal reference and DOI; the published version was not
+      read. $\underline{\pi}_i(E)_n(\mathbb{R})=[\mathbb{1}[i],E\wedge\mathbb{G}_m^{\wedge n}]$ (p. 2) is the atlas's
+      $\pi_{i-n,-n}(E)$, and $\rho\in\pi_{-1,-1}$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
