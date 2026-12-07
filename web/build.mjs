@@ -9,7 +9,7 @@ import { gzipSync } from "node:zlib";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
-import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
+import { parseState, layout, secondValue, cellShows, mergePrimes } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
@@ -430,9 +430,14 @@ function itemLink(id) {
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
+// Rules that differ only in the completion prime share one clause, as in the drawer (grid-core.js mergePrimes): "isomorphism
+// (after p-completion) by Complex realization is an isomorphism in the τ-local region over ℂ, for p = 2, 3, 5, 7".
 function propsText(props) {
   if (!props || !props.length) return "nothing recorded about the map";
-  return props.map((p) => `${esc(propLabel(p))}${esc(afterParen(p))} by ${itemLink(p.by)}`).join("; ");
+  const title = (by) => { const [, it] = kindOf(by); return it ? titlePlain(it) : by; };
+  return mergePrimes(props.map((p) => [`${propLabel(p)}${afterParen(p)}`, p.by]), title).map((e) => (e.primes
+    ? `${esc(e.what)} by ${esc(e.title)}, for p = ${e.primes.map(([p, by]) => `<a href="${itemUrl(by)}" title="${esc(`${title(by)} (${by})`)}">${p}</a>`).join(", ")}`
+    : `${esc(e.what)} by ${itemLink(e.by)}`)).join("; ");
 }
 
 // ---------- contributions and expert votes (SPEC §14) ----------
@@ -767,18 +772,47 @@ function erratumBody(e) {
     `<p class="legend">Recorded ${esc(e.added)}.${e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : ""}</p>`;
 }
 
+/** What the maps say about a cell: one line per map, atlas, base and what is recorded about the map, naming every cell
+ *  it reaches there; cells with the same value share it ("π₆₂(S¹), π₆₅(S⁴), … = 0"). SEO audit 2026-12-07: one line per
+ *  cell, each repeating four rules for p = 2, 3, 5, 7, made 55 % of the text of π₆₁ˢ's page. A localized value carries
+ *  its mark, as in the drawer ("⊗ℚ 0", "∧₃ ℤ/3"). As in the drawer, the links about whose map nothing is recorded wait
+ *  behind a fold. */
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
-  // On /open/ the linked values are plain Unicode text (πˢ₄₇ = ℤ/32⊕ℤ/4⊕…): 1,300 such lines in KaTeX's markup were
-  // half of the page and took it over the 2 MB a page may have (2026-12-07, after the first-stem families).
+  // On /open/ the values are plain Unicode text (ℤ/32⊕ℤ/4⊕…): 1,300 such lines in KaTeX's markup were half of the
+  // page and took it over the 2 MB a page may have (2026-12-07, after the first-stem families).
   const fm = where === "open" ? (s) => `<span class="plain-math">${esc(plainLabel(s))}</span>` : (s) => tex(s, false, where);
-  const rows = links.map((l) => {
+  const groups = new Map();
+  for (const l of links) {
+    const k = JSON.stringify([l.dir, l.label, l.atlas, l.at_base || null, (l.props || []).map((p) => [p.by, propLabel(p), afterText(p)])]);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(l);
+  }
+  const line = (ls) => {
+    const l = ls[0];
     const arrow = l.dir === "out" ? "→" : "←";
-    const val = l.value ? ` = ${fm(l.value)}` : "";
     const base = l.at_base ? ` (over ${baseLabel(l.at_base)})` : "";
-    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}: <a href="${cellUrl(l.atlas, l.page, l.target, l.source)}">${fm(l.group_tex)}</a>${val} <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}; ${propsText(l.props)}</span></li>`;
-  });
-  return `<ul class="links">${rows.join("")}</ul>`;
+    const byVal = new Map();
+    for (const x of ls) {
+      const v = JSON.stringify([x.value || "", locMark(x.value_localization)?.m || ""]);
+      if (!byVal.has(v)) byVal.set(v, []);
+      byVal.get(v).push(x);
+    }
+    const valueOf = (x) => {
+      // the mark, unless the value says it already (K^{(1)}_{63}⊗ℚ)
+      const lm = /\\otimes\s*\\mathbb\{Q\}/.test(x.value) ? null : locMark(x.value_localization);
+      return ` = ${lm ? `<span class="legend" title="${esc(lm.w)}">${lm.k === "rationalization" ? "⊗ℚ" : esc(lm.m)}</span> ` : ""}${fm(x.value)}`;
+    };
+    const cells = [...byVal.values()].map((xs) => xs.map((x) => `<a href="${cellUrl(x.atlas, x.page, x.target, x.source)}">${esc(plainLabel(x.group_tex))}</a>`).join(", ") +
+      (xs[0].value ? valueOf(xs[0]) : "")).join("; ");
+    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}, <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}</span>: ${cells}` +
+      `${l.props?.length ? ` <span class="legend">— ${propsText(l.props)}</span>` : ""}</li>`;
+  };
+  const gs = [...groups.values()];
+  const known = gs.filter((ls) => ls[0].props?.length), bare = gs.filter((ls) => !ls[0].props?.length);
+  const nBare = bare.reduce((n, ls) => n + ls.length, 0);
+  return `${known.length ? `<ul class="links">${known.map(line).join("")}</ul>` : ""}` +
+    (bare.length ? `<details class="more"><summary>${known.length ? "And " : ""}${plural(nBare, "link")} about whose map nothing is recorded</summary><ul class="links">${bare.map(line).join("")}</ul></details>` : "");
 }
 
 // ---------- explorer ----------

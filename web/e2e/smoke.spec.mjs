@@ -1202,6 +1202,24 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
   for (const m of t.matchAll(/\]\(https?:\/\/[^/]+(\/(?:data\/[^)]*\.json|atlas\.json))\)/g)) expect((await request.get(m[1])).ok(), m[1]).toBe(true);
 });
 
+// The words of a page as a text extractor takes them from the HTML: every element's text, folded or visually hidden
+// ones included, without KaTeX's TeX annotations, scripts and templates.
+const extractedWords = (html) => html.replace(/<annotation\b[\s\S]*?<\/annotation>/g, "").replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "")
+  .replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+
+// SEO audit 2026-12-07, fix 10: "In the other atlases" was 55 % of π₆₁ˢ's page (one line per cell, four rules for
+// p = 2, 3, 5, 7 on each). One line per map and recorded rule set, the primes merged, the bare links folded.
+test("item page: the other atlases in a few lines, under a quarter of the page's text", async ({ request }) => {
+  const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
+  const body = html.slice(html.indexOf("<body>"));
+  const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
+  expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.25);
+  expect(sec.match(/for p = /g)?.length).toBe(2);                // two lines name the primes, once each
+  expect(sec).toContain(">2</a>, <a ");
+  expect(sec).toMatch(/<details class="more"><summary>And \d+ links about whose map nothing is recorded<\/summary>/);
+  expect(sec).toContain("π₆₂(S¹)");                              // every cell is still named, as text
+});
+
 // SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
 test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
   const css = await (await request.get("/assets/katex/katex.min.css")).text();
