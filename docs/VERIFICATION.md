@@ -3700,3 +3700,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   `includer/1603.09305/paper.pdf`, sha256 94fb8120397bb3c9) | §1.2, p. 1, 110 dpi | R^{p,q} = (R^{1,0})^{⊕(p−q)} ⊕
   (R^{1,1})^{⊕q} for p ≥ q, S^{p,q} its one-point compactification | map underlying_c2_unstable (underlying space S^p
   is the atlas's step)
+- 2026-12-07 | Morel, A¹-algebraic topology over a field, author's manuscript (literature cache `refs/morel_ms.pdf`,
+  sha256 748029293918976f) | Remark 5.42, ms p. 196, 110 dpi | for n = 1 "we only get, by the Hurewicz Theorem, a
+  canonical epimorphism" π_1(S¹ ∧ G_m^{∧i}) → K^MW_i; non-trivial kernel for i = 1, isomorphism for i = 2; "We don't
+  know π_1(S¹ ∧ (G_m)^{∧i}) for i > 2" | family pi1_s1_gm_open; erratum morel_remark_5_42_degree_one_hurewicz
+- 2026-12-07 | Wendt–Wittich, Algebraic knots and their universal K^MW_2-coverings (arXiv 2607.17716v1, literature
+  cache `pdf/2607.17716v1.pdf`, sha256 9e2164711f3b84f6) | Introduction pp. 2–3, Example 3.14 p. 9, Remark 4.1 p. 11,
+  110 dpi | the degree-1 Hurewicz map is the initial morphism to a strictly A¹-invariant sheaf and "is not fully
+  understood"; Choudhury–Hogadi's epimorphism argument is incomplete (their [9], Balwe–Hogadi–Sawant); the obstacle is
+  that quotients of strongly A¹-invariant sheaves of groups are not known to be strongly A¹-invariant; "essentially no
+  non-trivial case of the Hurewicz theorem is known"; A²∖0 an h-space, so the case S^{3,2} holds | family
+  pi1_s1_gm_open, erratum morel_remark_5_42_degree_one_hurewicz (kind unclear), reference WendtWittich2026

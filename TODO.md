@@ -131,6 +131,14 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which the atlas has no rule yet.
+- [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
+- [ ] Check the follow-up literature for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
+- [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
+- [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
+- [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries. The ranges look
+  wrong: (1) says $d\geq0$, (3) says $d\geq2$ but its proof uses Theorem 7.2.1 ($d\geq4$); the $d=2$ cells of
+  `abh_first_stem_s3` rest on (3) alone (Konrad's decision 38, local sheet).
+- [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær, once the range rule exists.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata `wu_table_pi_25_s_7`, `wu_table_pi_17_s_9` (entered 2026-12-07, unverified): re-read the web table
   (reference `WuSpheresTable`) at both cells to check its side (needs web access), and settle its `year`: the page is

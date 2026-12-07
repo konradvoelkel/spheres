@@ -3842,6 +3842,15 @@ references:
       bidegree $(20,12)$, and six $w_1$-periodic families of nonzero classes (Theorem 3.12). Its $\pi_{a,b}$ is the atlas's
       $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$, Definition 3.1). The families are in the note
       `andrews_w1_periodic_families`.
+  - id: WendtWittich2026
+    type: preprint
+    authors: [Matthias Wendt, Thor Wittich]
+    title: Algebraic knots and their universal $\mathbf{K}^{\mathrm{MW}}_2$-coverings
+    year: 2026
+    arxiv: '2607.17716'
+    note: >-
+      Read as arXiv v1 (20 Jul 2026) on the page images of pp. 1–3, 9 and 11: the introduction on the degree-1
+      $\mathbb{A}^1$-Hurewicz map, Example 3.14 and Remark 4.1.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -5799,15 +5808,25 @@ families:
     status: open_unknown
     value: {latex: '?', plain: '?'}
     statement: >-
-      Hurewicz only gives an epimorphism $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$;
-      it is an isomorphism for $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know
-      the sheaf for $i>2$. Later literature has not yet been checked by the atlas.
+      Morel derives from his Hurewicz theorem a canonical epimorphism
+      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$; it is an isomorphism for
+      $i=2$, has a non-trivial kernel for $i=1$, and Morel writes that he does not know the sheaf for $i>2$.
+      Wendt and Wittich (2026) note that the degree-1 $\mathbb{A}^1$-Hurewicz map is not fully understood: that it is an
+      epimorphism in general, and its kernel, are expected but not established (erratum
+      `morel_remark_5_42_degree_one_hurewicz`). No later computation for $i>2$ was found.
     techniques:
       - {id: a1_hurewicz, role: contributory}
     citations:
-      - {ref: Morel2012, locator: ms Remark 5.42, note: '"We don’t know π_1(S^1 ∧ (G_m)^{∧i}) for i > 2."'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'status as of Morel 2012; follow-up literature unchecked'}
-    added: 2026-12-04
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', note: '"We don’t know π_1(S^1 ∧ (G_m)^{∧i}) for i > 2."'}
+      - {ref: WendtWittich2026, locator: 'Remark 4.1, p. 11 (v1)', note: 'the state of the degree-1 Hurewicz map as of 2026'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Morel's Remark 5.42 read on the rendered ms p. 196, Wendt–Wittich Remark 4.1 on the rendered p. 11 of arXiv
+        2607.17716v1. Status as of both; follow-up literature searched on arXiv on 2026-12-04, nothing for $i>2$ found.
+    added: '2026-12-04'
   - id: abh_first_stem_punctured
     atlas: motivic_unstable
     title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$
@@ -7118,7 +7137,8 @@ families:
       $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$ and writes that he does not know the
       sheaf (`pi1_s1_gm_open`). Contraction preserves exact sequences of strongly $\mathbb{A}^1$-invariant sheaves of groups,
       so $\pi_{1+b,b}(S^{1+i,i})=\pi_1(S^{1+i,i})_{-b}$ maps onto $(\KMW_i)_{-b}=\KMW_{i-b}$ for every $b\geq1$; the kernel
-      is not determined.
+      is not determined. Whether Morel's epimorphism is established for $i\geq3$ is recorded as unclear (erratum
+      `morel_remark_5_42_degree_one_hurewicz`).
     sketch: >-
       $\pi_{1+b,b}(X)\cong\pi_1(X)_{-b}$ (Morel's Theorem 5.13), and the contraction of the epimorphism of Remark 5.42 is
       an epimorphism. Applying both to this sphere is the atlas's step.
@@ -20165,6 +20185,47 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: Read on the page image of the thesis, printed p. 29 (PDF p. 35).
+    added: '2026-12-07'
+  - id: morel_remark_5_42_degree_one_hurewicz
+    kind: unclear
+    title: Is $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$ an epimorphism?
+    statement: >-
+      Morel's Remark 5.42 gives, "by the Hurewicz Theorem", a canonical epimorphism
+      $\pi^{\mathbb{A}^1}_1(S^1\wedge\mathbb{G}_m^{\wedge i})\twoheadrightarrow\KMW_i$ for every $i$. Wendt and Wittich write
+      that the degree-1 Hurewicz map $\pi^{\mathbb{A}^1}_1(X)\to H^{\mathbb{A}^1}_1(X)$ is known only to be the initial
+      morphism to a strictly $\mathbb{A}^1$-invariant sheaf; that it is an epimorphism was claimed by Choudhury and Hogadi
+      with an argument known to be incomplete (they point to a corrigendum by Balwe, Hogadi and Sawant), the obstacle
+      being that quotients of strongly $\mathbb{A}^1$-invariant sheaves of groups are not known to be strongly
+      $\mathbb{A}^1$-invariant; and "essentially no non-trivial case" is known. They do not discuss the spheres
+      $S^1\wedge\mathbb{G}_m^{\wedge i}$. Unclear: (a) Morel's epimorphism holds for these spheres by an argument special to
+      them (for instance through the free strongly $\mathbb{A}^1$-invariant sheaf of groups on $\mathbb{G}_m^{\wedge i}$),
+      and the general doubt does not touch it; or (b) it rests on the general surjectivity and is, for $i\geq3$, expected
+      but not proved. For $i=2$ both readings agree: $\mathbb{A}^2\smallsetminus0\simeq\mathrm{SL}_2$ is an h-space, its
+      fundamental sheaf is abelian and the Hurewicz map an isomorphism (Morel's Remark 5.41; Wendt–Wittich, Example 3.14).
+    sources:
+      - {ref: Morel2012, locator: 'ms Remark 5.42 (p. 196)', says: 'for $n=1$ "we only get, by the Hurewicz Theorem, a canonical epimorphism" onto $\KMW_i$; non-trivial kernel for $i=1$, isomorphism for $i=2$, unknown for $i>2$'}
+      - {ref: WendtWittich2026, locator: 'Remark 4.1 (v1, p. 11)', says: 'the degree-1 Hurewicz map "is not fully understood": initial to strictly $\mathbb{A}^1$-invariant sheaves; the epimorphism claimed by Choudhury–Hogadi with an incomplete argument; the kernel not known to be the commutator subsheaf; all of it expected'}
+      - {ref: WendtWittich2026, locator: 'Introduction (v1, pp. 2–3)', says: 'the obstacle: quotients of strongly $\mathbb{A}^1$-invariant sheaves of groups are not known to stay strongly $\mathbb{A}^1$-invariant; "essentially no non-trivial case of the Hurewicz theorem is known"; they prove the epimorphism for knot complements'}
+      - {ref: WendtWittich2026, locator: 'Example 3.14 (v1, p. 9)', says: '$\mathbb{A}^2\smallsetminus0$ is an h-space, so its fundamental sheaf is abelian and a weak form of the Hurewicz theorem gives the isomorphism'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 1, b: 0}}
+      - {atlas: motivic_unstable, target: {p: 4, q: 3}, source: {a: 2, b: 1}}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read. Morel states the epimorphism for these spheres; the later remark doubts the
+        general statement it is drawn from without naming these spheres.
+    atlas_choice: >-
+      The atlas keeps Morel's epimorphism, stated by him for these spheres: `pi1_s1_gm_open` names it, and
+      `pi1_s1_gm_contractions_open` keeps the bound `surjects_onto` $\KMW_{i-b}$. Under reading (b) that bound would go,
+      and both families would say only that the map is the initial one to a strictly $\mathbb{A}^1$-invariant sheaf.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Morel's Remark 5.42 read on the rendered ms p. 196; Wendt–Wittich pp. 2–3, 9 and 11 on the rendered pages of arXiv
+        2607.17716v1. The corrigendum and Choudhury–Hogadi were not read. The readings (a) and (b) are the atlas's.
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group

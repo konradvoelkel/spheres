@@ -196,6 +196,11 @@ From the second SEO audit's action plan (fixes 6–12).
 - Maps: the last two without a source now cite one read at a locator: `stab_motivic` (Asok–Bachmann–Hopkins 2.2.3, the
   definition of SH(k) and Σ^∞) and `underlying_c2_unstable` (Dugger–Isaksen §1.2, the spheres S^{p,q}); the indexing on
   spheres is the atlas's step, as on `fixed_points_c2_unstable`. The rest of that proposal was already in.
+- Follow-up literature for `pi1_s1_gm_open` (π₁ of S¹ ∧ G_m^{∧i}, i > 2): reference `WendtWittich2026` (Wendt–Wittich,
+  *Algebraic knots and their universal K^MW_2-coverings*, 2026), cited on the family, and the Dissent entry
+  `morel_remark_5_42_degree_one_hurewicz` (kind unclear): Morel's Remark 5.42 states an epimorphism onto K^MW_i that the
+  general degree-1 Hurewicz theorem is not known to give. The atlas keeps Morel's epimorphism meanwhile; nothing for
+  i > 2 was found.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
