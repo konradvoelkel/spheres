@@ -215,6 +215,10 @@ From the second SEO audit's action plan (fixes 6–12).
 - Note `beyond_c2_a_torsion_period` (kind beyond, unverified, Konrad's yes): outside the cone the $a$-torsion of
   $\pi^{C_2}_{s,w}$ is periodic in $w$, by the atlas's reading with period $2^{\gamma(s+1)}$, the minimal periods of
   Iriye's table for $s\leq6$; the period Behrens–Shah print is too small (erratum `behrens_shah_thm_7_4_period`).
+- Oka–Toda, *Non-triviality of an element in the stable homotopy groups of spheres* (Hiroshima Math. J. 5, 1975):
+  reference `OkaToda1975`, cited on the note `thomas_zahler_gamma_1` (Main Theorem and Corollary 1, p. 115). Their
+  introduction settles the history the note left open: the paper was meant to prove $\gamma_1=0$, and Oka and Toda
+  concluded the opposite, so Toda's 1971 announcement is withdrawn.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

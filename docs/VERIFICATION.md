@@ -3729,3 +3729,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   Ω^{p,m}_n → Ω^p_n "epic if m ≥ n and isomorphisms if m > n"; Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n, a_m the order of η − 1 in
   KO~(P^{m−1}) | note beyond_c2_a_torsion_period (the period 2^{γ(s)} this range gives fails at s = 0, 1, 3: the atlas's
   comparison with Iriye's table)
+- 2026-12-07 | OkaToda1975, journal scan of Hiroshima Math. J. 5 (Konrad's copy `Oka–Toda 1975.pdf`, sha256
+  ce6646e90156c7dc; printed page = PDF page + 114) | Main Theorem, introduction and Corollary 1, p. 115, 110 dpi | for
+  every prime p ≥ 5, γ₁ ∈ G_{(p²−1)q−3}, q = 2(p−1), is non-trivial, a non-zero multiple of α₁β_{p−1}; "Originally, this
+  paper was intended to prove γ₁ = 0", postponed by the contradiction with Thomas–Zahler, "we have concluded the opposite
+  result"; Corollary 1: α₁β_{p−1}β_s = 0 for s ≥ 3 and the consequences for α₁β₁β_k, α₁β₂β_{k−1}, α₁β₁²β_k | note
+  thomas_zahler_gamma_1 (Toda's 1971 announcement withdrawn), reference OkaToda1975
