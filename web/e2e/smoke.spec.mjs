@@ -180,7 +180,7 @@ test("entry pages work without JavaScript", async ({ browser }) => {
   await page.goto("/motivic-unstable/e/pi_3_2_of_s_2_1/");
   await expect(page.locator("h1")).toContainText("Hopf");
   await expect(page.locator(".value .katex")).toBeVisible();
-  await expect(page.locator("ul.links")).toContainText("Complex realization");
+  await expect(page.locator("ul.links").first()).toContainText("Complex realization");
   await page.goto("/classical-unstable/");
   await expect(page.locator("#grid a.cell").first()).toBeVisible();
   await expect(page.locator("#controls")).toBeHidden();
