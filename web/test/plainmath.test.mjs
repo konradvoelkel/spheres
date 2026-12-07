@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import katex from "katex";
 import { readFileSync } from "node:fs";
 import { plainTex, compareShape } from "../lib/plainmath.mjs";
-import { tex, allowBreaks } from "../lib/md.mjs";
+import { tex, allowBreaks, unNot } from "../lib/md.mjs";
 
 const M = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
 const k = (s) => katex.renderToString(s, { output: "htmlAndMathml", strict: "error", macros: { ...M } });
@@ -12,7 +12,7 @@ test("plainmath: group values and indices as KaTeX reads them", () => {
   for (const s of ["\\mathbb{Z}/2\\oplus\\mathbb{Z}/24", "(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/4", "\\pi^{C_2}_{2+5\\sigma}(S^{3+2\\sigma})",
     "\\pi_{9,5}(S^{5,5})", "\\pi_{4,5}(\\mathbb{1})", "\\KMW_2", "\\Gm", "\\mathbf{K}^{\\mathrm{MW}}_1", "K^{(1)}_{22}\\otimes\\mathbb{Q}",
     "a\\leq2p-2", "\\pi^s_{2}\\mathbin{.}?", "\\operatorname{holim}X/(p^n,\\eta^n)", "-\\otimes\\mathbb{Z}_\\ell", "\\mathbb{A}^n\\smallsetminus0",
-    "F^\\times", "0", "\\mathbb{Z}_{(13)}", "\\Sigma^\\infty", "i\\ge3"]) {
+    "F^\\times", "0", "\\mathbb{Z}_{(13)}", "\\Sigma^\\infty", "i\\ge3", "x\\neq 0", "\\operatorname{char}k\\ne2"]) {
     const p = plainTex(s, M);
     assert.ok(p, `plain: ${s}`);
     assert.equal(p.shape, compareShape(k(s)), s);
@@ -22,8 +22,25 @@ test("plainmath: group values and indices as KaTeX reads them", () => {
 });
 
 test("plainmath: what it does not read is left to KaTeX", () => {
-  for (const s of ["\\frac{1}{2}", "a\\colon b", "x\\neq 0", "f'", "\\hat{x}", "\\text{if } n", "\\mathcal{O}", "\\equiv0\\pmod4",
+  for (const s of ["\\frac{1}{2}", "a\\colon b", "f'", "\\hat{x}", "\\text{if } n", "\\mathcal{O}", "\\equiv0\\pmod4",
     "x\\mapsto y", "\\left(x\\right)", "\\mathbb{Z", "a}", ""]) assert.equal(plainTex(s, M), null, s);
+});
+
+test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around longer scripts), ≠ as one character", () => {
+  const text = (s) => plainTex(s, M).html.replace(/<[^>]*>/g, "");
+  assert.equal(text("\\pi^s_{61}=0"), "π^s_{61}=0");
+  assert.equal(text("\\pi_{3}(S^2)"), "π_3(S^2)");
+  assert.equal(text("\\operatorname{char}k\\neq2"), "chark≠2");
+  assert.match(plainTex("\\pi_{3}", M).html, /<u>_<\/u>/);
+});
+
+test("md.tex: a negated relation KaTeX draws is one character, no private-use glyph", () => {
+  for (const [s, c] of [["i\\not\\equiv1\\pmod 8", "≢"], ["\\bar\\kappa^4\\neq0", "≠"]]) {
+    const h = tex(s);
+    assert.doesNotMatch(h, /\uE020/, s);
+    assert.match(h, new RegExp(`<span class="mrel">${c}</span>`), s);
+  }
+  assert.equal(unNot("x"), "x");
 });
 
 test("plainmath: a reading that differs from KaTeX's is noticed", () => {

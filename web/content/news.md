@@ -13,6 +13,10 @@ What the first release will contain, counted on this build:
 - the [open problems](/open/), the [Lean statements](/lean/) of the proved results, the [notes](/notes/) on why the numbers are what they are, and the [dissent](/dissent/): misprints and disagreements in the literature, with what the atlas enters;
 - the whole dataset as [atlas.json](/atlas.json), under CC BY 4.0.
 
+## v0.2.0 — 7 December 2026, a preview
+
+The second tagged version, the first that search engines may index. It is still a preview: its content changes without notice, its addresses may still change, and it has no DOI yet. New since v0.1.0, among much else: the [Lean page](/lean/) separates what is formally proved from what is only formalized, the [notes](/notes/) start with a reading order, the [conventions](/conventions/) have a section on bases, sphere pages with nothing beyond the vanishing range stay out of search, and formulas read as text where they are extracted.
+
 ## v0.1.0 — 6 December 2026, a preview
 
 The first tagged version, shown to colleagues before the first public release. It is not indexed by search engines and has no DOI; please do not cite it yet. Corrections and doubts are welcome, see [about](/about/).

@@ -6,7 +6,7 @@
 //
 // It reads a small part of LaTeX: letters, digits, the operators and relations of group values and indices, Greek
 // letters, \mathbb \mathbf \mathrm \operatorname, groups, sub- and superscripts, \, \; \quad. Anything else
-// (\frac, \text, \colon, \neq, accents, primes, ...) returns null, and the caller renders it with KaTeX.
+// (\frac, \text, \colon, accents, primes, ...) returns null, and the caller renders it with KaTeX.
 // plainTex(src) returns { html, shape } or null; shape is the formula's structure as compareShape() writes it for
 // KaTeX's MathML, so that md.mjs can check every plain formula against KaTeX and fall back on any difference.
 
@@ -26,6 +26,12 @@ const italicSpan = (ch, src) => {
   const ic = italic(ch, src);
   return { html: `<span class="mathnormal"${ic ? ` style="margin-right:${ic}em"` : ""}>${ch}</span>`, ic: ic ? Number(ic) : 0 };
 };
+// A script's plain-text form for text extracted from the page (search engines, readers' copy and paste; SEO audit
+// 2026-12-07: π_{61}^s = 0 came out as "πs61=0"): TeX's "_" or "^" before it, braces around more than one character,
+// in visually hidden <u> elements (style.css ".ktx u"; short, since /open/ has thousands of scripts). Screen readers read
+// them too, as a reader of TeX would: "π underscore 61".
+const TX = (t) => `<u>${t}</u>`;
+const mark = (op, inner) => ([...inner.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, "x")].length > 1 ? `${TX(`${op}{`)}${inner}${TX("}")}` : `${TX(op)}${inner}`);
 // scripts are set at 0.7 of the size around them (style.css): a length of the outer size in their own em
 const inScript = (em) => +(em / 0.7).toFixed(4);
 
@@ -37,7 +43,7 @@ const SYM = {
   to: ["→", "rel", "n"], rightarrow: ["→", "rel", "n"], leftarrow: ["←", "rel", "n"], gets: ["←", "rel", "n"], cong: ["≅", "rel", "n"],
   simeq: ["≃", "rel", "n"], le: ["≤", "rel", "n"], leq: ["≤", "rel", "n"], ge: ["≥", "rel", "n"], geq: ["≥", "rel", "n"],
   equiv: ["≡", "rel", "n"], sim: ["∼", "rel", "n"], approx: ["≈", "rel", "n"], in: ["∈", "rel", "n"], subset: ["⊂", "rel", "n"],
-  subseteq: ["⊆", "rel", "n"], twoheadrightarrow: ["↠", "rel", "a"], mid: ["∣", "rel", "n"],
+  subseteq: ["⊆", "rel", "n"], neq: ["≠", "rel", "n"], ne: ["≠", "rel", "n"], twoheadrightarrow: ["↠", "rel", "a"], mid: ["∣", "rel", "n"],
   langle: ["⟨", "open", "n"], rangle: ["⟩", "close", "n"], "{": ["{", "open", "n"], "}": ["}", "close", "n"],
 };
 const GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ϵ", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ",
@@ -196,9 +202,9 @@ function parse(toks, macros) {
       shape += a.shape;
       // a subscript right after an italic letter starts under the letter's italic correction
       const subOpen = a.ic ? `<sub style="margin-left:-${inScript(a.ic)}em">` : "<sub>";
-      if (a.sub && a.sup) { html += `<span class="ss"><sup>${a.sup.html}</sup>${subOpen}${a.sub.html}</sub></span>`; shape += `_{${a.sub.shape}}^{${a.sup.shape}}`; }
-      else if (a.sup) { html += `<sup>${a.sup.html}</sup>`; shape += `^{${a.sup.shape}}`; }
-      else if (a.sub) { html += `${subOpen}${a.sub.html}</sub>`; shape += `_{${a.sub.shape}}`; }
+      if (a.sub && a.sup) { html += `<span class="ss"><sup>${mark("^", a.sup.html)}</sup>${subOpen}${mark("_", a.sub.html)}</sub></span>`; shape += `_{${a.sub.shape}}^{${a.sup.shape}}`; }
+      else if (a.sup) { html += `<sup>${mark("^", a.sup.html)}</sup>`; shape += `^{${a.sup.shape}}`; }
+      else if (a.sub) { html += `${subOpen}${mark("_", a.sub.html)}</sub>`; shape += `_{${a.sub.shape}}`; }
       last = a;
     }
     if (segs.length) html = [...segs, html].map((h) => `<span class="kb">${h}</span>`).join("<wbr>");

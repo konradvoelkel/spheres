@@ -37,9 +37,9 @@ test("proof labels never claim more than the audit or the file says", () => {
 });
 
 test("a cell says whether its statement is proved; only the audit's \"proved\" counts", () => {
-  assert.equal(proofShort({ proof: "edited", audit: "proved" }), "✓ proved");
-  assert.equal(proofShort({ proof: "sorry", audit: "sorry" }), "not proved yet");
-  assert.equal(proofShort({ proof: "sorry", audit: null }), "not proved yet");
+  assert.equal(proofShort({ proof: "edited", audit: "proved" }), "✓ proved in Lean");
+  assert.equal(proofShort({ proof: "sorry", audit: "sorry" }), "proof not yet formalized");
+  assert.equal(proofShort({ proof: "sorry", audit: null }), "proof not yet formalized");
   assert.equal(proofShort({ proof: "edited", audit: null }), "proof edited, not audited");
   assert.equal(proofShort({ proof: "edited", audit: "proved modulo placeholders" }), "proved modulo placeholders");
 });

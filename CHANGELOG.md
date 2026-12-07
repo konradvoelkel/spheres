@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-07 — v0.2.0: search fixes from the SEO audit, and Konrad's decisions on indexing
+
+- Release `v0.2.0` (Konrad), still a preview: no DOI, addresses may change; the first release search engines may index.
+  `CITATION.cff`, `package.json`, `pyproject.toml` and `lean/lakefile.toml` say 0.2.0; `/news/` has its entry.
+- No layout shift when the explorer's script starts (Lighthouse desktop CLS was 0.43 on `/`, 0.64 on
+  `/classical-unstable/`; now at most 0.05 on every atlas page, desktop and phone): the console's base, coefficient and
+  view rows are in the page from the start and fold on a phone by CSS; the grid's note for readers without JavaScript
+  is hidden by default. Without JavaScript a `<noscript>` stylesheet (`assets/nojs.css`) hides the buttons that need it
+  and shows the note.
+- `/motivic-unstable/` and `/c2-unstable/` are their own canonical and in the sitemap (they pointed at their default
+  sphere page). Sphere pages with nothing beyond the vanishing range are `noindex` and out of the sitemap (Konrad).
+- Formulas read as text where text is extracted: plain formulas carry TeX's `_` and `^` in visually hidden elements
+  ($\pi^s_{61}=0$ reads "π^s_{61}=0", not "πs61=0"); $\neq$ is one character "≠" (plain HTML), and the formulas KaTeX
+  draws show "≠" and "≢" instead of a private-use glyph over "=".
+- A table cell's Lean link says "✓ proved in Lean" or "proof not yet formalized" (Konrad), not "not proved yet", which
+  read as an open problem once the column header is lost.
+- `robots.txt` carries `Content-Signal: search=yes, ai-input=yes, ai-train=yes` (Konrad: add it; the data are CC BY 4.0).
+  `/about/` says that Konrad used to work in motivic homotopy theory.
+
 ## 2026-12-07 — The site: "Start here" on the notes, and smaller fixes from the UX reviews
 
 - `/notes/` opens with a "Start here" box: the three beginner notes (stem 0, stem 1, the Hopf invariant) in reading

@@ -70,7 +70,7 @@ So most of the time is spent in Python, checking the data against itself. Lean i
 
 ## Who runs it
 
-The Atlas of Spheres is compiled and maintained by [Konrad Völkel](https://www.konradvoelkel.com/) (Düsseldorf, Germany; [ORCID 0000-0002-4144-4199](https://orcid.org/0000-0002-4144-4199)). It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
+The Atlas of Spheres is compiled and maintained by [Konrad Völkel](https://www.konradvoelkel.com/) (Düsseldorf, Germany; [ORCID 0000-0002-4144-4199](https://orcid.org/0000-0002-4144-4199)), who used to work in motivic homotopy theory. It is hosted without any tracking or advertising, now and in the future (see [privacy](/privacy/)). The server costs are low enough, for now, that the maintainer covers them as a donation to the mathematical community.
 
 ## Licences and versions
 

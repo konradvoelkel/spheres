@@ -211,13 +211,22 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   const entry = await (await request.get("/motivic-unstable/e/pi_1_0_of_s_2_1/")).text();
   expect(ld(entry)[0].itemListElement.map((x) => x.name)).toEqual(["Atlases", "Motivic unstable homotopy groups of spheres", "The 𝔸¹-fundamental sheaf of ℙ¹"]);
   expect(await (await request.get("/c2-unstable/s/2-2/")).text()).toContain("<title>Homotopy groups of S^{2σ}, C₂-equivariant unstable");
-  // a paged atlas's landing page points to its default sphere; the sitemap has the sphere and not the landing page
-  const landing = canon(await (await request.get("/motivic-unstable/")).text());
-  expect(landing).toMatch(/^\/motivic-unstable\/s\/\d+-\d+\/$/);
+  // a paged atlas's landing page is its own canonical and in the sitemap (SEO audit 2026-12-07)
+  for (const a of ["/motivic-unstable/", "/c2-unstable/"]) expect(canon(await (await request.get(a)).text())).toBe(a);
   const xml = readFileSync("dist/sitemap.xml", "utf8");
-  expect(xml).toContain(`${landing}</loc>`);
-  expect(xml).not.toContain("/motivic-unstable/</loc>");
+  expect(xml).toContain("/motivic-unstable/</loc>");
+  expect(xml).toContain("/c2-unstable/</loc>");
   expect(xml).not.toContain("/contribute/</loc>");
+  // a sphere page with nothing beyond the vanishing range is noindex and not in the sitemap; one with values is in it
+  const spheres = readdirSync("dist/motivic-unstable/s").map((k) => [k, readFileSync(`dist/motivic-unstable/s/${k}/index.html`, "utf8")]);
+  const thin = spheres.filter(([, h]) => h.includes("nothing catalogued yet beyond the vanishing range"));
+  expect(thin.length).toBeGreaterThan(0);
+  for (const [k, h] of thin) {
+    expect(h).toContain('<meta name="robots" content="noindex">');
+    expect(xml).not.toContain(`/motivic-unstable/s/${k}/</loc>`);
+  }
+  const full = spheres.find(([, h]) => !h.includes("nothing catalogued yet"));
+  expect(xml).toContain(`/motivic-unstable/s/${full[0]}/</loc>`);
 });
 
 test("preview images: every page links one, 1200×630, an atlas's pages the corner of its grid", async ({ request }) => {
@@ -633,15 +642,15 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   // a table cell's statement shows its proof and says whether it is proved (Konrad, 2026-12-07: "by …" read as nothing);
   // the lemma the proof names is on the same page, with its source
   await page.goto("/classical-unstable/t/toda_unstable_table/");
-  await expect(page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]')).toHaveText("✓ proved");
-  await expect(page.locator('td a[href="#lean-toda_unstable_table-n2_i4"]')).toHaveText("not proved yet");
+  await expect(page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]')).toHaveText("✓ proved in Lean");
+  await expect(page.locator('td a[href="#lean-toda_unstable_table-n2_i4"]')).toHaveText("proof not yet formalized");
   await page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]').click();
   const n1i1 = page.locator("#lean-toda_unstable_table-n1_i1");
   await expect(n1i1).toBeVisible();
   await expect(n1i1.locator(".lean-proof")).toContainText("✓ proved");
   await expect(n1i1.locator("pre")).toContainText("exact spherePi_one_one");
   await expect(n1i1.locator("pre")).not.toContainText("…");
-  await expect(page.locator("#lean-toda_unstable_table-n2_i4 .lean-proof")).toContainText("not proved yet");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i4 .lean-proof")).toContainText("proof not yet formalized");
   await expect(page.locator("#lean-toda_unstable_table-n2_i4 pre")).toContainText("sorry");
   await n1i1.locator('pre a[href="#lean-def-spherePi_one_one"]').click();
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
@@ -721,6 +730,7 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
 test("what's new, the source tables, the release in the footer, and the image of J as a bound (M10)", async ({ page, request, baseURL }) => {
   const news = await (await request.get("/news/")).text();
   expect(news).toContain("First public release, v1.0.0 — not yet released");
+  expect(news).toContain("v0.2.0 — 7 December 2026");
   expect(news).toContain("v0.1.0 — 6 December 2026");
   // the footer of every page names the release (or "Unreleased") and links to what's new
   expect(news).toMatch(/<footer>\s*<a href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a> · commit /);
@@ -785,6 +795,12 @@ test("pages of sane size: no page above 2 MB, the grid's data in a shared module
   await expect(a).toHaveAttribute("aria-label", /: Z\/2; proved/);
   await expect(a.locator(".sr-only")).toHaveText("Z/2");
   expect(await np.locator("#grid a.cell").count()).toBeGreaterThan(500);
+  // the console's JavaScript rows stay out (assets/nojs.css), the atlas links show, on a phone unfolded
+  for (const vp of [{ width: 1280, height: 800 }, { width: 390, height: 800 }]) {
+    await np.setViewportSize(vp);
+    for (const n of await np.locator("nav.lcars [data-js]").all()) await expect(n).toBeHidden();
+    await expect(np.locator("nav.lcars .lc-row:not([data-js])")).toBeVisible();
+  }
   await nojs.close();
 });
 
@@ -1107,7 +1123,7 @@ test.describe("pull requests, once the repository is public", () => {
 test("robots.txt lets robots in and names the sitemap; /llms.txt points at the data", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
   test.skip(robots.includes("Disallow: /\n"), "a staging build");
-  expect(robots).toContain("User-agent: *\nAllow: /\n");
+  expect(robots).toContain("User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n");
   expect(robots).toContain("Disallow: /api/");
   expect(robots).toMatch(/^Sitemap: https:\/\/\S+\/sitemap\.xml$/m);
   // Bing's ownership check sits on the home page only

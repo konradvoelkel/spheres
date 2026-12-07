@@ -1185,7 +1185,7 @@ async function loadGrid(table) {
     [D, P] = await Promise.all([load(table.dataset.src), table.dataset.preview ? load(table.dataset.preview).catch(() => null) : null]);
   } catch {
     const note = document.querySelector(".nojs");
-    if (note) note.textContent = "The grid's data could not be loaded; the grid shows the default view. Reloading the page may help.";
+    if (note) { note.textContent = "The grid's data could not be loaded; the grid shows the default view. Reloading the page may help."; note.style.display = "block"; }
     return;
   }
   initGrid(D, P);

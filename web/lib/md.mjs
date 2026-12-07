@@ -52,9 +52,19 @@ export function tex(src, display = false, where = "") {
     // (a phone's line is narrower than many such sets: UX review 2026-12-07)
     const brk = display ? src : allowBreaks(src);
     if (brk !== src) html = katex.renderToString(brk, { displayMode: false, throwOnError: true, strict: "error", macros: { ...MACROS }, output: "htmlAndMathml" });
+    html = unNot(html);
   }
   cache.set(key, html);
   return html;
+}
+
+/**
+ * KaTeX draws \neq and \not\equiv as a private-use glyph (U+E020) laid over "=" or "≡"; text extracted from the page
+ * then reads "x =0" (SEO audit 2026-12-07). The negated relation as one character instead: ≠, ≢.
+ */
+export function unNot(html) {
+  return html.replace(/<span class="mrel">\uE020<\/span>([\s\S]*?)<span class="mrel">([=≡])<\/span>/g,
+    (_, between, rel) => `<span class="mrel"></span>${between}<span class="mrel">${rel === "=" ? "≠" : "≢"}</span>`);
 }
 
 export function texCount() {

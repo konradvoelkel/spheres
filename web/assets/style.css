@@ -254,6 +254,9 @@ nav.lcars {
 }
 nav.lcars .lc-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
 nav.lcars .lc-row[hidden] { display: none; }
+/* The note for readers without JavaScript above the grid: shown by assets/nojs.css only, so that the grid does not move
+   when app.js runs (SEO audit 2026-12-07); app.js shows it when the grid's data fail to load. */
+p.nojs { display: none; }
 nav.lcars .lc-cap { color: var(--brand); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; }
 nav.lcars .lc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 nav.lcars .lc {
@@ -443,6 +446,8 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
    0.05em after each script (\scriptspace). Lengths in a script's own em, which is 0.7 of the outer one. */
 .katex.ktx sup, .katex.ktx sub { font-size: 0.7em; line-height: 0; vertical-align: baseline; position: relative; margin-right: 0.0714em; }
 .katex.ktx sup { top: -0.59em; }
+/* a script's "_" or "^" for extracted text (plainmath.mjs): there for copy and paste and for crawlers, not seen */
+.katex.ktx u { text-decoration: none; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-style: normal; }
 .katex.ktx sub { top: 0.2143em; }
 .katex.ktx .ss { display: inline-block; vertical-align: -0.3529em; font-size: 0.7em; line-height: 1; text-align: left; margin-right: 0.0714em; }
 .katex.ktx .ss > sup, .katex.ktx .ss > sub { display: block; font-size: 1em; line-height: 0.943; top: 0; margin-right: 0; }

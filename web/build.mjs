@@ -195,13 +195,16 @@ function consoleBar(a) {
   const one = (xs) => (xs.length === 1 ? " disabled" : "");
   const bs = a.bases.map((b) => `<button type="button" class="lc" data-base="${b}" aria-pressed="false"${one(a.bases)} title="${esc(plainLabel(bases[b].label))}"><span>${esc(BASE_BUTTON[b] || plainLabel(bases[b].label))}</span></button>`).join("");
   const ls = levelOrder(a).map((l) => `<button type="button" class="lc" data-level="${l}" aria-pressed="false"${one(a.levels)}><span>${levelButton(a, l)}</span></button>`).join("");
-  // On a phone the console folds to one line (UX review 2026-12-04: the grid started 1,000 px down); app.js folds it.
-  return `<nav class="lcars" data-family="${familyOf(a.id)}" aria-label="Atlases, base and view">
-<button type="button" class="lc-toggle" data-lc-toggle data-js hidden aria-expanded="true"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
+  // On a phone the console folds to one line (UX review 2026-12-04: the grid started 1,000 px down); it starts folded
+  // (data-folded only acts on a phone, style.css), app.js opens it on a wider screen and on a click. The rows only
+  // JavaScript can use are in the page from the start, so that nothing moves when app.js runs (SEO audit 2026-12-07:
+  // CLS 0.64 on desktop); without JavaScript, assets/nojs.css hides them.
+  return `<nav class="lcars" data-folded data-family="${familyOf(a.id)}" aria-label="Atlases, base and view">
+<button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
 <div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
-<div class="lc-row" data-js hidden><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
-<div class="lc-row" data-js hidden><span class="lc-cap" title="Coefficients">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
-<div class="lc-row" data-js hidden><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>
+<div class="lc-row" data-js><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
+<div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
+<div class="lc-row" data-js><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>
 <p class="lc-status" id="lc-status" aria-live="polite"></p>
 <p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the cells mean</a></p>
 </nav>`;
@@ -528,7 +531,7 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 <meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 ${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
-${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
+${body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>\n' : ""}${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
@@ -1111,8 +1114,9 @@ ${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : 
 ${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
 }
 
-// Where an atlas's landing page points its canonical (a paged atlas: its default sphere).
-const atlasCanon = (aid) => (atlases[aid].paged ? `${atlasPath(aid)}s/${defaultPage(atlases[aid]).key}/` : atlasPath(aid));
+// An atlas's landing page is its own canonical, a paged atlas's too (SEO audit 2026-12-07: /motivic-unstable/ pointed
+// at its default sphere page and was missing from the sitemap).
+const atlasCanon = (aid) => atlasPath(aid);
 // Cells with a value of their own on a page, as the sphere picker counts them.
 const valueCount = (pg) => pg.cells.filter((c) => Object.values(c.view.sheaf || {}).concat(Object.values(c.view.sections || {}))
   .some((v) => v && c.cands[v.c].origin !== "rule_vanishing")).length;
@@ -1126,6 +1130,8 @@ for (const a of B.atlases) {
       title: `Homotopy groups of ${sphere}, ${atlasWords(a.id)}`,
       description: `The ${atlasWords(a.id)} homotopy groups of ${sphere}${a.bases.length > 1 ? " over each base" : ""}: ${n ? `${n} with a value, each with its status and source theorem,` : "nothing catalogued yet beyond the vanishing range,"} and what the maps to other atlases say.`,
       body: explorerBody(a, pg, false), script: true,
+      // nothing beyond the vanishing range: kept for readers, out of search and the sitemap (Konrad 2026-12-07)
+      noindex: n === 0,
       ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]]) });
   }
   const pg = defaultPage(a);
@@ -1208,9 +1214,9 @@ const ADAPTER = LN.adapter || { file: "", decls: {} };
 const proofNote = (s) => {
   if (s.audit === "proved") {
     const ax = s.axioms?.length ? `axioms ${s.axioms.map((a) => `<code>${esc(a)}</code>`).join(", ")}, Lean's standard ones` : "no axioms";
-    return `<span class="lean-ok">✓ proved</span> <span class="legend">no <code>sorry</code>; ${ax}</span>`;
+    return `<span class="lean-ok">✓ proved in Lean</span> <span class="legend">no <code>sorry</code>; ${ax}</span>`;
   }
-  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return `<span class="lean-open">not proved yet</span> <span class="legend">the proof is <code>sorry</code>, a stand-in for the missing proof</span>`;
+  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return `<span class="lean-open">proof not yet formalized</span> <span class="legend">the Lean proof is <code>sorry</code>, a stand-in for the missing proof</span>`;
   return `<span class="legend">${esc(proofLabel(s))}</span>`;
 };
 const stmtBlock = (s, withDoc) => `<div class="lean-stmt" id="${leanAnchor(s.key)}"><p class="lean-proof">${proofNote(s)}</p>` +
@@ -2067,7 +2073,7 @@ pages.delete("/404/");
 mkdirSync(join(OUT, "assets/data"), { recursive: true });
 for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
@@ -2081,7 +2087,7 @@ mkdirSync(join(OUT, "data"), { recursive: true });
 cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // The write path's endpoints and the moderation are no pages for search engines.
-writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
 writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 

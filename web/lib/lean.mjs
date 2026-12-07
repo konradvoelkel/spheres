@@ -34,10 +34,12 @@ export function proofLabel(s) {
   return "not in the Lean files";
 }
 
-/** The few words a table cell's Lean link says: whether its statement is proved. */
+/** The few words a table cell's Lean link says: whether its statement is proved. They name Lean, since text extracted
+ * from a table loses the column header and "not proved yet" beside a value would read as an open problem (SEO audit
+ * 2026-12-07; Konrad: "not yet formalized"). */
 export function proofShort(s) {
-  if (s.audit === "proved") return "✓ proved";
-  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return "not proved yet";
+  if (s.audit === "proved") return "✓ proved in Lean";
+  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return "proof not yet formalized";
   return proofLabel(s);
 }
 
