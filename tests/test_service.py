@@ -631,6 +631,30 @@ def test_publisher_commits_pushes_and_builds(
     assert not p.run_once()
 
 
+def test_publisher_sync_fetches_new_tags(
+    store: Store, repos: tuple[Path, Path], tmp_path: Path
+) -> None:
+    """The build names its release by `git describe`: a tag pushed after the clone must arrive."""
+    origin, clone = repos
+    seed = tmp_path / "seed"
+    git(
+        seed,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@t",
+        "tag",
+        "-a",
+        "v9.9.9",
+        "-m",
+        "t",
+    )
+    git(seed, "push", "-q", "origin", "v9.9.9")
+    p = Publisher(store, clone, tmp_path / "www", build_cmd=["true"])
+    p.sync()
+    assert git(clone, "describe", "--tags").strip() == "v9.9.9"
+
+
 def test_publisher_fails_cleanly_and_retries_build_without_recommitting(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:

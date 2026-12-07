@@ -106,7 +106,9 @@ class Publisher:
         return p
 
     def sync(self) -> None:
-        self.git("fetch", "--quiet", "origin", self.branch)
+        # --tags: the build names its release from the last tag (git describe); a fetch of the branch alone
+        # brings no new tag, and v0.2.0 went live as "v0.1.0+115" (2026-12-07).
+        self.git("fetch", "--quiet", "--tags", "origin", self.branch)
         self.git("reset", "--quiet", "--hard", f"origin/{self.branch}")
         self.git(
             "clean", "-fdq"
