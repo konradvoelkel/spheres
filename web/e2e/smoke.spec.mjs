@@ -98,7 +98,7 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await page.goto("/maps/");
   const ho = page.locator("tr#rule-heller_ormsby_iso");
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
-  await expect(ho).toContainText("Lean statement (not proved yet)");
+  await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
   await page.goto("/lean/#lean-heller_ormsby_iso");
   const st = page.locator("details#lean-heller_ormsby_iso");
@@ -218,15 +218,16 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   expect(xml).toContain("/c2-unstable/</loc>");
   expect(xml).not.toContain("/contribute/</loc>");
   // a sphere page with nothing beyond the vanishing range is noindex and not in the sitemap; one with values is in it
-  const spheres = readdirSync("dist/motivic-unstable/s").map((k) => [k, readFileSync(`dist/motivic-unstable/s/${k}/index.html`, "utf8")]);
+  // (C₂ unstable has such pages, S^{nσ} for small n; the motivic ones were filled by the first-stem families)
+  const spheres = ["motivic-unstable", "c2-unstable"].flatMap((a) => readdirSync(`dist/${a}/s`).map((k) => [`/${a}/s/${k}/`, readFileSync(`dist/${a}/s/${k}/index.html`, "utf8")]));
   const thin = spheres.filter(([, h]) => h.includes("nothing catalogued yet beyond the vanishing range"));
   expect(thin.length).toBeGreaterThan(0);
-  for (const [k, h] of thin) {
+  for (const [p, h] of thin) {
     expect(h).toContain('<meta name="robots" content="noindex">');
-    expect(xml).not.toContain(`/motivic-unstable/s/${k}/</loc>`);
+    expect(xml).not.toContain(`${p}</loc>`);
   }
   const full = spheres.find(([, h]) => !h.includes("nothing catalogued yet"));
-  expect(xml).toContain(`/motivic-unstable/s/${full[0]}/</loc>`);
+  expect(xml).toContain(`${full[0]}</loc>`);
 });
 
 test("preview images: every page links one, 1200×630, an atlas's pages the corner of its grid", async ({ request }) => {
@@ -847,8 +848,8 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   // stem 33 is (ℤ/2)⁵; the drawer keeps the table's (ℤ/2)³⊕(ℤ/2)²
   await page.goto("/classical-stable/#cell=_.33");
   await expect(page.locator('#grid button.cell[aria-label^="k = 33:"]')).toHaveAttribute("aria-label", /^k = 33: \(Z\/2\)\^5;/);
-  await expect(dd("Value")).toHaveText("(Z/2)5");
-  await expect(dd("As printed")).toContainText("(Z/2)3⊕(Z/2)2");
+  await expect(dd("Value")).toHaveText("(Z/2)^5");
+  await expect(dd("As printed")).toContainText("(Z/2)^3⊕(Z/2)^2");
   // stem 23 (Konrad, 2026-12-07): the cell shows the invariant factors, the drawer the summands by prime and both
   await page.goto("/classical-stable/#cell=_.23");
   const c23 = page.locator('#grid button.cell[aria-label^="k = 23:"]');
