@@ -3349,3 +3349,8 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   against Theorems 6.2, 6.3 (pp. 67–70) (300 dpi renderings, verifier) | the seven cells where table and theorems
   disagree: (9,45), (7,64), (9,64), (23,72), (25,72), (31,72), (23,73) | toda_2003_cell_9_45, toda_2003_cells_7_9_64,
   toda_2003_stems_72_73_block (Didn't understand)
+- 2026-12-07 | Whitehead1942Orthogonal and Whitehead1946Products, Ranicki scans (sha256 5e2c65b10ca6b54e and
+  1af4fa6cc4c6c611) via OCR copies | 1942: Section 8, p. 144; 1946: Appendix, example 2, p. 474, and bibliography [12],
+  p. 475 (page images at 300 dpi) | both state π_5(S^3) = 0 and attribute it to Pontrjagin (C. R. Acad. Sci. URSS 19
+  (1938)); against Serre1953 Prop. 10 and Toda1962 Table I (Z/2) | references Whitehead1942Orthogonal,
+  Whitehead1946Products, pontryagin_pi_5_s_3_zero (error, resolved)

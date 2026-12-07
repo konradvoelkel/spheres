@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Dissent: Pontrjagin's $\pi_5(S^3)=0$ in two papers of G. W. Whitehead
+
+- Konrad: put it into Dissent. G. W. Whitehead's papers on the orthogonal groups (1942) and on products in homotopy
+  groups (1946) both use $\pi_5(S^3)=0$, citing Pontrjagin's 1938 notes; it is $\mathbb{Z}/2$ (Serre, Toda). Recorded as
+  a resolved error (`pontryagin_pi_5_s_3_zero`), with the two papers as new references (read on OCR copies of Ranicki's
+  scans, the passages on the page images). Found by the literature campaign's reading of cited classics.
+
 ## 2026-12-07 — Toda's 2003 3-primary tables; classical unstable window to stem 73
 
 - Konrad: the window of the classical unstable atlas widens from stem 42 to stem 73, and Toda's 2003 report
