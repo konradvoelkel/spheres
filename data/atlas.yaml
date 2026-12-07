@@ -20945,6 +20945,70 @@ errata:
         $\kappa$ without the bar, while the columns of stems 40 and 41 print $\bar\kappa$. The step to
         $\eta^2\bar\kappa^2$ is the atlas's reading.
     added: '2026-12-07'
+  - id: iwx_2023_stems_70_71
+    kind: error
+    title: Isaksen–Wang–Xu 2023, Table 1, the 2-primary $v_1$-torsion of $\pi^s_{70}$ and $\pi^s_{71}$
+    statement: >-
+      The IHÉS paper of Isaksen, Wang and Xu gives the 2-primary $v_1$-torsion of $\pi^s_{70}$ as
+      $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and that of $\pi^s_{71}$ as
+      $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$, alternative (1) of the 2020 survey in both stems. Its
+      Lemma 5.61 leaves two values of the $\mathbb{C}$-motivic differential $d_5(\tau p_1+h_0^2h_3h_6)$; Table 8 enters
+      $\tau^2h_2^2C'$, with the proof "Lemma 5.61, [15]", where [15] is Burklund–Isaksen–Xu, then in preparation, and
+      Lemma 5.71 makes $\tau h_1p_1$ a permanent cycle. Burklund, Isaksen and Xu later write that the value of Table 8 is
+      incorrect (Lemma 5.61 is correct), that $d_5(h_1p_1)=\lambda^4h_1h_3(\Delta e_1+C_0)$ is non-zero, and that the
+      2-primary $v_1$-torsion is $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$ in stem 70 and
+      $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ in stem 71, alternative (2) of the survey. The hidden 2
+      extension from $h_1h_3H_1$ to $h_1h_3(\Delta e_1+C_0)$ in the 70-stem (Lemma 7.19(3), Table 15) goes too, since its
+      target is zero in $E_\infty$. Their differential comes from announced machine computations, cited as a personal
+      communication, and is not proved in their manuscript.
+    sources:
+      - ref: IsaksenWangXu2023
+        locator: Table 1, rows 70 and 71 (v3, p. 6)
+        says: 2-primary $v_1$-torsion $2^5\cdot4^2$ in stem 70 and $2^6\cdot4\cdot8$ in stem 71
+      - ref: IsaksenWangXu2023
+        locator: Lemma 5.61 (v3, p. 48); Table 8, row (70, 4, 36) (v3, p. 115)
+        says: >-
+          $d_5(\tau p_1+h_0^2h_3h_6)$ is $\tau^2h_2^2C'$ or $\tau^2h_2^2C'+\tau h_3(\Delta e_1+C_0)$; Table 8 enters the
+          first, proof "Lemma 5.61, [15]"
+      - ref: IsaksenWangXu2023
+        locator: Lemma 5.71 (v3, p. 51); Lemma 7.19(3) (v3, p. 69)
+        says: >-
+          $\tau h_1p_1$ is a permanent cycle (by Lemma 5.61 and [15]); a hidden 2 extension from $\tau h_1h_3H_1$ to
+          $\tau h_1h_3(\Delta e_1+C_0)$
+      - ref: BurklundIsaksenXu2024
+        locator: §1.2 (v1, p. 5)
+        says: >-
+          the value of $d_5(p_1+h_0^2h_3h_6)$ in IWX Table 8 is incorrect, Lemma 5.61 correct; $d_5(h_1p_1)\neq0$; the
+          values of $\pi_{70}$, $\pi_{71}$ in IWX Table 1 "are incorrect"; the corrected values; the hidden 2 extension of
+          IWX Table 15 is incorrect
+      - ref: BurklundIsaksenXu2024
+        locator: Table 1, row (70, 4, 4) (v1, p. 2); §1.2 (v1, p. 5); reference [15] (v1, p. 21)
+        says: >-
+          $d_5(p_1+h_0^2h_3h_6)=\lambda^4h_2^2C'+\lambda^4h_3(\Delta e_1+C_0)$ with the proof "[15]", a personal
+          communication of Lin, Wang and Xu (May 2024); "not proved in this manuscript"
+    about:
+      - {atlas: classical_stable, source: {k: 70}}
+      - {atlas: classical_stable, source: {k: 71}}
+    resolution:
+      state: open
+      text: >-
+        The authors of the table call its values of stems 70 and 71 incorrect and name the differential behind the
+        mistake, so the IHÉS values are withdrawn. The values that replace them rest on announced machine computations that
+        no text read here proves; until a proof is published, the groups are announced, not established.
+    atlas_choice: >-
+      The atlas follows the later source as far as it goes: the entries `classical_stable_pi_70_iwx` and
+      `classical_stable_pi_71_iwx` stay open, list both alternatives of the 2020 survey in their bounds and name the value
+      of Burklund–Isaksen–Xu as stated, not proved; the IHÉS value is cited there, not entered.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Isaksen–Wang–Xu read on the page images of arXiv 2001.04511v3 (printed pp. 6, 48, 51, 69, and 115, Table 8 rotated);
+        Burklund–Isaksen–Xu on the page images of arXiv 2408.00987v1 (pp. 2, 3, 5) and the reference list (text layer).
+        That $\tau h_1p_1$ of Lemma 5.71 is the class whose differential Burklund–Isaksen–Xu call previously believed zero
+        is the atlas's reading of the two texts.
+    added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

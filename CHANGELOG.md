@@ -295,6 +295,11 @@ From the second SEO audit's action plan (fixes 6–12).
   $n\geq3$, for the odd primes whose first stem $2p-3$ lies in the classical unstable window; they replace
   `toda_1960_alpha_contains_z3` and `toda_1960_alpha_contains_z15`. A cell reached by several primes keeps every bound
   (the drawer lists them); no open cell is added. Lean stubs regenerated.
+- Burklund–Isaksen–Xu, *Classical stable homotopy groups of spheres via F2-synthetic methods* (arXiv 2408.00987v1),
+  §1.2: the Dissent entry `iwx_2023_stems_70_71` (kind error, open): the values of $\pi^s_{70}$ and $\pi^s_{71}$ in
+  Isaksen–Wang–Xu's IHÉS table are incorrect, its authors write, because $d_5(h_1p_1)$ is non-zero; their corrected
+  2-primary $v_1$-torsion rests on announced machine computations. The entries `classical_stable_pi_70_iwx` and
+  `classical_stable_pi_71_iwx`, which already cited both papers, stay open.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

@@ -3776,3 +3776,17 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   k ≥ 1, i ≥ 3 the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero, α_k(i) of order p; α_k(3) ∈
   π_{2k(p−1)+2}(S^3), pα_k(3) = 0, α_k(i) = E^{i−3}α_k(3) | the eleven families toda_1960_alpha_p3, …, toda_1960_alpha_p37
   (one per odd prime p ≤ 37), replacing toda_1960_alpha_contains_z3 and toda_1960_alpha_contains_z15
+- 2026-12-07 | Burklund–Isaksen–Xu, Classical stable homotopy groups of spheres via F2-synthetic methods (arXiv
+  2408.00987v1, literature cache `pdf/2408.00987v1.pdf`, sha256 c10ac39258cc70c5) | §1.2, p. 5; Table 1 and Theorem 1.3
+  with the paragraph after it, p. 2, 110 dpi; reference [15], p. 21 (text layer) | d_5(p_1 + h_0²h_3h_6) = λ⁴h_2²C′ +
+  λ⁴h_3(Δe_1 + C_0), proof "[15]" (Lin–Wang–Xu, personal communication, 14 May 2024), "not proved in this manuscript";
+  the value of [12, Table 8] is incorrect, [12, Lemma 5.61] correct; d_5(h_1p_1) = λ⁴h_1h_3(Δe_1 + C_0) non-zero,
+  "previously believed to be zero"; the values of π_70, π_71 in [12, Table 1] are incorrect, the 2-primary v_1-torsion
+  is (Z/2)⁶ ⊕ Z/4 and (Z/2)⁵ ⊕ Z/4 ⊕ Z/8; the hidden 2 extension of [12, Table 15] from h_1h_3H_1 is incorrect ([12] is
+  Isaksen–Wang–Xu, Publ. IHÉS 137) | erratum iwx_2023_stems_70_71
+- 2026-12-07 | Isaksen–Wang–Xu (arXiv 2001.04511v3, literature cache `pdf/2001.04511v3.pdf`, sha256 f79cf973414fb3c1) |
+  Lemma 5.61, printed p. 48 (PDF p. 55); Lemma 5.71, p. 51 (PDF p. 58); Lemma 7.19, p. 69 (PDF p. 76), 110 dpi; Table 8,
+  p. 115 (PDF p. 122, rotated), 130 dpi; Table 1, rows 70 and 71, p. 6 (PDF p. 13), re-read | d_5(τp_1 + h_0²h_3h_6) is
+  τ²h_2²C′ or τ²h_2²C′ + τh_3(Δe_1 + C_0); Table 8 row (70, 4, 36) enters τ²h_2²C′, proof "Lemma 5.61, [15]" ([15] =
+  Burklund–Isaksen–Xu, in preparation); τh_1p_1 a permanent cycle by Lemma 5.61 and [15]; Lemma 7.19(3): a hidden 2
+  extension from τh_1h_3H_1 to τh_1h_3(Δe_1 + C_0); rows 70, 71: 2^5·4^2 and 2^6·4·8 | erratum iwx_2023_stems_70_71
