@@ -24,6 +24,31 @@ From the live SEO audit of the day (fixes 1–4).
   `<sub>`/`<sup>` get hidden TeX marks, so "π17(S10)" reads π_{17}(S^{10}) in extracted text.
 - Page sizes: `/` 1.33 → 1.24 MB, `/classical-unstable/` 1.31 → 1.22 MB; the sphere pages grow by a few kB (the marks).
 
+## 2026-12-07 — Search: the answer before the controls on every page, the Lean boilerplate once
+
+From the third SEO pass (page order and Lean; titles, descriptions and stem pages were a separate change).
+
+- Entry, family, rule and table pages open with the heading and one sentence that answers: an entry's value with its
+  status and its sources with the locator ("π₆₁ˢ = 0, proved. Sources: Wang–Xu 2017, Theorem 1.9 …"), or what is
+  known of an open group; a family's or rule's statement's first sentence; a table's count and range of groups, then
+  its values. Badges and facts follow; "Add information" and the votes come after the mathematics, before Lean.
+- A table's values are text with a small arrow to their row (named by the group): the grid of links only was dropped
+  by text extraction as a block of links, and with it every value.
+- The landing pages of the paged atlases (`/motivic-unstable/`, `/c2-unstable/`) have the atlas's heading and a
+  sentence on what the atlas holds before the sphere, its heading and its picker. The motivic stable atlas opens over
+  ℂ (`default_base` in `atlas.yaml`, new): over a perfect field k its default view showed 24 of 792 cells with a
+  value, ℂ's 101 integral and 690 2-complete values were behind the base buttons. The ~250-word legend under every
+  grid is folded ("What the marks in the cells mean").
+- The definitions and lemmas of `TauCeti.lean` are a glossary on `/lean/#glossary`, once; item pages link each name
+  there and say so in one line (the folded block was 48–78 % of a classical entry's text, on 105 pages). A table's
+  Lean statements, one per value, are on `<table page>/lean/` (they were 83–96 % of a table page's text, 222 theorems
+  on Toda's 1962 table); the table keeps a summary and links each value's statement. `sorry` reads "proof not yet
+  formalized" everywhere, on `/lean/` too (208 rows said "not proved yet (sorry)"). The "proved in Lean" badge links
+  the Lean section, or on a sphere's or stem's page the value's own statement.
+- The build checks that every link to an anchor lands on an element with that id.
+- Toda's 1962 table: 14,282 extracted words, 7,989 of them Lean, became 6,717 with 160 Lean; its page went from 336 to
+  258 kB.
+
 ## 2026-12-07 — Open cells on a page per atlas; every card of /lean/ a link
 
 - `/open/` keeps the problems of the field and the conjectures and lists the open cells by atlas; each atlas's open
