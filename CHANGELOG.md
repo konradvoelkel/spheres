@@ -179,6 +179,10 @@ From the second SEO audit's action plan (fixes 6–12).
   preprint): reference `Andrews2018` and the note `andrews_w1_periodic_families` (kind beyond): six w_1-periodic families
   of nonzero classes over C, 2-completed, Theorem 3.12. A note instead of the six drafted families, since every member
   but ν, ν², ν³ lies above the window (w ≤ 6), where a family has no cell (W052).
+- Bases: `morel_stable_zero_line_sheaf` now holds over every perfect field, characteristic 2 included, by
+  Druzhinin's Theorem 5.8(a) (arXiv 1809.00087v6, p. 9); Hogadi–Kulkarni's presentation lemma over finite fields
+  (arXiv 1612.09393v3, Theorem 1.1) is cited on `hopf_iso` and `pi_3_2_of_s_2_1`, whose Morel sources assume it
+  (Morel's manuscript, p. 11, footnote 2). The family's Lean stub loses its hypothesis `ringChar k ≠ 2`.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

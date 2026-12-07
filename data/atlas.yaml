@@ -3915,6 +3915,12 @@ rules:
     citations:
       - {ref: Morel2012, locator: 'ms §6.3, fibration (6.3) and the derivation of (6.4)', note: 'the isomorphism for i ≥ 2 is drawn from the same long exact sequence by the atlas'}
       - {ref: Morel2012, locator: 'ms Lemma 6.5', note: 'G-torsors for strongly A¹-invariant G; BG is A¹-local'}
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (v3, p. 1)
+        note: >-
+          Gabber's presentation lemma over a finite field. Morel's manuscript uses the lemma throughout and notes that
+          its published proof covers infinite fields only, the finite case being Gabber's private communication
+          (ms p. 11, footnote 2); this is the published proof for finite fields, so the base includes them
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'consequence drawn by the atlas from the cited fiber sequence'}
     added: 2026-12-04
   - id: classical_vanishing
@@ -6117,7 +6123,7 @@ families:
     params: [w]
     where: w == w
     source: {s: w, w: w}
-    base: {id: perfect_field, requires: [char_ne_2]}
+    base: {id: perfect_field}
     level: sheaf
     group_kind: abelian
     regime: stable
@@ -6129,14 +6135,14 @@ families:
       - {ref: Morel2004Pi0, locator: 'Corollary 6.4.1 (p. 257)', note: 'π_0^{A¹}(S⁰)_* = K^MW_* in Π_*(k), drawn from the proof of Theorem 6.2.1 (k perfect, char k ≠ 2)'}
       - ref: Druzhinin2021KMW
         locator: 'Theorem 5.8 (v6, p. 9)'
-        role: confirmation
         note: >-
           the homomorphisms of Nisnevich sheaves K^MW_n → h^0(ZF(Δ^• × −, G_m^n)) → π_s^{n,n} (the atlas's π_{-n,-n})
           are isomorphisms for all n ∈ Z; a partly alternative proof through framed correspondences, which still uses
           the strict A¹-invariance of K^MW from Morel's work (§5.2). Hypotheses: k perfect, or k of characteristic ≠ 2,
-          either one sufficing; so it covers this family's base (perfect, char ≠ 2) and, beyond it, perfect fields of
-          characteristic 2 and imperfect fields of characteristic ≠ 2
-    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the scanned page 257; Druzhinin read at Theorem 5.8 on the page image of arXiv v6, p. 9 (claude-opus-5-5, 2026-12-05)'}
+          either one sufficing; for perfect fields of characteristic 2 it is the source of this family (Morel's covers
+          characteristic ≠ 2), and it also covers imperfect fields of characteristic ≠ 2, which the atlas's base does
+          not list
+    verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-04', note: 'read on the scanned page 257; Druzhinin read at Theorem 5.8 on the page image of arXiv v6, p. 9 (claude-opus-5-5, 2026-12-05; re-read 2026-12-07 when the base was widened to every perfect field by its hypothesis (a))'}
     added: '2026-12-04'
   - id: rondigs_spec_z_zero_line
     atlas: motivic_stable
@@ -13478,6 +13484,12 @@ entries:
       - {ref: Morel2012, locator: ms Cor. 6.34}
       - {ref: Morel2012, locator: ms Thm 5.13}
       - {ref: Morel2012, locator: ms Lemma 1.48}
+      - ref: HogadiKulkarni2018
+        locator: Theorem 1.1 (v3, p. 1)
+        note: >-
+          Gabber's presentation lemma over a finite field. Morel's manuscript uses the lemma throughout and notes that
+          its published proof covers infinite fields only, the finite case being Gabber's private communication
+          (ms p. 11, footnote 2); this is the published proof for finite fields, so the base includes them
     derived_from: [{entry: pi_2_1_of_s_2_1_sheaf, via: contraction}]
     implications:
       - via: complex_unstable

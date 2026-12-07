@@ -3662,3 +3662,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}; β_{4/3} ∈ H^{2,18,9} detects a unique η_4 ∈ π_{16,9}; η²η_4 factors through
   w_1^4; σ̄ = ⟨ν, σ, ησ⟩ ∈ π_{19,11}, no indeterminacy, nonzero; the detecting classes map to P^n(h_1), P^n(h_1²),
   P^n(h_1³), P^n(h_0³h_3), P^n(c_0), P^n(c_0h_1) | note andrews_w1_periodic_families, reference Andrews2018
+- 2026-12-07 | Druzhinin (arXiv 1809.00087v6, literature cache `pdf/1809.00087v6.pdf`) | Theorem 5.8 (p. 9), 100 dpi |
+  "Assume one of the following (a) the base field k is perfect, (b) the base field k is of characteristic different
+  from 2": then K^MW_n → h^0(ZF(Δ^• × −, G_m^n)) → π_s^{n,n} are isomorphisms of sheaves, n ∈ Z | family
+  morel_stable_zero_line_sheaf: base widened to every perfect field (requires char_ne_2 dropped)
+- 2026-12-07 | Morel, A¹-algebraic topology over a field, author's manuscript A1TopologyLNM.pdf (sha256
+  748029293918976f) | p. 11, Lemma 15 and footnote 2, 100 dpi | Gabber's presentation lemma is used throughout; it "is
+  proven in [28, 21] only when k is infinite", Gabber proved the finite case in a private communication | why
+  hopf_iso and pi_3_2_of_s_2_1 cite Hogadi–Kulkarni for finite fields
+- 2026-12-07 | Hogadi–Kulkarni (arXiv 1612.09393v3, sha256 41db2f00f0301eff) | Theorem 1.1 and Introduction (p. 1),
+  100 dpi | Gabber's presentation lemma for a smooth variety over a finite field; the published proof worked only over
+  infinite fields | citations on hopf_iso and pi_3_2_of_s_2_1
