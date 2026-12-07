@@ -829,9 +829,10 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   // motivic stable over ℂ, weight 0: the classical stem, not π^s_3; the family's writing stays in the drawer
   await page.goto("/motivic-stable/?base=C#cell=_.3.0");
   await expect(page.locator("#grid td.selected button.cell")).toHaveAttribute("aria-label", /: Z\/24; proved/);
-  // (simple formulas are plain HTML in KaTeX's fonts since M10: ℤ reads "Z", π^s_3 reads "πs3")
+  // (simple formulas are plain HTML in KaTeX's fonts since M10: ℤ reads "Z"; scripts carry a hidden ^ and _, so π^s_3
+  // reads "π^s_3", SEO audit 2026-12-07)
   await expect(dd("Value")).toHaveText("Z/24");
-  await expect(dd("As printed")).toContainText("πs3");
+  await expect(dd("As printed")).toContainText("π^s_3");
   await expect(dd("Read from")).toContainText("Stable stems");
   // a sheaf with no evaluation on the base names the base by its label, not its id (UX review 2026-12-07)
   await page.goto("/motivic-stable/#cell=_.6.6");

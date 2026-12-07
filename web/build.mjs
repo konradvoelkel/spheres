@@ -142,7 +142,7 @@ const UNI = [
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
 // Sub- and superscripts in Unicode where a character has one (π₃,₂, 𝔾ₘ, (ℙ¹)∧ⁿ); others stay as they are.
 const SUB = Object.fromEntries([..."0123456789+-=()aeoxhklmnpstijruv"].map((c, i) => [c, [..."₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ"][i]]));
-const SUP = Object.fromEntries([..."0123456789+-=()niabcdekmt"].map((c, i) => [c, [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᵏᵐᵗ"][i]]));
+const SUP = Object.fromEntries([..."0123456789+-=()niabcdekmts"].map((c, i) => [c, [..."⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᵏᵐᵗˢ"][i]]));
 function plainLabel(md) {
   let s = String(md).replace(/\$/g, "").replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
@@ -767,11 +767,14 @@ function erratumBody(e) {
 
 function linksHtml(links, where) {
   if (!links || !links.length) return "<p>No link to another atlas carries a value or a recorded property yet.</p>";
+  // On /open/ the linked values are plain Unicode text (πˢ₄₇ = ℤ/32⊕ℤ/4⊕…): 1,300 such lines in KaTeX's markup were
+  // half of the page and took it over the 2 MB a page may have (2026-12-07, after the first-stem families).
+  const fm = where === "open" ? (s) => `<span class="plain-math">${esc(plainLabel(s))}</span>` : (s) => tex(s, false, where);
   const rows = links.map((l) => {
     const arrow = l.dir === "out" ? "→" : "←";
-    const val = l.value ? ` = ${tex(l.value, false, where)}` : "";
+    const val = l.value ? ` = ${fm(l.value)}` : "";
     const base = l.at_base ? ` (over ${baseLabel(l.at_base)})` : "";
-    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}: <a href="${cellUrl(l.atlas, l.page, l.target, l.source)}">${tex(l.group_tex, false, where)}</a>${val} <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}; ${propsText(l.props)}</span></li>`;
+    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}: <a href="${cellUrl(l.atlas, l.page, l.target, l.source)}">${fm(l.group_tex)}</a>${val} <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}; ${propsText(l.props)}</span></li>`;
   });
   return `<ul class="links">${rows.join("")}</ul>`;
 }
