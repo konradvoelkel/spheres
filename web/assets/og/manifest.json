@@ -1,7 +1,7 @@
 {
  "atlas-classical-unstable": {
   "path": "/classical-unstable/",
-  "inputs": "679d05e33e80de7e"
+  "inputs": "f6ee85d74242c62d"
  },
  "atlas-classical-stable": {
   "path": "/classical-stable/",
@@ -41,7 +41,7 @@
  },
  "section-lean": {
   "path": "/lean/",
-  "inputs": "94da1306e80ee706"
+  "inputs": "555084d18589875e"
  },
  "section-tools": {
   "path": "/tools/",
