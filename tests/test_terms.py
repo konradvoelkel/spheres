@@ -299,7 +299,10 @@ def test_tidy_merges_and_sorts_summands(
     "text,cell",
     [
         # stem 23 (Konrad, 2026-12-07): the cell shows the invariant factors, as Toda and Ravenel write it
-        ("Z/16 + Z/8 + Z/2 + Z/9 + Z/3 + Z/5 + Z/7 + Z/13", "Z/65520 + Z/24 + Z/2"),
+        (
+            "Z/16 + Z/8 + Z/2 + Z/9 + Z/3 + Z/5 + Z/7 + Z/13",
+            "Z/65520 + Z/24 + Z/2",
+        ),
         ("Z/8 + Z/2 + Z/3", "Z/24 + Z/2"),
         ("Z + Z/4 + Z/2 + Z/3", "Z + Z/12 + Z/2"),
         ("(Z)^2 + Z/4 + Z/2 + Z/3 + Z/3", "(Z)^2 + Z/12 + Z/6"),
@@ -324,7 +327,10 @@ def test_invariant_factors_for_a_long_value(
     assert (None if out is None else T.render_plain(out, atlas.voc)) == cell
     if out is not None:
         # the same group
-        assert T.compare(T.normalize(t, atlas.voc), T.normalize(out, atlas.voc)) == "equal"
+        assert (
+            T.compare(T.normalize(t, atlas.voc), T.normalize(out, atlas.voc))
+            == "equal"
+        )
 
 
 def test_tidy_resolves_a_bare_cell_symbol(atlas: Atlas) -> None:

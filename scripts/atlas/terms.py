@@ -889,7 +889,9 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
 
 def _shown_parts(t: Term) -> int:
     """How many summands a displayed value has (a power counts once: (Z/2)^3 is one)."""
-    return 0 if isinstance(t, Zero) else len(t.parts) if isinstance(t, Sum) else 1
+    return (
+        0 if isinstance(t, Zero) else len(t.parts) if isinstance(t, Sum) else 1
+    )
 
 
 @deal.pre(lambda t: is_concrete(t))
@@ -902,11 +904,16 @@ def invariant_factors(t: Term) -> Term | None:
     with two or more summands, and fewer summands than `tidy` shows; else None (the display form
     stays). The same group, so the cell and the drawer name one value."""
     shown = tidy(t)
-    rank, by_prime = 0, {}
+    rank = 0
+    by_prime: dict[int | None, list[int]] = {}
     for s in _summands(shown):
         if isinstance(s, Int):
             rank += 1
-        elif isinstance(s, Quot) and isinstance(s.base, Int) and isinstance(s.n, int):
+        elif (
+            isinstance(s, Quot)
+            and isinstance(s.base, Int)
+            and isinstance(s.n, int)
+        ):
             for q in prime_powers(s.n):
                 by_prime.setdefault(_prime_of(q), []).append(q)
         else:
@@ -919,6 +926,7 @@ def invariant_factors(t: Term) -> Term | None:
         math.prod(qs[i] for qs in by_prime.values() if i < len(qs))
         for i in range(max(len(qs) for qs in by_prime.values()))
     ]
-    parts: list[Term] = [Int()] * rank + [Quot(Int(), n) for n in d]
+    parts: list[Term] = [Int() for _ in range(rank)]
+    parts += [Quot(Int(), n) for n in d]
     out = tidy(Sum(tuple(parts))) if len(parts) > 1 else parts[0]
     return out if _shown_parts(out) < _shown_parts(shown) else None
