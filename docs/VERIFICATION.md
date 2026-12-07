@@ -3451,3 +3451,13 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-07 | Kelly, arXiv:1608.02913v1 | Example 35 (p. 13), rendered | q odd: K^MW_0(F_q) ≅ Z ⊕ Z/2; K^MW_{−n}(F_q),
   n > 0, i.e. W(F_q), is Z/4 for q ≡ 3 mod 4 and Z/2[ε]/ε² for q ≡ 1 mod 4 (citing Lam 2005) | nothing entered: the
   base F_q (q odd) does not fix q mod 4, so W at F_q has no single value (TODO)
+- 2026-12-07 | Morel2004Pi0, Konrad's DjVu scan of the NATO volume (SHA-256 310bda412cb8e2be…, DjVu pages 132, 133, 135 =
+  printed pp. 252–253, 254, 258), rendered | §6.1 (p. 252): the P¹-stable Hopf map η: G_m → S⁰, an element of degree −1,
+  is induced by the classical Hopf map A² − {0} → P¹ (A² − {0} ≅ (G_m∧G_m)[1], P¹ = G_m[1]); Remark 6.1.6(b) (p. 253):
+  GW(k) ≅ K^MW_0(k), W(k) ≅ K^MW_i(k) for i < 0; Theorem 6.2.2 (p. 254): k perfect, char ≠ 2, GW(k) → [S⁰, S⁰]_{P¹} is
+  an isomorphism of rings; Corollary 6.4.5(2) (p. 258): [S⁰, G_m^∧(−n)] ≅ W(k), S⁰[η⁻¹] never contractible, so η is not
+  nilpotent | the stab_motivic implications of pi_3_2_of_s_2_1 (η ↦ η, nonzero) and pi_3_2_of_s_3_2_sections (identity
+  ↦ 1 ∈ GW(k), nonzero), both qualified "characteristic ≠ 2"; they were `unknown`. The atlas's steps: Σ^∞ of the Hopf class
+  is Morel's η (his definition), and Σ^∞ keeps identities. Not claimed: that the degree map is an isomorphism (both sides
+  are GW(k), but no source read compares the two identifications). Also read in the text layer of Morel 2012 (ms),
+  Introduction, Corollaries 24–25: the same stable groups, η "the (suspension of the) Hopf map"

@@ -127,7 +127,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   $q\equiv1\bmod4$ (arXiv 1608.02913v1, Example 35, read 2026-12-07), and the base `F_q` ($q$ odd) does not fix $q\bmod4$.
   Needs two bases (or a value depending on $q$) first; the evaluations of GW at ℝ, 𝔽_q and of W at ℝ are cited at second
   hand (Lam, Scharlau not read).
-- [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
+- [ ] The stabilization of the $\mathbb{A}^1$-degree (`pi_3_2_of_s_3_2_sections` → $\pi_{0,0}\mathbb{1}$) is recorded as
+  nonzero only; that it is an isomorphism (both sides $\GW(k)$) needs a source comparing the unstable and stable
+  identifications. Both stabilization implications (η, degree) hold for characteristic $\neq2$ (Morel 2004); char 2 open.
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
   exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which the atlas has no rule yet.

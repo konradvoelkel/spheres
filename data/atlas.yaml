@@ -12973,7 +12973,15 @@ entries:
           - {ref: AsokFasel2014Duke, locator: '§7, before Thm 7.5: "the complex realization of η is the usual Hopf map"'}
           - {ref: Hatcher2002, locator: Example 4.51}
       - {via: real_unstable, at_base: R, property: nonzero, note: 'The sections over R contain the Hopf map η: A²∖0 → P¹, whose real realization S¹ → S¹ has degree −2.', citations: [{ref: AsokFaselWilliams2020, locator: 'Proposition 3.1.3(3) (v2, p. 15)'}]}
-      - {via: stab_motivic, property: unknown, note: not yet sourced}
+      - via: stab_motivic
+        property: nonzero
+        qualifier: over fields of characteristic ≠ 2
+        note: >-
+          The Hopf class η: A²∖0 → P¹ stabilizes to the P¹-stable Hopf map η ∈ [G_m, S⁰] = π_{1,1}(1), which Morel
+          defines as induced by this map; η is not nilpotent, in particular nonzero (k perfect, char k ≠ 2).
+        citations:
+          - {ref: Morel2004Pi0, locator: '§6.1, p. 252', note: 'the P¹-stable Hopf map η: G_m → S⁰ is induced by the classical Hopf map A² − {0} → P¹'}
+          - {ref: Morel2004Pi0, locator: 'Corollary 6.4.5(2), p. 258', note: '[S⁰, G_m^∧(−n)] ≅ W(k); S⁰[η⁻¹] never contractible, η not nilpotent'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04, note: derivation by the atlas from read statements}
     lean:
       status: stub
@@ -13164,7 +13172,16 @@ entries:
         citations:
           - {ref: AsokFasel2014Duke, locator: proof of Thm 7.5}
       - {via: real_unstable, at_base: R, property: surjective, note: 'The case n = j = 2 of Proposition 3.1.4: the map GW(R) → Z factors through the signature W(R) → Z, so it is onto.', citations: [{ref: AsokFaselWilliams2020, locator: 'Proposition 3.1.4 (v2, p. 15)'}]}
-      - {via: stab_motivic, property: unknown, note: not yet sourced}
+      - via: stab_motivic
+        property: nonzero
+        qualifier: over fields of characteristic ≠ 2
+        note: >-
+          The identity of A²∖0 (degree 1) stabilizes to the identity of the sphere spectrum, 1 ∈ [S⁰, S⁰] ≅ GW(k), which
+          is nonzero. That Σ^∞ keeps identities is the atlas's step; whether the map is an isomorphism (both sides are GW(k))
+          is not sourced.
+        citations:
+          - {ref: Morel2004Pi0, locator: 'Theorem 6.2.2, p. 254', note: 'k perfect, char k ≠ 2: GW(k) → [S⁰, S⁰]_{P¹} is an isomorphism of rings'}
+          - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: 'the degree [A^n − {0}, A^n − {0}] → GW(k) is an isomorphism for n ≥ 2'}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     lean:
       status: stub
