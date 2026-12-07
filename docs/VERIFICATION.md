@@ -3376,3 +3376,11 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   citing Pontrjagin (Oslo 1936) and Freudenthal, "I have not seen a proof"; Theorem 11, column m = 1: 0; Paechter,
   footnote †: J. H. C. Whitehead's p = 2 used "the erroneous announcement by Pontrjagin", table (c) m = 1: Z_2 |
   pontryagin_pi_5_s_3_zero (third source, widened; resolution by Paechter1956)
+- 2026-12-07 | Hopkins2002ICM, the literature cache's `pdf/math_0212397v1.pdf` (sha256 e50925e0a8415928) | p. 285; Proposition
+  4.6 (p. 292) and the table of π_* tmf (p. 293); §5.2 (pp. 295–296); §5.3 (p. 296); Theorem 5.10 (p. 297); §6 (p. 302) |
+  the e-invariant onto Z/d_n; π_3 tmf = Z/24 with ν; ν as a class of order 12 extended; θ_L in Z[c_4, c_6, Δ], c_4 =
+  1 + 240 Σ σ_3(n)q^n; Borcherds' theorem; G_{2k} after Serre | notes e8_and_240, tmf_and_24 (new; UX review 2026-12-07)
+- 2026-12-07 | Hesselholt2008Whitehead, `pdf/0710.2823v4.pdf` (sha256 0538ac52810ec0f2); KolderupRondigsOstvaer2025,
+  `pdf/2509.16404v1.pdf` (sha256 2a3c812e4c91fd60) | Hesselholt §6, p. 26; KRØ Lemma 10.7 with its proof, pp. 42–43 |
+  a generator λ of K_3(Z) with 2λ = ν (2-adic in §6); the order 48 from K_3(Z) ≅ Z/48, citing Lee–Szczarba |
+  note k3_of_the_integers (new; Lee–Szczarba 1976 not read, second hand)

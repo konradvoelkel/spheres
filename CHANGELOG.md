@@ -46,6 +46,11 @@
   ("π_{n+3}(S^n) ≅ Z/24"); they are typeset now, and the validator warns about such a title (W092). ≠ comes from
   KaTeX's font everywhere (several system fonts drew it as "=/"). `/contribute/` has a section "A proof in Lean":
   as a pull request that replaces the `sorry`, or proved elsewhere and named like any source.
+- Three new notes, read at their locators: "E8 and 240" (the 240 of $c_4 = E_4$ and the order 240 of
+  π^s₇, both from Bernoulli numbers through the e-invariant; Hopkins' ICM 2002 address), "K₃(ℤ) ≅ ℤ/48" (twice
+  π^s₃, Lee–Szczarba as cited by Kolderup–Röndigs–Østvær, Hesselholt's generator) and "tmf and 24" (π₃ tmf ≅ ℤ/24
+  and the 24 in front of Δ, Borcherds' theorem). A note's heading shows a year only when it is a date of discovery
+  (`discovered` or an original source), so an exposition's year no longer stands there ("the K3 surface 2012").
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 

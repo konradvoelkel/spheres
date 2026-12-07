@@ -3431,6 +3431,37 @@ references:
       Read on the page image of p. 249 (a scan of parts I–V). The Introduction tabulates $\pi_{k+p}(V_{k+m,m})$ for
       $0\leq p\leq5$; its footnote says which earlier tables used Pontrjagin's erroneous $\pi_5(S^3)=0$, among them
       J. H. C. Whitehead's for $p=2$ (erratum `pontryagin_pi_5_s_3_zero`).
+  - id: Hopkins2002ICM
+    type: incollection
+    authors: [Michael J. Hopkins]
+    title: Algebraic topology and modular forms
+    year: 2002
+    venue: Proceedings of the International Congress of Mathematicians (Beijing 2002), Vol. I
+    pages: 283–310
+    arxiv: math/0212397
+    note: Read as arXiv v1 (1 Dec 2002), with the proceedings' page numbers.
+  - id: Hesselholt2008Whitehead
+    type: article
+    authors: [Lars Hesselholt]
+    title: On the Whitehead spectrum of the circle
+    year: 2008
+    arxiv: '0710.2823'
+    note: Read as arXiv v4 (22 May 2008).
+  - id: KolderupRondigsOstvaer2025
+    type: preprint
+    authors: [Håkon Kolderup, Oliver Röndigs, Paul Arne Østvær]
+    title: Hermitian K-theory and Milnor–Witt motivic cohomology over Z
+    year: 2025
+    arxiv: '2509.16404'
+    note: Read as arXiv v1 (19 Sep 2025).
+  - id: LeeSzczarba1976
+    type: article
+    authors: [Ronnie Lee, R. H. Szczarba]
+    title: The group K₃(Z) is cyclic of order forty-eight
+    year: 1976
+    venue: Annals of Mathematics (2)
+    volume: '104'
+    note: Not read; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -15392,7 +15423,7 @@ notes:
     about:
       - {atlas: classical_stable, source: {k: 3}}
     citations:
-      - {ref: Freed2012Bordism, locator: '(5.60)–(5.63), pp. 8–9: π_3^s and the K3 surface'}
+      - {ref: Freed2012Bordism, locator: '(5.60)–(5.63), pp. 8–9: π_3^s and the K3 surface', role: exposition}
     verification:
       level: citation_checked
       by: claude
@@ -16465,6 +16496,86 @@ notes:
         Read on the page images of pp. 279–282 of a JSTOR scan of the journal version. Serre's statements are modulo
         classes of groups; "after inverting 2" and "isomorphism on $p$-components" are the atlas's words for them. The
         examples are Toda's values as the atlas holds them; the comparisons are the atlas's arithmetic.
+  - id: e8_and_240
+    kind: numerology
+    title: 240 in stem 7, and the 240 roots of $E_8$
+    text: >-
+      The image of J in stem 7 is $\mathbb{Z}/240$, and 240 is the denominator of $B_4/8$ (see the note on the image
+      of J). The same number counts the roots of the lattice $E_8$, for the same reason. Serre's Eisenstein series of
+      weight 4 is $G_4=-B_4/8+\sum_{n>0}\sigma_3(n)q^n=\tfrac{1}{240}+\sum_{n>0}\sigma_3(n)q^n$, so
+      $c_4=240\,G_4=1+240\sum_{n>0}\sigma_3(n)q^n$. The theta series of a positive definite even unimodular lattice of
+      dimension $2d$, which counts its vectors by length, is a modular form of weight $d$ in
+      $\mathbb{Z}[c_4,c_6,\Delta]/(c_4^3-c_6^2-1728\Delta)$. In weight 4 that ring has only the multiples of $c_4$, so
+      the theta series of $E_8$, even and unimodular of dimension 8, is $c_4$: $E_8$ has 240 vectors of norm 2. In
+      general the constant term of $G_{2k}$ is $-B_{2k}/4k$, whose denominator is the order of Adams' e-invariant on
+      stem $4k-1$; for $k=3$ it is 504, in $c_6=1-504\sum_{n>0}\sigma_5(n)q^n$ and in stem 11.
+    about:
+      - {atlas: classical_stable, source: {k: 7}}
+      - {atlas: classical_stable, source: {k: 11}}
+    citations:
+      - {ref: Hopkins2002ICM, locator: 'p. 285: the e-invariant onto Z/d_n, d_n the denominator of B_{2n}/(4n)', role: exposition}
+      - {ref: Hopkins2002ICM, locator: '§5.3, p. 296: θ_L a modular form of weight d in Z[c_4, c_6, Δ]/(…); c_4 = 1 + 240 Σ σ_3(n)q^n', role: exposition}
+      - {ref: Hopkins2002ICM, locator: '§6, p. 302: G_{2k} = −B_{2k}/4k + Σ σ_{2k−1}(n)q^n, after Serre', role: exposition}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-07
+      note: >-
+        Hopkins read in arXiv v1 (claude-opus-5-5, 2026-12-07). That $E_8$ is even, unimodular and of dimension 8 is its
+        definition, and that the weight-4 part of the ring is $\mathbb{Z}c_4$ is read off the ring; the comparison of
+        the two 240s is the atlas's.
+  - id: k3_of_the_integers
+    kind: numerology
+    title: $K_3(\mathbb{Z})=\mathbb{Z}/48$, which holds the 3-stem twice
+    text: >-
+      The unit map $\mathbb{S}\to K(\mathbb{Z})$, from the sphere spectrum to the algebraic K-theory of the integers,
+      carries the stable stems into the K-groups of $\mathbb{Z}$. In degree 3 the target is
+      $K_3(\mathbb{Z})\cong\mathbb{Z}/48$ (Lee–Szczarba), and after completion at 2 the image of $\nu$, the generator
+      of $\pi^s_3=\mathbb{Z}/24$, is twice a generator: Hesselholt chooses a generator $\lambda$ of $K_3(\mathbb{Z})$
+      with $2\lambda=\nu$. So the 2-primary part $\mathbb{Z}/8$ of the 3-stem sits in
+      $K_3(\mathbb{Z})\otimes\mathbb{Z}_2=\mathbb{Z}/16$ with index 2. The same $\mathbb{Z}/48$ appears in hermitian
+      K-theory over $\mathbb{Z}$: Kolderup, Röndigs and Østvær find it as a slice group of $\mathrm{KQ}_{\mathbb{Z}}$,
+      from $K_3(\mathbb{Z})$.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+    citations:
+      - {ref: LeeSzczarba1976, locator: 'as cited in Kolderup–Röndigs–Østvær, proof of Lemma 10.7', role: original, second_hand: true}
+      - {ref: Hesselholt2008Whitehead, locator: '§6, p. 26: a generator λ of K_3(Z) with 2λ = ν (2-adic coefficients throughout §6)'}
+      - {ref: KolderupRondigsOstvaer2025, locator: 'Lemma 10.7 and its proof, pp. 42–43: Z/48, from K_3(Z) ≅ Z/48', role: confirmation}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-07
+      note: >-
+        Hesselholt and Kolderup–Röndigs–Østvær read in arXiv v4 and v1 (claude-opus-5-5, 2026-12-07); Lee–Szczarba not
+        read. Hesselholt's §6 works with 2-adic coefficients, so the note claims index 2 only after 2-completion; that
+        his $\nu$ is the image of the Hopf map under the unit map is the atlas's reading.
+  - id: tmf_and_24
+    kind: interpretation
+    title: The 3-stem in topological modular forms — $\nu$ and $24\Delta$
+    text: >-
+      The spectrum tmf of topological modular forms receives a map from the sphere; its homotopy is close to the
+      ring of modular forms $\mathbb{Z}[c_4,c_6,\Delta]/(c_4^3-c_6^2-1728\Delta)$. Its group $\pi_3\,\mathrm{tmf}$ is
+      $\mathbb{Z}/24$, like the 3-stem. There the Hopf map $\nu$ becomes the obstruction to a quadratic differential
+      on the universal elliptic curve, tied to the constant term of the Weierstrass $\wp$-function: a class of order 12,
+      extended by a $\mathbb{Z}/2$. The map from $\pi_{2n}\,\mathrm{tmf}$
+      to modular forms of weight $n$ is not onto. By Hopkins and Mahowald its image has the basis
+      $a_{i,j,k}c_4^ic_6^j\Delta^k$, with $a=1$ for $i>0$, $j=0$, with $a=2$ for $j=1$, and
+      $a=24/\gcd(24,k)$ for the powers of $\Delta$ alone. So $\Delta$ is not the image of a homotopy class, $24\Delta$
+      is, and so is $\Delta^{24}$: the 3-stem's 24 returns in front of $\Delta$. One consequence, first
+      proved by Borcherds: if $L$ is a positive definite even unimodular lattice of dimension $24k$ and its theta series
+      is $c_4^{3k}+x_1c_4^{3(k-1)}\Delta+\dots+x_k\Delta^k$, then $x_k\equiv0\bmod 24$.
+    about:
+      - {atlas: classical_stable, source: {k: 3}}
+    citations:
+      - {ref: Hopkins2002ICM, locator: 'Proposition 4.6 (p. 292, Hopkins–Mahowald) and the table of π_k tmf (p. 293)'}
+      - {ref: Hopkins2002ICM, locator: '§5.2, pp. 295–296: ν as the Yoneda class of order 12, π_3 tmf = Z/24, the Weierstrass P-function'}
+      - {ref: Hopkins2002ICM, locator: 'Theorem 5.10, p. 297 (Borcherds)'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-07
+      note: Hopkins read in arXiv v1 (claude-opus-5-5, 2026-12-07), with the proceedings' page numbers.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture

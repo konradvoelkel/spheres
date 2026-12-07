@@ -618,16 +618,17 @@ const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSO
 const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
   && (!c.target || sameIdx(c.target, target)))).map((n) => n.id);
 // When a note's subject was found: its `discovered` year if set, else the year of its oldest original source (role `original`, or no role), else of its
-// oldest source at all. /notes/ lists each section in that order, old to new, like a textbook.
-function noteYear(n) {
+// oldest source at all. /notes/ lists each section in that order, old to new, like a textbook. The heading shows the year
+// only when it is a real date of discovery (`discovered`, or an original source): an exposition's year is not one.
+function noteYear(n, strict = false) {
   if (Number.isInteger(n.discovered)) return n.discovered;
   const years = (pick) => n.citations.filter(pick).map((c) => refs[c.ref]?.year).filter((y) => Number.isFinite(y) && y > 0);
   const own = years((c) => !c.role || c.role === "original");
-  const all = own.length ? own : years(() => true);
+  const all = own.length || strict ? own : years(() => true);
   return all.length ? Math.min(...all) : 9999;
 }
 function noteBody(n, h = "h3") {
-  const y = noteYear(n);
+  const y = noteYear(n, true);
   return `<${h} id="${esc(n.id)}">${inline(n.title, n.id)}${y < 9999 ? ` <span class="note-year">${y}</span>` : ""} ${verifBadge(n.verification)}</${h}>` +
     `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}`;
 }
