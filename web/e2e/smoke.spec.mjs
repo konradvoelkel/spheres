@@ -249,7 +249,7 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   const row = page.locator("tr#pi-17");
   await expect(row).toContainText("π17(S10)");
   await expect(row).toContainText("Z/240");
-  await expect(row.locator(".badge.proved")).toHaveText("proved");
+  await expect(row.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(row).toContainText("Toda 1962");
   await expect(row.locator('a[href="/classical-unstable/#cell=10_17"]')).toHaveCount(1);
   await expect(row.locator('a[href="/classical-stable/stem/7/"]')).toHaveCount(1);       // in the stable range
