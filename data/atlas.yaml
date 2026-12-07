@@ -2498,6 +2498,21 @@ references:
       products in mod 3 homotopy fail the Jacobi identity: for every odd prime $p$ the $p$-primary component of
       $\pi_*(S^{2n+1})$ is annihilated by $p^n$ (Corollary 4-3, p. 71); kernel and cokernel of the double suspension are
       annihilated by $p$ (Corollary 4-2).
+  - id: GrayTheriault2010
+    type: article
+    authors: [Brayton Gray, Stephen D. Theriault]
+    title: An elementary construction of Anick's fibration
+    year: 2010
+    venue: Geometry & Topology
+    volume: '14'
+    pages: 243–275
+    arxiv: '0710.1024'
+    doi: 10.2140/gt.2010.14.243
+    note: >-
+      Read as arXiv v1 (4 Oct 2007) on the page images of pp. 1–2; journal data from the arXiv record, the published version
+      was not checked. Theorem 1.1(a): for every odd prime $p$ and $r\geq1$, $p$-locally, an H-fibration
+      $\Omega^2S^{2n+1}\xrightarrow{\pi_n}S^{2n-1}\to T\to\Omega S^{2n+1}$ with $E^2\circ\pi_n$ the $p^r$-power map;
+      Anick had constructed such a fibration for $p\geq5$ (Introduction, p. 1).
   - id: Selick1984
     type: article
     authors: [Paul Selick]
@@ -17992,6 +18007,8 @@ notes:
       proved $p^{n+1}$, improving Toda's $p^{2n}$, and then $p^n$: they build a map $\Omega^2S^{2n+1}\to S^{2n-1}$ whose
       composite with the double suspension $S^{2n-1}\to\Omega^2S^{2n+1}$ is the degree-$p$ map, so $p$ kills the kernel and
       cokernel of the double suspension, and induct from Selick's exponent $p$ for $S^3$. The bound cannot be lowered (Gray).
+      Their map is the first map of a fibration $\Omega^2S^{2n+1}\to S^{2n-1}\to T\to\Omega S^{2n+1}$, Anick's fibration,
+      built by Anick for $p\geq5$ and by Gray and Theriault for every odd prime, with $p^r$ in place of $p$ for any $r\geq1$.
       In the atlas at $p=5$: order $5$ in $\pi_{10}(S^3)\cong\mathbb{Z}/15$ and order $25$ in the 5-primary part of
       $\pi_{44}(S^5)$; no 5-primary order above $5^m$ occurs on any row $S^{2m+1}$.
     about:
@@ -18001,6 +18018,7 @@ notes:
       - {ref: CohenMooreNeisendorfer1979Torsion, locator: 'Corollary 1.10 and the paragraph after it (p. 124): exponent p^{n+1} for p > 3'}
       - {ref: CohenMooreNeisendorfer1979DoubleSuspension, locator: 'Introduction (p. 549); Theorem 1.1, Corollaries 1.2 and 1.3 (p. 550): exponent p^n, best possible by Gray'}
       - {ref: Toda1956, locator: 'Theorem (8.10) and Corollary (8.11) (p. 143)', note: 'n even, p odd: p² kills the cokernel of E² on p-components, so p^n annihilates π_i(S^{n+1}; p): Toda''s exponent p^{2m} of S^{2m+1}'}
+      - {ref: GrayTheriault2010, locator: 'Introduction (v1, p. 1); Theorem 1.1(a) (v1, p. 2)', note: 'for p ≥ 3 and r ≥ 1 an H-fibration Ω²S^{2n+1} → S^{2n−1} → T → ΩS^{2n+1} whose first map followed by E² is the p^r-power map; Anick''s construction for p ≥ 5'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -18009,7 +18027,8 @@ notes:
         Both papers read on the JSTOR scans at the stated pages. Selick's and Gray's results are as Cohen–Moore–Neisendorfer
         state them (p. 549), not read there. The two example orders and the check of every 5-primary row of the atlas's
         window are the atlas's arithmetic on its own cells (Toda's table for $\pi_{10}(S^3)$, package A-40 for $\pi_{44}(S^5)$). Toda's exponent read on 2026-12-07 (claude-opus-5-5) on the page
-        image of p. 143 of the journal scan of Toda (1956).
+        image of p. 143 of the journal scan of Toda (1956). Gray–Theriault read on 2026-12-07 (claude-opus-5-5) on the page
+        images of arXiv 0710.1024v1, pp. 1–2; Anick's construction is as they state it, not read.
   - id: three_primary_exponents
     kind: numerology
     title: Why 3, 9, 27 — the 3-primary exponent $3^n$ of $S^{2n+1}$

@@ -3790,3 +3790,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   τ²h_2²C′ or τ²h_2²C′ + τh_3(Δe_1 + C_0); Table 8 row (70, 4, 36) enters τ²h_2²C′, proof "Lemma 5.61, [15]" ([15] =
   Burklund–Isaksen–Xu, in preparation); τh_1p_1 a permanent cycle by Lemma 5.61 and [15]; Lemma 7.19(3): a hidden 2
   extension from τh_1h_3H_1 to τh_1h_3(Δe_1 + C_0); rows 70, 71: 2^5·4^2 and 2^6·4·8 | erratum iwx_2023_stems_70_71
+- 2026-12-07 | Gray–Theriault, An elementary construction of Anick's fibration (arXiv 0710.1024v1, literature cache
+  `pdf/0710.1024v1.pdf`, sha256 f40ef23ed6756a71) | abstract and Introduction, p. 1; Theorem 1.1(a), p. 2, 110 dpi | for
+  p ≥ 3, r ≥ 1 Cohen–Moore–Neisendorfer constructed π_n : Ω²S^{2n+1} → S^{2n−1} with E²∘π_n the p^r-power map; [CMN3]
+  asked whether π_n occurs in a fibration (A) Ω²S^{2n+1} → S^{2n−1} → T → ΩS^{2n+1}; Anick constructed one for p ≥ 5;
+  Theorem 1.1(a): for p ≥ 3 and r ≥ 1 there is such an H-fibration, the composite the p^r-power map | note
+  odd_primary_exponents_p_gt_3, reference GrayTheriault2010

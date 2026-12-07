@@ -300,6 +300,10 @@ From the second SEO audit's action plan (fixes 6–12).
   Isaksen–Wang–Xu's IHÉS table are incorrect, its authors write, because $d_5(h_1p_1)$ is non-zero; their corrected
   2-primary $v_1$-torsion rests on announced machine computations. The entries `classical_stable_pi_70_iwx` and
   `classical_stable_pi_71_iwx`, which already cited both papers, stay open.
+- Gray–Theriault, *An elementary construction of Anick's fibration* (Geom. Topol. 14, 2010; read as arXiv v1):
+  reference `GrayTheriault2010`, Theorem 1.1(a) cited on the note `odd_primary_exponents_p_gt_3` in one sentence:
+  Cohen–Moore–Neisendorfer's map $\Omega^2S^{2n+1}\to S^{2n-1}$ is the first map of Anick's fibration, which Gray and
+  Theriault build for every odd prime (Anick: $p\geq5$).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
