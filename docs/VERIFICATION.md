@@ -3367,3 +3367,6 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   (finite k by Gabber), p. 16 Cor. 25; Morel 2002 p. 9 (char != 2); Druzhinin Thm 5.8 (p. 9); BH Thm 8.1 (p. 48); HK
   Thm 1.1 (p. 1) | the bases of hopf_iso, pi_3_2_of_s_2_1, morel_stable_zero_line, the eta-periodic stems 4n-1: covered
   by the sources (review questions of 2026-12-06); no change
+- 2026-12-07 | Hatcher2002, the literature cache's `refs/hatcher_at.pdf` (sha256 bebb3032bf9021b9) | Corollary 4.9
+  (§4.1) | "π_n(S^k) = 0 for n < k" | classical_stable_vanishing (π^s_k = 0 for k < 0, its colimit; UX review
+  2026-12-07)

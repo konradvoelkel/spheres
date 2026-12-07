@@ -3518,6 +3518,28 @@ rules:
       date: 2026-12-04
       note: Brunerie's Proposition 2.6.8 read on the page image of arXiv 1606.05916v1, p. 64 (claude-opus-5-5, 2026-12-05).
     added: 2026-12-04
+  - id: classical_stable_vanishing
+    atlas: classical_stable
+    title: The sphere spectrum is connective
+    kind: vanishing
+    where: k < 0
+    base: {id: integral}
+    status: proved
+    statement: >-
+      $\pi^s_k=0$ for $k<0$: $\pi^s_k$ is the colimit of the groups $\pi_{n+k}(S^n)$, and each of them is $0$ for
+      $k<0$, since $\pi_i(S^n)=0$ for $i<n$.
+    techniques: []
+    citations:
+      - {ref: Hatcher2002, locator: Corollary 4.9}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-07
+      note: >-
+        Corollary 4.9 read in the literature cache's copy of Hatcher's Algebraic Topology (claude-opus-5-5,
+        2026-12-07): it states the unstable vanishing; the stable statement is its colimit (UX review 2026-12-07: the
+        stem −1 of the classical stable atlas had only the motivic transport as its source).
+    added: 2026-12-07
   - id: motivic_stable_vanishing
     atlas: motivic_stable
     title: Stable connectivity of the motivic sphere
@@ -7029,7 +7051,7 @@ families:
     added: '2026-12-06'
   - id: serre_stem_1
     atlas: classical_unstable
-    title: 'The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3'
+    title: 'The 1-stem: $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$'
     params: [n]
     where: n >= 3
     target: {n: n}
@@ -7059,7 +7081,7 @@ families:
     added: '2026-12-04'
   - id: serre_stem_2
     atlas: classical_unstable
-    title: 'The 2-stem: π_{n+2}(S^n) ≅ Z/2 for n ≥ 3'
+    title: 'The 2-stem: $\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$'
     params: [n]
     where: n >= 3
     target: {n: n}
@@ -7083,7 +7105,7 @@ families:
     added: '2026-12-04'
   - id: serre_stem_3_stable
     atlas: classical_unstable
-    title: 'The 3-stem: π_{n+3}(S^n) ≅ Z/24 for n ≥ 5'
+    title: 'The 3-stem: $\pi_{n+3}(S^n)\cong\mathbb{Z}/24$ for $n\geq5$'
     params: [n]
     where: n >= 5
     target: {n: n}
@@ -7107,7 +7129,7 @@ families:
     added: '2026-12-04'
   - id: serre_stem_4_stable
     atlas: classical_unstable
-    title: 'The 4-stem: π_{n+4}(S^n) = 0 for n ≥ 6'
+    title: 'The 4-stem: $\pi_{n+4}(S^n)=0$ for $n\geq6$'
     params: [n]
     where: n >= 6
     target: {n: n}
@@ -7221,7 +7243,7 @@ families:
     localization: {kind: completion, at: 3}
   - id: toda_1968_3_primary_stem_39_row
     atlas: classical_unstable
-    title: '3-primary row (Z/3)^2 in stem 39 (Toda)'
+    title: '3-primary row $(\mathbb{Z}/3)^2$ in stem 39 (Toda)'
     params: [n, k]
     where: 'k == 39 and n >= 23 and n % 2 == 1'
     target: {n: n}
@@ -7251,7 +7273,7 @@ families:
     localization: {kind: completion, at: 3}
   - id: mahowald_image_of_j_nonvanishing
     atlas: classical_unstable
-    title: Nonzero unstable groups on the spheres S^n, n ≡ 3, 5 mod 8 (Mahowald)
+    title: 'Nonzero unstable groups on the spheres $S^n$, $n\equiv3,5\bmod 8$ (Mahowald)'
     params: [n, i]
     where: (n % 8 == 3 or n % 8 == 5) and n > 3 and i >= 2*n
     target: {n: n}
@@ -7537,7 +7559,7 @@ families:
     added: '2026-12-05'
   - id: imw_s2_s3_nonvanishing
     atlas: classical_unstable
-    title: π_i(S^2) and π_i(S^3) are nonzero for all i ≥ 2 (Ivanov–Mikhailov–Wu)
+    title: '$\pi_i(S^2)$ and $\pi_i(S^3)$ are nonzero for all $i\geq2$ (Ivanov–Mikhailov–Wu)'
     params: [n, i]
     where: (n == 2 or n == 3) and i >= n
     target: {n: n}
@@ -7580,7 +7602,7 @@ families:
     added: '2026-12-05'
   - id: imw_s2_s3_contains_z3
     atlas: classical_unstable
-    title: Z/3 in π_i(S^2) and π_i(S^3) for i ≡ 1 mod 4, i ≥ 9 (Ivanov–Mikhailov–Wu)
+    title: '$\mathbb{Z}/3$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 4$, $i\geq9$ (Ivanov–Mikhailov–Wu)'
     params: [n, i]
     where: (n == 2 or n == 3) and i >= 9 and i % 4 == 1 and not (i % 8 == 1 and i >= 17)
     target: {n: n}
@@ -7618,7 +7640,7 @@ families:
     added: '2026-12-05'
   - id: imw_s2_s3_contains_z15
     atlas: classical_unstable
-    title: Z/15 in π_i(S^2) and π_i(S^3) for i ≡ 1 mod 8, i ≥ 17 (Ivanov–Mikhailov–Wu)
+    title: '$\mathbb{Z}/15$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 8$, $i\geq17$ (Ivanov–Mikhailov–Wu)'
     params: [n, i]
     where: (n == 2 or n == 3) and i >= 17 and i % 8 == 1
     target: {n: n}
@@ -8096,7 +8118,7 @@ families:
     added: '2026-12-05'
   - id: mrw_alpha1_beta_products_nonzero
     atlas: classical_stable
-    title: Nonzero products α₁β_s for p ≥ 5 (Miller–Ravenel–Wilson)
+    title: 'Nonzero products $\alpha_1\beta_s$ for $p\geq5$ (Miller–Ravenel–Wilson)'
     params: [s, p]
     where: >-
       is_prime(p) and p >= 5 and s >= 1 and s % p != 0 and (s % p != p - 1 or s % (p*p) == p*p - 1 or s == p - 1)
@@ -16160,7 +16182,7 @@ notes:
         $\Theta_7=bP_8$ combines the table's $\Theta_7/bP_8=0$ with $|bP_8|=28$. The wording is the atlas's.
   - id: eta_j_family
     kind: numerology
-    title: Stems 8, 16, 32, 64 — Mahowald's family η_j
+    title: 'Stems 8, 16, 32, 64 — Mahowald''s family $\eta_j$'
     text: >-
       In 1977 Mahowald found an infinite family in the 2-primary stable stems: for each $j\ge3$ an element
       $\eta_j\in\pi^s_{2^j}$, detected by the class $h_1h_j$ in filtration 2 of the Adams spectral sequence. The class
@@ -16316,7 +16338,7 @@ notes:
         and H^{0,2}) and the open cell π_{5,2}(S^{4,2}).
   - id: hopf_fibration_splittings
     kind: interpretation
-    title: Why π_i(S^4) and π_i(S^8) contain π_{i−1}(S^3) and π_{i−1}(S^7)
+    title: 'Why $\pi_i(S^4)$ and $\pi_i(S^8)$ contain $\pi_{i-1}(S^3)$ and $\pi_{i-1}(S^7)$'
     text: >-
       For $m=2,4,8$ the fibre bundle $SO(m)\to S^{m-1}$ has a cross section, built from the multiplication of complex
       numbers, quaternions and Cayley numbers. Mimura and Toda deduce from it that the Hopf fibering
@@ -18861,7 +18883,7 @@ efforts:
     note: "Cells: toda_unstable_table n1_i1, toda_unstable_table n2_i1, toda_unstable_table n3_i2, toda_unstable_table n4_i3, toda_unstable_table n5_i4, toda_unstable_table n6_i5, toda_unstable_table n7_i6, toda_unstable_table n8_i7, toda_unstable_table n2_i2, toda_unstable_table n3_i3, toda_unstable_table n4_i4, toda_unstable_table n5_i5, toda_unstable_table n6_i6, toda_unstable_table n7_i7, toda_unstable_table n8_i8, toda_unstable_table n1_i2. Biggest find of this survey. TauCeti is an AI-written library downstream of mathlib, humans own the roadmaps (TauCetiRoadmap), CI runs axiom audits per README. Very active (push 2026-12-05). Sphere statements live on EuclideanSpace ℝ (Fin (n+1)) unit spheres, i.e. directly comparable to the atlas's SpherePi. Built from source at tag main-2026-12-06 on 2026-12-07 and used by lean/AtlasOfSpheres/TauCeti.lean: the declarations named under where elaborate, and the proofs built on them depend only on the three standard axioms."
   - id: tauceti_hopf_fibrations
     kind: formalization
-    title: 'TauCeti: complex and quaternionic Hopf fibrations, π₃(S²)≅ℤ, π_k(S³)≅π_k(S²)'
+    title: 'TauCeti: complex and quaternionic Hopf fibrations, $\pi_3(S^2)\cong\mathbb{Z}$, $\pi_k(S^3)\cong\pi_k(S^2)$'
     system: lean4_project
     status: project_in_progress
     what: S^{2n+1}→CPⁿ and S^{4n+3}→HPⁿ are Serre fibrations with fibres S¹, S³; their homotopy LES gives π_k(S³)≅π_k(S²) for k≥3, π₃(S²)≅ℤ at every base point, π₂(CPⁿ)≅ℤ, HPⁿ 3-connected.
@@ -21083,7 +21105,7 @@ efforts:
     note: "Most direct overlap with atlas *values* found in this survey: once E4.S is built, stems 3, 14, 15, 20 and 29 (2-primary) and stems 3, 10 (3-primary) of toda_stable_stems / stable_stems_20_32_two_primary would have Lean witnesses on TauCeti's sphere spectrum. Note the roadmap insists on 'the same spectral sphere', not a private stable-stem carrier — the atlas Lean layer should target that object. Not started."
   - id: tauceti_roadmap_string_tangential_bordism
     kind: formalization
-    title: 'TauCeti roadmaps StringOrientation and TangentialBordism: Ω^fr_n ≅ π_nS, Ω₃^fr ≅ ℤ/24, J onto π₃S with kernel 24ℤ, η³ = 12ν, Arf invariant of Spin surfaces'
+    title: 'TauCeti roadmaps StringOrientation and TangentialBordism: $\Omega^{fr}_n\cong\pi^s_n$, $\Omega^{fr}_3\cong\mathbb{Z}/24$, J onto $\pi^s_3$ with kernel $24\mathbb{Z}$, $\eta^3=12\nu$, Arf invariant of Spin surfaces'
     system: lean4_project
     status: project_in_progress
     what: "StringOrientation: Pontryagin–Thom Ω^fr_n ≅ π_nS; Ω₃^String ≅ Ω₃^fr ≅ ℤ/24; J: π₃SO → π₃S onto with kernel 24ℤ via the e-invariant ½p₁ mod 24; π₁₂(S⁹) ≅ ℤ/24 and π₈(S⁵) taken from EllipticCohomology; Witten genus. TangentialBordism: geometric bordism Ω^ξ_n(X,A) as a homology theory, Pontryagin–Thom ≅ π_n(Mξ ∧ Σ^∞X/A); ΩO_*, Wall's ΩSO_*, tables of ΩO, ΩSO, ΩSpin for n ≤ 4 (ΩSpin₂ ≅ ℤ/2 detected by the Arf invariant); ABS map MSpin → ko iso below 8; η the Lie-framed circle, η³ = 12ν ≠ 0 in π₃S via the mod-2 Adams E₂ in stems ≤ 5. Explicitly not owned: integral Hopf invariant one and parallelizable spheres. STATUS: StringOrientation — no layer finished (layer 3 furthest); TangentialBordism — only differential- topology foundations of layer 2 begun."

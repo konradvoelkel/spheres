@@ -62,6 +62,9 @@ const LEAN_BY = byItem(LN);
 // The top of the trust ladder (Konrad, 2026-12-07): every Lean statement of the item proved, by the audit's
 // classification (standard axioms only: no sorry, no placeholder). Above citation checked; no expert step.
 const leanProved = (id) => { const ss = LEAN_BY.statements[id] || []; return ss.length > 0 && ss.every((s) => s.audit === "proved"); };
+// the level (sheaf or sections) only where the atlas has both; a classical page has groups only (UX review 2026-12-07)
+const levelBadge = (it) => (atlases[it.atlas]?.levels.length > 1
+  ? ` <span class="badge" title="${it.level === "sheaf" ? "a statement about the homotopy sheaf" : "a statement about the groups of sections over the base"}">${esc(it.level)}</span>` : "");
 const leanBadge = (id) => (leanProved(id) ? ` <span class="badge lean_proved" title="Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no placeholder.">proved in Lean</span>` : "");
 
 // ---------- data modules ----------
@@ -321,6 +324,9 @@ for (const a of B.atlases) for (const pg of a.pages) for (const c of pg.cells) f
   if (!KNOWN_PARTS.has(k)) KNOWN_PARTS.set(k, []);
   KNOWN_PARTS.get(k).push({ p: lz.at, fg: pPart(fg, lz.at), latex: x.latex, bases: x.bases || [] });
 }
+// The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques)
+const ATLAS_TECHS = new Map(B.atlases.map((a) => [a.id, new Set(a.pages.flatMap((pg) => pg.cells.flatMap((c) =>
+  (c.cands || []).flatMap((x) => (x.techniques || []).map((t) => t.id)))))]));
 function guessFor(c, base, aid) {
   const known = (KNOWN_PARTS.get(`${aid}#${cellId(c.target, c.source, atlases[aid])}`) || []).filter((k) => k.bases.includes(base));
   const fits = (latex) => { const fg = fgOfTex(latex); return !fg || known.every((k) => samePart(pPart(fg, k.p), k.fg)); };
@@ -965,7 +971,13 @@ function explorerBody(a, pg, isIndex, home = false) {
       ...(OPEN_IDS.has(`${a.id}#${cid}`) ? { op: 1 } : {}), ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(vn.length ? { vn } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
   });
   const ranges = pg.ranges || a.ranges;
-  const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges,
+  // The cell the grid starts at (UX review 2026-12-07, Konrad: "starting focus should show us π₁(S¹) or π_{1,1}(S^{1,1})"):
+  // an unstable atlas's π_n(S^n) of the smallest sphere on the page (the source equal to the target, π_{p,q}(S^{p,q}) on a
+  // sphere page), a stable atlas's stem 0 (every source index 0).
+  const isStart = (c) => (a.target_keys.length ? a.source_keys.every((k, j) => c.s[k] === c.t[a.target_keys[j]]) : Object.values(c.s).every((x) => x === 0));
+  const tkey = (c) => a.target_keys.map((k) => c.t[k]);
+  const start = cells.filter(isStart).sort((x, y) => { const [p, q] = [tkey(x), tkey(y)]; const j = p.findIndex((v, i) => v !== q[i]); return j < 0 ? 0 : p[j] - q[j]; })[0]?.id ?? null;
+  const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges, start,
     modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
@@ -997,7 +1009,7 @@ function explorerBody(a, pg, isIndex, home = false) {
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
   const cats = V.technique_categories.map((cat) => {
-    const ts = V.techniques.filter((t) => t.category === cat.id);
+    const ts = V.techniques.filter((t) => t.category === cat.id && ATLAS_TECHS.get(a.id).has(t.id));
     return ts.length ? `<details><summary>${esc(cat.label)} (${ts.length})</summary>` +
       ts.map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`).join("") + `</details>` : "";
   }).join("");
@@ -1254,7 +1266,8 @@ function leanSection(id, facts = "") {
       : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
       `<dt>File</dt><dd>${files.map((f) => `<code>${esc(f)}</code>`).join(", ")}</dd>` +
       `<dt>Placeholders</dt><dd>${needsHtml(ss.flatMap((s) => s.needs))}</dd>` +
-      `<dt>Proof</dt><dd>${proofs.map(([k, n]) => (one ? esc(k) : `${esc(k)}: ${n}`)).join("; ")}</dd></dl>`);
+      // one statement: its proof line under the code says it (UX review 2026-12-07: "Proof: proved", then "✓ proved")
+      `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`);
     const pres = ss.map((s) => stmtBlock(s, one)).join("");
     const nProved = ss.filter((s) => s.audit === "proved").length;
     out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy statement</button></p>`
@@ -1287,7 +1300,7 @@ for (const e of B.entries) {
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
 <p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
-<p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)} <span class="badge">${esc(e.level)}</span> <span class="badge">${esc(e.regime)}</span></p>
+<p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)}${levelBadge(e)} <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
 ${valueBlock(e, e.rendered)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(e)}</dd><dt>Coordinates</dt><dd>${(({ coords, cx }) => `${coords}${cx ? ` <span class="legend">(${cx})</span>` : ""}`)(coordsOf(a, e))}</dd>
@@ -1311,7 +1324,7 @@ for (const f of B.families) {
   for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
   const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
-<p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)} <span class="badge">${esc(f.level)}</span></p>
+<p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)}${levelBadge(f)}</p>
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
 <dt>Cells</dt><dd>${f.target ? `target <code>${esc(exprs(f.target))}</code>, ` : ""}source <code>${esc(exprs(f.source))}</code></dd>
@@ -1455,6 +1468,11 @@ const openRowId = (aid, c) => {
   return ` id="${esc(id)}"`;
 };
 const openCellCount = B.open_cells.length;
+// Open problems first, then the partly solved, then the settled (UX review 2026-12-07: the page opened with a refuted
+// conjecture and three proved ones); the data's order within each group.
+const PROBLEM_RANK = { open: 0, partly: 1 };
+const PROBLEMS_ORDERED = PROBLEMS.map((p, j) => [p, j]).sort(([p, j], [q, k]) => (PROBLEM_RANK[p.status] ?? 2) - (PROBLEM_RANK[q.status] ?? 2) || j - k).map(([p]) => p);
+const nOpenProblems = PROBLEMS_ORDERED.filter((p) => p.status in PROBLEM_RANK).length;
 const OPEN_SUB = subnav("Sections of this page", [
   ["Page", [...(PROBLEMS.length ? [["#problems", "Problems", plural(PROBLEMS.length, "with history", "with history")]] : []),
     ["#conjectures", "Conjectures", "and open results"], ["#open-cells", "Open cells", "by atlas, with guesses"]]],
@@ -1464,7 +1482,8 @@ page("/open/", {
   title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.", sub: OPEN_SUB,
   body: `<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional results and cells the atlases do not determine, with the constraints coming from the other atlases through the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base in its own atlas.</p>
 ${PROBLEMS.length ? `<h2 id="problems">Problems and their history</h2><p>Problems of the field that have no cell of their own, open or settled, with the steps that settled them.</p>` +
-  PROBLEMS.map((p) => `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
+  PROBLEMS_ORDERED.map((p, j) => (j === nOpenProblems && j ? `<p class="legend problems-settled">Settled, with the steps that settled them:</p>` : "") +
+    `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
     `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
 <h2 id="conjectures">Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
 <h2 id="open-cells">Open cells by atlas</h2><p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>${openAtlases.map((aid) => [aid, openByAtlas[aid]]).map(([aid, cs]) => `<h3 id="open-${aid}">${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span></th><th scope="col">Bases</th><th scope="col">Status</th><th scope="col">What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
@@ -1757,6 +1776,14 @@ const FIND_SOURCE = !UNSEEN.length ? "" : `\n<section id="find-source">
 <h2>Find a source we have not seen</h2>
 <p>The atlas cites ${UNSEEN.length === 1 ? "one work" : `${UNSEEN.length} works`} only at second hand, as other sources quote them, because nobody here has found a copy: ${UNSEEN.map((r) => `<a href="/refs/#unseen-${esc(r.id)}">${esc((r.authors[0] || "").split(/\s+/).pop())} ${r.year}</a>`).join(", ")}. If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ${WRITE ? "use the form above or " : ""}write to the address in the <a href="/impressum/">Impressum</a>. What each would settle is in the list of <a href="/refs/#not-seen">sources not yet seen</a>.</p>
 </section>`;
+// A proof in Lean is a contribution too (UX review 2026-12-07, Konrad: "via PR or proving it elsewhere and giving a
+// reference"): shown with the write path off as well.
+const LEAN_PROOF = `\n<section id="lean-proof">
+<h2>A proof in Lean</h2>
+<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved with no <code>sorry</code> and no placeholder, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>
+<ul><li><strong>As a pull request</strong>${REPO ? ` to <a href="${esc(REPO)}">the repository</a>` : ", once the repository is public with the first release"}: replace the <code>sorry</code> below the line <code>ATLAS-PROOF</code> of the statement's file under <code>lean/AtlasOfSpheres/</code> (the statement above that line is generated from the data and stays as it is). The build checks the proof, and the audit (<code>#print axioms</code>) must find only Lean's standard axioms.</li>
+<li><strong>Proved elsewhere</strong>, in mathlib, TauCeti or a repository of your own: tell us where, as you would name any source: the repository, the commit or pull request, and the name of the declaration. ${WRITE ? "Use the form above, with these in “Literature reference”, or write to" : "Write to"} the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a href="/lean/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on it.</li></ul>
+</section>`;
 writePage("/contribute/", {
   title: "Add information", narrow: true, script: true, noindex: true,
   description: "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
@@ -1794,7 +1821,7 @@ writePage("/contribute/", {
 <p><button type="submit">Submit for moderation</button></p>
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
-  tail: PULL_REQUEST + FIND_SOURCE,
+  tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE,
 });
 writePage("/submissions/", {
   title: "Submissions", narrow: false, script: true, noindex: true,

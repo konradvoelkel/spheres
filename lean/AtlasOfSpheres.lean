@@ -6,6 +6,7 @@ import AtlasOfSpheres.C2Stable.Tables
 import AtlasOfSpheres.C2Unstable.Families
 import AtlasOfSpheres.C2Unstable.Rules
 import AtlasOfSpheres.ClassicalStable.Entries
+import AtlasOfSpheres.ClassicalStable.Rules
 import AtlasOfSpheres.ClassicalStable.Tables
 import AtlasOfSpheres.ClassicalUnstable.Families
 import AtlasOfSpheres.ClassicalUnstable.Rules

@@ -37,7 +37,10 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+/* ≠ from KaTeX's own font: several system fonts draw it as "=" with a detached slash, read as "=/" (UX review 2026-12-07).
+   unicode-range: the font is fetched only on pages with a ≠, and only that glyph is taken from it. */
+@font-face { font-family: "Spheres Symbols"; src: url("/assets/katex/fonts/KaTeX_Main-Regular.woff2") format("woff2"); unicode-range: U+2260; font-display: swap; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Spheres Symbols", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--brand); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; }

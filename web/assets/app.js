@@ -80,6 +80,19 @@ function initGrid(D, P) {
     if (pick?.open) { pick.open = false; pick.querySelector("summary").focus(); } else if (!drawer.hidden) closeDrawer(); else if (sel) unselect();
   });
   update();
+  // Rows run top-down from the largest index, so the grid's box starts scrolled to its start cell, where the small
+  // spheres and stems are: π₁(S¹), π₁,₁(S¹,¹) (UX review 2026-12-07: it opened at n = 35…26); without one, at its
+  // bottom-left corner. A cell in the address scrolls to that cell instead (openFromHash).
+  const wrap = table.closest(".gridwrap");
+  if (wrap && !/^#(cell|sel)=/.test(location.hash)) {
+    const td = table.querySelector("td[data-start]");
+    if (td) {
+      // the start cell (build.mjs: π_n(S^n) of the smallest sphere, or stem 0) in the middle of the grid's box
+      const w = wrap.getBoundingClientRect(), r = td.getBoundingClientRect();
+      wrap.scrollTop += r.top - w.top - (wrap.clientHeight - r.height) / 2;
+      wrap.scrollLeft += r.left - w.left - (wrap.clientWidth - r.width) / 2;
+    } else { wrap.scrollTop = wrap.scrollHeight; wrap.scrollLeft = 0; }
+  }
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
 
@@ -330,6 +343,7 @@ function initGrid(D, P) {
         const c = at.get(x + "," + y);
         if (!c) { td.className = "empty"; continue; }
         if (c === sel) td.classList.add("selected");
+        if (c.id === D.start) td.dataset.start = "";
         const { full, v, filled } = cellShows(c, s, D.fill);
         if (filled) {
           td.append(filledButton(c, filled, s));

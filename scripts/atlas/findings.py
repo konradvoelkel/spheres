@@ -70,6 +70,7 @@ CODES: dict[str, str] = {
     "E091": "a citation of a reference marked `not_seen` that is not `second_hand`",
     "W086": "map rule `image_in` on a target that is known and is not ℤ",
     "W087": "the history of a problem is not in the order of time",
+    "W092": "mathematics outside $…$ in a title (shows as raw TeX where titles are typeset)",
 }
 
 

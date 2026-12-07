@@ -21,8 +21,8 @@ theorem pi_i_s1_vanishing (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] :
   exact spherePi_one_unit (by omega)
 -- ATLAS-STUB-END: pi_i_s1_vanishing
 
--- ATLAS-STUB-BEGIN: serre_stem_1  sha256:63202cc755c40714
-/-- Atlas family `serre_stem_1`: The 1-stem: π_{n+1}(S^n) ≅ Z/2 for n ≥ 3.
+-- ATLAS-STUB-BEGIN: serre_stem_1  sha256:586af1e6cdae6c3f
+/-- Atlas family `serre_stem_1`: The 1-stem: $\pi_{n+1}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_1/ -/
 theorem serre_stem_1 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 1) [NeZero (Int.toNat (n + 1))] :
@@ -31,8 +31,8 @@ theorem serre_stem_1 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 1) [NeZero (Int.toN
   sorry
 -- ATLAS-STUB-END: serre_stem_1
 
--- ATLAS-STUB-BEGIN: serre_stem_2  sha256:60c1d37f683bd616
-/-- Atlas family `serre_stem_2`: The 2-stem: π_{n+2}(S^n) ≅ Z/2 for n ≥ 3.
+-- ATLAS-STUB-BEGIN: serre_stem_2  sha256:f070a04d83da1e41
+/-- Atlas family `serre_stem_2`: The 2-stem: $\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\geq3$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/2. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_2/ -/
 theorem serre_stem_2 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 2) [NeZero (Int.toNat (n + 2))] :
@@ -41,8 +41,8 @@ theorem serre_stem_2 (n : ℤ) (h : n ≥ 3) (h1 : 0 ≤ n + 2) [NeZero (Int.toN
   sorry
 -- ATLAS-STUB-END: serre_stem_2
 
--- ATLAS-STUB-BEGIN: serre_stem_3_stable  sha256:f0ab2a03a7f7111b
-/-- Atlas family `serre_stem_3_stable`: The 3-stem: π_{n+3}(S^n) ≅ Z/24 for n ≥ 5.
+-- ATLAS-STUB-BEGIN: serre_stem_3_stable  sha256:ce7bae434e64114b
+/-- Atlas family `serre_stem_3_stable`: The 3-stem: $\pi_{n+3}(S^n)\cong\mathbb{Z}/24$ for $n\geq5$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: Z/24. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_3_stable/ -/
 theorem serre_stem_3_stable (n : ℤ) (h : n ≥ 5) (h1 : 0 ≤ n + 3) [NeZero (Int.toNat (n + 3))] :
@@ -51,8 +51,8 @@ theorem serre_stem_3_stable (n : ℤ) (h : n ≥ 5) (h1 : 0 ≤ n + 3) [NeZero (
   sorry
 -- ATLAS-STUB-END: serre_stem_3_stable
 
--- ATLAS-STUB-BEGIN: serre_stem_4_stable  sha256:d67c2923d2f47508
-/-- Atlas family `serre_stem_4_stable`: The 4-stem: π_{n+4}(S^n) = 0 for n ≥ 6.
+-- ATLAS-STUB-BEGIN: serre_stem_4_stable  sha256:d5703c03404bae05
+/-- Atlas family `serre_stem_4_stable`: The 4-stem: $\pi_{n+4}(S^n)=0$ for $n\geq6$.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_stem_4_stable/ -/
 theorem serre_stem_4_stable (n : ℤ) (h : n ≥ 6) (h1 : 0 ≤ n + 4) [NeZero (Int.toNat (n + 4))] :

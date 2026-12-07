@@ -39,6 +39,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     A = Atlas(plain)
     out: list[Finding] = []
     out += check_ids(plain)
+    out += check_titles(plain)
     out += check_vocab(A, plain)
     out += check_refs(A, plain)
     out += check_expressions(A, plain)
@@ -63,6 +64,33 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     if not any(f.severity == "error" for f in out):
         # SPEC §15.3: building raises if the validator missed something
         out += check_lean_statements(domain.build(plain), plain)
+    return out
+
+
+# Mathematics outside $…$ in a title: a symbol with a sub- or superscript (π_i, S^n, Z/3)^2, η_j) shows as raw TeX where
+# titles are typeset (UX review 2026-12-07: "π_{n+3}(S^n) ≅ Z/24" in "Results used here"). Identifiers such as
+# TOPALG_5 or min_res are not matched.
+_RAW_TEX = re.compile(r"(?:(?<![A-Za-z_])[πSΩηαβ]|\)|\\[a-zA-Z]+)[_^]")
+
+
+def check_titles(d: dict[str, Any]) -> list[Finding]:
+    """W092: a title with mathematics outside $…$."""
+    out: list[Finding] = []
+    for key, items in d.items():
+        if not isinstance(items, list):
+            continue
+        for i, it in enumerate(items):
+            t = it.get("title") if isinstance(it, dict) else None
+            if isinstance(t, str) and _RAW_TEX.search(
+                re.sub(r"\$[^$]*\$", "", t)
+            ):
+                out.append(
+                    Finding(
+                        "W092",
+                        "mathematics outside $…$ in the title",
+                        (key, i, "title"),
+                    )
+                )
     return out
 
 

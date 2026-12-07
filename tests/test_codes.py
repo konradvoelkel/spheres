@@ -484,6 +484,11 @@ def m_w087(d: dict[str, Any]) -> None:
     ]
 
 
+def m_w092(d: dict[str, Any]) -> None:
+    # a title with bare TeX (UX review 2026-12-07)
+    entry(d)["title"] = "The 1-stem: π_{n+1}(S^n) ≅ Z/2"
+
+
 CASES: dict[str, Callable[[dict[str, Any]], str | None]] = {
     name[2:].upper(): fn
     for name, fn in list(globals().items())

@@ -1941,6 +1941,7 @@ map that is not an ℓ-completion. E034, E035, W068: localized values (§13.11).
 rule (§2.4.1). W043: an announced value differs from another on its cell (§2.2.1).
 E085, W086: map rules `nonzero` and `image_in` against their cells (§13.12).
 W087: the history of a problem not in the order of time (§13.13).
+W092: mathematics outside `$…$` in a title (UX review 2026-12-07).
 E088, E089: citation roles and second-hand attributions (§13.10). E091: a citation of a source not yet seen that is not second hand (§13.10).
 E048: an erratum inconsistent: a disagreement with fewer than two sources, or a resolution that does not name what settles it (§13.14).
 E056: a value that is not torsion where an exponent rule with an unnamed bound holds (§2.4.1).

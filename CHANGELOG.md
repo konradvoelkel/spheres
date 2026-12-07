@@ -32,6 +32,17 @@
   `/lean/` no longer speak in the first person ("not checked by me", "my guess"). A wild guess never contradicts a
   proved p-primary part of its own cell: π₂₆(S²), whose 2-primary part is ℤ/4, is no longer guessed (ℤ/2)²; where
   nothing fits, the guess is the known p-primary parts alone.
+- Classical pages speak classical. Item pages show the level badge (sheaf or sections) only in atlases that have both
+  levels; the Techniques filter lists only techniques the atlas's values use (no 𝔸¹ techniques on
+  `/classical-unstable/`). π^s₋₁ = 0 has a classical source, the new rule `classical_stable_vanishing` (π^s_k = 0
+  for k < 0, from Hatcher's Corollary 4.9, citation checked), instead of only Levine's motivic transport.
+- The grid starts at its start cell: π₁(S¹) on `/classical-unstable/`, π_{p,q}(S^{p,q}) of the sphere shown on a
+  motivic or C₂ sphere page, stem 0 on the stable pages (it opened at n = 35…26). `/open/` lists open problems
+  first, then the partly solved, then the settled ones. The Lean section of an item with one statement no longer
+  says "Proof: proved" above "✓ proved". Fourteen titles had mathematics outside `$…$` and showed raw TeX
+  ("π_{n+3}(S^n) ≅ Z/24"); they are typeset now, and the validator warns about such a title (W092). ≠ comes from
+  KaTeX's font everywhere (several system fonts drew it as "=/"). `/contribute/` has a section "A proof in Lean":
+  as a pull request that replaces the `sorry`, or proved elsewhere and named like any source.
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 
