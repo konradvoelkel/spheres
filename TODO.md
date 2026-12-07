@@ -132,7 +132,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic
   (Remark 2), for which the atlas has no rule yet.
 - [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
-- [ ] Check the follow-up literature for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
 - [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
 - [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
 - [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries. The ranges look

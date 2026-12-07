@@ -3711,3 +3711,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   that quotients of strongly A¹-invariant sheaves of groups are not known to be strongly A¹-invariant; "essentially no
   non-trivial case of the Hurewicz theorem is known"; A²∖0 an h-space, so the case S^{3,2} holds | family
   pi1_s1_gm_open, erratum morel_remark_5_42_degree_one_hurewicz (kind unclear), reference WendtWittich2026
+- 2026-12-07 | Schmidt–Strunk, Stable A¹-connectivity over Dedekind schemes (arXiv 1602.08356v3, literature cache
+  `pdf/1602.08356v3.pdf`, sha256 967b32b5dee5254c) | Definition 4.11, Question 4.12, Remark 4.13 (p. 20), Theorem 4.16
+  (p. 21), 110 dpi | the shifted stable A¹-connectivity property (L_{A¹} takes i-connective S¹-spectra to
+  (i−d)-connective ones); asked for regular noetherian schemes; proved for fields and for Dedekind schemes with all
+  residue fields infinite (Theorem 4.16), nothing known beyond | reference note SchmidtStrunk2018 (does not cover
+  Spec Z)

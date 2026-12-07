@@ -201,6 +201,10 @@ From the second SEO audit's action plan (fixes 6–12).
   `morel_remark_5_42_degree_one_hurewicz` (kind unclear): Morel's Remark 5.42 states an epimorphism onto K^MW_i that the
   general degree-1 Hurewicz theorem is not known to give. The atlas keeps Morel's epimorphism meanwhile; nothing for
   i > 2 was found.
+- Schmidt–Strunk, *Stable A¹-connectivity over Dedekind schemes* (Ann. K-Theory 3, 2018; read as arXiv v3): the
+  reference note `SchmidtStrunk2018` now says what was read (Definition 4.11 to Theorem 4.16) and why it does not cover
+  Spec ℤ (finite residue fields). The Spec ℤ cells were settled otherwise meanwhile; the TODO item on their
+  follow-up literature leaves.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

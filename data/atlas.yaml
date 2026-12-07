@@ -1371,7 +1371,14 @@ references:
     venue: Annals of K-Theory
     volume: '3'
     arxiv: '1602.08356'
-    note: Not yet read. Bouis–Kundu (2025, p. 1) cite it for the shifted stable connectivity over Dedekind schemes with infinite residue fields.
+    note: >-
+      Read as arXiv v3 on the page images of pp. 20–21: Definition 4.11 (the shifted stable $\mathbb{A}^1$-connectivity
+      property of a noetherian scheme of dimension $d$: $\mathbb{A}^1$-localization takes $i$-connective
+      $S^1$-spectra to $(i-d)$-connective ones), Question 4.12 (does every regular one have it?), Remark 4.13 (known for
+      fields and, by Theorem 4.16, for Dedekind schemes all of whose residue fields are infinite; open beyond). This
+      excludes $\operatorname{Spec}\mathbb{Z}$, whose residue fields are finite, so no Spec $\mathbb{Z}$ item cites it;
+      Bouis–Kundu (`BouisKundu2025`) give a shifted unstable statement over qcqs bases of finite valuative dimension.
+      The published version was not checked.
   - id: AntieauElmanto2016
     type: preprint
     authors: [Benjamin Antieau, Elden Elmanto]
