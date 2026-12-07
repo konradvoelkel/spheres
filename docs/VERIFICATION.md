@@ -3749,3 +3749,10 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   (Theorem 5.5 at 300 dpi); references, p. 447, 110 dpi | α₁β_{tp} = pφ_t ([14; Cor. 7.6] = Oka 1975); Theorem 5.5:
   "Let p ≥ 5, n ≥ 0, p ∤ s ≥ 1, and assume that s ≢ −1 mod p, s ≡ −1 mod p^{n+3} or s = p − 1. Then, the element
   φ_{sp^n} in π_{(sp^{n+2}+sp^{n+1})q−3}(S) is nontrivial of order p²" (three alternatives) | note oka_order_p2_families
+- 2026-12-07 | Mahowald 1984, Correction to "The image of J in the EHP sequence", Ann. of Math. 120, 399–400 (JSTOR
+  scan, Konrad's copy `Mahowald-CorrectionTheImage-1984.pdf`, sha256 9710fa2329428506; PDF p. 1 is the JSTOR cover) |
+  pp. 399–400, 110 dpi | restates Theorems 7.7, 7.9 (|j|₂ → |2j|₂); misprints p. 98 ("j = 8k + i" → "j = 8k − i") and
+  p. 99; an error in the proof of Theorem 7.11, a correct proof in [BJM]; an error in [M2] (bo resolutions) affects
+  Theorems 2.5c, 2.6c; Theorem 8.4: for j ≥ 15 the origin of the generator of im J in the j-stem is 3, 2, 5 for
+  j ≡ 0, 1, 3 (8); for j = 8k − 1 the element of order 2^a has sphere of origin 5+8b, 6+8b, 7+8b, 1+8b for a = 1+4b,
+  2+4b, 3+4b, 4b | reference note Mahowald1982 (the statement not entered)

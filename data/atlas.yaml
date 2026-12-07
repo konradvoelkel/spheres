@@ -2600,9 +2600,15 @@ references:
     doi: 10.2307/2007048
     note: >-
       Read in a JSTOR scan of the journal version, on the page images of pp. 65–68 and 108–110. All spaces are
-      localized at 2. A correction appeared in Annals 120 (1984), 399; it was not available and was not read, so the
-      atlas cannot say which statements it affects. Theorem 8.4 (p. 109, the sphere of origin of the image of J) is
-      printed with evident misprints and is not entered.
+      localized at 2. The author's correction (Annals of Mathematics 120 (1984), 399–400, a separate JSTOR scan, read on
+      the page images of both pages) restates Theorems 7.7 and 7.9, corrects misprints in the tables of §7 (pp. 98–99),
+      says that the proof of Theorem 7.11 has an error (a correct proof is in Barratt–Jones–Mahowald) and that an error in
+      the author's paper on bo resolutions affects Theorems 2.5c and 2.6c. It names none of the statements the atlas cites
+      (Theorems 1.1, 1.5, 1.6, 8.3 and §9), although Theorem 1.6 is derived from the tables after Theorem 7.9. Theorem 8.4
+      (p. 109, the sphere of origin of the image of J) is printed garbled; the correction (p. 400) restates it: for
+      $j\geq15$ the generator of the image of J in the $j$-stem has sphere of origin 3, 2 or 5 for $j\equiv0,1,3\pmod8$,
+      and for $j=8k-1$ the element of order $2^a$ has sphere of origin $5+8b$, $6+8b$, $7+8b$, $1+8b$ for $a=1+4b$, $2+4b$,
+      $3+4b$, $4b$. The sphere-of-origin statement is not entered as an item.
   - id: Ravenel1984
     type: article
     authors: [Douglas C. Ravenel]
