@@ -61,4 +61,84 @@ theorem serre_stem_4_stable (n : ℤ) (h : n ≥ 6) (h1 : 0 ≤ n + 4) [NeZero (
   sorry
 -- ATLAS-STUB-END: serre_stem_4_stable
 
+-- ATLAS-STUB-BEGIN: imw_s2_s3_contains_z15  sha256:4f6b3a25da72f210
+/-- Atlas family `imw_s2_s3_contains_z15`: $\mathbb{Z}/15$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 8$, $i\geq17$ (Ivanov–Mikhailov–Wu).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/15). See https://spheres.konradvoelkel.com/classical-unstable/f/imw_s2_s3_contains_z15/ -/
+theorem imw_s2_s3_contains_z15 (n i : ℤ) (h : (n = 2 ∨ n = 3) ∧ i ≥ 17 ∧ i % 8 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 15 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: imw_s2_s3_contains_z15
+
+-- ATLAS-STUB-BEGIN: imw_s2_s3_contains_z3  sha256:ee375d2a1a13c266
+/-- Atlas family `imw_s2_s3_contains_z3`: $\mathbb{Z}/3$ in $\pi_i(S^2)$ and $\pi_i(S^3)$ for $i\equiv1\bmod 4$, $i\geq9$ (Ivanov–Mikhailov–Wu).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3). See https://spheres.konradvoelkel.com/classical-unstable/f/imw_s2_s3_contains_z3/ -/
+theorem imw_s2_s3_contains_z3 (n i : ℤ) (h : (n = 2 ∨ n = 3) ∧ i ≥ 9 ∧ i % 4 = 1 ∧ (¬(i % 8 = 1 ∧ i ≥ 17))) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 3 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: imw_s2_s3_contains_z3
+
+-- ATLAS-STUB-BEGIN: serre_rational_unstable_q  sha256:726d9d4205a02079
+/-- Atlas family `serre_rational_unstable_q`: Rationally, $\pi_i(S^n)$ is $\mathbb{Q}$ for $i=n$ and, for $n$ even, $i=2n-1$ (Serre).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Q; rationalized: the cell is G ⊗ ℚ. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_rational_unstable_q/ -/
+theorem serre_rational_unstable_q (n k : ℤ) (h : n ≥ 1 ∧ (k = 0 ∨ (n % 2 = 0 ∧ k = n - 1))) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℚ ≃+ ℚ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_rational_unstable_q
+
+-- ATLAS-STUB-BEGIN: serre_rational_unstable_zero  sha256:d63f85a82005f751
+/-- Atlas family `serre_rational_unstable_zero`: Rationally, every other $\pi_i(S^n)$ vanishes (Serre).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; rationalized: the cell is G ⊗ ℚ. See https://spheres.konradvoelkel.com/classical-unstable/f/serre_rational_unstable_zero/ -/
+theorem serre_rational_unstable_zero (n k : ℤ) (h : n ≥ 1 ∧ k ≥ -1 ∧ n + k ≥ 1 ∧ k ≠ 0 ∧ (¬(n % 2 = 0 ∧ k = n - 1))) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℚ ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: serre_rational_unstable_zero
+
+-- ATLAS-STUB-BEGIN: toda_1968_3_primary_stable_rows_z3  sha256:c7837d912826854c
+/-- Atlas family `toda_1968_3_primary_stable_rows_z3`: 3-primary rows Z/3 in stems 36–42 (Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1968_3_primary_stable_rows_z3/ -/
+theorem toda_1968_3_primary_stable_rows_z3 (n k : ℤ) (h : (((k = 36 ∨ k = 37) ∧ n ≥ 19) ∨ ((k = 38 ∨ k = 40 ∨ k = 42) ∧ n ≥ 23)) ∧ n % 2 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1968_3_primary_stable_rows_z3
+
+-- ATLAS-STUB-BEGIN: toda_1968_3_primary_stable_rows_zero  sha256:27942c77541853b2
+/-- Atlas family `toda_1968_3_primary_stable_rows_zero`: Vanishing 3-primary rows of stems 33, 34 and 41 (Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1968_3_primary_stable_rows_zero/ -/
+theorem toda_1968_3_primary_stable_rows_zero (n k : ℤ) (h : (((k = 33 ∨ k = 34) ∧ n ≥ 19) ∨ (k = 41 ∧ n ≥ 23)) ∧ n % 2 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1968_3_primary_stable_rows_zero
+
+-- ATLAS-STUB-BEGIN: toda_1968_3_primary_stem_35_row  sha256:b2ce945e49823b99
+/-- Atlas family `toda_1968_3_primary_stem_35_row`: 3-primary row Z/27 in stem 35 (Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/27; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1968_3_primary_stem_35_row/ -/
+theorem toda_1968_3_primary_stem_35_row (n k : ℤ) (h : k = 35 ∧ n ≥ 19 ∧ n % 2 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℤ_[3] ≃+ ZMod 27) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1968_3_primary_stem_35_row
+
+-- ATLAS-STUB-BEGIN: toda_1968_3_primary_stem_39_row  sha256:7d16667bc9f50484
+/-- Atlas family `toda_1968_3_primary_stem_39_row`: 3-primary row $(\mathbb{Z}/3)^2$ in stem 39 (Toda).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1968_3_primary_stem_39_row/ -/
+theorem toda_1968_3_primary_stem_39_row (n k : ℤ) (h : k = 39 ∧ n ≥ 23 ∧ n % 2 = 1) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] [Nontrivial (Fin (Int.toNat (n + k)))] :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi n.toNat (Int.toNat (n + k)))) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1968_3_primary_stem_39_row
+
 end AtlasOfSpheres.ClassicalUnstable

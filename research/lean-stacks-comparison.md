@@ -143,4 +143,6 @@ has a reason on `/lean/#skipped`.
 1. Drop Stacks as a dependency, and re-check it when it has tags and a cache (§1)?
 2. ~~Companions~~: built (§3).
 3. Gaps: build in the order of §4 (classical localized, then bounds, then the small renderings)?
-   And are new motivic placeholders welcome for the rest?
+   And are new motivic placeholders welcome for the rest? **Classical side built** (Konrad, 2026-12-07:
+   "Start on them"; SPEC §5.7): 2127 statements, 84 items without one, 6 of them classical. The motivic
+   placeholders are still his question.

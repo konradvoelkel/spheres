@@ -31,4 +31,24 @@ theorem classical_vanishing (n i : ℤ) (h : i - n < 0) (h1 : 1 ≤ n) (h2 : 0 �
   exact spherePi_unit_of_lt (by omega)
 -- ATLAS-STUB-END: classical_vanishing
 
+-- ATLAS-STUB-BEGIN: hopf_splitting_s4_s8  sha256:08131262608bfd85
+/-- Atlas direct sum rule `hopf_splitting_s4_s8`: The Hopf fibrations split $\pi_i(S^4)$ and $\pi_i(S^8)$.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: a direct sum of cells. See https://spheres.konradvoelkel.com/classical-unstable/r/hopf_splitting_s4_s8/ -/
+theorem hopf_splitting_s4_s8 (n i : ℤ) (h : (n = 4 ∨ n = 8) ∧ i ≥ 1) (h1 : 1 ≤ n) (h2 : 0 ≤ i) (h3 : 0 ≤ n - 1) (h4 : 0 ≤ i - 1) (h5 : 0 ≤ (2 * n) - 1) [NeZero i.toNat] [NeZero (Int.toNat (i - 1))] :
+    Nonempty (Additive (SpherePi n.toNat i.toNat) ≃+ (Additive (SpherePi (Int.toNat (n - 1)) (Int.toNat (i - 1)))) × (Additive (SpherePi (Int.toNat ((2 * n) - 1)) i.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: hopf_splitting_s4_s8
+
+-- ATLAS-STUB-BEGIN: selick_odd_exponent_s3  sha256:7ae4a890cb9db4c6
+/-- Atlas exponent rule `selick_odd_exponent_s3`: Odd-primary exponent of the 3-sphere.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: an exponent bound. See https://spheres.konradvoelkel.com/classical-unstable/r/selick_odd_exponent_s3/ -/
+theorem selick_odd_exponent_s3 (n i : ℤ) (h : n = 3 ∧ i > 3) (h1 : 1 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∀ p : ℕ, p.Prime → p ≠ 2 → ∀ x : Additive (SpherePi n.toNat i.toNat), (∃ m : ℕ, p ^ m • x = 0) → p ^ 1 • x = 0 := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: selick_odd_exponent_s3
+
 end AtlasOfSpheres.ClassicalUnstable

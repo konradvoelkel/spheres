@@ -131,14 +131,18 @@ def test_bad_direct_sum(
     assert code in validate_codes(fixture(**change))
 
 
-def test_no_lean_statement_and_the_bundle() -> None:
+def test_lean_statement_and_the_bundle() -> None:
     from build_browser_data import build
 
     d = fixture((5, 5, "Z/2"))
     dom = domain.build(d)
     assert len(dom.rules["split"].summands) == 2
-    _, skipped = L.inventory(dom, d)
-    (s,) = [x for x in skipped if x.item == "split"]
-    assert s.category == "direct_sum"
+    blocks, _ = L.inventory(dom, d)
+    (b,) = [x for x in blocks if x.item == "split"]
+    # the cell is the product of the summed cells (2026-12-07)
+    assert b.statement.startswith(
+        "Nonempty (Additive (SpherePi n.toNat i.toNat) ≃+ ("
+    )
+    assert b.statement.count("SpherePi") == 3
     (rule,) = [r for r in build(d, None)["rules"] if r["id"] == "split"]
     assert rule["cell_count"] == 1

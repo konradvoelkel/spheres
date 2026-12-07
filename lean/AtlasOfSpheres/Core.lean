@@ -9,6 +9,7 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.RingTheory.RootsOfUnity.Basic
 import Mathlib.Algebra.Ring.IsFormallyReal
 import Mathlib.NumberTheory.Padics.PadicIntegers
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Int.Basic
@@ -32,7 +33,10 @@ stabilization between them (`stabClassical`), so their statements can be proved 
 those that TauCeti already proves are (SPEC §5.4). The groups that values denote (SPEC §15.5) are
 real definitions too: `ℤ`, `ZMod n`, products, `Unit`, `ModN` (`A ⊗ ℤ/n` as `A/nA`),
 `IsExtension`, and for the étale atlas the `ℓ`-adic integers `ℤ_[ℓ]` and
-`TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`).
+`TensorProduct ℤ A ℤ_[ℓ]` (the completion `A^∧_ℓ` of a finitely generated `A`). A classical value
+completed at `p` is a statement about `TensorProduct ℤ G ℤ_[p]`, a rationalized one about
+`TensorProduct ℤ G ℚ` (the groups of spheres are finitely generated, so `G ⊗ ℤ_[p]` is the
+`p`-completion).
 
 Where a placeholder has a real counterpart outside mathlib, its docstring names it. Most are in
 Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
@@ -50,6 +54,16 @@ universe u
 instance intSpanPrime (r : ℕ) [Fact r.Prime] : (Ideal.span {(r : ℤ)}).IsPrime :=
   (Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : r.Prime).ne_zero)).2
     (Nat.prime_iff_prime_int.mp Fact.out)
+
+/-! The primes at which classical values are completed (`localization: {kind: completion, at: p}`): their
+statements tensor the cell with `ℤ_[p]`, which needs `Fact p.Prime`. mathlib has the instances for 2 and 3;
+`scripts/atlas/lean.py` (`FACT_PRIMES`) lists the primes with an instance. -/
+instance fact_prime_five : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+instance fact_prime_eleven : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+instance fact_prime_thirteen : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+instance fact_prime_seventeen : Fact (Nat.Prime 17) := ⟨by norm_num⟩
+instance fact_prime_nineteen : Fact (Nat.Prime 19) := ⟨by norm_num⟩
 
 /-- The integers localized at the prime `r`, `ℤ_(r)`: the ring of the base `Spec_Z_p`. A real definition. -/
 abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=

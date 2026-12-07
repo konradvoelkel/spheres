@@ -153,8 +153,11 @@ def test_localized_base(validate_codes: ValidateCodes) -> None:
     assert all(
         c.localization == AT2 for c in A.table_candidates(A.tables["tab"])
     )
-    _, skipped = L.blocks(domain.build(d), d)
-    assert any(s.startswith("tab: localized") for s in skipped)
+    # a classical value completed at 2 is a statement about G ⊗ ℤ_[2] (2026-12-07)
+    blocks, _ = L.blocks(domain.build(d), d)
+    assert any(
+        b.key.startswith("tab.") and "ℤ_[2]" in b.statement for b in blocks
+    )
     d["tables"][0]["localization"] = AT2  # on the item as well: said twice
     assert "E034" in validate_codes(d)
 
@@ -174,13 +177,17 @@ def test_candidates_and_pick() -> None:
     )
 
 
-def test_lean_skips_localized_items() -> None:
+def test_lean_states_localized_classical_items() -> None:
+    # SPEC §13.11: the cell tensored with ℤ_[p] (classical groups are finitely generated)
     d = with_localized_table()
-    blocks, skipped = L.blocks(domain.build(d), d)
-    assert not any("tab2" in b.key for b in blocks)
-    assert any(
-        s.startswith("tab2: localized (completed at 2)") for s in skipped
+    blocks, _ = L.blocks(domain.build(d), d)
+    tab2 = [b for b in blocks if b.key.startswith("tab2.")]
+    assert tab2
+    assert all(
+        "TensorProduct ℤ (Additive (SpherePi" in b.statement for b in tab2
     )
+    assert all(b.statement.count("ℤ_[2]") >= 1 for b in tab2)
+    assert all("completed at 2: the cell is G ⊗ ℤ_[2]" in b.doc for b in tab2)
 
 
 def test_bundle_carries_the_localization() -> None:
@@ -402,9 +409,10 @@ def test_rational_value_ranks_below_and_reaches_the_bundle() -> None:
     (main,) = shown
     (other,) = [o for o in main["others"] if o["plain"] == "Q"]
     assert other["fg"] == [1, []]
-    _, skipped = L.blocks(domain.build(d), d)
+    blocks, _ = L.blocks(domain.build(d), d)
     assert any(
-        s.startswith("rational: localized (rationalized)") for s in skipped
+        b.key.startswith("rational.") and b.statement.endswith(") ℚ ≃+ ℚ)")
+        for b in blocks
     )
 
 

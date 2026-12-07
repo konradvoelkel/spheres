@@ -261,7 +261,8 @@ agrees for a positive divisor), and two functions of one argument, computed exac
 `adams_m(k)`, Adams' $m(2s)$ for the stem $k=4s-1$ (the denominator of $B_{2s}/4s$, so 24, 240, 504, 480, 264 for
 $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
-$4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering: an item that needs one in Lean is skipped (category `expression`).
+$4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering, except `is_prime(n)`, which is
+`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7): an item that needs one in Lean is skipped (category `expression`).
 
 #### 2.3.1 Templated bounds (2026-12-04)
 
@@ -341,8 +342,9 @@ part of $\pi_k(S^3)$, $k>3$, $p$ odd; Cohen–Moore–Neisendorfer: $p^n$ for $S
   counted. A value completed at $q$ is checked at $q$ only, a rule completed at $q$ speaks of $q$ only; a value or rule
   with the characteristic inverted is not checked. E050: `exponent` missing or on another kind, a power that does not
   compile or is negative in the region, a `prime` that is not one; W052: no cell in the window.
-- Lean: no statement yet (skip category `exponent`); a later rendering would be
-  `∀ x : G, (∃ k, p ^ k • x = 0) → p ^ e • x = 0`.
+- Lean (2026-12-07, §5.7): `∀ x : G, (∃ m : ℕ, p ^ m • x = 0) → p ^ e • x = 0`, under `∀ p : ℕ, p.Prime → p ≠ 2 →`
+  for `odd` (without `p ≠ 2` for `all`), quantified over the region like a vanishing rule. An unnamed bound has no
+  statement yet (skip category `exponent`).
 - **Unnamed bound** (2026-12-05). Some sources prove the groups of a region torsion with a bound they do not name
   (Ananyevskiy–Elmanto–Röndigs–Yakerson: one $N(m,w)$, the same for every field, kills $\pi_{s,w}(\mathbb{1})[1/e]$
   for $m,w\geq1$). Such a rule writes `exponent: {bound: unnamed, depends_on: [m, w]}`: no `power`, no single prime
@@ -383,8 +385,9 @@ $n=4,8$).
   kind's indices, an expression that does not compile; W052 for a region without a cell in the window.
 - **Display.** The rule page shows the isomorphism over the index names and how many cells it fills; the drawer
   names the origin "direct-sum rule" and the summed cells.
-- **Lean.** No statement yet (skip category `direct_sum`): the classical $\pi_i$ are mathlib's homotopy groups,
-  multiplicative, so a statement needs `≃*` and products of the placeholders.
+- **Lean** (2026-12-07, §5.7): `Nonempty (G ≃+ G₁ × G₂)` over the region, with `Additive` of mathlib's homotopy groups
+  (no `≃*` needed: `Additive` of a group is an additive group, commutative or not). A summand with index
+  $i-1$ takes `[NeZero (i-1)]`, so the cell $i=1$ (a sum with $\pi_0$) drops out.
 - The case $n=2$ ($\pi_i(S^3)\cong\pi_i(S^2)$, $i\geq3$) is not a sum of two cells and is not entered this way.
 
 ### 2.5 Realizations, implications, external targets
@@ -598,6 +601,28 @@ real data.
   level: it shows that the value is the group the atlas writes down, nothing about π.
 - A companion backs an item only where its field satisfies the item's hypotheses (W(ℝ) does not back
   `or_eta_periodic_witt`: −1 is not a sum of squares in ℝ).
+
+### 5.7 Localized values, bounds and the remaining rules (2026-12-07)
+
+Konrad's first goal for the Lean track (2026-12-07): every statement the atlas makes stated in Lean, on notions that
+are themselves formalized. On the classical side 97 items had no statement; since this section, 6 have none.
+
+- **Localized classical values** (§13.11, §13.20). The cell of an item completed at $p$ (on the item, or on its base,
+  as `two_primary`) is `TensorProduct ℤ G ℤ_[p]`; a rationalized one is `TensorProduct ℤ G ℚ`. The groups of spheres
+  are finitely generated (Serre), so $G\otimes\mathbb{Z}_p$ is the $p$-completion and, for finite $G$, the $p$-primary
+  part. The value is read in the same localization: `Z_p` is `ℤ_[p]`, `Z` becomes `ℤ_[p]` (or `ℚ`), `Q` is `ℚ`, and
+  `Z/n` must be a power of $p$ (completed) or absent (rationalized); anything else is no statement (category
+  `localized`). `π_i` with a variable `i` takes `[Nontrivial (Fin i)]`, so that mathlib's `HomotopyGroup.commGroup`
+  makes the tensor product defined; the cell $i=1$ drops out of such a family. `ℤ_[p]` needs `Fact p.Prime`: mathlib
+  has 2 and 3, `Core.lean` the primes up to 19, `lean.py` (`FACT_PRIMES`) lists them. Localized items of the other
+  atlases stay unstated: their groups are not known to be finitely generated, so $G\otimes\mathbb{Z}_p$ need not be
+  their completion. Localized rules and map rules stay unstated too.
+- **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
+  `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
+  (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter. A bound with a function (`adams_m`) has
+  no statement (category `expression`); an open value whose bounds are only a `note` has none (category `open`):
+  "nonzero" in words is not yet a field.
+- **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 
 ---
 
@@ -1131,7 +1156,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   are not compared (an inverted characteristic is, since §13.15, on bases that fix it). An integral vanishing rule still applies to a localized value (0 localizes to 0); a localized
   one does not apply to integral values.
 - **Lean**: a localized item has no statement (its values are not those of the integral groups the placeholders
-  name); `lean.py` lists it as skipped.
+  name); `lean.py` lists it as skipped. Except in the classical atlases (2026-12-07, §5.7): there the cell completed at
+  $p$ is `TensorProduct ℤ G ℤ_[p]` and the rationalized one `TensorProduct ℤ G ℚ`.
 - **Grid**: a localized main value shows a small mark at the bottom left, `∧₂` (completed at 2) or `[1/p]`
   (characteristic inverted), explained in the legend, in the cell's label for screen readers, in the drawer
   ("Localized") and on the item's page next to its base. A cell that has an integral value and also a localized one
@@ -1450,7 +1476,8 @@ motivic cohomology). A third localization kind marks them.
 - **Grid.** The mark is ℚ (legend, screen readers, drawer). In the coefficients view ⊗ℚ (§13.15) a rationalized value
   is a proved value; ⚠ where the value computed from the integral one differs. The bundle's structured form of $\mathbb{Q}^r$
   is `[r, []]`.
-- Ranked below integral values; no Lean statement (skip category `localized`). Data: Déglise–Fasel–Khan–Jin's rational
+- Ranked below integral values; no Lean statement (skip category `localized`), except in the classical atlases
+  (`TensorProduct ℤ G ℚ`, §5.7). Data: Déglise–Fasel–Khan–Jin's rational
   stems (motivic stable, 2026-12-05); Serre's rational groups on both classical atlases, $\mathbb{Q}$ at $\pi_n(S^n)$ and,
   for $n$ even, $\pi_{2n-1}(S^n)$, $0$ elsewhere (`serre_rational_*`, 2026-12-06), so the ℚ view has a value in every
   classical cell and W068 checks every integral value of those atlases against Serre.
@@ -1884,7 +1911,8 @@ symbol := a name from vocabularies.symbols, with its indices (integers, or @{exp
   the base `l_adic` (or a map into it), elsewhere a completion has no statement.
 - **$p$-adic integers** (2026-12-04): `Z_p` for a concrete prime (`Z_2`, `Z_3`; `Z_4` is an error) is
   $\mathbb{Z}_p$, rendered `\mathbb{Z}_{2}`, its own summand of the normal form ($\mathbb{Z}_p/n=\mathbb{Z}/p^e$ with
-  $p^e$ the $p$-part of $n$). It belongs only to items completed at $p$ (§13.11, E035) and has no Lean rendering.
+  $p^e$ the $p$-part of $n$). It belongs only to items completed at $p$ (§13.11, E035); in Lean it is `ℤ_[p]` in a
+  classical item completed at $p$ (§5.7) and has no rendering elsewhere.
 - `?` is the unknown value (open cells). A `plain` that does not parse is kept as free text, gets
   no Lean statement and is compared as text; the validator lists these (W067), so that they
   shrink. (On 2026-12-04 all 185 values parse.)
@@ -1957,7 +1985,7 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   `Tables.lean`, `Families.lean`, `Rules.lean` for the others, `Maps.lean` for map rules.
   Declarations are named by item id; a table cell is `<table>.<cell>`, e.g.
   `ClassicalUnstable.toda_unstable_table.n3_i5 : Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)`.
-- Every item with a term value that is not open gets a statement, whatever its entry's
+- Every item with a term value that is not open gets a statement (an open one with bounds states its bounds, §5.7), whatever its entry's
   `lean.status`; that field now says how far a *human* formalization has got (`stub`, `partial`,
   `proved`), and E071 requires a statement where it is not `none`.
 - A symbol's `lean` is a pattern: `{k}` is the base field, `#i` an index over ℤ, `nat#i` one over

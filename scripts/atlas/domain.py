@@ -111,6 +111,8 @@ class Value:
     term: T.Term | None
     sheaf: str | None = None
     index: int | str | None = None
+    # an open value's bounds (SPEC §2.3.1): (kind, LaTeX) with kind `contains` or `surjects_onto`
+    bounds: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -452,7 +454,13 @@ def _value(A: Atlas, v: Mapping[str, Any]) -> Value:
             rv = A.render_value(dict(v))
             latex, plain = str(rv["latex"]), str(rv["plain"])
         return Value(latex, plain, term, v["sheaf"], idx)
-    return Value(str(v["latex"]), str(v["plain"]), term)
+    b = v.get("bounds") or {}
+    bounds = tuple(
+        (k, str(x))
+        for k in ("contains", "surjects_onto")
+        for x in b.get(k) or []
+    )
+    return Value(str(v["latex"]), str(v["plain"]), term, bounds=bounds)
 
 
 def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:

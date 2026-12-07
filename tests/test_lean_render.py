@@ -83,6 +83,139 @@ def test_open_and_free_text_values_have_no_statement() -> None:
             L.iso("G", v, "sections", True, ctx())
 
 
+def test_bounds_become_injections_and_surjections() -> None:
+    # SPEC §2.3.1: `contains A` is an injection A → G, `surjects_onto A` a surjection G → A
+    v = domain.Value(
+        "?",
+        "?",
+        T.Unknown(),
+        bounds=(
+            ("contains", r"\mathbb{Z}/8\oplus(\mathbb{Z}/3)^{2}"),
+            ("surjects_onto", r"\mathbb{Z}/2"),
+        ),
+    )
+    assert L.iso("G", v, "sections", True, ctx()) == (
+        "(∃ f : ZMod 8 × (ZMod 3 × ZMod 3) →+ G, Function.Injective f)"
+        " ∧ (∃ f : G →+ ZMod 2, Function.Surjective f)"
+    )
+    # a templated order in a family reads the parameter; a computed one has no rendering
+    c = ctx()
+    c.env = {"p": "p"}
+    one = domain.Value(
+        "?", "?", T.Unknown(), bounds=(("contains", r"\mathbb{Z}/@{p}"),)
+    )
+    assert L.iso("G", one, "sections", True, c) == (
+        "∃ f : ZMod p.toNat →+ G, Function.Injective f"
+    )
+    fn = domain.Value(
+        "?",
+        "?",
+        T.Unknown(),
+        bounds=(("contains", r"\mathbb{Z}/@{adams_m(p)}"),),
+    )
+    with pytest.raises(L.Unexpressible):
+        L.iso("G", fn, "sections", True, c)
+
+
+@pytest.mark.parametrize(
+    ("loc", "plain", "group"),
+    [
+        (("completion", 2), "Z/8 + Z_2", "ZMod 8 × ℤ_[2]"),
+        (("completion", 3), "(Z/3)^2", "ZMod 3 × ZMod 3"),
+        (("completion", 5), "Z", "ℤ_[5]"),
+        (("rationalization", 0), "Q", "ℚ"),
+        (("rationalization", 0), "0", "Unit"),
+    ],
+)
+def test_localized_values(loc: tuple[str, int], plain: str, group: str) -> None:
+    c = ctx(None)
+    c.loc = loc
+    assert L.group(T.parse(plain, DOM.voc), c) == group
+
+
+@pytest.mark.parametrize(
+    ("loc", "plain"),
+    [
+        (("completion", 2), "Z/24"),  # not the 2-completed group it names
+        (("completion", 2), "Z_3"),
+        (("rationalization", 0), "Z/2"),
+        (("completion", 2), "pi^s_3"),
+        (None, "Q"),
+    ],
+)
+def test_localized_values_that_are_not_the_localized_group(
+    loc: tuple[str, int] | None, plain: str
+) -> None:
+    c = ctx(None)
+    c.loc = loc
+    with pytest.raises(L.Unexpressible):
+        L.group(T.parse(plain, DOM.voc), c)
+
+
+def test_localized_cells_are_tensored() -> None:
+    c = ctx(None)
+    c.loc = ("completion", 3)
+    lhs, comm = L.cell("classical_stable", "sections", {}, {"k": 110}, c)
+    assert L.localize(lhs, comm, "classical_stable", {"k": 110}, c) == (
+        "TensorProduct ℤ (StableStem 110) ℤ_[3]"
+    )
+    # π_i with a variable i is commutative for i ≥ 2: the hypothesis is an instance
+    c = ctx(None)
+    c.loc = ("rationalization", 0)
+    c.env = {"n": "n", "i": "i"}
+    src = {"i": L.Z("i")}
+    lhs, comm = L.cell(
+        "classical_unstable", "sections", {"n": L.Z("n")}, src, c
+    )
+    assert not comm
+    out = L.localize(lhs, comm, "classical_unstable", src, c)
+    assert out == "TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℚ"
+    assert "[Nontrivial (Fin i.toNat)]" in c.insts
+    # π_1 is not commutative as written: no statement
+    c = ctx(None)
+    c.loc = ("completion", 2)
+    lhs, comm = L.cell("classical_unstable", "sections", {"n": 2}, {"i": 1}, c)
+    with pytest.raises(L.Unexpressible):
+        L.localize(lhs, comm, "classical_unstable", {"i": 1}, c)
+
+
+def test_localized_items_of_the_classical_atlases_are_stated() -> None:
+    blocks, _ = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    e = by["classical_stable_pi_30_two_primary"]
+    assert (
+        e.statement
+        == "Nonempty (TensorProduct ℤ (StableStem 30) ℤ_[2] ≃+ ZMod 2)"
+    )
+    assert "completed at 2: the cell is G ⊗ ℤ_[2]" in e.doc
+    assert by["serre_rational_stable_q"].statement == (
+        "Nonempty (TensorProduct ℤ (StableStem k) ℚ ≃+ ℚ)"
+    )
+    assert by["selick_odd_exponent_s3"].statement.startswith(
+        "∀ p : ℕ, p.Prime → p ≠ 2 → ∀ x : Additive (SpherePi n.toNat i.toNat), "
+        "(∃ m : ℕ, p ^ m • x = 0) → p ^ 1 • x = 0"
+    )
+    assert by["hopf_splitting_s4_s8"].statement.startswith(
+        "Nonempty (Additive (SpherePi n.toNat i.toNat) ≃+ "
+        "(Additive (SpherePi (Int.toNat (n - 1)) (Int.toNat (i - 1)))) × "
+    )
+    assert "Nat.Prime (Int.toNat p)" in by["mrw_beta_family_nonzero"].binders
+
+
+def test_localized_items_elsewhere_stay_unstated() -> None:
+    # the motivic groups are not known to be finitely generated, so G ⊗ ℤ_p is not their
+    # completion; an inverted characteristic is not a localization at a number
+    _, skipped = L.inventory(DOM, PLAIN)
+    kinds = {a.id: a.kind for a in DOM.atlases.values()}
+    loc = [s for s in skipped if s.category == "localized"]
+    assert loc
+    assert all(
+        kinds[s.atlas] not in L.REAL_KINDS
+        or s.item_kind in ("rule", "map_rule")
+        for s in loc
+    )
+
+
 def test_pi_0_is_not_a_group() -> None:
     with pytest.raises(L.Unexpressible):
         L.cell("classical_unstable", "sections", {"n": 2}, {"i": 0}, ctx(None))

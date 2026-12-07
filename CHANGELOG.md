@@ -14,6 +14,19 @@
   rises against the base branch, since `citation_checked` is set only by the atlas's own commits.
 - Decided with it: `v1.0.0` includes the write path; Konrad is the only moderator for now.
 
+## 2026-12-07 — Lean: localized classical values, bounds and the last rules are stated
+
+- Konrad ("Start on them", on the 97 classical items without a Lean statement): 91 of them are stated now, all on
+  mathlib and TauCeti, none on a placeholder (SPEC §5.7). A classical value completed at $p$ is a statement about
+  `TensorProduct ℤ G ℤ_[p]` (the groups of spheres are finitely generated, so this is the $p$-completion), a
+  rationalized one about `TensorProduct ℤ G ℚ`; the localized tables alone give about 1300 cells. An open value
+  with bounds states them: `contains A` as an injection $A\to G$, `surjects_onto A` as a surjection $G\to A$.
+  Selick's exponent rule and the Hopf splitting of $\pi_i(S^4)$, $\pi_i(S^8)$ have statements; `is_prime` is
+  `Nat.Prime`. `Core.lean` has `Fact (Nat.Prime p)` for $p=5,\dots,19$. 2127 statements in all (was 741), 31
+  proved; 84 items without one, 6 of them classical (five "nonzero" bounds in words only, one order given by
+  `adams_m`). Localized items of the other atlases stay unstated: their groups are not known to be finitely
+  generated.
+
 ## 2026-12-07 — Lean: map rules into a placeholder atlas count for that atlas
 
 - Konrad: a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders.

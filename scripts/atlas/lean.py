@@ -8,10 +8,11 @@ Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `M
 extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
 ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
 the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
-item whose values are localized (completed at a prime, rationalized or with the characteristic
-inverted, SPEC §13.11, on the item or on its base) has no statement: its values are not those of
-the integral groups the placeholders name; nor has a map rule that holds only after a completion
-or rationalization (SPEC §13.19). At
+item of a classical atlas completed at p (rationalized) states its cell as `TensorProduct ℤ G ℤ_[p]`
+(`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any other localized
+item (motivic, C₂, η-periodic, étale; the characteristic inverted; a rule) has no statement, nor has
+a map rule that holds only after a completion or rationalization (SPEC §13.19). An open value with
+bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A). At
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
@@ -43,6 +44,7 @@ from .domain import (
     Rule,
     Table,
     TableCell,
+    Template,
     Value,
 )
 from .kinds import KINDS, MAPS, transform
@@ -66,12 +68,16 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     "integral": (None, ""),
     "C2": (None, ""),
     "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
+    # localized (completed at 2): the statement tensors the cell with ℤ_[2] (`localize`)
+    "two_primary": (None, ""),
     # not fields: the placeholders take a commutative ring (Core.lean)
     "Spec_Z": ("ℤ", ""),
     "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
 }
 # base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
 BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
+# the primes p with an instance `Fact p.Prime` (mathlib: 2, 3; AtlasOfSpheres/Core.lean: the others), needed by ℤ_[p]
+FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19})
 REQUIRE = {
     "perfect": "[PerfectField k]",
     "infinite": "[Infinite k]",
@@ -203,6 +209,8 @@ class Ctx:
     exts: list[tuple[str, str, str]] = field(default_factory=list)
     # the prime of an ℓ-adic base, if the statement binds one
     ell: str | None = None
+    # the item's localization: ("completion", p) or ("rationalization", 0); values are read in it (`localize`)
+    loc: tuple[str, int] | None = None
 
     def hyp(self, h: str) -> None:
         stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
@@ -297,6 +305,13 @@ def _lean(n: ast.AST, names: Mapping[str, str]) -> str:
         return names[n.id]
     if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
         return f"({_lean(n.left, names)} {_OPS[type(n.op)]} {_lean(n.right, names)})"
+    if (
+        isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "is_prime"
+        and len(n.args) == 1
+    ):
+        return f"Nat.Prime (Int.toNat {_paren_arg(_lean(n.args[0], names))})"
     if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
         raise Unexpressible(
             f"the function {n.func.id} has no Lean rendering", "expression"
@@ -316,6 +331,10 @@ def _lean(n: ast.AST, names: Mapping[str, str]) -> str:
             left = right
         return parts[0] if len(parts) == 1 else "(" + " ∧ ".join(parts) + ")"
     raise Unexpressible(f"cannot render {type(n).__name__}", "expression")
+
+
+def _paren_arg(s: str) -> str:
+    return s if re.fullmatch(r"[\w.']+|\(.*\)", s) else f"({s})"
 
 
 def ix_of(i: T.Index, ctx: Ctx) -> Ix:
@@ -442,17 +461,147 @@ def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
     return g
 
 
+def _local_ring(ctx: Ctx) -> str:
+    """ℤ_[p] for an item completed at p, ℚ for a rationalized one."""
+    assert ctx.loc is not None
+    kind, p = ctx.loc
+    return f"ℤ_[{p}]" if kind == "completion" else "ℚ"
+
+
+def _local_order(n: T.Index, ctx: Ctx) -> None:
+    """A cyclic summand ℤ/n of a localized value: n a concrete power of p (completed at p); none
+    after a rationalization. Anything else would not be the localized group the value names."""
+    assert ctx.loc is not None
+    kind, p = ctx.loc
+    q = n if isinstance(n, int) else None
+    while kind == "completion" and q is not None and q > 1 and q % p == 0:
+        q //= p
+    if q != 1:
+        raise Unexpressible(
+            f"Z/{n} in a value {'completed at ' + str(p) if kind == 'completion' else 'rationalized'}",
+            "localized",
+        )
+
+
+def localization(
+    dom: Domain, it: Entry | Table | Family | Rule
+) -> tuple[str, int] | None:
+    """The item's localization as `Ctx.loc`, or None for an integral item. Only the classical atlases
+    state localized values (their groups are finitely generated, so the p-completion is G ⊗ ℤ_p);
+    the others, an inverted characteristic and a prime without a `Fact` instance stay unstated."""
+    loc = it.localization or dom.bases[it.base.id].localization
+    if not loc:
+        return None
+    how = (
+        f"completed at {loc['at']}"
+        if loc["kind"] == "completion"
+        else "rationalized"
+        if loc["kind"] == "rationalization"
+        else "characteristic inverted"
+    )
+    kind = dom.atlases[it.atlas].kind
+    if kind not in REAL_KINDS or loc["kind"] not in (
+        "completion",
+        "rationalization",
+    ):
+        raise Unexpressible(
+            f"localized ({how}), not an integral value", "localized"
+        )
+    if loc["kind"] == "rationalization":
+        return ("rationalization", 0)
+    p = int(loc["at"])
+    if p not in FACT_PRIMES:
+        raise Unexpressible(
+            f"localized ({how}); no instance `Fact (Nat.Prime {p})`",
+            "localized",
+        )
+    return ("completion", p)
+
+
+def localize(
+    lhs: str, comm: bool, kind: str, s: Mapping[str, Ix], ctx: Ctx
+) -> str:
+    """The cell of a localized item: `G ⊗ ℤ_[p]` (completed at p) or `G ⊗ ℚ` (rationalized).
+    π_i with a variable i is commutative under the hypothesis `[Nontrivial (Fin i)]` (i ≥ 2)."""
+    if ctx.loc is None:
+        return lhs
+    if not comm:
+        i = s.get("i")
+        if kind != "classical_unstable" or i is None or isinstance(i, int):
+            raise Unexpressible(
+                "a localization needs a commutative group", "localized"
+            )
+        ctx.inst(f"[Nontrivial (Fin {nexpr(i, ctx)})]")
+    return f"TensorProduct ℤ ({lhs}) {_local_ring(ctx)}"
+
+
+BOUND_LATEX = (
+    (r"\\mathbb\{Z\}_\{?(\d+)\}?", r"Z_\1"),
+    (r"\\mathbb\{Z\}", "Z"),
+    (r"\\mathbb\{Q\}", "Q"),
+    (r"\\oplus", " + "),
+    (r"\^\{(\d+)\}", r"^\1"),
+)
+
+
+def bound_plain(latex: str) -> str:
+    """A bound's LaTeX in the plain notation of values (`Z/8 + (Z/3)^2`)."""
+    for rx, sub in BOUND_LATEX:
+        latex = re.sub(rx, sub, latex)
+    return latex
+
+
+def _bound(latex: str, ctx: Ctx) -> str:
+    """The group a bound names (LaTeX as in the data: `\\mathbb{Z}/8\\oplus(\\mathbb{Z}/3)^{2}`)."""
+    plain = bound_plain(latex)
+    try:
+        t = T.parse(plain, ctx.voc)
+    except T.TermError as ex:
+        raise Unexpressible(f"the bound {latex} is not a term", "open") from ex
+    n = len(ctx.exts)
+    g = group(t, ctx)
+    if len(ctx.exts) != n:
+        raise Unexpressible("an extension in a bound", "open")
+    return g
+
+
+def bounds_statement(lhs: str, value: Value, ctx: Ctx) -> str:
+    """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
+    G → A (SPEC §2.3.1). Without bounds the value is open and has no statement."""
+    if not value.bounds:
+        raise Unexpressible("the value is open", "open")
+    parts = []
+    for k, latex in value.bounds:
+        a = _bound(latex, ctx)
+        parts.append(
+            f"∃ f : {a} →+ {lhs}, Function.Injective f"
+            if k == "contains"
+            else f"∃ f : {lhs} →+ {a}, Function.Surjective f"
+        )
+    return " ∧ ".join(f"({x})" for x in parts) if len(parts) > 1 else parts[0]
+
+
 def group(t: T.Term, ctx: Ctx) -> str:
     """The Lean type of the group the term denotes (sections level)."""
     if isinstance(t, T.Zero):
         return "Unit"
     if isinstance(t, T.Int):
-        return "ℤ"
+        return _local_ring(ctx) if ctx.loc else "ℤ"
+    if isinstance(t, T.Rat):
+        if ctx.loc and ctx.loc[0] == "rationalization":
+            return "ℚ"
+        raise Unexpressible("Q outside a rationalized item", "localized")
     if isinstance(t, T.Unknown):
         raise Unexpressible("the value is open", "open")
     if isinstance(t, T.PAdic):
+        if ctx.loc == ("completion", t.p):
+            return f"ℤ_[{t.p}]"
         raise Unexpressible(
             f"Z_{t.p} is a completed value, not an integral one", "completed"
+        )
+    if ctx.loc and isinstance(t, T.Sym | T.Compl):
+        raise Unexpressible(
+            "a symbol or completion inside a localized value", "localized"
         )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
@@ -474,6 +623,8 @@ def group(t: T.Term, ctx: Ctx) -> str:
         g = _paren(group(t.base, ctx))
         return " × ".join([g] * t.k)
     if isinstance(t, T.Quot):
+        if ctx.loc:
+            _local_order(t.n, ctx)
         if isinstance(t.base, T.Int):
             return f"ZMod {nexpr(ix_of(t.n, ctx), ctx)}"
         return f"ModN ({group(t.base, ctx)}) {nexpr(ix_of(t.n, ctx), ctx)}"
@@ -548,6 +699,8 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     t = value.term
     if t is None:
         raise Unexpressible("the value is free text (W067)", "free_text")
+    if isinstance(t, T.Unknown) and level != "sheaf":
+        return bounds_statement(lhs, value, ctx)
     if level == "sheaf":
         k = need_field(ctx, "a sheaf")
         if isinstance(t, T.Ext):
@@ -672,6 +825,28 @@ def _doc(
     )
 
 
+def _value_text(value: Value, ctx: Ctx) -> str:
+    """The value for the doc comment, with an open value's bounds and the item's localization."""
+    out = value.plain
+    if value.bounds:
+        out += (
+            " ("
+            + "; ".join(
+                f"{k.replace('_', ' ')} {bound_plain(x)}"
+                for k, x in value.bounds
+            )
+            + ")"
+        )
+    if ctx.loc:
+        kind, p = ctx.loc
+        out += (
+            f"; completed at {p}: the cell is G ⊗ ℤ_[{p}]"
+            if kind == "completion"
+            else "; rationalized: the cell is G ⊗ ℚ"
+        )
+    return out
+
+
 def _base_label(dom: Domain, bid: str, requires: tuple[str, ...]) -> str:
     lab = re.sub(r"\$", "", dom.bases[bid].label if bid in dom.bases else bid)
     return f"{lab} (requires: {', '.join(requires) or 'none'})"
@@ -694,13 +869,15 @@ def entry_block(
 ) -> Block:
     kind = dom.atlases[e.atlas].kind
     ctx, bb = _ctx(dom, e.base.id, symbols)
+    ctx.loc = localization(dom, e)
     level = e.level or levels_of(kind)[0]
     given = str(e.lean.get("statement") or "").strip()
     if given:
         stmt = given
     else:
         lhs, comm = cell(kind, level, dict(e.target), dict(e.source), ctx)
-        stmt = iso(lhs, e.value, level, comm, ctx)
+        lhs = localize(lhs, comm, kind, dict(e.source), ctx)
+        stmt = iso(lhs, e.value, level, comm or ctx.loc is not None, ctx)
     # the notions named by hand in the data; without them the sentence is left out (it said "none" above a statement
     # full of placeholders, UX review 2026-12-06)
     tg = ", ".join(e.lean.get("mathlib_targets") or [])
@@ -710,7 +887,7 @@ def entry_block(
         f"/-- Atlas `{e.id}`: {_doc_text(e.title)}.\n"
         f"Status {e.status}; verification {e.verification.level}; "
         f"base {_doc_text(base)}.\n"
-        f"Value: {_doc_text(e.value.plain)}."
+        f"Value: {_doc_text(_value_text(e.value, ctx))}."
         + (f" Missing mathlib notions: {_doc_text(tg)}." if tg else "")
         + "\n"
         f"See {SITE}/{path}/e/{e.id}/ -/"
@@ -766,8 +943,10 @@ def _table_cell(
     symbols: Mapping[str, Mapping[str, Any]],
 ) -> Block:
     ctx, bb = _ctx(dom, tb.base.id, symbols)
+    ctx.loc = localization(dom, tb)
     lhs, comm = cell(kind, level, dict(c.target), dict(c.source), ctx)
-    stmt = iso(lhs, c.value, level, comm, ctx)
+    lhs = localize(lhs, comm, kind, dict(c.source), ctx)
+    stmt = iso(lhs, c.value, level, comm or ctx.loc is not None, ctx)
     path = dom.atlases[tb.atlas].path
     doc = _doc(
         "table cell",
@@ -776,7 +955,7 @@ def _table_cell(
         tb.status,
         tb.verification.level,
         _base_label(dom, tb.base.id, tb.base.requires),
-        c.value.plain,
+        _value_text(c.value, ctx),
         f"{SITE}/{path}/t/{tb.id}/",
     )
     return Block(
@@ -813,8 +992,10 @@ def family_block(
             for n, v in d.items()
         }
 
+    ctx.loc = localization(dom, f)
     lhs, comm = cell(kind, level, idx(f.target), idx(f.source), ctx)
-    stmt = iso(lhs, f.value, level, comm, ctx)
+    lhs = localize(lhs, comm, kind, idx(f.source), ctx)
+    stmt = iso(lhs, f.value, level, comm or ctx.loc is not None, ctx)
     path = dom.atlases[f.atlas].path
     doc = _doc(
         "family",
@@ -823,7 +1004,7 @@ def family_block(
         f.status,
         f.verification.level,
         _base_label(dom, f.base.id, f.base.requires),
-        f.value.plain,
+        _value_text(f.value, ctx),
         f"{SITE}/{path}/f/{f.id}/",
     )
     return Block(
@@ -842,6 +1023,49 @@ def family_block(
     )
 
 
+def exponent_statement(lhs: str, ex: Mapping[str, Any], ctx: Ctx) -> str:
+    """SPEC §2.4.1: p^e kills the p-primary torsion of the cell, for the primes `prime` names
+    (a prime, `odd` or `all`). An unnamed bound (`bound: unnamed`) has no rendering yet."""
+    if ex.get("bound") == "unnamed" or "power" not in ex:
+        raise Unexpressible(
+            "an exponent bound that names no number has no rendering yet",
+            "exponent",
+        )
+    e = ex["power"]
+    e_ = (
+        str(e)
+        if isinstance(e, int)
+        else f"Int.toNat {_paren_arg(lean_expr(e, ctx.env))}"
+    )
+    kills = f"∀ x : {lhs}, (∃ m : ℕ, p ^ m • x = 0) → p ^ {e_} • x = 0"
+    prime = ex.get("prime", "all")
+    if isinstance(prime, int):
+        return kills.replace("p ^", f"{prime} ^")
+    odd = " → p ≠ 2" if prime == "odd" else ""
+    return f"∀ p : ℕ, p.Prime{odd} → {kills}"
+
+
+def direct_sum_statement(
+    kind: str,
+    level: str,
+    lhs: str,
+    summands: tuple[tuple[Template, Template], ...],
+    ctx: Ctx,
+) -> str:
+    """SPEC §2.4.2: the cell is the product of the summed cells."""
+
+    def idx(d: Template) -> dict[str, Ix]:
+        return {
+            n: x if isinstance(x, int) else Z(lean_expr(x, ctx.env))
+            for n, x in d.items()
+        }
+
+    parts = [cell(kind, level, idx(t), idx(s), ctx)[0] for t, s in summands]
+    if not parts:
+        raise Unexpressible("a direct sum without summands", "direct_sum")
+    return f"Nonempty ({lhs} ≃+ {' × '.join(f'({x})' for x in parts)})"
+
+
 def rule_block(
     dom: Domain, r: Rule, symbols: Mapping[str, Mapping[str, Any]]
 ) -> Block:
@@ -850,23 +1074,36 @@ def rule_block(
     level = r.level or levels_of(kind)[0]
     ctx, bb = _ctx(dom, r.base.id, symbols)
     path = dom.atlases[r.atlas].path
-    if r.kind == "exponent":
+    if level == "sheaf" and r.kind in ("exponent", "direct_sum"):
         raise Unexpressible(
-            "an exponent bound (p^e, or some N, kills the group) has no Lean rendering yet",
-            "exponent",
+            f"an {r.kind} rule at sheaf level has no rendering yet", r.kind
         )
-    if r.kind == "direct_sum":
-        raise Unexpressible(
-            "a direct sum of cells needs `≃*` and products of the placeholders; no rendering yet",
-            "direct_sum",
-        )
-    if r.kind == "vanishing":
+    if r.kind in ("exponent", "direct_sum"):
         names = [*K.target, *K.source]
         v = {n: n for n in names}
         ctx.env = {**v, **COORDS[kind](v)}
         for h in [lean_expr(r.where, ctx.env), *VALID[kind](v)]:
             ctx.hyp(h)
         hyps: list[str] = []
+        lhs, _ = cell(
+            kind,
+            level,
+            {n: Z(n) for n in K.target},
+            {n: Z(n) for n in K.source},
+            ctx,
+        )
+        stmt = (
+            exponent_statement(lhs, r.exponent or {}, ctx)
+            if r.kind == "exponent"
+            else direct_sum_statement(kind, level, lhs, r.summands, ctx)
+        )
+    elif r.kind == "vanishing":
+        names = [*K.target, *K.source]
+        v = {n: n for n in names}
+        ctx.env = {**v, **COORDS[kind](v)}
+        for h in [lean_expr(r.where, ctx.env), *VALID[kind](v)]:
+            ctx.hyp(h)
+        hyps = []
         lhs, _ = cell(
             kind,
             level,
@@ -894,13 +1131,17 @@ def rule_block(
             f"index {ctx.fld} clashes with the base field", "name"
         )
     doc = _doc(
-        f"{r.kind} rule",
+        f"{r.kind.replace('_', ' ')} rule",
         r.id,
         r.title,
         r.status,
         r.verification.level,
         _base_label(dom, r.base.id, r.base.requires),
-        "0" if r.kind == "vanishing" else "isomorphic cells",
+        {
+            "vanishing": "0",
+            "exponent": "an exponent bound",
+            "direct_sum": "a direct sum of cells",
+        }.get(r.kind, "isomorphic cells"),
         f"{SITE}/{path}/r/{r.id}/",
     )
     return Block(
@@ -1114,26 +1355,19 @@ def inventory(
             )
 
     def localized(it: Entry | Table | Family | Rule, item_kind: str) -> bool:
-        loc = it.localization or dom.bases[it.base.id].localization
-        if loc:
-            how = (
-                f"completed at {loc['at']}"
-                if loc["kind"] == "completion"
-                else "rationalized"
-                if loc["kind"] == "rationalization"
-                else "characteristic inverted"
-            )
-            skipped.append(
-                Skip(
-                    it.id,
-                    it.id,
-                    item_kind,
-                    it.atlas,
-                    f"localized ({how}), not an integral value",
-                    "localized",
+        """Skipped for its localization: outside the classical atlases (`localization`), or a rule."""
+        try:
+            loc = localization(dom, it)
+            if loc and item_kind == "rule":
+                raise Unexpressible(
+                    "a localized rule has no rendering yet", "localized"
                 )
+        except Unexpressible as ex:
+            skipped.append(
+                Skip(it.id, it.id, item_kind, it.atlas, str(ex), ex.category)
             )
-        return bool(loc)
+            return True
+        return False
 
     for e in dom.entries.values():
         if not localized(e, "entry"):

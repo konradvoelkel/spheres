@@ -791,4 +791,1164 @@ theorem iwx_stable_stems_20_90.k89 :
   sorry
 -- ATLAS-STUB-END: iwx_stable_stems_20_90.k89
 
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k103  sha256:883d1172629a2eba
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k103`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/16 + Z/3 + Z/5 + Z/53; surjects onto Z/16 + Z/3 + Z/5 + Z/53). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k103 :
+    (∃ f : ZMod 16 × ZMod 3 × ZMod 5 × ZMod 53 →+ StableStem 103, Function.Injective f) ∧ (∃ f : StableStem 103 →+ ZMod 16 × ZMod 3 × ZMod 5 × ZMod 53, Function.Surjective f) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k103
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k104  sha256:bcae6c0417cdf4dd
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k104`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k104 :
+    ∃ f : ZMod 2 →+ StableStem 104, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k104
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k105  sha256:04232e4e32286328
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k105`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k105 :
+    ∃ f : ZMod 2 × ZMod 2 →+ StableStem 105, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k105
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k106  sha256:4d7ffe050aa5708c
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k106`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k106 :
+    ∃ f : ZMod 2 →+ StableStem 106, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k106
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k107  sha256:0ab3e47c808012f0
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k107`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/81 + Z/7 + Z/19). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k107 :
+    ∃ f : ZMod 8 × ZMod 81 × ZMod 7 × ZMod 19 →+ StableStem 107, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k107
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k111  sha256:f8042452ed2cd4b8
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k111`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/32 + Z/3 + Z/5 + Z/29; surjects onto Z/32 + Z/3 + Z/5 + Z/29). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k111 :
+    (∃ f : ZMod 32 × ZMod 3 × ZMod 5 × ZMod 29 →+ StableStem 111, Function.Injective f) ∧ (∃ f : StableStem 111 →+ ZMod 32 × ZMod 3 × ZMod 5 × ZMod 29, Function.Surjective f) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k111
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k112  sha256:a5ec4aff0b37b473
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k112`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k112 :
+    ∃ f : ZMod 2 →+ StableStem 112, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k112
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k113  sha256:123f9f432d0e437d
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k113`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k113 :
+    ∃ f : ZMod 2 × ZMod 2 →+ StableStem 113, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k113
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k114  sha256:8f1826d576e371c0
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k114`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k114 :
+    ∃ f : ZMod 2 →+ StableStem 114, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k114
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k115  sha256:2d989508ee292c5b
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k115`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/3 + Z/59). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k115 :
+    ∃ f : ZMod 8 × ZMod 3 × ZMod 59 →+ StableStem 115, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k115
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k119  sha256:1ea4555d3b8a24ae
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k119`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/16 + Z/9 + Z/25 + Z/7 + Z/11 + Z/13 + Z/31 + Z/61; surjects onto Z/16 + Z/9 + Z/25 + Z/7 + Z/11 + Z/13 + Z/31 + Z/61). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k119 :
+    (∃ f : ZMod 16 × ZMod 9 × ZMod 25 × ZMod 7 × ZMod 11 × ZMod 13 × ZMod 31 × ZMod 61 →+ StableStem 119, Function.Injective f) ∧ (∃ f : StableStem 119 →+ ZMod 16 × ZMod 9 × ZMod 25 × ZMod 7 × ZMod 11 × ZMod 13 × ZMod 31 × ZMod 61, Function.Surjective f) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k119
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k120  sha256:5550f68d36128753
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k120`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k120 :
+    ∃ f : ZMod 2 →+ StableStem 120, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k120
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k121  sha256:233f16388812fe8b
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k121`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k121 :
+    ∃ f : ZMod 2 × ZMod 2 →+ StableStem 121, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k121
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k122  sha256:e2beabe0a01a3af3
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k122`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k122 :
+    ∃ f : ZMod 2 →+ StableStem 122, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k122
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k123  sha256:312d7bb340512369
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k123`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/3). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k123 :
+    ∃ f : ZMod 8 × ZMod 3 →+ StableStem 123, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k123
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k91  sha256:d4f671d64c5e5a45
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k91`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/3 + Z/47). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k91 :
+    ∃ f : ZMod 8 × ZMod 3 × ZMod 47 →+ StableStem 91, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k91
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k95  sha256:e5dbc8b90fb62676
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k95`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/64 + Z/9 + Z/5 + Z/7 + Z/13 + Z/17; surjects onto Z/64 + Z/9 + Z/5 + Z/7 + Z/13 + Z/17). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k95 :
+    (∃ f : ZMod 64 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 17 →+ StableStem 95, Function.Injective f) ∧ (∃ f : StableStem 95 →+ ZMod 64 × ZMod 9 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 17, Function.Surjective f) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k95
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k96  sha256:1503d2236a4ec853
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k96`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k96 :
+    ∃ f : ZMod 2 →+ StableStem 96, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k96
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k97  sha256:0b771be283e36eb4
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k97`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/2)^2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k97 :
+    ∃ f : ZMod 2 × ZMod 2 →+ StableStem 97, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k97
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k98  sha256:51b8c7e9d40e5477
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k98`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k98 :
+    ∃ f : ZMod 2 →+ StableStem 98, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k98
+
+-- ATLAS-STUB-BEGIN: adams_image_of_j_stems_91_124.k99  sha256:8ff920ece18f7ed6
+/-- Atlas table cell `adams_image_of_j_stems_91_124.k99`: Image of J in the stems 91 to 124 (Adams).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/3 + Z/11). See https://spheres.konradvoelkel.com/classical-stable/t/adams_image_of_j_stems_91_124/ -/
+theorem adams_image_of_j_stems_91_124.k99 :
+    ∃ f : ZMod 8 × ZMod 3 × ZMod 11 →+ StableStem 99, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_stems_91_124.k99
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k100  sha256:4afabdd36dc3671c
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k100`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k100 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 100) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k100
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k102  sha256:310cd9888a04d3d6
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k102`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k102 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 102) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k102
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k104  sha256:1e9aca09368d0362
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k104`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains (Z/2)^2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k104 :
+    ∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 104) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k104
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k106  sha256:9840081a41b47edf
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k106`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k106 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 106) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k106
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k108  sha256:547d4132eb3b6387
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k108`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k108 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 108) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k108
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k110  sha256:9b8469287244fcad
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k110`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k110 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 110) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k110
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k114  sha256:9fe97354725c5da9
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k114`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k114 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 114) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k114
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k116  sha256:2f10bf22c4765090
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k116`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k116 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 116) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k116
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k118  sha256:1a700cbaef989780
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k118`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k118 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 118) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k118
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k120  sha256:34aafe0b976a6253
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k120`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains (Z/2)^2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k120 :
+    ∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 120) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k120
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k122  sha256:b1f26842f8a8cbd7
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k122`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k122 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 122) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k122
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k96  sha256:535d1bff1b2f953b
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k96`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains (Z/2)^2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k96 :
+    ∃ f : ZMod 2 × ZMod 2 →+ TensorProduct ℤ (StableStem 96) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k96
+
+-- ATLAS-STUB-BEGIN: bhhm_coker_j_two_primary_stems_96_122.k98  sha256:26bcc6111ddab455
+/-- Atlas table cell `bhhm_coker_j_two_primary_stems_96_122.k98`: 2-primary cokernel of J in the even stems 96 to 122 (Behrens–Hill–Hopkins–Mahowald).
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/bhhm_coker_j_two_primary_stems_96_122/ -/
+theorem bhhm_coker_j_two_primary_stems_96_122.k98 :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 98) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: bhhm_coker_j_two_primary_stems_96_122.k98
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k46  sha256:2d9f4a45c1e2ccc3
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k46`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k46 :
+    Nonempty (TensorProduct ℤ (StableStem 46) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k46
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k47  sha256:0ea6be10c2f750f7
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k47`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/32 + Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k47 :
+    Nonempty (TensorProduct ℤ (StableStem 47) ℤ_[2] ≃+ ZMod 32 × ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k47
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k48  sha256:32c2751e984d9452
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k48`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k48 :
+    Nonempty (TensorProduct ℤ (StableStem 48) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k48
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k49  sha256:35db38c248724bb4
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k49`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k49 :
+    Nonempty (TensorProduct ℤ (StableStem 49) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k49
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k50  sha256:c84274459fc124b1
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k50`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k50 :
+    Nonempty (TensorProduct ℤ (StableStem 50) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k50
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k52  sha256:cb22f18d667f96a9
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k52`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k52 :
+    Nonempty (TensorProduct ℤ (StableStem 52) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k52
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k53  sha256:45d59a0fd9e1cb83
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k53`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k53 :
+    Nonempty (TensorProduct ℤ (StableStem 53) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k53
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k58  sha256:e6e857b2f65c20c3
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k58`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k58 :
+    Nonempty (TensorProduct ℤ (StableStem 58) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k58
+
+-- ATLAS-STUB-BEGIN: kochman_stable_stems_46_59_two_primary.k59  sha256:40f3896cf2cdc631
+/-- Atlas table cell `kochman_stable_stems_46_59_two_primary.k59`: 2-primary stable stems 46 to 59, after Kochman.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/kochman_stable_stems_46_59_two_primary/ -/
+theorem kochman_stable_stems_46_59_two_primary.k59 :
+    Nonempty (TensorProduct ℤ (StableStem 59) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: kochman_stable_stems_46_59_two_primary.k59
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k100  sha256:c2417e52e5abbb73
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k100`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k100 :
+    Nonempty (TensorProduct ℤ (StableStem 100) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k100
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k101  sha256:e20e78ef523cfe6c
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k101`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k101 :
+    Nonempty (TensorProduct ℤ (StableStem 101) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k101
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k102  sha256:e7dede2d1a9888e5
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k102`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k102 :
+    Nonempty (TensorProduct ℤ (StableStem 102) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k102
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k103  sha256:fc9236839b655f83
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k103`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k103 :
+    Nonempty (TensorProduct ℤ (StableStem 103) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k103
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k104  sha256:e350b4f95001aa88
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k104`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k104 :
+    Nonempty (TensorProduct ℤ (StableStem 104) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k104
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k105  sha256:7b7f444124863981
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k105`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k105 :
+    Nonempty (TensorProduct ℤ (StableStem 105) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k105
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k106  sha256:b65006a18b3a70d5
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k106`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k106 :
+    Nonempty (TensorProduct ℤ (StableStem 106) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k106
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k107  sha256:155d46d9d9a853d4
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k107`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k107 :
+    Nonempty (TensorProduct ℤ (StableStem 107) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k107
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k108  sha256:80f753139a10a0de
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k108`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k108 :
+    Nonempty (TensorProduct ℤ (StableStem 108) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k108
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k109  sha256:b26d25d2629741a5
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k109`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k109 :
+    Nonempty (TensorProduct ℤ (StableStem 109) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k109
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k110  sha256:3d6a8145ebfd6121
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k110`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k110 :
+    Nonempty (TensorProduct ℤ (StableStem 110) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k110
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k111  sha256:43df3ed845e7ff57
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k111`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k111 :
+    Nonempty (TensorProduct ℤ (StableStem 111) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k111
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k112  sha256:8c0d5f8763c3d15f
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k112`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k112 :
+    Nonempty (TensorProduct ℤ (StableStem 112) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k112
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k113  sha256:978d128b1de70e73
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k113`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k113 :
+    Nonempty (TensorProduct ℤ (StableStem 113) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k113
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k114  sha256:b5c8a56e6cfcca53
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k114`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k114 :
+    Nonempty (TensorProduct ℤ (StableStem 114) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k114
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k115  sha256:014904c2ec684f8a
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k115`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k115 :
+    Nonempty (TensorProduct ℤ (StableStem 115) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k115
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k117  sha256:5e919d4e831f7b60
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k117`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k117 :
+    Nonempty (TensorProduct ℤ (StableStem 117) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k117
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k118  sha256:5da6cbb46f61b91a
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k118`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k118 :
+    Nonempty (TensorProduct ℤ (StableStem 118) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k118
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k119  sha256:fcee105fda07b38b
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k119`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/25; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k119 :
+    Nonempty (TensorProduct ℤ (StableStem 119) ℤ_[5] ≃+ ZMod 25) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k119
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k120  sha256:834e3ca78eb97b8b
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k120`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k120 :
+    Nonempty (TensorProduct ℤ (StableStem 120) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k120
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k121  sha256:c3ac3a26a5423c78
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k121`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k121 :
+    Nonempty (TensorProduct ℤ (StableStem 121) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k121
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k122  sha256:293c3ae09786de0a
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k122`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k122 :
+    Nonempty (TensorProduct ℤ (StableStem 122) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k122
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k123  sha256:8b2c27e432f77e99
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k123`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k123 :
+    Nonempty (TensorProduct ℤ (StableStem 123) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k123
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k124  sha256:6964294b80f6a9ca
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k124`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k124 :
+    Nonempty (TensorProduct ℤ (StableStem 124) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k124
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k125  sha256:b027a3c60e88323f
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k125`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k125 :
+    Nonempty (TensorProduct ℤ (StableStem 125) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k125
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k126  sha256:ca4882b6b4782b77
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k126`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k126 :
+    Nonempty (TensorProduct ℤ (StableStem 126) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k126
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k91  sha256:2c5ad7d5ead3a9b8
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k91`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k91 :
+    Nonempty (TensorProduct ℤ (StableStem 91) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k91
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k92  sha256:a4d08657a2db1791
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k92`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k92 :
+    Nonempty (TensorProduct ℤ (StableStem 92) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k92
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k93  sha256:6446a10c5ea1f210
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k93`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k93 :
+    Nonempty (TensorProduct ℤ (StableStem 93) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k93
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k94  sha256:ec41dbb2b8842840
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k94`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k94 :
+    Nonempty (TensorProduct ℤ (StableStem 94) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k94
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k95  sha256:0d825690032f7987
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k95`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/5; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k95 :
+    Nonempty (TensorProduct ℤ (StableStem 95) ℤ_[5] ≃+ ZMod 5) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k95
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k96  sha256:5e4dff66f632f812
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k96`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k96 :
+    Nonempty (TensorProduct ℤ (StableStem 96) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k96
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k97  sha256:dbbcc795d0bf1a0c
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k97`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k97 :
+    Nonempty (TensorProduct ℤ (StableStem 97) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k97
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k98  sha256:4ee80900f9b47574
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k98`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k98 :
+    Nonempty (TensorProduct ℤ (StableStem 98) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k98
+
+-- ATLAS-STUB-BEGIN: ravenel_five_primary_stems_91_126.k99  sha256:7debe004e74e2aaf
+/-- Atlas table cell `ravenel_five_primary_stems_91_126.k99`: 5-primary stable stems 91 to 126, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 5: the cell is G ⊗ ℤ_[5]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_five_primary_stems_91_126/ -/
+theorem ravenel_five_primary_stems_91_126.k99 :
+    Nonempty (TensorProduct ℤ (StableStem 99) ℤ_[5] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_five_primary_stems_91_126.k99
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k34  sha256:2002b35e457afd23
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k34`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k34 :
+    Nonempty (TensorProduct ℤ (StableStem 34) ℤ_[2] ≃+ ZMod 4 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k34
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k35  sha256:7a19840d69b11786
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k35`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2 + Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k35 :
+    Nonempty (TensorProduct ℤ (StableStem 35) ℤ_[2] ≃+ (ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k35
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k36  sha256:1ac282a3d61d8f49
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k36`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k36 :
+    Nonempty (TensorProduct ℤ (StableStem 36) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k36
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k37  sha256:0543d7b113c2e850
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k37`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k37 :
+    Nonempty (TensorProduct ℤ (StableStem 37) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k37
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k38  sha256:cab32e8b0f5aaa08
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k38`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k38 :
+    Nonempty (TensorProduct ℤ (StableStem 38) ℤ_[2] ≃+ ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k38
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k39  sha256:ff51df0672757155
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k39`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5 + Z/16; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k39 :
+    Nonempty (TensorProduct ℤ (StableStem 39) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 16) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k39
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k41  sha256:d997b50ba6e870f2
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k41`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k41 :
+    Nonempty (TensorProduct ℤ (StableStem 41) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k41
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k42  sha256:141befd172d686b1
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k42`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k42 :
+    Nonempty (TensorProduct ℤ (StableStem 42) ℤ_[2] ≃+ ZMod 8 × (ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k42
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k43  sha256:3abc68bb4e097b67
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k43`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k43 :
+    Nonempty (TensorProduct ℤ (StableStem 43) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k43
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k44  sha256:c2bff64d9c5ebc69
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k44`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k44 :
+    Nonempty (TensorProduct ℤ (StableStem 44) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k44
+
+-- ATLAS-STUB-BEGIN: ravenel_stable_stems_34_45_two_primary.k45  sha256:376c3a9ce1f32e08
+/-- Atlas table cell `ravenel_stable_stems_34_45_two_primary.k45`: 2-primary stable stems 34 to 45, after Ravenel.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + (Z/2)^3; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_stable_stems_34_45_two_primary/ -/
+theorem ravenel_stable_stems_34_45_two_primary.k45 :
+    Nonempty (TensorProduct ℤ (StableStem 45) ℤ_[2] ≃+ ZMod 16 × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_stable_stems_34_45_two_primary.k45
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k100  sha256:16d41564f3f15ae4
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k100`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k100 :
+    Nonempty (TensorProduct ℤ (StableStem 100) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k100
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k102  sha256:f5aff41485833a39
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k102`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k102 :
+    Nonempty (TensorProduct ℤ (StableStem 102) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k102
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k103  sha256:afa98532c2e72282
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k103`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k103 :
+    Nonempty (TensorProduct ℤ (StableStem 103) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k103
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k104  sha256:8e2eace74d126ce6
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k104`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k104 :
+    Nonempty (TensorProduct ℤ (StableStem 104) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k104
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k105  sha256:a3503d90c748b836
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k105`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k105 :
+    Nonempty (TensorProduct ℤ (StableStem 105) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k105
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k106  sha256:4d34c830afce5f03
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k106`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k106 :
+    Nonempty (TensorProduct ℤ (StableStem 106) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k106
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k91  sha256:c061fddc17968bfd
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k91`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k91 :
+    Nonempty (TensorProduct ℤ (StableStem 91) ℤ_[3] ≃+ ZMod 3 × ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k91
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k92  sha256:4260280360924f20
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k92`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k92 :
+    Nonempty (TensorProduct ℤ (StableStem 92) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k92
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k93  sha256:413e25b8d01fbea8
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k93`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k93 :
+    Nonempty (TensorProduct ℤ (StableStem 93) ℤ_[3] ≃+ ZMod 9) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k93
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k94  sha256:84679fcde2c3b1da
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k94`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k94 :
+    Nonempty (TensorProduct ℤ (StableStem 94) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k94
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k95  sha256:e1ffb6671b2bcfdb
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k95`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9 + Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k95 :
+    Nonempty (TensorProduct ℤ (StableStem 95) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k95
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k96  sha256:558a1de79df02758
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k96`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k96 :
+    Nonempty (TensorProduct ℤ (StableStem 96) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k96
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k97  sha256:ecfe311930701379
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k97`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k97 :
+    Nonempty (TensorProduct ℤ (StableStem 97) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k97
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k98  sha256:1e39c7b6c55f542a
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k98`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k98 :
+    Nonempty (TensorProduct ℤ (StableStem 98) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k98
+
+-- ATLAS-STUB-BEGIN: ravenel_three_primary_stems_91_106.k99  sha256:481a1904ef51c921
+/-- Atlas table cell `ravenel_three_primary_stems_91_106.k99`: 3-primary stable stems 91 to 106, after Ravenel.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-stable/t/ravenel_three_primary_stems_91_106/ -/
+theorem ravenel_three_primary_stems_91_106.k99 :
+    Nonempty (TensorProduct ℤ (StableStem 99) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ravenel_three_primary_stems_91_106.k99
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k20  sha256:de722d14ba863020
+/-- Atlas table cell `stable_stems_20_32_two_primary.k20`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k20 :
+    Nonempty (TensorProduct ℤ (StableStem 20) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k20
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k21  sha256:7412a2a4b99d83f1
+/-- Atlas table cell `stable_stems_20_32_two_primary.k21`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k21 :
+    Nonempty (TensorProduct ℤ (StableStem 21) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k21
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k22  sha256:a6a97f787a40413e
+/-- Atlas table cell `stable_stems_20_32_two_primary.k22`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k22 :
+    Nonempty (TensorProduct ℤ (StableStem 22) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k22
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k23  sha256:cd535c356555d64d
+/-- Atlas table cell `stable_stems_20_32_two_primary.k23`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/16 + Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k23 :
+    Nonempty (TensorProduct ℤ (StableStem 23) ℤ_[2] ≃+ ZMod 16 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k23
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k24  sha256:7b3e77a5b4208a25
+/-- Atlas table cell `stable_stems_20_32_two_primary.k24`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k24 :
+    Nonempty (TensorProduct ℤ (StableStem 24) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k24
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k25  sha256:33e8ddb7e20ce792
+/-- Atlas table cell `stable_stems_20_32_two_primary.k25`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k25 :
+    Nonempty (TensorProduct ℤ (StableStem 25) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k25
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k26  sha256:9aeef2ea14ee4ff5
+/-- Atlas table cell `stable_stems_20_32_two_primary.k26`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k26 :
+    Nonempty (TensorProduct ℤ (StableStem 26) ℤ_[2] ≃+ ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k26
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k27  sha256:5a9ad66f21582404
+/-- Atlas table cell `stable_stems_20_32_two_primary.k27`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k27 :
+    Nonempty (TensorProduct ℤ (StableStem 27) ℤ_[2] ≃+ ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k27
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k28  sha256:2de83c3890106ffa
+/-- Atlas table cell `stable_stems_20_32_two_primary.k28`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k28 :
+    Nonempty (TensorProduct ℤ (StableStem 28) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k28
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k29  sha256:64a498e376df686f
+/-- Atlas table cell `stable_stems_20_32_two_primary.k29`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k29 :
+    Nonempty (TensorProduct ℤ (StableStem 29) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k29
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k31  sha256:8dda92247423be55
+/-- Atlas table cell `stable_stems_20_32_two_primary.k31`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2 + Z/2 + Z/64; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k31 :
+    Nonempty (TensorProduct ℤ (StableStem 31) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 64) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k31
+
+-- ATLAS-STUB-BEGIN: stable_stems_20_32_two_primary.k32  sha256:23c2e14291e3046b
+/-- Atlas table cell `stable_stems_20_32_two_primary.k32`: 2-primary stable stems 20 to 32, after the Toda school.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^4; completed at 2: the cell is G ⊗ ℤ_[2]. See https://spheres.konradvoelkel.com/classical-stable/t/stable_stems_20_32_two_primary/ -/
+theorem stable_stems_20_32_two_primary.k32 :
+    Nonempty (TensorProduct ℤ (StableStem 32) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: stable_stems_20_32_two_primary.k32
+
 end AtlasOfSpheres.ClassicalStable

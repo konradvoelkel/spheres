@@ -237,12 +237,33 @@ def test_bad_exponent_rule(
     assert code in validate_codes(d)
 
 
-def test_exponent_rule_has_no_lean_statement() -> None:
+def test_exponent_rule_in_lean() -> None:
+    # p^e kills the p-primary torsion of every cell of the region (2026-12-07)
     d = minimal()
     d["rules"].append(exponent_rule())
     dom = domain.build(d)
     assert dom.rules["selick"].exponent is not None
-    _, skipped = L.inventory(dom, d)
+    blocks, _ = L.inventory(dom, d)
+    (b,) = [x for x in blocks if x.item == "selick"]
+    assert b.statement == (
+        "∀ p : ℕ, p.Prime → p ≠ 2 → ∀ x : Additive (SpherePi n.toNat i.toNat), "
+        "(∃ m : ℕ, p ^ m • x = 0) → p ^ 1 • x = 0"
+    )
+    assert "(h : n = 3 ∧ i > 3)" in b.binders
+    # a named prime and a power in the coordinates
+    d = minimal()
+    d["rules"].append(exponent_rule(exponent={"prime": 3, "power": "n - 2"}))
+    blocks, _ = L.inventory(domain.build(d), d)
+    (b,) = [x for x in blocks if x.item == "selick"]
+    assert b.statement.endswith(
+        "(∃ m : ℕ, 3 ^ m • x = 0) → 3 ^ Int.toNat (n - 2) • x = 0"
+    )
+    # an unnamed bound has no statement
+    d = minimal()
+    d["rules"].append(
+        exponent_rule(exponent={"bound": "unnamed", "depends_on": ["n"]})
+    )
+    _, skipped = L.inventory(domain.build(d), d)
     (s,) = [x for x in skipped if x.item == "selick"]
     assert s.category == "exponent"
 

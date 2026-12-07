@@ -77,4 +77,290 @@ theorem classical_stable_pi_83_bix :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_83_bix
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_110_three_primary_beta_9_8  sha256:7687535ee2ec3868
+/-- Atlas `classical_stable_pi_110_three_primary_beta_9_8`: The 3-primary 110-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_110_three_primary_beta_9_8/ -/
+theorem classical_stable_pi_110_three_primary_beta_9_8 :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 110) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_110_three_primary_beta_9_8
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_112_three_primary_coker_j  sha256:ea3e2acf9bb7c8ee
+/-- Atlas `classical_stable_pi_112_three_primary_coker_j`: The 3-primary 112-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_112_three_primary_coker_j/ -/
+theorem classical_stable_pi_112_three_primary_coker_j :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 112) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_112_three_primary_coker_j
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_114_three_primary_beta_9_7  sha256:a64aafd0502ef691
+/-- Atlas `classical_stable_pi_114_three_primary_beta_9_7`: The 3-primary 114-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_114_three_primary_beta_9_7/ -/
+theorem classical_stable_pi_114_three_primary_beta_9_7 :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 114) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_114_three_primary_beta_9_7
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_118_three_primary_beta_9_6  sha256:00ee6ebac570b627
+/-- Atlas `classical_stable_pi_118_three_primary_beta_9_6`: The 3-primary 118-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_118_three_primary_beta_9_6/ -/
+theorem classical_stable_pi_118_three_primary_beta_9_6 :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 118) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_118_three_primary_beta_9_6
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_122_three_primary_beta_9_5  sha256:3a85f32fa7417d9e
+/-- Atlas `classical_stable_pi_122_three_primary_beta_9_5`: The 3-primary 122-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_122_three_primary_beta_9_5/ -/
+theorem classical_stable_pi_122_three_primary_beta_9_5 :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 122) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_122_three_primary_beta_9_5
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_126_three_primary_beta_9_4  sha256:16c79a7ceb34d02e
+/-- Atlas `classical_stable_pi_126_three_primary_beta_9_4`: The 3-primary 126-stem is nonzero.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3); completed at 3: the cell is G ⊗ ℤ_[3].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_three_primary_beta_9_4/ -/
+theorem classical_stable_pi_126_three_primary_beta_9_4 :
+    ∃ f : ZMod 3 →+ TensorProduct ℤ (StableStem 126) ℤ_[3], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_126_three_primary_beta_9_4
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_126_two_primary_coker_j_kervaire_zero  sha256:fdd7743856e4302a
+/-- Atlas `classical_stable_pi_126_two_primary_coker_j_kervaire_zero`: The 126-stem has a class of Kervaire invariant 0 outside the image of J.
+Status open_unknown; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: ? (contains Z/2); completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_126_two_primary_coker_j_kervaire_zero/ -/
+theorem classical_stable_pi_126_two_primary_coker_j_kervaire_zero :
+    ∃ f : ZMod 2 →+ TensorProduct ℤ (StableStem 126) ℤ_[2], Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_126_two_primary_coker_j_kervaire_zero
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_30_two_primary  sha256:d730756d9bf37746
+/-- Atlas `classical_stable_pi_30_two_primary`: The 30-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_30_two_primary/ -/
+theorem classical_stable_pi_30_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 30) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_30_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_33_two_primary  sha256:6b74609014a3c260
+/-- Atlas `classical_stable_pi_33_two_primary`: The 33-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^5; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_33_two_primary/ -/
+theorem classical_stable_pi_33_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 33) ℤ_[2] ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_33_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_51  sha256:2e2cffe372553220
+/-- Atlas `classical_stable_pi_51`: The 51-stem (odd part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/8 + Z/8 + Z/2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_51/ -/
+theorem classical_stable_pi_51 :
+    ∃ f : ZMod 8 × ZMod 8 × ZMod 2 →+ StableStem 51, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_51
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_51_two_primary  sha256:1117b021f8e41075
+/-- Atlas `classical_stable_pi_51_two_primary`: The 51-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/8 + Z/8 + Z/2; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_51_two_primary/ -/
+theorem classical_stable_pi_51_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 51) ℤ_[2] ≃+ ZMod 8 × ZMod 8 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_51_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_56_two_primary  sha256:df80e96a10e0c148
+/-- Atlas `classical_stable_pi_56_two_primary`: The 56-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/2; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_56_two_primary/ -/
+theorem classical_stable_pi_56_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 56) ℤ_[2] ≃+ ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_56_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_60  sha256:b7d7bdb8c2c67575
+/-- Atlas `classical_stable_pi_60`: The 60-stem (odd part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/4).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_60/ -/
+theorem classical_stable_pi_60 :
+    ∃ f : ZMod 4 →+ StableStem 60, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_60
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_60_two_primary  sha256:af2f304604b40d89
+/-- Atlas `classical_stable_pi_60_two_primary`: The 60-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: Z/4; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_60_two_primary/ -/
+theorem classical_stable_pi_60_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 60) ℤ_[2] ≃+ ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_60_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_61_two_primary  sha256:4b620d8092d6bbae
+/-- Atlas `classical_stable_pi_61_two_primary`: The 61-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: 0; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_61_two_primary/ -/
+theorem classical_stable_pi_61_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 61) ℤ_[2] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_61_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_62_theta5  sha256:522058f47d1ea730
+/-- Atlas `classical_stable_pi_62_theta5`: The 62-stem contains a Kervaire class of order 2.
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_62_theta5/ -/
+theorem classical_stable_pi_62_theta5 :
+    ∃ f : ZMod 2 →+ StableStem 62, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_62_theta5
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_71_iwx  sha256:4bfdfd97846de6ba
+/-- Atlas `classical_stable_pi_71_iwx`: The 71-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_71_iwx/ -/
+theorem classical_stable_pi_71_iwx :
+    ∃ f : ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37 →+ StableStem 71, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_71_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_82_iwx  sha256:d8506eb55327610b
+/-- Atlas `classical_stable_pi_82_iwx`: The 82-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3 + Z/7 + Z/2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_82_iwx/ -/
+theorem classical_stable_pi_82_iwx :
+    ∃ f : ZMod 3 × ZMod 7 × ZMod 2 →+ StableStem 82, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_82_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_82_two_primary  sha256:27f65edc10f3a603
+/-- Atlas `classical_stable_pi_82_two_primary`: The 82-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^6 + Z/8; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_82_two_primary/ -/
+theorem classical_stable_pi_82_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 82) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_82_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_83_iwx  sha256:6629c6372bf10d99
+/-- Atlas `classical_stable_pi_83_iwx`: The 83-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/5 + Z/8 + Z/9 + Z/49 + Z/43).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_83_iwx/ -/
+theorem classical_stable_pi_83_iwx :
+    ∃ f : ZMod 5 × ZMod 8 × ZMod 9 × ZMod 49 × ZMod 43 →+ StableStem 83, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_83_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_83_two_primary  sha256:3de6061a3ebbc1ba
+/-- Atlas `classical_stable_pi_83_two_primary`: The 83-stem at the prime 2.
+Status proved; verification citation_checked; base 2-primary part (2-completed) (requires: none).
+Value: (Z/2)^3 + (Z/8)^2; completed at 2: the cell is G ⊗ ℤ_[2].
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_83_two_primary/ -/
+theorem classical_stable_pi_83_two_primary :
+    Nonempty (TensorProduct ℤ (StableStem 83) ℤ_[2] ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 8 × ZMod 8)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_83_two_primary
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_84_iwx  sha256:78759d4668fa7be2
+/-- Atlas `classical_stable_pi_84_iwx`: The 84-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/3)^2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_84_iwx/ -/
+theorem classical_stable_pi_84_iwx :
+    ∃ f : ZMod 3 × ZMod 3 →+ StableStem 84, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_84_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_85_iwx  sha256:98733d8aef78ab4a
+/-- Atlas `classical_stable_pi_85_iwx`: The 85-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains (Z/3)^2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_85_iwx/ -/
+theorem classical_stable_pi_85_iwx :
+    ∃ f : ZMod 3 × ZMod 3 →+ StableStem 85, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_85_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_86_iwx  sha256:0db50e7472348eae
+/-- Atlas `classical_stable_pi_86_iwx`: The 86-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3 + Z/5).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_86_iwx/ -/
+theorem classical_stable_pi_86_iwx :
+    ∃ f : ZMod 3 × ZMod 5 →+ StableStem 86, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_86_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_87_iwx  sha256:5857b601d7f9a8a8
+/-- Atlas `classical_stable_pi_87_iwx`: The 87-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/16 + Z/3 + Z/5 + Z/23).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_87_iwx/ -/
+theorem classical_stable_pi_87_iwx :
+    ∃ f : ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23 →+ StableStem 87, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_87_iwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_90_iwx  sha256:d558e803eff40f5b
+/-- Atlas `classical_stable_pi_90_iwx`: The 90-stem (2-primary part not determined).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3 + Z/2).
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_90_iwx/ -/
+theorem classical_stable_pi_90_iwx :
+    ∃ f : ZMod 3 × ZMod 2 →+ StableStem 90, Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_90_iwx
+
 end AtlasOfSpheres.ClassicalStable
