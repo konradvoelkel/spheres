@@ -3527,6 +3527,13 @@ references:
     venue: Annals of Mathematics (2)
     volume: '104'
     note: Not read; cited as Kolderup–Röndigs–Østvær and Blumberg–Mandell cite it.
+  - id: BelmontShimomura2022
+    type: preprint
+    authors: [Eva Belmont, Katsumi Shimomura]
+    title: Beta families arising from a $v_2^9$ self map on $S/(3,v_1^8)$
+    year: 2022
+    arxiv: '2109.01059'
+    note: Read as arXiv v2 (1 Nov 2022), pp. 1–2.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -15053,6 +15060,42 @@ entries:
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_110_three_primary_beta_9_8
+    atlas: classical_stable
+    title: The 3-primary 110-stem is nonzero
+    source: {k: 110}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'contains the class β_{9/8}'
+    statement: >-
+      **3-primary component only (completed at 3).** The 3-primary stem 110 contains the nonzero class
+      $\beta_{9/8}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined.
+    sketch: >-
+      Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
+      $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of arXiv v2, pp. 1–2. The stem $16i-4j-2=142-4j$ of $\beta_{9/j}$ at $p=3$ and the
+        step from a permanent cycle in filtration 2 to a nonzero homotopy class (at $p=3$ the differentials $d_r$
+        have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
+        (v4, pp. 44–45) list no 3-primary element in this stem.
+    lean: {status: none}
+    added: '2026-12-07'
+    localization: {kind: completion, at: 3}
   - id: classical_stable_pi_112_three_primary_coker_j
     atlas: classical_stable
     title: The 3-primary 112-stem is nonzero
@@ -15089,6 +15132,114 @@ entries:
         atlas's step; the open status is the atlas's. The atlas's 3-primary Ravenel table stops at stem 106.
     lean: {status: none}
     added: '2026-12-05'
+    localization: {kind: completion, at: 3}
+  - id: classical_stable_pi_114_three_primary_beta_9_7
+    atlas: classical_stable
+    title: The 3-primary 114-stem is nonzero
+    source: {k: 114}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'contains the class β_{9/7}'
+    statement: >-
+      **3-primary component only (completed at 3).** The 3-primary stem 114 contains the nonzero class
+      $\beta_{9/7}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined.
+    sketch: >-
+      Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
+      $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of arXiv v2, pp. 1–2. The stem $16i-4j-2=142-4j$ of $\beta_{9/j}$ at $p=3$ and the
+        step from a permanent cycle in filtration 2 to a nonzero homotopy class (at $p=3$ the differentials $d_r$
+        have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
+        (v4, pp. 44–45) list no 3-primary element in this stem.
+    lean: {status: none}
+    added: '2026-12-07'
+    localization: {kind: completion, at: 3}
+  - id: classical_stable_pi_118_three_primary_beta_9_6
+    atlas: classical_stable
+    title: The 3-primary 118-stem is nonzero
+    source: {k: 118}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'contains the class β_{9/6}'
+    statement: >-
+      **3-primary component only (completed at 3).** The 3-primary stem 118 contains the nonzero class
+      $\beta_{9/6}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined.
+    sketch: >-
+      Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
+      $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of arXiv v2, pp. 1–2. The stem $16i-4j-2=142-4j$ of $\beta_{9/j}$ at $p=3$ and the
+        step from a permanent cycle in filtration 2 to a nonzero homotopy class (at $p=3$ the differentials $d_r$
+        have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
+        (v4, pp. 44–45) list no 3-primary element in this stem.
+    lean: {status: none}
+    added: '2026-12-07'
+    localization: {kind: completion, at: 3}
+  - id: classical_stable_pi_122_three_primary_beta_9_5
+    atlas: classical_stable
+    title: The 3-primary 122-stem is nonzero
+    source: {k: 122}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'contains the class β_{9/5}'
+    statement: >-
+      **3-primary component only (completed at 3).** The 3-primary stem 122 contains the nonzero class
+      $\beta_{9/5}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined.
+    sketch: >-
+      Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
+      $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of arXiv v2, pp. 1–2. The stem $16i-4j-2=142-4j$ of $\beta_{9/j}$ at $p=3$ and the
+        step from a permanent cycle in filtration 2 to a nonzero homotopy class (at $p=3$ the differentials $d_r$
+        have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
+        (v4, pp. 44–45) list no 3-primary element in this stem.
+    lean: {status: none}
+    added: '2026-12-07'
     localization: {kind: completion, at: 3}
   - id: classical_stable_pi_125_nonzero
     atlas: classical_stable
@@ -15155,6 +15306,42 @@ entries:
       note: 'that θ_6 is nonzero follows from its detection by the nonzero permanent cycle h_6²; the open status of the group is the atlas''s'
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_126_three_primary_beta_9_4
+    atlas: classical_stable
+    title: The 3-primary 126-stem is nonzero
+    source: {k: 126}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'contains the class β_{9/4}'
+    statement: >-
+      **3-primary component only (completed at 3).** The 3-primary stem 126 contains the nonzero class
+      $\beta_{9/4}$, a permanent cycle of Adams–Novikov filtration 2. The group is not determined.
+    sketch: >-
+      Belmont–Shimomura construct a $v_2^9$ self map on the generalized Moore spectrum $S/(3,v_1^8)$; the families
+      $\beta_{9t+9/j}$ built with it are permanent cycles, and $t=0$ gives $\beta_{9/j}$.
+    techniques: []
+    citations:
+      - {ref: BelmontShimomura2022, locator: 'Theorem 5.1 (v2, p. 2) and (1.1) (p. 1)', note: 'β_{9t+9/j}, j ≤ 8, are permanent cycles; t = 0 gives β_{9/j}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of arXiv v2, pp. 1–2. The stem $16i-4j-2=142-4j$ of $\beta_{9/j}$ at $p=3$ and the
+        step from a permanent cycle in filtration 2 to a nonzero homotopy class (at $p=3$ the differentials $d_r$
+        have $r\ge5$, so nothing hits filtration 2) are the atlas's. The tables of Behrens–Hill–Hopkins–Mahowald
+        (v4, pp. 44–45) list no 3-primary element in this stem.
+    lean: {status: none}
+    added: '2026-12-07'
+    localization: {kind: completion, at: 3}
   - id: classical_stable_pi_126_two_primary_coker_j_kervaire_zero
     atlas: classical_stable
     title: The 126-stem has a class of Kervaire invariant 0 outside the image of J

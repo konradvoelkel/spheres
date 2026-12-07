@@ -8,6 +8,13 @@
   (`stableStem_subsingleton_of_neg`); `classical_stable_vanishing` is proved with it. The stabilization
   `stabClassical` is the colimit inclusion for $i<n$ too, no longer `0` by definition. 31 statements are proved.
 
+## 2026-12-07 — Five 3-primary stable stems beyond Ravenel's table: 110, 114, 118, 122, 126
+
+- New entries `classical_stable_pi_{110,114,118,122,126}_three_primary_beta_9_{8,7,6,5,4}` (Konrad's word): Belmont–Shimomura's
+  Theorem 5.1 makes $\beta_{9/j}$, $j=4,\dots,8$, permanent cycles in Adams–Novikov filtration 2, so each of these
+  3-primary stems contains a $\mathbb{Z}/3$; the groups stay open. New reference `BelmontShimomura2022`. The tables of
+  Behrens–Hill–Hopkins–Mahowald, source of the 112 entry, list nothing at $p=3$ in these stems.
+
 ## 2026-12-07 — The atlas as a benchmark for autoformalization (proposal, nothing built)
 
 - Max Völkel's idea, brought by Konrad: the atlas also as a benchmark for language models that write Lean proofs.

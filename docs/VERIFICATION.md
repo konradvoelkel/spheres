@@ -3397,3 +3397,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   tower and spectral sequence pi_k M_n S => pi_k S_(p), pi_*S_E(1) the image of J, the beta family H^0(M_0^2), SY95
   corrected; at p = 2 the alpha family in pi_*S maps non-trivially to pi_*S_K(2) | beyond_k2_local_sphere (new; Konrad's
   request, relayed 2026-12-07)
+- 2026-12-07 | BelmontShimomura2022 (arXiv 2109.01059v2, the literature cache's PDF); BehrensHillHopkinsMahowald2020
+  (arXiv 1708.06854v4) | Belmont–Shimomura p. 1 ((1.1)) and p. 2 (Theorem 5.1), 110 dpi; BHHM Tables 1 and 2 (pp. 44–45),
+  120 dpi | at p = 3, beta_{9t+9/j} for j = 1..8 are permanent cycles in the ANSS; (1.1): the beta_{9/j}, j <= 8, survive
+  and have order 3; BHHM list no 3-primary element at 110, 114, 118, 122, 126 (the 0 at 110/118/126 is the p = 5 column);
+  stem 142 - 4j and filtration 2 the atlas's | classical_stable_pi_{110,114,118,122,126}_three_primary_beta_9_{8,7,6,5,4}
+  (new; Konrad's word, 2026-12-07)
