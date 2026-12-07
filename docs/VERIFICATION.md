@@ -3636,3 +3636,19 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   v_2^32-periodic", "4κ̄ = ν²κ is v_2^32-periodic" | family hm_kappa_bar_192_periodic
 - 2026-12-07 | HopkinsMahowald1998, same | title page, p. 1, 90 dpi | "A preliminary report", "Date: July 20, 1998";
   EO_2 = E_2^{hG}, G of order 24, for the supersingular curve over F_4 | reference HopkinsMahowald1998
+- 2026-12-07 | Segal1971, scan of Actes du Congrès international des mathématiciens (Nice 1970), Tome 2 (the literature
+  cache's `library-cuts/ranicki-segal-1971-equivariant-stable-homotopy-theory-ocr.pdf`, sha256 6b654fd7208fb07c; two
+  printed pages per PDF page, PDF p. 1 right = p. 59) | title, Proposition 1, Definition 1, p. 59, 170 dpi | "Actes, Congrès
+  intern. Math., 1970. Tome 2. p. 59 à 63"; [S^{V⊕W}; S^W]_G for large W is the cobordism set of compact V-framed
+  G-manifolds | reference Segal1971
+- 2026-12-07 | Segal1971, same | Corollary after Proposition 1 and the diagram after it, p. 60, 170 dpi | "For large W,
+  [S^W; S^W]_G ≅ A(G) as rings"; A(G) free abelian on the conjugacy classes of subgroups of finite index; the class of a
+  map is determined by the degrees of its restrictions to the fixed-point sets | table araki_iriye_low_stems, cell (0,0);
+  note segal_c2_weight_zero_splitting
+- 2026-12-07 | Segal1971, same | Proposition 2 and its proof, p. 60, 170 dpi | V = R^n with trivial action:
+  [S^{V⊕W}; S^W]_G ≅ ⊕_H π^S_n(BW_H), H over conjugacy classes, W_H = N_H/H; a V-framed manifold is ⊔ (G/H) ×_{W_H} M_H
+  with M_H free | note segal_c2_weight_zero_splitting
+- 2026-12-07 | Segal1971, same | Propositions 3–5 and the Corollary, p. 61, 170 dpi | Prop. 4: G acting trivially on X,
+  ω^n_G(X) ≅ ⊕_H {X; S^nBW_H^+}, BW_H^+ with a disjoint base point; Prop. 5: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H},
+  α_H = dim V^H − dim W^H; {S^V; S^W}_G finitely generated; Corollary: "finite unless dim V^H = dim W^H for some subgroup H
+  of G" | family segal_rational_c2_finite, note segal_c2_weight_zero_splitting

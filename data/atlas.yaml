@@ -3810,6 +3810,20 @@ references:
       the supersingular curve over $\mathbb{F}_4$; Section 11 constructs $v_2^{32}$-periodic families in the 2-primary stable
       stems from classes detected in $EO_2$, period 192. A version appears in the book Topological modular forms (AMS
       Mathematical Surveys and Monographs 201, 2014), not read or compared.
+  - id: Segal1971
+    type: incollection
+    authors: [Graeme B. Segal]
+    title: Equivariant stable homotopy theory
+    year: 1971
+    venue: 'Actes du Congrès international des mathématiciens (Nice, 1970), Tome 2, Gauthier-Villars'
+    pages: 59–63
+    note: >-
+      An ICM address with sketched proofs; read on the page images of a scan of the printed pages (local library copy),
+      pp. 59–61. For a finite group $G$: stable $G$-maps of representation spheres as framed $G$-bordism (Proposition 1),
+      the degree in the Burnside ring (Corollary, p. 60), the splitting of the trivial-representation stems over
+      conjugacy classes of subgroups (Propositions 2 and 4), the rational groups (Proposition 5) and an equivariant
+      $J$-homomorphism. For $G=C_2$ and the atlas's $\pi^{C_2}_{s,w}$, the trivial representation $\mathbb{R}^n$ is
+      $(s,w)=(n,0)$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9231,6 +9245,38 @@ families:
         $\pi^s_{20}=\mathbb{Z}/24$ contains $\mathbb{Z}/8$) and the step from "order 8" to the bound "contains
         $\mathbb{Z}/8$" are the atlas's. The report sketches its proofs.
     added: '2026-12-07'
+  - id: segal_rational_c2_finite
+    atlas: c2_stable
+    title: 'Rationally, $\pi^{C_2}_{s,w}$ vanishes off the lines $s=0$ and $s=w$ (Segal)'
+    params: [s, w]
+    where: s != 0 and s != w
+    source: {s: s, w: w}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      **Rationalized.** $\pi^{C_2}_{s,w}\otimes\mathbb{Q}=0$ whenever $s\neq0$ and $s\neq w$: there the group is finite.
+      On the line $w=0$ this is also `heller_ormsby_rational_c2_integer_degrees`. For a finite
+      group $G$ Segal shows that the stable maps $\{S^V;S^W\}_G$ form a finitely generated group, finite unless
+      $\dim V^H=\dim W^H$ for some subgroup $H$. For $G=C_2$ the subgroup $e$ compares the underlying dimensions, which
+      differ by the stem $s$, and $C_2$ the fixed dimensions, which differ by $s-w$.
+    techniques: []
+    citations:
+      - {ref: Segal1971, locator: 'Corollary after Proposition 5 (p. 61)', note: '{S^V; S^W}_G is finite unless dim V^H = dim W^H for some subgroup H of G'}
+      - {ref: Segal1971, locator: 'Proposition 5 and the sentence before the Corollary (p. 61)', note: 'ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page image of the scan, p. 61 (170 dpi). The translation is the atlas's: $\pi^{C_2}_{s,w}$ is
+        $\{S^{a+b\sigma};S^{c+d\sigma}\}_{C_2}$ with $(a+b)-(c+d)=s$ and $a-c=s-w$, so the condition of the Corollary is
+        $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\mathbb{Q}$ is $0$.
+    added: '2026-12-07'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -9651,7 +9697,9 @@ tables:
         original. In Theorem 13.12 v) (p. 38) the printed summand $\pi^S_{n+6}$ is read as $\pi^S_{-8n+6}$ (erratum
         `araki_iriye_1982_theorem_13_12_v`); of this table only the cell $(6,8)$ depends on that reading. Iriye's
         Part II is not needed for these stems. Bredon's announcement (pp. 269–272) read on the page images
-        (2026-12-05): his $\pi_{n,n}$ is the atlas's $(n,n)$; the cells $(1,1)$ to $(6,6)$ agree with it.
+        (2026-12-05): his $\pi_{n,n}$ is the atlas's $(n,n)$; the cells $(1,1)$ to $(6,6)$ agree with it. Segal's
+        corollary on the Burnside ring (ICM 1970, p. 60) read on the page image on 2026-12-07 for the cell $(0,0)$; its
+        specialization to $C_2$ is the atlas's.
     added: '2026-12-04'
     cells:
       - source: {s: -2, w: -5}
@@ -9775,6 +9823,7 @@ tables:
         value: {latex: '\mathbb{Z}\oplus\pi^s_{0}', plain: 'Z + pi^s_0'}
         citations:
           - {ref: ArakiIriye1982, locator: 'Theorem 7.6 i) (p. 23)', role: original, note: '(p,q) = (0,0); A = Z·1 ⊕ Z·ρ, the Burnside ring'}
+          - {ref: Segal1971, locator: 'Corollary after Proposition 1 (p. 60)', role: original, note: 'for large W, [S^W; S^W]_G ≅ A(G) as rings, the Burnside ring, free abelian on the conjugacy classes of subgroups; for G = C_2: Z ⊕ Z on C_2/C_2 and C_2/e'}
       - source: {s: 1, w: 1}
         value: {latex: '\mathbb{Z}', plain: 'Z'}
         citations:
@@ -17003,6 +17052,40 @@ notes:
       note: >-
         The theorem read on the page image (p. 103). The passage to homotopy groups (an equivalence induces isomorphisms,
         so $\bar f_*$ is onto in positive degrees), and $B\Sigma_2=\mathbb{R}P^\infty$ are the atlas's.
+  - id: segal_c2_weight_zero_splitting
+    kind: interpretation
+    title: The weight-$0$ row of the $C_2$-stems splits over the subgroups of $C_2$
+    text: >-
+      For a finite group $G$ and a trivial representation $\mathbb{R}^n$, Segal identifies the stable $G$-maps
+      $[S^{\mathbb{R}^n\oplus W};S^W]_G$ with $\bigoplus_H\pi^s_n(BW_H)$, summed over conjugacy classes of subgroups $H$,
+      $W_H=N_H/H$, the classifying space taken with a disjoint base point. The proof sorts a framed $G$-manifold by isotropy
+      type: the part with isotropy $H$ is induced from a free $W_H$-manifold. For $G=C_2$ this reads
+      $\pi^{C_2}_{n,0}\cong\pi^s_n\oplus\pi^s_n(BC_{2+})=\pi^s_n\oplus\pi^s_n\oplus\pi^s_n(\mathbb{R}P^\infty)$: one stable
+      stem from $H=C_2$, the stable homotopy of $\mathbb{R}P^\infty_+$ from the free part $H=e$. In degree $0$ this is
+      $\mathbb{Z}\oplus\mathbb{Z}$, the Burnside ring $A(C_2)$, and Segal notes that a self-map of $S^W$ is determined by
+      the degrees of its restrictions to the fixed points of the subgroups.
+    about:
+      - {atlas: c2_stable, source: {s: 0, w: 0}}
+      - {atlas: c2_stable, source: {s: 1, w: 0}}
+      - {atlas: c2_stable, source: {s: 2, w: 0}}
+      - {atlas: c2_stable, source: {s: 3, w: 0}}
+      - {atlas: c2_stable, source: {s: 4, w: 0}}
+      - {atlas: c2_stable, source: {s: 5, w: 0}}
+      - {atlas: c2_stable, source: {s: 6, w: 0}}
+      - {atlas: c2_stable, source: {s: 7, w: 0}}
+    citations:
+      - {ref: Segal1971, locator: 'Proposition 2 and its proof (p. 60)', note: 'V = R^n trivial: [S^{V⊕W}; S^W]_G ≅ ⊕_H π^S_n(BW_H)'}
+      - {ref: Segal1971, locator: 'Proposition 4 (p. 61)', note: 'G acting trivially on X: ω^n_G(X) ≅ ⊕_H {X; S^n BW_H^+}, BW_H^+ with a disjoint base point'}
+      - {ref: Segal1971, locator: 'Corollary after Proposition 1 and the diagram after it (p. 60)', note: '[S^W; S^W]_G ≅ A(G) for large W; the class is determined by the degrees on the fixed point sets'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the scan, pp. 60–61 (170 dpi). Proposition 2 prints $\pi^S_n(BW_H)$; that this is the
+        stable homotopy of $BW_H$ with a disjoint base point is the atlas's reading, from Proposition 4 ($BW_H^+$) and from
+        degree $0$, where it must give $A(G)$. The specialization to $C_2$ ($W_e=C_2$, $W_{C_2}=1$, $BC_2=\mathbb{R}P^\infty$)
+        and the splitting $\pi^s_n(X_+)=\pi^s_n\oplus\pi^s_n(X)$ are the atlas's.
   - id: odd_primary_exponents_p_gt_3
     kind: numerology
     title: The odd-primary exponent $p^n$ of $S^{2n+1}$ ($p>3$)

@@ -171,6 +171,10 @@ From the second SEO audit's action plan (fixes 6–12).
 - Hopkins–Mahowald, *From elliptic curves to homotopy theory* (preliminary report, 1998): reference
   `HopkinsMahowald1998` and the family `hm_kappa_bar_192_periodic` (Proposition 11.3: κ̄ is v_2^32-periodic as an
   element of order 8, so π^s_{20+192j} contains Z/8).
+- Segal, *Equivariant stable homotopy theory* (ICM Nice 1970, Actes, Tome 2, 1971): reference `Segal1971`, cited on
+  the cell (0,0) of `araki_iriye_low_stems` (the Burnside ring); the family `segal_rational_c2_finite` (rationally,
+  π^{C_2}_{s,w} vanishes off the lines s = 0 and s = w) and the note `segal_c2_weight_zero_splitting` (the weight-0 row
+  is π^s_n ⊕ π^s_n(BC_2+)).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
