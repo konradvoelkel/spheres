@@ -2781,14 +2781,18 @@ references:
       $\pi^F_{s,w}(S^{0,0})$ is the atlas's $\pi_{s,w}(\mathbb{1}_F)$ ($\sigma\in\pi_{7,4}$, $v_1^4\eta\in\pi_{9,5}$, p. 3); everything is
       implicitly $(2,\eta)$-complete (§1.2 (5), p. 4), which over $\mathbb{F}_q$ and number fields is the $2$-completion (Hu–Kriz–Ormsby).
   - id: AnanyevskiyElmantoRondigsYakerson2023
-    type: preprint
+    type: article
     authors: [Alexey Ananyevskiy, Elden Elmanto, Oliver Röndigs, Maria Yakerson]
     title: The motivic Adams conjecture
-    year: 2023
+    year: 2025
+    venue: Journal of Topology, article e70026
+    volume: '18'
     arxiv: '2310.00974'
+    doi: 10.1112/topo.70026
     note: >-
-      Read as arXiv v2 (8 May 2025), pp. 4 and 22–23; first version Oct 2023. No journal reference in the campaign's
-      state; a published version was not checked. Its $\pi_{s+(w)}(\mathbb{1})=\mathrm{Hom}(\Sigma^w_t\Sigma^s_s\mathbb{1},\mathbb{1})$,
+      Read as arXiv v2 (8 May 2025), pp. 4 and 22–23; first version Oct 2023; published in J. Topol. 18 (2), June 2025
+      (open access). The published version was checked on 2026-12-07 at the places the atlas cites: Theorem A.2, the
+      case $e\neq2$ of its proof and the notation table read the same as in v2. Its $\pi_{s+(w)}(\mathbb{1})=\mathrm{Hom}(\Sigma^w_t\Sigma^s_s\mathbb{1},\mathbb{1})$,
       with $\Sigma_t$ the $(\mathbb{G}_m,1)$-suspension (notation table, p. 4), is the atlas's $\pi_{s+w,w}$: the paper's $s$
       is the Milnor–Witt stem.
   - id: MilnorMoore1965

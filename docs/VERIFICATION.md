@@ -3384,3 +3384,7 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   `pdf/2509.16404v1.pdf` (sha256 2a3c812e4c91fd60) | Hesselholt §6, p. 26; KRØ Lemma 10.7 with its proof, pp. 42–43 |
   a generator λ of K_3(Z) with 2λ = ν (2-adic in §6); the order 48 from K_3(Z) ≅ Z/48, citing Lee–Szczarba |
   note k3_of_the_integers (new; Lee–Szczarba 1976 not read, second hand)
+- 2026-12-07 | AnanyevskiyElmantoRondigsYakerson2023, published version (J. Topol. 18 (2), e70026, open-access HTML
+  on the publisher's site) | Theorem A.2, its proof (case e != 2), notation table | Theorem A.2: pi_{s+(w)} 1[1/e] is
+  N-torsion, N depending only on s and w; proof: eta-arithmetic square; Sigma_t the (G_m,1)-suspension; all as in v2 |
+  reference record of AnanyevskiyElmantoRondigsYakerson2023 (published version; locators unchanged)
