@@ -2712,6 +2712,21 @@ references:
       Read on the page images of pp. 371–372 (received 25 July 1966). Two-primary throughout: Theorems A–C say that the
       2-primary image of J in the stem $8j-1$ has the Kervaire–Milnor order $2^{p(j)+1}$ ($8j\equiv2^{p(j)}$ mod $2^{p(j)+1}$)
       for $8j$ a power of 2 and in ranges near the Adams edge, before Adams' J(X) IV and Quillen settled it in general.
+  - id: Kervaire1960CMH
+    type: article
+    authors: [Michel A. Kervaire]
+    title: A manifold which does not admit any differentiable structure
+    year: 1960
+    venue: Commentarii Mathematici Helvetici
+    volume: '34'
+    pages: 257–270
+    doi: 10.1007/BF02565940
+    note: >-
+      Read on an OCR'd scan from Ranicki's archive (sha256 a704d98b4d6a), on the page images of pp. 267–268; received 7 May
+      1960; the venue from the Crossref record of the DOI. Constructs the closed 10-manifold without differentiable
+      structure. §5, Lemma 5.1 (p. 267): for $n\geq12$ composition with $\eta$ maps $\pi_{n+9}(S^n)$ onto the 2-component
+      of $\pi_{n+10}(S^n)$; communicated by Toda, who also showed that this 2-component is $\mathbb{Z}/2$; Kervaire sketches
+      a proof by the mod 2 Postnikov decomposition of $S^n$ (pp. 267–268).
   - id: KervaireMilnor1963
     type: article
     authors: [Michel A. Kervaire, John W. Milnor]
@@ -10152,6 +10167,7 @@ tables:
       - {ref: Hatcher2002, locator: '§4.1, table on p. 339', role: transcribed_from, note: 'extracted from [Toda 1962]'}
       - {ref: Toda1962, locator: 'Ch. XIV, Table I, p. 186', role: original, note: 'the original source for n ≥ 2 (Toda starts at n = 2, k = 1); all 49 cells with n ≥ 2, k ≥ 1 agree'}
       - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the tables are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
+      - {ref: Kervaire1960CMH, locator: 'Lemma 5.1 and the paragraph after it (p. 267); proof (p. 268)', role: confirmation, note: 'rows 9 and 10 only: for n ≥ 12 composition with η maps π_{n+9}(S^n) onto the 2-component of π_{n+10}(S^n), Z/2 (Toda, as Kervaire cites him), with the 2-component of π_{n+9}(S^n) (Z/2)^3; so the 2-part of stem 10 is η times stem 9, as the generator η∘μ says; proof sketched'}
       - {ref: Toda1952, locator: 'Appendix 2, c)–f) (p. 81)', note: 'π_{n+k}(S^n) for k = 2, …, 5, n ≤ 7 and the stable rows; read, they agree, except π_6(S^2), printed Z_2 (erratum toda_1952_pi_6_s_2)'}
       - {ref: Serre1951, locator: 'Ch. V, Proposition 4 and the Example after it (pp. 496–497)', note: 'the 3-part of π_6(S^3) is nonzero (π_6(S^3) ⊗ F_3 = F_3), the first odd torsion; known to Steenrod, unpublished; read'}
       - {ref: Serre1953, locator: 'Ch. IV, Proposition 10 (p. 284)', note: 'π_{n+1}(S^n) ≅ π_{n+2}(S^n) ≅ Z/2 for n ≥ 3, and π_6(S^3) of order 12 (cyclicity left open there, Remark 3, p. 285); read, they agree'}
@@ -10502,7 +10518,7 @@ tables:
       - {ref: Hatcher2002, locator: '§4.2, table on p. 384', role: transcribed_from, note: 'taken from [Toda 1962]'}
       - {ref: Toda1962, locator: 'Ch. XIV, table of G_k with generators, p. 189', role: original, note: 'the original source; Toda lists $G_k$ for $k\neq4,5,12$ as sums of cyclic groups of prime-power order; $G_4=G_5=G_{12}=0$ from the column $n>k+1$ of Tables I and III, pp. 186, 188'}
       - {ref: Toda1962, locator: 'Chapters IV–VII (pp. 34–81), X (pp. 95–111), XII (pp. 135–171): the 2-primary components; Chapter XIII (pp. 172–185): the odd components', role: original, note: 'where the groups of the table are computed, as the Contents and the Introduction (pp. 3–4) say: k ≤ 13 in Chapters IV–VII, k = 14, 15 in X, 16 ≤ k ≤ 19 in XII, the odd components for k ≤ 19 in XIII; the chapters themselves were not read'}
-    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) every cell and the generators checked against Toda, pp. 186–189'}
+    verification: {level: citation_checked, by: claude, date: '2026-12-04', note: 'values read off the rendered page of Hatcher; on 2026-12-04 (claude-opus-5-5) every cell and the generators checked against Toda, pp. 186–189; Kervaire (1960) read on 2026-12-07 (claude-opus-5-5) on the page images of pp. 267–268 of the OCR''d scan: Toda''s Z/2 is as Kervaire cites him, and the match with η∘μ is the atlas''s'}
     added: '2026-12-04'
     cells:
       - {source: {k: 0}, value: {latex: '\mathbb{Z}', plain: Z}, note: 'generators (Toda p. 189): ι'}

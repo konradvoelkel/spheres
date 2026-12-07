@@ -304,6 +304,10 @@ From the second SEO audit's action plan (fixes 6–12).
   reference `GrayTheriault2010`, Theorem 1.1(a) cited on the note `odd_primary_exponents_p_gt_3` in one sentence:
   Cohen–Moore–Neisendorfer's map $\Omega^2S^{2n+1}\to S^{2n-1}$ is the first map of Anick's fibration, which Gray and
   Theriault build for every odd prime (Anick: $p\geq5$).
+- Kervaire, *A manifold which does not admit any differentiable structure* (Comment. Math. Helv. 34, 1960): reference
+  `Kervaire1960CMH`, Lemma 5.1 cited on the table `toda_stable_stems` (rows 9 and 10, a confirmation): for $n\geq12$
+  composition with $\eta$ maps $\pi_{n+9}(S^n)$ onto the 2-component $\mathbb{Z}/2$ of $\pi_{n+10}(S^n)$, as Toda's
+  generator $\eta\circ\mu$ says. No value changes.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

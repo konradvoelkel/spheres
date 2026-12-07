@@ -3796,3 +3796,11 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   asked whether π_n occurs in a fibration (A) Ω²S^{2n+1} → S^{2n−1} → T → ΩS^{2n+1}; Anick constructed one for p ≥ 5;
   Theorem 1.1(a): for p ≥ 3 and r ≥ 1 there is such an H-fibration, the composite the p^r-power map | note
   odd_primary_exponents_p_gt_3, reference GrayTheriault2010
+- 2026-12-07 | Kervaire, A manifold which does not admit any differentiable structure, Comment. Math. Helv. 34 (OCR'd
+  scan from Ranicki's archive, the literature cache's `pdf/local-a704d98b4d6a25fe.pdf`, sha256 a704d98b4d6a25fe; printed
+  page = PDF page + 256) | §5, Lemma 5.1 and the paragraph after it, p. 267; the continuation of the proof, p. 268, 120
+  dpi; title page p. 257 and bibliography p. 270, 90 dpi | "The map π_{n+9}(S^n) → π_{n+10}(S^n), for n ≥ 12, defined by
+  composition with the generator η of π_{n+10}(S^{n+9}) is surjective on the 2-component"; communicated without proof by
+  Toda, who also proved that the 2-component of π_{n+10}(S^n) is Z_2 ([11] = Toda, Memoirs Kyoto 31, 1958, Corollary to
+  Proposition 4.10); a sketch by the mod 2 Postnikov decomposition; p. 268: π_9 ≅ Z_2 + Z_2 + Z_2 and π_10 ≅ Z_2
+  (2-components, stable range) | table toda_stable_stems (citation, rows 9 and 10), reference Kervaire1960CMH
