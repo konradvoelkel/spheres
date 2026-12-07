@@ -818,7 +818,7 @@ vocabularies:
       requires_property: real_embedding
       to_base: integral
       description: $\pi_{s,w}(\mathbb{1}_{\mathbb{R}})\to\pi^s_{s-w}$.
-      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}, {ref: Bachmann2018, locator: 'Corollary 38, p. 22 (v3); indexing p. 2', note: 'π_i(E)(R)[ρ^{-1}] = π_i(RE) for E ∈ SH(R), R real realization; with π_i(E)_n(R) = [1[i], E ∧ G_m^{∧n}] = π_{i−n,−n}(E): after inverting ρ, π_{s,w}(1_R) becomes π^s_{s−w}'}]
+      citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}, {ref: Bachmann2018, locator: 'Corollary 38, p. 22 (v3); indexing p. 2', note: 'π_i(E)(R)[ρ^{-1}] = π_i(RE) for E ∈ SH(R), R real realization; with π_i(E)_n(R) = [1[i], E ∧ G_m^{∧n}] = π_{i−n,−n}(E): after inverting ρ, π_{s,w}(1_R) becomes π^s_{s−w}'}, {ref: BehrensShah2020, locator: 'Theorem 1.2 (v3, p. 3); bigrading p. 2', note: 'Be_R: π^R_{i,j}X[ρ^{-1}] ≅ π_{i−j}Be_R(X) for X ∈ SH(R), quoting Bachmann; S^{i,j} of topological degree i and weight j'}]
       verification: {level: citation_checked, by: claude-opus, date: '2026-12-06', note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading Bachmann Cor. 38 and the indexing on p. 2 read on the rendered pages; the specialization to E = 1 and the translation to (s,w) are the atlas''s'}
     - id: c2_stable_realization
       label: $C_2$-realization
@@ -3247,6 +3247,20 @@ references:
       Read as arXiv v3 (12 Jan 2018). Journal data as in arXiv's journal reference and DOI; the published version was not
       read. $\underline{\pi}_i(E)_n(\mathbb{R})=[\mathbb{1}[i],E\wedge\mathbb{G}_m^{\wedge n}]$ (p. 2) is the atlas's
       $\pi_{i-n,-n}(E)$, and $\rho\in\pi_{-1,-1}$.
+  - id: BehrensShah2020
+    type: article
+    authors: [Mark Behrens, Jay Shah]
+    title: C₂-equivariant stable homotopy from real motivic stable homotopy
+    year: 2020
+    venue: Annals of K-Theory
+    volume: '5'
+    pages: 411–464
+    arxiv: '1908.08378'
+    doi: 10.2140/akt.2020.5.411
+    note: >-
+      Read as arXiv v3. Journal data as in arXiv's journal reference and DOI; the published version was not read.
+      $\pi^{C_2}_{i,j}Y=[S^{(i-j)+j\sigma},Y]^{C_2}$ (p. 3) is the atlas's $\pi^{C_2}_{s,w}$ with $(s,w)=(i,j)$; §7 is
+      2-complete throughout, except its last subsection.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -17104,6 +17118,53 @@ errata:
         Part I read on the rendered pages pp. 132–141 of the journal scan (Theorem 7.6 and its proof); Part II read on 150 and
         300 dpi renderings of pp. 236–240 (Theorem 11.1, (11.3)–(11.9)). Part II's groups at the two cells are the verifier's
         evaluation of the printed formulas, which agrees with the atlas's script.
+    added: '2026-12-06'
+  - id: behrens_shah_thm_7_4_period
+    kind: error
+    title: Behrens–Shah, Theorem 7.4, the period of the $a$-torsion of the $C_2$-equivariant stems
+    statement: >-
+      Theorem 7.4 (attributed to Landweber) says that outside the cone $w-1\leq s\leq2w$ the $a$-torsion of
+      $\pi^{C_2}_{s,w}$ (2-completed) repeats in $w$ with period $2^{\gamma(s-1)}$, where $\gamma(m)$ counts the
+      $0<k\leq m$ with $k\equiv0,1,2,4\bmod8$. Outside the cone the $a$-torsion is $\lambda_{s,w}$, Landweber's
+      $\lambda^S_{w,s-w}$, and Iriye's table of these groups contradicts the period for $s\leq3$: for $s=0$ the printed
+      period is $1$, but the $a$-torsion is $\mathbb{Z}/2$ at $(0,-1)$ and $\mathbb{Z}$ at $(0,-2)$; for $s=1$ it is $1$,
+      but $(1,0)$ has $(\mathbb{Z}/2)^2$ and $(1,-1)$ has $\mathbb{Z}/2$; for $s=2$ it is $2$, but $(2,0)$ has
+      $(\mathbb{Z}/2)^2$ and $(2,-2)$ has $0$; for $s=3$ it is $4$, but $(3,1)$ has $\mathbb{Z}/2$ and $(3,5)$ has
+      $(\mathbb{Z}/2)^2$. The minimal periods in Iriye's rows $s=0,\dots,6$ are $2,4,4,8,8,8,8$.
+    sources:
+      - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof (v3, p. 27)', says: 'outside $j-1\leq i\leq2j$, $a$-torsion of $\pi^{C_2}_{i,j}$ isomorphic to that of $\pi^{C_2}_{i,j+2^{\gamma(i-1)}}$; $\lambda_{i,j}$ is the $a$-torsion there'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', says: 'the groups $\lambda^S_{p,q}$ for $0\leq p+q\leq13$ by $q\bmod8$; row 1 reads $0,2^2,2,4$ repeated'}
+      - {ref: Landweber1969, locator: 'Theorem 2.4 (p. 127); Proposition 6.1 (p. 135)', says: '$\lambda^S_{p,q}\cong\Omega^p_{p+q}$; $\Omega^{p,m}_n\cong\Omega^{p+a_m,m}_n$, the periodicity Behrens–Shah cite'}
+    about:
+      - {atlas: c2_stable, source: {s: 0, w: -1}}
+      - {atlas: c2_stable, source: {s: 0, w: -2}}
+      - {atlas: c2_stable, source: {s: 1, w: 0}}
+      - {atlas: c2_stable, source: {s: 1, w: -1}}
+      - {atlas: c2_stable, source: {s: 2, w: 0}}
+      - {atlas: c2_stable, source: {s: 2, w: -2}}
+      - {atlas: c2_stable, source: {s: 3, w: 1}}
+      - {atlas: c2_stable, source: {s: 3, w: 5}}
+    resolution:
+      state: resolved
+      text: >-
+        Iriye's computed groups settle that the printed period is too small for $s\leq3$. The correct general period is
+        not stated in a source read here: James periodicity for the stunted projective spectrum that carries
+        $\lambda_{s,w}$ gives $2^{\gamma(s+1)}$, consistent with Iriye's rows $0$ to $6$; that step is the atlas's.
+        Argument drafted by Claude, not expert reviewed.
+      by:
+        - {ref: Iriye1982, locator: 'Table 2 (p. 743)'}
+        - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
+    atlas_choice: >-
+      No periodicity is entered (the schema has no rule kind for it); the cells keep the values of the Araki–Iriye and
+      Iriye tables, which the erratum's counterexamples are read from.
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Theorem 7.4 read on the page image at 400 dpi (the exponent is $2^{\gamma(i-1)}$, not $2\gamma(i-1)$); Iriye's
+        Table 2 and Landweber pp. 127, 135 read on the rendered pages. The identification of $\lambda$ with the
+        $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's.
     added: '2026-12-06'
 efforts:
   - id: mathlib_homotopy_group

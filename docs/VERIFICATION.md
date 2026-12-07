@@ -3248,3 +3248,19 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   map real_stable.
 - 2026-12-06 | Bachmann2018, v3 | Introduction, p. 2 (rendered page) | "π_i(E)_n(R) = [1[i], E ∧ G_m^{∧n}]", with
   ρ: π_i(E)_n(R) → π_i(E)_{n+1}(R), and π_i(R_R E) = colim_n π_i(E)_n(R) | map real_stable (indexing).
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Behrens–Shah, Theorems 1.2 and 7.4; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | BehrensShah2020, arXiv:1908.08378v3 | Theorem 7.4, p. 27 (rendered page, 400 dpi) | outside j−1 ≤ i ≤ 2j,
+  (π^{C2}_{i,j})_{a-tors} ≅ (π^{C2}_{i,j+2^{γ(i−1)}})_{a-tors}, γ(m) = #{0 < k ≤ m : k ≡ 0,1,2,4 mod 8}; 2-complete
+  (p. 26) | erratum behrens_shah_thm_7_4_period.
+- 2026-12-06 | Iriye1982 (journal scan) | Table 2, p. 743 (rendered page) | λ^S_{p,q} for 0 ≤ p+q ≤ 13 by q mod 8; rows 0–3
+  read: ∞,2,∞,2,…; 0,2²,2,4,0,2²,2,4; 0,2,2²,8,0,2,2²,8; 2,12,2,24+8,2,12,2²,16+12 | erratum (the counterexamples).
+- 2026-12-06 | Landweber1969 (JSTOR scan) | Theorem 2.4 (p. 127), Proposition 6.1 and the paragraph before it (p. 135),
+  rendered | λ^S_{p,q} ≅ Ω^p_{p+q}; Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n; Ω^{p,m}_n → Ω^p_n "epic if m ≥ n and isomorphisms if
+  m > n" | erratum (the source Behrens–Shah cite).
+- 2026-12-06 | BehrensShah2020, v3 | Theorem 1.2, p. 3, and the bigrading S^{i,j} (topological degree i, weight j),
+  p. 2 (rendered pages) | Be_R: π^R_{i,j}X[ρ^{-1}] ≅ π_{i−j}Be_R(X) for all X ∈ SH(R) (Bachmann) | map real_stable.
