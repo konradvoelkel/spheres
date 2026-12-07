@@ -4,9 +4,10 @@
 // Against the live site: SMOKE_BASE_URL=https://spheres.konradvoelkel.com npx playwright test
 // SMOKE_PIN_IP=<ip> additionally maps that host to the IP inside Chromium, for a local resolver
 // that has not caught up with new DNS yet. Uses the cached Chromium of Playwright 1.65.1.
+// E2E_PORT=<port> serves the local run on another port, so that checks in several worktrees can run at once.
 import { defineConfig } from "@playwright/test";
 
-const PORT = 8795;
+const PORT = Number(process.env.E2E_PORT) || 8795;
 const live = process.env.SMOKE_BASE_URL;
 const pin = process.env.SMOKE_PIN_IP;
 const host = live ? new URL(live).host : null;
