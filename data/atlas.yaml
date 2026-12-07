@@ -3419,6 +3419,23 @@ references:
     not_seen:
       wanted: Abe's homotopy groups of maps of spheres, an early source on the homotopy groups of spheres that Barratt cites.
       searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
+  - id: Liulevicius1962Memoir
+    type: article
+    authors: [A. Liulevicius]
+    title: The factorization of cyclic reduced powers by secondary cohomology operations
+    year: 1962
+    venue: Memoirs of the American Mathematical Society
+    volume: '42'
+    note: >-
+      Not read. The literature campaign read its announcement under the same title (Proc. Nat. Acad. Sci. USA, 1960,
+      4 pages, without proofs): the mod $p$ Hopf invariant vanishes on $\pi_{m+n}(S^m)$, $n=2i(p-1)-1$, for $i>1$, and
+      for $p=3$ the product $[\iota_{2n},[\iota_{2n},\iota_{2n}]]$ has order 3. The atlas cites neither for a value.
+    not_seen:
+      wanted: >-
+        The proofs behind the announcement: the factorization of the cyclic reduced powers $P^j$ ($j$ not a power of
+        $p$) through secondary operations, and its consequence for the mod $p$ Hopf invariant, which Adams and Miller
+        cite from the Memoir.
+      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
   - id: WhiteheadJHC1945Stiefel
     type: article
     authors: [J. H. C. Whitehead]
