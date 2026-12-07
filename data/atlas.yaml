@@ -831,7 +831,7 @@ vocabularies:
       to_base: integral
       description: $\pi_{s,w}(\mathbb{1}_{\mathbb{R}})\to\pi^s_{s-w}$.
       citations: [{ref: HellerOrmsby2014Galois, locator: 'Proposition 4.8 (v3, p. 21); proof of Lemma 4.14 (p. 24)', note: 'the stable C₂-Betti realization, P¹ ↦ S^{1+σ}; the C₂-geometric fixed points of a realized suspension spectrum Σ∞X+ are Σ∞X(ℝ)+'}, {ref: Bachmann2018, locator: 'Corollary 38, p. 22 (v3); indexing p. 2', note: 'π_i(E)(R)[ρ^{-1}] = π_i(RE) for E ∈ SH(R), R real realization; with π_i(E)_n(R) = [1[i], E ∧ G_m^{∧n}] = π_{i−n,−n}(E): after inverting ρ, π_{s,w}(1_R) becomes π^s_{s−w}'}, {ref: BehrensShah2020, locator: 'Theorem 1.2 (v3, p. 3); bigrading p. 2', note: 'Be_R: π^R_{i,j}X[ρ^{-1}] ≅ π_{i−j}Be_R(X) for X ∈ SH(R), quoting Bachmann; S^{i,j} of topological degree i and weight j'}]
-      verification: {level: citation_checked, by: claude-opus, date: '2026-12-06', note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading Bachmann Cor. 38 and the indexing on p. 2 read on the rendered pages; the specialization to E = 1 and the translation to (s,w) are the atlas''s'}
+      verification: {level: citation_checked, by: claude-opus, date: '2026-12-06', note: 'the stable real realization read as Φ^{C₂} after C₂-Betti realization, so S^{p,q} ↦ S^{p−q}: the atlas reading. Bachmann Cor. 38 and the indexing on p. 2 read on the rendered pages; the specialization to E = 1 and the translation to (s,w) are the atlas''s'}
     - id: c2_stable_realization
       label: $C_2$-realization
       kind: c2_betti

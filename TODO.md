@@ -81,9 +81,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Explicit rational stems over Spec ℤ (proposal in queue package C-25): with Borel 1974 ($K_j(\mathbb{Z})\otimes\mathbb{Q}$) and Soulé 1979
   (Adams weight of the Borel classes) read at a locator, DFJK Cor. 6.2 gives $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$
   for $k\geq1$ and $0$ at every other cell with $m\geq1$. Neither source is on arXiv (Weibel's K-theory handbook chapter would do).
-- [ ] Enter the values the modelling of 2026-12-05 made possible, each after reading its source at the locator:
-  Ormsby 2011 (bounds over `p_adic_field`, residue characteristic odd), Asok–Fasel–Hopkins Theorem 5.3.3 (a rationalized
-  family).
+- [ ] Enter the value the modelling of 2026-12-05 made possible, after reading its source at the locator:
+  Asok–Fasel–Hopkins Theorem 5.3.3 (a rationalized family).
+- [ ] Toda's Part I (1965) and Part II (1966) disagree at two 3-primary cells, $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$ (open
+  Dissent entry `toda_1965_1966_three_primary_stem_30_32`; the atlas keeps Part II). A modern 3-primary unstable table
+  would settle it: Toda 2003 (Himeji Dokkyo Univ. Econoinformatics 29), not in the library.
 - [ ] `p_adic_field` (SPEC §13.18): review the items that require `nonreal`, `cd_le_2` or `finite_cd_level_4`, then give
   the base those properties.
 - [ ] ABH first stem below $r=d-3$ (15 cells opened on 2026-12-05): read Röndigs–Spitzweck–Østvær at a locator for the

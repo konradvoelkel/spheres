@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-07 — sixteen papers from the literature campaign's verifier
+
+Konrad: "Include as suggested". One commit per paper, each read on the rendered pages, logged in `docs/VERIFICATION.md`:
+
+- New values and rules: Ormsby–Østvær ($\pi_{1,0}$ in characteristic 2, 2- and 3-complete versions, rational vanishing
+  over non-real fields); Ormsby 2011 (a `surjects_onto` bound over $p$-adic fields, residue characteristic odd);
+  Asok–Fasel (two KO-degree families, $-3\leq j\leq3$); Asok–Bachmann–Hopkins Thm 7.2.1 (the first stem of
+  $\mathbb{A}^d\smallsetminus0$ below $d-3$ contains $K^M/24$); Heller–Ormsby 2017 (six map rules on $C_2$ stable
+  realization at $p=3,5,7$); Wickelgren–Williams (two complex realization rules on Morel's line).
+- Errata: Toda's Part I and Part II disagree at two 3-primary cells (open Dissent entry; the atlas keeps Part II);
+  Cohen 1966's stem 57 joins the resolved erratum (Ravenel Table A3.4); Behrens–Shah Thm 7.4's period is too small for
+  $s\leq3$ (resolved by Iriye's table).
+- Sources and notes: Serre 1953 (Cor. 1 on the Hopf splitting; a note on odd primes), Bachmann 2018 and Behrens–Shah
+  on real realization, Asok–Wickelgren–Williams Thm 4.4.1 in the EHP technique, Bachmann 2022 and Bachmann–Hopkins on
+  the note about characteristic $p$, Bachmann's Dedekind paper as a note on $\mathbb{Z}[1/2]$.
+- Problems: Hill–Hopkins–Ravenel as the 2009 step of the Kervaire invariant problem; Minami's new doomsday conjecture
+  (Li–Shi–Wang–Xu, Burklund–Xu) as a new open problem.
+
 ## 2026-12-06 (late) — map sources, two Isaksen–Wang–Xu tables, "≠ 0" across the Hopf fibration
 
 - Five of the seven maps that named no source, or an unread one, now cite one read at a locator (log in
