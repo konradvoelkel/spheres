@@ -53,8 +53,8 @@ This section is the one roadmap: the order of work and what "done" means for eac
 ### Done
 
 M0–M3 of SPEC §10 are implemented (see `STATUS.md`). M4 (comparison and expansion, redefined by
-SPEC §13: atlases of their own, maps with transport, `/maps/`) is done except the `freudenthal_range`
-rule and the stable-range imports it allows (moved to M13). M5–M8 of SPEC §15.8 (code quality, value
+SPEC §13: atlases of their own, maps with transport, `/maps/`) is done except the stable-range imports
+that the `freudenthal_range` rule (map rules `abh_p1_freudenthal_iso`, `_edge`) allows (moved to M13). M5–M8 of SPEC §15.8 (code quality, value
 terms, typed domain and contracts, Lean for all items) are done (2026-12-04). M9 (derivations as Lean
 certificates, the engine on the typed domain) continues alongside M13.
 
@@ -107,7 +107,7 @@ accepted suggestion reaches the site without Konrad's hands on a terminal.
 Done when the data work Konrad can think of is done (Konrad, 2026-12-06: as much as possible before going
 public, so that the project can pause after publication). The literature campaign
 (`research/literature/README.md`) and the papers still to obtain; the $C_2$-unstable and étale atlases; the
-numerology "whys"; Guillou–Isaksen's charts at weights 15 and 16; the `freudenthal_range` rule and the
+numerology "whys"; Guillou–Isaksen's charts at weights 15 and 16; the
 stable-range imports (the rest of M4); the PaperLib mirrors on the Lean side. Releases
 `v0.x` on the staging site as the data grows.
 

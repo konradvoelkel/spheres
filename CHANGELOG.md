@@ -35,6 +35,13 @@
   the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
 - Konrad approved the logo (`web/assets/logo.svg`, `scripts/logo.py`) and the preview images (`web/assets/og/`).
 
+## 2026-12-07 — The $\mathbb{P}^1$-Freudenthal range rule is in place
+
+- The TODO item "`freudenthal_range` rule" was already done on 2026-12-04 as the map rules `abh_p1_freudenthal_iso`
+  and `abh_p1_freudenthal_edge` (Asok–Bachmann–Hopkins, Theorems 1, 6.3.1, 6.3.3); re-read on 2026-12-07, the range
+  agrees. SPEC §2.4 and §10, DEVELOPMENT_PLAN and `docs/VERIFICATION.md` no longer call it "not implemented"; the
+  stable-range imports stay open (the rule covers characteristic 0 only).
+
 ## 2026-12-07 — Asok–Bachmann–Hopkins 7.2.2(1)–(2); the first stem below $d-3$ from Röndigs–Spitzweck–Østvær
 
 - Theorem 7.2.2 read on the rendered page. (1) $\pi_{4+r,r}(S^{3+d,d})\cong\pi_{d+r,r}(S^{2d-1,d})$ as

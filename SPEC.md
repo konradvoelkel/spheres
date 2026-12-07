@@ -306,7 +306,7 @@ Rules are like families but state *relations* rather than values:
 |---|---|---|
 | `morel_vanishing` | $\pi_{a,b}(S^{p,q}) = 0$ when $m<0$, over perfect fields | ⚠ verify locator |
 | `hopf_iso` | $\pi_{a,b}(S^{2,1}) \cong \pi_{a,b}(S^{3,2})$ for $a-b\ge 2$ ($\mathbb{G}_m$-torsor $\mathbb{A}^2\smallsetminus 0\to\mathbb{P}^1$, $\mathbb{G}_m$ is $\mathbb{A}^1$-discrete) | ⚠ verify |
-| `freudenthal_range` | $\Sigma_{\mathbb{P}^1}$ is an iso on $\pi_{a,b}$ in a cited range (Asok–Bachmann–Hopkins) | **not implemented**: ABH state a weak-cellular estimate; turning it into a range of $(a,b)$ needs a reading the atlas has not done yet (TODO) |
+| `freudenthal_range` | $\Sigma_{\mathbb{P}^1}$ is an iso on $\pi_{a,b}$ in a cited range (Asok–Bachmann–Hopkins) | implemented as the map rules `abh_p1_freudenthal_iso` (iso for $s,w\geq2$, $m\leq\min(s,w)-2$) and `abh_p1_freudenthal_edge` (onto at $m=\min(s,w)-1$) on `stab_motivic`, characteristic $0$, sheaf level; the reading is logged in `docs/VERIFICATION.md` (2026-12-04, re-read 2026-12-07) |
 | `specialization` | an entry over a base specializes to every base whose properties meet its requirements | mechanical |
 
 **Cell resolution.** A cell is (target, source, base, level). Precedence: explicit entry on
@@ -846,7 +846,8 @@ matches YAML.
 **M4 — Comparison and expansion.** Redefined on 2026-12-04 by §13 (v0.2: `external_targets`
 with sourced classical / stable values and `/projection/`). Sourced classical and stable values
 in atlases of their own, the maps between atlases with transport and cross-atlas checks (§13.5),
-`/maps/`; done. Open: the `freudenthal_range` rule and the imports from stable computations it
+`/maps/`; done. The `freudenthal_range` rule is done (map rules `abh_p1_freudenthal_iso`, `abh_p1_freudenthal_edge`,
+2026-12-04). Open: the imports from stable computations it
 allows (over $\mathbb{C}$: Isaksen–Wang–Xu; over $\mathbb{R}$: Belmont–Isaksen; over
 $\mathbb{F}_q$: Wilson–Østvær), more bases and stems (`TODO.md`).
 
