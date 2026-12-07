@@ -3652,3 +3652,13 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   ω^n_G(X) ≅ ⊕_H {X; S^nBW_H^+}, BW_H^+ with a disjoint base point; Prop. 5: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H},
   α_H = dim V^H − dim W^H; {S^V; S^W}_G finitely generated; Corollary: "finite unless dim V^H = dim W^H for some subgroup H
   of G" | family segal_rational_c2_finite, note segal_c2_weight_zero_splitting
+- 2026-12-07 | Andrews2018, preprint of 18 October 2014 (Konrad's copy; the literature cache's
+  `pdf/local-4ddb7b95bb165d55.pdf`, sha256 4ddb7b95bb165d55; 12 pp.) | Definition 3.11, Theorem 3.12, Lemma 3.14, p. 8,
+  110 dpi | for n ≥ 0: P^n(ν) ∈ π_{3+20n,2+12n}, P^n(ν²) ∈ π_{6+20n,4+12n}, P^n(ν³) ∈ π_{9+20n,6+12n}, P^n(η²η_4) ∈
+  π_{18+20n,11+12n}, P^n(σ̄) ∈ π_{19+20n,11+12n}, P^n(σ̄ν) ∈ π_{22+20n,13+12n} "are non trivial"; detected by P^n(α_{2/2}),
+  P^n(α_{2/2}²), P^n(α_{2/2}³), P^n(α_1²β_{4/3}), P^n(z_19), P^n(z_19α_{2/2}) | note andrews_w1_periodic_families
+- 2026-12-07 | Andrews2018, same | title page, p. 1; §2, pp. 3–4; Definitions 3.1, 3.2, p. 5; Proposition 3.3, Definition
+  3.6, p. 7; proof of Theorem 3.12, p. 10, 110 dpi | over C at the prime 2; the motivic ANSS converges to π_{t−s,w}(X^_2);
+  η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}; β_{4/3} ∈ H^{2,18,9} detects a unique η_4 ∈ π_{16,9}; η²η_4 factors through
+  w_1^4; σ̄ = ⟨ν, σ, ησ⟩ ∈ π_{19,11}, no indeterminacy, nonzero; the detecting classes map to P^n(h_1), P^n(h_1²),
+  P^n(h_1³), P^n(h_0³h_3), P^n(c_0), P^n(c_0h_1) | note andrews_w1_periodic_families, reference Andrews2018

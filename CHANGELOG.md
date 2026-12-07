@@ -175,6 +175,10 @@ From the second SEO audit's action plan (fixes 6–12).
   the cell (0,0) of `araki_iriye_low_stems` (the Burnside ring); the family `segal_rational_c2_finite` (rationally,
   π^{C_2}_{s,w} vanishes off the lines s = 0 and s = w) and the note `segal_c2_weight_zero_splitting` (the weight-0 row
   is π^s_n ⊕ π^s_n(BC_2+)).
+- Andrews, *New families in the homotopy of the motivic sphere spectrum* (Proc. AMS 146, 2018; read in the 2014
+  preprint): reference `Andrews2018` and the note `andrews_w1_periodic_families` (kind beyond): six w_1-periodic families
+  of nonzero classes over C, 2-completed, Theorem 3.12. A note instead of the six drafted families, since every member
+  but ν, ν², ν³ lies above the window (w ≤ 6), where a family has no cell (W052).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
