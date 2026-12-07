@@ -135,6 +135,9 @@ From the second SEO audit's action plan (fixes 6–12).
   resolution.
 - G. W. Whitehead, *On the Freudenthal theorems* (Ann. of Math. 57, 1953): reference `WhiteheadG1953`; his integral
   exact EHP sequence (Theorem 1) in the summary of the technique `ehp_spectral_sequence`.
+- Serre, *Sur la suspension de Freudenthal* (C. R. Acad. Sci. Paris 234, 1952): reference `Serre1952`, cited on
+  `toda_unstable_table` (π_7–π_9 of S³ and the 5-stem, Proposition 6 and its Corollary) and on the note
+  `serre_odd_primes_even_and_odd_spheres` (Propositions 3–5, the first announcement).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

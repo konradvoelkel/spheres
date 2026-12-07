@@ -3513,3 +3513,16 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   freudenthal_iso, freudenthal_edge, freudenthal_even_sphere_2n_surjective (Freudenthal 1938 commit)
 - 2026-12-07 | WhiteheadG1953, same scan | Corollary 5.3, p. 219, 110 dpi | for q ≤ 3n − 3 the kernel of E on π_q(S^n)
   consists of the [α, ι_n], α ∈ π_{q−n+1}(S^n) | not entered (no property for a kernel)
+- 2026-12-07 | Serre1952, cut of Konrad's scan of C. R. Acad. Sci. Paris 234 (the literature cache's `library-cuts/serre-
+  1952-suspension-freudenthal-CRAS234-pp1342-1345.pdf`, sha256 339f5b349314b038; printed pp. 1340–1342 = cut pp. 1–3) |
+  Proposition 6 and its Corollary, p. 1342, 110 dpi | π_7(S_3) = Z_2 "retrouvé"; π_8(S_3) = Z_2, π_9(S_3) = Z_3 ou Z_6;
+  Corollaire: π_9(S_4) = Z_2 + Z_2, π_10(S_5) = Z_2, π_11(S_6) = Z, π_{n+5}(S_n) = 0 si n ≥ 7 | toda_unstable_table
+- 2026-12-07 | Serre1952, same | Proposition 3, p. 1341, 110 dpi | n odd: the kernel (resp. cokernel) of E²: π_i(S_n) →
+  π_{i+2}(S_{n+2}) has zero p-primary component for i < p(n+1) − 3 (resp. i ≤ p(n+1) − 3) |
+  serre_odd_primes_even_and_odd_spheres
+- 2026-12-07 | Serre1952, same | Proposition 4 and its Corollary, Proposition 5, pp. 1341–1342, 110 dpi | n even, u:
+  S_{2n−1} → S_n of Hopf invariant 2: kernel and cokernel of E + u_*: π_{i−1}(S_{n−1}) + π_i(S_{2n−1}) → π_i(S_n) are finite
+  of order a power of 2, all i ≥ 0; Corollary: for p ≠ 2 the p-component of π_i(S_n), n even, is the sum of those of
+  π_{i−1}(S_{n−1}) and π_i(S_{2n−1}); Prop. 5: n odd, E²π_i(S_n) has index a power of 2 in E(π_{i+1}(S_{n+1})), with
+  u = [i, i] | serre_odd_primes_even_and_odd_spheres
+- 2026-12-07 | Serre1952, same | title, author, "Séance du 24 mars 1952", pp. 1340–1342 | reference Serre1952
