@@ -3767,3 +3767,7 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   MANSS converges to π_{t−s,w}(X^_2); η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}; η_4 ∈ π_{16,9} the unique class detected by
   β_{4/3}; η²η_4 factors through w_1^4; σ̄ = ⟨ν, σ, ησ⟩ ∈ π_{19,11}, no indeterminacy, nonzero; the six detecting classes
   map to P^n(h_1), P^n(h_1²), P^n(h_1³), P^n(h_0³h_3), P^n(c_0), P^n(c_0h_1) ≠ 0 | the same six families
+- 2026-12-07 | HopkinsMahowald1998, preliminary report (the literature cache's `pdf/local-9f10889238860dbe.pdf`, sha256
+  9f10889238860dbe) | Corollary 11.2, p. 24, 140 dpi, the table at 400 dpi | stems and names: …, 14 κ, …, 40 "κ̄², 2κ̄",
+  41 "ηκ̄²", 42 "η²κ²" (no bar), …, 60 "κ̄³, 2κ̄³", …; Proposition 11.3's proof puts κ̄ on M^{20}(2) | errata
+  hm_1998_cor_11_2_stem_40 (2κ̄² meant), hm_1998_cor_11_2_stem_42 (η²κ̄² meant), both misprints, resolved

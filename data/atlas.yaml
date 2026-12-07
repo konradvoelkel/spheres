@@ -20545,6 +20545,70 @@ errata:
         Morel's Remark 5.42 read on the rendered ms p. 196; Wendt–Wittich pp. 2–3, 9 and 11 on the rendered pages of arXiv
         2607.17716v1. The corrigendum and Choudhury–Hogadi were not read. The readings (a) and (b) are the atlas's.
     added: '2026-12-07'
+  - id: hm_1998_cor_11_2_stem_40
+    kind: misprint
+    title: Hopkins–Mahowald 1998, Corollary 11.2, "$2\bar\kappa$" under stem 40
+    statement: >-
+      Corollary 11.2 of the preliminary report lists, stem by stem, the classes to which Theorem 11.1 ($v_2^{32}$-periodicity)
+      applies. Under stem 40 it prints "$\bar\kappa^2,2\bar\kappa$". But $\bar\kappa$ lies in stem 20, and so does
+      $2\bar\kappa$; the class of stem 40 meant is $2\bar\kappa^2$, as the same table prints "$\bar\kappa^3,2\bar\kappa^3$"
+      under stem 60.
+    sources:
+      - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the column of stem 40 (p. 24)', says: '"$\bar\kappa^2, 2\bar\kappa$"'}
+      - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the column of stem 60; Proposition 11.3 (p. 24)', says: '"$\bar\kappa^3, 2\bar\kappa^3$" under stem 60; $\bar\kappa$, of order 8, in the stem of $M^{20}(2)$'}
+    about:
+      - {atlas: classical_stable, source: {k: 40}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the table itself: the only class of the form $2\bar\kappa^a$ in stem 40 is $2\bar\kappa^2$ ($a=2$), the
+        pattern of the column of stem 60, $\bar\kappa^3,2\bar\kappa^3$.
+      by:
+        - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the columns of stems 40 and 60 (p. 24)'}
+    atlas_choice: >-
+      No atlas value changes: no item cites Corollary 11.2, and the values of stem 40 (`iwx_stable_stems_20_90`,
+      `ravenel_stable_stems_34_45_two_primary`) do not rest on it.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Corollary 11.2 and Proposition 11.3 read on the page image of p. 24 (140 dpi; the table at 400 dpi): the bar stands
+        over $\kappa$ in both terms of the column of stem 40. That $\bar\kappa$ is in stem 20 is the report's ($M^{20}(2)$
+        in the proof of Proposition 11.3); the step to $2\bar\kappa^2$ is the atlas's reading.
+    added: '2026-12-07'
+  - id: hm_1998_cor_11_2_stem_42
+    kind: misprint
+    title: Hopkins–Mahowald 1998, Corollary 11.2, "$\eta^2\kappa^2$" under stem 42
+    statement: >-
+      Under stem 42 the table of Corollary 11.2 prints "$\eta^2\kappa^2$", without the bar. But $\kappa$ lies in stem 14
+      (the same table), so $\eta^2\kappa^2$ would lie in stem 30. The class meant is $\eta^2\bar\kappa^2$ in stem
+      $2+40=42$, after $\bar\kappa^2$ under stem 40 and $\eta\bar\kappa^2$ under stem 41.
+    sources:
+      - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the column of stem 42 (p. 24)', says: '"$\eta^2\kappa^2$", no bar over $\kappa$'}
+      - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the columns of stems 14, 40 and 41 (p. 24)', says: '$\kappa$ under stem 14; $\bar\kappa^2$ under 40; $\eta\bar\kappa^2$ under 41'}
+    about:
+      - {atlas: classical_stable, source: {k: 42}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the table itself: with $\eta$ in stem 1, $\kappa$ in stem 14 and $\bar\kappa$ in stem 20, the only
+        product $\eta^2x^2$ with $x\in\{\kappa,\bar\kappa\}$ in stem 42 is $\eta^2\bar\kappa^2$, the next term of the
+        columns 40 and 41.
+      by:
+        - {ref: HopkinsMahowald1998, locator: 'Corollary 11.2, the columns of stems 14, 40, 41 and 42 (p. 24)'}
+    atlas_choice: >-
+      No atlas value changes: no item cites Corollary 11.2, and the values of stem 42 (`iwx_stable_stems_20_90`,
+      `ravenel_stable_stems_34_45_two_primary`) do not rest on it.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Corollary 11.2 read on the page image of p. 24 (140 dpi; the table at 400 dpi): the column of stem 42 prints
+        $\kappa$ without the bar, while the columns of stems 40 and 41 print $\bar\kappa$. The step to
+        $\eta^2\bar\kappa^2$ is the atlas's reading.
+    added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

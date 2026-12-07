@@ -238,6 +238,9 @@ From the second SEO audit's action plan (fixes 6–12).
   $n=1$), `andrews_w1_periodic_eta2_eta4_c`, `andrews_w1_periodic_sigmabar_c`, `andrews_w1_periodic_sigmabar_nu_c` (from
   $n=0$), each "nonzero". The beyond note `andrews_w1_periodic_families` leaves. The wider window adds 792 grid cells
   and 21 open cells (15 from families already in the data, 6 from the new ones).
+- Hopkins–Mahowald 1998, Corollary 11.2 (Konrad: "They should go under Dissent"): two resolved misprints of the table,
+  `hm_1998_cor_11_2_stem_40` ("$2\bar\kappa$" under stem 40, meant $2\bar\kappa^2$) and `hm_1998_cor_11_2_stem_42`
+  ("$\eta^2\kappa^2$" under stem 42, meant $\eta^2\bar\kappa^2$). Neither changes an atlas value.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
