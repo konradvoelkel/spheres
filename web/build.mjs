@@ -1582,7 +1582,7 @@ const unseenSection = !UNSEEN.length ? "" :
   `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not found a copy. ` +
   `If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ` +
   `please ${WRITE ? `use <a href="/contribute/">Add information</a> or ` : ""}write to the address in the <a href="/impressum/">Impressum</a>. ` +
-  `A statement checked by a reader is recorded as such; the atlas marks a citation as checked only once its own maintainers have read it.</p>` +
+  `When a copy turns up, the cited statement is read at its page (so far always by Claude) and only then marked <em>citation checked</em>, with who read it and when; a reader's report alone does not mark it checked.</p>` +
   `<ol class="unseen">${UNSEEN.map((r) => `<li id="unseen-${esc(r.id)}">${refCite(r)} <a href="#ref-${esc(r.id)}">In the list</a>` +
     `<br>Would settle: ${inline(r.not_seen.wanted, r.id)}` +
     `<br><span class="legend">${r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet."}</span></li>`).join("")}</ol>`;
@@ -1621,7 +1621,7 @@ const writePage = (path, o) => page(path, WRITE ? { ...o, body: o.body + (o.tail
 // The pull-request path, once the repository is public (PUBLIC_REPO in site.env); the rules are CONTRIBUTING.md's.
 const PULL_REQUEST = !REPO ? "" : `\n<section id="pull-request">
 <h2>As a pull request</h2>
-<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until a maintainer has read the cited statement; the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the MIT licence.</p>
+<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until the cited statement has been read at its locator (so far every such check was made by Claude); the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the MIT licence.</p>
 </section>`;
 writePage("/contribute/", {
   title: "Add information", narrow: true, script: true, noindex: true,

@@ -12,7 +12,7 @@ Konrad's. What could be prepared without going public is prepared (§4).
 stays the door for most mathematicians (a reference and a sentence are enough; a moderator and Claude do the YAML).
 Pull requests suit the people who already work in git: corrections to the code, a table typed in from a paper, a
 new map rule. Both doors end in the same place, a change to `data/atlas.yaml` that the validator accepts and that
-stays `unverified` until a maintainer has read the cited statement at its locator.
+stays `unverified` until the cited statement has been read at its locator (so far always by Claude).
 
 | | Form ("Add information") | Pull request |
 |---|---|---|
@@ -20,7 +20,7 @@ stays `unverified` until a maintainer has read the cited statement at its locato
 | What they write | a reference and a description; value, locator optional | the YAML itself, or a contribution file, or code |
 | Who turns it into data | a moderator, with a Claude draft (`/mod`) | the contributor |
 | Checks | `scripts/atlas/contrib.py` + validator on `/mod`; accept refused on an error | CI on the pull request (`ci.yml`, the same steps as `./check.sh`) |
-| Verification level | accept refuses a level above `unverified` unless the moderator ticks that the statement was read and says what was read | the maintainer's review (today); a CI guard (proposed below) |
+| Verification level | accept refuses a level above `unverified` unless the moderator ticks that the statement was read and says what was read | review before the merge (today); a CI guard (proposed below) |
 | Who merges | the publisher, after a moderator's accept | Konrad, after review; then his deploy |
 | Licence of what is written | CC0 1.0 dedication in the consent box | the same terms, stated in `CONTRIBUTING.md` and the PR template (decision below) |
 | Credit | the name on `/submissions/`, if given | the git history and the pull request |
@@ -29,8 +29,8 @@ stays `unverified` until a maintainer has read the cited statement at its locato
 `CONTRIBUTING.md`:
 
 - Every new value cites a source with a locator (theorem, proposition, table or page) and states its hypotheses.
-- `verification.level` stays `unverified`. `citation_checked` is set by a maintainer who read the statement at the
-  locator, in a commit of their own that also adds the log line to `docs/VERIFICATION.md`. The last step of the
+- `verification.level` stays `unverified`. `citation_checked` is set only after the statement was read at the
+  locator (so far always by Claude), in a commit of the atlas's own that also adds the log line to `docs/VERIFICATION.md`. The last step of the
   ladder is a Lean proof on mathlib and TauCeti without `sorry`; there is no expert-review step (Konrad,
   2026-12-07; `expert_reviewed` was retired from the schema the same day).
 - No Lean code in the data: a contribution may not add or change an item's `lean.statement` (Lean source; Lean can
@@ -53,7 +53,7 @@ directly; both are fine.
    check in CI on pull requests, `scripts/check_levels.py BASE HEAD`, that fails when any item's
    `verification.level` rises between the merge base and the head (a contributed Lean proof needs no such guard:
    CI's `lake build` and axiom audit check it). Fork
-   pull requests then cannot raise a level at all; the maintainer raises it in a commit of their own after reading.
+   pull requests then cannot raise a level at all; the level rises in a commit of the atlas's own, after the reading.
    Not built yet (TODO, before public).
 3. *Merging runs the contributor's code on the server.* The publisher (`service.publish`) builds `origin/main` in the
    unit that holds the GitHub deploy key (write access). After a merge, every script, the site build and any

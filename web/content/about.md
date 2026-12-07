@@ -57,7 +57,7 @@ So most of the time is spent in Python, checking the data against itself; Lean i
 {{/write}}
 {{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser, and they change nothing in the data by themselves. Confirmations count at once; a doubt counts once a moderator has looked at it, and a reason given with it is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
 
-{{#repo}}If you work in git, you can also send a pull request to [the repository]({{repo}}), for data or for code; [CONTRIBUTING.md]({{repo}}/blob/main/CONTRIBUTING.md) has the rules, the same as for every entry: a source with its locator, *unverified* until a maintainer has read the cited statement, and the checks passing.{{/repo}}
+{{#repo}}If you work in git, you can also send a pull request to [the repository]({{repo}}), for data or for code; [CONTRIBUTING.md]({{repo}}/blob/main/CONTRIBUTING.md) has the rules, the same as for every entry: a source with its locator, *unverified* until the cited statement has been read at its locator (so far always by Claude), and the checks passing.{{/repo}}
 
 
 ## Who runs it

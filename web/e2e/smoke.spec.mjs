@@ -858,7 +858,7 @@ test.describe("pull requests, once the repository is public", () => {
     await expect(pr.locator(`a[href="${REPO_URL}"]`)).toHaveText("github.com/konradvoelkel/spheres");
     await expect(pr.locator(`a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toHaveText("CONTRIBUTING.md");
     await expect(pr).toContainText("a source with its locator");
-    await expect(pr).toContainText("unverified until a maintainer has read the cited statement");
+    await expect(pr).toContainText("unverified until the cited statement has been read at its locator");
     await expect(pr).toContainText("CC0 1.0");
     await page.goto("/about/");
     await expect(page.locator(`#contributing ~ p a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toBeVisible();

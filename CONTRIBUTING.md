@@ -22,8 +22,9 @@ when it meets the rules every entry meets (`SPEC.md` has them in full):
 2. **Hypotheses stated.** Base, coefficients, completion or localization, range of validity: what the source
    assumes, the entry says.
 3. **`verification.level: unverified`.** Leave every item you add or change at `unverified`, with a note on what
-   you read (source version, theorem number, page). A maintainer who has read the cited statement at its locator
-   raises it to `citation_checked` in a commit of their own and logs what was read in `docs/VERIFICATION.md`. The
+   you read (source version, theorem number, page). The level rises to `citation_checked` only in
+   a commit of the atlas's own, after the cited statement has been read at its locator (so far every such check was
+   made by Claude), with what was read logged in `docs/VERIFICATION.md`. The
    step after that is a Lean proof on mathlib and TauCeti, without `sorry`. Pull requests that raise a level are
    not merged as they stand.
 4. **No Lean source in the data.** Do not add or change an item's `lean.statement`: the maintainers write the Lean
@@ -105,6 +106,6 @@ works if you prefer.
 
 ## What happens to a pull request
 
-A maintainer reads it, runs nothing of it locally before CI has, checks the cited statements at their locators for
-data, and merges or explains what is missing. After a merge the site is rebuilt from `main` with the next deploy.
+It is reviewed (nothing of it runs locally before CI has), the cited statements of a data change are read at their
+locators, and it is merged or answered with what is missing. After a merge the site is rebuilt from `main` with the next deploy.
 Verification levels rise afterwards, item by item, as the sources are read.

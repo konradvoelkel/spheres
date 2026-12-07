@@ -3,7 +3,7 @@
 ## 2026-12-07 — Pull requests beside the form, prepared for the public repository (not switched on)
 
 - Konrad's idea: once the repository is public, contributions also come as pull requests, for data and code, under
-  the same rules as the form (a source with its locator, `unverified` until a maintainer has read the statement,
+  the same rules as the form (a source with its locator, `unverified` until the statement has been read at its locator,
   the checks green). `research/going-public.md`: the recommendation, an audit
   before going public (secrets and paths in the history, private files, licences, README, GitHub settings, Zenodo)
   and the ordered checklist with the steps that are Konrad's.
