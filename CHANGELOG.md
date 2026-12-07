@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Dissent: "Didn't understand"
+
+- Konrad: what needs a real expert is recorded "completely in the atlas", under Dissent, in a category "didn't
+  understand". New erratum kind `unclear` (SPEC §13.14), shown on `/dissent/` as "Didn't understand" after the
+  disagreements: a passage the atlas could not settle by reading it on the page, with what is unclear, the possible
+  readings and what the atlas enters meanwhile; open until an expert or a later source settles it.
+- The literature campaign's `needs_konrad` papers now go to a verifier, who reads the flagged statement on the page
+  image; what stays unclear becomes such an entry (`research/literature/README.md`).
+- First entries, each read on the page by a verifier: Asok–Fasel's Corollary 6 ($j\leq3$ or $j\geq-3$?),
+  Asok–Bachmann–Hopkins' Theorem 7.2.2(1) (the range "$d\geq0$"), part ii) of the Appendix of Toda 1956 (neither reading
+  of its subscripts fits the later tables), and Ormsby's "copy" of $\pi_\star H\mathbb{Z}_2$ over $p$-adic fields
+  (quotient or subgroup?). New references `Toda1956` and `Ormsby2010Thesis`.
+
 ## 2026-12-07 — Lean sections show the proofs, and which cells are proved
 
 - Konrad opened `toda_unstable_table#n1_i1` (π₁(S¹) ≅ ℤ) and saw `by …`: the cell was proved, but the site printed

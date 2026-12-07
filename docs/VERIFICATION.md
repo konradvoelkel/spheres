@@ -3307,3 +3307,20 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | Bachmann2022Dedekind, arXiv:2006.02086v3 | Example 5.4 (pp. 11–12) and Remark 5.5 (p. 12), rendered
   pages | π_*(1_{Z[1/2]}[η^{-1}]): W(Z[1/2]) at 0, π^s_*[1/2] ⊕ coker / ker of 8n on W(Z[1/2])_(2) at 4n−1 / 4n,
   π^s_*[1/2] else; "W(Z[1/2]) ≃ Z[g]/(g², 2g)", g = ⟨2⟩ − 1 | beyond_eta_periodic_z_half
+- 2026-12-07 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Corollary 6, Theorem 5 and the display between them, p. 4;
+  Remark 4.4.6, p. 34 (rendered pages) | Cor. 6 printed "For j ≤ 3"; Thm 5: Ψ_{n,n,j} onto for j ≥ n − 3; stable group
+  colim_n π_{n+1,n+j}(P^{1∧n}); Rem. 4.4.6: (ψ_{n,n})_{−i} believed not onto for n ≥ 4, i ≤ n − 4 |
+  asok_fasel_2017_corollary_6_range (Didn't understand)
+- 2026-12-07 | AsokBachmannHopkins2023, arXiv:2306.04631v3 | Theorem 7.2.2(1)–(2), p. 70, and proof, p. 71 (rendered pages,
+  verifier) | (1) printed "For any d ≥ 0": π_{4+r,r}(S^{3+d,d}) ≅ π_{d+r,r}(S^{2d−1,d}), proof by the simplicial EHP
+  sequence; fails as written for d ≤ 3 against pi_8_5_of_s_5_3, afw_pi_9_5_of_s_6_3 and part (2) |
+  abh_2023_thm_7_2_2_range (Didn't understand)
+- 2026-12-07 | Toda1956, journal scan of J. Inst. Polytech. Osaka City Univ. Ser. A 7 (1956) (sha256 5975595e207e) |
+  title page (p. 103) and Appendix, pp. 144–145 (rendered pages, 400 dpi crop of part ii), read by the verifier) |
+  values "calculated … from the results of H. Cartan for the stable case"; part ii) prints Z_{pm}, Z_{pp−1}, Z_{pp} on
+  one baseline; parts i), iii), iv) agree with toda_1962_unstable_tables and toda_1966_5_primary_stems_20_42, part ii)
+  agrees under neither reading | reference Toda1956, toda_1956_appendix_ii (Didn't understand)
+- 2026-12-07 | Ormsby2010Thesis, local copy (page images) and Ormsby2011Padic, arXiv:1002.5007v2 | thesis Theorems
+  4.11–4.12 and Remark 4.18, pp. 50–52; article Theorem 5.13 and proof, p. 18 (rendered pages, verifier) | Γ = π★HZ_2
+  permanent in filtration 0, "represents a copy" in π★1^_2; the proof shows permanence and not being hit, nothing on
+  higher filtrations | reference Ormsby2010Thesis, ormsby_padic_copy_of_hz (Didn't understand)

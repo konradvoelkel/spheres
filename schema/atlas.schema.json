@@ -2370,7 +2370,7 @@
         "verification",
         "added"
       ],
-      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a disagreement (sources disagree and it is unclear who is right) or a citation (a wrong attribution or locator). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it (E048).",
+      "description": "A mistake in the literature (SPEC §13.14): a misprint (the source's own text settles it), an error (a wrong statement, with the reason), a disagreement (sources disagree and it is unclear who is right), a citation (a wrong attribution or locator) or unclear (\"didn't understand\": a passage the atlas could not settle by reading it, left to an expert: what is unclear, the possible readings, what the atlas enters meanwhile). Quotations in `says` at most 15 words (E046); a disagreement names at least two sources, and a resolved erratum names what settles it (E048).",
       "properties": {
         "id": {
           "type": "string",
@@ -2382,7 +2382,8 @@
             "misprint",
             "error",
             "disagreement",
-            "citation"
+            "citation",
+            "unclear"
           ]
         },
         "title": {

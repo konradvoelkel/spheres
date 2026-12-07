@@ -27,7 +27,7 @@ STATUSES = (
     "open_unknown",
 )
 LEVELS = ("citation_checked", "unverified")
-ERRATUM_KINDS = ("misprint", "error", "disagreement", "citation")
+ERRATUM_KINDS = ("misprint", "error", "disagreement", "citation", "unclear")
 ERRATUM_STATES = ("open", "resolved")
 
 Idx = Mapping[str, int]

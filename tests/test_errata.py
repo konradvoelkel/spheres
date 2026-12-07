@@ -175,6 +175,21 @@ def test_open_erratum_needs_no_by(validate_codes: ValidateCodes) -> None:
     assert validate_codes(d) == []
 
 
+def test_didnt_understand(validate_codes: ValidateCodes) -> None:
+    # "Didn't understand" (Konrad, 2026-12-07): one source is enough, open until an expert settles the reading
+    d = with_erratum(
+        kind="unclear",
+        sources=[{"ref": "Ref1", "locator": "Thm 2", "says": "a range printed as d ≥ 0"}],
+        resolution={"state": "open", "text": "Two readings; for an expert."},
+        verification={"level": "unverified"},
+    )
+    assert validate_codes(d) == []
+    assert domain.build(d).errata["typo"].kind == "unclear"
+    # settled later: then it names what settles it, like every erratum
+    d["errata"][0]["resolution"] = {"state": "resolved", "text": "Settled."}
+    assert "E048" in validate_codes(d)
+
+
 def test_domain_carries_errata() -> None:
     d = with_erratum()
     dom = domain.build(d)

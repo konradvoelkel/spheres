@@ -1206,13 +1206,21 @@ notes (§13.7):
 
 - **Item** `{id, kind, title, statement, sources, about?, resolution, atlas_choice, verification, added}`.
   `kind` is `misprint` (an obvious typo; the source's own text settles it), `error` (a wrong statement, with the reason it
-  is wrong), `disagreement` (sources disagree and it is unclear who is right) or `citation` (a wrong attribution or
-  locator). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
+  is wrong), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
+  locator) or `unclear` (shown as "Didn't understand", below). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
   cells as in notes (`{atlas, source, target?}`; without `target`, every target). `statement` (Markdown with TeX) says
   what is wrong or in dispute; `atlas_choice` what the atlas enters and why.
 - **States**: `resolution: {state, text, by?}` with `by` a list of `{ref, locator}`. `open`: it is not settled who is
   right (or what was meant); `resolved`: it is settled, and `by` names what settles it.
-- **Scope**: mistakes in the literature only. A transcription error of the atlas itself is corrected in the item and in
+- **Didn't understand** (Konrad, 2026-12-07: what needs a real expert is recorded "completely in the atlas", under
+  Dissent, in a category "didn't understand"). `kind: unclear` is a passage the atlas could not settle by reading it at
+  its locator on the page (not a garbled text layer: that is read on the page image first): a probable misprint whose
+  correction is not certain, a statement with two readings, an index or convention the atlas cannot translate with
+  confidence, a step it could not follow. `statement` says what is unclear and the possible readings, `sources` the
+  places read (one is enough), `atlas_choice` what the atlas enters meanwhile (often the cautious reading, or nothing).
+  It stays `open` until an expert or a later source settles the reading, then `resolved` with `by`. These are the
+  questions the literature campaign used to leave for Konrad (`needs_konrad`); a verifier records them here instead.
+- **Scope**: mistakes in the literature, and passages of it not understood, only. A transcription error of the atlas itself is corrected in the item and in
   `docs/VERIFICATION.md`, not recorded here. A web table that is not literature gets an erratum only with a reference
   record of its own.
 - **Verification** as for results: `citation_checked` only when both sides were read at their locators (logged in
@@ -1224,7 +1232,7 @@ notes (§13.7):
   than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources.
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
 - **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): open errata first, then resolved ones,
-  each grouped by kind (disagreements, errors, misprints, wrong citations), with the sources and their locators linked to
+  each grouped by kind (disagreements, didn't understand, errors, misprints, wrong citations), with the sources and their locators linked to
   `/refs/`, the cells it is about, the resolution and the atlas's choice. The drawer of a cell named in `about` shows one
   line per erratum, linked there; `/refs/` says "Errata here: N" under each reference named in an erratum.
 

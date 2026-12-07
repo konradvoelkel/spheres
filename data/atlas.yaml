@@ -3298,6 +3298,28 @@ references:
       Read as arXiv v3, pp. 11–12. Journal data (vol. 15, no. 2) and DOI from the bibliography of arXiv 2409.16962v4;
       the published version was not read. Its $\underline{\pi}_*$ of an $\eta$-periodic spectrum is indexed by the
       Milnor–Witt stem, as in the atlas's $\eta$-periodic atlas. In §5, 2 is invertible on all schemes.
+  - id: Toda1956
+    type: article
+    authors: [Hirosi Toda]
+    title: On the double suspension $E^2$
+    year: 1956
+    venue: Journal of the Institute of Polytechnics, Osaka City University, Series A
+    volume: '7'
+    pages: 103–145
+    note: >-
+      Read on the page images of the journal scan (No. 1-2, received March 31, 1956): the title page, Theorem (8.10) with
+      Corollary (8.11) (p. 143) and the Appendix (pp. 144–145). For $n$ even and $p$ odd, $p^2$ kills the cokernel of the
+      double suspension on $p$-components, so $p^n$ annihilates $\pi_i(S^{n+1};p)$ for all $i$ (Corollary (8.11)): the
+      exponent $p^{2m}$ of $S^{2m+1}$. The Appendix lists $p$-components of $\pi_i(S^{2m+1})$ below
+      $i=2m+2(p+2)(p-1)-3$, computed from Cartan's stable results; its part ii) does not match the later tables of Toda.
+  - id: Ormsby2010Thesis
+    type: thesis
+    authors:
+      - Kyle M. Ormsby
+    title: Computations in stable motivic homotopy theory
+    year: 2010
+    venue: PhD thesis, University of Michigan
+    note: "Read on the page images of a local copy (90 PDF pages; printed page = PDF page − 6): Remark 1.4, Theorems 1.27, 1.28, 1.44, 1.45, Remark 1.29, Convention 1.36 and Theorems 4.11–4.17. Its $S^{m+n\\alpha}$ is $(S^1)^{\\wedge m}\\wedge (\\mathbb{A}^1\\smallsetminus0)^{\\wedge n}$, the atlas's $S^{m+n,n}$. A \"$p$-adic field\" is nondyadic, $p>2$ (Convention 1.36), and $q$ is the order of its residue field. The 2011 article `Ormsby2011Padic` publishes the Adams–Novikov part."
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -17240,6 +17262,212 @@ errata:
         Table 2 and Landweber pp. 127, 135 read on the rendered pages. The identification of $\lambda$ with the
         $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's.
     added: '2026-12-06'
+  - id: asok_fasel_2017_corollary_6_range
+    kind: unclear
+    title: 'Asok–Fasel, Corollary 6: the stable KO-degree map onto $\GWsh^{-j}_{1-j}$ for $j\leq3$, or for $j\geq-3$?'
+    statement: >-
+      Corollary 6 of Asok–Fasel's paper on the KO-degree map prints the epimorphisms
+      $\pi^{s\mathbb{A}^1}_{1,j}(\mathbb{S}^0_k)\to\GWsh^{-j}_{1-j}$ for "$j\leq3$". The theorem it is derived from, and the
+      definition printed just before it, point to the opposite sign: the stable group is the colimit over $n$ of
+      $\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})\cong\pi_{n,n+j}(\mathbb{A}^n\smallsetminus0)$, and Theorem 5 makes
+      $\Psi_{n,n,i}$ onto for $i\geq n-3$, which for $i=n+j$ is $j\geq-3$. Remark 4.4.6 expects the unstable map not to be
+      onto for $i\leq n-4$, that is $j\leq-4$. So the printed range is probably a slip for $j\geq-3$, but the atlas cannot
+      rule out that a convention of the paper's (the sign of the contraction index) makes "$j\leq3$" right. In the atlas's
+      indexing the cells are $\pi_{1+j,j}(\mathbb{1})$. The question for an expert: for which $j$ do the epimorphisms hold,
+      $j\geq-3$ (all of them for $j\geq4$ too) or $j\leq3$?
+    sources:
+      - ref: AsokFasel2017KOdegree
+        locator: Corollary 6 (v2, p. 4)
+        says: 'epimorphisms of the stable groups onto $\GWsh^{-j}_{1-j}$, "For $j\leq3$"'
+      - ref: AsokFasel2017KOdegree
+        locator: Theorem 5 and the display before Corollary 6 (v2, p. 4)
+        says: '$\Psi_{n,n,j}$ is an epimorphism for $j\geq n-3$; the stable group is $\operatorname{colim}_n\pi_{n+1,n+j}(\mathbb{P}^{1\wedge n})$'
+      - ref: AsokFasel2017KOdegree
+        locator: Remark 4.4.6 (v2, p. 34)
+        says: 'the authors believe $(\psi_{n,n})_{-i}$ is not surjective in general for $n\geq4$ and $i\leq n-4$'
+    about:
+      - atlas: motivic_stable
+        source: {s: 5, w: 4}
+      - atlas: motivic_stable
+        source: {s: 6, w: 5}
+      - atlas: motivic_stable
+        source: {s: -3, w: -4}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read. Both readings agree for $-3\leq j\leq3$; they differ for $j\geq4$ (onto by the
+        derivation from Theorem 5) and for $j\leq-4$ (onto as printed, against Remark 4.4.6).
+    atlas_choice: >-
+      The atlas records the epimorphisms only where both readings agree, $-3\leq j\leq3$ (family
+      `af_ko_degree_onto_first_stem`), and nothing outside that range.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Corollary 6, Theorem 5 and the display between them (p. 4) and Remark 4.4.6 (p. 34) of arXiv 1403.4588v2 read on
+        the rendered pages on 2026-12-07. The translation $i=n+j$ and the conclusion that the derivation gives $j\geq-3$
+        are the atlas's.
+    added: '2026-12-07'
+  - id: abh_2023_thm_7_2_2_range
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(1): the first stem of $S^{3+d,d}$ and of $S^{2d-1,d}$, "for any $d\geq0$"?'
+    statement: >-
+      Theorem 7.2.2(1) of Asok–Bachmann–Hopkins (over a perfect field) gives isomorphisms
+      $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$ "for any $d\geq0$". For $d\geq4$ the target is the $(d-4)$-fold
+      simplicial suspension of the source and the isomorphism is suspension in the range of the EHP sequence the proof
+      cites; there it is clear. For $d\leq3$ the target sphere is smaller than the source and the printed statement cannot
+      hold as written: $S^{-1,0}$ is not a sphere; at $d=1$ the target $S^{1,1}=\mathbb{G}_m$ has no first stem, so every
+      first-stem sheaf of $S^{4,1}$ would vanish; at $d=3$, $r=5$ it would identify $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$
+      (Asok–Fasel–Williams) with $\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (Asok–Fasel), which
+      differ over $\mathbb{R}$; and part (2) of the same theorem gives a different answer at $d=3$. Possible readings: (a) a
+      misprint for $d\geq4$; (b) a slip in the target sphere, the statement meaning stability of the first stem under
+      simplicial suspension for every $d$; (c) the statement as printed, with the $d=3$ values of the atlas wrong, which
+      three agreeing sources make unlikely. The question for an expert: what is the range of 7.2.2(1), and is the target
+      sphere as printed?
+    sources:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(1) (v3, p. 70) and its proof (p. 71)
+        says: 'isomorphisms $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$, "For any $d\geq0$", by the simplicial EHP sequence'
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(2) (v3, p. 70)
+        says: 'at the same spheres an exact sequence with a cokernel term, not an isomorphism, for $d=3$'
+      - ref: AsokFasel2015JAMS
+        locator: Proposition 5.2.1
+        says: '$\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (as entered in `pi_8_5_of_s_5_3`)'
+      - ref: AsokFaselWilliams2020
+        locator: Theorem 3.3.10(1)
+        says: '$\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ (as entered in `afw_pi_9_5_of_s_6_3`)'
+    about:
+      - atlas: motivic_unstable
+        target: {p: 6, q: 3}
+        source: {a: 9, b: 5}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 3}
+        source: {a: 8, b: 5}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read. Reading (a) agrees with everything else the atlas has; it is the atlas's guess,
+        not a statement of the authors.
+    atlas_choice: >-
+      The atlas enters nothing from 7.2.2(1) for $d\leq3$ and keeps the Asok–Fasel and Asok–Fasel–Williams values at
+      $d=3$. For $d\geq4$ in characteristic $0$ the first stems are entered from the EHP step (`abh_first_stem_suspended`).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 7.2.2 and its proof read on the rendered pages 70–71 of arXiv 2306.04631v3 by the verifier on
+        2026-12-07; the values at $d=3$ are those of the atlas entries named, read earlier. That the printed statement
+        fails for $d\leq3$, and the readings (a)–(c), are the atlas's.
+    added: '2026-12-07'
+  - id: toda_1956_appendix_ii
+    kind: unclear
+    title: 'Toda 1956, Appendix ii): the $p$-components of $\pi_{2m+1+k}(S^{2m+1})$ in stems $pq-2$ and $pq-1$, $q=2(p-1)$'
+    statement: >-
+      The Appendix of Toda's paper on the double suspension lists the $p$-components ($p$ odd) of $\pi_{2m+1+k}(S^{2m+1})$
+      for small stems, computed from Cartan's stable results. Its parts i), iii) and iv) agree with every cell of the atlas
+      checked (Toda's 1962 tables at $p=3$, Toda 1966 at $p=5$). Part ii), the stems $k=pq-2$ and $k=pq-1$, prints
+      "$Z_{pm}$" for small $m$ and "$Z_{pp-1}$", "$Z_{pp}$" for large $m$, all on one baseline. Neither reading fits the
+      later tables. (A) Powers, $\mathbb{Z}/p^m$, $\mathbb{Z}/p^{p-1}$, $\mathbb{Z}/p^p$: this makes the two ranges of each
+      line agree where they overlap and fits $m\leq2$, but gives $\mathbb{Z}/9$ and $\mathbb{Z}/27$ for the 3-parts of
+      $\pi_{17}(S^7)$ and $\pi_{18}(S^7)$, where the atlas has $\mathbb{Z}/3$ and $\mathbb{Z}/9$, and stable orders
+      $p^{p-1}$ and $p^p$, against $\beta_1$ (order $p$) and the image of $J$ (order $p^2$). (B) Products, of which only
+      the $p$-part counts: right stably ($\mathbb{Z}/p$, $\mathbb{Z}/p^2$), but $\mathbb{Z}/p$ where the atlas has
+      $\mathbb{Z}/p^2$ for $2\leq m\leq p-1$, e.g. the 3-parts of $\pi_{15}(S^5)$ and $\pi_{16}(S^5)$. The question for an
+      expert: what did Toda intend in part ii), and was it corrected later, for instance in his p-primary papers of 1958?
+    sources:
+      - ref: Toda1956
+        locator: Appendix, part ii) (p. 144)
+        says: 'stem $pq-2$: "$Z_{pm}$" for $1\leq m\leq p-1$, "$Z_{pp-1}$" for $m\geq p-1$; stem $pq-1$: "$Z_{pm}$" for $1\leq m\leq p$, "$Z_{pp}$" for $m\geq p$'
+      - ref: Toda1962
+        locator: Ch. XIV, Tables I and II (pp. 186–187)
+        says: '3-parts in stem 10: $\mathbb{Z}/3$, $\mathbb{Z}/9$, $\mathbb{Z}/3$ on $S^3$, $S^5$, $S^7$; in stem 11: $\mathbb{Z}/3$ on $S^3$, $\mathbb{Z}/9$ from $S^5$ on (as entered in `toda_1962_unstable_tables`)'
+      - ref: Toda1966
+        locator: Theorem 11.1 (pp. 236–240)
+        says: '5-parts in stem 38: $\mathbb{Z}/5$ on $S^3$, $\mathbb{Z}/25$ on $S^5$ to $S^9$, $\mathbb{Z}/5$ from $S^{11}$ on; in stem 39: $\mathbb{Z}/5$ on $S^3$, $\mathbb{Z}/25$ from $S^5$ on (as entered in `toda_1966_5_primary_stems_20_42`)'
+    about:
+      - atlas: classical_unstable
+        target: {n: 5}
+        source: {i: 15}
+      - atlas: classical_unstable
+        target: {n: 5}
+        source: {i: 16}
+      - atlas: classical_unstable
+        target: {n: 7}
+        source: {i: 17}
+      - atlas: classical_unstable
+        target: {n: 7}
+        source: {i: 18}
+      - atlas: classical_unstable
+        target: {n: 7}
+        source: {i: 45}
+      - atlas: classical_unstable
+        target: {n: 7}
+        source: {i: 46}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read. Either part ii) is wrong, which is plausible for values derived from unpublished
+        stable computations, or its typesetting hides a third reading.
+    atlas_choice: >-
+      The atlas enters nothing from the 1956 Appendix and keeps the values of Toda's 1962 tables ($p=3$) and of Toda 1966
+      ($p=5$).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        The Appendix read on the page images of pp. 144–145 of the journal scan (400 dpi crop of part ii)) by the verifier
+        on 2026-12-07; the later values are those of the atlas entries named, read earlier. The two readings and the
+        comparison with them are the atlas's.
+    added: '2026-12-07'
+  - id: ormsby_padic_copy_of_hz
+    kind: unclear
+    title: 'Ormsby, $p$-adic fields: is $\pi_\star H\mathbb{Z}_2$ "a copy" inside the $2$-complete stems, or a quotient of them?'
+    statement: >-
+      Over a $p$-adic field, $p>2$, Ormsby shows that $\Gamma=\pi_\star H\mathbb{Z}_2$, in filtration $0$ of the motivic
+      Adams–Novikov spectral sequence, survives to $E_\infty$, and says it "represents a copy" of itself in
+      $\pi_\star\mathbb{1}^\wedge_2$; the thesis adds that this gives infinitely many nonzero components not seen before in
+      the stable stems. The proof shows only that these classes are permanent and not hit. Filtration $0$ of $E_\infty$ is
+      a quotient of $\pi_\star$ (the image of the Hurewicz map), so what the proof gives is (a) a quotient: $\pi_{-1,-i}$
+      and $\pi_{-2,-i-1}$ map onto $\mathbb{Z}/w_i$. The wording suggests (b) a subgroup, or the whole group if the higher
+      filtrations vanish in those degrees; the proof says nothing about higher filtrations there, or about a splitting by
+      the unit map $\mathbb{1}\to H\mathbb{Z}_2$. Both readings make these stems nonzero and dependent on the residue
+      field. The question for an expert: is $\mathbb{Z}/w_i$ a quotient only, a subgroup, or the group itself?
+    sources:
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.13 and its proof (v2, p. 18)
+        says: '$\Gamma$ is permanent and "represents a copy" of $(H\mathbb{Z}_2)_\star$ in $\pi_\star\mathbb{1}^\wedge_2$; proof: boundary of the spectral sequence and a dimensional analysis'
+      - ref: Ormsby2010Thesis
+        locator: Theorem 4.12 and its proof (p. 51), Theorem 4.11 (p. 50), Remark 4.18 (p. 52)
+        says: 'the same statement and proof; p. 50: a graded algebra with infinitely many nonzero components "previously undiscovered in the stable stems"'
+    about:
+      - atlas: motivic_stable
+        source: {s: -1, w: -2}
+      - atlas: motivic_stable
+        source: {s: -1, w: -3}
+      - atlas: motivic_stable
+        source: {s: -2, w: -3}
+      - atlas: motivic_stable
+        source: {s: -2, w: -4}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read. Reading (a) is what the proof supports; (b) is what the words suggest.
+    atlas_choice: >-
+      The atlas keeps reading (a): the family `ormsby_padic_hz_quotient` gives `surjects_onto` $\mathbb{Z}/w_i$ with the
+      groups open. Under (b) the bound would become `contains`, or the value $\mathbb{Z}/w_i$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 5.13 and its proof read on the rendered page 18 of arXiv 1002.5007v2 (2026-12-06), and Theorems 4.11, 4.12
+        and Remark 4.18 of the thesis on the page images of pp. 50–52 of a local copy by the verifier on 2026-12-07. That
+        the proof gives a quotient, and the readings (a) and (b), are the atlas's.
+    added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
