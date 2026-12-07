@@ -141,7 +141,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).
 
-### From the UX review with twelve personas (2026-12-06; findings in the local `UX-REVIEW-2026-12-06.md`)
+### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `UX-REVIEW-2026-12-0[67].md`)
 
 Display (correctness first):
 - [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field (2,017 links from the motivic unstable atlas, and
@@ -154,40 +154,54 @@ Display (correctness first):
   prime, or show invariant factors where every summand is cyclic?
 
 Finding one's way:
-- [ ] Classical unstable: open the grid at low n (n = 1…8 visible), not at n = 35.
 - [ ] Drawer: "Why this number: N notes ↓" under Source (the notes start about 2,270 px down); carry the line "Written
   by Claude from the cited passages" into the drawer's notes.
-- [ ] `/notes/`: the two beginner notes first (or a "Start here" box); one figure (orders of the image of J per prime
-  against the stem); notes "beyond": 240 and E8, K₃(ℤ) = ℤ/48, π₃ tmf and Δ, where the pattern breaks; date the K3 note
-  by Atiyah's argument, not Freed 2012.
-- [ ] A diagram of the theories and the maps between them (functors), linked from `/maps/` and About; nLab links per
-  atlas, map and technique.
-- [ ] `/open/`: open problems first (only 3 of 18 are open); a "Known parts" column (2-complete, rational) for open
-  cells, and no wild guess that contradicts a known p-completion (π₂₆(S²): ℤ/4 at 2, guess ℤ/2⊕ℤ/2).
+- [ ] `/notes/`: the beginner notes (stem 0, stem 1, the Hopf invariant) first, or a "Start here" box; one figure
+  (orders of the image of J per prime against the stem), and one on the home page (the Hopf fibration, or the stem-k
+  diagonal of the grid).
+- [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
+- [ ] `/open/`: fold the open-cells tables per atlas, with a count (the page is about 179,000 px tall on a phone, the
+  open cells start near 31,000 px); a "Known parts" column (2-complete, rational) beside each open cell.
+- [ ] A cell opened from a link (`#cell=2_30` at 1024 px) lands under the drawer: check this again with the grid map.
+- [ ] `/refs/`: "Sources not yet seen" links the heading under the poster, so the poster is cut off above; put the
+  anchor on the poster, and the poster nearer the top (it comes after 174 references).
+- [ ] Base buttons with long labels ("p-adic field F (finite over Qₚ)", "field k of characteristic 2", "Spec ℤ₍ₚ₎, p>5
+  prime" beside "char 0", "ℂ"): short labels, the long form as tooltip.
+- [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
+  atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
+- [ ] Grid cells' `aria-label` names base ids ("W(perfect_field)", "GW(char0_field)"): use the base's label.
+- [ ] The "proved in Lean" badge on item pages is not a link to their `#lean`; `/news/`, "What the first release will
+  contain", names neither `/data/` nor the Lean proofs.
 - [ ] Entry pages: "In the other atlases" collapsed, one line per map (π₅₁ repeats one rule 48×).
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
   cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 - [ ] The cell hash is `n_i` while the drawer says "i = 14, n = 6": document it in Conventions or accept `i,n`.
-- [ ] No `/api/votes` request when the write path is off (two 404s per drawer).
 
 Citing and data (LMFDB, Belmans):
-- [ ] Copy and print: KaTeX copy-tex (pasted values are TeX), CSV/LaTeX of a grid, table pages in Toda's n×k layout.
+- [ ] Copy and print: KaTeX copy-tex (pasted values are TeX), CSV/LaTeX of a grid, table pages in Toda's n×k layout;
+  copying table rows takes the vote buttons along ("✓ confirm 0 ⚑ doubt 0").
+- [ ] `/data/classical-*-cells.json` files classical values under `"level": "sections"` (the pages no longer say so);
+  rename only with a note in the data's changelog, since readers of the JSON may rely on it.
+- [ ] About credits the classical stable table to Hatcher alone, though it is checked cell by cell against Toda
+  pp. 186–189 (`/classical-stable/t/toda_stable_stems/`).
 
 Lean and AI provers:
 - [ ] `/lean/statements.json` with all statements; per target its own declaration (not "… and 74 more"); targets
   without a statement or with placeholders in a list of their own.
-- [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements; a route to report a proof
-  (contribute takes a link to a Lean proof, `/lean/#targets` says where).
+- [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
 - [ ] `/conventions/`: a section on bases (SH(S) over Spec ℤ, ℤ₍ₚ₎; finite fields; char 2), "geometric fixed points
-  Φ^{C₂}", "complex realization = Betti realization".
+  Φ^{C₂}", "complex realization = Betti realization" (its map table still says "fixed points" and "complex
+  realization" without either word).
 - [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
   underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
 
 Needs Konrad:
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10):
-  whether the authors were told (the entries say "Argument drafted by Claude, not expert reviewed" since 2026-12-06).
+  whether the authors were told (the entries say "Argument drafted by Claude; not checked by a second reader").
+- [ ] The motivic unstable page's start sphere: S^{1,1} (π₁,₁(S¹,¹) in view) instead of S^{3,2} is a one-line
+  `default_target` change, but it breaks existing `/motivic-unstable/#cell=` links and smoke tests that assume S^{3,2}.
 
 ### Code
 
