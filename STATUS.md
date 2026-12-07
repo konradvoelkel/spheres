@@ -16,12 +16,12 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 22 |
 | Maps | 16 |
 | Map rules | 42 |
-| References | 184 (6 not yet seen) |
+| References | 189 (6 not yet seen) |
 | Techniques | 28 |
-| Notes | 42 (interpretation 17, numerology 13, beyond 12) |
+| Notes | 46 (interpretation 18, numerology 15, beyond 13) |
 | Problems | 19 (proved 8, partly 6, open 4, refuted 1) |
 | Errata | 34 (resolved 18, open 16) |
-| Efforts | 114 (formalization 92, tool 22; 41 partly unconfirmed) |
+| Efforts | 115 (formalization 93, tool 22; 42 partly unconfirmed) |
 | Formalization targets | 18 |
 | Lean statements | 741 generated, 170 items skipped (localized 96, open 60, symbol 7, expression 3, qualifier 2, direct_sum 1, exponent 1) |
 
@@ -35,7 +35,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Rules | 22 | 0 |
 | Map rules | 41 | 1 |
 | Maps | 14 | 2 |
-| Notes | 40 | 2 |
+| Notes | 43 | 3 |
 | Problems | 19 | 0 |
 | Errata | 34 | 0 |
 <!-- status-numbers:end -->

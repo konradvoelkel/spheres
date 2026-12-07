@@ -1632,6 +1632,31 @@ key, nothing counted.
   both schemas, the spheres split the atlas, an item's own values only); Playwright "citing" reads `/data/cells.json`, a
   per-atlas file and an item page's file, presses "Download PDF", and checks the print layout.
 
+### 13.27 Results resting on unaudited machine proofs (Konrad, 2026-12-07; first case: the 2026 resolution release)
+
+On 6 December 2026 an unsigned Lean 4 project of about 4.5 million lines was released on Bhargav Bhatt's IAS pages. It
+claims resolution of singularities and semistable reduction in positive and mixed characteristic. Its expositions are
+reported to be machine-written, the sender to be anonymous, and no human-written preprint exists. Konrad: anything
+that rests on these claims stays conditional and unverified until human-written preprints and an audit of the Lean
+definitions and axioms exist. His note called this "status: conditional-2026-lean-release". The schema gets no new
+status for it. The mapping onto what exists:
+
+- **Reference** `ResolutionLean2026` (the overview, `type: misc`, author `Anonymous`). Its note says what was read, the
+  file's hash, and what is known only second hand (authorship, LLM exposition).
+- **Machine effort** `resolution_lean_2026` (§13.17), `status: announced` and `unconfirmed: true`. It holds the claimed
+  statements, the Lean names, the toolchain and Mathlib pins, and Konrad's rule.
+- **Note** `beyond_char_p_inverted_and_resolution_2026` (kind `beyond`, `unverified`). It sits on the
+  characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$ and says why they invert $p$ (Röndigs–Spitzweck–Østvær's
+  compatible pairs; Hopkins–Morel–Hoyois). It notes that Bachmann–Hopkins remove the Hopkins–Morel part without
+  resolution, and that no value rests on the release.
+- **A value resting on it** (none today) enters with `status: conditional` and `verification.level: unverified`. It
+  cites `ResolutionLean2026` at the Lean theorem name it uses, and every source that derives the value from it. It
+  never replaces a value that holds today (the resolver prefers proved over conditional, §2.2.1). `conditional_on`
+  takes entry ids only (E017, E040). Pointing it at the effort needs a small change, proposed and not built:
+  `conditional_on` would also accept an effort id. Until Konrad decides, such a value waits in TODO.
+- **Lifting the condition**: the preprints and an audit move the effort to `project_complete`. The values that rest on
+  it then follow the usual path to `citation_checked`, reading the preprints at their locators.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the

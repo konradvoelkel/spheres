@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — The 2026 resolution release: recorded, nothing rests on it
+
+- Konrad asked to record the release of 6 December 2026 on Bhatt's IAS pages: an unsigned Lean 4 project (about 4.5
+  million lines, Lean v4.33.1 over a pinned Mathlib). It claims resolution of singularities over perfect and F-finite
+  fields of characteristic $p$, over $\mathbb{Z}$ and over quasi-excellent bases with F-finite residue fields, and
+  semistable reduction over every discrete valuation ring. New: reference `ResolutionLean2026`, machine effort
+  `resolution_lean_2026` (`announced`, `unconfirmed`), and the "Beyond the atlas" note
+  `beyond_char_p_inverted_and_resolution_2026` on the characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$.
+  Konrad's rule, mapped onto the schema in SPEC §13.27: what rests on the release is conditional and unverified until
+  human-written preprints and an audit of the Lean exist. No value changes. No source derives a value of the atlas
+  from the release, and the $[1/p]$ in those cells comes from Röndigs–Spitzweck–Østvær's compatible pairs and from
+  Hopkins–Morel–Hoyois. Bachmann–Hopkins (2026) remove the Hopkins–Morel part without resolution.
+
 ## 2026-12-07 — Four sources not yet seen; Konrad's part5 delivery read
 
 - Konrad found no copy of four works; each is now a reference marked `not_seen` and listed on `/refs/` under

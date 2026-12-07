@@ -71,9 +71,16 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `iwx_stem_40_two_versions`; the 2023 value agrees with Ravenel and Kochman), and stems 84, 86, 87, which the 2023 table
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
+- [ ] The 2026 resolution release (SPEC §13.27): should `conditional_on` also accept an effort id (`resolution_lean_2026`), so that a value resting on the release can be entered as conditional? Not built. No such value exists yet.
 
 ### Data
 
+- [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
+  watch for the human-written preprints and for an audit of the Lean definitions and axioms (`#print axioms` on the main
+  theorems; whether `IsRegularSemistable`, the blowup and quasi-excellence definitions say what the overview says).
+  Read the release page itself; on 2026-12-07 it sat behind a bot check, so authorship and the LLM exposition are
+  known only second hand. Then move the effort on from `announced`, and look again for a source that derives integral
+  characteristic-$p$ values from resolution. None does today, and Bachmann–Hopkins 2026 already remove Hopkins–Morel's $[1/p]$.
 - [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them.
   The author crawl stops (Konrad, 2026-12-06); instead, once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on
   homotopy groups of spheres in the atlases' theories and triage them. Next look: early January 2027.
