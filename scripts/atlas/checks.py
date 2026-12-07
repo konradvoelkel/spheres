@@ -661,8 +661,15 @@ def _erratum(A: Atlas, er: dict[str, Any], P: tuple[Any, ...]) -> list[Finding]:
     return out
 
 
+# SPEC §13.27: an effort whose own claims nobody has audited yet; what rests on it stays unverified (E093).
+AUDITED_EFFORT = ("in_mathlib", "project_complete")
+
+
 def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     out = []
+    efforts = {
+        str(ef.get("id")): ef.get("status") for _, ef in _items(d, "efforts")
+    }
     for key in ITEM_LISTS:
         for i, it in _items(d, key):
             P: Path = (key, i)
@@ -691,12 +698,25 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 it.get("verification") or {}, P + ("verification",)
             )
             for j, c in enumerate(it.get("conditional_on", []) or []):
-                if c not in A.entries:
+                if c not in A.entries and c not in efforts:
                     out.append(
                         Finding(
                             "E017",
-                            f"unknown entry {c!r}",
+                            f"unknown entry or effort {c!r}",
                             P + ("conditional_on", j),
+                        )
+                    )
+                elif (
+                    c in efforts
+                    and efforts[c] not in AUDITED_EFFORT
+                    and (it.get("verification") or {}).get("level")
+                    != "unverified"
+                ):
+                    out.append(
+                        Finding(
+                            "E093",
+                            f"conditional on the unaudited effort {c!r} ({efforts[c]}) but not unverified",
+                            P + ("verification", "level"),
                         )
                     )
             vals = [it.get("value") or {}] + [

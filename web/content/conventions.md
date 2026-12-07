@@ -60,7 +60,7 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 |---|---|
 | proved | a published or posted proof exists (cited with a locator) |
 | announced | stated by its authors without a proof (an announcement, e.g. a note in the Proc. Japan Acad.), cited with a locator; where a proof exists for the same value, that one is shown |
-| conditional | proved assuming the linked entries |
+| conditional | proved assuming the linked entries, or resting on an unaudited formalization (a machine effort, then never above "unverified") |
 | conjecture | stated as a conjecture in the cited source |
 | open / unknown | no determination is known to the curators; partial information is given as bounds |
 | bound only | an open item whose bounds hold, while the groups it is about take their value from other sources (the image of J as a summand of a known stem); not listed among the open problems |

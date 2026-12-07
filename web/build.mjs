@@ -399,6 +399,9 @@ function itemLink(id) {
   const n = NOTES_BY_ID[id];
   const pb = !it && !n && PROBLEMS_BY_ID[id];
   if (pb) return `<a href="${problemUrl(id)}" title="${esc(id)}">${inline(pb.title, id)}</a>`;
+  // `conditional_on` may name a machine effort (SPEC §13.27): link its row on /lean/ or /tools/.
+  const ef = !it && !n && (B.efforts || []).find((x) => x.id === id);
+  if (ef) return `<a href="/${ef.kind === "tool" ? "tools" : "lean"}/#effort-${esc(id)}" title="${esc(id)}">${inline(ef.title, id)}</a>`;
   if (!it && !n) return `<code>${esc(id)}</code>`;
   return `<a href="${n && !it ? `/notes/#${esc(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(it || n)}</a>`;
 }
@@ -1216,7 +1219,11 @@ const EFFORT_STATUS = { in_mathlib: "in mathlib", mathlib_pr_open: "pull request
 const urlLabel = (u) => u.replace(/^https:\/\//, "").replace(/\/$/, "");
 const whereHtml = (ef) => ef.where.map((w) => `<a href="${esc(w.url)}">${esc(w.label || urlLabel(w.url))}</a>` +
   (w.decls?.length ? ` <span class="legend">${w.decls.map((d) => `<code>${esc(d)}</code>`).join(", ")}</span>` : "")).join("<br>");
-const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ");
+// Items whose value rests on the effort (`conditional_on`, SPEC §13.27), listed after those it is about.
+const RESTS_ON = {};
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
+const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ") +
+  (RESTS_ON[ef.id] ? `${ef.about?.length ? "<br>" : ""}<span class="legend">Conditional on it:</span> ${RESTS_ON[ef.id].map(itemLink).join(", ")}` : "");
 const effortTable = (efs, tool = false) => !efs.length ? "<p>None recorded yet.</p>" :
   `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">${tool ? "Computes" : "States"}</th>` +
   `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th scope="col">Atlas items</th></tr></thead><tbody>${efs.map((ef) =>

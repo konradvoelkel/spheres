@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Values may rest on a machine effort (`conditional_on` an effort)
+
+- Konrad: build it. `conditional_on` now also names an effort (SPEC §13.27), so a value resting on the 2026
+  resolution release can be entered as `conditional` on `resolution_lean_2026`. New check E093: while such an effort is
+  neither in mathlib nor complete, what rests on it stays `unverified`. The item's page links the effort, and the
+  effort's row on `/lean/` lists the items conditional on it. No value uses it yet.
+
 ## 2026-12-07 — leads pipeline: new papers, mathlib and TauCeti progress, weekly PRs (built, not live)
 
 - `research/leads-pipeline.md`: a daily program without AI finds leads, a weekly run with Claude turns them into a

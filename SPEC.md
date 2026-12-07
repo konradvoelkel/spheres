@@ -1649,11 +1649,13 @@ status for it. The mapping onto what exists:
   characteristic-$p$ cells that hold for $\mathbb{1}[1/p]$ and says why they invert $p$ (Röndigs–Spitzweck–Østvær's
   compatible pairs; Hopkins–Morel–Hoyois). It notes that Bachmann–Hopkins remove the Hopkins–Morel part without
   resolution, and that no value rests on the release.
-- **A value resting on it** (none today) enters with `status: conditional` and `verification.level: unverified`. It
-  cites `ResolutionLean2026` at the Lean theorem name it uses, and every source that derives the value from it. It
-  never replaces a value that holds today (the resolver prefers proved over conditional, §2.2.1). `conditional_on`
-  takes entry ids only (E017, E040). Pointing it at the effort needs a small change, proposed and not built:
-  `conditional_on` would also accept an effort id. Until Konrad decides, such a value waits in TODO.
+- **A value resting on it** (none today) enters with `status: conditional`, `conditional_on: [resolution_lean_2026]`
+  and `verification.level: unverified`. It cites `ResolutionLean2026` at the Lean theorem name it uses, and every source
+  that derives the value from it. It never replaces a value that holds today (the resolver prefers proved over
+  conditional, §2.2.1). Built 2026-12-07 (Konrad): `conditional_on` takes entry ids and effort ids (E017). An item
+  conditional on an effort that is neither `in_mathlib` nor `project_complete` must be `unverified` (**E093**). The
+  item's page links the effort's row ("conditional on …"), and that row on `/lean/` (or `/tools/`) lists the items
+  under "Conditional on it".
 - **Lifting the condition**: the preprints and an audit move the effort to `project_complete`. The values that rest on
   it then follow the usual path to `citation_checked`, reading the preprints at their locators.
 

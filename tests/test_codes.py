@@ -456,6 +456,24 @@ def m_e091(d: dict[str, Any]) -> None:
     d["references"][0]["not_seen"] = {"wanted": "w"}
 
 
+def m_e093(d: dict[str, Any]) -> None:
+    # a value resting on an unaudited machine proof, marked citation_checked (SPEC §13.27)
+    d["efforts"] = [
+        {
+            "id": "unaudited_release",
+            "kind": "formalization",
+            "title": "an unaudited Lean release",
+            "system": "lean4_project",
+            "status": "announced",
+            "what": "w",
+            "where": [{"url": "https://example.org/release"}],
+            "checked": {"on": "2026-12-07", "by": "test"},
+        }
+    ]
+    entry(d)["status"] = "conditional"
+    entry(d)["conditional_on"] = ["unaudited_release"]
+
+
 def m_w087(d: dict[str, Any]) -> None:
     # a problem whose history goes back in time
     d["problems"] = [
