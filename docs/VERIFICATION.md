@@ -3693,3 +3693,10 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   70: 2-primary v1-torsion 2^5·4^2, odd-primary ·, v1-periodic ·; 71: 2^6·4·8, ·, 16·27·5·7·13·19·37 ("n·m stands for
   Z/n ⊕ Z/m"): alternative (1) of the PNAS table in both stems | citations on classical_stable_pi_70_iwx,
   classical_stable_pi_71_iwx (status open_unknown unchanged)
+- 2026-12-07 | Asok–Bachmann–Hopkins (arXiv 2306.04631v3, literature cache `pdf/2306.04631v3.pdf`, sha256
+  d4bd95572c7e2c35) | 2.2.3, p. 13, 110 dpi | SH(k) := Spc(k)_*[(P¹)^{-1}], with the adjunction Σ^∞ ⊣ Ω^∞, Σ^∞
+  symmetric monoidal | map stab_motivic (the indexing on spheres is the atlas's)
+- 2026-12-07 | Dugger–Isaksen, Z/2-equivariant and R-motivic stable stems (arXiv 1603.09305v1, literature cache
+  `includer/1603.09305/paper.pdf`, sha256 94fb8120397bb3c9) | §1.2, p. 1, 110 dpi | R^{p,q} = (R^{1,0})^{⊕(p−q)} ⊕
+  (R^{1,1})^{⊕q} for p ≥ q, S^{p,q} its one-point compactification | map underlying_c2_unstable (underlying space S^p
+  is the atlas's step)

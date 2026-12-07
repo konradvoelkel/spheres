@@ -34,7 +34,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Tables | 40 | 1 |
 | Rules | 22 | 0 |
 | Map rules | 42 | 1 |
-| Maps | 14 | 2 |
+| Maps | 16 | 0 |
 | Notes | 47 | 3 |
 | Problems | 20 | 0 |
 | Errata | 39 | 2 |
@@ -82,7 +82,8 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
 - The write path's live checks (a vote and a doubt through moderation, a test submission rejected, the Playwright smoke
   against the live origin) and the first real "Draft with Claude" are still to do (`TODO.md`); the privacy text for
   the write path awaits Konrad's review.
-- The items left `unverified` (table above) say why in their `verification.note`; several maps are among them.
+- The items left `unverified` (table above) say why in their `verification.note`; every map has a
+  source read at a locator.
 - The $C_2$-unstable atlas has structure and links but no sourced values of its own. The étale atlas is filled by
   ℓ-completion of the classical values; Galois weights over finite fields are not modelled.
 - Problems (`problems`) are not in the typed domain (`scripts/atlas/domain.py`) yet.

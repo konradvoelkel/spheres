@@ -845,8 +845,8 @@ vocabularies:
       requires_property: null
       to_base: same
       description: $\Sigma^\infty_{\mathbb{P}^1}$; $\pi_{a,b}(S^{p,q})\to\pi_{a-p,\,b-q}(\mathbb{1})$.
-      citations: []
-      verification: {level: unverified, note: definition}
+      citations: [{ref: AsokBachmannHopkins2023, locator: '2.2.3 (v3, p. 13)', note: 'SH(k) := Spc(k)_*[(P¹)^{-1}] with the adjunction Σ^∞ ⊣ Ω^∞, Σ^∞ symmetric monoidal'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'definition read on the rendered page; the indexing π_{a,b}(S^{p,q}) → π_{a−p,b−q}(1) from Σ^∞S^{p,q} = Σ^{p,q}1 (Σ^∞ symmetric monoidal) is the atlas''s'}
     - id: complex_stable
       label: Complex realization
       kind: complex_betti
@@ -940,8 +940,8 @@ vocabularies:
       requires_property: null
       to_base: integral
       description: Forgetting the action; $S^{p,q}\mapsto S^p$.
-      citations: []
-      verification: {level: unverified, note: definition}
+      citations: [{ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 1)', note: 'S^{p,q} is the one-point compactification of R^{p,q} = (R^{1,0})^{⊕(p−q)} ⊕ (R^{1,1})^{⊕q}'}]
+      verification: {level: citation_checked, by: claude-opus-5-5, date: '2026-12-07', note: 'definition of S^{p,q} read on the rendered page; that its underlying space is S^p (R^{p,q} has real dimension p) is the atlas''s step'}
     - id: completion
       label: $\ell$-completion
       kind: completion

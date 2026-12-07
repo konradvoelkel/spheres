@@ -193,6 +193,9 @@ From the second SEO audit's action plan (fixes 6–12).
   Table 1, rows 70 and 71, cited on the open entries `classical_stable_pi_70_iwx` and `classical_stable_pi_71_iwx`. The
   IHÉS table gives one value per stem, alternative (1) of the PNAS table, which Burklund–Isaksen–Xu call incorrect;
   the entries stay open.
+- Maps: the last two without a source now cite one read at a locator: `stab_motivic` (Asok–Bachmann–Hopkins 2.2.3, the
+  definition of SH(k) and Σ^∞) and `underlying_c2_unstable` (Dugger–Isaksen §1.2, the spheres S^{p,q}); the indexing on
+  spheres is the atlas's step, as on `fixed_points_c2_unstable`. The rest of that proposal was already in.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

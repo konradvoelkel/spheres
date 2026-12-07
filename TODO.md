@@ -93,8 +93,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   homotopy groups of spheres in the atlases' theories and triage them. Next look: early January 2027.
 - [ ] Étale atlas: model Galois weights over finite fields.
 - [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
-- [ ] Maps without a source: `stab_motivic` and `underlying_c2_unstable` (definitions; read one at a locator). Not read:
-  Panin–Pimenov–Röndigs, the construction of the stable complex realization that Heller–Ormsby follow.
 - [ ] Import more published tables. Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
   differentials, hidden extensions and charts only), so their $\mathbb{C}$-motivic stems need the atlas's own reading of
   the $E_\infty$ charts, a derivation rather than a transcription (Stable-range imports, M4).
