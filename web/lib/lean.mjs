@@ -3,6 +3,8 @@
 
 /** Anchor of a statement on its item page (dots in table-cell keys would need escaping in selectors). */
 export const leanAnchor = (key) => `lean-${key.replace(/\./g, "-")}`;
+/** Anchor of a definition or lemma of the hand-written adapter (TauCeti.lean) on the page that shows it. */
+export const leanDefAnchor = (name) => `lean-def-${name.replace(/[.']/g, "-")}`;
 /** Anchor of a placeholder's row on /lean/. */
 export const phAnchor = (name) => `ph-${name.replace(/\./g, "-")}`;
 
@@ -23,10 +25,30 @@ export function byItem(LN) {
  * audit ran on it, otherwise what the file holds below ATLAS-PROOF.
  */
 export function proofLabel(s) {
-  if (s.audit) return s.audit === "sorry" ? "sorry (audited)" : s.audit;
+  if (s.audit) return s.audit === "sorry" ? "not proved yet (sorry)" : s.audit;
   if (s.proof === "sorry") return "sorry";
   if (s.proof === "edited") return "proof edited, not audited";
   return "not in the Lean files";
+}
+
+/** The few words a table cell's Lean link says: whether its statement is proved. */
+export function proofShort(s) {
+  if (s.audit === "proved") return "✓ proved";
+  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return "not proved yet";
+  return proofLabel(s);
+}
+
+/** The Lean text of a statement: the generated head and the proof below ATLAS-PROOF as the file holds it. */
+export function stmtCode(s, withDoc) {
+  const proof = s.proof === "edited" && s.proof_text ? s.proof_text : s.proof === "sorry" ? "  sorry" : "  …";
+  return `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n${proof}`;
+}
+
+/** Escaped Lean text with the adapter's names (`names`) linked to their source on the same page. */
+export function linkDecls(html, names) {
+  if (!names?.length) return html;
+  const alt = [...names].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  return html.replace(new RegExp(`(?<![\\p{L}\\p{N}_.'])(${alt})(?![\\p{L}\\p{N}_'])`, "gu"), (n) => `<a href="#${leanDefAnchor(n)}">${n}</a>`);
 }
 
 /** One statement to show for an atlas: an entry, else a family, a rule, a table cell; the shortest of its kind. */

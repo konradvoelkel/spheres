@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Lean sections show the proofs, and which cells are proved
+
+- Konrad opened `toda_unstable_table#n1_i1` (π₁(S¹) ≅ ℤ) and saw `by …`: the cell was proved, but the site printed
+  every proof as an ellipsis. Now each statement shows its proof as the Lean file holds it (`exact spherePi_one_one`)
+  and above it "✓ proved" with the axioms of the audit, or "not proved yet" over `sorry`. A table's Lean column says
+  "✓ proved" or "not proved yet" per cell instead of "statement"; the list's summary counts the proved ones.
+- Below the statements, the definitions and lemmas of `lean/AtlasOfSpheres/TauCeti.lean` that they use (what
+  `SpherePi` is, what `spherePi_one_one` rests on in TauCeti), their names linked from the statements.
+  `lean_report.py` cuts that file into its declarations (`adapter_decls`); `build/lean.json` carries each statement's
+  proof text, axioms and uses. SPEC §5.5 says so.
+
 ## 2026-12-07 — Pull requests beside the form, prepared for the public repository (not switched on)
 
 - Konrad's idea: once the repository is public, contributions also come as pull requests, for data and code, under

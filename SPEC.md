@@ -559,17 +559,24 @@ with the generator's reason and a category (`lean.SKIP_CATEGORIES`); the placeho
 `Core.lean` with their doc strings, ranked by the number of statements that need them; the Lean and
 mathlib pins. The placeholders a statement needs are the names it mentions, closed under the
 placeholders' signatures and group instances: what `#print axioms` reports (equal on all 441
-statements of the audit of 2026-12-04). `Core.lean`'s axioms and doc strings are the only thing read
-from a hand-written Lean file; proofs are read from the generator's marker blocks. The proof state
-is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited, missing).
+statements of the audit of 2026-12-04). From hand-written Lean files only two things are read:
+`Core.lean`'s axioms and doc strings, and the named top-level declarations of the adapter
+`TauCeti.lean` as text (2026-12-07). Proofs are read from the generator's marker blocks, as text. The
+proof state is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited,
+missing); a statement also carries the audit's axioms and the adapter's declarations that it and its
+proof use, closed under their own code.
 
 `/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
 reason; per atlas and kind), the placeholders as "what mathlib would need" with the items that need
 each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
 item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
 table, family and rule page has a Lean section with its statement(s) or the reason there is none; a
-table links each value to its cell's statement. The page never calls a statement proved while it
-depends on a placeholder or on `sorry`.
+table links each value to its cell's statement. Each statement shows its proof as the file holds it
+(never an ellipsis: Konrad read `by …` as "nothing here", 2026-12-07) and above it whether it is
+proved, with the audited axioms, or "not proved yet" for `sorry`; a table's Lean column says the same
+per cell. Below the statements, the adapter's definitions and lemmas they use (`SpherePi`,
+`spherePi_one_one`, …), with their names linked in the statements and proofs. The page never calls a
+statement proved while it depends on a placeholder or on `sorry`.
 
 ---
 

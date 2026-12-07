@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor } from "../lib/lean.mjs";
+import { byItem, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor } from "../lib/lean.mjs";
 
 const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
   ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
@@ -28,11 +28,36 @@ test("anchors have no dots, so they work as CSS selectors and fragment targets",
 
 test("proof labels never claim more than the audit or the file says", () => {
   assert.equal(proofLabel({ proof: "sorry", audit: null }), "sorry");
-  assert.equal(proofLabel({ proof: "sorry", audit: "sorry" }), "sorry (audited)");
+  assert.equal(proofLabel({ proof: "sorry", audit: "sorry" }), "not proved yet (sorry)");
   assert.equal(proofLabel({ proof: "edited", audit: null }), "proof edited, not audited");
   assert.equal(proofLabel({ proof: "edited", audit: "proved modulo placeholders" }), "proved modulo placeholders");
   assert.equal(proofLabel({ proof: "missing", audit: null }), "not in the Lean files");
   for (const p of ["sorry", "edited", "missing"]) assert.doesNotMatch(proofLabel({ proof: p, audit: null }), /^proved/);
+});
+
+test("a cell says whether its statement is proved; only the audit's \"proved\" counts", () => {
+  assert.equal(proofShort({ proof: "edited", audit: "proved" }), "✓ proved");
+  assert.equal(proofShort({ proof: "sorry", audit: "sorry" }), "not proved yet");
+  assert.equal(proofShort({ proof: "sorry", audit: null }), "not proved yet");
+  assert.equal(proofShort({ proof: "edited", audit: null }), "proof edited, not audited");
+  assert.equal(proofShort({ proof: "edited", audit: "proved modulo placeholders" }), "proved modulo placeholders");
+});
+
+test("the statement shows its proof as the file holds it, sorry as sorry (Konrad, 2026-12-07: \"by …\" read as nothing)", () => {
+  const head = "theorem t.n1_i1 :\n    Nonempty (Additive (SpherePi 1 1) ≃+ ℤ)";
+  assert.equal(stmtCode({ head, proof: "edited", proof_text: "  exact spherePi_one_one" }, false), `${head} := by\n  exact spherePi_one_one`);
+  assert.equal(stmtCode({ head, proof: "sorry" }, false), `${head} := by\n  sorry`);
+  assert.equal(stmtCode({ head, proof: "missing", doc: "/-- d -/" }, true), `/-- d -/\n${head} := by\n  …`);
+});
+
+test("adapter names link to their source: whole names only, the longest first", () => {
+  assert.equal(leanDefAnchor("Sphere.pt"), "lean-def-Sphere-pt");
+  const names = ["Sphere", "Sphere.pt", "SpherePi", "stableStemι"];
+  assert.equal(linkDecls("HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)", names),
+    'HomotopyGroup.Pi i (<a href="#lean-def-Sphere">Sphere</a> n) (<a href="#lean-def-Sphere-pt">Sphere.pt</a> n)');
+  assert.equal(linkDecls("MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx", names), "MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx");
+  assert.equal(linkDecls("(stableStemι k j)", names), '(<a href="#lean-def-stableStemι">stableStemι</a> k j)');
+  assert.equal(linkDecls("x", []), "x");
 });
 
 test("statements and skips by item", () => {

@@ -12,7 +12,7 @@ import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { variantFor } from "./assets/grid-core.js";
-import { byItem, proofLabel, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
+import { byItem, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -1086,7 +1086,27 @@ const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
   if (k === "code") return `<code>${esc(x)}</code>`;
   try { return tex(x, false, `Lean doc of ${where}`); } catch { return `<code>${esc(orig)}</code>`; }
 }).join("");
-const stmtCode = (s, withDoc) => `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n  ${s.proof === "sorry" ? "sorry" : "…"}`;
+// The hand-written adapter's definitions and lemmas that statements use (lean_report.adapter_decls), and one
+// statement with what is known of its proof above it: proved (with its axioms), or not yet.
+const ADAPTER = LN.adapter || { file: "", decls: {} };
+const proofNote = (s) => {
+  if (s.audit === "proved") {
+    const ax = s.axioms?.length ? `axioms ${s.axioms.map((a) => `<code>${esc(a)}</code>`).join(", ")}, Lean's standard ones` : "no axioms";
+    return `<span class="lean-ok">✓ proved</span> <span class="legend">no <code>sorry</code>; ${ax}</span>`;
+  }
+  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return `<span class="lean-open">not proved yet</span> <span class="legend">the proof is <code>sorry</code>, a stand-in for the missing proof</span>`;
+  return `<span class="legend">${esc(proofLabel(s))}</span>`;
+};
+const stmtBlock = (s, withDoc) => `<div class="lean-stmt" id="${leanAnchor(s.key)}"><p class="lean-proof">${proofNote(s)}</p>` +
+  `<pre id="${leanAnchor(s.key)}-code">${linkDecls(esc(stmtCode(s, withDoc)), s.uses)}</pre></div>`;
+const adapterBlock = (ss) => {
+  const used = Object.keys(ADAPTER.decls).filter((n) => ss.some((s) => s.uses?.includes(n)));
+  if (!used.length) return "";
+  // every name linked, then a declaration's own name unlinked (so that `Sphere.pt` is not cut into `Sphere` and `.pt`)
+  const pres = used.map((n) => `<pre id="${leanDefAnchor(n)}">${linkDecls(esc(ADAPTER.decls[n].text), used).split(`<a href="#${leanDefAnchor(n)}">${n}</a>`).join(n)}</pre>`).join("");
+  return `<details class="lean"><summary>What the names mean: ${used.length === 1 ? "the definition" : `the ${used.length} definitions and lemmas`} used here, from <code>${esc(ADAPTER.file)}</code></summary>` +
+    `<p class="legend">Written by hand on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}); linked names are defined in this file, every other name comes from mathlib or TauCeti.</p>${pres}</details>`;
+};
 const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
 // ---------- efforts (SPEC §13.17): formalizations elsewhere and computational tools ----------
 const EFFORTS = B.efforts || [];
@@ -1147,9 +1167,11 @@ function leanSection(id, facts = "") {
       `<dt>File</dt><dd>${files.map((f) => `<code>${esc(f)}</code>`).join(", ")}</dd>` +
       `<dt>Placeholders</dt><dd>${needsHtml(ss.flatMap((s) => s.needs))}</dd>` +
       `<dt>Proof</dt><dd>${proofs.map(([k, n]) => (one ? esc(k) : `${esc(k)}: ${n}`)).join("; ")}</dd></dl>`);
-    const pres = ss.map((s) => `<pre id="${leanAnchor(s.key)}">${esc(stmtCode(s, one))}</pre>`).join("");
-    out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}" hidden>Copy statement</button></p>`
-      : ss.length > 3 ? `<details class="lean"><summary>The ${ss.length} statements</summary>${pres}</details>` : pres);
+    const pres = ss.map((s) => stmtBlock(s, one)).join("");
+    const nProved = ss.filter((s) => s.audit === "proved").length;
+    out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy statement</button></p>`
+      : ss.length > 3 ? `<details class="lean"><summary>The ${ss.length} statements${nProved ? `, ${nProved === ss.length ? "all" : nProved} proved` : ", none proved yet"}</summary>${pres}</details>` : pres);
+    out.push(adapterBlock(ss));
   }
   else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
   if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
@@ -1161,7 +1183,8 @@ function leanSection(id, facts = "") {
   const efs = EFFORTS_BY[id] || [];
   if (efs.length) out.push(`<p>Formalized or computed elsewhere:</p><ul>${efs.map((ef) => `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> <span class="legend">(${esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})</span></li>`).join("")}</ul>`);
   if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item without a statement.</p>`;
-  return `${out.join("\n")}<p class="legend">Generated from the data by <code>scripts/sync_lean_stubs.py</code> and type-checked by <code>lake build</code>; ` +
+  return `${out.join("\n")}<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written by hand below them, ` +
+    `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
     `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while it depends on a placeholder or on <code>sorry</code>.</p>`;
 }
 
@@ -1217,7 +1240,7 @@ ${citeBox(f)}`;
 for (const t of B.tables) {
   // Each value links to its Lean statement (in the collapsed list below), or says why it has none.
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
-  const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}">statement</a>` : `<span class="legend">none</span>`; };
+  const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}"${s.audit === "proved" ? ' class="lean-ok"' : ""}>${esc(proofShort(s))}</a>` : `<span class="legend">no statement</span>`; };
   const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
 <p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
 ${actions(t, false)}

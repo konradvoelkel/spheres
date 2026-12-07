@@ -198,6 +198,8 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     rep = R.report(DOM, PLAIN, tmp_path / "lean", audit)
     by = {s["key"]: s for s in rep["statements"]}
     assert by["toda_stable_stems.k0"]["proof"] == "edited"
+    assert by["toda_stable_stems.k0"]["proof_text"] == "  exact foo"
+    assert "proof_text" not in by["toda_stable_stems.k1"]
     assert by["toda_stable_stems.k1"]["audit"] == "sorry"
     assert by["toda_stable_stems.k2"]["audit"] is None
     assert rep["audited"] and rep["summary"]["audit"] == {"sorry": 1}
@@ -206,3 +208,50 @@ def test_audit_and_edited_proofs(tmp_path: Path) -> None:
     assert {
         s["proof"] for s in rep["statements"] if s["kind"] == "map_rule"
     } == {"missing"}
+
+
+def test_adapter_declarations_and_what_each_statement_uses() -> None:
+    """TauCeti.lean is cut into its named declarations; a statement lists those its text and its
+    proof mention, closed under their code (Konrad, 2026-12-07: the page should show what a proof
+    rests on, not `by …`)."""
+    decls = R.adapter_decls(
+        (ROOT / "lean" / R.ADAPTER).read_text(encoding="utf-8")
+    )
+    assert {
+        "Sphere",
+        "Sphere.pt",
+        "SpherePi",
+        "StableStem",
+        "spherePi_one_one",
+    } <= set(decls)
+    assert decls["Sphere"]["kind"] == "abbrev"
+    assert decls["spherePi_one_one"]["text"].startswith("/-- `π₁(S¹) ≅ ℤ`")
+    assert (
+        "Circle.fundamentalGroupMulEquiv" in decls["spherePi_one_one"]["code"]
+    )
+    # sections, `variable` and `end` lines are not part of a declaration
+    assert all(
+        not re.search(r"^(section|end|variable)\b", d["text"], re.M)
+        for d in decls.values()
+    )
+    uses = R.Uses(decls)
+    assert uses(
+        "theorem x :\n    Nonempty (Additive (SpherePi 1 1) ≃+ ℤ) := by\n  exact spherePi_one_one"
+    ) == [
+        "Sphere",
+        "Sphere.pt",
+        "SpherePi",
+        "spherePi_one_one",
+    ]
+    assert uses("MotSphere k 2 1") == []
+    rep = R.report(DOM, PLAIN, ROOT / "lean")
+    by = {s["key"]: s for s in rep["statements"]}
+    s = by["toda_unstable_table.n1_i1"]
+    assert (
+        s["proof"] == "edited"
+        and s["proof_text"].strip() == "exact spherePi_one_one"
+    )
+    assert "spherePi_one_one" in s["uses"]
+    assert set(rep["adapter"]["decls"]) == {
+        n for st in rep["statements"] for n in st["uses"]
+    }

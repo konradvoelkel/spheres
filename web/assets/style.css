@@ -194,6 +194,11 @@ details.lean { margin: 0.4rem 0 0.8rem; }
 details.lean > summary { cursor: pointer; }
 details.lean[open] > summary { margin-bottom: 0.4rem; }
 details.lean pre { margin: 0.4rem 0; }
+.lean-stmt { margin: 0.6rem 0 0.8rem; }
+.lean-stmt pre { margin: 0.2rem 0 0; }
+.lean-proof { margin: 0; font-size: 0.9rem; }
+.lean-ok { color: var(--brand); font-weight: 600; }
+.lean-open { font-weight: 600; }
 .tablewrap tbody th[scope="rowgroup"] { background: var(--panel); font-weight: 600; }
 .tablewrap tbody th[scope="row"] { font-weight: normal; }
 /* contributions and votes (SPEC §14) */

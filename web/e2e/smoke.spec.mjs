@@ -554,7 +554,7 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   // every value of a table links to its own statement
   const cell = page.locator('td a[href^="#lean-"]').first();
   const target = (await cell.getAttribute("href")).slice(1);
-  await expect(page.locator(`pre#${target}`)).toContainText("C2StablePi");
+  await expect(page.locator(`#${target} pre`)).toContainText("C2StablePi");
   // a family on mathlib's homotopy groups only, proved with TauCeti, and an entry without a statement, with the reason
   await page.goto("/classical-unstable/f/pi_i_s1_vanishing/");
   await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
@@ -562,6 +562,22 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   // the top of the trust ladder (Konrad, 2026-12-07: no expert review): every Lean statement proved, so the badge
   await expect(page.locator(".badge.lean_proved")).toHaveText("proved in Lean");
   await expect(page.locator("main")).not.toContainText("expert reviewed");
+  // a table cell's statement shows its proof and says whether it is proved (Konrad, 2026-12-07: "by …" read as nothing);
+  // the lemma the proof names is on the same page, with its source
+  await page.goto("/classical-unstable/t/toda_unstable_table/");
+  await expect(page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]')).toHaveText("✓ proved");
+  await expect(page.locator('td a[href="#lean-toda_unstable_table-n2_i4"]')).toHaveText("not proved yet");
+  await page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]').click();
+  const n1i1 = page.locator("#lean-toda_unstable_table-n1_i1");
+  await expect(n1i1).toBeVisible();
+  await expect(n1i1.locator(".lean-proof")).toContainText("✓ proved");
+  await expect(n1i1.locator("pre")).toContainText("exact spherePi_one_one");
+  await expect(n1i1.locator("pre")).not.toContainText("…");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i4 .lean-proof")).toContainText("not proved yet");
+  await expect(page.locator("#lean-toda_unstable_table-n2_i4 pre")).toContainText("sorry");
+  await n1i1.locator('pre a[href="#lean-def-spherePi_one_one"]').click();
+  await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
+  await expect(page.locator("#lean-def-spherePi_one_one")).toContainText("Circle.fundamentalGroupMulEquiv");
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
   await expect(page.locator("h2#lean + p")).toContainText("No Lean statement");
   await expect(page.locator(".badge.lean_proved")).toHaveCount(0);

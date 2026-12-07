@@ -8,8 +8,11 @@ Which placeholders a statement needs is read off the statement that `lean.py` ge
 it mentions), closed under the placeholders' own signatures and their group instances, as Lean's
 `#print axioms` would report them; where the audit (`build/lean-audit.json`) ran, its
 classification is attached. `Core.lean` is hand-written: its axioms and their doc strings are the
-one thing read from a Lean file, by a parser that knows only the shape `/-- doc -/ axiom Name …`
-(a test checks that it sees every axiom). Proofs come from the generator's own marker blocks.
+one thing read from a Lean file for the placeholders, by a parser that knows only the shape
+`/-- doc -/ axiom Name …` (a test checks that it sees every axiom). Proofs come from the generator's
+own marker blocks. The classical definitions and the lemmas the proofs use are in the hand-written
+adapter `TauCeti.lean`; its top-level declarations are cut out as text (`adapter_decls`), so that a
+page can show what `SpherePi` is and what `exact spherePi_one_one` rests on.
 """
 
 from __future__ import annotations
@@ -107,6 +110,87 @@ class Needs:
             need |= more
 
 
+ADAPTER = "AtlasOfSpheres/TauCeti.lean"
+_MODS = r"(?:(?:noncomputable|private|protected)\s+)*"
+_DECL = re.compile(
+    rf"^{_MODS}(?P<kind>theorem|lemma|def|abbrev|instance)\b\s*(?P<name>[\w'.]+)?"
+)
+_STOP = re.compile(r"^(?:/-!|section\b|end\b|namespace\b|variable\b|open\b)")
+
+
+def adapter_decls(text: str) -> dict[str, dict[str, Any]]:
+    """The named top-level declarations of a hand-written Lean file, each with its doc string, as
+    text, by name: {kind, line (1-based, of the doc or the keyword), text, code (without the doc)}.
+    A declaration runs from its doc string or keyword to the next one, or to a section, `end`,
+    `variable` or `open` line; instances without a name are left out."""
+    chunks: list[list[tuple[int, str]]] = []
+    cur: list[tuple[int, str]] | None = None
+    has_decl = False
+    for i, line in enumerate(text.splitlines(), 1):
+        if _STOP.match(line):
+            cur = None
+            continue
+        if line.startswith("/--") or (
+            _DECL.match(line) and (cur is None or has_decl)
+        ):
+            cur = []
+            chunks.append(cur)
+            has_decl = False
+        if cur is None:
+            continue
+        cur.append((i, line.rstrip()))
+        if _DECL.match(line):
+            has_decl = True
+    out: dict[str, dict[str, Any]] = {}
+    for ch in chunks:
+        while ch and not ch[-1][1].strip():
+            ch.pop()
+        m = next((_DECL.match(t) for _, t in ch if _DECL.match(t)), None)
+        if not m or not m.group("name"):
+            continue
+        body = "\n".join(t for _, t in ch)
+        code = (
+            body.split("-/", 1)[1].lstrip("\n")
+            if body.startswith("/--")
+            else body
+        )
+        out[m.group("name")] = {
+            "kind": m.group("kind"),
+            "line": ch[0][0],
+            "text": body,
+            "code": code,
+        }
+    return out
+
+
+def _named(text: str, names: set[str]) -> set[str]:
+    """The names a piece of Lean text mentions as whole names (`Sphere` not in `MotSphere`)."""
+    return {
+        n
+        for n in names
+        if re.search(rf"(?<![\w.']){re.escape(n)}(?![\w'])", text)
+    }
+
+
+class Uses:
+    """The adapter's declarations a statement and its proof use, closed under their own code."""
+
+    def __init__(self, decls: dict[str, dict[str, Any]]) -> None:
+        self.line = {n: d["line"] for n, d in decls.items()}
+        names = set(decls)
+        self.deps = {
+            n: _named(d["code"], names) - {n} for n, d in decls.items()
+        }
+
+    def __call__(self, text: str) -> list[str]:
+        need = _named(text, set(self.deps))
+        while True:
+            more = set().union(*(self.deps[n] for n in need)) if need else set()
+            if more <= need:
+                return sorted(need, key=lambda n: self.line[n])
+            need |= more
+
+
 def toolchain(lean_dir: Path) -> dict[str, str]:
     tc = (lean_dir / "lean-toolchain").read_text(encoding="utf-8").strip()
     manifest = json.loads(
@@ -144,6 +228,13 @@ def report(
         (lean_dir / "AtlasOfSpheres" / "Core.lean").read_text(encoding="utf-8")
     )
     needs = Needs(phs)
+    adapter_path = lean_dir / ADAPTER
+    adapter = (
+        adapter_decls(adapter_path.read_text(encoding="utf-8"))
+        if adapter_path.exists()
+        else {}
+    )
+    uses = Uses(adapter)
     proofs: dict[str, dict[str, str]] = {}
     audited = (audit or {}).get("entries") or {}
     statements = []
@@ -158,6 +249,8 @@ def report(
             )
         bind = f" {b.binders}" if b.binders else ""
         head = f"theorem {b.key}{bind} :\n    {b.statement}"
+        proof = proofs[rel].get(b.key)
+        got = audited.get(b.key) or {}
         st: dict[str, Any] = {
             "key": b.key,
             "decl": L.decl(b),
@@ -166,10 +259,15 @@ def report(
             "kind": b.item_kind,
             "atlas": b.atlas,
             "needs": needs(f"{b.binders} {b.statement}"),
-            "proof": proof_state(proofs[rel].get(b.key)),
-            "audit": (audited.get(b.key) or {}).get("classification"),
+            "proof": proof_state(proof),
+            "audit": got.get("classification"),
             "head": head,
+            "uses": uses(f"{head}\n{proof or ''}"),
         }
+        if proof_state(proof) == "edited":
+            st["proof_text"] = proof
+        if "axioms" in got:
+            st["axioms"] = got["axioms"]
         if b.cell is not None:
             st["cell"] = {k: dict(v) for k, v in b.cell.items()}
         else:
@@ -230,6 +328,17 @@ def report(
             for c in sorted({s.category for s in skipped})
         },
         "placeholders": ph_rows,
+        # the adapter's declarations that some statement uses, in file order
+        "adapter": {
+            "file": f"lean/{ADAPTER}",
+            "decls": {
+                n: {k: d[k] for k in ("kind", "line", "text")}
+                for n, d in sorted(
+                    adapter.items(), key=lambda kv: kv[1]["line"]
+                )
+                if any(n in s["uses"] for s in statements)
+            },
+        },
         "statements": statements,
         "skipped": skips,
     }
