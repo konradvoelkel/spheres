@@ -676,10 +676,10 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(dd("Localized")).toContainText("rationalized value");
   await expect(drawer).not.toContainText("$\\mathbb");
   await expect(drawer).not.toContainText("zero sheaf");
-  // π_{6,4}(S^{3,2}) = ℤ/3 needs char ≠ 2 and k nonreal: the Base row says so, the cell carries †
-  await page.goto("/motivic-unstable/s/3-2/#cell=3.2_6.4");
-  await expect(dd("Base")).toContainText("perfect field k, with char");
-  await expect(dd("Base")).toContainText("nonreal");
+  // π_{8,5}(S^{5,3}) = ℤ/12·W needs k infinite and char ≠ 2: the Base row says so, the cell carries †
+  // (π_{6,4}(S^{3,2}), the earlier example, now leads with Asok–Fasel's integral bound and shows ∧₃ ℤ/3 beside it)
+  await page.goto("/motivic-unstable/s/5-3/#cell=5.3_8.5");
+  await expect(dd("Base")).toContainText("perfect field k, with k infinite, char");
   await expect(page.locator("#grid td.selected .glyph .hyp")).toHaveText("†");
   // motivic stable over ℂ, weight 0: the classical stem, not π^s_3; the family's writing stays in the drawer
   await page.goto("/motivic-stable/?base=C#cell=_.3.0");
