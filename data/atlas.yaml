@@ -3711,6 +3711,22 @@ references:
       that the suspensions $\alpha_k(i)$ are nonzero for every $i\geq3$, and Theorem 3 that they are not decomposable.
       Theorem 1 and its Corollary (pp. 1104–1105) give nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and
       $\pi_{4n+2}(SO(j))$.
+  - id: Toda1968PJA
+    type: article
+    authors: [Hirosi Toda]
+    title: Extended $p$-th powers of complexes and applications to homotopy theory
+    year: 1968
+    venue: Proceedings of the Japan Academy
+    volume: '44'
+    pages: 198–203
+    note: >-
+      Read on the page images of the journal scan (No. 4, communicated April 12, 1968), pp. 198, 201 and 203. An
+      announcement: extended $p$-th powers of complexes, $p$ odd, give relations in the $p$-primary stable stems (Theorems
+      3–5, p. 201): $\alpha_1\gamma^p=0$ if $p\gamma=0$, $\beta_1\gamma^p=0$ if $\alpha_1\gamma=0$; hence $\beta_2\beta_1^p=0$
+      and the vanishing of the $p$-component of the stem $2(p^2+2p)(p-1)-4$ (Corollary 1, using the vanishing of a
+      $p$-component shown in `Toda1967`), and the nilpotence of $\beta_s$, $1\leq s\leq p-1$ (Corollary 2). Theorem 3 with
+      $\gamma=\beta_1$ gives $\alpha_1\beta_1^p=0$, the Corollary of `Toda1967`; p. 201 says the construction proves the
+      main theorem of `Toda1967`.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -11004,11 +11020,16 @@ tables:
       - {ref: IsaksenWangXu2020PNAS, locator: 'Section 2, paragraph after Theorem 2.1 (v1, p. 3)', note: 'the first and third columns are the 2-primary component, the second and third the odd-primary components'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Remaining uncertainties, Section 7 (v1, pp. 11–12)', note: 'the stems with alternatives, left out of this table'}
       - {ref: IsaksenWangXu2023, locator: null, note: the full computation behind Table 1; not read for this table}
+      - {ref: Toda1968PJA, locator: 'Corollary 1 (p. 201)', note: 'for every odd p, β₂β₁^p = 0 and the p-component of the (2(p²+2p)(p−1)−4)-stem vanishes; at p = 3 the stem is 56, whose row here has no 3-primary summand; they agree'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: each row read on the page images and compared with the PDF text layer; the 2-primary parts agree with the 2-primary cells of the atlas in stems 20–33, 51, 56 (checked by script)
+      note: >-
+        each row read on the page images and compared with the PDF text layer; the 2-primary parts agree with the 2-primary
+        cells of the atlas in stems 20–33, 51, 56 (checked by script). On 2026-12-07 the 3-primary part of stem 56 (none)
+        checked against Toda, Proc. Japan Acad. 44 (1968), Corollary 1, p. 201, read on the page image: consistent; the
+        stem $2(p^2+2p)(p-1)-4=56$ at $p=3$ is the atlas's arithmetic.
     added: '2026-12-04'
     cells:
       - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}

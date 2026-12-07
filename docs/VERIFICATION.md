@@ -3580,3 +3580,11 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   H_p(α_1(3)) ≡ 1 (mod p), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3), i ≥ 3; the stable limit is Toda's α_k | same families
 - 2026-12-07 | Toda1960, same | title, introduction, p. 1102, 110 dpi | "Communicated by Saunders Mac Lane, May 18, 1960";
   throughout, p is an odd prime | reference Toda1960
+- 2026-12-07 | Toda1968PJA, journal scan of Proc. Japan Acad. 44, No. 4 (the literature cache's
+  `pdf/local-c9f53e56462d2423.pdf`, sha256 c9f53e56462d2423; printed page = PDF page + 197) | Theorems 3–5, Corollary 1 and
+  the paragraph before it, Corollary 2, p. 201, 150 dpi | for odd p: α₁γ^p = 0 if pγ = 0; β₁γ^p = 0 if α₁γ = 0; with
+  γ = β₁, s = 2 and the vanishing of the p-component of G_c ([7] = Toda 1967), β₂β₁^p = 0 and the p-component of the
+  (2(p²+2p)(p−1)−4)-stem group vanishes; β_s, 1 ≤ s ≤ p−1, nilpotent | table iwx_stable_stems_20_90 (stem 56, no
+  3-primary summand), reference Toda1968PJA
+- 2026-12-07 | Toda1968PJA, same | title, p. 198, and references, p. 203, 110 dpi | paper 46, "Comm. by Zyoiti Suetuna,
+  M.J.A., April 12, 1968"; [7] is Toda, Proc. Japan Acad. 43(9), 839–842 (1967) | reference Toda1968PJA

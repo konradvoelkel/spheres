@@ -155,6 +155,9 @@ From the second SEO audit's action plan (fixes 6–12).
   `Toda1960`; Theorem 2 (Toda's α_k(n) of order p on every S^n, n ≥ 3) as two bound-only families,
   `toda_1960_alpha_contains_z3` (Z/3 in the stems ≡ 3 mod 4 not ≡ 7 mod 8) and `toda_1960_alpha_contains_z15` (Z/15 in
   the stems ≡ 7 mod 8); the primes p ≥ 7 are in the statement only.
+- Toda, *Extended p-th powers of complexes and applications to homotopy theory* (Proc. Japan Acad. 44, 1968):
+  reference `Toda1968PJA`; Corollary 1 (the p-component of the stem 2(p²+2p)(p−1)−4 vanishes, stem 56 at p = 3) cited
+  on the table `iwx_stable_stems_20_90`, whose row 56 has no 3-primary summand.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
