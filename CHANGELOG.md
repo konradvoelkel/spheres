@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
+
+From the live SEO audit of the day (fixes 1–4).
+
+- Every stable stem has its page: `/classical-stable/stem/<k>/` for k = 0 to 127 (the 15 stems with entries of their
+  own, π₆₁ˢ = 0 and the Kervaire stems among them, had none and were 404). The page answers first (the integral value
+  and its source), then lists every entry about the stem, integral, at a prime and superseded. Neighbour links and the
+  stems index go stem to stem; all are in the sitemap (127 stays `noindex`); `/llms.txt` names the range, and the build
+  fails if a stem in it has no page.
+- An entry that a newer one supersedes (π₈₂ˢ and π₈₃ˢ "2-primary part not determined", π₅₁ˢ, π₆₀ˢ, π₆₂ˢ, a motivic
+  one) says so in a banner under its heading, with the newer value, status and source; its title and description start
+  with "Superseded:", it is `noindex, follow` and out of the sitemap, and `/open/` no longer lists it.
+- Grid cells carry their value once in the page's text: the hidden plain copy beside the typeset value is gone (it made
+  extracted text read "Z/24Z/24", 1,819 times on `/`); the link's `aria-label` keeps the plain value.
+- Titles have no TeX braces (π₁₇₊ₖ(S¹⁷), π₁,₋₁(𝟙), S^(2σ)), and the build fails on a brace or backslash in any title or
+  description. The katex macros (`\KM`, `\Gm`, …) and more commands get their Unicode form. The home page is
+  "Homotopy groups of spheres: tables in 8 atlases". Long titles shorten their suffix (": table", "…: <atlas> stems"):
+  132 over 70 characters, was 171. Sibling pages that shared a description name their own statement; technique
+  descriptions end at a sentence, never with "…"; the build fails on a description shared by two indexable pages.
+- Headings carry the titles' statements: item pages ("π₆₁ˢ = 0: the 61st stable homotopy group of spheres is trivial"),
+  atlas landing pages ("Table of … homotopy groups of spheres"), sphere, stem and open-cell pages, the home page. Plain
+  `<sub>`/`<sup>` get hidden TeX marks, so "π17(S10)" reads π_{17}(S^{10}) in extracted text.
+- Page sizes: `/` 1.33 → 1.24 MB, `/classical-unstable/` 1.31 → 1.22 MB; the sphere pages grow by a few kB (the marks).
+
 ## 2026-12-07 — Open cells on a page per atlas; every card of /lean/ a link
 
 - `/open/` keeps the problems of the field and the conjectures and lists the open cells by atlas; each atlas's open
