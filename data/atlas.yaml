@@ -15632,11 +15632,14 @@ entries:
       - ref: BurklundIsaksenXu2024
         locator: Section 1.2 (v1, p. 5)
         note: states the value, citing a personal communication of machine computations; "not proved in this manuscript"
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 70 (v3, p. 6)
+        note: 'the IHÉS table gives one value, 2-primary v1-torsion (Z/2)^5 + (Z/4)^2 (alternative (1)); Burklund–Isaksen–Xu §1.2 call it incorrect'
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives, and the later determination is announced, not proved"
+      note: "the open status is the source's: the PNAS Table 1 lists alternatives, and the later determination is announced, not proved; IsaksenWangXu2023 Table 1 row 70 read on the rendered p. 6 of v3 on 2026-12-07 (claude-opus-5-5)"
     lean:
       status: none
     added: '2026-12-04'
@@ -15671,11 +15674,14 @@ entries:
       - ref: BurklundIsaksenXu2024
         locator: Section 1.2 (v1, p. 5)
         note: states the value, citing a personal communication of machine computations; "not proved in this manuscript"
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 71 (v3, p. 6)
+        note: 'the IHÉS table gives one value, 2-primary v1-torsion (Z/2)^6 + Z/4 + Z/8 (alternative (1)); Burklund–Isaksen–Xu §1.2 call it incorrect'
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives, and the later determination is announced, not proved"
+      note: "the open status is the source's: the PNAS Table 1 lists alternatives, and the later determination is announced, not proved; IsaksenWangXu2023 Table 1 row 71 read on the rendered p. 6 of v3 on 2026-12-07 (claude-opus-5-5)"
     lean:
       status: none
     added: '2026-12-04'

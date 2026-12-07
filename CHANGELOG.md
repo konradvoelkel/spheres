@@ -189,6 +189,10 @@ From the second SEO audit's action plan (fixes 6–12).
   (`ormsby_padic_pi_0_0_q1`, `ormsby_padic_pi_0_0_q3`), π_{−1,−1} = F^× ⊕ Z/2 (`ormsby_padic_pi_m1_m1`), Milnor
   K-theory for w ≤ −2 (`ormsby_padic_milnor_line`); new requirement `q_3_mod_4`; resolved erratum
   `ormsby_2010_theorem_1_45_milnor_index` (the last case prints K^M_n for K^M_{−n}).
+- Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90* (Publ. IHÉS 137, read as arXiv v3):
+  Table 1, rows 70 and 71, cited on the open entries `classical_stable_pi_70_iwx` and `classical_stable_pi_71_iwx`. The
+  IHÉS table gives one value per stem, alternative (1) of the PNAS table, which Burklund–Isaksen–Xu call incorrect;
+  the entries stay open.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

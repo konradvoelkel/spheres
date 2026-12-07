@@ -3688,3 +3688,8 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   copies of A¹∖0; K^MW_n(k) ≅ I(k)^n ×_{I^n/I^{n+1}} K^M_n(k) (Morel); π_{nα}1 ≅ K^MW_{−n}(k); "p-adic field" means
   finite over Q_p with p > 2 | index translation (0+nα ↦ (n,n)) and hypotheses of the same families; the splitting
   for n = −1 and I(F)² ≅ Z/2 were checked by the atlas
+- 2026-12-07 | Isaksen–Wang–Xu, Stable homotopy groups of spheres: from dimension 0 to 90 (arXiv 2001.04511v3, literature
+  cache `pdf/2001.04511v3.pdf`, sha256 f79cf973414fb3c1) | Table 1, rows 70 and 71, printed p. 6 (PDF p. 13), 150 dpi |
+  70: 2-primary v1-torsion 2^5·4^2, odd-primary ·, v1-periodic ·; 71: 2^6·4·8, ·, 16·27·5·7·13·19·37 ("n·m stands for
+  Z/n ⊕ Z/m"): alternative (1) of the PNAS table in both stems | citations on classical_stable_pi_70_iwx,
+  classical_stable_pi_71_iwx (status open_unknown unchanged)
