@@ -420,8 +420,17 @@ function initGrid(D, P) {
     g.textContent = (v.o === "transport" ? "↔" : "") + GLYPH[v.st];
     const hyp = hypWords(v);
     if (hyp) g.prepend(hypMark(hyp));
+    // ∎: the value shown, or the same value from another source, is proved in Lean (UX review 2026-12-07)
+    const lean = !!(v.lq || (!v.lz && (v.al || []).some((x) => x.lq && !x.lz && x.pl === v.pl)));
+    if (lean) {
+      const lm = document.createElement("span");
+      lm.className = "lean-mark";
+      lm.textContent = "∎";
+      lm.title = "proved in Lean";
+      g.append(lm);
+    }
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${v.pl}; ${STATUS_LABEL[v.st]}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${v.pl}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
@@ -569,13 +578,15 @@ function initGrid(D, P) {
       const hyp = (v.rq || []).map((r) => D.req?.[r]?.[0] || esc(r));
       row("Base", esc(D.baseLabels[st.base]) + (hyp.length ? `, with ${hyp.join(", ")}` : ""), true);
       row("Status", STATUS_LABEL[v.st] + (partial ? ` (the ${v.lz.w.replace(/[:,(].*$/, "").trim()})` : ""));
-      row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : "") + (item.lp ? "; proved in Lean" : ""));
+      // proved in Lean: this value's own statement (v.lq, build.mjs leanOf), not the item as a whole (UX review 2026-12-07)
+      row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : "") + (v.lq ? "; proved in Lean" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
       // An item page has its statements under #lean; a map rule's url is already an anchor on /maps/, and its statement
       // sits on /lean/ (leanAnchor in web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07).
       const leanUrl = item.url?.includes("#") ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : `${item.url}#lean`;
-      if (item.ln && item.url) row("Lean", `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
+      if (v.lq && item.url && !item.url.includes("#")) row("Lean", `<a href="${esc(`${item.url}#${v.lq}`)}">this cell's statement in Lean 4</a>, proved`, true);
+      else if (item.ln && item.url) row("Lean", `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);
@@ -698,7 +709,7 @@ function initGrid(D, P) {
       // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
       const bound = x !== v && x.st === "open_unknown" && (hasBd || x.nz);
       const st = bound ? (v.st === "open_unknown" ? "bound only" : "bound only; the group is the value above") : STATUS_LABEL[x.st];
-      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}${D.items[x.i]?.vb ? " by Claude" : ""}; ${ORIGIN[x.o]}: `);
+      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}${D.items[x.i]?.vb ? " by Claude" : ""}${x.lq ? "; proved in Lean" : ""}; ${ORIGIN[x.o]}: `);
       const it = D.items[x.i];
       if (it?.url) {
         const a = document.createElement("a");

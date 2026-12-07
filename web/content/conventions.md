@@ -92,6 +92,7 @@ A cell whose only value is localized differently shows nothing in that view. Rat
 | ◐ | conditional |
 | ◇ | conjecture (also a dashed outline) |
 | ? | open / unknown |
+| ∎ after the status mark | proved in Lean: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry` and no placeholder; the drawer links it |
 | ↔ before the status mark | value carried over from another atlas along a proved isomorphism or an $\ell$-completion; it names the map and the source |
 | dotted underline | unverified |
 | grey value | a vanishing given by a rule |

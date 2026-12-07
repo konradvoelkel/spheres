@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-07 — UX review, second pass: per-cell Lean proofs, Completeness, Lean targets
+
+- "Proved in Lean" is now shown per value, not per item. A value carries it when its own Lean statement is proved:
+  a cell of a table by that cell's statement (27 cells of the Toda table, among them π₁(S¹), π₃(S²) and πₙ(Sⁿ) up
+  to n = 8), any other value when every statement of its item is proved and the value is the item's own (not carried
+  over or derived by an isomorphism). The grid marks it with ∎ after the status mark, the drawer says "proved in
+  Lean" and links the cell's statement, and the legend and Conventions explain the mark.
+- Completeness under the grid counts what the ℤ view shows. Cells with only a p-primary value or only a
+  rationalized one are no longer counted "with a value" (on `/classical-unstable/` they had been counted among
+  1363 cells "with a value"). The line names them separately and leaves out parts that are zero.
+- `/lean/#targets` lists only targets that are still open. The proved ones (four cells of the Toda table,
+  `pi_i_s1_vanishing`, `classical_vanishing`, `classical_hopf_iso`) move to a line under the table, since their
+  reasons describe the state when they were chosen. A target on one cell of a table names that cell's statement,
+  not the table's first. `/lean/targets.json` has `lean_proved` per target and per statement, the statement's
+  `audit`, the cell, and lists the open targets first.
+
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 
 - Konrad: the motivic values get placeholder-free "companions". `lean/AtlasOfSpheres/Companions.lean` proves, on

@@ -405,6 +405,7 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
 .cell.partial { color: var(--muted); }
 .cell.partial .loc { position: static; order: -1; font-size: 0.85em; line-height: inherit; color: var(--brand); }
 .cell .glyph .hyp { color: var(--conditional); margin-right: 0.1rem; }
+.cell .glyph .lean-mark { color: var(--brand); margin-left: 0.1rem; }  /* proved in Lean (UX review 2026-12-07) */
 
 /* Citing and data (UX review 2026-12-06, LMFDB and Belmans): ids, "Cite this cell", the Source / Reliability /
    Completeness box under the grid. */

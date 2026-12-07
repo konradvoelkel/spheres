@@ -11,7 +11,6 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
-import { variantFor } from "./assets/grid-core.js";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -714,8 +713,20 @@ const shownExtras = (o, h) => ({
   ...(o.requires ? { rq: o.requires } : {}) });
 // The base hypotheses an item can require (`requires`), as [HTML, plain text], for the drawer and the grid's mark.
 const REQ = Object.fromEntries(V.requirements.map((r) => [r.id, [inline(r.label, r.id), plainLabel(r.label)]]));
-function otherVariant(cand, o, h) {
-  return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id,
+// Proved in Lean, per value (UX review 2026-12-07: π₁(S¹), π₃(S²) were proved, but the drawer looked only at the
+// item, and the Toda table as a whole is not): the cell's own statement of a table, by the audit; otherwise the item,
+// when every statement of it is proved and the value is the item's own, not carried along an isomorphism or a map
+// from a source that may not be. lq: the statement's anchor on the item page (leanAnchor).
+const STMT_AT = new Map(LN.statements.filter((s) => s.cell && atlases[s.atlas])
+  .map((s) => [`${s.item}|${cellId(s.cell.target || {}, s.cell.source || {}, atlases[s.atlas])}`, s]));
+function leanOf(a, c, cand) {
+  const s = STMT_AT.get(`${cand.origin_id}|${cellId(c.target || {}, c.source || {}, a)}`);
+  if (s) return s.audit === "proved" ? { lq: leanAnchor(s.key) } : {};
+  const own = !cand.via && !["transport", "rule_iso", "rule_sum"].includes(cand.origin);
+  return own && leanProved(cand.origin_id) ? { lq: leanAnchor(LEAN_BY.statements[cand.origin_id][0].key) } : {};
+}
+function otherVariant(cand, o, h, lean = {}) {
+  return { h: h(o.latex), pl: o.plain, st: o.status, vf: o.verification, o: cand.origin, i: cand.origin_id, ...lean,
     ...(cand.via ? { via: cand.via } : {}), ...(o.derived ? { d: o.derived } : {}), ...(o.fg ? { fg: o.fg } : {}),
     ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
     ...shownExtras(o, h),
@@ -738,20 +749,34 @@ function coordsOf(a, c) {
 const ATLAS_ITEMS = (aid) => [...B.entries, ...B.families, ...B.rules, ...B.tables].filter((it) => it.atlas === aid);
 /** "value", "partial" (a value with an unknown part, π^s_n.?), "open" ("?") or null for nothing catalogued. */
 const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.includes("?") ? "partial" : "value");
-function completeness(cells, mode, ranges, level, base) {
+// Counted as the ℤ view shows the cell (cellShows, as app.js draws it): an integral value, only a p-primary or other
+// localized one (the muted "∧₂" cells), only a rationalized one (shown in the ℚ view only), the p-completion the atlas
+// computes on a completed base, or nothing. UX review 2026-12-07: the box counted the first three alike as "with a
+// value", 1363 on /classical-unstable/ where 185 had only a p-primary part and 257 only a rationalized one.
+function completeness(cells, mode, ranges, level, base, fill) {
   const { xs, ys, at } = layout(cells, mode, ranges);
-  const n = { value: 0, zero: 0, partial: 0, open: 0, none: 0, all: xs.length * ys.length };
+  const n = { value: 0, zero: 0, partial: 0, open: 0, local: 0, rational: 0, computed: 0, none: 0, all: xs.length * ys.length };
   for (const x of xs) for (const y of ys) {
     const c = at.get(x + "," + y);
-    const v = c && variantFor(c, { level, base });
-    const k = cellKind(v);
-    n[k || "none"]++;
-    if (k === "value" && v.o === "rule_vanishing") n.zero++;
+    if (!c) { n.none++; continue; }
+    const { full, v, filled } = cellShows(c, { level, base, coef: "Z", p: 2 }, fill);
+    if (filled) n.computed++;
+    else if (v && v.lz) n.local++;
+    else if (v) {
+      const k = cellKind(v);
+      n[k]++;
+      if (k === "value" && v.o === "rule_vanishing") n.zero++;
+    } else if (full) n.rational++;
+    else n.none++;
   }
   return n;
 }
-const completeText = (n) => `${plural(n.value, "cell")} with a value${n.zero ? ` (${n.zero} of them zero by a vanishing range)` : ""}, ` +
-  `${n.partial} partial (a value with an unknown part), ${n.open} open, ${n.none} with nothing catalogued`;
+const completeText = (n) => [`${plural(n.value, "cell")} with an integral value${n.zero ? ` (${n.zero} of them zero by a vanishing range)` : ""}`,
+  n.partial && `${n.partial} with an integral value that has an unknown part`,
+  n.local && `${n.local} with only a p-primary or other localized value (muted, with its mark)`,
+  n.rational && `${n.rational} with only a rationalized value (the ℚ view shows it)`,
+  n.computed && `${n.computed} with a p-completion the atlas computes from the integral value`,
+  `${n.open} open`, `${n.none} with nothing catalogued`].filter(Boolean).join(", ");
 const minus = (x) => String(x).replace("-", "−");
 function dataBox(a, pg, cells, here, st) {
   // Source: the atlas's tables on this page and what they cover (outside it an empty cell means "not entered", not
@@ -794,7 +819,7 @@ function dataBox(a, pg, cells, here, st) {
   const [xl, yl] = a.mode_labels[st.axes];
   const range = `${xl} ${minus(r.x[0])}…${minus(r.x[1])}${yl ? `, ${yl} ${minus(r.y[0])}…${minus(r.y[1])}` : ""}`;
   const spans = a.levels.flatMap((level) => a.bases.map((b) => {
-    const n = completeness(cells, st.axes, pg.ranges || a.ranges, level, b);
+    const n = completeness(cells, st.axes, pg.ranges || a.ranges, level, b, fillBases(a));
     const show = level === st.level && b === st.base;
     return `<span data-view="${level}|${b}"${show ? "" : " hidden"}>Over ${esc(plainLabel(bases[b].label))}${a.levels.length > 1 ? ` (${level === "sheaf" ? "sheaves" : "sections"})` : ""}, ` +
       `of the ${n.all} cells in the range shown (${esc(range)}): ${completeText(n)}.</span>`;
@@ -829,7 +854,7 @@ function explorerBody(a, pg, isIndex, home = false) {
         used.add(cand.origin_id);
         if (cand.via && allItems[cand.via]) used.add(cand.via);
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: s.plain, st: s.status, vf: s.verification, o: cand.origin,
-          i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note,
+          i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note, ...leanOf(a, c, cand),
           ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
           ...(cand.localization ? { lz: locMark(cand.localization), lzn: locNote(cand.localization, cand.origin_id) } : {}),
           ...shownExtras(s, h),
@@ -842,7 +867,7 @@ function explorerBody(a, pg, isIndex, home = false) {
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
           // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
-          ...(s.others ? { al: s.others.map((o) => otherVariant(c.cands[o.c], o, (x) => h(x, `cell of ${a.id}`))) } : {}) };
+          ...(s.others ? { al: s.others.map((o) => otherVariant(c.cands[o.c], o, (x) => h(x, `cell of ${a.id}`), leanOf(a, c, c.cands[o.c]))) } : {}) };
       }
     }
     const links = (c.links || []).map((l) => {
@@ -984,7 +1009,7 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
 <p id="counter" aria-live="polite"></p>
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 ${dataBox(a, pg, cells, here, st)}
 <h2>Results used here</h2>${listing}
 </div>
@@ -1150,18 +1175,28 @@ const OTHER_SYSTEMS = FORMAL.filter((ef) => !LEAN4.includes(ef));
 const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
 const hasDiff = TARGETS.some((t) => t.difficulty);
+// A target on one cell of a table names it in its note ("The cell n1_i1 of the table."): its statement is that cell's,
+// not the table's first. A target is proved when every statement it names is (the Lean audit, `#print axioms`); a proved
+// target leaves the table for the line under it, since its "why" describes the state when it was chosen (UX review
+// 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
 const targetRows = TARGETS.map((t) => {
   const [, it] = kindOf(t.item);
-  return { ...t, it, stmts: LEAN_BY.statements[t.item] || [] };
+  const all = LEAN_BY.statements[t.item] || [];
+  const cell = /\bcell (n\d+_i\d+)\b/.exec(t.note || "")?.[1];
+  const stmts = cell ? all.filter((s) => s.key === `${t.item}.${cell}`) : all;
+  return { ...t, it, cell, stmts, proved: stmts.length > 0 && stmts.every((s) => s.audit === "proved") };
 });
+const openTargets = targetRows.filter((t) => !t.proved);
+const provedTargets = targetRows.filter((t) => t.proved);
 // a target is an item, a note or a problem (/open/#problem-…)
 const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
 const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
-const TARGETS_JSON = targetRows.map((t) => ({
+const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   item: t.item, title: metaText(targetObj(t)?.title || t.item),
   url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`), status: t.it?.status,
+  ...(t.cell ? { cell: t.cell } : {}), lean_proved: t.proved,
   verification: t.it?.verification?.level, why: t.why, needs: t.needs || [], difficulty: t.difficulty || null,
-  lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs })),
+  lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs, audit: s.audit || null, lean_proved: s.audit === "proved" })),
   sources: (targetObj(t)?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
 }));
 
@@ -1454,9 +1489,11 @@ page("/lean/", {
 ${effortTable(LEAN4)}
 <h2 id="targets">Targets for autoformalization</h2>
 <p>Statements of the atlas that are well posed with mathlib's own definitions (no placeholder) and plausibly within reach: for formalization and autoformalization groups looking for honest targets with a literature source. The same list as JSON, with the Lean statements and the sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>
-${!targetRows.length ? "<p>None selected yet.</p>" : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th>${hasDiff ? '<th scope="col">Difficulty</th>' : ""}</tr></thead><tbody>${targetRows.map((t) =>
+${!openTargets.length ? `<p>${targetRows.length ? "Every target selected so far is proved (below)." : "None selected yet."}</p>` : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th>${hasDiff ? '<th scope="col">Difficulty</th>' : ""}</tr></thead><tbody>${openTargets.map((t) =>
   `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
   `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td>${hasDiff ? `<td>${esc(t.difficulty || "")}</td>` : ""}</tr>`).join("")}</tbody></table></div>`}
+${provedTargets.length ? `<p id="targets-proved"><strong>Proved since they were chosen</strong> (${plural(provedTargets.length, "target")}, no <code>sorry</code> and no placeholder by the audit): ${Object.entries(Object.groupBy(provedTargets, (t) => t.item)).map(([id, ts]) =>
+  `${leanLink(id)}: ${ts.flatMap((t) => t.stmts).map((s) => `<a href="${itemUrl(id)}#${leanAnchor(s.key)}"><code>${esc(s.decl)}</code></a>`).join(", ")}`).join("; ")}. In the JSON they stay, marked <code>"lean_proved": true</code>.</p>` : ""}
 <h2 id="placeholders">What mathlib and TauCeti are missing</h2>
 <p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real definition, in mathlib or TauCeti, is where a formalization would start; where they already have a part (a site, the groups over a field), the placeholder's description names it. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>

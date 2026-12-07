@@ -756,6 +756,40 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   expect(errors).toEqual([]);
 });
 
+test("proved in Lean per cell, an honest Completeness line, targets that are still open (UX review 2026-12-07)", async ({ page, request, baseURL }) => {
+  const { errors } = watch(page, baseURL);
+  const drawer = page.locator("#drawer");
+  const dd = (k) => drawer.locator("dt", { hasText: new RegExp(`^${k}$`) }).locator("xpath=following-sibling::dd[1]");
+  // π₃(S²) = ℤ: its cell of the Toda table is proved in Lean, though the table as a whole is not
+  await page.goto("/classical-unstable/#cell=2_3");
+  const c = page.locator('#grid button.cell[aria-label^="i = 3, n = 2:"]');
+  await expect(c.locator(".lean-mark")).toHaveText("∎");
+  await expect(c).toHaveAttribute("aria-label", /; proved in Lean/);
+  await expect(dd("Verification")).toContainText("proved in Lean");
+  await expect(dd("Lean").locator("a")).toHaveAttribute("href", /#lean-toda_unstable_table-n2_i3$/);
+  // π₄(S³) = ℤ/2: not proved in Lean, no mark
+  await page.goto("/classical-unstable/#cell=3_4");
+  await expect(page.locator('#grid button.cell[aria-label^="i = 4, n = 3:"] .lean-mark')).toHaveCount(0);
+  await expect(dd("Verification")).not.toContainText("proved in Lean");
+  // Completeness: a cell with only a p-primary or a rationalized value is not one "with a value"; the parts add up
+  const line = await page.locator(".databox [data-complete] [data-view]:visible").textContent();
+  expect(line).not.toContain("cells with a value");
+  const total = Number(/of the (\d+) cells/.exec(line)[1]);
+  const parts = [...line.slice(line.indexOf("):")).matchAll(/(\d+) (?:cells? )?(?:with|open)/g)].map((m) => Number(m[1]));
+  expect(parts.reduce((a, b) => a + b, 0)).toBe(total);
+  // /lean/: a proved target is not in the targets table; the JSON marks it
+  const tj = await (await request.get("/lean/targets.json")).json();
+  for (const t of tj.targets) expect(t.lean_proved).toBe(t.lean.length > 0 && t.lean.every((s) => s.lean_proved));
+  const proved = tj.targets.filter((t) => t.lean_proved);
+  expect(proved.length).toBeGreaterThan(0);
+  expect(new Set(tj.targets.filter((t) => t.cell).map((t) => t.lean[0]?.decl)).size).toBe(tj.targets.filter((t) => t.cell).length);
+  await page.goto("/lean/#targets");
+  const table = page.locator("#targets ~ .tablewrap").first();
+  for (const t of proved) for (const s of t.lean) await expect(table).not.toContainText(s.decl);
+  await expect(page.locator("#targets-proved")).toContainText("toda_unstable_table.n1_i1");
+  expect(errors).toEqual([]);
+});
+
 test("citing: a cell, an item page, the atlas; atlas.json names its build; Source, Reliability, Completeness", async ({ page, context, request, baseURL }) => {
   const w = watch(page, baseURL);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
