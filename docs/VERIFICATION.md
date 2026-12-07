@@ -3127,3 +3127,18 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | Serre1953, same scan | Ch. IV, Proposition 4, its Corollary and the Remark (p. 280) (rendered page) |
   "Les p-composants de π_i(S_n) et de π_{i−n+3}(S_3) sont isomorphes" for n odd ≥ 3, i < n + 4p − 6;
   E² C-injective for i < r, C-onto for i ≤ r, r = p(n+1) − 3 | serre_odd_primes_even_and_odd_spheres
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Cohen 1966, the class ρ in stem 57; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Cohen1966, scan of the MIT thesis (sha256 af0a268c37a7) | Theorem 4, thesis pp. 68–69 (rendered pages,
+  PDF pp. 69–70) | "there is an indecomposable element rho in pi_57(S) of order 3 and rho alpha_1 != 0" (paraphrase of
+  the last sentence of Theorem 4) | `cohen_1966_three_primary_stems_33_34`
+- 2026-12-06 | Ravenel2003, author's PDF of the 2nd edition | Appendix 3, Table A3.4 and its footnote, p. 369 (rendered
+  page, PDF p. 382) | 3-primary stable homotopy excluding im J: entries at stems 55 and 62, none at 33, 34, 56–61; all of
+  order 3 unless said | `cohen_1966_three_primary_stems_33_34` (resolution.by)
+- 2026-12-06 | Ravenel2003 | Appendix 3, p. 366 (text layer checked; the page was read for
+  `ravenel_three_primary_stems_91_106` on 2026-12-04) | the omitted v1-periodic summand at p = 3 is Z/(3^{m+1}) in stem
+  4t − 1 only | same item
