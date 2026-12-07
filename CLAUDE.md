@@ -4,7 +4,7 @@ A family of curated, citeable atlases of homotopy groups of spheres, one per hom
 (motivic unstable and stable, classical unstable and stable, C₂-equivariant unstable and stable,
 étale, η-periodic), joined by the maps between them (realizations, stabilization, fixed points, completion).
 Values, hypotheses, literature with theorem locators, techniques; constraints carried across maps.
-Static site at `spheres.konradvoelkel.com` (staging, `noindex`). Responsible: Konrad Völkel privately.
+Static site at `spheres.konradvoelkel.com` (public and indexed since 2026-12-07; the repository is still private). Responsible: Konrad Völkel privately.
 Design: `SPEC.md` §13 (schema 2).
 
 Cross-project rules: the playbook (§5 fresh-project list, §3.10 deploy). The server is managed only from the
