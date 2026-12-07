@@ -17991,6 +17991,35 @@ notes:
         (110 dpi). The paper's $\pi_{a,b}$ is the atlas's $\pi_{s,w}$ ($\nu\in\pi_{3,2}$, $\sigma\in\pi_{7,4}$). That
         $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step. The published version (Proc. AMS 2018) was not
         read; its numbering may differ.
+  - id: beyond_c2_a_torsion_period
+    kind: beyond
+    title: The period in the weight of the $a$-torsion of the $C_2$-equivariant stems
+    text: >-
+      Outside the cone $w-1\leq s\leq2w$ the $a$-torsion of $\pi^{C_2}_{s,w}$ (2-completed) is Landweber's group
+      $\lambda^S_{w,s-w}$ (Behrens–Shah, Theorem 7.4 and its proof), the stable homotopy of a stunted real projective
+      spectrum, so it is periodic in $w$. The period Behrens–Shah print, $2^{\gamma(s-1)}$, is too small for $s\leq3$
+      (erratum `behrens_shah_thm_7_4_period`). James periodicity for the stunted projective spectrum that carries
+      $\lambda_{s,w}$ gives the period $2^{\gamma(s+1)}$, where $\gamma(m)$ counts the $0<k\leq m$ with
+      $k\equiv0,1,2,4\bmod8$: for $s=0,\dots,6$ that is $2,4,4,8,8,8,8$, which are the minimal periods in Iriye's table.
+      No source read states this period; it is the atlas's reading.
+    about:
+      - {atlas: c2_stable, source: {s: 0, w: -1}}
+      - {atlas: c2_stable, source: {s: 0, w: -3}}
+      - {atlas: c2_stable, source: {s: 1, w: -1}}
+      - {atlas: c2_stable, source: {s: 1, w: -5}}
+      - {atlas: c2_stable, source: {s: 3, w: 5}}
+      - {atlas: c2_stable, source: {s: 3, w: 13}}
+    citations:
+      - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof; (7.3) (v3, pp. 26–27)', note: 'the a-torsion outside the cone is λ_{i,j}, the homotopy of a stunted projective spectrum; the printed period 2^{γ(i−1)}'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', note: 'λ^S_{p,q} for 0 ≤ p + q ≤ 13 by q mod 8; minimal periods 2, 4, 4, 8, 8, 8, 8 in rows 0 to 6'}
+      - {ref: Landweber1969, locator: 'Proposition 6.1 and the paragraph before it (p. 135)', note: 'the periodicity Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n behind Theorem 7.4; with its range "isomorphisms if m > n" it would give 2^{γ(s)}, which fails at s = 0, 1 and 3'}
+    verification:
+      level: unverified
+      note: >-
+        The period $2^{\gamma(s+1)}$ is the atlas's reading (James periodicity for the cells of $\lambda_{s,w}$), checked
+        only against Iriye's rows 0–6; no source read states it. The cited pages were read on the page images on
+        2026-12-07 (Behrens–Shah arXiv 1908.08378v3 pp. 26–27, Iriye p. 743, Landweber p. 135). Konrad asked for the note
+        on 2026-12-07.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture

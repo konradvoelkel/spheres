@@ -205,6 +205,9 @@ From the second SEO audit's action plan (fixes 6–12).
   reference note `SchmidtStrunk2018` now says what was read (Definition 4.11 to Theorem 4.16) and why it does not cover
   Spec ℤ (finite residue fields). The Spec ℤ cells were settled otherwise meanwhile; the TODO item on their
   follow-up literature leaves.
+- Note `beyond_c2_a_torsion_period` (kind beyond, unverified, Konrad's yes): outside the cone the $a$-torsion of
+  $\pi^{C_2}_{s,w}$ is periodic in $w$, by the atlas's reading with period $2^{\gamma(s+1)}$, the minimal periods of
+  Iriye's table for $s\leq6$; the period Behrens–Shah print is too small (erratum `behrens_shah_thm_7_4_period`).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

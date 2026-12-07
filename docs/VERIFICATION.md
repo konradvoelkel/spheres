@@ -3717,3 +3717,15 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   (i−d)-connective ones); asked for regular noetherian schemes; proved for fields and for Dedekind schemes with all
   residue fields infinite (Theorem 4.16), nothing known beyond | reference note SchmidtStrunk2018 (does not cover
   Spec Z)
+- 2026-12-07 | Behrens–Shah (arXiv 1908.08378v3, literature cache `pdf/1908.08378v3.pdf`, sha256 2a212186ba4342d1) |
+  §7 opening, Proposition 7.1, (7.2) (p. 26); (7.3), Theorem 7.4 and its proof (p. 27), 110 dpi | 2-complete; outside
+  j−1 ≤ i ≤ 2j the map λ_{i,j} → (π^{C2}_{i,j})_{a-tors} is an isomorphism and λ_{i,j} ≅ λ_{i,j+2^{γ(i−1)}} (citing
+  Landweber Thm 2.4, Prop. 6.1); λ_{i,j} sits in the sequence of the stunted projective spectra P^{−j−1}_{−∞} |
+  note beyond_c2_a_torsion_period (unverified: the period 2^{γ(s+1)} is the atlas's)
+- 2026-12-07 | Iriye1982 (journal scan ojm19_04_03.pdf, sha256 8886bccca249595f) | Table 2, p. 743, 130 dpi | rows
+  s = 0–6 by q mod 8: ∞,2,…; 0,2²,2,4,…; 0,2,2²,8,…; 2,12,2,24+8,2,12,2²,16+12; 2,0,0,8,2,0,2,16; the same;
+  2²,2,0,8,4,0,2²,16+2: minimal periods 2, 4, 4, 8, 8, 8, 8 | note beyond_c2_a_torsion_period
+- 2026-12-07 | Landweber1969 (JSTOR scan, sha256 7e228d4bbbf63ccd) | §6 and Proposition 6.1, p. 135, 110 dpi |
+  Ω^{p,m}_n → Ω^p_n "epic if m ≥ n and isomorphisms if m > n"; Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n, a_m the order of η − 1 in
+  KO~(P^{m−1}) | note beyond_c2_a_torsion_period (the period 2^{γ(s)} this range gives fails at s = 0, 1, 3: the atlas's
+  comparison with Iriye's table)
