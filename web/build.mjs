@@ -206,8 +206,7 @@ function consoleBar(a) {
 <div class="lc-row" data-js><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
 <div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
 <div class="lc-row" data-js><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>
-<p class="lc-status" id="lc-status" aria-live="polite"></p>
-<p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the cells mean</a></p>
+<div class="lc-foot"><p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the cells mean</a></p><p class="lc-status" id="lc-status" aria-live="polite"></p></div>
 </nav>`;
 }
 
@@ -846,9 +845,10 @@ const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.include
 // computes on a completed base, or nothing. UX review 2026-12-07: the box counted the first three alike as "with a
 // value", 1363 on /classical-unstable/ where 185 had only a p-primary part and 257 only a rationalized one.
 function completeness(cells, mode, ranges, level, base, fill) {
-  const { xs, ys, at } = layout(cells, mode, ranges);
-  const n = { value: 0, zero: 0, partial: 0, open: 0, local: 0, rational: 0, computed: 0, none: 0, all: xs.length * ys.length };
+  const { xs, ys, at, out } = layout(cells, mode, ranges);
+  const n = { value: 0, zero: 0, partial: 0, open: 0, local: 0, rational: 0, computed: 0, none: 0, all: xs.length * ys.length - (out?.size || 0) };
   for (const x of xs) for (const y of ys) {
+    if (out?.has(x + "," + y)) continue;
     const c = at.get(x + "," + y);
     if (!c) { n.none++; continue; }
     const { full, v, filled } = cellShows(c, { level, base, coef: "Z", p: 2 }, fill);
@@ -920,12 +920,34 @@ function dataBox(a, pg, cells, here, st) {
     `<dt>Source</dt><dd>${source}</dd><dt>Reliability</dt><dd>${reliability}</dd><dt>Completeness</dt><dd data-complete>${spans}</dd></dl></section>`;
 }
 
+// A one-row atlas with many columns (the stable stems, −1…127) is laid out in rows of ten (grid-core.js layout), so that
+// the stems 0–90 show at once (SEO audit 2026-12-07: the grid opened at k ≤ 9).
+const wrapRanges = (rs) => Object.fromEntries(Object.entries(rs).map(([m, r]) =>
+  [m, r.y[0] === r.y[1] && r.x[1] - r.x[0] >= 40 ? { ...r, wrap: 10, upTo: Math.min(90, r.x[1]) } : r]));
+const fmtN = (n) => n.toLocaleString("en");
+/** The sentence above a grid that answers what a reader came for (SEO audit 2026-12-07, "answer before controls"): which
+ *  groups the table gives, over which range, and how many of them have a value, from the same count as "About these
+ *  values" (completeness). Plain words; the atlas's description before it names the groups in its notation. */
+function answerLine(a, pg, cells, st) {
+  const r = (pg.ranges || a.ranges)[st.axes];
+  const [xl, yl] = a.mode_labels[st.axes];
+  const n = completeness(cells, st.axes, pg.ranges || a.ranges, st.level, st.base, fillBases(a));
+  const span = (l, [lo, hi]) => `${l.replace(/ = .*$/, "")} from ${minus(lo)} to ${minus(hi)}`;
+  const over = a.levels.length > 1
+    ? ` over ${plainLabel(bases[st.base].label)}${a.levels.length > 1 ? ` (${st.level === "sheaf" ? "sheaves" : "groups of sections"})` : ""}` : "";
+  const where = `${span(xl, r.x)}${yl ? ` and ${span(yl, r.y)}` : ""}${over}`;
+  const v = n.value + n.partial;
+  if (!v && !n.local) return `The table below covers ${where}; no group there has a value yet.`;
+  return `The table below covers ${where}: ${fmtN(v)} ${v === 1 ? "group has" : "groups have"} a value, each with its source theorem` +
+    `${n.local ? `; ${fmtN(n.local)} more only a p-primary or other localized part` : ""}${n.open ? `; ${fmtN(n.open)} ${n.open === 1 ? "is" : "are"} open` : ""}.`;
+}
+
 /** What the drawer's "Cite this cell" needs (app.js): the atlas's citation, this build, the page's canonical address, and
  *  the atlas and its bases in words (plain) and in TeX (BibTeX). */
 const citeData = (a, pg) => JSON.stringify({ cite: CIT, origin: ORIGIN, path: pageUrl(a.id, pg.key), release: RELEASE, commit: VERSION, date: VDATE,
   atlas: atlasWords(a.id), atlasTex: atlases[a.id].label.replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase()), bases: Object.fromEntries(a.bases.map((b) => [b, bases[b].label])) }).replace(/</g, "\\u003c");
 
-function explorerBody(a, pg, isIndex, home = false) {
+function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
   const htmlIdx = new Map();
   const H = [];
   const h = (latex, where) => {
@@ -1014,7 +1036,7 @@ function explorerBody(a, pg, isIndex, home = false) {
     return { id: cid, t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), tt: c.group_tex, v, links, g,
       ...(OPEN_IDS.has(`${a.id}#${cid}`) ? { op: 1 } : {}), ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(vn.length ? { vn } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
   });
-  const ranges = pg.ranges || a.ranges;
+  const ranges = wrapRanges(pg.ranges || a.ranges);
   // The cell the grid starts at (UX review 2026-12-07, Konrad: "starting focus should show us π₁(S¹) or π_{1,1}(S^{1,1})"):
   // an unstable atlas's π_n(S^n) of the smallest sphere on the page (the source equal to the target, π_{p,q}(S^{p,q}) on a
   // sphere page), a stable atlas's stem 0 (every source index 0).
@@ -1035,9 +1057,11 @@ function explorerBody(a, pg, isIndex, home = false) {
   // static grid for readers without JavaScript: default state
   const st = parseState("", D);
   const mode = st.axes;
-  const { xs, ys, at } = layout(cells, mode, ranges);
+  const { xs, ys, at, out } = layout(cells, mode, ranges);
   const [xl, yl] = a.mode_labels[mode];
+  const wrap = ranges[mode].wrap;
   const rows = ys.map((y) => `<tr><th scope="row">${y}</th>` + xs.map((x) => {
+    if (out?.has(x + "," + y)) return `<td class="pad"></td>`;
     const c = at.get(x + "," + y);
     const v = c && cellShows(c, st, D.fill).v;
     if (!v) return `<td class="empty"></td>`;
@@ -1050,8 +1074,8 @@ function explorerBody(a, pg, isIndex, home = false) {
     const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
     return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.ch ?? v.h]}${two}${lz}<span class="sr-only">${esc(said)}</span></a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
-<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+  const grid = `<caption>${wrap ? `${esc(cap(xl))} = row + column` : `Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}`}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
+<thead><tr><th scope="col">${wrap ? esc(a.modes[mode][0]) : ""}</th>${xs.map((x) => `<th scope="col">${wrap ? `+${x}` : x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
   const cats = V.technique_categories.map((cat) => {
@@ -1059,7 +1083,8 @@ function explorerBody(a, pg, isIndex, home = false) {
     return ts.length ? `<details><summary>${esc(cat.label)} (${ts.length})</summary>` +
       ts.map((t) => `<label><input type="checkbox" name="tech" value="${t.id}"> ${esc(t.label)}</label>`).join("") + `</details>` : "";
   }).join("");
-  const controls = `<details id="filters" class="filters" open><summary>Filters</summary><form id="controls" hidden aria-label="Filters">
+  // Folded under the grid (SEO audit 2026-12-07: on a desktop the grid started 700 px down, behind the filters).
+  const controls = `<details id="filters" class="filters"><summary>Filters: status, verification, techniques</summary><form id="controls" hidden aria-label="Filters">
 <input type="hidden" name="base" value="${st.base}"><input type="hidden" name="level" value="${st.level}">
 <input type="hidden" name="coef" value="${st.coef}"><input type="hidden" name="p" value="${st.p}">
 ${fs("Axes", Object.keys(a.modes).map((m) => `<label><input type="radio" name="axes" value="${m}"> ${esc(a.mode_labels[m][0])}</label>`).join(""), Object.keys(a.modes).length > 1)}
@@ -1101,19 +1126,19 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
     : "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
   const heading = a.paged ? `${tex(pg.sphere_tex, false, "h1")} <span class="legend">in ${inline(a.label, a.id)}</span>` : inline(a.label, a.id);
   const hx = home ? "h2" : "h1";
-  return `${consoleBar(a)}
-<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
-<p class="lede">${inline(a.description || "", a.id)} Click a cell for its value, status, source, and what the maps to and from other atlases say about it.</p>
+  // The heading and the answer first, then the console and the grid; the filters folded under the grid (SEO audit
+  // 2026-12-07, "answer before controls"). `afterGrid`: what the home page shows right under the grid.
+  return `<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
+<p class="lede">${inline(a.description || "", a.id)} <span class="answer">${esc(answerLine(a, pg, cells, st))}</span> Click a cell for its value, status and source, and for what the other atlases say.</p>
+${consoleBar(a)}
 <div class="explorer">
-<div>${controls}</div>
-<div>
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
-<p id="counter" aria-live="polite"></p>
+${afterGrid}<p id="counter" aria-live="polite"></p>
+${controls}
 <p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 ${dataBox(a, pg, cells, here, st)}
 ${groupIndex(a)}<h2>Results used here</h2>${listing}
-</div>
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2><button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div><div data-body></div></aside>
 <script type="application/json" id="cite-data">${citeData(a, pg)}</script>
@@ -1723,6 +1748,9 @@ for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 const homeAtlas = atlases[ATLAS_ORDER[0]];
 const HOME_DESC = "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.";
 const author = { "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR, ...(env.SITE_AUTHOR_URL ? { url: env.SITE_AUTHOR_URL } : {}) };
+// For newcomers, right under the grid (it stood above the console: SEO audit 2026-12-07, the grid started 700 px down).
+const NEW_HERE = `<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
+`;
 page("/", {
   title: `${SITE}: homotopy groups of spheres, with sources`, fullTitle: true, description: HOME_DESC,
   script: true,
@@ -1740,8 +1768,7 @@ page("/", {
   ] },
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
-<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
-${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true)}
+${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE)}
 <h2>The atlases</h2>
 ${CONCEPT_MAP}
 <div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
@@ -1902,6 +1929,10 @@ const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;
 page("/lean/", {
   title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders for what mathlib and TauCeti are missing, and what is skipped and why.", sub: LEAN_SUB,
   body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
+<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
+    const sm = atlasSummary(LN, aid);
+    return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
+  }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
 <div class="cards lean-summary">
 <div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a></h3><p>every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a></p></div>
 <div class="card"><h3><a href="#by-atlas"><span class="num">${LS.statements - nProvedLean}</span> formalized with Lean, not proved yet</a></h3><p>${nProvedLean ? `of ${LS.statements} statements ` : ""}in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>
@@ -1909,10 +1940,6 @@ page("/lean/", {
 <div class="card"><h3><a href="#placeholders"><span class="num">${LS.with_placeholders}</span> need placeholders</a></h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
 <div class="card"><h3><a href="#skipped"><span class="num">${LS.skipped}</span> statement not formalized here</a></h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
 </div>
-<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
-    const sm = atlasSummary(LN, aid);
-    return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
-  }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
 ${PROVED_SECTION}
 <h2 id="mathlib">In mathlib and on the way</h2>
 <p>What mathlib and other Lean 4 projects already have that bears on the atlas, and who works on what: recorded so that work can be coordinated, not duplicated. The end goal is every statement of the atlas checked in Lean.</p>

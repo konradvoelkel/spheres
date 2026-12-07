@@ -1,7 +1,7 @@
 // Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
 // table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { mountMap } from "./gridmap.js";
@@ -37,8 +37,6 @@ function initGrid(D, P) {
   const drawer = document.getElementById("drawer");
   const map = mountMap(table.closest(".gridwrap"), table, drawer);
   form.hidden = false;
-  const filters = document.getElementById("filters");
-  if (filters && window.matchMedia("(max-width: 56rem)").matches) filters.open = false;
   document.querySelectorAll(".nojs").forEach((n) => n.remove());
   let st = parseState(location.search, D);
   // The selected cell (SPEC §13.8): outlined in the grid, kept in the URL (#cell= with its drawer open, #sel= without),
@@ -298,9 +296,11 @@ function initGrid(D, P) {
   }
 
   function render(s = st) {
-    const { xs, ys, at } = layout(D.cells, s.axes, D.ranges);
+    const { xs, ys, at, out } = layout(D.cells, s.axes, D.ranges);
     const [xn, yn] = D.modes[s.axes];
     const [xl, yl] = D.modeLabels[s.axes];
+    // the stable stems in rows of ten (grid-core.js place): stem = row + column
+    const wrap = D.ranges[s.axes].wrap;
     table.replaceChildren();
     table.classList.remove("preview");
     if (heading?.classList.contains("previewing")) { heading.innerHTML = ownHeading; heading.classList.remove("previewing"); }
@@ -309,9 +309,9 @@ function initGrid(D, P) {
     conv.href = "/conventions/";
     conv.textContent = "Indexing conventions";
     const co = s.coef === "Z" ? "" : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
-    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}. `, conv, ".");
+    cap.append(`${wrap ? `${xl.charAt(0).toUpperCase()}${xl.slice(1)} = row + column` : `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}`}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}. `, conv, ".");
     table.append(cap);
-    const [sx, sy] = sel ? sel.xy[s.axes] : [];
+    const [sx, sy] = sel ? place(sel.xy[s.axes], D.ranges[s.axes]) : [];
     const head = table.createTHead().insertRow();
     const corner = document.createElement("th");
     corner.scope = "col";
@@ -320,7 +320,7 @@ function initGrid(D, P) {
     for (const x of xs) {
       const th = document.createElement("th");
       th.scope = "col";
-      th.textContent = String(x);
+      th.textContent = wrap ? `+${x}` : String(x);
       if (x === sx) th.className = "selected";
       head.append(th);
     }
@@ -329,15 +329,18 @@ function initGrid(D, P) {
       const tr = body.insertRow();
       const th = document.createElement("th");
       th.scope = "row";
-      th.textContent = yl ? String(y) : "";
+      th.textContent = yl || wrap ? String(y) : "";
       if (y === sy) th.className = "selected";
       tr.append(th);
       for (const x of xs) {
         const td = tr.insertCell();
+        if (out?.has(x + "," + y)) { td.className = "pad"; continue; }
         const c = at.get(x + "," + y);
         if (!c) { td.className = "empty"; continue; }
         if (c === sel) td.classList.add("selected");
         if (c.id === D.start) td.dataset.start = "";
+        // the start view reaches down to this cell (the stable stems: 0–90 at once, SEO audit 2026-12-07)
+        if (wrap && c.xy[s.axes][0] === D.ranges[s.axes].upTo) td.dataset.startEnd = "";
         const { full, v, filled } = cellShows(c, s, D.fill);
         if (filled) {
           td.append(filledButton(c, filled, s));

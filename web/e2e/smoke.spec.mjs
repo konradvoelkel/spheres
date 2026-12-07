@@ -1201,3 +1201,42 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
   // every data file it names exists
   for (const m of t.matchAll(/\]\(https?:\/\/[^/]+(\/(?:data\/[^)]*\.json|atlas\.json))\)/g)) expect((await request.get(m[1])).ok(), m[1]).toBe(true);
 });
+
+// SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the
+// first screen, the sentence that says what the table gives stands above the console, the filters are folded under the
+// grid, and the stable stems open in rows of ten with 0–90 in view; on a phone /lean/'s heading is in the first screen.
+test("answer before controls: grid in the first screen, answer above the console, filters folded, stems 0–90", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  const top = (sel) => page.locator(sel).first().evaluate((n) => n.getBoundingClientRect().top);
+  for (const path of ["/", "/classical-unstable/", "/classical-stable/"]) {
+    await page.goto(path);
+    await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+    expect(await top(".gridwrap"), path).toBeLessThan(700);
+    expect(await top(".lede .answer"), path).toBeLessThan(await top("nav.lcars"));
+    await expect(page.locator(".lede .answer"), path).toContainText(/^The table below covers .*: [\d,]+ groups have a value, each with its source theorem/);
+    await expect(page.locator("details#filters"), path).not.toHaveAttribute("open", "");
+    expect(await top("details#filters"), path).toBeGreaterThan(await top(".gridwrap"));
+  }
+  // /classical-stable/: rows of ten, stem = row + column; the stems 0 to 90 inside the map's view at the start
+  const map = await page.locator(".gridwrap").boundingBox();
+  await expect(page.locator("#grid thead th").nth(2)).toHaveText("+1");
+  for (const k of [0, 61, 90]) {
+    const b = await page.locator(`#grid button.cell[aria-label^="k = ${k}:"]`).boundingBox();
+    expect(b.y + b.height, `stem ${k}`).toBeLessThanOrEqual(map.y + map.height + 1);
+  }
+  await page.locator("details#filters > summary").click();
+  await expect(page.locator("form#controls")).toBeVisible();
+  await page.goto("/lean/");
+  expect(await top("main table")).toBeLessThan(700);
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await phone.newPage();
+  await p.goto("/lean/");
+  await expect(p.locator("main h1")).toBeInViewport();
+  // the subnavigation: one line per row, scrolled sideways
+  for (const h of await p.locator("nav.subnav .lc-row").evaluateAll((ns) => ns.map((n) => n.getBoundingClientRect().height))) expect(h).toBeLessThan(45);
+  await phone.close();
+});

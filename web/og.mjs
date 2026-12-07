@@ -90,6 +90,7 @@ async function card({ title, desc = "", excerpt = false, big = false, figure = "
       const src = document.querySelector("table#grid");
       table = src.cloneNode(true);
       table.removeAttribute("id");
+      table.style.transform = ""; // the map's own zoom (gridmap.js) is not the card's
       const num = (th) => Number(th.textContent.trim().replace("−", "-"));
       const head = [...table.tHead.rows[0].cells];
       const body = [...table.tBodies[0].rows];

@@ -104,9 +104,12 @@ table { border-collapse: collapse; }
 .display { overflow-x: auto; }
 
 /* Explorer */
-.explorer { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
-@media (max-width: 56rem) { .explorer { grid-template-columns: minmax(0, 1fr); } }
+/* One column: the grid at full width, the filters folded under it (SEO audit 2026-12-07: the grid started 700 px down,
+   beside an open filter column). */
+.explorer { min-width: 0; }
+details.filters { margin: 0.4rem 0 0.8rem; }
 details.filters > summary { cursor: pointer; font-weight: 600; margin-bottom: 0.4rem; }
+details.filters > form#controls { max-width: 40rem; }
 form#controls { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; font-size: 0.92rem; }
 form#controls fieldset { border: 0; margin: 0 0 0.8rem; padding: 0; }
 form#controls legend { font-weight: 600; margin-bottom: 0.2rem; }
@@ -121,6 +124,8 @@ table.grid thead th:first-child { white-space: nowrap; }
 table.grid th { color: var(--muted); font-weight: 600; padding: 0.25rem 0.4rem; text-align: center; }
 table.grid td { border: 1px solid var(--line); padding: 0; min-width: 4.5rem; height: 3.2rem; text-align: center; }
 table.grid td.empty { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--panel) 6px 7px); }
+/* the stable stems in rows of ten: the places before stem −1 and after the last stem hold nothing */
+table.grid td.pad { border: 0; }
 .cell { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; height: 100%; min-height: 3.2rem; padding: 0.2rem 0.6rem 0.2rem 0.4rem; cursor: pointer; position: relative; }
 button.cell:hover { background: var(--brand-ground); }
 button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
@@ -277,16 +282,17 @@ nav.lcars .lc:focus-visible { outline: 3px solid var(--brand); outline-offset: 2
 nav.lcars .lc[aria-current="page"], nav.lcars .lc[aria-pressed="true"] { background: var(--c, var(--brand)); border-color: var(--c, var(--brand)); color: var(--bg); font-weight: 600; }
 nav.lcars .lc[aria-current="page"] span + span, nav.lcars .lc[aria-pressed="true"] span + span { color: inherit; opacity: 0.85; }
 nav.lcars .lc:disabled { cursor: default; }
-nav.lcars .lc-status { margin: 0; min-height: 1.2rem; padding-left: 4.5rem; color: var(--muted); font-size: 0.8rem; }
-nav.lcars .lc-legend { margin: 0; padding-left: 4.5rem; font-size: 0.8rem; }
+/* the legend link and the preview's status share the last line (one line less above the grid) */
+nav.lcars .lc-foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-left: 4.5rem; }
+nav.lcars .lc-status { margin: 0; min-height: 1.2rem; flex: 1 1 20rem; color: var(--muted); font-size: 0.8rem; }
+nav.lcars .lc-legend { margin: 0; font-size: 0.8rem; }
 @media (max-width: 40rem) {
   nav.lcars .lc-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   nav.lcars .lc-cap { text-align: left; }
-  nav.lcars .lc-status { padding-left: 0; }
-  nav.lcars .lc-legend { padding-left: 0; }
+  nav.lcars .lc-foot { padding-left: 0; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-h2.atlas-heading { font-size: 1.4rem; margin-top: 0.4rem; }
+h2.atlas-heading { font-size: 1.4rem; margin: 1.2rem 0 0.2rem; }
 /* previews in the grid */
 span.cell { cursor: default; }
 table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
@@ -402,6 +408,16 @@ nav.lcars.subnav ul.lc-btns { list-style: none; margin: 0; padding: 0; }
 nav.lcars.subnav .lc { text-decoration: none; min-width: 0; }
 nav.lcars.subnav .lc:active { background: var(--c, var(--brand)); color: var(--bg); }
 nav.lcars.subnav .lc:active span + span { color: inherit; }
+/* On a phone each row of the subnavigation is one line that scrolls sideways, each button's two lines side by side (SEO audit
+   2026-12-07: the heading of /lean/ sat 535 px down, under nine rows of buttons). */
+@media (max-width: 40rem) {
+  nav.lcars.subnav { gap: 0.25rem; padding: 0.35rem 0.5rem; }
+  nav.lcars.subnav .lc-row { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.3rem; }
+  nav.lcars.subnav .lc-cap { text-align: right; font-size: 0.62rem; }
+  nav.lcars.subnav ul.lc-btns { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.15rem; }
+  nav.lcars.subnav .lc { min-width: 0; padding: 0.15rem 0.6rem; flex-direction: row; gap: 0.3em; align-items: baseline; }
+  nav.lcars.subnav .lc span + span { font-size: 0.85em; }
+}
 :target { scroll-margin-top: 0.8rem; }
 /* Wild guesses on /open/ and in the drawer of an open cell: muted, with a die; never in the colours of a value. */
 .open-guess { margin: 0; color: var(--muted); font-size: 0.9em; }
@@ -414,7 +430,7 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
 @media print {
-  .staging, header.site, footer, nav.lcars, .skip, #filters, .explorer > div:first-child, #drawer, button:not(.cell), .nojs,
+  .staging, header.site, footer, nav.lcars, .skip, #filters, #drawer, button:not(.cell), .nojs,
   details.sphere-pick, .newhere { display: none !important; }
   .explorer { display: block !important; }
   .gridwrap, .tablewrap { overflow: visible !important; max-height: none !important; }
