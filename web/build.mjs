@@ -60,6 +60,10 @@ const byId = (xs) => Object.fromEntries(xs.map((x) => [x.id, x]));
 const bases = byId(V.bases), techniques = byId(V.techniques), maps = byId(V.maps), refs = byId(B.references);
 const atlases = byId(B.atlases), entries = byId(B.entries), families = byId(B.families), rules = byId(B.rules);
 const tables = byId(B.tables), mapRules = byId(B.map_rules);
+// An entry that a newer one `supersedes` (SPEC §13): out of the grids already (scripts/atlas/model.py active_entries);
+// its page stays, says so under its heading and stays out of search (SEO audit 2026-12-07: "π₈₂ˢ not determined" was
+// indexed with no pointer to the complete value).
+const SUPERSEDED_BY = Object.fromEntries(B.entries.filter((e) => e.supersedes).map((e) => [e.supersedes, e.id]));
 const VERSION = `${B.version.commit}${B.version.dirty ? "+dirty" : ""}`;
 const VDATE = B.version.date || "";
 // The release tag ("v1.0.0", or "v1.0.0+3" for a build 3 commits after it); "unreleased" before the first one.
@@ -489,7 +493,7 @@ const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: tr
   ({ "@type": "ListItem", position: i + 1, name: descText(name), ...(path ? { item: ORIGIN + path } : {}) })) });
 /**
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
- * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap.
+ * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
  */
 /**
@@ -533,7 +537,8 @@ function page(path, { title, fullTitle = false, description, body, narrow = fals
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
   // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
   const fullT = fullTitle || title.length > 50 ? title : `${title} · ${SITE}`;
-  const robots = STAGING ? "noindex, nofollow" : noindex ? "noindex" : "";
+  // noindex "follow": a page that points on to the one to index (a superseded entry)
+  const robots = STAGING ? "noindex, nofollow" : noindex === "follow" ? "noindex, follow" : noindex ? "noindex" : "";
   const og = ogImage(path);
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const alt = path === "/404/" ? null : dataHref(path);
@@ -1393,6 +1398,29 @@ function itemDesc(it, k, distinct = false) {
     if (description.length + more.length <= 160) description += more;
   return clip(description, 160);
 }
+/** What the entry that supersedes another states, in words: "π₈₂ˢ = (ℤ/2)⁶ ⊕ ℤ/8 ⊕ ℤ/3 ⊕ ℤ/7, proved (Burklund–Isaksen–Xu
+ *  2024, Theorem 1.3)". */
+const newerSays = (n, room = 160) => {
+  const st = valueStmt(n, overBase(n)) || lcFirst(stemWords(metaText(n.title)));
+  const head = `${st}, ${STATUS_LABEL[n.status]}`;
+  const src = sourceFit(n, room - head.length - 3);
+  return src ? `${head} (${src})` : head;
+};
+/** A superseded item's description: "Superseded: …" with what the newer entry states, then what this one said. */
+function supersededDesc(it, k, newer) {
+  const d = `Superseded: ${newerSays(newer, 160 - "Superseded: .".length)}.`;
+  const old = ` This older ${KIND_WORDS_OF[k]}: ${itemLead(it, k)}.`;
+  return d.length + old.length <= 160 ? d + old : clip(d, 160);
+}
+/** The banner under a superseded item's heading. */
+const supersededBanner = (it) => {
+  const n = entries[SUPERSEDED_BY[it.id]];
+  if (!n) return "";
+  const st = valueStmt(n, overBase(n));
+  return `<p class="superseded" role="note"><strong>Superseded by <a href="${itemUrl(n.id)}">${titleHtml(n)}</a>:</strong> ` +
+    `${st ? esc(st) : tex(n.rendered.latex, false, `superseded ${it.id}`)}, ${esc(STATUS_LABEL[n.status])}${sourceFit(n, 50) ? ` (${esc(sourceFit(n, 50))})` : ""}. ` +
+    `The newer entry replaces this one in the grids; this page keeps what was recorded before.</p>`;
+};
 const ITEM_KINDS = [["entry", B.entries], ["family", B.families], ["table", B.tables], ["rule", B.rules]];
 const DISTINCT_DESC = new Set();
 {
@@ -1404,8 +1432,9 @@ const DISTINCT_DESC = new Set();
  *  title, 207 were cut inside their source). */
 function itemMeta(it, k) {
   const kind = KIND_WORDS_OF[k];
-  const title = seoTitle(it, kind);
-  const description = itemDesc(it, k, DISTINCT_DESC.has(it.id));
+  const newer = entries[SUPERSEDED_BY[it.id]];
+  const title = `${newer ? "Superseded: " : ""}${seoTitle(it, kind)}`;
+  const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));
   const path = itemUrl(it.id), date = itemDate(it);
   const cites = (it.citations || []).filter((c) => refs[c.ref]);
   const works = [...new Map(cites.map((c) => [c.ref, refs[c.ref]])).values()];
@@ -1415,7 +1444,7 @@ function itemMeta(it, k) {
     ...(first ? { firstAppearance: workLd(first) } : {}), ...(works.length ? { appearance: works.map(workLd) } : {}) };
   const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: descText(title), description: descText(description),
     inLanguage: "en", isPartOf: { "@id": `${ORIGIN}/#website` }, dateModified: date, mainEntity: claim };
-  return { title, lastmod: date, description,
+  return { title, lastmod: date, description, ...(newer ? { noindex: "follow" } : {}),
     ld: { "@graph": [webPage, breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
 }
 // The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
@@ -1576,7 +1605,7 @@ for (const e of B.entries) {
   const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${esc(afterParen(im))}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
   const body = `${crumb(e, "entry")}
 <h1>${titleHtml(e)}</h1>
-<p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
+${supersededBanner(e)}<p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
 <p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)}${levelBadge(e)} <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
 ${valueBlock(e, e.rendered)}
@@ -1998,7 +2027,8 @@ page("/maps/", {
 });
 
 // ---------- open problems ----------
-const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status) && !BOUND_ONLY.has(it.id));
+// not a superseded entry: the newer one says what is known now (pi_82_iwx, "2-primary part not determined", is not open)
+const openItems = [...B.entries, ...B.families, ...B.tables].filter((it) => ["conjecture", "open_unknown", "conditional"].includes(it.status) && !BOUND_ONLY.has(it.id) && !SUPERSEDED_BY[it.id]);
 const openByAtlas = {};
 // One row per cell, value and status, with the bases it holds over (UX review 2026-12-04: one row per base repeated
 // the cell up to seven times); the links are the same over every base.

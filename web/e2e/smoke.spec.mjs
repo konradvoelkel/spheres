@@ -294,6 +294,28 @@ test("static grids: every cell names its value in aria-label and has no hidden s
   }
 });
 
+// SEO audit 2026-12-07 (second pass), fix 2: a superseded entry points to the newer one and stays out of search.
+test("superseded entries: the newer value under the heading, \"Superseded:\" in title and description, noindex, follow", async ({ request }) => {
+  const xml = readFileSync("dist/sitemap.xml", "utf8");
+  const atlas = JSON.parse(readFileSync("dist/atlas.json", "utf8"));
+  const pairs = atlas.entries.filter((e) => e.supersedes).map((e) => [e.supersedes, e]);
+  expect(pairs.length).toBeGreaterThanOrEqual(6);
+  for (const [old, newer] of pairs) {
+    const path = `/${atlas.atlases.find((a) => a.id === newer.atlas).path}/e/${old}/`;
+    const html = await (await request.get(path)).text();
+    const { title, description } = metaOf(html);
+    expect(title, path).toMatch(/^Superseded: /);
+    expect(description, path).toMatch(/^Superseded: /);
+    expect(html, path).toContain('<meta name="robots" content="noindex, follow">');
+    expect(html, path).toMatch(new RegExp(`</h1>\\n<p class="superseded" role="note"><strong>Superseded by <a href="[^"]*/e/${newer.id}/">`));
+    expect(xml, path).not.toContain(`${path}</loc>`);
+  }
+  const m82 = metaOf(await (await request.get("/classical-stable/e/classical_stable_pi_82_iwx/")).text());
+  expect(m82.description).toMatch(/^Superseded: π₈₂ˢ = \(ℤ\/2\)⁶ ⊕ ℤ\/8 ⊕ ℤ\/3 ⊕ ℤ\/7, proved \(Burklund–Isaksen–Xu 2024/);
+  // not an open problem any more
+  expect(await (await request.get("/open/")).text()).not.toContain("/e/classical_stable_pi_82_iwx/");
+});
+
 // SEO audit 2026-12-07, fixes 7–9: schema.org for the dataset and the items, dates of their own, titles and
 // descriptions that say what a page answers.
 const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));

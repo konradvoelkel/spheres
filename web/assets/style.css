@@ -395,6 +395,8 @@ details.sphere-pick td a[aria-current="page"] small { color: inherit; }
 /* An atlas with nothing catalogued says so above its grid. */
 .empty-atlas { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--open); border-radius: var(--radius);
   padding: 0.6rem 0.8rem; margin: 0 0 0.8rem; }
+/* a superseded entry: the newer one right under the heading (SEO audit 2026-12-07) */
+.superseded { background: var(--hl); border: 1px solid var(--line); border-left: 4px solid var(--sel); border-radius: var(--radius); padding: 0.5rem 0.75rem; max-width: 48rem; }
 /* The console folds to one line on a phone. */
 nav.lcars .lc-toggle { display: none; }
 @media (max-width: 40rem) {
