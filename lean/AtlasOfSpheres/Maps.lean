@@ -261,4 +261,24 @@ theorem afh_alpha1_squared_realization_onto_pi_9_s3 (p q a b : ℤ) (h : p = 3 �
   sorry
 -- ATLAS-STUB-END: afh_alpha1_squared_realization_onto_pi_9_s3
 
+-- ATLAS-STUB-BEGIN: complex_realization_morel_diagonal  sha256:b0f8069b459305b7
+/-- Atlas map rule `complex_realization_morel_diagonal`: Complex realization on $\pi_{p,q}(S^{p,q})$ is the isomorphism $\mathrm{GW}(\mathbb{C})\cong\mathbb{Z}$.
+Status proved; verification citation_checked; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem complex_realization_morel_diagonal (p q a b : ℤ) (h : a = p ∧ b = q ∧ p - q ≥ 2 ∧ q ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complex_realization_morel_diagonal
+
+-- ATLAS-STUB-BEGIN: complex_realization_morel_eta_eta2  sha256:ac5ebef7bba5087c
+/-- Atlas map rule `complex_realization_morel_eta_eta2`: Complex realization on Morel's line one and two weights up hits $\eta$ and $\eta^2$.
+Status proved; verification unverified; base \mathbb{C} (requires: none).
+Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
+theorem complex_realization_morel_eta_eta2 (p q a b : ℤ) (h : a - b = p - q ∧ (b = q + 1 ∨ b = q + 2) ∧ p - q ≥ 2 ∧ q ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
+    Function.Bijective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: complex_realization_morel_eta_eta2
+
 end AtlasOfSpheres.Maps
