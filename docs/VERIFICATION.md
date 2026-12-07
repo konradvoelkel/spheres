@@ -3568,3 +3568,7 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   Hopf invariant enters (d = k, d = k + 1) Hopf's transfer theorem is needed | freudenthal_even_sphere_2n_surjective
   (the range d ≥ k of Satz I is meant)
 - 2026-12-07 | Freudenthal1938, same | p. 314, 160 dpi | "Eingegangen den 4. September 1937" | reference Freudenthal1938
+- 2026-12-07 | Toda1956, journal scan of J. Inst. Polytech. Osaka City Univ. Ser. A 7 (the literature cache's
+  `pdf/local-5975595e207e75fc.pdf`, sha256 5975595e207e75fc; printed page = PDF page + 102) | Theorem (8.10) and Corollary
+  (8.11), p. 143, 130 dpi | n even, p odd: E²(π_{i−1}(S^{n−1}; p)) ⊃ p²(π_{i+1}(S^{n+1}; p)) for all i; since π_i(S¹; p) = 0,
+  p^n(π_i(S^{n+1}; p)) = 0 for all i | note odd_primary_exponents_p_gt_3 (Toda's exponent p^{2m} of S^{2m+1})
