@@ -15,15 +15,15 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Tables | 39, with 1674 values |
 | Rules | 21 |
 | Maps | 16 |
-| Map rules | 40 |
-| References | 169 (3 not yet seen) |
+| Map rules | 42 |
+| References | 170 (3 not yet seen) |
 | Techniques | 28 |
 | Notes | 41 (interpretation 17, numerology 13, beyond 11) |
 | Problems | 19 (proved 8, partly 6, open 4, refuted 1) |
 | Errata | 22 (resolved 15, open 7) |
 | Efforts | 114 (formalization 92, tool 22; 41 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 738 generated, 168 items skipped (localized 94, open 60, symbol 7, expression 3, qualifier 2, direct_sum 1, exponent 1) |
+| Lean statements | 740 generated, 168 items skipped (localized 94, open 60, symbol 7, expression 3, qualifier 2, direct_sum 1, exponent 1) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -33,7 +33,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Families | 97 | 0 | 2 |
 | Tables | 38 | 0 | 1 |
 | Rules | 21 | 0 | 0 |
-| Map rules | 40 | 0 | 0 |
+| Map rules | 41 | 0 | 1 |
 | Maps | 14 | 0 | 2 |
 | Notes | 39 | 0 | 2 |
 | Problems | 19 | 0 | 0 |
