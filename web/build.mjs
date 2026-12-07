@@ -1696,7 +1696,8 @@ for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Dou
 const textVars = {
   contact: env.SITE_CONTACT, author: env.SITE_AUTHOR, repo: REPO,
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
-  logo: { html: `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" width="300" height="236">` },
+  // The tooltip is an easter egg (Konrad, 2026-12-07): Camus, on the figure pushing its sphere up the books.
+  logo: { html: `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" title="Il faut imaginer Sisyphe heureux" width="300" height="236">` },
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,

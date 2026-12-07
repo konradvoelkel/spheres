@@ -773,6 +773,8 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   // About: the atlas as a whole, from CITATION.cff
   await page.goto("/about/");
   await expect(page.locator("pre#cite-atlas")).toContainText("@misc{spheres,");
+  // the logo's easter egg
+  await expect(page.locator("img.about-logo")).toHaveAttribute("title", "Il faut imaginer Sisyphe heureux");
   await expect(page.locator("#cite-atlas-txt")).toContainText("Konrad Völkel. Atlas of Spheres, release ");
   // atlas.json starts with release, commit and the build's date, the commit date the footer shows
   const data = await (await request.get("/atlas.json")).json();
