@@ -23,7 +23,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Errata | 42 (resolved 24, open 18) |
 | Efforts | 115 (formalization 93, tool 22; 42 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2136 generated, 91 items skipped (localized 55, open 18, symbol 8, base 6, expression 2, qualifier 2) |
+| Lean statements | 2142 generated, 85 items skipped (localized 55, open 18, symbol 8, expression 2, qualifier 2) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 

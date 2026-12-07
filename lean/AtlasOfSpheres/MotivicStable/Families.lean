@@ -121,4 +121,64 @@ theorem rondigs_z_p_witt_line (r : ℕ) [Fact r.Prime] (hr : 5 < r) (w : ℤ) (h
   sorry
 -- ATLAS-STUB-END: rondigs_z_p_witt_line
 
+-- ATLAS-STUB-BEGIN: ormsby_padic_milnor_line  sha256:88c7a32c59ff7f01
+/-- Atlas family `ormsby_padic_milnor_line`: Over a $p$-adic field, $\pi_{w,w}$ is Milnor K-theory for $w\leq-2$.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd).
+Value: K^M_#. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_milnor_line/ -/
+theorem ormsby_padic_milnor_line (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (w : ℤ) (h : w ≤ -2) :
+    Nonempty ((StablePi k w w).sections ≃+ (KM k (-w)).sections) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_milnor_line
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_pi_0_0_q1  sha256:7ba71033f4ee7c1b
+/-- Atlas family `ormsby_padic_pi_0_0_q1`: $\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv1\bmod4$.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd, q_1_mod_4).
+Value: Z + (Z/2)^3. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_pi_0_0_q1/ -/
+theorem ormsby_padic_pi_0_0_q1 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1) (w : ℤ) (h : w = 0) :
+    Nonempty ((StablePi k w w).sections ≃+ ℤ × (ZMod 2 × ZMod 2 × ZMod 2)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_pi_0_0_q1
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_pi_0_0_q3  sha256:13dd28bf2083f958
+/-- Atlas family `ormsby_padic_pi_0_0_q3`: $\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv3\bmod4$.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd, q_3_mod_4).
+Value: Z + Z/4 + Z/2. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_pi_0_0_q3/ -/
+theorem ormsby_padic_pi_0_0_q3 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1) (w : ℤ) (h : w = 0) :
+    Nonempty ((StablePi k w w).sections ≃+ ℤ × ZMod 4 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_pi_0_0_q3
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_pi_m1_m1  sha256:2f0c7e90d370b6c7
+/-- Atlas family `ormsby_padic_pi_m1_m1`: $\pi_{-1,-1}(\mathbb{1})$ over a $p$-adic field.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd).
+Value: K^M_1 + Z/2. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_pi_m1_m1/ -/
+theorem ormsby_padic_pi_m1_m1 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (w : ℤ) (h : w = -1) :
+    Nonempty ((StablePi k w w).sections ≃+ (KM k 1).sections × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_pi_m1_m1
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_witt_line_q1  sha256:d873aea4995f70f5
+/-- Atlas family `ormsby_padic_witt_line_q1`: The Witt line over a $p$-adic field, $q\equiv1\bmod4$: $(\mathbb{Z}/2)^4$.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd, q_1_mod_4).
+Value: (Z/2)^4. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_witt_line_q1/ -/
+theorem ormsby_padic_witt_line_q1 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1) (w : ℤ) (h : w ≥ 1) :
+    Nonempty ((StablePi k w w).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_witt_line_q1
+
+-- ATLAS-STUB-BEGIN: ormsby_padic_witt_line_q3  sha256:1e5bd9f6681d5c90
+/-- Atlas family `ormsby_padic_witt_line_q3`: The Witt line over a $p$-adic field, $q\equiv3\bmod4$: $(\mathbb{Z}/4)^2$.
+Status proved; verification citation_checked; base p-adic field F (finite over \mathbb{Q}_p) (requires: residue_char_odd, q_3_mod_4).
+Value: (Z/4)^2. See https://spheres.konradvoelkel.com/motivic-stable/f/ormsby_padic_witt_line_q3/ -/
+theorem ormsby_padic_witt_line_q3 (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k] (hp2 : p ≠ 2) (hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1) (w : ℤ) (h : w ≥ 1) :
+    Nonempty ((StablePi k w w).sections ≃+ ZMod 4 × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: ormsby_padic_witt_line_q3
+
 end AtlasOfSpheres.MotivicStable

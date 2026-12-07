@@ -74,6 +74,11 @@ BASE_FIELD: dict[str, tuple[str | None, str]] = {
     # not fields: the placeholders take a commutative ring (Core.lean)
     "Spec_Z": ("ℤ", ""),
     "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
+    # a finite extension of ℚ_p (Ormsby's p-adic fields)
+    "p_adic_field": (
+        "k",
+        "(p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]",
+    ),
 }
 # base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
 BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
@@ -89,6 +94,13 @@ REQUIRE = {
     "finite_cd_level_4": "(hcd : FiniteCdLevelFour k)",
     "char_pos": "(hcharp : ringChar k ≠ 0)",
     "contains_quad_closed": "(hqc : ContainsQuadClosedSubfield k)",
+    # the residue characteristic of a finite extension of ℚ_p is p
+    "residue_char_odd": "(hp2 : p ≠ 2)",
+    # q, the size of the residue field (of F_q, or of a p-adic field with p odd), is 1 or 3 mod 4 exactly when −1 is
+    # or is not a square in k: in F_q with q odd by the cyclic unit group, in a p-adic field by Hensel's lemma (the
+    # atlas's step, not a cited statement); `ringChar k ≠ 2` keeps F_{2^n} out
+    "q_1_mod_4": "(hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1)",
+    "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
 }
 # sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`
 SHEAF_LEAN = {
