@@ -1295,6 +1295,20 @@ references:
       Received September 9, 1974. Read on the page image of the journal PDF, p. 115: the statement of results (the Main
       Theorem, $\gamma_1\neq0$ for $p\geq5$), its history and Corollary 1. The proof (a Toda bracket computed with extended
       powers, §§1–3) was not read. $G_*$ is the ring of stable stems.
+  - id: Oka1977
+    type: article
+    authors: [Shichirō Oka]
+    title: Realizing some cyclic $BP_*$-modules and applications to stable homotopy of spheres
+    year: 1977
+    venue: Hiroshima Mathematical Journal
+    volume: '7'
+    pages: 427–447
+    note: >-
+      Received January 10, 1977. Read on the page images of the journal PDF, pp. 427–428 (the introduction, Theorems 4.3,
+      4.4, 5.3, 5.4), p. 446 (Theorems 5.3–5.5 and the argument before them, the note added in proof) and p. 447 (the
+      references). The constructions (§§1–4: the spectra $K$, $L_s$, $Y_{s,j}$) were not read. $\pi_*(S)$ is the ring of
+      stable stems. The note added in proof says that Theorem 4.5 of Oka's *Module spectra over the Moore spectrum*
+      (1977) is incorrect and that the results which used it hold without it.
   - id: Toda1952
     type: article
     authors: [Hirosi Toda]
@@ -16889,6 +16903,35 @@ notes:
         the stem is the atlas's $k$; the values 206, 230, 438, 598, 678 are the atlas's arithmetic. The range $t\geq2$ of
         Theorem AII is read from the companion theorems, since the re-typeset scan prints "$t=2$". That a nonzero element
         of order $p$ gives a subgroup $\mathbb{Z}/p$ is the atlas's step.
+  - id: oka_order_p2_families
+    kind: beyond
+    title: Elements of order $p^2$ outside the image of J for $p\geq5$ (Oka), beyond the window
+    text: >-
+      For a prime $p\geq5$ and $q=2(p-1)$, Oka realizes the cyclic $BP_*$-modules $BP_*/(p^2,v_1^p,v_2^{sp^2})$ and
+      $BP_*/(p,v_1^j,v_2^{sp^2})$ by finite spectra, defines elements of the stable stems by their attaching maps, and shows
+      with Miller–Ravenel–Wilson's $H^2BP_*$ that they are nonzero. For $s\geq2$, $\beta_{sp^2/(p,2)}$ generates a summand
+      $\mathbb{Z}/p^2$ of the stem $(sp^3+sp^2-p)q-2$ (2358 at $p=5$, $s=2$), the first elements of order $p^2$ in even
+      stems; and $\beta_{sp^2/(j)}$, $p+1\leq j\leq2p$, generates a summand $\mathbb{Z}/p$ of the stem $(sp^3+sp^2-j)q-2$
+      (2318 to 2350 at $p=5$, $s=2$). In odd stems, $\phi_{sp^n}$ has order $p^2$ in the stem $(sp^{n+2}+sp^{n+1})q-3$ for
+      $n\geq0$ and $p\nmid s$, if $s\not\equiv-1\pmod p$, or $s\equiv-1\pmod{p^{n+3}}$, or $s=p-1$; the first, $\phi_1$, is
+      the known element $\phi$, in stem 237 at $p=5$. All of this lies beyond the atlas's window ($k\leq126$).
+    about:
+      - {atlas: classical_stable, source: {k: 237}}
+      - {atlas: classical_stable, source: {k: 2358}}
+    citations:
+      - {ref: Oka1977, locator: 'Introduction, Theorems 5.3 and 5.4 (p. 427)', note: 'β_{sp²/(p,2)} ∈ π_{(sp³+sp²−p)q−2}(S), p ≥ 5, s ≥ 2, nontrivial of order p², indecomposable, a summand Z/p²Z; β_{sp²/(j)} ∈ π_{(sp³+sp²−j)q−2}(S), p + 1 ≤ j ≤ 2p, indecomposable, cyclic summands of order p'}
+      - {ref: Oka1977, locator: 'Introduction (p. 428)', note: 'the known elements of order p² were Im J and φ, μ, φ₂, none in even degree; the φ_t of Theorem 5.5 generalize φ = φ₁ and φ₂'}
+      - {ref: Oka1977, locator: 'Theorems 5.3–5.5 and the paragraphs before them (p. 446)', note: 'α₁β_{tp} = pφ_t in π_{(tp²+tp)q−3}(S) ([14; Cor. 7.6], Oka 1975); Theorem 5.5: p ≥ 5, n ≥ 0, p ∤ s ≥ 1, and s ≢ −1 mod p, s ≡ −1 mod p^{n+3} or s = p − 1: φ_{sp^n} ∈ π_{(sp^{n+2}+sp^{n+1})q−3}(S) nontrivial of order p²'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of pp. 427–428 and 446 (110 and 130 dpi; the hypotheses of Theorem 5.5 at 300 dpi). The
+        hypotheses print "$s\not\equiv-1\bmod p$, $s\equiv-1\bmod p^{n+3}$ or $s=p-1$"; read as three alternatives, since
+        the first two exclude each other. The stems 237, 2318–2350 and 2358 are the atlas's arithmetic. The
+        nontriviality rests on Miller–Ravenel–Wilson's computation and their Theorem 2.13, as Oka cites them; those were
+        not read for this note. An element of order $p^2$ gives a subgroup $\mathbb{Z}/p^2$: the atlas's step.
   - id: motivic_serre_finiteness
     kind: interpretation
     title: Torsion off the zero line — motivic Serre finiteness

@@ -3740,3 +3740,12 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   C, p. 88, 110 dpi | for every prime p ≥ 5 and t ≥ 1 there are p − 1 elements ρ_{t,r} ∈ G_{(tp²+(t−1)p+r)q−2},
   r = 1, …, p − 1, of order p, with ρ_{t,r+s} ∈ ⟨ρ_{t,r}, p, α_s⟩ for r + s ≤ p − 1, and ρ_{t,p−1} = β_{tp}; for t = 1
   these are Oka's earlier ε_r | note oka_rho_family, reference Oka1975
+- 2026-12-07 | Oka1977, journal scan of Hiroshima Math. J. 7 (Konrad's copy `Oka 1977.pdf`, sha256 4ddd7588670089c0;
+  printed page = PDF page + 426) | Introduction, Theorems 4.3, 4.4, 5.3, 5.4, pp. 427–428, 110 dpi | p ≥ 5, s ≥ 2:
+  β_{sp²/(p,2)} ∈ π_{(sp³+sp²−p)q−2}(S) nontrivial of order p², indecomposable, a summand Z/p²Z; β_{sp²/(j)} ∈
+  π_{(sp³+sp²−j)q−2}(S), p + 1 ≤ j ≤ 2p, indecomposable cyclic summands of order p; the known elements of order p² were
+  Im J and φ, μ, φ₂, none in even degree | note oka_order_p2_families, reference Oka1977
+- 2026-12-07 | Oka1977, same | Theorems 5.3–5.5 and the paragraphs before them, note added in proof, p. 446, 130 dpi
+  (Theorem 5.5 at 300 dpi); references, p. 447, 110 dpi | α₁β_{tp} = pφ_t ([14; Cor. 7.6] = Oka 1975); Theorem 5.5:
+  "Let p ≥ 5, n ≥ 0, p ∤ s ≥ 1, and assume that s ≢ −1 mod p, s ≡ −1 mod p^{n+3} or s = p − 1. Then, the element
+  φ_{sp^n} in π_{(sp^{n+2}+sp^{n+1})q−3}(S) is nontrivial of order p²" (three alternatives) | note oka_order_p2_families
