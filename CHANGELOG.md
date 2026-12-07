@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Dissent: the open questions of the old review packet
+
+- The review packet and the decision list of 2026-12-06 predate "no expert review" and "Didn't understand"; their
+  mathematical questions were checked on the page. Two stay unclear and enter Dissent as "Didn't understand": what
+  "an isomorphism if $j\geq d-3$" means in Asok–Bachmann–Hopkins' Theorem 7.2.1
+  (`abh_2023_thm_7_2_1_isomorphism_clause`), and that their Theorem 7.2.2(3) is stated for $d\geq2$ but proved from
+  Theorem 7.2.1, which needs $d\geq4$ (`abh_2023_thm_7_2_2_part_3_small_d`; the cells at $d=2$ keep their values,
+  marked). Bredon's 1967 announcement prints the kernel at $\pi^{C_2}_{8,8}$ as $Z_{16}$ where Araki–Iriye prove
+  $(\mathbb{Z}/2)^4$: a resolved disagreement (`bredon_1967_kernel_at_8_8`). The base fields of Morel's Hopf map
+  results, Morel's line and the $\eta$-periodic stems were found covered by their sources.
+
 ## 2026-12-07 — Dissent: Pontrjagin's $\pi_5(S^3)=0$ in two papers of G. W. Whitehead
 
 - Konrad: put it into Dissent. G. W. Whitehead's papers on the orthogonal groups (1942) and on products in homotopy

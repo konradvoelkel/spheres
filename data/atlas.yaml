@@ -5268,7 +5268,7 @@ families:
       - {id: hermitian_k_theory, role: contributory}
     citations:
       - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.1 (v3)}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted, not interpreted; Konrad to read'}
+    verification: {level: citation_checked, by: claude, date: 2026-12-04, note: 'the clause "which is an isomorphism if j ≥ d − 3" is quoted; the atlas reads it as "the right map is onto" (Dissent: abh_2023_thm_7_2_1_isomorphism_clause)'}
     added: 2026-12-04
   - id: abh_first_stem_s3
     atlas: motivic_unstable
@@ -18136,6 +18136,141 @@ errata:
         p. 474 of the 1946 paper), and reference [12] of the 1946 paper in its bibliography (p. 475, OCR). Serre's
         Proposition 10 and Toda's table were read earlier (`serre_stem_2`, `toda_unstable_table`). Pontrjagin's 1938
         notes were not read; that the error goes back to them is what Whitehead's citations say.
+    added: '2026-12-07'
+  - id: abh_2023_thm_7_2_1_isomorphism_clause
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.1: which map is "an isomorphism if $j\geq d-3$"?'
+    statement: >-
+      Theorem 7.2.1 (characteristic $0$, $d\geq4$) states "a short exact sequence of the form"
+      $0\to\KM_{d+2-j}/24\to\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$, with no zero on the right, and adds "which is
+      an isomorphism if $j\geq d-3$". Neither displayed map can be an isomorphism there: the left one leaves the quotient
+      $\GWsh$, the right one has the kernel $\KM/24$. Possible readings: (a) the right map is onto for $j\geq d-3$, so the
+      sequence is short exact in that range; Theorem 7.2.2(3) of the same paper says this of its own right map, and its
+      proof rests on 7.2.1. (b) "isomorphism" refers to a map not displayed, for instance an identification of the right
+      term with the corresponding term of Röndigs–Spitzweck–Østvær's Theorem 5.5, which the proof combines with Theorem
+      6.2.1; that theorem was not read here. The question for an expert: which map is meant, and does the sequence end in
+      $0$ only for $j\geq d-3$?
+    sources:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.1 and its proof (v3, p. 70)
+        says: '"a short exact sequence of the form" with no zero on the right, "which is an isomorphism if $j\geq d-3$"; proof: Theorem 6.2.1 with Röndigs–Spitzweck–Østvær, Theorem 5.5'
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(3) and its proof (v3, pp. 70–71)
+        says: 'the same sequence for $S^{3+d,d}$, the right map "surjective for $r\geq d-3$"; the proof uses Theorem 7.2.1'
+    about:
+      - atlas: motivic_unstable
+        target: {p: 7, q: 4}
+        source: {a: 5, b: 1}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the pages read. Reading (a) is the atlas's, supported by the wording of Theorem 7.2.2(3); the
+        authors do not say which map is meant.
+    atlas_choice: >-
+      The atlas follows reading (a): it enters the extension $\KM_{d+2-j}/24\mathbin{.}\GWsh^{d-j}_{d+1-j}$ for
+      $d-3\leq j\leq d+2$ only (`abh_first_stem_punctured`) and leaves the cells with $j<d-3$ open.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorems 7.2.1 and 7.2.2 and the proof of 7.2.2 read on the rendered pages 70–71 of arXiv 2306.04631v3.
+        Röndigs–Spitzweck–Østvær's Theorem 5.5 was not read. That neither displayed map can be an isomorphism, and the
+        readings, are the atlas's.
+    added: '2026-12-07'
+  - id: abh_2023_thm_7_2_2_part_3_small_d
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(3) for $d=2,3$: the proof cites Theorem 7.2.1, which needs $d\geq4$'
+    statement: >-
+      Theorem 7.2.2(3) states, in characteristic $0$ and "for any $d\geq2$", an exact sequence
+      $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$ whose right map is onto for $r\geq d-3$. The
+      proof derives it from point (1) of the same theorem together with Theorem 7.2.1. But Theorem 7.2.1 is stated for
+      $d\geq4$ only, and point (1), read as printed, fails for $d\leq3$ (erratum `abh_2023_thm_7_2_2_range`). So for
+      $d=2$ and $d=3$ the printed proof does not reach the statement. For $d=3$, $r=0$ the atlas's value agrees with
+      Asok–Wickelgren–Williams after one more simplicial suspension (`aww_first_stem_s_j_3`); for $d=2$ the cells of
+      `abh_first_stem_s3` and `abh_first_stem_suspended` rest on (3) alone. The question for an expert: does (3) hold
+      for $d=2$ and $d=3$, and by which argument?
+    sources:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(3) (v3, p. 70)
+        says: 'characteristic $0$, "for any $d\geq2$"; the right map "surjective for $r\geq d-3$"'
+      - ref: AsokBachmannHopkins2023
+        locator: Proof of Theorem 7.2.2 (v3, p. 71)
+        says: 'the final point "follows from the first point in conjunction with Theorem 7.2.1"'
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.1 (v3, p. 70)
+        says: 'stated "for any integer $d\geq4$"'
+    about:
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 4, b: 0}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 5, b: 1}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 6, b: 2}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 7, b: 3}
+      - atlas: motivic_unstable
+        target: {p: 5, q: 2}
+        source: {a: 8, b: 4}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the pages read. The authors may have another argument for small $d$ in mind; the paper does not
+        give one.
+    atlas_choice: >-
+      The cells keep the values of Theorem 7.2.2(3) (`abh_first_stem_s3`, `abh_first_stem_suspended`), marked by this
+      entry; at $d=2$ the atlas has no second source for them.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorems 7.2.1, 7.2.2 and the proof of 7.2.2 read on the rendered pages 70–71 of arXiv 2306.04631v3. That the
+        printed proof does not cover $d=2,3$ is the atlas's reading; the agreement at $d=3$, $r=0$ is the cross-check
+        logged for `abh_first_stem_suspended`.
+    added: '2026-12-07'
+  - id: bredon_1967_kernel_at_8_8
+    kind: disagreement
+    title: 'Bredon 1967: the kernel of the fixed point map on $\pi^{C_2}_{8,8}$, printed $Z_{16}$; Araki–Iriye prove $(\mathbb{Z}/2)^4$'
+    statement: >-
+      Bredon's announcement lists exact sequences for the fixed point map $\phi\colon\pi^{C_2}_{n,n}\to\pi_0$; for $n=8$
+      it prints $0\to Z_{16}\to\pi_{8,8}\to16\pi_0\to Z_2$. In the same display he writes $Z_2\oplus Z_2$ for $n=7$, so
+      $Z_{16}$ reads as cyclic. Araki and Iriye prove $\pi^{C_2}_{8,8}\cong\mathbb{Z}\oplus(\mathbb{Z}/2)^4$; since
+      $\pi_0$ is torsion-free and $\phi$ is nonzero here, the kernel is $(\mathbb{Z}/2)^4$, of order $16$ but not cyclic.
+      The image agrees (index $2$ in $16\pi_0$). Bredon gives no proof and says his groups for $n\leq8$ come "with a few
+      ambiguities", their orders up to $n=10$; whether he meant a cyclic group or only the order is not said.
+    sources:
+      - ref: Bredon1967
+        locator: p. 271, the special results after the Proposition
+        says: '$0\to Z_{16}\to\pi_{8,8}\to16\pi_0\to Z_2$, one line below $Z_2\oplus Z_2$ for $n=7$; announced without proof'
+      - ref: ArakiIriye1982
+        locator: Theorem 15.26 iv) (p. 54)
+        says: '$(p,q)=(8,0)$: $\mathbb{Z}\cdot\hat\eta y_7\oplus(\mathbb{Z}/2)^4$'
+    about:
+      - atlas: c2_stable
+        source: {s: 8, w: 8}
+    resolution:
+      state: resolved
+      text: >-
+        Araki and Iriye prove the group, and with it the kernel $(\mathbb{Z}/2)^4$; Bredon's announcement has no proof.
+        The atlas follows the proof.
+      by:
+        - {ref: ArakiIriye1982, locator: 'Theorem 15.26 iv) (p. 54)'}
+    atlas_choice: >-
+      The cell $(8,8)$ has $\mathbb{Z}\oplus(\mathbb{Z}/2)^4$ from Araki–Iriye (`araki_iriye_more_stems`), with a note on
+      Bredon's printed kernel.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Bredon's p. 271 read on the page image of the journal scan (150 dpi rendering, 2026-12-07); Araki–Iriye's
+        Theorem 15.26 iv) as read for the table `araki_iriye_more_stems`. That the kernel is the torsion subgroup is the
+        atlas's step, as in the cell note.
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group

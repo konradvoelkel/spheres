@@ -3354,3 +3354,16 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   p. 475 (page images at 300 dpi) | both state π_5(S^3) = 0 and attribute it to Pontrjagin (C. R. Acad. Sci. URSS 19
   (1938)); against Serre1953 Prop. 10 and Toda1962 Table I (Z/2) | references Whitehead1942Orthogonal,
   Whitehead1946Products, pontryagin_pi_5_s_3_zero (error, resolved)
+- 2026-12-07 | AsokBachmannHopkins2023 (arXiv 2306.04631v3) | Theorems 7.2.1, 7.2.2 (p. 70) and the proof of 7.2.2
+  (p. 71), rendered at 130 dpi | 7.2.1: "short exact sequence of the form" with no zero on the right, "which is an
+  isomorphism if j >= d - 3", d >= 4, char 0; 7.2.2(3): d >= 2, right map "surjective for r >= d - 3", proof by point (1)
+  and 7.2.1 | abh_2023_thm_7_2_1_isomorphism_clause, abh_2023_thm_7_2_2_part_3_small_d (Didn't understand);
+  verification note of abh_first_stem_punctured (from a review question of 2026-12-06)
+- 2026-12-07 | Bredon1967, journal scan `new-in-2026-part2/bredon67.pdf` | p. 271 (PDF p. 3), 150 dpi | 0 -> Z_16 ->
+  pi_{8,8} -> 16 pi_0 -> Z_2, below Z_2 + Z_2 for n = 7; groups for n <= 8 "with a few ambiguities"; against
+  ArakiIriye1982 Thm 15.26 iv) (read for araki_iriye_more_stems) | bredon_1967_kernel_at_8_8 (disagreement, resolved)
+- 2026-12-07 | Morel ms (library, 2012-02-24), Morel 2002 preprint (library), Druzhinin 1809.00087v6, Bachmann–Hopkins
+  2005.06778v4, Hogadi–Kulkarni 1612.09393v3, rendered (verifier) | Morel ms p. 2 (k perfect throughout), p. 11 fn. 2
+  (finite k by Gabber), p. 16 Cor. 25; Morel 2002 p. 9 (char != 2); Druzhinin Thm 5.8 (p. 9); BH Thm 8.1 (p. 48); HK
+  Thm 1.1 (p. 1) | the bases of hopf_iso, pi_3_2_of_s_2_1, morel_stable_zero_line, the eta-periodic stems 4n-1: covered
+  by the sources (review questions of 2026-12-06); no change
