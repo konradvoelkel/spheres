@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import katex from "katex";
 import { readFileSync } from "node:fs";
 import { plainTex, compareShape } from "../lib/plainmath.mjs";
-import { tex } from "../lib/md.mjs";
+import { tex, allowBreaks } from "../lib/md.mjs";
 
 const M = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.url), "utf8"));
 const k = (s) => katex.renderToString(s, { output: "htmlAndMathml", strict: "error", macros: { ...M } });
@@ -52,4 +52,14 @@ test("md.tex: simple inline formulas are plain HTML, display formulas and the re
   assert.match(tex("\\mathbb{Z}/2"), /^<span class="katex ktx">/);
   assert.match(tex("\\mathbb{Z}/2", true), /katex-display/);
   assert.match(tex("\\frac{1}{2}"), /katex-mathml/);
+});
+
+test("line breaks on a phone: after a top-level relation or operator, and after a spaced comma in a KaTeX list", () => {
+  const segs = (s) => (plainTex(s, M).html.match(/<span class="kb">/g) || []).length;
+  assert.equal(segs("\\mathbb{Z}/2\\oplus\\mathbb{Z}/24"), 2);
+  assert.equal(segs("\\pi_{n+3}(S^n)\\cong\\mathbb{Z}/24"), 2); // not inside the index n+3
+  assert.equal(segs("\\mathbb{Z}/2"), 0);
+  assert.equal(segs("x=-1"), 2); // the minus is unary: no break between it and 1
+  assert.equal(allowBreaks("x\\in\\{a,\\,b,\\ c\\}"), "x\\in\\{a,\\allowbreak\\,b,\\allowbreak\\ c\\}");
+  assert.equal(allowBreaks("f(a,b)+x_{1,\\,2}"), "f(a,b)+x_{1,\\,2}");
 });

@@ -14,6 +14,20 @@ export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+/** \allowbreak after each comma at brace depth 0 that is followed by explicit space (\, \: \; or "\ "). */
+export function allowBreaks(src) {
+  let out = "", depth = 0;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === "\\") { out += c + (src[i + 1] ?? ""); i++; continue; }
+    if (c === "{") depth++;
+    if (c === "}") depth--;
+    out += c;
+    if (c === "," && depth === 0 && /^\\[,:; ]/.test(src.slice(i + 1))) out += "\\allowbreak";
+  }
+  return out;
+}
+
 /** Render LaTeX with KaTeX in strict mode; any error fails the build with its context. */
 export function tex(src, display = false, where = "") {
   const key = (display ? "D" : "I") + src;
@@ -34,6 +48,10 @@ export function tex(src, display = false, where = "") {
   } else {
     if (plain) stats.mismatch.push(src);
     stats.katex++;
+    // KaTeX breaks inline math only after relations and operators; a long list {a,\,b,\,…} also after its commas
+    // (a phone's line is narrower than many such sets: UX review 2026-12-07)
+    const brk = display ? src : allowBreaks(src);
+    if (brk !== src) html = katex.renderToString(brk, { displayMode: false, throwOnError: true, strict: "error", macros: { ...MACROS }, output: "htmlAndMathml" });
   }
   cache.set(key, html);
   return html;

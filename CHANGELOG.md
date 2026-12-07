@@ -56,6 +56,11 @@
   η. Each box links its atlas and counts its cells with a value, each label links the map on `/maps/`. It stands at
   the top of `/maps/` and under "The atlases" on the home page, and as a standalone file `/assets/atlas-map.svg`
   with its own colours, for use elsewhere.
+- Phones (UX review N4): no page is wider than a 375 px screen any more. The form on `/contribute/` no longer takes
+  the width of its longest option; long identifiers and paths in `code` break; display math scrolls in its own box;
+  a formula written as plain HTML may break after a relation or a binary operator, as KaTeX's own inline math does
+  (grid cells stay on one line), and a long list in braces rendered by KaTeX also after its commas. Before, `/contribute/`
+  was 537 px wide, `/open/` 554, `/notes/` 470, item pages up to 570. A smoke test checks eight pages at 375 px.
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 

@@ -180,12 +180,16 @@ function parse(toks, macros) {
       const prev = real[k - 1]?.cls, next = real[k + 1]?.cls;
       if (!prev || ["bin", "op", "rel", "open", "punct"].includes(prev) || !next || ["rel", "close", "punct"].includes(next)) a.cls = "ord";
     });
+    // At the top level a line may break after a relation or a binary operator, as KaTeX allows in inline math: the
+    // formula becomes unbreakable segments joined by <wbr> (style.css lets such a formula wrap, except in the grid).
+    const top = end === undefined && !script, segs = [];
     let html = "", shape = "", last = null;
     for (const a of atoms) {
       if (a.cls === "space") { html += a.html; last = null; continue; }
       if (last) {
         const sp = TABLE[ORDER.indexOf(last.cls)][ORDER.indexOf(a.cls)];
         if (sp > 0 || (sp < 0 && !script)) html += `<span class="${SPACER[Math.abs(sp)]}"></span>`;
+        if (top && (last.cls === "rel" || last.cls === "bin") && !["rel", "bin", "close", "punct"].includes(a.cls)) { segs.push(html); html = ""; }
       }
       html += a.html;
       shape += a.shape;
@@ -196,6 +200,7 @@ function parse(toks, macros) {
       else if (a.sub) { html += `${subOpen}${a.sub.html}</sub>`; shape += `_{${a.sub.shape}}`; }
       last = a;
     }
+    if (segs.length) html = [...segs, html].map((h) => `<span class="kb">${h}</span>`).join("<wbr>");
     return { html, shape };
   }
 

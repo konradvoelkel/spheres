@@ -790,6 +790,52 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   expect(errors).toEqual([]);
 });
 
+test("phones, the concept map, open problems first, the start cell, new notes, a Lean proof (UX review 2026-12-07)", async ({ browser, page, request, baseURL }) => {
+  const { errors } = watch(page, baseURL);
+  // The concept map: every atlas a box linking its atlas, every map a label linking /maps/; standalone as an SVG file
+  await page.goto("/maps/");
+  const map = page.locator("figure.concept-map svg");
+  await expect(map.locator('a[href="/classical-unstable/"]')).toHaveCount(1);
+  await expect(map.locator('a[href="/maps/#map-stab_classical"]')).toContainText("Suspension");
+  await expect(page.locator("figure.concept-map figcaption a")).toHaveAttribute("href", "/assets/atlas-map.svg");
+  const svg = await request.get("/assets/atlas-map.svg");
+  expect(svg.ok()).toBe(true);
+  expect(await svg.text()).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+  await page.goto("/");
+  await expect(page.locator("figure.concept-map")).toHaveCount(1);
+  // /open/: open and partly settled problems before the settled ones
+  await page.goto("/open/");
+  const badges = await page.locator("section.problem h3 .badge:first-of-type").allTextContents();
+  const firstSettled = badges.findIndex((b) => b === "proved" || b === "refuted");
+  expect(firstSettled).toBeGreaterThan(0);
+  expect(badges.slice(firstSettled).every((b) => b === "proved" || b === "refuted")).toBe(true);
+  await expect(page.locator(".problems-settled")).toHaveCount(1);
+  // The grid opens at its start cell, π₁(S¹), inside the visible part of its box
+  await page.goto("/classical-unstable/");
+  const start = page.locator("#grid td[data-start]");
+  await expect(start).toHaveCount(1);
+  const [w, r] = [await page.locator(".gridwrap").boundingBox(), await start.boundingBox()];
+  expect(r.y).toBeGreaterThanOrEqual(w.y - 1);
+  expect(r.y + r.height).toBeLessThanOrEqual(w.y + w.height + 1);
+  // Notes: E8 and 240, K₃(ℤ), tmf; a heading shows a year only for a date of discovery
+  await page.goto("/notes/");
+  for (const id of ["e8_and_240", "k3_of_the_integers", "tmf_and_24"]) await expect(page.locator(`h3#${id}`)).toHaveCount(1);
+  await expect(page.locator("h3#k3_of_the_integers .note-year")).toHaveText("1976");
+  await expect(page.locator("h3#k3_and_twenty_four .note-year")).toHaveCount(0);
+  // /contribute/: a Lean proof, by pull request or as a source
+  await page.goto("/contribute/");
+  await expect(page.locator("#lean-proof")).toContainText("sorry");
+  expect(errors).toEqual([]);
+  // A phone: no page is wider than its screen (the form, long identifiers, long formulas, the concept map's own box)
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true });
+  const phone = await ctx.newPage();
+  for (const p of ["/", "/contribute/", "/open/", "/lean/", "/notes/", "/dissent/", "/maps/", "/classical-unstable/f/pi_i_s1_vanishing/"]) {
+    await phone.goto(p);
+    expect([p, await phone.evaluate(() => document.documentElement.scrollWidth)]).toEqual([p, 375]);
+  }
+  await ctx.close();
+});
+
 test("citing: a cell, an item page, the atlas; atlas.json names its build; Source, Reliability, Completeness", async ({ page, context, request, baseURL }) => {
   const w = watch(page, baseURL);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

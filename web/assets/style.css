@@ -44,6 +44,9 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Sph
 a { color: var(--brand); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; }
+/* Phone (UX review 2026-12-07, N4): long identifiers and paths break rather than widen the page; display math scrolls in its own box. */
+:not(pre) > code { overflow-wrap: anywhere; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; overflow-x: auto; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
@@ -215,7 +218,7 @@ button.vote.confirm[aria-pressed="true"] { color: var(--proved); font-weight: 60
 button.vote.doubt[aria-pressed="true"] { color: var(--open); font-weight: 600; }
 .doubt-form { flex-basis: 100%; display: grid; gap: 0.3rem; max-width: 32rem; }
 .vote-error { color: var(--open); font-size: 0.85rem; }
-form.contribute fieldset { display: grid; gap: 0.25rem; margin: 0 0 1rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
+form.contribute fieldset { min-width: 0; grid-template-columns: minmax(0, 1fr); display: grid; gap: 0.25rem; margin: 0 0 1rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
 form.contribute label { margin-top: 0.4rem; font-weight: 500; }
 form.contribute input, form.contribute select, form.contribute textarea { font: inherit; padding: 0.25rem 0.4rem; max-width: 100%; }
 form.contribute label.consent { font-weight: normal; }
@@ -388,6 +391,9 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
 /* Simple formulas as plain HTML in KaTeX's fonts (web/lib/plainmath.mjs; M10 "pages of sane size"). The font and the
    classes mathnormal, mathbb, mathbf, amsrm come from katex.min.css; here the scripts and TeX's spaces between atoms. */
 .katex.ktx { white-space: nowrap; }
+.katex.ktx:has(> wbr) { white-space: normal; }
+.katex.ktx > .kb { white-space: nowrap; }
+.cell .katex.ktx:has(> wbr), nav .katex.ktx:has(> wbr) { white-space: nowrap; }
 /* TeX's positions in text style: a superscript 0.413em up, a subscript 0.15em down, both at once 0.413em and 0.247em;
    0.05em after each script (\scriptspace). Lengths in a script's own em, which is 0.7 of the outer one. */
 .katex.ktx sup, .katex.ktx sub { font-size: 0.7em; line-height: 0; vertical-align: baseline; position: relative; margin-right: 0.0714em; }
