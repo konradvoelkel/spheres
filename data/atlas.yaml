@@ -9223,11 +9223,11 @@ families:
         these cells; Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, read on the rendered page. That the cell is the stable one
         is the atlas's reading of `abh_p1_freudenthal_iso`.
     added: '2026-12-06'
-  - id: toda_1960_alpha_contains_z3
+  - id: toda_1960_alpha_p3
     atlas: classical_unstable
-    title: '$\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod4$, $n\geq3$ (Toda''s $\alpha_j$ at $p=3$)'
+    title: '$\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod{4}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=3$)'
     params: [n, i]
-    where: n >= 3 and i - n >= 3 and (i - n) % 4 == 3 and (i - n) % 8 != 7
+    where: n >= 3 and i - n >= 3 and (i - n) % 4 == 3
     target: {n: n}
     source: {i: i}
     base: {id: integral}
@@ -9240,13 +9240,13 @@ families:
       plain: '?'
       bounds:
         contains: ['\mathbb{Z}/3']
-        note: 'the case p = 3 of Toda 1960, Theorem 2: α_k(n) of order 3 in the stem 4k − 1; for stems ≡ 7 mod 8 see the family with Z/15'
+        note: 'Toda 1960, Theorem 2 at p = 3: α_j(n) of order 3 in the stem 4j − 1'
     statement: >-
       For every odd prime $p$, $j\geq1$ and $n\geq3$ the $p$-component of $\pi_{n+2j(p-1)-1}(S^n)$ is nonzero: it contains
       Toda's element $\alpha_j(n)$, of order $p$, the $(n-3)$-fold suspension of an element born on $S^3$. For $p=3$ this
-      is $\mathbb{Z}/3\subseteq\pi_{n+k}(S^n)$ in every stem $k=4j-1$; the stems $k\equiv7\pmod8$ are in the family
-      `toda_1960_alpha_contains_z15`. The primes $p\geq7$ add $\mathbb{Z}/p$ in the stems $2j(p-1)-1$ (11, 23, 35 for
-      $p=7$; 19, 39 for $p=11$), not entered as families.
+      is $\mathbb{Z}/3\subseteq\pi_{n+k}(S^n)$ in every stem $k=4j-1$. The atlas enters one family per prime whose first
+      stem $2p-3$ lies in its window, $p=3,5,\dots,37$ (`toda_1960_alpha_p5` to `toda_1960_alpha_p37`); for $p\geq41$
+      the first stem, $2p-3\geq79$, lies beyond it.
     sketch: >-
       $\alpha_1(3)$ has mod $p$ Hopf invariant 1, and $\alpha_{j+1}(3)$ is chosen in the toric construction
       $\{\alpha_1(3),p\iota,E^{2p-3}\alpha_j(3)\}$ with $p\alpha_{j+1}(3)=0$ (Lemma 1). To see that $\alpha_j(n)\neq0$, Toda
@@ -9261,14 +9261,15 @@ families:
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi). The stems
-        $4j-1$ ($p=3$) and the step from an element of order 3 to a subgroup $\mathbb{Z}/3$ are the atlas's. Checked against
-        the atlas's cells (2026-12-07, a script over the model's candidates): every integral or 3- and 5-primary value
-        on the families' 330 cells contains the bound (401 comparisons, no disagreement).
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=4j-1$ and the step from an element of order $3$ to a subgroup
+        $\mathbb{Z}/3$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 3-local value on the family's 594 cells in the window has a summand
+        of order divisible by 3 (342 comparisons, no disagreement).
     added: '2026-12-07'
-  - id: toda_1960_alpha_contains_z15
+  - id: toda_1960_alpha_p5
     atlas: classical_unstable
-    title: '$\mathbb{Z}/15$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod8$, $n\geq3$ (Toda''s $\alpha_j$ at $p=3$ and $p=5$)'
+    title: '$\mathbb{Z}/5$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod{8}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=5$)'
     params: [n, i]
     where: n >= 3 and i - n >= 7 and (i - n) % 8 == 7
     target: {n: n}
@@ -9282,25 +9283,359 @@ families:
       latex: '?'
       plain: '?'
       bounds:
-        contains: ['\mathbb{Z}/15']
-        note: 'the cases p = 3 (α_{2j}) and p = 5 (α_j) of Toda 1960, Theorem 2, in the stem 8j − 1'
+        contains: ['\mathbb{Z}/5']
+        note: 'Toda 1960, Theorem 2 at p = 5: α_j(n) of order 5 in the stem 8j − 1'
     statement: >-
-      For $k=8j-1$ and $n\geq3$, $\pi_{n+k}(S^n)$ contains $\mathbb{Z}/3$ (Toda's $\alpha_{2j}(n)$ at $p=3$) and
-      $\mathbb{Z}/5$ ($\alpha_j(n)$ at $p=5$), hence $\mathbb{Z}/15$. The other stems $k\equiv3\pmod4$ are in the family
-      `toda_1960_alpha_contains_z3`.
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=8j-1$ contains $\mathbb{Z}/5$: Toda's element $\alpha_j(n)$
+      at the prime $5$, of order $5$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 7, 15, …, 71 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
     techniques: []
     citations:
       - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
-      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3)'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi). The stems
-        $8j-1$ for $p=3$ and $p=5$, and the step from two elements of orders 3 and 5 to a subgroup $\mathbb{Z}/15$, are
-        the atlas's. Checked against the atlas's cells with the family `toda_1960_alpha_contains_z3` (2026-12-07): no
-        disagreement.
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=8j-1$ and the step from an element of order $5$ to a subgroup
+        $\mathbb{Z}/5$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 5-local value on the family's 297 cells in the window has a summand
+        of order divisible by 5 (127 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p7
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/7$ in $\pi_{n+k}(S^n)$ for $k\equiv11\bmod{12}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=7$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 11 and (i - n) % 12 == 11
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/7']
+        note: 'Toda 1960, Theorem 2 at p = 7: α_j(n) of order 7 in the stem 12j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=12j-1$ contains $\mathbb{Z}/7$: Toda's element $\alpha_j(n)$
+      at the prime $7$, of order $7$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 11, 23, …, 71 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=12j-1$ and the step from an element of order $7$ to a subgroup
+        $\mathbb{Z}/7$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 7-local value on the family's 198 cells in the window has a summand
+        of order divisible by 7 (74 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p11
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/11$ in $\pi_{n+k}(S^n)$ for $k\equiv19\bmod{20}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=11$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 19 and (i - n) % 20 == 19
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/11']
+        note: 'Toda 1960, Theorem 2 at p = 11: α_j(n) of order 11 in the stem 20j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=20j-1$ contains $\mathbb{Z}/11$: Toda's element $\alpha_j(n)$
+      at the prime $11$, of order $11$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 19, 39, 59 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=20j-1$ and the step from an element of order $11$ to a subgroup
+        $\mathbb{Z}/11$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 11-local value on the family's 99 cells in the window has a summand
+        of order divisible by 11 (51 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p13
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/13$ in $\pi_{n+k}(S^n)$ for $k\equiv23\bmod{24}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=13$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 23 and (i - n) % 24 == 23
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/13']
+        note: 'Toda 1960, Theorem 2 at p = 13: α_j(n) of order 13 in the stem 24j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=24j-1$ contains $\mathbb{Z}/13$: Toda's element $\alpha_j(n)$
+      at the prime $13$, of order $13$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 23, 47, 71 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=24j-1$ and the step from an element of order $13$ to a subgroup
+        $\mathbb{Z}/13$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 13-local value on the family's 99 cells in the window has a summand
+        of order divisible by 13 (23 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p17
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/17$ in $\pi_{n+k}(S^n)$ for $k\equiv31\bmod{32}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=17$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 31 and (i - n) % 32 == 31
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/17']
+        note: 'Toda 1960, Theorem 2 at p = 17: α_j(n) of order 17 in the stem 32j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=32j-1$ contains $\mathbb{Z}/17$: Toda's element $\alpha_j(n)$
+      at the prime $17$, of order $17$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 31, 63 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=32j-1$ and the step from an element of order $17$ to a subgroup
+        $\mathbb{Z}/17$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 17-local value on the family's 66 cells in the window has a summand
+        of order divisible by 17 (19 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p19
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/19$ in $\pi_{n+k}(S^n)$ for $k\equiv35\bmod{36}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=19$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 35 and (i - n) % 36 == 35
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/19']
+        note: 'Toda 1960, Theorem 2 at p = 19: α_j(n) of order 19 in the stem 36j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=36j-1$ contains $\mathbb{Z}/19$: Toda's element $\alpha_j(n)$
+      at the prime $19$, of order $19$, the $(n-3)$-fold suspension of an element born on $S^3$ (stems 35, 71 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=36j-1$ and the step from an element of order $19$ to a subgroup
+        $\mathbb{Z}/19$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): every proved integral or 19-local value on the family's 66 cells in the window has a summand
+        of order divisible by 19 (17 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p23
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/23$ in $\pi_{n+k}(S^n)$ for $k\equiv43\bmod{44}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=23$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 43 and (i - n) % 44 == 43
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/23']
+        note: 'Toda 1960, Theorem 2 at p = 23: α_j(n) of order 23 in the stem 44j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=44j-1$ contains $\mathbb{Z}/23$: Toda's element $\alpha_j(n)$
+      at the prime $23$, of order $23$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 43 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=44j-1$ and the step from an element of order $23$ to a subgroup
+        $\mathbb{Z}/23$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): no proved integral or 23-local value lies on the family's 33 cells in the window, so nothing
+        to compare.
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p29
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/29$ in $\pi_{n+k}(S^n)$ for $k\equiv55\bmod{56}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=29$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 55 and (i - n) % 56 == 55
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/29']
+        note: 'Toda 1960, Theorem 2 at p = 29: α_j(n) of order 29 in the stem 56j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=56j-1$ contains $\mathbb{Z}/29$: Toda's element $\alpha_j(n)$
+      at the prime $29$, of order $29$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 55 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=56j-1$ and the step from an element of order $29$ to a subgroup
+        $\mathbb{Z}/29$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): no proved integral or 29-local value lies on the family's 33 cells in the window, so nothing
+        to compare.
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p31
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/31$ in $\pi_{n+k}(S^n)$ for $k\equiv59\bmod{60}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=31$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 59 and (i - n) % 60 == 59
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/31']
+        note: 'Toda 1960, Theorem 2 at p = 31: α_j(n) of order 31 in the stem 60j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=60j-1$ contains $\mathbb{Z}/31$: Toda's element $\alpha_j(n)$
+      at the prime $31$, of order $31$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 59 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=60j-1$ and the step from an element of order $31$ to a subgroup
+        $\mathbb{Z}/31$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): no proved integral or 31-local value lies on the family's 33 cells in the window, so nothing
+        to compare.
+    added: '2026-12-07'
+  - id: toda_1960_alpha_p37
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/37$ in $\pi_{n+k}(S^n)$ for $k\equiv71\bmod{72}$, $n\geq3$ (Toda''s $\alpha_j$ at $p=37$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 71 and (i - n) % 72 == 71
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/37']
+        note: 'Toda 1960, Theorem 2 at p = 37: α_j(n) of order 37 in the stem 72j − 1'
+    statement: >-
+      For $j\geq1$ and $n\geq3$, $\pi_{n+k}(S^n)$ with $k=72j-1$ contains $\mathbb{Z}/37$: Toda's element $\alpha_j(n)$
+      at the prime $37$, of order $37$, the $(n-3)$-fold suspension of an element born on $S^3$ (stem 71 in
+      the window). The theorem for every odd prime is stated in `toda_1960_alpha_p3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi,
+        re-read 2026-12-07). The stems $k=72j-1$ and the step from an element of order $37$ to a subgroup
+        $\mathbb{Z}/37$ are the atlas's. Checked against the atlas's cells (2026-12-07, a script over the candidates of
+        the built bundle): no proved integral or 37-local value lies on the family's 33 cells in the window, so nothing
+        to compare.
     added: '2026-12-07'
   - id: hm_kappa_bar_192_periodic
     atlas: classical_stable

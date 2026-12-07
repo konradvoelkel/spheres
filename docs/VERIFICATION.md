@@ -3771,3 +3771,8 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   9f10889238860dbe) | Corollary 11.2, p. 24, 140 dpi, the table at 400 dpi | stems and names: …, 14 κ, …, 40 "κ̄², 2κ̄",
   41 "ηκ̄²", 42 "η²κ²" (no bar), …, 60 "κ̄³, 2κ̄³", …; Proposition 11.3's proof puts κ̄ on M^{20}(2) | errata
   hm_1998_cor_11_2_stem_40 (2κ̄² meant), hm_1998_cor_11_2_stem_42 (η²κ̄² meant), both misprints, resolved
+- 2026-12-07 | Toda1960, PNAS scan (the literature cache's `pdf/local-90186f6f42bb7980.pdf`, sha256 90186f6f42bb7980) |
+  Theorem 2 and its proof, p. 1105; Lemma 1 and the paragraph after it, p. 1103, 130 dpi (re-read) | for an odd prime p,
+  k ≥ 1, i ≥ 3 the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero, α_k(i) of order p; α_k(3) ∈
+  π_{2k(p−1)+2}(S^3), pα_k(3) = 0, α_k(i) = E^{i−3}α_k(3) | the eleven families toda_1960_alpha_p3, …, toda_1960_alpha_p37
+  (one per odd prime p ≤ 37), replacing toda_1960_alpha_contains_z3 and toda_1960_alpha_contains_z15

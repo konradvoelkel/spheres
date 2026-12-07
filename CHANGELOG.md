@@ -241,6 +241,11 @@ From the second SEO audit's action plan (fixes 6–12).
 - Hopkins–Mahowald 1998, Corollary 11.2 (Konrad: "They should go under Dissent"): two resolved misprints of the table,
   `hm_1998_cor_11_2_stem_40` ("$2\bar\kappa$" under stem 40, meant $2\bar\kappa^2$) and `hm_1998_cor_11_2_stem_42`
   ("$\eta^2\kappa^2$" under stem 42, meant $\eta^2\bar\kappa^2$). Neither changes an atlas value.
+- Toda 1960, Theorem 2, one family per prime (Konrad: "Yes, one per prime"): `toda_1960_alpha_p3`, `toda_1960_alpha_p5`,
+  …, `toda_1960_alpha_p37`, eleven families, each "contains $\mathbb{Z}/p$" in $\pi_{n+k}(S^n)$, $k=2j(p-1)-1$,
+  $n\geq3$, for the odd primes whose first stem $2p-3$ lies in the classical unstable window; they replace
+  `toda_1960_alpha_contains_z3` and `toda_1960_alpha_contains_z15`. A cell reached by several primes keeps every bound
+  (the drawer lists them); no open cell is added. Lean stubs regenerated.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

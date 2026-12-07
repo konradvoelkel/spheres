@@ -161,24 +161,114 @@ theorem mahowald_image_of_j_nonvanishing (n i : ℤ) (h : (n % 8 = 3 ∨ n % 8 =
   sorry
 -- ATLAS-STUB-END: mahowald_image_of_j_nonvanishing
 
--- ATLAS-STUB-BEGIN: toda_1960_alpha_contains_z15  sha256:719f2567543453ab
-/-- Atlas family `toda_1960_alpha_contains_z15`: $\mathbb{Z}/15$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod8$, $n\geq3$ (Toda's $\alpha_j$ at $p=3$ and $p=5$).
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p11  sha256:f75148b70323e752
+/-- Atlas family `toda_1960_alpha_p11`: $\mathbb{Z}/11$ in $\pi_{n+k}(S^n)$ for $k\equiv19\bmod{20}$, $n\geq3$ (Toda's $\alpha_j$ at $p=11$).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
-Value: ? (contains Z/15). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_contains_z15/ -/
-theorem toda_1960_alpha_contains_z15 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 7 ∧ (i - n) % 8 = 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
-    ∃ f : ZMod 15 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+Value: ? (contains Z/11). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p11/ -/
+theorem toda_1960_alpha_p11 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 19 ∧ (i - n) % 20 = 19) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 11 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: toda_1960_alpha_contains_z15
+-- ATLAS-STUB-END: toda_1960_alpha_p11
 
--- ATLAS-STUB-BEGIN: toda_1960_alpha_contains_z3  sha256:d5da2ece0c8c25ea
-/-- Atlas family `toda_1960_alpha_contains_z3`: $\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod4$, $n\geq3$ (Toda's $\alpha_j$ at $p=3$).
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p13  sha256:0c36a9d6e16879af
+/-- Atlas family `toda_1960_alpha_p13`: $\mathbb{Z}/13$ in $\pi_{n+k}(S^n)$ for $k\equiv23\bmod{24}$, $n\geq3$ (Toda's $\alpha_j$ at $p=13$).
 Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
-Value: ? (contains Z/3). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_contains_z3/ -/
-theorem toda_1960_alpha_contains_z3 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 3 ∧ (i - n) % 4 = 3 ∧ (i - n) % 8 ≠ 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+Value: ? (contains Z/13). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p13/ -/
+theorem toda_1960_alpha_p13 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 23 ∧ (i - n) % 24 = 23) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 13 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p13
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p17  sha256:726cad937a1d810d
+/-- Atlas family `toda_1960_alpha_p17`: $\mathbb{Z}/17$ in $\pi_{n+k}(S^n)$ for $k\equiv31\bmod{32}$, $n\geq3$ (Toda's $\alpha_j$ at $p=17$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/17). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p17/ -/
+theorem toda_1960_alpha_p17 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 31 ∧ (i - n) % 32 = 31) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 17 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p17
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p19  sha256:8f3f7ac26ac79ba8
+/-- Atlas family `toda_1960_alpha_p19`: $\mathbb{Z}/19$ in $\pi_{n+k}(S^n)$ for $k\equiv35\bmod{36}$, $n\geq3$ (Toda's $\alpha_j$ at $p=19$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/19). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p19/ -/
+theorem toda_1960_alpha_p19 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 35 ∧ (i - n) % 36 = 35) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 19 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p19
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p23  sha256:6790f9e1e9b61ac7
+/-- Atlas family `toda_1960_alpha_p23`: $\mathbb{Z}/23$ in $\pi_{n+k}(S^n)$ for $k\equiv43\bmod{44}$, $n\geq3$ (Toda's $\alpha_j$ at $p=23$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/23). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p23/ -/
+theorem toda_1960_alpha_p23 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 43 ∧ (i - n) % 44 = 43) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 23 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p23
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p29  sha256:9c880e3b9864bf40
+/-- Atlas family `toda_1960_alpha_p29`: $\mathbb{Z}/29$ in $\pi_{n+k}(S^n)$ for $k\equiv55\bmod{56}$, $n\geq3$ (Toda's $\alpha_j$ at $p=29$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/29). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p29/ -/
+theorem toda_1960_alpha_p29 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 55 ∧ (i - n) % 56 = 55) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 29 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p29
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p3  sha256:5b1a0c3b7a5df342
+/-- Atlas family `toda_1960_alpha_p3`: $\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod{4}$, $n\geq3$ (Toda's $\alpha_j$ at $p=3$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p3/ -/
+theorem toda_1960_alpha_p3 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 3 ∧ (i - n) % 4 = 3) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
     ∃ f : ZMod 3 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
--- ATLAS-STUB-END: toda_1960_alpha_contains_z3
+-- ATLAS-STUB-END: toda_1960_alpha_p3
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p31  sha256:1c025a8d6483c16c
+/-- Atlas family `toda_1960_alpha_p31`: $\mathbb{Z}/31$ in $\pi_{n+k}(S^n)$ for $k\equiv59\bmod{60}$, $n\geq3$ (Toda's $\alpha_j$ at $p=31$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/31). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p31/ -/
+theorem toda_1960_alpha_p31 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 59 ∧ (i - n) % 60 = 59) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 31 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p31
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p37  sha256:5d7db9e81676b517
+/-- Atlas family `toda_1960_alpha_p37`: $\mathbb{Z}/37$ in $\pi_{n+k}(S^n)$ for $k\equiv71\bmod{72}$, $n\geq3$ (Toda's $\alpha_j$ at $p=37$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/37). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p37/ -/
+theorem toda_1960_alpha_p37 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 71 ∧ (i - n) % 72 = 71) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 37 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p37
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p5  sha256:d37b6073366e0e71
+/-- Atlas family `toda_1960_alpha_p5`: $\mathbb{Z}/5$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod{8}$, $n\geq3$ (Toda's $\alpha_j$ at $p=5$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/5). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p5/ -/
+theorem toda_1960_alpha_p5 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 7 ∧ (i - n) % 8 = 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 5 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p5
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_p7  sha256:58a4670542f3070f
+/-- Atlas family `toda_1960_alpha_p7`: $\mathbb{Z}/7$ in $\pi_{n+k}(S^n)$ for $k\equiv11\bmod{12}$, $n\geq3$ (Toda's $\alpha_j$ at $p=7$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/7). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_p7/ -/
+theorem toda_1960_alpha_p7 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 11 ∧ (i - n) % 12 = 11) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 7 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_p7
 
 end AtlasOfSpheres.ClassicalUnstable
