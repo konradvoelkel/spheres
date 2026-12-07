@@ -21,6 +21,7 @@ atlases:
     description: Stable homotopy groups and sheaves $\pi_{s,w}(\mathbb{1})$ of the motivic sphere spectrum.
     bases: [perfect_field, char0_field, alg_closed, C, R, number_field, p_adic_field, F_q, char2_field, Spec_Z, Spec_Z_p]
     display: {m_min: -1, m_max: 64, w_min: -5, w_max: 18}
+    default_base: C
   - id: eta_periodic
     label: Motivic, η inverted
     kind: eta_periodic

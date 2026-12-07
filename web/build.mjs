@@ -218,6 +218,10 @@ const BASE_BUTTON = { perfect_field: "perfect k", char0_field: "char 0", alg_clo
   number_field: "number field", F_q: "𝔽q", Spec_Z: "Spec ℤ", integral: "spaces", C2: "C₂-spaces", l_adic: "ℓ-complete" };
 const levelOrder = (a) => (a.levels.includes("sections") ? ["sections", ...a.levels.filter((l) => l !== "sections")] : a.levels);
 const levelButton = (a, l) => (l === "sheaf" ? "sheaves" : a.levels.length > 1 ? "sections" : "groups");
+// The base an atlas opens on (atlas.yaml default_base, else its first): the motivic stable atlas opens over ℂ, where its
+// data is (SEO audit 2026-12-07, second round: over a perfect field k it showed 24 of 792 values, ℂ and ℝ behind the
+// base buttons). The buttons keep the order of the bases.
+const defaultBase = (a) => a.default_base || a.bases[0];
 function defaultPage(a) {
   const dt = a.default_target ? a.target_keys.map((k) => a.default_target[k]).join("-") : (a.pages[0]?.key ?? "");
   return a.pages.find((p) => p.key === dt) || a.pages[0];
@@ -307,7 +311,7 @@ const ph = (latex) => {
 };
 function previewOf(a) {
   const pg = defaultPage(a);
-  const st = parseState("", { bases: a.bases, levels: a.levels, modes: a.modes, techniques: [] });
+  const st = parseState("", { bases: a.bases, defaultBase: defaultBase(a), levels: a.levels, modes: a.modes, techniques: [] });
   const cells = [];
   for (const c of pg.cells) {
     const [x, y] = c.xy[st.axes];
@@ -321,7 +325,7 @@ function previewOf(a) {
   }
   const [xl, yl] = a.mode_labels[st.axes];
   return { label: plainLabel(a.label), sphere: a.paged ? ph(pg.sphere_tex) : null, range: (pg.ranges || a.ranges)[st.axes],
-    xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells, bases: a.bases };
+    xl, yl, base: BASE_BUTTON[st.base] || plainLabel(bases[st.base].label), level: levelButton(a, st.level), cells, bases: a.bases, defaultBase: defaultBase(a) };
 }
 // Cells with a value at some level and base, per page: the sphere selector's counts and the home cards (UX review
 // 2026-12-04: "cells shown" counted every cell of the window, linked or empty).
@@ -1021,6 +1025,12 @@ function answerLine(a, pg, cells, st) {
     `${n.local ? `; ${fmtN(n.local)} more only a p-primary or other localized part` : ""}${n.open ? `; ${fmtN(n.open)} ${n.open === 1 ? "is" : "are"} open` : ""}.`;
 }
 
+/** What a paged atlas holds, on its landing page before the sphere picker (SEO audit 2026-12-07, second round). */
+function atlasIntro(a) {
+  const v = valuesIn(a), n = B.counts.per_atlas[a.id] || 0;
+  return v ? `The atlas holds ${fmtN(v)} ${atlasWords(a.id)} homotopy groups with a value on ${a.pages.length} spheres, from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows one sphere at a time.`
+    : `Nothing is catalogued in this atlas yet; the grid shows, for each of its ${a.pages.length} spheres, what the maps from the other atlases say.`;
+}
 /** What the drawer's "Cite this cell" needs (app.js): the atlas's citation, this build, the page's canonical address, and
  *  the atlas and its bases in words (plain) and in TeX (BibTeX). */
 const citeData = (a, pg) => JSON.stringify({ cite: CIT, origin: ORIGIN, path: pageUrl(a.id, pg.key), release: RELEASE, commit: VERSION, date: VDATE,
@@ -1069,7 +1079,7 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
       // a map out of it that keeps the base, stabilization: the same base), or over the only base the map is defined
       // over (real realization: ℝ). Its default base needs no query. app.js linkUrl may put the base shown here instead.
       const lb = l.at_base || ((l.bases || []).length === 1 ? l.bases[0] : null);
-      const tb = lb && atlases[l.atlas].bases.includes(lb) && lb !== atlases[l.atlas].bases[0] ? lb : null;
+      const tb = lb && atlases[l.atlas].bases.includes(lb) && lb !== defaultBase(atlases[l.atlas]) ? lb : null;
       const tid = cellId(l.target, l.source, atlases[l.atlas]);
       return { dir: l.dir, label: plainLabel(l.label), atlas: plainLabel(atlases[l.atlas].label),
       url: `${pageUrl(l.atlas, l.page)}${tb ? `?base=${tb}` : ""}#cell=${tid}`, g: h(l.group_tex, "link"), val: l.value ? h(l.value, "link value") : null,
@@ -1122,7 +1132,7 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
   const isStart = (c) => (a.target_keys.length ? a.source_keys.every((k, j) => c.s[k] === c.t[a.target_keys[j]]) : Object.values(c.s).every((x) => x === 0));
   const tkey = (c) => a.target_keys.map((k) => c.t[k]);
   const start = cells.filter(isStart).sort((x, y) => { const [p, q] = [tkey(x), tkey(y)]; const j = p.findIndex((v, i) => v !== q[i]); return j < 0 ? 0 : p[j] - q[j]; })[0]?.id ?? null;
-  const D = { atlas: a.id, openPath: openPath(a.id), html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges, start,
+  const D = { atlas: a.id, openPath: openPath(a.id), html: H, cells, items: allItems, bases: a.bases, defaultBase: defaultBase(a), levels: a.levels, modes: a.modes, ranges, start,
     modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
@@ -1205,21 +1215,28 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
   const listing = here.length ? `<ul>${here.map((id) => { const [kind, it] = kindOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
     : "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
   // the page's title as its heading (SEO audit 2026-12-07, second pass: "Classical, stable" under "Table of classical
-  // stable homotopy groups of spheres"); a paged atlas's landing page names the sphere it shows
-  const heading = !isIndex ? `Homotopy groups of ${tex(pg.sphere_tex, false, "h1")}, ${esc(atlasWords(a.id))}`
-    : `${esc(atlasTitle(a.id))}${a.paged ? ` <span class="legend">(here ${tex(pg.sphere_tex, false, "h1")})</span>` : ""}`;
+  // stable homotopy groups of spheres"). A paged atlas's landing page is the atlas's, not its default sphere's (second
+  // round: /motivic-unstable/ was headed "S^{3,2} in Motivic, unstable"): the atlas's heading, what the atlas holds,
+  // then the sphere shown with the picker; its sphere pages name the sphere.
+  const landing = a.paged && isIndex;
+  const heading = !isIndex ? `Homotopy groups of ${tex(pg.sphere_tex, false, "h1")}, ${esc(atlasWords(a.id))}` : esc(atlasTitle(a.id));
   const hx = home ? "h2" : "h1";
+  const answer = `<span class="answer">${esc(answerLine(a, pg, cells, st))}</span> Click a cell for its value, status and source, and for what the other atlases say.`;
   // The heading and the answer first, then the console and the grid; the filters folded under the grid (SEO audit
   // 2026-12-07, "answer before controls"). `afterGrid`: what the home page shows right under the grid.
-  return `<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
-<p class="lede">${inline(a.description || "", a.id)} <span class="answer">${esc(answerLine(a, pg, cells, st))}</span> Click a cell for its value, status and source, and for what the other atlases say.</p>
+  return `${landing ? `<${hx} class="atlas-heading">${heading}</${hx}>
+<p class="lede">${inline(a.description || "", a.id)} ${esc(atlasIntro(a))}</p>
+<div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} <span class="legend">one of its ${a.pages.length} spheres</span></h2>${picker}</div>
+<p class="lede">${answer}</p>` : `<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
+<p class="lede">${inline(a.description || "", a.id)} ${answer}</p>`}
 ${consoleBar(a)}
 <div class="explorer">
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
 ${afterGrid}<p id="counter" aria-live="polite"></p>
 ${controls}
-<p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<p class="legend">All of it, with the status words and the indexing: <a href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>
 ${dataBox(a, pg, cells, here, st)}
 ${groupIndex(a)}<h2>Results used here</h2>${listing}
 </div>
@@ -2685,7 +2702,7 @@ textVars.bases_table = { html: `<div class="tablewrap"><table class="bases"><the
   `<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>` +
   V.bases.filter((b) => ATLAS_ORDER.some((aid) => atlases[aid].bases.includes(b.id))).map((b) => {
     const shown = ATLAS_ORDER.filter((aid) => atlases[aid].bases.includes(b.id)).map((aid) =>
-      `<a href="${atlasPath(aid)}${atlases[aid].bases[0] === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${inline(atlases[aid].label, aid)}</a>`);
+      `<a href="${atlasPath(aid)}${defaultBase(atlases[aid]) === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${inline(atlases[aid].label, aid)}</a>`);
     const above = (b.specializes || []).filter((x) => bases[x]).map((x) => inline(bases[x].label, x));
     return `<tr id="base-${esc(b.id)}"><td>${inline(b.label, b.id)}</td><td>${shown.join("<br>")}</td><td>${above.join("<br>") || "—"}</td>` +
       `<td>${b.description ? inline(b.description, b.id) : "—"}</td></tr>`;

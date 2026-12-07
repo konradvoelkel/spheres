@@ -265,6 +265,15 @@ def check_vocab(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                         ("atlases", i, "bases", j),
                     )
                 )
+        db = a.get("default_base")
+        if db is not None and db not in (a.get("bases") or []):
+            out.append(
+                Finding(
+                    "E024",
+                    f"default_base {db!r} is not a base of atlas {a.get('id')!r}",
+                    ("atlases", i, "default_base"),
+                )
+            )
         dt = a.get("default_target")
         if dt is not None and set(dt) != set(KINDS[a["kind"]].target):
             out.append(

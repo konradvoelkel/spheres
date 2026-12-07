@@ -1,13 +1,14 @@
 // Pure grid logic shared by the browser (app.js) and the Node tests. No DOM here.
 import { COEFS, NEEDS_PRIME, applyCoef } from "./coef.js";
-// `D` describes one atlas page: {bases, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
+// `D` describes one atlas page: {bases, defaultBase?, levels, modes: {mode: [x, y]}, ranges: {mode: {x, y}}, techniques}.
 
 export const STATUSES = ["proved", "announced", "conditional", "conjecture", "open_unknown"];
 
 export function defaults(D) {
   // Groups of sections first: they are what a paper states; the sheaf view is one click away (Konrad, 2026-12-04).
   const level = D.levels.includes("sections") ? "sections" : D.levels[0];
-  return { base: D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all", coef: "Z", p: 2 };
+  // the base the atlas opens on (atlas.yaml default_base), else its first
+  return { base: D.bases.includes(D.defaultBase) ? D.defaultBase : D.bases[0], level, axes: Object.keys(D.modes)[0], hl: "primary", verif: "all", coef: "Z", p: 2 };
 }
 
 /** URL query -> state. Unknown values fall back to the atlas's defaults; nothing from the URL is trusted further. */

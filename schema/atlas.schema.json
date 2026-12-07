@@ -588,6 +588,10 @@
           "additionalProperties": {
             "type": "integer"
           }
+        },
+        "default_base": {
+          "type": "string",
+          "description": "The base the atlas opens on; one of its bases. Without it, the first of them."
         }
       }
     },

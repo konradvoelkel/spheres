@@ -308,6 +308,9 @@ nav.lcars .lc-legend { margin: 0; font-size: 0.8rem; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 h2.atlas-heading { font-size: 1.4rem; margin: 1.2rem 0 0.2rem; }
+/* a paged atlas's landing: the sphere shown, beside its picker, under the atlas's heading and intro */
+h2.sphere-heading { font-size: 1.3rem; margin: 0.6rem 0 0.2rem; }
+details.grid-legend > summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
 /* previews in the grid */
 span.cell { cursor: default; }
 table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }

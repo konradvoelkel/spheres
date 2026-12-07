@@ -171,7 +171,7 @@ function initGrid(D, P) {
     const tb = P?.atlases[l.to]?.bases;
     if (l.dir !== "out" || !tb?.includes(st.base) || !(l.ab === st.base || (l.abs || []).includes(st.base))) return l.url;
     const u = new URL(l.url, location.origin);
-    if (st.base === tb[0]) u.searchParams.delete("base"); else u.searchParams.set("base", st.base);
+    if (st.base === (P.atlases[l.to].defaultBase || tb[0])) u.searchParams.delete("base"); else u.searchParams.set("base", st.base);
     return u.pathname + u.search + u.hash;
   }
 

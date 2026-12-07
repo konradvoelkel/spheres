@@ -138,7 +138,7 @@ schema_version: 2
 conventions_version: 2
 title: Atlas of Spheres
 license: {data: CC-BY-4.0, code: MIT}
-atlases: [...]        # id, label, kind, path, bases, display window, default sphere (§13.1, §13.5)
+atlases: [...]        # id, label, kind, path, bases, display window, default sphere and base (§13.1, §13.5)
 vocabularies: {bases, requirements, technique_categories, techniques, maps, sheaves, symbols}
 references: [...]     # §2.6
 rules: [...]          # derived-cell rules, §2.4
@@ -657,7 +657,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | path | content |
 |---|---|
 | `/` | the classical unstable explorer, with the atlas cards below (§6.3) |
-| `/<atlas-path>/` | explorer of one atlas; a paged atlas (one grid per sphere) opens on its default sphere ($S^{3,2}\simeq\mathbb{A}^2\smallsetminus0$ in the motivic unstable atlas) |
+| `/<atlas-path>/` | explorer of one atlas; a paged atlas (one grid per sphere) opens on its default sphere ($S^{3,2}\simeq\mathbb{A}^2\smallsetminus0$ in the motivic unstable atlas), under the atlas's own heading and a sentence on what it holds, the sphere and its picker below them (2026-12-07) |
 | `/<atlas-path>/s/<p>-<q>/` | grid page per target sphere of a paged atlas (no-JS fallback, linkable) |
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
@@ -991,6 +991,10 @@ status and verification along it, never silently as values. A conjecture is chec
   by summand). **W065** reports two cells joined by such an isomorphism that hold different values, or an
   étale cell that is not the completion of its classical cell; symbolic `\pi^s_k` in a value is
   resolved against the classical stable atlas before comparing.
+- `default_base` (2026-12-07): the base an atlas opens on, one of its `bases`; without it the first. The motivic
+  stable atlas opens over ℂ (SEO audit 2026-12-07: over a perfect field $k$ its default view showed 24 of its 792
+  cells with an integral value; over ℂ, 101 have one and 690 more a 2-complete or other localized one). The base buttons keep the order of
+  `bases`; `?base=` names any base but the default.
 - URLs `/<atlas-path>/`, `/<atlas-path>/s/<p>-<q>/` for paged atlases, `/<atlas-path>/{e,f,t,r}/<id>/`;
   `/maps/`, `/open/`, `/lean/`. No redirects from the schema-1 addresses (Konrad: staging only).
 - `external_targets` are gone; their values now come from the tables of the classical atlases (transcribed

@@ -752,9 +752,10 @@ test("a selected cell stays framed, and the console opens the corresponding cell
 
 test("links to other atlases keep the base, and a cell's link can be copied", async ({ page, context, baseURL }) => {
   const w = watch(page, baseURL);
-  // a map into this atlas, evaluated over C in the other: pi^s_3 -> pi_{3,1}(1) over C, where it is Z/24
+  // a map into this atlas, evaluated over C in the other: pi^s_3 -> pi_{3,1}(1) over C, where it is Z/24 (ℂ is the
+  // motivic stable atlas's default base since 2026-12-07: no query)
   await page.goto("/classical-stable/#cell=_.3");
-  const toMot = page.locator("#drawer ul.links a[href^='/motivic-stable/?base=C#cell=_.3.1&']").first();  // not the first link: weight 0 (Levine) may come first
+  const toMot = page.locator("#drawer ul.links a[href^='/motivic-stable/#cell=_.3.1&']").first();  // not the first link: weight 0 (Levine) may come first
   await expect(toMot).toHaveCount(1);
   await toMot.click();
   await expect(page.locator("#drawer")).toContainText("Z/24");
@@ -764,7 +765,10 @@ test("links to other atlases keep the base, and a cell's link can be copied", as
   await expect(page.locator("#drawer ul.links a[href^='/motivic-unstable/'][href*='#cell=5.3_3.0']")).toHaveAttribute("href", /\?base=R#/);
   // a map out of this atlas that keeps the base: stabilization over C opens the stable atlas over C
   await page.goto("/motivic-unstable/s/3-2/?base=C#sel=3.2_2.2");
-  await expect(page.locator('nav.lcars a[data-atlas="motivic_stable"]')).toHaveAttribute("href", /^\/motivic-stable\/\?base=C#sel=/);
+  await expect(page.locator('nav.lcars a[data-atlas="motivic_stable"]')).toHaveAttribute("href", /^\/motivic-stable\/#sel=/);
+  // ... and over a perfect field k, which is no longer that atlas's default, the base goes along
+  await page.goto("/motivic-unstable/s/3-2/#sel=3.2_2.2");
+  await expect(page.locator('nav.lcars a[data-atlas="motivic_stable"]')).toHaveAttribute("href", /^\/motivic-stable\/\?base=perfect_field#sel=/);
   // clicking a cell writes its address; Copy link copies it without the round-trip note
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/motivic-unstable/?base=C");
@@ -1059,7 +1063,7 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(dd("As printed")).toContainText("π^s_3");
   await expect(dd("Read from")).toContainText("Stable stems");
   // a sheaf with no evaluation on the base names the base by its label, not its id (UX review 2026-12-07)
-  await page.goto("/motivic-stable/#cell=_.6.6");
+  await page.goto("/motivic-stable/?base=perfect_field#cell=_.6.6");
   const w66 = page.locator("#grid td.selected button.cell");
   await expect(w66).toHaveAttribute("aria-label", /^s = 6, w = 6: W\(perfect field k\); /);
   await expect(w66).not.toHaveAttribute("aria-label", /perfect_field/);
@@ -1411,6 +1415,40 @@ test("table pages: the values as Toda's n×k table first, the Lean statements on
   await page.goto("/classical-stable/t/toda_stable_stems/");
   await expect(page.locator("table.values-matrix tbody th")).toHaveText(["0", "10"]);
   await expect(page.locator("table.values-matrix tbody tr").first().locator("td").nth(7)).toContainText(/[ℤZ]\/240/);
+});
+
+// SEO audit 2026-12-07, second round: the landing pages of the paged atlases are the atlas's, with what it holds before
+// the picker of spheres; the motivic stable atlas opens over ℂ, where its data is; the legend under a grid is folded.
+test("atlas landings: the atlas's heading and what it holds before the picker; motivic stable over ℂ; the legend folded", async ({ browser, request, baseURL }) => {
+  for (const [path, n] of [["/motivic-unstable/", 91], ["/c2-unstable/", 34]]) {
+    const html = await (await request.get(path)).text();
+    const at = (s) => html.indexOf(s);
+    const h1 = html.slice(at("<h1"), at("</h1>"));
+    expect(h1, path).toContain('class="atlas-heading"');
+    expect(h1, path).not.toContain('<span class="legend">in ');     // not "S^{3,2} in …": no sphere in the atlas's heading
+    expect(at('<p class="lede">'), path).toBeLessThan(at('<details class="sphere-pick">'));
+    expect(html.slice(at('<p class="lede">'), at('<details class="sphere-pick">')), path).toMatch(new RegExp(`The atlas holds [\\d,]+ .* on ${n} spheres, from \\d+ results`));
+    expect(at('<h2 class="sphere-heading">'), path).toBeLessThan(at('<details class="sphere-pick">'));
+    expect(at('<details class="grid-legend"><summary>What the marks in the cells mean</summary>'), path).toBeGreaterThan(at('<table id="grid"'));
+  }
+  // a sphere's own page keeps the sphere in its heading
+  const sp = await (await request.get("/motivic-unstable/s/2-1/")).text();
+  expect(sp.slice(sp.indexOf("<h1"), sp.indexOf("</h1>"))).toContain("in Motivic, unstable");
+  // motivic stable: over ℂ by default, hundreds of values in the grid without JavaScript
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto("/motivic-stable/");
+  await expect(page.locator("#grid caption")).toContainText("Groups over ℂ");
+  expect(await page.locator("#grid a.cell").count()).toBeGreaterThan(500);
+  await expect(page.locator("details.grid-legend")).not.toHaveAttribute("open", "");
+  await ctx.close();
+  const js = await browser.newContext({ baseURL });
+  const p = await js.newPage();
+  await p.goto("/motivic-stable/");
+  await expect(p.locator('nav.lcars button[data-base="C"]')).toHaveAttribute("aria-pressed", "true");
+  await p.locator('nav.lcars button[data-base="perfect_field"]').click();
+  await expect(p).toHaveURL(/\/motivic-stable\/\?base=perfect_field$/);
+  await js.close();
 });
 
 // SEO audit 2026-12-07, second round: the answer before the controls on item pages. The heading, one sentence with the

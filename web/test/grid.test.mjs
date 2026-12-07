@@ -24,6 +24,15 @@ test("defaults follow the atlas", () => {
   assert.equal(serializeState(st, CL), "");
 });
 
+test("an atlas may open on a base other than its first; the first is then one click and a query away", () => {
+  const DC = { ...D, defaultBase: "C" };
+  assert.equal(parseState("", DC).base, "C");
+  assert.equal(serializeState(parseState("", DC), DC), "");
+  assert.equal(serializeState(parseState("?base=perfect_field", DC), DC), "?base=perfect_field");
+  // a default that is not one of the atlas's bases falls back to the first
+  assert.equal(parseState("", { ...D, defaultBase: "R" }).base, "perfect_field");
+});
+
 const cell = (m, t, v) => ({ xy: { mw: [m, t], top: [m + t, t] }, v });
 
 test("sections fall back to the sheaf value, flagged", () => {

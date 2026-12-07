@@ -610,3 +610,15 @@ def test_bad_note(
     d = minimal()
     note(d, **kw)
     assert code in validate_codes(d)
+
+
+def test_default_base_is_a_base_of_its_atlas(
+    validate_codes: ValidateCodes,
+) -> None:
+    """An atlas may open on a base other than its first (motivic stable
+    over ℂ, SEO audit 2026-12-07), but only on one of its own."""
+    d = minimal()
+    d["atlases"][0]["default_base"] = "C"
+    assert validate_codes(d) == []
+    d["atlases"][0]["default_base"] = "integral"
+    assert validate_codes(d) == ["E024"]
