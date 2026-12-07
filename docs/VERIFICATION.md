@@ -3108,3 +3108,22 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   minami_new_doomsday_conjecture
 - 2026-12-06 | HillHopkinsRavenel2016, arXiv:0908.3724v4 | Theorem 1.1, p. 2 (rendered page) | h_j² does not survive for
   j ≥ 7 | minami_new_doomsday_conjecture (history step)
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Serre 1953, Ch. IV; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Serre1953, JSTOR scan (sha256 a66c570ec4e7) | Ch. IV, Proposition 5 and the Remark after it (pp. 281–282)
+  (rendered pages) | for n even and u ∈ π_{2n−1}(S_n) of Hopf invariant q ≠ 0, ψ_u: π_{i−1}(S_{n−1}) + π_i(S_{2n−1}) → π_i(S_n)
+  is a C-isomorphism onto, C = finite groups of order dividing a power of q; proof for n ≥ 4, n = 2 by the Remark |
+  serre_odd_primes_even_and_odd_spheres, hopf_splitting_s4_s8
+- 2026-12-06 | Serre1953, same scan | Ch. IV, Corollaries 1, 2 to Proposition 5 and Proposition 6 with its proof (p. 282)
+  (rendered page) | Cor. 1: Hopf invariant 1 gives an isomorphism, E injective; Cor. 2: n even, C = finite 2-groups;
+  u = [ι_{n+1}, ι_{n+1}] has Hopf invariant 2 | serre_odd_primes_even_and_odd_spheres, hopf_splitting_s4_s8
+- 2026-12-06 | Serre1953, same scan | Ch. IV, Proposition 3 and Corollaries 1, 2 (p. 279) (rendered page) | the first
+  form: π_i(S_n), n even, C-isomorphic to π_{i−1}(S_{n−1}) + π_i(S_{2n−1}), C = finite 2-groups; p-components for p ≠ 2 |
+  serre_odd_primes_even_and_odd_spheres
+- 2026-12-06 | Serre1953, same scan | Ch. IV, Proposition 4, its Corollary and the Remark (p. 280) (rendered page) |
+  "Les p-composants de π_i(S_n) et de π_{i−n+3}(S_3) sont isomorphes" for n odd ≥ 3, i < n + 4p − 6;
+  E² C-injective for i < r, C-onto for i ≤ r, r = p(n+1) − 3 | serre_odd_primes_even_and_odd_spheres

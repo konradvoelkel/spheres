@@ -2149,7 +2149,7 @@ references:
     pages: 258–294
     doi: 10.2307/1969789
     note: >-
-      Read in a JSTOR scan of the journal version, on the page images. Class theory (Chapters I–III) and its applications to spheres (Chapter IV) and to Lie groups (Chapter V). Chapter IV, §6 (pp. 284–286): Proposition 10 ($\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$; $\pi_6(S^3)$ has 12 elements), Proposition 11 (for $n\ge3$ odd and $p$ an odd prime, the $p$-component of $\pi_i(S^n)$ vanishes for $i<n+2p-3$, is $\mathbb{Z}/p$ at $i=n+2p-3$ and vanishes for $n+2p-3<i<n+4p-6$) and its Corollary (the odd parts of $\pi_7,\dots,\pi_{10}(S^3)$). A note on p. 286 says H. Cartan obtained these results first (announced) and J. C. Moore found the proof independently. The finiteness theorem for $\pi_i(S^n)$ is not stated in this paper.
+      Read in a JSTOR scan of the journal version, on the page images. Class theory (Chapters I–III) and its applications to spheres (Chapter IV) and to Lie groups (Chapter V). Chapter IV, §§2–4 (pp. 279–282): Propositions 3 and 5 split $\pi_i(S^n)$, $n$ even, as $\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$ modulo finite groups of order dividing a power of the Hopf invariant of a chosen $u\in\pi_{2n-1}(S^n)$ (an isomorphism for Hopf invariant 1, Corollary 1; modulo finite 2-groups in general, Corollary 2); Proposition 4 and its Corollary: for $n$ odd the double suspension is an isomorphism on $p$-components below $p(n+1)-3$, so the $p$-component of $\pi_i(S^n)$ is that of $\pi_{i-n+3}(S^3)$ for $i<n+4p-6$. Chapter IV, §6 (pp. 284–286): Proposition 10 ($\pi_{n+1}(S^n)\cong\pi_{n+2}(S^n)\cong\mathbb{Z}/2$ for $n\ge3$; $\pi_6(S^3)$ has 12 elements), Proposition 11 (for $n\ge3$ odd and $p$ an odd prime, the $p$-component of $\pi_i(S^n)$ vanishes for $i<n+2p-3$, is $\mathbb{Z}/p$ at $i=n+2p-3$ and vanishes for $n+2p-3<i<n+4p-6$) and its Corollary (the odd parts of $\pi_7,\dots,\pi_{10}(S^3)$). A note on p. 286 says H. Cartan obtained these results first (announced) and J. C. Moore found the proof independently. The finiteness theorem for $\pi_i(S^n)$ is not stated in this paper.
   - id: Serre1953CMH
     type: article
     authors: [Jean-Pierre Serre]
@@ -3603,6 +3603,7 @@ rules:
       - {id: hopf_fiber_sequences, role: primary}
     citations:
       - {ref: MimuraToda1991, locator: 'Ch. IV, Theorem 6.5 (p. 213)', note: 'cross sections for n = 2, 4, 8, and the splitting π_i(S^{n−1}) ⊕ π_{i+1}(S^{2n−1}) ≅ π_{i+1}(S^n)'}
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 5 and Corollary 1 (pp. 281–282)', note: 'n even and u ∈ π_{2n−1}(S^n) of Hopf invariant 1: (α, β) ↦ Eα + u∘β is an isomorphism π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1}) ≅ π_i(S^n); Serre compares it with a classical result of Hurewicz–Steenrod (not read); existence of u for n = 4, 8 not stated there'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -3610,7 +3611,8 @@ rules:
       note: >-
         Rests on the reading of Theorem 6.5 logged for the note `hopf_fibration_splittings` (page images of pp. 212–215
         of the AMS edition, local DjVu scan); nothing re-read for the rule. The atlas's own steps: the theorem's
-        $\pi_{i+1}(S^n)$ written as the cell $\pi_i(S^n)$, $i\geq1$, and the cases $n=4,8$ only.
+        $\pi_{i+1}(S^n)$ written as the cell $\pi_i(S^n)$, $i\geq1$, and the cases $n=4,8$ only. On 2026-12-06
+        (claude-opus) Serre 1953, Proposition 5 and Corollary 1, read on the page images of pp. 281–282 of a JSTOR scan.
     added: '2026-12-05'
   - id: aery_uniform_torsion_bound
     atlas: motivic_stable
@@ -15109,6 +15111,39 @@ notes:
       note: >-
         Read in arXiv 2410.16757v1, pp. 1–2 and 10 (text layer, typeset). "Direct summand" is the atlas's reading of a
         retraction. The about cells are the atlas's choice: the zero line $s=w$ of the display window.
+  - id: serre_odd_primes_even_and_odd_spheres
+    kind: beyond
+    title: At odd primes an even sphere is two odd spheres, and an odd sphere looks like $S^3$ for a while
+    text: >-
+      Serre (1953) splits even spheres away from 2. For $n$ even and $u\in\pi_{2n-1}(S^n)$ of Hopf invariant $q\neq0$,
+      suspension on $\pi_{i-1}(S^{n-1})$ and $\alpha\mapsto u\circ\alpha$ on $\pi_i(S^{2n-1})$ give a map to $\pi_i(S^n)$ with
+      kernel and cokernel finite of order dividing a power of $q$. The Whitehead square $[\iota_n,\iota_n]$ has $q=2$, so
+      after inverting 2, $\pi_i(S^n)\cong\pi_{i-1}(S^{n-1})\oplus\pi_i(S^{2n-1})$: the odd part $\mathbb{Z}/15$ of
+      $\pi_{13}(S^6)=\mathbb{Z}/60$ is that of $\pi_{12}(S^5)=\mathbb{Z}/30$, as $\pi_{13}(S^{11})=\mathbb{Z}/2$. For
+      $n=2,4,8$ a map with $q=1$ makes the splitting integral (rule `hopf_splitting_s4_s8`). For $n\geq3$ odd and a
+      prime $p$, the double suspension $\pi_i(S^n)\to\pi_{i+2}(S^{n+2})$ is an isomorphism on $p$-components for
+      $i<p(n+1)-3$. Hence the $p$-component of $\pi_{n+k}(S^n)$ is that of $\pi_{k+3}(S^3)$ for $k<4p-6$: the
+      $\mathbb{Z}/5$ in $\pi_{12}(S^5)$ and $\pi_{14}(S^7)=\mathbb{Z}/120$ is that of $\pi_{10}(S^3)=\mathbb{Z}/15$.
+    about:
+      - {atlas: classical_unstable, target: {n: 6}, source: {i: 13}}
+      - {atlas: classical_unstable, target: {n: 5}, source: {i: 12}}
+      - {atlas: classical_unstable, target: {n: 11}, source: {i: 13}}
+      - {atlas: classical_unstable, target: {n: 3}, source: {i: 10}}
+      - {atlas: classical_unstable, target: {n: 7}, source: {i: 14}}
+    citations:
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 3 and Corollaries 1, 2 (p. 279)', note: 'the first form: for n even, π_i(S^n) is C-isomorphic to π_{i−1}(S^{n−1}) ⊕ π_i(S^{2n−1}), C the finite 2-groups; isomorphic p-components for p ≠ 2'}
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 5 and the Remark after it (pp. 281–282)', note: 'ψ_u is a C-isomorphism ("C-isomorphisme sur": kernel and cokernel in C), C the finite groups of order dividing a power of the Hopf invariant q; proved for n ≥ 4, n = 2 by the Remark'}
+      - {ref: Serre1953, locator: 'Ch. IV, Corollaries 1 and 2 to Proposition 5 (p. 282)', note: 'Hopf invariant 1: an isomorphism, and E injective; n even, Hopf invariant 2: modulo finite 2-groups'}
+      - {ref: Serre1953, locator: 'Ch. IV, proof of Proposition 6 (p. 282)', note: 'u = [ι_{n+1}, ι_{n+1}] has Hopf invariant 2'}
+      - {ref: Serre1953, locator: 'Ch. IV, Proposition 4, its Corollary and the Remark (p. 280)', note: 'n odd, r = p(n+1) − 3: E² injective for i < r and onto for i ≤ r modulo groups of order prime to p; p-components of π_i(S^n) and π_{i−n+3}(S^3) agree for n ≥ 3 odd, i < n + 4p − 6'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: >-
+        Read on the page images of pp. 279–282 of a JSTOR scan of the journal version. Serre's statements are modulo
+        classes of groups; "after inverting 2" and "isomorphism on $p$-components" are the atlas's words for them. The
+        examples are Toda's values as the atlas holds them; the comparisons are the atlas's arithmetic.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
