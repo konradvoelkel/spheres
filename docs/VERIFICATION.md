@@ -3202,3 +3202,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | AsokFasel2017KOdegree, arXiv:1403.4588v2 | Notation/Conventions and footnote 1, p. 5 (rendered page) |
   "Throughout the paper k will be a field having characteristic unequal to 2"; footnote: a cautious reader may assume k
   infinite and perfect | base of both families
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Asok–Bachmann–Hopkins, Theorem 7.2.1; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | AsokBachmannHopkins2023, arXiv:2306.04631v3 | Theorem 7.2.1, p. 70 (rendered page) | char 0, d ≥ 4:
+  0 → K^M_{d+2−j}/24 → π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j}, "which is an isomorphism if j ≥ d − 3" |
+  abh_first_stem_punctured_low.
+- 2026-12-06 | ABH, v3 | proof of Theorem 7.1.1, p. 69 (rendered page) | the maps π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j}
+  are epimorphisms for j ≥ d − 3 [AF17, Thm 5], "though are not known to be so for smaller j" | same.

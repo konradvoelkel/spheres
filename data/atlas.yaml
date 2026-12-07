@@ -7980,6 +7980,42 @@ families:
         which give $j\geq-3$ (and Remark 4.4.6 doubts surjectivity below); the atlas records the overlap
         $-3\leq j\leq3$. The translation to $\pi_{1+j,j}(\mathbb{1})$ is the atlas's (stabilization as in the conventions).
     added: '2026-12-06'
+  - id: abh_first_stem_punctured_low
+    atlas: motivic_unstable
+    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$, below $j=d-3$
+    params: [d, j]
+    where: d >= 4 and j >= 0 and j <= d - 4
+    target: {p: 2*d - 1, q: d}
+    source: {a: d + j, b: j}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: '\KM_{@{d+2-j}}/24\mathbin{.}?'
+      plain: 'K^M_@{d+2-j}/24 . ?'
+      bounds: {contains: ['\KM_{d+2-j}/24'], note: 'only the subsheaf is determined; the map to GW^{d-j}_{d+1-j} is not known to be onto below j = d - 3'}
+    statement: >-
+      Over a field of characteristic $0$ and for $d\geq4$ there is an exact sequence
+      $0\to\KM_{d+2-j}/24\xrightarrow{(\nu_d)_*}\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$. For $j\geq d-3$ the right
+      map is onto (`abh_first_stem_punctured`); for $0\leq j<d-3$ that is not known, so the atlas records only the
+      subsheaf $\KM_{d+2-j}/24$. The Asok–Wickelgren–Williams conjecture (`aww_punctured_first_stem_conjecture`) predicts
+      the extension by $\GWsh^{d-j}_{d+1-j}$ at $j=0$.
+    sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+      - {id: slice_spectral_sequence, role: contributory}
+      - {id: motivic_j_homomorphism, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.1 (v3, p. 70)', note: '0 → K^M_{d+2−j}/24 → π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j} for d ≥ 4, char 0'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.1.1 (v3, p. 69)', note: 'π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j} onto for j ≥ d − 3 (Asok–Fasel 2017, Thm 5), not known for smaller j'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the rendered pages; the range j ≥ 0 of the contraction index is the atlas''s (the theorem names no range for j)'
+    added: '2026-12-06'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
