@@ -180,7 +180,8 @@ function parse(toks, macros) {
       const prev = real[k - 1]?.cls, next = real[k + 1]?.cls;
       if (!prev || ["bin", "op", "rel", "open", "punct"].includes(prev) || !next || ["rel", "close", "punct"].includes(next)) a.cls = "ord";
     });
-    // At the top level a line may break after a relation or a binary operator, as KaTeX allows in inline math: the
+    // At the top level a line may break after a relation or a binary operator, as KaTeX allows in inline math, and after
+    // a comma (a list {26,48,72,…} is wider than a phone; UX review 2026-12-07): the
     // formula becomes unbreakable segments joined by <wbr> (style.css lets such a formula wrap, except in the grid).
     const top = end === undefined && !script, segs = [];
     let html = "", shape = "", last = null;
@@ -189,7 +190,7 @@ function parse(toks, macros) {
       if (last) {
         const sp = TABLE[ORDER.indexOf(last.cls)][ORDER.indexOf(a.cls)];
         if (sp > 0 || (sp < 0 && !script)) html += `<span class="${SPACER[Math.abs(sp)]}"></span>`;
-        if (top && (last.cls === "rel" || last.cls === "bin") && !["rel", "bin", "close", "punct"].includes(a.cls)) { segs.push(html); html = ""; }
+        if (top && ["rel", "bin", "punct"].includes(last.cls) && !["rel", "bin", "close", "punct"].includes(a.cls)) { segs.push(html); html = ""; }
       }
       html += a.html;
       shape += a.shape;

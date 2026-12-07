@@ -54,12 +54,13 @@ test("md.tex: simple inline formulas are plain HTML, display formulas and the re
   assert.match(tex("\\frac{1}{2}"), /katex-mathml/);
 });
 
-test("line breaks on a phone: after a top-level relation or operator, and after a spaced comma in a KaTeX list", () => {
+test("line breaks on a phone: after a top-level relation, operator or comma, and after a spaced comma in a KaTeX list", () => {
   const segs = (s) => (plainTex(s, M).html.match(/<span class="kb">/g) || []).length;
   assert.equal(segs("\\mathbb{Z}/2\\oplus\\mathbb{Z}/24"), 2);
   assert.equal(segs("\\pi_{n+3}(S^n)\\cong\\mathbb{Z}/24"), 2); // not inside the index n+3
   assert.equal(segs("\\mathbb{Z}/2"), 0);
   assert.equal(segs("x=-1"), 2); // the minus is unary: no break between it and 1
+  assert.equal(segs("m\\in\\{26,48,72\\}"), 4); // after the relation and after each comma
   assert.equal(allowBreaks("x\\in\\{a,\\,b,\\ c\\}"), "x\\in\\{a,\\allowbreak\\,b,\\allowbreak\\ c\\}");
   assert.equal(allowBreaks("f(a,b)+x_{1,\\,2}"), "f(a,b)+x_{1,\\,2}");
 });

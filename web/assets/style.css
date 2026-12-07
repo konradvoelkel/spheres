@@ -46,6 +46,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.9em; }
 /* Phone (UX review 2026-12-07, N4): long identifiers and paths break rather than widen the page; display math scrolls in its own box. */
 :not(pre) > code { overflow-wrap: anywhere; }
+main { overflow-wrap: break-word; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.1em 0; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; overflow-x: auto; }
 .skip { position: absolute; left: -9999px; }

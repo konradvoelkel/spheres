@@ -107,7 +107,10 @@ const itemBadge = (it) => (BOUND_ONLY.has(it.id)
   : statusBadge(it.status));
 // Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
 const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");
-const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(plainLabel([v.by && v.level !== "unverified" ? `${VERIF_LABEL[v.level]} by ${v.by}${v.date ? ` on ${v.date}` : ""}.` : "", v.note || ""].filter(Boolean).join(" ")))}">${VERIF_LABEL[v.level]}${byModel(v) ? " by Claude" : ""}</span>`;
+// A note in a tooltip: its $…$ in Unicode, the rest as written (plainLabel on the whole note made the entry id
+// classical_stable_pi_51_two_primary into "classicalₛtableₚi₅1…": UX review 2026-12-07).
+const plainMath = (s) => String(s).replace(/\$([^$]*)\$/g, (m) => plainLabel(m)).replace(/`/g, "");
+const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(plainMath([v.by && v.level !== "unverified" ? `${VERIF_LABEL[v.level]} by ${v.by}${v.date ? ` on ${v.date}` : ""}.` : "", v.note || ""].filter(Boolean).join(" ")))}">${VERIF_LABEL[v.level]}${byModel(v) ? " by Claude" : ""}</span>`;
 
 const UNI = [
   // whole commands first, so that \beta and \zeta are not read as \b + η (UX review 2026-12-06: "ℓ-completion … is -ℤℓ"
