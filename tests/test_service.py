@@ -538,6 +538,25 @@ def test_mod_reject_and_resolve(
 
 
 # ---------- publisher -------------------------------------------------------------------------------
+@pytest.fixture(autouse=True)
+def _no_outer_git(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Under a git hook, GIT_DIR and friends point at the real repository: the
+    repositories made here would act on it (`git init --bare` made it bare,
+    2026-12-07)."""
+    for k in (
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_COMMON_DIR",
+        "GIT_PREFIX",
+        "GIT_QUARANTINE_PATH",
+        "GIT_NAMESPACE",
+    ):
+        monkeypatch.delenv(k, raising=False)
+
+
 def git(cwd: Path, *a: str) -> str:
     return subprocess.run(
         ["git", "-C", str(cwd), *a], check=True, capture_output=True, text=True

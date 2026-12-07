@@ -5,6 +5,10 @@
 # Tests run in parallel (pytest-xdist; Konrad, 2026-12-06: "we have to speed this up").
 set -euo pipefail
 cd "$(dirname "$0")"
+# Run from the pre-push hook, git exports GIT_DIR and friends for this repository. A test that creates its own git
+# repository would inherit them and act on this one: `git init --bare` set core.bare = true here (2026-12-07).
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR \
+  GIT_PREFIX GIT_QUARANTINE_PATH GIT_NAMESPACE
 uv sync --frozen
 uv run ruff check .
 uv run ruff format --check .
