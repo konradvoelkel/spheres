@@ -71,6 +71,16 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
+- [ ] Lean proof campaign (`research/lean-proof-campaign.md` §5, a proposal): should Claude draft a `TauCetiRoadmap`
+  pull request (Freudenthal first, named targets with atlas ids) for Konrad to open under his name; should a watch list
+  matching declarations at each TauCeti tag, in CI or on demand; may the generator emit proofs for cells of a known
+  shape (an exception to SPEC §5.2's "human-owned below `ATLAS-PROOF`"); should an agent work TauCeti targets, and
+  with what spending cap; should TauCeti be asked for roadmaps of Toda's tables and certified computations.
+- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6): the build order for the 170 items without a statement
+  (proposed: the 42 classical localized values with mathlib, then about 54 bounds as injective/surjective
+  statements, then the 4 small renderings), and whether new motivic placeholders are welcome for the remaining
+  about 63 (localized sheaves, products, six symbols).
+
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
   auto-merge; ruleset on `main` requiring `data-and-site`, `lean`, `leads-gate`; the four labels); `weekly.bot_login`
@@ -199,7 +209,11 @@ Needs Konrad:
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
   `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and
   prove the matching cells (about 56 by the comparison).
-- [ ] Lean CI: watch the first GitHub run of the TauCeti cache (cache miss builds TauCeti from source; then a hit).
+- [ ] Lean CI: watch the first GitHub run of the TauCeti cache, keyed on the pins and on the imports of `TauCeti.lean`
+  and `Companions.lean` (a miss builds TauCeti from source within the job's 60 minutes; then a hit, or a restore of
+  the same pins when only the imports changed).
+- [ ] Lean, the formalized Stacks project (`research/lean-stacks-comparison.md` §1): not a dependency; re-check when
+  it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
 - [ ] Konrad: drop "CI on the owner's runner `ci-eu`" (needs the runner line in `ci-server` first): once the
   repository is public, a fork's pull request would run as root there (PLAYBOOK §3.7).
