@@ -25,6 +25,8 @@ are in the gitignored `CLAUDE.local.md`.
 | `THIRD_PARTY_NOTICES.md` | Third-party components and their licences, generated from the lockfiles by `scripts/third_party.py`. |
 | `service/` | Write path (SPEC §14): `web` (public API), `mod` (moderation, Claude drafts), `publish` (commit and rebuild), `dev` (local). |
 | `SECURITY.md` | What the site exposes and how to report a security problem. |
+| `CONTRIBUTING.md` | Pull requests for data and code, and the rules for data (`.github/` has the templates and `CODEOWNERS`). |
+| `research/going-public.md` | Pull requests beside the form; the audit before going public; the checklist (`[K]`: Konrad's steps). |
 | `docs/VERIFICATION.md` | How an entry goes from `unverified` to `citation_checked`, and the log of checks. |
 | `CLAUDE.local.md` | Local, gitignored: paths of this machine (playbook, server repo, literature cache, library) and the server notes. |
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs; Konrad's decision of 2026-12-06 (referenced, not a dependency). |
