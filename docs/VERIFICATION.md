@@ -3403,3 +3403,30 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   and have order 3; BHHM list no 3-primary element at 110, 114, 118, 122, 126 (the 0 at 110/118/126 is the p = 5 column);
   stem 142 - 4j and filtration 2 the atlas's | classical_stable_pi_{110,114,118,122,126}_three_primary_beta_9_{8,7,6,5,4}
   (new; Konrad's word, 2026-12-07)
+- 2026-12-07 | AsokBachmannHopkins2023, arXiv:2306.04631v3 (the literature cache's `pdf/2306.04631v3.pdf`) | Theorem
+  7.2.2(1)–(3), p. 70 (rendered page, and a 250 dpi crop of the theorem: the text extraction garbles the indices); its
+  proof and Remark 7.2.3, p. 71 | perfect k. (1) "For any d ≥ 0": π_{4+r,r}(S^{3+d,d}) ≅ π_{d+r,r}(S^{2d−1,d}); (2) for
+  d ≥ 1 a short exact sequence 0 → coker(π_{6+r,r}(S^{4+d,d}) → K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}) → π_{3+r,r}(S^{2+d,d})
+  → π_{4+r,r}(S^{3+d,d}) → 0; (3) char 0, d ≥ 2: 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right
+  map onto for r ≥ d − 3. Proof: (1) from the simplicial EHP sequence (AWW Thm 3.2.1); (2) the same with the
+  d_1-differential, 0 for d even, multiplication by h for d odd. Remark 7.2.3: in a range the cokernel is the whole
+  K^MW_{2d−r}/h^{…}, the source groups being 0 | abh_s3_first_stem_desuspends (d ≥ 5: d = 4 is the identity, d ≤ 3 see
+  abh_2023_thm_7_2_2_range), abh_s2_first_stem_odd, abh_s2_first_stem_even (unverified: printed /h^0 against the
+  proof's differential 0), abh_first_stem_s3_low (the bound from (3) for r ≤ d − 4), erratum
+  abh_2023_thm_7_2_2_part_2_even_d. All four families are open values with bounds: a theorem relating two cells, or a
+  sequence with an undetermined map, computes neither cell, and an open value does not hide a value found elsewhere
+- 2026-12-07 | RondigsSpitzweckOstvaer2019, arXiv:1604.00365v2 (the literature cache's PDF) | Theorem 5.5 and its proof
+  (p. 57), Remark 5.8 and Example 5.9 (p. 58), rendered at 100 dpi; the introduction around (1.2) (p. 2) in the
+  extracted text | char ≠ 2, (F, Λ) compatible: exact 0 → K^M_{2−n}⊗Λ/24 → π_{n+1,n}1_Λ → π_{n+1,n}f_0(KQ_Λ), the right
+  map onto for n ≥ −4 (at n = −4 using H^{−1,2} = 0); Example 5.9: π_{−4,−5}1_Λ → π_{−4,−5}f_0(KQ)_Λ is never onto, the
+  summand h^{0,5} ≅ Z/2 of the E^∞-page of f_0(KQ) is missed; Remark 5.8: the image is an extension of three motivic
+  cohomology groups | rso_first_stem (range cut to −4 ≤ n ≤ 1: its extension by π_{n+1,n}f_0KQ was wrong at n = −5, a
+  cell of the window), rso_first_stem_kq, abh_first_stem_s3_low, abh_first_stem_punctured_low, the verification note of
+  erratum abh_2023_thm_7_2_1_isomorphism_clause (Theorem 5.5 names f_0KQ, not GW, so it does not settle that question)
+- 2026-12-07 | RondigsSpitzweckOstvaer2024, arXiv:2103.17116v1 (the literature cache's PDF) | Theorem 1.1 (p. 3) and
+  the last paragraph of §1 (p. 4), rendered at 110 and 100 dpi | char 0, every integer n: short exact
+  0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0; computed on F-points, holding for the homotopy sheaves (strictly
+  A¹-invariant) | rso_first_stem_kq (n ≤ −5), abh_first_stem_s3_low and abh_first_stem_punctured_low (bound notes).
+  The atlas's step: the first stems of S^{3+d,d} (d ≥ 3) and S^{2d−1,d} (d ≥ 4) lie in the range of
+  abh_p1_freudenthal_iso, so they are the stable π_{n+1,n}1, n = r − d resp. j − d; inside the stable window (n ≥ −5) the
+  value arrives by transport: K^M_6/24 . π_{−3,−4}f_0KQ at n = −4, K^M_7/24 . π_{−4,−5}kq at n = −5

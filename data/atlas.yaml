@@ -5495,6 +5495,177 @@ families:
       - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.2(3) (v3)}
     verification: {level: citation_checked, by: claude, date: 2026-12-04}
     added: 2026-12-04
+  - id: abh_first_stem_s3_low
+    atlas: motivic_unstable
+    title: First stem of $S^{3+d,d}$ below $r=d-3$
+    params: [d, r]
+    where: d >= 5 and r >= 0 and r <= d - 4
+    target: {p: 3 + d, q: d}
+    source: {a: 4 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\KM_{@{d+2-r}}/24']
+        note: >-
+          the quotient by $\KM_{@{d+2-r}}/24$ maps to $\GWsh^{@{d-r}}_{@{d+1-r}}$, not known to be onto here; as a stable
+          cell ($n=@{r-d}$) it is $\pi_{@{r-d+1},@{r-d}}\mathbf{kq}$ (Röndigs–Spitzweck–Østvær 2024, Theorem 1.1)
+    statement: >-
+      Over a field of characteristic $0$ and for $d\geq2$ there is an exact sequence
+      $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$ (Asok–Bachmann–Hopkins, Theorem 7.2.2(3)); the right
+      map is onto for $r\geq d-3$ (`abh_first_stem_s3`). Below, for $0\leq r\leq d-4$, the theorem gives only the subsheaf
+      $\KM_{d+2-r}/24$, recorded here as a bound. The cell lies in the $\mathbb{P}^1$-stable range for $d\geq3$
+      (`abh_p1_freudenthal_iso`), so it is the stable $\pi_{n+1,n}\mathbb{1}$ with $n=r-d\leq-4$. There Röndigs–Spitzweck–Østvær
+      give the quotient: $\pi_{n+1,n}\mathbf{kq}$ for every $n$ (2024, Theorem 1.1), and $\pi_{-3,-4}f_0\mathbf{KQ}$ at $n=-4$
+      (2019, Theorem 5.5), while for $n=-5$ the map to $\pi_{-4,-5}f_0\mathbf{KQ}$ is never onto (2019, Example 5.9). The
+      cells inside the stable atlas's window ($n\geq-5$) get that value along the stabilization map; this family keeps the
+      bound for the cells beyond it. $d=4$ is $\mathbb{A}^4\smallsetminus0$ (`abh_first_stem_punctured_low`).
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: p1_freudenthal, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'char 0, d ≥ 2: 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
+      - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 (v1, p. 3)', note: 'char 0, every n: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 and Example 5.9 (v2, pp. 57–58)', note: 'onto π_{n+1,n}f_0(KQ) for n ≥ −4; π_{−4,−5}1 → π_{−4,−5}f_0(KQ) never onto'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        All three read on the rendered pages. That the cell is the stable $\pi_{n+1,n}\mathbb{1}$, $n=r-d$, is the atlas's
+        reading of `abh_p1_freudenthal_iso` (Milnor–Witt stem $1\leq\min(3,d)-2$); the bound itself is Theorem 7.2.2(3).
+    added: '2026-12-07'
+  - id: abh_s3_first_stem_desuspends
+    atlas: motivic_unstable
+    title: The first stem of $S^{3+d,d}$ is that of $\mathbb{A}^d\smallsetminus0$
+    params: [d, r]
+    where: d >= 5 and r >= 0
+    target: {p: 3 + d, q: d}
+    source: {a: 4 + r, b: r}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        note: >-
+          isomorphic to $\pi_{@{d+r},@{r}}(S^{@{2*d-1},@{d}})$, the first stem of $\mathbb{A}^{@{d}}\smallsetminus0$, by
+          simplicial suspension
+    statement: >-
+      Over a perfect field, the simplicial suspension gives isomorphisms
+      $\pi_{4+r,r}(S^{3+d,d})\cong\pi_{d+r,r}(S^{2d-1,d})$ between the first stems of $S^{3+d,d}$ and of
+      $\mathbb{A}^d\smallsetminus0=S^{2d-1,d}$. The source prints it "for any $d\geq0$"; the atlas records $d\geq5$:
+      for $d\geq4$ the target is the $(d-4)$-fold simplicial suspension of the source, $d=4$ is the identity, and for
+      $d\leq3$ the statement as printed cannot hold (erratum `abh_2023_thm_7_2_2_range`). The theorem relates two cells
+      without computing either, so the atlas records it as a bound on an open value: a value of the cell found elsewhere
+      is shown first. No rule kind holds an isomorphism between cells with shifted indices.
+    sketch: Simplicial EHP sequence (Asok–Wickelgren–Williams, Theorem 3.2.1), as the proof says.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(1) (v3, p. 70)', note: 'printed for any d ≥ 0; the atlas records d ≥ 5'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.2.2 (v3, p. 71)', note: '"an immediate consequence of the simplicial EHP exact sequence [AWW17, Theorem 3.2.1]"'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the rendered page (the text extraction garbles the indices). The range $d\geq5$ is a part of the printed
+        $d\geq0$, narrowed by the atlas (Konrad, 2026-12-07: the printed range stays an open question).
+    added: '2026-12-07'
+  - id: abh_s2_first_stem_odd
+    atlas: motivic_unstable
+    title: First stem of $S^{2+d,d}$, $d$ odd
+    params: [d, r]
+    where: d >= 1 and d % 2 == 1 and r >= 0
+    target: {p: 2 + d, q: d}
+    source: {a: 3 + r, b: r}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})']
+        note: >-
+          the kernel is $\operatorname{coker}\bigl(\pi_{@{6+r},@{r}}(S^{@{4+d},@{d}})\to\KMW_{@{2*d-r}}/h\bigr)$, a quotient
+          of $\KMW_{@{2*d-r}}/h$
+    statement: >-
+      Over a perfect field and for odd $d\geq1$ there is a short exact sequence
+      $0\to\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}/h\bigr)\to\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})\to0$.
+      So the first stem of $S^{2+d,d}$ is an extension of that of $S^{3+d,d}$ by a quotient of $\KMW_{2d-r}/h$. The map
+      into $\KMW_{2d-r}/h$ is not determined, and neither group is computed here, so the atlas records the sequence as
+      bounds on an open value; a value of the cell found elsewhere is shown first.
+    sketch: Simplicial EHP sequence; its $d_1$-differential is multiplication by $h$ for $d$ odd (Asok–Wickelgren–Williams, Theorem 4.4.1).
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(2) (v3, p. 70)', note: 'for d odd the exponent (1 + (−1)^{d+1})/2 is 1: K^MW_{2d−r}/h'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.2.2 (v3, p. 71)', note: '"if d is odd, it is multiplication by h" (the d_1-differential, AWW 2017 Thm 4.4.1)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: Read on the rendered pages 70–71; statement and proof agree for $d$ odd.
+    added: '2026-12-07'
+  - id: abh_s2_first_stem_even
+    atlas: motivic_unstable
+    title: First stem of $S^{2+d,d}$, $d$ even
+    params: [d, r]
+    where: d >= 2 and d % 2 == 0 and r >= 0
+    target: {p: 2 + d, q: d}
+    source: {a: 3 + r, b: r}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        surjects_onto: ['\pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})']
+        note: >-
+          the kernel, following the proof, is $\operatorname{coker}\bigl(\pi_{@{6+r},@{r}}(S^{@{4+d},@{d}})\to\KMW_{@{2*d-r}}\bigr)$;
+          the theorem as printed makes it $0$ (erratum `abh_2023_thm_7_2_2_part_2_even_d`)
+    statement: >-
+      Over a perfect field and for even $d\geq2$ the map $\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})$ is onto, with
+      kernel $\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}\bigr)$, so the first stem of $S^{2+d,d}$ is an
+      extension of that of $S^{3+d,d}$ by a quotient of $\KMW_{2d-r}$. The theorem prints the middle term as
+      $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, for $d$ even $\KMW_{2d-r}/h^0=0$, which would make the map an isomorphism; the
+      atlas follows the proof, where the differential is $0$, so no quotient is taken (Konrad, 2026-12-07). Recorded as
+      bounds on an open value, as for $d$ odd (`abh_s2_first_stem_odd`).
+    sketch: >-
+      Simplicial EHP sequence for $S^{2+d,d}$; its $d_1$-differential $\mathrm{HP}=1-(-1)^p\epsilon^q$
+      (Asok–Wickelgren–Williams, Theorem 4.4.1) is $1-\epsilon^d=0$ for $p=2$ and $d$ even.
+    techniques:
+      - {id: motivic_ehp, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(2) (v3, p. 70)', note: 'printed with K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}, i.e. /h^0 for d even'}
+      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.2.2 (v3, p. 71)', note: '"when d is even, the differential is 0"'}
+      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4.4.1 (pp. 38–39)', note: 'HP = 1 − (−1)^p ε^q; p = 2, q = d even gives 0'}
+    verification:
+      level: unverified
+      note: >-
+        The surjection holds in both readings; the kernel does not. As printed (K^MW/h^0) the map is an isomorphism; the
+        entry follows the proof's "the differential is 0" and AWW's formula for HP (both read on the rendered pages, ABH on
+        2026-12-07, AWW by the verifier on 2026-12-06). Konrad asked for this reading on 2026-12-07; the question is open
+        (erratum `abh_2023_thm_7_2_2_part_2_even_d`).
+    added: '2026-12-07'
   - id: abh_p1_smash_stable
     atlas: motivic_unstable
     title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
@@ -5792,7 +5963,7 @@ families:
     atlas: motivic_stable
     title: The first motivic stable stem
     params: [n]
-    where: n <= 1
+    where: n <= 1 and n >= -4
     source: {s: n + 1, w: n}
     base: {id: char0_field}
     level: sheaf
@@ -5802,13 +5973,16 @@ families:
     value: {latex: '\KM_{@{2-n}}/24\mathbin{.}\pi_{@{n+1},@{n}}f_0\mathbf{KQ}', plain: 'K^M_@{2-n}/24 . pi_{@{n+1},@{n}} f0 KQ'}
     statement: >-
       Exact sequence $0\to\KM_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}f_0\mathbf{KQ}$, the right map surjective
-      for $n\geq-4$ (in characteristic $p\neq2$ with $p$ inverted). Röndigs–Spitzweck–Østvær later sharpened this: in
+      for $n\geq-4$ (in characteristic $p\neq2$ with $p$ inverted). Recorded for $-4\leq n\leq1$, where the right map is
+      onto; for $n=-5$ it is never onto (Example 5.9), and below the atlas uses $\mathbf{kq}$ (`rso_first_stem_kq`).
+      Röndigs–Spitzweck–Østvær later sharpened this: in
       characteristic $0$ the sequence with the very effective cover $\mathbf{kq}$ (over a perfect field $f_0(\mathbf{KQ}_{\geq0})$)
       is short exact for every $n$; at $n=0$ that is Morel's $\pi_1$-conjecture,
       $0\to\KM_2/24\to\pi_{1,0}\mathbb{1}\to F^\times/2\oplus\mathbb{Z}/2\to0$.
     techniques: [{id: slice_spectral_sequence, role: primary}, {id: hermitian_k_theory, role: contributory}]
     citations:
-      - {ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 (v2, p. 57)'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Example 5.9 (v2, p. 58)', note: 'π_{−4,−5}1 → π_{−4,−5}f_0(KQ) is never surjective (the summand h^{0,5} ≅ Z/2 is missed)'}
       - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 and (1.4) (v1, p. 3)', note: 'char 0: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0 for every n; Morel''s π_1-conjecture at n = 0; a refinement of [RSØ19, Theorem 5.6]'}
     verification:
       level: citation_checked
@@ -5817,8 +5991,40 @@ families:
       note: >-
         On 2026-12-06 (claude-opus-5-5) Theorem 1.1 of Röndigs–Spitzweck–Østvær 2024 read on the page image of arXiv
         2103.17116v1, p. 3, with the description of $\mathbf{kq}$ on the same page; it is cited for the sharper statement
-        only, the value (with $f_0\mathbf{KQ}$) is unchanged.
+        only, the value (with $f_0\mathbf{KQ}$) is unchanged. On 2026-12-07 (claude-opus-5-5) Theorem 5.5 and Example 5.9
+        of the 2019 paper read on the page images of arXiv 1604.00365v2, pp. 57–58; the range was cut to $n\geq-4$, since
+        the extension by $\pi_{n+1,n}f_0\mathbf{KQ}$ was wrong at $n=-5$.
     added: 2026-12-04
+  - id: rso_first_stem_kq
+    atlas: motivic_stable
+    title: The first motivic stable stem in very negative weight
+    params: [n]
+    where: n <= -5
+    source: {s: n + 1, w: n}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_{@{2-n}}/24\mathbin{.}\pi_{@{n+1},@{n}}\mathbf{kq}', plain: 'K^M_@{2-n}/24 . pi_{@{n+1},@{n}} kq'}
+    statement: >-
+      Over a field of characteristic $0$ there is, for every $n$, a short exact sequence
+      $0\to\KM_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}\mathbf{kq}\to0$. Recorded for $n\leq-5$; for
+      $-4\leq n\leq1$ the atlas writes the quotient as $\pi_{n+1,n}f_0\mathbf{KQ}$ (`rso_first_stem`). Below $-4$ the
+      quotient need not be all of $\pi_{n+1,n}f_0\mathbf{KQ}$: the unit map embeds it there, and at $n=-5$ it is never
+      onto, since the summand $h^{0,5}\cong\mathbb{Z}/2$ of the $E^\infty$-page for $f_0\mathbf{KQ}$ is not hit.
+    techniques: [{id: slice_spectral_sequence, role: primary}, {id: hermitian_k_theory, role: contributory}]
+    citations:
+      - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 (v1, p. 3)', note: 'char 0, every integer n: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 and Example 5.9 (v2, pp. 57–58)', note: 'exact 0 → K^M_{2−n}/24 → π_{n+1,n}1 → π_{n+1,n}f_0(KQ) for every n, onto for n ≥ −4; π_{−4,−5}1 → π_{−4,−5}f_0(KQ) never onto'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the rendered pages (2024: p. 3; 2019: pp. 57–58). Theorem 1.1 is stated for $F$-points; the level sheaf
+        follows the paper (p. 4, last paragraph of §1), as for `rso_first_stem_char_p`.
+    added: '2026-12-07'
   - id: rso_first_stem_vanishing
     atlas: motivic_stable
     title: The first motivic stable stem vanishes in high weight
@@ -8538,17 +8744,24 @@ families:
     level: sheaf
     group_kind: abelian
     regime: unstable
-    status: proved
+    status: open_unknown
     value:
-      latex: '\KM_{@{d+2-j}}/24\mathbin{.}?'
-      plain: 'K^M_@{d+2-j}/24 . ?'
-      bounds: {contains: ['\KM_{d+2-j}/24'], note: 'only the subsheaf is determined; the map to GW^{d-j}_{d+1-j} is not known to be onto below j = d - 3'}
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\KM_{@{d+2-j}}/24']
+        note: >-
+          the quotient by $\KM_{@{d+2-j}}/24$ maps to $\GWsh^{@{d-j}}_{@{d+1-j}}$, not known to be onto below $j=d-3$; as a
+          stable cell ($n=@{j-d}$) it is $\pi_{@{j-d+1},@{j-d}}\mathbf{kq}$ (Röndigs–Spitzweck–Østvær 2024, Theorem 1.1)
     statement: >-
       Over a field of characteristic $0$ and for $d\geq4$ there is an exact sequence
       $0\to\KM_{d+2-j}/24\xrightarrow{(\nu_d)_*}\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$. For $j\geq d-3$ the right
-      map is onto (`abh_first_stem_punctured`); for $0\leq j<d-3$ that is not known, so the atlas records only the
-      subsheaf $\KM_{d+2-j}/24$. The Asok–Wickelgren–Williams conjecture (`aww_punctured_first_stem_conjecture`) predicts
-      the extension by $\GWsh^{d-j}_{d+1-j}$ at $j=0$.
+      map is onto (`abh_first_stem_punctured`); for $0\leq j<d-3$ that is not known, so the theorem gives only the
+      subsheaf $\KM_{d+2-j}/24$, recorded here as a bound. The cell lies in the $\mathbb{P}^1$-stable range
+      (`abh_p1_freudenthal_iso`), so it is the stable $\pi_{n+1,n}\mathbb{1}$ with $n=j-d\leq-4$, whose quotient by
+      $\KM_{2-n}/24$ Röndigs–Spitzweck–Østvær give as $\pi_{n+1,n}\mathbf{kq}$ (2024, Theorem 1.1); the cells inside the
+      stable atlas's window ($n\geq-5$) get that value along the stabilization map. The Asok–Wickelgren–Williams
+      conjecture (`aww_punctured_first_stem_conjecture`) predicts the extension by $\GWsh^{d-j}_{d+1-j}$ at $j=0$.
     sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
     techniques:
       - {id: p1_freudenthal, role: primary}
@@ -8557,11 +8770,16 @@ families:
     citations:
       - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.1 (v3, p. 70)', note: '0 → K^M_{d+2−j}/24 → π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j} for d ≥ 4, char 0'}
       - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.1.1 (v3, p. 69)', note: 'π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j} onto for j ≥ d − 3 (Asok–Fasel 2017, Thm 5), not known for smaller j'}
+      - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 (v1, p. 3)', note: 'char 0, every n: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0'}
     verification:
       level: citation_checked
       by: claude-opus
       date: '2026-12-06'
-      note: 'read on the rendered pages; the range j ≥ 0 of the contraction index is the atlas''s (the theorem names no range for j)'
+      note: >-
+        read on the rendered pages; the range j ≥ 0 of the contraction index is the atlas's (the theorem names no range for
+        j). On 2026-12-07 (claude-opus-5-5) the value became an open "?" with the bound, so that the stable value can reach
+        these cells; Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, read on the rendered page. That the cell is the stable one
+        is the atlas's reading of `abh_p1_freudenthal_iso`.
     added: '2026-12-06'
 tables:
   - id: toda_unstable_table
@@ -18720,15 +18938,18 @@ errata:
         authors do not say which map is meant.
     atlas_choice: >-
       The atlas follows reading (a): it enters the extension $\KM_{d+2-j}/24\mathbin{.}\GWsh^{d-j}_{d+1-j}$ for
-      $d-3\leq j\leq d+2$ only (`abh_first_stem_punctured`) and leaves the cells with $j<d-3$ open.
+      $d-3\leq j\leq d+2$ only (`abh_first_stem_punctured`). The cells with $j<d-3$ keep the bound $\KM_{d+2-j}/24$
+      (`abh_first_stem_punctured_low`); inside the stable atlas's window they get the stable value along
+      $\mathbb{P}^1$-stabilization, an extension of $\pi_{n+1,n}\mathbf{kq}$ by $\KM_{2-n}/24$, $n=j-d$ (Röndigs–Spitzweck–Østvær 2024).
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-07'
       note: >-
-        Theorems 7.2.1 and 7.2.2 and the proof of 7.2.2 read on the rendered pages 70–71 of arXiv 2306.04631v3.
-        Röndigs–Spitzweck–Østvær's Theorem 5.5 was not read. That neither displayed map can be an isomorphism, and the
-        readings, are the atlas's.
+        Theorems 7.2.1 and 7.2.2 and the proof of 7.2.2 read on the rendered pages 70–71 of arXiv 2306.04631v3. That
+        neither displayed map can be an isomorphism, and the readings, are the atlas's. On 2026-12-07 Röndigs–Spitzweck–Østvær's
+        Theorem 5.5 was read (arXiv 1604.00365v2, p. 57): its right term is $\pi_{n+1,n}f_0\mathbf{KQ}$, onto for
+        $n\geq-4$, i.e. $j\geq d-4$ in this indexing; it does not name $\GWsh$, so it does not settle which map is meant.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_3_small_d
     kind: unclear
@@ -18784,6 +19005,51 @@ errata:
         Theorems 7.2.1, 7.2.2 and the proof of 7.2.2 read on the rendered pages 70–71 of arXiv 2306.04631v3. That the
         printed proof does not cover $d=2,3$ is the atlas's reading; the agreement at $d=3$, $r=0$ is the cross-check
         logged for `abh_first_stem_suspended`.
+    added: '2026-12-07'
+  - id: abh_2023_thm_7_2_2_part_2_even_d
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(2) for $d$ even: $\KMW_{2d-r}/h^0$, or the differential $0$?'
+    statement: >-
+      Theorem 7.2.2(2) (perfect field, $d\geq1$) prints a short exact sequence
+      $0\to\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}\bigr)\to\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})\to0$.
+      For $d$ odd the exponent is $1$, and the proof agrees: the $d_1$-differential is multiplication by $h$. For $d$ even
+      the exponent is $0$; read literally, $\KMW/h^0=\KMW/1=0$ and the right map is an isomorphism. The proof says that
+      for $d$ even "the differential is 0", which leaves all of $\KMW_{2d-r}$, and the kernel is the cokernel of a map
+      into $\KMW_{2d-r}$. Possible readings: (a) the exponent is meant as "quotient by $h$ when $d$ is odd, nothing when
+      $d$ is even", so the term is $\KMW_{2d-r}$; (b) the statement as printed, an isomorphism for $d$ even. The question
+      for an expert: which is meant?
+    sources:
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(2) (v3, p. 70)
+        says: 'the middle term $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, "for any $d\geq1$"'
+      - ref: AsokBachmannHopkins2023
+        locator: Proof of Theorem 7.2.2 (v3, p. 71)
+        says: 'for $d$ even "the differential is 0"; for $d$ odd it is multiplication by $h$'
+      - ref: AsokBachmannHopkins2023
+        locator: Remark 7.2.3 (v3, p. 71)
+        says: 'in a range depending on $r$ the cokernel is $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$ itself, the source groups being zero'
+    about:
+      - atlas: motivic_unstable
+        target: {p: 4, q: 2}
+        source: {a: 3, b: 0}
+      - atlas: motivic_unstable
+        target: {p: 6, q: 4}
+        source: {a: 3, b: 0}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the pages read. Reading (a) follows the proof and Asok–Wickelgren–Williams' formula for the
+        differential; Remark 7.2.3 repeats the printed exponent without comment.
+    atlas_choice: >-
+      The atlas follows reading (a) on Konrad's word (2026-12-07): `abh_s2_first_stem_even` records the surjection (true in
+      both readings) as its value and the proof's kernel in its bound, and stays `unverified`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 7.2.2, its proof and Remark 7.2.3 read on the rendered pages 70–71 of arXiv 2306.04631v3. The readings are
+        the atlas's.
     added: '2026-12-07'
   - id: bredon_1967_kernel_at_8_8
     kind: disagreement

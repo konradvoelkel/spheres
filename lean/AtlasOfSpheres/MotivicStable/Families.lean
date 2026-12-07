@@ -21,11 +21,11 @@ theorem morel_stable_zero_line (k : Type*) [Field k] [PerfectField k] (w : ℤ) 
   sorry
 -- ATLAS-STUB-END: morel_stable_zero_line
 
--- ATLAS-STUB-BEGIN: rso_first_stem  sha256:f172b0de40e3d908
+-- ATLAS-STUB-BEGIN: rso_first_stem  sha256:484d510a88ee6f78
 /-- Atlas family `rso_first_stem`: The first motivic stable stem.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{2-n}/24 . pi_{@{n+1},@{n}} f0 KQ. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_first_stem/ -/
-theorem rso_first_stem (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≤ 1) :
+theorem rso_first_stem (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≤ 1 ∧ n ≥ -4) :
     AbSheaf.IsExtension (AbSheaf.modN (KM k (2 - n)) 24) (StablePi k (n + 1) n) (PiF0KQ k (n + 1) n) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

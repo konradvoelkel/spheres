@@ -111,8 +111,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   2003), stems up to 80; a scan is on Ravenel's Rochester page (`otherpapers/Toda03-ocr.pdf`), not yet fetched.
 - [ ] `p_adic_field` (SPEC §13.18): review the items that require `nonreal`, `cd_le_2` or `finite_cd_level_4`, then give
   the base those properties.
-- [ ] ABH first stem below $r=d-3$ (15 cells opened on 2026-12-05): read Röndigs–Spitzweck–Østvær at a locator for the
-  quotient $\pi_{-3,-4}f_0\mathrm{KQ}$ and enter what is known there as bounds.
+- [ ] ABH first stem below $r=d-3$, what is left: the cells with $n=r-d\leq-6$ ($\pi_{4,0}(S^{9,6})$, $\pi_{4,0}$ and
+  $\pi_{5,1}$ of $S^{10,7}$, and the matching cells of $\mathbb{A}^d\smallsetminus0$) show only the bound $\KM/24$:
+  the stable value $\KM_{2-n}/24\mathbin{.}\pi_{n+1,n}\mathbf{kq}$ (Röndigs–Spitzweck–Østvær 2024, Theorem 1.1) reaches
+  the unstable atlas only inside the stable window ($w\geq-5$). Widen the window, or state the composite as a family.
 - [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).
 
 - [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are the
@@ -124,9 +126,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
 - [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
 - [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
-- [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries. The ranges look
-  wrong: (1) says $d\geq0$, (3) says $d\geq2$ but its proof uses Theorem 7.2.1 ($d\geq4$); the $d=2$ cells of
-  `abh_first_stem_s3` rest on (3) alone (Konrad's decision 38, local sheet).
 - [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær, once the range rule exists.
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).

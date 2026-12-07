@@ -35,6 +35,22 @@
   the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
 - Konrad approved the logo (`web/assets/logo.svg`, `scripts/logo.py`) and the preview images (`web/assets/og/`).
 
+## 2026-12-07 — Asok–Bachmann–Hopkins 7.2.2(1)–(2); the first stem below $d-3$ from Röndigs–Spitzweck–Østvær
+
+- Theorem 7.2.2 read on the rendered page. (1) $\pi_{4+r,r}(S^{3+d,d})\cong\pi_{d+r,r}(S^{2d-1,d})$ as
+  `abh_s3_first_stem_desuspends` ($d\geq5$); (2) as `abh_s2_first_stem_odd` and, on the proof's reading,
+  `abh_s2_first_stem_even` (unverified; new erratum `abh_2023_thm_7_2_2_part_2_even_d`: the printed $\KMW/h^0$ against
+  the proof's differential $0$). All are open values with bounds: they relate cells without computing them, and as
+  values they hid what the stabilization map carries into the same cells.
+- **Correction**: `rso_first_stem` wrote $\pi_{n+1,n}\mathbb{1}$ as an extension of $\pi_{n+1,n}f_0\mathbf{KQ}$ for every
+  $n\leq1$, but the map onto it fails at $n=-5$ (Röndigs–Spitzweck–Østvær 2019, Example 5.9). It now stops at $n=-4$;
+  below, `rso_first_stem_kq` gives $\KM_{2-n}/24\mathbin{.}\pi_{n+1,n}\mathbf{kq}$ (RSØ 2024, Theorem 1.1). The stable
+  cell and the 13 unstable cells that received the wrong value along the stabilization map now show the right one.
+- The first stems of $S^{3+d,d}$ and $\mathbb{A}^d\smallsetminus0$ below $r=d-3$: the bound $\KM_{d+2-r}/24$ of
+  Theorems 7.2.1 and 7.2.2(3) is now an open value (`abh_first_stem_s3_low`, new; `abh_first_stem_punctured_low`, which
+  wrote $\KM/24\mathbin{.}?$), so the stable value reaches the cells with $n\geq-5$: six cells of
+  $\mathbb{A}^d\smallsetminus0$ gained it. Beyond the stable window ($n\leq-6$) the cells show the bound only.
+
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
 - Konrad: the site leaves staging before the repository is public. `STAGING=0`: no `noindex`, no "do not cite yet"
