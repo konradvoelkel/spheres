@@ -4749,6 +4749,162 @@ map_rules:
         has finite 2-torsion homotopy groups, so it is 2-complete).
     added: '2026-12-05'
     localization: {kind: completion, at: 2}
+  - id: heller_ormsby_p_complete_iso_3
+    title: R-motivic and C₂-equivariant stems agree in a range after 3-completion
+    map: c2_stable_realization
+    where: 2*(s - w) > 3*w - 10
+    property: iso
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the $p$-completed stems is an isomorphism for $s-w\geq\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor+1$; this rule is the case $p=3$, where the range is $2(s-w)>3w-10$. For $p=2$ the same formula is the Dugger–Isaksen range (`dugger_isaksen_iso`); for odd $p$ the range contains the integral one of `heller_ormsby_iso`. The atlas enters $p=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(2) (v1, p. 6)', note: 'π^R_{m+nα}((S_R)^_p) → π^{C2}_{m+nσ}((S_{C2})^_p) an isomorphism if m ≥ ⌊p/(p−1)·n − (4p−2)/(p−1)⌋ + 1'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 3 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 3}
+  - id: heller_ormsby_p_complete_inj_3
+    title: R-motivic to C₂-equivariant, injective edge after 3-completion
+    map: c2_stable_realization
+    where: s - w == (3*w - 10) // 2
+    property: injective
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization of the $p$-completed stems is injective for $s-w=\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor$; this rule is the case $p=3$, $s-w=\lfloor(3w-10)/2\rfloor$.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(1) (v1, p. 6)', note: 'an injection if m = ⌊p/(p−1)·n − (4p−2)/(p−1)⌋'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 3 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 3}
+  - id: heller_ormsby_p_complete_iso_5
+    title: R-motivic and C₂-equivariant stems agree in a range after 5-completion
+    map: c2_stable_realization
+    where: 4*(s - w) > 5*w - 18
+    property: iso
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the $p$-completed stems is an isomorphism for $s-w\geq\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor+1$; this rule is the case $p=5$, where the range is $4(s-w)>5w-18$. For $p=2$ the same formula is the Dugger–Isaksen range (`dugger_isaksen_iso`); for odd $p$ the range contains the integral one of `heller_ormsby_iso`. The atlas enters $p=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(2) (v1, p. 6)', note: 'π^R_{m+nα}((S_R)^_p) → π^{C2}_{m+nσ}((S_{C2})^_p) an isomorphism if m ≥ ⌊p/(p−1)·n − (4p−2)/(p−1)⌋ + 1'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 5 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 5}
+  - id: heller_ormsby_p_complete_inj_5
+    title: R-motivic to C₂-equivariant, injective edge after 5-completion
+    map: c2_stable_realization
+    where: s - w == (5*w - 18) // 4
+    property: injective
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization of the $p$-completed stems is injective for $s-w=\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor$; this rule is the case $p=5$, $s-w=\lfloor(5w-18)/4\rfloor$.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(1) (v1, p. 6)', note: 'an injection if m = ⌊p/(p−1)·n − (4p−2)/(p−1)⌋'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 5 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 5}
+  - id: heller_ormsby_p_complete_iso_7
+    title: R-motivic and C₂-equivariant stems agree in a range after 7-completion
+    map: c2_stable_realization
+    where: 6*(s - w) > 7*w - 26
+    property: iso
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization $\pi^{\mathbb{R}}_{s,w}\to\pi^{C_2}_{s,w}$ of the $p$-completed stems is an isomorphism for $s-w\geq\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor+1$; this rule is the case $p=7$, where the range is $6(s-w)>7w-26$. For $p=2$ the same formula is the Dugger–Isaksen range (`dugger_isaksen_iso`); for odd $p$ the range contains the integral one of `heller_ormsby_iso`. The atlas enters $p=3,5,7$ as separate rules, since a completion names one prime.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(2) (v1, p. 6)', note: 'π^R_{m+nα}((S_R)^_p) → π^{C2}_{m+nσ}((S_{C2})^_p) an isomorphism if m ≥ ⌊p/(p−1)·n − (4p−2)/(p−1)⌋ + 1'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 7 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 7}
+  - id: heller_ormsby_p_complete_inj_7
+    title: R-motivic to C₂-equivariant, injective edge after 7-completion
+    map: c2_stable_realization
+    where: s - w == (7*w - 26) // 6
+    property: injective
+    base: {id: R}
+    status: proved
+    statement: >-
+      For an odd prime $p$, realization of the $p$-completed stems is injective for $s-w=\lfloor\frac{p}{p-1}w-\frac{4p-2}{p-1}\rfloor$; this rule is the case $p=7$, $s-w=\lfloor(7w-26)/6\rfloor$.
+    sketch: >-
+      Writing $\mathbb{S}$ for either sphere, $p$ odd: $\mathbb{S}^\wedge_p\simeq\mathbb{S}^\wedge_{(p,\eta)}\vee\mathbb{S}^\wedge_p[\eta^{-1}]$.
+      On the $\eta$-periodic summand realization is an isomorphism (Bachmann); on the $(p,\eta)$-complete one the
+      motivic and $C_2$-equivariant Adams spectral sequences are compared through their cobar complexes (Theorem 3.8).
+    techniques:
+      - {id: real_realization, role: contributory}
+    citations:
+      - {ref: HellerOrmsby2018, locator: 'Proposition 3.10(1) (v1, p. 6)', note: 'an injection if m = ⌊p/(p−1)·n − (4p−2)/(p−1)⌋'}
+      - {ref: HellerOrmsby2018, locator: 'proof of Proposition 3.10; Theorem 3.8 (v1, p. 6)', note: 'S^_p ≃ S^_(p,η) ∨ S^_p[η^{-1}] for p odd; the (p,η)-complete range is Theorem 3.8'}
+      - {ref: HellerOrmsby2018, locator: 'Notation (v1, p. 2)', note: 'S^{m+nα} = (S^1)^{∧m} ∧ (A^1 ∖ 0)^{∧n}; S^{m+nσ} = (S^1)^{∧m} ∧ (S^σ)^{∧n}'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-06'
+      note: 'read on the page image (the floor brackets are garbled in the text layer); m = s − w, n = w as for heller_ormsby_iso; p = 7 and the integer form of the inequality are the atlas''s'
+    added: '2026-12-06'
+    localization: {kind: completion, at: 7}
 families:
   - id: etale_s1_aspherical
     atlas: etale

@@ -3213,3 +3213,15 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   abh_first_stem_punctured_low.
 - 2026-12-06 | ABH, v3 | proof of Theorem 7.1.1, p. 69 (rendered page) | the maps π_{d+j,j}(S^{2d−1,d}) → GW^{d−j}_{d+1−j}
   are epimorphisms for j ≥ d − 3 [AF17, Thm 5], "though are not known to be so for smaller j" | same.
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Heller–Ormsby, Proposition 3.10; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | HellerOrmsby2018, arXiv:1701.09099v1 | Proposition 3.10 and its proof, p. 6 (rendered page) | the map
+  π^R_{m+nα}((S_R)^_p) → π^{C2}_{m+nσ}((S_{C2})^_p) is an injection if m = ⌊p/(p−1)·n − (4p−2)/(p−1)⌋ and an isomorphism
+  if m ≥ ⌊p/(p−1)·n − (4p−2)/(p−1)⌋ + 1; no condition on n; for p = 2 it is Dugger–Isaksen | heller_ormsby_p_complete_iso_3,
+  _5, _7, heller_ormsby_p_complete_inj_3, _5, _7.
+- 2026-12-06 | HellerOrmsby2018, v1 | Theorem 3.8, p. 6 (rendered page) | the same range for (p,η)-complete stems | same
+  (input of the proof; not entered separately).
