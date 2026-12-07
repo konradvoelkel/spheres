@@ -15,6 +15,12 @@
   reasons describe the state when they were chosen. A target on one cell of a table names that cell's statement,
   not the table's first. `/lean/targets.json` has `lean_proved` per target and per statement, the statement's
   `audit`, the cell, and lists the open targets first.
+- Claims brought up to date. About's Lean row: statements and proofs against mathlib and TauCeti, and the count of
+  proved statements instead of "every proof is still sorry"; votes are readers' signals, not a review step. Dissent
+  says "not checked by a second reader" where it said "not expert reviewed", a level retired today. The efforts on
+  `/lean/` no longer speak in the first person ("not checked by me", "my guess"). A wild guess never contradicts a
+  proved p-primary part of its own cell: π₂₆(S²), whose 2-primary part is ℤ/4, is no longer guessed (ℤ/2)²; where
+  nothing fits, the guess is the known p-primary parts alone.
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 

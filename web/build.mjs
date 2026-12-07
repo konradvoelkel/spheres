@@ -286,11 +286,54 @@ const openAnchor = (aid, id) => `cell-${aid}-${id}`;
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
 const MAP_RANK = (id) => (id.startsWith("stab") ? 0 : /^(complex|underlying)/.test(id) ? 1 : /^(etale|completion|c2_)/.test(id) ? 2 : 3);
-function guessFor(c, base) {
+// A guess never contradicts what the cell itself knows (UX review 2026-12-07, old finding 8: π₂₆(S²) guessed (ℤ/2)²
+// beside its proved 2-primary part ℤ/4): a proved p-completed or p-localized value of the cell over the base fixes the
+// p-primary part of every guess. A value the parser below does not read (GW(k), extensions, ℤ_p) constrains nothing.
+const primePowers = (n) => { const out = []; for (let p = 2; n > 1; p++) { let q = 1; while (n % p === 0) { q *= p; n /= p; } if (q > 1) out.push(q); } return out; };
+/** [rank, torsion as prime powers] of a plain group in TeX (0, ℤ, ℤ^k, ℤ/n, (ℤ/n)^k and their ⊕), else null. */
+function fgOfTex(latex) {
+  const s = String(latex).replace(/\s+/g, "").replace(/\\left|\\right/g, "");
+  if (!s) return null;
+  let r = 0;
+  const t = [];
+  for (const part of s.split("\\oplus")) {
+    let m;
+    if (part === "0") continue;
+    if ((m = /^\\mathbb\{Z\}(?:\^\{?(\d+)\}?)?$/.exec(part))) { r += Number(m[1] || 1); continue; }
+    if ((m = /^\(?\\mathbb\{Z\}\/\{?(\d+)\}?\)?(?:\^\{?(\d+)\}?)?$/.exec(part)) && (!m[2] || part.startsWith("("))) {
+      for (let k = 0; k < Number(m[2] || 1); k++) t.push(...primePowers(Number(m[1])));
+      continue;
+    }
+    return null;
+  }
+  return [r, t];
+}
+const pPart = (fg, p) => [fg[0], fg[1].filter((q) => q % p === 0).sort((x, y) => x - y)];
+const samePart = (a, b) => a[0] === b[0] && a[1].join() === b[1].join();
+// atlas#cell -> [{p, fg, latex, bases}] of proved p-local values, from every page of every atlas
+const KNOWN_PARTS = new Map();
+for (const a of B.atlases) for (const pg of a.pages) for (const c of pg.cells) for (const x of c.cands || []) {
+  const lz = x.localization;
+  if (x.status !== "proved" || !lz || !["completion", "localization"].includes(lz.kind) || !lz.at) continue;
+  const fg = fgOfTex(x.latex);
+  if (!fg) continue;
+  const k = `${a.id}#${cellId(c.target, c.source, a)}`;
+  if (!KNOWN_PARTS.has(k)) KNOWN_PARTS.set(k, []);
+  KNOWN_PARTS.get(k).push({ p: lz.at, fg: pPart(fg, lz.at), latex: x.latex, bases: x.bases || [] });
+}
+function guessFor(c, base, aid) {
+  const known = (KNOWN_PARTS.get(`${aid}#${cellId(c.target, c.source, atlases[aid])}`) || []).filter((k) => k.bases.includes(base));
+  const fits = (latex) => { const fg = fgOfTex(latex); return !fg || known.every((k) => samePart(pPart(fg, k.p), k.fg)); };
   const rank = (l) => (l.value_status === "conjecture" ? 0 : 100) + (l.at_base === base || (l.bases || []).includes(base) ? 0 : 10) +
     MAP_RANK(l.map) + (l.dir === "out" ? 0 : 0.5);
-  const ls = (c.links || []).filter((l) => l.value && l.value !== "?").sort((x, y) => rank(x) - rank(y));
-  if (!ls.length) return ["\\mathbb{Z}/2", "ℤ/2, the commonest answer"];
+  const ls = (c.links || []).filter((l) => l.value && l.value !== "?" && fits(l.value)).sort((x, y) => rank(x) - rank(y));
+  if (!ls.length) {
+    if (fits("\\mathbb{Z}/2")) return ["\\mathbb{Z}/2", "ℤ/2, the commonest answer"];
+    // nothing fits: the known p-primary parts alone, as if the group had no other torsion
+    const ps = [...new Set(known.map((k) => k.p))].sort((x, y) => x - y);
+    const parts = ps.map((p) => known.find((k) => k.p === p).latex).filter((x) => x !== "0");
+    return [parts.length ? parts.join("\\oplus ") : "0", `the known ${ps.join("- and ")}-primary part${ps.length > 1 ? "s" : ""}, as if there were nothing else`];
+  }
   const l = ls[0];
   return [l.value, l.value_status === "conjecture" ? `conjectured in ${plainLabel(atlases[l.atlas].label)}`
     : `as if ${plainLabel(l.label).replace(/^\w/, (ch) => ch.toLowerCase())} were an isomorphism here`];
@@ -895,7 +938,7 @@ function explorerBody(a, pg, isIndex, home = false) {
       for (const base of a.bases) {
         const have = v[`${level}|${base}`] || (level === "sections" ? v[`sheaf|${base}`] : null);
         if (have && have.st !== "open_unknown") continue;
-        const [latex, why] = guessFor(c, base);
+        const [latex, why] = guessFor(c, base, a.id);
         if (!whyIdx.has(why)) { whyIdx.set(why, W.length); W.push(why); }
         g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
       }
@@ -1393,7 +1436,7 @@ function openGuess(c) {
   if (c.status !== "open_unknown") return "";
   const gs = new Map();
   for (const b of c.bases) {
-    const [latex, why] = guessFor(c, b);
+    const [latex, why] = guessFor(c, b, c.atlas);
     const k = JSON.stringify([latex, why]);
     if (!gs.has(k)) gs.set(k, { latex, why, bases: [] });
     gs.get(k).bases.push(b);
@@ -1782,6 +1825,7 @@ const textVars = {
   map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
+  lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
   // over the same collections as counts.by_verification (map rules included)
   checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,

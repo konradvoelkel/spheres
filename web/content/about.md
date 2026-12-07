@@ -47,17 +47,17 @@ Every change runs the whole check before it is published. Rough times on a 16-th
 |---|---|---|
 | Python: validating the data, about 570 tests of the data and the code, linting and type checks | about 2¾ min | ~55 % |
 | Python: expanding families, rules and the maps into the cells of the site | about 1 min | ~20 % |
-| Lean: compiling the statements against mathlib, and the audit of their axioms | about 10 s (plus a one-time download of mathlib's compiled library, several GB) | ~3 % |
+| Lean: compiling the statements and their proofs against mathlib and TauCeti, and the audit of their axioms | seconds when only the statements change (TauCeti is built from source once, and mathlib's compiled library is a one-time download of several GB) | ~3 % |
 | JavaScript: rendering the {{atlases}} atlases and every page, unit tests | about 10 s | ~3 % |
 | a browser clicking through the site (23 scenarios) | about 35 s | ~12 % |
 
-So most of the time is spent in Python, checking the data against itself; Lean is fast because every proof is still `sorry`.
+So most of the time is spent in Python, checking the data against itself. Lean is fast because only {{lean_proofs}} of the {{lean_statements}} statements have a proof so far; the others are still `sorry`.
 
 ## Contributing
 
 {{^write}}Corrections, missing sources and values are welcome by e-mail to {{contact}}: name the source, with the theorem or table, and the cell or result it is about. Suggestions through the site and expert votes are not open yet.{{/write}}{{#write}}Every result and every cell has **Add information** (for people aged 18 or over): name a source and say in a few words what is in it; the form is prefilled with the cell you came from, and you can change atlas, cell and base. A moderator reads the source (with the help of Claude, which fetches the paper and drafts an entry), edits the draft, and accepts it into the dataset or rejects it with a reason. Every submission and its state is on the [submissions page](/submissions/).
 {{/write}}
-{{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser, and they change nothing in the data by themselves. Confirmations count at once; a doubt counts once a moderator has looked at it, and a reason given with it is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
+{{#write}}If you know a statement is right or wrong, use **✓ confirm** or **⚑ doubt** on its page: “confirm” says that, as an expert, you know it is true or stated so in the cited source; “doubt” says that the source may be wrong here, or that the atlas transcribed it wrongly. Votes are anonymous and counted once per browser, and they change nothing in the data by themselves: they are readers' signals of where to look, not a review step. Confirmations count at once; a doubt counts once a moderator has looked at it, and a reason given with it is published once a moderator has read it; the [doubts](/votes/doubts/) are the list of what to investigate, and a moderator marks each one resolved with a comment once it is cleared.{{/write}}
 
 {{#repo}}If you work in git, you can also send a pull request to [the repository]({{repo}}), for data or for code; [CONTRIBUTING.md]({{repo}}/blob/main/CONTRIBUTING.md) has the rules, the same as for every entry: a source with its locator, *unverified* until the cited statement has been read at its locator (so far always by Claude), and the checks passing.{{/repo}}
 

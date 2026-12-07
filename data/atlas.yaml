@@ -16900,7 +16900,7 @@ errata:
         That the conjecture fails as printed for $i\geq1$ follows from Morel's theorems; what the authors meant is not
         settled. Reading it as $\pi_{n+i}$ is the atlas's guess. Theorem 5.2.9, just before the conjecture, supports it:
         the sequence built there is the case $i=1$ with subscript $n+1$. But the subsection's heading indexes the group
-        differently again, and no correction by the authors was found. Argument drafted by Claude, not expert reviewed.
+        differently again, and no correction by the authors was found. Argument drafted by Claude; not checked by a second reader.
     atlas_choice: >-
       The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`), where it is consistent
       with Morel's theorems and with Asok–Bachmann–Hopkins, and keeps Morel's values on the cells with $i\geq1$. The version
@@ -17155,7 +17155,7 @@ errata:
       text: >-
         The atlas's rules give $0$ in both cells, and so does the elementary argument above; where the example goes wrong
         (the third term of (3.3), or the value quoted from Araki–Iriye, which was not read) is the atlas's reading and not
-        confirmed by the author. Argument drafted by Claude, not expert reviewed.
+        confirmed by the author. Argument drafted by Claude; not checked by a second reader.
     atlas_choice: >-
       The atlas keeps $0$ in both cells (rules `c2_unstable_sign_target_vanishing` and `c2_unstable_vanishing`) and enters
       nothing from the example.
@@ -17756,7 +17756,7 @@ errata:
         Iriye's computed groups settle that the printed period is too small for $s\leq3$. The correct general period is
         not stated in a source read here: James periodicity for the stunted projective spectrum that carries
         $\lambda_{s,w}$ gives $2^{\gamma(s+1)}$, consistent with Iriye's rows $0$ to $6$; that step is the atlas's.
-        Argument drafted by Claude, not expert reviewed.
+        Argument drafted by Claude; not checked by a second reader.
       by:
         - {ref: Iriye1982, locator: 'Table 2 (p. 743)'}
         - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
@@ -18311,7 +18311,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Topology/Homotopy/HomotopyGroup.lean
-    note: "The file's TODO still lists 'π_n(𝕊^n) = ℤ, π_m(𝕊^n) trivial for m < n', π₁-action and Whitehead bracket. No functoriality (induced maps) for HomotopyGroup at this commit; pi1EquivFundamentalGroup is only an Equiv, not a MulEquiv. People list from memory of the header: unconfirmed."
+    note: "The file's TODO still lists 'π_n(𝕊^n) = ℤ, π_m(𝕊^n) trivial for m < n', π₁-action and Whitehead bracket. No functoriality (induced maps) for HomotopyGroup at this commit; pi1EquivFundamentalGroup is only an Equiv, not a MulEquiv. People list not confirmed from the file header."
     unconfirmed: true
   - id: mathlib_pi1_circle
     kind: formalization
@@ -18374,7 +18374,7 @@ efforts:
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/22771
         - https://github.com/leanprover-community/mathlib4/pull/33108
-    note: 'Where: Mathlib/Topology/Homotopy/Lifting.lean: IsCoveringMap.liftPath, liftHomotopy, liftHomotopyRel, monodromy_theorem, existsUnique_continuousMap_lifts, homotopicRel_iff_comp, IsQuotientCoveringMap.fundamentalGroupEquiv (line ~729), IsAddQuotientCoveringMap.fundamentalGroupEquiv; Mathlib/Topology/Covering/Quotient.lean; Mathlib/Topology/Covering/Deck.lean: deck. Cells: toda_unstable_table n1_i1. #22771 (Xu) closed by Bors 2025-11-25; #33108 (Xu, finished by Nash) closed by Bors 2026-06-19; #40135 deck group (Morrison) 2026-08-27 and #42467 (Yi Yuan) 2026-09-02 per subagent, not re-checked by me.'
+    note: 'Where: Mathlib/Topology/Homotopy/Lifting.lean: IsCoveringMap.liftPath, liftHomotopy, liftHomotopyRel, monodromy_theorem, existsUnique_continuousMap_lifts, homotopicRel_iff_comp, IsQuotientCoveringMap.fundamentalGroupEquiv (line ~729), IsAddQuotientCoveringMap.fundamentalGroupEquiv; Mathlib/Topology/Covering/Quotient.lean; Mathlib/Topology/Covering/Deck.lean: deck. Cells: toda_unstable_table n1_i1. #22771 (Xu) closed by Bors 2025-11-25; #33108 (Xu, finished by Nash) closed by Bors 2026-06-19; #40135 deck group (Morrison) 2026-08-27 and #42467 (Yi Yuan) 2026-09-02 (dates not re-checked against the pull requests).'
   - id: mathlib_simply_connected_contractible_hspace
     kind: formalization
     title: Simply connected and contractible spaces, H-spaces
@@ -18401,7 +18401,7 @@ efforts:
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
-    note: 'Where: Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnected.lean: SimplyConnectedSpace, simply_connected_iff_loops_nullhomotopic, SimplyConnectedSpace.ofContractible, IsSimplyConnected; Mathlib/Topology/Homotopy/Contractible.lean: ContractibleSpace, Nullhomotopic; Mathlib/Topology/Homotopy/HSpaces.lean: HSpace. Cells: toda_unstable_table n2_i1. People from memory of file headers: unconfirmed.'
+    note: 'Where: Mathlib/AlgebraicTopology/FundamentalGroupoid/SimplyConnected.lean: SimplyConnectedSpace, simply_connected_iff_loops_nullhomotopic, SimplyConnectedSpace.ofContractible, IsSimplyConnected; Mathlib/Topology/Homotopy/Contractible.lean: ContractibleSpace, Nullhomotopic; Mathlib/Topology/Homotopy/HSpaces.lean: HSpace. Cells: toda_unstable_table n2_i1. People not confirmed from the file headers.'
     unconfirmed: true
   - id: mathlib_singular_homology_es
     kind: formalization
@@ -18579,7 +18579,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/34906
-    note: "Where: Mathlib/NumberTheory/Bernoulli.lean: bernoulli, bernoulli', vonStaudt_clausen (line 669); Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean: riemannZeta_neg_nat_eq_bernoulli, riemannZeta_neg_nat_eq_bernoulli', riemannZeta_two_mul_nat; PR #34906 (von Staudt–Clausen, closed by Bors 2026-05-05). #34906 labelled LLM-generated. Authors other than Lee from memory of headers: unconfirmed."
+    note: "Where: Mathlib/NumberTheory/Bernoulli.lean: bernoulli, bernoulli', vonStaudt_clausen (line 669); Mathlib/NumberTheory/LSeries/HurwitzZetaValues.lean: riemannZeta_neg_nat_eq_bernoulli, riemannZeta_neg_nat_eq_bernoulli', riemannZeta_two_mul_nat; PR #34906 (von Staudt–Clausen, closed by Bors 2026-05-05). #34906 labelled LLM-generated. Authors other than Lee not confirmed from the headers."
     unconfirmed: true
   - id: mathlib_bernoulli_values
     kind: formalization
@@ -18667,7 +18667,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/leanprover-community/mathlib4/pull/28246
-    note: 'Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN, last updated 2026-09-02, awaiting-author and merge-conflict (labels not re-checked). Stalled; TauCeti has a self-contained proof (tauceti_spheres_homotopy) that could unblock it. Supervision detail per subagent: unconfirmed.'
+    note: 'Cells: toda_unstable_table n2_i1, toda_unstable_table n3_i2. OPEN, last updated 2026-09-02, awaiting-author and merge-conflict (labels not re-checked). Stalled; TauCeti has a self-contained proof (tauceti_spheres_homotopy) that could unblock it. Supervision detail not confirmed.'
     unconfirmed: true
   - id: mathlib_pr_kummer_congruence
     kind: formalization
@@ -18927,7 +18927,7 @@ efforts:
       sources:
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/JamesReducedProduct/JamesHopf.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/HopfInvariant/AdamsOperation.lean
-    note: 'The James–Hopf map is the H of the EHP sequence; EHP and Toda brackets are listed as remaining in the HomotopySpheres roadmap status (2026-12-03). Bearing on framed_manifolds_and_lie_groups is my guess: unconfirmed.'
+    note: 'The James–Hopf map is the H of the EHP sequence; EHP and Toda brackets are listed as remaining in the HomotopySpheres roadmap status (2026-12-03). Its bearing on framed_manifolds_and_lie_groups is a reading of this atlas, not confirmed.'
     unconfirmed: true
   - id: tauceti_witt_ring_quadratic_forms
     kind: formalization
@@ -18971,7 +18971,7 @@ efforts:
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/LinearAlgebra/QuadraticForm/Witt/SepClosed.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/LinearAlgebra/QuadraticForm/Witt/Pfister/Basic.lean
         - https://github.com/TauCetiProject/TauCetiRoadmap/tree/main/TauCetiRoadmap/QuadraticFormInvariants
-    note: 'Field-level only (no Grothendieck–Witt/Witt sheaves, no GW(ℤ)). GW(ℝ)≅ℤ⊕ℤ is not stated as such in what I read (follows from rank+signature): unconfirmed. W(F_q) not seen.'
+    note: 'Field-level only (no Grothendieck–Witt/Witt sheaves, no GW(ℤ)). GW(ℝ)≅ℤ⊕ℤ is not stated as such in the parts read (follows from rank+signature): unconfirmed. W(F_q) not seen.'
   - id: tauceti_milnor_k_arf
     kind: formalization
     title: 'TauCeti: Milnor K-theory of rings and fields; Arf invariant'
@@ -19641,7 +19641,7 @@ efforts:
       sources:
         - https://arxiv.org/abs/2007.05833
         - https://github.com/jdchristensen/HoTT/tree/Hurewicz/theories/Hurewicz
-    note: README says work in progress; last commit 2023-02-21, so effectively dormant (my classification).
+    note: README says work in progress; last commit 2023-02-21, so effectively dormant (classified so by this atlas).
   - id: unimath_circle_ktheory
     kind: formalization
     title: UniMath — circle as Bℤ, Grothendieck group of exact categories, simplicial sets
@@ -21084,7 +21084,7 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/BordismFormalGroups/README.md
-    note: 'Toda brackets are a technique the atlas records on many cells; this is where a Lean Toda bracket would come from. Bearing on nilpotence/telescope items is via MU/BP and chromatic inputs: my reading.'
+    note: 'Toda brackets are a technique the atlas records on many cells; this is where a Lean Toda bracket would come from. Bearing on nilpotence/telescope items is via MU/BP and chromatic inputs: a reading of this atlas.'
     unconfirmed: true
   - id: tauceti_roadmap_quadratic_forms_milnor_conjecture
     kind: formalization
@@ -21119,7 +21119,7 @@ efforts:
       sources:
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariantsPartII/README.md
         - https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuadraticFormInvariants/STATUS.md
-    note: "Extends the record tauceti_witt_ring_quadratic_forms. The Milnor conjecture (Iⁿ/Iⁿ⁺¹ ≅ K^M_n/2) is the input that identifies the Witt/Milnor–Witt pieces of the motivic zero line over fields with Galois cohomology — the bridge between TauCeti's GW/W/K^M (fields) and the atlas's π_{n,n} = K^MW_{-n} cells. Still field-level: no GW or K^MW *sheaves*, no A¹-homotopy. 'All ten layers proved' is TauCeti's own STATUS claim, not checked by me."
+    note: "Extends the record tauceti_witt_ring_quadratic_forms. The Milnor conjecture (Iⁿ/Iⁿ⁺¹ ≅ K^M_n/2) is the input that identifies the Witt/Milnor–Witt pieces of the motivic zero line over fields with Galois cohomology — the bridge between TauCeti's GW/W/K^M (fields) and the atlas's π_{n,n} = K^MW_{-n} cells. Still field-level: no GW or K^MW *sheaves*, no A¹-homotopy. 'All ten layers proved' is TauCeti's own STATUS claim, not checked by the atlas."
     unconfirmed: true
   - id: tauceti_roadmap_hermitian_k_theory
     kind: formalization
