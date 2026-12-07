@@ -51,6 +51,11 @@
   π^s₃, Lee–Szczarba as cited by Kolderup–Röndigs–Østvær, Hesselholt's generator) and "tmf and 24" (π₃ tmf ≅ ℤ/24
   and the 24 in front of Δ, Borcherds' theorem). A note's heading shows a year only when it is a date of discovery
   (`discovered` or an original source), so an exposition's year no longer stands there ("the K3 surface 2012").
+- A concept map of the atlases and the maps between them, drawn from the data at build time: unstable atlases above,
+  stable below, stabilization between them, realizations from the motivic column, ℓ-completion to étale, inverting
+  η. Each box links its atlas and counts its cells with a value, each label links the map on `/maps/`. It stands at
+  the top of `/maps/` and under "The atlases" on the home page, and as a standalone file `/assets/atlas-map.svg`
+  with its own colours, for use elsewhere.
 
 ## 2026-12-07 — Lean: companions on TauCeti's definitions; Stacks not adopted
 

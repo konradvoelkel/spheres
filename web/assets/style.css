@@ -432,3 +432,16 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .wanted-reward { margin-top: 0.35rem !important; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 @media (prefers-color-scheme: dark) { .wanted { background: #3a2f1c; color: #f1e2bf; border-color: #c9a66b; } .wanted-sub { border-top-color: #c9a66b; } }
 @media print { .wanted { transform: none; box-shadow: none; } }
+/* The concept map (/maps/, home): the atlases and the maps between them; scrolls sideways on a phone rather than shrinking its labels. */
+.concept-map { margin: 1rem 0 1.5rem; }
+.concept-map-wrap { overflow-x: auto; }
+.concept-map-svg { display: block; width: 100%; min-width: 680px; max-width: 1060px; height: auto; font-family: inherit; }
+.concept-map-svg .cm-node { fill: var(--brand-ground); stroke: var(--brand); stroke-width: 1.5; }
+.concept-map-svg a:hover .cm-node, .concept-map-svg a:focus .cm-node { stroke-width: 3; }
+.concept-map-svg .cm-fam { fill: var(--ink); font-weight: 700; font-size: 16px; }
+.concept-map-svg .cm-kind { fill: var(--ink); font-size: 14px; }
+.concept-map-svg .cm-count { fill: var(--muted); font-size: 11.5px; }
+.concept-map-svg .cm-edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.concept-map-svg .cm-head { fill: var(--muted); }
+.concept-map-svg .cm-lab { fill: var(--brand); font-size: 13px; }
+.concept-map-svg a:hover .cm-lab, .concept-map-svg a:focus .cm-lab { text-decoration: underline; }
