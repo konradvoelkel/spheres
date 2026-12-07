@@ -121,6 +121,13 @@ From the second SEO audit's action plan (fixes 6–12).
   Theorems 7.2.1 and 7.2.2(3) is now an open value (`abh_first_stem_s3_low`, new; `abh_first_stem_punctured_low`, which
   wrote $\KM/24\mathbin{.}?$), so the stable value reaches the cells with $n\geq-5$: six cells of
   $\mathbb{A}^d\smallsetminus0$ gained it. Beyond the stable window ($n\leq-6$) the cells show the bound only.
+## 2026-12-07 — A temporary reading list on /contribute/
+
+- Konrad: the works the literature campaign will not read itself (low relevance) and those it found no copy of are
+  offered to helpers and their agents as a download, `/contribute/reading-list.json` (`to_read`, `to_find`), linked
+  from the section "Read or find a paper for us"; not a page, and not part of the data package. Only bibliographic
+  data and a one-line reason are exported (`scripts/reading_list.py`, tested); works already handled are left out.
+
 ## 2026-12-07 — Campaign proposals applied
 
 - G. W. Whitehead, *A generalization of the Hopf invariant* (Ann. of Math. 51, 1950): reference `Whitehead1950GHI`;
