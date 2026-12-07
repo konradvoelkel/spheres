@@ -3697,6 +3697,20 @@ references:
       the suspension $E$: its image is the kernel of the Hopf invariant (Satz I), it is injective on that kernel in the
       cases of Satz II, so every stem is constant from $\pi_{2k+2}(S^{k+2})$ on, and at the edge an element of odd Hopf
       invariant on an even sphere does not suspend to zero (Satz III).
+  - id: Toda1960
+    type: article
+    authors: [Hirosi Toda]
+    title: On unstable homotopy of spheres and classical groups
+    year: 1960
+    venue: Proceedings of the National Academy of Sciences of the USA
+    volume: '46'
+    pages: 1102–1105
+    note: >-
+      Communicated by S. Mac Lane, May 18, 1960. Read on the page images of the PNAS scan, pp. 1102–1105. For an odd prime $p$, Lemma 1
+      (p. 1103) builds $\alpha_k(3)\in\pi_{2k(p-1)+2}(S^3)$ of order $p$ by toric constructions; Theorem 2 (p. 1105) shows
+      that the suspensions $\alpha_k(i)$ are nonzero for every $i\geq3$, and Theorem 3 that they are not decomposable.
+      Theorem 1 and its Corollary (pp. 1104–1105) give nonzero $p$-components of $\pi_{2m}(SU(j))$, $\pi_{4n+2}(Sp(j))$ and
+      $\pi_{4n+2}(SO(j))$.
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -9000,6 +9014,85 @@ families:
         these cells; Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, read on the rendered page. That the cell is the stable one
         is the atlas's reading of `abh_p1_freudenthal_iso`.
     added: '2026-12-06'
+  - id: toda_1960_alpha_contains_z3
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod4$, $n\geq3$ (Toda''s $\alpha_j$ at $p=3$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 3 and (i - n) % 4 == 3 and (i - n) % 8 != 7
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/3']
+        note: 'the case p = 3 of Toda 1960, Theorem 2: α_k(n) of order 3 in the stem 4k − 1; for stems ≡ 7 mod 8 see the family with Z/15'
+    statement: >-
+      For every odd prime $p$, $j\geq1$ and $n\geq3$ the $p$-component of $\pi_{n+2j(p-1)-1}(S^n)$ is nonzero: it contains
+      Toda's element $\alpha_j(n)$, of order $p$, the $(n-3)$-fold suspension of an element born on $S^3$. For $p=3$ this
+      is $\mathbb{Z}/3\subseteq\pi_{n+k}(S^n)$ in every stem $k=4j-1$; the stems $k\equiv7\pmod8$ are in the family
+      `toda_1960_alpha_contains_z15`. The primes $p\geq7$ add $\mathbb{Z}/p$ in the stems $2j(p-1)-1$ (11, 23, 35 for
+      $p=7$; 19, 39 for $p=11$), not entered as families.
+    sketch: >-
+      $\alpha_1(3)$ has mod $p$ Hopf invariant 1, and $\alpha_{j+1}(3)$ is chosen in the toric construction
+      $\{\alpha_1(3),p\iota,E^{2p-3}\alpha_j(3)\}$ with $p\alpha_{j+1}(3)=0$ (Lemma 1). To see that $\alpha_j(n)\neq0$, Toda
+      maps it into the homotopy of the stunted complex projective spaces that build $SU(m)$: there it hits $(m!/p)$ times
+      the boundary of a generator, which has order $p$ (Lemma 3, Theorem 2).
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3); the stable limit is Toda''s α_k'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi). The stems
+        $4j-1$ ($p=3$) and the step from an element of order 3 to a subgroup $\mathbb{Z}/3$ are the atlas's. Checked against
+        the atlas's cells (2026-12-07, a script over the model's candidates): every integral or 3- and 5-primary value
+        on the families' 330 cells contains the bound (401 comparisons, no disagreement).
+    added: '2026-12-07'
+  - id: toda_1960_alpha_contains_z15
+    atlas: classical_unstable
+    title: '$\mathbb{Z}/15$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod8$, $n\geq3$ (Toda''s $\alpha_j$ at $p=3$ and $p=5$)'
+    params: [n, i]
+    where: n >= 3 and i - n >= 7 and (i - n) % 8 == 7
+    target: {n: n}
+    source: {i: i}
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds:
+        contains: ['\mathbb{Z}/15']
+        note: 'the cases p = 3 (α_{2j}) and p = 5 (α_j) of Toda 1960, Theorem 2, in the stem 8j − 1'
+    statement: >-
+      For $k=8j-1$ and $n\geq3$, $\pi_{n+k}(S^n)$ contains $\mathbb{Z}/3$ (Toda's $\alpha_{2j}(n)$ at $p=3$) and
+      $\mathbb{Z}/5$ ($\alpha_j(n)$ at $p=5$), hence $\mathbb{Z}/15$. The other stems $k\equiv3\pmod4$ are in the family
+      `toda_1960_alpha_contains_z3`.
+    techniques: []
+    citations:
+      - {ref: Toda1960, locator: 'Theorem 2 and its proof (p. 1105)', role: original, note: 'the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero for odd p, k ≥ 1, i ≥ 3; α_k(i) is of order p'}
+      - {ref: Toda1960, locator: 'Lemma 1 and the paragraph after it (p. 1103)', note: 'α_k(3) ∈ π_{2k(p−1)+2}(S^3), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Theorem 2 and its proof read on the page image of p. 1105, Lemma 1 and the paragraph after it on p. 1103 (130 dpi). The stems
+        $8j-1$ for $p=3$ and $p=5$, and the step from two elements of orders 3 and 5 to a subgroup $\mathbb{Z}/15$, are
+        the atlas's. Checked against the atlas's cells with the family `toda_1960_alpha_contains_z3` (2026-12-07): no
+        disagreement.
+    added: '2026-12-07'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable

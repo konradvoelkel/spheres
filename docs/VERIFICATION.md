@@ -3572,3 +3572,11 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   `pdf/local-5975595e207e75fc.pdf`, sha256 5975595e207e75fc; printed page = PDF page + 102) | Theorem (8.10) and Corollary
   (8.11), p. 143, 130 dpi | n even, p odd: E²(π_{i−1}(S^{n−1}; p)) ⊃ p²(π_{i+1}(S^{n+1}; p)) for all i; since π_i(S¹; p) = 0,
   p^n(π_i(S^{n+1}; p)) = 0 for all i | note odd_primary_exponents_p_gt_3 (Toda's exponent p^{2m} of S^{2m+1})
+- 2026-12-07 | Toda1960, PNAS scan of Proc. Nat. Acad. Sci. USA 46 (the literature cache's `pdf/local-90186f6f42bb7980.pdf`,
+  sha256 90186f6f42bb7980; printed page = PDF page + 1101) | Theorem 2 and its proof, p. 1105, 130 dpi | for an odd prime
+  p, k ≥ 1 and i ≥ 3 the p-primary component of π_{2k(p−1)−1+i}(S^i) is not zero; α_k(i) is of order p |
+  toda_1960_alpha_contains_z3, toda_1960_alpha_contains_z15
+- 2026-12-07 | Toda1960, same | Lemma 1 and the paragraph after it, p. 1103, 130 dpi | α_k(3) ∈ π_{2k(p−1)+2}(S^3) with
+  H_p(α_1(3)) ≡ 1 (mod p), pα_k(3) = 0; α_k(i) = E^{i−3}α_k(3), i ≥ 3; the stable limit is Toda's α_k | same families
+- 2026-12-07 | Toda1960, same | title, introduction, p. 1102, 110 dpi | "Communicated by Saunders Mac Lane, May 18, 1960";
+  throughout, p is an odd prime | reference Toda1960

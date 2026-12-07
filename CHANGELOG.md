@@ -151,6 +151,10 @@ From the second SEO audit's action plan (fixes 6–12).
   Dissent entry `freudenthal_1938_footnote_4_citation` (footnote 4 cites Hopf's Satz II′ for what is Satz VII).
 - Toda, *On the double suspension E²* (1956): Theorem (8.10) and Corollary (8.11), the exponent p^{2m} of S^{2m+1},
   cited on the note `odd_primary_exponents_p_gt_3`, which already named "Toda's p^{2n}" without a source.
+- Toda, *On unstable homotopy of spheres and classical groups* (Proc. Nat. Acad. Sci. USA 46, 1960): reference
+  `Toda1960`; Theorem 2 (Toda's α_k(n) of order p on every S^n, n ≥ 3) as two bound-only families,
+  `toda_1960_alpha_contains_z3` (Z/3 in the stems ≡ 3 mod 4 not ≡ 7 mod 8) and `toda_1960_alpha_contains_z15` (Z/15 in
+  the stems ≡ 7 mod 8); the primes p ≥ 7 are in the statement only.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

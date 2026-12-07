@@ -161,4 +161,24 @@ theorem mahowald_image_of_j_nonvanishing (n i : ℤ) (h : (n % 8 = 3 ∨ n % 8 =
   sorry
 -- ATLAS-STUB-END: mahowald_image_of_j_nonvanishing
 
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_contains_z15  sha256:719f2567543453ab
+/-- Atlas family `toda_1960_alpha_contains_z15`: $\mathbb{Z}/15$ in $\pi_{n+k}(S^n)$ for $k\equiv7\bmod8$, $n\geq3$ (Toda's $\alpha_j$ at $p=3$ and $p=5$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/15). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_contains_z15/ -/
+theorem toda_1960_alpha_contains_z15 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 7 ∧ (i - n) % 8 = 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 15 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_contains_z15
+
+-- ATLAS-STUB-BEGIN: toda_1960_alpha_contains_z3  sha256:d5da2ece0c8c25ea
+/-- Atlas family `toda_1960_alpha_contains_z3`: $\mathbb{Z}/3$ in $\pi_{n+k}(S^n)$ for $k\equiv3\bmod4$, $n\geq3$ (Toda's $\alpha_j$ at $p=3$).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/3). See https://spheres.konradvoelkel.com/classical-unstable/f/toda_1960_alpha_contains_z3/ -/
+theorem toda_1960_alpha_contains_z3 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 3 ∧ (i - n) % 4 = 3 ∧ (i - n) % 8 ≠ 7) (h1 : 0 ≤ n) (h2 : 0 ≤ i) [NeZero i.toNat] :
+    ∃ f : ZMod 3 →+ Additive (SpherePi n.toNat i.toNat), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_1960_alpha_contains_z3
+
 end AtlasOfSpheres.ClassicalUnstable
