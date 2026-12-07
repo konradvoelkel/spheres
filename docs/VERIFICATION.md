@@ -3142,3 +3142,22 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-06 | Ravenel2003 | Appendix 3, p. 366 (text layer checked; the page was read for
   `ravenel_three_primary_stems_91_106` on 2026-12-04) | the omitted v1-periodic summand at p = 3 is Z/(3^{m+1}) in stem
   4t − 1 only | same item
+
+## Log, 2026-12-06 (Claude, verifier of the literature campaign: Toda 1965, Section 7; applied 2026-12-07)
+
+Read on the rendered pages by the campaign's verifier (claude-opus), drafted as a proposal, applied on Konrad's word
+(2026-12-07, "Include as suggested").
+
+- 2026-12-06 | Toda1965, journal scan (local copy 1250524559.pdf, sha256 5264a83fc79b) | Theorem 7.1, p. 132 (rendered
+  page, PDF p. 46) | p-primary pi_{2m-1+k}(S^{2m-1}:p) = Z_p for k = 2r(p-1)-1, 1 <= r <= p-1, m >= 2; Z_p for
+  k = 2r(p-1)-2, p > r >= m >= 2; 0 otherwise for k < 2p(p-1)-2; Z_{p^2}/Z_p at k = 2p(p-1)-2, -1 | agrees with the atlas
+  in every cell of the window (see notes); no item (the atlas has these cells from Toda 1962 and Toda 1966)
+- 2026-12-06 | Toda1965 | Theorem 7.2, pp. 133–134 (rendered pages) | p > r >= 2: the p-primary groups for
+  2p(p-1) <= k < 4p(p-1)-5 | agrees with the atlas (p = 3, k = 12–19; p = 5, k = 40–42)
+- 2026-12-06 | Toda1965 | Theorem 7.6 (i)–(iii), pp. 138–139 (rendered pages) | 3-primary groups of S^{2m-1} for
+  20 <= k <= 32 | agrees with `toda_1966_3_primary_stems_20_32` except (m, k) = (3, 30) and (2, 32):
+  `toda_1965_1966_three_primary_stem_30_32`
+- 2026-12-06 | Toda1965 | proof of Theorem 7.6, pp. 140–141 (rendered pages) | "the result pi^5_35 = Z3+Z3 follows";
+  "The result pi^3_35 = Z3 is verified from an exact sequence" (Toda's notation pi^n_i = pi_i(S^n:3)) | same erratum
+- 2026-12-06 | Toda1966 | (11.9), p. 240 (rendered page, 300 dpi) | U_1(m, 2r(p-1)-2) excludes r - m = p^2 - p; the
+  p_*Q^{m+1}(beta_1^r beta_s) clause excludes m = 1, r = 0, s >= 2; the Z_p + Z_p clause needs 1 <= m < p-1 | same erratum
