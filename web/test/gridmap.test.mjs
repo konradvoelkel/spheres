@@ -30,3 +30,8 @@ test("ruler labels thin out when zoomed out", () => {
   assert.equal(rulerStep(70, 0.2, 26), 2);
   assert.equal(rulerStep(70, 0.1, 26), 4);
 });
+
+test("zoomed out, the world starts below and right of rulers that reach over it", () => {
+  assert.equal(clampPan(0, 800, 2000, 0.1, 20), 20);   // 200 px wide: placed after the ruler
+  assert.equal(clampPan(100, 800, 2000, 1, 0), 0);
+});

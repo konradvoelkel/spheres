@@ -10,10 +10,11 @@ export const FAR = 0.5; // below this zoom the cells show marks instead of group
 export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 /** Keep the world in the view: a world smaller than the view sits at its top left edge, a larger one cannot be pulled
- *  away from the edges. `v` the view's size, `w` the world's size at zoom 1. */
-export function clampPan(t, v, w, z) {
+ *  away from the edges. `v` the view's size, `w` the world's size at zoom 1, `off` how far a ruler wider than the
+ *  table's own header reaches over the world (zoomed out), so that the first row and column stay visible. */
+export function clampPan(t, v, w, z, off = 0) {
   const span = w * z;
-  return span <= v ? 0 : clamp(t, v - span, 0);
+  return span + off <= v ? off : clamp(t, v - span, off);
 }
 
 /** The smallest zoom: the whole world fits in the view (never above 1). */
@@ -61,7 +62,11 @@ export function mountMap(wrap, table, cover = null) {
   const hint = el("p", "legend map-hint", coarse
     ? "Drag to move the grid, pinch to zoom; “Whole grid” shows it all."
     : "Drag to move the grid, Ctrl + wheel (or pinch on a trackpad) to zoom, double-click to zoom in; “Whole grid” shows it all. With the grid focused: arrow keys, + and −, 0.");
-  wrap.after(hint);
+  // The caption (what the axes are, the base, the link to the conventions) under the map, not inside the moving world;
+  // the table keeps it for screen readers.
+  const capOut = el("p", "legend map-caption");
+  capOut.setAttribute("aria-hidden", "true");
+  wrap.after(capOut, hint);
 
   // Sizes measured after each render and on resize only: measuring on every pointer or wheel event would force layout.
   let W = 1, H = 1, vw = 1, vh = 1, minZ = 0.05;
@@ -84,18 +89,23 @@ export function mountMap(wrap, table, cover = null) {
     wrap.style.height = want + "px";
     vw = wrap.clientWidth;
     vh = wrap.clientHeight;
-    minZ = Math.min(fitZoom(vw, vh, W, H), 1);
+    minZ = Math.min(fitZoom(vw - 28, vh - 18, W, H), 1);
     corner.textContent = table.tHead?.rows[0]?.cells[0]?.textContent || "";
+    capOut.replaceChildren(...(table.caption ? [...table.caption.cloneNode(true).childNodes] : []));
+    capOut.querySelectorAll("a").forEach((a) => { a.tabIndex = -1; });
     cols.replaceChildren(...colPos.map((c) => { const s = el("span", c.sel ? "selected" : ""); s.textContent = c.t; c.el = s; return s; }));
     rows.replaceChildren(...rowPos.map((r) => { const s = el("span", r.sel ? "selected" : ""); s.textContent = r.t; r.el = s; return s; }));
     rows.hidden = !rowPos.some((r) => r.t);
     drawnZ = null;
   }
 
+  // how far the rulers reach beyond the table's own header row and column at zoom z
+  const offX = (z) => (rows.hidden ? 0 : Math.max(0, 28 - headW * z));
+  const offY = (z) => Math.max(0, 18 - headH * z);
   function apply(now = false) {
     v.z = clamp(v.z, minZ, MAX_Z);
-    v.tx = clampPan(v.tx, vw, W, v.z);
-    v.ty = clampPan(v.ty, vh, H, v.z);
+    v.tx = clampPan(v.tx, vw, W, v.z, offX(v.z));
+    v.ty = clampPan(v.ty, vh, H, v.z, offY(v.z));
     if (now) { cancelAnimationFrame(planned); draw(); } else if (!planned) planned = requestAnimationFrame(draw);
   }
 
@@ -145,7 +155,7 @@ export function mountMap(wrap, table, cover = null) {
     flight = requestAnimationFrame(step);
   }
 
-  const whole = () => ({ z: minZ, tx: 0, ty: 0 });
+  const whole = () => ({ z: minZ, tx: offX(minZ), ty: offY(minZ) });
   // The start: zoom 1 at the bottom left, where the rows and columns begin (rows run top-down from the largest).
   const start = () => ({ z: 1, tx: 0, ty: vh - H });
   function zoomBy(f, px = vw / 2, py = vh / 2) {
@@ -172,8 +182,8 @@ export function mountMap(wrap, table, cover = null) {
     // centred in the free part; a cell wider than it starts right of the row numbers
     const tx = w * z <= fw - rx ? rx + (fw - rx) / 2 - (x + w / 2) * z : rx + 4 - x * z;
     const to = { z, tx, ty: ry + (vh - ry) / 2 - (y + h / 2) * z };
-    to.tx = clampPan(to.tx, vw, W, z);
-    to.ty = clampPan(to.ty, vh, H, z);
+    to.tx = clampPan(to.tx, vw, W, z, offX(z));
+    to.ty = clampPan(to.ty, vh, H, z, offY(z));
     if (smooth) fly(to); else { cancelAnimationFrame(flight); v = to; apply(true); }
   }
 
@@ -243,8 +253,8 @@ export function mountMap(wrap, table, cover = null) {
     const before = { ...v };
     v.tx -= dx;
     v.ty -= dy;
-    v.tx = clampPan(v.tx, vw, W, v.z);
-    v.ty = clampPan(v.ty, vh, H, v.z);
+    v.tx = clampPan(v.tx, vw, W, v.z, offX(v.z));
+    v.ty = clampPan(v.ty, vh, H, v.z, offY(v.z));
     if (v.tx !== before.tx || v.ty !== before.ty) { e.preventDefault(); cancelAnimationFrame(flight); apply(); }
   }, { passive: false });
 
