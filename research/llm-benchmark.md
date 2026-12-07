@@ -9,7 +9,7 @@
 >
 > §6 lists the decisions that are Konrad's. About has a short version under "A benchmark for autoformalization".
 
-This note builds on `research/lean-proof-campaign.md` (the ladder of difficulty), `research/lean-stacks-comparison.md`
+This note builds on `research/archive/lean-proof-campaign.md` (the ladder of difficulty), `research/lean-stacks-comparison.md`
 (what cannot be stated yet) and SPEC §5 (the Lean track) and §13.26 (the cells as data).
 
 ## 1. What exists today
@@ -148,7 +148,7 @@ against each other, and a frontier that is genuinely open.
 
 Running models is not part of this. The atlas offers the target, the checker and the results page; labs, groups and
 individuals run their own models and send the result file; proposed: Konrad pays for no run. A capped run of our own
-(`research/lean-proof-campaign.md` §3 C) would be a separate decision.
+(`research/archive/lean-proof-campaign.md` §3 C) would be a separate decision.
 
 ## 6. Open questions for Konrad
 

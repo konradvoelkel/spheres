@@ -53,8 +53,7 @@ Everything at once, as CI runs it: `./check.sh`.
 | `CONTRIBUTING.md` | How to contribute data or code as a pull request, and the rules for data. |
 | `research/going-public.md` | Pull requests beside the form, the audit before the repository goes public, the checklist. |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
-| `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs, and the decision. |
-| `research/lean-tauceti-comparison.md` | TauCeti for the Lean side: coverage, fit, the experiment, and the decision to depend on it. |
+| `research/archive/` | Notes whose decision is taken (PaperLib and TauCeti for the Lean side, the Lean proof campaign, the data API); the decisions are in `DEVELOPMENT_PLAN.md`. |
 
 ## Contributing
 

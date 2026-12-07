@@ -38,7 +38,7 @@ order of work.
 | 2026-12-06 | Aim for a public repository and a Zenodo DOI per release | Konrad |
 | 2026-12-06 | Lean library and namespace `AtlasOfSpheres` (was `MotivicAtlas`, after the old repository) | Konrad |
 | 2026-12-07 | Lean builds on mathlib and TauCeti; Axiom's formalized Stacks project is not a dependency (`research/lean-stacks-comparison.md`); placeholder-free companions state the motivic values on TauCeti's definitions (SPEC §5.6) | Konrad |
-| 2026-12-07 | Lean proof campaign (`research/lean-proof-campaign.md` §5): no roadmap pull request to TauCeti, no tag watch, no generated proofs, no agent on TauCeti targets, no request for further roadmaps, for now; the pin moves by hand when TauCeti lands Freudenthal or a stem | Konrad |
+| 2026-12-07 | Lean proof campaign (`research/archive/lean-proof-campaign.md` §5): no roadmap pull request to TauCeti, no tag watch, no generated proofs, no agent on TauCeti targets, no request for further roadmaps, for now; the pin moves by hand when TauCeti lands Freudenthal or a stem | Konrad |
 | 2026-12-07 | Pull requests: what a pull request adds is licensed like the form, CC0 1.0 for data, MIT for code (`CONTRIBUTING.md`); a CI guard (`scripts/check_levels.py`) refuses any rise of a verification level in a pull request | Konrad |
 | 2026-12-07 | `v1.0.0` includes the write path; Konrad is the only moderator for now; a separate Anthropic key when the project takes off | Konrad |
 | 2026-12-07 | The site leaves staging now, before the repository is public: `STAGING=0`, `spheres_noindex: false`, robots of every kind allowed (except `/api/`, `/mod/`), `/llms.txt`, the sitemap submitted to Google and Bing; imprint data in the gitignored `site/site.local.env` | Konrad |

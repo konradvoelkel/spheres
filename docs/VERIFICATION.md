@@ -3007,7 +3007,7 @@ of the window ($w=15,16$, stems $14\leq s\leq23$) have no integral source; Guill
 
 Konrad, 2026-12-06: PaperLib need not be run; skim it, reference it, perhaps reuse its definitions. Four `efforts`
 records `paperlib_*` name its declarations at commit `91adefe`, read in a local clone and not built (the comparison is
-`research/lean-paperlib-comparison.md`): the stable homotopy groups of a sequential spectrum and the sphere spectrum
+`research/archive/lean-paperlib-comparison.md`): the stable homotopy groups of a sequential spectrum and the sphere spectrum
 (index offsets checked to give stem $k$), the Hopf isomorphism on $\pi_3$ and $\pi_3(S^2)\cong\mathbb{Z}$, Milnor K, GW,
 W and the level of a field, and the Adams denominator. `Core.lean`'s docstrings point each placeholder at its
 counterpart; no placeholder was replaced and nothing imports PaperLib.

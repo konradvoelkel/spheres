@@ -19,6 +19,8 @@ research/literature/*
 
 # Questions for Konrad: local working document.
 /QUESTIONS-FOR-KONRAD.md
+# Superseded local documents (reviews, packets), filed away 2026-12-07.
+/private/
 # UX reviews with personas (they name real people): local working documents.
 /UX-REVIEW-*.md
 # Local to this machine: paths, and the server notes (patches and go-live steps; they go to the server repo).

@@ -880,7 +880,7 @@ def main(argv: list[str] | None = None) -> int:
         + "\n",
         encoding="utf-8",
     )
-    # The cells as data (/data/, research/data-api.md): every atlas in one file and one file per atlas;
+    # The cells as data (/data/, research/archive/data-api.md): every atlas in one file and one file per atlas;
     # and each page's raw data, /data/<page path>.json (scripts/export_pages.py). Old files go first.
     data_out = args.data_out or args.out.with_name("data")
     data_out.mkdir(parents=True, exist_ok=True)

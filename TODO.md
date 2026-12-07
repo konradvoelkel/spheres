@@ -59,7 +59,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 ### Needs Konrad
 
 - [ ] formal-conjectures (efforts `formal_conjectures_*`): contributing needs a Google CLA signed by Konrad and an issue first. Candidates: a referencing PR for `Millennium/Poincare.lean` (Behrens–Hill–Hopkins–Mahowald 2020, Isaksen–Wang–Xu 2023 as sources of `smooth_known_cases`); a new file for the Barratt–Mahowald exponents of odd spheres; the open stable stems as `@[question value]` items (ask on the #Formal-conjectures Zulip channel first whether they want value questions). Contact for both formal-conjectures and the Tau Ceti homotopy roadmaps: Paul Lezeau. Tau Ceti's roadmap job board could take "Toda's stable stems through 19, cell by cell" with atlas ids as the acceptance list. Details: the formalization register of 2026-12-05 (scratchpad, not in git).
-- [ ] Papers to obtain for the literature campaign: 8 left after Konrad's batches of 2026-12-06 (Oda 1979, Tangora 1970, Smith's series, Oka 1975/1977, Thomas–Zahler 1976, Liulevicius's Memoir, Barratt–Jones–Mahowald 1983, and the lower-priority rest), in `research/literature/for-konrad-pdfs.md` (local), section B; section C maps the received files to campaign ids. No page needs Konrad's eyes: every page called "garbled" has a legible image (Mahowald's Memoir 72 Table 4.2 too; its layout, not the scan, defers lead L087).
+- [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
+  Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's
+  Handbook chapter, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
 - [ ] Isaksen–Wang–Xu's 2023 table against the 2020 survey (decisions 36–37, local sheet): stem 40 (open Dissent entry
   `iwx_stem_40_two_versions`; the 2023 value agrees with Ravenel and Kochman), and stems 84, 86, 87, which the 2023 table
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
@@ -86,7 +88,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   Read the release page itself; on 2026-12-07 it sat behind a bot check, so authorship and the LLM exposition are
   known only second hand. Then move the effort on from `announced`, and look again for a source that derives integral
   characteristic-$p$ values from resolution. None does today, and Bachmann–Hopkins 2026 already remove Hopkins–Morel's $[1/p]$.
-- [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them.
+- [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them. 32 of the 48 local proposals are not (fully) in the atlas (state of 2026-12-07): triage them (duplicates under other ids, a check against the PDF), then one batch for Konrad.
   The author crawl stops (Konrad, 2026-12-06); instead, once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on
   homotopy groups of spheres in the atlases' theories and triage them. Next look: early January 2027.
 - [ ] Étale atlas: model Galois weights over finite fields.
@@ -129,7 +131,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Conditional entries: none yet; add one where a source proves something conditionally.
 - [ ] Errata (SPEC §13.14): the slips of the Bielefeld/NUS web table at $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$ need a reference record for the page first (its year is unknown).
 
-### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `UX-REVIEW-2026-12-0[67].md`)
+### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 
 Display (correctness first):
 - [ ] Rationalized values $K^{(1)}_j\otimes\mathbb{Q}$ over a field (2,017 links from the motivic unstable atlas, and
@@ -202,11 +204,11 @@ Needs Konrad:
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
   produce certificates for them; then a page beside `/lean/`.
 
-- [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/lean-paperlib-comparison.md`):
+- [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/archive/lean-paperlib-comparison.md`):
   mirror its `adamsDenom` to kernel-check `adams_m` for $s=4,\dots,22$ (mathlib only, Apache-2.0 attribution); define
   `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
-- [ ] Lean on TauCeti (SPEC §5.4, `research/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
+- [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
   `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and
   prove the matching cells (about 56 by the comparison).

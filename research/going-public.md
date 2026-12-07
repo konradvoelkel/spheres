@@ -105,6 +105,8 @@ No CLA and no DCO sign-off: both are friction this project does not need.
 | `OUTREACH.md` | `.git/info/exclude` only | no |
 | `UX-REVIEW-*.md` | `.gitignore` | no |
 | `REVIEW-PACKET-*.md` | `.git/info/exclude` only | no |
+| `private/` (the superseded reviews and packets, filed away 2026-12-07) | `.gitignore` | no |
+| `site/site.local.env` (the imprint data) | `.gitignore` | no |
 | `CLAUDE.local.md` | `.gitignore` | no |
 | `research/literature/*` except `README.md`, `seeds.example.yaml` | `.gitignore` with two exceptions | no; only the two exceptions |
 | `site/deploy.local.env`, `.claude/settings.local.json` | `.gitignore` | no |

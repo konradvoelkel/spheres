@@ -10,7 +10,7 @@
 > His instruction was "use TauCeti and ditch the Stacks idea if appropriate". §1 says it is
 > appropriate. §4 lists the decisions that are his.
 
-This note continues `research/lean-tauceti-comparison.md` and `research/lean-proof-campaign.md`.
+This note continues `research/archive/lean-tauceti-comparison.md` and `research/archive/lean-proof-campaign.md`.
 
 ## 1. Stacks: not a dependency now
 

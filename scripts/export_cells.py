@@ -1,4 +1,4 @@
-"""The cells of the atlas as data (research/data-api.md, Konrad 2026-12-07): `/data/cells.json` with every atlas and
+"""The cells of the atlas as data (research/archive/data-api.md, Konrad 2026-12-07): `/data/cells.json` with every atlas and
 `/data/<atlas path>-cells.json` with one, written by build_browser_data.py beside atlas.json and copied into the site
 by web/build.mjs. Schema: schema/cells.schema.json (published as /data/cells.schema.json).
 

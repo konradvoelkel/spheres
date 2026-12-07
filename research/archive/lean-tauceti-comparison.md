@@ -31,7 +31,7 @@ Line numbers refer to the tag. Pinned prefixes:
 - **RM** = `https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/` (roadmaps are
   Markdown; section numbers are given, since lines move)
 
-This note continues `research/lean-paperlib-comparison.md` (2026-12-06). That note found that TauCeti
+This note continues `research/archive/lean-paperlib-comparison.md` (2026-12-06). That note found that TauCeti
 carried most of the classical weight inside PaperLib. It read TauCeti only at its `v4.36.0` tag, which
 lacked the stable stem and the Hopf results. This note reads TauCeti `main` directly.
 

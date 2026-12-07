@@ -41,7 +41,7 @@ completed at `p` is a statement about `TensorProduct ℤ G ℤ_[p]`, a rationali
 Where a placeholder has a real counterpart outside mathlib, its docstring names it. Most are in
 Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
 project's pin until 2026-12-07), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
-`research/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
+`research/archive/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
 cites it, and may mirror a definition here once that definition has been read for fidelity, because
 PaperLib is machine-generated.
 -/

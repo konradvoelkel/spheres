@@ -5,7 +5,7 @@
 > (`TODO.md`, "Lean on TauCeti"). Konrad had asked what it would take to get from today's 30 proved
 > Lean statements to "a bunch of Lean code that proves the statements".
 
-This note continues `research/lean-tauceti-comparison.md` (§3b, §3c, §6). Upstream facts were checked on
+This note continues `research/archive/lean-tauceti-comparison.md` (§3b, §3c, §6). Upstream facts were checked on
 2026-12-07:
 - our pin, TauCeti `main-2026-12-06`;
 - TauCeti `main` at `faebe01`;

@@ -1967,7 +1967,7 @@ const textVars = {
 };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
-// /data/ (research/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
+// /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
 // one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
 for (const f of CELL_FILES) if (!existsSync(join(DATA_DIR, f))) throw new Error(`build/data/${f} is missing: run scripts/build_browser_data.py`);
@@ -2040,7 +2040,7 @@ cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-// /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/data-api.md).
+// /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
 writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 
 > Curated, citable atlases of the homotopy groups of spheres, one per homotopy theory (classical, motivic,

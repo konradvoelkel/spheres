@@ -291,7 +291,7 @@
   tag `main-2026-12-06`; Lean `v4.37.0-rc1` and mathlib follow TauCeti's pin. SPEC §5.4 loosened from "a mathlib
   release tag" to a TauCeti nightly, moved by hand. TauCeti is built from source (its olean fetcher runs unpinned
   remote code); CI caches its build keyed on the manifest and the toolchain. Assessment:
-  `research/lean-tauceti-comparison.md`.
+  `research/archive/lean-tauceti-comparison.md`.
 - `lean/AtlasOfSpheres/TauCeti.lean` (hand-written): `Sphere`, `SpherePi` (base point now TauCeti's north pole),
   `StableStem` as TauCeti's colimit of the $\pi_{k+j+2}(S^{j+2})$, and `stabClassical`, the real stabilization. The
   placeholders `axiom StableStem`, `StableStem.group` and `AtlasMap "stab_classical"` are gone: the 84 classical stable
@@ -311,13 +311,13 @@
   grids at the right edge: cells now print as text, a wide grid is scaled to the paper's width, and a line at the end
   names the page's address, release and commit (SPEC §13.26).
 - Each page's head names the same file, `<link rel="alternate" type="application/json">`, for programs and agents
-  that read the HTML. Konrad decided against an MCP server and an agent write path (`research/data-api.md`).
+  that read the HTML. Konrad decided against an MCP server and an agent write path (`research/archive/data-api.md`).
 
 ## 2026-12-07 — the cells as data: `/data/`
 
 - Konrad: a `/data/` folder with one file of every cell and one per atlas (`/data/cells.json`,
   `/data/motivic-unstable-cells.json`, …), the static answer to "should we serve the data via an API"
-  (`research/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
+  (`research/archive/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
   transport, as the grids show them, with sources and locators, status and verification, localization, and each cell's
   address. 6,058 cells and 13,431 values; 19.9 MB, about 0.65 MB gzipped. Schema `/data/cells.schema.json`
   (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26). Live the same day; the

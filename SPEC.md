@@ -549,7 +549,7 @@ Lean's dependency is **TauCeti** (`github.com/TauCetiProject/TauCeti`, Apache-2.
 its nightly tags `main-YYYY-MM-DD` in `lakefile.toml`; `lean-toolchain` and mathlib follow TauCeti's
 pin (`lake-manifest.json` committed, mathlib `inherited`). Before 2026-12-07 the rule was a mathlib
 release tag; Konrad loosened it to TauCeti nightlies because TauCeti's toolchain tags lag far behind
-its homotopy theory (`research/lean-tauceti-comparison.md`). Nightlies may run on a Lean release
+its homotopy theory (`research/archive/lean-tauceti-comparison.md`). Nightlies may run on a Lean release
 candidate. The tag moves by hand, in a commit of its own, after `lake update` and a full
 `lake build` and audit (§5.3); the TauCeti declarations the adapter uses are listed in
 `AtlasOfSpheres/TauCeti.lean`.
@@ -769,7 +769,7 @@ spheres/                           # repository `spheres` [Q4]
 │   └── e2e/                       # the Playwright smoke
 ├── site/{site.env, build.sh, build-server.sh, quick-check.sh, deploy.sh, deploy-app.sh}   # deploy.local.env gitignored
 ├── docs/VERIFICATION.md           # what was read, per item (§12 [Q2])
-├── research/                      # lean-paperlib-comparison.md; literature/ (README.md tracked, the campaign data local)
+├── research/                      # open notes; archive/ (decided); literature/ (README.md tracked, the campaign data local)
 ├── .claude/{agents, skills}/      # the literature reader and the /literature skill
 └── .github/workflows/ci.yml
 ```
@@ -1623,7 +1623,7 @@ release it is; say per section where the values come from, how far they are chec
   partial (a value with an unknown part, π^s_n.?), open ("?") and with nothing catalogued, per base and level; `app.js`
   shows the line of the base and level the grid shows.
 
-### 13.26 The cells as data (Konrad, 2026-12-07; `research/data-api.md`)
+### 13.26 The cells as data (Konrad, 2026-12-07; `research/archive/data-api.md`)
 
 `atlas.json` holds the items; a cell's value comes only after expansion, rules and transport, so a program reading it
 would have to redo the build. The build publishes that result as static files, the atlas's data API: no service, no
