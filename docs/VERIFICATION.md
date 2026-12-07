@@ -3370,3 +3370,9 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 - 2026-12-07 | Hatcher2002, the literature cache's `refs/hatcher_at.pdf` (sha256 bebb3032bf9021b9) | Corollary 4.9
   (§4.1) | "π_n(S^k) = 0 for n < k" | classical_stable_vanishing (π^s_k = 0 for k < 0, its colimit; UX review
   2026-12-07)
+- 2026-12-07 | WhiteheadJHC1945Stiefel, publisher's scan `new-in-2026-part5/` (sha256 dee5a0ede0ae8dd1); Paechter1956,
+  the literature cache's `library-cuts/paechter-1956-59-parts-I-V.pdf` (sha256 0e9dd7ce8c13a78f) | Whitehead p. 259
+  with footnote ‡ and p. 272 (Theorem 11), 150 dpi; Paechter p. 249, 200 dpi | Whitehead: "(k-1^{k+1}) = 0 if k > 3",
+  citing Pontrjagin (Oslo 1936) and Freudenthal, "I have not seen a proof"; Theorem 11, column m = 1: 0; Paechter,
+  footnote †: J. H. C. Whitehead's p = 2 used "the erroneous announcement by Pontrjagin", table (c) m = 1: Z_2 |
+  pontryagin_pi_5_s_3_zero (third source, widened; resolution by Paechter1956)

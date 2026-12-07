@@ -9,7 +9,10 @@
 - The literature campaign read the 24 papers of Konrad's delivery of 2026-12-07 (Tangora 1970, Shimomura,
   L. Smith I, II, IV and Smith–Zahler, Thomas–Zahler, Iriye 1989, Hilton, Brouwer 1912, Hopf 1926/27, Freudenthal
   1935, Eilenberg 1940, J. H. C. Whitehead, Barratt–Hilton, Steenrod–Whitehead and others); no new value for the
-  grids, the values they state agree with the atlas.
+  grids, the values they state agree with the atlas, except for J. H. C. Whitehead's below.
+- Dissent `pontryagin_pi_5_s_3_zero` now has a third source: J. H. C. Whitehead's paper on Stiefel manifolds
+  (Proc. LMS 1945, `WhiteheadJHC1945Stiefel`) takes $\pi_{n+2}(S^n)=0$ for all $n\geq3$ from Pontrjagin and prints it
+  in Theorem 11; Paechter 1956 (`Paechter1956`) corrects that table. Both read on the page images.
 
 ## 2026-12-07 — UX review, second pass: per-cell Lean proofs, Completeness, Lean targets
 
