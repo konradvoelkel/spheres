@@ -1,0 +1,33 @@
+# Data
+
+Everything on this site is also data, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): plain JSON files, made by the same build as the pages (this build: {{release}}, commit {{commit}}, {{date}}). Scripts, notebooks, language models and other sites may read them; nothing needs a key, and nothing is counted.
+
+## The cells
+
+A cell is one group, such as $\pi_{6,4}(S^{3,2})$ in the motivic unstable atlas. Its values come from the atlas's results only after the families are expanded, the rules applied and values carried along the maps between the atlases; these files hold that result, as the grids show it. One file holds every atlas, and each atlas has a file of its own with the same layout:
+
+{{data_files}}
+
+Each file begins with the release, commit and build date, the format version, the licence and how to cite the atlas, then the list of cells, one per line. For each cell:
+
+- `atlas`, `id` (as in `#cell=` of its address: $\pi_{6,4}(S^{3,2})$ is `3.2_6.4`), the group in TeX, its indices and every coordinate the grids use (stems, weights), and `url`, its address on the site (add `?base=…&level=…` before the `#` for another base or level);
+- `values`: every value known for the cell, as its source states it: the value in TeX and as plain text, the bases it holds over, whether it is integral or localized (completed, with a prime inverted, tensored with $\mathbb{Q}$), its status in the literature and how far the atlas has checked it, the result it comes from (for a value carried along a map, the map rule and the result it was first carried from), what it needs of the base, its techniques and its sources with their locators;
+- `shown`: what the site shows on each level and base: the best value there, in the form the grid writes it (equal summands merged, symbols of other cells replaced by their values), with its localization (where no integral value is known, the grid shows a localized one, such as a 0 that holds only after tensoring with $\mathbb{Q}$), the hypotheses the base does not give, and the other values after it.
+
+A cell that is not in the file has no value in the atlas. The schema: [cells.schema.json](/data/cells.schema.json).
+
+{{data_example}}
+
+## The results and the sources
+
+[atlas.json](/atlas.json) is the atlas as it is written: its entries, families, rules, source tables, map rules, references, notes and open problems, under the ids the cells files use for `origin`, `root` and `sources`. Its schema: [atlas.schema.json](/atlas.schema.json). The Lean targets, with their statements: [/lean/targets.json](/lean/targets.json).
+
+The grid's own data under `/assets/data/` is made for the pages; its names and layout change with every build. Use the files above.
+
+## Versions
+
+The addresses of these files stay; their content changes with each build, which the head of each file names. A field changes its meaning or goes away only with a new `format_version`; new fields may appear without one. Until the first release (see [What's new](/news/)) the atlas is a preview and its addresses may still change. Each release will be archived with a DOI, its files included, so that a citation can name the exact data.
+
+## Citing
+
+Cite the sources a value rests on, with their locators: the files carry them. To cite the atlas itself, see [About](/about/#licences-and-versions); each cell has its own citation in its drawer, under “Cite this cell”.

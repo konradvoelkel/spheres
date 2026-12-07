@@ -1,0 +1,618 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spheres.konradvoelkel.com/data/cells.schema.json",
+  "title": "Atlas of Spheres: cells (format 1)",
+  "description": "The cells of the Atlas of Spheres with their values, as /data/cells.json (every atlas) and /data/<atlas path>-cells.json (one atlas) give them. Written by scripts/export_cells.py from the same build as the site. The items the values rest on (entries, families, tables, rules, map rules, references) are in /atlas.json, under the ids used here. A cell that is not listed has no value in the atlas. Data CC BY 4.0.",
+  "type": "object",
+  "required": [
+    "release",
+    "commit",
+    "built",
+    "format_version",
+    "schema",
+    "title",
+    "license",
+    "citation",
+    "items",
+    "atlases",
+    "counts",
+    "cells"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "release": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The last release tag and the commits since it (v1.0.0, v1.0.0+3); null before the first release."
+    },
+    "commit": {
+      "type": "string",
+      "description": "The commit the build is of, 12 hex digits; +dirty when the data or code had uncommitted changes."
+    },
+    "built": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The commit date (YYYY-MM-DD), not the wall clock."
+    },
+    "format_version": {
+      "const": 1,
+      "description": "Raised when a field changes meaning or goes away; new fields may appear within a version."
+    },
+    "schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "title": {
+      "type": "string"
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "data",
+        "code"
+      ],
+      "properties": {
+        "data": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "description": "How to cite the atlas as a whole (CITATION.cff). Cite the sources of a value as well, with their locators.",
+      "required": [
+        "title",
+        "authors",
+        "url"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "family",
+              "given"
+            ],
+            "properties": {
+              "family": {
+                "type": "string"
+              },
+              "given": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "doi": {
+          "type": "string"
+        }
+      }
+    },
+    "items": {
+      "type": "string",
+      "format": "uri",
+      "description": "The items and references the ids in this file name: /atlas.json."
+    },
+    "atlases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/atlas"
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "cells",
+        "values"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "values": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    }
+  },
+  "$defs": {
+    "index": {
+      "type": "object",
+      "description": "Indices by name, as the atlas's target_keys and source_keys name them.",
+      "additionalProperties": {
+        "type": "integer"
+      }
+    },
+    "atlas": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "url",
+        "file",
+        "bases",
+        "levels",
+        "target_keys",
+        "source_keys"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "May contain TeX between $…$."
+        },
+        "kind": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "file": {
+          "type": "string",
+          "format": "uri",
+          "description": "This atlas's own cells file."
+        },
+        "bases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The bases the atlas shows, the default first; ids of vocabularies.bases in /atlas.json."
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "sheaf",
+              "sections"
+            ]
+          }
+        },
+        "target_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The indices of the sphere (p, q for S^{p,q}); empty for a stable atlas."
+        },
+        "source_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The indices of the group (a, b for π_{a,b})."
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "type": "string",
+          "description": "Id of a reference in /atlas.json."
+        },
+        "locator": {
+          "type": "string",
+          "description": "Where in the work: theorem, table, page, and the version read."
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "proved",
+        "announced",
+        "conditional",
+        "conjecture",
+        "open_unknown"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "citation_checked",
+        "expert_reviewed"
+      ],
+      "description": "The state of the atlas's own check, not of the mathematics (docs/VERIFICATION.md)."
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "atlas",
+        "id",
+        "group",
+        "target",
+        "source",
+        "coords",
+        "url",
+        "values",
+        "shown"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "atlas": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "Unique within its atlas: the target indices, then _ , then the source indices, joined by dots (3.2_6.4 is π_{6,4}(S^{3,2}))."
+        },
+        "group": {
+          "type": "string",
+          "description": "The group in TeX."
+        },
+        "target": {
+          "$ref": "#/$defs/index"
+        },
+        "source": {
+          "$ref": "#/$defs/index"
+        },
+        "coords": {
+          "$ref": "#/$defs/index",
+          "description": "Every coordinate the site uses for the cell (stems, weights, shifts)."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The cell on the site, drawer open, on the atlas's default base and level; ?base=<base>&level=<level> before the # opens another."
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/value"
+          },
+          "description": "Every value known for the cell, as its source states it; several may hold on one base (integral and localized, or from different sources)."
+        },
+        "shown": {
+          "type": "object",
+          "description": "What the site shows, per level and base: the best value there in display form, the others after it.",
+          "propertyNames": {
+            "enum": [
+              "sheaf",
+              "sections"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/shown"
+            }
+          }
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "level",
+        "bases",
+        "tex",
+        "plain",
+        "group_kind",
+        "localization",
+        "status",
+        "verification",
+        "origin",
+        "via",
+        "hypotheses",
+        "zero",
+        "note",
+        "techniques",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "sheaf",
+            "sections"
+          ]
+        },
+        "bases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The bases the value holds over."
+        },
+        "tex": {
+          "type": "string",
+          "description": "The value in TeX, with the atlas's macros (web/katex-macros.json); ? where unknown."
+        },
+        "plain": {
+          "type": "string",
+          "description": "The value as plain text (Z/2 + Z/12)."
+        },
+        "group_kind": {
+          "enum": [
+            "pointed_set",
+            "group",
+            "abelian",
+            null
+          ]
+        },
+        "localization": {
+          "$ref": "#/$defs/localization"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false,
+          "description": "The item the value comes from (id in /atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule that carried it.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "entry",
+                "family",
+                "table",
+                "rule_vanishing",
+                "rule_iso",
+                "rule_sum",
+                "transport"
+              ]
+            },
+            "id": {
+              "type": "string"
+            }
+          }
+        },
+        "via": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "rule_iso: the item whose value the isomorphism carries; transport: the maps it went along, joined by →."
+        },
+        "root": {
+          "type": "string",
+          "description": "transport: the item the value was first carried from."
+        },
+        "chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "transport: the maps, in order."
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "What the value needs of the base (ids of vocabularies.requirements in /atlas.json)."
+        },
+        "zero": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "role"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "primary",
+                  "contributory",
+                  "verification"
+                ]
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "description": "The works the value rests on, with locators: a table cell's own, else its item's, then those of root and via."
+        },
+        "bounds": {
+          "type": "object",
+          "description": "What is known of an open value.",
+          "properties": {
+            "contains": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "surjects_onto": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "shown": {
+      "type": "object",
+      "required": [
+        "value",
+        "tex",
+        "plain",
+        "localization",
+        "status",
+        "verification"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Index into the cell's values."
+        },
+        "tex": {
+          "type": "string",
+          "description": "In display form: equal summands merged, ordered by prime, symbols of other cells replaced by their values."
+        },
+        "plain": {
+          "type": "string"
+        },
+        "localization": {
+          "$ref": "#/$defs/localization",
+          "description": "The shown value's localization (that of values[value]): a rationalized or completed value is not the integral group."
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "derived": {
+          "enum": [
+            "zero",
+            "constant",
+            "evaluation",
+            "formal"
+          ],
+          "description": "A group of sections read off a sheaf value: zero, a constant sheaf, an evaluation on the base, or the formal one."
+        },
+        "printed": {
+          "type": "string",
+          "description": "The value as its source writes it, where the display form differs."
+        },
+        "read": {
+          "type": "array",
+          "description": "Symbols of other cells replaced by their values, with the item each value comes from.",
+          "items": {
+            "type": "object",
+            "required": [
+              "symbol",
+              "value",
+              "item"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "item": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Hypotheses the value needs that this base does not give: it holds only under them."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "description": "Sources of the evaluation on the base."
+        },
+        "others": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/shown"
+          },
+          "description": "The other values known on this base and level, best first (main value only)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "localization": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "null for an integral value; else what the value is of: kind completion (at a prime), inversion (at a prime or the characteristic) or rationalization.",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "completion",
+            "inversion",
+            "rationalization"
+          ]
+        },
+        "at": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

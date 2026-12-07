@@ -5,6 +5,7 @@
 // 50–170 characters, canonicals to non-canonical pages, a sitemap that is not exactly the indexable pages.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
@@ -452,7 +453,7 @@ ${sub}${body}
 </main>
 <footer>
 <a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
-<a href="/atlas.json">atlas.json</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
+<a href="/data/">Data</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}</body>
 </html>
@@ -1240,7 +1241,8 @@ page("/", {
       version: RELEASE || VERSION, ...(VDATE ? { dateModified: VDATE } : {}),
       keywords: ["homotopy groups of spheres", "stable homotopy groups of spheres", "motivic homotopy theory", "A1-homotopy theory",
         "C2-equivariant homotopy theory", "étale homotopy theory", "algebraic topology"],
-      distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` }] },
+      distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` },
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/cells.json` }] },
   ] },
   body: `<h1>${SITE}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
@@ -1640,11 +1642,37 @@ const textVars = {
 };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
+// /data/ (research/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
+// one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
+const DATA_DIR = join(dirname(BUNDLE), "data");
+const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
+for (const f of CELL_FILES) if (!existsSync(join(DATA_DIR, f))) throw new Error(`build/data/${f} is missing: run scripts/build_browser_data.py`);
+const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} kB`);
+const fileRow = (href, what, cells, values, buf) => `<tr><td><a href="${href}"><code>${esc(href.replace("/data/", ""))}</code></a></td><td>${what}</td><td>${cells}</td><td>${values}</td>` +
+  `<td>${sizeText(buf.length)}, ${sizeText(gzipSync(buf).length)} gzipped</td></tr>`;
+textVars.data_files = { html: `<div class="tablewrap"><table class="data-files"><thead><tr><th scope="col">File in <code>/data/</code></th><th scope="col">Atlas</th><th scope="col">Cells</th><th scope="col">Values</th><th scope="col">Size</th></tr></thead><tbody>` +
+  CELL_FILES.map((f) => {
+    const buf = readFileSync(join(DATA_DIR, f));
+    const d = JSON.parse(buf.toString("utf8"));
+    const what = f === "cells.json" ? "all" : inline(d.atlases[0].label, f);
+    return fileRow(`/data/${f}`, what, d.counts.cells, d.counts.values, buf);
+  }).join("") + `</tbody></table></div>` };
+textVars.data_example = { html: `<pre><code>${esc(`import json, urllib.request
+
+url = "${ORIGIN}/data/classical-unstable-cells.json"
+cells = json.load(urllib.request.urlopen(url))["cells"]
+# pi_{n+k}(S^n) for k = 3, as the site shows it on the integral base
+for c in cells:
+    if c["coords"]["k"] == 3:
+        v = c["shown"]["sections"].get("integral")
+        if v:
+            print(c["group"], v["plain"], v["status"], c["url"])`)}</code></pre>` };
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
 // their own; they do not nest.
 const writeOnly = (src) => src.replace(/\{\{([#^])write\}\}([\s\S]*?)\{\{\/write\}\}/g, (_m, k, text) => ((k === "#") === WRITE ? text : ""));
-for (const [slug, title, desc] of [["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
+for (const [slug, title, desc] of [["data", "Data", "The Atlas of Spheres as data, CC BY 4.0: every cell with its values, sources and status as JSON, one file per atlas and one with all, and the results they rest on."],
+  ["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
   ["news", "What's new", "What changed in each release of the Atlas of Spheres; the first, the initial release, is still to come."],
   ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
@@ -1681,6 +1709,9 @@ cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
 // from the live site (site/build-server.sh).
 if (existsSync(join(dirname(BUNDLE), "lean-audit.json"))) cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
+mkdirSync(join(OUT, "data"), { recursive: true });
+for (const f of CELL_FILES) cpSync(join(DATA_DIR, f), join(OUT, "data", f));
+cpSync(join(ROOT, "schema/cells.schema.json"), join(OUT, "data/cells.schema.json"));
 // The write path's endpoints and the moderation are no pages for search engines.
 writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" : `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).

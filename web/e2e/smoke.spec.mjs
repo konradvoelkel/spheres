@@ -745,5 +745,13 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   const footer = await page.locator("footer").textContent();
   expect(footer).toContain(`commit ${data.commit}`);
   if (data.built) expect(footer).toContain(`(${data.built})`);
+  // /data/ (research/data-api.md): the cells of the same build, one file for all atlases and one per atlas
+  await expect(page.locator('footer a[href="/data/"]')).toHaveText("Data");
+  const cells = await (await request.get("/data/cells.json")).json();
+  expect(cells.commit).toBe(data.commit);
+  expect(cells.format_version).toBe(1);
+  const one = await (await request.get("/data/classical-stable-cells.json")).json();
+  expect(one.cells.find((c) => c.id === "_.3").shown.sections.integral.plain).toBe("Z/24");
+  expect((await request.get("/data/cells.schema.json")).ok()).toBe(true);
   expect(w.errors).toEqual([]);
 });

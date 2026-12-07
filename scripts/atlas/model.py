@@ -248,6 +248,10 @@ class Candidate:
         for k in ("bounds", "citations"):
             if d.get(k) is None:
                 d.pop(k, None)
+        # a transported value names the item it was first carried from and the maps it went along
+        # (the cells export, scripts/export_cells.py)
+        if self.root:
+            d["root"], d["chain"] = self.root, list(self.chain)
         return d
 
 

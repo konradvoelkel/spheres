@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — the cells as data: `/data/`
+
+- Konrad: a `/data/` folder with one file of every cell and one per atlas (`/data/cells.json`,
+  `/data/motivic-unstable-cells.json`, …), the static answer to "should we serve the data via an API"
+  (`research/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
+  transport, as the grids show them, with sources and locators, status and verification, localization, and each cell's
+  address. 6,058 cells and 13,431 values; 17.6 MB, about 0.6 MB gzipped. Schema `/data/cells.schema.json`
+  (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26).
+
 ## 2026-12-07 — sixteen papers from the literature campaign's verifier
 
 Konrad: "Include as suggested". One commit per paper, each read on the rendered pages, logged in `docs/VERIFICATION.md`:

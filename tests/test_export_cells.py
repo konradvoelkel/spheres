@@ -1,0 +1,189 @@
+"""The cells as data (/data/, research/data-api.md, Konrad 2026-12-07): /data/cells.json with every atlas and
+/data/<atlas path>-cells.json per atlas, written by build_browser_data.py (scripts/export_cells.py), valid against
+schema/cells.schema.json, and holding the values the site shows."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+from conftest import ATLAS, ROOT, SCHEMA, minimal
+from jsonschema import Draft202012Validator
+
+CELLS_SCHEMA = ROOT / "schema" / "cells.schema.json"
+
+
+def validator() -> Draft202012Validator:
+    schema = json.loads(CELLS_SCHEMA.read_text(encoding="utf-8"))
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
+def test_files_per_atlas_and_one_for_all(tmp_path: Path) -> None:
+    import build_browser_data as B
+
+    src = tmp_path / "atlas.yaml"
+    src.write_text(json.dumps(minimal(), ensure_ascii=False), encoding="utf-8")
+    assert B.main([str(src), str(tmp_path / "atlas-bundle.json")]) == 0
+    data = tmp_path / "data"
+    names = sorted(p.name for p in data.iterdir())
+    paths = [a["path"] for a in minimal()["atlases"]]
+    assert names == sorted(["cells.json", *(f"{p}-cells.json" for p in paths)])
+    v = validator()
+    docs = {
+        n: json.loads((data / n).read_text(encoding="utf-8")) for n in names
+    }
+    for n, d in docs.items():
+        assert list(v.iter_errors(d)) == [], n
+        assert list(d)[:4] == ["release", "commit", "built", "format_version"]
+        assert d["counts"] == {
+            "cells": len(d["cells"]),
+            "values": sum(len(c["values"]) for c in d["cells"]),
+        }
+    every = docs["cells.json"]
+    assert every["cells"], "the fixture has values"
+    # each atlas's file is the big file restricted to it, with the same head
+    for a in every["atlases"]:
+        one = docs[a["file"].rsplit("/", 1)[1]]
+        assert [x["id"] for x in one["atlases"]] == [a["id"]]
+        assert one["cells"] == [
+            c for c in every["cells"] if c["atlas"] == a["id"]
+        ]
+        assert {k: one[k] for k in ("release", "commit", "built")} == {
+            k: every[k] for k in ("release", "commit", "built")
+        }
+    ids = [(c["atlas"], c["id"]) for c in every["cells"]]
+    assert len(ids) == len(set(ids))
+    plain = json.loads((tmp_path / "atlas.json").read_text(encoding="utf-8"))
+    refs = {r["id"] for r in plain["references"]}
+    for c in every["cells"]:
+        assert c["url"].endswith(f"#cell={c['id']}")
+        for val in c["values"]:
+            assert {s["ref"] for s in val["sources"]} <= refs
+        for per in c["shown"].values():
+            for s in per.values():
+                assert (
+                    s["localization"] == c["values"][s["value"]]["localization"]
+                )
+    # a rebuild leaves no file of an atlas that is gone
+    (data / "gone-cells.json").write_text("{}", encoding="utf-8")
+    assert B.main([str(src), str(tmp_path / "atlas-bundle.json")]) == 0
+    assert not (data / "gone-cells.json").exists()
+
+
+def test_sources_of_a_value() -> None:
+    from export_cells import sources
+
+    items: dict[str, dict[str, Any]] = {
+        "tab": {"citations": [{"ref": "T", "locator": "Table 1"}]},
+        "map_rule": {"citations": [{"ref": "M", "locator": "Thm 2"}]},
+        "root": {
+            "citations": [
+                {"ref": "R", "locator": "Thm 3"},
+                {"ref": "M", "locator": "Thm 2"},
+            ]
+        },
+    }
+    # a table cell's own sources replace the table's
+    own = {
+        "origin_id": "tab",
+        "citations": [{"ref": "O", "locator": "p. 4", "role": "original"}],
+    }
+    assert sources(own, items) == [{"ref": "O", "locator": "p. 4"}]
+    # a transported value: the map rule's, then the root's, each pair once
+    moved = {"origin_id": "map_rule", "root": "root", "via": "a_map → b_map"}
+    assert sources(moved, items) == [
+        {"ref": "M", "locator": "Thm 2"},
+        {"ref": "R", "locator": "Thm 3"},
+    ]
+    # an isomorphism rule names the item it carries the value from
+    iso = {"origin_id": "tab", "via": "root"}
+    assert [s["ref"] for s in sources(iso, items)] == ["T", "R", "M"]
+
+
+def test_cell_id_as_in_the_address() -> None:
+    from export_cells import cell_id, page_path
+
+    mot = {
+        "target_keys": ["p", "q"],
+        "source_keys": ["a", "b"],
+        "path": "motivic-unstable",
+        "paged": True,
+    }
+    assert cell_id(mot, {"p": 3, "q": 2}, {"a": 6, "b": 4}) == "3.2_6.4"
+    assert page_path(mot, "3-2") == "/motivic-unstable/s/3-2/"
+    st = {
+        "target_keys": [],
+        "source_keys": ["k"],
+        "path": "classical-stable",
+        "paged": False,
+    }
+    assert cell_id(st, {}, {"k": -1}) == "_.-1"
+    assert page_path(st, "") == "/classical-stable/"
+
+
+@pytest.fixture(scope="module")
+def real() -> dict[str, Any]:
+    """The cells of the real atlas (one build, about half a minute)."""
+    import build_browser_data as B
+    import export_cells
+    from validate_atlas import validate
+
+    _, _, plain = validate(ATLAS, SCHEMA)
+    assert isinstance(plain, dict)
+    bundle = B.build(plain, None)
+    docs = export_cells.documents(
+        bundle, plain, B.dataset_header(bundle["version"])
+    )
+    head, cells = docs["cells.json"]
+    return {**head, "cells": cells}
+
+
+def cell(doc: dict[str, Any], atlas: str, cid: str) -> dict[str, Any]:
+    return next(
+        c for c in doc["cells"] if c["atlas"] == atlas and c["id"] == cid
+    )
+
+
+def test_real_cells_hold_what_the_site_shows(real: dict[str, Any]) -> None:
+    assert list(validator().iter_errors(real)) == []
+    assert len(real["atlases"]) == 8
+    # pi_3^s = Z/24
+    s3 = cell(real, "classical_stable", "_.3")
+    assert s3["shown"]["sections"]["integral"]["plain"] == "Z/24"
+    # pi_6(S^3) = Z/12
+    assert (
+        cell(real, "classical_unstable", "3_6")["shown"]["sections"][
+            "integral"
+        ]["plain"]
+        == "Z/12"
+    )
+    # pi_{6,4}(S^{3,2}): Z/12 over C; the 3-primary Z/3 on a perfect field only with char != 2 and k nonreal
+    m = cell(real, "motivic_unstable", "3.2_6.4")
+    assert m["group"] == "\\pi_{6,4}(S^{3,2})"
+    assert (
+        m["url"]
+        == "https://spheres.konradvoelkel.com/motivic-unstable/s/3-2/#cell=3.2_6.4"
+    )
+    c = m["shown"]["sections"]["C"]
+    assert (c["plain"], c["localization"]) == ("Z/12", None)
+    z3 = next(
+        o
+        for o in m["shown"]["sheaf"]["perfect_field"]["others"]
+        if o["plain"] == "Z/3"
+    )
+    assert z3["requires"] == ["char_ne_2", "nonreal"]
+    assert z3["localization"]["kind"] == "completion"
+    assert (
+        m["values"][z3["value"]]["sources"][0]["ref"] == "AsokFaselHopkins2025"
+    )
+    # a transported value names the item it came from and the maps it went along
+    moved = [
+        v
+        for c in real["cells"]
+        for v in c["values"]
+        if v["origin"]["kind"] == "transport"
+    ]
+    assert moved and all(v["root"] and v["chain"] for v in moved)

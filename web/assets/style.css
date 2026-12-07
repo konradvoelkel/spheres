@@ -338,6 +338,7 @@ nav.lcars .lc-toggle { display: none; }
 #drawer ul.links ul { padding-left: 1rem; margin: 0.15rem 0 0.3rem; }
 #drawer ul.links ul li { margin-bottom: 0.15rem; }
 details.sphere-pick thead th:first-child { white-space: nowrap; }
+table.data-files th:nth-child(n+3), table.data-files td:nth-child(n+3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 40rem) { .legend > span.lg { white-space: normal; } }
 
 /* The subnavigation of /open/, /lean/, /notes/ and /dissent/ (Konrad, 2026-12-06; SPEC §13.22): the console's buttons as

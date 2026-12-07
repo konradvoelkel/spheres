@@ -158,6 +158,10 @@ Needs Konrad:
 
 ### Code
 
+- [ ] `/data/` (SPEC §13.26, `research/data-api.md`): server repo, role `spheres`: `Access-Control-Allow-Origin: *`
+  on GET of `/data/*.json`, `/atlas.json`, `/atlas.schema.json` and `/lean/*.json`, so pages on other sites
+  (notebooks, other atlases) can read them. Konrad: whether a local MCP server over `/data/cells.json` is wanted before
+  M14 (a stdio package; no remote MCP, no dynamic API).
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
@@ -186,7 +190,7 @@ Needs Konrad:
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
   of vX.Y.Z, commit …"; canonicals to the original), one A4 PDF per page and each atlas grid as a PDF on a page size
   computed from the grid (Playwright, locally like the preview images; attached to the release, not committed); all of
-  it in the Zenodo record beside `atlas.json`. A page "Keep a copy" (linked from About and the footer): unzip and
+  it in the Zenodo record beside `atlas.json` and the `/data/` files. A page "Keep a copy" (linked from About and the footer): unzip and
   serve, or clone, `uv sync`, build and run `service.dev` as an editable edition. Needs the page weight first: the
   built site is 419 MB, each atlas page inlines its whole prerendered grid (start page 20 MB HTML, about 0.5 MB
   gzipped); share the grid data between pages or load it per base and level.

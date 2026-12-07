@@ -591,6 +591,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/about/`, `/impressum/`, `/privacy/` | as in the sibling sites [Q4]; text in `web/content/*.md` |
 | `/contribute/`, `/submissions/`, `/votes/…` | the write path (§14.4); without it (`SPHERES_WRITE=0`) a line that it opens soon |
 | `/atlas.json`, `/atlas.schema.json` | the data with its release, commit and build date (§13.25), and the schema, for reuse |
+| `/data/`, `/data/cells.json`, `/data/<atlas-path>-cells.json`, `/data/cells.schema.json` | the cells with their values as data (§13.26), and a page that explains the files |
 
 ### 6.3 Grid explorer
 
@@ -1526,6 +1527,32 @@ release it is; say per section where the values come from, how far they are chec
   cells in the range the grid shows first, those with a value (and how many of them are zero by a vanishing range),
   partial (a value with an unknown part, π^s_n.?), open ("?") and with nothing catalogued, per base and level; `app.js`
   shows the line of the base and level the grid shows.
+
+### 13.26 The cells as data (Konrad, 2026-12-07; `research/data-api.md`)
+
+`atlas.json` holds the items; a cell's value comes only after expansion, rules and transport, so a program reading it
+would have to redo the build. The build publishes that result as static files, the atlas's data API: no service, no
+key, nothing counted.
+
+- **Files** (`scripts/export_cells.py`, called by `build_browser_data.py`, written to `build/data/`, copied by
+  `web/build.mjs`): `/data/cells.json` with every atlas and `/data/<atlas-path>-cells.json` per atlas, the same head
+  and layout, the per-atlas file the big one restricted to its atlas. Schema `schema/cells.schema.json`, published as
+  `/data/cells.schema.json`.
+- **Head**: `release`, `commit`, `built` as in `atlas.json`, then `format_version` (1; raised only when a field
+  changes meaning or goes away), licence, the atlas's citation, the URL of `atlas.json`, the atlases (bases with the
+  default first, levels, index names, their file) and counts. Then the cells, one per line.
+- **Cell**: `atlas`, `id` (as in `#cell=`), the group in TeX, indices and coordinates, `url` (default base and level;
+  `?base=…&level=…` before the `#` for others); `values`, every candidate as its source states it (bases, TeX and plain
+  value, localization, status, verification, origin item, `via`, for a transport `root` and `chain`, hypotheses,
+  techniques, `sources` with locators: a table cell's own, else its item's, then root's and via's); `shown`, per level
+  and base what the grid shows (`with_others`: display form, `localization` of the shown value, `requires`, `read`,
+  `printed`, the others best first). A cell without a value is left out.
+- **Page** `/data/` (`web/content/data.md`): the files with counts and sizes, what a cell holds, a Python example,
+  versions, citing; the footer links it as "Data", About names it, and the home page's schema.org Dataset lists
+  `cells.json` as a second distribution. The grid modules under `/assets/data/` stay internal.
+- **Checks**: `tests/test_export_cells.py` (files, schema, split, sources, the real values π₃ˢ = ℤ/24,
+  π₆(S³) = ℤ/12, π₆,₄(S³,²) over ℂ and its 3-primary part); Playwright "citing" reads `/data/cells.json` and a per-atlas
+  file from the built site.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
