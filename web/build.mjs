@@ -306,6 +306,8 @@ const PREVIEW_SRC = dataModule("preview", { html: PH, atlases: previews });
 // The cells with a row on /open/ (open or conjectured over some base): their drawer links to it, #cell-<atlas>-<id>.
 const OPEN_IDS = new Set(B.open_cells.map((c) => `${c.atlas}#${cellId(c.target, c.source, atlases[c.atlas])}`));
 const openAnchor = (aid, id) => `cell-${aid}-${id}`;
+// The open cells of one atlas have a page of their own (2026-12-07: all of them on /open/ passed the 2 MB a page may have).
+const openPath = (aid) => `/open${atlasPath(aid)}`;
 
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
@@ -1019,7 +1021,7 @@ function explorerBody(a, pg, isIndex, home = false) {
   const isStart = (c) => (a.target_keys.length ? a.source_keys.every((k, j) => c.s[k] === c.t[a.target_keys[j]]) : Object.values(c.s).every((x) => x === 0));
   const tkey = (c) => a.target_keys.map((k) => c.t[k]);
   const start = cells.filter(isStart).sort((x, y) => { const [p, q] = [tkey(x), tkey(y)]; const j = p.findIndex((v, i) => v !== q[i]); return j < 0 ? 0 : p[j] - q[j]; })[0]?.id ?? null;
-  const D = { atlas: a.id, html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges, start,
+  const D = { atlas: a.id, openPath: openPath(a.id), html: H, cells, items: allItems, bases: a.bases, levels: a.levels, modes: a.modes, ranges, start,
     modeLabels: a.mode_labels, techniques: Object.keys(techniques), why: W, req: REQ,
     baseLabels: Object.fromEntries(a.bases.map((b) => [b, plainLabel(bases[b].label)])),
     // the coefficients view (SPEC §13.15): the primes offered, and the characteristic each base fixes ([exact, at least])
@@ -1817,9 +1819,25 @@ ${PROBLEMS.length ? `<h2 id="problems">Problems and their history</h2><p>Problem
     `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
     `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
 <h2 id="conjectures">Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
-<h2 id="open-cells">Open cells by atlas</h2><p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>${openAtlases.map((aid) => [aid, openByAtlas[aid]]).map(([aid, cs]) => `<h3 id="open-${aid}">${inline(atlases[aid].label, aid)}</h3><div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span></th><th scope="col">Bases</th><th scope="col">Status</th><th scope="col">What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
-    `<tr${openRowId(aid, c)}><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${openGuess(c)}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`).join("")}`,
+<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, each cell with its wild guess and what the other atlases say about it.</p>
+<ul>${openAtlases.map((aid) => `<li id="open-${aid}"><a href="${openPath(aid)}">${inline(atlases[aid].label, aid)}</a> <span class="legend">${plural(openByAtlas[aid].length, "open cell")}</span></li>`).join("")}</ul>`,
 });
+// The pages of open cells: a row to the other atlases' pages and back to /open/.
+const OPEN_ATLAS_SUB = subnav("Open cells by atlas", [["Open", [["/open/", "Problems", "and conjectures"]]],
+  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [openPath(aid), fam, kind, familyOf(aid)]; })]]);
+const GUESS_INTRO = `<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>`;
+for (const aid of openAtlases) {
+  const cs = openByAtlas[aid];
+  page(openPath(aid), {
+    title: `Open cells: ${atlasHead(aid)}`,
+    description: `The ${plural(cs.length, "cell")} of the ${atlasWords(aid)} atlas that the literature does not determine, each with its bounds, a wild guess and what the other atlases say.`,
+    sub: OPEN_ATLAS_SUB,
+    ld: breadcrumbs([["Open problems", "/open/"], [atlasHead(aid), null]]),
+    body: `<h1 id="open-${aid}">Open cells: ${inline(atlases[aid].label, aid)}</h1><p class="lede">The ${plural(cs.length, "cell")} of this atlas that the atlas does not determine, with the constraints coming from the other atlases through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>
+${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span></th><th scope="col">Bases</th><th scope="col">Status</th><th scope="col">What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
+    `<tr${openRowId(aid, c)}><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${openGuess(c)}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`,
+  });
+}
 
 // ---------- lean ----------
 // Everything here comes from build/lean.json, computed by the code that writes the stubs (lean_report.py).

@@ -77,9 +77,9 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(guess.locator(".open-guess .guess-val")).toContainText("Z/2");
   await expect(guess).toContainText("⚂");
   await expect(guess).toContainText("not mathematics: as if suspension (stabilization) were an isomorphism here");
-  // ... and links to its own row on /open/ (Konrad, 2026-12-07)
+  // ... and links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07)
   const openLink = drawer.locator("dt", { hasText: /^Open problems$/ }).locator("xpath=following-sibling::dd[1]//a");
-  await expect(openLink).toHaveAttribute("href", "/open/#cell-classical_unstable-2_30");
+  await expect(openLink).toHaveAttribute("href", "/open/classical-unstable/#cell-classical_unstable-2_30");
   // a cell with a known value has none
   await drawer.locator("[data-close]").click();
   // far from the cell opened before: focus brings it into view on the map, as Tab would
@@ -88,8 +88,8 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(drawer.locator("dt", { hasText: /^Value$/ })).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
   await expect(drawer.locator("dt", { hasText: /^Open problems$/ })).toHaveCount(0);
-  // the row on /open/ exists, once, and is the target
-  await page.goto("/open/#cell-classical_unstable-2_30");
+  // the row exists, once, and is the target
+  await page.goto("/open/classical-unstable/#cell-classical_unstable-2_30");
   const openRow = page.locator('tr[id="cell-classical_unstable-2_30"]');
   await expect(openRow).toHaveCount(1);
   await expect(openRow).toBeInViewport();
@@ -765,17 +765,21 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   await start.getByRole("link", { name: /Stem 1/ }).click();
   await expect(page).toHaveURL(/#stem_1_spin$/);
   await expect(page.locator("h3#stem_1_spin")).toBeInViewport();
-  // /open/: every open cell without a value has its wild guess beside it, marked as such; a conjecture has none
+  // /open/ lists one page of open cells per atlas; on each, every open cell without a value has its wild guess beside
+  // it, marked as such; a conjecture has none
   await page.goto("/open/");
+  await expect(page.locator('#open-cells + p + ul a[href="/open/motivic-unstable/"]')).toHaveCount(1);
+  await page.goto("/open/classical-unstable/");
   const guesses = page.locator("table.open-cells .open-guess");
   expect(await guesses.count()).toBeGreaterThan(100);
   await expect(guesses.first()).toContainText("⚂");
   await expect(guesses.first()).toContainText("wild guess, not mathematics:");
   await expect(page.locator("table.open-cells tr:has(.badge.conjecture) .open-guess")).toHaveCount(0);
+  await page.goto("/open/motivic-unstable/");
   // Konrad's first example, π_{2,2}(S^{3,2}) over Spec ℤ (guessed 0), was proved 0 on 2026-12-06 and left the list;
   // the degree beside it, π_{3,2}(S^{3,2}) over Spec ℤ, is still open and guessed from the stable stem
-  await expect(page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
-  const row = page.locator('#open-motivic_unstable ~ .tablewrap tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
+  await expect(page.locator('table.open-cells tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_2.2"])')).toHaveCount(0);
+  const row = page.locator('table.open-cells tr:has(a[href="/motivic-unstable/s/3-2/#cell=3.2_3.2"])').filter({ has: page.locator(".open-guess") });
   // (π^s_0, not π^s_0.?, since a complete value ranks before one with an unknown part, 2026-12-06; shown as its group ℤ,
   // read from the classical stable atlas, SPEC §13.24)
   // (plain HTML in KaTeX's fonts since M10: the blackboard Z, then the die)

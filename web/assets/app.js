@@ -642,10 +642,10 @@ function initGrid(D, P) {
       wg.append(gv, " ", el("span", "legend", `not mathematics: ${D.why[gu[1]]}`));
       row("Wild guess", wg);
     }
-    // An open cell links to its own row on /open/ (Konrad, 2026-12-07), where its guess and the other atlases stand too.
+    // An open cell links to its own row among its atlas's open cells, /open/<atlas>/ (Konrad, 2026-12-07), where its guess and the other atlases stand too.
     if (c.op) {
       const a = el("a", null, "this cell among the open cells →");
-      a.href = `/open/#cell-${D.atlas}-${c.id}`;
+      a.href = `${D.openPath}#cell-${D.atlas}-${c.id}`;
       row("Open problems", a);
     }
     body.append(dl);

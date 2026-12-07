@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Open cells on a page per atlas; every card of /lean/ a link
+
+- `/open/` keeps the problems of the field and the conjectures and lists the open cells by atlas; each atlas's open
+  cells, with their bounds, wild guesses and what the other atlases say, are on `/open/<atlas>/` (the one page had
+  passed the 2 MB a page may have with the new first-stem and Toda families). A cell's drawer links its row there.
+- Every card at the top of `/lean/` is a link (Konrad): the proved statements to the new list "Proved in Lean" (also
+  `/lean-proved.json`), the formalized ones to the statements by atlas, the placeholders and what is not formalized
+  to their sections.
+- The publisher fetches tags with the branch, so that the server's build names its release (v0.2.0 went live as
+  "v0.1.0+115").
+
 ## 2026-12-07 — A page per classical sphere and per stable stem (SEO audit, item 5)
 
 - No address stated a single classical group: the values lived only in the grid, behind `#cell=`. Now
