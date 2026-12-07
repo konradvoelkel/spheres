@@ -50,9 +50,17 @@ Everything at once, as CI runs it: `./check.sh`.
 | `TODO.md` | Open tasks only. |
 | `docs/VERIFICATION.md` | How an item becomes `citation_checked`, and the log of what was read. |
 | `SECURITY.md` | What the site exposes; how to report a problem. |
+| `CONTRIBUTING.md` | How to contribute data or code as a pull request, and the rules for data. |
+| `research/going-public.md` | Pull requests beside the form, the audit before the repository goes public, the checklist. |
 | `research/literature/README.md` | Runbook of the literature campaign (`scripts/lit.py`). |
 | `research/lean-paperlib-comparison.md` | PaperLib for the Lean side: what it offers and costs, and the decision. |
 | `research/lean-tauceti-comparison.md` | TauCeti for the Lean side: coverage, fit, the experiment, and the decision to depend on it. |
+
+## Contributing
+
+Corrections, sources and values are welcome. The site's "Add information" form needs only a reference and a few
+words (until it opens, the contact address in the Impressum); `CONTRIBUTING.md` has the rules for pull requests,
+for data and for code. Security problems: `SECURITY.md`.
 
 ## Licences
 

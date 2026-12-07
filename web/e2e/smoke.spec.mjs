@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const OWN = (u, base) => new URL(u).host === new URL(base).host;
 
@@ -806,4 +808,62 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   await expect(page.locator('head link[rel="alternate"][type="application/json"]')).toHaveCount(0);
   await expect(page.locator(".downloads button[data-print]")).toBeVisible();
   expect(w.errors).toEqual([]);
+});
+
+// ---------- the pull-request path (research/going-public.md): only once the repository is public ----------
+// The built dist/ has PUBLIC_REPO empty (site/site.env, while the repository is private): no page links it.
+const REPO_URL = "https://github.com/konradvoelkel/spheres";
+
+test("pull requests: with PUBLIC_REPO empty no page links the repository, and /contribute/ offers no pull request", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/contribute/");
+  await expect(page.locator("h1")).toHaveText("Add information");
+  await expect(page.locator("#pull-request")).toHaveCount(0);
+  await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
+  await page.goto("/about/");
+  await expect(page.locator("main")).not.toContainText("pull request");
+  await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
+  if (!LIVE) {
+    const linking = readdirSync("dist", { recursive: true }).filter((f) => f.endsWith(".html"))
+      .filter((f) => readFileSync(join("dist", f), "utf8").includes("github.com/konradvoelkel/spheres"));
+    expect(linking).toEqual([]);
+  }
+  expect(w.errors).toEqual([]);
+});
+
+test.describe("pull requests, once the repository is public", () => {
+  // A second tree from the same bundle, built as the server's tree is today (write path off) with PUBLIC_REPO set;
+  // its pages are served in place of dist/'s.
+  const OUT = "build/e2e-public-repo";
+  test.describe.configure({ mode: "serial" });
+  test.skip(LIVE, "builds a tree locally");
+  test.beforeAll(async ({}, testInfo) => {
+    testInfo.setTimeout(180_000);
+    const envFile = "build/e2e-public-repo.env";
+    writeFileSync(envFile, readFileSync("site/site.env", "utf8").replace(/^PUBLIC_REPO=.*$/m, `PUBLIC_REPO=${REPO_URL}`));
+    execFileSync("node", ["web/build.mjs", "--env", envFile, "--out", OUT], { env: { ...process.env, SPHERES_WRITE: "0" }, stdio: "ignore" });
+  });
+  const serve = (page, path) => page.route((u) => u.pathname === path, (route) =>
+    route.fulfill({ contentType: "text/html; charset=utf-8", body: readFileSync(join(OUT, path, "index.html"), "utf8") }));
+
+  test("/contribute/ and the about page offer pull requests beside the form, with the rules and CONTRIBUTING.md", async ({ page, baseURL }) => {
+    const w = watch(page, baseURL);
+    await serve(page, "/contribute/");
+    await serve(page, "/about/");
+    await page.goto("/contribute/");
+    await expect(page.locator('nav[aria-label="Main"] a[href="/contribute/"]')).toHaveText("Contribute");   // in the menu with the write path off
+    await expect(page.locator("main")).toContainText("Suggestions and expert votes open soon");
+    const pr = page.locator("#pull-request");
+    await expect(pr.locator("h2")).toHaveText("As a pull request");
+    await expect(pr.locator(`a[href="${REPO_URL}"]`)).toHaveText("github.com/konradvoelkel/spheres");
+    await expect(pr.locator(`a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toHaveText("CONTRIBUTING.md");
+    await expect(pr).toContainText("a source with its locator");
+    await expect(pr).toContainText("unverified until a maintainer has read the cited statement");
+    await expect(pr).toContainText("CC0 1.0");
+    await page.goto("/about/");
+    await expect(page.locator(`#contributing ~ p a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toBeVisible();
+    await expect(page.locator("main")).toContainText("pull request");
+    expect(w.foreign).toEqual([]);
+    expect(w.errors).toEqual([]);
+  });
 });

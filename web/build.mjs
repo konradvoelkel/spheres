@@ -38,6 +38,10 @@ const STAGING = env.STAGING === "1";
 // no vote buttons, no "Add information" links, and the three pages say the write path opens soon.
 if (!["", "0", "1"].includes(process.env.SPHERES_WRITE ?? "")) throw new Error("SPHERES_WRITE must be 0 or 1");
 const WRITE = process.env.SPHERES_WRITE !== "0";
+// The public repository (research/going-public.md): empty while it is private, and then no page links it. Set, the
+// site offers pull requests beside the form: a section on /contribute/ (with the write path off too) and on About.
+const REPO = (env.PUBLIC_REPO ?? "").replace(/\/$/, "");
+if (REPO && !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(REPO)) throw new Error("site.env: PUBLIC_REPO must be empty or https://github.com/<owner>/<repo>");
 const ORIGIN = env.SITE_ORIGIN.replace(/\/$/, "");
 const SITE = "Atlas of Spheres";
 
@@ -370,7 +374,7 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/tools/", "Tools"], ["/techniques/", "Techniques"],
-  ["/tables/", "Tables"], ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/tables/", "Tables"], ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
@@ -1611,7 +1615,14 @@ const lookup = `<script type="application/json" id="lookup">${JSON.stringify({
 const atlasOptions = B.atlases.map((a) => `<option value="${a.id}" data-tk="${a.target_keys.join(",")}" data-sk="${a.source_keys.join(",")}">${esc(plainLabel(a.label))}</option>`).join("");
 const sel = (name, opts, first) => `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
 const SOON = `<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a href="/impressum/">Impressum</a>.</p>`;
-const writePage = (path, o) => page(path, WRITE ? o : { ...o, script: false, body: o.body.slice(0, o.body.indexOf("</h1>") + 5) + "\n" + SOON });
+// `tail` stays with the write path off too (the pull-request path on /contribute/)
+const writePage = (path, o) => page(path, WRITE ? { ...o, body: o.body + (o.tail || "") }
+  : { ...o, script: false, body: o.body.slice(0, o.body.indexOf("</h1>") + 5) + "\n" + SOON + (o.tail || "") });
+// The pull-request path, once the repository is public (PUBLIC_REPO in site.env); the rules are CONTRIBUTING.md's.
+const PULL_REQUEST = !REPO ? "" : `\n<section id="pull-request">
+<h2>As a pull request</h2>
+<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until a maintainer has read the cited statement; the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the MIT licence.</p>
+</section>`;
 writePage("/contribute/", {
   title: "Add information", narrow: true, script: true, noindex: true,
   description: "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
@@ -1649,6 +1660,7 @@ writePage("/contribute/", {
 <p><button type="submit">Submit for moderation</button></p>
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
+  tail: PULL_REQUEST,
 });
 writePage("/submissions/", {
   title: "Submissions", narrow: false, script: true, noindex: true,
@@ -1671,7 +1683,7 @@ for (const [kind, title, other] of [["confirm", "Confirmations", ["doubts", "Dou
 
 // ---------- text pages ----------
 const textVars = {
-  contact: env.SITE_CONTACT, author: env.SITE_AUTHOR,
+  contact: env.SITE_CONTACT, author: env.SITE_AUTHOR, repo: REPO,
   address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
   logo: { html: `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" width="300" height="236">` },
   entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
@@ -1713,7 +1725,9 @@ for c in cells:
 // The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
 // dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
 // their own; they do not nest.
-const writeOnly = (src) => src.replace(/\{\{([#^])write\}\}([\s\S]*?)\{\{\/write\}\}/g, (_m, k, text) => ((k === "#") === WRITE ? text : ""));
+// {{#repo}}…{{/repo}} likewise, kept only with PUBLIC_REPO set.
+const FLAGS = { write: WRITE, repo: !!REPO };
+const writeOnly = (src) => src.replace(/\{\{([#^])(write|repo)\}\}([\s\S]*?)\{\{\/\2\}\}/g, (_m, k, flag, text) => ((k === "#") === FLAGS[flag] ? text : ""));
 for (const [slug, title, desc] of [["data", "Data", "The Atlas of Spheres as data, CC BY 4.0: every cell with its values, sources and status as JSON, one file per atlas and one with all, and the results they rest on."],
   ["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
   ["news", "What's new", "What changed in each release of the Atlas of Spheres; the first, the initial release, is still to come."],

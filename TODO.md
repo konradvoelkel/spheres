@@ -27,8 +27,17 @@ sections below follow it.
 
 - [ ] Secret scan of the whole history: gitleaks, the pinned release binary from GitHub checked against the
   release's checksums file, unpacked in the scratch directory and run over all refs (download approved 2026-12-06).
+  The run of 2026-12-06 covered the history up to `a02f4c4` (empty report); run it again over all refs on the day.
 - [ ] Right before going public (M14), after the scan: `git filter-repo` drops `docs/server/` and the local path
-  strings from the history (decided 2026-12-06).
+  strings from the history (decided 2026-12-06). The rehearsal of 2026-12-06 is stale: redo it on the day, after the
+  session branches and worktrees are merged or dropped, with `v0.1.0` moved along and the cited commit ids remapped;
+  push the result to a new repository (the old one renamed, private), with a new deploy key for the publisher
+  (`research/going-public.md` §3 B).
+- [ ] Pull requests (`research/going-public.md` §1; `CONTRIBUTING.md`, the templates and `CODEOWNERS` are in place):
+  Konrad decides the licence of what a pull request adds (`CONTRIBUTING.md` is written for CC0 1.0 for data, as the
+  form, and MIT for code).
+- [ ] A CI guard for pull requests, `scripts/check_levels.py` (step in `ci.yml`, a test): fails when an item's
+  `verification.level` rises between the merge base and the head.
 - [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code).
 
 ## M12 — Submissions
@@ -44,7 +53,8 @@ sections below follow it.
   vault `spheres_anthropic_key`, then `make site TAGS=spheres`).
 - [ ] Later (Konrad, 2026-12-06: "we can later split keys, not now"): split the site build out of the unit that
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
-  change in `service/publish.py` and the role.
+  change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
+  code pull request is merged: a merge runs its scripts and lockfiles in that unit (`research/going-public.md` §1).
 - [ ] Before going public (M14): a new `/mod` password (the current one is for staging).
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
@@ -177,15 +187,21 @@ Needs Konrad:
   prove the matching cells (about 56 by the comparison).
 - [ ] Lean CI: watch the first GitHub run of the TauCeti cache (cache miss builds TauCeti from source; then a hit).
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
-- [ ] CI on the owner's runner `ci-eu` (needs the runner line in `ci-server` first, PLAYBOOK §3.7).
+- [ ] Konrad: drop "CI on the owner's runner `ci-eu`" (needs the runner line in `ci-server` first): once the
+  repository is public, a fork's pull request would run as root there (PLAYBOOK §3.7).
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.
 
 ## M14 — Public (after M13)
 
 - [ ] Leave staging after M13: `STAGING=0` here and `spheres_noindex: false` in the server inventory, on Konrad's word.
   With it an `/llms.txt` that points programs and agents at `/data/` and `atlas.json` (`research/data-api.md`).
-- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then tag `v1.0.0`, and the DOI goes into
-  README, `CITATION.cff` and the about page.
+- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then publish `v1.0.0` as a GitHub release
+  (Zenodo archives releases, not bare tags), and the concept DOI goes into README, `CITATION.cff` and the about page.
+- [ ] Right after the flip (`research/going-public.md` §3 C): Konrad switches the GitHub settings (a ruleset on `main`
+  without required checks, secret scanning and push protection, Dependabot, private vulnerability reporting, approval
+  of fork workflows, allowed actions with SHA pinning, label `data`, description, homepage, topics); then
+  `PUBLIC_REPO` in `site/site.env` (the pull-request path on `/contribute/` and About), the repository link in the
+  README's "Contributing", and `SECURITY.md` names private vulnerability reporting.
 - [ ] Konrad: the announcement (where, when).
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Pull requests beside the form, prepared for the public repository (not switched on)
+
+- Konrad's idea: once the repository is public, contributions also come as pull requests, for data and code, under
+  the same rules as the form (a source with its locator, `unverified` until a maintainer has read the statement,
+  the checks green). `research/going-public.md`: the recommendation, an audit
+  before going public (secrets and paths in the history, private files, licences, README, GitHub settings, Zenodo)
+  and the ordered checklist with the steps that are Konrad's.
+- `CONTRIBUTING.md`, pull-request and issue templates (data, site or code), `CODEOWNERS`; the README has a
+  "Contributing" section.
+- `PUBLIC_REPO` in `site/site.env`, empty while the repository is private: then no page links it. Set, `/contribute/`
+  gets a section "As a pull request" (with the write path off too, and "Contribute" stays in the menu) and About a
+  paragraph. The browser tests build a second tree with it set.
+
 ## 2026-12-07 — No expert review: the last step is a Lean proof
 
 - Konrad: there is no expert-review step. `expert_reviewed` is retired from the schema, the cells schema, the code

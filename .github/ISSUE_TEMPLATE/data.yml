@@ -1,0 +1,41 @@
+name: Data (a value, a source, a correction)
+description: A value or source the atlas lacks, or an entry that is wrong. The form on the site works as well.
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A reference and a few words on what is in it are enough. If you have a contribution file (CONTRIBUTING.md, "Two ways to write the change"), paste it below and a maintainer applies it.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the atlas
+      description: The page address, or atlas, cell (indices) and base.
+      placeholder: https://spheres.konradvoelkel.com/… or classical unstable, n=6, i=39
+  - type: textarea
+    id: source
+    attributes:
+      label: Source and locator
+      description: Authors, title, year, arXiv id or DOI, and where in it (theorem, table, page). Which version you read.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it says
+      description: In plain words; rough is fine. If the atlas has it wrong, say what it shows and what the source says.
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Contribution file (optional)
+      description: The YAML, if you wrote one. Items stay at verification level unverified; no lean.statement.
+      render: yaml
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: What I write here may enter the dataset; I dedicate it to the public domain under CC0 1.0 (CONTRIBUTING.md).
+          required: true
