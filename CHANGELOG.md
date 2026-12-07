@@ -183,6 +183,12 @@ From the second SEO audit's action plan (fixes 6–12).
   Druzhinin's Theorem 5.8(a) (arXiv 1809.00087v6, p. 9); Hogadi–Kulkarni's presentation lemma over finite fields
   (arXiv 1612.09393v3, Theorem 1.1) is cited on `hopf_iso` and `pi_3_2_of_s_2_1`, whose Morel sources assume it
   (Morel's manuscript, p. 11, footnote 2). The family's Lean stub loses its hypothesis `ringChar k ≠ 2`.
+- Ormsby, *Computations in stable motivic homotopy theory* (PhD thesis, Michigan 2010), Theorems 1.44–1.45: the
+  Milnor–Witt stem 0 evaluated over a nondyadic $p$-adic field (base `p_adic_field`): the Witt line
+  `ormsby_padic_witt_line_q1` ((Z/2)⁴) and `ormsby_padic_witt_line_q3` ((Z/4)²), π_{0,0} = GW(F)
+  (`ormsby_padic_pi_0_0_q1`, `ormsby_padic_pi_0_0_q3`), π_{−1,−1} = F^× ⊕ Z/2 (`ormsby_padic_pi_m1_m1`), Milnor
+  K-theory for w ≤ −2 (`ormsby_padic_milnor_line`); new requirement `q_3_mod_4`; resolved erratum
+  `ormsby_2010_theorem_1_45_milnor_index` (the last case prints K^M_n for K^M_{−n}).
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

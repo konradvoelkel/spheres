@@ -189,6 +189,7 @@ vocabularies:
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
     - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite]}
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
+    - {id: q_3_mod_4, label: '$q\equiv3\pmod4$', satisfied_by: [q_3_mod_4]}
     - {id: residue_char_odd, label: 'residue characteristic $p$ odd', satisfied_by: [residue_char_odd]}
   technique_categories:
     - {id: foundations, label: Foundations}
@@ -9300,6 +9301,188 @@ families:
         $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\mathbb{Q}$ is $0$.
     added: '2026-12-07'
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+  - id: ormsby_padic_witt_line_q1
+    atlas: motivic_stable
+    title: 'The Witt line over a $p$-adic field, $q\equiv1\bmod4$: $(\mathbb{Z}/2)^4$'
+    params: [w]
+    where: w >= 1
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd, q_1_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/2)^{4}', plain: '(Z/2)^4'}
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd, whose residue field has $q\equiv1\bmod4$ elements. For
+      $w\geq1$, $\pi_{w,w}(\mathbb{1}_F)\cong\KMW_{-w}(F)\cong\mathrm{W}(F)\cong\mathbb{Z}/2[\mathbb{Z}/2\times\mathbb{Z}/2]$,
+      as a group $(\mathbb{Z}/2)^4$.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 (p. 29)', note: 'π_{0+nα}1 ≅ K^MW_{−n}(F) ≅ W(F) for n > 0'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.44 (p. 27)', note: 'q ≡ 1 (4): W(F) ≅ Z/2[Z/2 × Z/2] as rings (e.g. Lam, Theorem VI.2.2)'}
+      - {ref: Ormsby2010Thesis, locator: 'Remark 1.4 (p. 6); Convention 1.36 (p. 23)', note: 'S^{m+nα} = S^{m+n,n}; p > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 6, 23, 27–29. The index translation $0+n\alpha\mapsto(n,n)$ and
+        the group $(\mathbb{Z}/2)^4$ underlying the group ring are the atlas's. Theorem 1.44 is quoted there from Lam's
+        book, which was not read.
+    added: '2026-12-07'
+  - id: ormsby_padic_witt_line_q3
+    atlas: motivic_stable
+    title: 'The Witt line over a $p$-adic field, $q\equiv3\bmod4$: $(\mathbb{Z}/4)^2$'
+    params: [w]
+    where: w >= 1
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd, q_3_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '(\mathbb{Z}/4)^{2}', plain: '(Z/4)^2'}
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd, whose residue field has $q\equiv3\bmod4$ elements. For
+      $w\geq1$, $\pi_{w,w}(\mathbb{1}_F)\cong\KMW_{-w}(F)\cong\mathrm{W}(F)\cong\mathbb{Z}/4[\mathbb{Z}/2]$, as a group
+      $(\mathbb{Z}/4)^2$.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 (p. 29)', note: 'π_{0+nα}1 ≅ K^MW_{−n}(F) ≅ W(F) for n > 0'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.44 (p. 28)', note: 'q ≡ 3 (4): W(F) ≅ Z/4[Z/2] as rings (e.g. Lam, Theorem VI.2.2)'}
+      - {ref: Ormsby2010Thesis, locator: 'Remark 1.4 (p. 6); Convention 1.36 (p. 23)', note: 'S^{m+nα} = S^{m+n,n}; p > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 6, 23, 28–29. The index translation $0+n\alpha\mapsto(n,n)$ and
+        the group $(\mathbb{Z}/4)^2$ underlying the group ring are the atlas's. Theorem 1.44 is quoted there from Lam's
+        book, which was not read.
+    added: '2026-12-07'
+  - id: ormsby_padic_milnor_line
+    atlas: motivic_stable
+    title: 'Over a $p$-adic field, $\pi_{w,w}$ is Milnor K-theory for $w\leq-2$'
+    params: [w]
+    where: w <= -2
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {sheaf: KM, index: -w}
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd. For $w\leq-2$,
+      $\pi_{w,w}(\mathbb{1}_F)\cong\KMW_{-w}(F)\cong\KM_{-w}(F)$: the kernel $I(F)^{-w+1}$ of $\KMW_{-w}\to\KM_{-w}$ vanishes,
+      since $I(F)^3=0$. The theorem prints $K^M_n(F)$ for $n<-1$; see the erratum.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 and its proof (p. 29)', note: 'the case n < −1, printed "K^M_n(F)"; the proof: I(F)^n = 0 for n ≥ 3'}
+      - {ref: Ormsby2010Thesis, locator: 'Remark 1.4 (p. 6); Remark 1.29 (p. 20); Convention 1.36 (p. 23)', note: 'S^{m+nα} = S^{m+n,n}; π_{nα}1 ≅ K^MW_{−n}; p > 2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 6, 19–20, 23, 29. The subscript $-w$ (for the printed $n$) is the
+        atlas's reading (erratum `ormsby_2010_theorem_1_45_milnor_index`), as is the index translation.
+    added: '2026-12-07'
+  - id: ormsby_padic_pi_0_0_q1
+    atlas: motivic_stable
+    title: '$\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv1\bmod4$'
+    params: [w]
+    where: w == 0
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd, q_1_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Z}\oplus(\mathbb{Z}/2)^{3}
+      plain: Z + (Z/2)^3
+      generators: [latex: '\langle1\rangle', latex: '\langle u\rangle-\langle1\rangle', latex: '\langle\pi\rangle-\langle1\rangle', latex: '\langle u\pi\rangle-\langle\pi\rangle']
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd, with residue field of $q\equiv1\bmod4$ elements, $\pi$ a
+      uniformizer and $u$ a unit that is not a square. Then $\pi_{0,0}(\mathbb{1}_F)\cong\mathrm{GW}(F)\cong
+      \mathbb{Z}\oplus(\mathbb{Z}/2)^3$, the summands generated by $\langle1\rangle$, $\langle u\rangle-\langle1\rangle$,
+      $\langle\pi\rangle-\langle1\rangle$ and $\langle u\pi\rangle-\langle\pi\rangle$.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 (p. 29)', note: 'π_{0+nα}1 ≅ GW(F) for n = 0'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.44 (pp. 27–28)', note: 'q ≡ 1 (4): GW(F) ≅ Z ⊕ (Z/2)³ as abelian groups, with the four generators (e.g. Lam, Theorem VI.2.2)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 27–29. That $u$ is a non-square unit is the standard notation,
+        not restated on these pages. Theorem 1.44 is quoted there from Lam's book, which was not read.
+    added: '2026-12-07'
+  - id: ormsby_padic_pi_0_0_q3
+    atlas: motivic_stable
+    title: '$\pi_{0,0}(\mathbb{1})$ over a $p$-adic field, $q\equiv3\bmod4$'
+    params: [w]
+    where: w == 0
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd, q_3_mod_4]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Z}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2
+      plain: Z + Z/4 + Z/2
+      generators: [latex: '\langle1\rangle', latex: '\langle\pi\rangle-\langle1\rangle', latex: '\langle-1\rangle-\langle1\rangle']
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd, with residue field of $q\equiv3\bmod4$ elements and $\pi$
+      a uniformizer. Then $\pi_{0,0}(\mathbb{1}_F)\cong\mathrm{GW}(F)\cong\mathbb{Z}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/2$,
+      the summands generated by $\langle1\rangle$, $\langle\pi\rangle-\langle1\rangle$ and $\langle-1\rangle-\langle1\rangle$.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 (p. 29)', note: 'π_{0+nα}1 ≅ GW(F) for n = 0'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.44 (p. 28)', note: 'q ≡ 3 (4): GW(F) ≅ Z ⊕ Z/4 ⊕ Z/2 as abelian groups, with the three generators (e.g. Lam, Theorem VI.2.2)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 28–29. The theorem lists the generators without saying which
+        has order 4. Theorem 1.44 is quoted there from Lam's book, which was not read.
+    added: '2026-12-07'
+  - id: ormsby_padic_pi_m1_m1
+    atlas: motivic_stable
+    title: '$\pi_{-1,-1}(\mathbb{1})$ over a $p$-adic field'
+    params: [w]
+    where: w == -1
+    source: {s: w, w: w}
+    base: {id: p_adic_field, requires: [residue_char_odd]}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '\KM_1\oplus\mathbb{Z}/2', plain: 'K^M_1 + Z/2'}
+    statement: >-
+      Let $F$ be a finite extension of $\mathbb{Q}_p$, $p$ odd. Then $\pi_{-1,-1}(\mathbb{1}_F)\cong\KMW_1(F)\cong
+      \KM_1(F)\oplus I(F)^2=F^\times\oplus\mathbb{Z}/2$: the sequence $0\to I(F)^2\to\KMW_1(F)\to\KM_1(F)\to0$ splits, and
+      $I(F)^2$ has order $2$.
+    techniques: [{id: milnor_witt_k_theory, role: primary}]
+    citations:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 and its proof (p. 29)', note: 'π_{0+nα}1 ≅ K^M_1(F) ⊕ I(F)² for n = −1; split sequences 0 → I^{n+1} → K^MW_n → K^M_n → 0'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.27 (p. 19)', note: 'Morel: K^MW_n(k) ≅ I(k)^n ×_{I^n/I^{n+1}} K^M_n(k)'}
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.44 (pp. 27–28)', note: 'the ring W(F), from which I(F)² ≅ Z/2'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Read on the page images of the thesis, printed pp. 19, 27–29. Theorem 1.27 gives the extension only; that it
+        splits is stated in the proof of Theorem 1.45 and was checked by the atlas (it is pulled back from
+        $0\to I^2\to I\to I/I^2\to0$ along $F^\times\to F^\times/F^{\times2}$, and the obstruction on the 2-primary roots of
+        unity vanishes). $I(F)^2\cong\mathbb{Z}/2$ is the atlas's computation from the ring $\mathrm{W}(F)$ of Theorem 1.44.
+    added: '2026-12-07'
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -19949,6 +20132,33 @@ errata:
         May's Theorem 1, row $k=23$, read on the page image of p. 378 (150 dpi, the row at 400 dpi) and p. 377 for the
         meaning of $\pi_k(S,2)$. Mimura–Mori–Oda's Remark 1.3 as read for `stable_stems_20_32_two_primary` and Isaksen–Wang–Xu's
         Table 1 as read for `iwx_stable_stems_20_90`, not re-read.
+    added: '2026-12-07'
+  - id: ormsby_2010_theorem_1_45_milnor_index
+    kind: misprint
+    title: Ormsby's thesis, Theorem 1.45, the case $n<-1$
+    statement: >-
+      Theorem 1.45 of the thesis gives $\pi_{0+n\alpha}\mathbb{1}\cong\KMW_{-n}(F)$ over a $p$-adic field and then
+      evaluates it case by case; for $n<-1$ it prints $\KM_n(F)$. Since Milnor K-theory vanishes in negative degrees, this
+      must be $\KM_{-n}(F)$, as the first isomorphism of the same theorem and the proof ($I(F)^{-n+1}=0$) give.
+    sources:
+      - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45 (p. 29)', says: 'the case list ends with $K^M_n(F)$ for $n<-1$, after $\pi_{0+n\alpha}\mathbb{1}\cong K^{MW}_{-n}(F)$'}
+    about:
+      - {atlas: motivic_stable, source: {s: -2, w: -2}}
+      - {atlas: motivic_stable, source: {s: -3, w: -3}}
+    resolution:
+      state: resolved
+      text: >-
+        Settled by the same theorem: its first isomorphism is $\KMW_{-n}(F)$, which for $-n\geq2$ maps isomorphically onto
+        $\KM_{-n}(F)$ because $I(F)^{-n+1}=0$, as the proof says.
+      by:
+        - {ref: Ormsby2010Thesis, locator: 'Theorem 1.45, first isomorphism, and its proof (p. 29)'}
+    atlas_choice: >-
+      The atlas enters $\KM_{-w}(F)$ at $(w,w)$ for $w\leq-2$ (family `ormsby_padic_milnor_line`).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: Read on the page image of the thesis, printed p. 29 (PDF p. 35).
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group
