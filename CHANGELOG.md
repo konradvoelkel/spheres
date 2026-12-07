@@ -165,6 +165,9 @@ From the second SEO audit's action plan (fixes 6–12).
   (Invent. Math. 135, 1999): reference `AroneMahowald1999` and the new technique `goodwillie_tower` (for an odd sphere
   at p only the layers D_{p^k} are nontrivial, and P_{p^k} captures the v_j-periodic homotopy for j ≤ k). No entry uses
   the technique yet.
+- Oka–Shimomura, *On products of the β-elements in the stable homotopy of spheres* (Hiroshima Math. J. 12, 1982):
+  reference `OkaShimomura1982` and the note `oka_shimomura_beta_products` (kind beyond): which products β_sβ_{tp/r},
+  p ≥ 5, vanish (Theorem A) and which are nonzero (Theorem B); every stem lies beyond the window, from 244 on at p = 5.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 
