@@ -28,11 +28,26 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import lit  # noqa: E402
 
 OUT = ROOT / "web" / "contribute" / "reading-list.json"
-FIELDS = ("id", "title", "authors", "year", "arxiv", "doi", "journal_ref", "relevance", "why", "cited_by", "missing")
+FIELDS = (
+    "id",
+    "title",
+    "authors",
+    "year",
+    "arxiv",
+    "doi",
+    "journal_ref",
+    "relevance",
+    "why",
+    "cited_by",
+    "missing",
+)
 ORDER = {"high": 0, "medium": 1, "low": 2}
 HANDLED = re.compile(r"already in the atlas|^on hold|duplicate", re.I)
 # Remarks about the campaign's own decisions, not about the work: a parenthesis or clause naming a person's decision.
-INTERNAL = re.compile(r"\s*\((?:[^()]*\b(?:Konrad|open question|queue|lead)\b[^()]*)\)|;\s*[^;]*\b(?:Konrad|open question)\b[^;]*", re.I)
+INTERNAL = re.compile(
+    r"\s*\((?:[^()]*\b(?:Konrad|open question|queue|lead)\b[^()]*)\)|;\s*[^;]*\b(?:Konrad|open question)\b[^;]*",
+    re.I,
+)
 
 ABOUT = (
     "A temporary list from the Atlas of Spheres literature campaign, offered for anyone who wants to help, by hand or "
@@ -51,7 +66,10 @@ def title_key(t: str) -> str:
 
 def atlas_titles(atlas_text: str) -> set[str]:
     refs = atlas_text[atlas_text.index("\nreferences:") :]
-    return {title_key(m.group(1).strip("'\"")) for m in re.finditer(r"^    title: (.+)$", refs, re.M)}
+    return {
+        title_key(m.group(1).strip("'\""))
+        for m in re.finditer(r"^    title: (.+)$", refs, re.M)
+    }
 
 
 def build(c: lit.Campaign, atlas_text: str, today: str) -> dict:
@@ -65,31 +83,70 @@ def build(c: lit.Campaign, atlas_text: str, today: str) -> dict:
             name = "to_find"
         else:
             continue
-        if p.get("depth") == 0 or lit.held_back(c, p) or title_key(p.get("title", "")) in known:
+        if (
+            p.get("depth") == 0
+            or lit.held_back(c, p)
+            or title_key(p.get("title", "")) in known
+        ):
             continue
         why = p.get("relevance_reason") or ""
-        if HANDLED.search(why):  # the triage says it is handled already (in the atlas, a duplicate, on hold)
+        if HANDLED.search(
+            why
+        ):  # the triage says it is handled already (in the atlas, a duplicate, on hold)
             continue
-        r = {k: p[k] for k in ("id", "title", "authors", "year", "arxiv", "doi", "journal_ref") if p.get(k)}
+        r = {
+            k: p[k]
+            for k in (
+                "id",
+                "title",
+                "authors",
+                "year",
+                "arxiv",
+                "doi",
+                "journal_ref",
+            )
+            if p.get(k)
+        }
         r["relevance"] = rel
         why = INTERNAL.sub("", why).strip(" ;,")
         if why:
             r["why"] = why
-        r["cited_by"] = sum(1 for v in p.get("via", []) if str(v).startswith("cited-by:"))
+        r["cited_by"] = sum(
+            1 for v in p.get("via", []) if str(v).startswith("cited-by:")
+        )
         if name == "to_find":
-            r["missing"] = "arXiv copy not reachable" if p.get("arxiv") else "no arXiv version, no copy found"
+            r["missing"] = (
+                "arXiv copy not reachable"
+                if p.get("arxiv")
+                else "no arXiv version, no copy found"
+            )
         lists[name].append({k: r[k] for k in FIELDS if k in r})
     for rows in lists.values():
-        rows.sort(key=lambda r: (ORDER.get(r["relevance"], 3), -r["cited_by"], r.get("year") or 0, r["title"]))
+        rows.sort(
+            key=lambda r: (
+                ORDER.get(r["relevance"], 3),
+                -r["cited_by"],
+                r.get("year") or 0,
+                r["title"],
+            )
+        )
     return {"generated": today, "about": ABOUT, **lists}
 
 
 def main() -> int:
     c = lit.Campaign(lit.LIT)
-    data = build(c, (ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"), dt.date.today().isoformat())
+    data = build(
+        c,
+        (ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"),
+        dt.date.today().isoformat(),
+    )
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{OUT.relative_to(ROOT)}: to_read {len(data['to_read'])}, to_find {len(data['to_find'])}")
+    OUT.write_text(
+        json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    print(
+        f"{OUT.relative_to(ROOT)}: to_read {len(data['to_read'])}, to_find {len(data['to_find'])}"
+    )
     return 0
 
 

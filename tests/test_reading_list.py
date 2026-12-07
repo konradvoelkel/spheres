@@ -19,27 +19,43 @@ class FakeCampaign:
 
 
 def paper(pid, **kw):
-    base = {"id": pid, "title": f"Title of {pid}", "authors": ["Ada Example"], "year": 2001, "depth": 2,
-            "state": "triaged", "relevance": "low", "relevance_reason": "a reason", "via": ["cited-by:x", "author:y"]}
+    base = {
+        "id": pid,
+        "title": f"Title of {pid}",
+        "authors": ["Ada Example"],
+        "year": 2001,
+        "depth": 2,
+        "state": "triaged",
+        "relevance": "low",
+        "relevance_reason": "a reason",
+        "via": ["cited-by:x", "author:y"],
+    }
     return {**base, **kw}
 
 
 @pytest.fixture
 def no_holds(monkeypatch):
-    monkeypatch.setattr(reading_list.lit, "held_back", lambda c, p: p.get("lead"))
+    monkeypatch.setattr(
+        reading_list.lit, "held_back", lambda c, p: p.get("lead")
+    )
 
 
 def test_only_low_triaged_and_unavailable_and_nothing_internal(no_holds):
-    c = FakeCampaign([
-        paper("ref-a"),
-        paper("ref-seed-own", depth=0),
-        paper("ref-high", relevance="high"),
-        paper("ref-gone", state="unavailable", relevance="high"),
-        paper("ref-led", lead="L001 used"),
-        paper("ref-known", title="A work already in the atlas"),
-        paper("ref-dup", relevance_reason="duplicate of ref-a"),
-        paper("ref-note", relevance_reason="homotopy limits (Konrad 2026-12-05: later)"),
-    ])
+    c = FakeCampaign(
+        [
+            paper("ref-a"),
+            paper("ref-seed-own", depth=0),
+            paper("ref-high", relevance="high"),
+            paper("ref-gone", state="unavailable", relevance="high"),
+            paper("ref-led", lead="L001 used"),
+            paper("ref-known", title="A work already in the atlas"),
+            paper("ref-dup", relevance_reason="duplicate of ref-a"),
+            paper(
+                "ref-note",
+                relevance_reason="homotopy limits (Konrad 2026-12-05: later)",
+            ),
+        ]
+    )
     d = reading_list.build(c, ATLAS, "2026-12-07")
     assert [r["id"] for r in d["to_read"]] == ["ref-a", "ref-note"]
     assert [r["id"] for r in d["to_find"]] == ["ref-gone"]
