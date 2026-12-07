@@ -3324,3 +3324,28 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   4.11–4.12 and Remark 4.18, pp. 50–52; article Theorem 5.13 and proof, p. 18 (rendered pages, verifier) | Γ = π★HZ_2
   permanent in filtration 0, "represents a copy" in π★1^_2; the proof shows permanence and not being hit, nothing on
   higher filtrations | reference Ormsby2010Thesis, ormsby_padic_copy_of_hz (Didn't understand)
+- 2026-12-07 | Toda2003, scan with OCR layer (sha256 43f6d32f0313) | table 5.6, rows k=30 and k=32, printed p. 60
+  (rendered page, PDF p. 67, 150 dpi and an enlarged crop) | k=30: an upper chain "• = • = … =<beta_1^3>" from n=5 to 15
+  over a lower row of single dots at n=3..15; k=32: one dot at n=3 | pi_35(S^5:3) = Z/3+Z/3, pi_35(S^3:3) = Z/3, Part I's
+  values; toda_1965_1966_three_primary_stem_30_32
+- 2026-12-07 | Toda2003 | Theorem 5.2 (1) and (3), printed p. 51 (rendered page, PDF p. 58) | the mod A groups for
+  28 <= k <= 35: (1) removable simple unstable element ab_2 at (n,k) = (3,32); (3) one k=30 chain from n=5 ending in
+  <beta_1^3> | same erratum
+- 2026-12-07 | Toda2003 | pp. 41 and 43 (text) | "make a computing diagram mod A" excluding the unstable alpha families;
+  p. 2 (PDF 9): the table for k <= 45 "revives" Iterated Suspensions [38] and [39] | same erratum
+- 2026-12-07 | Toda2003, scan with OCR layer (sha256 43f6d32f0313) | table 5.6, rows k = 3..55, printed pp. 60-61 (PDF
+  67-68), 300 dpi renderings, every cell | the 3-primary groups of odd spheres n = 3..29 and the stable labels; rows
+  43-55 transcribed, rows <= 42 compared (427 agree, 2 = the open erratum) | toda_2003_3_primary_stems_43_55,
+  toda_1968_3_primary_stems_33_42
+- 2026-12-07 | Toda2003 | table 6.5, rows 56-79, printed pp. 73-74 (PDF 80-81), 300 dpi, and a 600 dpi crop of row 69 |
+  groups mod A; rows k = 0, 1 mod 4 transcribed; 76, 77 "not yet fixed" | toda_2003_3_primary_stems_56_73
+- 2026-12-07 | Toda2003 | notation p. 2 (PDF 9), (4.3.4) and Prop. 4.7 pp. 40-41 (PDF 47-48), mod-A notation p. 43
+  (PDF 50), stable list (5.1.1) p. 42 (PDF 49), rendered | A^{2m+1}_i nonzero only in stems rq-1, rq-2 (q = 4) | both new
+  tables
+- 2026-12-07 | Toda2003 | Theorems 5.3, 5.4, 6.1, 6.2, 6.3 (pp. 53-57, 63-64, 67-70; PDF 60-64, 70-71, 74-77), 300 dpi |
+  the mod-A groups as simple + short-range + remaining parts; agree with the tables except the seven cells left out |
+  both new tables (check)
+- 2026-12-07 | Toda2003 | table 5.6 row 45 (p. 61) against Theorem 5.3 (p. 53); table 6.5 rows 64, 72, 73 (p. 73)
+  against Theorems 6.2, 6.3 (pp. 67–70) (300 dpi renderings, verifier) | the seven cells where table and theorems
+  disagree: (9,45), (7,64), (9,64), (23,72), (25,72), (31,72), (23,73) | toda_2003_cell_9_45, toda_2003_cells_7_9_64,
+  toda_2003_stems_72_73_block (Didn't understand)

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-07 — Toda's 2003 3-primary tables; classical unstable window to stem 73
+
+- Konrad: the window of the classical unstable atlas widens from stem 42 to stem 73, and Toda's 2003 report
+  (`Toda2003`, an unrefereed university report) enters as two tables of 3-primary components of odd spheres: table 5.6,
+  stems 43–55 (220 cells), and table 6.5, stems 56–73 (164 cells), the latter only in the stems $k\equiv0,1\bmod4$, where
+  its groups "mod A" are the groups themselves (A, the unstable alpha families, vanishes there). Rows 76 and 77, "not yet
+  fixed" by Toda, and the rows $k\equiv2,3\bmod4$ (quotients) are not entered.
+- Part III's 3-primary table (`toda_1968_3_primary_stems_33_42`) gains its two missing cells, $(3,40)$ and $(15,42)$,
+  from table 5.6; rows $k\leq42$ of table 5.6 agree with the atlas at 427 cells.
+- The open disagreement on $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$ (Toda's Parts I and II) gains Toda 2003 as a source: it
+  sides with Part I. Still open; the atlas's values there are unchanged.
+- Seven cells where Toda's table and his theorems disagree are left out and recorded under "Didn't understand":
+  $(9,45)$; $(7,64)$ and $(9,64)$; $(23,72)$, $(25,72)$, $(31,72)$, $(23,73)$.
+
 ## 2026-12-07 — Dissent: "Didn't understand"
 
 - Konrad: what needs a real expert is recorded "completely in the atlas", under Dissent, in a category "didn't

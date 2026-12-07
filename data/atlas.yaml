@@ -36,7 +36,7 @@ atlases:
     path: classical-unstable
     description: Homotopy groups $\pi_i(S^n)$ of spheres.
     bases: [integral, two_primary]
-    display: {n_max: 35, k_min: -1, k_max: 42}
+    display: {n_max: 35, k_min: -1, k_max: 73}
   - id: classical_stable
     label: Classical, stable
     kind: classical_stable
@@ -3320,6 +3320,17 @@ references:
     year: 2010
     venue: PhD thesis, University of Michigan
     note: "Read on the page images of a local copy (90 PDF pages; printed page = PDF page − 6): Remark 1.4, Theorems 1.27, 1.28, 1.44, 1.45, Remark 1.29, Convention 1.36 and Theorems 4.11–4.17. Its $S^{m+n\\alpha}$ is $(S^1)^{\\wedge m}\\wedge (\\mathbb{A}^1\\smallsetminus0)^{\\wedge n}$, the atlas's $S^{m+n,n}$. A \"$p$-adic field\" is nondyadic, $p>2$ (Convention 1.36), and $q$ is the order of its residue field. The 2011 article `Ormsby2011Padic` publishes the Adams–Novikov part."
+  - id: Toda2003
+    type: misc
+    authors: [Hirosi Toda]
+    title: Unstable 3-primary homotopy groups of spheres
+    year: 2003
+    venue: Econoinformatics No. 29, Himeji Dokkyo University
+    note: >-
+      A report of 86 pages (March 2003). Diagrams of the 3-primary components $\pi_{n+k}(S^n:3)$, $n$ odd: the groups mod the
+      unstable alpha families in Theorems 5.1–6.4, and the full groups in table 5.6 ($k\leq55$, reviving Iterated Suspensions
+      I–III for $k\leq45$ and an announcement of Maruyama and Mimura for $45<k\leq55$). Read on page images: Sections 4.4,
+      5.1, 5.3 and table 5.6 (rows $k=28$–$34$).
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -11392,13 +11403,15 @@ tables:
       $33\le k\le42$, as tabulated by Toda: the rows $n=3,\dots,17$ ($k\le37$) and $n=3,\dots,21$ ($k\ge38$). For $k=33,34$
       (and $n=9$, $k=41,42$) the table gives two values depending on whether $\alpha_1\beta_1^3$ vanishes; the value of the case
       $\alpha_1\beta_1^3=0$ is entered, which Toda says holds. The rows "$n\ge19$" and "$n\ge23$" are the families
-      `toda_1968_3_primary_*`. Two printed cells are left out: $k=40$, $n=3$ is printed $Z_2$ (a misprint in a 3-primary
-      table) and $k=42$, $n=15$ has a damaged second summand.
+      `toda_1968_3_primary_*`. Two printed cells are not read from Toda's table: $k=40$, $n=3$ is printed $Z_2$ (a misprint in a
+      3-primary table) and $k=42$, $n=15$ has a damaged second summand; these two cells are taken from Toda's later table
+      (`Toda2003`, table 5.6), which agrees with this table at every other cell.
     techniques: []
     citations:
       - {ref: Toda1968, locator: 'table after Theorem 15.2 (pp. 124–125)', note: 'transcribed from here; * marks case (I)'}
       - {ref: Toda1968, locator: 'Introduction (p. 101); Theorem 15.1 (p. 119)', note: 'the two cases (I), (II); case (II) is negative by Toda''s note in Proc. Japan Acad.'}
       - {ref: Toda1967, locator: 'Corollary (p. 839)', note: 'α₁β₁^p = 0 for odd p: case (I) holds'}
+      - {ref: Toda2003, locator: 'table 5.6, rows $k=33$–$42$ (pp. 60–61)', role: confirmation, note: 'every cell of this table, and the rows n ≥ 19 and n ≥ 23 of the families toda_1968_3_primary_*, agree with the later table (case (I) throughout)'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -11407,7 +11420,9 @@ tables:
         Table read on a 300 dpi rendering of pp. 124–125 of the journal scan; the text layer was not used. Where the table
         gives two values ("$x^*$ or $y$") the starred value of case (I), $\alpha_1\beta_1^3=0$, is entered: the
         Introduction (p. 101) says case (II) is ruled out by Toda's note in Proc. Japan Acad. (`Toda1967`, Corollary, read 2026-12-06). The rows
-        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90).
+        $n\ge19$ and $n\ge23$ agree with the 3-parts of the stable stems 33–42 of Isaksen–Wang–Xu (atlas, stems 20–90). The cells
+        $(n,k)=(3,40)$ and $(15,42)$ and the comparison with `Toda2003` table 5.6: read on 300 dpi renderings of
+        printed pp. 60–61 (claude-opus, 2026-12-07).
     added: '2026-12-04'
     cells:
       - {target: {n: 3}, source: {i: 36}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
@@ -11470,6 +11485,7 @@ tables:
       - {target: {n: 17}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 19}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 21}, source: {i: 60}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 43}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; Toda 1968 prints Z_2 here (a misprint), Toda 2003 one dot', citations: [{ref: Toda2003, locator: 'table 5.6, row $k=40$ (p. 61)', role: transcribed_from, note: 'one dot at n = 3, the start of the chain ending in =⟨β₁⁴⟩'}]}
       - {target: {n: 5}, source: {i: 45}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 7}, source: {i: 47}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 9}, source: {i: 49}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
@@ -11495,6 +11511,7 @@ tables:
       - {target: {n: 9}, source: {i: 51}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; case (I) of Theorem 15.1, which Toda states holds'}
       - {target: {n: 11}, source: {i: 53}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 13}, source: {i: 55}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 57}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; the second summand is damaged in the Toda 1968 scan', citations: [{ref: Toda2003, locator: 'table 5.6, row $k=42$ (p. 61)', role: transcribed_from, note: 'two dots at n = 15: the chain ending in =⟨ε₂⟩ and the lower row'}]}
       - {target: {n: 17}, source: {i: 59}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 19}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 21}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
@@ -11835,6 +11852,468 @@ tables:
       - {source: {k: 118}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains (v_2^16 κ)ε, detected by tmf, of Kervaire invariant 0 (Table 2)'}}}
       - {source: {k: 120}, value: {latex: '?', plain: '?', bounds: {contains: ['(\mathbb{Z}/2)^{2}'], note: 'coker J contains κ̄^6, whose tmf image is zero but whose image in π_*F(3) is not (Proposition 12.1); with the image of J, a summand Z/2'}}}
       - {source: {k: 122}, value: {latex: '?', plain: '?', bounds: {contains: ['\mathbb{Z}/2'], note: 'coker J contains Adams''s class detected by P^15 h_1², of Kervaire invariant 0 (Proposition 4.2)'}}}
+  - id: toda_2003_3_primary_stems_43_55
+    atlas: classical_unstable
+    title: 3-primary components of odd spheres, stems 43–55 (Toda 2003)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$,
+      $3\le n\le35$, and $43\le k\le55$, from Toda's table of 2003, which gives the full 3-primary groups. The table prints
+      the columns $n=3,\dots,29$; a chain of summands ending in "$=\langle x\rangle$" is in the stable range from there on
+      and continues for larger $n$, any other chain ends where it is printed. One printed cell is left out: at
+      $(n,k)=(9,45)$ Theorem 5.3 of the same report has a summand $\mathbb{Z}/3$ (the simple element $AB_2$) that the
+      table does not show.
+    sketch: >-
+      Toda computes the groups modulo the unstable alpha families $A$ (Theorem 5.3 for $36\le k\le45$, Theorem 5.4 for
+      $46\le k\le55$), each as the direct sum of removable simple elements, removable short-range elements and a remaining
+      part, by induction on $k$ and $n$ along the EHP and IJ$\Delta$ sequences; the table adds the alpha families back: the
+      chain of $\alpha_r$ in the stems $k=4r-1$ and the row $n=3,\dots,2r-1$ in the stems $k=4r-2$.
+    techniques: []
+    citations:
+      - {ref: Toda2003, locator: 'table 5.6, rows $k=43$–$55$ (pp. 60–61)', role: transcribed_from, note: 'dot Z/3, circle Z/9, stacked symbols a direct sum (notation p. 2)'}
+      - {ref: Toda2003, locator: 'Theorems 5.3 (pp. 53–54) and 5.4 (pp. 56–57)', role: original, note: 'the groups mod A as three parts; with the alpha families added they agree with the table at every cell except (9,45)'}
+      - {ref: Toda2003, locator: 'introduction (p. 3) and Section 5.1 (p. 42)', note: 'the table revives Toda''s Iterated Suspensions and An important relation for k ≤ 45 and an announcement of K. Maruyama and M. Mimura (1998) for 45 < k ≤ 55'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-07'
+      note: >-
+        Table 5.6 read on 300 dpi renderings of printed pp. 60–61 (PDF pp. 67–68), every cell, symbol positions measured
+        against the printed column header; notation (p. 2), the alpha families (4.3.4) and the mod-A convention (pp. 40,
+        43) and Theorems 5.3, 5.4 read on the rendered pages. Checks by the atlas: rows $k\le42$ of the same table agree
+        with the atlas's 3-primary values at 427 cells (all but the two cells of the open erratum
+        `toda_1965_1966_three_primary_stem_30_32`); the stable groups agree with the 3-parts of the stable stems 43–55;
+        the table minus the alpha families agrees with Theorems 5.3 and 5.4 except at (9,45), left out. An unrefereed
+        report.
+    added: '2026-12-07'
+    cells:
+      - {target: {n: 3}, source: {i: 46}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 48}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 50}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 52}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 54}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 60}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 62}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 64}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 66}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 68}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 27}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 29}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 31}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 33}, source: {i: 76}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 35}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₁⟩ past the printed chain, which ends at n = 23 with "=⟨α₁₁⟩"'}
+      - {target: {n: 3}, source: {i: 47}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 49}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 51}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 53}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 55}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 57}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 59}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 61}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 63}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 65}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 67}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 69}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 71}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 73}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 79}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 48}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 50}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 52}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 56}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 58}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 60}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 62}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 64}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 66}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 68}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 70}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 27}, source: {i: 72}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 29}, source: {i: 74}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 31}, source: {i: 76}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 33}, source: {i: 78}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 35}, source: {i: 80}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; stable summand ⟨φ⟩ past the printed chain, which ends at n = 23 with "=⟨φ⟩"'}
+      - {target: {n: 3}, source: {i: 49}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 51}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 53}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 55}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 57}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 59}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 61}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 63}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 65}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 67}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 69}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 73}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨β₁²β₂⟩"'}
+      - {target: {n: 29}, source: {i: 75}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨β₁²β₂⟩"'}
+      - {target: {n: 31}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨β₁²β₂⟩"'}
+      - {target: {n: 33}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨β₁²β₂⟩"'}
+      - {target: {n: 35}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨β₁²β₂⟩"'}
+      - {target: {n: 3}, source: {i: 50}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 52}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 54}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 56}, value: {latex: '\mathbb{Z}/9\oplus(\mathbb{Z}/3)^{2}', plain: 'Z/9 + (Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 58}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 60}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 62}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 64}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 66}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 68}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 70}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 72}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 74}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; stable summand ⟨α′₁₂⟩ past the printed chain, which ends at n = 25 with "=⟨α′₁₂⟩"; ⟨β₁ε′⟩ past the printed chain, which ends at n = 25 with "=⟨β₁ε′⟩"'}
+      - {target: {n: 29}, source: {i: 76}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; stable summand ⟨α′₁₂⟩ past the printed chain, which ends at n = 25 with "=⟨α′₁₂⟩"; ⟨β₁ε′⟩ past the printed chain, which ends at n = 25 with "=⟨β₁ε′⟩"'}
+      - {target: {n: 31}, source: {i: 78}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; stable summand ⟨α′₁₂⟩ past the printed chain, which ends at n = 25 with "=⟨α′₁₂⟩"; ⟨β₁ε′⟩ past the printed chain, which ends at n = 25 with "=⟨β₁ε′⟩"'}
+      - {target: {n: 33}, source: {i: 80}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; stable summand ⟨α′₁₂⟩ past the printed chain, which ends at n = 25 with "=⟨α′₁₂⟩"; ⟨β₁ε′⟩ past the printed chain, which ends at n = 25 with "=⟨β₁ε′⟩"'}
+      - {target: {n: 35}, source: {i: 82}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; stable summand ⟨α′₁₂⟩ past the printed chain, which ends at n = 25 with "=⟨α′₁₂⟩"; ⟨β₁ε′⟩ past the printed chain, which ends at n = 25 with "=⟨β₁ε′⟩"'}
+      - {target: {n: 3}, source: {i: 51}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 53}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 55}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 57}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 59}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 61}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 63}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 65}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 67}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 69}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 71}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 73}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 79}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 81}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 83}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 52}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 54}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 60}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 62}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 64}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 68}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 76}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨α₁β₁β₂⟩" (a misprint: α₁β₁β₂ lies in stem 39; (5.1.1) and Theorem 5.4 give α₁β₁²β₂)'}
+      - {target: {n: 29}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨α₁β₁β₂⟩" (a misprint: α₁β₁β₂ lies in stem 39; (5.1.1) and Theorem 5.4 give α₁β₁²β₂)'}
+      - {target: {n: 31}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨α₁β₁β₂⟩" (a misprint: α₁β₁β₂ lies in stem 39; (5.1.1) and Theorem 5.4 give α₁β₁²β₂)'}
+      - {target: {n: 33}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨α₁β₁β₂⟩" (a misprint: α₁β₁β₂ lies in stem 39; (5.1.1) and Theorem 5.4 give α₁β₁²β₂)'}
+      - {target: {n: 35}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁²β₂⟩ past the printed chain, which ends at n = 25 with "=⟨α₁β₁β₂⟩" (a misprint: α₁β₁β₂ lies in stem 39; (5.1.1) and Theorem 5.4 give α₁β₁²β₂)'}
+      - {target: {n: 3}, source: {i: 53}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 55}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 57}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 59}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 67}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 69}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 71}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 73}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 75}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁⁵⟩ past the printed chain, which ends at n = 27 with "=⟨β₁⁵⟩"'}
+      - {target: {n: 31}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁⁵⟩ past the printed chain, which ends at n = 27 with "=⟨β₁⁵⟩"'}
+      - {target: {n: 33}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁⁵⟩ past the printed chain, which ends at n = 27 with "=⟨β₁⁵⟩"'}
+      - {target: {n: 35}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₁⁵⟩ past the printed chain, which ends at n = 27 with "=⟨β₁⁵⟩"'}
+      - {target: {n: 3}, source: {i: 54}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 60}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 62}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 64}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 68}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 76}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₃⟩ past the printed chain, which ends at n = 27 with "=⟨α₁₃⟩"'}
+      - {target: {n: 31}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₃⟩ past the printed chain, which ends at n = 27 with "=⟨α₁₃⟩"'}
+      - {target: {n: 33}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₃⟩ past the printed chain, which ends at n = 27 with "=⟨α₁₃⟩"'}
+      - {target: {n: 35}, source: {i: 86}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁₃⟩ past the printed chain, which ends at n = 27 with "=⟨α₁₃⟩"'}
+      - {target: {n: 3}, source: {i: 55}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 57}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 67}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 69}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 73}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 75}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₂²⟩ past the printed chain, which ends at n = 27 with "=⟨β₂²⟩"'}
+      - {target: {n: 31}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₂²⟩ past the printed chain, which ends at n = 27 with "=⟨β₂²⟩"'}
+      - {target: {n: 33}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₂²⟩ past the printed chain, which ends at n = 27 with "=⟨β₂²⟩"'}
+      - {target: {n: 35}, source: {i: 87}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨β₂²⟩ past the printed chain, which ends at n = 27 with "=⟨β₂²⟩"'}
+      - {target: {n: 3}, source: {i: 56}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 58}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 60}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 62}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 64}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 68}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 70}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 72}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 76}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 78}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 80}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 82}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 84}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 86}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 88}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 57}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 61}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 65}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 67}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 69}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 73}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 75}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 83}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 85}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 33}, source: {i: 87}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 35}, source: {i: 89}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 58}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 60}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 7}, source: {i: 62}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 64}, value: {latex: '(\mathbb{Z}/3)^{4}', plain: '(Z/3)^4'}, note: '3-primary component'}
+      - {target: {n: 11}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 13}, source: {i: 68}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 15}, source: {i: 70}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 17}, source: {i: 72}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 19}, source: {i: 74}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 21}, source: {i: 76}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
+      - {target: {n: 23}, source: {i: 78}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 25}, source: {i: 80}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 27}, source: {i: 82}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 29}, source: {i: 84}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
+      - {target: {n: 31}, source: {i: 86}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; stable summand ⟨α₁₄⟩ past the printed chain, which ends at n = 29 with "=⟨α₁₄⟩"; ⟨α₁β₂²⟩ past the printed chain, which ends at n = 29 with "=⟨α₁β₂²⟩"'}
+      - {target: {n: 33}, source: {i: 88}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; stable summand ⟨α₁₄⟩ past the printed chain, which ends at n = 29 with "=⟨α₁₄⟩"; ⟨α₁β₂²⟩ past the printed chain, which ends at n = 29 with "=⟨α₁β₂²⟩"'}
+      - {target: {n: 35}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; stable summand ⟨α₁₄⟩ past the printed chain, which ends at n = 29 with "=⟨α₁₄⟩"; ⟨α₁β₂²⟩ past the printed chain, which ends at n = 29 with "=⟨α₁β₂²⟩"'}
+    localization: {kind: completion, at: 3}
+  - id: toda_2003_3_primary_stems_56_73
+    atlas: classical_unstable
+    title: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003)
+    base: {id: integral}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    statement: >-
+      **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$,
+      $3\le n\le35$, and $k=56,57,60,61,64,65,68,69,72,73$, from Toda's table of 2003 for $56\le k<80$. That table
+      gives the groups modulo the subgroup $A$ generated by the unstable alpha families, which is zero except in the stems
+      $k=4r-1$ and $4r-2$; so in the stems $k\equiv0,1\pmod4$ entered here it gives the groups themselves. The stems
+      $k\equiv2,3\pmod4$ (quotients by $A$) are not entered, nor are $k=76,77$, which Toda says are not yet fixed. Six
+      printed cells are left out because the table and Theorems 6.2 and 6.3 of the same report differ there:
+      $(n,k)=(7,64),(9,64),(23,72),(25,72),(31,72),(23,73)$.
+    sketch: >-
+      As for stems 43–55: the groups mod $A$ as the direct sum of removable simple elements, removable short-range
+      elements and a remaining part (Theorems 6.1–6.3), computed along the EHP and IJ$\Delta$ sequences from the stable
+      stems of Oka and Ravenel; the 56-stem carries an unstable form of $\beta_1^3\beta_2=0$, holding on $S^{15}$.
+    techniques: []
+    citations:
+      - {ref: Toda2003, locator: 'table 6.5, rows $k=56$–$73$ (pp. 73–74)', role: transcribed_from, note: 'groups mod A; the rows k ≡ 0, 1 mod 4 taken'}
+      - {ref: Toda2003, locator: '(4.3.4) (p. 40) and p. 43', note: 'A^{2m+1}_i is nonzero only in the stems rq − 1 and rq − 2 (q = 4); π^n_i = 3π_i(S^n)/A^n_i'}
+      - {ref: Toda2003, locator: 'Theorems 6.1 (p. 63), 6.2 (p. 67) and 6.3 (pp. 69–70)', role: original, note: 'the groups mod A as three parts; agree with the table at every cell entered'}
+    verification:
+      level: citation_checked
+      by: claude-opus
+      date: '2026-12-07'
+      note: >-
+        Table 6.5 read on 300 dpi renderings of printed pp. 73–74 (PDF pp. 80–81), every cell of the rows entered, symbol
+        positions measured against the printed column header (row 69, n = 23: a damaged dot, read as a dot since "="
+        joins it to dots on both sides; Theorem 6.2 has a dot there too); (4.3.4), p. 43 and Theorems 6.1–6.3 read on
+        the rendered pages. Checks by the atlas: the stable groups agree with the 3-parts of the stable stems; the table
+        agrees with the sums of the three parts of Theorems 6.1–6.3 except at the six cells left out. An unrefereed report.
+    added: '2026-12-07'
+    cells:
+      - {target: {n: 3}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 63}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 67}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 69}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 73}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 79}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 81}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 83}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 85}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 87}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 89}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 91}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 60}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 62}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 64}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 66}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 68}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 70}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 74}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 76}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 78}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 86}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 88}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 90}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 92}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 63}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 67}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 69}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 73}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 75}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 79}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 87}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 89}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 91}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 93}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 95}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 64}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 66}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 68}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 74}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 76}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 84}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 86}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 88}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 90}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 92}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 94}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 96}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 67}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 69}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 85}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 87}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 89}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 91}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 93}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 95}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 97}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 99}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 68}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 70}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 74}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 76}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 78}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 80}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 82}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 84}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 86}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 88}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 90}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 94}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 96}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 100}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; stable summand ⟨α₁β₁β₂²⟩ past the printed chain, which ends at n = 33 with "=⟨α₁β₁β₂²⟩"; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 73}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 79}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 81}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 83}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 85}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 87}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 89}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 91}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 93}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 95}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 97}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 99}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 101}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 103}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 72}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 74}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 76}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 78}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 80}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 82}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 84}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 86}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 88}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 92}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 94}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 96}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 98}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 100}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 104}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 77}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 81}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 83}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 85}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 87}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 89}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 91}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 93}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 99}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 101}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 105}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 107}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 3}, source: {i: 76}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 5}, source: {i: 78}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 80}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 9}, source: {i: 82}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 11}, source: {i: 84}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 13}, source: {i: 86}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 15}, source: {i: 88}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 17}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 19}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 21}, source: {i: 94}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 25}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 27}, source: {i: 100}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 29}, source: {i: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 104}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 33}, source: {i: 106}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 35}, source: {i: 108}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+    localization: {kind: completion, at: 3}
 entries:
   - id: gm_pi_0_0
     atlas: motivic_unstable
@@ -17194,15 +17673,18 @@ errata:
       - ref: Toda1966
         locator: 'Theorem 11.1 and (11.4), (11.9) (pp. 236–240)'
         says: 'the $U_1$ clauses exclude $r-m=p^2-p$ and $m=1$, $r=0$, $s\geq2$; at $(m,k)=(2,30)$ and $(1,32)$, $p=3$, only $B(2,30)=\langle\beta_1^3\rangle$ remains, and nothing at $(1,32)$'
+      - ref: Toda2003
+        locator: 'table 5.6, rows $k=30$ and $k=32$ (p. 60); Theorem 5.2 (p. 51)'
+        says: 'table 5.6 shows two summands $\mathbb{Z}/3$ at $(n,k)=(5,30)$ (an upper chain ending in $\langle\beta_1^3\rangle$ and a lower row of single dots) and one at $(3,32)$; Theorem 5.2(1) gives the element $ab_2$ at $(3,32)$'
     about:
       - {atlas: classical_unstable, target: {n: 5}, source: {i: 35}}
       - {atlas: classical_unstable, target: {n: 3}, source: {i: 35}}
     resolution:
       state: open
       text: >-
-        Not settled by the sources read. Part I's computations are explicit; Part II states the general theorem later and
-        its exclusions may be deliberate corrections, but it gives no reason in the text read, and Part III (`Toda1968`)
-        corrects only Theorem 12.5 of Part II. A later 3-primary table of the unstable groups would decide it.
+        Toda's own later table (`Toda2003`, table 5.6) gives Part I's values at both cells, without mentioning Part I, Part
+        II or a correction. Part III (`Toda1968`) corrects only Theorem 12.5 of Part II. Kept open: the atlas has not yet decided
+        whether to follow the later table here.
     atlas_choice: >-
       The atlas keeps Part II's values in `toda_1966_3_primary_stems_20_32` ($\mathbb{Z}/3$ at $\pi_{35}(S^5)$, $0$ at
       $\pi_{35}(S^3)$, 3-primary components) and records Part I's values here.
@@ -17213,7 +17695,8 @@ errata:
       note: >-
         Part I read on the rendered pages pp. 132–141 of the journal scan (Theorem 7.6 and its proof); Part II read on 150 and
         300 dpi renderings of pp. 236–240 (Theorem 11.1, (11.3)–(11.9)). Part II's groups at the two cells are the verifier's
-        evaluation of the printed formulas, which agrees with the atlas's script.
+        evaluation of the printed formulas, which agrees with the atlas's script. Toda2003 table 5.6 (p. 60) and
+        Theorem 5.2 (p. 51) read on the rendered pages on 2026-12-07 (claude-opus).
     added: '2026-12-06'
   - id: behrens_shah_thm_7_4_period
     kind: error
@@ -17467,6 +17950,123 @@ errata:
         Theorem 5.13 and its proof read on the rendered page 18 of arXiv 1002.5007v2 (2026-12-06), and Theorems 4.11, 4.12
         and Remark 4.18 of the thesis on the page images of pp. 50–52 of a local copy by the verifier on 2026-12-07. That
         the proof gives a quotient, and the readings (a) and (b), are the atlas's.
+    added: '2026-12-07'
+  - id: toda_2003_cell_9_45
+    kind: unclear
+    title: 'Toda 2003: the 3-primary component of $\pi_{54}(S^9)$, $\mathbb{Z}/9$ (table 5.6) or $\mathbb{Z}/9\oplus\mathbb{Z}/3$ (Theorem 5.3)?'
+    statement: >-
+      Toda's 2003 report gives the 3-primary components of $\pi_{n+k}(S^n)$ twice: as a table (5.6) and as theorems that
+      split each group into simple, short-range and remaining parts. At $(n,k)=(9,45)$ they differ. The table shows one
+      $\mathbb{Z}/9$. Theorem 5.3(1) lists a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at
+      $(9,44)$, which the table does show; parts (2) and (3) put a $\mathbb{Z}/9$ there as well, so the theorem gives
+      $\mathbb{Z}/9\oplus\mathbb{Z}/3$. Readings: (a) the table leaves out $AB_2$, which the analogous pairs at $(9,54)/(9,55)$
+      and $(9,64)/(9,65)$, both shown in the tables, support; (b) the theorem's entry at $(9,45)$ is a slip. No other source
+      for this cell is at hand. The question for an expert: is the 3-component of $\pi_{54}(S^9)$ $\mathbb{Z}/9$ or
+      $\mathbb{Z}/9\oplus\mathbb{Z}/3$?
+    sources:
+      - ref: Toda2003
+        locator: table 5.6, row $k=45$ (p. 61)
+        says: 'one $\mathbb{Z}/9$ (a circle) at $n=9$'
+      - ref: Toda2003
+        locator: Theorem 5.3(1)–(3) (p. 53)
+        says: 'a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at $(9,44)$; a $\mathbb{Z}/9$ at $n=9$ in parts (2) and (3)'
+    about:
+      - atlas: classical_unstable
+        target: {n: 9}
+        source: {i: 54}
+    resolution:
+      state: open
+      text: Not settled by the sources read.
+    atlas_choice: >-
+      The atlas leaves the cell out of the table `toda_2003_3_primary_stems_43_55`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Table 5.6 (p. 61) and Theorem 5.3 (p. 53) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The
+        readings are the atlas's.
+    added: '2026-12-07'
+  - id: toda_2003_cells_7_9_64
+    kind: unclear
+    title: 'Toda 2003: in stem 64, a $\mathbb{Z}/3$ on $S^7$ (table 6.5) or on $S^9$ (Theorem 6.2)?'
+    statement: >-
+      In stem $k=64$ table 6.5 of Toda's 2003 report has a dot ($\mathbb{Z}/3$) at $n=7$ and none at $n=9$. Theorem 6.2(1)
+      lists the simple element $ab^2b_2$ at $(9,64)$, whose partner $AB^2B_2$ at $(9,65)$ the table shows at $n=9$, and
+      nothing at $(7,64)$. Readings: (a) the table's dot is one column off, so the 3-components are $0$ on $S^7$ and
+      $\mathbb{Z}/3$ on $S^9$; (b) the theorem is misprinted and the table is right. Table 6.5 gives the groups modulo the
+      unstable alpha families, which vanish in stem $64$, so both are statements about the groups themselves. The question
+      for an expert: which sphere carries the $\mathbb{Z}/3$, $\pi_{71}(S^7)$ or $\pi_{73}(S^9)$?
+    sources:
+      - ref: Toda2003
+        locator: table 6.5, row $k=64$ (p. 73)
+        says: 'a dot at $n=7$, none at $n=9$'
+      - ref: Toda2003
+        locator: Theorem 6.2(1) (p. 67)
+        says: 'the simple element $ab^2b_2$ at $(9,64)$, partner of $AB^2B_2$ at $(9,65)$'
+    about:
+      - atlas: classical_unstable
+        target: {n: 7}
+        source: {i: 71}
+      - atlas: classical_unstable
+        target: {n: 9}
+        source: {i: 73}
+    resolution:
+      state: open
+      text: Not settled by the sources read.
+    atlas_choice: >-
+      The atlas leaves both cells out of the table `toda_2003_3_primary_stems_56_73`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Table 6.5 (p. 73) and Theorem 6.2 (p. 67) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The
+        readings are the atlas's.
+    added: '2026-12-07'
+  - id: toda_2003_stems_72_73_block
+    kind: unclear
+    title: 'Toda 2003: stems 72 and 73 on $S^{23}$ to $S^{31}$, a block of elements one column apart in table and theorems'
+    statement: >-
+      In stems $72$ and $73$ table 6.5 of Toda's 2003 report and Theorems 6.2(2) and 6.3(1)–(3) place one block of
+      short-range elements in different columns. Stem 72, 3-components, table against theorems: on $S^{23}$
+      $(\mathbb{Z}/3)^2$ against $\mathbb{Z}/3$, on $S^{25}$ $\mathbb{Z}/3$ against $(\mathbb{Z}/3)^2$, on $S^{31}$
+      $(\mathbb{Z}/3)^2$ against $\mathbb{Z}/3$; the table has one summand more in all. Stem 73: the table has a dot at
+      $n=23$ that none of the three parts of the theorem has. The rest of both rows agrees. The question for an expert:
+      which source has the block in the right columns?
+    sources:
+      - ref: Toda2003
+        locator: table 6.5, rows $k=72$, $73$ (p. 73)
+        says: 'a short-range block at $n=27$, $29$, an extra dot at $31$, a lower row from $15$ to $23$; in row $73$ a lower dot at $23$'
+      - ref: Toda2003
+        locator: Theorems 6.2(2) and 6.3(1)–(3) (pp. 69–70)
+        says: 'the block at $n=25$, $27$, $29$, an extra row at $13$ and $15$ to $21$; nothing at $(23,73)$'
+    about:
+      - atlas: classical_unstable
+        target: {n: 23}
+        source: {i: 95}
+      - atlas: classical_unstable
+        target: {n: 25}
+        source: {i: 97}
+      - atlas: classical_unstable
+        target: {n: 31}
+        source: {i: 103}
+      - atlas: classical_unstable
+        target: {n: 23}
+        source: {i: 96}
+    resolution:
+      state: open
+      text: Not settled by the sources read.
+    atlas_choice: >-
+      The atlas leaves these four cells out of the table `toda_2003_3_primary_stems_56_73` and enters the rest of both rows,
+      where table and theorems agree.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-07'
+      note: >-
+        Table 6.5 (p. 73) and Theorems 6.2, 6.3 (pp. 67–70) read on 300 dpi renderings of the scan by the verifier on
+        2026-12-07. The per-cell comparison is the atlas's.
     added: '2026-12-07'
 efforts:
   - id: mathlib_homotopy_group

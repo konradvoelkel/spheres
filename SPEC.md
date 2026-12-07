@@ -813,10 +813,10 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
 
 ## 11a. As implemented (2026-12-04)
 
-- Display windows (`atlases[].display` in the YAML; as of 2026-12-06): motivic unstable $p\le14$, $q\le7$,
+- Display windows (`atlases[].display` in the YAML; as of 2026-12-07): motivic unstable $p\le14$, $q\le7$,
   $m\in[-1,4]$, $t\in[-q,4]$; $C_2$ unstable $p\le8$, $q\le4$, $m\in[-1,4]$, $t\in[-q,4]$; motivic stable
   $m\in[-1,64]$, $w\in[-5,6]$; $\eta$-periodic $m\in[-1,24]$; $C_2$ stable $m\in[-3,7]$, $w\in[-9,16]$; classical
-  unstable $n\le35$, $k\in[-1,42]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
+  unstable $n\le35$, $k\in[-1,73]$; étale $n\le10$, $k\in[-1,13]$; classical stable $k\in[-1,126]$. The YAML is
   authoritative. Cells beyond the sourced data stay empty ("nothing catalogued"), never open.
 - The boundary of the known stays visible (Konrad, 2026-12-04): `display` is the minimum window. If the last
   column (stem $k$ of the classical and étale atlases, Milnor–Witt stem $m$ of the stable motivic and $C_2$ atlases) has no
