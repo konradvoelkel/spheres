@@ -243,7 +243,11 @@ def test_freudenthal_edges_are_checked(atlas: Atlas) -> None:
 
 
 def test_transport_fills_stable_negative_stem(table: Table) -> None:
+    # pi^s_{-1} = 0 has its own classical rule since 2026-12-07 (classical_stable_vanishing), so the
+    # transport that used to fill it is not needed there; it still fills negative C2 stems
     c = pick(table, "classical_stable", {}, {"k": -1}, "sections", "integral")
+    assert c.origin == "rule_vanishing" and c.zero
+    c = pick(table, "c2_stable", {}, {"s": -5, "w": -9}, "sections", "C2")
     assert c.origin == "transport" and c.zero
 
 
