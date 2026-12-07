@@ -38,7 +38,11 @@ def test_citation_comes_from_citation_cff(tmp_path: Path) -> None:
 
     c = cff_citation()
     assert c["title"] == "Atlas of Spheres"
-    assert c["authors"][0] == {"family": "Völkel", "given": "Konrad"}
+    assert c["authors"][0] == {
+        "family": "Völkel",
+        "given": "Konrad",
+        "orcid": "https://orcid.org/0000-0002-4144-4199",
+    }
     assert c["url"].startswith("https://")
     assert "doi" not in c  # until M14
     # a DOI added to CITATION.cff reaches every citation on the site

@@ -24,6 +24,30 @@
   information (stem 127) is `noindex` and out of the sitemap. The atlas pages list the spheres and stems, the drawer
   links the cell's page ("On one page"), `/llms.txt` names both kinds; a stem page lists the unstable groups of its stem.
 
+## 2026-12-07 — Search: answers first, schema, dates, titles
+
+From the second SEO audit's action plan (fixes 6–12).
+
+- Atlas pages say what the table holds before the controls: heading, one sentence with the range and how many groups
+  have a value, then the console and the grid; the filters are folded under the grid. At 1280×800 the grid starts at
+  641 px on `/` (was 707), the `/lean/` table at 498 (was 784); on a phone the `/lean/` heading at 250 (was 535). The
+  stable stems are laid out in rows of ten, so stems 0–90 show at once. Layout shift stays 0.
+- KaTeX's stylesheet is copied with `font-display: swap` (it said `block`); the build fails on anything else.
+- Item pages: "In the other atlases" groups its links by map and target (one line per map, cells by value, the links
+  about whose map nothing is recorded folded): 12 % of the rendered text of the π₆₁ˢ page, was 55 %.
+- Table pages show the values first, laid out as the source lays them out (Toda's n × k), above the statement; the
+  list with notes, sources and Lean follows.
+- schema.org: the dataset on `/` has an identifier, a publisher, `datePublished`, one part per atlas with its cells file,
+  and how its values are measured; the author has `sameAs` with the ORCID iD from `CITATION.cff` (the bundle's citation
+  now carries it). Item pages describe a `WebPage` whose main entity is a `Claim` with the works it appeared in.
+- Dates: an item page's lastmod (sitemap, `dateModified`, a `<time>` under "Last changed") is the newest of the item's
+  own dates; other pages keep the build's date.
+- Titles and descriptions: an entry's title leads with its value (π₆₁ˢ = 0: the 61st stable homotopy group of spheres);
+  other item titles name homotopy groups or a table; atlas pages are "Table of … homotopy groups of spheres". A
+  description says the status, the value or what the item gives, and its source, whole, in at most 160 characters. The
+  build fails on a description that repeats the title, has a TeX brace or says "1 cells", and on an atlas or item title
+  without homotopy groups, a table or a value.
+
 ## 2026-12-07 — v0.2.0: search fixes from the SEO audit, and Konrad's decisions on indexing
 
 - Release `v0.2.0` (Konrad), still a preview: no DOI, addresses may change; the first release search engines may index.

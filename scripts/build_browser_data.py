@@ -56,7 +56,11 @@ def cff_citation(path: Path = ROOT / "CITATION.cff") -> dict[str, Any]:
     return {
         "title": cff["title"],
         "authors": [
-            {"family": a["family-names"], "given": a.get("given-names", "")}
+            {
+                "family": a["family-names"],
+                "given": a.get("given-names", ""),
+                **({"orcid": a["orcid"]} if a.get("orcid") else {}),
+            }
             for a in cff["authors"]
         ],
         "url": cff["url"],

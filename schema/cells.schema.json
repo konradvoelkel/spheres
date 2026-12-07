@@ -90,6 +90,10 @@
               },
               "given": {
                 "type": "string"
+              },
+              "orcid": {
+                "type": "string",
+                "description": "The author's ORCID iD as a URL."
               }
             }
           }

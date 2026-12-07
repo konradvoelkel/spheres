@@ -158,6 +158,12 @@ function metaText(md) {
   s = s.replace(/\\[a-zA-Z]+/g, "").replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => ([...x.trim()].length > 1 ? `${op}\u0001${x.trim()}\u0002` : op + x.trim()));
   return s.replace(/[{}]/g, "").replace(/\u0001/g, "{").replace(/\u0002/g, "}").replace(/\s+/g, " ").trim();
 }
+/** For meta descriptions, after metaText: no braces in a search snippet (SEO audit 2026-12-07, 197 had them). A group
+ *  index goes to Unicode where each of its characters has one (π₃,₂, S²,¹), else into parentheses (S^(n+σ)). */
+const descText = (s) => s.replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => {
+  const t = op === "_" ? SUB : SUP;
+  return [...x].every((ch) => t[ch] || ch === ",") ? [...x].map((ch) => t[ch] || ch).join("") : `${op}(${x})`;
+}).replace(/[{}]/g, "");
 /** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
 const atlasWords = (aid) => metaText(atlases[aid].label).replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -509,8 +515,9 @@ function defaultTrail(path, title) {
   else if (top && path !== `/${top}/` && SECTION_TITLES[top]) trail.push([SECTION_TITLES[top], `/${top}/`]);
   return [...trail, [plainLabel(title), null]];
 }
-function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "" }) {
+function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
+  description = descText(description);
   const first = "/" + path.split("/")[1] + "/";
   const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
   // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
@@ -519,7 +526,8 @@ function page(path, { title, fullTitle = false, description, body, narrow = fals
   const og = ogImage(path);
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const alt = path === "/404/" ? null : dataHref(path);
-  pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0] });
+  // lastmod: the item's own newest date on an item page (SEO audit 2026-12-07), the build's date elsewhere
+  pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0], lastmod });
   pages.set(path, `<!doctype html>
 <html lang="en">
 <head>
@@ -1221,6 +1229,17 @@ const atlasCanon = (aid) => atlasPath(aid);
 const valueCount = (pg) => pg.cells.filter((c) => Object.values(c.view.sheaf || {}).concat(Object.values(c.view.sections || {}))
   .some((v) => v && c.cands[v.c].origin !== "rule_vanishing")).length;
 const atlasHead = (aid) => `${cap(atlasWords(aid))} homotopy groups of spheres`;
+// An atlas's landing page in search: "table" and "homotopy groups of spheres" in its title, what the table holds in its
+// description, the atlas's own description added where it fits whole (SEO audit 2026-12-07).
+const atlasTitle = (aid) => `Table of ${atlasWords(aid)} homotopy groups of spheres`;
+function atlasDesc(a) {
+  const v = valuesIn(a), n = B.counts.per_atlas[a.id] || 0;
+  let d = v ? `${fmtN(v)} ${atlasWords(a.id)} homotopy groups of spheres with a value, from ${plural(n, "result")}, each with its status and its source down to the theorem.`
+    : `The ${atlasWords(a.id)} homotopy groups of spheres: nothing catalogued yet; each cell shows what the maps from the other atlases say about it.`;
+  const own = metaText(a.description || "").split(/(?<=\.) /)[0];
+  for (const more of [own && ` ${own}`, " With the maps to the other atlases."]) if (more && d.length + more.length <= 160) d += more;
+  return d;
+}
 for (const a of B.atlases) {
   for (const pg of a.pages) {
     if (!a.paged) continue;
@@ -1235,9 +1254,7 @@ for (const a of B.atlases) {
       ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]]) });
   }
   const pg = defaultPage(a);
-  page(atlasPath(a.id), { title: atlasHead(a.id), description: clip(`The ${atlasWords(a.id)} atlas: ${metaText(a.description || "")}` +
-    " Every value with its status, its source down to the theorem, and the maps to the other atlases.", 160),
-    body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id) });
+  page(atlasPath(a.id), { title: atlasTitle(a.id), description: atlasDesc(a), body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id) });
 }
 
 // ---------- item pages ----------
@@ -1280,18 +1297,96 @@ function relatedList(it) {
 const titleCount = {};
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) titleCount[metaText(it.title)] = (titleCount[metaText(it.title)] || 0) + 1;
 const itemTitle = (it) => metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
-const firstSource = (it) => { const c = (it.citations || []).find((x) => refs[x.ref]); return c ? `${shortRef(refs[c.ref])}${c.locator ? `, ${c.locator}` : ""}` : ""; };
+// ---------- search metadata of item pages (SEO audit 2026-12-07) ----------
+// Titles: the atlas's own words ("the 61-stem") are not what is searched for; a title leads with the value as a
+// statement in plain Unicode (π₆₁ˢ = 0) where the entry states one, and names "homotopy group" or "table" otherwise.
+const ORD = (n) => { const a = Math.abs(n) % 100; return `${n}${a >= 11 && a <= 13 ? "th" : ["th", "st", "nd", "rd"][a % 10] || "th"}`; };
+const stemWords = (t) => t.replace(/^The (\d+-primary |\d+-complete )?(\d+)-stem\b/, (m, loc, k) =>
+  `The ${loc ? `${loc}part of the ` : ""}${ORD(+k)} stable homotopy group of spheres`);
+const uni = (map, x) => [...x].map((ch) => map[ch] ?? ch).join("");
+/** The bundle's plain value (Z/2 + Z/8, (Z/2)^5, K^M_2/24) in Unicode (ℤ/2 ⊕ ℤ/8, (ℤ/2)⁵, Kᴹ₂/24); null where it does
+ *  not read as plain text (F^A1(1), "stable pi_{-2,-3}", an open "?"). */
+function plainValue(p) {
+  const s = p.replace(/\bG_m\b/g, "𝔾ₘ").replace(/\bmu_(\d+)/g, (m, d) => `μ${uni(SUB, d)}`).replace(/\bK\^MW_/g, "Kᴹᵂ_").replace(/\bK\^M_/g, "Kᴹ_")
+    .replace(/\bZ\b/g, "ℤ").replace(/ \+ /g, " ⊕ ").replace(/\^(\d+)/g, (m, d) => uni(SUP, d)).replace(/_(\d+)/g, (m, d) => uni(SUB, d));
+  return /[?~^_{}]|\bpi\b|stable/.test(s) || s.length > 48 ? null : s;
+}
+const groupPlain = (g) => { const m = /^\\pi\^s_\{?(-?\d+)\}?$/.exec(g); return m ? `π${uni(SUB, m[1])}ˢ` : plainLabel(g); };
+const LOC_WORD = { completion: (l) => `${l.at}-complete`, rationalization: () => "rationalized", inversion: () => "characteristic inverted" };
+/** "π₆₁ˢ = 0", "π₃₀ˢ = ℤ/2, 2-complete": what an entry states, or null (open, a bound, a value without plain form). */
+// "over ℂ" where the base is a ring or field of the atlas's choice (not "spaces (integral)" or a localization).
+const overBase = (e) => (atlases[e.atlas].bases.length > 1 && bases[e.base.id]?.symbol && !bases[e.base.id].localization ? ` over ${plainLabel(bases[e.base.id].label)}` : "");
+/** "π₆₁ˢ = 0", "π₃₀ˢ = ℤ/2, 2-complete", "π₁,₀(𝟙) = ℤ/2 ⊕ ℤ/2 ⊕ ℤ/2 over ℝ" (`over`): what an entry states, or null (open,
+ *  a bound, a value without a plain form). */
+function valueStmt(e, over = "", withLoc = true) {
+  if (e.status === "open_unknown" || BOUND_ONLY.has(e.id) || !e.group_tex) return null;
+  const v = plainValue(e.rendered.plain);
+  if (!v) return null;
+  const loc = e.localization || bases[e.base.id]?.localization;
+  return `${groupPlain(e.group_tex)} = ${v}${over}${withLoc && loc && LOC_WORD[loc.kind] ? `, ${LOC_WORD[loc.kind](loc)}` : ""}`;
+}
+const lcFirst = (t) => t.replace(/^(The|A|An) /, (m) => m.toLowerCase());
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function seoTitle(it, kind) {
+  const t = stemWords(itemTitle(it));
+  const stmt = kind === "entry" ? valueStmt(it) : null;
+  if (stmt) {
+    // the item's title after the statement, without the group it names again ("the motivic stable group π₁,₀(𝟙) over ℝ"),
+    // and the localization in the statement only where the title does not say it ("2-completed", "at the prime 2")
+    const full = groupPlain(it.group_tex), g = full.replace(/\(.*\)$/, "");
+    const rest = descText(lcFirst(t)).replace(new RegExp(`^(?:the [^π]*?)?(?:${reEsc(full)}|${reEsc(g)}(?= over| in|,))\\s*`), "");
+    const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
+    return !rest ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group` : /^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`;
+  }
+  if (kind === "table") return /\btables?\b/i.test(t) ? t : `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
+  return /homotopy group/i.test(t) ? t : `${t}: ${atlasWords(it.atlas)} homotopy groups`;
+}
+/** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */
+const itemDate = (it) => [it.added, it.verification?.date].filter(Boolean).sort().at(-1) || VDATE;
+/** A source as schema.org: a book a Book, anything else a ScholarlyArticle, with its DOI or address where it has one. */
+const workLd = (r) => ({ "@type": r.type === "book" ? "Book" : "ScholarlyArticle", "@id": `${ORIGIN}/refs/#ref-${r.id}`, name: ldText(r.title),
+  author: r.authors.map((n) => ({ "@type": "Person", name: n })), datePublished: String(r.year),
+  ...(r.doi ? { identifier: `https://doi.org/${r.doi}` } : {}),
+  ...(r.url || r.arxiv || r.doi ? { url: r.url || (r.arxiv ? `https://arxiv.org/abs/${r.arxiv}` : `https://doi.org/${r.doi}`) } : {}) });
+/** Plain text from a statement: math as metaText and descText, markdown marks and code ticks dropped. */
+const ldText = (md) => descText(metaText(String(md).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "")));
+/** A source within `room` characters, never cut inside: "Wang–Xu 2017, proof of Corollary 1.15 (v4, p. 5)", else its
+ *  locator up to the first ";" or " (", else author and year. */
+function sourceFit(it, room) {
+  const c = (it.citations || []).find((x) => refs[x.ref]);
+  if (!c) return "";
+  const who = shortRef(refs[c.ref]), loc = c.locator || "";
+  const tries = [loc && `${who}, ${loc}`, loc && `${who}, ${loc.split(";")[0]}`, loc && `${who}, ${loc.split(" (")[0]}`, who].filter(Boolean);
+  return tries.find((x) => x.length <= room) || who;
+}
 const STATUS_WORD = { proved: "Proved", announced: "Announced (no proof published)", conditional: "Conditional", conjecture: "Conjecture", open_unknown: "Open" };
-function itemMeta(it, kind, what) {
-  const src = firstSource(it);
-  const base = `${what}. ${BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status]}, ${kind} in the ${atlasWords(it.atlas)} atlas${src ? `; source: ${src}` : ""}.`;
-  const tail = " With BibTeX and the links to the other atlases.";
-  return { title: itemTitle(it), ld: breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]]),
-    description: base.length + tail.length <= 160 ? base + tail : clip(base, 160) };
+/** Title, description, lastmod and schema.org of an item page. `lead`: what the item gives, without its title
+ *  (SEO audit 2026-12-07: 97 descriptions repeated the title, 207 were cut inside their source). */
+function itemMeta(it, kind, lead) {
+  const title = seoTitle(it, kind);
+  const head = `${BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status]}: ${lead}.`;
+  const src = sourceFit(it, 160 - head.length - " Source: .".length);
+  let description = src ? `${head} Source: ${src}.` : head;
+  for (const more of [` ${cap(kind === "entry" ? "an entry" : `a ${kind}`)} of the ${atlasWords(it.atlas)} atlas.`, " With BibTeX and the links to the other atlases."])
+    if (description.length + more.length <= 160) description += more;
+  description = clip(description, 160);
+  const path = itemUrl(it.id), date = itemDate(it);
+  const cites = (it.citations || []).filter((c) => refs[c.ref]);
+  const works = [...new Map(cites.map((c) => [c.ref, refs[c.ref]])).values()];
+  // where the claim first appeared: the citation marked original, else the oldest work cited
+  const first = refs[cites.find((c) => c.role === "original")?.ref] || [...works].sort((x, y) => x.year - y.year)[0];
+  const claim = { "@type": "Claim", name: metaText(it.title), text: ldText(it.statement || it.title),
+    ...(first ? { firstAppearance: workLd(first) } : {}), ...(works.length ? { appearance: works.map(workLd) } : {}) };
+  const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: title, description: descText(description),
+    inLanguage: "en", isPartOf: { "@id": `${ORIGIN}/#website` }, dateModified: date, mainEntity: claim };
+  return { title, lastmod: date, description,
+    ld: { "@graph": [webPage, breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
 }
 // The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
 const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
-const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "");
+// ... and the item's last change, the date its page gives search engines (sitemap lastmod, dateModified)
+const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "") +
+  `<dt>Last changed</dt><dd><time datetime="${esc(itemDate(it))}">${esc(itemDate(it))}</time></dd>`;
 
 // ---------- Lean on item pages: the generated statement(s), or why there is none ----------
 const PH_ROWS = placeholderRows(LN);
@@ -1461,7 +1556,7 @@ ${own ? `<p>Recorded for this entry:</p><ul>${own}</ul>` : ""}
 ${linksHtml(e.links, e.id)}
 <h2 id="lean">Lean</h2>${leanBox}
 ${citeBox(e)}`;
-  page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry", e.status === "open_unknown" ? itemTitle(e) : `${itemTitle(e)}: ${e.rendered.plain}`), body, script: true });
+  page(`${atlasPath(e.atlas)}e/${e.id}/`, { ...itemMeta(e, "entry", valueStmt(e, overBase(e)) || lcFirst(stemWords(metaText(e.title)))), body, script: true });
 }
 
 for (const f of B.families) {
@@ -1482,7 +1577,7 @@ ${actions(f, false)}
       `<a href="${cellUrl(f.atlas, pk, c.target, c.source)}">${tex(c.latex, false, f.id)}</a>`).join(", ")}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(f.id)}
 ${citeBox(f)}`;
-  page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${itemTitle(f)}: values of ${f.cells.length} cells`), body, script: true });
+  page(`${atlasPath(f.atlas)}f/${f.id}/`, { ...itemMeta(f, "parameterized result", `${f.value.bounds ? "bounds on" : f.cells.length === 1 ? "the value of" : "the values of"} ${f.cells.length === 1 ? "one cell" : `${fmtN(f.cells.length)} cells`}`), body, script: true });
 }
 
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
@@ -1528,7 +1623,7 @@ ${matrix ? `<h2 id="values">Values</h2>${matrix}` : ""}
     `<tr id="cell-${cellId(c.target, c.source, atlases[t.atlas])}"><td><a href="${cellUrl(t.atlas, c.page, c.target, c.source)}">${tex(c.group_tex, false, t.id)}</a><br><code class="item-id">${esc(cellId(c.target, c.source, atlases[t.atlas]))}</code></td><td>${tex(c.latex, false, t.id)}</td><td>${t.cells[i].note ? inline(t.cells[i].note, t.id) : ""}${t.cells[i].value.bounds ? `${t.cells[i].note ? "<br>" : ""}Known: ${boundsHtml(t.cells[i].value.bounds, t.id)}` : ""}${t.cells[i].citations ? `${t.cells[i].note || t.cells[i].value.bounds ? "<br>" : ""}Sources: ${citeInline(t.cells[i].citations, t.id)}` : ""}</td><td>${cellLean(c)}</td><td>${votes(`${t.id}#${cellId(c.target, c.source, atlases[t.atlas])}`)}</td></tr>`).join("")}</tbody></table></div>
 <h2 id="lean">Lean</h2>${leanSection(t.id)}
 ${citeBox(t)}`;
-  page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${itemTitle(t)}: ${t.cells.length} published values`), body, script: true });
+  page(`${atlasPath(t.atlas)}t/${t.id}/`, { ...itemMeta(t, "table", `${fmtN(t.cells.length)} published values, laid out as in the source`), body, script: true });
 }
 
 /** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
@@ -1556,7 +1651,7 @@ ${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
 <h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
-  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: ${r.exponent ? "bounds the exponent of" : "determines"} ${r.cell_count} cells`), body, script: true });
+  page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${r.exponent ? "bounds the exponent of" : "determines"} ${plural(r.cell_count, "cell")}`), body, script: true });
 }
 
 // ---------- group pages (written here, after the item pages they link; addresses above, before the explorer) ----------
@@ -1810,7 +1905,12 @@ for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
 const HOME_DESC = "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.";
-const author = { "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR, ...(env.SITE_AUTHOR_URL ? { url: env.SITE_AUTHOR_URL } : {}) };
+// The author's ORCID iD from CITATION.cff (through the bundle's citation), the one place it is written down.
+const ORCID = (CIT.authors.find((x) => String(env.SITE_AUTHOR || "").includes(x.family)) || CIT.authors[0])?.orcid;
+const author = { "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR, ...(env.SITE_AUTHOR_URL ? { url: env.SITE_AUTHOR_URL } : {}),
+  ...(ORCID ? { sameAs: [ORCID] } : {}) };
+// The first tagged version, v0.1.0 (the news page): when the dataset was first published.
+const DATASET_PUBLISHED = "2026-12-06";
 // For newcomers, right under the grid (it stood above the console: SEO audit 2026-12-07, the grid started 700 px down).
 const NEW_HERE = `<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
 `;
@@ -1823,7 +1923,15 @@ page("/", {
     author,
     { "@type": "Dataset", "@id": `${ORIGIN}/#dataset`, name: SITE, url: `${ORIGIN}/`, description: HOME_DESC + " Values, hypotheses, references with theorem locators, techniques, and the maps between the atlases.",
       creator: { "@id": author["@id"] }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true, inLanguage: "en",
-      version: RELEASE || VERSION, ...(VDATE ? { dateModified: VDATE } : {}),
+      version: RELEASE || VERSION, ...(VDATE ? { dateModified: VDATE } : {}), datePublished: DATASET_PUBLISHED,
+      // the site's address until the first release has a DOI (CITATION.cff, then the bundle's citation)
+      identifier: CIT.doi ? `https://doi.org/${CIT.doi}` : `${ORIGIN}/`, publisher: { "@id": author["@id"] },
+      measurementTechnique: ["Transcription from the literature, each value with its source's theorem, table or page",
+        "Checked against the cited statement at its locator (citation checked)", "Formalization in Lean 4 on mathlib and TauCeti"],
+      // one dataset per atlas, each with its cells file
+      hasPart: ATLAS_ORDER.map((id) => atlases[id]).map((a) => ({ "@type": "Dataset", name: `${SITE}: ${atlasHead(a.id)}`, url: `${ORIGIN}${atlasCanon(a.id)}`,
+        description: atlasDesc(a), creator: { "@id": author["@id"] }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true,
+        distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/${a.path}-cells.json` }] })),
       keywords: ["homotopy groups of spheres", "stable homotopy groups of spheres", "motivic homotopy theory", "A1-homotopy theory",
         "C2-equivariant homotopy theory", "étale homotopy theory", "algebraic topology"],
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` },
@@ -2067,7 +2175,7 @@ function highlightIn(tid, uses) {
 }
 const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
 page("/techniques/", {
-  title: "Techniques", description: "Techniques used in the atlases, grouped by category.",
+  title: "Techniques", description: `How the values of the atlases were found, grouped by category: ${V.techniques.length} techniques, each with the results that use it.`,
   body: `<h1>Techniques</h1><p class="lede">Select techniques in an explorer to highlight the cells that use them.</p>` + V.technique_categories.map((cat) => {
     const ts = V.techniques.filter((t) => t.category === cat.id);
     return ts.length ? `<h2>${esc(cat.label)}</h2><ul>${ts.map((t) => { const u = usesOf(t.id); return `<li><a href="/techniques/${t.id}/">${esc(t.label)}</a>: ${u.length} result${u.length === 1 ? "" : "s"} (${u.filter(([, it]) => it.tp.includes(t.id)).length} primary)</li>`; }).join("")}</ul>` : "";
@@ -2374,8 +2482,8 @@ for (const [slug, title, desc] of [["data", "Data", "The Atlas of Spheres as dat
   ["news", "What's new", "What changed in each release of the Atlas of Spheres; the first, the initial release, is still to come."],
   ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
-  ["privacy", "Privacy", WRITE ? "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
-    : "Privacy notice of the Atlas of Spheres: no cookies, no tracking, no storage, no access logs."]]) {
+  ["privacy", "Privacy", WRITE ? "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
+    : "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no storage, no access logs."]]) {
   // About has the atlas's citation with copy buttons and the reader's access date (app.js)
   page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true, script: slug === "about" });
 }
@@ -2450,7 +2558,7 @@ ${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}$
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  inSitemap.map((p) => `<url><loc>${ORIGIN}${p}</loc>${VDATE ? `<lastmod>${VDATE}</lastmod>` : ""}</url>`).join("\n") + `\n</urlset>\n`);
+  inSitemap.map((p) => `<url><loc>${ORIGIN}${p}</loc>${pageMeta.get(p).lastmod ? `<lastmod>${pageMeta.get(p).lastmod}</lastmod>` : ""}</url>`).join("\n") + `\n</urlset>\n`);
 
 // ---------- checks ----------
 const files = [];
@@ -2482,6 +2590,16 @@ const seen = new Map();
 const indexable = new Set();
 for (const [p, m] of pageMeta) {
   if (p === "/404/") continue;
+  // Titles and descriptions say what the page answers (SEO audit 2026-12-07): a description adds to the title instead of
+  // repeating it, reads as text (no TeX braces, no "1 cells"); an atlas's or item's title names homotopy groups or a
+  // table, or states a value (π₆₁ˢ = 0).
+  const own = m.title.replace(` · ${SITE}`, "");
+  if (m.description === own || m.description.startsWith(own)) problems.push(`${p}: description repeats the title`);
+  if (/[{}]/.test(m.description)) problems.push(`${p}: description has a brace: ${m.description}`);
+  if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);
+  const [top, kindDir] = p.split("/").slice(1);
+  if (atlasesByPath[top] && (p === `/${top}/` || ["e", "f", "r", "t", "s"].includes(kindDir)) && !(/homotopy groups?\b|\btables?\b/i.test(own) || /^π[^:]* = /.test(own)))
+    problems.push(`${p}: title "${own}" names neither homotopy groups nor a table, nor states a value`);
   if (m.canonical && (!pages.has(m.canonical) || pageMeta.get(m.canonical).canonical !== m.canonical)) problems.push(`${p}: canonical ${m.canonical} is not a page that is its own canonical`);
   if (m.noindex || m.canonical !== p) continue;
   if (seen.has(m.title)) problems.push(`${p}: title "${m.title}" also on ${seen.get(m.title)}`);

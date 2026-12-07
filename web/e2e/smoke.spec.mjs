@@ -209,7 +209,8 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   expect(dl.status()).toBe(200);
   expect(dl.headers()["content-type"]).toContain("json");
   const entry = await (await request.get("/motivic-unstable/e/pi_1_0_of_s_2_1/")).text();
-  expect(ld(entry)[0].itemListElement.map((x) => x.name)).toEqual(["Atlases", "Motivic unstable homotopy groups of spheres", "The 𝔸¹-fundamental sheaf of ℙ¹"]);
+  const crumbs = ld(entry)[0]["@graph"].find((x) => x["@type"] === "BreadcrumbList");
+  expect(crumbs.itemListElement.map((x) => x.name)).toEqual(["Atlases", "Motivic unstable homotopy groups of spheres", "The 𝔸¹-fundamental sheaf of ℙ¹"]);
   expect(await (await request.get("/c2-unstable/s/2-2/")).text()).toContain("<title>Homotopy groups of S^{2σ}, C₂-equivariant unstable");
   // a paged atlas's landing page is its own canonical and in the sitemap (SEO audit 2026-12-07)
   for (const a of ["/motivic-unstable/", "/c2-unstable/"]) expect(canon(await (await request.get(a)).text())).toBe(a);
@@ -278,6 +279,81 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   expect(await (await request.get("/llms.txt")).text()).toContain("/classical-unstable/s/<n>/");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
+});
+
+// SEO audit 2026-12-07, fixes 7–9: schema.org for the dataset and the items, dates of their own, titles and
+// descriptions that say what a page answers.
+const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const unEsc = (s) => s.replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const metaOf = (html) => ({ title: unEsc(html.match(/<title>([^<]*)<\/title>/)[1]), description: unEsc(html.match(/<meta name="description" content="([^"]*)"/)[1]) });
+
+test("schema.org: the dataset with its parts and publisher, the author's ORCID, each item a Claim with its sources", async ({ request }) => {
+  const graph = ldOf(await (await request.get("/")).text())[0]["@graph"];
+  const ds = graph.find((x) => x["@type"] === "Dataset");
+  expect(ds.identifier).toMatch(/^https:\/\//);
+  expect(ds.datePublished).toBe("2026-12-06");
+  expect(ds.publisher["@id"]).toMatch(/#author$/);
+  expect(ds.measurementTechnique.join(" ")).toMatch(/literature.*cited statement.*Lean/s);
+  expect(ds.hasPart.length).toBe(8);
+  for (const part of ds.hasPart) {
+    expect(part["@type"]).toBe("Dataset");
+    const file = await request.get(new URL(part.distribution[0].contentUrl).pathname);
+    expect(file.status(), part.name).toBe(200);
+    expect(new URL(part.distribution[0].contentUrl).pathname).toMatch(/^\/data\/[a-z0-9-]+-cells\.json$/);
+  }
+  // the ORCID iD as CITATION.cff has it, not written a second time
+  const orcid = readFileSync("CITATION.cff", "utf8").match(/orcid: "([^"]+)"/)[1];
+  expect(graph.find((x) => x["@type"] === "Person").sameAs).toEqual([orcid]);
+  // an entry: a WebPage whose main entity is the Claim, with the works it appeared in, next to the breadcrumbs
+  const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
+  const [doc] = ldOf(html);
+  const pg = doc["@graph"].find((x) => x["@type"] === "WebPage");
+  expect(doc["@graph"].some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+  const claim = pg.mainEntity;
+  expect(claim["@type"]).toBe("Claim");
+  expect(claim.text).toContain("Wang and Xu prove");
+  expect(claim.appearance.map((w) => w.name)).toContain("The triviality of the 61-stem in the stable homotopy groups of spheres");
+  for (const w of [claim.firstAppearance, ...claim.appearance]) {
+    expect(["ScholarlyArticle", "Book"]).toContain(w["@type"]);
+    expect(w.author.length).toBeGreaterThan(0);
+    expect(w.datePublished).toMatch(/^\d{4}$/);
+  }
+  expect(claim.appearance.find((w) => w.name.startsWith("The triviality")).url).toBe("https://arxiv.org/abs/1601.02184");
+  expect(claim.appearance.some((w) => (w.identifier || "").startsWith("https://doi.org/"))).toBe(true);
+});
+
+test("dates: an item page's lastmod is its own newest date, shown in a <time> and given as dateModified", async ({ request }) => {
+  const xml = readFileSync("dist/sitemap.xml", "utf8");
+  const lastmod = new Map([...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map((m) => [new URL(m[1]).pathname, m[2]]));
+  const items = [...lastmod].filter(([p]) => /\/[eftr]\/[^/]+\/$/.test(p));
+  expect(items.length).toBeGreaterThan(200);
+  expect(new Set(items.map(([, d]) => d)).size).toBeGreaterThan(2);
+  for (const path of ["/classical-stable/e/classical_stable_pi_61/", "/classical-unstable/t/toda_1962_unstable_tables/", "/c2-unstable/r/c2_unstable_vanishing/"]) {
+    const html = await (await request.get(path)).text();
+    const shown = html.match(/<dt>Last changed<\/dt><dd><time datetime="(\d{4}-\d\d-\d\d)">/)[1];
+    expect(lastmod.get(path), path).toBe(shown);
+    expect(ldOf(html)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified, path).toBe(shown);
+  }
+});
+
+test("titles and descriptions: the value first, the searched words, no echo of the title, no cut source", async ({ request }) => {
+  const m61 = metaOf(await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text());
+  expect(m61.title).toMatch(/^π₆₁ˢ = 0: the 61st stable homotopy group of spheres/);
+  expect(m61.description).toMatch(/^Proved: π₆₁ˢ = 0\. Source: Wang–Xu 2017, Theorem 1\.9 \(v4, p\. 3\)\./);
+  const atlas = metaOf(await (await request.get("/classical-unstable/")).text());
+  expect(atlas.title).toMatch(/^Table of classical unstable homotopy groups of spheres/);
+  expect(metaOf(await (await request.get("/classical-unstable/t/oda_stems_25_31/")).text()).title).toContain("table");
+  const one = metaOf(await (await request.get("/c2-stable/f/heller_ormsby_rational_c2_zero/")).text());
+  expect(one.description).toContain("the value of one cell");
+  // every item page: a description of at most 160 characters that does not start with the title, has no TeX brace,
+  // and ends with a whole sentence, not "…"
+  const locs = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => /\/[eftr]\/[^/]+\/$/.test(p));
+  for (const p of locs) {
+    const { title, description } = metaOf(readFileSync(`dist${p}index.html`, "utf8"));
+    expect(description.length, p).toBeLessThanOrEqual(160);
+    expect(description.startsWith(title.replace(/ · Atlas of Spheres$/, "")), p).toBe(false);
+    expect(description, p).not.toMatch(/[{}]|…$|\b1 cells\b/);
+  }
 });
 
 test("preview images: every page links one, 1200×630, an atlas's pages the corner of its grid", async ({ request }) => {
