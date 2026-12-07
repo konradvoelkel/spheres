@@ -3388,3 +3388,7 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   on the publisher's site) | Theorem A.2, its proof (case e != 2), notation table | Theorem A.2: pi_{s+(w)} 1[1/e] is
   N-torsion, N depending only on s and w; proof: eta-arithmetic square; Sigma_t the (G_m,1)-suspension; all as in v2 |
   reference record of AnanyevskiyElmantoRondigsYakerson2023 (published version; locators unchanged)
+- 2026-12-07 | Ormsby2026Pi0 (arXiv 2610.29065v1, the literature cache's `pdf/2610.29065v1.pdf`) | Theorem 1.2 (p. 2),
+  130 dpi | k infinite perfect, char k != 2: the Pontryagin–Thom map A^u(Gamma_k) -> pi_0(S_k)(k) is a surjective ring
+  map with kernel ker(d), hence pi_0(S_k)(k) = GW(k); "does not use Morel's computation of pi_0" | morel_stable_zero_line
+  (confirming citation, w = 0; Konrad's request)
