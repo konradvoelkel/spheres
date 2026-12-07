@@ -1202,6 +1202,14 @@ test("robots.txt lets robots in and names the sitemap; /llms.txt points at the d
   for (const m of t.matchAll(/\]\(https?:\/\/[^/]+(\/(?:data\/[^)]*\.json|atlas\.json))\)/g)) expect((await request.get(m[1])).ok(), m[1]).toBe(true);
 });
 
+// SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
+test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
+  const css = await (await request.get("/assets/katex/katex.min.css")).text();
+  expect(css).toContain("@font-face");
+  expect(css.match(/font-display:\s*swap/g)?.length).toBe(css.match(/@font-face/g).length);
+  expect(css).not.toMatch(/font-display:\s*block/);
+});
+
 // SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the
 // first screen, the sentence that says what the table gives stands above the console, the filters are folded under the
 // grid, and the stable stems open in rows of ten with 0–90 in view; on a phone /lean/'s heading is in the first screen.

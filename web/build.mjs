@@ -457,8 +457,8 @@ const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], 
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
-// The two KaTeX fonts nearly every formula uses; preloaded where formulas are, since katex.min.css sets
-// font-display: block (formulas stay invisible until their font is there).
+// The two KaTeX fonts nearly every formula uses; preloaded where formulas are, so that the fallback font katex.min.css
+// shows meanwhile (font-display: swap, rewritten when it is copied below) is seldom seen.
 // Formulas written as plain HTML (plainmath.mjs) have the class "katex ktx"; ℤ and its kin are in KaTeX_AMS.
 const KATEX_PRELOAD = (body) => (/class="katex[ "]/.test(body) ? ["KaTeX_Main-Regular", "KaTeX_Math-Italic", ...(body.includes("mathbb") ? ["KaTeX_AMS-Regular"] : [])] : [])
   .map((f) => `<link rel="preload" href="/assets/katex/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>\n`).join("");
@@ -2336,7 +2336,10 @@ for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), t
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
 for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
-cpSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), join(OUT, "assets/katex/katex.min.css"));
+// KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay invisible
+// until their font is loaded); the build fails below if a `block` is left.
+writeFileSync(join(OUT, "assets/katex/katex.min.css"), readFileSync(join(ROOT, "node_modules/katex/dist/katex.min.css"), "utf8")
+  .replace(/font-display:\s*block/g, "font-display:swap"));
 cpSync(join(ROOT, "node_modules/katex/dist/fonts"), join(OUT, "assets/katex/fonts"), { recursive: true });
 cpSync(join(ROOT, "node_modules/katex/LICENSE"), join(OUT, "assets/katex/LICENSE.txt"));
 cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
@@ -2423,6 +2426,8 @@ for (const [p, m] of pageMeta) {
   indexable.add(p);
   if (m.description.length < 50 || m.description.length > 170) problems.push(`${p}: description has ${m.description.length} characters, not 50–170`);
 }
+const katexCss = readFileSync(join(OUT, "assets/katex/katex.min.css"), "utf8");
+if (/font-display:\s*(?!swap)/.test(katexCss) || !katexCss.includes("font-display:swap")) problems.push("assets/katex/katex.min.css: a font-display other than swap");
 const sm = readFileSync(join(OUT, "sitemap.xml"), "utf8");
 const smPaths = [...sm.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].slice(ORIGIN.length));
 if (smPaths.length !== indexable.size || smPaths.some((p) => !indexable.has(p))) problems.push(`sitemap.xml: ${smPaths.length} URLs, expected the ${indexable.size} indexable pages`);
