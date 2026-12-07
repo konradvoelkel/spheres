@@ -477,6 +477,8 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .start-here h2 { font-size: 1.1rem; margin: 0.4rem 0; }
 .start-here ol { margin: 0.4rem 0; padding-left: 1.4rem; }
 .start-here li { margin: 0.25rem 0; }
+/* /conventions/, the bases: atlas names and bases on lines of their own, never broken inside a word. */
+table.bases td:nth-child(2), table.bases td:nth-child(3) { white-space: nowrap; }
 /* "Most wanted" poster above "Sources not yet seen" on /refs/. */
 .wanted { max-width: 22rem; margin: 2.5rem auto 0.5rem; padding: 1rem 1.25rem 1.1rem; text-align: center; transform: rotate(-1.5deg);
   background: #f4e4bc; color: #3b2a14; border: 3px double #6b4f2a; border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);

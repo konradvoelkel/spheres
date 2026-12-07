@@ -179,9 +179,6 @@ Lean and AI provers:
 - [ ] Open problems with two stated alternatives (stems 70, 71, 82–87) as Lean statements.
 
 Mathematics (to read before entering):
-- [ ] `/conventions/`: a section on bases (SH(S) over Spec ℤ, ℤ₍ₚ₎; finite fields; char 2), "geometric fixed points
-  Φ^{C₂}", "complex realization = Betti realization" (its map table still says "fixed points" and "complex
-  realization" without either word).
 - [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
   underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
 

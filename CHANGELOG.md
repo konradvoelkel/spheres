@@ -6,6 +6,11 @@
   order, above the chapters, and first in the page's subnavigation.
 - A grid cell that shows a sheaf on its base names the base by its label for screen readers ("W(perfect field k)"),
   no longer by its id ("W(perfect_field)").
+- `/conventions/` has a section "Bases": how entries pass from a general base to a special one, Spec ℤ and Spec ℤ₍ₚ₎,
+  finite fields, characteristic 2 and p-adic fields, and a table of every base built from the data (the atlases that
+  show it, the bases whose entries reach it, what the atlas assumes). The map table names complex realization as
+  Betti realization and splits the fixed points into $X\mapsto X^{C_2}$ (unstable) and the geometric fixed points
+  $\Phi^{C_2}$ (stable); stable groups are in $\mathrm{SH}(S)$, not only $\mathrm{SH}(k)$.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

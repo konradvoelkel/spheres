@@ -912,10 +912,38 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   // A phone: no page is wider than its screen (the form, long identifiers, long formulas, the concept map's own box)
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true });
   const phone = await ctx.newPage();
-  for (const p of ["/", "/contribute/", "/open/", "/lean/", "/notes/", "/dissent/", "/maps/", "/classical-unstable/f/pi_i_s1_vanishing/"]) {
+  for (const p of ["/", "/contribute/", "/open/", "/lean/", "/notes/", "/dissent/", "/maps/", "/conventions/", "/classical-unstable/f/pi_i_s1_vanishing/"]) {
     await phone.goto(p);
     expect([p, await phone.evaluate(() => document.documentElement.scrollWidth)]).toEqual([p, 375]);
   }
+  await ctx.close();
+});
+
+test("conventions: the bases, from the data, each opening its atlases over it; the maps say Betti and Φ^{C₂} (UX review 2026-12-07)", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  await page.goto("/conventions/");
+  const sec = page.locator("h2#bases");
+  await expect(sec).toHaveText("Bases");
+  for (const t of ["Spec ℤ and Spec ℤ₍ₚ₎.", "Finite fields.", "Characteristic 2.", "p-adic fields."])
+    await expect(page.locator("main strong", { hasText: t })).toHaveCount(1);
+  // the table is the data's: one row per base an atlas shows, Spec ℤ₍ₚ₎ on the motivic stable atlas alone
+  const rows = page.locator("table.bases tbody tr");
+  expect(await rows.count()).toBeGreaterThanOrEqual(15);
+  await expect(page.locator("tr#base-Spec_Z_p td:nth-child(2) a")).toHaveCount(1);
+  await expect(page.locator("tr#base-Spec_Z_p td:nth-child(2) a")).toHaveAttribute("href", "/motivic-stable/?base=Spec_Z_p");
+  await expect(page.locator("tr#base-char2_field td:nth-child(3)")).toHaveText("—");    // not below "perfect field k"
+  await expect(page.locator("tr#base-F_q td:nth-child(3)")).toContainText("perfect field");
+  await expect(page.locator("table.bases")).not.toContainText("$");
+  // the map table names the geometric fixed points and Betti realization
+  const maps = page.locator("h2#maps ~ .tablewrap table, h2#maps ~ table").first();
+  await expect(maps).toContainText("complex (Betti) realization");
+  await expect(maps).toContainText("geometric fixed points Φ");
+  // a base link opens the atlas over that base
+  await page.locator('tr#base-F_q td:nth-child(2) a[href^="/motivic-stable/"]').click();
+  await expect(page).toHaveURL(/\/motivic-stable\/\?base=F_q$/);
+  expect(w.errors).toEqual([]);
   await ctx.close();
 });
 

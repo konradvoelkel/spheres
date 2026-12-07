@@ -1996,6 +1996,17 @@ const textVars = {
 };
 textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
 textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
+// /conventions/, "Bases" (UX review 2026-12-07): every base from the data, the atlases that show it (opened over it), the
+// bases it lies below (`specializes`: their entries reach it, as far as their hypotheses allow) and its description.
+textVars.bases_table = { html: `<div class="tablewrap"><table class="bases"><thead><tr><th scope="col">Base</th><th scope="col">Atlases</th>` +
+  `<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>` +
+  V.bases.filter((b) => ATLAS_ORDER.some((aid) => atlases[aid].bases.includes(b.id))).map((b) => {
+    const shown = ATLAS_ORDER.filter((aid) => atlases[aid].bases.includes(b.id)).map((aid) =>
+      `<a href="${atlasPath(aid)}${atlases[aid].bases[0] === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${inline(atlases[aid].label, aid)}</a>`);
+    const above = (b.specializes || []).filter((x) => bases[x]).map((x) => inline(bases[x].label, x));
+    return `<tr id="base-${esc(b.id)}"><td>${inline(b.label, b.id)}</td><td>${shown.join("<br>")}</td><td>${above.join("<br>") || "—"}</td>` +
+      `<td>${b.description ? inline(b.description, b.id) : "—"}</td></tr>`;
+  }).join("") + `</tbody></table></div>` };
 // /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
 // one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];

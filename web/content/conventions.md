@@ -14,7 +14,7 @@ So $S^{1,0}=S^1_s$, $S^{1,1}=\mathbb{G}_m$, $S^{2,1}\simeq\mathbb{P}^1$, $\mathb
 
 **Unstable.** $\pi_{a,b}(X)$ is the Nisnevich sheaf associated with $U\mapsto[S^{a,b}\wedge U_+,X]_{\mathbb{A}^1,*}$. For $a-b\geq1$ and $X$ connected, $\pi_{a,b}(X)\cong(\pi^{\mathbb{A}^1}_{a-b}X)_{-b}$. Grid of a sphere $S^{p,q}$: columns the Milnor–Witt stem $m=(a-b)-(p-q)$, rows the weight shift $t=b-q$; the topological view uses the stem $k=a-p$ instead.
 
-**Stable.** $\pi_{s,w}(\mathbb{1})=[S^{s,w},\mathbb{1}]$ in $\mathrm{SH}(k)$, with stem $s$ and weight $w$. Grid: columns the Milnor–Witt stem $m=s-w$, rows the weight $w$; the topological view uses the stem $s$ instead.
+**Stable.** $\pi_{s,w}(\mathbb{1})=[S^{s,w},\mathbb{1}]$ in $\mathrm{SH}(S)$ over the base $S$ (a field $k$, or $\operatorname{Spec}\mathbb{Z}$, $\operatorname{Spec}\mathbb{Z}_{(p)}$; see [Bases](#bases)), with stem $s$ and weight $w$. Grid: columns the Milnor–Witt stem $m=s-w$, rows the weight $w$; the topological view uses the stem $s$ instead.
 
 **Sheaves and groups.** The *sheaf* view shows the sheaf itself, in bold ($\GW$, $\KMW_n$, $\W$); the *sections* view its value on the base, for instance $\mathrm{GW}(k)$. Where only the sheaf is recorded, the sections view shows the sheaf, marked "sh", unless a cited evaluation is known (for instance $\GW(\mathbb{C})=\mathbb{Z}$).
 
@@ -40,15 +40,36 @@ $\pi_i((S^n)^\wedge_\ell)$, the homotopy of the $\ell$-completed sphere; over a 
 
 | map | from → to | indices |
 |---|---|---|
-| complex realization | motivic → classical, $k\subset\mathbb{C}$ | $\pi_{a,b}(S^{p,q})\to\pi_a(S^p)$; $\pi_{s,w}\to\pi^s_s$ |
+| complex (Betti) realization | motivic → classical, $k\subset\mathbb{C}$ | $\pi_{a,b}(S^{p,q})\to\pi_a(S^p)$; $\pi_{s,w}\to\pi^s_s$ |
 | real realization | motivic → classical, $k\subset\mathbb{R}$ | $\pi_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$; $\pi_{s,w}\to\pi^s_{s-w}$ |
-| $C_2$-realization | motivic → $C_2$, $k\subset\mathbb{R}$ | same indices |
+| $C_2$-(Betti) realization | motivic → $C_2$, $k\subset\mathbb{R}$ | same indices |
 | étale realization | motivic → étale, $k$ separably closed | $\pi_{a,b}(S^{p,q})\to\pi_a((S^p)^\wedge_\ell)$ |
 | stabilization | unstable → stable, in each theory | $\pi_{a,b}(S^{p,q})\to\pi_{a-p,\,b-q}$; $\pi_i(S^n)\to\pi^s_{i-n}$ |
-| fixed points | $C_2$ → classical | $\pi^{C_2}_{s,w}\to\pi_{s-w}$ |
-| underlying | $C_2$ → classical | $\pi^{C_2}_{s,w}\to\pi^s_s$ |
+| fixed points $X\mapsto X^{C_2}$ | $C_2$ → classical, unstable | $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_{a-b}(S^{p-q})$ |
+| geometric fixed points $\Phi^{C_2}$ | $C_2$ → classical, stable | $\pi^{C_2}_{s,w}\to\pi^s_{s-w}$ |
+| underlying | $C_2$ → classical | $\pi^{C_2}_{a,b}(S^{p,q})\to\pi_a(S^p)$; $\pi^{C_2}_{s,w}\to\pi^s_s$ |
 | $\ell$-completion | classical → étale | same indices |
 | inverting $\eta$ | motivic stable → $\eta$-periodic, char $\neq2$ | $\pi_{s,w}\to\pi_{s-w}$ |
+
+Complex realization is Betti realization, $X\mapsto X(\mathbb{C})$; [Heller–Ormsby](/refs/#ref-HellerOrmsby2014Galois) write $\mathrm{Re}_B$ for the stable one. The $C_2$-realization is the $C_2$-Betti realization: $X(\mathbb{C})$ with complex conjugation ([Dugger–Isaksen](/refs/#ref-DuggerIsaksen2017), §1). Unstably the fixed point map takes the fixed points of a $C_2$-space, $(S^{p,q})^{C_2}=S^{p-q}$ ([May](/refs/#ref-May1996), I (2.2)); stably it is the geometric fixed points $\Phi^{C_2}$, Dugger–Isaksen's $\phi$ (§1.2). The atlas reads stable real realization as $\Phi^{C_2}$ after $C_2$-Betti realization (Heller–Ormsby, Proposition 4.8 and the proof of Lemma 4.14). Each map's sources are on [Maps](/maps/).
+
+## Bases
+
+A motivic atlas is shown over one base at a time, chosen in the row *Base* above its grid: the unstable groups are those of the motivic homotopy category over the base, the stable ones those of $\mathrm{SH}(S)$. The other atlases have bases of their own: the integral groups and their 2-primary part for the classical spheres, the group $C_2$, and $\ell$-completion for the étale spheres.
+
+**Specialization.** A base has properties (perfect, characteristic $0$, finite, …) and an entry the hypotheses it needs ($\operatorname{char}k\neq2$, $k$ nonreal, …). An entry is stated over the most general base its source allows and holds over every base below it whose properties meet its hypotheses: a value over a perfect field $k$ that needs $\operatorname{char}k\neq2$ holds over $\mathbb{C}$, $\mathbb{R}$ and $\mathbb{F}_q$ with $q$ odd. Shown over a base that does not meet its hypotheses (the perfect field $k$ itself, in the example), a value is marked † in the grid (see the [legend](#legend-of-the-grid)), and the drawer names the hypotheses.
+
+**Spec ℤ and Spec ℤ₍ₚ₎.** Not fields, and no field lies above them: a value over a field never specializes to them. Morel's theorems, on which most motivic values over fields rest, are proved over perfect fields ([Morel 2012](/refs/#ref-Morel2012)). [Bouis–Kundu](/refs/#ref-BouisKundu2025) (Theorem 3.9) prove his unstable connectivity theorem over any qcqs base with a shift by its valuative dimension, so over $\mathbb{Z}$ one degree is lost; most unstable cells over $\operatorname{Spec}\mathbb{Z}$ are open, and the grid says so. [Röndigs](/refs/#ref-Rondigs2026Integers) computes the stable stems with $s\leq w+1$ over $\mathbb{Z}$ and over $\mathbb{Z}_{(p)}$; his identification with Milnor–Witt K-theory over $\mathbb{Z}_{(p)}$ needs $p>5$, so the base $\operatorname{Spec}\mathbb{Z}_{(p)}$ is restricted to it. Results over $\operatorname{Spec}\mathbb{Z}$ do not transfer to $\operatorname{Spec}\mathbb{Z}_{(p)}$ automatically, and no map evaluates at either.
+
+**Finite fields.** The base $\mathbb{F}_q$ is a finite field with $q$ odd. It is perfect, so entries over a perfect field specialize to it; it counts as nonreal and of cohomological dimension $\leq2$ for the hypotheses. An entry that needs $q\equiv1\pmod4$ stays on $\mathbb{F}_q$, marked †, and reaches no other base. The characteristic is not fixed, so the coefficients view [1/char] computes nothing that depends on it. The étale atlas records no Galois weights over finite fields yet.
+
+**Characteristic 2.** Many motivic results assume $\operatorname{char}k\neq2$. The base "field $k$ of characteristic $2$" collects those that do not, or that are proved separately in characteristic 2. It is not assumed perfect, so it does not lie below "perfect field $k$": an entry over a perfect field does not reach it automatically. A finite field of characteristic 2 belongs here, not to $\mathbb{F}_q$. The $\eta$-periodic atlas is over fields of characteristic $\neq2$ and has no such base.
+
+**p-adic fields.** A finite extension $F$ of $\mathbb{Q}_p$, on the motivic stable atlas only. It lies below the fields of characteristic $0$. Such fields are nonreal and of cohomological dimension $2$, but the base does not say so yet, so that the entries needing it do not reach it before they are reviewed.
+
+Every base, with the atlases that show it and what the atlas assumes about it:
+
+{{bases_table}}
 
 ## Values
 
