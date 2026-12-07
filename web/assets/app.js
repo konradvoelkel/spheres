@@ -569,6 +569,13 @@ function initGrid(D, P) {
       dl.append(dt, dd);
     };
     row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
+    // the page of this cell's sphere or stem, every group with value, status and source (build.mjs groupPages)
+    const gp = D.gp && D.gp.urls[c[D.gp.from]?.[D.gp.key]];
+    if (gp) {
+      const a = el("a", null, D.gp.what === "sphere" ? "every group of this sphere, with its source →" : "this stem on a page of its own →");
+      a.href = `${gp}${D.gp.what === "sphere" ? `#pi-${c.s.i}` : ""}`;
+      row("On one page", a);
+    }
     if (v) {
       const item = D.items[v.i] || {};
       // ℤ view without an integral value: say so, and give the localized value as what it is (UX review 2026-12-06)

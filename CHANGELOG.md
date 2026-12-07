@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — A page per classical sphere and per stable stem (SEO audit, item 5)
+
+- No address stated a single classical group: the values lived only in the grid, behind `#cell=`. Now
+  `/classical-unstable/s/<n>/` (n = 1 to 35) lists every π_{n+k}(S^n) the atlas has, and `/classical-stable/stem/<k>/`
+  the stem π_k^s (113 stems; the 15 stems whose integral value an entry gives keep the entry's page). Plain HTML, no
+  script: a sentence that answers first, then a table with each value, its status and verification, and its source with
+  the locator where the data fixes it (a table cited in several parts names its works and links the full list of
+  citations below). Localized values say so (2-complete, rationally); a proved integral value stands alone.
+- Titles in searchers' words ("π_{10+k}(S¹⁰): homotopy groups of the 10-sphere", "π₁₇ˢ: the 17th stable homotopy group
+  of spheres"), descriptions that state values, canonicals, breadcrumbs, the sitemap; a page with nothing beyond rational
+  information (stem 127) is `noindex` and out of the sitemap. The atlas pages list the spheres and stems, the drawer
+  links the cell's page ("On one page"), `/llms.txt` names both kinds; a stem page lists the unstable groups of its stem.
+
 ## 2026-12-07 — v0.2.0: search fixes from the SEO audit, and Konrad's decisions on indexing
 
 - Release `v0.2.0` (Konrad), still a preview: no DOI, addresses may change; the first release search engines may index.

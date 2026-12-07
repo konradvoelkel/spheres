@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1025,7 +1026,9 @@ function explorerBody(a, pg, isIndex, home = false) {
     primes: ATLAS_PRIMES.get(a.id), chars: Object.fromEntries(a.bases.map((b) => [b, baseChar(b)])),
     // a base that is the p-completion of the atlas's unlocalized base shows that base's values completed where it has
     // none of its own (SPEC §13.21; the 2-primary base of the classical atlases): {base: [from, p]}
-    fill: fillBases(a) };
+    fill: fillBases(a),
+    // the page of the cell's sphere or stem, for the drawer (group pages, SEO audit 2026-12-07)
+    ...(groupPages(a) ? { gp: groupPages(a) } : {}) };
 
   // static grid for readers without JavaScript: default state
   const st = parseState("", D);
@@ -1107,7 +1110,7 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <p id="counter" aria-live="polite"></p>
 <p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 ${dataBox(a, pg, cells, here, st)}
-<h2>Results used here</h2>${listing}
+${groupIndex(a)}<h2>Results used here</h2>${listing}
 </div>
 </div>
 <aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2><button type="button" data-copy-link hidden>Copy link</button><button type="button" data-close>Close</button></div><div data-body></div></aside>
@@ -1115,6 +1118,39 @@ ${dataBox(a, pg, cells, here, st)}
 ${here.map(itemTemplate).join("\n")}
 ${[...usedNotes].sort().map((id) => (PROBLEMS_BY_ID[id] ? problemTemplate(id) : noteTemplate(id))).join("\n")}
 ${[...usedErrata].sort().map(erratumTemplate).join("\n")}`;
+}
+
+// ---------- group pages: one per classical sphere, one per stable stem (SEO audit 2026-12-07, item 5) ----------
+// No page stated a single classical group: its value lived only in the grid, behind #cell=. Now /classical-unstable/s/<n>/
+// lists π_{n+k}(S^n) for every k, /classical-stable/stem/<k>/ the stem π_k^s, each value with status and source. A stem
+// whose integral value an entry gives has that entry's page instead. Here the addresses (the explorer links them);
+// the pages are written after the item pages.
+const GU = atlases.classical_unstable, GS = atlases.classical_stable;
+const BASE_LOC = Object.fromEntries(V.bases.map((b) => [b.id, b.localization || null]));
+const sphereUrl = (n) => `${atlasPath(GU.id)}s/${n}/`;
+const SPHERE_CELLS = new Map();
+if (GU) for (const pg of GU.pages) for (const c of pg.cells) if (c.source.i >= c.target.n) (SPHERE_CELLS.get(c.target.n) ?? SPHERE_CELLS.set(c.target.n, []).get(c.target.n)).push(c);
+for (const cs of SPHERE_CELLS.values()) cs.sort((x, y) => x.source.i - y.source.i);
+const SPHERE_NS = [...SPHERE_CELLS.keys()].sort((x, y) => x - y);
+const STEM_CELLS = new Map(GS ? GS.pages.flatMap((pg) => pg.cells).filter((c) => c.source.k >= 0).sort((x, y) => x.source.k - y.source.k).map((c) => [c.source.k, c]) : []);
+/** The entry that gives a stem's integral value, if one does: its page states the stem. */
+const stemEntry = (c) => { const s = c.view?.sections?.[GS.bases[0]]; const cand = s && c.cands[s.c]; return cand?.origin === "entry" ? cand.origin_id : null; };
+const STEM_PAGE = new Map([...STEM_CELLS].filter(([, c]) => !stemEntry(c)).map(([k]) => [k, `${atlasPath(GS.id)}stem/${k}/`]));
+const stemUrl = (k) => STEM_PAGE.get(k) || (STEM_CELLS.has(k) ? itemUrl(stemEntry(STEM_CELLS.get(k))) : null);
+// For the drawer (app.js): the page of the cell's sphere or stem, keyed by the index it is found under.
+const groupPages = (a) => (a.id === GU?.id ? { from: "t", key: "n", what: "sphere", urls: Object.fromEntries(SPHERE_NS.map((n) => [n, sphereUrl(n)])) }
+  : a.id === GS?.id ? { from: "s", key: "k", what: "stem", urls: Object.fromEntries(STEM_PAGE) } : null);
+/** The short lists on the atlas pages (and the home page): every sphere, every stem. */
+function groupIndex(a) {
+  if (a.id === GU?.id && SPHERE_NS.length) {
+    return `<h2 id="by-sphere">By sphere</h2><p>One page per sphere, with every group π<sub>n+k</sub>(S<sup>n</sup>), its value, status and source: ` +
+      `${SPHERE_NS.map((n) => `<a href="${sphereUrl(n)}">S<sup>${n}</sup></a>`).join(" · ")}</p>`;
+  }
+  if (a.id === GS?.id && STEM_CELLS.size) {
+    return `<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub><sup>s</sup>, with its value, status and source; a stem whose value an entry gives links that entry: ` +
+      `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>`;
+  }
+  return "";
 }
 
 // An atlas's landing page is its own canonical, a paged atlas's too (SEO audit 2026-12-07: /motivic-unstable/ pointed
@@ -1431,6 +1467,167 @@ ${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
 <h2>Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
 <h2 id="lean">Lean</h2>${leanSection(r.id)}${citeBox(r)}`;
   page(`${atlasPath(r.atlas)}r/${r.id}/`, { ...itemMeta(r, "rule", `${itemTitle(r)}: ${r.exponent ? "bounds the exponent of" : "determines"} ${r.cell_count} cells`), body, script: true });
+}
+
+// ---------- group pages (written here, after the item pages they link; addresses above, before the explorer) ----------
+// Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
+const SRC_SKIP = new Set(["exposition", "confirmation"]);
+/** The item a value comes from: a value carried along a map rule names the item it was carried from. */
+const valueItem = (cand) => (cand.origin === "transport" && cand.root && kindOf(cand.root)[1] ? cand.root : cand.origin_id);
+const citeShort = (c) => `${esc(shortRef(refs[c.ref]))}${c.locator ? `, ${esc(c.locator)}` : ""}`;
+/**
+ * A value's source on one line, with its locator where the data fixes it: the cell's own citations; else the item's
+ * first citation (an entry, a family and a rule are about every cell they give); for a table, whose citations may each
+ * cover a part of it, the one it was transcribed from, if it is just one, else its works (the locators are in the
+ * Sources list below, which the line links). `used` collects the items for that list.
+ */
+function valueSource(cand, used) {
+  if (cand.citations?.length) return citeInline(cand.citations, cand.origin_id);
+  const id = valueItem(cand);
+  const [kind, it] = kindOf(id);
+  if (!it) return itemLink(id);
+  used.add(id);
+  const cits = (it.citations || []).filter((c) => refs[c.ref]);
+  const main = cits.filter((c) => !SRC_SKIP.has(c.role));
+  const tr = cits.filter((c) => c.role === "transcribed_from");
+  const one = kind !== "table" ? main[0] || cits[0] : cits.length === 1 ? cits[0] : tr.length === 1 ? tr[0] : null;
+  const text = one ? citeShort(one) : [...new Set((main.length ? main : cits).map((c) => shortRef(refs[c.ref])))].slice(0, 3).map(esc).join("; ");
+  const via = cand.origin === "transport" && id !== cand.origin_id ? ` <span class="legend">(carried along ${itemLink(cand.origin_id)})</span>` : "";
+  return `<a href="#src-${esc(id)}">${text || "no citation"}</a>${via}`;
+}
+/** The value as HTML: open values say "unknown" and what is known; a localized one says which localization it is. */
+function groupValueHtml(v, where) {
+  const { x, cand } = v;
+  const unknown = x.status === "open_unknown" && x.plain.trim() === "?";
+  let h = unknown ? "unknown" : tex(x.latex, false, where);
+  const b = cand.bounds;
+  if (b && (b.nonzero || b.contains?.length || b.surjects_onto?.length)) h += `; ${boundsHtml(b, cand.origin_id)}`;
+  const lm = locMark(v.loc);
+  if (lm) h = `<span class="legend" title="${esc(lm.w)}">${lm.k === "completion" ? `${lm.at}-complete (${lm.m})` : lm.k === "rationalization" ? "rationally (⊗ ℚ)" : "characteristic inverted"}:</span> ${h}`;
+  return h;
+}
+/** Status, verification (as the item has it, so that its date and checker show), proved in Lean for this very value. */
+function groupStatusHtml(a, c, v) {
+  const [, it] = kindOf(valueItem(v.cand));
+  // without the note, which the Sources list below carries once per result (a row each made a sphere's page 200 kB)
+  const vf = it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
+  return `${statusBadge(v.x.status)} ${verifBadge(vf)}${leanOf(a, c, v.cand).lq ? ' <span class="badge lean_proved">proved in Lean</span>' : ""}`;
+}
+/** Rows of one group: the group cell (rowspan) on the first, then value, status, source on each. */
+function groupRows(a, c, vals, lead, used, rowId) {
+  const where = `group page ${a.id}`;
+  if (!vals.length) return `<tr id="${rowId}">${lead(1)}<td>nothing catalogued yet</td><td></td><td></td></tr>`;
+  return vals.map((v, j) => `<tr${j ? "" : ` id="${rowId}"`}>${j ? "" : lead(vals.length)}<td>${groupValueHtml(v, where)}</td><td>${groupStatusHtml(a, c, v)}</td><td>${valueSource(v.cand, used)}</td></tr>`).join("");
+}
+/** The Sources list: every item a value on the page comes from, with all its citations and their locators. */
+function groupSources(used) {
+  if (!used.size) return "";
+  const lis = [...used].sort().map((id) => {
+    const [, it] = kindOf(id);
+    const cits = (it.citations || []).filter((c) => refs[c.ref]);
+    return `<li id="src-${esc(id)}">${itemLink(id)} ${verifBadge(it.verification)}<ul>${cits.map((c) => `<li><a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>` +
+      `${c.locator ? `, ${esc(c.locator)}` : ""}${citeRole(c)}</li>`).join("") || "<li>No citation.</li>"}</ul></li>`;
+  }).join("");
+  return `<h2 id="sources">Sources</h2><p class="legend">The results the values come from, each with its citations and the locator of the statement (theorem, table, page). ` +
+    `Open a result for its statement, its Lean statement and how to cite it.</p><ul class="cites">${lis}</ul>`;
+}
+const groupPlain = (v) => (v.x.status === "open_unknown" && v.x.plain.trim() === "?" ? null : plainLabel(v.x.latex));
+const unverifiedMark = (v) => (v.x.verification === "unverified" ? " (unverified)" : "");
+const KNOWN_WORDS = { integral: "known integrally", local: "known only at some primes", rational: "known only rationally", open: "open, with what is known", none: "not catalogued yet" };
+const knownLine = (all) => {
+  const n = countOf(all.map(knownKind));
+  return Object.keys(KNOWN_WORDS).filter((k) => n[k]).map((k) => `${n[k]} ${KNOWN_WORDS[k]}`).join(", ");
+};
+const GRID_NOTE = (a) => `<p>The same values in the <a href="${atlasPath(a.id)}">grid of the ${esc(atlasWords(a.id))} atlas</a>: each group above links its cell, ` +
+  `which also shows what the maps to the other atlases say and how to cite the cell. <a href="/conventions/">Conventions</a> explains the indexing, the marks and the status words.</p>`;
+const vanishing = rules.classical_vanishing;
+
+const groupPageCounts = { sphere: 0, stem: 0, noindex: 0 };
+for (const n of SPHERE_NS) {
+  const a = GU;
+  const used = new Set();
+  const rows = SPHERE_CELLS.get(n).map((c) => ({ c, i: c.source.i, k: c.source.i - n, vals: cellValues(c, a.bases, BASE_LOC) }));
+  const thin = thinPage(rows.map((r) => r.vals));
+  const S = `S${supNum(n)}`;
+  const kMax = rows.at(-1).k;
+  const lead = (r) => (span) => `<th scope="row"${span > 1 ? ` rowspan="${span}"` : ""}>${r.k}</th><td${span > 1 ? ` rowspan="${span}"` : ""}><a href="${cellUrl(a.id, null, r.c.target, r.c.source)}">π<sub>${r.i}</sub>(S<sup>${n}</sup>)</a>` +
+    `${r.k <= n - 2 && stemUrl(r.k) ? `<br><span class="legend">stable: <a href="${stemUrl(r.k)}">π<sub>${r.k}</sub><sup>s</sup></a></span>` : ""}</td>`;
+  const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`)).join("\n");
+  const known = rows.filter((r) => knownKind(r.vals) === "integral").map((r) => [r, r.vals[0]]);
+  const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${groupPlain(v)}${unverifiedMark(v)}`);
+  const zero = vanishing && n > 1 ? `<a href="${itemUrl(vanishing.id)}">π<sub>i</sub>(${S}) = 0 for i &lt; ${n}</a>` : "";
+  const lede = `${said.length ? `${esc(said.join(", "))}${zero ? `, and ${zero}` : ""}. ` : zero ? `${zero}. ` : ""}` +
+    `Below, every group π<sub>${n}+k</sub>(${S}) the atlas has, for k = 0 to ${kMax}: its value, its status and its source, down to the theorem or table.`;
+  const desc = fitList(`Homotopy groups of ${sphereWords(n)}: `, known.map(([r, v]) => `π${subNum(r.i)}(${S}) = ${groupPlain(v)}`),
+    `${known.length ? "" : "what is known of each group"}; each with status and source.`, 165);
+  page(sphereUrl(n), {
+    title: `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`,
+    description: desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`,
+    noindex: thin,
+    ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`Homotopy groups of ${S}`, null]]),
+    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by sphere</p>
+<h1>Homotopy groups of ${sphereWords(n)}, π<sub>${n}+k</sub>(${S})</h1>
+<p class="lede">${lede}</p>
+<p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.${thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : ""}</p>
+<div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. Each group links its cell in the grid.</caption>
+<thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
+${body_rows}
+</tbody></table></div>
+${groupSources(used)}
+${GRID_NOTE(a)}
+<p>Other spheres: ${SPHERE_NS.map((m) => (m === n ? `<strong>S<sup>${m}</sup></strong>` : `<a href="${sphereUrl(m)}">S<sup>${m}</sup></a>`)).join(" · ")}</p>`,
+  });
+  groupPageCounts.sphere++;
+  if (thin) groupPageCounts.noindex++;
+}
+
+for (const [k, c] of STEM_CELLS) {
+  if (!STEM_PAGE.has(k)) continue;
+  const a = GS;
+  const used = new Set();
+  const vals = cellValues(c, a.bases, BASE_LOC);
+  const thin = thinPage([vals]);
+  const P = `π${subNum(k)}ˢ`;
+  const z = vals.find((v) => v.key === "Z" && v.x.status === "proved");
+  const lead = (span) => `<td${span > 1 ? ` rowspan="${span}"` : ""}><a href="${cellUrl(a.id, null, c.target || {}, c.source)}">π<sub>${k}</sub><sup>s</sup></a></td>`;
+  const table = groupRows(a, c, vals, lead, used, `pi-s-${k}`);
+  // the unstable groups of this stem, up to the first sphere in the stable range (Freudenthal: n ≥ k + 2)
+  const unstable = GU ? SPHERE_NS.filter((n) => n <= k + 2).map((n) => [n, (SPHERE_CELLS.get(n) || []).find((x) => x.source.i - n === k)]).filter(([, x]) => x) : [];
+  const uRows = unstable.map(([n, x]) => {
+    const v = cellValues(x, GU.bases, BASE_LOC)[0];
+    return `<tr><th scope="row">${n}</th><td><a href="${sphereUrl(n)}#pi-${n + k}">π<sub>${n + k}</sub>(S<sup>${n}</sup>)</a></td><td>${v ? groupValueHtml(v, `group page ${GU.id}`) : "nothing catalogued yet"}</td>` +
+      `<td>${v ? groupStatusHtml(GU, x, v) : ""}</td></tr>`;
+  }).join("");
+  const freud = mapRules.freudenthal_iso;
+  const stable = `${P} = π<sub>n+${k}</sub>(S<sup>n</sup>) for every n ≥ ${k + 2}${freud ? ` (<a href="/maps/#rule-${freud.id}">Freudenthal suspension</a>)` : ""}`;
+  const srcText = (v) => { const [, it] = kindOf(valueItem(v.cand)); const c0 = (v.cand.citations || it?.citations || []).find((x) => refs[x.ref]); return c0 ? shortRef(refs[c0.ref]) : ""; };
+  const lede = z ? `${esc(`${P} = ${groupPlain(z)}`)}${esc(unverifiedMark(z))}: the ${ordinal(k)} stable homotopy group of spheres, ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
+    : `The atlas does not have ${esc(P)}, the ${ordinal(k)} stable homotopy group of spheres, as an integral group; below is what it has${vals.length ? "" : ": nothing yet"}. ${stable}.`;
+  const parts = vals.map((v) => { const p = groupPlain(v); const lm = locMark(v.loc); return lm ? `${lm.k === "completion" ? `${lm.at}-complete` : "rationally"} ${p ?? "unknown"}` : p ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})` : "not known integrally"; });
+  const descZ = z && `${P} = ${groupPlain(z)}${unverifiedMark(z)}, the ${ordinal(k)} stable homotopy group of spheres: ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
+  const descTail = " With its status, its source and the unstable groups of the stem.";
+  const desc = z ? (descZ.length + descTail.length <= 168 ? descZ + descTail : descZ)
+    : fitList(`${P}, the ${ordinal(k)} stable homotopy group of spheres: `, parts.length ? parts : ["nothing catalogued yet"], ". Each with status and source.", 165);
+  page(STEM_PAGE.get(k), {
+    title: `${P}: the ${ordinal(k)} stable homotopy group of spheres`,
+    description: desc,
+    noindex: thin,
+    ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`${P}, the ${ordinal(k)} stable stem`, null]]),
+    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by stem</p>
+<h1>The ${ordinal(k)} stable homotopy group of spheres, π<sub>${k}</sub><sup>s</sup></h1>
+<p class="lede">${lede}</p>
+<div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. The group links its cell in the grid.</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
+${table}
+</tbody></table></div>
+${uRows ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's page, with the source.</p>
+<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead><tbody>${uRows}</tbody></table></div>` : ""}
+${groupSources(used)}
+${GRID_NOTE(a)}
+<p>Neighbouring stems: ${[k - 1, k + 1].filter((j) => stemUrl(j)).map((j) => `<a href="${stemUrl(j)}">π<sub>${j}</sub><sup>s</sup></a>`).join(" · ")} · <a href="${atlasPath(a.id)}#by-stem">all stems</a></p>`,
+  });
+  groupPageCounts.stem++;
+  if (thin) groupPageCounts.noindex++;
 }
 
 // ---------- the concept map: the atlases and the maps between them, as one SVG (UX review 2026-12-07) ----------
@@ -2129,7 +2326,7 @@ ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/data/${a.path}-cell
 ## Pages
 
 ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/${a.path}/): the grid`).join("\n")}
-- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
+${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}${sphereUrl(SPHERE_NS[0])}): ${ORIGIN}${atlasPath(GU.id)}s/<n>/ for n = ${SPHERE_NS[0]} to ${SPHERE_NS.at(-1)}, every group pi_{n+k}(S^n) with value, status and source\n` : ""}${STEM_PAGE.size ? `- [Stable stems, one page per stem](${ORIGIN}${STEM_PAGE.values().next().value}): ${ORIGIN}${atlasPath(GS.id)}stem/<k>/, the stem pi_k^s with value, status and source; a stem whose value an entry gives has the entry's page instead (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n` : ""}- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
 - [Lean](${ORIGIN}/lean/): the Lean statements and which are proved
 - [References](${ORIGIN}/refs/)
 
@@ -2192,4 +2389,4 @@ if (problems.length) {
 const ts = texStats();
 const big = files.filter((f) => f.endsWith(".html")).map((f) => [statSync(f).size, relative(OUT, f)]).sort((x, y) => y[0] - x[0])[0];
 console.log(`build: ${pages.size + 1} pages, ${files.length} files, ${texCount()} formulas (${ts.plain} inline as plain HTML, ${ts.katex} by KaTeX` +
-  `${ts.mismatch.length ? `, ${ts.mismatch.length} of them read differently by plainmath.mjs` : ""}), largest page ${big[1]} ${(big[0] / 1048576).toFixed(2)} MB, ${DATA.size} data modules, ${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`);
+  `${ts.mismatch.length ? `, ${ts.mismatch.length} of them read differently by plainmath.mjs` : ""}), ${groupPageCounts.sphere} sphere and ${groupPageCounts.stem} stem pages (${groupPageCounts.noindex} noindex), largest page ${big[1]} ${(big[0] / 1048576).toFixed(2)} MB, ${DATA.size} data modules, ${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`);

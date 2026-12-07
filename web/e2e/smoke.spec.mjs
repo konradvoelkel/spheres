@@ -230,6 +230,56 @@ test("search metadata: the dataset, breadcrumbs, canonicals and the sitemap agre
   expect(xml).toContain(`${full[0]}</loc>`);
 });
 
+// Group pages (SEO audit 2026-12-07, item 5): a page per classical sphere and per stable stem states each group with its
+// value, status and source, without JavaScript; a stem that an entry gives links the entry; thin pages stay out of search.
+test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰, stems, the drawer's link, thin pages noindex", async ({ page, request, baseURL }) => {
+  const w = watch(page, baseURL);
+  const canon = (html) => new URL(html.match(/<link rel="canonical" href="([^"]*)"/)[1]).pathname;
+  const xml = readFileSync("dist/sitemap.xml", "utf8");
+  // the sphere page: self-canonical, indexable, in the sitemap, no script but the download button's
+  const html = await (await request.get("/classical-unstable/s/10/")).text();
+  expect(canon(html)).toBe("/classical-unstable/s/10/");
+  expect(html).not.toContain('<meta name="robots" content="noindex">');
+  expect(html).not.toContain("/assets/app.js");
+  expect(html).toMatch(/<meta name="description" content="Homotopy groups of the 10-sphere: π₁₀\(S¹⁰\) = ℤ, π₁₁\(S¹⁰\) = ℤ\/2, /);
+  expect(xml).toContain("/classical-unstable/s/10/</loc>");
+  await page.goto("/classical-unstable/s/10/");
+  await expect(page).toHaveTitle(/^π_\{10\+k\}\(S¹⁰\): homotopy groups of the 10-sphere/);
+  await expect(page.locator("h1")).toContainText("Homotopy groups of the 10-sphere");
+  const row = page.locator("tr#pi-17");
+  await expect(row).toContainText("π17(S10)");
+  await expect(row).toContainText("Z/240");
+  await expect(row.locator(".badge.proved")).toHaveText("proved");
+  await expect(row).toContainText("Toda 1962");
+  await expect(row.locator('a[href="/classical-unstable/#cell=10_17"]')).toHaveCount(1);
+  await expect(row.locator('a[href="/classical-stable/stem/7/"]')).toHaveCount(1);       // in the stable range
+  // the row's source links the full citation list below the table, with the locators of the table
+  await row.locator('a[href="#src-toda_1962_unstable_tables"]').click();
+  await expect(page.locator("#src-toda_1962_unstable_tables")).toContainText("Ch. XIV, Table I, p. 186");
+  // a stem page; a stem that an entry gives has no page of its own, the atlas page lists both kinds
+  const stem = await (await request.get("/classical-stable/stem/17/")).text();
+  expect(canon(stem)).toBe("/classical-stable/stem/17/");
+  expect(stem).toContain("<title>π₁₇ˢ: the 17th stable homotopy group of spheres · Atlas of Spheres</title>");
+  expect(stem).toContain('<a href="/classical-unstable/s/10/#pi-27">');
+  expect(xml).toContain("/classical-stable/stem/17/</loc>");
+  expect(readdirSync("dist/classical-stable/stem")).not.toContain("61");
+  await page.goto("/classical-stable/");
+  await expect(page.locator('#by-stem ~ p a[href="/classical-stable/e/classical_stable_pi_61/"]')).toHaveText("61");
+  await expect(page.locator('#by-stem ~ p a[href="/classical-stable/stem/17/"]')).toHaveText("17");
+  // nothing beyond rational information: noindex, out of the sitemap
+  const thin = await (await request.get("/classical-stable/stem/127/")).text();
+  expect(thin).toContain('<meta name="robots" content="noindex">');
+  expect(xml).not.toContain("/classical-stable/stem/127/</loc>");
+  // the explorer's drawer links the sphere's page at the group's row; the atlas page lists the spheres
+  await page.goto("/classical-unstable/#cell=10_17");
+  await expect(page.locator("#drawer")).toBeVisible();
+  await expect(page.locator('#drawer a[href="/classical-unstable/s/10/#pi-17"]')).toBeVisible();
+  await expect(page.locator('#by-sphere ~ p a[href="/classical-unstable/s/10/"]')).toHaveCount(1);
+  expect(await (await request.get("/llms.txt")).text()).toContain("/classical-unstable/s/<n>/");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
+});
+
 test("preview images: every page links one, 1200×630, an atlas's pages the corner of its grid", async ({ request }) => {
   const og = (html) => new URL(html.match(/<meta property="og:image" content="([^"]*)"/)[1]).pathname;
   const locs = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
