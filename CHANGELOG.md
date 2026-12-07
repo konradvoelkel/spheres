@@ -17,7 +17,9 @@
   (`research/data-api.md`). `atlas.json` holds the items; these files hold the values after expansion, rules and
   transport, as the grids show them, with sources and locators, status and verification, localization, and each cell's
   address. 6,058 cells and 13,431 values; 19.9 MB, about 0.65 MB gzipped. Schema `/data/cells.schema.json`
-  (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26).
+  (`format_version` 1), a page `/data/` with an example, "Data" in the footer (SPEC §13.26). Live the same day; the
+  server sends `Access-Control-Allow-Origin: *` on every `.json` outside `/api` and `/mod`, so notebooks and other
+  sites can read the files (server repo, role `spheres`).
 
 ## 2026-12-07 — wild guesses in the drawer, not over the grid
 

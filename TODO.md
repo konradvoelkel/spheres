@@ -158,10 +158,8 @@ Needs Konrad:
 
 ### Code
 
-- [ ] `/data/` (SPEC §13.26, `research/data-api.md`): server repo, role `spheres`: `Access-Control-Allow-Origin: *`
-  on GET of `/data/*.json`, `/atlas.json`, `/atlas.schema.json` and `/lean/*.json`, so pages on other sites
-  (notebooks, other atlases) can read them. Konrad: whether a local MCP server over `/data/cells.json` is wanted before
-  M14 (a stdio package; no remote MCP, no dynamic API).
+- [ ] `/data/` (SPEC §13.26, `research/data-api.md`): Konrad: whether a local MCP server over `/data/cells.json` is
+  wanted before M14 (a stdio package; no remote MCP, no dynamic API).
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
