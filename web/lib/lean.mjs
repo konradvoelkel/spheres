@@ -43,6 +43,24 @@ export function proofShort(s) {
   return proofLabel(s);
 }
 
+/**
+ * The statements the audit counts as proved, grouped by atlas item in file order (Konrad, 2026-12-07: all that is
+ * proved in one place). Only the audit's word counts: an edited proof without an audit is not listed.
+ */
+export const PROVED_KINDS = [["proved", "Proved"], ["proved modulo placeholders", "Proved modulo placeholders"]];
+export function provedRows(LN) {
+  return PROVED_KINDS.map(([audit, head]) => {
+    const statements = LN.statements.filter((s) => s.audit === audit);
+    return { audit, head, statements, items: Object.entries(Object.groupBy(statements, (s) => s.item)) };
+  });
+}
+
+/** A declaration's name after its item, e.g. `n1_i1` for `AtlasOfSpheres.ClassicalUnstable.toda_unstable_table.n1_i1`. */
+export function shortDecl(decl, item) {
+  const i = decl.lastIndexOf(`.${item}.`);
+  return i < 0 ? decl : decl.slice(i + item.length + 2);
+}
+
 /** The Lean text of a statement: the generated head and the proof below ATLAS-PROOF as the file holds it. */
 export function stmtCode(s, withDoc) {
   const proof = s.proof === "edited" && s.proof_text ? s.proof_text : s.proof === "sorry" ? "  sorry" : "  …";

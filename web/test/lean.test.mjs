@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor } from "../lib/lean.mjs";
+import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, provedRows, shortDecl } from "../lib/lean.mjs";
 
 const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
   ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
@@ -104,4 +104,20 @@ test("placeholder docs: Lean's Unicode notation becomes TeX, names stay code", a
   for (const code of ["Spec k", "name", "-1", "GW~(k)"]) assert.equal(docTex(code), null, code);
   assert.deepEqual(docParts("the `C₂`-equivariant stem over `Spec k`."),
     [["text", "the "], ["tex", "C_{2}", "C₂"], ["text", "-equivariant stem over "], ["code", "Spec k"], ["text", "."]]);
+});
+
+test("the proved list takes only the audit's word, grouped by item", () => {
+  const P = { statements: [
+    st("t.n1_i1", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i1" }),
+    st("t.n1_i2", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i2" }),
+    st("e1", "e1", "entry", "ms", "X", [], { audit: "proved modulo placeholders", decl: "AtlasOfSpheres.MS.e1" }),
+    st("e2", "e2", "entry", "ms", "X", [], { proof: "edited" }),
+    st("e3", "e3", "entry", "ms", "X", [], { audit: "sorry" }),
+  ] };
+  const [proved, modulo] = provedRows(P);
+  assert.equal(proved.audit, "proved");
+  assert.deepEqual(proved.items.map(([id, xs]) => [id, xs.map((x) => x.key)]), [["t", ["t.n1_i1", "t.n1_i2"]]]);
+  assert.deepEqual(modulo.statements.map((x) => x.key), ["e1"]);
+  assert.equal(shortDecl("AtlasOfSpheres.CU.t.n1_i1", "t"), "n1_i1");
+  assert.equal(shortDecl("AtlasOfSpheres.MS.e1", "e1"), "AtlasOfSpheres.MS.e1");
 });
