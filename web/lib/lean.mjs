@@ -27,9 +27,11 @@ export function byItem(LN) {
  * What is known of a statement's proof, without claiming more: the audit's classification where the
  * audit ran on it, otherwise what the file holds below ATLAS-PROOF.
  */
+// A `sorry` is "proof not yet formalized" everywhere (Konrad, 2026-12-07): "not proved yet (sorry)" beside "proved in
+// the literature" read as a contradiction (SEO audit 2026-12-07: 208 rows on /lean/).
 export function proofLabel(s) {
-  if (s.audit) return s.audit === "sorry" ? "not proved yet (sorry)" : s.audit;
-  if (s.proof === "sorry") return "sorry";
+  if (s.audit) return s.audit === "sorry" ? "proof not yet formalized" : s.audit;
+  if (s.proof === "sorry") return "proof not yet formalized";
   if (s.proof === "edited") return "proof edited, not audited";
   return "not in the Lean files";
 }
@@ -38,9 +40,7 @@ export function proofLabel(s) {
  * from a table loses the column header and "not proved yet" beside a value would read as an open problem (SEO audit
  * 2026-12-07; Konrad: "not yet formalized"). */
 export function proofShort(s) {
-  if (s.audit === "proved") return "✓ proved in Lean";
-  if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return "proof not yet formalized";
-  return proofLabel(s);
+  return s.audit === "proved" ? "✓ proved in Lean" : proofLabel(s);
 }
 
 /**
@@ -67,11 +67,12 @@ export function stmtCode(s, withDoc) {
   return `${withDoc && s.doc ? `${s.doc}\n` : ""}${s.head} := by\n${proof}`;
 }
 
-/** Escaped Lean text with the adapter's names (`names`) linked to their source on the same page. */
-export function linkDecls(html, names) {
+/** Escaped Lean text with the adapter's names (`names`) linked to their definition: on the same page, or on the page
+ *  `page` (the glossary on /lean/, which item pages link instead of repeating it). */
+export function linkDecls(html, names, page = "") {
   if (!names?.length) return html;
   const alt = [...names].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-  return html.replace(new RegExp(`(?<![\\p{L}\\p{N}_.'])(${alt})(?![\\p{L}\\p{N}_'])`, "gu"), (n) => `<a href="#${leanDefAnchor(n)}">${n}</a>`);
+  return html.replace(new RegExp(`(?<![\\p{L}\\p{N}_.'])(${alt})(?![\\p{L}\\p{N}_'])`, "gu"), (n) => `<a href="${page}#${leanDefAnchor(n)}">${n}</a>`);
 }
 
 /** One statement to show for an atlas: an entry, else a family, a rule, a table cell; the shortest of its kind. */

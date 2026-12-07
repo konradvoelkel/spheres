@@ -609,10 +609,11 @@ function initGrid(D, P) {
       row("Verification", v.vf.replace("_", " ") + (item.vb ? " by Claude" : "") + (v.lq ? "; proved in Lean" : ""));
       row("Source", `${ORIGIN[v.o]}: ${item.title || v.i}${v.via ? ` (via ${D.items[v.via]?.title || v.via})` : ""}`);
       if (v.note) row("How", v.note);
-      // An item page has its statements under #lean; a map rule's url is already an anchor on /maps/, and its statement
-      // sits on /lean/ (leanAnchor in web/lib/lean.mjs; a double "#" went nowhere, Konrad 2026-12-07).
-      const leanUrl = item.url?.includes("#") ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : `${item.url}#lean`;
-      if (v.lq && item.url && !item.url.includes("#")) row("Lean", `<a href="${esc(`${item.url}#${v.lq}`)}">this cell's statement in Lean 4</a>, proved`, true);
+      // An item page has its statements under #lean, a table its own Lean page (item.lu); a map rule's url is already an
+      // anchor on /maps/, and its statement sits on /lean/ (leanAnchor in web/lib/lean.mjs; a double "#" went nowhere,
+      // Konrad 2026-12-07).
+      const leanUrl = item.url?.includes("#") ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : item.lu || `${item.url}#lean`;
+      if (v.lq && item.url && !item.url.includes("#")) row("Lean", `<a href="${esc(`${item.lu || item.url}#${v.lq}`)}">this cell's statement in Lean 4</a>, proved`, true);
       else if (item.ln && item.url) row("Lean", `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));

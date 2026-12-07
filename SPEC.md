@@ -579,14 +579,18 @@ proof use, closed under their own code.
 `/lean/` shows the counts (statements, those needing no placeholder, those needing one, skipped by
 reason; per atlas and kind, a map rule under the atlas it starts from, or under its target when only the target needs placeholders, 2026-12-07), the placeholders as "what mathlib and TauCeti are missing" (2026-12-07; before: "what mathlib would need") with the items that need
 each, per atlas one statement and a collapsed list by item, the map rules' statements, every skipped
-item with its reason, the hand-named `mathlib_targets`, and the toolchain and checks. Every entry,
-table, family and rule page has a Lean section with its statement(s) or the reason there is none; a
-table links each value to its cell's statement. Each statement shows its proof as the file holds it
-(never an ellipsis: Konrad read `by …` as "nothing here", 2026-12-07) and above it whether it is
-proved, with the audited axioms, or "not proved yet" for `sorry`; a table's Lean column says the same
-per cell. Below the statements, the adapter's definitions and lemmas they use (`SpherePi`,
-`spherePi_one_one`, …), with their names linked in the statements and proofs. The page never calls a
-statement proved while it depends on a placeholder or on `sorry`.
+item with its reason, the hand-named `mathlib_targets`, the adapter's definitions and lemmas once, as a
+glossary (`/lean/#glossary`, "What the names mean": `SpherePi`, `spherePi_one_one`, …), and the toolchain and
+checks. Every entry, table, family and rule page has a Lean section with its statement(s) or the reason there is
+none; a table's statements, one per value, are on a page of their own, `<table page>/lean/`, and the table links
+each value to its cell's statement there (SEO audit 2026-12-07: Lean was 83–96 % of a table page's text). Each
+statement shows its proof as the file holds it (never an ellipsis: Konrad read `by …` as "nothing here",
+2026-12-07) and above it whether it is proved, with the audited axioms, or "proof not yet formalized" for `sorry`
+(the same words on `/lean/` and in a table's Lean column). The names of the adapter are linked in the statements
+and proofs to the glossary on `/lean/`; one line under the statements says so (until 2026-12-07 every item page
+repeated the definitions it uses, folded). A "proved in Lean" badge links the Lean section, or the value's own
+statement on a sphere's or stem's page. The page never calls a statement proved while it depends on a placeholder
+or on `sorry`.
 
 ### 5.6 Companions (Konrad, 2026-12-07)
 
@@ -657,6 +661,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
 | `/<atlas-path>/s/<p>-<q>/` | grid page per target sphere of a paged atlas (no-JS fallback, linkable) |
 | `/<atlas-path>/e/<id>/` | **canonical entry page**: statement, value, sketch, citations with locators, techniques, implications, verification, Lean box, "cite this" (BibTeX + stable URL), dataset version |
 | `/<atlas-path>/f/<id>/`, `/t/<id>/`, `/r/<id>/` | family page with its parameter constraints and expanded cells; table page; rule page |
+| `/<atlas-path>/t/<id>/lean/` | a table's Lean statements, one per value (2026-12-07; §5.5) |
 | `/maps/` | the maps between atlases and their map rules (replaces `/projection/`) |
 | `/open/` | open problems (§13.4, §13.13, §13.22) |
 | `/tools/` | computational tools (§13.17) |

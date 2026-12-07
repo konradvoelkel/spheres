@@ -28,8 +28,9 @@ test("anchors have no dots, so they work as CSS selectors and fragment targets",
 });
 
 test("proof labels never claim more than the audit or the file says", () => {
-  assert.equal(proofLabel({ proof: "sorry", audit: null }), "sorry");
-  assert.equal(proofLabel({ proof: "sorry", audit: "sorry" }), "not proved yet (sorry)");
+  // sorry is "proof not yet formalized" everywhere, never "not proved yet" beside "proved in the literature" (SEO audit 2026-12-07)
+  assert.equal(proofLabel({ proof: "sorry", audit: null }), "proof not yet formalized");
+  assert.equal(proofLabel({ proof: "sorry", audit: "sorry" }), "proof not yet formalized");
   assert.equal(proofLabel({ proof: "edited", audit: null }), "proof edited, not audited");
   assert.equal(proofLabel({ proof: "edited", audit: "proved modulo placeholders" }), "proved modulo placeholders");
   assert.equal(proofLabel({ proof: "missing", audit: null }), "not in the Lean files");
@@ -59,6 +60,8 @@ test("adapter names link to their source: whole names only, the longest first", 
   assert.equal(linkDecls("MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx", names), "MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx");
   assert.equal(linkDecls("(stableStemι k j)", names), '(<a href="#lean-def-stableStemι">stableStemι</a> k j)');
   assert.equal(linkDecls("x", []), "x");
+  // an item page links the names to the glossary on /lean/ instead of repeating it
+  assert.equal(linkDecls("(Sphere n)", names, "/lean/"), '(<a href="/lean/#lean-def-Sphere">Sphere</a> n)');
 });
 
 test("statements and skips by item", () => {

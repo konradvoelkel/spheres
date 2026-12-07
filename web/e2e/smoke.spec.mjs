@@ -838,23 +838,29 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await row.locator('a[href$="#lean"]').first().click();
   await expect(page).toHaveURL(/\/c2-stable\/t\/[^/]+\/#lean$/);
   await expect(page.locator("h2#lean + dl.facts")).toContainText("C2StablePi");
-  // every value of a table links to its own statement
-  const cell = page.locator('td a[href^="#lean-"]').first();
-  const target = (await cell.getAttribute("href")).slice(1);
-  await expect(page.locator(`#${target} pre`)).toContainText("C2StablePi");
+  // every value of a table links to its own statement, on the table's Lean page (SEO audit 2026-12-07)
+  const cell = page.locator('td a[href*="/lean/#lean-"]').first();
+  const href = await cell.getAttribute("href");
+  await page.goto(href);
+  await expect(page.locator(`#${href.split("#")[1]} pre`)).toContainText("C2StablePi");
   // a family on mathlib's homotopy groups only, proved with TauCeti, and an entry without a statement, with the reason
   await page.goto("/classical-unstable/f/pi_i_s1_vanishing/");
   await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
   await expect(page.locator("#lean-pi_i_s1_vanishing")).toContainText("theorem pi_i_s1_vanishing");
-  // the top of the trust ladder (Konrad, 2026-12-07: no expert review): every Lean statement proved, so the badge
+  // the top of the trust ladder (Konrad, 2026-12-07: no expert review): every Lean statement proved, so the badge, a link
+  // to the Lean section
   await expect(page.locator(".badge.lean_proved")).toHaveText("proved in Lean");
+  await expect(page.locator(".badge.lean_proved")).toHaveAttribute("href", "/classical-unstable/f/pi_i_s1_vanishing/#lean");
   await expect(page.locator("main")).not.toContainText("expert reviewed");
   // a table cell's statement shows its proof and says whether it is proved (Konrad, 2026-12-07: "by …" read as nothing);
-  // the lemma the proof names is on the same page, with its source
+  // the statements are on the table's Lean page, the lemma the proof names in the glossary on /lean/
   await page.goto("/classical-unstable/t/toda_unstable_table/");
-  await expect(page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]')).toHaveText("✓ proved in Lean");
-  await expect(page.locator('td a[href="#lean-toda_unstable_table-n2_i4"]')).toHaveText("proof not yet formalized");
-  await page.locator('td a[href="#lean-toda_unstable_table-n1_i1"]').click();
+  const lp = "/classical-unstable/t/toda_unstable_table/lean/";
+  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n1_i1"]`)).toHaveText("✓ proved in Lean");
+  await expect(page.locator(`td a[href="${lp}#lean-toda_unstable_table-n2_i4"]`)).toHaveText("proof not yet formalized");
+  await expect(page.locator('h2#lean ~ p a[href="/classical-unstable/t/toda_unstable_table/lean/"]')).toHaveCount(1);
+  await page.locator(`td a[href="${lp}#lean-toda_unstable_table-n1_i1"]`).click();
+  await expect(page).toHaveURL(new RegExp(`${lp}#lean-toda_unstable_table-n1_i1$`));
   const n1i1 = page.locator("#lean-toda_unstable_table-n1_i1");
   await expect(n1i1).toBeVisible();
   await expect(n1i1.locator(".lean-proof")).toContainText("✓ proved");
@@ -862,7 +868,8 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(n1i1.locator("pre")).not.toContainText("…");
   await expect(page.locator("#lean-toda_unstable_table-n2_i4 .lean-proof")).toContainText("proof not yet formalized");
   await expect(page.locator("#lean-toda_unstable_table-n2_i4 pre")).toContainText("sorry");
-  await n1i1.locator('pre a[href="#lean-def-spherePi_one_one"]').click();
+  await n1i1.locator('pre a[href="/lean/#lean-def-spherePi_one_one"]').click();
+  await expect(page).toHaveURL(/\/lean\/#lean-def-spherePi_one_one$/);
   await expect(page.locator("#lean-def-spherePi_one_one")).toBeVisible();
   await expect(page.locator("#lean-def-spherePi_one_one")).toContainText("Circle.fundamentalGroupMulEquiv");
   await page.goto("/motivic-unstable/e/pi_1_0_of_s_2_1/");
@@ -1377,17 +1384,20 @@ test("item page: the other atlases in a few lines, under a quarter of the page's
 
 // SEO audit 2026-12-07, fix 12: a table page shows its values as the source lays them out (Toda: rows n, columns k),
 // first; the list of every value with its note follows, and the Lean statements stay folded.
-test("table pages: the values as Toda's n×k table first, the Lean statements folded", async ({ page, request }) => {
+// Since the second round of the audit, the Lean statements are on a page of their own (<table>/lean/): Lean was 83–96 %
+// of a table page's text.
+test("table pages: the values as Toda's n×k table first, the Lean statements on their own page", async ({ page, request }) => {
   const url = "/classical-unstable/t/toda_1962_unstable_tables/";
   const html = await (await request.get(url)).text();
   const at = (s) => html.indexOf(s);
   expect(at('<table class="values-matrix">')).toBeGreaterThan(0);
   expect(at('<table class="values-matrix">')).toBeLessThan(at("<h2>Statement</h2>"));
   expect(at("<h2>Statement</h2>")).toBeLessThan(at("Each value: note, sources, Lean"));
-  expect(at("Each value: note, sources, Lean")).toBeLessThan(at('<div class="lean-stmt"'));
-  // every Lean statement inside the fold
-  const fold = html.slice(at('<details class="lean"><summary>The '));
-  expect(fold.slice(0, fold.indexOf("</details>")).match(/<div class="lean-stmt"/g).length).toBe(html.match(/<div class="lean-stmt"/g).length);
+  expect(html).not.toContain('<div class="lean-stmt"');
+  expect(html).not.toContain("theorem ");
+  const lean = await (await request.get(`${url}lean/`)).text();
+  expect(lean.match(/<div class="lean-stmt"/g).length).toBe(new Set(html.match(/\/lean\/#lean-[^"]+/g)).size);
+  expect(lean).toContain(`href="${url}"`);
   await page.goto(url);
   const m = page.locator("table.values-matrix");
   const heads = await m.locator("thead th").allTextContents();
@@ -1401,6 +1411,31 @@ test("table pages: the values as Toda's n×k table first, the Lean statements fo
   await page.goto("/classical-stable/t/toda_stable_stems/");
   await expect(page.locator("table.values-matrix tbody th")).toHaveText(["0", "10"]);
   await expect(page.locator("table.values-matrix tbody tr").first().locator("td").nth(7)).toContainText(/[ℤZ]\/240/);
+});
+
+// SEO audit 2026-12-07, second round: the Lean boilerplate once. TauCeti.lean's definitions are a glossary on /lean/,
+// which item pages link; /lean/ says "proof not yet formalized" for sorry; the "proved in Lean" badge is a link.
+test("Lean boilerplate: the names once on /lean/, item pages link there, the badge links the statement", async ({ page, request }) => {
+  const lean = await (await request.get("/lean/")).text();
+  expect(lean).toContain('<h2 id="glossary">What the names mean</h2>');
+  for (const n of ["Sphere", "SpherePi", "StableStem", "spherePi_one_one"]) expect(lean).toContain(`<pre id="lean-def-${n}">`);
+  expect(lean).not.toContain("not proved yet (sorry)");
+  expect(lean).toContain("proof not yet formalized");
+  const url = "/classical-stable/e/classical_stable_pi_61/";
+  const html = await (await request.get(url)).text();
+  expect(html).not.toContain("What the names mean:");
+  expect(html).not.toContain('<pre id="lean-def-');
+  expect(html).toContain('href="/lean/#glossary"');
+  expect(html).toContain('<a href="/lean/#lean-def-StableStem">StableStem</a>');
+  const leanText = html.slice(html.indexOf('<h2 id="lean">'), html.indexOf("<h2>How to cite</h2>"));
+  expect(extractedWords(leanText) / extractedWords(html.slice(html.indexOf("<body>")))).toBeLessThan(0.15);
+  // π₃(S²) = ℤ on the page of S²: proved in Lean, the badge a link to the statement on the Toda table's Lean page
+  await page.goto("/classical-unstable/s/2/");
+  const badge = page.locator("tr#pi-3 a.badge.lean_proved");
+  await expect(badge).toHaveText("proved in Lean");
+  await expect(badge).toHaveAttribute("href", "/classical-unstable/t/toda_unstable_table/lean/#lean-toda_unstable_table-n2_i3");
+  await badge.click();
+  await expect(page.locator("#lean-toda_unstable_table-n2_i3 .lean-proof")).toContainText("✓ proved in Lean");
 });
 
 // SEO audit 2026-12-07, fix 11: KaTeX's stylesheet as served lets formulas show in a fallback font while theirs loads.
