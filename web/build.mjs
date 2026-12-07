@@ -1716,7 +1716,7 @@ function groupSources(used) {
   return `<h2 id="sources">Sources</h2><p class="legend">The results the values come from, each with its citations and the locator of the statement (theorem, table, page). ` +
     `Open a result for its statement, its Lean statement and how to cite it.</p><ul class="cites">${lis}</ul>`;
 }
-const groupPlain = (v) => (v.x.status === "open_unknown" && v.x.plain.trim() === "?" ? null : plainLabel(v.x.latex));
+const valuePlain = (v) => (v.x.status === "open_unknown" && v.x.plain.trim() === "?" ? null : plainLabel(v.x.latex));
 const unverifiedMark = (v) => (v.x.verification === "unverified" ? " (unverified)" : "");
 const KNOWN_WORDS = { integral: "known integrally", local: "known only at some primes", rational: "known only rationally", open: "open, with what is known", none: "not catalogued yet" };
 const knownLine = (all) => {
@@ -1739,11 +1739,11 @@ for (const n of SPHERE_NS) {
     `${r.k <= n - 2 && stemUrl(r.k) ? `<br><span class="legend">stable: <a href="${stemUrl(r.k)}">π<sub>${r.k}</sub><sup>s</sup></a></span>` : ""}</td>`;
   const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`)).join("\n");
   const known = rows.filter((r) => knownKind(r.vals) === "integral").map((r) => [r, r.vals[0]]);
-  const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${groupPlain(v)}${unverifiedMark(v)}`);
+  const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}${unverifiedMark(v)}`);
   const zero = vanishing && n > 1 ? `<a href="${itemUrl(vanishing.id)}">π<sub>i</sub>(${S}) = 0 for i &lt; ${n}</a>` : "";
   const lede = `${said.length ? `${esc(said.join(", "))}${zero ? `, and ${zero}` : ""}. ` : zero ? `${zero}. ` : ""}` +
     `Below, every group π<sub>${n}+k</sub>(${S}) the atlas has, for k = 0 to ${kMax}: its value, its status and its source, down to the theorem or table.`;
-  const desc = fitList(`Homotopy groups of ${sphereWords(n)}: `, known.map(([r, v]) => `π${subNum(r.i)}(${S}) = ${groupPlain(v)}`),
+  const desc = fitList(`Homotopy groups of ${sphereWords(n)}: `, known.map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}`),
     `${known.length ? "" : "what is known of each group"}; each with status and source.`, 165);
   page(sphereUrl(n), {
     title: `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`,
@@ -1786,10 +1786,10 @@ for (const [k, c] of STEM_CELLS) {
   const freud = mapRules.freudenthal_iso;
   const stable = `${P} = π<sub>n+${k}</sub>(S<sup>n</sup>) for every n ≥ ${k + 2}${freud ? ` (<a href="/maps/#rule-${freud.id}">Freudenthal suspension</a>)` : ""}`;
   const srcText = (v) => { const [, it] = kindOf(valueItem(v.cand)); const c0 = (v.cand.citations || it?.citations || []).find((x) => refs[x.ref]); return c0 ? shortRef(refs[c0.ref]) : ""; };
-  const lede = z ? `${esc(`${P} = ${groupPlain(z)}`)}${esc(unverifiedMark(z))}: the ${ordinal(k)} stable homotopy group of spheres, ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
+  const lede = z ? `${esc(`${P} = ${valuePlain(z)}`)}${esc(unverifiedMark(z))}: the ${ordinal(k)} stable homotopy group of spheres, ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
     : `The atlas does not have ${esc(P)}, the ${ordinal(k)} stable homotopy group of spheres, as an integral group; below is what it has${vals.length ? "" : ": nothing yet"}. ${stable}.`;
-  const parts = vals.map((v) => { const p = groupPlain(v); const lm = locMark(v.loc); return lm ? `${lm.k === "completion" ? `${lm.at}-complete` : "rationally"} ${p ?? "unknown"}` : p ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})` : "not known integrally"; });
-  const descZ = z && `${P} = ${groupPlain(z)}${unverifiedMark(z)}, the ${ordinal(k)} stable homotopy group of spheres: ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
+  const parts = vals.map((v) => { const p = valuePlain(v); const lm = locMark(v.loc); return lm ? `${lm.k === "completion" ? `${lm.at}-complete` : "rationally"} ${p ?? "unknown"}` : p ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})` : "not known integrally"; });
+  const descZ = z && `${P} = ${valuePlain(z)}${unverifiedMark(z)}, the ${ordinal(k)} stable homotopy group of spheres: ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
   const descTail = " With its status, its source and the unstable groups of the stem.";
   const desc = z ? (descZ.length + descTail.length <= 168 ? descZ + descTail : descZ)
     : fitList(`${P}, the ${ordinal(k)} stable homotopy group of spheres: `, parts.length ? parts : ["nothing catalogued yet"], ". Each with status and source.", 165);
@@ -2105,7 +2105,7 @@ page("/lean/", {
     return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
   }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
 <div class="cards lean-summary">
-<div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a></h3><p>every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a></p></div>
+<div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a></h3><p>${LN.audited ? `every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>` : "this build has no audit of the proofs"}</p></div>
 <div class="card"><h3><a href="#by-atlas"><span class="num">${LS.statements - nProvedLean}</span> formalized with Lean, not proved yet</a></h3><p>${nProvedLean ? `of ${LS.statements} statements ` : ""}in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>
 <div class="card"><h3><a href="#by-atlas"><span class="num">${LS.mathlib_only}</span> need no placeholder</a></h3><p>they mention real definitions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere and π<sup>s</sup><sub>k</sub> as TauCeti's stable stem; a proof of one of these is a proof in Lean</p></div>
 <div class="card"><h3><a href="#placeholders"><span class="num">${LS.with_placeholders}</span> need placeholders</a></h3><p>at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code></p></div>
