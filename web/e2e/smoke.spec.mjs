@@ -82,6 +82,8 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(openLink).toHaveAttribute("href", "/open/#cell-classical_unstable-2_30");
   // a cell with a known value has none
   await drawer.locator("[data-close]").click();
+  // far from the cell opened before: focus brings it into view on the map, as Tab would
+  await grid.locator('button.cell[aria-label^="i = 3, n = 2:"]').focus();
   await grid.locator('button.cell[aria-label^="i = 3, n = 2:"]').click();       // π₃(S²) = ℤ
   await expect(drawer.locator("dt", { hasText: /^Value$/ })).toBeVisible();
   await expect(drawer.locator("dt", { hasText: /^Wild guess$/ })).toHaveCount(0);
@@ -304,16 +306,67 @@ test("phone width: the console folds, the grid comes early, the drawer head stay
   await expect(lc).toHaveAttribute("data-folded", "");
   await expect(lc.locator("[data-lc-summary]")).toHaveText("Classical unstable · spaces · groups");
   await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeHidden();
-  expect((await page.locator("#grid").boundingBox()).y).toBeLessThan(700);
+  expect((await page.locator(".gridwrap").boundingBox()).y).toBeLessThan(700);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await lc.locator("[data-lc-toggle]").click();
   await expect(lc.locator('a[data-atlas="motivic_stable"]')).toBeVisible();
-  expect(await page.locator("#grid tbody th").first().evaluate((n) => getComputedStyle(n).position)).toBe("sticky");
+  // the map starts at the smallest sphere, whose row number stays in the ruler at the left
+  await page.locator(".gridwrap").scrollIntoViewIfNeeded();
+  await expect(page.locator(".map-rows span").filter({ hasText: /^1$/ })).toBeInViewport();
   await page.goto("/classical-stable/#cell=_.3");
   const d = page.locator("#drawer");
   await d.evaluate((n) => { n.scrollTop = 1000; });
   await expect(d.locator("[data-close]")).toBeInViewport();
   await ctx.close();
+});
+
+test("the grid is a map: drag, zoom, whole grid, rulers; a drag opens nothing; a linked cell comes into view clear of the drawer", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  const map = page.locator(".gridwrap.map");
+  await map.scrollIntoViewIfNeeded();
+  const t = () => page.locator("#grid").evaluate((n) => n.style.transform);
+  // the start: zoom 1 at the bottom left (n = 1, k = -1), the rulers name rows and columns
+  await expect(page.locator(".map-rows span").filter({ hasText: /^1$/ })).toBeInViewport();
+  await expect(page.locator(".map-cols span").filter({ hasText: /^-1$/ })).toBeInViewport();
+  expect(await t()).toContain("scale(1)");
+  // a drag moves the grid and opens no cell
+  const b = await map.boundingBox();
+  const before = await t();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2 - 250, b.y + b.height / 2 + 120, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(t).not.toBe(before);
+  await expect(page.locator("#drawer")).toBeHidden();
+  // the whole grid: zoomed out, the cells are marks
+  await page.getByRole("button", { name: "Show the whole grid" }).click();
+  await expect(map).toHaveClass(/\bfar\b/);
+  // Ctrl + wheel zooms in about the pointer
+  await page.mouse.move(b.x + 200, b.y + 120);
+  await page.keyboard.down("Control");
+  for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -120);
+  await page.keyboard.up("Control");
+  await expect(map).not.toHaveClass(/\bfar\b/);
+  // keys on the focused map: 0 shows the whole grid, + zooms in
+  await map.focus();
+  await page.keyboard.press("0");
+  await expect(map).toHaveClass(/\bfar\b/);
+  await page.getByRole("button", { name: "Back to the start: the smallest spheres and stems" }).click();
+  await expect.poll(t).toContain("scale(1)");
+  // a linked cell far from the start comes into view, left of the open drawer
+  await page.goto("/classical-unstable/#cell=27_50");
+  await expect(page.locator("#drawer")).toBeVisible();
+  const cell = await page.locator("#grid td.selected").boundingBox();
+  const drawer = await page.locator("#drawer").boundingBox();
+  const box = await map.boundingBox();
+  // (this cell is wider than the room beside the drawer: it starts right of the row numbers)
+  expect(cell.x).toBeGreaterThanOrEqual(box.x);
+  expect(cell.x).toBeLessThan(box.x + 80);
+  expect(cell.x + Math.min(cell.width, drawer.x - box.x - 60)).toBeLessThanOrEqual(drawer.x + 1);
+  await expect(page.locator(".map-rows span.selected")).toHaveText("27");
+  expect(w.errors).toEqual([]);
 });
 
 test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, cells say what is computed", async ({ page, baseURL }) => {

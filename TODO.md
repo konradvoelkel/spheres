@@ -17,11 +17,10 @@ sections below follow it.
   write path).
 - [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
   `date-released` in `CITATION.cff`; at `v1.0.0` the first entry loses "not yet released".
-- [ ] Zoom and pan for the grids instead of scrollbars (Konrad, 2026-12-06; as the map of assess, `web/karte.js`: one
-  world moved by a CSS transform, pointer, wheel, pinch and keys, coarser marks when zoomed out): only the cells in
-  view are drawn. The static HTML table of the default view (in the atlas page since M10's page size, each value also
-  as plain text) moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for
-  language models, beside `atlas.json`.
+- [ ] The grid map (SPEC §13.28), what is left: draw only the cells in view; the current view in the address. The
+  static HTML table of the default view (in the atlas page since M10's page size, each value also as plain text)
+  moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
+  models, beside `atlas.json`.
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 

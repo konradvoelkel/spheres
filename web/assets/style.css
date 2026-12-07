@@ -302,6 +302,43 @@ table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 table.grid thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
 table.grid tbody th { position: sticky; left: 0; z-index: 1; background: var(--bg); }
 table.grid thead th:first-child { left: 0; z-index: 3; }
+/* The grid as a map (gridmap.js; zoom and pan, Konrad 2026-12-07): the table is moved by a transform inside its box;
+   rulers along the top and the left keep the column and row numbers in view. Without JavaScript the box scrolls. */
+.gridwrap.map { position: relative; overflow: hidden; max-height: none; touch-action: none; cursor: grab;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg); overscroll-behavior: contain; }
+.gridwrap.map:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.gridwrap.map.dragging { cursor: grabbing; }
+.gridwrap.map.dragging .cell { cursor: grabbing; }
+.gridwrap.map table.grid { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+.gridwrap.map table.grid thead th, .gridwrap.map table.grid tbody th { position: static; }
+.map-cols, .map-rows, .map-corner { position: absolute; top: 0; left: 0; z-index: 4; background: var(--bg); color: var(--muted);
+  font-size: 0.8rem; font-weight: 600; pointer-events: none; overflow: hidden; }
+.map-cols { right: 0; border-bottom: 1px solid var(--line); }
+.map-rows { bottom: 0; border-right: 1px solid var(--line); }
+.map-corner { z-index: 5; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: 0.72rem;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.map-cols span, .map-rows span { position: absolute; top: 0; left: 0; display: flex; align-items: center; justify-content: center;
+  white-space: nowrap; font-variant-numeric: tabular-nums; }
+.map-cols span { height: 100%; }
+.map-rows span { width: 100%; }
+.map-cols span.selected, .map-rows span.selected { color: var(--sel); font-weight: 800; }
+.map-tools { position: absolute; right: 0.4rem; bottom: 0.4rem; z-index: 6; display: flex; gap: 0.25rem; cursor: default; }
+.map-tools button { min-width: 2rem; height: 2rem; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 0.85rem; cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
+.map-tools button:hover { background: var(--brand-ground); }
+.map-tools button:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+/* Far out the cells are marks coloured by status: the shape of the atlas instead of unreadable groups. */
+.gridwrap.map.far .cell { color: transparent; text-decoration: none; outline: none; }
+.gridwrap.map.far .cell > *, .gridwrap.map.far .cell::before { visibility: hidden; }
+.gridwrap.map.far .cell[data-status="proved"] { background: color-mix(in oklab, var(--proved) 45%, transparent); }
+.gridwrap.map.far .cell[data-status="announced"] { background: color-mix(in oklab, var(--announced) 45%, transparent); }
+.gridwrap.map.far .cell[data-status="conditional"] { background: color-mix(in oklab, var(--conditional) 45%, transparent); }
+.gridwrap.map.far .cell[data-status="conjecture"] { background: color-mix(in oklab, var(--conjecture) 40%, transparent); }
+.gridwrap.map.far .cell[data-status="open_unknown"] { background: color-mix(in oklab, var(--open) 40%, transparent); }
+.gridwrap.map.far .cell[data-origin="rule_vanishing"] { background: color-mix(in oklab, var(--muted) 18%, transparent); }
+.gridwrap.map.far .cell.dim, .gridwrap.map.far .cell.filtered { opacity: 0.2; }
+.gridwrap.map.far td.selected::after { border-width: calc(3px / var(--z, 1)); }
+.map-hint { margin: 0.3rem 0 0; }
 /* Drawer: the title and the buttons stay at the top while the body scrolls. */
 #drawer { padding-top: 0; }
 #drawer .drawer-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.4rem; margin: 0 -1.2rem 0.6rem;
@@ -375,6 +412,9 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
   details.sphere-pick, .newhere { display: none !important; }
   .explorer { display: block !important; }
   .gridwrap, .tablewrap { overflow: visible !important; max-height: none !important; }
+  .gridwrap.map { height: auto !important; border: 0; }
+  .gridwrap.map table.grid { position: static; transform: none !important; }
+  .map-cols, .map-rows, .map-corner, .map-tools, .map-hint { display: none !important; }
   table.grid { font-size: 7pt; }
   /* the grid's cells are buttons: on paper they are text (download.js scales the grid to the paper's width) */
   button.cell { border: 0; background: none !important; color: inherit; padding: 0; font: inherit; }

@@ -58,8 +58,8 @@ Done when a homotopy theorist can land on any page, understand what it says and 
 1. **Pages of sane size, and zoom and pan.** Pages of sane size done 2026-12-06: `/` was 20 MB of HTML (15.6 MB
    inline grid data) and is 0.9 MB; simple formulas are plain HTML in KaTeX's fonts, the grid data is one module
    per atlas (per sphere in the paged atlases) with a hashed name, which `/` shares with `/classical-unstable/`;
-   the build fails on a page above 2 MB (SPEC §13.23). Still to do: the grid becomes a map moved by zoom and pan,
-   drawing only the cells in view; the plain table moves to its own page `/<atlas>/table/`.
+   the build fails on a page above 2 MB (SPEC §13.23). Zoom and pan done 2026-12-07: the grid is a map (SPEC §13.28).
+   Still to do: drawing only the cells in view; the plain table on its own page `/<atlas>/table/`.
 2. **The shipped build is tested.** The end-to-end smoke runs on the `SPHERES_WRITE=0` tree too, as deployed.
 3. **The site explains itself** (done 2026-12-06): console labels in words, `/tables/`, "What's new", the
    release in every footer, the image of J as "bound only".

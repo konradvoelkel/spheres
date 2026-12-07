@@ -4,6 +4,7 @@
 import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
+import { mountMap } from "./gridmap.js";
 
 // Built with SPHERES_WRITE=0 (web/build.mjs), the server has no /api and its CSP forbids fetch: no votes,
 // no "Add information" in the drawer.
@@ -31,8 +32,10 @@ const valueMark = (lz) => (lz.k === "rationalization" ? "⊗ℚ" : lz.m);
 function initGrid(D, P) {
   const form = document.getElementById("controls");
   const table = document.getElementById("grid");
+  // zoom and pan (gridmap.js): the grid's box becomes a map
   const counter = document.getElementById("counter");
   const drawer = document.getElementById("drawer");
+  const map = mountMap(table.closest(".gridwrap"), table, drawer);
   form.hidden = false;
   const filters = document.getElementById("filters");
   if (filters && window.matchMedia("(max-width: 56rem)").matches) filters.open = false;
@@ -300,6 +303,7 @@ function initGrid(D, P) {
         }
       }
       counter.textContent = "";
+      map.refresh();
     }
   }
 
@@ -363,6 +367,7 @@ function initGrid(D, P) {
       ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${techs.join(" or ")}` +
         (st.hl === "primary" ? " as a primary technique." : ".")
       : `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
+    map.refresh();
   }
 
   /** The hypotheses on the base an item needs and the base shown lacks (π_{6,4}(S^{3,2}) = ℤ/3 needs char ≠ 2 and k
@@ -549,14 +554,15 @@ function initGrid(D, P) {
     // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
     if (m[1] === "cell") { const cs = cellShows(c, st, D.fill); openDrawer(c, cs.v || cs.full, cs.v || cs.full ? null : cs.filled); }
     else { drawer.hidden = true; select(c, false); }
-    // bring the outlined cell into view (the grid scrolls sideways on narrow screens)
-    table.querySelector("td.selected")?.scrollIntoView({ block: "nearest", inline: "center" });
+    // bring the outlined cell into view on the map
+    map.show(table.querySelector("td.selected"), false);
   }
 
   function openDrawer(c, v, filled = null) {
     if (copyLink) copyLink.textContent = "Copy link";
     drawer.hidden = false;      // before select(): the atlas buttons then carry the open drawer along
     select(c, true);
+    map.show(table.querySelector("td.selected")); // clear of the drawer, which lies over the map's right part
     const body = drawer.querySelector("[data-body]");
     body.replaceChildren();
     drawer.querySelector(".drawer-title").innerHTML = D.html[c.title];

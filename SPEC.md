@@ -1046,8 +1046,8 @@ sphere picker hidden. Implemented:
   ranges an empty cell means not entered yet, not unknown") stands in the Source line of the box under the grid
   (§13.25); the grid caption links to it and to the conventions.
 - **Phone width.** The console folds to one line ("Atlas: Classical unstable · spaces · groups ▾")
-  below 40rem; row and column numbers of the grid are sticky inside its scroll box (at most 85% of the
-  window high); legend items wrap.
+  below 40rem; legend items wrap. (The grid's scroll box with sticky row and column numbers was replaced by the map
+  of §13.28 on 2026-12-07.)
 - **Technique pages** link to each atlas the technique is used in, with it highlighted
   (`?hl=contrib&tech=<id>`).
 - Plain-text labels (page titles, drawer, tooltips) use Unicode sub- and superscripts where a
@@ -1656,6 +1656,36 @@ status for it. The mapping onto what exists:
   `conditional_on` would also accept an effort id. Until Konrad decides, such a value waits in TODO.
 - **Lifting the condition**: the preprints and an audit move the effort to `project_complete`. The values that rest on
   it then follow the usual path to `citation_checked`, reading the preprints at their locators.
+
+### 13.28 The grid as a map: zoom and pan (Konrad, 2026-12-06 and 2026-12-07; implemented 2026-12-07)
+
+The grid was a table in a scroll box beside the filters: on a desktop window about five columns and ten rows at once
+of the 45 × 36 of the classical unstable atlas, moved only by two scrollbars, with no overview. Now it is a map, after
+the map of assess (`web/karte.js` there), in `web/assets/gridmap.js`:
+
+- **One world, moved by a transform.** The table stays a table (screen readers, links, printing, the tests); the box
+  around it (`.gridwrap.map`) hides its overflow and moves it by `translate(…) scale(…)`. The box is as high as the
+  grid, at most three quarters of the window, so the page around it stays reachable.
+- **Input.** Drag moves (a drag opens no cell); pinch, Ctrl + wheel and the pinch of a trackpad zoom about the pointer;
+  the plain wheel moves the grid as a scroll box would and lets the page scroll on at the grid's edge (no scroll
+  trap); double-click on an empty spot zooms in; buttons "+", "−", "Whole grid", "Start". With the box focused:
+  arrow keys, + and −, 0 for the whole grid. A line under the box says so.
+- **Rulers.** The column numbers along the top and the row numbers down the left side stay in view at every zoom and
+  position; zoomed out they thin to every n-th label; the selected row and column are marked in them.
+- **Zoomed out** (below half size) the cells are marks coloured by status (proved, announced, conditional,
+  conjecture, open; vanishing rules grey; hatched empty), so the shape of an atlas shows: the stable range, the
+  zeros, the open cells.
+- **Where it starts.** Zoom 1 at the bottom left, the smallest spheres and stems (rows run top-down from the
+  largest). A linked cell (`#cell=`, `#sel=`) and a cell opened by click come into view left of the drawer, which
+  lies over the map's right part; a cell wider than that room starts right of the row numbers. A cell reached with
+  Tab comes into view; a scroll of the box by the browser becomes a move of the map.
+- **Without JavaScript** the box scrolls as before, with the static table of the default view (§13.23). Printing
+  shows the whole table, untransformed, scaled to the paper (`download.js`).
+- **Not done yet**: drawing only the cells in view (the largest grid, 2,625 cells, moves smoothly without it), the
+  current view in the address, and the plain table on its own page `/<atlas>/table/` (TODO).
+- **Checks**: `web/test/gridmap.test.mjs` (the arithmetic: limits, zoom about a point, fitting, thinning rulers);
+  Playwright "the grid is a map" (start, rulers, drag, whole grid, Ctrl + wheel, keys, a linked cell beside the
+  drawer) and the phone-width test.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

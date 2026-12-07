@@ -33,6 +33,16 @@
   from the release, and the $[1/p]$ in those cells comes from Röndigs–Spitzweck–Østvær's compatible pairs and from
   Hopkins–Morel–Hoyois. Bachmann–Hopkins (2026) remove the Hopkins–Morel part without resolution.
 
+## 2026-12-07 — The grid is a map: zoom and pan
+
+- Konrad: the grids had "horrible UX", a table in a scroll box showing about five columns and ten rows at a time. The
+  grid is now a map (`web/assets/gridmap.js`, after the map of assess; SPEC §13.28): drag to move, pinch or
+  Ctrl + wheel to zoom, buttons "+", "−", "Whole grid" and "Start", keys on the focused map. Row and column numbers
+  stay in rulers at the edges. Zoomed out, the cells become marks coloured by status, so the shape of an atlas shows.
+  The map starts at the smallest spheres and stems; a linked or opened cell comes into view beside the drawer. The
+  plain wheel still moves the grid and hands over to the page at its edge. Without JavaScript the grid scrolls as
+  before; printing is unchanged. Still to do: drawing only the cells in view, and the plain table on its own page.
+
 ## 2026-12-07 — Four sources not yet seen; Konrad's part5 delivery read
 
 - Konrad found no copy of four works; each is now a reference marked `not_seen` and listed on `/refs/` under
