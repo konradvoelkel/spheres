@@ -239,10 +239,26 @@ class FakeHub:
 # ---- the clone ---------------------------------------------------------------------------------
 
 
+GIT_REPO_VARS = frozenset(
+    {
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_INDEX_FILE",
+        "GIT_COMMON_DIR",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_NAMESPACE",
+        "GIT_PREFIX",
+        "GIT_QUARANTINE_PATH",
+    }
+)
+
+
 def git_env(token: str | None) -> dict[str, str]:
-    """git's environment: the bot identity, no prompts, and the token as an HTTP header."""
+    """git's environment: the bot identity, no prompts, and the token as an HTTP header. Variables that
+    point git at another repository (a hook's GIT_DIR) are dropped: every call names its own clone."""
     env = {
-        **os.environ,
+        **{k: v for k, v in os.environ.items() if k not in GIT_REPO_VARS},
         "GIT_AUTHOR_NAME": BOT_NAME,
         "GIT_AUTHOR_EMAIL": "leads-bot@spheres.invalid",
         "GIT_COMMITTER_NAME": BOT_NAME,

@@ -676,6 +676,17 @@ def test_gate_applies_to_bot_prs_only() -> None:
     assert not gate.is_bot_pr(bot, "o/r", "o/r", "main", bot)
 
 
+def test_git_env_never_points_at_another_repository(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # as under a pre-push hook: git would otherwise work on this repository, not the clone
+    monkeypatch.setenv("GIT_DIR", str(tmp_path / "outer.git"))
+    monkeypatch.setenv("GIT_WORK_TREE", str(tmp_path))
+    env = git_env("t")
+    assert "GIT_DIR" not in env and "GIT_WORK_TREE" not in env
+    assert env["GIT_TERMINAL_PROMPT"] == "0"
+
+
 def test_gate_cli_on_a_git_repository(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

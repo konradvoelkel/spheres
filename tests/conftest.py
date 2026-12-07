@@ -17,6 +17,28 @@ ATLAS = ROOT / "data" / "atlas.yaml"
 
 CHECKED = {"level": "citation_checked", "by": "test", "date": "2026-12-04"}
 
+# Variables with which git finds a repository. Git hooks may export some of them (GIT_DIR); a test that
+# then runs git in a temporary directory without naming it (`git init`, `git commit` with cwd=tmp) works
+# on the checkout's own repository instead, and `git init --bare` there makes it bare. No test sees them.
+GIT_REPO_VARS = (
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_NAMESPACE",
+    "GIT_PREFIX",
+    "GIT_QUARANTINE_PATH",
+)
+
+
+@pytest.fixture(autouse=True)
+def _no_outer_git_repository(monkeypatch: pytest.MonkeyPatch) -> None:
+    for name in GIT_REPO_VARS:
+        monkeypatch.delenv(name, raising=False)
+
+
 MINIMAL: dict[str, Any] = {
     "schema_version": 2,
     "conventions_version": 2,
