@@ -832,6 +832,14 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
   await expect(page.locator('#grid button.cell[aria-label^="k = 33:"]')).toHaveAttribute("aria-label", /^k = 33: \(Z\/2\)\^5;/);
   await expect(dd("Value")).toHaveText("(Z/2)5");
   await expect(dd("As printed")).toContainText("(Z/2)3⊕(Z/2)2");
+  // stem 23 (Konrad, 2026-12-07): the cell shows the invariant factors, the drawer the summands by prime and both
+  await page.goto("/classical-stable/#cell=_.23");
+  const c23 = page.locator('#grid button.cell[aria-label^="k = 23:"]');
+  await expect(c23).toHaveAttribute("aria-label", /^k = 23: Z\/65520 \+ Z\/24 \+ Z\/2;/);
+  await expect(c23).toContainText("Z/65520⊕Z/24⊕Z/2");
+  await expect(c23).not.toContainText("Z/13");
+  await expect(dd("Value")).toHaveText("Z/16⊕Z/8⊕Z/2⊕Z/9⊕Z/3⊕Z/5⊕Z/7⊕Z/13");
+  await expect(dd("In the grid")).toContainText("Z/65520⊕Z/24⊕Z/2");
   // a wild guess is never in a cell of the grid, only in the drawer, marked "not mathematics"
   await page.goto("/motivic-unstable/s/4-3/#cell=4.3_1.0");                     // π_{1,0}(S^{4,3}): open / unknown
   await expect(page.locator("#grid .cell.guess")).toHaveCount(0);

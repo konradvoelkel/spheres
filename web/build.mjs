@@ -786,7 +786,9 @@ const locNote = (loc, where) => (loc.note ? inline(loc.note, where) : null);
 const shownExtras = (o, h) => ({
   ...(o.printed ? { hp: h(o.printed, "as printed") } : {}),
   ...(o.read ? { rd: o.read.map(([sym, val, by]) => [h(sym, "read from"), h(val, "read from"), by]) } : {}),
-  ...(o.requires ? { rq: o.requires } : {}) });
+  ...(o.requires ? { rq: o.requires } : {}),
+  // the grid cell's form of a long value by prime, its invariant factors (Konrad, 2026-12-07; app.js cellHtml)
+  ...(o.cell_latex ? { ch: h(o.cell_latex, "cell form"), cpl: o.cell_plain } : {}) });
 // The base hypotheses an item can require (`requires`), as [HTML, plain text], for the drawer and the grid's mark.
 const REQ = Object.fromEntries(V.requirements.map((r) => [r.id, [inline(r.label, r.id), plainLabel(r.label)]]));
 // Proved in Lean, per value (UX review 2026-12-07: π₁(S¹), π₃(S²) were proved, but the drawer looked only at the
@@ -1031,11 +1033,11 @@ function explorerBody(a, pg, isIndex, home = false) {
     const url = allItems[v.i]?.url || "#";
     const lz = v.lz ? `<span class="loc" title="${esc(v.lz.w)}">${v.lz.m}</span>` : "";
     const sv = secondValue(v);
-    const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.h]}</span>` : "";
+    const two = sv ? `<span class="alt" title="${esc(sv.lz.w)}">${sv.lz.m} ${H[sv.ch ?? sv.h]}</span>` : "";
     // the value as plain text too ("Z/84 + (Z/2)^2"): the link's name for screen readers, as in the explorer's grid, and
     // for readers that take the page's text, where a superscript of the typeset value would be lost (M10)
-    const said = `${v.pl}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`;
-    return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.h]}${two}${lz}<span class="sr-only">${esc(said)}</span></a></td>`;
+    const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
+    return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.ch ?? v.h]}${two}${lz}<span class="sr-only">${esc(said)}</span></a></td>`;
   }).join("") + `</tr>`).join("\n");
   const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
 <thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;

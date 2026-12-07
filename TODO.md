@@ -140,9 +140,6 @@ Display (correctness first):
   $H^n(k,\mathbb{Q}(1))=0$ for $n\neq1$ (π_{14,−1}(𝟙_ℂ)⊗ℚ = K_16^{(1)}(ℂ)⊗ℚ = 0). Needs a data change: a rule or an
   evaluation for the symbol `KadamsQ`, read at a locator (Mazza–Voevodsky–Weibel, Theorem 4.1, or the like). In
   higher Adams weight the vanishing for $n\leq0$ is Beilinson–Soulé, a conjecture over general fields.
-- [ ] Konrad: π^s_23 now shows its summands by prime (ℤ/16⊕ℤ/8⊕ℤ/2⊕ℤ/9⊕ℤ/3⊕ℤ/5⊕ℤ/7⊕ℤ/13, eight lines in a grid cell);
-  the invariant factors ℤ/65520⊕ℤ/24⊕ℤ/2, as Toda's and Ravenel's tables write it, would be three. Keep the order by
-  prime, or show invariant factors where every summand is cyclic?
 
 Finding one's way:
 - [ ] Drawer: "Why this number: N notes ↓" under Source (the notes start about 2,270 px down); carry the line "Written

@@ -885,3 +885,40 @@ def tidy(t: Term, resolve: Resolver | None = None) -> Term:
     if not out:
         return Zero()
     return out[0] if len(out) == 1 else Sum(out)
+
+
+def _shown_parts(t: Term) -> int:
+    """How many summands a displayed value has (a power counts once: (Z/2)^3 is one)."""
+    return 0 if isinstance(t, Zero) else len(t.parts) if isinstance(t, Sum) else 1
+
+
+@deal.pre(lambda t: is_concrete(t))
+@deal.safe
+def invariant_factors(t: Term) -> Term | None:
+    """The invariant-factor form of a finitely generated group, for a grid cell (Konrad,
+    2026-12-07): Z^r + Z/d_1 + Z/d_2 + ... with d_1 the largest and each d_(i+1) dividing d_i, as
+    Toda and Ravenel write the stems (Z/65520 + Z/24 + Z/2 for stem 23, whose display form `tidy`
+    has eight summands by prime). Only where it is shorter: every summand Z or Z/n, some prime
+    with two or more summands, and fewer summands than `tidy` shows; else None (the display form
+    stays). The same group, so the cell and the drawer name one value."""
+    shown = tidy(t)
+    rank, by_prime = 0, {}
+    for s in _summands(shown):
+        if isinstance(s, Int):
+            rank += 1
+        elif isinstance(s, Quot) and isinstance(s.base, Int) and isinstance(s.n, int):
+            for q in prime_powers(s.n):
+                by_prime.setdefault(_prime_of(q), []).append(q)
+        else:
+            return None
+    if not any(len(qs) >= 2 for qs in by_prime.values()):
+        return None
+    for qs in by_prime.values():
+        qs.sort(reverse=True)
+    d = [
+        math.prod(qs[i] for qs in by_prime.values() if i < len(qs))
+        for i in range(max(len(qs) for qs in by_prime.values()))
+    ]
+    parts: list[Term] = [Int()] * rank + [Quot(Int(), n) for n in d]
+    out = tidy(Sum(tuple(parts))) if len(parts) > 1 else parts[0]
+    return out if _shown_parts(out) < _shown_parts(shown) else None

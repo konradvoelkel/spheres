@@ -1582,6 +1582,13 @@ level in the data changes.
   shows $\mathbb{Z}/24$ at $k=3$, read from the classical stable atlas, not $\pi^s_3$. Status and verification are then
   the weaker of the two. The drawer keeps the source's writing ("As printed") and names the cells read ("Read from").
   Links to other atlases show their values in the same form.
+- **Invariant factors in the cell** (Konrad, 2026-12-07, `terms.invariant_factors`): where the display form is long by
+  prime (every summand $\mathbb{Z}$ or $\mathbb{Z}/n$, some prime with two or more summands, and the invariant-factor
+  form has fewer summands), the grid cell shows $\mathbb{Z}^r\oplus\mathbb{Z}/d_1\oplus\mathbb{Z}/d_2\oplus\cdots$
+  with $d_{i+1}\mid d_i$, as Toda's and Ravenel's tables write it: stem 23 is
+  $\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2$ in its cell. The drawer keeps the form by prime as "Value"
+  and names the cell's form on a row "In the grid". The bundle carries it as `cell_latex`, `cell_plain` beside the
+  value (`ch`, `cpl` in the page data); the data, the checks and the JSON files are unchanged.
 - **Localized values along links** carry their mark instead of "=": "$\pi_{1,-1}(\mathbb{1})$ ⊗ℚ:
   $K^{(1)}_3\otimes\mathbb{Q}$", "∧₂: …". The localization's note is typeset (it may hold TeX). A vanishing is evaluated
   only where the terms know it (a resolved cell, a torsion group tensored with $\mathbb{Q}$); that

@@ -11,6 +11,9 @@
   show it, the bases whose entries reach it, what the atlas assumes). The map table names complex realization as
   Betti realization and splits the fixed points into $X\mapsto X^{C_2}$ (unstable) and the geometric fixed points
   $\Phi^{C_2}$ (stable); stable groups are in $\mathrm{SH}(S)$, not only $\mathrm{SH}(k)$.
+- Konrad: a grid cell whose value is long by prime shows its invariant factors, as Toda's and Ravenel's tables write
+  it: $\pi^s_{23}=\mathbb{Z}/65520\oplus\mathbb{Z}/24\oplus\mathbb{Z}/2$ instead of eight summands. The drawer keeps
+  the summands by prime and names the cell's form ("In the grid"); the data is unchanged.
 
 ## 2026-12-07 — Out of staging: search engines and agents welcome; a guard for pull requests
 

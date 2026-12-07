@@ -373,6 +373,11 @@ function initGrid(D, P) {
     return m;
   }
 
+  /** A value as its grid cell shows it: a long value by prime as its invariant factors (π^s_23 = ℤ/65520⊕ℤ/24⊕ℤ/2,
+   *  Konrad 2026-12-07); the drawer keeps the form by prime (v.h, v.pl). */
+  function cellHtml(v) { return D.html[v.ch ?? v.h]; }
+  function cellPlain(v) { return v.cpl ?? v.pl; }
+
   function cellButton(c, v, s = st, full = null) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -403,7 +408,7 @@ function initGrid(D, P) {
     // Another coefficient than ℤ (SPEC §13.15): a proved value for it, else one the atlas computes, else the integral one.
     const cv = coefView(v, s.coef, s.p, D.chars?.[s.base]);
     if (cv) return coefButton(c, v, s, cv, btn);
-    btn.innerHTML = D.html[v.h];
+    btn.innerHTML = cellHtml(v);
     // A localized value beside the integral one (SPEC §13.11): a small second line with its mark.
     const sv = secondValue(v);
     if (sv) {
@@ -412,7 +417,7 @@ function initGrid(D, P) {
       al.className = "alt";
       al.setAttribute("aria-hidden", "true");
       al.title = sv.lz.w;
-      al.innerHTML = `${sv.lz.m} ${D.html[sv.h]}`;
+      al.innerHTML = `${sv.lz.m} ${cellHtml(sv)}`;
       btn.append(al);
     }
     if (v.lz) {
@@ -439,7 +444,7 @@ function initGrid(D, P) {
       g.append(lm);
     }
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${v.pl}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${sv.pl}, ${sv.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
@@ -470,8 +475,8 @@ function initGrid(D, P) {
       btn.append(cs);
       label = `${groupText(cv.g)}, computed by the atlas from the integral value ${x.pl}`;
     } else {
-      btn.innerHTML = D.html[x.h];
-      label = cv.kind === "proved" ? `${x.pl}, proved for this localization` : `${x.pl}, the integral value; nothing computed: ${cv.why}`;
+      btn.innerHTML = cellHtml(x);
+      label = cv.kind === "proved" ? `${cellPlain(x)}, proved for this localization` : `${cellPlain(x)}, the integral value; nothing computed: ${cv.why}`;
     }
     const lz = document.createElement("span");
     lz.className = "loc";
@@ -576,6 +581,8 @@ function initGrid(D, P) {
         row("Value", D.html[v.h], true);
         if (v.lz) row("Localized", locWords, true);
       }
+      // the grid cell shows a long value by prime as its invariant factors; the drawer names both (Konrad, 2026-12-07)
+      if (v.ch !== undefined) row("In the grid", `${D.html[v.ch]} (invariant factors: the same group)`, true);
       // the source's own writing where the site shows the group tidied (summands merged and ordered by prime, a
       // cell symbol replaced by its value)
       if (v.hp !== undefined) row("As printed", `${D.html[v.hp]} (as the source writes it)`, true);

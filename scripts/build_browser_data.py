@@ -150,7 +150,17 @@ def show(
 
 OTHER_KEYS = ("c", "latex", "plain", "status", "verification", "derived")
 # set only where they apply (display_form, with_others)
-OPTIONAL_KEYS = ("printed", "read", "requires")
+OPTIONAL_KEYS = ("printed", "read", "requires", "cell_latex", "cell_plain")
+
+
+def shown_latex(A: Atlas, t: T.Term) -> str:
+    """LaTeX of a displayed value: Z^2, not (Z)^2 (the term grammar has powers of parenthesized
+    terms only)."""
+    return re.sub(
+        r"\((\\mathbb\{[ZQ]\}(?:_\{\d+\})?)\)\^",
+        r"\1^",
+        T.render_latex(t, A.voc),
+    )
 
 
 def display_form(
@@ -177,17 +187,18 @@ def display_form(
     )
     try:
         shown = T.tidy(t, rs)
+        cell = T.invariant_factors(shown)
     except (T.TermError, ExprError):
         return
+    if cell is not None:
+        # a long value by prime (stem 23: eight summands) shows its invariant factors in the grid cell,
+        # the drawer keeps the form by prime (Konrad, 2026-12-07)
+        d["cell_latex"] = shown_latex(A, cell)
+        d["cell_plain"] = T.render_plain(cell, A.voc)
     if shown == T.canon(t):
         return
     d["printed"] = d["latex"]
-    # Z^2, not (Z)^2: the term grammar has powers of parenthesized terms only
-    d["latex"] = re.sub(
-        r"\((\\mathbb\{[ZQ]\}(?:_\{\d+\})?)\)\^",
-        r"\1^",
-        T.render_latex(shown, A.voc),
-    )
+    d["latex"] = shown_latex(A, shown)
     d["plain"] = T.render_plain(shown, A.voc)
     if seen:
         d["read"] = [

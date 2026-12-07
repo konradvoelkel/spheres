@@ -295,6 +295,38 @@ def test_tidy_merges_and_sorts_summands(
     )
 
 
+@pytest.mark.parametrize(
+    "text,cell",
+    [
+        # stem 23 (Konrad, 2026-12-07): the cell shows the invariant factors, as Toda and Ravenel write it
+        ("Z/16 + Z/8 + Z/2 + Z/9 + Z/3 + Z/5 + Z/7 + Z/13", "Z/65520 + Z/24 + Z/2"),
+        ("Z/8 + Z/2 + Z/3", "Z/24 + Z/2"),
+        ("Z + Z/4 + Z/2 + Z/3", "Z + Z/12 + Z/2"),
+        ("(Z)^2 + Z/4 + Z/2 + Z/3 + Z/3", "(Z)^2 + Z/12 + Z/6"),
+        # nothing shorter: the display form stays
+        ("(Z/2)^5", None),
+        ("Z/8 + Z/2", None),
+        ("Z/8 + Z/3", None),
+        ("(Z/2)^4 + Z/3", None),
+        ("Z/264 + Z/2", None),
+        ("Z/24", None),
+        ("0", None),
+        # not a sum of cyclic groups
+        ("Z/8 + Z/2 + Z/3 + Z_2", None),
+        ("Z/8 + Z/2 + Z/3 + pi^s_3", None),
+    ],
+)
+def test_invariant_factors_for_a_long_value(
+    atlas: Atlas, text: str, cell: str | None
+) -> None:
+    t = T.parse(text, atlas.voc)
+    out = T.invariant_factors(t)
+    assert (None if out is None else T.render_plain(out, atlas.voc)) == cell
+    if out is not None:
+        # the same group
+        assert T.compare(T.normalize(t, atlas.voc), T.normalize(out, atlas.voc)) == "equal"
+
+
 def test_tidy_resolves_a_bare_cell_symbol(atlas: Atlas) -> None:
     """Motivic stable over C, weight 0: pi^s_3 is shown as the classical stem Z/24 (UX review)."""
     table = atlas.resolve(atlas.base_candidates())
