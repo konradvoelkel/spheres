@@ -2349,6 +2349,14 @@ const FIND_SOURCE = !UNSEEN.length ? "" : `\n<section id="find-source">
 <h2>Find a source we have not seen</h2>
 <p>The atlas cites ${UNSEEN.length === 1 ? "one work" : `${UNSEEN.length} works`} only at second hand, as other sources quote them, because nobody here has found a copy: ${UNSEEN.map((r) => `<a href="/refs/#unseen-${esc(r.id)}">${esc((r.authors[0] || "").split(/\s+/).pop())} ${r.year}</a>`).join(", ")}. If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited statement at its page, ${WRITE ? "use the form above or " : ""}write to the address in the <a href="/impressum/">Impressum</a>. What each would settle is in the list of <a href="/refs/#not-seen">sources not yet seen</a>.</p>
 </section>`;
+// The literature campaign's leftovers as a download for helpers and their agents (Konrad, 2026-12-07: a data file,
+// not a page, temporary, not part of the data package); written by scripts/reading_list.py, shown only if present.
+const READING_LIST_FILE = join(ROOT, "web/contribute/reading-list.json");
+const READING_LIST = !existsSync(READING_LIST_FILE) ? null : JSON.parse(readFileSync(READING_LIST_FILE, "utf8"));
+const READING = !READING_LIST ? "" : `\n<section id="reading-list">
+<h2>Read or find a paper for us</h2>
+<p>The literature campaign behind the atlas leaves two lists: ${READING_LIST.to_read.length} works judged of low relevance that nobody here will read, and ${READING_LIST.to_find.length} works for which we found no copy. <a href="/contribute/reading-list.json" download>The reading list as a JSON file</a> (${esc(READING_LIST.generated)}) has both, with the bibliographic data and a short reason for each, for you or your agent to work through. Skim a work from <code>to_read</code> for statements about homotopy groups or sheaves of spheres and send each with its exact place (theorem, page); for a work from <code>to_find</code>, send where an openly accessible copy is, or its DOI. Links, please, not files. ${WRITE ? "Use the form above or " : "Write to the address in the <a href=\"/impressum/\">Impressum</a> or "}open a pull request. The list is temporary and not part of the atlas's data.</p>
+</section>`;
 // A proof in Lean is a contribution too (UX review 2026-12-07, Konrad: "via PR or proving it elsewhere and giving a
 // reference"): shown with the write path off as well.
 const LEAN_PROOF = `\n<section id="lean-proof">
@@ -2394,7 +2402,7 @@ writePage("/contribute/", {
 <p><button type="submit">Submit for moderation</button></p>
 </form>
 <p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and doubt buttons on its page.</p>${lookup}`,
-  tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE,
+  tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE + READING,
 });
 writePage("/submissions/", {
   title: "Submissions", narrow: false, script: true, noindex: true,
@@ -2519,6 +2527,7 @@ cpSync(join(dirname(BUNDLE), "atlas.json"), join(OUT, "atlas.json"));
 if (PROVED_JSON) writeFileSync(join(OUT, "lean-proved.json"), JSON.stringify({ generated: VDATE, commit: VERSION, statements: PROVED_JSON }, null, 1) + "\n");
 if (existsSync(join(dirname(BUNDLE), "lean-audit.json"))) cpSync(join(dirname(BUNDLE), "lean-audit.json"), join(OUT, "lean-audit.json"));
 cpSync(join(ROOT, "schema/atlas.schema.json"), join(OUT, "atlas.schema.json"));
+if (READING_LIST) cpSync(READING_LIST_FILE, join(OUT, "contribute/reading-list.json"));
 mkdirSync(join(OUT, "data"), { recursive: true });
 cpSync(DATA_DIR, join(OUT, "data"), { recursive: true });
 for (const f of ["cells.schema.json", "page.schema.json"]) cpSync(join(ROOT, "schema", f), join(OUT, "data", f));
