@@ -162,7 +162,6 @@ Finding one's way:
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
 - [ ] `/open/`: fold the open-cells tables per atlas, with a count (the page is about 179,000 px tall on a phone, the
   open cells start near 31,000 px); a "Known parts" column (2-complete, rational) beside each open cell.
-- [ ] A cell opened from a link (`#cell=2_30` at 1024 px) lands under the drawer: check this again with the grid map.
 - [ ] `/refs/`: "Sources not yet seen" links the heading under the poster, so the poster is cut off above; put the
   anchor on the poster, and the poster nearer the top (it comes after 174 references).
 - [ ] Base buttons with long labels ("p-adic field F (finite over Qₚ)", "field k of characteristic 2", "Spec ℤ₍ₚ₎, p>5
