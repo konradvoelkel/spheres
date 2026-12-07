@@ -373,8 +373,9 @@ details.note > summary .badge { margin: 0 0.3rem; }
 details.note > summary .note-first { display: block; margin-top: 0.2rem; }
 details.note[open] > summary { margin-bottom: 0.4rem; }
 /* Sphere selector next to the S^{p,q} heading. */
-.heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; }
-details.sphere-pick { position: relative; }
+/* the sphere panel opens under the whole heading row, from its left edge: beside a long heading it would leave the window */
+.heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; position: relative; }
+details.sphere-pick { position: static; }
 details.sphere-pick > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: baseline; gap: 0.4rem;
   border: 1px solid var(--brand); border-radius: 999px; padding: 0.1rem 0.7rem; color: var(--brand); }
 details.sphere-pick > summary::-webkit-details-marker { display: none; }
@@ -473,7 +474,7 @@ img.about-logo { float: right; width: 300px; max-width: 45%; height: auto; margi
 .katex.ktx sup, .katex.ktx sub { font-size: 0.7em; line-height: 0; vertical-align: baseline; position: relative; margin-right: 0.0714em; }
 .katex.ktx sup { top: -0.59em; }
 /* a script's "_" or "^" for extracted text (plainmath.mjs): there for copy and paste and for crawlers, not seen */
-.katex.ktx u { text-decoration: none; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-style: normal; }
+.katex.ktx u, u.tx { text-decoration: none; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; font-style: normal; }
 .katex.ktx sub { top: 0.2143em; }
 .katex.ktx .ss { display: inline-block; vertical-align: -0.3529em; font-size: 0.7em; line-height: 1; text-align: left; margin-right: 0.0714em; }
 .katex.ktx .ss > sup, .katex.ktx .ss > sub { display: block; font-size: 1em; line-height: 0.943; top: 0; margin-right: 0; }

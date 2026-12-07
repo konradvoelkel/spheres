@@ -17,7 +17,7 @@ function watch(page, baseURL) {
 test("home opens on the classical unstable atlas and lists every atlas", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/");
-  await expect(page.locator("h1")).toHaveText("Atlas of Spheres");
+  await expect(page.locator("h1")).toHaveText("Homotopy groups of spheres: tables in 8 atlases");
   await expect(page.locator("nav.lcars a[data-atlas]")).toHaveCount(8);
   await expect(page.locator('nav.lcars a[aria-current="page"]')).toHaveAttribute("data-atlas", "classical_unstable");
   await expect(page.locator("#grid button.cell").first()).toBeVisible();
@@ -62,7 +62,7 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(page.locator("#lc-status")).toContainText("Click to open");
   await page.locator("p.lede").hover();
   await expect(grid).not.toHaveClass(/preview/);
-  await expect(page.locator(".atlas-heading")).toHaveText("Classical, unstable");
+  await expect(page.locator(".atlas-heading")).toHaveText("Table of classical unstable homotopy groups of spheres");
   // Konrad, 2026-12-07: the hover-only "Wild guesses" button is gone; an open cell's drawer ends with its wild guess
   await expect(page.locator("nav.lcars [data-guess]")).toHaveCount(0);
   await expect(page.locator("nav.lcars")).not.toContainText("Wild");
@@ -246,9 +246,10 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   expect(xml).toContain("/classical-unstable/s/10/</loc>");
   await page.goto("/classical-unstable/s/10/");
   await expect(page).toHaveTitle(/^π₁₀₊ₖ\(S¹⁰\): homotopy groups of the 10-sphere/);
-  await expect(page.locator("h1")).toContainText("Homotopy groups of the 10-sphere");
+  // the heading carries the title's statement; scripts read with their _ and ^ (hidden marks) in the page's text
+  await expect(page.locator("h1")).toHaveText("π_{10+k}(S^{10}): homotopy groups of the 10-sphere");
   const row = page.locator("tr#pi-17");
-  await expect(row).toContainText("π17(S10)");
+  await expect(row).toContainText("π_{17}(S^{10})");
   await expect(row).toContainText("Z/240");
   await expect(row.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(row).toContainText("Toda 1962");
@@ -268,12 +269,13 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   for (let k = +k0; k <= +k1; k++) expect(readdirSync(`dist/classical-stable/stem/${k}`), `stem ${k}`).toContain("index.html");
   for (const k of [51, 60, 61, 62, 70, 71, 82, 83, 84, 85, 86, 87, 90, 125, 126]) expect(xml, `stem ${k}`).toContain(`/classical-stable/stem/${k}/</loc>`);
   await page.goto("/classical-stable/stem/61/");
+  await expect(page.locator("h1")).toHaveText("π_{61}^s: the 61st stable homotopy group of spheres");
   await expect(page.locator("p.lede")).toContainText(/^π₆₁ˢ = 0: the 61st stable homotopy group of spheres, proved \(Wang–Xu 2017\)/);
   await expect(page.locator('ul.stem-entries a[href="/classical-stable/e/classical_stable_pi_61/"]')).toHaveCount(1);
   await expect(page.locator('ul.stem-entries a[href="/classical-stable/e/classical_stable_pi_61_two_primary/"]')).toHaveCount(1);
   await page.goto("/classical-stable/stem/82/");
   const old82 = page.locator("ul.stem-entries li", { has: page.locator('a[href="/classical-stable/e/classical_stable_pi_82_iwx/"]') });
-  await expect(old82).toContainText("superseded by The 82-stem");
+  await expect(old82).toContainText("superseded by The 82nd stable homotopy group of spheres");
   await expect(page.locator("ul.stem-entries li").first()).toContainText("π₈₂ˢ = (ℤ/2)⁶ ⊕ ℤ/8 ⊕ ℤ/3 ⊕ ℤ/7");
   await page.goto("/classical-stable/stem/126/");
   await expect(page.locator("ul.stem-entries li")).toHaveCount(3);
@@ -405,6 +407,13 @@ test("titles and descriptions: the value first, the searched words, no echo of t
   const [zp, z] = await Promise.all(["rondigs_z_p_first_stem", "rondigs_spec_z_first_stem"].map(async (id) => metaOf(await (await request.get(`/motivic-stable/f/${id}/`)).text()).description));
   expect(zp).not.toBe(z);
   expect(zp).toContain("Spec ℤ₍ₚ₎");
+  // headings carry the title's statement (the atlas's own words, "The 61-stem is trivial", were left in them)
+  const h1Of = (html) => unEsc(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]*>/g, ""));
+  expect(h1Of(await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text())).toMatch(/^π₆₁ˢ = 0: the 61st stable homotopy group of spheres/);
+  for (const a of ["classical-unstable", "classical-stable", "motivic-stable", "c2-stable", "eta-periodic", "etale"]) {
+    const html = await (await request.get(`/${a}/`)).text();
+    expect(h1Of(html), a).toBe(metaOf(html).title.replace(/ · Atlas of Spheres$/, ""));
+  }
   const hopf = metaOf(await (await request.get("/techniques/hopf_fiber_sequences/")).text()).description;
   expect(hopf).toContain("η: 𝔸²∖0→ℙ¹ is a 𝔾ₘ-torsor");
   for (const t of readdirSync("dist/techniques").filter((d) => !d.includes("."))) {
@@ -490,7 +499,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   const w = watch(page, baseURL);
   await page.goto("/motivic-unstable/?base=C");
   const pick = page.locator(".heading-row details.sphere-pick");
-  await expect(pick.locator("summary")).toContainText("Sp,q");
+  await expect(pick.locator("summary")).toContainText("S^{p,q}");
   await expect(pick.locator("summary")).toContainText("choose a sphere (91)");
   await pick.locator("summary").click();
   const panel = pick.locator(".pick-panel");
@@ -504,7 +513,7 @@ test("sphere selector: next to the heading, names every sphere, keeps the view",
   await pick.locator("summary").click();
   await panel.getByRole("link", { name: /^S\^\(2,1\),/ }).click();
   await expect(page).toHaveURL(/\/motivic-unstable\/s\/2-1\/\?base=C$/);
-  await expect(page.locator("h1.atlas-heading")).toContainText("in Motivic, unstable");
+  await expect(page.locator("h1.atlas-heading")).toHaveText("Homotopy groups of S^{2,1}, motivic unstable");
   // the C2 atlas names its spheres as its pages do
   await page.goto("/c2-unstable/");
   await expect(page.locator('details.sphere-pick a[aria-current="page"]')).toHaveAttribute("aria-label", /^S\^\(1\+σ\)/);

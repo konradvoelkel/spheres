@@ -178,6 +178,12 @@ const descText = (s) => s.replace(/([_^])\{([^{}]*)\}/g, (m, op, x) => {
   const t = op === "_" ? SUB : SUP;
   return [...x].every((ch) => t[ch] || ch === "," || ch === "∧") ? [...x].map((ch) => t[ch] || ch).join("") : `${op}(${x})`;
 }).replace(/[{}]/g, "");
+/** Plain <sub>/<sup> in a page's HTML (π<sub>17</sub>(S<sup>10</sup>) on the group pages) with TeX's _ and ^ before them in
+ *  hidden <u class="tx"> (style.css), as plainmath.mjs writes its formulas: extracted text reads π_{17}(S^{10}), not
+ *  "π17(S10)" (SEO audit 2026-12-07). A script that already starts with such a mark is left alone. */
+const scriptMark = (op, x) => ([...x.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/g, "x")].length > 1
+  ? `<u class="tx">${op}{</u>${x}<u class="tx">}</u>` : `<u class="tx">${op}</u>${x}`);
+const markScripts = (html) => html.replace(/<(sub|sup)>(?!<u)([\s\S]*?)<\/\1>/g, (m, t, x) => `<${t}>${scriptMark(t === "sub" ? "_" : "^", x)}</${t}>`);
 /** "Motivic, unstable" -> "motivic unstable", for running text in titles and descriptions. */
 const atlasWords = (aid) => metaText(atlases[aid].label).replace(/, /g, " ").replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase());
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -531,6 +537,8 @@ function defaultTrail(path, title) {
 }
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
+  body = markScripts(body);
+  sub = markScripts(sub);
   title = descText(title);
   description = descText(description);
   const first = "/" + path.split("/")[1] + "/";
@@ -1183,7 +1191,10 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
   const here = [...used].filter((id) => allItems[id]).sort();
   const listing = here.length ? `<ul>${here.map((id) => { const [kind, it] = kindOf(id); return `<li><a href="${allItems[id].url}">${titleHtml(it)}</a> <span class="badge">${kind.replace("_", " ")}</span> ${statusBadge(it.status)}</li>`; }).join("")}</ul>`
     : "<p>Nothing catalogued here yet. Cells still show what the maps from other atlases say.</p>";
-  const heading = a.paged ? `${tex(pg.sphere_tex, false, "h1")} <span class="legend">in ${inline(a.label, a.id)}</span>` : inline(a.label, a.id);
+  // the page's title as its heading (SEO audit 2026-12-07, second pass: "Classical, stable" under "Table of classical
+  // stable homotopy groups of spheres"); a paged atlas's landing page names the sphere it shows
+  const heading = !isIndex ? `Homotopy groups of ${tex(pg.sphere_tex, false, "h1")}, ${esc(atlasWords(a.id))}`
+    : `${esc(atlasTitle(a.id))}${a.paged ? ` <span class="legend">(here ${tex(pg.sphere_tex, false, "h1")})</span>` : ""}`;
   const hx = home ? "h2" : "h1";
   // The heading and the answer first, then the console and the grid; the filters folded under the grid (SEO audit
   // 2026-12-07, "answer before controls"). `afterGrid`: what the home page shows right under the grid.
@@ -1356,8 +1367,26 @@ function seoTitle(it, kind) {
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
     return !rest ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group` : /^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`;
   }
-  if (kind === "table") return /\btables?\b/i.test(t) ? t : `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
-  return /homotopy group/i.test(t) ? t : `${t}: ${atlasWords(it.atlas)} homotopy groups`;
+  // what it is after the statement, shorter where the whole would pass 70 characters (SEO audit 2026-12-07, second pass:
+  // 171 titles were longer, up to 133): a table is "table", a result of a stable atlas is about its "stems"
+  const fits = (x) => descText(x).length <= 70;
+  if (kind === "table") {
+    if (/\btables?\b/i.test(t)) return t;
+    const full = `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
+    return fits(full) ? full : `${t}: table`;
+  }
+  if (/homotopy group/i.test(t)) return t;
+  const full = `${t}: ${atlasWords(it.atlas)} homotopy groups`;
+  return fits(full) || !STABLE_ATLASES.has(it.atlas) ? full : `${t}: ${atlasWords(it.atlas)} stems`;
+}
+/** The atlases of stable groups, whose groups are called stems. */
+const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).map((a) => a.id));
+/** An item page's heading: its title's statement, without the site's name (SEO audit 2026-12-07, second pass: the
+ *  headings had kept the atlas's own words, "The 61-stem is trivial" under the title "π₆₁ˢ = 0: …"). Where the title
+ *  starts with the item's own title, that part is typeset; a title that leads with a value is plain Unicode. */
+function itemH1(it, kind) {
+  const t = seoTitle(it, kind), own = metaText(it.title);
+  return t.startsWith(own) ? `${titleHtml(it)}${esc(descText(t.slice(own.length)))}` : esc(descText(t));
 }
 /** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */
 const itemDate = (it) => [it.added, it.verification?.date].filter(Boolean).sort().at(-1) || VDATE;
@@ -1413,12 +1442,14 @@ function supersededDesc(it, k, newer) {
   const old = ` This older ${KIND_WORDS_OF[k]}: ${itemLead(it, k)}.`;
   return d.length + old.length <= 160 ? d + old : clip(d, 160);
 }
+/** An entry's name in a link: "the 82nd stable homotopy group of spheres" for "The 82-stem", else its own title. */
+const entryName = (n) => { const t = itemTitle(n), w = stemWords(t); return w !== t ? esc(descText(w)) : titleHtml(n); };
 /** The banner under a superseded item's heading. */
 const supersededBanner = (it) => {
   const n = entries[SUPERSEDED_BY[it.id]];
   if (!n) return "";
   const st = valueStmt(n, overBase(n));
-  return `<p class="superseded" role="note"><strong>Superseded by <a href="${itemUrl(n.id)}">${titleHtml(n)}</a>:</strong> ` +
+  return `<p class="superseded" role="note"><strong>Superseded by <a href="${itemUrl(n.id)}">${entryName(n)}</a>:</strong> ` +
     `${st ? esc(st) : tex(n.rendered.latex, false, `superseded ${it.id}`)}, ${esc(STATUS_LABEL[n.status])}${sourceFit(n, 50) ? ` (${esc(sourceFit(n, 50))})` : ""}. ` +
     `The newer entry replaces this one in the grids; this page keeps what was recorded before.</p>`;
 };
@@ -1605,7 +1636,7 @@ for (const e of B.entries) {
     `<dt>Missing mathlib notions</dt><dd>${(lean.mathlib_targets || []).map((t) => `<a href="/lean/#t-${t}"><code>${esc(t)}</code></a>`).join(", ") || "none"}</dd>`);
   const own = (e.implications || []).map((im) => `<li><strong>${esc(plainLabel(maps[im.via].label))}</strong>${im.at_base ? ` over ${baseLabel(im.at_base)}` : ""}: ${PROP_LABEL[im.property]}${esc(afterParen(im))}${im.note ? ` — ${inline(im.note, e.id)}` : ""}${im.citations?.length ? citeList(im.citations, e.id) : ""}</li>`).join("");
   const body = `${crumb(e, "entry")}
-<h1>${titleHtml(e)}</h1>
+<h1>${itemH1(e, "entry")}</h1>
 ${supersededBanner(e)}<p><a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a></p>
 <p>${itemBadge(e)} ${verifBadge(e.verification)}${leanBadge(e.id)}${levelBadge(e)} <span class="badge">${esc(e.regime)}</span></p>
 ${actions(e)}
@@ -1630,7 +1661,7 @@ for (const f of B.families) {
   const byPage = {};
   for (const c of f.cells) (byPage[c.page] ??= []).push(c);
   const exprs = (o) => Object.entries(o || {}).map(([k, x]) => `${k} = ${x}`).join(", ");
-  const body = `${crumb(f, "family")}<h1>${titleHtml(f)}</h1>
+  const body = `${crumb(f, "family")}<h1>${itemH1(f, "parameterized result")}</h1>
 <p>${itemBadge(f)} ${verifBadge(f.verification)}${leanBadge(f.id)}${levelBadge(f)}</p>
 ${actions(f, false)}
 <dl class="facts"><dt>Parameters</dt><dd><code>${esc(f.params.join(", "))}</code> with <code>${esc(f.where)}</code></dd>
@@ -1678,7 +1709,7 @@ for (const t of B.tables) {
   const cellStmt = (c) => (LEAN_BY.statements[t.id] || []).find((s) => sameIdx(s.cell.target, c.target) && sameIdx(s.cell.source, c.source));
   const matrix = valuesMatrix(t);
   const cellLean = (c) => { const s = cellStmt(c); return s ? `<a href="#${leanAnchor(s.key)}" title="${esc(s.decl)}"${s.audit === "proved" ? ' class="lean-ok"' : ""}>${esc(proofShort(s))}</a>` : `<span class="legend">no statement</span>`; };
-  const body = `${crumb(t, "table")}<h1>${titleHtml(t)}</h1>
+  const body = `${crumb(t, "table")}<h1>${itemH1(t, "table")}</h1>
 <p>${itemBadge(t)} ${verifBadge(t.verification)}${leanBadge(t.id)}</p>
 ${actions(t, false)}
 <dl class="facts"><dt>Base</dt><dd>${baseFacts(t)}</dd><dt>Cells</dt><dd>${t.cells.length}</dd>${verifNote(t)}</dl>
@@ -1707,7 +1738,7 @@ function exponentFacts(r) {
     `${typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`}${x.note ? `. ${inline(x.note, r.id)}` : ""}`;
 }
 for (const r of B.rules) {
-  const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${titleHtml(r)}</h1>
+  const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${itemH1(r, "rule")}</h1>
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}${leanBadge(r.id)}</p>
 ${actions(r, false)}
 <dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
@@ -1817,7 +1848,7 @@ for (const n of SPHERE_NS) {
     noindex: thin,
     ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`Homotopy groups of ${S}`, null]]),
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by sphere</p>
-<h1>Homotopy groups of ${sphereWords(n)}, π<sub>${n}+k</sub>(${S})</h1>
+<h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>
 <p class="lede">${lede}</p>
 <p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.${thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : ""}</p>
 <div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. Each group links its cell in the grid.</caption>
@@ -1841,7 +1872,7 @@ function stemEntriesHtml(k) {
   const li = (e) => {
     const st = valueStmt(e, overBase(e)), sup = SUPERSEDED_BY[e.id];
     return `<li><a href="${itemUrl(e.id)}">${titleHtml(e)}</a>${st ? `: ${esc(st)}` : ""} <span class="legend">(${baseLabel(e.base.id)})</span> ${itemBadge(e)}` +
-      `${sup ? ` <span class="badge superseded-badge">superseded</span> by <a href="${itemUrl(sup)}">${titleHtml(entries[sup])}</a>` : ""}</li>`;
+      `${sup ? ` <span class="badge superseded-badge">superseded</span> by <a href="${itemUrl(sup)}">${entryName(entries[sup])}</a>` : ""}</li>`;
   };
   return `<h2 id="entries">Entries about this stem</h2><p>The atlas's own ${es.length === 1 ? "entry" : `${es.length} entries`} for π<sub>${k}</sub><sup>s</sup>, each with its statement, citations and Lean statement; a superseded one is kept with a pointer to the entry that replaces it.</p><ul class="stem-entries">${es.map(li).join("")}</ul>`;
 }
@@ -1877,7 +1908,7 @@ for (const [k, c] of STEM_CELLS) {
     noindex: thin,
     ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`${P}, the ${ordinal(k)} stable stem`, null]]),
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by stem</p>
-<h1>The ${ordinal(k)} stable homotopy group of spheres, π<sub>${k}</sub><sup>s</sup></h1>
+<h1>π<sub>${k}</sub><sup>s</sup>: the ${ordinal(k)} stable homotopy group of spheres</h1>
 <p class="lede">${lede}</p>
 <div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. The group links its cell in the grid.</caption>
 <thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
@@ -1983,6 +2014,7 @@ const mapsFrom = {};
 for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
+const HOME_TITLE = `Homotopy groups of spheres: tables in ${ATLAS_ORDER.length} atlases`;
 const HOME_DESC = "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and stable, with sources at theorem level.";
 // The author's ORCID iD from CITATION.cff (through the bundle's citation), the one place it is written down.
 const ORCID = (CIT.authors.find((x) => String(env.SITE_AUTHOR || "").includes(x.family)) || CIT.authors[0])?.orcid;
@@ -1995,7 +2027,7 @@ const NEW_HERE = `<p class="legend newhere">New here? A homotopy group π<sub>i<
 `;
 page("/", {
   // the searched words first (SEO audit 2026-12-07)
-  title: `Homotopy groups of spheres: tables in ${ATLAS_ORDER.length} atlases`, description: HOME_DESC,
+  title: HOME_TITLE, description: HOME_DESC,
   script: true,
   // The atlas as a dataset (CC BY 4.0, atlas.json); schema.org Dataset, as Google Dataset Search reads it.
   ld: { "@graph": [
@@ -2017,7 +2049,7 @@ page("/", {
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` },
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/cells.json` }] },
   ] },
-  body: `<h1>${SITE}</h1>
+  body: `<h1>${esc(HOME_TITLE)}</h1>
 <p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps between them: realizations, stabilization, fixed points, completion. Every value names its source down to the theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, which are only constrained, and where the conjectures stand.</p>
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE)}
 <h2>The atlases</h2>
@@ -2112,7 +2144,7 @@ for (const aid of openAtlases) {
     description: `The ${plural(cs.length, "cell")} of the ${atlasWords(aid)} atlas that the literature does not determine, each with its bounds, a wild guess and what the other atlases say.`,
     sub: OPEN_ATLAS_SUB,
     ld: breadcrumbs([["Open problems", "/open/"], [atlasHead(aid), null]]),
-    body: `<h1 id="open-${aid}">Open cells: ${inline(atlases[aid].label, aid)}</h1><p class="lede">The ${plural(cs.length, "cell")} of this atlas that the atlas does not determine, with the constraints coming from the other atlases through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>
+    body: `<h1 id="open-${aid}">Open cells: ${esc(atlasHead(aid))}</h1><p class="lede">The ${plural(cs.length, "cell")} of this atlas that the atlas does not determine, with the constraints coming from the other atlases through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>
 ${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span></th><th scope="col">Bases</th><th scope="col">Status</th><th scope="col">What the other atlases say</th></tr></thead><tbody>${cs.map((c) =>
     `<tr${openRowId(aid, c)}><td><a href="${cellUrl(aid, c.page, c.target, c.source)}">${tex(c.group_tex, false, "open")}</a> = ${tex(c.latex, false, "open")}</td><td>${openGuess(c)}</td><td>${c.bases.map(baseLabel).join(", ")}</td><td>${statusBadge(c.status)}</td><td>${c.links.length ? linksHtml(c.links, "open") : "nothing yet"}</td></tr>`).join("")}</tbody></table></div>`,
   });
@@ -2711,8 +2743,8 @@ for (const [p, m] of pageMeta) {
   if (/[{}\\]/.test(m.title)) problems.push(`${p}: title has a brace or backslash: ${m.title}`);
   if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);
   const [top, kindDir] = p.split("/").slice(1);
-  if (atlasesByPath[top] && (p === `/${top}/` || ["e", "f", "r", "t", "s"].includes(kindDir)) && !(/homotopy groups?\b|\btables?\b/i.test(own) || /^π[^:]* = /.test(own)))
-    problems.push(`${p}: title "${own}" names neither homotopy groups nor a table, nor states a value`);
+  if (atlasesByPath[top] && (p === `/${top}/` || ["e", "f", "r", "t", "s"].includes(kindDir)) && !(/homotopy groups?\b|\btables?\b|\bstems\b/i.test(own) || /^π[^:]* = /.test(own)))
+    problems.push(`${p}: title "${own}" names neither homotopy groups, stems nor a table, nor states a value`);
   if (m.canonical && (!pages.has(m.canonical) || pageMeta.get(m.canonical).canonical !== m.canonical)) problems.push(`${p}: canonical ${m.canonical} is not a page that is its own canonical`);
   if (m.noindex || m.canonical !== p) continue;
   if (seen.has(m.title)) problems.push(`${p}: title "${m.title}" also on ${seen.get(m.title)}`);
