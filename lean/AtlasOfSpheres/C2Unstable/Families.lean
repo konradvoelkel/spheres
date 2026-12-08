@@ -31,4 +31,14 @@ theorem c2_trivial_target_two_sign_row (p a : ℤ) (h : p ≥ 1 ∧ a ≥ 3) (h1
   sorry
 -- ATLAS-STUB-END: c2_trivial_target_two_sign_row
 
+-- ATLAS-STUB-BEGIN: c2_equivariant_degree  sha256:e0136634b2825cb6
+/-- Atlas family `c2_equivariant_degree`: The equivariant degree of self-maps of $S^{n+q\sigma}$.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_equivariant_degree/ -/
+theorem c2_equivariant_degree (p q : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2) (h1 : 0 ≤ p) (h2 : 0 ≤ q) :
+    Nonempty (C2Pi p.toNat q.toNat p.toNat q.toNat ≃+ ℤ × ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: c2_equivariant_degree
+
 end AtlasOfSpheres.C2Unstable

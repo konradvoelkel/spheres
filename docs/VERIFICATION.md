@@ -3804,3 +3804,29 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   Toda, who also proved that the 2-component of π_{n+10}(S^n) is Z_2 ([11] = Toda, Memoirs Kyoto 31, 1958, Corollary to
   Proposition 4.10); a sketch by the mod 2 Postnikov decomposition; p. 268: π_9 ≅ Z_2 + Z_2 + Z_2 and π_10 ≅ Z_2
   (2-components, stable range) | table toda_stable_stems (citation, rows 9 and 10), reference Kervaire1960CMH
+
+## Log, 2026-12-08 (Claude, the $C_2$ atlases: the equivariant degree, Guillou–Isaksen's extension tables)
+
+tom Dieck, *Transformation groups* (1987), read as Konrad's scan (`~/files/math/docs/new-in-2026/transformation-groups-…_compress.pdf`,
+sha256 67bba5778eb86017; printed page = PDF page − 10), PDF pp. 133–142 rendered at 110 dpi. Szymik, arXiv 2002.04880v1, read
+through the text layer (introduction, §§1, 3, 7, 8). Indices: $X=Y=S^{p,q}$ has the isotropy groups $e$ ($n(e)=p$, $WH=C_2$) and
+$C_2$ ($n(C_2)=p-q$, $WH=1$); $X^{>e}=S^{p-q}$, $X^{>C_2}=\emptyset$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| tom Dieck 1987 (scan) | II (4.10), (4.11) and the remarks after it (pp. 125–126) | hypotheses on $X$, $Y$ (dimension $n(K)$ of $X^K$, $Y^K$ $(n(K)-1)$-connected, $P(K)\cong\mathbb{Z}\cong\pi_{n(K)}(Y^K)$, $P(K)\cong Q(K)$ as $WK$-modules); (ii) degrees can be changed by multiples of $\lvert WK\rvert$ keeping $f$ on $X^{>K}$; (iii) $d(f^K)\bmod\lvert WK\rvert$ depends only on $f\vert X^{>K}$; (iv) if $1+\dim X^{>K}<n(K)$ for all $K$, $G$-maps are $G$-homotopic iff all degrees agree | `c2_equivariant_degree` |
+| tom Dieck 1987 | II (4.15)–(4.18) (pp. 129–130) | $X=\Sigma A$, $Y^G$ simply connected: pointed and unpointed classes agree; the degree function is an injective homomorphism $[\Sigma A,Y]^0_G\to\prod\mathbb{Z}$; its cokernel has order $\prod\lvert WH\rvert$ | same |
+| tom Dieck 1987 | II, hypotheses (i)–(vii) and Theorem (4.19) with its proof (pp. 131–132) | the image of the degree function is cut out by congruences (4.20, H); a $\mathbb{Z}$-basis $e(H)$ with $e(H)(H)=\lvert WH\rvert$, $e(H)(K)=0$ for $(K)\not\leq(H)$; (v) $\dim X^K>1+\dim X^{>K}$, (vi) $Y^G$ simply connected | same |
+| Szymik (arXiv 2002.04880v1) | Introduction, Theorems 1–3 (pp. 4–5) | $M$ an oriented $W$-dimensional semi-free $G$-manifold, fixed set of dimension and codimension $\geq2$: $[M_+,S^W]^G\to\{M_+,S^W\}^G_{sf}$ bijective; the ghost map $f\mapsto(f,f^G)$ injective with cyclic cokernel of order $\lvert G\rvert$; the image is $x\equiv\sum_\alpha y_\alpha\bmod\lvert G\rvert$ | same |
+| Szymik v1 | §3, Proposition 2 and its proof (pp. 10–11); Proposition 8, §8 (pp. 16–18) | $W$ orientable, the $G$-action on $W$ orientation preserving (so for $C_2$ an even number of sign summands); the collapse maps $f_\alpha$ have ghost image $(1,1_\alpha)$ | same |
+
+The atlas's own steps: the hypotheses checked for $S^{p,q}$ ((v) is $q\geq2$, (vi) is $p-q\geq2$, $\Sigma A$ needs $p-q\geq1$,
+the $C_2$-modules $H^p$ agree since both are the sign $(-1)^q$); the image $\{x\equiv y\bmod2\}$ from the basis $e(e)=(2,0)$
+and the identity $(1,1)$. Not entered from tom Dieck: (4.11) for $p-q=1$ (the fixed sphere $S^1$ is not simply connected, so
+(4.15) does not identify based with unbased classes) and for $p-q=0$ (no trivial suspension coordinate, no group); the
+"$C_2$ self-maps of low fixed dimension" of the TODO therefore stay without a value. §5 (complex representation spheres) not read.
+
+arXiv searched on 2026-12-08 (API, titles and abstracts: "equivariant Hopf theorem", "equivariant degree", $C_2$ unstable
+homotopy groups of (representation) spheres, equivariant EHP and James): no paper with unstable $C_2$-equivariant groups of
+representation spheres beyond the degree was found; besides Szymik, Miller, *Non-orientable representation spheres* (arXiv
+2608.18015v1, abstract and introduction read) is about orientability and gives no groups.

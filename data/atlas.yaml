@@ -7122,6 +7122,54 @@ families:
         the naive suspension theorem; the exponent is a superscript 2 on the rendered page. $S^{n+\sigma}$ is the atlas's
         $S^{n+1,1}$.
     added: '2026-12-04'
+  - id: c2_equivariant_degree
+    atlas: c2_unstable
+    title: The equivariant degree of self-maps of $S^{n+q\sigma}$
+    params: [p, q]
+    where: p - q >= 2 and q >= 2
+    target: {p: p, q: q}
+    source: {a: p, b: q}
+    base: {id: C2}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: '\mathbb{Z}\oplus\mathbb{Z}', plain: 'Z + Z'}
+    statement: >-
+      For $V=n+q\sigma$ with $n\geq2$ trivial and $q\geq2$ sign summands, that is $S^V=S^{p,q}$ with $p-q\geq2$ and $q\geq2$, a
+      $C_2$-map $f\colon S^V\to S^V$ is determined up to $C_2$-homotopy by the pair of degrees $(\deg f,\deg f^{C_2})$ of
+      the map and of its restriction to the fixed sphere $S^n$, and the pairs that occur are exactly those with
+      $\deg f\equiv\deg f^{C_2}\pmod2$. So $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$, the subgroup of
+      index $2$ in $\mathbb{Z}^2$ spanned by $(1,1)$ (the identity) and $(2,0)$. Under stabilization it is the Burnside
+      ring $A(C_2)$ of the stable stem $\pi^{C_2}_{0,0}$, in the same coordinates.
+    sketch: >-
+      tom Dieck's Theorem (4.11)(iv) and (4.19), for $X=Y=S^V$: the isotropy groups are $e$ (free points, $n(e)=p$,
+      $WH=C_2$) and $C_2$ (the fixed sphere, $n(C_2)=p-q$, $WH=1$). Hypothesis (v), $\dim X^e>1+\dim X^{C_2}$, is $q\geq2$;
+      (vi), $Y^{C_2}=S^{p-q}$ simply connected, is $p-q\geq2$; $X=\Sigma A$ with $A=S^{p-1,q}$ needs $p-q\geq1$; the
+      $C_2$-modules $H^p(X)$ and $H^p(Y)$ agree (both sign $(-1)^q$). Then based and unbased classes agree (4.15), the
+      degree function is an injective homomorphism (4.16) with cokernel of order $|WH|$ summed over the isotropy types,
+      $2\cdot1$ (4.18), and (4.19)(ii) gives a basis with $e(e)=(2,0)$. The identity has degrees $(1,1)$, so the image is
+      $\{(x,y):x\equiv y\pmod2\}$. For $q$ even Szymik's Theorems 1–3 say the same for unbased maps of the oriented
+      semi-free $V$-dimensional manifold $S^V$ (fixed set connected, of dimension and codimension at least $2$), with the
+      congruence $x\equiv y\pmod{|G|}$ stated. The hypotheses checked for $S^V$, the based classes from (4.15), and the
+      image from the identity are the atlas's.
+    techniques:
+      - {id: equivariant_obstruction_theory, role: primary}
+    citations:
+      - {ref: tomDieck1987, locator: 'II (4.10), (4.11) (pp. 125–126)', note: 'X of finite orbit type, X^K of dimension n(K), Y^K (n(K) − 1)-connected, H^{n(K)}(X^K) ≅ Z ≅ π_{n(K)}(Y^K), P(K) ≅ Q(K) as WK-modules; (4.11)(iv): if 1 + dim X^{>K} < n(K) for all K, two G-maps are G-homotopic iff all degrees d(f^K) agree; (ii): a degree may be changed by multiples of |WK| keeping f on X^{>K}'}
+      - {ref: tomDieck1987, locator: 'II (4.15)–(4.18) (pp. 129–130)', note: 'X = ΣA, Y^G simply connected: pointed and unpointed classes agree; f ↦ (d(f^H)) is an injective homomorphism [ΣA, Y]^0_G → ∏ Z, whose cokernel has order ∏|WH|'}
+      - {ref: tomDieck1987, locator: 'II, hypotheses (i)–(vii) and Theorem (4.19) (p. 131)', note: 'the image of φ is cut out by congruences; it has a Z-basis e(H) with e(H)(K) ≡ 0 mod |WH|, e(H)(K) = 0 if (K) ≰ (H), e(H)(H) = |WH|'}
+      - {ref: Szymik2007, locator: 'Introduction, Theorems 1–3 (v1, pp. 4–5); Proposition 8 and §8 (pp. 16–18)', note: 'M an oriented W-dimensional semi-free G-manifold with fixed set of dimension and codimension ≥ 2: [M_+, S^W]^G → {M_+, S^W}^G_sf bijective; the ghost map f ↦ (f, f^G) injective with cyclic cokernel of order |G|; image the pairs with x ≡ Σ y_α mod |G|; W orientation preserving (§3, p. 11)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        tom Dieck II (4.10)–(4.19), pp. 125–132, read on the rendered pages of Konrad's scan; Szymik's introduction and
+        §§1, 3, 7, 8 read in arXiv 2002.04880v1 (text layer). Neither source names representation spheres $S^{n+q\sigma}$;
+        the check of the hypotheses for them, the passage to based classes and the image from the identity map are the
+        atlas's, as the sketch says. Szymik covers only even $q$ (his $W$ is oriented); tom Dieck covers every $q\geq2$.
+    added: '2026-12-08'
   - id: gm_smash_discrete_vanishing
     atlas: motivic_unstable
     title: $\mathbb{G}_m^{\wedge q}$ is discrete
