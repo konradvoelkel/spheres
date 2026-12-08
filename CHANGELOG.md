@@ -34,6 +34,10 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   the first rationalized values of the motivic unstable atlas (item D7), sections over the base only.
 - The base `p_adic_field` is now low-dimensional and nonreal (Ormsby–Østvær 2014): the ten motivic stable items that
   require `cd_le_2` or `nonreal` reach it, after a review (item D9). Not `finite_cd_level_4`, which no source read states.
+- RSØ in characteristic $p$ (item D11): the vanishing $\pi_{n+1,n}\mathbb{1}=0$, $n\geq3$ (`rso_first_stem_vanishing`) was
+  entered integrally over every perfect field of characteristic $\neq2$; Theorem 5.5 of Röndigs–Spitzweck–Østvær proves
+  it for $\mathbb{1}_{\mathbb{Z}[1/p]}$. Now characteristic $0$, with a new family for odd characteristic, characteristic
+  inverted. The rest of the $\mathbb{Z}[1/p]$ first stem was in the atlas already (`rso_first_stem_char_p`).
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

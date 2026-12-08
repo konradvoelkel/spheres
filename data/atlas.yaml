@@ -6505,16 +6505,28 @@ families:
     params: [n]
     where: n >= 3
     source: {s: n + 1, w: n}
-    base: {id: perfect_field, requires: [char_ne_2]}
+    base: {id: char0_field}
     level: sheaf
     group_kind: abelian
     regime: stable
     status: proved
     value: {latex: '0', plain: '0'}
-    statement: $\pi_{n+1,n}\mathbb{1}=0$ for $n\geq3$.
+    statement: >-
+      $\pi_{n+1,n}\mathbb{1}=0$ for $n\geq3$, over a field of characteristic $0$. In odd characteristic the source proves
+      it for $\mathbb{1}_\Lambda$, $\Lambda=\mathbb{Z}[1/p]$ (`rso_first_stem_vanishing_char_p`).
     techniques: [{id: slice_spectral_sequence, role: primary}]
-    citations: [{ref: RondigsSpitzweckOstvaer2019, locator: Theorem 5.5}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+    citations:
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 (v2, p. 57)', note: '(F, Λ) compatible, char F ≠ 2: π_{n+1,n}1_Λ = 0 for n ≥ 3'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Remark 2.2 (v2, p. 5)', note: 'for a field of exponential characteristic p ≥ 1, (Spec F, Z[1/p]) is compatible; Λ = Z in characteristic 0'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: >-
+        On 2026-12-08 (claude-opus-5-5) Theorem 5.5 (p. 57) and Remark 2.2 (p. 5) of arXiv 1604.00365v2 re-read on the
+        rendered pages: the vanishing holds for $\mathbb{1}_\Lambda$, so the base was narrowed from perfect fields of
+        characteristic $\neq2$ (which claimed the integral vanishing in odd characteristic) to characteristic $0$, where
+        $\Lambda=\mathbb{Z}$.
     added: 2026-12-04
   - id: afw_nu_kernel
     atlas: motivic_unstable
@@ -7550,12 +7562,45 @@ families:
     citations:
       - {ref: RondigsSpitzweckOstvaer2024, locator: '(1.5) and the sentence before it (v1, p. 3)'}
       - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 4.1 (v1, p. 35)', note: 'exponential characteristic c ≠ 2: π_{1+(⋆)}1 → π_{1+(⋆)}kq onto, kernel K^M_{2−⋆}/24 after inverting c'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 (v2, p. 57); Remark 2.2 (v2, p. 5)', note: 'the earlier form, for compatible pairs (F, Z[1/p]): 0 → K^M_{2−n} ⊗ Λ/24 → π_{n+1,n}1_Λ → π_{n+1,n}f_0(KQ_Λ), onto for n ≥ −4'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'restricted to perfect fields of odd characteristic (perfect is the atlas''s narrowing); the level sheaf follows p. 4, last paragraph of §1'
+      note: >-
+        restricted to perfect fields of odd characteristic (perfect is the atlas's narrowing); the level sheaf follows p. 4,
+        last paragraph of §1. On 2026-12-08 the 2019 form (Theorem 5.5 with Remark 2.2) read on the rendered pages of arXiv
+        1604.00365v2: it holds for the same $\Lambda$ with $f_0(\mathbf{KQ}_\Lambda)$ in place of $\mathbf{kq}_\Lambda$, so
+        the atlas's characteristic-0 split (`rso_first_stem` for $-4\leq n\leq1$) is not repeated here.
     added: '2026-12-04'
+    localization: {kind: inversion, at: char}
+  - id: rso_first_stem_vanishing_char_p
+    atlas: motivic_stable
+    title: The first motivic stable stem vanishes in high weight, odd characteristic, characteristic inverted
+    params: [n]
+    where: n >= 3
+    source: {s: n + 1, w: n}
+    base: {id: perfect_field, requires: [char_pos, char_ne_2]}
+    level: sheaf
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value: {latex: '0', plain: '0'}
+    statement: >-
+      Over a field of characteristic $p>2$, $\pi_{n+1,n}\mathbb{1}_\Lambda=0$ for $n\geq3$, $\Lambda=\mathbb{Z}[1/p]$; the
+      characteristic-$0$ case is `rso_first_stem_vanishing`.
+    techniques: [{id: slice_spectral_sequence, role: primary}]
+    citations:
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Theorem 5.5 (v2, p. 57)', note: '(F, Λ) compatible, char F ≠ 2: "π_{n+1,n}1_Λ = 0 for n ≥ 3"'}
+      - {ref: RondigsSpitzweckOstvaer2019, locator: 'Remark 2.2 (v2, p. 5)', note: 'for a field of exponential characteristic p ≥ 1, (Spec F, Z[1/p]) is a compatible pair'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Theorem 5.5 (p. 57) and Remark 2.2 (p. 5) of arXiv 1604.00365v2 read on the rendered pages (100 dpi). Perfect is the
+        atlas's narrowing.
+    added: '2026-12-08'
     localization: {kind: inversion, at: char}
   - id: rso_second_stem_vanishing_char_p
     atlas: motivic_stable

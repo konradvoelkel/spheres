@@ -31,11 +31,11 @@ theorem rso_first_stem (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≤ 1
   sorry
 -- ATLAS-STUB-END: rso_first_stem
 
--- ATLAS-STUB-BEGIN: rso_first_stem_vanishing  sha256:1944e59e6c20d0e5
+-- ATLAS-STUB-BEGIN: rso_first_stem_vanishing  sha256:9650e4b32988c1d4
 /-- Atlas family `rso_first_stem_vanishing`: The first motivic stable stem vanishes in high weight.
-Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
+Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-stable/f/rso_first_stem_vanishing/ -/
-theorem rso_first_stem_vanishing (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (n : ℤ) (h : n ≥ 3) :
+theorem rso_first_stem_vanishing (k : Type*) [Field k] [CharZero k] (n : ℤ) (h : n ≥ 3) :
     AbSheaf.Iso (StablePi k (n + 1) n) (ZeroSheaf k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

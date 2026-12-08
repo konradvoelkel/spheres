@@ -3896,3 +3896,12 @@ have to decide; if unclear, make it go to didn't understand").
   motivic_stable_pi_3_2_low_dim (OO 2014, low-dimensional or ℓ-low-dimensional); no conflict with the Ormsby 2011
   entries on the base. `finite_cd_level_4` not given (or_eta_periodic_witt stays off the base): the level ≤ 4 of a
   p-adic field is not stated in a source read; Lam's or Serre's book would do (not on arXiv)
+- 2026-12-08 | RondigsSpitzweckOstvaer2019, arXiv 1604.00365v2 (the literature cache's PDF, sha256 21bcedbb55b2d97b) |
+  Theorem 5.5 and its proof, p. 57; Definition 2.1 and Remark 2.2, p. 5; 100 dpi | Theorem 5.5: "(F, Λ) a compatible
+  pair, where F is a field of char(F) ≠ 2": 0 → K^M_{2−n} ⊗ Λ/24 → π_{n+1,n}1_Λ → π_{n+1,n}f_0(KQ_Λ), onto for n ≥ −4;
+  "π_{3,2}1_Λ ≅ Λ/24 and π_{n+1,n}1_Λ = 0 for n ≥ 3"; Remark 2.2: "If F is a field of exponential characteristic
+  p ≥ 1, then (Spec(F), Z[1/p]) is a compatible pair" | TODO item D11: rso_first_stem_vanishing narrowed to
+  characteristic 0 (it claimed the integral vanishing over perfect fields of odd characteristic, where the theorem gives
+  it for 1_Λ only); rso_first_stem_vanishing_char_p (new, characteristic inverted); rso_first_stem_char_p (citation of
+  the 2019 form added; its RSØ 2024 citations not re-read). The Λ = Z[1/p] first stem was already in the atlas
+  (rso_first_stem_char_p, motivic_stable_pi_3_2_char_p, from RSØ 2024)
