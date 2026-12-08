@@ -210,6 +210,10 @@ Needs Konrad:
 - [ ] Lean, the formalized Stacks project (`research/lean-stacks-comparison.md` §1): not a dependency; re-check when
   it publishes tags and an olean cache, or shares a mathlib commit with a TauCeti tag.
 - [ ] Lean: mathlib asks for the `module` keyword in importing files (warning only); adopt when stubs need `public` exports.
+- [ ] Speed of the checks (Konrad, 2026-12-08: later, after the test-suite speedup): `family_candidates` is about
+  half of `check_all` (14 million `expr.cmp` calls on the real atlas), and `contrib.apply` parses and checks the atlas
+  twice more for its contract. The 3 s parse: `ruamel.yaml.clib` speeds the safe loader, not the round-trip one
+  `load_rt` uses, so measure before adding it. Both change product code, not tests.
 - [ ] Konrad: drop "CI on the owner's runner `ci-eu`" (needs the runner line in `ci-server` first): once the
   repository is public, a fork's pull request would run as root there (PLAYBOOK §3.7).
 - [ ] PLAYBOOK: add this project's row to §1 and its column to §4, and a §7 entry.

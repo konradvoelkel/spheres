@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-08 — The test suite three times faster
+
+- `pytest -n auto` here: 228 s → 76 s, CPU 1,997 s → 395 s; 734 tests as before. The real atlas is parsed and
+  resolved once per run, not once per module and worker: `tests/conftest.py` keeps the results in `build/test-cache/`
+  under a hash of the data and the scripts (`real_plain`, `real_atlas`, `real_table`). Contribution tests apply to a
+  small atlas with the real atlas ids (`small`, `small_repo`; 0.16 s an apply instead of about 25 s): moderation and
+  publishing, errata, the literature campaign's check (`lit.py` gains `ATLAS_FILE` for it), the weekly leads runs and
+  the Lean-source guard. Two runs stay on the real atlas end to end: the publisher's commit-push-build and the weekly
+  leads CLI dry run.
+
 ## 2026-12-08 — The repository is public: the site links it, and every Lean statement its source
 
 - `PUBLIC_REPO=https://github.com/konradvoelkel/spheres` in `site/site.env`: `/contribute/` and the about page offer
