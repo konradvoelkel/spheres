@@ -14,9 +14,9 @@ concurrency:
 jobs:
   data-and-site:
     runs-on: ubuntu-24.04
-    # 20 was too tight before the test speedup of 2026-12-08 (pytest took 9 to 14 minutes on the runner, 4 here;
-    # now about 1.3 here); the build takes 2 to 3, the smoke test 2. Lower it once a few runs show the new time.
-    timeout-minutes: 40
+    # The whole job took 8 minutes on 2026-12-08 (pytest 2:45, the build 2:15, the smoke test 2:20). Before that
+    # day's test speedup pytest alone took 9 to 14 minutes on the runner and 20 was too tight.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
