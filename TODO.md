@@ -105,66 +105,40 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
 ### Data
 
-- [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
-  watch for the human-written preprints and for an audit of the Lean definitions and axioms (`#print axioms` on the main
-  theorems; whether `IsRegularSemistable`, the blowup and quasi-excellence definitions say what the overview says).
-  Read the release page itself; on 2026-12-07 it sat behind a bot check, so authorship and the LLM exposition are
-  known only second hand. Then move the effort on from `announced`, and look again for a source that derives integral
-  characteristic-$p$ values from resolution. None does today, and Bachmann–Hopkins 2026 already remove Hopkins–Morel's $[1/p]$.
-- [ ] Literature campaign: run `/literature` sessions (`research/literature/README.md`); verify proposals before applying them. 32 of the 48 local proposals are not (fully) in the atlas (state of 2026-12-07): triage them (duplicates under other ids, a check against the PDF), then one batch for Konrad.
-  The author crawl stops (Konrad, 2026-12-06); instead, once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on
-  homotopy groups of spheres in the atlases' theories and triage them. Next look: early January 2027.
-- [ ] Étale atlas: model Galois weights over finite fields.
-- [ ] $C_2$-unstable atlas: first sourced values (equivariant degree; low stems).
-- [ ] Import more published tables. Isaksen–Wang–Xu tabulate no $\mathbb{C}$-motivic groups (arXiv 2001.04511v3 and 2001.04247v1: Ext generators,
-  differentials, hidden extensions and charts only), so their $\mathbb{C}$-motivic stems need the atlas's own reading of
-  the $E_\infty$ charts, a derivation rather than a transcription (Stable-range imports, M4).
-  Dugger–Isaksen's Table 1 is complete in the atlas. The $C_2$-stable rows $w=15,16$ (stems $14\leq s\leq23$) have no
-  value yet: Guillou–Isaksen's charts would give the 2-completed groups (`gi_c2_stable_stems` stops at $w=14$).
-- [ ] Explicit rational stems over Spec ℤ (proposal in queue package C-25): with Borel 1974 ($K_j(\mathbb{Z})\otimes\mathbb{Q}$) and Soulé 1979
-  (Adams weight of the Borel classes) read at a locator, DFJK Cor. 6.2 gives $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$
-  for $k\geq1$ and $0$ at every other cell with $m\geq1$. Neither source is on arXiv (Weibel's K-theory handbook chapter would do).
-- [ ] Enter the value the modelling of 2026-12-05 made possible, after reading its source at the locator:
-  Asok–Fasel–Hopkins Theorem 5.3.3 (a rationalized family).
-- [ ] Toda's Part I (1965) and Part II (1966) disagree at two 3-primary cells, $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$ (open
-  Dissent entry `toda_1965_1966_three_primary_stem_30_32`; the atlas keeps Part II). A modern 3-primary unstable table
-  would settle it: Toda, *Unstable 3-primary homotopy groups of spheres*, Econoinformatics 29 (Himeji Dokkyo Univ.,
-  2003), stems up to 80; a scan is on Ravenel's Rochester page (`otherpapers/Toda03-ocr.pdf`), not yet fetched.
-- [ ] `p_adic_field` (SPEC §13.18): review the items that require `nonreal`, `cd_le_2` or `finite_cd_level_4`, then give
-  the base those properties.
-- [ ] ABH first stem below $r=d-3$, what is left: the cells with $n=r-d\leq-6$ ($\pi_{4,0}(S^{9,6})$, $\pi_{4,0}$ and
-  $\pi_{5,1}$ of $S^{10,7}$, and the matching cells of $\mathbb{A}^d\smallsetminus0$) show only the bound $\KM/24$:
-  the stable value $\KM_{2-n}/24\mathbin{.}\pi_{n+1,n}\mathbf{kq}$ (Röndigs–Spitzweck–Østvær 2024, Theorem 1.1) reaches
-  the unstable atlas only inside the stable window ($w\geq-5$). Widen the window, or state the composite as a family.
-- [ ] RSØ in characteristic $p$: the $\Lambda=\mathbb{Z}[1/p]$ version of the first stem (entries are over characteristic 0 now).
+Decided on 2026-12-08 (Konrad delegated the data items): what is unclear in a source is an `unclear` Dissent entry in
+the atlas, not an item here.
 
-- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are the
-  3-primary classes from stem 31 on (36, 37, 38, 40, 42, …; Ravenel's Table A3.4 names them), most 2-primary summands
-  outside the image of J and the $\mu$ family ($\mathbb{Z}/8$ in 18, 20, 44; $\mathbb{Z}/4$ in 34, 38, 40, 60; the
-  many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so).
-- [ ] Frontier (`scripts/frontier.py`, searches in `research/literature/frontier-searches.yaml`): the first 32 cells searched were nearly all gaps of the atlas itself, not of the literature. Fix: tables whose stated range exceeds their cells (`dugger_isaksen_c_motivic_mw_stems_3_4` has no cell at (−1,−4); `dugger_isaksen_r_motivic_negative_stems` states every s < 0 but stops at weight −5); contraction families that stop after one step (π_{b+1,b}(P¹) = W for b ≥ 3, Morel 2012 Cor. 6.34, Lemma 1.48); Guillou–Isaksen 2024 Tables 12.1, 13.1, 13.2 for the C₂ cells (15,12), (16,12), (17,12) and Belmont–Isaksen 2022 for (15,8); tom Dieck, *Transformation Groups* II.4 for the C₂ self-maps of low fixed dimension. Then the next cells of the list.
-- [ ] Check the follow-up literature for `pi1_s1_gm_open` (Asok–Wickelgren–Williams 2017 and later) and for the Spec ℤ cells (Schmidt–Strunk 2018; unstable connectivity over Dedekind bases).
-- [ ] $\W(\mathbb{F}_q)$ has no evaluation: it is $\mathbb{Z}/4$ for $q\equiv3$ and $\mathbb{Z}/2[\epsilon]/\epsilon^2$ for
-  $q\equiv1\bmod4$ (arXiv 1608.02913v1, Example 35, read 2026-12-07), and the base `F_q` ($q$ odd) does not fix $q\bmod4$.
-  Needs two bases (or a value depending on $q$) first; the evaluations of GW at ℝ, 𝔽_q and of W at ℝ are cited at second
-  hand (Lam, Scharlau not read).
-- [ ] The stabilization of the $\mathbb{A}^1$-degree (`pi_3_2_of_s_3_2_sections` → $\pi_{0,0}\mathbb{1}$) is recorded as
-  nonzero only; that it is an isomorphism (both sides $\GW(k)$) needs a source comparing the unstable and stable
-  identifications. Both stabilization implications (η, degree) hold for characteristic $\neq2$ (Morel 2004); char 2 open.
-- [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
-  exists for characteristic 0 (`abh_p1_freudenthal_iso`); over 𝔽_q ABH hold only after inverting the characteristic
-  (Remark 2), for which the atlas has no rule yet.
-- [ ] `freudenthal_range` rule: turn ABH's weak-cellular estimate (Thm 1 / 6.3.1) into a range of cells, with a reading recorded in `docs/VERIFICATION.md`.
-- [ ] Source GW and W of ℝ and 𝔽_q at a locator (Lam), or drop those evaluations.
-- [ ] Realization maps marked `unknown` (real realization of η and of the degree; stabilization maps): find statements.
-- [ ] ABH Thm 7.2.2(1)–(2): read the PDF itself (text extraction garbled the indices) and add entries. The ranges look
-  wrong: (1) says $d\geq0$, (3) says $d\geq2$ but its proof uses Theorem 7.2.1 ($d\geq4$); the $d=2$ cells of
-  `abh_first_stem_s3` rest on (3) alone (Konrad's decision 38, local sheet).
-- [ ] Stable-range imports (M4): over ℂ Isaksen–Wang–Xu, over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær, once the range rule exists.
-- [ ] Conditional entries: none yet; add one where a source proves something conditionally.
-- [ ] Errata `wu_table_pi_25_s_7`, `wu_table_pi_17_s_9` (entered 2026-12-07, unverified): re-read the web table
-  (reference `WuSpheresTable`) at both cells to check its side (needs web access), and settle its `year`: the page is
-  undated, the record carries 2026, the year of the atlas's reading.
+- [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
+  watch for the human-written preprints and an audit of the Lean definitions and axioms; then move the effort on from
+  `announced` and look again for a source deriving integral characteristic-$p$ values from resolution. Checked
+  2026-12-08: the release page still sits behind a bot check, no preprint on arXiv.
+- [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
+  spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
+  January 2027.
+- [ ] $C_2$-unstable atlas, beyond the equivariant degree (in since 2026-12-08): low stems. An arXiv search
+  (2026-12-08) found no further unstable values; tom Dieck II.4 gives none for $p-q\leq1$.
+- [ ] Explicit rational stems over Spec ℤ (proposal C-25): DFJK Cor. 6.2 with Borel 1974 and Soulé 1979 gives
+  $\pi_{-1,-(2k+1)}(\mathbb{1}_\mathbb{Z})\otimes\mathbb{Q}\cong\mathbb{Q}$ for $k\geq1$ and $0$ elsewhere with $m\geq1$.
+  Needs a source that is not on arXiv (Weibel's handbook chapter on the K-theory of rings of integers, or Borel and
+  Soulé): a download for Konrad's approval.
+- [ ] `p_adic_field`: the property `finite_cd_level_4` needs a source at a locator (Lam, or Serre's *Galois
+  Cohomology*; neither on arXiv). `cd_le_2` and `nonreal` are in since 2026-12-08.
+- [ ] Numerology (Konrad, 2026-12-06: a "why" for every number in the stable stems): still without one are most
+  2-primary summands outside the image of J and the $\mu$ family ($\mathbb{Z}/8$ in 18, 20, 44; $\mathbb{Z}/4$ in 34,
+  38, 40, 60; the many $\mathbb{Z}/2$: Adams spectral sequence, tmf where a source says so). The 3-primary classes of
+  stems 31–80 have their note since 2026-12-08.
+- [ ] Frontier (`scripts/frontier.py`): the next cells of the list (the atlas-internal gaps of the first 32 are closed,
+  2026-12-08). $\pi_{-1,-4}$ over ℂ ($=0$, 2-completed) needs a source that Ext over ℂ vanishes in negative stems
+  (Isaksen, *Stable stems*, arXiv 1407.8418, not yet read).
+- [ ] Stable-range imports (M4): over ℝ Belmont–Isaksen, over 𝔽_q Wilson–Østvær. The range rule
+  (`abh_p1_freudenthal_iso`) holds in characteristic 0; over 𝔽_q ABH hold only after inverting the characteristic
+  (Remark 2), for which there is no rule yet.
+
+Not doing (decided 2026-12-08): ℂ-motivic stems read off Isaksen–Wang–Xu's charts, and the $C_2$-stable rows $w=15,16$
+read off Guillou–Isaksen's charts (the atlas transcribes tables; it does not read charts); a value for
+$\W(\mathbb{F}_q)$ (it depends on $q\bmod4$; the note `witt_ring_of_finite_fields` gives both cases); "conditional
+entries" as a task (one is added when a source proves something conditionally); the étale atlas's Galois weights
+over finite fields until after v1.0.
 
 ### From the UX reviews with twelve personas (2026-12-06 and 2026-12-07; findings in the local `private/archive/UX-REVIEW-2026-12-0[67].md`)
 
