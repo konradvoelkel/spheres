@@ -44,6 +44,7 @@ order of work.
 | 2026-12-07 | `v1.0.0` includes the write path; Konrad is the only moderator for now; a separate Anthropic key when the project takes off | Konrad |
 | 2026-12-07 | The site leaves staging now, before the repository is public: `STAGING=0`, `spheres_noindex: false`, robots of every kind allowed (except `/api/`, `/mod/`), `/llms.txt`, the sitemap submitted to Google and Bing; imprint data in the gitignored `site/site.local.env` | Konrad |
 | 2026-12-07 | Lean, motivic side: new placeholders are welcome; better still, small Lean fragments that define the notions honestly (on mathlib and TauCeti, no axioms) where a statement needs no proof | Konrad |
+| 2026-12-08 | No history rewrite: the old server notes and this machine's paths stay in the history (nothing secret in them; gitleaks over all refs found nothing); this replaces the `git filter-repo` part of the decision of 2026-12-06 | Konrad |
 
 ## 2. Milestones
 
@@ -80,7 +81,8 @@ Done when nothing in the repository or its history should stay private, and the 
 2. **Operational notes out of the repository** (done 2026-12-06 for the tree): the server notes are out of git
    and go to the server repo; local paths live in the gitignored `CLAUDE.local.md`, and `docs/VERIFICATION.md`
    names a library copy by its SHA-256.
-3. **History:** after the scan, right before going public (M14), `git filter-repo` drops those notes and paths.
+3. **History:** no rewrite (Konrad, 2026-12-08): the old notes and paths stay in the history; gitleaks over all refs
+   found nothing (2026-12-08).
 4. **Names that are hard to change once cited** (done 2026-12-06): the Lean library `AtlasOfSpheres`, the
    GitHub repository `spheres`, the server's remote for it.
 5. **Release metadata.** `CITATION.cff` (done); `.zenodo.json` (a dataset, CC BY 4.0 for the data, MIT for the code

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — No history rewrite before going public
+
+- gitleaks 8.30.1 over all refs at `8252160`: no leaks found. The `git filter-repo` rewrite planned on 2026-12-06
+  (drop the old server notes and this machine's paths) was rehearsed and checked, then dropped on Konrad's word: the
+  notes hold no secret and are out of date, the server's address is public DNS, the paths name only the machine.
+  Commit ids stay as they are; no new repository, no new deploy key (`research/going-public.md` §2.2, §3 B).
+
 ## 2026-12-08 — Raster logo: an apple-touch icon and a square avatar
 
 - `web/icons.mjs` draws three PNGs from the logo SVGs (`scripts/logo.py`), on white: `apple-touch-icon.png` (180 px,

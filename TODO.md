@@ -46,14 +46,8 @@ sections below follow it.
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 
-- [ ] Secret scan of the whole history: gitleaks, the pinned release binary from GitHub checked against the
-  release's checksums file, unpacked in the scratch directory and run over all refs (download approved 2026-12-06).
-  The run of 2026-12-06 covered the history up to `a02f4c4` (empty report); run it again over all refs on the day.
-- [ ] Right before going public (M14), after the scan: `git filter-repo` drops `docs/server/` and the local path
-  strings from the history (decided 2026-12-06). The rehearsal of 2026-12-06 is stale: redo it on the day, after the
-  session branches and worktrees are merged or dropped, with the tags `v0.1.0` and `v0.2.0` moved along and the
-  cited commit ids remapped; push the result to a new repository (the old one renamed, private), with a new deploy
-  key for the publisher (`research/going-public.md` §3 B).
+- [ ] On the day of the flip, if much has landed since 2026-12-08: gitleaks once more over all refs
+  (`research/going-public.md` §3, B2).
 - [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code).
 
 ## M12 — Submissions

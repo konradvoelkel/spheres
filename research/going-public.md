@@ -90,9 +90,8 @@ No CLA and no DCO sign-off: both are friction this project does not need.
   paths ever committed; Anthropic, GitHub and AWS key shapes, private-key blocks, `password|secret|token|api_key =`
   assignments, bcrypt hashes as Caddy `basic_auth` uses, SSH targets): **no hit.**
 - **gitleaks** 8.30.1 ran on 2026-12-06 over the history up to `a02f4c4` (the release binary checked against the
-  release's checksums file, with a canary repository to prove it finds something): empty report. The 35 commits
-  since are not covered by gitleaks, only by the pattern scan above. Running the binary again was blocked in this
-  session; Konrad runs it (command in §3, step B2).
+  release's checksums file, with a canary repository to prove it finds something): empty report. It ran again on
+  2026-12-08 over all refs at `8252160` (472 commits; same binary, checksum checked): no leaks found (§3, B2).
 - GitHub side: no Actions secrets, variables or environments; default workflow token `read`; one deploy key,
   "spheres-publish (VPS, 2026-12-06)", with write access, for the publisher. That key is expected; it is the reason
   for point 3 of §1.
@@ -116,18 +115,22 @@ No CLA and no DCO sign-off: both are friction this project does not need.
 elsewhere would not ignore them. Moving their two lines into `.gitignore` names only the file patterns; either way is
 fine.
 
-**`docs/server/` in the history is the one blocking finding of this section**: the patches name the server's IPv4
-address (patch 0001, the DNS zone), the role's internals and the go-live steps of the write path. The rewrite
-decided on 2026-12-06 (TODO M11) removes them.
+**`docs/server/` in the history stays there (Konrad, 2026-12-08: no rewrite).** The patches name the server's IPv4
+address (patch 0001, the DNS zone), the role's internals and the go-live steps of the write path. Nothing in them is
+secret: the address is what the site's name resolves to; every secret field (the Anthropic key, the `/mod` hash) is
+empty with "in the vault" beside it; the `/mod` login name is marked as no secret; the role itself has lived in the
+server repo since 2026-12-06, so these copies are out of date. The server is protected by its firewall and the `/mod`
+password (§3, B6), not by its layout being unknown.
 
 ### 2.3 Machine paths, addresses, names
 
 - **Current tree** (tracked files): no machine path, no mount, no scratch path, no SSH target.
 - **History**: paths under the home folder in 9 files and one commit message, the mount point of the second disk
   in 4, that disk's name in 5, `docs/server` in 8 files and 3 commit messages, the VPS address in one patch (the
-  patterns are in the session notes, not here, so this note does not carry them into the history again). The rehearsed rewrite (§3, B3) maps
-  every one of these strings to a word (`<library>`, `<literature cache>`, …) and drops `docs/server/`; its
-  check on 2026-12-06 found none left in blobs or messages. **Blocking until the rewrite is run.**
+  patterns are in the session notes, not here, so this note does not carry them into the history again). They name
+  the user and the layout of one machine, nothing more, and stay in the history (Konrad, 2026-12-08: no rewrite;
+  a rewrite was rehearsed and checked, then dropped as not worth a new repository). The current tree is clean, and
+  `tests/test_no_machine_paths.py` keeps such paths out of tracked files.
 - **E-mail addresses in the history**: `noreply@anthropic.com` (co-author lines), the site's contact address (public
   in the Impressum), an `example.org` test address, `git@github.com`. Commits are authored with a
   `konradvoelkel.com` address: public with every commit once the repository is; fine if intended, otherwise the
@@ -145,8 +148,8 @@ decided on 2026-12-06 (TODO M11) removes them.
   formal-conjectures maintainers" instead. Not blocking.
 - **Build output**: the built site (`dist/`, `atlas.json`, `/data/`) contains no path of this machine (scanned; the
   one match is a university web address in a reference whose path happens to contain `home`).
-- **Commit ids cited in documents**: 13 places in the tracked Markdown cite a commit id. The rewrite changes every id;
-  remap them from the rewrite's own commit list (PLAYBOOK §3.10: never from an older `commit-map`).
+- **Commit ids cited in documents**: 13 places in the tracked Markdown cite a commit id; with no rewrite they stay
+  valid.
 
 ### 2.4 Licences and third-party notices
 
@@ -209,20 +212,12 @@ To switch right after the flip (the bubatzblick set of 2026-10-13, PLAYBOOK §7,
 
 ### 2.8 What the TODO already says, and what it lacks
 
-Already there: the gitleaks run and the `git filter-repo` rewrite (M11), `.zenodo.json` (M11), a new `/mod`
+Already there: the gitleaks run (M11; the `git filter-repo` rewrite listed there was dropped on 2026-12-08, §2.2), `.zenodo.json` (M11), a new `/mod`
 password (M12), leaving staging and `/llms.txt` (M14), public + Zenodo + `v1.0.0` + DOI (M14), the announcement
 (M14), the copy anyone can keep (M14), linking the `.lean` files once public (M13 code).
 
 Missing, now added to `TODO.md`:
 
-- the rewrite is a rehearsal of 2026-12-06, 35 commits stale; it has to be redone on the day, after the other
-  sessions' branches and worktrees are merged or dropped (the local branches `claude/*`, `combined-premerge`,
-  `worktree-agent-*` would point into the old history), with the tag `v0.1.0` rewritten too and the cited commit
-  ids remapped;
-- how the rewritten history reaches GitHub: GitHub may keep the old objects of a force-pushed repository
-  fetchable by id. The safe way is the bubatzblick way: rename the old repository (`spheres-history`, private),
-  create a new `spheres` and push the rewritten mirror there; a new deploy key for the publisher, and the server's
-  clone fetched afresh;
 - the CI guard on verification levels (§1, point 2);
 - splitting the publisher's build from the deploy key, moved from "later" to "before the first outside code pull
   request is merged" (§1, point 3);
@@ -249,17 +244,12 @@ Missing, now added to `TODO.md`:
 **B. The flip** (one sitting, in this order)
 
 1. `[K]` Decide the inbound licence (§1) and the pull-request path (this note); `CONTRIBUTING.md` follows.
-2. `[K]` gitleaks over all refs of the current history, release binary checked against its checksums file:
-   `gitleaks git --log-opts="--all" --redact --report-path <scratch>/report.json <repo>`; empty report expected.
-3. Rerun the rehearsed `git filter-repo` on a fresh `git clone --mirror --no-local` (drop `docs/server/`, replace
-   the path strings, in blobs and messages; the replacement list sits in the session notes, not in the repo); check
-   that no blob or message matches, that the new `main` tree equals the old one, and that `v0.1.0` moved with it;
-   gitleaks once more over the result.
-4. `[K]` Rename the old GitHub repository (private, e.g. `spheres-history`); create a new private `spheres`; push the
-   rewritten mirror (`main`, `v0.1.0`); add a new deploy key for the publisher and drop the old one.
-5. Re-point this checkout and the server's publisher clone at the new history (fresh clone or fetch and hard
-   reset; move the local-only files across, `.git/info/exclude` included, never `git add -A`); remap the commit ids
-   cited in the documents; rebuild and redeploy so the site's footer names commits that exist.
+2. gitleaks over all refs of the current history, release binary checked against its checksums file:
+   `gitleaks git --log-opts="--all" --redact --report-path <scratch>/report.json <repo>`. Done 2026-12-08 at
+   `8252160`: no leaks found. Run it once more if much has landed by the day of the flip.
+3. ~~The `git filter-repo` rewrite~~: dropped (Konrad, 2026-12-08; §2.2, §2.3).
+4. ~~A new repository for the rewritten history, with a new deploy key~~: dropped with step 3.
+5. ~~Re-point the checkouts, remap the cited commit ids~~: dropped with step 3.
 6. `[K]` New `/mod` password (M12).
 7. `[K]` Make the repository public.
 
