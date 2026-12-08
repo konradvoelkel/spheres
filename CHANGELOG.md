@@ -74,6 +74,11 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   stems 31–80 outside the image of J from Ravenel's Table A3.4 ($\beta_1\beta_2$ in 36 to $\beta_2^3$ in 78, the
   brackets $\beta_{3/2}$, $x_{45}$, $x_{68}$, $x_{75}$, the orders 9 in stems 45 and 75); with the image of J they account
   for the 3-part of every determined stem there.
+- Frontier, the atlas's own gaps (D13): the family `p1_contracted_witt` continues the contractions of
+  $\pi_1(\mathbb{P}^1)$ past $\GW$, $\pi_{b+1,b}(\mathbb{P}^1)\cong\W$ for $b\geq3$ (Morel, Corollary 6.34, Theorem 5.13,
+  Lemma 1.48; $\mathbb{Z}/2$ over $\mathbb{C}$, $\mathbb{Z}$ over $\mathbb{R}$). The two Dugger–Isaksen tables state the
+  range their cells have: the $\mathbb{C}$ table has no cell at $(-1,-4)$ (no source read states the vanishing of Ext in
+  negative stems), the $\mathbb{R}$ table's cells end at the display window, $w\geq-5$.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

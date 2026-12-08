@@ -3961,3 +3961,13 @@ have to decide; if unclear, make it go to didn't understand").
   α₁β₁²β₂²; 78 β₂³ = β₁x₆₈; "All elements have order 3 unless otherwise indicated" | note
   three_primary_classes_stems_31_80; the atlas's 3-parts of the stems 31–80 equal im J plus these at every determined
   stem (70, 71 open)
+- 2026-12-08 | Morel2012, author's manuscript (the literature cache's `refs/morel_ms.pdf`, sha256 748029293918976f), text
+  layer | Corollary 6.34 and its proof; Theorem 5.13; Lemma 1.48; Introduction, the paragraph after Definition 21 |
+  (F^{A¹}(1))_{−1} abelian, ≅ Z ⊕ K^MW_1, by Lemma 1.48 for unramified Milnor–Witt K-theory; π_n(RHom•(G_m, B)) ≅
+  π_n(B)_{−1}, [S^n ∧ G_m^{∧i}, B] ≅ π_n(B)_{−i}(k) for n > 0; (M_n)_{−1} ≅ M_{n−1}; for n > 0 multiplication by η^n:
+  K^MW_0(F) → K^MW_{−n}(F) is onto and gives W(F) ≅ K^MW_{−n}(F) | family p1_contracted_witt (π_{b+1,b}(P¹) ≅ W, b ≥ 3;
+  the iteration is the atlas's)
+- 2026-12-08 | DuggerIsaksen2010, arXiv 0901.1632v1 (downloaded for this check) | text layer, searched for a statement
+  that Ext over C vanishes in negative stems | none found (Definition 2.10 and the following paragraph speak of motivic
+  cohomology in non-negative Chow weight, not of Ext); so the cell (−1, −4) is not entered and the table
+  dugger_isaksen_c_motivic_mw_stems_3_4 states its range as its cells have it (stem 3 from weight −3)

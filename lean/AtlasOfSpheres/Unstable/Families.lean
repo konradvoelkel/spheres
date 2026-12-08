@@ -201,4 +201,14 @@ theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ
   sorry
 -- ATLAS-STUB-END: abh_first_stem_suspended
 
+-- ATLAS-STUB-BEGIN: p1_contracted_witt  sha256:5310b9bcb315752a
+/-- Atlas family `p1_contracted_witt`: $\pi_{b+1,b}(\mathbb{P}^1)\cong\W$ for $b\geq3$, the contractions of $\pi_1(\mathbb{P}^1)$ past $\GW$.
+Status proved; verification citation_checked; base perfect field k (requires: none).
+Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/p1_contracted_witt/ -/
+theorem p1_contracted_witt (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 3) (h1 : 0 ≤ b + 1) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 2 1) (Int.toNat (b + 1)) b.toNat) (WittSheaf k) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: p1_contracted_witt
+
 end AtlasOfSpheres.Unstable
