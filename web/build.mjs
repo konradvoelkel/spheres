@@ -583,7 +583,7 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(og[1])}">
-<meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 ${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 ${body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>\n' : ""}${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
@@ -2765,7 +2765,7 @@ pages.delete("/404/");
 mkdirSync(join(OUT, "assets/data"), { recursive: true });
 for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg", "apple-touch-icon.png", "icon-512.png", "logo-1024.png"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 // KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay invisible
 // until their font is loaded); the build fails below if a `block` is left.

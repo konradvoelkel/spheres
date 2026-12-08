@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — Raster logo: an apple-touch icon and a square avatar
+
+- `web/icons.mjs` draws three PNGs from the logo SVGs (`scripts/logo.py`), on white: `apple-touch-icon.png` (180 px,
+  the plain mark; linked from every page), `icon-512.png` and `logo-1024.png` (the full logo, square: the repository's
+  avatar). They are committed (the server has no browser); `--check` in `check.sh` fails when the SVGs or the script
+  changed since they were drawn. A version improved by a diffusion model is still open (no model on this machine).
+
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
 From the live SEO audit of the day (fixes 1–4).

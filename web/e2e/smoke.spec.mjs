@@ -1564,3 +1564,14 @@ test("answer before controls: grid in the first screen, answer above the console
   for (const h of await p.locator("nav.subnav .lc-row").evaluateAll((ns) => ns.map((n) => n.getBoundingClientRect().height))) expect(h).toBeLessThan(45);
   await phone.close();
 });
+
+test("raster icons: the apple-touch icon linked from every page, served as a 180 px PNG", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toContain('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">');
+  const png = await request.get("/assets/apple-touch-icon.png");
+  expect(png.status()).toBe(200);
+  const b = await png.body();
+  expect(b.subarray(1, 4).toString()).toBe("PNG");
+  expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([180, 180]);
+  for (const f of ["icon-512.png", "logo-1024.png"]) expect((await request.get(`/assets/${f}`)).status()).toBe(200);
+});

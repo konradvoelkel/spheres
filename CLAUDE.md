@@ -76,11 +76,13 @@ uv run python scripts/build_browser_data.py data/atlas.yaml build/atlas-bundle.j
 npm ci --ignore-scripts && node web/build.mjs
 ```
 
-Logo and preview images: `scripts/logo.py` writes the three logo SVGs; after the site build, `web/og.mjs` redraws the
-committed preview images in `web/assets/og/` (`--check` fails when they are out of date, `check.sh` runs it):
+Logo and preview images: `scripts/logo.py` writes the three logo SVGs; `web/icons.mjs` draws the committed raster icons
+from them (`apple-touch-icon.png`, `icon-512.png`, `logo-1024.png`, the repository's avatar); after the site build,
+`web/og.mjs` redraws the committed preview images in `web/assets/og/` (both `--check` fail when out of date, `check.sh`
+runs them):
 
 ```bash
-uv run python scripts/logo.py && node web/og.mjs
+uv run python scripts/logo.py && node web/icons.mjs && node web/og.mjs
 ```
 
 ```bash

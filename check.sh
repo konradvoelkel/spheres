@@ -37,5 +37,7 @@ npm test
 PRECOMPRESS=0 site/build.sh
 # the committed preview images still show what this build would draw (web/og.mjs)
 node web/og.mjs --check
+# the committed raster icons were drawn from the current logo SVGs (web/icons.mjs)
+node web/icons.mjs --check
 npx playwright test
 echo "check.sh: all green"
