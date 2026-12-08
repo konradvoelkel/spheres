@@ -3438,6 +3438,19 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   abh_p1_freudenthal_iso, abh_p1_freudenthal_edge, unchanged. The rule the TODO asked for was already in the data; the
   derivation (fibre (min(2s − 2, p − 2))-connected, iso for m ≤ min(s, w) − 2, onto at m = min(s, w) − 1) was redone and
   agrees; only SPEC §2.4, §10 M4, DEVELOPMENT_PLAN and the table row above still called it "not implemented"
+- 2026-12-08 | AsokBachmannHopkins2023, arXiv:2306.04631v3 (the literature cache's PDF, sha256 d4bd95572c7e2c35) |
+  Theorem 1 (p. 3), 2.1.10 (p. 8), Lemma 3.1.19 (p. 30), Theorems 6.3.1, 6.3.3 and Remark 6.3.2 (p. 67), rendered at
+  100 dpi | as in the log of 2026-12-07: char 0, X ∈ O(S^{p,q}), p − q ≥ 2, q ≥ 2: fib(X → QX) ∈ O(S^{a,2q}),
+  a = min(2p − 1, p + 2q − 1); X ∈ O(S^{p,q}) connected is (p − q − 1)-connected; π_i(Ω^{1,1}X) ≅ π_i(X)_{−1} |
+  abh_rso_first_stem_stable_range (TODO item "ABH cells n ≤ −6", decision D10)
+- 2026-12-08 | RondigsSpitzweckOstvaer2024, arXiv:2103.17116v1 (the literature cache's PDF, sha256 a946739342d7f4df) |
+  Theorem 1.1 (p. 3) and the last paragraph of §1 (p. 4), rendered at 100 dpi | char 0, every integer n: short exact
+  0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0; computed on F-points, holding for the homotopy sheaves |
+  abh_rso_first_stem_stable_range. The atlas's step: for s, d ≥ 3 the first stem π_{s+1+r,r}(S^{s+d,d}) lies in the
+  range of abh_p1_freudenthal_iso (Milnor–Witt stem 1 ≤ min(s, d) − 2), so it is π_{n+1,n}1 with n = r − d, and the
+  composite gives K^M_{d+2−r}/24 . π_{r−d+1,r−d}kq; entered for r ≤ d − 6 (n ≤ −6, below the stable window), where
+  the transport along stab_motivic does not reach. abh_first_stem_s3_low and abh_first_stem_punctured_low were cut
+  to n = −5, −4, the cells the transport reaches
 - 2026-12-07 | BachmannOstvaer2022, arXiv:2102.01618v2 (the literature cache's PDF) | proof of Theorem 5.3 (p. 18),
   rendered | presentations of GW of fields of characteristic ≠ 2 (citing Lam 1973, Theorem 4.1) give GW(R) ≃ Z ⊕ Z{⟨−1⟩},
   GW(C) ≃ Z, GW(F_q) ≃ Z ⊕ Z/2, the F_q being residue fields of O_F[1/2] (q odd); a non-square a can be −1 iff

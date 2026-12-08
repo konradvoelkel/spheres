@@ -80,6 +80,17 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   range their cells have: the $\mathbb{C}$ table has no cell at $(-1,-4)$ (no source read states the vanishing of Ext in
   negative stems), the $\mathbb{R}$ table's cells end at the display window, $w\geq-5$.
 
+## 2026-12-08 — Asok–Bachmann–Hopkins' first stems below the stable window
+
+- New family `abh_rso_first_stem_stable_range`: over a field of characteristic $0$, the first stem
+  $\pi_{s+1+r,r}(S^{s+d,d})$ for $s\geq3$, $d\geq6$, $0\leq r\leq d-6$ is
+  $\KM_{d+2-r}/24\mathbin{.}\pi_{r-d+1,r-d}\mathbf{kq}$, the composite of the $\mathbb{P}^1$-Freudenthal range
+  (`abh_p1_freudenthal_iso`) with Röndigs–Spitzweck–Østvær 2024, Theorem 1.1 (both re-read on the page). These cells
+  ($\pi_{4,0}(S^{9,6})$, $\pi_{4,0}$ and $\pi_{5,1}$ of $S^{10,7}$, the matching cells of $\mathbb{A}^d\smallsetminus0$
+  and of the other $S^{s+d,d}$) showed only the bound $\KM/24$, because their stable cell lies below the stable
+  window ($w\geq-5$); the window is unchanged. `abh_first_stem_s3_low` and `abh_first_stem_punctured_low` now cover
+  only $n=r-d=-5,-4$, where the value arrives along the stabilization map.
+
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
 From the live SEO audit of the day (fixes 1–4).

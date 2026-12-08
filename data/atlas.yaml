@@ -6031,9 +6031,9 @@ families:
     added: 2026-12-04
   - id: abh_first_stem_s3_low
     atlas: motivic_unstable
-    title: First stem of $S^{3+d,d}$ below $r=d-3$
+    title: First stem of $S^{3+d,d}$ at $r=d-5,d-4$
     params: [d, r]
-    where: d >= 5 and r >= 0 and r <= d - 4
+    where: d >= 5 and r >= 0 and r >= d - 5 and r <= d - 4
     target: {p: 3 + d, q: d}
     source: {a: 4 + r, b: r}
     base: {id: char0_field}
@@ -6056,9 +6056,10 @@ families:
       $\KM_{d+2-r}/24$, recorded here as a bound. The cell lies in the $\mathbb{P}^1$-stable range for $d\geq3$
       (`abh_p1_freudenthal_iso`), so it is the stable $\pi_{n+1,n}\mathbb{1}$ with $n=r-d\leq-4$. There Röndigs–Spitzweck–Østvær
       give the quotient: $\pi_{n+1,n}\mathbf{kq}$ for every $n$ (2024, Theorem 1.1), and $\pi_{-3,-4}f_0\mathbf{KQ}$ at $n=-4$
-      (2019, Theorem 5.5), while for $n=-5$ the map to $\pi_{-4,-5}f_0\mathbf{KQ}$ is never onto (2019, Example 5.9). The
-      cells inside the stable atlas's window ($n\geq-5$) get that value along the stabilization map; this family keeps the
-      bound for the cells beyond it. $d=4$ is $\mathbb{A}^4\smallsetminus0$ (`abh_first_stem_punctured_low`).
+      (2019, Theorem 5.5), while for $n=-5$ the map to $\pi_{-4,-5}f_0\mathbf{KQ}$ is never onto (2019, Example 5.9). These
+      cells, $n=-5,-4$, lie inside the stable atlas's window and get that value along the stabilization map; the cells
+      below it ($r\leq d-6$) have the composite value (`abh_rso_first_stem_stable_range`). $d=4$ is
+      $\mathbb{A}^4\smallsetminus0$ (`abh_first_stem_punctured_low`).
     techniques:
       - {id: motivic_ehp, role: primary}
       - {id: p1_freudenthal, role: contributory}
@@ -6075,6 +6076,57 @@ families:
         All three read on the rendered pages. That the cell is the stable $\pi_{n+1,n}\mathbb{1}$, $n=r-d$, is the atlas's
         reading of `abh_p1_freudenthal_iso` (Milnor–Witt stem $1\leq\min(3,d)-2$); the bound itself is Theorem 7.2.2(3).
     added: '2026-12-07'
+  - id: abh_rso_first_stem_stable_range
+    atlas: motivic_unstable
+    title: First stem of $S^{s+d,d}$ in weight $r-d\leq-6$, from the stable first stem
+    params: [s, d, r]
+    where: s >= 3 and d >= 6 and r >= 0 and r <= d - 6
+    target: {p: s + d, q: d}
+    source: {a: s + 1 + r, b: r}
+    base: {id: char0_field}
+    level: sheaf
+    group_kind: abelian
+    regime: stable_range
+    status: proved
+    value: {latex: '\KM_{@{d+2-r}}/24\mathbin{.}\pi_{@{r-d+1},@{r-d}}\mathbf{kq}', plain: 'K^M_@{d+2-r}/24 . pi_{@{r-d+1},@{r-d}} kq'}
+    statement: >-
+      Over a field of characteristic $0$, for $s\geq3$ and $d\geq3$ the first stem $\pi_{s+1+r,r}(S^{s+d,d})$ lies in the
+      $\mathbb{P}^1$-stable range (`abh_p1_freudenthal_iso`: Milnor–Witt stem $1\leq\min(s,d)-2$), so stabilization
+      identifies it with the stable $\pi_{n+1,n}\mathbb{1}$, $n=r-d$. Röndigs–Spitzweck–Østvær's short exact sequence
+      $0\to\KM_{2-n}/24\to\pi_{n+1,n}\mathbb{1}\to\pi_{n+1,n}\mathbf{kq}\to0$ (every $n$, characteristic $0$) then gives
+      the value; $A.B$ denotes an extension. Recorded for $r\leq d-6$, the cells whose stable cell ($n\leq-6$) lies
+      below the stable atlas's window; inside it ($n\geq-5$) the value arrives along the stabilization map
+      (`rso_first_stem_kq`, `rso_first_stem`). The family includes $S^{3+d,d}$ ($s=3$, the cells below
+      `abh_first_stem_s3_low`) and $\mathbb{A}^d\smallsetminus0=S^{2d-1,d}$ ($s=d-1$, below
+      `abh_first_stem_punctured_low`); there Asok–Bachmann–Hopkins' Theorems 7.2.1 and 7.2.2(3) give the subsheaf
+      $\KM_{d+2-r}/24$ but not the quotient.
+    sketch: >-
+      The composite of two read statements: the $\mathbb{P}^1$-Freudenthal range (Asok–Bachmann–Hopkins, Theorem 6.3.3,
+      as translated into homotopy sheaves in `abh_p1_freudenthal_iso`) makes $\pi_{s+1+r,r}(S^{s+d,d})\to\pi_{n+1,n}\mathbb{1}$
+      an isomorphism of sheaves, and Röndigs–Spitzweck–Østvær 2024, Theorem 1.1, computes the target up to extension.
+      Composing them is the atlas's step.
+    techniques:
+      - {id: p1_freudenthal, role: primary}
+      - {id: slice_spectral_sequence, role: contributory}
+      - {id: hermitian_k_theory, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 6.3.3 (v3, p. 67)', note: 'X ∈ O(S^{p,q}), p ≥ q ≥ 2, p − q ≥ 2: fib(X → QX) ∈ O(S^{a,2q}), a = min(2p − 1, p + 2q − 1)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 1 (p. 3); Theorem 6.3.1 (v3, p. 67)', note: 'characteristic 0 (perfect, π_* uniquely p-divisible in Theorem 6.3.1)'}
+      - {ref: AsokBachmannHopkins2023, locator: 'Lemma 3.1.19 (v3, p. 30)', note: 'X ∈ O(S^{p,q}) pointed connected is (p − q − 1)-connected'}
+      - {ref: AsokBachmannHopkins2023, locator: '2.1.10 (v3, p. 8)', note: 'π_i(Ω^{1,1}X) ≅ π_i(X)_{−1} (quoting Morel 2012, Theorem 6.13)'}
+      - {ref: RondigsSpitzweckOstvaer2024, locator: 'Theorem 1.1 (v1, p. 3)', note: 'char 0, every integer n: 0 → K^M_{2−n}(F)/24 → π_{n+1,n}1 → π_{n+1,n}kq → 0'}
+      - {ref: RondigsSpitzweckOstvaer2024, locator: '§1, last paragraph (v1, p. 4)', note: 'computed on F-points; the results hold for the homotopy sheaves (strictly A¹-invariant)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        All statements read on the rendered pages (ABH arXiv 2306.04631v3, pp. 3, 8, 30, 67; RSØ arXiv 2103.17116v1,
+        pp. 3–4). The translation of Theorem 6.3.3 into a range of cells is the atlas's (`abh_p1_freudenthal_iso`), and so
+        is the composite with Theorem 1.1. The range $s,d\geq3$ is that rule's; $r\leq d-6$ keeps the family off the cells
+        that the stable window already reaches.
+    added: '2026-12-08'
   - id: abh_s3_first_stem_desuspends
     atlas: motivic_unstable
     title: The first stem of $S^{3+d,d}$ is that of $\mathbb{A}^d\smallsetminus0$
@@ -9446,9 +9498,9 @@ families:
     added: '2026-12-06'
   - id: abh_first_stem_punctured_low
     atlas: motivic_unstable
-    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$, below $j=d-3$
+    title: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$, at $j=d-5,d-4$
     params: [d, j]
-    where: d >= 4 and j >= 0 and j <= d - 4
+    where: d >= 4 and j >= 0 and j >= d - 5 and j <= d - 4
     target: {p: 2*d - 1, q: d}
     source: {a: d + j, b: j}
     base: {id: char0_field}
@@ -9470,9 +9522,11 @@ families:
       map is onto (`abh_first_stem_punctured`); for $0\leq j<d-3$ that is not known, so the theorem gives only the
       subsheaf $\KM_{d+2-j}/24$, recorded here as a bound. The cell lies in the $\mathbb{P}^1$-stable range
       (`abh_p1_freudenthal_iso`), so it is the stable $\pi_{n+1,n}\mathbb{1}$ with $n=j-d\leq-4$, whose quotient by
-      $\KM_{2-n}/24$ Röndigs–Spitzweck–Østvær give as $\pi_{n+1,n}\mathbf{kq}$ (2024, Theorem 1.1); the cells inside the
-      stable atlas's window ($n\geq-5$) get that value along the stabilization map. The Asok–Wickelgren–Williams
-      conjecture (`aww_punctured_first_stem_conjecture`) predicts the extension by $\GWsh^{d-j}_{d+1-j}$ at $j=0$.
+      $\KM_{2-n}/24$ Röndigs–Spitzweck–Østvær give as $\pi_{n+1,n}\mathbf{kq}$ (2024, Theorem 1.1). These cells,
+      $n=-5,-4$, lie inside the stable atlas's window and get that value along the stabilization map; the cells below it
+      ($j\leq d-6$) have the composite value (`abh_rso_first_stem_stable_range`, $s=d-1$). The Asok–Wickelgren–Williams
+      conjecture (`aww_punctured_first_stem_conjecture`) predicts the extension by $\GWsh^{d-j}_{d+1-j}$ at $j=0$ (here
+      $d=4,5$).
     sketch: Combine the P¹-stabilization theorem with the stable 1-line of Röndigs–Spitzweck–Østvær.
     techniques:
       - {id: p1_freudenthal, role: primary}
