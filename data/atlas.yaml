@@ -1357,12 +1357,13 @@ references:
     venue: web page, saved copy at Bielefeld of Wu's page at the National University of Singapore
     url: https://www.math.uni-bielefeld.de/~sek/top/hopf/spheres.htm
     note: >-
-      Undated: the year is that of the atlas's reading (2026-12-04), not of the page. A saved copy of Jie Wu's page
+      Undated: the year is the year of access (read 2026-12-04 and 2026-12-08), not a date of the page, which gives none
+      (no date, no last-modified line; only "From: Jie Wu" and "From Toda's book"). A saved copy of Jie Wu's page
       `www.math.nus.edu.sg/~matwujie/homotopy_groups_sphere.html` (named in its HTML), "with an extra color (lime) indicating
       the stable part"; rows $k=0..19$, columns $n=1..20$ and the stable column; it names Toda's book as its source and
       cites nothing else. Wikipedia's article on the homotopy groups of spheres bases its table on the NUS page. The title
-      is descriptive. Read once by the literature campaign on 2026-12-04 (the cross-check of 260 cells against the atlas);
-      not re-read since (no web access in the task of 2026-12-07).
+      is descriptive. Read by the literature campaign on 2026-12-04 (the cross-check of 260 cells against the atlas) and
+      re-read on 2026-12-08 at the cells of the errata `wu_table_pi_25_s_7` and `wu_table_pi_17_s_9`.
   - id: Baez2008Numbers
     type: misc
     authors: [John C. Baez]
@@ -19642,11 +19643,15 @@ errata:
     atlas_choice: >-
       The atlas keeps Toda's $\mathbb{Z}/24\oplus\mathbb{Z}/2$ (`toda_1962_unstable_tables`).
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
       note: >-
-        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82);
-        the web table was read only by the literature campaign on 2026-12-04 (cross-check), not in this task: the web
-        side is second hand.
+        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82).
+        The web table re-read on 2026-12-08 (WebFetch of the Bielefeld copy, a text rendering that flattens superscripts):
+        row $k=18$ reads "8+22+3" at $n=7$, beside "8+22+32" at $n=6$ and "82+2+9+3+7" at $n=8$; the neighbours match
+        Toda's $24+6+2$ and $504+24+2$ only when read as $8+2^2+3^2$ and $8^2+2+9+3+7$, which fixes both the column and
+        the reading $8+2^2+3$. The page is undated.
     added: '2026-12-07'
   - id: wu_table_pi_17_s_9
     kind: error
@@ -19672,11 +19677,15 @@ errata:
     atlas_choice: >-
       The atlas keeps Toda's $(\mathbb{Z}/2)^3$ (`toda_1962_unstable_tables`).
     verification:
-      level: unverified
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
       note: >-
-        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82);
-        the web table was read only by the literature campaign on 2026-12-04 (cross-check), not in this task: the web
-        side is second hand.
+        Toda's table read on the page image on 2026-12-07 (scan of the reprint, Konrad's copy, SHA-256 5d45d036e7f12a82).
+        The web table re-read on 2026-12-08 (WebFetch of the Bielefeld copy, a text rendering that flattens superscripts):
+        row $k=8$ reads "22" at $n=9$, beside "24" at $n=8$ and "22" at $n=10$, that is $2^2$ between Toda's $(2)^4$ and
+        $(2)^2$; the column count (21 value cells per row, header $n=1..20$ and "$n>k+1$") is consistent. The page is
+        undated.
     added: '2026-12-07'
   - id: mimura_1965_pi_36_s_14
     kind: misprint

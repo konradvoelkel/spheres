@@ -3940,3 +3940,9 @@ have to decide; if unclear, make it go to didn't understand").
   5.2(1): removable simple unstable element ab₂ at (n,k) = (3,32), (3): the k = 30 chain from n = 5 ending in ⟨β₁³⟩ |
   π₃₅(S⁵:3) = (Z/3)², π₃₅(S³:3) = Z/3 entered in toda_1966_3_primary_stems_20_32 (the atlas follows the later source);
   erratum toda_1965_1966_three_primary_stem_30_32 resolved
+- 2026-12-08 | WuSpheresTable, the Bielefeld copy (https://www.math.uni-bielefeld.de/~sek/top/hopf/spheres.htm), read
+  with WebFetch (a text rendering; superscripts flattened) | header "n=1" … "n=20", "n>k+1", 21 value cells per row; row
+  k = 8: n = 8 "24", n = 9 "22", n = 10 "22"; row k = 18: n = 6 "8+22+32", n = 7 "8+22+3", n = 8 "82+2+9+3+7"; the
+  neighbours fix the reading as 2⁴, 2², 2² and 8+2²+3², 8+2²+3, 8²+2+9+3+7 (Toda: (2)⁴, (2)², 24+6+2, 504+24+2); no
+  date, no last-modified line, "From: Jie Wu", "From Toda's book" | errata wu_table_pi_17_s_9 (web 2², Toda (2)³) and
+  wu_table_pi_25_s_7 (web 8+2²+3, Toda 24+2), both now citation_checked; reference year 2026 = year of access

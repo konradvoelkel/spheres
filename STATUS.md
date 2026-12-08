@@ -37,7 +37,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Maps | 16 | 0 |
 | Notes | 48 | 4 |
 | Problems | 20 | 0 |
-| Errata | 45 | 2 |
+| Errata | 47 | 0 |
 <!-- status-numbers:end -->
 
 ## What exists
