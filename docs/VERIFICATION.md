@@ -3315,6 +3315,14 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   verifier) | (1) printed "For any d ≥ 0": π_{4+r,r}(S^{3+d,d}) ≅ π_{d+r,r}(S^{2d−1,d}), proof by the simplicial EHP
   sequence; fails as written for d ≤ 3 against pi_8_5_of_s_5_3, afw_pi_9_5_of_s_6_3 and part (2) |
   abh_2023_thm_7_2_2_range (Didn't understand)
+- 2026-12-08 | AsokBachmannHopkins2023, arXiv:2306.04631v3 (the literature cache's PDF, sha256 d4bd95572c7e2c35) |
+  Theorems 7.2.1 and 7.2.2, the proof of 7.2.2 and Remark 7.2.3 (pp. 70–71), rendered at 110 dpi | re-reading for the
+  TODO item "ABH Thm 7.2.2(1)–(2)" (decision D21): as logged on 2026-12-07 (7.2.2(1) "For any d ≥ 0", (2) "For any
+  d ≥ 1" with K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}, (3) "for any d ≥ 2", proof of (3) from (1) and Theorem 7.2.1, which needs
+  d ≥ 4); Remark 7.2.3: "In a range, depending on r", the cokernel of (2) is K^MW_{2d−r}/h^{…} itself, "we do not make
+  this precise" | nothing new entered: abh_s3_first_stem_desuspends, abh_s2_first_stem_odd, abh_s2_first_stem_even and
+  the errata abh_2023_thm_7_2_2_range, abh_2023_thm_7_2_2_part_3_small_d, abh_2023_thm_7_2_2_part_2_even_d already
+  hold what is clear and what is not; Remark 7.2.3 names no range, so it gives no cell
 - 2026-12-07 | Toda1956, journal scan of J. Inst. Polytech. Osaka City Univ. Ser. A 7 (1956) (sha256 5975595e207e) |
   title page (p. 103) and Appendix, pp. 144–145 (rendered pages, 400 dpi crop of part ii), read by the verifier) |
   values "calculated … from the results of H. Cartan for the stable case"; part ii) prints Z_{pm}, Z_{pp−1}, Z_{pp} on

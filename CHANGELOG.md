@@ -98,6 +98,9 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   and Morel's Corollary 24. In positive characteristic it stays "nonzero" (Morel 2004); Bachmann's Example 1.2 seems
   to claim more without an argument, recorded as the Dissent entry
   `bachmann_2021_example_1_2_positive_characteristic` (Didn't understand).
+- Asok–Bachmann–Hopkins' Theorem 7.2.2 re-read on the page: nothing further to enter (parts (1)–(2) and the three
+  Dissent entries on its ranges were in place since 2026-12-07; Remark 7.2.3 names no range). `abh_first_stem_s3` now
+  cites (3) at its page and points to `abh_2023_thm_7_2_2_part_3_small_d` for $d=2,3$.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

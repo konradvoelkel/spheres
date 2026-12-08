@@ -6041,8 +6041,15 @@ families:
       - {id: p1_freudenthal, role: contributory}
       - {id: hermitian_k_theory, role: contributory}
     citations:
-      - {ref: AsokBachmannHopkins2023, locator: Thm 7.2.2(3) (v3)}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'char 0, "for any d ≥ 2": 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: >-
+        Re-read on the rendered p. 70 on 2026-12-08 (claude-opus-5-5). For $d=2,3$ the printed proof (from 7.2.2(1) and
+        Theorem 7.2.1, which needs $d\geq4$) does not reach the statement; the cells keep the theorem's value, marked by
+        the Dissent entry `abh_2023_thm_7_2_2_part_3_small_d`.
     added: 2026-12-04
   - id: abh_first_stem_s3_low
     atlas: motivic_unstable
