@@ -82,6 +82,8 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 
 ## 2026-12-08 — Asok–Bachmann–Hopkins' first stems below the stable window
 
+## 2026-12-08 — Asok–Bachmann–Hopkins' first stems below the stable window; the stabilization of the $\mathbb{A}^1$-degree
+
 - New family `abh_rso_first_stem_stable_range`: over a field of characteristic $0$, the first stem
   $\pi_{s+1+r,r}(S^{s+d,d})$ for $s\geq3$, $d\geq6$, $0\leq r\leq d-6$ is
   $\KM_{d+2-r}/24\mathbin{.}\pi_{r-d+1,r-d}\mathbf{kq}$, the composite of the $\mathbb{P}^1$-Freudenthal range
@@ -90,6 +92,12 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   and of the other $S^{s+d,d}$) showed only the bound $\KM/24$, because their stable cell lies below the stable
   window ($w\geq-5$); the window is unchanged. `abh_first_stem_s3_low` and `abh_first_stem_punctured_low` now cover
   only $n=r-d=-5,-4$, where the value arrives along the stabilization map.
+- The $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ stabilizes isomorphically over fields of characteristic $0$:
+  `pi_3_2_of_s_3_2_sections` has a new `stab_motivic` implication `iso` at `char0_field`, from Bachmann's "The zeroth
+  $\mathbb{P}^1$-stable homotopy sheaf of a motivic space" (new reference `Bachmann2021Zeroth`, Theorem 1.1 with $n=2$)
+  and Morel's Corollary 24. In positive characteristic it stays "nonzero" (Morel 2004); Bachmann's Example 1.2 seems
+  to claim more without an argument, recorded as the Dissent entry
+  `bachmann_2021_example_1_2_positive_characteristic` (Didn't understand).
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

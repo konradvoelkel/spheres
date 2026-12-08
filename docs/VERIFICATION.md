@@ -3474,6 +3474,22 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
   is Morel's η (his definition), and Σ^∞ keeps identities. Not claimed: that the degree map is an isomorphism (both sides
   are GW(k), but no source read compares the two identifications). Also read in the text layer of Morel 2012 (ms),
   Introduction, Corollaries 24–25: the same stable groups, η "the (suspension of the) Hopf map"
+- 2026-12-08 | Bachmann2021Zeroth, arXiv:2003.12021v3 (the literature cache's PDF, sha256 ad8fad90df95a14e) | Theorem
+  1.1 and Example 1.2 (p. 2), title page (p. 1), rendered at 100 dpi | k perfect, n ≥ 3, n = 2 also allowed if
+  char k = 0: the canonical map π_0Q_nX → π_0QX is an isomorphism for every X ∈ Spc(k)_* (Q_n = Ω^n_{P¹}Σ^n_{P¹},
+  Q = colim Q_n); Example 1.2: "Morel's computations [Mor12, Corollary 6.43] imply that for X = S⁰, already
+  π_0Q_2S⁰ ≃ GW ≃ π_0QS⁰", the paper's results reaching "only Q_3" | pi_3_2_of_s_3_2_sections (stab_motivic: iso at
+  char0_field), erratum bachmann_2021_example_1_2_positive_characteristic (Didn't understand). The search of the TODO item
+  (decision D16): the literature cache's text layer searched for "degree" with "stabiliz"/"suspension" and GW; also
+  found, not comparing the maps: Brazelton et al. arXiv 1912.04788v2 §2.1 (defines the local degree through Σ^∞ and
+  Morel's stable degree), Quick–Strand–Wilson arXiv 2011.04046v2 (Morel's degree an isomorphism for n ≥ 2, unstable only)
+- 2026-12-08 | Morel2012, author's manuscript (the literature cache's `refs/morel_ms.pdf`, sha256 748029293918976f) |
+  Introduction, Corollaries 24 and 25 and Remark 26 (ms p. 16), rendered at 100 dpi | Cor. 24: for n ≥ 2 the canonical
+  morphism [A^n − {0}, A^n − {0}] ≅ [(P¹)^∧n, (P¹)^∧n] → K^MW_0(k) = GW(k) is an isomorphism; Cor. 25, introduced by
+  "Our computations in Theorem 23 stabilize as follows": [S⁰, G_m^∧n]_SH(k) ≅ K^MW_n(k), the unstable and stable
+  identifications not compared | pi_3_2_of_s_3_2_sections (stab_motivic: iso at char0_field). The atlas's steps: the
+  first ≅ of Cor. 24 is the simplicial suspension (P¹)^∧2 ≃ Σ(A²∖0); its composite with Bachmann's Q_2 → Q is the
+  stabilization of the cell
 - 2026-12-07 | Toda1962, scan of the reprint (Konrad's copy, SHA-256 5d45d036e7f12a82, PDF pages 193–194 = printed
   pp. 186–187), rendered at 110 and 300 dpi | Chapter XIV, Table I (p. 186), row k = 8: n = 7 (2)³, n = 8 (2)⁴, n = 9
   (2)³, n = 10 (2)², stable (2)²; Table II (p. 187), row k = 18: n = 7 "24 + 2", n = 9 "24 + 2", n = 10 "24 + (2)²" |

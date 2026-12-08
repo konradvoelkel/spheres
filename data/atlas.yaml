@@ -3495,6 +3495,21 @@ references:
       Read as arXiv v3, pp. 11–12. Journal data (vol. 15, no. 2) and DOI from the bibliography of arXiv 2409.16962v4;
       the published version was not read. Its $\underline{\pi}_*$ of an $\eta$-periodic spectrum is indexed by the
       Milnor–Witt stem, as in the atlas's $\eta$-periodic atlas. In §5, 2 is invertible on all schemes.
+  - id: Bachmann2021Zeroth
+    type: article
+    authors: [Tom Bachmann]
+    title: The zeroth $\mathbb{P}^1$-stable homotopy sheaf of a motivic space
+    year: 2021
+    venue: Journal of the Institute of Mathematics of Jussieu
+    volume: '22'
+    pages: 1293–1317
+    arxiv: '2003.12021'
+    doi: 10.1017/S1474748021000396
+    note: >-
+      Read as arXiv v3 (11 Jan 2022) on the page images of pp. 1–2. Journal data: the DOI and the year 2021 (online) from
+      the bibliography of arXiv 2306.04631v3, volume 22(3) and the pages from that of arXiv 2507.20320v1; the published
+      version was not read. $Q_n=\Omega^n_{\mathbb{P}^1}\Sigma^n_{\mathbb{P}^1}$, $Q=\operatorname{colim}_nQ_n$ the
+      $\mathbb{P}^1$-stabilization; the underlined $\pi$ are homotopy sheaves.
   - id: Toda1956
     type: article
     authors: [Hirosi Toda]
@@ -14862,12 +14877,34 @@ entries:
         qualifier: over fields of characteristic ≠ 2
         note: >-
           The identity of A²∖0 (degree 1) stabilizes to the identity of the sphere spectrum, 1 ∈ [S⁰, S⁰] ≅ GW(k), which
-          is nonzero. That Σ^∞ keeps identities is the atlas's step; whether the map is an isomorphism (both sides are GW(k))
-          is not sourced.
+          is nonzero. That Σ^∞ keeps identities is the atlas's step. In characteristic 0 the map is an isomorphism (the
+          next implication); in positive characteristic that is not settled (erratum
+          `bachmann_2021_example_1_2_positive_characteristic`).
         citations:
           - {ref: Morel2004Pi0, locator: 'Theorem 6.2.2, p. 254', note: 'k perfect, char k ≠ 2: GW(k) → [S⁰, S⁰]_{P¹} is an isomorphism of rings'}
           - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: 'the degree [A^n − {0}, A^n − {0}] → GW(k) is an isomorphism for n ≥ 2'}
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+      - via: stab_motivic
+        at_base: char0_field
+        property: iso
+        note: >-
+          In characteristic 0 the degree stabilizes isomorphically: [A²∖0, A²∖0] → [S⁰, S⁰]_{SH(k)}, GW(k) → GW(k).
+          Bachmann's Theorem 1.1 (n = 2, allowed in characteristic 0) makes π_0Q_2X → π_0QX an isomorphism of sheaves for
+          every pointed space X; for X = S⁰ its sections over k are the P¹-stabilization [(P¹)^∧2, (P¹)^∧2] → [S⁰, S⁰].
+          Morel's Corollary 24 identifies [A²∖0, A²∖0] with [(P¹)^∧2, (P¹)^∧2]. That this identification is the
+          simplicial suspension (P¹)^∧2 ≃ Σ(A²∖0), and that the composite is the stabilization of this cell, are the
+          atlas's steps. In positive characteristic the theorem reaches only Q_3 (erratum
+          `bachmann_2021_example_1_2_positive_characteristic`).
+        citations:
+          - {ref: Bachmann2021Zeroth, locator: 'Theorem 1.1 (v3, p. 2)', note: 'k perfect, n ≥ 3 (n = 2 also allowed if char k = 0): the canonical map π_0Q_nX → π_0QX is an isomorphism for X ∈ Spc(k)_*'}
+          - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: 'for n ≥ 2 the canonical morphism [A^n − {0}, A^n − {0}] ≅ [(P¹)^∧n, (P¹)^∧n] → GW(k) is an isomorphism'}
+    verification:
+      level: citation_checked
+      by: claude
+      date: 2026-12-04
+      note: >-
+        On 2026-12-08 (claude-opus-5-5) Bachmann's Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv
+        2003.12021v3 and Morel's Corollary 24 on the rendered ms p. 16, for the stabilization in characteristic 0; the
+        steps named in that implication's note are the atlas's.
     lean:
       status: stub
       declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_3_2_sections
@@ -21462,6 +21499,46 @@ errata:
         Morel's Remark 5.42 read on the rendered ms p. 196; Wendt–Wittich pp. 2–3, 9 and 11 on the rendered pages of arXiv
         2607.17716v1. The corrigendum and Choudhury–Hogadi were not read. The readings (a) and (b) are the atlas's.
     added: '2026-12-07'
+  - id: bachmann_2021_example_1_2_positive_characteristic
+    kind: unclear
+    title: 'Does the $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ stabilize isomorphically in positive characteristic?'
+    statement: >-
+      Both $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ (Morel, Corollary 24) and $[S^0,S^0]_{\mathrm{SH}(k)}$
+      (Morel 2004, Theorem 6.2.2) are $\GW(k)$; whether $\mathbb{P}^1$-stabilization between them is an isomorphism needs
+      the two identifications compared. In characteristic $0$ Bachmann's Theorem 1.1 does it ($\pi_0Q_2X\to\pi_0QX$ an
+      isomorphism for every $X$). For a perfect field of positive characteristic the theorem needs $n\geq3$, and Example 1.2
+      says that "Morel's computations [Mor12, Corollary 6.43] imply that for $X=S^0$, already
+      $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$", adding that "this stabilization is not special to $S^0$". Possible readings:
+      (a) the example asserts that the canonical map $\pi_0Q_2S^0\to\pi_0QS^0$ is an isomorphism over every perfect field,
+      so the degree stabilizes isomorphically there too; (b) it asserts only that both sheaves are $\GWsh$, the map between
+      them not being compared, so in positive characteristic the question stays where it was. The question for an expert:
+      is the stabilization $\GW(k)\to\GW(k)$ an isomorphism over perfect fields of positive characteristic (and in
+      characteristic $2$)?
+    sources:
+      - {ref: Bachmann2021Zeroth, locator: 'Theorem 1.1 (v3, p. 2)', says: 'k perfect, $n\geq3$, $n=2$ also allowed if char $k=0$: $\pi_0Q_nX\to\pi_0QX$ is an isomorphism'}
+      - {ref: Bachmann2021Zeroth, locator: 'Example 1.2 (v3, p. 2)', says: 'for $X=S^0$ "already $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$" by Morel''s Corollary 6.43; the paper''s results "are not strong enough to establish stabilization at $Q_2$, only at $Q_3$"'}
+      - {ref: Morel2012, locator: 'Introduction, Corollary 24', says: '$[\mathbb{A}^n-\{0\},\mathbb{A}^n-\{0\}]\cong[(\mathbb{P}^1)^{\wedge n},(\mathbb{P}^1)^{\wedge n}]\to\GW(k)$ an isomorphism for $n\geq2$'}
+      - {ref: Morel2004Pi0, locator: 'Theorem 6.2.2, p. 254', says: 'k perfect, char $k\neq2$: $\GW(k)\to[S^0,S^0]_{\mathbb{P}^1}$ an isomorphism of rings'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 2}}
+      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+    resolution:
+      state: open
+      text: >-
+        Settled in characteristic $0$ by Theorem 1.1. In positive characteristic not settled by the pages read: Example
+        1.2 gives no argument beyond the pointer to Morel's unstable computation, which does not involve the stable side.
+    atlas_choice: >-
+      `pi_3_2_of_s_3_2_sections` records the stabilization as an isomorphism over fields of characteristic $0$ and as
+      nonzero (Morel 2004) over fields of characteristic $\neq2$; reading (a) would make it an isomorphism there too.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3; Morel's Corollaries 24 and 25 on the rendered
+        ms p. 16 (Corollary 25: "Our computations in Theorem 23 stabilize as follows", the maps not compared); Morel 2004 as logged on 2026-12-07. The readings (a) and (b) are the
+        atlas's.
+    added: '2026-12-08'
   - id: hm_1998_cor_11_2_stem_40
     kind: misprint
     title: Hopkins–Mahowald 1998, Corollary 11.2, "$2\bar\kappa$" under stem 40
