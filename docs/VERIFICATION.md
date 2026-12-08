@@ -3882,3 +3882,17 @@ have to decide; if unclear, make it go to didn't understand").
   afh_rational_punctured_affine_space (new, TODO item D7): the sections π_{i,0}(A^n ∖ 0)(k) ⊗ Q = H^{2n−1−i,n}(k; Q),
   written K^{(n)}_{i+1} ⊗ Q (the vocabulary's symbol for that group), n ≥ 2, i ≥ n − 1, k perfect and not formally
   real; only b = 0 (the contraction of the motivic cohomology sheaves not read at a locator)
+- 2026-12-08 | OrmsbyOstvaer2014, arXiv 1310.2970v2 (the literature cache's PDF, sha256 cc5f294204eab1a8) | abstract and
+  §1, p. 1; Theorem 6.2, p. 22; 100 dpi | "Let k be a field with cohomological dimension less than 3; we call such
+  fields low-dimensional. Examples include algebraically closed fields, finite fields and function fields thereof,
+  local fields, and number fields with no real embeddings"; Theorem 6.2: "If k is nonreal (i.e., −1 is a sum of squares
+  in k), then S_Q ≃ MQ. In particular, if k is low-dimensional with p ≠ 2, S_Q ≃ MQ" (p the exponential
+  characteristic) | base p_adic_field (TODO item D9): properties `cd_le_2` and `nonreal` now satisfied by `p_adic`.
+  That "local fields" include the finite extensions of Q_p, and that the "In particular" makes low-dimensional fields
+  of characteristic ≠ 2 nonreal, are the atlas's readings. Items reviewed (hypotheses against p-adic fields, as cited
+  in each item, not re-read): oro_vanishing_nonreal (ORØ 2017 Thm 1.4, nonreal, char 0 by base change),
+  oo_rational_vanishing_nonreal, oo_low_dim_first_stem_vanishing, oo_low_dim_second_stem_vanishing,
+  motivic_stable_pi_0_m1_low_dim, motivic_stable_pi_1_0_low_dim, _2_complete, _3_complete, motivic_stable_pi_2_1_low_dim,
+  motivic_stable_pi_3_2_low_dim (OO 2014, low-dimensional or ℓ-low-dimensional); no conflict with the Ormsby 2011
+  entries on the base. `finite_cd_level_4` not given (or_eta_periodic_witt stays off the base): the level ≤ 4 of a
+  p-adic field is not stated in a source read; Lam's or Serre's book would do (not on arXiv)

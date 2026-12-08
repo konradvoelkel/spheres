@@ -32,6 +32,8 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 - Rationally, $\pi_{i,0}(\mathbb{A}^n\smallsetminus0)(k)\otimes\mathbb{Q}=H^{2n-1-i,n}(k;\mathbb{Q})$ for $n\geq2$ over a field
   that is not formally real (family `afh_rational_punctured_affine_space`, Asok–Fasel–Hopkins 2022, Theorem 5.3.3):
   the first rationalized values of the motivic unstable atlas (item D7), sections over the base only.
+- The base `p_adic_field` is now low-dimensional and nonreal (Ormsby–Østvær 2014): the ten motivic stable items that
+  require `cd_le_2` or `nonreal` reach it, after a review (item D9). Not `finite_cd_level_4`, which no source read states.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

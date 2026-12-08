@@ -105,9 +105,11 @@ vocabularies:
       label: $p$-adic field $F$ (finite over $\mathbb{Q}_p$)
       description: >-
         A finite extension $F$ of $\mathbb{Q}_p$, as in Ormsby's computation of the 2-complete motivic stems over such
-        fields. Results with an odd residue characteristic require `residue_char_odd`. Not yet marked nonreal or of
-        cohomological dimension $\leq2$ (both true), so that items with those requirements do not specialize here
-        unreviewed (SPEC §13.18).
+        fields. Results with an odd residue characteristic require `residue_char_odd`. Low-dimensional
+        ($\operatorname{cd}F\leq2$: Ormsby–Østvær name local fields among their examples, arXiv 1310.2970v2, abstract and
+        p. 1) and so nonreal (their Theorem 6.2, p. 22: "if $k$ is low-dimensional with $p\neq2$"); the items with those
+        requirements were reviewed on 2026-12-08 (SPEC §13.18). Not marked `finite_cd_level_4`: that $-1$ is a sum of
+        four squares in $F$ is not stated in a source read here.
       symbol: F
       properties: [field, perfect, char_0, infinite, p_adic]
       characteristic: 0
@@ -183,12 +185,12 @@ vocabularies:
     - {id: infinite, label: $k$ infinite, satisfied_by: [infinite]}
     - {id: char_ne_2, label: '$\operatorname{char} k \neq 2$', satisfied_by: [char_0, char_odd]}
     - {id: char_0, label: '$\operatorname{char} k = 0$', satisfied_by: [char_0]}
-    - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite]}
+    - {id: nonreal, label: '$k$ nonreal ($-1$ a sum of squares)', satisfied_by: [alg_closed, finite, p_adic]}
     - {id: finite_cd_level_4, label: '$\operatorname{cd} k<\infty$ and $-1$ a sum of four squares in $k$', satisfied_by: [alg_closed]}
     - {id: char_ne_3, label: '$\operatorname{char} k \neq 3$', satisfied_by: [char_0]}
     - {id: contains_quad_closed, label: '$k$ contains a quadratically closed subfield', satisfied_by: [alg_closed]}
     - {id: char_pos, label: '$\operatorname{char} k = p > 0$', satisfied_by: [finite, char_odd, char_2]}
-    - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite]}
+    - {id: cd_le_2, label: '$k$ low-dimensional ($\operatorname{cd} k\leq2$)', satisfied_by: [alg_closed, finite, p_adic]}
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
     - {id: q_3_mod_4, label: '$q\equiv3\pmod4$', satisfied_by: [q_3_mod_4]}
     - {id: residue_char_odd, label: 'residue characteristic $p$ odd', satisfied_by: [residue_char_odd]}

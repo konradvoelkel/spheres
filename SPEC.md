@@ -1440,9 +1440,11 @@ and in terms of the size of the residue field).
 - **Odd residue characteristic** is a requirement of the items, not part of the base: `residue_char_odd`, satisfied
   by no property. As with `q_1_mod_4` over $\mathbb{F}_q$, such an item applies to `p_adic_field` itself and to no
   other base.
-- **Not yet**: the properties `nonreal`, `cd_le_2` and `finite_cd_level_4` hold for $p$-adic fields ($-1$ is a sum of
-  four squares, $\operatorname{cd}F=2$), but are not given now: the items that require them would specialize to the new
-  base unreviewed. Open point: review those items, then add the properties.
+- **Properties** (2026-12-08): `cd_le_2` and `nonreal` are satisfied by `p_adic`, after a review of the items that
+  require them (all from Ormsby–Østvær 2014 or Ormsby–Röndigs–Østvær 2017, whose hypotheses cover $p$-adic fields).
+  Sources: Ormsby–Østvær name local fields among the low-dimensional fields (arXiv 1310.2970v2, abstract), and
+  low-dimensional fields of characteristic $\neq2$ are nonreal (their Theorem 6.2). `finite_cd_level_4` is not
+  given: that $-1$ is a sum of four squares in $F$ is true but not stated in a source read for the atlas.
 - **Values**: Ormsby's values depend on the residue field ($\nu_2(q-1)$ and similar), so they can enter only as
   bounds or opaque symbols, 2-complete (§13.11; over $p$-adic fields $\operatorname{cd}_2(F[i])$ is finite, so the
   $H\mathbb{F}_2$-nilpotent completion is the 2-completion). None is entered yet; the literature campaign enters them
