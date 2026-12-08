@@ -7,15 +7,15 @@ from pathlib import Path
 import pytest
 from atlas import terms as T
 from atlas.checks import cell_resolver, compare_values
-from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas
+from conftest import real_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
 def atlas() -> Atlas:
-    return Atlas(to_plain(load_rt(ROOT / "data" / "atlas.yaml")))
+    return real_atlas()
 
 
 def nf(text: str, A: Atlas) -> T.NF:

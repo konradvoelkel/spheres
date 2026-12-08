@@ -3,19 +3,18 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 import pytest
 from atlas import domain
 from atlas import lean as L
 from atlas import terms as T
 from atlas.kinds import KINDS, MAPS, transform
-from atlas.loader import load_rt, to_plain
+from conftest import real_plain
 from hypothesis import given
 from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAIN: dict[str, Any] = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
+PLAIN = real_plain()
 DOM = domain.build(PLAIN)
 SYMBOLS = {s["id"]: s for s in PLAIN["vocabularies"]["symbols"]}
 

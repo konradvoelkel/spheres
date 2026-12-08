@@ -5,16 +5,15 @@ from __future__ import annotations
 import re
 import shutil
 from pathlib import Path
-from typing import Any
 
 import pytest
 from atlas import domain
 from atlas import lean as L
 from atlas import lean_report as R
-from atlas.loader import load_rt, to_plain
+from conftest import real_plain
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAIN: dict[str, Any] = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
+PLAIN = real_plain()
 DOM = domain.build(PLAIN)
 CORE = (ROOT / "lean" / "AtlasOfSpheres" / "Core.lean").read_text(
     encoding="utf-8"

@@ -14,13 +14,13 @@ import pytest
 from atlas import terms as T
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, MAPS, transform
-from atlas.loader import load_rt, to_plain
-from atlas.model import STATUS_ORDER, VERIF_ORDER, Atlas, weaker
+from atlas.model import STATUS_ORDER, VERIF_ORDER, weaker
+from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 ROOT = Path(__file__).resolve().parents[1]
-ATLAS = Atlas(to_plain(load_rt(ROOT / "data" / "atlas.yaml")))
+ATLAS = real_atlas()
 VOC = ATLAS.voc
 FAST = settings(
     max_examples=150,

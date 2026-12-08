@@ -95,10 +95,9 @@ def test_the_image_of_j_is_a_cyclic_summand_of_every_known_stem() -> None:
     from atlas import terms as T
     from atlas.coefficients import fg_form
     from atlas.expr import adams_m
-    from conftest import ATLAS
-    from ruamel.yaml import YAML
+    from conftest import real_plain
 
-    d = YAML(typ="safe").load(ATLAS.read_text("utf-8"))
+    d = real_plain()
     fam = next(
         f for f in d["families"] if f["id"] == "adams_image_of_j_summand"
     )

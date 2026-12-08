@@ -10,21 +10,20 @@ from typing import Any
 import pytest
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, Idx, cell_key, transform
-from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas, Candidate
-from conftest import ATLAS, ROOT, SCHEMA
+from conftest import ATLAS, ROOT, SCHEMA, real_atlas, real_plain, real_table
 
 Table = dict[tuple[Any, ...], dict[str, Any]]
 
 
 @pytest.fixture(scope="module")
 def atlas() -> Atlas:
-    return Atlas(to_plain(load_rt(ATLAS)))
+    return real_atlas()
 
 
 @pytest.fixture(scope="module")
-def table(atlas: Atlas) -> Table:
-    return atlas.resolve(atlas.candidates())
+def table() -> Table:
+    return real_table()
 
 
 def pick(
@@ -286,7 +285,7 @@ def test_an_etale_value_against_its_completion_is_checked() -> None:
     """W065 also compares an étale cell with the completion of its classical cell."""
     from atlas.checks import check_maps_agree
 
-    plain: dict[str, Any] = to_plain(load_rt(ATLAS))
+    plain = real_plain()
     assert check_maps_agree(Atlas(plain)) == []
     fam = next(f for f in plain["families"] if f["id"] == "etale_s1_aspherical")
     fam["value"] = {"latex": r"\mathbb{Z}_\ell", "plain": "Z_l"}

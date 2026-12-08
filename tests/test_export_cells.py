@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from conftest import ATLAS, ROOT, SCHEMA, minimal
+from conftest import ROOT, minimal, real_plain
 from jsonschema import Draft202012Validator
 
 CELLS_SCHEMA = ROOT / "schema" / "cells.schema.json"
@@ -126,13 +126,11 @@ def test_cell_id_as_in_the_address() -> None:
 
 @pytest.fixture(scope="module")
 def real() -> dict[str, Any]:
-    """The cells of the real atlas (one build, about half a minute)."""
+    """The cells of the real atlas (one build; test_atlas checks that the atlas is valid)."""
     import build_browser_data as B
     import export_cells
-    from validate_atlas import validate
 
-    _, _, plain = validate(ATLAS, SCHEMA)
-    assert isinstance(plain, dict)
+    plain = real_plain()
     bundle = B.build(plain, None)
     docs = export_cells.documents(
         bundle, plain, B.dataset_header(bundle["version"])

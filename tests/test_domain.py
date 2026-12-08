@@ -11,9 +11,8 @@ import pytest
 from atlas import domain
 from atlas import terms as T
 from atlas.kinds import cell_key
-from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas
-from conftest import minimal
+from conftest import minimal, real_plain, real_table
 
 ROOT = Path(__file__).resolve().parents[1]
 Table = dict[tuple[Any, ...], dict[str, Any]]
@@ -21,8 +20,7 @@ Table = dict[tuple[Any, ...], dict[str, Any]]
 
 @pytest.fixture(scope="module")
 def plain() -> dict[str, Any]:
-    d: dict[str, Any] = to_plain(load_rt(ROOT / "data" / "atlas.yaml"))
-    return d
+    return real_plain()
 
 
 def test_the_atlas_builds(plain: dict[str, Any]) -> None:
@@ -87,8 +85,7 @@ def test_values_are_well_formed_terms(plain: dict[str, Any]) -> None:
 
 @pytest.fixture(scope="module")
 def resolved(plain: dict[str, Any]) -> tuple[Atlas, Table]:
-    A = Atlas(plain)
-    return A, A.resolve(A.candidates())
+    return Atlas(plain), real_table()
 
 
 def etale(resolved: tuple[Atlas, Table], n: int, i: int) -> dict[str, Any]:

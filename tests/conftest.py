@@ -1,19 +1,97 @@
 from __future__ import annotations
 
 import copy
+import fcntl
+import functools
+import hashlib
 import json
+import os
+import pickle
 import sys
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
+
+if TYPE_CHECKING:
+    from atlas.model import Atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 SCHEMA = ROOT / "schema" / "atlas.schema.json"
 ATLAS = ROOT / "data" / "atlas.yaml"
+
+# ---- the real atlas, parsed and resolved once for all test workers ----
+# Parsing data/atlas.yaml takes about 3 s and resolving its candidates about 11 s; pytest-xdist runs
+# 16 workers, each importing every test module, and five modules built the model on their own: 338
+# parses in one run (2026-12-08). The results go to build/test-cache/, named by a hash of the data
+# and of every script, so a change to either computes them anew; a lock makes the first worker
+# compute them while the others wait. The files are ours (pickle of our own objects).
+TEST_CACHE = ROOT / "build" / "test-cache"
+
+
+@functools.cache
+def _cache_key() -> str:
+    h = hashlib.sha256()
+    for p in [ATLAS, *sorted((ROOT / "scripts").rglob("*.py"))]:
+        h.update(p.relative_to(ROOT).as_posix().encode() + b"\0")
+        h.update(p.read_bytes() + b"\0")
+    return h.hexdigest()[:16]
+
+
+def _shared(name: str, make: Callable[[], Any]) -> Any:
+    TEST_CACHE.mkdir(parents=True, exist_ok=True)
+    f = TEST_CACHE / f"{name}-{_cache_key()}.pickle"
+    with open(TEST_CACHE / f"{name}.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if f.exists():
+            return pickle.loads(f.read_bytes())
+        obj = make()
+        for old in TEST_CACHE.glob(f"{name}-*.pickle"):
+            old.unlink(missing_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_bytes(pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL))
+        os.replace(tmp, f)
+        return obj
+
+
+@functools.cache
+def _real_plain() -> dict[str, Any]:
+    from atlas.loader import load_rt, to_plain
+
+    plain: dict[str, Any] = _shared("plain", lambda: to_plain(load_rt(ATLAS)))
+    return plain
+
+
+def real_plain() -> dict[str, Any]:
+    """data/atlas.yaml as plain data (to_plain of load_rt): a fresh copy for every caller."""
+    return copy.deepcopy(_real_plain())
+
+
+def real_atlas() -> Atlas:
+    """The model of the real atlas (atlas.model.Atlas), on a fresh copy of the data."""
+    from atlas.model import Atlas
+
+    return Atlas(real_plain())
+
+
+def real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
+    """The real atlas's resolved cells, `Atlas.resolve(Atlas.candidates())`: a fresh copy."""
+    return copy.deepcopy(_real_table())
+
+
+@functools.cache
+def _real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
+    def make() -> dict[tuple[Any, ...], dict[str, Any]]:
+        a = real_atlas()
+        t: dict[tuple[Any, ...], dict[str, Any]] = a.resolve(a.candidates())
+        return t
+
+    table: dict[tuple[Any, ...], dict[str, Any]] = _shared("table", make)
+    return table
+
 
 CHECKED = {"level": "citation_checked", "by": "test", "date": "2026-12-04"}
 

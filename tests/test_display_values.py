@@ -7,16 +7,16 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from atlas.loader import load_rt, to_plain
 from atlas.model import Atlas, Candidate
 from build_browser_data import finish
+from conftest import real_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
 def atlas() -> Atlas:
-    return Atlas(to_plain(load_rt(ROOT / "data" / "atlas.yaml")))
+    return real_atlas()
 
 
 @pytest.fixture(scope="module")

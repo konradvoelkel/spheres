@@ -9,8 +9,7 @@ from typing import Any
 
 import pytest
 import sync_lean_stubs as S
-from atlas.loader import load_rt, to_plain
-from conftest import ATLAS, ROOT
+from conftest import ROOT, real_plain
 
 
 @pytest.fixture
@@ -31,7 +30,7 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 def atlas(
     mutate: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
-    plain: dict[str, Any] = to_plain(load_rt(ATLAS))
+    plain = real_plain()
     if mutate:
         mutate(plain)
     return plain
