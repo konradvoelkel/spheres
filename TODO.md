@@ -6,12 +6,15 @@ sections below follow it.
 
 ## M10 — Ready to show
 
-- [ ] A raster rendering of the logo (`web/assets/logo.svg`; Konrad: improved by a diffusion model, from the SVG), and
-  from it `apple-touch-icon.png` (180 px) and a square avatar for the repository.
+- [ ] The logo improved by a diffusion model (Konrad), from the SVG; then redraw the raster icons from it
+  (`web/icons.mjs`). No diffusion model is installed here: a model download needs Konrad's approval.
+- [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
 - [ ] Server (role `spheres`, server repo): `/assets/data/*` may be cached for good (`Cache-Control: public,
-  max-age=31536000, immutable`): the names carry a hash of the content. Today they are revalidated like every page.
+  max-age=31536000, immutable`): the names carry a hash of the content. Today they are revalidated like every page
+  (`no-cache` on every response, SEO audit 2026-12-07). Prepared in the server repo (39dbd93), waiting for its push and
+  the playbook run on Konrad's word.
 - [ ] End-to-end smoke on the `SPHERES_WRITE=0` tree as deployed (CI and `check.sh` test only the tree with the
   write path).
 - [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
@@ -20,6 +23,26 @@ sections below follow it.
   static HTML table of the default view (in the atlas page since M10's page size, each value also as plain text)
   moves to its own page `/<atlas>/table/`, linked from the map, for readers without JavaScript and for language
   models, beside `atlas.json`.
+
+### Search (SEO audit 2026-12-07, second round: 83/100; local report `private/SEO-AUDIT-2026-12-07.md`)
+
+- [ ] Main-thread time on `/` and `/classical-unstable/` (Lighthouse TBT 550–680 ms; `gridmap.js` 439 ms, about
+  16k DOM nodes, 2,600 buttons, which also fill an agent's accessibility-tree cap): build the grid in chunks
+  (`scheduler.yield`), delegated handlers, a roving tabindex. Worked: TBT under 200 ms on mobile.
+- [ ] Schema: a Dataset node on each atlas page with the `@id` of the home Dataset's `hasPart` entry; JSON-LD on
+  `/refs/` that defines each reference once, item pages pointing to it by `@id`; item pages `isPartOf` their atlas's
+  Dataset; `firstAppearance` the original source, not a textbook (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher).
+- [ ] Phone: wide tables clipped with no scroll cue (`/classical-unstable/s/10/`, `/lean/`); tap targets under 24 px;
+  the main navigation wraps to three rows.
+- [ ] Extracted text: the 434 formulas KaTeX renders carry their MathML and TeX annotation into extracted text (each
+  reads about three times); 132 titles are over 70 characters (long data titles).
+- [ ] Smaller: the Mimura and Mimura–Mori–Oda table pages that cover the same cells do not link each other; stem pages
+  0–19 name Hatcher in their first sentence (the original is Toda 1962); π₃(S²) cites Hatcher, not Hopf 1931, and does
+  not link `classical_hopf_iso`; `//about/` answers 200 instead of a redirect; HSTS without `includeSubDomains`; no
+  `security.txt`; the home page's JSON alternate is the classical unstable cells, not `/data/cells.json`.
+- [ ] Search Console, about 2026-12-14: sitemap warnings at 0 (they date from the staging robots.txt), the home page
+  indexed; then the queries.
+- [ ] Konrad: a link from konradvoelkel.com to the atlas (the subdomain has no links of its own yet).
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 
@@ -158,17 +181,15 @@ Finding one's way:
 - [ ] Figures: one on `/notes/` (orders of the image of J per prime against the stem), and one on the home page (the
   Hopf fibration, or the stem-k diagonal of the grid).
 - [ ] nLab links per atlas, map and technique (the concept map of the atlases and maps is on `/maps/` and the home page).
-- [ ] `/open/`: fold the open-cells tables per atlas, with a count (the page is about 179,000 px tall on a phone, the
-  open cells start near 31,000 px); a "Known parts" column (2-complete, rational) beside each open cell.
+- [ ] `/open/`: a "Known parts" column (2-complete, rational) beside each open cell (the tables are split into one page
+  per atlas since 2026-12-07).
 - [ ] `/refs/`: "Sources not yet seen" links the heading under the poster, so the poster is cut off above; put the
   anchor on the poster, and the poster nearer the top (it comes after 174 references).
 - [ ] Base buttons with long labels ("p-adic field F (finite over Qₚ)", "field k of characteristic 2", "Spec ℤ₍ₚ₎, p>5
   prime" beside "char 0", "ℂ"): short labels, the long form as tooltip.
 - [ ] Narrow table columns on a phone still break words ("Moti/vic, unst/able" in `/maps/`' "From → to", `/lean/`'s
   atlas column, item pages' "Cells shown"): shorter labels or a stacked layout below 40rem.
-- [ ] The "proved in Lean" badge on item pages is not a link to their `#lean`; `/news/`, "What the first release will
-  contain", names neither `/data/` nor the Lean proofs.
-- [ ] Entry pages: "In the other atlases" collapsed, one line per map (π₅₁ repeats one rule 48×).
+- [ ] `/news/`, "What the first release will contain", names neither `/data/` nor the Lean proofs.
 - [ ] `/techniques/`: a classical group in teaching order (Freudenthal, Hopf, Serre, EHP, Adams, ANSS); tag Toda's
   cells EHP. Classical console: "2-primary part" is a coefficient, not a base; motivic console: "char 2".
 - [ ] The cell hash is `n_i` while the drawer says "i = 14, n = 6": document it in Conventions or accept `i,n`.
