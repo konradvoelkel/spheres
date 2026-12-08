@@ -1,5 +1,7 @@
 # Going public: pull requests beside the form, and the audit before the flip (2026-12-07)
 
+**The repository is public since 2026-12-08** (Konrad). §3 marks what is done; what is left is listed there.
+
 Konrad's idea (2026-12-07): once the repository is public, people may contribute code and information as pull
 requests too, not only through the site's "Add information" form (SPEC §14). This note gives the recommendation
 first, then a read-only audit of what stands between the private repository and a public one, and ends with an
@@ -251,7 +253,7 @@ Missing, now added to `TODO.md`:
 4. ~~A new repository for the rewritten history, with a new deploy key~~: dropped with step 3.
 5. ~~Re-point the checkouts, remap the cited commit ids~~: dropped with step 3.
 6. `[K]` New `/mod` password (M12).
-7. `[K]` Make the repository public.
+7. `[K]` Make the repository public. Done 2026-12-08.
 
 **C. Right after**
 
@@ -259,9 +261,10 @@ Missing, now added to `TODO.md`:
    vulnerability reporting, fork-PR approval, allowed actions and SHA pinning, issues on, description, homepage,
    topics).
 2. `PUBLIC_REPO=https://github.com/konradvoelkel/spheres` in `site/site.env`, build and deploy (on Konrad's word):
-   `/contribute/` and the about page show the pull-request path. The README's "Contributing" gets the link.
-3. `SECURITY.md`: name private vulnerability reporting.
-4. Link the `.lean` files from the site (M13), behind the same setting.
+   `/contribute/` and the about page show the pull-request path. The README's "Contributing" gets the link. Done 2026-12-08.
+3. `SECURITY.md`: name private vulnerability reporting, once step 1 switches it on (off on 2026-12-08).
+4. Link the `.lean` files from the site (M13), behind the same setting. Done 2026-12-08: every Lean statement links its
+   file at the commit the site was built from, at its declaration's line; an item's facts link the file.
 5. `[K]` Switch the repository on in Zenodo; then publish `v1.0.0` as a GitHub release (What's new, `CITATION.cff`
    version and date first); then the concept DOI into README, `CITATION.cff` and the about page.
 6. `[K]` Leave staging (`STAGING=0`, `spheres_noindex: false`) and the announcement.

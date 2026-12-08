@@ -1541,7 +1541,30 @@ const proofNote = (s) => {
   if (s.audit === "sorry" || (!s.audit && s.proof === "sorry")) return `<span class="lean-open">proof not yet formalized</span> <span class="legend">the Lean proof is <code>sorry</code>, a stand-in for the missing proof</span>`;
   return `<span class="legend">${esc(proofLabel(s))}</span>`;
 };
-const stmtBlock = (s, withDoc) => `<div class="lean-stmt" id="${leanAnchor(s.key)}"><p class="lean-proof">${proofNote(s)}</p>` +
+// The Lean source on GitHub, once the repository is public (PUBLIC_REPO): the file at the commit this site was built
+// from, at the declaration's line (found here in the file, or given, as for companions); "" while it is private.
+const LEAN_LINES = new Map();
+function declLine(file, decl) {
+  if (!LEAN_LINES.has(file)) {
+    const p = join(ROOT, file);
+    LEAN_LINES.set(file, existsSync(p) ? readFileSync(p, "utf8").split("\n") : []);
+  }
+  // the name as declared: the full name less the namespaces it sits in (Tables.lean declares `table.k20`), longest first
+  const parts = decl.split(".");
+  for (let j = 1; j < parts.length; j++) {
+    const name = parts.slice(j).join(".").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`^\\s*(?:@\\[[^\\]]*\\]\\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque) ${name}(?![\\w'.])`);
+    const i = LEAN_LINES.get(file).findIndex((l) => re.test(l));
+    if (i >= 0) return i + 1;
+  }
+  return null;
+}
+const leanSrcUrl = (file, line = null) => (REPO && file ? `${REPO}/blob/${B.version.commit}/${file}${line ? `#L${line}` : ""}` : "");
+const leanSrcLink = (file, line, text = "the Lean source") => {
+  const u = leanSrcUrl(file, line);
+  return u ? ` <a class="lean-src" href="${esc(u)}">${text}</a>` : "";
+};
+const stmtBlock = (s, withDoc) => `<div class="lean-stmt" id="${leanAnchor(s.key)}"><p class="lean-proof">${proofNote(s)}${leanSrcLink(s.file, declLine(s.file, s.decl))}</p>` +
   `<pre id="${leanAnchor(s.key)}-code">${linkDecls(esc(stmtCode(s, withDoc)), s.uses, GLOSSARY_PAGE)}</pre></div>`;
 // The hand-written adapter's definitions are shown once, in the glossary on /lean/ (SEO audit 2026-12-07: the same
 // ~550 words folded on 105 item pages, 48–78 % of a classical entry's text). A statement links each name to it; under
@@ -1556,14 +1579,14 @@ function glossaryHtml() {
   if (!names.length) return "";
   // every name linked, then a declaration's own name unlinked (so that `Sphere.pt` is not cut into `Sphere` and `.pt`)
   const pres = names.map((n) => `<pre id="${leanDefAnchor(n)}">${linkDecls(esc(ADAPTER.decls[n].text), names).split(`<a href="#${leanDefAnchor(n)}">${n}</a>`).join(n)}</pre>`).join("");
-  return `<h2 id="${GLOSSARY_ID}">What the names mean</h2><p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written by hand in <code>${esc(ADAPTER.file)}</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}). Here are all ${names.length} of them; a linked name is defined in this file, every other name comes from mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`;
+  return `<h2 id="${GLOSSARY_ID}">What the names mean</h2><p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written by hand in ${leanSrcUrl(ADAPTER.file) ? `<a href="${esc(leanSrcUrl(ADAPTER.file))}"><code>${esc(ADAPTER.file)}</code></a>` : `<code>${esc(ADAPTER.file)}</code>`}, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}). Here are all ${names.length} of them; a linked name is defined in this file, every other name comes from mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`;
 }
 // A companion (SPEC §5.6): the value of a motivic statement on TauCeti's definitions, placeholder-free, with the
 // helper definitions it uses from the same file.
 const companionBlock = (c) => {
   const names = c.uses.map((u) => u.name);
   const helpers = c.uses.map((u) => `<pre>${esc(u.text)}</pre>`).join("");
-  return `<div class="lean-stmt lean-companion" id="${companionAnchor(c.name)}"><p class="lean-proof">${proofNote({ ...c, proof: "edited" })}</p>` +
+  return `<div class="lean-stmt lean-companion" id="${companionAnchor(c.name)}"><p class="lean-proof">${proofNote({ ...c, proof: "edited" })}${leanSrcLink(c.file, c.line)}</p>` +
     `<pre>${linkDecls(esc(c.text), [])}</pre>${helpers ? `<details class="lean"><summary>${names.length === 1 ? "The definition" : `The ${names.length} definitions`} it uses: ${names.map((n) => `<code>${esc(n)}</code>`).join(", ")}</summary>${helpers}</details>` : ""}</div>`;
 };
 const companionsHtml = (cs) => !cs.length ? "" :
@@ -1637,7 +1660,7 @@ function leanFacts(ss, facts = "") {
   const proofs = Object.entries(countOf(ss.map(proofLabel)));
   return `<dl class="facts">${facts}${one ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
     : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
-    `<dt>File</dt><dd>${files.map((f) => `<code>${esc(f)}</code>`).join(", ")}</dd>` +
+    `<dt>File</dt><dd>${files.map((f) => (leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`)).join(", ")}</dd>` +
     `<dt>Placeholders</dt><dd>${needsHtml(ss.flatMap((s) => s.needs))}</dd>` +
     // one statement: its proof line under the code says it (UX review 2026-12-07: "Proof: proved", then "✓ proved")
     `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`;

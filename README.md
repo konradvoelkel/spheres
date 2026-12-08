@@ -57,9 +57,10 @@ Everything at once, as CI runs it: `./check.sh`.
 
 ## Contributing
 
-Corrections, sources and values are welcome. The site's "Add information" form needs only a reference and a few
-words (until it opens, the contact address in the Impressum); `CONTRIBUTING.md` has the rules for pull requests,
-for data and for code. Security problems: `SECURITY.md`.
+Corrections, sources and values are welcome. The site's ["Add information"](https://spheres.konradvoelkel.com/contribute/)
+page needs only a reference and a few words (until its form opens, the contact address in the Impressum). Pull
+requests to this repository are welcome too, for data and for code: [`CONTRIBUTING.md`](CONTRIBUTING.md) has the
+rules. Security problems: [`SECURITY.md`](SECURITY.md).
 
 ## Licences
 

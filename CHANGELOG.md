@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08 — The repository is public: the site links it, and every Lean statement its source
+
+- `PUBLIC_REPO=https://github.com/konradvoelkel/spheres` in `site/site.env`: `/contribute/` and the about page offer
+  pull requests beside the form, with the rules of `CONTRIBUTING.md`; the README's "Contributing" links the form and
+  the rules.
+- Every Lean statement on an item page and on `/lean/` links its `.lean` file on GitHub at the commit the site was
+  built from, at its declaration's line (2,130 statements and companions); an item's facts link the file, the glossary
+  the hand-written adapter. With `PUBLIC_REPO` empty no page links the repository (an e2e test builds such a tree).
+
 ## 2026-12-08 — The stable stems in one row again
 
 - Konrad: rows of ten (stem = row + column) were confusing, above all because the console's preview of the stable

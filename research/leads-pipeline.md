@@ -407,7 +407,7 @@ day. A day of the weekly run leaves moderation at least $1.50 only if the run sp
   block force pushes and deletion; bypass: repository admins (Konrad's direct pushes, PLAYBOOK deploy-before-push)
   and deploy keys (the publisher's commits of accepted contributions). Repository settings: allow auto-merge,
   squash only for the bot is fine, delete head branches after merge. Rulesets on a private repository need a
-  paid plan; once the repository is public (planned) they are free.
+  paid plan; the repository is public since 2026-12-08, so they are free.
 - **Workflows**: `leads-gate.yml` uses `pull_request` (never `pull_request_target`), `permissions: contents: read`,
   no secrets, actions pinned by SHA as in `ci.yml`.
 - **Sandboxing on the server**: both units as in the role's other units (`ProtectSystem=strict`,

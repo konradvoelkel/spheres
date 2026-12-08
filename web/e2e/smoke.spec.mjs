@@ -1309,63 +1309,77 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(w.errors).toEqual([]);
 });
 
-// ---------- the pull-request path (research/going-public.md): only once the repository is public ----------
-// The built dist/ has PUBLIC_REPO empty (site/site.env, while the repository is private): no page links it.
+// ---------- the pull-request path and the Lean sources (research/going-public.md) ----------
+// The repository is public since 2026-12-08: site/site.env sets PUBLIC_REPO, so /contribute/ and About offer pull
+// requests and every Lean statement links its source. A second tree built with PUBLIC_REPO empty links nothing.
 const REPO_URL = "https://github.com/konradvoelkel/spheres";
 
-test("pull requests: with PUBLIC_REPO empty no page links the repository, and /contribute/ offers no pull request", async ({ page, baseURL }) => {
+test("pull requests: /contribute/ and About offer them beside the form, with the rules and CONTRIBUTING.md", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/contribute/");
-  await expect(page.locator("h1")).toHaveText("Add information");
-  await expect(page.locator("#pull-request")).toHaveCount(0);
-  await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
-  // finding a source not yet seen is a way to contribute, with or without the form and the repository
-  await expect(page.locator('#find-source a[href="/refs/#not-seen"]')).toBeVisible();
-  await expect(page.locator('#find-source a[href="/refs/#unseen-Oda1979"]')).toHaveText("Oda 1979");
+  await expect(page.locator('nav[aria-label="Main"] a[href="/contribute/"]')).toHaveText("Contribute");
+  const pr = page.locator("#pull-request");
+  await expect(pr.locator("h2")).toHaveText("As a pull request");
+  await expect(pr.locator(`a[href="${REPO_URL}"]`)).toHaveText("github.com/konradvoelkel/spheres");
+  await expect(pr.locator(`a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toHaveText("CONTRIBUTING.md");
+  await expect(pr).toContainText("a source with its locator");
+  await expect(pr).toContainText("unverified until the cited statement has been read at its locator");
+  await expect(pr).toContainText("CC0 1.0");
+  await expect(page.locator("#pull-request ~ #find-source h2")).toHaveText("Find a source we have not seen");
   await page.goto("/about/");
-  await expect(page.locator("main")).not.toContainText("pull request");
-  await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
-  if (!LIVE) {
-    const linking = readdirSync("dist", { recursive: true }).filter((f) => f.endsWith(".html"))
-      .filter((f) => readFileSync(join("dist", f), "utf8").includes("github.com/konradvoelkel/spheres"));
-    expect(linking).toEqual([]);
-  }
+  await expect(page.locator(`#contributing ~ p a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toBeVisible();
+  await expect(page.locator("main")).toContainText("pull request");
   expect(w.errors).toEqual([]);
 });
 
-test.describe("pull requests, once the repository is public", () => {
-  // A second tree from the same bundle, built as the server's tree is today (write path off) with PUBLIC_REPO set;
-  // its pages are served in place of dist/'s.
-  const OUT = "build/e2e-public-repo";
+test("Lean sources: a statement links its file at the built commit and its line; the item's facts link the file", async ({ page, request, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/f/classical_degree/");
+  const src = page.locator(".lean-stmt a.lean-src").first();
+  const href = await src.getAttribute("href");
+  expect(href).toMatch(new RegExp(`^${REPO_URL}/blob/[0-9a-f]{7,40}/lean/AtlasOfSpheres/.+\\.lean#L\\d+$`));
+  // the commit in the link is the one the footer names
+  const commit = (await (await request.get("/atlas.json")).json()).commit.replace("+dirty", "");
+  expect(href).toContain(`/blob/${commit}/`);
+  if (!LIVE) {
+    // the line holds the declaration
+    const [, file, line] = href.match(/\/blob\/[0-9a-f]+\/(.+)#L(\d+)$/);
+    const decl = (await page.locator(".lean-stmt pre").first().textContent()).match(/(?:theorem|lemma|def) ([\w.']+)/)[1];
+    expect(readFileSync(file, "utf8").split("\n")[Number(line) - 1]).toContain(decl.replace(/^.*\./, ""));
+  }
+  await expect(page.locator(`dl.facts a[href^="${REPO_URL}/blob/"] code`).first()).toHaveText(/^lean\//);
+  expect(w.errors).toEqual([]);
+});
+
+test.describe("with PUBLIC_REPO empty", () => {
+  // A second tree from the same bundle with PUBLIC_REPO empty; its pages are served in place of dist/'s.
+  const OUT = "build/e2e-no-repo";
   test.describe.configure({ mode: "serial" });
   test.skip(LIVE, "builds a tree locally");
   test.beforeAll(async ({}, testInfo) => {
     testInfo.setTimeout(180_000);
-    const envFile = "build/e2e-public-repo.env";
-    writeFileSync(envFile, readFileSync("site/site.env", "utf8").replace(/^PUBLIC_REPO=.*$/m, `PUBLIC_REPO=${REPO_URL}`));
+    const envFile = "build/e2e-no-repo.env";
+    writeFileSync(envFile, readFileSync("site/site.env", "utf8").replace(/^PUBLIC_REPO=.*$/m, "PUBLIC_REPO="));
     execFileSync("node", ["web/build.mjs", "--env", envFile, "--out", OUT], { env: { ...process.env, SPHERES_WRITE: "0" }, stdio: "ignore" });
   });
   const serve = (page, path) => page.route((u) => u.pathname === path, (route) =>
     route.fulfill({ contentType: "text/html; charset=utf-8", body: readFileSync(join(OUT, path, "index.html"), "utf8") }));
 
-  test("/contribute/ and the about page offer pull requests beside the form, with the rules and CONTRIBUTING.md", async ({ page, baseURL }) => {
+  test("no page links the repository, /contribute/ offers no pull request, no Lean source link", async ({ page, baseURL }) => {
     const w = watch(page, baseURL);
     await serve(page, "/contribute/");
     await serve(page, "/about/");
     await page.goto("/contribute/");
-    await expect(page.locator('nav[aria-label="Main"] a[href="/contribute/"]')).toHaveText("Contribute");   // in the menu with the write path off
-    await expect(page.locator("main")).toContainText("Suggestions and expert votes open soon");
-    const pr = page.locator("#pull-request");
-    await expect(pr.locator("h2")).toHaveText("As a pull request");
-    await expect(pr.locator(`a[href="${REPO_URL}"]`)).toHaveText("github.com/konradvoelkel/spheres");
-    await expect(pr.locator(`a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toHaveText("CONTRIBUTING.md");
-    await expect(pr).toContainText("a source with its locator");
-    await expect(pr).toContainText("unverified until the cited statement has been read at its locator");
-    await expect(pr).toContainText("CC0 1.0");
-    await expect(page.locator("#pull-request ~ #find-source h2")).toHaveText("Find a source we have not seen");   // after the pull requests
+    await expect(page.locator("#pull-request")).toHaveCount(0);
+    await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
+    // finding a source not yet seen is a way to contribute, with or without the form and the repository
+    await expect(page.locator('#find-source a[href="/refs/#not-seen"]')).toBeVisible();
     await page.goto("/about/");
-    await expect(page.locator(`#contributing ~ p a[href="${REPO_URL}/blob/main/CONTRIBUTING.md"]`)).toBeVisible();
-    await expect(page.locator("main")).toContainText("pull request");
+    await expect(page.locator("main")).not.toContainText("pull request");
+    await expect(page.locator('a[href*="github.com/konradvoelkel"]')).toHaveCount(0);
+    const linking = readdirSync(OUT, { recursive: true }).filter((f) => f.endsWith(".html"))
+      .filter((f) => readFileSync(join(OUT, f), "utf8").includes("github.com/konradvoelkel/spheres"));
+    expect(linking).toEqual([]);
     expect(w.foreign).toEqual([]);
     expect(w.errors).toEqual([]);
   });

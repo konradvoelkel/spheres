@@ -191,7 +191,6 @@ Needs Konrad:
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.
 - [ ] Lean statements still missing (SPEC §15.5): `F^A1(1)` needs a placeholder for sheaves of non-abelian groups.
-- [ ] Site: the `.lean` files are not linked yet, since the repository is private (once public, link each statement to its line).
 - [ ] Efforts (SPEC §13.17): reconfirm the 34 records marked partly unconfirmed; add the four the register could not source with an https URL (Reichert's ∞-groupoids, LFTCM 2022 Hopf, Dugger's motivic Ext, the Curtis–Tangora tables); refresh the open pull requests now and then.
 - [ ] Computational roadmap (named on the about page, not started): mark which items rest on a machine computation
   (minimal resolutions, Ext, computer-found differentials) and which on deduction alone, and which programs could
@@ -217,13 +216,12 @@ Needs Konrad:
 
 ## M14 — Public (after M13)
 
-- [ ] Konrad: make the GitHub repository public and link it to Zenodo; then publish `v1.0.0` as a GitHub release
+- [ ] Konrad: link the repository (public since 2026-12-08) to Zenodo; then publish `v1.0.0` as a GitHub release
   (Zenodo archives releases, not bare tags), and the concept DOI goes into README, `CITATION.cff` and the about page.
-- [ ] Right after the flip (`research/going-public.md` §3 C): Konrad switches the GitHub settings (a ruleset on `main`
-  without required checks, secret scanning and push protection, Dependabot, private vulnerability reporting, approval
-  of fork workflows, allowed actions with SHA pinning, label `data`, description, homepage, topics); then
-  `PUBLIC_REPO` in `site/site.env` (the pull-request path on `/contribute/` and About), the repository link in the
-  README's "Contributing", and `SECURITY.md` names private vulnerability reporting.
+- [ ] Konrad, now that the repository is public (`research/going-public.md` §3 C1): the GitHub settings (a ruleset on
+  `main` without required checks, secret scanning and push protection, Dependabot, private vulnerability reporting
+  (off on 2026-12-08), approval of fork workflows, allowed actions with SHA pinning, label `data`, description,
+  homepage, topics). Once private vulnerability reporting is on, `SECURITY.md` names it.
 - [ ] Konrad: the announcement (where, when).
 - [ ] A copy anyone can keep (Konrad, 2026-12-06), so the atlas stays citable if the site goes away: per release a zip
   of the built site that any static server serves (relative links, so it works from a subfolder; footer "archived copy
