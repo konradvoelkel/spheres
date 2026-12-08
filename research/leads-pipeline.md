@@ -432,7 +432,7 @@ alternative is a separate cap for the weekly job, which would no longer be one c
 
 ## 9. Server side (server repo, role `spheres`)
 
-Prepared, not applied (`~/files/work/server`, uncommitted, Konrad's word needed): `tasks/leads.yml`
+Prepared, not applied (the server repo, uncommitted, Konrad's word needed): `tasks/leads.yml`
 (users `spheres-leads` and `spheres-leads-pr`, directories, the two credentials, the units and timers, only
 with `spheres_leads: true`), templates `spheres-leads.{service,timer}.j2` and `spheres-leads-pr.{service,timer}.j2`,
 the variables in `group_vars/all.yml`, the README section, and the watchdog/restic lines. The code reaches the
