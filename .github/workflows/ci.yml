@@ -47,7 +47,7 @@ jobs:
         run: uv run python scripts/sync_lean_stubs.py --check
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)
+      - name: "Build site (no precompression: no test reads the compressed siblings; placeholder imprint data)"
         run: |
           cp site/site.local.env.example site/site.local.env
           PRECOMPRESS=0 site/build.sh
