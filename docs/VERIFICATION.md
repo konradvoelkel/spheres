@@ -3844,7 +3844,7 @@ Read on the rendered pages by the campaign's verifier (claude-opus), drafted as 
 
 ## Log, 2026-12-08 (Claude, the $C_2$ atlases: the equivariant degree, Guillou–Isaksen's extension tables)
 
-tom Dieck, *Transformation groups* (1987), read as Konrad's scan (`~/files/math/docs/new-in-2026/transformation-groups-…_compress.pdf`,
+tom Dieck, *Transformation groups* (1987), read as a scan from Konrad's library (`transformation-groups-…_compress.pdf`,
 sha256 67bba5778eb86017; printed page = PDF page − 10), PDF pp. 133–142 rendered at 110 dpi. Szymik, arXiv 2002.04880v1, read
 through the text layer (introduction, §§1, 3, 7, 8). Indices: $X=Y=S^{p,q}$ has the isotropy groups $e$ ($n(e)=p$, $WH=C_2$) and
 $C_2$ ($n(C_2)=p-q$, $WH=1$); $X^{>e}=S^{p-q}$, $X^{>C_2}=\emptyset$.
