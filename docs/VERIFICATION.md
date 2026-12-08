@@ -3830,3 +3830,27 @@ arXiv searched on 2026-12-08 (API, titles and abstracts: "equivariant Hopf theor
 homotopy groups of (representation) spheres, equivariant EHP and James): no paper with unstable $C_2$-equivariant groups of
 representation spheres beyond the degree was found; besides Szymik, Miller, *Non-orientable representation spheres* (arXiv
 2608.18015v1, abstract and introduction read) is about orientability and gives no groups.
+
+Guillou–Isaksen, arXiv 2404.14627v1 (the literature cache's `pdf/2404.14627v1.pdf`; the arXiv copy fetched again for this
+reading), PDF pp. 54–62 rendered at 130 dpi; §1 and §§12, 14.5 through the text layer. Belmont–Isaksen, arXiv 2001.03606v1,
+p. 35 rendered at 130 dpi, §1 and Table 9 through the text layer. Indices: their $(s,f,c)$ is stem, Adams filtration,
+coweight; the atlas's cell is $(s,s-c)$; Belmont–Isaksen write $(s,f,w)$.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| GI v1 | §12, first paragraph (p. 52) | only extensions by ρ, η and h = 2 + ρη (detected by $h_0$) are studied; numerous other hidden extensions are not attempted | errata `gi_2024_two_extensions_stems_15_17`, `gi_bi_two_extension_stem_15_coweight_7` |
+| GI v1 | Theorem 12.6, Table 12.1 (pp. 54–55); Remarks 12.7–12.9 (p. 56) | all hidden ρ-extensions for $s<26$, coweights −1 to 7, 39 rows; in coweights 3–5, stems 15–18: (15,3,3), (17,4,3), (18,4,3), (15,1,4), (15,3,4), (17,4,4), (18,5,4), (18,4,5); coweight 7: (15,4,7) $h_0^3h_4\to\rho^4h_1e_0$, (17,5,7); the coweight-7 ones are $\mathbb{R}$-motivic, studied in [BI] | same |
+| GI v1 | Theorem 13.1, Table 13.1 (p. 57); Remarks 13.2–13.4 (p. 58) | all hidden h-extensions for $s<26$, 13 rows; none in stems 15–17 of coweights 3, 4, 5, 7 | same |
+| GI v1 | Theorem 13.11, Table 13.2 (p. 60); Lemmas 13.15–13.17 (p. 62) | all hidden η-extensions with source $s<25$, 17 rows; (15,3,3), (15,3,4), (15,4,5), (15,4,7) $h_0^3h_4\to\rho^3h_1^2e_0$ | same |
+| GI v1 | §1.3 (p. 5); §14.5 (p. 64) | the groups can be read from the $E_\infty$-charts (Figure 14.5) "in the usual way"; the chart key | same |
+| BI v1 | Table 9 (p. 31) | multiplicative generators of $\pi^{\mathbb{R}}_{*,*}$; coweight 7: $\rho_{15}$ in $(15,8)$ detected by $h_0^3h_4$, $\eta_4$ in $(16,9)$ | `gi_bi_two_extension_stem_15_coweight_7` |
+| BI v1 | Tables 13–16 (p. 35) | $d_3(h_0h_4)=h_0d_0+\rho h_1d_0$; hidden ρ- and η-extensions on $h_0^3h_4$ at (15,4,8) as in GI; hidden h-extensions: none at (15,8) | same |
+| BI v1 | §1, p. 1 | the large-scale Adams charts are a separate reference ([7]), an essential companion | same |
+
+None of the three GI tables, nor BI's, tabulates a group; they list extensions by ρ, h and η. With $2=\mathsf{h}-\rho\eta$ they
+fix $2x$ only up to higher Adams filtration, which is what left the cells $(15,12)$, $(16,12)$, $(17,12)$, $(15,8)$ open on
+2026-12-04 (log "the wider $C_2$ stable grid"). They become `unclear` errata; nothing is entered.
+
+The $C_2$-stable rows $w=15,16$ (stems $14\leq s\leq23$, coweights −1 to 7): Guillou–Isaksen tabulate no groups there
+either, only the extensions above; the groups would have to be read from Figure 14.5, which the decision of 2026-12-08 rules
+out (the atlas transcribes tables, it does not read charts). Nothing entered; the rows stay without a value.

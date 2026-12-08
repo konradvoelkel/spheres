@@ -7,6 +7,18 @@
   avatar). They are committed (the server has no browser); `--check` in `check.sh` fails when the SVGs or the script
   changed since they were drawn. A version improved by a diffusion model is still open (no model on this machine).
 
+## 2026-12-08 — $C_2$ atlases: the equivariant degree; four open cells become "Didn't understand"
+
+- The $C_2$-unstable atlas gets the equivariant degree, read in the unstable sources themselves rather than carried
+  from the stable atlas: family `c2_equivariant_degree`, $\pi^{C_2}_{p,q}(S^{p,q})\cong\mathbb{Z}\oplus\mathbb{Z}$ for $p-q\geq2$, $q\geq2$, a
+  self-map of $S^{n+q\sigma}$ being determined by its degree and the degree on the fixed sphere, with the two congruent
+  mod 2 (tom Dieck 1987, II (4.11)–(4.19); Szymik 2007 for even $q$). The other self-maps (fixed sphere $S^0$ or $S^1$, and
+  $S^{2+\sigma}$) stay without a value; $S^{n+\sigma}$, $n\geq3$, already had May's.
+- The $C_2$-stable cells $(15,12)$, $(16,12)$, $(17,12)$, $(15,8)$: Guillou–Isaksen's Tables 12.1, 13.1, 13.2 and
+  Belmont–Isaksen's Tables 14–16 settle extensions by ρ, h and η but not by 2, so the groups stay open; they are two
+  `unclear` errata now (`gi_2024_two_extensions_stems_15_17`, `gi_bi_two_extension_stem_15_coweight_7`).
+- The $C_2$-stable rows $w=15,16$ get nothing: Guillou–Isaksen tabulate no groups there, and the atlas does not read charts.
+
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
 From the live SEO audit of the day (fixes 1–4).

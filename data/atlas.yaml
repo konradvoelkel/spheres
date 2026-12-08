@@ -11237,8 +11237,9 @@ tables:
       The groups $\pi^{C_2}_{s,w}$ of the **2-completed** $C_2$-equivariant sphere in coweight $-1\leq s-w\leq7$ for
       stems $s\geq12$ up to weight $w\leq14$, read from Guillou–Isaksen's Adams charts. These are not the integral
       groups: odd torsion is invisible, and $\mathbb{Z}_2$ (the 2-adic integers) stands where the integral group
-      has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts leave an
-      extension by 2 undecided there. Iriye's integral values for $s=12,13$ (`iriye_stems_12_13`, announced with one
+      has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts and the
+      extension tables leave an extension by 2 undecided there (errata `gi_2024_two_extensions_stems_15_17`,
+      `gi_bi_two_extension_stem_15_coweight_7`). Iriye's integral values for $s=12,13$ (`iriye_stems_12_13`, announced with one
       sentence of proof) have these groups as their 2-primary parts at all 18 cells where both are known.
     sketch: >-
       Guillou and Isaksen compute the $E_\infty$-page of the $C_2$-equivariant Adams spectral sequence, sorted by
@@ -19703,6 +19704,103 @@ errata:
         was meant is the atlas's reading; the group structure from the chart is the atlas's reading too. Iriye's Table 2
         read on the page image at 300 dpi and Part I's Proposition 4.8 on p. 18 (2026-12-06).
     added: '2026-12-04'
+  - id: gi_2024_two_extensions_stems_15_17
+    kind: unclear
+    title: 'Guillou–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,12}$, $\pi^{C_2}_{16,12}$, $\pi^{C_2}_{17,12}$'
+    statement: >-
+      Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\infty$-page with all hidden extensions by
+      $\rho$, $\mathsf{h}$ and $\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the
+      charts. Multiplication by 2 is not among the tabulated extensions: $\mathsf{h}=2+\rho\eta$ is detected by $h_0$, so
+      $2x=\mathsf{h}x-\rho\eta x$, and the tables fix $\mathsf{h}x$ and $\rho\eta x$ only up to elements of higher Adams
+      filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the
+      atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher
+      filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant
+      homotopy and leaves other hidden extensions unresolved (§12, p. 52). Possible readings at each cell: (a) $2x=0$, the
+      two classes span separate summands; (b) $2x$ is the higher class, the two classes form one cyclic summand of twice
+      the order. The question for an expert: which is it at these three cells?
+    sources:
+      - ref: GuillouIsaksen2024
+        locator: '§12, first paragraph (v1, p. 52)'
+        says: 'only extensions by ρ, η and h = 2 + ρη are studied; numerous other hidden extensions are not resolved'
+      - ref: GuillouIsaksen2024
+        locator: 'Theorem 12.6 and Table 12.1 (v1, pp. 54–55)'
+        says: 'all hidden ρ-extensions for s < 26, coweights −1 to 7; in these coweights rows (15,3,3), (17,4,3), (18,4,3), (15,1,4), (15,3,4), (17,4,4), (18,5,4), (18,4,5)'
+      - ref: GuillouIsaksen2024
+        locator: 'Theorem 13.1 and Table 13.1 (v1, p. 57)'
+        says: 'all hidden h-extensions for s < 26; none in stems 15–17 of coweights 3–5'
+      - ref: GuillouIsaksen2024
+        locator: 'Theorem 13.11 and Table 13.2 (v1, p. 60)'
+        says: 'all hidden η-extensions with source s < 25; rows (15,3,3), (15,3,4), (15,4,5) in these coweights'
+      - ref: GuillouIsaksen2024
+        locator: '§1.3 (v1, p. 5)'
+        says: 'the groups can be read from the E∞-charts (Figure 14.5) in the usual way'
+    about:
+      - atlas: c2_stable
+        source: {s: 15, w: 12}
+      - atlas: c2_stable
+        source: {s: 16, w: 12}
+      - atlas: c2_stable
+        source: {s: 17, w: 12}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the sources read: the three tables settle extensions by $\rho$, $\mathsf{h}$ and $\eta$, not by 2,
+        and the text says nothing more about these groups.
+    atlas_choice: >-
+      The atlas enters no group at these three cells (the table `gi_c2_stable_stems` leaves them out); they show only the
+      rational vanishing. Reading the charts further is not the atlas's job (decision of 2026-12-08: it transcribes tables).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Tables 12.1, 13.1, 13.2, Theorems 12.6, 13.1, 13.11 and §12, p. 52, of arXiv 2404.14627v1 read on the rendered pages
+        (130 dpi) on 2026-12-08. That $2x$ is undetermined at these cells rests on the atlas's chart reading of 2026-12-04
+        (log in docs/VERIFICATION.md); the readings (a), (b) are the atlas's.
+    added: '2026-12-08'
+  - id: gi_bi_two_extension_stem_15_coweight_7
+    kind: unclear
+    title: 'Guillou–Isaksen and Belmont–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,8}$'
+    statement: >-
+      In stem 15, coweight 7 (the atlas's cell $(15,8)$), the class $\rho_{15}$ detected by $h_0^3h_4$ supports a hidden
+      $\rho$-extension to $\rho^4h_1e_0$ and a hidden $\eta$-extension to $\rho^3h_1^2e_0$, in both the $C_2$-equivariant
+      (Guillou–Isaksen) and the $\mathbb{R}$-motivic (Belmont–Isaksen) Adams spectral sequence; Belmont–Guillou–Isaksen's
+      isomorphism ($2w-s<5$) identifies the two groups after completion. Since $2=\mathsf{h}-\rho\eta$, $2\rho_{15}$ is
+      determined by these tables only up to higher Adams filtration, and the atlas's chart reading of 2026-12-04 left it
+      undecided. Neither paper tabulates the group $\pi_{15,8}$ (Belmont–Isaksen list $\rho_{15}$ as a multiplicative
+      generator, Table 9, and refer to external charts for the rest; Table 15 lists no hidden $\mathsf{h}$-extension here).
+      Possible readings, as at the cells of `gi_2024_two_extensions_stems_15_17`: (a) the difference
+      $\mathsf{h}\rho_{15}-\rho\eta\rho_{15}=2\rho_{15}$ is $0$; (b) it is the class of higher filtration. The readings give
+      cyclic summands of different orders. The question for an expert: what is the 2-completed group
+      $\pi^{C_2}_{15,8}\cong\pi^{\mathbb{R}}_{15,8}$?
+    sources:
+      - ref: GuillouIsaksen2024
+        locator: 'Table 12.1, row (15,4,7); Table 13.2, row (15,4,7); Remarks 12.7, 13.2 (v1, pp. 55–58, 60)'
+        says: 'h₀³h₄ → ρ⁴h₁e₀ (hidden ρ) and → ρ³h₁²e₀ (hidden η); these coweight-7 extensions are R-motivic, studied in [BI]'
+      - ref: BelmontIsaksen2022
+        locator: 'Table 9 (v1, p. 31); Tables 14, 16, row (15,4,8) (p. 35)'
+        says: 'ρ₁₅ in (15,8) detected by h₀³h₄ is a multiplicative generator; the same hidden ρ- and η-extensions'
+      - ref: BelmontIsaksen2022
+        locator: '§1, p. 1'
+        says: 'large-scale R-motivic Adams charts are in a separate reference, an essential companion'
+    about:
+      - atlas: c2_stable
+        source: {s: 15, w: 8}
+    resolution:
+      state: open
+      text: Not settled by the sources read; neither paper states the group or the value of $2\rho_{15}$.
+    atlas_choice: >-
+      The atlas enters no group at $(15,8)$ in the $C_2$-stable atlas or over $\mathbb{R}$; the cell shows only the rational
+      vanishing. The charts are not read further (decision of 2026-12-08).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in
+        arXiv 2001.03606v1 (rendered page 35 at 130 dpi, Table 9 and §1 through the text layer), on 2026-12-08. The
+        identification of the two groups is the map rule `bgi_iso`; the readings are the atlas's.
+    added: '2026-12-08'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
     title: Iriye, Theorem 1.9 x), the second index $-32+15$
