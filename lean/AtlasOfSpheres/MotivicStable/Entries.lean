@@ -143,13 +143,13 @@ theorem motivic_stable_pi_1_m1_c :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_1_m1_c
 
--- ATLAS-STUB-BEGIN: hornbostel_pi_9_5_c  sha256:66abec8d6d02b116
-/-- Atlas `hornbostel_pi_9_5_c`: $\pi_{9,5}$ over $\mathbb{C}$, integrally.
-Status proved; verification citation_checked; base \mathbb{C} (requires: none).
-Value: (Z/2)^3.
+-- ATLAS-STUB-BEGIN: hornbostel_pi_9_5_c  sha256:1097d360a20ab2f0
+/-- Atlas `hornbostel_pi_9_5_c`: $\pi_{9,5}$ over $\mathbb{C}$, the 2-primary part.
+Status open_unknown; verification citation_checked; base \mathbb{C} (requires: none).
+Value: ? (contains (Z/2)^3).
 See https://spheres.konradvoelkel.com/motivic-stable/e/hornbostel_pi_9_5_c/ -/
 theorem hornbostel_pi_9_5_c :
-    Nonempty ((StablePi ℂ 9 5).sections ≃+ ZMod 2 × ZMod 2 × ZMod 2) := by
+    ∃ f : ZMod 2 × ZMod 2 × ZMod 2 →+ (StablePi ℂ 9 5).sections, Function.Injective f := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: hornbostel_pi_9_5_c

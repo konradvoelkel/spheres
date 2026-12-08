@@ -19,6 +19,15 @@
   `unclear` errata now (`gi_2024_two_extensions_stems_15_17`, `gi_bi_two_extension_stem_15_coweight_7`).
 - The $C_2$-stable rows $w=15,16$ get nothing: Guillou–Isaksen tabulate no groups there, and the atlas does not read charts.
 
+## 2026-12-08 — Data: items of M13 settled from their sources (D1, D7, D9, D11, D14, D15, D19, A3, B1)
+
+Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-12-08).
+
+- $\pi_{9,5}$ over $\mathbb{C}$ (`hornbostel_pi_9_5_c`, audit point A3): no longer "$(\mathbb{Z}/2)^3$, proved,
+  integrally". Hornbostel's Lemma 2.10 states the integral isomorphism, but its proof uses the arithmetic square at the
+  prime 2 only; the entry now bounds the integral group by its 2-primary part $(\mathbb{Z}/2)^3$ and leaves the odd
+  part open.
+
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
 From the live SEO audit of the day (fixes 1–4).

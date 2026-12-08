@@ -3854,3 +3854,16 @@ fix $2x$ only up to higher Adams filtration, which is what left the cells $(15,1
 The $C_2$-stable rows $w=15,16$ (stems $14\leq s\leq23$, coweights −1 to 7): Guillou–Isaksen tabulate no groups there
 either, only the extensions above; the groups would have to be read from Figure 14.5, which the decision of 2026-12-08 rules
 out (the atlas transcribes tables, it does not read charts). Nothing entered; the rows stay without a value.
+
+## Log, 2026-12-08 (Claude, the data items of M13 delegated on 2026-12-08: D1, D7, D9, D11, D14, D15, D19, A3, B1)
+
+Read on rendered pages unless said otherwise; the decisions are those of the decision table of 2026-12-08 (Konrad: "you
+have to decide; if unclear, make it go to didn't understand").
+
+- 2026-12-08 | Hornbostel2017, arXiv 1511.07292v4 (the literature cache's PDF, sha256 4305a8487765e3d5) | Lemma 2.10 and
+  its proof, p. 11, 110 dpi | "For k = C, the canonical map π_{9,5}(S) → π_{9,5}(L_{S/2}S) is an isomorphism. In
+  particular, the element μ9 ... has a unique integral lift"; proof: "the restriction of the motivic arithmetic square
+  ... at the prime 2, that is for the motivic localization functors L_{SQ} and L_{S/2}", π_{9,5}, π_{8,5} of L_{S/2}S
+  finite 2-torsion, π_{9,5}(L_{SQ}S) = 0 by Morel | hornbostel_pi_9_5_c narrowed (audit point A3): a square of
+  L_{SQ} and the single prime 2 computes the 2-localization, so the entry now bounds the integral group by its
+  2-primary part (Z/2)^3 (a direct summand, the atlas's step) and leaves the odd part open
