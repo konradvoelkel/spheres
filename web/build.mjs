@@ -9,7 +9,7 @@ import { gzipSync } from "node:zlib";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
-import { parseState, layout, secondValue, cellShows, mergePrimes } from "./assets/grid-core.js";
+import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
@@ -1333,9 +1333,9 @@ function valueBlock(it, rendered, inAnswer = false) {
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
 function boundsHtml(b, where, template = false) {
   const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
-  return [...(b.nonzero ? ["nonzero"] : []), ...(b.contains || []).map((x) => `contains ${f(x)}`),
-    ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)].join("; ") +
-    (b.note ? ` — ${template ? esc(b.note) : inline(b.note, where)}` : "");
+  return boundsLine(!!b.nonzero, [...(b.contains || []).map((x) => `contains ${f(x)}`),
+    ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)],
+    b.note ? (template ? esc(b.note) : inline(b.note, where)) : null, b.note);
 }
 function baseFacts(it) {
   const req = it.base.requires || [];

@@ -8578,7 +8578,7 @@ families:
     value:
       latex: '?'
       plain: '?'
-      bounds: {nonzero: true, note: 'nonzero (Ivanov–Mikhailov–Wu, Theorem 1); in the stems ≡ 1 mod 8 by odd torsion'}
+      bounds: {nonzero: true, note: 'nonzero (Ivanov–Mikhailov–Wu, Theorem 1)'}
     statement: >-
       $\pi_i(S^2)\neq0$ for every $i\ge2$, and so $\pi_i(S^3)\cong\pi_i(S^2)\neq0$ for every $i\ge3$. Where the atlas
       knows the group (integral in low degrees, 2-primary or odd-primary parts further) it is nonzero; elsewhere the
@@ -8623,7 +8623,7 @@ families:
       plain: '?'
       bounds:
         contains: ['\mathbb{Z}/3']
-        note: 'the case p = 3 of Z/p ⊆ π_{2(p−1)k+1}(S^3), k ≥ 2 (Ivanov–Mikhailov–Wu); for i ≡ 1 mod 8, i ≥ 17 see the family with Z/15'
+        note: 'the case p = 3 of Z/p ⊆ π_{2(p−1)k+1}(S^3), k ≥ 2 (Ivanov–Mikhailov–Wu)'
     statement: >-
       For every odd prime $p$ and $k\ge2$, $\pi_{2(p-1)k+1}(S^3)$ contains $\mathbb{Z}/p$; for $p=3$ this is
       $\mathbb{Z}/3\subseteq\pi_{4k+1}(S^3)$, $k\ge2$, and the same for $S^2$ by the Hopf fibration. The cells with

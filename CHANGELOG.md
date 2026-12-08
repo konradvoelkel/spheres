@@ -59,6 +59,11 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 - $\pi_n(S^n)=\mathbb{Z}$ (A1): a classical family `classical_degree` (Hatcher, Corollary 4.25, read at p. 361) is the
   source on every sphere; $\pi_{10}(S^{10})$ and the other spheres above $S^8$ showed Morel's value carried by complex
   realization. The resolver already ranks a classical family above a transported value; it had no classical one.
+- The open rows $\pi_{26}$–$\pi_{31}(S^2)$ (A2) read "unknown; nonzero (Ivanov–Mikhailov–Wu, Theorem 1)" instead of
+  "nonzero — nonzero (…); in the stems ≡ 1 mod 8 by odd torsion": a bound whose note begins with "nonzero" no longer
+  gets the bare word in front of it (`boundsLine`, shared by the pages and the drawer), and the bound notes of
+  `imw_s2_s3_nonvanishing` and `imw_s2_s3_contains_z3` drop the proof detail and the pointer to another family (the
+  families' statements keep both). No value changes.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

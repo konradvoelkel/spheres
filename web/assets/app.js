@@ -1,7 +1,7 @@
 // Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
 // table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
-import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes } from "./grid-core.js";
+import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine } from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { mountMap } from "./gridmap.js";
@@ -721,8 +721,7 @@ function initGrid(D, P) {
    *  decides the order (SPEC §13.11); the first is the one the grid shows. */
   /** "nonzero; contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note, nonzero]. */
   function boundsText([cs, ss, note, nz]) {
-    const parts = [...(nz ? ["nonzero"] : []), ...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)];
-    return parts.join("; ") + (note ? ` — ${note}` : "");
+    return boundsLine(!!nz, [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)], note);
   }
 
   function allValues(v) {

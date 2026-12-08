@@ -217,3 +217,17 @@ export function mergePrimes(props, title) {
   }
   return out.map((e) => (e.group && e.group.primes.length > 1 ? e.group : { what: e.what, by: e.by }));
 }
+
+/**
+ * A value's bounds as one line: "nonzero; contains ℤ/24; surjects onto ℤ/2 — note". items: the "contains …" and
+ * "surjects onto …" phrases, already formatted; note: the note as it is shown (HTML), noteText: its words, to test. A
+ * note that itself begins with "nonzero" says it, so the bare word is left out and the note comes first: the row of
+ * π₂₆(S²) read "nonzero — nonzero (Ivanov–Mikhailov–Wu, Theorem 1) …" (audit A2, 2026-12-08).
+ */
+export function boundsLine(nz, items, note, noteText = note) {
+  const says = nz && /^\s*non-?zero\b/i.test(String(noteText || "").replace(/<[^>]*>/g, ""));
+  if (says) return items.length ? `${note}; ${items.join("; ")}` : note;
+  const parts = [...(nz ? ["nonzero"] : []), ...items];
+  if (!note) return parts.join("; ");
+  return parts.length ? `${parts.join("; ")} — ${note}` : note;
+}

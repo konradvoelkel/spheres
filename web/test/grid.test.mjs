@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -164,4 +164,14 @@ test("rules that differ only in the completion prime share one clause", () => {
   ]);
   // a single rule after a completion stays as it was
   assert.deepEqual(mergePrimes([["isomorphism (after 2-completion)", "g"]], (by) => T[by]), [{ what: "isomorphism (after 2-completion)", by: "g" }]);
+});
+
+test("bounds: one line, the bare 'nonzero' left out when the note says it (audit A2)", () => {
+  assert.equal(boundsLine(true, [], "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)"), "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)");
+  assert.equal(boundsLine(true, [], "<em>nonzero</em>: contains the class"), "<em>nonzero</em>: contains the class");
+  assert.equal(boundsLine(true, [], "by odd torsion"), "nonzero — by odd torsion");
+  assert.equal(boundsLine(true, ["contains Z/1365"], "nonzero (IMW)"), "nonzero (IMW); contains Z/1365");
+  assert.equal(boundsLine(true, ["contains Z/3"], null), "nonzero; contains Z/3");
+  assert.equal(boundsLine(false, ["contains Z/3", "surjects onto Z/2"], "note"), "contains Z/3; surjects onto Z/2 — note");
+  assert.equal(boundsLine(false, [], null), "");
 });
