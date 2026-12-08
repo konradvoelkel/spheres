@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OWN = (u, base) => new URL(u).host === new URL(base).host;
@@ -644,6 +644,11 @@ test("coefficients: the console switches ℤ, ℚ and ∧ₚ, the URL keeps it, 
 
 // ---------- write path (SPEC §14); local dev server only ----------
 const LIVE = !!process.env.SMOKE_BASE_URL;
+// The marks "proved in Lean" come from the axiom audit (build/lean-audit.json, written by the Lean build; the build copies
+// it into dist/). CI's site job has no Lean build, so its tree has no audit and the tests of those marks skip there;
+// check.sh and the live site have it.
+const NO_AUDIT = !LIVE && !existsSync("dist/lean-audit.json");
+const NO_AUDIT_WHY = "no Lean audit in this build (build/lean-audit.json comes from the Lean build)";
 
 test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a resolved one has none", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
@@ -839,6 +844,7 @@ test("references: newest first, alphabetical or most cited, kept in the address"
 });
 
 test("Lean roadmap: the summary, a placeholder row leads to its statements, item pages have a Lean section", async ({ page, baseURL }) => {
+  test.skip(NO_AUDIT, NO_AUDIT_WHY);
   const w = watch(page, baseURL);
   await page.goto("/lean/");
   await expect(page.locator("h1")).toHaveText("Formalization roadmap");
@@ -1117,6 +1123,7 @@ test("values read as what they are: partial, hypotheses, weight 0 over ℂ, ⊗�
 });
 
 test("proved in Lean per cell, an honest Completeness line, targets that are still open (UX review 2026-12-07)", async ({ page, request, baseURL }) => {
+  test.skip(NO_AUDIT, NO_AUDIT_WHY);
   const { errors } = watch(page, baseURL);
   const drawer = page.locator("#drawer");
   const dd = (k) => drawer.locator("dt", { hasText: new RegExp(`^${k}$`) }).locator("xpath=following-sibling::dd[1]");
@@ -1535,6 +1542,7 @@ test("item pages: the answer first, the controls after the mathematics; a table'
 // SEO audit 2026-12-07, second round: the Lean boilerplate once. TauCeti.lean's definitions are a glossary on /lean/,
 // which item pages link; /lean/ says "proof not yet formalized" for sorry; the "proved in Lean" badge is a link.
 test("Lean boilerplate: the names once on /lean/, item pages link there, the badge links the statement", async ({ page, request }) => {
+  test.skip(NO_AUDIT, NO_AUDIT_WHY);
   const lean = await (await request.get("/lean/")).text();
   expect(lean).toContain('<h2 id="glossary">What the names mean</h2>');
   for (const n of ["Sphere", "SpherePi", "StableStem", "spherePi_one_one"]) expect(lean).toContain(`<pre id="lean-def-${n}">`);
