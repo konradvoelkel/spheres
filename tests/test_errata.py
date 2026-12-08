@@ -9,7 +9,14 @@ import pytest
 from atlas import domain
 from atlas.contrib import ContributionError, apply
 from atlas.loader import to_plain, yaml_rt
-from conftest import ATLAS, SCHEMA, ValidateCodes, minimal
+from conftest import (
+    SCHEMA,
+    ValidateCodes,
+    minimal,
+    real_plain,
+    small,
+    small_text,
+)
 
 CHECKED = {"level": "citation_checked", "by": "test", "date": "2026-12-04"}
 
@@ -239,8 +246,23 @@ changes:
 """
 
 
+def atlas_with_the_erratum() -> str:
+    """The small atlas with the erratum of ITEM (and its reference, from the real atlas)."""
+    d = small()
+    d["references"].append(
+        next(
+            r
+            for r in real_plain()["references"]
+            if r["id"] == "AsokWickelgrenWilliams2017"
+        )
+    )
+    item = ITEM.format(action="add", says="as printed")
+    d["errata"] = [to_plain(yaml_rt().load(item))["changes"][0]["item"]]
+    return small_text(d)
+
+
 def test_contribution_replaces_and_adds_errata() -> None:
-    text = ATLAS.read_text(encoding="utf-8")
+    text = atlas_with_the_erratum()
     r = apply(
         text, ITEM.format(action="replace", says="pi_n for all i"), SCHEMA
     )
@@ -281,7 +303,7 @@ def test_contribution_replaces_and_adds_errata() -> None:
 
 
 def test_contribution_with_an_unknown_reference_is_reported() -> None:
-    text = ATLAS.read_text(encoding="utf-8")
+    text = atlas_with_the_erratum()
     bad = ITEM.format(action="replace", says="x").replace(
         "ref: AsokWickelgrenWilliams2017", "ref: Nobody1999"
     )

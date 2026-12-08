@@ -347,6 +347,61 @@ def minimal() -> dict[str, Any]:
     return copy.deepcopy(MINIMAL)
 
 
+# The atlas ids of MINIMAL renamed to those of the real atlas, so that contributions written for the
+# real atlas (tests/fixtures/contribution_ok.yaml: an entry of motivic_unstable over C) apply to it.
+SMALL_IDS = {
+    "mot": "motivic_unstable",
+    "cl": "classical_unstable",
+    "cls": "classical_stable",
+}
+
+
+def small() -> dict[str, Any]:
+    """MINIMAL with the real atlas ids: what a contribution test applies to instead of the
+    real atlas (validating that takes about 11 s, this one a few milliseconds)."""
+    text = json.dumps(MINIMAL)
+    for a, b in SMALL_IDS.items():
+        text = text.replace(f'"{a}"', f'"{b}"')
+    d: dict[str, Any] = json.loads(text)
+    for a in d["atlases"]:
+        a["path"] = a["id"].replace("_", "-")
+    return d
+
+
+def small_text(d: dict[str, Any] | None = None) -> str:
+    """`small()` (or `d`) as the YAML text of data/atlas.yaml."""
+    import io
+
+    from atlas.loader import yaml_rt
+
+    buf = io.StringIO()
+    yaml_rt().dump(small() if d is None else d, buf)
+    return buf.getvalue()
+
+
+def small_repo(dest: Path, d: dict[str, Any] | None = None) -> Path:
+    """A checkout at `dest` with the small atlas (or `d`), the schema and the Lean statements
+    sync_lean_stubs writes for it: what the write path and the leads runs work on."""
+    import shutil
+
+    import sync_lean_stubs
+
+    plain = small() if d is None else d
+    (dest / "data").mkdir(parents=True, exist_ok=True)
+    (dest / "data" / "atlas.yaml").write_text(
+        small_text(plain), encoding="utf-8"
+    )
+    (dest / "schema").mkdir(exist_ok=True)
+    shutil.copy(SCHEMA, dest / "schema" / "atlas.schema.json")
+    (dest / "lean").mkdir(exist_ok=True)
+    shutil.copy(
+        ROOT / "lean" / "AtlasOfSpheres.lean",
+        dest / "lean" / "AtlasOfSpheres.lean",
+    )
+    sync_lean_stubs.generate(dest, plain)
+    return dest
+
+
 def run_validate(data: dict[str, Any] | str, tmp_path: Path) -> list[str]:
     """Write data (dict as JSON, which is YAML) and return the finding codes."""
     from validate_atlas import validate

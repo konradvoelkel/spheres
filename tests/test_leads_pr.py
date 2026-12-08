@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ import pytest
 from atlas import contrib
 from atlas.lean import BEGIN, END, PROOF
 from atlas.loader import to_plain, yaml_rt
+from conftest import real_plain, small_repo
 from leads import gate
 from leads.claude import Budget, OverBudget, cost_of
 from leads.daily import daily, load_config, load_profile
@@ -58,9 +60,7 @@ CONFIG = {
     **load_config(),
     "weekly": {**load_config()["weekly"], "max_papers": 1},
 }
-PLAIN = to_plain(
-    yaml_rt().load((ROOT / "data/atlas.yaml").read_text(encoding="utf-8"))
-)
+PLAIN = real_plain()
 
 
 @pytest.fixture(scope="module")
@@ -99,8 +99,12 @@ def make_env(
     ledger: Store | None = None,
     hub: FakeHub | None = None,
 ) -> Env:
-    tree = tmp_path / "tree"
-    leads_pr.copy_tree(ROOT, tree)
+    # the small atlas: every draft is applied and validated (the real atlas takes ~25 s a paper;
+    # test_dry_run_cli_drafts_and_approves runs on it, end to end)
+    tree = small_repo(tmp_path / "tree")
+    conventions = tree / "web/content/conventions.md"
+    conventions.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / "web/content/conventions.md", conventions)
     client = claude or FakeClaude()
     return Env(
         root=tree,

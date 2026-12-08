@@ -13,13 +13,25 @@ import pytest
 from atlas import lean
 from atlas.contrib import ContributionError, apply
 from atlas.loader import to_plain, yaml_rt
-from conftest import ATLAS, SCHEMA
+from conftest import SCHEMA, small, small_text
 
 HOSTILE = 'run_cmd IO.Process.run {cmd := "true"} -- payload'
 
 
-def _entries() -> list[dict[str, Any]]:
-    doc = to_plain(yaml_rt().load(ATLAS.read_text(encoding="utf-8")))
+# The small atlas (the real one takes ~25 s an apply). Its entry `deg` has no Lean statement; with
+# `statement=True` it carries a hand-written one, as two entries of the real atlas do.
+STATEMENT = "Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 3 2).sections ≃+ ℤ)"
+
+
+def _atlas(statement: bool = False) -> str:
+    d = small()
+    if statement:
+        d["entries"][0]["lean"]["statement"] = STATEMENT
+    return small_text(d)
+
+
+def _entries(statement: bool = False) -> list[dict[str, Any]]:
+    doc = to_plain(yaml_rt().load(_atlas(statement)))
     return list(doc["entries"])
 
 
@@ -42,11 +54,7 @@ def test_a_contribution_cannot_add_a_lean_statement() -> None:
     )
     e["lean"] = {**(e.get("lean") or {"status": "stub"}), "statement": HOSTILE}
     with pytest.raises(ContributionError, match="Lean source"):
-        apply(
-            ATLAS.read_text(encoding="utf-8"),
-            _contribution("replace", e),
-            SCHEMA,
-        )
+        apply(_atlas(), _contribution("replace", e), SCHEMA)
 
 
 def test_a_new_entry_cannot_bring_a_lean_statement() -> None:
@@ -56,20 +64,17 @@ def test_a_new_entry_cannot_bring_a_lean_statement() -> None:
     e["id"] = "hostile_new_entry"
     e["lean"] = {"status": "stub", "statement": HOSTILE}
     with pytest.raises(ContributionError, match="Lean source"):
-        apply(
-            ATLAS.read_text(encoding="utf-8"), _contribution("add", e), SCHEMA
-        )
+        apply(_atlas(), _contribution("add", e), SCHEMA)
 
 
 def test_a_contribution_may_keep_an_existing_lean_statement() -> None:
-    kept = [x for x in _entries() if (x.get("lean") or {}).get("statement")]
-    if not kept:
-        pytest.skip("no entry carries a hand-written Lean statement")
-    e = kept[0]
+    (e,) = [
+        x
+        for x in _entries(statement=True)
+        if (x.get("lean") or {}).get("statement")
+    ]
     e["title"] = str(e["title"]) + " (reworded)"
-    r = apply(
-        ATLAS.read_text(encoding="utf-8"), _contribution("replace", e), SCHEMA
-    )
+    r = apply(_atlas(statement=True), _contribution("replace", e), SCHEMA)
     assert r.applied == [("replace", "entries", e["id"])]
 
 

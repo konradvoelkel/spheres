@@ -55,6 +55,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
+# The atlas that `check` validates proposals against and `vocab`/`cell` read (the tests use a small one).
+ATLAS_FILE = ROOT / "data" / "atlas.yaml"
 LIT = Path(os.environ.get("LIT_DIR") or ROOT / "research" / "literature")
 UA = "atlas-of-spheres-literature/0.1 (+https://spheres.konradvoelkel.com)"
 ARXIV_API = "https://export.arxiv.org/api/query"
@@ -1059,7 +1061,7 @@ def cmd_page(c: Campaign, args: argparse.Namespace) -> int:
 def load_atlas() -> Any:
     from atlas.loader import load_rt
 
-    return load_rt(ROOT / "data" / "atlas.yaml")
+    return load_rt(ATLAS_FILE)
 
 
 def cmd_vocab(c: Campaign, args: argparse.Namespace) -> int:
@@ -1404,7 +1406,7 @@ def cmd_check(c: Campaign, args: argparse.Namespace) -> int:
         y.dump(contribution, buf)
         try:
             res = apply(
-                (ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"),
+                ATLAS_FILE.read_text(encoding="utf-8"),
                 buf.getvalue(),
                 ROOT / "schema" / "atlas.schema.json",
             )

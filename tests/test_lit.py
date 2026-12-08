@@ -18,6 +18,7 @@ from typing import Any, Literal
 
 import lit
 import pytest
+from conftest import small_repo
 
 ATOM = b"""<?xml version='1.0' encoding='UTF-8'?>
 <feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
@@ -79,7 +80,11 @@ ENTRY: dict[str, Any] = {
 
 
 @pytest.fixture
-def camp(tmp_path: Path) -> lit.Campaign:
+def camp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> lit.Campaign:
+    # proposals are validated against the small atlas (the real one takes ~25 s a check)
+    monkeypatch.setattr(
+        lit, "ATLAS_FILE", small_repo(tmp_path / "repo") / "data" / "atlas.yaml"
+    )
     d = tmp_path / "lit"
     d.mkdir()
     (d / "seeds.yaml").write_text(SEEDS, encoding="utf-8")

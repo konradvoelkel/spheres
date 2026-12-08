@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from conftest import small_repo
 
 from service import drafting, web
 from service import mod as modmod
@@ -439,7 +440,8 @@ def test_a_draft_that_fails_midway_keeps_its_reservation(store: Store) -> None:
 def moderation(
     tmp_path: Path, store: Store
 ) -> Iterator[tuple[str, Store, modmod.Mod]]:
-    m = modmod.Mod(store, ROOT, b"k" * 32, FakeClient)
+    # the small atlas: an accepted contribution is validated against it (the real one takes ~25 s)
+    m = modmod.Mod(store, small_repo(tmp_path / "small"), b"k" * 32, FakeClient)
     srv, base = serve(modmod.make_handler(m))
     yield base, store, m
     srv.shutdown()
@@ -450,7 +452,7 @@ def test_mod_accept_needs_valid_yaml_and_tokens(
 ) -> None:
     base, store, m = moderation
     sid = store.add_submission(
-        {"reference": "R", "description": "D", "item": "pi_1_0_of_s_2_1"}
+        {"reference": "R", "description": "D", "item": "deg"}
     )
     st, page = req(f"{base}/mod/s/{sid}")
     assert (
@@ -563,24 +565,28 @@ def git(cwd: Path, *a: str) -> str:
     ).stdout
 
 
-@pytest.fixture
-def repos(tmp_path: Path) -> tuple[Path, Path]:
+def make_repos(tmp_path: Path, real: bool) -> tuple[Path, Path]:
+    """origin (bare) and a clone of it, seeded with the small atlas or with the real one."""
     origin = tmp_path / "origin.git"
     subprocess.run(
         ["git", "init", "--bare", "-q", "-b", "main", str(origin)], check=True
     )
     seed = tmp_path / "seed"
-    (seed / "data").mkdir(parents=True)
-    (seed / "schema").mkdir()
-    shutil.copy(ROOT / "data/atlas.yaml", seed / "data/atlas.yaml")
-    shutil.copy(
-        ROOT / "schema/atlas.schema.json", seed / "schema/atlas.schema.json"
-    )
-    shutil.copytree(
-        ROOT / "lean",
-        seed / "lean",
-        ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
-    )
+    if real:
+        (seed / "data").mkdir(parents=True)
+        (seed / "schema").mkdir()
+        shutil.copy(ROOT / "data/atlas.yaml", seed / "data/atlas.yaml")
+        shutil.copy(
+            ROOT / "schema/atlas.schema.json",
+            seed / "schema/atlas.schema.json",
+        )
+        shutil.copytree(
+            ROOT / "lean",
+            seed / "lean",
+            ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
+        )
+    else:
+        small_repo(seed)
     git(seed.parent, "init", "-q", "-b", "main", str(seed))
     git(seed, "add", ".")
     git(
@@ -600,10 +606,16 @@ def repos(tmp_path: Path) -> tuple[Path, Path]:
     return origin, clone
 
 
+@pytest.fixture
+def repos(tmp_path: Path) -> tuple[Path, Path]:
+    return make_repos(tmp_path, real=False)
+
+
 def test_publisher_commits_pushes_and_builds(
-    store: Store, repos: tuple[Path, Path], tmp_path: Path
+    store: Store, tmp_path: Path
 ) -> None:
-    origin, clone = repos
+    """End to end on the real atlas and its Lean tree (the other publisher tests use the small one)."""
+    origin, clone = make_repos(tmp_path, real=True)
     sid = store.add_submission({"reference": "R", "description": "D"})
     store.decide(sid, "accepted", None, CONTRIB)
     built = tmp_path / "built"
