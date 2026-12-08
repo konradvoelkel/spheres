@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey } from "../lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey, primePowers, combinedBound, absorbed } from "../lib/groups.mjs";
 
 const two = { kind: "completion", at: 2 };
 const three = { kind: "completion", at: 3 };
@@ -78,4 +78,46 @@ test("fitList: whole items only, an ellipsis when cut, never longer than max", (
   assert.ok(cut.length <= 28);
   assert.equal(fitList("G: ", items, ".", 5), "G: .");
   assert.equal(fitList("G: ", [], " none.", 50), "G:  none.");
+});
+
+/** A bundle cell of open values with bounds: cands [origin_id, via, bounds, extra], all shown on "integral" in that order. */
+function openCell(cands) {
+  return {
+    cands: cands.map(([origin_id, via, bounds, extra]) => ({ origin: via ? "rule_iso" : "family", origin_id, via, bounds, status: "open_unknown",
+      plain: "?", latex: "?", localization: null, group_kind: "abelian", ...extra })),
+    view: { sections: { integral: { c: 0, others: cands.slice(1).map((_, i) => ({ c: i + 1 })) } } },
+  };
+}
+
+test("prime powers of an order", () => {
+  assert.deepEqual(primePowers(1365), [3, 5, 7, 13]);
+  assert.deepEqual(primePowers(72), [8, 9]);
+  assert.deepEqual(primePowers(7), [7]);
+});
+
+test("Toda's bounds at single primes combine to one group (audit B2: π₂₆(S²) contains ℤ/1365)", () => {
+  const c = openCell([["imw", null, { nonzero: true, note: "nonzero (IMW)" }],
+    ["hopf", "toda_p3", { contains: ["\\mathbb{Z}/3"] }], ["hopf", "toda_p5", { contains: ["\\mathbb{Z}/5"] }],
+    ["hopf", "toda_p7", { contains: ["\\mathbb{Z}/7"] }], ["hopf", "toda_p13", { contains: ["\\mathbb{Z}/13"] }]]);
+  const cb = combinedBound(c, "integral");
+  assert.equal(cb.latex, "\\mathbb{Z}/1365");
+  assert.equal(cb.parts, "\\mathbb{Z}/3\\oplus\\mathbb{Z}/5\\oplus\\mathbb{Z}/7\\oplus\\mathbb{Z}/13");
+  assert.deepEqual(cb.by, ["toda_p3", "toda_p5", "toda_p7", "toda_p13"]);
+  // the shown value keeps its nonzero and its note; a cyclic bound of its own is taken over, with its note
+  assert.deepEqual(absorbed({ nonzero: true, note: "nonzero (IMW)" }, cb), { nonzero: true, note: "nonzero (IMW)", contains: [] });
+  assert.equal(absorbed({ contains: ["\\mathbb{Z}/3"], note: "the case p = 3" }, cb).note, undefined);
+  assert.deepEqual(absorbed({ contains: ["\\KM_2/24", "\\mathbb{Z}/3"] }, cb).contains, ["\\KM_2/24"]);
+  assert.equal(absorbed({ contains: ["x"] }, null).contains[0], "x");
+});
+
+test("no combined bound where nothing combines, the value is known, or the group is not abelian", () => {
+  const z3 = (id) => [id, null, { contains: ["\\mathbb{Z}/3"] }];
+  assert.equal(combinedBound(openCell([z3("a"), z3("b")]), "integral"), null);                                     // ℤ/3 twice
+  assert.equal(combinedBound(openCell([z3("a"), ["b", null, { contains: ["\\mathbb{Z}/15"] }]]), "integral"), null); // ℤ/15 has it all
+  assert.equal(combinedBound(openCell([z3("a")]), "integral"), null);
+  const known = openCell([z3("a"), ["b", null, { contains: ["\\mathbb{Z}/5"] }]]);
+  known.cands[0] = { ...known.cands[0], status: "proved", plain: "Z/15", latex: "\\mathbb{Z}/15" };
+  assert.equal(combinedBound(known, "integral"), null);
+  // a value of a group not known to be abelian is left out: ℤ/3 alone remains
+  assert.equal(combinedBound(openCell([z3("a"), ["b", null, { contains: ["\\mathbb{Z}/5"] }, { group_kind: "group" }]]), "integral"), null);
 });

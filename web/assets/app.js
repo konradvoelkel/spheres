@@ -618,7 +618,7 @@ function initGrid(D, P) {
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);
-      if (v.bd) row("Known", boundsText(v.bd), true);
+      if (v.bd || v.cb) row("Known", boundsText(v.bd || [[], [], null, 0], v.cb), true);
     } else if (filled) {
       row("Value", `nothing recorded on this base (${D.baseLabels[st.base]})`);
       const x = filled.x;
@@ -720,8 +720,11 @@ function initGrid(D, P) {
   /** Every value known on the cell and base, best first: value, localization, status, verification, source. Ranking only
    *  decides the order (SPEC §13.11); the first is the one the grid shows. */
   /** "nonzero; contains ℤ/24; surjects onto ℤ/2 — note" (HTML) for a value's bounds [contains, surjects onto, note, nonzero]. */
-  function boundsText([cs, ss, note, nz]) {
-    return boundsLine(!!nz, [...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)], note);
+  // cb (audit B2): [ℤ/N, its summands by prime, the items] where the open values' bounds at single primes combine
+  // (build.mjs, combinedBound); each bound with its source stays listed under "All values here".
+  function boundsText([cs, ss, note, nz], cb = null) {
+    const comb = cb ? [`contains ${D.html[cb[0]]} = ${D.html[cb[1]]} <span class="legend">(the bounds of ${cb[2].length} results under “All values here” together)</span>`] : [];
+    return boundsLine(!!nz, [...comb, ...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)], note);
   }
 
   function allValues(v) {

@@ -64,6 +64,12 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   gets the bare word in front of it (`boundsLine`, shared by the pages and the drawer), and the bound notes of
   `imw_s2_s3_nonvanishing` and `imw_s2_s3_contains_z3` drop the proof detail and the pointer to another family (the
   families' statements keep both). No value changes.
+- Toda's bounds at single primes (B2): where several open values of a classical cell each contain a cyclic group (Toda
+  1960's $\alpha$ families, one per prime), the sphere and stem pages and the drawer's "Known" show them as one group,
+  e.g. $\pi_{26}(S^2)$ contains $\mathbb{Z}/1365=\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13$ (an
+  abelian group with elements of orders $a$, $b$ has one of order $\operatorname{lcm}(a,b)$). 326 cells. The data stay per
+  prime; each bound with its source stays under "All values here" and in the page's Sources (`combinedBound`,
+  `web/lib/groups.mjs`).
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

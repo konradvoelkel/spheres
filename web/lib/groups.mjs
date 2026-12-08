@@ -81,3 +81,59 @@ export function fitList(head, items, tail, max = 160) {
   }
   return s + (n < items.length && n ? ", …" : "") + tail;
 }
+
+export const CYCLIC = /^\s*\\mathbb\{Z\}\/(\d+)\s*$/;
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** 1365 -> [3, 5, 7, 13]; 72 -> [8, 9]: the prime powers of n, in increasing order of the prime. */
+export function primePowers(n) {
+  const out = [];
+  for (let p = 2; n > 1; p++) {
+    if (p * p > n) { out.push(n); break; }
+    let q = 1;
+    while (n % p === 0) { n /= p; q *= p; }
+    if (q > 1) out.push(q);
+  }
+  return out;
+}
+/**
+ * Where several results each bound an open group from below by a cyclic group at one prime (Toda's α families: ℤ/3, ℤ/5,
+ * ℤ/7, ℤ/13 in π₂₆(S²)), the bound they give together (audit B2, 2026-12-08). An abelian group with elements of orders
+ * a and b has one of order lcm(a, b), so it contains ℤ/N, N the lcm of the orders; ℤ/N ≅ ⊕ ℤ/q over the prime powers q
+ * of N. Only the open values ("?") without a localization or a hypothesis on the base and level, of abelian groups, and only when the
+ * shown value is one of them. Returns null unless two or more bounds combine to a group larger than each;
+ * else { latex: "\mathbb{Z}/N", parts: "\mathbb{Z}/q₁\oplus…", by: [the items, as each value names its origin] }.
+ */
+export function combinedBound(cell, base, level = "sections") {
+  const s = cell.view?.[level]?.[base];
+  if (!s) return null;
+  // a value that needs a hypothesis on the base (char ≠ 2, …) is left out: the bound would hold only under it
+  const open = (c) => c && !c.localization && c.status === "open_unknown" && String(c.plain).trim() === "?" && c.group_kind === "abelian" &&
+    !(c.hypotheses || []).length;
+  if (!open(cell.cands[s.c])) return null;
+  const orders = [];
+  const by = [];
+  for (const x of [s, ...(s.others || [])]) {
+    const c = cell.cands[x.c];
+    if (!open(c)) continue;
+    for (const g of c.bounds?.contains || []) {
+      const m = CYCLIC.exec(g);
+      if (!m || +m[1] < 2) continue;
+      orders.push(+m[1]);
+      const id = c.via || c.origin_id;
+      if (!by.includes(id)) by.push(id);
+    }
+  }
+  if (orders.length < 2) return null;
+  const n = orders.reduce((a, b) => (a / gcd(a, b)) * b);
+  if (n === Math.max(...orders)) return null;
+  return { latex: `\\mathbb{Z}/${n}`, parts: primePowers(n).map((q) => `\\mathbb{Z}/${q}`).join("\\oplus"), by };
+}
+
+/** A value's own bounds with what a combined bound (combinedBound) took over left out: its cyclic "contains", and its note
+ *  when nothing else of it is left (the note of a ℤ/3 bound does not describe ℤ/1365). */
+export function absorbed(bounds, cb) {
+  if (!cb || !bounds) return bounds;
+  const contains = (bounds.contains || []).filter((g) => !CYCLIC.test(g));
+  const rest = bounds.nonzero || contains.length || bounds.surjects_onto?.length;
+  return { ...bounds, contains, ...(rest ? {} : { note: undefined }) };
+}

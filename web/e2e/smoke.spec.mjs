@@ -301,6 +301,30 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
 });
 
 // SEO audit 2026-12-07 (second pass), fix 3: a grid cell's value once in the page's text, its plain form in the link's name.
+test("bounds: one statement per row, and Toda's bounds at single primes as one group (audits A2, B2)", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.goto("/classical-unstable/s/2/");
+  const row = page.locator("tr#pi-26");
+  await expect(row).toContainText("unknown; nonzero (Ivanov–Mikhailov–Wu, Theorem 1); contains");
+  await expect(row).toContainText(/contains Z\/1365 = Z\/3\s*⊕\s*Z\/5\s*⊕\s*Z\/7\s*⊕\s*Z\/13 \(the bounds of 4 results together, see Sources\)/);
+  await expect(page.locator("tr#pi-28")).not.toContainText("nonzero — nonzero");
+  await expect(page.locator("tr#pi-28")).not.toContainText("mod 8");
+  // each prime's result is listed under Sources
+  for (const p of [3, 5, 7, 13]) await expect(page.locator(`#src-toda_1960_alpha_p${p}`)).toHaveCount(1);
+  // the drawer: the combined bound under "Known", the bounds one by one, each with its source, under "All values here"
+  await page.goto("/classical-unstable/#cell=2_26");
+  const d = page.locator("#drawer");
+  await expect(d).toBeVisible();
+  const dd = (t) => d.locator("dt", { hasText: new RegExp(`^${t}$`) }).locator("xpath=following-sibling::dd[1]");
+  await expect(dd("Known")).toContainText(/nonzero \(Ivanov–Mikhailov–Wu, Theorem 1\); contains Z\/1365 = Z\/3\s*⊕/);
+  await expect(dd("All values here").locator("li", { hasText: /^contains Z\/13 — / })).toHaveCount(1);
+  // π_n(S^n) = Z on a sphere above S^8 comes from the classical degree theorem, not from Morel via a map (audit A1)
+  await page.goto("/classical-unstable/s/10/");
+  await expect(page.locator("tr#pi-10")).toContainText("Hatcher 2002, Corollary 4.25");
+  await expect(page.locator("tr#pi-10")).not.toContainText("carried along");
+  expect(w.errors).toEqual([]);
+});
+
 test("static grids: every cell names its value in aria-label and has no hidden second copy", async ({ request }) => {
   for (const p of ["/", "/classical-unstable/", "/classical-stable/", "/motivic-stable/", "/c2-stable/", "/motivic-unstable/s/2-1/"]) {
     const html = await (await request.get(p)).text();

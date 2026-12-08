@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords } from "./lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1056,6 +1056,9 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
         const cand = c.cands[s.c];
         used.add(cand.origin_id);
         if (cand.via && allItems[cand.via]) used.add(cand.via);
+        // the cyclic bounds of the open values here, one prime each, as one group (audit B2): ℤ/1365 = ℤ/3 ⊕ … ⊕ ℤ/13
+        const cb = combinedBound(c, base, level);
+        for (const id of cb?.by || []) if (allItems[id]) used.add(id);
         v[`${level}|${base}`] = { h: h(s.latex, `cell of ${a.id}`), pl: shownPlain(s), st: s.status, vf: s.verification, o: cand.origin,
           i: cand.origin_id, via: cand.via, d: s.derived, note: cand.note, ...leanOf(a, c, cand),
           ...(cand.citations ? { ct: citeInline(cand.citations, cand.origin_id) } : {}),
@@ -1065,9 +1068,11 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
           ...(s.fg ? { fg: s.fg } : {}),
           // what is known of an open value (SPEC §2.3.1): [contains, surjects onto] as formula indices, the note as HTML,
           // and 1 for `nonzero`
-          ...(cand.bounds ? { bd: [(cand.bounds.contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
-            (cand.bounds.surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
-            cand.bounds.note ? inline(cand.bounds.note, cand.origin_id) : null, cand.bounds.nonzero ? 1 : 0] } : {}),
+          ...(cand.bounds ? (({ contains, surjects_onto, note, nonzero }) => ({ bd: [(contains || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            (surjects_onto || []).map((x) => h(x, `bounds of ${cand.origin_id}`)),
+            note ? inline(note, cand.origin_id) : null, nonzero ? 1 : 0] }))(absorbed(cand.bounds, cb)) : {}),
+          // [ℤ/N, its summands by prime, the items whose bounds it combines]; the bounds one by one stay under "All values here"
+          ...(cb ? { cb: [h(cb.latex, "combined bound"), h(cb.parts, "combined bound"), cb.by] } : {}),
           tp: cand.techniques.filter((t) => t.role === "primary").map((t) => t.id),
           tc: cand.techniques.filter((t) => t.role !== "primary").map((t) => t.id),
           // every other value known on this cell and base, best first (SPEC §13.11: no value is dropped)
@@ -1331,9 +1336,9 @@ function valueBlock(it, rendered, inAnswer = false) {
   return out;
 }
 /** "contains ℤ/24; surjects onto ℤ/2 — note" for a value's bounds; a family's templates are shown as written. */
-function boundsHtml(b, where, template = false) {
+function boundsHtml(b, where, template = false, extra = []) {
   const f = (x) => (template ? `<code>${esc(x)}</code>` : tex(x, false, where));
-  return boundsLine(!!b.nonzero, [...(b.contains || []).map((x) => `contains ${f(x)}`),
+  return boundsLine(!!b.nonzero, [...extra, ...(b.contains || []).map((x) => `contains ${f(x)}`),
     ...(b.surjects_onto || []).map((x) => `surjects onto ${f(x)}`)],
     b.note ? (template ? esc(b.note) : inline(b.note, where)) : null, b.note);
 }
@@ -1894,13 +1899,20 @@ function valueSource(cand, used) {
   const via = cand.origin === "transport" && id !== cand.origin_id ? ` <span class="legend">(carried along ${itemLink(cand.origin_id)})</span>` : "";
   return `<a href="#src-${esc(id)}">${text || "no citation"}</a>${via}`;
 }
-/** The value as HTML: open values say "unknown" and what is known; a localized one says which localization it is. */
-function groupValueHtml(v, where) {
+/** "contains ℤ/1365 = ℤ/3 ⊕ ℤ/5 ⊕ ℤ/7 ⊕ ℤ/13 (the bounds of 4 results together)" (audit B2); the results are in Sources. */
+const combinedHtml = (cb, where, listed) => `contains ${tex(cb.latex, false, where)} = ${tex(cb.parts, false, where)} ` +
+  `<span class="legend">(the bounds of ${cb.by.length} results together${listed ? ", see Sources" : ""})</span>`;
+/** The value as HTML: open values say "unknown" and what is known; a localized one says which localization it is. c, used:
+ *  the cell, to combine the bounds of its open values (combinedBound), and the page's Sources, to list their results. */
+function groupValueHtml(v, where, c = null, used = null) {
   const { x, cand } = v;
   const unknown = x.status === "open_unknown" && x.plain.trim() === "?";
   let h = unknown ? "unknown" : tex(x.latex, false, where);
-  const b = cand.bounds;
-  if (b && (b.nonzero || b.contains?.length || b.surjects_onto?.length)) h += `; ${boundsHtml(b, cand.origin_id)}`;
+  const cb = c && v.key === "Z" ? combinedBound(c, v.base) : null;
+  if (cb && used) for (const id of cb.by) if (allItems[id]) used.add(id);
+  const b = absorbed(cand.bounds, cb) || {};
+  const extra = cb ? [combinedHtml(cb, where, !!used)] : [];
+  if (b.nonzero || b.contains?.length || b.surjects_onto?.length || extra.length) h += `; ${boundsHtml(b, cand.origin_id, false, extra)}`;
   const lm = locMark(v.loc);
   if (lm) h = `<span class="legend" title="${esc(lm.w)}">${lm.k === "completion" ? `${lm.at}-complete (${lm.m})` : lm.k === "rationalization" ? "rationally (⊗ ℚ)" : "characteristic inverted"}:</span> ${h}`;
   return h;
@@ -1917,7 +1929,7 @@ function groupStatusHtml(a, c, v) {
 function groupRows(a, c, vals, lead, used, rowId) {
   const where = `group page ${a.id}`;
   if (!vals.length) return `<tr id="${rowId}">${lead(1)}<td>nothing catalogued yet</td><td></td><td></td></tr>`;
-  return vals.map((v, j) => `<tr${j ? "" : ` id="${rowId}"`}>${j ? "" : lead(vals.length)}<td>${groupValueHtml(v, where)}</td><td>${groupStatusHtml(a, c, v)}</td><td>${valueSource(v.cand, used)}</td></tr>`).join("");
+  return vals.map((v, j) => `<tr${j ? "" : ` id="${rowId}"`}>${j ? "" : lead(vals.length)}<td>${groupValueHtml(v, where, c, used)}</td><td>${groupStatusHtml(a, c, v)}</td><td>${valueSource(v.cand, used)}</td></tr>`).join("");
 }
 /** The Sources list: every item a value on the page comes from, with all its citations and their locators. */
 function groupSources(used) {
@@ -2007,7 +2019,7 @@ for (const [k, c] of STEM_CELLS) {
   const unstable = GU ? SPHERE_NS.filter((n) => n <= k + 2).map((n) => [n, (SPHERE_CELLS.get(n) || []).find((x) => x.source.i - n === k)]).filter(([, x]) => x) : [];
   const uRows = unstable.map(([n, x]) => {
     const v = cellValues(x, GU.bases, BASE_LOC)[0];
-    return `<tr><th scope="row">${n}</th><td><a href="${sphereUrl(n)}#pi-${n + k}">π<sub>${n + k}</sub>(S<sup>${n}</sup>)</a></td><td>${v ? groupValueHtml(v, `group page ${GU.id}`) : "nothing catalogued yet"}</td>` +
+    return `<tr><th scope="row">${n}</th><td><a href="${sphereUrl(n)}#pi-${n + k}">π<sub>${n + k}</sub>(S<sup>${n}</sup>)</a></td><td>${v ? groupValueHtml(v, `group page ${GU.id}`, x) : "nothing catalogued yet"}</td>` +
       `<td>${v ? groupStatusHtml(GU, x, v) : ""}</td></tr>`;
   }).join("");
   const freud = mapRules.freudenthal_iso;
