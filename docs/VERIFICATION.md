@@ -3914,3 +3914,14 @@ have to decide; if unclear, make it go to didn't understand").
   2026-12-07 (commit 28bd50d; log above: Bachmann–Østvær 2022, Levine 2013, Wilson–Østvær 2017, Bachmann–Hopkins 2020),
   each a statement read in an arXiv paper that cites the textbook (Lam, Scharlau); nothing dropped | TODO item D19,
   already done
+- 2026-12-08 | arXiv search (export.arxiv.org API, abstracts; queries: Freudenthal AND motivic; Brouwer AND degree AND
+  motivic; Hurewicz AND "strongly A1-invariant"; "punctured affine" AND integers; Dedekind AND "motivic homotopy";
+  "A1-connectivity"; "motivic spheres" AND integers) and the cached texts of Asok–Wickelgren–Williams 2017 (arXiv
+  1507.05152v2), Asok–Bachmann–Elmanto–Hopkins 2025 (2501.15651v1, Corollary 6.8 and its proof, p. 23, text) and
+  Bachmann 2020 (2003.12021v3, §1.1, text) | — | nothing settles π_1(S¹ ∧ G_m^{∧i}), i ≥ 3, or the unstable degree
+  [A²∖0, A²∖0] over Spec Z: AWW say nothing on the former; ABEH use π_1(BS¹ ∧ G_m^{∧i}) ≃ K^MW_i (the simplicial S²
+  case, Morel's Corollary 6.43); Bachmann's degree-zero Freudenthal theorem and ABH's P¹-stabilization are over
+  fields; Röndigs 2026 (2610.03069, already in the atlas) is stable; Burghardt 2026 (2610.11802, A¹-invariance of the
+  sphere after inverting primes) and Maity 2026 (2606.22887, birational Freudenthal) do not touch these cells.
+  Schmidt–Strunk 2018 was read on 2026-12-07 (above) | TODO item D14: verification notes of pi1_s1_gm_open and
+  spec_z_pi_3_2_of_s_3_2 record the search; both stay open

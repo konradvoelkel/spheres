@@ -41,6 +41,8 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 - $W(\mathbb{F}_q)$ (item D15): a note gives both cases, $\mathbb{Z}/4$ for $q\equiv3$ and $\mathbb{Z}/2[\epsilon]/\epsilon^2$
   for $q\equiv1\bmod4$ (Kelly, arXiv 1608.02913, Example 35); the sheaf stays unevaluated over $\mathbb{F}_q$, since the
   base does not fix $q\bmod4$.
+- Follow-up literature for $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$, and the unstable degree over $\operatorname{Spec}\mathbb{Z}$
+  (item D14): searched on arXiv, nothing settles either; both stay open, with the search in their notes.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

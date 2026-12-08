@@ -5920,6 +5920,10 @@ families:
       note: >-
         Morel's Remark 5.42 read on the rendered ms p. 196, Wendt–Wittich Remark 4.1 on the rendered p. 11 of arXiv
         2607.17716v1. Status as of both; follow-up literature searched on arXiv on 2026-12-04, nothing for $i>2$ found.
+        Searched again on 2026-12-08 (TODO item D14; queries in docs/VERIFICATION.md): Asok–Wickelgren–Williams 2017
+        (arXiv 1507.05152v2, the cached text) states nothing on $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$;
+        Asok–Bachmann–Elmanto–Hopkins 2025 use only the simplicial $S^2$ case ($\pi_1(BS^1\wedge\mathbb{G}_m^{\wedge i})$,
+        Corollary 6.8); no later paper found.
     added: '2026-12-04'
   - id: abh_first_stem_punctured
     atlas: motivic_unstable
@@ -14673,7 +14677,13 @@ entries:
       - {ref: Morel2012, locator: 'Introduction, Remark 19'}
       - {ref: Rondigs2026Integers, locator: 'Theorem 5.2 (v2, p. 18)', note: 'the stable π_{0,0} over Z; read for motivic_stable_pi_0_0_spec_z'}
       - {ref: BouisKundu2025, locator: 'Theorem 3.9 (v2, p. 5)', note: shifted unstable connectivity}
-    verification: {level: unverified, note: 'open in the sources read; a Freudenthal theorem over Z not searched for systematically'}
+    verification:
+      level: unverified
+      note: >-
+        Open in the sources read. A Freudenthal-type theorem over $\mathbb{Z}$ searched for on arXiv on 2026-12-08 (TODO
+        item D14; queries in docs/VERIFICATION.md): Bachmann's degree-zero $\mathbb{G}_m$-Freudenthal theorem (arXiv
+        2003.12021) is over fields, Asok–Bachmann–Hopkins's $\mathbb{P}^1$-stabilization (2306.04631) over fields, Röndigs's
+        stable $\pi_{0,0}$ over $\mathbb{Z}$ (2610.03069) stable only; none reaches this unstable group.
     lean: {status: none}
     added: 2026-12-04
   - id: pi_3_2_of_s_3_2_sections
