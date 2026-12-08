@@ -27,6 +27,8 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   integrally". Hornbostel's Lemma 2.10 states the integral isomorphism, but its proof uses the arithmetic square at the
   prime 2 only; the entry now bounds the integral group by its 2-primary part $(\mathbb{Z}/2)^3$ and leaves the odd
   part open.
+- $\pi_{16,9}$ over $\mathbb{C}$, 2-completed (`andrews_eta_4_c`, audit point B1): bounded nonzero by Andrews' class
+  $\eta_4$ (Definition 3.2), which the family `andrews_w1_periodic_eta2_eta4_c` named without entering the cell.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

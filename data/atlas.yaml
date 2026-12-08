@@ -10103,7 +10103,7 @@ families:
       $w_1^4\colon\Sigma^{20,12}\mathbb{1}/\eta\to\mathbb{1}/\eta$ and with its iterates the class $P^n(\eta^2\eta_4)$ in
       $\pi_{18+20n,11+12n}$; it is nonzero for every $n\geq0$ (Theorem 3.12), so these groups of the 2-completed
       sphere are nonzero. The groups themselves are not determined there. The family starts at $n=0$: for $n=0$ the class is $\eta^2\eta_4$ (Proposition 3.3). So $\eta_4\in\pi_{16,9}$, which Andrews defines as the unique
-      class detected by $\beta_{4/3}$ (Definition 3.2), is nonzero too; the atlas does not enter that cell separately.
+      class detected by $\beta_{4/3}$ (Definition 3.2), is nonzero too (entry `andrews_eta_4_c`).
     techniques:
       - {id: adams_novikov_spectral_sequence, role: primary}
     citations:
@@ -15836,6 +15836,48 @@ entries:
       kind: completion
       at: 2
       note: 'completed at 2 and $\eta$, which over $\mathbb{C}$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'
+  - id: andrews_eta_4_c
+    atlas: motivic_stable
+    title: '$\pi_{16,9}$ over $\mathbb{C}$ is nonzero ($\eta_4$), 2-completed'
+    source: {s: 16, w: 9}
+    base: {id: C}
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: open_unknown
+    value:
+      latex: '?'
+      plain: '?'
+      bounds: {nonzero: true, note: 'nonzero: contains $\eta_4$, detected by $\beta_{4/3}$ in the motivic Adams–Novikov spectral sequence (Andrews, Definition 3.2); $\eta^2\eta_4\neq0$ (Theorem 3.12 at $n=0$); 2-completed'}
+    statement: >-
+      **2-completed.** Over $\mathbb{C}$, at the prime $2$, Andrews defines $\eta_4\in\pi_{16,9}$ as the unique homotopy
+      class detected by $\beta_{4/3}\in H^{2,18,9}(BP_*BP)$ in the motivic Adams–Novikov spectral sequence, the motivic
+      analogue of Mahowald's $\eta_4$ (Definition 3.2). It is nonzero: it is detected by a class of the
+      $E_\infty$-page, and also $\eta^2\eta_4$, the case $n=0$ of the family `andrews_w1_periodic_eta2_eta4_c`, is
+      nonzero (Proposition 3.3, Theorem 3.12). So the group $\pi_{16,9}$ of the 2-completed sphere is nonzero; the
+      group itself is not determined there.
+    sketch: >-
+      If $\eta_4$ were $0$, so would be $\eta^2\eta_4$, which Theorem 3.12 makes nonzero for $n=0$; by Proposition 3.3
+      and Definition 3.11, $P^0(\eta^2\eta_4)=(\Phi_1)_*(i)$ is the composite that Proposition 3.3 identifies with
+      $\eta^2\eta_4$ (the atlas's step, as in the family).
+    techniques:
+      - {id: adams_novikov_spectral_sequence, role: primary}
+    citations:
+      - {ref: Andrews2018, locator: 'Definition 3.2 (preprint of 18 Oct 2014, p. 5)', note: 'β_{4/3} ∈ H^{2,18,9}(BP_*BP) detects a unique homotopy class, η_4 ∈ π_{16,9}(S^{0,0})'}
+      - {ref: Andrews2018, locator: 'Proposition 3.3 (p. 7); Definition 3.11 and Theorem 3.12 (p. 8)', note: 'η²η_4 is the composite through w_1^4; P^n(η²η_4) = (Φ_{n+1})_*(i), nontrivial for n ≥ 0'}
+      - {ref: Andrews2018, locator: '§2 (pp. 3–4); Definition 3.1 (p. 5)', note: 'ground field C, prime 2, the motivic Adams–Novikov spectral sequence converges to π_{t−s,w} of the 2-completion; η ∈ π_{1,1}, ν ∈ π_{3,2}, σ ∈ π_{7,4}'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Definition 3.2 (p. 5), Proposition 3.3 (p. 7), Definition 3.11 and Theorem 3.12 (p. 8) read on the page images
+        at 110 dpi of the 2014 preprint (the literature cache's `pdf/local-4ddb7b95bb165d55.pdf`); §2 as read for the
+        family on 2026-12-07. That $\eta_4\neq0$ follows from $\eta^2\eta_4\neq0$ is the atlas's step; "detects" alone
+        says the same. The published version (Proc. AMS 2018) was not read.
+    lean: {status: none}
+    added: '2026-12-08'
+    localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
   - id: wo_pi_19_0_fq_1mod4
     atlas: motivic_stable
     title: The stem $\pi_{19,0}$ over $\mathbb{F}_q$, $q\equiv1\bmod4$, $2$-completed

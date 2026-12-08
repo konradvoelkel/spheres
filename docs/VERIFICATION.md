@@ -3867,3 +3867,9 @@ have to decide; if unclear, make it go to didn't understand").
   finite 2-torsion, π_{9,5}(L_{SQ}S) = 0 by Morel | hornbostel_pi_9_5_c narrowed (audit point A3): a square of
   L_{SQ} and the single prime 2 computes the 2-localization, so the entry now bounds the integral group by its
   2-primary part (Z/2)^3 (a direct summand, the atlas's step) and leaves the odd part open
+- 2026-12-08 | Andrews2018, preprint of 18 October 2014 (the literature cache's `pdf/local-4ddb7b95bb165d55.pdf`, sha256
+  4ddb7b95bb165d55) | Definition 3.2, p. 5; Proposition 3.3, p. 7; Definition 3.11 and Theorem 3.12, p. 8; 110 dpi |
+  "In the motivic Adams-Novikov spectral sequence β_{4/3} ∈ H^{2,18,9}(BP_*BP) detects a unique homotopy class. We call
+  this homotopy class η_4 ∈ π_{16,9}(S^{0,0})"; η²η_4 the composite S^{18,11} → Σ^{18,11}S/η → Σ^{−2,−1}S/η → S^{0,0};
+  P^n(η²η_4) = (Φ_{n+1})_*(i), non trivial for n ≥ 0 | andrews_eta_4_c (new, audit point B1: the cell π_{16,9} over C,
+  2-completed, bounded nonzero)
