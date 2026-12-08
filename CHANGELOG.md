@@ -43,6 +43,8 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   base does not fix $q\bmod4$.
 - Follow-up literature for $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})$, $i\geq3$, and the unstable degree over $\operatorname{Spec}\mathbb{Z}$
   (item D14): searched on arXiv, nothing settles either; both stay open, with the search in their notes.
+- GW and W of $\mathbb{R}$ and $\mathbb{F}_q$ at a locator (item D19): done on 2026-12-07 (four arXiv papers stating them,
+  each citing the textbook); nothing dropped.
 - The 2026 resolution release (item D1): its page still sits behind a bot check and no human-written preprint is on
   arXiv; the effort stays `announced`, no data change.
 
