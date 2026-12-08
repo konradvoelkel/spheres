@@ -70,6 +70,10 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   abelian group with elements of orders $a$, $b$ has one of order $\operatorname{lcm}(a,b)$). 326 cells. The data stay per
   prime; each bound with its source stays under "All values here" and in the page's Sources (`combinedBound`,
   `web/lib/groups.mjs`).
+- Numerology, one chunk (D12): the note `three_primary_classes_stems_31_80` names the 3-primary classes of the stable
+  stems 31–80 outside the image of J from Ravenel's Table A3.4 ($\beta_1\beta_2$ in 36 to $\beta_2^3$ in 78, the
+  brackets $\beta_{3/2}$, $x_{45}$, $x_{68}$, $x_{75}$, the orders 9 in stems 45 and 75); with the image of J they account
+  for the 3-part of every determined stem there.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

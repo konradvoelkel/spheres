@@ -18643,7 +18643,7 @@ notes:
       13, 20, 23, 26, 29, 30 outside the image of $J$; at $p=5$ the $\mathbb{Z}/5$ of stems 45, 76, 83 (and 86, 93,
       114, where the atlas lacks the whole group). With the image of $J$ this accounts for every $\mathbb{Z}/3$ below
       stem 31 and every summand of order a power of $p\geq5$ below stem 91. From stem 31 on, more 3-primary classes
-      appear (Ravenel's Table A3.4).
+      appear (Ravenel's Table A3.4; up to stem 80 the note `three_primary_classes_stems_31_80`).
     about:
       - {atlas: classical_stable, source: {k: 10}}
       - {atlas: classical_stable, source: {k: 13}}
@@ -18671,6 +18671,57 @@ notes:
         ($q=4$: 10, 13, 20, 23, 26, 29, 30; $q=8$: 38, 45, 76, 83, 86, 93, 114; $p=7$: 82) and the comparison with the
         atlas's values (every $\mathbb{Z}/3$ below 31, every $p$-power summand for $p\geq5$ below 91) are the
         atlas's arithmetic.
+  - id: three_primary_classes_stems_31_80
+    kind: numerology
+    title: 'Stems 36 to 78 — the 3-primary classes outside the image of J'
+    text: >-
+      Below stem 31 the 3-primary classes outside the image of $J$ are $\beta_1$ and six products with it (note
+      `odd_torsion_outside_image_of_j`). From stem 31 to 80 Ravenel's Table A3.4 lists twenty more, of order $3$ except
+      two. Most are $\beta$'s and their products: $\beta_1\beta_2$ (36), $\alpha_1\beta_1\beta_2$ (39), $\beta_1^4$ (40),
+      $\beta_3$ (42), $\beta_1^2\beta_2$ (46), $\alpha_1\beta_1^2\beta_2$ (49), $\beta_1^5$ (50), $\beta_2^2$ (52),
+      $\alpha_1\beta_2^2$ (55), $\beta_1\beta_2^2$ (62), $\alpha_1\beta_1\beta_2^2$ (65), $\beta_1^2\beta_2^2$ (72), $\beta_5$
+      (74), $\beta_2^3=\beta_1x_{68}$ (78). The rest are Toda brackets: $\langle\alpha_1,\alpha_1,\beta_1^3\rangle$ (37),
+      $\beta_{3/2}=\langle\alpha_1,\beta_1^3,3,\alpha_1\rangle$ (38), $x_{45}=\langle\alpha_1,\alpha_1,\beta_{3/2}\rangle$ with
+      $3x_{45}=\alpha_1\beta_3$, of order $9$ (45), $\langle\alpha_1,\alpha_1,\beta_1^4\rangle$ (47),
+      $x_{68}=\langle\alpha_1,\beta_{3/2},\beta_2\rangle$ (68), and $x_{75}=\langle\alpha_1,\alpha_1,x_{68}\rangle$ with
+      $3x_{75}=\alpha_1\beta_1^2\beta_2^2$, of order $9$ (75). With the image of $J$ (note `image_of_j_orders`) they give the
+      3-primary part of every stem from 31 to 80 the atlas determines: $\mathbb{Z}/9$ in stem 45 is $x_{45}$, and
+      $\mathbb{Z}/9\oplus\mathbb{Z}/3$ in stems 47 and 75 is the image of $J$ beside a class of the table. Stems 70 and 71
+      are open in the atlas.
+    about:
+      - {atlas: classical_stable, source: {k: 36}}
+      - {atlas: classical_stable, source: {k: 37}}
+      - {atlas: classical_stable, source: {k: 38}}
+      - {atlas: classical_stable, source: {k: 39}}
+      - {atlas: classical_stable, source: {k: 40}}
+      - {atlas: classical_stable, source: {k: 42}}
+      - {atlas: classical_stable, source: {k: 45}}
+      - {atlas: classical_stable, source: {k: 46}}
+      - {atlas: classical_stable, source: {k: 47}}
+      - {atlas: classical_stable, source: {k: 49}}
+      - {atlas: classical_stable, source: {k: 50}}
+      - {atlas: classical_stable, source: {k: 52}}
+      - {atlas: classical_stable, source: {k: 55}}
+      - {atlas: classical_stable, source: {k: 62}}
+      - {atlas: classical_stable, source: {k: 65}}
+      - {atlas: classical_stable, source: {k: 68}}
+      - {atlas: classical_stable, source: {k: 72}}
+      - {atlas: classical_stable, source: {k: 74}}
+      - {atlas: classical_stable, source: {k: 75}}
+      - {atlas: classical_stable, source: {k: 78}}
+    citations:
+      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.4 and its footnote (p. 369)', note: '3-primary stable homotopy excluding im J, stems 10–108; "All elements have order 3 unless otherwise indicated"; the footnote points to 7.5.3 and the discussion after it'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Table A3.4 read on the page image of p. 369 (online PDF of the second edition, 6 March 2008; the literature
+        cache's copy), at 130 dpi and the stems 36–78 at 300 dpi. In stem 75 the second bracket is misprinted
+        ($\langle\beta_1,\beta_{3/2,\beta_2}\rangle$) and is not quoted. The orders 9 are read from "$3x_{45}=\alpha_1\beta_3$"
+        and "$3x_{75}=\alpha_1\beta_1^2\beta_2^2$". The comparison with the atlas's values (the 3-parts of the stems 31–80
+        from `iwx_stable_stems_20_90` and `classical_stable_pi_62_iwx`, every determined stem agreeing with the image of
+        $J$ plus the table) is the atlas's.
   - id: beyond_rational_motivic_spheres
     kind: beyond
     title: Rational homotopy of motivic spheres

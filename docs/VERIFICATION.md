@@ -3952,3 +3952,12 @@ have to decide; if unclear, make it go to didn't understand").
   an isomorphism"; the proof by the suspensions (onto, then isomorphisms) and the degree of z ↦ z^k; (c) calls the
   converse "a fundamental theorem of Hopf from around 1925" | family classical_degree (π_n(S^n) = Z on every sphere,
   so that no value carried from the motivic atlas is shown there)
+- 2026-12-08 | Ravenel2003, online PDF of the second edition (6 March 2008; the literature cache's
+  `pdf/konrad-2026-12-04/ravenel-green-book-2nd-ed.pdf`, sha256 f3a092a9ba02c5df) | Appendix 3, Table A3.4 and its
+  footnote, p. 369 (PDF p. 382), 130 dpi, the stems 36–78 at 300 dpi | 3-primary stable homotopy excluding im J: 36
+  β₁β₂; 37 ⟨α₁,α₁,β₁³⟩ = ⟨β₁,3,β₂⟩; 38 β_{3/2} = ⟨α₁,β₁³,3,α₁⟩; 39 α₁β₁β₂; 40 β₁⁴; 42 β₃; 45 x₄₅ = ⟨α₁,α₁,β_{3/2}⟩ with
+  3x₄₅ = α₁β₃; 46 β₁²β₂; 47 ⟨α₁,α₁,β₁⁴⟩; 49 α₁β₁²β₂; 50 β₁⁵; 52 β₂² = ⟨α₁,α₁,x₄₅⟩; 55 α₁β₂²; 62 β₁β₂²; 65 α₁β₁β₂²; 68
+  x₆₈ = ⟨α₁,β_{3/2},β₂⟩; 72 β₁²β₂² = ⟨α₁,3,x₆₈⟩; 74 β₅; 75 x₇₅ = ⟨α₁,α₁,x₆₈⟩ (second bracket misprinted) with 3x₇₅ =
+  α₁β₁²β₂²; 78 β₂³ = β₁x₆₈; "All elements have order 3 unless otherwise indicated" | note
+  three_primary_classes_stems_31_80; the atlas's 3-parts of the stems 31–80 equal im J plus these at every determined
+  stem (70, 71 open)
