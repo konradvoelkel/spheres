@@ -16,9 +16,9 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Rules | 22 |
 | Maps | 16 |
 | Map rules | 43 |
-| References | 219 (7 not yet seen) |
+| References | 220 (7 not yet seen) |
 | Techniques | 29 |
-| Notes | 51 (interpretation 19, beyond 17, numerology 15) |
+| Notes | 52 (interpretation 20, beyond 17, numerology 15) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
 | Errata | 45 (resolved 26, open 19) |
 | Efforts | 115 (formalization 93, tool 22; 42 partly unconfirmed) |
@@ -35,7 +35,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Rules | 22 | 0 |
 | Map rules | 42 | 1 |
 | Maps | 16 | 0 |
-| Notes | 47 | 4 |
+| Notes | 48 | 4 |
 | Problems | 20 | 0 |
 | Errata | 43 | 2 |
 <!-- status-numbers:end -->

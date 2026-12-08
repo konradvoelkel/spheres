@@ -3905,3 +3905,12 @@ have to decide; if unclear, make it go to didn't understand").
   it for 1_Λ only); rso_first_stem_vanishing_char_p (new, characteristic inverted); rso_first_stem_char_p (citation of
   the 2019 form added; its RSØ 2024 citations not re-read). The Λ = Z[1/p] first stem was already in the atlas
   (rso_first_stem_char_p, motivic_stable_pi_3_2_char_p, from RSØ 2024)
+- 2026-12-08 | Kelly2016FiniteField, arXiv 1608.02913v1 (the literature cache's PDF, sha256 a6869fc406184b50) | Example 35,
+  p. 13, 100 dpi (re-read; first read 2026-12-07) | q odd: K^MW_{≥0}(F_q) ≅ (Z ⊕ Z/2) ⊕ F_q^* ⊕ 0 ⊕ …; for n > 0,
+  K^MW_{−n}(F_q) = Z/4 (q ≡ 3 mod 4), Z/2[ε]/ε² (q ≡ 1 mod 4), citing [Lam05, pp. 36–37] and [Mil70] (not read) | note
+  witt_ring_of_finite_fields and reference Kelly2016FiniteField (new, TODO item D15); W at F_q stays without an
+  evaluation, the base not fixing q mod 4 (decision D15: no new bases)
+- 2026-12-08 | (no new reading) | — | the evaluations of GW at R and F_q and of W at R were sourced at locators on
+  2026-12-07 (commit 28bd50d; log above: Bachmann–Østvær 2022, Levine 2013, Wilson–Østvær 2017, Bachmann–Hopkins 2020),
+  each a statement read in an arXiv paper that cites the textbook (Lam, Scharlau); nothing dropped | TODO item D19,
+  already done

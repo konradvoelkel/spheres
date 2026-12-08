@@ -1983,6 +1983,15 @@ references:
     doi: 10.2140/agt.2017.17.1059
     note: >-
       Read as arXiv v2 (20 Mar 2017); journal data from the arXiv record, the published version was not checked. Its $\pi_{s,w}(k)=\mathcal{SH}_k(\Sigma^{s,w}\mathbb{1},\mathbb{1})$ (p. 1) is the atlas's $\pi_{s,w}(\mathbb{1})$, so $\pi_{n,0}$ is the weight-$0$ cell $s=n$; $\hat G$ is the $2$-completion (§7.4, p. 25) and $G[p^{-1}]$ inverts the characteristic $p$ of $\mathbb{F}_q$, $q=p^\nu$. The results over $\mathbb{F}_q$ assume Morel's stable connectivity theorem for $\mathbb{F}_q$ (Remark 1.4, p. 3), since proved (Hogadi–Kulkarni; Druzhinin).
+  - id: Kelly2016FiniteField
+    type: preprint
+    authors: [Shane Kelly]
+    title: Some observations about motivic tensor triangulated geometry over a finite field
+    year: 2016
+    arxiv: '1608.02913'
+    note: >-
+      Read as arXiv v1 (9 Aug 2016), lecture notes of a 2015 workshop at Nagoya University. Example 35 (p. 13) gives
+      $K^{MW}_*(\mathbb{F}_q)$ for $q$ odd, citing Lam's book and Milnor 1970 (neither read).
   - id: GuillouIsaksen2024
     type: preprint
     authors: [Bertrand J. Guillou, Daniel C. Isaksen]
@@ -17793,6 +17802,32 @@ notes:
         `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
         and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
         without $[1/\eta]$), not read.
+  - id: witt_ring_of_finite_fields
+    kind: interpretation
+    title: '$W(\mathbb{F}_q)$ — $\mathbb{Z}/4$ or $\mathbb{Z}/2[\epsilon]/\epsilon^2$, depending on $q$ mod 4'
+    text: >-
+      Over a finite field $\mathbb{F}_q$, $q$ odd, the Witt ring that fills the zero line in positive weight,
+      $\pi_{w,w}(\mathbb{1})=K^{MW}_{-w}(\mathbb{F}_q)=W(\mathbb{F}_q)$ for $w>0$, is $\mathbb{Z}/4$ when $q\equiv3\bmod4$ and
+      $\mathbb{Z}/2[\epsilon]/\epsilon^2$ (as a group $(\mathbb{Z}/2)^2$) when $q\equiv1\bmod4$; in weight $0$ the group is
+      $GW(\mathbb{F}_q)=\mathbb{Z}\oplus\mathbb{Z}/2$. The difference is whether $-1$ is a square: if it is not
+      ($q\equiv3$), the form $\langle1,1\rangle$ is anisotropic and $\langle1\rangle$ has order $4$ in $W$; if it is,
+      $\langle a,a\rangle\cong\langle a,-a\rangle$ is hyperbolic for every $a$, so every element has order $2$. The atlas's base
+      $\mathbb{F}_q$ ($q$ odd) does not fix $q\bmod4$, so the cells show the sheaf $\mathbf{W}$ there without a value.
+    about:
+      - {atlas: motivic_stable, source: {s: 1, w: 1}}
+      - {atlas: motivic_stable, source: {s: 2, w: 2}}
+      - {atlas: eta_periodic, source: {m: 0}}
+    citations:
+      - {ref: Kelly2016FiniteField, locator: 'Example 35 (v1, p. 13): K^MW_{≥0}(F_q) ≅ (Z ⊕ Z/2) ⊕ F_q^* ⊕ 0 ⊕ …; K^MW_{−n}(F_q) = Z/4 for q ≡ 3 mod 4, Z/2[ε]/ε² for q ≡ 1 mod 4, n > 0'}
+      - {ref: Morel2012, locator: 'Introduction, after Definition 21 (ms): K_0^MW(F) = GW(F); W(F) ≅ K_{−n}^MW(F), n > 0'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Example 35 read on the rendered page (arXiv 1608.02913v1, p. 13, 100 dpi), first on 2026-12-07; Kelly cites Lam
+        and Milnor, not read. The explanation by whether $-1$ is a square, and $\mathbb{Z}/2[\epsilon]/\epsilon^2\cong(\mathbb{Z}/2)^2$
+        as groups, are the atlas's. Item D15 of 2026-12-08: no bases for $q\bmod4$ are added, so no value is entered.
   - id: beyond_eta_completed_stems
     kind: beyond
     title: Stems completed at ℓ and η

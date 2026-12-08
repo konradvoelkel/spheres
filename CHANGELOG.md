@@ -38,6 +38,9 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
   entered integrally over every perfect field of characteristic $\neq2$; Theorem 5.5 of Röndigs–Spitzweck–Østvær proves
   it for $\mathbb{1}_{\mathbb{Z}[1/p]}$. Now characteristic $0$, with a new family for odd characteristic, characteristic
   inverted. The rest of the $\mathbb{Z}[1/p]$ first stem was in the atlas already (`rso_first_stem_char_p`).
+- $W(\mathbb{F}_q)$ (item D15): a note gives both cases, $\mathbb{Z}/4$ for $q\equiv3$ and $\mathbb{Z}/2[\epsilon]/\epsilon^2$
+  for $q\equiv1\bmod4$ (Kelly, arXiv 1608.02913, Example 35); the sheaf stays unevaluated over $\mathbb{F}_q$, since the
+  base does not fix $q\bmod4$.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
