@@ -56,6 +56,9 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 - The Wu web table errata (D24): both cells re-read on the page, $\pi_{25}(S^7)$ and $\pi_{17}(S^9)$, which differ from
   Toda's table as recorded; the errata are now `citation_checked`. The undated page is cited with the year of access,
   2026, and its note says so.
+- $\pi_n(S^n)=\mathbb{Z}$ (A1): a classical family `classical_degree` (Hatcher, Corollary 4.25, read at p. 361) is the
+  source on every sphere; $\pi_{10}(S^{10})$ and the other spheres above $S^8$ showed Morel's value carried by complex
+  realization. The resolver already ranks a classical family above a transported value; it had no classical one.
 
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 

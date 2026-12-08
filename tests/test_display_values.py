@@ -109,3 +109,22 @@ def test_stable_stems_are_shown_normalized(
     finish(atlas, c, d, "integral", table)
     assert d["latex"] == latex
     assert d["printed"] == c.latex
+
+
+def test_every_pi_n_of_s_n_has_a_classical_source(cands: list[Candidate]) -> None:
+    """pi_n(S^n) = Z is the degree (Hopf; Hatcher, Corollary 4.25) on every sphere, an integral value of the classical
+    atlas itself, so that transport, which fills only empty slots, never shows Morel's value carried by complex
+    realization there (audit A1, 2026-12-08: pi_10(S^10) was sourced via Morel)."""
+    for n in range(1, 36):  # the display window of the classical unstable atlas
+        own = [
+            c
+            for c in cands
+            if c.atlas == "classical_unstable"
+            and c.target.get("n") == n
+            and c.source.get("i") == n
+            and not c.localization
+            and c.origin in ("entry", "table", "family")
+            and c.status == "proved"
+        ]
+        assert own and all(c.plain == "Z" for c in own), n
+        assert any(c.origin_id == "classical_degree" for c in own), n

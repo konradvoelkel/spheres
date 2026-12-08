@@ -271,4 +271,14 @@ theorem toda_1960_alpha_p7 (n i : ℤ) (h : n ≥ 3 ∧ i - n ≥ 11 ∧ (i - n)
   sorry
 -- ATLAS-STUB-END: toda_1960_alpha_p7
 
+-- ATLAS-STUB-BEGIN: classical_degree  sha256:4be553b728a729b7
+/-- Atlas family `classical_degree`: $\pi_n(S^n)\cong\mathbb{Z}$, the degree (Hopf).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/f/classical_degree/ -/
+theorem classical_degree (n k : ℤ) (h : n ≥ 1 ∧ k = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] :
+    Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + k))) ≃+ ℤ) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_degree
+
 end AtlasOfSpheres.ClassicalUnstable
