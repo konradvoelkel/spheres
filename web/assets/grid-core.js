@@ -51,29 +51,10 @@ export function variantFor(cell, st) {
   return null;
 }
 
-/** Where a cell's [x, y] sits in the grid: as it is, or, in a range with `wrap` (a one-row atlas laid out in rows of
- *  `wrap` columns: the stable stems, SEO audit 2026-12-07), [x − row, row] with row = x rounded down to a multiple of
- *  `wrap`: stem 61 is in row 60, column +1. */
-export function place(xy, r) {
-  if (!r?.wrap) return xy;
-  const row = Math.floor(xy[0] / r.wrap) * r.wrap;
-  return [xy[0] - row, row];
-}
-
-/** Columns and rows for a mode; rows run top-down from the largest y. With `wrap` (place): columns 0 … wrap − 1, rows
- *  top-down from the smallest, and `out`, the places ("x,y") outside the range, which hold no cell. */
+/** Columns and rows for a mode; rows run top-down from the largest y. The stable stems are one row (Konrad,
+ *  2026-12-08: rows of ten, stem = row + column, were dropped as confusing). */
 export function layout(cells, mode, ranges) {
   const r = ranges[mode];
-  if (r.wrap) {
-    const w = r.wrap;
-    const [lo, hi] = [place([r.x[0], 0], r)[1], place([r.x[1], 0], r)[1]];
-    const xs = Array.from({ length: w }, (_, i) => i);
-    const ys = Array.from({ length: (hi - lo) / w + 1 }, (_, i) => lo + i * w);
-    const out = new Set();
-    for (const y of ys) for (const x of xs) if (x + y < r.x[0] || x + y > r.x[1]) out.add(x + "," + y);
-    const at = new Map(cells.map((c) => [place(c.xy[mode], r).join(","), c]));
-    return { xs, ys, at, out };
-  }
   const xs = Array.from({ length: r.x[1] - r.x[0] + 1 }, (_, i) => r.x[0] + i);
   const ys = Array.from({ length: r.y[1] - r.y[0] + 1 }, (_, i) => r.y[1] - i);
   const at = new Map(cells.map((c) => [c.xy[mode][0] + "," + c.xy[mode][1], c]));

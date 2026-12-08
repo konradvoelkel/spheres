@@ -928,10 +928,9 @@ const cellKind = (v) => (!v ? null : v.pl.trim() === "?" ? "open" : v.pl.include
 // computes on a completed base, or nothing. UX review 2026-12-07: the box counted the first three alike as "with a
 // value", 1363 on /classical-unstable/ where 185 had only a p-primary part and 257 only a rationalized one.
 function completeness(cells, mode, ranges, level, base, fill) {
-  const { xs, ys, at, out } = layout(cells, mode, ranges);
-  const n = { value: 0, zero: 0, partial: 0, open: 0, local: 0, rational: 0, computed: 0, none: 0, all: xs.length * ys.length - (out?.size || 0) };
+  const { xs, ys, at } = layout(cells, mode, ranges);
+  const n = { value: 0, zero: 0, partial: 0, open: 0, local: 0, rational: 0, computed: 0, none: 0, all: xs.length * ys.length };
   for (const x of xs) for (const y of ys) {
-    if (out?.has(x + "," + y)) continue;
     const c = at.get(x + "," + y);
     if (!c) { n.none++; continue; }
     const { full, v, filled } = cellShows(c, { level, base, coef: "Z", p: 2 }, fill);
@@ -1003,10 +1002,6 @@ function dataBox(a, pg, cells, here, st) {
     `<dt>Source</dt><dd>${source}</dd><dt>Reliability</dt><dd>${reliability}</dd><dt>Completeness</dt><dd data-complete>${spans}</dd></dl></section>`;
 }
 
-// A one-row atlas with many columns (the stable stems, −1…127) is laid out in rows of ten (grid-core.js layout), so that
-// the stems 0–90 show at once (SEO audit 2026-12-07: the grid opened at k ≤ 9).
-const wrapRanges = (rs) => Object.fromEntries(Object.entries(rs).map(([m, r]) =>
-  [m, r.y[0] === r.y[1] && r.x[1] - r.x[0] >= 40 ? { ...r, wrap: 10, upTo: Math.min(90, r.x[1]) } : r]));
 const fmtN = (n) => n.toLocaleString("en");
 /** The sentence above a grid that answers what a reader came for (SEO audit 2026-12-07, "answer before controls"): which
  *  groups the table gives, over which range, and how many of them have a value, from the same count as "About these
@@ -1130,7 +1125,7 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     return { id: cid, t: c.target, s: c.source, xy: c.xy, title: h(c.group_tex, "title"), tt: c.group_tex, v, links, g,
       ...(OPEN_IDS.has(`${a.id}#${cid}`) ? { op: 1 } : {}), ...coordsOf(a, c), ...(n.length ? { n } : {}), ...(vn.length ? { vn } : {}), ...(x.length ? { x } : {}), ...(er.length ? { er } : {}) };
   });
-  const ranges = wrapRanges(pg.ranges || a.ranges);
+  const ranges = pg.ranges || a.ranges;
   // The cell the grid starts at (UX review 2026-12-07, Konrad: "starting focus should show us π₁(S¹) or π_{1,1}(S^{1,1})"):
   // an unstable atlas's π_n(S^n) of the smallest sphere on the page (the source equal to the target, π_{p,q}(S^{p,q}) on a
   // sphere page), a stable atlas's stem 0 (every source index 0).
@@ -1151,11 +1146,9 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
   // static grid for readers without JavaScript: default state
   const st = parseState("", D);
   const mode = st.axes;
-  const { xs, ys, at, out } = layout(cells, mode, ranges);
+  const { xs, ys, at } = layout(cells, mode, ranges);
   const [xl, yl] = a.mode_labels[mode];
-  const wrap = ranges[mode].wrap;
   const rows = ys.map((y) => `<tr><th scope="row">${y}</th>` + xs.map((x) => {
-    if (out?.has(x + "," + y)) return `<td class="pad"></td>`;
     const c = at.get(x + "," + y);
     const v = c && cellShows(c, st, D.fill).v;
     if (!v) return `<td class="empty"></td>`;
@@ -1169,8 +1162,8 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
     const said = `${v.cpl ?? v.pl}${sv ? `; also ${sv.cpl ?? sv.pl}, ${sv.lz.w}` : ""}`;
     return `<td><a class="cell${sv ? " two" : ""}${v.lz ? " partial" : ""}" href="${url}" data-status="${v.st}" data-origin="${v.o}" aria-label="${esc(`${c.coords}: ${said}; ${STATUS_LABEL[v.st]}`)}">${H[v.ch ?? v.h]}${two}${lz}</a></td>`;
   }).join("") + `</tr>`).join("\n");
-  const grid = `<caption>${wrap ? `${esc(cap(xl))} = row + column` : `Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}`}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
-<thead><tr><th scope="col">${wrap ? esc(a.modes[mode][0]) : ""}</th>${xs.map((x) => `<th scope="col">${wrap ? `+${x}` : x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+  const grid = `<caption>Columns: ${esc(xl)}${yl ? `; rows: ${esc(yl)}` : ""}. ${esc(st.level === "sheaf" ? "Sheaves" : "Groups")} over ${esc(plainLabel(bases[st.base].label))}. <a href="#databox-${a.id}">What the tables cover</a>; <a href="/conventions/">indexing conventions</a>.</caption>
+<thead><tr><th scope="col"></th>${xs.map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
 
   const fs = (legend, inner, show = true) => (show ? `<fieldset><legend>${legend}</legend>${inner}</fieldset>` : "");
   const cats = V.technique_categories.map((cat) => {
@@ -1796,7 +1789,7 @@ function tableAnswer(t, matrix) {
 }
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
  *  under the statement and above 222 Lean theorems): spheres with rows n and columns k = i − n, as Toda's tables;
- *  stable stems in rows of ten, stem = row + column. Each value links to its row in the list below (note, sources, Lean).
+ *  stable stems in one row, columns k (Konrad, 2026-12-08: rows of ten were confusing). Each value links to its row in the list below (note, sources, Lean).
  *  "" for a table of another shape (two target or source indices). */
 function valuesMatrix(t) {
   const a = atlases[t.atlas];
@@ -1809,11 +1802,10 @@ function valuesMatrix(t) {
   const [pos, rows, cols, corner, caption] = tk
     ? [(c) => [c.target[tk], c.source[sk] - c.target[tk]], range(cs.map((c) => c.target[tk])), range(cs.map((c) => c.source[sk] - c.target[tk])),
       `${tk} \\ k`, `Rows: the sphere dimension ${tk}; columns: the stem k = ${sk} − ${tk}; each cell is π<sub>${tk}+k</sub>(S<sup>${tk}</sup>).`]
-    : [(c) => [Math.floor(c.source[sk] / 10) * 10, c.source[sk] - Math.floor(c.source[sk] / 10) * 10],
-      range(cs.map((c) => Math.floor(c.source[sk] / 10) * 10)), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], sk, `Stem ${sk} = row + column.`];
+    : [(c) => [0, c.source[sk]], [0], range(cs.map((c) => c.source[sk])), sk, `Columns: the stem ${sk}; each cell is π<sup>s</sup><sub>${sk}</sub>.`];
   const at = new Map(cs.map((c) => [pos(c).join(","), c]));
-  const head = cols.map((k) => `<th scope="col">${tk ? minus(k) : `+${k}`}</th>`).join("");
-  const body = rows.map((r) => `<tr><th scope="row">${minus(r)}</th>${cols.map((k) => {
+  const head = cols.map((k) => `<th scope="col">${minus(k)}</th>`).join("");
+  const body = rows.map((r) => `<tr><th scope="row">${tk ? minus(r) : `π<sup>s</sup><sub>${sk}</sub>`}</th>${cols.map((k) => {
     const c = at.get(`${r},${k}`);
     // the value as text and a small link to its row (SEO audit 2026-12-07, second round: a grid of links only was dropped
     // by text extraction as link-dense, and with it every value); the link is named by its group

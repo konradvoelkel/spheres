@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08 — The stable stems in one row again
+
+- Konrad: rows of ten (stem = row + column) were confusing, above all because the console's preview of the stable
+  atlas, seen from another atlas, showed one row and the page then showed ten. The grid of `/classical-stable/` and the
+  stable tables on their `/t/` pages show the stems in one row again, a column per stem; the map opens at stem 0. The
+  layout code for it (`place`, `wrap` in `grid-core.js`, the start view to stem 90 in `gridmap.js`) is gone. An e2e test
+  checks that the preview and the page show the same number of rows.
+
 ## 2026-12-08 — No history rewrite before going public
 
 - gitleaks 8.30.1 over all refs at `8252160`: no leaks found. The `git filter-repo` rewrite planned on 2026-12-06

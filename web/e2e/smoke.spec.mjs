@@ -1435,10 +1435,11 @@ test("table pages: the values as Toda's n×k table first, the Lean statements on
   await expect(cell).toContainText(/[ℤZ]\/240/);
   await expect(cell.locator("a")).toHaveAttribute("href", "#cell-10_17");
   await expect(page.locator("tr#cell-10_17")).toHaveCount(1);
-  // the stable stems after Toda: rows of ten
+  // the stable stems after Toda: one row, a column per stem (Konrad, 2026-12-08: rows of ten were confusing)
   await page.goto("/classical-stable/t/toda_stable_stems/");
-  await expect(page.locator("table.values-matrix tbody th")).toHaveText(["0", "10"]);
-  await expect(page.locator("table.values-matrix tbody tr").first().locator("td").nth(7)).toContainText(/[ℤZ]\/240/);
+  await expect(page.locator("table.values-matrix tbody tr")).toHaveCount(1);
+  const sh = await page.locator("table.values-matrix thead th").allTextContents();
+  await expect(page.locator("table.values-matrix tbody td").nth(sh.indexOf("7") - 1)).toContainText(/[ℤZ]\/240/);
 });
 
 // SEO audit 2026-12-07, second round: the landing pages of the paged atlases are the atlas's, with what it holds before
@@ -1552,8 +1553,9 @@ test("KaTeX's fonts: font-display swap, never block", async ({ request }) => {
 
 // SEO audit 2026-12-07, fix 6: the answer before the controls. At 1280×800 the grid (or /lean/'s table) starts in the
 // first screen, the sentence that says what the table gives stands above the console, the filters are folded under the
-// grid, and the stable stems open in rows of ten with 0–90 in view; on a phone /lean/'s heading is in the first screen.
-test("answer before controls: grid in the first screen, answer above the console, filters folded, stems 0–90", async ({ browser, baseURL }) => {
+// grid; on a phone /lean/'s heading is in the first screen. The stable stems are one row, as the preview shows them
+// (Konrad, 2026-12-08: rows of ten were confusing).
+test("answer before controls: grid in the first screen, answer above the console, filters folded, stems in one row", async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   const w = watch(page, baseURL);
@@ -1567,13 +1569,18 @@ test("answer before controls: grid in the first screen, answer above the console
     await expect(page.locator("details#filters"), path).not.toHaveAttribute("open", "");
     expect(await top("details#filters"), path).toBeGreaterThan(await top(".gridwrap"));
   }
-  // /classical-stable/: rows of ten, stem = row + column; the stems 0 to 90 inside the map's view at the start
-  const map = await page.locator(".gridwrap").boundingBox();
-  await expect(page.locator("#grid thead th").nth(2)).toHaveText("+1");
-  for (const k of [0, 61, 90]) {
-    const b = await page.locator(`#grid button.cell[aria-label^="k = ${k}:"]`).boundingBox();
-    expect(b.y + b.height, `stem ${k}`).toBeLessThanOrEqual(map.y + map.height + 1);
-  }
+  // /classical-stable/: one row of stems, as in the console's preview of it from another atlas
+  await expect(page.locator("#grid tbody tr")).toHaveCount(1);
+  await expect(page.locator("#grid thead th").nth(2)).toHaveText("0");
+  await page.goto("/classical-unstable/");
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().hover();
+  await expect(page.locator("#grid.preview")).toHaveCount(1);
+  const rowsPreview = await page.locator("#grid tbody tr").count();
+  await page.locator('nav.lcars a[href^="/classical-stable/"]').first().click();
+  await expect(page).toHaveURL(/\/classical-stable\//);
+  await expect(page.locator("html")).toHaveAttribute("data-grid", "ready");
+  expect(await page.locator("#grid tbody tr").count()).toBe(rowsPreview);
   await page.locator("details#filters > summary").click();
   await expect(page.locator("form#controls")).toBeVisible();
   await page.goto("/lean/");

@@ -139,8 +139,6 @@ table.grid thead th:first-child { white-space: nowrap; }
 table.grid th { color: var(--muted); font-weight: 600; padding: 0.25rem 0.4rem; text-align: center; }
 table.grid td { border: 1px solid var(--line); padding: 0; min-width: 4.5rem; height: 3.2rem; text-align: center; }
 table.grid td.empty { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--panel) 6px 7px); }
-/* the stable stems in rows of ten: the places before stem −1 and after the last stem hold nothing */
-table.grid td.pad { border: 0; }
 .cell { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 0.25rem; width: 100%; height: 100%; min-height: 3.2rem; padding: 0.2rem 0.6rem 0.2rem 0.4rem; cursor: pointer; position: relative; }
 button.cell:hover { background: var(--brand-ground); }
 button.cell:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }

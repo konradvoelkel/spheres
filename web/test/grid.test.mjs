@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, place, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, STATUSES } from "../assets/grid-core.js";
+import { parseState, serializeState, variantFor, layout, techClass, visible, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, STATUSES } from "../assets/grid-core.js";
 
 const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
   techniques: ["a1_hurewicz", "contractions"] };
@@ -50,21 +50,6 @@ test("layout uses the atlas ranges", () => {
   const top = layout(cs, "top", ranges);
   assert.equal(top.xs.length, 10);
   assert.ok(top.at.get("2,2"));
-});
-
-test("a one-row atlas with wrap is laid out in rows of ten: stem = row + column (SEO audit 2026-12-07)", () => {
-  const stem = (k) => ({ xy: { stem: [k, 0] }, v: {} });
-  const r = { stem: { x: [-1, 127], y: [0, 0], wrap: 10 } };
-  const g = layout([stem(-1), stem(0), stem(61), stem(127)], "stem", r);
-  assert.deepEqual(g.xs, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-  assert.deepEqual([g.ys[0], g.ys[1], g.ys.at(-1)], [-10, 0, 120]);     // top-down from the smallest
-  assert.equal(g.at.get("1,60").xy.stem[0], 61);
-  assert.equal(g.at.get("9,-10").xy.stem[0], -1);
-  assert.deepEqual(place([61, 0], r.stem), [1, 60]);
-  assert.deepEqual(place([61, 0], { x: [0, 9], y: [0, 0] }), [61, 0]); // no wrap: as it is
-  // the places outside −1…127 hold nothing: −10…−2 and 128, 129
-  assert.equal(g.out.size, 9 + 2);
-  assert.ok(g.out.has("8,-10") && g.out.has("8,120") && !g.out.has("7,120"));
 });
 
 test("technique highlighting modes", () => {

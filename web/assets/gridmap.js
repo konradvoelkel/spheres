@@ -159,13 +159,6 @@ export function mountMap(wrap, table, cover = null) {
   // The start: zoom 1 with the start cell (build.mjs, data-start: π_n(S^n) of the smallest sphere, or stem 0) in the
   // middle of the view; without one the bottom left, where the rows and columns begin (rows run top-down).
   function start() {
-    // A grid that marks where its start view ends (the stable stems in rows of ten, up to stem 90; app.js): from the top
-    // left down to that cell, zoomed out as far as needed but never into the marks of a far view.
-    const end = table.querySelector("td[data-start-end]");
-    if (end) {
-      const z = clamp((vh - offY(1)) / (end.offsetTop + end.offsetHeight), FAR + 0.15, 1);
-      return { z, tx: offX(z), ty: offY(z) };
-    }
     const td = table.querySelector("td[data-start]");
     if (!td) return { z: 1, tx: offX(1), ty: clampPan(vh - H, vh, H, 1, offY(1)) };
     const rx = headW, ry = headH;
