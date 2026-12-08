@@ -1,12 +1,13 @@
 # Atlas of Spheres
 
+<https://spheres.konradvoelkel.com>
+
 The Atlas of Spheres collects what is known about homotopy groups of spheres in several homotopy theories:
 motivic (unstable, stable and η-periodic), classical (unstable and stable), $C_2$-equivariant (unstable and
 stable) and étale. Each theory has an atlas of its own, with its values, hypotheses, sources at theorem-level
 locators and techniques; the atlases are joined by the maps between the theories (realizations, stabilization,
 fixed points, completion), along which values are carried and checked. Every value says whether its source was
-read at the stated locator. The site is a preview: <https://spheres.konradvoelkel.com> (not indexed, please do
-not cite yet).
+read at the stated locator. 
 
 ## Architecture
 
