@@ -12816,7 +12816,8 @@ tables:
       **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$,
       $3\le n\le\min(k+2,35)$, $20\le k\le32$, from Toda's Theorem 11.1: for $n=2m+1$ the group is $A(m,k)\oplus B(m,k)\oplus\bigoplus_{t=1}^4U_t(m,k)$,
       each summand cyclic of order $3$ or $3^2$ as listed in (11.3), (11.4), (11.6)–(11.9). Valid since $k<2p^2(p-1)-3$
-      (33 for $p=3$).
+      (33 for $p=3$). Two cells, $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$, follow Toda's later table (`Toda2003`, table 5.6) and
+      Part I instead of Theorem 11.1 (erratum `toda_1965_1966_three_primary_stem_30_32`).
     sketch: >-
       For each cell the atlas lists the generators of Toda's clauses that land in $(m,k)$: $\alpha_r$ and $\alpha'_{sp}$
       (stems $2r(p-1)-1$), $\beta_1^r\beta_s$ and $\alpha_1\beta_1^r\beta_s$ with their conditions on $m$, the unstable
@@ -12834,7 +12835,8 @@ tables:
         journal scan. The groups of the cells are the atlas's own evaluation of these formulas (a script enumerating the
         generators of each clause); the paper prints no table. Checked against every odd-sphere cell of Toda's tables
         (k ≤ 19) and the odd parts of the stable stems 1–90 of Isaksen–Wang–Xu (1661 comparisons, no disagreement), and
-        against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22).
+        against the integral groups of Mimura–Toda (stem 20) and Mimura (stems 21, 22). The cells $(n,k)=(5,30)$ and
+        $(3,32)$ follow `Toda2003` table 5.6 (p. 60, re-read at 150 and 300 dpi, claude-opus-5-5, 2026-12-08).
     added: '2026-12-04'
     cells:
       - {target: {n: 3}, source: {i: 23}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
@@ -12963,7 +12965,7 @@ tables:
       - {target: {n: 29}, source: {i: 58}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
       - {target: {n: 31}, source: {i: 60}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
       - {target: {n: 3}, source: {i: 33}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
-      - {target: {n: 5}, source: {i: 35}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 5}, source: {i: 35}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; from Toda''s later table and Part I (Theorem 11.1 of Part II, as the atlas evaluates it, gives Z/3): erratum toda_1965_1966_three_primary_stem_30_32', citations: [{ref: Toda2003, locator: 'table 5.6, row $k=30$ (p. 60)', role: transcribed_from, note: 'two dots at n = 5: the chain ending in =⟨β₁³⟩ and the lower row'}]}
       - {target: {n: 7}, source: {i: 37}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 9}, source: {i: 39}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
       - {target: {n: 11}, source: {i: 41}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component'}
@@ -12993,7 +12995,7 @@ tables:
       - {target: {n: 29}, source: {i: 60}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
       - {target: {n: 31}, source: {i: 62}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
       - {target: {n: 33}, source: {i: 64}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
-      - {target: {n: 3}, source: {i: 35}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
+      - {target: {n: 3}, source: {i: 35}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; from Toda''s later table and Part I (Theorem 11.1 of Part II, as the atlas evaluates it, gives 0): erratum toda_1965_1966_three_primary_stem_30_32', citations: [{ref: Toda2003, locator: 'table 5.6, row $k=32$ (p. 60); Theorem 5.2(1) (p. 51)', role: transcribed_from, note: 'one dot at n = 3, the removable simple unstable element ab₂'}]}
       - {target: {n: 5}, source: {i: 37}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
       - {target: {n: 7}, source: {i: 39}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
       - {target: {n: 9}, source: {i: 41}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
@@ -13871,8 +13873,8 @@ tables:
         Table 5.6 read on 300 dpi renderings of printed pp. 60–61 (PDF pp. 67–68), every cell, symbol positions measured
         against the printed column header; notation (p. 2), the alpha families (4.3.4) and the mod-A convention (pp. 40,
         43) and Theorems 5.3, 5.4 read on the rendered pages. Checks by the atlas: rows $k\le42$ of the same table agree
-        with the atlas's 3-primary values at 427 cells (all but the two cells of the open erratum
-        `toda_1965_1966_three_primary_stem_30_32`); the stable groups agree with the 3-parts of the stable stems 43–55;
+        with the atlas's 3-primary values at 427 cells and, since 2026-12-08, at the two cells of the erratum
+        `toda_1965_1966_three_primary_stem_30_32` too (the atlas follows this table there); the stable groups agree with the 3-parts of the stable stems 43–55;
         the table minus the alpha families agrees with Theorems 5.3 and 5.4 except at (9,45), left out. An unrefereed
         report.
     added: '2026-12-07'
@@ -20435,14 +20437,22 @@ errata:
       - {atlas: classical_unstable, target: {n: 5}, source: {i: 35}}
       - {atlas: classical_unstable, target: {n: 3}, source: {i: 35}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Toda's own later table (`Toda2003`, table 5.6) gives Part I's values at both cells, without mentioning Part I, Part
-        II or a correction. Part III (`Toda1968`) corrects only Theorem 12.5 of Part II. Kept open: the atlas has not yet decided
-        whether to follow the later table here.
+        Toda's own later table (`Toda2003`, table 5.6) gives Part I's values at both cells, $\pi_{35}(S^5:3)\cong(\mathbb{Z}/3)^2$
+        and $\pi_{35}(S^3:3)\cong\mathbb{Z}/3$, without mentioning Part I, Part II or a correction; its Theorem 5.2 names the
+        elements (the $k=30$ chain from $n=5$ ending in $\beta_1^3$ beside the alpha family, and the removable unstable
+        element $ab_2$ at $(3,32)$). Part III (`Toda1968`) corrects only Theorem 12.5 of Part II. Two of Toda's texts, the
+        later one and the one with an explicit computation at these cells, agree; the atlas follows them, as it follows the
+        more recent source where sources disagree. Part II's formulas exclude exactly these cases rather than deny them, so
+        the gap may lie in the atlas's evaluation of Theorem 11.1 rather than in Part II.
+      by:
+        - {ref: Toda2003, locator: 'table 5.6, rows $k=30$ and $k=32$ (p. 60); Theorem 5.2 (p. 51)'}
+        - {ref: Toda1965, locator: 'Theorem 7.6 (iii) and its proof (pp. 139–141)'}
     atlas_choice: >-
-      The atlas keeps Part II's values in `toda_1966_3_primary_stems_20_32` ($\mathbb{Z}/3$ at $\pi_{35}(S^5)$, $0$ at
-      $\pi_{35}(S^3)$, 3-primary components) and records Part I's values here.
+      Since 2026-12-08 the atlas enters Toda 2003's and Part I's values in `toda_1966_3_primary_stems_20_32`
+      ($(\mathbb{Z}/3)^2$ at $\pi_{35}(S^5)$, $\mathbb{Z}/3$ at $\pi_{35}(S^3)$, 3-primary components) and records Part II's
+      evaluated values ($\mathbb{Z}/3$ and $0$) here. Before, it kept Part II's.
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -20451,7 +20461,8 @@ errata:
         Part I read on the rendered pages pp. 132–141 of the journal scan (Theorem 7.6 and its proof); Part II read on 150 and
         300 dpi renderings of pp. 236–240 (Theorem 11.1, (11.3)–(11.9)). Part II's groups at the two cells are the verifier's
         evaluation of the printed formulas, which agrees with the atlas's script. Toda2003 table 5.6 (p. 60) and
-        Theorem 5.2 (p. 51) read on the rendered pages on 2026-12-07 (claude-opus).
+        Theorem 5.2 (p. 51) read on the rendered pages on 2026-12-07 (claude-opus) and re-read on 2026-12-08 (table 5.6 at
+        150 and 300 dpi, Theorem 5.2 at 130 dpi; claude-opus-5-5) for the decision to follow it.
     added: '2026-12-06'
   - id: behrens_shah_thm_7_4_period
     kind: error

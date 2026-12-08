@@ -48,6 +48,12 @@ Each item read at its locator and logged in `docs/VERIFICATION.md` (log of 2026-
 - The 2026 resolution release (item D1): its page still sits behind a bot check and no human-written preprint is on
   arXiv; the effort stays `announced`, no data change.
 
+## 2026-12-08 — Data and display items of the decision table (D8, D12, D13, D24, A1, A2, B2)
+
+- Toda's 3-primary cells $\pi_{35}(S^5)$ and $\pi_{35}(S^3)$ (D8): the atlas follows Toda's later table (2003, table
+  5.6) and Part I, $(\mathbb{Z}/3)^2$ and $\mathbb{Z}/3$, instead of its evaluation of Part II ($\mathbb{Z}/3$, $0$); the
+  Dissent entry `toda_1965_1966_three_primary_stem_30_32` is resolved and keeps Part II's values on record.
+
 ## 2026-12-07 — Search, second pass: a page for every stem, superseded entries, titles and headings
 
 From the live SEO audit of the day (fixes 1–4).

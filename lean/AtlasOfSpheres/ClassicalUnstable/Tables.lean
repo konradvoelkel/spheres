@@ -9671,12 +9671,12 @@ theorem toda_1966_3_primary_stems_20_32.n3_i34 :
   sorry
 -- ATLAS-STUB-END: toda_1966_3_primary_stems_20_32.n3_i34
 
--- ATLAS-STUB-BEGIN: toda_1966_3_primary_stems_20_32.n3_i35  sha256:82735f48f8f98054
+-- ATLAS-STUB-BEGIN: toda_1966_3_primary_stems_20_32.n3_i35  sha256:4948a6046da67142
 /-- Atlas table cell `toda_1966_3_primary_stems_20_32.n3_i35`: 3-primary components of odd spheres, stems 20–32 (Toda, iterated suspensions II).
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1966_3_primary_stems_20_32/ -/
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1966_3_primary_stems_20_32/ -/
 theorem toda_1966_3_primary_stems_20_32.n3_i35 :
-    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 35)) ℤ_[3] ≃+ Unit) := by
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 3 35)) ℤ_[3] ≃+ ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: toda_1966_3_primary_stems_20_32.n3_i35
@@ -9781,12 +9781,12 @@ theorem toda_1966_3_primary_stems_20_32.n5_i34 :
   sorry
 -- ATLAS-STUB-END: toda_1966_3_primary_stems_20_32.n5_i34
 
--- ATLAS-STUB-BEGIN: toda_1966_3_primary_stems_20_32.n5_i35  sha256:97dcbed4158fcdf0
+-- ATLAS-STUB-BEGIN: toda_1966_3_primary_stems_20_32.n5_i35  sha256:5100b004af5d3d99
 /-- Atlas table cell `toda_1966_3_primary_stems_20_32.n5_i35`: 3-primary components of odd spheres, stems 20–32 (Toda, iterated suspensions II).
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1966_3_primary_stems_20_32/ -/
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_1966_3_primary_stems_20_32/ -/
 theorem toda_1966_3_primary_stems_20_32.n5_i35 :
-    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 35)) ℤ_[3] ≃+ ZMod 3) := by
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 5 35)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: toda_1966_3_primary_stems_20_32.n5_i35

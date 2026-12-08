@@ -3930,3 +3930,13 @@ have to decide; if unclear, make it go to didn't understand").
   Cloudflare challenge ("Just a moment..."), not bypassed; arXiv has no human-written preprint of the release (newest
   hits: equivariant resolution for T-varieties, 2611.18258, unrelated) | TODO item D1: effort resolution_lean_2026
   stays `announced`, note beyond_char_p_inverted_and_resolution_2026 unchanged; no data rests on the release
+
+## Log, 2026-12-08 (Claude, data items of the decision table: D8, D12, D13, D24, A1)
+
+- 2026-12-08 | Toda2003, scan with OCR layer (Ravenel archive `otherpapers/Toda03-ocr.pdf`, sha256 43f6d32f03137f3a) |
+  table 5.6, rows k = 30 and k = 32, printed p. 60 (PDF p. 67), 150 dpi and a 300 dpi crop measured against the column
+  header; Theorem 5.2 (1) and (3), printed p. 51 (PDF p. 58), 130 dpi | k = 30: an upper chain from n = 5 to 15 ending
+  "=⟨β₁³⟩" over a lower row of single dots at n = 3, …, 15, so two dots at n = 5; k = 32: one dot at n = 3; Theorem
+  5.2(1): removable simple unstable element ab₂ at (n,k) = (3,32), (3): the k = 30 chain from n = 5 ending in ⟨β₁³⟩ |
+  π₃₅(S⁵:3) = (Z/3)², π₃₅(S³:3) = Z/3 entered in toda_1966_3_primary_stems_20_32 (the atlas follows the later source);
+  erratum toda_1965_1966_three_primary_stem_30_32 resolved
