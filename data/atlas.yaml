@@ -7691,6 +7691,54 @@ families:
       date: '2026-12-04'
       note: 'the cell π^s_17 (m = 17, j = 0) is left to Toda''s table, where the group is known; the stems m are the atlas''s arithmetic from the degrees |η| = 1, |ν| = 3, |κ| = 14, |κ̄| = 20, |Δ| = 24 in tmf_*; the paper lists the classes x, not the stems'
     added: '2026-12-04'
+  - id: afh_rational_punctured_affine_space
+    atlas: motivic_unstable
+    title: 'Rationally, the sections of $\pi_{i,0}(\mathbb{A}^n\smallsetminus0)$ are motivic cohomology (Asok–Fasel–Hopkins)'
+    params: [n, i]
+    where: n >= 2 and i >= n - 1
+    target: {p: 2*n - 1, q: n}
+    source: {a: i, b: 0}
+    base: {id: perfect_field, requires: [nonreal]}
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value: {latex: 'K^{(@{n})}_{@{i+1}}\otimes\mathbb{Q}', plain: 'KQ^(@{n})_@{i+1}'}
+    statement: >-
+      **Rationalized.** Over a field $k$ that is not formally real and for $n\geq2$, the fundamental class
+      $\mathbb{A}^n\smallsetminus0\simeq Q_{2n-1}\to K(\mathbb{Z}(n),2n-1)$ is a $\mathbb{Q}$-$\mathbb{A}^1$-weak equivalence
+      (Asok–Fasel–Hopkins, Theorem 5.3.3), the motivic analogue of Serre's rational equivalence
+      $S^{2n-1}\to K(\mathbb{Z},2n-1)$. On sections over $k$ it gives
+      $\pi_{i,0}(\mathbb{A}^n\smallsetminus0)(k)\otimes\mathbb{Q}\cong H^{2n-1-i,n}(k;\mathbb{Q})$, written in the atlas as the
+      Adams weight $n$ piece $K^{(n)}_{i+1}(k)\otimes\mathbb{Q}$ of rational K-theory, which is that group. At $i=2n-1$ this is
+      $H^{0,n}(k;\mathbb{Q})$, and for $i\geq2n-1$ the vanishing of these groups is the Beilinson–Soulé conjecture in
+      weight $n$ (Corollary 5.3.7; problem `afh_rational_vanishing_punctured_affine_space`); below $i=n-1$ the groups are
+      $0$ by connectivity, and $H^{p,n}(k)=0$ for $p>n$.
+    sketch: >-
+      Both spaces are $\mathbb{A}^1$-simply connected, hence weakly $\mathbb{A}^1$-nilpotent, so the $\mathbb{Q}$-$\mathbb{A}^1$-weak
+      equivalence induces isomorphisms $\pi_i(-)\otimes\mathbb{Q}$ on homotopy sheaves (Corollary 4.3.10). The proof of
+      Corollary 5.3.7 evaluates $\pi_i(K(\mathbb{Z}(n),2n-1))(L)=H^{2n-1-i,n}(L,\mathbb{Z})$ for a field $L/k$; with $L=k$,
+      and $\otimes\mathbb{Q}$ commuting with sections over a field (a Nisnevich stalk), this is the value. The atlas's
+      steps: the simple connectivity of both sides and the passage to sections.
+    techniques: []
+    citations:
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5.3.3 and its proof (v3, p. 57)', note: 'k not formally real, n > 1: Q_{2n−1} → K(Z(n), 2n − 1) of (5.2) is a Q-A¹-weak equivalence'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Corollary 5.3.7 and its proof (v3, p. 58)', note: 'π_i^{A¹}(K(Z(n), 2n − 1))(L) = H^{2n−1−i,n}(Spec L, Z); Beilinson–Soulé in weight n ⇔ π_i^{A¹}(A^n ∖ 0)_Q(L) = 0 for i ≥ 2n − 1'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Corollary 4.3.10 (v3, p. 45)', note: 'k perfect: a map of weakly A¹-nilpotent spaces is an R-A¹-weak equivalence iff it induces isomorphisms π_i(−)_R, i ≥ 1'}
+      - {ref: AsokFaselHopkins2022Localization, locator: 'Theorem 5 (v3, pp. 3–4); §5.3 before Theorem 5.3.3 (p. 56)', note: 'Q_{2n−1} ≅ A^n ∖ 0; the map (5.2) is the fundamental class'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-08'
+      note: >-
+        Theorem 5.3.3 with its proof (p. 57), Lemma 5.3.6 and Corollary 5.3.7 with its proof (p. 58) and Corollary 4.3.10
+        (p. 45) read on the page images (100 dpi) of arXiv 1909.05185v3; the introduction and (5.2) as read for the note
+        `beyond_rational_motivic_spheres` (2026-12-05). The paper's $\pi^{\mathbb{A}^1}_i$ is the atlas's $\pi_{i,0}$. The
+        restriction to the contraction index $b=0$ and to sections over the base is the atlas's: the contracted sheaves
+        would need the contraction of the motivic cohomology sheaves, not read at a locator here. The paper allows any
+        field that is not formally real; the atlas's base is perfect, which only narrows it.
+    added: '2026-12-08'
+    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: serre_rational_unstable_q
     atlas: classical_unstable
     title: 'Rationally, $\pi_i(S^n)$ is $\mathbb{Q}$ for $i=n$ and, for $n$ even, $i=2n-1$ (Serre)'
@@ -18504,8 +18552,9 @@ notes:
       cohomology: on a field $L/k$, $\pi^{\mathbb{A}^1}_i$ becomes $H^{2n-1-i,n}(L,\mathbb{Q})$. For $S^{2n,n}=(\mathbb{P}^1)^{\wedge n}$,
       $S^{2n,n}\to K(\mathbb{Z}(n),2n)\to K(\mathbb{Z}(2n),4n)$ is a rational fibre sequence, and the $\mathbb{A}^1$-EHP sequence
       splits once 2 is inverted. Complex realization gives back Serre's statements. Vanishing above the expected degree is
-      the Beilinson–Soulé conjecture (problem `afh_rational_vanishing_punctured_affine_space`). The atlas holds no
-      rationalized values.
+      the Beilinson–Soulé conjecture (problem `afh_rational_vanishing_punctured_affine_space`). The atlas enters the
+      rationalized sections $\pi_{i,0}(\mathbb{A}^n\smallsetminus0)(k)\otimes\mathbb{Q}$ as the family
+      `afh_rational_punctured_affine_space` (2026-12-08).
     about:
       - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 2, b: 0}}
       - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 0}}

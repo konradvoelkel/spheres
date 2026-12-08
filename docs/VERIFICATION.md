@@ -3873,3 +3873,12 @@ have to decide; if unclear, make it go to didn't understand").
   this homotopy class η_4 ∈ π_{16,9}(S^{0,0})"; η²η_4 the composite S^{18,11} → Σ^{18,11}S/η → Σ^{−2,−1}S/η → S^{0,0};
   P^n(η²η_4) = (Φ_{n+1})_*(i), non trivial for n ≥ 0 | andrews_eta_4_c (new, audit point B1: the cell π_{16,9} over C,
   2-completed, bounded nonzero)
+- 2026-12-08 | AsokFaselHopkins2022Localization, arXiv 1909.05185v3 (the literature cache's PDF, sha256 f56b505c8846b6d0)
+  | Theorem 5.3.3 and its proof, p. 57; Lemma 5.3.6, Corollary 5.3.7 and its proof, p. 58; Corollary 4.3.10, p. 45; 100
+  dpi | "If k is a field that is not formally real, then for every integer n > 1, the map Q_{2n−1} → K(Z(n), 2n − 1) of
+  (5.2) is a Q-A¹-weak equivalence"; π_i^{A¹}(K(Z(n), 2n − 1))(L) = [Σ^i Spec L_+, K(Z(n), 2n − 1)]_{A¹} =
+  H^{2n−1−i,n}(Spec L, Z); Beilinson–Soulé in weight n ⇔ π_i^{A¹}(A^n ∖ 0)_Q(L) = 0 for i ≥ 2n − 1; Cor. 4.3.10: for
+  weakly A¹-nilpotent spaces over a perfect field, R-A¹-weak equivalence ⇔ isomorphisms π_i(−)_R | family
+  afh_rational_punctured_affine_space (new, TODO item D7): the sections π_{i,0}(A^n ∖ 0)(k) ⊗ Q = H^{2n−1−i,n}(k; Q),
+  written K^{(n)}_{i+1} ⊗ Q (the vocabulary's symbol for that group), n ≥ 2, i ≥ n − 1, k perfect and not formally
+  real; only b = 0 (the contraction of the motivic cohomology sheaves not read at a locator)
