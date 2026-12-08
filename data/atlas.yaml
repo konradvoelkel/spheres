@@ -24494,7 +24494,7 @@ efforts:
           - WeakFactorizationAndEmbedded.weakFactorization
           - resolutionAllFieldsLargeCharacteristic
       - url: https://www.math.ias.edu/~bhatt/resolutions/
-        label: release page (not read on 2026-12-07; behind a bot check)
+        label: release page (not read on 2026-12-07 or 2026-12-08; behind a bot check both times)
     people:
       - anonymous (the Lean code; second hand)
       - Bhargav Bhatt and János Kollár (released it; second hand)
@@ -24512,7 +24512,8 @@ efforts:
       mixed-characteristic resolution or semistable reduction from this release is conditional and unverified until
       human-written preprints and an audit of the Lean definitions and axioms exist. No atlas item rests on it today (note
       `beyond_char_p_inverted_and_resolution_2026`). Not 𝔸¹-homotopy theory: the record is here because the
-      characteristic-$p$ cells invert $p$.
+      characteristic-$p$ cells invert $p$. Looked again on 2026-12-08: the release page still behind a bot check, and no
+      human-written preprint on arXiv (search of abstracts for resolution in positive characteristic); status unchanged.
     unconfirmed: true
 formalization_targets:
   - item: toda_unstable_table

@@ -3925,3 +3925,8 @@ have to decide; if unclear, make it go to didn't understand").
   sphere after inverting primes) and Maity 2026 (2606.22887, birational Freudenthal) do not touch these cells.
   Schmidt–Strunk 2018 was read on 2026-12-07 (above) | TODO item D14: verification notes of pi1_s1_gm_open and
   spec_z_pi_3_2_of_s_3_2 record the search; both stay open
+- 2026-12-08 | release page https://www.math.ias.edu/~bhatt/resolutions/ (one request) and an arXiv abstract search
+  ("resolution of singularities" AND "positive characteristic", newest first) | — | the page answers 403 with a
+  Cloudflare challenge ("Just a moment..."), not bypassed; arXiv has no human-written preprint of the release (newest
+  hits: equivariant resolution for T-varieties, 2611.18258, unrelated) | TODO item D1: effort resolution_lean_2026
+  stays `announced`, note beyond_char_p_inverted_and_resolution_2026 unchanged; no data rests on the release
