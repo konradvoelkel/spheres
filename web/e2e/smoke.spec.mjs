@@ -452,6 +452,31 @@ test("titles: item titles are cut to 70 characters where a clause ends, with the
   expect(intro(other)).not.toBe(intro(html));
 });
 
+test("schema.org: stem, sphere and Lean pages are WebPages with author, licence, their atlas's Dataset and the spellings; stubs name what they point to", async ({ request }) => {
+  const graphOf = async (p) => ldOf(await (await request.get(p)).text())[0]["@graph"];
+  const stem = (await graphOf("/classical-stable/stem/61/")).find((x) => x["@type"] === "WebPage");
+  expect(stem.about.alternateName).toEqual(["pi_61^s", "pi^s_{61}", "61-stem"]);
+  expect(stem.author).toMatchObject({ "@id": expect.stringMatching(/#author$/), name: expect.any(String) });
+  expect(stem.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+  expect(stem.isPartOf.map((x) => x["@id"])).toContain("https://spheres.konradvoelkel.com/#dataset-classical_stable");
+  const sphere = (await graphOf("/classical-unstable/s/10/")).find((x) => x["@type"] === "WebPage");
+  expect(sphere.about.alternateName).toContain("pi_{10+k}(S^10)");
+  const lean = (await graphOf("/classical-unstable/t/stem_33_low_spheres/lean/")).find((x) => x["@type"] === "WebPage");
+  expect(lean.isPartOf.map((x) => x["@id"])).toContain("https://spheres.konradvoelkel.com/classical-unstable/t/stem_33_low_spheres/");
+  // an item page's references are stubs with a name, not bare @id
+  const item = (await graphOf("/classical-stable/e/classical_stable_pi_61/")).find((x) => x["@type"] === "WebPage");
+  for (const ref of [item.author, ...item.isPartOf]) expect(ref.name, ref["@id"]).toBeTruthy();
+  // the roadmap says what it is; llms.txt does not promise what the pages lack
+  const roadmap = await (await request.get("/lean/")).text();
+  expect(metaOf(roadmap).title).toMatch(/Lean 4.*homotopy groups of spheres/);
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).not.toContain("every page also links its own data");
+  expect(llms).toContain("/conventions/");
+  const home = await (await request.get("/")).text();
+  expect(home).toContain("the stable range");
+  expect(home).toContain("https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres");
+});
+
 test("dates: an item page's lastmod is its own newest date, shown in a <time> and given as dateModified", async ({ request }) => {
   const xml = readFileSync("dist/sitemap.xml", "utf8");
   const lastmod = new Map([...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map((m) => [new URL(m[1]).pathname, m[2]]));
@@ -901,7 +926,7 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   test.skip(NO_AUDIT, NO_AUDIT_WHY);
   const w = watch(page, baseURL);
   await page.goto("/lean/");
-  await expect(page.locator("h1")).toHaveText("Formalization roadmap");
+  await expect(page.locator("h1")).toHaveText("Lean 4 formalization of homotopy groups of spheres: roadmap");
   await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while it depends on a placeholder or on sorry");
   const cards = page.locator(".cards.lean-summary .card");
   await expect(cards).toHaveCount(5);

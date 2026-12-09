@@ -1301,24 +1301,39 @@ function atlasDesc(a) {
 }
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 const atlasDatasetId = (aid) => `${ORIGIN}/#dataset-${aid}`;
+// What a page says of the nodes it points to: the @id and enough to name them (Google resolves @id within one document;
+// the full nodes are on the home page: SEO audit 2026-12-09).
+const personRef = () => ({ "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR });
+const siteRef = () => ({ "@type": "WebSite", "@id": `${ORIGIN}/#website`, name: SITE, url: `${ORIGIN}/` });
+const siteDatasetRef = () => ({ "@type": "Dataset", "@id": `${ORIGIN}/#dataset`, name: SITE, url: `${ORIGIN}/` });
+const atlasDatasetRef = (aid) => ({ "@type": "Dataset", "@id": atlasDatasetId(aid), name: `${SITE}: ${atlasHead(aid)}`, url: `${ORIGIN}${atlasCanon(aid)}` });
+/** The graph of a page that is not an item: a WebPage (author, licence, the site and the atlas's Dataset it belongs to, what
+ *  it is `about` with its plain-text spellings) next to its breadcrumbs. */
+const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [] }) => ({ "@graph": [
+  { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: descText(title), description: descText(description), inLanguage: "en",
+    isPartOf: [siteRef(), ...(atlas ? [atlasDatasetRef(atlas)] : []), ...parts], author: personRef(), license: CC_BY, ...(about ? { about } : {}) },
+  breadcrumbs(trail)] });
 /** An atlas as a schema.org Dataset (Google Dataset Search): its cells file, CC BY 4.0, a part of the site's Dataset.
  *  The same node sits in the home page's hasPart; the author is referenced by @id (the home page defines it). */
 const atlasDataset = (a) => ({ "@type": "Dataset", "@id": atlasDatasetId(a.id), name: `${SITE}: ${atlasHead(a.id)}`, url: `${ORIGIN}${atlasCanon(a.id)}`,
-  description: atlasDesc(a), creator: { "@id": `${ORIGIN}/#author` }, license: CC_BY, isAccessibleForFree: true, inLanguage: "en",
-  isPartOf: { "@id": `${ORIGIN}/#dataset` },
+  description: atlasDesc(a), creator: personRef(), license: CC_BY, isAccessibleForFree: true, inLanguage: "en",
+  isPartOf: siteDatasetRef(),
   distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/${a.path}-cells.json` }] });
 for (const a of B.atlases) {
   for (const pg of a.pages) {
     if (!a.paged) continue;
     const sphere = metaText(pg.sphere_tex);
     const n = valueCount(pg);
+    const pgTitle = `Homotopy groups of ${sphere}, ${atlasWords(a.id)}`;
+    const pgDesc = `The ${atlasWords(a.id)} homotopy groups of ${sphere}${a.bases.length > 1 ? " over each base" : ""}: ${n ? `${n} with a value, each with its status and source theorem,` : "nothing catalogued yet beyond the vanishing range,"} and what the maps to other atlases say.`;
     page(`${atlasPath(a.id)}s/${pg.key}/`, {
-      title: `Homotopy groups of ${sphere}, ${atlasWords(a.id)}`,
-      description: `The ${atlasWords(a.id)} homotopy groups of ${sphere}${a.bases.length > 1 ? " over each base" : ""}: ${n ? `${n} with a value, each with its status and source theorem,` : "nothing catalogued yet beyond the vanishing range,"} and what the maps to other atlases say.`,
+      title: pgTitle,
+      description: pgDesc,
       body: explorerBody(a, pg, false), script: true,
       // nothing beyond the vanishing range: kept for readers, out of search and the sitemap (Konrad 2026-12-07)
       noindex: n === 0,
-      ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]]) });
+      ld: pageGraph({ path: `${atlasPath(a.id)}s/${pg.key}/`, title: pgTitle, description: pgDesc, atlas: a.id,
+        trail: [["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]], about: { "@type": "Thing", name: `homotopy groups of ${sphere}`, alternateName: asciiTex(`\\pi_*(${pg.sphere_tex})`) } }) });
   }
   const pg = defaultPage(a);
   page(atlasPath(a.id), { title: atlasTitle(a.id), description: atlasDesc(a), body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id),
@@ -1537,13 +1552,13 @@ function itemMeta(it, k) {
   const ref = (w) => ({ "@id": workLd(w)["@id"] });
   const claim = { "@type": "Claim", name: descText(metaText(it.title)), ...(it.group_tex ? { alternateName: asciiTex(it.group_tex) } : {}), text: ldText(it.statement || it.title),
     ...(first ? { firstAppearance: ref(first) } : {}), ...(works.length ? { appearance: works.map(ref) } : {}) };
-  const atlasDs = { "@id": atlasDatasetId(it.atlas) };
+  const atlasDs = atlasDatasetRef(it.atlas);
   // a table is a dataset in its own right: what it holds is its source's, so it is based on that source
   const table = k === "table" ? { "@type": "Dataset", "@id": `${ORIGIN}${path}#table`, name: descText(metaText(it.title)), url: `${ORIGIN}${path}`,
-    description: descText(description), license: CC_BY, isAccessibleForFree: true, inLanguage: "en", creator: { "@id": `${ORIGIN}/#author` },
+    description: descText(description), license: CC_BY, isAccessibleForFree: true, inLanguage: "en", creator: personRef(),
     isPartOf: atlasDs, ...(works.length ? { isBasedOn: works.map(ref) } : {}) } : null;
   const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: descText(title), description: descText(description),
-    inLanguage: "en", isPartOf: [{ "@id": `${ORIGIN}/#website` }, atlasDs], dateModified: date, author: { "@id": `${ORIGIN}/#author` }, license: CC_BY,
+    inLanguage: "en", isPartOf: [siteRef(), atlasDs], dateModified: date, author: personRef(), license: CC_BY,
     ...(works.length ? { citation: works.map(ref) } : {}), mainEntity: table ? { "@id": table["@id"] } : claim };
   return { title, lastmod: date, description, ...(newer ? { noindex: "follow" } : {}),
     ld: { "@graph": [webPage, ...(table ? [table] : []), ...works.map(workLd), breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
@@ -1757,11 +1772,14 @@ function tableLeanPage(t) {
   const ss = LEAN_BY.statements[t.id];
   const nProved = provedOf(ss);
   const name = descText(metaText(t.title));
+  const leanDesc = clip(`The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: ${nProved ? `${nProved} proved in Lean` : "none proved in Lean yet"}.`, 165);
   page(leanPageUrl(t.id), {
     title: leanTitle(name),
-    description: clip(`The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: ${nProved ? `${nProved} proved in Lean` : "none proved in Lean yet"}.`, 165),
+    description: leanDesc,
     lastmod: itemDate(t),
-    ld: breadcrumbs([["Atlases", "/"], [atlasHead(t.atlas), atlasCanon(t.atlas)], [itemTitle(t), itemUrl(t.id)], ["Lean", null]]),
+    ld: pageGraph({ path: leanPageUrl(t.id), title: leanTitle(name), description: leanDesc, atlas: t.atlas, parts: [{ "@type": "WebPage", "@id": `${ORIGIN}${itemUrl(t.id)}` }],
+      trail: [["Atlases", "/"], [atlasHead(t.atlas), atlasCanon(t.atlas)], [itemTitle(t), itemUrl(t.id)], ["Lean", null]],
+      about: { "@type": "Thing", name: `Lean 4 statements of ${name}` } }),
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${inline(atlases[t.atlas].label, t.id)}</a> › table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>
 <h1>Lean 4 statements of the table ${titleHtml(t)}</h1>
 <p class="lede">Each of the ${plural(ss.length, "value")} of <a href="${itemUrl(t.id)}">the table</a> as a Lean 4 theorem, generated from the data: ${nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : ""}${ss.length - nProved ? `${ss.length - nProved} with the proof not yet formalized (<code>sorry</code>)` : "none with <code>sorry</code>"}. The values themselves, with their notes and sources, are on <a href="${itemUrl(t.id)}">the table's page</a>.</p>
@@ -2043,11 +2061,13 @@ for (const n of SPHERE_NS) {
     `Below, every group π<sub>${n}+k</sub>(${S}) the atlas has, for k = 0 to ${kMax}: its value, its status and its source, down to the theorem or table.`;
   const desc = fitList(`Homotopy groups of ${sphereWords(n)}: `, known.map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}`),
     `${known.length ? "" : "what is known of each group"}; each with status and source.`, 165);
+  const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`, sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
   page(sphereUrl(n), {
-    title: `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`,
-    description: desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`,
+    title: sTitle,
+    description: sDesc,
     noindex: thin,
-    ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`Homotopy groups of ${S}`, null]]),
+    ld: pageGraph({ path: sphereUrl(n), title: sTitle, description: sDesc, atlas: a.id, trail: [["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`Homotopy groups of ${S}`, null]],
+      about: { "@type": "Thing", name: `homotopy groups of ${sphereWords(n)}`, alternateName: [`pi_{${n}+k}(S^${n})`, `pi_k(S^${n})`] } }),
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by sphere</p>
 <h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>
 <p class="lede">${lede}</p>
@@ -2104,11 +2124,13 @@ for (const [k, c] of STEM_CELLS) {
   const descTail = " With its status, its source and the unstable groups of the stem.";
   const desc = z ? (descZ.length + descTail.length <= 168 ? descZ + descTail : descZ)
     : fitList(`${P}, the ${ordinal(k)} stable homotopy group of spheres: `, parts.length ? parts : ["nothing catalogued yet"], ". Each with status and source.", 165);
+  const stTitle = `${P}: the ${ordinal(k)} stable homotopy group of spheres`;
   page(STEM_PAGE.get(k), {
-    title: `${P}: the ${ordinal(k)} stable homotopy group of spheres`,
+    title: stTitle,
     description: desc,
     noindex: thin,
-    ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`${P}, the ${ordinal(k)} stable stem`, null]]),
+    ld: pageGraph({ path: STEM_PAGE.get(k), title: stTitle, description: desc, atlas: a.id, trail: [["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`${P}, the ${ordinal(k)} stable stem`, null]],
+      about: { "@type": "Thing", name: `the ${ordinal(k)} stable homotopy group of spheres`, alternateName: [`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`] } }),
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by stem</p>
 <h1>π<sub>${k}</sub><sup>s</sup>: the ${ordinal(k)} stable homotopy group of spheres</h1>
 <p class="lede">${lede}</p>
@@ -2227,6 +2249,7 @@ const author = { "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_A
 const DATASET_PUBLISHED = "2026-12-06";
 // For newcomers, right under the grid (it stood above the console: SEO audit 2026-12-07, the grid started 700 px down).
 const NEW_HERE = `<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and <a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, an AI model; the last step is a proof in Lean, not an expert's review: <a href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>
+<p class="legend newhere">The groups stop depending on n once n ≥ k+2 (the stable range): π<sub>n+k</sub>(S<sup>n</sup>) is then the stable stem π<sub>k</sub><sup>s</sup>, for example π<sub>1</sub><sup>s</sup> = ℤ/2, π<sub>2</sub><sup>s</sup> = ℤ/2 and π<sub>3</sub><sup>s</sup> = ℤ/24; they are in <a href="/classical-stable/">the classical stable atlas</a>. For an introduction outside the atlas: <a href="https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres" rel="noopener">Wikipedia</a>, <a href="https://ncatlab.org/nlab/show/homotopy+groups+of+spheres" rel="noopener">nLab</a>, and Hatcher's <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" rel="noopener">Algebraic Topology</a>, §4.1.</p>
 `;
 page("/", {
   // the searched words first (SEO audit 2026-12-07)
@@ -2412,8 +2435,8 @@ const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 // proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this number first)
 const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;
 page("/lean/", {
-  title: "Formalization roadmap", description: "Every statement of the atlases as Lean 4, the placeholders for what mathlib and TauCeti are missing, and what is skipped and why.", sub: LEAN_SUB,
-  body: `<h1>Formalization roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
+  title: "Lean 4 formalization of homotopy groups of spheres: roadmap", description: "Every statement of the atlases as Lean 4, the placeholders for what mathlib and TauCeti are missing, and what is skipped and why.", sub: LEAN_SUB,
+  body: `<h1>Lean 4 formalization of homotopy groups of spheres: roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the motivic, C₂-equivariant and étale statements are stated against opaque placeholders. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>. The useful output is the list of notions a formalization would need first, and the statements that need none.</p>
 <div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
     const sm = atlasSummary(LN, aid);
     return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
@@ -2872,6 +2895,8 @@ writeFileSync(join(OUT, "robots.txt"), STAGING ? "User-agent: *\nDisallow: /\n" 
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
 // It promises /stem/<k>/ for every k of a range: the stems are that range, without a gap (checked below).
 const STEM_KS = [...STEM_PAGE.keys()].sort((x, y) => x - y);
+const STEM_IDX = STEM_KS.filter((k) => !pageMeta.get(STEM_PAGE.get(k))?.noindex); // the pages that may be indexed (the last may be noindex)
+const mb = (f) => `${(statSync(join(OUT, f)).size / 1048576).toFixed(statSync(join(OUT, f)).size > 10485760 ? 0 : 1)} MB`;
 writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 
 > Curated, citable atlases of the homotopy groups of spheres, one per homotopy theory (classical, motivic,
@@ -2879,20 +2904,22 @@ writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 > source with a locator and states its hypotheses; \`status\` is the state of mathematics, \`verification.level\` the
 > state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code MIT.
 
-Read the JSON files below instead of the HTML pages: every page also links its own data in its head
-(\`<link rel="alternate" type="application/json">\`). Cite a release and commit (${RELEASE || "unreleased"}, ${VERSION}).
+Read the JSON files below instead of the HTML pages. The pages of atlases, tables and items with a data file link it in
+their head (\`<link rel="alternate" type="application/json">\`); the stem and sphere pages do not: their values are in the
+cells file of their atlas. Cite a release and commit (${RELEASE || "unreleased"}, ${VERSION}).
 
 ## Data
 
-- [All cells](${ORIGIN}/data/cells.json): every cell of every atlas with value, status, sources and verification ([schema](${ORIGIN}/data/cells.schema.json))
+- [All cells](${ORIGIN}/data/cells.json): every cell of every atlas with value, status, sources and verification, ${mb("data/cells.json")} ([schema](${ORIGIN}/data/cells.schema.json))
 ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/data/${a.path}-cells.json): the cells of one atlas`).join("\n")}
-- [The whole dataset](${ORIGIN}/atlas.json): entries, families, rules, maps, references, techniques ([schema](${ORIGIN}/atlas.schema.json))
+- [The whole dataset](${ORIGIN}/atlas.json): entries, families, rules, maps, references, techniques, ${mb("atlas.json")} ([schema](${ORIGIN}/atlas.schema.json))
 - [Data overview](${ORIGIN}/data/): what each file holds, and which fields are stable
 
 ## Pages
 
 ${B.atlases.map((a) => `- [${plainLabel(a.label)}](${ORIGIN}/${a.path}/): the grid`).join("\n")}
-${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}${sphereUrl(SPHERE_NS[0])}): ${ORIGIN}${atlasPath(GU.id)}s/<n>/ for n = ${SPHERE_NS[0]} to ${SPHERE_NS.at(-1)}, every group pi_{n+k}(S^n) with value, status and source\n` : ""}${STEM_PAGE.size ? `- [Stable stems, one page per stem](${ORIGIN}${STEM_PAGE.values().next().value}): ${ORIGIN}${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_KS[0]} to ${STEM_KS.at(-1)}, the stem pi_k^s with value, status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n` : ""}- [About](${ORIGIN}/about/): what the atlas is, conventions, how to cite
+${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}${sphereUrl(SPHERE_NS[0])}): ${ORIGIN}${atlasPath(GU.id)}s/<n>/ for n = ${SPHERE_NS[0]} to ${SPHERE_NS.at(-1)}, every group pi_{n+k}(S^n) with value, status and source\n` : ""}${STEM_PAGE.size ? `- [Stable stems, one page per stem](${ORIGIN}${STEM_PAGE.values().next().value}): ${ORIGIN}${atlasPath(GS.id)}stem/<k>/ for k = ${STEM_IDX[0]} to ${STEM_IDX.at(-1)}, the stem pi_k^s with value, status and source, and the entries about it (all listed on ${ORIGIN}${atlasPath(GS.id)}#by-stem)\n` : ""}- [About](${ORIGIN}/about/): what the atlas is, how to cite
+- [Conventions](${ORIGIN}/conventions/): notation, the marks in the grids, what the statuses mean
 - [Lean](${ORIGIN}/lean/): the Lean statements and which are proved
 - [References](${ORIGIN}/refs/)
 
@@ -2900,7 +2927,7 @@ ${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}$
 
 - [Open problems](${ORIGIN}/open/)
 - [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature
-- [Contribute](${ORIGIN}/contribute/)
+- [Contribute](${ORIGIN}/contribute/)${REPO ? `\n- [Repository](${REPO}): the data (data/atlas.yaml, CC BY 4.0), the generator and the Lean statements (MIT)` : ""}
 `);
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
