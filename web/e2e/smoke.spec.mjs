@@ -435,6 +435,15 @@ test("titles: item titles are cut to 70 characters where a clause ends, with the
   expect(new Set(titles).size).toBe(titles.length);
   const lean = metaOf(await (await request.get("/classical-stable/t/ravenel_five_primary_stems_91_126/lean/")).text()).title;
   expect(lean).toMatch(/^Lean 4.*table.*91 to 126/);
+  // a table's Lean page says what the table states (its own text and sources), not only the generic legend; it stays indexable
+  const html = await (await request.get("/classical-unstable/t/stem_33_low_spheres/lean/")).text();
+  expect(html).toContain("<h2>What the table states</h2>");
+  expect(html).toContain("the known unstable groups of the 33-stem");
+  expect(html).toContain("/classical-unstable/t/stem_33_low_spheres/#citations");
+  expect(html).not.toMatch(/<meta name="robots"/);
+  const other = await (await request.get("/classical-unstable/t/oda_stems_25_31/lean/")).text();
+  const intro = (h) => h.match(/<h2>What the table states<\/h2>([\s\S]*?)<dl class="facts">/)[1];
+  expect(intro(other)).not.toBe(intro(html));
 });
 
 test("dates: an item page's lastmod is its own newest date, shown in a <time> and given as dateModified", async ({ request }) => {

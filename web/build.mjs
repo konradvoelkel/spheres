@@ -1744,6 +1744,13 @@ function leanTitle(name) {
   const tries = [`Lean 4 statements of the table ${name}`, `Lean 4 statements of the table ${bare}`, `Lean 4 statements: table ${bare}`, `Lean 4: table ${bare}`];
   return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
 }
+/** What the table states, in its own words, and the definitions its Lean statements use: the text that tells a table's Lean
+ *  page from the others (SEO report 2026-12-09: the pages looked alike), above the facts and the code. */
+function leanTableIntro(t, ss) {
+  const defs = [...new Set(ss.flatMap((s) => s.uses || []))].filter((n) => ADAPTER.decls[n]).sort();
+  return `<h2>What the table states</h2>\n${t.statement ? statementAnswer(t).replace('href="#citations"', `href="${itemUrl(t.id)}#citations"`) : ""}` +
+    `<p>${plural(ss.length, "statement")} in Lean, one per cell of ${titleHtml(t)}, written on mathlib and TauCeti${defs.length ? `; the definitions they use: ${defs.map((n) => `<a href="${GLOSSARY_PAGE}#${leanDefAnchor(n)}"><code>${esc(n)}</code></a>`).join(", ")}` : ""}.</p>`;
+}
 function tableLeanPage(t) {
   const ss = LEAN_BY.statements[t.id];
   const nProved = provedOf(ss);
@@ -1756,10 +1763,11 @@ function tableLeanPage(t) {
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${inline(atlases[t.atlas].label, t.id)}</a> › table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>
 <h1>Lean 4 statements of the table ${titleHtml(t)}</h1>
 <p class="lede">Each of the ${plural(ss.length, "value")} of <a href="${itemUrl(t.id)}">the table</a> as a Lean 4 theorem, generated from the data: ${nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : ""}${ss.length - nProved ? `${ss.length - nProved} with the proof not yet formalized (<code>sorry</code>)` : "none with <code>sorry</code>"}. The values themselves, with their notes and sources, are on <a href="${itemUrl(t.id)}">the table's page</a>.</p>
+${leanTableIntro(t, ss)}
 ${leanFacts(ss)}
 ${adapterLine(ss)}
 ${ss.map((s) => stmtBlock(s, false)).join("")}
-${LEAN_LEGEND}`,
+<details class="lean"><summary>How these statements are made</summary>${LEAN_LEGEND}</details>`,
   });
 }
 
