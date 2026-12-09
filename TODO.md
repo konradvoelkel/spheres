@@ -29,20 +29,26 @@ sections below follow it.
 - [ ] Main-thread time on `/` and `/classical-unstable/` (Lighthouse TBT 550–680 ms; `gridmap.js` 439 ms, about
   16k DOM nodes, 2,600 buttons, which also fill an agent's accessibility-tree cap): build the grid in chunks
   (`scheduler.yield`), delegated handlers, a roving tabindex. Worked: TBT under 200 ms on mobile.
-- [ ] Schema: a Dataset node on each atlas page with the `@id` of the home Dataset's `hasPart` entry; JSON-LD on
-  `/refs/` that defines each reference once, item pages pointing to it by `@id`; item pages `isPartOf` their atlas's
-  Dataset; `firstAppearance` the original source, not a textbook (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher).
+- [ ] `firstAppearance` of an item is the citation marked original, else the oldest work cited; where the data
+  mark a textbook original (π₆₁ˢ names Ravenel 2003, Hopf's theorem Hatcher), name the first source instead (data work).
 - [ ] Phone: wide tables clipped with no scroll cue (`/classical-unstable/s/10/`, `/lean/`); tap targets under 24 px;
   the main navigation wraps to three rows.
 - [ ] Extracted text: the 434 formulas KaTeX renders carry their MathML and TeX annotation into extracted text (each
-  reads about three times); 132 titles are over 70 characters (long data titles).
+  reads about three times); 33 titles are still over 70 characters (long qualifiers kept to tell items apart, 3 over 90).
 - [ ] Smaller: the Mimura and Mimura–Mori–Oda table pages that cover the same cells do not link each other; stem pages
   0–19 name Hatcher in their first sentence (the original is Toda 1962); π₃(S²) cites Hatcher, not Hopf 1931, and does
   not link `classical_hopf_iso`; `//about/` answers 200 instead of a redirect; HSTS without `includeSubDomains`; no
   `security.txt`; the home page's JSON alternate is the classical unstable cells, not `/data/cells.json`.
 - [ ] Search Console, about 2026-12-14: sitemap warnings at 0 (they date from the staging robots.txt), the home page
   indexed; then the queries.
-- [ ] Konrad: a link from konradvoelkel.com to the atlas (the subdomain has no links of its own yet).
+- [ ] Konrad: a link from konradvoelkel.com to the atlas (the subdomain has no links of its own yet). The external
+  SEO report of 2026-12-09 (section E) adds, all yours to do: the nLab pages on stable and motivic homotopy groups of
+  spheres and Wikipedia's "Homotopy groups of spheres" (a reference or external link), Lean Zulip (`#maths`) and the
+  Tau Ceti / mathlib community project lists, an arXiv or survey citation (`CITATION.cff`), a Zenodo DOI
+  (`.zenodo.json`, M11).
+- [ ] Search Console, two weeks after the deploy: the 36 table `/lean/` pages (indexable, with their own text since
+  2026-12-09) against the thin-content risk the report names; if Google leaves them unindexed, `noindex: "follow"`
+  for those with nothing proved in `tableLeanPage`.
 
 ## M11 — Ready to publish the repository (PLAYBOOK §5.10)
 

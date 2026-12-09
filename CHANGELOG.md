@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-09 — The external SEO report: Dataset on every atlas and table, shorter titles, plain-text spellings
+
+- Checked against the build: the report was partly out of date (the home page already had a Dataset, items a Claim with
+  its sources and `dateModified`; no title carries an author; there are 37 `/lean/` pages, not hundreds, each with its
+  own statements). Done: a `Dataset` (CC BY 4.0, cells file) on each atlas page, on each table page (based on its source
+  works); each work defined once, in `/refs/` and in the graph of the page that cites it; item pages with author,
+  licence, the atlas's Dataset and `citation`; a build gate for dangling `@id` and Dataset without licence.
+- Titles of items and table Lean pages cut at a clause end to 70 characters, the searched words kept: 190 were longer,
+  33 are. The plain-text spelling of a group (`pi_{9,5}(S^{6,3})`, `pi^s_86`, `86-stem`) as `alternateName` and as an
+  "Also written" line on entries, stem and sphere pages. Lean pages of tables open with what the table states, its
+  sources and the definitions used, and stay indexable (no `noindex`: they carry the "proved in Lean" level).
+
 ## 2026-12-08 — The test suite three times faster
 
 - `pytest -n auto` here: 228 s → 76 s, CPU 1,997 s → 395 s; 734 tests as before. The real atlas is parsed and
