@@ -387,17 +387,41 @@ test("schema.org: the dataset with its parts and publisher, the author's ORCID, 
   const [doc] = ldOf(html);
   const pg = doc["@graph"].find((x) => x["@type"] === "WebPage");
   expect(doc["@graph"].some((x) => x["@type"] === "BreadcrumbList")).toBe(true);
+  // the works are nodes of the page's graph, the claim and the page point to them by @id
+  const byId = (id) => doc["@graph"].find((x) => x["@id"] === id);
   const claim = pg.mainEntity;
   expect(claim["@type"]).toBe("Claim");
   expect(claim.text).toContain("Wang and Xu prove");
-  expect(claim.appearance.map((w) => w.name)).toContain("The triviality of the 61-stem in the stable homotopy groups of spheres");
-  for (const w of [claim.firstAppearance, ...claim.appearance]) {
+  const appearance = claim.appearance.map((w) => byId(w["@id"]));
+  expect(appearance.map((w) => w.name)).toContain("The triviality of the 61-stem in the stable homotopy groups of spheres");
+  for (const w of [byId(claim.firstAppearance["@id"]), ...appearance]) {
     expect(["ScholarlyArticle", "Book"]).toContain(w["@type"]);
     expect(w.author.length).toBeGreaterThan(0);
     expect(w.datePublished).toMatch(/^\d{4}$/);
   }
-  expect(claim.appearance.find((w) => w.name.startsWith("The triviality")).url).toBe("https://arxiv.org/abs/1601.02184");
-  expect(claim.appearance.some((w) => (w.identifier || "").startsWith("https://doi.org/"))).toBe(true);
+  expect(appearance.find((w) => w.name.startsWith("The triviality")).url).toBe("https://arxiv.org/abs/1601.02184");
+  expect(appearance.some((w) => (w.identifier || "").startsWith("https://doi.org/"))).toBe(true);
+  // the page: author, licence, the atlas's dataset it belongs to, the cited works
+  expect(pg.author["@id"]).toMatch(/#author$/);
+  expect(pg.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+  expect(pg.isPartOf.map((x) => x["@id"])).toContain("https://spheres.konradvoelkel.com/#dataset-classical_stable");
+  expect(pg.citation.length).toBe(appearance.length);
+});
+
+test("schema.org: each atlas page a Dataset with its cells file, each table a Dataset based on its sources, /refs/ defines the works", async ({ request }) => {
+  const atlas = ldOf(await (await request.get("/classical-stable/")).text())[0]["@graph"];
+  const ds = atlas.find((x) => x["@type"] === "Dataset");
+  expect(ds["@id"]).toMatch(/#dataset-classical_stable$/);
+  expect(ds.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+  expect(ds.isPartOf["@id"]).toMatch(/#dataset$/);
+  expect(ds.distribution[0].contentUrl).toMatch(/\/data\/[a-z0-9-]+-cells\.json$/);
+  const doc = ldOf(await (await request.get("/classical-unstable/t/toda_unstable_table/")).text())[0]["@graph"];
+  const table = doc.find((x) => x["@type"] === "Dataset");
+  expect(table.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+  expect(table.isBasedOn.length).toBeGreaterThan(0);
+  expect(doc.find((x) => x["@type"] === "WebPage").mainEntity["@id"]).toBe(table["@id"]);
+  const refs = ldOf(await (await request.get("/refs/")).text())[0]["@graph"];
+  expect(refs.filter((x) => ["Book", "ScholarlyArticle"].includes(x["@type"])).length).toBeGreaterThan(100);
 });
 
 test("dates: an item page's lastmod is its own newest date, shown in a <time> and given as dateModified", async ({ request }) => {

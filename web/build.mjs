@@ -1297,6 +1297,14 @@ function atlasDesc(a) {
   for (const more of [own && ` ${own}`, " With the maps to the other atlases."]) if (more && d.length + more.length <= 160) d += more;
   return d;
 }
+const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
+const atlasDatasetId = (aid) => `${ORIGIN}/#dataset-${aid}`;
+/** An atlas as a schema.org Dataset (Google Dataset Search): its cells file, CC BY 4.0, a part of the site's Dataset.
+ *  The same node sits in the home page's hasPart; the author is referenced by @id (the home page defines it). */
+const atlasDataset = (a) => ({ "@type": "Dataset", "@id": atlasDatasetId(a.id), name: `${SITE}: ${atlasHead(a.id)}`, url: `${ORIGIN}${atlasCanon(a.id)}`,
+  description: atlasDesc(a), creator: { "@id": `${ORIGIN}/#author` }, license: CC_BY, isAccessibleForFree: true, inLanguage: "en",
+  isPartOf: { "@id": `${ORIGIN}/#dataset` },
+  distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/${a.path}-cells.json` }] });
 for (const a of B.atlases) {
   for (const pg of a.pages) {
     if (!a.paged) continue;
@@ -1311,7 +1319,8 @@ for (const a of B.atlases) {
       ld: breadcrumbs([["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [sphere, null]]) });
   }
   const pg = defaultPage(a);
-  page(atlasPath(a.id), { title: atlasTitle(a.id), description: atlasDesc(a), body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id) });
+  page(atlasPath(a.id), { title: atlasTitle(a.id), description: atlasDesc(a), body: explorerBody(a, pg, true), script: true, canonical: atlasCanon(a.id),
+    ld: { "@graph": [atlasDataset(a), breadcrumbs(defaultTrail(atlasPath(a.id), atlasTitle(a.id)))] } });
 }
 
 // ---------- item pages ----------
@@ -1502,12 +1511,20 @@ function itemMeta(it, k) {
   const works = [...new Map(cites.map((c) => [c.ref, refs[c.ref]])).values()];
   // where the claim first appeared: the citation marked original, else the oldest work cited
   const first = refs[cites.find((c) => c.role === "original")?.ref] || [...works].sort((x, y) => x.year - y.year)[0];
+  // each work once in the page's graph, the claim and the page pointing to it by @id (the same nodes /refs/ defines)
+  const ref = (w) => ({ "@id": workLd(w)["@id"] });
   const claim = { "@type": "Claim", name: descText(metaText(it.title)), text: ldText(it.statement || it.title),
-    ...(first ? { firstAppearance: workLd(first) } : {}), ...(works.length ? { appearance: works.map(workLd) } : {}) };
+    ...(first ? { firstAppearance: ref(first) } : {}), ...(works.length ? { appearance: works.map(ref) } : {}) };
+  const atlasDs = { "@id": atlasDatasetId(it.atlas) };
+  // a table is a dataset in its own right: what it holds is its source's, so it is based on that source
+  const table = k === "table" ? { "@type": "Dataset", "@id": `${ORIGIN}${path}#table`, name: descText(metaText(it.title)), url: `${ORIGIN}${path}`,
+    description: descText(description), license: CC_BY, isAccessibleForFree: true, inLanguage: "en", creator: { "@id": `${ORIGIN}/#author` },
+    isPartOf: atlasDs, ...(works.length ? { isBasedOn: works.map(ref) } : {}) } : null;
   const webPage = { "@type": "WebPage", "@id": `${ORIGIN}${path}`, url: `${ORIGIN}${path}`, name: descText(title), description: descText(description),
-    inLanguage: "en", isPartOf: { "@id": `${ORIGIN}/#website` }, dateModified: date, mainEntity: claim };
+    inLanguage: "en", isPartOf: [{ "@id": `${ORIGIN}/#website` }, atlasDs], dateModified: date, author: { "@id": `${ORIGIN}/#author` }, license: CC_BY,
+    ...(works.length ? { citation: works.map(ref) } : {}), mainEntity: table ? { "@id": table["@id"] } : claim };
   return { title, lastmod: date, description, ...(newer ? { noindex: "follow" } : {}),
-    ld: { "@graph": [webPage, breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
+    ld: { "@graph": [webPage, ...(table ? [table] : []), ...works.map(workLd), breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
 }
 // The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
 const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
@@ -2186,9 +2203,7 @@ page("/", {
       measurementTechnique: ["Transcription from the literature, each value with its source's theorem, table or page",
         "Checked against the cited statement at its locator (citation checked)", "Formalization in Lean 4 on mathlib and TauCeti"],
       // one dataset per atlas, each with its cells file
-      hasPart: ATLAS_ORDER.map((id) => atlases[id]).map((a) => ({ "@type": "Dataset", name: `${SITE}: ${atlasHead(a.id)}`, url: `${ORIGIN}${atlasCanon(a.id)}`,
-        description: atlasDesc(a), creator: { "@id": author["@id"] }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true,
-        distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/data/${a.path}-cells.json` }] })),
+      hasPart: ATLAS_ORDER.map((id) => atlases[id]).map(atlasDataset),
       keywords: ["homotopy groups of spheres", "stable homotopy groups of spheres", "motivic homotopy theory", "A1-homotopy theory",
         "C2-equivariant homotopy theory", "étale homotopy theory", "algebraic topology"],
       distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${ORIGIN}/atlas.json` },
@@ -2586,6 +2601,7 @@ const unseenSection = !UNSEEN.length ? "" :
     `<br><span class="legend">${r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet."}</span></li>`).join("")}</ol>`;
 page("/refs/", {
   title: "References", description: "The literature cited by the atlases, with the results that cite each source.", script: true,
+  ld: { "@graph": [...refsNewest.map(workLd), breadcrumbs([["Atlases", "/"], ["References", null]])] },
   body: `<h1>References</h1>${UNSEEN.length ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
     `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>` : ""}<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
     `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
@@ -2877,7 +2893,17 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   for (const m of html.matchAll(/data-(?:src|preview)="([^"]*)"/g)) if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
   if (/<script(?![^>]*(type="module" src="\/assets\/(app|download)\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    try { if (JSON.parse(m[1])["@context"] !== "https://schema.org") throw new Error("no @context"); } catch (e) { problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`); }
+    try {
+      const ld = JSON.parse(m[1]);
+      if (ld["@context"] !== "https://schema.org") throw new Error("no @context");
+      // every @id a page points to is defined on the page or is one of the site's fixed nodes (home page); every Dataset
+      // has a licence (Google Dataset Search needs name, description and, best, licence and a source or a distribution)
+      const nodes = ld["@graph"] || [ld], defined = new Set(nodes.map((n) => n["@id"]).filter(Boolean));
+      const site = new Set([`${ORIGIN}/#website`, `${ORIGIN}/#author`, `${ORIGIN}/#dataset`, ...B.atlases.map((a) => atlasDatasetId(a.id))]);
+      const refsIn = (v) => (Array.isArray(v) ? v.flatMap(refsIn) : v && typeof v === "object" ? (Object.keys(v).length === 1 && v["@id"] ? [v["@id"]] : Object.values(v).flatMap(refsIn)) : []);
+      for (const n of nodes) for (const id of refsIn(Object.values(n))) if (!defined.has(id) && !site.has(id)) problems.push(`${relative(OUT, f)}: JSON-LD points to ${id}, defined nowhere`);
+      for (const n of nodes.filter((x) => x["@type"] === "Dataset")) if (!n.license || !n.description || !(n.distribution || n.isBasedOn || n.hasPart)) problems.push(`${relative(OUT, f)}: Dataset without licence, description, or distribution/source`);
+    } catch (e) { problems.push(`${relative(OUT, f)}: JSON-LD ${e.message}`); }
   }
   if ((html.match(/<title>/g) || []).length !== 1 || (html.match(/<meta name="description"/g) || []).length !== 1) problems.push(`${relative(OUT, f)}: not one title and one description`);
   if (/\son[a-z]+=/i.test(html.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, ""))) problems.push(`${relative(OUT, f)}: inline event handler`);
