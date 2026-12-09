@@ -144,3 +144,19 @@ export function asciiTex(tex) {
   return String(tex).replace(/\\(?:mathbb|mathbf|mathrm|mathcal|operatorname)\{([^{}]*)\}/g, "$1").replace(/\\[,;:! ]/g, " ")
     .replace(/\\([A-Za-z]+)/g, "$1").replace(/\s+/g, " ").trim();
 }
+
+/** A title within `max` characters for a search result (the report of 2026-12-09: 190 titles were over 70): whole, else cut
+ *  where a clause ends (", ", " over ", " in ", ": ", never inside brackets), the longest start that fits and keeps at least
+ *  25 characters, else at the last space with an ellipsis. The page's heading keeps the whole title. */
+export function shortTitle(t, max = 70) {
+  if (t.length <= max) return t;
+  let depth = 0, cut = -1;
+  for (let i = 0; i < max; i++) {
+    const c = t[i];
+    if ("([{".includes(c)) depth++; else if (")]}".includes(c)) depth--;
+    else if (!depth && i >= 25 && (/^(, |: )/.test(t.slice(i, i + 2)) || /^ (over|in|for|at|and|with|after) /.test(t.slice(i, i + 9)))) cut = i;
+  }
+  if (cut > 0) return t.slice(0, cut);
+  const sp = t.lastIndexOf(" ", max - 1);
+  return `${t.slice(0, sp > 25 ? sp : max - 1)}…`;
+}

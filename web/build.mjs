@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex } from "./lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1395,7 +1395,10 @@ function valueStmt(e, over = "", withLoc = true) {
 }
 const lcFirst = (t) => t.replace(/^(The|A|An) /, (m) => m.toLowerCase());
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function seoTitle(it, kind) {
+const KEYWORD = /homotopy groups?\b|\btables?\b|\bstems\b/i;
+/** `head` + `tail` within `room` characters: the head is cut (shortTitle), the tail, which carries the searched words, stays. */
+const withTail = (head, tail, room) => `${shortTitle(descText(head), Math.max(room - descText(tail).length, 30))}${tail}`;
+function seoTitle(it, kind, room = 70) {
   const t = stemWords(itemTitle(it));
   const stmt = kind === "entry" ? valueStmt(it) : null;
   if (stmt) {
@@ -1404,20 +1407,24 @@ function seoTitle(it, kind) {
     const full = groupPlain(it.group_tex), g = full.replace(/\(.*\)$/, "");
     const rest = descText(lcFirst(t)).replace(new RegExp(`^(?:the [^π]*?)?(?:${reEsc(full)}|${reEsc(g)}(?= over| in|,))\\s*`), "");
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
-    return !rest ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group` : /^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`;
+    return shortTitle(!rest ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group` : /^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`, room);
   }
   // what it is after the statement, shorter where the whole would pass 70 characters (SEO audit 2026-12-07, second pass:
-  // 171 titles were longer, up to 133): a table is "table", a result of a stable atlas is about its "stems"
-  const fits = (x) => descText(x).length <= 70;
+  // 171 titles were longer, up to 133): a table is "table", a result of a stable atlas is about its "stems"; the title
+  // itself is cut where a clause ends so that the searched words stay (SEO report 2026-12-09: 190 were over 70)
+  const fits = (x) => descText(x).length <= room;
   if (kind === "table") {
-    if (/\btables?\b/i.test(t)) return t;
+    if (KEYWORD.test(t)) return fitKeeping(t, room);
     const full = `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
-    return fits(full) ? full : `${t}: table`;
+    return fits(full) ? full : withTail(t, ": table", room);
   }
-  if (/homotopy group/i.test(t)) return t;
+  if (/homotopy group/i.test(t)) return fitKeeping(t, room);
   const full = `${t}: ${atlasWords(it.atlas)} homotopy groups`;
-  return fits(full) || !STABLE_ATLASES.has(it.atlas) ? full : `${t}: ${atlasWords(it.atlas)} stems`;
+  if (fits(full)) return full;
+  return STABLE_ATLASES.has(it.atlas) ? withTail(t, `: ${atlasWords(it.atlas)} stems`, room) : withTail(t, `: ${atlasWords(it.atlas)} homotopy groups`, room);
 }
+/** A title that already names what it is: cut to the room unless the cut loses the searched words. */
+const fitKeeping = (t, room) => { const c = shortTitle(descText(t), room); return KEYWORD.test(c) ? c : t; };
 /** The atlases of stable groups, whose groups are called stems. */
 const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).map((a) => a.id));
 /** An item page's heading: its title's statement, without the site's name (SEO audit 2026-12-07, second pass: the
@@ -1499,12 +1506,25 @@ const DISTINCT_DESC = new Set();
   for (const [k, xs] of ITEM_KINDS) for (const it of xs) { const d = descText(itemDesc(it, k)); byDesc.set(d, [...(byDesc.get(d) || []), it.id]); }
   for (const ids of byDesc.values()) if (ids.length > 1) ids.forEach((id) => DISTINCT_DESC.add(id));
 }
+// Items whose cut title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at most the whole title).
+const TITLE_ROOMS = [70, 85, 100, 999];
+const TITLE_ROOM = {};
+{
+  const room = (it) => { const r = TITLE_ROOMS[TITLE_ROOM[it.id] || 0]; return SUPERSEDED_BY[it.id] ? r - 12 : r; };
+  for (let step = 0; step < TITLE_ROOMS.length; step++) {
+    const byTitle = new Map();
+    for (const [k, xs] of ITEM_KINDS) for (const it of xs) { const t = seoTitle(it, k, room(it)).toLowerCase(); byTitle.set(t, [...(byTitle.get(t) || []), it.id]); }
+    const clash = [...byTitle.values()].filter((ids) => ids.length > 1).flat();
+    if (!clash.length) break;
+    clash.forEach((id) => { TITLE_ROOM[id] = Math.min((TITLE_ROOM[id] || 0) + 1, TITLE_ROOMS.length - 1); });
+  }
+}
 /** Title, description, lastmod and schema.org of an item page (SEO audit 2026-12-07: 97 descriptions repeated the
  *  title, 207 were cut inside their source). */
 function itemMeta(it, k) {
   const kind = KIND_WORDS_OF[k];
   const newer = entries[SUPERSEDED_BY[it.id]];
-  const title = `${newer ? "Superseded: " : ""}${seoTitle(it, kind)}`;
+  const title = `${newer ? "Superseded: " : ""}${seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0))}`;
   const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));
   const path = itemUrl(it.id), date = itemDate(it);
   const cites = (it.citations || []).filter((c) => refs[c.ref]);
@@ -1717,12 +1737,19 @@ function leanSection(id, facts = "") {
   return `${out.join("\n")}${LEAN_LEGEND}`;
 }
 /** A table's Lean page: every statement, one per value, unfolded; the table's page keeps the values. */
+/** "Lean 4 statements of the table X", within 70 characters where X allows: without X's closing parenthesis (the author),
+ *  then shorter words, so that what tells the tables apart (the range of stems) stays. */
+function leanTitle(name) {
+  const bare = name.replace(/ \([^()]*\)$/, "");
+  const tries = [`Lean 4 statements of the table ${name}`, `Lean 4 statements of the table ${bare}`, `Lean 4 statements: table ${bare}`, `Lean 4: table ${bare}`];
+  return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
+}
 function tableLeanPage(t) {
   const ss = LEAN_BY.statements[t.id];
   const nProved = provedOf(ss);
   const name = descText(metaText(t.title));
   page(leanPageUrl(t.id), {
-    title: `Lean 4 statements of the table ${name}`,
+    title: leanTitle(name),
     description: clip(`The ${fmtN(ss.length)} values of the table ${name} as Lean 4 theorems on mathlib and TauCeti, one per value: ${nProved ? `${nProved} proved in Lean` : "none proved in Lean yet"}.`, 165),
     lastmod: itemDate(t),
     ld: breadcrumbs([["Atlases", "/"], [atlasHead(t.atlas), atlasCanon(t.atlas)], [itemTitle(t), itemUrl(t.id)], ["Lean", null]]),
@@ -2925,6 +2952,7 @@ for (const [p, m] of pageMeta) {
   if (m.description === own || m.description.startsWith(own)) problems.push(`${p}: description repeats the title`);
   if (/[{}\\]/.test(m.description)) problems.push(`${p}: description has a brace or backslash: ${m.description}`);
   if (/[{}\\]/.test(m.title)) problems.push(`${p}: title has a brace or backslash: ${m.title}`);
+  if (descText(m.title).length > 130) problems.push(`${p}: title of ${descText(m.title).length} characters (search results show about 60): ${m.title}`);
   if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);
   const [top, kindDir] = p.split("/").slice(1);
   if (atlasesByPath[top] && (p === `/${top}/` || ["e", "f", "r", "t", "s"].includes(kindDir)) && !(/homotopy groups?\b|\btables?\b|\bstems\b/i.test(own) || /^π[^:]* = /.test(own)))

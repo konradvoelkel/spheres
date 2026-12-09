@@ -424,6 +424,19 @@ test("schema.org: each atlas page a Dataset with its cells file, each table a Da
   expect(refs.filter((x) => ["Book", "ScholarlyArticle"].includes(x["@type"])).length).toBeGreaterThan(100);
 });
 
+test("titles: item titles are cut to 70 characters where a clause ends, with the searched words kept, the Lean titles tell tables apart", async ({ request }) => {
+  const xml = readFileSync("dist/sitemap.xml", "utf8");
+  const paths = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => new URL(m[1]).pathname).filter((p) => /\/[eftr]\/[^/]+\/(lean\/)?$/.test(p));
+  expect(paths.length).toBeGreaterThan(300);
+  const titles = [];
+  for (const p of paths) titles.push(metaOf(await (await request.get(p)).text()).title);
+  expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(50);
+  expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
+  expect(new Set(titles).size).toBe(titles.length);
+  const lean = metaOf(await (await request.get("/classical-stable/t/ravenel_five_primary_stems_91_126/lean/")).text()).title;
+  expect(lean).toMatch(/^Lean 4.*table.*91 to 126/);
+});
+
 test("dates: an item page's lastmod is its own newest date, shown in a <time> and given as dateModified", async ({ request }) => {
   const xml = readFileSync("dist/sitemap.xml", "utf8");
   const lastmod = new Map([...xml.matchAll(/<loc>([^<]*)<\/loc><lastmod>([^<]*)<\/lastmod>/g)].map((m) => [new URL(m[1]).pathname, m[2]]));

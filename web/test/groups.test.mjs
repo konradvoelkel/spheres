@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey, primePowers, combinedBound, absorbed, asciiTex } from "../lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey, primePowers, combinedBound, absorbed, asciiTex, shortTitle } from "../lib/groups.mjs";
 
 const two = { kind: "completion", at: 2 };
 const three = { kind: "completion", at: 3 };
@@ -127,4 +127,13 @@ test("asciiTex: the TeX of a group as typed into a search box", () => {
   assert.equal(asciiTex("\\pi^s_{86}"), "pi^s_{86}");
   assert.equal(asciiTex("\\pi_{0,0}(\\mathbb{1})"), "pi_{0,0}(1)");
   assert.ok(!asciiTex("\\pi_{1,-1}(\\mathbb{1})\\,\\otimes\\mathbb{Z}").includes("\\"));
+});
+
+test("shortTitle: whole if it fits, else cut at a clause end outside brackets, else at a word with an ellipsis", () => {
+  assert.equal(shortTitle("The first stem", 70), "The first stem");
+  const long = "The second Milnor–Witt stem vanishes in weight above 4, odd characteristic, characteristic inverted";
+  assert.equal(shortTitle(long, 70), "The second Milnor–Witt stem vanishes in weight above 4");
+  assert.equal(shortTitle("π₁,₀(𝟙) = Kᴹ₂/3, characteristic inverted, over a low-dimensional field of characteristic 2", 40), "π₁,₀(𝟙) = Kᴹ₂/3, characteristic…");
+  const hard = shortTitle("Weight zero of an algebraically closed field of characteristic p positive and more", 50);
+  assert.ok(hard.length <= 50 && hard.endsWith("…"));
 });
