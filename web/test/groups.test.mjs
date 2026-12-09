@@ -133,7 +133,8 @@ test("shortTitle: whole if it fits, else cut at a clause end outside brackets, e
   assert.equal(shortTitle("The first stem", 70), "The first stem");
   const long = "The second Milnor–Witt stem vanishes in weight above 4, odd characteristic, characteristic inverted";
   assert.equal(shortTitle(long, 70), "The second Milnor–Witt stem vanishes in weight above 4");
-  assert.equal(shortTitle("π₁,₀(𝟙) = Kᴹ₂/3, characteristic inverted, over a low-dimensional field of characteristic 2", 40), "π₁,₀(𝟙) = Kᴹ₂/3, characteristic…");
-  const hard = shortTitle("Weight zero of an algebraically closed field of characteristic p positive and more", 50);
-  assert.ok(hard.length <= 50 && hard.endsWith("…"));
+    // no clause end in reach: the whole title, never an ellipsis
+  const whole = "Weight zero of an algebraically closed field of characteristic p positive and more";
+  assert.equal(shortTitle(whole, 50), whole);
+  assert.ok(!shortTitle("π₁,₀(𝟙) = Kᴹ₂/3, characteristic inverted over a field", 40).includes("…"));
 });

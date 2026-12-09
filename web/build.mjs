@@ -142,6 +142,8 @@ const plainMath = (s) => String(s).replace(/\$([^$]*)\$/g, (m) => plainLabel(m))
 const verifBadge = (v) => `<span class="badge ${v.level}" title="${esc(plainMath([v.by && v.level !== "unverified" ? `${VERIF_LABEL[v.level]} by ${v.by}${v.date ? ` on ${v.date}` : ""}.` : "", v.note || ""].filter(Boolean).join(" ")))}">${VERIF_LABEL[v.level]}${byModel(v) ? " by Claude" : ""}</span>`;
 
 const UNI = [
+  // \bar\kappa has a macron and keeps the space after it ("κ has order 8", it was "κhas": SEO audit 2026-12-09)
+  [/\\bar\s*\\kappa(?![a-zA-Z])\s*/g, "κ\u0304 "],
   // whole commands first, so that \beta and \zeta are not read as \b + η (UX review 2026-12-06: "ℓ-completion … is -ℤℓ"
   // had lost its ⊗)
   ...[["otimes", "⊗"], ["oplus", "⊕"], ["times", "×"], ["to", "→"], ["infty", "∞"], ["cong", "≅"], ["simeq", "≃"], ["zeta", "ζ"],
@@ -1431,7 +1433,7 @@ const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).ma
  *  headings had kept the atlas's own words, "The 61-stem is trivial" under the title "π₆₁ˢ = 0: …"). Where the title
  *  starts with the item's own title, that part is typeset; a title that leads with a value is plain Unicode. */
 function itemH1(it, kind) {
-  const t = seoTitle(it, kind), own = metaText(it.title);
+  const t = seoTitle(it, kind, 999), own = metaText(it.title); // the heading keeps the whole title (the <title> is cut)
   return t.startsWith(own) ? `${titleHtml(it)}${esc(descText(t.slice(own.length)))}` : esc(descText(t));
 }
 /** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */

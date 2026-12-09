@@ -430,9 +430,15 @@ test("titles: item titles are cut to 70 characters where a clause ends, with the
   expect(paths.length).toBeGreaterThan(300);
   const titles = [];
   for (const p of paths) titles.push(metaOf(await (await request.get(p)).text()).title);
-  expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(50);
+  expect(titles.filter((t) => t.includes("…")), "a title cut with an ellipsis").toEqual([]);
+  expect(titles.filter((t) => t.length > 70).length, "titles over 70 characters").toBeLessThan(160);
   expect(Math.max(...titles.map((t) => t.length))).toBeLessThanOrEqual(135);
   expect(new Set(titles).size).toBe(titles.length);
+  // the heading of an item page keeps the whole title, never cut
+  for (const p of paths.filter((x) => !x.endsWith("/lean/")).slice(0, 80)) {
+    const h1 = (await (await request.get(p)).text()).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
+    expect(h1, p).not.toContain("…");
+  }
   const lean = metaOf(await (await request.get("/classical-stable/t/ravenel_five_primary_stems_91_126/lean/")).text()).title;
   expect(lean).toMatch(/^Lean 4.*table.*91 to 126/);
   // a table's Lean page says what the table states (its own text and sources), not only the generic legend; it stays indexable
