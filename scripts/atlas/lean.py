@@ -21,7 +21,9 @@ stable stems (`StableStem`), the others their placeholders. The map `stab_classi
 stabilization `stabClassical`; the other maps are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
-hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`.
+hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
+expression language, `is_prime(n)` is `Nat.Prime (Int.toNat n)` and `adams_m(k)` is `adamsM k` (`Core.lean`,
+a natural number, so a slot over `ℕ` takes it without hypothesis); the others have no rendering.
 """
 
 from __future__ import annotations
@@ -325,6 +327,14 @@ def _lean(n: ast.AST, names: Mapping[str, str]) -> str:
         and len(n.args) == 1
     ):
         return f"Nat.Prime (Int.toNat {_paren_arg(_lean(n.args[0], names))})"
+    if (
+        isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "adams_m"
+        and len(n.args) == 1
+    ):
+        # `adamsM : ℤ → ℕ` (Core.lean), read over ℤ here; `nexpr` takes it as ℕ directly
+        return f"(adamsM {_paren_arg(_strip(_lean(n.args[0], names)))} : ℤ)"
     if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
         raise Unexpressible(
             f"the function {n.func.id} has no Lean rendering", "expression"
@@ -363,11 +373,18 @@ def zexpr(i: Ix) -> str:
     return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
 
 
+# a whole index that is `adams_m(…)`, as `lean_expr` renders it (the outer parentheses stripped)
+ADAMS_M = re.compile(r"adamsM (.+) : ℤ")
+
+
 def nexpr(i: Ix, ctx: Ctx) -> str:
     if isinstance(i, int):
         if i < 0:
             raise Unexpressible(f"negative index {i} in a slot over ℕ", "index")
         return str(i)
+    nat = ADAMS_M.fullmatch(i.e)
+    if nat:  # a natural number already: no `0 ≤` hypothesis, no `toNat`
+        return f"(adamsM {nat[1]})"
     ctx.hyp(f"0 ≤ {i.e}")
     return (
         f"{zexpr(i)}.toNat"

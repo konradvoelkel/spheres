@@ -13,6 +13,7 @@ import Mathlib.Tactic.NormNum.Prime
 import Mathlib.LinearAlgebra.TensorProduct.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Int.Basic
+import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
 
 /-!
@@ -218,5 +219,17 @@ def IsExtension (A G B : Type*) [AddCommGroup A] [AddCommGroup G] [AddCommGroup 
 /-- `A . B` for a group that is only known to be a group (e.g. a low homotopy group). -/
 def IsExtension' (A G B : Type*) [AddCommGroup A] [AddGroup G] [AddCommGroup B] : Prop :=
   ∃ (f : A →+ G) (g : G →+ B), Function.Injective f ∧ Function.Surjective g ∧ f.range = g.ker
+
+/-! ## Functions that values use
+
+The functions of the data's expression language (SPEC §2.4, `scripts/atlas/expr.py`) that a statement needs. -/
+
+/-- Adams' `m(2s)` for the stem `k = 4s - 1`: the denominator of `B_{2s}/4s`, with mathlib's Bernoulli
+numbers (Adams, J(X) IV, §2; `adams_m` in `scripts/atlas/expr.py`). It is the order of the image of `J` in
+`π^s_k`: 24, 240, 504, 480 for `k = 3, 7, 11, 15`. The atlas uses it only for `k = 4s - 1` with `s ≥ 1`; for
+other `k` the value means nothing. -/
+def adamsM (k : ℤ) : ℕ :=
+  let s := ((k + 1) / 4).toNat
+  (bernoulli (2 * s) / (4 * s : ℚ)).den
 
 end AtlasOfSpheres

@@ -262,7 +262,9 @@ agrees for a positive divisor), and two functions of one argument, computed exac
 $k=3,7,11,15,19$; J(X) IV), an error for other $k$; and `landweber_b(n)`, Landweber's $b_n$ (Ann. of Math. 89,
 1969, §2: $a_n=2^{\theta(n)}$, $\theta(n)=\#\{0<k<n: k\equiv0,1,2,4 \bmod 8\}$, $b_n=2a_n$, or $4a_n$ for
 $4\mid n$). Later added: `two_part(n)` and `is_prime(n)` (false below 2). A function has no Lean rendering, except `is_prime(n)`, which is
-`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7): an item that needs one in Lean is skipped (category `expression`).
+`Nat.Prime (Int.toNat n)` (2026-12-07, §5.7), and `adams_m(k)`, which is `adamsM k` in `Core.lean`, the denominator of
+mathlib's `bernoulli (2s) / 4s` as a natural number (2026-12-10): an item that needs another one in Lean is skipped
+(category `expression`).
 
 #### 2.3.1 Templated bounds (2026-12-04)
 
@@ -615,8 +617,8 @@ real data.
 ### 5.7 Localized values, bounds and the remaining rules (2026-12-07)
 
 Konrad's first goal for the Lean track (2026-12-07): every statement the atlas makes stated in Lean, on notions that
-are themselves formalized. On the classical side 97 items had no statement; since this section, 1 has none
-(`adams_image_of_j_summand`, whose order needs `adams_m` in Lean).
+are themselves formalized. On the classical side 97 items had no statement; since this section, 1 had none
+(`adams_image_of_j_summand`, whose order needs `adams_m` in Lean), and since 2026-12-10, with `adamsM`, none.
 
 - **Localized classical values** (§13.11, §13.20). The cell of an item completed at $p$ (on the item, or on its base,
   as `two_primary`) is `TensorProduct ℤ G ℤ_[p]`; a rationalized one is `TensorProduct ℤ G ℚ`. The groups of spheres
@@ -631,7 +633,8 @@ are themselves formalized. On the classical side 97 items had no statement; sinc
 - **Bounds of open values** (§2.3.1). `contains A` is `∃ f : A →+ G, Function.Injective f`, `surjects_onto A` is
   `∃ f : G →+ A, Function.Surjective f`, joined by `∧`; the LaTeX of the bound is read as a term (`\mathbb{Z}/8\oplus
   (\mathbb{Z}/3)^{2}` as `Z/8 + (Z/3)^2`), a family's `@{p}` as its parameter; `nonzero` is `Nontrivial G`. A bound
-  with a function (`adams_m`) has no statement (category `expression`); an open value whose bounds are only a `note`
+  with `adams_m` reads it as `adamsM` (a natural number, no hypothesis); one with another function (`two_part`) has no
+  statement (category `expression`); an open value whose bounds are only a `note`
   has none (category `open`).
 - **Exponent and direct-sum rules**: §2.4.1, §2.4.2.
 

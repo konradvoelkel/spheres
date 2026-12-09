@@ -119,10 +119,17 @@ def test_functions_and_floor_division_in_expressions() -> None:
             compile_expr(bad, {"n", "m"})
 
 
-def test_lean_renders_floor_division_but_no_function() -> None:
+def test_lean_renders_floor_division_and_two_functions_only() -> None:
     assert L.lean_expr("(n - 1) // 2", {"n": "n"}) == "(n - 1) / 2"
-    with pytest.raises(L.Unexpressible):
-        L.lean_expr("adams_m(n)", {"n": "n"})
+    assert (
+        L.lean_expr("adams_m(4 * s - 1)", {"s": "s"})
+        == "adamsM ((4 * s) - 1) : ℤ"
+    )
+    assert L.lean_expr("adams_m(n) + 1", {"n": "n"}) == "(adamsM n : ℤ) + 1"
+    assert L.lean_expr("is_prime(n)", {"n": "n"}) == "Nat.Prime (Int.toNat n)"
+    for fn in ("two_part(n)", "landweber_b(n)"):
+        with pytest.raises(L.Unexpressible):
+            L.lean_expr(fn, {"n": "n"})
 
 
 # ---- the rule ------------------------------------------------------------------------------

@@ -102,10 +102,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
-- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 79 items without a statement. Classical, 1:
-  `adams_image_of_j_summand` (`adams_m` in Lean). The other 78 (localized sheaves 54, open sheaf values 14, symbols 7,
-  qualifiers 2, `two_part` 1): new motivic placeholders are welcome, small honest definitions better (Konrad,
-  2026-12-07); first a study of which notions a statement can get without a proof obligation.
+- [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
+  (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
+  welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get
+  without a proof obligation.
 
 - [ ] Leads pipeline (`research/leads-pipeline.md` §12; built 2026-12-07, nothing live): a GitHub machine user and its
   fine-grained token; a separate Anthropic key; both into the server repo's vault; repository settings (allow
@@ -216,7 +216,8 @@ Needs Konrad:
   produce certificates for them; then a page beside `/lean/`.
 
 - [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/archive/lean-paperlib-comparison.md`):
-  mirror its `adamsDenom` to kernel-check `adams_m` for $s=4,\dots,22$ (mathlib only, Apache-2.0 attribution); define
+  mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
+  Apache-2.0 attribution); define
   `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
 - [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's

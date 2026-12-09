@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Every classical item has a Lean statement
+
+- `adamsM k` in `Core.lean`, Adams' m(2s) for the stem k = 4s − 1 as the denominator of mathlib's `bernoulli (2s) / 4s`,
+  is the Lean rendering of the data's `adams_m`. The family `adams_image_of_j_summand` (stems 15–87) is now stated:
+  `ZMod (adamsM (4s − 1))` injects into `StableStem (4s − 1)`. No classical item is left without a statement, and all
+  classical statements rest on mathlib and TauCeti definitions only. Not yet kernel-checked: that `adamsM` gives the
+  atlas's numbers (TODO, PaperLib's `adamsDenom`); that the summand is the image of J (J is not formalized).
+
 ## 2026-12-09 — Full SEO audit (81/100), and what it fixed at once
 
 - Eleven specialist agents on the live site (report local, `private/seo-audit-2026-12-09/`): 81/100 against 83. Most of the

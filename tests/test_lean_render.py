@@ -100,7 +100,7 @@ def test_bounds_become_injections_and_surjections() -> None:
     # `nonzero` is `Nontrivial G`; an open value without bounds has no statement
     nz = domain.Value("?", "?", T.Unknown(), bounds=(("nonzero", ""),))
     assert L.iso("G", nz, "sections", True, ctx()) == "Nontrivial (G)"
-    # a templated order in a family reads the parameter; a computed one has no rendering
+    # a templated order in a family reads the parameter
     c = ctx()
     c.env = {"p": "p"}
     one = domain.Value(
@@ -109,14 +109,28 @@ def test_bounds_become_injections_and_surjections() -> None:
     assert L.iso("G", one, "sections", True, c) == (
         "∃ f : ZMod p.toNat →+ G, Function.Injective f"
     )
+    # adams_m is `adamsM : ℤ → ℕ` (Core.lean): the slot over ℕ takes it without a hypothesis
     fn = domain.Value(
         "?",
         "?",
         T.Unknown(),
         bounds=(("contains", r"\mathbb{Z}/@{adams_m(p)}"),),
     )
+    c = ctx()
+    c.env = {"p": "p"}
+    assert L.iso("G", fn, "sections", True, c) == (
+        "∃ f : ZMod (adamsM p) →+ G, Function.Injective f"
+    )
+    assert c.hyps == []
+    # another function still has no rendering
+    tp = domain.Value(
+        "?",
+        "?",
+        T.Unknown(),
+        bounds=(("contains", r"\mathbb{Z}/@{two_part(p)}"),),
+    )
     with pytest.raises(L.Unexpressible):
-        L.iso("G", fn, "sections", True, c)
+        L.iso("G", tp, "sections", True, c)
 
 
 @pytest.mark.parametrize(

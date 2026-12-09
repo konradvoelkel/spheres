@@ -121,4 +121,14 @@ theorem hm_kappa_bar_192_periodic (j : ℤ) (h : j ≥ 0) :
   sorry
 -- ATLAS-STUB-END: hm_kappa_bar_192_periodic
 
+-- ATLAS-STUB-BEGIN: adams_image_of_j_summand  sha256:3510418456165aca
+/-- Atlas family `adams_image_of_j_summand`: The image of J in stem $4s-1$, of order the denominator of $B_{2s}/4s$ (Adams, Quillen).
+Status open_unknown; verification citation_checked; base spaces (integral) (requires: none).
+Value: ? (contains Z/@{adams_m(4*s-1)}). See https://spheres.konradvoelkel.com/classical-stable/f/adams_image_of_j_summand/ -/
+theorem adams_image_of_j_summand (s : ℤ) (h : s ≥ 4 ∧ s ≤ 22) :
+    ∃ f : ZMod (adamsM ((4 * s) - 1)) →+ StableStem ((4 * s) - 1), Function.Injective f := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: adams_image_of_j_summand
+
 end AtlasOfSpheres.ClassicalStable
