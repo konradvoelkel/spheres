@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey, primePowers, combinedBound, absorbed } from "../lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, locKey, primePowers, combinedBound, absorbed, asciiTex } from "../lib/groups.mjs";
 
 const two = { kind: "completion", at: 2 };
 const three = { kind: "completion", at: 3 };
@@ -120,4 +120,11 @@ test("no combined bound where nothing combines, the value is known, or the group
   assert.equal(combinedBound(known, "integral"), null);
   // a value of a group not known to be abelian is left out: ℤ/3 alone remains
   assert.equal(combinedBound(openCell([z3("a"), ["b", null, { contains: ["\\mathbb{Z}/5"] }, { group_kind: "group" }]]), "integral"), null);
+});
+
+test("asciiTex: the TeX of a group as typed into a search box", () => {
+  assert.equal(asciiTex("\\pi_{9,5}(S^{6,3})"), "pi_{9,5}(S^{6,3})");
+  assert.equal(asciiTex("\\pi^s_{86}"), "pi^s_{86}");
+  assert.equal(asciiTex("\\pi_{0,0}(\\mathbb{1})"), "pi_{0,0}(1)");
+  assert.ok(!asciiTex("\\pi_{1,-1}(\\mathbb{1})\\,\\otimes\\mathbb{Z}").includes("\\"));
 });

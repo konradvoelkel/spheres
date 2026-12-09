@@ -137,3 +137,10 @@ export function absorbed(bounds, cb) {
   const rest = bounds.nonzero || contains.length || bounds.surjects_onto?.length;
   return { ...bounds, contains, ...(rest ? {} : { note: undefined }) };
 }
+
+/** A group's TeX as the plain-text form people type into a search box: `\pi_{9,5}(S^{6,3})` -> `pi_{9,5}(S^{6,3})`,
+ *  `\pi^s_{86}` -> `pi^s_{86}`, `\pi_{0,0}(\mathbb{1})` -> `pi_{0,0}(1)`; no backslash is left. */
+export function asciiTex(tex) {
+  return String(tex).replace(/\\(?:mathbb|mathbf|mathrm|mathcal|operatorname)\{([^{}]*)\}/g, "$1").replace(/\\[,;:! ]/g, " ")
+    .replace(/\\([A-Za-z]+)/g, "$1").replace(/\s+/g, " ").trim();
+}

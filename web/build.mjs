@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed } from "./lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -1513,7 +1513,7 @@ function itemMeta(it, k) {
   const first = refs[cites.find((c) => c.role === "original")?.ref] || [...works].sort((x, y) => x.year - y.year)[0];
   // each work once in the page's graph, the claim and the page pointing to it by @id (the same nodes /refs/ defines)
   const ref = (w) => ({ "@id": workLd(w)["@id"] });
-  const claim = { "@type": "Claim", name: descText(metaText(it.title)), text: ldText(it.statement || it.title),
+  const claim = { "@type": "Claim", name: descText(metaText(it.title)), ...(it.group_tex ? { alternateName: asciiTex(it.group_tex) } : {}), text: ldText(it.statement || it.title),
     ...(first ? { firstAppearance: ref(first) } : {}), ...(works.length ? { appearance: works.map(ref) } : {}) };
   const atlasDs = { "@id": atlasDatasetId(it.atlas) };
   // a table is a dataset in its own right: what it holds is its source's, so it is based on that source
@@ -1751,7 +1751,9 @@ function answerSources(it) {
   const one = (c) => `<a href="/refs/#ref-${esc(c.ref)}">${esc(shortRef(refs[c.ref]))}</a>${c.locator ? `, ${esc(c.locator)}` : ""}`;
   return `${xs.length === 1 ? "source" : "sources"}: ${xs.slice(0, 2).map(one).join("; ")}${xs.length > 2 ? `; and ${xs.length - 2} more <a href="#citations">below</a>` : ""}`;
 }
-const answerP = (first, it) => { const src = answerSources(it); return `<p class="answer">${first}.${src ? ` ${cap(src)}.` : ""}</p>`; };
+/** "Also written pi_{9,5}(S^{6,3})": the plain-text spelling of the group, as it is typed into a search box (SEO report 2026-12-09). */
+const alsoWritten = (...forms) => `<p class="legend also-written">Also written ${forms.map((f) => `<code>${esc(f)}</code>`).join(", ")}.</p>`;
+const answerP = (first, it) => { const src = answerSources(it); return `<p class="answer">${first}.${src ? ` ${cap(src)}.` : ""}</p>${it.group_tex ? alsoWritten(asciiTex(it.group_tex)) : ""}`; };
 /** An entry's answer: "π₆₁ˢ = 0, proved. Sources: …", or what is known of an open group. */
 function entryAnswer(e) {
   const g = `<a href="${cellUrl(e.atlas, e.page, e.target || {}, e.source)}">${tex(e.group_tex, false, e.id)}</a>`;
@@ -2012,6 +2014,7 @@ for (const n of SPHERE_NS) {
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by sphere</p>
 <h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>
 <p class="lede">${lede}</p>
+${alsoWritten(`pi_{${n}+k}(S^${n})`)}
 <p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.${thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : ""}</p>
 <div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. Each group links its cell in the grid.</caption>
 <thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
@@ -2072,6 +2075,7 @@ for (const [k, c] of STEM_CELLS) {
     body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by stem</p>
 <h1>π<sub>${k}</sub><sup>s</sup>: the ${ordinal(k)} stable homotopy group of spheres</h1>
 <p class="lede">${lede}</p>
+${alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`)}
 <div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. The group links its cell in the grid.</caption>
 <thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
 ${table}
