@@ -39,6 +39,19 @@ sections below follow it.
   0–19 name Hatcher in their first sentence (the original is Toda 1962); π₃(S²) cites Hatcher, not Hopf 1931, and does
   not link `classical_hopf_iso`; `//about/` answers 200 instead of a redirect; HSTS without `includeSubDomains`; no
   `security.txt`; the home page's JSON alternate is the classical unstable cells, not `/data/cells.json`.
+- [ ] Full audit 2026-12-09 (81/100; local report `private/seo-audit-2026-12-09/`), left open from its plan: stem titles with
+  the value and the "61-stem" form, set once in the generator; the two pairs of competing table pages (Hatcher p. 339 and
+  Toda 1962; the two Mimura–Toda 20-stem pages) named by source and linked to each other; sitemap `lastmod` from content
+  changes only (340 of 655 carry the build date); `.tablewrap` containment (`/classical-unstable/t/toda_unstable_table/`
+  scrolls sideways at 390 px) and a scroll cue; nav of three rows on a phone; `/favicon.ico`, a manifest, theme-color,
+  twitter:image; public text with internal ids, audit notes, "τηϵand", empty `h2.drawer-title` on 130 pages, 38
+  descriptions over 160; motivic and C₂ sphere pages overlap (the cell chooser inside `<main>`); locators in the
+  classical sphere rows from stem 6 up; thin technique pages; Datasets with version, dates and keywords, a DataCatalog
+  on `/data/`, DataDownload with name and size; "Also written" on the motivic and C₂ sphere pages.
+- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the hashed data and font files, an
+  ETag on `/atlas.json` and `/data/cells.json`, `//about/` redirect, HSTS `includeSubDomains`, `security.txt`.
+- [ ] Search Console, about 2026-12-16: of 16 URLs inspected on 2026-12-09, 9 were indexed, 2 discovered and 5 unknown
+  (`/refs/`, an item page, an `/f/` page, a table `/lean/` page); the first queries.
 - [ ] Search Console, about 2026-12-14: sitemap warnings at 0 (they date from the staging robots.txt), the home page
   indexed; then the queries.
 - [ ] Konrad: a link from konradvoelkel.com to the atlas (the subdomain has no links of its own yet). The external

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-09 — Full SEO audit (81/100), and what it fixed at once
+
+- Eleven specialist agents on the live site (report local, `private/seo-audit-2026-12-09/`): 81/100 against 83. Most of the
+  drop was the title shortening of the same day: 79 titles and headings ended in "…", some without their claim. Fixed: an item
+  page's heading keeps the whole title, a title is never cut with an ellipsis, "κ̄" keeps its space.
+- `/lean/` is titled "Lean 4 formalization of homotopy groups of spheres: roadmap". The JSON-LD of items, tables and
+  atlases names its author, site and atlas Dataset instead of pointing at nodes of other pages; stem, sphere and table
+  Lean pages are WebPages with author, licence, atlas Dataset and the plain-text spellings. `llms.txt` says which pages
+  link their JSON, names the conventions and the repository, and gives file sizes. The home page has a note for newcomers
+  (the stable range, Wikipedia, nLab, Hatcher).
+
 ## 2026-12-09 — The external SEO report: Dataset on every atlas and table, shorter titles, plain-text spellings
 
 - Checked against the build: the report was partly out of date (the home page already had a Dataset, items a Claim with
