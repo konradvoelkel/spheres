@@ -38,7 +38,8 @@ group is abelian for `a - b ≥ 2`.
 For a map `κ : Iᴹ → Y` that sends `∂Iᴹ` to `y₀`, forgetting the action, a
 generalized loop `γ : Iᴺ → Map_*(Y, X)^G` gives the generalized loop
 `(t, s) ↦ γ t (κ s)` of `X` on `Iᴺ⁺ᴹ` (`underlyingLoop`); this respects homotopy and
-concatenation (`underlyingLoop_homotopic`, `underlyingLoop_transAt`), so it is a homomorphism
+concatenation, as every exterior product `(t, s) ↦ μ (κ s, γ t)` of a generalized loop with a map
+`κ : Iᴹ → Z` does (`extLoop_homotopic`, `extLoop_transAt`), so it is a homomorphism
 `π_N(Map_*(Y, X)^G) →* π_{N+M}(X)` (`underlyingHom`). Under the exponential law it is the
 based `G`-map `f : W → X` restricted along `(t, s) ↦ Ψ (t, κ s)`
 (`IsSmashMap.underlyingLoop_eq`). For `Y = S^{bσ}` and `κ` TauCeti's cube map `Iᵇ → Sᵇ = S^{bσ}`,
@@ -178,63 +179,65 @@ end IsSmashMap
 
 end Pinch
 
-/-! ## The underlying map -/
+/-! ## Exterior products of generalized loops -/
 
-section Underlying
+section ExtLoop
 
-variable {G : Type*} [Group G]
-  {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] [MulAction G Y] {y₀ : Y}
-  {X : Type*} [TopologicalSpace X] [MulAction G X] {x₀ : X} {hx₀ : x₀ ∈ fixedPoints G X}
-  {N M : Type*} (κ : C(I^M, Y)) (hκ : ∀ s ∈ Cube.boundary M, κ s = y₀)
+variable {Z M M' : Type*} [TopologicalSpace Z] [TopologicalSpace M] [TopologicalSpace M']
+  {z₀ : Z} {m₀ : M} {m₀' : M'} {N K : Type*}
+  (μ : C(Z × M, M')) (hμ₁ : ∀ m, μ (z₀, m) = m₀') (hμ₂ : ∀ z, μ (z, m₀) = m₀')
+  (κ : C(I^K, Z)) (hκ : ∀ s ∈ Cube.boundary K, κ s = z₀)
 
-/-- The **underlying generalized loop** of a generalized loop `γ` of based `G`-maps `Y → X`, for a
-map `κ : Iᴹ → Y` that collapses `∂Iᴹ` to the base point: `(t, s) ↦ γ t (κ s)` on `Iᴺ⁺ᴹ`, forgetting
-the action. -/
-noncomputable def underlyingLoop (γ : EquivLoop G Y X y₀ x₀ N hx₀) : GenLoop (N ⊕ M) X x₀ :=
-  ⟨(uncurryLoop γ).comp ⟨fun t => (fun i => t (Sum.inl i), κ fun j => t (Sum.inr j)), by fun_prop⟩,
+/-- The **exterior product** of a generalized loop `γ : Iᴺ → M` with a map `κ : Iᴷ → Z` that sends
+`∂Iᴷ` to `z₀`, along a pairing `μ : Z × M → M'` that is based in each variable: the generalized loop
+`(t, s) ↦ μ (κ s, γ t)` on `Iᴺ⁺ᴷ`. -/
+def extLoop (γ : GenLoop N M m₀) : GenLoop (N ⊕ K) M' m₀' :=
+  ⟨μ.comp ⟨fun t => (κ fun j => t (Sum.inr j), γ.1 fun i => t (Sum.inl i)),
+      (κ.continuous.comp (continuous_pi fun j => continuous_apply (Sum.inr j))).prodMk
+        (γ.1.continuous.comp (continuous_pi fun i => continuous_apply (Sum.inl i)))⟩,
     fun t ht => by
       obtain ⟨k, hk⟩ := ht
-      apply uncurryLoop_eq
+      change μ (κ _, γ.1 _) = m₀'
       rcases k with i | j
-      · exact Or.inl ⟨i, hk⟩
-      · exact Or.inr (hκ _ ⟨j, hk⟩)⟩
+      · rw [γ.2 _ ⟨i, hk⟩]
+        exact hμ₂ _
+      · rw [hκ _ ⟨j, hk⟩]
+        exact hμ₁ _⟩
 
-@[simp]
-theorem underlyingLoop_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^(N ⊕ M)) :
-    underlyingLoop κ hκ γ t = (γ.1 fun i => t (Sum.inl i)).1 (κ fun j => t (Sum.inr j)) :=
+theorem extLoop_apply (γ : GenLoop N M m₀) (t : I^(N ⊕ K)) :
+    extLoop μ hμ₁ hμ₂ κ hκ γ t = μ (κ fun j => t (Sum.inr j), γ fun i => t (Sum.inl i)) :=
   rfl
 
-/-- Homotopic generalized loops have homotopic underlying generalized loops. -/
-theorem underlyingLoop_homotopic {γ γ' : EquivLoop G Y X y₀ x₀ N hx₀}
-    (h : GenLoop.Homotopic γ γ') :
-    GenLoop.Homotopic (underlyingLoop κ hκ γ) (underlyingLoop κ hκ γ') := by
+/-- Homotopic generalized loops have homotopic exterior products. -/
+theorem extLoop_homotopic {γ γ' : GenLoop N M m₀} (h : GenLoop.Homotopic γ γ') :
+    GenLoop.Homotopic (extLoop μ hμ₁ hμ₂ κ hκ γ) (extLoop μ hμ₁ hμ₂ κ hκ γ') := by
   obtain ⟨H⟩ := h
-  let K : C(I × I^(N ⊕ M), X) :=
-    (ContinuousMap.uncurry ((⟨Subtype.val, continuous_subtypeVal⟩ :
-      C(BasedEquivariantMaps G Y y₀ X x₀, C(Y, X))).comp H.toContinuousMap)).comp
-      ⟨fun q => ((q.1, fun i => q.2 (Sum.inl i)), κ fun j => q.2 (Sum.inr j)), by fun_prop⟩
-  have hK : ∀ s t, K (s, t) = (H (s, fun i => t (Sum.inl i))).1 (κ fun j => t (Sum.inr j)) :=
+  let L : C(I × I^(N ⊕ K), M') := μ.comp
+    ⟨fun q => (κ fun j => q.2 (Sum.inr j), H (q.1, fun i => q.2 (Sum.inl i))),
+      (κ.continuous.comp (continuous_pi fun j =>
+        (continuous_apply (Sum.inr j)).comp continuous_snd)).prodMk
+        (H.continuous.comp (continuous_fst.prodMk
+          (continuous_pi fun i => (continuous_apply (Sum.inl i)).comp continuous_snd)))⟩
+  have hL : ∀ s t, L (s, t) = μ (κ fun j => t (Sum.inr j), H (s, fun i => t (Sum.inl i))) :=
     fun _ _ => rfl
-  refine ⟨{ toContinuousMap := K, map_zero_left := fun t => ?_, map_one_left := fun t => ?_,
+  refine ⟨{ toContinuousMap := L, map_zero_left := fun t => ?_, map_one_left := fun t => ?_,
             prop' := ?_ }⟩
-  · change K (0, t) = _
-    rw [hK, H.apply_zero]
+  · change L (0, t) = _
+    rw [hL, H.apply_zero]
     rfl
-  · change K (1, t) = _
-    rw [hK, H.apply_one]
+  · change L (1, t) = _
+    rw [hL, H.apply_one]
     rfl
   · intro s t ht
-    change K (s, t) = underlyingLoop κ hκ γ t
-    rw [hK]
+    change L (s, t) = extLoop μ hμ₁ hμ₂ κ hκ γ t
+    rw [hL, extLoop_apply]
     obtain ⟨k, hk⟩ := ht
     rcases k with i | j
     · rw [H.eq_fst s ⟨i, hk⟩]
       rfl
-    · rw [hκ _ ⟨j, hk⟩, (H (s, _)).2.1]
-      exact ((underlyingLoop κ hκ γ).2 t ⟨Sum.inr j, hk⟩).symm
+    · rw [hκ _ ⟨j, hk⟩, hμ₁, hμ₁]
 
-omit [CompactSpace Y] [T2Space Y] [TopologicalSpace Y] [MulAction G Y] in
-private theorem update_inl_comp_inl [DecidableEq N] [DecidableEq M] (t : I^(N ⊕ M)) (i : N)
+private theorem update_inl_comp_inl [DecidableEq N] [DecidableEq K] (t : I^(N ⊕ K)) (i : N)
     (v : I) :
     (fun k => Function.update t (Sum.inl i) v (Sum.inl k)) =
       Function.update (fun k => t (Sum.inl k)) i v := by
@@ -244,32 +247,81 @@ private theorem update_inl_comp_inl [DecidableEq N] [DecidableEq M] (t : I^(N �
     simp
   · simp [hk]
 
-omit [CompactSpace Y] [T2Space Y] [TopologicalSpace Y] [MulAction G Y] in
-private theorem update_inl_comp_inr [DecidableEq N] [DecidableEq M] (t : I^(N ⊕ M)) (i : N)
+private theorem update_inl_comp_inr [DecidableEq N] [DecidableEq K] (t : I^(N ⊕ K)) (i : N)
     (v : I) :
     (fun j => Function.update t (Sum.inl i) v (Sum.inr j)) = fun j => t (Sum.inr j) := by
   funext j
   simp
 
-/-- The underlying generalized loop of a concatenation along `i` is the concatenation of the
-underlying generalized loops along `i`, a coordinate of `Iᴺ ⊆ Iᴺ⁺ᴹ`. -/
-theorem underlyingLoop_transAt [DecidableEq N] [DecidableEq M] (i : N)
-    (γ δ : EquivLoop G Y X y₀ x₀ N hx₀) :
-    underlyingLoop κ hκ (GenLoop.transAt i γ δ) =
-      GenLoop.transAt (Sum.inl i) (underlyingLoop κ hκ γ) (underlyingLoop κ hκ δ) := by
+/-- The exterior product of a concatenation along `i` is the concatenation of the exterior
+products along `i`, a coordinate of `Iᴺ ⊆ Iᴺ⁺ᴷ`. -/
+theorem extLoop_transAt [DecidableEq N] [DecidableEq K] (i : N) (γ δ : GenLoop N M m₀) :
+    extLoop μ hμ₁ hμ₂ κ hκ (GenLoop.transAt i γ δ) =
+      GenLoop.transAt (Sum.inl i) (extLoop μ hμ₁ hμ₂ κ hκ γ) (extLoop μ hμ₁ hμ₂ κ hκ δ) := by
   apply GenLoop.ext
   intro t
-  rw [underlyingLoop_apply]
-  change ((GenLoop.transAt i γ δ : GenLoop _ _ _) fun k => t (Sum.inl k)).1 _ =
+  rw [extLoop_apply]
+  change μ (_, (GenLoop.transAt i γ δ : GenLoop _ _ _) fun k => t (Sum.inl k)) =
     (GenLoop.transAt (Sum.inl i) _ _ : GenLoop _ _ _) t
   rw [GenLoop.transAt, GenLoop.coe_copy, GenLoop.transAt, GenLoop.coe_copy]
   dsimp only
-  split_ifs <;> rw [underlyingLoop_apply, update_inl_comp_inl, update_inl_comp_inr] <;> rfl
+  split_ifs <;> rw [extLoop_apply, update_inl_comp_inl, update_inl_comp_inr]
+
+/-- The exterior product on homotopy groups, `π_N(M) → π_{N+K}(M')`. -/
+noncomputable def extProd : HomotopyGroup N M m₀ → HomotopyGroup (N ⊕ K) M' m₀' :=
+  Quotient.map (extLoop μ hμ₁ hμ₂ κ hκ) fun _ _ h => extLoop_homotopic μ hμ₁ hμ₂ κ hκ h
+
+theorem extProd_mk (γ : GenLoop N M m₀) :
+    extProd μ hμ₁ hμ₂ κ hκ (⟦γ⟧ : HomotopyGroup N M m₀) = ⟦extLoop μ hμ₁ hμ₂ κ hκ γ⟧ :=
+  rfl
+
+/-- In positive dimensions the exterior product is a group homomorphism. -/
+noncomputable def extProdHom [DecidableEq N] [DecidableEq K] [Nonempty N] :
+    HomotopyGroup N M m₀ →* HomotopyGroup (N ⊕ K) M' m₀' :=
+  MonoidHom.mk' (extProd μ hμ₁ hμ₂ κ hκ) fun a b => Quotient.inductionOn₂ a b fun γ δ => by
+    refine (congrArg (extProd μ hμ₁ hμ₂ κ hκ) (HomotopyGroup.mul_spec (i := Classical.arbitrary N)
+      (p := γ) (q := δ))).trans ?_
+    refine Eq.trans ?_ (HomotopyGroup.mul_spec (i := Sum.inl (Classical.arbitrary N))
+      (p := extLoop μ hμ₁ hμ₂ κ hκ γ) (q := extLoop μ hμ₁ hμ₂ κ hκ δ)).symm
+    exact congrArg (fun γ => (⟦γ⟧ : HomotopyGroup (N ⊕ K) M' m₀'))
+      (extLoop_transAt μ hμ₁ hμ₂ κ hκ _ δ γ)
+
+theorem coe_extHom [DecidableEq N] [DecidableEq K] [Nonempty N] :
+    ⇑(extProdHom (N := N) μ hμ₁ hμ₂ κ hκ) = extProd μ hμ₁ hμ₂ κ hκ :=
+  rfl
+
+end ExtLoop
+
+/-! ## The underlying map -/
+
+section Underlying
+
+variable {G : Type*} [Group G]
+  {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] [MulAction G Y] {y₀ : Y}
+  {X : Type*} [TopologicalSpace X] [MulAction G X] {x₀ : X} {hx₀ : x₀ ∈ fixedPoints G X}
+  {N M : Type*} (κ : C(I^M, Y)) (hκ : ∀ s ∈ Cube.boundary M, κ s = y₀)
+
+variable (G Y y₀ X x₀) in
+/-- Evaluation `Y × Map_*(Y, X)^G → X`, `(y, f) ↦ f y`. -/
+def evalMap : C(Y × BasedEquivariantMaps G Y y₀ X x₀, X) :=
+  ⟨fun p => p.2.1 p.1, continuous_eval.comp ((continuous_subtypeVal.comp continuous_snd).prodMk
+    continuous_fst)⟩
+
+/-- The **underlying generalized loop** of a generalized loop `γ` of based `G`-maps `Y → X`, for a
+map `κ : Iᴹ → Y` that collapses `∂Iᴹ` to the base point: `(t, s) ↦ γ t (κ s)` on `Iᴺ⁺ᴹ`, forgetting
+the action. It is the exterior product of `γ` with `κ` along evaluation. -/
+def underlyingLoop (γ : EquivLoop G Y X y₀ x₀ N hx₀) : GenLoop (N ⊕ M) X x₀ :=
+  extLoop (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ γ
+
+@[simp]
+theorem underlyingLoop_apply (γ : EquivLoop G Y X y₀ x₀ N hx₀) (t : I^(N ⊕ M)) :
+    underlyingLoop κ hκ γ t = (γ.1 fun i => t (Sum.inl i)).1 (κ fun j => t (Sum.inr j)) :=
+  rfl
 
 /-- The underlying map on homotopy groups, `π_N(Map_*(Y, X)^G) → π_{N+M}(X)`. -/
 noncomputable def underlying :
     EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ → HomotopyGroup (N ⊕ M) X x₀ :=
-  Quotient.map (underlyingLoop κ hκ) fun _ _ h => underlyingLoop_homotopic κ hκ h
+  extProd (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ
 
 theorem underlying_mk (γ : EquivLoop G Y X y₀ x₀ N hx₀) :
     underlying κ hκ (⟦γ⟧ : EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀) =
@@ -279,13 +331,7 @@ theorem underlying_mk (γ : EquivLoop G Y X y₀ x₀ N hx₀) :
 /-- In positive dimensions the underlying map is a group homomorphism. -/
 noncomputable def underlyingHom [DecidableEq N] [DecidableEq M] [Nonempty N] :
     EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ →* HomotopyGroup (N ⊕ M) X x₀ :=
-  MonoidHom.mk' (underlying κ hκ) fun a b => Quotient.inductionOn₂ a b fun γ δ => by
-    refine (congrArg (underlying κ hκ) (HomotopyGroup.mul_spec (i := Classical.arbitrary N)
-      (p := γ) (q := δ))).trans ?_
-    refine Eq.trans ?_ (HomotopyGroup.mul_spec (i := Sum.inl (Classical.arbitrary N))
-      (p := underlyingLoop κ hκ γ) (q := underlyingLoop κ hκ δ)).symm
-    exact congrArg (fun γ => (⟦γ⟧ : HomotopyGroup (N ⊕ M) X x₀))
-      (underlyingLoop_transAt κ hκ _ δ γ)
+  extProdHom (evalMap G Y y₀ X x₀) (fun f => f.2.1) (fun _ => rfl) κ hκ
 
 theorem coe_underlyingHom [DecidableEq N] [DecidableEq M] [Nonempty N] :
     ⇑(underlyingHom (hx₀ := hx₀) (N := N) κ hκ) = underlying κ hκ :=

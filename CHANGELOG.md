@@ -1,12 +1,21 @@
 # Changelog
 
+## 2026-12-10 — Lean: S^V ∧ S^W ≅ S^{V⊕W} and the two C₂-suspensions
+
+- `lean/AtlasOfSpheres/EquivariantSuspension.lean` (hand-written, no `sorry`, standard axioms only). The smash of any
+  two representation spheres is the next one (`RepSphere.smashHomeomorph`), by one stereographic formula that commutes
+  with sign changes. The trivial suspension π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q}) and the sign suspension
+  π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1}), homomorphisms for a > b (`c2SuspensionHom`,
+  `c2SignSuspensionHom`). The underlying map is now an instance of a general exterior product of generalized loops
+  (`extProdHom`). Open: the stable groups (TODO).
+
 ## 2026-12-10 — Lean: C₂-homotopy classes, the pinch group law, the underlying map
 
 - `lean/AtlasOfSpheres/EquivariantHomotopy.lean` (hand-written, no `sorry`, standard axioms only). Paths of based
   G-maps are based G-homotopies, so `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` as G-homotopy classes
   (`c2PiEquivClasses`). The group law of `C2Pi` is the pinch sum along any trivial coordinate of S^{a,b}
   (`c2PiEquivClasses_symm_mul`). The underlying homomorphism π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ) (`c2UnderlyingHom`),
-  for the identification Iᵃ/∂Iᵃ ≅ S^{a,b} of the cube maps. Open: equivariant suspension (TODO).
+  for the identification Iᵃ/∂Iᵃ ≅ S^{a,b} of the cube maps.
 
 ## 2026-12-10 — Stories of the spheres, and links to the other atlases
 

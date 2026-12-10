@@ -537,9 +537,15 @@ of `C2Pi` (mathlib's concatenation along a cube coordinate) is the pinch sum alo
 coordinates of `S^{a,b}` (`pinchAt_apply`, `c2PiEquivClasses_symm_mul`); and the underlying map
 `c2Underlying : π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)` (for `q ≤ p`, `b ≤ a`; a homomorphism `c2UnderlyingHom` for `a > b`)
 forgets the action, `(t, s) ↦ γ t (κ s)` with `κ` TauCeti's cube map `Iᵇ → Sᵇ`, reindexed to `Iᵃ`; it is defined
-for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` these cube maps give, which fixes its sign. No map rule uses it yet. Not yet
-formalized: equivariant suspension; `stab_c2` stays a placeholder (`AtlasFun`) until the stable groups are
-defined.
+for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` these cube maps give, which fixes its sign. No map rule uses it yet.
+`AtlasOfSpheres/EquivariantSuspension.lean` adds the smash `S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}` for all
+representation spheres (`RepSphere.smashHomeomorph`; one formula in stereographic coordinates that commutes with every
+sign change) and the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
+`(t, s) ↦ [γ t, κ s]` with `κ : I → S¹` TauCeti's cube map and the suspension coordinate last, and the sign one
+`c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`, `f ↦ f ∧ id_{S^σ}` (`smashRight`); both
+homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). Not yet formalized: their comparison with
+TauCeti's suspension under the underlying map, the equivariant Freudenthal theorem, and the stable groups; `stab_c2`
+stays a placeholder (`AtlasFun`) until those are defined.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
