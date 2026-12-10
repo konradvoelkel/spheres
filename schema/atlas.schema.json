@@ -2206,9 +2206,13 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
+            "description": "A cell (atlas, target sphere, source) or, without `source`, a sphere (atlas, target): the note is about the sphere itself and shows on its page.",
             "required": [
-              "atlas",
-              "source"
+              "atlas"
+            ],
+            "anyOf": [
+              { "required": ["source"] },
+              { "required": ["target"] }
             ],
             "properties": {
               "atlas": {

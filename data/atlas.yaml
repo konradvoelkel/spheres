@@ -17502,6 +17502,90 @@ notes:
         Hatcher's Examples 4.45, 4.51 and §4.B were read 2026-12-06. That two fibres are linked once is drawn from his
         description of the fibres on the tori; the definition by linking numbers is Hopf's (1931), not read yet.
     discovered: 1931
+  - id: sphere_s0_unit_reals
+    kind: interpretation
+    title: $S^0$ — the unit real numbers, the first division algebra
+    text: >-
+      The $0$-sphere is $S^0=\{\pm1\}\subset\mathbb{R}$, the real numbers of absolute value $1$. Multiplication of
+      $\mathbb{R}$ restricts to it, so it is a topological group, trivially. It is the first of four unit spheres of the
+      normed division algebras $\mathbb{R},\mathbb{C},\mathbb{H},\mathbb{O}$ (dimensions $1,2,4,8$): $S^0,S^1,S^3,S^7$.
+      By Adams's theorem these are the only spheres that are H-spaces, which is why they come first among the spheres.
+      A norm with $|ab|=|a||b|$ forces the dimension of a division algebra to be $1$, $2$, $4$ or $8$ (Hurwitz, 1898).
+    about:
+      - {atlas: classical_unstable, target: {n: 0}}
+    citations:
+      - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^0 = {±1} is a topological group; S^0, S^1, S^3, S^7 the only spheres that are H-spaces (Adams)', role: exposition}
+      - {ref: Hatcher2002, locator: '§2.B, after Theorem 2B.5: the four classical division algebras R, C, H, O; Hurwitz: dimension 1, 2, 4 or 8 if |ab| = |a||b|', role: exposition}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-10'
+      note: >-
+        The passages on S^0 and on the dimensions of the division algebras were read in Hatcher2002 (online edition, the literature cache's refs/hatcher_at.pdf, sha256 bebb3032bf9021b9),
+        text layer, 2026-12-10; the log of docs/VERIFICATION.md names the passages.
+  - id: sphere_s1_unit_complex
+    kind: interpretation
+    title: $S^1$ — the unit complex numbers, a group
+    text: >-
+      $S^1=\{z\in\mathbb{C}:|z|=1\}$ is the unit sphere of the complex numbers. Since $|ab|=|a||b|$, multiplication of
+      $\mathbb{C}$ restricts to it, and since $\mathbb{C}$ is associative and $a\bar a=|a|^2=1$ gives inverses, $S^1$ is a
+      Lie group, the circle group. It is also the group $SO(2)$ of rotations of the plane, homeomorphic and isomorphic
+      to $S^1$ as a group. The Hopf fibration $S^1\to S^3\to S^2$ has this group as its fibre.
+    about:
+      - {atlas: classical_unstable, target: {n: 1}}
+    citations:
+      - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^1 in C is an H-space and a Lie group; inverses from a·ā = |a|^2', role: exposition}
+      - {ref: Hatcher2002, locator: '§3.D (p. 293): SO(2) is homeomorphic and isomorphic as a group to S^1, the unit complex numbers', role: exposition}
+      - {ref: Hatcher2002, locator: 'Example 4.45 or Example 3.14 (p. 296): the bundle S^1 → S^3 → S^2 (not read)', role: exposition}
+    verification:
+      level: unverified
+      note: >-
+        The first two passages were read in Hatcher2002 (online edition, the literature cache's refs/hatcher_at.pdf,
+        sha256 bebb3032bf9021b9), text layer, 2026-12-10. The sentence on the Hopf fibration cites a passage not yet
+        read (the fibre is the group of unit complex numbers acting on S^3 in C^2): that keeps the note unverified.
+  - id: sphere_s3_unit_quaternions
+    kind: interpretation
+    title: $S^3$ — the unit quaternions, a group that covers $SO(3)$
+    text: >-
+      $S^3$ is the unit sphere of the quaternions $\mathbb{H}=\mathbb{R}^4$, and since $|ab|=|a||b|$ the product of
+      $\mathbb{H}$ restricts to it. Quaternion multiplication is associative and every unit quaternion has an inverse
+      $\bar a$, so $S^3$ is a Lie group, $Sp(1)=SU(2)$. A pair $(u,v)$ of unit quaternions acts on $\mathbb{H}$ by
+      $w\mapsto uwv^{-1}$, which gives a $2$-sheeted covering $S^3\times S^3\to SO(4)$; restricted to the diagonal it is
+      the universal covering $S^3\to SO(3)$, so $SO(3)\cong S^3/\{\pm1\}$. Also $SO(4)\approx S^3\times SO(3)$.
+    about:
+      - {atlas: classical_unstable, target: {n: 3}}
+    citations:
+      - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^3 in H is an H-space and a Lie group', role: exposition}
+      - {ref: Hatcher2002, locator: '§3.D (p. 294): S^3 as the group of unit quaternions; SO(4) ≈ S^3 × SO(3); S^3 × S^3 → SO(4) a 2-sheeted cover; S^3 → SO(3) the universal cover, SO(3) ≅ S^3/{±1}', role: exposition}
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-10'
+      note: >-
+        The passages on the unit quaternions and on the coverings of SO(3) and SO(4) were read in Hatcher2002 (online edition, the literature cache's refs/hatcher_at.pdf, sha256 bebb3032bf9021b9),
+        text layer, 2026-12-10; the log of docs/VERIFICATION.md names the passages.
+  - id: sphere_s7_unit_octonions
+    kind: interpretation
+    title: $S^7$ — the unit octonions, an H-space that is not a group
+    text: >-
+      $S^7$ is the unit sphere of the octonions $\mathbb{O}=\mathbb{R}^8$. The product of $\mathbb{O}$ is continuous and
+      satisfies $|ab|=|a||b|$, so it restricts to $S^7$, with the identity of $\mathbb{O}$ on the sphere: $S^7$ is an
+      H-space. It is not a group, because octonion multiplication is not associative. With the octonions one builds, as
+      with the quaternions for $SO(4)$, a homeomorphism $SO(8)\approx S^7\times SO(7)$. By Adams's theorem
+      $S^0,S^1,S^3,S^7$ are the only spheres that are H-spaces; for $S^7$ the multiplication is what the Hopf
+      construction needs to build the Hopf map $S^{15}\to S^8$.
+    about:
+      - {atlas: classical_unstable, target: {n: 7}}
+    citations:
+      - {ref: Hatcher2002, locator: '§3.C (pp. 281–282): S^7 in O is an H-space, not a group since octonion multiplication is not associative; Adams: only S^0, S^1, S^3, S^7', role: exposition}
+      - {ref: Hatcher2002, locator: '§3.D (p. 294): using octonions, a homeomorphism SO(8) ≈ S^7 × SO(7)', role: exposition}
+      - {ref: Hatcher2002, locator: 'Example 4.47 (the octonionic projective plane) and §4.B (the Hopf construction): not read for this note', role: exposition}
+    verification:
+      level: unverified
+      note: >-
+        The first two passages were read in Hatcher2002 (online edition, the literature cache's refs/hatcher_at.pdf,
+        sha256 bebb3032bf9021b9), text layer, 2026-12-10. The last sentence (the Hopf construction on S^7 gives
+        S^15 → S^8) cites a passage not read for this note: that keeps it unverified.
   - id: image_of_j_orders
     kind: numerology
     title: 24, 240, 504, 480, 264 — the image of J

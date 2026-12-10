@@ -4008,3 +4008,13 @@ have to decide; if unclear, make it go to didn't understand").
   that Ext over C vanishes in negative stems | none found (Definition 2.10 and the following paragraph speak of motivic
   cohomology in non-negative Chow weight, not of Ext); so the cell (−1, −4) is not entered and the table
   dugger_isaksen_c_motivic_mw_stems_3_4 states its range as its cells have it (stem 3 from weight −3)
+- 2026-12-10 | Hatcher2002, online edition (the literature cache's `refs/hatcher_at.pdf`, sha256 bebb3032bf9021b9), text layer
+  | §3.C, pp. 281–282 (S^1, S^3, S^7 the unit spheres of C, H, O are H-spaces since |ab| = |a||b|; S^1 and S^3 Lie groups,
+  inverses from a·ā = |a|²; S^7 not a group, octonion multiplication not associative; S^0 = {±1} a topological group;
+  Adams: S^0, S^1, S^3, S^7 the only H-sphere spheres); §3.D, pp. 293–294 (SO(2) ≅ S^1 the unit complex numbers; SO(4) ≈
+  S^3 × SO(3) via unit quaternions; S^3 × S^3 → SO(4), (u, v) ↦ (w ↦ uwv⁻¹), a 2-sheeted cover; the diagonal gives the
+  universal cover S^3 → SO(3), SO(3) ≅ S^3/{±1}; with octonions SO(8) ≈ S^7 × SO(7)); §2.B after Theorem 2B.5, p. 173
+  (R, C, H, O the four classical division algebras; Hurwitz 1898: dimension 1, 2, 4 or 8 if |ab| = |a||b|) | notes
+  sphere_s0_unit_reals and sphere_s3_unit_quaternions (citation_checked); sphere_s1_unit_complex and
+  sphere_s7_unit_octonions stay unverified: each has one sentence (the Hopf fibration with fibre S^1; the Hopf construction
+  S^15 → S^8) whose passage was not read

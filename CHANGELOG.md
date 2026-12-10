@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 — Stories of the spheres, and links to the other atlases
+
+- A note can be about a sphere (`about: {atlas, target}` without `source`; schema, validator E025) and then shows on the
+  sphere's page as "About Sⁿ". First stories, following the division algebras ℝ, ℂ, ℍ, 𝕆: S⁰ (shown on the page of S¹,
+  the first sphere of the grid), S¹, S³, S⁷ (Hatcher §3.C, §3.D; S⁰ and S³ citation_checked, the other two unverified).
+- The bundle carries `sphere_links`, the image of each sphere under the maps (same index transforms as the cells). A
+  classical sphere page lists "In the other atlases": the motivic and C₂ spheres that realize or restrict to it (S⁷ ←
+  S^{7,0}…S^{7,7}, S^{7,4}, …) and the stabilization to the sphere spectrum, linked to `/classical-stable/`.
+
 ## 2026-12-10 — v0.3.0: the first Lean code of the atlas's own
 
 - Release `v0.3.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,

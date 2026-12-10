@@ -32,7 +32,7 @@ from atlas import terms as T  # noqa: E402
 from atlas.checks import cell_resolver  # noqa: E402
 from atlas.coefficients import fg_form  # noqa: E402
 from atlas.expr import ExprError  # noqa: E402
-from atlas.kinds import KINDS, cell_key  # noqa: E402
+from atlas.kinds import KINDS, cell_key, transform  # noqa: E402
 from atlas.model import (  # noqa: E402
     STATUS_ORDER,
     VERIF_ORDER,
@@ -122,6 +122,61 @@ def page_key(kind: str, t: dict[str, Any]) -> str:
         if KINDS[kind].paged
         else ""
     )
+
+
+def _has_sphere_pages(kind: str) -> bool:
+    """The atlases with a page per sphere: the paged ones, and the classical unstable atlas (whose grid is one page, but
+    which has the group pages /s/<n>/: web/build.mjs)."""
+    return KINDS[kind].paged or kind == "classical_unstable"
+
+
+def sphere_links(A: Atlas) -> list[dict[str, Any]]:
+    """Where each sphere page goes under the maps (the sphere's image, by the same index transforms as the cells):
+    {map, from, from_key, to, to_key}; `to_key` is the key of the sphere page in the target atlas, None for the
+    sphere spectrum (a stable target has no sphere page: the link is to the atlas). A target with spheres but no
+    sphere pages (the étale atlas) gives no link. The probe is the sphere's identity cell, a valid cell."""
+    spheres: dict[str, dict[str, dict[str, Any]]] = {}
+    for aid in A.atlases:
+        kind = A.kind(aid)
+        if _has_sphere_pages(kind):
+            spheres[aid] = {page_key_any(kind, t): t for t, _ in A.window(aid)}
+    out = []
+    for mid, m in A.maps.items():
+        fk, tk = A.kind(m["from"]), A.kind(m["to"])
+        if m["from"] not in spheres:
+            continue
+        for key, t in sorted(spheres[m["from"]].items()):
+            s = (
+                {"i": t["n"]}
+                if set(KINDS[fk].source) == {"i"}
+                else {"a": t["p"], "b": t["q"]}
+            )
+            img = transform(m["kind"], fk, tk, t, s)
+            if img is None:
+                continue
+            if m["to"] in spheres:
+                to_key = page_key_any(tk, img[0])
+                if to_key not in spheres[m["to"]]:
+                    continue
+            elif KINDS[tk].target:
+                continue
+            else:
+                to_key = None
+            out.append(
+                {
+                    "map": mid,
+                    "from": m["from"],
+                    "from_key": key,
+                    "to": m["to"],
+                    "to_key": to_key,
+                }
+            )
+    return out
+
+
+def page_key_any(kind: str, t: dict[str, Any]) -> str:
+    """The key of a sphere in its atlas: its target indices joined ("7", "7-4"), also where the grid is one page."""
+    return "-".join(str(t[k]) for k in KINDS[kind].target)
 
 
 def show(
@@ -735,6 +790,7 @@ def build(
         "tables": tables,
         "entries": entries,
         "notes": plain.get("notes") or [],
+        "sphere_links": sphere_links(A),
         "problems": plain.get("problems") or [],
         "errata": plain.get("errata") or [],
         "efforts": plain.get("efforts") or [],

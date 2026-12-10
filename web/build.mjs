@@ -2043,6 +2043,48 @@ const GRID_NOTE = (a) => `<p>The same values in the <a href="${atlasPath(a.id)}"
   `which also shows what the maps to the other atlases say and how to cite the cell. <a href="/conventions/">Conventions</a> explains the indexing, the marks and the status words.</p>`;
 const vanishing = rules.classical_vanishing;
 
+// The stories of a sphere (notes whose `about` names the sphere and no cell, 2026-12-10), and where the sphere goes under the maps.
+// S⁰ has no page of its own (the grid starts at S¹): its story is shown on the page of the first sphere.
+const sphereNotes = (atlas, target) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && !c.source && sameIdx(c.target, target)));
+const SPHERE_LINK_WORDS = {
+  complex_betti: ["Complex realization: S<sup>p,q</sup> ↦ S<sup>p</sup>", "from"],
+  real_betti: ["Real realization: S<sup>p,q</sup> ↦ S<sup>p−q</sup>", "from"],
+  c2_betti: ["C₂-realization: the motivic sphere S<sup>p,q</sup> gives the C₂-sphere S<sup>p,q</sup>", "from"],
+  fixed_points: ["Fixed points: S<sup>p,q</sup> ↦ S<sup>p−q</sup>", "from"],
+  underlying: ["Underlying space: S<sup>p,q</sup> ↦ S<sup>p</sup>", "from"],
+};
+const sphereLabel = (aid, key) => {
+  const pg = atlases[aid].pages.find((p) => p.key === key);
+  const t = pg?.target || {};
+  return "p" in t ? `S<sup>${t.p},${t.q}</sup>` : `S<sup>${t.n}</sup>`;
+};
+/** "In the other atlases" of a sphere: the spheres that map to it (links by the maps of the atlas) and where it goes, as a list. */
+function sphereLinksHtml(aid, key) {
+  const rows = [];
+  const incoming = {};
+  for (const l of B.sphere_links || []) if (l.to === aid && l.to_key === key && l.from !== aid) (incoming[l.map] ??= []).push(l);
+  for (const [mid, ls] of Object.entries(incoming)) {
+    const m = V.maps.find((x) => x.id === mid);
+    const words = SPHERE_LINK_WORDS[m.kind];
+    if (!words) continue;
+    rows.push(`<li>${words[0]}: <span class="legend">${esc(plainLabel(atlases[m.from].label))}</span> ` +
+      ls.map((l) => `<a href="${pageUrl(l.from, l.from_key)}">${sphereLabel(l.from, l.from_key)}</a>`).join(" · ") + `</li>`);
+  }
+  for (const l of (B.sphere_links || []).filter((x) => x.from === aid && x.from_key === key && x.to_key === null)) {
+    const m = V.maps.find((x) => x.id === l.map);
+    if (m.kind !== "stabilization") continue;
+    rows.push(`<li>Stabilization: the stable groups of this sphere are those of the sphere spectrum, in the <a href="${atlasPath(l.to)}">${esc(atlasWords(l.to))} atlas</a>` +
+      `${aid === GU.id ? ` (π<sub>n+k</sub>(S<sup>n</sup>) → π<sub>k</sub><sup>s</sup> is an isomorphism for k &lt; n − 1)` : ""}.</li>`);
+  }
+  return rows.length ? `<h2 id="other-atlases">In the other atlases</h2><p class="legend">The maps between the atlases carry this sphere to these spheres; the groups at each end are linked by the same maps cell by cell, in the <a href="/maps/">atlas of maps</a>.</p><ul>${rows.join("")}</ul>` : "";
+}
+const sphereStoriesHtml = (n) => {
+  const here = sphereNotes(GU.id, { n });
+  const before = n === SPHERE_NS[0] ? NOTES.filter((x) => x.about.some((c) => c.atlas === GU.id && !c.source && c.target && c.target.n < n)) : [];
+  const ns = [...before, ...here];
+  return ns.length ? `<h2 id="about-sphere">About S<sup>${n}</sup></h2>${ns.map((x) => `<section class="note">${noteBody(x)}</section>`).join("")}` : "";
+};
+
 const groupPageCounts = { sphere: 0, stem: 0, noindex: 0 };
 for (const n of SPHERE_NS) {
   const a = GU;
@@ -2072,6 +2114,7 @@ for (const n of SPHERE_NS) {
 <h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>
 <p class="lede">${lede}</p>
 ${alsoWritten(`pi_{${n}+k}(S^${n})`)}
+${sphereStoriesHtml(n)}
 <p>Of these ${rows.length} groups: ${esc(knownLine(rows.map((r) => r.vals)))}.${thin ? " Nothing is catalogued for this sphere beyond the vanishing range yet." : ""}</p>
 <div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group itself. Each group links its cell in the grid.</caption>
 <thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>
@@ -2079,6 +2122,7 @@ ${body_rows}
 </tbody></table></div>
 ${groupSources(used)}
 ${GRID_NOTE(a)}
+${sphereLinksHtml(a.id, String(n))}
 <p>Other spheres: ${SPHERE_NS.map((m) => (m === n ? `<strong>S<sup>${m}</sup></strong>` : `<a href="${sphereUrl(m)}">S<sup>${m}</sup></a>`)).join(" · ")}</p>`,
   });
   groupPageCounts.sphere++;
@@ -2599,6 +2643,7 @@ page("/notes/", {
     const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
     return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
       const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
+      if (!c.source) return c.atlas === GU.id ? `<a href="${sphereUrl(Math.max(c.target.n, SPHERE_NS[0]))}">S<sup>${c.target.n}</sup></a>` : `<a href="${pageUrl(c.atlas, pgKey)}">${esc(Object.entries(c.target).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
       return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
     }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
   }).join(""),

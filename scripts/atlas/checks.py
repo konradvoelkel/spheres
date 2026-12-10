@@ -454,6 +454,30 @@ def _keys(
     return out
 
 
+def _sphere_keys(
+    A: Atlas, atlas: str, it: dict[str, Any], P: tuple[Any, ...]
+) -> list[Finding]:
+    """A note about a sphere (no `source`): the atlas has one page per sphere, and the target names its indices."""
+    k = KINDS[A.kind(atlas)]
+    if not (k.paged or A.kind(atlas) == "classical_unstable"):
+        return [
+            Finding(
+                "E025",
+                f"{atlas} has no sphere pages: a note about it needs a source",
+                P + ("source",),
+            )
+        ]
+    if set(it.get("target") or {}) != set(k.target):
+        return [
+            Finding(
+                "E025",
+                f"target keys {sorted(it.get('target') or {})} do not fit {A.kind(atlas)} (want {list(k.target)})",
+                P + ("target",),
+            )
+        ]
+    return []
+
+
 def _date_key(d: Any) -> tuple[int, ...]:
     """1984, '1984', '1984-07' and '1984-07-02' in the order of time (a year before its months)."""
     return tuple(int(x) for x in str(d).split("-") if x.isdigit())
@@ -825,8 +849,10 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                         P + ("about", j, "atlas"),
                     )
                 )
-            else:
+            elif "source" in c:
                 out += _keys(A, c["atlas"], c, P + ("about", j))
+            else:
+                out += _sphere_keys(A, c["atlas"], c, P + ("about", j))
     for i, pr in _items(d, "problems"):
         out += _problem(A, pr, ("problems", i))
     for i, er in _items(d, "errata"):

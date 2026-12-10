@@ -210,6 +210,12 @@ Needs Konrad:
 
 ### Code
 
+- [ ] Sphere stories (second step): a Lean placeholder for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
+  complex numbers) as a `formalization_target`; more stories (S², the Hopf maps S³→S², S⁷→S⁴, S¹⁵→S⁸; other
+  constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
+  without one; stories on the motivic and C₂ sphere pages (`about` with a target already validates, the paged pages do not
+  render it yet); the two unverified notes (S¹, S⁷) wait for the Hopf-fibration and Hopf-construction passages; an
+  octonion reference (Baez, "The octonions") is not in the library.
 - [ ] Schema, with M9: let a `proved` item carry bounds without a value, so the image of J's summand family is
   `proved` instead of an open item labelled "bound only" (and the other 14 items labelled so).
 - [ ] SPEC §15 M9: derivations as Lean certificates, with the engine (`model.candidates`, `resolve`, transport) moved from the plain data onto `scripts/atlas/domain.py`.

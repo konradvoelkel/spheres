@@ -1707,3 +1707,18 @@ test("raster icons: the apple-touch icon linked from every page, served as a 180
   expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([180, 180]);
   for (const f of ["icon-512.png", "logo-1024.png"]) expect((await request.get(`/assets/${f}`)).status()).toBe(200);
 });
+
+test("sphere pages tell the story of the sphere and link the other atlases (S^1, S^7)", async ({ request }) => {
+  const s7 = await (await request.get("/classical-unstable/s/7/")).text();
+  expect(s7).toContain('id="about-sphere"');
+  expect(s7).toContain("the unit octonions");
+  expect(s7).toContain('id="other-atlases"');
+  expect(s7).toContain('href="/motivic-unstable/s/7-4/"');
+  expect(s7).toContain('href="/c2-unstable/s/7-4/"');
+  expect(s7).toContain('href="/classical-stable/"');
+  const s1 = await (await request.get("/classical-unstable/s/1/")).text();
+  expect(s1).toContain("the unit real numbers");  // S^0 has no page: its story is on the first sphere's
+  expect(s1).toContain("the unit complex numbers");
+  const s2 = await (await request.get("/classical-unstable/s/2/")).text();
+  expect(s2).not.toContain('id="about-sphere"');
+});
