@@ -116,3 +116,35 @@ Schema has no home for a "wanted lemma": `efforts.kind` is only formalization|to
 come from atlas entries/rules. Options: (a) new `efforts` entries with status `announced` and a `wanted:` field;
 (b) a `research/lean-wanted-lemmas.md` note plus a `lean/AtlasOfSpheres/Wanted.lean` of sorry-statements,
 outside the generator; (c) a new collection `lean_goals` in the schema (a SPEC decision).
+
+## Policy (Konrad, 2026-12-10): write against TauCeti, learn from PaperLib, don't vendor
+
+Statements and definitions of the atlas are written by us in `AtlasOfSpheres.*`, on mathlib and TauCeti. PaperLib
+(google-deepmind/formal-papers, Apache-2.0, machine-generated, agent-reviewed) is a source to read, not to copy:
+a vendored copy declares in global namespaces (`ContinuousMap`, `TopCat.Hom`, `TauCeti`) and would clash when
+TauCeti, and later mathlib, upstream the same names; our own definitions in the atlas namespace become an `abbrev`
+or are deleted at that point (the way `SpherePi` and `StableStem` already wrap upstream). Write a lemma only when a
+proof of an atlas item needs it. A prepared copy of three PaperLib files exists as reference only, outside the
+repository (notes folder of the 2026-12-10 survey session, `paperlib-degree-patch/`); it is not to be applied.
+
+PaperLib files to read per lemma, all at commit `91adefe6461210c45db016e24d90cbff62062886`, under
+`PaperLib/AlgebraicTopology/` unless marked. "Opened" = the Lean source was read; "catalog" = known only from the
+third-party catalog (github.com/JosiahPark/paper-lib-entire-catalog), path taken from the module name, not opened.
+
+| Lemma | Read | Status |
+|---|---|---|
+| degree `sphereDegree`: definition, comp, homotopy invariance, reflection = -1, antipodal | `Sphere/Degree.lean` | opened, whole; no `sorry`/axiom in the text. Built on TauCeti's `reducedSingularHomologyFunctor` and the sphere isomorphism |
+| self-maps of Sⁿ up to homotopy ≃ ℤ | `Sphere/HopfClassification.lean` (+ `Topology/Circle/Bruschlinsky.lean`) | opened, whole |
+| Whitehead product, vanishing on H-spaces | `Homotopy/WhiteheadProduct.lean` | catalog only (34 theorems, 13 definitions); read first |
+| excision, Mayer-Vietoris for singular homology | `SingularHomology/EilenbergSteenrod.lean` (`TopPair.isIso_singularHomologyMap_of_isExcisive`), `Singular/ExcisiveMayerVietoris.lean` | catalog only |
+| Puppe sequence in homology of a mapping cone | `SingularHomology/PuppeSequence.lean` | catalog only |
+| relative Hurewicz (simply connected subspace) | `Homotopy/RelativeHurewicz/Theorem.lean` | catalog only |
+| homotopy pushout, mapping cone ≃ suspension (for L5a) | `Topology/Homotopy/CofiberGluing.lean`, `HomotopyLimit.lean` (under `PaperLib/Topology/`) | catalog only |
+| Sᵖ∗Sᵠ ≅ Sᵖ⁺ᵠ⁺¹ (join), for S³ = S¹∗S¹ | `Topology/CWComplex/JoinSphere.lean` (`Metric.sphereJoinHomeomorph`) | catalog only |
+| Hopf maps: complex, quaternionic, octonionic | `Sphere/DivisionHopf.lean`; π₃(S²), π₄(S⁴), π_{k+1}(S⁴) ≃ π_k(S³) in `Sphere/HopfHomotopy.lean` | opened (`DivisionHopf` first 53%, `HopfHomotopy` whole). TauCeti's pin already has `hopfHomotopyGroupMulEquiv`, `hopfBoundary`, `sphereMapOfDegree`; `classicalHopfMap` is not in the pin |
+| Hopf-degree obstruction | `Sphere/HopfDegreeObstruction.lean` | catalog only; **rests on a megatheorem** (a Lean axiom): do not mirror its statement as proved |
+| stable homotopy groups of a spectrum (already referenced by the atlas) | `Spectra/StableHomotopyGroup.lean` | read in the 2026-12-06 comparison |
+| Steenrod squares, Adem relations (later, Adams-type entries) | `SteenrodAlgebra/Defs.lean`, `AdemExtension/*.lean` | catalog only; Defs flagged "2 formalization caveats" |
+
+Not in PaperLib, nor in TauCeti at the pin, as far as read: Blakers-Massey, Freudenthal for general spaces, the long
+exact sequence of homotopy groups of a fibration as one theorem, the Hopf invariant of [ι₂, ι₂]. These stay on the list above.
