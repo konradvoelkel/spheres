@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 — π^{C₂}_{a,b}(S^{p,q}) is [S^{a,b}, S^{p,q}]^{C₂}_*, proved in Lean
+
+- `lean/AtlasOfSpheres/EquivariantSmash.lean` (hand-written, no `sorry`, standard axioms only). The exponential law for
+  any group G: a smash map Iᴺ × Y → W gives π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G). The smash product
+  Sᴺ ∧ S^{bσ}, as TauCeti's pointed quotient (Sᴺ × S^{bσ}) / (Sᴺ ∨ S^{bσ}), is homeomorphic to S^{N+bσ} through an
+  explicit C₂-map, in stereographic coordinates (u, v) ↦ s⁻¹(s u, s v). Together: `c2PiEquiv`, a bijection from
+  `C2Pi p q a b` to the based C₂-homotopy classes of based C₂-maps S^{a,b} → S^{p,q}. Open: the group structure as the
+  pinch one, the underlying map, equivariant suspension (TODO).
+
 ## 2026-12-10 — The unstable C₂ groups are real definitions in Lean
 
 - `lean/AtlasOfSpheres/Equivariant.lean` (hand-written, mathlib and TauCeti only) replaces the placeholders `C2Pi` and

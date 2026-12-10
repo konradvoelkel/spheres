@@ -524,10 +524,15 @@ file). Then `C2Pi p q a b = π_{a-b}(Map_*(S^{bσ}, S^{(p-q)+qσ})^{C₂}) = π^
 for `a - b ≥ 1` and only a pointed set for `a = b`; the fixed-point map `c2FixedPoints` (the map of
 `fixed_points_c2_unstable`) evaluates at the south pole of `S^{bσ}`, whose fixed points are
 `S⁰ = {pt, southPole}`, and reads the result in `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a
-homomorphism (`c2FixedPointsHom`). Not yet formalized: the exponential law and
-`S^N ∧ S^{bσ} ≅ S^{N+bσ}` that identify `C2Pi` with homotopy classes of maps of representation spheres,
-the underlying map, and equivariant suspension; `stab_c2` stays a placeholder (`AtlasFun`) until the
-stable groups are defined.
+homomorphism (`c2FixedPointsHom`). `AtlasOfSpheres/EquivariantSmash.lean` proves that `C2Pi` is what its
+name says, without `sorry` and on the standard axioms only: for any group `G`, a smash map `Iᴺ × Y → W`
+(onto `W`, collapsing exactly `∂Iᴺ × Y ∪ Iᴺ × {y₀}`, injective off it) gives
+`π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G)` (the exponential law); `Sᴺ ∧ S^{bσ} ≅ S^{N+bσ}` is a homeomorphism
+from TauCeti's pointed quotient `(Sᴺ × S^{bσ}) / (Sᴺ ∨ S^{bσ})`, induced by an explicit `C₂`-map (in
+stereographic coordinates `(u, v) ↦ s⁻¹(s u, s v)`); together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
+S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. Not yet formalized: that the group
+structure is the pinch one, the underlying map, and equivariant suspension; `stab_c2` stays a placeholder
+(`AtlasFun`) until the stable groups are defined.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 

@@ -73,7 +73,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: lean/.lake/packages/TauCeti
-          key: lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/AtlasOfSpheres/TauCeti.lean', 'lean/AtlasOfSpheres/Companions.lean', 'lean/AtlasOfSpheres/Equivariant.lean') }}
+          key: lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/AtlasOfSpheres/TauCeti.lean', 'lean/AtlasOfSpheres/Companions.lean', 'lean/AtlasOfSpheres/Equivariant.lean', 'lean/AtlasOfSpheres/EquivariantSmash.lean') }}
           restore-keys: |
             lean-tauceti-${{ runner.os }}-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
