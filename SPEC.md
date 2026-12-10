@@ -496,8 +496,8 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`MotSphere k p q`,
-`UnstablePi k X a b`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`KMW k n`, `GW k`, `StablePi k s w`, …, with their
+algebraic structure as axioms; `MotSphere k p q` and `UnstablePi k X a b` have become definitions, §5.1) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
 - a **typed statement registry** that stays in sync with the YAML;
@@ -584,10 +584,9 @@ for `S = Spec k`), the objects of Morel–Voevodsky's unstable theory (they use 
 theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is TauCeti's simplicial sphere `(S¹)^{∧(p-q)}` as a
 constant presheaf, smashed objectwise with `q` copies of the presheaf represented by TauCeti's `𝔾_{m,S}`, pointed at
 `1`; `𝔾_{m,S}` is the base change of `Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so every sphere is pulled back from `Spec ℤ`,
-and it is smooth by TauCeti's smoothness of diagonalizable group schemes. The homotopy theory is not defined: the
-Nisnevich-local and `𝔸¹`-weak equivalences, the homotopy category and the homotopy sheaves stay inside the placeholder
-`UnstablePi`; `StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders too, so no motivic statement is
-placeholder-free yet.
+and it is smooth by TauCeti's smoothness of diagonalizable group schemes. The homotopy sheaves of groups are defined
+since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy category are not. `UnstablePiSet`,
+`StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders, so no motivic statement is placeholder-free yet.
 
 `MotSpace k` lives on Morel–Voevodsky's site, the smooth `k`-schemes of finite type (2026-12-10,
 `AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (of finite type
@@ -619,9 +618,30 @@ a transfinite composition of pushouts of coproducts of maps in `J`.
 
 The fifth step (2026-12-10, same file): a motivically fibrant presheaf is objectwise a Kan complex
 (`SPsh.IsMotivicFibrant.kanComplex`; by the adjunction of evaluation, a lift against a horn generator is a horn filler in
-`X(U)`), so the values of the fibrant replacement have homotopy groups. Next: `π_{s,w}` from the fibrant replacement.
+`X(U)`), so the values of the fibrant replacement have homotopy groups.
 
-The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
+The sixth step (2026-12-10, `AtlasOfSpheres/MotivicHomotopy.lean`): the homotopy sheaves `π_{a,b}(X)` for
+`a ≥ b + 1`, so `UnstablePiGrp` and `UnstablePi` are definitions and no longer placeholders. With `s = a − b ≥ 1` and
+`w = b`: the presheaf of groups `V ↦ π_s(R X(V))` (TauCeti's simplicial homotopy groups of the values of the fibrant
+replacement of the underlying presheaf of `X`, at the image of its base point; `SPsh.piGrp`); `𝔾_m`-loops `w` times,
+each as the kernel of the restriction `P(𝔾_m × V) ⟶ P(V)` along the unit section (`gmLoops`, with the functor
+`𝔾_m × −` on the site and `𝔾_m` affine over the base for quasi-compactness); then the Nisnevich sheafification on the
+affine smooth schemes, carried to `Sm/S` by the equivalence of the sheaves on the two sites (`grpSheafify`; groups
+have colimits as a coreflective subcategory of monoids). It has no `sorry` and only the standard axioms. That this is
+Morel's sheaf of `[S^{a−b} ∧ 𝔾_m^{∧b} ∧ V₊, X]` rests on statements that are not formalized: `R X` is a fibrant
+replacement in the motivic model structure of the literature (noetherian base of finite Krull dimension); the cofibre
+sequence `V₊ ⟶ (𝔾_m × V)₊ ⟶ 𝔾_m ∧ V₊` is split, so for `s ≥ 1` the homotopy groups of the `𝔾_m`-loops are those
+kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two limits of the definition:
+
+- The abelian level (`UnstablePi`, `a ≥ b + 2`) is the sheaf of the abelianizations of those groups
+  (`motivicPiAb`). The groups `π_s`, `s ≥ 2`, are abelian by Eckmann–Hilton, so this is the same sheaf, but TauCeti's
+  homotopy groups do not have that theorem yet and it is not proved here.
+- The set level (`UnstablePiSet`, `a = b`) stays a placeholder: for `π₀` the kernel formula is wrong (away from the
+  base component the map on `π₁` need not be surjective), so it needs the pointed mapping space itself.
+
+Functoriality in `X` and the comparison of the three levels are not built.
+
+The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
 `AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point
 is forgotten). Each takes its degree condition as an argument that `omega` proves from the statement's hypotheses, so a

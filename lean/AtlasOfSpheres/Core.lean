@@ -17,6 +17,7 @@ import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.MotivicSpace
+import AtlasOfSpheres.MotivicHomotopy
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -76,7 +77,7 @@ abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
 bases, `ℤ` for `Spec_Z`, `IntLocalization r` for `Spec_Z_p`) and the motivic spheres
 `MotSphere k p q = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` are real definitions since 2026-12-10, in
 `AtlasOfSpheres/MotivicSpace.lean`: pointed simplicial presheaves on smooth `k`-schemes of finite
-type (an essentially small site, `SmFtSite.lean`), the spheres pulled back from `Spec ℤ`. Their homotopy theory is not defined: it is inside the placeholder `UnstablePi`. -/
+type (an essentially small site, `SmFtSite.lean`), the spheres pulled back from `Spec ℤ`. -/
 
 /-! Nisnevich sheaves of abelian groups on smooth `k`-schemes (`AbSheaf k`), their isomorphisms,
 sections over `Spec k`, direct sums, `F ⊗ ℤ/n`, constant sheaves, short exact sequences, and the
@@ -87,21 +88,34 @@ TauCeti's Nisnevich topology, an abelian category by sheafification through the 
 
 /-! The homotopy sheaf `π_{a,b}(X)` (Morel: the Nisnevich sheaf of `[S^{a,b} ∧ U₊, X]`) is a sheaf of
 pointed sets for `a = b`, of groups for `a ≥ b + 1` and of abelian groups for `a ≥ b + 2`, so it has
-three placeholders, one per level; the degree condition is an argument that `omega` proves from the
+three names, one per level; the degree condition is an argument that `omega` proves from the
 statement's hypotheses, and a statement at the wrong level does not elaborate. The set level forgets
-the base point. The three are one sheaf with more structure; as placeholders they are not related. -/
+the base point.
+
+The group level and the abelian level are real definitions since 2026-12-10
+(`AtlasOfSpheres/MotivicHomotopy.lean`): the simplicial homotopy groups of the values of the
+fibrant replacement, `𝔾ₘ`-loops as kernels of the restriction along the unit section, sheafified.
+That file says what this rests on and what is not formalized (the model structure of the
+literature, and Eckmann–Hilton: the abelian level is the sheaf of the abelianizations). The set
+level is still a placeholder: the kernel formula is wrong for `π₀`. The three are one sheaf with
+more structure; their comparison is not formalized. -/
 
 /-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b`, as a sheaf of sets. -/
 axiom UnstablePiSet (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
   (h : b ≤ a := by omega) : SetSheaf k
 
-/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 1`, a sheaf of groups. -/
-axiom UnstablePiGrp (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
-  (h : b + 1 ≤ a := by omega) : GrpSheaf k
+/-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 1`, a sheaf of groups: `motivicPiGrp`, with
+simplicial degree `a - b` and weight `b`. A real definition. -/
+noncomputable def UnstablePiGrp (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+    (_h : b + 1 ≤ a := by omega) : GrpSheaf k :=
+  motivicPiGrp X (a - b - 1) b
 
-/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups. -/
-axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
-  (h : b + 2 ≤ a := by omega) : AbSheaf k
+/-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups: `motivicPiAb`, the
+sheaf of the abelianizations of the groups of `UnstablePiGrp` (abelian already, by Eckmann–Hilton,
+which is not formalized). A real definition. -/
+noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+    (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
+  motivicPiAb X (a - b - 1) b
 
 /-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
 axiom KMW (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k

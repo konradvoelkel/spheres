@@ -114,16 +114,22 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   need residue maps), then `KMW`.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. Either a statement on its group part (`b + 1 ≤ a`) or a function on sets.
-- [ ] Lean, motivic homotopy theory (`MotivicSpace.lean`, SPEC §5.1): `UnstablePi` needs the Nisnevich-local weak
-  equivalences (the crux: sheafified homotopy groups, henselian stalks, or descent along distinguished squares), then
-  Morel–Voevodsky's `𝔸¹`-local objects and `𝔸¹`-weak equivalences, the homotopy category (mathlib's localization; the
-  ∞-category by TauCeti's localization of quasicategories), and a group structure on `[S^{a,b} ∧ U₊, X]`. Smaller:
-  base change of spaces along `S' ⟶ S` (the spheres are pulled back from `Spec ℤ` by construction, not by a lemma).
-  The spaces live on the essentially small `SmFtSite` (finite type), the sheaves `AbSheaf k` on all of `Sm/k`: the
-  comparison of the two sites (cover density) is open, and needed before π_{a,b} can be a real `AbSheaf`.
-  `J` and the fibrant replacement functor are defined, objectwise Kan (`MotivicFibrant.lean`); open: `π_{s,w}` of the
-  fibrant replacement (pointed by the image of the base point), sheafified. Smaller: the maps
-  over all of the site have the same injective objects as the small set of representatives.
+- [ ] Lean, motivic homotopy theory (`MotivicHomotopy.lean`, SPEC §5.1): `π_{a,b}` is a definition for `a ≥ b + 1`.
+  Open, in the order of what a statement needs first:
+  the set level `UnstablePiSet` (`a = b`: `π₀` of the pointed mapping space `Map_*(𝔾_m^{∧b} ∧ V₊, R X)`, since the
+  kernel formula is wrong for `π₀`);
+  Eckmann–Hilton for TauCeti's `π_n`, `n ≥ 2`, so that the abelian level is the group level with a commutativity proof
+  and not the abelianization, and the comparison of the three levels;
+  functoriality of `π_{a,b}` in `X`, and base change of spaces along `S' ⟶ S` (the spheres are pulled back from
+  `Spec ℤ` by construction, not by a lemma);
+  a first value as a check of the definition (for example `π_{1,0}` or `π_{1,1}` of `𝔾_m`, or that `π_{a,b}` of the
+  point is `0`).
+  What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
+  then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
+  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories), the split fibre sequence
+  behind the kernel formula for `𝔾_m`-loops, that the maps over all of the site have the same injective objects as the
+  small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
+  density).
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get

@@ -50,12 +50,13 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     [
         (
             "a2_minus_0_line",
-            # π_{1+b,b} has degree 1: a sheaf of groups (Core.lean)
-            "KMW UnstablePiGrp",
+            # π_{1+b,b} has degree 1: a sheaf of groups, a real definition since 2026-12-10
+            # (`UnstablePiGrp`, MotivicHomotopy.lean); the value is still a placeholder
+            "KMW",
         ),
         (
             "abh_first_stem_s3",
-            "GWSheaf KM UnstablePi",
+            "GWSheaf KM",
         ),
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),

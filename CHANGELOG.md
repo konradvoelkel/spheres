@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — Lean: `π_{a,b}` is a definition for `a ≥ b + 1`
+
+- `lean/AtlasOfSpheres/MotivicHomotopy.lean` (hand-written, no `sorry`, standard axioms only) defines the motivic
+  homotopy sheaves of a pointed space: the simplicial homotopy groups of the values of its fibrant replacement,
+  `𝔾_m`-loops as kernels of the restriction along the unit section, Nisnevich-sheafified. `UnstablePiGrp` and
+  `UnstablePi` in `Core.lean` are now these definitions, with unchanged signatures; the generated statements are
+  unchanged and no longer need them as placeholders.
+- Limits: the abelian level is the sheaf of the abelianizations (Eckmann–Hilton is not formalized); `UnstablePiSet`
+  (`a = b`) stays a placeholder; that the definition is the sheaf of the literature rests on the model structure of
+  Morel–Voevodsky, Dugger–Hollander–Isaksen and Blander, which is not formalized. The values (`KMW`, `GW`, …) and
+  `StablePi` are still placeholders, so no motivic statement is placeholder-free.
+
 ## 2026-12-10 — Lean: the motivic fibrant replacement functor
 
 - `MotivicFibrant.lean`: `J` is now a set (indexed by a small category of representatives of the site), the small
