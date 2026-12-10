@@ -224,6 +224,9 @@ Needs Konrad:
   Apache-2.0 attribution); define
   `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
+- [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean` and `EquivariantSmash.lean` to
+  TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
+  equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,
   `hopf_edge_suspension_iso` and $\pi^s_0\cong\mathbb{Z}$), the stems 0–6 (9.1–9.4) or the seventh stem (9A.1), and

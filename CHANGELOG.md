@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — v0.3.0: the first Lean code of the atlas's own
+
+- Release `v0.3.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,
+  `pyproject.toml` and `lean/lakefile.toml` say 0.3.0; `/news/` announces the equivariant Lean code below, the first
+  that goes beyond mathlib and TauCeti, to be offered to TauCeti and later to mathlib.
+
 ## 2026-12-10 — π^{C₂}_{a,b}(S^{p,q}) is [S^{a,b}, S^{p,q}]^{C₂}_*, proved in Lean
 
 - `lean/AtlasOfSpheres/EquivariantSmash.lean` (hand-written, no `sorry`, standard axioms only). The exponential law for
