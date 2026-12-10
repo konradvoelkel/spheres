@@ -4104,8 +4104,8 @@ $m$, as in the note's text; $U$ for Segal's $W$, to keep it apart from $W_H$).
   Introduction, pp. 1–2 | Guillou and Isaksen's work "computes π_{n+k,n} 1^∧_2[1/η] for all integers n and k over the
   complex and real numbers [10], [11]. It implies that π_{n+3,n} 1^∧_2 is nontrivial"; "The next task is to determine
   π_{n+3,n} 1[1/η]" | note eta_inverted_sphere: the nonvanishing is that of the 2-completed η-inverted sphere; as
-  printed (without [1/η]) it would contradict the atlas's cells π_{4,1} = π_{5,2} = 0 over C, 2-completed (table
-  dugger_isaksen_c_motivic_mw_stems_3_4)
+  printed (without [1/η]) and read for every n, it would contradict the atlas's cells π_{4,1} = π_{5,2} = 0 over C,
+  2-completed (table dugger_isaksen_c_motivic_mw_stems_3_4)
 - 2026-12-10 | Guillou–Isaksen, *The η-local motivic sphere*, arXiv 1406.7733v1 (not an atlas reference; the literature
   cache, sha256 7ea01e3291d41ed6), text layer | Conjecture 1.3 and Remark 1.4, pp. 2–3 | conditional on Conjecture
   1.2: π_{*,*}(S^{0,0}[η^{−1}]) ≅ F_2[η^{±1}, μ, ε]/ε² (2-complete), η, μ, ε of degrees (1,1), (9,5), (8,5); so
@@ -4159,3 +4159,14 @@ images, from the literature cache.
   Table 5: k ≥ 1 is meant; that Theorem 6.2 has one generator in each stem 4j − 1, j ≥ 1, is the atlas's count, from
   2^{n+1}k + 2^n − 1 = 2^n(2k + 1) − 1); the journal version was not compared. The reference's journal data are those
   of the arXiv record (Algebr. Geom. Topol. 16 (2016) 3005–3027, DOI 10.2140/agt.2016.16.3005), not checked
+- 2026-12-10 | Rondigs2016EtaInverted, arXiv 1602.08798v3 (the last arXiv version; sha256 f93e31dd33a7fed5), page
+  images of p. 2 (140 dpi) and p. 9 (130 dpi) | Introduction, p. 2; Theorem 4.10 and the paragraph after it, p. 9 |
+  p. 2 as logged above: "It implies that π_{n+3,n} 1^∧_2 is nontrivial", the group printed without [1/η], between a
+  sentence on π_{n+k,n} 1^∧_2[1/η] and one on π_{n+3,n} 1[1/η]. Theorem 4.10 (Andrews–Miller): "Over C, the graded
+  ring π_{*,*} 1[1/η] is isomorphic to the ring" F_2[η, η^{−1}, σ, μ_9]/ησ² with |η| = (1,1), |σ| = (7,4), |μ_9| =
+  (9,5); after it: over C, 1[1/η] "is already 2-complete" | erratum rondigs_2016_third_line_eta_inverted (kind
+  unclear, open): with [1/η] the sentence holds for every n; as printed it holds over C for n ≥ 4 (η^{n−4}σ ≠ 0, the
+  atlas's step from Theorem 4.10) and fails for n = 1, 2, where the atlas's cells π_{4,1} and π_{5,2} are 0
+  (Dugger–Isaksen's chart, as read on 2026-12-04, not re-read). Which was meant is not settled by the text; v1, v2 and
+  the published version were not compared. Note eta_inverted_sphere: Theorem 4.10 is now cited for the complex
+  numbers, where the computation is Andrews–Miller's theorem and Guillou–Isaksen's first paper has it as Conjecture 1.3

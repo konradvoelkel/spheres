@@ -29,8 +29,8 @@
   period Behrens–Shah print is too small for $s\leq4$ and for $7\leq s\leq12$ (it said $s\leq3$); the atlas's reading
   $2^{\gamma(s+1)}$ fits all rows 0 to 13. New counterexamples at $s=4$ and $s=7$.
 - Note `eta_inverted_sphere`: the nonvanishing of stem 3 that Röndigs recalls is that of the 2-completed
-  $\eta$-inverted sphere (Guillou–Isaksen's two papers read); as printed, without $[1/\eta]$, it would contradict the
-  atlas's cells over $\mathbb{C}$.
+  $\eta$-inverted sphere (Guillou–Isaksen's two papers read); as printed, without $[1/\eta]$, and read for every
+  $n$, it would contradict the atlas's cells over $\mathbb{C}$.
 - Wording made exact: `beyond_real_closed_fields` (the listed groups are before completion),
   `hoyois_sphere_without_a1` (2 inverted in the category, not in $\mathbb{Z}/4$; the remark is now cited),
   `kervaire_invariant_one` (the attribution to Pontryagin is Browder's), `odd_torsion_outside_image_of_j` (what the
@@ -42,6 +42,10 @@
 - Found on the way and entered under Dissent (Konrad: "add errata"): the misprint `gi_2016_thm_1_1_k_range`,
   "$k>1$" for $k\geq1$ in Guillou–Isaksen's Theorem 1.1 (2) and Corollary 6.3, settled by their own Theorem 6.2 and
   Table 5; with it the reference `GuillouIsaksen2016EtaInvertedR`, which the note `eta_inverted_sphere` now cites.
+  And under "Didn't understand", open: `rondigs_2016_third_line_eta_inverted`, Röndigs's sentence that
+  $\pi_{n+3,n}\mathbb{1}^\wedge_2$ is nontrivial, printed without $[\eta^{-1}]$. With $[\eta^{-1}]$ it holds for
+  every $n$; as printed only for some (over $\mathbb{C}$ for $n\geq4$, not for $n=1,2$). The note does not depend
+  on the reading and now cites the computations themselves.
 
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 
