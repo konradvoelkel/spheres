@@ -684,10 +684,21 @@ pointed by the image of the base point. The adjoint of a map `A ∧ 𝔾_m ⟶ Z
 restricts to the base point along the unit section, so with the constant path it is a map to the homotopy fibre, and
 TauCeti's adjunction `S¹ ∧ − ⊣ Map_*(S¹, −)` objectwise makes it `E ⟶ Ω^{2,1} Z` (`MotSpaceFtOn.loopsP1Adjoint`).
 `E ⟶ R E` lifts against the `J`-fibrations, so the map `E ⟶ Ω^{2,1} R E'` extends to `R E`; the extension is a choice,
-and that two choices are homotopic is not formalized. Still open for the suspension map: on the values, the
-isomorphism `π_s(Map_*(S¹, K)) ≅ π_{s+1}(K)` for Kan complexes and the map from `π_s` of the homotopy fibre to the
-kernel of `π_s Z(𝔾_m × V) ⟶ π_s Z(V)`; then that the suspension map is a homomorphism, natural and independent of the
-extension, the structure maps of the spheres, and the colimit.
+and that two choices are homotopic is not formalized.
+The fifth part (2026-12-10, `KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean`): for a fibrant pointed
+space `Z`, a map of presheaves of groups `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
+(`MotSpaceFtOn.loopsP1PiMap`). On a pointed Kan complex `K`, the path fibration `Map_*(Δ[1], K) ⟶ Map_*(∂Δ[1], K)`
+has a total space with trivial homotopy groups (the vertex `1` of `Δ[1]` is anodyne), so the connecting map of
+TauCeti's long exact sequence is an isomorphism `π_{n+2}(Map_*(∂Δ[1], K)) ≃ π_{n+1}(Ω K)` onto the fibre, natural in
+`K` (the connecting map is natural: `KanAux.δ_natural`); restriction along `Δ[1] ⟶ S¹` maps `Map_*(S¹, K)` to that
+fibre, and evaluation at the vertex `0` maps `Map_*(∂Δ[1], K)` to `K`; together `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`
+(`PtSSet.loopPi`). `π` of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` lands in the kernel because the composite to
+`Map_*(∂Δ[1], Z(V))` factors through the based paths. The circle is `Δ[1]/∂Δ[1]` as a pushout in every universe
+(`PtSSet.circle`); the spheres of `MotSphere` are still the universe lift of TauCeti's. Not formalized: that the two
+maps are isomorphisms (`Map_*(S¹, K)` is the fibre; the sequence of the homotopy fibre splits). Still open: the
+suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` from these two halves (it needs `gmLoops` as a functor and the base
+point of the pointed fibrant replacement), that it does not depend on the extension, the structure maps of the
+spheres, and the colimit.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

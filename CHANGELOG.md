@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-10 — Lean: `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
+
+- `lean/AtlasOfSpheres/KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean` (hand-written, no `sorry`,
+  standard axioms only): the connecting map of TauCeti's long exact sequence of a Kan fibration is natural, and an
+  isomorphism when the total space has trivial homotopy groups; the path fibration of a pointed Kan complex gives
+  `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`, natural in `K`; for a fibrant pointed space `Z` the map of presheaves of
+  groups in the title (`MotSpaceFtOn.loopsP1PiMap`), the second half of the suspension map of the stable `π_{s,w}`
+  (SPEC §5.1). That the maps are isomorphisms is open.
+- The simplicial circle of the loop objects is now `Δ[1]/∂Δ[1]` as a pushout in every universe (`PtSSet.circle`),
+  no longer the universe lift of TauCeti's circle. `MotSphere` is unchanged.
+
 ## 2026-12-10 — Lean: the map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'`
 
 - `lean/AtlasOfSpheres/MotivicSuspension.lean` (hand-written, no `sorry`, standard axioms only): the fibrant

@@ -31,9 +31,10 @@ suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of the stable homotopy sheaves
 
 The extension is a choice (`Exists.choose`). Two extensions are homotopic, since `E ⟶ R E` is a
 `J`-cofibration and the target is fibrant; that, and so the independence of the map on homotopy
-groups from the choice, is not formalized. Not here either: the homotopy groups of the values of
-`Ω^{2,1}`, the suspension map on the homotopy groups, and the structure maps
-`(S¹ ∧ S^{2n,n}) ∧ 𝔾ₘ ⟶ S^{2n+2,n+1}` of the spheres.
+groups from the choice, is not formalized. The homotopy groups of the values of `Ω^{2,1}` are in
+`MotivicLoopsPi.lean`. Not there yet: the suspension map on the homotopy groups, and the structure
+maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾ₘ ⟶ S^{2n+2,n+1}` of the spheres. The circle `S¹` is `PtSSet.circle`
+(`Δ[1]/∂Δ[1]` in every universe), not the universe lift of TauCeti's circle that `MotSphere` uses.
 -/
 
 universe u
@@ -196,7 +197,7 @@ def curryConst (K : PointedSSet.{u}) {E F : MotSpaceFtOn S}
 
 variable (S) in
 /-- The simplicial circle, as a constant pointed space. -/
-def circle : MotSpaceFtOn S := (Functor.const _).obj (pointedSSetULift PointedSSet.circle)
+def circle : MotSpaceFtOn S := (Functor.const _).obj PtSSet.circle
 
 /-- The adjoint `E ⟶ Ω^{2,1} Z` of a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ Z`. -/
 def loopsP1Adjoint {E Z : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S ⟶ Z) : E ⟶ loopsP1 Z :=
