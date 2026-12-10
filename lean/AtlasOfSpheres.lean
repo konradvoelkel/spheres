@@ -1,5 +1,6 @@
 import AtlasOfSpheres.Core
 import AtlasOfSpheres.Companions
+import AtlasOfSpheres.RepSphereSmash
 import AtlasOfSpheres.EquivariantSmash
 import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension

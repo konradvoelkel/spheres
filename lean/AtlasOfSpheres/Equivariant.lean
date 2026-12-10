@@ -51,10 +51,11 @@ a group for `a - b ≥ 1` and abelian for `a - b ≥ 2`. The fixed-point map
 is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a homomorphism (`c2FixedPointsHom`).
 
-`EquivariantSmash.lean` proves the exponential law and `S^N ∧ S^{bσ} ≅ S^{N + bσ}`, and with them
+`RepSphereSmash.lean` proves `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres;
+`EquivariantSmash.lean` the exponential law, and with the case `S^N ∧ S^{bσ} ≅ S^{N + bσ}`
 `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv`); `EquivariantHomotopy.lean` adds that these
 are the `C₂`-homotopy classes, that the group law is the pinch, and the underlying map to `πₐ(Sᵖ)`;
-`EquivariantSuspension.lean` the smash `S^V ∧ S^W ≅ S^{V ⊕ W}` and the trivial and sign suspensions.
+`EquivariantSuspension.lean` the trivial and sign suspensions.
 Not formalized yet: the stable groups (`C2StablePi` is still a placeholder in `Core.lean`).
 
 ## References

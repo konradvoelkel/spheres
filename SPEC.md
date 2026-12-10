@@ -527,9 +527,9 @@ for `a - b ≥ 1` and only a pointed set for `a = b`; the fixed-point map `c2Fix
 homomorphism (`c2FixedPointsHom`). `AtlasOfSpheres/EquivariantSmash.lean` proves that `C2Pi` is what its
 name says, without `sorry` and on the standard axioms only: for any group `G`, a smash map `Iᴺ × Y → W`
 (onto `W`, collapsing exactly `∂Iᴺ × Y ∪ Iᴺ × {y₀}`, injective off it) gives
-`π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G)` (the exponential law); `Sᴺ ∧ S^{bσ} ≅ S^{N+bσ}` is a homeomorphism
-from TauCeti's pointed quotient `(Sᴺ × S^{bσ}) / (Sᴺ ∨ S^{bσ})`, induced by an explicit `C₂`-map (in
-stereographic coordinates `(u, v) ↦ s⁻¹(s u, s v)`); together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
+`π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G)` (the exponential law); the cube smash map `Iᴺ × S^{bσ} → S^{N+bσ}` is
+TauCeti's cube map `Iᴺ → Sᴺ` followed by the case `S^{N+0σ} ∧ S^{0+bσ}` of the smash of representation spheres
+(`cubeSmashMap_apply`), which `AtlasOfSpheres/RepSphereSmash.lean` defines for all of them; together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
 S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. `AtlasOfSpheres/EquivariantHomotopy.lean`
 completes it, on the same terms: paths of based `G`-maps are based `G`-homotopies (by currying, for `W` locally
 compact), so `c2PiEquivClasses : C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*`, the `C₂`-homotopy classes; the group law
@@ -538,9 +538,10 @@ coordinates of `S^{a,b}` (`pinchAt_apply`, `c2PiEquivClasses_symm_mul`); and the
 `c2Underlying : π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)` (for `q ≤ p`, `b ≤ a`; a homomorphism `c2UnderlyingHom` for `a > b`)
 forgets the action, `(t, s) ↦ γ t (κ s)` with `κ` TauCeti's cube map `Iᵇ → Sᵇ`, reindexed to `Iᵃ`; it is defined
 for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` these cube maps give, which fixes its sign. No map rule uses it yet.
-`AtlasOfSpheres/EquivariantSuspension.lean` adds the smash `S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}` for all
-representation spheres (`RepSphere.smashHomeomorph`; one formula in stereographic coordinates that commutes with every
-sign change) and the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
+`AtlasOfSpheres/RepSphereSmash.lean` proves `S^{m+nσ} ∧ S^{m'+n'σ} ≅ S^{(m+m')+(n+n')σ}` for all representation
+spheres, a homeomorphism from TauCeti's pointed quotient by the wedge (`RepSphere.smashHomeomorph`; one formula in
+stereographic coordinates, `(x, y) ↦ s⁻¹(s x, s y)`, that commutes with every sign change), and
+`AtlasOfSpheres/EquivariantSuspension.lean` defines with it the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
 `(t, s) ↦ [γ t, κ s]` with `κ : I → S¹` TauCeti's cube map and the suspension coordinate last, and the sign one
 `c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`, `f ↦ f ∧ id_{S^σ}` (`smashRight`); both
 homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). Not yet formalized: their comparison with

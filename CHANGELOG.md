@@ -8,6 +8,9 @@
   π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1}), homomorphisms for a > b (`c2SuspensionHom`,
   `c2SignSuspensionHom`). The underlying map is now an instance of a general exterior product of generalized loops
   (`extProdHom`). Open: the stable groups (TODO).
+- The smash of representation spheres moved to `lean/AtlasOfSpheres/RepSphereSmash.lean`, and the special smash
+  Sᴺ ∧ S^{bσ} of `EquivariantSmash.lean` is now that general one (`cubeSmashMap_apply`), not a second copy of the
+  formula: the C₂ files are 373 lines shorter.
 
 ## 2026-12-10 — Lean: C₂-homotopy classes, the pinch group law, the underlying map
 

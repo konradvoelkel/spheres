@@ -380,14 +380,6 @@ theorem repCube_boundary (b : ℕ) (s : I^(Fin b)) (hs : s ∈ Cube.boundary (Fi
     TauCeti.cubeToSphere_eq_sphereNorthPole_iff.2 hs]
   rfl
 
-/-- The spheres `Sⁿ` and `Sⁿ'` for `n = n'`. -/
-noncomputable def sphereCongr {n n' : ℕ} (h : n = n') : Sphere n ≃ₜ Sphere n' :=
-  h ▸ Homeomorph.refl _
-
-theorem sphereCongr_pt {n n' : ℕ} (h : n = n') : sphereCongr h (Sphere.pt n) = Sphere.pt n' := by
-  subst h
-  rfl
-
 /-- `S^{p,q}`, forgetting the action, is `Sᵖ` (for `q ≤ p`). -/
 noncomputable def c2UnderlyingHomeomorph (p q : ℕ) (hq : q ≤ p) :
     RepSphere (p - q) q ≃ₜ Sphere p :=
