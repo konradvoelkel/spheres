@@ -2,6 +2,9 @@ import AtlasOfSpheres.MotivicSpace
 import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 import Mathlib.AlgebraicTopology.SimplicialSet.Horn
+import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
+import Mathlib.CategoryTheory.Adjunction.Evaluation
+import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 import Mathlib.CategoryTheory.Presentable.Presheaf
 import Mathlib.CategoryTheory.Presentable.Type
@@ -30,7 +33,8 @@ three kinds of maps (`SPsh.localizing`):
   descent;
 * `y (U × 𝔸¹) ⟶ y U` (mathlib's `𝔸(PUnit; U)`): `𝔸¹`-invariance.
 
-`J` consists of the horn inclusions `Λ[n+1, i] ⊗ y U ⟶ Δ[n+1] ⊗ y U` and, for each localizing
+`J` consists of the horn inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]`, with `F_U K = K ⊗ y U` as
+mathlib's left adjoint of evaluation at `U` (`evaluationLeftAdjoint`), and, for each localizing
 map `s`, the pushout products of the mapping cylinder inclusion of `s` with `∂Δ[n] ⟶ Δ[n]`
 (Hirschhorn, Model Categories and Their Localizations, 4.2.1). Its injective objects are the
 projectively fibrant presheaves that are local for the localizing maps (Hirschhorn 4.2.4), which
@@ -45,6 +49,10 @@ domains of a small set of maps are `κ`-presentable for one regular cardinal `κ
 functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`), where `R X`
 is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting property against `J`) and
 `X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
+
+A motivically fibrant presheaf is objectwise a Kan complex (`SPsh.IsMotivicFibrant.kanComplex`): by
+the adjunction, a lift against `F_U Λ ⟶ F_U Δ` is a horn filler in `X(U)`. So the values of `R X`
+have homotopy groups.
 -/
 
 universe u
@@ -217,7 +225,8 @@ def localizing : LocalizingIndex S → Arrow (SPsh S)
   | .square D => Arrow.mk (hoPushoutπ D)
   | .affineLine U => Arrow.mk ((rep S).map U.affineLineπ)
 
-/-- The index of the generating trivial cofibrations: horns `Λ[n+1, i] ⊗ y U ⟶ Δ[n+1] ⊗ y U`
+/-- The index of the generating trivial cofibrations: horns `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]`, where
+`F_U K = ∐_{Hom(-, U)} K ≅ K ⊗ y U` is the left adjoint of evaluation at `U`
 (objectwise weak equivalences, the projective model structure), and for every localizing map `s`
 and `n` the pushout product of the mapping cylinder inclusion of `s` with `∂Δ[n] ⟶ Δ[n]`
 (Hirschhorn's horns on `s`, Model Categories and Their Localizations, 4.2.1). -/
@@ -228,7 +237,8 @@ inductive GenIndex (S : Scheme.{u}) : Type (u + 1)
 open MonoidalCategory.Arrow in
 /-- The generating trivial cofibration of an index. -/
 def gen : GenIndex S → Arrow (SPsh S)
-  | .horn n i U => Arrow.mk ((const S).map (SSet.horn (n + 1) i).ι ▷ (rep S).obj U)
+  | .horn n i U =>
+      Arrow.mk ((evaluationLeftAdjoint SSet.{u} (Opposite.op U)).map (SSet.horn (n + 1) i).ι)
   | .localizing s n =>
       (pushoutProduct.obj (Arrow.mk (mapCylι (localizing s).hom))).obj
         (Arrow.mk ((const S).map (SSet.boundary n).ι))
@@ -394,6 +404,40 @@ maps in `J`, a trivial cofibration of the motivic model structure. -/
 theorem toFibrantReplacement_mem (X : SPsh S) :
     (motivicJ S).rlp.llp ((toFibrantReplacement S).app X) :=
   (factorization S).hi ((toTerminalArrow S).obj X)
+
+/-! ### Fibrant presheaves are objectwise Kan complexes -/
+
+open HomotopicalAlgebra SSet.modelCategoryQuillen in
+/-- The values of a motivically fibrant presheaf on the representatives are Kan complexes: a horn
+in `X(U)` is a map from the free presheaf on the horn, by the adjunction of evaluation at `U`. -/
+theorem IsMotivicFibrant.kanComplex_sk {X : SPsh S} (hX : IsMotivicFibrant X)
+    (U : SmFtSite.Sk S) : SSet.KanComplex (X.obj (Opposite.op ((SmFtSite.sk S).obj U))) := by
+  let c := Opposite.op ((SmFtSite.sk S).obj U)
+  have hT : IsTerminal ((⊤_ SPsh S).obj c) :=
+    terminalIsTerminal.isTerminalObj ((evaluation _ _).obj c) _
+  refine (isFibrant_iff_of_isTerminal
+    (((evaluation _ _).obj c).map (terminal.from X)) hT).2 ((fibration_iff _).2 ?_)
+  intro A B j hj
+  simp only [J, MorphismProperty.iSup_iff] at hj
+  obtain ⟨n, ⟨i⟩⟩ := hj
+  rw [← (evaluationAdjunctionRight SSet.{u} c).hasLiftingProperty_iff]
+  exact hX _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U))
+
+open HomotopicalAlgebra SSet.modelCategoryQuillen in
+/-- The values of a motivically fibrant presheaf are Kan complexes. -/
+theorem IsMotivicFibrant.kanComplex {X : SPsh S} (hX : IsMotivicFibrant X) (U : SmFtSite S) :
+    SSet.KanComplex (X.obj (Opposite.op U)) := by
+  have h := hX.kanComplex_sk ((equivSmallModel (SmFtSite S)).functor.obj U)
+  let e : X.obj (Opposite.op ((SmFtSite.sk S).obj ((equivSmallModel (SmFtSite S)).functor.obj U))) ≅
+      X.obj (Opposite.op U) := X.mapIso ((equivSmallModel (SmFtSite S)).unitIso.app U).op
+  exact (HomotopicalAlgebra.fibration_iff _).2
+    (((HomotopicalAlgebra.fibrations SSet.{u}).arrow_mk_iso_iff
+      (Arrow.isoMk e (Iso.refl _) (terminalIsTerminal.hom_ext _ _))).1
+      ((HomotopicalAlgebra.fibration_iff _).1 h))
+
+instance (X : SPsh S) (U : SmFtSite S) :
+    SSet.KanComplex (((fibrantReplacement S).obj X).obj (Opposite.op U)) :=
+  (isMotivicFibrant_fibrantReplacement X).kanComplex U
 
 end SPsh
 

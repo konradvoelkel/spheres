@@ -601,7 +601,7 @@ all of `Sm/k`; that the two sites have the same sheaves is not formalized.
 
 The third step towards a real `π_{a,b}` is the set `J` for the small object argument (2026-12-10,
 `AtlasOfSpheres/MotivicFibrant.lean`, `motivicJ`, pointed `motivicJPointed`): on simplicial presheaves on `SmFtSite S`,
-the horn inclusions `Λ[n+1, i] ⊗ y U ⟶ Δ[n+1] ⊗ y U` and, for each map the motivic localization inverts (`y ∅` under
+the horn inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]` (`F_U K = K ⊗ y U`, the left adjoint of evaluation at `U`) and, for each map the motivic localization inverts (`y ∅` under
 the empty presheaf, the double mapping cylinder of an elementary distinguished square over `y X`, `y (U × 𝔸¹) ⟶ y U`),
 the pushout products of its mapping cylinder inclusion with `∂Δ[n] ⟶ Δ[n]` (Hirschhorn 4.2.1). Its injective objects
 are the motivically fibrant presheaves (Hirschhorn 3.4.1, 4.2.4, with the motivic model structure as the left Bousfield
@@ -615,8 +615,11 @@ small object argument applies (`HasSmallObjectArgument (motivicJ S)`): simplicia
 category are locally presentable, so the domains of a small set of maps are `κ`-presentable for one regular `κ`; the
 cardinal is not `ℵ₀`, since no finiteness of the domains is proved. It gives the functor `SPsh.fibrantReplacement`
 with a natural `X ⟶ R X`, where `R X` is motivically fibrant (`SPsh.IsMotivicFibrant`) and `X ⟶ R X` is a retract of
-a transfinite composition of pushouts of coproducts of maps in `J`. Next: that a `J`-injective presheaf is objectwise
-Kan, and `π_{s,w}` from the fibrant replacement.
+a transfinite composition of pushouts of coproducts of maps in `J`.
+
+The fifth step (2026-12-10, same file): a motivically fibrant presheaf is objectwise a Kan complex
+(`SPsh.IsMotivicFibrant.kanComplex`; by the adjunction of evaluation, a lift against a horn generator is a horn filler in
+`X(U)`), so the values of the fibrant replacement have homotopy groups. Next: `π_{s,w}` from the fibrant replacement.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

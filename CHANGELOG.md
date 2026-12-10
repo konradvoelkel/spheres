@@ -4,7 +4,8 @@
 
 - `MotivicFibrant.lean`: `J` is now a set (indexed by a small category of representatives of the site), the small
   object argument applies to it (simplicial presheaves on an essentially small site are locally presentable), and it
-  gives `SPsh.fibrantReplacement` with a natural `X ⟶ R X`, where `R X` has the right lifting property against `J`.
+  gives `SPsh.fibrantReplacement` with a natural `X ⟶ R X`, where `R X` has the right lifting property against `J`
+  and is objectwise a Kan complex (`SPsh.IsMotivicFibrant.kanComplex`).
   No `sorry`, standard axioms only. Not formalized: that the maps over all of the site have the same injective objects
   as the representatives.
 
