@@ -699,7 +699,7 @@ const NOTES_BY_ID = byId(NOTES);
 const NOTE_KIND = {
   numerology: ["Numerology", "Where a number in the tables comes from."],
   interpretation: ["Interpretation", "What an element or a group is: manifolds, maps, structure."],
-  beyond: ["Beyond the atlas", "Results the literature has for homotopy groups of spheres that the atlases do not yet show as cells: other completions, localizations and bases."],
+  beyond: ["Beyond the atlas", "What the literature knows about homotopy groups of spheres that the atlases do not yet show as cells: other completions, localizations and bases."],
 };
 const sameIdx = (a, b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 const notesFor = (atlas, target, source) => NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source)
@@ -2644,8 +2644,8 @@ const NOTES_SUB = subnav("Chapters of this page", [["Chapter", [...(START_NOTES.
 page("/notes/", {
   title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.", sub: NOTES_SUB,
   body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, what it means, ` +
-    `and what the literature knows beyond the cells shown. Each section runs from the oldest discovery to the newest; the year is that of ` +
-    `the oldest original source cited. Written by Claude from the cited passages; each note is also shown in the drawer of the cells it is about.</p>` +
+    `and what the literature knows beyond the cells shown. Each chapter runs from the oldest discovery to the newest; the year beside a title is that of ` +
+    `the discovery, or of the oldest original source cited. Written by Claude from the cited passages; each note also appears in the drawer of the cells it is about.</p>` +
     startHere() + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
     const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
     return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
