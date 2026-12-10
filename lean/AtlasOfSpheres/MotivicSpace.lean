@@ -1,4 +1,4 @@
-import AtlasOfSpheres.SmoothNisnevich
+import AtlasOfSpheres.SmFtSite
 import Mathlib.CategoryTheory.Monoidal.FunctorCategory
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Power
 import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
@@ -27,8 +27,13 @@ base change of `𝔾_m = Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so `S^{p,q
 schemes with torsion-free character group (`smooth_Gm`). The smash product is the objectwise one,
 the monoidal structure of the functor category on TauCeti's smash product of pointed simplicial sets.
 
-`MotSpace k` and `MotSphere k p q` are the cases `S = Spec k` for a commutative ring `k`; they
-replace the placeholders of the same names in `Core.lean` (2026-12-10).
+Morel–Voevodsky's spaces are presheaves on `Sm/S` of finite type, an essentially small category
+(`SmFtSite S`, `SmFtSite.lean`), which the small object argument needs. `MotSpaceFtOn S` are the
+pointed simplicial presheaves there, and `MotSpaceOn.restrictFt` restricts a space on all of `Sm/S`
+to it; the sphere restricts objectwise, so it is still `S^{p-q}_s ∧ 𝔾_m^{∧q}` there.
+
+`MotSpace k` and `MotSphere k p q` are the cases `S = Spec k` for a commutative ring `k`, on the
+site of finite type; they replace the placeholders of the same names in `Core.lean` (2026-12-10).
 -/
 
 universe u
@@ -119,14 +124,26 @@ def gmSmashPow (S : Scheme.{u}) : ℕ → MotSpaceOn S
 def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
   MotSpaceOn.const S (pointedSSetULift (TauCeti.PointedSSet.sphere (p - q))) ⊗ gmSmashPow S q
 
-/-- Pointed motivic spaces over `Spec k`, for a commutative ring `k`: pointed simplicial presheaves
-on `Sm/k`. -/
-abbrev MotSpace (k : Type u) [CommRing k] : Type (u + 1) :=
-  MotSpaceOn (Spec (CommRingCat.of k))
+/-! ### Spaces on smooth schemes of finite type -/
 
-/-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` over `Spec k`. -/
+/-- Pointed spaces on the essentially small site `SmFtSite S` of smooth `S`-schemes with
+quasi-compact total space (for `S = Spec k`: smooth of finite type, Morel–Voevodsky's site). -/
+abbrev MotSpaceFtOn (S : Scheme.{u}) : Type (u + 1) :=
+  (SmFtSite S)ᵒᵖ ⥤ TauCeti.PointedSSet.{u}
+
+/-- Restriction of a space on all smooth `S`-schemes to those of finite type. -/
+def MotSpaceOn.restrictFt (S : Scheme.{u}) : MotSpaceOn S ⥤ MotSpaceFtOn S :=
+  (Functor.whiskeringLeft _ _ _).obj (SmFtSite.toSm S).op
+
+/-- Pointed motivic spaces over `Spec k`, for a commutative ring `k`: pointed simplicial presheaves
+on smooth `k`-schemes of finite type. -/
+abbrev MotSpace (k : Type u) [CommRing k] : Type (u + 1) :=
+  MotSpaceFtOn (Spec (CommRingCat.of k))
+
+/-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` over `Spec k`, restricted to smooth
+`k`-schemes of finite type. -/
 def MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k :=
-  motSphereOn (Spec (CommRingCat.of k)) p q
+  (MotSpaceOn.restrictFt _).obj (motSphereOn (Spec (CommRingCat.of k)) p q)
 
 end AtlasOfSpheres
 

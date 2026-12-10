@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 — Lean: smooth schemes of finite type form an essentially small site; motivic spaces live there
+
+- `lean/AtlasOfSpheres/SmFtSite.lean` (hand-written, no `sorry`, standard axioms only) proves that quasi-compact
+  schemes locally of finite type over any scheme form an essentially small family (a TODO of mathlib, which has the
+  affine case), by gluing finitely many affine pieces from TauCeti's small family of affine schemes of finite type.
+  Hence `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (over `Spec k`: smooth of finite type,
+  Morel–Voevodsky's site), is essentially small, as the small object argument needs.
+- `MotSpace k` and `MotSphere k p q` are now presheaves on that site (the spheres restricted from `Sm/k`); the
+  statements are unchanged.
+
 ## 2026-12-10 — Lean: π_{a,b} is stated at the level its degree gives it
 
 - `UnstablePi` (abelian, `a ≥ b + 2`) is joined by `UnstablePiGrp` (groups, `a ≥ b + 1`) and `UnstablePiSet` (sets,

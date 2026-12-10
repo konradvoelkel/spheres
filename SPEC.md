@@ -589,6 +589,16 @@ Nisnevich-local and `𝔸¹`-weak equivalences, the homotopy category and the ho
 `UnstablePi`; `StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders too, so no motivic statement is
 placeholder-free yet.
 
+`MotSpace k` lives on Morel–Voevodsky's site, the smooth `k`-schemes of finite type (2026-12-10,
+`AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (of finite type
+when `S` is quasi-compact and quasi-separated), is essentially small, the first thing the small object argument behind
+any model structure or localization needs. The proof covers a gap of mathlib, which has essential smallness only for
+affine schemes: quasi-compact schemes locally of finite type over any `X` form a `u`-small family up to isomorphism,
+since each is glued from finitely many affine schemes of TauCeti's small family of affine schemes of finite type over
+`X`, along `u`-small gluing data. `MotSphere k p q` is the sphere on `Sm/k` restricted to this site
+(`MotSpaceOn.restrictFt`); `MotSpaceOn S` on all of `Sm/S` stays for any base. The sheaves (`AbSheaf k`) are still on
+all of `Sm/k`; that the two sites have the same sheaves is not formalized.
+
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
 `AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point

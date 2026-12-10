@@ -75,8 +75,8 @@ abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
 /-! Pointed motivic spaces over `Spec k` (`MotSpace k`, for a commutative ring `k`: a field for most
 bases, `ℤ` for `Spec_Z`, `IntLocalization r` for `Spec_Z_p`) and the motivic spheres
 `MotSphere k p q = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` are real definitions since 2026-12-10, in
-`AtlasOfSpheres/MotivicSpace.lean`: pointed simplicial presheaves on `Sm/k`, the spheres pulled back
-from `Spec ℤ`. Their homotopy theory is not defined: it is inside the placeholder `UnstablePi`. -/
+`AtlasOfSpheres/MotivicSpace.lean`: pointed simplicial presheaves on smooth `k`-schemes of finite
+type (an essentially small site, `SmFtSite.lean`), the spheres pulled back from `Spec ℤ`. Their homotopy theory is not defined: it is inside the placeholder `UnstablePi`. -/
 
 /-! Nisnevich sheaves of abelian groups on smooth `k`-schemes (`AbSheaf k`), their isomorphisms,
 sections over `Spec k`, direct sums, `F ⊗ ℤ/n`, constant sheaves, short exact sequences, and the
