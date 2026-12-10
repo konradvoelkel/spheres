@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: path and loop objects of motivically fibrant spaces
+
+- `lean/AtlasOfSpheres/MotivicCotensor.lean` (hand-written, no `sorry`, standard axioms only): the cotensor of a map
+  with the right lifting property against `J` by a monomorphism of simplicial sets has it again
+  (`SPsh.rlp_cotensor_π`), so `Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` is a path object of a motivically fibrant `Y`. The first part of the
+  suspension maps for a real stable `π_{s,w}` (the plan is in SPEC §5.1). Simplicial presheaves on the site are
+  monoidal closed, by transport from its small model.
+
 ## 2026-12-10 — Lean: `π_{a,b}` is a definition for `a ≥ b + 1`
 
 - `lean/AtlasOfSpheres/MotivicHomotopy.lean` (hand-written, no `sorry`, standard axioms only) defines the motivic

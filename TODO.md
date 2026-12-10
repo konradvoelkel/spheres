@@ -130,6 +130,19 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   behind the kernel formula for `𝔾_m`-loops, that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
+- [ ] Lean, the stable motivic homotopy sheaf `StablePi` as a definition (SPEC §5.1, `MotivicCotensor.lean`): the
+  colimit of `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension. Done: cotensors by simplicial sets preserve
+  `J`-fibrations (path and loop objects). Open, in order:
+  the generators of `J` over all of the site have the same injective objects as those over the representatives
+  (isomorphic squares give isomorphic generators);
+  `Y(𝔾_m × −)` is motivically fibrant when `Y` is (left Kan extension along `𝔾_m × −` sends generators to generators
+  over `𝔾_m × U`), so the homotopy fibre of `Y(𝔾_m × −) ⟶ Y` and its loops are;
+  `π_s(Ω K) ≅ π_{s+1}(K)` for a pointed Kan complex (TauCeti has the long exact sequence of a fibration and pointed
+  loops, not this isomorphism), and that the kernel formula of `gmLoops` agrees with the homotopy fibre;
+  the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of `S¹ ∧ E ∧ 𝔾_m ⟶ E'` (a lift `R E ⟶ Ω^{2,1} R E'`; that the
+  map on homotopy groups does not depend on the lift needs homotopies between lifts), a homomorphism;
+  the sequence for the spheres (associators only, with the suspension coordinates where `MotSphere` has them), its
+  colimit, the sheaf. Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get

@@ -641,6 +641,24 @@ kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two 
 
 Functoriality in `X` and the comparison of the three levels are not built.
 
+The stable sheaf `π_{s,w}(𝟙)` (`StablePi`, still a placeholder) is planned as the colimit of
+`π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension, as `C2StablePi` is built in `EquivariantStable.lean`; the degrees
+can start where `s − w + n ≥ 2`, so the set level is not needed. The suspension map
+`π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'` needs an extension of `E ⟶ Ω^{2,1} R E'` to `R E`, so a
+model of `Ω^{2,1} R E'` that is motivically fibrant: the loops of the homotopy fibre of `R E'(𝔾_m × −) ⟶ R E'`. Its
+first part is done (2026-12-10, `AtlasOfSpheres/MotivicCotensor.lean`): for a map `p` with the right lifting property
+against `J` and a monomorphism `i : K ⟶ L` of simplicial sets, the corner map of the objectwise cotensors
+`X^L ⟶ X^K ×_{Y^K} Y^L` has it too (`SPsh.rlp_cotensor_π`), so for a motivically fibrant `Y` the restriction
+`Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` has it (the path object, with `Y^{∂Δ[1]} = Y × Y`; its fibres, the loop objects, are then
+motivically fibrant by base change, which is not yet stated in Lean). The proof goes through the generators: a horn
+generator reduces to mathlib's corner-map theorem for Kan fibrations at each `U`; a generator from a localizing map
+reduces, by the associativity and symmetry of the pushout product and the adjunctions of the internal hom and of global
+sections, to the fact that the boundary inclusions detect the lifting property against all monomorphisms of simplicial
+sets. Simplicial presheaves are monoidal closed for this, by transport from the small model of the site. Still open
+for the suspension map: `Y(𝔾_m × −)` is motivically fibrant when `Y` is (this needs the generators over all of the
+site, not only its representatives); the isomorphism `π_s(Ω K) ≅ π_{s+1}(K)` for Kan complexes; then the map itself,
+that it is a homomorphism, and the colimit.
+
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
 `AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point
