@@ -14,6 +14,25 @@
 > licence header) and the cubical `Pi4S3` (Brunerie's route; HIT bookkeeping around classical content) are the two
 > with a transferable plan.
 
+> **Correction, 2026-12-10 (later the same day).** Checked by grep in the atlas's own TauCeti checkout
+> (`lean/.lake/packages/TauCeti`, commit of 2026-12-06) and in the PaperLib catalog. Several items below are
+> NOT missing:
+> - L1 functoriality: `HomotopyGroup.map` exists (used in 132 TauCeti files; `Topology/Homotopy/HomotopyGroup/Map.lean`).
+> - L3 suspension homomorphism for general based spaces: `Topology/Homotopy/HomotopyGroup/Suspension.lean`
+>   (`GenLoop.suspension`, `suspension_map`, naturality).
+> - L2 connectivity: `HomotopyGroup/ConnectedMap/` exists (not read).
+> - relative homotopy groups: `RelHomotopyGroup` (29 TauCeti files); Puppe sequence for reduced mapping cones
+>   (`Topology/Homotopy/ReducedMappingCone/Puppe.lean`); homotopy pullbacks; absolute Hurewicz for spheres.
+> - G3 degree package: PaperLib `Sphere/Degree.lean` (`ContinuousMap.sphereDegree`: comp, homotopy invariance,
+>   reflection = -1; read in full, no `sorry`/axiom in the text; built on TauCeti's reduced singular homology of
+>   spheres), `HopfClassification.lean` (`homotopic_iff_sphereDegree_eq`). Not in TauCeti (no `sphereDegree`).
+> - Whitehead product: PaperLib `HomotopyGroup.whiteheadProduct` (catalog only, source unread); not in TauCeti.
+> - Excision / Mayer-Vietoris for singular homology: PaperLib `TopPair.isIso_singularHomologyMap_of_isExcisive`
+>   (catalog only); TauCeti has only a private collar lemma.
+> Still not found anywhere: Blakers-Massey, Freudenthal for general spaces, the long exact sequence of
+> homotopy groups of a fibration as a named theorem, Hopf invariant of [iota2, iota2].
+> What is left of the list below is therefore L4, L5, L6 (only if PaperLib's is not reused), L7, L8.
+
 Status: NOT compiled, NOT in the repo. Sketches in the atlas's style (`SpherePi`, `HomotopyGroup`,
 `Metric.sphere`), every body `sorry`. Names of mathlib/TauCeti declarations are from the atlas notes,
 not re-verified against the pin. "Known proof" = a published proof that exists, in Lean-independent form.
