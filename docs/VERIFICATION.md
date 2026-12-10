@@ -4172,3 +4172,31 @@ images, from the literature cache.
   gives that reading (the sentences before and after, Theorem 4.10). v1, v2 and the published version were not
   compared, and the author was not asked. Note eta_inverted_sphere: Theorem 4.10 is now cited for the complex
   numbers, where the computation is Andrews–Miller's theorem and Guillou–Isaksen's first paper has it as Conjecture 1.3
+
+## Log, 2026-12-11 (Claude, three sources read together: Bachmann–Burklund–Xu, the Asok–Bachmann–Hopkins survey, Balderrama–Pstrągowski)
+
+Read on an expert's pointer of 2026-12-10 (the pointer is not a source; only what the papers state enters). Read by
+claude-opus-5-5 from the literature cache, page images at 110 dpi where marked. arXiv's records were checked on
+2026-12-11: each paper has only a v1. All three are about $\mathbb{C}$ or about fields with all $\ell$-power roots of
+unity; values completed at $\ell$ and $\eta$ are not atlas values except where the completion is the $\ell$-completion.
+
+- 2026-12-11 | BachmannBurklundXu2025, arXiv 2503.12060v1 (sha256 cdd11e5a0fae4631) | §1.1, p. 1 (text layer);
+  Theorem 1.1, Remark 1.2, §1.2, p. 2 (page image); §§1.3–1.5, pp. 2–3 (text layer); Corollary 7.25, Example 7.28,
+  Proposition 7.33, pp. 46–48 (p. 47 on the page image); §8 introduction, Proposition 8.1, Remark 8.2, Theorem 8.3
+  with (1), (2) and its proof, Remark 8.4, pp. 48–51 (pp. 50–51 on the page images); Theorem 8.10, p. 53 (text layer) |
+  p. 1: over an algebraically closed field of characteristic $\neq\ell$ the $(\ell,\eta)$-completed stems are the
+  $\ell$-completed synthetic stems (attributed on p. 2 to Gheorghe–Isaksen–Krause–Ricka, §6, not re-read). Theorem 8.3:
+  $k$ Tate-orientable (all $p$-power roots of unity), characteristic $\neq p$:
+  $\pi_{**}(\mathbb{1}^\wedge_{p,\eta})(k)\simeq K^{MW}_*(k)^\wedge_{p,\eta}\hat\otimes\pi_{**}(\mathbb{1}^\wedge_{p,\eta})(\mathbb{C})$,
+  $K^{MW}_*(k)^\wedge_{p,\eta}$ free, derived completion = naive completion. Remark 8.2:
+  $K^{MW}_*(\mathbb{C})^\wedge_{2,\eta}\simeq\mathbb{Z}_2[\eta]/2\eta$, $\mathbb{Z}_p$ for $p$ odd. Proof of Proposition
+  8.1(3), p. 50: for $p$ odd $\eta=0$ there. Example 7.28(3): for a separably closed field the comparison functor from
+  the Galois approximation $\mathcal{SH}(e)^{\wedge\mathrm{cell}}_{\ell,\eta}$ is an equivalence. Theorem 8.10 concerns
+  fields with $\mu_{p^n}$, $n<\infty$, as a statement about $1_k/(p^i,\eta^j)$ in an abstract category: no cell. |
+  rule bbx_alg_closed_negative_stems (citation_checked: the specialization to algebraically closed $k$, the computation
+  $K^{MW}_*(k)^\wedge_{2,\eta}=\mathbb{Z}_2[\eta]/2\eta$ from $\mathrm{GW}(k)=\mathbb{Z}$, $\mathrm{W}(k)=\mathbb{Z}/2$ and
+  divisible $K^M_{\geq1}(k)$, and the use of Hu–Kriz–Ormsby's Theorem 1 in characteristic $0$ are the atlas's steps);
+  note bbx_alg_closed_as_over_c; reference note. The values over $\mathbb{C}$ (2-complete, from Isaksen and others via
+  Hu–Kriz–Ormsby) agree with Theorem 8.3 at $k=\mathbb{C}$: nothing to compare differs. Not entered: the 2-complete values
+  over $\mathbb{C}$ on the base `alg_closed` (no transport between bases), anything in positive characteristic or over
+  fields that are not algebraically closed (only $(\ell,\eta)$-completed groups, and no base for them).

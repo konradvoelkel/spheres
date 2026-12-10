@@ -13,17 +13,17 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Entries | 87 (proved 63, open_unknown 24) |
 | Families | 136 |
 | Tables | 41, with 2060 values |
-| Rules | 22 |
+| Rules | 23 |
 | Maps | 16 |
 | Map rules | 43 |
 | References | 223 (7 not yet seen) |
 | Techniques | 29 |
-| Notes | 60 (interpretation 27, beyond 17, numerology 16) |
+| Notes | 61 (interpretation 28, beyond 17, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
 | Errata | 50 (resolved 32, open 18) |
 | Efforts | 118 (formalization 96, tool 22; 45 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2155 generated, 95 items skipped (localized 64, open 18, symbol 9, qualifier 2, expression 1, map 1) |
+| Lean statements | 2155 generated, 96 items skipped (localized 65, open 18, symbol 9, qualifier 2, expression 1, map 1) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
@@ -32,10 +32,10 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Entries | 86 | 1 |
 | Families | 133 | 3 |
 | Tables | 40 | 1 |
-| Rules | 22 | 0 |
+| Rules | 23 | 0 |
 | Map rules | 42 | 1 |
 | Maps | 16 | 0 |
-| Notes | 54 | 6 |
+| Notes | 55 | 6 |
 | Problems | 20 | 0 |
 | Errata | 50 | 0 |
 <!-- status-numbers:end -->
