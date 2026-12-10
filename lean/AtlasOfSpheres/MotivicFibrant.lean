@@ -3,6 +3,9 @@ import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 import Mathlib.CategoryTheory.Monoidal.PushoutProduct
+import Mathlib.CategoryTheory.Presentable.Presheaf
+import Mathlib.CategoryTheory.Presentable.Type
+import Mathlib.CategoryTheory.SmallObject.Basic
 import TauCeti.AlgebraicGeometry.Sites.Nisnevich.DistinguishedSquare
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 
@@ -12,8 +15,9 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
 three.
 
-The third step towards a real `π_{a,b}`: the set `J` (`motivicJ`, pointed `motivicJPointed`) for
-the small object argument. Unpointed simplicial presheaves on the essentially small site of smooth
+The third and fourth steps towards a real `π_{a,b}`: the set `J` (`motivicJ`, pointed
+`motivicJPointed`), the small object argument for it, and the fibrant replacement functor it gives
+(`SPsh.fibrantReplacement`). Unpointed simplicial presheaves on the essentially small site of smooth
 `S`-schemes of finite type are `SPsh S`; `y U` is the representable (`SPsh.rep`), discrete in the
 simplicial direction. The motivic model structure (Morel–Voevodsky; as a left Bousfield
 localization of the projective model structure, Dugger–Hollander–Isaksen and Blander) inverts
@@ -32,6 +36,15 @@ map `s`, the pushout products of the mapping cylinder inclusion of `s` with `∂
 projectively fibrant presheaves that are local for the localizing maps (Hirschhorn 4.2.4), which
 are the fibrant objects of the localization (3.4.1). That the motivic model structure is this
 localization is the literature's theorem, not formalized here; nor is the model structure itself.
+
+`J` is a set: it is indexed by a small category of representatives of the site
+(`SPsh.SmallGenIndex`); that the maps over all of the site have the same injective objects is not
+formalized. The small object argument applies (`HasSmallObjectArgument (motivicJ S)`), because
+simplicial presheaves on an essentially small category are locally presentable (mathlib), so the
+domains of a small set of maps are `κ`-presentable for one regular cardinal `κ`. It gives the
+functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`), where `R X`
+is motivically fibrant (`SPsh.IsMotivicFibrant`, the right lifting property against `J`) and
+`X ⟶ R X` is a retract of a transfinite composition of pushouts of coproducts of maps in `J`.
 -/
 
 universe u
@@ -222,13 +235,79 @@ def gen : GenIndex S → Arrow (SPsh S)
 
 end SPsh
 
+/-! ### A small set of representatives
+
+The small object argument needs a set of maps, so `J` is indexed by a small category of
+representatives of the site (`SmFtSite.Sk`, mathlib's small model): the horns and `𝔸¹`-projections
+over its objects, and the distinguished squares `O ⟶ X ⟵ V` with `X` and `V` among its objects
+and `O` an open subscheme of `X`. Every distinguished square of the site is isomorphic to one of
+these (its open immersion to the inclusion of its image), so the injective objects are the same
+as for all of `SPsh.gen`; that comparison is not formalized. -/
+
+/-- A small category of representatives of the smooth `S`-schemes of finite type. -/
+abbrev SmFtSite.Sk (S : Scheme.{u}) : Type u := SmallModel.{u} (SmFtSite S)
+
+/-- The representatives, as objects of the site. -/
+def SmFtSite.sk (S : Scheme.{u}) : SmFtSite.Sk S ⥤ SmFtSite S := (equivSmallModel _).inverse
+
+open AlgebraicGeometry.Scheme.IdealSheafData in
+/-- An elementary distinguished square on representatives: an open `O` of a representative `X`
+and an étale `p : V ⟶ X` from a representative, an isomorphism over the reduced complement of `O`;
+`O` and `O ×_X V` quasi-compact. A `u`-small type. -/
+structure SmFtSite.SmallDistSquare (S : Scheme.{u}) : Type u where
+  /-- The scheme that is covered. -/
+  X : SmFtSite.Sk S
+  /-- The open subscheme. -/
+  O : ((SmFtSite.sk S).obj X).obj.left.Opens
+  /-- The étale neighbourhood of the complement. -/
+  V : SmFtSite.Sk S
+  /-- The étale morphism `V ⟶ X`. -/
+  p : (SmFtSite.sk S).obj V ⟶ (SmFtSite.sk S).obj X
+  [etale : Etale p.hom.left]
+  isIso : IsIso (Limits.pullback.snd p.hom.left (vanishingIdeal O.ι.opensRange.compl).subschemeι)
+  [compactSpace_O : CompactSpace O.toScheme]
+  [compactSpace_W : CompactSpace (Limits.pullback (C := Scheme.{u}) O.ι p.hom.left)]
+
+attribute [instance] SmFtSite.SmallDistSquare.etale SmFtSite.SmallDistSquare.compactSpace_O
+  SmFtSite.SmallDistSquare.compactSpace_W
+
+/-- The distinguished square of the site. -/
+def SmFtSite.SmallDistSquare.toDistSquare (D : SmFtSite.SmallDistSquare S) :
+    SmFtSite.DistSquare S where
+  X := (SmFtSite.sk S).obj D.X
+  Q :=
+    { U := D.O.toScheme
+      V := ((SmFtSite.sk S).obj D.V).obj.left
+      j := D.O.ι
+      p := D.p.hom.left
+      isIso_pullback_snd := D.isIso }
+
+namespace SPsh
+
+/-- The small index of `J`: `GenIndex` on representatives. -/
+inductive SmallGenIndex (S : Scheme.{u}) : Type u
+  | horn (n : ℕ) (i : Fin (n + 2)) (U : SmFtSite.Sk S)
+  | empty (n : ℕ)
+  | square (D : SmFtSite.SmallDistSquare S) (n : ℕ)
+  | affineLine (U : SmFtSite.Sk S) (n : ℕ)
+
+/-- The index of the generating map. -/
+def SmallGenIndex.toGenIndex : SmallGenIndex S → GenIndex S
+  | .horn n i U => .horn n i ((SmFtSite.sk S).obj U)
+  | .empty n => .localizing .empty n
+  | .square D n => .localizing (.square D.toDistSquare) n
+  | .affineLine U n => .localizing (.affineLine ((SmFtSite.sk S).obj U)) n
+
+end SPsh
+
 /-- The set `J` whose injective objects are the motivically fibrant simplicial presheaves on
 smooth `S`-schemes of finite type: projectively fibrant (the horns) and local with respect to the
-localizing maps (Hirschhorn's horns on them, 4.2.4 with 3.4.1). Every map in `J` is a trivial
-cofibration of the motivic model structure, so the small object argument for `J` is a fibrant
-replacement. `J` is not claimed to generate the trivial cofibrations of that model structure. -/
+localizing maps (Hirschhorn's horns on them, 4.2.4 with 3.4.1), over a small set of
+representatives (`SPsh.SmallGenIndex`). Every map in `J` is a trivial cofibration of the motivic
+model structure, so the small object argument for `J` is a fibrant replacement. `J` is not
+claimed to generate the trivial cofibrations of that model structure. -/
 def motivicJ (S : Scheme.{u}) : MorphismProperty (SPsh S) :=
-  .ofHoms fun i : SPsh.GenIndex S ↦ (SPsh.gen i).hom
+  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).hom
 
 /-- Adjoining a disjoint basepoint, objectwise. -/
 def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
@@ -237,7 +316,85 @@ def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
 /-- `J₊`, for pointed motivic spaces: a pointed space has the right lifting property against
 `J₊` exactly when its underlying space has it against `J` (`(-)₊ ⊣ forget`). -/
 def motivicJPointed (S : Scheme.{u}) : MorphismProperty (MotSpaceFtOn S) :=
-  .ofHoms fun i : SPsh.GenIndex S ↦ (SPsh.addBasepoint S).map (SPsh.gen i).hom
+  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.addBasepoint S).map (SPsh.gen i.toGenIndex).hom
 
+/-! ### The small object argument -/
+
+instance : IsLocallyPresentable.{u} SSet.{u} :=
+  inferInstanceAs (IsLocallyPresentable.{u} (SimplexCategoryᵒᵖ ⥤ Type u))
+
+/-- A small family of presentable objects is `κ`-presentable for one regular cardinal `κ`. -/
+lemma exists_isCardinalPresentable_forall {C : Type*} [Category* C] {ι : Type u} (X : ι → C)
+    [∀ i, IsPresentable.{u} (X i)] :
+    ∃ (κ : Cardinal.{u}) (_ : Fact κ.IsRegular), ∀ i, IsCardinalPresentable (X i) κ := by
+  choose κ' hκ' h using fun i ↦
+    Functor.IsAccessible.exists_cardinal (F := coyoneda.obj (Opposite.op (X i)))
+  obtain ⟨κ, hκ, hlt⟩ := HasCardinalLT.exists_regular_cardinal_forall.{u} fun i ↦ (κ' i).out
+  have : Fact κ.IsRegular := ⟨hκ⟩
+  refine ⟨κ, inferInstance, fun i ↦ ?_⟩
+  have := hκ' i
+  have : IsCardinalPresentable (X i) (κ' i) := h i
+  exact isCardinalPresentable_of_le _ (le_of_lt (by simpa [HasCardinalLT] using hlt i))
+
+/-- The small object argument applies to `J`: simplicial presheaves on an essentially small
+category are locally presentable, so the domains of the maps of the small set `J` are
+`κ`-presentable for one regular cardinal `κ`. -/
+instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} := by
+  obtain ⟨κ, hκ, h⟩ := exists_isCardinalPresentable_forall
+    fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).left
+  have : Nonempty κ.ord.ToType := by simpa using hκ.out.ne_zero
+  have := WellFoundedLT.toOrderBot κ.ord.ToType
+  exact ⟨κ, inferInstance, inferInstance,
+    { isSmall := by rw [motivicJ]; infer_instance
+      preservesColimit := fun {A B X Y} i hi f hf ↦ by
+        obtain ⟨j⟩ := hi
+        have := h j
+        have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall
+          (SPsh.gen j.toGenIndex).left κ κ.ord.ToType
+        infer_instance }⟩
+
+/-! ### Fibrant replacement -/
+
+namespace SPsh
+
+/-- A simplicial presheaf is motivically fibrant when `X ⟶ *` has the right lifting property
+against `J`. -/
+def IsMotivicFibrant (X : SPsh S) : Prop := (motivicJ S).rlp (terminal.from X)
+
+/-- `X ↦ (X ⟶ *)`, as a functor to arrows. -/
+def toTerminalArrow (S : Scheme.{u}) : SPsh S ⥤ Arrow (SPsh S) where
+  obj X := Arrow.mk (terminal.from X)
+  map f := Arrow.homMk f (𝟙 _)
+
+/-- The functorial factorization of the small object argument for `J`. -/
+def factorization (S : Scheme.{u}) :
+    MorphismProperty.FunctorialFactorizationData (motivicJ S).rlp.llp (motivicJ S).rlp :=
+  MorphismProperty.functorialFactorizationData _ _
+
+/-- The motivic fibrant replacement functor: the small object argument for `J`, applied to
+`X ⟶ *`. -/
+def fibrantReplacement (S : Scheme.{u}) : SPsh S ⥤ SPsh S :=
+  toTerminalArrow S ⋙ (factorization S).Z
+
+/-- The map `X ⟶ R X` to the fibrant replacement, natural in `X`. -/
+def toFibrantReplacement (S : Scheme.{u}) : 𝟭 (SPsh S) ⟶ fibrantReplacement S :=
+  Functor.whiskerLeft (toTerminalArrow S) (factorization S).i
+
+/-- The fibrant replacement is motivically fibrant. -/
+theorem isMotivicFibrant_fibrantReplacement (X : SPsh S) :
+    IsMotivicFibrant ((fibrantReplacement S).obj X) := by
+  have h := (factorization S).hp ((toTerminalArrow S).obj X)
+  have e : (factorization S).p.app ((toTerminalArrow S).obj X) =
+      terminal.from ((fibrantReplacement S).obj X) := terminalIsTerminal.hom_ext _ _
+  rwa [e] at h
+
+/-- `X ⟶ R X` has the left lifting property against every map that has the right lifting
+property against `J`: it is a retract of a transfinite composition of pushouts of coproducts of
+maps in `J`, a trivial cofibration of the motivic model structure. -/
+theorem toFibrantReplacement_mem (X : SPsh S) :
+    (motivicJ S).rlp.llp ((toFibrantReplacement S).app X) :=
+  (factorization S).hi ((toTerminalArrow S).obj X)
+
+end SPsh
 
 end AtlasOfSpheres

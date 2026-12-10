@@ -606,9 +606,17 @@ the empty presheaf, the double mapping cylinder of an elementary distinguished s
 the pushout products of its mapping cylinder inclusion with `∂Δ[n] ⟶ Δ[n]` (Hirschhorn 4.2.1). Its injective objects
 are the motivically fibrant presheaves (Hirschhorn 3.4.1, 4.2.4, with the motivic model structure as the left Bousfield
 localization of the projective one at those maps: Dugger–Hollander–Isaksen, Blander); this rests on the literature and
-is not formalized. `J` is not claimed to generate the trivial cofibrations. Next: that `J` is essentially small with
-small domains (the small object argument), that a `J`-injective presheaf is objectwise Kan, and `π_{s,w}` from a
-fibrant replacement.
+is not formalized. `J` is not claimed to generate the trivial cofibrations.
+
+The fourth step is the fibrant replacement (2026-12-10, same file). `J` is a set: it is indexed by a small category
+of representatives of the site (mathlib's small model; the squares are an open of a representative and an étale map
+from a representative), and that the maps over all of the site have the same injective objects is not formalized. The
+small object argument applies (`HasSmallObjectArgument (motivicJ S)`): simplicial presheaves on an essentially small
+category are locally presentable, so the domains of a small set of maps are `κ`-presentable for one regular `κ`; the
+cardinal is not `ℵ₀`, since no finiteness of the domains is proved. It gives the functor `SPsh.fibrantReplacement`
+with a natural `X ⟶ R X`, where `R X` is motivically fibrant (`SPsh.IsMotivicFibrant`) and `X ⟶ R X` is a retract of
+a transfinite composition of pushouts of coproducts of maps in `J`. Next: that a `J`-injective presheaf is objectwise
+Kan, and `π_{s,w}` from the fibrant replacement.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

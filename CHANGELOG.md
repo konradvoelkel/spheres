@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: the motivic fibrant replacement functor
+
+- `MotivicFibrant.lean`: `J` is now a set (indexed by a small category of representatives of the site), the small
+  object argument applies to it (simplicial presheaves on an essentially small site are locally presentable), and it
+  gives `SPsh.fibrantReplacement` with a natural `X ⟶ R X`, where `R X` has the right lifting property against `J`.
+  No `sorry`, standard axioms only. Not formalized: that the maps over all of the site have the same injective objects
+  as the representatives.
+
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 
 - `lean/AtlasOfSpheres/MotivicFibrant.lean` (hand-written, no `sorry`, standard axioms only): the set `J` for the small
