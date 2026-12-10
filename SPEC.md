@@ -695,10 +695,12 @@ fibre, and evaluation at the vertex `0` maps `Map_*(∂Δ[1], K)` to `K`; togeth
 (`PtSSet.loopPi`). `π` of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` lands in the kernel because the composite to
 `Map_*(∂Δ[1], Z(V))` factors through the based paths. The circle is `Δ[1]/∂Δ[1]` as a pushout in every universe
 (`PtSSet.circle`); the spheres of `MotSphere` are still the universe lift of TauCeti's. Not formalized: that the two
-maps are isomorphisms (`Map_*(S¹, K)` is the fibre; the sequence of the homotopy fibre splits). Still open: the
-suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` from these two halves (it needs `gmLoops` as a functor and the base
-point of the pointed fibrant replacement), that it does not depend on the extension, the structure maps of the
-spheres, and the colimit.
+maps are isomorphisms (`Map_*(S¹, K)` is the fibre; the sequence of the homotopy fibre splits).
+The sixth part (2026-12-10, `MotivicSuspensionMap.lean`): the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a
+map `σ : (S¹ ∧ E) ∧ 𝔾_m ⟶ E'`, on the presheaves of groups before sheafification
+(`MotSpaceFtOn.motivicSuspension σ n w : motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)`): `π_{n+1}` of
+`R E ⟶ Ω^{2,1} R E'`, then the map of the fifth part, then `w`-fold `𝔾_m`-loops (`gmLoops` on maps). Still open:
+that it does not depend on the extension `R E ⟶ Ω^{2,1} R E'`, the structure maps of the spheres, and the colimit.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

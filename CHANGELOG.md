@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')`
+
+- `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (hand-written, no `sorry`, standard axioms only): for a map
+  `(S¹ ∧ E) ∧ 𝔾_m ⟶ E'` of pointed spaces, the map of presheaves of groups
+  `motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)` (`MotSpaceFtOn.motivicSuspension`), the map the
+  colimit defining the stable `π_{s,w}` runs along (SPEC §5.1). Open: independence of the chosen extension to the
+  fibrant replacement, the structure maps of the spheres, the colimit.
+
 ## 2026-12-10 — Lean: `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
 
 - `lean/AtlasOfSpheres/KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean` (hand-written, no `sorry`,

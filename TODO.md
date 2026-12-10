@@ -137,10 +137,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   (`MotivicLoops.lean`: objectwise TauCeti's `Map_*`, the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`, its loops); a map
   `(S¹ ∧ E) ∧ 𝔾_m ⟶ E'` gives a map of pointed spaces `R E ⟶ Ω^{2,1} R E'` (`MotivicSuspension.lean`, a chosen
   extension over `E ⟶ R E`); `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)` as a map of presheaves of
-  groups (`MotivicLoopsPi.lean`, by the path fibration, `PointedPaths.lean`). Open, in order:
-  the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` from the two halves (`gmLoops` as a functor; the base point of
-  the pointed fibrant replacement is the one `motivicPiPresheaf` uses only up to an equality), and that it does not
-  depend on the chosen extension `R E ⟶ Ω^{2,1} R E'` (two extensions are homotopic: `E ⟶ R E` is a `J`-cofibration,
+  groups (`MotivicLoopsPi.lean`, by the path fibration, `PointedPaths.lean`); the suspension map
+  `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` on the presheaves of groups (`MotivicSuspensionMap.lean`). Open, in order:
+  that the suspension map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'` (two extensions are homotopic: `E ⟶ R E` is a `J`-cofibration,
   the target is fibrant; needs homotopies between lifts, so a path object, which the cotensor theorem gives);
   the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾_m ⟶ S^{2n+2,n+1}` of the spheres: either the universe lift of pointed
   simplicial sets compatible with the smash product (`S¹ ∧ S^n ≅ S^{n+1}` for the lift of TauCeti's spheres), or
