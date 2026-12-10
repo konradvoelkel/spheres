@@ -132,9 +132,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   density).
 - [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized, in order
-  of use: that the suspension map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'` (two extensions are
-  homotopic: `E ⟶ R E` is a `J`-cofibration, the target is fibrant; needs homotopies between lifts, so a path object,
-  which the cotensor theorem gives); that the two halves of `MotivicLoopsPi.lean` are isomorphisms (`Map_*(S¹, K)` is
+  of use: that the two halves of `MotivicLoopsPi.lean` are isomorphisms (`Map_*(S¹, K)` is
   the fibre of the path fibration; the sequence of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` splits), so that the maps of
   the sequence are the `P¹`-suspension maps of the literature; that the colimit does not depend on the start.
   Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.

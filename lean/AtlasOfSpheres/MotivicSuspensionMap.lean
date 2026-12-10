@@ -23,9 +23,10 @@ along.
   `π_{n+1}(Ω^{2,1} R E') ⟶ ker (π_{n+2} R E'(𝔾ₘ × -) ⟶ π_{n+2} R E')` (`MotivicLoopsPi.lean`).
   The suspension map is its `w`-fold `𝔾ₘ`-loops.
 
-Not formalized: that the map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'`, and
-that it is the suspension map of the literature (it is, if the two halves in `MotivicLoopsPi.lean`
-are the isomorphisms they should be).
+The map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'`
+(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). Not formalized: that it
+is the suspension map of the literature (it is, if the two halves in `MotivicLoopsPi.lean` are the
+isomorphisms they should be).
 -/
 
 universe u

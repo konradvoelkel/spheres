@@ -687,8 +687,8 @@ pointed by the image of the base point. The adjoint of a map `A ∧ 𝔾_m ⟶ Z
 `a ↦ σ(pr^* a ∧ t)` with `t` the tautological section of `𝔾_m` over `𝔾_m × V` (`MotSpaceFtOn.gmAdjoint`); it
 restricts to the base point along the unit section, so with the constant path it is a map to the homotopy fibre, and
 TauCeti's adjunction `S¹ ∧ − ⊣ Map_*(S¹, −)` objectwise makes it `E ⟶ Ω^{2,1} Z` (`MotSpaceFtOn.loopsP1Adjoint`).
-`E ⟶ R E` lifts against the `J`-fibrations, so the map `E ⟶ Ω^{2,1} R E'` extends to `R E`; the extension is a choice,
-and that two choices are homotopic is not formalized.
+`E ⟶ R E` lifts against the `J`-fibrations, so the map `E ⟶ Ω^{2,1} R E'` extends to `R E`; the extension is a choice;
+two choices agree on homotopy groups (the eighth part below).
 The fifth part (2026-12-10, `KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean`): for a fibrant pointed
 space `Z`, a map of presheaves of groups `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
 (`MotSpaceFtOn.loopsP1PiMap`). On a pointed Kan complex `K`, the path fibration `Map_*(Δ[1], K) ⟶ Map_*(∂Δ[1], K)`
@@ -710,10 +710,17 @@ The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a defin
 `π_{s+2n,w+n}(S^{2n,n})`, `n ≥ N = max(−w, w − s + 2, 0)`, runs along its suspension maps (`stablePiSequence`); it is
 abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
 formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
-the definition rests on beyond the unstable sheaves: that the suspension map does not depend on the chosen extension
-`R E ⟶ Ω^{2,1} R E'`; that the two maps of the fifth part are isomorphisms, so that the maps of the sequence are the
-`P¹`-suspension maps of the literature; that the colimit is the homotopy sheaf of the sphere spectrum in `SH(S)` (no
-spectra are defined) and does not depend on the start.
+the definition rests on beyond the unstable sheaves: that the two maps of the fifth part are isomorphisms, so that the
+maps of the sequence are the `P¹`-suspension maps of the literature; that the colimit is the homotopy sheaf of the
+sphere spectrum in `SH(S)` (no spectra are defined) and does not depend on the start.
+The eighth part (2026-12-11, `PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
+chosen extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.motivicSuspension_eq_of_lift`). Two maps `B ⟶ Y` to a motivically
+fibrant presheaf that agree along a map `A ⟶ B` with the left lifting property against the `J`-fibrations are the ends
+of a map `B ⟶ Y^{Δ[1]}` that is constant on `A` (`SPsh.exists_path_of_comp_eq`): a lift against the path object
+`Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` of the first part. The base point of `R E` comes from `E`, so the path is constant there, and
+two maps of Kan complexes joined by such a path agree on `π_{n+1}` (`KanAux.π_map_eq_of_path`): the end
+`Fun(Δ[1], X) ⟶ Fun(Δ[0], X)` at a vertex is a trivial fibration, so injective on `π_{n+1}` by the long exact sequence,
+and both ends are retractions of the constant paths.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

@@ -30,10 +30,11 @@ suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of the stable homotopy sheaves
   `(S¹ ∧ E) ∧ 𝔾ₘ ⟶ E' ⟶ R E'` over `E ⟶ R E` (`MotSpaceFtOn.toFibrantReplacement_suspensionLift`).
 
 The extension is a choice (`Exists.choose`). Two extensions are homotopic, since `E ⟶ R E` is a
-`J`-cofibration and the target is fibrant; that, and so the independence of the map on homotopy
-groups from the choice, is not formalized. The homotopy groups of the values of `Ω^{2,1}` are in
-`MotivicLoopsPi.lean`. Not there yet: the suspension map on the homotopy groups, and the structure
-maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾ₘ ⟶ S^{2n+2,n+1}` of the spheres. The circle `S¹` is `PtSSet.circle`
+`J`-cofibration and the target is fibrant, so the map on homotopy groups does not depend on the
+choice (`MotivicLiftUnique.lean`). The homotopy groups of the values of `Ω^{2,1}` are in
+`MotivicLoopsPi.lean`, the suspension map on the homotopy groups in `MotivicSuspensionMap.lean`,
+and the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾ₘ ⟶ S^{2n+2,n+1}` of the spheres in
+`MotivicStable.lean`. The circle `S¹` is `PtSSet.circle`
 (`Δ[1]/∂Δ[1]` in every universe), not the universe lift of TauCeti's circle that `MotSphere` uses.
 -/
 
@@ -105,7 +106,8 @@ theorem exists_fibrantReplacement_lift (X W : MotSpaceFtOn S)
     exact hfac V
 
 /-- An extension of a map to a motivically fibrant space over the fibrant replacement (a choice;
-two of them are homotopic, which is not formalized). -/
+two of them agree on homotopy groups, `piGrpMap_eq_of_toFibrantReplacement_comp_eq` in
+`MotivicLiftUnique.lean`). -/
 def fibrantReplacementLift (X W : MotSpaceFtOn S) (hW : IsMotivicFibrant ((forget S).obj W))
     (τ : X ⟶ W) : X.fibrantReplacement ⟶ W :=
   (exists_fibrantReplacement_lift X W hW τ).choose

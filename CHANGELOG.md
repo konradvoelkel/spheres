@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 — Lean: the suspension map does not depend on the chosen extension
+
+- `lean/AtlasOfSpheres/MotivicLiftUnique.lean`, `PathHomotopy.lean` (hand-written, no `sorry`, standard axioms only):
+  two extensions `R E ⟶ Ω^{2,1} R E'` of the same map `E ⟶ Ω^{2,1} R E'` induce the same map on the presheaves of
+  homotopy groups (`MotSpaceFtOn.piGrpMap_eq_of_toFibrantReplacement_comp_eq`), so the suspension map behind
+  `StablePi` is computed by any extension (`motivicSuspension_eq_of_lift`). The two extensions are joined by a lift
+  into the path object `Y^{Δ[1]}`, constant at the base point, and maps of Kan complexes joined by such a path agree
+  on `π_{n+1}`. Still not formalized for `StablePi`: that the maps are the `P¹`-suspension maps of the literature,
+  and the comparison with the sphere spectrum (SPEC §5.1, TODO).
+
 ## 2026-12-10 — Lean: $\pi_n(S^n)\cong\mathbb{Z}$ for every $n$ (`classical_degree`); the Agda comparison corrected
 
 - `classical_degree` is proved: $n=1$ by the winding number (`spherePi_one_one`), $n\geq2$ by TauCeti's degree

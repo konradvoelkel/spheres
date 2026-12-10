@@ -37,12 +37,12 @@ taken in the Nisnevich sheaves of abelian groups on `Sm/S` (`AbSheafOn S`):
 ## What is and is not proved
 
 Everything the unstable sheaves rest on (`MotivicHomotopy.lean`: the model structure of the
-literature, the `𝔾ₘ`-loops of homotopy sheaves as kernels, Eckmann–Hilton) is inherited, and in
-addition, none of it formalized here:
+literature, the `𝔾ₘ`-loops of homotopy sheaves as kernels, Eckmann–Hilton) is inherited. The
+suspension map on homotopy groups uses a chosen extension `R E ⟶ Ω^{2,1} R E'` to the fibrant
+replacement (`MotSpaceFtOn.suspensionLift`), and does not depend on the choice
+(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). In addition, not
+formalized here:
 
-* The suspension map on homotopy groups uses a chosen extension `R E ⟶ Ω^{2,1} R E'` to the
-  fibrant replacement (`MotSpaceFtOn.suspensionLift`); that the map on homotopy groups does not
-  depend on the choice.
 * That the two maps `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` and
   `π_n(hofib) ⟶ ker (π_n Z(𝔾ₘ × -) ⟶ π_n Z)` of `MotivicLoopsPi.lean` are isomorphisms, so that
   the maps of the sequence are the `ℙ¹`-suspension maps of the literature
