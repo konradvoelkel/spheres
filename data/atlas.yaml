@@ -1857,6 +1857,20 @@ references:
       Bachmann–Hopkins's Theorem 1.4.9 (p. 13), the resolution of the Wilson space hypothesis, stated without a
       reference. Used by the map rule `abh_quadrics_complex_realization_onto` (status announced), the note
       `beyond_algebraic_vs_topological_quadrics` and two errata.
+  - id: BalderramaPstragowski2026Malcev
+    type: preprint
+    authors: [William Balderrama, Piotr Pstrągowski]
+    title: 'Unstable synthetic deformations I: Malcev theories'
+    year: 2026
+    arxiv: '2601.08802'
+    note: >-
+      Read as arXiv v1 (13 Jan 2026; the only version on 2026-12-11), pp. 1–10 (introduction; the motivic sentence on p. 3
+      also on the page image) and §9.5, pp. 77–79 (synthetic spaces), through the text layer (sha256 of the PDF
+      5f54fae32e6e5da7). Constructs $R$-synthetic spaces for $E_1$-rings $R$ with projective loop spaces, e.g. $MU$
+      (Definition 9.5.10, Example 9.5.4); the special fibre functor and the unstable cofibre-of-$\tau$ formalism are left to
+      the sequels II and III (§1.1). States nothing about motivic spaces or groups of spheres: p. 3 announces that
+      forthcoming work of Bachmann and Hopkins on the motivic Wilson space hypothesis relates $\mathbb{C}$-motivic spaces
+      to even $MU$-synthetic spaces. Cited by the note `beyond_algebraic_vs_topological_quadrics` only.
   - id: BalderramaOrmsbyQuigley2023
     type: preprint
     authors: [William Balderrama, Kyle Ormsby, J. D. Quigley]
@@ -18465,6 +18479,37 @@ notes:
         (log of 2026-12-11); Hu–Kriz–Ormsby as logged on 2026-12-04. That $K^{MW}_*(k)^\wedge_{\ell,\eta}$ of an
         algebraically closed field is that of $\mathbb{C}$, and the consequence for the values shown over $\mathbb{C}$, are
         the atlas's steps (see `bbx_alg_closed_negative_stems`).
+  - id: beyond_algebraic_vs_topological_quadrics
+    kind: beyond
+    title: Motivic against topological maps of quadrics over ℂ, and an unstable cofibre of τ (announced)
+    text: >-
+      Asok, Bachmann and Hopkins announce in a survey that complex realization of morphisms of complex affine quadrics is
+      onto $\pi_n(S^m)$ for $n\geq m$ (map rule `abh_quadrics_complex_realization_onto`). They add that the comparison map
+      is usually bijective, its failures coming from copies of $\mathbb{C}^\times$ in Morel's groups and from the Whitehead
+      square of the identity, but state no precise bijectivity theorem (Dissent `abh_survey_bijectivity_claim`). Their
+      proofs rest on Bachmann–Hopkins's resolution of the Wilson space hypothesis, stated without proof. Balderrama and
+      Pstrągowski build unstable synthetic deformations, among them $MU$-synthetic spaces, leave the unstable cofibre-of-$\tau$
+      formalism to sequels, and announce that the same forthcoming Bachmann–Hopkins work relates $\mathbb{C}$-motivic spaces
+      to even $MU$-synthetic spaces. Stably, the cofibre of $\tau$ over $\mathbb{C}$ has the Adams–Novikov $E_2$-page as its
+      homotopy (`gheorghe_isaksen_tau_local_betti`). No unstable group of spheres is computed from any of this yet.
+    about:
+      - {atlas: motivic_unstable, target: {p: 2, q: 1}, source: {a: 3, b: 2}}
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 6, b: 3}}
+      - {atlas: motivic_unstable, target: {p: 4, q: 2}, source: {a: 7, b: 4}}
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 2, b: 1}}
+    citations:
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Theorem 3 and footnote 1 (v1, p. 2)'}
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Theorem 1.4.9 (v1, p. 13); Remark 1.5.3 (p. 16)'}
+      - {ref: BalderramaPstragowski2026Malcev, locator: '§1 and §1.1 (v1, pp. 2–3)', note: 'unstable deformations; the cofibre-of-τ formalism in the sequels; the announced comparison with C-motivic spaces'}
+      - {ref: BalderramaPstragowski2026Malcev, locator: 'Example 9.5.4 and Definition 9.5.10 (v1, pp. 77, 79)', note: 'MU has projective loop spaces (Wilson); R-synthetic spaces'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Survey read on the page images of arXiv 2607.26190v1, pp. 2, 13, 16; Balderrama–Pstrągowski on the page image of
+        arXiv 2601.08802v1, p. 3, and §9.5 through the text layer (log of 2026-12-11). The sentence on the stable cofibre of
+        $\tau$ is the cited map rule's; the last sentence is the atlas's.
   - id: beyond_eta_periodic_stems
     kind: interpretation
     title: The η-periodic sphere, a K(1)-local sphere for the Witt ring

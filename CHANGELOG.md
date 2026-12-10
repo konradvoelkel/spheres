@@ -22,6 +22,25 @@
   on `π_{n+1}`. Not formalized at that point for `StablePi`: that the maps are the `P¹`-suspension maps of the
   literature, and the comparison with the sphere spectrum (SPEC §5.1, TODO).
 
+## 2026-12-11 — Three sources read together: Bachmann–Burklund–Xu, the Asok–Bachmann–Hopkins survey, Balderrama–Pstrągowski
+
+On an expert's pointer (2026-12-10); only what the papers state at a locator entered (docs/VERIFICATION.md, log of
+2026-12-11).
+
+- Bachmann–Burklund–Xu (arXiv 2503.12060v1), Theorem 8.3: over an algebraically closed field of characteristic
+  $\neq\ell$ the stems completed at $\ell$ and $\eta$ are those of $\mathbb{C}$; over a field with all $\ell$-power
+  roots of unity they are the stems of $\mathbb{C}$ tensored with completed Milnor–Witt K-theory. New rule
+  `bbx_alg_closed_negative_stems` (2-complete vanishing in negative stems over algebraically closed fields of
+  characteristic 0) and note `bbx_alg_closed_as_over_c`. The 2-complete values over $\mathbb{C}$ are not copied to the
+  base of algebraically closed fields: the atlas has no rule that carries values between bases.
+- Asok–Bachmann–Hopkins, survey (arXiv 2607.26190v1), Theorem 3: complex realization of morphisms of complex affine
+  quadrics is onto $\pi_n(S^m)$, $n\geq m$. Entered as the map rule `abh_quadrics_complex_realization_onto`, status
+  announced (stated without proof; it rests on Bachmann–Hopkins's Theorem 1.4.9, stated there without proof), on 126
+  quadric cells over $\mathbb{C}$. Two errata, kind unclear: the indices of the group $\mathbb{C}^\times$ in Remark
+  1.5.3, and the unstated range of the bijectivity claimed in footnote 1.
+- Balderrama–Pstrągowski (arXiv 2601.08802v1): no statement about motivic spheres; its announcement of a comparison of
+  $\mathbb{C}$-motivic and even $MU$-synthetic spaces enters the note `beyond_algebraic_vs_topological_quadrics` only.
+
 ## 2026-12-10 — Lean: $\pi_n(S^n)\cong\mathbb{Z}$ for every $n$ (`classical_degree`); the Agda comparison corrected
 
 - `classical_degree` is proved: $n=1$ by the winding number (`spherePi_one_one`), $n\geq2$ by TauCeti's degree

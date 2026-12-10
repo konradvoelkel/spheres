@@ -4218,3 +4218,10 @@ unity; values completed at $\ell$ and $\eta$ are not atlas values except where t
   precise bijectivity statement); note beyond_algebraic_vs_topological_quadrics. Cross-check: on the 126 quadric cells of
   the window over $\mathbb{C}$ no atlas value contradicts surjectivity (where both sides are known, e.g.
   $\pi_{8,4}(S^{6,3})(\mathbb{C})=\mathbb{Z}/2\oplus K^M_1(\mathbb{C})/24=\mathbb{Z}/2\to\pi_8(S^6)=\mathbb{Z}/2$).
+- 2026-12-11 | BalderramaPstragowski2026Malcev, arXiv 2601.08802v1 (downloaded 2026-12-11 from arxiv.org; sha256
+  5f54fae32e6e5da7) | abstract, pp. 1–10 (text layer), p. 3 (page image); §9.5, pp. 77–79 (text layer) | the
+  unstable cofibre-of-$\tau$ formalism is the subject of the sequels II and III; p. 3: forthcoming work of Bachmann and
+  Hopkins on the motivic Wilson space hypothesis relates $\mathbb{C}$-motivic spaces to even $MU$-synthetic spaces;
+  Definition 9.5.10 ($R$-synthetic spaces), Example 9.5.4 ($MU$ has free loop spaces, after Wilson). No statement about
+  motivic spheres or their groups | note beyond_algebraic_vs_topological_quadrics; reference note. Paper II (arXiv
+  2601.08812) exists and was not read.
