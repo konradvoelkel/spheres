@@ -1841,6 +1841,22 @@ references:
       All statements are about the sphere completed at $\ell$ and $\eta$. Used by the rule
       `bbx_alg_closed_negative_stems` and the notes `beyond_eta_completed_stems`, `bbx_alg_closed_as_over_c`; no value is
       copied from $\mathbb{C}$ to other bases (the atlas has no transport between bases).
+  - id: AsokBachmannHopkins2026Survey
+    type: preprint
+    authors: [Aravind Asok, Tom Bachmann, Michael J. Hopkins]
+    title: 'Algebraic vs. analytic: a survey'
+    year: 2026
+    arxiv: '2607.26190'
+    note: >-
+      Read as arXiv v1 (28 Jul 2026; the only version on 2026-12-11), pp. 1–17 (§1 complete) and 24–26 (§§2.3–2.4); pp.
+      2, 13 and 16 also on the page images. A survey, to appear in the proceedings of the 2025 Summer Algebraic Geometry
+      Research Institute (arXiv comment). Its $S^{i+j,j}=S^i\wedge\mathbb{G}_m^{\wedge j}$ (p. 6) is the atlas's
+      $S^{p,q}$; $Q_{2n-1}\simeq S^{2n-1,n}$, $Q_{2n}\simeq S^{2n,n}$ (p. 6, citing Asok–Doran–Fasel), and over
+      $\mathbb{C}$ the quadric $\mathrm{S}^n_{\mathbb{C}}$ is $Q_n$ (Remark 1.2.1). Its main results, Theorems 3 and 4
+      (p. 2), are stated without complete proofs (p. 3: the method is illustrated in a simpler case, §1.5); they rely on
+      Bachmann–Hopkins's Theorem 1.4.9 (p. 13), the resolution of the Wilson space hypothesis, stated without a
+      reference. Used by the map rule `abh_quadrics_complex_realization_onto` (status announced), the note
+      `beyond_algebraic_vs_topological_quadrics` and two errata.
   - id: BalderramaOrmsbyQuigley2023
     type: preprint
     authors: [William Balderrama, Kyle Ormsby, J. D. Quigley]
@@ -5254,6 +5270,49 @@ map_rules:
         The cells are the atlas's translation of the quadrics. Asok–Doran–Fasel read on the page images of arXiv
         1408.0413v3, pp. 2 and 9 (claude-opus-5-5, 2026-12-05).
     added: '2026-12-04'
+  - id: abh_quadrics_complex_realization_onto
+    title: Complex realization of morphisms of quadrics is onto $\pi_n(S^m)$ for $n\geq m$ (announced)
+    map: complex_unstable
+    where: (p == 2*q - 1 or p == 2*q) and (a == 2*b - 1 or a == 2*b) and a >= p and p >= 1
+    property: surjective
+    base: {id: C}
+    level: sections
+    status: announced
+    statement: >-
+      Asok, Bachmann and Hopkins announce that for $n\geq m\geq1$ every element of $\pi_n(S^m)$ is the complex realization
+      of a pointed morphism of complex affine quadrics $\mathrm{S}^n_{\mathbb{C}}\to\mathrm{S}^m_{\mathbb{C}}$: the map from
+      pointed morphisms modulo naive $\mathbb{A}^1$-homotopy to $\pi_n(S^m)$ is onto (Theorem 3). Over $\mathbb{C}$,
+      $\mathrm{S}^{2j-1}_{\mathbb{C}}=Q_{2j-1}\simeq S^{2j-1,j}$ and $\mathrm{S}^{2j}_{\mathbb{C}}=Q_{2j}\simeq S^{2j,j}$, and
+      the map factors through $[\mathrm{S}^n_{\mathbb{C}},\mathrm{S}^m_{\mathbb{C}}]_{\mathbb{A}^1,*}$, so complex
+      realization $\pi_{a,b}(S^{p,q})(\mathbb{C})\to\pi_a(S^p)$ is onto whenever $(a,b)$ and $(p,q)$ are quadric spheres
+      ($a\in\{2b-1,2b\}$, $p\in\{2q-1,2q\}$) with $a\geq p\geq1$. **Announced, not proved:** the survey states the theorem
+      without a proof; it sketches the method for vector bundles (Theorem 1.5.1) and says Theorem 3 can be approached in a
+      similar way (Remark 1.5.3). The method uses Bachmann–Hopkins's resolution of the Wilson space hypothesis (Theorem
+      1.4.9), also stated there without proof or reference. The proved cases `afh_hopf_quadrics_complex` and
+      `complex_realization_morel_diagonal` lie in this region.
+    sketch: >-
+      As sketched in §1.5 for $[X,\mathrm{BSL}_r]$: an unstable motivic Adams–Novikov resolution, whose convergence
+      (Bachmann–Engelmann–Mattis, cited there) and comparison with topology after profinite completion (Theorem 1.4.9) handle the
+      completed part; the rational part comes from Asok–Fasel–Hopkins's rational models of $Q_{2n-1}$ and $Q_{2n}$, and
+      arithmetic fracture squares glue the two. That the classes factor through the motivic homotopy classes, and the
+      translation of the quadrics into cells, are the atlas's.
+    techniques:
+      - {id: complex_realization, role: primary}
+      - {id: adams_novikov_spectral_sequence, role: contributory}
+    citations:
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Theorem 3 (v1, p. 2)', note: 'for n ≥ m the map Hom_*(S^n_C, S^m_C)/∼_{A¹} → π_n(S^m) is surjective'}
+      - {ref: AsokBachmannHopkins2026Survey, locator: '§1.2 (v1, p. 6) and Remark 1.2.1 (p. 7)', note: 'S^{i+j,j} = S^i ∧ G_m^{∧j}; Q_{2n−1} ≃ S^{2n−1,n}, Q_{2n} ≃ S^{2n,n}; S^n_C ≅ Q_n over C'}
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Introduction to §1 (v1, p. 3); Theorem 1.4.9 (p. 13); Remark 1.5.3 (p. 16)', note: 'complete proofs not given; the method uses the Bachmann–Hopkins theorem; Theorem 3 approached as Theorem 1.5.1'}
+      - {ref: AsokDoranFasel2017, locator: 'Theorem 2 (v3, p. 2)', note: 'Q_{2n} ≃ (P¹)^{∧n}, the source the survey cites'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Theorem 3, Theorem 1.4.9 and Remark 1.5.3 read on the page images of arXiv 2607.26190v1, pp. 2, 13 and 16; §1.2
+        and the introduction to §1 through the text layer (log of 2026-12-11). What is checked is that the survey states
+        the theorem, not a proof. The factorization through motivic classes and the region are the atlas's.
+    added: '2026-12-11'
   - id: afh_alpha1_squared_realization_onto_pi_9_s3
     title: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$
     map: complex_unstable
@@ -22205,6 +22264,81 @@ errata:
         understand") on 2026-12-10, with the readings (a) $[\eta^{-1}]$ missing and (b) meant as printed, which holds for
         some $n$ only; a misprint since the same day, on Konrad's word.
     added: '2026-12-10'
+  - id: abh_survey_c_times_indices
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins survey: the group $[S^{2m-2,m-1},S^{2m-1,m-1}]_{\mathbb{A}^1}\cong\mathbb{C}^\times$'
+    statement: >-
+      Remark 1.5.3 of the survey explains why the comparison map of Theorem 3 (morphisms of quadrics to $\pi_n(S^m)$) is
+      not injective: by Morel's computations $[S^{2m-2,m-1},S^{2m-1,m-1}]_{\mathbb{A}^1}\cong\mathbb{C}^\times$. In the
+      survey's own convention $S^{i+j,j}=S^i\wedge\mathbb{G}_m^{\wedge j}$ (p. 6), which is the atlas's, this is the cell
+      $\pi_{2m-2,m-1}(S^{2m-1,m-1})$ of Milnor–Witt stem $-1$, which is $0$ by Morel's connectivity, and the target is
+      not one of the quadrics $Q_{2n-1}\simeq S^{2n-1,n}$, $Q_{2n}\simeq S^{2n,n}$. Possible readings: (a) the target is
+      $S^{2m-1,m}=Q_{2m-1}$, so the group is $\pi_{2m-2,m-1}(S^{2m-1,m})(\mathbb{C})=K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$
+      on Morel's line, the classes $Q_{2m-2}\to Q_{2m-1}$, which realize into $\pi_{2m-2}(S^{2m-1})=0$; for $m=1$ it is
+      $[S^0,\mathbb{G}_m]=\mathbb{C}^\times$; (b) another convention or cell was meant. Reading (a) lies outside the range
+      $n\geq m$ in which Theorem 3 claims surjectivity, where the comparison map has target $0$. The question: is (a)
+      meant?
+    sources:
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Remark 1.5.3, second paragraph (v1, p. 16)', says: 'Morel''s computations give a copy of C^× as the A¹-homotopy classes from S^{2m−2,m−1} to S^{2m−1,m−1}'}
+      - {ref: AsokBachmannHopkins2026Survey, locator: '§1.2 (v1, p. 6)', says: 'S^{i+j,j} := S^i ∧ G_m^{∧j}; Q_{2n−1} ≃ S^{2n−1,n} and Q_{2n} ≃ S^{2n,n}'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 1}, source: {a: 2, b: 1}}
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 2, b: 1}}
+      - {atlas: motivic_unstable, target: {p: 5, q: 3}, source: {a: 4, b: 2}}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the survey: the text gives no second instance, and Morel's book, which it cites, is not cited at a
+        locator. Reading (a) agrees with the atlas's cells; that it is the intended one is the atlas's inference.
+    atlas_choice: >-
+      No value changes. The atlas's cells give $0$ at $\pi_{2m-2,m-1}(S^{2m-1,m-1})$ (`morel_vanishing`) and
+      $K^{MW}_1$, whose group over $\mathbb{C}$ is $\mathbb{C}^\times$, at $\pi_{2m-2,m-1}(S^{2m-1,m})$ (`morel_line`,
+      `a2_minus_0_line`); the remark enters only the note `beyond_algebraic_vs_topological_quadrics`.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16 (110 dpi); the convention on p. 6 through the
+        text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as
+        $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question
+        by the literature campaign's reader on 2026-12-05 (finding f3).
+    added: '2026-12-11'
+  - id: abh_survey_bijectivity_claim
+    kind: unclear
+    title: 'Asok–Bachmann–Hopkins survey: when is the comparison map for quadrics bijective?'
+    statement: >-
+      Footnote 1 of the survey says that the comparison map of Theorem 3, from pointed morphisms of complex affine
+      quadrics modulo naive $\mathbb{A}^1$-homotopy to $\pi_n(S^m)$, is usually bijective and that its failures can be
+      described explicitly, referring to Remark 1.5.3. The remark names two sources of copies of $\mathbb{C}^\times$
+      (Morel's computations; the Whitehead square of the identity) and says that together with the preceding examples
+      they account for all failures of bijectivity. No statement says for which $(n,m)$ the map is bijective, or what
+      bijective means where a group $\mathbb{C}^\times$ occurs (bijective onto $\pi_n(S^m)$ after dividing out those
+      copies, or bijective away from finitely many $(n,m)$), and no proof is given. The question: what is the precise
+      statement, and in which range is the map from $\pi_{a,b}(S^{p,q})(\mathbb{C})$ to $\pi_a(S^p)$ injective?
+    sources:
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Theorem 3 and footnote 1 (v1, p. 2)', says: 'onto for n ≥ m; in fact usually bijective, the failures described in Remark 1.5.3'}
+      - {ref: AsokBachmannHopkins2026Survey, locator: 'Remark 1.5.3 (v1, p. 16)', says: 'copies of C^× from Morel''s computations and from the Whitehead square of the identity account for all failures'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 6, b: 3}}
+      - {atlas: motivic_unstable, target: {p: 4, q: 2}, source: {a: 7, b: 4}}
+    resolution:
+      state: open
+      text: >-
+        Not settled by the survey, which gives no complete proofs of its main theorems (p. 3). A later source with the
+        theorem and its range would settle it.
+    atlas_choice: >-
+      The atlas enters only the surjectivity of Theorem 3, as an announced map rule on the quadric cells over
+      $\mathbb{C}$ (`abh_quadrics_complex_realization_onto`); no isomorphism, and so no value carried from the classical
+      groups to the motivic ones.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (110 dpi). The two possible meanings of bijective are
+        the atlas's.
+    added: '2026-12-11'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

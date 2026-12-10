@@ -4200,3 +4200,21 @@ unity; values completed at $\ell$ and $\eta$ are not atlas values except where t
   Hu–Kriz–Ormsby) agree with Theorem 8.3 at $k=\mathbb{C}$: nothing to compare differs. Not entered: the 2-complete values
   over $\mathbb{C}$ on the base `alg_closed` (no transport between bases), anything in positive characteristic or over
   fields that are not algebraically closed (only $(\ell,\eta)$-completed groups, and no base for them).
+- 2026-12-11 | AsokBachmannHopkins2026Survey, arXiv 2607.26190v1 (sha256 ea4acfb8638721b8) | Question 1, Theorems 3
+  and 4, footnote 1, p. 2 (page image); pp. 1, 3–17 (text layer: §1 complete); Theorem 1.4.9, p. 13 (page image);
+  Remark 1.5.3, p. 16 (page image); §§2.3–2.4, pp. 24–26 (text layer) | Theorem 3: for $n\geq m$ the map
+  $\mathrm{Hom}_*(\mathrm{S}^n_{\mathbb{C}},\mathrm{S}^m_{\mathbb{C}})/\sim_{\mathbb{A}^1}\to\pi_n(S^m)$ is surjective.
+  p. 3: no complete proofs of the main theorems, the method is illustrated in a simpler setting (Theorem 1.5.1,
+  $[X,\mathrm{BSL}_r]\to[X^{an},\mathrm{BSU}(r)]$ bijective for $X$ even cellular), Remark 1.5.3: Theorem 3 approached
+  the same way. Theorem 1.4.9 (Bachmann–Hopkins, no reference): MGL-pure Tate objects are preserved by
+  $\mathrm{MGL}[\Omega^\infty_{\mathbb{P}^1}-]$ and $r_{\mathbb{C}}\Omega^\infty_{\mathbb{P}^1}=\Omega^\infty r_{\mathbb{C}}$;
+  called the resolution of the Wilson space hypothesis. p. 6: $S^{i+j,j}=S^i\wedge\mathbb{G}_m^{\wedge j}$,
+  $Q_{2n-1}\simeq S^{2n-1,n}$, $Q_{2n}\simeq S^{2n,n}$. Theorem 1.3.1 = Asok–Bachmann–Hopkins 2023, Theorem 1 (already
+  in the atlas). Theorem 2.3.1 (holomorphic representatives) and Theorem 2.4.1 (vector bundles) concern no cell. |
+  map rule abh_quadrics_complex_realization_onto (status announced; citation_checked means the survey states it; the
+  factorization through $[\mathrm{S}^n_{\mathbb{C}},\mathrm{S}^m_{\mathbb{C}}]_{\mathbb{A}^1,*}$ and the region are the
+  atlas's); errata abh_survey_c_times_indices (unclear: the printed $[S^{2m-2,m-1},S^{2m-1,m-1}]$ has Milnor–Witt stem
+  $-1$; reading $S^{2m-1,m}$ gives $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$) and abh_survey_bijectivity_claim (unclear: no
+  precise bijectivity statement); note beyond_algebraic_vs_topological_quadrics. Cross-check: on the 126 quadric cells of
+  the window over $\mathbb{C}$ no atlas value contradicts surjectivity (where both sides are known, e.g.
+  $\pi_{8,4}(S^{6,3})(\mathbb{C})=\mathbb{Z}/2\oplus K^M_1(\mathbb{C})/24=\mathbb{Z}/2\to\pi_8(S^6)=\mathbb{Z}/2$).
