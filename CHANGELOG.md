@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: $\pi_n(S^n)\cong\mathbb{Z}$ for every $n$ (`classical_degree`); the Agda comparison corrected
+
+- `classical_degree` is proved: $n=1$ by the winding number (`spherePi_one_one`), $n\geq2$ by TauCeti's degree
+  (`spherePi_self`, `TauCeti.homotopyGroupSphereAddEquiv`); standard axioms only. 32 statements are proved.
+- The paragraph "Where cubical Agda is ahead" on /lean/ named $\pi_n(S^n)\cong\mathbb{Z}$ as missing from mathlib and
+  TauCeti; it was on TauCeti. Two theorems remain (Freudenthal, Brunerie's $\pi_4(S^3)$), and on the classical table
+  cubical Agda reaches 178 values, Lean 144 (was 117). Found by comparing with the Homotopy Groups in Lean benchmark.
+
 ## 2026-12-10 — Lean: the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')`
 
 - `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (hand-written, no `sorry`, standard axioms only): for a map

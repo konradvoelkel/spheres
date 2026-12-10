@@ -278,7 +278,17 @@ Value: Z. See https://spheres.konradvoelkel.com/classical-unstable/f/classical_d
 theorem classical_degree (n k : ℤ) (h : n ≥ 1 ∧ k = 0) (h1 : 0 ≤ n) (h2 : 0 ≤ n + k) [NeZero (Int.toNat (n + k))] :
     Nonempty (Additive (SpherePi n.toNat (Int.toNat (n + k))) ≃+ ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  -- `n = 1`: the winding number (`spherePi_one_one`); `n ≥ 2`: TauCeti's degree (`spherePi_self`).
+  have aux : ∀ (a b : ℕ) [NeZero b], a = b → 1 ≤ a → Nonempty (Additive (SpherePi a b) ≃+ ℤ) := by
+    intro a b _ hab ha
+    subst hab
+    cases a with
+    | zero => omega
+    | succ a =>
+      cases a with
+      | zero => exact spherePi_one_one
+      | succ m => exact spherePi_self m
+  exact aux _ _ (by omega) (by omega)
 -- ATLAS-STUB-END: classical_degree
 
 end AtlasOfSpheres.ClassicalUnstable

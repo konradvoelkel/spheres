@@ -70,8 +70,8 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   above gives the counts per section. There is no expert-review level (Konrad, 2026-12-07); an item whose Lean
   statements are all proved is shown as "proved in Lean".
 - Every finding code of the validator has a failing fixture. The Python code passes ruff and mypy `strict`.
-- The Lean statements type-check against mathlib, TauCeti and the placeholders. 31 are proved: 30 classical unstable
-  ($\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$, the circle, $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf isomorphism
+- The Lean statements type-check against mathlib, TauCeti and the placeholders. 32 are proved: 31 classical unstable
+  ($\pi_i(S^n)=0$ for $i<n$, $\pi_n(S^n)\cong\mathbb{Z}$ for every $n\geq1$, the circle, $\pi_3(S^2)\cong\mathbb{Z}$ and the Hopf isomorphism
   $\pi_i(S^2)\cong\pi_i(S^3)$) and $\pi^s_k=0$ for $k<0$, from connectivity; the audit finds only the three standard
   axioms under them. Every other proof is `sorry`.
 - The motivic sheaves are a real category since 2026-12-10 (`SmoothNisnevich.lean`: sheaves of abelian groups on

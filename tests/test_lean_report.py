@@ -95,7 +95,7 @@ def test_report_counts_agree_with_the_generator() -> None:
         "sorry": sm["statements"] - len(edited),
         "edited": len(edited),
     }
-    assert len(edited) == 31
+    assert len(edited) == 32
     assert {s["atlas"] for s in edited} == {
         "classical_unstable",
         "classical_stable",
