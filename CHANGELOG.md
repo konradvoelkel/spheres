@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — Lean: the loop object `Ω^{2,1}` of a motivically fibrant space is fibrant
+
+- `lean/AtlasOfSpheres/MotivicLoops.lean` (hand-written, no `sorry`, standard axioms only): pointed mapping spaces
+  `Map_*(K, Z)` from a pointed simplicial set, objectwise TauCeti's; the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`; and
+  `Ω^{2,1} Z`, its simplicial loops. Each is motivically fibrant when `Z` is. The target of the lift
+  `R E ⟶ Ω^{2,1} R E'` behind the suspension maps of the stable `π_{s,w}` (SPEC §5.1).
+
 ## 2026-12-10 — Lean: the set `J` is closed under `𝔾_m × −`
 
 - `motivicJ` (the maps of the small object argument, so the fibrant replacement and with it `UnstablePi`,

@@ -667,9 +667,18 @@ part (2026-12-10, `MotivicFibrant.lean`): `Y(𝔾_m × −)` is motivically fibr
 have the same injective objects and that the left Kan extension of a generating map is one, both with isomorphisms of
 homotopy pushouts to build, and is left out. The cotensor theorem holds for the larger `J` (an extended generating
 map lifts against the corner map of `p` when the generating map lifts against the corner map of `p(𝔾_m^k × −)`).
-Still open for the suspension map: the homotopy fibre and its loops as a motivically fibrant presheaf; the
-isomorphism `π_s(Ω K) ≅ π_{s+1}(K)` for Kan complexes; then the map itself, that it is a homomorphism, and the
-colimit.
+The third part (2026-12-10, `AtlasOfSpheres/MotivicLoops.lean`): the loop object `Ω^{2,1} Z` of a pointed space
+`Z`, motivically fibrant when `Z` is (`MotSpaceFtOn.isMotivicFibrant_loopsP1`). It is objectwise TauCeti's pointed
+mapping simplicial set `Map_*(K, −)`, so that TauCeti's fibration sequences apply to the values:
+`Z ↦ Map_*(K, Z(−))` (`MotSpaceFtOn.mapsFrom`) is the fibre of `Z^K ⟶ Z^{Δ[0]}` over the base point, so fibrant by
+the cotensor theorem and base change, and the restriction along a based monomorphism `K ⟶ L` has the right lifting
+property against `J`. The homotopy fibre of the restriction `Z(𝔾_m × −) ⟶ Z` along the unit section
+(`MotSpaceFtOn.gmHomotopyFiber`) is the pullback of the based paths `Map_*(Δ[1], Z) ⟶ Map_*(∂Δ[1], Z)` along
+`Map_*(∂Δ[1], Z(𝔾_m × −)) ⟶ Map_*(∂Δ[1], Z)`; the restriction itself is not a fibration, so the strict fibre is not
+the right object. `Ω^{2,1} Z` is `Map_*(S¹, −)` of it. Still open for the suspension map: the map
+`E ⟶ Ω^{2,1} R E'` of `S¹ ∧ E ∧ 𝔾_m ⟶ E'` and its extension to `R E`; on the values, the isomorphism
+`π_s(Map_*(S¹, K)) ≅ π_{s+1}(K)` for Kan complexes and the map from `π_s` of the homotopy fibre to the kernel of
+`π_s Z(𝔾_m × V) ⟶ π_s Z(V)`; then that the suspension map is a homomorphism and natural, and the colimit.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

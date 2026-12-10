@@ -133,13 +133,19 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, the stable motivic homotopy sheaf `StablePi` as a definition (SPEC §5.1, `MotivicCotensor.lean`): the
   colimit of `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension. Done: cotensors by simplicial sets preserve
   `J`-fibrations (path and loop objects); `Y(𝔾_m × −)` is motivically fibrant when `Y` is (`J` is closed under the
-  left Kan extension along `𝔾_m × −`). Open, in order:
-  the homotopy fibre of `Y(𝔾_m × −) ⟶ Y` and its loops, as a motivically fibrant presheaf (base change of the path
-  object);
-  `π_s(Ω K) ≅ π_{s+1}(K)` for a pointed Kan complex (TauCeti has the long exact sequence of a fibration and pointed
-  loops, not this isomorphism), and that the kernel formula of `gmLoops` agrees with the homotopy fibre;
-  the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of `S¹ ∧ E ∧ 𝔾_m ⟶ E'` (a lift `R E ⟶ Ω^{2,1} R E'`; that the
-  map on homotopy groups does not depend on the lift needs homotopies between lifts), a homomorphism;
+  left Kan extension along `𝔾_m × −`); the loop object `Ω^{2,1} Z` is motivically fibrant when `Z` is
+  (`MotivicLoops.lean`: objectwise TauCeti's `Map_*`, the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`, its loops). Open, in
+  order:
+  the fibrant replacement as a pointed space (the base point is the image), the map `E ⟶ Ω^{2,1} R E'` of
+  `S¹ ∧ E ∧ 𝔾_m ⟶ E'` (objectwise by TauCeti's adjunction `S¹ ∧ − ⊣ Map_*(S¹, −)`, with the tautological section of
+  `𝔾_m` over `𝔾_m × V`; its path component is constant) and a lift `R E ⟶ Ω^{2,1} R E'` (that the map on homotopy
+  groups does not depend on the lift needs homotopies between lifts);
+  on the values: `π_s(Map_*(S¹, K)) ≅ π_{s+1}(K)` for a pointed Kan complex, natural in `K` (TauCeti has the long
+  exact sequence of a fibration, `Map_*(Δ[1], K) ⟶ Map_*(∂Δ[1], K)` is one, and its total space has trivial homotopy
+  groups since the base point of `Δ[1]` is anodyne; missing: its fibre is `Map_*(S¹, K)`, the connecting map is
+  natural, the universe lift of the circle), and the map from `π_s` of the homotopy fibre to the kernel of
+  `π_s Z(𝔾_m × V) ⟶ π_s Z(V)` (through `Map_*(∂Δ[1], K) ⟶ K`, evaluation at the vertex `0`);
+  the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')`, a homomorphism of presheaves of groups;
   the sequence for the spheres (associators only, with the suspension coordinates where `MotSphere` has them), its
   colimit, the sheaf. Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
   Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
