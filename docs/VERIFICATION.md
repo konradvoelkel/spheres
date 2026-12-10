@@ -4111,8 +4111,8 @@ $m$, as in the note's text; $U$ for Segal's $W$, to keep it apart from $W_H$).
   1.2: π_{*,*}(S^{0,0}[η^{−1}]) ≅ F_2[η^{±1}, μ, ε]/ε² (2-complete), η, μ, ε of degrees (1,1), (9,5), (8,5); so
   Milnor–Witt stem 3 is F_2[η^{±1}]·ε, one Z/2 in every weight (the last step is the atlas's arithmetic) | note
   eta_inverted_sphere (verification note)
-- 2026-12-10 | Guillou–Isaksen, *The η-inverted R-motivic sphere*, arXiv 1510.01283v2 (not an atlas reference; the
-  literature cache, sha256 7bd2ec1a100f6f88), text layer; Theorem 1.1 also on the page image of p. 2 (150 dpi) |
+- 2026-12-10 | Guillou–Isaksen, *The η-inverted R-motivic sphere*, arXiv 1510.01283v2 (the literature cache, sha256
+  7bd2ec1a100f6f88; since the erratum below the reference GuillouIsaksen2016EtaInvertedR), text layer; Theorem 1.1 also on the page image of p. 2 (150 dpi) |
   Introduction, p. 1; Theorem 1.1, p. 2; Theorem 6.2, Corollary 6.3 and Table 5, pp. 13–14 | "In [AM] and [GI], the
   η-inverted C-motivic 2-completed stable homotopy groups … were explicitly computed to be F_2[η^{±1}][μ, ε]/ε²";
   Theorem 6.2: over R the ring is generated over Z_2[η^{±1}] by 1 and P^{2^{n−1}k}λ_n (n ≥ 2, k ≥ 0), in the
@@ -4143,3 +4143,19 @@ $m$, as in the note's text; $U$ for Segal's $W$, to keep it apart from $W_H$).
   the paragraph before Theorem 1.5 | Θ_n "has a subgroup Θ^{bp}_n, which consists of homotopy spheres that bound
   parallelizable manifolds" | note exotic_spheres_and_zeta now writes bP_{n+1}, Kervaire–Milnor's name for this
   subgroup, as exotic_spheres_and_coker_j does
+
+## Log, 2026-12-10 (Claude, the errata found while reading for the note on the η-inverted sphere)
+
+Konrad, 2026-12-10: the two passages found on the way are entered as errata. Read by claude-fable-5-2 on the page
+images, from the literature cache.
+
+- 2026-12-10 | GuillouIsaksen2016EtaInvertedR, arXiv 1510.01283v2 (the last arXiv version; sha256 7bd2ec1a100f6f88),
+  page images at 130 dpi | abstract, p. 1; Theorem 1.1, p. 2; Theorem 6.2 and Corollary 6.3, p. 13; Table 5, p. 14 |
+  abstract: "the Milnor-Witt (4k−1)-stem has order 2^{u+1}", u the 2-adic valuation of 4k, no range of k; Theorem 1.1
+  (2): "If k > 1, then the η-inverted Milnor-Witt (4k − 1)-stem is isomorphic to" Z/2^{u+1}[η^{±1}], and (3): the
+  n-stem "is zero otherwise"; Corollary 6.3: the sentence of (2) again, with "If k > 1"; the paragraph after Theorem
+  1.1: all the groups are built from 2 and "the generator of the Milnor-Witt 3-stem"; Theorem 6.2 and Table 5 as
+  logged above (λ_2 in stem 3, 2³-torsion) | erratum gi_2016_thm_1_1_k_range (misprint, resolved by Theorem 6.2 and
+  Table 5: k ≥ 1 is meant; that Theorem 6.2 has one generator in each stem 4j − 1, j ≥ 1, is the atlas's count, from
+  2^{n+1}k + 2^n − 1 = 2^n(2k + 1) − 1); the journal version was not compared. The reference's journal data are those
+  of the arXiv record (Algebr. Geom. Topol. 16 (2016) 3005–3027, DOI 10.2140/agt.2016.16.3005), not checked

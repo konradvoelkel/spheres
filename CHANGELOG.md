@@ -39,6 +39,9 @@
 - One notation: Bernoulli numbers are $B_k$ in every note ($\beta_k$ stays with the beta family); $bP_{n+1}$ in both
   notes on exotic spheres; no letter with two meanings in `james_two_primary_orders` and
   `segal_c2_weight_zero_splitting`.
+- Found on the way and entered under Dissent (Konrad: "add errata"): the misprint `gi_2016_thm_1_1_k_range`,
+  "$k>1$" for $k\geq1$ in Guillou–Isaksen's Theorem 1.1 (2) and Corollary 6.3, settled by their own Theorem 6.2 and
+  Table 5; with it the reference `GuillouIsaksen2016EtaInvertedR`, which the note `eta_inverted_sphere` now cites.
 
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 
