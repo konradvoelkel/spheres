@@ -4018,3 +4018,10 @@ have to decide; if unclear, make it go to didn't understand").
   sphere_s0_unit_reals and sphere_s3_unit_quaternions (citation_checked); sphere_s1_unit_complex and
   sphere_s7_unit_octonions stay unverified: each has one sentence (the Hopf fibration with fibre S^1; the Hopf construction
   S^15 → S^8) whose passage was not read
+- 2026-12-10 | Hatcher2002, online edition (the literature cache's `refs/hatcher_at.pdf`, sha256 bebb3032bf9021b9), text layer
+  | Examples 4.45–4.47, pp. 377–379 (CP^1 = S^2 and S^1 → S^3 → S^2, p = z_0/z_1; S^3 → S^{4n+3} → HP^n, n = 1; S^7 → S^15 →
+  S^8 from the octonions, p = z_0 z_1^{-1}, the non-associativity remark); §4.B pp. 427–428 (the three Hopf maps have
+  Hopf invariant 1, CP^2, HP^2, OP^2; Adams: n = 2, 4, 8; the bundles (0,1,1), (1,3,2), (3,7,4), (7,15,8)); §4.2
+  Exercise 31 (the split sequences π_n(S^4) ≅ π_n(S^7) ⊕ π_{n-1}(S^3), π_n(S^8) ≅ π_n(S^15) ⊕ π_{n-1}(S^7)); §4.J after
+  Corollary 4J.4 (π_7(S^4) → π_8(S^5) is Z ⊕ Z_12 → Z_24, onto, kernel [ι, ι]) | notes sphere_s2_complex_projective_line,
+  sphere_s4_quaternionic_projective_line, sphere_s8_octonionic_projective_line (citation_checked)

@@ -102,10 +102,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
-- [ ] Lean, unstable C₂ (`Equivariant.lean`, `EquivariantSmash.lean`, SPEC §5.1): what the proofs will need next is not
-  yet formalized: that paths of based C₂-maps are C₂-homotopies and the group structure of `C2Pi` is the pinch one on
-  `[S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv` is a bijection of sets), the underlying map to `πₐ(Sᵖ)`, and equivariant
-  suspension, which with the stable groups (`C2StablePi`) replaces `AtlasFun` in the two Freudenthal rules.
+- [ ] Lean, unstable C₂ (`Equivariant.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, SPEC §5.1): what the
+  proofs will need next is not yet formalized: equivariant suspension (trivial and sign), which with the stable groups
+  (`C2StablePi`) replaces `AtlasFun` in the two Freudenthal rules.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get
@@ -211,8 +210,9 @@ Needs Konrad:
 ### Code
 
 - [ ] Sphere stories (second step): a Lean placeholder for "S⁷ ≃ the unit octonions" (and S³ ≃ unit quaternions, S¹ ≃ unit
-  complex numbers) as a `formalization_target`; more stories (S², the Hopf maps S³→S², S⁷→S⁴, S¹⁵→S⁸; other
-  constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
+  complex numbers) as a `formalization_target`; more stories (S⁶: almost complex structure from the octonions, Borel–Serre, and the open question
+  of a complex structure, no source in the library yet; S⁵ = SU(3)/SU(2); S⁹ and others only with a source worth
+  citing; other constructions of S³ and S⁷); a checklist of which spheres have a story, and a build warning for classical sphere pages
   without one; stories on the motivic and C₂ sphere pages (`about` with a target already validates, the paged pages do not
   render it yet); the two unverified notes (S¹, S⁷) wait for the Hopf-fibration and Hopf-construction passages; an
   octonion reference (Baez, "The octonions") is not in the library.
@@ -230,8 +230,8 @@ Needs Konrad:
   Apache-2.0 attribution); define
   `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
-- [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean` and `EquivariantSmash.lean` to
-  TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
+- [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean`, `EquivariantSmash.lean` and
+  `EquivariantHomotopy.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,

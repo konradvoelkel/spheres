@@ -18,7 +18,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Map rules | 43 |
 | References | 221 (7 not yet seen) |
 | Techniques | 29 |
-| Notes | 57 (interpretation 24, beyond 17, numerology 16) |
+| Notes | 60 (interpretation 27, beyond 17, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
 | Errata | 48 (resolved 27, open 21) |
 | Efforts | 115 (formalization 93, tool 22; 42 partly unconfirmed) |
@@ -35,7 +35,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | Rules | 22 | 0 |
 | Map rules | 42 | 1 |
 | Maps | 16 | 0 |
-| Notes | 51 | 6 |
+| Notes | 54 | 6 |
 | Problems | 20 | 0 |
 | Errata | 48 | 0 |
 <!-- status-numbers:end -->
@@ -49,7 +49,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 | `scripts/validate_atlas.py`, `scripts/atlas/` | schema, references, index sanity, status logic, cell consistency, cross-atlas comparison (W065 and the localized comparisons), values as terms, a typed domain with contracts | `tests/test_codes.py` (one mutation per finding code), the other `tests/test_*.py`; the real atlas is clean with `--strict` |
 | `scripts/build_browser_data.py` | the bundle: cells per atlas and page, transport along isomorphisms and completions, links between atlases, the coefficients' structured form | Python tests on the bundle and the transport |
 | `web/` | the static site: one explorer per atlas (console with atlas, base, coefficients and level; drawer, with a wild guess for a cell without a known value; selection carried across atlases), item pages, `/maps/`, `/open/`, `/lean/`, `/tools/`, `/tables/`, `/notes/`, `/dissent/`, `/refs/`, text pages (with `/news/`, what's new); the release or "Unreleased" and the commit in every footer; "Cite this cell" in the drawer and the same `@misc` on item pages and About; per atlas a Source / Reliability / Completeness box; `atlas.json` with release, commit and build date; `/data/` with every cell as JSON, one file for all atlases and one per atlas, and each page's raw data, schema-checked (`tests/test_export_cells.py`, `tests/test_export_pages.py`), readable from other sites (CORS); "Download raw data [JSON]" and "Download PDF" (print layout) at the end of every page; with the write path also `/contribute/`, `/submissions/`, `/votes/` | Node unit tests (`web/test/`), Playwright smoke (`web/e2e/`), the build's own checks (links, scripts, escaping, titles, descriptions, canonicals, sitemap, JSON-LD, no page above 2 MB, every plain-HTML formula read as KaTeX reads it); looked at in light, dark and phone width |
-| `lean/` | `Core.lean` placeholders for the motivic, $C_2$-stable and étale atlases; `TauCeti.lean` the classical objects on TauCeti (homotopy groups of spheres, stable stems, stabilization); `Equivariant.lean` the unstable $C_2$ groups of representation spheres and the fixed-point map, `EquivariantSmash.lean` their identification with homotopy classes of maps; one generated statement per item or table cell that can be stated; 30 classical proofs from TauCeti, the rest `sorry`; TauCeti pinned to a nightly tag, mathlib through it | `lake build`; `scripts/sync_lean_stubs.py --check`; the axiom audit (`--status-from-lean`); `tests/test_lean_*.py` |
+| `lean/` | `Core.lean` placeholders for the motivic, $C_2$-stable and étale atlases; `TauCeti.lean` the classical objects on TauCeti (homotopy groups of spheres, stable stems, stabilization); `Equivariant.lean` the unstable $C_2$ groups of representation spheres and the fixed-point map, `EquivariantSmash.lean` and `EquivariantHomotopy.lean` their identification with homotopy classes of maps, the group law and the underlying map; one generated statement per item or table cell that can be stated; 30 classical proofs from TauCeti, the rest `sorry`; TauCeti pinned to a nightly tag, mathlib through it | `lake build`; `scripts/sync_lean_stubs.py --check`; the axiom audit (`--status-from-lean`); `tests/test_lean_*.py` |
 | `efforts`, `formalization_targets` | formalizations and computational tools elsewhere, each checked against its sources on a date; targets for autoformalization; on `/lean/` and `/tools/` | `tests/test_efforts.py`, E090 |
 | `service/` | the write path (SPEC §14): public API, moderation with Claude drafts, publisher, local dev runner | `tests/test_service.py` (fake Claude only), Playwright write-path tests against `service.dev`, Caddy in a container in front of `service.mod` |
 | `scripts/lit.py`, `research/literature/` | the literature campaign: crawl, triage, read, mechanical checks, proposals; campaign data local and gitignored | `tests/test_lit.py` (offline) |
@@ -77,7 +77,9 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
 - The unstable $C_2$ statements rest on real definitions (`Equivariant.lean`, mathlib and TauCeti): 9 of 11 without
   placeholders; the two Freudenthal map rules still need `C2StablePi` and the function `AtlasFun` for `stab_c2`.
   `EquivariantSmash.lean` proves, without `sorry`, that $\pi^{C_2}_{a,b}(S^{p,q})$ so defined is the set of based
-  $C_2$-homotopy classes $[S^{a,b},S^{p,q}]^{C_2}_*$ (the exponential law and $S^N\wedge S^{b\sigma}\cong S^{N+b\sigma}$).
+  $C_2$-homotopy classes $[S^{a,b},S^{p,q}]^{C_2}_*$ (the exponential law and $S^N\wedge S^{b\sigma}\cong S^{N+b\sigma}$);
+  `EquivariantHomotopy.lean` that the classes are those of $C_2$-homotopies, that the group law is the pinch, and
+  defines the underlying homomorphism to $\pi_a(S^p)$, all without `sorry`.
 - Four companions (SPEC §5.6, `lean/AtlasOfSpheres/Companions.lean`) prove motivic values on TauCeti's definitions,
   without placeholders: GW(ℝ) ≅ ℤ², W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2, K₂ᴹ(𝔽_q) = 0. They back items, not prove them.
 

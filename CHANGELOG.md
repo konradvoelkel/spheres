@@ -1,6 +1,16 @@
 # Changelog
 
+## 2026-12-10 — Lean: C₂-homotopy classes, the pinch group law, the underlying map
+
+- `lean/AtlasOfSpheres/EquivariantHomotopy.lean` (hand-written, no `sorry`, standard axioms only). Paths of based
+  G-maps are based G-homotopies, so `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` as G-homotopy classes
+  (`c2PiEquivClasses`). The group law of `C2Pi` is the pinch sum along any trivial coordinate of S^{a,b}
+  (`c2PiEquivClasses_symm_mul`). The underlying homomorphism π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ) (`c2UnderlyingHom`),
+  for the identification Iᵃ/∂Iᵃ ≅ S^{a,b} of the cube maps. Open: equivariant suspension (TODO).
+
 ## 2026-12-10 — Stories of the spheres, and links to the other atlases
+
+- Stories of S², S⁴, S⁸ as the bases of the three Hopf bundles (Hatcher Examples 4.45–4.47, §4.B; citation_checked).
 
 - A note can be about a sphere (`about: {atlas, target}` without `source`; schema, validator E025) and then shows on the
   sphere's page as "About Sⁿ". First stories, following the division algebras ℝ, ℂ, ℍ, 𝕆: S⁰ (shown on the page of S¹,

@@ -1720,5 +1720,9 @@ test("sphere pages tell the story of the sphere and link the other atlases (S^1,
   expect(s1).toContain("the unit real numbers");  // S^0 has no page: its story is on the first sphere's
   expect(s1).toContain("the unit complex numbers");
   const s2 = await (await request.get("/classical-unstable/s/2/")).text();
-  expect(s2).not.toContain('id="about-sphere"');
+  expect(s2).toContain("the complex projective line");
+  expect((await (await request.get("/classical-unstable/s/4/")).text())).toContain("the quaternionic projective line");
+  expect((await (await request.get("/classical-unstable/s/8/")).text())).toContain("the octonionic projective line");
+  const s5 = await (await request.get("/classical-unstable/s/5/")).text();
+  expect(s5).not.toContain('id="about-sphere"');
 });
