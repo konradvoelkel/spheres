@@ -4025,3 +4025,21 @@ have to decide; if unclear, make it go to didn't understand").
   Exercise 31 (the split sequences π_n(S^4) ≅ π_n(S^7) ⊕ π_{n-1}(S^3), π_n(S^8) ≅ π_n(S^15) ⊕ π_{n-1}(S^7)); §4.J after
   Corollary 4J.4 (π_7(S^4) → π_8(S^5) is Z ⊕ Z_12 → Z_24, onto, kernel [ι, ι]) | notes sphere_s2_complex_projective_line,
   sphere_s4_quaternionic_projective_line, sphere_s8_octonionic_projective_line (citation_checked)
+- 2026-12-10 | FaselPersonalCommunication2026, Jean Fasel's e-mail to Konrad Völkel of 2026-12-10 (cc Aravind Asok), read
+  in Konrad's mailbox | five points: (1) Asok–Fasel Corollary 6 holds for j ≥ −3, "a typo"; (2) ABH Theorem 7.2.1: the
+  right map onto for j ≥ d − 3, K^M_{d+2−j} trivial for j ≥ d + 3, so an isomorphism there, "probably the typo"; (3) ABH
+  Theorem 7.2.2(3): for d = 2, 3 not of that form, the left-hand term more complicated (Asok–Fasel threefolds Theorem 3;
+  for d = 3 the splitting paper's Theorem 3); (4) π_1(S^1 ∧ G_m^i) → K^MW_i: not onto for i = 0, onto for i = 1 (Morel's
+  π_1(P¹)), an isomorphism for i = 2, unknown for i ≥ 3; (5) the A¹-degree of A² ∖ 0 stabilizes in characteristic ≠ 2 by
+  the KO-degree map (his expectation), unknown in characteristic 2 | errata asok_fasel_2017_corollary_6_range,
+  abh_2023_thm_7_2_1_isomorphism_clause, abh_2023_thm_7_2_2_part_3_small_d (resolved), morel_remark_5_42_degree_one_hurewicz,
+  bachmann_2021_example_1_2_positive_characteristic (open, answer recorded); families af_ko_degree_onto_first_stem,
+  abh_first_stem_punctured, abh_first_stem_punctured_high (new), abh_first_stem_s3, abh_first_stem_suspended,
+  pi1_s1_gm_open, pi1_s1_gm_contractions_open; entries afw_pi_4_0_of_s_6_3, pi_3_2_of_s_3_2_sections
+- 2026-12-10 | AsokFasel2014Duke, arXiv 1204.0770v5 (downloaded from arXiv for this check, sha256 e739f9d2a8230e0c),
+  text layer | Theorem 3, p. 2 (k perfect, char ≠ 2: 0 → T′_4 → π_2(SL_2) → K^Sp_3 → 0, I^5 → T′_4 → S′_4 → 0, K^M_4/12 ↠
+  S′_4, an isomorphism after 2-fold contraction); Theorem 3.3 | erratum abh_2023_thm_7_2_2_part_3_small_d (the case
+  d = 2 Fasel names)
+- 2026-12-10 | AsokFasel2015JAMS, arXiv 1209.5631v4 (the literature cache), text layer | Theorem 3, p. 3 (k infinite
+  perfect, char ≠ 2: 0 → F_5 → π_3(A³ ∖ 0) → GW^3_4 → 0, F_5 a quotient of T_5, T_5 → F_5 an isomorphism after 4-fold
+  contraction) | erratum abh_2023_thm_7_2_2_part_3_small_d (the case d = 3 Fasel names)

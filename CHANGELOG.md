@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-10 — Jean Fasel's answers to the "Didn't understand" points
+
+- A new reference, `FaselPersonalCommunication2026` (his e-mail of 2026-12-10), cited as "by personal communication,
+  Jean Fasel" wherever the atlas rests on it.
+- Resolved on the Dissent page: Asok–Fasel's Corollary 6 (the range is $j\geq-3$, a typo; the family's statement says
+  so, its cells stay $-3\leq j\leq3$, since above them the stem vanishes in the cases the atlas has); Asok–Bachmann–Hopkins' Theorem 7.2.1 (the right map is onto for
+  $j\geq d-3$, an isomorphism for $j\geq d+3$, new family `abh_first_stem_punctured_high`); their Theorem 7.2.2(3) for
+  $d=2,3$ (not of that form), so `abh_first_stem_s3` and `abh_first_stem_suspended` now start at $d=4$ and their $d=2,3$
+  cells are no longer entered, except $d=3$, $r=0$ from Asok–Fasel–Williams.
+- Still open, with his answer recorded: Morel's epimorphism $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$ for
+  $i\geq3$ (not known; the bound in `pi1_s1_gm_contractions_open` is dropped), and the stabilization of the
+  $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ in positive characteristic (expected in characteristic
+  $\neq2$ by the KO-degree map; unknown in characteristic $2$).
+
 ## 2026-12-10 — Lean: the C₂-equivariant stable stems are a real definition
 
 - `lean/AtlasOfSpheres/EquivariantStable.lean` (hand-written, no `sorry`, standard axioms only) replaces the placeholder

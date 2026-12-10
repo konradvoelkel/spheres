@@ -11,26 +11,26 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 |---|---|
 | Atlases | 8: motivic_unstable, motivic_stable, eta_periodic, classical_unstable, classical_stable, c2_unstable, c2_stable, etale |
 | Entries | 87 (proved 63, open_unknown 24) |
-| Families | 135 |
+| Families | 136 |
 | Tables | 41, with 2060 values |
 | Rules | 22 |
 | Maps | 16 |
 | Map rules | 43 |
-| References | 221 (7 not yet seen) |
+| References | 222 (7 not yet seen) |
 | Techniques | 29 |
 | Notes | 60 (interpretation 27, beyond 17, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
-| Errata | 48 (resolved 27, open 21) |
+| Errata | 48 (resolved 30, open 18) |
 | Efforts | 117 (formalization 95, tool 22; 44 partly unconfirmed) |
 | Formalization targets | 18 |
-| Lean statements | 2155 generated, 94 items skipped (localized 64, open 18, symbol 9, qualifier 2, expression 1) |
+| Lean statements | 2156 generated, 94 items skipped (localized 64, open 18, symbol 9, qualifier 2, expression 1) |
 
 Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 | Section | `citation_checked` | `unverified` |
 |---|---:|---:|
 | Entries | 86 | 1 |
-| Families | 132 | 3 |
+| Families | 133 | 3 |
 | Tables | 40 | 1 |
 | Rules | 22 | 0 |
 | Map rules | 42 | 1 |
