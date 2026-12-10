@@ -1,0 +1,133 @@
+import AtlasOfSpheres.SmoothNisnevich
+import Mathlib.CategoryTheory.Monoidal.FunctorCategory
+import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Power
+import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
+import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
+
+/-!
+# Motivic spaces and motivic spheres
+
+Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
+three.
+
+A (pointed) space over a scheme `S` is a pointed simplicial presheaf on `Sm/S` (`MotSpaceOn S`,
+functors `(Sm/S)ᵒᵖ ⥤ PointedSSet` into TauCeti's pointed simplicial sets): the objects on which
+the unstable motivic homotopy theory of Morel–Voevodsky lives (they use simplicial sheaves, which
+give the same homotopy theory; simplicial presheaves are the usual choice since Jardine and
+Dugger–Hollander–Isaksen). The homotopy theory itself (Nisnevich-local and `𝔸¹`-weak
+equivalences, the homotopy category) is not defined here: it stays inside the placeholder
+`UnstablePi` of `Core.lean`.
+
+The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`motSphereOn`) is defined for every base the
+same way: the constant presheaf on TauCeti's simplicial sphere `S^{p-q} = (S¹)^{∧(p-q)}`, lifted to
+the universe of `S`, smashed objectwise with `q` copies of `𝔾_m`, the presheaf represented by
+TauCeti's multiplicative group scheme `𝔾_{m,S}` and pointed at its unit section. `𝔾_{m,S}` is the
+base change of `𝔾_m = Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so `S^{p,q}` over `S` is the pullback of
+`S^{p,q}` over `Spec ℤ`; it is smooth over `S` by TauCeti's smoothness of diagonalizable group
+schemes with torsion-free character group (`smooth_Gm`). The smash product is the objectwise one,
+the monoidal structure of the functor category on TauCeti's smash product of pointed simplicial sets.
+
+`MotSpace k` and `MotSphere k p q` are the cases `S = Spec k` for a commutative ring `k`; they
+replace the placeholders of the same names in `Core.lean` (2026-12-10).
+-/
+
+universe u
+
+open CategoryTheory MonoidalCategory MorphismProperty AlgebraicGeometry
+open scoped MonObj
+
+set_option backward.isDefEq.respectTransparency.types false
+
+noncomputable section
+
+namespace AtlasOfSpheres
+
+/-! ### Pointed simplicial sets in every universe -/
+
+/-- The universe lift of pointed types. -/
+def pointedULift : Pointed.{0} ⥤ Pointed.{u} where
+  obj X := ⟨ULift.{u} X, ULift.up X.point⟩
+  map f := ⟨fun x ↦ ULift.up (f.toFun x.down), by simp [f.map_point]⟩
+
+/-- The universe lift of pointed simplicial sets, degreewise. -/
+def pointedSSetULift (X : TauCeti.PointedSSet.{0}) : TauCeti.PointedSSet.{u} :=
+  TauCeti.PointedSSet.fromSimplicialPointed.obj
+    (TauCeti.PointedSSet.toSimplicialPointed.obj X ⋙ pointedULift.{u})
+
+/-- A pointed type as a discrete (constant) pointed simplicial set. -/
+def discretePointedSSet : Pointed.{u} ⥤ TauCeti.PointedSSet.{u} :=
+  Functor.const SimplexCategoryᵒᵖ ⋙ TauCeti.PointedSSet.fromSimplicialPointed
+
+/-! ### Spaces -/
+
+/-- Pointed spaces over `S`: pointed simplicial presheaves on `Sm/S`. -/
+abbrev MotSpaceOn (S : Scheme.{u}) : Type (u + 1) :=
+  (SmSite S)ᵒᵖ ⥤ TauCeti.PointedSSet.{u}
+
+variable {S : Scheme.{u}}
+
+/-- The unique morphism of a smooth `S`-scheme to `S`. -/
+def toSmBase (U : SmSite S) : U ⟶ smBase S :=
+  MorphismProperty.Over.homMk U.hom (Category.comp_id _)
+
+theorem toSmBase_uniq {U : SmSite S} (f : U ⟶ smBase S) : f = toSmBase U := by
+  ext
+  exact (Category.comp_id _).symm.trans (MorphismProperty.Over.w f)
+
+/-- A smooth `S`-scheme `G` pointed by a section `e : S ⟶ G` gives a pointed presheaf of sets
+`U ↦ Hom(U, G)`, pointed by `U ⟶ S ⟶ G`. -/
+def pointedYoneda (G : SmSite S) (e : smBase S ⟶ G) : (SmSite S)ᵒᵖ ⥤ Pointed.{u} where
+  obj U := ⟨U.unop ⟶ G, toSmBase U.unop ≫ e⟩
+  map f := ⟨fun g ↦ f.unop ≫ g, by
+    simp only
+    rw [← Category.assoc, toSmBase_uniq (f.unop ≫ toSmBase _)]⟩
+
+/-- The constant presheaf of a pointed simplicial set. -/
+def MotSpaceOn.const (S : Scheme.{u}) (K : TauCeti.PointedSSet.{u}) : MotSpaceOn S :=
+  (Functor.const _).obj K
+
+/-! ### The multiplicative group -/
+
+instance : IsAddTorsionFree (ULift.{u} ℤ) :=
+  (AddEquiv.ulift (α := ℤ)).injective.isAddTorsionFree (AddEquiv.ulift (α := ℤ)).toAddMonoidHom
+
+/-- TauCeti's multiplicative group scheme `𝔾_{m,S}`, the base change of `𝔾_m` over `Spec ℤ`, is
+smooth over `S`. -/
+instance smooth_Gm (S : Scheme.{u}) : Smooth (TauCeti.GroupScheme.Gm S).X.hom :=
+  TauCeti.GroupScheme.smooth_diagonalizable (S := S) (M := ULift.{u} ℤ)
+
+/-- `𝔾_{m,S}` as a smooth `S`-scheme. -/
+def gmSm (S : Scheme.{u}) : SmSite S :=
+  MorphismProperty.Over.mk ⊤ (TauCeti.GroupScheme.Gm S).X.hom (smooth_Gm S)
+
+/-- The unit section `1 : S ⟶ 𝔾_{m,S}`. -/
+def gmOne (S : Scheme.{u}) : smBase S ⟶ gmSm S :=
+  MorphismProperty.Over.homMk (η[(TauCeti.GroupScheme.Gm S).X]).left
+    (CategoryTheory.Over.w η[(TauCeti.GroupScheme.Gm S).X])
+
+/-- `𝔾_m`, pointed at `1`, as a pointed motivic space over `S`. -/
+def gmSpace (S : Scheme.{u}) : MotSpaceOn S :=
+  pointedYoneda (gmSm S) (gmOne S) ⋙ discretePointedSSet
+
+/-- The smash powers `𝔾_m^{∧q}`, computed objectwise. -/
+def gmSmashPow (S : Scheme.{u}) : ℕ → MotSpaceOn S
+  | 0 => 𝟙_ (MotSpaceOn S)
+  | q + 1 => gmSmashPow S q ⊗ gmSpace S
+
+/-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` over `S`: the constant simplicial sphere
+`S^{p-q} = (S¹)^{∧(p-q)}` smashed with `q` copies of `𝔾_m`. For `q > p` this is `S^{0,q}`. -/
+def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
+  MotSpaceOn.const S (pointedSSetULift (TauCeti.PointedSSet.sphere (p - q))) ⊗ gmSmashPow S q
+
+/-- Pointed motivic spaces over `Spec k`, for a commutative ring `k`: pointed simplicial presheaves
+on `Sm/k`. -/
+abbrev MotSpace (k : Type u) [CommRing k] : Type (u + 1) :=
+  MotSpaceOn (Spec (CommRingCat.of k))
+
+/-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` over `Spec k`. -/
+def MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k :=
+  motSphereOn (Spec (CommRingCat.of k)) p q
+
+end AtlasOfSpheres
+
+end

@@ -16,7 +16,7 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
-import AtlasOfSpheres.SmoothNisnevich
+import AtlasOfSpheres.MotivicSpace
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -72,12 +72,11 @@ instance fact_prime_nineteen : Fact (Nat.Prime 19) := ⟨by norm_num⟩
 abbrev IntLocalization (r : ℕ) [Fact r.Prime] : Type :=
   Localization.AtPrime (Ideal.span {(r : ℤ)})
 
-/-- Placeholder: pointed motivic spaces over `Spec k`, for a commutative ring `k`: a field for most
-bases, `ℤ` for `Spec_Z`, `IntLocalization r` for `Spec_Z_p`. -/
-axiom MotSpace (k : Type u) [CommRing k] : Type (u + 1)
-
-/-- Placeholder: the motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}`. -/
-axiom MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k
+/-! Pointed motivic spaces over `Spec k` (`MotSpace k`, for a commutative ring `k`: a field for most
+bases, `ℤ` for `Spec_Z`, `IntLocalization r` for `Spec_Z_p`) and the motivic spheres
+`MotSphere k p q = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` are real definitions since 2026-12-10, in
+`AtlasOfSpheres/MotivicSpace.lean`: pointed simplicial presheaves on `Sm/k`, the spheres pulled back
+from `Spec ℤ`. Their homotopy theory is not defined: it is inside the placeholder `UnstablePi`. -/
 
 /-! Nisnevich sheaves of abelian groups on smooth `k`-schemes (`AbSheaf k`), their isomorphisms,
 sections over `Spec k`, direct sums, `F ⊗ ℤ/n`, constant sheaves, short exact sequences, and the

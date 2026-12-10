@@ -575,9 +575,19 @@ isomorphism (`AbSheaf.Iso`), the sections over `Spec k` (`AbSheaf.sections`, wit
 exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and `𝔾ₘ` (`GmSheaf`): TauCeti's units of the big structure
 sheaf, restricted to `Sm/k` and sheafified, since that the restriction is already a sheaf (continuity of the forgetful
 functor for the Nisnevich topologies) is not yet formalized. Not yet formalized either: that `Sm/k` of finite type
-(Morel–Voevodsky's choice) gives the same sheaves. The sheaves the statements are about (`UnstablePi`, `StablePi`,
-`KMW`, `KM`, `GW`, `WittSheaf`, …) and the motivic spaces stay placeholders, so no motivic statement is placeholder-free
-yet.
+(Morel–Voevodsky's choice) gives the same sheaves. `AbSheafOn S` is the same for any scheme `S`; `AbSheaf k`
+is `AbSheafOn (Spec k)` for a commutative ring `k`, so the bases ℤ and ℤ_(p) are covered.
+
+The motivic spaces and spheres followed the same day, in `AtlasOfSpheres/MotivicSpace.lean`: a pointed space over `S`
+is a pointed simplicial presheaf on `Sm/S` (`MotSpaceOn S`, functors into TauCeti's pointed simplicial sets; `MotSpace k`
+for `S = Spec k`), the objects of Morel–Voevodsky's unstable theory (they use simplicial sheaves, with the same homotopy
+theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is TauCeti's simplicial sphere `(S¹)^{∧(p-q)}` as a
+constant presheaf, smashed objectwise with `q` copies of the presheaf represented by TauCeti's `𝔾_{m,S}`, pointed at
+`1`; `𝔾_{m,S}` is the base change of `Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so every sphere is pulled back from `Spec ℤ`,
+and it is smooth by TauCeti's smoothness of diagonalizable group schemes. The homotopy theory is not defined: the
+Nisnevich-local and `𝔸¹`-weak equivalences, the homotopy category and the homotopy sheaves stay inside the placeholder
+`UnstablePi`; `StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders too, so no motivic statement is
+placeholder-free yet.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: motivic spaces and spheres are real definitions, over any base
+
+- `lean/AtlasOfSpheres/MotivicSpace.lean` (hand-written, no `sorry`, standard axioms only): a pointed motivic space over
+  a scheme `S` is a pointed simplicial presheaf on `Sm/S`; `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` uses TauCeti's simplicial
+  spheres and its `𝔾_{m,S}`, the base change from `Spec ℤ`, smooth over every base. The placeholders `MotSpace` and
+  `MotSphere` are gone; `AbSheafOn S` generalizes `AbSheaf k` to any base. The homotopy theory (`UnstablePi`) is still a
+  placeholder, so no motivic statement is placeholder-free yet.
+
 ## 2026-12-10 — Lean: Nisnevich sheaves of abelian groups on smooth schemes are a real definition
 
 - `lean/AtlasOfSpheres/SmoothNisnevich.lean` (hand-written, no `sorry`, standard axioms only) defines `Sm/k` (mathlib's

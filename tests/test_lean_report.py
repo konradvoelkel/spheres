@@ -50,11 +50,11 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     [
         (
             "a2_minus_0_line",
-            "KMW MotSpace MotSphere UnstablePi",
+            "KMW UnstablePi",
         ),
         (
             "abh_first_stem_s3",
-            "GWSheaf KM MotSpace MotSphere UnstablePi",
+            "GWSheaf KM UnstablePi",
         ),
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
@@ -187,6 +187,8 @@ def test_placeholders_are_ranked_with_their_items() -> None:
         "ZeroSheaf",
         "GmSheaf",
     } & set(by)
+    # the motivic spaces and spheres are real definitions (MotivicSpace.lean, 2026-12-10)
+    assert not {"MotSpace", "MotSphere"} & set(by)
     assert by["EtalePi"]["statements"] == sum(
         1 for s in REP["statements"] if "EtalePi" in s["needs"]
     )

@@ -227,10 +227,15 @@ end Sheafify
 def smBase (S : Scheme.{u}) : SmSite S :=
   MorphismProperty.Over.mk ⊤ (𝟙 S) (inferInstanceAs (Smooth (𝟙 S)))
 
-/-- Nisnevich sheaves of abelian groups on smooth `k`-schemes: sheaves with values in
-`AddCommGrpCat` on `Sm/Spec k` with the Nisnevich topology. -/
+/-- Nisnevich sheaves of abelian groups on smooth `S`-schemes, for any scheme `S`: sheaves with
+values in `AddCommGrpCat` on `Sm/S` with the Nisnevich topology. -/
+abbrev AbSheafOn (S : Scheme.{u}) : Type (u + 1) :=
+  Sheaf (smNisnevichTopology S) AddCommGrpCat.{u}
+
+/-- Nisnevich sheaves of abelian groups on smooth `k`-schemes, for a commutative ring `k` (a field,
+`ℤ`, `ℤ_(p)`): `AbSheafOn (Spec k)`. -/
 abbrev AbSheaf (k : Type u) [CommRing k] : Type (u + 1) :=
-  Sheaf (smNisnevichTopology (Spec (CommRingCat.of k))) AddCommGrpCat.{u}
+  AbSheafOn (Spec (CommRingCat.of k))
 
 example (k : Type u) [CommRing k] : Abelian (AbSheaf k) := inferInstance
 
