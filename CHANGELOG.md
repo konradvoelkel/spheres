@@ -9,6 +9,8 @@
   $j\geq d-3$, an isomorphism for $j\geq d+3$, new family `abh_first_stem_punctured_high`); their Theorem 7.2.2(3) for
   $d=2,3$ (not of that form), so `abh_first_stem_s3` and `abh_first_stem_suspended` now start at $d=4$ and their $d=2,3$
   cells are no longer entered, except $d=3$, $r=0$ from Asok–Fasel–Williams.
+- The two settled as typos are now under misprints and the 7.2.2(3) one under errors, no longer "Didn't understand,
+  resolved": a resolved `unclear` entry takes the kind its resolution shows (SPEC §13.14).
 - Still open, with his answer recorded: Morel's epimorphism $\pi_1(S^1\wedge\mathbb{G}_m^{\wedge i})\to\KMW_i$ for
   $i\geq3$ (not known; the bound in `pi1_s1_gm_contractions_open` is dropped), and the stabilization of the
   $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ in positive characteristic (expected in characteristic

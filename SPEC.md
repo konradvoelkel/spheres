@@ -1323,7 +1323,7 @@ mistakes or disagreements where it is yet unclear who is right." Implemented as 
 notes (§13.7):
 
 - **Item** `{id, kind, title, statement, sources, about?, resolution, atlas_choice, verification, added}`.
-  `kind` is `misprint` (an obvious typo; the source's own text settles it), `error` (a wrong statement, with the reason it
+  `kind` is `misprint` (an obvious typo; the source's own text, or its authors, settle it), `error` (a wrong statement, with the reason it
   is wrong), `disagreement` (sources disagree and it is unclear who is right), `citation` (a wrong attribution or
   locator) or `unclear` (shown as "Didn't understand", below). `sources` are `{ref, locator, says}`, `says` a short paraphrase of what the source says there. `about` names
   cells as in notes (`{atlas, source, target?}`; without `target`, every target). `statement` (Markdown with TeX) says
@@ -1336,7 +1336,10 @@ notes (§13.7):
   correction is not certain, a statement with two readings, an index or convention the atlas cannot translate with
   confidence, a step it could not follow. `statement` says what is unclear and the possible readings, `sources` the
   places read (one is enough), `atlas_choice` what the atlas enters meanwhile (often the cautious reading, or nothing).
-  It stays `open` until an expert or a later source settles the reading, then `resolved` with `by`. These are the
+  It stays `open` until an expert or a later source settles the reading, then `resolved` with `by`; if the resolution
+  shows what it was, the entry takes that kind (Konrad, 2026-12-10: an identified typo belongs under misprints, not under
+  a resolved "didn't understand"), `misprint`, `error`, `citation` or `disagreement`, its `statement` says what is wrong
+  rather than asking, and its verification note keeps when it was `unclear`. These are the
   questions the literature campaign used to leave for Konrad (`needs_konrad`); a verifier records them here instead.
 - **Scope**: mistakes in the literature, and passages of it not understood, only. A transcription error of the atlas itself is corrected in the item and in
   `docs/VERIFICATION.md`, not recorded here. A web table that is not literature gets an erratum only with a reference
@@ -1347,7 +1350,8 @@ notes (§13.7):
 - **Validator**: E014 (references in `sources` and `by`), E023/E025/E030/E032 (cells of `about`: known atlas, its
   index names, valid, inside the display window), E045, E046 (quotations of at most 15 words in `says`, `statement`,
   `resolution.text`, `atlas_choice`), E020 (ids shared with items and notes), and **E048**: a disagreement with fewer
-  than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources.
+  than two sources, a resolved erratum without `by`, or a resolved misprint whose `by` cites none of its sources (an author's personal communication counts when it is one of
+  the sources).
 - **Contributions**: `apply_contribution` adds and replaces items of `errata` like the other collections (§14.2).
 - **Site**: `/dissent/` ("Dissent", in the main navigation; renamed from "Mistakes in the literature" by Konrad, 2026-12-04: "instead of errata or mistakes call it \"Dissent\""): open errata first, then resolved ones,
   each grouped by kind (disagreements, didn't understand, errors, misprints, wrong citations), with the sources and their locators linked to

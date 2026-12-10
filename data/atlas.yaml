@@ -20968,18 +20968,15 @@ errata:
         $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's.
     added: '2026-12-06'
   - id: asok_fasel_2017_corollary_6_range
-    kind: unclear
-    title: 'Asok–Fasel, Corollary 6: the stable KO-degree map onto $\GWsh^{-j}_{1-j}$ for $j\leq3$, or for $j\geq-3$?'
+    kind: misprint
+    title: 'Asok–Fasel, Corollary 6: "$j\leq3$" for $j\geq-3$'
     statement: >-
       Corollary 6 of Asok–Fasel's paper on the KO-degree map prints the epimorphisms
-      $\pi^{s\mathbb{A}^1}_{1,j}(\mathbb{S}^0_k)\to\GWsh^{-j}_{1-j}$ for "$j\leq3$". The theorem it is derived from, and the
-      definition printed just before it, point to the opposite sign: the stable group is the colimit over $n$ of
-      $\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})\cong\pi_{n,n+j}(\mathbb{A}^n\smallsetminus0)$, and Theorem 5 makes
-      $\Psi_{n,n,i}$ onto for $i\geq n-3$, which for $i=n+j$ is $j\geq-3$. Remark 4.4.6 expects the unstable map not to be
-      onto for $i\leq n-4$, that is $j\leq-4$. So the printed range is probably a slip for $j\geq-3$, but the atlas cannot
-      rule out that a convention of the paper's (the sign of the contraction index) makes "$j\leq3$" right. In the atlas's
-      indexing the cells are $\pi_{1+j,j}(\mathbb{1})$. The question for an expert: for which $j$ do the epimorphisms hold,
-      $j\geq-3$ (all of them for $j\geq4$ too) or $j\leq3$?
+      $\pi^{s\mathbb{A}^1}_{1,j}(\mathbb{S}^0_k)\to\GWsh^{-j}_{1-j}$ for "$j\leq3$"; the range is $j\geq-3$. The theorem
+      it is derived from and the definition printed just before it give that sign: the stable group is the colimit over
+      $n$ of $\pi_{n+1,n+j}((\mathbb{P}^1)^{\wedge n})\cong\pi_{n,n+j}(\mathbb{A}^n\smallsetminus0)$, and Theorem 5 makes
+      $\Psi_{n,n,i}$ onto for $i\geq n-3$, which for $i=n+j$ is $j\geq-3$; Remark 4.4.6 expects the unstable map not to be
+      onto for $i\leq n-4$, that is $j\leq-4$. In the atlas's indexing the cells are $\pi_{1+j,j}(\mathbb{1})$.
     sources:
       - ref: AsokFasel2017KOdegree
         locator: Corollary 6 (v2, p. 4)
@@ -21019,6 +21016,7 @@ errata:
         Corollary 6, Theorem 5 and the display between them (p. 4) and Remark 4.4.6 (p. 34) of arXiv 1403.4588v2 read on
         the rendered pages on 2026-12-07. The translation $i=n+j$ and the conclusion that the derivation gives $j\geq-3$
         are the atlas's. On 2026-12-10 Fasel's e-mail read (first point): the range is $j\geq-3$, a typo in Corollary 6.
+        Recorded as `unclear` ("Didn't understand") from 2026-12-07; a misprint since 2026-12-10.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_range
     kind: unclear
@@ -21376,18 +21374,15 @@ errata:
         Pontrjagin 1950 note named in its footnote 1 was not read.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_1_isomorphism_clause
-    kind: unclear
-    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.1: which map is "an isomorphism if $j\geq d-3$"?'
+    kind: misprint
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.1: "an isomorphism if $j\geq d-3$" for $j\geq d+3$'
     statement: >-
       Theorem 7.2.1 (characteristic $0$, $d\geq4$) states "a short exact sequence of the form"
       $0\to\KM_{d+2-j}/24\to\pi_{d+j,j}(S^{2d-1,d})\to\GWsh^{d-j}_{d+1-j}$, with no zero on the right, and adds "which is
       an isomorphism if $j\geq d-3$". Neither displayed map can be an isomorphism there: the left one leaves the quotient
-      $\GWsh$, the right one has the kernel $\KM/24$. Possible readings: (a) the right map is onto for $j\geq d-3$, so the
-      sequence is short exact in that range; Theorem 7.2.2(3) of the same paper says this of its own right map, and its
-      proof rests on 7.2.1. (b) "isomorphism" refers to a map not displayed, for instance an identification of the right
-      term with the corresponding term of Röndigs–Spitzweck–Østvær's Theorem 5.5, which the proof combines with Theorem
-      6.2.1; that theorem was not read here. The question for an expert: which map is meant, and does the sequence end in
-      $0$ only for $j\geq d-3$?
+      $\GWsh$, the right one has the kernel $\KM/24$. What holds: the right map is onto for $j\geq d-3$, so the sequence
+      is short exact there (as Theorem 7.2.2(3) of the same paper says of its own right map), and it is an isomorphism
+      for $j\geq d+3$, where $\KM_{d+2-j}=0$; the printed bound is probably a typo for $j\geq d+3$.
     sources:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.1 and its proof (v3, p. 70)
@@ -21426,20 +21421,21 @@ errata:
         neither displayed map can be an isomorphism, and the readings, are the atlas's. On 2026-12-07 Röndigs–Spitzweck–Østvær's
         Theorem 5.5 was read (arXiv 1604.00365v2, p. 57): its right term is $\pi_{n+1,n}f_0\mathbf{KQ}$, onto for
         $n\geq-4$, i.e. $j\geq d-4$ in this indexing; it does not name $\GWsh$, so it does not settle which map is meant.
-        On 2026-12-10 Fasel's e-mail read (second point): reading (a), and the isomorphism for $j\geq d+3$.
+        On 2026-12-10 Fasel's e-mail read (second point): reading (a), and the isomorphism for $j\geq d+3$. Recorded as
+        `unclear` ("Didn't understand") from 2026-12-07, with the readings (a) the right map onto for $j\geq d-3$ and
+        (b) an isomorphism of a map not displayed; a misprint since 2026-12-10.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_3_small_d
-    kind: unclear
-    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(3) for $d=2,3$: the proof cites Theorem 7.2.1, which needs $d\geq4$'
+    kind: error
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(3) is stated for $d\geq2$ but does not hold in that form for $d=2,3$'
     statement: >-
       Theorem 7.2.2(3) states, in characteristic $0$ and "for any $d\geq2$", an exact sequence
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$ whose right map is onto for $r\geq d-3$. The
       proof derives it from point (1) of the same theorem together with Theorem 7.2.1. But Theorem 7.2.1 is stated for
-      $d\geq4$ only, and point (1), read as printed, fails for $d\leq3$ (erratum `abh_2023_thm_7_2_2_range`). So for
-      $d=2$ and $d=3$ the printed proof does not reach the statement. For $d=3$, $r=0$ the atlas's value agrees with
-      Asok–Wickelgren–Williams after one more simplicial suspension (`aww_first_stem_s_j_3`); for $d=2$ the cells of
-      `abh_first_stem_s3` and `abh_first_stem_suspended` rest on (3) alone. The question for an expert: does (3) hold
-      for $d=2$ and $d=3$, and by which argument?
+      $d\geq4$ only, and point (1), read as printed, fails for $d\leq3$ (erratum `abh_2023_thm_7_2_2_range`), so for
+      $d=2$ and $d=3$ the printed proof does not reach the statement; and for $d=2,3$ the sequence is not of that form,
+      the left-hand term being more complicated. For $d=3$, $r=0$ the form does hold on $S^{6,3}$ by Asok–Fasel–Williams
+      (`afw_pi_4_0_of_s_6_3`).
     sources:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(3) (v3, p. 70)
@@ -21505,7 +21501,8 @@ errata:
         printed proof does not cover $d=2,3$ is the atlas's reading; the agreement at $d=3$, $r=0$ is the cross-check
         logged for `abh_first_stem_suspended`. On 2026-12-10 Fasel's e-mail read (third point), and Theorem 3 of each
         paper he names on the rendered pages (arXiv 1204.0770v5, p. 2; arXiv 1209.5631v4, p. 3). That his cases are the
-        spheres $\mathbb{A}^d\smallsetminus0$ is the atlas's reading of the two theorems.
+        spheres $\mathbb{A}^d\smallsetminus0$ is the atlas's reading of the two theorems. Recorded as `unclear` ("Didn't
+        understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_2_even_d
     kind: unclear
