@@ -11,32 +11,32 @@ namespace AtlasOfSpheres.C2Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: c2_sign_suspended_self_maps  sha256:0962a5b0aa418789
+-- ATLAS-STUB-BEGIN: c2_sign_suspended_self_maps  sha256:e927ce9766593a12
 /-- Atlas family `c2_sign_suspended_self_maps`: Self-maps of $S^{n+\sigma}$.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_sign_suspended_self_maps/ -/
-theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) :
-    Nonempty (C2Pi p.toNat 1 p.toNat 1 ≃+ ℤ × ℤ) := by
+theorem c2_sign_suspended_self_maps (p : ℤ) (h : p ≥ 4) [NeZero (p.toNat - 1)] :
+    Nonempty (Additive (C2Pi p.toNat 1 p.toNat 1) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_sign_suspended_self_maps
 
--- ATLAS-STUB-BEGIN: c2_trivial_target_two_sign_row  sha256:d0f17a93386a9bbb
+-- ATLAS-STUB-BEGIN: c2_trivial_target_two_sign_row  sha256:a260ad04e7561397
 /-- Atlas family `c2_trivial_target_two_sign_row`: Maps from $S^{n+2\sigma}$ into a sphere with trivial action.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: pi_@{a}(S^@{p}). See https://spheres.konradvoelkel.com/c2-unstable/f/c2_trivial_target_two_sign_row/ -/
-theorem c2_trivial_target_two_sign_row (p a : ℤ) (h : p ≥ 1 ∧ a ≥ 3) (h1 : 0 ≤ p) (h2 : 0 ≤ a) [NeZero a.toNat] :
-    Nonempty (C2Pi p.toNat 0 a.toNat 2 ≃+ Additive (SpherePi p.toNat a.toNat)) := by
+theorem c2_trivial_target_two_sign_row (p a : ℤ) (h : p ≥ 1 ∧ a ≥ 3) (h1 : 0 ≤ a) (h2 : 0 ≤ p) [NeZero (a.toNat - 2)] [NeZero a.toNat] :
+    Nonempty (Additive (C2Pi p.toNat 0 a.toNat 2) ≃+ Additive (SpherePi p.toNat a.toNat)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_trivial_target_two_sign_row
 
--- ATLAS-STUB-BEGIN: c2_equivariant_degree  sha256:e0136634b2825cb6
+-- ATLAS-STUB-BEGIN: c2_equivariant_degree  sha256:4ece567e95ae5d7f
 /-- Atlas family `c2_equivariant_degree`: The equivariant degree of self-maps of $S^{n+q\sigma}$.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: Z + Z. See https://spheres.konradvoelkel.com/c2-unstable/f/c2_equivariant_degree/ -/
-theorem c2_equivariant_degree (p q : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2) (h1 : 0 ≤ p) (h2 : 0 ≤ q) :
-    Nonempty (C2Pi p.toNat q.toNat p.toNat q.toNat ≃+ ℤ × ℤ) := by
+theorem c2_equivariant_degree (p q : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2) (h1 : 0 ≤ p) (h2 : 0 ≤ q) [NeZero (p.toNat - q.toNat)] :
+    Nonempty (Additive (C2Pi p.toNat q.toNat p.toNat q.toNat) ≃+ ℤ × ℤ) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_equivariant_degree

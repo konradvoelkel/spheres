@@ -15,6 +15,7 @@ import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
+import AtlasOfSpheres.Equivariant
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -179,13 +180,8 @@ noncomputable instance (k : Type u) [CommRing k] : AddCommGroup (GWtilde k) := G
 /-! `Sphere`, `SpherePi`, `StableStem` and the stabilization `stabClassical` are real definitions,
 in `AtlasOfSpheres/TauCeti.lean` (mathlib and TauCeti). -/
 
-/-- Placeholder: the `C₂`-equivariant unstable group `π^{C₂}_{a,b}(S^{p,q})`. -/
-axiom C2Pi (p q a b : ℕ) : Type
-
-/-- Placeholder: its group structure. -/
-axiom C2Pi.group (p q a b : ℕ) : AddCommGroup (C2Pi p q a b)
-
-noncomputable instance (p q a b : ℕ) : AddCommGroup (C2Pi p q a b) := C2Pi.group p q a b
+/-! The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map `c2FixedPoints` are
+real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti). -/
 
 /-- Placeholder: the `C₂`-equivariant stable stem `π^{C₂}_{s,w}`. -/
 axiom C2StablePi (s w : ℤ) : Type
@@ -205,6 +201,11 @@ noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := Etale
 
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
+
+/-- Placeholder: the map that the atlas map `name` induces between two cells, as a function, for a
+source that need not be a group: an unstable `C₂` cell `π^{C₂}_{a,b}(S^{p,q})` with `a = b`, which is only a
+pointed set (`C2Pi`). -/
+axiom AtlasFun.{v, w} (name : String) (A : Type v) (B : Type w) : A → B
 
 /-! ## Groups that values denote -/
 

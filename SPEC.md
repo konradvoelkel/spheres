@@ -513,6 +513,22 @@ stabilization between them (`stabClassical`, the map of `stab_classical`; the ot
 the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
+The unstable C₂ atlas followed on 2026-12-10, in the hand-written `AtlasOfSpheres/Equivariant.lean`. For
+any group `G`, the based `G`-maps `Y → X` form a subspace of `C(Y, X)` (`BasedEquivariantMaps`, the fixed
+points of the based mapping space), and `EquivariantHomotopyGroup` is mathlib's `HomotopyGroup` of it: by
+the exponential law the `G`-homotopy classes of based `G`-maps `S^N ∧ Y → X`. `C₂` is `ℤˣ`; the
+representation sphere `S^{m+nσ}` is the unit sphere of `ℝ^{nσ} ⊕ ℝ^{m+1}` (`RepSphere m n`) with `-1`
+acting on the sign coordinates and the base point the last basis vector, so its fixed points are
+TauCeti's `Sᵐ` and its underlying space is TauCeti's `Sⁿ⁺ᵐ`, base points matching (homeomorphisms in the
+file). Then `C2Pi p q a b = π_{a-b}(Map_*(S^{bσ}, S^{(p-q)+qσ})^{C₂}) = π^{C₂}_{a,b}(S^{p,q})`, a group
+for `a - b ≥ 1` and only a pointed set for `a = b`; the fixed-point map `c2FixedPoints` (the map of
+`fixed_points_c2_unstable`) evaluates at the south pole of `S^{bσ}`, whose fixed points are
+`S⁰ = {pt, southPole}`, and reads the result in `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a
+homomorphism (`c2FixedPointsHom`). Not yet formalized: the exponential law and
+`S^N ∧ S^{bσ} ≅ S^{N+bσ}` that identify `C2Pi` with homotopy classes of maps of representation spheres,
+the underlying map, and equivariant suspension; `stab_c2` stays a placeholder (`AtlasFun`) until the
+stable groups are defined.
+
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
 - **File mapping**: `lean/AtlasOfSpheres/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
@@ -2022,9 +2038,13 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   none: they become the cell of their atlas (`pi^s_3` is `StableStem 3`).
 - Rules are quantified over the kind's indices as ℤ, with the kind's cell conditions and the
   `where` condition (coordinates such as `m` substituted) as hypotheses; over the classical
-  unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Map rules
+  unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Over the unstable C₂
+  atlas a value is stated for `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, the value 0 as
+  `Subsingleton (C2Pi p q a b)`, which needs no group and holds for `a = b` too. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
-  a placeholder homomorphism; the map's index transform (always affine) is read off `kinds.py`.
+  a placeholder homomorphism; a map out of an unstable C₂ cell is a function (`c2FixedPoints`, or the
+  placeholder `AtlasFun` for `stab_c2`), stated only as bijective, injective or surjective. The map's index
+  transform (always affine) is read off `kinds.py`.
 - A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = AtlasMap … x` with
   `(ℓ : ℕ) [Fact ℓ.Prime]` bound from the target base `l_adic`; over the classical atlas it takes
   `[Nontrivial (Fin i.toNat)]` so that mathlib's `HomotopyGroup.commGroup` applies ($\pi_0$, $\pi_1$ excluded).

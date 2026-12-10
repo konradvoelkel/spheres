@@ -325,3 +325,49 @@ def test_map_rule_docs_and_binders_read_well() -> None:
     assert b.doc.startswith(
         "/-- Atlas map rule `bousfield_kan_completion`: $\\ell$-completion"
     )
+
+
+def test_c2_unstable_cells_are_real_groups_for_a_minus_b_at_least_one() -> None:
+    # π^{C₂}_{a,b}(S^{p,q}) = π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂}) (Equivariant.lean)
+    c = ctx(None)
+    g, comm = L.cell(
+        "c2_unstable", "sections", {"p": 4, "q": 1}, {"a": 3, "b": 1}, c
+    )
+    assert (g, comm) == ("Additive (C2Pi 4 1 3 1)", True)
+    assert not c.insts
+    g, comm = L.cell(
+        "c2_unstable", "sections", {"p": 4, "q": 1}, {"a": 3, "b": 2}, c
+    )
+    assert not comm  # π_1 of the mapping space
+    with pytest.raises(L.Unexpressible):  # a = b: a pointed set
+        L.cell("c2_unstable", "sections", {"p": 2, "q": 1}, {"a": 1, "b": 1}, c)
+    c = ctx(None)
+    g, _ = L.cell(
+        "c2_unstable",
+        "sections",
+        {"p": L.Z("p"), "q": 1},
+        {"a": L.Z("p"), "b": 1},
+        c,
+    )
+    assert g == "Additive (C2Pi p.toNat 1 p.toNat 1)"
+    assert c.insts == ["[NeZero (p.toNat - 1)]"]
+
+
+def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
+    blocks, _ = L.blocks(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    v = by["c2_unstable_vanishing"]
+    assert v.statement == "Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat)"
+    assert "NeZero" not in v.binders  # holds for a = b too
+    f = by["c2_fixed_points_below_underlying"]
+    assert f.statement == (
+        "Function.Bijective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat)"
+    )
+    assert "NeZero" not in f.binders
+    s = by["c2_freudenthal_iso"]
+    assert s.statement.startswith(
+        'Function.Bijective (AtlasFun "stab_c2" (C2Pi '
+    )
+    assert all(
+        "AtlasMap" not in b.statement for b in blocks if "C2Pi" in b.statement
+    )

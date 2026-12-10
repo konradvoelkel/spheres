@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-10 — The unstable C₂ groups are real definitions in Lean
+
+- `lean/AtlasOfSpheres/Equivariant.lean` (hand-written, mathlib and TauCeti only) replaces the placeholders `C2Pi` and
+  `C2Pi.group`. For any group G: the based G-maps as a subspace of the mapping space and its homotopy group
+  (`EquivariantHomotopyGroup`, the G-homotopy classes of based G-maps Sᴺ ∧ Y → X). For C₂ = ℤˣ: the representation
+  sphere S^{m+nσ} as a unit sphere with the sign action, its fixed points and underlying space identified with
+  TauCeti's spheres, `C2Pi p q a b = π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})`, and the fixed-point map `c2FixedPoints`
+  (a homomorphism for a − b ≥ 1).
+- The generator states unstable C₂ values on `Additive (C2Pi …)` with `[NeZero (a - b)]`, the value 0 as `Subsingleton`
+  (true for a = b too), and the fixed-point map rules with the real `c2FixedPoints`, no longer excluding a = b. 9 of 11
+  C₂-unstable statements are free of placeholders; the Freudenthal rules wait for the stable groups (`AtlasFun`).
+
 ## 2026-12-10 — Every classical item has a Lean statement
 
 - `adamsM k` in `Core.lean`, Adams' m(2s) for the stem k = 4s − 1 as the denominator of mathlib's `bernoulli (2s) / 4s`,

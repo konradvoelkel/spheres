@@ -121,52 +121,52 @@ theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 
   sorry
 -- ATLAS-STUB-END: rso_betti_second_stem
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_trivial_source  sha256:5a79d98e656ba8ce
+-- ATLAS-STUB-BEGIN: c2_fixed_points_trivial_source  sha256:e45b49989aa50ab8
 /-- Atlas map rule `c2_fixed_points_trivial_source`: Maps out of a trivial sphere land in the fixed points.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
-theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Bijective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Bijective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_trivial_source
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:252cd8f95f35b716
+-- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:cd7173c6eca8f1f7
 /-- Atlas map rule `c2_freudenthal_edge`: Equivariant Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_edge (p q a b : ℤ) (h : a ≤ (2 * p) - 1 ∧ a - b ≤ (2 * (p - q)) - 1 ∧ a - b ≤ p - 1 ∧ (¬(a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Surjective (AtlasMap "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+    Function.Surjective (AtlasFun "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_edge
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:6358d4f534c8e3a7
+-- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:d9ef087d33033cfa
 /-- Atlas map rule `c2_freudenthal_iso`: Equivariant Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Bijective (AtlasMap "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+    Function.Bijective (AtlasFun "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_iso
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_below_underlying  sha256:41f3a3b60fe7aabd
+-- ATLAS-STUB-BEGIN: c2_fixed_points_below_underlying  sha256:2d37f6688d95e702
 /-- Atlas map rule `c2_fixed_points_below_underlying`: Fixed points detect everything below the underlying dimension.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
-theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Bijective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Bijective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_below_underlying
 
--- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:e8c434a1dac39970
+-- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:40d512ae7f4aebd3
 /-- Atlas map rule `c2_fixed_points_underlying_edge`: Fixed points at the underlying dimension.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
-theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Surjective (AtlasMap "fixed_points_c2_unstable" (C2Pi p.toNat q.toNat a.toNat b.toNat) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
+    Function.Surjective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_underlying_edge

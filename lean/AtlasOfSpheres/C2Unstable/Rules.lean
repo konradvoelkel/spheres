@@ -11,32 +11,32 @@ namespace AtlasOfSpheres.C2Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: c2_unstable_vanishing  sha256:2a62fd4292542184
+-- ATLAS-STUB-BEGIN: c2_unstable_vanishing  sha256:de858604afea152e
 /-- Atlas vanishing rule `c2_unstable_vanishing`: Connectivity of $C_2$-representation spheres.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_unstable_vanishing/ -/
 theorem c2_unstable_vanishing (p q a b : ℤ) (h : (a - p) - (b - q) < 0 ∧ a - p < 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Nonempty (C2Pi p.toNat q.toNat a.toNat b.toNat ≃+ Unit) := by
+    Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_unstable_vanishing
 
--- ATLAS-STUB-BEGIN: c2_unstable_sign_target_vanishing  sha256:5a0ee41adbb0a664
+-- ATLAS-STUB-BEGIN: c2_unstable_sign_target_vanishing  sha256:b34c84cfc537a70e
 /-- Atlas vanishing rule `c2_unstable_sign_target_vanishing`: Maps into $S^{q\sigma}$ seen by the fixed points $S^0$.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_unstable_sign_target_vanishing/ -/
 theorem c2_unstable_sign_target_vanishing (p q a b : ℤ) (h : p = q ∧ a - b ≥ 1 ∧ (b = 0 ∨ a ≤ p - 1)) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Nonempty (C2Pi p.toNat q.toNat a.toNat b.toNat ≃+ Unit) := by
+    Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_unstable_sign_target_vanishing
 
--- ATLAS-STUB-BEGIN: c2_trivial_target_sign_row  sha256:a65d065e494c5c40
+-- ATLAS-STUB-BEGIN: c2_trivial_target_sign_row  sha256:8ba2e8b3f45ae13d
 /-- Atlas vanishing rule `c2_trivial_target_sign_row`: Maps from $S^{n+\sigma}$ into a sphere with trivial action.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_trivial_target_sign_row/ -/
 theorem c2_trivial_target_sign_row (p q a b : ℤ) (h : q = 0 ∧ b = 1 ∧ a ≥ 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Nonempty (C2Pi p.toNat q.toNat a.toNat b.toNat ≃+ Unit) := by
+    Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_trivial_target_sign_row

@@ -29,8 +29,10 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     )  # a universe list .{u, v} is not part of the name
     assert [p.name for p in PHS] == axioms
     assert (
-        "C2Pi" in axioms
-    )  # digits kept (the audit's old pattern cut it to `C`)
+        "C2StablePi" in axioms
+    )  # digits kept (the audit's old pattern cut `C2Pi` to `C`)
+    # the unstable C₂ groups are real definitions since 2026-12-10 (Equivariant.lean)
+    assert "C2Pi" not in axioms
     assert all(p.doc and not p.doc.startswith("Placeholder") for p in PHS)
     assert {p.section for p in PHS} >= {"Motivic"}
 
@@ -177,11 +179,12 @@ def test_placeholders_are_ranked_with_their_items() -> None:
         sum(by["C2StablePi"]["items"].values())
         == by["C2StablePi"]["statements"]
     )
-    # the C2-unstable atlas has sourced values now (Błaszczyk–Marzantowicz–Singh, Yavuz): counted like the others
-    assert by["C2Pi"]["statements"] == sum(
-        1 for s in REP["statements"] if "C2Pi" in s["needs"]
-    )
-    assert by["C2Pi"]["statements"] > 0
+    # the unstable C₂ groups are real definitions (Equivariant.lean): only `stab_c2` still needs a
+    # placeholder, the function `AtlasFun` into `C2StablePi`
+    assert "C2Pi" not in by
+    assert by["AtlasFun"]["statements"] == 2
+    c2 = [s for s in REP["statements"] if s.get("atlas") == "c2_unstable"]
+    assert c2 and all(not s["needs"] for s in c2)
 
 
 def test_toolchain_is_read_from_the_pins() -> None:

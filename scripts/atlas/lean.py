@@ -17,8 +17,12 @@ bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a sur
 sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
 `Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
-stable stems (`StableStem`), the others their placeholders. The map `stab_classical` is the real
-stabilization `stabClassical`; the other maps are the placeholder `AtlasMap`.
+stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)`
+with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the
+others their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
+`fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`; a map out of an unstable C₂ cell is a
+function (`AtlasFun`, a placeholder, for `stab_c2`), stated only as bijective, injective or surjective; the
+other maps are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -226,6 +230,9 @@ class Ctx:
     ell: str | None = None
     # the item's localization: ("completion", p) or ("rationalization", 0); values are read in it (`localize`)
     loc: tuple[str, int] | None = None
+    # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
+    # again when the value is 0 and the statement is `Subsingleton` (`iso`)
+    c2_inst: str | None = None
 
     def hyp(self, h: str) -> None:
         stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
@@ -434,16 +441,36 @@ def cell(
     if kind == "classical_stable":
         return f"StableStem {zexpr(s['k'])}", True
     if kind == "c2_unstable":
-        return (
-            f"C2Pi {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)} "
-            f"{nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}",
-            True,
-        )
+        # π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂}) (`Equivariant.lean`): a group for a - b ≥ 1, abelian for
+        # a - b ≥ 2, a pointed set for a = b
+        a, b = s["a"], s["b"]
+        if isinstance(a, int) and isinstance(b, int):
+            if a - b < 1:
+                raise Unexpressible(
+                    "π^{C₂}_{a,a} is only a pointed set, not a group", "index"
+                )
+            return f"Additive ({c2_set(t, s, ctx)})", a - b >= 2
+        inst = f"[NeZero ({nexpr(a, ctx)} - {nexpr(b, ctx)})]"
+        ctx.inst(inst)
+        ctx.c2_inst = inst
+        return f"Additive ({c2_set(t, s, ctx)})", False
     if kind == "c2_stable":
         return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
     if kind == "etale":
         return f"EtalePi ℓ {nexpr(t['n'], ctx)} {nexpr(s['i'], ctx)}", True
     raise Unexpressible(f"unknown kind {kind}", "other")
+
+
+def c2_set(t: Mapping[str, Ix], s: Mapping[str, Ix], ctx: Ctx) -> str:
+    """The unstable C₂ cell `π^{C₂}_{a,b}(S^{p,q})` as a type (`C2Pi`, `Equivariant.lean`), without its
+    group structure: a vanishing statement and a map's function need none, and hold for a = b too."""
+    return (
+        f"C2Pi {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)} "
+        f"{nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}"
+    )
+
+
+C2_GROUP = re.compile(r"Additive \((C2Pi .+)\)")
 
 
 # ---- values --------------------------------------------------------------------------------
@@ -732,6 +759,12 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
     t = value.term
     if t is None:
         raise Unexpressible("the value is free text (W067)", "free_text")
+    c2 = C2_GROUP.fullmatch(lhs)
+    if c2 and isinstance(t, T.Zero) and not ctx.exts:
+        # an unstable C₂ cell is 0: one point, for a = b too, so without the group structure
+        if ctx.c2_inst in ctx.insts:
+            ctx.insts.remove(ctx.c2_inst)
+        return f"Subsingleton ({c2[1]})"
     if isinstance(t, T.Unknown) and level != "sheaf":
         return bounds_statement(lhs, value, ctx)
     if level == "sheaf":
@@ -1241,6 +1274,9 @@ def affine(
     return tt, ss
 
 
+# the properties of a map that need no group structure on its source
+C2_PROPERTIES = frozenset({"iso", "injective", "surjective"})
+
 PROPERTY = {
     "iso": "Function.Bijective ({f})",
     "injective": "Function.Injective ({f})",
@@ -1257,8 +1293,11 @@ PROPERTY = {
 }
 
 
-# the atlases whose cells are real definitions (AtlasOfSpheres/TauCeti.lean); the others' are placeholders
+# the atlases whose cells are finitely generated real definitions (AtlasOfSpheres/TauCeti.lean), so that a
+# completed or rationalized item can be stated as `G ⊗ ℤ_p`
 REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
+# the atlases whose cells are real definitions at all: those and the unstable C₂ groups (Equivariant.lean)
+REAL_CELLS = REAL_KINDS | {"c2_unstable"}
 
 
 def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
@@ -1268,7 +1307,7 @@ def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
     one)."""
     m = dom.maps[mr.map]
     fk, tk = dom.atlases[m.from_].kind, dom.atlases[m.to].kind
-    return m.to if fk in REAL_KINDS and tk not in REAL_KINDS else m.from_
+    return m.to if fk in REAL_CELLS and tk not in REAL_CELLS else m.from_
 
 
 def map_rule_block(
@@ -1297,7 +1336,15 @@ def map_rule_block(
     hyps: list[str] = []
     t = {n: Z(n) for n in FK.target}
     s = {n: Z(n) for n in FK.source}
-    a, comm = cell(fk, "sections", t, s, ctx)
+    if fk == "c2_unstable":
+        # a map out of an unstable C₂ cell is a function: the cell is a group only for a - b ≥ 1
+        if mr.property not in C2_PROPERTIES:
+            raise Unexpressible(
+                f"property {mr.property} of a map out of a pointed set", "map"
+            )
+        a, comm = c2_set(t, s, ctx), False
+    else:
+        a, comm = cell(fk, "sections", t, s, ctx)
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
     tt, ss = affine(m.kind, fk, tk)
@@ -1335,8 +1382,16 @@ def map_rule_block(
             for n, x in d.items()
         }
 
-    b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
-    f = map_term(m.id, a, b)
+    if m.id == "fixed_points_c2_unstable":
+        # the real map (Equivariant.lean); its target `π_{a-b}(S^{p-q})` is part of its type
+        b, f = "", "c2FixedPoints " + a.removeprefix("C2Pi ")
+    else:
+        b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
+        f = (
+            f'AtlasFun "{m.id}" ({a}) ({b})'
+            if fk == "c2_unstable"
+            else map_term(m.id, a, b)
+        )
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     doc = _doc(
