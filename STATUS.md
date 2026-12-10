@@ -59,7 +59,7 @@ Verification levels (`verification.level`, docs/VERIFICATION.md):
 
 ## What is live
 
-The site at `spheres.konradvoelkel.com` is staging (`noindex`), with the write path on since 2026-12-06 (server TODO
+The site at `spheres.konradvoelkel.com` is public and indexed since 2026-12-07, with the write path on since 2026-12-06 (server TODO
 B57): `/api`, the contribution form, `/submissions/` and `/mod` (behind a login) answer. The publisher on the server
 builds the site from `origin/main` and owns the docroot; `site/deploy.sh` asks it to rebuild. The service code on the
 server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
