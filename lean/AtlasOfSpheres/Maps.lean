@@ -61,12 +61,12 @@ theorem afw_real_a3_minus_0 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a - b = 3 �
   sorry
 -- ATLAS-STUB-END: afw_real_a3_minus_0
 
--- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:6a1af525d6357fe7
+-- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:e8879ed6868073ab
 /-- Atlas map rule `afw_real_mw_line`: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a - b = q - 1 ∧ b ≥ 1 ∧ b ≤ q) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+    Function.Surjective (AtlasMap "real_unstable" ((UnstablePiGrp ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_real_mw_line
@@ -180,16 +180,6 @@ theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : �
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_edge
-
--- ATLAS-STUB-BEGIN: abh_p1_freudenthal_iso  sha256:acb0f8d9892fe08b
-/-- Atlas map rule `abh_p1_freudenthal_iso`: $\mathbb{P}^1$-Freudenthal suspension, stable range.
-Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
-Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
-theorem abh_p1_freudenthal_iso (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ (a - p) - (b - q) ≤ (p - q) - 2 ∧ (a - p) - (b - q) ≤ q - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Bijective (AtlasMap "stab_motivic" ((UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat).sections) ((StablePi k (-p + a) (-q + b)).sections)) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: abh_p1_freudenthal_iso
 
 -- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:b61be8070be5f84f
 /-- Atlas map rule `bousfield_kan_completion`: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy.

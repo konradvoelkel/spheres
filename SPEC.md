@@ -497,7 +497,7 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
 **opaque placeholders** in `AtlasOfSpheres/Core.lean` (`MotSphere k p q`,
-`UnstablePi k a b X`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
+`UnstablePi k X a b`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
 - a **typed statement registry** that stays in sync with the YAML;
@@ -589,6 +589,17 @@ Nisnevich-local and `𝔸¹`-weak equivalences, the homotopy category and the ho
 `UnstablePi`; `StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders too, so no motivic statement is
 placeholder-free yet.
 
+The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
+`UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
+`AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point
+is forgotten). Each takes its degree condition as an argument that `omega` proves from the statement's hypotheses, so a
+statement at the wrong level does not elaborate. The generator picks the level from the least degree the item allows
+(exact for a cell; for a family, rule or map rule the least over the integer points of a sample box that satisfy its
+hypotheses) and compares the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`,
+`AbSheaf.toSet`, real definitions in `SmoothNisnevich.lean`). An extension below the abelian level, and a map out of a
+cell that may be a sheaf of sets, have no statement (the map rule `abh_p1_freudenthal_iso`, whose range reaches
+`a = b`).
+
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
 - **File mapping**: `lean/AtlasOfSpheres/Unstable/S_<p>_<q>.lean` for motivic unstable entries; since
@@ -600,7 +611,7 @@ placeholder-free yet.
   /-- Atlas ID `pi_3_2_of_s_2_1` · status proved · base perfect field, char ≠ 2
       Value GW · mathlib targets: grothendieck_witt_ring, a1_homotopy_sheaf -/
   theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
-      Nonempty (UnstablePi k 3 2 (MotSphere k 2 1) ≃+ GW k) := by
+      GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 3 2) (AbSheaf.toGrp (GW k)) := by
   -- ATLAS-PROOF (human-owned below this line)
     sorry
   -- ATLAS-STUB-END: pi_3_2_of_s_2_1

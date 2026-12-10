@@ -112,6 +112,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves. Next sheaves on it: `KM`, `GW`, `WittSheaf` (TauCeti has their values over fields; unramified sheaves
   need residue maps), then `KMW`.
+- [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
+  reaches a = b, a sheaf of sets. Either a statement on its group part (`b + 1 ≤ a`) or a function on sets.
 - [ ] Lean, motivic homotopy theory (`MotivicSpace.lean`, SPEC §5.1): `UnstablePi` needs the Nisnevich-local weak
   equivalences (the crux: sheafified homotopy groups, henselian stalks, or descent along distinguished squares), then
   Morel–Voevodsky's `𝔸¹`-local objects and `𝔸¹`-weak equivalences, the homotopy category (mathlib's localization; the

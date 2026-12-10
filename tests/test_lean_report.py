@@ -50,7 +50,8 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     [
         (
             "a2_minus_0_line",
-            "KMW UnstablePi",
+            # π_{1+b,b} has degree 1: a sheaf of groups (Core.lean)
+            "KMW UnstablePiGrp",
         ),
         (
             "abh_first_stem_s3",

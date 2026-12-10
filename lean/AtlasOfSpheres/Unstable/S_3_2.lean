@@ -11,13 +11,13 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:c98cd8104d0e894f
+-- ATLAS-STUB-BEGIN: pi_3_2_of_s_3_2_sections  sha256:f4d149fff7a034e9
 /-- Atlas `pi_3_2_of_s_3_2_sections`: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: GW. Missing mathlib notions: grothendieck_witt_ring, a1_homotopy_category, brouwer_degree.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_3_2_sections/ -/
 theorem pi_3_2_of_s_3_2_sections (k : Type*) [Field k] [PerfectField k] :
-    Nonempty ((UnstablePi k (MotSphere k 3 2) 3 2).sections ≃+ (GW k).sections) := by
+    Nonempty ((UnstablePiGrp k (MotSphere k 3 2) 3 2).sections ≃+ (GW k).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_3_2_sections
@@ -55,13 +55,13 @@ theorem pi_2_0_of_s_3_2 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar
   sorry
 -- ATLAS-STUB-END: pi_2_0_of_s_3_2
 
--- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:bea9f61c26dc63b1
+-- ATLAS-STUB-BEGIN: spec_z_pi_2_2_of_s_3_2  sha256:0df3b10a0b2ea346
 /-- Atlas `spec_z_pi_2_2_of_s_3_2`: Connectivity of $\mathbb{A}^2\smallsetminus0$ over $\operatorname{Spec}\mathbb{Z}$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z} (requires: none).
 Value: 0.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/spec_z_pi_2_2_of_s_3_2/ -/
 theorem spec_z_pi_2_2_of_s_3_2 :
-    AbSheaf.Iso (UnstablePi ℤ (MotSphere ℤ 3 2) 2 2) (ZeroSheaf ℤ) := by
+    SetSheaf.Iso (UnstablePiSet ℤ (MotSphere ℤ 3 2) 2 2) (AbSheaf.toSet (ZeroSheaf ℤ)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: spec_z_pi_2_2_of_s_3_2

@@ -375,3 +375,58 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
     assert all(
         "AtlasMap" not in b.statement for b in blocks if "C2Pi" in b.statement
     )
+
+
+def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:
+    # π_{a,b} is abelian for a - b ≥ 2, a sheaf of groups for a - b = 1, of sets for a = b (Core.lean)
+    def lvl(
+        a: L.Ix, b: L.Ix, facts: list[str] | None = None
+    ) -> tuple[str, bool]:
+        c = ctx()
+        c.facts = facts or []
+        return L.cell(
+            "motivic_unstable", "sheaf", {"p": 3, "q": 2}, {"a": a, "b": b}, c
+        )
+
+    assert lvl(5, 3) == ("UnstablePi k (MotSphere k 3 2) 5 3", True)
+    assert lvl(3, 2) == ("UnstablePiGrp k (MotSphere k 3 2) 3 2", False)
+    assert lvl(2, 2) == ("UnstablePiSet k (MotSphere k 3 2) 2 2", False)
+    # symbolic: the least degree over the instances that the hypotheses allow
+    assert lvl(L.Z("s + b"), L.Z("b"), ["s ≥ 2 ∧ b ≥ 0"])[0].startswith(
+        "UnstablePi "
+    )
+    assert lvl(L.Z("1 + b"), L.Z("b"), ["b ≥ 0"])[0].startswith(
+        "UnstablePiGrp "
+    )
+    assert lvl(L.Z("a"), L.Z("b"), ["(a - 3) - (b - 2) < 0 ∨ a = b", "b ≤ a"])[
+        0
+    ].startswith("UnstablePiSet ")
+
+
+def test_degree_floor() -> None:
+    assert L.degree_floor(7, 3, []) == 4
+    assert (
+        L.degree_floor(L.Z("a"), L.Z("b"), ["a - b = 3 ∧ b ≤ 4", "0 ≤ b"]) == 3
+    )
+    assert L.degree_floor(L.Z("q - 1"), L.Z("0"), ["q ≥ 2"]) == 1
+    assert (
+        L.degree_floor(L.Z("a"), L.Z("b"), ["a ≠ a"]) is None
+    )  # no instance in the box
+    assert L.degree_floor(L.Z("adamsM n"), L.Z("0"), []) is None  # not read off
+
+
+def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves() -> (
+    None
+):
+    blocks, skips = L.inventory(DOM, PLAIN)
+    by = {b.key: b for b in blocks}
+    assert by["a2_minus_0_line"].statement.startswith(
+        "GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp "
+    )
+    assert by["morel_vanishing"].statement == (
+        "SetSheaf.Iso (UnstablePiSet k (MotSphere k p.toNat q.toNat) a.toNat b.toNat)"
+        " (AbSheaf.toSet (ZeroSheaf k))"
+    )
+    # a map out of a cell that can be a sheaf of sets has no homomorphism
+    sk = {s.key: s for s in skips}
+    assert sk["abh_p1_freudenthal_iso"].category == "map"

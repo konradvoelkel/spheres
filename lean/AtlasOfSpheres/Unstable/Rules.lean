@@ -21,12 +21,12 @@ theorem hopf_iso (k : Type*) [Field k] [PerfectField k] (a b : ℤ) (h : a - b �
   sorry
 -- ATLAS-STUB-END: hopf_iso
 
--- ATLAS-STUB-BEGIN: morel_vanishing  sha256:0ea7545e34de555a
+-- ATLAS-STUB-BEGIN: morel_vanishing  sha256:cfa2ff26b98f98ad
 /-- Atlas vanishing rule `morel_vanishing`: Unstable connectivity of motivic spheres.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/r/morel_vanishing/ -/
 theorem morel_vanishing (k : Type*) [Field k] [PerfectField k] (p q a b : ℤ) (h : (a - p) - (b - q) < 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) (ZeroSheaf k) := by
+    SetSheaf.Iso (UnstablePiSet k (MotSphere k p.toNat q.toNat) a.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: morel_vanishing

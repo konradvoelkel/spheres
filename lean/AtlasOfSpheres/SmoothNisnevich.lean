@@ -270,6 +270,51 @@ def IsExtension (F G H : AbSheaf k) : Prop :=
 
 end AbSheaf
 
+/-! ### Sheaves of sets and of groups
+
+The homotopy sheaves `π_{a,b}` of a motivic space are sheaves of groups for `a ≥ b + 1` and abelian
+only for `a ≥ b + 2`; for `a = b` they are sheaves of (pointed) sets. The atlas states them at these
+levels and compares them with abelian sheaves through their underlying sheaves of groups or sets. -/
+
+/-- Nisnevich sheaves of sets on smooth `k`-schemes. -/
+abbrev SetSheaf (k : Type u) [CommRing k] : Type (u + 1) :=
+  Sheaf (smNisnevichTopology (Spec (CommRingCat.of k))) (Type u)
+
+/-- Nisnevich sheaves of groups on smooth `k`-schemes, written additively (`AddGrpCat`) though not
+necessarily commutative. -/
+abbrev GrpSheaf (k : Type u) [CommRing k] : Type (u + 1) :=
+  Sheaf (smNisnevichTopology (Spec (CommRingCat.of k))) AddGrpCat.{u}
+
+variable {k : Type u} [CommRing k]
+
+/-- Isomorphism of sheaves of sets. -/
+def SetSheaf.Iso (F G : SetSheaf k) : Prop := Nonempty (F ≅ G)
+
+/-- The sections over `Spec k`. -/
+def SetSheaf.sections (F : SetSheaf k) : Type u := F.obj.obj (Opposite.op (smBase _))
+
+/-- Isomorphism of sheaves of groups. -/
+def GrpSheaf.Iso (F G : GrpSheaf k) : Prop := Nonempty (F ≅ G)
+
+/-- The sections over `Spec k`. -/
+def GrpSheaf.sections (F : GrpSheaf k) : Type u := F.obj.obj (Opposite.op (smBase _))
+
+/-- The group structure on the sections over `Spec k`. -/
+instance GrpSheaf.sectionsGroup (F : GrpSheaf k) : AddGroup F.sections :=
+  inferInstanceAs (AddGroup (F.obj.obj (Opposite.op (smBase _))))
+
+/-- The underlying sheaf of groups of an abelian sheaf. -/
+def AbSheaf.toGrp (F : AbSheaf k) : GrpSheaf k :=
+  (sheafCompose _ (forget₂ AddCommGrpCat.{u} AddGrpCat.{u})).obj F
+
+/-- The underlying sheaf of sets of an abelian sheaf: a sheaf because the forgetful functor is
+corepresented by `ℤ`. -/
+def AbSheaf.toSet (F : AbSheaf k) : SetSheaf k where
+  obj := F.obj ⋙ forget AddCommGrpCat.{u}
+  property := (isSheaf_iff_isSheaf_of_type _ _).2 <|
+    Presieve.isSheaf_iso _ (Functor.isoWhiskerLeft F.obj AddCommGrpCat.coyonedaObjIsoForget)
+      (F.property (AddCommGrpCat.of (ULift.{u} ℤ)))
+
 /-- The constant sheaf `ℤ`. -/
 def ZSheaf (k : Type u) [CommRing k] : AbSheaf k := AbSheaf.const k ℤ
 

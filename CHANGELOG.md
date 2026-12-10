@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — Lean: π_{a,b} is stated at the level its degree gives it
+
+- `UnstablePi` (abelian, `a ≥ b + 2`) is joined by `UnstablePiGrp` (groups, `a ≥ b + 1`) and `UnstablePiSet` (sets,
+  `a ≥ b`); each checks its degree condition by `omega`. 18 statements in degree 0 or 1 that claimed an abelian sheaf
+  now compare the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`, `AbSheaf.toSet`).
+  The map rule `abh_p1_freudenthal_iso` has no statement until its sheaf-of-sets part has a rendering (SPEC §5.1).
+
 ## 2026-12-10 — Lean: motivic spaces and spheres are real definitions, over any base
 
 - `lean/AtlasOfSpheres/MotivicSpace.lean` (hand-written, no `sorry`, standard axioms only): a pointed motivic space over

@@ -15,7 +15,8 @@ a map rule that holds only after a completion or rationalization (SPEC §13.19).
 bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A;
 `nonzero`: `Nontrivial G`). At
 sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ..., real definitions on the
-Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`). Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
+Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`). Cells: the motivic atlases use the placeholders `UnstablePi` (`UnstablePiGrp` for a - b = 1, `UnstablePiSet` for
+a = b, compared with `AbSheaf.toGrp` and `AbSheaf.toSet` of the value) and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
 stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)`
 with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the
@@ -35,6 +36,7 @@ from __future__ import annotations
 
 import ast
 import hashlib
+import itertools
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -234,6 +236,9 @@ class Ctx:
     # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
     # again when the value is 0 and the statement is `Subsingleton` (`iso`)
     c2_inst: str | None = None
+    # hypotheses of the statement over its ℤ variables beyond `hyps` (a family's or a rule's `where`), read
+    # by `degree_floor` to choose the level of a motivic unstable cell
+    facts: list[str] = field(default_factory=list)
 
     def hyp(self, h: str) -> None:
         stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
@@ -403,6 +408,69 @@ def nexpr(i: Ix, ctx: Ctx) -> str:
 
 # ---- cells ---------------------------------------------------------------------------------
 
+# Lean's connectives and relations over ℤ as Python, for `degree_floor`
+_LEAN_PY = (
+    ("∧", " and "),
+    ("∨", " or "),
+    ("¬", " not "),
+    ("≤", "<="),
+    ("≥", ">="),
+    ("≠", "!="),
+)
+
+
+def _py(e: str) -> str:
+    for a, b in _LEAN_PY:
+        e = e.replace(a, b)
+    return re.sub(r"(?<![<>!=])=(?!=)", "==", e).replace("/", "//")
+
+
+def degree_floor(a: Ix, b: Ix, facts: list[str]) -> int | None:
+    """The least degree `a - b` of the cell π_{a,b} over the statement's instances, `facts` its hypotheses
+    over its ℤ variables; None when it cannot be read off. Exact for integer indices; otherwise the least
+    value at the integer points of a box of sample values that satisfy `facts`. Each such point is an
+    instance, so the result is never below the true least degree; it can be above it when that lies outside
+    the box, and then `omega` refuses the level's degree condition in Lean."""
+    if isinstance(a, int) and isinstance(b, int):
+        return a - b
+    src = [_py(f"({x})") for x in facts]
+    deg = _py(f"({zexpr(a)}) - ({zexpr(b)})")
+    try:
+        trees = [ast.parse(x, mode="eval") for x in [deg, *src]]
+    except SyntaxError:
+        return None
+    if any(isinstance(n, ast.Call) for t in trees for n in ast.walk(t)):
+        return None
+    names = sorted(
+        {n.id for t in trees for n in ast.walk(t) if isinstance(n, ast.Name)}
+    )
+    if len(names) > 5:
+        return None
+    try:
+        f = eval(  # noqa: S307 -- arithmetic and comparisons over the names only (checked above)
+            f"lambda {', '.join(names) or '_'}: ({deg}) if ({' and '.join(src) or 'True'}) else None",
+            {"__builtins__": {}},
+        )
+    except SyntaxError:
+        return None
+    box = range(-3, 13) if len(names) <= 4 else range(-2, 10)
+    found = [
+        d
+        for pt in itertools.product(box, repeat=len(names))
+        if (d := f(*pt)) is not None
+    ]
+    return min(found) if found else None
+
+
+# a motivic unstable cell below the abelian level (`cell`): `UnstablePiSet` or `UnstablePiGrp`
+MOT_SUB = re.compile(r"\(?UnstablePi(Set|Grp) ")
+
+
+def mot_sub(lhs: str) -> str | None:
+    """`Set` or `Grp` for a motivic unstable cell of sets or of groups, None otherwise."""
+    m = MOT_SUB.match(lhs)
+    return m[1] if m else None
+
 
 def need_field(ctx: Ctx, what: str) -> str:
     if ctx.fld is None:
@@ -415,12 +483,22 @@ def cell(
 ) -> tuple[str, bool]:
     """The cell's sheaf (level sheaf) or group, and whether the group is commutative."""
     if kind == "motivic_unstable":
+        # π_{a,b} is a sheaf of abelian groups for a - b ≥ 2, of groups for a - b = 1 and of (pointed) sets
+        # for a = b (`Core.lean`); the placeholder of the level checks its degree condition by `omega`
         k = need_field(ctx, "the motivic atlas")
+        deg = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
+        name, comm = (
+            ("UnstablePi", True)
+            if deg is None or deg >= 2
+            else ("UnstablePiGrp", False)
+            if deg == 1
+            else ("UnstablePiSet", False)
+        )
         sh = (
-            f"UnstablePi {k} (MotSphere {k} {nexpr(t['p'], ctx)} "
+            f"{name} {k} (MotSphere {k} {nexpr(t['p'], ctx)} "
             f"{nexpr(t['q'], ctx)}) {nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}"
         )
-        return (sh if level == "sheaf" else f"({sh}).sections"), True
+        return (sh if level == "sheaf" else f"({sh}).sections"), comm
     if kind == "motivic_stable":
         k = need_field(ctx, "the motivic atlas")
         sh = f"StablePi {k} {zexpr(s['s'])} {zexpr(s['w'])}"
@@ -516,6 +594,11 @@ def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
     g, _ = cell(
         kind, level, fill(spec.get("target")), fill(spec.get("source")), ctx
     )
+    sub = mot_sub(g)
+    if sub == "Set" or (sub and level == "sheaf"):
+        raise Unexpressible(
+            "a cell of sets or of groups inside an abelian value", "index"
+        )
     return g
 
 
@@ -766,6 +849,28 @@ def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
         if ctx.c2_inst in ctx.insts:
             ctx.insts.remove(ctx.c2_inst)
         return f"Subsingleton ({c2[1]})"
+    sub = mot_sub(lhs)
+    if sub:
+        what = "sets" if sub == "Set" else "groups"
+        if isinstance(t, T.Unknown):
+            if level == "sheaf":
+                sheaf(t, ctx)  # an open value: raises
+            if sub == "Set" and any(k != "nonzero" for k, _ in value.bounds):
+                raise Unexpressible(
+                    f"a bound by a group on a sheaf of {what}", "index"
+                )
+            return bounds_statement(lhs, value, ctx)
+        if isinstance(t, T.Ext):
+            raise Unexpressible(f"an extension of a sheaf of {what}", "index")
+        if level == "sheaf":
+            main = f"{sub}Sheaf.Iso ({lhs}) (AbSheaf.to{sub} ({sheaf(t, ctx)}))"
+        else:
+            main = f"Nonempty ({lhs} {'≃' if sub == 'Set' else '≃+'} {group(t, ctx)})"
+        if ctx.exts:
+            raise Unexpressible(
+                f"an extension inside the value of a sheaf of {what}", "index"
+            )
+        return main
     if isinstance(t, T.Unknown) and level != "sheaf":
         return bounds_statement(lhs, value, ctx)
     if level == "sheaf":
@@ -1060,6 +1165,7 @@ def family_block(
         }
 
     ctx.loc = localization(dom, f)
+    ctx.facts = [where]
     lhs, comm = cell(kind, level, idx(f.target), idx(f.source), ctx)
     lhs = localize(lhs, comm, kind, idx(f.source), ctx)
     stmt = iso(lhs, f.value, level, comm or ctx.loc is not None, ctx)
@@ -1184,14 +1290,16 @@ def rule_block(
         v = {n: n for n in names}
         ctx.env = v
         hyps = [lean_expr(r.where, v)]
+        ctx.facts = hyps
         src = {n: Z(n) for n in names}
         (t1, t2) = r.between
         c1, _ = cell(kind, level, dict(t1), src, ctx)
         c2, _ = cell(kind, level, dict(t2), src, ctx)
+        sub = mot_sub(c1)
         stmt = (
-            f"AbSheaf.Iso ({c1}) ({c2})"
+            f"{sub or 'Ab'}Sheaf.Iso ({c1}) ({c2})"
             if level == "sheaf"
-            else f"Nonempty ({c1} ≃+ {c2})"
+            else f"Nonempty ({c1} {'≃' if sub == 'Set' else '≃+'} {c2})"
         )
     if ctx.fld in names:
         raise Unexpressible(
@@ -1347,6 +1455,11 @@ def map_rule_block(
         a, comm = c2_set(t, s, ctx), False
     else:
         a, comm = cell(fk, "sections", t, s, ctx)
+        if mot_sub(a) == "Set":
+            raise Unexpressible(
+                f"the map {m.id} out of a sheaf of sets has no Lean function yet",
+                "map",
+            )
     if MAPS.get((m.kind, fk), ("", None))[0] != tk:
         raise Unexpressible("the map's kinds do not match kinds.py", "map")
     tt, ss = affine(m.kind, fk, tk)

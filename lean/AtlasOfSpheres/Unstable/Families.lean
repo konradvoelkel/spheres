@@ -11,12 +11,12 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:eb6cad675409f595
+-- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:d7b2f2515d25e36f
 /-- Atlas family `a2_minus_0_line`: The Milnor–Witt line of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-unstable/f/a2_minus_0_line/ -/
 theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 0) (h1 : 0 ≤ 1 + b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (KMW k (2 - b)) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (KMW k (2 - b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: a2_minus_0_line
@@ -81,42 +81,42 @@ theorem simplicial_sphere_contracted (k : Type*) [Field k] [PerfectField k] (s b
   sorry
 -- ATLAS-STUB-END: simplicial_sphere_contracted
 
--- ATLAS-STUB-BEGIN: simplicial_sphere_degree  sha256:6e9e5ec581ed983f
+-- ATLAS-STUB-BEGIN: simplicial_sphere_degree  sha256:157f22051367d54f
 /-- Atlas family `simplicial_sphere_degree`: Simplicial spheres.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: Z. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_sphere_degree/ -/
 theorem simplicial_sphere_degree (k : Type*) [Field k] [PerfectField k] (s : ℤ) (h : s ≥ 1) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k s.toNat 0) s.toNat 0) (ZSheaf k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k s.toNat 0) s.toNat 0) (AbSheaf.toGrp (ZSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: simplicial_sphere_degree
 
--- ATLAS-STUB-BEGIN: gm_discrete_vanishing  sha256:739e4869a4f0a5a9
+-- ATLAS-STUB-BEGIN: gm_discrete_vanishing  sha256:8164bb27a6f37ccd
 /-- Atlas family `gm_discrete_vanishing`: $\mathbb{G}_m$ is discrete.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_discrete_vanishing/ -/
 theorem gm_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (s b : ℤ) (h : s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ s + b) (h2 : 0 ≤ b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 1 1) (Int.toNat (s + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_discrete_vanishing
 
--- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:d0647832e1f2f71b
+-- ATLAS-STUB-BEGIN: gm_higher_contractions  sha256:2f985e15b21a432c
 /-- Atlas family `gm_higher_contractions`: Higher contractions of $\mathbb{G}_m$ vanish.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_higher_contractions/ -/
 theorem gm_higher_contractions (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 2) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 1 1) b.toNat b.toNat) (ZeroSheaf k) := by
+    SetSheaf.Iso (UnstablePiSet k (MotSphere k 1 1) b.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_higher_contractions
 
--- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:a62777d45c2af4a9
+-- ATLAS-STUB-BEGIN: simplicial_circle_contracted  sha256:04f5957cef5c1ae5
 /-- Atlas family `simplicial_circle_contracted`: Contractions of the circle's degree vanish.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/simplicial_circle_contracted/ -/
 theorem simplicial_circle_contracted (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 1) (h1 : 0 ≤ 1 + b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 1 0) (Int.toNat (1 + b)) b.toNat) (ZeroSheaf k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 1 0) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: simplicial_circle_contracted
@@ -171,22 +171,22 @@ theorem aww_z24_line (k : Type*) [Field k] [CharZero k] (hqc : ContainsQuadClose
   sorry
 -- ATLAS-STUB-END: aww_z24_line
 
--- ATLAS-STUB-BEGIN: gm_smash_discrete_vanishing  sha256:4208037c6021e56d
+-- ATLAS-STUB-BEGIN: gm_smash_discrete_vanishing  sha256:324af3f47fdfdac7
 /-- Atlas family `gm_smash_discrete_vanishing`: $\mathbb{G}_m^{\wedge q}$ is discrete.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_smash_discrete_vanishing/ -/
 theorem gm_smash_discrete_vanishing (k : Type*) [Field k] [PerfectField k] (q s b : ℤ) (h : q ≥ 2 ∧ s ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ q) (h2 : 0 ≤ s + b) (h3 : 0 ≤ b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k q.toNat q.toNat) (Int.toNat (s + b)) b.toNat) (ZeroSheaf k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k q.toNat q.toNat) (Int.toNat (s + b)) b.toNat) (AbSheaf.toGrp (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_smash_discrete_vanishing
 
--- ATLAS-STUB-BEGIN: gm_smash_higher_contractions  sha256:a142bc8eddb8e387
+-- ATLAS-STUB-BEGIN: gm_smash_higher_contractions  sha256:666c5b1502ef188e
 /-- Atlas family `gm_smash_higher_contractions`: Contractions of $\mathbb{G}_m^{\wedge q}$ beyond weight $q$ vanish.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/motivic-unstable/f/gm_smash_higher_contractions/ -/
 theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b : ℤ) (h : q ≥ 2 ∧ b ≥ q + 1) (h1 : 0 ≤ q) (h2 : 0 ≤ b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k q.toNat q.toNat) b.toNat b.toNat) (ZeroSheaf k) := by
+    SetSheaf.Iso (UnstablePiSet k (MotSphere k q.toNat q.toNat) b.toNat b.toNat) (AbSheaf.toSet (ZeroSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: gm_smash_higher_contractions
@@ -201,12 +201,12 @@ theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ
   sorry
 -- ATLAS-STUB-END: abh_first_stem_suspended
 
--- ATLAS-STUB-BEGIN: p1_contracted_witt  sha256:5310b9bcb315752a
+-- ATLAS-STUB-BEGIN: p1_contracted_witt  sha256:3045e7701c652ed3
 /-- Atlas family `p1_contracted_witt`: $\pi_{b+1,b}(\mathbb{P}^1)\cong\W$ for $b\geq3$, the contractions of $\pi_1(\mathbb{P}^1)$ past $\GW$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/p1_contracted_witt/ -/
 theorem p1_contracted_witt (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 3) (h1 : 0 ≤ b + 1) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 2 1) (Int.toNat (b + 1)) b.toNat) (WittSheaf k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) (Int.toNat (b + 1)) b.toNat) (AbSheaf.toGrp (WittSheaf k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: p1_contracted_witt

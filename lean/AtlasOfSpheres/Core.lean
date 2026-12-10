@@ -85,8 +85,23 @@ sheaves `ℤ`, `𝔾ₘ` and `0` are real definitions since 2026-12-10, in
 TauCeti's Nisnevich topology, an abelian category by sheafification through the affine smooth
 `k`-schemes. -/
 
-/-- Placeholder: the homotopy sheaf `π_{a,b}(X)`. -/
-axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ) : AbSheaf k
+/-! The homotopy sheaf `π_{a,b}(X)` (Morel: the Nisnevich sheaf of `[S^{a,b} ∧ U₊, X]`) is a sheaf of
+pointed sets for `a = b`, of groups for `a ≥ b + 1` and of abelian groups for `a ≥ b + 2`, so it has
+three placeholders, one per level; the degree condition is an argument that `omega` proves from the
+statement's hypotheses, and a statement at the wrong level does not elaborate. The set level forgets
+the base point. The three are one sheaf with more structure; as placeholders they are not related. -/
+
+/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b`, as a sheaf of sets. -/
+axiom UnstablePiSet (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+  (h : b ≤ a := by omega) : SetSheaf k
+
+/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 1`, a sheaf of groups. -/
+axiom UnstablePiGrp (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+  (h : b + 1 ≤ a := by omega) : GrpSheaf k
+
+/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups. -/
+axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+  (h : b + 2 ≤ a := by omega) : AbSheaf k
 
 /-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
 axiom KMW (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k

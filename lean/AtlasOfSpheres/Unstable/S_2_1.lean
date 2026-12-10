@@ -11,46 +11,46 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:a98c49ad61427e63
+-- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:fe966852b25249b6
 /-- Atlas `pi_3_2_of_s_2_1`: Unstable motivic Hopf map group.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: GW. Missing mathlib notions: grothendieck_witt_ring, a1_homotopy_sheaf, contraction.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_2_1/ -/
 theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 2 1) 3 2) (GW k) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 3 2) (AbSheaf.toGrp (GW k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_2_1
 
--- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sections  sha256:e7793250a5ae8a3b
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sections  sha256:d3d655204678804b
 /-- Atlas `pi_2_1_of_s_2_1_sections`: $[\mathbb{P}^1,\mathbb{P}^1]$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: GW~(k).
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_sections/ -/
 theorem pi_2_1_of_s_2_1_sections (k : Type*) [Field k] [PerfectField k] :
-    Nonempty ((UnstablePi k (MotSphere k 2 1) 2 1).sections ≃+ GWtilde k) := by
+    Nonempty ((UnstablePiGrp k (MotSphere k 2 1) 2 1).sections ≃+ GWtilde k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_sections
 
--- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sheaf  sha256:449e5aa45dc36e6b
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sheaf  sha256:77d19d53ddcda214
 /-- Atlas `pi_2_1_of_s_2_1_sheaf`: Contracted fundamental sheaf of $\mathbb{P}^1$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: Z + K^MW_1.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_sheaf/ -/
 theorem pi_2_1_of_s_2_1_sheaf (k : Type*) [Field k] [PerfectField k] :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 2 1) 2 1) (AbSheaf.sum (ZSheaf k) (KMW k 1)) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 2 1) (AbSheaf.toGrp (AbSheaf.sum (ZSheaf k) (KMW k 1))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_sheaf
 
--- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_alg_closed  sha256:d785f7c486e9b20c
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_alg_closed  sha256:9b9b4aa5a397bf86
 /-- Atlas `pi_2_1_of_s_2_1_alg_closed`: $[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field.
 Status proved; verification citation_checked; base algebraically closed field k (requires: none).
 Value: Z + G_m.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_alg_closed/ -/
 theorem pi_2_1_of_s_2_1_alg_closed (k : Type*) [Field k] [IsAlgClosed k] :
-    Nonempty ((UnstablePi k (MotSphere k 2 1) 2 1).sections ≃+ ℤ × (GmSheaf k).sections) := by
+    Nonempty ((UnstablePiGrp k (MotSphere k 2 1) 2 1).sections ≃+ ℤ × (GmSheaf k).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_alg_closed
