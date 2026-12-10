@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
+
+- `lean/AtlasOfSpheres/MotivicFibrant.lean` (hand-written, no `sorry`, standard axioms only): the set `J` for the small
+  object argument towards a real π_{a,b}. On simplicial presheaves on smooth schemes of finite type: horn inclusions
+  times representables, and Hirschhorn's horns on the three kinds of maps the motivic localization inverts (the empty
+  scheme, homotopy pushouts of elementary distinguished squares, `𝔸¹`-projections); `J₊` for pointed spaces. That its
+  injective objects are the motivically fibrant spaces is the literature's theorem (Hirschhorn 3.4.1, 4.2.4;
+  Dugger–Hollander–Isaksen, Blander), not formalized.
+
 ## 2026-12-10 — Lean: smooth schemes of finite type form an essentially small site; motivic spaces live there
 
 - `lean/AtlasOfSpheres/SmFtSite.lean` (hand-written, no `sorry`, standard axioms only) proves that quasi-compact

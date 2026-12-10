@@ -599,6 +599,17 @@ since each is glued from finitely many affine schemes of TauCeti's small family 
 (`MotSpaceOn.restrictFt`); `MotSpaceOn S` on all of `Sm/S` stays for any base. The sheaves (`AbSheaf k`) are still on
 all of `Sm/k`; that the two sites have the same sheaves is not formalized.
 
+The third step towards a real `π_{a,b}` is the set `J` for the small object argument (2026-12-10,
+`AtlasOfSpheres/MotivicFibrant.lean`, `motivicJ`, pointed `motivicJPointed`): on simplicial presheaves on `SmFtSite S`,
+the horn inclusions `Λ[n+1, i] ⊗ y U ⟶ Δ[n+1] ⊗ y U` and, for each map the motivic localization inverts (`y ∅` under
+the empty presheaf, the double mapping cylinder of an elementary distinguished square over `y X`, `y (U × 𝔸¹) ⟶ y U`),
+the pushout products of its mapping cylinder inclusion with `∂Δ[n] ⟶ Δ[n]` (Hirschhorn 4.2.1). Its injective objects
+are the motivically fibrant presheaves (Hirschhorn 3.4.1, 4.2.4, with the motivic model structure as the left Bousfield
+localization of the projective one at those maps: Dugger–Hollander–Isaksen, Blander); this rests on the literature and
+is not formalized. `J` is not claimed to generate the trivial cofibrations. Next: that `J` is essentially small with
+small domains (the small object argument), that a `J`-injective presheaf is objectwise Kan, and `π_{s,w}` from a
+fibrant replacement.
+
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three placeholders (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
 `AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point

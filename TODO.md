@@ -121,6 +121,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   base change of spaces along `S' ⟶ S` (the spheres are pulled back from `Spec ℤ` by construction, not by a lemma).
   The spaces live on the essentially small `SmFtSite` (finite type), the sheaves `AbSheaf k` on all of `Sm/k`: the
   comparison of the two sites (cover density) is open, and needed before π_{a,b} can be a real `AbSheaf`.
+  `J` is defined (`MotivicFibrant.lean`); open, in this order: the small object argument for `J` (essentially small,
+  small domains), `J`-injective ⇒ objectwise Kan, then `π_{s,w}` of a fibrant replacement, sheafified.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get
