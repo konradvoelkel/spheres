@@ -22630,11 +22630,13 @@ efforts:
     status: project_in_progress
     what: π_k(Sⁿ)=0 for k<n; πₙ(Sⁿ)≅ℤ for n≥2 (via Hurewicz and the homology of spheres); Sⁿ simply connected for n≥2; self-maps of every degree; π₁(S¹)≃*ℤ and π_k(S¹)=0 for k≥2 (AddCircle and Circle).
     where:
-      - url: https://github.com/TauCetiProject/TauCeti (README)
+      - url: https://github.com/TauCetiProject/TauCeti
+        label: 'github.com/TauCetiProject/TauCeti (README)'
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/HomotopyGroup.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/SimplyConnected.lean
       - url: https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Sphere.lean
-      - url: https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json (entry lean4-tauceti-circle)
+      - url: https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
+        label: 'formalizations.json of Vilin97/homotopy-groups-lean (entry lean4-tauceti-circle)'
       - url: https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology
         label: tag main-2026-12-06, the atlas's pin
         decls: [TauCeti.subsingleton_homotopyGroup_sphere_of_lt, TauCeti.homotopyGroupSphereAddEquiv, TauCeti.EuclideanSpace.subsingleton_homotopyGroup_sphere, TauCeti.EuclideanSpace.sphereHomeomorphCircle, Circle.fundamentalGroupMulEquiv]
@@ -22656,11 +22658,11 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/TauCetiProject/TauCeti/tree/main-2026-12-06/TauCeti/AlgebraicTopology
-        - https://github.com/TauCetiProject/TauCeti (README)
+        - https://github.com/TauCetiProject/TauCeti
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/HomotopyGroup.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Sphere/SimplyConnected.lean
         - https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/AlgebraicTopology/Homotopy/Hurewicz/Sphere.lean
-        - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json (entry lean4-tauceti-circle)
+        - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
     note: "Cells: toda_unstable_table n1_i1, toda_unstable_table n2_i1, toda_unstable_table n3_i2, toda_unstable_table n4_i3, toda_unstable_table n5_i4, toda_unstable_table n6_i5, toda_unstable_table n7_i6, toda_unstable_table n8_i7, toda_unstable_table n2_i2, toda_unstable_table n3_i3, toda_unstable_table n4_i4, toda_unstable_table n5_i5, toda_unstable_table n6_i6, toda_unstable_table n7_i7, toda_unstable_table n8_i8, toda_unstable_table n1_i2. Biggest find of this survey. TauCeti is an AI-written library downstream of mathlib, humans own the roadmaps (TauCetiRoadmap), CI runs axiom audits per README. Very active (push 2026-12-05). Sphere statements live on EuclideanSpace ℝ (Fin (n+1)) unit spheres, i.e. directly comparable to the atlas's SpherePi. Built from source at tag main-2026-12-06 on 2026-12-07 and used by lean/AtlasOfSpheres/TauCeti.lean: the declarations named under where elaborate, and the proofs built on them depend only on the three standard axioms."
   - id: tauceti_hopf_fibrations
     kind: formalization
@@ -22869,7 +22871,8 @@ efforts:
     status: project_in_progress
     what: Symmetric sequences and symmetric spectra, Ω-spectra, stabilization, EM spectra; Nisnevich topology with distinguished squares and comparisons to Zariski/étale; filtered spectral sequences.
     where:
-      - url: https://api.github.com/repos/TauCetiProject/TauCeti/git/trees/HEAD?recursive=1 (file listing only)
+      - url: https://api.github.com/repos/TauCetiProject/TauCeti/git/trees/HEAD?recursive=1
+        label: 'TauCeti file listing (GitHub API; file listing only)'
     people:
       - AI contributors under the Tau Ceti project
     year: 2026
@@ -22884,7 +22887,7 @@ efforts:
       on: '2026-12-05'
       by: claude-opus-5-5
       sources:
-        - https://api.github.com/repos/TauCetiProject/TauCeti/git/trees/HEAD?recursive=1 (file listing only)
+        - https://api.github.com/repos/TauCetiProject/TauCeti/git/trees/HEAD?recursive=1
     note: Only file names were read; contents and completeness unconfirmed. The Nisnevich site is the first piece of A¹-homotopy infrastructure found in Lean 4.
     unconfirmed: true
   - id: tauceti_roadmaps_homotopy
@@ -22945,7 +22948,8 @@ efforts:
     status: project_in_progress
     what: 'A comparator-gated benchmark of Lean statements on πₖ(Sⁿ) (stable stems, unstable tables, open problems) plus a proof suite claiming sorry-free proofs of π_k(Sⁿ)=0 (k<n), π₁(S¹)=ℤ, π_m(S¹)=0, π₂(S²)=ℤ, the full diagonal πₙ(Sⁿ)≅ℤ, the Hopf map S³→S² as a Serre fibration with π_{k+3}(S³)≅π_{k+3}(S²), S^{2n+1}→CPⁿ, π_*(RPⁿ), Hurewicz in the first nonvanishing degree, and an upper bound: π₄(S³) is trivial or ℤ/2.'
     where:
-      - url: https://github.com/Vilin97/homotopy-groups-lean (README)
+      - url: https://github.com/Vilin97/homotopy-groups-lean
+        label: 'github.com/Vilin97/homotopy-groups-lean (README)'
       - url: https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
     people:
       - Vasily Ilin (UW Math AI Lab); several submissions credited to OpenAI Codex per the inventory
@@ -22966,7 +22970,7 @@ efforts:
       on: '2026-12-05'
       by: claude-opus-5-5
       sources:
-        - https://github.com/Vilin97/homotopy-groups-lean (README)
+        - https://github.com/Vilin97/homotopy-groups-lean
         - https://github.com/Vilin97/homotopy-groups-lean/blob/main/research/formalizations.json
     note: "Cells: toda_unstable_table n3_i4. Direct sibling of the Atlas (its own source registry and display atlas overlap ours). Inventory reviewed 2026-08-15; last push 2026-08-16. Not built for the atlas; 'kernel-checked' is the repo's own claim. README says the diagonal suspension step was conditional in one entry and closed in another; the diagonal claim is therefore unconfirmed. Also links 'Lean Pool' (github.com/Vilin97/lean-pool), an archive of independent formalizations."
     unconfirmed: true

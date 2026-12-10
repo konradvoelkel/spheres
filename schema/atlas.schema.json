@@ -1055,7 +1055,7 @@
         },
         "url": {
           "type": "string",
-          "pattern": "^https://"
+          "pattern": "^https://\\S+$"
         },
         "note": {
           "type": "string",
@@ -2593,7 +2593,7 @@
             "properties": {
               "url": {
                 "type": "string",
-                "pattern": "^https://"
+                "pattern": "^https://\\S+$"
               },
               "label": {
                 "type": "string"
@@ -2693,7 +2693,7 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "pattern": "^https://"
+                "pattern": "^https://\\S+$"
               }
             }
           }
