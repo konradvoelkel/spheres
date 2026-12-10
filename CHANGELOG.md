@@ -42,10 +42,11 @@
 - Found on the way and entered under Dissent (Konrad: "add errata"): the misprint `gi_2016_thm_1_1_k_range`,
   "$k>1$" for $k\geq1$ in Guillou–Isaksen's Theorem 1.1 (2) and Corollary 6.3, settled by their own Theorem 6.2 and
   Table 5; with it the reference `GuillouIsaksen2016EtaInvertedR`, which the note `eta_inverted_sphere` now cites.
-  And under "Didn't understand", open: `rondigs_2016_third_line_eta_inverted`, Röndigs's sentence that
-  $\pi_{n+3,n}\mathbb{1}^\wedge_2$ is nontrivial, printed without $[\eta^{-1}]$. With $[\eta^{-1}]$ it holds for
-  every $n$; as printed only for some (over $\mathbb{C}$ for $n\geq4$, not for $n=1,2$). The note does not depend
-  on the reading and now cites the computations themselves.
+  And the misprint `rondigs_2016_third_line_eta_inverted`: Röndigs's sentence that
+  $\pi_{n+3,n}\mathbb{1}^\wedge_2$ is nontrivial is printed without $[\eta^{-1}]$. With $[\eta^{-1}]$ it holds for
+  every $n$; as printed only for some (over $\mathbb{C}$ for $n\geq4$, not for $n=1,2$), so it was first entered
+  under "Didn't understand"; a misprint on Konrad's word, settled by the sentences around it and the paper's
+  Theorem 4.10. The note now cites the computations themselves.
 
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 

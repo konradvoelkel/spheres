@@ -4164,9 +4164,11 @@ images, from the literature cache.
   p. 2 as logged above: "It implies that π_{n+3,n} 1^∧_2 is nontrivial", the group printed without [1/η], between a
   sentence on π_{n+k,n} 1^∧_2[1/η] and one on π_{n+3,n} 1[1/η]. Theorem 4.10 (Andrews–Miller): "Over C, the graded
   ring π_{*,*} 1[1/η] is isomorphic to the ring" F_2[η, η^{−1}, σ, μ_9]/ησ² with |η| = (1,1), |σ| = (7,4), |μ_9| =
-  (9,5); after it: over C, 1[1/η] "is already 2-complete" | erratum rondigs_2016_third_line_eta_inverted (kind
-  unclear, open): with [1/η] the sentence holds for every n; as printed it holds over C for n ≥ 4 (η^{n−4}σ ≠ 0, the
-  atlas's step from Theorem 4.10) and fails for n = 1, 2, where the atlas's cells π_{4,1} and π_{5,2} are 0
-  (Dugger–Isaksen's chart, as read on 2026-12-04, not re-read). Which was meant is not settled by the text; v1, v2 and
-  the published version were not compared. Note eta_inverted_sphere: Theorem 4.10 is now cited for the complex
+  (9,5); after it: over C, 1[1/η] "is already 2-complete" | erratum rondigs_2016_third_line_eta_inverted: with
+  [1/η] the sentence holds for every n; as printed it holds over C for n ≥ 4 (η^{n−4}σ ≠ 0, the atlas's step from
+  Theorem 4.10) and fails for n = 1, 2, where the atlas's cells π_{4,1} and π_{5,2} are 0 (Dugger–Isaksen's chart, as
+  read on 2026-12-04, not re-read). First entered as kind unclear, open, because of the reading as printed; the same
+  day a misprint, resolved, on Konrad's word ("Make it a misprint"): [1/η] is missing, and the paper's own text
+  gives that reading (the sentences before and after, Theorem 4.10). v1, v2 and the published version were not
+  compared, and the author was not asked. Note eta_inverted_sphere: Theorem 4.10 is now cited for the complex
   numbers, where the computation is Andrews–Miller's theorem and Guillou–Isaksen's first paper has it as Conjecture 1.3

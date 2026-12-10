@@ -22072,18 +22072,19 @@ errata:
         of Theorem 6.2 and Table 5.
     added: '2026-12-10'
   - id: rondigs_2016_third_line_eta_inverted
-    kind: unclear
-    title: 'Röndigs, Introduction: $\pi_{n+3,n}\mathbb{1}^\wedge_2$ "is nontrivial", with or without $[\eta^{-1}]$?'
+    kind: misprint
+    title: 'Röndigs, Introduction: "$\pi_{n+3,n}\mathbb{1}^\wedge_2$ is nontrivial" for $\pi_{n+3,n}\mathbb{1}^\wedge_2[\eta^{-1}]$'
     statement: >-
       Röndigs recalls that Guillou and Isaksen compute $\pi_{n+k,n}\mathbb{1}^\wedge_2[\eta^{-1}]$ for all integers $n$
       and $k$ over $\mathbb{C}$ and $\mathbb{R}$, and goes on: "It implies that $\pi_{n+3,n}\mathbb{1}^\wedge_2$ is
-      nontrivial", at least over these two fields. The group is printed without $[\eta^{-1}]$. Unclear: (a)
-      $[\eta^{-1}]$ is missing. Then the sentence holds for every $n$: the Milnor–Witt 3-stem of the $\eta$-inverted
-      sphere is $\mathbb{Z}/2$ in every weight over $\mathbb{C}$ (the paper's own Theorem 4.10, generator $\sigma$) and,
-      2-completed, $\mathbb{Z}/8$ in every weight over $\mathbb{R}$ (Guillou–Isaksen). The sentence after it continues
-      with $\pi_{n+3,n}\mathbb{1}[\eta^{-1}]$. Or (b) it is meant as printed. Then it does not hold for every $n$: over
-      $\mathbb{C}$ it holds for $n\geq4$, where $\eta^{n-4}\sigma\neq0$ by Theorem 4.10, but fails for $n=1,2$, where
-      the 2-completed $\pi_{4,1}$ and $\pi_{5,2}$ are $0$ (`dugger_isaksen_c_motivic_mw_stems_3_4`).
+      nontrivial", at least over these two fields. The group is printed without $[\eta^{-1}]$; meant is
+      $\pi_{n+3,n}\mathbb{1}^\wedge_2[\eta^{-1}]$. With $\eta$ inverted the sentence holds for every $n$: the
+      Milnor–Witt 3-stem of the $\eta$-inverted sphere is $\mathbb{Z}/2$ in every weight over $\mathbb{C}$ (the paper's
+      own Theorem 4.10, generator $\sigma$) and, 2-completed, $\mathbb{Z}/8$ in every weight over $\mathbb{R}$
+      (Guillou–Isaksen). The sentence after it continues with $\pi_{n+3,n}\mathbb{1}[\eta^{-1}]$. As printed it would
+      not hold for every $n$: over $\mathbb{C}$ it holds for $n\geq4$, where $\eta^{n-4}\sigma\neq0$ by Theorem 4.10,
+      but fails for $n=1,2$, where the 2-completed $\pi_{4,1}$ and $\pi_{5,2}$ are $0$
+      (`dugger_isaksen_c_motivic_mw_stems_3_4`).
     sources:
       - {ref: Rondigs2016EtaInverted, locator: 'Introduction, the sentence after the citation of [10], [11] (v3, p. 2)', says: '"It implies that $\pi_{n+3,n}\mathbb{1}^\wedge_2$ is nontrivial", at least over $\mathbb{R}$ and $\mathbb{C}$; no $[\eta^{-1}]$'}
       - {ref: Rondigs2016EtaInverted, locator: 'Introduction, the sentences before and after it (v3, pp. 1–2)', says: 'Guillou and Isaksen compute $\pi_{n+k,n}\mathbb{1}^\wedge_2[\eta^{-1}]$ for all integers $n$, $k$ over $\mathbb{C}$ and $\mathbb{R}$; "The next task is to determine" $\pi_{n+3,n}\mathbb{1}[\eta^{-1}]$ over any field of characteristic $\neq2$'}
@@ -22095,15 +22096,19 @@ errata:
       - {atlas: motivic_stable, source: {s: 4, w: 1}}
       - {atlas: motivic_stable, source: {s: 5, w: 2}}
     resolution:
-      state: open
+      state: resolved
       text: >-
-        Not settled by the sources read. Reading (a) is the likelier one: only with $\eta$ inverted is the group the same
-        for every $n$, and the sentences before and after are about the $\eta$-inverted sphere. A word of the author, or
-        a published version that differs, would settle it.
+        A misprint, on Konrad's word (2026-12-10): $[\eta^{-1}]$ is missing. The paper's own text gives this reading. The
+        sentence before is about $\pi_{n+k,n}\mathbb{1}^\wedge_2[\eta^{-1}]$ and the one after about
+        $\pi_{n+3,n}\mathbb{1}[\eta^{-1}]$; only with $\eta$ inverted is the group the same for every $n$; and Theorem
+        4.10 has the $\eta$-inverted group over $\mathbb{C}$.
+      by:
+        - {ref: Rondigs2016EtaInverted, locator: 'Introduction, the sentences before and after it (v3, pp. 1–2)'}
+        - {ref: Rondigs2016EtaInverted, locator: 'Theorem 4.10 (v3, p. 9)'}
     atlas_choice: >-
-      Nothing in the atlas depends on the reading. The note `eta_inverted_sphere` states the nonvanishing for the
-      2-completed $\eta$-inverted sphere, as in (a), and cites Theorem 4.10 and Guillou–Isaksen's Theorem 6.2 for it.
-      The cells $(4,1)$ and $(5,2)$ over $\mathbb{C}$ keep their value $0$.
+      No atlas value changes. The note `eta_inverted_sphere` states the nonvanishing for the 2-completed
+      $\eta$-inverted sphere and cites Theorem 4.10 and Guillou–Isaksen's Theorem 6.2 for it. The cells $(4,1)$ and
+      $(5,2)$ over $\mathbb{C}$ keep their value $0$.
     verification:
       level: citation_checked
       by: claude-fable-5-2
@@ -22111,9 +22116,11 @@ errata:
       note: >-
         Röndigs read on the page images of arXiv 1602.08798v3, p. 2 (140 dpi) and p. 9 (130 dpi), pp. 1–2 also in the
         text layer; Guillou–Isaksen as for `gi_2016_thm_1_1_k_range`. Dugger–Isaksen's chart as read for
-        `dugger_isaksen_c_motivic_mw_stems_3_4` on 2026-12-04 (docs/VERIFICATION.md), not re-read. The readings (a) and
-        (b), and the step from Theorem 4.10 to $\eta^{n-4}\sigma\neq0$ in the 2-completed sphere, are the atlas's. v3 is
-        the last arXiv version; v1, v2 and the published version were not compared.
+        `dugger_isaksen_c_motivic_mw_stems_3_4` on 2026-12-04 (docs/VERIFICATION.md), not re-read. The step from Theorem
+        4.10 to $\eta^{n-4}\sigma\neq0$ in the 2-completed sphere is the atlas's. v3 is the last arXiv version; v1, v2
+        and the published version were not compared, and the author was not asked. Recorded as `unclear` ("Didn't
+        understand") on 2026-12-10, with the readings (a) $[\eta^{-1}]$ missing and (b) meant as printed, which holds for
+        some $n$ only; a misprint since the same day, on Konrad's word.
     added: '2026-12-10'
 efforts:
   - id: mathlib_homotopy_group
