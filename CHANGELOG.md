@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-11 — Lean: the maps behind `StablePi` are the suspension maps, up to a proved isomorphism
+
+- `lean/AtlasOfSpheres/PointedLoops.lean` (new), `MotivicLoopsPi.lean`, `MotivicSuspensionMap.lean`, `KanFibration.lean`
+  (hand-written, no `sorry`, standard axioms only): `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)` on the presheaves of groups
+  for a fibrant pointed space `Z` (`MotSpaceFtOn.loopsP1PiIso`), and the suspension map is the map that
+  `R E ⟶ Ω^{2,1} R E'` induces, followed by that isomorphism (`motivicSuspension_eq_comp_loopsP1PiIso`). Two
+  statements behind it: based maps from the circle `Δ[1]/∂Δ[1]` are the fibre of the path fibration, so
+  `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` (`PtSSet.loopPi_circle_bijective`); and `π_{m+1}` of the homotopy fibre of
+  `Z(𝔾_m × V) ⟶ Z(V)` is the kernel of the restriction (`gmFiberPiMap_app_bijective`: the long exact sequence splits
+  by the projection `𝔾_m × V ⟶ V`). Still not formalized: any homotopy category, so the reading as
+  `[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾_m, E']` rests on what the unstable sheaves rest on (SPEC §5.1, the ninth part).
+
 ## 2026-12-11 — Lean: the suspension map does not depend on the chosen extension
 
 - `lean/AtlasOfSpheres/MotivicLiftUnique.lean`, `PathHomotopy.lean` (hand-written, no `sorry`, standard axioms only):
@@ -7,8 +19,8 @@
   homotopy groups (`MotSpaceFtOn.piGrpMap_eq_of_toFibrantReplacement_comp_eq`), so the suspension map behind
   `StablePi` is computed by any extension (`motivicSuspension_eq_of_lift`). The two extensions are joined by a lift
   into the path object `Y^{Δ[1]}`, constant at the base point, and maps of Kan complexes joined by such a path agree
-  on `π_{n+1}`. Still not formalized for `StablePi`: that the maps are the `P¹`-suspension maps of the literature,
-  and the comparison with the sphere spectrum (SPEC §5.1, TODO).
+  on `π_{n+1}`. Not formalized at that point for `StablePi`: that the maps are the `P¹`-suspension maps of the
+  literature, and the comparison with the sphere spectrum (SPEC §5.1, TODO).
 
 ## 2026-12-10 — Lean: $\pi_n(S^n)\cong\mathbb{Z}$ for every $n$ (`classical_degree`); the Agda comparison corrected
 

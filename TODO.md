@@ -126,15 +126,14 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   point is `0`).
   What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
   then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
-  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories), the split fibre sequence
-  behind the kernel formula for `𝔾_m`-loops, that the maps over all of the site have the same injective objects as the
+  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories), that the homotopy fibre of
+  `Z(𝔾_m × −) ⟶ Z` is the derived `𝔾_m`-loops (behind the kernel formula; the splitting of its long exact sequence is
+  proved, SPEC §5.1, the ninth part), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
 - [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
-  `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized, in order
-  of use: that the two halves of `MotivicLoopsPi.lean` are isomorphisms (`Map_*(S¹, K)` is
-  the fibre of the path fibration; the sequence of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` splits), so that the maps of
-  the sequence are the `P¹`-suspension maps of the literature; that the colimit does not depend on the start.
+  `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
+  the colimit does not depend on the start.
   Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
   Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left

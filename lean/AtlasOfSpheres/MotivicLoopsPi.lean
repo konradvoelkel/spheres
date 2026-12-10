@@ -1,4 +1,5 @@
 import AtlasOfSpheres.MotivicSuspension
+import AtlasOfSpheres.PointedLoops
 
 /-!
 # The homotopy groups of `Ω^{2,1} Z`
@@ -23,9 +24,16 @@ sheaves; the first half is `π_{n+1}` of `R E ⟶ Ω^{2,1} R E'` (`MotivicSuspen
   the kernel of `π_{m+1} Z(𝔾ₘ × V) ⟶ π_{m+1} Z(V)` (`gmLoops`), because the composite to
   `Map_*(∂Δ[1], Z(V))` factors through the based paths, which have trivial homotopy groups.
 
-Not formalized: that these maps are isomorphisms (for the first, that `Map_*(S¹, K)` is the fibre
-of the path fibration; for the second, the long exact sequence of the homotopy fibre and the
-splitting by the projection `𝔾ₘ × V ⟶ V`). The suspension map needs only the maps.
+All three are isomorphisms (instances of `IsIso`). For the first, `Map_*(S¹, K)` is the fibre of
+the path fibration (`PointedLoops.lean`). For the second
+(`MotSpaceFtOn.gmFiberPiMap_app_bijective`), the homotopy fibre `F(V)` is the base change of the
+path fibration of `Z(V)` along `Z(𝔾ₘ × V) ⟶ Z(V) ≅ Map_*(∂Δ[1], Z(V))`
+(`MotSpaceFtOn.isPullback_gmHomotopyFiber_app`), the based paths have trivial homotopy groups,
+and the restriction has the section that the projection `𝔾ₘ × V ⟶ V` gives; the long exact
+sequences of the two fibrations then give that a class dying under the restriction comes from
+`F(V)` and that `π_{m+1}(F(V)) ⟶ π_{m+1}(Z(𝔾ₘ × V))` is injective
+(`KanAux.exists_π_map_eq_of_isPullback`, `KanAux.π_map_injective_of_isPullback`,
+`KanFibration.lean`).
 -/
 
 universe u
@@ -40,6 +48,12 @@ noncomputable section
 namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
+
+/-- Two sections compose to a section. -/
+lemma comp_comp_eq_id_of_sections {C : Type*} [Category C] {A B D : C} (e : D ⟶ A) (s : A ⟶ B)
+    (r : B ⟶ A) (t : A ⟶ D) (hsr : s ≫ r = 𝟙 A) (het : e ≫ t = 𝟙 D) :
+    (e ≫ s) ≫ (r ≫ t) = 𝟙 D := by
+  rw [Category.assoc, reassoc_of% hsr, het]
 
 namespace MotSpaceFtOn
 open SPsh PtSSet
@@ -152,6 +166,104 @@ def gmFiberPiMap (Z : MotSpaceFtOn S) [Z.IsFibrant] (m : ℕ) :
 def loopsP1PiMap (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) :
     piGrp (loopsP1 Z) n ⟶ gmLoops (piGrp Z (n + 1)) :=
   loopsPiMap (gmHomotopyFiber Z) n ≫ gmFiberPiMap Z (n + 1)
+
+section FiberIso
+
+open KanAux HomotopicalAlgebra SSet.modelCategoryQuillen
+
+variable (Z : MotSpaceFtOn S) (V : (SmFtSite S)ᵒᵖ)
+
+/-- The values of the homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z`: the pullback of the path fibration of
+`Z(V)` along `Z(𝔾ₘ × V) ⟶ Z(V) ⟶ Map_*(∂Δ[1], Z(V))`. -/
+lemma isPullback_gmHomotopyFiber_app :
+    IsPullback ((gmHomotopyFiberPath Z).app V).right ((gmHomotopyFiberπ Z).app V).right
+      (pathMap (Z.obj V)).right
+      ((Z.map ((SmFtSite.gmUnit S).app V.unop).op).right ≫ (toEnds.app (Z.obj V)).right) :=
+  (IsPullback.of_hasPullback ((mapsFromPre boundaryIntervalι).app Z)
+    (gmRestrict Z ≫ toMapsFromBoundary Z)).map ((evaluation _ _).obj V ⋙ Under.forget _)
+
+/-- The projection `𝔾ₘ × V ⟶ V` gives a section of the restriction `Z(𝔾ₘ × V) ⟶ Z(V)`. -/
+lemma map_gmProj_map_gmUnit :
+    Z.map ((SmFtSite.gmProj S).app V.unop).op ≫ Z.map ((SmFtSite.gmUnit S).app V.unop).op =
+      𝟙 _ :=
+  (Z.map_comp _ _).symm.trans ((congrArg (fun f ↦ Z.map f)
+    (congrArg Quiver.Hom.op (SmFtSite.gmUnit_gmProj V.unop))).trans (Z.map_id _))
+
+variable [Z.IsFibrant]
+
+/-- **The homotopy groups of the homotopy fibre of `Z(𝔾ₘ × V) ⟶ Z(V)` are the kernel of the
+restriction**: the restriction has a section, so its long exact sequence splits. -/
+theorem gmFiberPiMap_app_bijective (m : ℕ) :
+    Function.Bijective ((gmFiberPiMap Z m).app V).hom := by
+  let t : ((gmHomotopyFiber Z).obj V).right ⟶ (paths (Z.obj V)).right :=
+    ((gmHomotopyFiberPath Z).app V).right
+  let q : ((gmHomotopyFiber Z).obj V).right ⟶ (((gmShift S).obj Z).obj V).right :=
+    ((gmHomotopyFiberπ Z).app V).right
+  let r : (((gmShift S).obj Z).obj V).right ⟶ (Z.obj V).right :=
+    (Z.map ((SmFtSite.gmUnit S).app V.unop).op).right
+  let s : (Z.obj V).right ⟶ (((gmShift S).obj Z).obj V).right :=
+    (Z.map ((SmFtSite.gmProj S).app V.unop).op).right
+  let E : (Z.obj V).right ⟶ (ends (Z.obj V)).right := (toEnds.app (Z.obj V)).right
+  let ev : (ends (Z.obj V)).right ⟶ (Z.obj V).right := (evZeroAt (Z.obj V)).right
+  have sq : IsPullback t q (pathMap (Z.obj V)).right (r ≫ E) :=
+    isPullback_gmHomotopyFiber_app Z V
+  have : Fibration q := by
+    rw [fibration_iff]
+    exact MorphismProperty.of_isPullback sq ((fibration_iff _).1 inferInstance)
+  have ht : t.app _ (((gmHomotopyFiber Z).obj V).point (op ⦋0⦌)) =
+      (paths (Z.obj V)).point (op ⦋0⦌) :=
+    PointedSSet.app_point ((gmHomotopyFiberPath Z).app V) (op ⦋0⦌)
+  have hq : q.app _ (((gmHomotopyFiber Z).obj V).point (op ⦋0⦌)) =
+      (((gmShift S).obj Z).obj V).point (op ⦋0⦌) :=
+    PointedSSet.app_point ((gmHomotopyFiberπ Z).app V) (op ⦋0⦌)
+  have hp := pathMap_app_point (Z.obj V)
+  have hr : r.app _ ((((gmShift S).obj Z).obj V).point (op ⦋0⦌)) = (Z.obj V).point (op ⦋0⦌) :=
+    PointedSSet.app_point (Z.map ((SmFtSite.gmUnit S).app V.unop).op) (op ⦋0⦌)
+  have hs : s.app _ ((Z.obj V).point (op ⦋0⦌)) = (((gmShift S).obj Z).obj V).point (op ⦋0⦌) :=
+    PointedSSet.app_point (Z.map ((SmFtSite.gmProj S).app V.unop).op) (op ⦋0⦌)
+  have hE : E.app _ ((Z.obj V).point (op ⦋0⦌)) = (ends (Z.obj V)).point (op ⦋0⦌) :=
+    PointedSSet.app_point (toEnds.app (Z.obj V)) (op ⦋0⦌)
+  have hev : ev.app _ ((ends (Z.obj V)).point (op ⦋0⦌)) = (Z.obj V).point (op ⦋0⦌) :=
+    PointedSSet.app_point (evZeroAt (Z.obj V)) (op ⦋0⦌)
+  have hρ : (r ≫ E).app _ ((((gmShift S).obj Z).obj V).point (op ⦋0⦌)) =
+      (ends (Z.obj V)).point (op ⦋0⦌) := (congrArg (E.app _) hr).trans hE
+  have hσ : (ev ≫ s).app _ ((ends (Z.obj V)).point (op ⦋0⦌)) =
+      (((gmShift S).obj Z).obj V).point (op ⦋0⦌) := (congrArg (s.app _) hev).trans hs
+  have hsec : (ev ≫ s) ≫ (r ≫ E) = 𝟙 _ := comp_comp_eq_id_of_sections ev s r E
+    (congrArg (fun f ↦ f.right) (map_gmProj_map_gmUnit Z V))
+    (congrArg (fun f ↦ (f.app (Z.obj V)).right) evZero_toEnds)
+  constructor
+  · intro a a' h
+    exact π_map_injective_of_isPullback sq ht hq hp hρ m
+      (fun b ↦ ⟨π.map _ hσ b, π_map_retract _ _ hsec hσ hρ b⟩) (congrArg Subtype.val h)
+  · rintro ⟨x, hx⟩
+    have hx' : π.map r hr x = 1 := MonoidHom.mem_ker.1 hx
+    obtain ⟨a, ha⟩ := exists_π_map_eq_of_isPullback sq ht hq hp hρ m x
+      ((π.map_map r hr E hE x).symm.trans ((congrArg (π.map E hE) hx').trans (π.map_one E hE)))
+    exact ⟨a, Subtype.ext ha⟩
+
+/-- `π_{m+1}` of the homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z` is the `𝔾ₘ`-loops of `π_{m+1}(Z)`. -/
+instance (m : ℕ) : IsIso (gmFiberPiMap Z m) := by
+  have (V : (SmFtSite S)ᵒᵖ) : IsIso ((gmFiberPiMap Z m).app V) :=
+    (ConcreteCategory.isIso_iff_bijective _).2 (gmFiberPiMap_app_bijective Z V m)
+  exact NatIso.isIso_of_isIso_app _
+
+/-! ### The loops compute the next homotopy group -/
+
+/-- `π_{n+1}(Map_*(S¹, W)) ≅ π_{n+2}(W)` for a fibrant pointed space `W`. -/
+instance (W : MotSpaceFtOn S) [W.IsFibrant] (n : ℕ) : IsIso (loopsPiMap W n) := by
+  have (V : (SmFtSite S)ᵒᵖ) : IsIso ((loopsPiMap W n).app V) :=
+    (ConcreteCategory.isIso_iff_bijective _).2 (loopPi_circle_bijective (W.obj V) n)
+  exact NatIso.isIso_of_isIso_app _
+
+/-- **`π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`** for a fibrant pointed space
+`Z`. -/
+instance (n : ℕ) : IsIso (loopsP1PiMap Z n) := by
+  have h₁ : IsIso (loopsPiMap (gmHomotopyFiber Z) n) := inferInstance
+  have h₂ : IsIso (gmFiberPiMap Z (n + 1)) := inferInstance
+  exact IsIso.comp_isIso' h₁ h₂
+
+end FiberIso
 
 end MotSpaceFtOn
 end AtlasOfSpheres

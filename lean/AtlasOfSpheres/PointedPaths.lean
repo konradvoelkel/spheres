@@ -23,13 +23,13 @@ For a pointed Kan complex `K`, in TauCeti's pointed mapping simplicial sets:
   `π_{n+2}(Map_*(∂Δ[1], K)) ≃ π_{n+1}(Ω K)` (`PtSSet.δIso`), where `Ω K` is the fibre over the base
   point (`PtSSet.loopFiber`).
 * `PtSSet.evZero : Map_*(∂Δ[1], K) ⟶ K`, the evaluation at the vertex `0`, with the section
-  `PtSSet.toEnds` (`z ↦ (0 ↦ z, 1 ↦ *)`; `PtSSet.toEnds_evZero`). Both are isomorphisms, of which
-  only this composite is shown.
+  `PtSSet.toEnds` (`z ↦ (0 ↦ z, 1 ↦ *)`); the two are inverse isomorphisms
+  (`PtSSet.toEnds_evZero`, `PtSSet.evZero_toEnds`).
 * `PtSSet.loopPi K q hq n : π_{n+1}(Map_*(C, K)) →* π_{n+2}(K)` for a based map `q : Δ[1] ⟶ C`
   that is zero on `∂Δ[1]`: restriction along `q` to the fibre, the inverse of the connecting
   isomorphism, and the evaluation at the vertex `0`. Natural in `K` (`PtSSet.loopPi_natural`).
   For `C` the circle and `q` the quotient map the restriction along `q` is an isomorphism onto
-  the fibre (the circle is a pushout), so the map is an isomorphism; that is not formalized.
+  the fibre (the circle is a pushout), so the map is bijective: `PointedLoops.lean`.
 
 Only positive degrees: in degree `0` the connecting map is a map of pointed sets.
 -/
@@ -161,6 +161,29 @@ lemma unitToBoundaryInterval_comp :
       ((𝟙_ PointedSSet.{u}).point _) 1)
   exact this.trans (const_app_zero _ _)
 
+/-- A map from the point is the constant map at its vertex. -/
+lemma eq_const_of_stdSimplex_zero {X : SSet.{u}} (f : (Δ[0] : SSet.{u}) ⟶ X) :
+    f = SSet.const (f.app _ (SSet.stdSimplex.obj₀Equiv.symm 0)) := by
+  have h : SSet.yonedaEquiv f = f.app _ (SSet.stdSimplex.obj₀Equiv.symm 0) :=
+    congrArg (f.app _) (SSet.stdSimplex.obj₀Equiv.injective (Subsingleton.elim (α := Fin 1) _ _))
+  rw [← h, ← SSet.yonedaEquiv_symm_zero, Equiv.symm_apply_apply]
+
+/-- The boundary of the interval is the `0`-sphere, the other composite. -/
+lemma boundaryIntervalToUnit_comp :
+    boundaryIntervalToUnit.{u} ≫ unitToBoundaryInterval = 𝟙 _ := by
+  ext : 1
+  apply SSet.boundary.hom_ext
+  intro i
+  fin_cases i
+  · exact (Under.w (boundaryIntervalToUnit.{u} ≫ unitToBoundaryInterval)).trans
+      (Category.comp_id _).symm
+  · change SSet.boundary.ι 1 ≫ SSet.boundary.descOne _ _ ≫ (ofVertex boundaryVertexZero).right =
+      SSet.boundary.ι 1 ≫ 𝟙 _
+    rw [SSet.boundary.ι_descOne_assoc, Category.comp_id]
+    change SSet.const _ ≫ _ = _
+    rw [SSet.const_comp, ofVertex_app_zero]
+    exact (eq_const_of_stdSimplex_zero _).symm
+
 /-- Evaluation of a based map from `∂Δ[1]` at the vertex `0`. -/
 def evZero : PointedSSet.ihom boundaryInterval.{u} ⟶ 𝟭 PointedSSet.{u} :=
   MonoidalClosed.pre unitToBoundaryInterval ≫ MonoidalClosed.unitNatIso.inv
@@ -174,6 +197,13 @@ lemma toEnds_evZero : toEnds.{u} ≫ evZero = 𝟙 _ := by
     (MonoidalClosed.pre _ ≫ MonoidalClosed.unitNatIso.inv) = 𝟙 _
   rw [Category.assoc, ← Category.assoc (MonoidalClosed.pre _), ← MonoidalClosed.pre_map,
     unitToBoundaryInterval_comp, MonoidalClosed.pre_id, Category.id_comp, Iso.hom_inv_id]
+
+/-- The evaluation at the vertex `0` is an isomorphism, the other composite. -/
+lemma evZero_toEnds : evZero.{u} ≫ toEnds = 𝟙 _ := by
+  change (MonoidalClosed.pre _ ≫ MonoidalClosed.unitNatIso.inv) ≫
+    (MonoidalClosed.unitNatIso.hom ≫ MonoidalClosed.pre _) = 𝟙 _
+  rw [Category.assoc, Iso.inv_hom_id_assoc, ← MonoidalClosed.pre_map,
+    boundaryIntervalToUnit_comp, MonoidalClosed.pre_id]
 
 /-- Evaluation at the vertex `0`, for one pointed simplicial set. -/
 def evZeroAt : ends K ⟶ K := evZero.app K
@@ -206,7 +236,8 @@ lemma loopToFiber_app_point :
 /-- The map `π_{n+1}(Map_*(C, K)) ⟶ π_{n+2}(K)` for a based map `q : Δ[1] ⟶ C` that is zero on
 `∂Δ[1]`: restriction along `q` to the fibre of the path fibration, the inverse of the connecting
 isomorphism, and the evaluation at the vertex `0`. For the circle `C = Δ[1]/∂Δ[1]` the first map
-is an isomorphism, which is not formalized. -/
+is an isomorphism and the composite bijective (`PtSSet.loopPi_circle_bijective`,
+`PointedLoops.lean`). -/
 def loopPi (n : ℕ) :
     π (n + 1) ((PointedSSet.ihom C).obj K).right (((PointedSSet.ihom C).obj K).point (op ⦋0⦌)) →*
       π (n + 2) K.right (K.point (op ⦋0⦌)) :=

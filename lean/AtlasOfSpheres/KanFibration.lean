@@ -19,6 +19,10 @@ Three additions to TauCeti's long exact sequence of a Kan fibration
   `KanAux.π_map_retract`: a map with a retraction is undone).
 * `KanAux.δEquiv`: `δ : π (n + 2) B b ≃* π (n + 1) F e` when the total space has trivial homotopy
   groups in the degrees `n + 1` and `n + 2`.
+* `KanAux.exists_π_map_eq_of_isPullback`, `KanAux.π_map_injective_of_isPullback`: for the base
+  change `q : F ⟶ X` of a fibration `p : P ⟶ B` with trivial homotopy groups of `P` along
+  `ρ : X ⟶ B`, the classes of `X` that die in `B` come from `F`, and `π_{n+1}(F) ⟶ π_{n+1}(X)` is
+  injective when `ρ` is surjective on `π_{n+2}` (the homotopy fibre of `ρ`).
 -/
 
 universe u
@@ -158,5 +162,61 @@ def δEquiv (n : ℕ) [Subsingleton (π (n + 1) E e)] [Subsingleton (π (n + 2) 
 
 end Bijective
 
+/-- A map with a retraction is injective on homotopy groups. -/
+lemma π_map_injective_of_retract {X Y : SSet.{u}} {n : ℕ} {x : X _⦋0⦌} {y : Y _⦋0⦌} (s : X ⟶ Y)
+    (r : Y ⟶ X) (e : s ≫ r = 𝟙 X) (hs : s.app _ x = y) :
+    Function.Injective (π.map s hs : π n X x → π n Y y) :=
+  Function.LeftInverse.injective (g := π.map r (by
+    rw [← hs]; exact congrFun (congrArg (fun f ↦ (f.app (Opposite.op ⦋0⦌) : _ → _)) e) x))
+    fun a ↦ π_map_retract s r e hs _ a
+
+section Pullback
+
+variable {F P X B : SSet.{u}} {t : F ⟶ P} {q : F ⟶ X} {p : P ⟶ B} {ρ : X ⟶ B}
+  (sq : IsPullback t q p ρ) [Fibration p] [Fibration q] [KanComplex X] [KanComplex B]
+  {f₀ : F _⦋0⦌} {p₀ : P _⦋0⦌} {x₀ : X _⦋0⦌} {b₀ : B _⦋0⦌}
+  (ht : t.app _ f₀ = p₀) (hq : q.app _ f₀ = x₀) (hp : p.app _ p₀ = b₀) (hρ : ρ.app _ x₀ = b₀)
+
+omit [Fibration p] [Fibration q] [KanComplex X] [KanComplex B] in
+include sq in
+/-- In a pullback square, the map between the fibres is injective on homotopy groups (it is an
+isomorphism). -/
+lemma π_map_fiberMap_injective (n : ℕ) :
+    Function.Injective (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) :
+      π n (fiber q x₀ : SSet.{u}) (fiber.basePoint q hq) → _) := by
+  subst hρ
+  have h : fiberMap t ρ sq.w x₀ rfl = (fiber.isoOfIsPullback sq x₀).hom := rfl
+  exact π_map_injective_of_retract _ (fiber.isoOfIsPullback sq x₀).inv
+    (h ▸ (fiber.isoOfIsPullback sq x₀).hom_inv_id) _
+
+include sq ht hp in
+/-- In a pullback square of a fibration `p`, a class of the base `X` of the pulled back fibration
+that dies in the base of `p` comes from the total space. -/
+theorem exists_π_map_eq_of_isPullback (n : ℕ) (x : π (n + 1) X x₀) (hx : π.map ρ hρ x = 1) :
+    ∃ a : π (n + 1) F f₀, π.map q hq a = x := by
+  refine (δ_eq_one_iff (he := hq) x).1 (π_map_fiberMap_injective sq ht hq hp hρ n ?_)
+  rw [δ_natural t ρ sq.w hq hp ht hρ n x, hx, δ_one, π.map_one]
+
+include sq ht hp in
+/-- In a pullback square of a fibration `p` whose total space has trivial homotopy groups, the
+pulled back fibration is injective on homotopy groups if the base map is surjective on them one
+degree higher. -/
+theorem π_map_injective_of_isPullback (n : ℕ) [Subsingleton (π (n + 1) P p₀)]
+    [Subsingleton (π (n + 2) P p₀)]
+    (hsurj : Function.Surjective (π.map ρ hρ : π (n + 2) X x₀ → π (n + 2) B b₀)) :
+    Function.Injective (π.map q hq : π (n + 1) F f₀ → π (n + 1) X x₀) := by
+  have : KanComplex F := isFibrant_of_fibration q
+  refine (injective_iff_map_eq_one (π.mapHom q hq)).2 fun a ha ↦ ?_
+  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hq) a).1 ha
+  obtain ⟨b, hb⟩ := (δHom_bijective p hp n).2
+    (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) y)
+  obtain ⟨x, rfl⟩ := hsurj b
+  have hy : δ q hq (n + 1) x = y :=
+    π_map_fiberMap_injective sq ht hq hp hρ (n + 1)
+      ((δ_natural t ρ sq.w hq hp ht hρ (n + 1) x).trans hb)
+  rw [← hy]
+  exact map_fiber_ι_δ x
+
+end Pullback
 end KanAux
 end AtlasOfSpheres

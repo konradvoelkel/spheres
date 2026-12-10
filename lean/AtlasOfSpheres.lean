@@ -15,6 +15,7 @@ import AtlasOfSpheres.MotivicFibrant
 import AtlasOfSpheres.KanFibration
 import AtlasOfSpheres.PointedPaths
 import AtlasOfSpheres.PathHomotopy
+import AtlasOfSpheres.PointedLoops
 import AtlasOfSpheres.MotivicCotensor
 import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicLoops

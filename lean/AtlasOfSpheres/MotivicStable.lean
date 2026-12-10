@@ -40,13 +40,14 @@ Everything the unstable sheaves rest on (`MotivicHomotopy.lean`: the model struc
 literature, the `𝔾ₘ`-loops of homotopy sheaves as kernels, Eckmann–Hilton) is inherited. The
 suspension map on homotopy groups uses a chosen extension `R E ⟶ Ω^{2,1} R E'` to the fibrant
 replacement (`MotSpaceFtOn.suspensionLift`), and does not depend on the choice
-(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). In addition, not
-formalized here:
+(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). The two maps
+`π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` and `π_n(hofib) ⟶ ker (π_n Z(𝔾ₘ × -) ⟶ π_n Z)` of
+`MotivicLoopsPi.lean` are isomorphisms, so each map of the sequence is the map of `π_{a,b}` that
+`R E ⟶ Ω^{2,1} R E'` induces, followed by an isomorphism `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)`
+(`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`): the suspension map
+`[S^{a,b}, X] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾ₘ, X ∧ S¹ ∧ 𝔾ₘ]` of the literature in its adjoint form
+(`ℙ¹ ≃ S¹ ∧ 𝔾ₘ` is not used). In addition, not formalized here:
 
-* That the two maps `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)` and
-  `π_n(hofib) ⟶ ker (π_n Z(𝔾ₘ × -) ⟶ π_n Z)` of `MotivicLoopsPi.lean` are isomorphisms, so that
-  the maps of the sequence are the `ℙ¹`-suspension maps of the literature
-  (`[S^{a,b}, X] ⟶ [S^{a,b} ∧ ℙ¹, X ∧ ℙ¹]` with `ℙ¹ ≃ S¹ ∧ 𝔾ₘ`).
 * That the colimit is the homotopy sheaf of the sphere spectrum in the stable motivic homotopy
   category `SH(S)` (no spectra are defined here), which for the sheaves needs compactness of the
   spheres, and that it does not depend on the start.

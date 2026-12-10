@@ -24,9 +24,15 @@ along.
   The suspension map is its `w`-fold `𝔾ₘ`-loops.
 
 The map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'`
-(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). Not formalized: that it
-is the suspension map of the literature (it is, if the two halves in `MotivicLoopsPi.lean` are the
-isomorphisms they should be).
+(`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). Its second half is an
+isomorphism `π_{n+1+w, w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1), w+1}(Z)` for fibrant `Z`
+(`MotSpaceFtOn.loopsP1PiIso`), so the suspension map is the map that `R E ⟶ Ω^{2,1} R E'`
+induces on `π_{n+1+w, w}`, followed by that isomorphism
+(`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`): the suspension map
+`[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾ₘ, E']` in its adjoint form. That reading rests on what the
+unstable sheaves rest on (`MotivicHomotopy.lean`: homotopy classes as the homotopy groups of the
+fibrant replacement, the homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z` as the derived `𝔾ₘ`-loops), which is
+not formalized: there is no homotopy category here.
 -/
 
 universe u
@@ -61,6 +67,34 @@ def gmLoopsIterMap : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (_ 
   | 0, _, _, φ => φ
   | w + 1, _, _, φ => gmLoopsIterMap w (gmLoopsMap φ)
 
+lemma gmLoopsMap_id (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : gmLoopsMap (𝟙 P) = 𝟙 _ := by
+  ext V x
+  rfl
+
+lemma gmLoopsMap_comp {P Q R : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) (ψ : Q ⟶ R) :
+    gmLoopsMap (φ ≫ ψ) = gmLoopsMap φ ≫ gmLoopsMap ψ := by
+  ext V x
+  rfl
+
+instance {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q) [IsIso φ] : IsIso (gmLoopsMap φ) :=
+  ⟨gmLoopsMap (inv φ), by rw [← gmLoopsMap_comp, IsIso.hom_inv_id, gmLoopsMap_id],
+    by rw [← gmLoopsMap_comp, IsIso.inv_hom_id, gmLoopsMap_id]⟩
+
+lemma gmLoopsIterMap_comp : ∀ (w : ℕ) {P Q R : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q)
+    (ψ : Q ⟶ R), gmLoopsIterMap w (φ ≫ ψ) = gmLoopsIterMap w φ ≫ gmLoopsIterMap w ψ
+  | 0, _, _, _, _, _ => rfl
+  | w + 1, _, _, _, φ, ψ =>
+    (congrArg (gmLoopsIterMap w) (gmLoopsMap_comp φ ψ)).trans (gmLoopsIterMap_comp w _ _)
+
+lemma isIso_gmLoopsIterMap : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q)
+    [IsIso φ], IsIso (gmLoopsIterMap w φ)
+  | 0, _, _, _, h => h
+  | w + 1, _, _, φ, _ => isIso_gmLoopsIterMap w (gmLoopsMap φ)
+
+instance {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (w : ℕ) (φ : P ⟶ Q) [IsIso φ] :
+    IsIso (gmLoopsIterMap w φ) :=
+  isIso_gmLoopsIterMap w φ
+
 @[ext]
 lemma SPsh.BasePoint.ext {Y : SPsh S} {y y' : Y.BasePoint} (h : ∀ V, y.pt V = y'.pt V) :
     y = y' := by
@@ -93,6 +127,26 @@ def motivicSuspension {E E' : MotSpaceFtOn S} (σ : (circle S ⊗ E) ⊗ gm S �
     motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n + 1) (w + 1) :=
   eqToHom (motivicPiPresheaf_eq E n w) ≫ gmLoopsIterMap w (suspensionPiMap σ n) ≫
     eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm
+
+/-- **`π_{n+1+w, w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1), w+1}(Z)`** for a fibrant pointed space `Z`, on the
+presheaves of groups: the `w`-fold `𝔾ₘ`-loops of
+`π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`. -/
+def loopsP1PiIso (Z : MotSpaceFtOn S) [Z.IsFibrant] (n w : ℕ) :
+    gmLoops^[w] (piGrp (loopsP1 Z) n) ≅ gmLoops^[w + 1] (piGrp Z (n + 1)) :=
+  @asIso _ _ _ _ (gmLoopsIterMap w (loopsP1PiMap Z n))
+    (@isIso_gmLoopsIterMap _ w _ _ (loopsP1PiMap Z n) inferInstance)
+
+/-- **The suspension map is the map of `π_{n+1+w, w}` that `R E ⟶ Ω^{2,1} R E'` induces, followed
+by the isomorphism `π_{n+1+w, w}(Ω^{2,1} R E') ≅ π_{n+2+(w+1), w+1}(R E')`.** -/
+theorem motivicSuspension_eq_comp_loopsP1PiIso {E E' : MotSpaceFtOn S}
+    (σ : (circle S ⊗ E) ⊗ gm S ⟶ E') (n w : ℕ) :
+    motivicSuspension σ n w = eqToHom (motivicPiPresheaf_eq E n w) ≫
+      gmLoopsIterMap w (piGrpMap (suspensionLift σ) n) ≫
+        (loopsP1PiIso E'.fibrantReplacement n w).hom ≫
+          eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm :=
+  (congrArg (fun φ ↦ eqToHom (motivicPiPresheaf_eq E n w) ≫ φ ≫
+    eqToHom (motivicPiPresheaf_eq E' (n + 1) (w + 1)).symm) (gmLoopsIterMap_comp w _ _)).trans
+    (congrArg (eqToHom (motivicPiPresheaf_eq E n w) ≫ ·) (Category.assoc _ _ _))
 
 end MotSpaceFtOn
 end AtlasOfSpheres

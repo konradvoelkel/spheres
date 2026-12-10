@@ -698,8 +698,8 @@ TauCeti's long exact sequence is an isomorphism `π_{n+2}(Map_*(∂Δ[1], K)) �
 fibre, and evaluation at the vertex `0` maps `Map_*(∂Δ[1], K)` to `K`; together `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`
 (`PtSSet.loopPi`). `π` of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` lands in the kernel because the composite to
 `Map_*(∂Δ[1], Z(V))` factors through the based paths. The circle is `Δ[1]/∂Δ[1]` as a pushout in every universe
-(`PtSSet.circle`); the spheres of `MotSphere` are its smash powers since the seventh part. Not formalized: that the two
-maps are isomorphisms (`Map_*(S¹, K)` is the fibre; the sequence of the homotopy fibre splits).
+(`PtSSet.circle`); the spheres of `MotSphere` are its smash powers since the seventh part. That the two maps are
+isomorphisms is the ninth part.
 The sixth part (2026-12-10, `MotivicSuspensionMap.lean`): the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a
 map `σ : (S¹ ∧ E) ∧ 𝔾_m ⟶ E'`, on the presheaves of groups before sheafification
 (`MotSpaceFtOn.motivicSuspension σ n w : motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)`): `π_{n+1}` of
@@ -710,9 +710,9 @@ The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a defin
 `π_{s+2n,w+n}(S^{2n,n})`, `n ≥ N = max(−w, w − s + 2, 0)`, runs along its suspension maps (`stablePiSequence`); it is
 abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
 formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
-the definition rests on beyond the unstable sheaves: that the two maps of the fifth part are isomorphisms, so that the
-maps of the sequence are the `P¹`-suspension maps of the literature; that the colimit is the homotopy sheaf of the
-sphere spectrum in `SH(S)` (no spectra are defined) and does not depend on the start.
+the definition rests on beyond the unstable sheaves: that the colimit is the homotopy sheaf of the sphere spectrum in
+`SH(S)` (no spectra are defined) and does not depend on the start. (That the two maps of the fifth part are
+isomorphisms: the ninth part.)
 The eighth part (2026-12-11, `PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
 chosen extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.motivicSuspension_eq_of_lift`). Two maps `B ⟶ Y` to a motivically
 fibrant presheaf that agree along a map `A ⟶ B` with the left lifting property against the `J`-fibrations are the ends
@@ -721,6 +721,21 @@ of a map `B ⟶ Y^{Δ[1]}` that is constant on `A` (`SPsh.exists_path_of_comp_eq
 two maps of Kan complexes joined by such a path agree on `π_{n+1}` (`KanAux.π_map_eq_of_path`): the end
 `Fun(Δ[1], X) ⟶ Fun(Δ[0], X)` at a vertex is a trivial fibration, so injective on `π_{n+1}` by the long exact sequence,
 and both ends are retractions of the constant paths.
+The ninth part (2026-12-11, `PointedLoops.lean`, `MotivicLoopsPi.lean`, `KanFibration.lean`): the two maps of the fifth
+part are isomorphisms, so `π_{n+1+w,w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1),w+1}(Z)` on the presheaves of groups for fibrant `Z`
+(`MotSpaceFtOn.loopsP1PiIso`), and the suspension map of the sixth part is the map that `R E ⟶ Ω^{2,1} R E'` induces
+on `π_{n+1+w,w}`, followed by that isomorphism (`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`): the suspension
+map `[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾_m, E']` in its adjoint form. `Map_*(S¹, K)` is the fibre of the path fibration
+(`PtSSet.loopToFiber_fiberToLoop`, `fiberToLoop_loopToFiber`): the circle is a pushout of `Δ[1]` along `∂Δ[1] ⟶ Δ[0]`,
+the product with `T` preserves it, so a family `T ⟶ Fun(Δ[1], X)` of paths whose ends are one family of points is a
+family of maps from the circle (`KanAux.circleDesc`); hence `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` for a Kan complex `K`
+(`PtSSet.loopPi_circle_bijective`). The homotopy fibre `F(V)` of `Z(𝔾_m × V) ⟶ Z(V)` is the base change of the path
+fibration of `Z(V)`, whose total space has trivial homotopy groups, and the restriction has the section of the
+projection `𝔾_m × V ⟶ V`; by the two long exact sequences, `π_{m+1}(F(V))` maps bijectively onto the kernel of
+`π_{m+1} Z(𝔾_m × V) ⟶ π_{m+1} Z(V)` (`MotSpaceFtOn.gmFiberPiMap_app_bijective`;
+`KanAux.exists_π_map_eq_of_isPullback`, `π_map_injective_of_isPullback`). Reading the map as the suspension map of
+the literature still rests on what the unstable sheaves rest on (homotopy classes as the homotopy groups of the
+fibrant replacement; the homotopy fibre as the derived `𝔾_m`-loops): no homotopy category is formalized.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
