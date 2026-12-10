@@ -4043,3 +4043,103 @@ have to decide; if unclear, make it go to didn't understand").
 - 2026-12-10 | AsokFasel2015JAMS, arXiv 1209.5631v4 (the literature cache), text layer | Theorem 3, p. 3 (k infinite
   perfect, char ≠ 2: 0 → F_5 → π_3(A³ ∖ 0) → GW^3_4 → 0, F_5 a quotient of T_5, T_5 → F_5 an isomorphism after 4-fold
   contraction) | erratum abh_2023_thm_7_2_2_part_3_small_d (the case d = 3 Fasel names)
+
+## Log, 2026-12-10 (Claude, the notes: the twelve doubts of the language pass, resolved against the sources)
+
+The language pass over the notes (2026-12-10) left twelve places where a sentence looked wrong or unclear. Each was
+read at its locator by claude-fable-5-2, from the literature cache. No verification level changed: the note
+`beyond_c2_a_torsion_period` stays `unverified` (no source states its period), the others were `citation_checked` and
+stay so with the corrected wording. Three doubts needed no source: `sphere_s0_unit_reals` loses the clause "which is
+why they come first among the spheres" (it said nothing checkable); the pointer of `thomas_zahler_gamma_1` to
+`mrw_beta_family_nonzero` is right, since that family's statement records Theorem 2.12 c) beside b); the title of
+`james_two_primary_orders` and the representation in `segal_c2_weight_zero_splitting` change a letter only ($n$ for
+$m$, as in the note's text; $U$ for Segal's $W$, to keep it apart from $W_H$).
+
+- 2026-12-10 | HellerOrmsby2014Galois, arXiv 1401.4728v3 (the literature cache, sha256 2abcb7ff77956fb9), text layer |
+  Corollary 1.3 and the paragraph before it, pp. 2–3 | Araki and Iriye "compute the groups π_m S_{C_2} for m ≤ 8";
+  "If k is a real closed field, then π_m(S_k)^∧_2, 0 ≤ m ≤ 8, is the 2-completion of the values displayed in the
+  following table" | note beyond_real_closed_fields: the groups it lists (Z², …, (Z/240)² ⊕ Z/16 ⊕ Z/2, (Z/2)⁷) are
+  the table's, before completion; the wording said they were the 2-completions
+- 2026-12-10 | BehrensShah2020, arXiv 1908.08378v3 (the literature cache, sha256 2a212186ba4342d1), text layer | (7.3),
+  footnote 8, Theorem 7.4 and its proof, p. 27 | footnote 8: π_{i,j} and λ_{i,j} are indexed by the paper's bigrading,
+  "not Landweber's"; proof: outside the region λ_{i,j} → (π_{i,j})_{a-tors} is an isomorphism and "James periodicity
+  implies" λ_{i,j} ≅ λ_{i,j+2^{γ(i−1)}} | note beyond_c2_a_torsion_period (one notation: λ^S_{w,s−w}, written
+  λ_{s,w} by Behrens–Shah); erratum behrens_shah_thm_7_4_period
+- 2026-12-10 | Iriye1982, journal scan (the literature cache, sha256 8886bccca249595f) | Table 2, p. 743 (PDF p. 12),
+  page image at 130 and 260 dpi, all rows | rows 4–13 by q mod 8 (rows 0–3 as logged on 2026-12-06): 4: 2,0,0,8,2,0,2,16;
+  5: 2,0,0,8,2,0,2,16; 6: 2²,2,0,8,4,0,2²,16+2; 7: 2³, 240+2, 2, 240+4, 2², 240, [6(16): 2; 14(16): 2²], [7(16):
+  240+16+2; 15(16): 32+120+2]; 8: 2⁵, 2⁴, 4, 8, 2⁴, 2³, [6(16): 4; 14(32): 4+2; 30(32): 4²], [7(16): 16+2; 15(16):
+  32+2]; 9: 2³, 2⁷, 8+2, 8, 2², 2⁵, [6(16): 4+2; 14(32): 4+2²; 30(64): 4²+2; 62(64): 8+4+2], [7(16): 16+2; 15(32):
+  32+2; 31(32): 64+2]; 10: 2+3, 2⁴, 8+2²+3, 8, 3, 2², [6(16): 2³+3; 14(32): 2⁴+3; 30(64): 4+2³+3; 62(64): 8+2³+3],
+  [7(16): 16; 15(32): 32; 31(64): 64; 63(64): 128]; 11: 2, 504+2², 8+2, 8²+63, 0, 504, [6(16): 2²; 14(32): 2³; 30(64):
+  4+2²; 62(128): 8+2²; 126(128): 16+2²], [7(16): 32+252; 15(32): 64+252; 31(64): 128+252; 63(64): 256+252]; 12: 2, 2²,
+  8, 8, 0, 0, [6(16): 2; 14(32): 2²; 30(64): 4+2; 62(128): 8+2; 126(128): 16+2], [7(16): 16; 15(32): 32; 31(64): 64;
+  63(128): 128; 127(128): 256]; 13: 2, 2²+3, 8, 8+3, 0, 3, [6(16): 2; 14(32): 2²; 30(64): 4+2; 62(128): 8+2; 126(128):
+  16+2], [7(16): 16+3; 15(32): 32+3; 31(64): 64+3; 63(128): 128+3; 127(128): 256+3] | the minimal periods of rows 0–13
+  are 2, 4, 4, 8, 8, 8, 8, 16, 32, 64, 64, 128, 128, 128, which is 2^{γ(s+1)} in every row; the printed 2^{γ(s−1)} is 1,
+  1, 2, 4, 4, 8, 8, 8, 8, 16, 32, 64, 64, 128, equal to them only for s = 5, 6, 13. Note beyond_c2_a_torsion_period and
+  erratum behrens_shah_thm_7_4_period: "too small for s ≤ 3" becomes "for s ≤ 4 and 7 ≤ s ≤ 12"; new counterexamples
+  s = 4 ((4,1): Z/8, (4,−3): Z/16, both cells in the atlas with these a-torsion summands) and s = 7 ((7,1): Z/2,
+  (7,−7): (Z/2)²); the range of Landweber's "m > n" reading, 2^{γ(s)}, fails at s = 0, 1, 3, 7, 8, 9, 11
+- 2026-12-10 | Hoyois2024MotivicSphere, arXiv 2410.16757v1 (the literature cache, sha256 fdea25cf1cc36209), text layer
+  | Proposition 5.6 and Remark 5.7, p. 10 | "If −1 is a unit sum of squares in each henselian local ring of S, then
+  ⟨−1⟩ = 1 in MS_S[1/2]"; the condition "holds in Z[i]^h_(1+i) but fails in Z/4. We do not know whether ⟨−1⟩ = 1 in
+  MS_{Z/4}[1/2]" | note hoyois_sphere_without_a1: 2 is inverted in the category, not in the ring Z/4 (the wording
+  "over Z/4 with 2 inverted" read as the zero ring); the passage is now cited on the note
+- 2026-12-10 | Browder1969, journal scan (the literature cache, sha256 c193503233aa6885), text layer | pp. 157 and 178
+  | p. 157: Haefliger showed that Kervaire's invariant and "the invariant of Pontrjagin [17] for 2, 6, and 14
+  dimensional framed manifolds" could be defined in a common fashion; Pontrjagin's invariant is nonzero for certain
+  framings on S¹×S¹, S³×S³ and S⁷×S⁷; p. 178: "the framed S¹×S¹, S³×S³, and S⁷×S⁷ of Pontrjagin" | note
+  kervaire_invariant_one: the attribution of the three framed manifolds to Pontryagin is Browder's and is now worded
+  so; Pontrjagin's book ([17]) was not read
+- 2026-12-10 | Ravenel2003, online PDF of the second edition (6 March 2008; the literature cache, sha256
+  f3a092a9ba02c5df), text layer | Theorem 1.1.14 and the paragraph after Theorem 1.1.13, p. 5 (PDF p. 17) | "The image
+  of J is also known to a direct summand"; "For p ≥ 3 the p-component of coker J has the following generators in
+  dimensions ≤ 3pq − 6 (where q = 2p − 2), each with order p": β₁ ∈ π_{pq−2}, α₁β₁ ∈ π_{(p+1)q−3}, β₁² ∈ π_{2pq−4},
+  α₁β₁² ∈ π_{(2p+1)q−5}, β₂ ∈ π_{(2p+1)q−2}, α₁β₂ ∈ π_{(2p+2)q−3}, β₁³ ∈ π_{3pq−6} | notes
+  odd_torsion_outside_image_of_j (the theorem covers every stem up to 3pq − 6; the comparison with the atlas is
+  restricted to the stems where it has the whole group: below 91 all but 70, 71, 84–87, 90, recomputed from the built
+  data, no mismatch) and three_primary_classes_stems_31_80 ("β₁ and six further classes")
+- 2026-12-10 | Rondigs2016EtaInverted, arXiv 1602.08798v3 (the literature cache, sha256 f93e31dd33a7fed5), text layer |
+  Introduction, pp. 1–2 | Guillou and Isaksen's work "computes π_{n+k,n} 1^∧_2[1/η] for all integers n and k over the
+  complex and real numbers [10], [11]. It implies that π_{n+3,n} 1^∧_2 is nontrivial"; "The next task is to determine
+  π_{n+3,n} 1[1/η]" | note eta_inverted_sphere: the nonvanishing is that of the 2-completed η-inverted sphere; as
+  printed (without [1/η]) it would contradict the atlas's cells π_{4,1} = π_{5,2} = 0 over C, 2-completed (table
+  dugger_isaksen_c_motivic_mw_stems_3_4)
+- 2026-12-10 | Guillou–Isaksen, *The η-local motivic sphere*, arXiv 1406.7733v1 (not an atlas reference; the literature
+  cache, sha256 7ea01e3291d41ed6), text layer | Conjecture 1.3 and Remark 1.4, pp. 2–3 | conditional on Conjecture
+  1.2: π_{*,*}(S^{0,0}[η^{−1}]) ≅ F_2[η^{±1}, μ, ε]/ε² (2-complete), η, μ, ε of degrees (1,1), (9,5), (8,5); so
+  Milnor–Witt stem 3 is F_2[η^{±1}]·ε, one Z/2 in every weight (the last step is the atlas's arithmetic) | note
+  eta_inverted_sphere (verification note)
+- 2026-12-10 | Guillou–Isaksen, *The η-inverted R-motivic sphere*, arXiv 1510.01283v2 (not an atlas reference; the
+  literature cache, sha256 7bd2ec1a100f6f88), text layer; Theorem 1.1 also on the page image of p. 2 (150 dpi) |
+  Introduction, p. 1; Theorem 1.1, p. 2; Theorem 6.2, Corollary 6.3 and Table 5, pp. 13–14 | "In [AM] and [GI], the
+  η-inverted C-motivic 2-completed stable homotopy groups … were explicitly computed to be F_2[η^{±1}][μ, ε]/ε²";
+  Theorem 6.2: over R the ring is generated over Z_2[η^{±1}] by 1 and P^{2^{n−1}k}λ_n (n ≥ 2, k ≥ 0), in the
+  Milnor–Witt (2^{n+1}k + 2^n − 1)-stem, annihilated by 2^{n+1}; Table 5: Milnor–Witt stem 3, generator λ_2,
+  2³-torsion. Theorem 1.1 (2) and Corollary 6.3 print "k > 1" for the (4k − 1)-stems, which leaves out the 3-stem that
+  Theorem 6.2, Table 5 and the introduction ("the generator of the Milnor-Witt 3-stem") contain | note
+  eta_inverted_sphere (verification note): Z/8 in every weight over R, agreeing with the 2-part of the atlas's family
+  bh_eta_periodic_over_r_4n_minus_1
+- 2026-12-10 | Hopkins2002ICM, arXiv math/0212397v1 (the literature cache, sha256 e50925e0a8415928), text layer | §5.2,
+  proceedings' pp. 294–295 | "The obstruction to the existence of an x′ with residue 1 is the Yoneda class ν of this
+  extension"; "12ν = 0. In fact the group H¹(G; A_4) is cyclic of order 12 with ν as a generator. The group π_3 tmf =
+  Z/24 is assembled from H¹(G; A_4) and H³(G; A_6) = Z/2, and sits in an exact sequence 0 → H³(G; A_6) → π_3 tmf →
+  H¹(G; A_4) → 0" | note tmf_and_24: "a class of order 12, extended by a Z/2" becomes "it generates a group of order
+  12, the quotient of π_3 tmf by a Z/2"
+- 2026-12-10 | Bredon1968, scan of the proceedings volume (the literature cache, sha256 a04e1a8e75f07b7c), text layer |
+  the paragraphs after Theorem B (p. 283), after Theorem C (p. 284) and after the Corollary (p. 285) | "This result is
+  best possible (stably) in the sense, for example, that if j = 1 and d < 4 then any value of {f^G} ∈ π_1 is
+  possible"; "This result is best possible in the sense that, for example, if j = 1 and k = 1 or k ≡ 0 (4) then such
+  maps f exist (when n and t are sufficiently large; see [3]) with {f} ≠ 0"; of the Corollary: "in the stable
+  category it is best possible" | note bredon_fixed_and_underlying_images: "best possible stably" is said of both
+  theorems, no longer of the coweight 3 clause alone
+- 2026-12-10 | HatcherVBKT (the literature cache's `refs/hatcher_vbkt.pdf`, sha256 04282b30dfa63051), text layer |
+  Theorem 4.7 and the two sentences after it; the end of its proof | "e(J_C f) = ±β_k/k where β_k is defined via the
+  power series x/(e^x − 1) = Σ_i β_i x^i/i!"; "The numbers β_k are known in number theory as Bernoulli numbers"; β_1 =
+  −1/2 | notes bernoulli_denominators and zeta_values_and_j now write B_k, as e8_and_240 does (Hopkins's B_{2k}, the
+  same numbers: −B_4/8 = 1/240); β_k stays the name of the classes of the beta family
+- 2026-12-10 | IsaksenWangXu2023, arXiv 2001.04511v3 (the literature cache, sha256 f79cf973414fb3c1), text layer | §1.4,
+  the paragraph before Theorem 1.5 | Θ_n "has a subgroup Θ^{bp}_n, which consists of homotopy spheres that bound
+  parallelizable manifolds" | note exotic_spheres_and_zeta now writes bP_{n+1}, Kervaire–Milnor's name for this
+  subgroup, as exotic_spheres_and_coker_j does

@@ -17570,9 +17570,8 @@ notes:
       The $0$-sphere is $S^0=\{\pm1\}\subset\mathbb{R}$, the real numbers of absolute value $1$. Multiplication in
       $\mathbb{R}$ restricts to it, so it is a topological group, trivially. It is the first of the four unit spheres of
       the normed division algebras $\mathbb{R},\mathbb{C},\mathbb{H},\mathbb{O}$ (of dimensions $1,2,4,8$):
-      $S^0,S^1,S^3,S^7$. By Adams's theorem these are the only spheres that are H-spaces, which is why they come first
-      among the spheres. A division algebra with a norm satisfying $|ab|=|a||b|$ has dimension $1$, $2$, $4$ or $8$
-      (Hurwitz, 1898).
+      $S^0,S^1,S^3,S^7$. By Adams's theorem these are the only spheres that are H-spaces. A division algebra with a norm
+      satisfying $|ab|=|a||b|$ has dimension $1$, $2$, $4$ or $8$ (Hurwitz, 1898).
     about:
       - {atlas: classical_unstable, target: {n: 0}}
     citations:
@@ -17787,13 +17786,12 @@ notes:
     kind: numerology
     title: Why Bernoulli numbers
     text: >-
-      Define $\beta_k$ by $x/(e^x-1)=\sum_k\beta_k x^k/k!$, so $\beta_2=1/6$, $\beta_4=-1/30$, $\beta_{10}=5/66$. The
-      e-invariant, built from the Chern character, sends the complex J-image of a generator of $\pi_{2k-1}(U)$ to
-      $\pm\beta_k/k$ in $\mathbb{Q}/\mathbb{Z}$, so the order of the image of J is divisible by the denominator of
-      $\beta_k/k$. That denominator is the product of the prime powers $p^{\ell+1}$ over the primes $p$ with $p-1\mid
-      k$, where $p^\ell$ is the power of $p$ in $k$. With $k=2n$ this gives $a_n/2$; real K-theory improves the bound to
-      $a_n$. So $a_n$ is twice the denominator of $\beta_{2n}/2n$: $\beta_{10}/10=1/132$ gives $a_5=264$, and
-      $\beta_2/2=1/12$ gives $a_1=24$.
+      Define the Bernoulli numbers $B_k$ by $x/(e^x-1)=\sum_kB_k x^k/k!$, so $B_2=1/6$, $B_4=-1/30$, $B_{10}=5/66$. The
+      e-invariant, built from the Chern character, sends the complex J-image of a generator of $\pi_{2k-1}(U)$ to $\pm
+      B_k/k$ in $\mathbb{Q}/\mathbb{Z}$, so the order of the image of J is divisible by the denominator of $B_k/k$. That
+      denominator is the product of the prime powers $p^{\ell+1}$ over the primes $p$ with $p-1\mid k$, where $p^\ell$
+      is the power of $p$ in $k$. With $k=2n$ this gives $a_n/2$; real K-theory improves the bound to $a_n$. So $a_n$ is
+      twice the denominator of $B_{2n}/2n$: $B_{10}/10=1/132$ gives $a_5=264$, and $B_2/2=1/12$ gives $a_1=24$.
     about:
       - {atlas: classical_stable, source: {k: 3}}
       - {atlas: classical_stable, source: {k: 7}}
@@ -17834,14 +17832,17 @@ notes:
       level: citation_checked
       by: claude
       date: '2026-12-04'
-      note: The values of β_k and the identity a_n = 2·den(β_{2n}/2n), checked against Hatcher's table for n ≤ 6, are the atlas's arithmetic.
+      note: >-
+        The values of B_k and the identity a_n = 2·den(B_{2n}/2n), checked against Hatcher's table for n ≤ 6, are the
+        atlas's arithmetic. Hatcher writes β_k for the Bernoulli numbers (Theorem 4.7, p. 112: x/(e^x − 1) = Σ β_i x^i/i!,
+        re-read on 2026-12-10, claude-fable-5-2); the notes write B_k, since β_k also names the classes of the beta family.
     discovered: 1966
   - id: zeta_values_and_j
     kind: numerology
     title: The zeta function at negative odd integers
     text: >-
-      Bernoulli numbers are values of the Riemann zeta function: Euler's formula $\zeta(1-2n)=-\beta_{2n}/2n$ turns the
-      note on Bernoulli numbers into the statement that $a_n$ is the denominator of $\zeta(1-2n)/2$. For $n=1$ this is
+      Bernoulli numbers are values of the Riemann zeta function: Euler's formula $\zeta(1-2n)=-B_{2n}/2n$ turns the note
+      on Bernoulli numbers into the statement that $a_n$ is the denominator of $\zeta(1-2n)/2$. For $n=1$ this is
       $\zeta(-1)=-1/12$, the value that zeta regularization assigns to the divergent series $1+2+3+\cdots$ (Euler's
       famous formal identity); its half has denominator $24=|\pi^s_3|$. The same $1/12$ lies behind the critical
       dimension of the bosonic string. So the orders of the image of J come from special values of $\zeta$, the start of
@@ -17884,7 +17885,7 @@ notes:
       level: unverified
       by: claude
       date: '2026-12-04'
-      note: Euler's formula ζ(1−2n) = −β_{2n}/2n is standard but was not read at a locator; Baez's slides give only the case n = 1.
+      note: Euler's formula ζ(1−2n) = −B_{2n}/2n is standard but was not read at a locator; Baez's slides give only the case n = 1.
     discovered: 1966
   - id: framed_manifolds_and_lie_groups
     kind: interpretation
@@ -17964,13 +17965,13 @@ notes:
     title: Exotic spheres — the numerators
     text: >-
       Kervaire and Milnor reduced the classification of smooth structures on spheres of dimension $n\ge5$ to stable
-      homotopy. The homotopy $n$-spheres that bound parallelizable manifolds form a cyclic group $\Theta^{bp}_n$. For
+      homotopy. The homotopy $n$-spheres that bound parallelizable manifolds form a cyclic group $bP_{n+1}$. For
       $n=4k-1$ its order is $b_k=2^{2k-2}(2^{2k-1}-1)$ times the numerator of $8\zeta(1-2k)$, which gives $28, 992,
-      8128$ for $n=7, 11, 15$. For $n\not\equiv2 \pmod 4$ there is an exact sequence
-      $0\to\Theta^{bp}_n\to\Theta_n\to\pi^s_n/\operatorname{im}J\to0$. So the values $\zeta(1-2k)$ appear twice: the
-      denominator of $\zeta(1-2k)/2$ is the order of the image of J in stem $4k-1$, and the numerator of $8\zeta(1-2k)$
-      enters the number of homotopy spheres that bound parallelizable manifolds. In stem 7 the J-homomorphism is onto,
-      so the group $\Theta_7$ of homotopy 7-spheres has order 28.
+      8128$ for $n=7, 11, 15$. For $n\not\equiv2 \pmod 4$ there is an exact sequence $0\to
+      bP_{n+1}\to\Theta_n\to\pi^s_n/\operatorname{im}J\to0$. So the values $\zeta(1-2k)$ appear twice: the denominator
+      of $\zeta(1-2k)/2$ is the order of the image of J in stem $4k-1$, and the numerator of $8\zeta(1-2k)$ enters the
+      number of homotopy spheres that bound parallelizable manifolds. In stem 7 the J-homomorphism is onto, so the group
+      $\Theta_7$ of homotopy 7-spheres has order 28.
     about:
       - {atlas: classical_stable, source: {k: 7}}
       - {atlas: classical_stable, source: {k: 11}}
@@ -17984,7 +17985,7 @@ notes:
       level: citation_checked
       by: claude
       date: '2026-12-04'
-      note: The values 28, 992, 8128 are in IWX (p. 10) and were recomputed from ζ(−3) = 1/120, ζ(−5) = −1/252, ζ(−7) = 1/240. The comparison with the image of J and |Θ_7| = 28 combine the cited statements with the note zeta_values_and_j; that combination is the atlas's. On 2026-12-04 (claude-opus-5-5) the values 28, 992, 8128 and the order formula were read in Kervaire–Milnor (pp. 512, 530–531).
+      note: The values 28, 992, 8128 are in IWX (p. 10) and were recomputed from ζ(−3) = 1/120, ζ(−5) = −1/252, ζ(−7) = 1/240. The comparison with the image of J and |Θ_7| = 28 combine the cited statements with the note zeta_values_and_j; that combination is the atlas's. On 2026-12-04 (claude-opus-5-5) the values 28, 992, 8128 and the order formula were read in Kervaire–Milnor (pp. 512, 530–531). The note writes bP_{n+1}, Kervaire–Milnor's name, for the group that IWX call Θ^{bp}_n (Theorem 1.5).
   - id: bredon_landweber_coweight_zero
     kind: numerology
     title: Coweight zero, fixed points and the powers of 2
@@ -18037,10 +18038,11 @@ notes:
       Bredon announced, without proofs, which stable classes occur as the fixed points or as the underlying map of a
       $C_2$-map. For $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ (Theorem B): in coweight $s-w=1$, $\phi=0$ for $s\geq4$; in
       coweight 2, $\phi=0$ for $s\geq7$; in coweight 3 the image lies in $2\pi_3$, $4\pi_3$, $8\pi_3$ for $s=8$, $9$,
-      $\geq10$ (best possible stably). For $s\geq2w$ every class of $\pi_{s-w}$ is reached, by a map $g\wedge g$. For
+      $\geq10$. For $s\geq2w$ every class of $\pi_{s-w}$ is reached, by a map $g\wedge g$. For
       $\psi\colon\pi^{C_2}_{s,w}\to\pi_s$ (Theorem C): $\psi=0$ for $s=1$ unless $w=1$ or $4\mid w$; for $s=2$ unless
       $w=2$ or $w\equiv0,1\pmod4$; for $s=6$ unless $w=4$ or $w\equiv0,2,3\pmod8$; for $s=3$ the image lies in $2\pi_3$
-      or $12\pi_3$, or is $0$, depending on $w$. The exceptions come from nonzero fixed point maps. For maps from an
+      or $12\pi_3$, or is $0$, depending on $w$. The exceptions come from nonzero fixed point maps. Bredon calls both
+      theorems best possible stably: in coweight 1, for example, every class occurs for $s<4$. For maps from an
       antipodal sphere to a trivial one, the case $s=1$ goes back to J. H. C. Whitehead (1941). These are properties of
       maps, not cells, so they stay in a note.
     about:
@@ -18063,7 +18065,9 @@ notes:
         Bredon 1968 read on the page images, pp. 281–285 and 291. The translation to $(s,w)$ is the reference note's:
         Theorem B's $d$ and $j$ are $s$ and $s-w$, Theorem C's $j$ and $k$ are $s$ and $w$. Theorem C allows any $k$;
         the note does not restrict $w$. Bredon 1967's coweight 1–3 statements (pp. 271–272) were read on 2026-12-05 and not
-        compared line by line with Theorem B here.
+        compared line by line with Theorem B here. On 2026-12-10 (claude-fable-5-2) the sentences on "best possible"
+        were re-read in the scan's text layer (pp. 283–285): Theorem B is best possible "(stably)", with the example of
+        coweight 1; Theorem C for $n$ and $t$ sufficiently large; its Corollary "in the stable category".
   - id: thomas_zahler_gamma_1
     kind: beyond
     title: '$\gamma_1\neq0$ for $p\geq5$, and the controversy around it (Thomas–Zahler)'
@@ -18077,7 +18081,8 @@ notes:
       $\gamma_1=0$, but that on re-examining the proof they concluded the opposite; they prove $\gamma_1\neq0$ for
       $p\geq5$ by another method, as a nonzero multiple of $\alpha_1\beta_{p-1}$, and also
       $\alpha_1\beta_{p-1}\beta_s=0$ for $s\geq3$. For $p\geq7$ Miller–Ravenel–Wilson later proved $\gamma_t\neq0$ for
-      all $t$ (`mrw_beta_family_nonzero`); for $p=5$ and $t\geq2$ no source has been read here.
+      all $t$ (recorded with their $\beta_t$ in `mrw_beta_family_nonzero`); for $p=5$ and $t\geq2$ no source has been
+      read here.
     about:
       - {atlas: classical_stable, source: {k: 189}}
     citations:
@@ -18201,9 +18206,10 @@ notes:
       $\pi_{w,w}(\mathbb{1})=W(k)$ for $w>0$. Röndigs proved that nothing survives in Milnor–Witt stems 1 and 2: there
       the groups of the $\eta$-inverted sphere are zero over every field of characteristic $\neq2$, and this vanishing
       enters the computation of the first line by Röndigs, Spitzweck and Østvær. Stem 3 is different: Röndigs recalls
-      that Guillou and Isaksen's computation of the 2-completed $\eta$-inverted stems makes stem 3 of the 2-completed
-      sphere nonzero over $\mathbb{R}$ and $\mathbb{C}$. In high weight the atlas holds the integral counterparts: $0$
-      in stems 1 and 2 (`oro_vanishing_nonreal`) and $W(k)$ in stems 0 and 3 (`or_eta_periodic_witt`).
+      Guillou and Isaksen's computations over $\mathbb{R}$ and $\mathbb{C}$, by which stem 3 of the 2-completed
+      $\eta$-inverted sphere is nonzero (integrally: `bh_eta_periodic_stems_4n_minus_1`). In high weight the atlas holds
+      the integral counterparts: $0$ in stems 1 and 2 (`oro_vanishing_nonreal`) and $W(k)$ in stems 0 and 3
+      (`or_eta_periodic_witt`).
     about:
       - {atlas: motivic_stable, source: {s: 1, w: 1}}
       - {atlas: motivic_stable, source: {s: 2, w: 2}}
@@ -18222,7 +18228,12 @@ notes:
         $\eta$ as keeping what survives in every weight, the sphere's own zero line ($\pi_{w,w}=W(k)$, the atlas's
         `morel_stable_zero_line`) and the pointers to the atlas's rule and family in high weight are the atlas's; Guillou
         and Isaksen's result is quoted from Röndigs (p. 2, where the nonvanishing is printed for the 2-completed sphere,
-        without $[1/\eta]$), not read.
+        without $[1/\eta]$). On 2026-12-10 (claude-fable-5-2) their two papers were read to settle which sphere is meant
+        (arXiv 1406.7733v1, pp. 2–3; arXiv 1510.01283v2, pp. 1–2 and 13–14): both compute the 2-completed
+        $\eta$-inverted sphere, whose Milnor–Witt stem 3 is $\mathbb{Z}/2$ in every weight over $\mathbb{C}$ and
+        $\mathbb{Z}/8$ over $\mathbb{R}$. Without $[1/\eta]$ the sentence would contradict the atlas: over $\mathbb{C}$
+        the 2-completed $\pi_{4,1}$ and $\pi_{5,2}$ are $0$ (`dugger_isaksen_c_motivic_mw_stems_3_4`). The integral
+        groups of `bh_eta_periodic_stems_4n_minus_1` are as read by that family's verifier, not re-read here.
   - id: witt_ring_of_finite_fields
     kind: interpretation
     title: '$W(\mathbb{F}_q)$ — $\mathbb{Z}/4$ or $\mathbb{Z}/2[\epsilon]/\epsilon^2$, depending on $q$ mod 4'
@@ -18522,13 +18533,14 @@ notes:
       Over a real closed field $k$, such as $\mathbb{R}$, Heller and Ormsby show that the Galois functor from
       $C_2$-spectra to motivic spectra over $k$ is fully faithful after completing at a prime $p$ and at $\eta$; by Hu,
       Kriz and Ormsby, over such fields completing at 2 and $\eta$ is the same as completing at 2. Hence the 2-completed
-      stems $\pi_{m,0}(\mathbb{1}_k)$, $0\le m\le8$, are the 2-completions of Araki and Iriye's $C_2$-equivariant stems:
-      $\mathbb{Z}^2$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/24)^2\oplus\mathbb{Z}/8$, $\mathbb{Z}/2$,
-      $0$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$, $(\mathbb{Z}/2)^7$. For
-      $\mathbb{R}$ and $m\le4$ the atlas holds the integral groups (`bhs_c2_weight_zero`, `araki_iriye_low_stems`), so
-      2-completed copies add nothing. Outside the atlas lie the other real closed fields, which are not among its bases,
-      and stems 5 to 8, which are beyond its window. Representation spheres go to powers of the suspension of
-      $\operatorname{Spec}k[i]$, not to the atlas's $S^{p,q}$; only weight 0 can be compared.
+      stems $\pi_{m,0}(\mathbb{1}_k)$, $0\le m\le8$, are the 2-completions of Araki and Iriye's $C_2$-equivariant stems;
+      before completion these are $\mathbb{Z}^2$, $(\mathbb{Z}/2)^3$, $(\mathbb{Z}/2)^3$,
+      $(\mathbb{Z}/24)^2\oplus\mathbb{Z}/8$, $\mathbb{Z}/2$, $0$, $(\mathbb{Z}/2)^3$,
+      $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$, $(\mathbb{Z}/2)^7$. For $\mathbb{R}$ and $m\le4$ the
+      atlas holds the integral groups (`bhs_c2_weight_zero`, `araki_iriye_low_stems`), so 2-completed copies add
+      nothing. Outside the atlas lie the other real closed fields, which are not among its bases, and stems 5 to 8,
+      which are beyond its window. Representation spheres go to powers of the suspension of $\operatorname{Spec}k[i]$,
+      not to the atlas's $S^{p,q}$; only weight 0 can be compared.
     about:
       - {atlas: motivic_stable, source: {s: 0, w: 0}}
       - {atlas: motivic_stable, source: {s: 1, w: 0}}
@@ -18549,6 +18561,9 @@ notes:
         findings file of 1401.4728: $m=0$ is $\mathbb{Z}^2$, $m=7$ is $(\mathbb{Z}/240)^2\oplus\mathbb{Z}/16\oplus\mathbb{Z}/2$,
         $m=8$ is $(\mathbb{Z}/2)^7$). Their $\pi_m(\mathbb{S}_k)$ is the atlas's $\pi_{m,0}$. HKO Theorem 1 is stated for
         characteristic 0, which real closed fields have. The comparison with the atlas's items and window is the atlas's.
+        On 2026-12-10 (claude-fable-5-2) Corollary 1.3 was re-read in the text layer of v3: the 2-completed stems are
+        "the 2-completion of the values displayed in the following table", so the groups the note lists are the
+        table's, before completion.
   - id: serre_finiteness
     kind: interpretation
     title: Why almost every homotopy group of a sphere is finite
@@ -18642,12 +18657,12 @@ notes:
     title: The weight-$0$ row of the $C_2$-stems splits over the subgroups of $C_2$
     text: >-
       For a finite group $G$ and a trivial representation $\mathbb{R}^n$, Segal identifies the stable $G$-maps
-      $[S^{\mathbb{R}^n\oplus W};S^W]_G$ with $\bigoplus_H\pi^s_n(BW_H)$, summed over the conjugacy classes of subgroups
+      $[S^{\mathbb{R}^n\oplus U};S^U]_G$ with $\bigoplus_H\pi^s_n(BW_H)$, summed over the conjugacy classes of subgroups
       $H$, where $W_H=N_H/H$ and the classifying space is taken with a disjoint base point. The proof sorts a framed
       $G$-manifold by isotropy type: the part with isotropy $H$ is induced from a free $W_H$-manifold. For $G=C_2$ this
       reads $\pi^{C_2}_{n,0}\cong\pi^s_n\oplus\pi^s_n(BC_{2+})=\pi^s_n\oplus\pi^s_n\oplus\pi^s_n(\mathbb{R}P^\infty)$:
       one stable stem from $H=C_2$, and the stable homotopy of $\mathbb{R}P^\infty_+$ from the free part $H=e$. In
-      degree $0$ this is $\mathbb{Z}\oplus\mathbb{Z}$, the Burnside ring $A(C_2)$; Segal notes that a self-map of $S^W$
+      degree $0$ this is $\mathbb{Z}\oplus\mathbb{Z}$, the Burnside ring $A(C_2)$; Segal notes that a self-map of $S^U$
       is determined by the degrees of its restrictions to the fixed points of the subgroups.
     about:
       - {atlas: c2_stable, source: {s: 0, w: 0}}
@@ -18670,7 +18685,8 @@ notes:
         Read on the page images of the scan, pp. 60–61 (170 dpi). Proposition 2 prints $\pi^S_n(BW_H)$; that this is the
         stable homotopy of $BW_H$ with a disjoint base point is the atlas's reading, from Proposition 4 ($BW_H^+$) and from
         degree $0$, where it must give $A(G)$. The specialization to $C_2$ ($W_e=C_2$, $W_{C_2}=1$, $BC_2=\mathbb{R}P^\infty$)
-        and the splitting $\pi^s_n(X_+)=\pi^s_n\oplus\pi^s_n(X)$ are the atlas's.
+        and the splitting $\pi^s_n(X_+)=\pi^s_n\oplus\pi^s_n(X)$ are the atlas's. The note writes $U$ for the
+        representation that Segal calls $W$, to keep it apart from $W_H$.
   - id: odd_primary_exponents_p_gt_3
     kind: numerology
     title: The odd-primary exponent $p^n$ of $S^{2n+1}$ ($p>3$)
@@ -18781,7 +18797,7 @@ notes:
         conjecture that his elements lie in the image of J (p. 219) is not used. Hoffman's result is as Gray cites it.
   - id: james_two_primary_orders
     kind: numerology
-    title: No element of order $2^{2m+1}$ on $S^{2m+1}$ (James)
+    title: No element of order $2^{n+1}$ on $S^{n+1}$ for even $n$ (James)
     text: >-
       James's suspension sequence bounds the 2-primary orders sphere by sphere. For $n$ even, $4m$ times
       $\pi_{r+1}(S^{n+1})$ lies in the image of the double suspension from $S^{n-1}$, for some odd $m$ (Theorem 1.21).
@@ -18810,10 +18826,10 @@ notes:
       function on its middle homology mod 2. Browder showed in 1969 that it is zero unless the dimension is $2^{j+1}-2$,
       and that in dimension $2^{j+1}-2$ a framed manifold of Kervaire invariant one exists if and only if the class
       $h_j^2$ of the Adams spectral sequence survives; the elements it then detects are called $\theta_j$ and lie in
-      stem $2^{j+1}-2$. Pontryagin's framings of $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ give stems 2, 6
-      and 14, and Mahowald and Tangora's proof that $h_4^2$ survives gives stem 30. Barratt, Jones and Mahowald added
-      62; Hill, Hopkins and Ravenel excluded every dimension from 254 on; and Lin, Wang and Xu showed that $h_6^2$
-      survives. So the dimensions are exactly 2, 6, 14, 30, 62 and 126.
+      stem $2^{j+1}-2$. The framings of $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ that Browder credits to
+      Pontryagin give stems 2, 6 and 14, and Mahowald and Tangora's proof that $h_4^2$ survives gives stem 30. Barratt,
+      Jones and Mahowald added 62; Hill, Hopkins and Ravenel excluded every dimension from 254 on; and Lin, Wang and Xu
+      showed that $h_6^2$ survives. So the dimensions are exactly 2, 6, 14, 30, 62 and 126.
     about:
       - {atlas: classical_stable, source: {k: 2}}
       - {atlas: classical_stable, source: {k: 6}}
@@ -18839,7 +18855,10 @@ notes:
         in arXiv 0908.3724v4 (p. 2) and Miller's Bourbaki exposé in arXiv 1104.4523v2 (pp. 1029-02, 1029-05), so the exclusion
         of every dimension from 254 on is now cited first-hand. The attribution of 62 to Barratt, Jones and Mahowald is as
         Lin–Wang–Xu and HHR (p. 2) give it; the original was not read. Browder's introduction mentions only an announcement
-        by Barratt and Mahowald for 62.
+        by Barratt and Mahowald for 62. On 2026-12-10 (claude-fable-5-2) pp. 157 and 178 were re-read in the text layer:
+        that the framed $S^1\times S^1$, $S^3\times S^3$ and $S^7\times S^7$ are Pontrjagin's is Browder's attribution
+        (his reference [17], after Haefliger's common definition of the invariants in dimensions 2, 6 and 14);
+        Pontrjagin was not read.
   - id: telescope_conjecture
     kind: interpretation
     title: Periodic families and the telescope conjecture
@@ -19021,14 +19040,14 @@ notes:
     title: $\mathbb{Z}/3$ in stem 10, $\mathbb{Z}/5$ in stem 38, $\mathbb{Z}/7$ in stem 82 — odd torsion outside the image of J
     text: >-
       At an odd prime $p$ the image of J gives the $p$-torsion of the stems $4s-1$ with $(p-1)\mid2s$, starting with
-      $\alpha_1$ in stem $2p-3$. Write $q=2p-2$. The first $p$-torsion outside the image is $\beta_1$ in stem $pq-2$:
-      stem 10 at $p=3$, 38 at $p=5$, 82 at $p=7$. Up to stem $3pq-6$, six more classes follow, each of order $p$:
+      $\alpha_1$ in stem $2p-3$. Write $q=2p-2$. The first $p$-torsion outside the image is $\beta_1$ in stem $pq-2$: 10
+      at $p=3$, 38 at $p=5$, 82 at $p=7$. Up to stem $3pq-6$, only six more generators follow, each of order $p$:
       $\alpha_1\beta_1$, $\beta_1^2$, $\alpha_1\beta_1^2$, $\beta_2$, $\alpha_1\beta_2$, $\beta_1^3$ in stems
       $(p+1)q-3$, $2pq-4$, $(2p+1)q-5$, $(2p+1)q-2$, $(2p+2)q-3$, $3pq-6$. At $p=3$ these are the $\mathbb{Z}/3$ of
       stems 13, 20, 23, 26, 29, 30 outside the image of J; at $p=5$ the $\mathbb{Z}/5$ of stems 45, 76, 83 (and 86, 93,
-      114, where the atlas lacks the whole group). With the image of J this accounts for every $\mathbb{Z}/3$ below stem
-      31 and every summand of order a power of $p\geq5$ below stem 91. From stem 31 on, more 3-primary classes appear
-      (Ravenel's Table A3.4; up to stem 80, see the note `three_primary_classes_stems_31_80`).
+      114, where the atlas lacks the whole group). Where the atlas has the whole group, this and the image of J account
+      for every $\mathbb{Z}/3$ below stem 31 and every summand of $p$-power order, $p\geq5$, below stem 91. From stem 31
+      on, more 3-primary classes appear (Ravenel's Table A3.4; note `three_primary_classes_stems_31_80` up to stem 80).
     about:
       - {atlas: classical_stable, source: {k: 10}}
       - {atlas: classical_stable, source: {k: 13}}
@@ -19055,7 +19074,10 @@ notes:
         Theorem 4.15 as read by the verifier for `mrw_beta_family_nonzero` (2026-12-06, logged), not re-read. The stems
         ($q=4$: 10, 13, 20, 23, 26, 29, 30; $q=8$: 38, 45, 76, 83, 86, 93, 114; $p=7$: 82) and the comparison with the
         atlas's values (every $\mathbb{Z}/3$ below 31, every $p$-power summand for $p\geq5$ below 91) are the
-        atlas's arithmetic.
+        atlas's arithmetic. On 2026-12-10 (claude-fable-5-2) Theorem 1.1.14 was re-read in the text layer (p. 5): the
+        seven classes generate the $p$-component of coker J in dimensions $\leq3pq-6$, so with the image of J they are
+        all the $p$-torsion there. The comparison was recomputed from the built data: below stem 91 the atlas lacks
+        the whole group in stems 70, 71, 84–87 and 90; every other stem agrees.
   - id: three_primary_classes_stems_31_80
     kind: numerology
     title: 'Stems 36 to 78 — the 3-primary classes outside the image of J'
@@ -19106,7 +19128,9 @@ notes:
         ($\langle\beta_1,\beta_{3/2,\beta_2}\rangle$) and is not quoted. The orders 9 are read from "$3x_{45}=\alpha_1\beta_3$"
         and "$3x_{75}=\alpha_1\beta_1^2\beta_2^2$". The comparison with the atlas's values (the 3-parts of the stems 31–80
         from `iwx_stable_stems_20_90` and `classical_stable_pi_62_iwx`, every determined stem agreeing with the image of
-        $J$ plus the table) is the atlas's.
+        $J$ plus the table) is the atlas's. The first sentence rests on Ravenel's Theorem 1.1.14 (p. 5), re-read on
+        2026-12-10 (claude-fable-5-2): $\beta_1$, $\alpha_1\beta_1$, $\beta_1^2$, $\alpha_1\beta_1^2$, $\beta_2$,
+        $\alpha_1\beta_2$, $\beta_1^3$ up to stem 30.
   - id: beyond_rational_motivic_spheres
     kind: beyond
     title: Rational homotopy of motivic spheres
@@ -19184,8 +19208,8 @@ notes:
       an infinite field of characteristic $\neq2$, $\mathbb{A}^1$-localization retracts this map: $K^{MW}_n$, the group
       in these cells, is a direct summand of its non-$\mathbb{A}^1$-invariant counterpart, which is not computed.
       Rationally, the plus part of the sphere is $H\mathbb{Q}$ over every derived scheme; Morel had shown this after
-      $\mathbb{A}^1$-localization over regular bases. Whether $\langle-1\rangle=1$ over $\mathbb{Z}/4$ with $2$ inverted
-      is open (problem `hoyois_minus_one_over_z4`).
+      $\mathbb{A}^1$-localization over regular bases. Whether $\langle-1\rangle=1$ in $\mathrm{MS}_{\mathbb{Z}/4}[1/2]$
+      is open (problem `hoyois_minus_one_over_z4`); here 2 is inverted in the category of spectra, not in the base ring.
     about:
       - {atlas: motivic_stable, source: {s: -5, w: -5}}
       - {atlas: motivic_stable, source: {s: -4, w: -4}}
@@ -19204,13 +19228,17 @@ notes:
       - {ref: Hoyois2024MotivicSphere, locator: 'Theorem 1.2 (p. 2) = Corollary 5.3 (p. 10)'}
       - {ref: Hoyois2024MotivicSphere, locator: 'Remark 5.8(i) (p. 10): the map from Milnor–Witt K-theory and its retraction by A¹-localization'}
       - {ref: Hoyois2024MotivicSphere, locator: 'Theorem 1.3 (p. 2) = Corollary 6.3, with the paragraph before it on Morel'}
+      - {ref: Hoyois2024MotivicSphere, locator: 'Proposition 5.6 and Remark 5.7 (p. 10): ⟨−1⟩ = 1 in MS_S[1/2] if −1 is a unit sum of squares in each henselian local ring of S; not known in MS_{Z/4}[1/2]'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-06'
       note: >-
         Read in arXiv 2410.16757v1, pp. 1–2 and 10 (text layer, typeset). "Direct summand" is the atlas's reading of a
-        retraction. The about cells are the atlas's choice: the zero line $s=w$ of the display window.
+        retraction. The about cells are the atlas's choice: the zero line $s=w$ of the display window. On 2026-12-10
+        (claude-fable-5-2) Proposition 5.6 and Remark 5.7 (p. 10) were re-read in the text layer: the open question is
+        whether $\langle-1\rangle=1$ in $\mathrm{MS}_{\mathbb{Z}/4}[1/2]$, the category with 2 inverted; the base ring
+        stays $\mathbb{Z}/4$.
   - id: serre_odd_primes_even_and_odd_spheres
     kind: beyond
     title: At odd primes an even sphere is two odd spheres, and an odd sphere looks like $S^3$ for a while
@@ -19312,13 +19340,14 @@ notes:
       The spectrum tmf of topological modular forms receives a map from the sphere, and its homotopy is close to the
       ring of modular forms $\mathbb{Z}[c_4,c_6,\Delta]/(c_4^3-c_6^2-1728\Delta)$. Its group $\pi_3\,\mathrm{tmf}$ is
       $\mathbb{Z}/24$, like the 3-stem. There the Hopf map $\nu$ becomes the obstruction to a quadratic differential on
-      the universal elliptic curve, tied to the constant term of the Weierstrass $\wp$-function: a class of order 12,
-      extended by a $\mathbb{Z}/2$. The map from $\pi_{2n}\,\mathrm{tmf}$ to modular forms of weight $n$ is not onto. By
-      Hopkins and Mahowald its image has the basis $a_{i,j,k}c_4^ic_6^j\Delta^k$, with $a=1$ for $i>0$, $j=0$, with
-      $a=2$ for $j=1$, and $a=24/\gcd(24,k)$ for the powers of $\Delta$ alone. So $\Delta$ is not the image of a
-      homotopy class, but $24\Delta$ is, and so is $\Delta^{24}$: the 24 of the 3-stem returns in front of $\Delta$. One
-      consequence, first proved by Borcherds: if $L$ is a positive definite even unimodular lattice of dimension $24k$
-      whose theta series is $c_4^{3k}+x_1c_4^{3(k-1)}\Delta+\dots+x_k\Delta^k$, then $x_k\equiv0\bmod 24$.
+      the universal elliptic curve, tied to the constant term of the Weierstrass $\wp$-function; it generates a group of
+      order 12, the quotient of $\pi_3\,\mathrm{tmf}$ by a $\mathbb{Z}/2$. The map from $\pi_{2n}\,\mathrm{tmf}$ to
+      modular forms of weight $n$ is not onto. By Hopkins and Mahowald its image has the basis
+      $a_{i,j,k}c_4^ic_6^j\Delta^k$, with $a=1$ for $i>0$, $j=0$, $a=2$ for $j=1$, and $a=24/\gcd(24,k)$ for the powers
+      of $\Delta$ alone. So $\Delta$ is not the image of a homotopy class, but $24\Delta$ and $\Delta^{24}$ are: the 24
+      of the 3-stem returns in front of $\Delta$. One consequence, first proved by Borcherds: if a positive definite
+      even unimodular lattice of dimension $24k$ has theta series $c_4^{3k}+x_1c_4^{3(k-1)}\Delta+\dots+x_k\Delta^k$,
+      then $x_k\equiv0\bmod 24$.
     about:
       - {atlas: classical_stable, source: {k: 3}}
     citations:
@@ -19329,7 +19358,11 @@ notes:
       level: citation_checked
       by: claude
       date: 2026-12-07
-      note: Hopkins read in arXiv v1 (claude-opus-5-5, 2026-12-07), with the proceedings' page numbers.
+      note: >-
+        Hopkins read in arXiv v1 (claude-opus-5-5, 2026-12-07), with the proceedings' page numbers. On 2026-12-10
+        (claude-fable-5-2) §5.2 was re-read in the text layer: $\nu$, the class of the extension (5.8), generates
+        $H^1(G;A_4)$, cyclic of order 12, and $\pi_3\,\mathrm{tmf}=\mathbb{Z}/24$ sits in the exact sequence
+        $0\to H^3(G;A_6)\to\pi_3\,\mathrm{tmf}\to H^1(G;A_4)\to0$ with $H^3(G;A_6)=\mathbb{Z}/2$.
   - id: oka_shimomura_beta_products
     kind: beyond
     title: Products of $\beta$-elements for $p\geq5$ (Oka–Shimomura), beyond the window
@@ -19366,11 +19399,12 @@ notes:
     title: The period in the weight of the $a$-torsion of the $C_2$-equivariant stems
     text: >-
       Outside the cone $w-1\leq s\leq2w$, the $a$-torsion of $\pi^{C_2}_{s,w}$ (2-completed) is Landweber's group
-      $\lambda^S_{w,s-w}$ (Behrens–Shah, Theorem 7.4 and its proof), the stable homotopy of a stunted real projective
-      spectrum, and so it is periodic in $w$. The period that Behrens–Shah print, $2^{\gamma(s-1)}$, is too small for
-      $s\leq3$ (erratum `behrens_shah_thm_7_4_period`). James periodicity of the stunted projective spectrum that
-      carries $\lambda_{s,w}$ gives the period $2^{\gamma(s+1)}$, where $\gamma(m)$ counts the $k$ with $0<k\leq m$ and
-      $k\equiv0,1,2,4\bmod8$. For $s=0,\dots,6$ this is $2,4,4,8,8,8,8$, the minimal periods in Iriye's table. No source
+      $\lambda^S_{w,s-w}$, which Behrens–Shah write $\lambda_{s,w}$ (Theorem 7.4 and its proof). It is the stable
+      homotopy of a stunted real projective spectrum, and so it is periodic in $w$. The period that Behrens–Shah print,
+      $2^{\gamma(s-1)}$, is too small for $s\leq4$ and for $7\leq s\leq12$ (erratum `behrens_shah_thm_7_4_period`).
+      James periodicity of the stunted projective spectrum that carries $\lambda_{s,w}$ gives the period
+      $2^{\gamma(s+1)}$, where $\gamma(m)$ counts the $k$ with $0<k\leq m$ and $k\equiv0,1,2,4\bmod8$. For
+      $s=0,\dots,13$ this is $2,4,4,8,8,8,8,16,32,64,64,128,128,128$, the minimal periods in Iriye's table. No source
       read states this period; it is the atlas's own reading.
     about:
       - {atlas: c2_stable, source: {s: 0, w: -1}}
@@ -19381,15 +19415,18 @@ notes:
       - {atlas: c2_stable, source: {s: 3, w: 13}}
     citations:
       - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof; (7.3) (v3, pp. 26–27)', note: 'the a-torsion outside the cone is λ_{i,j}, the homotopy of a stunted projective spectrum; the printed period 2^{γ(i−1)}'}
-      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', note: 'λ^S_{p,q} for 0 ≤ p + q ≤ 13 by q mod 8; minimal periods 2, 4, 4, 8, 8, 8, 8 in rows 0 to 6'}
-      - {ref: Landweber1969, locator: 'Proposition 6.1 and the paragraph before it (p. 135)', note: 'the periodicity Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n behind Theorem 7.4; with its range "isomorphisms if m > n" it would give 2^{γ(s)}, which fails at s = 0, 1 and 3'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', note: 'λ^S_{p,q} for 0 ≤ p + q ≤ 13 by q mod 8, from row 7 on by q mod 16 to 128; minimal periods 2, 4, 4, 8, 8, 8, 8, 16, 32, 64, 64, 128, 128, 128 in rows 0 to 13'}
+      - {ref: Landweber1969, locator: 'Proposition 6.1 and the paragraph before it (p. 135)', note: 'the periodicity Ω^{p,m}_n ≅ Ω^{p+a_m,m}_n behind Theorem 7.4; with its range "isomorphisms if m > n" it would give 2^{γ(s)}, which fails at s = 0, 1, 3, 7, 8, 9 and 11'}
     verification:
       level: unverified
       note: >-
         The period $2^{\gamma(s+1)}$ is the atlas's reading (James periodicity for the cells of $\lambda_{s,w}$), checked
-        only against Iriye's rows 0–6; no source read states it. The cited pages were read on the page images on
+        only against Iriye's table; no source read states it. The cited pages were read on the page images on
         2026-12-07 (Behrens–Shah arXiv 1908.08378v3 pp. 26–27, Iriye p. 743, Landweber p. 135). Konrad asked for the note
-        on 2026-12-07.
+        on 2026-12-07. On 2026-12-10 (claude-fable-5-2) all rows 0–13 of Iriye's Table 2 were read on the page image
+        (130 and 260 dpi): the minimal periods are $2^{\gamma(s+1)}$ in every row, and the printed $2^{\gamma(s-1)}$
+        equals them only for $s=5,6,13$. $\lambda_{s,w}$ is Behrens–Shah's indexing (footnote 8, p. 27),
+        $\lambda^S_{w,s-w}$ Landweber's and Iriye's.
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -20954,14 +20991,17 @@ errata:
       Theorem 7.4 (attributed to Landweber) says that outside the cone $w-1\leq s\leq2w$ the $a$-torsion of
       $\pi^{C_2}_{s,w}$ (2-completed) repeats in $w$ with period $2^{\gamma(s-1)}$, where $\gamma(m)$ counts the
       $0<k\leq m$ with $k\equiv0,1,2,4\bmod8$. Outside the cone the $a$-torsion is $\lambda_{s,w}$, Landweber's
-      $\lambda^S_{w,s-w}$, and Iriye's table of these groups contradicts the period for $s\leq3$: for $s=0$ the printed
-      period is $1$, but the $a$-torsion is $\mathbb{Z}/2$ at $(0,-1)$ and $\mathbb{Z}$ at $(0,-2)$; for $s=1$ it is $1$,
-      but $(1,0)$ has $(\mathbb{Z}/2)^2$ and $(1,-1)$ has $\mathbb{Z}/2$; for $s=2$ it is $2$, but $(2,0)$ has
-      $(\mathbb{Z}/2)^2$ and $(2,-2)$ has $0$; for $s=3$ it is $4$, but $(3,1)$ has $\mathbb{Z}/2$ and $(3,5)$ has
-      $(\mathbb{Z}/2)^2$. The minimal periods in Iriye's rows $s=0,\dots,6$ are $2,4,4,8,8,8,8$.
+      $\lambda^S_{w,s-w}$, and Iriye's table of these groups contradicts the period for $s\leq4$ and for $7\leq
+      s\leq12$: for $s=0$ the printed period is $1$, but the $a$-torsion is $\mathbb{Z}/2$ at $(0,-1)$ and $\mathbb{Z}$
+      at $(0,-2)$; for $s=1$ it is $1$, but $(1,0)$ has $(\mathbb{Z}/2)^2$ and $(1,-1)$ has $\mathbb{Z}/2$; for $s=2$ it
+      is $2$, but $(2,0)$ has $(\mathbb{Z}/2)^2$ and $(2,-2)$ has $0$; for $s=3$ it is $4$, but $(3,1)$ has
+      $\mathbb{Z}/2$ and $(3,5)$ has $(\mathbb{Z}/2)^2$; for $s=4$ it is $4$, but $(4,1)$ has $\mathbb{Z}/8$ and
+      $(4,-3)$ has $\mathbb{Z}/16$; for $s=7$ it is $8$, but $(7,1)$ has $\mathbb{Z}/2$ and $(7,-7)$ has
+      $(\mathbb{Z}/2)^2$. The minimal periods in Iriye's rows $s=0,\dots,13$ are
+      $2,4,4,8,8,8,8,16,32,64,64,128,128,128$; the printed period equals them only for $s=5,6,13$.
     sources:
       - {ref: BehrensShah2020, locator: 'Theorem 7.4 and its proof (v3, p. 27)', says: 'outside $j-1\leq i\leq2j$, $a$-torsion of $\pi^{C_2}_{i,j}$ isomorphic to that of $\pi^{C_2}_{i,j+2^{\gamma(i-1)}}$; $\lambda_{i,j}$ is the $a$-torsion there'}
-      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', says: 'the groups $\lambda^S_{p,q}$ for $0\leq p+q\leq13$ by $q\bmod8$; row 1 reads $0,2^2,2,4$ repeated'}
+      - {ref: Iriye1982, locator: 'Table 2 (p. 743)', says: 'the groups $\lambda^S_{p,q}$ for $0\leq p+q\leq13$ by $q\bmod8$; row 1 reads $0,2^2,2,4$ repeated, row 4 reads $2,0,0,8,2,0,2,16$, and row 7 has $2$ for $q\equiv6$ and $2^2$ for $q\equiv14\bmod16$'}
       - {ref: Landweber1969, locator: 'Theorem 2.4 (p. 127); Proposition 6.1 (p. 135)', says: '$\lambda^S_{p,q}\cong\Omega^p_{p+q}$; $\Omega^{p,m}_n\cong\Omega^{p+a_m,m}_n$, the periodicity Behrens–Shah cite'}
     about:
       - {atlas: c2_stable, source: {s: 0, w: -1}}
@@ -20972,13 +21012,16 @@ errata:
       - {atlas: c2_stable, source: {s: 2, w: -2}}
       - {atlas: c2_stable, source: {s: 3, w: 1}}
       - {atlas: c2_stable, source: {s: 3, w: 5}}
+      - {atlas: c2_stable, source: {s: 4, w: 1}}
+      - {atlas: c2_stable, source: {s: 4, w: -3}}
+      - {atlas: c2_stable, source: {s: 7, w: 1}}
     resolution:
       state: resolved
       text: >-
-        Iriye's computed groups settle that the printed period is too small for $s\leq3$. The correct general period is
-        not stated in a source read here: James periodicity for the stunted projective spectrum that carries
-        $\lambda_{s,w}$ gives $2^{\gamma(s+1)}$, consistent with Iriye's rows $0$ to $6$; that step is the atlas's.
-        Argument drafted by Claude; not checked by a second reader.
+        Iriye's computed groups settle that the printed period is too small for $s\leq4$ and for $7\leq s\leq12$. The
+        correct general period is not stated in a source read here: James periodicity for the stunted projective
+        spectrum that carries $\lambda_{s,w}$ gives $2^{\gamma(s+1)}$, consistent with all of Iriye's rows $0$ to $13$;
+        that step is the atlas's. Argument drafted by Claude; not checked by a second reader.
       by:
         - {ref: Iriye1982, locator: 'Table 2 (p. 743)'}
         - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)'}
@@ -20992,7 +21035,10 @@ errata:
       note: >-
         Theorem 7.4 read on the page image at 400 dpi (the exponent is $2^{\gamma(i-1)}$, not $2\gamma(i-1)$); Iriye's
         Table 2 and Landweber pp. 127, 135 read on the rendered pages. The identification of $\lambda$ with the
-        $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's.
+        $a$-torsion outside the cone is Behrens–Shah's; the comparison with the table is the atlas's. On 2026-12-10
+        (claude-fable-5-2) all rows 0–13 of Table 2 were read on the page image (130 and 260 dpi): the cases $s=4$ and
+        $s=7$ were added, and the range was corrected from $s\leq3$ to $s\leq4$ and $7\leq s\leq12$. The cells
+        $(4,1)$, $(4,-3)$ and $(7,1)$ of the atlas carry these $a$-torsion groups; $(7,-7)$ lies outside its window.
     added: '2026-12-06'
   - id: asok_fasel_2017_corollary_6_range
     kind: misprint

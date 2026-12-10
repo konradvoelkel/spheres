@@ -21,6 +21,25 @@
   No `sorry`, standard axioms only. Not formalized: that the maps over all of the site have the same injective objects
   as the representatives.
 
+## 2026-12-10 — Notes: the doubts of the language pass, resolved against the sources
+
+- The language pass over the 60 notes left twelve sentences that looked wrong or unclear. Each was read at its
+  locator (log in `docs/VERIFICATION.md`); no value, status or verification level changed.
+- Erratum `behrens_shah_thm_7_4_period` and note `beyond_c2_a_torsion_period`: all of Iriye's Table 2 was read. The
+  period Behrens–Shah print is too small for $s\leq4$ and for $7\leq s\leq12$ (it said $s\leq3$); the atlas's reading
+  $2^{\gamma(s+1)}$ fits all rows 0 to 13. New counterexamples at $s=4$ and $s=7$.
+- Note `eta_inverted_sphere`: the nonvanishing of stem 3 that Röndigs recalls is that of the 2-completed
+  $\eta$-inverted sphere (Guillou–Isaksen's two papers read); as printed, without $[1/\eta]$, it would contradict the
+  atlas's cells over $\mathbb{C}$.
+- Wording made exact: `beyond_real_closed_fields` (the listed groups are before completion),
+  `hoyois_sphere_without_a1` (2 inverted in the category, not in $\mathbb{Z}/4$; the remark is now cited),
+  `kervaire_invariant_one` (the attribution to Pontryagin is Browder's), `odd_torsion_outside_image_of_j` (what the
+  theorem says, what the atlas confirms), `tmf_and_24` (which group has order 12), `bredon_fixed_and_underlying_images`
+  ("best possible" is said of both theorems), `sphere_s0_unit_reals` (an empty clause left).
+- One notation: Bernoulli numbers are $B_k$ in every note ($\beta_k$ stays with the beta family); $bP_{n+1}$ in both
+  notes on exotic spheres; no letter with two meanings in `james_two_primary_orders` and
+  `segal_c2_weight_zero_splitting`.
+
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 
 - `lean/AtlasOfSpheres/MotivicFibrant.lean` (hand-written, no `sorry`, standard axioms only): the set `J` for the small
