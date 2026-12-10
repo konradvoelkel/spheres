@@ -1,4 +1,4 @@
-import AtlasOfSpheres.PointedZero
+import AtlasOfSpheres.PointedCircle
 import AtlasOfSpheres.KanFibration
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Fibration
@@ -14,9 +14,8 @@ three.
 
 For a pointed Kan complex `K`, in TauCeti's pointed mapping simplicial sets:
 
-* `PtSSet.interval`, `PtSSet.boundaryInterval`: `Δ[1]` and `∂Δ[1]`, pointed at the vertex `1`;
-  `PtSSet.circle = Δ[1]/∂Δ[1]` with the quotient map `PtSSet.circleQuotient`, in every universe
-  (TauCeti's circle is in the universe `0`).
+* `PtSSet.interval`, `PtSSet.boundaryInterval`, `PtSSet.circle = Δ[1]/∂Δ[1]` with the quotient map
+  `PtSSet.circleQuotient` are in `PointedCircle.lean`.
 * The path fibration `Map_*(Δ[1], K) ⟶ Map_*(∂Δ[1], K)` (`PtSSet.pathMap`, a Kan fibration by
   TauCeti's `fibration_pre`). Its total space lifts against the monomorphisms
   (`PtSSet.rlp_paths`: the vertex `1` of `Δ[1]` is anodyne), so it has trivial homotopy groups, and
@@ -46,20 +45,7 @@ namespace AtlasOfSpheres
 
 namespace PtSSet
 
-/-! ### The interval, its boundary, the circle -/
-
-/-- The interval `Δ[1]`, pointed at the vertex `1`. -/
-def interval : PointedSSet.{u} := Under.mk (SSet.stdSimplex.δ 0 : Δ[0] ⟶ Δ[1])
-
-/-- The boundary `∂Δ[1]` of the interval, pointed at the vertex `1`: a `0`-sphere. -/
-def boundaryInterval : PointedSSet.{u} := Under.mk (SSet.boundary.ι (n := 0) 0)
-
-/-- The inclusion of the boundary of the interval. -/
-def boundaryIntervalι : boundaryInterval.{u} ⟶ interval.{u} :=
-  Under.homMk (SSet.boundary 1).ι (SSet.boundary.ι_ι 0)
-
-instance : Mono (boundaryIntervalι.{u}).right :=
-  inferInstanceAs (Mono (SSet.boundary 1).ι)
+/-! ### The boundary of the interval as a `0`-sphere -/
 
 /-- The boundary of the interval is a `0`-sphere: the vertex `0` goes to the vertex of the unit
 `S⁰` that is not the base point. -/
@@ -67,25 +53,6 @@ def boundaryIntervalToUnit : boundaryInterval.{u} ⟶ 𝟙_ PointedSSet.{u} :=
   Under.homMk (SSet.boundary.descOne (PointedSSet.tensorUnitSimplex _)
     ((𝟙_ PointedSSet.{u}).point _))
     ((SSet.boundary.ι_descOne _ _ 0).trans (PointedSSet.hom_eq_const _).symm)
-
-/-- The simplicial circle `Δ[1]/∂Δ[1]`, pointed by the image of the boundary. -/
-def circle : PointedSSet.{u} :=
-  Under.mk (pushout.inr (SSet.boundary 1).ι
-    (SSet.stdSimplex.isTerminalObj₀.from (SSet.boundary.{u} 1 : SSet.{u})))
-
-/-- The quotient map `Δ[1] ⟶ Δ[1]/∂Δ[1]`. -/
-def circleQuotient : interval.{u} ⟶ circle.{u} :=
-  Under.homMk (pushout.inl _ _) (by
-    change SSet.stdSimplex.δ 0 ≫ pushout.inl _ _ = pushout.inr _ _
-    rw [← SSet.boundary.ι_ι 0, Category.assoc, pushout.condition, ← Category.assoc,
-      SSet.stdSimplex.isTerminalObj₀.hom_ext (SSet.boundary.ι 0 ≫ _) (𝟙 _), Category.id_comp])
-
-/-- The quotient map of the circle is zero on the boundary. -/
-lemma boundaryIntervalι_circleQuotient : boundaryIntervalι.{u} ≫ circleQuotient = 0 := by
-  ext : 1
-  change (SSet.boundary 1).ι ≫ pushout.inl _ _ = _
-  rw [pushout.condition, zero_right]
-  exact (congrArg (_ ≫ ·) (PointedSSet.hom_eq_const circle)).trans (SSet.comp_const _ _)
 
 /-! ### Zero maps -/
 

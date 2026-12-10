@@ -1,6 +1,6 @@
 import AtlasOfSpheres.SmFtSite
 import Mathlib.CategoryTheory.Monoidal.FunctorCategory
-import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Smash.Power
+import AtlasOfSpheres.PointedCircle
 import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
 import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
 
@@ -19,8 +19,10 @@ equivalences, the homotopy category) is not defined here: it stays inside the pl
 `UnstablePi` of `Core.lean`.
 
 The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`motSphereOn`) is defined for every base the
-same way: the constant presheaf on TauCeti's simplicial sphere `S^{p-q} = (S¹)^{∧(p-q)}`, lifted to
-the universe of `S`, smashed objectwise with `q` copies of `𝔾_m`, the presheaf represented by
+same way: the constant presheaf on the simplicial sphere `S^{p-q} = (S¹)^{∧(p-q)}`, the smash
+powers of the circle `Δ[1]/∂Δ[1]` in the universe of `S` (`PtSSet.sphere`, `PointedCircle.lean`;
+until 2026-12-10 the universe lift of TauCeti's spheres in the universe `0`, the same objects),
+smashed objectwise with `q` copies of `𝔾_m`, the presheaf represented by
 TauCeti's multiplicative group scheme `𝔾_{m,S}` and pointed at its unit section. `𝔾_{m,S}` is the
 base change of `𝔾_m = Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so `S^{p,q}` over `S` is the pullback of
 `S^{p,q}` over `Spec ℤ`; it is smooth over `S` by TauCeti's smoothness of diagonalizable group
@@ -47,17 +49,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### Pointed simplicial sets in every universe -/
-
-/-- The universe lift of pointed types. -/
-def pointedULift : Pointed.{0} ⥤ Pointed.{u} where
-  obj X := ⟨ULift.{u} X, ULift.up X.point⟩
-  map f := ⟨fun x ↦ ULift.up (f.toFun x.down), by simp [f.map_point]⟩
-
-/-- The universe lift of pointed simplicial sets, degreewise. -/
-def pointedSSetULift (X : TauCeti.PointedSSet.{0}) : TauCeti.PointedSSet.{u} :=
-  TauCeti.PointedSSet.fromSimplicialPointed.obj
-    (TauCeti.PointedSSet.toSimplicialPointed.obj X ⋙ pointedULift.{u})
+/-! ### Discrete pointed simplicial sets -/
 
 /-- A pointed type as a discrete (constant) pointed simplicial set. -/
 def discretePointedSSet : Pointed.{u} ⥤ TauCeti.PointedSSet.{u} :=
@@ -122,7 +114,7 @@ def gmSmashPow (S : Scheme.{u}) : ℕ → MotSpaceOn S
 /-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` over `S`: the constant simplicial sphere
 `S^{p-q} = (S¹)^{∧(p-q)}` smashed with `q` copies of `𝔾_m`. For `q > p` this is `S^{0,q}`. -/
 def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
-  MotSpaceOn.const S (pointedSSetULift (TauCeti.PointedSSet.sphere (p - q))) ⊗ gmSmashPow S q
+  MotSpaceOn.const S (PtSSet.sphere (p - q)) ⊗ gmSmashPow S q
 
 /-! ### Spaces on smooth schemes of finite type -/
 
@@ -140,10 +132,19 @@ on smooth `k`-schemes of finite type. -/
 abbrev MotSpace (k : Type u) [CommRing k] : Type (u + 1) :=
   MotSpaceFtOn (Spec (CommRingCat.of k))
 
+/-- The sphere `S^{d+q,q} = S^d_s ∧ 𝔾ₘ^{∧q}` on the smooth `S`-schemes of finite type, indexed by
+its simplicial dimension `d` and its weight `q` (no subtraction: the structure maps of the sphere
+spectrum raise both by one, `MotivicStable.lean`). -/
+def motSphereFt (S : Scheme.{u}) (d q : ℕ) : MotSpaceFtOn S :=
+  (MotSpaceOn.restrictFt S).obj (MotSpaceOn.const S (PtSSet.sphere d) ⊗ gmSmashPow S q)
+
 /-- The motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` over `Spec k`, restricted to smooth
 `k`-schemes of finite type. -/
 def MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k :=
   (MotSpaceOn.restrictFt _).obj (motSphereOn (Spec (CommRingCat.of k)) p q)
+
+lemma motSphere_eq (k : Type u) [CommRing k] (p q : ℕ) :
+    MotSphere k p q = motSphereFt (Spec (CommRingCat.of k)) (p - q) q := rfl
 
 end AtlasOfSpheres
 

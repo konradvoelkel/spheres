@@ -8,6 +8,20 @@
   TauCeti; it was on TauCeti. Two theorems remain (Freudenthal, Brunerie's $\pi_4(S^3)$), and on the classical table
   cubical Agda reaches 178 values, Lean 144 (was 117). Found by comparing with the Homotopy Groups in Lean benchmark.
 
+## 2026-12-10 — Lean: the stable motivic homotopy sheaf `StablePi` is a definition
+
+- `StablePi k s w`, the sheaf `π_{s,w}(𝟙)` of the motivic sphere spectrum, was an axiom of `Core.lean`; it is now
+  `motivicStablePi (Spec k) s w` (`lean/AtlasOfSpheres/MotivicStable.lean`, hand-written, no `sorry`, standard axioms
+  only): the colimit, in the Nisnevich sheaves of abelian groups, of `π_{s+2n,w+n}(S^{2n,n})` along the suspension
+  maps of the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾_m ⟶ S^{2n+2,n+1}`. 26 statements no longer need a placeholder (62
+  of 2155 still do); none of them is proved.
+- The simplicial spheres of `MotSphere` are now the smash powers of the circle `Δ[1]/∂Δ[1]` in the universe of the
+  base (`PtSSet.sphere`, `PointedCircle.lean`; Konrad, 2026-12-10), no longer the universe lift of TauCeti's spheres:
+  isomorphic objects, and the structure maps are associativity isomorphisms.
+- Not formalized (SPEC §5.1, TODO): that the suspension maps do not depend on a chosen extension to the fibrant
+  replacement and are the `P¹`-suspension maps of the literature, and that the colimit is the homotopy sheaf of the
+  sphere spectrum in `SH(k)`; no spectra are defined.
+
 ## 2026-12-10 — Lean: the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')`
 
 - `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (hand-written, no `sorry`, standard axioms only): for a map

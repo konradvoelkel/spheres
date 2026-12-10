@@ -18,14 +18,16 @@ import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
+import AtlasOfSpheres.MotivicStable
 
 /-!
 # Placeholders for the Atlas of Spheres
 
-Neither mathlib nor TauCeti has `𝔸¹`-homotopy theory. Nothing in this file defines it: every declaration below is an
+Neither mathlib nor TauCeti has `𝔸¹`-homotopy theory. A declaration below whose doc starts with "Placeholder" is an
 `axiom` that only gives the atlas's statements a type, so that each entry of `data/atlas.yaml` can be
-stated and kept in sync (SPEC §5). A statement that depends on these placeholders is at best
-"proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
+stated and kept in sync (SPEC §5); the motivic spaces, spheres and homotopy sheaves (`UnstablePiGrp`, `UnstablePi`,
+`StablePi`) are real definitions since 2026-12-10, in the files their docs name. A statement that depends on
+placeholders is at best "proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
 proved. Replacing a placeholder by a real definition, in mathlib or TauCeti, is exactly the
 formalization roadmap listed on the site's `/lean/` page ("what mathlib and TauCeti are missing").
 Where they already have a part (the groups over a field, a site), the placeholder's doc names it.
@@ -132,8 +134,13 @@ axiom GW (k : Type u) [CommRing k] : AbSheaf k
 `TauCeti.WittRing k` (`≅ ℤ` for real closed fields, `≅ ℤ/2` for separably closed ones). -/
 axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
 
-/-- Placeholder: the motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)`. -/
-axiom StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
+/-- The motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)` over `Spec k`, for all integers
+`s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension
+(`motivicStablePi`, `AtlasOfSpheres/MotivicStable.lean`, which says what this rests on and what is
+not formalized: no spectra are defined, and that the maps of the sequence are the suspension maps
+of the literature is not proved). A real definition since 2026-12-10. -/
+noncomputable def StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
+  motivicStablePi (AlgebraicGeometry.Spec (CommRingCat.of k)) s w
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
 `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/

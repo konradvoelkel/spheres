@@ -71,7 +71,9 @@ def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
 def test_needs_closes_over_signatures_and_instances() -> None:
     needs = R.Needs(PHS)
     # the sheaves themselves are real definitions (SmoothNisnevich.lean, 2026-12-10)
-    assert needs("(StablePi k 1 0).sections") == ["StablePi"]
+    assert needs("(KMW k 1).sections") == ["KMW"]
+    # the stable sheaf is a real definition too (MotivicStable.lean, 2026-12-10)
+    assert needs("(StablePi k 1 0).sections") == []
     assert needs("Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)") == []
     assert (
         needs("IsExtension (ℤ) X (ℤ)") == []

@@ -496,8 +496,9 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`KMW k n`, `GW k`, `StablePi k s w`, …, with their
-algebraic structure as axioms; `MotSphere k p q` and `UnstablePi k X a b` have become definitions, §5.1) and
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`KMW k n`, `GW k`, `EtaPeriodicPi k m`, …, with their
+algebraic structure as axioms; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
+§5.1) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
 - a **typed statement registry** that stays in sync with the YAML;
@@ -581,12 +582,15 @@ is `AbSheafOn (Spec k)` for a commutative ring `k`, so the bases ℤ and ℤ_(p)
 The motivic spaces and spheres followed the same day, in `AtlasOfSpheres/MotivicSpace.lean`: a pointed space over `S`
 is a pointed simplicial presheaf on `Sm/S` (`MotSpaceOn S`, functors into TauCeti's pointed simplicial sets; `MotSpace k`
 for `S = Spec k`), the objects of Morel–Voevodsky's unstable theory (they use simplicial sheaves, with the same homotopy
-theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is TauCeti's simplicial sphere `(S¹)^{∧(p-q)}` as a
+theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is the simplicial sphere `(S¹)^{∧(p-q)}` as a
 constant presheaf, smashed objectwise with `q` copies of the presheaf represented by TauCeti's `𝔾_{m,S}`, pointed at
 `1`; `𝔾_{m,S}` is the base change of `Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so every sphere is pulled back from `Spec ℤ`,
 and it is smooth by TauCeti's smoothness of diagonalizable group schemes. The homotopy sheaves of groups are defined
 since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy category are not. `UnstablePiSet`,
-`StablePi`, `KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders, so no motivic statement is placeholder-free yet.
+`KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders; the stable sheaf `StablePi` is a definition since 2026-12-10
+(the seventh part below). The simplicial spheres are the smash powers of the circle `Δ[1]/∂Δ[1]` in the universe of
+`S` (`PtSSet.sphere`, `PointedCircle.lean`, Konrad 2026-12-10; before, the universe lift of TauCeti's spheres), so
+that the structure maps of the sphere spectrum are associativity isomorphisms.
 
 `MotSpace k` lives on Morel–Voevodsky's site, the smooth `k`-schemes of finite type (2026-12-10,
 `AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (of finite type
@@ -647,9 +651,9 @@ kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two 
 
 Functoriality in `X` and the comparison of the three levels are not built.
 
-The stable sheaf `π_{s,w}(𝟙)` (`StablePi`, still a placeholder) is planned as the colimit of
+The stable sheaf `π_{s,w}(𝟙)` (`StablePi`, a definition since 2026-12-10, the seventh part below) is the colimit of
 `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension, as `C2StablePi` is built in `EquivariantStable.lean`; the degrees
-can start where `s − w + n ≥ 2`, so the set level is not needed. The suspension map
+start where `s − w + n ≥ 2`, so the set level is not needed. The suspension map
 `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'` needs an extension of `E ⟶ Ω^{2,1} R E'` to `R E`, so a
 model of `Ω^{2,1} R E'` that is motivically fibrant: the loops of the homotopy fibre of `R E'(𝔾_m × −) ⟶ R E'`. Its
 first part is done (2026-12-10, `AtlasOfSpheres/MotivicCotensor.lean`): for a map `p` with the right lifting property
@@ -694,13 +698,22 @@ TauCeti's long exact sequence is an isomorphism `π_{n+2}(Map_*(∂Δ[1], K)) �
 fibre, and evaluation at the vertex `0` maps `Map_*(∂Δ[1], K)` to `K`; together `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`
 (`PtSSet.loopPi`). `π` of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` lands in the kernel because the composite to
 `Map_*(∂Δ[1], Z(V))` factors through the based paths. The circle is `Δ[1]/∂Δ[1]` as a pushout in every universe
-(`PtSSet.circle`); the spheres of `MotSphere` are still the universe lift of TauCeti's. Not formalized: that the two
+(`PtSSet.circle`); the spheres of `MotSphere` are its smash powers since the seventh part. Not formalized: that the two
 maps are isomorphisms (`Map_*(S¹, K)` is the fibre; the sequence of the homotopy fibre splits).
 The sixth part (2026-12-10, `MotivicSuspensionMap.lean`): the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a
 map `σ : (S¹ ∧ E) ∧ 𝔾_m ⟶ E'`, on the presheaves of groups before sheafification
 (`MotSpaceFtOn.motivicSuspension σ n w : motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)`): `π_{n+1}` of
-`R E ⟶ Ω^{2,1} R E'`, then the map of the fifth part, then `w`-fold `𝔾_m`-loops (`gmLoops` on maps). Still open:
-that it does not depend on the extension `R E ⟶ Ω^{2,1} R E'`, the structure maps of the spheres, and the colimit.
+`R E ⟶ Ω^{2,1} R E'`, then the map of the fifth part, then `w`-fold `𝔾_m`-loops (`gmLoops` on maps).
+The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a definition, `motivicStablePi S s w` for
+`S = Spec k`. The structure map `(S¹ ∧ S^{d+q,q}) ∧ 𝔾_m ⟶ S^{d+q+2,q+1}` is the associativity of the smash product
+(`MotSpaceFtOn.sphereStructureMap`, on `motSphereFt S d q = S^d_s ∧ 𝔾_m^{∧q}`); the sequence of presheaves of groups
+`π_{s+2n,w+n}(S^{2n,n})`, `n ≥ N = max(−w, w − s + 2, 0)`, runs along its suspension maps (`stablePiSequence`); it is
+abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
+formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
+the definition rests on beyond the unstable sheaves: that the suspension map does not depend on the chosen extension
+`R E ⟶ Ω^{2,1} R E'`; that the two maps of the fifth part are isomorphisms, so that the maps of the sequence are the
+`P¹`-suspension maps of the literature; that the colimit is the homotopy sheaf of the sphere spectrum in `SH(S)` (no
+spectra are defined) and does not depend on the start.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

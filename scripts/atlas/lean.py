@@ -16,7 +16,8 @@ bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a sur
 `nonzero`: `Nontrivial G`). At
 sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ..., real definitions on the
 Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`). Cells: the motivic atlases use `UnstablePi` (`UnstablePiGrp` for a - b = 1, definitions since 2026-12-10 in `MotivicHomotopy.lean`; the placeholder `UnstablePiSet` for
-a = b, compared with `AbSheaf.toGrp` and `AbSheaf.toSet` of the value) and `StablePi`, the
+a = b, compared with `AbSheaf.toGrp` and `AbSheaf.toSet` of the value) and `StablePi` (a definition since
+2026-12-10 in `MotivicStable.lean`: the colimit along the P¹-suspension), the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
 stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)`
 with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the

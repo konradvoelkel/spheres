@@ -130,23 +130,14 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   behind the kernel formula for `𝔾_m`-loops, that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
-- [ ] Lean, the stable motivic homotopy sheaf `StablePi` as a definition (SPEC §5.1, `MotivicCotensor.lean`): the
-  colimit of `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension. Done: cotensors by simplicial sets preserve
-  `J`-fibrations (path and loop objects); `Y(𝔾_m × −)` is motivically fibrant when `Y` is (`J` is closed under the
-  left Kan extension along `𝔾_m × −`); the loop object `Ω^{2,1} Z` is motivically fibrant when `Z` is
-  (`MotivicLoops.lean`: objectwise TauCeti's `Map_*`, the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`, its loops); a map
-  `(S¹ ∧ E) ∧ 𝔾_m ⟶ E'` gives a map of pointed spaces `R E ⟶ Ω^{2,1} R E'` (`MotivicSuspension.lean`, a chosen
-  extension over `E ⟶ R E`); `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)` as a map of presheaves of
-  groups (`MotivicLoopsPi.lean`, by the path fibration, `PointedPaths.lean`); the suspension map
-  `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` on the presheaves of groups (`MotivicSuspensionMap.lean`). Open, in order:
-  that the suspension map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'` (two extensions are homotopic: `E ⟶ R E` is a `J`-cofibration,
-  the target is fibrant; needs homotopies between lifts, so a path object, which the cotensor theorem gives);
-  the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾_m ⟶ S^{2n+2,n+1}` of the spheres: either the universe lift of pointed
-  simplicial sets compatible with the smash product (`S¹ ∧ S^n ≅ S^{n+1}` for the lift of TauCeti's spheres), or
-  `MotSphere` on the smash powers of `PtSSet.circle` (`Δ[1]/∂Δ[1]` in every universe), where they are associators
-  (Konrad to decide; the second is less work); the colimit, the sheaf;
-  that the two halves are isomorphisms (`Map_*(S¹, K)` is the fibre of the path fibration; the sequence of the
-  homotopy fibre of `Z(𝔾_m × −) ⟶ Z` splits), which the definition does not need. Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
+- [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
+  `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized, in order
+  of use: that the suspension map does not depend on the chosen extension `R E ⟶ Ω^{2,1} R E'` (two extensions are
+  homotopic: `E ⟶ R E` is a `J`-cofibration, the target is fibrant; needs homotopies between lifts, so a path object,
+  which the cotensor theorem gives); that the two halves of `MotivicLoopsPi.lean` are isomorphisms (`Map_*(S¹, K)` is
+  the fibre of the path fibration; the sequence of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` splits), so that the maps of
+  the sequence are the `P¹`-suspension maps of the literature; that the colimit does not depend on the start.
+  Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
   Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
