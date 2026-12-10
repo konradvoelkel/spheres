@@ -23031,6 +23031,30 @@ efforts:
         - https://github.com/emilyriehl/infinity-cosmos
     note: 'Contributors partly from GitHub handles: unconfirmed. Infrastructure only; no atlas statement depends on it directly.'
     unconfirmed: true
+  - id: pibase_lean
+    kind: formalization
+    title: π-Base in Lean 4 (the properties and implications of the π-Base topology database)
+    system: lean4_project
+    status: project_in_progress
+    what: 'The properties of π-Base, the community database descended from Steen–Seebach''s "Counterexamples in Topology", as Lean definitions (all 246), and its theorems as Lean implications between them: 183 proved directly, 631 property pairs settled with the transitive closure (dashboard, 2026-12-10).'
+    where:
+      - url: https://github.com/felixpernegger/pibase-lean
+      - url: https://felixpernegger.github.io/pibase-lean/
+    people:
+      - Felix Pernegger
+      - GitHub users yhx-12243, Deicyde and others
+    year: 2025
+    translatable:
+      to_mathlib: partly
+      note: builds on mathlib, but follows π-Base's definitions where they differ from mathlib's.
+    checked:
+      on: '2026-12-10'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/felixpernegger/pibase-lean
+        - https://felixpernegger.github.io/pibase-lean/
+    note: 'No sphere values. Listed for the point-set topology underneath homotopy theory (compactness, separation, connectedness and local versions of them), and as the closest precedent for this atlas''s Lean track: a curated database whose entries are formalized one by one, with a public dashboard of progress. Not built for the atlas. Last push 2026-09-10.'
+    unconfirmed: true
   - id: quadratic_forms_misc_lean
     kind: formalization
     title: Smaller Lean quadratic-form projects (Witt cancellation, real-closed local–global, Hermitian categories)
