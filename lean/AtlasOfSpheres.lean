@@ -8,6 +8,7 @@ import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.SmoothNisnevich
 import AtlasOfSpheres.SmFtSite
 import AtlasOfSpheres.MotivicSpace
+import AtlasOfSpheres.GmProduct
 import AtlasOfSpheres.MotivicFibrant
 import AtlasOfSpheres.MotivicCotensor
 import AtlasOfSpheres.MotivicHomotopy

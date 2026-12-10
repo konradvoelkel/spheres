@@ -132,17 +132,20 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   density).
 - [ ] Lean, the stable motivic homotopy sheaf `StablePi` as a definition (SPEC §5.1, `MotivicCotensor.lean`): the
   colimit of `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension. Done: cotensors by simplicial sets preserve
-  `J`-fibrations (path and loop objects). Open, in order:
-  the generators of `J` over all of the site have the same injective objects as those over the representatives
-  (isomorphic squares give isomorphic generators);
-  `Y(𝔾_m × −)` is motivically fibrant when `Y` is (left Kan extension along `𝔾_m × −` sends generators to generators
-  over `𝔾_m × U`), so the homotopy fibre of `Y(𝔾_m × −) ⟶ Y` and its loops are;
+  `J`-fibrations (path and loop objects); `Y(𝔾_m × −)` is motivically fibrant when `Y` is (`J` is closed under the
+  left Kan extension along `𝔾_m × −`). Open, in order:
+  the homotopy fibre of `Y(𝔾_m × −) ⟶ Y` and its loops, as a motivically fibrant presheaf (base change of the path
+  object);
   `π_s(Ω K) ≅ π_{s+1}(K)` for a pointed Kan complex (TauCeti has the long exact sequence of a fibration and pointed
   loops, not this isomorphism), and that the kernel formula of `gmLoops` agrees with the homotopy fibre;
   the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of `S¹ ∧ E ∧ 𝔾_m ⟶ E'` (a lift `R E ⟶ Ω^{2,1} R E'`; that the
   map on homotopy groups does not depend on the lift needs homotopies between lifts), a homomorphism;
   the sequence for the spheres (associators only, with the suspension coordinates where `MotSphere` has them), its
   colimit, the sheaf. Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
+  Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
+  injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
+  Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
+  `J` closed under `𝔾_m × −` has the same injective objects as the generating maps.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get

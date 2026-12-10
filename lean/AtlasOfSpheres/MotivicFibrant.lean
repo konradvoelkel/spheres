@@ -1,9 +1,11 @@
-import AtlasOfSpheres.MotivicSpace
+import AtlasOfSpheres.GmProduct
 import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 import Mathlib.AlgebraicTopology.SimplicialSet.Horn
 import Mathlib.AlgebraicTopology.SimplicialSet.KanComplex
 import Mathlib.CategoryTheory.Adjunction.Evaluation
+import Mathlib.CategoryTheory.Comma.StructuredArrow.Small
+import Mathlib.CategoryTheory.Functor.KanExtension.Adjunction
 import Mathlib.CategoryTheory.LiftingProperties.Adjunction
 import Mathlib.CategoryTheory.Monoidal.PushoutProduct
 import Mathlib.CategoryTheory.Presentable.Presheaf
@@ -33,17 +35,31 @@ three kinds of maps (`SPsh.localizing`):
   descent;
 * `y (U × 𝔸¹) ⟶ y U` (mathlib's `𝔸(PUnit; U)`): `𝔸¹`-invariance.
 
-`J` consists of the horn inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]`, with `F_U K = K ⊗ y U` as
-mathlib's left adjoint of evaluation at `U` (`evaluationLeftAdjoint`), and, for each localizing
-map `s`, the pushout products of the mapping cylinder inclusion of `s` with `∂Δ[n] ⟶ Δ[n]`
-(Hirschhorn, Model Categories and Their Localizations, 4.2.1). Its injective objects are the
-projectively fibrant presheaves that are local for the localizing maps (Hirschhorn 4.2.4), which
-are the fibrant objects of the localization (3.4.1). That the motivic model structure is this
-localization is the literature's theorem, not formalized here; nor is the model structure itself.
+The generating maps (`motivicJBase`) are the horn inclusions `F_U Λ[n+1, i] ⟶ F_U Δ[n+1]`, with
+`F_U K = K ⊗ y U` as mathlib's left adjoint of evaluation at `U` (`evaluationLeftAdjoint`), and,
+for each localizing map `s`, the pushout products of the mapping cylinder inclusion of `s` with
+`∂Δ[n] ⟶ Δ[n]` (Hirschhorn, Model Categories and Their Localizations, 4.2.1). Their injective
+objects are the projectively fibrant presheaves that are local for the localizing maps
+(Hirschhorn 4.2.4), which are the fibrant objects of the localization (3.4.1). That the motivic
+model structure is this localization is the literature's theorem, not formalized here; nor is the
+model structure itself.
 
-`J` is a set: it is indexed by a small category of representatives of the site
+The generating maps are a set: they are indexed by a small category of representatives of the site
 (`SPsh.SmallGenIndex`); that the maps over all of the site have the same injective objects is not
-formalized. The small object argument applies (`HasSmallObjectArgument (motivicJ S)`), because
+formalized.
+
+`J` (`motivicJ`) consists of the generating maps and of their left Kan extensions along the
+powers of `𝔾ₘ × -` (`SPsh.genGm`). The left Kan extension along `𝔾ₘ × -` (`SPsh.gmLan`, which is
+`A ↦ A × y 𝔾ₘ`) sends the generating map over `U` to the one over `𝔾ₘ × U`: a horn `F_U Λ ⟶ F_U Δ`
+to `F_{𝔾ₘ × U} Λ ⟶ F_{𝔾ₘ × U} Δ`, and a localizing map to the localizing map of the empty scheme
+`𝔾ₘ × ∅`, of the distinguished square `𝔾ₘ × D`, of the projection `𝔾ₘ × U × 𝔸¹ ⟶ 𝔾ₘ × U`. So these
+are generating maps over all of the site and `J` has the same injective objects as the generating
+maps (neither statement is formalized, and neither is used). The reason for adding them: `J` is
+closed under the left adjoint of `Y ↦ Y(𝔾ₘ × -)`, so `Y(𝔾ₘ × -)` is motivically fibrant when `Y` is
+(`SPsh.rlp_gmShift`, `SPsh.IsMotivicFibrant.gmShift`) by the adjunction alone; without them this
+needs the comparison of the generating maps over the site with those over the representatives.
+That closure is what the `𝔾ₘ`-loops of a fibrant presheaf, and with them the suspension maps of the
+stable homotopy sheaves, need. The small object argument applies (`HasSmallObjectArgument (motivicJ S)`), because
 simplicial presheaves on an essentially small category are locally presentable (mathlib), so the
 domains of a small set of maps are `κ`-presentable for one regular cardinal `κ`. It gives the
 functor `SPsh.fibrantReplacement` with `X ⟶ R X` natural (`SPsh.toFibrantReplacement`), where `R X`
@@ -66,20 +82,6 @@ variable {S : Scheme.{u}}
 
 /-- Simplicial presheaves on smooth `S`-schemes of finite type (unpointed). -/
 abbrev SPsh (S : Scheme.{u}) : Type (u + 1) := (SmFtSite S)ᵒᵖ ⥤ SSet.{u}
-
-/-! ### Objects and morphisms of the site -/
-
-instance (X : SmFtSite S) : Smooth X.obj.hom := X.obj.prop
-instance (X : SmFtSite S) : CompactSpace X.obj.left := X.property
-
-/-- A smooth `S`-scheme with quasi-compact total space, as an object of the site. -/
-def SmFtSite.mk' {S X : Scheme.{u}} (f : X ⟶ S) [Smooth f] [CompactSpace X] : SmFtSite S :=
-  ⟨MorphismProperty.Over.mk ⊤ f ‹_›, ‹_›⟩
-
-/-- A morphism of the site from a morphism of schemes over `S`. -/
-def SmFtSite.homMk {S : Scheme.{u}} {U V : SmFtSite S} (g : U.obj.left ⟶ V.obj.left)
-    (w : g ≫ V.obj.hom = U.obj.hom := by cat_disch) : U ⟶ V :=
-  ObjectProperty.homMk (MorphismProperty.Over.homMk g w)
 
 namespace SPsh
 
@@ -310,14 +312,75 @@ def SmallGenIndex.toGenIndex : SmallGenIndex S → GenIndex S
 
 end SPsh
 
+/-- The generating maps over the representatives: horns, which detect the projectively fibrant
+presheaves, and Hirschhorn's horns on the localizing maps (4.2.4 with 3.4.1), which detect the
+local ones; over a small set of representatives (`SPsh.SmallGenIndex`). `motivicJ` adds their
+products with powers of `𝔾ₘ`. -/
+def motivicJBase (S : Scheme.{u}) : MorphismProperty (SPsh S) :=
+  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).hom
+
+/-! ### Closing up under `𝔾ₘ × -`
+
+`Y ↦ Y(𝔾ₘ × -)` (`SPsh.gmShift`) has a left adjoint, the left Kan extension along `𝔾ₘ × -`
+(`SPsh.gmLan`; it is `A ↦ A × y 𝔾ₘ`, which is not formalized and not used). `J` is closed under
+it by construction, so that `Y(𝔾ₘ × -)` is motivically fibrant when `Y` is
+(`SPsh.rlp_gmShift`). The left Kan extension sends a generator over `U` to the generator over
+`𝔾ₘ × U`, which is not a representative; that the generators over all of the site have the same
+injective objects as those over the representatives is not formalized, and with the closure it is
+not needed. -/
+
+instance (S : Scheme.{u}) (Y : (SmFtSite S)ᵒᵖ) :
+    HasColimitsOfShape (CostructuredArrow (SmFtSite.gmProd S).op Y) SSet.{u} :=
+  hasColimitsOfShape_of_essentiallySmall.{u} _ _
+
+namespace SPsh
+
+/-- `Y ↦ Y(𝔾ₘ × -)`. -/
+def gmShift (S : Scheme.{u}) : SPsh S ⥤ SPsh S :=
+  (Functor.whiskeringLeft _ _ _).obj (SmFtSite.gmProd S).op
+
+/-- The left adjoint of `Y ↦ Y(𝔾ₘ × -)`: the left Kan extension along `𝔾ₘ × -`. -/
+def gmLan (S : Scheme.{u}) : SPsh S ⥤ SPsh S := (SmFtSite.gmProd S).op.lan
+
+/-- The left Kan extension along `𝔾ₘ × -` is left adjoint to `Y ↦ Y(𝔾ₘ × -)`. -/
+def gmAdjunction (S : Scheme.{u}) : gmLan S ⊣ gmShift S := Functor.lanAdjunction _ _
+
+instance (S : Scheme.{u}) : (gmShift S).IsRightAdjoint := ⟨_, ⟨gmAdjunction S⟩⟩
+
+/-- The generating map of an index, extended `k` times along `𝔾ₘ × -`. -/
+def genGm (i : SmallGenIndex S) : ℕ → Arrow (SPsh S)
+  | 0 => gen i.toGenIndex
+  | k + 1 => (gmLan S).mapArrow.obj (genGm i k)
+
+end SPsh
+
 /-- The set `J` whose injective objects are the motivically fibrant simplicial presheaves on
-smooth `S`-schemes of finite type: projectively fibrant (the horns) and local with respect to the
-localizing maps (Hirschhorn's horns on them, 4.2.4 with 3.4.1), over a small set of
-representatives (`SPsh.SmallGenIndex`). Every map in `J` is a trivial cofibration of the motivic
-model structure, so the small object argument for `J` is a fibrant replacement. `J` is not
+smooth `S`-schemes of finite type: the generating maps over the representatives
+(`motivicJBase`: its injective objects are projectively fibrant, by the horns, and local with
+respect to the localizing maps), and their left Kan extensions along the powers of `𝔾ₘ × -`,
+which are generating maps over `𝔾ₘ^k × U`. Every map in `J` is a trivial cofibration of the
+motivic model structure, so the small object argument for `J` is a fibrant replacement. `J` is not
 claimed to generate the trivial cofibrations of that model structure. -/
 def motivicJ (S : Scheme.{u}) : MorphismProperty (SPsh S) :=
-  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).hom
+  .ofHoms fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.genGm i.1 i.2).hom
+
+/-- The generating maps over the representatives are in `J`. -/
+lemma motivicJBase_le (S : Scheme.{u}) : motivicJBase S ≤ motivicJ S := by
+  rintro _ _ _ ⟨i⟩
+  exact MorphismProperty.ofHoms.mk (i, 0)
+
+/-- A map with the right lifting property against `J` has it against the generating maps over
+the representatives. -/
+lemma rlp_motivicJBase {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p) :
+    (motivicJBase S).rlp p :=
+  MorphismProperty.antitone_rlp (motivicJBase_le S) _ hp
+
+/-- `p ↦ p(𝔾ₘ × -)` preserves the right lifting property against `J`. -/
+theorem SPsh.rlp_gmShift {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p) :
+    (motivicJ S).rlp ((SPsh.gmShift S).map p) := by
+  rintro _ _ _ ⟨i, k⟩
+  exact ((SPsh.gmAdjunction S).hasLiftingProperty_iff _ p).1
+    (hp _ (MorphismProperty.ofHoms.mk (i, k + 1)))
 
 /-- Adjoining a disjoint basepoint, objectwise. -/
 def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
@@ -326,7 +389,7 @@ def SPsh.addBasepoint (S : Scheme.{u}) : SPsh S ⥤ MotSpaceFtOn S :=
 /-- `J₊`, for pointed motivic spaces: a pointed space has the right lifting property against
 `J₊` exactly when its underlying space has it against `J` (`(-)₊ ⊣ forget`). -/
 def motivicJPointed (S : Scheme.{u}) : MorphismProperty (MotSpaceFtOn S) :=
-  .ofHoms fun i : SPsh.SmallGenIndex S ↦ (SPsh.addBasepoint S).map (SPsh.gen i.toGenIndex).hom
+  .ofHoms fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.addBasepoint S).map (SPsh.genGm i.1 i.2).hom
 
 /-! ### The small object argument -/
 
@@ -351,7 +414,7 @@ category are locally presentable, so the domains of the maps of the small set `J
 `κ`-presentable for one regular cardinal `κ`. -/
 instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} := by
   obtain ⟨κ, hκ, h⟩ := exists_isCardinalPresentable_forall
-    fun i : SPsh.SmallGenIndex S ↦ (SPsh.gen i.toGenIndex).left
+    fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.genGm i.1 i.2).left
   have : Nonempty κ.ord.ToType := by simpa using hκ.out.ne_zero
   have := WellFoundedLT.toOrderBot κ.ord.ToType
   exact ⟨κ, inferInstance, inferInstance,
@@ -360,7 +423,7 @@ instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} := by
         obtain ⟨j⟩ := hi
         have := h j
         have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall
-          (SPsh.gen j.toGenIndex).left κ κ.ord.ToType
+          (SPsh.genGm j.1 j.2).left κ κ.ord.ToType
         infer_instance }⟩
 
 /-! ### Fibrant replacement -/
@@ -405,6 +468,19 @@ theorem toFibrantReplacement_mem (X : SPsh S) :
     (motivicJ S).rlp.llp ((toFibrantReplacement S).app X) :=
   (factorization S).hi ((toTerminalArrow S).obj X)
 
+/-- A simplicial presheaf is motivically fibrant when its map to some terminal object has the
+right lifting property against `J`. -/
+lemma isMotivicFibrant_iff_of_isTerminal {X T : SPsh S} (f : X ⟶ T) (hT : IsTerminal T) :
+    IsMotivicFibrant X ↔ (motivicJ S).rlp f :=
+  (motivicJ S).rlp.arrow_mk_iso_iff
+    (Arrow.isoMk (Iso.refl _) (terminalIsTerminal.uniqueUpToIso hT) (hT.hom_ext _ _))
+
+/-- `Y(𝔾ₘ × -)` is motivically fibrant when `Y` is. -/
+theorem IsMotivicFibrant.gmShift {Y : SPsh S} (hY : IsMotivicFibrant Y) :
+    IsMotivicFibrant ((gmShift S).obj Y) :=
+  (isMotivicFibrant_iff_of_isTerminal _
+    (terminalIsTerminal.isTerminalObj (SPsh.gmShift S) _)).2 (rlp_gmShift hY)
+
 /-! ### Fibrant presheaves are objectwise Kan complexes -/
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
@@ -421,7 +497,7 @@ theorem IsMotivicFibrant.kanComplex_sk {X : SPsh S} (hX : IsMotivicFibrant X)
   simp only [J, MorphismProperty.iSup_iff] at hj
   obtain ⟨n, ⟨i⟩⟩ := hj
   rw [← (evaluationAdjunctionRight SSet.{u} c).hasLiftingProperty_iff]
-  exact hX _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U))
+  exact hX _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U, 0))
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The values of a motivically fibrant presheaf are Kan complexes. -/

@@ -605,7 +605,13 @@ the empty presheaf, the double mapping cylinder of an elementary distinguished s
 the pushout products of its mapping cylinder inclusion with `∂Δ[n] ⟶ Δ[n]` (Hirschhorn 4.2.1). Its injective objects
 are the motivically fibrant presheaves (Hirschhorn 3.4.1, 4.2.4, with the motivic model structure as the left Bousfield
 localization of the projective one at those maps: Dugger–Hollander–Isaksen, Blander); this rests on the literature and
-is not formalized. `J` is not claimed to generate the trivial cofibrations.
+is not formalized. `J` is not claimed to generate the trivial cofibrations. Since 2026-12-10 these maps are the
+generating maps (`motivicJBase`), and `J` (`motivicJ`) also has their left Kan extensions along the powers of
+`𝔾_m × −` (`SPsh.genGm`; the left Kan extension is `A ↦ A × y 𝔾_m`). Those are the generating maps over `𝔾_m^k × U`
+(a horn over `U` goes to the horn over `𝔾_m × U`, a localizing map to the localizing map of `𝔾_m × ∅`, of the square
+`𝔾_m × D`, of `𝔾_m × U × 𝔸¹ ⟶ 𝔾_m × U`), so the injective objects are the same; neither statement is formalized, and
+neither is used. The reason: `J` is then closed under the left adjoint of `Y ↦ Y(𝔾_m × −)`, so `Y(𝔾_m × −)` is
+motivically fibrant when `Y` is, by the adjunction alone (`SPsh.IsMotivicFibrant.gmShift`).
 
 The fourth step is the fibrant replacement (2026-12-10, same file). `J` is a set: it is indexed by a small category
 of representatives of the site (mathlib's small model; the squares are an open of a representative and an étale map
@@ -654,10 +660,16 @@ motivically fibrant by base change, which is not yet stated in Lean). The proof 
 generator reduces to mathlib's corner-map theorem for Kan fibrations at each `U`; a generator from a localizing map
 reduces, by the associativity and symmetry of the pushout product and the adjunctions of the internal hom and of global
 sections, to the fact that the boundary inclusions detect the lifting property against all monomorphisms of simplicial
-sets. Simplicial presheaves are monoidal closed for this, by transport from the small model of the site. Still open
-for the suspension map: `Y(𝔾_m × −)` is motivically fibrant when `Y` is (this needs the generators over all of the
-site, not only its representatives); the isomorphism `π_s(Ω K) ≅ π_{s+1}(K)` for Kan complexes; then the map itself,
-that it is a homomorphism, and the colimit.
+sets. Simplicial presheaves are monoidal closed for this, by transport from the small model of the site. The second
+part (2026-12-10, `MotivicFibrant.lean`): `Y(𝔾_m × −)` is motivically fibrant when `Y` is
+(`SPsh.rlp_gmShift`). This is by construction of `J`, which is closed under the left Kan extension along `𝔾_m × −`
+(above); the other way, with `J` over the representatives only, needs that the generating maps over all of the site
+have the same injective objects and that the left Kan extension of a generating map is one, both with isomorphisms of
+homotopy pushouts to build, and is left out. The cotensor theorem holds for the larger `J` (an extended generating
+map lifts against the corner map of `p` when the generating map lifts against the corner map of `p(𝔾_m^k × −)`).
+Still open for the suspension map: the homotopy fibre and its loops as a motivically fibrant presheaf; the
+isomorphism `π_s(Ω K) ≅ π_{s+1}(K)` for Kan complexes; then the map itself, that it is a homomorphism, and the
+colimit.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

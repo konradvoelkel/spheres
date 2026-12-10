@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 — Lean: the set `J` is closed under `𝔾_m × −`
+
+- `motivicJ` (the maps of the small object argument, so the fibrant replacement and with it `UnstablePi`,
+  `UnstablePiGrp`) now has, besides the generating maps over the representatives (`motivicJBase`), their left Kan
+  extensions along the powers of `𝔾_m × −`. These are generating maps over `𝔾_m^k × U`, so the fibrant objects are the
+  same (not formalized). With it `Y(𝔾_m × −)` is motivically fibrant when `Y` is (`SPsh.IsMotivicFibrant.gmShift`), by
+  the adjunction alone; the cotensor theorem (`SPsh.rlp_cotensor_π`) holds for the larger `J`. The functor `𝔾_m × −`
+  on the site moved to `lean/AtlasOfSpheres/GmProduct.lean`.
+
 ## 2026-12-10 — Lean: path and loop objects of motivically fibrant spaces
 
 - `lean/AtlasOfSpheres/MotivicCotensor.lean` (hand-written, no `sorry`, standard axioms only): the cotensor of a map

@@ -22,7 +22,8 @@ motivically fibrant `Y` the restriction `Y ^ L ⟶ Y ^ K` has it
 (`SPsh.IsMotivicFibrant.rlp_cotensor_map`); for `∂Δ[1] ⟶ Δ[1]` this is the path object
 `Y ^ Δ[1] ⟶ Y ^ ∂Δ[1]` (the target is `Y × Y`), and its fibres are the loop objects.
 
-The proof, by generators of `J` and the adjunction `K ⊗ - ⊣ (-) ^ K`:
+The proof, first for the generating maps over the representatives (`motivicJBase`,
+`SPsh.rlp_motivicJBase_cotensor_π`), by the adjunction `K ⊗ - ⊣ (-) ^ K`:
 
 * A horn generator `F_U Λ ⟶ F_U Δ` lifts against the corner map exactly when the horn lifts
   against its value at `U`, which is the corner map of simplicial sets for the Kan fibration
@@ -36,6 +37,11 @@ The proof, by generators of `J` and the adjunction `K ⊗ - ⊣ (-) ^ K`:
   a lifting property of a map of simplicial sets (the global sections of the internal pullback
   hom of `c` and `p`), where the boundary inclusions detect the lifting property against all
   monomorphisms (mathlib's `SSet.rlp_monomorphisms`).
+
+* For the left Kan extension of a generating map along `𝔾ₘ^k × -` (the other maps of `J`): it
+  lifts against the corner map of `p` exactly when the generating map lifts against the corner map
+  at `𝔾ₘ^k × -`, which is the corner map of `p(𝔾ₘ^k × -)` (cotensors are objectwise), and
+  `p(𝔾ₘ^k × -)` has the right lifting property against `J` (`SPsh.rlp_gmShift`).
 
 For the internal hom, simplicial presheaves are monoidal closed: the site is essentially small,
 so the closed structure of the presheaves on its small model (mathlib) is transported along the
@@ -74,8 +80,10 @@ namespace SPsh
 variable {S}
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- A map with the right lifting property against `J` is a Kan fibration on the representatives. -/
-lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p) (U : SmFtSite.Sk S) :
+/-- A map with the right lifting property against the generating maps is a Kan fibration on the
+representatives. -/
+lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p)
+    (U : SmFtSite.Sk S) :
     Fibration (p.app (op ((SmFtSite.sk S).obj U))) := by
   refine (fibration_iff _).2 ?_
   intro A B j hj
@@ -120,7 +128,7 @@ open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The corner map of the cotensor of a `J`-fibration by a monomorphism lifts against the horn
 generators. -/
 lemma hasLiftingProperty_horn_cotensor {K L : SSet.{u}} {i : K ⟶ L} [Mono i] {X Y : SPsh S}
-    {p : X ⟶ Y} (hp : (motivicJ S).rlp p) (sq : (cotensor S).PullbackObjObj i p)
+    {p : X ⟶ Y} (hp : (motivicJBase S).rlp p) (sq : (cotensor S).PullbackObjObj i p)
     (n : ℕ) (k : Fin (n + 2)) (U : SmFtSite.Sk S) :
     HasLiftingProperty (gen (.horn n k ((SmFtSite.sk S).obj U))).hom sq.π := by
   have := fibration_app_sk hp U
@@ -241,11 +249,12 @@ lemma hasLiftingProperty_pushoutProduct_cotensor {A' B' X Y : SPsh S} (c : A' �
     (constBoundaryUnionProdIso A n)) p).2 ?_
   exact hasLiftingProperty_pushoutProduct_const_of_mono c p hc _
 
-/-- The cotensor of a `J`-fibration by an inclusion of a subcomplex: the corner map
-`X ^ L ⟶ X ^ A ×_{Y ^ A} Y ^ L` has the right lifting property against `J`. -/
-theorem rlp_cotensor_π_of_subcomplex {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p)
-    {L : SSet.{u}} (A : L.Subcomplex) (sq : (cotensor S).PullbackObjObj A.ι p) :
-    (motivicJ S).rlp sq.π := by
+/-- The cotensor by an inclusion of a subcomplex, for the generating maps over the
+representatives: the corner map `X ^ L ⟶ X ^ A ×_{Y ^ A} Y ^ L` has the right lifting property
+against them when `p` has. -/
+theorem rlp_motivicJBase_cotensor_π_of_subcomplex {X Y : SPsh S} {p : X ⟶ Y}
+    (hp : (motivicJBase S).rlp p) {L : SSet.{u}} (A : L.Subcomplex)
+    (sq : (cotensor S).PullbackObjObj A.ι p) : (motivicJBase S).rlp sq.π := by
   rintro _ _ _ ⟨j⟩
   cases j with
   | horn n k U => exact hasLiftingProperty_horn_cotensor hp sq n k U
@@ -259,18 +268,54 @@ theorem rlp_cotensor_π_of_subcomplex {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivi
     exact hasLiftingProperty_pushoutProduct_cotensor _
       (fun m ↦ hp _ (MorphismProperty.ofHoms.mk (SmallGenIndex.affineLine U m))) A sq n
 
+/-- The cotensor by a monomorphism `i : K ⟶ L` of simplicial sets, for the generating maps over
+the representatives: the corner map `X ^ L ⟶ X ^ K ×_{Y ^ K} Y ^ L` has the right lifting
+property against them when `p` has. -/
+theorem rlp_motivicJBase_cotensor_π {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p)
+    {K L : SSet.{u}} (i : K ⟶ L) [Mono i] (sq : (cotensor S).PullbackObjObj i p) :
+    (motivicJBase S).rlp sq.π :=
+  ((motivicJBase S).rlp.arrow_mk_iso_iff
+    (Functor.PullbackObjObj.π_iso_of_iso_left (f₁ := Arrow.mk i)
+      (f₁' := Arrow.mk (SSet.Subcomplex.range i).ι) (f₃ := Arrow.mk p) sq
+      (Functor.PullbackObjObj.ofHasPullback _ _ _)
+      (Arrow.isoMk (asIso (SSet.Subcomplex.toRange i)) (Iso.refl _)))).2
+    (rlp_motivicJBase_cotensor_π_of_subcomplex hp _ _)
+
+/-- The corner map of the cotensor of `p(𝔾ₘ × -)` is the corner map of the cotensor of `p`, at
+`𝔾ₘ × -`: cotensors are computed objectwise. -/
+def cotensorPullbackObjObjGmShift {K L : SSet.{u}} {i : K ⟶ L} {X Y : SPsh S} {p : X ⟶ Y}
+    (sq : (cotensor S).PullbackObjObj i p) :
+    (cotensor S).PullbackObjObj i ((gmShift S).map p) where
+  pt := (gmShift S).obj sq.pt
+  fst := (gmShift S).map sq.fst
+  snd := (gmShift S).map sq.snd
+  isPullback := sq.isPullback.map (gmShift S)
+  π := (gmShift S).map sq.π
+  π_fst := ((gmShift S).map_comp _ _).symm.trans (congrArg (gmShift S).map sq.π_fst)
+  π_snd := ((gmShift S).map_comp _ _).symm.trans (congrArg (gmShift S).map sq.π_snd)
+
+/-- A generating map extended `k` times along `𝔾ₘ × -` lifts against the corner map of the
+cotensor of `p`, as the generating map does against the corner map for `p(𝔾ₘ^k × -)`. -/
+lemma hasLiftingProperty_genGm_cotensor (j : SmallGenIndex S) (k : ℕ) :
+    ∀ {X Y : SPsh S} {p : X ⟶ Y} (_ : (motivicJ S).rlp p) {K L : SSet.{u}} (i : K ⟶ L) [Mono i]
+      (sq : (cotensor S).PullbackObjObj i p), HasLiftingProperty (genGm j k).hom sq.π := by
+  induction k with
+  | zero =>
+    intro X Y p hp K L i _ sq
+    exact rlp_motivicJBase_cotensor_π (rlp_motivicJBase hp) i sq _ (MorphismProperty.ofHoms.mk j)
+  | succ k ih =>
+    intro X Y p hp K L i _ sq
+    exact ((gmAdjunction S).hasLiftingProperty_iff _ sq.π).2
+      (ih (rlp_gmShift hp) i (cotensorPullbackObjObjGmShift sq))
+
 /-- The cotensor of a `J`-fibration `p : X ⟶ Y` by a monomorphism `i : K ⟶ L` of simplicial
 sets: the corner map `X ^ L ⟶ X ^ K ×_{Y ^ K} Y ^ L` has the right lifting property against
 `J`. -/
 theorem rlp_cotensor_π {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJ S).rlp p)
     {K L : SSet.{u}} (i : K ⟶ L) [Mono i] (sq : (cotensor S).PullbackObjObj i p) :
-    (motivicJ S).rlp sq.π :=
-  ((motivicJ S).rlp.arrow_mk_iso_iff
-    (Functor.PullbackObjObj.π_iso_of_iso_left (f₁ := Arrow.mk i)
-      (f₁' := Arrow.mk (SSet.Subcomplex.range i).ι) (f₃ := Arrow.mk p) sq
-      (Functor.PullbackObjObj.ofHasPullback _ _ _)
-      (Arrow.isoMk (asIso (SSet.Subcomplex.toRange i)) (Iso.refl _)))).2
-    (rlp_cotensor_π_of_subcomplex hp _ _)
+    (motivicJ S).rlp sq.π := by
+  rintro _ _ _ ⟨j, k⟩
+  exact hasLiftingProperty_genGm_cotensor j k hp i sq
 
 instance (K : SSet.{u}ᵒᵖ) : ((cotensor S).obj K).IsRightAdjoint :=
   ⟨_, ⟨(cotensorAdjunction₂ S).adj K.unop⟩⟩
