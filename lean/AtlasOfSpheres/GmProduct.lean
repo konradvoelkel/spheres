@@ -132,4 +132,16 @@ def SmFtSite.gmUnit : 𝟭 (SmFtSite S) ⟶ SmFtSite.gmProd S where
   naturality V W f := SmFtSite.hom_ext
     (gmSec_naturality V.str W.str f.hom.left (MorphismProperty.Over.w f.hom))
 
+variable (S) in
+/-- The projection `𝔾ₘ × V ⟶ V`, natural in `V`. -/
+def SmFtSite.gmProj : SmFtSite.gmProd S ⟶ 𝟭 (SmFtSite S) where
+  app V := SmFtSite.homMk (pullback.snd (gmScheme S).hom V.str) rfl
+  naturality V W f := SmFtSite.hom_ext
+    (gmMap_snd V.str W.str f.hom.left (MorphismProperty.Over.w f.hom))
+
+/-- The unit section is a section of the projection. -/
+lemma SmFtSite.gmUnit_gmProj (V : SmFtSite S) :
+    (SmFtSite.gmUnit S).app V ≫ (SmFtSite.gmProj S).app V = 𝟙 V :=
+  SmFtSite.hom_ext (gmSec_snd V.str)
+
 end AtlasOfSpheres

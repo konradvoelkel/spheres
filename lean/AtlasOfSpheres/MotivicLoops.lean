@@ -1,5 +1,6 @@
 import AtlasOfSpheres.MotivicCotensor
 import AtlasOfSpheres.MotivicHomotopy
+import AtlasOfSpheres.PointedZero
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Circle
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 
@@ -25,17 +26,21 @@ to the values.
   `Z ^ L ⟶ Z ^ K` along the inclusion of the based maps (`PointedSSet.basedMaps_isPullback_pre`).
 * `MotSpaceFtOn.gmHomotopyFiber Z`: the homotopy fibre of the restriction `Z(𝔾ₘ × -) ⟶ Z` along
   the unit section, the pullback of the based paths `Map_*(Δ[1], Z) ⟶ Map_*(∂Δ[1], Z)` (`Δ[1]` and
-  `∂Δ[1]` pointed at the vertex `1`; `Map_*(∂Δ[1], Z)` is `Z`, the value at the vertex `0`, which
-  is not formalized) along
-  `Map_*(∂Δ[1], Z(𝔾ₘ × -)) ⟶ Map_*(∂Δ[1], Z)`. The restriction itself is not a fibration (the unit
-  section `y V ⟶ y (𝔾ₘ × V)` is not a projective cofibration), so its strict fibre is not the
-  right object. Fibrant when `Z` is: `Z(𝔾ₘ × -)` is (`SPsh.IsMotivicFibrant.gmShift`), and the map
-  to it is a base change of the path fibration.
+  `∂Δ[1]` pointed at the vertex `1`) along `Z(𝔾ₘ × -) ⟶ Z ⟶ Map_*(∂Δ[1], Z)`, the second map
+  `z ↦ (0 ↦ z, 1 ↦ *)` (`MotSpaceFtOn.toMapsFromBoundary`; an isomorphism, which is not
+  formalized). Over `V`: a point `w` of `Z(𝔾ₘ × V)` with a path in `Z(V)` from its restriction
+  to the base point. The restriction itself is not a fibration (the unit section
+  `y V ⟶ y (𝔾ₘ × V)` is not a projective cofibration), so its strict fibre is not the right
+  object. Fibrant when `Z` is: `Z(𝔾ₘ × -)` is (`SPsh.IsMotivicFibrant.gmShift`), and the map to
+  it is a base change of the path fibration. A map to `Z(𝔾ₘ × -)` that restricts to the base
+  point gives a map to the homotopy fibre, with the constant path
+  (`MotSpaceFtOn.gmHomotopyFiberLift`).
 * `MotSpaceFtOn.loopsP1 Z = Map_*(S¹, gmHomotopyFiber Z)`, with TauCeti's circle `Δ[1]/∂Δ[1]`.
 
-Not here yet: the map `E ⟶ Ω^{2,1} Z` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ Z`, its extension to the fibrant
-replacement of `E`, and the homotopy groups of the values (`π_s` of `Map_*(S¹, K)` is `π_{s+1}` of
-`K`; `π_s` of the homotopy fibre maps to the kernel of `π_s Z(𝔾ₘ × V) ⟶ π_s Z(V)`).
+The map `E ⟶ Ω^{2,1} Z` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ Z` and its extension to the fibrant replacement
+of `E` are in `MotivicSuspension.lean`. Not there yet: the homotopy groups of the values (`π_s` of
+`Map_*(S¹, K)` is `π_{s+1}` of `K`; `π_s` of the homotopy fibre maps to the kernel of
+`π_s Z(𝔾ₘ × V) ⟶ π_s Z(V)`).
 -/
 
 universe u
@@ -172,15 +177,24 @@ def boundaryIntervalι : boundaryInterval.{u} ⟶ interval.{u} :=
 instance : Mono (boundaryIntervalι.{u}).right :=
   inferInstanceAs (Mono (SSet.boundary 1).ι)
 
-/-- The homotopy fibre of the restriction `Z(𝔾ₘ × -) ⟶ Z` along the unit section: over `V`, a
-point `y` of `Z(𝔾ₘ × V)` (as a based map from the `0`-sphere `∂Δ[1]`) with a path in `Z(V)` from
-its restriction to the base point. -/
-def gmHomotopyFiber (Z : MotSpaceFtOn S) : MotSpaceFtOn S :=
-  pullback ((mapsFromPre boundaryIntervalι).app Z) ((mapsFrom boundaryInterval).map (gmRestrict Z))
+/-- The boundary of the interval is a `0`-sphere: the vertex `0` goes to the vertex of the unit
+`S⁰` that is not the base point. -/
+def boundaryIntervalToUnit : boundaryInterval.{u} ⟶ 𝟙_ PointedSSet.{u} :=
+  Under.homMk (SSet.boundary.descOne (PointedSSet.tensorUnitSimplex _)
+    ((𝟙_ PointedSSet.{u}).point _))
+    ((SSet.boundary.ι_descOne _ _ 0).trans (PointedSSet.hom_eq_const _).symm)
 
-/-- The map from the homotopy fibre to `Z(𝔾ₘ × -)` (as based maps from the `0`-sphere). -/
-def gmHomotopyFiberπ (Z : MotSpaceFtOn S) :
-    gmHomotopyFiber Z ⟶ (mapsFrom boundaryInterval).obj ((gmShift S).obj Z) :=
+/-- `z ↦ (0 ↦ z, 1 ↦ *)`: a point of `Z` as a based map from the boundary of the interval. -/
+def toMapsFromBoundary (Z : MotSpaceFtOn S) : Z ⟶ (mapsFrom boundaryInterval).obj Z :=
+  Functor.whiskerLeft Z (MonoidalClosed.unitNatIso.hom ≫ MonoidalClosed.pre boundaryIntervalToUnit)
+
+/-- The homotopy fibre of the restriction `Z(𝔾ₘ × -) ⟶ Z` along the unit section: over `V`, a
+point `w` of `Z(𝔾ₘ × V)` with a path in `Z(V)` from its restriction to the base point. -/
+def gmHomotopyFiber (Z : MotSpaceFtOn S) : MotSpaceFtOn S :=
+  pullback ((mapsFromPre boundaryIntervalι).app Z) (gmRestrict Z ≫ toMapsFromBoundary Z)
+
+/-- The map from the homotopy fibre to `Z(𝔾ₘ × -)`. -/
+def gmHomotopyFiberπ (Z : MotSpaceFtOn S) : gmHomotopyFiber Z ⟶ (gmShift S).obj Z :=
   pullback.snd _ _
 
 /-- The map from the homotopy fibre to `Z(𝔾ₘ × -)` has the right lifting property against `J`,
@@ -190,15 +204,27 @@ theorem rlp_gmHomotopyFiberπ (Z : MotSpaceFtOn S)
     (motivicJ S).rlp ((forget S).map (gmHomotopyFiberπ Z)) :=
   MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback ((mapsFromPre boundaryIntervalι).app Z)
-      ((mapsFrom boundaryInterval).map (gmRestrict Z))).map (forget S))
+      (gmRestrict Z ≫ toMapsFromBoundary Z)).map (forget S))
     (rlp_mapsFromPre boundaryIntervalι Z hZ)
 
 /-- The homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z` is motivically fibrant when `Z` is. -/
 theorem isMotivicFibrant_gmHomotopyFiber (Z : MotSpaceFtOn S)
     (hZ : IsMotivicFibrant ((forget S).obj Z)) :
     IsMotivicFibrant ((forget S).obj (gmHomotopyFiber Z)) :=
-  IsMotivicFibrant.of_rlp _ (rlp_gmHomotopyFiberπ Z hZ)
-    (isMotivicFibrant_mapsFrom _ ((gmShift S).obj Z) (IsMotivicFibrant.gmShift hZ))
+  IsMotivicFibrant.of_rlp _ (rlp_gmHomotopyFiberπ Z hZ) (IsMotivicFibrant.gmShift hZ)
+
+/-- A map to `Z(𝔾ₘ × -)` that restricts to the base point along the unit section, as a map to the
+homotopy fibre: with the constant path at the base point. -/
+def gmHomotopyFiberLift {A Z : MotSpaceFtOn S} (g : A ⟶ (gmShift S).obj Z)
+    (hg : g ≫ gmRestrict Z = 0) : A ⟶ gmHomotopyFiber Z :=
+  pullback.lift 0 g (zero_comp.trans
+    (((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ toMapsFromBoundary Z) hg).trans
+      zero_comp)).symm))
+
+@[reassoc]
+lemma gmHomotopyFiberLift_π {A Z : MotSpaceFtOn S} (g : A ⟶ (gmShift S).obj Z)
+    (hg : g ≫ gmRestrict Z = 0) : gmHomotopyFiberLift g hg ≫ gmHomotopyFiberπ Z = g :=
+  pullback.lift_snd _ _ _
 
 /-- Simplicial loops `Map_*(S¹, -)`, objectwise; `S¹ = Δ[1]/∂Δ[1]` is TauCeti's circle. -/
 def loops (S : Scheme.{u}) : MotSpaceFtOn S ⥤ MotSpaceFtOn S :=

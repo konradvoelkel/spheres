@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 — Lean: the map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'`
+
+- `lean/AtlasOfSpheres/MotivicSuspension.lean` (hand-written, no `sorry`, standard axioms only): the fibrant
+  replacement of a pointed space, as a pointed space; the adjoint `A ⟶ Z(𝔾_m × −)` of a map `A ∧ 𝔾_m ⟶ Z`, by the
+  tautological section of `𝔾_m` over `𝔾_m × V`; the adjoint `E ⟶ Ω^{2,1} Z` of a map `(S¹ ∧ E) ∧ 𝔾_m ⟶ Z`; and its
+  extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.suspensionLift`), the map behind the suspension maps of the stable
+  `π_{s,w}` (SPEC §5.1). The extension is a choice; that two choices are homotopic is open.
+- `MotSpaceFtOn.gmHomotopyFiber` now maps to `Z(𝔾_m × −)` itself (before: to the based maps from `∂Δ[1]` to it).
+  `PointedZero.lean`: zero maps of pointed simplicial sets, vertices as maps from `S⁰`.
+
 ## 2026-12-10 — Lean: the loop object `Ω^{2,1}` of a motivically fibrant space is fibrant
 
 - `lean/AtlasOfSpheres/MotivicLoops.lean` (hand-written, no `sorry`, standard axioms only): pointed mapping spaces

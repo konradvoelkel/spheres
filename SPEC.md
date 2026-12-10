@@ -674,11 +674,20 @@ mapping simplicial set `Map_*(K, −)`, so that TauCeti's fibration sequences ap
 the cotensor theorem and base change, and the restriction along a based monomorphism `K ⟶ L` has the right lifting
 property against `J`. The homotopy fibre of the restriction `Z(𝔾_m × −) ⟶ Z` along the unit section
 (`MotSpaceFtOn.gmHomotopyFiber`) is the pullback of the based paths `Map_*(Δ[1], Z) ⟶ Map_*(∂Δ[1], Z)` along
-`Map_*(∂Δ[1], Z(𝔾_m × −)) ⟶ Map_*(∂Δ[1], Z)`; the restriction itself is not a fibration, so the strict fibre is not
-the right object. `Ω^{2,1} Z` is `Map_*(S¹, −)` of it. Still open for the suspension map: the map
-`E ⟶ Ω^{2,1} R E'` of `S¹ ∧ E ∧ 𝔾_m ⟶ E'` and its extension to `R E`; on the values, the isomorphism
-`π_s(Map_*(S¹, K)) ≅ π_{s+1}(K)` for Kan complexes and the map from `π_s` of the homotopy fibre to the kernel of
-`π_s Z(𝔾_m × V) ⟶ π_s Z(V)`; then that the suspension map is a homomorphism and natural, and the colimit.
+`Z(𝔾_m × −) ⟶ Z ⟶ Map_*(∂Δ[1], Z)`, the second map `z ↦ (0 ↦ z, 1 ↦ *)`; the restriction itself is not a fibration,
+so the strict fibre is not the right object. `Ω^{2,1} Z` is `Map_*(S¹, −)` of it.
+The fourth part (2026-12-10, `AtlasOfSpheres/MotivicSuspension.lean`, with `PointedZero.lean`): for a map
+`σ : (S¹ ∧ E) ∧ 𝔾_m ⟶ E'` of pointed spaces, a map of pointed spaces `R E ⟶ Ω^{2,1} R E'`
+(`MotSpaceFtOn.suspensionLift`). The fibrant replacement of a pointed space is that of the underlying presheaf,
+pointed by the image of the base point. The adjoint of a map `A ∧ 𝔾_m ⟶ Z` is `A ⟶ Z(𝔾_m × −)`, over `V` the map
+`a ↦ σ(pr^* a ∧ t)` with `t` the tautological section of `𝔾_m` over `𝔾_m × V` (`MotSpaceFtOn.gmAdjoint`); it
+restricts to the base point along the unit section, so with the constant path it is a map to the homotopy fibre, and
+TauCeti's adjunction `S¹ ∧ − ⊣ Map_*(S¹, −)` objectwise makes it `E ⟶ Ω^{2,1} Z` (`MotSpaceFtOn.loopsP1Adjoint`).
+`E ⟶ R E` lifts against the `J`-fibrations, so the map `E ⟶ Ω^{2,1} R E'` extends to `R E`; the extension is a choice,
+and that two choices are homotopic is not formalized. Still open for the suspension map: on the values, the
+isomorphism `π_s(Map_*(S¹, K)) ≅ π_{s+1}(K)` for Kan complexes and the map from `π_s` of the homotopy fibre to the
+kernel of `π_s Z(𝔾_m × V) ⟶ π_s Z(V)`; then that the suspension map is a homomorphism, natural and independent of the
+extension, the structure maps of the spheres, and the colimit.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
