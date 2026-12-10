@@ -103,9 +103,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
-  `EquivariantSuspension.lean`, SPEC §5.1): the stable groups (`C2StablePi`) as the colimit along the two suspensions,
-  which replaces `AtlasFun` in the two Freudenthal rules; before that, that the trivial suspension is TauCeti's under
-  the underlying map (up to the sign of the cube identification).
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, SPEC §5.1): the stabilization `C2Pi p q a b → C2StablePi`
+  (suspend `S^{p,q}` to a term of the sequence, then the colimit inclusion), which replaces `AtlasFun` in the two
+  Freudenthal rules; that `C2StablePi` does not depend on the start of its sequence; that the trivial suspension is
+  TauCeti's under the underlying map (up to the sign of the cube identification), and then the fixed-point and
+  underlying maps of the stable stems, which replace `AtlasMap` in `fixed_points_negative` and `fixed_points_split`.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get
@@ -232,7 +234,7 @@ Needs Konrad:
   `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
 - [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean`, `RepSphereSmash.lean`,
-  `EquivariantSmash.lean`, `EquivariantHomotopy.lean` and `EquivariantSuspension.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
+  `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based
   equivariant mapping space belongs in `Topology/Homotopy/Equivariant`.
 - [ ] Lean on TauCeti (SPEC §5.4, `research/archive/lean-tauceti-comparison.md` §3c): move the nightly tag when TauCeti's
   HomotopySpheres roadmap lands Freudenthal (3A.4; then `freudenthal_iso`, `freudenthal_edge`,

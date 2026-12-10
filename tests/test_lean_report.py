@@ -28,11 +28,17 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         r"^axiom ([\w']+(?:\.[\w']+)*)", CORE, re.M
     )  # a universe list .{u, v} is not part of the name
     assert [p.name for p in PHS] == axioms
-    assert (
-        "C2StablePi" in axioms
-    )  # digits kept (the audit's old pattern cut `C2Pi` to `C`)
-    # the unstable C₂ groups are real definitions since 2026-12-10 (Equivariant.lean)
+    # digits kept (the audit's old pattern cut `C2Pi` to `C`)
+    assert [
+        p.name
+        for p in R.core_placeholders(
+            "/-! ## X -/\n\n/-- A doc. -/\naxiom C2Pi (n : ℕ) : Type\n"
+        )
+    ] == ["C2Pi"]
+    # the unstable C₂ groups (Equivariant.lean) and the stable stems (EquivariantStable.lean) are
+    # real definitions since 2026-12-10
     assert "C2Pi" not in axioms
+    assert "C2StablePi" not in axioms
     assert all(p.doc and not p.doc.startswith("Placeholder") for p in PHS)
     assert {p.section for p in PHS} >= {"Motivic"}
 
@@ -54,7 +60,7 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
         ("freudenthal_iso", ""),
-        ("fixed_points_negative", "AtlasMap C2StablePi C2StablePi.group"),
+        ("fixed_points_negative", "AtlasMap"),
     ],
 )
 def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
@@ -170,15 +176,25 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     by = {r["name"]: r for r in rows}
     # StableStem is a real definition since 2026-12-07 (TauCeti), no placeholder
     assert "StableStem" not in by
-    assert by["C2StablePi.group"]["instance_of"] == ["C2StablePi"]
+    assert by["EtalePi.group"]["instance_of"] == ["EtalePi"]
     assert by["AbSheaf.sectionsGroup"]["instance_of"] == ["AbSheaf.sections"]
-    assert by["C2StablePi"]["statements"] == sum(
-        1 for s in REP["statements"] if "C2StablePi" in s["needs"]
+    assert by["EtalePi"]["statements"] == sum(
+        1 for s in REP["statements"] if "EtalePi" in s["needs"]
     )
-    assert (
-        sum(by["C2StablePi"]["items"].values())
-        == by["C2StablePi"]["statements"]
-    )
+    assert sum(by["EtalePi"]["items"].values()) == by["EtalePi"]["statements"]
+    # the C₂ stable stems are a real definition (EquivariantStable.lean): their tables and rules need
+    # no placeholder
+    assert "C2StablePi" not in by
+    c2s = [s for s in REP["statements"] if "/C2Stable/" in s["file"]]
+    assert len(c2s) >= 177 and all(not s["needs"] for s in c2s)
+    # its map rules still need the maps: the fixed points (`AtlasMap`) and `stab_c2` (`AtlasFun`)
+    maps = {
+        s["key"]: s["needs"]
+        for s in REP["statements"]
+        if s.get("atlas") == "c2_stable" and "/C2Stable/" not in s["file"]
+    }
+    assert maps["fixed_points_negative"] == ["AtlasMap"]
+    assert maps["c2_freudenthal_iso"] == ["AtlasFun"]
     # the unstable C₂ groups are real definitions (Equivariant.lean): only `stab_c2` still needs a
     # placeholder, the function `AtlasFun` into `C2StablePi`
     assert "C2Pi" not in by

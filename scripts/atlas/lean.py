@@ -19,7 +19,8 @@ sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.s
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
 stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)`
 with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the
-others their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
+stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the colimit under the ρ-suspension), the others
+their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
 `fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`; a map out of an unstable C₂ cell is a
 function (`AtlasFun`, a placeholder, for `stab_c2`), stated only as bijective, injective or surjective; the
 other maps are the placeholder `AtlasMap`.

@@ -544,9 +544,17 @@ stereographic coordinates, `(x, y) ↦ s⁻¹(s x, s y)`, that commutes with eve
 `AtlasOfSpheres/EquivariantSuspension.lean` defines with it the two suspensions: the trivial one `c2Suspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q})`,
 `(t, s) ↦ [γ t, κ s]` with `κ : I → S¹` TauCeti's cube map and the suspension coordinate last, and the sign one
 `c2SignSuspension : π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1})`, `f ↦ f ∧ id_{S^σ}` (`smashRight`); both
-homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). Not yet formalized: their comparison with
-TauCeti's suspension under the underlying map, the equivariant Freudenthal theorem, and the stable groups; `stab_c2`
-stays a placeholder (`AtlasFun`) until those are defined.
+homomorphisms for `a > b` (`c2SuspensionHom`, `c2SignSuspensionHom`). `AtlasOfSpheres/EquivariantStable.lean`
+defines the stable stems with them, replacing the placeholder: `C2StablePi s w = colim_n π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})`
+under the `ρ`-suspension (`c2RhoSuspensionHom`, trivial then sign), for all integers `s`, `w`, with `A - P = s`,
+`B - Q = w` (`c2StableStart_stem`) and `A - B ≥ 2`, so every term is abelian; a colimit in `AddCommGrpCat`, like
+`StableStem`. The multiples of `ρ` are cofinal among the representations, so this is
+`colim_V [S^{s,w} ∧ S^V, S^V]^{C₂}_*` in Dugger–Isaksen's indexing (`S^{p,q}` with `p - q` trivial and `q` sign
+coordinates, `π_{s,w} = [S^{s,w}, S^{0,0}]`, their §1.2), the one of all four `c2_stable` tables. The 176 table cells
+and the vanishing rule of the `c2_stable` atlas mention no placeholder since. Not yet formalized: that the colimit does
+not depend on the start, the comparison of the suspensions with TauCeti's under the underlying map, the equivariant
+Freudenthal theorem, the stabilization `stab_c2` (still `AtlasFun`), and the fixed-point and underlying maps of the
+stable stems (still `AtlasMap`).
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 

@@ -31,7 +31,7 @@ for `a > b` with the group law of `π_{a-b}`:
 
 Not formalized here: that the trivial suspension under the underlying map is TauCeti's suspension
 (up to the sign of the identification of cube and sphere), the equivariant Freudenthal theorem, and
-the stable groups as the colimits.
+the stabilization into the stable stems of `EquivariantStable.lean`.
 -/
 
 open Metric MulAction Topology Filter ContinuousMap

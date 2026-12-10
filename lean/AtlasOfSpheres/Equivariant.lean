@@ -56,7 +56,7 @@ is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv`); `EquivariantHomotopy.lean` adds that these
 are the `C₂`-homotopy classes, that the group law is the pinch, and the underlying map to `πₐ(Sᵖ)`;
 `EquivariantSuspension.lean` the trivial and sign suspensions.
-Not formalized yet: the stable groups (`C2StablePi` is still a placeholder in `Core.lean`).
+`EquivariantStable.lean` defines the stable stems `C2StablePi s w` as the colimit under the `ρ`-suspension.
 
 ## References
 

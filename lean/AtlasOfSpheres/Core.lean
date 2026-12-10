@@ -15,7 +15,7 @@ import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
-import AtlasOfSpheres.Equivariant
+import AtlasOfSpheres.EquivariantStable
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -181,15 +181,9 @@ noncomputable instance (k : Type u) [CommRing k] : AddCommGroup (GWtilde k) := G
 in `AtlasOfSpheres/TauCeti.lean` (mathlib and TauCeti). -/
 
 /-! The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map `c2FixedPoints` are
-real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti). -/
-
-/-- Placeholder: the `C₂`-equivariant stable stem `π^{C₂}_{s,w}`. -/
-axiom C2StablePi (s w : ℤ) : Type
-
-/-- Placeholder: its group structure. -/
-axiom C2StablePi.group (s w : ℤ) : AddCommGroup (C2StablePi s w)
-
-noncomputable instance (s w : ℤ) : AddCommGroup (C2StablePi s w) := C2StablePi.group s w
+real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti); so is the stable stem
+`C2StablePi s w = π^{C₂}_{s,w}`, the colimit under the `ρ`-suspension, in
+`AtlasOfSpheres/EquivariantStable.lean`. -/
 
 /-- Placeholder: the `ℓ`-adic étale homotopy group `πᵢ(Sⁿ)^∧_ℓ`. -/
 axiom EtalePi (ℓ n i : ℕ) : Type

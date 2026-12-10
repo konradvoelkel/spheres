@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 — Lean: the C₂-equivariant stable stems are a real definition
+
+- `lean/AtlasOfSpheres/EquivariantStable.lean` (hand-written, no `sorry`, standard axioms only) replaces the placeholder
+  `C2StablePi` of `Core.lean`: π^{C₂}_{s,w} is the colimit of π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n}) under the ρ-suspension, for
+  all integers s, w, in Dugger–Isaksen's indexing (the one of all four tables). The 176 table cells and the vanishing
+  rule of the C₂ stable atlas mention no placeholder since; their proofs are `sorry`. Open: `stab_c2`, the fixed-point
+  map of the stable stems, independence of the start (TODO).
+
 ## 2026-12-10 — Lean: S^V ∧ S^W ≅ S^{V⊕W} and the two C₂-suspensions
 
 - `lean/AtlasOfSpheres/EquivariantSuspension.lean` (hand-written, no `sorry`, standard axioms only). The smash of any
