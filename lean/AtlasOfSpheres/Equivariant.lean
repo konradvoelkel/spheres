@@ -52,9 +52,10 @@ is `S⁰ = {pt, southPole}`, so it is evaluation at the south pole, followed by
 `(S^{p,q})^{C₂} ≅ S^{p-q}`; for `a - b ≥ 1` it is a homomorphism (`c2FixedPointsHom`).
 
 `EquivariantSmash.lean` proves the exponential law and `S^N ∧ S^{bσ} ≅ S^{N + bσ}`, and with them
-`C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv`). Not formalized yet: the underlying map to
-`πₐ(Sᵖ)`; equivariant suspension and the stable groups (`C2StablePi` is still a placeholder in
-`Core.lean`).
+`C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` (`c2PiEquiv`); `EquivariantHomotopy.lean` adds that these
+are the `C₂`-homotopy classes, that the group law is the pinch, and the underlying map to `πₐ(Sᵖ)`.
+Not formalized yet: equivariant suspension and the stable groups (`C2StablePi` is still a placeholder
+in `Core.lean`).
 
 ## References
 

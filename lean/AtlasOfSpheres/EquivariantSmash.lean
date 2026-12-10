@@ -40,11 +40,11 @@ TauCeti's cube map `Iᴺ → Sᴺ`, which collapses exactly the boundary, it is 
 For `N = 0` (`a = b`) the same map is the identity of `S^{bσ}` up to the cube point, and the
 statement holds as well.
 
-## Not formalized here
+## Continued in `EquivariantHomotopy.lean`
 
-That the group structure of `C2Pi` (concatenation along a cube coordinate) is the one of
-`[S^{a,b}, S^{p,q}]^{C₂}_*` by pinching a trivial coordinate; that paths of based `G`-maps are
-`G`-homotopies (the exponential law once more, for `I × W`).
+That paths of based `G`-maps are `G`-homotopies, so that the path components are the
+`G`-homotopy classes; that the group structure of `C2Pi` (concatenation along a cube coordinate) is
+the pinch along a trivial coordinate of `S^{a,b}`; and the underlying map to `πₐ(Sᵖ)`.
 
 ## References
 

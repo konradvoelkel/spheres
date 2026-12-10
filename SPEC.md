@@ -530,9 +530,16 @@ name says, without `sorry` and on the standard axioms only: for any group `G`, a
 `π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G)` (the exponential law); `Sᴺ ∧ S^{bσ} ≅ S^{N+bσ}` is a homeomorphism
 from TauCeti's pointed quotient `(Sᴺ × S^{bσ}) / (Sᴺ ∨ S^{bσ})`, induced by an explicit `C₂`-map (in
 stereographic coordinates `(u, v) ↦ s⁻¹(s u, s v)`); together `c2PiEquiv : C2Pi p q a b ≃ [S^{a,b},
-S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. Not yet formalized: that the group
-structure is the pinch one, the underlying map, and equivariant suspension; `stab_c2` stays a placeholder
-(`AtlasFun`) until the stable groups are defined.
+S^{p,q}]^{C₂}_*`, the path components of the space of based `C₂`-maps. `AtlasOfSpheres/EquivariantHomotopy.lean`
+completes it, on the same terms: paths of based `G`-maps are based `G`-homotopies (by currying, for `W` locally
+compact), so `c2PiEquivClasses : C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*`, the `C₂`-homotopy classes; the group law
+of `C2Pi` (mathlib's concatenation along a cube coordinate) is the pinch sum along any of the `a - b` trivial
+coordinates of `S^{a,b}` (`pinchAt_apply`, `c2PiEquivClasses_symm_mul`); and the underlying map
+`c2Underlying : π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ)` (for `q ≤ p`, `b ≤ a`; a homomorphism `c2UnderlyingHom` for `a > b`)
+forgets the action, `(t, s) ↦ γ t (κ s)` with `κ` TauCeti's cube map `Iᵇ → Sᵇ`, reindexed to `Iᵃ`; it is defined
+for the identification `Iᵃ/∂Iᵃ ≅ S^{a,b}` these cube maps give, which fixes its sign. No map rule uses it yet. Not yet
+formalized: equivariant suspension; `stab_c2` stays a placeholder (`AtlasFun`) until the stable groups are
+defined.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
