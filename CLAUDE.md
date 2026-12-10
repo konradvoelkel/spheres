@@ -28,7 +28,8 @@ are in the gitignored `CLAUDE.local.md`.
 Open notes in `research/` (each says at its top what is decided): `going-public.md` (the checklist before the flip;
 `[K]`: Konrad's steps), `leads-pipeline.md` (daily leads, weekly PRs, the merge gate; built, not live),
 `lean-stacks-comparison.md` (the gaps of the Lean track; companions built), `llm-benchmark.md` (Max Völkel's
-proposal; nothing built), and `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
+proposal; nothing built), `lean-wanted-lemmas.md` (missing Lean lemmas that would unlock known proofs; parked, nothing
+decided), and `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
 `.claude/agents/literature-reader.md`; seeds, state, findings and proposals there are local and gitignored: never add
 them to git). Decided notes are kept in `research/archive/` (PaperLib, TauCeti, the Lean proof campaign, the data
 API); their decisions live in `DEVELOPMENT_PLAN.md` and `SPEC.md`.

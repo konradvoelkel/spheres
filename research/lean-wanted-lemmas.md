@@ -1,0 +1,99 @@
+# Missing Lean lemmas that would unlock known proofs (parked)
+
+> **Note, 2026-12-10. Nothing here is decided.** Konrad asked for this list to be kept ("we will get back to
+> this"). It came out of a read-only survey of Lean formalization efforts on spheres and homotopy groups
+> (outside mathlib and TauCeti) and of the non-Lean ones. He declined a TauCeti-style roadmap for now. Nothing
+> below is compiled, nothing is in `lean/`, nothing is in `data/atlas.yaml`; the options at the end
+> (where it should live) are his to pick.
+>
+> What the survey found, in short: of the Lean 4 projects on mathlib or TauCeti that touch spheres, none read
+> offered code the atlas lacks beyond TauCeti. `FormalFrontier/sphere-topology` (Apache-2.0, mathlib `83abb3e`,
+> last commit 2026-11-04; six files read, no `sorry`/`axiom` in the text received, not built) has the sphere
+> pinch/fold bridge to `GenLoop.transAt` (`pinchFold_eq_sphereHomeomorph_transAt`) as the one piece that could
+> matter for the C₂ files. Non-Lean: Isabelle `HOL-Homology/Brouwer_Degree.thy` (classical, excision-based, no
+> licence header) and the cubical `Pi4S3` (Brunerie's route; HIT bookkeeping around classical content) are the two
+> with a transferable plan.
+
+Status: NOT compiled, NOT in the repo. Sketches in the atlas's style (`SpherePi`, `HomotopyGroup`,
+`Metric.sphere`), every body `sorry`. Names of mathlib/TauCeti declarations are from the atlas notes,
+not re-verified against the pin. "Known proof" = a published proof that exists, in Lean-independent form.
+
+Existing in the atlas already (stubs with `sorry`): `freudenthal_iso`, `freudenthal_edge` (Maps.lean:34-52),
+for spheres only. The general lemmas below are what those two sorries (and others) wait for.
+
+## Goal G1  Freudenthal on spheres  (closes freudenthal_iso / freudenthal_edge; then stable stems from unstable cells)
+Known proofs: Blakers-Massey (Hatcher 4.23), or James + Serre/Hurewicz (TauCeti has James, Hurewicz).
+Check first whether TauCeti's James reduced product + Hurewicz-mod-C gives Freudenthal for spheres without B-M.
+
+L1 functoriality of homotopy groups (mathlib lacks it, atlas note on `mathlib_homotopy_group`):
+```lean
+noncomputable def HomotopyGroup.map {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {x : X} (N : Type*) [DecidableEq N] (f : C(X, Y)) :
+    HomotopyGroup N X x → HomotopyGroup N Y (f x)
+-- + map_id, map_comp, map_mul (N nonempty), homotopic maps give the same map
+```
+L2 connectivity of based spaces, by homotopy groups:
+```lean
+def IsConnectedTo (n : ℕ) (X : Type*) [TopologicalSpace X] (x : X) : Prop :=
+  PathConnectedSpace X ∧ ∀ i, 1 ≤ i → i ≤ n → Subsingleton (HomotopyGroup (Fin i) X x)
+```
+L3 suspension homomorphism for arbitrary based spaces (TauCeti has it for spheres only):
+```lean
+noncomputable def HomotopyGroup.suspension (X) [..] (x : X) (i : ℕ) [NeZero i] :
+    HomotopyGroup (Fin i) X x →* HomotopyGroup (Fin (i+1)) (Suspension X) (north)
+```
+L4 Freudenthal, general: X is n-connected (n ≥ 1) => suspension is bijective for i < 2n+1, surjective i = 2n+1.
+```lean
+theorem freudenthal {X} [..] (hX : IsConnectedTo n X x) (hn : 1 ≤ n) (i) (hi : i < 2*n+1) :
+    Function.Bijective (HomotopyGroup.suspension X x i)
+```
+L5 Blakers-Massey (needed for L4 if no James route). Cheapest formulation avoids relative homotopy groups
+(mathlib has none): pushout-square form. Needs homotopy pushout/homotopy fibre in TopCat: sub-lemma L5a
+(homotopy fibre, comparison map) is itself missing. Do L5 last.
+
+## Goal G2  pi_4(S^3) = Z/2  (Brunerie route, cubical Pi4S3 Route A; classical content only)
+L6 Whitehead product (mathlib file TODO lists "Whitehead bracket"):
+```lean
+noncomputable def whiteheadProduct {X} [..] {x : X} {p q : ℕ} [NeZero p] [NeZero q] :
+    HomotopyGroup (Fin p) X x → HomotopyGroup (Fin q) X x → HomotopyGroup (Fin (p+q-1)) X x
+-- lemmas: well defined; bilinear (p,q ≥ 2); graded commutative; naturality in X;
+-- vanishes on suspensions (needs L3)
+```
+L7 Hopf invariant homomorphism and its value (TauCeti has James-Hopf, Adams-Atiyah; check the exact name):
+```lean
+theorem hopfInvariant_whitehead_iota_two :
+    hopfInvariant (whiteheadProduct (ι 2) (ι 2) : SpherePi 2 3) = 2   -- [iota_2, iota_2] = 2 eta
+```
+L8 the cokernel step (needs L1, L6, L7, LES of the Hopf fibration or of a pair):
+```lean
+theorem spherePi_three_four : Nonempty (Additive (SpherePi 3 4) ≃+ ZMod 2)
+```
+Then `serre_stem_1` ... follows with L4 (stem 1 = pi_{n+1}(S^n), n >= 3).
+Not portable: cubical routes B and C (refl-normalisation through K(Z,2)).
+
+## Goal G3  Brouwer degree package for S^n  (restate Isabelle HOL-Homology/Brouwer_Degree.thy)
+Needs: H~_n(S^n) = Z in mathlib terms for all n (sphere-topology has n = 1, 2 only; TauCeti uses it internally).
+```lean
+theorem reducedSingularHomology_sphere (n) : Nonempty (TopCat.reducedSingularHomology (TopCat.of (sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1)) n ≅ ModuleCat.of ℤ ℤ)
+def sphereDegree (n) (f : C(sphere .. 1, sphere .. 1)) : ℤ
+-- degree_comp, degree_homotopic, degree_id, degree_reflection = -1, degree_const = 0
+```
+Excision is NOT needed if H~_n(S^n) comes from Mayer-Vietoris (sphere-topology route) or from TauCeti.
+
+## Tracked elsewhere, do not duplicate
+- Excision for singular homology: Riou, github.com/joelriou/excision (in progress, last push 2026-12-01).
+- LES of a Kan/Serre fibration: Riou topcat-model-category; mathlib PR 42435 (homotopy groups of Kan complexes).
+- Freudenthal/EHP/Toda brackets/Hopf invariant one: TauCetiRoadmap HomotopySpheres (no layer complete, 2026-12-05).
+
+## Lemmas below the goals (small, each unlocks several)
+- S^p * S^q = S^{p+q+1} (join) and S^3 = S^1 * S^1; atlas has the smash version `S^V ∧ S^W ≅ S^{V⊕W}` (RepSphereSmash.lean).
+- suspension of an n-connected space is (n+1)-connected (L2 + L3).
+- relative homotopy groups pi_n(X, A) and the LES of a pair (absent from mathlib).
+- homotopy fibre and its LES (absent; Riou has the Kan version).
+- pi_n(S^n) generator is the identity class, and degree = action on it (links G3 to TauCeti's pi_n(S^n) = Z).
+
+## Where to record (needs Konrad)
+Schema has no home for a "wanted lemma": `efforts.kind` is only formalization|tool; `entry.lean.status` stubs
+come from atlas entries/rules. Options: (a) new `efforts` entries with status `announced` and a `wanted:` field;
+(b) a `research/lean-wanted-lemmas.md` note plus a `lean/AtlasOfSpheres/Wanted.lean` of sorry-statements,
+outside the generator; (c) a new collection `lean_goals` in the schema (a SPEC decision).
