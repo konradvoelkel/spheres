@@ -50,12 +50,11 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     [
         (
             "a2_minus_0_line",
-            "AbSheaf AbSheaf.Iso KMW MotSpace MotSphere UnstablePi",
+            "KMW MotSpace MotSphere UnstablePi",
         ),
         (
             "abh_first_stem_s3",
-            "AbSheaf AbSheaf.IsExtension AbSheaf.modN GWSheaf KM MotSpace"
-            " MotSphere UnstablePi",
+            "GWSheaf KM MotSpace MotSphere UnstablePi",
         ),
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
@@ -69,12 +68,8 @@ def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
 
 def test_needs_closes_over_signatures_and_instances() -> None:
     needs = R.Needs(PHS)
-    assert needs("(StablePi k 1 0).sections") == [
-        "AbSheaf",
-        "AbSheaf.sections",
-        "AbSheaf.sectionsGroup",
-        "StablePi",
-    ]
+    # the sheaves themselves are real definitions (SmoothNisnevich.lean, 2026-12-10)
+    assert needs("(StablePi k 1 0).sections") == ["StablePi"]
     assert needs("Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)") == []
     assert (
         needs("IsExtension (ℤ) X (ℤ)") == []
@@ -177,7 +172,21 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     # StableStem is a real definition since 2026-12-07 (TauCeti), no placeholder
     assert "StableStem" not in by
     assert by["EtalePi.group"]["instance_of"] == ["EtalePi"]
-    assert by["AbSheaf.sectionsGroup"]["instance_of"] == ["AbSheaf.sections"]
+    # the abelian Nisnevich sheaves on smooth schemes and their operations are real definitions
+    # (SmoothNisnevich.lean, 2026-12-10)
+    assert not {
+        "AbSheaf",
+        "AbSheaf.Iso",
+        "AbSheaf.sections",
+        "AbSheaf.sectionsGroup",
+        "AbSheaf.sum",
+        "AbSheaf.modN",
+        "AbSheaf.const",
+        "AbSheaf.IsExtension",
+        "ZSheaf",
+        "ZeroSheaf",
+        "GmSheaf",
+    } & set(by)
     assert by["EtalePi"]["statements"] == sum(
         1 for s in REP["statements"] if "EtalePi" in s["needs"]
     )

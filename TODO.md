@@ -107,6 +107,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; that the trivial suspension is
   TauCeti's under the underlying map (up to the sign of the cube identification), and then the fixed-point and
   underlying maps of the stable stems, which replace `AtlasMap` in `fixed_points_negative` and `fixed_points_split`.
+- [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
+  already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
+  that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
+  same sheaves. Next sheaves on it: `KM`, `GW`, `WittSheaf` (TauCeti has their values over fields; unramified sheaves
+  need residue maps), then `KMW`.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical
   (localized sheaves 54, open sheaf values 14, symbols 7, qualifiers 2, `two_part` 1): new motivic placeholders are
   welcome, small honest definitions better (Konrad, 2026-12-07); first a study of which notions a statement can get

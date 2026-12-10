@@ -494,7 +494,8 @@ coverage bar. Deterministic output (sorted keys, stable order) so it can be diff
 
 Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt $K$-theory
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
-rings of a field, but no sheaves of them on smooth schemes). The Lean files therefore declare
+rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
+are defined here since 2026-12-10, below). The Lean files therefore declare
 **opaque placeholders** in `AtlasOfSpheres/Core.lean` (`MotSphere k p q`,
 `UnstablePi k a b X`, `KMW k n`, `GW k`, …, with their algebraic structure as axioms) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
@@ -559,6 +560,24 @@ trivially and `l` times by the sign into the `(p + q)`-th term of the sequence a
 function because `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set; the order of the suspension coordinates is a
 convention, which the bijectivity and surjectivity the two Freudenthal rules state do not see. Every unstable C₂
 statement is placeholder-free since.
+
+The sheaves of the motivic atlases followed on 2026-12-10, in the hand-written
+`AtlasOfSpheres/SmoothNisnevich.lean`: `AbSheaf k` is the category of sheaves of abelian groups (`AddCommGrpCat`) on
+`Sm/k`, mathlib's category of smooth schemes over `Spec k` (`MorphismProperty.Over @Smooth ⊤`, smooth meaning locally
+of finite presentation), with the Nisnevich topology restricted from TauCeti's (`nisnevichTopology`, Morel–Voevodsky
+§3.1 Definition 1.2) along the forgetful functor; a Nisnevich covering of a smooth scheme consists of smooth schemes,
+so this is the usual topology. It is an abelian category because presheaves on it can be sheafified
+(`hasSheafify_smNisnevichTopology`): the affine smooth `k`-schemes form an essentially small, `1`-hypercover dense
+subsite (affine open covers, whose members have pullbacks in `Sm/k` although `Sm/k` does not have all pullbacks), so
+the sheaves on the two sites agree and mathlib's sheafification on the small site carries over. On it are real:
+isomorphism (`AbSheaf.Iso`), the sections over `Spec k` (`AbSheaf.sections`, with their group), the direct sum
+(`AbSheaf.sum`), `F ⊗ ℤ/n` as the cokernel of `n` (`AbSheaf.modN`), constant sheaves (`AbSheaf.const`, `ZSheaf`), short
+exact sequences (`AbSheaf.IsExtension`), the zero sheaf, and `𝔾ₘ` (`GmSheaf`): TauCeti's units of the big structure
+sheaf, restricted to `Sm/k` and sheafified, since that the restriction is already a sheaf (continuity of the forgetful
+functor for the Nisnevich topologies) is not yet formalized. Not yet formalized either: that `Sm/k` of finite type
+(Morel–Voevodsky's choice) gives the same sheaves. The sheaves the statements are about (`UnstablePi`, `StablePi`,
+`KMW`, `KM`, `GW`, `WittSheaf`, …) and the motivic spaces stay placeholders, so no motivic statement is placeholder-free
+yet.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 

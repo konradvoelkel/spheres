@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 — Lean: Nisnevich sheaves of abelian groups on smooth schemes are a real definition
+
+- `lean/AtlasOfSpheres/SmoothNisnevich.lean` (hand-written, no `sorry`, standard axioms only) defines `Sm/k` (mathlib's
+  smooth schemes over `Spec k`) with TauCeti's Nisnevich topology, proves that presheaves on it can be sheafified
+  (through the affine smooth `k`-schemes, an essentially small 1-hypercover dense subsite), and with it `AbSheaf k`, an
+  abelian category. It replaces 11 placeholders of `Core.lean`: `AbSheaf`, `AbSheaf.Iso`, `.sections`,
+  `.sectionsGroup`, `.sum`, `.modN`, `.const`, `.IsExtension`, `ZSheaf`, `ZeroSheaf`, `GmSheaf` (sheafified; that it
+  is already a sheaf is open, TODO).
+- No motivic statement is placeholder-free yet: each still names `UnstablePi`, `StablePi` or a sheaf such as `KMW`.
+
 ## 2026-12-10 — Jean Fasel's answers to the "Didn't understand" points
 
 - A new reference, `FaselPersonalCommunication2026` (his e-mail of 2026-12-10), cited as "by personal communication,

@@ -16,6 +16,7 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
+import AtlasOfSpheres.SmoothNisnevich
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -78,23 +79,12 @@ axiom MotSpace (k : Type u) [CommRing k] : Type (u + 1)
 /-- Placeholder: the motivic sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}`. -/
 axiom MotSphere (k : Type u) [CommRing k] (p q : ℕ) : MotSpace k
 
-/-- Placeholder: Nisnevich sheaves of abelian groups on smooth `k`-schemes. TauCeti has the
-Nisnevich topology (`TauCeti.AlgebraicGeometry.Scheme.nisnevichTopology` on all schemes,
-`AlgebraicGeometry.Scheme.smallNisnevichTopology` on the small étale site), but not the site of smooth
+/-! Nisnevich sheaves of abelian groups on smooth `k`-schemes (`AbSheaf k`), their isomorphisms,
+sections over `Spec k`, direct sums, `F ⊗ ℤ/n`, constant sheaves, short exact sequences, and the
+sheaves `ℤ`, `𝔾ₘ` and `0` are real definitions since 2026-12-10, in
+`AtlasOfSpheres/SmoothNisnevich.lean`: sheaves on mathlib's category of smooth `k`-schemes with
+TauCeti's Nisnevich topology, an abelian category by sheafification through the affine smooth
 `k`-schemes. -/
-axiom AbSheaf (k : Type u) [CommRing k] : Type (u + 1)
-
-/-- Placeholder: isomorphism of such sheaves. -/
-axiom AbSheaf.Iso {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → Prop
-
-/-- Placeholder: sections over `Spec k`. -/
-axiom AbSheaf.sections {k : Type u} [CommRing k] : AbSheaf k → Type u
-
-/-- Placeholder: the group structure on sections. -/
-axiom AbSheaf.sectionsGroup {k : Type u} [CommRing k] (F : AbSheaf k) : AddCommGroup F.sections
-
-noncomputable instance {k : Type u} [CommRing k] (F : AbSheaf k) : AddCommGroup F.sections :=
-  AbSheaf.sectionsGroup F
 
 /-- Placeholder: the homotopy sheaf `π_{a,b}(X)`. -/
 axiom UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ) : AbSheaf k
@@ -114,33 +104,12 @@ axiom GW (k : Type u) [CommRing k] : AbSheaf k
 `TauCeti.WittRing k` (`≅ ℤ` for real closed fields, `≅ ℤ/2` for separably closed ones). -/
 axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
 
-/-- Placeholder: the constant sheaf `ℤ`. -/
-axiom ZSheaf (k : Type u) [CommRing k] : AbSheaf k
-
-/-- Placeholder: the sheaf of units `𝔾ₘ`. Its sections over a field: mathlib's `Additive kˣ`. -/
-axiom GmSheaf (k : Type u) [CommRing k] : AbSheaf k
-
-/-- Placeholder: the zero sheaf. -/
-axiom ZeroSheaf (k : Type u) [CommRing k] : AbSheaf k
-
 /-- Placeholder: the motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)`. -/
 axiom StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
 
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
 `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
 axiom EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k
-
-/-- Placeholder: the direct sum of two sheaves. -/
-axiom AbSheaf.sum {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → AbSheaf k
-
-/-- Placeholder: `F ⊗ ℤ/n` for a sheaf `F`. -/
-axiom AbSheaf.modN {k : Type u} [CommRing k] : AbSheaf k → ℕ → AbSheaf k
-
-/-- Placeholder: the constant sheaf of an abelian group. -/
-axiom AbSheaf.const (k : Type u) [CommRing k] (A : Type) [AddCommGroup A] : AbSheaf k
-
-/-- Placeholder: `0 → F → G → H → 0` is exact. -/
-axiom AbSheaf.IsExtension {k : Type u} [CommRing k] : AbSheaf k → AbSheaf k → AbSheaf k → Prop
 
 /-- Placeholder: Asok–Fasel's sheaf `𝐓'_n`. -/
 axiom TprimeSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k

@@ -55,7 +55,7 @@ Checked against TauCeti `main-2026-12-06`.
 
 | Placeholder | What TauCeti has | What is still missing |
 |---|---|---|
-| `AbSheaf k` | `nisnevichTopology` on all schemes; `smallNisnevichTopology` on `X.Etale`; sheafification on `S.AffineEtale` | the site of smooth `k`-schemes; homotopy invariance |
+| `AbSheaf k` | real since 2026-12-10 (`SmoothNisnevich.lean`: `Sm/k` with TauCeti's `nisnevichTopology`, sheafification through the affine smooth schemes) | homotopy invariance |
 | `KM k n` | `TauCeti.MilnorK k` with `.degree n`, the Milnor K-groups of a field | the sheaf `𝐊ᴹₙ` |
 | `GW k` | `TauCeti.WittGrothendieckRing k`, with `rank`, `signature`, and `RegularFormClass.eq_iff_rank_eq_and_signature_eq` | the sheaf `𝐆𝐖` |
 | `WittSheaf k` | `TauCeti.WittRing k`, with `WittRing.equivInt : W K ≃+* ℤ` for real closed `K` and `WittRing.equivZModTwoOfIsSepClosed` | the sheaf `𝐖` |

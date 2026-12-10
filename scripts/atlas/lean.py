@@ -14,8 +14,8 @@ item (motivic, C₂, η-periodic, étale; the characteristic inverted; a rule) h
 a map rule that holds only after a completion or rationalization (SPEC §13.19). An open value with
 bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A;
 `nonzero`: `Nontrivial G`). At
-sheaf level the same with the placeholders `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ... of
-`Core.lean`. Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
+sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ..., real definitions on the
+Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`). Cells: the motivic atlases use the placeholders `UnstablePi` and `StablePi`, the
 classical unstable atlas mathlib's `π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's
 stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)`
 with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the
