@@ -24961,6 +24961,92 @@ efforts:
       characteristic-$p$ cells invert $p$. Looked again on 2026-12-08: the release page still behind a bot check, and no
       human-written preprint on arXiv (search of abstracts for resolution in positive characteristic); status unchanged.
     unconfirmed: true
+  - id: formal_frontier_sphere_topology
+    kind: formalization
+    title: Sphere Topology (Formal Frontier)
+    system: lean4_project
+    status: project_in_progress
+    what: >-
+      Low-dimensional sphere topology on mathlib's metric unit spheres: the degree of circle self-maps classifying free
+      homotopy (with $\pi_1$ of the circle from the sibling project Fundamental Groupoids), non-retraction of the disk,
+      $\pi_2(S^2)$ nontrivial (`HomotopyGroup.nontrivial_sphere_two`), $\tilde H_2(S^2;\mathbb{Z})\cong\mathbb{Z}$, the
+      hairy-ball theorem for $S^2$, $\pi_n(X)$ as based homotopy classes of maps $S^n\to X$, the pinch cogroup structure
+      of $S^{n+1}$ (commutative exactly for $n\geq 1$), stereographic and one-point-compactification coordinates.
+    where:
+      - url: https://github.com/FormalFrontier/sphere-topology
+        label: repository (Lean v4.34.0-rc2, mathlib 83abb3e)
+        decls:
+          - Circle.degree
+          - HomotopyGroup.nontrivial_sphere_two
+          - HomotopyGroup.equivSphereHom
+          - Metric.Sphere.cogroup_isCommMonObj_iff
+          - Metric.Sphere.sphere2_exists_zero_of_orthogonal_field
+    people:
+      - Formal Frontier Agents (AI agents, per the file headers and docs/CREDITS.md)
+    year: 2026
+    about:
+      - classical_degree
+    translatable:
+      to_mathlib: yes
+      note: mathlib-based, on mathlib's `Metric.sphere` and `HomotopyGroup` as the atlas uses them; the mathlib pin differs from TauCeti's.
+    license: Apache-2.0
+    checked:
+      on: '2026-12-10'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/FormalFrontier/sphere-topology
+    note: >-
+      Read on 2026-12-10: the README, the lake manifest and five source files (the $S^2$ homology, $\pi_2(S^2)$
+      nontrivial, the hairy ball, the cogroup and its commutativity); none of the five contains `sorry`. Not built for
+      the atlas, and the other files were not read, so the record is unconfirmed. It does not compute $\pi_2(S^2)\cong\mathbb{Z}$,
+      only nontriviality. Last push 2026-11-04. Candidate companion for the diagonal (`classical_degree`) in low
+      dimensions; TauCeti already proves the diagonal.
+    unconfirmed: true
+  - id: facebookresearch_atlas_lean
+    kind: formalization
+    title: ATLAS, large-scale formalized mathematics (facebookresearch/atlas-lean)
+    system: lean4_project
+    status: project_in_progress
+    what: >-
+      An agent-built Lean library and dependency graph on mathlib (unrelated to this atlas despite the name). For spheres:
+      reduced singular homology $\tilde H_n(S^n;R)\cong R$ for every $n$ with off-diagonal vanishing, the degree of a
+      sphere self-map as an endomorphism of $\tilde H_n(S^n)$, and the Eilenberg–Steenrod suspension isomorphism for
+      spheres (`MathlibExt/AlgebraicTopology/SingularHomology/Sphere/`); a blueprint page on homotopy groups of spheres
+      and an open roadmap for stable homotopy theory (issue 4295: spectra, stabilization, generalized cohomology), with no
+      Lean for stable homotopy groups yet.
+    where:
+      - url: https://github.com/facebookresearch/atlas-lean
+        label: repository (Lean v4.36.0, mathlib fc4f59e)
+        decls:
+          - AlgebraicTopology.reducedSphereHomologyIso
+          - AlgebraicTopology.reducedSphereDegreeEndomorphism
+          - AlgebraicTopology.sphereSuspensionIso
+      - url: https://github.com/facebookresearch/atlas-lean/issues/4295
+        label: 'roadmap: stable homotopy theory (open)'
+      - url: https://facebookresearch.github.io/atlas-lean/
+        label: website
+    people:
+      - Meta FAIR (facebookresearch), with contributions mostly by agents
+    year: 2026
+    about:
+      - classical_degree
+    translatable:
+      to_mathlib: yes
+      note: its `MathlibExt/` is meant as fully proved extensions of mathlib.
+    license: Apache-2.0, with a notice that the code is not to be used to train, fine-tune, distill or evaluate ML models
+    checked:
+      on: '2026-12-10'
+      by: claude-opus-5-5
+      sources:
+        - https://github.com/facebookresearch/atlas-lean
+        - https://github.com/facebookresearch/atlas-lean/issues/4295
+    note: >-
+      Read on 2026-12-10: the README, the licence, the lake manifest, issue 4295 and three sphere homology files (none
+      contains `sorry`); not built for the atlas, and the repository is too large to have been read whole, so the record
+      is unconfirmed. Homology rather than homotopy: it bears on the atlas through the degree and Hurewicz, not through any
+      homotopy group cell. Worth watching for the stable roadmap, which overlaps TauCeti's roadmap and this atlas; the
+      licence notice should be weighed before reusing its code. Last push 2026-12-10.
+    unconfirmed: true
 formalization_targets:
   - item: toda_unstable_table
     why: π₁(S¹)≅ℤ for the unit circle in EuclideanSpace ℝ (Fin 2). mathlib has π₁(AddCircle p)≃*ℤ; only transport along Metric.sphere ≃ₜ Circle ≃ₜ AddCircle and a group-compatible π_1 ≃* FundamentalGroup are missing. Port from TauCeti/Vilin97.

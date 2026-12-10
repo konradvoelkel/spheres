@@ -21,7 +21,7 @@ in `CHANGELOG.md` and in git; open tasks are in `TODO.md`.
 | Notes | 60 (interpretation 27, beyond 17, numerology 16) |
 | Problems | 20 (proved 9, partly 6, open 4, refuted 1) |
 | Errata | 48 (resolved 27, open 21) |
-| Efforts | 115 (formalization 93, tool 22; 42 partly unconfirmed) |
+| Efforts | 117 (formalization 95, tool 22; 44 partly unconfirmed) |
 | Formalization targets | 18 |
 | Lean statements | 2155 generated, 94 items skipped (localized 64, open 18, symbol 9, qualifier 2, expression 1) |
 
