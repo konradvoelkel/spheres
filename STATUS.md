@@ -75,7 +75,7 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   $\pi_i(S^2)\cong\pi_i(S^3)$) and $\pi^s_k=0$ for $k<0$, from connectivity; the audit finds only the three standard
   axioms under them. Every other proof is `sorry`.
 - The unstable $C_2$ statements rest on real definitions (`Equivariant.lean`, mathlib and TauCeti): 9 of 11 without
-  placeholders; the two Freudenthal map rules still need the function `AtlasFun` for `stab_c2`. The $C_2$ stable stems
+  placeholders, 11 of 11 since the stabilization `stab_c2` is the real `c2Stab` (`EquivariantStable.lean`). The $C_2$ stable stems
   are a real definition too (`EquivariantStable.lean`, the colimit under the $\rho$-suspension, Dugger–Isaksen's
   indexing): the 176 table cells and the vanishing rule without placeholders; the fixed-point and realization map rules
   still need `AtlasMap`.

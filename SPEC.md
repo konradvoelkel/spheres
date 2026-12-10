@@ -553,8 +553,12 @@ under the `ρ`-suspension (`c2RhoSuspensionHom`, trivial then sign), for all int
 coordinates, `π_{s,w} = [S^{s,w}, S^{0,0}]`, their §1.2), the one of all four `c2_stable` tables. The 176 table cells
 and the vanishing rule of the `c2_stable` atlas mention no placeholder since. Not yet formalized: that the colimit does
 not depend on the start, the comparison of the suspensions with TauCeti's under the underlying map, the equivariant
-Freudenthal theorem, the stabilization `stab_c2` (still `AtlasFun`), and the fixed-point and underlying maps of the
-stable stems (still `AtlasMap`).
+Freudenthal theorem, and the fixed-point and underlying maps of the stable stems (still `AtlasMap`). The stabilization
+`stab_c2` is real: `c2Stab p q a b s w : C2Pi p q a b → C2StablePi s w` (`s = a - p`, `w = b - q`) suspends `k` times
+trivially and `l` times by the sign into the `(p + q)`-th term of the sequence and includes it into the colimit, a
+function because `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set; the order of the suspension coordinates is a
+convention, which the bijectivity and surjectivity the two Freudenthal rules state do not see. Every unstable C₂
+statement is placeholder-free since.
 
 ### 5.2 Stub generation and sync (`scripts/sync_lean_stubs.py`)
 
@@ -2069,8 +2073,9 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   atlas a value is stated for `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, the value 0 as
   `Subsingleton (C2Pi p q a b)`, which needs no group and holds for `a = b` too. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
-  a placeholder homomorphism; a map out of an unstable C₂ cell is a function (`c2FixedPoints`, or the
-  placeholder `AtlasFun` for `stab_c2`), stated only as bijective, injective or surjective. The map's index
+  a placeholder homomorphism; a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
+  `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
+  surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.
 - A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = AtlasMap … x` with
   `(ℓ : ℕ) [Fact ℓ.Prime]` bound from the target base `l_adic`; over the classical atlas it takes

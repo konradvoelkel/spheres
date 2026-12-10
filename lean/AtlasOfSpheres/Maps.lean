@@ -131,22 +131,22 @@ theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_trivial_source
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:cd7173c6eca8f1f7
+-- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:90ce24dafb05cf74
 /-- Atlas map rule `c2_freudenthal_edge`: Equivariant Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_edge (p q a b : ℤ) (h : a ≤ (2 * p) - 1 ∧ a - b ≤ (2 * (p - q)) - 1 ∧ a - b ≤ p - 1 ∧ (¬(a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Surjective (AtlasFun "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+    Function.Surjective (c2Stab p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_edge
 
--- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:d9ef087d33033cfa
+-- ATLAS-STUB-BEGIN: c2_freudenthal_iso  sha256:793a251df9a71e82
 /-- Atlas map rule `c2_freudenthal_iso`: Equivariant Freudenthal suspension, stable range.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_freudenthal_iso (p q a b : ℤ) (h : a ≤ (2 * p) - 2 ∧ a - b ≤ (2 * (p - q)) - 2 ∧ a - b ≤ p - 2) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Bijective (AtlasFun "stab_c2" (C2Pi p.toNat q.toNat a.toNat b.toNat) (C2StablePi (-p + a) (-q + b))) := by
+    Function.Bijective (c2Stab p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: c2_freudenthal_iso

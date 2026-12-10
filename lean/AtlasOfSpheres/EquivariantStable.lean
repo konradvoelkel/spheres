@@ -20,9 +20,15 @@ stems over ℝ*, §1.2). The start `(P, Q, A, B)` is chosen so that every term i
 `A - B ≥ 2`, hence abelian; dropping finitely many terms does not change a colimit. The colimit is
 taken in `AddCommGrpCat`, as for the classical stable stems `StableStem` (`TauCeti.lean`).
 
+The **stabilization** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a-p,b-q}` (`c2Stab`) suspends `k` times
+trivially and then `l` times by the sign, landing in a term of the sequence, and maps to the
+colimit; it is a function, since `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set. The order of the
+suspension coordinates is a convention: another order changes the map by an automorphism (a
+permutation of sphere coordinates), which bijectivity and surjectivity, all the atlas states of it,
+do not see.
+
 Not formalized here: that the colimit does not depend on the start (any two starts have a common
-later term), the stabilization map from the unstable groups, and the fixed-point and underlying
-maps.
+later term), that `c2Stab` is a homomorphism for `a > b`, and the fixed-point and underlying maps.
 
 ## References
 
@@ -113,5 +119,52 @@ noncomputable def C2StablePi.ι (s w : ℤ) (n : ℕ) :
       (c2StableStart s w).2.2.2 (c2StableStart_le s w) (c2StableStart_two_le s w)).obj n ⟶
       c2StableColimit s w :=
   Limits.colimit.ι _ n
+
+/-! ## The stabilization -/
+
+/-- `C2Pi` along equalities of its indices, as a function (no group structure needed). -/
+def C2Pi.cast {p q a b p' q' a' b' : ℕ} (hp : p = p') (hq : q = q') (ha : a = a') (hb : b = b') :
+    C2Pi p q a b → C2Pi p' q' a' b' := by
+  subst hp hq ha hb
+  exact id
+
+/-- `k` trivial suspensions, `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+k,b}(S^{p+k,q})`. -/
+noncomputable def c2SuspensionIter (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a) :
+    (k : ℕ) → C2Pi p q a b → C2Pi (p + k) q (a + k) b
+  | 0 => id
+  | k + 1 => c2Suspension (p + k) q (a + k) b (by omega) (by omega) ∘
+      c2SuspensionIter p q a b hq hb k
+
+/-- `l` sign suspensions, `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+l,b+l}(S^{p+l,q+l})`. -/
+noncomputable def c2SignSuspensionIter (p q a b : ℕ) :
+    (l : ℕ) → C2Pi p q a b → C2Pi (p + l) (q + l) (a + l) (b + l)
+  | 0 => id
+  | l + 1 => c2SignSuspension (p + l) (q + l) (a + l) (b + l) ∘ c2SignSuspensionIter p q a b l
+
+/-- The term of the sequence that `c2Stab` lands in: `n = p + q`. -/
+def c2StabIndex (p q : ℕ) : ℕ := p + q
+
+theorem c2Stab_indices (p q a b : ℕ) (s w : ℤ) (hq : q ≤ p) (hs : (a : ℤ) - p = s)
+    (hw : (b : ℤ) - q = w) :
+    let n := c2StabIndex p q
+    let l := (c2StableStart s w).2.1 + n - q
+    let k := (c2StableStart s w).1 + 2 * n - p - l
+    p + k + l = (c2StableStart s w).1 + 2 * n ∧ q + l = (c2StableStart s w).2.1 + n ∧
+      a + k + l = (c2StableStart s w).2.2.1 + 2 * n ∧ b + l = (c2StableStart s w).2.2.2 + n := by
+  simp only [c2StableStart, c2StabIndex]
+  omega
+
+/-- **The stabilization** `π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{s,w}` for `s = a - p`, `w = b - q`
+(`q ≤ p`, `b ≤ a`): suspend `k` times trivially and `l` times by the sign, to
+`π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n})` with `n = p + q`, the `n`-th term of the sequence of
+`C2StablePi s w`, and include it into the colimit. -/
+noncomputable def c2Stab (p q a b : ℕ) (s w : ℤ) (hq : q ≤ p) (hb : b ≤ a) (hs : (a : ℤ) - p = s)
+    (hw : (b : ℤ) - q = w) : C2Pi p q a b → C2StablePi s w :=
+  let n := c2StabIndex p q
+  let l := (c2StableStart s w).2.1 + n - q
+  let k := (c2StableStart s w).1 + 2 * n - p - l
+  have h := c2Stab_indices p q a b s w hq hs hw
+  fun x => (C2StablePi.ι s w n).hom (Additive.ofMul (C2Pi.cast h.1 h.2.1 h.2.2.1 h.2.2.2
+    (c2SignSuspensionIter (p + k) q (a + k) b l (c2SuspensionIter p q a b hq hb k x))))
 
 end AtlasOfSpheres

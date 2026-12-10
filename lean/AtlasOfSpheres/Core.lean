@@ -196,11 +196,6 @@ noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := Etale
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
-/-- Placeholder: the map that the atlas map `name` induces between two cells, as a function, for a
-source that need not be a group: an unstable `C₂` cell `π^{C₂}_{a,b}(S^{p,q})` with `a = b`, which is only a
-pointed set (`C2Pi`). -/
-axiom AtlasFun.{v, w} (name : String) (A : Type v) (B : Type w) : A → B
-
 /-! ## Groups that values denote -/
 
 /-- `A ⊗ ℤ/n`, as `A/nA`. -/

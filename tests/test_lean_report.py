@@ -187,18 +187,18 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     assert "C2StablePi" not in by
     c2s = [s for s in REP["statements"] if "/C2Stable/" in s["file"]]
     assert len(c2s) >= 177 and all(not s["needs"] for s in c2s)
-    # its map rules still need the maps: the fixed points (`AtlasMap`) and `stab_c2` (`AtlasFun`)
+    # its map rules still need the fixed-point map (`AtlasMap`)
     maps = {
         s["key"]: s["needs"]
         for s in REP["statements"]
         if s.get("atlas") == "c2_stable" and "/C2Stable/" not in s["file"]
     }
     assert maps["fixed_points_negative"] == ["AtlasMap"]
-    assert maps["c2_freudenthal_iso"] == ["AtlasFun"]
-    # the unstable C₂ groups are real definitions (Equivariant.lean): only `stab_c2` still needs a
-    # placeholder, the function `AtlasFun` into `C2StablePi`
+    # the unstable C₂ groups (Equivariant.lean) and the stabilization `c2Stab`
+    # (EquivariantStable.lean) are real definitions: no unstable C₂ statement needs a placeholder,
+    # and `AtlasFun` is gone (2026-12-10)
     assert "C2Pi" not in by
-    assert by["AtlasFun"]["statements"] == 2
+    assert "AtlasFun" not in by
     c2 = [s for s in REP["statements"] if s.get("atlas") == "c2_unstable"]
     assert c2 and all(not s["needs"] for s in c2)
 

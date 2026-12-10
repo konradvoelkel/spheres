@@ -103,9 +103,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
-  `EquivariantSuspension.lean`, `EquivariantStable.lean`, SPEC §5.1): the stabilization `C2Pi p q a b → C2StablePi`
-  (suspend `S^{p,q}` to a term of the sequence, then the colimit inclusion), which replaces `AtlasFun` in the two
-  Freudenthal rules; that `C2StablePi` does not depend on the start of its sequence; that the trivial suspension is
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, SPEC §5.1): that `C2StablePi` does not depend on the start of its sequence, and
+  that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; that the trivial suspension is
   TauCeti's under the underlying map (up to the sign of the cube identification), and then the fixed-point and
   underlying maps of the stable stems, which replace `AtlasMap` in `fixed_points_negative` and `fixed_points_split`.
 - [ ] Lean gaps (`research/lean-stacks-comparison.md` §4, §6; SPEC §5.7): 78 items without a statement, none classical

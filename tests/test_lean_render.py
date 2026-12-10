@@ -365,9 +365,13 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
     )
     assert "NeZero" not in f.binders
     s = by["c2_freudenthal_iso"]
-    assert s.statement.startswith(
-        'Function.Bijective (AtlasFun "stab_c2" (C2Pi '
+    assert s.statement == (
+        "Function.Bijective (c2Stab p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b)"
+        " (by omega) (by omega) (by omega) (by omega))"
     )
+    assert (
+        s.atlas == "c2_unstable"
+    )  # both ends real definitions: the rule counts for its source
     assert all(
         "AtlasMap" not in b.statement for b in blocks if "C2Pi" in b.statement
     )

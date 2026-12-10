@@ -21,9 +21,9 @@ stable stems (`StableStem`), the unstable C₂ atlas `C2Pi` (`Equivariant.lean`:
 with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, which holds for a = b too), the
 stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the colimit under the ρ-suspension), the others
 their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
-`fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`; a map out of an unstable C₂ cell is a
-function (`AtlasFun`, a placeholder, for `stab_c2`), stated only as bijective, injective or surjective; the
-other maps are the placeholder `AtlasMap`.
+`fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`, `stab_c2` the real stabilization `c2Stab`
+(`EquivariantStable.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
+surjective; the other maps are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -1297,8 +1297,9 @@ PROPERTY = {
 # the atlases whose cells are finitely generated real definitions (AtlasOfSpheres/TauCeti.lean), so that a
 # completed or rationalized item can be stated as `G ⊗ ℤ_p`
 REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
-# the atlases whose cells are real definitions at all: those and the unstable C₂ groups (Equivariant.lean)
-REAL_CELLS = REAL_KINDS | {"c2_unstable"}
+# the atlases whose cells are real definitions at all: those and the C₂ groups (Equivariant.lean,
+# EquivariantStable.lean)
+REAL_CELLS = REAL_KINDS | {"c2_unstable", "c2_stable"}
 
 
 def map_rule_atlas(dom: Domain, mr: MapRule) -> str:
@@ -1386,13 +1387,23 @@ def map_rule_block(
     if m.id == "fixed_points_c2_unstable":
         # the real map (Equivariant.lean); its target `π_{a-b}(S^{p-q})` is part of its type
         b, f = "", "c2FixedPoints " + a.removeprefix("C2Pi ")
-    else:
+    elif m.id == "stab_c2":
+        # the real stabilization (EquivariantStable.lean), into `C2StablePi s w` with s = a - p, w = b - q;
+        # its four index hypotheses follow from the statement's
         b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
         f = (
-            f'AtlasFun "{m.id}" ({a}) ({b})'
-            if fk == "c2_unstable"
-            else map_term(m.id, a, b)
+            f"c2Stab {a.removeprefix('C2Pi ')} {b.removeprefix('C2StablePi ')}"
+            " (by omega) (by omega) (by omega) (by omega)"
         )
+    elif fk == "c2_unstable":
+        # the source is only a pointed set for a = b, so a placeholder homomorphism does not fit
+        raise Unexpressible(
+            f"the map {m.id} out of an unstable C₂ cell has no Lean function yet",
+            "map",
+        )
+    else:
+        b, _ = cell(tk, "sections", conv(tt), conv(ss), to_ctx)
+        f = map_term(m.id, a, b)
     n = lean_expr(mr.multiple, ctx.env) if mr.multiple is not None else ""
     stmt = PROPERTY[mr.property].format(f=f, a=a, b=b, ell=ell, n=n)
     doc = _doc(
