@@ -187,7 +187,7 @@ table.grid.preview td.selected::after { border-style: dashed; }
 /* an item stays in one piece on its line, but a long one wraps inside itself instead of widening the page (UX review
    2026-12-06: the coverage sentence made the atlas pages 1,835 px wide at 1,280) */
 .legend > span.lg { margin-right: 1rem; display: inline-block; max-width: 100%; }
-#drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(30rem, 100vw); background: var(--bg); border-left: 3px solid var(--brand); box-shadow: -6px 0 24px rgb(0 0 0 / 0.15); padding: 1rem 1.2rem; overflow-y: auto; z-index: 5; }
+#drawer { position: fixed; right: 0; top: 0; bottom: 0; width: min(30rem, 100vw); background: var(--bg); border-left: 3px solid var(--brand); box-shadow: -6px 0 24px rgb(0 0 0 / 0.15); padding: 1rem 1.2rem; overflow-y: auto; z-index: 8; }
 #drawer dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.3rem 0.8rem; }
 #drawer dt { color: var(--muted); }
 #drawer dd { margin: 0; overflow-x: auto; }

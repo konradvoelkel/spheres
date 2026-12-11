@@ -692,6 +692,19 @@ test("the grid is a map: drag, zoom, whole grid, rulers; a drag opens nothing; a
   if (cell.x + cell.width > drawer.x + 1) expect(cell.x).toBeLessThan(box.x + 80);
   expect(cell.x).toBeLessThan(drawer.x);
   await expect(page.locator(".map-rows span.selected")).toHaveText("27");
+  // the open drawer lies above the map's buttons where they meet (the buttons covered it until 2026-12-11)
+  await map.scrollIntoViewIfNeeded();
+  const under = await page.evaluate(() => {
+    const d = document.querySelector("#drawer").getBoundingClientRect();
+    return [...document.querySelectorAll(".map-tools button")].map((el) => {
+      const r = el.getBoundingClientRect();
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      if (x < d.left || y < Math.max(d.top, 0) || y > Math.min(d.bottom, innerHeight)) return null;
+      return document.elementFromPoint(x, y)?.closest("#drawer") ? "drawer" : el.textContent;
+    }).filter((v) => v !== null);
+  });
+  expect(under.length).toBeGreaterThan(0);
+  expect(under).toEqual(under.map(() => "drawer"));
   expect(w.errors).toEqual([]);
 });
 
