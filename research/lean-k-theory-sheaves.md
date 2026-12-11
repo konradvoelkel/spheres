@@ -155,6 +155,46 @@ $K^M_n(k(X))$ with zero residue at every point of codimension 1. Read in the lib
 - `GWSheaf k j n` (the higher Grothendieck–Witt sheaves) needs hermitian K-theory and stays a placeholder under
   every option.
 
+### 3.3 Presentations of $GW$ and $K^{MW}$ of rings (Hoyois; added 2026-12-11 on Konrad's question)
+
+M. Hoyois, *Remarks on the motivic sphere without $\mathbb{A}^1$-invariance* (arXiv 2410.16757v1), read on the
+arXiv HTML, §§1–6 verbatim, §7 not; the HTML doubles some digits, so the three bounds below ("at least 4", "3",
+"7") are to be checked against the PDF. The papers it cites were not read.
+
+- What it is about: the sphere in the category of motivic spectra without $\mathbb{A}^1$-invariance, over any
+  derived scheme $S$. Theorem 1.1 (Theorems 3.4, 4.1): the Milnor–Witt relations hold in
+  $\pi_0\operatorname{Map}(\mathbf{1},(\Sigma^{-1}\mathbb{P}^1)^{\otimes*})$, the Steinberg relation for $a$,
+  $1-a$ both units. It defines no sheaf on smooth schemes and does not mention unramified sheaves.
+- Remark 5.8: $K^{MW}_*(S)$ is the ring presented by $\eta$ and $[a]$, $a$ a unit of $\pi_0\mathcal{O}(S)$, with
+  these relations: the presentation of (W1), so with (M1)'s defect in positive degrees. $K^{MW}_0(S)$ is
+  $\mathbb{Z}[\pi_0\mathcal{O}(S)^\times]/I$ (citing Schlichting 2017).
+- Remark 5.9: the map from this degree-0 ring (with $\eta[a^2]=0$ added) to $\pi_0GW(S)$,
+  $\langle a\rangle\mapsto(\mathcal{O}_S,(x,y)\mapsto axy)$, is an isomorphism for a field and for a local ring
+  whose residue field has at least 3 elements (citing Rogers–Schlichting 2024, Theorem 1.3); and $\pi_0$ of the
+  $\mathbb{A}^1$-invariant sphere is $GW(S)$ for a field or a regular semilocal ring over a field of
+  characteristic $\neq2$ (citing Bachmann–Hoyois, *Norms*, Theorem 10.12).
+- From a search only (abstract and a summary, not read): Hoyois–Land, *Grothendieck–Witt theory of derived
+  schemes* (arXiv 2508.08905), represent the Grothendieck–Witt theory of classical symmetric forms by a ring
+  spectrum over $\operatorname{Spec}\mathbb{Z}$ in that category, and recall that with $2$ not invertible only
+  the symmetric theory is $\mathbb{A}^1$-invariant on regular schemes (Calmès–Harpaz–Nardin), not the quadratic
+  or the genuine one.
+
+What this could give the atlas, as a lead and not a decision:
+
+- **(W5) $\mathbf{GW}$ and $\mathbf{W}$ from the rings of sections**: the Nisnevich sheaves of
+  $U\mapsto GW(\Gamma(U))$ and $U\mapsto W(\Gamma(U))$, with symmetric bilinear forms (inner product spaces),
+  which is also Morel's convention in characteristic 2. It is functorial for free, makes sense over
+  $\mathbb{Z}_{(r)}$ and in characteristic 2, and the comparison with the unramified sheaf is again a theorem of
+  the literature in characteristic $\neq2$. In Lean it needs the Grothendieck–Witt ring of a commutative ring;
+  or, cheaper, the presentation $\mathbb{Z}[R^\times]/I$, which is right for local rings with at least 3
+  elements in the residue field, so on $\mathrm{Sm}/k$ for every field $k\neq\mathbb{F}_2$ (the residue fields
+  contain $k$).
+- The same remark about residue fields applies to (M1): the sheaf of symbols is wrong only over small finite
+  base fields. For $n=2$, Kerz 2010 (p. 184) has $K^M_2(A)\to K_2(A)$ injective for more than 3 elements in the
+  residue field; in general the bound $M_n$ is not given.
+- Nothing here gives a shorter definition of $\mathbf{K}^{MW}_n$, $n\ge1$, or of $\mathbf{K}^M_n$: those stay
+  with step 2 of §4.
+
 ## 4. The order (Konrad, 2026-12-11)
 
 Konrad's two points: the easier definitions are no steps towards Morel's sheaf, so they are not worth building as
@@ -189,6 +229,9 @@ Still open after this order:
 
 - `KMW`, `GW`, `WittSheaf` in characteristic 2 and over small finite fields: Gille–Scully–Zhong §6 and Morel
   §§2.1–2.3 to read; possibly one question to an expert.
+- Whether `GW` and `WittSheaf` should be the sheaves of §3.3 (W5), from the forms over the rings of sections,
+  instead of unramified sheaves: to decide after reading Rogers–Schlichting 2024, Schlichting 2017 and
+  Bachmann–Hoyois Theorem 10.12 at the locators.
 - The base $\mathbb{Z}_{(r)}$ (`rondigs_z_p_witt_line` and one `GW` statement): Morel works over a field, so these
   need another definition or stay placeholders.
 - `GWSheaf k j n` stays a placeholder.
@@ -202,4 +245,5 @@ Still open after this order:
 | Dahlhausen, arXiv 1509.01087 | ar5iv HTML | introduction, §2 (Definition 2.2, Proposition 2.3, Theorem 2.4), verbatim; the rest not |
 | Gille–Scully–Zhong, arXiv 1501.07631v2 | arXiv HTML | introduction to §5.2, Definition 5.1, Theorem 5.4 and the paragraph after it, verbatim; §6 not |
 | Kerz 2010, J. Algebraic Geom. 19 | Konrad's library (SHA-256 `7420535906f68f27`, the published version) | pp. 173–185: introduction, §1 with Theorem 7, Propositions 9 and 10 and their proofs, Remark 11; in §2 the statements of Conjecture 12, Theorem 13, Propositions 14 and 16; the proof of Theorem 13 not |
+| Hoyois, arXiv 2410.16757v1 | arXiv HTML | §§1–6 verbatim (Theorems 1.1, 3.4, 4.1, Remarks 5.7–5.9), §7 not; digits in the HTML unreliable |
 | TauCeti | `lean/.lake/packages/TauCeti` | the headers of `RingTheory/MilnorK/{Basic,Grading,Residue,TotalResidue,Ramification}.lean`, `FieldTheory/MilnorK/FiniteField.lean`, `LinearAlgebra/QuadraticForm/Witt/Ring.lean` |
