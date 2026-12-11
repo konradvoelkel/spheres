@@ -58,6 +58,10 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
             "abh_first_stem_s3",
             "GWSheaf KM",
         ),
+        # π_{b,b} is a sheaf of sets, a real definition since 2026-12-11 (`UnstablePiSet`,
+        # MotivicHomotopySet.lean)
+        ("morel_vanishing", ""),
+        ("gm_pi_0_0", ""),
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
         ("freudenthal_iso", ""),

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
+
+- `MotivicHomotopySet.lean` (hand-written, no `sorry`, standard axioms): `UnstablePiSet`, the last placeholder under
+  the motivic homotopy sheaves, is `motivicPiSet`: the Nisnevich sheaf of the homotopy classes of the values of the
+  derived $\mathbb{G}_m$-loops of the fibrant replacement, for $a=b$ the sheaf of connected components. Six
+  statements of the atlas (among them Morel's vanishing rule and $\pi_{0,0}(\mathbb{G}_m)\cong\mathbb{G}_m$) no
+  longer mention a placeholder; none is proved.
+- Proved: for $a\ge b+1$ the set level is the underlying sheaf of sets of the group level
+  (`unstablePiGrp_toSet_iso`), although the two are built differently (derived loops of the space, kernels of the
+  restrictions of the homotopy groups).
+- `MotivicPoint.lean`: a first value computed from the definitions. The homotopy groups of the fibrant replacement
+  of the point are trivial, so the presheaves behind $\pi_{a,b}(\mathrm{pt})$, $a\ge b+1$, are trivial and the
+  abelian sheaf is zero. Not proved: $a=b$ for the point.
+- Still without a statement: the map rule `abh_p1_freudenthal_iso` (it needs the stabilization on the set level).
+
 ## 2026-12-11 — Lean: the fixed-point map of the $C_2$ stable stems is a real map
 
 - `EquivariantFixedPoints.lean` (hand-written, no `sorry`, standard axioms): `c2StableFixedPoints s w`, the

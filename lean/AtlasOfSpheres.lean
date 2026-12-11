@@ -25,6 +25,8 @@ import AtlasOfSpheres.MotivicLoopsPi
 import AtlasOfSpheres.MotivicSuspensionMap
 import AtlasOfSpheres.MotivicLiftUnique
 import AtlasOfSpheres.MotivicNaturality
+import AtlasOfSpheres.MotivicHomotopySet
+import AtlasOfSpheres.MotivicPoint
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
 import AtlasOfSpheres.MotivicSpectrum

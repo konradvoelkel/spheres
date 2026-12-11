@@ -115,18 +115,23 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   same sheaves. Next sheaves on it: `KM`, `GW`, `WittSheaf` (TauCeti has their values over fields; unramified sheaves
   need residue maps), then `KMW`.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
-  reaches a = b, a sheaf of sets. Either a statement on its group part (`b + 1 ≤ a`) or a function on sets.
-- [ ] Lean, motivic homotopy theory (`MotivicHomotopy.lean`, SPEC §5.1): `π_{a,b}` is a definition for `a ≥ b + 1`.
+  reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
+  map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
+  statement on the abelian part of the range only.
+- [ ] Lean, motivic homotopy theory (`MotivicHomotopy.lean`, `MotivicHomotopySet.lean`, `MotivicPoint.lean`, SPEC
+  §5.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
+  the set level is the underlying sheaf of sets of the group level.
   Open, in the order of what a statement needs first:
-  the set level `UnstablePiSet` (`a = b`: `π₀` of the pointed mapping space `Map_*(𝔾_m^{∧b} ∧ V₊, R X)`, since the
-  kernel formula is wrong for `π₀`);
   Eckmann–Hilton for TauCeti's `π_n`, `n ≥ 2`, so that the abelian level is the group level with a commutativity proof
-  and not the abelianization, and the comparison of the three levels;
+  and not the abelianization, and with it the comparison of the abelian level with the other two;
   functoriality of the three sheaf levels of `π_{a,b}` in `X` (the presheaves of groups are functorial,
-  `MotivicNaturality.lean`), and base change of spaces along `S' ⟶ S` (the spheres are pulled back from
-  `Spec ℤ` by construction, not by a lemma);
-  a first value as a check of the definition (for example `π_{1,0}` or `π_{1,1}` of `𝔾_m`, or that `π_{a,b}` of the
-  point is `0`).
+  `MotivicNaturality.lean`; the presheaves of sets are not yet), and base change of spaces along `S' ⟶ S` (the
+  spheres are pulled back from `Spec ℤ` by construction, not by a lemma);
+  the base point of the set level (a sheaf of pointed sets);
+  for the point (`MotivicPoint.lean`: the presheaves for `a ≥ b + 1` are trivial and the abelian sheaf is zero): the
+  degrees `a = b` (that homotopic maps agree on `π₀`, and the end of the long exact sequence of the homotopy fibre),
+  and that its sheaves of groups and of sets are trivial as sheaves; then a first value that is not trivial (for
+  example `π_{0,0}` or `π_{1,1}` of `𝔾_m`).
   What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
   then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
   (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories; the stable one is defined,

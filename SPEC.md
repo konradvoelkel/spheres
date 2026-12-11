@@ -588,8 +588,8 @@ theory). The sphere `S^{p,q} = S^{p-q}_s ∧ 𝔾_m^{∧q}` (`MotSphere`) is the
 constant presheaf, smashed objectwise with `q` copies of the presheaf represented by TauCeti's `𝔾_{m,S}`, pointed at
 `1`; `𝔾_{m,S}` is the base change of `Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so every sphere is pulled back from `Spec ℤ`,
 and it is smooth by TauCeti's smoothness of diagonalizable group schemes. The homotopy sheaves of groups are defined
-since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy category are not. `UnstablePiSet`,
-`KMW`, `KM`, `GW`, `WittSheaf`, … stay placeholders; the stable sheaf `StablePi` is a definition since 2026-12-10
+since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy category are not. `KMW`, `KM`, `GW`,
+`WittSheaf`, … stay placeholders (`UnstablePiSet` is a definition since 2026-12-11, the twelfth part below); the stable sheaf `StablePi` is a definition since 2026-12-10
 (the seventh part below). The simplicial spheres are the smash powers of the circle `Δ[1]/∂Δ[1]` in the universe of
 `S` (`PtSSet.sphere`, `PointedCircle.lean`, Konrad 2026-12-10; before, the universe lift of TauCeti's spheres), so
 that the structure maps of the sphere spectrum are associativity isomorphisms.
@@ -648,10 +648,11 @@ kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two 
 - The abelian level (`UnstablePi`, `a ≥ b + 2`) is the sheaf of the abelianizations of those groups
   (`motivicPiAb`). The groups `π_s`, `s ≥ 2`, are abelian by Eckmann–Hilton, so this is the same sheaf, but TauCeti's
   homotopy groups do not have that theorem yet and it is not proved here.
-- The set level (`UnstablePiSet`, `a = b`) stays a placeholder: for `π₀` the kernel formula is wrong (away from the
-  base component the map on `π₁` need not be surjective), so it needs the pointed mapping space itself.
+- The set level (`UnstablePiSet`, `a = b`) is not given by this construction: for `π₀` the kernel formula is wrong
+  (away from the base component the map on `π₁` need not be surjective), so it needs the pointed mapping space
+  itself. It is defined that way since 2026-12-11 (the twelfth part below).
 
-Functoriality in `X` and the comparison of the three levels are not built.
+Functoriality in `X` at the sheaf level and the comparison with the abelian level are not built.
 
 The stable sheaf `π_{s,w}(𝟙)` (`StablePi`, a definition since 2026-12-10, the seventh part below) is the colimit of
 `π_{s+2n, w+n}(S^{2n,n})` along the `P¹`-suspension, as `C2StablePi` is built in `EquivariantStable.lean`; the degrees
@@ -774,6 +775,25 @@ suspensions commute), a map out of the group level `a = b + 1`, and any statemen
 the realizations (complex, real, `C₂`: no realization functor on motivic spaces is formalized) and the `ℓ`-adic
 completion.
 
+The twelfth part (2026-12-11, `MotivicHomotopySet.lean`, `MotivicPoint.lean`): the set level. `UnstablePiSet k X a b`
+(`a ≥ b`) is `motivicPiSet X (a − b) b`, the Nisnevich sheaf of sets of `V ↦ π_n((Ω_{𝔾_m}^w R X)(V))`: the derived
+`𝔾_m`-loops of the fibrant replacement (`MotSpaceFtOn.gmLoopSpace`, the homotopy fibre of the third part, `w` times),
+then TauCeti's pointed homotopy classes of the values, for `n = 0` the connected components. No kernel formula enters,
+so `a = b` is covered. For `a ≥ b + 1` it is the underlying sheaf of sets of the group level
+(`motivicPiGrpToSetIso`, `unstablePiGrp_toSet_iso` in `Core.lean`, proved): the homotopy groups of the derived loops
+are the iterated kernels by the ninth part (`MotSpaceFtOn.gmLoopSpacePiIso`), and sheafification commutes with the
+underlying sets (`grpSheafifyToSetIso`, by mathlib's `PreservesSheafification`; the underlying sheaf of sets of a
+sheaf of groups on the large site is built by hand, the forgetful functor being corepresented by `ℤ`). The base point
+of the sheaf is not recorded. Not formalized: the comparison with the abelian level (Eckmann–Hilton), functoriality in
+`X`, and any map of the atlas on the set level; so the map rule `abh_p1_freudenthal_iso`, whose range reaches
+`a = b`, still has no statement (it needs the stabilization as a map of sheaves of sets).
+A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
+the constant map agree on `pt`, so on homotopy groups by the eighth part: `π_{n+1}(R pt(V))` is trivial
+(`MotSpaceFtOn.piGrp_fibrantReplacement_point_eq_one`), hence the presheaves behind `π_{a,b}(pt)`, `a ≥ b + 1`, are
+trivial (`motivicPiPresheaf_point_eq_one`, `subsingleton_motivicPiSetPresheaf_point`) and the abelian sheaf is zero
+(`isZero_motivicPiAb_point`). Not proved: `a = b` for the point (connected components), and the triviality of its
+sheaves of groups and of sets as sheaves.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`
@@ -794,7 +814,7 @@ unstable fixed points, that it is the map of the geometric fixed-point functor o
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
 `AddGrpCat`, not necessarily commutative) and `UnstablePiSet` for `a ≥ b` (`SetSheaf`, sheaves of sets; the base point
-is forgotten). Each takes its degree condition as an argument that `omega` proves from the statement's hypotheses, so a
+is forgotten). All three are definitions (the set level since 2026-12-11). Each takes its degree condition as an argument that `omega` proves from the statement's hypotheses, so a
 statement at the wrong level does not elaborate. The generator picks the level from the least degree the item allows
 (exact for a cell; for a family, rule or map rule the least over the integer points of a sample box that satisfy its
 hypotheses) and compares the cell with the underlying sheaf of groups or sets of the value (`AbSheaf.toGrp`,

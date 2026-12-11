@@ -19,6 +19,7 @@ import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
+import AtlasOfSpheres.MotivicHomotopySet
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
 
@@ -27,8 +28,9 @@ import AtlasOfSpheres.MotivicStabilization
 
 Neither mathlib nor TauCeti has `𝔸¹`-homotopy theory. A declaration below whose doc starts with "Placeholder" is an
 `axiom` that only gives the atlas's statements a type, so that each entry of `data/atlas.yaml` can be
-stated and kept in sync (SPEC §5); the motivic spaces, spheres and homotopy sheaves (`UnstablePiGrp`, `UnstablePi`,
-`StablePi`) are real definitions since 2026-12-10, in the files their docs name. A statement that depends on
+stated and kept in sync (SPEC §5); the motivic spaces, spheres and homotopy sheaves (`UnstablePiSet`, `UnstablePiGrp`,
+`UnstablePi`, `StablePi`) are real definitions since 2026-12-10 (the set level since 2026-12-11), in the files their docs
+name. A statement that depends on
 placeholders is at best "proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
 proved. Replacing a placeholder by a real definition, in mathlib or TauCeti, is exactly the
 formalization roadmap listed on the site's `/lean/` page ("what mathlib and TauCeti are missing").
@@ -101,18 +103,34 @@ The group level and the abelian level are real definitions since 2026-12-10
 fibrant replacement, `𝔾ₘ`-loops as kernels of the restriction along the unit section, sheafified.
 That file says what this rests on and what is not formalized (the model structure of the
 literature, and Eckmann–Hilton: the abelian level is the sheaf of the abelianizations). The set
-level is still a placeholder: the kernel formula is wrong for `π₀`. The three are one sheaf with
-more structure; their comparison is not formalized. -/
+level is a real definition since 2026-12-11 (`AtlasOfSpheres/MotivicHomotopySet.lean`): for `π₀`
+the kernel formula is wrong, so it takes the derived `𝔾ₘ`-loops of the space (homotopy fibres) and
+then the homotopy classes. For `a ≥ b + 1` it is the underlying sheaf of sets of the group level
+(`unstablePiGrp_toSet_iso`, proved); the comparison with the abelian level is not formalized. -/
 
-/-- Placeholder: the homotopy sheaf `π_{a,b}(X)` for `a ≥ b`, as a sheaf of sets. -/
-axiom UnstablePiSet (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
-  (h : b ≤ a := by omega) : SetSheaf k
+/-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b`, as a sheaf of sets: `motivicPiSet`, the sheaf of
+`V ↦ π_{a-b}((Ω_{𝔾ₘ}^b R X)(V))`; for `a = b` the connected components of the `b`-fold derived
+`𝔾ₘ`-loops of the fibrant replacement. A real definition. -/
+noncomputable def UnstablePiSet (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+    (_h : b ≤ a := by omega) : SetSheaf k :=
+  motivicPiSet X (a - b) b
 
 /-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 1`, a sheaf of groups: `motivicPiGrp`, with
 simplicial degree `a - b` and weight `b`. A real definition. -/
 noncomputable def UnstablePiGrp (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
     (_h : b + 1 ≤ a := by omega) : GrpSheaf k :=
   motivicPiGrp X (a - b - 1) b
+
+/-- The underlying sheaf of sets of a sheaf of groups. -/
+noncomputable def GrpSheaf.toSet {k : Type u} [CommRing k] (F : GrpSheaf k) : SetSheaf k :=
+  grpSheafToSet F
+
+/-- **The set level is the underlying sheaf of sets of the group level**, for `a ≥ b + 1`
+(`motivicPiGrpToSetIso`). -/
+theorem unstablePiGrp_toSet_iso (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
+    (h : b + 1 ≤ a) : SetSheaf.Iso (UnstablePiGrp k X a b).toSet (UnstablePiSet k X a b) :=
+  ⟨motivicPiGrpToSetIso X (a - b - 1) b ≪≫
+    CategoryTheory.eqToIso (congrArg (fun n ↦ motivicPiSet X n b) (by omega : a - b - 1 + 1 = a - b))⟩
 
 /-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups: `motivicPiAb`, the
 sheaf of the abelianizations of the groups of `UnstablePiGrp` (abelian already, by Eckmann–Hilton,
