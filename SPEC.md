@@ -711,7 +711,7 @@ The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a defin
 abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
 formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
 the definition rests on beyond the unstable sheaves: that the colimit is the homotopy sheaf of the sphere spectrum in
-`SH(S)` (spectra: the tenth part; no stable homotopy category) and does not depend on the start. (That the two maps of the fifth part are
+`SH(S)` (spectra and `SH(S)`: the tenth part) and does not depend on the start. (That the two maps of the fifth part are
 isomorphisms: the ninth part.)
 The eighth part (2026-12-11, `PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
 chosen extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.motivicSuspension_eq_of_lift`). Two maps `B ⟶ Y` to a motivically
@@ -746,9 +746,14 @@ are functorial in the pointed space (`MotSpaceFtOn.motivicPiPresheafMap`, by the
 the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`). For the latter, the adjoint
 `E ⟶ Ω^{2,1} Z` is natural in `E` and `Z` and so is `π_{n+1}(Ω^{2,1} Z) ≅ ker(…)`; the two extensions
 `R E ⟶ Ω^{2,1} R F'` that the square compares agree after `E ⟶ R E`, so on homotopy groups by the eighth part.
-`MotSpectrumOn.piIsomorphisms S` are the maps inducing isomorphisms of all `π_{s,w}`. Not formalized: a stable
-homotopy category (`SH(S)` as the localization at the `π_{*,*}`-isomorphisms is not defined), and
-`π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it.
+`MotSpectrumOn.piIsomorphisms S` are the maps inducing isomorphisms of all `π_{s,w}`, and `SH(S)` is defined as the
+localization of the spectra at them (`MotSpectrumOn.SH S`, mathlib's localization; Konrad, 2026-12-11). The homotopy
+sheaves descend to `SH(S)` (`SH.stablePi s w : SH S ⥤ AbSheafOn S`), `StablePi` is the homotopy sheaf of its sphere
+(`SH.stablePi_sphere`), and a map of spectra is an isomorphism in `SH(S)` exactly when it is a
+`π_{*,*}`-isomorphism (`isIso_toSH_map_iff`). That this is the `SH(S)` of the literature rests on the statement that
+the stable equivalences of `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*; not
+checked against a locator, not formalized: no model structure on the spectra). Not formalized: small hom-sets, the
+structure of `SH(S)` (triangulated, monoidal, `Σ^{s,w}`), and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

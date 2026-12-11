@@ -1,15 +1,19 @@
 # Changelog
 
-## 2026-12-11 — Lean: motivic spectra; `StablePi` is `π_{s,w}` of the sphere spectrum
+## 2026-12-11 — Lean: motivic spectra and `SH(S)`; `StablePi` is `π_{s,w}` of the sphere spectrum
 
 - `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, hand-written, no `sorry`, standard axioms
   only): the category `MotSpectrumOn S` of `S¹ ∧ 𝔾_m`-spectra of pointed motivic spaces, the homotopy sheaf
   `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` as a functor on it (`MotSpectrumOn.stablePiFunctor`), the sphere spectrum
   (`MotSpectrumOn.sphere`), and `StablePi` as its homotopy sheaf, by definition
   (`motivicStablePi_eq_stablePi_sphere`). Behind the functor: the presheaves behind `π_{a,b}` are functorial in the
-  pointed space, and the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`). Not formalized: a
-  stable homotopy category; `SH(S)` as the localization at the `π_{*,*}`-isomorphisms
-  (`MotSpectrumOn.piIsomorphisms`) is not defined (SPEC §5.1, the tenth part).
+  pointed space, and the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`).
+- `SH(S)` is defined (Konrad, 2026-12-11): the localization of the spectra at the `π_{*,*}`-isomorphisms
+  (`MotSpectrumOn.SH`, `toSH`). The homotopy sheaves descend to it (`SH.stablePi`), `StablePi` is the homotopy sheaf
+  of its sphere (`SH.stablePi_sphere`), and a map of spectra is an isomorphism in `SH(S)` exactly when it is a
+  `π_{*,*}`-isomorphism. That this is the `SH(S)` of the literature rests on Jardine's characterization of the stable
+  equivalences, not checked against a locator and not formalized; no structure on `SH(S)` and no
+  `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` yet (SPEC §5.1, the tenth part).
 
 ## 2026-12-11 — Lean: the maps behind `StablePi` are the suspension maps, up to a proved isomorphism
 

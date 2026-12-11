@@ -127,16 +127,18 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   point is `0`).
   What the definition rests on and is not formalized: the weak equivalences and the model structure (Nisnevich-local,
   then `𝔸¹`-local; that `R X` is a fibrant replacement and `[S^s ∧ V₊, X] = π_s(R X(V))`), the homotopy category
-  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories), that the homotopy fibre of
+  (mathlib's localization; the ∞-category by TauCeti's localization of quasicategories; the stable one is defined,
+  see the next item), that the homotopy fibre of
   `Z(𝔾_m × −) ⟶ Z` is the derived `𝔾_m`-loops (behind the kernel formula; the splitting of its long exact sequence is
   proved, SPEC §5.1, the ninth part), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
 - [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
-  the colimit does not depend on the start; a stable homotopy category, and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it
-  (spectra, their `π_{s,w}` as a functor and the `π_{*,*}`-isomorphisms are in `MotivicSpectrum.lean`; `SH(S)` as the
-  localization at those is not defined, and whether to define it so is Konrad's decision).
+  the colimit does not depend on the start; for `SH(S)` (`MotivicSpectrum.lean`, the localization of the spectra at
+  the `π_{*,*}`-isomorphisms): small hom-sets, its structure (triangulated, monoidal, `Σ^{s,w}`) and
+  `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it. To read, not yet checked against a locator: that the stable equivalences of
+  `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*), which the definition rests on.
   Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the

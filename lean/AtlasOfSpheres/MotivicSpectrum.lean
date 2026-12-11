@@ -1,8 +1,9 @@
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicNaturality
+import Mathlib.CategoryTheory.Localization.Construction
 
 /-!
-# Motivic spectra, their homotopy sheaves, and the sphere spectrum
+# Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)`
 
 Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
 three.
@@ -21,14 +22,23 @@ three.
   sheaf, by definition. `MotSpectrumOn.suspension X`: the suspension spectrum of a pointed space.
 * `MotSpectrumOn.piIsomorphisms S`: the maps of spectra that induce isomorphisms of all
   `π_{s,w}`.
+* `MotSpectrumOn.SH S`: **the stable motivic homotopy category**, defined as the localization of
+  the spectra at the `π_{*,*}`-isomorphisms (mathlib's `MorphismProperty.Localization`; Konrad,
+  2026-12-11), with the localization functor `MotSpectrumOn.toSH S`. The homotopy sheaves descend
+  to it (`MotSpectrumOn.SH.stablePi s w : SH S ⥤ AbSheafOn S`, `SH.toSH_comp_stablePi`), the
+  homotopy sheaf of the sphere `SH.sphere S` is `π_{s,w}(𝟙)` (`SH.stablePi_sphere`), and a map of
+  spectra is an isomorphism in `SH(S)` exactly when it is a `π_{*,*}`-isomorphism
+  (`MotSpectrumOn.isIso_toSH_map_iff`).
 
 ## What is and is not proved
 
-Not formalized: a stable homotopy category. In the literature the stable equivalences of
-`ℙ¹`-spectra are the `π_{*,*}`-isomorphisms and `SH(S)` is the localization of the spectra at
-them (Jardine, *Motivic symmetric spectra*; not checked against a locator here); neither that
-localization nor the statement `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]_{SH(S)}` is formalized, and what the
-unstable sheaves rest on (`MotivicHomotopy.lean`) is inherited.
+`SH(S)` is a definition. That it is the stable motivic homotopy category of the literature rests
+on the statement that the stable equivalences of `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms
+(Jardine, *Motivic symmetric spectra*; not checked against a locator here, and not formalized:
+there is no model structure on the spectra), and on what the unstable sheaves rest on
+(`MotivicHomotopy.lean`). Not formalized: that the morphisms of `SH(S)` form small sets (they
+live one universe up), any structure on `SH(S)` (triangulated, monoidal, the suspensions
+`Σ^{s,w}`), and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]_{SH(S)}`.
 -/
 
 universe u
@@ -161,6 +171,55 @@ def piIsomorphisms : MorphismProperty (MotSpectrumOn S) :=
 lemma piIsomorphisms_of_isIso {E F : MotSpectrumOn S} (f : E ⟶ F) [IsIso f] :
     piIsomorphisms S f :=
   fun _ _ ↦ inferInstance
+
+/-! ### The stable motivic homotopy category -/
+
+/-- The homotopy sheaves invert the `π_{*,*}`-isomorphisms, by definition. -/
+lemma piIsomorphisms_isInvertedBy (s w : ℤ) :
+    (piIsomorphisms S).IsInvertedBy (stablePiFunctor s w) :=
+  fun _ _ _ hf ↦ hf s w
+
+variable (S) in
+/-- **The stable motivic homotopy category `SH(S)`**, as the localization of the
+`S¹ ∧ 𝔾ₘ`-spectra at the `π_{*,*}`-isomorphisms. -/
+def SH : Type (u + 1) := (piIsomorphisms S).Localization
+
+instance : Category (SH S) := inferInstanceAs (Category (piIsomorphisms S).Localization)
+
+variable (S) in
+/-- The localization functor from spectra to `SH(S)`. -/
+def toSH : MotSpectrumOn S ⥤ SH S := (piIsomorphisms S).Q
+
+instance : (toSH S).IsLocalization (piIsomorphisms S) :=
+  inferInstanceAs ((piIsomorphisms S).Q.IsLocalization (piIsomorphisms S))
+
+namespace SH
+
+/-- **The homotopy sheaf `π_{s,w}` on `SH(S)`.** -/
+def stablePi (s w : ℤ) : SH S ⥤ AbSheafOn S :=
+  Localization.Construction.lift (stablePiFunctor s w) (piIsomorphisms_isInvertedBy s w)
+
+/-- `π_{s,w}` on `SH(S)` restricts to `π_{s,w}` of spectra. -/
+lemma toSH_comp_stablePi (s w : ℤ) : toSH S ⋙ stablePi s w = stablePiFunctor s w :=
+  Localization.Construction.fac _ _
+
+variable (S) in
+/-- The sphere spectrum, as an object of `SH(S)`. -/
+def sphere : SH S := (toSH S).obj (MotSpectrumOn.sphere S)
+
+/-- **`π_{s,w}(𝟙)` is the homotopy sheaf of the unit object of `SH(S)`.** -/
+theorem stablePi_sphere (s w : ℤ) : (stablePi s w).obj (sphere S) = motivicStablePi S s w :=
+  Functor.congr_obj (toSH_comp_stablePi s w) (MotSpectrumOn.sphere S)
+
+end SH
+
+/-- A map of spectra is an isomorphism in `SH(S)` exactly when it is a `π_{*,*}`-isomorphism. -/
+theorem isIso_toSH_map_iff {E F : MotSpectrumOn S} (f : E ⟶ F) :
+    IsIso ((toSH S).map f) ↔ piIsomorphisms S f := by
+  refine ⟨fun h s w ↦ ?_, fun h ↦ Localization.inverts (toSH S) (piIsomorphisms S) f h⟩
+  have : IsIso ((toSH S ⋙ SH.stablePi s w).map f) :=
+    inferInstanceAs (IsIso ((SH.stablePi s w).map ((toSH S).map f)))
+  exact (NatIso.isIso_map_iff (eqToIso (SH.toSH_comp_stablePi s w)) f).1 this
 
 end MotSpectrumOn
 
