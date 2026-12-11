@@ -119,11 +119,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   the symbols, `KMW`, `GW` and `WittSheaf`, Kerz's improved Milnor K-theory) is through; what is next is
   Konrad's to say.
 
-  Waiting for Konrad: `GW k := KMW k 0`, `WittSheaf k := KMW k (-1)` is Claude's reading of "the same
-  pattern" (§4.2 of the note). Open for `GW` and `WittSheaf`: Morel's Lemma 2.10 in characteristic 2 (needs the
-  Grothendieck–Witt ring of symmetric bilinear forms); the second residue of the Witt ring and that it is the
-  residue of `MilnorWittResidue.lean` under the comparison; that the comparison is a ring isomorphism; the
-  statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for `(GW ℝ).sections`.
+  Open for `GW` and `WittSheaf` (the definitions are decided, §4.2 of the note): Morel's Lemma 2.10 in
+  characteristic 2 (needs the Grothendieck–Witt ring of symmetric bilinear forms); the second residue of the
+  Witt ring and that it is the residue of `MilnorWittResidue.lean` under the comparison; that the comparison is
+  a ring isomorphism; the statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for
+  `(GW ℝ).sections`.
 
   Open beside it, for `KMW` (`MilnorWitt.lean`, `MilnorWittResidue.lean`): that $K^{MW}_*(F)$ is the direct
   sum of its graded pieces; that the residue lowers the degree by one; Morel's Theorem 2.22 and his Remark 2.2

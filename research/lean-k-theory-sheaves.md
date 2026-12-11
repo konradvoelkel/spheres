@@ -6,8 +6,8 @@
 > `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. The comparison from the
 > sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). `KMW` is a
 > definition by the same pattern since 2026-12-11 (`MilnorWittSheaf.lean`), with the placeholder `KMWSm`. `GW` and
-> `WittSheaf` are `KMW` in degrees 0 and −1 (§4.2; the choice is Claude's and waits for Konrad's word), with
-> Morel's Lemma 2.10 proved for 2 invertible. Kerz's improved Milnor K-theory is built as its own object with the comparison as a statement
+> `WittSheaf` are `KMW` in degrees 0 and −1 (§4.2; decided, Konrad 2026-12-11), with Morel's Lemma 2.10 proved for
+> 2 invertible. Kerz's improved Milnor K-theory is built as its own object with the comparison as a statement
 > (`MilnorImproved.lean`, `KMImproved`, `ImprovedIsUnramified`; 2026-12-11). With it the order of 2026-12-11 is
 > through. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
@@ -448,7 +448,11 @@ Still open after this order:
   need another definition or stay placeholders.
 - `GWSheaf k j n` stays a placeholder.
 
-### 4.2 `GW` and `WittSheaf` (2026-12-11; Claude's choice, not yet Konrad's)
+### 4.2 `GW` and `WittSheaf` (2026-12-11; decided)
+
+Decided (Konrad, 2026-12-11): the definitions below stay. They were Claude's reading of "the same pattern", put
+to him with the suggestion to keep them and to say so if he wants the sheaf built on the rings of forms as a
+second object; his answer was to do as suggested. That second object is not asked for.
 
 Built: `GW k := KMW k 0` and `WittSheaf k := KMW k (-1)` (`lean/AtlasOfSpheres/WittSheaves.lean`), on the flat
 morphisms, with the placeholders `GWSm` and `WittSheafSm` for all morphisms and for bases that are not fields.

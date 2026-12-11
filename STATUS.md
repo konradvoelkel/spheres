@@ -117,7 +117,7 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   ($K^{MW}_*/\eta=K^M_*$).
   `GW` and `WittSheaf` are real definitions since 2026-12-11 as well (`WittSheaves.lean`): `GW k := KMW k 0`
   and `WittSheaf k := KMW k (-1)`, as Morel has them and as the atlas's vocabulary reads $\mathbf{K}^{MW}_0$ and
-  $\mathbf{K}^{MW}_n$, $n<0$ (the choice within "the same pattern" is Claude's, waiting for Konrad's word). For
+  $\mathbf{K}^{MW}_n$, $n<0$ (Claude's reading of "the same pattern", kept by Konrad on 2026-12-11). For
   a field with 2 invertible their sections over the field are TauCeti's Grothendieck–Witt ring and Witt ring
   (proved: Morel's Lemma 2.10, `MilnorWittForms.lean`). In characteristic 2 the names contain that lemma
   unproved (neither library has the rings of symmetric bilinear forms there), and in every characteristic it is
