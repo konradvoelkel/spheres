@@ -116,6 +116,7 @@ const PROP_LABEL = { iso: "isomorphism", injective: "injective", surjective: "su
 const propLabel = (p) => (p.property === "image_in" && p.multiple ? `image in ${p.multiple}ℤ` : PROP_LABEL[p.property]);
 /** What a property holds after, plain text: its qualifier, or its localization (SPEC §13.19); "" for neither. */
 const afterText = (p) => (p.qualifier ? p.qualifier
+  : p.localization?.kind === "completion" && p.localization.eta ? `after completion at ${p.localization.at} and η`
   : p.localization?.kind === "completion" ? `after ${p.localization.at}-completion`
   : p.localization?.kind === "rationalization" ? "after rationalization" : "");
 const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
@@ -297,6 +298,12 @@ const ATLAS_PRIMES = new Map(B.atlases.map((a) => {
 const SUBDIGITS = "₀₁₂₃₄₅₆₇₈₉";
 function locMark(loc) {
   if (!loc) return null;
+  // completed at ℓ and η (SPEC §13.29): its own mark, never read as the ℓ-completion
+  if (loc.kind === "completion" && loc.eta) {
+    const p = String(loc.at);
+    return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")},η`, k: "completion", at: loc.at, eta: true,
+      w: `(${p},η)-complete value: a group of the sphere completed at ${p} and η, not the integral group and not in general the ${p}-complete one` };
+  }
   if (loc.kind === "completion") {
     const p = String(loc.at);
     return { m: `∧${[...p].map((d) => SUBDIGITS[+d]).join("")}`, k: "completion", at: loc.at,
@@ -381,7 +388,7 @@ const samePart = (a, b) => a[0] === b[0] && a[1].join() === b[1].join();
 const KNOWN_PARTS = new Map();
 for (const a of B.atlases) for (const pg of a.pages) for (const c of pg.cells) for (const x of c.cands || []) {
   const lz = x.localization;
-  if (x.status !== "proved" || !lz || !["completion", "localization"].includes(lz.kind) || !lz.at) continue;
+  if (x.status !== "proved" || !lz || !["completion", "localization"].includes(lz.kind) || !lz.at || lz.eta) continue;
   const fg = fgOfTex(x.latex);
   if (!fg) continue;
   const k = `${a.id}#${cellId(c.target, c.source, a)}`;
@@ -979,7 +986,7 @@ function dataBox(a, pg, cells, here, st) {
     `; outside these ranges an empty cell means not entered yet, not unknown (<a href="/tables/#tables-${a.id}">all tables of this atlas</a>).` : `No source table of this atlas on this page (<a href="/tables/">Source tables</a>).`}` +
     ` The ${plural(here.length, "result")} used here cite ${plural(ws.length, "work")}${ws.length ? `: ${ws.slice(0, SHOW).map((r) => `<a href="/refs/#ref-${esc(r.id)}">${esc(shortRef(r))}</a>`).join(", ")}` +
       `${ws.length > SHOW ? ` and ${ws.length - SHOW} more` : ""}` : ""}; each cell's drawer names its own, with theorem and page (<a href="/refs/">References</a>).` +
-    `${carried ? " Values marked ↔ are carried over from another atlas along a <a href=\"/maps/\">map</a>." : ""}`;
+    `${carried ? " Values marked ↔ are carried over from another atlas along a <a href=\"/maps/\">map</a>, or from another base by a base rule." : ""}`;
   // Reliability: the verification levels of the atlas's items, and who set them
   const its = ATLAS_ITEMS(a.id);
   const lv = (l) => its.filter((it) => it.verification.level === l);
@@ -1235,7 +1242,7 @@ ${empty}<p class="nojs legend">Without JavaScript the grid shows the default vie
 <div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
 ${afterGrid}<p id="counter" aria-live="polite"></p>
 ${controls}
-<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas</span> <span class="lg">∧₂: 2-complete value, ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
+<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend"><span class="lg">✓ proved</span> <span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> <span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">∎ proved in Lean (the cell's own statement)</span> <span class="lg">dotted underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span class="lg">↔: value carried over from another atlas, or from another base by a base rule</span> <span class="lg">∧₂: 2-complete value, ∧₂,η: completed at 2 and η (not the 2-complete group), ℚ: rationalized value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg"><span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>
 <p class="legend">All of it, with the status words and the indexing: <a href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>
 ${dataBox(a, pg, cells, here, st)}
 ${groupIndex(a)}<h2>Results used here</h2>${listing}
@@ -1397,7 +1404,7 @@ function plainValue(p) {
   return /[?~^_{}]|\bpi\b|stable/.test(s) || s.length > 48 ? null : s;
 }
 const groupPlain = (g) => { const m = /^\\pi\^s_\{?(-?\d+)\}?$/.exec(g); return m ? `π${uni(SUB, m[1])}ˢ` : plainLabel(g); };
-const LOC_WORD = { completion: (l) => `${l.at}-complete`, rationalization: () => "rationalized", inversion: () => "characteristic inverted" };
+const LOC_WORD = { completion: (l) => (l.eta ? `(${l.at},η)-complete` : `${l.at}-complete`), rationalization: () => "rationalized", inversion: () => "characteristic inverted" };
 /** "π₆₁ˢ = 0", "π₃₀ˢ = ℤ/2, 2-complete": what an entry states, or null (open, a bound, a value without plain form). */
 // "over ℂ" where the base is a ring or field of the atlas's choice (not "spaces (integral)" or a localization).
 const overBase = (e) => (atlases[e.atlas].bases.length > 1 && bases[e.base.id]?.symbol && !bases[e.base.id].localization ? ` over ${plainLabel(bases[e.base.id].label)}` : "");
@@ -1475,7 +1482,7 @@ const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", table: "
 const itemLead = (it, k) => (k === "entry" ? valueStmt(it, overBase(it)) || lcFirst(stemWords(metaText(it.title)))
   : k === "family" ? `${it.value.bounds ? "bounds on" : it.cells.length === 1 ? "the value of" : "the values of"} ${it.cells.length === 1 ? "one cell" : `${fmtN(it.cells.length)} cells`}`
   : k === "table" ? `${fmtN(it.cells.length)} published values, laid out as in the source`
-  : `${it.exponent ? "bounds the exponent of" : "determines"} ${plural(it.cell_count, "cell")}`);
+  : `${it.exponent ? "bounds the exponent of" : it.from_base ? `carries the values of ${plainLabel(bases[it.from_base].label)} to` : "determines"} ${plural(it.cell_count, "cell")}`);
 /** An item page's description: status, what it gives, its source, then what fits. `distinct`: the item's title after
  *  the status, for items whose description would otherwise be another's (SEO audit 2026-12-07: 11 were shared by
  *  sibling pages, such as the Röndigs results over Spec ℤ and over ℤ₍ₚ₎). */
@@ -1934,6 +1941,25 @@ ${citeBox(t)}`;
   if (LEAN_PAGE.has(t.id)) tableLeanPage(t);
 }
 
+/** What a base rule does (SPEC §13.29), as HTML: from which base, at which localization, how the values arrive. */
+function baseRuleFacts(r) {
+  const lm = locMark(r.localization);
+  const at = r.localization.at, eta = !!r.localization.eta;
+  const lw = eta ? `(${at},η)-complete` : `${at}-complete`;
+  return `from ${baseLabel(r.from_base)}: each ${lw} value known there` +
+    (eta ? `, and each ${at}-complete one where Hu–Kriz–Ormsby make the two completions the same (base requirement “${at === 2 ? "hko_eta_2" : "hko_eta_odd"}”)` : "") +
+    `, and each integral value that is a finitely generated group, completed at ${at}${eta ? " (on such a base only: the atlas never computes a completion at η)" : ""}, ` +
+    `goes to the base below, marked ↔ and ${esc(lm.m)}, with the weaker status and verification of the value and of this rule and with the rule's hypotheses on the base. ` +
+    "Where that base has its own value at this localization, nothing is carried (the validator compares the two, W065).";
+}
+/** Up to 12 of the cells a base rule filled, as links into the explorer, and how many more (SPEC §13.29). */
+function baseRuleCells(r) {
+  const cs = r.cells_carried || [];
+  if (!cs.length) return "";
+  const a = atlases[r.atlas];
+  const shown = cs.slice(0, 12).map((c) => `<a href="${pageUrl(r.atlas, c.page)}?base=${encodeURIComponent(r.base.id)}#cell=${cellId(c.target, c.source, a)}">${tex(c.group_tex, false, r.id)}</a>`).join(", ");
+  return `: ${shown}${cs.length > 12 ? ` and ${cs.length - 12} more` : ""}`;
+}
 /** What an exponent rule says (SPEC §2.4.1), as HTML: "3^e kills the 3-primary part, e = n - 1". */
 function exponentFacts(r) {
   const x = r.exponent;
@@ -1952,10 +1978,11 @@ for (const r of B.rules) {
   const body = `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${itemH1(r, "rule")}</h1>
 ${statementAnswer(r)}
 <p>${statusBadge(r.status)} ${verifBadge(r.verification)}${leanBadge(r.id)}</p>
-<dl class="facts"><dt>Applies where</dt><dd><code>${esc(r.where)}</code>${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
+<dl class="facts"><dt>Applies where</dt><dd>${r.where ? `<code>${esc(r.where)}</code>` : "every cell of the atlas"}${r.between ? ` between ${r.between.map((s) => tex(Object.keys(s).length === 1 ? `S^{${Object.values(s)[0]}}` : `S^{${s.p},${s.q}}`, false, r.id)).join(" and ")}` : ""}</dd>
 ${r.exponent ? `<dt>Exponent</dt><dd>${exponentFacts(r)}</dd>` : ""}
 ${r.sum_tex ? `<dt>Each cell</dt><dd>${tex(r.sum_tex, false, r.id)}</dd>` : ""}
-<dt>Base</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : "Cells produced"}</dt><dd>${r.cell_count}</dd>${verifNote(r)}</dl>
+${r.from_base ? `<dt>Carries values</dt><dd>${baseRuleFacts(r)}</dd>` : ""}
+<dt>${r.from_base ? "To the base" : "Base"}</dt><dd>${baseFacts(r)}</dd><dt>${r.exponent ? "Cells in its region" : r.from_base ? "Values carried" : "Cells produced"}</dt><dd>${r.cell_count}${r.from_base ? baseRuleCells(r) : ""}</dd>${verifNote(r)}</dl>
 <h2>Statement</h2><p>${inline(r.statement, r.id)}</p>${r.sketch ? `<h2>Sketch</h2><p>${inline(r.sketch, r.id)}</p>` : ""}
 <h2 id="citations">Citations</h2>${citeList(r.citations, r.id)}<h2>Techniques</h2>${techList(r.techniques)}
 ${actions(r, false)}
@@ -2163,7 +2190,7 @@ for (const [k, c] of STEM_CELLS) {
   const srcText = (v) => { const [, it] = kindOf(valueItem(v.cand)); const c0 = (v.cand.citations || it?.citations || []).find((x) => refs[x.ref]); return c0 ? shortRef(refs[c0.ref]) : ""; };
   const lede = z ? `${esc(`${P} = ${valuePlain(z)}`)}${esc(unverifiedMark(z))}: the ${ordinal(k)} stable homotopy group of spheres, ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${esc(srcText(z))})` : ""}; ${stable}.`
     : `The atlas does not have ${esc(P)}, the ${ordinal(k)} stable homotopy group of spheres, as an integral group; below is what it has${vals.length ? "" : ": nothing yet"}. ${stable}.`;
-  const parts = vals.map((v) => { const p = valuePlain(v); const lm = locMark(v.loc); return lm ? `${lm.k === "completion" ? `${lm.at}-complete` : "rationally"} ${p ?? "unknown"}` : p ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})` : "not known integrally"; });
+  const parts = vals.map((v) => { const p = valuePlain(v); const lm = locMark(v.loc); return lm ? `${lm.k === "completion" ? (lm.eta ? `(${lm.at},η)-complete` : `${lm.at}-complete`) : "rationally"} ${p ?? "unknown"}` : p ? `integrally ${p}${unverifiedMark(v)} (${STATUS_LABEL[v.x.status]})` : "not known integrally"; });
   const descZ = z && `${P} = ${valuePlain(z)}${unverifiedMark(z)}, the ${ordinal(k)} stable homotopy group of spheres: ${STATUS_LABEL[z.x.status]}${srcText(z) ? ` (${srcText(z)})` : ""}.`;
   const descTail = " With its status, its source and the unstable groups of the stem.";
   const desc = z ? (descZ.length + descTail.length <= 168 ? descZ + descTail : descZ)

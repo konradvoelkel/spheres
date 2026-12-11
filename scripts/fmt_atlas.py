@@ -47,6 +47,7 @@ COMMON = [
     "map",
     "params",
     "where",
+    "from_base",
     "between",
     "summands",
     "property",

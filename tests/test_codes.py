@@ -137,6 +137,44 @@ def m_e034(d: dict[str, Any]) -> None:
     d["tables"][0]["localization"] = {"kind": "completion", "at": 4}
 
 
+def m_e038(d: dict[str, Any]) -> None:
+    # η is a motivic class: no completion at η in the classical atlas
+    d["tables"][0]["localization"] = {
+        "kind": "completion",
+        "at": 2,
+        "eta": True,
+    }
+
+
+def m_w039(d: dict[str, Any]) -> None:
+    # over a base where Hu–Kriz–Ormsby make the completion at 2 and η the 2-completion
+    v = d["vocabularies"]
+    v["requirements"].append(
+        {"id": "hko_eta_2", "label": "hko", "satisfied_by": ["hko_2"]}
+    )
+    v["bases"][1]["properties"].append("hko_2")
+    add_entry(
+        d,
+        base={"id": "C"},
+        value={"latex": "0", "plain": "0"},
+        localization={"kind": "completion", "at": 2, "eta": True},
+    )
+
+
+def m_e095(d: dict[str, Any]) -> None:
+    # a base rule without a completion: integral values are not carried between bases
+    d["rules"].append(
+        {
+            **d["rules"][0],
+            "id": "from_c",
+            "kind": "base_change",
+            "from_base": "C",
+            "base": {"id": "perfect_field"},
+            "level": "sections",
+        }
+    )
+
+
 def m_e035(d: dict[str, Any]) -> None:
     # the 2-adic integers in a table that is not completed at 2
     d["tables"][0]["cells"][0]["value"] = {

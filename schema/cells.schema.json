@@ -384,7 +384,7 @@
             "id"
           ],
           "additionalProperties": false,
-          "description": "The item the value comes from (id in /atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule that carried it.",
+          "description": "The item the value comes from (id in /atlas.json): an entry, a family, a table, a rule, or for a transported value the map rule or base rule (SPEC §13.29) that carried it.",
           "properties": {
             "kind": {
               "enum": [
@@ -407,7 +407,7 @@
             "string",
             "null"
           ],
-          "description": "rule_iso: the item whose value the isomorphism carries; transport: the maps it went along, joined by →."
+          "description": "rule_iso: the item whose value the isomorphism carries; transport: the maps and base rules it went along, joined by →."
         },
         "root": {
           "type": "string",
@@ -418,7 +418,7 @@
           "items": {
             "type": "string"
           },
-          "description": "transport: the maps, in order."
+          "description": "transport: the maps and base rules (SPEC §13.29) it went along, in order."
         },
         "hypotheses": {
           "type": "array",
@@ -598,7 +598,7 @@
         "object",
         "null"
       ],
-      "description": "null for an integral value; else what the value is of: kind completion (at a prime), inversion (at a prime or the characteristic) or rationalization.",
+      "description": "null for an integral value; else what the value is of: kind completion (at a prime; with eta true, completed at the prime and at η, SPEC §13.29, which is not the completion at the prime alone), inversion (at a prime or the characteristic) or rationalization.",
       "required": [
         "kind"
       ],
@@ -615,6 +615,10 @@
             "integer",
             "string"
           ]
+        },
+        "eta": {
+          "const": true,
+          "description": "Completed at η as well (kind completion only): the groups of the sphere completed at the prime and at η. Absent for the completion at the prime alone."
         },
         "note": {
           "type": "string"

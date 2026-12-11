@@ -635,13 +635,20 @@ def localization(
     if not loc:
         return None
     how = (
-        f"completed at {loc['at']}"
+        f"completed at {loc['at']} and η"
+        if loc["kind"] == "completion" and loc.get("eta")
+        else f"completed at {loc['at']}"
         if loc["kind"] == "completion"
         else "rationalized"
         if loc["kind"] == "rationalization"
         else "characteristic inverted"
     )
     kind = dom.atlases[it.atlas].kind
+    if loc.get("eta"):
+        # the (ℓ,η)-completion is not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
+        raise Unexpressible(
+            f"localized ({how}), not an integral value", "localized"
+        )
     if kind not in REAL_KINDS or loc["kind"] not in (
         "completion",
         "rationalization",
@@ -1606,7 +1613,9 @@ def inventory(
         if mr.localization:
             loc = mr.localization
             how = (
-                f"after completion at {loc['at']}"
+                f"after completion at {loc['at']} and η"
+                if loc["kind"] == "completion" and loc.get("eta")
+                else f"after completion at {loc['at']}"
                 if loc["kind"] == "completion"
                 else "after rationalization"
             )

@@ -389,6 +389,28 @@ def constraints(A: Atlas) -> dict[tuple[Any, ...], list[dict[str, Any]]]:
     return out
 
 
+def carried_cells(
+    A: Atlas, cands: list[Candidate], r: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """The cells a base rule carried a value to, in the order of the window (SPEC §13.29)."""
+    K = KINDS[A.kind(r["atlas"])]
+    seen: set[tuple[Any, ...]] = set()
+    out = []
+    for c in cands:
+        if c.origin != "transport" or c.origin_id != r["id"] or c.key in seen:
+            continue
+        seen.add(c.key)
+        out.append(
+            {
+                "target": c.target,
+                "source": c.source,
+                "group_tex": K.group_tex(c.target, c.source),
+                "page": page_key(A.kind(r["atlas"]), c.target),
+            }
+        )
+    return out
+
+
 def sum_tex(A: Atlas, r: dict[str, Any]) -> str:
     """A direct-sum rule as TeX over the kind's index names (SPEC §2.4.2), e.g.
     `π_i(S^n) ≅ π_{i-1}(S^{n-1}) ⊕ π_i(S^{2n-1})`; `*` is dropped from the expressions."""
@@ -725,6 +747,12 @@ def build(
             if r.get("kind") == "exponent"
             else sum(1 for c in cands_all if c.origin_id == r["id"]),
             **({"sum_tex": sum_tex(A, r)} if r.get("summands") else {}),
+            # a base rule's page lists the cells it filled (SPEC §13.29)
+            **(
+                {"cells_carried": carried_cells(A, cands_all, r)}
+                if r.get("kind") == "base_change"
+                else {}
+            ),
         }
         for r in A.rules.values()
     ]

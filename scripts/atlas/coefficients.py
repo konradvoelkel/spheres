@@ -105,10 +105,16 @@ def invert_char(nf: T.NF, ch: Char) -> T.NF | None:
     return T.NF(rank=nf.rank, torsion=nf.torsion)
 
 
+def loc_key(loc: Mapping[str, Any] | None) -> tuple[Any, ...] | None:
+    """What makes two localizations the same: kind, place, and whether η is completed too (SPEC §13.29).
+    None for an integral value. The note does not count."""
+    if not loc:
+        return None
+    return (loc.get("kind"), loc.get("at"), bool(loc.get("eta")))
+
+
 def _same(a: Mapping[str, Any] | None, b: Mapping[str, Any] | None) -> bool:
-    if not a or not b:
-        return not a and not b
-    return (a.get("kind"), a.get("at")) == (b.get("kind"), b.get("at"))
+    return loc_key(a) == loc_key(b)
 
 
 @deal.pre(lambda nf, to, frm=None, char=None: T.nf_ok(nf))
@@ -129,12 +135,15 @@ def localize_nf(
     completed at p (`T.localize`), with the characteristic inverted (`invert_char`, given the
     base's characteristic `char`) or rationalized (`T.rationalize`). None where that is not
     determined: another localization to start from, opaque summands, an inversion without a
-    characteristic, or `to` integral."""
+    characteristic, `to` integral, or `to` a completion at ℓ and η: the atlas does not compute the
+    (ℓ,η)-completion of an integral group (SPEC §13.29)."""
     if _same(frm, to):
         return nf
     if frm or not to:
         return None
     kind = to.get("kind")
+    if kind == "completion" and to.get("eta"):
+        return None
     if kind == "completion":
         return T.localize(nf, int(to["at"]))
     if kind == "inversion":

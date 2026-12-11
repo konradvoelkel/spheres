@@ -69,6 +69,10 @@ class Verification:
 def _loc_ok(loc: Mapping[str, Any] | None) -> bool:
     if loc is None:
         return True
+    if "eta" in loc and (
+        loc.get("kind") != "completion" or loc["eta"] is not True
+    ):
+        return False  # completed at η as well: a completion only (SPEC §13.29)
     if loc.get("kind") == "completion":
         return isinstance(loc.get("at"), int) and T.is_prime(int(loc["at"]))
     if loc.get("kind") == "rationalization":
@@ -173,7 +177,7 @@ class Family(Item):
 
 @dataclass(frozen=True)
 class Rule(Item):
-    kind: str  # vanishing | isomorphism | exponent | direct_sum
+    kind: str  # vanishing | isomorphism | exponent | direct_sum | base_change
     where: str
     between: tuple[Idx, ...]
     # kind exponent: {prime: p | odd | all, power: e} or {bound: unnamed, depends_on: [...]}
@@ -181,9 +185,24 @@ class Rule(Item):
     exponent: Mapping[str, Any] | None = None
     # kind direct_sum: the summed cells, (target, source) with templated indices (SPEC §2.4.2)
     summands: tuple[tuple[Template, Template], ...] = ()
+    # kind base_change: the base whose values the rule carries to `base` (SPEC §13.29)
+    from_base: str | None = None
 
     def __post_init__(self) -> None:
         super().__post_init__()
+        _inv(
+            (self.kind == "base_change") == (self.from_base is not None),
+            f"{self.id}: from_base iff kind base_change",
+        )
+        _inv(
+            self.kind != "base_change"
+            or (
+                self.localization is not None
+                and self.localization.get("kind") == "completion"
+                and self.level == "sections"
+            ),
+            f"{self.id}: a base rule carries completed groups at sections level (E095)",
+        )
         _inv(
             (self.kind == "exponent") == (self.exponent is not None),
             f"{self.id}: exponent iff kind exponent",
@@ -352,6 +371,11 @@ class Domain:
         ]
         for it in items:
             self._check_item(it)
+        for r in self.rules.values():
+            _inv(
+                r.from_base is None or r.from_base in self.bases,
+                f"{r.id}: unknown base {r.from_base}",
+            )
         for e in self.entries.values():
             self._check_cell(e.atlas, e.target, e.source, e.id)
             self._check_value(e.value, e.id)
@@ -544,6 +568,7 @@ def build(plain: Mapping[str, Any]) -> Domain:
                 (_frozen(x.get("target")), _frozen(x.get("source")))
                 for x in r.get("summands") or []
             ),
+            from_base=r.get("from_base"),
         )
         for r in plain.get("rules") or []
     ]

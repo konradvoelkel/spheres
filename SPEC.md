@@ -1453,8 +1453,8 @@ let such a value pass for an integral one (in Lean, in the resolver, in comparis
   it); over other fields it is the $(2,\eta)$-completion. So `{kind: completion, at: 2}` is right for Adams
   spectral sequence values over $\mathbb{C}$, $\mathbb{R}$, finite fields, $p$-adic and number fields (where
   $\operatorname{cd}_2(F[i])$ is finite), and wrong where it is not; the note says which. A field for the
-  $\eta$-completion (e.g. `{kind: completion, at: 2, eta: true}`, compared with nothing integral) may come later;
-  not built.
+  $\eta$-completion, `{kind: completion, at: 2, eta: true}`, compared with nothing integral, came on 2026-12-11
+  (§13.29).
 
 ### 13.12 Map rules that constrain without an isomorphism (2026-12-04)
 
@@ -2006,6 +2006,64 @@ the map of assess (`web/karte.js` there), in `web/assets/gridmap.js`:
   Playwright "the grid is a map" (start, rulers, drag, whole grid, Ctrl + wheel, keys, a linked cell beside the
   drawer) and the phone-width test.
 
+### 13.29 Completion at η, and base rules (Konrad, 2026-12-11; implemented the same day)
+
+Konrad, after the reading of Bachmann–Burklund–Xu: "I decide we need an η-completion level. The base rule is also
+sensible." Bachmann–Burklund–Xu compute the stems of the sphere completed at $\ell$ and $\eta$ over every field of
+characteristic $\neq\ell$ with all $\ell$-power roots of unity; over algebraically closed fields these are the stems of
+$\mathbb{C}$. The atlas could say neither: it had no localization for the completion at $\eta$ (§13.11 left it for
+later) and no way to carry a value from one base of an atlas to another.
+
+- **Field** `localization: {kind: completion, at: ℓ, eta: true}`: the groups of the sphere completed at $\ell$ and
+  $\eta$, $\pi_{s,w}(\mathbb{1}^\wedge_{\ell,\eta})$. Kind completion only (schema), motivic atlases only (**E038**:
+  $\eta$ is a motivic class). Without `eta` a completion is the $\ell$-completion, as before; there is no `eta: false`.
+- **Not the ℓ-completion.** The two are different localizations everywhere in the model (`same_localization`,
+  `coefficients.loc_key`): never compared (W068, E060 and E062 skip them as they skip any two localizations), the atlas
+  never computes the completion at $\eta$ of an integral group (`localize_nf` returns nothing), an integral vanishing
+  rule says nothing about a $(\ell,\eta)$-complete value (E061 and E094 skip it: that $0$ completes to $0$ at $\eta$ is not
+  assumed), exponent rules are not checked against it (E069), and it is not a value of the $\wedge_p$ view. It ranks
+  below every $\ell$-complete value of its cell (`loc_rank`: integral, localized, completed at $\eta$).
+- **Where they are one.** Hu–Kriz–Ormsby (2011, Theorem 1): in characteristic $0$ the $H\mathbb{F}_2$-nilpotent
+  completion is the completion at $2$ and $\eta$, and it is the 2-completion when $\operatorname{cd}_2(k[i])<\infty$;
+  Wilson–Østvær's Proposition 5.10 (arXiv 1601.06398v2, p. 14) says the same for the $\ell$-completion over any field
+  of characteristic $\neq\ell$ with that cohomological dimension finite. The data says on which bases: the requirement
+  `hko_eta_2`, satisfied by the property `hko_2` of $\mathbb{C}$, $\mathbb{R}$, number fields and $p$-adic fields
+  (Hu–Kriz–Ormsby, Proposition 2 and Comment 1). The model uses it in one place only: a base rule at the
+  $(2,\eta)$-complete level reads the 2-complete values of a source base that meets `hko_eta_2` as $(2,\eta)$-complete
+  ones (`Atlas.eta_is_plain`, `HKO_REQUIREMENT`; `hko_eta_odd` for odd $\ell$, not in the data yet). Elsewhere a value
+  completed at $\eta$ on such a base draws **W039** (write the $\ell$-completion there), so on those bases the atlas
+  holds only $\ell$-complete values and the identification is never silent.
+- **Base rules.** A rule of kind `base_change`: `from_base` (a base of its atlas), `base` (the target, with its
+  `requires`), `localization` (a completion, required), an optional `where` (every cell without one), level `sections`.
+  At each cell of its region it reads the best value of the source base (`ranked`; a sheaf value only where its
+  evaluation there is concrete) that can be brought to its localization: one at that localization; an integral
+  concrete value, completed (`localize_nf`; never at $\eta$); and, at the $(\ell,\eta)$-level on a source base meeting
+  `hko_eta_2`, an $\ell$-complete value or an integral one completed at $\ell$. The value goes to every base of `base`
+  other than the source base that holds no value at that localization yet and does not hold the value read already:
+  origin `transport`, the rule as `origin_id` and `via`, the item it was read from as `root`, status and verification the
+  weaker of the value's and the rule's, the rule's localization, and the rule's `requires` as hypotheses (kept if the
+  value is carried on along a map). Base rules run in the transport passes, so a value they carry can travel on, and the
+  cycle guard applies. Groups only: a homotopy sheaf over one base is not one over another.
+- **Validator.** **E095**: `from_base` on a rule of another kind or missing, a localization that is not a completion,
+  a level other than sections, or a base carried to itself (E010 and E024 for the source base as for any base).
+  **W065** also where a target base has a value of its own at the rule's localization that differs from the one the rule
+  reads; **W052** for a base rule with no cell in the window.
+- **Display.** The mark ∧₂,η ("(2,η)-complete value: a group of the sphere completed at 2 and η, not the integral group
+  and not in general the 2-complete one") in the cell, the legend, screen-reader labels and the drawer; "(2,η)-complete"
+  in item titles and the stem pages. A carried value shows ↔ as a value carried along a map does; the drawer names the
+  base rule ("carried over from another atlas or base") and its hypotheses. A base rule's page says what it carries from
+  where, to which base, and lists the first cells it filled with links into the explorer on the target base.
+- **Lean, export.** A base rule and an item completed at $\eta$ have no statement (skip category `localized`). The cells
+  export repeats `eta: true` in a value's localization (`schema/cells.schema.json`); `origin.id`, `via` and `chain` name
+  base rules as they name map rules.
+- **Data (2026-12-11).** `bbx_alg_closed_char0_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic
+  $0$, 2-complete; Bachmann–Burklund–Xu, Theorem 8.3, with Hu–Kriz–Ormsby, and the proof of Wilson–Østvær's Lemma 6.4),
+  `bbx_alg_closed_eta_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic $\neq2$, $(2,\eta)$-complete)
+  and `wo_alg_closed_char_p_from_c` ($\mathbb{C}\to$ algebraically closed fields of characteristic $p>2$, 2-complete for
+  $s\geq w\geq0$; Wilson–Østvær, Theorem 6.6). They replace the vanishing rule `bbx_alg_closed_negative_stems`. No odd
+  prime: the atlas holds no $\ell$-complete values over $\mathbb{C}$ for odd $\ell$ that are not already stated over
+  every perfect field.
+
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 
 Decisions of Konrad, 2026-12-04: accepted contributions are committed and the site rebuilt by the
@@ -2329,6 +2387,8 @@ E056: a value that is not torsion where an exponent rule with an unnamed bound h
 W065 also for a cell that differs from the direct sum of its summands (§2.4.2).
 E081: a map rule's or implication's localization misplaced (§13.19).
 E036, E037: `Q` outside a rationalized item; a rationalized value with an integral, finite or $p$-adic summand (§13.20).
+E038, W039: a completion at $\eta$ outside a motivic atlas, or on a base where it is the $\ell$-completion; E095: a base
+rule ill-formed; W065 also for a base rule against the target base's own value (§13.29).
 
 ### 15.8 Order (milestones M5–M9)
 

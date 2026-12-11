@@ -9,16 +9,18 @@ from typing import Any
 from . import domain
 from . import lean as L
 from . import terms as T
-from .coefficients import Char, characteristic, localize_nf
+from .coefficients import Char, characteristic, loc_key, localize_nf
 from .expr import ExprError, compile_expr
 from .findings import Finding, Path
 from .kinds import KINDS, MAPS, cell_key
 from .lean import FOLDER
 from .model import (
     LOCALIZABLE_PROPS,
+    MOTIVIC_KINDS,
     Atlas,
     Candidate,
     bounds_texts,
+    covers,
     levels_of,
     localization_label,
     proved_props,
@@ -46,7 +48,17 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_terms(A, plain)
     if any(
         f.code
-        in ("E050", "E053", "E016", "E010", "E023", "E025", "E015", "E026")
+        in (
+            "E050",
+            "E053",
+            "E016",
+            "E010",
+            "E023",
+            "E025",
+            "E015",
+            "E026",
+            "E095",
+        )
         for f in out
     ):
         return out
@@ -59,6 +71,7 @@ def check_all(plain: dict[str, Any]) -> list[Finding]:
     out += check_implications(A, plain)
     out += check_maps_agree(A)
     out += check_direct_sums(A)
+    out += check_base_rules(A)
     out += check_map_constraints(A, plain)
     out += check_citation_roles(plain)
     if not any(f.severity == "error" for f in out):
@@ -713,6 +726,8 @@ def check_refs(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 )
                 continue
             out += _base_use(A, it.get("base") or {}, atlas, P)
+            if key == "rules":
+                out += _base_rule_shape(A, it, atlas, P)
             for j, t in enumerate(it.get("techniques", []) or []):
                 if t.get("id") not in A.techniques:
                     out.append(
@@ -918,7 +933,8 @@ def check_expressions(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             else k.vanishing_names
         )
         try:
-            compile_expr(r.get("where", "True"), names)
+            if r.get("where") or r.get("kind") != "base_change":
+                compile_expr(r.get("where", "True"), names)
         except ExprError as e:
             out.append(Finding("E050", str(e), ("rules", i, "where")))
         if (r.get("kind") == "exponent") != ("exponent" in r):
@@ -1275,13 +1291,11 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             explicit.append((c, ("tables", i, "cells", j), tb))
     seen: dict[tuple[Any, ...], str] = {}
     for c, P, it in explicit:
-        loc = c.localization or {}
         # an announced value may stand beside a proved one (SPEC §2.2.1); W043 compares them
         key = (
             c.pos,
             it["base"]["id"],
-            loc.get("kind"),
-            loc.get("at"),
+            loc_key(c.localization),
             c.status == "announced",
         )
         if key in seen:
@@ -1372,7 +1386,7 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
     regions = {
         r["id"]: len(A.region(r))
         for r in A.rules.values()
-        if r.get("kind") in ("exponent", "direct_sum")
+        if r.get("kind") in ("exponent", "direct_sum", "base_change")
     }
     for rid, n in regions.items():
         if not n:
@@ -1407,6 +1421,8 @@ def check_cells(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 rloc = A.localization(r)
                 if rloc and not same_localization(rloc, c.localization):
                     continue  # a localized group may vanish where the integral one does not
+                if (c.localization or {}).get("eta") and not rloc:
+                    continue  # 0 is not assumed to complete at η to 0 (SPEC §13.29)
                 if own in A.applicable_bases(
                     r["base"], r["atlas"]
                 ) and compile_expr(r["where"], k.vanishing_names)(crd):
@@ -1498,7 +1514,7 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
             out += _unnamed_bound(A, r, vals)
             continue
         rloc = A.localization(r)
-        if rloc and rloc.get("kind") != "completion":
+        if rloc and (rloc.get("kind") != "completion" or rloc.get("eta")):
             continue
         K = KINDS[A.kind(r["atlas"])]
         try:
@@ -1528,8 +1544,11 @@ def check_exponents(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 continue
             if c.term is None or not where(K.coords(c.target, c.source)):
                 continue
-            if c.localization and c.localization.get("kind") != "completion":
-                continue
+            if c.localization and (
+                c.localization.get("kind") != "completion"
+                or c.localization.get("eta")
+            ):
+                continue  # an η-completion may add η-adic summands (SPEC §13.29)
             try:
                 nf = T.normalize(c.term, A.voc)
                 primes, e = A.exponent_of(r, c.target, c.source)
@@ -1997,6 +2016,26 @@ def check_localization(A: Atlas, d: dict[str, Any]) -> list[Finding]:
                 out.append(
                     Finding("E034", f"base {bid!r} is localized already", P)
                 )
+            if isinstance(loc, dict) and loc.get("eta"):
+                if A.kind(str(it.get("atlas"))) not in MOTIVIC_KINDS:
+                    out.append(
+                        Finding(
+                            "E038",
+                            f"completion at η in the {A.kind(str(it.get('atlas')))} atlas: η is a motivic class",
+                            P,
+                        )
+                    )
+                elif coll != "rules" or it.get("kind") != "base_change":
+                    if A.eta_is_plain(bid, loc.get("at")):
+                        out.append(
+                            Finding(
+                                "W039",
+                                f"over {bid!r} the completion at {loc.get('at')} and η is the "
+                                f"{loc.get('at')}-completion (Hu–Kriz–Ormsby): write "
+                                f"{{kind: completion, at: {loc.get('at')}}}",
+                                P,
+                            )
+                        )
             eff = A.localization(it)
             ok = (
                 {eff["at"]}
@@ -2390,6 +2429,126 @@ def check_direct_sums(A: Atlas) -> list[Finding]:
                             f"{K.group_tex(t, s)} = {have['plain']} ({have['cand'].origin_id}), "
                             f"but the direct sum {r['id']!r} gives {d['plain']}",
                             P,
+                        )
+                    )
+    return out
+
+
+def _base_rule_shape(
+    A: Atlas, r: dict[str, Any], atlas: str, P: Path
+) -> list[Finding]:
+    """E095 (SPEC §13.29): `from_base` on a rule of another kind, or a base rule without one, without
+    a completion as its localization, not at sections level, or carrying a base to itself; E010 and
+    E024 for its source base as for any base."""
+    out: list[Finding] = []
+    frm = r.get("from_base")
+    if r.get("kind") != "base_change":
+        if frm is not None:
+            out.append(
+                Finding(
+                    "E095",
+                    "from_base belongs to a rule of kind base_change",
+                    P + ("from_base",),
+                )
+            )
+        return out
+    if frm is None:
+        return out + [Finding("E095", "a base rule needs from_base", P)]
+    if frm not in A.bases:
+        out.append(Finding("E010", f"unknown base {frm!r}", P + ("from_base",)))
+    elif frm not in A.atlas_bases(atlas):
+        out.append(
+            Finding(
+                "E024",
+                f"base {frm!r} is not used by atlas {atlas!r}",
+                P + ("from_base",),
+            )
+        )
+    loc = r.get("localization") or {}
+    if loc.get("kind") != "completion":
+        out.append(
+            Finding(
+                "E095",
+                "a base rule carries completed values only: localization {kind: completion, at: ℓ}",
+                P + ("localization",),
+            )
+        )
+    if (r.get("level") or "sections") != "sections":
+        out.append(
+            Finding(
+                "E095",
+                "a base rule carries groups (sections level): a homotopy sheaf over one base is not one over another",
+                P + ("level",),
+            )
+        )
+    if (r.get("base") or {}).get("id") == frm:
+        out.append(
+            Finding(
+                "E095",
+                f"base rule from {frm!r} to itself",
+                P + ("base", "id"),
+            )
+        )
+    return out
+
+
+def check_base_rules(A: Atlas) -> list[Finding]:
+    """W065 for base rules (SPEC §13.29): where a target base holds its own value at the rule's
+    localization (from an entry, table, family or rule, not carried), it agrees with the value the
+    rule reads on its source base."""
+    out: list[Finding] = []
+    rules = [
+        r
+        for r in A.rules.values()
+        if r.get("kind") == "base_change" and A.base_rule_ok(r)
+    ]
+    if not rules:
+        return out
+    try:
+        table = A.resolve(A.base_candidates())
+    except (ExprError, KeyError):
+        return out
+    for r in rules:
+        atlas = r["atlas"]
+        K = KINDS[A.kind(atlas)]
+        try:
+            where = A.rule_where(r)
+        except ExprError:
+            continue
+        loc = r.get("localization") or {}
+        targets = A.base_rule_targets(r)
+        for t, s in A.window(atlas):
+            if not where(K.coords(t, s)):
+                continue
+            key = cell_key(t, s)
+            src = A.base_rule_source(table, r, key)
+            slot = table.get((atlas, key, "sections"))
+            if src is None or not slot:
+                continue
+            for c in slot["cands"]:
+                if c.status == "open_unknown" or not same_localization(
+                    c.localization, loc
+                ):
+                    continue
+                req = list(r["base"].get("requires") or [])
+                hit = [b for b in targets if covers(c, b, req)]
+                if c is src["cand"] or not hit:
+                    continue
+                how = compare_values(
+                    A,
+                    A.plain_term(str(src["plain"])),
+                    str(src["plain"]),
+                    c.term,
+                    c.plain,
+                )
+                code = {"different": "W065", "incomparable": "W066"}.get(how)
+                if code:
+                    out.append(
+                        Finding(
+                            code,
+                            f"{r['id']}: {K.group_tex(t, s)} = {src['plain']} over {r['from_base']} "
+                            f"but {c.plain} from {c.origin_id} over {hit[0]}",
+                            ("rules", list(A.rules).index(r["id"])),
                         )
                     )
     return out

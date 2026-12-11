@@ -124,7 +124,8 @@ const sameFg = (a, b) => a[0] === b[0] && JSON.stringify([...a[1]].sort((x, y) =
  * proved for this view? */
 export function markMatches(lz, coef, p) {
   if (!lz) return false;
-  if (coef === "comp") return lz.k === "completion" && lz.at === p;
+  // a value completed at p and η is not a value of the ∧ₚ view (SPEC §13.29)
+  if (coef === "comp") return lz.k === "completion" && lz.at === p && !lz.eta;
   if (coef === "inv") return lz.k === "inversion";
   if (coef === "Q") return lz.k === "rationalization";
   return false;                                              // no data marker for ⊗ℤ_(p) (yet)

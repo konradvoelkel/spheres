@@ -437,7 +437,7 @@
       "required": [
         "kind"
       ],
-      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion), with the exponential characteristic of the base inverted (kind inversion, at `char`), or rationalized (kind rationalization, without `at`: the groups tensored with Q, SPEC §13.20). A localized value never supersedes an integral one, has a Lean statement only in the classical atlases (the cell tensored with Z_p or Q, SPEC §5.7), is compared with integral values only after localizing them, and is marked in the grid. On a map rule or an implication (SPEC §13.19) the property holds after this localization (completion or rationalization only).",
+      "description": "The values are not integral (SPEC §13.11): completed at a prime (kind completion, at the prime; the H-nilpotent completion of the 2-primary motivic Adams spectral sequence counts as completion at 2 over fields with cd_2(F[i]) finite; elsewhere it is the (2, eta)-completion), with the exponential characteristic of the base inverted (kind inversion, at `char`), or rationalized (kind rationalization, without `at`: the groups tensored with Q, SPEC §13.20). A localized value never supersedes an integral one, has a Lean statement only in the classical atlases (the cell tensored with Z_p or Q, SPEC §5.7), is compared with integral values only after localizing them, and is marked in the grid. On a map rule or an implication (SPEC §13.19) the property holds after this localization (completion or rationalization only). With `eta: true` (kind completion only, motivic atlases only, SPEC §13.29) the sphere is completed at the prime and at η: never identified with the completion at the prime alone, except where Hu–Kriz–Ormsby make them one (requirement hko_eta_2: characteristic 0 and cd₂(k[i]) finite), and only in a base rule reading such a base.",
       "oneOf": [
         {
           "required": [
@@ -464,12 +464,26 @@
             "at": {
               "const": "char"
             }
+          },
+          "not": {
+            "required": [
+              "eta"
+            ]
           }
         },
         {
           "not": {
-            "required": [
-              "at"
+            "anyOf": [
+              {
+                "required": [
+                  "at"
+                ]
+              },
+              {
+                "required": [
+                  "eta"
+                ]
+              }
             ]
           },
           "properties": {
@@ -497,6 +511,10 @@
               "const": "char"
             }
           ]
+        },
+        "eta": {
+          "const": true,
+          "description": "Completed at η as well as at the prime (kind completion only): the groups of the sphere completed at ℓ and η (SPEC §13.29). Leave it out for the ℓ-completion; there is no `eta: false`."
         },
         "note": {
           "type": "string",
@@ -1851,11 +1869,16 @@
             "vanishing",
             "isomorphism",
             "exponent",
-            "direct_sum"
+            "direct_sum",
+            "base_change"
           ]
         },
         "where": {
           "type": "string"
+        },
+        "from_base": {
+          "type": "string",
+          "description": "For kind base_change (SPEC §13.29): the base whose values the rule carries, at its `localization` (a completion), to every base of `base` (with its `requires`) at the cells of `where`, at sections level. The values arrive marked `transport`, with the rule's localization and hypotheses, status and verification the weaker of the value's and the rule's."
         },
         "between": {
           "type": "array",

@@ -19,7 +19,7 @@ from typing import Any
 import deal
 
 from . import terms as T
-from .coefficients import characteristic, localize_nf
+from .coefficients import characteristic, loc_key, localize_nf
 from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
@@ -44,6 +44,13 @@ ORIGIN_RANK = {
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
 MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
+# The requirement on a base under which the completion at ℓ and η is the ℓ-completion (SPEC §13.29;
+# Hu–Kriz–Ormsby 2011, Theorem 1: characteristic 0 and cd₂(k[i]) < ∞ for ℓ = 2; characteristic 0,
+# cd_ℓ(k) < ∞ and -1 a sum of squares for ℓ odd). The model uses it in one place only: a base rule
+# at the (ℓ,η)-complete level reads the ℓ-complete values of its source base as (ℓ,η)-complete ones
+# where that base meets it. Elsewhere the two localizations are never identified.
+HKO_REQUIREMENT = {2: "hko_eta_2"}
+HKO_REQUIREMENT_ODD = "hko_eta_odd"
 # transport goes along chains of at most this many maps (a guard: the passes stop when nothing new comes)
 MAX_PASSES = 16
 
@@ -51,9 +58,12 @@ TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
 
 def localization_label(loc: dict[str, Any] | None) -> str | None:
-    """'2-complete', 'rational', 'characteristic inverted', or None for an integral value."""
+    """'2-complete', '(2,η)-complete', 'rational', 'characteristic inverted', or None for an
+    integral value."""
     if not loc:
         return None
+    if loc.get("kind") == "completion" and loc.get("eta"):
+        return f"({loc.get('at')},η)-complete"
     if loc.get("kind") == "completion":
         return f"{loc.get('at')}-complete"
     if loc.get("kind") == "rationalization":
@@ -64,10 +74,17 @@ def localization_label(loc: dict[str, Any] | None) -> str | None:
 def same_localization(
     a: dict[str, Any] | None, b: dict[str, Any] | None
 ) -> bool:
-    """Equal kind and place (the note does not count)."""
-    if not a or not b:
-        return not a and not b
-    return (a.get("kind"), a.get("at")) == (b.get("kind"), b.get("at"))
+    """Equal kind and place, and η completed in both or in neither (SPEC §13.29; the note does
+    not count): a (2,η)-complete value is never silently a 2-complete one."""
+    return loc_key(a) == loc_key(b)
+
+
+def loc_rank(loc: dict[str, Any] | None) -> int:
+    """0 integral, 1 localized, 2 completed at ℓ and η (SPEC §13.29: it says less than the
+    ℓ-completion, so it ranks below it)."""
+    if not loc:
+        return 0
+    return 2 if loc.get("eta") else 1
 
 
 def fill_template(text: str, env: dict[str, int]) -> str:
@@ -145,12 +162,17 @@ def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
 
 
 def _unique(cands: list[Candidate]) -> list[Candidate]:
-    """One candidate per cell position, set of bases and localization (the first one): a value
-    carried after completion never hides an integral one carried along another map."""
+    """One candidate per cell position, set of bases, localization and hypotheses (the first one):
+    a value carried after completion never hides an integral one carried along another map, nor a
+    value a base rule carries under one hypothesis one it carries under another (SPEC §13.29)."""
     seen, out = set(), []
     for c in cands:
-        loc = c.localization or {}
-        k = (c.pos, tuple(c.bases), loc.get("kind"), loc.get("at"))
+        k = (
+            c.pos,
+            tuple(c.bases),
+            loc_key(c.localization),
+            tuple(sorted(c.hypotheses)),
+        )
         if k not in seen:
             seen.add(k)
             out.append(c)
@@ -279,7 +301,7 @@ def _rank(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
     conjectured...) value before an announced one of the same origin (SPEC §2.2.1), then the most
     specific base first."""
     return (
-        1 if c.localization else 0,
+        loc_rank(c.localization),
         2 if _valueless(c) else 1 if _partial(c) else 0,
         ORIGIN_RANK[c.origin],
         1 if c.status == "announced" else 0,
@@ -392,6 +414,14 @@ class Atlas:
                 continue
             out[bid] = anc.index(own)
         return out
+
+    def eta_is_plain(self, bid: str, ell: Any) -> bool:
+        """Whether over the base `bid` the completion at ℓ and η is the ℓ-completion (Hu–Kriz–Ormsby,
+        through the requirement HKO_REQUIREMENT; SPEC §13.29)."""
+        if not isinstance(ell, int):
+            return False
+        req = HKO_REQUIREMENT.get(ell, HKO_REQUIREMENT_ODD)
+        return req in self.requirements and self.satisfies(bid, [req])
 
     def localization(self, item: dict[str, Any]) -> dict[str, Any] | None:
         """The item's own localization, else its base's (SPEC §13.11); None if integral."""
@@ -734,10 +764,18 @@ class Atlas:
         rec(0, {})
         return out
 
-    def region(self, r: dict[str, Any]) -> list[tuple[Idx, Idx]]:
-        """The window cells where a vanishing or exponent rule's `where` holds."""
+    def rule_where(self, r: dict[str, Any]) -> Any:
+        """A rule's `where` as a function of the cell's coordinates; a base rule without one holds
+        at every cell (SPEC §13.29)."""
         kind = KINDS[self.kind(r["atlas"])]
-        where = compile_expr(r["where"], kind.vanishing_names)
+        if r.get("kind") == "base_change" and not r.get("where"):
+            return lambda c: True
+        return compile_expr(r["where"], kind.vanishing_names)
+
+    def region(self, r: dict[str, Any]) -> list[tuple[Idx, Idx]]:
+        """The window cells where a rule's `where` holds."""
+        kind = KINDS[self.kind(r["atlas"])]
+        where = self.rule_where(r)
         return [
             (t, s)
             for t, s in self.window(r["atlas"])
@@ -900,7 +938,7 @@ class Atlas:
             cs = slot["cands"]
             cs.sort(
                 key=lambda c: (
-                    1 if c.localization else 0,
+                    loc_rank(c.localization),
                     1 if _valueless(c) else 0,
                     ORIGIN_RANK[c.origin],
                     1 if c.status == "announced" else 0,
@@ -1141,7 +1179,8 @@ class Atlas:
         then, until nothing new comes, values transported along proved, unqualified isomorphisms
         (along an isomorphism after localization, localized first, SPEC §13.19; along one of
         homotopy sheaves, sheaf values too) and values completed along proved, unqualified
-        ℓ-completions (forward only). Each pass reads the values of the passes before it, so a
+        ℓ-completions (forward only), and values carried from one base to another by base rules
+        (SPEC §13.29). Each pass reads the values of the passes before it, so a
         value goes along a chain of maps (motivic → classical → stable); it fills only a slot that
         holds no value, never one it already passed through, and at most MAX_PASSES maps far."""
         cands = self.base_candidates()
@@ -1159,6 +1198,7 @@ class Atlas:
                 c
                 for c in _unique(self._isomorphisms(table, edges))
                 + _unique(self._completions(table, edges))
+                + _unique(self._base_changes(table))
                 if _carried(c) not in seen
             ]
             if not new:
@@ -1227,6 +1267,152 @@ class Atlas:
                         )
                     )
         return extra
+
+    # ---- base rules (SPEC §13.29) ---------------------------------------------------------
+    def base_rule_ok(self, r: dict[str, Any]) -> bool:
+        """A base rule the model can apply: a completion, sections level, a source base of its atlas
+        other than its target base (E095, E024 otherwise)."""
+        return (
+            (r.get("localization") or {}).get("kind") == "completion"
+            and (r.get("level") or "sections") == "sections"
+            and r.get("from_base") in self.atlas_bases(r["atlas"])
+            and r["base"].get("id") != r.get("from_base")
+        )
+
+    def base_rule_targets(self, r: dict[str, Any]) -> list[str]:
+        """The bases a base rule carries values to: those of its `base` (with its `requires`), but
+        not the base it reads from."""
+        app = self.applicable_bases(r["base"], r["atlas"])
+        return [b for b in sorted(app) if b != r.get("from_base")]
+
+    def base_rule_source(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        r: dict[str, Any],
+        key: tuple[Any, ...],
+    ) -> dict[str, Any] | None:
+        """The value a base rule reads on its source base at a cell, brought to the rule's
+        localization (`group_value`'s dict), or None. The best value (`ranked`) that can be brought
+        there: one at the rule's localization; an integral concrete value, completed (`localize_nf`;
+        never to an (ℓ,η)-completion); and, for a rule at the (ℓ,η)-complete level on a source base
+        where that is the ℓ-completion (`eta_is_plain`, Hu–Kriz–Ormsby), an ℓ-complete value or an
+        integral one completed at ℓ. Groups only: a sections value, or a sheaf value whose evaluation
+        on the source base is concrete. Open values are not read."""
+        atlas, frm, loc = r["atlas"], r["from_base"], r["localization"]
+        plain_loc = None
+        if loc.get("eta") and self.eta_is_plain(frm, loc.get("at")):
+            plain_loc = {"kind": "completion", "at": loc["at"]}
+        levels = ["sections"]
+        if self.kind(atlas) in MOTIVIC_KINDS:
+            levels.append("sheaf")
+        for level in levels:
+            slot = table.get((atlas, key, level))
+            if not slot:
+                continue
+            for i in ranked(slot["cands"], frm):
+                c = slot["cands"][i]
+                if c.status == "open_unknown" or _valueless(c) or _partial(c):
+                    continue
+                if level == "sheaf" or (
+                    c.sheaf and self.kind(atlas) in MOTIVIC_KINDS
+                ):
+                    sv = self.sections_value(c, frm)
+                    if not sv or sv["origin"] == "formal":
+                        continue
+                    gv = {
+                        "cand": c,
+                        "latex": sv["latex"],
+                        "plain": sv["plain"],
+                        "verification": sv["verification"],
+                    }
+                else:
+                    gv = {
+                        "cand": c,
+                        "latex": c.latex,
+                        "plain": c.plain,
+                        "verification": c.verification,
+                    }
+                lv = self.localized_value(gv, loc)
+                if lv is None and plain_loc is not None:
+                    lv = self.localized_value(gv, plain_loc)
+                if lv is not None:
+                    return lv
+        return None
+
+    def _holds_there(
+        self,
+        table: dict[tuple[Any, ...], dict[str, Any]],
+        atlas: str,
+        key: tuple[Any, ...],
+        base: str,
+        loc: dict[str, Any],
+        requires: list[str],
+    ) -> bool:
+        """Whether a value at the localization `loc` already holds on `base` at the cell (sections
+        level) under at most the hypotheses `requires`: a base rule does not add a second one (W065
+        compares them, `check_base_rules`)."""
+        slot = table.get((atlas, key, "sections"))
+        if not slot:
+            return False
+        return any(
+            covers(c, base, requires) and same_localization(c.localization, loc)
+            for c in slot["cands"]
+        )
+
+    def _base_changes(
+        self, table: dict[tuple[Any, ...], dict[str, Any]]
+    ) -> list[Candidate]:
+        """One pass of the base rules (SPEC §13.29): at each cell of its region, the value its source
+        base holds (`base_rule_source`) goes to every target base that holds no value at the rule's
+        localization yet, at sections level: origin `transport`, the rule as `via`, status and
+        verification the weaker of the value's and the rule's, the rule's localization, and the
+        rule's `requires` as hypotheses."""
+        out: list[Candidate] = []
+        for r in self.rules.values():
+            if r.get("kind") != "base_change" or not self.base_rule_ok(r):
+                continue
+            atlas = r["atlas"]
+            kind = KINDS[self.kind(atlas)]
+            where = self.rule_where(r)
+            targets = self.base_rule_targets(r)
+            loc = dict(r["localization"])
+            prop = {
+                "by": r["id"],
+                "status": r["status"],
+                "verification": r["verification"]["level"],
+                "localization": loc,
+            }
+            for t, s in self.window(atlas):
+                if not where(kind.coords(t, s)):
+                    continue
+                key = cell_key(t, s)
+                gv = self.base_rule_source(table, r, key)
+                if gv is None:
+                    continue
+                req = list(r["base"].get("requires") or [])
+                bs = [
+                    b
+                    for b in targets
+                    if not self._holds_there(table, atlas, key, b, loc, req)
+                    and not covers(gv["cand"], b, req)
+                    and (atlas, key, b) not in _passed(gv["cand"])
+                ]
+                if not bs:
+                    continue
+                c = self._transport(
+                    gv,
+                    atlas,
+                    t,
+                    s,
+                    bs,
+                    r["id"],
+                    prop,
+                    r["from_base"],
+                    "carried to another base",
+                )
+                c.hypotheses = list(r["base"].get("requires") or [])
+                out.append(c)
+        return out
 
     # ---- direct sums (SPEC §2.4.2) ------------------------------------------------------
     def summand_cells(
@@ -1470,7 +1656,8 @@ class Atlas:
             bases=bases,
             specificity={b: 0 for b in bases},
             techniques=list(c.techniques),
-            hypotheses=[],
+            # a value a base rule carried keeps the hypotheses of the rule's target base (SPEC §13.29)
+            hypotheses=list(c.hypotheses) if c.origin == "transport" else [],
             note=f"{how} from {root} along {', then '.join(chain)}",
             term=self.plain_term(str(gv["plain"])),
             # along an isomorphism after completion the value arrives completed (SPEC §13.19)
@@ -1481,10 +1668,27 @@ class Atlas:
         )
 
 
+def covers(c: Candidate, base: str, requires: Iterable[str]) -> bool:
+    """Whether the candidate holds on `base` wherever a value under the hypotheses `requires` does:
+    on a base more special than its own (whose `requires` that base meets), or on its own base
+    under no hypothesis beyond `requires` (SPEC §13.29: a value over algebraically closed fields of
+    characteristic 0 says nothing about those of characteristic p)."""
+    if base not in c.bases:
+        return False
+    if c.specificity.get(base, 0) > 0:
+        return True
+    return set(c.hypotheses) <= set(requires)
+
+
 def _carried(c: Candidate) -> tuple[Any, ...]:
-    """What makes a derived candidate new: its slot, bases, localization and value."""
-    loc = c.localization or {}
-    return (c.pos, tuple(c.bases), loc.get("kind"), loc.get("at"), c.plain)
+    """What makes a derived candidate new: its slot, bases, localization, hypotheses and value."""
+    return (
+        c.pos,
+        tuple(c.bases),
+        loc_key(c.localization),
+        tuple(sorted(c.hypotheses)),
+        c.plain,
+    )
 
 
 def _passed(c: Candidate) -> set[tuple[Any, ...]]:

@@ -13,7 +13,7 @@ const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]
 const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
 const STATUS_LABEL = { proved: "proved in the literature", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
 const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_sum: "direct-sum rule", rule_vanishing: "vanishing rule",
-  transport: "carried over from another atlas" };
+  transport: "carried over from another atlas or base" };
 // The coefficients view (SPEC §13.15): a computed group as text (screen readers), plain escaping.
 const groupText = (g) => groupHtml(g).replace(/<sub>([^<]*)<\/sub>/g, "_$1").replace(/<sup>([^<]*)<\/sup>/g, "^$1");
 const esc = (x) => String(x).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
@@ -442,7 +442,7 @@ function initGrid(D, P) {
       g.append(lm);
     }
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`);
+    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas or base" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`);
     if (c === sel) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
     return btn;
