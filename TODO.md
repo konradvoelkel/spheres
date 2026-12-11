@@ -123,9 +123,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   (`MilnorUnramified.lean`), among them the smooth dominant morphisms of integral smooth schemes over a field.
   For schemes with several components they are a presheaf on the smooth $k$-schemes with flat morphisms
   (`MilnorSections.lean`; Morel's Proposition 1.8 without the sheaf property).
-  Next, in this order: that this presheaf is a Nisnevich sheaf (the Nisnevich topology on `SmFlat`; the points
-  of an étale neighbourhood over a generic point, and of a fibre product over two points; index one along an
-  étale morphism; the descent of unramified classes is proved); restriction along closed
+  Over a Nisnevich covering of schemes with regular local rings the sections are separated and glue
+  (`MilnorNisnevich.lean`).
+  Next, in this order: the Nisnevich topology on `SmFlat` and the sheaf condition in its terms (from the
+  statement about coverings); restriction along closed
   immersions by the specializations (Morel's Lemma 1.12, axiom (A4)); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
   by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved

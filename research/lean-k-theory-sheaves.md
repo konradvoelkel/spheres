@@ -1,8 +1,8 @@
 # The K-theory sheaves in Lean: which definition
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built (the presheaf on smooth schemes with flat morphisms, not yet its sheaf property), the
-> definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
+> its second step are built (the presheaf on smooth schemes with flat morphisms and its sheaf condition for
+> Nisnevich coverings, not yet as a sheaf on a site), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
 > the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -292,13 +292,22 @@ be stated as a theorem. Agreed order:
       flat $k$-morphisms (`unramifiedMilnorPresheaf`, on `SmFlat`), which contain the smooth morphisms of
       Morel's Proposition 1.8; the symbols map to it naturally (`milnorSymbolsToUnramified`). On an integral
       scheme the sections are the groups of layer 1 (`unramifiedMilnorSectionsEquiv`).
-      Open: that this presheaf is a Nisnevich sheaf (the second half of Proposition 1.8). The algebra of it is
-      proved (`mem_milnorUnramified_of_degreeMap_algebraMap_mem`: unramified classes descend along an extension
-      of index one with the same residue field, Morel's (A1), second half). Missing, as I see it (mine, not
-      from a source): the Nisnevich topology on `SmFlat`; that the points over a generic point in an étale
-      neighbourhood are generic points; the point of a fibre product over two points, one of them with trivial
-      residue field extension, which makes the gluing well defined; and that an étale morphism gives an
-      extension of index one at a point with a discrete valuation ring.
+      The sheaf condition for Nisnevich coverings (built, 2026-12-11, `lean/AtlasOfSpheres/MilnorNisnevich.lean`,
+      no `sorry`, standard axioms; the second half of Proposition 1.8, as a statement about coverings): for a
+      Nisnevich covering $U_i\to X$ of schemes with regular local rings, a section over $X$ is determined by
+      its restrictions (`unramifiedMilnorSections_ext_of_isNisnevichCovering`), and sections over the $U_i$
+      that agree on the $U_i\times_X U_j$ come from one over $X$
+      (`exists_unramifiedMilnorSections_of_isNisnevichCovering`). The argument (mine in this form; Morel's
+      proof of 1.8 was not read line by line): the class at a generic point is read off at a point over it
+      with the same residue field; a fibre product has a point over two given points, with the residue field
+      of the second if the first has that of the base (TauCeti), so the glued family restricts to the given
+      sections; along an étale morphism the maximal ideal generates the maximal ideal (TauCeti), so points
+      over generic points are generic, points over a discrete valuation ring have one with index one, and the
+      glued family is unramified by the descent along an extension of index one with the same residue field
+      (`mem_milnorUnramified_of_etale`, Morel's (A1), second half).
+      Open: the Nisnevich topology on `SmFlat` and the sheaf condition in its terms (the covering sieves of
+      a topology restricted from all schemes need not contain a covering family with flat members by
+      definition; to check).
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The

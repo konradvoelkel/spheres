@@ -863,8 +863,19 @@ symbols (`symbolToSections`). Flat morphisms to a scheme with regular local ring
 `k`-schemes with the flat `k`-morphisms, with the map `milnorSymbolsToUnramified` from the symbols: the presheaf of
 Morel's Proposition 1.8. Proved for its sheaf property: unramified classes descend along an extension of valuations
 of index one whose map on the Milnor K-theory of the residue fields is injective
-(`mem_milnorUnramified_of_degreeMap_algebraMap_mem`). Not formalized: that the presheaf is a Nisnevich sheaf; the
-restriction along closed immersions, hence `KM`.
+(`mem_milnorUnramified_of_degreeMap_algebraMap_mem`). Not formalized: the restriction along closed immersions,
+hence `KM`.
+
+The seventeenth part (2026-12-11, `MilnorNisnevich.lean`): the sheaf condition of the unramified sections for
+Nisnevich coverings (TauCeti's `IsNisnevichCovering`) of schemes with regular local rings. A point with a discrete
+valuation ring has exactly one proper generization (`IsDVRPoint.exists_generization`,
+`IsDVRPoint.generization_unique`). Along an étale morphism a point over a generic point with a field as local ring
+is a generic point (`coheight_eq_zero_of_etale`), a point over a point with a discrete valuation ring has one
+(`isDVRPoint_of_etale`), and at a point with the residue field of its image a class whose pullback is unramified is
+unramified (`mem_milnorUnramified_of_etale`). For a Nisnevich covering, sections are determined by their
+restrictions (`unramifiedMilnorSections_ext_of_isNisnevichCovering`), and sections on the members that agree on the
+fibre products come from a section of the base (`exists_unramifiedMilnorSections_of_isNisnevichCovering`). Not
+formalized: the Nisnevich topology on `SmFlat` and the sheaf condition in its terms.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

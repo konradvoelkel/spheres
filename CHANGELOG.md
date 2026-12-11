@@ -24,7 +24,11 @@
   (families of classes over the generic points of the components), their restriction along flat morphisms to a
   scheme with regular local rings, hence the presheaf of Morel's Proposition 1.8 on the smooth $k$-schemes with
   flat morphisms, with the natural map from the symbols; on an integral scheme the groups of the first layer.
-  Not proved: that it is a Nisnevich sheaf.
+- Its sheaf condition for Nisnevich coverings, `MilnorNisnevich.lean`: for a Nisnevich covering of schemes with
+  regular local rings a section is determined by its restrictions, and sections on the members that agree on
+  the fibre products glue (the second half of Morel's Proposition 1.8, as a statement about coverings; not yet
+  as a sheaf on a site). With it: along an étale morphism, at a point with the residue field of its image, a
+  class whose pullback is unramified is unramified.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols
