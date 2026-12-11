@@ -834,8 +834,9 @@ schemes with several components; the restriction along closed immersions by the 
 Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
 an isomorphism on local rings.
 
-The fifteenth part (2026-12-11, `MilnorPointwise.lean`): Milnor symbols up to pointwise vanishing, a candidate for
-`KM` (not decided; `research/lean-k-theory-sheaves.md` §3.1 (M4)). `milnorVanishing X n` is the subgroup of
+The fifteenth part (2026-12-11, `MilnorPointwise.lean`): Milnor symbols up to pointwise vanishing, its own object
+and not the definition of `KM`, which stays Morel's sheaf (Konrad, 2026-12-11; `research/lean-k-theory-sheaves.md`
+§3.1 (M4)). `milnorVanishing X n` is the subgroup of
 `K^M_n(Γ(X, 𝒪_X))` of the classes that are zero in `K^M_n` of the residue field of every point;
 `milnorPointwisePresheaf n` is the quotient, a presheaf on all schemes and all morphisms because evaluation at a
 point is natural (`degreeMap_appTop_mem_milnorVanishing`); `KMPointwise k n` is its Nisnevich sheafification on

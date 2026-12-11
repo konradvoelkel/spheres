@@ -1,8 +1,8 @@
 # The K-theory sheaves in Lean: which definition
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built, the definitions are not. Waiting for Konrad: whether `KM` should be the sheaf (M4)
-> of §3.1, found the same day, which is a sheaf on all smooth schemes already.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
+> its second step are built, the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
+> the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
@@ -127,7 +127,8 @@ $K^M_n(k(X))$ with zero residue at every point of codimension 1. Read in the lib
   about local schemes of dimension 2 (Theorem 2.30 for $\mathbf{K}^{MW}$). So the definition has a proof
   obligation of many sessions, and it does not cover the base $\mathbb{Z}_{(r)}$.
 
-**(M4) Symbols up to pointwise vanishing** (my suggestion, 2026-12-11; found in no source, not decided).
+**(M4) Symbols up to pointwise vanishing** (my suggestion, 2026-12-11; found in no source. Konrad, the same
+day: not the definition of `KM`, which stays Morel's sheaf; (M4) remains its own object `KMPointwise`).
 $\mathbf{K}^M_n$ := the Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U,\mathcal{O}))/N(U)$, where $N(U)$ is the group
 of the classes with image zero in $K^M_n(\kappa(x))$ for every point $x$ of $U$. Equivalently the image of the
 sheaf of symbols (M1) in the product of the Milnor K-groups of all residue fields.
@@ -304,11 +305,9 @@ construction.
 
 Still open after this order:
 
-- **Whether `KM` is defined by (M4)** (§3.1; `KMPointwise`, built). It would make `KM` a definition now, with the
-  comparison to the unramified classes as the theorem to state and prove later: step 1 of its argument is within
-  reach in Lean (TauCeti has the specialization), step 2 is Kerz's theorem. Layers 3 and 4 of step 2 above
-  (closed immersions, axiom (A4)) would then not be needed for the definition. Konrad's decision of 2026-12-11
-  names Morel's sheaf, so this needs his word.
+- Decided, not open: `KM` is not defined by (M4) (Konrad, 2026-12-11: stay with Morel). `KMPointwise` stays as
+  a third object beside `KMSymbols` and the unramified groups; its comparison with Morel's sheaf (§3.1 (M4),
+  steps 1 and 2) can be stated once `KM` is a sheaf.
 
 - `KMW`, `GW`, `WittSheaf` in characteristic 2 and over small finite fields: Gille–Scully–Zhong §6 and Morel
   §§2.1–2.3 to read; possibly one question to an expert.

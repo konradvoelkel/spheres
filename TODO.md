@@ -114,9 +114,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
-  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). Waiting for Konrad: whether `KM` is defined by
-  `KMPointwise` (`MilnorPointwise.lean`, the note's (M4)), which is a sheaf on all smooth schemes now. In either
-  case to prove: on a regular local ring a class of $K^M_n(A)$ that is zero in the fraction field is zero in
+  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). `KM` stays Morel's sheaf; `KMPointwise`
+  (`MilnorPointwise.lean`, the note's (M4)) is its own object. Beside the order, to prove for the comparison:
+  on a regular local ring a class of $K^M_n(A)$ that is zero in the fraction field is zero in
   every residue field (induction on the dimension; the step at one discrete valuation is proved,
   `map_residue_comp_eq_zero`), and `KMPointwise` in degrees 0 and 1 ($\mathbb{Z}$, and $\mathbb{G}_m$ on reduced schemes). The unramified Milnor K-groups of an integral
   scheme exist with their restriction along dominant morphisms that keep codimension at most one

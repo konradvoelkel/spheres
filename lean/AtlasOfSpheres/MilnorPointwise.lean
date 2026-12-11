@@ -9,7 +9,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A third sheaf of Milnor K-theory, between the sheaf of symbols `KMSymbols` (`MilnorSymbols.lean`)
 and the unramified classes (`MilnorUnramified.lean`). It is not the placeholder `KM` of
-`Core.lean`, which stays an axiom: whether `KM` is to be defined by it is not decided.
+`Core.lean` and not its definition: `KM` is to be Morel's unramified sheaf.
 
 **The presheaf.** `milnorVanishing X n` is the subgroup of `K^M_n(Γ(X, 𝒪_X))` of the classes whose
 image in `K^M_n` of the residue field of every point of `X` is zero, and
@@ -36,7 +36,7 @@ fields have characteristic `2` (`ofUnit_mul_self_mem_milnorVanishing`), so the c
 specialization (`map_residue_comp_eq_milnorSpecialization_comp`), so a class that is zero in
 `K^M_*(F)` is zero in `K^M_*(κ(v))` (`map_residue_comp_eq_zero`).
 
-Not formalized, and the reason to consider this sheaf: on a regular local ring `A` with fraction
+Not formalized, and the reason to keep this sheaf: on a regular local ring `A` with fraction
 field `F`, a class of `K^M_n(A)` that is zero in `K^M_n(F)` is zero in `K^M_n` of every residue
 field (by induction on the dimension, with the step above at a regular parameter), so the quotient
 is the image of `K^M_n(A)` in `K^M_n(F)`; and for `A` containing a field that image is the group of

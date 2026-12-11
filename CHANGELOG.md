@@ -20,11 +20,11 @@
   or a discrete valuation ring (open immersions and smooth morphisms of smooth schemes over a field, proved),
   functorial and natural for the symbols. No restriction along closed immersions yet, so `KM` is still a
   placeholder.
-- A candidate for `KM` that is a sheaf on all smooth schemes: `MilnorPointwise.lean`, `KMPointwise k n`, the
+- A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols
-  and a map to the unramified classes. Not proved: that its stalks are the unramified classes. Not decided:
-  whether `KM` is defined by it.
+  and a map to the unramified classes. Not proved: that its stalks are the unramified classes. Decided
+  (Konrad): `KM` is not defined by it and stays Morel's sheaf.
 
 ## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
 
