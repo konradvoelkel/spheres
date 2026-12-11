@@ -4175,7 +4175,7 @@ images, from the literature cache.
 
 ## Log, 2026-12-11 (Claude, three sources read together: Bachmann–Burklund–Xu, the Asok–Bachmann–Hopkins survey, Balderrama–Pstrągowski)
 
-Read on an expert's pointer of 2026-12-10 (the pointer is not a source; only what the papers state enters). Read by
+Only what the papers state enters. Read by
 claude-opus-5-5 from the literature cache, page images at 110 dpi where marked. arXiv's records were checked on
 2026-12-11: each paper has only a v1. All three are about $\mathbb{C}$ or about fields with all $\ell$-power roots of
 unity; values completed at $\ell$ and $\eta$ are not atlas values except where the completion is the $\ell$-completion.

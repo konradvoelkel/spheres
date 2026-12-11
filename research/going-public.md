@@ -201,7 +201,7 @@ To switch right after the flip (the bubatzblick set of 2026-10-13, PLAYBOOK §7,
 ### 2.7 Zenodo and `CITATION.cff`
 
 - `CITATION.cff` is valid in form (cff 1.2.0, type `dataset`, ORCID, affiliation, `repository-code`, both licences)
-  and at `version: 0.3.0`, `date-released: 2026-12-10`. Missing: the DOI (`doi:` or `identifiers:`), to add after
+  and at `version: 0.4.0`, `date-released: 2026-12-11`. Missing: the DOI (`doi:` or `identifiers:`), to add after
   the first Zenodo release, the concept DOI (all versions) rather than the version DOI.
 - Zenodo's GitHub integration archives **GitHub releases**, not bare tags, and only of repositories switched on in
   Zenodo before the release is published. So: flip to public, switch the repository on in Zenodo, then publish

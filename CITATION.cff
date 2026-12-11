@@ -4,8 +4,8 @@ message: >-
   use: every entry names them, with theorem and page.
 type: dataset
 title: "Atlas of Spheres"
-version: "0.3.0"
-date-released: "2026-12-10"
+version: "0.4.0"
+date-released: "2026-12-11"
 abstract: >-
   A curated, citeable family of atlases of homotopy groups of spheres, one per homotopy theory (motivic,
   classical, C2-equivariant, étale and η-periodic; unstable and stable), joined by the maps between them.

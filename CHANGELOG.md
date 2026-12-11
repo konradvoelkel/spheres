@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-11 — v0.4.0: the stems of algebraically closed fields, and motivic homotopy defined in Lean
+
+- Release `v0.4.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,
+  `pyproject.toml` and `lean/lakefile.toml` say 0.4.0; `/news/` announces the two main changes since v0.3.0, both
+  below: the completion at η and the base rules that carry the 2-complete values from ℂ to algebraically closed fields
+  (1081 cells over algebraically closed fields of characteristic 0 gain a value), and the motivic homotopy sheaves
+  `π_{a,b}`, the motivic sphere spectrum with its stems `π_{s,w}`, and the $C_2$-equivariant stable stems as
+  definitions in Lean instead of placeholders, with $\pi_n(S^n)\cong\mathbb{Z}$ proved for every $n\geq1$.
+
 ## 2026-12-11 — Lean: motivic spectra and `SH(S)`; `StablePi` is `π_{s,w}` of the sphere spectrum
 
 - `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, hand-written, no `sorry`, standard axioms
@@ -60,8 +69,7 @@ Konrad's decision of the same day ("we need an η-completion level. The base rul
 
 ## 2026-12-11 — Three sources read together: Bachmann–Burklund–Xu, the Asok–Bachmann–Hopkins survey, Balderrama–Pstrągowski
 
-On an expert's pointer (2026-12-10); only what the papers state at a locator entered (docs/VERIFICATION.md, log of
-2026-12-11).
+Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 2026-12-11).
 
 - Bachmann–Burklund–Xu (arXiv 2503.12060v1), Theorem 8.3: over an algebraically closed field of characteristic
   $\neq\ell$ the stems completed at $\ell$ and $\eta$ are those of $\mathbb{C}$; over a field with all $\ell$-power
