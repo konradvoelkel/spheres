@@ -19,6 +19,7 @@ import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicStable
+import AtlasOfSpheres.MotivicStabilization
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -146,6 +147,17 @@ the sphere in `SH(S)`, defined there as the localization of the spectra at the
 noncomputable def StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
   motivicStablePi (AlgebraicGeometry.Spec (CommRingCat.of k)) s w
 
+/-- **The stabilization** `π_{a,b}(S^{p,q})(k) → π_{a-p,b-q}(𝟙)(k)` on the sections over `Spec k`,
+the atlas map `stab_motivic`, for `a ≥ b + 2` (the abelian level) and `q ≤ p`: `motivicStabilization`
+(`AtlasOfSpheres/MotivicStabilization.lean`) suspends by `S¹` and by `𝔾ₘ` to a sphere `S^{2M,M}` and
+includes its term into the colimit `StablePi`. A real definition since 2026-12-11; that file says
+what is not formalized (independence of the term and of the order of the suspensions). -/
+noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : ℤ) (_hq : q ≤ p)
+    (_hb : b + 2 ≤ a) (hs : (a : ℤ) - p = s) (hw : (b : ℤ) - q = w) :
+    (UnstablePi k (MotSphere k p q) a b).sections →+ (StablePi k s w).sections :=
+  motivicStabilizationSections (AlgebraicGeometry.Spec (CommRingCat.of k)) (p - q) q (a - b - 1) b
+    s w (by omega) hw
+
 /-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
 `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
 axiom EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k
@@ -201,7 +213,11 @@ axiom EtalePi.group (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i)
 
 noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := EtalePi.group ℓ n i
 
-/-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. -/
+/-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. Still used
+for the realizations (`complex_unstable`, `real_unstable`, `complex_stable`,
+`c2_stable_realization`), the fixed points of the stable `C₂` stems (`fixed_points_c2_stable`) and
+the `ℓ`-adic completion (`completion`); the stabilizations (`stabClassical`, `c2Stab`,
+`motivicStab`) and the unstable fixed points (`c2FixedPoints`) are real definitions. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
 /-! ## Groups that values denote -/

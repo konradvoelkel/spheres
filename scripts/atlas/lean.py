@@ -24,8 +24,10 @@ with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, whic
 stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the colimit under the ρ-suspension), the others
 their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
 `fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`, `stab_c2` the real stabilization `c2Stab`
-(`EquivariantStable.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
-surjective; the other maps are the placeholder `AtlasMap`.
+(`EquivariantStable.lean`), `stab_motivic` the real stabilization `motivicStab` (`MotivicStabilization.lean`, out of
+the abelian level); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
+surjective; the other maps (the realizations, the fixed points of the stable C₂ stems, the ℓ-adic completion) are the
+placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -1704,7 +1706,8 @@ def decl(b: Block) -> str:
 
 def map_term(map_id: str, a: str, b: str) -> str:
     """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`: a real definition
-    where `AtlasOfSpheres/TauCeti.lean` has one (`stabClassical`), else the placeholder
+    where there is one (`stabClassical` of `AtlasOfSpheres/TauCeti.lean`; `motivicStab` of
+    `AtlasOfSpheres/Core.lean` out of the abelian level of a motivic sphere), else the placeholder
     `AtlasMap`."""
     if map_id == "stab_classical":
         src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
@@ -1714,6 +1717,20 @@ def map_term(map_id: str, a: str, b: str) -> str:
                 f"stab_classical between unexpected cells: {a!r} → {b!r}"
             )
         return f"stabClassical {src[1]} {src[2]} ({dst[1].strip('()')})"
+    if map_id == "stab_motivic":
+        # the real stabilization (MotivicStabilization.lean) of the sheaves of abelian groups, into
+        # `StablePi k s w` with s = a - p, w = b - q; its four hypotheses follow from the statement's.
+        # The group level (a = b + 1) has no map into the abelian sheaf yet.
+        src = re.fullmatch(
+            r"\(UnstablePi (\S+) \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+            a,
+        )
+        dst = re.fullmatch(r"\(StablePi \S+ (.+)\)\.sections", b)
+        if src is not None and dst is not None:
+            return (
+                f"motivicStab {' '.join(src.groups())} {dst[1]}"
+                " (by omega) (by omega) (by omega) (by omega)"
+            )
     return f'AtlasMap "{map_id}" ({a}) ({b})'
 
 

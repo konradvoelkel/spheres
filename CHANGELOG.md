@@ -9,6 +9,19 @@
   `π_{a,b}`, the motivic sphere spectrum with its stems `π_{s,w}`, and the $C_2$-equivariant stable stems as
   definitions in Lean instead of placeholders, with $\pi_n(S^n)\cong\mathbb{Z}$ proved for every $n\geq1$.
 
+## 2026-12-11 — Lean: the motivic stabilization `stab_motivic` is a real map
+
+- `MotivicStabilization.lean` (hand-written, no `sorry`, standard axioms): the simplicial suspension
+  `π_{a,b}(E) ⟶ π_{a+1,b}(S¹ ∧ E)` and the `𝔾ₘ`-suspension `π_{a,b}(E) ⟶ π_{a+1,b+1}(E ∧ 𝔾ₘ)` on the presheaves of
+  groups, each the map of an extension to the fibrant replacement followed by a proved isomorphism; the
+  `ℙ¹`-suspension map behind `StablePi` is the first followed by the second
+  (`MotSpaceFtOn.motivicSuspension_sphereStructureMap`).
+- `motivicStab k p q a b s w : π_{a,b}(S^{p,q})(k) →+ π_{a-p,b-q}(𝟙)(k)` (`Core.lean`, for `a ≥ b + 2`): suspend to
+  a sphere `S^{2M,M}`, include into the colimit. The generator states `stab_motivic` rules with it, so
+  `abh_p1_freudenthal_edge` (Asok–Bachmann–Hopkins) mentions no placeholder; it is not proved.
+- `AtlasMap` remains for the realizations, the fixed points of the stable `C₂` stems and the `ℓ`-adic completion
+  (SPEC §5.1, the eleventh part; TODO). Not formalized: that the stabilization does not depend on `M`.
+
 ## 2026-12-11 — Lean: motivic spectra and `SH(S)`; `StablePi` is `π_{s,w}` of the sphere spectrum
 
 - `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, hand-written, no `sorry`, standard axioms

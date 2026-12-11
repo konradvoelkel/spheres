@@ -171,12 +171,12 @@ theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ 
   sorry
 -- ATLAS-STUB-END: c2_fixed_points_underlying_edge
 
--- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:5f7aa73c9ab688c0
+-- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:d95275de960a79b8
 /-- Atlas map rule `abh_p1_freudenthal_edge`: $\mathbb{P}^1$-Freudenthal suspension, edge of the stable range.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : ℤ) (h : p - q ≥ 2 ∧ q ≥ 2 ∧ ((p - q ≤ q ∧ (a - p) - (b - q) = (p - q) - 1) ∨ (q < p - q ∧ (a - p) - (b - q) = q - 1))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
-    Function.Surjective (AtlasMap "stab_motivic" ((UnstablePi k (MotSphere k p.toNat q.toNat) a.toNat b.toNat).sections) ((StablePi k (-p + a) (-q + b)).sections)) := by
+    Function.Surjective (motivicStab k p.toNat q.toNat a.toNat b.toNat (-p + a) (-q + b) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_edge

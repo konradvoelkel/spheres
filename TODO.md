@@ -133,6 +133,14 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   proved, SPEC §5.1, the ninth part), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
+- [ ] Lean, the atlas maps that are still the placeholder `AtlasMap` (SPEC §5.1, the eleventh part). The
+  realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
+  on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
+  inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts), nothing started.
+  `fixed_points_c2_stable`: the unstable C₂ item above. `completion`: the étale homotopy type behind `EtalePi`.
+  For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
+  so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
+  `a = b + 1`.
 - [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
   the colimit does not depend on the start; for `SH(S)` (`MotivicSpectrum.lean`, the localization of the spectra at

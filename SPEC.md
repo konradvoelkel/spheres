@@ -511,7 +511,8 @@ the audit enforces that.
 The classical atlases are the exception (2026-12-07): their objects are real definitions in the
 hand-written `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the unit spheres
 (`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
-stabilization between them (`stabClassical`, the map of `stab_classical`; the other atlas maps stay
+stabilization between them (`stabClassical`, the map of `stab_classical`; of the other atlas maps,
+`stab_c2`, `fixed_points_c2_unstable` and `stab_motivic` are real definitions too, the rest stay
 the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
@@ -754,6 +755,23 @@ sheaves descend to `SH(S)` (`SH.stablePi s w : SH S ⥤ AbSheafOn S`), `StablePi
 the stable equivalences of `ℙ¹`-spectra are the `π_{*,*}`-isomorphisms (Jardine, *Motivic symmetric spectra*; not
 checked against a locator, not formalized: no model structure on the spectra). Not formalized: small hom-sets, the
 structure of `SH(S)` (triangulated, monoidal, `Σ^{s,w}`), and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it.
+
+The eleventh part (2026-12-11, `MotivicStabilization.lean`): the stabilization, the atlas map `stab_motivic`. The
+sequence of the seventh part runs through the spheres `S^{2n,n}` only, so a sphere `S^{p,q}` reaches it by suspending
+with `S¹` alone or with `𝔾_m` alone. `MotSpaceFtOn.circleSuspension σ` (for `σ : S¹ ∧ E ⟶ E'`) is the map that an
+extension `R E ⟶ Ω R E'` of the adjoint induces, followed by `π_{n+1}(Ω W) ≅ π_{n+2}(W)`;
+`MotSpaceFtOn.gmSuspension σ` (for `σ : E ∧ 𝔾_m ⟶ E'`) the map that an extension `R E ⟶ hofib(R E'(𝔾_m × −) ⟶ R E')`
+induces, followed by the isomorphism onto the kernel; both isomorphisms are the ninth part's. The `ℙ¹`-suspension map
+of `(φ ▷ 𝔾_m) ≫ ψ` is the first followed by the second (`motivicSuspension_eq_circle_comp_gm`, by the eighth part), in
+particular for the structure maps of the spheres (`motivicSuspension_sphereStructureMap`).
+`motivicStabilization S d q n b s w : π_{n+1+b,b}(S^{d+q,q}) ⟶ π_{s,w}(𝟙)` (`s − w = n + 1 − d`, `w = b − q`) suspends
+`M − d` times by `S¹`, then `M − q` times by `𝔾_m`, to the term of `S^{2M,M}` in the sequence of `π_{s,w}` (`M` the
+maximum of the start, `d` and `q`), sheafifies and includes it into the colimit; `motivicStab k p q a b s w` of
+`Core.lean` is its map on the sections over `Spec k`, for `a ≥ b + 2` (the abelian level), and the generator states
+`stab_motivic` rules with it. Not formalized: that the stabilization does not depend on `M` (needs that the two
+suspensions commute), a map out of the group level `a = b + 1`, and any statement about it. `AtlasMap` remains for
+the realizations (complex, real, `C₂`: no realization functor on motivic spaces is formalized), the fixed points of
+the stable `C₂` stems and the `ℓ`-adic completion.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
@@ -2341,7 +2359,8 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   atlas a value is stated for `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, the value 0 as
   `Subsingleton (C2Pi p q a b)`, which needs no group and holds for `a = b` too. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
-  a placeholder homomorphism; a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
+  a placeholder homomorphism, or of the real map where there is one (`stabClassical`; `motivicStab` for
+  `stab_motivic` out of the abelian level of a motivic sphere, since 2026-12-11); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
   `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
   surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.
