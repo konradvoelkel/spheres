@@ -5,8 +5,9 @@ import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 /-!
 # Homotopy classes, the group law and the underlying map of `π^{C₂}_{a,b}(S^{p,q})`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three. `EquivariantSmash.lean` identifies `C2Pi p q a b` with the path components of the space of
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
+`EquivariantSmash.lean` identifies `C2Pi p q a b` with the path components of the space of
 based `C₂`-maps `S^{a,b} → S^{p,q}` (`c2PiEquiv`). This file completes the identification and
 adds the structure the atlas's statements and their proofs use.
 

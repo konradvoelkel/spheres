@@ -3,8 +3,8 @@ import AtlasOfSpheres.PathHomotopy
 /-!
 # Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For the circle `S¹ = Δ[1]/∂Δ[1]` (`PtSSet.circle`, `PointedCircle.lean`) and a pointed simplicial
 set `K`, restriction along the quotient map `Δ[1] ⟶ S¹` is an isomorphism from `Map_*(S¹, K)` to

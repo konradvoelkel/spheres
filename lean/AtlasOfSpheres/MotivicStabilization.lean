@@ -4,8 +4,8 @@ import AtlasOfSpheres.MotivicNaturality
 /-!
 # The stabilization `π_{a,b}(S^{p,q}) ⟶ π_{a-p,b-q}(𝟙)` of the motivic homotopy sheaves
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The sequence behind `StablePi` (`MotivicStable.lean`) runs through the spheres `S^{2n,n}` only. A
 sphere `S^{p,q}` off that diagonal reaches it by suspending with `S¹` alone or with `𝔾ₘ` alone,

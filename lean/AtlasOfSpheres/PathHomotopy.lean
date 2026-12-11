@@ -3,8 +3,8 @@ import AtlasOfSpheres.PointedPaths
 /-!
 # Homotopic maps of Kan complexes agree on homotopy groups
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For a Kan complex `X`, the path space `Fun(Δ[1], X)` with its two ends in `Fun(Δ[0], X) ≅ X`:
 

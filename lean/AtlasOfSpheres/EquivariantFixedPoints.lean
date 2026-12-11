@@ -5,8 +5,8 @@ import TauCeti.Analysis.Normed.Module.Normalize
 /-!
 # The fixed-point map of the `C₂`-equivariant stable stems
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The fixed-point map `φ : π^{C₂}_{s,w} → π^s_{s-w}`, `f ↦ f^{C₂}` (`c2StableFixedPoints`): on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence of `C2StablePi s w` (`EquivariantStable.lean`),

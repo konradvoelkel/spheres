@@ -4,8 +4,8 @@ import Mathlib.CategoryTheory.Functor.OfSequence
 /-!
 # The stable motivic homotopy sheaves of the sphere, `π_{s,w}(𝟙)`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The homotopy sheaf `π_{s,w}(𝟙)` of the motivic sphere spectrum over a scheme `S`, for all integers
 `s`, `w` (`motivicStablePi S s w`), as the colimit of the unstable sheaves of the spheres along

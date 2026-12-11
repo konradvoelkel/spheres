@@ -7,8 +7,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.Smooth
 /-!
 # Motivic spaces and motivic spheres
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A (pointed) space over a scheme `S` is a pointed simplicial presheaf on `Sm/S` (`MotSpaceOn S`,
 functors `(Sm/S)ᵒᵖ ⥤ PointedSSet` into TauCeti's pointed simplicial sets): the objects on which

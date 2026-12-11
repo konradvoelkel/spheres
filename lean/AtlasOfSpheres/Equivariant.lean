@@ -5,8 +5,8 @@ import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
 /-!
 # Unstable `C₂`-equivariant homotopy groups of representation spheres
 
-Hand-written, not generated: the real definitions behind the `c2_unstable` atlas (SPEC §5.8), on
-mathlib and TauCeti only.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. The real
+definitions behind the `c2_unstable` atlas (SPEC §5.8), on mathlib and TauCeti only.
 
 ## Equivariant homotopy groups, for any group `G`
 

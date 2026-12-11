@@ -2,7 +2,7 @@
 
 ## 2026-12-11 — Lean: the sheaf of Milnor symbols, and why it is not $\mathbf{K}^M$ over $\mathbb{F}_2$
 
-- `MilnorSymbols.lean` (hand-written, no `sorry`, standard axioms): `KMSymbols k n`, the Nisnevich sheaf of
+- `MilnorSymbols.lean` (non-generated, no `sorry`, standard axioms): `KMSymbols k n`, the Nisnevich sheaf of
   $U\mapsto K^M_n(\Gamma(U,\mathcal{O}_U))$ on smooth $k$-schemes, with TauCeti's Milnor K-theory of rings. In
   degree 0 it is the constant sheaf $\mathbb{Z}$, in degree 1 it is $\mathbb{G}_m$ (proved). It does not replace
   the placeholder `KM`.
@@ -16,7 +16,7 @@
 
 ## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
 
-- `MotivicHomotopySet.lean` (hand-written, no `sorry`, standard axioms): `UnstablePiSet`, the last placeholder under
+- `MotivicHomotopySet.lean` (non-generated, no `sorry`, standard axioms): `UnstablePiSet`, the last placeholder under
   the motivic homotopy sheaves, is `motivicPiSet`: the Nisnevich sheaf of the homotopy classes of the values of the
   derived $\mathbb{G}_m$-loops of the fibrant replacement, for $a=b$ the sheaf of connected components. Six
   statements of the atlas (among them Morel's vanishing rule and $\pi_{0,0}(\mathbb{G}_m)\cong\mathbb{G}_m$) no
@@ -31,7 +31,7 @@
 
 ## 2026-12-11 — Lean: the fixed-point map of the $C_2$ stable stems is a real map
 
-- `EquivariantFixedPoints.lean` (hand-written, no `sorry`, standard axioms): `c2StableFixedPoints s w`, the
+- `EquivariantFixedPoints.lean` (non-generated, no `sorry`, standard axioms): `c2StableFixedPoints s w`, the
   fixed-point map $\phi\colon\pi^{C_2}_{s,w}\to\pi^s_{s-w}$, replaces the placeholder `AtlasMap` in the map rules
   `fixed_points_negative` and `fixed_points_split` (stated on it, not proved). On a term of the stabilizing sequence
   it is the unstable fixed-point map followed by the classical stabilization.
@@ -64,7 +64,7 @@
 
 ## 2026-12-11 — Lean: the motivic stabilization `stab_motivic` is a real map
 
-- `MotivicStabilization.lean` (hand-written, no `sorry`, standard axioms): the simplicial suspension
+- `MotivicStabilization.lean` (non-generated, no `sorry`, standard axioms): the simplicial suspension
   `π_{a,b}(E) ⟶ π_{a+1,b}(S¹ ∧ E)` and the `𝔾ₘ`-suspension `π_{a,b}(E) ⟶ π_{a+1,b+1}(E ∧ 𝔾ₘ)` on the presheaves of
   groups, each the map of an extension to the fibrant replacement followed by a proved isomorphism; the
   `ℙ¹`-suspension map behind `StablePi` is the first followed by the second
@@ -77,7 +77,7 @@
 
 ## 2026-12-11 — Lean: motivic spectra and `SH(S)`; `StablePi` is `π_{s,w}` of the sphere spectrum
 
-- `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, hand-written, no `sorry`, standard axioms
+- `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, non-generated, no `sorry`, standard axioms
   only): the category `MotSpectrumOn S` of `S¹ ∧ 𝔾_m`-spectra of pointed motivic spaces, the homotopy sheaf
   `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` as a functor on it (`MotSpectrumOn.stablePiFunctor`), the sphere spectrum
   (`MotSpectrumOn.sphere`), and `StablePi` as its homotopy sheaf, by definition
@@ -114,7 +114,7 @@ Konrad's decision of the same day ("we need an η-completion level. The base rul
 ## 2026-12-11 — Lean: the maps behind `StablePi` are the suspension maps, up to a proved isomorphism
 
 - `lean/AtlasOfSpheres/PointedLoops.lean` (new), `MotivicLoopsPi.lean`, `MotivicSuspensionMap.lean`, `KanFibration.lean`
-  (hand-written, no `sorry`, standard axioms only): `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)` on the presheaves of groups
+  (non-generated, no `sorry`, standard axioms only): `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)` on the presheaves of groups
   for a fibrant pointed space `Z` (`MotSpaceFtOn.loopsP1PiIso`), and the suspension map is the map that
   `R E ⟶ Ω^{2,1} R E'` induces, followed by that isomorphism (`motivicSuspension_eq_comp_loopsP1PiIso`). Two
   statements behind it: based maps from the circle `Δ[1]/∂Δ[1]` are the fibre of the path fibration, so
@@ -125,7 +125,7 @@ Konrad's decision of the same day ("we need an η-completion level. The base rul
 
 ## 2026-12-11 — Lean: the suspension map does not depend on the chosen extension
 
-- `lean/AtlasOfSpheres/MotivicLiftUnique.lean`, `PathHomotopy.lean` (hand-written, no `sorry`, standard axioms only):
+- `lean/AtlasOfSpheres/MotivicLiftUnique.lean`, `PathHomotopy.lean` (non-generated, no `sorry`, standard axioms only):
   two extensions `R E ⟶ Ω^{2,1} R E'` of the same map `E ⟶ Ω^{2,1} R E'` induce the same map on the presheaves of
   homotopy groups (`MotSpaceFtOn.piGrpMap_eq_of_toFibrantReplacement_comp_eq`), so the suspension map behind
   `StablePi` is computed by any extension (`motivicSuspension_eq_of_lift`). The two extensions are joined by a lift
@@ -162,7 +162,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 ## 2026-12-10 — Lean: the stable motivic homotopy sheaf `StablePi` is a definition
 
 - `StablePi k s w`, the sheaf `π_{s,w}(𝟙)` of the motivic sphere spectrum, was an axiom of `Core.lean`; it is now
-  `motivicStablePi (Spec k) s w` (`lean/AtlasOfSpheres/MotivicStable.lean`, hand-written, no `sorry`, standard axioms
+  `motivicStablePi (Spec k) s w` (`lean/AtlasOfSpheres/MotivicStable.lean`, non-generated, no `sorry`, standard axioms
   only): the colimit, in the Nisnevich sheaves of abelian groups, of `π_{s+2n,w+n}(S^{2n,n})` along the suspension
   maps of the structure maps `(S¹ ∧ S^{2n,n}) ∧ 𝔾_m ⟶ S^{2n+2,n+1}`. 26 statements no longer need a placeholder (62
   of 2155 still do); none of them is proved.
@@ -175,7 +175,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: the suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')`
 
-- `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (hand-written, no `sorry`, standard axioms only): for a map
+- `lean/AtlasOfSpheres/MotivicSuspensionMap.lean` (non-generated, no `sorry`, standard axioms only): for a map
   `(S¹ ∧ E) ∧ 𝔾_m ⟶ E'` of pointed spaces, the map of presheaves of groups
   `motivicPiPresheaf E n w ⟶ motivicPiPresheaf E' (n+1) (w+1)` (`MotSpaceFtOn.motivicSuspension`), the map the
   colimit defining the stable `π_{s,w}` runs along (SPEC §5.1). Open: independence of the chosen extension to the
@@ -183,7 +183,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
 
-- `lean/AtlasOfSpheres/KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean` (hand-written, no `sorry`,
+- `lean/AtlasOfSpheres/KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean` (non-generated, no `sorry`,
   standard axioms only): the connecting map of TauCeti's long exact sequence of a Kan fibration is natural, and an
   isomorphism when the total space has trivial homotopy groups; the path fibration of a pointed Kan complex gives
   `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`, natural in `K`; for a fibrant pointed space `Z` the map of presheaves of
@@ -194,7 +194,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: the map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾_m ⟶ E'`
 
-- `lean/AtlasOfSpheres/MotivicSuspension.lean` (hand-written, no `sorry`, standard axioms only): the fibrant
+- `lean/AtlasOfSpheres/MotivicSuspension.lean` (non-generated, no `sorry`, standard axioms only): the fibrant
   replacement of a pointed space, as a pointed space; the adjoint `A ⟶ Z(𝔾_m × −)` of a map `A ∧ 𝔾_m ⟶ Z`, by the
   tautological section of `𝔾_m` over `𝔾_m × V`; the adjoint `E ⟶ Ω^{2,1} Z` of a map `(S¹ ∧ E) ∧ 𝔾_m ⟶ Z`; and its
   extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.suspensionLift`), the map behind the suspension maps of the stable
@@ -204,7 +204,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: the loop object `Ω^{2,1}` of a motivically fibrant space is fibrant
 
-- `lean/AtlasOfSpheres/MotivicLoops.lean` (hand-written, no `sorry`, standard axioms only): pointed mapping spaces
+- `lean/AtlasOfSpheres/MotivicLoops.lean` (non-generated, no `sorry`, standard axioms only): pointed mapping spaces
   `Map_*(K, Z)` from a pointed simplicial set, objectwise TauCeti's; the homotopy fibre of `Z(𝔾_m × −) ⟶ Z`; and
   `Ω^{2,1} Z`, its simplicial loops. Each is motivically fibrant when `Z` is. The target of the lift
   `R E ⟶ Ω^{2,1} R E'` behind the suspension maps of the stable `π_{s,w}` (SPEC §5.1).
@@ -220,7 +220,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: path and loop objects of motivically fibrant spaces
 
-- `lean/AtlasOfSpheres/MotivicCotensor.lean` (hand-written, no `sorry`, standard axioms only): the cotensor of a map
+- `lean/AtlasOfSpheres/MotivicCotensor.lean` (non-generated, no `sorry`, standard axioms only): the cotensor of a map
   with the right lifting property against `J` by a monomorphism of simplicial sets has it again
   (`SPsh.rlp_cotensor_π`), so `Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` is a path object of a motivically fibrant `Y`. The first part of the
   suspension maps for a real stable `π_{s,w}` (the plan is in SPEC §5.1). Simplicial presheaves on the site are
@@ -228,7 +228,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: `π_{a,b}` is a definition for `a ≥ b + 1`
 
-- `lean/AtlasOfSpheres/MotivicHomotopy.lean` (hand-written, no `sorry`, standard axioms only) defines the motivic
+- `lean/AtlasOfSpheres/MotivicHomotopy.lean` (non-generated, no `sorry`, standard axioms only) defines the motivic
   homotopy sheaves of a pointed space: the simplicial homotopy groups of the values of its fibrant replacement,
   `𝔾_m`-loops as kernels of the restriction along the unit section, Nisnevich-sheafified. `UnstablePiGrp` and
   `UnstablePi` in `Core.lean` are now these definitions, with unchanged signatures; the generated statements are
@@ -276,7 +276,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: the maps whose injective objects are the motivically fibrant spaces
 
-- `lean/AtlasOfSpheres/MotivicFibrant.lean` (hand-written, no `sorry`, standard axioms only): the set `J` for the small
+- `lean/AtlasOfSpheres/MotivicFibrant.lean` (non-generated, no `sorry`, standard axioms only): the set `J` for the small
   object argument towards a real π_{a,b}. On simplicial presheaves on smooth schemes of finite type: horn inclusions
   times representables, and Hirschhorn's horns on the three kinds of maps the motivic localization inverts (the empty
   scheme, homotopy pushouts of elementary distinguished squares, `𝔸¹`-projections); `J₊` for pointed spaces. That its
@@ -285,7 +285,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: smooth schemes of finite type form an essentially small site; motivic spaces live there
 
-- `lean/AtlasOfSpheres/SmFtSite.lean` (hand-written, no `sorry`, standard axioms only) proves that quasi-compact
+- `lean/AtlasOfSpheres/SmFtSite.lean` (non-generated, no `sorry`, standard axioms only) proves that quasi-compact
   schemes locally of finite type over any scheme form an essentially small family (a TODO of mathlib, which has the
   affine case), by gluing finitely many affine pieces from TauCeti's small family of affine schemes of finite type.
   Hence `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (over `Spec k`: smooth of finite type,
@@ -302,7 +302,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: motivic spaces and spheres are real definitions, over any base
 
-- `lean/AtlasOfSpheres/MotivicSpace.lean` (hand-written, no `sorry`, standard axioms only): a pointed motivic space over
+- `lean/AtlasOfSpheres/MotivicSpace.lean` (non-generated, no `sorry`, standard axioms only): a pointed motivic space over
   a scheme `S` is a pointed simplicial presheaf on `Sm/S`; `S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}` uses TauCeti's simplicial
   spheres and its `𝔾_{m,S}`, the base change from `Spec ℤ`, smooth over every base. The placeholders `MotSpace` and
   `MotSphere` are gone; `AbSheafOn S` generalizes `AbSheaf k` to any base. The homotopy theory (`UnstablePi`) is still a
@@ -310,7 +310,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: Nisnevich sheaves of abelian groups on smooth schemes are a real definition
 
-- `lean/AtlasOfSpheres/SmoothNisnevich.lean` (hand-written, no `sorry`, standard axioms only) defines `Sm/k` (mathlib's
+- `lean/AtlasOfSpheres/SmoothNisnevich.lean` (non-generated, no `sorry`, standard axioms only) defines `Sm/k` (mathlib's
   smooth schemes over `Spec k`) with TauCeti's Nisnevich topology, proves that presheaves on it can be sheafified
   (through the affine smooth `k`-schemes, an essentially small 1-hypercover dense subsite), and with it `AbSheaf k`, an
   abelian category. It replaces 11 placeholders of `Core.lean`: `AbSheaf`, `AbSheaf.Iso`, `.sections`,
@@ -336,7 +336,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: the C₂-equivariant stable stems are a real definition
 
-- `lean/AtlasOfSpheres/EquivariantStable.lean` (hand-written, no `sorry`, standard axioms only) replaces the placeholder
+- `lean/AtlasOfSpheres/EquivariantStable.lean` (non-generated, no `sorry`, standard axioms only) replaces the placeholder
   `C2StablePi` of `Core.lean`: π^{C₂}_{s,w} is the colimit of π^{C₂}_{A+2n,B+n}(S^{P+2n,Q+n}) under the ρ-suspension, for
   all integers s, w, in Dugger–Isaksen's indexing (the one of all four tables). The 176 table cells and the vanishing
   rule of the C₂ stable atlas mention no placeholder since; their proofs are `sorry`.
@@ -347,7 +347,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: S^V ∧ S^W ≅ S^{V⊕W} and the two C₂-suspensions
 
-- `lean/AtlasOfSpheres/EquivariantSuspension.lean` (hand-written, no `sorry`, standard axioms only). The smash of any
+- `lean/AtlasOfSpheres/EquivariantSuspension.lean` (non-generated, no `sorry`, standard axioms only). The smash of any
   two representation spheres is the next one (`RepSphere.smashHomeomorph`), by one stereographic formula that commutes
   with sign changes. The trivial suspension π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b}(S^{p+1,q}) and the sign suspension
   π^{C₂}_{a,b}(S^{p,q}) → π^{C₂}_{a+1,b+1}(S^{p+1,q+1}), homomorphisms for a > b (`c2SuspensionHom`,
@@ -359,7 +359,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — Lean: C₂-homotopy classes, the pinch group law, the underlying map
 
-- `lean/AtlasOfSpheres/EquivariantHomotopy.lean` (hand-written, no `sorry`, standard axioms only). Paths of based
+- `lean/AtlasOfSpheres/EquivariantHomotopy.lean` (non-generated, no `sorry`, standard axioms only). Paths of based
   G-maps are based G-homotopies, so `C2Pi p q a b ≃ [S^{a,b}, S^{p,q}]^{C₂}_*` as G-homotopy classes
   (`c2PiEquivClasses`). The group law of `C2Pi` is the pinch sum along any trivial coordinate of S^{a,b}
   (`c2PiEquivClasses_symm_mul`). The underlying homomorphism π^{C₂}_{a,b}(S^{p,q}) → πₐ(Sᵖ) (`c2UnderlyingHom`),
@@ -384,7 +384,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — π^{C₂}_{a,b}(S^{p,q}) is [S^{a,b}, S^{p,q}]^{C₂}_*, proved in Lean
 
-- `lean/AtlasOfSpheres/EquivariantSmash.lean` (hand-written, no `sorry`, standard axioms only). The exponential law for
+- `lean/AtlasOfSpheres/EquivariantSmash.lean` (non-generated, no `sorry`, standard axioms only). The exponential law for
   any group G: a smash map Iᴺ × Y → W gives π_N(Map_*(Y, X)^G) ≃ π₀(Map_*(W, X)^G). The smash product
   Sᴺ ∧ S^{bσ}, as TauCeti's pointed quotient (Sᴺ × S^{bσ}) / (Sᴺ ∨ S^{bσ}), is homeomorphic to S^{N+bσ} through an
   explicit C₂-map, in stereographic coordinates (u, v) ↦ s⁻¹(s u, s v). Together: `c2PiEquiv`, a bijection from
@@ -393,7 +393,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
 
 ## 2026-12-10 — The unstable C₂ groups are real definitions in Lean
 
-- `lean/AtlasOfSpheres/Equivariant.lean` (hand-written, mathlib and TauCeti only) replaces the placeholders `C2Pi` and
+- `lean/AtlasOfSpheres/Equivariant.lean` (non-generated, mathlib and TauCeti only) replaces the placeholders `C2Pi` and
   `C2Pi.group`. For any group G: the based G-maps as a subspace of the mapping space and its homotopy group
   (`EquivariantHomotopyGroup`, the G-homotopy classes of based G-maps Sᴺ ∧ Y → X). For C₂ = ℤˣ: the representation
   sphere S^{m+nσ} as a unit sphere with the sign action, its fixed points and underlying space identified with
@@ -451,7 +451,7 @@ Only what the papers state at a locator entered (docs/VERIFICATION.md, log of 20
   the rules.
 - Every Lean statement on an item page and on `/lean/` links its `.lean` file on GitHub at the commit the site was
   built from, at its declaration's line (2,130 statements and companions); an item's facts link the file, the glossary
-  the hand-written adapter. With `PUBLIC_REPO` empty no page links the repository (an e2e test builds such a tree).
+  the non-generated adapter. With `PUBLIC_REPO` empty no page links the repository (an e2e test builds such a tree).
 
 ## 2026-12-08 — The stable stems in one row again
 
@@ -1178,7 +1178,7 @@ From the second SEO audit's action plan (fixes 6–12).
   release tag" to a TauCeti nightly, moved by hand. TauCeti is built from source (its olean fetcher runs unpinned
   remote code); CI caches its build keyed on the manifest and the toolchain. Assessment:
   `research/archive/lean-tauceti-comparison.md`.
-- `lean/AtlasOfSpheres/TauCeti.lean` (hand-written): `Sphere`, `SpherePi` (base point now TauCeti's north pole),
+- `lean/AtlasOfSpheres/TauCeti.lean` (non-generated): `Sphere`, `SpherePi` (base point now TauCeti's north pole),
   `StableStem` as TauCeti's colimit of the $\pi_{k+j+2}(S^{j+2})$, and `stabClassical`, the real stabilization. The
   placeholders `axiom StableStem`, `StableStem.group` and `AtlasMap "stab_classical"` are gone: the 84 classical stable
   values and the three Freudenthal map rules are stated without placeholders (457 of 740 statements now need none).

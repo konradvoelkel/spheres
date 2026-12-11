@@ -3,8 +3,8 @@ import AtlasOfSpheres.MotivicHomotopySet
 /-!
 # A first value: the homotopy sheaves of the point are trivial
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A check of the definitions of `MotivicHomotopy.lean` on the one space whose homotopy sheaves need
 no computation. The fibrant replacement `R pt` of the point is not the point (it is built by the

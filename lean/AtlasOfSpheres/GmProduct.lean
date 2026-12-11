@@ -4,8 +4,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.MultiplicativeType
 /-!
 # The functor `𝔾ₘ × -` on the site of smooth schemes of finite type
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Objects and morphisms of `SmFtSite S` from schemes over `S` (`SmFtSite.mk'`, `SmFtSite.homMk`),
 the endofunctor `V ↦ 𝔾ₘ × V` (`SmFtSite.gmProd`) and its unit section `V ⟶ 𝔾ₘ × V`

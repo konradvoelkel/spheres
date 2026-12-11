@@ -5,8 +5,8 @@ import TauCeti.AlgebraicGeometry.Sites.Big.Sheafify
 /-!
 # The site of smooth schemes of finite type, essentially small
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Morel–Voevodsky's unstable motivic homotopy theory over `S` lives on `Sm/S` of finite type, an
 essentially small category: that is what the small object argument, and with it a model structure

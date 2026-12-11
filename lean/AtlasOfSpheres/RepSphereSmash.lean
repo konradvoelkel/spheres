@@ -5,8 +5,8 @@ import TauCeti.Topology.Category.TopPair.Quotient
 /-!
 # `S^V ∧ S^W ≅ S^{V ⊕ W}` for representation spheres of `C₂`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 ## Smash products of pointed spheres
 

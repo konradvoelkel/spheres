@@ -6,8 +6,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 /-!
 # Loop objects of motivically fibrant pointed spaces
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The loop object `Ω^{2,1} Z` of a pointed space `Z`, motivically fibrant when `Z` is
 (`MotSpaceFtOn.isMotivicFibrant_loopsP1`): the target of the map `R E ⟶ Ω^{2,1} R E'` that the

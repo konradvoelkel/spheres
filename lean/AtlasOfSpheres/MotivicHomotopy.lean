@@ -11,8 +11,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 /-!
 # The motivic homotopy sheaves `π_{a,b}`, for `a ≥ b + 1`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The sixth step towards a real `π_{a,b}`: the homotopy sheaves of a pointed space `X` over `S`, as
 Nisnevich sheaves of groups on `Sm/S` (`motivicPiGrp X n w`, the sheaf `π_{n+1+w, w}(X)`) and of

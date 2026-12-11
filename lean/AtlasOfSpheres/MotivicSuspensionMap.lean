@@ -3,8 +3,8 @@ import AtlasOfSpheres.MotivicLoopsPi
 /-!
 # The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'` of pointed spaces, the map of presheaves of groups
 

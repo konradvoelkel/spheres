@@ -17,8 +17,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.AddBasepoint
 /-!
 # The maps whose injective objects are the motivically fibrant spaces
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The third and fourth steps towards a real `π_{a,b}`: the set `J` (`motivicJ`, pointed
 `motivicJPointed`), the small object argument for it, and the fibrant replacement functor it gives

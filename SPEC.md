@@ -201,7 +201,7 @@ formalization_targets: [...]  # §13.17
     status: stub                      # none | stub | partial | proved
     declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_2_1
     file: null                        # default: lean/AtlasOfSpheres/Unstable/S_2_1.lean
-    statement: null                   # optional hand-written Lean statement, §5.2
+    statement: null                   # optional non-generated Lean statement, §5.2
     mathlib_targets: [grothendieck_witt_ring, a1_homotopy_sheaf, contraction]
   added: 2026-12-04
 ```
@@ -509,14 +509,14 @@ Consequently `lean.status: proved` is unreachable while a statement mentions a p
 the audit enforces that.
 
 The classical atlases are the exception (2026-12-07): their objects are real definitions in the
-hand-written `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the unit spheres
+non-generated `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the unit spheres
 (`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
 stabilization between them (`stabClassical`, the map of `stab_classical`; of the other atlas maps,
 `stab_c2`, `fixed_points_c2_unstable` and `stab_motivic` are real definitions too, the rest stay
 the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
-The unstable C₂ atlas followed on 2026-12-10, in the hand-written `AtlasOfSpheres/Equivariant.lean`. For
+The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Equivariant.lean`. For
 any group `G`, the based `G`-maps `Y → X` form a subspace of `C(Y, X)` (`BasedEquivariantMaps`, the fixed
 points of the based mapping space), and `EquivariantHomotopyGroup` is mathlib's `HomotopyGroup` of it: by
 the exponential law the `G`-homotopy classes of based `G`-maps `S^N ∧ Y → X`. `C₂` is `ℤˣ`; the
@@ -564,7 +564,7 @@ function because `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set; the order of 
 convention, which the bijectivity and surjectivity the two Freudenthal rules state do not see. Every unstable C₂
 statement is placeholder-free since.
 
-The sheaves of the motivic atlases followed on 2026-12-10, in the hand-written
+The sheaves of the motivic atlases followed on 2026-12-10, in the non-generated
 `AtlasOfSpheres/SmoothNisnevich.lean`: `AbSheaf k` is the category of sheaves of abelian groups (`AddCommGrpCat`) on
 `Sm/k`, mathlib's category of smooth schemes over `Spec k` (`MorphismProperty.Over @Smooth ⊤`, smooth meaning locally
 of finite presentation), with the Nisnevich topology restricted from TauCeti's (`nisnevichTopology`, Morel–Voevodsky
@@ -893,7 +893,7 @@ with the generator's reason and a category (`lean.SKIP_CATEGORIES`); the placeho
 `Core.lean` with their doc strings, ranked by the number of statements that need them; the Lean and
 mathlib pins. The placeholders a statement needs are the names it mentions, closed under the
 placeholders' signatures and group instances: what `#print axioms` reports (equal on all 441
-statements of the audit of 2026-12-04). From hand-written Lean files only two things are read:
+statements of the audit of 2026-12-04). From non-generated Lean files only two things are read:
 `Core.lean`'s axioms and doc strings, and the named top-level declarations of the adapter
 `TauCeti.lean` as text (2026-12-07). Proofs are read from the generator's marker blocks, as text. The
 proof state is the audit's classification where §5.3 ran, else what the file holds (`sorry`, edited,
@@ -921,7 +921,7 @@ or on `sorry`.
 A motivic statement needs placeholders, but the group it names is often one TauCeti defines over a
 field. A **companion** states that group on TauCeti's definitions, without placeholders, and proves
 the value the atlas gives: GW(ℝ) ≅ ℤ², W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2, K₂ᴹ(𝔽_q) = 0. Companions are
-hand-written in `lean/AtlasOfSpheres/Companions.lean`, outside the generator. Each one's doc string
+non-generated in `lean/AtlasOfSpheres/Companions.lean`, outside the generator. Each one's doc string
 ends with a line `Companion of: id, id, …` naming the atlas items it backs. An id that is not an item
 with a statement or a skip reason is listed as unknown and not linked; a test fails on any in the
 real data.

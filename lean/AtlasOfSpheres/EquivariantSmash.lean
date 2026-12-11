@@ -3,8 +3,9 @@ import AtlasOfSpheres.RepSphereSmash
 /-!
 # `π^{C₂}_{a,b}(S^{p,q})` is the set of based `C₂`-homotopy classes `[S^{a,b}, S^{p,q}]^{C₂}_*`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three. `C2Pi p q a b` is defined (`Equivariant.lean`) as the homotopy group
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
+`C2Pi p q a b` is defined (`Equivariant.lean`) as the homotopy group
 `π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂})` of the space of based `C₂`-maps. This file shows that it is
 what its name says: the based `C₂`-homotopy classes of based `C₂`-maps `S^{a,b} → S^{p,q}`
 (`c2PiEquiv`), as path components of the space of based `C₂`-maps with the compact-open topology.

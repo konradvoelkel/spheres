@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # TauCeti (checkout and build) keyed on the pins and on the hand-written files whose imports
+      # TauCeti (checkout and build) keyed on the pins and on the non-generated files whose imports
       # decide which TauCeti modules get built; a new import restores the last build of the same
       # pins and builds only the new modules. mathlib and its dependencies come from
       # `lake exe cache get` below. TauCeti's own olean fetcher is not used (SPEC §5.4).

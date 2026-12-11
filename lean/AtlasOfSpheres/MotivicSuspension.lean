@@ -3,8 +3,8 @@ import AtlasOfSpheres.MotivicLoops
 /-!
 # The map `R E ⟶ Ω^{2,1} R E'` of a map `S¹ ∧ E ∧ 𝔾ₘ ⟶ E'`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For pointed spaces `E`, `E'` and a map `σ : (S¹ ∧ E) ∧ 𝔾ₘ ⟶ E'`, a map of pointed spaces
 `R E ⟶ Ω^{2,1} R E'` between the fibrant replacements (`MotSpaceFtOn.suspensionLift`): what the

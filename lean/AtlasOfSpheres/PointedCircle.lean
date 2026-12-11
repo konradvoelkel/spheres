@@ -4,8 +4,8 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
 /-!
 # The simplicial circle and the simplicial spheres, in every universe
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * `PtSSet.interval`, `PtSSet.boundaryInterval`: `Δ[1]` and `∂Δ[1]`, pointed at the vertex `1`.
 * `PtSSet.circle = Δ[1]/∂Δ[1]`, the pushout of `Δ[0] ⟵ ∂Δ[1] ⟶ Δ[1]`, pointed by the image of the

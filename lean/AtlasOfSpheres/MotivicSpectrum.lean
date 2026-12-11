@@ -5,8 +5,8 @@ import Mathlib.CategoryTheory.Localization.Construction
 /-!
 # Motivic spectra, their homotopy sheaves, the sphere spectrum, and `SH(S)`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * `MotSpectrumOn S`: the `S¹ ∧ 𝔾ₘ`-spectra of pointed motivic spaces over `S`, sequences `E_n`
   with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`, and their maps (a category). With

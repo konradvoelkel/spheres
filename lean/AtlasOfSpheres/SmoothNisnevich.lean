@@ -9,8 +9,8 @@ import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 /-!
 # Nisnevich sheaves of abelian groups on smooth schemes
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `Sm/S` (`SmSite S`) is mathlib's category of smooth schemes over `S` (`MorphismProperty.Over @Smooth ⊤ S`;
 smooth means locally of finite presentation, so `Sm/S` contains Morel–Voevodsky's smooth schemes of finite

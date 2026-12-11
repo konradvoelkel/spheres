@@ -4,8 +4,8 @@ import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
 /-!
 # Pointed simplicial sets: zero maps and vertices
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Two small things about TauCeti's pointed simplicial sets (`PointedSSet = Under Δ[0]`) that the
 motivic suspension maps (`MotivicLoops.lean`, `MotivicSuspension.lean`) use:

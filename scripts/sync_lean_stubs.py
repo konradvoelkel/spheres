@@ -185,7 +185,7 @@ def audit(plain: dict[str, Any]) -> int:
     tracked = {e["id"]: e for e in L.lean_entries(Atlas(plain))}
     audit_file = LEAN / "AtlasAudit.lean"
     modules = sorted({module_name(b.file) for b in blocks})
-    # the companions (SPEC §5.6): hand-written, audited like the statements
+    # the companions (SPEC §5.6): non-generated, audited like the statements
     comp_path = LEAN / lean_report.COMPANIONS
     comps = (
         lean_report.companions(comp_path.read_text(encoding="utf-8"))

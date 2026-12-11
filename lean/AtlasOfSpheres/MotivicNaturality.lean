@@ -3,8 +3,8 @@ import AtlasOfSpheres.MotivicLiftUnique
 /-!
 # The homotopy sheaves are functorial, and the suspension map is natural
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * `MotSpaceFtOn.fibrantReplacementMap f : R X ⟶ R Y` for a map `f : X ⟶ Y` of pointed spaces
   (the fibrant replacement of the underlying presheaves is a functor), and

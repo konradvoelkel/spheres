@@ -1591,7 +1591,7 @@ const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
   if (k === "code") return `<code>${esc(x)}</code>`;
   try { return tex(x, false, `Lean doc of ${where}`); } catch { return `<code>${esc(orig)}</code>`; }
 }).join("");
-// The hand-written adapter's definitions and lemmas that statements use (lean_report.adapter_decls), and one
+// The non-generated adapter's definitions and lemmas that statements use (lean_report.adapter_decls), and one
 // statement with what is known of its proof above it: proved (with its axioms), or not yet.
 const ADAPTER = LN.adapter || { file: "", decls: {} };
 const proofNote = (s) => {
@@ -1627,7 +1627,7 @@ const leanSrcLink = (file, line, text = "the Lean source") => {
 };
 const stmtBlock = (s, withDoc) => `<div class="lean-stmt" id="${leanAnchor(s.key)}"><p class="lean-proof">${proofNote(s)}${leanSrcLink(s.file, declLine(s.file, s.decl))}</p>` +
   `<pre id="${leanAnchor(s.key)}-code">${linkDecls(esc(stmtCode(s, withDoc)), s.uses, GLOSSARY_PAGE)}</pre></div>`;
-// The hand-written adapter's definitions are shown once, in the glossary on /lean/ (SEO audit 2026-12-07: the same
+// The non-generated adapter's definitions are shown once, in the glossary on /lean/ (SEO audit 2026-12-07: the same
 // ~550 words folded on 105 item pages, 48–78 % of a classical entry's text). A statement links each name to it; under
 // the statements one line says so.
 const GLOSSARY_PAGE = "/lean/";

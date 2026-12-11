@@ -7,10 +7,10 @@ placeholders of `Core.lean` ranked by the number of statements that need them, a
 Which placeholders a statement needs is read off the statement that `lean.py` generated (the names
 it mentions), closed under the placeholders' own signatures and their group instances, as Lean's
 `#print axioms` would report them; where the audit (`build/lean-audit.json`) ran, its
-classification is attached. `Core.lean` is hand-written: its axioms and their doc strings are the
+classification is attached. `Core.lean` is non-generated: its axioms and their doc strings are the
 one thing read from a Lean file for the placeholders, by a parser that knows only the shape
 `/-- doc -/ axiom Name …` (a test checks that it sees every axiom). Proofs come from the generator's
-own marker blocks. The classical definitions and the lemmas the proofs use are in the hand-written
+own marker blocks. The classical definitions and the lemmas the proofs use are in the non-generated
 adapter `TauCeti.lean`; its top-level declarations are cut out as text (`adapter_decls`), so that a
 page can show what `SpherePi` is and what `exact spherePi_one_one` rests on.
 """
@@ -119,7 +119,7 @@ _STOP = re.compile(r"^(?:/-!|section\b|end\b|namespace\b|variable\b|open\b)")
 
 
 def adapter_decls(text: str) -> dict[str, dict[str, Any]]:
-    """The named top-level declarations of a hand-written Lean file, each with its doc string, as
+    """The named top-level declarations of a non-generated Lean file, each with its doc string, as
     text, by name: {kind, line (1-based, of the doc or the keyword), text, code (without the doc)}.
     A declaration runs from its doc string or keyword to the next one, or to a section, `end`,
     `variable` or `open` line; instances without a name are left out."""
@@ -199,7 +199,7 @@ _COMPANION_OF = re.compile(
 
 
 def companions(text: str) -> list[dict[str, Any]]:
-    """The theorems of the hand-written `Companions.lean` (SPEC §5.6), in file order: each with the
+    """The theorems of the non-generated `Companions.lean` (SPEC §5.6), in file order: each with the
     atlas items its doc string's `Companion of: id, id` line names, its text without that line,
     and the file's other declarations it uses (as text, closed under their own code)."""
     decls = adapter_decls(text)

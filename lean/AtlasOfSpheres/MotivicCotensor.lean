@@ -7,8 +7,8 @@ import Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Complete
 /-!
 # Cotensors of motivically fibrant spaces by simplicial sets
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The first step towards the suspension maps behind a real stable `π_{s,w}`: path and loop objects
 of motivically fibrant presheaves. For a simplicial set `K` and a simplicial presheaf `Y`, the

@@ -3,7 +3,7 @@
 
 /** Anchor of a statement on its item page (dots in table-cell keys would need escaping in selectors). */
 export const leanAnchor = (key) => `lean-${key.replace(/\./g, "-")}`;
-/** Anchor of a definition or lemma of the hand-written adapter (TauCeti.lean) on the page that shows it. */
+/** Anchor of a definition or lemma of the non-generated adapter (TauCeti.lean) on the page that shows it. */
 export const companionAnchor = (name) => `lean-companion-${name.replace(/[.']/g, "-")}`;
 
 export const leanDefAnchor = (name) => `lean-def-${name.replace(/[.']/g, "-")}`;

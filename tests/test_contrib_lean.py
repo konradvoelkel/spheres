@@ -19,7 +19,7 @@ HOSTILE = 'run_cmd IO.Process.run {cmd := "true"} -- payload'
 
 
 # The small atlas (the real one takes ~25 s an apply). Its entry `deg` has no Lean statement; with
-# `statement=True` it carries a hand-written one, as two entries of the real atlas do.
+# `statement=True` it carries a non-generated one, as two entries of the real atlas do.
 STATEMENT = "Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2)"
 
 

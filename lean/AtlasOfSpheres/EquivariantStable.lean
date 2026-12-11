@@ -3,8 +3,8 @@ import AtlasOfSpheres.EquivariantSuspension
 /-!
 # The `C₂`-equivariant stable stems `π^{C₂}_{s,w}`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The stable stem `π^{C₂}_{s,w}` is the colimit of the unstable groups
 `[S^{s,w} ∧ S^V, S^V]^{C₂}_*` as `V` runs through the representations; the multiples of the regular

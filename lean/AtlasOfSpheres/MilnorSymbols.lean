@@ -10,8 +10,8 @@ import Mathlib.RingTheory.Localization.Away.Basic
 /-!
 # The sheaf of Milnor symbols on smooth schemes, and why it is not `𝐊^M_n` over `𝔽₂`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 **The sheaf.** For a scheme `S` and `n : ℕ`, the presheaf of symbols on `Sm/S` is
 `U ↦ K^M_n(Γ(U, 𝒪_U))`, with TauCeti's Milnor K-theory of a commutative ring (the tensor algebra of

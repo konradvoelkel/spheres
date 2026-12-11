@@ -3,8 +3,8 @@ import AtlasOfSpheres.EquivariantHomotopy
 /-!
 # Equivariant suspension of `π^{C₂}_{a,b}(S^{p,q})`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 ## Smash maps of `G`-spaces and smashing with the identity
 

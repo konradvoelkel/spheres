@@ -5,8 +5,8 @@ import Mathlib.Algebra.Category.Grp.ForgetCorepresentable
 /-!
 # The motivic homotopy sheaves `π_{a,b}` as sheaves of sets, for `a ≥ b`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The set level of the homotopy sheaves of a pointed space `X` over `S`: `motivicPiSet X n w`, the
 Nisnevich sheaf of sets `π_{n+w, w}(X)` on `Sm/S`, for every `n ≥ 0`. For `n = 0` it is the sheaf

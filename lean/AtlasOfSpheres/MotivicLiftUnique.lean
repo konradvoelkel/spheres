@@ -4,8 +4,8 @@ import AtlasOfSpheres.PathHomotopy
 /-!
 # The suspension map does not depend on the chosen extension
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The suspension map `π_{a,b}(E) ⟶ π_{a+2,b+1}(E')` of `MotivicSuspensionMap.lean` uses an
 extension `R E ⟶ Ω^{2,1} R E'` of a map `E ⟶ Ω^{2,1} R E'` to the fibrant replacement

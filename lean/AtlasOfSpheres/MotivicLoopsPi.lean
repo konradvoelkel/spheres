@@ -4,8 +4,8 @@ import AtlasOfSpheres.PointedLoops
 /-!
 # The homotopy groups of `Ω^{2,1} Z`
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For a fibrant pointed space `Z` (`MotSpaceFtOn.IsFibrant`: the underlying presheaf is motivically
 fibrant, so the values are Kan complexes), a map of presheaves of groups

@@ -4,8 +4,8 @@ import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 /-!
 # The long exact sequence of a Kan fibration: naturality, and a contractible total space
 
-Hand-written, not generated; mathlib and TauCeti only, no `sorry`, no axioms beyond the standard
-three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Three additions to TauCeti's long exact sequence of a Kan fibration
 (`SSet.KanComplex.HomotopySequence`), used for the loop spaces of the motivic suspension maps
