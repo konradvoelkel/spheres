@@ -42,6 +42,10 @@
 - The sheaf, `MilnorSheaf.lean`: the Nisnevich topology on the smooth $k$-schemes with flat morphisms and
   `unramifiedMilnorSheaf k n`, the unramified Milnor K-theory as a sheaf for it (Morel's Proposition 1.8 for
   Milnor K-theory). Not `KM` yet: the category has no closed immersions.
+- Towards the closed immersions, `MilnorSpecialization.lean`: the specialization of unramified classes in
+  codimension one (Morel's (D3), (A3)), the value of a section at a point of codimension at most one, and the
+  restriction of a section to the generic points of a scheme mapping into such points. Not proved: that it is
+  unramified for a closed immersion (Morel's (A4)).
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

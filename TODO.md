@@ -124,8 +124,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   For schemes with several components they are a presheaf on the smooth $k$-schemes with flat morphisms
   (`MilnorSections.lean`; Morel's Proposition 1.8 without the sheaf property).
   It is a Nisnevich sheaf there (`MilnorNisnevich.lean`, `MilnorSheaf.lean`: `unramifiedMilnorSheaf`).
-  Next, in this order: restriction along closed
-  immersions by the specializations (Morel's Lemma 1.12, axiom (A4)); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
+  The specialization in codimension one and the restriction of a section to the generic points of a closed
+  subscheme of codimension one exist as families of classes (`MilnorSpecialization.lean`; Morel's (D3), (A3)).
+  Next, in this order: Morel's axiom (A4) for Milnor K-theory (that this family is unramified, and the
+  independence of the flag; his route is Milnor's exact sequence for $F(T)$, (B4), (B5) and Gabber's
+  presentation lemma, `research/lean-k-theory-sheaves.md` §4); with it the restriction along closed immersions
+  (Lemmas 1.12, 1.13); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
   by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
   Milnor K-theory and its comparison (Kerz 2010, Proposition 10 (8), read 2026-12-11). Open beside it:

@@ -884,6 +884,17 @@ topology; the fibre product of a member with a flat morphism is an object of `Sm
 the sheaf condition of a presheaf of abelian groups on elements. Not formalized: the restriction along closed
 immersions, so this is not a sheaf on `Sm/k` with all morphisms and not `KM`.
 
+The nineteenth part (2026-12-11, `MilnorSpecialization.lean`): specialization in codimension one, Morel's (D3)
+and (A3) for Milnor K-theory. `milnorUnramifiedSpecialization v t ht n` is $s_v$ on the classes unramified at
+`v`; `milnorSpecialization_map_of_forall_le_one` and `milnorSpecialization_map_algebraMap_of_mem_milnorUnramified`
+are (A3)(ii) and (A3)(i). At a point `y` with a discrete valuation ring, `specializationAt hy h hne n` has values
+in $K^M_n(\kappa(y))$. `valueAt y hy` is the value of a section at a point of codimension at most one
+(`valueAt_symbolToSections`, `valueAt_unramifiedMilnorSectionsMap`). `restrictionToGenericPoints i hi n` is, for
+`i : Z ⟶ X` with `MapsGenericToCodimLEOne i`, the family of the pulled back values over the generic points of `Z`
+(`restrictionToGenericPoints_symbolToSections`, `restrictionToGenericPoints_comp`). Not formalized: that this
+family is unramified for a closed immersion of codimension one (Morel's axiom (A4)(i)), the independence of the
+flag ((A4)(ii)), and with them the restriction along closed immersions.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

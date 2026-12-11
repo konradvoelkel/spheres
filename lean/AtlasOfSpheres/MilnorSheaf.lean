@@ -28,7 +28,8 @@ morphisms, and the placeholder `KM` of `Core.lean` stays an axiom.
   rings (TauCeti), and compatibility is used on the fibre products only.
 
 Not formalized: the restriction along closed immersions by the specializations (Morel's
-Lemma 1.12, axiom (A4)), hence the sheaf on all morphisms and `KM`; that the map from the symbols
+Lemma 1.12; its first step, the specialization in codimension one, is `MilnorSpecialization.lean`,
+his axiom (A4) is open), hence the sheaf on all morphisms and `KM`; that the map from the symbols
 is an isomorphism on local rings (Kerz's Gersten theorem).
 -/
 

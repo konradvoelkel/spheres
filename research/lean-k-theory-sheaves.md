@@ -2,7 +2,8 @@
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
 > its second step are built (the Nisnevich sheaf of unramified Milnor K-theory on smooth schemes with flat
-> morphisms, Morel's Proposition 1.8; no closed immersions yet), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
+> morphisms, Morel's Proposition 1.8; the specialization in codimension one; no closed immersions yet, his
+> axiom (A4) is open), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
 > the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -338,11 +339,37 @@ be stated as a theorem. Agreed order:
         $X^{(1)}$. In Definition 1.9 the inclusion is part of (A3)(ii). I do not see how it follows from
         Definition 1.6. Here it is its own case: the elements of $E$ are units at $y$, so the residue is zero
         (`ord_eq_zero_of_forall_le_one`).
-   3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
-      one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
-      factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The
-      specialization of TauCeti depends on the uniformizer in general; on unramified classes it does not
-      (proved with layer 1: `milnorSpecialization_eq_of_mem_milnorUnramified`).
+   3. *Restriction along closed immersions* (the hard layer; its first step built, (A4) open): by the
+      specializations $s_v$ in codimension one (Lemma 1.12), factoring a closed immersion into such steps
+      (Lemma 1.13), with independence of the factorization from axiom (A4) on local schemes of dimension 2,
+      which Morel calls the hardest. The specialization of TauCeti depends on the uniformizer in general; on
+      unramified classes it does not (proved with layer 1: `milnorSpecialization_eq_of_mem_milnorUnramified`).
+      Specialization in codimension one (built, 2026-12-11, `lean/AtlasOfSpheres/MilnorSpecialization.lean`,
+      no `sorry`, standard axioms; Definition 1.9 to Lemma 1.13 with proofs read): the datum (D3),
+      `milnorUnramifiedSpecialization`; axiom (A3)(i) for every ramification index (TauCeti's formula for
+      the specialization along an extension, whose correction is a multiple of the residue) and (A3)(ii) in
+      the form "on the classes of a ring of integral elements the specialization is the reduction". At a
+      point $y$ of a scheme with a discrete valuation ring: `specializationAt`, with values in
+      $K^M_n(\kappa(y))$ (the residue field of the valuation is $\kappa(y)$), and (A3) along a morphism of
+      schemes. On sections: the value at a point of codimension at most one (`valueAt`), equal to the
+      evaluation on symbols and compatible with the restriction along flat morphisms; and for any morphism
+      $i\colon Z\to X$ that sends generic points to such points, the family of pulled back values over the
+      generic points of $Z$ (`restrictionToGenericPoints`), compatible with symbols and with flat morphisms
+      of $X$ (the square in the proof of Lemma 1.12). For a closed immersion of codimension one this family
+      is Morel's $s(i)$, as a family of classes.
+      Open, in this order: (a) that this family is unramified, that is a section over $Z$: axiom (A4)(i);
+      (b) the independence of the flag, (A4)(ii) and Lemma 1.13 (the lemma itself is elementary from (A4):
+      regular sequences, $SL_d=E_d$ over a local ring); (c) the gluing over open subschemes, the graph
+      factorization and functoriality (the end of the proof of Lemma 1.12). How Morel gets (A4) for a
+      graded datum (Theorem 1.46; (HA), (B4), (B5), Lemmas 1.43 and 1.45 and the first part of the proof
+      read): from the exact sequence $0\to M_*(F)\to M_*(F(T))\to\bigoplus_P M_{*-1}(F[T]/P)\to 0$ (his (HA),
+      Milnor's theorem for $K^M$), the residues on $\mathbb{A}^1$ over a discrete valuation ring ((B4)),
+      the identification of the kernel in dimension 2 ((B5)) and Gabber's presentation lemma to reduce a
+      local scheme of dimension 2 to $\mathbb{A}^1$ over a discrete valuation ring. TauCeti has the
+      polynomial filtration of $K^M_n(F(T))$ with its graded pieces and the residues at the monic
+      irreducible polynomials; I did not find the exact sequence as a statement, nor Gabber's lemma. The
+      other route to (A4)(i), that every unramified class on a regular local ring of dimension 2 is a
+      sum of symbols of units, is Kerz's Gersten theorem and no easier.
    4. *The sheaf and the comparison* (open): Morel's axioms as a structure with Theorem 1.11, `KM` as its instance,
       the map from `KMSymbols`, and the isomorphism over infinite perfect fields as a statement.
 3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, as a
@@ -376,7 +403,7 @@ Still open after this order:
 | Source | Where | What |
 |---|---|---|
 | Kerz 2009, Invent. Math. 175 | Konrad's library (SHA-256 `951052ff0cca5f97`) | pp. 1–4 (Theorems 1.1–1.3, Definition 2.1), the passage around Theorems 7.5, 7.6 |
-| Morel 2012, *$\mathbb{A}^1$-algebraic topology over a field* | Konrad's library (SHA-256 `e9b7ffedf4237f64`, the preprint form) | introduction; Definition 1.1 and the remarks after it; Definition 1.6, Remark 1.7, Proposition 1.8 with its proof, Definition 1.9 to (A4); start of §2.2 with Theorem 2.15; Lemma 2.36 |
+| Morel 2012, *$\mathbb{A}^1$-algebraic topology over a field* | Konrad's library (SHA-256 `e9b7ffedf4237f64`, the preprint form) | introduction; Definition 1.1 and the remarks after it; Definition 1.6, Remark 1.7, Proposition 1.8 with its proof; Definition 1.9 to Lemma 1.13 with proofs; in §1.3 the axioms (HA), (B4), (B5), Lemmas 1.43 and 1.45, Theorem 1.46 and the first part of its proof of (A4); start of §2.2 with Theorem 2.15; Lemma 2.36 |
 | Dahlhausen, arXiv 1509.01087 | ar5iv HTML | introduction, §2 (Definition 2.2, Proposition 2.3, Theorem 2.4), verbatim; the rest not |
 | Gille–Scully–Zhong, arXiv 1501.07631v2 | arXiv HTML | introduction to §5.2, Definition 5.1, Theorem 5.4 and the paragraph after it, verbatim; §6 not |
 | Kerz 2010, J. Algebraic Geom. 19 | Konrad's library (SHA-256 `7420535906f68f27`, the published version) | pp. 173–185: introduction, §1 with Theorem 7, Propositions 9 and 10 and their proofs, Remark 11; in §2 the statements of Conjecture 12, Theorem 13, Propositions 14 and 16; the proof of Theorem 13 not |
