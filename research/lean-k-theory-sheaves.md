@@ -1,8 +1,8 @@
 # The K-theory sheaves in Lean: which definition
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built (the presheaf on smooth schemes with flat morphisms and its sheaf condition for
-> Nisnevich coverings, not yet as a sheaf on a site), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
+> its second step are built (the Nisnevich sheaf of unramified Milnor K-theory on smooth schemes with flat
+> morphisms, Morel's Proposition 1.8; no closed immersions yet), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
 > the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -305,9 +305,13 @@ be stated as a theorem. Agreed order:
       over generic points are generic, points over a discrete valuation ring have one with index one, and the
       glued family is unramified by the descent along an extension of index one with the same residue field
       (`mem_milnorUnramified_of_etale`, Morel's (A1), second half).
-      Open: the Nisnevich topology on `SmFlat` and the sheaf condition in its terms (the covering sieves of
-      a topology restricted from all schemes need not contain a covering family with flat members by
-      definition; to check).
+      The sheaf (built, 2026-12-11, `lean/AtlasOfSpheres/MilnorSheaf.lean`, no `sorry`, standard axioms):
+      `smFlatNisnevichTopology`, the topology on `SmFlat` of the coverage of the families whose underlying
+      morphisms form a Nisnevich covering (the fibre product of a member with a flat morphism stays in the
+      category; the forgetful functor to `Sm/k` with all morphisms is not locally full, so the topology is
+      not restricted from there), and `isSheaf_unramifiedMilnorPresheaf`: the presheaf is a sheaf for it,
+      `unramifiedMilnorSheaf k n`. This is Morel's Proposition 1.8 for Milnor K-theory, on a category that
+      contains his.
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The

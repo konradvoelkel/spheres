@@ -15,8 +15,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The sheaf condition of the unramified sections of `MilnorSections.lean` for a Nisnevich covering
 (TauCeti's `IsNisnevichCovering`) of schemes with regular local rings, such as smooth schemes over
 a field: the second half of Morel's Proposition 1.8 (*`𝔸¹`-algebraic topology over a field*, §1.1)
-for Milnor K-theory, as a statement about coverings. It is not yet a statement about a Grothendieck
-topology, and the placeholder `KM` of `Core.lean` stays an axiom.
+for Milnor K-theory, as a statement about coverings. `MilnorSheaf.lean` turns it into a sheaf on a
+site. The placeholder `KM` of `Core.lean` stays an axiom.
 
 **Points with a discrete valuation ring.** Such a point has exactly one proper generization, a
 generic point of a component (`IsDVRPoint.exists_generization`, `IsDVRPoint.generization_unique`),
@@ -44,9 +44,8 @@ are those of the local rings, `residueField_algebraMap_surjective_of_etale`).
   the second if the first has that of the base (TauCeti;
   `degreeMap_residueFieldMap_eq_of_pullback`); it is unramified by the descent.
 
-Not formalized: the Nisnevich topology on the smooth schemes with flat morphisms and the sheaf
-condition in its terms; the restriction along closed immersions (Morel's Lemma 1.12, axiom (A4)),
-hence the sheaf on all morphisms and `KM`.
+Not formalized: the restriction along closed immersions (Morel's Lemma 1.12, axiom (A4)), hence
+the sheaf on all morphisms and `KM`.
 -/
 
 universe u

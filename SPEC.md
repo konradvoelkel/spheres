@@ -874,8 +874,15 @@ is a generic point (`coheight_eq_zero_of_etale`), a point over a point with a di
 (`isDVRPoint_of_etale`), and at a point with the residue field of its image a class whose pullback is unramified is
 unramified (`mem_milnorUnramified_of_etale`). For a Nisnevich covering, sections are determined by their
 restrictions (`unramifiedMilnorSections_ext_of_isNisnevichCovering`), and sections on the members that agree on the
-fibre products come from a section of the base (`exists_unramifiedMilnorSections_of_isNisnevichCovering`). Not
-formalized: the Nisnevich topology on `SmFlat` and the sheaf condition in its terms.
+fibre products come from a section of the base (`exists_unramifiedMilnorSections_of_isNisnevichCovering`).
+
+The eighteenth part (2026-12-11, `MilnorSheaf.lean`): the sheaf. `smFlatNisnevichCoverage S` is the coverage on
+`SmFlat S` of the families whose underlying morphisms form a Nisnevich covering, `smFlatNisnevichTopology S` its
+topology; the fibre product of a member with a flat morphism is an object of `SmFlat S` with flat projections
+(`SmFlat.pullbackObj`). `isSheaf_unramifiedMilnorPresheaf`: `unramifiedMilnorPresheaf k n` is a sheaf for it,
+`unramifiedMilnorSheaf k n`; Morel's Proposition 1.8 for Milnor K-theory. `isSheafFor_coyoneda_of_existsUnique` is
+the sheaf condition of a presheaf of abelian groups on elements. Not formalized: the restriction along closed
+immersions, so this is not a sheaf on `Sm/k` with all morphisms and not `KM`.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
