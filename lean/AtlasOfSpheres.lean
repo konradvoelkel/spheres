@@ -35,6 +35,7 @@ import AtlasOfSpheres.MilnorSheaf
 import AtlasOfSpheres.MilnorSpecialization
 import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorComparison
+import AtlasOfSpheres.MilnorImproved
 import AtlasOfSpheres.MilnorWitt
 import AtlasOfSpheres.MilnorWittResidue
 import AtlasOfSpheres.UnramifiedSheaf

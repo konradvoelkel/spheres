@@ -957,6 +957,18 @@ over a field are meant, and as the placeholders `GWSm k`, `WittSheafSm k : AbShe
 morphisms is meant or the base is not a field (`NOT_A_FIELD` in `scripts/atlas/lean.py`). No link between the
 placeholders and the definitions is stated.
 
+The twenty-fifth part (2026-12-11, `MilnorImproved.lean`): improved Milnor K-theory (Gabber; Kerz 2010), its own
+object beside `KM`, `KMSymbols` and `KMPointwise`. `unitContent σ A` is the submonoid of the polynomials in the
+variables `σ` whose coefficients generate the unit ideal, `RatRing σ A` the localization $A(t_i,i\in\sigma)$,
+functorial in $A$ and in injective maps of the variables; `improvedMilnorK A n` is the kernel of
+$K^M_n(A(t))\to K^M_n(A(t_1,t_2))$, the difference of $t\mapsto t_1$ and $t\mapsto t_2$, with
+`milnorKToImproved A n` from $K^M_n(A)$; `KMImproved k n : AbSheaf k` is the Nisnevich sheafification of
+$U\mapsto\hat K^M_n(\Gamma(U,\mathcal{O}))$ and `kmSymbolsToImproved k n : KMSymbols k n ⟶ KMImproved k n`.
+The comparison is the `Prop` `ImprovedIsUnramified k n`: an isomorphism of the restriction of `KMImproved k n`
+to the flat morphisms with `KM k n` that is compatible with the maps from the sheaf of symbols (Kerz 2010,
+Proposition 10 (8) with (4)); it is neither proved nor assumed, and no map from `KMImproved` to `KM` is
+constructed.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

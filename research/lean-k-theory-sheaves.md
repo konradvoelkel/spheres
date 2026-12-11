@@ -7,7 +7,9 @@
 > sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). `KMW` is a
 > definition by the same pattern since 2026-12-11 (`MilnorWittSheaf.lean`), with the placeholder `KMWSm`. `GW` and
 > `WittSheaf` are `KMW` in degrees 0 and −1 (§4.2; the choice is Claude's and waits for Konrad's word), with
-> Morel's Lemma 2.10 proved for 2 invertible. Next (Konrad, 2026-12-11): Kerz's improved Milnor K-theory. `KM` stays Morel's sheaf:
+> Morel's Lemma 2.10 proved for 2 invertible. Kerz's improved Milnor K-theory is built as its own object with the comparison as a statement
+> (`MilnorImproved.lean`, `KMImproved`, `ImprovedIsUnramified`; 2026-12-11). With it the order of 2026-12-11 is
+> through. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
 > `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -117,9 +119,12 @@ $\mathbf{K}^M_n$ := the Nisnevich sheaf of $U\mapsto\hat K^M_n(\Gamma(U,\mathcal
   naive presheaf, $U\mapsto\ker[K^M_n(\Gamma(U)(t))\to K^M_n(\Gamma(U)(t_1,t_2))]$. The two have the same stalks
   at local rings ($A(t)$ is local for local $A$, and $A\mapsto A(t)$, Milnor K-theory and kernels commute with
   filtered colimits). Not formalized, and not needed for the definition.
-- Effort: two to three sessions. New: the rings $A(t)$ and $A(t_1,t_2)$ for a commutative ring (that the polynomials
-  with unit content form a submonoid, by reduction modulo the maximal ideals), their functoriality, the kernel as a
-  functor to abelian groups. It contains (M1)'s presheaf, so nothing of (M1) would be thrown away.
+- Built 2026-12-11 as `KMImproved` (`lean/AtlasOfSpheres/MilnorImproved.lean`): the rings
+  $A(t_i,i\in\sigma)$ for a commutative ring (the polynomials with unit content form a submonoid, by reduction
+  modulo the maximal ideals), functorial in the ring and in the variables; the kernel as a functor to abelian
+  groups; its Nisnevich sheaf on all morphisms, with the map from `KMSymbols`. The comparison with `KM` is the
+  statement `ImprovedIsUnramified k n` (Proposition 10 (8) with (4)), neither proved nor assumed; the map to
+  `KM` is not constructed, since its definition already needs (4).
 
 **(M3) The unramified sheaf by residues** (Morel, *$\mathbb{A}^1$-algebraic topology over a field*, §2.2, on the
 unramified $\mathcal{F}_k$-data of §1.1, Theorem 1.11): sections over an irreducible $X$ are the classes of

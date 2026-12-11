@@ -115,9 +115,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   same sheaves.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
-  decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. Next in the order (Konrad, 2026-12-11):
-  Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
-  2026-12-11).
+  decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
+  the symbols, `KMW`, `GW` and `WittSheaf`, Kerz's improved Milnor K-theory) is through; what is next is
+  Konrad's to say.
 
   Waiting for Konrad: `GW k := KMW k 0`, `WittSheaf k := KMW k (-1)` is Claude's reading of "the same
   pattern" (§4.2 of the note). Open for `GW` and `WittSheaf`: Morel's Lemma 2.10 in characteristic 2 (needs the
@@ -133,7 +133,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   rewrite `KM` as an instance of `UnramifiedTheory`.
 
   Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
-  comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); that the symbol $\{1+t,1+t\}$ is
+  comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); `ImprovedIsUnramified k n` over every
+  field (Kerz 2010, Proposition 10 (8); `MilnorImproved.lean`), for which first $K^M_n(F)=\hat K^M_n(F)$ for a
+  field (his (4)), the map `KMImproved` to `KM`, and that $\hat K^M_n$ commutes with filtered colimits; that the symbol $\{1+t,1+t\}$ is
   non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings only); on a regular local ring a
   class of $K^M_n(A)$ that is zero in the fraction field is zero in every residue field (induction on the
   dimension; the step at one discrete valuation is proved, `map_residue_comp_eq_zero`); `KMPointwise` in

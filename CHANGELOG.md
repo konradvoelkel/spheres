@@ -71,6 +71,9 @@
   invertible (`MilnorWittForms.lean`): $GW(F)\cong K^{MW}_0(F)$ and $W(F)\cong K^{MW}_n(F)$ for $n<0$, with
   TauCeti's rings of quadratic forms; so the sections of `GW` and `WittSheaf` over such a field are these rings.
   New placeholders `GWSm`, `WittSheafSm` for the sheaves on all morphisms and over $\mathbb{Z}_{(r)}$.
+- Kerz's improved Milnor K-theory in Lean (`MilnorImproved.lean`): the rings $A(t_1,\dots,t_m)$, the groups
+  $\hat K^M_n(A)$, the sheaf `KMImproved k n` with the map from the sheaf of symbols, and the comparison with
+  `KM` as a cited statement (`ImprovedIsUnramified`, Kerz 2010, Proposition 10 (8); not proved).
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols
