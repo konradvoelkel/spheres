@@ -31,12 +31,12 @@ theorem bh_eta_periodic_over_c_zero (m : ℤ) (h : m ≥ 1 ∧ (m % 4 = 1 ∨ m 
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_over_c_zero
 
--- ATLAS-STUB-BEGIN: bh_eta_periodic_stem_0  sha256:27976505d33a3ed9
+-- ATLAS-STUB-BEGIN: bh_eta_periodic_stem_0  sha256:a38bd1cc7c813beb
 /-- Atlas family `bh_eta_periodic_stem_0`: Stem 0 is the Witt sheaf.
 Status proved; verification citation_checked; base perfect field k (requires: char_ne_2).
 Value: W. See https://spheres.konradvoelkel.com/eta-periodic/f/bh_eta_periodic_stem_0/ -/
 theorem bh_eta_periodic_stem_0 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (m : ℤ) (h : m = 0) :
-    AbSheaf.Iso (EtaPeriodicPi k m) (WittSheaf k) := by
+    AbSheaf.Iso (EtaPeriodicPi k m) (WittSheafSm k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bh_eta_periodic_stem_0

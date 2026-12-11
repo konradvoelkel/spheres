@@ -131,12 +131,12 @@ theorem simplicial_circle_higher_vanishing (k : Type*) [Field k] [PerfectField k
   sorry
 -- ATLAS-STUB-END: simplicial_circle_higher_vanishing
 
--- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:12934cb709ce2b8e
+-- ATLAS-STUB-BEGIN: aww_a3_witt_line  sha256:165c93df10f220b3
 /-- Atlas family `aww_a3_witt_line`: The Witt line of $\pi_3(\mathbb{A}^3\smallsetminus0)$.
 Status proved; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
 Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_a3_witt_line/ -/
 theorem aww_a3_witt_line (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (j : ℤ) (h : j ≥ 6) (h1 : 0 ≤ 3 + j) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) (Int.toNat (3 + j)) j.toNat) (WittSheaf k) := by
+    AbSheaf.Iso (UnstablePi k (MotSphere k 5 3) (Int.toNat (3 + j)) j.toNat) (WittSheafSm k) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: aww_a3_witt_line
@@ -201,12 +201,12 @@ theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ
   sorry
 -- ATLAS-STUB-END: abh_first_stem_suspended
 
--- ATLAS-STUB-BEGIN: p1_contracted_witt  sha256:3045e7701c652ed3
+-- ATLAS-STUB-BEGIN: p1_contracted_witt  sha256:535e30c63e9e29f3
 /-- Atlas family `p1_contracted_witt`: $\pi_{b+1,b}(\mathbb{P}^1)\cong\W$ for $b\geq3$, the contractions of $\pi_1(\mathbb{P}^1)$ past $\GW$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: W. See https://spheres.konradvoelkel.com/motivic-unstable/f/p1_contracted_witt/ -/
 theorem p1_contracted_witt (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 3) (h1 : 0 ≤ b + 1) :
-    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) (Int.toNat (b + 1)) b.toNat) (AbSheaf.toGrp (WittSheaf k)) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) (Int.toNat (b + 1)) b.toNat) (AbSheaf.toGrp (WittSheafSm k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: p1_contracted_witt

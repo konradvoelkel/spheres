@@ -113,14 +113,18 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, the K-theory sheaves `GW`, `WittSheaf`, `KMSm`, `KMWSm` (with `GWSheaf`). `KM` and `KMW` are
-  defined on the smooth schemes with flat morphisms; what is built and decided is in
-  `research/lean-k-theory-sheaves.md` §4, §4.1. The order (Konrad, 2026-12-11), each as its own object on the
-  flat morphisms with a placeholder for the extension to all morphisms where the atlas needs it:
-  1. `GW` and `WittSheaf`: TauCeti has the Witt and Grothendieck–Witt rings of a field with 2 invertible; the
-     unramified sheaves are missing.
-  2. Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
-     2026-12-11).
+- [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
+  `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
+  decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. Next in the order (Konrad, 2026-12-11):
+  Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
+  2026-12-11).
+
+  Waiting for Konrad: `GW k := KMW k 0`, `WittSheaf k := KMW k (-1)` is Claude's reading of "the same
+  pattern" (§4.2 of the note). Open for `GW` and `WittSheaf`: Morel's Lemma 2.10 in characteristic 2 (needs the
+  Grothendieck–Witt ring of symmetric bilinear forms); the second residue of the Witt ring and that it is the
+  residue of `MilnorWittResidue.lean` under the comparison; that the comparison is a ring isomorphism; the
+  statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for `(GW ℝ).sections`. Morel's sentence
+  after his Lemma 2.9 ("the first two relations imply the third one") as a Dissent entry (§4.2).
 
   Open beside it, for `KMW` (`MilnorWitt.lean`, `MilnorWittResidue.lean`): that $K^{MW}_*(F)$ is the direct
   sum of its graded pieces; that the residue lowers the degree by one; Morel's Theorem 2.22 and his Remark 2.2

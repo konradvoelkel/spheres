@@ -66,6 +66,11 @@
   classes on fields (`UnramifiedSheaf.lean`, Morel's Proposition 1.8). The atlas statements that need the
   sections over a field mention no placeholder any more; those about sheaves on all morphisms use the new
   placeholder `KMWSm`.
+- `GW` and `WittSheaf` are definitions in Lean (`WittSheaves.lean`): unramified Milnor–Witt K-theory in degrees
+  0 and −1 on the smooth $k$-schemes with flat morphisms. Morel's Lemma 2.10 is proved for fields with 2
+  invertible (`MilnorWittForms.lean`): $GW(F)\cong K^{MW}_0(F)$ and $W(F)\cong K^{MW}_n(F)$ for $n<0$, with
+  TauCeti's rings of quadratic forms; so the sections of `GW` and `WittSheaf` over such a field are these rings.
+  New placeholders `GWSm`, `WittSheafSm` for the sheaves on all morphisms and over $\mathbb{Z}_{(r)}$.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

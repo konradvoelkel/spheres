@@ -111,12 +111,12 @@ theorem rondigs_spec_z_zero_line (w : ℤ) (h : w ≠ 0) :
   sorry
 -- ATLAS-STUB-END: rondigs_spec_z_zero_line
 
--- ATLAS-STUB-BEGIN: rondigs_z_p_witt_line  sha256:bd7eaea2c942320b
+-- ATLAS-STUB-BEGIN: rondigs_z_p_witt_line  sha256:717043f97edf881c
 /-- Atlas family `rondigs_z_p_witt_line`: The Witt line over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
 Value: W. See https://spheres.konradvoelkel.com/motivic-stable/f/rondigs_z_p_witt_line/ -/
 theorem rondigs_z_p_witt_line (r : ℕ) [Fact r.Prime] (hr : 5 < r) (w : ℤ) (h : w > 0) :
-    Nonempty ((StablePi (IntLocalization r) w w).sections ≃+ (WittSheaf (IntLocalization r)).sections) := by
+    Nonempty ((StablePi (IntLocalization r) w w).sections ≃+ (WittSheafSm (IntLocalization r)).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: rondigs_z_p_witt_line

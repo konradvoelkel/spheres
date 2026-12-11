@@ -24,6 +24,7 @@ import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
 import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorWittSheaf
+import AtlasOfSpheres.WittSheaves
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -163,13 +164,21 @@ use the placeholder `KMSm`, and no link between the two is stated. -/
 `k`-schemes with all morphisms, Morel's Theorem 1.11. -/
 axiom KMSm (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
-/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖`. Its sections over a field: TauCeti's
-`TauCeti.WittGrothendieckRing k`, with its rank and signature. -/
-axiom GW (k : Type u) [CommRing k] : AbSheaf k
+/-! The Grothendieck–Witt sheaf `𝐆𝐖` and the Witt sheaf `𝐖` over a field are real definitions since
+2026-12-11 (`AtlasOfSpheres/WittSheaves.lean`): `GW k` and `WittSheaf k`, unramified Milnor–Witt
+K-theory in degrees `0` and `-1` on the smooth `k`-schemes with the flat morphisms. With `2`
+invertible their sections over `Spec k` are TauCeti's `WittGrothendieckRing k` and `WittRing k`
+(`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). The atlas's values over a field use them. Their
+extensions to all morphisms, and the sheaves over a base that is not a field, are the placeholders
+`GWSm` and `WittSheafSm`; no link is stated. -/
 
-/-- Placeholder: the Witt sheaf `𝐖`. Its sections over a field with `2` invertible: TauCeti's
-`TauCeti.WittRing k` (`≅ ℤ` for real closed fields, `≅ ℤ/2` for separably closed ones). -/
-axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
+/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖` on the smooth `k`-schemes with all morphisms,
+over a field the extension of `GW`. -/
+axiom GWSm (k : Type u) [CommRing k] : AbSheaf k
+
+/-- Placeholder: the Witt sheaf `𝐖` on the smooth `k`-schemes with all morphisms, over a field
+the extension of `WittSheaf`. -/
+axiom WittSheafSm (k : Type u) [CommRing k] : AbSheaf k
 
 /-- The motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)` over `Spec k`, for all integers
 `s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension

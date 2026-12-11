@@ -165,13 +165,13 @@ theorem motivic_stable_pi_0_0_spec_z :
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_0_0_spec_z
 
--- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z_p  sha256:fdf64744e8bc1409
+-- ATLAS-STUB-BEGIN: motivic_stable_pi_0_0_spec_z_p  sha256:402b190cfe685cab
 /-- Atlas `motivic_stable_pi_0_0_spec_z_p`: $\pi_{0,0}(\mathbb{1})$ over $\operatorname{Spec}\mathbb{Z}_{(p)}$, $p>5$.
 Status proved; verification citation_checked; base \operatorname{Spec}\mathbb{Z}_{(p)}, p>5 prime (requires: none).
 Value: GW.
 See https://spheres.konradvoelkel.com/motivic-stable/e/motivic_stable_pi_0_0_spec_z_p/ -/
 theorem motivic_stable_pi_0_0_spec_z_p (r : ℕ) [Fact r.Prime] (hr : 5 < r) :
-    Nonempty ((StablePi (IntLocalization r) 0 0).sections ≃+ (GW (IntLocalization r)).sections) := by
+    Nonempty ((StablePi (IntLocalization r) 0 0).sections ≃+ (GWSm (IntLocalization r)).sections) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: motivic_stable_pi_0_0_spec_z_p

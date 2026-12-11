@@ -114,23 +114,28 @@ REQUIRE = {
     "q_1_mod_4": "(hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1)",
     "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
 }
-# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm` and `KMWSm` are the
-# placeholders for Milnor and Milnor–Witt K-theory on all morphisms of smooth schemes (Core.lean)
+# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm`, `KMWSm`, `GWSm` and
+# `WittSheafSm` are the placeholders for the sheaves on all morphisms of smooth schemes (Core.lean)
 SHEAF_LEAN = {
     "KMW": "KMWSm {k} #0",
     "KM": "KMSm {k} #0",
-    "GW": "GW {k}",
-    "W": "WittSheaf {k}",
+    "GW": "GWSm {k}",
+    "W": "WittSheafSm {k}",
     "Z": "ZSheaf {k}",
     "Gm": "GmSheaf {k}",
 }
 # sheaves whose sections over the field are a real definition on another site: `KM` and `KMW` are Morel's
 # unramified sheaves on the smooth schemes with flat morphisms (MilnorKM.lean, MilnorWittSheaf.lean), with
-# sections K^M_n(k) and K^MW_n(k)
+# sections K^M_n(k) and K^MW_n(k); `GW` and `WittSheaf` are `KMW` in degrees 0 and -1 (WittSheaves.lean)
 SHEAF_SECTIONS_LEAN = {
     "KM": "KM {k} #0",
     "KMW": "KMW {k} #0",
+    "GW": "GW {k}",
+    "W": "WittSheaf {k}",
 }
+# the bases that are not fields (`BASE_FIELD`): these definitions need a field, so the sections over such a
+# base stay with the placeholder
+NOT_A_FIELD = frozenset({"ℤ", "(IntLocalization r)"})
 # the atlas's Lean namespace and folder
 FOLDER = {
     "motivic_unstable": "Unstable",
@@ -767,7 +772,9 @@ def group(t: T.Term, ctx: Ctx) -> str:
         )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
-            sh = SHEAF_SECTIONS_LEAN.get(t.id, SHEAF_LEAN[t.id])
+            sh = SHEAF_LEAN[t.id]
+            if ctx.fld not in NOT_A_FIELD:
+                sh = SHEAF_SECTIONS_LEAN.get(t.id, sh)
             return f"({_fill(sh, t.idx, ctx)}).sections"
         sym = ctx.symbols.get(t.id) or {}
         if sym.get("role") == "cell":

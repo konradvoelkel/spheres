@@ -11,13 +11,13 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:fe966852b25249b6
+-- ATLAS-STUB-BEGIN: pi_3_2_of_s_2_1  sha256:9bcf2ab82b599cd9
 /-- Atlas `pi_3_2_of_s_2_1`: Unstable motivic Hopf map group.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: GW. Missing mathlib notions: grothendieck_witt_ring, a1_homotopy_sheaf, contraction.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_3_2_of_s_2_1/ -/
 theorem pi_3_2_of_s_2_1 (k : Type*) [Field k] [PerfectField k] :
-    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 3 2) (AbSheaf.toGrp (GW k)) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 3 2) (AbSheaf.toGrp (GWSm k)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_3_2_of_s_2_1

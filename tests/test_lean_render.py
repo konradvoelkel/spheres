@@ -59,6 +59,26 @@ def test_groups(plain: str, group: str) -> None:
     assert L.group(T.parse(plain, DOM.voc), ctx()) == group
 
 
+@pytest.mark.parametrize(
+    ("plain", "fld", "group"),
+    [
+        # over a field the sections are those of the definitions on the flat morphisms (WittSheaves.lean)
+        ("GW", "ℝ", "(GW ℝ).sections"),
+        ("W", "k", "(WittSheaf k).sections"),
+        # these definitions need a field: over ℤ and ℤ_(r) the sections stay with the placeholders
+        ("GW", "(IntLocalization r)", "(GWSm (IntLocalization r)).sections"),
+        (
+            "W",
+            "(IntLocalization r)",
+            "(WittSheafSm (IntLocalization r)).sections",
+        ),
+        ("K^MW_2", "ℤ", "(KMWSm ℤ 2).sections"),
+    ],
+)
+def test_sheaf_sections_need_a_field(plain: str, fld: str, group: str) -> None:
+    assert L.group(T.parse(plain, DOM.voc), ctx(fld)) == group
+
+
 def test_extensions_become_existentials() -> None:
     c = ctx()
     v = domain.Value("", "", T.parse("Z/3 + (Z/2 . Z)", DOM.voc))

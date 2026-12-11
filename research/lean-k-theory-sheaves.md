@@ -5,11 +5,11 @@
 > (`lean/AtlasOfSpheres/MilnorKM.lean`). Its extension to all morphisms (his Theorem 1.11) is the placeholder
 > `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. The comparison from the
 > sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). `KMW` is a
-> definition by the same pattern since 2026-12-11 (`MilnorWittSheaf.lean`), with the placeholder `KMWSm`. Next,
-> in this order (Konrad, 2026-12-11): `GW` and the Witt sheaf (open: which definition, §4.2), Kerz's improved
-> Milnor K-theory. `KM` stays Morel's sheaf:
+> definition by the same pattern since 2026-12-11 (`MilnorWittSheaf.lean`), with the placeholder `KMWSm`. `GW` and
+> `WittSheaf` are `KMW` in degrees 0 and −1 (§4.2; the choice is Claude's and waits for Konrad's word), with
+> Morel's Lemma 2.10 proved for 2 invertible. Next (Konrad, 2026-12-11): Kerz's improved Milnor K-theory. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
-> `KMSm`, `KMWSm`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
+> `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
 > wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.
@@ -442,6 +442,35 @@ Still open after this order:
 - The base $\mathbb{Z}_{(r)}$ (`rondigs_z_p_witt_line` and one `GW` statement): Morel works over a field, so these
   need another definition or stay placeholders.
 - `GWSheaf k j n` stays a placeholder.
+
+### 4.2 `GW` and `WittSheaf` (2026-12-11; Claude's choice, not yet Konrad's)
+
+Built: `GW k := KMW k 0` and `WittSheaf k := KMW k (-1)` (`lean/AtlasOfSpheres/WittSheaves.lean`), on the flat
+morphisms, with the placeholders `GWSm` and `WittSheafSm` for all morphisms and for bases that are not fields.
+
+- Why this reading of "the same pattern". The other reading is the unramified sheaf of the theory
+  $F\mapsto GW(F)$ with the rings of forms. TauCeti has these rings only with 2 invertible, and a theory of
+  unramified classes (`UnramifiedTheory`) needs a group for every field; one of the atlas's statements is about
+  characteristic 2 alone. Morel has $\mathbf{GW}$ and $\mathbf{W}$ as $\mathbf{K}^{MW}_0$ and
+  $\mathbf{K}^{MW}_{-1}$ (his Lemma 2.10 on fields), and the atlas's vocabulary already reads
+  $\mathbf{K}^{MW}_0$ as $\mathbf{GW}$ and $\mathbf{K}^{MW}_n$, $n<0$, as $\mathbf{W}$ (`data/atlas.yaml`,
+  `normalize` of `KMW`, with Morel's introduction as the locator).
+- What makes the two readings the same where both exist: Lemma 2.10 is proved for 2 invertible
+  (`MilnorWittForms.lean`), $GW(F)\cong K^{MW}_0(F)$ and $W(F)\cong K^{MW}_n(F)$ for $n<0$. The proof is not
+  Morel's (his goes through $J^n(F)=I^n(F)\times_{i^n(F)}K^M_n(F)$): injectivity by the two ring homomorphisms
+  $K^{MW}_*(F)\to W(F)$ ($\eta\mapsto1$, $[a]\mapsto\langle a\rangle-1$) and $K^{MW}_*(F)\to\mathbb{Z}$
+  ($\eta,[a]\mapsto0$), mine, not from a source; existence of the map by Witt's chain theorem.
+- What the names contain beyond what is proved (said at once, as agreed): in characteristic 2, Lemma 2.10
+  itself (Morel's $GW(F)$ is that of symmetric bilinear forms there; neither library has it); in every
+  characteristic, that the classes unramified at $v$ are those with zero second residue
+  $W(F)\to W(\kappa(v))$ (not in TauCeti; Morel's Theorem 2.15 defines the residue on $K^{MW}$ only), and that
+  the comparison is one of rings (`gwToMW` is additive and multiplicative on the $\langle a\rangle$; the ring
+  statement is not written).
+- A doubtful sentence in the source, found on the way: after Lemma 2.9 Morel writes that in characteristic
+  $\neq2$ "the first two relations imply the third one". They do not over $\mathbb{F}_3$: relations (i), (ii)
+  alone give $\mathbb{Z}[\mathbb{F}_3^\times]=\mathbb{Z}^2$, while $GW(\mathbb{F}_3)=\mathbb{Z}\oplus\mathbb{Z}/2$
+  (relation (iii) for $u=v=1$ gives $2\langle1\rangle=2\langle-1\rangle$). Mine, not from a source; not yet a
+  Dissent entry.
 
 ## 5. What was read, in one place
 
