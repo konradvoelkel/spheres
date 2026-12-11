@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 — Fasel's second e-mail: Theorem 7.2.2(3) holds at $d=3$, and the first stem of $(\mathbb{P}^1)^{\wedge2}$
+
+- The erratum on Asok–Bachmann–Hopkins' Theorem 7.2.2(3) is narrowed from $d=2,3$ to $d=2$: by personal
+  communication (Jean Fasel, 11 December) the form holds at $d=3$, as Asok–Fasel–Williams prove on
+  $(\mathbb{P}^1)^{\wedge3}$; the cells at $r>0$ follow by contraction (not entered yet).
+- New family `fasel_first_stem_p1_wedge_2`, announced: $\pi_{3+r,r}((\mathbb{P}^1)^{\wedge2})\cong\KMW_{4-r}\oplus\pi_{2+r,r}(\mathbb{A}^2\smallsetminus0)$,
+  stated without proof in the same e-mail; the first value of the atlas that rests on a personal communication
+  alone (Konrad, 2026-12-11). It is one suspension below the sphere of (3) at $d=2$, whose cells stay open.
+- Vocabulary: the cell symbol $\pi_{a,b}(S^{p,q})$ of the motivic unstable atlas.
+
 ## 2026-12-11 — Lean: the sheaf of Milnor symbols, and why it is not $\mathbf{K}^M$ over $\mathbb{F}_2$
 
 - `MilnorSymbols.lean` (non-generated, no `sorry`, standard axioms): `KMSymbols k n`, the Nisnevich sheaf of

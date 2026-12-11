@@ -4369,3 +4369,31 @@ The reasons for the characteristic restrictions (grouping is the atlas's):
 Result: no source behind a characteristic restriction of the atlas says the restriction is there only for lack of
 resolution. Where a source names resolution or its replacements (Hoyois–Kelly–Østvær, Asok–Bachmann–Hopkins, Levine
 2014, Zargar), it names other reasons beside it.
+
+## Log, 2026-12-11 (Claude, Fasel's second e-mail: Theorem 7.2.2(3) at $d=3$, and the first stem of $(\mathbb{P}^1)^{\wedge2}$)
+
+The follow-up question of 2026-12-10 asked whether the sequence of Asok–Bachmann–Hopkins' Theorem 7.2.2(3) holds on
+$S^{3+d,d}$ at $d=3$ (and perhaps $d=2$), since Asok–Fasel–Williams give exactly that form for $\pi_4((\mathbb{P}^1)^{\wedge3})$.
+Fasel answered on 2026-12-11; read that day. Theorem 7.2.2 re-read in the cached text of arXiv 2306.04631v3 (lines
+around Theorem 7.2.2; the indices as on the rendered p. 70 read on 2026-12-07).
+
+- 2026-12-11 | FaselPersonalCommunication2026b (e-mail of 11 December 2026) | first sentence | "You're right about
+  $\pi_4((\mathbb{P}^1)^3)$": at $d=3$ the form of (3) holds, as Asok–Fasel–Williams prove at $r=0$ | erratum
+  `abh_2023_thm_7_2_2_part_3_small_d` narrowed from $d=2,3$ to $d=2$ (title, statement, resolution, atlas choice,
+  sources); families `abh_first_stem_s3`, `abh_first_stem_suspended` (statement, citation, verification note)
+- 2026-12-11 | FaselPersonalCommunication2026b | second and third sentences | the form "is definitely not correct" for
+  $\pi_3((\mathbb{P}^1)^2)$; "one can show" $\pi_3((\mathbb{P}^1)^2)=\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$, not
+  known to him in the literature | new family `fasel_first_stem_p1_wedge_2`, status `announced` (no proof given),
+  `citation_checked` for the statement as written; the contractions for $r>0$ and the base (perfect field; the e-mail
+  names none) are the atlas's
+- 2026-12-11 | the indices, the atlas's reading | Theorem 7.2.2(3) at $d=2$ is about $\pi_{4+r,r}(S^{5,2})$, one simplicial
+  suspension above $(\mathbb{P}^1)^{\wedge2}=S^{4,2}$; at $d=3$ the two coincide, $S^{6,3}=(\mathbb{P}^1)^{\wedge3}$. So
+  the decomposition fills the neighbouring cells $\pi_{3+r,r}(S^{4,2})$ and leaves $\pi_{4+r,r}(S^{5,2})$ open | erratum
+  resolution text; erratum `abh_2023_thm_7_2_2_part_2_even_d` (resolution text: consistent with reading (a), decides
+  nothing without $\pi_{4,0}(S^{5,2})$)
+- 2026-12-11 | the atlas's step | contracting Asok–Fasel–Williams' $0\to\KM_5/24\to\pi_{4,0}(S^{6,3})\to\GWsh^3_4\to0$
+  $r$ times gives the form of (3) at $d=3$ for every $r\geq0$; at $r=5$ it gives $\mathbb{Z}/24$, as
+  `afw_pi_9_5_of_s_6_3` has | erratum text; the cells $1\leq r\leq4$ are not entered
+
+The vocabulary gained the cell symbol `pi_mot_unstable` ($\pi_{a,b}(S^{p,q})$, a cell of the motivic unstable atlas),
+so that the new family's value is a term.

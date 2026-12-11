@@ -221,4 +221,14 @@ theorem abh_first_stem_punctured_high (k : Type*) [Field k] [CharZero k] (d j : 
   sorry
 -- ATLAS-STUB-END: abh_first_stem_punctured_high
 
+-- ATLAS-STUB-BEGIN: fasel_first_stem_p1_wedge_2  sha256:62f525091e611cba
+/-- Atlas family `fasel_first_stem_p1_wedge_2`: First stem of $(\mathbb{P}^1)^{\wedge2}$ splits as $\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$.
+Status announced; verification citation_checked; base perfect field k (requires: none).
+Value: K^MW_@{4-r} + pi_{@{2+r},@{r}}(S^{3,2}). See https://spheres.konradvoelkel.com/motivic-unstable/f/fasel_first_stem_p1_wedge_2/ -/
+theorem fasel_first_stem_p1_wedge_2 (k : Type*) [Field k] [PerfectField k] (r : ℤ) (h : r ≥ 0) (h1 : 0 ≤ 3 + r) (h2 : 0 ≤ 2 + r) :
+    AbSheaf.Iso (UnstablePi k (MotSphere k 4 2) (Int.toNat (3 + r)) r.toNat) (AbSheaf.sum (KMW k (4 - r)) (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + r)) r.toNat)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: fasel_first_stem_p1_wedge_2
+
 end AtlasOfSpheres.Unstable

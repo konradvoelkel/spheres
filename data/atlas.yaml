@@ -1131,6 +1131,12 @@ vocabularies:
       role: cell
       cell: {atlas: classical_unstable, source: {i: '#0'}, target: {n: '#1'}}
       description: The classical homotopy group $\pi_i(S^n)$, a cell of the classical unstable atlas.
+    - id: pi_mot_unstable
+      plain: pi_{#0,#1}(S^{#2,#3})
+      latex: \pi_{#0,#1}(S^{#2,#3})
+      role: cell
+      cell: {atlas: motivic_unstable, source: {a: '#0', b: '#1'}, target: {p: '#2', q: '#3'}}
+      description: The unstable motivic homotopy sheaf $\pi_{a,b}(S^{p,q})$ over the same base, a cell of the motivic unstable atlas.
     - id: W_half_pi_s
       plain: W[1/2] (x) pi^s_#0
       latex: \W[1/2]\otimes\pi^s_{#0}
@@ -1223,6 +1229,16 @@ references:
       "Didn't understand" on 2026-12-09, sent to Aravind Asok and Jean Fasel. Unpublished; the atlas records the
       statements as he made them, each marked "by personal communication, Jean Fasel", with the points of the e-mail as
       locators (first to fifth point, in the order of the e-mail).
+  - id: FaselPersonalCommunication2026b
+    type: misc
+    authors: [Jean Fasel]
+    title: Personal communication to Konrad Völkel (e-mail of 11 December 2026)
+    year: 2026
+    venue: personal communication
+    note: >-
+      Answer to the follow-up question on Asok–Bachmann–Hopkins, Theorem 7.2.2(3) at $d=2,3$. Unpublished; recorded as for `FaselPersonalCommunication2026`, with the sentences of the e-mail as
+      locators. He states the decomposition of $\pi_3((\mathbb{P}^1)^{\wedge2})$ without proof and does not know whether
+      it is in the literature.
   - id: AsokFasel2021ICM
     type: preprint
     authors: [Aravind Asok, Jean Fasel]
@@ -6342,9 +6358,10 @@ families:
     statement: >-
       Over a field of characteristic $0$ and for $d\geq2$ there is an exact sequence
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$, where the right map is surjective
-      for $r\geq d-3$. The atlas enters the value for $d\geq4$ and $r\geq d-3$ only (as in `abh_first_stem_suspended`);
-      for $d=2,3$ the sequence is not of that form, by personal communication, Jean Fasel (Dissent:
-      `abh_2023_thm_7_2_2_part_3_small_d`); below $d-3$, Röndigs–Spitzweck–Østvær give the quotient as
+      for $r\geq d-3$. The atlas enters the value for $d\geq4$ and $r\geq d-3$ only (as in `abh_first_stem_suspended`):
+      the printed proof needs Theorem 7.2.1, stated for $d\geq4$. For $d=2$ the sequence is not of that form, by personal
+      communication, Jean Fasel (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$ it holds, by
+      Asok–Fasel–Williams (`afw_pi_4_0_of_s_6_3`) and contraction; below $d-3$, Röndigs–Spitzweck–Østvær give the quotient as
       $\pi_{-3,-4}f_0\mathrm{KQ}$, which need not be $\GWsh$ (frontier search 2026-12-05, not read at a locator).
     techniques:
       - {id: motivic_ehp, role: primary}
@@ -6353,6 +6370,7 @@ families:
     citations:
       - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(3) (v3, p. 70)', note: 'char 0, "for any d ≥ 2": 0 → K^M_{d+2−r}/24 → π_{4+r,r}(S^{3+d,d}) → GW^{d−r}_{d+1−r}, the right map surjective for r ≥ d − 3'}
       - {ref: FaselPersonalCommunication2026, locator: third point, note: 'for d = 2, 3 the sequence is not of that form'}
+      - {ref: FaselPersonalCommunication2026b, locator: first sentence, note: 'for d = 3 on π_4((P¹)^∧3) the form holds'}
     verification:
       level: citation_checked
       by: claude
@@ -6361,7 +6379,8 @@ families:
         Re-read on the rendered p. 70 on 2026-12-08 (claude-opus-5-5). For $d=2,3$ the printed proof (from 7.2.2(1) and
         Theorem 7.2.1, which needs $d\geq4$) does not reach the statement; on 2026-12-10 Fasel's e-mail (third point)
         said the sequence is not of that form for $d=2,3$, and the family was restricted to $d\geq4$ (Dissent:
-        `abh_2023_thm_7_2_2_part_3_small_d`).
+        `abh_2023_thm_7_2_2_part_3_small_d`); on 2026-12-11 his second e-mail (read that day) agreed that the form holds
+        at $d=3$, as Asok–Fasel–Williams prove, so only $d=2$ remains an error.
     added: 2026-12-04
   - id: abh_first_stem_s3_low
     atlas: motivic_unstable
@@ -6586,6 +6605,51 @@ families:
         2026-12-07, AWW by the verifier on 2026-12-06). Konrad asked for this reading on 2026-12-07; the question is open
         (erratum `abh_2023_thm_7_2_2_part_2_even_d`).
     added: '2026-12-07'
+  - id: fasel_first_stem_p1_wedge_2
+    atlas: motivic_unstable
+    title: First stem of $(\mathbb{P}^1)^{\wedge2}$ splits as $\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$
+    params: [r]
+    where: r >= 0
+    target: {p: 4, q: 2}
+    source: {a: 3 + r, b: r}
+    base: {id: perfect_field}
+    level: sheaf
+    group_kind: abelian
+    regime: unstable
+    status: announced
+    value:
+      latex: '\KMW_{@{4-r}}\oplus\pi_{@{2+r},@{r}}(S^{3,2})'
+      plain: 'K^MW_@{4-r} + pi_{@{2+r},@{r}}(S^{3,2})'
+      extension: {sub: '\KMW_{4-r}', quotient: '\pi_{2+r,r}(S^{3,2})', split: 'yes', note: 'the summand $\pi_{2,0}(S^{3,2})$ at $r=0$ is $\mathbf{T}^{\prime}_4\mathbin{.}\mathbf{K}^{\mathrm{Sp}}_3$ (`pi_2_0_of_s_3_2`)'}
+    statement: >-
+      There is a decomposition $\pi_3((\mathbb{P}^1)^{\wedge2})\cong\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$, that
+      is $\pi_{3,0}(S^{4,2})\cong\KMW_4\oplus\pi_{2,0}(S^{3,2})$, by personal communication, Jean Fasel (2026-12-11), who
+      writes that "one can show" it and does not know whether it is in the literature; no proof is given, so it is
+      entered as announced. The e-mail names no base; the atlas reads it over a perfect field, where these sheaves are
+      defined. For $r>0$ the cells are its $r$-fold contractions, $\pi_{3+r,r}(S^{4,2})\cong\KMW_{4-r}\oplus\pi_{2+r,r}(S^{3,2})$.
+      The statement says the first stem of $(\mathbb{P}^1)^{\wedge2}$ is not of the form
+      $\KM_{d+2}/24\mathbin{.}\GWsh^{d}_{d+1}$ that Theorem 7.2.2(3) of Asok–Bachmann–Hopkins gives one suspension higher
+      (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`), and it bears on the kernel of `abh_s2_first_stem_even` at $d=2$
+      (Dissent: `abh_2023_thm_7_2_2_part_2_even_d`).
+    sketch: >-
+      Not given in the e-mail. The summands are those of the simplicial EHP sequence for
+      $\mathbb{A}^2\smallsetminus0=S^{3,2}$, whose James–Hopf term $\pi_3(\Sigma(S^{3,2})^{\wedge2})=\pi_{3,0}(S^{7,4})$ is
+      $\KMW_4$; the decomposition says that sequence splits there (the atlas's reading, not Fasel's words).
+    techniques:
+      - {id: motivic_ehp, role: contributory}
+      - {id: milnor_witt_k_theory, role: contributory}
+      - {id: contractions, role: contributory}
+    citations:
+      - {ref: FaselPersonalCommunication2026b, locator: second and third sentences, note: '"π_3((P^1)^2) = K_4^MW ⊕ π_2(A^2−0)", "one can show", not known to him in the literature'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Fasel's e-mail of 2026-12-11 read that day; the decomposition at $r=0$ is his statement as written, without proof.
+        The contractions for $r>0$ ($\pi_{a+b,b}=(\pi_{a,0})_{-b}$, contraction commutes with direct sums,
+        $(\KMW_n)_{-1}=\KMW_{n-1}$) and the base are the atlas's; so is the EHP reading in the sketch.
+    added: '2026-12-11'
   - id: abh_p1_smash_stable
     atlas: motivic_unstable
     title: Stabilization of $\pi_{n+1}((\mathbb{P}^1)^{\wedge n})$, characteristic $0$
@@ -7768,9 +7832,10 @@ families:
       Over a field of characteristic $0$, for $s\geq4$, $d\geq4$ and $d-3\leq r\leq d+2$ there is a short exact
       sequence $0\to\KM_{d+2-r}/24\to\pi_{s+1+r,r}(S^{s+d,d})\to\GWsh^{d-r}_{d+1-r}\to0$. The case $s=3$ is
       Asok–Bachmann–Hopkins' Theorem 7.2.2(3) (`abh_first_stem_s3`), whose right map is onto for $r\geq d-3$; simplicial
-      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=2,3$ the
+      suspension $\pi_{4+r,r}(S^{3+d,d})\to\pi_{s+1+r,r}(S^{s+d,d})$ is an isomorphism for $s\geq3$. For $d=2$ the
       sequence of (3) is not of that form, by personal communication, Jean Fasel (Dissent:
-      `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$, $r=0$ the value is `aww_first_stem_s_j_3`.
+      `abh_2023_thm_7_2_2_part_3_small_d`); for $d=3$ it holds by Asok–Fasel–Williams, not by the printed proof, and for
+      $r=0$ the value is `aww_first_stem_s_j_3`.
     sketch: >-
       In the simplicial EHP sequence for the $\mathbb{A}^1$-$(n-1)$-connected $X=S^{n+d,d}$, $J(X^{\wedge2})$ is
       $\mathbb{A}^1$-$(2n-1)$-connected, so $E\colon\pi_i(X)\to\pi_{i+1}(\Sigma X)$ is an isomorphism for $i\leq2n-2$, here
@@ -21839,15 +21904,16 @@ errata:
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_3_small_d
     kind: error
-    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(3) is stated for $d\geq2$ but does not hold in that form for $d=2,3$'
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(3) is stated for $d\geq2$ but does not hold in that form for $d=2$'
     statement: >-
       Theorem 7.2.2(3) states, in characteristic $0$ and "for any $d\geq2$", an exact sequence
       $0\to\KM_{d+2-r}/24\to\pi_{4+r,r}(S^{3+d,d})\to\GWsh^{d-r}_{d+1-r}$ whose right map is onto for $r\geq d-3$. The
       proof derives it from point (1) of the same theorem together with Theorem 7.2.1. But Theorem 7.2.1 is stated for
       $d\geq4$ only, and point (1), read as printed, fails for $d\leq3$ (erratum `abh_2023_thm_7_2_2_range`), so for
-      $d=2$ and $d=3$ the printed proof does not reach the statement; and for $d=2,3$ the sequence is not of that form,
-      the left-hand term being more complicated. For $d=3$, $r=0$ the form does hold on $S^{6,3}$ by Asok–Fasel–Williams
-      (`afw_pi_4_0_of_s_6_3`).
+      $d=2$ and $d=3$ the printed proof does not reach the statement. For $d=2$ the sequence is not of that form, the
+      left-hand term being more complicated. For $d=3$ the statement holds by another route: at $r=0$ it is
+      Asok–Fasel–Williams' sequence on $S^{6,3}=(\mathbb{P}^1)^{\wedge3}$ (`afw_pi_4_0_of_s_6_3`), and contracting that
+      short exact sequence $r$ times gives the form of (3) for every $r\geq0$.
     sources:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(3) (v3, p. 70)
@@ -21867,6 +21933,12 @@ errata:
       - ref: AsokFasel2015JAMS
         locator: Theorem 3 (v4, p. 3)
         says: '$0\to\mathbf{F}_5\to\pi_3(\mathbb{A}^3\smallsetminus0)\to\GWsh^3_4\to0$, $\mathbf{F}_5$ a quotient of $\mathbf{T}_5$ (infinite perfect field, characteristic $\neq2$)'
+      - ref: FaselPersonalCommunication2026b
+        locator: first sentence
+        says: 'on being asked whether (3) holds for $d=3$, as Asok–Fasel–Williams give $\pi_4((\mathbb{P}^1)^{\wedge3})$: "You''re right about $\pi_4((\mathbb{P}^1)^3)$"'
+      - ref: AsokFaselWilliams2020
+        locator: Theorem 3.3.10(1) (v2, p. 22)
+        says: '$0\to\KM_5/24\to\pi_{4,0}(S^{6,3})\to\GWsh^3_4\to0$ (as entered in `afw_pi_4_0_of_s_6_3`)'
     about:
       - atlas: motivic_unstable
         target: {p: 5, q: 2}
@@ -21886,24 +21958,30 @@ errata:
     resolution:
       state: resolved
       text: >-
-        Settled by personal communication, Jean Fasel (2026-12-10): for $d=2$ and $d=3$ the sequence is not of that form;
-        the left-hand term is more complicated. The cases he names are the first stems of $\mathbb{A}^2\smallsetminus0$
-        and $\mathbb{A}^3\smallsetminus0$ (the spheres $S^{2d-1,d}$ of Theorem 7.2.1, to which point (1) relates
-        $S^{3+d,d}$): there the kernel involves $\mathbf{I}^5$ and a quotient of $\KM_4/12$ ($d=2$), and a quotient
-        $\mathbf{F}_5$ of $\mathbf{T}_5$ ($d=3$), not $\KM_{d+2}/24$.
+        Settled by personal communication, Jean Fasel. His first e-mail (2026-12-10) said that for $d=2$ and $d=3$ the
+        sequence is not of that form, the left-hand term being more complicated; the cases he names are the first stems
+        of $\mathbb{A}^2\smallsetminus0$ and $\mathbb{A}^3\smallsetminus0$ (the spheres $S^{2d-1,d}$ of Theorem 7.2.1, to
+        which point (1) relates $S^{3+d,d}$), where the kernel involves $\mathbf{I}^5$ and a quotient of $\KM_4/12$
+        ($d=2$), and a quotient $\mathbf{F}_5$ of $\mathbf{T}_5$ ($d=3$), not $\KM_{d+2}/24$. Asked about $d=3$ on
+        $S^{6,3}$ itself, his second e-mail (2026-12-11) agreed that there the form holds, as Asok–Fasel–Williams prove at
+        $r=0$; so the error is the case $d=2$. In the same e-mail he says the form fails for $\pi_3((\mathbb{P}^1)^{\wedge2})$,
+        the first stem of $S^{4,2}$, one simplicial suspension below the sphere $S^{5,2}$ of (3) at $d=2$; that is a
+        statement about a neighbouring cell (`fasel_first_stem_p1_wedge_2`), not about $\pi_{4+r,r}(S^{5,2})$.
       by:
         - ref: FaselPersonalCommunication2026
           locator: third point
+        - ref: FaselPersonalCommunication2026b
+          locator: first sentence
         - ref: AsokFasel2014Duke
           locator: Theorem 3 (v5, p. 2)
         - ref: AsokFasel2015JAMS
           locator: Theorem 3 (v4, p. 3)
     atlas_choice: >-
-      The atlas no longer enters Theorem 7.2.2(3) for $d=2,3$: `abh_first_stem_s3` and `abh_first_stem_suspended` start at
-      $d=4$. At $d=3$, $r=0$ the cells keep their value from Asok–Fasel–Williams and Asok–Wickelgren–Williams
-      (`afw_pi_4_0_of_s_6_3`, `aww_first_stem_s_j_3`), which is of the form of (3), $\KM_5/24\mathbin{.}\GWsh^3_4$, on
-      $S^{6,3}=\Sigma(\mathbb{A}^3\smallsetminus0)$; whether (3) holds on $S^{3+d,d}$ for $d=3$, $r>0$ and for $d=2$
-      is not settled.
+      The atlas enters Theorem 7.2.2(3) for $d\geq4$ only: `abh_first_stem_s3` and `abh_first_stem_suspended` start at
+      $d=4$, where the printed proof applies. At $d=3$ the cells take their values from Asok–Fasel–Williams and
+      Asok–Wickelgren–Williams (`afw_pi_4_0_of_s_6_3`, `afw_pi_9_5_of_s_6_3`, `aww_first_stem_s_j_3`), which are of the
+      form of (3) on $S^{6,3}=\Sigma(\mathbb{A}^3\smallsetminus0)$; the cells $1\leq r\leq4$ at $d=3$, which follow by
+      contraction, are not entered yet. For $d=2$ the cells $\pi_{4+r,r}(S^{5,2})$ stay open.
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -21914,7 +21992,10 @@ errata:
         logged for `abh_first_stem_suspended`. On 2026-12-10 Fasel's e-mail read (third point), and Theorem 3 of each
         paper he names on the rendered pages (arXiv 1204.0770v5, p. 2; arXiv 1209.5631v4, p. 3). That his cases are the
         spheres $\mathbb{A}^d\smallsetminus0$ is the atlas's reading of the two theorems. Recorded as `unclear` ("Didn't
-        understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10.
+        understand": does (3) hold for $d=2,3$, and by which argument?) from 2026-12-07; an error since 2026-12-10. On
+        2026-12-11 Fasel's second e-mail read; the error narrowed to $d=2$. That contracting Asok–Fasel–Williams' sequence
+        gives the form of (3) for $r>0$ is the atlas's step (contraction is exact, $(\KM_n)_{-1}=\KM_{n-1}$ and
+        $(\GWsh^j_i)_{-1}=\GWsh^{j-1}_{i-1}$), checked against their $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ at $r=5$.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_2_even_d
     kind: unclear
@@ -21949,7 +22030,10 @@ errata:
       state: open
       text: >-
         Not settled by the pages read. Reading (a) follows the proof and Asok–Wickelgren–Williams' formula for the
-        differential; Remark 7.2.3 repeats the printed exponent without comment.
+        differential; Remark 7.2.3 repeats the printed exponent without comment. At $d=2$, $r=0$, Fasel's announced
+        decomposition $\pi_{3,0}(S^{4,2})\cong\KMW_4\oplus\pi_{2,0}(S^{3,2})$ (`fasel_first_stem_p1_wedge_2`) fits reading
+        (a) with the map into $\KMW_4$ zero; it decides between the readings only together with a value for
+        $\pi_{4,0}(S^{5,2})$, which the atlas does not have.
     atlas_choice: >-
       The atlas follows reading (a) on Konrad's word (2026-12-07): `abh_s2_first_stem_even` records the surjection (true in
       both readings) as its value and the proof's kernel in its bound, and stays `unverified`.
