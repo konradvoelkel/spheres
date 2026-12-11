@@ -1,7 +1,8 @@
 # The K-theory sheaves in Lean: which definition
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built, the definitions are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
+> its second step are built, the definitions are not. Waiting for Konrad: whether `KM` should be the sheaf (M4)
+> of §3.1, found the same day, which is a sheaf on all smooth schemes already.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
@@ -125,6 +126,41 @@ $K^M_n(k(X))$ with zero residue at every point of codimension 1. Read in the lib
   maps, and that these give a sheaf on $\mathrm{Sm}/k$ is Morel's Theorem 1.11 with its axioms (A1)–(A4), the last
   about local schemes of dimension 2 (Theorem 2.30 for $\mathbf{K}^{MW}$). So the definition has a proof
   obligation of many sessions, and it does not cover the base $\mathbb{Z}_{(r)}$.
+
+**(M4) Symbols up to pointwise vanishing** (my suggestion, 2026-12-11; found in no source, not decided).
+$\mathbf{K}^M_n$ := the Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U,\mathcal{O}))/N(U)$, where $N(U)$ is the group
+of the classes with image zero in $K^M_n(\kappa(x))$ for every point $x$ of $U$. Equivalently the image of the
+sheaf of symbols (M1) in the product of the Milnor K-groups of all residue fields.
+
+- **Functoriality costs nothing.** A morphism sends a point to a point and pulls back along the map of residue
+  fields, so $N$ is preserved by every morphism, closed immersions included. Built:
+  `lean/AtlasOfSpheres/MilnorPointwise.lean` (`KMPointwise k n`, no `sorry`, standard axioms), with the
+  epimorphism from `KMSymbols` and, on integral schemes, the map to the unramified groups of (M3), compatible with
+  restriction.
+- **Why it should be (M3).** Two steps, neither formalized.
+  1. *My argument, not from a source.* For a regular local ring $A$ with fraction field $F$:
+     $N(A)=\ker(K^M_n(A)\to K^M_n(F))$. Localizing, it is enough that a class $x$ that is zero in $K^M_n(F)$ is
+     zero in $K^M_n$ of the residue field of $A$. Induction on $\dim A$: for $\pi\in\mathfrak{m}\smallsetminus
+     \mathfrak{m}^2$, $A/\pi$ is regular local of smaller dimension and $A_{(\pi)}$ is a discrete valuation ring
+     with residue field $E=\operatorname{Frac}(A/\pi)$; the specialization $s_\pi\colon K^M_n(F)\to K^M_n(E)$ is
+     the reduction on symbols of units of $A_{(\pi)}$, so the image of $x$ in $K^M_n(A/\pi)$ is zero in
+     $K^M_n(E)$, and the induction applies to $A/\pi$. No choice has to be shown independent, because a vanishing
+     is proved and no map is constructed: this is what replaces Morel's axiom (A4). In Lean so far: the step at
+     one discrete valuation (`map_residue_comp_eq_zero`), not the induction.
+  2. *From the literature.* For $A$ regular local containing a field, the image of $K^M_n(A)$ in $K^M_n(F)$ is
+     the group of unramified classes: Kerz 2010, Theorem 13 ($K^M_*(A)\to\hat K^M_*(A)$ is surjective for every
+     local ring) with Proposition 10 (8) (the Gersten complex of $\hat K^M_n$ is exact for regular
+     equicharacteristic $A$); both read at the locators, the proof of (8) there is a sketch. That the composite
+     $K^M_n(A)\to\hat K^M_n(A)\to K^M_n(F)$ is the natural map uses that $\hat K^M$ is natural and agrees with
+     $K^M$ on fields (Proposition 10 (4)).
+  So the stalks of (M4) at the local rings of a smooth scheme over any field are the unramified classes; over
+  $\mathbb{F}_2$ the class $\{a,a\}$ of §3.1 (M1) is in $N$ (proved: `ofUnit_mul_self_mem_milnorVanishing`).
+  That the sections over a smooth scheme are then the unramified classes needs that these form a sheaf, which
+  is Morel's Proposition 1.8 once his axioms (A1), (A2) are checked for Milnor K-theory.
+- **What it is not.** It is not Morel's definition, so `KM` by (M4) would join (M3) by a theorem, stated with the
+  citations of step 2; the proofs of the atlas's sources that argue with residues would need that theorem. It
+  says nothing about $\mathbf{K}^{MW}$, $\mathbf{GW}$, $\mathbf{W}$: the same quotient can be written down for
+  them, but the two steps were not checked there.
 
 ### 3.2 Milnor–Witt K-theory, $\mathbf{GW}$ and $\mathbf{W}$
 
@@ -267,6 +303,12 @@ found, so residues and specializations are needed for `KMW` in any case, and `KM
 construction.
 
 Still open after this order:
+
+- **Whether `KM` is defined by (M4)** (§3.1; `KMPointwise`, built). It would make `KM` a definition now, with the
+  comparison to the unramified classes as the theorem to state and prove later: step 1 of its argument is within
+  reach in Lean (TauCeti has the specialization), step 2 is Kerz's theorem. Layers 3 and 4 of step 2 above
+  (closed immersions, axiom (A4)) would then not be needed for the definition. Konrad's decision of 2026-12-11
+  names Morel's sheaf, so this needs his word.
 
 - `KMW`, `GW`, `WittSheaf` in characteristic 2 and over small finite fields: Gille–Scully–Zhong §6 and Morel
   §§2.1–2.3 to read; possibly one question to an expert.

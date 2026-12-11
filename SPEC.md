@@ -834,6 +834,21 @@ schemes with several components; the restriction along closed immersions by the 
 Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
 an isomorphism on local rings.
 
+The fifteenth part (2026-12-11, `MilnorPointwise.lean`): Milnor symbols up to pointwise vanishing, a candidate for
+`KM` (not decided; `research/lean-k-theory-sheaves.md` §3.1 (M4)). `milnorVanishing X n` is the subgroup of
+`K^M_n(Γ(X, 𝒪_X))` of the classes that are zero in `K^M_n` of the residue field of every point;
+`milnorPointwisePresheaf n` is the quotient, a presheaf on all schemes and all morphisms because evaluation at a
+point is natural (`degreeMap_appTop_mem_milnorVanishing`); `KMPointwise k n` is its Nisnevich sheafification on
+`Sm/k`, and `kmSymbolsToPointwise k n : KMSymbols k n ⟶ KMPointwise k n` is an epimorphism
+(`epi_kmSymbolsToPointwise`). On an integral scheme the map from the symbols factors as `pointwiseToUnramified`
+into `unramifiedMilnorK X n`, compatibly with restriction (`unramifiedMilnorKMap_pointwiseToUnramified`). The symbol
+`{a, a}` of a unit vanishes at every point when the residue fields have characteristic 2
+(`ofUnit_mul_self_mem_milnorVanishing`). For a ring inside the valuation ring of a discrete valuation, a class that
+is zero in `K^M_*` of the field is zero in `K^M_*` of the residue field (`map_residue_comp_eq_zero`, by the
+specialization). Not formalized: that on a regular local ring the classes that vanish at every point are those that
+vanish in the fraction field (the induction on the dimension with this step); that the image of `K^M_n(A)` in `K^M_n(F)` is the group of
+unramified classes (Kerz 2010, Theorem 13 and Proposition 10 (8)); degrees 0 and 1 as `ZSheaf` and `GmSheaf`.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`
