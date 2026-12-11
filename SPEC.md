@@ -794,6 +794,19 @@ trivial (`motivicPiPresheaf_point_eq_one`, `subsingleton_motivicPiSetPresheaf_po
 (`isZero_motivicPiAb_point`). Not proved: `a = b` for the point (connected components), and the triviality of its
 sheaves of groups and of sets as sheaves.
 
+The thirteenth part (2026-12-11, `MilnorSymbols.lean`): the sheaf of Milnor symbols, which is not `KM`.
+`KMSymbols k n` is the Nisnevich sheafification of `U ↦ K^M_n(Γ(U, 𝒪_U))` on `Sm/k`, with TauCeti's Milnor K-theory of
+a commutative ring (Kerz 2009, Definition 2.1, there for the Zariski topology); in degree 0 it is `ZSheaf` and in
+degree 1 `GmSheaf` (`kmSymbolsZeroIso`, `kmSymbolsOneIso`, proved). `KM` stays a placeholder: it is to be Morel's
+unramified sheaf, with the comparison from `KMSymbols` as a theorem (`research/lean-k-theory-sheaves.md` §4). Proved
+on rings, as the reason: a local ring with residue field `𝔽₂` has no two units with sum 1
+(`IsLocalRing.add_ne_one_of_card_residueField_eq_two`), so its Milnor K-theory is the tensor algebra of its units
+(`milnorK_mk_bijective`); and for a ring `R` with a homomorphism to the dual numbers `𝔽₂[ε]` and a unit `a` with
+non-zero `ε`-part, `{a, a}` is a non-zero element of `K^M_2(R)` that vanishes in `K^M_2` of every field of
+characteristic 2 under `R` (`exists_mem_degree_two_ne_zero_map_eq_zero`; for `𝔽₂[t, (1+t)⁻¹]` and `𝔽₂(t)`:
+`exists_symbol_affineLine_ne_zero_map_eq_zero`). Not formalized: the stalks of `KMSymbols`, hence that the symbol is
+non-zero in the sheaf; any unramified sheaf.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

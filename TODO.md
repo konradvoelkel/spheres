@@ -113,10 +113,13 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`;
-  `research/lean-k-theory-sheaves.md`): the definition is Konrad's choice. Sheafifying the symbols is the wrong
-  sheaf over $\mathbb{F}_2$; the suggestion is Kerz's improved Milnor K-theory for `KM`, after reading Kerz 2010 at
-  the locator (not obtained yet), and no definition yet for the other three.
+- [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
+  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). Next: Morel's unramified sheaves as a generic
+  construction (his §1.1, Theorem 1.11), `KM` defined by it, and the comparison map from the sheaf of symbols
+  `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
+  Milnor K-theory and its comparison, after reading Kerz 2010 at the locator (not obtained yet). Open beside it:
+  that the symbol $\{1+t,1+t\}$ is non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings
+  only); `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a

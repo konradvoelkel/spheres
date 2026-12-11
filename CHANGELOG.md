@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-11 — Lean: the sheaf of Milnor symbols, and why it is not $\mathbf{K}^M$ over $\mathbb{F}_2$
+
+- `MilnorSymbols.lean` (hand-written, no `sorry`, standard axioms): `KMSymbols k n`, the Nisnevich sheaf of
+  $U\mapsto K^M_n(\Gamma(U,\mathcal{O}_U))$ on smooth $k$-schemes, with TauCeti's Milnor K-theory of rings. In
+  degree 0 it is the constant sheaf $\mathbb{Z}$, in degree 1 it is $\mathbb{G}_m$ (proved). It does not replace
+  the placeholder `KM`.
+- Proved on rings: a local ring with residue field $\mathbb{F}_2$ has no Steinberg pairs, so its Milnor K-theory
+  is the tensor algebra of its units; near an $\mathbb{F}_2$-point the symbol $\{a,a\}$ of a unit with non-zero
+  derivative is not zero in $K^M_2$, while it vanishes in $K^M_2$ of the function field (instance:
+  $\{1+t,1+t\}$ on the affine line over $\mathbb{F}_2$). So the sheaf of symbols, the Milnor K-sheaf of the
+  literature over infinite fields, is not the unramified sheaf over $\mathbb{F}_2$.
+- Decided with it (Konrad): `KM` will be Morel's unramified sheaf, joined to the sheaf of symbols by a comparison
+  theorem; the order is in `research/lean-k-theory-sheaves.md` §4.
+
 ## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
 
 - `MotivicHomotopySet.lean` (hand-written, no `sorry`, standard axioms): `UnstablePiSet`, the last placeholder under

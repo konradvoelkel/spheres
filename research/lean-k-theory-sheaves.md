@@ -1,10 +1,11 @@
-# The K-theory sheaves in Lean: which definition (open)
+# The K-theory sheaves in Lean: which definition
 
-> **Note, 2026-12-11. Nothing here is decided, and nothing is built.** The placeholders `KM`, `KMW`, `GW`,
-> `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms. This note says what the atlas's
-> statements need from them, what TauCeti has, what the candidate definitions are and what was read about each. The
-> choice at the end is Konrad's. The one finding that should not get lost: **sheafifying the presentation by symbols
-> is the wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.
+> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step is built, the definitions
+> are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
+> still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
+> This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
+> was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
+> wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.
 
 ## 1. What the statements need
 
@@ -63,12 +64,14 @@ with TauCeti's `MilnorK.degree`.
   henselization $A$ of $\mathbb{F}_2[t]$ at $0$, a stalk of the sheaf, and $a=1+t$ (of infinite order in
   $A^\times$), the class of $a\otimes a$ is not zero in $K^M_2(A)=A^\times\otimes A^\times$, while
   $\{a,a\}=\{a,-1\}=0$ in $K^M_2$ of the fraction field. So the stalk does not inject into the generic point, as a
-  stalk of the unramified sheaf does. Not checked in Lean.
+  stalk of the unramified sheaf does. In Lean since 2026-12-11 (`MilnorSymbols.lean`), in the form of §4, step 1:
+  for every ring with a tangent vector at an $\mathbb{F}_2$-point along which $a$ has non-zero derivative, which
+  covers this $A$; that $A$ is a stalk of the sheaf is not in Lean.
 - For other small finite fields the same doubt holds. Dahlhausen (arXiv 1509.01087, §2, read on ar5iv, the first
   half verbatim) says of this Milnor K-theory that it "behaves well if $A$ is a field or a local ring with infinite
   residue field [Ke09]" and that "some nice properties do not hold for arbitrary commutative rings". How many
   elements the residue field needs in degree $n$ was not read (Kerz 2010 gives a bound, by Dahlhausen's citations).
-- Effort: about one session; TauCeti has every piece.
+- Built as `KMSymbols` (§4, step 1); TauCeti had every piece.
 
 **(M2) Sheafified improved Milnor K-theory** (Gabber; Kerz, *Milnor K-theory of local rings with finite residue
 fields*, J. Algebraic Geom. 19 (2010), 173–191). For a local ring $A$ let $A(t_1,\dots,t_m)$ be the localization of
@@ -134,17 +137,43 @@ $K^M_n(k(X))$ with zero residue at every point of codimension 1. Read in the lib
 - `GWSheaf k j n` (the higher Grothendieck–Witt sheaves) needs hermitian K-theory and stays a placeholder under
   every option.
 
-## 4. Suggestion
+## 4. The order (Konrad, 2026-12-11)
 
-1. **`KM`: (M2)**, built in two steps (the presheaf of symbols, then the kernel), and `KM` stays an axiom until
-   the second step is there. Before the second step, Kerz 2010 read at the locator. This would put 13 statements
-   on a real definition.
-2. **`KMW`, `GW`, `WittSheaf`: not yet.** Every short definition found is either wrong over small fields or
-   outside what a source states, and characteristic 2 is uncovered. What to read first: Gille–Scully–Zhong §6,
-   Morel §§2.1–2.3 for characteristic 2 and finite fields, and whether (W2) or a pull-back over a general base is in
-   the literature. This is also a question an expert answers in one line.
-3. The alternative that takes (M1) now and accepts a sheaf known to be wrong over $\mathbb{F}_2$ is not suggested:
-   two of the 13 `KM` statements and all of the `KMW` statements quantify over finite fields.
+Konrad's two points: the easier definitions are no steps towards Morel's sheaf, so they are not worth building as
+a stopgap for `KM`; but the connection between Morel's sheaf and the easier definition over a perfect field should
+be stated as a theorem. Agreed order:
+
+1. **The sheaf of symbols as its own object, and the lemma over $\mathbb{F}_2$.** Built, 2026-12-11:
+   `lean/AtlasOfSpheres/MilnorSymbols.lean` (no `sorry`, standard axioms). `KMSymbols k n` is (M1), not `KM`; in
+   degree 0 it is the constant sheaf $\mathbb{Z}$ and in degree 1 it is $\mathbb{G}_m$, both proved. Proved on
+   rings: no Steinberg pairs in a local ring with residue field $\mathbb{F}_2$; without Steinberg pairs Milnor
+   K-theory is the tensor algebra of the units; and for a ring $R$ with a homomorphism to the dual numbers
+   $\mathbb{F}_2[\varepsilon]$ and a unit $a$ with non-zero $\varepsilon$-part, $\{a,a\}\neq0$ in $K^M_2(R)$ while
+   it is zero in $K^M_2$ of every field of characteristic 2 that $R$ maps to; the instance
+   $R=\mathbb{F}_2[t,(1+t)^{-1}]$, $a=1+t$, $\mathbb{F}_2(t)$. Not in Lean: the passage to the stalk of the sheaf.
+2. **Morel's unramified sheaves** (§1.1 of his book, Theorem 1.11), formalized once and generically; then `KM` is
+   the unramified sheaf of Milnor K-theory, and the comparison map from `KMSymbols` with the theorem that it is an
+   isomorphism over an infinite perfect field, as a statement citing Kerz 2009, proof open. `KM` stays an axiom
+   until this step carries a sheaf: a Lean definition needs the restriction maps to be well defined, which is the
+   content of Theorem 1.11. Only its statement and the start of §1.1 were read so far.
+3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, once Kerz
+   2010 is obtained and read at the locator.
+
+The comparisons are Lean theorems next to the definitions, not atlas entries: they are about the coefficient
+sheaves, not about a homotopy group.
+
+Why not (M1) or (M2) as the definition of `KM`: they share no code with (M3) beyond the symbol map; the proofs of
+the atlas's sources argue with the unramified structure; and no (M2)-style definition of $\mathbf{K}^{MW}$ was
+found, so residues and specializations are needed for `KMW` in any case, and `KM` is then the easy case of the same
+construction.
+
+Still open after this order:
+
+- `KMW`, `GW`, `WittSheaf` in characteristic 2 and over small finite fields: Gille–Scully–Zhong §6 and Morel
+  §§2.1–2.3 to read; possibly one question to an expert.
+- The base $\mathbb{Z}_{(r)}$ (`rondigs_z_p_witt_line` and one `GW` statement): Morel works over a field, so these
+  need another definition or stay placeholders.
+- `GWSheaf k j n` stays a placeholder.
 
 ## 5. What was read, in one place
 
