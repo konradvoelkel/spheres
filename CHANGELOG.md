@@ -13,6 +13,10 @@
   literature over infinite fields, is not the unramified sheaf over $\mathbb{F}_2$.
 - Decided with it (Konrad): `KM` will be Morel's unramified sheaf, joined to the sheaf of symbols by a comparison
   theorem; the order is in `research/lean-k-theory-sheaves.md` §4.
+- The first layer of that sheaf, `MilnorUnramified.lean` (non-generated, no `sorry`, standard axioms): the
+  unramified Milnor K-groups of an integral scheme, the classes of $K^M_n$ of the function field with residue zero
+  at every point whose local ring is a discrete valuation ring, and the map into them from the symbols of global
+  units. No restriction maps yet, so `KM` is still a placeholder.
 
 ## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
 

@@ -807,6 +807,21 @@ characteristic 2 under `R` (`exists_mem_degree_two_ne_zero_map_eq_zero`; for `�
 `exists_symbol_affineLine_ne_zero_map_eq_zero`). Not formalized: the stalks of `KMSymbols`, hence that the symbol is
 non-zero in the sheaf; any unramified sheaf.
 
+The fourteenth part (2026-12-11, `MilnorUnramified.lean`): the sections of the unramified Milnor K-sheaf, the first
+layer of Morel's §1.1 (his data (D1), (D2)), without restriction maps; `KM` stays a placeholder. For a valuation `v`
+on a field, `milnorUnramified v n` is the subgroup of `K^M_n(F)` of the classes with residue zero (TauCeti's
+`Valuation.milnorResidue`): all of it in degree 0, the units of the valuation ring in degree 1
+(`degreeOneEquiv_mem_milnorUnramified_iff`); it contains the image of `K^M_n(R)` for a ring whose units have order
+zero (`degreeMap_mem_milnorUnramified`) and is preserved along an extension of valuations
+(`degreeMap_algebraMap_mem_milnorUnramified`, by TauCeti's ramification formula); on it the specialization to the
+residue field does not depend on the uniformizer (`milnorSpecialization_eq_of_mem_milnorUnramified`; Morel's (D3)). For an integral scheme `X`,
+`unramifiedMilnorK X n` is the subgroup of `K^M_n(k(X))` of the classes unramified at every point whose local ring is
+a discrete valuation ring (`stalkValuation`): on a regular scheme these are the points of codimension one, which is
+not used. It is everything on a scheme with one point (`unramifiedMilnorK_eq_top`), and `symbolToUnramified` is the
+map `K^M_n(Γ(X, 𝒪_X)) → unramifiedMilnorK X n`. Not formalized: the restriction maps (along smooth morphisms; along
+closed immersions by the specializations, Morel's Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a
+generic structure; that the map from the symbols is an isomorphism on local rings.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

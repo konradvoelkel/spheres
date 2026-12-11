@@ -114,8 +114,13 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
-  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). Next: Morel's unramified sheaves as a generic
-  construction (his §1.1, Theorem 1.11), `KM` defined by it, and the comparison map from the sheaf of symbols
+  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). The unramified Milnor K-groups of an integral
+  scheme exist (`MilnorUnramified.lean`), not their restriction maps. Next, in this order: restriction along
+  smooth morphisms (dominant on each component: the generic case by the residue of classes from a subfield with
+  trivial valuation, the codimension-one case by the ramification formula with index 1, which needs that a
+  smooth morphism is unramified in codimension one); restriction along closed immersions by the specializations
+  (Morel's Lemma 1.12, axiom (A4)); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
+  by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
   Milnor K-theory and its comparison (Kerz 2010, Proposition 10 (8), read 2026-12-11). Open beside it:
   that the symbol $\{1+t,1+t\}$ is non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings

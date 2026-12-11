@@ -1,7 +1,7 @@
 # The K-theory sheaves in Lean: which definition
 
-> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step is built, the definitions
-> are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
+> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first layer of its
+> second step are built, the definitions are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
@@ -213,7 +213,32 @@ be stated as a theorem. Agreed order:
    the unramified sheaf of Milnor K-theory, and the comparison map from `KMSymbols` with the theorem that it is an
    isomorphism over an infinite perfect field, as a statement citing Kerz 2009, proof open. `KM` stays an axiom
    until this step carries a sheaf: a Lean definition needs the restriction maps to be well defined, which is the
-   content of Theorem 1.11. Only its statement and the start of §1.1 were read so far.
+   content of Theorem 1.11. Read for it, 2026-12-11: Definitions 1.1, 1.6, 1.9 with the axioms (A1)–(A4),
+   Proposition 1.8, Theorem 1.11 and the start of Lemma 1.12; not the proofs of Lemmas 1.12–1.16. The layers:
+
+   1. *The sections* (built, 2026-12-11, `lean/AtlasOfSpheres/MilnorUnramified.lean`, no `sorry`, standard
+      axioms). The data (D1), (D2) for Milnor K-theory: the classes of $K^M_n(F)$ with residue zero at a
+      valuation, and for an integral scheme $X$ the classes of $K^M_n(k(X))$ unramified at every point whose local
+      ring is a discrete valuation ring. Proved: everything is unramified in degree 0 and on a one-point scheme;
+      in degree 1 the unramified classes are the functions without zeros and poles at these points; symbols of
+      global units are unramified, which is the comparison map on sections; unramified classes stay unramified
+      along an extension of valuations; their specialization to the residue field is well defined ((D3)). TauCeti had the residue, its independence of the uniformizer, the
+      specialization and the ramification formula, so this layer is short. It is built for Milnor K-theory
+      directly, not generically: the generic structure is worth its cost only together with the axioms, which
+      need the restriction maps.
+   2. *Restriction along smooth morphisms* (open). For $f\colon X\to Y$ smooth and dominant on components, a
+      point $x$ of $X$ with a discrete valuation ring maps to the generic point of $Y$ (then the residue of a
+      class from $k(Y)$ is zero: TauCeti's `milnorResidue_map_of_forall_ord_eq_zero`) or to a point of codimension
+      one with ramification index 1 (then the ramification formula). Needed and not yet looked for in mathlib:
+      that the image has a discrete valuation ring (flatness, regularity of smooth schemes) and that the index
+      is 1. This gives a presheaf on smooth schemes with smooth morphisms (Morel's Proposition 1.8).
+   3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
+      one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
+      factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The
+      specialization of TauCeti depends on the uniformizer in general; on unramified classes it does not
+      (proved with layer 1: `milnorSpecialization_eq_of_mem_milnorUnramified`).
+   4. *The sheaf and the comparison* (open): Morel's axioms as a structure with Theorem 1.11, `KM` as its instance,
+      the map from `KMSymbols`, and the isomorphism over infinite perfect fields as a statement.
 3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, as a
    statement citing Kerz 2010, Proposition 10 (8) (read 2026-12-11; its proof there is a sketch).
 
