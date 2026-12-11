@@ -112,8 +112,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
-  same sheaves. Next sheaves on it: `KM`, `GW`, `WittSheaf` (TauCeti has their values over fields; unramified sheaves
-  need residue maps), then `KMW`.
+  same sheaves.
+- [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`;
+  `research/lean-k-theory-sheaves.md`): the definition is Konrad's choice. Sheafifying the symbols is the wrong
+  sheaf over $\mathbb{F}_2$; the suggestion is Kerz's improved Milnor K-theory for `KM`, after reading Kerz 2010 at
+  the locator (not obtained yet), and no definition yet for the other three.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
