@@ -1,6 +1,10 @@
 import AtlasOfSpheres.MilnorSymbols
 import TauCeti.RingTheory.MilnorK.Ramification
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
+import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
+import TauCeti.RingTheory.RegularLocalRing.Basic
+import TauCeti.Topology.KrullDimension.Basic
+import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
@@ -14,9 +18,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 The first two layers of Morel's unramified sheaves (*`𝔸¹`-algebraic topology over a field*, §1.1)
 for Milnor K-theory: the data (D1), (D2), that (D3) is well defined, the sections over an integral
 scheme with the map from the symbols, and the restriction along the dominant morphisms that keep
-codimension at most one. It is not a sheaf yet, and the placeholder `KM` of `Core.lean` stays an
-axiom: there is no restriction along closed immersions, and that smooth morphisms keep codimension
-at most one is not proved.
+codimension at most one, among them the smooth morphisms of smooth schemes over a field. It is not
+a sheaf yet, and the placeholder `KM` of `Core.lean` stays an axiom: there is no restriction along
+closed immersions.
 
 **At a valuation.** For a field `F` with a `ℤᵐ⁰`-valued valuation `v`, `milnorUnramified v n` is the
 subgroup of `K^M_n(F)` of the classes with residue zero at `v` (TauCeti's `Valuation.milnorResidue`,
@@ -56,14 +60,19 @@ rational functions restricts to `unramifiedMilnorKMap f : unramifiedMilnorK Y n 
 unramifiedMilnorK X n`: at a point over the generic point every pulled-back class has residue zero,
 and at a point over a discrete valuation ring the valuation of `x` extends that of `f x`
 (`hasExtension_stalkValuation`). Proved: it is functorial (`unramifiedMilnorKMap_id`,
-`unramifiedMilnorKMap_comp`), open immersions keep codimension at most one
-(`keepsCodimLEOne_of_isOpenImmersion`), and the map from the symbols is natural
-(`unramifiedMilnorKMap_symbolToUnramified`).
+`unramifiedMilnorKMap_comp`), and the map from the symbols is natural
+(`unramifiedMilnorKMap_symbolToUnramified`). Open immersions keep codimension at most one
+(`keepsCodimLEOne_of_isOpenImmersion`). So do flat morphisms to a scheme with regular local rings
+(`keepsCodimLEOne_of_flat`: a flat morphism is generalizing, so the dimension of the local ring
+does not grow, and a regular local ring of dimension at most one is a field or a discrete valuation
+ring), hence flat morphisms to a smooth scheme over a field (`keepsCodimLEOne_of_flat_of_smooth`),
+which gives the restriction along smooth dominant morphisms of integral smooth schemes
+(`unramifiedMilnorKMapOfSmooth`).
 
-Not formalized: that smooth morphisms of smooth schemes over a field keep codimension at most one
-(flatness and regularity); schemes with several components; the restriction along closed immersions
-by the specializations (Morel's Lemma 1.12, axiom (A4)), hence the sheaf; that the comparison map is
-an isomorphism on local rings (Kerz's Gersten theorem).
+Not formalized: schemes with several components, hence the presheaf on all smooth schemes with
+smooth morphisms; the restriction along closed immersions by the specializations (Morel's
+Lemma 1.12, axiom (A4)), hence the sheaf; that the comparison map is an isomorphism on local rings
+(Kerz's Gersten theorem).
 -/
 
 universe u
@@ -362,7 +371,7 @@ theorem degreeMap_functionFieldMap_mem_milnorUnramified (x : X)
 
 /-- A morphism **keeps codimension at most one** if it sends every point whose local ring is a
 discrete valuation ring to a point whose local ring is a field or a discrete valuation ring. Open
-immersions do; smooth morphisms of smooth schemes over a field do (not formalized). The blow-up
+immersions do; smooth morphisms of smooth schemes over a field do. The blow-up
 of a surface in a point does not: the generic point of the exceptional curve goes to the point. -/
 def KeepsCodimLEOne (f : X ⟶ Y) : Prop :=
   ∀ x : X, IsDiscreteValuationRing (X.presheaf.stalk x) →
@@ -423,6 +432,47 @@ theorem keepsCodimLEOne_of_isOpenImmersion (j : X ⟶ Y) [IsOpenImmersion j] :
   have := hx
   Or.inr (IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
     (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv.symm)
+
+/-- **A flat morphism to a scheme with regular local rings keeps codimension at most one**: flat
+morphisms are generalizing, so the local ring at `f x` has dimension at most that of the local
+ring at `x`, and a regular local ring of dimension at most one is a field or a discrete valuation
+ring. -/
+theorem keepsCodimLEOne_of_flat (f : X ⟶ Y) [Flat f]
+    [∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y)] : KeepsCodimLEOne f := by
+  intro x hx
+  have h1 : ringKrullDim (X.presheaf.stalk x) = 1 :=
+    IsDiscreteValuationRing.ringKrullDim_eq_one _
+  have h2 : Order.coheight (f x) ≤ Order.coheight x :=
+    (Flat.generalizingMap f).coheight_apply_le_coheight f.continuous x
+  rw [ringKrullDim_stalk_eq_coheight] at h1
+  have h3 : Order.coheight (f x) ≤ 1 := by
+    have : (Order.coheight x : WithBot ℕ∞) = ((1 : ℕ∞) : WithBot ℕ∞) := h1
+    exact (WithBot.coe_injective this) ▸ h2
+  rcases eq_or_lt_of_le h3 with h | h
+  · refine Or.inr (IsRegularLocalRing.isDiscreteValuationRing_iff_ringKrullDim_eq_one.mpr ?_)
+    rw [ringKrullDim_stalk_eq_coheight, h]
+    rfl
+  · have h0 : Order.coheight (f x) = 0 := Order.lt_one_iff.1 h
+    have : Ring.KrullDimLE 0 (Y.presheaf.stalk (f x)) := by
+      rw [Ring.krullDimLE_iff, ringKrullDim_stalk_eq_coheight, h0]
+      rfl
+    exact Or.inl Ring.KrullDimLE.isField_of_isDomain
+
+/-- **Flat morphisms to a smooth scheme over a field keep codimension at most one**; in
+particular the smooth morphisms of smooth schemes over a field, the morphisms of Morel's
+Proposition 1.8. -/
+theorem keepsCodimLEOne_of_flat_of_smooth (k : Type u) [Field k] (f : X ⟶ Y) [Flat f]
+    [Y.Over (Spec (.of k))] [Smooth (Y ↘ Spec (.of k))] : KeepsCodimLEOne f :=
+  have : ∀ y : Y, IsRegularLocalRing (Y.presheaf.stalk y) :=
+    TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth (Y ↘ Spec (.of k))
+  keepsCodimLEOne_of_flat f
+
+/-- **The restriction along a smooth morphism of smooth schemes over a field**, dominant and
+between integral schemes: Morel's restriction of Proposition 1.8 for Milnor K-theory. -/
+def unramifiedMilnorKMapOfSmooth (k : Type u) [Field k] (f : X ⟶ Y) [Smooth f] [IsDominant f]
+    [Y.Over (Spec (.of k))] [Smooth (Y ↘ Spec (.of k))] (n : ℕ) :
+    unramifiedMilnorK Y n →+ unramifiedMilnorK X n :=
+  unramifiedMilnorKMap f (keepsCodimLEOne_of_flat_of_smooth k f) n
 
 /-- **The symbol map is natural**: restricting the symbols of global units is taking the symbols
 of the restricted units. -/

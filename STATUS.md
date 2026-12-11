@@ -103,8 +103,9 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   $K^M_n$ of the function field of an integral scheme with residue zero at every point whose local ring is a
   discrete valuation ring, with the map from the symbols of global units, and the restriction along a dominant
   morphism that sends such points to points whose local ring is a field or a discrete valuation ring (functorial,
-  natural for the symbols; open immersions are such morphisms, proved; smooth morphisms, not proved). The
-  restriction along closed immersions, hence the sheaf, does not exist.
+  natural for the symbols; open immersions and smooth morphisms of smooth schemes over a field are such
+  morphisms, proved). Schemes with several components and the restriction along closed immersions, hence the
+  sheaf, do not exist.
   No motivic statement of the atlas is proved; those that still need a placeholder need a realization map or a sheaf
   such as $\mathbf{K}^{MW}$.
 - The unstable $C_2$ statements rest on real definitions (`Equivariant.lean`, mathlib and TauCeti): 9 of 11 without

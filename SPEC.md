@@ -826,8 +826,11 @@ functions `unramifiedMilnorK Y n →+ unramifiedMilnorK X n` (over the generic p
 is zero; over a discrete valuation ring the valuation of `x` extends that of `f x`, `hasExtension_stalkValuation`).
 It is functorial (`unramifiedMilnorKMap_id`, `unramifiedMilnorKMap_comp`) and natural for the symbols
 (`unramifiedMilnorKMap_symbolToUnramified`); open immersions satisfy the condition
-(`keepsCodimLEOne_of_isOpenImmersion`). Not formalized: that smooth morphisms of smooth schemes over a field satisfy
-it; schemes with several components; the restriction along closed immersions by the specializations (Morel's
+(`keepsCodimLEOne_of_isOpenImmersion`), and so do flat morphisms to a scheme with regular local rings
+(`keepsCodimLEOne_of_flat`: flat morphisms are generalizing, and a regular local ring of dimension at most one is a
+field or a discrete valuation ring), in particular smooth morphisms of smooth schemes over a field
+(`unramifiedMilnorKMapOfSmooth`, the restriction of Morel's Proposition 1.8 on integral schemes). Not formalized:
+schemes with several components; the restriction along closed immersions by the specializations (Morel's
 Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
 an isomorphism on local rings.
 

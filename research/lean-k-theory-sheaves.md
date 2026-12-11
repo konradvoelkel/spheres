@@ -235,11 +235,19 @@ be stated as a theorem. Agreed order:
       of $f(x)$ and the ramification formula applies. The ramification index need not be 1: the formula
       $\partial_w(\operatorname{res}\alpha)=e\cdot\iota(\partial_v\alpha)$ gives zero for every $e$. That is
       special to Milnor K-theory with these residues; Morel's axiom (A1) asks for $e=1$. Proved: functoriality,
-      naturality of the map from the symbols, and that open immersions keep codimension at most one. Open: that
-      smooth morphisms of smooth $k$-schemes do (going down for flat morphisms, and that a regular local ring of
-      dimension one is a discrete valuation ring; not yet looked for in mathlib and TauCeti), and schemes with
-      several components. With these it is the presheaf on smooth schemes with smooth morphisms of Morel's
-      Proposition 1.8.
+      naturality of the map from the symbols, that open immersions keep codimension at most one, and that flat
+      morphisms to a scheme with regular local rings do (`keepsCodimLEOne_of_flat`; TauCeti has that flat
+      morphisms do not raise the codimension of a point, that smooth schemes over a field have regular local
+      rings, and that a regular local ring of dimension one is a discrete valuation ring). So the restriction
+      exists along smooth dominant morphisms of integral smooth $k$-schemes (`unramifiedMilnorKMapOfSmooth`).
+      Open: schemes with several components (Morel's (0): the product over the components), which makes it the
+      presheaf on smooth schemes with smooth morphisms of Morel's Proposition 1.8, and that this is a Nisnevich
+      sheaf there. A way to do the components without cutting the scheme into them (not built, my suggestion):
+      define the sections of any scheme as the families of classes in $K^M_n$ of the local rings that are
+      fields, unramified at every point with a discrete valuation ring below them; the local ring of the generic
+      point of an integral scheme is its function field by definition, so the present groups are the case of
+      one component. For the sheaf property in the Nisnevich topology the residue has to be compared along an
+      étale map with trivial residue field extension (index 1, the same residue), Morel's (A1), second half.
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The

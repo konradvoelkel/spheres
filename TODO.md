@@ -116,10 +116,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
   `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). The unramified Milnor K-groups of an integral
   scheme exist with their restriction along dominant morphisms that keep codimension at most one
-  (`MilnorUnramified.lean`). Next, in this order: that smooth morphisms of smooth schemes over a field keep
-  codimension at most one (going down for flat morphisms; a regular local ring of dimension one is a discrete
-  valuation ring; look in mathlib and TauCeti first), and smooth schemes with several components, which gives
-  the presheaf on smooth schemes with smooth morphisms (Morel's Proposition 1.8); restriction along closed
+  (`MilnorUnramified.lean`), among them the smooth dominant morphisms of integral smooth schemes over a field.
+  Next, in this order: smooth schemes with several components (the product over the components; a smooth
+  morphism is dominant on each), which gives the presheaf on smooth schemes with smooth morphisms (Morel's
+  Proposition 1.8), and that it is a Nisnevich sheaf there; restriction along closed
   immersions by the specializations (Morel's Lemma 1.12, axiom (A4)); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
   by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
