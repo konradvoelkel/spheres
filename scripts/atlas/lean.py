@@ -24,10 +24,10 @@ with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)` for the value 0, whic
 stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the colimit under the ρ-suspension), the others
 their placeholders. The map `stab_classical` is the real stabilization `stabClassical`,
 `fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`, `stab_c2` the real stabilization `c2Stab`
-(`EquivariantStable.lean`), `stab_motivic` the real stabilization `motivicStab` (`MotivicStabilization.lean`, out of
+(`EquivariantStable.lean`), `fixed_points_c2_stable` the real fixed-point map `c2StableFixedPoints`
+(`EquivariantFixedPoints.lean`), `stab_motivic` the real stabilization `motivicStab` (`MotivicStabilization.lean`, out of
 the abelian level); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
-surjective; the other maps (the realizations, the fixed points of the stable C₂ stems, the ℓ-adic completion) are the
-placeholder `AtlasMap`.
+surjective; the other maps (the realizations, the ℓ-adic completion) are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -1707,8 +1707,8 @@ def decl(b: Block) -> str:
 def map_term(map_id: str, a: str, b: str) -> str:
     """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`: a real definition
     where there is one (`stabClassical` of `AtlasOfSpheres/TauCeti.lean`; `motivicStab` of
-    `AtlasOfSpheres/Core.lean` out of the abelian level of a motivic sphere), else the placeholder
-    `AtlasMap`."""
+    `AtlasOfSpheres/Core.lean` out of the abelian level of a motivic sphere; `c2StableFixedPoints`
+    of `AtlasOfSpheres/EquivariantFixedPoints.lean`), else the placeholder `AtlasMap`."""
     if map_id == "stab_classical":
         src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
         dst = re.fullmatch(r"StableStem (.+)", b)
@@ -1731,6 +1731,20 @@ def map_term(map_id: str, a: str, b: str) -> str:
                 f"motivicStab {' '.join(src.groups())} {dst[1]}"
                 " (by omega) (by omega) (by omega) (by omega)"
             )
+    if map_id == "fixed_points_c2_stable":
+        # the real fixed-point map (EquivariantFixedPoints.lean), `C2StablePi s w →+ StableStem (s - w)`;
+        # a target written otherwise is reached by the cast of stems
+        arg = r"(\([^()]*\)|\S+)"
+        src = re.fullmatch(rf"C2StablePi {arg} {arg}", a)
+        dst = re.fullmatch(r"StableStem (.+)", b)
+        if src is None or dst is None:
+            raise ValueError(
+                f"fixed_points_c2_stable between unexpected cells: {a!r} → {b!r}"
+            )
+        f = f"c2StableFixedPoints {src[1]} {src[2]}"
+        if dst[1] == f"({src[1]} - {src[2]})":
+            return f
+        return f"(StableStem.castHom (k' := {dst[1]}) (by omega)).comp ({f})"
     return f'AtlasMap "{map_id}" ({a}) ({b})'
 
 

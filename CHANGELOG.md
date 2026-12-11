@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11 — Lean: the fixed-point map of the $C_2$ stable stems is a real map
+
+- `EquivariantFixedPoints.lean` (hand-written, no `sorry`, standard axioms): `c2StableFixedPoints s w`, the
+  fixed-point map $\phi\colon\pi^{C_2}_{s,w}\to\pi^s_{s-w}$, replaces the placeholder `AtlasMap` in the map rules
+  `fixed_points_negative` and `fixed_points_split` (stated on it, not proved). On a term of the stabilizing sequence
+  it is the unstable fixed-point map followed by the classical stabilization.
+- Proved on the way: the sign suspension does not change the fixed points; the fixed points of the trivial
+  suspension are TauCeti's suspension of the fixed points (the two representatives are nowhere antipodal, hence
+  homotopic along great arcs); the classical stabilization `stabClassical` commutes with the suspension.
+- `AtlasMap` now stands only for the Betti realizations and the $\ell$-adic completion (15 statements, before 17).
+
 ## 2026-12-11 — The 2026 resolution claim: the mirror's checks recorded, the characteristic restrictions sorted by reason
 
 - Prompted by Konrad's question whether the con-leche check of the GitHub mirror of the resolution release changes

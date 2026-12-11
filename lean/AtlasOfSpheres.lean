@@ -5,6 +5,7 @@ import AtlasOfSpheres.EquivariantSmash
 import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
+import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.SmoothNisnevich
 import AtlasOfSpheres.SmFtSite
 import AtlasOfSpheres.PointedZero

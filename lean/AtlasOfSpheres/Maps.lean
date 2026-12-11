@@ -11,22 +11,22 @@ namespace AtlasOfSpheres.Maps
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: fixed_points_negative  sha256:b9a94add126c948b
+-- ATLAS-STUB-BEGIN: fixed_points_negative  sha256:dfdda09ee7394a20
 /-- Atlas map rule `fixed_points_negative`: Geometric fixed points in negative stems.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem fixed_points_negative (s w : ℤ) (h : s < 0) :
-    Function.Bijective (AtlasMap "fixed_points_c2_stable" (C2StablePi s w) (StableStem (s - w))) := by
+    Function.Bijective (c2StableFixedPoints s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: fixed_points_negative
 
--- ATLAS-STUB-BEGIN: fixed_points_split  sha256:d92f1f4d0ab89d6d
+-- ATLAS-STUB-BEGIN: fixed_points_split  sha256:ccc695dc97a9baad
 /-- Atlas map rule `fixed_points_split`: Geometric fixed points split.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: split_surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem fixed_points_split (s w : ℤ) (h : s ≥ 2 * w) :
-    ∃ g : StableStem (s - w) →+ C2StablePi s w, (AtlasMap "fixed_points_c2_stable" (C2StablePi s w) (StableStem (s - w))).comp g = AddMonoidHom.id _ := by
+    ∃ g : StableStem (s - w) →+ C2StablePi s w, (c2StableFixedPoints s w).comp g = AddMonoidHom.id _ := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: fixed_points_split

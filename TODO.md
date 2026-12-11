@@ -103,10 +103,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,
-  `EquivariantSuspension.lean`, `EquivariantStable.lean`, SPEC §5.1): that `C2StablePi` does not depend on the start of its sequence, and
+  `EquivariantSuspension.lean`, `EquivariantStable.lean`, `EquivariantFixedPoints.lean`, SPEC §5.1): that `C2StablePi` does not depend on the start of its sequence, and
   that `c2Stab` is a homomorphism for `a > b` and does not depend on the term it goes through; that the trivial suspension is
-  TauCeti's under the underlying map (up to the sign of the cube identification), and then the fixed-point and
-  underlying maps of the stable stems, which replace `AtlasMap` in `fixed_points_negative` and `fixed_points_split`.
+  TauCeti's under the underlying map (up to the sign of the cube identification), and then the underlying map of the
+  stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
+  `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
+  `fixed_points_negative` and `fixed_points_split`.
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
@@ -137,7 +139,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
   on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
   inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts), nothing started.
-  `fixed_points_c2_stable`: the unstable C₂ item above. `completion`: the étale homotopy type behind `EtalePi`.
+  `completion`: the étale homotopy type behind `EtalePi`.
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
   so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
   `a = b + 1`.

@@ -556,7 +556,8 @@ under the `ρ`-suspension (`c2RhoSuspensionHom`, trivial then sign), for all int
 coordinates, `π_{s,w} = [S^{s,w}, S^{0,0}]`, their §1.2), the one of all four `c2_stable` tables. The 176 table cells
 and the vanishing rule of the `c2_stable` atlas mention no placeholder since. Not yet formalized: that the colimit does
 not depend on the start, the comparison of the suspensions with TauCeti's under the underlying map, the equivariant
-Freudenthal theorem, and the fixed-point and underlying maps of the stable stems (still `AtlasMap`). The stabilization
+Freudenthal theorem, and the underlying map of the stable stems (the fixed-point map is real since 2026-12-11,
+`EquivariantFixedPoints.lean`, below). The stabilization
 `stab_c2` is real: `c2Stab p q a b s w : C2Pi p q a b → C2StablePi s w` (`s = a - p`, `w = b - q`) suspends `k` times
 trivially and `l` times by the sign into the `(p + q)`-th term of the sequence and includes it into the colimit, a
 function because `π^{C₂}_{a,a}(S^{p,q})` is only a pointed set; the order of the suspension coordinates is a
@@ -770,8 +771,25 @@ maximum of the start, `d` and `q`), sheafifies and includes it into the colimit;
 `Core.lean` is its map on the sections over `Spec k`, for `a ≥ b + 2` (the abelian level), and the generator states
 `stab_motivic` rules with it. Not formalized: that the stabilization does not depend on `M` (needs that the two
 suspensions commute), a map out of the group level `a = b + 1`, and any statement about it. `AtlasMap` remains for
-the realizations (complex, real, `C₂`: no realization functor on motivic spaces is formalized), the fixed points of
-the stable `C₂` stems and the `ℓ`-adic completion.
+the realizations (complex, real, `C₂`: no realization functor on motivic spaces is formalized) and the `ℓ`-adic
+completion.
+
+The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
+`fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
+`π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`
+followed by the classical stabilization `stabClassical`. It is a map out of the colimit by three proved statements.
+The sign suspension does not change the fixed points (`c2FixedPoints_c2SignSuspension`: in the stereographic
+coordinates of the smash map, `x ↦ x ∧ southPole` is the identity on the trivial coordinates). The fixed points of the
+trivial suspension are TauCeti's suspension of the fixed points (`c2FixedPoints_c2Suspension`): the two
+representatives differ (the smash map `S^m ∧ S¹ → S^{m+1}` is stereographic, TauCeti's `σ : Sⁿ × I → Sⁿ⁺¹` goes
+through the cube), but their coordinates have the same signs and they collapse the same points, so they are nowhere
+antipodal and homotopic along great arcs (`sphere_homotopicRel_of_ne_neg`). And `stabClassical` does not see the
+suspension for spheres of dimension `≥ 2` in degrees `≥ 2` (`stabClassical_sphereSuspensionHom`). The sequence may
+start with fixed points `S⁰` or `S¹`, so the legs of the cocone go through two further `ρ`-suspensions; from the term
+on where the fixed points are a sphere of dimension `≥ 2` the map is the direct one (`c2StableFixedPoints_ι`). The
+generator states `fixed_points_c2_stable` rules with it. Not formalized: that it commutes with `c2Stab` and the
+unstable fixed points, that it is the map of the geometric fixed-point functor of spectra, and any statement about it
+(`fixed_points_negative`, `fixed_points_split` are stated, not proved).
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in
@@ -1506,7 +1524,7 @@ the shape only; its regions and multiples are not checked against the paper.
   **E050** `image_in` missing or on another property, a multiple that does not compile or is below 1 in the region.
   Localized values are not used (a group that vanishes after completion need not vanish).
 - Shown on `/maps/` (property and $n$), in the drawer ("image in 16ℤ by …") and on entry pages. Lean (`Maps.lean`):
-  `AtlasMap … ≠ 0` and `∀ x : A, ∃ y : B, AtlasMap … x = (n : ℤ) • y`; a multiple with a function (`landweber_b`) has
+  `f ≠ 0` and `∀ x : A, ∃ y : B, f x = (n : ℤ) • y` for the map `f` (`AtlasMap …` or the real one); a multiple with a function (`landweber_b`) has
   no Lean rendering yet (skip category `expression`).
 
 ### 13.13 Problems with a history (2026-12-04)
@@ -2360,7 +2378,8 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   `Subsingleton (C2Pi p q a b)`, which needs no group and holds for `a = b` too. Map rules
   state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
   a placeholder homomorphism, or of the real map where there is one (`stabClassical`; `motivicStab` for
-  `stab_motivic` out of the abelian level of a motivic sphere, since 2026-12-11); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
+  `stab_motivic` out of the abelian level of a motivic sphere and `c2StableFixedPoints` for
+  `fixed_points_c2_stable`, since 2026-12-11); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
   `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
   surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.

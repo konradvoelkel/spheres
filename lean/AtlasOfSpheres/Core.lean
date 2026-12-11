@@ -16,6 +16,7 @@ import Mathlib.RingTheory.Int.Basic
 import Mathlib.NumberTheory.Bernoulli
 import AtlasOfSpheres.TauCeti
 import AtlasOfSpheres.EquivariantStable
+import AtlasOfSpheres.EquivariantFixedPoints
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.MotivicHomotopy
 import AtlasOfSpheres.MotivicStable
@@ -203,7 +204,8 @@ in `AtlasOfSpheres/TauCeti.lean` (mathlib and TauCeti). -/
 /-! The unstable groups `C2Pi p q a b = π^{C₂}_{a,b}(S^{p,q})` and the fixed-point map `c2FixedPoints` are
 real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti); so is the stable stem
 `C2StablePi s w = π^{C₂}_{s,w}`, the colimit under the `ρ`-suspension, in
-`AtlasOfSpheres/EquivariantStable.lean`. -/
+`AtlasOfSpheres/EquivariantStable.lean`, and its fixed-point map `c2StableFixedPoints` to the
+classical stable stems, in `AtlasOfSpheres/EquivariantFixedPoints.lean`. -/
 
 /-- Placeholder: the `ℓ`-adic étale homotopy group `πᵢ(Sⁿ)^∧_ℓ`. -/
 axiom EtalePi (ℓ n i : ℕ) : Type
@@ -215,9 +217,9 @@ noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := Etale
 
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. Still used
 for the realizations (`complex_unstable`, `real_unstable`, `complex_stable`,
-`c2_stable_realization`), the fixed points of the stable `C₂` stems (`fixed_points_c2_stable`) and
-the `ℓ`-adic completion (`completion`); the stabilizations (`stabClassical`, `c2Stab`,
-`motivicStab`) and the unstable fixed points (`c2FixedPoints`) are real definitions. -/
+`c2_stable_realization`) and the `ℓ`-adic completion (`completion`); the stabilizations
+(`stabClassical`, `c2Stab`, `motivicStab`) and the fixed points (`c2FixedPoints`,
+`c2StableFixedPoints`) are real definitions. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
 /-! ## Groups that values denote -/

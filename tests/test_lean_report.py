@@ -61,7 +61,8 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ("toda_stable_stems.k3", ""),
         ("toda_unstable_table.n3_i5", ""),
         ("freudenthal_iso", ""),
-        ("fixed_points_negative", "AtlasMap"),
+        ("fixed_points_negative", ""),
+        ("heller_ormsby_iso", "AtlasMap"),
     ],
 )
 def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
@@ -202,13 +203,13 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     assert "C2StablePi" not in by
     c2s = [s for s in REP["statements"] if "/C2Stable/" in s["file"]]
     assert len(c2s) >= 177 and all(not s["needs"] for s in c2s)
-    # its map rules still need the fixed-point map (`AtlasMap`)
+    # so is its fixed-point map (EquivariantFixedPoints.lean): its map rules need no placeholder
     maps = {
         s["key"]: s["needs"]
         for s in REP["statements"]
         if s.get("atlas") == "c2_stable" and "/C2Stable/" not in s["file"]
     }
-    assert maps["fixed_points_negative"] == ["AtlasMap"]
+    assert maps == {"fixed_points_negative": [], "fixed_points_split": []}
     # the unstable C₂ groups (Equivariant.lean) and the stabilization `c2Stab`
     # (EquivariantStable.lean) are real definitions: no unstable C₂ statement needs a placeholder,
     # and `AtlasFun` is gone (2026-12-10)

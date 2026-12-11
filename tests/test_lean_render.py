@@ -430,3 +430,25 @@ def test_motivic_cells_below_the_abelian_level_compare_with_underlying_sheaves()
     # a map out of a cell that can be a sheaf of sets has no homomorphism
     sk = {s.key: s for s in skips}
     assert sk["abh_p1_freudenthal_iso"].category == "map"
+
+
+def test_the_stable_fixed_point_map_is_the_real_one() -> None:
+    # EquivariantFixedPoints.lean: `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`;
+    # a target written otherwise is reached by the cast of stems
+    assert (
+        L.map_term(
+            "fixed_points_c2_stable", "C2StablePi s w", "StableStem (s - w)"
+        )
+        == "c2StableFixedPoints s w"
+    )
+    assert (
+        L.map_term(
+            "fixed_points_c2_stable",
+            "C2StablePi (s + 1) w",
+            "StableStem (-w + s + 1)",
+        )
+        == "(StableStem.castHom (k' := (-w + s + 1)) (by omega)).comp"
+        " (c2StableFixedPoints (s + 1) w)"
+    )
+    with pytest.raises(ValueError):
+        L.map_term("fixed_points_c2_stable", "C2Pi p q a b", "StableStem s")
