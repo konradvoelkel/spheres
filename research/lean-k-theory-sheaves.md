@@ -471,11 +471,13 @@ morphisms, with the placeholders `GWSm` and `WittSheafSm` for all morphisms and 
   $W(F)\to W(\kappa(v))$ (not in TauCeti; Morel's Theorem 2.15 defines the residue on $K^{MW}$ only), and that
   the comparison is one of rings (`gwToMW` is additive and multiplicative on the $\langle a\rangle$; the ring
   statement is not written).
-- A doubtful sentence in the source, found on the way: after Lemma 2.9 Morel writes that in characteristic
-  $\neq2$ "the first two relations imply the third one". They do not over $\mathbb{F}_3$: relations (i), (ii)
-  alone give $\mathbb{Z}[\mathbb{F}_3^\times]=\mathbb{Z}^2$, while $GW(\mathbb{F}_3)=\mathbb{Z}\oplus\mathbb{Z}/2$
-  (relation (iii) for $u=v=1$ gives $2\langle1\rangle=2\langle-1\rangle$). Mine, not from a source; not yet a
-  Dissent entry.
+- A misprint in the source, found on the way and entered under Dissent on Konrad's word (2026-12-11, erratum
+  `morel_2012_lemma_2_9_second_third`): the two sentences after Lemma 2.9 have "second" and "third" exchanged.
+  As printed, in characteristic $\neq2$ "the first two relations imply the third one"; they do not over
+  $\mathbb{F}_3$, where (i), (ii) alone give $\mathbb{Z}^2$ and the three relations
+  $\mathbb{Z}\oplus\mathbb{Z}/2$ (relation (iii) for $u=v=1$ gives $2\langle1\rangle=2\langle-1\rangle$), while
+  (i) and (iii) do imply (ii). And in characteristic 2 it is (ii), not (iii), that becomes
+  $2(\langle u\rangle-1)=0$. The computations are mine, not from a source.
 
 ## 5. What was read, in one place
 

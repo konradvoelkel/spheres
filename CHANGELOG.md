@@ -74,6 +74,11 @@
 - Kerz's improved Milnor K-theory in Lean (`MilnorImproved.lean`): the rings $A(t_1,\dots,t_m)$, the groups
   $\hat K^M_n(A)$, the sheaf `KMImproved k n` with the map from the sheaf of symbols, and the comparison with
   `KM` as a cited statement (`ImprovedIsUnramified`, Kerz 2010, Proposition 10 (8); not proved).
+- Found on the way and entered under Dissent (Konrad's word): the misprint `morel_2012_lemma_2_9_second_third`.
+  The two sentences after Morel's Lemma 2.9 (the presentation of $GW(F)$) have "second" and "third" exchanged:
+  in characteristic $\neq2$ relations (i) and (iii) imply (ii), not (i) and (ii) the third (over $\mathbb{F}_3$
+  they do not), and in characteristic 2 it is (ii) that becomes $2(\langle u\rangle-1)=0$. The lemma is not
+  affected.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

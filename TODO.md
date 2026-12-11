@@ -123,8 +123,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   pattern" (§4.2 of the note). Open for `GW` and `WittSheaf`: Morel's Lemma 2.10 in characteristic 2 (needs the
   Grothendieck–Witt ring of symmetric bilinear forms); the second residue of the Witt ring and that it is the
   residue of `MilnorWittResidue.lean` under the comparison; that the comparison is a ring isomorphism; the
-  statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for `(GW ℝ).sections`. Morel's sentence
-  after his Lemma 2.9 ("the first two relations imply the third one") as a Dissent entry (§4.2).
+  statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for `(GW ℝ).sections`.
 
   Open beside it, for `KMW` (`MilnorWitt.lean`, `MilnorWittResidue.lean`): that $K^{MW}_*(F)$ is the direct
   sum of its graded pieces; that the residue lowers the degree by one; Morel's Theorem 2.22 and his Remark 2.2

@@ -22597,6 +22597,46 @@ errata:
         Read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (110 dpi). The two possible meanings of bijective are
         the atlas's.
     added: '2026-12-11'
+  - id: morel_2012_lemma_2_9_second_third
+    kind: misprint
+    title: Morel, the two sentences after Lemma 2.9, "second" and "third" exchanged
+    statement: >-
+      Lemma 2.9 presents $GW(F)$ by the generators $\langle u\rangle$, $u\in F^\times$, and the relations (i)
+      $\langle uv^2\rangle=\langle u\rangle$, (ii) $\langle u\rangle+\langle-u\rangle=1+\langle-1\rangle$, (iii)
+      $\langle u\rangle+\langle v\rangle=\langle u+v\rangle+\langle(u+v)uv\rangle$ for $u+v\neq0$. The two sentences
+      after it say that in characteristic $\neq2$ the first two relations imply the third, and that in characteristic 2
+      the third relation becomes $2(\langle u\rangle-1)=0$. Neither holds as printed; both hold with "second" and
+      "third" exchanged. In characteristic 2 it is relation (ii) that reads $2\langle u\rangle=2$. In characteristic
+      $\neq2$ the relations (i) and (iii) imply (ii): for $u\neq\pm1$ apply (iii) to $ux^2$ and $-uy^2$ with
+      $x=(u+1)/2u$, $y=(u-1)/2u$, whose sum is 1, and then (i). But (i) and (ii) do not imply (iii): over
+      $\mathbb{F}_3$ they impose nothing on $\langle1\rangle$ and $\langle-1\rangle$ and so present $\mathbb{Z}^2$,
+      while (iii) for $u=v=1$ gives $2\langle1\rangle=2\langle-1\rangle$, and the three relations together present
+      $\mathbb{Z}\oplus\mathbb{Z}/2$. The lemma and what is built on it, the maps $\phi_{-n}$ and Lemma 2.10, are not
+      affected.
+    sources:
+      - {ref: Morel2012, locator: 'ms §2.1, the first sentence after Lemma 2.9 (p. 65)', says: '"When char(F) ≠ 2 the first two relations imply the third one"'}
+      - {ref: Morel2012, locator: 'ms §2.1, the second sentence after Lemma 2.9 (p. 65)', says: 'in characteristic 2 the third relation becomes $2(\langle u\rangle-1)=0$'}
+    resolution:
+      state: resolved
+      text: >-
+        The lemma's own relations settle it. Putting $-u=u$ in (ii) gives the relation printed for characteristic 2,
+        and (iii) does not take that form. With "second" and "third" exchanged in both sentences the first one is true
+        (the computation above) and the second one is the substitution. The computation and the example over
+        $\mathbb{F}_3$ are the atlas's; the book of Scharlau that the first sentence cites, without a locator, was not
+        read.
+      by:
+        - {ref: Morel2012, locator: 'ms §2.1, Lemma 2.9, relations (i) to (iii) (p. 65)'}
+    atlas_choice: >-
+      The atlas enters nothing from these two sentences. Its reading of $\mathbf{K}^{MW}_0$ as $\mathbf{GW}$ (the
+      vocabulary's sheaf `KMW`) cites Morel's introduction and does not depend on them.
+    verification:
+      level: citation_checked
+      by: claude-fable-5-2
+      date: '2026-12-11'
+      note: >-
+        Read on the page image of p. 65 of the author's manuscript (110 dpi). The Springer edition, whose chapters are
+        numbered one higher, was not compared.
+    added: '2026-12-11'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
