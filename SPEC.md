@@ -904,6 +904,17 @@ meant, and as the placeholder `KMSm k n : AbSheaf k` (the extension to all morph
 formalized) where a sheaf on all morphisms is meant (`SHEAF_SECTIONS_LEAN`, `SHEAF_LEAN` in
 `scripts/atlas/lean.py`). No link between `KMSm` and `KM` is stated.
 
+The twenty-first part (2026-12-11, `MilnorComparison.lean`): the comparison from the sheaf of symbols.
+`flatToSm S : SmFlat S ⥤ SmSite S` is cocontinuous for the two Nisnevich topologies; `AbSheaf.restrictFlat k :
+AbSheaf k ⥤ FlatAbSheaf k` restricts a sheaf to the flat morphisms; `kmSymbolsToKM k n :
+(AbSheaf.restrictFlat k).obj (KMSymbols k n) ⟶ KM k n` is the only map of sheaves that sends the class of a
+symbol of global units to its unramified class. `SymbolsLocallyBijective k n : Prop` states the Gersten theorem
+in the form needed (Kerz 2009 over infinite fields; not proved, not assumed), and `isIso_kmSymbolsToKM_iff`
+proves that the comparison is an isomorphism exactly when it holds. General tools of the file: `extension` (a
+locally bijective map of presheaves of abelian groups has the universal property of the sheafification towards
+sheaves, on a site without sheafification) and the instance that sheafification on the smooth Nisnevich site
+is locally bijective.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

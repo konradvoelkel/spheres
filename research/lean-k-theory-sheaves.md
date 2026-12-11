@@ -3,7 +3,9 @@
 > **Note, 2026-12-11. `KM` is a definition (Konrad, 2026-12-11, §4.1): Morel's unramified sheaf on the smooth
 > schemes with flat morphisms, his Proposition 1.8, with sections $K^M_n(k)$ over the field
 > (`lean/AtlasOfSpheres/MilnorKM.lean`). Its extension to all morphisms (his Theorem 1.11) is the placeholder
-> `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. `KM` stays Morel's sheaf:
+> `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. The comparison from the
+> sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). Next, in this
+> order (Konrad, 2026-12-11): `KMW`, `GW` and the Witt sheaf, Kerz's improved Milnor K-theory. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
 > `KMSm`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -394,6 +396,22 @@ Decided after the specialization layer, when it was clear that Morel's sheaf on 
 - No link between `KMSm` and `KM` is stated (it would be a second placeholder: that `KMSm` restricted to the
   flat morphisms is `KM`). Not chosen: stating the 7 extensions on the flat site, which would need quotients
   and exactness for sheaves there and would be weaker than the sources' statements.
+- The comparison from the sheaf of symbols (built, `MilnorComparison.lean`): `AbSheaf.restrictFlat k`
+  restricts a sheaf on all morphisms to the flat ones, and `kmSymbolsToKM k n` maps the restricted `KMSymbols k n`
+  to `KM k n`; it is the only map of sheaves that sends the class of a symbol of global units to its unramified
+  class. The Gersten theorem enters as the statement `SymbolsLocallyBijective k n` (a `Prop`, neither proved nor
+  assumed): the symbols of global units map locally injectively and locally surjectively to the unramified
+  classes, for the Nisnevich topology on the flat morphisms. Proved: the comparison is an isomorphism exactly
+  when it holds (`isIso_kmSymbolsToKM_iff`). Over an infinite field the statement is Kerz 2009 (Theorem 1.3 and
+  the exactness of the Gersten complex of the introduction; statements read, proofs not; the passage from local
+  rings to coverings is not written out, and uses that Milnor K-theory commutes with filtered colimits of
+  rings, mine). What the construction needed, mine, not from a source: that a locally bijective map of
+  presheaves has the universal property of the sheafification towards sheaves on a site without
+  sheafification (`extension`; the flat site is large); that sheafification on the smooth site is locally
+  bijective (mathlib's method for the small étale site, through the affine smooth schemes); and that the
+  functor from the flat to all morphisms lifts coverings.
+- After it (Konrad, 2026-12-11): `KMW`, then `GW` and the Witt sheaf, each by the same pattern, then Kerz's
+  improved Milnor K-theory.
 - The track to (A4) rests. When it is taken up: Konrad's suggestion is to state Gabber's lemma (Morel's
   Lemma 15) as a hypothesis, a `Prop`, not an axiom, and not to prove it; then `KMSm` would be a definition
   with that hypothesis as an argument. The statement should be compared with Colliot-Thélène–Hoobler–Kahn

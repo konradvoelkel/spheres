@@ -51,6 +51,10 @@
   The 6 atlas statements that need these sections (stable values of Röndigs and Ormsby, three table entries)
   mention no placeholder any more. The 7 statements about extensions of sheaves on all morphisms use the new
   placeholder `KMSm`, the extension of `KM` to all morphisms (Morel's Theorem 1.11); the track to it rests.
+- The comparison from the sheaf of symbols to `KM` (`MilnorComparison.lean`): sheaves on all morphisms restrict
+  to the flat ones, and the restricted sheaf of symbols maps to `KM` by the only map that sends a symbol of
+  global units to its unramified class. It is an isomorphism exactly when the symbols map locally bijectively
+  to the unramified classes: the Gersten theorem (Kerz 2009 over infinite fields), stated, not proved.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

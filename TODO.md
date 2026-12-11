@@ -113,31 +113,29 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, the K-theory sheaves `KMSm`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
-  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). `KM` is defined on the smooth schemes with flat
-  morphisms (`MilnorKM.lean`); its extension to all morphisms is the placeholder `KMSm`, and that track rests
-  (Konrad, 2026-12-11; §4.1 of the note). `KM` stays Morel's sheaf; `KMPointwise`
-  (`MilnorPointwise.lean`, the note's (M4)) is its own object. Beside the order, to prove for the comparison:
-  on a regular local ring a class of $K^M_n(A)$ that is zero in the fraction field is zero in
-  every residue field (induction on the dimension; the step at one discrete valuation is proved,
-  `map_residue_comp_eq_zero`), and `KMPointwise` in degrees 0 and 1 ($\mathbb{Z}$, and $\mathbb{G}_m$ on reduced schemes). The unramified Milnor K-groups of an integral
-  scheme exist with their restriction along dominant morphisms that keep codimension at most one
-  (`MilnorUnramified.lean`), among them the smooth dominant morphisms of integral smooth schemes over a field.
-  For schemes with several components they are a presheaf on the smooth $k$-schemes with flat morphisms
-  (`MilnorSections.lean`; Morel's Proposition 1.8 without the sheaf property).
-  It is a Nisnevich sheaf there (`MilnorNisnevich.lean`, `MilnorSheaf.lean`: `unramifiedMilnorSheaf`).
-  The specialization in codimension one and the restriction of a section to the generic points of a closed
-  subscheme of codimension one exist as families of classes (`MilnorSpecialization.lean`; Morel's (D3), (A3)).
-  When the track is taken up, in this order: Gabber's presentation lemma as a stated hypothesis (not proved);
-  Morel's axiom (A4) for Milnor K-theory (that this family is unramified, and the
-  independence of the flag; his route is Milnor's exact sequence for $F(T)$, (B4), (B5) and Gabber's
-  presentation lemma, `research/lean-k-theory-sheaves.md` §4); with it the restriction along closed immersions
-  (Lemmas 1.12, 1.13); then Morel's axioms as a generic structure (his Theorem 1.11), `KMSm` defined
-  by it with its restriction to flat morphisms equal to `KM`, and the comparison map from the sheaf of symbols
-  `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
-  Milnor K-theory and its comparison (Kerz 2010, Proposition 10 (8), read 2026-12-11). Open beside it:
-  that the symbol $\{1+t,1+t\}$ is non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings
-  only); `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
+- [ ] Lean, the K-theory sheaves `KMW`, `GW`, `WittSheaf`, `KMSm` (31 statements with `GWSheaf`). `KM` is
+  defined on the smooth schemes with flat morphisms; what is built and decided is in
+  `research/lean-k-theory-sheaves.md` §4, §4.1. The order (Konrad, 2026-12-11), each as its own object on the
+  flat morphisms with a placeholder for the extension to all morphisms where the atlas needs it:
+  1. `KMW`, Milnor–Witt K-theory: TauCeti has none, so the ring of a field by generators and relations, its
+     residues at a discrete valuation, the unramified sheaf (Morel, Chapter 3).
+  2. `GW` and `WittSheaf`: TauCeti has the Witt and Grothendieck–Witt rings of a field; the residues and the
+     unramified sheaves are missing.
+  3. Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
+     2026-12-11).
+
+  Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
+  comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); that the symbol $\{1+t,1+t\}$ is
+  non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings only); on a regular local ring a
+  class of $K^M_n(A)$ that is zero in the fraction field is zero in every residue field (induction on the
+  dimension; the step at one discrete valuation is proved, `map_residue_comp_eq_zero`); `KMPointwise` in
+  degrees 0 and 1; `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
+
+  Resting (Konrad, 2026-12-11; not to be resumed without his word): `KMSm`, the extension of `KM` to all
+  morphisms. In this order when taken up: Gabber's presentation lemma as a stated hypothesis (not proved);
+  Morel's axiom (A4) for Milnor K-theory (his route: Milnor's exact sequence for $F(T)$, (B4), (B5), Gabber);
+  the restriction along closed immersions (Lemmas 1.12, 1.13); Morel's axioms as a generic structure (his
+  Theorem 1.11) and `KMSm` by it, with its restriction to flat morphisms (`AbSheaf.restrictFlat`) equal to `KM`.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a

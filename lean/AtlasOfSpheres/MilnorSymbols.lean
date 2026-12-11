@@ -21,7 +21,7 @@ ring (`milnorSymbolsPresheaf`). Its Nisnevich sheafification is `KMSymbolsOn S n
 Milnor K-theory* (Invent. Math. 175, 2009), Definition 2.1, there for the Zariski topology; by his
 Gersten theorem it is the unramified sheaf of the atlas's sources over an infinite field. It is
 **not** `KM`, which is Morel's unramified sheaf on the smooth schemes with flat morphisms
-(`MilnorKM.lean`), and no comparison with it is stated here.
+(`MilnorKM.lean`); the comparison with it is in `MilnorComparison.lean`.
 
 Proved about it: in degree `0` the presheaf is the constant presheaf `ℤ` and the sheaf is `ZSheaf`
 (`kmSymbolsZeroIso`); in degree `1` the presheaf is the presheaf of units and the sheaf is `GmSheaf`
