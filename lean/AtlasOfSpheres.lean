@@ -35,6 +35,8 @@ import AtlasOfSpheres.MilnorSheaf
 import AtlasOfSpheres.MilnorSpecialization
 import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorComparison
+import AtlasOfSpheres.MilnorWitt
+import AtlasOfSpheres.MilnorWittResidue
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization

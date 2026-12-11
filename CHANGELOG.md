@@ -55,6 +55,11 @@
   to the flat ones, and the restricted sheaf of symbols maps to `KM` by the only map that sends a symbol of
   global units to its unramified class. It is an isomorphism exactly when the symbols map locally bijectively
   to the unramified classes: the Gersten theorem (Kerz 2009 over infinite fields), stated, not proved.
+- Milnor–Witt K-theory of fields in Lean (`MilnorWitt.lean`, `MilnorWittResidue.lean`; neither mathlib nor TauCeti
+  has it): the ring by Morel's presentation with his Lemmas 2.5 and 2.7 (the symbols commute up to $\varepsilon$),
+  the groups $K^{MW}_n$ for every integer $n$, the residue at a discrete valuation by Serre's method (his
+  Theorem 2.15 and Lemma 2.16), his Lemma 2.19 for extensions of valuations without any finiteness, and the
+  unramified classes. First layer of the definition of `KMW`.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols
