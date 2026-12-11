@@ -4225,3 +4225,28 @@ unity; values completed at $\ell$ and $\eta$ are not atlas values except where t
   Definition 9.5.10 ($R$-synthetic spaces), Example 9.5.4 ($MU$ has free loop spaces, after Wilson). No statement about
   motivic spheres or their groups | note beyond_algebraic_vs_topological_quadrics; reference note. Paper II (arXiv
   2601.08812) exists and was not read.
+
+## Log, 2026-12-11 (Claude, base rules: Wilson–Østvær re-read for the base change from ℂ)
+
+For the base rules of SPEC §13.29. Bachmann–Burklund–Xu as in the log above (same day), not re-read; Hu–Kriz–Ormsby as
+logged on 2026-12-04.
+
+- 2026-12-11 | WilsonOstvaer2017, arXiv 1601.06398v2 (sha256 ae91ca966504ce10) | Proposition 5.10, p. 14 (page image);
+  Propositions 5.14 and 5.15, p. 15 (text layer); Lemma 6.4 and its proof, pp. 17–18 (text layer, the end on the page
+  image of p. 18); Theorem 6.6 and its proof, p. 18 (page image); Theorem 1.1, p. 2 (text layer) | Proposition 5.10:
+  $F$ of characteristic $p\neq\ell$, $X$ cellular of finite type; if $\ell>2$ and $F$ has finite mod $\ell$
+  cohomological dimension, or $\ell=2$ and $F[\sqrt{-1}]$ has finite mod 2 cohomological dimension, the motivic Adams
+  spectral sequence converges to $\pi_{s,w}(X^\wedge_H)$, and $X^\wedge_H\simeq X^\wedge_\ell$. Lemma 6.4: an extension
+  $k\to K$ of algebraically closed fields of characteristic $0$ induces $\pi_{s,w}(k)\cong\pi_{s,w}(K)$ for $w\geq0$;
+  its proof shows $\pi_{**}(\mathbb{1}^\wedge_H(k))\cong\pi_{**}(\mathbb{1}^\wedge_H(K))$ from the isomorphism of
+  $E_2$-pages, and that Propositions 5.14 and 5.15 identify $\pi_{s,w}(\mathbb{1}^\wedge_H)$ with
+  $\pi_{s,w}(\mathbb{1})^\wedge_\ell$ for $s\geq w\geq0$. Theorem 6.6: $\overline{F}$ algebraically closed of
+  characteristic $p$, $\ell\neq p$: $\pi_{s,w}(\overline{F})^\wedge_\ell\cong\pi_{s,w}(\mathbb{C})^\wedge_\ell$ for
+  $s\geq w\geq0$; its proof compares $\overline{F}\leftarrow W\to\overline{K}$ on $E_2$-pages. | base rules
+  `wo_alg_closed_char_p_from_c` (citation_checked; reading Theorem 6.6, a statement about $G^\wedge_\ell$, as one about
+  the 2-completed sphere is the atlas's step, from Propositions 5.10, 5.14, 5.15 as the proof uses them) and
+  `bbx_alg_closed_char0_from_c` (Lemma 6.4's proof and Proposition 5.10 as a second argument beside Bachmann–Burklund–Xu
+  with Hu–Kriz–Ormsby). Not entered: the proofs give $\pi_{**}(\mathbb{1}^\wedge_2(\overline{F}))\cong
+  \pi_{**}(\mathbb{1}^\wedge_2(\mathbb{C}))$ in every bidegree, but the theorem states $s\geq w\geq0$; the rule keeps the
+  stated region. Lemma 6.4 is an integral statement ($w\geq0$); the atlas has no integral base rule (SPEC §13.29: base
+  rules carry completed values only), so it is not used integrally.

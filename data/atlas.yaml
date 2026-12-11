@@ -86,19 +86,19 @@ vocabularies:
     - id: C
       label: $\mathbb{C}$
       symbol: \mathbb{C}
-      properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding, sep_closed]
+      properties: [field, perfect, char_0, infinite, alg_closed, complex_embedding, sep_closed, hko_2]
       characteristic: 0
       specializes: [char0_field, alg_closed]
     - id: R
       label: $\mathbb{R}$
       symbol: \mathbb{R}
-      properties: [field, perfect, char_0, infinite, real_embedding, complex_embedding]
+      properties: [field, perfect, char_0, infinite, real_embedding, complex_embedding, hko_2]
       characteristic: 0
       specializes: [char0_field]
     - id: number_field
       label: number field $F$
       symbol: F
-      properties: [field, perfect, char_0, infinite, complex_embedding]
+      properties: [field, perfect, char_0, infinite, complex_embedding, hko_2]
       characteristic: 0
       specializes: [char0_field]
     - id: p_adic_field
@@ -111,7 +111,7 @@ vocabularies:
         requirements were reviewed on 2026-12-08 (SPEC §13.18). Not marked `finite_cd_level_4`: that $-1$ is a sum of
         four squares in $F$ is not stated in a source read here.
       symbol: F
-      properties: [field, perfect, char_0, infinite, p_adic]
+      properties: [field, perfect, char_0, infinite, p_adic, hko_2]
       characteristic: 0
       specializes: [char0_field]
     - id: F_q
@@ -194,6 +194,7 @@ vocabularies:
     - {id: q_1_mod_4, label: '$q\equiv1\pmod4$', satisfied_by: [q_1_mod_4]}
     - {id: q_3_mod_4, label: '$q\equiv3\pmod4$', satisfied_by: [q_3_mod_4]}
     - {id: residue_char_odd, label: 'residue characteristic $p$ odd', satisfied_by: [residue_char_odd]}
+    - {id: hko_eta_2, label: '$\operatorname{char} k=0$ and $\operatorname{cd}_2(k[i])<\infty$ (there the completion at $2$ and $\eta$ is the 2-completion)', satisfied_by: [hko_2]}
   technique_categories:
     - {id: foundations, label: Foundations}
     - {id: realization, label: Realization}
@@ -1838,9 +1839,10 @@ references:
       Tate-orientable fields): over a field of characteristic $\neq\ell$ containing all $\ell$-power roots of unity,
       $\pi_{**}(\mathbb{1}^\wedge_{\ell,\eta})\cong(\pi^{syn}_{**}\otimes K^{MW}_*(k))^\wedge_\ell$, with $\pi^{syn}_{**}$ the
       synthetic stable stems; Theorem 8.3 writes the factor $\pi^{syn}_{**}$ as $\pi_{**}(\mathbb{1}^\wedge_{\ell,\eta})(\mathbb{C})$.
-      All statements are about the sphere completed at $\ell$ and $\eta$. Used by the rule
-      `bbx_alg_closed_negative_stems` and the notes `beyond_eta_completed_stems`, `bbx_alg_closed_as_over_c`; no value is
-      copied from $\mathbb{C}$ to other bases (the atlas has no transport between bases).
+      All statements are about the sphere completed at $\ell$ and $\eta$. Used by the base rules
+      `bbx_alg_closed_char0_from_c` and `bbx_alg_closed_eta_from_c` (SPEC §13.29), which carry the values of
+      $\mathbb{C}$ to algebraically closed fields, and the notes `beyond_eta_completed_stems`, `bbx_alg_closed_as_over_c`.
+      The vanishing rule `bbx_alg_closed_negative_stems` it first gave (2026-12-11) is replaced by the first base rule.
   - id: AsokBachmannHopkins2026Survey
     type: preprint
     authors: [Aravind Asok, Tom Bachmann, Michael J. Hopkins]
@@ -4577,30 +4579,34 @@ rules:
         argument"). The example $\pi_{-1,-1}=\mathbb{C}^\times$ and its 2-completion are the atlas's, not the paper's.
     added: '2026-12-05'
     localization: {kind: completion, at: 2, note: 'the groups of the 2-completed motivic sphere over $\mathbb{C}$ (Gheorghe–Isaksen, p. 1)'}
-  - id: bbx_alg_closed_negative_stems
+  - id: bbx_alg_closed_char0_from_c
     atlas: motivic_stable
-    title: No homotopy in negative stems over an algebraically closed field of characteristic $0$, after 2-completion
-    kind: vanishing
-    where: s < 0
+    title: Over an algebraically closed field of characteristic $0$, the 2-complete stems are those of $\mathbb{C}$
+    kind: base_change
+    from_base: C
     base: {id: alg_closed, requires: [char_0]}
     level: sections
     status: proved
     statement: >-
-      Over an algebraically closed field $k$ of characteristic $0$ the groups $\pi_{s,w}$ of the 2-completed motivic sphere
-      vanish for $s<0$, whatever the weight, as over $\mathbb{C}$ (`gheorghe_isaksen_negative_stems`). Bachmann–Burklund–Xu
-      prove $\pi_{**}(\mathbb{1}^\wedge_{2,\eta})(k)\cong K^{MW}_*(k)^\wedge_{2,\eta}\mathbin{\hat\otimes}\pi_{**}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$
-      for every field $k$ of characteristic $\neq2$ that contains all $2$-power roots of unity. For $k$ algebraically
-      closed, $K^{MW}_*(k)^\wedge_{2,\eta}=\mathbb{Z}_2[\eta]/2\eta=K^{MW}_*(\mathbb{C})^\wedge_{2,\eta}$, so the
-      $(2,\eta)$-completed stems of $k$ are those of $\mathbb{C}$; in characteristic $0$ the completion at $2$ and $\eta$
-      is the 2-completion (Hu–Kriz–Ormsby). In characteristic $p>2$ the same argument gives the $(2,\eta)$-completed
-      stems, which the atlas cannot record (SPEC §13.11): the rule is stated in characteristic $0$ only.
+      For every algebraically closed field $k$ of characteristic $0$ and all $s$, $w$,
+      $\pi_{s,w}(\mathbb{1}^\wedge_2)(k)\cong\pi_{s,w}(\mathbb{1}^\wedge_2)(\mathbb{C})$: every 2-complete value over
+      $\mathbb{C}$ holds over $k$, and the atlas carries it there (SPEC §13.29). Bachmann–Burklund–Xu prove it for the
+      sphere completed at $2$ and $\eta$ over every field of characteristic $\neq2$ that contains all $2$-power roots of
+      unity, with the factor $K^{MW}_*(k)^\wedge_{2,\eta}$, which for $k$ algebraically closed is the one of $\mathbb{C}$;
+      in characteristic $0$ the completion at $2$ and $\eta$ is the 2-completion (Hu–Kriz–Ormsby). Wilson–Østvær's proof of
+      their Lemma 6.4 gives the same along any extension of algebraically closed fields of characteristic $0$. Replaces
+      the vanishing rule `bbx_alg_closed_negative_stems` of 2026-12-11, whose zeros it now carries from
+      `gheorghe_isaksen_negative_stems`.
     sketch: >-
       Theorem 8.3(2): the derived completion of $K^{MW}_*(k)$ is the naive one. For $k$ algebraically closed
       $\mathrm{GW}(k)=\mathbb{Z}$, $\mathrm{W}(k)=\mathbb{Z}/2$ and $K^M_n(k)$ is divisible for $n\geq1$, so the naive
-      completion at $2$ and $\eta$ is $\mathbb{Z}_2[\eta]/2\eta$, a free module of rank one generated in degree $0$, and
-      the theorem's tensor product is $\pi_{**}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$ itself. These steps, and the
-      specialization of Theorem 8.3 to algebraically closed fields, are the atlas's; Gheorghe–Isaksen give the vanishing
-      over $\mathbb{C}$.
+      completion at $2$ and $\eta$ is $\mathbb{Z}_2[\eta]/2\eta$ (Remark 8.2 for $\mathbb{C}$), and the theorem's tensor
+      product is $\pi_{**}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$ itself. Over $k$ and over $\mathbb{C}$,
+      $\operatorname{cd}_2(k[i])=0$, so both completions are 2-completions (Hu–Kriz–Ormsby, Theorem 1). Independently:
+      the motivic Adams spectral sequences of $\overline{\mathbb{Q}}\subset k$ and $\overline{\mathbb{Q}}\subset\mathbb{C}$
+      agree from $E_2$ on, so the $H$-nilpotent completions have the same groups (proof of Wilson–Østvær's Lemma 6.4), and
+      the $H$-nilpotent completion is the 2-completion (their Proposition 5.10). The specialization to algebraically
+      closed fields and the computation of $K^{MW}_*(k)^\wedge_{2,\eta}$ are the atlas's steps.
     techniques:
       - {id: motivic_adams_spectral_sequence, role: primary}
       - {id: milnor_witt_k_theory, role: contributory}
@@ -4608,19 +4614,100 @@ rules:
       - {ref: BachmannBurklundXu2025, locator: 'Theorem 8.3 and (2) (v1, p. 50)', note: 'k Tate-orientable (all p-power roots of unity), char ≠ p: π_{**}(1^∧_{p,η})(k) ≃ K^MW_*(k)^∧_{p,η} ⊗̂ π_{**}(1^∧_{p,η})(C); derived and naive completion of K^MW_*(k) agree'}
       - {ref: BachmannBurklundXu2025, locator: 'Remark 8.2 (v1, p. 50)', note: 'K^MW_*(C)^∧_{2,η} ≃ Z_2[η]/2η'}
       - {ref: BachmannBurklundXu2025, locator: 'Example 7.28(3) (v1, p. 47)', note: 'for a separably closed field the comparison functor from the Galois approximation is an equivalence of cellular (ℓ,η)-complete categories'}
-      - {ref: GheorgheIsaksen2016, locator: 'Theorem 4.2 and its proof (v1, p. 5)', note: 'π_{s,w} = 0 for s < 0, the 2-completed sphere over C'}
       - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'characteristic 0: the H-nilpotent completion is the completion at 2 and η, and the 2-completion when cd₂(F[i]) < ∞'}
+      - {ref: WilsonOstvaer2017, locator: 'Lemma 6.4 and its proof (v2, pp. 17–18)', note: 'an extension k → K of algebraically closed fields of characteristic 0 induces an isomorphism of the E2-pages, hence of π_{**}(1^∧_H)'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 5.10 (v2, p. 14)', note: 'char F ≠ ℓ, F[√−1] of finite mod 2 cohomological dimension for ℓ = 2: X^∧_H ≃ X^∧_ℓ'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-11'
       note: >-
         Bachmann–Burklund–Xu read on the page images of arXiv 2503.12060v1, pp. 47 and 50 (log of 2026-12-11).
-        Gheorghe–Isaksen and Hu–Kriz–Ormsby as logged on 2026-12-05 and 2026-12-04, not re-read. The specialization to
+        Wilson–Østvær read on the page images of arXiv 1601.06398v2, pp. 14 and 18, and pp. 15 and 17 through the text
+        layer (log of 2026-12-11, base rules). Hu–Kriz–Ormsby as logged on 2026-12-04, not re-read. The specialization to
         algebraically closed fields, the computation of $K^{MW}_*(k)^\wedge_{2,\eta}$ and the passage from completion at
         $2$ and $\eta$ to completion at $2$ are the atlas's steps.
     added: '2026-12-11'
-    localization: {kind: completion, at: 2, note: 'the 2-completed sphere over $k$; over an algebraically closed field of characteristic $0$ the completion at $2$ and $\eta$ is the 2-completion (Hu–Kriz–Ormsby, Theorem 1)'}
+    localization: {kind: completion, at: 2}
+  - id: bbx_alg_closed_eta_from_c
+    atlas: motivic_stable
+    title: Over an algebraically closed field of characteristic $\neq2$, the stems completed at $2$ and $\eta$ are those of $\mathbb{C}$
+    kind: base_change
+    from_base: C
+    base: {id: alg_closed, requires: [char_ne_2]}
+    level: sections
+    status: proved
+    statement: >-
+      For every algebraically closed field $k$ of characteristic $\neq2$ and all $s$, $w$,
+      $\pi_{s,w}(\mathbb{1}^\wedge_{2,\eta})(k)\cong\pi_{s,w}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$, the groups of the
+      sphere completed at $2$ and $\eta$. Over $\mathbb{C}$ these are the 2-complete groups the atlas shows (Hu–Kriz–Ormsby),
+      so every 2-complete value over $\mathbb{C}$ arrives on $k$ as a $(2,\eta)$-complete value, marked ∧₂,η (SPEC §13.29).
+      In positive characteristic that is all the source gives: whether the completion at $2$ and $\eta$ is the
+      2-completion there is not stated in a source read here, so these values are not 2-complete values. In
+      characteristic $0$ the rule `bbx_alg_closed_char0_from_c` gives the 2-complete ones; Wilson–Østvær give 2-complete
+      values in positive characteristic for $s\geq w\geq0$ (`wo_alg_closed_char_p_from_c`).
+    sketch: >-
+      Theorem 8.3 with (2): for $k$ algebraically closed, $K^{MW}_*(k)^\wedge_{2,\eta}=\mathbb{Z}_2[\eta]/2\eta$ (from
+      $\mathrm{GW}(k)=\mathbb{Z}$, $\mathrm{W}(k)=\mathbb{Z}/2$ and $K^M_{\geq1}(k)$ divisible), as for $\mathbb{C}$ (Remark
+      8.2), so the theorem's tensor product is $\pi_{**}(\mathbb{1}^\wedge_{2,\eta})(\mathbb{C})$. The specialization and that
+      computation are the atlas's steps; the identification over $\mathbb{C}$ is Hu–Kriz–Ormsby's Theorem 1 with
+      $\operatorname{cd}_2(\mathbb{C}[i])=0$.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+      - {id: milnor_witt_k_theory, role: contributory}
+    citations:
+      - {ref: BachmannBurklundXu2025, locator: 'Theorem 8.3 and (2) (v1, p. 50)', note: 'k Tate-orientable (all p-power roots of unity), char ≠ p: π_{**}(1^∧_{p,η})(k) ≃ K^MW_*(k)^∧_{p,η} ⊗̂ π_{**}(1^∧_{p,η})(C); derived and naive completion of K^MW_*(k) agree'}
+      - {ref: BachmannBurklundXu2025, locator: 'Remark 8.2 (v1, p. 50)', note: 'K^MW_*(C)^∧_{2,η} ≃ Z_2[η]/2η'}
+      - {ref: BachmannBurklundXu2025, locator: 'Example 7.28(3) (v1, p. 47)', note: 'for a separably closed field the comparison functor from the Galois approximation is an equivalence of cellular (ℓ,η)-complete categories'}
+      - {ref: HuKrizOrmsby2011, locator: 'Theorem 1 (p. 574)', note: 'over C (characteristic 0, cd₂(C[i]) = 0) the completion at 2 and η is the 2-completion'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Bachmann–Burklund–Xu read on the page images of arXiv 2503.12060v1, pp. 47 and 50 (log of 2026-12-11);
+        Hu–Kriz–Ormsby as logged on 2026-12-04, not re-read. The specialization to algebraically closed fields and the
+        computation of $K^{MW}_*(k)^\wedge_{2,\eta}$ are the atlas's steps.
+    added: '2026-12-11'
+    localization: {kind: completion, at: 2, eta: true}
+  - id: wo_alg_closed_char_p_from_c
+    atlas: motivic_stable
+    title: Over an algebraically closed field of odd characteristic, the 2-complete stems with $s\geq w\geq0$ are those of $\mathbb{C}$
+    kind: base_change
+    where: s >= w and w >= 0
+    from_base: C
+    base: {id: alg_closed, requires: [char_pos, char_ne_2]}
+    level: sections
+    status: proved
+    statement: >-
+      For an algebraically closed field $\overline{F}$ of characteristic $p>2$ and $s\geq w\geq0$,
+      $\pi_{s,w}(\mathbb{1}^\wedge_2)(\overline{F})\cong\pi_{s,w}(\mathbb{1}^\wedge_2)(\mathbb{C})$ (Wilson–Østvær,
+      Theorem 6.6, at $\ell=2$). The atlas carries the 2-complete values over $\mathbb{C}$ of that region there (SPEC
+      §13.29). The weight-$0$ line with $p$ inverted is `wo_weight_zero_alg_closed_char_p`.
+    sketch: >-
+      Theorem 6.6 is stated for the 2-completions $G^\wedge_2=\lim G/2^\nu$ of the groups. In its proof, Propositions
+      5.14 and 5.15 identify $\pi_{s,w}(\mathbb{1}^\wedge_H)$ with $\pi_{s,w}(\mathbb{1})^\wedge_2$ for $s\geq w\geq0$, over
+      $\overline{F}$ and over an algebraically closed field of characteristic $0$, which Lemma 6.4 compares with
+      $\mathbb{C}$; and Proposition 5.10 identifies the $H$-nilpotent completion with the 2-completion $\mathbb{1}^\wedge_2$.
+      So the groups compared are those of the 2-completed sphere, the atlas's 2-complete values. Reading the theorem so is
+      the atlas's step.
+    techniques:
+      - {id: motivic_adams_spectral_sequence, role: primary}
+    citations:
+      - {ref: WilsonOstvaer2017, locator: 'Theorem 6.6 and its proof (v2, p. 18)', note: 'F̄ algebraically closed of characteristic p, ℓ ≠ p: π_{s,w}(F̄)^∧_ℓ ≅ π_{s,w}(C)^∧_ℓ for s ≥ w ≥ 0'}
+      - {ref: WilsonOstvaer2017, locator: 'Proposition 5.10 (v2, p. 14)', note: 'char F ≠ ℓ, F[√−1] of finite mod 2 cohomological dimension for ℓ = 2: X^∧_H ≃ X^∧_ℓ'}
+      - {ref: WilsonOstvaer2017, locator: 'Propositions 5.14 and 5.15 (v2, p. 15)', note: 'the ℓ-primary part of π_{s,w}(F) is finite for s > w ≥ 0; for s = w ≥ 0 the Adams spectral sequence converges to π_{s,w}(F)^∧_ℓ'}
+      - {ref: WilsonOstvaer2017, locator: 'Lemma 6.4 and its proof (v2, pp. 17–18)'}
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-11'
+      note: >-
+        Read on the page images of arXiv 1601.06398v2, pp. 14 and 18, and pp. 15 and 17 through the text layer (log of
+        2026-12-11, base rules). Reading Theorem 6.6 as a statement about the 2-completed sphere is the atlas's step, from
+        the theorem's proof.
+    added: '2026-12-11'
+    localization: {kind: completion, at: 2}
   - id: oo_rational_vanishing_nonreal
     atlas: motivic_stable
     title: Rationally, the stems of weight $\geq-1$ vanish over nonreal fields
@@ -18413,14 +18500,14 @@ notes:
     text: >-
       The motivic Adams spectral sequence at a prime $\ell$ computes the sphere completed at $\ell$ and $\eta$,
       $\operatorname{holim}\mathbb{1}/(\ell^n,\eta^n)$ (Hu, Kriz and Ormsby). For $\ell=2$, over fields with
-      $\mathrm{cd}_2(k[i])<\infty$ such as $\mathbb{C}$, $\mathbb{R}$ and number fields, this is the 2-completion, the
-      only completion the atlas admits, and it is marked on each value. In general it is not: completing at $\eta$
+      $\mathrm{cd}_2(k[i])<\infty$ such as $\mathbb{C}$, $\mathbb{R}$ and number fields, this is the 2-completion, marked
+      ∧₂ on each value. In general it is not: completing at $\eta$
       completes the Witt ring at its fundamental ideal, and at odd $\ell$ it kills the Witt ring. Kylling and Wilson
       prove strong convergence at 2 over fields of finite virtual cohomological dimension, compute the completed zero
       line as $\lim_sK^{MW}_n/(2^s,I^s)$, show that at odd $\ell$ it vanishes in positive weight, where
       $\pi_{w,w}(\mathbb{1})=W(k)$, and bound the exponents in positive Milnor–Witt stems. Bachmann, Burklund and Xu
       compute all $(\ell,\eta)$-completed stems of fields that contain the $\ell$-power roots of unity: synthetic stems
-      tensored with $K^{MW}_*(k)$, completed at $\ell$. These groups are not atlas values.
+      tensored with $K^{MW}_*(k)$, completed at $\ell$. Such groups are now atlas values marked ∧₂,η (SPEC §13.29).
     about:
       - {atlas: motivic_stable, source: {s: -1, w: -1}}
       - {atlas: motivic_stable, source: {s: 1, w: 1}}
@@ -18456,10 +18543,9 @@ notes:
       K-theory of the field; for $k$ algebraically closed that factor is the one of $\mathbb{C}$. So the stems of such a
       field are topology plus Milnor–Witt K-theory, completed at $\ell$ and $\eta$. In characteristic $0$ this completion
       is the $\ell$-completion (Hu–Kriz–Ormsby), so every 2-complete value shown over $\mathbb{C}$ holds over every
-      algebraically closed field of characteristic $0$. The atlas does not copy them to the base of algebraically closed
-      fields, for want of a rule that carries values between bases; only the vanishing in negative stems is entered there
-      (`bbx_alg_closed_negative_stems`). In positive characteristic the source gives only the completion at $\ell$ and
-      $\eta$.
+      algebraically closed field of characteristic $0$; the base rule `bbx_alg_closed_char0_from_c` carries them there.
+      In positive characteristic the source gives only the completion at $\ell$ and $\eta$: those values arrive marked
+      ∧₂,η (`bbx_alg_closed_eta_from_c`).
     about:
       - {atlas: motivic_stable, source: {s: 0, w: -1}}
       - {atlas: motivic_stable, source: {s: 1, w: 1}}
@@ -18478,7 +18564,7 @@ notes:
         Bachmann–Burklund–Xu read on the page images of arXiv 2503.12060v1, pp. 2, 47, 50, 51, p. 1 through the text layer
         (log of 2026-12-11); Hu–Kriz–Ormsby as logged on 2026-12-04. That $K^{MW}_*(k)^\wedge_{\ell,\eta}$ of an
         algebraically closed field is that of $\mathbb{C}$, and the consequence for the values shown over $\mathbb{C}$, are
-        the atlas's steps (see `bbx_alg_closed_negative_stems`).
+        the atlas's steps (see `bbx_alg_closed_char0_from_c`).
   - id: beyond_algebraic_vs_topological_quadrics
     kind: beyond
     title: Motivic against topological maps of quadrics over ℂ, and an unstable cofibre of τ (announced)

@@ -15,6 +15,27 @@
   equivalences, not checked against a locator and not formalized; no structure on `SH(S)` and no
   `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` yet (SPEC §5.1, the tenth part).
 
+## 2026-12-11 — Completion at η, and base rules that carry values from ℂ to algebraically closed fields
+
+Konrad's decision of the same day ("we need an η-completion level. The base rule is also sensible"); SPEC §13.29.
+
+- **Completion at η.** `localization: {kind: completion, at: ℓ, eta: true}`, the groups of the sphere completed at
+  $\ell$ and $\eta$, marked ∧₂,η. Never identified with the $\ell$-completion except where Hu–Kriz–Ormsby make the two
+  one (new requirement `hko_eta_2`, property `hko_2` on $\mathbb{C}$, $\mathbb{R}$, number fields, $p$-adic fields),
+  and there only inside a base rule; ranked below $\ell$-complete values; no Lean statement. New codes E038 (outside a
+  motivic atlas) and W039 (on a base where it is the $\ell$-completion).
+- **Base rules** (`kind: base_change`): carry the completed values of one base of an atlas to others, with a hypothesis
+  on the target base, origin `transport`, the weaker status and verification, at sections level. New code E095; W065
+  also compares a carried value with the target base's own. Each rule's page lists the cells it filled.
+- **Data.** `bbx_alg_closed_char0_from_c` (2-complete values of $\mathbb{C}$ to algebraically closed fields of
+  characteristic 0; Bachmann–Burklund–Xu, Theorem 8.3, with Hu–Kriz–Ormsby; the proof of Wilson–Østvær's Lemma 6.4),
+  `bbx_alg_closed_eta_from_c` (the same values as $(2,\eta)$-complete ones, characteristic $\neq2$) and
+  `wo_alg_closed_char_p_from_c` (2-complete, characteristic $p>2$, $s\geq w\geq0$; Wilson–Østvær, Theorem 6.6): 1418,
+  1418 and 1096 values on the base of algebraically closed fields; the main value of 1081 of its cells (sections) is new.
+  The vanishing rule `bbx_alg_closed_negative_stems` (entered earlier the same day, 21 cells) is withdrawn: the first base
+  rule carries Gheorghe–Isaksen's zeros there instead, at sections level (the old rule showed at sheaf level: vanishing
+  rules ignore their `level` in the bundle, a defect under separate review).
+
 ## 2026-12-11 — Lean: the maps behind `StablePi` are the suspension maps, up to a proved isomorphism
 
 - `lean/AtlasOfSpheres/PointedLoops.lean` (new), `MotivicLoopsPi.lean`, `MotivicSuspensionMap.lean`, `KanFibration.lean`
