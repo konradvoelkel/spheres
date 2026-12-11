@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11 — Lean: motivic spectra; `StablePi` is `π_{s,w}` of the sphere spectrum
+
+- `lean/AtlasOfSpheres/MotivicSpectrum.lean`, `MotivicNaturality.lean` (new, hand-written, no `sorry`, standard axioms
+  only): the category `MotSpectrumOn S` of `S¹ ∧ 𝔾_m`-spectra of pointed motivic spaces, the homotopy sheaf
+  `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)` as a functor on it (`MotSpectrumOn.stablePiFunctor`), the sphere spectrum
+  (`MotSpectrumOn.sphere`), and `StablePi` as its homotopy sheaf, by definition
+  (`motivicStablePi_eq_stablePi_sphere`). Behind the functor: the presheaves behind `π_{a,b}` are functorial in the
+  pointed space, and the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`). Not formalized: a
+  stable homotopy category; `SH(S)` as the localization at the `π_{*,*}`-isomorphisms
+  (`MotSpectrumOn.piIsomorphisms`) is not defined (SPEC §5.1, the tenth part).
+
 ## 2026-12-11 — Lean: the maps behind `StablePi` are the suspension maps, up to a proved isomorphism
 
 - `lean/AtlasOfSpheres/PointedLoops.lean` (new), `MotivicLoopsPi.lean`, `MotivicSuspensionMap.lean`, `KanFibration.lean`

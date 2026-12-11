@@ -48,9 +48,11 @@ replacement (`MotSpaceFtOn.suspensionLift`), and does not depend on the choice
 `[S^{a,b}, X] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾ₘ, X ∧ S¹ ∧ 𝔾ₘ]` of the literature in its adjoint form
 (`ℙ¹ ≃ S¹ ∧ 𝔾ₘ` is not used). In addition, not formalized here:
 
-* That the colimit is the homotopy sheaf of the sphere spectrum in the stable motivic homotopy
-  category `SH(S)` (no spectra are defined here), which for the sheaves needs compactness of the
-  spheres, and that it does not depend on the start.
+* The stable motivic homotopy category `SH(S)`, and that the colimit is `[Σ^{s,w} 𝟙, 𝟙]` there,
+  which for the sheaves needs compactness of the spheres. Spectra, their homotopy sheaves and the
+  sphere spectrum are in `MotivicSpectrum.lean`, where `motivicStablePi` is `π_{s,w}` of the
+  sphere spectrum by definition (`motivicStablePi_eq_stablePi_sphere`).
+* That the colimit does not depend on the start.
 
 ## References
 

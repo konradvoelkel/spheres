@@ -711,7 +711,7 @@ The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a defin
 abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
 formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
 the definition rests on beyond the unstable sheaves: that the colimit is the homotopy sheaf of the sphere spectrum in
-`SH(S)` (no spectra are defined) and does not depend on the start. (That the two maps of the fifth part are
+`SH(S)` (spectra: the tenth part; no stable homotopy category) and does not depend on the start. (That the two maps of the fifth part are
 isomorphisms: the ninth part.)
 The eighth part (2026-12-11, `PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
 chosen extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.motivicSuspension_eq_of_lift`). Two maps `B ⟶ Y` to a motivically
@@ -736,6 +736,19 @@ projection `𝔾_m × V ⟶ V`; by the two long exact sequences, `π_{m+1}(F(V))
 `KanAux.exists_π_map_eq_of_isPullback`, `π_map_injective_of_isPullback`). Reading the map as the suspension map of
 the literature still rests on what the unstable sheaves rest on (homotopy classes as the homotopy groups of the
 fibrant replacement; the homotopy fibre as the derived `𝔾_m`-loops): no homotopy category is formalized.
+The tenth part (2026-12-11, `MotivicNaturality.lean`, `MotivicSpectrum.lean`): spectra. `MotSpectrumOn S` is the
+category of `S¹ ∧ 𝔾_m`-spectra of pointed motivic spaces (sequences `E_n` with maps `(S¹ ∧ E_n) ∧ 𝔾_m ⟶ E_{n+1}`; maps
+commute with them), `MotSpectrumOn.stablePi E s w = colim_n π_{s+2n,w+n}(E_n)` its homotopy sheaf, with the start and
+the colimit of the seventh part, `MotSpectrumOn.sphere S` the sphere spectrum, and `StablePi` is its homotopy sheaf by
+definition (`motivicStablePi_eq_stablePi_sphere`); `MotSpectrumOn.suspension X` is the suspension spectrum of a
+pointed space. `π_{s,w}` is a functor on spectra (`MotSpectrumOn.stablePiFunctor`): the presheaves behind `π_{a,b}`
+are functorial in the pointed space (`MotSpaceFtOn.motivicPiPresheafMap`, by the functorial fibrant replacement), and
+the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`). For the latter, the adjoint
+`E ⟶ Ω^{2,1} Z` is natural in `E` and `Z` and so is `π_{n+1}(Ω^{2,1} Z) ≅ ker(…)`; the two extensions
+`R E ⟶ Ω^{2,1} R F'` that the square compares agree after `E ⟶ R E`, so on homotopy groups by the eighth part.
+`MotSpectrumOn.piIsomorphisms S` are the maps inducing isomorphisms of all `π_{s,w}`. Not formalized: a stable
+homotopy category (`SH(S)` as the localization at the `π_{*,*}`-isomorphisms is not defined), and
+`π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it.
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

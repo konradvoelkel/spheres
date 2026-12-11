@@ -86,6 +86,11 @@ lemma gmLoopsIterMap_comp : ∀ (w : ℕ) {P Q R : (SmFtSite S)ᵒᵖ ⥤ GrpCat
   | w + 1, _, _, _, φ, ψ =>
     (congrArg (gmLoopsIterMap w) (gmLoopsMap_comp φ ψ)).trans (gmLoopsIterMap_comp w _ _)
 
+lemma gmLoopsIterMap_id : ∀ (w : ℕ) (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}),
+    gmLoopsIterMap w (𝟙 P) = 𝟙 _
+  | 0, _ => rfl
+  | w + 1, P => (congrArg (gmLoopsIterMap w) (gmLoopsMap_id P)).trans (gmLoopsIterMap_id w _)
+
 lemma isIso_gmLoopsIterMap : ∀ (w : ℕ) {P Q : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (φ : P ⟶ Q)
     [IsIso φ], IsIso (gmLoopsIterMap w φ)
   | 0, _, _, _, h => h

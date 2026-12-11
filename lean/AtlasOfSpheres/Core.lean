@@ -137,7 +137,9 @@ axiom WittSheaf (k : Type u) [CommRing k] : AbSheaf k
 /-- The motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)` over `Spec k`, for all integers
 `s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension
 (`motivicStablePi`, `AtlasOfSpheres/MotivicStable.lean`, which says what this rests on and what is
-not formalized: no spectra are defined). The maps of the sequence are the map of `π_{a,b}` that
+not formalized). It is the homotopy sheaf `π_{s,w}` of the sphere spectrum `MotSpectrumOn.sphere`,
+by definition (`motivicStablePi_eq_stablePi_sphere`, `AtlasOfSpheres/MotivicSpectrum.lean`); no
+stable homotopy category is formalized. The maps of the sequence are the map of `π_{a,b}` that
 `R E ⟶ Ω^{2,1} R E'` induces, followed by the isomorphism `π_{a,b}(Ω^{2,1} Z) ≅ π_{a+2,b+1}(Z)`
 (`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`). A real definition since 2026-12-10. -/
 noncomputable def StablePi (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=

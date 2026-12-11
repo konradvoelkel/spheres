@@ -120,7 +120,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   kernel formula is wrong for `π₀`);
   Eckmann–Hilton for TauCeti's `π_n`, `n ≥ 2`, so that the abelian level is the group level with a commutativity proof
   and not the abelianization, and the comparison of the three levels;
-  functoriality of `π_{a,b}` in `X`, and base change of spaces along `S' ⟶ S` (the spheres are pulled back from
+  functoriality of the three sheaf levels of `π_{a,b}` in `X` (the presheaves of groups are functorial,
+  `MotivicNaturality.lean`), and base change of spaces along `S' ⟶ S` (the spheres are pulled back from
   `Spec ℤ` by construction, not by a lemma);
   a first value as a check of the definition (for example `π_{1,0}` or `π_{1,1}` of `𝔾_m`, or that `π_{a,b}` of the
   point is `0`).
@@ -133,8 +134,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   density).
 - [ ] Lean, behind the definition of the stable motivic homotopy sheaf `StablePi` (SPEC §5.1, the seventh part;
   `MotivicStable.lean`, the colimit of `π_{s+2n, w+n}(S^{2n,n})` along the suspension maps). Not formalized: that
-  the colimit does not depend on the start.
-  Not to be formalized now: that this is `π_{s,w}` of the sphere spectrum in `SH(k)`.
+  the colimit does not depend on the start; a stable homotopy category, and `π_{s,w}(E) = [Σ^{s,w} 𝟙, E]` in it
+  (spectra, their `π_{s,w}` as a functor and the `π_{*,*}`-isomorphisms are in `MotivicSpectrum.lean`; `SH(S)` as the
+  localization at those is not defined, and whether to define it so is Konrad's decision).
   Not needed for the definition, open as a comparison: the generating maps over all of the site have the same
   injective objects as those over the representatives (isomorphic squares give isomorphic generators), and the left
   Kan extension of a generating map along `𝔾_m × −` is the generating map over `𝔾_m × U`; together they say that the
