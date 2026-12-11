@@ -29,6 +29,7 @@ import AtlasOfSpheres.MotivicHomotopySet
 import AtlasOfSpheres.MotivicPoint
 import AtlasOfSpheres.MilnorSymbols
 import AtlasOfSpheres.MilnorUnramified
+import AtlasOfSpheres.MilnorSections
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization

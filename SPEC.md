@@ -830,7 +830,7 @@ It is functorial (`unramifiedMilnorKMap_id`, `unramifiedMilnorKMap_comp`) and na
 (`keepsCodimLEOne_of_flat`: flat morphisms are generalizing, and a regular local ring of dimension at most one is a
 field or a discrete valuation ring), in particular smooth morphisms of smooth schemes over a field
 (`unramifiedMilnorKMapOfSmooth`, the restriction of Morel's Proposition 1.8 on integral schemes). Not formalized:
-schemes with several components; the restriction along closed immersions by the specializations (Morel's
+the restriction along closed immersions by the specializations (Morel's
 Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
 an isomorphism on local rings.
 
@@ -849,6 +849,22 @@ is zero in `K^M_*` of the field is zero in `K^M_*` of the residue field (`map_re
 specialization). Not formalized: that on a regular local ring the classes that vanish at every point are those that
 vanish in the fraction field (the induction on the dimension with this step); that the image of `K^M_n(A)` in `K^M_n(F)` is the group of
 unramified classes (Kerz 2010, Theorem 13 and Proposition 10 (8)); degrees 0 and 1 as `ZSheaf` and `GmSheaf`.
+
+The sixteenth part (2026-12-11, `MilnorSections.lean`): the unramified Milnor K-theory of a scheme with several
+components, as a presheaf. A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has one proper
+generization `η`, and `κ(η)` is the fraction field of `𝒪_{X,y}` with the valuation `generizationValuation`.
+`unramifiedMilnorSections X n` is the group of the families of classes in `K^M_n(κ(η))` over the points `η` without
+proper generization (`MinimalPoint`), with residue zero at all these valuations; on an integral scheme it is
+`unramifiedMilnorK X n` (`unramifiedMilnorSectionsEquiv`). `unramifiedMilnorSectionsMap f` restricts along a
+morphism that sends generic points of components to such points, and a point with a discrete valuation ring to one
+of the two kinds (`KeepsCodimLEOnePoints`), by the maps of residue fields; it is functorial and natural for the
+symbols (`symbolToSections`). Flat morphisms to a scheme with regular local rings are such morphisms
+(`keepsCodimLEOnePoints_of_flat`), so `unramifiedMilnorPresheaf k n` is a presheaf on `SmFlat (Spec k)`, the smooth
+`k`-schemes with the flat `k`-morphisms, with the map `milnorSymbolsToUnramified` from the symbols: the presheaf of
+Morel's Proposition 1.8. Proved for its sheaf property: unramified classes descend along an extension of valuations
+of index one whose map on the Milnor K-theory of the residue fields is injective
+(`mem_milnorUnramified_of_degreeMap_algebraMap_mem`). Not formalized: that the presheaf is a Nisnevich sheaf; the
+restriction along closed immersions, hence `KM`.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

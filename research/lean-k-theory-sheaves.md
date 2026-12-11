@@ -1,7 +1,8 @@
 # The K-theory sheaves in Lean: which definition
 
 > **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built, the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
+> its second step are built (the presheaf on smooth schemes with flat morphisms, not yet its sheaf property), the
+> definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
 > the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
@@ -277,14 +278,27 @@ be stated as a theorem. Agreed order:
       morphisms do not raise the codimension of a point, that smooth schemes over a field have regular local
       rings, and that a regular local ring of dimension one is a discrete valuation ring). So the restriction
       exists along smooth dominant morphisms of integral smooth $k$-schemes (`unramifiedMilnorKMapOfSmooth`).
-      Open: schemes with several components (Morel's (0): the product over the components), which makes it the
-      presheaf on smooth schemes with smooth morphisms of Morel's Proposition 1.8, and that this is a Nisnevich
-      sheaf there. A way to do the components without cutting the scheme into them (not built, my suggestion):
-      define the sections of any scheme as the families of classes in $K^M_n$ of the local rings that are
-      fields, unramified at every point with a discrete valuation ring below them; the local ring of the generic
-      point of an integral scheme is its function field by definition, so the present groups are the case of
-      one component. For the sheaf property in the Nisnevich topology the residue has to be compared along an
-      étale map with trivial residue field extension (index 1, the same residue), Morel's (A1), second half.
+      Schemes with several components (built, 2026-12-11, `lean/AtlasOfSpheres/MilnorSections.lean`, no `sorry`,
+      standard axioms; Morel's (0), the product over the components, without cutting the scheme into them):
+      the sections of any scheme are the families of classes in $K^M_n(\kappa(\eta))$ over the points $\eta$
+      without proper generization (the generic points of the components), unramified at every point $y$ below
+      $\eta$ whose local ring is a discrete valuation ring, for the valuation of $\kappa(\eta)=\operatorname{Frac}
+      \mathcal{O}_{X,y}$ (`unramifiedMilnorSections`; TauCeti had that fraction field). The restriction is the
+      pullback along the maps of residue fields at the generic points (`unramifiedMilnorSectionsMap`), for a
+      morphism that sends generic points of components to such points and a point with a discrete valuation ring
+      to one of the two kinds (`KeepsCodimLEOnePoints`); no dominance is asked, and a point with the same image
+      as its generization needs no local ring of the image to be a field. Flat morphisms to a scheme with
+      regular local rings are such morphisms, so the groups are a presheaf on the smooth $k$-schemes with the
+      flat $k$-morphisms (`unramifiedMilnorPresheaf`, on `SmFlat`), which contain the smooth morphisms of
+      Morel's Proposition 1.8; the symbols map to it naturally (`milnorSymbolsToUnramified`). On an integral
+      scheme the sections are the groups of layer 1 (`unramifiedMilnorSectionsEquiv`).
+      Open: that this presheaf is a Nisnevich sheaf (the second half of Proposition 1.8). The algebra of it is
+      proved (`mem_milnorUnramified_of_degreeMap_algebraMap_mem`: unramified classes descend along an extension
+      of index one with the same residue field, Morel's (A1), second half). Missing, as I see it (mine, not
+      from a source): the Nisnevich topology on `SmFlat`; that the points over a generic point in an étale
+      neighbourhood are generic points; the point of a fibre product over two points, one of them with trivial
+      residue field extension, which makes the gluing well defined; and that an étale morphism gives an
+      extension of index one at a point with a discrete valuation ring.
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The

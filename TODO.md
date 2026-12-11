@@ -121,9 +121,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `map_residue_comp_eq_zero`), and `KMPointwise` in degrees 0 and 1 ($\mathbb{Z}$, and $\mathbb{G}_m$ on reduced schemes). The unramified Milnor K-groups of an integral
   scheme exist with their restriction along dominant morphisms that keep codimension at most one
   (`MilnorUnramified.lean`), among them the smooth dominant morphisms of integral smooth schemes over a field.
-  Next, in this order: smooth schemes with several components (the product over the components; a smooth
-  morphism is dominant on each), which gives the presheaf on smooth schemes with smooth morphisms (Morel's
-  Proposition 1.8), and that it is a Nisnevich sheaf there; restriction along closed
+  For schemes with several components they are a presheaf on the smooth $k$-schemes with flat morphisms
+  (`MilnorSections.lean`; Morel's Proposition 1.8 without the sheaf property).
+  Next, in this order: that this presheaf is a Nisnevich sheaf (the Nisnevich topology on `SmFlat`; the points
+  of an étale neighbourhood over a generic point, and of a fibre product over two points; index one along an
+  étale morphism; the descent of unramified classes is proved); restriction along closed
   immersions by the specializations (Morel's Lemma 1.12, axiom (A4)); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
   by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved

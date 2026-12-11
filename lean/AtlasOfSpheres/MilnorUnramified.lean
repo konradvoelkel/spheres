@@ -69,10 +69,10 @@ ring), hence flat morphisms to a smooth scheme over a field (`keepsCodimLEOne_of
 which gives the restriction along smooth dominant morphisms of integral smooth schemes
 (`unramifiedMilnorKMapOfSmooth`).
 
-Not formalized: schemes with several components, hence the presheaf on all smooth schemes with
-smooth morphisms; the restriction along closed immersions by the specializations (Morel's
-Lemma 1.12, axiom (A4)), hence the sheaf; that the comparison map is an isomorphism on local rings
-(Kerz's Gersten theorem).
+Schemes with several components, and the presheaf on all smooth schemes with flat morphisms, are in
+`MilnorSections.lean`. Not formalized: the restriction along closed immersions by the
+specializations (Morel's Lemma 1.12, axiom (A4)), hence the sheaf; that the comparison map is an
+isomorphism on local rings (Kerz's Gersten theorem).
 -/
 
 universe u
