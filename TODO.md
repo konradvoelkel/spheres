@@ -113,8 +113,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, the K-theory sheaves `KM`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
-  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). `KM` stays Morel's sheaf; `KMPointwise`
+- [ ] Lean, the K-theory sheaves `KMSm`, `KMW`, `GW`, `WittSheaf` (31 statements with `GWSheaf`; the order in
+  `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). `KM` is defined on the smooth schemes with flat
+  morphisms (`MilnorKM.lean`); its extension to all morphisms is the placeholder `KMSm`, and that track rests
+  (Konrad, 2026-12-11; §4.1 of the note). `KM` stays Morel's sheaf; `KMPointwise`
   (`MilnorPointwise.lean`, the note's (M4)) is its own object. Beside the order, to prove for the comparison:
   on a regular local ring a class of $K^M_n(A)$ that is zero in the fraction field is zero in
   every residue field (induction on the dimension; the step at one discrete valuation is proved,
@@ -126,11 +128,12 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   It is a Nisnevich sheaf there (`MilnorNisnevich.lean`, `MilnorSheaf.lean`: `unramifiedMilnorSheaf`).
   The specialization in codimension one and the restriction of a section to the generic points of a closed
   subscheme of codimension one exist as families of classes (`MilnorSpecialization.lean`; Morel's (D3), (A3)).
-  Next, in this order: Morel's axiom (A4) for Milnor K-theory (that this family is unramified, and the
+  When the track is taken up, in this order: Gabber's presentation lemma as a stated hypothesis (not proved);
+  Morel's axiom (A4) for Milnor K-theory (that this family is unramified, and the
   independence of the flag; his route is Milnor's exact sequence for $F(T)$, (B4), (B5) and Gabber's
   presentation lemma, `research/lean-k-theory-sheaves.md` §4); with it the restriction along closed immersions
-  (Lemmas 1.12, 1.13); then Morel's axioms as a generic structure (his Theorem 1.11), `KM` defined
-  by it, and the comparison map from the sheaf of symbols
+  (Lemmas 1.12, 1.13); then Morel's axioms as a generic structure (his Theorem 1.11), `KMSm` defined
+  by it with its restriction to flat morphisms equal to `KM`, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
   Milnor K-theory and its comparison (Kerz 2010, Proposition 10 (8), read 2026-12-11). Open beside it:
   that the symbol $\{1+t,1+t\}$ is non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings

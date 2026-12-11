@@ -9,7 +9,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 Morel's datum (D3) and axiom (A3) for Milnor K-theory (*`𝔸¹`-algebraic topology over a field*,
 Definition 1.9), and the first step of his Lemma 1.12: the restriction of an unramified section
 to a point of codimension one. The restriction along closed immersions is not reached: it needs
-his axiom (A4), which is not proved here, and the placeholder `KM` of `Core.lean` stays an axiom.
+his axiom (A4), which is not proved here; the sheaf on all morphisms stays the placeholder `KMSm`
+of `Core.lean` (`KM` itself is defined on the flat morphisms, `MilnorKM.lean`).
 
 At a valuation:
 
@@ -48,7 +49,7 @@ On sections:
 Not formalized: that for a closed immersion of codimension one of smooth schemes this family is
 unramified, that is a section over `Z` (Morel's axiom (A4)(i)); the independence of the flag
 ((A4)(ii), Lemma 1.13); hence the restriction along closed immersions, the sheaf on all morphisms
-and `KM`. Morel proves (A4) from Milnor's exact sequence for `F(T)` (his (HA)), his axioms (B4)
+(`KMSm`). Morel proves (A4) from Milnor's exact sequence for `F(T)` (his (HA)), his axioms (B4)
 and (B5) and Gabber's presentation lemma (Theorem 1.46).
 -/
 

@@ -56,8 +56,12 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ),
         (
             "abh_first_stem_s3",
-            "GWSheaf KM",
+            # the sheaf on all morphisms: `KMSm`, the placeholder for the extension of `KM`
+            "GWSheaf KMSm",
         ),
+        # the sections of `KM` over the field are a real definition since 2026-12-11 (MilnorKM.lean)
+        ("ormsby_padic_milnor_line", ""),
+        ("motivic_stable_pi_1_0", ""),
         # π_{b,b} is a sheaf of sets, a real definition since 2026-12-11 (`UnstablePiSet`,
         # MotivicHomotopySet.lean)
         ("morel_vanishing", ""),

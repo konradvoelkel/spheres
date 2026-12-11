@@ -114,14 +114,20 @@ REQUIRE = {
     "q_1_mod_4": "(hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1)",
     "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
 }
-# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`
+# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm` is the placeholder for
+# Milnor K-theory on all morphisms of smooth schemes (Core.lean)
 SHEAF_LEAN = {
     "KMW": "KMW {k} #0",
-    "KM": "KM {k} #0",
+    "KM": "KMSm {k} #0",
     "GW": "GW {k}",
     "W": "WittSheaf {k}",
     "Z": "ZSheaf {k}",
     "Gm": "GmSheaf {k}",
+}
+# sheaves whose sections over the field are a real definition on another site: `KM` is Morel's unramified
+# sheaf on the smooth schemes with flat morphisms (MilnorKM.lean), with sections K^M_n(k)
+SHEAF_SECTIONS_LEAN = {
+    "KM": "KM {k} #0",
 }
 # the atlas's Lean namespace and folder
 FOLDER = {
@@ -759,7 +765,8 @@ def group(t: T.Term, ctx: Ctx) -> str:
         )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
-            return f"({_fill(SHEAF_LEAN[t.id], t.idx, ctx)}).sections"
+            sh = SHEAF_SECTIONS_LEAN.get(t.id, SHEAF_LEAN[t.id])
+            return f"({_fill(sh, t.idx, ctx)}).sections"
         sym = ctx.symbols.get(t.id) or {}
         if sym.get("role") == "cell":
             return _cell_symbol(sym, t, ctx, "sections")

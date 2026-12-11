@@ -21,22 +21,22 @@ theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b 
   sorry
 -- ATLAS-STUB-END: a2_minus_0_line
 
--- ATLAS-STUB-BEGIN: abh_first_stem_punctured  sha256:03cb531e311f8130
+-- ATLAS-STUB-BEGIN: abh_first_stem_punctured  sha256:1e8bd25e41d8a651
 /-- Atlas family `abh_first_stem_punctured`: First stem of $\mathbb{A}^d\smallsetminus0$ for $d\geq4$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{d+2-j}/24 . GW^@{d-j}_@{d+1-j}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_punctured/ -/
 theorem abh_first_stem_punctured (k : Type*) [Field k] [CharZero k] (d j : ℤ) (h : d ≥ 4 ∧ j ≥ 0 ∧ j ≥ d - 3 ∧ j ≤ d + 2) (h1 : 0 ≤ (2 * d) - 1) (h2 : 0 ≤ d) (h3 : 0 ≤ d + j) (h4 : 0 ≤ j) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - j)) 24) (UnstablePi k (MotSphere k (Int.toNat ((2 * d) - 1)) d.toNat) (Int.toNat (d + j)) j.toNat) (GWSheaf k (d - j) ((d + 1) - j)) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((d + 2) - j)) 24) (UnstablePi k (MotSphere k (Int.toNat ((2 * d) - 1)) d.toNat) (Int.toNat (d + j)) j.toNat) (GWSheaf k (d - j) ((d + 1) - j)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_first_stem_punctured
 
--- ATLAS-STUB-BEGIN: abh_first_stem_s3  sha256:8ec508a41dbb072b
+-- ATLAS-STUB-BEGIN: abh_first_stem_s3  sha256:cc94930f30ec1751
 /-- Atlas family `abh_first_stem_s3`: First stem of $S^{3+d,d}$, $d\geq4$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_s3/ -/
 theorem abh_first_stem_s3 (k : Type*) [Field k] [CharZero k] (d r : ℤ) (h : d ≥ 4 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ 3 + d) (h2 : 0 ≤ d) (h3 : 0 ≤ 4 + r) (h4 : 0 ≤ r) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (3 + d)) d.toNat) (Int.toNat (4 + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_first_stem_s3
@@ -141,22 +141,22 @@ theorem aww_a3_witt_line (k : Type*) [Field k] [PerfectField k] [Infinite k] (hc
   sorry
 -- ATLAS-STUB-END: aww_a3_witt_line
 
--- ATLAS-STUB-BEGIN: aww_first_stem_s_j_3  sha256:18d22dbcffbe73e4
+-- ATLAS-STUB-BEGIN: aww_first_stem_s_j_3  sha256:0b15655e11674267
 /-- Atlas family `aww_first_stem_s_j_3`: $\pi_{j+1}(S^j_s\wedge\mathbb{G}_m^{\wedge3})$, $j\geq4$.
 Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
 Value: K^M_5/24 . GW^3_4. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_first_stem_s_j_3/ -/
 theorem aww_first_stem_s_j_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) (j : ℤ) (h : j ≥ 4) (h1 : 0 ≤ j + 3) (h2 : 0 ≤ j + 1) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k 5) 24) (UnstablePi k (MotSphere k (Int.toNat (j + 3)) 3) (Int.toNat (j + 1)) 0) (GWSheaf k 3 4) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 24) (UnstablePi k (MotSphere k (Int.toNat (j + 3)) 3) (Int.toNat (j + 1)) 0) (GWSheaf k 3 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: aww_first_stem_s_j_3
 
--- ATLAS-STUB-BEGIN: aww_punctured_first_stem_conjecture  sha256:20d99d28d53bb9b1
+-- ATLAS-STUB-BEGIN: aww_punctured_first_stem_conjecture  sha256:9eaa0b4918eedfc5
 /-- Atlas family `aww_punctured_first_stem_conjecture`: First unstable stem of $S^{n-1}_s\wedge\mathbb{G}_m^{\wedge n}$, conjecture.
 Status conjecture; verification citation_checked; base perfect field k (requires: infinite, char_ne_2).
 Value: K^M_@{n+2}/24 . GW^@{n}_@{n+1}. See https://spheres.konradvoelkel.com/motivic-unstable/f/aww_punctured_first_stem_conjecture/ -/
 theorem aww_punctured_first_stem_conjecture (k : Type*) [Field k] [PerfectField k] [Infinite k] (hchar : ringChar k ≠ 2) (n i : ℤ) (h : n ≥ 4 ∧ i = 0) (h1 : 0 ≤ ((2 * n) - 1) + i) (h2 : 0 ≤ n) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k (n + 2)) 24) (UnstablePi k (MotSphere k (Int.toNat (((2 * n) - 1) + i)) n.toNat) n.toNat 0) (GWSheaf k n (n + 1)) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k (n + 2)) 24) (UnstablePi k (MotSphere k (Int.toNat (((2 * n) - 1) + i)) n.toNat) n.toNat 0) (GWSheaf k n (n + 1)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: aww_punctured_first_stem_conjecture
@@ -191,12 +191,12 @@ theorem gm_smash_higher_contractions (k : Type*) [Field k] [PerfectField k] (q b
   sorry
 -- ATLAS-STUB-END: gm_smash_higher_contractions
 
--- ATLAS-STUB-BEGIN: abh_first_stem_suspended  sha256:da53baf4d95b523e
+-- ATLAS-STUB-BEGIN: abh_first_stem_suspended  sha256:346d92d08805857d
 /-- Atlas family `abh_first_stem_suspended`: First stem of $S^s_s\wedge\mathbb{G}_m^{\wedge d}$, $s\geq4$.
 Status proved; verification citation_checked; base field k of characteristic 0 (requires: none).
 Value: K^M_@{d+2-r}/24 . GW^@{d-r}_@{d+1-r}. See https://spheres.konradvoelkel.com/motivic-unstable/f/abh_first_stem_suspended/ -/
 theorem abh_first_stem_suspended (k : Type*) [Field k] [CharZero k] (s d r : ℤ) (h : s ≥ 4 ∧ d ≥ 4 ∧ r ≥ 0 ∧ r ≥ d - 3 ∧ r ≤ d + 2) (h1 : 0 ≤ s + d) (h2 : 0 ≤ d) (h3 : 0 ≤ (s + 1) + r) (h4 : 0 ≤ r) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (s + d)) d.toNat) (Int.toNat ((s + 1) + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k ((d + 2) - r)) 24) (UnstablePi k (MotSphere k (Int.toNat (s + d)) d.toNat) (Int.toNat ((s + 1) + r)) r.toNat) (GWSheaf k (d - r) ((d + 1) - r)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: abh_first_stem_suspended

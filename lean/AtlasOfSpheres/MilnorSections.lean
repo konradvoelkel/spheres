@@ -12,8 +12,8 @@ The unramified sections of Milnor K-theory over a scheme with several components
 restriction along flat morphisms: the presheaf of Morel's Proposition 1.8 (*`𝔸¹`-algebraic
 topology over a field*, §1.1) for Milnor K-theory, on the smooth schemes over a field with the
 flat morphisms, which contain the smooth ones. `MilnorUnramified.lean` has the same for one
-integral scheme and its function field. It is a Nisnevich sheaf (`MilnorSheaf.lean`). The
-placeholder `KM` of `Core.lean` stays an axiom: there is no restriction along closed immersions.
+integral scheme and its function field. It is a Nisnevich sheaf (`MilnorSheaf.lean`), and
+`KM` is defined by it (`MilnorKM.lean`). There is no restriction along closed immersions.
 
 **Sections.** A point `y` whose local ring is a discrete valuation ring (`IsDVRPoint`) has one
 proper generization `η`, and the residue field `κ(η)` is the fraction field of `𝒪_{X,y}`
@@ -51,7 +51,8 @@ axiom (A1)); by TauCeti's ramification formula.
 
 The sheaf condition is in `MilnorNisnevich.lean` and `MilnorSheaf.lean`. Not formalized: the
 restriction along closed immersions by the specializations (Morel's Lemma 1.12, axiom (A4)), hence
-the sheaf on all morphisms and `KM`; that the map from the symbols is an isomorphism on local rings
+the sheaf on all morphisms (the placeholder `KMSm`); that the map from the symbols is an
+isomorphism on local rings
 (Kerz's Gersten theorem).
 -/
 

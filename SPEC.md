@@ -895,6 +895,15 @@ in $K^M_n(\kappa(y))$. `valueAt y hy` is the value of a section at a point of co
 family is unramified for a closed immersion of codimension one (Morel's axiom (A4)(i)), the independence of the
 flag ((A4)(ii)), and with them the restriction along closed immersions.
 
+The twentieth part (2026-12-11, `MilnorKM.lean`; Konrad's decision): `KM` is a definition. `KM k n :
+FlatAbSheaf k`, for a field `k` and an integer `n`, is `unramifiedMilnorSheaf k n` for `n ≥ 0` and the zero sheaf
+for `n < 0`; `FlatAbSheaf k` are the Nisnevich sheaves of abelian groups on the smooth `k`-schemes with flat
+morphisms, with `FlatAbSheaf.sections` over `Spec k`. `KM.sectionsEquiv k n : (KM k n).sections ≃+
+MilnorK.degree k n`. The atlas's sheaf `KM` is rendered as `(KM k n).sections` where a value over the field is
+meant, and as the placeholder `KMSm k n : AbSheaf k` (the extension to all morphisms, Morel's Theorem 1.11, not
+formalized) where a sheaf on all morphisms is meant (`SHEAF_SECTIONS_LEAN`, `SHEAF_LEAN` in
+`scripts/atlas/lean.py`). No link between `KMSm` and `KM` is stated.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

@@ -46,6 +46,11 @@
   codimension one (Morel's (D3), (A3)), the value of a section at a point of codimension at most one, and the
   restriction of a section to the generic points of a scheme mapping into such points. Not proved: that it is
   unramified for a closed immersion (Morel's (A4)).
+- **`KM` is a definition** (Konrad's decision; `MilnorKM.lean`): Morel's unramified sheaf on the smooth
+  $k$-schemes with flat morphisms, zero in negative degrees, with sections $K^M_n(k)$ over the field (proved).
+  The 6 atlas statements that need these sections (stable values of Röndigs and Ormsby, three table entries)
+  mention no placeholder any more. The 7 statements about extensions of sheaves on all morphisms use the new
+  placeholder `KMSm`, the extension of `KM` to all morphisms (Morel's Theorem 1.11); the track to it rests.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

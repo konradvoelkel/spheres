@@ -19,8 +19,8 @@ The first two layers of Morel's unramified sheaves (*`𝔸¹`-algebraic topology
 for Milnor K-theory: the data (D1), (D2), that (D3) is well defined, the sections over an integral
 scheme with the map from the symbols, and the restriction along the dominant morphisms that keep
 codimension at most one, among them the smooth morphisms of smooth schemes over a field. It is not
-a sheaf yet, and the placeholder `KM` of `Core.lean` stays an axiom: there is no restriction along
-closed immersions.
+a sheaf yet (the sheaf is in `MilnorSheaf.lean`, and `KM` is defined by it in `MilnorKM.lean`),
+and there is no restriction along closed immersions.
 
 **At a valuation.** For a field `F` with a `ℤᵐ⁰`-valued valuation `v`, `milnorUnramified v n` is the
 subgroup of `K^M_n(F)` of the classes with residue zero at `v` (TauCeti's `Valuation.milnorResidue`,

@@ -8,8 +8,8 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 A third sheaf of Milnor K-theory, between the sheaf of symbols `KMSymbols` (`MilnorSymbols.lean`)
-and the unramified classes (`MilnorUnramified.lean`). It is not the placeholder `KM` of
-`Core.lean` and not its definition: `KM` is to be Morel's unramified sheaf.
+and the unramified classes (`MilnorUnramified.lean`). It is not `KM` and not its definition:
+`KM` is Morel's unramified sheaf (`MilnorKM.lean`).
 
 **The presheaf.** `milnorVanishing X n` is the subgroup of `K^M_n(Γ(X, 𝒪_X))` of the classes whose
 image in `K^M_n` of the residue field of every point of `X` is zero, and

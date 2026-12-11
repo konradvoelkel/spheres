@@ -20,8 +20,8 @@ ring (`milnorSymbolsPresheaf`). Its Nisnevich sheafification is `KMSymbolsOn S n
 `KMSymbols k n`. This is the definition of the Milnor K-sheaf in Kerz, *The Gersten conjecture for
 Milnor K-theory* (Invent. Math. 175, 2009), Definition 2.1, there for the Zariski topology; by his
 Gersten theorem it is the unramified sheaf of the atlas's sources over an infinite field. It is
-**not** the placeholder `KM` of `Core.lean`, which stays an axiom, and no comparison with an
-unramified sheaf is stated here: there is no unramified sheaf in Lean yet.
+**not** `KM`, which is Morel's unramified sheaf on the smooth schemes with flat morphisms
+(`MilnorKM.lean`), and no comparison with it is stated here.
 
 Proved about it: in degree `0` the presheaf is the constant presheaf `ℤ` and the sheaf is `ZSheaf`
 (`kmSymbolsZeroIso`); in degree `1` the presheaf is the presheaf of units and the sheaf is `GmSheaf`

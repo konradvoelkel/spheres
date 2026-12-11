@@ -33,13 +33,13 @@ theorem afw_pi_10_6_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : rin
   sorry
 -- ATLAS-STUB-END: afw_pi_10_6_of_s_6_3
 
--- ATLAS-STUB-BEGIN: afw_pi_4_0_of_s_6_3  sha256:c96270b99c7f2b55
+-- ATLAS-STUB-BEGIN: afw_pi_4_0_of_s_6_3  sha256:9cfc702039d24ca8
 /-- Atlas `afw_pi_4_0_of_s_6_3`: $\pi_4$ of $(\mathbb{P}^1)^{\wedge3}$.
 Status proved; verification citation_checked; base perfect field k (requires: char_ne_2, char_ne_3).
 Value: K^M_5/24 . GW^3_4.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/afw_pi_4_0_of_s_6_3/ -/
 theorem afw_pi_4_0_of_s_6_3 (k : Type*) [Field k] [PerfectField k] (hchar : ringChar k ≠ 2) (hchar3 : ringChar k ≠ 3) :
-    AbSheaf.IsExtension (AbSheaf.modN (KM k 5) 24) (UnstablePi k (MotSphere k 6 3) 4 0) (GWSheaf k 3 4) := by
+    AbSheaf.IsExtension (AbSheaf.modN (KMSm k 5) 24) (UnstablePi k (MotSphere k 6 3) 4 0) (GWSheaf k 3 4) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_pi_4_0_of_s_6_3

@@ -1,11 +1,11 @@
 # The K-theory sheaves in Lean: which definition
 
-> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
-> its second step are built (the Nisnevich sheaf of unramified Milnor K-theory on smooth schemes with flat
-> morphisms, Morel's Proposition 1.8; the specialization in codimension one; no closed immersions yet, his
-> axiom (A4) is open), the definitions are not. `KM` stays Morel's sheaf: the sheaf (M4) of §3.1, found
-> the same day, is built as its own object and is not the definition (Konrad, 2026-12-11).** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
-> still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
+> **Note, 2026-12-11. `KM` is a definition (Konrad, 2026-12-11, §4.1): Morel's unramified sheaf on the smooth
+> schemes with flat morphisms, his Proposition 1.8, with sections $K^M_n(k)$ over the field
+> (`lean/AtlasOfSpheres/MilnorKM.lean`). Its extension to all morphisms (his Theorem 1.11) is the placeholder
+> `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. `KM` stays Morel's sheaf:
+> the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
+> `KMSm`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
 > wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.
@@ -370,10 +370,35 @@ be stated as a theorem. Agreed order:
       irreducible polynomials; I did not find the exact sequence as a statement, nor Gabber's lemma. The
       other route to (A4)(i), that every unramified class on a regular local ring of dimension 2 is a
       sum of symbols of units, is Kerz's Gersten theorem and no easier.
-   4. *The sheaf and the comparison* (open): Morel's axioms as a structure with Theorem 1.11, `KM` as its instance,
-      the map from `KMSymbols`, and the isomorphism over infinite perfect fields as a statement.
+   4. *The sheaf on all morphisms and the comparison* (open, rests): Morel's axioms as a structure with
+      Theorem 1.11, `KMSm` as its instance, the map from `KMSymbols`, and the isomorphism over infinite perfect
+      fields as a statement.
 3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, as a
    statement citing Kerz 2010, Proposition 10 (8) (read 2026-12-11; its proof there is a sketch).
+
+### 4.1 `KM` on flat morphisms, `KMSm` on all (Konrad, 2026-12-11)
+
+Decided after the specialization layer, when it was clear that Morel's sheaf on all morphisms needs his axiom
+(A4) inside its definition and that (A4) needs Gabber's presentation lemma:
+
+- `KM k n` is `unramifiedMilnorSheaf k n` for $n\ge 0$ and zero for $n<0$: a sheaf on the smooth $k$-schemes
+  with flat morphisms (`FlatAbSheaf k`), for a field $k$. `KM.sectionsEquiv`: its sections over $\operatorname{Spec}
+  k$ are TauCeti's $K^M_n(k)$ (proved).
+- What the atlas uses, 13 statements, all over fields: 6 need the sections over the field only (the stable
+  values of Röndigs, Ormsby and the three table entries); they are stated with `(KM k n).sections` and mention
+  no placeholder. 7 are extensions of sheaves on all morphisms, beside `UnstablePi` or `StablePi` (six unstable
+  ones and `rso_first_stem`); they are stated with the placeholder `KMSm k n : AbSheaf k`, "the extension of
+  `KM` to all morphisms, Morel's Theorem 1.11". They depend on `GWSheaf` or `PiF0KQ` as well. The generator
+  renders the atlas's sheaf `KM` as `KMSm` at the sheaf level and as `KM` under `.sections`
+  (`scripts/atlas/lean.py`, `SHEAF_SECTIONS_LEAN`).
+- No link between `KMSm` and `KM` is stated (it would be a second placeholder: that `KMSm` restricted to the
+  flat morphisms is `KM`). Not chosen: stating the 7 extensions on the flat site, which would need quotients
+  and exactness for sheaves there and would be weaker than the sources' statements.
+- The track to (A4) rests. When it is taken up: Konrad's suggestion is to state Gabber's lemma (Morel's
+  Lemma 15) as a hypothesis, a `Prop`, not an axiom, and not to prove it; then `KMSm` would be a definition
+  with that hypothesis as an argument. The statement should be compared with Colliot-Thélène–Hoobler–Kahn
+  before it is used (not read), and Morel's footnote says the cited proofs need an infinite field.
+
 
 The comparisons are Lean theorems next to the definitions, not atlas entries: they are about the coefficient
 sheaves, not about a homotopy group.
