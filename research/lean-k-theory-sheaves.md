@@ -58,7 +58,8 @@ with TauCeti's `MilnorK.degree`.
   introduction (p. 2) states the exactness of the Gersten complex for a regular excellent scheme over an infinite
   field, which makes this sheaf the unramified one there. Read in the library copy (SHA-256 `951052ff0cca5f97`),
   pp. 1–4 and the passage around Theorems 7.5 and 7.6; the proofs not.
-- **Over $\mathbb{F}_2$ it is the wrong sheaf.** The argument is this note's, elementary, not from a source: in a
+- **Over $\mathbb{F}_2$ it is the wrong sheaf.** The failure is in the literature (Kerz 2010, Remark 11, below);
+  the argument here is this note's own, elementary: in a
   local ring $A$ with residue field $\mathbb{F}_2$ no $a$ has both $a$ and $1-a$ a unit (one of them reduces to
   $0$), so there are no Steinberg products and $K^M_*(A)$ is the whole tensor algebra of $A^\times$. For the
   henselization $A$ of $\mathbb{F}_2[t]$ at $0$, a stalk of the sheaf, and $a=1+t$ (of infinite order in
@@ -70,7 +71,8 @@ with TauCeti's `MilnorK.degree`.
 - For other small finite fields the same doubt holds. Dahlhausen (arXiv 1509.01087, §2, read on ar5iv, the first
   half verbatim) says of this Milnor K-theory that it "behaves well if $A$ is a field or a local ring with infinite
   residue field [Ke09]" and that "some nice properties do not hold for arbitrary commutative rings". How many
-  elements the residue field needs in degree $n$ was not read (Kerz 2010 gives a bound, by Dahlhausen's citations).
+  elements the residue field needs in degree $n$: Kerz 2010, Proposition 10 (5), says a bound $M_n$ exists and
+  does not give it.
 - Built as `KMSymbols` (§4, step 1); TauCeti had every piece.
 
 **(M2) Sheafified improved Milnor K-theory** (Gabber; Kerz, *Milnor K-theory of local rings with finite residue
@@ -79,19 +81,35 @@ $A[t_1,\dots,t_m]$ at the polynomials whose coefficients generate the unit ideal
 $$\hat K^M_n(A):=\ker\bigl(K^M_n(A(t))\xrightarrow{\ \iota_1-\iota_2\ }K^M_n(A(t_1,t_2))\bigr).$$
 $\mathbf{K}^M_n$ := the Nisnevich sheaf of $U\mapsto\hat K^M_n(\Gamma(U,\mathcal{O}))$.
 
-- **Kerz 2010 itself was not read**: the AMS copy refuses automated access and the K-theory preprint archive did
-  not answer. What follows is Dahlhausen's account of it (arXiv 1509.01087, Definition 2.2, Proposition 2.3,
-  Theorem 2.4, with his citations): $K^M_n(A)\to\hat K^M_n(A)$ is onto, and an isomorphism when the residue field is
-  infinite (Theorem 2.4, citing Kerz, Theorems A and B); $\hat K^M_1(A)=A^\times$; $\hat K^M_2(A)\cong K_2(A)$;
-  $\hat K^M_*(F)=K^M_*(F)$ for a field (Proposition 2.3 (v), citing Kerz, Proposition 10 (4)); and for a discrete
-  valuation ring the Gersten sequence is exact on the left "in the equicharacteristic case" (citing Kerz,
-  Proposition 10 (8)).
-- So, by this account, (M2) is (M1) over infinite fields and repairs it over finite ones. Before it is built, Kerz
-  2010 should be read at the locator for the Gersten statement over regular local rings containing a field: the
-  paper to fetch.
-- A point of the formalization, not of the literature: the definition is made for local rings; on the presheaf
-  $U\mapsto\hat K^M_n(\Gamma(U))$ the stalks are $\hat K^M_n$ of the local rings because $A\mapsto A(t)$, Milnor
-  K-theory and kernels commute with filtered colimits. Not formalized, and not needed for the definition.
+- Read 2026-12-11 in Konrad's copy of the published paper (SHA-256 `7420535906f68f27`): the introduction, §1
+  up to Remark 11, the statements of §2; not the proof of Theorem 13. Definition 1 (p. 175) is the naive ring
+  $K^{\mathrm{preM}}_*(A)$ and its Zariski sheaf $\mathcal{K}^M_*$, "usually called naive K-theory". The rings
+  $A(t_1,\dots,t_n)$ are defined before Lemma 8 (p. 178), and the proof of Theorem 7 (p. 179) defines $\hat G$ for
+  a Zariski sheaf $G$ as the Zariski sheafification of
+  $\operatorname{Spec}A\mapsto\ker[G(A(t))\to G(A(t_1,t_2))]$; $\hat{\mathcal{K}}^M_*$ is this for
+  $G=\mathcal{K}^M_*$. For a local ring with infinite residue field nothing changes (Theorem 7; Theorem A of the
+  introduction).
+- Proposition 10 (pp. 181–182, for a local ring $A$; "We will only sketch the proofs"): (1)
+  $\hat K^M_1(A)=A^\times$; (3) the standard facts hold for it, among them $\hat K^M_2(A)=K_2(A)$; (4)
+  $K^M_n(F)=\hat K^M_n(F)$ for a field; (5) there is a number $M_n$ such that
+  $K^M_n(A)\to\hat K^M_n(A)$ is an isomorphism when the residue field has more than $M_n$ elements (its value
+  is not given); **(8) for $A$ regular and equicharacteristic the Gersten complex
+  $0\to\hat K^M_n(A)\to K^M_n(F)\to\bigoplus_{x\in X^{(1)}}K^M_{n-1}(k(x))\to\cdots$ is exact** (proof: Kerz
+  2009 for large residue fields, a norm argument otherwise); (11) $\hat K^M_n(A)$ is the motivic cohomology
+  $H^n(\operatorname{Spec}A,\mathbb{Z}(n))$ for such $A$. Theorem 13 (p. 185, Theorem B of the introduction):
+  $K^M_*(A)\to\hat K^M_*(A)$ is onto for every local ring.
+- **The source for the failure of (M1):** the introduction (p. 174) says the naive functor "does not satisfy the
+  Gersten conjecture; compare Remark 11", and Remark 11 (p. 184): for $A=\mathbb{F}_2[t]_{(t)}$ the groups
+  $K^M_2(A)$ and $K_2(A)=\hat K^M_2(A)$ are not isomorphic, by the appendix to Kahn, *Deux théorèmes de
+  comparaison en cohomologie étale*, Duke Math. J. 69 (1993) (not read). Also p. 184: $K^M_2(A)\to K_2(A)$ is
+  injective when the residue field has more than 3 elements.
+- So (M2) is (M1) over infinite fields, and by Proposition 10 (8) its stalks on a smooth scheme over any field are
+  the unramified groups. That is the statement of step 3 of §4.
+- A point of the formalization, not of the literature: Kerz applies the kernel to the sheaf $\mathcal{K}^M_*$
+  and sheafifies for the Zariski topology; in Lean it would be the Nisnevich sheafification of the kernel on the
+  naive presheaf, $U\mapsto\ker[K^M_n(\Gamma(U)(t))\to K^M_n(\Gamma(U)(t_1,t_2))]$. The two have the same stalks
+  at local rings ($A(t)$ is local for local $A$, and $A\mapsto A(t)$, Milnor K-theory and kernels commute with
+  filtered colimits). Not formalized, and not needed for the definition.
 - Effort: two to three sessions. New: the rings $A(t)$ and $A(t_1,t_2)$ for a commutative ring (that the polynomials
   with unit content form a submonoid, by reduction modulo the maximal ideals), their functoriality, the kernel as a
   functor to abelian groups. It contains (M1)'s presheaf, so nothing of (M1) would be thrown away.
@@ -156,8 +174,8 @@ be stated as a theorem. Agreed order:
    isomorphism over an infinite perfect field, as a statement citing Kerz 2009, proof open. `KM` stays an axiom
    until this step carries a sheaf: a Lean definition needs the restriction maps to be well defined, which is the
    content of Theorem 1.11. Only its statement and the start of §1.1 were read so far.
-3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, once Kerz
-   2010 is obtained and read at the locator.
+3. **The improved version (M2) and its comparison** with the unramified sheaf over every perfect field, as a
+   statement citing Kerz 2010, Proposition 10 (8) (read 2026-12-11; its proof there is a sketch).
 
 The comparisons are Lean theorems next to the definitions, not atlas entries: they are about the coefficient
 sheaves, not about a homotopy group.
@@ -183,5 +201,5 @@ Still open after this order:
 | Morel 2012, *$\mathbb{A}^1$-algebraic topology over a field* | Konrad's library (SHA-256 `e9b7ffedf4237f64`, the preprint form) | introduction; Definition 1.1 and the remarks after it; start of §2.2 with Theorem 2.15; Lemma 2.36 |
 | Dahlhausen, arXiv 1509.01087 | ar5iv HTML | introduction, §2 (Definition 2.2, Proposition 2.3, Theorem 2.4), verbatim; the rest not |
 | Gille–Scully–Zhong, arXiv 1501.07631v2 | arXiv HTML | introduction to §5.2, Definition 5.1, Theorem 5.4 and the paragraph after it, verbatim; §6 not |
-| Kerz 2010, J. Algebraic Geom. 19 | not read | refused by the publisher's site; only through Dahlhausen's citations |
+| Kerz 2010, J. Algebraic Geom. 19 | Konrad's library (SHA-256 `7420535906f68f27`, the published version) | pp. 173–185: introduction, §1 with Theorem 7, Propositions 9 and 10 and their proofs, Remark 11; in §2 the statements of Conjecture 12, Theorem 13, Propositions 14 and 16; the proof of Theorem 13 not |
 | TauCeti | `lean/.lake/packages/TauCeti` | the headers of `RingTheory/MilnorK/{Basic,Grading,Residue,TotalResidue,Ramification}.lean`, `FieldTheory/MilnorK/FiniteField.lean`, `LinearAlgebra/QuadraticForm/Witt/Ring.lean` |

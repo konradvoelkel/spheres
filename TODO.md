@@ -117,7 +117,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `research/lean-k-theory-sheaves.md` §4, Konrad 2026-12-11). Next: Morel's unramified sheaves as a generic
   construction (his §1.1, Theorem 1.11), `KM` defined by it, and the comparison map from the sheaf of symbols
   `KMSymbols` with its isomorphism over infinite perfect fields as a statement (Kerz 2009). Then Kerz's improved
-  Milnor K-theory and its comparison, after reading Kerz 2010 at the locator (not obtained yet). Open beside it:
+  Milnor K-theory and its comparison (Kerz 2010, Proposition 10 (8), read 2026-12-11). Open beside it:
   that the symbol $\{1+t,1+t\}$ is non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings
   only); `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range

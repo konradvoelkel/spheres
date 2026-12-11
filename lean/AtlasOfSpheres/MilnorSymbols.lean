@@ -42,6 +42,11 @@ Proved about it: in degree `0` the presheaf is the constant presheaf `ℤ` and t
   line without the point `1`, with `a = 1 + t`, the tangent vector at `0` and the function field
   `𝔽₂(t)`.
 
+The failure is in the literature: Kerz, *Milnor K-theory of local rings with finite residue fields*
+(J. Algebraic Geom. 19, 2010), says in the introduction that the naive Milnor K-theory of local
+rings does not satisfy the Gersten conjecture, with the example `𝔽₂[t]_(t)` in Remark 11, where the
+naive `K^M_2` is not `K_2`. The proofs here are elementary and independent of it.
+
 What this says about the sheaf, and what is not formalized: the hypothesis holds for the functions
 on every étale neighbourhood of the origin of the affine line over `𝔽₂` that has an `𝔽₂`-point
 above the origin, so the class of `{1+t, 1+t}` is not zero in the stalk of the sheaf of symbols at
