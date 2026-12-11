@@ -297,8 +297,8 @@ be stated as a theorem. Agreed order:
       Nisnevich covering $U_i\to X$ of schemes with regular local rings, a section over $X$ is determined by
       its restrictions (`unramifiedMilnorSections_ext_of_isNisnevichCovering`), and sections over the $U_i$
       that agree on the $U_i\times_X U_j$ come from one over $X$
-      (`exists_unramifiedMilnorSections_of_isNisnevichCovering`). The argument (mine in this form; Morel's
-      proof of 1.8 was not read line by line): the class at a generic point is read off at a point over it
+      (`exists_unramifiedMilnorSections_of_isNisnevichCovering`). The argument (mine in this form; compared
+      with Morel's proof below): the class at a generic point is read off at a point over it
       with the same residue field; a fibre product has a point over two given points, with the residue field
       of the second if the first has that of the base (TauCeti), so the glued family restricts to the given
       sections; along an étale morphism the maximal ideal generates the maximal ideal (TauCeti), so points
@@ -312,6 +312,32 @@ be stated as a theorem. Agreed order:
       not restricted from there), and `isSheaf_unramifiedMilnorPresheaf`: the presheaf is a sheaf for it,
       `unramifiedMilnorSheaf k n`. This is Morel's Proposition 1.8 for Milnor K-theory, on a category that
       contains his.
+      Compared with Morel's proof (Definition 1.6, Remark 1.7, Proposition 1.8 and its proof read 2026-12-11;
+      the proof is five sentences):
+      - *What is proved.* Morel: an equivalence of categories between the unramified sheaves of sets on the
+        smooth schemes with smooth morphisms and the unramified data (D1), (D2), (A1), (A2). Here: for the one
+        datum of Milnor K-theory, that the presheaf built from it is a Nisnevich sheaf. There is no structure
+        for a datum, no inverse functor and no equivalence. Not stated here: that the sheaf is unramified in
+        the sense of Definition 1.1 ((0) and (2) hold by construction; (1), injectivity on dense open
+        subschemes, is not a theorem here), continuity (D1), and (A2), which Morel uses for the inverse.
+      - *Sections.* Morel: for irreducible $X$ the intersection of the $S(\mathcal{O}_x)$, $x\in X^{(1)}$, in
+        $S(F)$, extended by the product over the components. Here: families over all generic points of any
+        scheme, as above; the same groups on smooth schemes.
+      - *Restriction.* Morel: along smooth morphisms, by (A1), first half (separable extensions, ramification
+        index 1). Here: along flat morphisms, by the ramification formula for every index, without
+        separability; in Morel's terms that is the first half of (A3)(i), which belongs to Definition 1.9.
+      - *The sheaf condition.* Morel: "using Axiom (A1) and the characterization of Nisnevich sheaves from"
+        Morel–Voevodsky, without saying which; my reading is the one by elementary distinguished squares.
+        Here: for arbitrary Nisnevich covering families, point by point, without distinguished squares and
+        without a Noetherian or finite-dimension hypothesis. The local input is the same: the cartesian square
+        of (A1), proved for Milnor K-theory as `mem_milnorUnramified_of_etale`.
+      - *Not understood in Morel's sketch.* For a smooth dominant $Y\to X$ a point $y\in Y^{(1)}$ can lie over
+        the generic point of $X$ (the zero section of $\mathbb{A}^1_X$); its valuation is trivial on the
+        function field $E$ of $X$, and the restriction needs $S(E)\subset S(\mathcal{O}_y)$. (A1) speaks only
+        of valuations that restrict to a discrete valuation, and the proof names only the points over
+        $X^{(1)}$. In Definition 1.9 the inclusion is part of (A3)(ii). I do not see how it follows from
+        Definition 1.6. Here it is its own case: the elements of $E$ are units at $y$, so the residue is zero
+        (`ord_eq_zero_of_forall_le_one`).
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The
@@ -350,7 +376,7 @@ Still open after this order:
 | Source | Where | What |
 |---|---|---|
 | Kerz 2009, Invent. Math. 175 | Konrad's library (SHA-256 `951052ff0cca5f97`) | pp. 1–4 (Theorems 1.1–1.3, Definition 2.1), the passage around Theorems 7.5, 7.6 |
-| Morel 2012, *$\mathbb{A}^1$-algebraic topology over a field* | Konrad's library (SHA-256 `e9b7ffedf4237f64`, the preprint form) | introduction; Definition 1.1 and the remarks after it; start of §2.2 with Theorem 2.15; Lemma 2.36 |
+| Morel 2012, *$\mathbb{A}^1$-algebraic topology over a field* | Konrad's library (SHA-256 `e9b7ffedf4237f64`, the preprint form) | introduction; Definition 1.1 and the remarks after it; Definition 1.6, Remark 1.7, Proposition 1.8 with its proof, Definition 1.9 to (A4); start of §2.2 with Theorem 2.15; Lemma 2.36 |
 | Dahlhausen, arXiv 1509.01087 | ar5iv HTML | introduction, §2 (Definition 2.2, Proposition 2.3, Theorem 2.4), verbatim; the rest not |
 | Gille–Scully–Zhong, arXiv 1501.07631v2 | arXiv HTML | introduction to §5.2, Definition 5.1, Theorem 5.4 and the paragraph after it, verbatim; §6 not |
 | Kerz 2010, J. Algebraic Geom. 19 | Konrad's library (SHA-256 `7420535906f68f27`, the published version) | pp. 173–185: introduction, §1 with Theorem 7, Propositions 9 and 10 and their proofs, Remark 11; in §2 the statements of Conjecture 12, Theorem 13, Propositions 14 and 16; the proof of Theorem 13 not |
