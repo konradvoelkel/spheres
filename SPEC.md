@@ -807,20 +807,29 @@ characteristic 2 under `R` (`exists_mem_degree_two_ne_zero_map_eq_zero`; for `�
 `exists_symbol_affineLine_ne_zero_map_eq_zero`). Not formalized: the stalks of `KMSymbols`, hence that the symbol is
 non-zero in the sheaf; any unramified sheaf.
 
-The fourteenth part (2026-12-11, `MilnorUnramified.lean`): the sections of the unramified Milnor K-sheaf, the first
-layer of Morel's §1.1 (his data (D1), (D2)), without restriction maps; `KM` stays a placeholder. For a valuation `v`
+The fourteenth part (2026-12-11, `MilnorUnramified.lean`): the sections of the unramified Milnor K-sheaf and their
+restriction along dominant morphisms, the first two layers of Morel's §1.1 (his data (D1), (D2)), without the
+restriction along closed immersions; `KM` stays a placeholder. For a valuation `v`
 on a field, `milnorUnramified v n` is the subgroup of `K^M_n(F)` of the classes with residue zero (TauCeti's
 `Valuation.milnorResidue`): all of it in degree 0, the units of the valuation ring in degree 1
 (`degreeOneEquiv_mem_milnorUnramified_iff`); it contains the image of `K^M_n(R)` for a ring whose units have order
-zero (`degreeMap_mem_milnorUnramified`) and is preserved along an extension of valuations
-(`degreeMap_algebraMap_mem_milnorUnramified`, by TauCeti's ramification formula); on it the specialization to the
+zero (`degreeMap_mem_milnorUnramified`) and is preserved along an extension of valuations, whatever the ramification
+index (`degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension`, by TauCeti's ramification formula); on it the specialization to the
 residue field does not depend on the uniformizer (`milnorSpecialization_eq_of_mem_milnorUnramified`; Morel's (D3)). For an integral scheme `X`,
 `unramifiedMilnorK X n` is the subgroup of `K^M_n(k(X))` of the classes unramified at every point whose local ring is
 a discrete valuation ring (`stalkValuation`): on a regular scheme these are the points of codimension one, which is
 not used. It is everything on a scheme with one point (`unramifiedMilnorK_eq_top`), and `symbolToUnramified` is the
-map `K^M_n(Γ(X, 𝒪_X)) → unramifiedMilnorK X n`. Not formalized: the restriction maps (along smooth morphisms; along
-closed immersions by the specializations, Morel's Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a
-generic structure; that the map from the symbols is an isomorphism on local rings.
+map `K^M_n(Γ(X, 𝒪_X)) → unramifiedMilnorK X n`. Restriction: a morphism `f : X ⟶ Y` of integral schemes satisfies
+`KeepsCodimLEOne f` if it sends every point whose local ring is a discrete valuation ring to a point whose local ring
+is a field or a discrete valuation ring; for such a dominant `f`, `unramifiedMilnorKMap f` is the pullback of rational
+functions `unramifiedMilnorK Y n →+ unramifiedMilnorK X n` (over the generic point the residue of a pulled-back class
+is zero; over a discrete valuation ring the valuation of `x` extends that of `f x`, `hasExtension_stalkValuation`).
+It is functorial (`unramifiedMilnorKMap_id`, `unramifiedMilnorKMap_comp`) and natural for the symbols
+(`unramifiedMilnorKMap_symbolToUnramified`); open immersions satisfy the condition
+(`keepsCodimLEOne_of_isOpenImmersion`). Not formalized: that smooth morphisms of smooth schemes over a field satisfy
+it; schemes with several components; the restriction along closed immersions by the specializations (Morel's
+Lemma 1.12 and axiom (A4)), hence the sheaf; Morel's axioms as a generic structure; that the map from the symbols is
+an isomorphism on local rings.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

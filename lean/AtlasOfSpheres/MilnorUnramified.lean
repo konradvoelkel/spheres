@@ -1,5 +1,6 @@
 import AtlasOfSpheres.MilnorSymbols
 import TauCeti.RingTheory.MilnorK.Ramification
+import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import Mathlib.AlgebraicGeometry.FunctionField
 import Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation
 import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
@@ -10,10 +11,12 @@ import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-The first layer of Morel's unramified sheaves (*`𝔸¹`-algebraic topology over a field*, §1.1) for
-Milnor K-theory: the data (D1), (D2), that (D3) is well defined, and the sections over an integral
-scheme, with the map from the symbols. It is not a sheaf yet, and the placeholder `KM` of
-`Core.lean` stays an axiom: there are no restriction maps here.
+The first two layers of Morel's unramified sheaves (*`𝔸¹`-algebraic topology over a field*, §1.1)
+for Milnor K-theory: the data (D1), (D2), that (D3) is well defined, the sections over an integral
+scheme with the map from the symbols, and the restriction along the dominant morphisms that keep
+codimension at most one. It is not a sheaf yet, and the placeholder `KM` of `Core.lean` stays an
+axiom: there is no restriction along closed immersions, and that smooth morphisms keep codimension
+at most one is not proved.
 
 **At a valuation.** For a field `F` with a `ℤᵐ⁰`-valued valuation `v`, `milnorUnramified v n` is the
 subgroup of `K^M_n(F)` of the classes with residue zero at `v` (TauCeti's `Valuation.milnorResidue`,
@@ -27,9 +30,10 @@ which does not depend on the uniformizer): Morel's `S(𝒪_v) ⊂ S(F)`. Proved:
 * the image of `K^M_n(R)` is unramified when the units of `R` have order zero
   (`degreeMap_mem_milnorUnramified`); in particular everything from a subfield on which the
   valuation is trivial (Morel's (A3)(ii), the part without the specialization);
-* along an extension of valuations with `ord_w = e · ord_v`, unramified classes map to unramified
-  classes (`degreeMap_algebraMap_mem_milnorUnramified`; Morel's (A1), first half, and (A3)(i), the
-  part without the specialization), by TauCeti's ramification formula.
+* along an extension of valuations, unramified classes map to unramified classes, whatever the
+  ramification index (`degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension`; Morel's (A1),
+  first half, and (A3)(i), the part without the specialization), by TauCeti's ramification formula
+  and `ord_algebraMap_eq_mul_ord`.
 
 **On an integral scheme.** A point `x` whose local ring is a discrete valuation ring gives the
 normalized valuation `stalkValuation X x` of the function field. `unramifiedMilnorK X n` is the
@@ -45,9 +49,21 @@ subgroup of `K^M_n(k(X))` of the classes unramified at all these points: Morel's
   `unramifiedMilnorK X n` (`symbolToUnramified`). This is the comparison map from the presheaf of
   symbols of `MilnorSymbols.lean` on the sections over an integral scheme.
 
-Not formalized: the restriction maps (for smooth morphisms, then for closed immersions by the
-specializations, Morel's Lemma 1.12), hence the sheaf; that the comparison map is an isomorphism on
-local rings (Kerz's Gersten theorem).
+**Restriction.** A morphism `f : X ⟶ Y` of integral schemes *keeps codimension at most one*
+(`KeepsCodimLEOne`) if it sends every point whose local ring is a discrete valuation ring to a point
+whose local ring is a field or a discrete valuation ring. For such a dominant `f` the pullback of
+rational functions restricts to `unramifiedMilnorKMap f : unramifiedMilnorK Y n →+
+unramifiedMilnorK X n`: at a point over the generic point every pulled-back class has residue zero,
+and at a point over a discrete valuation ring the valuation of `x` extends that of `f x`
+(`hasExtension_stalkValuation`). Proved: it is functorial (`unramifiedMilnorKMap_id`,
+`unramifiedMilnorKMap_comp`), open immersions keep codimension at most one
+(`keepsCodimLEOne_of_isOpenImmersion`), and the map from the symbols is natural
+(`unramifiedMilnorKMap_symbolToUnramified`).
+
+Not formalized: that smooth morphisms of smooth schemes over a field keep codimension at most one
+(flatness and regularity); schemes with several components; the restriction along closed immersions
+by the specializations (Morel's Lemma 1.12, axiom (A4)), hence the sheaf; that the comparison map is
+an isomorphism on local rings (Kerz's Gersten theorem).
 -/
 
 universe u
@@ -217,6 +233,214 @@ def symbolToUnramified (n : ℕ) : MilnorK.degree Γ(X, ⊤) n →+ unramifiedMi
   map_add' α β := Subtype.ext (map_add _ α β)
 
 end Scheme
+
+/-! ### Extensions of valuations -/
+
+section Extension
+
+variable {F E : Type*} [Field F] [Field E] [Algebra F E] (v : Valuation F ℤᵐ⁰)
+  (w : Valuation E ℤᵐ⁰) [v.HasExtension w]
+
+/-- Along an extension of valuations the order is multiplied by the ramification index, the order
+of a uniformizer. -/
+theorem ord_algebraMap_eq_mul_ord (t : Fˣ) (ht : v.ord (t : F) = 1) (r : F) :
+    w.ord (algebraMap F E r) = w.ord (algebraMap F E (t : F)) * v.ord r := by
+  rcases eq_or_ne r 0 with rfl | hr
+  · simp
+  have ht0 : (t : F) ≠ 0 := t.ne_zero
+  have h0 : r / (t : F) ^ v.ord r ≠ 0 := div_ne_zero hr (zpow_ne_zero _ ht0)
+  have h1 : v (r / (t : F) ^ v.ord r) = 1 := by
+    rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.mpr h0),
+      Valuation.ord_div_zpow v hr ht0, ht, mul_one, sub_self, neg_zero, WithZero.exp_zero]
+  have h2 : w (algebraMap F E (r / (t : F) ^ v.ord r)) = 1 :=
+    (Valuation.HasExtension.val_map_eq_one_iff v w _).2 h1
+  have h3 : w.ord (algebraMap F E r / algebraMap F E (t : F) ^ v.ord r) = 0 := by
+    rw [← map_zpow₀, ← map_div₀, Valuation.ord_def, h2, WithZero.log_one, neg_zero]
+  rw [Valuation.ord_div_zpow w ((map_ne_zero _).2 hr) ((map_ne_zero _).2 ht0)] at h3
+  linarith [mul_comm (v.ord r) (w.ord (algebraMap F E (t : F)))]
+
+/-- Unramified classes stay unramified along an extension of valuations, whatever its ramification
+index. -/
+theorem degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension (t : Fˣ)
+    (ht : v.ord (t : F) = 1) {n : ℕ} {α : MilnorK.degree F n} (hα : α ∈ milnorUnramified v n) :
+    MilnorK.degreeMap (algebraMap F E) n α ∈ milnorUnramified w n :=
+  degreeMap_algebraMap_mem_milnorUnramified v w t ht (ord_algebraMap_eq_mul_ord v w t ht) hα
+
+end Extension
+
+/-! ### Restriction along dominant morphisms -/
+
+section Restriction
+
+variable {X Y Z : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
+
+/-- The rational functions of valuation at most one at a point are those of the local ring. -/
+theorem stalkValuation_le_one_iff (x : X) [IsDiscreteValuationRing (X.presheaf.stalk x)]
+    (a : X.functionField) :
+    stalkValuation X x a ≤ 1 ↔
+      ∃ b : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField b = a := by
+  rw [stalkValuation, ← Valuation.mem_valuationSubring_iff, ← ValuationSubring.mem_toSubring,
+    ← IsDiscreteValuationRing.map_algebraMap_eq_valuationSubring
+      (A := X.presheaf.stalk x) (K := X.functionField),
+    Subring.mem_map]
+  simp
+
+/-- The rational functions of valuation less than one are those of the maximal ideal. -/
+theorem stalkValuation_algebraMap_lt_one_iff (x : X)
+    [IsDiscreteValuationRing (X.presheaf.stalk x)] (b : X.presheaf.stalk x) :
+    stalkValuation X x (algebraMap (X.presheaf.stalk x) X.functionField b) < 1 ↔ ¬ IsUnit b := by
+  rw [stalkValuation, IsDedekindDomain.HeightOneSpectrum.valuation_lt_one_iff_mem]
+  exact IsLocalRing.mem_maximalIdeal b
+
+variable (f : X ⟶ Y) [IsDominant f]
+
+/-- At a point `x` whose image has a discrete valuation ring too, the valuation of `x` extends
+the valuation of `f x` along the pullback of rational functions. -/
+theorem hasExtension_stalkValuation (x : X) [IsDiscreteValuationRing (X.presheaf.stalk x)]
+    [IsDiscreteValuationRing (Y.presheaf.stalk (f x))] :
+    letI := f.functionFieldMap.hom.toAlgebra
+    (stalkValuation Y (f x)).HasExtension (stalkValuation X x) := by
+  let := f.functionFieldMap.hom.toAlgebra
+  refine ⟨Valuation.isEquiv_iff_val_le_one.2 fun {a} ↦ ?_⟩
+  change stalkValuation Y (f x) a ≤ 1 ↔ stalkValuation X x (f.functionFieldMap.hom a) ≤ 1
+  constructor
+  · intro h
+    obtain ⟨b, rfl⟩ := (stalkValuation_le_one_iff (f x) a).1 h
+    rw [f.functionFieldMap_algebraMap_stalk x b]
+    exact (stalkValuation_le_one_iff x _).2 ⟨_, rfl⟩
+  · intro h
+    by_contra h'
+    rw [not_le] at h'
+    have ha : a ≠ 0 := by
+      rintro rfl
+      simp at h'
+    have h1 : stalkValuation Y (f x) a⁻¹ < 1 := by
+      rw [map_inv₀]
+      exact (inv_lt_one₀ (lt_trans zero_lt_one h')).2 h'
+    obtain ⟨b, hb⟩ := (stalkValuation_le_one_iff (f x) a⁻¹).1 h1.le
+    rw [← hb, stalkValuation_algebraMap_lt_one_iff] at h1
+    have h2 : ¬ IsUnit (f.stalkMap x b) := fun hu ↦ h1 (isUnit_of_map_unit (f.stalkMap x).hom b hu)
+    rw [← stalkValuation_algebraMap_lt_one_iff, ← f.functionFieldMap_algebraMap_stalk x b, hb,
+      map_inv₀, map_inv₀] at h2
+    have h3 : 0 < stalkValuation X x (f.functionFieldMap.hom a) :=
+      (Valuation.pos_iff _).2 ((map_ne_zero _).2 ha)
+    exact absurd ((inv_lt_one₀ h3).1 h2) (not_lt.2 h)
+
+/-- At a point `x` whose image is the generic point, every non-zero rational function of `Y` pulls
+back to a function of order zero at `x`. -/
+theorem ord_stalkValuation_functionFieldMap_of_isField (x : X)
+    [IsDiscreteValuationRing (X.presheaf.stalk x)] (hx : IsField (Y.presheaf.stalk (f x)))
+    (r : Y.functionFieldˣ) :
+    (stalkValuation X x).ord (f.functionFieldMap.hom (r : Y.functionField)) = 0 := by
+  obtain ⟨b, hb⟩ := (IsFractionRing.surjective_iff_isField
+    (R := Y.presheaf.stalk (f x)) (K := Y.functionField)).2 hx (r : Y.functionField)
+  have hb0 : b ≠ 0 := by
+    rintro rfl
+    exact r.ne_zero (by rw [← hb, map_zero])
+  obtain ⟨c, hc⟩ := hx.mul_inv_cancel hb0
+  let u : (Y.presheaf.stalk (f x))ˣ := ⟨b, c, hc, by rw [mul_comm, hc]⟩
+  rw [← hb, f.functionFieldMap_algebraMap_stalk x b]
+  exact ord_stalkValuation_algebraMap_unit X x (Units.map (f.stalkMap x).hom.toMonoidHom u)
+
+/-- **Pullback of unramified classes, at one point**: if the local ring at `f x` is a field or a
+discrete valuation ring, the pullback of a class unramified on `Y` is unramified at `x`. -/
+theorem degreeMap_functionFieldMap_mem_milnorUnramified (x : X)
+    [IsDiscreteValuationRing (X.presheaf.stalk x)]
+    (hx : IsField (Y.presheaf.stalk (f x)) ∨ IsDiscreteValuationRing (Y.presheaf.stalk (f x)))
+    {n : ℕ} {α : MilnorK.degree Y.functionField n} (hα : α ∈ unramifiedMilnorK Y n) :
+    MilnorK.degreeMap f.functionFieldMap.hom n α ∈ milnorUnramified (stalkValuation X x) n := by
+  rcases hx with hx | hx
+  · intro s hs
+    rw [MilnorK.coe_degreeMap]
+    exact Valuation.milnorResidue_map_of_forall_ord_eq_zero _ _ s hs
+      (ord_stalkValuation_functionFieldMap_of_isField f x hx) _
+  · let := f.functionFieldMap.hom.toAlgebra
+    have := hasExtension_stalkValuation f x
+    obtain ⟨t, ht⟩ := exists_ord_stalkValuation_eq_one Y (f x)
+    exact degreeMap_algebraMap_mem_milnorUnramified_of_hasExtension (stalkValuation Y (f x))
+      (stalkValuation X x) t ht ((mem_unramifiedMilnorK_iff Y α).1 hα (f x) hx)
+
+/-- A morphism **keeps codimension at most one** if it sends every point whose local ring is a
+discrete valuation ring to a point whose local ring is a field or a discrete valuation ring. Open
+immersions do; smooth morphisms of smooth schemes over a field do (not formalized). The blow-up
+of a surface in a point does not: the generic point of the exceptional curve goes to the point. -/
+def KeepsCodimLEOne (f : X ⟶ Y) : Prop :=
+  ∀ x : X, IsDiscreteValuationRing (X.presheaf.stalk x) →
+    IsField (Y.presheaf.stalk (f x)) ∨ IsDiscreteValuationRing (Y.presheaf.stalk (f x))
+
+/-- **The restriction of unramified Milnor K-theory** along a dominant morphism that keeps
+codimension at most one: the pullback of rational functions on symbols. -/
+def unramifiedMilnorKMap (hf : KeepsCodimLEOne f) (n : ℕ) :
+    unramifiedMilnorK Y n →+ unramifiedMilnorK X n where
+  toFun α := ⟨MilnorK.degreeMap f.functionFieldMap.hom n α,
+    (mem_unramifiedMilnorK_iff X _).2 fun x hx ↦
+      @degreeMap_functionFieldMap_mem_milnorUnramified X Y _ _ f _ x hx (hf x hx) n α α.2⟩
+  map_zero' := Subtype.ext (map_zero _)
+  map_add' α β := Subtype.ext (map_add _ (α : MilnorK.degree Y.functionField n) β)
+
+@[simp]
+theorem coe_unramifiedMilnorKMap (hf : KeepsCodimLEOne f) (n : ℕ) (α : unramifiedMilnorK Y n) :
+    (unramifiedMilnorKMap f hf n α : MilnorK.degree X.functionField n) =
+      MilnorK.degreeMap f.functionFieldMap.hom n α :=
+  rfl
+
+/-- The identity keeps codimension at most one. -/
+theorem keepsCodimLEOne_id : KeepsCodimLEOne (𝟙 X) := fun _ hx ↦ Or.inr hx
+
+/-- The restriction along the identity is the identity. -/
+theorem unramifiedMilnorKMap_id (n : ℕ) (α : unramifiedMilnorK X n) :
+    unramifiedMilnorKMap (𝟙 X) keepsCodimLEOne_id n α = α := by
+  apply Subtype.ext
+  rw [coe_unramifiedMilnorKMap, Scheme.Hom.functionFieldMap_id]
+  exact congr($(MilnorK.degreeMap_id X.functionField n) α)
+
+variable (g : Y ⟶ Z) [IsDominant g]
+
+/-- Dominant morphisms that keep codimension at most one compose. -/
+theorem KeepsCodimLEOne.comp {f : X ⟶ Y} {g : Y ⟶ Z} [IsDominant g] (hf : KeepsCodimLEOne f)
+    (hg : KeepsCodimLEOne g) : KeepsCodimLEOne (f ≫ g) := by
+  intro x hx
+  rcases hf x hx with h | h
+  · have hy : f x = genericPoint Y := Scheme.eq_genericPoint_of_isField_stalk h
+    have hz : (f ≫ g) x = genericPoint Z := by
+      rw [Scheme.Hom.comp_apply, hy, Scheme.Hom.genericPoint_eq_of_isDominant]
+    exact Or.inl (hz ▸ Field.toIsField Z.functionField)
+  · exact hg (f x) h
+
+/-- The restriction along a composite is the composite of the restrictions. -/
+theorem unramifiedMilnorKMap_comp (hf : KeepsCodimLEOne f) (hg : KeepsCodimLEOne g) (n : ℕ)
+    (α : unramifiedMilnorK Z n) :
+    unramifiedMilnorKMap (f ≫ g) (hf.comp hg) n α =
+      unramifiedMilnorKMap f hf n (unramifiedMilnorKMap g hg n α) := by
+  apply Subtype.ext
+  rw [coe_unramifiedMilnorKMap, coe_unramifiedMilnorKMap, coe_unramifiedMilnorKMap,
+    Scheme.Hom.functionFieldMap_comp]
+  exact congr($(MilnorK.degreeMap_comp f.functionFieldMap.hom g.functionFieldMap.hom n) α)
+
+/-- An open immersion keeps codimension at most one: it is an isomorphism on local rings. -/
+theorem keepsCodimLEOne_of_isOpenImmersion (j : X ⟶ Y) [IsOpenImmersion j] :
+    KeepsCodimLEOne j := fun x hx ↦
+  have := hx
+  Or.inr (IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
+    (asIso (j.stalkMap x)).commRingCatIsoToRingEquiv.symm)
+
+/-- **The symbol map is natural**: restricting the symbols of global units is taking the symbols
+of the restricted units. -/
+theorem unramifiedMilnorKMap_symbolToUnramified (hf : KeepsCodimLEOne f) (n : ℕ)
+    (α : MilnorK.degree Γ(Y, ⊤) n) :
+    unramifiedMilnorKMap f hf n (symbolToUnramified Y n α) =
+      symbolToUnramified X n (MilnorK.degreeMap f.appTop.hom n α) := by
+  apply Subtype.ext
+  change MilnorK.degreeMap f.functionFieldMap.hom n
+      (MilnorK.degreeMap (Y.germToFunctionField ⊤).hom n α) =
+    MilnorK.degreeMap (X.germToFunctionField ⊤).hom n (MilnorK.degreeMap f.appTop.hom n α)
+  have h : (f.functionFieldMap.hom).comp (Y.germToFunctionField ⊤).hom =
+      ((X.germToFunctionField ⊤).hom).comp f.appTop.hom :=
+    congr($(f.germToFunctionField_functionFieldMap ⊤).hom)
+  rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, ← MilnorK.degreeMap_comp,
+    ← MilnorK.degreeMap_comp, h]
+
+end Restriction
 
 end AtlasOfSpheres
 

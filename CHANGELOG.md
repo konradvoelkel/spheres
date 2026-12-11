@@ -16,7 +16,9 @@
 - The first layer of that sheaf, `MilnorUnramified.lean` (non-generated, no `sorry`, standard axioms): the
   unramified Milnor K-groups of an integral scheme, the classes of $K^M_n$ of the function field with residue zero
   at every point whose local ring is a discrete valuation ring, and the map into them from the symbols of global
-  units. No restriction maps yet, so `KM` is still a placeholder.
+  units; their restriction along dominant morphisms that send such points to points whose local ring is a field
+  or a discrete valuation ring (open immersions, proved; smooth morphisms, not proved), functorial and natural
+  for the symbols. No restriction along closed immersions yet, so `KM` is still a placeholder.
 
 ## 2026-12-11 — Lean: the motivic homotopy sheaves of sets $\pi_{a,b}$, $a\ge b$, are a definition
 

@@ -1,7 +1,7 @@
 # The K-theory sheaves in Lean: which definition
 
-> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first layer of its
-> second step are built, the definitions are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
+> **Note, 2026-12-11. The order is decided (§4, Konrad the same day); its first step and the first two layers of
+> its second step are built, the definitions are not.** The placeholders `KM`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are
 > still axioms. `KM` is to be Morel's unramified sheaf, joined to the easier definition by a comparison theorem.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
@@ -226,12 +226,20 @@ be stated as a theorem. Agreed order:
       specialization and the ramification formula, so this layer is short. It is built for Milnor K-theory
       directly, not generically: the generic structure is worth its cost only together with the axioms, which
       need the restriction maps.
-   2. *Restriction along smooth morphisms* (open). For $f\colon X\to Y$ smooth and dominant on components, a
-      point $x$ of $X$ with a discrete valuation ring maps to the generic point of $Y$ (then the residue of a
-      class from $k(Y)$ is zero: TauCeti's `milnorResidue_map_of_forall_ord_eq_zero`) or to a point of codimension
-      one with ramification index 1 (then the ramification formula). Needed and not yet looked for in mathlib:
-      that the image has a discrete valuation ring (flatness, regularity of smooth schemes) and that the index
-      is 1. This gives a presheaf on smooth schemes with smooth morphisms (Morel's Proposition 1.8).
+   2. *Restriction along smooth morphisms* (built in part, 2026-12-11, same file). For a dominant morphism
+      $f\colon X\to Y$ of integral schemes that *keeps codimension at most one* (`KeepsCodimLEOne`: a point of $X$
+      with a discrete valuation ring goes to a point whose local ring is a field or a discrete valuation ring),
+      the pullback of rational functions restricts to the unramified groups (`unramifiedMilnorKMap`): over the
+      generic point the residue of a class from $k(Y)$ is zero (TauCeti's
+      `milnorResidue_map_of_forall_ord_eq_zero`); over a discrete valuation ring the valuation of $x$ extends that
+      of $f(x)$ and the ramification formula applies. The ramification index need not be 1: the formula
+      $\partial_w(\operatorname{res}\alpha)=e\cdot\iota(\partial_v\alpha)$ gives zero for every $e$. That is
+      special to Milnor K-theory with these residues; Morel's axiom (A1) asks for $e=1$. Proved: functoriality,
+      naturality of the map from the symbols, and that open immersions keep codimension at most one. Open: that
+      smooth morphisms of smooth $k$-schemes do (going down for flat morphisms, and that a regular local ring of
+      dimension one is a discrete valuation ring; not yet looked for in mathlib and TauCeti), and schemes with
+      several components. With these it is the presheaf on smooth schemes with smooth morphisms of Morel's
+      Proposition 1.8.
    3. *Restriction along closed immersions* (open, the hard layer): by the specializations $s_v$ in codimension
       one (Lemma 1.12), factoring a closed immersion into such steps (Lemma 1.13), with independence of the
       factorization from axiom (A4) on local schemes of dimension 2, which Morel calls the hardest. The
