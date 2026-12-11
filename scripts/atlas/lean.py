@@ -114,20 +114,22 @@ REQUIRE = {
     "q_1_mod_4": "(hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1)",
     "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
 }
-# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm` is the placeholder for
-# Milnor K-theory on all morphisms of smooth schemes (Core.lean)
+# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm` and `KMWSm` are the
+# placeholders for Milnor and Milnor–Witt K-theory on all morphisms of smooth schemes (Core.lean)
 SHEAF_LEAN = {
-    "KMW": "KMW {k} #0",
+    "KMW": "KMWSm {k} #0",
     "KM": "KMSm {k} #0",
     "GW": "GW {k}",
     "W": "WittSheaf {k}",
     "Z": "ZSheaf {k}",
     "Gm": "GmSheaf {k}",
 }
-# sheaves whose sections over the field are a real definition on another site: `KM` is Morel's unramified
-# sheaf on the smooth schemes with flat morphisms (MilnorKM.lean), with sections K^M_n(k)
+# sheaves whose sections over the field are a real definition on another site: `KM` and `KMW` are Morel's
+# unramified sheaves on the smooth schemes with flat morphisms (MilnorKM.lean, MilnorWittSheaf.lean), with
+# sections K^M_n(k) and K^MW_n(k)
 SHEAF_SECTIONS_LEAN = {
     "KM": "KM {k} #0",
+    "KMW": "KMW {k} #0",
 }
 # the atlas's Lean namespace and folder
 FOLDER = {

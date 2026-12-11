@@ -51,8 +51,9 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         (
             "a2_minus_0_line",
             # π_{1+b,b} has degree 1: a sheaf of groups, a real definition since 2026-12-10
-            # (`UnstablePiGrp`, MotivicHomotopy.lean); the value is still a placeholder
-            "KMW",
+            # (`UnstablePiGrp`, MotivicHomotopy.lean); the value is the sheaf on all morphisms: `KMWSm`,
+            # the placeholder for the extension of `KMW`
+            "KMWSm",
         ),
         (
             "abh_first_stem_s3",
@@ -80,7 +81,9 @@ def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
 def test_needs_closes_over_signatures_and_instances() -> None:
     needs = R.Needs(PHS)
     # the sheaves themselves are real definitions (SmoothNisnevich.lean, 2026-12-10)
-    assert needs("(KMW k 1).sections") == ["KMW"]
+    assert needs("(KMWSm k 1).sections") == ["KMWSm"]
+    # `KMW` on the flat morphisms is a real definition since 2026-12-11 (MilnorWittSheaf.lean)
+    assert needs("(KMW k 1).sections") == []
     # the stable sheaf is a real definition too (MotivicStable.lean, 2026-12-10)
     assert needs("(StablePi k 1 0).sections") == []
     assert needs("Nonempty (Additive (SpherePi 3 5) ≃+ ZMod 2)") == []

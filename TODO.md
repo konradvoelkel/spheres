@@ -113,16 +113,20 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, the K-theory sheaves `KMW`, `GW`, `WittSheaf`, `KMSm` (31 statements with `GWSheaf`). `KM` is
+- [ ] Lean, the K-theory sheaves `GW`, `WittSheaf`, `KMSm`, `KMWSm` (with `GWSheaf`). `KM` and `KMW` are
   defined on the smooth schemes with flat morphisms; what is built and decided is in
   `research/lean-k-theory-sheaves.md` §4, §4.1. The order (Konrad, 2026-12-11), each as its own object on the
   flat morphisms with a placeholder for the extension to all morphisms where the atlas needs it:
-  1. `KMW`, Milnor–Witt K-theory: TauCeti has none, so the ring of a field by generators and relations, its
-     residues at a discrete valuation, the unramified sheaf (Morel, Chapter 3).
-  2. `GW` and `WittSheaf`: TauCeti has the Witt and Grothendieck–Witt rings of a field; the residues and the
+  1. `GW` and `WittSheaf`: TauCeti has the Witt and Grothendieck–Witt rings of a field with 2 invertible; the
      unramified sheaves are missing.
-  3. Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
+  2. Kerz's improved Milnor K-theory and its comparison with `KM` (Kerz 2010, Proposition 10 (8), read
      2026-12-11).
+
+  Open beside it, for `KMW` (`MilnorWitt.lean`, `MilnorWittResidue.lean`): that $K^{MW}_*(F)$ is the direct
+  sum of its graded pieces; that the residue lowers the degree by one; Morel's Theorem 2.22 and his Remark 2.2
+  ($K^{MW}_*/\eta=K^M_*$, so a map `KMW` to `KM`). The Milnor files (`MilnorSections.lean`,
+  `MilnorNisnevich.lean`, `MilnorSheaf.lean`) repeat the proofs of `UnramifiedSheaf.lean` for Milnor K-theory:
+  rewrite `KM` as an instance of `UnramifiedTheory`.
 
   Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
   comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); that the symbol $\{1+t,1+t\}$ is

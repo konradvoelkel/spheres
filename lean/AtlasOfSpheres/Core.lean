@@ -23,6 +23,7 @@ import AtlasOfSpheres.MotivicHomotopySet
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
 import AtlasOfSpheres.MilnorKM
+import AtlasOfSpheres.MilnorWittSheaf
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -140,8 +141,16 @@ noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : �
     (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
   motivicPiAb X (a - b - 1) b
 
-/-- Placeholder: unramified Milnor–Witt K-theory `𝐊^{MW}_n`. -/
-axiom KMW (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
+/-! Unramified Milnor–Witt K-theory `𝐊^{MW}_n` over a field is a real definition since 2026-12-11
+(`AtlasOfSpheres/MilnorWittSheaf.lean`): `KMW k n`, Morel's unramified sheaf on the smooth
+`k`-schemes with the flat morphisms, with sections `K^{MW}_n(k)` over `Spec k`
+(`KMW.sectionsEquiv`). The atlas's values over a field use it. Its extension to all morphisms of
+smooth schemes is not formalized; the statements about sheaves on all morphisms use the placeholder
+`KMWSm`, and no link between the two is stated. -/
+
+/-- Placeholder: the extension of unramified Milnor–Witt K-theory `𝐊^{MW}_n` (`KMW`) to the smooth
+`k`-schemes with all morphisms (Morel, *`𝔸¹`-algebraic topology over a field*, §2.2). -/
+axiom KMWSm (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
 
 /-! Unramified Milnor K-theory `𝐊^{M}_n` over a field is a real definition since 2026-12-11
 (`AtlasOfSpheres/MilnorKM.lean`): `KM k n`, Morel's unramified sheaf on the smooth `k`-schemes with

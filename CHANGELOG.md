@@ -60,6 +60,12 @@
   the groups $K^{MW}_n$ for every integer $n$, the residue at a discrete valuation by Serre's method (his
   Theorem 2.15 and Lemma 2.16), his Lemma 2.19 for extensions of valuations without any finiteness, and the
   unramified classes. First layer of the definition of `KMW`.
+- `KMW` is a definition in Lean (`MilnorWittSheaf.lean`; the pattern of `KM`): Morel's unramified sheaf of
+  Milnor–Witt K-theory on the smooth $k$-schemes with flat morphisms, for every integer degree, with sections
+  $K^{MW}_n(k)$ over the field (proved). The sheaf construction is written once for any theory of unramified
+  classes on fields (`UnramifiedSheaf.lean`, Morel's Proposition 1.8). The atlas statements that need the
+  sections over a field mention no placeholder any more; those about sheaves on all morphisms use the new
+  placeholder `KMWSm`.
 - A third Milnor K-sheaf, on all smooth schemes (its own object, not `KM`): `MilnorPointwise.lean`, `KMPointwise k n`, the
   Nisnevich sheaf of $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue field of every
   point, functorial for all morphisms by the naturality of evaluation; an epimorphism from the sheaf of symbols

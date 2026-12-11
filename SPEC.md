@@ -930,6 +930,19 @@ zero, with the three properties the sheaf construction needs: classes from a fie
 trivial are unramified; unramified classes stay unramified along extensions of valuations; they descend along
 extensions of index one with injective map on the Milnor–Witt K-theory of the residue fields.
 
+The twenty-third part (2026-12-11, `UnramifiedSheaf.lean`, `MilnorWittSheaf.lean`): `KMW` is a definition.
+`UnramifiedTheory` is a functor `obj`, `map` from fields to abelian groups with a subgroup `unramified v` for
+every valuation with values in $\mathbb{Z}$ and three properties (`map_mem_of_ord_eq_zero`, `map_mem`,
+`descent`); for a theory `T`, `T.sections X`, `T.sectionsMap`, `T.presheaf k`, `T.isSheaf_presheaf` (Morel's
+Proposition 1.8), `T.sheaf k : FlatAbSheaf k` and `T.sectionsEquiv k : (T.sheaf k).sections ≃+ T.obj k`. The
+proofs are those of the Milnor files, which are not yet rewritten as an instance. `milnorWittTheory n` is the
+theory of $K^{MW}_n$, `KMW k n := (milnorWittTheory n).sheaf k` for a field $k$ and every integer $n$, and
+`KMW.sectionsEquiv k n : (KMW k n).sections ≃+ MilnorWittK.degree k n`. In the atlas's statements the sheaf
+$\mathbf{K}^{MW}_n$ is rendered as `(KMW k n).sections` where the sections over the field are meant, and as the
+placeholder `KMWSm k n : AbSheaf k` (the extension to all morphisms, not formalized) where a sheaf on all
+morphisms is meant (`SHEAF_LEAN`, `SHEAF_SECTIONS_LEAN` in `scripts/atlas/lean.py`). No link between `KMWSm`
+and `KMW` is stated.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

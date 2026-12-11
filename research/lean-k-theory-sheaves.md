@@ -4,10 +4,12 @@
 > schemes with flat morphisms, his Proposition 1.8, with sections $K^M_n(k)$ over the field
 > (`lean/AtlasOfSpheres/MilnorKM.lean`). Its extension to all morphisms (his Theorem 1.11) is the placeholder
 > `KMSm`; that track (the closed immersions, his axiom (A4), Gabber's lemma) rests. The comparison from the
-> sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). Next, in this
-> order (Konrad, 2026-12-11): `KMW`, `GW` and the Witt sheaf, Kerz's improved Milnor K-theory. `KM` stays Morel's sheaf:
+> sheaf of symbols is built, with the Gersten theorem as a statement (`MilnorComparison.lean`). `KMW` is a
+> definition by the same pattern since 2026-12-11 (`MilnorWittSheaf.lean`), with the placeholder `KMWSm`. Next,
+> in this order (Konrad, 2026-12-11): `GW` and the Witt sheaf (open: which definition, §4.2), Kerz's improved
+> Milnor K-theory. `KM` stays Morel's sheaf:
 > the sheaf (M4) of §3.1 is its own object and is not the definition (Konrad, 2026-12-11).** The placeholders
-> `KMSm`, `KMW`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
+> `KMSm`, `KMWSm`, `GW`, `WittSheaf` and `GWSheaf` of `lean/AtlasOfSpheres/Core.lean` are still axioms.
 > This note says what the atlas's statements need, what TauCeti has, what the candidate definitions are and what
 > was read about each. The one finding that should not get lost: **sheafifying the presentation by symbols is the
 > wrong sheaf over $\mathbb{F}_2$** (§3), although it is the definition of the literature over infinite fields.

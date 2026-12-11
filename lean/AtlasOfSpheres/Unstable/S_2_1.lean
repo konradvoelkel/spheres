@@ -33,13 +33,13 @@ theorem pi_2_1_of_s_2_1_sections (k : Type*) [Field k] [PerfectField k] :
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_sections
 
--- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sheaf  sha256:77d19d53ddcda214
+-- ATLAS-STUB-BEGIN: pi_2_1_of_s_2_1_sheaf  sha256:13484b0be1a5f92e
 /-- Atlas `pi_2_1_of_s_2_1_sheaf`: Contracted fundamental sheaf of $\mathbb{P}^1$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: Z + K^MW_1.
 See https://spheres.konradvoelkel.com/motivic-unstable/e/pi_2_1_of_s_2_1_sheaf/ -/
 theorem pi_2_1_of_s_2_1_sheaf (k : Type*) [Field k] [PerfectField k] :
-    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 2 1) (AbSheaf.toGrp (AbSheaf.sum (ZSheaf k) (KMW k 1))) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 2 1) 2 1) (AbSheaf.toGrp (AbSheaf.sum (ZSheaf k) (KMWSm k 1))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: pi_2_1_of_s_2_1_sheaf

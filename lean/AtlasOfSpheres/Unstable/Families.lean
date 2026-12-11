@@ -11,12 +11,12 @@ namespace AtlasOfSpheres.Unstable
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:d7b2f2515d25e36f
+-- ATLAS-STUB-BEGIN: a2_minus_0_line  sha256:6d3dc388d65f2da2
 /-- Atlas family `a2_minus_0_line`: The Milnor–Witt line of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-unstable/f/a2_minus_0_line/ -/
 theorem a2_minus_0_line (k : Type*) [Field k] [PerfectField k] (b : ℤ) (h : b ≥ 0) (h1 : 0 ≤ 1 + b) :
-    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (KMW k (2 - b))) := by
+    GrpSheaf.Iso (UnstablePiGrp k (MotSphere k 3 2) (Int.toNat (1 + b)) b.toNat) (AbSheaf.toGrp (KMWSm k (2 - b))) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: a2_minus_0_line
@@ -61,12 +61,12 @@ theorem af_p1_smash_stable_conjecture (k : Type*) [Field k] [PerfectField k] (hc
   sorry
 -- ATLAS-STUB-END: af_p1_smash_stable_conjecture
 
--- ATLAS-STUB-BEGIN: morel_line  sha256:e08d3d85408f4d53
+-- ATLAS-STUB-BEGIN: morel_line  sha256:8b12d2a17bca04dd
 /-- Atlas family `morel_line`: Morel's computation on the Milnor–Witt line.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-unstable/f/morel_line/ -/
 theorem morel_line (k : Type*) [Field k] [PerfectField k] (s q b : ℤ) (h : s ≥ 2 ∧ q ≥ 1 ∧ b ≥ 0) (h1 : 0 ≤ s + q) (h2 : 0 ≤ q) (h3 : 0 ≤ s + b) (h4 : 0 ≤ b) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (s + q)) q.toNat) (Int.toNat (s + b)) b.toNat) (KMW k (q - b)) := by
+    AbSheaf.Iso (UnstablePi k (MotSphere k (Int.toNat (s + q)) q.toNat) (Int.toNat (s + b)) b.toNat) (KMWSm k (q - b)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: morel_line
@@ -221,12 +221,12 @@ theorem abh_first_stem_punctured_high (k : Type*) [Field k] [CharZero k] (d j : 
   sorry
 -- ATLAS-STUB-END: abh_first_stem_punctured_high
 
--- ATLAS-STUB-BEGIN: fasel_first_stem_p1_wedge_2  sha256:62f525091e611cba
+-- ATLAS-STUB-BEGIN: fasel_first_stem_p1_wedge_2  sha256:0bd7603d6ed52955
 /-- Atlas family `fasel_first_stem_p1_wedge_2`: First stem of $(\mathbb{P}^1)^{\wedge2}$ splits as $\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$.
 Status announced; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_@{4-r} + pi_{@{2+r},@{r}}(S^{3,2}). See https://spheres.konradvoelkel.com/motivic-unstable/f/fasel_first_stem_p1_wedge_2/ -/
 theorem fasel_first_stem_p1_wedge_2 (k : Type*) [Field k] [PerfectField k] (r : ℤ) (h : r ≥ 0) (h1 : 0 ≤ 3 + r) (h2 : 0 ≤ 2 + r) :
-    AbSheaf.Iso (UnstablePi k (MotSphere k 4 2) (Int.toNat (3 + r)) r.toNat) (AbSheaf.sum (KMW k (4 - r)) (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + r)) r.toNat)) := by
+    AbSheaf.Iso (UnstablePi k (MotSphere k 4 2) (Int.toNat (3 + r)) r.toNat) (AbSheaf.sum (KMWSm k (4 - r)) (UnstablePi k (MotSphere k 3 2) (Int.toNat (2 + r)) r.toNat)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: fasel_first_stem_p1_wedge_2

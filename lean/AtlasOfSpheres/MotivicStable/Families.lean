@@ -41,12 +41,12 @@ theorem rso_first_stem_vanishing (k : Type*) [Field k] [CharZero k] (n : ℤ) (h
   sorry
 -- ATLAS-STUB-END: rso_first_stem_vanishing
 
--- ATLAS-STUB-BEGIN: morel_stable_zero_line_sheaf  sha256:90a4d4a8125884aa
+-- ATLAS-STUB-BEGIN: morel_stable_zero_line_sheaf  sha256:981c1c94f065aeec
 /-- Atlas family `morel_stable_zero_line_sheaf`: Morel's zero line, as sheaves.
 Status proved; verification citation_checked; base perfect field k (requires: none).
 Value: K^MW_#. See https://spheres.konradvoelkel.com/motivic-stable/f/morel_stable_zero_line_sheaf/ -/
 theorem morel_stable_zero_line_sheaf (k : Type*) [Field k] [PerfectField k] (w : ℤ) (h : w = w) :
-    AbSheaf.Iso (StablePi k w w) (KMW k (-w)) := by
+    AbSheaf.Iso (StablePi k w w) (KMWSm k (-w)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: morel_stable_zero_line_sheaf
