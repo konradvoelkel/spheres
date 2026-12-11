@@ -173,7 +173,9 @@ the atlas, not an item here.
 - [ ] The 2026 resolution release (effort `resolution_lean_2026`, note `beyond_char_p_inverted_and_resolution_2026`):
   watch for the human-written preprints and an audit of the Lean definitions and axioms; then move the effort on from
   `announced` and look again for a source deriving integral characteristic-$p$ values from resolution. Checked
-  2026-12-08: the release page still sits behind a bot check, no preprint on arXiv.
+  2026-12-11: the release page still sits behind a bot check, no preprint on arXiv, no public record of a con-leche
+  run on the GitHub mirror. Konrad to decide whether the kernel-checked comparator statements change the rule of
+  2026-12-07.
 - [ ] New literature: once a month, look on arXiv (math.AT, math.AG, math.KT) for new papers on homotopy groups of
   spheres in the atlases' theories and triage them (the campaign's proposals are all applied). Next look: early
   January 2027.

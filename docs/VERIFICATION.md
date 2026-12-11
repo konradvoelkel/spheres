@@ -4250,3 +4250,122 @@ logged on 2026-12-04.
   \pi_{**}(\mathbb{1}^\wedge_2(\mathbb{C}))$ in every bidegree, but the theorem states $s\geq w\geq0$; the rule keeps the
   stated region. Lemma 6.4 is an integral statement ($w\geq0$); the atlas has no integral base rule (SPEC §13.29: base
   rules carry completed values only), so it is not used integrally.
+
+## Log, 2026-12-11 (Claude, the 2026 resolution claim and the characteristic restrictions; nothing changes level)
+
+Konrad (2026-12-11) reports that the GitHub mirror of the resolution release was verified by con-leche, and asks
+whether that changes anything, in particular about inverting $p$. Two questions: what the public record of the check
+says, and why each source behind a characteristic restriction of the atlas assumes characteristic $0$ or inverts $p$.
+All papers read as text: from the literature cache, Zargar from arXiv. No level, status or value changed: the note
+`beyond_char_p_inverted_and_resolution_2026` stays `unverified` by Konrad's rule of 2026-12-07, and the effort
+`resolution_lean_2026` stays `announced`.
+
+The record of the check:
+
+- 2026-12-11 | GitHub mirror `CBirkbeck/resolutionOfSingularities`, commit 35194a3e (9 Dec 2026), through the GitHub
+  API | README; `Comparator/README.md`, `Challenge.lean`, `Statements.lean`, `Solution.lean`; `comparator.json`;
+  `Verification/FormalConjecturesResolution.lean`; `Desingularization/ResolutionOverPerfectFields.lean`;
+  `Desingularization/Statements.lean`, ll. 1–200; the proof declarations' types; pull requests 1–10 and issue 7 with
+  their comments | `Scheme.HasResolution sX` (Formal Conjectures e1528c8, restated verbatim): an integral $Y$ and a
+  proper $f\colon Y\to X$ with $f\circ s_X$ smooth and $f$ birational over $X$; no isomorphism over the regular
+  locus, no normal crossings, not projective, not functorial. `HasRegularResolution` (the challenge over
+  $\mathbb{Z}$): the same with regular stalks in place of smooth. `Desingularization.ResolutionOverPerfectField`:
+  $W$ integral with regular stalks, $\pi$ proper, an isomorphism over a nonempty open $U$ that is exactly the regular
+  locus. `Desingularization.ResolutionInt` = `ResolutionOver ℤ`: for reduced separated $X$ of finite type, a strict log
+  resolution with boundary the singular locus (the blowup of an ideal supported there, $W$ regular, the inverse image
+  of the singular locus strict normal crossings, an isomorphism over the normal-crossings locus of the boundary).
+  `comparator.json` permits propext, Quot.sound, Classical.choice. PR 1 (Brasca, merged 2026-12-07): the axioms
+  printed are those three, "Not done: an independent leanchecker replay". PR 9 (merged 2026-12-09): the sandboxed
+  comparator accepted both challenges, statement matching, axiom check and Lean's standard kernel passed. PRs 5 and 10
+  (Lynch): `lake comparator` passed, both theorems, the three axioms. Issue 7: the characteristic-$0$ part compiled,
+  same axioms, no replay. The Comparator README describes `--paranoid` ("the external kernels bundled with Lean"); no
+  record that it or con-leche was run on this repository. | effort `resolution_lean_2026` (where, checked, note);
+  reference `ResolutionLean2026` (note)
+- 2026-12-11 | Searched for a con-leche record | math.mit.edu/~drew/ (verification pages for RH, the shorter RH
+  proof, the exotic 4-sphere; none for resolution; no `resolution` directory), the mirror's issues and pull requests,
+  `leanprover/con-leche` (README, OVERVIEW §0–1, perf data, issues), Formal Conjectures' `ResolutionOfSingularities.lean`
+  on main (still `research open`), GitHub search | none found; the release page still behind a bot check | effort note
+- 2026-12-11 | arXiv search (abstracts: resolution of singularities, positive characteristic, Lean) | no human-written
+  preprint of the proofs. Chen–Ding, arXiv 2612.15456v1 (sha256 0c1141b41fda1ccc), pp. 1–3: assume the December 2026
+  theorems (Hypothesis 1.1) to prove Claborn–Fossum vanishing and $L_*\cong\bigoplus_n\pi_{2n,n}\mathrm{MGL}_R$ for
+  regular local rings; over fields they cite Bachmann–Hopkins for the latter; AI use disclosed (§1.1) | reference note
+  only; not about a field, so no atlas cell
+
+The reasons for the characteristic restrictions (grouping is the atlas's):
+
+- 2026-12-11 | Hoyois2015, arXiv 1210.7182v5 (sha256 7f35ebaccf2172d9) | Introduction p. 2; §5, Lemma 5.8 p. 18; §8
+  opening p. 32 | in characteristic $p$ only $\mathrm{MGL}/(a_1,\dots)[1/p]\simeq H\mathbb{Z}[1/p]$; to remove $[1/p]$ it
+  would suffice to compute $H\mathbb{Z}/p\wedge\mathrm{MGL}/(a)\to H\mathbb{Z}/p\wedge H\mathbb{Z}$ over $\mathbb{F}_p$,
+  and the methods for $\ell\neq p$ (symmetric powers, resolution) "all fail when $\ell=p$"; "if Theorem 7.12 is true
+  without inverting $c$, then so are all the results in this section" | note (reason (b): motivic cohomology at $p$)
+- 2026-12-11 | HoyoisKellyOstvaer2013, arXiv 1305.5690v2 (sha256 0dddaac03808fdfb) | Abstract p. 1; §1 pp. 2–3;
+  §3.1 p. 16 | for $\ell\neq\operatorname{char}$, Voevodsky's proof with étale realization and Gabber's alterations
+  ($\ell$dh topology) in place of resolution, which "is only known to hold for fields of characteristic zero" | note
+  (alterations in place of resolution, for $\ell\neq p$ only)
+- 2026-12-11 | RondigsSpitzweckOstvaer2019, arXiv 1604.00365v2 (sha256 21bcedbb55b2d97b) | Definition 2.1, Remark
+  2.2 p. 5; Lemma 3.26 p. 27 | compatibility = Hopkins–Morel–Hoyois for $\Lambda$, $f_1M\Lambda=0$, weight-zero
+  cohomology; no mention of resolution | `rso_*`, `motivic_stable_pi_*` (char 0 and char $p$): reason (b)
+- 2026-12-11 | RondigsSpitzweckOstvaer2024, arXiv 2103.17116v1 (sha256 a946739342d7f4df) | §1 pp. 2–4 | Theorem 1.1
+  over any field of exponential characteristic $c\neq2$ with $\Lambda=\mathbb{Z}[1/c]$; "It is unclear whether the
+  restriction on $c$ is necessary", the Steenrod algebra at the characteristic "may be required" | `rso_second_stem_*`,
+  `rondigs_second_stem*`, `motivic_stable_pi_3_1`, `_6_4*`: reason (b)
+- 2026-12-11 | Rondigs2019Moore, arXiv 1910.00834v1 (sha256 0add9c3358b6b17c) | Theorem 2.2 p. 2; pp. 4 and 7 (text
+  layer) | Röndigs–Spitzweck–Østvær's theorem "after inverting $e$"; no own reason | reason (b), inherited
+- 2026-12-11 | OrmsbyOstvaer2014, arXiv 1310.2970v2 (sha256 cc5f294204eab1a8) | §1 p. 1; §1.4 p. 5; §3.1 pp. 7, 10 |
+  slices of $\mathrm{MGL}[1/p]$ by Hopkins–Morel–Hoyois; in characteristic $p$ the convergence argument needs the dual
+  Steenrod algebra of Hoyois–Kelly–Østvær, $\ell\neq p$ | `oo_*`, `motivic_stable_pi_*_low_dim*`,
+  `ormsby_ostvaer_finite_field_first_stem`: reason (b)
+- 2026-12-11 | OrmsbyRondigsOstvaer2017, arXiv 1704.04744v1 (sha256 e6e27de1493c6d4b) | §1 p. 2 and footnote 1;
+  Convention 1.7 p. 3 | inverts $q$ throughout, methods of Röndigs–Spitzweck–Østvær; no reason given | `oro_vanishing_*`:
+  reason (c), presumably inherited
+- 2026-12-11 | OrmsbyRondigs2020, arXiv 1906.11670v2 (sha256 9e2d152f8b957aed) | Theorem 2.2 and footnote 3, p. 3 |
+  the slices of $\eta^{-1}\mathbb{1}$ are known without inverting the characteristic: in odd characteristic $p$ acts
+  invertibly on the Witt ring | `or_eta_periodic_witt*`: no restriction from resolution (the `[1/p]` marker of
+  `or_eta_periodic_witt_fq` may be unnecessary by this footnote; not changed, for Konrad)
+- 2026-12-11 | AnanyevskiyElmantoRondigsYakerson2023, arXiv 2310.00974v2 (sha256 3314f8f179567f48) | Abstract p. 1;
+  Theorem A.2 p. 22; Remark A.4 p. 24 | "The conjectured Hopkins–Morel isomorphism in characteristic p provides a
+  computation of the p-local motivic stable stems … Hence Theorem A.2 should hold without inverting the exponential
+  characteristic" | `aery_uniform_torsion_bound`: reason (b)
+- 2026-12-11 | AsokBachmannHopkins2023, arXiv 2306.04631v3 (sha256 d4bd95572c7e2c35) | Remark 2 p. 3; Proposition
+  2.2.15 p. 17; Remark 5.2.3 p. 54; Theorem 5.2.7 p. 56; §5.4 pp. 57–59 (Theorem 5.4.5); Theorem 6.3.1 p. 67 |
+  characteristic $0$ enters through resolution for singular quotients (Remark 5.2.3) and $|\Sigma_r|$ invertible
+  (Theorem 5.2.7); in characteristic $p$, non-tame actions, handled in $\mathrm{DM}$ with Kelly's $\ell$dh results
+  (§5.4); Theorem 6.3.1 holds with $\pi_*(X)$ uniquely $p$-divisible; Proposition 2.2.15 uses resolution (char 0) or
+  Gabber's alterations | `abh_*` families and map rules: mixed (a) and (b); their stable input is
+  Röndigs–Spitzweck–Østvær, reason (b)
+- 2026-12-11 | AsokWickelgrenWilliams2017, arXiv 1507.05152v2 (sha256 c5f7e758eef83d38) | Theorem 4 p. 3; Remark
+  5.2.4 pp. 47–48 | characteristic $0$ for complex realization; "can likely be weakened to … characteristic unequal
+  to 2 via appeal to étale realization" | `aww_z24_line`: reason (b)
+- 2026-12-11 | Levine2014, arXiv 1201.0283v4 (sha256 412519e196db70b2) | Abstract p. 1; Lemma 5.3 p. 13; Theorem 5.7
+  p. 16; proof of Theorem 8.3 p. 25 | Betti realization; resolution for a cdh hypercover by smooth schemes;
+  $\mathrm{DM}(k)\simeq$ $H\mathbb{Z}$-modules in characteristic $0$; Suslin–Voevodsky | `levine_weight_zero*`: mixed
+  (a) and (b)
+- 2026-12-11 | Levine2013, arXiv 1201.0279v2 (sha256 9566f8abd15fc191) | Theorem 4 and Remarks 2 p. 4; Remarks 6.2
+  pp. 16–17; p. 21; Appendix A p. 24 | $[1/p]$ throughout, the $p$-torsion asked about; Bloch–Kato for $N$ prime to
+  the characteristic; transfers for purely inseparable extensions after inverting $p$; resolution only identifies
+  $\mathrm{SH}^{\mathrm{fin}}$ with the compact objects (the sphere is in $\mathrm{SH}^{\mathrm{fin}}$ regardless) |
+  problem `voevodsky_slice_convergence`: reason (b)
+- 2026-12-11 | WilsonOstvaer2017, arXiv 1601.06398v2 (sha256 ae91ca966504ce10) | Abstract p. 1; §1 p. 2 | the
+  mod-$\ell$ motivic Adams spectral sequence with Hoyois–Kelly–Østvær's Steenrod algebra, $\ell\neq p$ |
+  `wilson_ostvaer_fq_weight_zero`, `wo_weight_zero_alg_closed_char_p`: reason (b)
+- 2026-12-11 | Zargar2019, arXiv 1705.03575v3 (sha256 b92d84b96cb0bb7e, from arXiv) | Abstract and Introduction
+  pp. 1–3 | "The inversion of the exponential characteristic occurs in a number of places … Most importantly, it
+  occurs when dealing with resolution of singularities in the spirit of de Jong and Gabber"; "étale cohomology does not
+  behave well at the residue characteristics", no good cohomology theory at $p$ | `zargar_weight_zero_away_from_p`:
+  mixed (a) and (b)
+- 2026-12-11 | BachmannHopkins2026Characteristic, arXiv 2611.02320v1 (sha256 91211135ea497565) | Remark 1.1 p. 2;
+  Theorems 1.2–1.5 pp. 2–3 | the lack of resolution "does not seem to be the primary stumbling block … no results like
+  ours can be found in the literature, even conditional on resolution"; the dual Steenrod algebra and Hopkins–Morel over
+  any base | note
+- 2026-12-11 | BachmannBurklundXu2025 (as logged above, same day) | — | `bbx_alg_closed_char0_from_c`: characteristic
+  $0$ only so that completion at $2$ and $\eta$ is the 2-completion (Hu–Kriz–Ormsby); no relation to resolution
+- 2026-12-11 | Frankland–Spitzweck, arXiv 1711.05230v4 (sha256 384d969961e5eb15); Bachmann–Elmanto–Morrow,
+  arXiv 2508.09915v1 (sha256 2912d8a61577e3f2); Cisinski–Déglise, arXiv 0912.2110v4 (sha256 ef936de6073bd110) |
+  abstract p. 1; Remark 1.12 p. 7; index of resolution in §4.1 | Frankland–Spitzweck: for $p=\ell$ the conjectured dual
+  Steenrod algebra is a retract of the actual one; Bachmann–Elmanto–Morrow: $\mathbb{A}^1$-motivic cohomology replaces
+  Friedlander–Voevodsky's theory without resolution in characteristic $p$; Cisinski–Déglise use de Jong's alterations
+  for rational coefficients | context only; no atlas cell rests on them
+
+Result: no source behind a characteristic restriction of the atlas says the restriction is there only for lack of
+resolution. Where a source names resolution or its replacements (Hoyois–Kelly–Østvær, Asok–Bachmann–Hopkins, Levine
+2014, Zargar), it names other reasons beside it.

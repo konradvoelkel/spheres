@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-11 — The 2026 resolution claim: the mirror's checks recorded, the characteristic restrictions sorted by reason
+
+- Prompted by Konrad's question whether the con-leche check of the GitHub mirror of the resolution release changes
+  anything, in particular about inverting $p$. The effort `resolution_lean_2026` gains the mirror (commit 35194a3e,
+  with its comparator statements and Lean names) and the checks its pull requests report: `lake comparator` accepted
+  the Formal Conjectures statement over perfect fields of characteristic $p$ and a regular resolution over
+  $\mathbb{Z}$, with the three standard axioms only. No public record of a con-leche run was found. Still `announced`.
+- The note `beyond_char_p_inverted_and_resolution_2026` now says what is kernel-checked and what is not, and that no
+  source behind a characteristic restriction of the atlas says it is there only for lack of resolution. Most trace
+  the inverted $p$ to motivic cohomology at the characteristic. Two references were added: `Hoyois2015` and
+  `HoyoisKellyOstvaer2013`. The log of what was read is in `docs/VERIFICATION.md`. No value, status or level
+  changed: whether resolution in characteristic $p$ now counts as proved is Konrad's decision.
+
 ## 2026-12-11 — v0.4.0: the stems of algebraically closed fields, and motivic homotopy defined in Lean
 
 - Release `v0.4.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,
