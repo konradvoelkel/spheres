@@ -113,6 +113,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
+- [ ] Lean, every placeholder replaced by a definition, in five milestones:
+  `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14, nothing started). Decided: definitions,
+  not axioms; the sheaves on all morphisms are Morel's. Konrad to decide: what `EtalePi` is, and the order.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
