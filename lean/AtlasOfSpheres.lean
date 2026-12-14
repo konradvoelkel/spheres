@@ -55,6 +55,7 @@ import AtlasOfSpheres.MorelRestriction
 import AtlasOfSpheres.MorelPullback
 import AtlasOfSpheres.MorelSheafSm
 import AtlasOfSpheres.MorelTheorem146
+import AtlasOfSpheres.MorelSheafSmKTheory
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration

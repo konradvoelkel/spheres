@@ -155,7 +155,9 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   closed immersion of codimension one form a section (Morel's axiom (A4)) is not proved, so the restriction
   along closed immersions and the sheaf on all morphisms do not exist for Milnor K-theory. The construction of
   both from a datum that has (A4) is done for a perfect base field (Morel's Lemma 1.12, `MorelSheafSm.lean`,
-  2026-12-14).
+  2026-12-14), and (A4) is proved from Morel's axiom (B5), which is not proved (`MorelTheorem146.lean`): the
+  sheaves of Milnor and Milnor–Witt K-theory on all morphisms exist as functions of (B5) and, over a finite field,
+  of (A4) (`MorelSheafSmKTheory.lean`).
   A sheaf on all smooth schemes that should be the same exists (`MilnorPointwise.lean`, 2026-12-11):
   `KMPointwise k n`, the sheafified $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue
   field of every point, with the epimorphism from the sheaf of symbols and the map to the unramified groups.

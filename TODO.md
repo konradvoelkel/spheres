@@ -160,10 +160,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   degrees 0 and 1; `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
 
   Resting (Konrad, 2026-12-11; not to be resumed without his word): `KMSm`, the extension of `KM` to all
-  morphisms. In this order when taken up: Gabber's presentation lemma as a stated hypothesis (not proved);
-  Morel's axiom (A4) for Milnor K-theory (his route: Milnor's exact sequence for $F(T)$, (B4), (B5), Gabber);
-  an `UnramifiedDatum` for Milnor K-theory and `KMSm` as its `sheafSm` (`MorelSheafSm.lean`), with
-  its restriction to flat morphisms (`AbSheaf.restrictFlat`) equal to `KM`.
+  morphisms. `KMSm'` (`MorelSheafSmKTheory.lean`) is that sheaf as a function of Morel's axiom (B5) and, for
+  finite base fields, (A4); what is open is (B5) (Gabber's presentation lemma; packages 2.1 to 2.5), (A4) over a
+  finite field (package 2.6), and putting the definition in the place of the placeholder (package 2.7).
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a

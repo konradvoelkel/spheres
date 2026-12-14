@@ -439,6 +439,15 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
 - **End of milestone 1:** `KMWSm' k n`, `KMSm' k n : AbSheaf k` for a perfect field `k`, as functions of
   the hypotheses `Lemma143`, `B5` and of (A4) for finite residue fields (package 2.6), with their
   restriction to the flat site. The axioms `KMSm` etc. stay.
+- **Built 2026-12-14** (`MorelTheorem146.lean`, `MorelSheafSmKTheory.lean`), and **stronger than stated**: (B5)
+  alone gives (A4), at every residue field. Lemma 1.43 (surjectivity) and the infinite residue field are not
+  used: `H²_z` and Lemma 1.45 do not appear, and the transversality step needs no infinite field (two divisors that
+  are not transversal have the same tangent line; any other line is transversal to both). The sub-lemma is used
+  for constants in `A'` only (no `κ[T₀,T₁]`). `KMWSm'`, `KMSm'` take `Lemma143` (unused), `B5` and (A4) for finite
+  residue fields; `KMWSmOfA4`, `KMSmOfA4` take (A4) over `k`, which is what 2.7 needs. For 2.5: (B5) is what is
+  left, Lemma 1.43 only as far as the proof of (B5) uses it. For 2.6: over a finite field `k`, (G) applies to no
+  local ring (it needs an infinite base), so (A4) there comes from `A(T)` over `k(T)` for **every** `A`, not from
+  (B5) over `k`.
 
 ## 4. Milestone 2: the presentation lemma; the sheaves on all morphisms
 
