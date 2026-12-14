@@ -48,6 +48,7 @@ import AtlasOfSpheres.MorelLocalComplex
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration
+import AtlasOfSpheres.MilnorWittExactSequence
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.MilnorWittGrading
