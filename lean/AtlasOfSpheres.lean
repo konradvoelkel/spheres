@@ -47,11 +47,14 @@ import AtlasOfSpheres.MorelExactSequence
 import AtlasOfSpheres.MorelLocalComplex
 import AtlasOfSpheres.MorelSpecializationDatum
 import AtlasOfSpheres.MorelSpecializationSections
+import AtlasOfSpheres.MorelDivisor
+import AtlasOfSpheres.MorelFlag
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration
 import AtlasOfSpheres.MilnorWittExactSequence
 import AtlasOfSpheres.MorelB4
+import AtlasOfSpheres.MorelB4Generation
 import AtlasOfSpheres.MorelB4Reduction
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde

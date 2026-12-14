@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's Lemma 1.13, the restriction does not depend on the flag
+
+- `MorelDivisor.lean`: the restriction of unramified classes to a smooth divisor of a regular local ring, and the
+  two consequences of (A4): it is unramified on the divisor, and two flags of length two with the same end agree.
+- `MorelFlag.lean`: for a regular local ring of any dimension, essentially of finite type over a perfect field,
+  the restriction along the flag of a regular system of parameters down to a residue field does not depend on the
+  parameters (`UnramifiedDatum.flag_eq_flag`). The base field is perfect; for an imperfect one the localizations
+  used have inseparable residue fields, where (A4) is not asked.
+
 ## 2026-12-14 — Lean: Morel's datum with specializations (Definition 1.9)
 
 - `MorelSpecializationDatum.lean`: `SpecializationTheory` ((D1) to (D3), (A3)), the axiom (A4) as
