@@ -3,7 +3,7 @@
 > **Status (2026-12-14): a plan, nothing of it is built.** It refines milestones 1 and 2 of
 > `lean-placeholder-milestones.md` (the plan; read its status header first) into packages that an agent
 > with a fresh context can take one at a time. Decided by Konrad: definitions, not axioms; the sheaves on all
-> morphisms are Morel's. Not decided: the order of the milestones, and when building starts. Where this file
+> morphisms are Morel's. **Milestone 1 (§3) was built on 2026-12-14**; milestone 2 (§4) is not started. Where this file
 > says "mine", the argument is Claude's and not from a source; check it before building on it.
 
 Sources and what was read are in the plan, §5, §7, §8, §9. Milestone 2 was rewritten the same day after
@@ -130,6 +130,8 @@ $\langle u\rangle$, the product with $[u]$, residues $\partial_v^\pi$) and axiom
 (B4) is Theorem 2.27 (with Lemma 2.28), (B5) is Lemma 2.29 with Theorem 2.30 and Lemma 2.31. **(B5) uses
 the presentation lemma twice** (Lemma 2.29; the hypothesis of Lemma 2.31). Milnor K-theory then follows as
 the quotient by $\eta$ (Lemma 2.32, Example 2.33); Lemma 2.35 gives kernels and images.
+
+**Since 2026-12-14:** milestone 1 is built, and §4 proposes a route to (B5) without the lemma.
 
 So milestone 1 is everything without the lemma, milestone 2 the lemma and what needs it. Against §2 of the
 plan this moves (B4) for Milnor–Witt K-theory into milestone 1 and (B5) for both theories into milestone 2;
@@ -449,12 +451,85 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
   local ring (it needs an infinite base), so (A4) there comes from `A(T)` over `k(T)` for **every** `A`, not from
   (B5) over `k`.
 
-## 4. Milestone 2: the presentation lemma; the sheaves on all morphisms
+## 4. Milestone 2: (B5), and the sheaves on all morphisms
 
-Removes `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
+Revised 2026-12-14, after milestone 1 was built. Removes `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
+
+**What milestone 1 left.** `ResidueTheory.a4_of_B5` gives (A4) over every field from (B5) alone, and
+`KMWSm' k n`, `KMSm' k n` (`MorelSheafSmKTheory.lean`) are the sheaves on all smooth schemes over a perfect
+field as functions of `B5 k`. So one mathematical statement is open: **(B5) for Milnor–Witt and Milnor
+K-theory**. Lemma 1.43 is not needed. All statements over a field that use the four placeholders assume
+`PerfectField k` or `CharZero k`, so the perfect field costs nothing.
+
+**The new route (mine; argued on paper, not checked in Lean).** Morel proves (B5) with Gabber's lemma because
+his theories live on finitely generated fields. Ours live on all fields, so the completion can be used, and
+Weierstrass preparation replaces the presentation lemma. Let $A$ be as in (B5), $x\in A$ with $A/x$ regular.
+
+- **⊇:** a class of $\operatorname{Frac}(A/x)$ unramified at the closed point is a polynomial in $\eta$ and
+  symbols of units of $A/x$; lift the units to $A$ and multiply by $[x]$.
+- **⊆:** let $\alpha\in K^{MW}_n(\operatorname{Frac}A)$ be ramified at most at $(x)$. Its entries are
+  $a_i=u_ix^{k_i}\prod p_j^{e_{ij}}$ with $u_i\in A^\times$ and finitely many primes $p_j\ne(x)$. Map $A$ to
+  $\hat A=\kappa[[x,y]]$ (first `nonempty_coefficientExtension`, then complete) and take $t=y-x^N$ dividing
+  no $p_j$. Over $R=\kappa[[t]]$, Weierstrass preparation in $x$ writes each factor of $p_j$ as a unit times
+  a distinguished polynomial $W_l$. Put $W=x\prod W_l$ and $B=R[x]_{(t,x)}$. Then $B/W\cong\hat A/W$, so
+  $a_i=b_iw_i$ with $b_i$ made of units of $B$, $x$ and the $W_l$, and $w_i\in\hat A^\times$,
+  $w_i\equiv1\bmod W$. Let $\beta$ be $\alpha$ with every $a_i$ replaced by $b_i$. At $x$ and at each $W_l$
+  the residues of $\alpha$ and $\beta$ in $\operatorname{Frac}\hat A$ agree; at $W_l$ they vanish (the prime
+  lies over some $p_j$, not over the maximal ideal, and unramified classes stay unramified in an extension of
+  discrete valuations of any index); $\beta$ has no other residue, none at $t$ either. So $\beta$ is ramified
+  only at the point $T=x$ of the generic fibre of $\mathbb{A}^1_R$, and `affineLine_H2Equiv` with (B4)(ii)
+  says that $\partial_x\beta\in K(\kappa((t)))$ is unramified at $t$. Hence so is $\partial_x\alpha$, and it
+  is unramified at the closed point of $A/x$.
+
+No infinite, separable or perfect residue field and no presentation lemma is used beyond what
+`nonempty_coefficientExtension` asks (residue field separably generated, which `B5 k` has).
+
+**Review.** One agent was asked to break the argument. It did not confirm it: it objected that $\beta$ might
+have residues at other primes of $B$ (it cannot: the entries are units there) and that the comparison along
+$\operatorname{Frac}A\to\operatorname{Frac}\hat A$ is not set up (the sentence on $W_l$ above answers this
+on paper). It elaborated nothing in Lean. **So package 2.A is the test**; if it fails, the packages under
+"Fallback" below are the route.
+
+Order: 2.A, then 2.B, then 2.C.
+
+### 2.A (B5) from its ring data (M): the test of the route
+
+- **Statement:** (⊆) and (⊇) for `milnorWittResidueTheory`, with the ring facts as explicit hypotheses: a
+  field $L$ (later $\operatorname{Frac}\hat A$), an injective local map $\phi:A\to S$ into a regular local ring
+  $S$ with fraction field $L$ such that $S/\phi(x)$ is a discrete valuation ring $\kappa[[t]]$ with the same
+  residue field as $A/x$ and ramification index 1, the map $R[T]_{(t,T)}\to S$ with $R=\kappa[[t]]$, and the
+  surjectivity of $B\to S/W$ for the products $W$ above. Also for `milnorResidueTheory` (by `toMilnor`).
+- **Uses:** `affineLine_H2Equiv`, `ResidueTheory.B4`, `residue_map`, purity of a discrete valuation ring
+  (find it in `MilnorWittResidue.lean`).
+- **If a step fails,** report the goal; do not add a hypothesis that 2.B cannot prove for $\hat A$.
+
+### 2.B The completion and Weierstrass preparation (M)
+
+- **Statement:** for $A$, $x$ as in (B5), the data of 2.A exist; hence `B5 k` for both theories, every field $k$.
+- **Needs:** $\hat C\cong\kappa[[x,y]]$ for the coefficient extension $C$ (mathlib's adic completion; whether a
+  Cohen structure theorem in this case is there has not been checked); Weierstrass preparation
+  (mathlib, `RingTheory/PowerSeries/WeierstrassPreparation`); the choice of $t$ among the pairwise
+  non-associated $y-x^N$.
+
+### 2.C The definitions, and the statements (M)
+
+- `KMWSm`, `KMSm` for `[Field k] [PerfectField k]` := `KMWSmOfA4`, `KMSmOfA4` with `a4_of_B5`;
+  `GWSm := KMWSm 0`, `WittSheafSm := KMWSm (-1)` (decided 2026-12-11).
+- Change `scripts/sync_lean_stubs.py` accordingly and remove the four axioms from `Core.lean`.
+- **Waits for Konrad:** two statements are over $\mathbb{Z}_{(r)}$ (`motivic_stable_pi_0_0_spec_z_p`,
+  `rondigs_z_p_witt_line`), and the construction is over a field. The plan's proposal is the unramified sheaf
+  on flat morphisms over a Dedekind base; present the rendering before changing the generator.
+- **Done when** the four axioms are gone, the audit shows the statements that rested only on them free of
+  placeholders, `STATUS.md` numbers are regenerated and `CHANGELOG.md` has the entry.
+
+## Fallback for (B5): Gabber's presentation lemma (only if 2.A or 2.B fails)
+
+These are the packages of the first version of milestone 2. Since (A4) now needs only (B5): from 2.5 only
+(B5) is wanted, not Lemma 1.43; 2.6 is needed only over a finite base field, and there for every local ring;
+2.7 is replaced by 2.C.
 
 Order: 2.1, 2.2 and 2.3 are independent of everything; 2.4 needs 2.1 to 2.3.
-2.5 needs 2.4 and 1.7, 1.8. 2.6 needs 1.12's statement. 2.7 needs all.
+2.5 needs 2.4 and 1.7, 1.8. 2.6 needs 1.12's statement.
 
 ### 2.1 Finiteness for all linear projections outside a closed set (S to M)
 
@@ -592,21 +667,6 @@ Theorem 2.27). Morel's argument is four lines; what follows is our reading of wh
 - **Not covered:** nothing here uses Hogadi–Kulkarni's theorem. If this package fails, that theorem becomes
   a package of its own; report to Konrad before starting it.
 
-### 2.7 The definitions, and the statements (M)
-
-- `KMWSm k n := (milnorWittDatum k n).sheafSm` for a field `k`, `KMSm` likewise, `GWSm := KMWSm 0`,
-  `WittSheafSm := KMWSm (-1)` (the pattern decided on 2026-12-11), with
-  `restrictFlat (KMWSm k n) ≅ KMW k n` and the same for the other three.
-- **The axioms have `[CommRing k]`**, because two statements are over `IntLocalization r`
-  ($\mathbb{Z}_{(r)}$): `motivic_stable_pi_0_0_spec_z_p` and `rondigs_z_p_witt_line`, both about sections
-  over the base only. Morel's construction is over a field. Plan §2, milestone 2, step 4: these two are
-  rendered with the unramified sheaf on flat morphisms over a Dedekind base. That needs
-  `UnramifiedTheory.sheaf` over a Dedekind base and a change of the generator
-  (`scripts/sync_lean_stubs.py`); **the choice of what the atlas statement means over $\mathbb{Z}_{(r)}$ is
-  Konrad's**, so present the rendering before changing the generator.
-- **Done when** the four axioms are gone from `Core.lean`, the audit shows the 11 statements free of them,
-  `STATUS.md` numbers are regenerated, and `CHANGELOG.md` has the entry.
-
 ## 5. What is not known yet, and what was checked
 
 Checked on 2026-12-14 by reading, with four reader agents whose main claims I compared with the pages I had
@@ -630,8 +690,11 @@ Not known:
 - **(G) and its consequences** are an argument of this file, reviewed but not checked in Lean.
 - **Lemma 1.12** (1.11) was read for its statement and structure only; the gluing for schemes that are not
   separated is ours.
+- **The new route to (B5)** (§4) is an argument of this file, not checked in Lean, and its one review did not
+  confirm it.
+- **(A3)(i) at ramification index above 1** is proved for the two K-theories, not for an arbitrary theory.
 - **`GWtilde`** (1.3): built 2026-12-14; see the correction there.
-- **The two statements over $\mathbb{Z}_{(r)}$** (2.7) wait for Konrad's decision on their meaning.
+- **The two statements over $\mathbb{Z}_{(r)}$** (2.C) wait for Konrad's decision on their meaning.
 
 For the atlas, not for Lean (to check on the page images, then enter as Dissent errata or in the checks):
 
@@ -640,5 +703,10 @@ For the atlas, not for Lean (to check on the page images, then enter as Dissent 
   two index slips reported by a reader agent.
 - Morel ms pp. 74 to 80: slips of indices, "in $F[T]$" for $\mathcal{O}_v[T]$, the restatement of
   Theorem 2.27 (ii) without the unit, $P$ "monic" where irreducible is meant (reported by a reader agent).
+- Morel ms, found while building milestone 1 (all to check on the page images again before entering):
+  (B2) as printed (p. 47) lacks the factor $-\langle-1\rangle$ of Proposition 2.17 (2); p. 54, the proof of
+  Lemma 1.43 quotes (B4)(ii), which does not cover a smooth $y_0$ ramified over $R$; (B5) (p. 55) takes the
+  uniformizer in $\mathcal{O}_{X,y_0}$, and for a unit of it that is not a unit at $z$ the statement looks
+  false for Milnor–Witt K-theory (read on paper); p. 59, Lemma 1.47, $y_1$ corresponds to $\pi_1$, not $\pi_0$.
 - Ormsby–Röndigs: the range with $2n$ in the introduction against $n$ in Corollary 4.9; `CharZero` in our
   entry against characteristic not 2 in the source (reported by a reader agent).

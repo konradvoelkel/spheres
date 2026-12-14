@@ -161,7 +161,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 
   Resting (Konrad, 2026-12-11; not to be resumed without his word): `KMSm`, the extension of `KM` to all
   morphisms. `KMSm'` (`MorelSheafSmKTheory.lean`) is that sheaf as a function of Morel's axiom (B5); what is
-  open is (B5) (Gabber's presentation lemma; packages 2.1 to 2.5), (A4) over a finite field (package 2.6), and putting the definition in the place of the placeholder (package 2.7).
+  open is (B5) and putting the definition in the place of the placeholder (research plan §4: a route through the
+  completion without Gabber's lemma, not checked in Lean; packages 2.A to 2.C; the two statements over
+  Z_(r) need Konrad's decision on their meaning).
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
