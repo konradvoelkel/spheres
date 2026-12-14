@@ -153,7 +153,9 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   (`MilnorSpecialization.lean`, 2026-12-11): the specialization of a section at a point of codimension one,
   equal to the evaluation on symbols and compatible with flat morphisms. That the specializations along a
   closed immersion of codimension one form a section (Morel's axiom (A4)) is not proved, so the restriction
-  along closed immersions and the sheaf on all morphisms do not exist.
+  along closed immersions and the sheaf on all morphisms do not exist for Milnor K-theory. The construction of
+  both from a datum that has (A4) is done for a perfect base field (Morel's Lemma 1.12, `MorelSheafSm.lean`,
+  2026-12-14).
   A sheaf on all smooth schemes that should be the same exists (`MilnorPointwise.lean`, 2026-12-11):
   `KMPointwise k n`, the sheafified $U\mapsto K^M_n(\Gamma(U))$ modulo the classes that vanish in the residue
   field of every point, with the epimorphism from the sheaf of symbols and the map to the unramified groups.

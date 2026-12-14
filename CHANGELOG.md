@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's unramified sheaf on all morphisms (Lemma 1.12)
+
+- `UnramifiedDatum.sheafSm` is the abelian Nisnevich sheaf on all smooth schemes over a perfect field of a datum with
+  (A4), and `restrictFlatSheafSmIso` identifies its restriction to the flat morphisms with `UnramifiedTheory.sheaf`
+  (`MorelRestriction.lean`, `MorelPullback.lean`, `MorelSheafSm.lean`). No datum for Milnor or Milnor–Witt K-theory
+  exists yet (it needs (A4)), so `KMSm` and `KMWSm` stay placeholders. The uniqueness in Lemma 1.12 is not formalized.
+
 ## 2026-12-14 — Lean: Morel's axiom (B4) for Milnor–Witt and Milnor K-theory (Theorem 2.27)
 
 - `MorelB4.lean` states (B4) as `ResidueTheory.B4`; `MilnorWittB4.lean` proves `milnorWittResidueTheory.B4` and

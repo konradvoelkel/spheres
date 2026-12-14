@@ -51,6 +51,7 @@ import AtlasOfSpheres.MorelDivisor
 import AtlasOfSpheres.MorelFlag
 import AtlasOfSpheres.MorelRestriction
 import AtlasOfSpheres.MorelPullback
+import AtlasOfSpheres.MorelSheafSm
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration

@@ -162,8 +162,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   Resting (Konrad, 2026-12-11; not to be resumed without his word): `KMSm`, the extension of `KM` to all
   morphisms. In this order when taken up: Gabber's presentation lemma as a stated hypothesis (not proved);
   Morel's axiom (A4) for Milnor K-theory (his route: Milnor's exact sequence for $F(T)$, (B4), (B5), Gabber);
-  the restriction along closed immersions (Lemmas 1.12, 1.13); Morel's axioms as a generic structure (his
-  Theorem 1.11) and `KMSm` by it, with its restriction to flat morphisms (`AbSheaf.restrictFlat`) equal to `KM`.
+  an `UnramifiedDatum` for Milnor K-theory and `KMSm` as its `sheafSm` (`MorelSheafSm.lean`), with
+  its restriction to flat morphisms (`AbSheaf.restrictFlat`) equal to `KM`.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
