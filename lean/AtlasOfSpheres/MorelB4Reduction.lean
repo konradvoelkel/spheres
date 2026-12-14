@@ -377,7 +377,8 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
       rw [← AddMonoidHom.coe_comp, ← T.map_comp, hjκ]
       exact hHA.injective _ _
     · change T.residue Q'.valuation Q'.unit Q'.ord_unit h₂ (T.map ι₂ m
-          (T.residue u₂ hu₂.uniformizer hu₂.ord_uniformizer h₁ (T.map (ratFuncMap RatFunc.C) n x))) =
+          (T.residue u₂ hu₂.uniformizer hu₂.ord_uniformizer h₁
+            (T.map (ratFuncMap RatFunc.C) n x))) =
         T.map κQ k (T.residue Q.valuation Q.unit Q.ord_unit h₂ (T.map ι m
           (T.residue u hu.uniformizer hu.ord_uniformizer h₁ x)))
       rw [hBu, T.map_map, hκu, ← T.map_map, hBQ]
