@@ -45,6 +45,8 @@ import AtlasOfSpheres.MorelDatum
 import AtlasOfSpheres.MorelDatumInstances
 import AtlasOfSpheres.MorelExactSequence
 import AtlasOfSpheres.MorelLocalComplex
+import AtlasOfSpheres.MorelSpecializationDatum
+import AtlasOfSpheres.MorelSpecializationSections
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration

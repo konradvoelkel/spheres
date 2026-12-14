@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's datum with specializations (Definition 1.9)
+
+- `MorelSpecializationDatum.lean`: `SpecializationTheory` ((D1) to (D3), (A3)), the axiom (A4) as
+  `SpecializationTheory.A4At` and `A4 k`, and `UnramifiedDatum k`, which carries `A4 k`. (D3) for a theory with
+  residues; its (A3) is stated (`SpecializationCommutes`, `SpecializationOfConstants`), not proved. (A4) is asked
+  only of rings essentially smooth over `k` with residue field separable over `k`.
+- `MorelSpecializationSections.lean`: unramified sections have values at the points of codimension one, for any
+  such theory.
+
 ## 2026-12-14 — Lean: Morel's complex of a local ring of dimension two
 
 - `MorelLocalComplex.lean`: the points of codimension one of a domain with their valuations, $M(A)$, $H^1_y$,
