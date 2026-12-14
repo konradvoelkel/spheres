@@ -373,13 +373,17 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
 - **State it for every closed point** of the special fibre $\mathbb{A}^1_{\kappa(v)}$, also with residue
   field inseparable over $\kappa(v)$: package 2.4 produces such points when $z$ is not closed.
 - **Read first:** ms pp. 49 to 55.
-- **Found 2026-12-14 (package 1.6b): Morel's argument does not cover every $y_0$.** His proof of Lemma 1.43
-  (p. 54) quotes (B4)(ii), which needs $\pi$ to stay a uniformizer of $(\mathcal{O}_v[T]/P)_Q$. A smooth $y_0$
-  may be ramified over $U$ ($P=T^2-\pi$, $Q=T$): then $Q^2\mid\overline P$. An argument of ours, on paper only:
-  $\tilde Q$ a monic lift of $Q$, $x=[P]e$ with $e$ unramified for $v[T]$ and only residue at $\tilde Q$, and (B4)(ii)
-  at $\tilde Q$. It needs that specialization $M(\mathcal{O}')\to M(\kappa(Q))$ is onto for
-  $\mathcal{O}'=(\mathcal{O}_v[T]/\tilde Q)_Q$: true for Milnor–Witt and Milnor K-theory, not one of the axioms used
-  here. Decide before building `Lemma143` for a general theory.
+- **Decided 2026-12-14: only $y_0$ unramified over $R$.** Morel's proof of Lemma 1.43 (p. 54) quotes (B4)(ii),
+  which needs $\pi$ to stay a uniformizer of $(\mathcal{O}_v[T]/P)_Q$. A smooth $y_0$ may be ramified over $R$
+  ($P=T^2-\pi$, $Q=T$): then $Q^2\mid\overline P$. So the surjectivity of (1.7) for $A=(R[T])_{\mathfrak q}$ is
+  proved for every smooth height-one $y_0$ at whose divisor $A/\mathfrak{p}_0$ the uniformizer of $R$ generates
+  the maximal ideal (and for the special fibre itself). No axiom is added to `ResidueTheory`, and `Lemma143At`,
+  `Lemma143` are unchanged; package 2.4 chooses its projection so that the condition holds.
+- **Built 2026-12-14** (`MorelAffineLine.lean`, `MorelAffineLocal.lean`, `MorelSpecializationAxiom.lean`):
+  `ResidueTheory.affineLine_surjective_residueSumAway`, `affineLine_H2Equiv` (Corollary 1.40),
+  `exists_forall_residue_eq_of_meets` (Lemma 1.39). Lemma 1.38: (A3)(ii) for every theory with (HA); (A3)(i)
+  for every theory at ramification index 1, and at every index for Milnor–Witt and Milnor K-theory. For a
+  general theory and index $>1$ it is not derived from the axioms (the manuscript's proof does not treat it).
 
 ### 1.9 The datum with specializations: (D3), (A3), (A4) (S)
 
@@ -471,6 +475,9 @@ integral of dimension $d$; $s\in X$ a closed point with $\kappa(s)/k_0$ separabl
   coefficients in $\kappa(s)$, not in $k_0$; one of them is not identically zero because the coordinate
   differentials span. Its product with $a$ is a non-zero polynomial over $\kappa(s)\supseteq k_0$, and a
   non-zero polynomial over an extension of an infinite field has a non-zero with coordinates in that field.
+  Also asked (decision in 1.8): for a given smooth divisor $Y_0\subset X$ through $s$, the differentials of
+  $\psi_C$ stay independent in $\Omega_{Y_0/k_0}\otimes\kappa(s)$, so that $\psi_C|_{Y_0}$ is étale at $s$: one
+  more minor that is not identically zero.
 - **Part (ii), the choice of $\upsilon$** (any $k_0$). For every such $C$ and every finite set $E$ of
   closed points of $X$ not containing $s$ there is $\upsilon\in\mathcal{O}(X)$ such that
   $\varphi=(\psi_C,\upsilon)\colon X\to\mathbb{A}^d_{k_0}$ is étale at $s$,
@@ -522,6 +529,9 @@ integral of dimension $d$; $s\in X$ a closed point with $\kappa(s)/k_0$ separabl
 - **From $s$ to $z$:** $z$ is a generization of $s$, so it lies in $\varphi^{-1}(W)$ and in the étale
   locus. Then $B=\mathcal{O}_{\mathbb{A}^d,\varphi(z)}=R[T]_{\mathfrak q}$ with
   $R=\mathcal{O}_{\mathbb{A}^{d-1},\psi(z)}$, $B\to A/I$ is onto, and $\kappa(\varphi(z))=\kappa(z)$.
+- **The divisor $y_0$ of Lemma 1.43** (decision in 1.8): include it in $I$, choose $s$ where $\overline{y_0}$ is
+  smooth and $C$ by 2.2 (i) also for $\overline{y_0}$; then $R\to A/\mathfrak{p}_0$ is essentially étale, so the
+  uniformizer of $R$ generates the maximal ideal of $B/(\mathfrak{p}_0\cap B)\cong A/\mathfrak{p}_0$.
 - **The dimension of $R$:** $\dim A=\dim B$ (essentially étale, local) and
   $\dim B=\dim R+\dim B/\mathfrak{m}_RB$ (flat, local); $B/\mathfrak{m}_RB$ is a localization of
   $\kappa(R)[T]$ at a maximal ideal, because $\kappa(z)$ is finite over $\kappa(R)$ ($z\in Z$, and $Z$ is

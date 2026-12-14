@@ -67,7 +67,8 @@ theorem unramifiedSpecialization_map_of_ord_eq {F E : Type u} [Field F] [Field E
   have h := T.residue_map_algebraMap v w t ht s hs (rfl : n + 1 = n + 1)
     (T.bracket (rfl : n + 1 = n + 1) t α.1)
   rw [T.map_bracket, ← hsdef, Valuation.unitPartResidue_self,
-    show w.ord (algebraMap F E (t : F)) = 1 from hs, Int.toNat_one, Finset.sum_range_one, pow_zero, T.act_one, T.act_one] at h
+    show w.ord (algebraMap F E (t : F)) = 1 from hs, Int.toNat_one, Finset.sum_range_one, pow_zero,
+    T.act_one, T.act_one] at h
   exact h
 
 /-- **Morel's Lemma 1.38, (A3) (ii)**: for a field `E` inside the valuation ring, `s_v` on the
@@ -82,7 +83,8 @@ theorem specializationOfConstants_of_HA (hHA : T.HA) (n : ℤ) : T.Specializatio
   have hfC : f.comp RatFunc.C = φ := ratFuncEval_comp_C _ _ _ _ _
   obtain ⟨κf, hκ, hB⟩ := T.residue_map f (tAdic E) v (tUnit E) (ord_tAdic_X E) t ht 1 one_pos
     (fun r ↦ ord_ratFuncEval _ _ _ _ _ r) (rfl : n + 1 = n + 1)
-  have hft : Units.map (f : RatFunc E →* F) (tUnit E) = t := Units.ext (ratFuncEval_X v φ hφ ht one_pos)
+  have hft : Units.map (f : RatFunc E →* F) (tUnit E) = t :=
+    Units.ext (ratFuncEval_X v φ hφ ht one_pos)
   have h := hB (T.bracket (rfl : n + 1 = n + 1) (tUnit E) (T.map RatFunc.C n x))
   rw [T.map_bracket, hft, T.map_map, hfC, Finset.sum_range_one, pow_zero, T.act_one,
     Valuation.unitPartResidue_self, T.act_one, hHA.residue_bracket_X, T.map_map] at h
@@ -164,7 +166,8 @@ theorem milnorResidueTheory_specializationCommutes (n : ℤ) :
     have hcw : c ∈ milnorUnramified w m := (milnorResidueTheory_mem_unramified_iff w c).1 hα
     refine Subtype.ext ?_
     refine (coe_milnorResidueTheory_specialization w s hs c hcw).trans ?_
-    refine (milnorSpecialization_map_algebraMap_of_mem_milnorUnramified v t ht m w s hs hbv).trans ?_
+    refine (milnorSpecialization_map_algebraMap_of_mem_milnorUnramified v t ht m w s hs
+      hbv).trans ?_
     exact congrArg (MilnorK.map _) (coe_milnorResidueTheory_specialization v t ht b hbv).symm
 
 /-- **The data (D1) to (D3) with (A3) of Milnor K-theory** in degree `n`. -/

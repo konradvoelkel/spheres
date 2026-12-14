@@ -47,6 +47,7 @@ import AtlasOfSpheres.MorelExactSequence
 import AtlasOfSpheres.MorelLocalComplex
 import AtlasOfSpheres.MorelSpecializationDatum
 import AtlasOfSpheres.MorelSpecializationSections
+import AtlasOfSpheres.MorelSpecializationAxiom
 import AtlasOfSpheres.MorelDivisor
 import AtlasOfSpheres.MorelFlag
 import AtlasOfSpheres.MorelEtaleCoordinates
@@ -60,6 +61,8 @@ import AtlasOfSpheres.MilnorWittExactSequence
 import AtlasOfSpheres.MorelB4
 import AtlasOfSpheres.MorelB4Generation
 import AtlasOfSpheres.MorelB4Reduction
+import AtlasOfSpheres.MorelAffineLine
+import AtlasOfSpheres.MorelAffineLocal
 import AtlasOfSpheres.MilnorWittB4
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde

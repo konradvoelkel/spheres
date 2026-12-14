@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's Lemmas 1.38 to 1.40, and 1.43 for the local ring of the affine line
+
+- `MorelAffineLine.lean`, `MorelAffineLocal.lean`, for every theory with residues satisfying (HA) and (B4): the
+  diagram (1.3), Lemma 1.39, Corollary 1.40 (`affineLine_H2Equiv`) and the surjectivity of Lemma 1.43 for
+  `O[T]_q`, `O` a discrete valuation ring. **Narrower than the manuscript:** the divisor `y₀` must be unramified
+  over `O` (its proof needs this). `MorelSpecializationAxiom.lean`: axiom (A3) (Lemma 1.38) for Milnor–Witt and
+  Milnor K-theory; for a general theory (A3)(i) only at ramification index one.
+
 ## 2026-12-14 — Lean: étale coordinates at a regular point with separable residue field
 
 - `MorelEtaleCoordinates.lean` (the commutative algebra behind Morel's Lemma 1.47; the argument is ours): a local ring
