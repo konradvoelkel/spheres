@@ -1239,6 +1239,17 @@ references:
       Answer to the follow-up question on Asok–Bachmann–Hopkins, Theorem 7.2.2(3) at $d=2,3$. Unpublished; recorded as for `FaselPersonalCommunication2026`, with the sentences of the e-mail as
       locators. He states the decomposition of $\pi_3((\mathbb{P}^1)^{\wedge2})$ without proof and does not know whether
       it is in the literature.
+  - id: AsokPersonalCommunication2026
+    type: misc
+    authors: [Aravind Asok]
+    title: Personal communication to Jean Fasel and Konrad Völkel (e-mail of 11 December 2026)
+    year: 2026
+    venue: personal communication
+    note: >-
+      Answer to the follow-up question on Asok–Bachmann–Hopkins, Theorem 7.2.2(3). Unpublished; recorded as for
+      `FaselPersonalCommunication2026`, with the numbered points of the e-mail as locators. Point 1 gives the argument for
+      the splitting of $\pi_3((\mathbb{P}^1)^{\wedge2})$ stated in `FaselPersonalCommunication2026b`, as a classical fact
+      from the geometry of Hopf maps.
   - id: AsokFasel2021ICM
     type: preprint
     authors: [Aravind Asok, Jean Fasel]
@@ -6624,31 +6635,44 @@ families:
     statement: >-
       There is a decomposition $\pi_3((\mathbb{P}^1)^{\wedge2})\cong\KMW_4\oplus\pi_2(\mathbb{A}^2\smallsetminus0)$, that
       is $\pi_{3,0}(S^{4,2})\cong\KMW_4\oplus\pi_{2,0}(S^{3,2})$, by personal communication, Jean Fasel (2026-12-11), who
-      writes that "one can show" it and does not know whether it is in the literature; no proof is given, so it is
-      entered as announced. The e-mail names no base; the atlas reads it over a perfect field, where these sheaves are
+      writes that "one can show" it and does not know whether it is in the literature. Aravind Asok (personal
+      communication, 2026-12-11) gives the argument, below, and calls it classical and well known; no written source is
+      cited, so it stays announced. Neither e-mail names a base; the atlas reads it over a perfect field, where these sheaves are
       defined. For $r>0$ the cells are its $r$-fold contractions, $\pi_{3+r,r}(S^{4,2})\cong\KMW_{4-r}\oplus\pi_{2+r,r}(S^{3,2})$.
       The statement says the first stem of $(\mathbb{P}^1)^{\wedge2}$ is not of the form
       $\KM_{d+2}/24\mathbin{.}\GWsh^{d}_{d+1}$ that Theorem 7.2.2(3) of Asok–Bachmann–Hopkins gives one suspension higher
       (Dissent: `abh_2023_thm_7_2_2_part_3_small_d`), and it bears on the kernel of `abh_s2_first_stem_even` at $d=2$
       (Dissent: `abh_2023_thm_7_2_2_part_2_even_d`).
     sketch: >-
-      Not given in the e-mail. The summands are those of the simplicial EHP sequence for
-      $\mathbb{A}^2\smallsetminus0=S^{3,2}$, whose James–Hopf term $\pi_3(\Sigma(S^{3,2})^{\wedge2})=\pi_{3,0}(S^{7,4})$ is
-      $\KMW_4$; the decomposition says that sequence splits there (the atlas's reading, not Fasel's words).
+      Asok's argument: in the fiber sequence
+      $\mathbb{A}^2\smallsetminus0\to\mathbb{A}^4\smallsetminus0\to(\mathbb{P}^1)^{\wedge2}$ the first map is
+      null-homotopic by the connectivity of its target, and this gives the splitting. Spelled out (the atlas's words, not
+      his): with the fiber inclusion null, $\Omega(\mathbb{P}^1)^{\wedge2}\simeq\Omega(\mathbb{A}^4\smallsetminus0)\times(\mathbb{A}^2\smallsetminus0)$,
+      so the long exact sequence breaks into split short exact sequences
+      $0\to\pi_n(\mathbb{A}^4\smallsetminus0)\to\pi_n((\mathbb{P}^1)^{\wedge2})\to\pi_{n-1}(\mathbb{A}^2\smallsetminus0)\to0$,
+      and at $n=3$ Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$ gives the two summands. It is the motivic form of
+      the splitting of $S^4$ by the quaternionic Hopf fibration $S^3\to S^7\to S^4$ (`hopf_fibration_splittings`). The
+      summands are also those of the simplicial EHP sequence for $S^{3,2}$, whose James–Hopf term
+      $\pi_{3,0}(S^{7,4})$ is $\KMW_4$ (the atlas's reading).
     techniques:
+      - {id: hopf_fiber_sequences, role: primary}
       - {id: motivic_ehp, role: contributory}
       - {id: milnor_witt_k_theory, role: contributory}
       - {id: contractions, role: contributory}
     citations:
       - {ref: FaselPersonalCommunication2026b, locator: second and third sentences, note: '"π_3((P^1)^2) = K_4^MW ⊕ π_2(A^2−0)", "one can show", not known to him in the literature'}
+      - {ref: AsokPersonalCommunication2026, locator: point 1, note: 'in A^2∖0 → A^4∖0 → (P^1)^2 the first map is null-homotopic by connectivity of the target, which gives the splitting; "a classical fact from the geometry of Hopf maps"'}
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-11'
+      date: '2026-12-14'
       note: >-
         Fasel's e-mail of 2026-12-11 read that day; the decomposition at $r=0$ is his statement as written, without proof.
         The contractions for $r>0$ ($\pi_{a+b,b}=(\pi_{a,0})_{-b}$, contraction commutes with direct sums,
-        $(\KMW_n)_{-1}=\KMW_{n-1}$) and the base are the atlas's; so is the EHP reading in the sketch.
+        $(\KMW_n)_{-1}=\KMW_{n-1}$) and the base are the atlas's; so is the EHP reading in the sketch. Asok's e-mail of
+        2026-12-11 read on 2026-12-14: the fiber sequence, the null-homotopy and the splitting are his statement as
+        written; the loop-space decomposition, the short exact sequences and $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$
+        in the sketch are the atlas's.
     added: '2026-12-11'
   - id: abh_p1_smash_stable
     atlas: motivic_unstable

@@ -4418,3 +4418,15 @@ Konrad's library copy.
   $\mathbb{Z}\oplus\mathbb{Z}/2$. Scharlau's book was not read. The Springer edition was not compared (its chapters
   are numbered one higher: the library's copy of its Chapter 2 is the manuscript's Chapter 1, and it does not contain
   this passage)
+
+## Log, 2026-12-14 (Claude, Asok's argument for the splitting of the first stem of $(\mathbb{P}^1)^{\wedge2}$)
+
+Konrad, 2026-12-14: Asok's argument goes into `fasel_first_stem_p1_wedge_2`. Recorded as a personal communication
+(`AsokPersonalCommunication2026`), like Fasel's; only point 1 of the e-mail is used.
+
+- 2026-12-14 | AsokPersonalCommunication2026, e-mail of 2026-12-11 to Jean Fasel, copy to Konrad Völkel | point 1 | in
+  the fiber sequence $\mathbb{A}^2\smallsetminus0\to\mathbb{A}^4\smallsetminus0\to(\mathbb{P}^1)^{\wedge2}$ the first
+  map is null-homotopic by connectivity of the target, "which gives the required splitting"; called a classical fact
+  from the geometry of Hopf maps and well known, no written source named | family `fasel_first_stem_p1_wedge_2`
+  (sketch, citation, verification note; stays `announced`: no written proof). The loop-space decomposition, the split
+  short exact sequences and Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$ are the atlas's, not his words
