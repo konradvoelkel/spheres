@@ -356,6 +356,12 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
   height-one primes are principal.
 - **State as `Prop`s** on a `ResidueTheory`: `Lemma143 M` (the map (1.7) is onto for every such $A$,
   $y_0$) and `B5 M` (Morel's (B5): the kernel of (1.7) is $M_{*-1}(\mathcal{O}_{y_0,z})$).
+- **Built 2026-12-14** (`MorelLocalComplex.lean`), with two corrections. In (B5) the uniformizer $\pi$ has to
+  be a generator of the prime of $y_0$ **in $A$**: the printed "in $\mathcal{O}_{X,y_0}$" (p. 55) allows
+  $\pi'=u\pi$, which multiplies the residue by $\langle\bar u\rangle$ with $\bar u$ possibly not a unit of
+  $\mathcal{O}_{y_0,z}$. And `ResidueTheory.Lemma143 k`, `ResidueTheory.B5 k` ask only for the $A$ whose residue
+  field is separable over $k$ (all, for perfect $k$): (G) gives no more, and 1.12 and 2.6 need no more.
+  `Lemma143At`, `B5At` are the statements for one ring, without that condition.
 
 ### 1.8 Lemmas 1.38 to 1.40, and 1.43 for $(\mathbb{A}^1_U)_z$ (M)
 

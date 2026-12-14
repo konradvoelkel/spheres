@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's complex of a local ring of dimension two
+
+- `MorelLocalComplex.lean`: the points of codimension one of a domain with their valuations, $M(A)$, $H^1_y$,
+  $H^2_z$, the exact sequence (1.5) and the map (1.7). The surjectivity of Lemma 1.43 and the axiom (B5) are
+  stated as `ResidueTheory.Lemma143` and `ResidueTheory.B5`, not proved. Two readings of ours: (B5) takes for
+  $\pi$ a generator of the prime of $y_0$ in $A$ (not any uniformizer of $\mathcal{O}_{X,y_0}$), and both are
+  asked only of rings whose residue field is separable over $k$.
+
+## 2026-12-14 — Lean: (HA) for Milnor–Witt K-theory (Morel's Theorem 2.24)
+
+- $0\to K^{MW}_n(F)\to K^{MW}_n(F(T))\to\bigoplus_PK^{MW}_{n-1}(F[T]/P)\to0$ is exact and
+  $\partial_{(T)}([T]\alpha)=\alpha$, for every field and every integer $n$: `milnorWittResidueTheory.HA`
+  (`MilnorWittFiltration.lean`, `MilnorWittExactSequence.lean`). Axiom (B4) (Theorem 2.27) is still open.
+
 ## 2026-12-14 — Lean: Milnor's exact sequence for $F(T)$; (HA) for Milnor K-theory
 
 - $0\to K^M_n(F)\to K^M_n(F(T))\to\bigoplus_PK^M_{n-1}(F[T]/P)\to0$ is exact, for TauCeti's `MilnorK`
