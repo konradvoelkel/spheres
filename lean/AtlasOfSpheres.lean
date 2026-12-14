@@ -68,6 +68,7 @@ import AtlasOfSpheres.MorelAffineLocal
 import AtlasOfSpheres.MorelCompletionB5
 import AtlasOfSpheres.MorelSymbols
 import AtlasOfSpheres.MorelSymbolTheories
+import AtlasOfSpheres.MorelTransversalModel
 import AtlasOfSpheres.MilnorWittB4
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde
