@@ -14963,23 +14963,25 @@ entries:
       plain: Z + G_m
     statement: >-
       For $k$ algebraically closed, $[\mathbb{P}^1,\mathbb{P}^1]_{\mathbb{A}^1,*}\cong\mathbb{Z}\times k^\times$, by degree and
-      resultant: the monoid of pointed naive homotopy classes of rational functions is $\mathbb{N}\times k^\times$
-      (degree, resultant), and the map to $\mathbb{A}^1$-homotopy classes is a group completion.
+      resultant: the monoid of pointed naive homotopy classes of rational functions is one point in degree $0$ and a copy
+      of $k^\times$ (the resultant) in each degree $n\geq1$, and the map to $\mathbb{A}^1$-homotopy classes is a group
+      completion.
     sketch: >-
-      Group completion of $\mathbb{N}\times k^\times$ is $\mathbb{Z}\times k^\times$; the two cited statements are
-      combined by the atlas. It agrees with $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)=\mathbb{Z}\to0$
+      The monoid is $\{(0,1)\}\cup\mathbb{N}_{\geq1}\times k^\times\subset\mathbb{N}\times k^\times$, whose group completion is
+      $\mathbb{Z}\times k^\times$; the two cited statements are combined by the atlas. Cazanave prints the monoid as
+      $\mathbb{N}\times k^\times$, which has too many elements in degree $0$ (erratum `cazanave_2012_corollary_3_11_degree_zero`). It agrees with $0\to k^\times/\{\pm1\}\to[\mathbb{P}^1,\mathbb{P}^1]\to\mathrm{GW}(k)=\mathbb{Z}\to0$
       of `pi_2_1_of_s_2_1_sections`, since $k^\times/\{\pm1\}\cong k^\times$ when $k^\times$ is divisible.
     techniques:
       - {id: milnor_witt_k_theory, role: contributory}
     citations:
-      - {ref: Cazanave2012, locator: 'Example 3.12(1) (v2, p. 10)', note: 'the naive monoid is N × k^× via degree × resultant'}
+      - {ref: Cazanave2012, locator: 'Example 3.12(1) (v2, p. 10)', note: 'degree × resultant classifies the naive classes; printed as N × k^×, right in positive degrees'}
       - {ref: Cazanave2012, locator: 'Theorem 3.24 (v2, p. 14) = Theorem 1.2 (p. 2)', note: 'the canonical map to A¹-homotopy classes is a group completion'}
     derived_from: [{entry: pi_2_1_of_s_2_1_sections, via: specialization}]
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: 'the group completion of N × k^× is computed by the atlas from the two cited statements'
+      note: 'the group completion of the monoid is computed by the atlas from the two cited statements; degree 0 corrected on 2026-12-14'
     lean: {status: none}
     added: '2026-12-04'
   - id: pi_2_1_of_s_2_1_sections
@@ -22661,6 +22663,44 @@ errata:
         Read on the page image of p. 65 of the author's manuscript (110 dpi). The Springer edition, whose chapters are
         numbered one higher, was not compared.
     added: '2026-12-11'
+  - id: cazanave_2012_corollary_3_11_degree_zero
+    kind: error
+    title: Cazanave, the naive monoid in degree $0$ (Corollary 3.11, Example 3.12)
+    statement: >-
+      Corollary 3.11 describes the monoid of pointed naive homotopy classes of rational functions as
+      $\coprod_{n\geq0}\mathrm{MW}^s_n(k)\times_{k^\times/k^{\times2}}k^\times$. In degree $0$ this summand is the group
+      $k^{\times2}$ of squares, but there is only one pointed rational function of degree $0$. Hence Example 3.12(1),
+      $\mathbb{N}\times k^\times$ for algebraically closed $k$, has a copy of $k^\times$ too many in degree $0$. The right
+      monoid is one point in degree $0$ and the fibre product in each degree $n\geq1$. The group completion, and so
+      Theorem 1.2, is not affected.
+    sources:
+      - {ref: Cazanave2012, locator: 'Corollary 3.11 and Example 3.12(1) (v2, p. 10)', says: 'the monoid is the disjoint union over $n\geq0$ of the fibre products; $\mathbb{N}\times k^\times$ if $k$ is algebraically closed'}
+      - {ref: Cazanave2012, locator: 'Definition 2.1 and Remark 2.2 (v2, pp. 3–4)', says: 'a point of degree $n$ is a pair with $A$ monic of degree $n$, $\deg B<n$, invertible resultant'}
+      - {ref: Cazanave2012, locator: 'Proposition 3.10 (v2, p. 10)', says: 'the description by fibre products is stated for positive $n$'}
+    about:
+      - {atlas: motivic_unstable, target: {p: 2, q: 1}, source: {a: 2, b: 1}}
+    resolution:
+      state: resolved
+      text: >-
+        By the paper's own definitions: for $n=0$ one has $A=1$ and $B=0$, so there is one point, and Proposition 3.10, from
+        which the corollary is deduced, is stated for positive $n$ only. Theorem 3.7 holds in degree $0$, where both sides are
+        one point. The group completion does not change, because the element of degree $0$ with resultant $u^2$ is already a
+        difference of two elements of degree $1$ there.
+      by:
+        - {ref: Cazanave2012, locator: 'Remark 2.2 (v2, p. 4)'}
+        - {ref: Cazanave2012, locator: 'Proposition 3.10 (v2, p. 10)'}
+    atlas_choice: >-
+      `pi_2_1_of_s_2_1_alg_closed` states the monoid with one point in degree $0$. Its value $\mathbb{Z}\oplus\Gm$ is
+      unchanged.
+    verification:
+      level: citation_checked
+      by: claude-sonnet-5-5
+      date: '2026-12-14'
+      note: >-
+        Corollary 3.11, Example 3.12 and Proposition 3.10 read on the page images of arXiv 0912.2227v2 (pp. 9–10), Definition
+        2.1 and Remark 2.2 in the text layer. The journal version (Annales de l'ENS 45) was not compared.
+    added: '2026-12-14'
+
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization

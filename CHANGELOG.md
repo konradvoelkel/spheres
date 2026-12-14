@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Correction: the naive monoid in $[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field
+
+- `pi_2_1_of_s_2_1_alg_closed` said, after Cazanave's Example 3.12(1), that the monoid of pointed naive classes is
+  $\mathbb{N}\times k^\times$. In degree 0 it has one element, not $k^\times$. The value $\mathbb{Z}\oplus\mathbb{G}_m$ is
+  unchanged. Erratum `cazanave_2012_corollary_3_11_degree_zero`.
+
 ## 2026-12-14 — Lean: $\widetilde{\mathrm{GW}}(k)$ is a definition
 
 - `GWtilde k` (`GWtilde.lean`) is no longer a placeholder: the fibre product

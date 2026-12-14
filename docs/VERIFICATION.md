@@ -4430,3 +4430,15 @@ Konrad, 2026-12-14: Asok's argument goes into `fasel_first_stem_p1_wedge_2`. Rec
   from the geometry of Hopf maps and well known, no written source named | family `fasel_first_stem_p1_wedge_2`
   (sketch, citation, verification note; stays `announced`: no written proof). The loop-space decomposition, the split
   short exact sequences and Morel's $\pi_3(\mathbb{A}^4\smallsetminus0)\cong\KMW_4$ are the atlas's, not his words
+
+## Log, 2026-12-14 (Claude, Cazanave in degree 0)
+
+Konrad, 2026-12-14: correct `pi_2_1_of_s_2_1_alg_closed` and record the erratum. Read by claude-sonnet-5-5 in the cached
+arXiv 0912.2227v2 (sha256 b6e857426837ef2e).
+
+- 2026-12-14 | Cazanave v2 | Definition 2.1, Remark 2.2 (pp. 3–4, text layer); Theorem 3.7, Definition 3.9, Proposition
+  3.10, Corollary 3.11, Example 3.12 (pp. 9–10, page images) | a degree-0 pointed rational function is $1/0$, one point;
+  Proposition 3.10 is stated for positive $n$, Corollary 3.11 takes the union over $n\geq0$, whose degree-0 summand is
+  $k^{\times2}$ | erratum cazanave_2012_corollary_3_11_degree_zero; `pi_2_1_of_s_2_1_alg_closed` (statement, sketch,
+  citation note; value unchanged). The row of 2026-12-04 for Example 3.12(1) reports the source as printed
+
