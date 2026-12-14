@@ -6,8 +6,7 @@
   (`ResidueTheory.a4_of_B5`), for every field `k₀`. **Asks less than Morel:** Lemma 1.43, (B4) and infinite residue
   fields are not used; the arrangement of the argument is ours.
 - `MorelSheafSmKTheory.lean`: `KMWSm' k n`, `KMSm' k n` on all smooth schemes over a perfect field, as functions of
-  the unproved statements `Lemma143` (not used), `B5` and (A4) for finite residue fields, and `KMWSmOfA4`,
-  `KMSmOfA4` from (A4) alone; on the flat morphisms they are `KMW k n` and `KM k n`. The placeholders `KMWSm`,
+  the unproved axiom (B5) alone, and `KMWSmOfA4`, `KMSmOfA4` from (A4) alone; on the flat morphisms they are `KMW k n` and `KM k n`. The placeholders `KMWSm`,
   `KMSm` stay.
 
 ## 2026-12-14 — Lean: Morel's Lemmas 1.38 to 1.40, and 1.43 for the local ring of the affine line

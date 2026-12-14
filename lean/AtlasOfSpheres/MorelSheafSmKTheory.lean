@@ -13,19 +13,16 @@ The end of the first milestone: Morel's unramified sheaves `K^{MW}_n` and `K^M_n
 proved (*`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46 with Lemma 1.12; §2.2).
 
 * `KMWSmOfA4 k n h`, `KMSmOfA4 k n h`: from the axiom (A4) over `k` alone.
-* `KMWSm' k n h143 h5 hfin`, `KMSm' k n h143 h5 hfin`: from Lemma 1.43 (`Lemma143 k`), the axiom
-  (B5) (`B5 k`) and (A4) for the local rings with a finite residue field (`A4Finite k`).
+* `KMWSm' k n h5`, `KMSm' k n h5`: from the axiom (B5) over `k` (`B5 k`) alone, which gives (A4)
+  by `MorelTheorem146.lean`, at every residue field.
 * `restrictFlatKMWSm'Iso`, `restrictFlatKMSm'Iso` (and the `OfA4` forms): on the flat morphisms
   they are the sheaves `KMW k n` and `KM k n` that the atlas uses over a field.
 
-**What the three hypotheses are used for.** By `MorelTheorem146.lean`, (B5) alone gives (A4), at
-every residue field. So `Lemma143` is not used at all, and `hfin` is used for the rings with a
-finite residue field, although (B5) over `k` would give it too. The three arguments are kept
-because they are the statements the next steps are to prove; whoever proves (A4) over `k` uses
-`KMWSmOfA4`, and `a4_of_B5` of the two theories needs (B5) only.
-
-None of the three statements is proved or assumed here. The placeholders `KMWSm` and `KMSm` of
-`Core.lean` stay, and no link between them and these sheaves is stated.
+Neither (A4) nor (B5) is proved or assumed here. The plan had expected `KMWSm'` to need Lemma 1.43
+and (A4) for finite residue fields as well; it does not. Over a finite field `k` the planned proof
+of (B5) does not apply directly (the presentation lemma needs an infinite field), so the step over
+`k(T)` may have to go through `KMWSmOfA4`. The placeholders `KMWSm` and `KMSm` of `Core.lean` stay,
+and no link between them and these sheaves is stated.
 -/
 
 universe u
@@ -40,27 +37,6 @@ set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 
 namespace AtlasOfSpheres
-
-/-! ### (A4) for finite residue fields -/
-
-/-- **The axiom (A4) over `k` for the local rings with a finite residue field**: `A4At` for every
-regular local ring of dimension two that is essentially smooth over `k` and has a finite residue
-field, separable over `k` (Morel reaches these through Remark 1.17). -/
-def SpecializationTheory.A4Finite (S : SpecializationTheory.{u}) (k : Type u) [Field k] : Prop :=
-  ∀ (A F : Type u) [CommRing A] [IsRegularLocalRing A] [Algebra k A] [Algebra.EssFiniteType k A]
-    [Algebra.FormallySmooth k A] [Field F] [Algebra A F] [IsFractionRing A F],
-    ringKrullDim A = 2 → Algebra.FormallySmooth k (IsLocalRing.ResidueField A) →
-      Finite (IsLocalRing.ResidueField A) → S.A4At A F
-
-/-- (A4) over `k` from (B5) over `k` and (A4) for the finite residue fields. -/
-theorem ResidueTheory.a4_of_B5_of_a4Finite (T : ResidueTheory.{u}) (n : ℤ)
-    (h₁ : T.SpecializationCommutes n) (h₂ : T.SpecializationOfConstants n) {k : Type u} [Field k]
-    (h5 : T.B5 k) (hfin : (T.specializationTheory n h₁ h₂).A4Finite k) :
-    (T.specializationTheory n h₁ h₂).A4 k := by
-  intro A F _ _ _ _ _ _ _ _ hdim hsm
-  by_cases h : Finite (IsLocalRing.ResidueField A)
-  · exact hfin A F hdim hsm h
-  · exact T.a4_of_B5 n h₁ h₂ h5 A F hdim hsm
 
 /-! ### Theories with the same classes have the same sheaf -/
 
@@ -117,21 +93,15 @@ def restrictFlatKMWSmOfA4Iso (h : (milnorWittSpecializationTheory.{u} n).A4 k) :
       (milnorWittTheory n) (fun F _ ↦ AddEquiv.refl (MilnorWittK.degree F n)) (fun _ _ ↦ rfl)
       (fun v x ↦ milnorWittResidueTheory_mem_unramified_iff v x) k
 
-/-- **`K^{MW}_n` on all morphisms of smooth `k`-schemes**, as a function of Lemma 1.43, the axiom
-(B5) and (A4) for finite residue fields. Lemma 1.43 is not used (see the head of this file). -/
-def KMWSm' (_h143 : milnorWittResidueTheory.{u}.Lemma143 k)
-    (h5 : milnorWittResidueTheory.{u}.B5 k)
-    (hfin : (milnorWittSpecializationTheory.{u} n).A4Finite k) : AbSheaf k :=
-  KMWSmOfA4 k n <| milnorWittResidueTheory.a4_of_B5_of_a4Finite n
+/-- **`K^{MW}_n` on all morphisms of smooth `k`-schemes**, as a function of the axiom (B5). -/
+def KMWSm' (h5 : milnorWittResidueTheory.{u}.B5 k) : AbSheaf k :=
+  KMWSmOfA4 k n <| milnorWittResidueTheory.a4_of_B5 n
     (milnorWittResidueTheory_specializationCommutes n)
-    (milnorWittResidueTheory.specializationOfConstants_of_HA milnorWittResidueTheory.HA n)
-    h5 hfin
+    (milnorWittResidueTheory.specializationOfConstants_of_HA milnorWittResidueTheory.HA n) h5
 
 /-- **On the flat morphisms `KMWSm'` is the sheaf `KMW k n`** the atlas uses over a field. -/
-def restrictFlatKMWSm'Iso (h143 : milnorWittResidueTheory.{u}.Lemma143 k)
-    (h5 : milnorWittResidueTheory.{u}.B5 k)
-    (hfin : (milnorWittSpecializationTheory.{u} n).A4Finite k) :
-    (AbSheaf.restrictFlat k).obj (KMWSm' k n h143 h5 hfin) ≅ KMW k n :=
+def restrictFlatKMWSm'Iso (h5 : milnorWittResidueTheory.{u}.B5 k) :
+    (AbSheaf.restrictFlat k).obj (KMWSm' k n h5) ≅ KMW k n :=
   restrictFlatKMWSmOfA4Iso k n _
 
 /-! ### Milnor K-theory -/
@@ -204,21 +174,15 @@ def restrictFlatKMSmOfA4Iso (h : (milnorSpecializationTheory.{u} n).A4 k) :
   UnramifiedDatum.restrictFlatSheafSmIso (k := k) ⟨milnorSpecializationTheory n, h⟩ ≪≫
     milnorSheafIsoKM k n
 
-/-- **`K^M_n` on all morphisms of smooth `k`-schemes**, as a function of Lemma 1.43, the axiom
-(B5) and (A4) for finite residue fields. Lemma 1.43 is not used (see the head of this file). -/
-def KMSm' (_h143 : milnorResidueTheory.{u}.Lemma143 k)
-    (h5 : milnorResidueTheory.{u}.B5 k)
-    (hfin : (milnorSpecializationTheory.{u} n).A4Finite k) : AbSheaf k :=
-  KMSmOfA4 k n <| milnorResidueTheory.a4_of_B5_of_a4Finite n
+/-- **`K^M_n` on all morphisms of smooth `k`-schemes**, as a function of the axiom (B5). -/
+def KMSm' (h5 : milnorResidueTheory.{u}.B5 k) : AbSheaf k :=
+  KMSmOfA4 k n <| milnorResidueTheory.a4_of_B5 n
     (milnorResidueTheory_specializationCommutes n)
-    (milnorResidueTheory.specializationOfConstants_of_HA milnorResidueTheory.HA n)
-    h5 hfin
+    (milnorResidueTheory.specializationOfConstants_of_HA milnorResidueTheory.HA n) h5
 
 /-- **On the flat morphisms `KMSm'` is the sheaf `KM k n`** the atlas uses over a field. -/
-def restrictFlatKMSm'Iso (h143 : milnorResidueTheory.{u}.Lemma143 k)
-    (h5 : milnorResidueTheory.{u}.B5 k)
-    (hfin : (milnorSpecializationTheory.{u} n).A4Finite k) :
-    (AbSheaf.restrictFlat k).obj (KMSm' k n h143 h5 hfin) ≅ KM k n :=
+def restrictFlatKMSm'Iso (h5 : milnorResidueTheory.{u}.B5 k) :
+    (AbSheaf.restrictFlat k).obj (KMSm' k n h5) ≅ KM k n :=
   restrictFlatKMSmOfA4Iso k n _
 
 end AtlasOfSpheres
