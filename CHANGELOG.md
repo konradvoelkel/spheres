@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — Lean: étale coordinates at a regular point with separable residue field
+
+- `MorelEtaleCoordinates.lean` (the commutative algebra behind Morel's Lemma 1.47; the argument is ours): a local ring
+  essentially of finite type over `k₀` with separably generated residue field `κ` has an essentially étale local
+  extension `A'` with the same residue field that contains `κ`, and for `A` regular a regular system of parameters
+  makes `A'` essentially étale over `κ[T₁, …, T_d]_(T)`. Lemma 1.47 itself and (A4) are not proved.
+
 ## 2026-12-14 — Lean: Morel's unramified sheaf on all morphisms (Lemma 1.12)
 
 - `UnramifiedDatum.sheafSm` is the abelian Nisnevich sheaf on all smooth schemes over a perfect field of a datum with

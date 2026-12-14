@@ -49,6 +49,7 @@ import AtlasOfSpheres.MorelSpecializationDatum
 import AtlasOfSpheres.MorelSpecializationSections
 import AtlasOfSpheres.MorelDivisor
 import AtlasOfSpheres.MorelFlag
+import AtlasOfSpheres.MorelEtaleCoordinates
 import AtlasOfSpheres.MorelRestriction
 import AtlasOfSpheres.MorelPullback
 import AtlasOfSpheres.MorelSheafSm
