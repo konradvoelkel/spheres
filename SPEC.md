@@ -969,6 +969,19 @@ to the flat morphisms with `KM k n` that is compatible with the maps from the sh
 Proposition 10 (8) with (4)); it is neither proved nor assumed, and no map from `KMImproved` to `KM` is
 constructed.
 
+The twenty-sixth part (2026-12-14, `MilnorWittGrading.lean`, `MilnorWittToMilnor.lean`,
+`MilnorWittComparison.lean`): the map from Milnor–Witt to Milnor K-theory. For every commutative ring `R`:
+`MilnorWittK.isInternal_degree`, the ring $K^{MW}_*(R)$ is the direct sum of the groups `degree R n`, $n\in\mathbb{Z}$
+(by `gradeHom`, the ring homomorphism to the Laurent polynomials with $[a]\mapsto[a]T$, $\eta\mapsto\eta T^{-1}$);
+`MilnorWittK.toMilnor R : MilnorWittK R →+* MilnorK R` with $[a]\mapsto\{a\}$, $\eta\mapsto0$, surjective, with
+kernel the multiples of $\eta$ (`toMilnor_eq_zero_iff`; Morel's Remark 2.2), and in degree $n\ge0$
+`degreeToMilnor R n` with kernel $\eta K^{MW}_{n+1}(R)$. For a field with a discrete valuation: the residue of
+`MilnorWittResidue.lean` lowers the degree by one (`milnorWittResidue_mem_degree`) and goes to TauCeti's residue
+of Milnor K-theory under `toMilnor` (`toMilnor_milnorWittResidue`). `kmwToKM k n : KMW k n ⟶ KM k n` is the map
+of sheaves on the flat morphisms given by `degreeToMilnor` at the generic points, zero for $n<0$; over
+$\operatorname{Spec}k$ it is `degreeToMilnor k n` under the two `sectionsEquiv` (`KM.sectionsEquiv_kmwToKM`).
+That it is an epimorphism of sheaves with kernel $\eta\,\mathbf{K}^{MW}_{n+1}$ is not stated.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

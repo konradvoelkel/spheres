@@ -125,9 +125,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   a ring isomorphism; the statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for
   `(GW ℝ).sections`.
 
-  Open beside it, for `KMW` (`MilnorWitt.lean`, `MilnorWittResidue.lean`): that $K^{MW}_*(F)$ is the direct
-  sum of its graded pieces; that the residue lowers the degree by one; Morel's Theorem 2.22 and his Remark 2.2
-  ($K^{MW}_*/\eta=K^M_*$, so a map `KMW` to `KM`). The Milnor files (`MilnorSections.lean`,
+  Open beside it, for `KMW`: Morel's Theorem 2.22; that `kmwToKM` (`MilnorWittComparison.lean`) is an
+  epimorphism of sheaves with kernel $\eta\,\mathbf{K}^{MW}_{n+1}$ (proved over fields and on the sections
+  over $\operatorname{Spec}k$ only; multiplication by $\eta$ as a map of sheaves is not defined); the quotient
+  $K^{MW}_*(R)/\eta$ as a ring isomorphic to $K^M_*(R)$ (the kernel and the surjectivity are proved). The
+  Milnor files (`MilnorSections.lean`,
   `MilnorNisnevich.lean`, `MilnorSheaf.lean`) repeat the proofs of `UnramifiedSheaf.lean` for Milnor K-theory:
   rewrite `KM` as an instance of `UnramifiedTheory`.
 
