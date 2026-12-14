@@ -41,6 +41,8 @@ import AtlasOfSpheres.MilnorWitt
 import AtlasOfSpheres.MilnorWittResidue
 import AtlasOfSpheres.UnramifiedSheaf
 import AtlasOfSpheres.MilnorWittSheaf
+import AtlasOfSpheres.MorelDatum
+import AtlasOfSpheres.MorelDatumInstances
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.MilnorWittGrading

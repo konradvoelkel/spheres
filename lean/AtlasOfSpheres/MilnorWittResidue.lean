@@ -17,6 +17,10 @@ SHA-256 `e9b7ffedf4237f64`): for a valuation `v` on a field `F` with values in `
 
 into Serre's extension (`SerreExt`, `ξ² = [-1]ξ`, `ξ a = σ(a) ξ` with the sign involution `σ`).
 Its coefficient of `ξ` is the residue `∂_v^π`, its other component the specialization `s_v^π`.
+With `ξ` to the right of its coefficient, as here, the residue is the sign involution of the one
+in the formulas of his Theorem 2.15 (`∂([π][u₂]⋯[uₙ]) = [ū₂]⋯[ūₙ]`), which is the coefficient
+in `s(x) + ξ ∂(x)`; `morelResidue` in `MorelDatumInstances.lean` is that one. The two have the
+same kernel.
 TauCeti has the same construction for Milnor K-theory (`Valuation.serreMap`); its lemmas on
 orders and reduced unit parts are used here.
 

@@ -270,6 +270,13 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
   `Ramification.lean`) with $\langle u\rangle=1$.
 - **Trap:** Morel's residue is surjective and "graded of degree −1" for all `n : ℤ`; ours for
   $K^{MW}$ is one ring map on the whole algebra. Keep that as the instance's source, not as the structure.
+- **Built 2026-12-14** (`MorelDatum.lean`, `MorelDatumInstances.lean`), with three corrections.
+  (B2) as printed (p. 47), $\partial([u]\alpha)=[\bar u]\partial\alpha$, lacks the factor
+  $-\langle-1\rangle$ of Proposition 2.17 (2); the structure has that factor, without which (HA) (ii)
+  would contradict it. Morel's residue is `morelResidue`, the sign involution of `milnorWittResidue`:
+  **1.5, 1.6 and everything with (HA) must use `ResidueTheory.residue`**, not `milnorWittResidue` or
+  TauCeti's `milnorResidue` directly. And an `UnramifiedTheory` needs that constant classes are
+  unramified, which is deduced from (B3) (no new axiom).
 
 ### 1.5 (HA) for Milnor K-theory: Milnor's exact sequence (M)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's graded data with residues (axioms (B0) to (B3), Lemmas 1.36 and 1.37)
+
+- `ResidueTheory` (`MorelDatum.lean`): a functor from fields to graded groups with $\langle u\rangle$, $[u]$ and
+  residues. Proved: each degree with the classes of residue zero is an `UnramifiedTheory` (Lemma 1.36), and on
+  unramified classes $\partial([\pi]\alpha)$ does not depend on $\pi$ (Lemma 1.37). Milnor–Witt and Milnor K-theory
+  are instances.
+- (B2) carries the factor $-\langle-1\rangle$ of Morel's Proposition 2.17 (2), which the printed axiom lacks.
+
 ## 2026-12-14 — Correction: the naive monoid in $[\mathbb{P}^1,\mathbb{P}^1]$ over an algebraically closed field
 
 - `pi_2_1_of_s_2_1_alg_closed` said, after Cazanave's Example 3.12(1), that the monoid of pointed naive classes is
