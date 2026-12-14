@@ -373,6 +373,13 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
 - **State it for every closed point** of the special fibre $\mathbb{A}^1_{\kappa(v)}$, also with residue
   field inseparable over $\kappa(v)$: package 2.4 produces such points when $z$ is not closed.
 - **Read first:** ms pp. 49 to 55.
+- **Found 2026-12-14 (package 1.6b): Morel's argument does not cover every $y_0$.** His proof of Lemma 1.43
+  (p. 54) quotes (B4)(ii), which needs $\pi$ to stay a uniformizer of $(\mathcal{O}_v[T]/P)_Q$. A smooth $y_0$
+  may be ramified over $U$ ($P=T^2-\pi$, $Q=T$): then $Q^2\mid\overline P$. An argument of ours, on paper only:
+  $\tilde Q$ a monic lift of $Q$, $x=[P]e$ with $e$ unramified for $v[T]$ and only residue at $\tilde Q$, and (B4)(ii)
+  at $\tilde Q$. It needs that specialization $M(\mathcal{O}')\to M(\kappa(Q))$ is onto for
+  $\mathcal{O}'=(\mathcal{O}_v[T]/\tilde Q)_Q$: true for Milnor–Witt and Milnor K-theory, not one of the axioms used
+  here. Decide before building `Lemma143` for a general theory.
 
 ### 1.9 The datum with specializations: (D3), (A3), (A4) (S)
 

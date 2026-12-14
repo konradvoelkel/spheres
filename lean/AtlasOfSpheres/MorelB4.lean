@@ -29,7 +29,8 @@ valuation ring, `ev ϖ` of order one, and an embedding `ι` of the residue field
 `K` that sends `ev a` to `red a`. (B4) is stated for every such `(u, ι)`; `exists_isLift` shows
 that they exist.
 
-This file **states** (B4) (`ResidueTheory.B4`); it is neither proved nor assumed here.
+This file **states** (B4) (`ResidueTheory.B4`). It is proved for Milnor–Witt and Milnor
+K-theory in `MilnorWittB4.lean`.
 -/
 
 universe u

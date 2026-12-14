@@ -13,8 +13,8 @@ valuation `v[S]`, whose residue field `κ(v)(S)` is infinite. The residues commu
 extension by (B3), ramification index one, and `M(κ(Q)) → M(κ(Q)(S))` is injective by (HA). The
 argument is mine.
 
-`ResidueTheory.B4.of_surjective`: (B4) passes to a quotient theory, as Morel says for Milnor
-K-theory (Lemma 2.32).
+`ResidueTheory.B4.of_surjective`: (B4) passes to a quotient theory; Morel obtains Milnor
+K-theory as such a quotient (Lemma 2.32 and Example 2.33, p. 84).
 -/
 
 universe u

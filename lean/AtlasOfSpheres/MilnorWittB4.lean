@@ -11,8 +11,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `milnorWittResidueTheory.B4` is **Morel's Theorem 2.27** (*`𝔸¹`-algebraic topology over a
 field*, manuscript, p. 77) for every discrete valuation of every field, in every characteristic;
-`milnorResidueTheory.B4` follows from it through `K^{MW}_* → K^M_*` (Lemma 2.32). Both are
-theorems; the property is `ResidueTheory.B4` of `MorelB4.lean`.
+`milnorResidueTheory.B4` follows from it through `K^{MW}_* → K^M_*`, the quotient by `η`
+(Lemma 2.32 and Example 2.33, p. 84). Both are theorems; the property is `ResidueTheory.B4` of
+`MorelB4.lean`.
 
 The proof for an infinite residue field follows Morel's pp. 78–80: induction on `deg P`,
 generators of `K^{MW}_*(F[T]/P)` (Lemma 2.28), and a computation of the residues of
@@ -1041,7 +1042,8 @@ theorem toMilnor_morelResidue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     have h0 : y = 0 := by rw [e, AddSubgroup.mem_bot.1 key, smul_zero]
     rw [h0, map_zero, smul_zero]
 
-/-- **Morel's Lemma 2.32 for (B4)**: Milnor K-theory satisfies axiom (B4). -/
+/-- Milnor K-theory satisfies axiom (B4): it is the quotient of `K^{MW}_*` by `η` (Morel,
+Lemma 2.32 and Example 2.33). -/
 theorem milnorResidueTheory.B4 : milnorResidueTheory.{u}.B4 := by
   refine ResidueTheory.B4.of_surjective milnorWittResidueTheory.B4 milnorWittResidueTheory.HA
     milnorResidueTheory.HA (fun F _ n ↦ milnorWittToMilnorDegree F n)

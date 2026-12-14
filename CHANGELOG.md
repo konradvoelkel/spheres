@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Lean: Morel's axiom (B4) for Milnor–Witt and Milnor K-theory (Theorem 2.27)
+
+- `MorelB4.lean` states (B4) as `ResidueTheory.B4`; `MilnorWittB4.lean` proves `milnorWittResidueTheory.B4` and
+  `milnorResidueTheory.B4`, over every field and discrete valuation. `MorelB4Generation.lean` is Lemma 2.28,
+  `MorelB4Reduction.lean` the reduction to infinite residue fields.
+
 ## 2026-12-14 — Lean: Morel's Lemma 1.13, the restriction does not depend on the flag
 
 - `MorelDivisor.lean`: the restriction of unramified classes to a smooth divisor of a regular local ring, and the
