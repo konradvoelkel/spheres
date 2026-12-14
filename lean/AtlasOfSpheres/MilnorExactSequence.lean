@@ -15,8 +15,8 @@ For a field `F` and every `n`, the sequence
 
 is exact, `P` over the monic irreducible polynomials, with TauCeti's residues `∂_P`
 (`MilnorK.ratFuncResidue`) as the second map (J. Milnor, *Algebraic K-theory and quadratic
-forms*, Invent. Math. 9 (1970), §2; Weibel, *K-book*, Theorem III.7.4; the locators are those
-TauCeti cites, the sources were not reread for this file). In degree `0` the map
+forms*, Invent. Math. 9 (1970); Weibel, *K-book*, chapter III; TauCeti's references, which were
+not reread for this file). In degree `0` the map
 `K^M_0(F) → K^M_0(F(T))` is onto. The proof is Milnor's: TauCeti has the filtration `L_d` by the
 degrees of the polynomials, `L_0`, exhaustiveness and the graded pieces `L_{d+1}/L_d`; here they
 are put together by induction on `d`.
