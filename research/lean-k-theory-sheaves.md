@@ -536,7 +536,7 @@ The category is essentially small (`VectorBundleSheaf.lean`: a bundle is a subob
 of free modules on a trivializing cover), and `vectorBundleKSheaf S n` is the sheaf of `K_{n+1}`. So step 1 is
 done.
 
-Open, in order:
+Open, in order (steps 2 to 5 are replaced since 2026-12-15 by `lean-milestone-3-work-packages.md`):
 
 1. the K-groups of a scheme: the exact category of vector bundles on $X$, pullback as an exact functor, and
    with `map_congr` the presheaf $X\mapsto K_n(X)$;

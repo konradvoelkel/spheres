@@ -123,10 +123,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
-- [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`; `research/lean-k-theory-sheaves.md` §4.4).
-  Open: exact categories with
-  duality and the hermitian Q-construction (Schlichting, to read); shifts 1 and 3; negative degrees; `TprimeSheaf`,
-  `FSheaf`. Not yet cut into work packages.
+- [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`): packages 3.1–3.5 of
+  `research/lean-milestone-3-work-packages.md`; nothing of the hermitian part is built. Konrad to decide: negative
+  degrees defined as Witt sheaves (§3 there).
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
   morphisms over a Dedekind base).
