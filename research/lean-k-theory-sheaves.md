@@ -530,10 +530,11 @@ Built: `QuillenK.lean`, $K_n(E)=\pi_{n+1}(BQ(E),[0])$ with `map`, `map_id`, `map
 `KRing.lean`, $K_n(R)$ of a ring with the map of a ring homomorphism, and for commutative rings the functor
 `KRing.functor n`; it shows the pattern for schemes, a pseudofunctor made strict by `map_congr`.
 
-Built 2026-12-15 (`VectorBundleExact.lean`): step 1 except the sheaf. The exact category is TauCeti's finite locally
+Built 2026-12-15 (`VectorBundleExact.lean`, `VectorBundleSheaf.lean`): step 1. The exact category is TauCeti's finite locally
 free sheaves, closed under extensions; pullback keeps an extension exact because it splits on stalks;
-`VectorBundleK.presheaf n` takes values in the universe above, so the sheaf in `AbSheaf` needs first that the
-category is essentially small (not in TauCeti).
+The category is essentially small (`VectorBundleSheaf.lean`: a bundle is a subobject of a product of pushforwards
+of free modules on a trivializing cover), and `vectorBundleKSheaf S n` is the sheaf of `K_{n+1}`. So step 1 is
+done.
 
 Open, in order:
 

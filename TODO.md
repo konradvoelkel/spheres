@@ -124,7 +124,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
 - [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`; `research/lean-k-theory-sheaves.md` §4.4).
-  Open: vector bundles on a scheme essentially small and with it the sheaf of `VectorBundleK`; exact categories with
+  Open: exact categories with
   duality and the hermitian Q-construction (Schlichting, to read); shifts 1 and 3; negative degrees; `TprimeSheaf`,
   `FSheaf`. Not yet cut into work packages.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders

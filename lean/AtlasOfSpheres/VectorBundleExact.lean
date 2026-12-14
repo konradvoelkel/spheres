@@ -20,8 +20,8 @@ monomorphism of an extension because on stalks the extension splits, the stalk o
 being free.
 
 `VectorBundleK.presheaf n` is `X ↦ K_{n+1}(X)` on all schemes, with values in the groups of the
-universe above, since the vector bundles on `X` are not a small category. Not here: that the
-category is essentially small, and with it the Nisnevich sheaf of this presheaf.
+universe above, since the vector bundles on `X` are not a small category. That the category is
+essentially small, and the Nisnevich sheaf, are in `VectorBundleSheaf.lean`.
 -/
 
 open CategoryTheory CategoryTheory.Limits TauCeti TauCeti.AlgebraicGeometry

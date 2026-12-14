@@ -5,6 +5,8 @@
 - `VectorBundleExact.lean` (step 1 of milestone 3, without the sheaf): the finite locally free sheaves as an exact
   category, pullback exact along every morphism, `VectorBundleK n X` and the presheaf of `K_{n+1}`. Removes no
   placeholder yet.
+- `VectorBundleSheaf.lean` (the rest of step 1): the vector bundles on a scheme are essentially small, and
+  `vectorBundleKSheaf S n` is the Nisnevich sheaf of `K_{n+1}` on the smooth `S`-schemes.
 
 ## 2026-12-14 — Lean: (B5) proved; the K-theory sheaves on all morphisms are definitions (milestone 2)
 
