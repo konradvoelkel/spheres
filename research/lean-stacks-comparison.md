@@ -40,7 +40,8 @@ schemes, 𝔸¹-invariance, or a motivic space.
 **Cost.** Stacks would add a third mathlib pin, with no tags to pin to and no cache. Every update would
 mean a cold mathlib build, and would depend on whether TauCeti happens to build at Stacks' mathlib.
 
-**Verdict.** Do not depend on Stacks.
+**Verdict.** Do not depend on Stacks. (2026-12-14: what it has that is worth imitating for the placeholder
+plan, piece by piece, is in `lean-placeholder-milestones.md` §6.)
 - Re-check it when it publishes tags and a cache, or when it shares a mathlib commit with a TauCeti
   tag.
 - Where Stacks has a notion that a placeholder stands for, its docstring may cite the Stacks tag as

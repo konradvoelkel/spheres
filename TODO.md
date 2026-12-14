@@ -116,7 +116,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, every placeholder replaced by a definition, in five milestones:
   `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14, nothing started). Decided: definitions,
   not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
-  sphere. Konrad to decide: the order.
+  sphere. Its §5 has the statements of Gabber's lemma as read, §6 the pieces of the formalized Stacks project
+  worth imitating. Open: read Colliot-Thélène–Hoobler–Kahn §3 (not in the library) and check Morel's
+  Remark 1.17 line by line (finite fields without the lemma?), then set the sizes anew. Konrad to decide: the
+  order.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
