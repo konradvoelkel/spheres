@@ -118,8 +118,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
   sphere. Its §5 has the statements of Gabber's lemma as read, §6 the pieces of the formalized Stacks project
   worth imitating. Open: read Colliot-Thélène–Hoobler–Kahn §3 (not in the library) and check Morel's
-  Remark 1.17 line by line (finite fields without the lemma?), then set the sizes anew. Konrad to decide: the
-  order.
+  Remark 1.17 line by line (finite fields without the lemma?), then set the sizes anew. Milestones 1 and 2
+  are cut into work packages for agents with a fresh context in
+  `research/lean-milestones-1-2-work-packages.md` (rules, what exists, a statement, a route and a size per
+  package; package 2.6, the finite fields, is a reading task to do first). Konrad to decide: the order, and
+  when building starts.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of

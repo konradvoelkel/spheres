@@ -10,6 +10,8 @@
 > of Gabber's lemma as read, §6 what the formalized Stacks project offers; both make milestones 1 to 3 smaller
 > than §2 says. §7 and §8 have more literature; §8 splits the lemma into a fibration into curves and an
 > elementary step for curves.
+> **Milestones 1 and 2 are refined into work packages in `lean-milestones-1-2-work-packages.md`**; where the
+> two differ (which of (B4), (B5) falls in which milestone), that file is the later one.
 
 ## 1. The placeholders
 
