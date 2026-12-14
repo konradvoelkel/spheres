@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14 — Lean: "contains a quadratically closed subfield" is a definition
+
+- `ContainsQuadClosedSubfield k` (`Core.lean`) is no longer a placeholder: a subfield of $k$ in which every element
+  is a square. Proved (`FieldHypotheses.lean`): it passes to field extensions, holds for algebraically closed fields
+  and $\mathbb{C}$, and fails for $\mathbb{R}$ and $\mathbb{Q}$. The statement of `aww_z24_line` no longer rests on a
+  placeholder; it is not proved.
+
 ## 2026-12-14 — Lean: Quillen's K-groups of an exact category and of a ring
 
 - `QuillenK E n` (`QuillenK.lean`): $K_n(E)=\pi_{n+1}(BQ(E),[0])$ on TauCeti's Q-construction, with the map of

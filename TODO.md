@@ -114,7 +114,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, every placeholder replaced by a definition, in five milestones:
-  `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14, nothing started). Decided: definitions,
+  `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14). Decided: definitions,
   not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
   sphere. Its §5 has the statements of Gabber's lemma as read, §6 the pieces of the formalized Stacks project
   worth imitating, §9 Colliot-Thélène–Hoobler–Kahn's theorem as read. Milestones 1 and 2 are cut
@@ -333,8 +333,8 @@ Needs Konrad:
 
 - [ ] Lean, PaperLib reused without depending on it (efforts `paperlib_*`, `research/archive/lean-paperlib-comparison.md`):
   mirror its `adamsDenom` to kernel-check the values of `adamsM` (`Core.lean`) for $s=4,\dots,22$ (mathlib only,
-  Apache-2.0 attribution); define
-  `ContainsQuadClosedSubfield` in mathlib. Each definition is read for fidelity before it is mirrored (PaperLib is
+  Apache-2.0 attribution).
+  Each definition is read for fidelity before it is mirrored (PaperLib is
   machine-generated).
 - [ ] Lean upstream (Konrad, 2026-12-10, `DEVELOPMENT_PLAN.md`): offer `Equivariant.lean`, `RepSphereSmash.lean`,
   `EquivariantSmash.lean`, `EquivariantHomotopy.lean`, `EquivariantSuspension.lean` and `EquivariantStable.lean` to TauCeti, later to mathlib; first their conventions (file layout, naming, `module`, docs) and whether the based

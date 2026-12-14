@@ -228,9 +228,15 @@ TauCeti has the cohomological dimension of profinite groups, from which `cd k` (
 Galois group) could be defined. -/
 axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
 
-/-- Placeholder: `k` contains a quadratically closed subfield. Definable in mathlib alone, as
-`∃ K : Subfield k, ∀ x : K, IsSquare x`. -/
-axiom ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop
+/-- `k` contains a quadratically closed subfield: a subfield in which every element is a square.
+
+The hypothesis of Asok–Wickelgren–Williams, arXiv 1507.05152v2, Theorem 5.2.5 and Corollary 5.2.7.
+The paper does not define "quadratically closed"; this is the usual definition, and fixing it is
+ours. The property that the proof of their Proposition 5.2.3 uses is `W(K) = ℤ/2`. The paper
+assumes characteristic 0 separately, as do the atlas's statements (`[CharZero k]`).
+`AtlasOfSpheres/FieldHypotheses.lean` says for which fields it holds. A real definition. -/
+def ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop :=
+  ∃ K : Subfield k, ∀ x : K, IsSquare x
 
 /-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
 axiom GWtilde (k : Type u) [CommRing k] : Type

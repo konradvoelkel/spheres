@@ -1,4 +1,5 @@
 import AtlasOfSpheres.Core
+import AtlasOfSpheres.FieldHypotheses
 import AtlasOfSpheres.Companions
 import AtlasOfSpheres.RepSphereSmash
 import AtlasOfSpheres.EquivariantSmash
