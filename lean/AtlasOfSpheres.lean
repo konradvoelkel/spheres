@@ -44,6 +44,7 @@ import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.MilnorWittGrading
 import AtlasOfSpheres.MilnorWittToMilnor
 import AtlasOfSpheres.MilnorWittComparison
+import AtlasOfSpheres.QuillenK
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable

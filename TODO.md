@@ -133,6 +133,13 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `MilnorNisnevich.lean`, `MilnorSheaf.lean`) repeat the proofs of `UnramifiedSheaf.lean` for Milnor K-theory:
   rewrite `KM` as an instance of `UnramifiedTheory`.
 
+  Toward `GWSheaf` (`research/lean-k-theory-sheaves.md` §4.4; definitions, no axioms): Quillen's K-groups of
+  an exact category are there (`QuillenK.lean`). Open, in order: the K-groups of a scheme (the exact category
+  of vector bundles and its pullback); exact categories with duality and the hermitian Q-construction, for
+  $GW^0_n$ and $GW^2_n$, $n\ge0$; the shifts 1 and 3 (complexes with shifted duality); the negative degrees;
+  the sheafification. Beside it: Quillen's Theorem 1 (`QuillenK.ZeroIsGrothendieckGroup`), and functors
+  between universes.
+
   Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
   comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); `ImprovedIsUnramified k n` over every
   field (Kerz 2010, Proposition 10 (8); `MilnorImproved.lean`), for which first $K^M_n(F)=\hat K^M_n(F)$ for a

@@ -982,6 +982,17 @@ of sheaves on the flat morphisms given by `degreeToMilnor` at the generic points
 $\operatorname{Spec}k$ it is `degreeToMilnor k n` under the two `sectionsEquiv` (`KM.sectionsEquiv_kmwToKM`).
 That it is an epimorphism of sheaves with kernel $\eta\,\mathbf{K}^{MW}_{n+1}$ is not stated.
 
+The twenty-seventh part (2026-12-14, `QuillenK.lean`): Quillen's K-groups, the first step toward `GWSheaf`.
+TauCeti has Quillen's category `Q(E)` of an exact category, the classifying space of a category and the
+homotopy groups; `QuillenK E n` is $K_n(E)=\pi_{n+1}(BQ(E),[0])$, a group, abelian for $n\ge1$.
+`QuillenK.map hF n` is the map of an exact functor (the map of $BQ(F)$, then the change of base point along
+the edge of $F0\cong0$), with `map_id`, `map_comp`, and `map_congr`: naturally isomorphic exact functors induce
+the same map, so a pseudofunctor into exact categories gives a functor into groups. They rest on
+`classifyingPiMap`, the map $\pi_N(BA,[a])\to\pi_N(BB,[b])$ of a functor $\Phi$ and an arrow $\Phi a\to b$, and
+on the fact that `Q(E)` has at most one arrow into the zero object. That $K_0(E)$ is the Grothendieck group
+(Quillen's Theorem 1) is the `Prop` `QuillenK.ZeroIsGrothendieckGroup`, neither proved nor assumed. No axiom is
+used for the Q-construction or for hermitian K-theory (Konrad, 2026-12-14: definitions, not axioms).
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

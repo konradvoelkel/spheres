@@ -507,6 +507,39 @@ On the sections over a smooth scheme, the surjectivity asks for unramified lifts
 kernel for an unramified $y$ with $x=\eta y$; neither follows from the statements about fields, and I have not
 looked for where Morel proves it.
 
+### 4.4 Toward `GWSheaf`: Quillen's K-groups (2026-12-14)
+
+`GWSheaf k j n` is $\mathbf{GW}^j_n$, the Nisnevich sheaf of $X\mapsto GW^j_n(X)$, the higher Grothendieck–Witt
+groups of vector bundles with forms. The eight statements use $\mathbf{GW}^m_{m+1}$ for every integer $m$, so
+all four shifts and the negative degrees are needed. Pullback of vector bundles is defined along every
+morphism, so the presheaf lives on all morphisms and no lemma of Gabber's kind is needed; the definition
+contains no hard theorem. Of the eight statements one (`abh_first_stem_punctured_high`) has no other
+placeholder; six have `KMSm`, one has `FSheaf`.
+
+Decided with Konrad (2026-12-14): the Q-construction and hermitian K-theory are defined, not assumed as axioms.
+A data axiom would only move the placeholder one level down, and property axioms could contradict a later
+definition.
+
+What TauCeti has: exact structures (`ExactStructure`), Quillen's category `Q(E)` with the functor of an exact
+functor and of a natural isomorphism (`CategoryTheory/Exact/QConstruction`), the classifying space of a
+category with the homotopy of a natural transformation, the homotopy groups with their maps and the change of
+base point, the exact category of finitely generated projective modules with extension of scalars. What it
+has not: the K-groups on `Q(E)`, categories with duality, hermitian K-theory.
+
+Built: `QuillenK.lean`, $K_n(E)=\pi_{n+1}(BQ(E),[0])$ with `map`, `map_id`, `map_comp`, `map_congr`, `mapEquiv`.
+
+Open, in order:
+
+1. the K-groups of a scheme: the exact category of vector bundles on $X$, pullback as an exact functor, and
+   with `map_congr` the presheaf $X\mapsto K_n(X)$;
+2. exact categories with duality, the hermitian Q-construction, $GW^0_n$ and $GW^2_n$ for $n\ge0$;
+3. the shifts 1 and 3: complexes of vector bundles with shifted duality;
+4. the negative degrees;
+5. the sheafification, and `GWSheaf` as a definition once 2 to 4 cover every $(j,n)$.
+
+From memory, not read for this note: for $n<0$ the group $GW^j_n$ is a shifted Witt group, and the sheaf of
+$W^3$ vanishes, so the statement `abh_first_stem_punctured_high` would say that the homotopy sheaf is zero.
+
 ## 5. What was read, in one place
 
 | Source | Where | What |
