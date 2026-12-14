@@ -4,8 +4,9 @@
 > the placeholders become definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a
 > theory (Konrad, 2026-12-14, for the Q-construction and hermitian K-theory); the sheaves on all morphisms
 > `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` are Morel's, not sheaves built from the rings of sections (Konrad,
-> 2026-12-14). Open: what `EtalePi` is (§4), and the order of the milestones. The sizes are estimates of
-> mine; the sources named "to read" were not read for this note.
+> 2026-12-14); `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical sphere,
+> not of an étale homotopy type of schemes (Konrad, 2026-12-14). Open: the order of the milestones (§4). The
+> sizes are estimates of mine; the sources named "to read" were not read for this note.
 
 ## 1. The placeholders
 
@@ -114,7 +115,11 @@ Removed: `complex_unstable`, `complex_stable`, `real_unstable`, `completion`, `E
    needs that $X(\mathbb{C})\to (RX)(\mathbb{C})$ is a weak equivalence, that is that the realization
    respects Nisnevich descent and $\mathbb{A}^1$-invariance (Dugger–Isaksen; to read).
 3. The same for the real points, and the stable complex map as the colimit.
-4. `EtalePi` and `completion`, by the decision of §4.
+4. `EtalePi ℓ n i` as $\pi_i$ of the Bousfield–Kan $\ell$-completion of the simplicial sphere $S^n$ (the
+   cosimplicial resolution by free simplicial $\mathbb{F}_\ell$-modules and its totalization; Bousfield–Kan,
+   to read), and `completion` as the map induced by $S^n\to(S^n)^\wedge_\ell$. Neither library has the
+   completion; TauCeti's `Bousfield` files are localizations of categories. That this is the homotopy group of
+   the étale homotopy type of a motivic sphere is not stated; no statement of the atlas uses it.
 
 ### Milestone 5: the stable motivic category
 
@@ -135,9 +140,6 @@ the atlas is proved by this plan; it is about the notions the statements are wri
 
 ## 4. Open decisions
 
-- **`EtalePi`.** The homotopy groups of the Bousfield–Kan $\ell$-completion of the classical sphere (what the
-  statement `bousfield_kan_completion` is about; assumed in the sizes above), or the étale homotopy type of
-  schemes (Artin–Mazur, Friedlander), which neither library has and which would be a milestone of its own.
 - **The order.** 3 and 4 are independent of 1 and 2 and free more statements; 1 and 2 finish the track that
   rests since 2026-12-11.
 - **Gabber's lemma over finite fields.** If it turns out much larger than over infinite fields, the sheaves

@@ -115,7 +115,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   same sheaves.
 - [ ] Lean, every placeholder replaced by a definition, in five milestones:
   `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14, nothing started). Decided: definitions,
-  not axioms; the sheaves on all morphisms are Morel's. Konrad to decide: what `EtalePi` is, and the order.
+  not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
+  sphere. Konrad to decide: the order.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
@@ -187,7 +188,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
   on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
   inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts), nothing started.
-  `completion`: the étale homotopy type behind `EtalePi`.
+  `completion`: the Bousfield–Kan $\ell$-completion of the classical sphere behind `EtalePi` (decided 2026-12-14;
+  not an étale homotopy type of schemes).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
   so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
   `a = b + 1`.
