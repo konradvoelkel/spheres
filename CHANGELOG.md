@@ -1,11 +1,13 @@
 # Changelog
 
-## 2026-12-14 — Lean: Quillen's K-groups of an exact category
+## 2026-12-14 — Lean: Quillen's K-groups of an exact category and of a ring
 
 - `QuillenK E n` (`QuillenK.lean`): $K_n(E)=\pi_{n+1}(BQ(E),[0])$ on TauCeti's Q-construction, with the map of
   an exact functor, functoriality, and the invariance under natural isomorphisms. The first step toward
   `GWSheaf`; decided with Konrad that the Q-construction and hermitian K-theory are defined, not assumed as
   axioms.
+- `KRing R n` (`KRing.lean`): the K-groups of a ring, and `KRing.functor n`, $K_{n+1}$ as a functor on the
+  commutative rings by extension of scalars.
 
 ## 2026-12-14 — Lean: the map from Milnor–Witt to Milnor K-theory, as rings and as sheaves
 

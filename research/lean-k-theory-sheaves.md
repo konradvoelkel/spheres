@@ -527,6 +527,8 @@ base point, the exact category of finitely generated projective modules with ext
 has not: the K-groups on `Q(E)`, categories with duality, hermitian K-theory.
 
 Built: `QuillenK.lean`, $K_n(E)=\pi_{n+1}(BQ(E),[0])$ with `map`, `map_id`, `map_comp`, `map_congr`, `mapEquiv`.
+`KRing.lean`, $K_n(R)$ of a ring with the map of a ring homomorphism, and for commutative rings the functor
+`KRing.functor n`; it shows the pattern for schemes, a pseudofunctor made strict by `map_congr`.
 
 Open, in order:
 

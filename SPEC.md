@@ -992,6 +992,10 @@ the same map, so a pseudofunctor into exact categories gives a functor into grou
 on the fact that `Q(E)` has at most one arrow into the zero object. That $K_0(E)$ is the Grothendieck group
 (Quillen's Theorem 1) is the `Prop` `QuillenK.ZeroIsGrothendieckGroup`, neither proved nor assumed. No axiom is
 used for the Q-construction or for hermitian K-theory (Konrad, 2026-12-14: definitions, not axioms).
+`KRing.lean`: `KRing R n` is $K_n(R)$, `QuillenK` of TauCeti's exact category of finitely generated projective
+modules, for every ring; `KRing.map f n` by extension of scalars; `KRing.map_id` and `KRing.map_comp` for
+commutative rings, where extension of scalars is a pseudofunctor and `map_congr` turns its isomorphisms into
+equalities; `KRing.functor n`, $K_{n+1}$ from the commutative rings to the abelian groups.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

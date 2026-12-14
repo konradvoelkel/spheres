@@ -134,7 +134,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   rewrite `KM` as an instance of `UnramifiedTheory`.
 
   Toward `GWSheaf` (`research/lean-k-theory-sheaves.md` §4.4; definitions, no axioms): Quillen's K-groups of
-  an exact category are there (`QuillenK.lean`). Open, in order: the K-groups of a scheme (the exact category
+  an exact category and of a ring are there (`QuillenK.lean`, `KRing.lean`). Open, in order: the K-groups of a scheme (the exact category
   of vector bundles and its pullback); exact categories with duality and the hermitian Q-construction, for
   $GW^0_n$ and $GW^2_n$, $n\ge0$; the shifts 1 and 3 (complexes with shifted duality); the negative degrees;
   the sheafification. Beside it: Quillen's Theorem 1 (`QuillenK.ZeroIsGrothendieckGroup`), and functors
