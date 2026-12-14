@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 — Lean: Milnor's exact sequence for $F(T)$; (HA) for Milnor K-theory
+
+- $0\to K^M_n(F)\to K^M_n(F(T))\to\bigoplus_PK^M_{n-1}(F[T]/P)\to0$ is exact, for TauCeti's `MilnorK`
+  (`MilnorExactSequence.lean`), and Milnor K-theory satisfies Morel's axiom (HA)
+  (`MilnorExactSequenceHA.lean`).
+
 ## 2026-12-14 — Lean: Morel's graded data with residues (axioms (B0) to (B3), Lemmas 1.36 and 1.37)
 
 - `ResidueTheory` (`MorelDatum.lean`): a functor from fields to graded groups with $\langle u\rangle$, $[u]$ and

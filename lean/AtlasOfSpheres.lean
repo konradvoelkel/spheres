@@ -44,6 +44,8 @@ import AtlasOfSpheres.MilnorWittSheaf
 import AtlasOfSpheres.MorelDatum
 import AtlasOfSpheres.MorelDatumInstances
 import AtlasOfSpheres.MorelExactSequence
+import AtlasOfSpheres.MilnorExactSequence
+import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde
