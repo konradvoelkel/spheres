@@ -371,8 +371,9 @@ generic choice does everything:
 - Lemmas 3.4.1, 3.4.2, over an algebraically closed field: étale at $S$, injective on $S$, by the dimensions
   of incidence varieties and Chevalley's theorem. Lemma 3.4.3: descent of the open set to $k$ (conjugates,
   then $p^n$-th powers).
-- Lemma 3.5.1: $V$, by Nakayama's lemma (étale and radicial at $S$ gives an isomorphism modulo the maximal
-  ideals of the $\psi(t_i)$, and $k[Z]$ is finite over $k[U_1,\dots,U_{d-1}]$). Lemma 3.6.1: $U$.
+- Lemma 3.5.1: $V$, by Nakayama's lemma (étale and radicial at $S$ gives a surjection modulo the maximal
+  ideals of the $\psi(t_i)$; the source prints "isomorphism", which cannot be meant, since the left side is
+  not finite. $k[Z]$ is finite over $k[U_1,\dots,U_{d-1}]$). Lemma 3.6.1: $U$.
 
 So the source does not split the lemma as §8 does; the curve step is done by the generic linear $\upsilon$.
 

@@ -8,10 +8,9 @@
 
 Sources and what was read are in the plan, §5, §7, §8, §9. Milestone 2 was rewritten the same day after
 Colliot-Thélène–Hoobler–Kahn's §3 was read (plan §9): packages 2.1 to 2.4 are shorter than first planned.
-"Morel" is the manuscript of *𝔸¹-algebraic topology
-over a field* (`748029293918976f`); its §1.1, §1.3 and §2.2 were reread for this file (statements and the
-structure of the proofs; no proof was checked line by line). Lean signatures below are sketches and were not
-compiled.
+"Morel" is the manuscript of *𝔸¹-algebraic topology over a field* (`748029293918976f`); its §1.1, §1.3 and
+§2.2 were reread for this file. The file was then checked by reading, without writing Lean (§5 says what
+was checked and what was not). Lean signatures below are sketches and were not compiled.
 
 ## 0. Rules for an agent taking a package
 
@@ -29,7 +28,9 @@ compiled.
    mathlib's level: general statements, small lemmas, docstrings that cite the source with its locator.
 6. New files: the standard header of the neighbouring files, lines of at most 100 characters, the module
    added to `lean/AtlasOfSpheres.lean`.
-7. A source is cited only at a locator you have read; say in the docstring what is the source's and what is
+7. Morel's manuscript: the text extract (`morel_ms.txt` in the literature cache) is for finding places only;
+   it drops $\epsilon$, overlines and indices. Read every formula on the page image. A source is cited only
+   at a locator you have read; say in the docstring what is the source's and what is
    ours. An argument of your own is called that. A misprint found on the way is reported, not fixed silently.
 8. Checks before a commit: the build of the files touched, `uv run python scripts/sync_lean_stubs.py --check`,
    `uv run python scripts/status_numbers.py` when a placeholder or a count changed, `uv run pytest -q`.
@@ -54,11 +55,13 @@ $\langle u\rangle$, the product with $[u]$, residues $\partial_v^\pi$) and axiom
 
 | Step | Uses the presentation lemma |
 |---|---|
-| Lemmas 1.36, 1.37, 1.38; diagram (1.3); Lemma 1.39; Corollaries 1.40, 1.41 | no |
+| Lemmas 1.36, 1.37, 1.38; diagram (1.3); Lemma 1.39; Corollary 1.40 | no |
+| Corollary 1.41, axiom (A2') | **yes** (open form); not needed for (A4), in no package |
 | Lemma 1.43: for $X$ local of dimension 2, the map (1.7) is onto | **yes** (reduces to $(\mathbb{A}^1_U)_z$) |
 | Lemma 1.45: $H^2_z$ by a smooth divisor; invariance under étale maps | no (uses 1.43, (B5)) |
 | Lemma 1.47: the sign $\langle-1\rangle$ between two divisors | no; étale coordinates at $z$ |
 | Theorem 1.46, (A4)(i) and (ii) | no (uses 1.43 to 1.47); Remark 1.17 for infinite $\kappa(z)$ |
+| Theorem 2.27, (B4) for Milnor–Witt K-theory | no; Remark 1.17 for infinite $\kappa(v)$, at the level of fields |
 
 **For Milnor–Witt K-theory (§2.2):** (B0) to (B2) "clear", (B3) is Lemma 2.19, (HA)(i) is Theorem 2.24,
 (B4) is Theorem 2.27 (with Lemma 2.28), (B5) is Lemma 2.29 with Theorem 2.30 and Lemma 2.31. **(B5) uses
@@ -70,22 +73,27 @@ plan this moves (B4) for Milnor–Witt K-theory into milestone 1 and (B5) for bo
 the placeholders removed per milestone are unchanged. Strong $\mathbb{A}^1$-invariance (Theorem 1.27, (A5),
 (A6), Corollary 1.42) is **not** needed for the definitions and is in no package.
 
-**What the applications need of the lemma (mine).** All three uses are for $X=\operatorname{Spec}A$ local of
-dimension 2 and need only this statement about rings:
+**What the applications need of the lemma (mine).** All uses in the packages are for
+$X=\operatorname{Spec}A$ local of dimension 2 and need only this statement about rings:
 
-> (G) Let $A$ be the local ring of a smooth $k$-scheme at a point $z$, of dimension 2, and
-> $I\subset A$ a nonzero proper ideal. Then there are a discrete valuation ring $R$, essentially smooth over
-> $k$, a prime $q$ of $R[T]$ and a local homomorphism $B:=R[T]_q\to A$ that is essentially étale, an
-> isomorphism on residue fields, and such that $B\to A/I$ is surjective.
+> (G) Let $k_0$ be an infinite field, $A$ the local ring of a smooth $k_0$-scheme at a point $z$ that has a
+> closed specialization with residue field separable over $k_0$, $n=\dim A\ge1$, and $I\subset A$ a nonzero
+> proper ideal. Then there are a regular local ring $R$ of dimension $n-1$, essentially smooth over $k_0$
+> (a discrete valuation ring for $n=2$), a prime $\mathfrak q$ of $R[T]$ over $\mathfrak m_R$, and a local
+> homomorphism $B:=R[T]_{\mathfrak q}\to A$ that is essentially étale, an isomorphism on residue fields,
+> and such that $B\to A/I$ is surjective.
 
-From (G): every height-one prime $\mathfrak p\supseteq I$ of $A$ is $\mathfrak{p}_0A$ for
-$\mathfrak{p}_0=\mathfrak{p}\cap B$, with the same residue field and ramification index 1, and it is the
-only prime of $A$ over $\mathfrak p_0$ (an étale local algebra over $B/\mathfrak p_0$ with a quotient
-isomorphic to $B/\mathfrak p_0$ is $B/\mathfrak p_0$). That is all Lemmas 1.43, 2.29 and 2.31 use. (G)
-follows from Colliot-Thélène–Hoobler–Kahn's Theorem 3.1.1 by localizing at $z$ (plan §9): $R$ is the local
-ring of $\mathbb{A}^{d-1}$ at $\psi(z)$, which has dimension 1 because $Z$ is finite over
-$\mathbb{A}^{d-1}$. Morel's local "$Y$ finite over $S$" is not needed, and whether his Lemma 15 holds as
-printed is not settled.
+From (G), by package 2.3: $I=(I\cap B)A$; and every height-one prime $\mathfrak p\supseteq I$ of $A$ is
+$\mathfrak{p}_0A$ for $\mathfrak{p}_0=\mathfrak{p}\cap B$, of height one, with the same residue field and
+ramification index 1, and it is the only prime of $A$ over $\mathfrak p_0$. That is all Lemmas 1.43, 2.29
+and 2.31 use (their pages were read against this, package 2.5).
+
+(G) for a radical $I$ follows from Colliot-Thélène–Hoobler–Kahn's Theorem 3.1.1 as printed, by localizing
+at $z$ (plan §9; the theorem says "closed subvariety"). For a general $I$ it follows from the proof, or
+from our route in package 2.4, which a second reader checked step by step against the source on 2026-12-14
+and found sound; it is still not checked in Lean. The perfect base field of the atlas statements is not
+enough as a hypothesis: package 2.6 applies (G) over $k(T)$. Morel's local "$Y$ finite over $S$" is not
+needed, and whether his Lemma 15 holds as printed is not settled.
 
 ## 2. What exists (read these before writing anything)
 
@@ -101,25 +109,27 @@ printed is not settled.
 | `SmoothNisnevich.lean`, `MilnorComparison.lean` | `SmSite S`, `smNisnevichTopology`, `AbSheaf k`; `AbSheaf.restrictFlat : AbSheaf k ⥤ FlatAbSheaf k` |
 | `Core.lean` | the placeholders (`axiom`s); the generated statements in `Unstable/`, `MotivicStable/`, `EtaPeriodic/` use them |
 
-TauCeti (`lean/.lake/packages/TauCeti/TauCeti/`), checked to exist:
+TauCeti (`lean/.lake/packages/TauCeti/TauCeti/`, below `T/`) and mathlib (`M/`). A reader agent listed
+these with their signatures on 2026-12-14; the names were not all re-checked by me, so open the file first.
 
-- `RingTheory/MilnorK/`: `Residue.lean` (`milnorResidue`, `milnorSpecialization`), `Ramification.lean`,
-  `TotalResidue.lean` (`totalResidue`, `ker_totalResidue`, finiteness of the support), `RatFunc.lean`
-  (`ratFuncResidue`, `leadingCoeffSpecialization`, `map_ratFunc_C_injective`),
-  `PolynomialFiltration/GradedPiece.lean` (`polynomialFiltrationGradedEquiv`).
-- `AlgebraicGeometry/AffineSpace/NoetherNormalization.lean`: `exists_linear_normalization` (infinite field:
-  a linear projection of a closed subscheme of affine space that is finite and surjective).
-- `AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean`: `Smooth.exists_etale_affineSpace`.
-- `AlgebraicGeometry/Morphisms/Smooth/Regular.lean`: `isRegularLocalRing_stalk_of_smooth`;
-  `RingTheory/RegularLocalRing/` (quotients, regular systems of parameters).
-- `AlgebraicGeometry/Sites/Nisnevich/`: `ElementaryDistinguishedSquare`,
-  `isNisnevichCovering_iff_henselization`.
-- `RingTheory/Flat/LocalCriterion.lean`; `RepresentationTheory/Homological/ContCohomology/`
-  `CohomologicalDimension/Basic.lean` (`cohomologicalDimension`), `FieldTheory/Galois/AbsoluteGaloisGroup/`;
-  `LinearAlgebra/QuadraticForm/Witt/Ring.lean` (`WittGrothendieckRing`, `WittRing`, characteristic not 2).
+| Need | What exists | What is missing |
+|---|---|---|
+| residues of Milnor K-theory | `T/RingTheory/MilnorK/Residue.lean`, `Ramification.lean`, `TotalResidue.lean` (`totalResidue`, `ker_totalResidue`), `RatFunc.lean` (`ratFuncResidue`, `map_ratFunc_C_injective`), `PolynomialFiltration/` (`polynomialFiltration_zero`, `_succ`, `iSup_polynomialFiltration`, `polynomialFiltrationGradedEquiv`) | the sequence for $F(T)$ as one statement (package 1.5) |
+| $SL_d$ of a local ring is elementary | `T/RingTheory/StableRange.lean` (`hasStableRangeLE_one_of_isLocalRing`), `T/LinearAlgebra/Matrix/GeneralLinearGroup/Stability/SpecialLinear.lean` (`elementarySubgroup_eq_ker_det_of_hasStableRangeLE_one`) | only the translation to the form 1.10 uses |
+| regular local rings | mathlib's `IsRegularLocalRing`; `T/RingTheory/RegularLocalRing/`: `Basic.lean` (`isDiscreteValuationRing_iff_ringKrullDim_eq_one`), `UniqueFactorization.lean` (an instance), `Quotient.lean` (`exists_regularSystem_of_quotient`, `exists_eq_span_singleton_of_height_eq_one`), `DimensionTwo.lean`, `MiracleFlatness.lean` (`flat_of_isCohenMacaulay`) | — |
+| essentially smooth | no single notion; `[Algebra.EssFiniteType R S] [Algebra.FormallySmooth R S]`; `T/RingTheory/Smooth/Regular.lean` (`IsRegularLocalRing.of_formallySmooth`), `T/RingTheory/RegularLocalRing/Smooth.lean` | — |
+| a closed immersion of smooth schemes is cut out by part of a regular system | the ring form above; `T/AlgebraicGeometry/Morphisms/RegularImmersion.lean` | the statement for schemes, and "the successive quotients are smooth" |
+| étale at a point from differentials | `T/RingTheory/Kaehler/FormallyEtale.lean` (`etale_aeval_of_basis`), `Kaehler/Localization.lean` (`exists_sub_one_mem_and_basis_localizationAway`: from a basis at a point to a neighbourhood), `T/RingTheory/Etale/Locus.lean` (`isEtaleAt_iff_flat_and_isUnramifiedAt`), `M/RingTheory/Unramified/Locus.lean` | the criterion at a point as one statement (package 2.2) |
+| a section of an unramified map | `T/RingTheory/Unramified/Section/Idempotent.lean` (`exists_isIdempotentElem_ker_eq_span`, for essentially finite type); `T/AlgebraicGeometry/Morphisms/Unramified/Basic.lean` (`isOpenImmersion_of_comp_eq_id`) | — (package 2.3 is short) |
+| the graph of a morphism | `T/AlgebraicGeometry/BaseChangeSection.lean` (`graphSection`), `Morphisms/Separated.lean` (`isClosedImmersion_of_comp_eq_id`) | "the graph is a closed immersion" as a named statement |
+| linear Noether normalization | `T/RingTheory/NoetherNormalization.lean`: `finite_aeval_shear` holds for every direction with a non-vanishing leading form; `exists_linear_normalization` gives one matrix | "all matrices outside a hypersurface" (package 2.1) |
+| étale coordinates, Nisnevich | `T/AlgebraicGeometry/Morphisms/Smooth/EtaleCoordinates.lean` (`Smooth.exists_etale_affineSpace`), `Sites/Nisnevich/` (`ElementaryDistinguishedSquare`, `isNisnevichCovering_iff_henselization`) | — |
+| cohomological dimension of a field | `T/RepresentationTheory/Homological/ContCohomology/CohomologicalDimension/Basic.lean` (`cohomologicalDimension`, the supremum of `cohomologicalDimensionAt p`), `T/FieldTheory/Galois/AbsoluteGaloisGroup/Basic.lean` (`AbsoluteGaloisGroup K`, trivial for separably closed `K`) | no value for $\mathbb{C}$ or $\mathbb{R}$; no "level", only mathlib's `IsSumSq` |
+| forms | `T/LinearAlgebra/QuadraticForm/Witt/Ring.lean` (`WittGrothendieckRing`, `WittRing`, characteristic not 2) | — |
 
-Not found in either library: Brown-style generation of $SL_d$ of a local ring by elementary matrices,
-Milnor's exact sequence for $F(T)$ as one statement, anything of §1.3.
+Our sites: `SmSite S` has **all** smooth $S$-schemes (locally of finite presentation; not necessarily
+separated or quasi-compact) with all morphisms; `SmFlat S` (in `MilnorSections.lean`) the same objects with
+flat morphisms. Morel's $\mathrm{Sm}_k$ is separated of finite type.
 
 ## 3. Milestone 1: fields, and Morel's theorem up to the presentation lemma
 
@@ -132,34 +142,53 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
 ### 1.1 `ContainsQuadClosedSubfield` (S)
 
 - **Statement.** `def ContainsQuadClosedSubfield (k) [Field k] : Prop := ∃ K : Subfield k, ∀ x : K, IsSquare x`
-  in `Core.lean`, replacing the axiom. Used by `aww_z24_line` (Asok–Wickelgren–Williams, Corollary 5.2.7).
-- **Read first:** how that source defines "quadratically closed" (every element a square; confirm).
+  in `Core.lean`, replacing the axiom. Used by `aww_z24_line` (Asok–Wickelgren–Williams, arXiv 1507.05152v2,
+  Corollary 5.2.7).
+- **What the source says (looked up for this plan):** "characteristic 0 containing a quadratically closed
+  subfield" in Theorem 5.2.5 and Corollary 5.2.7; the paper does not define "quadratically closed". The one
+  property its proof uses is $W(K)=\mathbb{Z}/2$, which "every element is a square" gives. So the definition
+  above is the usual one and is ours to fix; say so in the docstring.
 - **Also prove** (new file `FieldHypotheses.lean`): it holds for an algebraically closed field and for
   `ℂ`; it fails for `ℝ` and `ℚ`.
 - **Done when** the audit no longer lists the axiom, and the status numbers are regenerated.
 
 ### 1.2 `FiniteCdLevelFour` (S to M)
 
-- **Read first:** Ormsby–Röndigs 2020, the hypothesis of Corollary 4.9 and Theorem 4.8: which cohomological
-  dimension (of the absolute Galois group, at 2 or at all primes), and "sum of four squares" exactly.
-- **Statement.** `−1` is a sum of four squares (mathlib: `IsSumSq`, or four explicit squares) and the
-  cohomological dimension of `AbsoluteGaloisGroup k` (TauCeti's `cohomologicalDimension`, or `…At 2`) is
-  finite. Used by `or_eta_periodic_witt`.
-- **Also prove:** it holds for `ℂ` and for an algebraically closed field; it fails for `ℝ`.
-- **Trap:** TauCeti's notion is for profinite groups with their topology; use its absolute Galois group, do
-  not build one.
+- **What the source says (looked up):** Ormsby–Röndigs, arXiv 1906.11670v2, Main Theorem and Corollary 4.9:
+  characteristic not 2, "finite cohomological dimension" written `cd k`, and $-1$ a sum of four squares in
+  $k$ (footnote 2: the level $s(k)\le4$; the proof uses it as $\rho^3=0$). **`cd k` is not defined in the
+  paper**; it is taken over from the convergence theorems it cites, and `cd₂ k` is a separate notation there.
+- **Statement.** $-1$ is a sum of four squares, and the cohomological dimension of the absolute Galois group
+  of `k` (TauCeti's `cohomologicalDimension`, the supremum over all primes) is finite. That is the literal
+  reading of `cd k`; record in the docstring that the source does not define it.
+- **Also prove:** it holds for a separably closed field (TauCeti: the absolute Galois group is trivial; the
+  dimension of the trivial group is to supply) and so for `ℂ`; it fails for `ℝ` already because $-1$ is not
+  a sum of squares.
+- **Trap:** there are two absolute Galois groups, mathlib's (of the algebraic closure) and TauCeti's
+  `AbsoluteGaloisGroup` (of the separable closure, with a comparison); TauCeti's theorems use both. Pick
+  the one its cohomological-dimension file uses.
+- **For the atlas, not for Lean:** the entry has `CharZero`, the source characteristic not 2; and the
+  introduction of the paper gives the range with $2n$ where Corollary 4.9 has $n$ (reported by a reader
+  agent, not checked by me). Both go to the atlas's own checks, see §5.
 
 ### 1.3 `GWtilde` (M)
 
-- **Read first:** Morel ms, Theorems 6.35, 6.36 and Remark 6.37 (cited by the atlas entry
-  `pi_2_1_of_s_2_1_sections`); Cazanave 2012, Theorem 3.7, Corollary 3.11, Theorem 3.24.
-- **Statement.** The fibre product $GW(k)\times_{k^\times/k^{\times2}}k^\times$ with its group structure, on
-  `MilnorWittK.degree k 0` (the decided `GW`, every characteristic). Needs the rank and the discriminant
-  $K^{MW}_0(k)\to k^\times/k^{\times2}$, $\langle u\rangle\mapsto u$; `MilnorWittForms.lean` (Morel's
-  Lemmas 2.9 and 2.10) has the presentation of $K^{MW}_0$ to define it from.
-- **Open, report before building:** the axiom has `[CommRing k]` and the type `Type`; whether the fibre
-  product is over $k^\times/k^{\times2}$ or over $\mathbb{Z}\oplus k^\times/k^{\times2}$ (the atlas note
-  names the second) and whether the two agree; which group law the entry means.
+- **What the source says (looked up):** Morel ms §6.3. Theorem 6.36: a short exact sequence of abelian
+  groups $0\to k^\times/(\pm1)\to[\mathbb{P}^1,\mathbb{P}^1]\to GW(k)\to0$. Remark 6.37, attributed to Lannes
+  and **stated without proof**: as a ring it is the fibre product of $GW(k)$ and $\mathbb{Z}\oplus k^\times$
+  over $\mathbb{Z}\oplus k^\times/k^{\times2}$, the map from $GW(k)$ being "the rank plus the determinant".
+  Cazanave's paper (arXiv 0912.2227) is not in the cache and was not read.
+- **Statement.** The fibre product $GW(k)\times_{k^\times/k^{\times2}}k^\times$ (the $\mathbb{Z}$ is the
+  rank on both sides) with its additive group, on `MilnorWittK.degree k 0` (the decided `GW`, every
+  characteristic). Needs the discriminant $K^{MW}_0(k)\to k^\times/k^{\times2}$,
+  $\langle u\rangle\mapsto u$; `MilnorWittForms.lean` (Morel's Lemmas 2.9 and 2.10) has the presentation of
+  $K^{MW}_0$ to define it from. Check: the kernel of the projection to $GW(k)$ is $k^{\times2}$, which is
+  $k^\times/(\pm1)$, as in Theorem 6.36.
+- **What the definition does to the statement:** `pi_2_1_of_s_2_1_sections` then says that the homotopy
+  group is this fibre product, which is Remark 6.37. That is a statement, not a hidden theorem in a
+  definition; its source is an unproved remark until Cazanave is read.
+- **Before building:** get and read Cazanave, Theorems 3.7 and 3.24. The axiom has `[CommRing k]` and the
+  type `Type`; the definition is for a field.
 
 ### 1.4 The graded datum: (D4) and (B0) to (B3) (M)
 
@@ -182,27 +211,66 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
 - **Statement.** For a field $F$ and every $n$:
   $0\to K^M_n(F)\to K^M_n(F(T))\to\bigoplus_P K^M_{n-1}(F[T]/P)\to0$ is exact, $P$ over the monic
   irreducible polynomials; and (HA)(ii), $\partial_{(T)}(\{T\}\alpha)=\alpha$.
-- **Build on** TauCeti's `RatFunc.lean` and `PolynomialFiltration/`: injectivity is
-  `map_ratFunc_C_injective`; the graded pieces of the filtration by degree are
-  `polynomialFiltrationGradedEquiv`; what is missing is the assembly by induction on the degree.
-- **Idea to imitate, not copy:** Stacks, `Chow/MilnorNorm/MilnorExactSequence.lean`
-  (`ker_milnorKTotalResidue`, `milnorKTotalResidue_surjective`).
+- **There already** (§2): injectivity on the left, the filtration $L_d$ with $L_0$ the image of $K^M_n(F)$,
+  exhaustiveness, the graded pieces, the sections $h_\pi$ with $\partial_\pi h_\pi=\mathrm{id}$ and
+  $\partial_{\pi'}h_\pi=0$, the vanishing of $\partial_\pi$ on $L_d$ for $\deg\pi>d$.
+- **To do:** (a) the map into the direct sum over monic irreducibles with targets $F[T]/\pi$ (TauCeti's
+  `totalResidue` is indexed by a family of valuations and lands in residue fields of valuation rings; the
+  finiteness of the support and the identification are to supply); (b) exactness in the middle by induction
+  on $d$; (c) surjectivity from the sections; (d) the composite is zero; (e) the bookkeeping of degrees
+  ($K_{n+1}$ against $K_n$).
+- **Idea to imitate, not copy:** Stacks, `Chow/MilnorNorm/MilnorExactSequence.lean`.
 - **Belongs in TauCeti's style**: state it for `MilnorK`, no atlas notions.
 
-### 1.6 (HA) and (B4) for Milnor–Witt K-theory (L, the largest package; split in two agents)
+### 1.6 (HA) and (B4) for Milnor–Witt K-theory (L, the largest package; pieces A to L below)
 
-- **Read first, in full:** Morel ms, Theorem 2.24 with Lemma 2.25 (the sequence for $F(T)$, by the
-  filtration $L_d$), then Theorem 2.27 with Lemma 2.28 ((B4), by induction on the degree of $P$).
-- **1.6a** Theorem 2.24: the split short exact sequence of $K^{MW}_*(F)$-modules. In negative degrees it
-  is a statement about Witt groups (Remark 2.26).
-- **1.6b** Theorem 2.27: for $v$ on $F$, $P\in\mathcal{O}_v[T]$ primitive irreducible and $Q$ monic
-  irreducible over $\kappa(v)$, the map $\partial^{\pi,P}_Q$ of diagram (2.5) is zero when
-  $Q\notin D_P$, and $-\langle-\overline{P'/Q'}\rangle\,\partial^Q_Q$-like when the local ring of $D_P$ at
-  $Q$ is a discrete valuation ring with uniformizer $\pi$. **Copy the formula from the manuscript, p. 77
-  onwards; the line above is a reminder, not the statement.**
-- **For Milnor K-theory:** deduce both from `toMilnor` (`toMilnor_milnorWittResidue`), as Morel does
-  (Lemma 2.32 with $R_*=(\eta)$), unless 1.5 already gives (HA).
-- **Done when** both theories are instances of a structure `ResidueTheory.HA_B4` (or two `Prop`s proved).
+The two proofs (ms pp. 73 to 76 and 77 to 80) were read by a reader agent for this plan, with the page
+images; I checked its account against the pages I had read, not every step. Both proofs are about fields,
+discrete valuation rings and symbols only: no schemes, no presentation lemma, no transfers, no hypothesis
+on the characteristic. Negative degrees are not separate (generators $\eta^m[a_1]\cdots[a_{n+m}]$).
+
+**1.6a, Theorem 2.24 (ms p. 73):** for a field $F$ the sequence
+$0\to K^{MW}_n(F)\to K^{MW}_n(F(T))\to\bigoplus_PK^{MW}_{n-1}(F[T]/P)\to0$ of $K^{MW}_*(F)$-modules is split
+exact, $P$ monic irreducible, the map $\sum_P\partial^P_{(P)}$. It ports Milnor's argument with the
+filtration $L_d$ (generated by $\eta$ and $[P]$, $\deg P\le d$); TauCeti has that argument for $K^M$.
+
+| Piece | Content | Needs |
+|---|---|---|
+| A | residues on $F(T)$: zero on symbols of units, $\partial^P(\eta^m[P][G_1]\cdots)$, the retraction $\partial^T_{(T)}([T]\cdot)$ | — |
+| B | the filtration $L_d$ and its generators | — |
+| C | Lemma 2.25 (1), and that the first entry may be taken monic irreducible (used silently) | B |
+| D | Lemma 2.25 (2): $[P][G_1\cdots G_i]=[P][G]$ modulo $L_{d-1}$, $G$ the remainder | B |
+| E | the map $K^{MW}_*(F[T]/P)\to L_d/L_{d-1}$, by checking the four relations on operators | B, D |
+| F | assembly by induction on $d$; Morel says "as in" Milnor's paper, so the assembly is to be written | A, C, E |
+
+**1.6b, Theorem 2.27 (ms p. 77), axiom (B4) (p. 50):** $v$ a discrete valuation on $F$ with uniformizer
+$\pi$, $P\in\mathcal{O}_v[T]$ primitive irreducible, $Q\in\kappa(v)[T]$ monic irreducible;
+$\partial^{\pi,P}_Q$ is defined by the two rows of diagram (2.5). (i) If $Q\nmid\overline P$ then
+$\partial^{\pi,P}_Q=0$. (ii) If $Q$ divides $\overline P$ exactly once, $\overline P=QR$, then
+$\partial^{\pi,P}_Q=-\langle-\overline R\rangle\,\partial^\pi_Q$, where $\partial^\pi_Q$ is the residue of
+the discrete valuation ring $(\mathcal{O}_v[T]/P)_Q$ with uniformizer $\pi$. **Formalize this form.** The
+printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
+
+| Piece | Content | Needs |
+|---|---|---|
+| G | the definition of $\partial^{\pi,P}_Q$ from the two rows; fix the convention monic against primitive | 1.6a's statement |
+| H | the commutative algebra of $(\mathcal{O}_v[T]/P)_Q$ | — |
+| I | Lemma 2.28, case $Q\nmid\overline P$ (uses an $\alpha\in\mathcal{O}_v$ with $G_1(\alpha)$ a unit: infinite $\kappa(v)$) | A, D |
+| J | Lemma 2.28, case $Q\mid\overline P$ | H |
+| K | reduction to infinite $\kappa(v)$: $F\to F(S)$ with the Gauss valuation, both rows natural (Lemma 2.19, $e=1$), injectivity from 1.6a | G |
+| L | the induction on $\deg P$ and the two cases; "$d=1$ is also easy" is unwritten | G, I, J, K |
+
+- **Sizes:** 1.6b is about one and a half to two times 1.6a (the reader agent's estimate).
+- **Traps.** The text extract of the manuscript drops every $\epsilon$ and every overline: **read formulas
+  from the page images** (`morel_ms.pdf`, PDF page = printed page). Theorem 2.24 uses monic $P$, Theorem
+  2.27 primitive $P$ as uniformizer; they differ by $\langle$leading coefficient$\rangle$, and Lemma 2.25 (2)
+  is applied to a primitive $P$. Lemma 2.28's case 2 needs representatives of degree $<d$, which is clear
+  only when the leading coefficient of $P$ is a unit.
+- **Misprints noticed on these pages** (indices, "in $F[T]$" for $\mathcal{O}_v[T]$, the restatement of
+  (ii) without the unit) are listed in §5 for the atlas's Dissent list; do not fix the mathematics silently.
+- **For Milnor K-theory:** deduce (HA) and (B4) from `toMilnor` (`toMilnor_milnorWittResidue`), as Morel
+  does (Lemma 2.32 with $R_*=(\eta)$), unless 1.5 already gives (HA).
+- **Done when** both theories satisfy `HA` and `B4`, two `Prop`s on a `ResidueTheory`.
 
 ### 1.7 Dimension-two local rings: the complex (M)
 
@@ -217,12 +285,15 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
 - **State as `Prop`s** on a `ResidueTheory`: `Lemma143 M` (the map (1.7) is onto for every such $A$,
   $y_0$) and `B5 M` (Morel's (B5): the kernel of (1.7) is $M_{*-1}(\mathcal{O}_{y_0,z})$).
 
-### 1.8 Lemmas 1.38 to 1.41, and 1.43 for $(\mathbb{A}^1_U)_z$ (M)
+### 1.8 Lemmas 1.38 to 1.40, and 1.43 for $(\mathbb{A}^1_U)_z$ (M)
 
 - From (HA) and (B4): Lemma 1.38 ((A1)(ii), (A3)), the diagram (1.3), Lemma 1.39, Corollary 1.40 (the
   complex of the localization of $\mathbb{A}^1_{\mathcal{O}_v}$ at a closed point of the special fibre),
-  Corollary 1.41 ((A2')), and the first paragraph of the proof of Lemma 1.43: `Lemma143` holds when
-  $A=(R[T])_q$ for a discrete valuation ring $R$.
+  and the first paragraph of the proof of Lemma 1.43: `Lemma143` holds when $A=(R[T])_q$ for a discrete
+  valuation ring $R$. Not Corollary 1.41: it uses the presentation lemma and (A4) does not need it
+  ((A2') is about the points of codimension 2, and a local scheme of dimension 2 has one).
+- **State it for every closed point** of the special fibre $\mathbb{A}^1_{\kappa(v)}$, also with residue
+  field inseparable over $\kappa(v)$: package 2.4 produces such points when $z$ is not closed.
 - **Read first:** ms pp. 49 to 55.
 
 ### 1.9 The datum with specializations: (D3), (A3), (A4) (S)
@@ -241,40 +312,51 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
 - **Route (Morel, pp. 26 to 28):** $d=2$ is (A4)(ii); transpositions of neighbours by the case $d=2$;
   two systems differ by a matrix in $GL_d(A)$; units do not change the flag, so $SL_d(A)$;
   $SL_d(A)=E_d(A)$ for a local ring; an elementary operation $x_1\mapsto x_1+ax_2$ does not change the flag.
-- **Sub-lemma for mathlib:** $SL_d$ of a local ring is generated by transvections (mathlib has
-  `Matrix.TransvectionStruct` and the statement over fields). State and prove it on its own.
+- **Already in TauCeti:** $SL_d$ of a local ring is generated by elementary matrices (§2), for the
+  subgroup `elementarySubgroup` of `GL`. Only a translation to the operations on a system of parameters is
+  left.
 
 ### 1.11 Lemma 1.12: the sheaf on all morphisms (L; split in two agents)
 
 - **1.11a** Restriction along a closed immersion of smooth $k$-schemes: locally a flag of smooth divisors
-  exists (EGA IV 17.12.2; check TauCeti's `Smooth` and `RegularLocalRing/Quotient.lean` for it, else it is
-  a sub-package), the local maps agree on overlaps by 1.10, glue.
+  exists (EGA IV 17.12.2). TauCeti has the ring form (`exists_regularSystem_of_quotient`: the kernel of a
+  surjection of regular local rings is generated by part of a regular system of parameters, so every
+  partial quotient is regular); the statement for schemes, on a neighbourhood, is a sub-package. The local
+  maps agree on overlaps by 1.10; glue.
 - **1.11b** $s(f):=s(\Gamma_f)\circ s(\mathrm{pr}_X)$ for any $f\colon Y\to X$; compatibility of $s(i)$
   with smooth base change; functoriality (ms p. 28 to 29); the presheaf on `SmSite (Spec k)`; it is a
   Nisnevich sheaf because the sheaf condition involves étale maps only, where it is the flat sheaf.
 - **Result.** `UnramifiedDatum.sheafSm (T) : AbSheaf k` with
   `AbSheaf.restrictFlat (T.sheafSm) ≅ T.sheaf k`.
-- **Trap:** Morel's $\mathrm{Sm}_k$ is smooth separated of finite type; our `SmSite` may be larger. Report
-  what hypotheses the construction needed; do not shrink `SmSite`.
+- **Trap:** Morel's $\mathrm{Sm}_k$ is separated of finite type; our `SmSite` has all smooth schemes.
+  The graph of $f\colon Y\to X$ is a closed immersion only for separated $X$; in general it is one locally
+  on $X$, and the sections are a sheaf, so define $s(f)$ locally and glue. Do not shrink `SmSite`.
 
-### 1.12 Theorem 1.46 modulo two hypotheses (M)
+### 1.12 Theorem 1.46 modulo two hypotheses (M to L)
 
-- **Statement.** For a `ResidueTheory` with (HA), (B4): `Lemma143 M → B5 M → ` (A4) holds, so every degree
-  is an `UnramifiedDatum`. Route: Lemma 1.45 (both parts), Lemma 1.47, then the proof of Theorem 1.46 (ms
-  pp. 56 to 59). Lemma 1.47 needs étale coordinates at $z$: a Nisnevich neighbourhood of $z$ étale over
-  $(\mathbb{A}^2_{\kappa(z)})_0$ carrying $(\pi_0,\pi_1)$ to the coordinates.
-- **The transversality step** ("choose $y_2$ transversal to $y_0$ and $y_1$") is where Morel assumes
-  $\kappa(z)$ infinite and cites Remark 1.17. Keep `Infinite (ResidueField A)` as a hypothesis here; its
-  removal is package 2.6.
-- **End of milestone 1:** `KMWSm' k n`, `KMSm' k n : AbSheaf k` as functions of the two hypotheses (and of
-  the infinite residue fields), with their restriction to the flat site. The axioms `KMSm` etc. stay.
+- **Statement.** For a `ResidueTheory` with (HA), (B4), a base field $k_0$ and every regular local
+  $k_0$-algebra $A$ of dimension 2, essentially smooth, with **infinite residue field that is separable
+  over $k_0$**: `Lemma143 M → B5 M → ` (A4) for $A$. State it for an arbitrary base field $k_0$, not for a
+  perfect one: package 2.6 applies it over $k(T)$.
+- **Route:** Lemma 1.45 (both parts), Lemma 1.47, then the proof of Theorem 1.46 (ms pp. 56 to 59).
+- **Sub-lemma for Lemma 1.47 (a package of its own if it grows):** for such $A$ with a regular system of
+  parameters $(\pi_0,\pi_1)$ there are a local étale $A$-algebra $A'$ with the same residue field
+  $\kappa$, containing a copy of $\kappa$ over $k_0$, such that $\kappa[T_0,T_1]_{(T_0,T_1)}\to A'$,
+  $T_i\mapsto\pi_i$, is essentially étale. Route (mine): lift a separating transcendence basis of
+  $\kappa/k_0$ to $A$, adjoin a root of the separable minimal polynomial of a primitive element in an étale
+  neighbourhood. This is where separability of $\kappa/k_0$ is used.
+- **The transversality step** ("choose $y_2$ transversal to $y_0$ and $y_1$") is where the infinite
+  residue field is used: a third parameter $\pi_0+c\pi_1$ with $c$ outside finitely many residues.
+- **End of milestone 1:** `KMWSm' k n`, `KMSm' k n : AbSheaf k` for a perfect field `k`, as functions of
+  the hypotheses `Lemma143`, `B5` and of (A4) for finite residue fields (package 2.6), with their
+  restriction to the flat site. The axioms `KMSm` etc. stay.
 
 ## 4. Milestone 2: the presentation lemma; the sheaves on all morphisms
 
 Removes `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
 
-Order: 2.1 and 2.3 are independent of everything; 2.2 uses 2.1's statement; 2.4 needs 2.1 to 2.3.
-2.5 needs 2.4 and 1.7, 1.8. 2.6 is a reading task that should be done **first**. 2.7 needs all.
+Order: 2.1, 2.2 and 2.3 are independent of everything; 2.4 needs 2.1 to 2.3.
+2.5 needs 2.4 and 1.7, 1.8. 2.6 needs 1.12's statement. 2.7 needs all.
 
 ### 2.1 Finiteness for all linear projections outside a closed set (S to M)
 
@@ -285,83 +367,126 @@ Order: 2.1 and 2.3 are independent of everything; 2.2 uses 2.1's statement; 2.4 
 - **Route (the source's, half a page):** over the function field of the space of matrices each coordinate
   $x_i$ satisfies an algebraic relation with the generic linear forms; a shear makes it integral; $a$ is the
   product of the leading coefficients.
-- **Build on** TauCeti, `RingTheory/NoetherNormalization.lean` (`finite_aeval_shear`,
-  `exists_linear_normalization`): it gives one matrix, and only when $\dim Z=d-1$. Check first whether its
-  proof already yields "all matrices outside a hypersurface"; if so this package is a corollary there.
-- **Why the open set:** package 2.2 needs the same $\psi$ to satisfy a second condition.
+- **Build on** TauCeti, `RingTheory/NoetherNormalization.lean`: `exists_linear_normalization` gives one
+  matrix only (checked), but its step `finite_aeval_shear` holds for every direction whose leading form does
+  not vanish, which is the open condition; the induction has to be redone keeping the conditions.
+- **Why the open set:** package 2.2 (i) needs the same $\psi$ to satisfy a second condition.
+- **Checked by a second reader:** the source's proof is correct also for $Z$ not reduced or reducible and
+  for $d=1$.
 
 ### 2.2 Étale coordinates at a closed point with prescribed values (M)
 
-- **Statement (ours).** $k$ infinite, $X=\operatorname{Spec}A\subset\mathbb{A}^N_k$ smooth of dimension
-  $d$, $s\in X$ a closed point with $\kappa(s)/k$ separable, $T\subset X$ a finite set of closed points not
-  containing $s$, and a non-zero polynomial $a$ as in 2.1. Then there are a matrix $C$ with $a(C)\ne0$ and
-  $\upsilon\in A$ such that $\varphi=(\psi_C,\upsilon)\colon X\to\mathbb{A}^d_k$ is étale at $s$, induces an
-  isomorphism $\kappa(\varphi(s))\cong\kappa(s)$, and $\varphi(y)\ne\varphi(s)$ for $y\in T$.
-- **Route:** the differentials of the coordinates span $\Omega_{A/k}\otimes\kappa(s)$, of dimension $d$;
-  "the $d-1$ forms $d\psi_C$ are independent at $s$" is the non-vanishing of a polynomial over $\kappa(s)$
-  in $C$, so it and $a$ have a common non-zero over the infinite $k$. Then $\upsilon$ by the Chinese
-  remainder theorem in $A$: modulo $\mathfrak{m}_s^2$ a primitive element of $\kappa(s)/\kappa(\psi(s))$
-  plus an element of $\mathfrak{m}_s$ whose differential completes $d\psi_C$ (separability makes
-  $\mathfrak{m}_s/\mathfrak{m}_s^2\to\Omega\otimes\kappa(s)$ injective); modulo $\mathfrak{m}_y$, $y\in T$, a
-  constant of $k$ whose image differs.
-- **Needs:** étale at a point from independent differentials between smooth schemes of the same dimension.
-  Look in mathlib (`RingTheory/Unramified/LocalStructure.lean`, `RingTheory/Smooth/`) and TauCeti
-  (`Morphisms/Smooth/EtaleCoordinates.lean`) for the pointwise criterion before proving one.
-- **Trap:** the order of choices. $T$ is the rest of the fibre $\psi_C^{-1}(\psi_C(s))\cap Z$, so it depends
-  on $C$: choose $C$ first, then $T$, then $\upsilon$. State the lemma in two parts accordingly.
+Notation for 2.2 and 2.4: $X=\operatorname{Spec}\mathcal{O}(X)$ closed in $\mathbb{A}^N_{k_0}$, smooth and
+integral of dimension $d$; $s\in X$ a closed point with $\kappa(s)/k_0$ separable; $w=\varphi(s)$.
 
-### 2.3 A section of an étale local algebra (S)
+- **Part (i), the choice of $\psi$** ($k_0$ infinite). For every non-zero polynomial $a$ in the entries of a
+  $(d-1)\times N$ matrix there is a matrix $C$ over $k_0$ with $a(C)\ne0$ such that the differentials of the
+  $d-1$ linear forms $\psi_C$ are linearly independent in $\Omega_{X/k_0}\otimes\kappa(s)$.
+  Route: independence is the non-vanishing of one of the $(d-1)$-minors, polynomials in $C$ with
+  coefficients in $\kappa(s)$, not in $k_0$; one of them is not identically zero because the coordinate
+  differentials span. Its product with $a$ is a non-zero polynomial over $\kappa(s)\supseteq k_0$, and a
+  non-zero polynomial over an extension of an infinite field has a non-zero with coordinates in that field.
+- **Part (ii), the choice of $\upsilon$** (any $k_0$). For every such $C$ and every finite set $E$ of
+  closed points of $X$ not containing $s$ there is $\upsilon\in\mathcal{O}(X)$ such that
+  $\varphi=(\psi_C,\upsilon)\colon X\to\mathbb{A}^d_{k_0}$ is étale at $s$,
+  $\kappa(\varphi(s))\to\kappa(s)$ is an isomorphism, and $\varphi(y)\ne\varphi(s)$ for $y\in E$.
+  Route: the Chinese remainder theorem in $\mathcal{O}(X)$. Modulo $\mathfrak{m}_s^2$ take $e+m$: $e$ lifts
+  a primitive element of $\kappa(s)/\kappa(\psi_C(s))$, and $m\in\mathfrak{m}_s$ is chosen **after** $e$ so
+  that $d(e+m)$ lies outside the span of $d\psi_C$ at $s$. That is possible because
+  $\mathfrak{m}_s/\mathfrak{m}_s^2\to\Omega_{X/k_0}\otimes\kappa(s)$ is bijective, and this is where
+  $\kappa(s)/k_0$ separable is used (for inseparable $\kappa(s)$ it fails: $x^p-a$ has zero differential),
+  as it is for the primitive element. Modulo $\mathfrak{m}_y$, $y\in E$: a constant $c\in k_0$; any $c$ if
+  $\kappa(s)\ne\kappa(\psi_C(s))$, and $c\ne\upsilon(s)$ otherwise.
+- **Why two parts:** 2.4 applies (ii) to $E=(\psi_C^{-1}(\psi_C(s))\cap Z)\smallsetminus\{s\}$, which
+  depends on $C$. A single statement "given $E$ there are $C$ and $\upsilon$" is useless there.
+- **Needs:** étale at a point from differentials that are a basis at the point. Not in the libraries as one
+  statement; the pieces are there (§2): a basis at a point spreads to a neighbourhood
+  (`exists_sub_one_mem_and_basis_localizationAway`), and a basis of differentials gives an étale map
+  (`etale_aeval_of_basis`). No separability is needed for this criterion itself.
 
-- **Statement:** a local ring $B'$ that is a localization of an étale algebra over a local domain $B_0$ and
-  has a quotient isomorphic to $B_0$ (as a $B_0$-algebra) equals $B_0$. Used after (G) for "the only prime
-  above $\mathfrak{p}_0$".
-- **Route:** the kernel of an étale algebra onto its base is generated by an idempotent; a local ring has
-  only the trivial ones.
+### 2.3 A section of an unramified local algebra (S)
+
+- **Statement:** let $B_0$ be a local ring, $C$ an unramified $B_0$-algebra essentially of finite type,
+  $B'$ a localization of $C$ that is local with $B_0\to B'$ local, and $\sigma\colon B'\to B_0$ a
+  surjective $B_0$-algebra map. Then $\sigma$ is an isomorphism. "$B_0$ a domain" is not needed; "as a
+  $B_0$-algebra" is.
+- **Used after (G) twice:** with $B_0=B/(I\cap B)$ and $B'=A/(I\cap B)A$ for $I=(I\cap B)A$; with
+  $B_0=B/\mathfrak{p}_0$ for $\mathfrak{p}=\mathfrak{p}_0A$ and the uniqueness of the prime.
+- **Route:** the kernel is finitely generated and equal to its square, and lies in the maximal ideal of
+  $B'$: Nakayama. Or by TauCeti's `exists_isIdempotentElem_ker_eq_span` (§2) and "a local ring has only the
+  trivial idempotents".
 
 ### 2.4 The local presentation statement (G) (M)
 
-- **Statement:** (G) of §1 for $k$ infinite and perfect, for every point $z$ and every dimension of $A$
-  (the applications use dimension 2). Also the open form: the conclusion holds on a neighbourhood of
-  $\varphi(s)$.
-- **Route (Colliot-Thélène–Hoobler–Kahn, Lemmas 3.2.1 and 3.5.1, at one point):** choose a closed point
-  $s\in\overline{\{z\}}$ and an affine smooth $X\ni s$ in $\mathbb{A}^N$ with $Z\subset X$ closed inducing
-  $I$ at $z$. By 2.1 and 2.2, $\psi|_Z$ is finite, so $\varphi|_Z$ is finite and
-  $M:=(\varphi_*\mathcal{O}_Z)_q$ is a finite module over $\mathcal{O}_q$, $q=\varphi(s)$. Modulo
-  $\mathfrak{m}_q$ it is the fibre of $Z$ over $q$, which is supported at $s$ and is a quotient of
-  $\mathcal{O}_{X,s}/\mathfrak{m}_q=\kappa(s)=\kappa(q)$. Nakayama: $\mathcal{O}_q\to M$ is onto, and onto
-  on a neighbourhood $W$ of $q$, so $Z\cap\varphi^{-1}(W)\to W$ is a closed immersion. The point $z$ lies in
-  $\varphi^{-1}(W)$ and in the étale locus because both are open and contain $s$; localize at $z$.
-- **Then** $R=\mathcal{O}_{\mathbb{A}^{d-1},\psi(z)}$ has dimension $\dim A-1$ since $\kappa(z)$ is finite
-  over $\kappa(\psi(z))$; with 2.3, the corollary on the primes over $I$ (§1, after (G)).
+- **Statement:** (G) of §1, and its consequences listed there. State it for $A$ the localization at a prime
+  of a smooth $k_0$-algebra of finite type; the passage from 1.7's hypotheses
+  (`EssFiniteType`, `FormallySmooth`, local) to this form is a small item of this package.
+- **Setting up (not in the source for a single point; ours):** $X$ an affine open neighbourhood of a closed
+  point $s\in\overline{\{z\}}$ with $\kappa(s)/k_0$ separable, connected, hence integral, of dimension
+  $d=\dim A+\operatorname{trdeg}\kappa(z)/k_0$, closed in some $\mathbb{A}^N$. $Z=V(J)$ with
+  $J=\ker(\mathcal{O}(X)\to A/I)$: then $JA=I$, $J\ne0$ so $\dim Z\le d-1$ (this uses $X$ integral), and
+  $z\in Z$ because $I$ is proper, so $s\in Z$. Nothing else about $Z$ is used; it need not be reduced.
+- **Route (Colliot-Thélène–Hoobler–Kahn, Lemmas 3.3.1 and 3.5.1, at the one point $s$):** take $a$ from
+  2.1 for $Z$, $C$ from 2.2 (i), $E$ the rest of the fibre of $\psi_C|_Z$ through $s$ (finite, since
+  $\psi_C|_Z$ is finite), $\upsilon$ from 2.2 (ii). Then $\varphi|_Z$ is finite, and
+  $M:=(\varphi_*\mathcal{O}_Z)_w$ is a finite module over $\mathcal{O}_w:=\mathcal{O}_{\mathbb{A}^d,w}$.
+  The fibre of $\varphi|_Z$ over $w$ is $\{s\}$, so $M/\mathfrak{m}_wM$ is a quotient of
+  $\mathcal{O}_{X,s}/\mathfrak{m}_w\mathcal{O}_{X,s}=\kappa(s)=\kappa(w)$ ($\varphi$ is unramified at $s$).
+  Nakayama on the cokernel: $\mathcal{O}_w\to M$ is onto, and onto over a basic open $W\ni w$, so
+  $Z\cap\varphi^{-1}(W)\to W$ is a closed immersion.
+- **From $s$ to $z$:** $z$ is a generization of $s$, so it lies in $\varphi^{-1}(W)$ and in the étale
+  locus. Then $B=\mathcal{O}_{\mathbb{A}^d,\varphi(z)}=R[T]_{\mathfrak q}$ with
+  $R=\mathcal{O}_{\mathbb{A}^{d-1},\psi(z)}$, $B\to A/I$ is onto, and $\kappa(\varphi(z))=\kappa(z)$.
+- **The dimension of $R$:** $\dim A=\dim B$ (essentially étale, local) and
+  $\dim B=\dim R+\dim B/\mathfrak{m}_RB$ (flat, local); $B/\mathfrak{m}_RB$ is a localization of
+  $\kappa(R)[T]$ at a maximal ideal, because $\kappa(z)$ is finite over $\kappa(R)$ ($z\in Z$, and $Z$ is
+  finite over $\mathbb{A}^{d-1}$). So $\dim R=\dim A-1$ and $\mathfrak q$ is a closed point of the special
+  fibre, as package 1.8 wants. Do not argue with transcendence degrees.
+- **Trap:** for $z$ not closed, $\kappa(R)$ is imperfect in characteristic $p$ and $\kappa(z)/\kappa(R)$ may
+  be inseparable; package 1.8 must be stated for every closed point of $\mathbb{A}^1_{\kappa(R)}$.
 - **Not needed for this route:** the dimensions of incidence varieties, Chevalley's theorem and the descent
   from the algebraic closure (the source's Lemmas 3.4.1 to 3.4.3), fibrations into curves, Zariski's main
   theorem, Česnavičius's Lemma 6.3. If the route fails, the source's own proof (plan §9) is the fallback;
-  it needs those.
+  it needs those. An "open form" of (G) (étale along $Z$ near $s$) is not needed by any package.
 
 ### 2.5 Lemma 1.43, and (B5) for Milnor–Witt K-theory (L)
 
 - **Lemma 1.43** from (G) and package 1.8: an element supported on $y_1,\dots,y_r$ comes from
   $M(K(T))$ by the commutative square of ms p. 55.
-- **(B5):** read ms pp. 81 to 83 in full first (Lemma 2.29, Theorem 2.30, Lemma 2.31, and the text
-  between, which was only skimmed for this plan). Lemma 2.31 is the computational heart: a symbol in
+- **(B5):** ms pp. 81 to 83 (Lemma 2.29, Theorem 2.30, Lemma 2.31; read for this plan, and (G) is enough
+  for each use: in 2.29 with $I$ the ideal of $y_0$, in 2.30 and 2.31 with $I$ the ideal of
+  $Y\cup y_0$, where "$A/(\prod\pi_j)=B/(\prod\pi_j)$" is the surjectivity in (G)). Lemma 2.31 is the
+  computational heart: a symbol in
   $K^{MW}_n(F)$ whose factors are supported on $Y$ is, modulo unramified classes, the image of a symbol of
   $K^{MW}_n(E(T))$.
 - **Milnor K-theory:** by `toMilnor`, as in 1.6; or directly, where the classical argument is shorter.
   Lemma 2.35 (kernels and images inherit the axioms) is only needed if a third theory is wanted.
 
-### 2.6 Finite fields: a reading task with a decision (S; do first)
+### 2.6 Finite fields: Remark 1.17 as a lemma (M)
 
-- **Question.** The statements are over every perfect field, finite ones included, and 2.1 to 2.4 need an
-  infinite field. Morel removes finite residue fields by Remark 1.17: if $S(F)\to S(F(T))$ is injective, the
-  axioms may be checked after base change to $k(T)$. Check line by line: (a) which axioms the remark covers
-  ((A4) is an equality and an inclusion of subsets); (b) that 2.2 and 2.4 hold for the points that occur
-  over the **imperfect** field $k(T)$: they are base changes of points over $k$, whose residue fields
-  $\kappa(z)(T)$ are separable over $k(T)$ (mine; check), while the source's Theorem 3.1.1 asks only for an
-  infinite field; (c) that our `UnramifiedTheory` and `ResidueTheory` make sense over $k(T)$ without change.
-- **If it holds:** 1.12 loses `Infinite (ResidueField A)` by a base-change lemma, and 2.4 is stated with
-  "$\kappa(s)/k$ separable" instead of "$k$ perfect". **If not:** Hogadi–Kulkarni's theorem (arXiv
-  1612.09393, Theorem 1.1) becomes a package of its own, larger than 2.1 to 2.4 together; report to Konrad
-  before starting it.
+Read for this plan: Remark 1.17 and its three uses ((A4) in Theorem 1.46, twice in the proof of
+Theorem 2.27). Morel's argument is four lines; what follows is our reading of what it needs.
+
+- **Statement.** Let $k$ be a perfect field, $A$ a regular local essentially smooth $k$-algebra of
+  dimension 2 and $A(T):=A[T]_{\mathfrak{m}A[T]}$. If (A4) holds for $A(T)$ over the base field $k(T)$,
+  then (A4) holds for $A$ over $k$. So (A4) for infinite, separable residue fields (1.12 with 2.4, 2.5)
+  gives (A4) for every $A$ over a perfect $k$.
+- **What it uses:** $A(T)$ is regular local of dimension 2, essentially smooth over $k(T)$, with residue
+  field $\kappa(T)$, infinite and separable over $k(T)$. Its height-one primes are the $\mathfrak{p}A(T)$
+  and primes meeting $A$ in $0$, whose valuations are trivial on $\operatorname{Frac}A$ (classes from
+  $\operatorname{Frac}A$ are unramified there, `map_mem_of_ord_eq_zero`). Specialization commutes with
+  $F\to F(T)$ ((A3)(i), ramification index 1). $M(F)\to M(F(T))$ is injective, and a class of $M(F)$ that
+  becomes unramified for the Gauss extension of a valuation was unramified: both from (HA) and (B3).
+- **Why the theory needs no change:** `UnramifiedTheory` and `ResidueTheory` are functors on all fields of
+  a universe and do not know the base field; only "essentially smooth over" does.
+- **Consequence for 2.2, 2.4, 2.5:** they are stated over an infinite base field $k_0$ with
+  "$\kappa(s)/k_0$ separable", not over a perfect one, because $k(T)$ is imperfect in characteristic $p$.
+  In 2.4 the closed point $s\in\overline{\{z\}}$ must then be chosen with separable residue field: such
+  points are dense when $\kappa(z)/k_0$ is separable.
+- **Inside Theorem 2.27** the remark is used at the level of fields (replace $F$, $v$ by $F(T)$ and the
+  Gauss extension); that is part of package 1.6b.
+- **Not covered:** nothing here uses Hogadi–Kulkarni's theorem. If this package fails, that theorem becomes
+  a package of its own; report to Konrad before starting it.
 
 ### 2.7 The definitions, and the statements (M)
 
@@ -378,12 +503,38 @@ Order: 2.1 and 2.3 are independent of everything; 2.2 uses 2.1's statement; 2.4 
 - **Done when** the four axioms are gone from `Core.lean`, the audit shows the 11 statements free of them,
   `STATUS.md` numbers are regenerated, and `CHANGELOG.md` has the entry.
 
-## 5. What is not known yet
+## 5. What is not known yet, and what was checked
 
-- The proofs of Theorem 2.24 (ms p. 73), Theorem 2.27 (p. 77) and of pp. 81 to 83 were not read line by
-  line; their sizes (1.6, 2.5) are the least certain.
-- The route of 2.2 and 2.4 is ours, assembled from Colliot-Thélène–Hoobler–Kahn's proof (read) and not
-  checked in Lean. Gabber's paper of 1994 is not in the library and is not needed.
-- Whether TauCeti has the local flag of smooth divisors of a closed immersion (1.11a) and enough of
-  "essentially smooth" for 1.7 was not checked beyond the file names in §2.
-- (G) and its consequences are an argument of this file, not checked in Lean and not from a source.
+Checked on 2026-12-14 by reading, with four reader agents whose main claims I compared with the pages I had
+read myself (no Lean was written):
+
+- the route of 2.1 to 2.4 against Colliot-Thélène–Hoobler–Kahn §3, step by step: sound; the statement of (G)
+  was corrected ($R$ is a discrete valuation ring only for $\dim A=2$), 2.2 was split in two and its
+  construction of $\upsilon$ corrected;
+- where the lemma and Remark 1.17 enter Morel's proofs (§1): Corollary 1.41 uses the lemma, Theorem 2.27
+  uses the remark;
+- the proofs of Theorems 2.24 and 2.27 with the page images (1.6), and pp. 81 to 83 against (G) (2.5);
+- the libraries (§2) and the sources of the three field hypotheses (1.1 to 1.3).
+
+Not known:
+
+- **Sizes.** S, M, L are estimates of someone who has not built the package. The least certain are 1.6b,
+  1.11 and 2.5. No package was sized against a count of lines.
+- **Package 2.6** is our reading of a four-line remark. Its statement about $A(T)$ was not compared with a
+  second source and not reviewed by a second reader.
+- **Lemma 1.47's sub-lemma** (1.12) has a route of ours and was not reviewed.
+- **(G) and its consequences** are an argument of this file, reviewed but not checked in Lean.
+- **Lemma 1.12** (1.11) was read for its statement and structure only; the gluing for schemes that are not
+  separated is ours.
+- **`GWtilde`** (1.3) rests on an unproved remark of Morel until Cazanave's paper is read.
+- **The two statements over $\mathbb{Z}_{(r)}$** (2.7) wait for Konrad's decision on their meaning.
+
+For the atlas, not for Lean (to check on the page images, then enter as Dissent errata or in the checks):
+
+- Colliot-Thélène–Hoobler–Kahn, proof of Lemma 3.5.1: "is an isomorphism" should be "is surjective" (the
+  left side is not finite over $k[U_1,\dots,U_{d-1}]/\mathfrak a$); seen in the text extract. Lemma 3.4.1:
+  two index slips reported by a reader agent.
+- Morel ms pp. 74 to 80: slips of indices, "in $F[T]$" for $\mathcal{O}_v[T]$, the restatement of
+  Theorem 2.27 (ii) without the unit, $P$ "monic" where irreducible is meant (reported by a reader agent).
+- Ormsby–Röndigs: the range with $2n$ in the introduction against $n$ in Corollary 4.9; `CharZero` in our
+  entry against characteristic not 2 in the source (reported by a reader agent).
