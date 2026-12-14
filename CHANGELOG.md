@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Lean: vector bundles on a scheme and their K-groups
+
+- `VectorBundleExact.lean` (step 1 of milestone 3, without the sheaf): the finite locally free sheaves as an exact
+  category, pullback exact along every morphism, `VectorBundleK n X` and the presheaf of `K_{n+1}`. Removes no
+  placeholder yet.
+
 ## 2026-12-14 — Lean: (B5) proved; the K-theory sheaves on all morphisms are definitions (milestone 2)
 
 - `MorelTransversalModel.lean`: the axiom (B5) holds for Milnor–Witt and Milnor K-theory over every field
