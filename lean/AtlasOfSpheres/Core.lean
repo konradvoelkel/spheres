@@ -28,6 +28,7 @@ import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorWittSheaf
 import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.WittSheaves
+import AtlasOfSpheres.SmKTheory
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -145,43 +146,28 @@ noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : �
     (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
   motivicPiAb X (a - b - 1) b
 
-/-! Unramified Milnor–Witt K-theory `𝐊^{MW}_n` over a field is a real definition since 2026-12-11
-(`AtlasOfSpheres/MilnorWittSheaf.lean`): `KMW k n`, Morel's unramified sheaf on the smooth
-`k`-schemes with the flat morphisms, with sections `K^{MW}_n(k)` over `Spec k`
-(`KMW.sectionsEquiv`). The atlas's values over a field use it. Its extension to all morphisms of
-smooth schemes is not formalized; the statements about sheaves on all morphisms use the placeholder
-`KMWSm`, and no link between the two is stated. -/
-
-/-- Placeholder: the extension of unramified Milnor–Witt K-theory `𝐊^{MW}_n` (`KMW`) to the smooth
-`k`-schemes with all morphisms (Morel, *`𝔸¹`-algebraic topology over a field*, §2.2). -/
-axiom KMWSm (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
-
-/-! Unramified Milnor K-theory `𝐊^{M}_n` over a field is a real definition since 2026-12-11
-(`AtlasOfSpheres/MilnorKM.lean`): `KM k n`, Morel's unramified sheaf on the smooth `k`-schemes with
-the flat morphisms (his Proposition 1.8), with sections `K^M_n(k)` over `Spec k`
-(`KM.sectionsEquiv`). The atlas's values over a field use it. Its extension to all morphisms of
-smooth schemes (his Theorem 1.11) is not formalized; the statements about sheaves on all morphisms
-use the placeholder `KMSm`, and no link between the two is stated. -/
-
-/-- Placeholder: the extension of unramified Milnor K-theory `𝐊^{M}_n` (`KM`) to the smooth
-`k`-schemes with all morphisms, Morel's Theorem 1.11. -/
-axiom KMSm (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
+/-! Unramified Milnor–Witt and Milnor K-theory are real definitions. Over a field, `KMW k n` and
+`KM k n` (`AtlasOfSpheres/MilnorWittSheaf.lean`, `MilnorKM.lean`) are Morel's unramified sheaves on
+the smooth `k`-schemes with the flat morphisms, with sections `K^{MW}_n(k)` and `K^M_n(k)` over
+`Spec k`. Over a perfect field, `KMWSm k n` and `KMSm k n` (`AtlasOfSpheres/SmKTheory.lean`) are
+their extensions to all morphisms of smooth schemes. -/
 
 /-! The Grothendieck–Witt sheaf `𝐆𝐖` and the Witt sheaf `𝐖` over a field are real definitions since
 2026-12-11 (`AtlasOfSpheres/WittSheaves.lean`): `GW k` and `WittSheaf k`, unramified Milnor–Witt
 K-theory in degrees `0` and `-1` on the smooth `k`-schemes with the flat morphisms. With `2`
 invertible their sections over `Spec k` are TauCeti's `WittGrothendieckRing k` and `WittRing k`
 (`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). The atlas's values over a field use them. Their
-extensions to all morphisms, and the sheaves over a base that is not a field, are the placeholders
-`GWSm` and `WittSheafSm`; no link is stated. -/
+extensions to all morphisms over a perfect field are `GWSm k` and `WittSheafSm k`
+(`AtlasOfSpheres/SmKTheory.lean`). The sheaves over a base that is not a field are the placeholders
+`GWSmOverRing` and `WittSheafSmOverRing`; no link is stated. -/
 
-/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖` on the smooth `k`-schemes with all morphisms,
-over a field the extension of `GW`. -/
-axiom GWSm (k : Type u) [CommRing k] : AbSheaf k
+/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a base that is not
+a field, with all morphisms. -/
+axiom GWSmOverRing (k : Type u) [CommRing k] : AbSheaf k
 
-/-- Placeholder: the Witt sheaf `𝐖` on the smooth `k`-schemes with all morphisms, over a field
-the extension of `WittSheaf`. -/
-axiom WittSheafSm (k : Type u) [CommRing k] : AbSheaf k
+/-- Placeholder: the Witt sheaf `𝐖` on the smooth schemes over a base that is not a field, with
+all morphisms. -/
+axiom WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k
 
 /-- The motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)` over `Spec k`, for all integers
 `s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension

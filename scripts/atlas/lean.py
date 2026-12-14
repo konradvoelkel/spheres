@@ -115,7 +115,7 @@ REQUIRE = {
     "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
 }
 # sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm`, `KMWSm`, `GWSm` and
-# `WittSheafSm` are the placeholders for the sheaves on all morphisms of smooth schemes (Core.lean)
+# `WittSheafSm` are the sheaves on all morphisms of smooth schemes over a perfect field (SmKTheory.lean)
 SHEAF_LEAN = {
     "KMW": "KMWSm {k} #0",
     "KM": "KMSm {k} #0",
@@ -136,6 +136,21 @@ SHEAF_SECTIONS_LEAN = {
 # the bases that are not fields (`BASE_FIELD`): these definitions need a field, so the sections over such a
 # base stay with the placeholder
 NOT_A_FIELD = frozenset({"ℤ", "(IntLocalization r)"})
+# the sheaves on all morphisms over such a base: placeholders (Core.lean). `KMWSm` and `KMSm` have none; no statement
+# needs one, and one that did would not type-check
+SHEAF_OVER_RING_LEAN = {
+    "GW": "GWSmOverRing {k}",
+    "W": "WittSheafSmOverRing {k}",
+}
+
+
+def _sheaf_on_all_morphisms(name: str, fld: str) -> str:
+    """The Lean sheaf on all morphisms of smooth schemes over the base `fld`."""
+    if fld in NOT_A_FIELD:
+        return SHEAF_OVER_RING_LEAN.get(name, SHEAF_LEAN[name])
+    return SHEAF_LEAN[name]
+
+
 # the atlas's Lean namespace and folder
 FOLDER = {
     "motivic_unstable": "Unstable",
@@ -772,7 +787,7 @@ def group(t: T.Term, ctx: Ctx) -> str:
         )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
-            sh = SHEAF_LEAN[t.id]
+            sh = _sheaf_on_all_morphisms(t.id, ctx.fld)
             if ctx.fld not in NOT_A_FIELD:
                 sh = SHEAF_SECTIONS_LEAN.get(t.id, sh)
             return f"({_fill(sh, t.idx, ctx)}).sections"
@@ -829,7 +844,7 @@ def sheaf(t: T.Term, ctx: Ctx) -> str:
         )
     if isinstance(t, T.Sym):
         if t.id in SHEAF_LEAN:
-            return _fill(SHEAF_LEAN[t.id], t.idx, ctx)
+            return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
         sym = ctx.symbols.get(t.id) or {}
         if sym.get("role") == "cell":
             return _cell_symbol(sym, t, ctx, "sheaf")

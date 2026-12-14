@@ -51,14 +51,14 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         (
             "a2_minus_0_line",
             # π_{1+b,b} has degree 1: a sheaf of groups, a real definition since 2026-12-10
-            # (`UnstablePiGrp`, MotivicHomotopy.lean); the value is the sheaf on all morphisms: `KMWSm`,
-            # the placeholder for the extension of `KMW`
-            "KMWSm",
+            # (`UnstablePiGrp`, MotivicHomotopy.lean); the value is the sheaf on all morphisms, `KMWSm`, a
+            # real definition since 2026-12-14 (SmKTheory.lean)
+            "",
         ),
         (
             "abh_first_stem_s3",
-            # the sheaf on all morphisms: `KMSm`, the placeholder for the extension of `KM`
-            "GWSheaf KMSm",
+            # `KMSm` is a real definition since 2026-12-14 (SmKTheory.lean); `GWSheaf` is a placeholder
+            "GWSheaf",
         ),
         # the sections of `KM` over the field are a real definition since 2026-12-11 (MilnorKM.lean)
         ("ormsby_padic_milnor_line", ""),
@@ -81,7 +81,10 @@ def test_needs_matches_print_axioms(key: str, axioms: str) -> None:
 def test_needs_closes_over_signatures_and_instances() -> None:
     needs = R.Needs(PHS)
     # the sheaves themselves are real definitions (SmoothNisnevich.lean, 2026-12-10)
-    assert needs("(KMWSm k 1).sections") == ["KMWSm"]
+    assert needs("(KMWSm k 1).sections") == []
+    # the sheaf over a base that is not a field is still a placeholder
+    assert needs("(GWSm k).sections") == []
+    assert needs("(GWSmOverRing k).sections") == ["GWSmOverRing"]
     # `KMW` on the flat morphisms is a real definition since 2026-12-11 (MilnorWittSheaf.lean)
     assert needs("(KMW k 1).sections") == []
     # the stable sheaf is a real definition too (MotivicStable.lean, 2026-12-10)

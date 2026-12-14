@@ -3,14 +3,14 @@ import AtlasOfSpheres.MorelSheafSm
 import AtlasOfSpheres.MilnorWittSheaf
 
 /-!
-# Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes, modulo two statements
+# Milnor–Witt and Milnor K-theory on all morphisms of smooth schemes, from (A4) or (B5)
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The end of the first milestone: Morel's unramified sheaves `K^{MW}_n` and `K^M_n` on the smooth
-`k`-schemes with **all** morphisms, over a perfect field `k`, as functions of what is not yet
-proved (*`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46 with Lemma 1.12; §2.2).
+`k`-schemes with **all** morphisms, over a perfect field `k`, from (A4) or (B5)
+(*`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46 with Lemma 1.12; §2.2).
 
 * `KMWSmOfA4 k n h`, `KMSmOfA4 k n h`: from the axiom (A4) over `k` alone.
 * `KMWSm' k n h5`, `KMSm' k n h5`: from the axiom (B5) over `k` (`B5 k`) alone, which gives (A4)
@@ -18,11 +18,8 @@ proved (*`𝔸¹`-algebraic topology over a field*, manuscript: Theorem 1.46 wit
 * `restrictFlatKMWSm'Iso`, `restrictFlatKMSm'Iso` (and the `OfA4` forms): on the flat morphisms
   they are the sheaves `KMW k n` and `KM k n` that the atlas uses over a field.
 
-Neither (A4) nor (B5) is proved or assumed here. The plan had expected `KMWSm'` to need Lemma 1.43
-and (A4) for finite residue fields as well; it does not. Over a finite field `k` the planned proof
-of (B5) does not apply directly (the presentation lemma needs an infinite field), so the step over
-`k(T)` may have to go through `KMWSmOfA4`. The placeholders `KMWSm` and `KMSm` of `Core.lean` stay,
-and no link between them and these sheaves is stated.
+Neither (A4) nor (B5) is assumed here. (B5) is proved in `MorelTransversalModel.lean`, for every
+field, and `SmKTheory.lean` defines `KMWSm k n` and `KMSm k n` from it.
 -/
 
 universe u

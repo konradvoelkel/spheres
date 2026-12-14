@@ -123,7 +123,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
-- [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
+- [ ] Lean, the K-theory sheaves: the higher Grothendieck–Witt sheaves (`GWSheaf`, milestone 3), and what the two
+  statements over ℤ_(r) mean (placeholders `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's
+  proposal is the unramified sheaf on flat morphisms over a Dedekind base).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
   the symbols, `KMW`, `GW` and `WittSheaf`, Kerz's improved Milnor K-theory) is through; what is next is
@@ -158,12 +160,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   class of $K^M_n(A)$ that is zero in the fraction field is zero in every residue field (induction on the
   dimension; the step at one discrete valuation is proved, `map_residue_comp_eq_zero`); `KMPointwise` in
   degrees 0 and 1; `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
-
-  Resting (Konrad, 2026-12-11; not to be resumed without his word): `KMSm`, the extension of `KM` to all
-  morphisms. `KMSm'` (`MorelSheafSmKTheory.lean`) is that sheaf as a function of Morel's axiom (B5); what is
-  open is (B5) and putting the definition in the place of the placeholder (research plan §4: a route through the
-  completion without Gabber's lemma, not checked in Lean; packages 2.A to 2.C; the two statements over
-  Z_(r) need Konrad's decision on their meaning).
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a

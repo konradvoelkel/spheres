@@ -3,7 +3,7 @@
 > **Status (2026-12-14): a plan, nothing of it is built.** It refines milestones 1 and 2 of
 > `lean-placeholder-milestones.md` (the plan; read its status header first) into packages that an agent
 > with a fresh context can take one at a time. Decided by Konrad: definitions, not axioms; the sheaves on all
-> morphisms are Morel's. **Milestone 1 (§3) was built on 2026-12-14**; milestone 2 (§4) is not started. Where this file
+> morphisms are Morel's. **Milestone 1 (§3) was built on 2026-12-14**, and milestone 2 (§4) on the same day, except the two statements over ℤ_(r). Where this file
 > says "mine", the argument is Claude's and not from a source; check it before building on it.
 
 Sources and what was read are in the plan, §5, §7, §8, §9. Milestone 2 was rewritten the same day after
@@ -454,6 +454,13 @@ printed form has $\overline{P'}/Q'$ for $\overline R$, which needs $Q'\ne0$.
 ## 4. Milestone 2: (B5), and the sheaves on all morphisms
 
 Revised 2026-12-14, after milestone 1 was built. Removes `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
+
+**Built 2026-12-14; the route below held, simpler than written.** 2.A needs neither `affineLine_H2Equiv` nor a ring
+`S` with fraction field `L`: a map of `A` into `O⟦X⟧` with `O` a complete discrete valuation ring is enough
+(`TransversalModel`), and (B4) with the reciprocity sum on the line over `Frac O` does the rest. (⊇) needs purity and
+the lifting of units, proved in `MorelSymbols.lean`. 2.B needs no Cohen structure theorem: the coordinates
+`κ[T₁,T₂]_(T) → A'` are essentially étale, so `A'` lifts to `κ⟦t⟧⟦X⟧` with `T₂ ↦ t + X^N`
+(`MorelTransversalModel.lean`). The two statements over ℤ_(r) still wait.
 
 **What milestone 1 left.** `ResidueTheory.a4_of_B5` gives (A4) over every field from (B5) alone, and
 `KMWSm' k n`, `KMSm' k n` (`MorelSheafSmKTheory.lean`) are the sheaves on all smooth schemes over a perfect

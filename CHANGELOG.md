@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-14 — Lean: (B5) proved; the K-theory sheaves on all morphisms are definitions (milestone 2)
+
+- `MorelTransversalModel.lean`: the axiom (B5) holds for Milnor–Witt and Milnor K-theory over every field
+  (`milnorWittResidueTheory_B5`, `milnorResidueTheory_B5`). The route is ours and avoids Gabber's presentation
+  lemma: a power series model `κ⟦t⟧⟦X⟧` of a regular local ring of dimension two and Weierstrass preparation
+  (`MorelCompletionB5.lean`), with substitution of entries and purity for symbols (`MorelSymbols.lean`,
+  `MorelSymbolTheories.lean`).
+- `SmKTheory.lean`: `KMWSm`, `KMSm`, `GWSm`, `WittSheafSm` over a perfect field are real definitions; 17
+  statements lose these placeholders. The two statements over ℤ_(r) keep placeholders, now named `GWSmOverRing` and
+  `WittSheafSmOverRing`.
+- `lakefile.toml`: `allowNonModules`. Without it Lake repeated one import warning millions of times and aborted with a
+  stack overflow once the import graph grew.
+
 ## 2026-12-14 — Lean: Morel's Theorem 1.46, (A4) from the axiom (B5); milestone 1 is through
 
 - `MorelTheorem146.lean`: for a theory with residues satisfying (HA), (B5) over `k₀` implies (A4) over `k₀`
