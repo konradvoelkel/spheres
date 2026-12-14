@@ -37,6 +37,69 @@ was checked and what was not). Lean signatures below are sketches and were not c
    Commit only your files; never stash, reset, switch branches, push or deploy.
 9. Report: what is proved, what is a `Prop` only, what was not done, what you read.
 
+### 0.1 The prompt for an agent
+
+One text for every package; fill in the number. The paths it names in words (the literature cache, the
+clone of the Stacks formalization) are in the local notes of the machine. The model is chosen when the
+agent is started, not by the prompt. Start with a small independent package (1.1) before 1.6b, 1.11 or 2.5.
+
+```text
+Your task is package <NUMBER> of research/lean-milestones-1-2-work-packages.md in this repository (the
+"Atlas of Spheres"). Do that one package and nothing else.
+
+Background. The atlas records homotopy groups of spheres with their sources, and each entry has a Lean
+statement in lean/AtlasOfSpheres/ (Lean 4 on mathlib and TauCeti). Some statements still rest on
+placeholders: axioms in lean/AtlasOfSpheres/Core.lean that stand for objects nobody has defined yet. The
+plan replaces them by real definitions, cut into packages. The site shows a statement as "proved in Lean"
+only when it is free of axioms and sorry, so a silently weakened statement or a hidden assumption would make
+the atlas claim something false. A precise report of where you got stuck is a good result; a statement bent
+until it compiles is not.
+
+Read first, in this order:
+1. §0 of the work-package file (nine rules; they bind you).
+2. Your package, and the packages it says it needs (their statements only).
+3. The rows of §2 that your package names, then the Lean files and library files themselves. The names in
+   §2 were listed by a reader and not all re-checked: open the file before you rely on a name.
+Do not read the rest of the plan unless your package points there.
+
+What you should know before you start:
+- The Lean signatures in the file are sketches and were never compiled. The mathematical statement is what
+  counts; the Lean form is yours to get right.
+- Where the file says "ours" or "mine", the route is an argument of the plan's author, checked by reading
+  but not in Lean. If a step of such a route fails, stop and report the exact goal and why. Do not repair
+  it by adding a hypothesis or changing a definition.
+- Sources are in the literature cache, folder refs/: morel_ms.pdf and morel_ms.txt (Morel's manuscript; the
+  text file drops every epsilon, overline and index, so use it to find a place and read the formula on the
+  PDF page; PDF page = printed page), cthk_bloch_ogus_gabber.txt (Colliot-Thélène–Hoobler–Kahn). Cite a
+  source only at a locator you have read yourself.
+- The formalized Stacks project is cloned on the larger disk (caches/axiom-stacks/src). Read it for ideas
+  only: never import, copy or build it, and assume its code is of low quality. Ours aims at mathlib's level.
+- lean/.lake/packages/ (mathlib, TauCeti) is read-only.
+
+Working rules for this checkout:
+- Other agents work in the same checkout. Commit each step as soon as its checks pass, only the files you
+  changed, on the current branch. Never stash, reset, switch branches, push or deploy.
+- Build single modules: cd lean && lake build AtlasOfSpheres.<Module>. A full lake build has about 14,000
+  jobs; run it once at the end, in the background. Build and check logs are gigabytes: filter them (tail,
+  grep for "error"), never write them out whole. Do not run ./check.sh.
+- Before a commit: the build of the modules touched; #print axioms of every new theorem shows only propext,
+  Classical.choice, Quot.sound; uv run python scripts/sync_lean_stubs.py --check; uv run pytest -q. If a
+  placeholder or a count changed: uv run python scripts/status_numbers.py, and STATUS.md in the same commit.
+- Documents: a finished item leaves TODO.md; an important change gets a dated line in CHANGELOG.md. Do not
+  edit the plan files except to correct a statement you found wrong, and say so in the report.
+- A misprint in a source is reported, not fixed silently and not entered into the atlas data.
+
+Done means: the package's "Statement" (or its "Done when") holds in Lean without axiom, sorry or
+native_decide, the checks above pass, and the work is committed. If you cannot get there, a smaller true
+result plus the open part stated as a `def … : Prop` (neither proved nor assumed) is acceptable, as long as
+the report says exactly which is which.
+
+Report, in this order: the commit hashes; what is proved (Lean names); what is only a Prop; what is not
+done and the exact goal where it stopped; what you read (source, version, locator); any statement of the
+plan you found wrong or had to change; misprints seen. Say separately what you verified by a build and what
+you only believe.
+```
+
 ## 1. The route, and where Gabber's lemma enters
 
 Morel builds a sheaf on all morphisms in two layers.
