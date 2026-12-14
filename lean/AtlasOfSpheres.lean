@@ -49,6 +49,7 @@ import AtlasOfSpheres.MorelSpecializationDatum
 import AtlasOfSpheres.MorelSpecializationSections
 import AtlasOfSpheres.MorelDivisor
 import AtlasOfSpheres.MorelFlag
+import AtlasOfSpheres.MorelRestriction
 import AtlasOfSpheres.MilnorExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
 import AtlasOfSpheres.MilnorWittFiltration
