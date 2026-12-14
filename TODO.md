@@ -123,9 +123,13 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
-- [ ] Lean, the K-theory sheaves: the higher Grothendieck–Witt sheaves (`GWSheaf`, milestone 3), and what the two
-  statements over ℤ_(r) mean (placeholders `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's
-  proposal is the unramified sheaf on flat morphisms over a Dedekind base).
+- [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`; `research/lean-k-theory-sheaves.md` §4.4).
+  Open: vector bundles on a scheme essentially small and with it the sheaf of `VectorBundleK`; exact categories with
+  duality and the hermitian Q-construction (Schlichting, to read); shifts 1 and 3; negative degrees; `TprimeSheaf`,
+  `FSheaf`. Not yet cut into work packages.
+- [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
+  `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
+  morphisms over a Dedekind base).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
   decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
   the symbols, `KMW`, `GW` and `WittSheaf`, Kerz's improved Milnor K-theory) is through; what is next is
