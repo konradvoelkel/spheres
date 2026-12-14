@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 — Lean: "finite cohomological dimension and level at most 4" is a definition
+
+- `FiniteCdLevelFour k` (`Core.lean`) is no longer a placeholder: $-1$ is a sum of four squares in $k$, and the
+  cohomological dimension of the absolute Galois group of $k$ (TauCeti, over all primes) is finite. Ormsby–Röndigs
+  write $\operatorname{cd}k$ without defining it; this reading is ours. Proved (`FieldHypotheses.lean`): it holds
+  for separably closed fields and $\mathbb{C}$ (with $\operatorname{cd}=0$), and fails for $\mathbb{R}$ and
+  $\mathbb{Q}$.
+
 ## 2026-12-14 — Lean: "contains a quadratically closed subfield" is a definition
 
 - `ContainsQuadClosedSubfield k` (`Core.lean`) is no longer a placeholder: a subfield of $k$ in which every element

@@ -4,6 +4,8 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.Basic.Complex.Basic
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.AbsoluteGaloisGroup
+import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.Basic
 import Mathlib.Topology.Homotopy.HomotopyGroup
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.RingTheory.RootsOfUnity.Basic
@@ -222,11 +224,18 @@ axiom GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k
 /-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
 axiom PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
 
-/-- Placeholder: `k` has finite cohomological dimension and `-1` is a sum of four squares in `k`.
-Neither mathlib nor TauCeti defines the level (`Stufe`) or the cohomological dimension of a field;
-TauCeti has the cohomological dimension of profinite groups, from which `cd k` (of the absolute
-Galois group) could be defined. -/
-axiom FiniteCdLevelFour (k : Type u) [Field k] : Prop
+/-- `-1` is a sum of four squares in `k` (the level of `k` is at most 4), and `k` has finite
+cohomological dimension: TauCeti's `cohomologicalDimension` of the absolute Galois group of `k`,
+the supremum over all primes `p` of the `p`-cohomological dimension, is not infinite.
+
+The hypotheses of Ormsby–Röndigs, arXiv 1906.11670v2, Main Theorem and Corollary 4.9, besides the
+characteristic, which the atlas's statements take separately. The level is their footnote 2 (p. 2).
+The paper writes `cd k` and does not define it; reading it as the dimension over all primes of the
+absolute Galois group is ours. `AtlasOfSpheres/FieldHypotheses.lean` says for which fields this
+holds. A real definition. -/
+def FiniteCdLevelFour (k : Type u) [Field k] : Prop :=
+  (∃ a b c d : k, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = -1) ∧
+    TauCeti.cohomologicalDimension.{0} (Field.absoluteGaloisGroup k) ≠ ⊤
 
 /-- `k` contains a quadratically closed subfield: a subfield in which every element is a square.
 

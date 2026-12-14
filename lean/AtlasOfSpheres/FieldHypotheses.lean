@@ -1,11 +1,13 @@
 import AtlasOfSpheres.Core
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialGroup
 
 /-!
 # Hypotheses on the base field
 
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib only,
-no `sorry`, no axioms beyond the standard three.
+Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
+TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 For which fields the hypotheses on the base field that the atlas's statements use hold. The
 definitions are in `Core.lean`; the arguments here are elementary and not taken from a source.
@@ -15,6 +17,11 @@ definitions are in `Core.lean`; the arguments here are elementary and not taken 
   an algebraically closed field, and so for `ℂ`.
 * `ContainsQuadClosedSubfield.isSquare_neg_one`: it makes `-1` a square, so it fails for `ℝ` and
   for `ℚ` (`not_containsQuadClosedSubfield_real`, `not_containsQuadClosedSubfield_rat`).
+* `cohomologicalDimension_absoluteGaloisGroup_of_isSepClosed`: `cd k = 0` for a separably closed
+  field, whose absolute Galois group is trivial.
+* `finiteCdLevelFour_of_isSepClosed`, `Complex.finiteCdLevelFour`: `FiniteCdLevelFour` holds for a
+  separably closed field, and so for `ℂ`; it fails for `ℝ` and `ℚ`, where `-1` is not a sum of
+  squares (`not_finiteCdLevelFour_real`, `not_finiteCdLevelFour_rat`).
 -/
 
 universe u v
@@ -55,5 +62,51 @@ theorem not_containsQuadClosedSubfield_real : ¬ ContainsQuadClosedSubfield ℝ 
 /-- `ℚ` contains no quadratically closed subfield: `-1` is not a square. -/
 theorem not_containsQuadClosedSubfield_rat : ¬ ContainsQuadClosedSubfield ℚ := fun h ↦
   absurd h.isSquare_neg_one.nonneg (by norm_num)
+
+/-! ### Cohomological dimension and level -/
+
+/-- The absolute Galois group of a separably closed field has cohomological dimension `0`: it is
+trivial. -/
+theorem cohomologicalDimension_absoluteGaloisGroup_of_isSepClosed (k : Type u) [Field k]
+    [IsSepClosed k] :
+    TauCeti.cohomologicalDimension.{v} (Field.absoluteGaloisGroup k) = 0 := by
+  have : Subsingleton (Field.absoluteGaloisGroup k) :=
+    (TauCeti.absoluteGaloisGroupRestrictEquiv k).toEquiv.subsingleton
+  refine nonpos_iff_eq_zero.mp ((TauCeti.cohomologicalDimension_le_iff _ 0).mpr ?_)
+  intro q _ M _ _ _ _ _ _ i hi
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi.ne'
+  infer_instance
+
+/-- In a separably closed field `-1` is a square. -/
+theorem isSquare_neg_one_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k] :
+    IsSquare (-1 : k) := by
+  by_cases h : (2 : k) = 0
+  · have h1 : (-1 : k) = 1 := neg_eq_of_add_eq_zero_left (by rw [one_add_one_eq_two, h])
+    rw [h1]
+    exact IsSquare.one
+  · have : NeZero (2 : k) := ⟨h⟩
+    exact IsSepClosed.isSquare (-1 : k)
+
+/-- A separably closed field satisfies `FiniteCdLevelFour`. -/
+theorem finiteCdLevelFour_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k] :
+    FiniteCdLevelFour k := by
+  obtain ⟨a, ha⟩ := isSquare_neg_one_of_isSepClosed k
+  refine ⟨⟨a, 0, 0, 0, by rw [ha]; ring⟩, ?_⟩
+  rw [cohomologicalDimension_absoluteGaloisGroup_of_isSepClosed]
+  exact ENat.zero_ne_top
+
+/-- `ℂ` satisfies `FiniteCdLevelFour`. -/
+theorem _root_.Complex.finiteCdLevelFour : FiniteCdLevelFour ℂ :=
+  finiteCdLevelFour_of_isSepClosed ℂ
+
+/-- `ℝ` does not satisfy `FiniteCdLevelFour`: `-1` is not a sum of squares. -/
+theorem not_finiteCdLevelFour_real : ¬ FiniteCdLevelFour ℝ := by
+  rintro ⟨⟨a, b, c, d, h⟩, -⟩
+  linarith [sq_nonneg a, sq_nonneg b, sq_nonneg c, sq_nonneg d]
+
+/-- `ℚ` does not satisfy `FiniteCdLevelFour`: `-1` is not a sum of squares. -/
+theorem not_finiteCdLevelFour_rat : ¬ FiniteCdLevelFour ℚ := by
+  rintro ⟨⟨a, b, c, d, h⟩, -⟩
+  linarith [sq_nonneg a, sq_nonneg b, sq_nonneg c, sq_nonneg d]
 
 end AtlasOfSpheres
