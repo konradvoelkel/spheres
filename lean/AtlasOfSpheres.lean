@@ -56,6 +56,7 @@ import AtlasOfSpheres.MilnorWittExactSequence
 import AtlasOfSpheres.MorelB4
 import AtlasOfSpheres.MorelB4Generation
 import AtlasOfSpheres.MorelB4Reduction
+import AtlasOfSpheres.MilnorWittB4
 import AtlasOfSpheres.MilnorWittForms
 import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.MilnorWittGrading
