@@ -6,7 +6,9 @@
 > morphisms are Morel's. Not decided: the order of the milestones, and when building starts. Where this file
 > says "mine", the argument is Claude's and not from a source; check it before building on it.
 
-Sources and what was read are in the plan, §5, §7, §8. "Morel" is the manuscript of *𝔸¹-algebraic topology
+Sources and what was read are in the plan, §5, §7, §8, §9. Milestone 2 was rewritten the same day after
+Colliot-Thélène–Hoobler–Kahn's §3 was read (plan §9): packages 2.1 to 2.4 are shorter than first planned.
+"Morel" is the manuscript of *𝔸¹-algebraic topology
 over a field* (`748029293918976f`); its §1.1, §1.3 and §2.2 were reread for this file (statements and the
 structure of the proofs; no proof was checked line by line). Lean signatures below are sketches and were not
 compiled.
@@ -79,10 +81,11 @@ dimension 2 and need only this statement about rings:
 From (G): every height-one prime $\mathfrak p\supseteq I$ of $A$ is $\mathfrak{p}_0A$ for
 $\mathfrak{p}_0=\mathfrak{p}\cap B$, with the same residue field and ramification index 1, and it is the
 only prime of $A$ over $\mathfrak p_0$ (an étale local algebra over $B/\mathfrak p_0$ with a quotient
-isomorphic to $B/\mathfrak p_0$ is $B/\mathfrak p_0$). That is all Lemmas 1.43, 2.29 and 2.31 use. Neither
-"$Y$ finite over $S$" nor the global condition $\Phi^{-1}\Phi(Z)=Z$ is needed for (G). This removes the
-question left open in the plan, §8, for our purpose; whether Morel's Lemma 15 holds as printed is not
-settled by it.
+isomorphic to $B/\mathfrak p_0$ is $B/\mathfrak p_0$). That is all Lemmas 1.43, 2.29 and 2.31 use. (G)
+follows from Colliot-Thélène–Hoobler–Kahn's Theorem 3.1.1 by localizing at $z$ (plan §9): $R$ is the local
+ring of $\mathbb{A}^{d-1}$ at $\psi(z)$, which has dimension 1 because $Z$ is finite over
+$\mathbb{A}^{d-1}$. Morel's local "$Y$ finite over $S$" is not needed, and whether his Lemma 15 holds as
+printed is not settled.
 
 ## 2. What exists (read these before writing anything)
 
@@ -270,65 +273,70 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
 
 Removes `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
 
-Order: 2.1, 2.2 and 2.3 are independent of each other and of milestone 1. 2.4 needs 2.1 to 2.3.
+Order: 2.1 and 2.3 are independent of everything; 2.2 uses 2.1's statement; 2.4 needs 2.1 to 2.3.
 2.5 needs 2.4 and 1.7, 1.8. 2.6 is a reading task that should be done **first**. 2.7 needs all.
 
-### 2.1 Step 1, the fibration into curves, over an infinite field (L)
+### 2.1 Finiteness for all linear projections outside a closed set (S to M)
 
-- **Statement (the part of Colliot-Thélène–Hoobler–Kahn's Theorem 3.1.1 that Česnavičius quotes, read
-  there only; plan §8).** $k$ infinite, $V$ smooth affine irreducible of dimension $d\ge1$ over $k$,
-  $v\in V$, $Z\subset V$ closed of positive codimension: there is a $k$-morphism
-  $\psi\colon V\to\mathbb{A}^{d-1}_k$ that is smooth at $v$ and such that $Z\to\mathbb{A}^{d-1}_k$ is
-  finite.
-- **Route (mine; the proof in the source is not read):** embed $V\subset\mathbb{A}^N$; a linear map
-  $\mathbb{A}^N\to\mathbb{A}^{d-1}$ is finite on $Z$ for a dense open set of matrices
-  (`exists_linear_normalization` gives one such matrix when $\dim Z=d-1$; the open-ness and the case
-  $\dim Z<d-1$ are to prove), and smooth at $v$ for a dense open set (its differential on the tangent space
-  of $V$ at $v$ is onto; needs $\kappa(v)/k$ separable, or the tangent space over $\kappa(v)$). Two dense
-  opens of an affine space over an infinite field share a rational point.
-- **Before building: get and read the source's proof** (not in the library; asked for in the local list of
-  papers). If it is unavailable, build the route above and say that it is ours.
-- **Idea to compare:** Stacks tags 0B1P, 0B1Q (projective, algebraically closed only).
-- **Trap:** non-closed $v$, and imperfect $k$ (needed if 2.6 goes through $k(T)$).
+- **Statement (Colliot-Thélène–Hoobler–Kahn, Lemma 3.3.1; read).** $k$ infinite, $Z\subset\mathbb{A}^N_k$
+  closed of dimension $\le d-1$. There is a non-zero polynomial $a$ in the entries of a
+  $(d-1)\times N$ matrix such that every matrix $C$ over $k$ with $a(C)\ne0$ gives a linear map
+  $\psi_C\colon\mathbb{A}^N\to\mathbb{A}^{d-1}$ with $\psi_C|_Z$ finite.
+- **Route (the source's, half a page):** over the function field of the space of matrices each coordinate
+  $x_i$ satisfies an algebraic relation with the generic linear forms; a shear makes it integral; $a$ is the
+  product of the leading coefficients.
+- **Build on** TauCeti, `RingTheory/NoetherNormalization.lean` (`finite_aeval_shear`,
+  `exists_linear_normalization`): it gives one matrix, and only when $\dim Z=d-1$. Check first whether its
+  proof already yields "all matrices outside a hypersurface"; if so this package is a corollary there.
+- **Why the open set:** package 2.2 needs the same $\psi$ to satisfy a second condition.
 
-### 2.2 Step 2, the curve step: Česnavičius, Lemma 6.3 (M to L)
+### 2.2 Étale coordinates at a closed point with prescribed values (M)
 
-- **Read first:** arXiv 2009.05299v7, Lemmas 6.1 to 6.3 with the proof of 6.3, footnotes 4 and †, Remark 6.4.
-- **Statement, in the generality we need.** $R$ a local ring with infinite residue field, $C$ a smooth
-  affine $R$-scheme of pure relative dimension 1, $Z\subset C$ closed and $R$-finite. Then there are an
-  affine open $C'\supseteq Z$ and an $R$-morphism $\pi\colon C'\to\mathbb{A}^1_R$, quasi-finite and flat,
-  étale along $Z$, with $\pi|_Z$ a closed immersion and $\pi^{-1}(\pi(Z))=Z$.
-- **Route (the source's):** first-order neighbourhoods $\varepsilon_z$ of the closed points of $Z$ embed in
-  $\mathbb{A}^1_\kappa$ disjointly (Lemma 6.2; infinite $\kappa$ gives room); lift to a function
-  $s\in\Gamma(C,\mathcal{O})$ that also vanishes at chosen points $d_i$ and not at $d_i'$ so that $\pi$ is
-  quasi-finite on the closed fibre; quasi-finite locus open (mathlib `ZariskisMainTheorem.lean`); flat by
-  the fibrewise criterion (TauCeti `Flat/LocalCriterion.lean`); étale at $Z$ on the closed fibre; closed
-  immersion on $Z$ by Nakayama; $\pi^{-1}(Z')=Z\sqcup Z''$ since a section of a separated étale map is
-  open and closed; remove $Z''$ by prime avoidance.
-- **Smooth $C$ is enough for us**; the source's Cohen–Macaulay generality is not needed, and $R$ may be
-  assumed Noetherian. The finite residue field (the condition on numbers of points, Lemma 6.1) is not in this package.
+- **Statement (ours).** $k$ infinite, $X=\operatorname{Spec}A\subset\mathbb{A}^N_k$ smooth of dimension
+  $d$, $s\in X$ a closed point with $\kappa(s)/k$ separable, $T\subset X$ a finite set of closed points not
+  containing $s$, and a non-zero polynomial $a$ as in 2.1. Then there are a matrix $C$ with $a(C)\ne0$ and
+  $\upsilon\in A$ such that $\varphi=(\psi_C,\upsilon)\colon X\to\mathbb{A}^d_k$ is étale at $s$, induces an
+  isomorphism $\kappa(\varphi(s))\cong\kappa(s)$, and $\varphi(y)\ne\varphi(s)$ for $y\in T$.
+- **Route:** the differentials of the coordinates span $\Omega_{A/k}\otimes\kappa(s)$, of dimension $d$;
+  "the $d-1$ forms $d\psi_C$ are independent at $s$" is the non-vanishing of a polynomial over $\kappa(s)$
+  in $C$, so it and $a$ have a common non-zero over the infinite $k$. Then $\upsilon$ by the Chinese
+  remainder theorem in $A$: modulo $\mathfrak{m}_s^2$ a primitive element of $\kappa(s)/\kappa(\psi(s))$
+  plus an element of $\mathfrak{m}_s$ whose differential completes $d\psi_C$ (separability makes
+  $\mathfrak{m}_s/\mathfrak{m}_s^2\to\Omega\otimes\kappa(s)$ injective); modulo $\mathfrak{m}_y$, $y\in T$, a
+  constant of $k$ whose image differs.
+- **Needs:** étale at a point from independent differentials between smooth schemes of the same dimension.
+  Look in mathlib (`RingTheory/Unramified/LocalStructure.lean`, `RingTheory/Smooth/`) and TauCeti
+  (`Morphisms/Smooth/EtaleCoordinates.lean`) for the pointwise criterion before proving one.
+- **Trap:** the order of choices. $T$ is the rest of the fibre $\psi_C^{-1}(\psi_C(s))\cap Z$, so it depends
+  on $C$: choose $C$ first, then $T$, then $\upsilon$. State the lemma in two parts accordingly.
 
-### 2.3 Two local lemmas (S each)
+### 2.3 A section of an étale local algebra (S)
 
-- **Stacks tag 04DG**, in mathlib's form: a finite unramified morphism that is injective on points with
-  trivial residue field extensions is a closed immersion. Compare
-  `Etale/UniversallyInjectiveUnramified/FiniteUnramified.lean` in the Stacks clone for the route only.
-- **A section of an étale local algebra:** a local étale algebra $B'$ over a local domain $B_0$ with a
-  quotient isomorphic to $B_0$ equals $B_0$. Used to pass from 2.4 to "the only prime above".
+- **Statement:** a local ring $B'$ that is a localization of an étale algebra over a local domain $B_0$ and
+  has a quotient isomorphic to $B_0$ (as a $B_0$-algebra) equals $B_0$. Used after (G) for "the only prime
+  above $\mathfrak{p}_0$".
+- **Route:** the kernel of an étale algebra onto its base is generated by an idempotent; a local ring has
+  only the trivial ones.
 
 ### 2.4 The local presentation statement (G) (M)
 
-- **Statement:** (G) of §1, for $\kappa(z)$ infinite: 2.1 at $v=z$ with $Z=V(I)$ gives
-  $\psi\colon V\to\mathbb{A}^{d-1}$; for $d=2$ set $R:=\mathcal{O}_{\mathbb{A}^1,\psi(z)}$ (a discrete
-  valuation ring or a field), $C:=V\times_{\mathbb{A}^1}\operatorname{Spec}R$ near $z$ where $\psi$ is
-  smooth, $Z_R$ finite over $R$; 2.2 gives $\pi$; localize at $z$.
-- **The point $z$ need not be closed** in the variety it comes from (mine): if $z$ has codimension 2 in a
-  smooth $X$ of dimension $n>2$, first choose (over perfect $k$) a morphism $X\to\mathbb{A}^{n-2}$ near $z$
-  that maps $z$ to the generic point and is smooth at $z$; then $A$ is the local ring of a smooth surface
-  over the function field $K$ of $\mathbb{A}^{n-2}$ at a closed point, and $K$ is infinite. State (G) over
-  an arbitrary infinite base field so that this reduction is a corollary.
-- **Also derive** the corollary used downstream: the primes of $A$ over $I$, their residue fields and
-  ramification indices (§1, after (G)).
+- **Statement:** (G) of §1 for $k$ infinite and perfect, for every point $z$ and every dimension of $A$
+  (the applications use dimension 2). Also the open form: the conclusion holds on a neighbourhood of
+  $\varphi(s)$.
+- **Route (Colliot-Thélène–Hoobler–Kahn, Lemmas 3.2.1 and 3.5.1, at one point):** choose a closed point
+  $s\in\overline{\{z\}}$ and an affine smooth $X\ni s$ in $\mathbb{A}^N$ with $Z\subset X$ closed inducing
+  $I$ at $z$. By 2.1 and 2.2, $\psi|_Z$ is finite, so $\varphi|_Z$ is finite and
+  $M:=(\varphi_*\mathcal{O}_Z)_q$ is a finite module over $\mathcal{O}_q$, $q=\varphi(s)$. Modulo
+  $\mathfrak{m}_q$ it is the fibre of $Z$ over $q$, which is supported at $s$ and is a quotient of
+  $\mathcal{O}_{X,s}/\mathfrak{m}_q=\kappa(s)=\kappa(q)$. Nakayama: $\mathcal{O}_q\to M$ is onto, and onto
+  on a neighbourhood $W$ of $q$, so $Z\cap\varphi^{-1}(W)\to W$ is a closed immersion. The point $z$ lies in
+  $\varphi^{-1}(W)$ and in the étale locus because both are open and contain $s$; localize at $z$.
+- **Then** $R=\mathcal{O}_{\mathbb{A}^{d-1},\psi(z)}$ has dimension $\dim A-1$ since $\kappa(z)$ is finite
+  over $\kappa(\psi(z))$; with 2.3, the corollary on the primes over $I$ (§1, after (G)).
+- **Not needed for this route:** the dimensions of incidence varieties, Chevalley's theorem and the descent
+  from the algebraic closure (the source's Lemmas 3.4.1 to 3.4.3), fibrations into curves, Zariski's main
+  theorem, Česnavičius's Lemma 6.3. If the route fails, the source's own proof (plan §9) is the fallback;
+  it needs those.
 
 ### 2.5 Lemma 1.43, and (B5) for Milnor–Witt K-theory (L)
 
@@ -343,16 +351,17 @@ Order: 2.1, 2.2 and 2.3 are independent of each other and of milestone 1. 2.4 ne
 
 ### 2.6 Finite fields: a reading task with a decision (S; do first)
 
-- **Question.** The statements are over every perfect field, finite ones included. Morel removes finite
-  residue fields by Remark 1.17: if $S(F)\to S(F(T))$ is injective, the axioms may be checked after base
-  change to $k(T)$. Check line by line: (a) which axioms the remark covers ((A4) is an equality and an
-  inclusion of subsets); (b) that everything used over $k(T)$ holds over an **imperfect** infinite field
-  (2.1, 2.2 with footnote †, "$\overline{y_0}$ smooth", the reduction of 2.4 done over $k$ before the base
-  change); (c) that our `UnramifiedTheory` and `ResidueTheory` make sense over $k(T)$ without change.
-- **If it holds:** 1.12 loses `Infinite (ResidueField A)` by a base-change lemma, and 2.1, 2.2 stay as
-  written. **If not:** Hogadi–Kulkarni's theorem (arXiv 1612.09393, Theorem 1.1) or Česnavičius's
-  Proposition 3.6 with Lemma 6.1 becomes a package of its own, about as large as 2.1 and 2.2 together;
-  report to Konrad before starting it.
+- **Question.** The statements are over every perfect field, finite ones included, and 2.1 to 2.4 need an
+  infinite field. Morel removes finite residue fields by Remark 1.17: if $S(F)\to S(F(T))$ is injective, the
+  axioms may be checked after base change to $k(T)$. Check line by line: (a) which axioms the remark covers
+  ((A4) is an equality and an inclusion of subsets); (b) that 2.2 and 2.4 hold for the points that occur
+  over the **imperfect** field $k(T)$: they are base changes of points over $k$, whose residue fields
+  $\kappa(z)(T)$ are separable over $k(T)$ (mine; check), while the source's Theorem 3.1.1 asks only for an
+  infinite field; (c) that our `UnramifiedTheory` and `ResidueTheory` make sense over $k(T)$ without change.
+- **If it holds:** 1.12 loses `Infinite (ResidueField A)` by a base-change lemma, and 2.4 is stated with
+  "$\kappa(s)/k$ separable" instead of "$k$ perfect". **If not:** Hogadi–Kulkarni's theorem (arXiv
+  1612.09393, Theorem 1.1) becomes a package of its own, larger than 2.1 to 2.4 together; report to Konrad
+  before starting it.
 
 ### 2.7 The definitions, and the statements (M)
 
@@ -373,7 +382,8 @@ Order: 2.1, 2.2 and 2.3 are independent of each other and of milestone 1. 2.4 ne
 
 - The proofs of Theorem 2.24 (ms p. 73), Theorem 2.27 (p. 77) and of pp. 81 to 83 were not read line by
   line; their sizes (1.6, 2.5) are the least certain.
-- Colliot-Thélène–Hoobler–Kahn and Gabber 1994 are not in the library; 2.1's route is ours until they are.
+- The route of 2.2 and 2.4 is ours, assembled from Colliot-Thélène–Hoobler–Kahn's proof (read) and not
+  checked in Lean. Gabber's paper of 1994 is not in the library and is not needed.
 - Whether TauCeti has the local flag of smooth divisors of a closed immersion (1.11a) and enough of
   "essentially smooth" for 1.7 was not checked beyond the file names in §2.
 - (G) and its consequences are an argument of this file, not checked in Lean and not from a source.

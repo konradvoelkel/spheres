@@ -9,7 +9,7 @@
 > sizes are estimates of mine; the sources named "to read" were not read for this note. §5 has the statements
 > of Gabber's lemma as read, §6 what the formalized Stacks project offers; both make milestones 1 to 3 smaller
 > than §2 says. §7 and §8 have more literature; §8 splits the lemma into a fibration into curves and an
-> elementary step for curves.
+> elementary step for curves. §9: Colliot-Thélène–Hoobler–Kahn's theorem as read, and a shorter route from it.
 > **Milestones 1 and 2 are refined into work packages in `lean-milestones-1-2-work-packages.md`**; where the
 > two differ (which of (B4), (B5) falls in which milestone), that file is the later one.
 
@@ -181,8 +181,8 @@ The lemma has several forms; which one a proof needs is read from the source, no
   work in progress there. So the two statements over $\mathbb{Z}_{(r)}$ stay as planned in milestone 2,
   step 4.
 
-Not read: Colliot-Thélène–Hoobler–Kahn (Theorem 3.1.1 by the citations; not in the cache or the library) and
-Gabber's paper. More sources, from Konrad's lists of the same day, are in §7.
+Colliot-Thélène–Hoobler–Kahn's Theorem 3.1.1 is in §9 (read later the same day). Not read: Gabber's paper.
+More sources, from Konrad's lists of the same day, are in §7.
 
 **Finite fields may not need the lemma for the definition.** Morel's Remark 1.17 (pp. 30–31) says: if
 $S(F)\to S(F(T))$ is injective for every $F$, then $S$ is an unramified $\mathcal{F}_k$-datum exactly when
@@ -338,3 +338,58 @@ local rings, which our sheaves on $\mathrm{Sm}/k$ do not need; Poonen's method (
 introduction confirms they use it) and Gabber's Bertini lemma are for finite fields; patching and mixed
 characteristic are outside the plan. Two of its claims are wrong: Schmidt–Strunk needs an infinite residue
 field, so it does not cover $\mathbb{Z}_{(p)}$, and Belfiori's paper has one author.
+
+## 9. Colliot-Thélène–Hoobler–Kahn, read (2026-12-14)
+
+Konrad added the paper to the library. Read: Colliot-Thélène, Hoobler, Kahn, *The Bloch–Ogus–Gabber
+theorem* (the authors' file, 68 pages, `c91cb86240562539`), §3.1 to §3.6 in full: Theorem 3.1.1,
+Corollary 3.1.2 and the whole proof. Not read: the rest of the paper; Gabber's paper of 1994.
+
+**Theorem 3.1.1 (Geometric Presentation Theorem).** $X$ smooth, affine, irreducible of dimension $d$ over an
+infinite field $k$ (no perfectness is asked), $t_1,\dots,t_r\in X$ any points, $Z\subset X$ closed of
+codimension $>0$. Then there are $\varphi=(\psi,\upsilon)\colon X\to\mathbb{A}^{d-1}\times\mathbb{A}^1$, an
+open $V\subset\mathbb{A}^{d-1}$ and an open $U\subset\psi^{-1}(V)$ containing the $t_i$ with
+
+1. $Z\cap U=Z\cap\psi^{-1}(V)$;
+2. $\psi|_Z$ is finite;
+3. $\varphi|_U$ is étale and defines a closed immersion $Z\cap U\hookrightarrow\mathbb{A}^1_V$;
+4. $\varphi(t_i)\notin\varphi(Z)$ if $t_i\notin Z$;
+5. $\varphi^{-1}(\varphi(Z\cap U))\cap U=Z\cap U$.
+
+Corollary 3.1.2: $Z\cap U\to V$ is finite and the square of $Z\cap U$, $U$, $\varphi(Z\cap U)$,
+$\mathbb{A}^1_V$ is cartesian. This is the form Hogadi–Kulkarni and Bachmann state (§5), with several points.
+
+**The proof.** $\varphi$ is **linear** in the coordinates of an embedding $X\subset\mathbb{A}^N$, and one
+generic choice does everything:
+
+- Lemma 3.2.1: reduce to closed points $s_i\in\overline{\{t_i\}}$ (an open set containing $s_i$ contains
+  $t_i$) and to $Z$ a principal divisor.
+- Theorem 3.2.2: a non-empty open set $\Omega$ of linear maps such that for $\varphi\in\Omega(k)$: $\psi|_Z$
+  is finite; $\varphi$ is étale at the $t_i$ and at the finite set
+  $S=\bigcup_i\psi^{-1}(\psi(t_i))\cap Z$; $\varphi|_S$ is radicial; (4) holds.
+- Lemma 3.3.1: finiteness, by an explicit open set (the leading coefficients of integral equations).
+- Lemmas 3.4.1, 3.4.2, over an algebraically closed field: étale at $S$, injective on $S$, by the dimensions
+  of incidence varieties and Chevalley's theorem. Lemma 3.4.3: descent of the open set to $k$ (conjugates,
+  then $p^n$-th powers).
+- Lemma 3.5.1: $V$, by Nakayama's lemma (étale and radicial at $S$ gives an isomorphism modulo the maximal
+  ideals of the $\psi(t_i)$, and $k[Z]$ is finite over $k[U_1,\dots,U_{d-1}]$). Lemma 3.6.1: $U$.
+
+So the source does not split the lemma as §8 does; the curve step is done by the generic linear $\upsilon$.
+
+**What it settles.**
+
+- The fibre of $Z$ through $t_i$ may contain other points (the set $S$); the theorem keeps them and gets
+  the closed immersion over an open $V$, not over a local base. Morel's Lemma 15 states finiteness of the
+  local $Y$ over a local $S$; that does not follow from Theorem 3.1.1 by localizing. Whether it holds as
+  printed is not settled here (for a curve $Y$ a cleverer $\psi$ can do it; mine). We do not need it: the
+  ring statement (G) of the work-package file follows from Theorem 3.1.1 by localizing at the point.
+- Points that are not closed need no separate argument (Lemma 3.2.1).
+- The field is infinite; perfect is not asked. This matters if finite fields go through $k(T)$.
+
+**A shorter route for what we need (mine).** For (G) only one point matters, so the incidence varieties and
+the descent can be avoided: take $\psi$ linear, finite on $Z$ (Lemma 3.3.1) and with independent
+differentials at a closed point $s$; take $\upsilon$ any function (not linear) that completes $\psi$ to
+étale coordinates at $s$, generates $\kappa(s)$ over $\kappa(\psi(s))$, and takes at the other points of the
+fibre $S$ values with a different image; then Nakayama's lemma at the one point $\varphi(s)$, as in Lemma
+3.5.1. This uses $\kappa(s)/k$ separable. It replaces packages 2.1, 2.2 and 2.4 of the first version of the
+work-package file, and Česnavičius's Lemma 6.3 (§8) is then not needed over an infinite field.

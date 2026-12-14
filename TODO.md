@@ -117,7 +117,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14, nothing started). Decided: definitions,
   not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
   sphere. Its §5 has the statements of Gabber's lemma as read, §6 the pieces of the formalized Stacks project
-  worth imitating. Open: read Colliot-Thélène–Hoobler–Kahn §3 (not in the library) and check Morel's
+  worth imitating, §9 Colliot-Thélène–Hoobler–Kahn's theorem as read. Open: check Morel's
   Remark 1.17 line by line (finite fields without the lemma?), then set the sizes anew. Milestones 1 and 2
   are cut into work packages for agents with a fresh context in
   `research/lean-milestones-1-2-work-packages.md` (rules, what exists, a statement, a route and a size per
