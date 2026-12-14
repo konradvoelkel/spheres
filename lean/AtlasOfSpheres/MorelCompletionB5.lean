@@ -218,34 +218,42 @@ local notation "L" => FractionRing (PowerSeries D.v.valuationSubring)
 /-- `K → Frac O⟦X⟧`. -/
 def coeffHom : D.K →+* FractionRing (PowerSeries D.v.valuationSubring) :=
   IsFractionRing.lift (A := D.v.valuationSubring) (K := D.K)
-    (g := (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))).comp PowerSeries.C)
+    (g := (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries
+        D.v.valuationSubring))).comp PowerSeries.C)
     ((IsFractionRing.injective (PowerSeries D.v.valuationSubring)
       (FractionRing (PowerSeries D.v.valuationSubring))).comp PowerSeries.C_injective)
 
 theorem coeffHom_coe (c : D.v.valuationSubring) :
-    coeffHom D (c : D.K) = algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (PowerSeries.C c) :=
+    coeffHom D (c : D.K) = algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring))
+        (PowerSeries.C c) :=
   IsFractionRing.lift_algebraMap _ c
 
 /-- `K[X] → Frac O⟦X⟧`. -/
 def polyHom : D.K[X] →+* FractionRing (PowerSeries D.v.valuationSubring) :=
-  eval₂RingHom (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))
+  eval₂RingHom (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing
+      (PowerSeries D.v.valuationSubring))
     PowerSeries.X)
 
 theorem polyHom_fracPoly (p : D.v.valuationSubring[X]) :
     polyHom D (fracPoly D.v p) =
-      algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (p : PowerSeries D.v.valuationSubring) := by
+      algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (p :
+          PowerSeries D.v.valuationSubring) := by
   have h : (polyHom D).comp (fracPoly D.v) =
-      (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))).comp
+      (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries
+          D.v.valuationSubring))).comp
         coeToPowerSeries.ringHom := by
     refine Polynomial.ringHom_ext (fun c ↦ ?_) ?_
-    · change eval₂ (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))
+    · change eval₂ (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing
+        (PowerSeries D.v.valuationSubring))
           PowerSeries.X) (fracPoly D.v (C c)) = algebraMap (PowerSeries D.v.valuationSubring)
         (FractionRing (PowerSeries D.v.valuationSubring)) ((C c : Polynomial D.v.valuationSubring) :
           PowerSeries D.v.valuationSubring)
       rw [fracPoly_C, eval₂_C, coeffHom_coe, coe_C]
-    · change eval₂ (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))
+    · change eval₂ (coeffHom D) (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing
+        (PowerSeries D.v.valuationSubring))
           PowerSeries.X) (Polynomial.map (algebraMap D.v.valuationSubring D.K) X) =
-        algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))
+        algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries
+            D.v.valuationSubring))
           ((X : Polynomial D.v.valuationSubring) : PowerSeries D.v.valuationSubring)
       rw [Polynomial.map_X, eval₂_X, coe_X]
   exact RingHom.congr_fun h p
@@ -255,7 +263,8 @@ theorem polyHom_injective : Function.Injective (polyHom D) := by
   obtain ⟨a, d, hd, e⟩ := exists_fracPoly_eq (v := D.v) p
   have h := congrArg (polyHom D) e
   rw [polyHom_fracPoly, map_mul, hp, mul_zero,
-    map_eq_zero_iff _ (IsFractionRing.injective (PowerSeries D.v.valuationSubring) L), coe_eq_zero_iff] at h
+    map_eq_zero_iff _ (IsFractionRing.injective (PowerSeries D.v.valuationSubring) L),
+        coe_eq_zero_iff] at h
   rw [h, map_zero] at e
   exact (mul_eq_zero.1 e.symm).resolve_left (C_ne_zero.2 hd)
 
@@ -268,7 +277,8 @@ theorem lineHom_algebraMap (p : D.K[X]) :
   IsFractionRing.lift_algebraMap _ p
 
 theorem lineHom_gaussEv (p : D.v.valuationSubring[X]) :
-    lineHom D (gaussEv D.v p) = algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (p : PowerSeries D.v.valuationSubring) := by
+    lineHom D (gaussEv D.v p) = algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (p :
+        PowerSeries D.v.valuationSubring) := by
   change lineHom D (algebraMap _ (RatFunc D.K) (fracPoly D.v p)) = _
   rw [lineHom_algebraMap, polyHom_fracPoly]
 
@@ -336,7 +346,8 @@ theorem valuation_lineHom_eq_one (s : D.K[X]) (hs : ¬ fracPoly D.v G ∣ s) :
     exact hirr.not_isUnit (by rw [hG.monic.natDegree_eq_zero.1 h']; exact isUnit_one)
   have key : ∀ p : D.v.valuationSubring[X], ¬ G ∣ p → modelVal D hG hirr
       (algebraMap _ L (p : PowerSeries D.v.valuationSubring)) = 1 := fun p hp ↦ by
-    refine (modelPoint D hG hirr).valuation_algebraMap_eq_one (FractionRing (PowerSeries D.v.valuationSubring)) fun h ↦ hp ?_
+    refine (modelPoint D hG hirr).valuation_algebraMap_eq_one (FractionRing (PowerSeries
+        D.v.valuationSubring)) fun h ↦ hp ?_
     rw [asIdeal_modelPoint, Ideal.mem_span_singleton] at h
     exact (coe_dvd_coe_iff hG p).1 h
   have h := congrArg (fun p ↦ modelVal D hG hirr
@@ -345,7 +356,8 @@ theorem valuation_lineHom_eq_one (s : D.K[X]) (hs : ¬ fracPoly D.v G ∣ s) :
   have h1 : lineHom D (algebraMap _ (RatFunc D.K) (fracPoly D.v a)) =
       algebraMap _ L (a : PowerSeries D.v.valuationSubring) := lineHom_gaussEv D a
   have h2 : lineHom D (algebraMap _ (RatFunc D.K) (C (d : D.K))) =
-      algebraMap _ L ((C d : Polynomial D.v.valuationSubring) : PowerSeries D.v.valuationSubring) := by
+      algebraMap _ L ((C d : Polynomial D.v.valuationSubring) :
+          PowerSeries D.v.valuationSubring) := by
     rw [← lineHom_gaussEv]
     change _ = lineHom D (algebraMap _ _ (fracPoly D.v (C d)))
     rw [fracPoly_C]
@@ -371,7 +383,8 @@ theorem ord_lineHom (r : RatFunc D.K) :
       fun hd ↦ hs (Ideal.mem_span_singleton.2 hd)) r
   have h1 : (modelVal D hG hirr).ord
       (lineHom D (algebraMap _ (RatFunc D.K) P.1)) = 1 := by
-    have e : lineHom D (algebraMap _ (RatFunc D.K) P.1) = algebraMap _ L (G : PowerSeries D.v.valuationSubring) :=
+    have e : lineHom D (algebraMap _ (RatFunc D.K) P.1) = algebraMap _ L (G :
+        PowerSeries D.v.valuationSubring) :=
       lineHom_gaussEv D G
     rw [e]
     exact (modelPoint D hG hirr).ord_algebraMap_generator L rfl
@@ -431,12 +444,14 @@ theorem exists_contraction [UniqueFactorizationMonoid A] (hdim : ringKrullDim A 
 def ringHomOfModel (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] :
     F →+* FractionRing (PowerSeries D.v.valuationSubring) :=
   IsFractionRing.lift (A := A) (K := F)
-    (g := (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries D.v.valuationSubring))).comp D.φ)
+    (g := (algebraMap (PowerSeries D.v.valuationSubring) (FractionRing (PowerSeries
+        D.v.valuationSubring))).comp D.φ)
     ((IsFractionRing.injective (PowerSeries D.v.valuationSubring)
       (FractionRing (PowerSeries D.v.valuationSubring))).comp D.injective)
 
 theorem ringHomOfModel_algebraMap (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
-    (a : A) : ringHomOfModel D F (algebraMap A F a) = algebraMap _ (FractionRing (PowerSeries D.v.valuationSubring)) (D.φ a) :=
+    (a : A) : ringHomOfModel D F (algebraMap A F a) = algebraMap _ (FractionRing (PowerSeries
+        D.v.valuationSubring)) (D.φ a) :=
   IsFractionRing.lift_algebraMap _ a
 
 set_option maxHeartbeats 1000000 in
@@ -516,13 +531,16 @@ theorem exists_residue_lineHom {G : D.v.valuationSubring[X]}
     one_pos hord h
   obtain ⟨κf, hκ, -⟩ := hres 0 1 (zero_add 1)
   have hκa : ∀ a : D.v.valuationSubring[X], κf (P.residueHom (fracPoly D.v a)) =
-      z.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) (a : PowerSeries D.v.valuationSubring) := fun a ↦ by
+      z.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) (a :
+          PowerSeries D.v.valuationSubring) := fun a ↦ by
     refine hκ ⟨_, P.valuation_algebraMap_le_one (fracPoly D.v a)⟩
-      ⟨_, z.valuation_algebraMap_le_one (FractionRing (PowerSeries D.v.valuationSubring)) (a : PowerSeries _)⟩ ?_
+      ⟨_, z.valuation_algebraMap_le_one (FractionRing (PowerSeries D.v.valuationSubring)) (a :
+          PowerSeries _)⟩ ?_
     exact (lineHom_gaussEv D a).symm
   have hsurj : Function.Surjective κf := by
     have hS : ∀ s : PowerSeries D.v.valuationSubring,
-        z.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) s ∈ κf.fieldRange := fun s ↦ by
+        z.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) s ∈ κf.fieldRange :=
+            fun s ↦ by
       obtain ⟨r, hr⟩ := exists_coe_sub_mem hG s
       refine ⟨P.residueHom (fracPoly D.v r), (hκa r).trans ?_⟩
       have h0 := (z.toResidueField_eq_zero_iff (FractionRing (PowerSeries D.v.valuationSubring))
@@ -710,7 +728,8 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
         field_simp
       · change z.valuation (FractionRing (PowerSeries D.v.valuationSubring)) (_ - 1) < 1
         rw [div_sub_one hr0', ← map_sub, map_div₀,
-          z.valuation_algebraMap_eq_one (FractionRing (PowerSeries D.v.valuationSubring)) hrz, div_one,
+          z.valuation_algebraMap_eq_one (FractionRing (PowerSeries D.v.valuationSubring)) hrz,
+              div_one,
           z.valuation_algebraMap_lt_one_iff]
         have hle : Ideal.span {(P : PowerSeries D.v.valuationSubring)} ≤ z.asIdeal := by
           rw [Ideal.span_le, Set.singleton_subset_iff]
@@ -951,9 +970,11 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
         RingHom.ext fun x ↦ e₂.symm_apply_apply x, T.map_id_apply]
   have hτa : ∀ a : A, τ (y₀.toResidueField F a) =
       pointEv D.v P₀ (C (PowerSeries.constantCoeff (D.φ a))) := fun a ↦ by
-    have h1 : κ₁ (y₀.toResidueField F a) = z₀.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) (D.φ a) := by
+    have h1 : κ₁ (y₀.toResidueField F a) = z₀.toResidueField (FractionRing (PowerSeries
+        D.v.valuationSubring)) (D.φ a) := by
       refine hκ₁ ⟨_, y₀.valuation_algebraMap_le_one F a⟩
-        ⟨_, z₀.valuation_algebraMap_le_one (FractionRing (PowerSeries D.v.valuationSubring)) (D.φ a)⟩ ?_
+        ⟨_, z₀.valuation_algebraMap_le_one (FractionRing (PowerSeries D.v.valuationSubring)) (D.φ
+            a)⟩ ?_
       exact (ringHomOfModel_algebraMap D F a).symm
     have h2 : κ₂ (pointEv D.v P₀ (C (PowerSeries.constantCoeff (D.φ a)))) =
         z₀.toResidueField (FractionRing (PowerSeries D.v.valuationSubring)) (D.φ a) := by
@@ -971,7 +992,8 @@ theorem residue_mem_unramified_of_transversalModel (hHA : T.HA) (hB : T.B4)
       w (pointEv D.v P₀ (C c)) = 1 := fun c hc ↦ by
     refine hw.valuation_ev_eq_one ?_
     change Q.residueHom (resPoly D.v (C c)) ≠ 0
-    rw [Ne, Q.residueHom_eq_zero_iff, show resPoly D.v (C c) = C (IsLocalRing.residue _ c) from map_C _]
+    rw [Ne, Q.residueHom_eq_zero_iff, show resPoly D.v (C c) =
+        C (IsLocalRing.residue _ c) from map_C _]
     exact fun h ↦ not_isUnit_X (isUnit_of_dvd_unit h (isUnit_C.2 (isUnit_iff_ne_zero.2 hc)))
   set yc := HeightOnePoint.closed (A ⧸ y₀.asIdeal) with hyc
   obtain ⟨g, hg⟩ := IsDiscreteValuationRing.exists_irreducible (A ⧸ y₀.asIdeal)
