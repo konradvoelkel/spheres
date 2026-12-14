@@ -42,6 +42,7 @@ import AtlasOfSpheres.MilnorWittResidue
 import AtlasOfSpheres.UnramifiedSheaf
 import AtlasOfSpheres.MilnorWittSheaf
 import AtlasOfSpheres.MilnorWittForms
+import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.MilnorWittGrading
 import AtlasOfSpheres.MilnorWittToMilnor
 import AtlasOfSpheres.MilnorWittComparison

@@ -121,7 +121,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   into work packages for agents with a fresh context in `research/lean-milestones-1-2-work-packages.md`
   (rules, what exists, a statement, a route and a size per package), checked by reading on 2026-12-14; its
   §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
-  and not reviewed; Cazanave's paper for `GWtilde` is not read) and lists misprints to check and enter.
+  and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
 - [ ] Lean, the K-theory sheaves on all morphisms `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` (with `GWSheaf`).
   `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and

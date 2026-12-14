@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-14 — Lean: $\widetilde{\mathrm{GW}}(k)$ is a definition
+
+- `GWtilde k` (`GWtilde.lean`) is no longer a placeholder: the fibre product
+  $\mathrm{GW}(k)\times_{k^\times/k^{\times2}}k^\times$ over the discriminant, for a field of any characteristic,
+  with $\mathrm{GW}(k)=K^{MW}_0(k)$. Proved: the discriminant $\langle a\rangle\mapsto a$; the exact sequence
+  $0\to k^\times/\{\pm1\}\to\widetilde{\mathrm{GW}}(k)\to\mathrm{GW}(k)\to0$; and
+  $\widetilde{\mathrm{GW}}(k)\cong\mathbb{Z}\times k^\times$ if every unit is a square. The statement of
+  `pi_2_1_of_s_2_1_sections` no longer rests on a placeholder; it is not proved.
+
 ## 2026-12-14 — Lean: "finite cohomological dimension and level at most 4" is a definition
 
 - `FiniteCdLevelFour k` (`Core.lean`) is no longer a placeholder: $-1$ is a sum of four squares in $k$, and the

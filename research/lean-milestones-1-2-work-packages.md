@@ -240,7 +240,9 @@ Order: 1.1 to 1.3 are independent of everything. 1.4 → 1.5 → 1.6. 1.7 → 1.
   groups $0\to k^\times/(\pm1)\to[\mathbb{P}^1,\mathbb{P}^1]\to GW(k)\to0$. Remark 6.37, attributed to Lannes
   and **stated without proof**: as a ring it is the fibre product of $GW(k)$ and $\mathbb{Z}\oplus k^\times$
   over $\mathbb{Z}\oplus k^\times/k^{\times2}$, the map from $GW(k)$ being "the rank plus the determinant".
-  Cazanave's paper (arXiv 0912.2227) is not in the cache and was not read.
+  Cazanave's paper (arXiv 0912.2227v2) was not read for this plan. (Corrected 2026-12-14 when 1.3 was built: it
+  is in the literature cache and was read for the atlas on 2026-12-04, `docs/VERIFICATION.md`; its Theorem 3.23,
+  quoting Morel, states the fibre product as a group, so the statement does not rest on Remark 6.37 alone.)
 - **Statement.** The fibre product $GW(k)\times_{k^\times/k^{\times2}}k^\times$ (the $\mathbb{Z}$ is the
   rank on both sides) with its additive group, on `MilnorWittK.degree k 0` (the decided `GW`, every
   characteristic). Needs the discriminant $K^{MW}_0(k)\to k^\times/k^{\times2}$,
@@ -589,7 +591,7 @@ Not known:
 - **(G) and its consequences** are an argument of this file, reviewed but not checked in Lean.
 - **Lemma 1.12** (1.11) was read for its statement and structure only; the gluing for schemes that are not
   separated is ours.
-- **`GWtilde`** (1.3) rests on an unproved remark of Morel until Cazanave's paper is read.
+- **`GWtilde`** (1.3): built 2026-12-14; see the correction there.
 - **The two statements over $\mathbb{Z}_{(r)}$** (2.7) wait for Konrad's decision on their meaning.
 
 For the atlas, not for Lean (to check on the page images, then enter as Dissent errata or in the checks):

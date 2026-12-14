@@ -26,6 +26,7 @@ import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicStabilization
 import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorWittSheaf
+import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.WittSheaves
 
 /-!
@@ -247,13 +248,9 @@ assumes characteristic 0 separately, as do the atlas's statements (`[CharZero k]
 def ContainsQuadClosedSubfield (k : Type u) [Field k] : Prop :=
   ∃ K : Subfield k, ∀ x : K, IsSquare x
 
-/-- Placeholder: `[ℙ¹, ℙ¹]_{𝔸¹,*}`, Cazanave's `GW~(k)`. -/
-axiom GWtilde (k : Type u) [CommRing k] : Type
-
-/-- Placeholder: its group structure. -/
-axiom GWtilde.group (k : Type u) [CommRing k] : AddCommGroup (GWtilde k)
-
-noncomputable instance (k : Type u) [CommRing k] : AddCommGroup (GWtilde k) := GWtilde.group k
+/-! `GWtilde k`, the group that the statements about `[ℙ¹, ℙ¹]_{𝔸¹,*}` name, is a real definition
+since 2026-12-14 (`AtlasOfSpheres/GWtilde.lean`): the fibre product `GW(k) ×_{kˣ/kˣ²} kˣ` over
+the discriminant, for a field `k`. -/
 
 /-! ## Classical, `C₂`-equivariant and étale -/
 
