@@ -130,7 +130,16 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   Open of 3.1: that the dual does (`DualPreservesQuasiIso`, a Prop; needs the stalks of the dual); the `erw` in
   `ComplexDuality.lean` to replace by lemmas. Package 3.2 is built (CHANGELOG 2026-12-15); its test `GW00EqGWSm` is a Prop,
   neither proved nor assumed. Negative degrees are defined as Witt sheaves (Konrad, 2026-12-15); 3.6 states the
-  comparison later. Next: 3.3 (the Grothendieck–Witt space), then 3.4, 3.5.
+  comparison later. Built of 3.3: `WaldhausenS.lean` (`wS•`), `HermitianR.lean` (`(wR•)_h`, the map (4.1)),
+  `GrothendieckWittSpace.lean` (`GWGroup 𝓔 x₀ n`, π_n of the homotopy fibre at a given base point),
+  `GrothendieckWittSpaceFunctor.lean` (form functors act on both simplicial categories, commuting with (4.1)).
+  Open of 3.3, in order: the map of homotopy fibres and of `GWGroup` (TauCeti `MappingPathFiber.map`), with the
+  change of base point along an isometry `Φ x₀ ≅ x₀'` (an edge of the diagonal, `homotopyGroupTransport`);
+  isomorphic form functors give homotopic maps (a simplicial homotopy of the diagonal nerve as in TauCeti's
+  `nerveHomotopy`, realized by `SSet.Homotopy.toTop`); smallness through a small model of `sPerf X j` (transport
+  the form category along `equivSmallModel`); for `sPerf`: `ConfDualClosed` (duals of degreewise split sequences)
+  and the zero form as base point; the presheaves and sheaves. `π_1` is a group but not shown abelian: `GW_1`
+  needs a decision (Konrad) before its sheaf exists. Then 3.4, 3.5.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
   morphisms over a Dedekind base).
