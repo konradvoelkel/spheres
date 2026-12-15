@@ -4490,3 +4490,6 @@ read again for the entry.
 The orders in Toda's tables were checked by a script for exactness along (5.1.3), stems up to 75: as printed they fail at
 $(9,45)$, $(7,64)$/$(9,64)$ and $(9,56)$, and with the columns of Theorem 6.3 in the stems 72 and 73; with the values now in the
 atlas, and $(\mathbb{Z}/3)^3$ at $(9,56)$, there is no failure.
+
+Konrad's decision of 2026-12-15: the four groups that the atlas derives and no source states are entered, marked as the
+atlas's conclusion (`toda_pi_65_s_9_three_primary`, `c2_stable_pi_15_12` and its neighbours); nothing new was read for them.

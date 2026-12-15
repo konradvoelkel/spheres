@@ -12061,7 +12061,7 @@ tables:
       The groups $\pi^{C_2}_{s,w}$ of the **2-completed** $C_2$-equivariant sphere in coweight $-1\leq s-w\leq7$ for
       stems $s\geq12$ up to weight $w\leq14$, read from Guillou–Isaksen's Adams charts. These are not the integral
       groups: odd torsion is invisible, and $\mathbb{Z}_2$ (the 2-adic integers) stands where the integral group
-      has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts and the
+      has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left out: the charts and the
       extension tables do not decide the extension by 2 there (errata `gi_2024_two_extensions_stems_15_17`,
       `gi_bi_two_extension_stem_15_coweight_7`). Iriye's integral values for $s=12,13$ (`iriye_stems_12_13`, announced with one
       sentence of proof) have these groups as their 2-primary parts at all 18 cells where both are known.
@@ -14835,8 +14835,8 @@ tables:
       $k\equiv2,3\pmod4$ (quotients by $A$) are not entered, nor are $k=76,77$, which Toda says are not yet fixed. Where
       the table and the theorems of the same report differ, the cells $(n,k)=(7,64)$, $(9,64)$ follow Theorem 6.2 and
       $(23,72)$, $(25,72)$, $(31,72)$, $(23,73)$ the table (errata `toda_2003_cells_7_9_64`,
-      `toda_2003_stems_72_73_block`). One printed cell is left out, $(9,56)$, where a summand seems to be missing (erratum
-      `toda_2003_cell_9_56`).
+      `toda_2003_stems_72_73_block`). One printed cell is left out, $(9,56)$, where a summand is missing (erratum
+      `toda_2003_cell_9_56`; the value is `toda_pi_65_s_9_three_primary`).
     sketch: >-
       As for stems 43–55: the groups mod $A$ as the direct sum of removable simple elements, removable short-range
       elements and a remaining part (Theorems 6.1–6.3), computed along the EHP and IJ$\Delta$ sequences from the stable
@@ -16816,6 +16816,46 @@ entries:
     lean: {status: none}
     added: '2026-12-04'
     localization: {kind: completion, at: 2}
+  - id: toda_pi_65_s_9_three_primary
+    atlas: classical_unstable
+    title: The 3-primary component of $\pi_{65}(S^9)$
+    target:
+      n: 9
+    source:
+      i: 65
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: unstable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/3)^{3}
+      plain: (Z/3)^3
+    statement: "**The 3-primary component** $\\pi_{65}(S^9)\\otimes\\mathbb{Z}_{(3)}\\cong(\\mathbb{Z}/3)^3$, not the integral group. This is the atlas's conclusion from Toda's 2003 report, against its printed value: table 6.5 and Theorem 6.1 have $(\\mathbb{Z}/3)^2$, without the summand that Proposition 5.1 of the same report gives (erratum `toda_2003_cell_9_56`). No source read states the group with three summands."
+    sketch: Theorem 6.1(3) gives two summands $\mathbb{Z}/3$, both double suspensions from $S^7$. By Proposition 5.1 with $m=4$ the element $P(E')$, of order $3$, lies in this group and has $HP(E')=B^4\neq0$, so it is not a double suspension. $B^4$ generates the group $Q^7_{62}$ into which $H$ maps, so these three summands are everything; the orders in Toda's exact sequence (5.1.3) then fit at $S^7$, $S^9$ and $S^{11}$.
+    techniques: []
+    citations:
+      - ref: Toda2003
+        locator: Proposition 5.1 (p. 45)
+        note: "HP(E') = B⁴ for m ≡ 1, 2 mod 3: the third summand"
+      - ref: Toda2003
+        locator: Theorem 6.1(3) (p. 63); table 6.5, row $k=56$ (p. 73)
+        note: the two summands suspended from S⁷; printed as the whole group
+      - ref: Toda2003
+        locator: Theorems 5.3(1) (p. 53) and 6.2(1) (p. 67)
+        note: the same element B⁴, removed by E', in the parallel cells (3,44) and (15,68)
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: The pages cited read on the page images. The value is the atlas's own conclusion, drafted by Claude and checked with a script for exactness of orders; not checked by a second reader. Entered on Konrad's word (2026-12-15).
+    lean:
+      status: none
+    added: '2026-12-15'
+    localization:
+      kind: completion
+      at: 3
   - id: classical_stable_pi_30_two_primary
     atlas: classical_stable
     title: The 30-stem at the prime 2
@@ -18238,6 +18278,114 @@ entries:
         count with $\theta_6$ are the atlas's steps.
     lean: {status: none}
     added: '2026-12-05'
+  - id: c2_stable_pi_15_12
+    atlas: c2_stable
+    title: The $C_2$-equivariant stem $\pi^{C_2}_{15,12}$
+    source:
+      s: 15
+      w: 12
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}
+      plain: Z/64 + Z/4 + (Z/2)^3
+    statement: $\pi^{C_2}_{15,12}\cong\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{3}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    sketch: Isotropy separation gives an exact sequence $\pi^s_4\to\pi_3(P_{-12})\to\pi^{C_2}_{15,12}\to\pi^s_3\to\pi_2(P_{-12})$. Here $\pi^s_4=0$, and the last map is injective because the root invariants of $\nu$ and of its multiples live on cells above dimension $-12$. So the group is $\pi_3(P_{-12})$. By James periodicity $\pi_3(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=15$.
+    techniques: []
+    citations:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 15 (p. 7)
+        note: 2³, 4, 64
+      - ref: GuillouIsaksen2024
+        locator: Figure 14.5, coweight 3, stem 15 (v1, pp. 95–97)
+        note: 11 classes, which gives the same order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+    lean:
+      status: none
+    added: '2026-12-15'
+    localization:
+      kind: completion
+      at: 2
+  - id: c2_stable_pi_16_12
+    atlas: c2_stable
+    title: The $C_2$-equivariant stem $\pi^{C_2}_{16,12}$
+    source:
+      s: 16
+      w: 12
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}
+      plain: Z/4 + (Z/2)^4
+    statement: $\pi^{C_2}_{16,12}\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^{4}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    sketch: Isotropy separation gives an exact sequence $\pi^s_5\to\pi_4(P_{-12})\to\pi^{C_2}_{16,12}\to\pi^s_4$ with $\pi^s_4=\pi^s_5=0$. So the group is $\pi_4(P_{-12})$. By James periodicity $\pi_4(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=16$.
+    techniques: []
+    citations:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 16 (p. 7)
+        note: 2⁴, 4
+      - ref: GuillouIsaksen2024
+        locator: Figure 14.5, coweight 4, stem 16 (v1, pp. 95–97)
+        note: 6 classes, which gives the same order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+    lean:
+      status: none
+    added: '2026-12-15'
+    localization:
+      kind: completion
+      at: 2
+  - id: c2_stable_pi_17_12
+    atlas: c2_stable
+    title: The $C_2$-equivariant stem $\pi^{C_2}_{17,12}$
+    source:
+      s: 17
+      w: 12
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{7}
+      plain: (Z/2)^7
+    statement: $\pi^{C_2}_{17,12}\cong(\mathbb{Z}/2)^{7}$, for the **2-completed** $C_2$-equivariant sphere. Guillou–Isaksen's charts leave this group undecided up to an extension by 2 (erratum `gi_2024_two_extensions_stems_15_17`). It is the atlas's conclusion from Mahowald's table of the 2-primary stable homotopy of stunted projective spaces; no source read states it as a $C_2$-equivariant stem.
+    sketch: Isotropy separation gives an exact sequence $\pi^s_6\to\pi_5(P_{-12})\to\pi^{C_2}_{17,12}\to\pi^s_5=0$. The group $\pi^s_6=\mathbb{Z}/2\cdot\nu^2$ injects, so the stem is $\pi_5(P_{-12})/(\mathbb{Z}/2)$. By James periodicity $\pi_5(P_{-12})$ is read in Mahowald's column $n\equiv4$ mod $16$, row $k=17$.
+    techniques: []
+    citations:
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1, column n ≡ 4 mod 16, row k = 17 (p. 7)
+        note: 2⁸
+      - ref: GuillouIsaksen2024
+        locator: Figure 14.5, coweight 5, stem 17 (v1, pp. 95–97)
+        note: 7 classes, which gives the same order
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Mahowald's Table 4.1 read on the page image of p. 7. The passage to $C_2$-stems is the atlas's; at the neighbouring cells compared in weights 10 to 14 it gives the groups of `gi_c2_stable_stems`, except at $(15,11)$, where Mahowald has $(\mathbb{Z}/2)^4$ and the atlas $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^2$. He says that not all group extensions are settled (p. 51); a computation of the atlas with the Adams spectral sequence of $P_{-12}$, drafted by Claude, gives the same group. Entered on Konrad's word (2026-12-15).
+    lean:
+      status: none
+    added: '2026-12-15'
+    localization:
+      kind: completion
+      at: 2
 notes:
   - id: degree_winding_number_orientation
     kind: interpretation
@@ -21306,7 +21454,7 @@ errata:
           locator: Table 4.1, column $n\equiv4$ (16) (p. 7)
         - ref: GuillouIsaksen2024
           locator: Figure 14.5 (v1, pp. 95–97)
-    atlas_choice: 'The table `gi_c2_stable_stems` still leaves the three cells out: no source states these groups as $C_2$-equivariant stems.'
+    atlas_choice: The three groups are entered as `c2_stable_pi_15_12`, `c2_stable_pi_16_12` and `c2_stable_pi_17_12`, as the atlas's conclusion; `gi_c2_stable_stems`, which transcribes the charts, leaves them out.
     verification:
       level: citation_checked
       by: claude-opus-5-5
@@ -23188,8 +23336,8 @@ errata:
     added: '2026-12-15'
   - id: toda_2003_cell_9_56
     kind: error
-    title: 'Toda 2003: the 3-primary component of $\pi_{65}(S^9)$ seems to lack a summand $\mathbb{Z}/3$ in table and theorem'
-    statement: "Table 6.5 and Theorem 6.1(3) of Toda's 2003 report agree on $(\\mathbb{Z}/3)^2$ at $(n,k)=(9,56)$, both summands suspended from $S^7$. By Proposition 5.1 of the same report there is a third: for $m=4$ the element $P(E')$ lies in stem $4m+40=56$ on $S^{2m+1}=S^9$, and $HP(E')=B^4\\neq0$, so it is not a suspension. It has order $3$, so the group would be $(\\mathbb{Z}/3)^3$. The parallel cells have it: Theorem 5.3(1) lists the pair $b^4$, $B^4$ at $(3,43)$, $(3,44)$, Theorem 6.2(1) at $(15,67)$, $(15,68)$; on $S^9$ Theorem 5.4(1) lists $b^4$ at $(9,55)$, but Theorem 6.1(1) has no $B^4$ at $(9,56)$. With $(\\mathbb{Z}/3)^2$ the orders in Toda's exact sequence do not fit at $S^7$, $S^9$; with $(\\mathbb{Z}/3)^3$ they do."
+    title: 'Toda 2003: the 3-primary component of $\pi_{65}(S^9)$ is $(\mathbb{Z}/3)^3$; table and theorem leave out a summand'
+    statement: "Table 6.5 and Theorem 6.1(3) of Toda's 2003 report agree on $(\\mathbb{Z}/3)^2$ at $(n,k)=(9,56)$, both summands suspended from $S^7$. By Proposition 5.1 of the same report there is a third: for $m=4$ the element $P(E')$ lies in stem $4m+40=56$ on $S^{2m+1}=S^9$, and $HP(E')=B^4\\neq0$, so it is not a suspension. It has order $3$, so the group is $(\\mathbb{Z}/3)^3$. The parallel cells have it: Theorem 5.3(1) lists the pair $b^4$, $B^4$ at $(3,43)$, $(3,44)$, Theorem 6.2(1) at $(15,67)$, $(15,68)$; on $S^9$ Theorem 5.4(1) lists $b^4$ at $(9,55)$, but Theorem 6.1(1) has no $B^4$ at $(9,56)$. With $(\\mathbb{Z}/3)^2$ the orders in Toda's exact sequence do not fit at $S^7$, $S^9$; with $(\\mathbb{Z}/3)^3$ they do."
     sources:
       - ref: Toda2003
         locator: Theorem 6.1(1), (3) (p. 63); table 6.5, row $k=56$ (p. 73)
@@ -23207,9 +23355,14 @@ errata:
         source:
           i: 65
     resolution:
-      state: open
-      text: Toda's own Proposition 5.1 gives the third summand, but both his printed lists leave it out and no other source for this cell was found. The conclusion is the atlas's.
-    atlas_choice: The atlas leaves the cell out of the table `toda_2003_3_primary_stems_56_73` (until 2026-12-15 it had the printed $(\mathbb{Z}/3)^2$).
+      state: resolved
+      text: Toda's own Proposition 5.1 gives the third summand, his lists for the parallel cells have it, and with it the orders in his exact sequence fit. The conclusion is the atlas's; no other source for this cell was found.
+      by:
+        - ref: Toda2003
+          locator: Proposition 5.1 (p. 45)
+        - ref: Toda2003
+          locator: Theorems 5.3(1) and 6.2(1) (pp. 53, 67)
+    atlas_choice: The atlas enters $(\mathbb{Z}/3)^3$ as its own conclusion (`toda_pi_65_s_9_three_primary`) and leaves the cell out of the table `toda_2003_3_primary_stems_56_73`.
     verification:
       level: citation_checked
       by: claude-opus-5-5

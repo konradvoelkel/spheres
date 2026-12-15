@@ -136,6 +136,7 @@ import AtlasOfSpheres.ClassicalStable.Entries
 import AtlasOfSpheres.ClassicalStable.Families
 import AtlasOfSpheres.ClassicalStable.Rules
 import AtlasOfSpheres.ClassicalStable.Tables
+import AtlasOfSpheres.ClassicalUnstable.Entries
 import AtlasOfSpheres.ClassicalUnstable.Families
 import AtlasOfSpheres.ClassicalUnstable.Rules
 import AtlasOfSpheres.ClassicalUnstable.Tables

@@ -267,9 +267,6 @@ Mathematics (to read before entering):
 Needs Konrad:
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
-- [ ] Values no source states, though the atlas can derive them: the 3-part $(\mathbb{Z}/3)^3$ of $\pi_{65}(S^9)$ (erratum
-  `toda_2003_cell_9_56`) and $\pi^{C_2}_{15,12}$, $\pi^{C_2}_{16,12}$, $\pi^{C_2}_{17,12}$ (erratum
-  `gi_2024_two_extensions_stems_15_17`): enter them, or leave the cells open.
 - [ ] The motivic unstable page's start sphere: S^{1,1} (π₁,₁(S¹,¹) in view) instead of S^{3,2} is a one-line
   `default_target` change, but it breaks existing `/motivic-unstable/#cell=` links and smoke tests that assume S^{3,2}.
 
