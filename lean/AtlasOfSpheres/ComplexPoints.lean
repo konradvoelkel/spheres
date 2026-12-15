@@ -13,7 +13,7 @@ import TauCeti.Topology.Algebra.PointTopology.Scheme.Smooth
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-For a scheme `X` over a complete normed field `K`, TauCeti has the space `X(K)`
+For a scheme `X` over a ring `k` and a complete normed field `K` over `k`, TauCeti has the space `X(K)`
 (`SchemePointTopology.Points`, functor `pointsFunctor`, over `ℂ` `complexPointsFunctor`): Hausdorff
 for separated `X`, locally compact for `X` locally of finite type over a locally compact `K`, and a
 smooth morphism is open on points. Here:
@@ -39,14 +39,14 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-variable {K : Type u} [NontriviallyNormedField K]
-  {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of K)} {fY : Y ⟶ Spec (.of K)}
+variable {k K : Type u} [CommRing k] [NontriviallyNormedField K] [Algebra k K]
+  {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
 
 /-- An étale morphism is locally injective on points: its diagonal is an open immersion. -/
 theorem isLocallyInjective_map_of_etale (g : X ⟶ Y) (hg : g ≫ fY = fX) [Etale g] :
     IsLocallyInjective (map (R := K) g hg) := by
   rw [isLocallyInjective_iff_isOpen_diagonal]
-  let fP : pullback g g ⟶ Spec (.of K) := pullback.fst g g ≫ fX
+  let fP : pullback g g ⟶ Spec (.of k) := pullback.fst g g ≫ fX
   let e := pointsHomeomorphOfIsPullback (R := K) (IsPullback.of_hasPullback g g) (fX := fX)
     (fY := fX) (fP := fP) rfl hg hg
   have hd : pullback.diagonal g ≫ fP = fX := by simp [fP]
@@ -84,18 +84,18 @@ theorem secondCountableTopology_points [SecondCountableTopology K] [LocallyOfFin
       ∀ x : Points (R := K) fX, x.val (IsLocalRing.closedPoint K) ∈ Set.range (𝒰.f i) → x ∈ s := by
     intro i
     have : IsAffine (𝒰.X i) := by dsimp [𝒰]; infer_instance
-    let a : K →+* Γ(𝒰.X i, ⊤) := (Spec.preimage ((𝒰.X i).isoSpec.inv ≫ 𝒰.f i ≫ fX)).hom
-    let : Algebra K Γ(𝒰.X i, ⊤) := a.toAlgebra
-    let A := CommAlgCat.of K Γ(𝒰.X i, ⊤)
+    let a : k →+* Γ(𝒰.X i, ⊤) := (Spec.preimage ((𝒰.X i).isoSpec.inv ≫ 𝒰.f i ≫ fX)).hom
+    let : Algebra k Γ(𝒰.X i, ⊤) := a.toAlgebra
+    let A := CommAlgCat.of k Γ(𝒰.X i, ⊤)
     let j : Spec (.of A) ⟶ X := (𝒰.X i).isoSpec.inv ≫ 𝒰.f i
-    have hj : j ≫ fX = Spec.algebraMap K A := by
+    have hj : j ≫ fX = Spec.algebraMap k A := by
       unfold Spec.algebraMap
       rw [RingHom.algebraMap_toAlgebra a, Category.assoc]
       exact (Spec.map_preimage _).symm
-    have : Algebra.FiniteType K A :=
+    have : Algebra.FiniteType k A :=
       LocallyOfFiniteType.Spec_algebraMap_iff.mp (hj ▸ inferInstance)
-    obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := K) (A := A)
-    have : SecondCountableTopology (A →ₐ[K] K) :=
+    obtain ⟨s, hs⟩ := Algebra.FiniteType.out (R := k) (A := A)
+    have : SecondCountableTopology (A →ₐ[k] K) :=
       (TauCeti.PointTopology.isEmbedding_eval_generators (a := ((↑) : s → A))
         (by simpa using hs)).secondCountableTopology
     have he := isOpenEmbedding_chartPoint (R := K) fX A j hj
@@ -165,7 +165,7 @@ theorem exists_homotopyEquiv_points [CompleteSpace K] [LocallyCompactSpace K]
 
 /-- `exists_homotopyEquiv_points` for the distinguished squares of the motivic site. -/
 theorem SmFtSite.DistSquare.exists_homotopyEquiv_points [CompleteSpace K] [LocallyCompactSpace K]
-    [SecondCountableTopology K] (D : SmFtSite.DistSquare (Spec (.of K))) :
+    [SecondCountableTopology K] (D : SmFtSite.DistSquare (Spec (.of k))) :
     ∃ e : ContinuousMap.HomotopyEquiv
         (DoubleCyl (Set.range (map (R := K) D.Q.j (fX := D.Q.j ≫ D.X.obj.hom) rfl))
           (map (R := K) D.Q.p (fX := D.Q.p ≫ D.X.obj.hom) rfl))
@@ -173,7 +173,7 @@ theorem SmFtSite.DistSquare.exists_homotopyEquiv_points [CompleteSpace K] [Local
       e.toFun = ⟨DoubleCyl.proj, DoubleCyl.continuous_proj (continuous_map _ _)⟩ :=
   have : Smooth D.X.obj.hom := D.X.obj.prop
   have : LocallyOfFiniteType D.X.obj.hom := inferInstance
-  @AtlasOfSpheres.exists_homotopyEquiv_points K _ D.X.obj.left D.X.obj.hom _ _ _ D.X.property.1
+  @AtlasOfSpheres.exists_homotopyEquiv_points k K _ _ _ D.X.obj.left D.X.obj.hom _ _ _ D.X.property.1
     D.X.property.2 this D.Q D.isSeparated_V
 
 end AtlasOfSpheres

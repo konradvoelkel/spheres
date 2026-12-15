@@ -370,6 +370,23 @@ lemma mid_end (w : {v // p v ∈ U} × I) : D.mid (w, 1) = cyl w.1 w.2 := by
   · rw [mid, ite_eq_left h, param_end]
   · rw [mid, ite_eq_right h, off, ite_eq_right (by norm_num), second_one, one_mul]
 
+lemma homotopyFun_zero (q : DoubleCyl U p) : D.homotopyFun (q, 0) = D.inv (proj q) := by
+  obtain ⟨u | w | v⟩ := q
+  · exact (congrArg (fun k ↦ D.down (u, k)) first_zero).trans (D.inv_of_mem u.2).symm
+  · exact (D.mid_start w).trans (D.inv_of_mem w.1.2).symm
+  · by_cases h : p v ∈ U
+    · exact (D.top_of_mem h 0).trans ((D.mid_start _).trans (D.inv_of_mem h).symm)
+    · exact (D.top_of_notMem h 0).trans
+        ((congrArg right (D.unique v h).symm).trans (D.inv_of_notMem h).symm)
+
+lemma homotopyFun_one (q : DoubleCyl U p) : D.homotopyFun (q, 1) = q := by
+  obtain ⟨u | w | v⟩ := q
+  · exact D.down_eq_left (by rw [first_one, zero_mul])
+  · exact D.mid_end w
+  · by_cases h : p v ∈ U
+    · exact (D.top_of_mem h 1).trans ((D.mid_end _).trans (cyl_one _))
+    · exact D.top_of_notMem h 1
+
 /-- The homotopy equivalence of a datum. -/
 def homotopyEquiv [T2Space V] : ContinuousMap.HomotopyEquiv (DoubleCyl U p) X where
   toFun := ⟨proj, continuous_proj D.continuous_p⟩
@@ -377,21 +394,8 @@ def homotopyEquiv [T2Space V] : ContinuousMap.HomotopyEquiv (DoubleCyl U p) X wh
   left_inv := ⟨{
     toFun := fun q ↦ D.homotopyFun (q.2, q.1)
     continuous_toFun := D.continuous_homotopyFun.comp continuous_swap
-    map_zero_left := by
-      rintro ⟨u | w | v⟩
-      · exact (congrArg (fun k ↦ D.down (u, k)) first_zero).trans (D.inv_of_mem u.2).symm
-      · exact (D.mid_start w).trans (D.inv_of_mem w.1.2).symm
-      · by_cases h : p v ∈ U
-        · exact (D.top_of_mem h 0).trans ((D.mid_start _).trans (D.inv_of_mem h).symm)
-        · exact (D.top_of_notMem h 0).trans
-            ((congrArg right (D.unique v h).symm).trans (D.inv_of_notMem h).symm)
-    map_one_left := by
-      rintro ⟨u | w | v⟩
-      · exact D.down_eq_left (by rw [first_one, zero_mul])
-      · exact D.mid_end w
-      · by_cases h : p v ∈ U
-        · exact (D.top_of_mem h 1).trans ((D.mid_end _).trans (cyl_one _))
-        · exact D.top_of_notMem h 1 }⟩
+    map_zero_left := D.homotopyFun_zero
+    map_one_left := D.homotopyFun_one }⟩
   right_inv := by
     rw [show (⟨proj, continuous_proj D.continuous_p⟩ : C(DoubleCyl U p, X)).comp
       ⟨D.inv, D.continuous_inv⟩ = .id X from ContinuousMap.ext D.proj_inv]
