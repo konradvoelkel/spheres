@@ -316,6 +316,7 @@ def pointsRealization [CompleteSpace K] [LocallyCompactSpace K] [SecondCountable
     · exact (Category.assoc _ _ _).trans
         ((congrArg (x.val ≫ ·) (gmMap_snd U.str V.str f.hom.left w)).trans
           (Category.assoc _ _ _).symm)
+  gmEquiv_proj _ _ := rfl
   gmEquiv_act U _ x := Prod.ext (map_conjPt c (pullback.fst (gmScheme (Spec (.of k))).hom U.str)
     pullback.condition x) (map_conjPt c (pullback.snd (gmScheme (Spec (.of k))).hom U.str) rfl x)
 

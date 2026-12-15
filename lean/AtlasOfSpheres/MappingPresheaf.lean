@@ -94,6 +94,8 @@ structure Realization (S : Scheme.{u}) (H : Type*) where
   gmEquiv (U : SmFtSite S) : T.obj ((SmFtSite.gmProd S).obj U) ≃ₜ Gm × T.obj U
   gmEquiv_natural {U V : SmFtSite S} (f : U ⟶ V) (x : T.obj ((SmFtSite.gmProd S).obj U)) :
     gmEquiv V (T.map ((SmFtSite.gmProd S).map f) x) = ((gmEquiv U x).1, T.map f (gmEquiv U x).2)
+  gmEquiv_proj (U : SmFtSite S) (x : T.obj ((SmFtSite.gmProd S).obj U)) :
+    T.map ((SmFtSite.gmProj S).app U) x = (gmEquiv U x).2
   gmEquiv_act (U : SmFtSite S) (h : H) (x : T.obj ((SmFtSite.gmProd S).obj U)) :
     gmEquiv U ((act h).app _ x) = (actGm h (gmEquiv U x).1, (act h).app U (gmEquiv U x).2)
 

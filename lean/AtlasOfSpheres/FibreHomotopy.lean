@@ -119,7 +119,8 @@ theorem homotopic_const : GenLoop.Homotopic γ GenLoop.const := by
     { toFun := G₂
       map_zero_left := fun x ↦ by
         refine Subtype.ext (Prod.ext (ContinuousMap.ext fun u ↦ ?_) ?_)
-        · change longPath r hr γ H (x, (2 * ((0 : I) : ℝ) - 1) + u * (1 - (2 * ((0 : I) : ℝ) - 1))) =
+        · change longPath r hr γ H
+            (x, (2 * ((0 : I) : ℝ) - 1) + u * (1 - (2 * ((0 : I) : ℝ) - 1))) =
             longPath r hr γ H (x, -((1 : I) : ℝ) + u * (1 - -((1 : I) : ℝ)))
           norm_num
         · change s (longPath r hr γ H (x, 2 * ((0 : I) : ℝ) - 1)) = H (1, x)

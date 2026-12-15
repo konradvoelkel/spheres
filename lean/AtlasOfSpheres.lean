@@ -122,10 +122,13 @@ import AtlasOfSpheres.RealizationPi
 import AtlasOfSpheres.SingularLoops
 import AtlasOfSpheres.FibreHomotopy
 import AtlasOfSpheres.RealizationPairing
+import AtlasOfSpheres.RealizationSuspension
 import AtlasOfSpheres.RepCubeSign
 import AtlasOfSpheres.EqLoopsEval
 import AtlasOfSpheres.SingularSmash
 import AtlasOfSpheres.SphereRealization
+import AtlasOfSpheres.RepSphereAssoc
+import AtlasOfSpheres.SphereSuspension
 import AtlasOfSpheres.ComplexRealization
 import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.KanPiComm

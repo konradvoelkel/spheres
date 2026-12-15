@@ -259,7 +259,8 @@ lemma simplexMap_map {Z W : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m
   rfl
 
 lemma δ_simplexMap {Z : TopCat.{u}} {m : ℕ} (φ : C(StdSimplex ℝ (Fin (m + 2)), Z))
-    (i : Fin (m + 2)) (ψ : C(StdSimplex ℝ (Fin (m + 1)), Z)) (h : ∀ z, φ (z.map i.succAbove) = ψ z) :
+    (i : Fin (m + 2)) (ψ : C(StdSimplex ℝ (Fin (m + 1)), Z))
+    (h : ∀ z, φ (z.map i.succAbove) = ψ z) :
     SSet.stdSimplex.δ i ≫ simplexMap φ = simplexMap ψ := by
   refine TopCat.hom_ext_stdSimplex fun z ↦ ?_
   simp only [TopCat.toSSetObjEquiv_yonedaEquiv_δ_comp_apply, simplexMap, Equiv.apply_symm_apply]
@@ -276,7 +277,8 @@ include hr in
 lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
     (hφ : ∀ (i : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 1))), φ (z.map i.succAbove) = y₀) :
     ∃ Θ : C(StdSimplex ℝ (Fin (n + 3)), endPaths X x₀),
-      (∀ z : StdSimplex ℝ (Fin (n + 2)), Θ (z.map (0 : Fin (n + 3)).succAbove) = pairPaths ν hl κ h₁ (φ z)) ∧
+      (∀ z : StdSimplex ℝ (Fin (n + 2)), Θ (z.map (0 : Fin (n + 3)).succAbove) =
+        pairPaths ν hl κ h₁ (φ z)) ∧
       (∀ (j : Fin (n + 2)) (z : StdSimplex ℝ (Fin (n + 2))),
         Θ (z.map j.succ.succAbove) = endPathsPt X x₀) ∧
       ∀ t : Fin (n + 2) → I, (Θ (StdSimplex.ofCube (n + 2) t)).1 0 =
@@ -291,7 +293,8 @@ lemma exists_loopCone {n : ℕ} (φ : C(StdSimplex ℝ (Fin (n + 2)), Y))
         fun_prop
       exact ν.continuous.comp ((κ.continuous.comp h).prodMk (φ.continuous.comp
         (continuous_snd.comp continuous_fst)))⟩
-  obtain ⟨Θ, hΘ⟩ := exists_cone f (endPathsPt X x₀) fun w ↦ Subtype.ext (ContinuousMap.ext fun u ↦ by
+  obtain ⟨Θ, hΘ⟩ := exists_cone f (endPathsPt X x₀) fun w ↦
+    Subtype.ext (ContinuousMap.ext fun u ↦ by
     change ν (κ (σ (0 * σ u)), φ w) = x₀
     rw [zero_mul, unitInterval.symm_zero, h₁, hl])
   refine ⟨Θ, fun z ↦ ?_, fun j z ↦ ?_, fun t ↦ ?_⟩
