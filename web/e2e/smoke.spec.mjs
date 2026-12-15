@@ -956,16 +956,17 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
   await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
   await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
-  // a placeholder: its group structure folded in, its items linked to their Lean sections (the C₂ stable stems were the
-  // example until they became a real definition, 2026-12-10)
+  // a placeholder, its items linked to their Lean sections (the C₂ stable stems and the étale groups were the example
+  // until they became real definitions, 2026-12-10 and 2026-12-15)
   await expect(page.locator("#ph-C2StablePi")).toHaveCount(0);
-  const row = page.locator("#ph-EtalePi");
-  await expect(row).toContainText("EtalePi.group");
+  await expect(page.locator("#ph-EtalePi")).toHaveCount(0);
+  const row = page.locator("#ph-PiF0KQ");
+  await expect(row).toContainText("PiF0KQ");
   // past a few items the list folds into a <details> ("n items"): open it first
   if (await row.locator("details.lean").count()) await row.locator("details.lean summary").first().click();
   await row.locator('a[href$="#lean"]').first().click();
-  await expect(page).toHaveURL(/\/etale\/[^/]+\/[^/]+\/#lean$/);
-  await expect(page.locator("h2#lean + dl.facts")).toContainText("EtalePi");
+  await expect(page).toHaveURL(/\/motivic-stable\/[^/]+\/[^/]+\/#lean$/);
+  await expect(page.locator("h2#lean + dl.facts")).toContainText("PiF0KQ");
   // the C₂ stable stems are a real definition (EquivariantStable.lean): a table of them needs no placeholder
   await page.goto("/c2-stable/t/araki_iriye_low_stems/");
   await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");

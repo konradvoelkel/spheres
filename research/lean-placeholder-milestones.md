@@ -1,140 +1,72 @@
 # Replacing every Lean placeholder: five milestones
 
-> **Status (2026-12-14): a proposal, written on Konrad's request; nothing of it is started.** Decided so far:
-> the placeholders become definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a
-> theory (Konrad, 2026-12-14, for the Q-construction and hermitian K-theory); the sheaves on all morphisms
-> `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` are Morel's, not sheaves built from the rings of sections (Konrad,
-> 2026-12-14); `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical sphere,
-> not of an étale homotopy type of schemes (Konrad, 2026-12-14). Open: the order of the milestones (§4). The
-> sizes are estimates of mine; the sources named "to read" were not read for this note. §5 has the statements
-> of Gabber's lemma as read, §6 what the formalized Stacks project offers; both make milestones 1 to 3 smaller
-> than §2 says. §7 and §8 have more literature; §8 splits the lemma into a fibration into curves and an
-> elementary step for curves. §9: Colliot-Thélène–Hoobler–Kahn's theorem as read, and a shorter route from it.
-> **Milestones 1 and 2 are refined into work packages in `lean-milestones-1-2-work-packages.md`**; where the
-> two differ (which of (B4), (B5) falls in which milestone), that file is the later one.
+> **Status (2026-12-15): milestones 1 to 3 are done, 4 and 5 are open (§2).** Decided: the placeholders become
+> definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a theory; the sheaves on all
+> morphisms are Morel's; `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical
+> sphere (Konrad, 2026-12-14); the site has separated schemes only (Konrad, 2026-12-15). §5 to §9 are the notes on
+> Gabber's lemma that milestones 1 and 2 were built from. The work packages: `lean-milestones-1-2-work-packages.md`,
+> `lean-milestone-3-work-packages.md`, `lean-milestone-4-work-packages.md`; those of milestone 5 are in §2.
 
-## 1. The placeholders
+## 1. The placeholders that are left
 
-`lean/AtlasOfSpheres/Core.lean` has 15 placeholders. 44 of the 2156 generated statements use at least one;
-2112 use none (`build/lean-audit.json` of 2026-12-14).
+On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has five left:
 
-| Placeholder | Statements | What it stands for |
-|---|---|---|
-| `KMSm k n` | 7 | $\mathbf{K}^M_n$ on all morphisms of $\mathrm{Sm}/k$ |
-| `KMWSm k n` | 5 | $\mathbf{K}^{MW}_n$ on all morphisms |
-| `WittSheafSm k` | 5 | $\mathbf{W}$ on all morphisms; once over $\mathbb{Z}_{(r)}$, sections only |
-| `GWSm k` | 2 | $\mathbf{GW}$ on all morphisms; once over $\mathbb{Z}_{(r)}$, sections only |
-| `GWSheaf k j n` | 8 | $\mathbf{GW}^j_n$, always as $\mathbf{GW}^m_{m+1}$, every integer $m$ |
-| `KSpSheaf k n` | 1 | $\mathbf{K}^{Sp}_3$ |
-| `TprimeSheaf k n` | 1 | Asok–Fasel's $\mathbf{T}'_4$ |
-| `FSheaf k n` | 1 | Asok–Fasel's $\mathbf{F}_5$ |
-| `EtaPeriodicPi k m` | 4 | $\pi_m(\mathbb{1}[\eta^{-1}])$ |
-| `PiF0KQ k s w` | 1 | $\pi_{s,w}f_0\mathbf{KQ}$ (`rso_first_stem`) |
-| `FiniteCdLevelFour k` | 1 | finite cohomological dimension, and $-1$ a sum of four squares |
-| `ContainsQuadClosedSubfield k` | 1 | a quadratically closed subfield |
-| `GWtilde k` | 1 | Cazanave's $\widetilde{GW}(k)$ |
-| `EtalePi ℓ n i` | 2 | $\pi_i(S^n)^\wedge_\ell$ |
-| `AtlasMap name` | 15 | five maps under one axiom: `complex_unstable` (6), `real_unstable` (3), `c2_stable_realization` (3), `complex_stable` (2), `completion` (1) |
-
-Before the first milestone, `AtlasMap` is split into one placeholder per map (a change of the generator), so
-that the count can fall map by map. That makes 19.
-
-What is already defined and is built on: the motivic spaces and spheres, $\pi_{a,b}$ of a space and
-$\pi_{s,w}(\mathbb{1})$, the spectra with `SH(S)` as a localization (`MotivicSpectrum.lean`), the classical and
-the $C_2$-equivariant groups, the unramified sheaves on the flat morphisms (`KM`, `KMW`, `GW`, `WittSheaf`),
-Quillen's K-groups (`QuillenK.lean`, `KRing.lean`).
-
-## 2. The milestones
-
-One unit is about the work of `KMW` (2026-12-11 to 2026-12-14: presentation, residues, sheaf, comparison).
-Each milestone is about ten units by my estimate.
-
-| | Theme | Placeholders removed | Statements freed |
+| Placeholder | Statements | What it stands for | Package |
 |---|---|---|---|
-| 1 | Fields, and Morel's theorem up to Gabber's lemma | `ContainsQuadClosedSubfield`, `FiniteCdLevelFour`, `GWtilde` | 3 |
-| 2 | Gabber's lemma; the sheaves on all morphisms | `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm` | 11 |
-| 3 | Hermitian K-theory | `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf` | 9 |
-| 4 | Realizations and completion | `complex_unstable`, `complex_stable`, `real_unstable`, `completion`, `EtalePi` | 13 |
-| 5 | The stable motivic category | `EtaPeriodicPi`, `c2_stable_realization`, `PiF0KQ` | 8 |
+| `GWSmOverRing`, `WittSheafSmOverRing` | 2 | $\mathbf{GW}$, $\mathbf{W}$ over $\mathbb{Z}_{(r)}$, sections only | 5.1 |
+| `AtlasMap name` | 14 | `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization` | 4.5–4.7, 5.3 |
+| `EtaPeriodicPi k m` | 4 | $\pi_m(\mathbb{1}[\eta^{-1}])$ | 5.2 |
+| `PiF0KQ k s w` | 1 | $\pi_{s,w}f_0\mathbf{KQ}$, used for $(n+1,n)$ with $-4\le n\le1$ | 5.4, 5.5 |
 
-Dependencies: 2 needs 1. 3 and 4 need neither and could come first. 5 needs 3 (for $\mathbf{KQ}$) and the
-method of 4 (for the $C_2$-realization). After 3, every unstable motivic statement that is not about a map is
-free of placeholders.
+## 2. The packages, in the order of work
 
-### Milestone 1: fields, and Morel's theorem up to Gabber's lemma
+| | Content | Needs | Risk |
+|---|---|---|---|
+| 5.1 | The two sheaves over $\mathbb{Z}_{(r)}$ | – | none |
+| 5.2 | `EtaPeriodicPi` | – | small |
+| 4.5a | A criterion for motivic fibrancy | – | small |
+| 4.5b | The mapping presheaf $W$, with a group action, is fibrant | 4.5a | middle |
+| 4.6 | `complex_unstable`, `real_unstable` | 4.5b | middle |
+| 4.7 | `complex_stable` | 4.6 | small |
+| 5.3 | `c2_stable_realization` | 4.5b, 4.7 | middle |
+| 5.4 | $\mathbf{KQ}$ as a spectrum | – | high |
+| 5.5 | The effective cover, `PiF0KQ` | 5.4 | high |
 
-Removed: the three placeholders about a field.
+**5.1.** Not the unramified sheaf over a Dedekind base, as this plan said before milestone 3: the Nisnevich sheaves of
+the Grothendieck–Witt and Witt groups of symmetric complexes of vector bundles are now defined over every base scheme
+(`gw0ShiftedSheaf`, `wShiftedSheaf`, `GrothendieckWittSheaf.lean`), and $2$ is invertible in $\mathbb{Z}_{(r)}$ for the
+$r>5$ of the two statements. So the two placeholders are these sheaves with shift $0$. Over a field the comparison with
+Morel's sheaf is the `Prop` `GW00EqGWSm`.
 
-1. `ContainsQuadClosedSubfield`: mathlib alone (a subfield all of whose elements are squares in it).
-2. `FiniteCdLevelFour`: $-1$ a sum of four squares (mathlib), and the cohomological dimension of the absolute
-   Galois group. TauCeti has the cohomological dimension of a profinite group
-   (`RepresentationTheory/Homological/ContCohomology`); to check: the absolute Galois group as such a group,
-   and which dimension the source means (Ormsby–Röndigs; to read).
-3. `GWtilde`: the fibre product $GW(k)\times_{k^\times/k^{\times2}}k^\times$ on TauCeti's ring of forms; to
-   read: Cazanave, and what the statement `pi_2_1_of_s_2_1_sections` cites, also for characteristic 2.
-4. Morel's axioms (A1)–(A4) as a structure over `UnramifiedTheory`, and his Theorem 1.11: from them a sheaf
-   on all morphisms. The restriction along closed immersions (Lemmas 1.12, 1.13; the first step is built,
-   `MilnorSpecialization.lean`), the gluing, the graph factorization, functoriality.
-5. Morel's Theorem 1.46: (A4) from (HA), (HB), (B4), (B5), with Gabber's lemma as an argument (a `Prop`).
-6. For Milnor K-theory: Milnor's exact sequence for $F(T)$ ((HA); TauCeti has the residues and the total
-   residue, the sequence is to assemble), (B4), (B5).
+**5.2.** For a presheaf of groups $P$ the double $\mathbb{G}_m$-loops $P_{-2}$ and $P_{-1}$ are linked by
+$x\mapsto\mu^*x-p_1^*x-p_2^*x$ ($\mu$ the multiplication of $\mathbb{G}_m$, $p_i$ the projections of
+$\mathbb{G}_m\times\mathbb{G}_m$), which lands in $P_{-2}$, and is a homomorphism where the groups are abelian. This is
+multiplication by the Hopf map, as $\Sigma(\mathbb{G}_m\times\mathbb{G}_m)\to\Sigma\mathbb{G}_m$ has on
+$\Sigma\mathbb{G}_m\wedge\mathbb{G}_m$ the component $\Sigma\mu-\Sigma p_1-\Sigma p_2$ (the Hopf construction, up to sign;
+the sign does not change a colimit). No map of spaces is needed. It is natural in $P$, so it commutes with the suspension.
+Then $\pi_m(\mathbb{1}[\eta^{-1}])=\operatorname{colim}_j\pi_{m+j,j}(\mathbb{1})$ along it.
 
-At the end `KMSm` exists with Gabber's lemma as an argument; it is not yet counted as removed.
+**4.5a.** Let $W$ have Kan complexes as values. It has the right lifting property against `motivicJBase` if
+$W(\emptyset)$ is weakly contractible, $W(U)\to W(U\times\mathbb{A}^1)$ is a weak homotopy equivalence, and for every
+distinguished square so is $W(X)\to W(U)\times_{W(U\times_XV)}W(U\times_XV)^{\Delta^1}\times_{W(U\times_XV)}W(V)$. The
+reason: the map $\mathrm{Map}(\mathrm{Cyl}\,s,W)\to\mathrm{Map}(A,W)$ of simplicial sets is then a Kan fibration and a weak
+homotopy equivalence, hence a trivial fibration (TauCeti, `rlp_monomorphisms_iff_isWeakHomotopyEquivalence`), and the
+reduction of the pushout products to it is in `MotivicCotensor.lean`.
 
-### Milestone 2: Gabber's lemma; the sheaves on all morphisms
+**4.5b.** For a finite group $H$, a functor $T$ from the site to spaces with $H$-action, an $H$-space $K$ and a locally
+compact $H$-space $G$: $W_G(U)_n=\{$equivariant maps $\Delta^n\times G\times T(U)\to K\}$. For $G=(\mathbb{G}_m^k)(\mathbb{C})$ this
+is $W(\mathbb{G}_m^k\times-)$, so the generators of `motivicJ` that are shifted by $\mathbb{G}_m$ need nothing new. $H$ is
+trivial for the complex and the real points, and $C_2$ for the complex points of real schemes. For $C_2$ the homotopy
+equivalence of 4.4 has to be equivariant: average the Urysohn function; the section is equivariant by uniqueness.
 
-Removed: `KMSm`, `KMWSm`, `GWSm`, `WittSheafSm`.
+**4.6, 4.7** as in `lean-milestone-4-work-packages.md`. **5.3** is 4.6 and 4.7 for $H=C_2$, into `C2StablePi`.
 
-1. Gabber's presentation lemma, for infinite fields (Colliot-Thélène–Hoobler–Kahn; to read) and for finite
-   fields (Hogadi–Kulkarni; to read). The statements are over every perfect field, finite ones included.
-   Neither library has it. **This is the hard theorem inside the definition** of the four sheaves.
-2. For Milnor–Witt K-theory: (HA) to (B5) (Morel §2.3, Theorem 2.24 and around; to read).
-3. `KMSm`, `KMWSm` as instances of step 4 of milestone 1; `GWSm := KMWSm 0`, `WittSheafSm := KMWSm (-1)`
-   by the pattern decided on 2026-12-11; that their restrictions to the flat morphisms are `KM`, `KMW`.
-4. The base $\mathbb{Z}_{(r)}$ (two statements, sections over the base only): the unramified sheaf on the flat
-   morphisms over a Dedekind base, and the generator renders these two with it, as it does over fields.
-   Morel's construction on all morphisms is over a field; over $\mathbb{Z}_{(r)}$ it is not attempted.
+**5.4.** The spaces $\mathcal{GW}^{[n]}$ exist (`GrothendieckWittHigher.lean`). Missing: the structure maps
+$S^1\wedge\mathbb{G}_m\wedge\mathcal{GW}^{[n]}\to\mathcal{GW}^{[n+1]}$, that is the product with the Bott element.
 
-### Milestone 3: hermitian K-theory
-
-Removed: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`. The steps of `lean-k-theory-sheaves.md` §4.4:
-
-1. The K-groups of a scheme: the exact category of vector bundles, pullback, the presheaf $X\mapsto K_n(X)$
-   and its sheaf.
-2. Exact categories with duality, the hermitian Q-construction, $GW^0_n$ and $GW^2_n$ for $n\ge0$
-   (Schlichting; to read). `KSpSheaf` is the symplectic case.
-3. The shifts 1 and 3: complexes of vector bundles with shifted duality.
-4. The negative degrees.
-5. `GWSheaf k j n` as the sheafification, for every $(j,n)$.
-6. $\mathbf{T}'_n$ and $\mathbf{F}_n$ from the maps between these sheaves and $\mathbf{K}^M$ (Asok–Fasel; the
-   definitions are to read, and whether they need `KMSm`, which would put this step after milestone 2).
-
-### Milestone 4: realizations and completion
-
-Removed: `complex_unstable`, `complex_stable`, `real_unstable`, `completion`, `EtalePi`.
-
-1. The complex points of a smooth $\mathbb{C}$-scheme as a space, a functor (TauCeti has complex analytic
-   spaces; whether it has the analytification of a scheme is to check), and its extension to motivic spaces.
-2. The map $\pi_{a,b}(X)(\mathbb{C})\to\pi_a(X(\mathbb{C}))$. **This definition contains a hard theorem:** a
-   class of $\pi_{a,b}(X)$ is a map into the fibrant replacement $RX$, so the map to $\pi_a(X(\mathbb{C}))$
-   needs that $X(\mathbb{C})\to (RX)(\mathbb{C})$ is a weak equivalence, that is that the realization
-   respects Nisnevich descent and $\mathbb{A}^1$-invariance (Dugger–Isaksen; to read).
-3. The same for the real points, and the stable complex map as the colimit.
-4. `EtalePi ℓ n i` as $\pi_i$ of the Bousfield–Kan $\ell$-completion of the simplicial sphere $S^n$ (the
-   cosimplicial resolution by free simplicial $\mathbb{F}_\ell$-modules and its totalization; Bousfield–Kan,
-   to read), and `completion` as the map induced by $S^n\to(S^n)^\wedge_\ell$. Neither library has the
-   completion; TauCeti's `Bousfield` files are localizations of categories. That this is the homotopy group of
-   the étale homotopy type of a motivic sphere is not stated; no statement of the atlas uses it.
-
-### Milestone 5: the stable motivic category
-
-Removed: `EtaPeriodicPi`, `c2_stable_realization`, `PiF0KQ`, the last ones.
-
-1. $\eta$ as a map of spectra and its action on $\pi_{*,*}$; `EtaPeriodicPi` as the colimit along it.
-2. The $C_2$-realization of spectra over $\mathbb{R}$ (complex points with conjugation), into `C2StablePi`.
-3. $\mathbf{KQ}$ as a spectrum: the spaces of hermitian K-theory of milestone 3 with their structure maps.
-4. The effective cover $f_0$ in `SH(S)`, which has no structure yet (not triangulated, no localizing
-   subcategories); its existence is a theorem. **The riskiest step of the plan, for one statement.**
+**5.5.** $f_0$ as a cellularization by the small object argument: the cells are the suspension spectra of smooth schemes
+in weights $\ge0$. For $w\ge0$ the map $\pi_{s,w}f_0E\to\pi_{s,w}E$ is an isomorphism, so the cover matters for the four
+negative $n$ of the statement.
 
 ## 3. What each milestone ends with
 
@@ -145,10 +77,7 @@ the atlas is proved by this plan; it is about the notions the statements are wri
 
 ## 4. Open decisions
 
-- **The order.** 3 and 4 are independent of 1 and 2 and free more statements; 1 and 2 finish the track that
-  rests since 2026-12-11.
-- **Gabber's lemma over finite fields.** By Morel's Remark 1.17 the definition may need the lemma over
-  infinite fields only (§5; to check line by line). If not: Hogadi–Kulkarni's theorem, as a second proof.
+None. The order of §2 puts the independent and certain packages first; 5.4 and 5.5 come last, for one statement.
 
 ## 5. Gabber's presentation lemma: the statements, as read
 

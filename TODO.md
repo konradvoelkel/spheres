@@ -113,16 +113,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, every placeholder replaced by a definition, in five milestones:
-  `research/lean-placeholder-milestones.md` (a proposal of 2026-12-14). Decided: definitions,
-  not axioms; the sheaves on all morphisms are Morel's; `EtalePi` is the Bousfield–Kan completion of the classical
-  sphere. Its §5 has the statements of Gabber's lemma as read, §6 the pieces of the formalized Stacks project
-  worth imitating, §9 Colliot-Thélène–Hoobler–Kahn's theorem as read. Milestones 1 and 2 are cut
-  into work packages for agents with a fresh context in `research/lean-milestones-1-2-work-packages.md`
-  (rules, what exists, a statement, a route and a size per package), checked by reading on 2026-12-14; its
-  §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
-  and not reviewed) and lists misprints to check and enter.
-  Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
+- [ ] Lean, every placeholder replaced by a definition: `research/lean-placeholder-milestones.md`. Milestones 1 to 3 are
+  done; open are the packages of its §2, in that order (5.1, 5.2, 4.5 to 4.7, 5.3, 5.4, 5.5).
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
   placeholders are definitions). Open of 3.1, style only (the file
   elaborates in 2 s): the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
