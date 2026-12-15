@@ -125,7 +125,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
 - [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`): packages 3.1–3.5 of
   `research/lean-milestone-3-work-packages.md`. Built of 3.1: the shifted dualities of complexes in general
-  (`ComplexDuality.lean`); open: the instance for vector bundles (its proofs time out), boundedness, quasi-isomorphisms. Negative degrees are
+  (`ComplexDuality.lean`) and their instance for vector bundles, with pullback (`VectorBundleDuality.lean`);
+  open: boundedness, quasi-isomorphisms; the `erw` in `ComplexDuality.lean` to replace by lemmas. Negative degrees are
   defined as Witt sheaves (Konrad, 2026-12-15); 3.6 states the comparison later.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
