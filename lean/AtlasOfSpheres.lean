@@ -87,6 +87,7 @@ import AtlasOfSpheres.GrothendieckWitt
 import AtlasOfSpheres.GrothendieckWittFunctor
 import AtlasOfSpheres.GrothendieckWittPresheaf
 import AtlasOfSpheres.GrothendieckWittSheaf
+import AtlasOfSpheres.WaldhausenS
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable
