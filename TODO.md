@@ -111,7 +111,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, every placeholder replaced by a definition: `research/lean-placeholder-milestones.md`. Milestones 1 to 3 are
-  done; open are the packages of its §2, in that order (5.4, 5.5).
+  done; open are 5.4 (the spectrum $\mathbf{KQ}$) and, after it, the last step of 5.5 (`PiF0KQ` as the sheaf of
+  `effectiveCover` of $\mathbf{KQ}$, the last placeholder).
+- [ ] Lean, behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
+  $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
 - [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
   the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four

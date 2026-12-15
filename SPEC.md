@@ -1061,6 +1061,15 @@ maps come from functors on the stable homotopy categories, that they commute wit
 stabilizations (for the complex map this holds only up to a sign that depends on the degree, by the order of the
 coordinates), and any statement about them.
 
+The thirty-third part (2026-12-15, `SpectrumColimits.lean`, `EffectiveCover.lean`): the effective cover of a motivic
+spectrum, `MotSpectrumOn.effectiveCover S`, for every `S¹ ∧ 𝔾_m`-spectrum over every base. The spectra have all small
+colimits, level by level, and the `n`-th space has a left adjoint, the free spectrum `F_n`. Every pointed motivic space
+is presentable, so the small object argument applies to every small set of maps `F_n f`. It is used twice: for the
+level-fibrant replacement `E ⟶ E^{lf}`, and for `0 ⟶ f₀E ⟶ E^{lf}` with the cells
+`F_n(𝔾_m^{∧n} ∧ (U × ∂Δ^k)₊) ⟶ F_n(𝔾_m^{∧n} ∧ (U × Δ^k)₊)`. Proved are the two lifting properties that the
+construction gives. That it is the effective cover of Voevodsky's slice filtration is argued in the file and not
+formalized. No statement of the atlas uses it yet: `PiF0KQ` is its case for `𝐊𝐐`, and the spectrum `𝐊𝐐` is not defined.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

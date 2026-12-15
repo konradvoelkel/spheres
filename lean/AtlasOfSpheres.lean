@@ -134,6 +134,8 @@ import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.SmashSuspension
 import AtlasOfSpheres.StableEval
 import AtlasOfSpheres.StableRealization
+import AtlasOfSpheres.SpectrumColimits
+import AtlasOfSpheres.EffectiveCover
 import AtlasOfSpheres.EquivariantArc
 import AtlasOfSpheres.StableC2Realization
 import AtlasOfSpheres.KanPiComm

@@ -1,6 +1,6 @@
 # Replacing every Lean placeholder: five milestones
 
-> **Status (2026-12-15): milestones 1 to 4 are done; of 5, 5.4 and 5.5 are open (§2).** Decided: the placeholders become
+> **Status (2026-12-15): milestones 1 to 4 are done; of 5, 5.4 is open, and of 5.5 the step that needs it (§2).** Decided: the placeholders become
 > definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a theory; the sheaves on all
 > morphisms are Morel's; `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical
 > sphere (Konrad, 2026-12-14); the site has separated schemes only (Konrad, 2026-12-15). §5 to §9 are the notes on
@@ -27,7 +27,7 @@ On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has one left:
 | 4.7 | `complex_stable` (built, `StableRealization.lean`) | 4.6 | – |
 | 5.3 | `c2_stable_realization` (built, `StableC2Realization.lean`) | 4.5b, 4.7 | – |
 | 5.4 | $\mathbf{KQ}$ as a spectrum | – | high |
-| 5.5 | The effective cover, `PiF0KQ` | 5.4 | high |
+| 5.5 | The effective cover (built for every spectrum, `EffectiveCover.lean`); `PiF0KQ` | 5.4 | – |
 
 **5.1.** Not the unramified sheaf over a Dedekind base, as this plan said before milestone 3: the Nisnevich sheaves of
 the Grothendieck–Witt and Witt groups of symmetric complexes of vector bundles are now defined over every base scheme
@@ -61,8 +61,10 @@ equivalence of 4.4 has to be equivariant: average the Urysohn function; the sect
 **5.4.** The spaces $\mathcal{GW}^{[n]}$ exist (`GrothendieckWittHigher.lean`). Missing: the structure maps
 $S^1\wedge\mathbb{G}_m\wedge\mathcal{GW}^{[n]}\to\mathcal{GW}^{[n+1]}$, that is the product with the Bott element.
 
-**5.5.** $f_0$ as a cellularization by the small object argument: the cells are the suspension spectra of smooth schemes
-in weights $\ge0$. For $w\ge0$ the map $\pi_{s,w}f_0E\to\pi_{s,w}E$ is an isomorphism, so the cover matters for the four
+**5.5.** $f_0$ as a cellularization by the small object argument, built for every spectrum
+(`MotSpectrumOn.effectiveCover`): first a level-fibrant replacement, then the cells, which are those of
+$\Sigma^{-n}\Sigma^\infty U_+$ for $U$ smooth, placed in level $n$ as $\mathbb{G}_m^{\wedge n}\wedge U_+$, with a whiskered
+$\mathbb{G}_m$ so that they see the homotopy fibre of $Z(\mathbb{G}_m\times U)\to Z(U)$. For $w\ge0$ the map $\pi_{s,w}f_0E\to\pi_{s,w}E$ is an isomorphism, so the cover matters for the four
 negative $n$ of the statement.
 
 ## 3. What each milestone ends with

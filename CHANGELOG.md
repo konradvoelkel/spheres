@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Lean: the effective cover of a motivic spectrum (milestone 5, package 5.5 without its last step)
+
+- `MotSpectrumOn.effectiveCover` defines $f_0E$ for every motivic spectrum $E$ over every base, by the small object argument.
+  That it is the effective cover of the slice filtration is argued in the file, not proved.
+- The last placeholder, `PiF0KQ`, stays until the spectrum $\mathbf{KQ}$ is defined (5.4).
+
 ## 2026-12-15 — Lean: the stable complex and $C_2$-realizations are definitions (milestones 4 and 5, packages 4.7 and 5.3)
 
 - `complex_stable` and `c2_stable_realization` are the maps induced on complex points, on the colimit along the
