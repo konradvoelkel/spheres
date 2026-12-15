@@ -33,6 +33,8 @@ import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
 import AtlasOfSpheres.RealizationMaps
+import AtlasOfSpheres.StableRealization
+import AtlasOfSpheres.StableC2Realization
 import AtlasOfSpheres.EtaMotivic
 
 /-!
@@ -330,12 +332,19 @@ noncomputable def motivicRealGrp (p q a b m i : ℕ) (hm : p - q = m) (hi : a - 
     (UnstablePiGrp ℝ (MotSphere ℝ p q) a b).sections →+ Additive (SpherePi m i) :=
   realUnstableGrp p q a b m i hm hi hb hq
 
-/-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. Still used
-for the stable realizations (`complex_stable`, `c2_stable_realization`); the stabilizations
-(`stabClassical`, `c2Stab`, `motivicStab`), the fixed points (`c2FixedPoints`,
-`c2StableFixedPoints`), the `ℓ`-adic completion (`etaleCompletion`) and the unstable realizations
-(`motivicComplex`, `motivicReal`, `motivicRealGrp`) are real definitions. -/
-axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
+/-- **Stable complex realization** `π_{s,w}(𝟙)(ℂ) → π_s`, the atlas map `complex_stable`: `complexStable`
+(`AtlasOfSpheres/StableRealization.lean`), on each term of the colimit the map induced on complex
+points, which commutes with the suspensions. A real definition since 2026-12-15; that file says what
+is not formalized. -/
+noncomputable def motivicComplexStable (s w : ℤ) : (StablePi ℂ s w).sections →+ StableStem s :=
+  complexStable s w
+
+/-- **Stable `C₂`-equivariant realization** `π_{s,w}(𝟙)(ℝ) → π^{C₂}_{s,w}`, the atlas map
+`c2_stable_realization`: `c2StableRealization` (`AtlasOfSpheres/StableC2Realization.lean`), on each
+term of the colimit the map induced on complex points with complex conjugation, which commutes with
+the suspensions. A real definition since 2026-12-15. -/
+noncomputable def motivicC2Stable (s w : ℤ) : (StablePi ℝ s w).sections →+ C2StablePi s w :=
+  c2StableRealization s w
 
 /-! ## Groups that values denote -/
 

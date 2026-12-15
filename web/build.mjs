@@ -2553,7 +2553,7 @@ ${COMPS.length ? `<h2 id="companions">Companions: the values, on TauCeti's defin
 <h2 id="by-atlas">Statements by atlas</h2>
 <p>Each item links to its page, where its Lean section shows the statements in full. The files are in the repository under <code>lean/AtlasOfSpheres/</code>.</p>
 ${leanAtlases.map(atlasLean).join("\n")}
-<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a rule states a property of a homomorphism between the cells' groups. Most of the maps are real definitions, such as the stabilization <code>stabClassical</code>, TauCeti's map into the colimit, or the unstable complex realization <code>motivicComplex</code>; only the stable realizations are still the placeholder <code>AtlasMap</code>.</p>
+<h3 id="map-rules">Map rules</h3><p>${plural(mapRuleStmts.length, "statement")} in <code>lean/AtlasOfSpheres/Maps.lean</code>: a rule states a property of a homomorphism between the cells' groups. All the maps are real definitions, such as the stabilization <code>stabClassical</code>, TauCeti's map into the colimit, or the stable complex realization <code>motivicComplexStable</code>.</p>
 ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summary>${itemTitleText(s.item)} <span class="legend">${esc(proofLabel(s))}</span></summary><p>${itemLink(s.item)}</p><pre>${esc(stmtCode(s, true))}</pre></details>`).join("\n")}
 <h2 id="skipped">Without a statement</h2>
 <p>An item gets no statement where its value has no faithful Lean rendering yet. Nothing is dropped silently: each case is listed with the reason the generator gave.</p>

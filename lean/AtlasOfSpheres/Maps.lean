@@ -71,52 +71,52 @@ theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a 
   sorry
 -- ATLAS-STUB-END: afw_real_mw_line
 
--- ATLAS-STUB-BEGIN: levine_betti_weight_zero  sha256:44b807f9653834e7
+-- ATLAS-STUB-BEGIN: levine_betti_weight_zero  sha256:5423418dbfe3b2f3
 /-- Atlas map rule `levine_betti_weight_zero`: Complex realization is an isomorphism in weight zero over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem levine_betti_weight_zero (s w : ℤ) (h : w = 0) :
-    Function.Bijective (AtlasMap "complex_stable" ((StablePi ℂ s w).sections) (StableStem s)) := by
+    Function.Bijective (motivicComplexStable s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: levine_betti_weight_zero
 
--- ATLAS-STUB-BEGIN: bhs_c2_weight_zero  sha256:4e9742ff37b291e5
+-- ATLAS-STUB-BEGIN: bhs_c2_weight_zero  sha256:b8cbee4df0886c5c
 /-- Atlas map rule `bhs_c2_weight_zero`: $C_2$-realization is an isomorphism in weight zero over $\mathbb{R}$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem bhs_c2_weight_zero (s w : ℤ) (h : w = 0) :
-    Function.Bijective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+    Function.Bijective (motivicC2Stable s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bhs_c2_weight_zero
 
--- ATLAS-STUB-BEGIN: heller_ormsby_inj  sha256:b07d964e5137470b
+-- ATLAS-STUB-BEGIN: heller_ormsby_inj  sha256:07687430f1b6879a
 /-- Atlas map rule `heller_ormsby_inj`: $C_2$-realization is injective on integral stems at the edge of the range.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: injective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem heller_ormsby_inj (s w : ℤ) (h : w ≥ 0 ∧ s = (3 * w) - 6) :
-    Function.Injective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+    Function.Injective (motivicC2Stable s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: heller_ormsby_inj
 
--- ATLAS-STUB-BEGIN: heller_ormsby_iso  sha256:02aa51f4f67f8e24
+-- ATLAS-STUB-BEGIN: heller_ormsby_iso  sha256:c57e78cbfaa260d6
 /-- Atlas map rule `heller_ormsby_iso`: $C_2$-realization is an isomorphism on integral stems in a range.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem heller_ormsby_iso (s w : ℤ) (h : w ≥ 0 ∧ s ≥ (3 * w) - 5 ∧ (¬(s = w + 2 ∧ (w = 2 ∨ w = 3)))) :
-    Function.Bijective (AtlasMap "c2_stable_realization" ((StablePi ℝ s w).sections) (C2StablePi s w)) := by
+    Function.Bijective (motivicC2Stable s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: heller_ormsby_iso
 
--- ATLAS-STUB-BEGIN: rso_betti_second_stem  sha256:344ba6aea08b2879
+-- ATLAS-STUB-BEGIN: rso_betti_second_stem  sha256:23546de01338b769
 /-- Atlas map rule `rso_betti_second_stem`: Complex realization is an isomorphism on the second Milnor–Witt stem over $\mathbb{C}$, weights $-1$ to $4$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem rso_betti_second_stem (s w : ℤ) (h : s = w + 2 ∧ w ≥ -1 ∧ w ≤ 4 ∧ w ≠ 2 ∧ w ≠ 3) :
-    Function.Bijective (AtlasMap "complex_stable" ((StablePi ℂ s w).sections) (StableStem s)) := by
+    Function.Bijective (motivicComplexStable s w) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: rso_betti_second_stem

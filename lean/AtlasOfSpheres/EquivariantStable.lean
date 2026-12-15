@@ -79,12 +79,13 @@ noncomputable def c2StableSequence (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 �
     ℕ ⥤ AddCommGrpCat.{0} :=
   Functor.ofSequence (c2StableStep P Q A B hQ h2)
 
-/-- The start of the stabilizing sequence for `π^{C₂}_{s,w}`: `S^V` with `V = K + Lσ`, `L` making
-the weight `B = w + L` nonnegative and `K` making `A - B = s - w + K ≥ 2`. -/
+/-- The start of the stabilizing sequence for `π^{C₂}_{s,w}`: `S^V` with `V = N ρ`, `N` making the
+weight `B = w + N` nonnegative and `A - B = s - w + N ≥ 2`. It is the start of the sequence of the
+motivic stable stems (`stablePiStart`, `MotivicStable.lean`), so that the realization maps terms to
+terms. -/
 def c2StableStart (s w : ℤ) : ℕ × ℕ × ℕ × ℕ :=
-  let L := (-w).toNat
-  let K := (w - s + 2).toNat
-  (K + L, L, (s + K + L).toNat, (w + L).toNat)
+  let N := (max (-w) (w - s + 2)).toNat
+  (2 * N, N, (s + 2 * N).toNat, (w + N).toNat)
 
 theorem c2StableStart_le (s w : ℤ) : (c2StableStart s w).2.1 ≤ (c2StableStart s w).1 := by
   simp only [c2StableStart]

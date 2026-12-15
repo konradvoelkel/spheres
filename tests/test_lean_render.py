@@ -396,9 +396,8 @@ def test_c2_unstable_zero_is_a_subsingleton_and_maps_are_functions() -> None:
     assert (
         s.atlas == "c2_unstable"
     )  # both ends real definitions: the rule counts for its source
-    assert all(
-        "AtlasMap" not in b.statement for b in blocks if "C2Pi" in b.statement
-    )
+    # every map is a real definition since 2026-12-15
+    assert all("AtlasMap" not in b.statement for b in blocks)
 
 
 def test_motivic_unstable_cells_take_the_level_of_their_degree() -> None:

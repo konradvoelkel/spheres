@@ -29,7 +29,9 @@ their placeholders. The map `stab_classical` is the real stabilization `stabClas
 the abelian level), `completion` the map `etaleCompletion` into the homotopy groups `EtalePi` of the Bousfield–Kan
 completion (`BousfieldKan.lean`), `complex_unstable` and `real_unstable` the real realizations `motivicComplex`,
 `motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
-surjective; the other maps (the stable realizations) are the placeholder `AtlasMap`.
+surjective; `complex_stable` and `c2_stable_realization` the real stable realizations `motivicComplexStable` and
+`motivicC2Stable` (`StableRealization.lean`, `StableC2Realization.lean`). No map is a placeholder: a rule of a map
+without a definition gets no statement.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -1747,10 +1749,11 @@ def decl(b: Block) -> str:
 
 
 def map_term(map_id: str, a: str, b: str) -> str:
-    """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`: a real definition
-    where there is one (`stabClassical` of `AtlasOfSpheres/TauCeti.lean`; `motivicStab` of
+    """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`, a real definition
+    (`stabClassical` of `AtlasOfSpheres/TauCeti.lean`; `motivicStab` of
     `AtlasOfSpheres/Core.lean` out of the abelian level of a motivic sphere; `c2StableFixedPoints`
-    of `AtlasOfSpheres/EquivariantFixedPoints.lean`; `etaleCompletion` of `AtlasOfSpheres/Core.lean`), else the placeholder `AtlasMap`."""
+    of `AtlasOfSpheres/EquivariantFixedPoints.lean`; the completion
+    and the realizations of `AtlasOfSpheres/Core.lean`). A rule of a map without one gets no statement."""
     if map_id == "stab_classical":
         src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
         dst = re.fullmatch(r"StableStem (.+)", b)
@@ -1823,7 +1826,23 @@ def map_term(map_id: str, a: str, b: str) -> str:
                 and (dst[1], dst[2]) == (src[3], src[5])
             ):
                 return f"motivicComplex {cell} (by omega) (by omega)"
-    return f'AtlasMap "{map_id}" ({a}) ({b})'
+    if map_id in ("complex_stable", "c2_stable_realization"):
+        # the real stable realizations (StableRealization.lean, StableC2Realization.lean)
+        arg = r"(\([^()]*\)|\S+)"
+        src = re.fullmatch(rf"\(StablePi (ℂ|ℝ) {arg} {arg}\)\.sections", a)
+        if src is not None:
+            field, s, w = src.groups()
+            if (map_id, field, b) == ("complex_stable", "ℂ", f"StableStem {s}"):
+                return f"motivicComplexStable {s} {w}"
+            if (map_id, field, b) == (
+                "c2_stable_realization",
+                "ℝ",
+                f"C2StablePi {s} {w}",
+            ):
+                return f"motivicC2Stable {s} {w}"
+    raise Unexpressible(
+        f"the map {map_id} has no Lean definition between these cells", "map"
+    )
 
 
 def lean_entries(A: Atlas) -> list[dict[str, Any]]:

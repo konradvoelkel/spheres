@@ -191,8 +191,10 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   `c2StableFixedPoints`: the unstable fixed points followed by the classical stabilization, a map out of the colimit
   because the sign suspension does not change the fixed points and the fixed points of the trivial suspension are
   TauCeti's suspension of the fixed points, both proved), so the two fixed-point map rules mention no placeholder;
-  neither is proved. What `AtlasMap` still stands for: the stable complex and
-  $C_2$ realizations (5 statements).
+  neither is proved.
+- The stable complex and $C_2$ realizations are real definitions since 2026-12-15 (`StableRealization.lean`,
+  `StableC2Realization.lean`: `motivicComplexStable`, `motivicC2Stable`), with their compatibility with the suspensions
+  proved, so their 5 map rules mention no placeholder; none is proved. No atlas map is a placeholder any more.
 - The unstable complex and real realizations are real definitions since 2026-12-15 (`RealizationMaps.lean`:
   `motivicComplex`, `motivicReal`, `motivicRealGrp`), so their 9 map rules mention no placeholder; none is proved, and that
   the maps are those of the realization functor of the literature is not formalized.

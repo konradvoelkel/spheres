@@ -1,10 +1,10 @@
 # Milestone 4: realizations and completion, as work packages (2026-12-15)
 
-> **Status: 4.1–4.6 built, 4.7 open.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
+> **Status: 4.1–4.7 built.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
 > those of `lean-milestones-1-2-work-packages.md`.
 
 Removes: `complex_unstable`, `real_unstable`, `complex_stable`, `completion`, `EtalePi`. The map
-`c2_stable_realization` is milestone 5, so the axiom `AtlasMap` itself stays until then.
+`c2_stable_realization` was milestone 5 (5.3, built the same day), and with it the axiom `AtlasMap` is gone.
 
 ## 1. The route for the realizations
 
@@ -48,7 +48,7 @@ That the site with the non-separated schemes gives the same homotopy sheaves is 
 | 4.4 | The homotopy equivalence of §1 as a statement on topological spaces | – | built, `NisnevichHomotopy.lean` |
 | 4.5 | $W$ is motivically fibrant | 4.3, 4.4 | built, `MappingPresheaf.lean`, `PointsRealization.lean` |
 | 4.6 | `complex_unstable`, `real_unstable` | 4.5 | built, `RealizationMaps.lean` |
-| 4.7 | `complex_stable`, the colimit along the $\mathbb P^1$-suspension | 4.6 | open |
+| 4.7 | `complex_stable`, the colimit along the $\mathbb P^1$-suspension | 4.6 | built, `StableRealization.lean` |
 
 **4.1.** Source: Bousfield–Kan, *Homotopy Limits, Completions and Localizations* (LNM 304), Ch. I, 2.1 (p. 14), 3.3 (p. 19),
 4.1 and 4.2 (pp. 20–21). `EtalePi ℓ n i` is $\pi_i$ of the realization of $R_\infty\mathrm{Sing}(S^n)$ for $R=\mathbb Z/\ell$;

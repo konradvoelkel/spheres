@@ -1,6 +1,6 @@
 # Replacing every Lean placeholder: five milestones
 
-> **Status (2026-12-15): milestones 1 to 3 are done, 4 and 5 are open (§2).** Decided: the placeholders become
+> **Status (2026-12-15): milestones 1 to 4 are done; of 5, 5.4 and 5.5 are open (§2).** Decided: the placeholders become
 > definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a theory; the sheaves on all
 > morphisms are Morel's; `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical
 > sphere (Konrad, 2026-12-14); the site has separated schemes only (Konrad, 2026-12-15). §5 to §9 are the notes on
@@ -9,11 +9,10 @@
 
 ## 1. The placeholders that are left
 
-On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has two left:
+On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has one left:
 
 | Placeholder | Statements | What it stands for | Package |
 |---|---|---|---|
-| `AtlasMap name` | 5 | `complex_stable`, `c2_stable_realization` | 4.7, 5.3 |
 | `PiF0KQ k s w` | 1 | $\pi_{s,w}f_0\mathbf{KQ}$, used for $(n+1,n)$ with $-4\le n\le1$ | 5.4, 5.5 |
 
 ## 2. The packages, in the order of work
@@ -25,8 +24,8 @@ On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has two left:
 | 4.5a | A criterion for motivic fibrancy (built, `MotivicFibrantCriterion.lean`) | – | – |
 | 4.5b | The mapping presheaf $W$, with a group action, is fibrant (built) | – | – |
 | 4.6 | `complex_unstable`, `real_unstable` (built, `RealizationMaps.lean`) | – | – |
-| 4.7 | `complex_stable` | 4.6 | small |
-| 5.3 | `c2_stable_realization` | 4.5b, 4.7 | middle |
+| 4.7 | `complex_stable` (built, `StableRealization.lean`) | 4.6 | – |
+| 5.3 | `c2_stable_realization` (built, `StableC2Realization.lean`) | 4.5b, 4.7 | – |
 | 5.4 | $\mathbf{KQ}$ as a spectrum | – | high |
 | 5.5 | The effective cover, `PiF0KQ` | 5.4 | high |
 

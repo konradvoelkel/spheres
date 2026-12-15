@@ -72,7 +72,10 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ("toda_unstable_table.n3_i5", ""),
         ("freudenthal_iso", ""),
         ("fixed_points_negative", ""),
-        ("heller_ormsby_iso", "AtlasMap"),
+        # the stable realizations are real definitions since 2026-12-15 (StableRealization.lean,
+        # StableC2Realization.lean)
+        ("heller_ormsby_iso", ""),
+        ("levine_betti_weight_zero", ""),
         # the unstable realizations are real definitions since 2026-12-15 (RealizationMaps.lean)
         ("afw_real_mw_line", ""),
         ("afh_hopf_quadrics_complex", ""),

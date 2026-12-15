@@ -139,6 +139,16 @@ def test_lean_statements() -> None:
             image_in={"multiple": "landweber_b(n)"},
         ),
     ]
+    # a map without a Lean definition gets no statement, with the reason
+    out, skipped = L.inventory(domain.build(d), d)
+    assert "st_nonzero" not in {b.key for b in out}
+    (sk,) = [s for s in skipped if s.item == "st_nonzero"]
+    assert sk.category == "map"
+    # under the name of the real stabilization the same rules are stated
+    for x in [*d["vocabularies"]["maps"], *d["map_rules"]]:
+        for key in ("id", "map"):
+            if x.get(key) == "st":
+                x[key] = "stab_classical"
     out, skipped = L.inventory(domain.build(d), d)
     st = {b.key: b.statement for b in out}
     assert st["st_nonzero"].endswith(") ≠ 0")

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Lean: the stable complex and $C_2$-realizations are definitions (milestones 4 and 5, packages 4.7 and 5.3)
+
+- `complex_stable` and `c2_stable_realization` are the maps induced on complex points, on the colimit along the
+  $\mathbb{P}^1$-suspension; that they commute with the suspensions is proved. Their 5 map rules need no placeholder (none is
+  proved), and the axiom `AtlasMap` is removed: no atlas map is a placeholder any more.
+- The colimit of the $C_2$-stems now starts at a multiple of the regular representation, like the motivic one (the same
+  group).
+
 ## 2026-12-15 — $C_2$-stems: the two infinite lines; motivic Hopf maps on small spheres
 
 - The rational $C_2$-stems are now complete: $\mathbb{Q}$ on the lines $s=w$ and $s=0$, $w$ even, $\mathbb{Q}^2$ where they meet, and

@@ -496,8 +496,8 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (now `PiF0KQ k s w`, `AtlasMap`, …, with their
-algebraic structure as axioms; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (now only `PiF0KQ k s w`, with its
+algebraic structure as an axiom; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
 §5.1) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
@@ -513,7 +513,7 @@ non-generated `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the un
 (`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
 stabilization between them (`stabClassical`, the map of `stab_classical`; of the other atlas maps,
 `stab_c2`, `fixed_points_c2_unstable`, `fixed_points_c2_stable`, `stab_motivic` and `completion` are real
-definitions too, and since 2026-12-15 the unstable realizations; the stable ones stay the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
+definitions too, and since 2026-12-15 the realizations, so no map is a placeholder any more). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
 The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Equivariant.lean`. For
@@ -771,8 +771,9 @@ particular for the structure maps of the spheres (`motivicSuspension_sphereStruc
 maximum of the start, `d` and `q`), sheafifies and includes it into the colimit; `motivicStab k p q a b s w` of
 `Core.lean` is its map on the sections over `Spec k`, for `a ≥ b + 2` (the abelian level), and the generator states
 `stab_motivic` rules with it. Not formalized: that the stabilization does not depend on `M` (needs that the two
-suspensions commute), a map out of the group level `a = b + 1`, and any statement about it. `AtlasMap` remains for
-the stable realizations (complex and `C₂`; the unstable ones are the thirty-first part, the completion the twenty-ninth).
+suspensions commute), a map out of the group level `a = b + 1`, and any statement about it. The
+other maps: the completion is the twenty-ninth part, the unstable realizations the thirty-first, the stable ones the
+thirty-second.
 
 The twelfth part (2026-12-11, `MotivicHomotopySet.lean`, `MotivicPoint.lean`): the set level. `UnstablePiSet k X a b`
 (`a ≥ b`) is `motivicPiSet X (a − b) b`, the Nisnevich sheaf of sets of `V ↦ π_n((Ω_{𝔾_m}^w R X)(V))`: the derived
@@ -1039,8 +1040,26 @@ The thirty-first part (2026-12-15, `RealizationMaps.lean` and the files it impor
 of `𝔾_m` (`RealizationLoops.lean`), and `S^{d+q,q}` maps to it for `K = S^{d+qσ}` (`SphereRealization.lean`). Over a field the
 sections of the homotopy sheaf are those of the presheaf (`BaseSections.lean`). The real map is the `C₂`-equivariant one
 followed by the fixed points. Not formalized: the realization as a functor on the homotopy category and that these are the
-maps it induces (the signs that come from the order of the loop coordinates included), naturality, compatibility with the
-suspensions, and any statement about the maps.
+maps it induces (the signs that come from the order of the loop coordinates included), naturality, and any statement
+about the maps. The compatibility with the suspensions is the next part.
+
+The thirty-second part (2026-12-15, `StableRealization.lean`, `StableC2Realization.lean` and the files they import): the
+stable realizations. `motivicComplexStable s w : (StablePi ℂ s w).sections →+ StableStem s` and
+`motivicC2Stable s w : (StablePi ℝ s w).sections →+ C2StablePi s w` are definitions, and with them the placeholder
+`AtlasMap` is gone. Both are maps out of the colimit along the `ℙ¹`-suspension: on the sections over a field,
+homomorphisms on the presheaves of the sequence that are compatible with its maps give one on the colimit of the sheaves
+(`colimSectionsHom`). On a term the map is that of the thirty-first part, with the loop and simplicial coordinates in
+another order (`spherePi`). Proved: the suspension by `S¹` goes to the topological suspension by a trivial coordinate
+(`spherePi_circleSuspension`), the one by `𝔾_m` to the suspension by the loop in the points of `𝔾_m`
+(`spherePi_gmSuspension`). For the complex map both are then TauCeti's suspension of the spheres up to the order of the
+coordinates (`sphereVal_suspension`). For `C₂` they are the trivial suspension on the nose (`c2Val_circle`) and the sign
+suspension up to homotopy (`c2Val_sign`): the two collapses of the cube `I^{w+1}` to `S^{(w+1)σ}` differ by a based
+equivariant map that is nowhere antipodal to the identity, and the great arcs are an equivariant homotopy
+(`EquivariantArc.lean`). The sequence of `C2StablePi s w` starts at a multiple of `ρ` since then, at the same sphere as the
+motivic one (`c2StableStart`), so that terms go to terms; another start gives the same colimit. Not formalized: that the
+maps come from functors on the stable homotopy categories, that they commute with the unstable realizations and the
+stabilizations (for the complex map this holds only up to a sign that depends on the degree, by the order of the
+coordinates), and any statement about them.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
@@ -1792,7 +1811,7 @@ the shape only; its regions and multiples are not checked against the paper.
   **E050** `image_in` missing or on another property, a multiple that does not compile or is below 1 in the region.
   Localized values are not used (a group that vanishes after completion need not vanish).
 - Shown on `/maps/` (property and $n$), in the drawer ("image in 16ℤ by …") and on entry pages. Lean (`Maps.lean`):
-  `f ≠ 0` and `∀ x : A, ∃ y : B, f x = (n : ℤ) • y` for the map `f` (`AtlasMap …` or the real one); a multiple with a function (`landweber_b`) has
+  `f ≠ 0` and `∀ x : A, ∃ y : B, f x = (n : ℤ) • y` for the map `f`; a multiple with a function (`landweber_b`) has
   no Lean rendering yet (skip category `expression`).
 
 ### 13.13 Problems with a history (2026-12-04)
@@ -2644,14 +2663,14 @@ As built (`scripts/atlas/lean.py`, from the typed domain, 2026-12-04):
   unstable atlas they take `[NeZero i.toNat]`, so `π₀` (not a group) is excluded. Over the unstable C₂
   atlas a value is stated for `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, the value 0 as
   `Subsingleton (C2Pi p q a b)`, which needs no group and holds for `a = b` too. Map rules
-  state `Function.Bijective`, `Injective`, `Surjective` or a section of `AtlasMap "<map>" A B`,
-  a placeholder homomorphism, or of the real map where there is one (`stabClassical`; `motivicStab` for
+  state `Function.Bijective`, `Injective`, `Surjective` or a section of the real map (a placeholder `AtlasMap` until
+  2026-12-15; a rule of a map without a definition has no statement) (`stabClassical`; `motivicStab` for
   `stab_motivic` out of the abelian level of a motivic sphere and `c2StableFixedPoints` for
   `fixed_points_c2_stable`, since 2026-12-11); a map out of an unstable C₂ cell is a real function (`c2FixedPoints`, and
   `c2Stab` for `stab_c2`; the placeholder `AtlasFun` until 2026-12-10), stated only as bijective, injective or
   surjective; another map out of it has no statement yet. The map's index
   transform (always affine) is read off `kinds.py`.
-- A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = AtlasMap … x` with
+- A `completion` map rule states `∃ e : TensorProduct ℤ A ℤ_[ℓ] ≃+ B, ∀ x, e (x ⊗ 1) = etaleCompletion … x` with
   `(ℓ : ℕ) [Fact ℓ.Prime]` bound from the target base `l_adic`; over the classical atlas it takes
   `[Nontrivial (Fin i.toNat)]` so that mathlib's `HomotopyGroup.commGroup` applies ($\pi_0$, $\pi_1$ excluded).
 - No statement (6 of 197 on 2026-12-04): `F^A1(1)` (a sheaf of non-abelian groups), the two
