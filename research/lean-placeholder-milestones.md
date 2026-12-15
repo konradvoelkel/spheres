@@ -9,13 +9,12 @@
 
 ## 1. The placeholders that are left
 
-On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has five left:
+On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has four left:
 
 | Placeholder | Statements | What it stands for | Package |
 |---|---|---|---|
 | `GWSmOverRing`, `WittSheafSmOverRing` | 2 | $\mathbf{GW}$, $\mathbf{W}$ over $\mathbb{Z}_{(r)}$, sections only | 5.1 |
 | `AtlasMap name` | 14 | `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization` | 4.5–4.7, 5.3 |
-| `EtaPeriodicPi k m` | 4 | $\pi_m(\mathbb{1}[\eta^{-1}])$ | 5.2 |
 | `PiF0KQ k s w` | 1 | $\pi_{s,w}f_0\mathbf{KQ}$, used for $(n+1,n)$ with $-4\le n\le1$ | 5.4, 5.5 |
 
 ## 2. The packages, in the order of work
@@ -23,7 +22,7 @@ On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has five left:
 | | Content | Needs | Risk |
 |---|---|---|---|
 | 5.1 | The two sheaves over $\mathbb{Z}_{(r)}$ | – | none |
-| 5.2 | `EtaPeriodicPi` | – | small |
+| 5.2 | `EtaPeriodicPi` (built, `EtaMotivic.lean`) | – | – |
 | 4.5a | A criterion for motivic fibrancy | – | small |
 | 4.5b | The mapping presheaf $W$, with a group action, is fibrant | 4.5a | middle |
 | 4.6 | `complex_unstable`, `real_unstable` | 4.5b | middle |

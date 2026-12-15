@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Lean: the η-periodic sheaves are a definition (milestone 5, package 5.2)
+
+- `EtaMotivic.lean`: multiplication by `η` on the motivic homotopy presheaves, proved to be natural and to commute with
+  the suspension; `EtaPeriodicPi` is a colimit along both, so its 4 statements need no placeholder for it (none is
+  proved). `KanPiComm.lean`: `π_n` of a Kan complex is commutative for `n ≥ 2`.
+
 ## 2026-12-15 — Lean: the completed spheres are a definition (milestone 4, package 4.1)
 
 - `BousfieldKan.lean`: the Bousfield–Kan completion of a simplicial set; `EtalePi` and the map `completion` are

@@ -37,8 +37,8 @@ bijections of sheaves of sets). That the sheaf is Morel's `π_{a,b}(X)`, the she
 `V ↦ [S^{a-b} ∧ 𝔾ₘ^{∧b} ∧ V₊, X]`, rests on what `MotivicHomotopy.lean` lists (the model structure
 of the literature) and on the homotopy fibre of `Z(𝔾ₘ × -) ⟶ Z` being the derived pointed mapping
 space `Map_*(𝔾ₘ, Z)`: the cofibre sequence `V₊ ⟶ (𝔾ₘ × V)₊ ⟶ 𝔾ₘ ∧ V₊`. Neither is formalized. The
-abelian level (`motivicPiAb`, the sheaf of the abelianizations) is not compared: that needs
-Eckmann–Hilton. Functoriality in `X` at the set level is not built, and no map of the atlas
+abelian level (`motivicPiAb`, the sheaf of the abelianizations) is not compared; that the groups are
+commutative already is proved in `EtaMotivic.lean`. Functoriality in `X` at the set level is not built, and no map of the atlas
 (stabilization, realization) is defined on it.
 -/
 

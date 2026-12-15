@@ -32,6 +32,7 @@ import AtlasOfSpheres.SmKTheory
 import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
+import AtlasOfSpheres.EtaMotivic
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -112,7 +113,8 @@ The group level and the abelian level are real definitions since 2026-12-10
 (`AtlasOfSpheres/MotivicHomotopy.lean`): the simplicial homotopy groups of the values of the
 fibrant replacement, `𝔾ₘ`-loops as kernels of the restriction along the unit section, sheafified.
 That file says what this rests on and what is not formalized (the model structure of the
-literature, and Eckmann–Hilton: the abelian level is the sheaf of the abelianizations). The set
+literature). The abelian level is the sheaf of the abelianizations; that the groups are commutative
+already is proved in `AtlasOfSpheres/EtaMotivic.lean` (`isCommPresheaf_motivicPiPresheaf`). The set
 level is a real definition since 2026-12-11 (`AtlasOfSpheres/MotivicHomotopySet.lean`): for `π₀`
 the kernel formula is wrong, so it takes the derived `𝔾ₘ`-loops of the space (homotopy fibres) and
 then the homotopy classes. For `a ≥ b + 1` it is the underlying sheaf of sets of the group level
@@ -143,8 +145,8 @@ theorem unstablePiGrp_toSet_iso (k : Type u) [CommRing k] (X : MotSpace k) (a b 
     CategoryTheory.eqToIso (congrArg (fun n ↦ motivicPiSet X n b) (by omega : a - b - 1 + 1 = a - b))⟩
 
 /-- The homotopy sheaf `π_{a,b}(X)` for `a ≥ b + 2`, a sheaf of abelian groups: `motivicPiAb`, the
-sheaf of the abelianizations of the groups of `UnstablePiGrp` (abelian already, by Eckmann–Hilton,
-which is not formalized). A real definition. -/
+sheaf of the abelianizations of the groups of `UnstablePiGrp` (commutative already on the
+presheaves, `isCommPresheaf_motivicPiPresheaf`). A real definition. -/
 noncomputable def UnstablePi (k : Type u) [CommRing k] (X : MotSpace k) (a b : ℕ)
     (_h : b + 2 ≤ a := by omega) : AbSheaf k :=
   motivicPiAb X (a - b - 1) b
@@ -195,9 +197,17 @@ noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : �
   motivicStabilizationSections (AlgebraicGeometry.Spec (CommRingCat.of k)) (p - q) q (a - b - 1) b
     s w (by omega) hw
 
-/-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere: with `η` inverted,
-`π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
-axiom EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k
+/-- `π_m(𝟙_k[η⁻¹])`, the `m`-th homotopy sheaf of the η-periodic motivic sphere, for every integer
+`m`: with `η` inverted, `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16).
+`etaPeriodicPi` (`AtlasOfSpheres/EtaMotivic.lean`): the colimit of sheaves `π_{a,b}(S^{2M,M})` with
+`a - b - M = m` along the `ℙ¹`-suspension followed by `η`, where `η` is
+`x ↦ μ^* x - p₁^* x - p₂^* x` on the `𝔾ₘ`-loops (`μ` the multiplication, `p₁`, `p₂` the projections
+of `𝔾ₘ × 𝔾ₘ`). Proved: `η` is a homomorphism, is natural and commutes with the suspension. Not
+formalized: that this is the multiplication by the Hopf map, and that the colimit is the homotopy
+sheaf of the spectrum `𝟙[η⁻¹]` of `SH(k)`; that file has the list. A real definition since
+2026-12-15. -/
+noncomputable def EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k :=
+  etaPeriodicPi (AlgebraicGeometry.Spec (CommRingCat.of k)) m
 
 /-- The sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`, for all integers `j`, `n`: `gwSheaf`
 (`AtlasOfSpheres/GrothendieckWittHigher.lean`), after Schlichting (arXiv:1209.0848v3). For `n ≥ 2` the homotopy

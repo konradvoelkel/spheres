@@ -114,7 +114,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, every placeholder replaced by a definition: `research/lean-placeholder-milestones.md`. Milestones 1 to 3 are
-  done; open are the packages of its §2, in that order (5.1, 5.2, 4.5 to 4.7, 5.3, 5.4, 5.5).
+  done; open are the packages of its §2, in that order (5.1, 4.5 to 4.7, 5.3, 5.4, 5.5).
+- [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
+  the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
   placeholders are definitions). Open of 3.1, style only (the file
   elaborates in 2 s): the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
@@ -160,8 +162,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   §5.1): `π_{a,b}` is a definition at all three levels (`a ≥ b` sets, `a ≥ b + 1` groups, `a ≥ b + 2` abelian), and
   the set level is the underlying sheaf of sets of the group level.
   Open, in the order of what a statement needs first:
-  Eckmann–Hilton for TauCeti's `π_n`, `n ≥ 2`, so that the abelian level is the group level with a commutativity proof
-  and not the abelianization, and with it the comparison of the abelian level with the other two;
+  the comparison of the abelian level with the other two (the presheaves of groups are commutative for `a ≥ b + 2`,
+  `isCommPresheaf_motivicPiPresheaf`; the abelian level is still the sheaf of the abelianizations);
   functoriality of the three sheaf levels of `π_{a,b}` in `X` (the presheaves of groups are functorial,
   `MotivicNaturality.lean`; the presheaves of sets are not yet), and base change of spaces along `S' ⟶ S` (the
   spheres are pulled back from `Spec ℤ` by construction, not by a lemma);

@@ -496,7 +496,7 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (`KMW k n`, `GW k`, `EtaPeriodicPi k m`, …, with their
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (now `PiF0KQ k s w`, `AtlasMap`, …, with their
 algebraic structure as axioms; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
 §5.1) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
@@ -647,8 +647,8 @@ sequence `V₊ ⟶ (𝔾_m × V)₊ ⟶ 𝔾_m ∧ V₊` is split, so for `s ≥
 kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two limits of the definition:
 
 - The abelian level (`UnstablePi`, `a ≥ b + 2`) is the sheaf of the abelianizations of those groups
-  (`motivicPiAb`). The groups `π_s`, `s ≥ 2`, are abelian by Eckmann–Hilton, so this is the same sheaf, but TauCeti's
-  homotopy groups do not have that theorem yet and it is not proved here.
+  (`motivicPiAb`). The groups `π_s`, `s ≥ 2`, are abelian by Eckmann–Hilton, so this is the same sheaf. TauCeti's
+  homotopy groups do not have that theorem; it is proved in `KanPiComm.lean` (2026-12-15, the thirtieth part below).
 - The set level (`UnstablePiSet`, `a = b`) is not given by this construction: for `π₀` the kernel formula is wrong
   (away from the base component the map on `π₁` need not be surjective), so it needs the pointed mapping space
   itself. It is defined that way since 2026-12-11 (the twelfth part below).
@@ -712,8 +712,7 @@ The seventh part (2026-12-10, `MotivicStable.lean`): `StablePi k s w` is a defin
 `S = Spec k`. The structure map `(S¹ ∧ S^{d+q,q}) ∧ 𝔾_m ⟶ S^{d+q+2,q+1}` is the associativity of the smash product
 (`MotSpaceFtOn.sphereStructureMap`, on `motSphereFt S d q = S^d_s ∧ 𝔾_m^{∧q}`); the sequence of presheaves of groups
 `π_{s+2n,w+n}(S^{2n,n})`, `n ≥ N = max(−w, w − s + 2, 0)`, runs along its suspension maps (`stablePiSequence`); it is
-abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are abelian already, by Eckmann–Hilton, not
-formalized), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
+abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are commutative already, the thirtieth part), and the colimit is taken in the Nisnevich sheaves of abelian groups on `Sm/S`. Not formalized, and what
 the definition rests on beyond the unstable sheaves: that the colimit is the homotopy sheaf of the sphere spectrum in
 `SH(S)` (spectra and `SH(S)`: the tenth part) and does not depend on the start. (That the two maps of the fifth part are
 isomorphisms: the ninth part.)
@@ -785,7 +784,7 @@ so `a = b` is covered. For `a ≥ b + 1` it is the underlying sheaf of sets of t
 are the iterated kernels by the ninth part (`MotSpaceFtOn.gmLoopSpacePiIso`), and sheafification commutes with the
 underlying sets (`grpSheafifyToSetIso`, by mathlib's `PreservesSheafification`; the underlying sheaf of sets of a
 sheaf of groups on the large site is built by hand, the forgetful functor being corepresented by `ℤ`). The base point
-of the sheaf is not recorded. Not formalized: the comparison with the abelian level (Eckmann–Hilton), functoriality in
+of the sheaf is not recorded. Not formalized: the comparison with the abelian level, functoriality in
 `X`, and any map of the atlas on the set level; so the map rule `abh_p1_freudenthal_iso`, whose range reaches
 `a = b`, still has no statement (it needs the stabilization as a map of sheaves of sets).
 A first value (`MotivicPoint.lean`): the homotopy sheaves of the point. `R pt` is not the point, but its identity and
@@ -1020,6 +1019,18 @@ set `X` by the triple of affine `R`-combinations, `EtalePi ℓ n i` the homotopy
 comparison of the homotopy groups of `Sing X` and `X`. The generator states étale cells with `[NeZero i]`, like
 classical ones. Not formalized: that the completion is a Kan complex, the cosimplicial identities of the resolution
 (the total space is defined by cofaces and codegeneracies), and the étale homotopy type of schemes.
+
+The thirtieth part (2026-12-15, `KanPiComm.lean`, `EtaMotivic.lean`): `EtaPeriodicPi k m` is a definition,
+`etaPeriodicPi S m` for `S = Spec k`. On a presheaf `P` of commutative groups, multiplication by `η` is the homomorphism
+`P_{-1} ⟶ P_{-2}`, `x ↦ μ^*x - p₁^*x - p₂^*x` (`etaMap`), for the multiplication `μ` and the projections of
+`𝔾_m × 𝔾_m`, `P_{-1}` being `gmLoops P`. On the presheaves behind `π_{a,b}(X)` it acts in the outermost
+`𝔾_m`-coordinate (`motivicEta`, `π_{a,b} ⟶ π_{a+1,b+1}` for `b ≥ 1`, `a ≥ b + 2`); it is natural in `X` and commutes
+with the suspension maps (`motivicSuspension_motivicEta`), both proved. The sheaf is the colimit of
+`π_{m+M+w,w}(S^{2M,M})`, `w = 2j + 1`, `M = N + j`, along the suspension followed by `η`: the diagonal of the double
+sequence behind `colim_j π_{m+j,j}(𝟙)`. Commutativity is `KanPiComm.mul_comm`: `π_n` of a Kan complex is commutative
+for `n ≥ 2`, by horn fillings. The route is the atlas's own. Not formalized: that `etaMap` is the multiplication by the
+Hopf map (the Hopf construction, up to a sign that does not change the colimit), that the colimit is the homotopy sheaf of
+`𝟙[η⁻¹]` in `SH(S)`, and that the diagonal computes the double colimit.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
@@ -1935,7 +1946,7 @@ the characteristic).
   the families are written out, as specializations that the source does not print: `unverified` with that reason until
   the specializations are checked. The display window is fixed at stems $-1$ to $24$: every stem has a value, so the
   build's widening to the first open column does not apply. The expression language gains `two_part(n)`, the largest power of 2 dividing $n$.
-- **Lean**: placeholder `EtaPeriodicPi k m : AbSheaf k`; statements generated like the motivic stable ones.
+- **Lean**: `EtaPeriodicPi k m : AbSheaf k`, a definition since 2026-12-15 (§5.1, the thirtieth part); statements generated like the motivic stable ones.
 - **Not yet**: the history before Bachmann–Hopkins (Guillou–Isaksen and Andrews–Miller over $\mathbb{C}$, Guillou–Isaksen
   over $\mathbb{R}$, Wilson over $\mathbb{Q}$ and fields with $\mathrm{cd}_2\le2$, Ormsby–Röndigs) as confirmations, read at
   their locators; the real realization $\mathbb{1}_{\mathbb{R}}[\eta^{-1}]\to\mathbb{S}[1/2]$ ($\eta\mapsto\pm2$) as a map

@@ -24,8 +24,8 @@ taken in the Nisnevich sheaves of abelian groups on `Sm/S` (`AbSheafOn S`):
   suspension maps of the structure maps (`MotSpaceFtOn.motivicSuspension`,
   `MotivicSuspensionMap.lean`).
 * The start `N = max(-w, w - s + 2, 0)` (`stablePiStart`) makes the weight `w + N` nonnegative and
-  the simplicial degree `s - w + N` at least `2`, so every term is a group that is abelian by
-  Eckmann–Hilton (`stablePiWeight_eq`, `stablePiDegree_eq`, `one_le_stablePiDegree`); dropping
+  the simplicial degree `s - w + N` at least `2`, so every term is a commutative group
+  (`stablePiWeight_eq`, `stablePiDegree_eq`, `one_le_stablePiDegree`; `EtaMotivic.lean`); dropping
   finitely many terms does not change a colimit.
 * `abSheafifyFunctor S`: abelianization and Nisnevich sheafification, as a functor
   (`abSheafify` of `MotivicHomotopy.lean` on objects), applied to the sequence; the colimit of the
@@ -37,7 +37,7 @@ taken in the Nisnevich sheaves of abelian groups on `Sm/S` (`AbSheafOn S`):
 ## What is and is not proved
 
 Everything the unstable sheaves rest on (`MotivicHomotopy.lean`: the model structure of the
-literature, the `𝔾ₘ`-loops of homotopy sheaves as kernels, Eckmann–Hilton) is inherited. The
+literature, the `𝔾ₘ`-loops of homotopy sheaves as kernels) is inherited. The
 suspension map on homotopy groups uses a chosen extension `R E ⟶ Ω^{2,1} R E'` to the fibrant
 replacement (`MotSpaceFtOn.suspensionLift`), and does not depend on the choice
 (`MotSpaceFtOn.motivicSuspension_eq_of_lift`, `MotivicLiftUnique.lean`). The two maps

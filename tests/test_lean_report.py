@@ -196,6 +196,8 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     assert not {"EtalePi", "EtalePi.group"} & set(by)
     for key in ("bousfield_kan_completion", "etale_s1_aspherical"):
         assert not BY_KEY[key]["needs"]
+    # and the homotopy sheaves of the η-periodic sphere (EtaMotivic.lean, 2026-12-15)
+    assert "EtaPeriodicPi" not in by
     # the abelian Nisnevich sheaves on smooth schemes and their operations are real definitions
     # (SmoothNisnevich.lean, 2026-12-10)
     assert not {

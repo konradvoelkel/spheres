@@ -32,7 +32,7 @@ abelian groups (`motivicPiAb X n w`). The construction, for `s = n + 1 ≥ 1` an
 
 Morel's `π_{a,b}(X)` is the Nisnevich sheaf of `V ↦ [S^{a-b} ∧ 𝔾ₘ^{∧b} ∧ V₊, X]`, the maps in the
 pointed motivic homotopy category. That the construction above is this sheaf rests on three
-statements, none of them formalized here:
+statements, the first two not formalized:
 
 * `R X` is fibrant in the motivic model structure and `X ⟶ R X` is a motivic weak equivalence
   (Hirschhorn 4.2.4 and 4.3.1 for the localization; Dugger–Hollander–Isaksen and Blander for
@@ -43,10 +43,10 @@ statements, none of them formalized here:
   `[S^s ∧ 𝔾ₘ ∧ V₊, X]` is the kernel of `π_s(R X(𝔾ₘ × V)) ⟶ π_s(R X(V))`, for `s ≥ 1`. For
   `s = 0` this fails in general (away from the base component the map on `π₁` need not be
   surjective), which is why there is no sheaf of sets `π_{b,b}` here.
-* `π_s` of a Kan complex is abelian for `s ≥ 2` (Eckmann–Hilton); TauCeti's homotopy groups do not
-  have this yet. So the abelian level is defined as the sheaf of the abelianizations
-  (`motivicPiAb`), which is the same sheaf for `n ≥ 1` by that theorem, and is the abelianization
-  for `n = 0`.
+* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved, `KanPiComm.lean`). The abelian level is
+  defined as the sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the
+  presheaf are commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for
+  `n = 0` it is the abelianization.
 
 The site is the smooth `S`-schemes of finite type; that the sheaf on all of `Sm/S` obtained from
 the affine smooth schemes is the one of the literature (smooth of finite type) is not formalized
