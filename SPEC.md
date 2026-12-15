@@ -496,8 +496,7 @@ Neither mathlib nor TauCeti has $\mathbb{A}^1$-homotopy theory or Milnor–Witt 
 (2026-12-07: TauCeti has the Nisnevich topology, Milnor $K$-theory, the Grothendieck–Witt and Witt
 rings of a field, but no sheaves of them on smooth schemes; the abelian Nisnevich sheaves on smooth schemes
 are defined here since 2026-12-10, below). The Lean files therefore declare
-**opaque placeholders** in `AtlasOfSpheres/Core.lean` (now only `PiF0KQ k s w`, with its
-algebraic structure as an axiom; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
+**opaque placeholders** in `AtlasOfSpheres/Core.lean` (none is left since 2026-12-16; `MotSphere k p q`, `UnstablePi k X a b` and `StablePi k s w` have become definitions,
 §5.1) and
 state each atlas entry against them, proof `sorry`. The value of the track is:
 
@@ -1068,7 +1067,20 @@ is presentable, so the small object argument applies to every small set of maps 
 level-fibrant replacement `E ⟶ E^{lf}`, and for `0 ⟶ f₀E ⟶ E^{lf}` with the cells
 `F_n(𝔾_m^{∧n} ∧ (U × ∂Δ^k)₊) ⟶ F_n(𝔾_m^{∧n} ∧ (U × Δ^k)₊)`. Proved are the two lifting properties that the
 construction gives. That it is the effective cover of Voevodsky's slice filtration is argued in the file and not
-formalized. No statement of the atlas uses it yet: `PiF0KQ` is its case for `𝐊𝐐`, and the spectrum `𝐊𝐐` is not defined.
+formalized. `PiF0KQ` is its case for `𝐊𝐐` (the next part).
+
+The thirty-fourth part (2026-12-16, `HermitianKSpectrum.lean` and the files it imports): the hermitian K-theory spectrum
+`KQ S : MotSpectrumOn S`, and with it `PiF0KQ k s w`, the last placeholder, as `π_{s,w}` of `effectiveCover` of `KQ`. A
+presheaf needs strict functoriality, so the `n`-th space uses bounded complexes of free modules with a coded basis
+(`BasedFreeModules.lean`: base change applies a ring homomorphism to matrices) with the duality `Hom(-, R[n])`, not all
+complexes of vector bundles: `U ↦ GW^{[n]}(𝒪(U)[Δ^•])`, on the algebraic simplices, with the subspace of the contractible
+complexes collapsed to the base point. The structure map `(S¹ ∧ KQ_n) ∧ 𝔾_m ⟶ KQ_{n+1}` is the product with the Bott
+element: a simplex of `S¹ = Δ[1]/∂Δ[1]` and a unit `a` give a function `f` on the algebraic simplex, the path from `a` to
+`1`, and the map tensors with the symmetric form of degree one on `[𝒪 —f→ 𝒪]` (`BottForm.lean`). Where `f` is a unit this
+complex is contractible, so the map is based; that is proved, and so is that everything is strictly functorial
+(`StrictFormFunctors.lean`, `FreeBaseChange.lean`, `FreeGWSpaces.lean`). Not formalized, argued in the header: that this is
+the `𝐊𝐐` of the literature where `2` is invertible (free and perfect complexes agree Nisnevich locally, the algebraic
+simplices are an `𝔸¹`-equivalence, the collapsed space is contractible, the form is the Bott element of `ℙ¹`).
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
@@ -1181,8 +1193,8 @@ or on `sorry`.
 
 ### 5.6 Companions (Konrad, 2026-12-07)
 
-A motivic statement needs placeholders, but the group it names is often one TauCeti defines over a
-field. A **companion** states that group on TauCeti's definitions, without placeholders, and proves
+A motivic statement is about homotopy sheaves, but the group it names is often one TauCeti defines over a
+field. A **companion** states that group on TauCeti's definitions and proves
 the value the atlas gives: GW(ℝ) ≅ ℤ², W(ℝ) ≅ ℤ, W(ℂ) ≅ ℤ/2, K₂ᴹ(𝔽_q) = 0. Companions are
 non-generated in `lean/AtlasOfSpheres/Companions.lean`, outside the generator. Each one's doc string
 ends with a line `Companion of: id, id, …` naming the atlas items it backs. An id that is not an item

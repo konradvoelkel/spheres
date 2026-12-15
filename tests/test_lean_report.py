@@ -40,7 +40,8 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
     assert "C2Pi" not in axioms
     assert "C2StablePi" not in axioms
     assert all(p.doc and not p.doc.startswith("Placeholder") for p in PHS)
-    assert {p.section for p in PHS} >= {"Motivic"}
+    # the last placeholder, `PiF0KQ`, is a real definition since 2026-12-16 (HermitianKSpectrum.lean)
+    assert not PHS
 
 
 # What `#print axioms` reported for these declarations (build/lean-audit.json, 2026-12-04; the
@@ -221,11 +222,10 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     } & set(by)
     # the motivic spaces and spheres are real definitions (MotivicSpace.lean, 2026-12-10)
     assert not {"MotSpace", "MotSphere"} & set(by)
-    top = rows[0]
-    assert top["statements"] == sum(
-        1 for s in REP["statements"] if top["name"] in s["needs"]
-    )
-    assert sum(top["items"].values()) == top["statements"]
+    # none is left since 2026-12-16 (`PiF0KQ`, HermitianKSpectrum.lean)
+    assert not rows
+    assert all(not s["needs"] for s in REP["statements"])
+    assert REP["summary"]["with_placeholders"] == 0
     # the C₂ stable stems are a real definition (EquivariantStable.lean): their tables and rules need
     # no placeholder
     assert "C2StablePi" not in by

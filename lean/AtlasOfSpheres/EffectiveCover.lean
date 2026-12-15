@@ -34,8 +34,7 @@ every `U`, and with the summand `𝔾ₘ^{∧ w} ∧ U₊` of `(𝔾ₘ^w × U)�
 formalized either: that
 `E ⟶ E^{lf}` is a `π_{*,*}`-isomorphism.
 
-No atlas statement uses this file yet: the placeholder `PiF0KQ` (`Core.lean`) is the case of
-hermitian K-theory, and the spectrum `𝐊𝐐` is not defined.
+The atlas uses the case of hermitian K-theory (`HermitianKSpectrum.lean`): `PiF0KQ` in `Core.lean`.
 -/
 
 universe u

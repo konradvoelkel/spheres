@@ -1,6 +1,6 @@
 # Replacing every Lean placeholder: five milestones
 
-> **Status (2026-12-15): milestones 1 to 4 are done; of 5, 5.4 is open, and of 5.5 the step that needs it (§2).** Decided: the placeholders become
+> **Status (2026-12-16): all five milestones are done; no placeholder is left.** Decided: the placeholders become
 > definitions on mathlib and TauCeti, not axioms and not structures that axiomatize a theory; the sheaves on all
 > morphisms are Morel's; `EtalePi` is the homotopy group of the Bousfield–Kan $\ell$-completion of the classical
 > sphere (Konrad, 2026-12-14); the site has separated schemes only (Konrad, 2026-12-15). §5 to §9 are the notes on
@@ -9,11 +9,8 @@
 
 ## 1. The placeholders that are left
 
-On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has one left:
-
-| Placeholder | Statements | What it stands for | Package |
-|---|---|---|---|
-| `PiF0KQ k s w` | 1 | $\pi_{s,w}f_0\mathbf{KQ}$, used for $(n+1,n)$ with $-4\le n\le1$ | 5.4, 5.5 |
+None. On 2026-12-14 there were 15; the last, `PiF0KQ k s w` ($\pi_{s,w}f_0\mathbf{KQ}$, used for $(n+1,n)$ with
+$-4\le n\le1$), became a definition on 2026-12-16.
 
 ## 2. The packages, in the order of work
 
@@ -26,8 +23,8 @@ On 2026-12-14 there were 15; `lean/AtlasOfSpheres/Core.lean` has one left:
 | 4.6 | `complex_unstable`, `real_unstable` (built, `RealizationMaps.lean`) | – | – |
 | 4.7 | `complex_stable` (built, `StableRealization.lean`) | 4.6 | – |
 | 5.3 | `c2_stable_realization` (built, `StableC2Realization.lean`) | 4.5b, 4.7 | – |
-| 5.4 | $\mathbf{KQ}$ as a spectrum | – | high |
-| 5.5 | The effective cover (built for every spectrum, `EffectiveCover.lean`); `PiF0KQ` | 5.4 | – |
+| 5.4 | $\mathbf{KQ}$ as a spectrum (built, `HermitianKSpectrum.lean`) | – | – |
+| 5.5 | The effective cover (built for every spectrum, `EffectiveCover.lean`); `PiF0KQ` (built, `Core.lean`) | 5.4 | – |
 
 **5.1.** Not the unramified sheaf over a Dedekind base, as this plan said before milestone 3: the Nisnevich sheaves of
 the Grothendieck–Witt and Witt groups of symmetric complexes of vector bundles are now defined over every base scheme
@@ -58,8 +55,10 @@ equivalence of 4.4 has to be equivariant: average the Urysohn function; the sect
 
 **4.6, 4.7** as in `lean-milestone-4-work-packages.md`. **5.3** is 4.6 and 4.7 for $H=C_2$, into `C2StablePi`.
 
-**5.4.** The spaces $\mathcal{GW}^{[n]}$ exist (`GrothendieckWittHigher.lean`). Missing: the structure maps
-$S^1\wedge\mathbb{G}_m\wedge\mathcal{GW}^{[n]}\to\mathcal{GW}^{[n+1]}$, that is the product with the Bott element.
+**5.4.** The structure maps $S^1\wedge\mathbb{G}_m\wedge\mathcal{GW}^{[n]}\to\mathcal{GW}^{[n+1]}$ are the product with the Bott
+element. Changed against the plan: the spaces are those of complexes of free modules with a coded basis over
+$\mathcal{O}(U)[\Delta^\bullet]$, not of $\mathrm{sPerf}(U)$ (`GrothendieckWittHigher.lean`), because the pullback of vector bundles is
+functorial only up to isomorphism and a presheaf needs equalities. The comparison of the two is not formalized.
 
 **5.5.** $f_0$ as a cellularization by the small object argument, built for every spectrum
 (`MotSpectrumOn.effectiveCover`): first a level-fibrant replacement, then the cells, which are those of
@@ -76,7 +75,7 @@ the atlas is proved by this plan; it is about the notions the statements are wri
 
 ## 4. Open decisions
 
-None. The order of §2 puts the independent and certain packages first; 5.4 and 5.5 come last, for one statement.
+None.
 
 ## 5. Gabber's presentation lemma: the statements, as read
 

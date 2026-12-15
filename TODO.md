@@ -110,9 +110,9 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
-- [ ] Lean, every placeholder replaced by a definition: `research/lean-placeholder-milestones.md`. Milestones 1 to 3 are
-  done; open are 5.4 (the spectrum $\mathbf{KQ}$) and, after it, the last step of 5.5 (`PiF0KQ` as the sheaf of
-  `effectiveCover` of $\mathbf{KQ}$, the last placeholder).
+- [ ] Lean, behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
+  the literature. The first to try: the space of the contractible complexes is contractible. Style: the six `erw` in
+  `FreePerfectComplexes.lean` and `BottForm.lean`.
 - [ ] Lean, behind the effective cover (`EffectiveCover.lean`): that $E\to E^{lf}$ is a $\pi_{*,*}$-isomorphism, and that
   $f_0E\to E^{lf}$ is one on $\pi_{s,w}$ for $w\ge0$.
 - [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
@@ -264,6 +264,8 @@ Lean and AI provers:
 Mathematics (to read before entering):
 - [ ] `/maps/`: citations for ℙ¹-stabilization, stable complex and real realization, unstable fixed points and the
   underlying map (Morel–Voevodsky 1999, Voevodsky ICM 1998, Bachmann 2018, …), read at their locators.
+- [ ] `c2_stable_pi_15_8`: a locator for the Bott class of $8+8\sigma$ in $C_2$-equivariant KO-theory and $\psi^3$ on it, and a
+  second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021

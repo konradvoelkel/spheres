@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-16 — The stem $\pi_{15,8}$ determined, $C_2$-equivariant and over $\mathbb{R}$
+
+- New entries `c2_stable_pi_15_8` and `motivic_stable_pi_15_8_r`, the atlas's own conclusion, stated by no
+  source read: the 2-completed group is $\mathbb{Z}/64\oplus(\mathbb{Z}/8)^2\oplus(\mathbb{Z}/2)^2$, and $\rho_{15}$ has order $64$.
+- The Dissent entry `gi_bi_two_extension_stem_15_coweight_7` is resolved: Mahowald's table of 1967 has an extension split there
+  that does not split.
+
+## 2026-12-16 — Lean: the spectrum $\mathbf{KQ}$ is a definition, no placeholder is left (milestone 5, packages 5.4 and 5.5)
+
+- `KQ` is the hermitian K-theory spectrum over every base: Grothendieck–Witt spaces of complexes of free modules, with the
+  product with the Bott element as structure map. That it is the $\mathbf{KQ}$ of the literature is argued in the file, not proved.
+- `PiF0KQ`, the last axiom of our own, is now $\pi_{s,w}$ of the effective cover of `KQ`. Every statement of the atlas
+  is written on definitions built on mathlib and TauCeti; the five milestones are done. No further statement is proved by this.
+
 ## 2026-12-15 — Lean: the effective cover of a motivic spectrum (milestone 5, package 5.5 without its last step)
 
 - `MotSpectrumOn.effectiveCover` defines $f_0E$ for every motivic spectrum $E$ over every base, by the small object argument.

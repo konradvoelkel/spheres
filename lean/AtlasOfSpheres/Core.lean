@@ -36,19 +36,17 @@ import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.StableRealization
 import AtlasOfSpheres.StableC2Realization
 import AtlasOfSpheres.EtaMotivic
+import AtlasOfSpheres.HermitianKSpectrum
 
 /-!
-# Placeholders for the Atlas of Spheres
+# The notions of the Atlas of Spheres
 
-Neither mathlib nor TauCeti has `𝔸¹`-homotopy theory. A declaration below whose doc starts with "Placeholder" is an
-`axiom` that only gives the atlas's statements a type, so that each entry of `data/atlas.yaml` can be
-stated and kept in sync (SPEC §5); the motivic spaces, spheres and homotopy sheaves (`UnstablePiSet`, `UnstablePiGrp`,
-`UnstablePi`, `StablePi`) are real definitions since 2026-12-10 (the set level since 2026-12-11), in the files their docs
-name. A statement that depends on
-placeholders is at best "proved modulo placeholders"; `scripts/sync_lean_stubs.py --status-from-lean` never reports it as
-proved. Replacing a placeholder by a real definition, in mathlib or TauCeti, is exactly the
-formalization roadmap listed on the site's `/lean/` page ("what mathlib and TauCeti are missing").
-Where they already have a part (the groups over a field, a site), the placeholder's doc names it.
+The notions in which the statements of `data/atlas.yaml` are written (SPEC §5). All of them are real
+definitions on mathlib and TauCeti, in the files their docs name; since 2026-12-16 none is a placeholder.
+
+A placeholder would be an `axiom` here whose doc starts with "Placeholder" and which only gives a
+statement a type. The tools still know the notion: a statement that depends on one is at best "proved
+modulo placeholders", and `scripts/sync_lean_stubs.py --status-from-lean` never reports it as proved.
 
 The classical atlases need no placeholder. Their groups are real definitions, in
 `AtlasOfSpheres/TauCeti.lean`: mathlib's homotopy groups of the unit sphere (`SpherePi`), TauCeti's
@@ -62,8 +60,7 @@ completed at `p` is a statement about `TensorProduct ℤ G ℤ_[p]`, a rationali
 `TensorProduct ℤ G ℚ` (the groups of spheres are finitely generated, so `G ⊗ ℤ_[p]` is the
 `p`-completion).
 
-Where a placeholder has a real counterpart outside mathlib, its docstring names it. Most are in
-Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
+Some of these notions have counterparts in Google DeepMind's PaperLib (`formal-papers`, commit `91adefe`, on Lean and mathlib `v4.36.0`, this
 project's pin until 2026-12-07), recorded as the `efforts` `paperlib_*` in `data/atlas.yaml` and compared in
 `research/archive/lean-paperlib-comparison.md`. The atlas does not depend on PaperLib (Konrad, 2026-12-06): it
 cites it, and may mirror a definition here once that definition has been read for fidelity, because
@@ -256,8 +253,13 @@ noncomputable def FSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
 theorem FSheaf_five (k : Type u) [CommRing k] :
     FSheaf k 5 = asokFaselF (AlgebraicGeometry.Spec (CommRingCat.of k)) 2 := rfl
 
-/-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
-axiom PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k
+/-- The homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory: `stablePi s w`
+of `MotSpectrumOn.effectiveCover` (`AtlasOfSpheres/EffectiveCover.lean`) of the spectrum `KQ`
+(`AtlasOfSpheres/HermitianKSpectrum.lean`) over `Spec k`. The headers of the two files say what is not
+formalized about the comparison with the literature. A real definition since 2026-12-16. -/
+noncomputable def PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k :=
+  ((MotSpectrumOn.effectiveCover (AlgebraicGeometry.Spec (CommRingCat.of k))).obj
+    (KQ (AlgebraicGeometry.Spec (CommRingCat.of k)))).stablePi s w
 
 /-- `-1` is a sum of four squares in `k` (the level of `k` is at most 4), and `k` has finite
 cohomological dimension: TauCeti's `cohomologicalDimension` of the absolute Galois group of `k`,
