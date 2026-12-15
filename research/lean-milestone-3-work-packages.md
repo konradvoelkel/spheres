@@ -1,7 +1,7 @@
 # Milestone 3: hermitian K-theory, as work packages (2026-12-15)
 
 > **Status: a plan.** Step 1 (vector bundles, their K-groups and sheaves) is built; of the hermitian part nothing is.
-> One point is for Konrad (§3). Replaces steps 2–5 of `lean-k-theory-sheaves.md` §4.4; the rules for agents are those
+> Konrad decided the point of §3 on 2026-12-15. Replaces steps 2–5 of `lean-k-theory-sheaves.md` §4.4; the rules for agents are those
 > of `lean-milestones-1-2-work-packages.md`.
 
 Removes: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`.
@@ -47,12 +47,11 @@ of it is restated in the arXiv paper.
 So one construction serves all four shifts; the separate hermitian Q-construction for shifts 0 and 2 of the old
 plan is not needed.
 
-## 3. For Konrad
+## 3. Negative degrees (Konrad, 2026-12-15)
 
-In negative degrees the plan **defines** $\mathbf{GW}^j_n$ as the Witt sheaf $\mathbf W^{j-n}$. That this is the
-homotopy group of Schlichting's spectrum is his Proposition 6.3, a theorem that would not be in Lean. The other way
-is to build the spectrum, which is far more work for the same groups. Recommendation: define it by the Witt groups
-and say so in the docstring.
+$\mathbf{GW}^j_n$ for $n<0$ is **defined** as the Witt sheaf $\mathbf W^{j-n}$, with the citation of Proposition 6.3
+in the docstring; Lean neither checks nor states the comparison with Schlichting's spectrum for now. No axiom.
+Package 3.6 adds the comparison later as a `def … : Prop`.
 
 ## 4. The packages
 
@@ -99,6 +98,13 @@ In order; 3.1 first, then 3.2 and 3.3 may run in parallel.
 
 Read Asok–Fasel's definitions first (the literature cache), then define them from the maps between
 $\mathbf{GW}$ and $\mathbf K^M$. These maps (forgetful, hyperbolic) come from dg form functors (§4.7, not read).
+
+### 3.6 The comparison in negative degrees, as a statement (later; size not known)
+
+Build the other side of Proposition 6.3 and state, neither proved nor assumed, that it is the Witt group. Perhaps
+without spectra: Proposition 8.7 (p. 72) gives the negative Karoubi–Grothendieck–Witt groups as $GW_0$ of an
+idempotent completion of a suspension of the category, and Proposition 9.3 identifies them with $GW$ on regular
+schemes with $\tfrac12$. How the suspension is defined (§8) has not been read.
 
 ## 5. What it gives
 
