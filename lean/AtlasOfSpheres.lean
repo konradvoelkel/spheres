@@ -82,6 +82,8 @@ import AtlasOfSpheres.VectorBundleExact
 import AtlasOfSpheres.VectorBundleSheaf
 import AtlasOfSpheres.ComplexDuality
 import AtlasOfSpheres.VectorBundleDuality
+import AtlasOfSpheres.VectorBundleQuasiIso
+import AtlasOfSpheres.GrothendieckWitt
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable

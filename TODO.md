@@ -126,7 +126,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`): packages 3.1–3.5 of
   `research/lean-milestone-3-work-packages.md`. Built of 3.1: the shifted dualities of complexes in general
   (`ComplexDuality.lean`) and their instance for vector bundles, with pullback (`VectorBundleDuality.lean`);
-  open: boundedness, quasi-isomorphisms; the `erw` in `ComplexDuality.lean` to replace by lemmas. Negative degrees are
+  pullback preserves quasi-isomorphisms of bounded complexes of vector bundles (`VectorBundleQuasiIso.lean`).
+  Open of 3.1: that the dual does (`DualPreservesQuasiIso`, a Prop; needs the stalks of the dual); the `erw` in
+  `ComplexDuality.lean` to replace by lemmas. Built of 3.2: `GW0Shifted X j`, `WShifted X j` by Definition 1.39
+  (`GrothendieckWitt.lean`); open: functoriality, smallness, the sheaves, the Prop `GW^0_0 = GWSm`. Negative degrees are
   defined as Witt sheaves (Konrad, 2026-12-15); 3.6 states the comparison later.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat

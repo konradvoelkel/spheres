@@ -52,10 +52,20 @@ instance (X : Scheme.{u}) (x : X) : PreservesFiniteLimits (moduleStalkFunctor X 
 instance (X : Scheme.{u}) (x : X) : PreservesFiniteColimits (moduleStalkFunctor X x) := by
   unfold moduleStalkFunctor; infer_instance
 
-/-- On stalks, an extension by a vector bundle splits: the map of the stalks of the subsheaf has a
-retraction. -/
-theorem exists_retraction_stalk {Y : Scheme.{u}} {S : ShortComplex Y.Modules} (hS : S.ShortExact)
-    (h₃ : Scheme.Modules.isFiniteLocallyFree Y S.X₃) (x : Y) :
+/-- The stalks of an `𝒪_Y`-module are projective modules over the local rings. -/
+def HasProjectiveStalks {Y : Scheme.{u}} (M : Y.Modules) : Prop :=
+  ∀ y : Y, Module.Projective ↑(TopCat.Presheaf.stalk Y.sheaf.obj y)
+    ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) M.val.presheaf y)
+
+/-- The stalks of a vector bundle are projective. -/
+theorem hasProjectiveStalks_of_isFiniteLocallyFree {Y : Scheme.{u}} {M : Y.Modules}
+    (h : Scheme.Modules.isFiniteLocallyFree Y M) : HasProjectiveStalks M := fun y ↦
+  FiniteLocallyFreeSheaf.projective_stalk (⟨M, h⟩ : FiniteLocallyFreeSheaf Y) y
+
+/-- On stalks, an extension by a module with projective stalks splits: the map of the stalks of the
+subsheaf has a retraction. -/
+theorem exists_retraction_stalk_of_projective {Y : Scheme.{u}} {S : ShortComplex Y.Modules}
+    (hS : S.ShortExact) (h₃ : HasProjectiveStalks S.X₃) (x : Y) :
     ∃ r : ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) S.X₂.val.presheaf x)
         →ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
         ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) S.X₁.val.presheaf x),
@@ -73,14 +83,23 @@ theorem exists_retraction_stalk {Y : Scheme.{u}} {S : ShortComplex Y.Modules} (h
       (PresheafOfModules.stalkMapCommRing (S := Y.sheaf.obj) x S.g.val) := by
     rw [PresheafOfModules.coe_stalkMapCommRing, PresheafOfModules.coe_stalkMapCommRing]
     exact (ShortComplex.ab_exact_iff_function_exact _).1 hx.exact
-  have : Module.Projective ↑(TopCat.Presheaf.stalk Y.sheaf.obj x)
-      (↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) S.X₃.val.presheaf x)) :=
-    FiniteLocallyFreeSheaf.projective_stalk (⟨S.X₃, h₃⟩ : FiniteLocallyFreeSheaf Y) x
+  have := h₃ x
   exact ((hex.split_tfae hinj hsurj).out 1 2).1 (Module.projective_lifting_property _ _ hsurj)
 
-/-- **Pullback of an extension of vector bundles is exact**, along every morphism of schemes. -/
-theorem shortExact_map_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) {S : ShortComplex Y.Modules}
-    (hS : S.ShortExact) (h₃ : Scheme.Modules.isFiniteLocallyFree Y S.X₃) :
+/-- On stalks, an extension by a vector bundle splits: the map of the stalks of the subsheaf has a
+retraction. -/
+theorem exists_retraction_stalk {Y : Scheme.{u}} {S : ShortComplex Y.Modules} (hS : S.ShortExact)
+    (h₃ : Scheme.Modules.isFiniteLocallyFree Y S.X₃) (x : Y) :
+    ∃ r : ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) S.X₂.val.presheaf x)
+        →ₗ[↑(TopCat.Presheaf.stalk Y.sheaf.obj x)]
+        ↑(TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) S.X₁.val.presheaf x),
+      r ∘ₗ PresheafOfModules.stalkMapCommRing (S := Y.sheaf.obj) x S.f.val = LinearMap.id :=
+  exists_retraction_stalk_of_projective hS (hasProjectiveStalks_of_isFiniteLocallyFree h₃) x
+
+/-- **Pullback of an extension by a module with projective stalks is exact**, along every
+morphism of schemes. -/
+theorem shortExact_map_pullback_of_projective {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {S : ShortComplex Y.Modules} (hS : S.ShortExact) (h₃ : HasProjectiveStalks S.X₃) :
     (S.map (Scheme.Modules.pullback f)).ShortExact := by
   have : (Scheme.Modules.pullback f).Additive :=
     (Scheme.Modules.pullbackPushforwardAdjunction f).left_adjoint_additive
@@ -92,7 +111,7 @@ theorem shortExact_map_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) {S : ShortCompl
       fun y ↦ ?_
     let φ := f.toRingCatSheafHom
     let := TauCeti.SheafOfModules.stalkAlgebra φ y
-    obtain ⟨r, hr⟩ := exists_retraction_stalk hS h₃ (f y)
+    obtain ⟨r, hr⟩ := exists_retraction_stalk_of_projective hS h₃ (f y)
     have hbc : Function.Injective (LinearMap.baseChange ↑(TopCat.Presheaf.stalk X.sheaf.obj y)
         (PresheafOfModules.stalkMapCommRing (S := Y.sheaf.obj) (f y) S.f.val)) := by
       refine Function.LeftInverse.injective 
@@ -117,6 +136,12 @@ theorem shortExact_map_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) {S : ShortCompl
     { exact := hS.exact.map_of_epi_of_preservesCokernel _ hepi inferInstance
       mono_f := hmono
       epi_g := inferInstanceAs (Epi ((Scheme.Modules.pullback f).map S.g)) }
+
+/-- **Pullback of an extension of vector bundles is exact**, along every morphism of schemes. -/
+theorem shortExact_map_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) {S : ShortComplex Y.Modules}
+    (hS : S.ShortExact) (h₃ : Scheme.Modules.isFiniteLocallyFree Y S.X₃) :
+    (S.map (Scheme.Modules.pullback f)).ShortExact :=
+  shortExact_map_pullback_of_projective f hS (hasProjectiveStalks_of_isFiniteLocallyFree h₃)
 
 /-! ## The K-groups -/
 
