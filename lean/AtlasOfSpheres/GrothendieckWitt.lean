@@ -159,16 +159,12 @@ def relations₃' : Set (FreeAddCommGroup 𝓔.SymmetricSpace) :=
   {r | ∃ (M : 𝓔.SymmetricConflation) (A : 𝓔.SymmetricSpace), A.1 = M.middle ∧ r = FreeAddCommGroup.of A}
 
 /-- **The Grothendieck–Witt group** `GW₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
-def GW0 : Type (max u v) :=
+abbrev GW0 : Type (max u v) :=
   FreeAddCommGroup 𝓔.SymmetricSpace ⧸ AddSubgroup.closure (𝓔.relations₁₂ ∪ 𝓔.relations₃)
 
 /-- **The Witt group** `W₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
-def W0 : Type (max u v) :=
+abbrev W0 : Type (max u v) :=
   FreeAddCommGroup 𝓔.SymmetricSpace ⧸ AddSubgroup.closure (𝓔.relations₁₂ ∪ 𝓔.relations₃')
-
-noncomputable instance : AddCommGroup 𝓔.GW0 := by unfold GW0; infer_instance
-
-noncomputable instance : AddCommGroup 𝓔.W0 := by unfold W0; infer_instance
 
 end FormCategory
 
