@@ -2310,7 +2310,8 @@ references:
       Odd components are not treated.
   - id: Oda1979
     type: article
-    authors: [N. Oda]
+    authors:
+      - N. Oda
     title: Unstable homotopy groups of spheres
     year: 1979
     venue: Bulletin of the Institute for Advanced Research of Fukuoka University
@@ -2318,7 +2319,7 @@ references:
     pages: 49–152
     note: 'Not read: the record is taken from the bibliography of Yang–Hirato–Lee–Miyauchi–Mukai–Ohara (arXiv 2610.28447v4, pp. 270–273), which attributes to it the groups cited from it here.'
     not_seen:
-      wanted: Proposition 9.20 (pp. 144–145) and the 2-primary groups of stems 25–31 and 33 that the atlas cites from it through Yang–Hirato–Lee–Miyauchi–Mukai–Ohara. Reading it would also settle the open disagreement about $\pi_{39}(S^6)$ between Oda's 1977 announcement and Yang–Wu.
+      wanted: Proposition 9.20 (pp. 144–145) and the 2-primary groups of stems 25–31 and 33 that the atlas cites from it through Yang–Hirato–Lee–Miyauchi–Mukai–Ohara. (The order of $\pi_{39}(S^6)$, on which Oda's 1977 announcement and Yang–Wu differ, is settled by Baer 2026.)
       searched: '2026-12-06: no digital copy found on the open web or on arXiv.'
   - id: InoueMiyauchiMukai2015
     type: article
@@ -4111,6 +4112,33 @@ references:
     venue: Zenodo
     doi: 10.5281/zenodo.14272279
     note: 'The dataset of `LinWangXu2024Machine`, with the DOI printed there. Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere), `cofseq_S0__C2__S0.csv` (multiplication by 2, from the cofibre sequence of the Moore spectrum) and the first parts of the Table of Proofs, in the files dated February 2025. The atlas reads the tables by a script of its own and did not rerun the programs. In the tables a class of level 9000 is a permanent cycle that is not hit, a level $10000-r$ is a source and a level $r$ a target of $d_r$.'
+  - id: Baer2026
+    type: preprint
+    authors:
+      - Jake Francis Baer
+    title: Automated proofs of unstable Adams differentials
+    year: 2026
+    arxiv: '2609.23984'
+    note: 'Read as arXiv v1 (21 Sep 2026, 20 pp.): abstract, §4 and Tables 2 ff. (pp. 14–17) through the text layer. Base-2 logarithms of the orders of the 2-primary components of $\pi_{n+s}(S^n)$, as upper and lower bounds, up to $s=50$; computed by the program `adams_ehp` (Zenodo 10.5281/zenodo.22820890), which the atlas did not rerun.'
+  - id: Toda1958III
+    type: article
+    authors:
+      - Hirosi Toda
+    title: $p$-primary components of homotopy groups. III. Stable groups of the sphere
+    year: 1958
+    venue: Memoirs of the College of Science, University of Kyoto, Series A, Mathematics
+    volume: '31'
+    pages: 191–210
+    mr: MR0105684
+    note: 'Read on the page image of p. 191: the stable $p$-components for $k<2p^2(p-1)-3$, $p$ odd.'
+  - id: Mahowald1967Metastable
+    type: book
+    authors:
+      - Mark Mahowald
+    title: The metastable homotopy of $S^n$
+    year: 1967
+    venue: Memoirs of the American Mathematical Society, No. 72
+    note: 'Read on page images of a scan: Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod 16; the rows $k\geq15$ on p. 7) and the remarks on group extensions (p. 51).'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -4989,6 +5017,7 @@ map_rules:
     statement: The fixed point map $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is split for $s\geq2w$.
     citations:
       - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', note: 'split for s ≥ 2w, citing Bredon 1968, p. 284, which states onto only (erratum dugger_isaksen_2017_split_citation)'}
+      - {ref: ArakiIriye1982, locator: 'pp. 27, 32 and 38', role: confirmation, note: 'the groups π^S_{1,1}, π^S_{2,2}, π^S_{3,3}: split at s = 2w for w = 1, 2, 3'}
       - {ref: Bredon1967, locator: 'Proposition (p. 271)', role: original, note: 'announced without proof: φ: π_{n,k} → π_{n−k} is onto if n ≥ 2k, and onto and split if k ≤ 0; the splitting for all s ≥ 2w is not stated here'}
       - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C; (11) and (12) (p. 291)', role: original, note: 'announced: every class of π_j is the fixed point map of an equivariant g ∧ g when d ≤ 2j, so φ is onto for n ≥ 2k or k ≤ 0 (12); onto and split for k ≤ 0 (11); no splitting for 0 < 2k ≤ n'}
       - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', role: confirmation, note: 'π^S_{p,q} ≅ λ^S_{p,q} ⊕ π^S_q for p < q or q < −1, split by χ^{q−p}∘Sq: the part s > 2w'}
@@ -5005,8 +5034,8 @@ map_rules:
         Propositions 4.8, 4.2 and 5.2, which prove the splitting for $s>2w$ and surjectivity for $s=2w$. That these
         statements combine to cover the rule except the splitting at $s=2w$ is the atlas's reading. Bredon 1968, the page
         Dugger–Isaksen cite, read on the page images (pp. 284, 291) on 2026-12-06: it says onto, and split only for $w\leq0$;
-        so the splitting at $s=2w$, $w\geq1$, rests on Dugger–Isaksen's sentence alone (erratum
-        `dugger_isaksen_2017_split_citation`).
+        so the splitting at $s=2w$ rests on Araki–Iriye's groups for $w=1,2,3$ (pp. 27, 32, 38, read on 2026-12-15) and on
+        Dugger–Isaksen's sentence alone for $w\geq4$ (erratum `dugger_isaksen_2017_split_citation`).
     added: 2026-12-04
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -6599,11 +6628,18 @@ families:
   - id: abh_s2_first_stem_even
     atlas: motivic_unstable
     title: First stem of $S^{2+d,d}$, $d$ even
-    params: [d, r]
+    params:
+      - d
+      - r
     where: d >= 2 and d % 2 == 0 and r >= 0
-    target: {p: 2 + d, q: d}
-    source: {a: 3 + r, b: r}
-    base: {id: perfect_field}
+    target:
+      p: 2 + d
+      q: d
+    source:
+      a: 3 + r
+      b: r
+    base:
+      id: perfect_field
     level: sheaf
     group_kind: abelian
     regime: unstable
@@ -6612,34 +6648,31 @@ families:
       latex: '?'
       plain: '?'
       bounds:
-        surjects_onto: ['\pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})']
-        note: >-
-          the kernel, following the proof, is $\operatorname{coker}\bigl(\pi_{@{6+r},@{r}}(S^{@{4+d},@{d}})\to\KMW_{@{2*d-r}}\bigr)$;
-          the theorem as printed makes it $0$ (erratum `abh_2023_thm_7_2_2_part_2_even_d`)
-    statement: >-
-      Over a perfect field and for even $d\geq2$ the map $\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})$ is onto, with
-      kernel $\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}\bigr)$, so the first stem of $S^{2+d,d}$ is an
-      extension of that of $S^{3+d,d}$ by a quotient of $\KMW_{2d-r}$. The theorem prints the middle term as
-      $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, for $d$ even $\KMW_{2d-r}/h^0=0$, which would make the map an isomorphism; the
-      atlas follows the proof, where the differential is $0$, so no quotient is taken (Konrad, 2026-12-07). Recorded as
-      bounds on an open value, as for $d$ odd (`abh_s2_first_stem_odd`).
-    sketch: >-
-      Simplicial EHP sequence for $S^{2+d,d}$; its $d_1$-differential $\mathrm{HP}=1-(-1)^p\epsilon^q$
-      (Asok–Wickelgren–Williams, Theorem 4.4.1) is $1-\epsilon^d=0$ for $p=2$ and $d$ even.
+        surjects_onto:
+          - \pi_{@{4+r},@{r}}(S^{@{3+d},@{d}})
+        note: the kernel is $\operatorname{coker}\bigl(\pi_{@{6+r},@{r}}(S^{@{4+d},@{d}})\to\KMW_{@{2*d-r}}\bigr)$; the theorem is misprinted here (erratum `abh_2023_thm_7_2_2_part_2_even_d`)
+    statement: 'Over a perfect field and for even $d\geq2$ the map $\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})$ is onto, with kernel $\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}\bigr)$, so the first stem of $S^{2+d,d}$ is an extension of that of $S^{3+d,d}$ by a quotient of $\KMW_{2d-r}$. The theorem prints the middle term as $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, for $d$ even $\KMW_{2d-r}/h^0=0$, a misprint: in the proof the differential is $0$, so no quotient is taken (erratum `abh_2023_thm_7_2_2_part_2_even_d`). Recorded as bounds on an open value, as for $d$ odd (`abh_s2_first_stem_odd`).'
+    sketch: Simplicial EHP sequence for $S^{2+d,d}$; its $d_1$-differential $\mathrm{HP}=1-(-1)^p\epsilon^q$ (Asok–Wickelgren–Williams, Theorem 4.4.1) is $1-\epsilon^d=0$ for $p=2$ and $d$ even.
     techniques:
-      - {id: motivic_ehp, role: primary}
-      - {id: milnor_witt_k_theory, role: contributory}
+      - id: motivic_ehp
+        role: primary
+      - id: milnor_witt_k_theory
+        role: contributory
     citations:
-      - {ref: AsokBachmannHopkins2023, locator: 'Theorem 7.2.2(2) (v3, p. 70)', note: 'printed with K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}, i.e. /h^0 for d even'}
-      - {ref: AsokBachmannHopkins2023, locator: 'proof of Theorem 7.2.2 (v3, p. 71)', note: '"when d is even, the differential is 0"'}
-      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 4.4.1 (pp. 38–39)', note: 'HP = 1 − (−1)^p ε^q; p = 2, q = d even gives 0'}
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.2(2) (v3, p. 70)
+        note: printed with K^MW_{2d−r}/h^{(1+(−1)^{d+1})/2}, i.e. /h^0 for d even
+      - ref: AsokBachmannHopkins2023
+        locator: proof of Theorem 7.2.2 (v3, p. 71)
+        note: '"when d is even, the differential is 0"'
+      - ref: AsokWickelgrenWilliams2017
+        locator: Theorem 4.4.1 (pp. 38–39)
+        note: HP = 1 − (−1)^p ε^q; p = 2, q = d even gives 0
     verification:
-      level: unverified
-      note: >-
-        The surjection holds in both readings; the kernel does not. As printed (K^MW/h^0) the map is an isomorphism; the
-        entry follows the proof's "the differential is 0" and AWW's formula for HP (both read on the rendered pages, ABH on
-        2026-12-07, AWW by the verifier on 2026-12-06). Konrad asked for this reading on 2026-12-07; the question is open
-        (erratum `abh_2023_thm_7_2_2_part_2_even_d`).
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: ABH pp. 70–71 read on the rendered pages (2026-12-07, again 2026-12-15), Asok–Wickelgren–Williams' Theorem 4.4.1 on 2026-12-06. Unverified until 2026-12-15 because of the printed $h^0$, now settled as a misprint.
     added: '2026-12-07'
   - id: fasel_first_stem_p1_wedge_2
     atlas: motivic_unstable
@@ -9804,11 +9837,17 @@ families:
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$ (Corollary 6.2 is a statement in $\mathrm{SH}(S)_{\mathbb{Q}}$)'}
   - id: ormsby_padic_hz_quotient
     atlas: motivic_stable
-    title: Motivic cohomology as a quotient of the $2$-complete stems over a $p$-adic field
-    params: [m, s]
-    where: m >= 1 and (s == -1 or s == -2)
-    source: {s: s, w: s - m}
-    base: {id: p_adic_field, requires: [residue_char_odd]}
+    title: 'The first stem $s=-1$ over a $p$-adic field: an extension of motivic cohomology by $\mathbb{Z}/2$'
+    params:
+      - m
+    where: m >= 1
+    source:
+      s: -1
+      w: -1 - m
+    base:
+      id: p_adic_field
+      requires:
+        - residue_char_odd
     level: sections
     group_kind: abelian
     regime: stable
@@ -9817,47 +9856,39 @@ families:
       latex: '?'
       plain: '?'
       bounds:
-        surjects_onto: ['\mathbb{Z}/2^{\nu_2(q^{@{m+1}}-1)}']
-        note: >-
-          $q$ the order of the residue field; Ormsby's $\mathbb{Z}/w_{@{m+1}}$, which is $\mathbb{Z}/2^a$ for $m+1$ odd and
-          $\mathbb{Z}/2^{\lambda-1+\nu_2(m+1)}$ for $m+1$ even ($a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$); never $0$
-    statement: >-
-      **2-complete.** Let $F$ be a $p$-adic field, $p>2$, with residue field $\mathbb{F}_q$, and $i\geq2$. The groups
-      $\pi_{-1,-i}(\mathbb{1}^\wedge_2)$ and $\pi_{-2,-i-1}(\mathbb{1}^\wedge_2)$ (Milnor–Witt stem $m=i-1$) map onto
-      $\pi_{-1,-i}H\mathbb{Z}_2=\pi_{-2,-i-1}H\mathbb{Z}_2=\mathbb{Z}/w_i$, where $w_i$ is the $2$-part of $q^i-1$: $2^a$ for $i$
-      odd and $2^{\lambda-1+\nu_2(i)}$ for $i$ even, $a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$. So these stems are not zero, and
-      they depend on the residue field. Ormsby states that the motivic cohomology $\pi_\star H\mathbb{Z}_2$ survives the motivic
-      Adams–Novikov spectral sequence and "represents a copy" of itself in $\pi_\star\mathbb{1}^\wedge_2$; the atlas records
-      this as a quotient. The groups themselves are not determined.
-    sketch: >-
-      Over $F$ the $E_2$-term of the motivic Adams–Novikov spectral sequence is the classical one tensored with
-      $\Gamma=\pi_\star\mathrm{BPGL}\langle0\rangle^\wedge_2=\pi_\star H\mathbb{Z}_2$, plus a Tor term (Theorem 5.12). $\Gamma$ sits in
-      filtration $0$ and classical Adams degrees $0,-1,-2$, so it supports no differentials and is hit by none (Theorem
-      5.13). Filtration $0$ of $E_\infty$ is the image of the Hurewicz map to $\pi_\star\mathrm{BPGL}^\wedge_2=\Gamma[v_1,v_2,\dots]$,
-      which equals $\Gamma$ for $s=-1,-2$ since each $v_i$ has $s=2(2^i-1)$; so the Hurewicz map is onto there. This last
-      step, and writing $w_i$ as the $2$-part of $q^i-1$, are the atlas's. $\Gamma$ is computed with the motivic Adams
-      spectral sequence (Theorem 5.8).
+        surjects_onto:
+          - \mathbb{Z}/2^{\nu_2(q^{@{m+1}}-1)}
+        note: $q$ the order of the residue field; Ormsby's $\mathbb{Z}/w_{@{m+1}}$, which is $\mathbb{Z}/2^a$ for $m+1$ odd and $\mathbb{Z}/2^{\lambda-1+\nu_2(m+1)}$ for $m+1$ even ($a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$); never $0$; the kernel is $\mathbb{Z}/2$, whether the extension splits is not determined
+    statement: '**2-complete.** Let $F$ be a $p$-adic field, $p>2$, with residue field $\mathbb{F}_q$, and $i\geq2$. The group $\pi_{-1,-i}(\mathbb{1}^\wedge_2)$ (Milnor–Witt stem $m=i-1$) is an extension $0\to\mathbb{Z}/2\to\pi_{-1,-i}(\mathbb{1}^\wedge_2)\to\mathbb{Z}/w_i\to0$ of $\pi_{-1,-i}H\mathbb{Z}_2=\mathbb{Z}/w_i$, where $w_i$ is the $2$-part of $q^i-1$: $2^a$ for $i$ odd and $2^{\lambda-1+\nu_2(i)}$ for $i$ even, $a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$. So the order is $2w_i$ and depends on the residue field; whether the extension splits is not determined. Ormsby states that $\pi_\star H\mathbb{Z}_2$ "represents a copy" of itself in $\pi_\star\mathbb{1}^\wedge_2$ (erratum `ormsby_padic_copy_of_hz`); the stems $s=-2$, where it is the whole group, are `ormsby_padic_stem_minus_two`.'
+    sketch: Over $F$ the $E_2$-term of the motivic Adams–Novikov spectral sequence is the classical one tensored with $\Gamma=\pi_\star\mathrm{BPGL}\langle0\rangle^\wedge_2=\pi_\star H\mathbb{Z}_2$, plus a Tor term (Theorem 5.12). In total stem $-1$ it has $\Gamma_{-1}=\mathbb{Z}/w_i$ in filtration $0$ and $\alpha_1\cdot\Gamma_{-2}=\mathbb{Z}/2$ in filtration $1$. $\Gamma$ is permanent (Theorem 5.13); a differential into filtration $1$ would have to start in negative filtration, and there is nothing in stem $-2$ above filtration $0$. This count, and writing $w_i$ as the $2$-part of $q^i-1$, are the atlas's. $\Gamma$ is computed with the motivic Adams spectral sequence (Theorem 5.8).
     techniques:
-      - {id: adams_novikov_spectral_sequence, role: primary}
-      - {id: motivic_adams_spectral_sequence, role: contributory}
+      - id: adams_novikov_spectral_sequence
+        role: primary
+      - id: motivic_adams_spectral_sequence
+        role: contributory
     citations:
-      - {ref: Ormsby2011Padic, locator: 'Theorem 5.13 and its proof (v2, p. 18)', note: 'Γ survives to E∞ and "represents a copy of (HZ_2)★ in π★1^_2"'}
-      - {ref: Ormsby2011Padic, locator: 'Theorem 5.12 (v2, p. 17)', note: 'E_2 of the motivic ANSS: topE_2^s ⊗ Γ ⊕ Tor_1(topE_2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^_2 = π★HZ_2'}
-      - {ref: Ormsby2011Padic, locator: 'Theorem 5.8 (v2, p. 16)', note: 'π★BPGL⟨0⟩^_2: Z/w_i in dimension (i−1)(1−α) − εα, i ≥ 1, ε = 1, 2; π★BPGL⟨n⟩^_2 = (π★BPGL⟨0⟩^_2)[v_1, v_2, ...], |v_i| = (2^i − 1)(1 + α)'}
-      - {ref: Ormsby2011Padic, locator: 'p. 1', note: 'over a p-adic field, p > 2'}
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.13 and its proof (v2, p. 18)
+        note: Γ survives to E∞ and "represents a copy of (HZ_2)★ in π★1^_2"
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.12 (v2, p. 17)
+        note: 'E_2 of the motivic ANSS: topE_2^s ⊗ Γ ⊕ Tor_1(topE_2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^_2 = π★HZ_2'
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.8 (v2, p. 16)
+        note: 'π★BPGL⟨0⟩^_2: Z/w_i in dimension (i−1)(1−α) − εα, i ≥ 1, ε = 1, 2; π★BPGL⟨n⟩^_2 = (π★BPGL⟨0⟩^_2)[v_1, v_2, ...], |v_i| = (2^i − 1)(1 + α)'
+      - ref: Ormsby2011Padic
+        locator: p. 1
+        note: over a p-adic field, p > 2
     verification:
       level: citation_checked
-      by: claude-opus
-      date: '2026-12-06'
-      note: >-
-        Read on the page images of arXiv 1002.5007v2, pp. 1, 2, 15–18. Index translation: dimension $(i-1)(1-\alpha)-\epsilon\alpha$
-        is $m'+n\alpha$ with $m'=i-1$, $n=-(i-1)-\epsilon$, so $(s,w)=(-\epsilon,-i+1-\epsilon)$: $(-1,-i)$ and $(-2,-i-1)$,
-        Milnor–Witt stem $i-1$ (checked against Figure 3, p. 15: $\gamma_1$ at $1-2\alpha$ with $v_0^\lambda$). The bound
-        `surjects_onto` instead of the paper's "copy" is the atlas's reading (the proof places Γ in filtration 0 of
-        E∞, a quotient of π★), and so is the uniform form $2^{\nu_2(q^i-1)}$ of Theorem 5.8's $w_i$. Cells
-        $(0,0)$, $(-1,-1)$, $(-2,-2)$ of the same theorem are covered by Morel's $\KMW$ line and are not entered.
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: "Read on the page images of arXiv 1002.5007v2, pp. 1, 2, 15–18 (2026-12-06). Index translation: dimension $(i-1)(1-\\alpha)-\\epsilon\\alpha$ is $(s,w)=(-\\epsilon,-i+1-\\epsilon)$, Milnor–Witt stem $i-1$ (checked against Figure 3, p. 15). The extension, from the $E_2$-term of Theorem 5.12, is the atlas's step of 2026-12-15; until then the family had the surjection only and covered $s=-2$ too."
     added: '2026-12-06'
-    localization: {kind: completion, at: 2, note: 'the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)'}
+    localization:
+      kind: completion
+      at: 2
+      note: the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)
   - id: af_ko_degree_onto_punctured
     atlas: motivic_unstable
     title: The KO-degree map of $\mathbb{A}^n\smallsetminus0$ is onto after $(n-3)$-fold contraction (Asok–Fasel)
@@ -10897,6 +10928,56 @@ families:
         AMS 2018) was not read; its numbering may differ.
     added: '2026-12-07'
     localization: {kind: completion, at: 2, note: 'the motivic Adams–Novikov spectral sequence of the paper converges to the homotopy of the 2-completion (p. 4)'}
+  - id: ormsby_padic_stem_minus_two
+    atlas: motivic_stable
+    title: 'The stems $s=-2$ over a $p$-adic field: the cyclic groups $\mathbb{Z}/w_i$ of motivic cohomology'
+    params:
+      - m
+    where: m >= 1
+    source:
+      s: -2
+      w: -2 - m
+    base:
+      id: p_adic_field
+      requires:
+        - residue_char_odd
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: H^{2,@{m+2}}
+      plain: H^{2,@{m+2}}
+    statement: '**2-complete.** Let $F$ be a $p$-adic field, $p>2$, with residue field $\mathbb{F}_q$, and $i\geq2$. Then $\pi_{-2,-i-1}(\mathbb{1}^\wedge_2)\cong\pi_{-2,-i-1}H\mathbb{Z}_2=\mathbb{Z}/w_i$ (Milnor–Witt stem $m=i-1$), where $w_i$ is the $2$-part of $q^i-1$: $2^a$ for $i$ odd and $2^{\lambda-1+\nu_2(i)}$ for $i$ even, $a=\nu_2(q-1)$, $\lambda=\nu_2(q^2-1)$. The groups are never $0$ and depend on the residue field. The value is written as the motivic cohomology group $H^{2,i+1}(F)$, which is $\mathbb{Z}/w_i$ after completion at $2$.'
+    sketch: 'As for `ormsby_padic_hz_quotient`: in total stem $-2$ the $E_2$-term of Theorem 5.12 has only $\Gamma_{-2}=\mathbb{Z}/w_i$ in filtration $0$, since the classical $E_2$-term vanishes in negative stems, is $\mathbb{Z}$ in stem $0$, and the Tor term starts in total stem $-1$. $\Gamma$ survives (Theorem 5.13), so this is the whole group.'
+    techniques:
+      - id: adams_novikov_spectral_sequence
+        role: primary
+      - id: motivic_adams_spectral_sequence
+        role: contributory
+    citations:
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.13 and its proof (v2, p. 18)
+        note: Γ survives to E∞ and "represents a copy of (HZ_2)★ in π★1^_2"
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.12 (v2, p. 17)
+        note: 'E_2 of the motivic ANSS: topE_2^s ⊗ Γ ⊕ Tor_1(topE_2^{s+1}, Γ), Γ := π★BPGL⟨0⟩^_2 = π★HZ_2'
+      - ref: Ormsby2011Padic
+        locator: Theorem 5.8 (v2, p. 16)
+        note: 'π★BPGL⟨0⟩^_2: Z/w_i in dimension (i−1)(1−α) − εα, i ≥ 1, ε = 1, 2; π★BPGL⟨n⟩^_2 = (π★BPGL⟨0⟩^_2)[v_1, v_2, ...], |v_i| = (2^i − 1)(1 + α)'
+      - ref: Ormsby2011Padic
+        locator: p. 1
+        note: over a p-adic field, p > 2
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: The theorems read on the page images of arXiv 1002.5007v2, pp. 15–18 (2026-12-06). Ormsby states that $\Gamma$ "represents a copy" of $\pi_\star H\mathbb{Z}_2$; that it is the whole group for $s=-2$ is the atlas's count of the $E_2$-term (2026-12-15), and so is the uniform form $2^{\nu_2(q^i-1)}$ of $w_i$.
+    added: '2026-12-15'
+    localization:
+      kind: completion
+      at: 2
+      note: the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -11892,40 +11973,82 @@ tables:
   - id: ormsby_ostvaer_finite_field_first_stem
     atlas: motivic_stable
     title: The first Milnor–Witt stem over a finite field
-    base: {id: F_q}
+    base:
+      id: F_q
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
-    statement: >-
-      $\pi_{n+1,n}\mathbb{1}[1/p]$ over a finite field $k=\mathbb{F}_q$, $p\neq2$, for $-4\leq n\leq2$: $0$ for $n\leq-2$,
-      $k^\times/2$ for $n=-1$ (that is $\mathbb{Z}/2$, $q$ odd), $\mathbb{Z}/2\oplus\mathbb{Z}/2$ for $n=0$,
-      $k^\times/24\oplus\mathbb{Z}/2$ for $n=1$, $\mathbb{Z}/24$ for $n=2$; and $0$ for $n\geq3$. These are the groups of the sphere
-      spectrum with the characteristic $p$ inverted, $\pi_{n+1,n}(\mathbb{1}_{\mathbb{F}_q}[1/p])$, as the paper states (§8.10, p. 27),
-      not of $\mathbb{1}_{\mathbb{F}_q}$ itself. The vanishing for $n\geq3$ and $n\leq-5$ is the family `oo_low_dim_first_stem_vanishing`.
+    statement: '$\pi_{n+1,n}\mathbb{1}[1/p]$ over a finite field $k=\mathbb{F}_q$, $p\neq2$, for $-4\leq n\leq2$: $0$ for $n=-4,-3$, $H^{1,2}(\mathbb{F}_q)\cong K_3(\mathbb{F}_q)=\mathbb{Z}/(q^2-1)$ for $n=-2$, $k^\times/2$ for $n=-1$ (that is $\mathbb{Z}/2$, $q$ odd), $\mathbb{Z}/2\oplus\mathbb{Z}/2$ for $n=0$, $k^\times/24\oplus\mathbb{Z}/2$ for $n=1$, $\mathbb{Z}/24$ for $n=2$. Ormsby and Østvær print $0$ for all $n\leq-2$; at $n=-2$ this is an error (erratum `ormsby_ostvaer_2014_finite_field_weight_minus_two`), and the atlas takes the value from Röndigs, Spitzweck and Østvær. These are the groups of the sphere spectrum with the characteristic $p$ inverted, $\pi_{n+1,n}(\mathbb{1}_{\mathbb{F}_q}[1/p])$, as the paper states (§8.10, p. 27), not of $\mathbb{1}_{\mathbb{F}_q}$ itself. The vanishing for $n\geq3$ and $n\leq-5$ is the family `oo_low_dim_first_stem_vanishing`.'
     techniques:
-      - {id: slice_spectral_sequence, role: contributory}
+      - id: slice_spectral_sequence
+        role: contributory
     citations:
-      - {ref: OrmsbyOstvaer2014, locator: '§8.10 (v2, p. 27)', note: 'the displayed 1-line over a finite field, p ≠ 2'}
-      - {ref: OrmsbyOstvaer2014, locator: 'Example 1.2, second item (v2, p. 4)', note: 'π_1 S[1/p] ≅ Z/2 ⊕ Z/2 (from Theorem 7.1)'}
+      - ref: OrmsbyOstvaer2014
+        locator: §8.10 (v2, p. 27)
+        note: the displayed 1-line over a finite field, p ≠ 2
+      - ref: OrmsbyOstvaer2014
+        locator: Example 1.2, second item (v2, p. 4)
+        note: π_1 S[1/p] ≅ Z/2 ⊕ Z/2 (from Theorem 7.1)
+      - ref: RondigsSpitzweckOstvaer2019
+        locator: Theorem 5.5, Corollary 5.6 and Remark 5.8, (5.1) (v2, pp. 57–58)
+        note: 'kernel K^M_{2−n}/24; the image is an extension of H^{−n−1,−n}, h^{−n,−n+1}/Sq², h^{−n+1,−n+2}/Sq²: the cell n = −2'
+      - ref: OrmsbyOstvaer2014
+        locator: §8.6 (v2, p. 26)
+        note: 0 → K^M_2/2 → π_{−1,−2} → π_{−1,−2}MZ → 0, 2-completed; agrees with the cell n = −2, not with the 0 of §8.10
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: >-
-        Values read off the rendered page 27. k^×/2 = Z/2 for q odd is the atlas's evaluation; k^×/24 is kept as
-        K^M_1/24 (cyclic of order gcd(q−1, 24)). Only n = 0 rests on the fully proved Theorem 7.1; the other weights on
-        §8, which the authors call a roadmap.
+      date: '2026-12-15'
+      note: Values read off the rendered page 27. k^×/2 = Z/2 for q odd is the atlas's evaluation; k^×/24 is kept as K^M_1/24 (cyclic of order gcd(q−1, 24)). Only n = 0 rests on the fully proved Theorem 7.1; the other weights on §8, which the authors call a roadmap. On 2026-12-15 the cell $n=-2$ changed from $0$ to $\mathbb{Z}/(q^2-1)$, after Röndigs–Spitzweck–Østvær pp. 57–58 and Ormsby–Østvær p. 26 read on page images; that $K^M_4/24$, $h^{2,3}$ and $h^{3,4}$ vanish over $\mathbb{F}_q$ and $H^{1,2}(\mathbb{F}_q)=K_3(\mathbb{F}_q)$ (Quillen) is the atlas's evaluation, and by the same sources the cells $n=-1,-3,-4$ are as printed.
     added: '2026-12-04'
     cells:
-      - {source: {s: -3, w: -4}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -2, w: -3}, value: {latex: '0', plain: '0'}}
-      - {source: {s: -1, w: -2}, value: {latex: '0', plain: '0'}}
-      - {source: {s: 0, w: -1}, value: {latex: '\mathbb{Z}/2', plain: Z/2}}
-      - {source: {s: 1, w: 0}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/2', plain: Z/2 + Z/2}}
-      - {source: {s: 2, w: 1}, value: {latex: '\KM_1/24\oplus\mathbb{Z}/2', plain: 'K^M_1/24 + Z/2'}}
-      - {source: {s: 3, w: 2}, value: {latex: '\mathbb{Z}/24', plain: Z/24}}
-    localization: {kind: inversion, at: char}
+      - source:
+          s: -3
+          w: -4
+        value:
+          latex: '0'
+          plain: '0'
+      - source:
+          s: -2
+          w: -3
+        value:
+          latex: '0'
+          plain: '0'
+      - source:
+          s: -1
+          w: -2
+        value:
+          latex: H^{1,2}
+          plain: H^{1,2}
+        note: $H^{1,2}(\mathbb{F}_q)\cong K_3(\mathbb{F}_q)=\mathbb{Z}/(q^2-1)$; not $0$ as printed in §8.10 (erratum)
+      - source:
+          s: 0
+          w: -1
+        value:
+          latex: \mathbb{Z}/2
+          plain: Z/2
+      - source:
+          s: 1
+          w: 0
+        value:
+          latex: \mathbb{Z}/2\oplus\mathbb{Z}/2
+          plain: Z/2 + Z/2
+      - source:
+          s: 2
+          w: 1
+        value:
+          latex: \KM_1/24\oplus\mathbb{Z}/2
+          plain: K^M_1/24 + Z/2
+      - source:
+          s: 3
+          w: 2
+        value:
+          latex: \mathbb{Z}/24
+          plain: Z/24
+    localization:
+      kind: inversion
+      at: char
   - id: gi_c2_stable_stems
     atlas: c2_stable
     title: $C_2$-equivariant stable stems of the 2-completed sphere, after Guillou–Isaksen
@@ -11939,7 +12062,7 @@ tables:
       stems $s\geq12$ up to weight $w\leq14$, read from Guillou–Isaksen's Adams charts. These are not the integral
       groups: odd torsion is invisible, and $\mathbb{Z}_2$ (the 2-adic integers) stands where the integral group
       has a $\mathbb{Z}$. Four cells of this range, $(15,12),(16,12),(17,12),(15,8)$, are left open: the charts and the
-      extension tables leave an extension by 2 undecided there (errata `gi_2024_two_extensions_stems_15_17`,
+      extension tables do not decide the extension by 2 there (errata `gi_2024_two_extensions_stems_15_17`,
       `gi_bi_two_extension_stem_15_coweight_7`). Iriye's integral values for $s=12,13$ (`iriye_stems_12_13`, announced with one
       sentence of proof) have these groups as their 2-primary parts at all 18 cells where both are known.
     sketch: >-
@@ -14447,9 +14570,9 @@ tables:
       **The 3-primary components** $\pi_{n+k}(S^n)\otimes\mathbb{Z}_{(3)}$ (not the integral groups) for odd $n$,
       $3\le n\le35$, and $43\le k\le55$, from Toda's table of 2003, which gives the full 3-primary groups. The table prints
       the columns $n=3,\dots,29$; a chain of summands ending in "$=\langle x\rangle$" is in the stable range from there on
-      and continues for larger $n$, any other chain ends where it is printed. One printed cell is left out: at
-      $(n,k)=(9,45)$ Theorem 5.3 of the same report has a summand $\mathbb{Z}/3$ (the simple element $AB_2$) that the
-      table does not show.
+      and continues for larger $n$, any other chain ends where it is printed. One cell follows Theorem 5.3 of the same
+      report instead of the table: at $(n,k)=(9,45)$ the table leaves out a summand $\mathbb{Z}/3$, the simple element
+      $AB_2$ (erratum `toda_2003_cell_9_45`).
     sketch: >-
       Toda computes the groups modulo the unstable alpha families $A$ (Theorem 5.3 for $36\le k\le45$, Theorem 5.4 for
       $46\le k\le55$), each as the direct sum of removable simple elements, removable short-range elements and a remaining
@@ -14470,8 +14593,8 @@ tables:
         43) and Theorems 5.3, 5.4 read on the rendered pages. Checks by the atlas: rows $k\le42$ of the same table agree
         with the atlas's 3-primary values at 427 cells and, since 2026-12-08, at the two cells of the erratum
         `toda_1965_1966_three_primary_stem_30_32` too (the atlas follows this table there); the stable groups agree with the 3-parts of the stable stems 43–55;
-        the table minus the alpha families agrees with Theorems 5.3 and 5.4 except at (9,45), left out. An unrefereed
-        report.
+        the table minus the alpha families agrees with Theorems 5.3 and 5.4 except at (9,45). An unrefereed
+        report. The cell (9,45) was added on 2026-12-15, after Theorem 5.3 and Proposition 5.1.
     added: '2026-12-07'
     cells:
       - {target: {n: 3}, source: {i: 46}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component'}
@@ -14511,6 +14634,7 @@ tables:
       - {target: {n: 3}, source: {i: 48}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
       - {target: {n: 5}, source: {i: 50}, value: {latex: '0', plain: '0'}, note: '3-primary component'}
       - {target: {n: 7}, source: {i: 52}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component'}
+      - {target: {n: 9}, source: {i: 54}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; after Theorem 5.3, the table leaves out the summand Z/3 (erratum `toda_2003_cell_9_45`)'}
       - {target: {n: 11}, source: {i: 56}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
       - {target: {n: 13}, source: {i: 58}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
       - {target: {n: 15}, source: {i: 60}, value: {latex: '\mathbb{Z}/9', plain: 'Z/9'}, note: '3-primary component'}
@@ -14708,9 +14832,11 @@ tables:
       $3\le n\le35$, and $k=56,57,60,61,64,65,68,69,72,73$, from Toda's table of 2003 for $56\le k<80$. That table
       gives the groups modulo the subgroup $A$ generated by the unstable alpha families, which is zero except in the stems
       $k=4r-1$ and $4r-2$; so in the stems $k\equiv0,1\pmod4$ entered here it gives the groups themselves. The stems
-      $k\equiv2,3\pmod4$ (quotients by $A$) are not entered, nor are $k=76,77$, which Toda says are not yet fixed. Six
-      printed cells are left out because the table and Theorems 6.2 and 6.3 of the same report differ there:
-      $(n,k)=(7,64),(9,64),(23,72),(25,72),(31,72),(23,73)$.
+      $k\equiv2,3\pmod4$ (quotients by $A$) are not entered, nor are $k=76,77$, which Toda says are not yet fixed. Where
+      the table and the theorems of the same report differ, the cells $(n,k)=(7,64)$, $(9,64)$ follow Theorem 6.2 and
+      $(23,72)$, $(25,72)$, $(31,72)$, $(23,73)$ the table (errata `toda_2003_cells_7_9_64`,
+      `toda_2003_stems_72_73_block`). One printed cell is left out, $(9,56)$, where a summand seems to be missing (erratum
+      `toda_2003_cell_9_56`).
     sketch: >-
       As for stems 43–55: the groups mod $A$ as the direct sum of removable simple elements, removable short-range
       elements and a remaining part (Theorems 6.1–6.3), computed along the EHP and IJ$\Delta$ sequences from the stable
@@ -14719,7 +14845,7 @@ tables:
     citations:
       - {ref: Toda2003, locator: 'table 6.5, rows $k=56$–$73$ (pp. 73–74)', role: transcribed_from, note: 'groups mod A; the rows k ≡ 0, 1 mod 4 taken'}
       - {ref: Toda2003, locator: '(4.3.4) (p. 40) and p. 43', note: 'A^{2m+1}_i is nonzero only in the stems rq − 1 and rq − 2 (q = 4); π^n_i = 3π_i(S^n)/A^n_i'}
-      - {ref: Toda2003, locator: 'Theorems 6.1 (p. 63), 6.2 (p. 67) and 6.3 (pp. 69–70)', role: original, note: 'the groups mod A as three parts; agree with the table at every cell entered'}
+      - {ref: Toda2003, locator: 'Theorems 6.1 (p. 63), 6.2 (p. 67) and 6.3 (pp. 69–70)', role: original, note: 'the groups mod A as three parts; they agree with the table except at the six cells named in the statement'}
     verification:
       level: citation_checked
       by: claude-opus
@@ -14729,13 +14855,13 @@ tables:
         positions measured against the printed column header (row 69, n = 23: a damaged dot, read as a dot since "="
         joins it to dots on both sides; Theorem 6.2 has a dot there too); (4.3.4), p. 43 and Theorems 6.1–6.3 read on
         the rendered pages. Checks by the atlas: the stable groups agree with the 3-parts of the stable stems; the table
-        agrees with the sums of the three parts of Theorems 6.1–6.3 except at the six cells left out. An unrefereed report.
+        agrees with the sums of the three parts of Theorems 6.1–6.3 except at six cells. An unrefereed report. On 2026-12-15
+        the six cells were added, each decided by Proposition 5.1 (p. 45), and the cell (9,56) taken out.
     added: '2026-12-07'
     cells:
       - {target: {n: 3}, source: {i: 59}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 5}, source: {i: 61}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 7}, source: {i: 63}, value: {latex: '\mathbb{Z}/9\oplus\mathbb{Z}/3', plain: 'Z/9 + Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
-      - {target: {n: 9}, source: {i: 65}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 11}, source: {i: 67}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 13}, source: {i: 69}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 15}, source: {i: 71}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
@@ -14802,6 +14928,8 @@ tables:
       - {target: {n: 35}, source: {i: 96}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 3}, source: {i: 67}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 5}, source: {i: 69}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 7}, source: {i: 71}, value: {latex: '0', plain: '0'}, note: '3-primary component; after Theorem 6.2, the table has a Z/3 one column off (erratum `toda_2003_cells_7_9_64`)'}
+      - {target: {n: 9}, source: {i: 73}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; after Theorem 6.2, the table has it one column off (erratum `toda_2003_cells_7_9_64`)'}
       - {target: {n: 11}, source: {i: 75}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 13}, source: {i: 77}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 15}, source: {i: 79}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
@@ -14876,8 +15004,11 @@ tables:
       - {target: {n: 17}, source: {i: 89}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 19}, source: {i: 91}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 21}, source: {i: 93}, value: {latex: '(\mathbb{Z}/3)^{3}', plain: '(Z/3)^3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 95}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; as in table 6.5, Theorem 6.3 differs (erratum `toda_2003_stems_72_73_block`)'}
+      - {target: {n: 25}, source: {i: 97}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; as in table 6.5, Theorem 6.3 differs (erratum `toda_2003_stems_72_73_block`)'}
       - {target: {n: 27}, source: {i: 99}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 29}, source: {i: 101}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 31}, source: {i: 103}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; as in table 6.5, Theorem 6.3 differs (erratum `toda_2003_stems_72_73_block`)'}
       - {target: {n: 33}, source: {i: 105}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 35}, source: {i: 107}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 3}, source: {i: 76}, value: {latex: '0', plain: '0'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
@@ -14890,6 +15021,7 @@ tables:
       - {target: {n: 17}, source: {i: 90}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 19}, source: {i: 92}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 21}, source: {i: 94}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
+      - {target: {n: 23}, source: {i: 96}, value: {latex: '(\mathbb{Z}/3)^{2}', plain: '(Z/3)^2'}, note: '3-primary component; as in table 6.5, Theorem 6.3 differs (erratum `toda_2003_stems_72_73_block`)'}
       - {target: {n: 25}, source: {i: 98}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 27}, source: {i: 100}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
       - {target: {n: 29}, source: {i: 102}, value: {latex: '\mathbb{Z}/3', plain: 'Z/3'}, note: '3-primary component; table 6.5 is mod A, and A = 0 in stems ≡ 0, 1 mod 4'}
@@ -15288,72 +15420,70 @@ entries:
   - id: pi_3_2_of_s_3_2_sections
     atlas: motivic_unstable
     title: $\mathbb{A}^1$-Brouwer degree of $\mathbb{A}^2\smallsetminus0$
-    target: {p: 3, q: 2}
-    source: {a: 3, b: 2}
-    base: {id: perfect_field}
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 3
+      b: 2
+    base:
+      id: perfect_field
     level: sections
     group_kind: abelian
     regime: unstable
     status: proved
-    value: {sheaf: GW}
-    statement: >-
-      For $n\geq2$ the degree $[\mathbb{A}^n\smallsetminus0,\mathbb{A}^n\smallsetminus0]_{\mathbb{A}^1,*}\to\mathrm{GW}(k)$
-      is an
-      isomorphism; here $n=2$.
+    value:
+      sheaf: GW
+    statement: For $n\geq2$ the degree $[\mathbb{A}^n\smallsetminus0,\mathbb{A}^n\smallsetminus0]_{\mathbb{A}^1,*}\to\mathrm{GW}(k)$ is an isomorphism; here $n=2$.
     techniques:
-      - {id: a1_hurewicz, role: primary}
-      - {id: milnor_witt_k_theory, role: primary}
+      - id: a1_hurewicz
+        role: primary
+      - id: milnor_witt_k_theory
+        role: primary
     citations:
-      - {ref: Morel2012, locator: 'Introduction, Corollary 24'}
+      - ref: Morel2012
+        locator: Introduction, Corollary 24
     implications:
       - via: complex_unstable
         at_base: C
         property: iso
-        note: >-
-          GW(C) = Z, and the generator is mapped to the generator of π_3(S³) (the case n = 0 of the argument
-          in Asok–Fasel's proof of their Theorem 7.5).
+        note: GW(C) = Z, and the generator is mapped to the generator of π_3(S³) (the case n = 0 of the argument in Asok–Fasel's proof of their Theorem 7.5).
         citations:
-          - {ref: AsokFasel2014Duke, locator: proof of Thm 7.5}
-      - {via: real_unstable, at_base: R, property: surjective, note: 'The case n = j = 2 of Proposition 3.1.4: the map GW(R) → Z factors through the signature W(R) → Z, so it is onto.', citations: [{ref: AsokFaselWilliams2020, locator: 'Proposition 3.1.4 (v2, p. 15)'}]}
-      - via: stab_motivic
-        property: nonzero
-        qualifier: over fields of characteristic ≠ 2
-        note: >-
-          The identity of A²∖0 (degree 1) stabilizes to the identity of the sphere spectrum, 1 ∈ [S⁰, S⁰] ≅ GW(k), which
-          is nonzero. That Σ^∞ keeps identities is the atlas's step. In characteristic 0 the map is an isomorphism (the
-          next implication); in positive characteristic that is not settled (erratum
-          `bachmann_2021_example_1_2_positive_characteristic`). By personal communication, Jean Fasel (2026-12-10), in
-          characteristic ≠ 2 the KO-degree map, which stabilizes, should show it is an isomorphism; not a written proof.
+          - ref: AsokFasel2014Duke
+            locator: proof of Thm 7.5
+      - via: real_unstable
+        at_base: R
+        property: surjective
+        note: 'The case n = j = 2 of Proposition 3.1.4: the map GW(R) → Z factors through the signature W(R) → Z, so it is onto.'
         citations:
-          - {ref: Morel2004Pi0, locator: 'Theorem 6.2.2, p. 254', note: 'k perfect, char k ≠ 2: GW(k) → [S⁰, S⁰]_{P¹} is an isomorphism of rings'}
-          - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: 'the degree [A^n − {0}, A^n − {0}] → GW(k) is an isomorphism for n ≥ 2'}
+          - ref: AsokFaselWilliams2020
+            locator: Proposition 3.1.4 (v2, p. 15)
       - via: stab_motivic
-        at_base: char0_field
         property: iso
-        note: >-
-          In characteristic 0 the degree stabilizes isomorphically: [A²∖0, A²∖0] → [S⁰, S⁰]_{SH(k)}, GW(k) → GW(k).
-          Bachmann's Theorem 1.1 (n = 2, allowed in characteristic 0) makes π_0Q_2X → π_0QX an isomorphism of sheaves for
-          every pointed space X; for X = S⁰ its sections over k are the P¹-stabilization [(P¹)^∧2, (P¹)^∧2] → [S⁰, S⁰].
-          Morel's Corollary 24 identifies [A²∖0, A²∖0] with [(P¹)^∧2, (P¹)^∧2]. That this identification is the
-          simplicial suspension (P¹)^∧2 ≃ Σ(A²∖0), and that the composite is the stabilization of this cell, are the
-          atlas's steps. In positive characteristic the theorem reaches only Q_3 (erratum
-          `bachmann_2021_example_1_2_positive_characteristic`).
+        note: "The degree stabilizes isomorphically, GW(k) → GW(k), over every perfect field: the self-map f_u ∧ id of (P¹)^∧n has degree ⟨u⟩ for every n ≥ 2, smashing with P¹ carries these classes to each other, and the ⟨u⟩ generate GW(k). The argument is the atlas's (erratum `bachmann_2021_example_1_2_positive_characteristic`). In characteristic 0 it is also Bachmann's Theorem 1.1 for X = S⁰ and n = 2."
         citations:
-          - {ref: Bachmann2021Zeroth, locator: 'Theorem 1.1 (v3, p. 2)', note: 'k perfect, n ≥ 3 (n = 2 also allowed if char k = 0): the canonical map π_0Q_nX → π_0QX is an isomorphism for X ∈ Spc(k)_*'}
-          - {ref: Morel2012, locator: 'Introduction, Corollary 24', note: 'for n ≥ 2 the canonical morphism [A^n − {0}, A^n − {0}] ≅ [(P¹)^∧n, (P¹)^∧n] → GW(k) is an isomorphism'}
+          - ref: Morel2012
+            locator: Introduction, Corollary 24
+            note: for n ≥ 2 the canonical morphism [A^n − {0}, A^n − {0}] ≅ [(P¹)^∧n, (P¹)^∧n] → GW(k) is an isomorphism
+          - ref: Morel2012
+            locator: ms Lemma 2.5(1) and Lemma 2.6(2)
+            note: '[ab] = [a] + ⟨a⟩[b]; K^MW_0(F) is generated by the ⟨u⟩'
+          - ref: Bachmann2021Zeroth
+            locator: Theorem 1.1 (v3, p. 2)
+            note: 'k perfect, n ≥ 3 (n = 2 also allowed if char k = 0): the canonical map π_0Q_nX → π_0QX is an isomorphism for X ∈ Spc(k)_*'
     verification:
       level: citation_checked
       by: claude
-      date: 2026-12-04
-      note: >-
-        On 2026-12-08 (claude-opus-5-5) Bachmann's Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv
-        2003.12021v3 and Morel's Corollary 24 on the rendered ms p. 16, for the stabilization in characteristic 0; the
-        steps named in that implication's note are the atlas's.
+      date: '2026-12-15'
+      note: On 2026-12-08 (claude-opus-5-5) Bachmann's Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3 and Morel's Corollary 24 on the rendered ms p. 16, for the stabilization in characteristic 0; the steps named in that implication's note are the atlas's. On 2026-12-15 the stabilization was settled over all perfect fields (the implication's note).
     lean:
       status: stub
       declaration: AtlasOfSpheres.Unstable.pi_3_2_of_s_3_2_sections
-      mathlib_targets: [grothendieck_witt_ring, a1_homotopy_category, brouwer_degree]
-    added: 2026-12-04
+      mathlib_targets:
+        - grothendieck_witt_ring
+        - a1_homotopy_category
+        - brouwer_degree
+    added: '2026-12-04'
   - id: pi_5_3_of_s_3_2_c
     atlas: motivic_unstable
     title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
@@ -17176,8 +17306,7 @@ entries:
       - ref: LinWangXu2024Dataset
         locator: Table of Proofs, rows 2397118 and 2397119
         note: '(70,10) must be a d_5-boundary: the assumption that it is not is refuted'
-      - &id001
-        ref: LinWangXu2024Machine
+      - ref: LinWangXu2024Machine
         locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
         note: how the tables are read, and what a machine proof consists of
       - ref: IsaksenWangXu2020PNAS
@@ -17259,7 +17388,9 @@ entries:
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 71
         note: '(71,5) supports d_5; surviving: filtrations 3, 4, 6, 7, 9, 11, 12, 13, 14, 15 and the $v_1$-periodic 33–36; multiplication by 2 on filtration 3 undetermined'
-      - *id001
+      - ref: LinWangXu2024Machine
+        locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
+        note: how the tables are read, and what a machine proof consists of
       - ref: IsaksenWangXu2023
         locator: Lemma 7.26 (v3, p. 70); Table 16, row (71, 3, 37) (v3, p. 126)
         note: no hidden 2 extension on h_1h_3h_6
@@ -17523,7 +17654,9 @@ entries:
       - ref: LinWangXu2024Dataset
         locator: Table of Proofs, rows 2670051 and 2670052
         note: 'd_9 on (85,6) is not zero: the assumption that the class is a permanent cycle is refuted over the Moore spectrum'
-      - *id001
+      - ref: LinWangXu2024Machine
+        locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
+        note: how the tables are read, and what a machine proof consists of
       - ref: IsaksenWangXu2020PNAS
         locator: Theorem 2.1 and Table 1, row 84 (v1, p. 5)
         note: the odd-primary part and the $v_1$-periodic part
@@ -17568,7 +17701,9 @@ entries:
       - ref: LinWangXu2024Dataset
         locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85
         note: nine surviving classes, in filtrations 5, 5, 7, 9, 11, 13, 14, 14, 17; the class (85,6) supports d_9; one 2-extension, 13 → 14; seven classes are shown not to be divisible by 2, only the one of filtration 7 is undetermined
-      - *id001
+      - ref: LinWangXu2024Machine
+        locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
+        note: how the tables are read, and what a machine proof consists of
       - ref: IsaksenWangXu2020PNAS
         locator: Theorem 2.1 and Table 1, row 85 (v1, p. 5)
         note: three alternatives; the odd-primary part
@@ -17752,7 +17887,9 @@ entries:
       - ref: LinWangXu2024Dataset
         locator: Table of Proofs, row 2653689
         note: d_9 on (91,6) is non-zero
-      - *id001
+      - ref: LinWangXu2024Machine
+        locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
+        note: how the tables are read, and what a machine proof consists of
       - ref: IsaksenWangXu2020PNAS
         locator: Theorem 2.1 and Table 1, row 90 (v1, p. 5)
         note: the odd-primary part and the $v_1$-periodic part
@@ -20662,40 +20799,52 @@ errata:
   - id: aww_conjecture_5_2_10_subscript
     kind: error
     title: Asok–Wickelgren–Williams, Conjecture 5.2.10 for $i\geq1$
-    statement: >-
-      The conjecture is printed for $n\geq4$ and all $i\geq0$ as an exact sequence
-      $\KM_{n+2}/24\to\pi^{\mathbb{A}^1}_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$, onto after $(n-3)$-fold and short exact
-      after $n$-fold contraction. For $i\geq1$ that group is known: the sphere is $\mathbb{A}^1$-$(n-2+i)$-connected, so its
-      $\pi_n$ is $\KMW_n$ for $i=1$ (for instance $\pi_{4,0}(S^{8,4})$) and $0$ for $i\geq2$ (for instance
-      $\pi_{4,0}(S^{9,4})$), by Morel's theorems. Read literally, the conjecture does not fit these groups; the subscript $n$
-      was probably meant to be $n+i$, the first unstable stem of every sphere in the family.
+    statement: "The conjecture is printed for $n\\geq4$ and all $i\\geq0$ as an exact sequence $\\KM_{n+2}/24\\to\\pi^{\\mathbb{A}^1}_n(S^{(n-1+i)+n\\alpha})\\to\\GWsh^n_{n+1}$, onto after $(n-3)$-fold and short exact after $n$-fold contraction. For $i\\geq1$ that group is known: the sphere is $\\mathbb{A}^1$-$(n-2+i)$-connected, so its $\\pi_n$ is $\\KMW_n$ for $i=1$ (for instance $\\pi_{4,0}(S^{8,4})$) and $0$ for $i\\geq2$ (for instance $\\pi_{4,0}(S^{9,4})$), by Morel's theorems. Read literally, the conjecture does not fit these groups; the subscript has to be $n+i$, the first stem of every sphere in the family."
     sources:
-      - {ref: AsokWickelgrenWilliams2017, locator: 'Conjecture 5.2.10 (v2, p. 51)', says: 'for $n\geq4$ and all $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$'}
-      - {ref: AsokWickelgrenWilliams2017, locator: 'Theorem 5.2.9 and the paragraph after it; heading of the subsection (v2, p. 51)', says: 'the sequence $\KM_{n+2}/24\to\pi_{n+1}(S^{n+n\alpha})\to\GWsh^n_{n+1}$ that the conjecture refines, that is $i=1$ with subscript $n+i$; the heading prints $\pi_{n+1}(S^{n-1+n\alpha})$'}
-      - {ref: Morel2012, locator: 'Introduction, Theorem 18; ms Thm 5.38', says: 'unstable $\mathbb{A}^1$-connectivity: a simplicially $(m-1)$-connected space is $\mathbb{A}^1$-$(m-1)$-connected'}
-      - {ref: Morel2012, locator: ms Remark 5.42, says: '$\pi_m(S^m\wedge\mathbb{G}_m^{\wedge j})\cong\KMW_j$ for $m\geq2$, $j\geq1$'}
+      - ref: AsokWickelgrenWilliams2017
+        locator: Conjecture 5.2.10 (v2, p. 51)
+        says: for $n\geq4$ and all $i\geq0$ an exact sequence $\KM_{n+2}/24\to\pi_n(S^{(n-1+i)+n\alpha})\to\GWsh^n_{n+1}$; the subscript is $n$
+      - ref: AsokWickelgrenWilliams2017
+        locator: Theorem 5.2.9 and the paragraph after it; heading of the subsection (v2, p. 51)
+        says: the sequence $\KM_{n+2}/24\to\pi_{n+1}(S^{n+n\alpha})\to\GWsh^n_{n+1}$ that the conjecture refines, that is $i=1$ with subscript $n+i$; the heading prints $\pi_{n+1}(S^{n-1+n\alpha})$
+      - ref: Morel2012
+        locator: Introduction, Theorem 18; ms Thm 5.38
+        says: 'unstable $\mathbb{A}^1$-connectivity: a simplicially $(m-1)$-connected space is $\mathbb{A}^1$-$(m-1)$-connected'
+      - ref: Morel2012
+        locator: ms Remark 5.42
+        says: $\pi_m(S^m\wedge\mathbb{G}_m^{\wedge j})\cong\KMW_j$ for $m\geq2$, $j\geq1$
+      - ref: AsokBachmannHopkins2023
+        locator: Theorem 7.2.1 and the lines before it (v3, p. 70)
+        says: 'in characteristic $0$, $d\geq4$: the sequence for the first stem of $S^{2d-1,d}$; "a stronger form" of this conjecture'
     about:
-      - {atlas: motivic_unstable, target: {p: 8, q: 4}, source: {a: 4, b: 0}}
-      - {atlas: motivic_unstable, target: {p: 9, q: 4}, source: {a: 4, b: 0}}
+      - atlas: motivic_unstable
+        target:
+          p: 8
+          q: 4
+        source:
+          a: 4
+          b: 0
+      - atlas: motivic_unstable
+        target:
+          p: 9
+          q: 4
+        source:
+          a: 4
+          b: 0
     resolution:
-      state: open
-      text: >-
-        That the conjecture fails as printed for $i\geq1$ follows from Morel's theorems; what the authors meant is not
-        settled. Reading it as $\pi_{n+i}$ is the atlas's guess. Theorem 5.2.9, just before the conjecture, supports it:
-        the sequence built there is the case $i=1$ with subscript $n+1$. But the subsection's heading indexes the group
-        differently again, and no correction by the authors was found. Argument drafted by Claude; not checked by a second reader.
-    atlas_choice: >-
-      The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`), where it is consistent
-      with Morel's theorems and with Asok–Bachmann–Hopkins, and keeps Morel's values on the cells with $i\geq1$. The version
-      with $\pi_{n+i}$ is not entered until the authors or an expert confirm that reading.
+      state: resolved
+      text: "As printed the conjecture fails for $i\\geq1$, by Morel's theorems. With the subscript $n+i$ it holds in characteristic $0$: for $i=0$ it is Asok–Bachmann–Hopkins' Theorem 7.2.1, which they describe as a stronger form of it, and for $i\\geq1$ the first stem is the same, by the EHP sequence ($n-1\\geq3$). Theorem 5.2.9, just before the conjecture, is its case $i=1$. The authors have not been asked."
+      by:
+        - ref: Morel2012
+          locator: Introduction, Theorem 18; ms Thm 5.38, Remark 5.42
+        - ref: AsokBachmannHopkins2023
+          locator: Theorem 7.2.1 (v3, p. 70)
+    atlas_choice: The atlas enters the conjecture for $i=0$ only (family `aww_punctured_first_stem_conjecture`) and keeps Morel's values on the cells the printed form names for $i\geq1$. The version with $\pi_{n+i}$ is covered in characteristic $0$ by the entries from Asok–Bachmann–Hopkins.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: >-
-        Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for
-        `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's.
-        Theorem 5.2.9 and the heading on p. 51 read on the page image by claude-opus, 2026-12-06.
+      date: '2026-12-15'
+      note: Conjecture 5.2.10 re-read on the page image (v2, p. 51, 200 dpi); Morel's Theorem 5.38 and Remark 5.42 as read for `morel_vanishing` and `morel_line` (docs/VERIFICATION.md). The step from them to the two cells is the atlas's. Theorem 5.2.9 and the heading on p. 51 read on the page image by claude-opus, 2026-12-06. Asok–Bachmann–Hopkins p. 70 read on the page image on 2026-12-15; open until then.
     added: '2026-12-04'
   - id: asok_fasel_2014_thm_7_4_proof
     kind: error
@@ -20938,86 +21087,84 @@ errata:
   - id: oda_1977_pi_39_s_6
     kind: disagreement
     title: Oda's announcement and Yang–Wu on the 2-component of $\pi_{39}(S^6)$
-    statement: >-
-      Oda's 1977 announcement gives the 2-component of $\pi_{39}(S^6)$ with seven generators and one extension left open,
-      of order $2^7$. Yang–Wu, after Oda's 1979 paper, give $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, of order $2^8$, with one
-      more generator, $\bar\sigma_6\circ\sigma_{25}^2$. The announcement lists its suspension $\bar\sigma_7\circ\sigma_{26}^2$ in
-      $\pi_{40}(S^7)$ but not this element, which suggests an omission in the 1977 note.
+    statement: Oda's 1977 announcement gives the 2-component of $\pi_{39}(S^6)$ with seven generators and one extension left open, of order $2^7$. Yang–Wu, after Oda's 1979 paper, give $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$, of order $2^8$, with one more generator, $\bar\sigma_6\circ\sigma_{25}^2$. The announcement lists its suspension $\bar\sigma_7\circ\sigma_{26}^2$ in $\pi_{40}(S^7)$ but not this element, which suggests an omission in the 1977 note.
     sources:
       - ref: Oda1977II
         locator: §8, p. 218
-        says: >-
-          $\pi^6_{39}$ as a sum of seven cyclic groups, one of them "$Z_2\oplus Z_2$ or $Z_4$"; order $2^7$; the generator
-          $\bar\sigma_6\circ\sigma_{25}^2$ is not listed, $\bar\sigma_7\circ\sigma_{26}^2$ is listed in $\pi^7_{40}$
+        says: $\pi^6_{39}$ as a sum of seven cyclic groups, one of them "$Z_2\oplus Z_2$ or $Z_4$"; order $2^7$; the generator $\bar\sigma_6\circ\sigma_{25}^2$ is not listed, $\bar\sigma_7\circ\sigma_{26}^2$ is listed in $\pi^7_{40}$
       - ref: YangWu2024
         locator: Theorem 1.1 (v5, p. 2); Proposition 2.5 (p. 5)
-        says: >-
-          localized at 2, $\pi_{39}(S^6)\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$; the generators, among them
-          $\bar\sigma_6\circ\sigma_{25}^2$, as in Oda's 1979 paper
+        says: localized at 2, $\pi_{39}(S^6)\cong\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$; the generators, among them $\bar\sigma_6\circ\sigma_{25}^2$, as in Oda's 1979 paper
+      - ref: Baer2026
+        locator: Table 2, row $s=33$, column $n=6$ (v1, p. 14)
+        says: 'upper and lower bound agree: the order of the 2-primary component is exactly $2^8$'
     about:
-      - {atlas: classical_unstable, target: {n: 6}, source: {i: 39}}
+      - atlas: classical_unstable
+        target:
+          n: 6
+        source:
+          i: 39
     resolution:
-      state: open
-      text: >-
-        Most likely the 1977 announcement omits one generator and the group has order $2^8$, as Oda's 1979 paper (quoted by
-        Yang–Wu) has it. Oda 1979 itself was not read; reading it would settle the question.
-    atlas_choice: >-
-      The atlas enters Yang–Wu's $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$ (2-primary component, table `stem_33_low_spheres`)
-      and cites the announcement with the disagreement in the cell note.
+      state: resolved
+      text: "The order is $2^8$: Baer's computation of unstable Adams differentials, which does not use Oda's or Yang–Wu's work on this group, gives it exactly. So the 1977 announcement omits one generator, and Yang–Wu's group is the right one."
+      by:
+        - ref: Baer2026
+          locator: Table 2, row $s=33$, column $n=6$ (v1, p. 14)
+        - ref: YangWu2024
+          locator: Theorem 1.1 (v5, p. 2)
+    atlas_choice: The atlas enters Yang–Wu's $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^6$ (2-primary component, table `stem_33_low_spheres`) and cites the announcement with the disagreement in the cell note.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: >-
-        Oda 1977 II read on the journal page images (§8, p. 218); Yang–Wu read as arXiv 2406.08621v5 (Theorem 1.1, Proposition
-        2.5). Oda 1979 not read: its role is as Yang–Wu quote it.
+      date: '2026-12-15'
+      note: "Oda 1977 II read on the journal page images (§8, p. 218) and Yang–Wu as arXiv 2406.08621v5 on 2026-12-04; Baer's table read on 2026-12-15. Oda 1979 not read: its role is as Yang–Wu quote it. Open until 2026-12-15."
     added: '2026-12-04'
   - id: yigit_2021_pi_2_sigma_s_4sigma
     kind: error
     title: Yiğit 2021, the example $\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$
-    statement: >-
-      After his $C_2$-EHP sequence (3.6), Yiğit concludes $\pi_{2+\sigma}(S^{4\sigma})\cong\mathbb{Z}$ from
-      $\pi_{2+\sigma}(S^{3+\sigma})\cong\mathbb{Z}$, which he attributes to Araki–Iriye. In the atlas's indexing these are
-      $\pi^{C_2}_{3,1}(S^{4,4})$ and $\pi^{C_2}_{3,1}(S^{4,1})$, and both vanish: the fixed points give maps $S^2\to S^0$,
-      which are constant, and the one free 3-cell maps into a sphere whose underlying space is 3-connected. The third term of
-      his sequence (3.3) is written $S^{|V|\sigma+\sigma}$, where his Lemma 15 gives $S^{V\otimes\rho+\sigma}$; with the latter,
-      the term in the example is $\pi_{2+\sigma}(S^{3+4\sigma})=0$.
+    statement: "After his $C_2$-EHP sequence (3.6), Yiğit concludes $\\pi_{2+\\sigma}(S^{4\\sigma})\\cong\\mathbb{Z}$ from $\\pi_{2+\\sigma}(S^{3+\\sigma})\\cong\\mathbb{Z}$, which he attributes to Araki–Iriye. In the atlas's indexing these are $\\pi^{C_2}_{3,1}(S^{4,4})$ and $\\pi^{C_2}_{3,1}(S^{4,1})$, and both vanish: the fixed points give maps $S^2\\to S^0$, which are constant, and the one free 3-cell maps into a sphere whose underlying space is 3-connected. The third term of his sequence (3.3) is written $S^{|V|\\sigma+\\sigma}$, where his Lemma 15 gives $S^{V\\otimes\\rho+\\sigma}$; with the latter, the term in the example is $\\pi_{2+\\sigma}(S^{3+4\\sigma})=0$."
     sources:
       - ref: Yigit2021
         locator: p. 11, (3.6) and the lines after it
-        says: >-
-          for $U=2$, $V=3$: $\pi_{2+\sigma}(S^{3+\sigma})\cong\pi_{2+\sigma}(S^{4\sigma})$, and both are $\mathbb{Z}$ "by [1]"
-          (Araki–Iriye)
+        says: 'for $U=2$, $V=3$: $\pi_{2+\sigma}(S^{3+\sigma})\cong\pi_{2+\sigma}(S^{4\sigma})$, and both are $\mathbb{Z}$ "by [1]" (Araki–Iriye)'
       - ref: Yigit2021
         locator: p. 11, (3.3) and (3.4); Lemma 15, p. 10
-        says: >-
-          the long exact sequence (3.3) with third term $\pi_{U+\sigma}(S^{|V|\sigma+\sigma})$; Lemma 15 and the fibration (3.4)
-          have $S^{V\otimes\rho}$ and $S^{V\otimes\rho+\sigma}$
+        says: the long exact sequence (3.3) with third term $\pi_{U+\sigma}(S^{|V|\sigma+\sigma})$; Lemma 15 and the fibration (3.4) have $S^{V\otimes\rho}$ and $S^{V\otimes\rho+\sigma}$
       - ref: BlaszczykMarzantowiczSingh2017
         locator: Theorem 3.2(2) (v2, pp. 3–4)
-        says: >-
-          if the fixed points of the target are $d_H(X)$-connected (and simple) for every isotropy group $H$ of the finite
-          $G$-complex $X$, any two $G$-maps $X\to Y$ are $G$-homotopic
+        says: if the fixed points of the target are $d_H(X)$-connected (and simple) for every isotropy group $H$ of the finite $G$-complex $X$, any two $G$-maps $X\to Y$ are $G$-homotopic
+      - ref: ArakiIriye1982
+        locator: Proposition 7.0 (p. 22)
+        says: $\phi\colon\pi^S_{p,q}\cong\pi^S_q$ for $p+q<0$; here $p=0$, $q=-1$, so the stable group is $\pi^S_{-1}=0$
     about:
-      - {atlas: c2_unstable, target: {p: 4, q: 4}, source: {a: 3, b: 1}}
-      - {atlas: c2_unstable, target: {p: 4, q: 1}, source: {a: 3, b: 1}}
+      - atlas: c2_unstable
+        target:
+          p: 4
+          q: 4
+        source:
+          a: 3
+          b: 1
+      - atlas: c2_unstable
+        target:
+          p: 4
+          q: 1
+        source:
+          a: 3
+          b: 1
     resolution:
-      state: open
-      text: >-
-        The atlas's rules give $0$ in both cells, and so does the elementary argument above; where the example goes wrong
-        (the third term of (3.3), or the value quoted from Araki–Iriye, which was not read) is the atlas's reading and not
-        confirmed by the author. Argument drafted by Claude; not checked by a second reader.
-    atlas_choice: >-
-      The atlas keeps $0$ in both cells (rules `c2_unstable_sign_target_vanishing` and `c2_unstable_vanishing`) and enters
-      nothing from the example.
+      state: resolved
+      text: "Both groups are $0$, by the elementary argument above and by the atlas's rules. The value $\\mathbb{Z}$ is not in the source quoted for it either: in Araki–Iriye the stable group in this degree is $0$ (Proposition 7.0). That the third term of (3.3) is also misprinted is the atlas's reading; the author has not been asked."
+      by:
+        - ref: ArakiIriye1982
+          locator: Proposition 7.0 (p. 22)
+        - ref: BlaszczykMarzantowiczSingh2017
+          locator: Theorem 3.2(2) (v2, pp. 3–4)
+    atlas_choice: The atlas keeps $0$ in both cells (rules `c2_unstable_sign_target_vanishing` and `c2_unstable_vanishing`) and enters nothing from the example.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: >-
-        Yiğit read in full from the journal PDF and pp. 10–11 re-read for this item; the vanishing rests on the two rules as
-        read for them (Błaszczyk–Marzantowicz–Singh v2, Theorems 3.1 and 3.2). Araki–Iriye not read. The translation of
-        Yiğit's indices into the atlas's and the diagnosis via Lemma 15 are the atlas's.
+      date: '2026-12-15'
+      note: Yiğit read in full from the journal PDF; p. 11 re-read on the page image and Araki–Iriye's Proposition 7.0 in the text layer on 2026-12-15. The vanishing rests on the two rules as read for them (Błaszczyk–Marzantowicz–Singh v2, Theorems 3.1 and 3.2). The translation of the indices and the diagnosis via Lemma 15 are the atlas's. Open until 2026-12-15.
     added: '2026-12-04'
   - id: dugger_isaksen_table_1_12_6
     kind: disagreement
@@ -21118,99 +21265,85 @@ errata:
   - id: gi_2024_two_extensions_stems_15_17
     kind: unclear
     title: 'Guillou–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,12}$, $\pi^{C_2}_{16,12}$, $\pi^{C_2}_{17,12}$'
-    statement: >-
-      Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\infty$-page with all hidden extensions by
-      $\rho$, $\mathsf{h}$ and $\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the
-      charts. Multiplication by 2 is not among the tabulated extensions: $\mathsf{h}=2+\rho\eta$ is detected by $h_0$, so
-      $2x=\mathsf{h}x-\rho\eta x$, and the tables fix $\mathsf{h}x$ and $\rho\eta x$ only up to elements of higher Adams
-      filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the
-      atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher
-      filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant
-      homotopy and leaves other hidden extensions unresolved (§12, p. 52). Possible readings at each cell: (a) $2x=0$, the
-      two classes span separate summands; (b) $2x$ is the higher class, the two classes form one cyclic summand of twice
-      the order. The question for an expert: which is it at these three cells?
+    statement: "Guillou–Isaksen give the 2-completed $C_2$-equivariant stems as an Adams $E_\\infty$-page with all hidden extensions by $\\rho$, $\\mathsf{h}$ and $\\eta$ in their range (Tables 12.1, 13.1, 13.2), and say the groups can be read from the charts. Multiplication by 2 is not among the tabulated extensions: $\\mathsf{h}=2+\\rho\\eta$ is detected by $h_0$, so $2x=\\mathsf{h}x-\\rho\\eta x$, and the tables fix $\\mathsf{h}x$ and $\\rho\\eta x$ only up to elements of higher Adams filtration. At the stems 15, 16, 17 in coweights 3, 4, 5 (the atlas's cells $(15,12)$, $(16,12)$, $(17,12)$) the atlas's reading of the charts on 2026-12-04 found both products detected by the same class with a class of higher filtration present, so $2x$ is either $0$ or that higher class. The paper states no 2-extensions in $C_2$-equivariant homotopy and leaves other hidden extensions unresolved (§12, p. 52). Mahowald's table of the 2-primary stable homotopy of stunted projective spaces decides them: away from the stem $0$ the group $\\pi^{C_2}_{s,12}$ is $\\pi_{s-12}$ of the stunted projective space $P_{-12}$, which depends on the bottom dimension mod 16, divided by the image of $\\pi^s_{s-11}$."
     sources:
       - ref: GuillouIsaksen2024
-        locator: '§12, first paragraph (v1, p. 52)'
-        says: 'only extensions by ρ, η and h = 2 + ρη are studied; numerous other hidden extensions are not resolved'
+        locator: §12, first paragraph (v1, p. 52)
+        says: only extensions by ρ, η and h = 2 + ρη are studied; numerous other hidden extensions are not resolved
       - ref: GuillouIsaksen2024
-        locator: 'Theorem 12.6 and Table 12.1 (v1, pp. 54–55)'
-        says: 'all hidden ρ-extensions for s < 26, coweights −1 to 7; in these coweights rows (15,3,3), (17,4,3), (18,4,3), (15,1,4), (15,3,4), (17,4,4), (18,5,4), (18,4,5)'
+        locator: Theorem 12.6 and Table 12.1 (v1, pp. 54–55)
+        says: all hidden ρ-extensions for s < 26, coweights −1 to 7; in these coweights rows (15,3,3), (17,4,3), (18,4,3), (15,1,4), (15,3,4), (17,4,4), (18,5,4), (18,4,5)
       - ref: GuillouIsaksen2024
-        locator: 'Theorem 13.1 and Table 13.1 (v1, p. 57)'
-        says: 'all hidden h-extensions for s < 26; none in stems 15–17 of coweights 3–5'
+        locator: Theorem 13.1 and Table 13.1 (v1, p. 57)
+        says: all hidden h-extensions for s < 26; none in stems 15–17 of coweights 3–5
       - ref: GuillouIsaksen2024
-        locator: 'Theorem 13.11 and Table 13.2 (v1, p. 60)'
-        says: 'all hidden η-extensions with source s < 25; rows (15,3,3), (15,3,4), (15,4,5) in these coweights'
+        locator: Theorem 13.11 and Table 13.2 (v1, p. 60)
+        says: all hidden η-extensions with source s < 25; rows (15,3,3), (15,3,4), (15,4,5) in these coweights
       - ref: GuillouIsaksen2024
-        locator: '§1.3 (v1, p. 5)'
-        says: 'the groups can be read from the E∞-charts (Figure 14.5) in the usual way'
+        locator: §1.3 (v1, p. 5)
+        says: the groups can be read from the E∞-charts (Figure 14.5) in the usual way
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1, column $n\equiv4$ (16), rows $k=15,16,17$ (p. 7)
+        says: $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4\oplus\mathbb{Z}/64$; $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$; $(\mathbb{Z}/2)^8$
     about:
       - atlas: c2_stable
-        source: {s: 15, w: 12}
+        source:
+          s: 15
+          w: 12
       - atlas: c2_stable
-        source: {s: 16, w: 12}
+        source:
+          s: 16
+          w: 12
       - atlas: c2_stable
-        source: {s: 17, w: 12}
+        source:
+          s: 17
+          w: 12
     resolution:
-      state: open
-      text: >-
-        Not settled by the sources read: the three tables settle extensions by $\rho$, $\mathsf{h}$ and $\eta$, not by 2,
-        and the text says nothing more about these groups.
-    atlas_choice: >-
-      The atlas enters no group at these three cells (the table `gi_c2_stable_stems` leaves them out); they show only the
-      rational vanishing. Reading the charts further is not the atlas's job (decision of 2026-12-08: it transcribes tables).
+      state: resolved
+      text: The 2-completed groups are $\mathbb{Z}/64\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/2)^3$ at $(15,12)$, $\mathbb{Z}/4\oplus(\mathbb{Z}/2)^4$ at $(16,12)$ and $(\mathbb{Z}/2)^7$ at $(17,12)$, the last after dividing by the image of $\nu^2$. So the undecided products $2x$ can be taken to be $0$; the $\mathbb{Z}/4$ at $(16,12)$ comes from another pair of classes. A computation of the atlas with the Adams spectral sequence of $P_{-12}$, which uses Guillou–Isaksen's dot counts, gives the same three groups.
+      by:
+        - ref: Mahowald1967Metastable
+          locator: Table 4.1, column $n\equiv4$ (16) (p. 7)
+        - ref: GuillouIsaksen2024
+          locator: Figure 14.5 (v1, pp. 95–97)
+    atlas_choice: 'The table `gi_c2_stable_stems` still leaves the three cells out: no source states these groups as $C_2$-equivariant stems.'
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-08'
-      note: >-
-        Tables 12.1, 13.1, 13.2, Theorems 12.6, 13.1, 13.11 and §12, p. 52, of arXiv 2404.14627v1 read on the rendered pages
-        (130 dpi) on 2026-12-08. That $2x$ is undetermined at these cells rests on the atlas's chart reading of 2026-12-04
-        (log in docs/VERIFICATION.md); the readings (a), (b) are the atlas's.
+      date: '2026-12-15'
+      note: "Tables 12.1, 13.1, 13.2, Theorems 12.6, 13.1, 13.11 and §12, p. 52, of arXiv 2404.14627v1 read on the rendered pages (130 dpi) on 2026-12-08. That $2x$ is undetermined at these cells rests on the atlas's chart reading of 2026-12-04 (log in docs/VERIFICATION.md). On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the passage to $C_2$-stems was compared with the atlas at neighbouring cells of weights 10 to 14, where it agrees except at $(15,11)$ (Mahowald: $(\\mathbb{Z}/2)^4$, the atlas: $\\mathbb{Z}/4\\oplus(\\mathbb{Z}/2)^2$). He says himself that not all group extensions are settled (p. 51). The computation of the atlas was drafted by Claude."
     added: '2026-12-08'
   - id: gi_bi_two_extension_stem_15_coweight_7
     kind: unclear
     title: 'Guillou–Isaksen and Belmont–Isaksen: multiplication by 2 at $\pi^{C_2}_{15,8}$'
-    statement: >-
-      In stem 15, coweight 7 (the atlas's cell $(15,8)$), the class $\rho_{15}$ detected by $h_0^3h_4$ supports a hidden
-      $\rho$-extension to $\rho^4h_1e_0$ and a hidden $\eta$-extension to $\rho^3h_1^2e_0$, in both the $C_2$-equivariant
-      (Guillou–Isaksen) and the $\mathbb{R}$-motivic (Belmont–Isaksen) Adams spectral sequence; Belmont–Guillou–Isaksen's
-      isomorphism ($2w-s<5$) identifies the two groups after completion. Since $2=\mathsf{h}-\rho\eta$, $2\rho_{15}$ is
-      determined by these tables only up to higher Adams filtration, and the atlas's chart reading of 2026-12-04 left it
-      undecided. Neither paper tabulates the group $\pi_{15,8}$ (Belmont–Isaksen list $\rho_{15}$ as a multiplicative
-      generator, Table 9, and refer to external charts for the rest; Table 15 lists no hidden $\mathsf{h}$-extension here).
-      Possible readings, as at the cells of `gi_2024_two_extensions_stems_15_17`: (a) the difference
-      $\mathsf{h}\rho_{15}-\rho\eta\rho_{15}=2\rho_{15}$ is $0$; (b) it is the class of higher filtration. The readings give
-      cyclic summands of different orders. The question for an expert: what is the 2-completed group
-      $\pi^{C_2}_{15,8}\cong\pi^{\mathbb{R}}_{15,8}$?
+    statement: "In stem 15, coweight 7 (the atlas's cell $(15,8)$), the class $\\rho_{15}$ detected by $h_0^3h_4$ supports a hidden $\\rho$-extension to $\\rho^4h_1e_0$ and a hidden $\\eta$-extension to $\\rho^3h_1^2e_0$, in both the $C_2$-equivariant (Guillou–Isaksen) and the $\\mathbb{R}$-motivic (Belmont–Isaksen) Adams spectral sequence; Belmont–Guillou–Isaksen's isomorphism ($2w-s<5$) identifies the two groups after completion. Since $2=\\mathsf{h}-\\rho\\eta$, the tables give $2\\rho_{15}\\neq0$: $\\mathsf{h}\\rho_{15}$ is detected by $h_0^4h_4$ in filtration 5 and $\\rho\\eta\\rho_{15}$ by $\\rho^4h_1^2e_0$ in filtration 6. What they do not give is the group; neither paper states $\\pi_{15,8}$ (Belmont–Isaksen list $\\rho_{15}$ as a multiplicative generator, Table 9, and refer to external charts for the rest). Mahowald's table of the stable homotopy of stunted projective spaces has $\\mathbb{Z}/32\\oplus\\mathbb{Z}/16\\oplus(\\mathbb{Z}/2)^2$ for the kernel of the fixed point map, of order $2^{11}$. A computation of the atlas with Guillou–Isaksen's charts gives the same order, but $\\mathbb{Z}/64\\oplus\\mathbb{Z}/8\\oplus(\\mathbb{Z}/2)^2$, and for the whole group $\\mathbb{Z}/64\\oplus(\\mathbb{Z}/8)^2\\oplus(\\mathbb{Z}/2)^2$. The question: what is the 2-completed group $\\pi^{C_2}_{15,8}\\cong\\pi^{\\mathbb{R}}_{15,8}$, and does $\\rho_{15}$ have order $32$ or $64$?"
     sources:
       - ref: GuillouIsaksen2024
-        locator: 'Table 12.1, row (15,4,7); Table 13.2, row (15,4,7); Remarks 12.7, 13.2 (v1, pp. 55–58, 60)'
-        says: 'h₀³h₄ → ρ⁴h₁e₀ (hidden ρ) and → ρ³h₁²e₀ (hidden η); these coweight-7 extensions are R-motivic, studied in [BI]'
+        locator: Table 12.1, row (15,4,7); Table 13.2, row (15,4,7); Remarks 12.7, 13.2 (v1, pp. 55–58, 60)
+        says: h₀³h₄ → ρ⁴h₁e₀ (hidden ρ) and → ρ³h₁²e₀ (hidden η); these coweight-7 extensions are R-motivic, studied in [BI]
       - ref: BelmontIsaksen2022
-        locator: 'Table 9 (v1, p. 31); Tables 14, 16, row (15,4,8) (p. 35)'
-        says: 'ρ₁₅ in (15,8) detected by h₀³h₄ is a multiplicative generator; the same hidden ρ- and η-extensions'
+        locator: Table 9 (v1, p. 31); Tables 14, 16, row (15,4,8) (p. 35)
+        says: ρ₁₅ in (15,8) detected by h₀³h₄ is a multiplicative generator; the same hidden ρ- and η-extensions
       - ref: BelmontIsaksen2022
-        locator: '§1, p. 1'
-        says: 'large-scale R-motivic Adams charts are in a separate reference, an essential companion'
+        locator: §1, p. 1
+        says: large-scale R-motivic Adams charts are in a separate reference, an essential companion
+      - ref: Mahowald1967Metastable
+        locator: Table 4.1, column $n\equiv8$ (16), row $k=15$ (p. 7); p. 51
+        says: $\mathbb{Z}/16\oplus(\mathbb{Z}/2)^2\oplus\mathbb{Z}/32$; not all group extensions are settled
     about:
       - atlas: c2_stable
-        source: {s: 15, w: 8}
+        source:
+          s: 15
+          w: 8
     resolution:
       state: open
-      text: Not settled by the sources read; neither paper states the group or the value of $2\rho_{15}$.
-    atlas_choice: >-
-      The atlas enters no group at $(15,8)$ in the $C_2$-stable atlas or over $\mathbb{R}$; the cell shows only the rational
-      vanishing. The charts are not read further (decision of 2026-12-08).
+      text: "Not settled: Mahowald's table and the atlas's own computation agree on the order and differ in the group. Neither paper on the Adams spectral sequence states the group."
+    atlas_choice: The atlas enters no group at $(15,8)$ in the $C_2$-stable atlas or over $\mathbb{R}$; the cell shows only the rational vanishing. The charts are not read further (decision of 2026-12-08).
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-08'
-      note: >-
-        Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in
-        arXiv 2001.03606v1 (rendered page 35 at 130 dpi, Table 9 and §1 through the text layer), on 2026-12-08. The
-        identification of the two groups is the map rule `bgi_iso`; the readings are the atlas's.
+      date: '2026-12-15'
+      note: Guillou–Isaksen's tables read on the rendered pages of arXiv 2404.14627v1, Belmont–Isaksen's Tables 9, 14–16 and §1 in arXiv 2001.03606v1 (rendered page 35 at 130 dpi, Table 9 and §1 through the text layer), on 2026-12-08. The identification of the two groups is the map rule `bgi_iso`. On 2026-12-15 Mahowald's Table 4.1 read on the page image of p. 7; the computation of the atlas was drafted by Claude and not checked by a second reader.
     added: '2026-12-08'
   - id: iriye_1982_theorem_1_9_x
     kind: misprint
@@ -21347,38 +21480,45 @@ errata:
   - id: dugger_isaksen_2017_split_citation
     kind: citation
     title: Dugger–Isaksen, §1.2, the splitting of the fixed point map for $s\geq2w$ attributed to Bredon
-    statement: >-
-      Dugger and Isaksen write that $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is known to be split for $s\geq2w$, citing
-      Bredon's 1968 report, p. 284. That page shows that every class of $\pi_{s-w}$ is the fixed point map of an
-      equivariant $g\wedge g$ when $s\geq2w$; the construction is not additive, and Bredon concludes only that $\phi$ is
-      onto there, (12) on p. 291. He states a splitting for $w\leq0$ only, (11). Araki and Iriye prove the splitting for
-      $s>2w$ (Proposition 4.8). For $s=2w$ with $w\geq1$ no source read states one.
+    statement: Dugger and Isaksen write that $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is known to be split for $s\geq2w$, citing Bredon's 1968 report, p. 284. That page shows that every class of $\pi_{s-w}$ is the fixed point map of an equivariant $g\wedge g$ when $s\geq2w$; the construction is not additive, and Bredon concludes only that $\phi$ is onto there, (12) on p. 291. He states a splitting for $w\leq0$ only, (11). Araki and Iriye prove the splitting for $s>2w$ (Proposition 4.8). For $s=2w$ Araki and Iriye's computations show it for $w=1,2,3$; for $w\geq4$ no source read states one.
     sources:
-      - {ref: DuggerIsaksen2017, locator: '§1.2 (v1, p. 2)', says: '$\phi$ "is known to be split for $s\geq2w$", citing Bredon, p. 284'}
-      - {ref: Bredon1968, locator: 'p. 284, the paragraph before Theorem C', says: 'every element of $\pi_j$ is $\{f^G\}$ for $d\leq2j$, via $g\wedge g$'}
-      - {ref: Bredon1968, locator: '(11) and (12) (p. 291)', says: '$\phi$ onto and split for $k\leq0$; onto for $n\geq2k$ or $k\leq0$'}
-      - {ref: ArakiIriye1982, locator: 'Proposition 4.8 (p. 18)', says: '$\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$, that is $s>2w$ or $w<0$'}
+      - ref: DuggerIsaksen2017
+        locator: §1.2 (v1, p. 2)
+        says: $\phi$ "is known to be split for $s\geq2w$", citing Bredon, p. 284
+      - ref: Bredon1968
+        locator: p. 284, the paragraph before Theorem C
+        says: every element of $\pi_j$ is $\{f^G\}$ for $d\leq2j$, via $g\wedge g$
+      - ref: Bredon1968
+        locator: (11) and (12) (p. 291)
+        says: $\phi$ onto and split for $k\leq0$; onto for $n\geq2k$ or $k\leq0$
+      - ref: ArakiIriye1982
+        locator: Proposition 4.8 (p. 18)
+        says: $\pi^S_{p,q}\cong\lambda^S_{p,q}\oplus\pi^S_q$ for $p<q$ or $q<-1$, that is $s>2w$ or $w<0$
+      - ref: ArakiIriye1982
+        locator: pp. 27, 32 and 38 (the groups $\pi^S_{1,1}$, $\pi^S_{2,2}$, $\pi^S_{3,3}$)
+        says: $\pi^S_{1,1}=\lambda^S_{1,1}\oplus\pi^S_1$, $Sq$ being additive there; $\pi^S_{2,2}=\mathbb{Z}/2\cdot Sq\,\eta^2$; $\pi^S_{3,3}\cong\mathbb{Z}/8\oplus\mathbb{Z}/24$, the second summand generated by $Sq\,\nu$
     about:
-      - {atlas: c2_stable, source: {s: 2, w: 1}}
-      - {atlas: c2_stable, source: {s: 4, w: 2}}
-      - {atlas: c2_stable, source: {s: 6, w: 3}}
+      - atlas: c2_stable
+        source:
+          s: 2
+          w: 1
+      - atlas: c2_stable
+        source:
+          s: 4
+          w: 2
+      - atlas: c2_stable
+        source:
+          s: 6
+          w: 3
     resolution:
       state: open
-      text: >-
-        What Bredon states is settled by reading him: onto for $s\geq2w$, split for $w\leq0$. Whether $\phi$ splits at
-        $s=2w$, $w\geq1$, is not settled by the sources read; Araki–Iriye's squaring $Sq$ is a set-theoretic section there,
-        additive only up to a correction term (Proposition 4.2).
-    atlas_choice: >-
-      The map rule `fixed_points_split` keeps the region $s\geq2w$ as Dugger–Isaksen state it; its verification note
-      says that the line $s=2w$, $w\geq1$, rests on their sentence alone.
+      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. At $s=2w$ the map splits for $w=1,2,3$: in Araki–Iriye's groups $Sq$ of a generator has the order of the generator. For $w\\geq4$ it is not settled by the sources read; there $Sq$ is a set-theoretic section, additive only up to a correction term (Proposition 4.2)."
+    atlas_choice: The map rule `fixed_points_split` keeps the region $s\geq2w$ as Dugger–Isaksen state it; its verification note says that the line $s=2w$ rests on Araki–Iriye for $w=1,2,3$ and on their sentence alone for $w\geq4$.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-06'
-      note: >-
-        Dugger–Isaksen arXiv 1603.09305v1, p. 2, and Bredon 1968, pp. 284 and 291, read on page images on 2026-12-06;
-        Araki–Iriye's Propositions 4.2 and 4.8 read on 2026-12-05. That no read source covers $s=2w$, $w\geq1$, is the
-        atlas's reading.
+      date: '2026-12-15'
+      note: Dugger–Isaksen arXiv 1603.09305v1, p. 2, and Bredon 1968, pp. 284 and 291, read on page images on 2026-12-06; Araki–Iriye's Propositions 4.2 and 4.8 on 2026-12-05 and pp. 27, 32, 38 on page images on 2026-12-15. That $\phi\circ Sq=\mathrm{id}$ and the orders printed give the splitting at $w=2,3$ is the atlas's step.
     added: '2026-12-06'
   - id: mahowald_tangora_1967_table_1_1_2
     kind: error
@@ -21812,73 +21952,74 @@ errata:
         Recorded as `unclear` ("Didn't understand") from 2026-12-07; a misprint since 2026-12-10.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_range
-    kind: unclear
-    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(1): the first stem of $S^{3+d,d}$ and of $S^{2d-1,d}$, "for any $d\geq0$"?'
-    statement: >-
-      Theorem 7.2.2(1) of Asok–Bachmann–Hopkins (over a perfect field) gives isomorphisms
-      $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$ "for any $d\geq0$". For $d\geq4$ the target is the $(d-4)$-fold
-      simplicial suspension of the source and the isomorphism is suspension in the range of the EHP sequence the proof
-      cites; there it is clear. For $d\leq3$ the target sphere is smaller than the source and the printed statement cannot
-      hold as written: $S^{-1,0}$ is not a sphere; at $d=1$ the target $S^{1,1}=\mathbb{G}_m$ has no first stem, so every
-      first-stem sheaf of $S^{4,1}$ would vanish; at $d=3$, $r=5$ it would identify $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$
-      (Asok–Fasel–Williams) with $\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (Asok–Fasel), which
-      differ over $\mathbb{R}$; and part (2) of the same theorem gives a different answer at $d=3$. Possible readings: (a) a
-      misprint for $d\geq4$; (b) a slip in the target sphere, the statement meaning stability of the first stem under
-      simplicial suspension for every $d$; (c) the statement as printed, with the $d=3$ values of the atlas wrong, which
-      three agreeing sources make unlikely. The question for an expert: what is the range of 7.2.2(1), and is the target
-      sphere as printed?
+    kind: error
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(1): the first stem of $S^{3+d,d}$ and of $S^{2d-1,d}$ holds for $d\geq4$, not "for any $d\geq0$"'
+    statement: 'Theorem 7.2.2(1) of Asok–Bachmann–Hopkins (over a perfect field) gives isomorphisms $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$ "for any $d\geq0$". For $d\geq4$ the target is the $(d-4)$-fold simplicial suspension of the source and the isomorphism is suspension in the range of the EHP sequence the proof cites; there it is clear. For $d\leq3$ the target sphere is smaller than the source and the printed statement cannot hold as written: $S^{-1,0}$ is not a sphere; at $d=1$ the target $S^{1,1}=\mathbb{G}_m$ has no first stem, so every first-stem sheaf of $S^{4,1}$ would vanish; at $d=3$, $r=5$ it would identify $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ (Asok–Fasel–Williams) with $\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (Asok–Fasel), which differ over $\mathbb{R}$; and part (2) of the same theorem gives a different answer at $d=3$. At $d=3$, $r=6$ the two groups are $\pi_{10,6}(S^{6,3})=0$ and $\pi_{9,6}(S^{5,3})\cong\mathbf{W}$.'
     sources:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(1) (v3, p. 70) and its proof (p. 71)
-        says: 'isomorphisms $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$, "For any $d\geq0$", by the simplicial EHP sequence'
+        says: isomorphisms $\pi_{4+r,r}(S^{3+d,d})\to\pi_{d+r,r}(S^{2d-1,d})$, "For any $d\geq0$", by the simplicial EHP sequence
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(2) (v3, p. 70)
-        says: 'at the same spheres an exact sequence with a cokernel term, not an isomorphism, for $d=3$'
+        says: at the same spheres an exact sequence with a cokernel term, not an isomorphism, for $d=3$
       - ref: AsokFasel2015JAMS
         locator: Proposition 5.2.1
-        says: '$\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (as entered in `pi_8_5_of_s_5_3`)'
+        says: $\pi_{8,5}(S^{5,3})\cong\mathbb{Z}/24\times_{\mathbb{Z}/2}\mathbf{W}$ (as entered in `pi_8_5_of_s_5_3`)
       - ref: AsokFaselWilliams2020
         locator: Theorem 3.3.10(1)
-        says: '$\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ (as entered in `afw_pi_9_5_of_s_6_3`)'
+        says: $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ (as entered in `afw_pi_9_5_of_s_6_3`)
+      - ref: AsokFaselWilliams2020
+        locator: Proposition 3.3.3 (v2, p. 19)
+        says: $\pi_{10,6}(S^{6,3})=0$ in characteristic $\neq2$
+      - ref: AsokFasel2015JAMS
+        locator: Theorem 4.4.1 and Lemma 5.1.1
+        says: $0\to\mathbf{F}_5\to\pi_3(\mathbb{A}^3\smallsetminus0)\to\mathbf{GW}^3_4\to0$, with $\mathbf{F}_5$ known after four contractions
+      - ref: AsokWickelgrenWilliams2017
+        locator: Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)
+        says: the simplicial EHP sequence; $J(\mathcal{X}^{\wedge2})$ is $(2n-1)$-connected for $\mathcal{X}$ simplicially $(n-1)$-connected
     about:
       - atlas: motivic_unstable
-        target: {p: 6, q: 3}
-        source: {a: 9, b: 5}
+        target:
+          p: 6
+          q: 3
+        source:
+          a: 9
+          b: 5
       - atlas: motivic_unstable
-        target: {p: 5, q: 3}
-        source: {a: 8, b: 5}
+        target:
+          p: 5
+          q: 3
+        source:
+          a: 8
+          b: 5
+      - atlas: motivic_unstable
+        target:
+          p: 6
+          q: 3
+        source:
+          a: 10
+          b: 6
     resolution:
-      state: open
-      text: >-
-        Not settled by the sources read. Reading (a) agrees with everything else the atlas has; it is the atlas's guess,
-        not a statement of the authors.
-    atlas_choice: >-
-      The atlas enters nothing from 7.2.2(1) for $d\leq3$ and keeps the Asok–Fasel and Asok–Fasel–Williams values at
-      $d=3$. For $d\geq4$ in characteristic $0$ the first stems are entered from the EHP step (`abh_first_stem_suspended`).
+      state: resolved
+      text: By the EHP sequence the first stem of $S^{i+d,d}$ is stable under simplicial suspension from $i=3$ on, for every $d$. The printed target is the sphere with $i=d-1$, so 7.2.2(1) holds for $d\geq4$, and for $d\leq3$ it fails as shown. Whether the authors meant the restriction $d\geq4$ or another target sphere does not matter for the groups.
+      by:
+        - ref: AsokWickelgrenWilliams2017
+          locator: Theorem 3.2.1 and Remark 3.2.3 (v2, pp. 23–24)
+        - ref: AsokFaselWilliams2020
+          locator: Proposition 3.3.3 (v2, p. 19)
+        - ref: AsokFasel2015JAMS
+          locator: Theorem 4.4.1 and Lemma 5.1.1
+    atlas_choice: The atlas enters nothing from 7.2.2(1) for $d\leq3$ and keeps the Asok–Fasel and Asok–Fasel–Williams values at $d=3$. For $d\geq4$ in characteristic $0$ the first stems are entered from the EHP step (`abh_first_stem_suspended`).
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Theorem 7.2.2 and its proof read on the rendered pages 70–71 of arXiv 2306.04631v3 by the verifier on
-        2026-12-07; the values at $d=3$ are those of the atlas entries named, read earlier. That the printed statement
-        fails for $d\leq3$, and the readings (a)–(c), are the atlas's.
+      date: '2026-12-15'
+      note: Theorem 7.2.2 and its proof read on the rendered pages 70–71 of arXiv 2306.04631v3 (2026-12-07); Asok–Wickelgren–Williams pp. 23–24 and Asok–Fasel–Williams p. 19 on page images, Asok–Fasel's Lemma 5.1.1 in the text layer (2026-12-15). The step from $i\geq3$ to $d\geq4$, and $\pi_{9,6}(S^{5,3})\cong\mathbf{W}$ as the sixfold contraction of Asok–Fasel's sequence ($(\mathbf{K}^M_5/24)_{-6}=0$, $(\mathbf{GW}^3_4)_{-6}=0$, $(\mathbf{I}^5)_{-6}=\mathbf{W}$), are the atlas's. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: toda_1956_appendix_ii
-    kind: unclear
-    title: 'Toda 1956, Appendix ii): the $p$-components of $\pi_{2m+1+k}(S^{2m+1})$ in stems $pq-2$ and $pq-1$, $q=2(p-1)$'
-    statement: >-
-      The Appendix of Toda's paper on the double suspension lists the $p$-components ($p$ odd) of $\pi_{2m+1+k}(S^{2m+1})$
-      for small stems, computed from Cartan's stable results. Its parts i), iii) and iv) agree with every cell of the atlas
-      checked (Toda's 1962 tables at $p=3$, Toda 1966 at $p=5$). Part ii), the stems $k=pq-2$ and $k=pq-1$, prints
-      "$Z_{pm}$" for small $m$ and "$Z_{pp-1}$", "$Z_{pp}$" for large $m$, all on one baseline. Neither reading fits the
-      later tables. (A) Powers, $\mathbb{Z}/p^m$, $\mathbb{Z}/p^{p-1}$, $\mathbb{Z}/p^p$: this makes the two ranges of each
-      line agree where they overlap and fits $m\leq2$, but gives $\mathbb{Z}/9$ and $\mathbb{Z}/27$ for the 3-parts of
-      $\pi_{17}(S^7)$ and $\pi_{18}(S^7)$, where the atlas has $\mathbb{Z}/3$ and $\mathbb{Z}/9$, and stable orders
-      $p^{p-1}$ and $p^p$, against $\beta_1$ (order $p$) and the image of $J$ (order $p^2$). (B) Products, of which only
-      the $p$-part counts: right stably ($\mathbb{Z}/p$, $\mathbb{Z}/p^2$), but $\mathbb{Z}/p$ where the atlas has
-      $\mathbb{Z}/p^2$ for $2\leq m\leq p-1$, e.g. the 3-parts of $\pi_{15}(S^5)$ and $\pi_{16}(S^5)$. The question for an
-      expert: what did Toda intend in part ii), and was it corrected later, for instance in his p-primary papers of 1958?
+    kind: error
+    title: 'Toda 1956, Appendix ii): the $p$-components of $\pi_{2m+1+k}(S^{2m+1})$ in stems $pq-2$ and $pq-1$, $q=2(p-1)$, are wrong'
+    statement: "The Appendix of Toda's paper on the double suspension lists the $p$-components ($p$ odd) of $\\pi_{2m+1+k}(S^{2m+1})$ for small stems, computed from Cartan's stable results. Its parts i), iii) and iv) agree with every cell of the atlas checked (Toda's 1962 tables at $p=3$, Toda 1966 at $p=5$). Part ii), the stems $k=pq-2$ and $k=pq-1$, prints \"$Z_{pm}$\" for small $m$ and \"$Z_{pp-1}$\", \"$Z_{pp}$\" for large $m$, all on one baseline. Neither reading fits the later tables. (A) Powers, $\\mathbb{Z}/p^m$, $\\mathbb{Z}/p^{p-1}$, $\\mathbb{Z}/p^p$: this makes the two ranges of each line agree where they overlap and fits $m\\leq2$, but gives $\\mathbb{Z}/9$ and $\\mathbb{Z}/27$ for the 3-parts of $\\pi_{17}(S^7)$ and $\\pi_{18}(S^7)$, where the atlas has $\\mathbb{Z}/3$ and $\\mathbb{Z}/9$, and stable orders $p^{p-1}$ and $p^p$, against $\\beta_1$ (order $p$) and the image of $J$ (order $p^2$). (B) Products, of which only the $p$-part counts: right stably ($\\mathbb{Z}/p$, $\\mathbb{Z}/p^2$), but $\\mathbb{Z}/p$ where the atlas has $\\mathbb{Z}/p^2$ for $2\\leq m\\leq p-1$, e.g. the 3-parts of $\\pi_{15}(S^5)$ and $\\pi_{16}(S^5)$."
     sources:
       - ref: Toda1956
         locator: Appendix, part ii) (p. 144)
@@ -21889,55 +22030,61 @@ errata:
       - ref: Toda1966
         locator: Theorem 11.1 (pp. 236–240)
         says: '5-parts in stem 38: $\mathbb{Z}/5$ on $S^3$, $\mathbb{Z}/25$ on $S^5$ to $S^9$, $\mathbb{Z}/5$ from $S^{11}$ on; in stem 39: $\mathbb{Z}/5$ on $S^3$, $\mathbb{Z}/25$ from $S^5$ on (as entered in `toda_1966_5_primary_stems_20_42`)'
+      - ref: Toda1958III
+        locator: p. 191, (A)–(C) and the example after them
+        says: stably $\mathbb{Z}_p$ in stem $2p(p-1)-2$ and $\mathbb{Z}_{p^2}$ in stem $2p(p-1)-1$
     about:
       - atlas: classical_unstable
-        target: {n: 5}
-        source: {i: 15}
+        target:
+          n: 5
+        source:
+          i: 15
       - atlas: classical_unstable
-        target: {n: 5}
-        source: {i: 16}
+        target:
+          n: 5
+        source:
+          i: 16
       - atlas: classical_unstable
-        target: {n: 7}
-        source: {i: 17}
+        target:
+          n: 7
+        source:
+          i: 17
       - atlas: classical_unstable
-        target: {n: 7}
-        source: {i: 18}
+        target:
+          n: 7
+        source:
+          i: 18
       - atlas: classical_unstable
-        target: {n: 7}
-        source: {i: 45}
+        target:
+          n: 7
+        source:
+          i: 45
       - atlas: classical_unstable
-        target: {n: 7}
-        source: {i: 46}
+        target:
+          n: 7
+        source:
+          i: 46
     resolution:
-      state: open
-      text: >-
-        Not settled by the sources read. Either part ii) is wrong, which is plausible for values derived from unpublished
-        stable computations, or its typesetting hides a third reading.
-    atlas_choice: >-
-      The atlas enters nothing from the 1956 Appendix and keeps the values of Toda's 1962 tables ($p=3$) and of Toda 1966
-      ($p=5$).
+      state: resolved
+      text: "Part ii) is wrong under either reading: the powers contradict Toda's own stable groups of 1958, the products his unstable tables of 1962 and 1966 for $2\\leq m\\leq p-1$. He remarks in 1958 that these two stems were a difficulty of the method."
+      by:
+        - ref: Toda1958III
+          locator: p. 191
+        - ref: Toda1962
+          locator: Ch. XIV, Tables I and II (pp. 186–187)
+        - ref: Toda1966
+          locator: Theorem 11.1 (pp. 236–240)
+    atlas_choice: The atlas enters nothing from the 1956 Appendix and keeps the values of Toda's 1962 tables ($p=3$) and of Toda 1966 ($p=5$).
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        The Appendix read on the page images of pp. 144–145 of the journal scan (400 dpi crop of part ii)) by the verifier
-        on 2026-12-07; the later values are those of the atlas entries named, read earlier. The two readings and the
-        comparison with them are the atlas's.
+      date: '2026-12-15'
+      note: The Appendix read on the page images of pp. 144–145 of the journal scan (400 dpi crop of part ii)) by the verifier on 2026-12-07; the later values are those of the atlas entries named, read earlier. The two readings and the comparison with them are the atlas's. Toda 1958 III, p. 191, read on the page image on 2026-12-15. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: ormsby_padic_copy_of_hz
     kind: unclear
-    title: 'Ormsby, $p$-adic fields: is $\pi_\star H\mathbb{Z}_2$ "a copy" inside the $2$-complete stems, or a quotient of them?'
-    statement: >-
-      Over a $p$-adic field, $p>2$, Ormsby shows that $\Gamma=\pi_\star H\mathbb{Z}_2$, in filtration $0$ of the motivic
-      Adams–Novikov spectral sequence, survives to $E_\infty$, and says it "represents a copy" of itself in
-      $\pi_\star\mathbb{1}^\wedge_2$; the thesis adds that this gives infinitely many nonzero components not seen before in
-      the stable stems. The proof shows only that these classes are permanent and not hit. Filtration $0$ of $E_\infty$ is
-      a quotient of $\pi_\star$ (the image of the Hurewicz map), so what the proof gives is (a) a quotient: $\pi_{-1,-i}$
-      and $\pi_{-2,-i-1}$ map onto $\mathbb{Z}/w_i$. The wording suggests (b) a subgroup, or the whole group if the higher
-      filtrations vanish in those degrees; the proof says nothing about higher filtrations there, or about a splitting by
-      the unit map $\mathbb{1}\to H\mathbb{Z}_2$. Both readings make these stems nonzero and dependent on the residue
-      field. The question for an expert: is $\mathbb{Z}/w_i$ a quotient only, a subgroup, or the group itself?
+    title: 'Ormsby, $p$-adic fields: $\pi_\star H\mathbb{Z}_2$ is all of the $2$-complete stem for $s=-2$ and a quotient of it by $\mathbb{Z}/2$ for $s=-1$'
+    statement: Over a $p$-adic field, $p>2$, Ormsby shows that $\Gamma=\pi_\star H\mathbb{Z}_2$, in filtration $0$ of the motivic Adams–Novikov spectral sequence, survives to $E_\infty$, and says it "represents a copy" of itself in $\pi_\star\mathbb{1}^\wedge_2$; the thesis adds that this gives infinitely many nonzero components not seen before in the stable stems. The proof shows only that these classes are permanent and not hit. Filtration $0$ of $E_\infty$ is only a quotient of $\pi_\star$, so this alone gives maps of $\pi_{-1,-i}$ and $\pi_{-2,-i-1}$ onto $\mathbb{Z}/w_i$ ($i\geq2$), not a copy inside. Theorem 5.12 of the same paper decides what the higher filtrations contribute. Its $E_2$-term is the classical one tensored with $\Gamma$, plus a Tor term, and $\Gamma$ lives in $s=0,-1,-2$. In total stem $s=-2$ only $\Gamma$ itself occurs, so $\pi_{-2,-i-1}(\mathbb{1}^\wedge_2)\cong\mathbb{Z}/w_i$. In total stem $s=-1$ there is one more group, $\alpha_1\cdot\Gamma_{-2}=\mathbb{Z}/2$ in filtration $1$, which no differential can reach, so $0\to\mathbb{Z}/2\to\pi_{-1,-i}(\mathbb{1}^\wedge_2)\to\mathbb{Z}/w_i\to0$.
     sources:
       - ref: Ormsby2011Padic
         locator: Theorem 5.13 and its proof (v2, p. 18)
@@ -21945,147 +22092,166 @@ errata:
       - ref: Ormsby2010Thesis
         locator: Theorem 4.12 and its proof (p. 51), Theorem 4.11 (p. 50), Remark 4.18 (p. 52)
         says: 'the same statement and proof; p. 50: a graded algebra with infinitely many nonzero components "previously undiscovered in the stable stems"'
+      - ref: Ormsby2011Padic
+        locator: Theorems 5.12 and 5.8 (v2, pp. 16–17)
+        says: the $E_2$-term ${}^{\mathrm{top}}E_2^s\otimes\Gamma\oplus\mathrm{Tor}_1({}^{\mathrm{top}}E_2^{s+1},\Gamma)$; $\Gamma$ has $\mathbb{Z}/w_i$ in $(i-1)(1-\alpha)-\epsilon\alpha$, $\epsilon=1,2$
     about:
       - atlas: motivic_stable
-        source: {s: -1, w: -2}
+        source:
+          s: -1
+          w: -2
       - atlas: motivic_stable
-        source: {s: -1, w: -3}
+        source:
+          s: -1
+          w: -3
       - atlas: motivic_stable
-        source: {s: -2, w: -3}
+        source:
+          s: -2
+          w: -3
       - atlas: motivic_stable
-        source: {s: -2, w: -4}
+        source:
+          s: -2
+          w: -4
     resolution:
-      state: open
-      text: >-
-        Not settled by the sources read. Reading (a) is what the proof supports; (b) is what the words suggest.
-    atlas_choice: >-
-      The atlas keeps reading (a): the family `ormsby_padic_hz_quotient` gives `surjects_onto` $\mathbb{Z}/w_i$ with the
-      groups open. Under (b) the bound would become `contains`, or the value $\mathbb{Z}/w_i$.
+      state: resolved
+      text: The word "copy" is right for $s=-2$, where $\mathbb{Z}/w_i$ is the whole group; for $s=-1$ it is the quotient by a $\mathbb{Z}/2$. Whether that extension splits is not read off the spectral sequence and stays open.
+      by:
+        - ref: Ormsby2011Padic
+          locator: Theorems 5.8, 5.12 and 5.13 (v2, pp. 16–18)
+    atlas_choice: The value $\mathbb{Z}/w_i$ for $s=-2$ is the family `ormsby_padic_stem_minus_two`; `ormsby_padic_hz_quotient` keeps the groups for $s=-1$ open, with the extension as their bound.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Theorem 5.13 and its proof read on the rendered page 18 of arXiv 1002.5007v2 (2026-12-06), and Theorems 4.11, 4.12
-        and Remark 4.18 of the thesis on the page images of pp. 50–52 of a local copy by the verifier on 2026-12-07. That
-        the proof gives a quotient, and the readings (a) and (b), are the atlas's.
+      date: '2026-12-15'
+      note: Theorem 5.13 and its proof read on the rendered page 18 of arXiv 1002.5007v2 (2026-12-06), and Theorems 4.11, 4.12 and Remark 4.18 of the thesis on the page images of pp. 50–52 of a local copy by the verifier on 2026-12-07. That the proof gives a quotient, and the readings (a) and (b), are the atlas's. Theorems 5.8 and 5.12 read on the page images of 2026-12-06; the count of the total stems $-1$ and $-2$ is the atlas's (2026-12-15). Entered as open on 2026-12-07.
     added: '2026-12-07'
   - id: toda_2003_cell_9_45
-    kind: unclear
-    title: 'Toda 2003: the 3-primary component of $\pi_{54}(S^9)$, $\mathbb{Z}/9$ (table 5.6) or $\mathbb{Z}/9\oplus\mathbb{Z}/3$ (Theorem 5.3)?'
-    statement: >-
-      Toda's 2003 report gives the 3-primary components of $\pi_{n+k}(S^n)$ twice: as a table (5.6) and as theorems that
-      split each group into simple, short-range and remaining parts. At $(n,k)=(9,45)$ they differ. The table shows one
-      $\mathbb{Z}/9$. Theorem 5.3(1) lists a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at
-      $(9,44)$, which the table does show; parts (2) and (3) put a $\mathbb{Z}/9$ there as well, so the theorem gives
-      $\mathbb{Z}/9\oplus\mathbb{Z}/3$. Readings: (a) the table leaves out $AB_2$, which the analogous pairs at $(9,54)/(9,55)$
-      and $(9,64)/(9,65)$, both shown in the tables, support; (b) the theorem's entry at $(9,45)$ is a slip. No other source
-      for this cell is at hand. The question for an expert: is the 3-component of $\pi_{54}(S^9)$ $\mathbb{Z}/9$ or
-      $\mathbb{Z}/9\oplus\mathbb{Z}/3$?
+    kind: misprint
+    title: 'Toda 2003, table 5.6: the 3-primary component of $\pi_{54}(S^9)$ is $\mathbb{Z}/9\oplus\mathbb{Z}/3$; the table leaves out a $\mathbb{Z}/3$'
+    statement: "Toda's 2003 report gives the 3-primary components of $\\pi_{n+k}(S^n)$ twice: as a table (5.6) and as theorems that split each group into simple, short-range and remaining parts. At $(n,k)=(9,45)$ they differ. The table shows one $\\mathbb{Z}/9$. Theorem 5.3(1) lists a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at $(9,44)$, which the table does show; parts (2) and (3) put a $\\mathbb{Z}/9$ there as well, so the theorem gives $\\mathbb{Z}/9\\oplus\\mathbb{Z}/3$. The theorem is right: by Proposition 5.1 with $m=4$ the element $P(B_2)$, in stem $4m+29=45$ on $S^{2m+1}=S^9$, has $HP(B_2)=AB_2\\neq0$."
     sources:
       - ref: Toda2003
         locator: table 5.6, row $k=45$ (p. 61)
-        says: 'one $\mathbb{Z}/9$ (a circle) at $n=9$'
+        says: one $\mathbb{Z}/9$ (a circle) at $n=9$
       - ref: Toda2003
         locator: Theorem 5.3(1)–(3) (p. 53)
-        says: 'a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at $(9,44)$; a $\mathbb{Z}/9$ at $n=9$ in parts (2) and (3)'
+        says: a removable simple unstable element $AB_2$ at $(9,45)$, paired with $ab_2$ at $(9,44)$; a $\mathbb{Z}/9$ at $n=9$ in parts (2) and (3)
+      - ref: Toda2003
+        locator: Proposition 5.1 (p. 45)
+        says: $d_1(B_2)=HP(B_2)=AB_2$ for $m\equiv1,2$ mod $3$
     about:
       - atlas: classical_unstable
-        target: {n: 9}
-        source: {i: 54}
+        target:
+          n: 9
+        source:
+          i: 54
     resolution:
-      state: open
-      text: Not settled by the sources read.
-    atlas_choice: >-
-      The atlas leaves the cell out of the table `toda_2003_3_primary_stems_43_55`.
+      state: resolved
+      text: "The table leaves out the summand: $AB_2$ is non-zero by Proposition 5.1, and with the printed $\\mathbb{Z}/9$ alone the orders in Toda's exact sequence do not fit."
+      by:
+        - ref: Toda2003
+          locator: Theorem 5.3(1)–(3) (p. 53)
+        - ref: Toda2003
+          locator: Proposition 5.1 (p. 45)
+    atlas_choice: The cell has $\mathbb{Z}/9\oplus\mathbb{Z}/3$ in `toda_2003_3_primary_stems_43_55`.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Table 5.6 (p. 61) and Theorem 5.3 (p. 53) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The
-        readings are the atlas's.
+      date: '2026-12-15'
+      note: Table 5.6 (p. 61) and Theorem 5.3 (p. 53) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 53 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: toda_2003_cells_7_9_64
-    kind: unclear
-    title: 'Toda 2003: in stem 64, a $\mathbb{Z}/3$ on $S^7$ (table 6.5) or on $S^9$ (Theorem 6.2)?'
-    statement: >-
-      In stem $k=64$ table 6.5 of Toda's 2003 report has a dot ($\mathbb{Z}/3$) at $n=7$ and none at $n=9$. Theorem 6.2(1)
-      lists the simple element $ab^2b_2$ at $(9,64)$, whose partner $AB^2B_2$ at $(9,65)$ the table shows at $n=9$, and
-      nothing at $(7,64)$. Readings: (a) the table's dot is one column off, so the 3-components are $0$ on $S^7$ and
-      $\mathbb{Z}/3$ on $S^9$; (b) the theorem is misprinted and the table is right. Table 6.5 gives the groups modulo the
-      unstable alpha families, which vanish in stem $64$, so both are statements about the groups themselves. The question
-      for an expert: which sphere carries the $\mathbb{Z}/3$, $\pi_{71}(S^7)$ or $\pi_{73}(S^9)$?
+    kind: misprint
+    title: 'Toda 2003, table 6.5: the $\mathbb{Z}/3$ of stem 64 is on $S^9$, not on $S^7$'
+    statement: "In stem $k=64$ table 6.5 of Toda's 2003 report has a dot ($\\mathbb{Z}/3$) at $n=7$ and none at $n=9$. Theorem 6.2(1) lists the simple element $ab^2b_2$ at $(9,64)$, whose partner $AB^2B_2$ at $(9,65)$ the table shows at $n=9$, and nothing at $(7,64)$. The theorem is right: by Proposition 5.1 with $m=4$ the element $P(b^2b_2)$, in stem $4m+48=64$ on $S^{2m+1}=S^9$, has $HP(b^2b_2)=ab^2b_2\\neq0$. Table 6.5 gives the groups modulo the unstable alpha families, which vanish in stem $64$, so the 3-components themselves are $\\pi_{71}(S^7)_{(3)}=0$ and $\\pi_{73}(S^9)_{(3)}=\\mathbb{Z}/3$."
     sources:
       - ref: Toda2003
         locator: table 6.5, row $k=64$ (p. 73)
-        says: 'a dot at $n=7$, none at $n=9$'
+        says: a dot at $n=7$, none at $n=9$
       - ref: Toda2003
         locator: Theorem 6.2(1) (p. 67)
-        says: 'the simple element $ab^2b_2$ at $(9,64)$, partner of $AB^2B_2$ at $(9,65)$'
+        says: the simple element $ab^2b_2$ at $(9,64)$, partner of $AB^2B_2$ at $(9,65)$
+      - ref: Toda2003
+        locator: Proposition 5.1 (p. 45)
+        says: $d_1(b^2b_2)=ab^2b_2$ for $m\equiv0,1$ mod $3$
     about:
       - atlas: classical_unstable
-        target: {n: 7}
-        source: {i: 71}
+        target:
+          n: 7
+        source:
+          i: 71
       - atlas: classical_unstable
-        target: {n: 9}
-        source: {i: 73}
+        target:
+          n: 9
+        source:
+          i: 73
     resolution:
-      state: open
-      text: Not settled by the sources read.
-    atlas_choice: >-
-      The atlas leaves both cells out of the table `toda_2003_3_primary_stems_56_73`.
+      state: resolved
+      text: "The dot of the table is one column off: Proposition 5.1 puts the element on $S^9$, and the printed position breaks the exactness of Toda's sequence."
+      by:
+        - ref: Toda2003
+          locator: Theorem 6.2(1) (p. 67)
+        - ref: Toda2003
+          locator: Proposition 5.1 (p. 45)
+    atlas_choice: Both cells are in `toda_2003_3_primary_stems_56_73`, as in the theorem.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Table 6.5 (p. 73) and Theorem 6.2 (p. 67) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The
-        readings are the atlas's.
+      date: '2026-12-15'
+      note: Table 6.5 (p. 73) and Theorem 6.2 (p. 67) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. On 2026-12-15 Proposition 5.1 (p. 45) read on the page image and p. 67 again. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: toda_2003_stems_72_73_block
-    kind: unclear
-    title: 'Toda 2003: stems 72 and 73 on $S^{23}$ to $S^{31}$, a block of elements one column apart in table and theorems'
-    statement: >-
-      In stems $72$ and $73$ table 6.5 of Toda's 2003 report and Theorems 6.2(2) and 6.3(1)–(3) place one block of
-      short-range elements in different columns. Stem 72, 3-components, table against theorems: on $S^{23}$
-      $(\mathbb{Z}/3)^2$ against $\mathbb{Z}/3$, on $S^{25}$ $\mathbb{Z}/3$ against $(\mathbb{Z}/3)^2$, on $S^{31}$
-      $(\mathbb{Z}/3)^2$ against $\mathbb{Z}/3$; the table has one summand more in all. Stem 73: the table has a dot at
-      $n=23$ that none of the three parts of the theorem has. The rest of both rows agrees. The question for an expert:
-      which source has the block in the right columns?
+    kind: misprint
+    title: 'Toda 2003, Theorem 6.3: in stems 72 and 73 the table 6.5 has the elements in the right columns, the theorem does not'
+    statement: "In stems $72$ and $73$ table 6.5 of Toda's 2003 report and Theorems 6.2(2) and 6.3(1)–(3) place one block of short-range elements in different columns. Stem 72, 3-components, table against theorems: on $S^{23}$ $(\\mathbb{Z}/3)^2$ against $\\mathbb{Z}/3$, on $S^{25}$ $\\mathbb{Z}/3$ against $(\\mathbb{Z}/3)^2$, on $S^{31}$ $(\\mathbb{Z}/3)^2$ against $\\mathbb{Z}/3$; the table has one summand more in all. Stem 73: the table has a dot at $n=23$ that none of the three parts of the theorem has. The rest of both rows agrees. The table is right. The short-range block $B^2$, $ab$, $b$ moves by six spheres when the stem grows by $12$: it starts on $S^9$, $S^{15}$, $S^{21}$ in the stems $36$, $48$, $60$, hence on $S^{27}$ in stem $72$, not on $S^{25}$. The lower row of stem 72 ends with $P(b_2)$, which lies in stem $4m+28$ on $S^{2m+1}$: $m=11$ and $S^{23}$, not $S^{21}$. And $P(B_2)$, in stem $4m+29$, gives the summand on $S^{23}$ in stem $73$, with $HP(B_2)=AB_2\\neq0$."
     sources:
       - ref: Toda2003
         locator: table 6.5, rows $k=72$, $73$ (p. 73)
-        says: 'a short-range block at $n=27$, $29$, an extra dot at $31$, a lower row from $15$ to $23$; in row $73$ a lower dot at $23$'
+        says: a short-range block at $n=27$, $29$, an extra dot at $31$, a lower row from $15$ to $23$; in row $73$ a lower dot at $23$
       - ref: Toda2003
         locator: Theorems 6.2(2) and 6.3(1)–(3) (pp. 69–70)
-        says: 'the block at $n=25$, $27$, $29$, an extra row at $13$ and $15$ to $21$; nothing at $(23,73)$'
+        says: the block at $n=25$, $27$, $29$, an extra row at $13$ and $15$ to $21$; nothing at $(23,73)$
+      - ref: Toda2003
+        locator: Proposition 5.1 (p. 45)
+        says: $x\in Q^{2m+1}_{6m+3+k}$; $d_1(B_2)=AB_2$ for $m\equiv1,2$, $d_1(b_2)=0$ for $m\equiv2$ mod $3$
+      - ref: Toda2003
+        locator: Theorems 5.3(2), 5.4(2), 6.1(2) (pp. 53, 56, 63)
+        says: the block $B^2$, $ab$, $b$ at $n=9$ to $13$, $15$ to $19$, $21$ to $25$ for $k=36$, $48$, $60$
     about:
       - atlas: classical_unstable
-        target: {n: 23}
-        source: {i: 95}
+        target:
+          n: 23
+        source:
+          i: 95
       - atlas: classical_unstable
-        target: {n: 25}
-        source: {i: 97}
+        target:
+          n: 25
+        source:
+          i: 97
       - atlas: classical_unstable
-        target: {n: 31}
-        source: {i: 103}
+        target:
+          n: 31
+        source:
+          i: 103
       - atlas: classical_unstable
-        target: {n: 23}
-        source: {i: 96}
+        target:
+          n: 23
+        source:
+          i: 96
     resolution:
-      state: open
-      text: Not settled by the sources read.
-    atlas_choice: >-
-      The atlas leaves these four cells out of the table `toda_2003_3_primary_stems_56_73` and enters the rest of both rows,
-      where table and theorems agree.
+      state: resolved
+      text: Proposition 5.1 fixes the sphere on which each of these elements lies, and the parallel blocks in the stems 36, 48 and 60 show the same. With the columns of the theorem the orders in Toda's exact sequence do not fit, with those of the table they do.
+      by:
+        - ref: Toda2003
+          locator: Proposition 5.1 (p. 45)
+        - ref: Toda2003
+          locator: table 6.5, rows $k=72$, $73$ (p. 73)
+    atlas_choice: All four cells are in `toda_2003_3_primary_stems_56_73`, as in the table.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Table 6.5 (p. 73) and Theorems 6.2, 6.3 (pp. 67–70) read on 300 dpi renderings of the scan by the verifier on
-        2026-12-07. The per-cell comparison is the atlas's.
+      date: '2026-12-15'
+      note: Table 6.5 (p. 73) and Theorems 6.2, 6.3 (pp. 67–70) read on 300 dpi renderings of the scan by the verifier on 2026-12-07. The per-cell comparison is the atlas's. On 2026-12-15 pp. 45, 53, 56, 63, 69 and 70 read on the page images. The atlas also checked every group of the tables for exactness of orders along Toda's sequence (5.1.3), by a script. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: pontryagin_pi_5_s_3_zero
     kind: error
@@ -22314,52 +22480,48 @@ errata:
         $(\GWsh^j_i)_{-1}=\GWsh^{j-1}_{i-1}$), checked against their $\pi_{9,5}(S^{6,3})\cong\mathbb{Z}/24$ at $r=5$.
     added: '2026-12-07'
   - id: abh_2023_thm_7_2_2_part_2_even_d
-    kind: unclear
-    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(2) for $d$ even: $\KMW_{2d-r}/h^0$, or the differential $0$?'
-    statement: >-
-      Theorem 7.2.2(2) (perfect field, $d\geq1$) prints a short exact sequence
-      $0\to\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}\bigr)\to\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})\to0$.
-      For $d$ odd the exponent is $1$, and the proof agrees: the $d_1$-differential is multiplication by $h$. For $d$ even
-      the exponent is $0$; read literally, $\KMW/h^0=\KMW/1=0$ and the right map is an isomorphism. The proof says that
-      for $d$ even "the differential is 0", which leaves all of $\KMW_{2d-r}$, and the kernel is the cokernel of a map
-      into $\KMW_{2d-r}$. Possible readings: (a) the exponent is meant as "quotient by $h$ when $d$ is odd, nothing when
-      $d$ is even", so the term is $\KMW_{2d-r}$; (b) the statement as printed, an isomorphism for $d$ even. The question
-      for an expert: which is meant?
+    kind: misprint
+    title: 'Asok–Bachmann–Hopkins, Theorem 7.2.2(2) for $d$ even: the middle term is $\KMW_{2d-r}$, not $\KMW_{2d-r}/h^0$'
+    statement: 'Theorem 7.2.2(2) (perfect field, $d\geq1$) prints a short exact sequence $0\to\operatorname{coker}\bigl(\pi_{6+r,r}(S^{4+d,d})\to\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}\bigr)\to\pi_{3+r,r}(S^{2+d,d})\to\pi_{4+r,r}(S^{3+d,d})\to0$. For $d$ odd the exponent is $1$, and the proof agrees: the $d_1$-differential is multiplication by $h$. For $d$ even the exponent is $0$; read literally, $\KMW/h^0=\KMW/1=0$ and the right map is an isomorphism. The proof says that for $d$ even "the differential is 0", which leaves all of $\KMW_{2d-r}$, and the kernel is the cokernel of a map into $\KMW_{2d-r}$. So the exponent has to be read as "quotient by $h$ for $d$ odd, no quotient for $d$ even". As printed the theorem would also contradict topology: for $d$ even and $r=2d$ it would make the suspension $\pi_{3+2d,2d}(S^{2+d,d})\to\pi_{4+2d,2d}(S^{3+d,d})$ injective over $\mathbb{C}$, while the Whitehead square of the identity suspends to $0$ and realizes to an element of infinite order in $\pi_{3+2d}(S^{2+d})$.'
     sources:
       - ref: AsokBachmannHopkins2023
         locator: Theorem 7.2.2(2) (v3, p. 70)
-        says: 'the middle term $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, "for any $d\geq1$"'
+        says: the middle term $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$, "for any $d\geq1$"
       - ref: AsokBachmannHopkins2023
         locator: Proof of Theorem 7.2.2 (v3, p. 71)
-        says: 'for $d$ even "the differential is 0"; for $d$ odd it is multiplication by $h$'
+        says: for $d$ even "the differential is 0"; for $d$ odd it is multiplication by $h$
       - ref: AsokBachmannHopkins2023
         locator: Remark 7.2.3 (v3, p. 71)
-        says: 'in a range depending on $r$ the cokernel is $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$ itself, the source groups being zero'
+        says: in a range depending on $r$ the cokernel is $\KMW_{2d-r}/h^{(1+(-1)^{d+1})/2}$ itself, the source groups being zero
     about:
       - atlas: motivic_unstable
-        target: {p: 4, q: 2}
-        source: {a: 3, b: 0}
+        target:
+          p: 4
+          q: 2
+        source:
+          a: 3
+          b: 0
       - atlas: motivic_unstable
-        target: {p: 6, q: 4}
-        source: {a: 3, b: 0}
+        target:
+          p: 6
+          q: 4
+        source:
+          a: 3
+          b: 0
     resolution:
-      state: open
-      text: >-
-        Not settled by the pages read. Reading (a) follows the proof and Asok–Wickelgren–Williams' formula for the
-        differential; Remark 7.2.3 repeats the printed exponent without comment. At $d=2$, $r=0$, Fasel's announced
-        decomposition $\pi_{3,0}(S^{4,2})\cong\KMW_4\oplus\pi_{2,0}(S^{3,2})$ (`fasel_first_stem_p1_wedge_2`) fits reading
-        (a) with the map into $\KMW_4$ zero; it decides between the readings only together with a value for
-        $\pi_{4,0}(S^{5,2})$, which the atlas does not have.
-    atlas_choice: >-
-      The atlas follows reading (a) on Konrad's word (2026-12-07): `abh_s2_first_stem_even` records the surjection (true in
-      both readings) as its value and the proof's kernel in its bound, and stays `unverified`.
+      state: resolved
+      text: The theorem's own proof gives the zero differential for $d$ even, so nothing is divided out; Asok–Wickelgren–Williams' formula for the differential says the same, and the Whitehead square excludes the printed form. Remark 7.2.3 repeats the misprint.
+      by:
+        - ref: AsokBachmannHopkins2023
+          locator: proof of Theorem 7.2.2 (v3, p. 71)
+        - ref: AsokWickelgrenWilliams2017
+          locator: Theorem 4.4.1 (v2, pp. 38–39)
+    atlas_choice: '`abh_s2_first_stem_even` follows the proof: the suspension is onto, with kernel the cokernel of a map into $\KMW_{2d-r}$.'
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Theorem 7.2.2, its proof and Remark 7.2.3 read on the rendered pages 70–71 of arXiv 2306.04631v3. The readings are
-        the atlas's.
+      date: '2026-12-15'
+      note: Theorem 7.2.2, its proof and Remark 7.2.3 read on the rendered pages 70–71 of arXiv 2306.04631v3 (2026-12-07, again 2026-12-15). The argument with the Whitehead square is the atlas's. Entered as unclear on 2026-12-07.
     added: '2026-12-07'
   - id: bredon_1967_kernel_at_8_8
     kind: disagreement
@@ -22574,48 +22736,54 @@ errata:
     added: '2026-12-07'
   - id: bachmann_2021_example_1_2_positive_characteristic
     kind: unclear
-    title: 'Does the $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ stabilize isomorphically in positive characteristic?'
-    statement: >-
-      Both $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ (Morel, Corollary 24) and $[S^0,S^0]_{\mathrm{SH}(k)}$
-      (Morel 2004, Theorem 6.2.2) are $\GW(k)$; whether $\mathbb{P}^1$-stabilization between them is an isomorphism needs
-      the two identifications compared. In characteristic $0$ Bachmann's Theorem 1.1 does it ($\pi_0Q_2X\to\pi_0QX$ an
-      isomorphism for every $X$). For a perfect field of positive characteristic the theorem needs $n\geq3$, and Example 1.2
-      says that "Morel's computations [Mor12, Corollary 6.43] imply that for $X=S^0$, already
-      $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$", adding that "this stabilization is not special to $S^0$". Possible readings:
-      (a) the example asserts that the canonical map $\pi_0Q_2S^0\to\pi_0QS^0$ is an isomorphism over every perfect field,
-      so the degree stabilizes isomorphically there too; (b) it asserts only that both sheaves are $\GWsh$, the map between
-      them not being compared, so in positive characteristic the question stays where it was. The question for an expert:
-      is the stabilization $\GW(k)\to\GW(k)$ an isomorphism over perfect fields of positive characteristic (and in
-      characteristic $2$)?
+    title: 'Bachmann 2021, Example 1.2: the $\mathbb{A}^1$-degree of $\mathbb{A}^2\smallsetminus0$ stabilizes isomorphically over every perfect field'
+    statement: Both $[\mathbb{A}^2\smallsetminus0,\mathbb{A}^2\smallsetminus0]$ (Morel, Corollary 24) and $[S^0,S^0]_{\mathrm{SH}(k)}$ are $\GW(k)$; whether $\mathbb{P}^1$-stabilization between them is an isomorphism needs the two identifications compared. In characteristic $0$ Bachmann's Theorem 1.1 does it. For a perfect field of positive characteristic the theorem needs $n\geq3$, and Example 1.2 says that "Morel's computations [Mor12, Corollary 6.43] imply that for $X=S^0$, already $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$", without saying that the canonical map is meant or why it is an isomorphism. It is one. For a unit $u$ let $f_u\colon\mathbb{P}^1\to\mathbb{P}^1$ be $[x_0,x_1]\mapsto[x_0,ux_1]$. On $\KMW_1$ it acts by $[v]\mapsto[uv]-[u]=\langle u\rangle[v]$, so $f_u\wedge\mathrm{id}$ has degree $\langle u\rangle$ on $(\mathbb{P}^1)^{\wedge n}$ for every $n\geq2$. Smashing with $\mathbb{P}^1$ sends $f_u\wedge\mathrm{id}$ to $f_u\wedge\mathrm{id}$ and is additive, and the $\langle u\rangle$ generate $K^{MW}_0(k)=\GW(k)$. So each stabilization step $\GW(k)\to\GW(k)$ is the identity, and so is the map to the colimit $[S^0,S^0]$, in every characteristic.
     sources:
-      - {ref: Bachmann2021Zeroth, locator: 'Theorem 1.1 (v3, p. 2)', says: 'k perfect, $n\geq3$, $n=2$ also allowed if char $k=0$: $\pi_0Q_nX\to\pi_0QX$ is an isomorphism'}
-      - {ref: Bachmann2021Zeroth, locator: 'Example 1.2 (v3, p. 2)', says: 'for $X=S^0$ "already $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$" by Morel''s Corollary 6.43; the paper''s results "are not strong enough to establish stabilization at $Q_2$, only at $Q_3$"'}
-      - {ref: Morel2012, locator: 'Introduction, Corollary 24', says: '$[\mathbb{A}^n-\{0\},\mathbb{A}^n-\{0\}]\cong[(\mathbb{P}^1)^{\wedge n},(\mathbb{P}^1)^{\wedge n}]\to\GW(k)$ an isomorphism for $n\geq2$'}
-      - {ref: Morel2004Pi0, locator: 'Theorem 6.2.2, p. 254', says: 'k perfect, char $k\neq2$: $\GW(k)\to[S^0,S^0]_{\mathbb{P}^1}$ an isomorphism of rings'}
-      - {ref: FaselPersonalCommunication2026, locator: fifth point, says: 'in characteristic $2$ he does not know; in any other characteristic he thinks the KO-degree map, which stabilizes, shows that the degree stabilizes'}
+      - ref: Bachmann2021Zeroth
+        locator: Theorem 1.1 (v3, p. 2)
+        says: 'k perfect, $n\geq3$, $n=2$ also allowed if char $k=0$: $\pi_0Q_nX\to\pi_0QX$ is an isomorphism'
+      - ref: Bachmann2021Zeroth
+        locator: Example 1.2 (v3, p. 2)
+        says: for $X=S^0$ "already $\pi_0Q_2S^0\simeq\GWsh\simeq\pi_0QS^0$" by Morel's Corollary 6.43; the paper's results "are not strong enough to establish stabilization at $Q_2$, only at $Q_3$"
+      - ref: Morel2012
+        locator: Introduction, Corollary 24
+        says: $[\mathbb{A}^n-\{0\},\mathbb{A}^n-\{0\}]\cong[(\mathbb{P}^1)^{\wedge n},(\mathbb{P}^1)^{\wedge n}]\to\GW(k)$ an isomorphism for $n\geq2$
+      - ref: Morel2004Pi0
+        locator: Theorem 6.2.2, p. 254
+        says: 'k perfect, char $k\neq2$: $\GW(k)\to[S^0,S^0]_{\mathbb{P}^1}$ an isomorphism of rings'
+      - ref: FaselPersonalCommunication2026
+        locator: fifth point
+        says: in characteristic $2$ he does not know; in any other characteristic he thinks the KO-degree map, which stabilizes, shows that the degree stabilizes
+      - ref: Morel2012
+        locator: ms Lemma 2.5(1) and Lemma 2.6(2) (pp. 61–62)
+        says: $[ab]=[a]+\langle a\rangle[b]$; $K^{MW}_0(F)$ is generated by the $\langle u\rangle$, for every field $F$
+      - ref: Morel2004Pi0
+        locator: Lemma 6.1.3
+        says: stably, $\langle u\rangle=1+\eta[u]$ is the class of $f_u\colon[x_0,x_1]\mapsto[x_0,ux_1]$
     about:
-      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 3, b: 2}}
-      - {atlas: motivic_stable, source: {s: 0, w: 0}}
+      - atlas: motivic_unstable
+        target:
+          p: 3
+          q: 2
+        source:
+          a: 3
+          b: 2
+      - atlas: motivic_stable
+        source:
+          s: 0
+          w: 0
     resolution:
-      state: open
-      text: >-
-        Settled in characteristic $0$ by Theorem 1.1. In positive characteristic not settled by the pages read: Example
-        1.2 gives no argument beyond the pointer to Morel's unstable computation, which does not involve the stable side.
-        By personal communication, Jean Fasel (2026-12-10): in characteristic $\neq2$ he thinks the KO-degree map, which
-        stabilizes, shows that the degree stabilizes; in characteristic $2$ he does not know. An expected argument, not a
-        written proof.
-    atlas_choice: >-
-      `pi_3_2_of_s_3_2_sections` records the stabilization as an isomorphism over fields of characteristic $0$ and as
-      nonzero (Morel 2004) over fields of characteristic $\neq2$, adding that Fasel expects an isomorphism there by the
-      KO-degree map; reading (a) would make it an isomorphism there too.
+      state: resolved
+      text: "The canonical map is an isomorphism over every perfect field, also in characteristic $2$: the degree of $f_u\\wedge\\mathrm{id}$ is $\\langle u\\rangle$ at every level, and these classes generate. The argument is the atlas's, from Morel's statements; it agrees with what Jean Fasel expected in characteristic $\\neq2$ (personal communication, 2026-12-10), by another route. He did not know the answer in characteristic $2$."
+      by:
+        - ref: Morel2012
+          locator: Introduction, Corollary 24; ms Lemma 2.5(1), Lemma 2.6(2)
+    atlas_choice: '`pi_3_2_of_s_3_2_sections` records the stabilization as an isomorphism over perfect fields.'
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-08'
-      note: >-
-        Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3; Morel's Corollaries 24 and 25 on the rendered
-        ms p. 16 (Corollary 25: "Our computations in Theorem 23 stabilize as follows", the maps not compared); Morel 2004 as logged on 2026-12-07. The readings (a) and (b) are the
-        atlas's. On 2026-12-10 Fasel's e-mail read (fifth point).
+      date: '2026-12-15'
+      note: "Theorem 1.1 and Example 1.2 read on the rendered p. 2 of arXiv 2003.12021v3; Morel's Corollaries 24 and 25 on the rendered ms p. 16 (Corollary 25: \"Our computations in Theorem 23 stabilize as follows\", the maps not compared); Morel 2004 as logged on 2026-12-07. The argument is the atlas's. On 2026-12-10 Fasel's e-mail read (fifth point). On 2026-12-15 Morel's Lemmas 2.5 and 2.6 read in the manuscript and Lemma 6.1.3 of Morel 2004 in the preprint version (pp. 38–39), in the text layers. Entered as unclear on 2026-12-08."
     added: '2026-12-08'
   - id: hm_1998_cor_11_2_stem_40
     kind: misprint
@@ -22820,79 +22988,91 @@ errata:
         some $n$ only; a misprint since the same day, on Konrad's word.
     added: '2026-12-10'
   - id: abh_survey_c_times_indices
-    kind: unclear
-    title: 'Asok–Bachmann–Hopkins survey: the group $[S^{2m-2,m-1},S^{2m-1,m-1}]_{\mathbb{A}^1}\cong\mathbb{C}^\times$'
-    statement: >-
-      Remark 1.5.3 of the survey explains why the comparison map of Theorem 3 (morphisms of quadrics to $\pi_n(S^m)$) is
-      not injective: by Morel's computations $[S^{2m-2,m-1},S^{2m-1,m-1}]_{\mathbb{A}^1}\cong\mathbb{C}^\times$. In the
-      survey's own convention $S^{i+j,j}=S^i\wedge\mathbb{G}_m^{\wedge j}$ (p. 6), which is the atlas's, this is the cell
-      $\pi_{2m-2,m-1}(S^{2m-1,m-1})$ of Milnor–Witt stem $-1$, which is $0$ by Morel's connectivity, and the target is
-      not one of the quadrics $Q_{2n-1}\simeq S^{2n-1,n}$, $Q_{2n}\simeq S^{2n,n}$. Possible readings: (a) the target is
-      $S^{2m-1,m}=Q_{2m-1}$, so the group is $\pi_{2m-2,m-1}(S^{2m-1,m})(\mathbb{C})=K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$
-      on Morel's line, the classes $Q_{2m-2}\to Q_{2m-1}$, which realize into $\pi_{2m-2}(S^{2m-1})=0$; for $m=1$ it is
-      $[S^0,\mathbb{G}_m]=\mathbb{C}^\times$; (b) another convention or cell was meant. Reading (a) lies outside the range
-      $n\geq m$ in which Theorem 3 claims surjectivity, where the comparison map has target $0$. The question: is (a)
-      meant?
+    kind: misprint
+    title: 'Asok–Bachmann–Hopkins survey, Remark 1.5.3: $[S^{2m-2,m-1},S^{2m-1,m}]_{\mathbb{A}^1}\cong\mathbb{C}^\times$, printed with target $S^{2m-1,m-1}$'
+    statement: "Remark 1.5.3 of the survey explains why the comparison map of Theorem 3 (morphisms of quadrics to $\\pi_n(S^m)$) is not injective: by Morel's computations $[S^{2m-2,m-1},S^{2m-1,m-1}]_{\\mathbb{A}^1}\\cong\\mathbb{C}^\\times$. In the survey's own convention $S^{i+j,j}=S^i\\wedge\\mathbb{G}_m^{\\wedge j}$ (p. 6), which is the atlas's, this is the cell $\\pi_{2m-2,m-1}(S^{2m-1,m-1})$ of Milnor–Witt stem $-1$, which is $0$ by Morel's connectivity, and the target is not one of the quadrics $Q_{2n-1}\\simeq S^{2n-1,n}$, $Q_{2n}\\simeq S^{2n,n}$. With the target $S^{2m-1,m}=Q_{2m-1}$ the sentence is right: $\\pi_{2m-2,m-1}(S^{2m-1,m})(\\mathbb{C})=K^{MW}_1(\\mathbb{C})=\\mathbb{C}^\\times$ on Morel's line, the classes $Q_{2m-2}\\to Q_{2m-1}$, which realize into $\\pi_{2m-2}(S^{2m-1})=0$; for $m=1$ it is $[S^0,\\mathbb{G}_m]=\\mathbb{C}^\\times$. This lies outside the range $n\\geq m$ in which Theorem 3 claims surjectivity; there the comparison map has target $0$."
     sources:
-      - {ref: AsokBachmannHopkins2026Survey, locator: 'Remark 1.5.3, second paragraph (v1, p. 16)', says: 'Morel''s computations give a copy of C^× as the A¹-homotopy classes from S^{2m−2,m−1} to S^{2m−1,m−1}'}
-      - {ref: AsokBachmannHopkins2026Survey, locator: '§1.2 (v1, p. 6)', says: 'S^{i+j,j} := S^i ∧ G_m^{∧j}; Q_{2n−1} ≃ S^{2n−1,n} and Q_{2n} ≃ S^{2n,n}'}
+      - ref: AsokBachmannHopkins2026Survey
+        locator: Remark 1.5.3, second paragraph (v1, p. 16)
+        says: Morel's computations give a copy of C^× as the A¹-homotopy classes from S^{2m−2,m−1} to S^{2m−1,m−1}
+      - ref: AsokBachmannHopkins2026Survey
+        locator: §1.2 (v1, p. 6)
+        says: S^{i+j,j} := S^i ∧ G_m^{∧j}; Q_{2n−1} ≃ S^{2n−1,n} and Q_{2n} ≃ S^{2n,n}
+      - ref: AsokBachmannHopkins2026Survey
+        locator: Remark 1.5.3 (v1, p. 16)
+        says: the fundamental class $Q_{2n-1}\to K(\mathbb{Z}(n),2n-1)$ is a rational equivalence
     about:
-      - {atlas: motivic_unstable, target: {p: 3, q: 1}, source: {a: 2, b: 1}}
-      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 2, b: 1}}
-      - {atlas: motivic_unstable, target: {p: 5, q: 3}, source: {a: 4, b: 2}}
+      - atlas: motivic_unstable
+        target:
+          p: 3
+          q: 1
+        source:
+          a: 2
+          b: 1
+      - atlas: motivic_unstable
+        target:
+          p: 3
+          q: 2
+        source:
+          a: 2
+          b: 1
+      - atlas: motivic_unstable
+        target:
+          p: 5
+          q: 3
+        source:
+          a: 4
+          b: 2
     resolution:
-      state: open
-      text: >-
-        Not settled by the survey: the text gives no second instance, and Morel's book, which it cites, is not cited at a
-        locator. Reading (a) agrees with the atlas's cells; that it is the intended one is the atlas's inference.
-    atlas_choice: >-
-      No value changes. The atlas's cells give $0$ at $\pi_{2m-2,m-1}(S^{2m-1,m-1})$ (`morel_vanishing`) and
-      $K^{MW}_1$, whose group over $\mathbb{C}$ is $\mathbb{C}^\times$, at $\pi_{2m-2,m-1}(S^{2m-1,m})$ (`morel_line`,
-      `a2_minus_0_line`); the remark enters only the note `beyond_algebraic_vs_topological_quadrics`.
+      state: resolved
+      text: The printed group is $0$ by Morel's connectivity theorem. The same remark works with $Q_{2m-1}\simeq S^{2m-1,m}$ and its map to $K(\mathbb{Z}(m),2m-1)$, for which the group is $H^{1,1}(\mathbb{C})=\mathbb{C}^\times$. So the last index is a misprint.
+      by:
+        - ref: AsokBachmannHopkins2026Survey
+          locator: Remark 1.5.3 (v1, p. 16)
+        - ref: Morel2012
+          locator: Introduction, Theorem 18; ms Remark 5.42
+    atlas_choice: No value changes. The atlas's cells give $0$ at $\pi_{2m-2,m-1}(S^{2m-1,m-1})$ (`morel_vanishing`) and $K^{MW}_1$, whose group over $\mathbb{C}$ is $\mathbb{C}^\times$, at $\pi_{2m-2,m-1}(S^{2m-1,m})$ (`morel_line`, `a2_minus_0_line`); the remark enters only the note `beyond_algebraic_vs_topological_quadrics`.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-11'
-      note: >-
-        Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16 (110 dpi); the convention on p. 6 through the
-        text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as
-        $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question
-        by the literature campaign's reader on 2026-12-05 (finding f3).
+      date: '2026-12-15'
+      note: Remark 1.5.3 read on the page image of arXiv 2607.26190v1, p. 16 (110 dpi); the convention on p. 6 through the text layer, which is clean there. The Milnor–Witt stem, the readings, $K^{MW}_1(\mathbb{C})=\mathbb{C}^\times$ (as $I(\mathbb{C})=0$) and the remark on the range of Theorem 3 are the atlas's. Flagged as a possible index question by the literature campaign's reader on 2026-12-05 (finding f3). On 2026-12-15 p. 16 re-read for the rational model. Entered as unclear on 2026-12-11.
     added: '2026-12-11'
   - id: abh_survey_bijectivity_claim
     kind: unclear
     title: 'Asok–Bachmann–Hopkins survey: when is the comparison map for quadrics bijective?'
-    statement: >-
-      Footnote 1 of the survey says that the comparison map of Theorem 3, from pointed morphisms of complex affine
-      quadrics modulo naive $\mathbb{A}^1$-homotopy to $\pi_n(S^m)$, is usually bijective and that its failures can be
-      described explicitly, referring to Remark 1.5.3. The remark names two sources of copies of $\mathbb{C}^\times$
-      (Morel's computations; the Whitehead square of the identity) and says that together with the preceding examples
-      they account for all failures of bijectivity. No statement says for which $(n,m)$ the map is bijective, or what
-      bijective means where a group $\mathbb{C}^\times$ occurs (bijective onto $\pi_n(S^m)$ after dividing out those
-      copies, or bijective away from finitely many $(n,m)$), and no proof is given. The question: what is the precise
-      statement, and in which range is the map from $\pi_{a,b}(S^{p,q})(\mathbb{C})$ to $\pi_a(S^p)$ injective?
+    statement: "Footnote 1 of the survey says that the comparison map of Theorem 3, from pointed morphisms of complex affine quadrics modulo naive $\\mathbb{A}^1$-homotopy to $\\pi_n(S^m)$, is usually bijective and that its failures can be described explicitly, referring to Remark 1.5.3. The remark names two sources of copies of $\\mathbb{C}^\\times$ (Morel's computations; the Whitehead square of the identity) and says that together with the preceding examples they account for all failures of bijectivity. No statement says for which $(n,m)$ the map is bijective, or what bijective means where a group $\\mathbb{C}^\\times$ occurs (bijective onto $\\pi_n(S^m)$ after dividing out those copies, or bijective away from finitely many $(n,m)$), and no proof is given. The question: what is the precise statement, and in which range is the map from $\\pi_{a,b}(S^{p,q})(\\mathbb{C})$ to $\\pi_a(S^p)$ injective?"
     sources:
-      - {ref: AsokBachmannHopkins2026Survey, locator: 'Theorem 3 and footnote 1 (v1, p. 2)', says: 'onto for n ≥ m; in fact usually bijective, the failures described in Remark 1.5.3'}
-      - {ref: AsokBachmannHopkins2026Survey, locator: 'Remark 1.5.3 (v1, p. 16)', says: 'copies of C^× from Morel''s computations and from the Whitehead square of the identity account for all failures'}
+      - ref: AsokBachmannHopkins2026Survey
+        locator: Theorem 3 and footnote 1 (v1, p. 2)
+        says: onto for n ≥ m; in fact usually bijective, the failures described in Remark 1.5.3
+      - ref: AsokBachmannHopkins2026Survey
+        locator: Remark 1.5.3 (v1, p. 16)
+        says: copies of C^× from Morel's computations and from the Whitehead square of the identity account for all failures
     about:
-      - {atlas: motivic_unstable, target: {p: 3, q: 2}, source: {a: 6, b: 3}}
-      - {atlas: motivic_unstable, target: {p: 4, q: 2}, source: {a: 7, b: 4}}
+      - atlas: motivic_unstable
+        target:
+          p: 3
+          q: 2
+        source:
+          a: 6
+          b: 3
+      - atlas: motivic_unstable
+        target:
+          p: 4
+          q: 2
+        source:
+          a: 7
+          b: 4
     resolution:
       state: open
-      text: >-
-        Not settled by the survey, which gives no complete proofs of its main theorems (p. 3). A later source with the
-        theorem and its range would settle it.
-    atlas_choice: >-
-      The atlas enters only the surjectivity of Theorem 3, as an announced map rule on the quadric cells over
-      $\mathbb{C}$ (`abh_quadrics_complex_realization_onto`); no isomorphism, and so no value carried from the classical
-      groups to the motivic ones.
+      text: "Not settled by the survey, which gives no complete proofs of its main theorems (p. 3). One family of failures can be located: the second source, $[u]$ followed by the Whitehead square of the identity, lies in $\\pi_{4m-2,2m-1}(S^{2m,m})$, that is in the maps $Q_{4m-2}\\to Q_{2m}$, for every $m\\geq1$ (the atlas's indexing). That these are the only failures for $n\\geq m$ rests on the survey's announced theorem; a later source with the theorem and its range would settle it."
+    atlas_choice: The atlas enters only the surjectivity of Theorem 3, as an announced map rule on the quadric cells over $\mathbb{C}$ (`abh_quadrics_complex_realization_onto`); no isomorphism, and so no value carried from the classical groups to the motivic ones.
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-11'
-      note: >-
-        Read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (110 dpi). The two possible meanings of bijective are
-        the atlas's.
+      note: Read on the page images of arXiv 2607.26190v1, pp. 2 and 16 (110 dpi). The two possible meanings of bijective are the atlas's. The location of the second family added on 2026-12-15.
     added: '2026-12-11'
   - id: morel_2012_lemma_2_9_second_third
     kind: misprint
@@ -22972,6 +23152,70 @@ errata:
         2.1 and Remark 2.2 in the text layer. The journal version (Annales de l'ENS 45) was not compared.
     added: '2026-12-14'
 
+  - id: ormsby_ostvaer_2014_finite_field_weight_minus_two
+    kind: error
+    title: 'Ormsby–Østvær, §8.10: $\pi_{-1,-2}\mathbb{1}[1/p]$ over a finite field is $\mathbb{Z}/(q^2-1)$, not $0$'
+    statement: "The table of the 1-line over a finite field $\\mathbb{F}_q$, $p\\neq2$, prints $\\pi_{n+1,n}\\mathbb{1}[1/p]=0$ for every $n\\leq-2$. At $n=-2$ this is not so: the unit map sends $\\pi_{-1,-2}\\mathbb{1}[1/p]$ onto $H^{1,2}(\\mathbb{F}_q)\\cong K_3(\\mathbb{F}_q)=\\mathbb{Z}/(q^2-1)$, which is never $0$. The paper's own §8.6 gives the 2-complete group as an extension of $\\pi_{-1,-2}\\mathbf{M}\\mathbb{Z}_2$ by $K^M_2(k)/2$, so also not $0$. Over $\\mathbb{F}_q$ the other contributions vanish, and the group is $\\mathbb{Z}/(q^2-1)$."
+    sources:
+      - ref: OrmsbyOstvaer2014
+        locator: §8.10 (v2, p. 27)
+        says: over a finite field, $p\neq2$, the group $\pi_{1+n\alpha}$ is $0$ for $n\leq-2$
+      - ref: OrmsbyOstvaer2014
+        locator: §8.6 (v2, p. 26)
+        says: $0\to K^M_2(k)/2\to\pi_{1-2\alpha}\to\pi_{1-2\alpha}\mathbf{M}\mathbb{Z}_2\to0$
+      - ref: RondigsSpitzweckOstvaer2019
+        locator: Corollary 5.6 (v2, p. 58)
+        says: the unit map induces a surjection $\pi_{n+1,n}\mathbb{1}_\Lambda\to H^{-n-1,-n}$ for every $n$
+    about:
+      - atlas: motivic_stable
+        source:
+          s: -1
+          w: -2
+    resolution:
+      state: resolved
+      text: The later theorem gives a surjection onto $\mathbb{Z}/(q^2-1)$, and §8.6 of the paper itself contradicts the $0$. The other weights of the table agree with the later paper.
+      by:
+        - ref: RondigsSpitzweckOstvaer2019
+          locator: Theorem 5.5, Corollary 5.6 and Remark 5.8 (v2, pp. 57–58)
+        - ref: OrmsbyOstvaer2014
+          locator: §8.6 (v2, p. 26)
+    atlas_choice: The cell $(-1,-2)$ of `ormsby_ostvaer_finite_field_first_stem` has $H^{1,2}(\mathbb{F}_q)=\mathbb{Z}/(q^2-1)$ (until 2026-12-15 it had the printed $0$).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Ormsby–Østvær v2, pp. 26–27, and Röndigs–Spitzweck–Østvær v2, pp. 57–58, read on page images. The evaluation over $\mathbb{F}_q$ (cohomological dimension 1; Quillen's $K_3(\mathbb{F}_q)$) is the atlas's; the authors have not been asked.
+    added: '2026-12-15'
+  - id: toda_2003_cell_9_56
+    kind: error
+    title: 'Toda 2003: the 3-primary component of $\pi_{65}(S^9)$ seems to lack a summand $\mathbb{Z}/3$ in table and theorem'
+    statement: "Table 6.5 and Theorem 6.1(3) of Toda's 2003 report agree on $(\\mathbb{Z}/3)^2$ at $(n,k)=(9,56)$, both summands suspended from $S^7$. By Proposition 5.1 of the same report there is a third: for $m=4$ the element $P(E')$ lies in stem $4m+40=56$ on $S^{2m+1}=S^9$, and $HP(E')=B^4\\neq0$, so it is not a suspension. It has order $3$, so the group would be $(\\mathbb{Z}/3)^3$. The parallel cells have it: Theorem 5.3(1) lists the pair $b^4$, $B^4$ at $(3,43)$, $(3,44)$, Theorem 6.2(1) at $(15,67)$, $(15,68)$; on $S^9$ Theorem 5.4(1) lists $b^4$ at $(9,55)$, but Theorem 6.1(1) has no $B^4$ at $(9,56)$. With $(\\mathbb{Z}/3)^2$ the orders in Toda's exact sequence do not fit at $S^7$, $S^9$; with $(\\mathbb{Z}/3)^3$ they do."
+    sources:
+      - ref: Toda2003
+        locator: Theorem 6.1(1), (3) (p. 63); table 6.5, row $k=56$ (p. 73)
+        says: two summands $\mathbb{Z}/3$ at $n=9$; no simple element at $(9,56)$
+      - ref: Toda2003
+        locator: Proposition 5.1 (p. 45)
+        says: $d_1(E')=HP(E')=B^4$ for $m\equiv1,2$ mod $3$
+      - ref: Toda2003
+        locator: Theorems 5.3(1), 5.4(1), 6.2(1) (pp. 53, 56, 67)
+        says: $B^4$, removed by $E'$, at $(3,44)$ and $(15,68)$; $b^4$, removed by $e'$, at $(3,43)$, $(9,55)$, $(15,67)$
+    about:
+      - atlas: classical_unstable
+        target:
+          n: 9
+        source:
+          i: 65
+    resolution:
+      state: open
+      text: Toda's own Proposition 5.1 gives the third summand, but both his printed lists leave it out and no other source for this cell was found. The conclusion is the atlas's.
+    atlas_choice: The atlas leaves the cell out of the table `toda_2003_3_primary_stems_56_73` (until 2026-12-15 it had the printed $(\mathbb{Z}/3)^2$).
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Pages 45, 53, 56, 63 and 67 read on the page images. The argument and the check of orders along (5.1.3), by a script, are the atlas's, drafted by Claude; not checked by a second reader.
+    added: '2026-12-15'
 efforts:
   - id: mathlib_homotopy_group
     kind: formalization
@@ -25217,14 +25461,14 @@ efforts:
     language: Python + Rust + SageMath
     license: Apache-2.0
     maintained: null
-    extend: Compare its bounds cell by cell with oda_stems_25_31, miyauchi_mukai_stem_32 and stem_33_low_spheres and flag conflicts.
+    extend: Enter its bounds (Baer 2026, Table 2 ff.) for the stems 34 to 50, where the atlas has no 2-primary values.
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
       sources:
         - https://github.com/jfbaer/adams-ehp
         - https://jfbaer.github.io/adams-ehp/
-    note: 'Last activity: 2026-09-22.'
+    note: 'Last activity: 2026-09-22. On 2026-12-15 the atlas compared its 745 values of 2-primary unstable orders in the range of the tables of Baer 2026 with the bounds, by a script: no conflict.'
   - id: ma_borel_c2_adams
     kind: tool
     title: 'AAHSS_program (Sihao Ma): Borel C₂-equivariant Adams E2'

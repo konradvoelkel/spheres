@@ -15711,16 +15711,6 @@ theorem toda_2003_3_primary_stems_56_73.n7_i80 :
   sorry
 -- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n7_i80
 
--- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n9_i65  sha256:b8aca3468ff1905b
-/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n9_i65`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
-Status proved; verification citation_checked; base spaces (integral) (requires: none).
-Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
-theorem toda_2003_3_primary_stems_56_73.n9_i65 :
-    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 65)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
--- ATLAS-PROOF (human-owned below this line)
-  sorry
--- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n9_i65
-
 -- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n9_i66  sha256:aa3c9921a4679ef6
 /-- Atlas table cell `toda_2003_3_primary_stems_56_73.n9_i66`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
@@ -15880,5 +15870,75 @@ theorem yang_wu_stem_33_near_stable.n35_i68 :
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: yang_wu_stem_33_near_stable.n35_i68
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_43_55.n9_i54  sha256:e39831d681ad55a5
+/-- Atlas table cell `toda_2003_3_primary_stems_43_55.n9_i54`: 3-primary components of odd spheres, stems 43–55 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/9 + Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_43_55/ -/
+theorem toda_2003_3_primary_stems_43_55.n9_i54 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 54)) ℤ_[3] ≃+ ZMod 9 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_43_55.n9_i54
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n23_i95  sha256:bb3c4f95c02239a9
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n23_i95`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n23_i95 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 95)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n23_i95
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n23_i96  sha256:5aed84ea993b638f
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n23_i96`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n23_i96 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 23 96)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n23_i96
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n25_i97  sha256:a133621c266b9c9f
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n25_i97`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n25_i97 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 25 97)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n25_i97
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n31_i103  sha256:38fc2c88bf58f533
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n31_i103`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/3)^2; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n31_i103 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 31 103)) ℤ_[3] ≃+ ZMod 3 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n31_i103
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n7_i71  sha256:6f3aef6848e3795a
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n7_i71`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: 0; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n7_i71 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 7 71)) ℤ_[3] ≃+ Unit) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n7_i71
+
+-- ATLAS-STUB-BEGIN: toda_2003_3_primary_stems_56_73.n9_i73  sha256:f570f882ef33e6f7
+/-- Atlas table cell `toda_2003_3_primary_stems_56_73.n9_i73`: 3-primary components of odd spheres, stems 56–73 with k ≡ 0, 1 mod 4 (Toda 2003).
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: Z/3; completed at 3: the cell is G ⊗ ℤ_[3]. See https://spheres.konradvoelkel.com/classical-unstable/t/toda_2003_3_primary_stems_56_73/ -/
+theorem toda_2003_3_primary_stems_56_73.n9_i73 :
+    Nonempty (TensorProduct ℤ (Additive (SpherePi 9 73)) ℤ_[3] ≃+ ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: toda_2003_3_primary_stems_56_73.n9_i73
 
 end AtlasOfSpheres.ClassicalUnstable

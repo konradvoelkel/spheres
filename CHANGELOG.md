@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-15 — Dissent: 13 entries settled, a wrong cell over finite fields corrected
+
+- Corrected: $\pi_{-1,-2}\mathbb{1}[1/p]$ over $\mathbb{F}_q$ is $\mathbb{Z}/(q^2-1)$, not $0$ as Ormsby–Østvær §8.10 prints
+  (new entry `ormsby_ostvaer_2014_finite_field_weight_minus_two`).
+- New values: $\pi_{-2,-i-1}(\mathbb{1}^\wedge_2)=\mathbb{Z}/w_i$ over $p$-adic fields (`ormsby_padic_stem_minus_two`), and the order
+  of $\pi_{-1,-i}$; seven 3-primary groups from Toda 2003 where his table and theorems differ. The degree of
+  $\mathbb{A}^2\smallsetminus0$ stabilizes isomorphically over every perfect field.
+- Taken out until decided: the 3-part of $\pi_{65}(S^9)$, where Toda's table and theorem seem to lack a summand (new open
+  entry `toda_2003_cell_9_56`).
+- Resolved: `oda_1977_pi_39_s_6`, `yigit_2021_pi_2_sigma_s_4sigma`, `abh_2023_thm_7_2_2_range`,
+  `abh_2023_thm_7_2_2_part_2_even_d`, `abh_survey_c_times_indices`, `aww_conjecture_5_2_10_subscript`, `toda_1956_appendix_ii`,
+  `bachmann_2021_example_1_2_positive_characteristic`, `ormsby_padic_copy_of_hz`, `gi_2024_two_extensions_stems_15_17`, the three
+  entries on Toda 2003; narrowed: `dugger_isaksen_2017_split_citation`, `gi_bi_two_extension_stem_15_coweight_7`,
+  `abh_survey_bijectivity_claim`.
+- The atlas's 745 2-primary unstable values in the range of Baer's tables (arXiv 2609.23984) agree with his bounds.
+
 ## 2026-12-15 — Stable stems 70, 71, 84, 87 and 90 determined, 40 corrected
 
 - The published machine computation of Lin, Wang and Xu decides the Adams differentials that Isaksen–Wang–Xu left open:
