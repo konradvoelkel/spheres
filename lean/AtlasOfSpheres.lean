@@ -98,6 +98,7 @@ import AtlasOfSpheres.GrothendieckWittOne
 import AtlasOfSpheres.HomotopyFibrePi
 import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
+import AtlasOfSpheres.BousfieldKan
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable

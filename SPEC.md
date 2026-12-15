@@ -512,8 +512,8 @@ The classical atlases are the exception (2026-12-07): their objects are real def
 non-generated `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the unit spheres
 (`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
 stabilization between them (`stabClassical`, the map of `stab_classical`; of the other atlas maps,
-`stab_c2`, `fixed_points_c2_unstable` and `stab_motivic` are real definitions too, the rest stay
-the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
+`stab_c2`, `fixed_points_c2_unstable`, `fixed_points_c2_stable`, `stab_motivic` and `completion` are real
+definitions too, the realizations stay the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
 The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Equivariant.lean`. For
@@ -1009,7 +1009,16 @@ $n=1$ as $\pi_2$ of the next space of the spectrum (Konrad, 2026-12-15; the comp
 `AsokFaselSheaves.lean`: $\mathbf T'_{2n+2}$ is the cokernel of
 $\pi_{2n+1}(\mathrm{Sp}_{2n+2})\to\pi_{2n+1}(\mathrm{Sp}_{2n+2}/\mathrm{Sp}_{2n})$ (Asok–Fasel, arXiv:1204.0770, §3) and
 $\mathbf F_{2n+1}$ that of $\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{Sp}_{2n})\to\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{SL}_{2n})$
-(arXiv:1209.5631v4, proof of Theorem 4.3.1), so neither needs a map from $\mathbf{GW}$ to Milnor K-theory.
+(arXiv:1209.5631v4, proof of Theorem 4.3.1), so neither needs a map from $\mathbf{GW}$ to Milnor K-theory. `DualQuasiIso.lean` proves that the duality on bounded
+complexes of vector bundles preserves quasi-isomorphisms.
+
+The twenty-ninth part (2026-12-15, `BousfieldKan.lean`): the completed spheres of the étale atlas, after Bousfield and Kan
+(LNM 304, Ch. I, 2.1, 3.3, 4.1, 4.2). `completion R X` is the total space of the cosimplicial resolution of a simplicial
+set `X` by the triple of affine `R`-combinations, `EtalePi ℓ n i` the homotopy group of the realization of
+`completion (ZMod ℓ) (Sing Sⁿ)`, additively written, and `etaleCompletion` the map of `completion`, through TauCeti's
+comparison of the homotopy groups of `Sing X` and `X`. The generator states étale cells with `[NeZero i]`, like
+classical ones. Not formalized: that the completion is a Kan complex, the cosimplicial identities of the resolution
+(the total space is defined by cofaces and codegeneracies), and the étale homotopy type of schemes.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

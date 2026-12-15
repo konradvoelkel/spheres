@@ -31,6 +31,7 @@ import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.SmKTheory
 import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
+import AtlasOfSpheres.BousfieldKan
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -275,19 +276,24 @@ real definitions, in `AtlasOfSpheres/Equivariant.lean` (mathlib and TauCeti); so
 `AtlasOfSpheres/EquivariantStable.lean`, and its fixed-point map `c2StableFixedPoints` to the
 classical stable stems, in `AtlasOfSpheres/EquivariantFixedPoints.lean`. -/
 
-/-- Placeholder: the `ℓ`-adic étale homotopy group `πᵢ(Sⁿ)^∧_ℓ`. -/
-axiom EtalePi (ℓ n i : ℕ) : Type
+/-- The homotopy group `πᵢ((Sⁿ)^∧_ℓ)` of the étale atlas, written additively: of the completion of
+Bousfield and Kan (LNM 304, Ch. I, 4.2, p. 21) of the classical sphere `Sⁿ` for the ring `ℤ/ℓ`,
+`CompletedSpherePi` (`AtlasOfSpheres/BousfieldKan.lean`). A group for `i ≥ 1`, commutative for
+`i ≥ 2`. A real definition since 2026-12-15. That it is the homotopy group of the étale homotopy type
+of a sphere over a separably closed field is not formalized. -/
+abbrev EtalePi (ℓ n i : ℕ) : Type := Additive (CompletedSpherePi ℓ n i)
 
-/-- Placeholder: its group structure. -/
-axiom EtalePi.group (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i)
-
-noncomputable instance (ℓ n i : ℕ) : AddCommGroup (EtalePi ℓ n i) := EtalePi.group ℓ n i
+/-- The map of the atlas map `completion`, `πᵢ(Sⁿ) ⟶ πᵢ((Sⁿ)^∧_ℓ)`, induced by the natural map of `Sⁿ`
+to its completion (`completionHom`, `AtlasOfSpheres/BousfieldKan.lean`). A real definition since
+2026-12-15. -/
+noncomputable def etaleCompletion (ℓ n i : ℕ) [NeZero i] : Additive (SpherePi n i) →+ EtalePi ℓ n i :=
+  (completionHom ℓ n i).toAdditive
 
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. Still used
 for the realizations (`complex_unstable`, `real_unstable`, `complex_stable`,
-`c2_stable_realization`) and the `ℓ`-adic completion (`completion`); the stabilizations
-(`stabClassical`, `c2Stab`, `motivicStab`) and the fixed points (`c2FixedPoints`,
-`c2StableFixedPoints`) are real definitions. -/
+`c2_stable_realization`); the stabilizations (`stabClassical`, `c2Stab`, `motivicStab`), the fixed
+points (`c2FixedPoints`, `c2StableFixedPoints`) and the `ℓ`-adic completion (`etaleCompletion`) are
+real definitions. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
 /-! ## Groups that values denote -/

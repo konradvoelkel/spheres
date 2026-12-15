@@ -181,12 +181,12 @@ theorem abh_p1_freudenthal_edge (k : Type*) [Field k] [CharZero k] (p q a b : �
   sorry
 -- ATLAS-STUB-END: abh_p1_freudenthal_edge
 
--- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:b61be8070be5f84f
+-- ATLAS-STUB-BEGIN: bousfield_kan_completion  sha256:826295df71e7b7f0
 /-- Atlas map rule `bousfield_kan_completion`: $\ell$-completion of spheres is $-\otimes\mathbb{Z}_\ell$ on homotopy.
 Status proved; verification citation_checked; base spaces (integral) (requires: none).
 Value: completion. See https://spheres.konradvoelkel.com/maps/ -/
 theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n ≥ 1) (h1 : 0 ≤ i) [NeZero i.toNat] [Nontrivial (Fin i.toNat)] :
-    ∃ e : TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℤ_[ℓ] ≃+ EtalePi ℓ n.toNat i.toNat, ∀ x : Additive (SpherePi n.toNat i.toNat), e (TensorProduct.tmul ℤ x 1) = (AtlasMap "completion" (Additive (SpherePi n.toNat i.toNat)) (EtalePi ℓ n.toNat i.toNat)) x := by
+    ∃ e : TensorProduct ℤ (Additive (SpherePi n.toNat i.toNat)) ℤ_[ℓ] ≃+ EtalePi ℓ n.toNat i.toNat, ∀ x : Additive (SpherePi n.toNat i.toNat), e (TensorProduct.tmul ℤ x 1) = (etaleCompletion ℓ n.toNat i.toNat) x := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: bousfield_kan_completion

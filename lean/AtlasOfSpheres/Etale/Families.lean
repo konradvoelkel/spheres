@@ -11,11 +11,11 @@ namespace AtlasOfSpheres.Etale
 
 open AtlasOfSpheres
 
--- ATLAS-STUB-BEGIN: etale_s1_aspherical  sha256:a265bdc0a69dfcf6
+-- ATLAS-STUB-BEGIN: etale_s1_aspherical  sha256:cd9644fddcb04368
 /-- Atlas family `etale_s1_aspherical`: The $\ell$-completed circle is $K(\mathbb{Z}_\ell,1)$.
 Status proved; verification citation_checked; base \ell-completed, over a separably closed field of characteristic \neq\ell (requires: none).
 Value: 0. See https://spheres.konradvoelkel.com/etale/f/etale_s1_aspherical/ -/
-theorem etale_s1_aspherical (ℓ : ℕ) [Fact ℓ.Prime] (i : ℤ) (h : i ≥ 2) :
+theorem etale_s1_aspherical (ℓ : ℕ) [Fact ℓ.Prime] (i : ℤ) (h : i ≥ 2) [NeZero i.toNat] :
     Nonempty (EtalePi ℓ 1 i.toNat ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry

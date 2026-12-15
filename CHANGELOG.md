@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Lean: the completed spheres are a definition (milestone 4, package 4.1)
+
+- `BousfieldKan.lean`: the Bousfield–Kan completion of a simplicial set; `EtalePi` and the map `completion` are
+  definitions, so the two statements of the étale atlas need no placeholder (neither is proved).
+- `research/lean-milestone-4-work-packages.md`: the plan for the realizations. Open: whether the site consists of
+  separated schemes.
+
 ## 2026-12-15 — Lean: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf` are definitions (milestone 3, packages 3.3–3.5)
 
 - `HomotopyFibrePi.lean`, `GrothendieckWittHigher.lean`: `GW^{[j]}_n(X)` for `n ≥ 2` functorial and small, its Nisnevich

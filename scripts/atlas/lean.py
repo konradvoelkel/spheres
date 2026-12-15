@@ -26,8 +26,9 @@ their placeholders. The map `stab_classical` is the real stabilization `stabClas
 `fixed_points_c2_unstable` the real fixed-point map `c2FixedPoints`, `stab_c2` the real stabilization `c2Stab`
 (`EquivariantStable.lean`), `fixed_points_c2_stable` the real fixed-point map `c2StableFixedPoints`
 (`EquivariantFixedPoints.lean`), `stab_motivic` the real stabilization `motivicStab` (`MotivicStabilization.lean`, out of
-the abelian level); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
-surjective; the other maps (the realizations, the ℓ-adic completion) are the placeholder `AtlasMap`.
+the abelian level), `completion` the map `etaleCompletion` into the homotopy groups `EtalePi` of the Bousfield–Kan
+completion (`BousfieldKan.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
+surjective; the other maps (the realizations) are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -567,7 +568,14 @@ def cell(
     if kind == "c2_stable":
         return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
     if kind == "etale":
-        return f"EtalePi ℓ {nexpr(t['n'], ctx)} {nexpr(s['i'], ctx)}", True
+        # πᵢ of the Bousfield–Kan completion (BousfieldKan.lean): a group for i ≥ 1, abelian for i ≥ 2
+        i = s["i"]
+        if isinstance(i, int) and i < 1:
+            raise Unexpressible("π_0 is not a group", "index")
+        i_ = nexpr(i, ctx)
+        if not isinstance(i, int):
+            ctx.inst(f"[NeZero {i_}]")
+        return f"EtalePi ℓ {nexpr(t['n'], ctx)} {i_}", isinstance(i, int) and i >= 2
     raise Unexpressible(f"unknown kind {kind}", "other")
 
 
@@ -1739,7 +1747,7 @@ def map_term(map_id: str, a: str, b: str) -> str:
     """The homomorphism of the atlas map `map_id` from cell `a` to cell `b`: a real definition
     where there is one (`stabClassical` of `AtlasOfSpheres/TauCeti.lean`; `motivicStab` of
     `AtlasOfSpheres/Core.lean` out of the abelian level of a motivic sphere; `c2StableFixedPoints`
-    of `AtlasOfSpheres/EquivariantFixedPoints.lean`), else the placeholder `AtlasMap`."""
+    of `AtlasOfSpheres/EquivariantFixedPoints.lean`; `etaleCompletion` of `AtlasOfSpheres/Core.lean`), else the placeholder `AtlasMap`."""
     if map_id == "stab_classical":
         src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
         dst = re.fullmatch(r"StableStem (.+)", b)
@@ -1776,6 +1784,15 @@ def map_term(map_id: str, a: str, b: str) -> str:
         if dst[1] == f"({src[1]} - {src[2]})":
             return f
         return f"(StableStem.castHom (k' := {dst[1]}) (by omega)).comp ({f})"
+    if map_id == "completion":
+        # the real map into the Bousfield–Kan completion (BousfieldKan.lean)
+        src = re.fullmatch(r"Additive \(SpherePi (\S+) (\S+)\)", a)
+        dst = re.fullmatch(r"EtalePi (\S+) (\S+) (\S+)", b)
+        if src is None or dst is None or src.groups() != dst.groups()[1:]:
+            raise ValueError(
+                f"completion between unexpected cells: {a!r} → {b!r}"
+            )
+        return f"etaleCompletion {' '.join(dst.groups())}"
     return f'AtlasMap "{map_id}" ({a}) ({b})'
 
 

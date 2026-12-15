@@ -189,9 +189,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Lean, the atlas maps that are still the placeholder `AtlasMap` (SPEC §5.1, the eleventh part). The
   realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
   on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
-  inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts), nothing started.
-  `completion`: the Bousfield–Kan $\ell$-completion of the classical sphere behind `EtalePi` (decided 2026-12-14;
-  not an étale homotopy type of schemes).
+  inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts). Planned in
+  `research/lean-milestone-4-work-packages.md`, packages 4.2–4.7, nothing built. Konrad to decide first (its §2):
+  whether `SmFtSite` is restricted to separated schemes.
+- [ ] Lean, behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
+  cosimplicial identities of the resolution (the definition does not use them).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
   so that the stabilization does not depend on the sphere `S^{2M,M}` it goes through; a map out of the group level
   `a = b + 1`.

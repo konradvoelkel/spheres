@@ -191,7 +191,11 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     by = {r["name"]: r for r in rows}
     # StableStem is a real definition since 2026-12-07 (TauCeti), no placeholder
     assert "StableStem" not in by
-    assert by["EtalePi.group"]["instance_of"] == ["EtalePi"]
+    # so are the homotopy groups of the completed spheres (BousfieldKan.lean, 2026-12-15): both
+    # statements that use them need no placeholder
+    assert not {"EtalePi", "EtalePi.group"} & set(by)
+    for key in ("bousfield_kan_completion", "etale_s1_aspherical"):
+        assert not BY_KEY[key]["needs"]
     # the abelian Nisnevich sheaves on smooth schemes and their operations are real definitions
     # (SmoothNisnevich.lean, 2026-12-10)
     assert not {
@@ -209,10 +213,11 @@ def test_placeholders_are_ranked_with_their_items() -> None:
     } & set(by)
     # the motivic spaces and spheres are real definitions (MotivicSpace.lean, 2026-12-10)
     assert not {"MotSpace", "MotSphere"} & set(by)
-    assert by["EtalePi"]["statements"] == sum(
-        1 for s in REP["statements"] if "EtalePi" in s["needs"]
+    top = rows[0]
+    assert top["statements"] == sum(
+        1 for s in REP["statements"] if top["name"] in s["needs"]
     )
-    assert sum(by["EtalePi"]["items"].values()) == by["EtalePi"]["statements"]
+    assert sum(top["items"].values()) == top["statements"]
     # the C₂ stable stems are a real definition (EquivariantStable.lean): their tables and rules need
     # no placeholder
     assert "C2StablePi" not in by
@@ -390,7 +395,7 @@ def test_companions_name_atlas_items_and_are_audited(tmp_path: Path) -> None:
 
 def test_classical_statements_need_no_placeholder() -> None:
     """The classical atlases are stated on real definitions only (Konrad's first Lean goal,
-    2026-12-07); a map rule into a placeholder atlas counts for that atlas, so the ℓ-completion
+    2026-12-07); a map rule into another atlas counts for that atlas, so the ℓ-completion
     rule is an étale statement."""
     classical = [
         s
