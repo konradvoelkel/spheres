@@ -73,6 +73,9 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ("freudenthal_iso", ""),
         ("fixed_points_negative", ""),
         ("heller_ormsby_iso", "AtlasMap"),
+        # the unstable realizations are real definitions since 2026-12-15 (RealizationMaps.lean)
+        ("afw_real_mw_line", ""),
+        ("afh_hopf_quadrics_complex", ""),
     ],
 )
 def test_needs_matches_print_axioms(key: str, axioms: str) -> None:

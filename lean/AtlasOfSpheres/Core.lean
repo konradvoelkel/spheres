@@ -32,6 +32,7 @@ import AtlasOfSpheres.SmKTheory
 import AtlasOfSpheres.GrothendieckWittHigher
 import AtlasOfSpheres.AsokFaselSheaves
 import AtlasOfSpheres.BousfieldKan
+import AtlasOfSpheres.RealizationMaps
 import AtlasOfSpheres.EtaMotivic
 
 /-!
@@ -307,11 +308,33 @@ to its completion (`completionHom`, `AtlasOfSpheres/BousfieldKan.lean`). A real 
 noncomputable def etaleCompletion (ℓ n i : ℕ) [NeZero i] : Additive (SpherePi n i) →+ EtalePi ℓ n i :=
   (completionHom ℓ n i).toAdditive
 
+/-- **Complex realization** `π_{a,b}(S^{p,q})(ℂ) → πₐ(Sᵖ)`, the atlas map `complex_unstable`, for
+`a ≥ b + 2` (the abelian level) and `q ≤ p`: `complexUnstable` (`AtlasOfSpheres/RealizationMaps.lean`),
+the map induced on complex points. A real definition since 2026-12-15; that file says what is not
+formalized. -/
+noncomputable def motivicComplex (p q a b : ℕ) (hq : q ≤ p) (hb : b + 2 ≤ a) [NeZero a] :
+    (UnstablePi ℂ (MotSphere ℂ p q) a b).sections →+ Additive (SpherePi p a) :=
+  complexUnstable p q a b hq hb
+
+/-- **Real realization** `π_{a,b}(S^{p,q})(ℝ) → πᵢ(Sᵐ)` for `m = p - q` and `i = a - b`, the atlas map
+`real_unstable`, for `a ≥ b + 2` (the abelian level): `realUnstable`
+(`AtlasOfSpheres/RealizationMaps.lean`), the map induced on complex points with complex conjugation,
+restricted to the fixed points, which are the real points. A real definition since 2026-12-15. -/
+noncomputable def motivicReal (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i) (hb : b + 2 ≤ a)
+    [NeZero i] : (UnstablePi ℝ (MotSphere ℝ p q) a b).sections →+ Additive (SpherePi m i) :=
+  realUnstable p q a b m i hm hi hb
+
+/-- `motivicReal` on the sheaves of groups, for `a ≥ b + 1` and `p ≥ q + 1`. -/
+noncomputable def motivicRealGrp (p q a b m i : ℕ) (hm : p - q = m) (hi : a - b = i)
+    (hb : b + 1 ≤ a) (hq : q + 1 ≤ p) [NeZero i] :
+    (UnstablePiGrp ℝ (MotSphere ℝ p q) a b).sections →+ Additive (SpherePi m i) :=
+  realUnstableGrp p q a b m i hm hi hb hq
+
 /-- Placeholder: the homomorphism that the atlas map `name` induces between two cells. Still used
-for the realizations (`complex_unstable`, `real_unstable`, `complex_stable`,
-`c2_stable_realization`); the stabilizations (`stabClassical`, `c2Stab`, `motivicStab`), the fixed
-points (`c2FixedPoints`, `c2StableFixedPoints`) and the `ℓ`-adic completion (`etaleCompletion`) are
-real definitions. -/
+for the stable realizations (`complex_stable`, `c2_stable_realization`); the stabilizations
+(`stabClassical`, `c2Stab`, `motivicStab`), the fixed points (`c2FixedPoints`,
+`c2StableFixedPoints`), the `ℓ`-adic completion (`etaleCompletion`) and the unstable realizations
+(`motivicComplex`, `motivicReal`, `motivicRealGrp`) are real definitions. -/
 axiom AtlasMap.{v, w} (name : String) (A : Type v) (B : Type w) [AddGroup A] [AddGroup B] : A →+ B
 
 /-! ## Groups that values denote -/

@@ -51,22 +51,22 @@ theorem freudenthal_iso (n i : ℤ) (h : i < (2 * n) - 1) (h1 : 1 ≤ n) (h2 : 0
   sorry
 -- ATLAS-STUB-END: freudenthal_iso
 
--- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:3f4e916654ae76a2
+-- ATLAS-STUB-BEGIN: afw_real_a3_minus_0  sha256:b8399b78b9d498ce
 /-- Atlas map rule `afw_real_a3_minus_0`: Real realization on $\pi_3$ of $\mathbb{A}^3\smallsetminus0$ and its contractions.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afw_real_a3_minus_0 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a - b = 3 ∧ b ≤ 4) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+    Function.Surjective (motivicReal p.toNat q.toNat a.toNat b.toNat (Int.toNat (p - q)) (Int.toNat (a - b)) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_real_a3_minus_0
 
--- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:e8879ed6868073ab
+-- ATLAS-STUB-BEGIN: afw_real_mw_line  sha256:7ed8fc58584f7e2c
 /-- Atlas map rule `afw_real_mw_line`: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afw_real_mw_line (p q a b : ℤ) (h : p = (2 * q) - 1 ∧ q ≥ 2 ∧ a - b = q - 1 ∧ b ≥ 1 ∧ b ≤ q) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Surjective (AtlasMap "real_unstable" ((UnstablePiGrp ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+    Function.Surjective (motivicRealGrp p.toNat q.toNat a.toNat b.toNat (Int.toNat (p - q)) (Int.toNat (a - b)) (by omega) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afw_real_mw_line
@@ -191,42 +191,42 @@ theorem bousfield_kan_completion (ℓ : ℕ) [Fact ℓ.Prime] (n i : ℤ) (h : n
   sorry
 -- ATLAS-STUB-END: bousfield_kan_completion
 
--- ATLAS-STUB-BEGIN: afh_hopf_quadrics_complex  sha256:654b912d36a44800
+-- ATLAS-STUB-BEGIN: afh_hopf_quadrics_complex  sha256:0619894080dfc2d6
 /-- Atlas map rule `afh_hopf_quadrics_complex`: Complex realization hits $\Sigma^{2i+1}\eta$ and $\Sigma^{2i}\eta^2$ on punctured affine spaces over $\mathbb{C}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afh_hopf_quadrics_complex (p q a b : ℤ) (h : q ≥ 2 ∧ p = (2 * q) - 1 ∧ ((a = p + 1 ∧ b = q) ∨ (a = p + 2 ∧ b = q + 1))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Surjective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afh_hopf_quadrics_complex
 
--- ATLAS-STUB-BEGIN: af_a3_realization_onto_pi_12_s5  sha256:35d6ee807f43548f
+-- ATLAS-STUB-BEGIN: af_a3_realization_onto_pi_12_s5  sha256:cb0e372d4a715e6e
 /-- Atlas map rule `af_a3_realization_onto_pi_12_s5`: Complex realization is onto $\pi_{12}(S^5)$ from $\pi_{12,7}(\mathbb{A}^3\smallsetminus0)$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem af_a3_realization_onto_pi_12_s5 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a = 12 ∧ b = 7) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Surjective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: af_a3_realization_onto_pi_12_s5
 
--- ATLAS-STUB-BEGIN: af_sl2_realization_onto_pi_2p_s3  sha256:c078382730be0255
+-- ATLAS-STUB-BEGIN: af_sl2_realization_onto_pi_2p_s3  sha256:56de0906d08f81d8
 /-- Atlas map rule `af_sl2_realization_onto_pi_2p_s3`: Complex realization of $\mathrm{SL}_2$ is onto $\pi_6(S^3)$ and $\pi_{10}(S^3)$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem af_sl2_realization_onto_pi_2p_s3 (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ ((a = 6 ∧ b = 4) ∨ (a = 10 ∧ b = 6))) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Surjective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: af_sl2_realization_onto_pi_2p_s3
 
--- ATLAS-STUB-BEGIN: af_real_realization_a3_onto_pi3_s2  sha256:5fa251a703f02e18
+-- ATLAS-STUB-BEGIN: af_real_realization_a3_onto_pi3_s2  sha256:ac2a0687e9050285
 /-- Atlas map rule `af_real_realization_a3_onto_pi3_s2`: Real realization of $\mathbb{A}^3\smallsetminus0$ is onto $\pi_3(S^2)$ in every weight.
 Status proved; verification citation_checked; base \mathbb{R} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem af_real_realization_a3_onto_pi3_s2 (p q a b : ℤ) (h : p = 5 ∧ q = 3 ∧ a = b + 3 ∧ b ≥ 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) (h7 : 0 ≤ p - q) (h8 : 0 ≤ a - b) [NeZero (Int.toNat (a - b))] :
-    Function.Surjective (AtlasMap "real_unstable" ((UnstablePi ℝ (MotSphere ℝ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi (Int.toNat (p - q)) (Int.toNat (a - b))))) := by
+    Function.Surjective (motivicReal p.toNat q.toNat a.toNat b.toNat (Int.toNat (p - q)) (Int.toNat (a - b)) (by omega) (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: af_real_realization_a3_onto_pi3_s2
@@ -241,32 +241,32 @@ theorem hopf_edge_suspension_iso (n i : ℤ) (h : i = (2 * n) - 1 ∧ (n = 1 ∨
   sorry
 -- ATLAS-STUB-END: hopf_edge_suspension_iso
 
--- ATLAS-STUB-BEGIN: afh_alpha1_squared_realization_onto_pi_9_s3  sha256:dfd815050f57e9aa
+-- ATLAS-STUB-BEGIN: afh_alpha1_squared_realization_onto_pi_9_s3  sha256:d2eb6a0ce5df96de
 /-- Atlas map rule `afh_alpha1_squared_realization_onto_pi_9_s3`: Complex realization is onto $\pi_9(S^3)$ from $\pi_{9,6}$ and $\pi_{9,5}$ of $\mathbb{A}^2\smallsetminus0$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem afh_alpha1_squared_realization_onto_pi_9_s3 (p q a b : ℤ) (h : p = 3 ∧ q = 2 ∧ a = 9 ∧ (b = 6 ∨ b = 5)) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Surjective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Surjective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: afh_alpha1_squared_realization_onto_pi_9_s3
 
--- ATLAS-STUB-BEGIN: complex_realization_morel_diagonal  sha256:b0f8069b459305b7
+-- ATLAS-STUB-BEGIN: complex_realization_morel_diagonal  sha256:46bbf3a745e89623
 /-- Atlas map rule `complex_realization_morel_diagonal`: Complex realization on $\pi_{p,q}(S^{p,q})$ is the isomorphism $\mathrm{GW}(\mathbb{C})\cong\mathbb{Z}$.
 Status proved; verification citation_checked; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem complex_realization_morel_diagonal (p q a b : ℤ) (h : a = p ∧ b = q ∧ p - q ≥ 2 ∧ q ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Bijective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Bijective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: complex_realization_morel_diagonal
 
--- ATLAS-STUB-BEGIN: complex_realization_morel_eta_eta2  sha256:ac5ebef7bba5087c
+-- ATLAS-STUB-BEGIN: complex_realization_morel_eta_eta2  sha256:7ebc875b0d037919
 /-- Atlas map rule `complex_realization_morel_eta_eta2`: Complex realization on Morel's line one and two weights up hits $\eta$ and $\eta^2$.
 Status proved; verification unverified; base \mathbb{C} (requires: none).
 Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem complex_realization_morel_eta_eta2 (p q a b : ℤ) (h : a - b = p - q ∧ (b = q + 1 ∨ b = q + 2) ∧ p - q ≥ 2 ∧ q ≥ 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) [NeZero a.toNat] :
-    Function.Bijective (AtlasMap "complex_unstable" ((UnstablePi ℂ (MotSphere ℂ p.toNat q.toNat) a.toNat b.toNat).sections) (Additive (SpherePi p.toNat a.toNat))) := by
+    Function.Bijective (motivicComplex p.toNat q.toNat a.toNat b.toNat (by omega) (by omega)) := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: complex_realization_morel_eta_eta2

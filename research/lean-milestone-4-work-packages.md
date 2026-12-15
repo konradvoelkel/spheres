@@ -1,6 +1,6 @@
 # Milestone 4: realizations and completion, as work packages (2026-12-15)
 
-> **Status: 4.1–4.4 built, 4.5–4.7 open.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
+> **Status: 4.1–4.6 built, 4.7 open.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
 > those of `lean-milestones-1-2-work-packages.md`.
 
 Removes: `complex_unstable`, `real_unstable`, `complex_stable`, `completion`, `EtalePi`. The map
@@ -46,8 +46,8 @@ That the site with the non-separated schemes gives the same homotopy sheaves is 
 | 4.2 | $X(\mathbb C)$, $X(\mathbb R)$ as spaces, functorial; open immersions, products | – | in TauCeti |
 | 4.3 | Hausdorff, paracompact; étale gives a local homeomorphism; §1 for distinguished squares | 4.4 | built, `ComplexPoints.lean` |
 | 4.4 | The homotopy equivalence of §1 as a statement on topological spaces | – | built, `NisnevichHomotopy.lean` |
-| 4.5 | $W$ is motivically fibrant | 4.3, 4.4 | open |
-| 4.6 | `complex_unstable`, `real_unstable` | 4.5 | open |
+| 4.5 | $W$ is motivically fibrant | 4.3, 4.4 | built, `MappingPresheaf.lean`, `PointsRealization.lean` |
+| 4.6 | `complex_unstable`, `real_unstable` | 4.5 | built, `RealizationMaps.lean` |
 | 4.7 | `complex_stable`, the colimit along the $\mathbb P^1$-suspension | 4.6 | open |
 
 **4.1.** Source: Bousfield–Kan, *Homotopy Limits, Completions and Localizations* (LNM 304), Ch. I, 2.1 (p. 14), 3.3 (p. 19),
@@ -64,7 +64,7 @@ homeomorphism on points (open as a smooth morphism, locally injective since its 
 of a scheme of finite type are second countable, and a point outside $U$ lifts uniquely to $V$. The result is
 `SmFtSite.DistSquare.exists_homotopyEquiv_points`. No implicit function theorem had to be proved here.
 
-**4.5.** The next step. From the homotopy equivalence to the lifting property against `motivicJ`: $W$ must turn the
+**4.5.** Built 2026-12-15. From the homotopy equivalence to the lifting property against `motivicJ`: $W$ must turn the
 homotopy pushout of presheaves into maps out of `DoubleCyl` $\times\,\Delta^n$, and a homotopy equivalence must give the
 extension along the pushout products with $\partial\Delta^n\to\Delta^n$ (the mapping cylinder inclusion of a homotopy
 equivalence is a deformation retract). `motivicJ` also contains the images under $\mathbb G_m\times-$; for them
@@ -77,3 +77,5 @@ only for normality). So 4.3 has to give $X(\mathbb C)$ paracompact.
 
 **4.6.** Also needed: the sections over $\mathrm{Spec}\,\mathbb C$ of the Nisnevich sheafification are those of the presheaf
 (every Nisnevich cover of the spectrum of a field splits), and $\pi_{a,b}(W)(\mathbb C)\to\pi_a(K)$.
+Built 2026-12-15. The loop in $\mathbb C^\times$ is TauCeti's cube map $I\to S^1$, and $z\mapsto z/|z|$ sends it back to that
+cube map exactly. Real realization is the $C_2$-equivariant map followed by the fixed points.

@@ -513,7 +513,7 @@ non-generated `AtlasOfSpheres/TauCeti.lean`, mathlib's homotopy groups of the un
 (`SpherePi`, based at TauCeti's north pole), TauCeti's stable stems (`StableStem`) and the
 stabilization between them (`stabClassical`, the map of `stab_classical`; of the other atlas maps,
 `stab_c2`, `fixed_points_c2_unstable`, `fixed_points_c2_stable`, `stab_motivic` and `completion` are real
-definitions too, the realizations stay the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
+definitions too, and since 2026-12-15 the unstable realizations; the stable ones stay the placeholder `AtlasMap`). What TauCeti proves is proved in the human-owned regions of the stubs,
 with helper lemmas in that file; the audit (§5.3) reports these as proved.
 
 The unstable C₂ atlas followed on 2026-12-10, in the non-generated `AtlasOfSpheres/Equivariant.lean`. For
@@ -772,8 +772,7 @@ maximum of the start, `d` and `q`), sheafifies and includes it into the colimit;
 `Core.lean` is its map on the sections over `Spec k`, for `a ≥ b + 2` (the abelian level), and the generator states
 `stab_motivic` rules with it. Not formalized: that the stabilization does not depend on `M` (needs that the two
 suspensions commute), a map out of the group level `a = b + 1`, and any statement about it. `AtlasMap` remains for
-the realizations (complex, real, `C₂`: no realization functor on motivic spaces is formalized) and the `ℓ`-adic
-completion.
+the stable realizations (complex and `C₂`; the unstable ones are the thirty-first part, the completion the twenty-ninth).
 
 The twelfth part (2026-12-11, `MotivicHomotopySet.lean`, `MotivicPoint.lean`): the set level. `UnstablePiSet k X a b`
 (`a ≥ b`) is `motivicPiSet X (a − b) b`, the Nisnevich sheaf of sets of `V ↦ π_n((Ω_{𝔾_m}^w R X)(V))`: the derived
@@ -1031,6 +1030,17 @@ sequence behind `colim_j π_{m+j,j}(𝟙)`. Commutativity is `KanPiComm.mul_comm
 for `n ≥ 2`, by horn fillings. The route is the atlas's own. Not formalized: that `etaMap` is the multiplication by the
 Hopf map (the Hopf construction, up to a sign that does not change the colimit), that the colimit is the homotopy sheaf of
 `𝟙[η⁻¹]` in `SH(S)`, and that the diagonal computes the double colimit.
+
+The thirty-first part (2026-12-15, `RealizationMaps.lean` and the files it imports): the unstable realizations.
+`motivicComplex p q a b : (UnstablePi ℂ S^{p,q} a b).sections →+ π_a(S^p)` and `motivicReal`, `motivicRealGrp` to
+`π_{a-b}(S^{p-q})`, at the abelian level and (real only) at the level of groups, are definitions. The presheaf
+`Map(T(-), K)` of equivariant maps from the complex points with complex conjugation (or trivial action) to a pointed space
+`K` is motivically fibrant (`MappingPresheaf.lean`, `PointsRealization.lean`), `𝔾_m`-loops of it go to loops of `K` along a loop in the points
+of `𝔾_m` (`RealizationLoops.lean`), and `S^{d+q,q}` maps to it for `K = S^{d+qσ}` (`SphereRealization.lean`). Over a field the
+sections of the homotopy sheaf are those of the presheaf (`BaseSections.lean`). The real map is the `C₂`-equivariant one
+followed by the fixed points. Not formalized: the realization as a functor on the homotopy category and that these are the
+maps it induces (the signs that come from the order of the loop coordinates included), naturality, compatibility with the
+suspensions, and any statement about the maps.
 
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term

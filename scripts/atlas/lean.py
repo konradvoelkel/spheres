@@ -27,8 +27,9 @@ their placeholders. The map `stab_classical` is the real stabilization `stabClas
 (`EquivariantStable.lean`), `fixed_points_c2_stable` the real fixed-point map `c2StableFixedPoints`
 (`EquivariantFixedPoints.lean`), `stab_motivic` the real stabilization `motivicStab` (`MotivicStabilization.lean`, out of
 the abelian level), `completion` the map `etaleCompletion` into the homotopy groups `EtalePi` of the Bousfield–Kan
-completion (`BousfieldKan.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
-surjective; the other maps (the realizations) are the placeholder `AtlasMap`.
+completion (`BousfieldKan.lean`), `complex_unstable` and `real_unstable` the real realizations `motivicComplex`,
+`motivicReal` and `motivicRealGrp` (`RealizationMaps.lean`); a map out of an unstable C₂ cell is a function, stated only as bijective, injective or
+surjective; the other maps (the stable realizations) are the placeholder `AtlasMap`.
 
 Families and rules are quantified over integers; a slot over `ℕ` takes `Int.toNat e` with the
 hypothesis `0 ≤ e`, and the `where` condition becomes a hypothesis over `ℤ`. Of the functions of the
@@ -1795,6 +1796,33 @@ def map_term(map_id: str, a: str, b: str) -> str:
                 f"completion between unexpected cells: {a!r} → {b!r}"
             )
         return f"etaleCompletion {' '.join(dst.groups())}"
+    if map_id in ("complex_unstable", "real_unstable"):
+        # the real realizations (RealizationMaps.lean); their hypotheses follow from the statement's
+        src = re.fullmatch(
+            r"\(UnstablePi(Grp)? (ℂ|ℝ) \(MotSphere \S+ (\S+) (\S+)\) (\S+) (\S+)\)\.sections",
+            a,
+        )
+        arg = r"(\(.+\)|\S+)"
+        dst = re.fullmatch(rf"Additive \(SpherePi {arg} {arg}\)", b)
+        if src is not None and dst is not None:
+            cell = " ".join(src.groups()[2:])
+            if map_id == "real_unstable" and src[2] == "ℝ":
+                if src[1]:
+                    return (
+                        f"motivicRealGrp {cell} {dst[1]} {dst[2]}"
+                        " (by omega) (by omega) (by omega) (by omega)"
+                    )
+                return (
+                    f"motivicReal {cell} {dst[1]} {dst[2]}"
+                    " (by omega) (by omega) (by omega)"
+                )
+            if (
+                map_id == "complex_unstable"
+                and src[2] == "ℂ"
+                and not src[1]
+                and (dst[1], dst[2]) == (src[3], src[5])
+            ):
+                return f"motivicComplex {cell} (by omega) (by omega)"
     return f'AtlasMap "{map_id}" ({a}) ({b})'
 
 

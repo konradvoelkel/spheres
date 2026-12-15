@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Lean: the unstable complex and real realizations are definitions (milestone 4, packages 4.5 and 4.6)
+
+- `RealizationMaps.lean`: `complex_unstable` and `real_unstable` are the maps induced on complex points, and on the fixed
+  points of complex conjugation, so their 9 map rules need no placeholder (none is proved). `AtlasMap` is left for the two
+  stable realizations.
+- Proved on the way: the presheaf of equivariant maps on the points of schemes is motivically fibrant; the points of
+  `𝔾ₘ` over a field are its units; the sections over a field of a Nisnevich sheafification are those of the presheaf.
+
 ## 2026-12-15 — Lean: the sheaves over ℤ_(r) are definitions, a criterion for motivic fibrancy (packages 5.1 and 4.5a)
 
 - `GWSmOverRing` and `WittSheafSmOverRing` are the Nisnevich sheaves of the Grothendieck–Witt and Witt groups of symmetric

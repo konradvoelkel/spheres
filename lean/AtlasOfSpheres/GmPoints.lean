@@ -226,36 +226,6 @@ def gmLoopOfUnits (ε : Bool) (e : C(I, Kˣ)) (h₀ : e 0 = 1) (h₁ : e 1 = 1)
     rw [Equiv.apply_symm_apply, h]
     exact congrArg Units.val (Equiv.apply_symm_apply gmCoord (e (flip ε t))).symm
 
-/-- The loop `t ↦ exp(2πit)` of complex units. -/
-def expLoop : C(I, ℂˣ) where
-  toFun t := ⟨Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)),
-    Complex.exp (-(2 * Real.pi * Complex.I * (t : ℝ))), by rw [← Complex.exp_add]; simp, by
-      rw [← Complex.exp_add]; simp⟩
-  continuous_toFun := Units.isEmbedding_val₀.continuous_iff.2 (by
-    change Continuous fun t : I ↦ Complex.exp (2 * Real.pi * Complex.I * (t : ℝ))
-    fun_prop)
-
-lemma expLoop_val (t : I) : (expLoop t : ℂ) = Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)) :=
-  rfl
-
-lemma expLoop_zero : expLoop 0 = 1 := Units.ext (by simp [expLoop_val])
-
-lemma expLoop_one : expLoop 1 = 1 := Units.ext (by simp [expLoop_val, Complex.exp_two_pi_mul_I])
-
-/-- The loop in the complex points of `𝔾ₘ` over `ℂ`. -/
-def complexGmLoop : complexRealization.GmLoop false :=
-  gmLoopOfUnits _ false expLoop expLoop_zero expLoop_one fun _ ↦ rfl
-
-/-- The loop in the complex points of `𝔾ₘ` over `ℝ`; complex conjugation reverses it. -/
-def c2GmLoop : c2Realization.GmLoop true :=
-  gmLoopOfUnits _ true expLoop expLoop_zero expLoop_one fun t ↦ by
-    change (starRingEnd ℂ) (expLoop t : ℂ) = (expLoop (unitInterval.symm t) : ℂ)
-    rw [expLoop_val, expLoop_val, ← Complex.exp_conj, unitInterval.coe_symm_eq]
-    simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, map_ofNat, Complex.ofReal_sub,
-      Complex.ofReal_one, mul_sub, mul_one, Complex.exp_sub, Complex.exp_two_pi_mul_I, one_div]
-    rw [← Complex.exp_neg]
-    ring_nf
-
 end Loops
 
 end AtlasOfSpheres

@@ -191,8 +191,11 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   `c2StableFixedPoints`: the unstable fixed points followed by the classical stabilization, a map out of the colimit
   because the sign suspension does not change the fixed points and the fixed points of the trivial suspension are
   TauCeti's suspension of the fixed points, both proved), so the two fixed-point map rules mention no placeholder;
-  neither is proved. What `AtlasMap` still stands for: the complex, real and $C_2$ Betti realizations (need a
-  realization functor on motivic spaces, not started).
+  neither is proved. What `AtlasMap` still stands for: the stable complex and
+  $C_2$ realizations (5 statements).
+- The unstable complex and real realizations are real definitions since 2026-12-15 (`RealizationMaps.lean`:
+  `motivicComplex`, `motivicReal`, `motivicRealGrp`), so their 9 map rules mention no placeholder; none is proved, and that
+  the maps are those of the realization functor of the literature is not formalized.
 - The two statements of the étale atlas rest on real definitions since 2026-12-15 (`BousfieldKan.lean`): `EtalePi ℓ n i` is
   $\pi_i$ of the Bousfield–Kan $\mathbb{Z}/\ell$-completion of $S^n$, and the map `completion` is induced by the natural map
   of $S^n$ to it. Neither statement is proved, and the link to the étale homotopy type of schemes is not formalized.

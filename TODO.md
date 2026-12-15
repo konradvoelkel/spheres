@@ -114,7 +114,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
   same sheaves.
 - [ ] Lean, every placeholder replaced by a definition: `research/lean-placeholder-milestones.md`. Milestones 1 to 3 are
-  done; open are the packages of its §2, in that order (5.1, 4.5 to 4.7, 5.3, 5.4, 5.5).
+  done; open are the packages of its §2, in that order (4.7, 5.3, 5.4, 5.5).
 - [ ] Lean, behind `EtaPeriodicPi` (`EtaMotivic.lean`, SPEC §5.1, the thirtieth part): the map `η` on `StablePi`, and that
   the colimit of the sequence is the colimit of the sheaves `StablePi k (m + j) j` along it; that `η` is the Hopf map.
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
@@ -149,11 +149,11 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   proved, SPEC §5.1, the ninth part), that the maps over all of the site have the same injective objects as the
   small set of representatives, and that the sheaves on `SmFtSite` (finite type) and on all of `Sm/k` agree (cover
   density).
-- [ ] Lean, the atlas maps that are still the placeholder `AtlasMap` (SPEC §5.1, the eleventh part). The
-  realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
-  on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
-  inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts). Planned in
-  `research/lean-milestone-4-work-packages.md`, packages 4.5–4.7 are open.
+- [ ] Lean, the atlas maps that are still the placeholder `AtlasMap` (SPEC §5.1, the eleventh part): the stable
+  realizations `complex_stable` and `c2_stable_realization`, packages 4.7 and 5.3 of
+  `research/lean-placeholder-milestones.md`. Needed: that the unstable realizations commute with the suspensions.
+- [ ] Lean, behind the unstable realizations (`RealizationMaps.lean`, SPEC §5.1, the thirty-first part): that they are the
+  maps of a realization functor on the homotopy category, with the signs, and their naturality.
 - [ ] Lean, behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
   cosimplicial identities of the resolution (the definition does not use them).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,
