@@ -144,9 +144,9 @@ SHEAF_OVER_RING_LEAN = {
 }
 
 
-def _sheaf_on_all_morphisms(name: str, fld: str) -> str:
+def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
     """The Lean sheaf on all morphisms of smooth schemes over the base `fld`."""
-    if fld in NOT_A_FIELD:
+    if fld is not None and fld in NOT_A_FIELD:
         return SHEAF_OVER_RING_LEAN.get(name, SHEAF_LEAN[name])
     return SHEAF_LEAN[name]
 
