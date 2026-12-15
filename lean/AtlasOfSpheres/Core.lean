@@ -163,16 +163,24 @@ K-theory in degrees `0` and `-1` on the smooth `k`-schemes with the flat morphis
 invertible their sections over `Spec k` are TauCeti's `WittGrothendieckRing k` and `WittRing k`
 (`GW.sectionsEquiv`, `WittSheaf.sectionsEquiv`). The atlas's values over a field use them. Their
 extensions to all morphisms over a perfect field are `GWSm k` and `WittSheafSm k`
-(`AtlasOfSpheres/SmKTheory.lean`). The sheaves over a base that is not a field are the placeholders
-`GWSmOverRing` and `WittSheafSmOverRing`; no link is stated. -/
+(`AtlasOfSpheres/SmKTheory.lean`). Morel's construction needs a field; over another base the atlas uses
+`GWSmOverRing` and `WittSheafSmOverRing`. -/
 
-/-- Placeholder: the Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a base that is not
-a field, with all morphisms. -/
-axiom GWSmOverRing (k : Type u) [CommRing k] : AbSheaf k
+/-- The Grothendieck–Witt sheaf `𝐆𝐖` on the smooth schemes over a ring `k` in which `2` is invertible,
+with all morphisms: the Nisnevich sheaf associated to the Grothendieck–Witt groups `GW^{[0]}_0(X)` of
+symmetric bounded complexes of vector bundles (`gw0ShiftedSheaf`,
+`AtlasOfSpheres/GrothendieckWittSheaf.lean`). Over a perfect field of characteristic not `2` it should
+be `GWSm k`; that is the Prop `GW00EqGWSm`, not proved. If `2` is not invertible, this is not the
+sheaf of the literature. A real definition since 2026-12-15. -/
+noncomputable def GWSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
+  gw0ShiftedSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) 0
 
-/-- Placeholder: the Witt sheaf `𝐖` on the smooth schemes over a base that is not a field, with
-all morphisms. -/
-axiom WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k
+/-- The Witt sheaf `𝐖` on the smooth schemes over a ring `k` in which `2` is invertible, with all
+morphisms: the Nisnevich sheaf associated to the Witt groups `W^{[0]}(X)` of symmetric bounded complexes
+of vector bundles (`wShiftedSheaf`). If `2` is not invertible, this is not the sheaf of the literature.
+A real definition since 2026-12-15. -/
+noncomputable def WittSheafSmOverRing (k : Type u) [CommRing k] : AbSheaf k :=
+  wShiftedSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) 0
 
 /-- The motivic sphere spectrum's homotopy sheaf `π_{s,w}(𝟙)` over `Spec k`, for all integers
 `s`, `w`: the colimit of the sheaves `π_{s+2n,w+n}(S^{2n,n})` along the `ℙ¹`-suspension

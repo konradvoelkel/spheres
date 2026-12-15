@@ -83,9 +83,9 @@ def test_needs_closes_over_signatures_and_instances() -> None:
     needs = R.Needs(PHS)
     # the sheaves themselves are real definitions (SmoothNisnevich.lean, 2026-12-10)
     assert needs("(KMWSm k 1).sections") == []
-    # the sheaf over a base that is not a field is still a placeholder
     assert needs("(GWSm k).sections") == []
-    assert needs("(GWSmOverRing k).sections") == ["GWSmOverRing"]
+    # over a base that is not a field a definition since 2026-12-15 (GrothendieckWittSheaf.lean)
+    assert needs("(GWSmOverRing k).sections") == []
     # `KMW` on the flat morphisms is a real definition since 2026-12-11 (MilnorWittSheaf.lean)
     assert needs("(KMW k 1).sections") == []
     # the stable sheaf is a real definition too (MotivicStable.lean, 2026-12-10)

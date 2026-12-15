@@ -129,13 +129,14 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   not proved that the unramified classes are those with zero second residue in the Witt ring. The 3 statements
   that use these sections over a field mention no placeholder for them. Of the 7 statements about sheaves on all
   morphisms or over $\mathbb{Z}_{(r)}$, the 5 over a perfect field use the real definitions `GWSm k` and
-  `WittSheafSm k` (`KMWSm` in degrees 0 and $-1$) since 2026-12-14; the 2 over $\mathbb{Z}_{(r)}$ use the placeholders
-  `GWSmOverRing` and `WittSheafSmOverRing`, and what they should mean there is not decided.
+  `WittSheafSm k` (`KMWSm` in degrees 0 and $-1$) since 2026-12-14; the 2 over $\mathbb{Z}_{(r)}$ use
+  `GWSmOverRing` and `WittSheafSmOverRing`, since 2026-12-15 the Nisnevich sheaves of the Grothendieck–Witt and Witt
+  groups of symmetric complexes of vector bundles ($2$ is invertible for the $r>5$ of the statements); that the first
+  agrees over a perfect field with `GWSm` is a statement, neither proved nor assumed (`GW00EqGWSm`).
   Kerz's improved Milnor K-theory is its own object since 2026-12-11 (`MilnorImproved.lean`): `KMImproved k n`,
   the Nisnevich sheaf of $U\mapsto\ker\bigl(K^M_n(\Gamma(U)(t))\to K^M_n(\Gamma(U)(t_1,t_2))\bigr)$ on all
   morphisms, with the map from `KMSymbols`. Its comparison with `KM` is a statement, `ImprovedIsUnramified k n`
   (Kerz 2010, Proposition 10 (8), read; neither proved nor assumed); the map to `KM` is not constructed.
-  `GWSmOverRing` and `WittSheafSmOverRing` are placeholders.
   `GWSheaf k j n` (8 statements) is a real definition since 2026-12-15 (`GrothendieckWittHigher.lean`, after
   Schlichting): for $n\ge2$ the sheaf of $\pi_n$ of the Grothendieck–Witt space of the bounded complexes of vector
   bundles with the duality shifted by $j$, for $n=0$ that of the Grothendieck–Witt groups. Two cases are fixed by

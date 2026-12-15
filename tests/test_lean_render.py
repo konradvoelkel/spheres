@@ -65,7 +65,7 @@ def test_groups(plain: str, group: str) -> None:
         # over a field the sections are those of the definitions on the flat morphisms (WittSheaves.lean)
         ("GW", "ℝ", "(GW ℝ).sections"),
         ("W", "k", "(WittSheaf k).sections"),
-        # these definitions need a field: over ℤ and ℤ_(r) the sections stay with the placeholders
+        # these definitions need a field: over ℤ_(r) the sections are those of the sheaves over a ring
         (
             "GW",
             "(IntLocalization r)",

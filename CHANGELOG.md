@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Lean: the sheaves over ℤ_(r) are definitions, a criterion for motivic fibrancy (packages 5.1 and 4.5a)
+
+- `GWSmOverRing` and `WittSheafSmOverRing` are the Nisnevich sheaves of the Grothendieck–Witt and Witt groups of symmetric
+  complexes of vector bundles, so the two statements over ℤ_(r) need no placeholder (neither is proved).
+- `MotivicFibrantCriterion.lean`: a presheaf of Kan complexes with descent for the empty scheme, the distinguished
+  squares and `𝔸¹` lifts against the generating maps (proved; `MappingPath.lean`, `MappingObject.lean`).
+
 ## 2026-12-15 — Lean: the η-periodic sheaves are a definition (milestone 5, package 5.2)
 
 - `EtaMotivic.lean`: multiplication by `η` on the motivic homotopy presheaves, proved to be natural and to commute with

@@ -135,10 +135,10 @@ SHEAF_SECTIONS_LEAN = {
     "W": "WittSheaf {k}",
 }
 # the bases that are not fields (`BASE_FIELD`): these definitions need a field, so the sections over such a
-# base stay with the placeholder
+# base are those of the sheaf on all morphisms
 NOT_A_FIELD = frozenset({"ℤ", "(IntLocalization r)"})
-# the sheaves on all morphisms over such a base: placeholders (Core.lean). `KMWSm` and `KMSm` have none; no statement
-# needs one, and one that did would not type-check
+# the sheaves on all morphisms over such a base (Core.lean: symmetric complexes of vector bundles). `KMWSm` and
+# `KMSm` have none; no statement needs one, and one that did would not type-check
 SHEAF_OVER_RING_LEAN = {
     "GW": "GWSmOverRing {k}",
     "W": "WittSheafSmOverRing {k}",

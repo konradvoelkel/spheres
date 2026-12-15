@@ -121,39 +121,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   placeholders are definitions). Open of 3.1, style only (the file
   elaborates in 2 s): the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
   are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
-- [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
-  `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
-  morphisms over a Dedekind base).
-  `KM`, `KMW`, `GW`, `WittSheaf` are defined on the smooth schemes with flat morphisms; what is built and
-  decided is in `research/lean-k-theory-sheaves.md` §4, §4.1, §4.2. The order of 2026-12-11 (comparison of
-  the symbols, `KMW`, `GW` and `WittSheaf`, Kerz's improved Milnor K-theory) is through; what is next is
-  Konrad's to say.
-
-  Open for `GW` and `WittSheaf` (the definitions are decided, §4.2 of the note): Morel's Lemma 2.10 in
-  characteristic 2 (needs the Grothendieck–Witt ring of symmetric bilinear forms); the second residue of the
-  Witt ring and that it is the residue of `MilnorWittResidue.lean` under the comparison; that the comparison is
-  a ring isomorphism; the statements $GW(\mathbb{R})\cong\mathbb{Z}^2$ etc. of `Companions.lean` for
-  `(GW ℝ).sections`.
-
-  Open beside it, for `KMW`: Morel's Theorem 2.22; that `kmwToKM` (`MilnorWittComparison.lean`) is an
-  epimorphism of sheaves with kernel $\eta\,\mathbf{K}^{MW}_{n+1}$ (proved over fields and on the sections
-  over $\operatorname{Spec}k$ only; multiplication by $\eta$ as a map of sheaves is not defined); the quotient
-  $K^{MW}_*(R)/\eta$ as a ring isomorphic to $K^M_*(R)$ (the kernel and the surjectivity are proved). The
-  Milnor files (`MilnorSections.lean`,
-  `MilnorNisnevich.lean`, `MilnorSheaf.lean`) repeat the proofs of `UnramifiedSheaf.lean` for Milnor K-theory:
-  rewrite `KM` as an instance of `UnramifiedTheory`.
-
-  Beside Quillen's K-groups (`QuillenK.lean`, `KRing.lean`): Quillen's Theorem 1
-  (`QuillenK.ZeroIsGrothendieckGroup`), and functors between universes.
-
-  Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
-  comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); `ImprovedIsUnramified k n` over every
-  field (Kerz 2010, Proposition 10 (8); `MilnorImproved.lean`), for which first $K^M_n(F)=\hat K^M_n(F)$ for a
-  field (his (4)), the map `KMImproved` to `KM`, and that $\hat K^M_n$ commutes with filtered colimits; that the symbol $\{1+t,1+t\}$ is
-  non-zero in the stalk of `KMSymbols` over $\mathbb{F}_2$ (proved on rings only); on a regular local ring a
-  class of $K^M_n(A)$ that is zero in the fraction field is zero in every residue field (induction on the
-  dimension; the step at one discrete valuation is proved, `map_residue_comp_eq_zero`); `KMPointwise` in
-  degrees 0 and 1; `KMW`, `GW`, `WittSheaf` in characteristic 2, over small fields and over $\mathbb{Z}_{(r)}$.
+- [ ] Lean, the K-theory sheaves (`research/lean-k-theory-sheaves.md` §4): the order of 2026-12-11 is through; what
+  is next is Konrad's to say.
 - [ ] Lean, the map rule `abh_p1_freudenthal_iso` has no statement since π_{a,b} has levels (SPEC §5.1): its range
   reaches a = b, a sheaf of sets. The set level is a definition now; what is missing is the stabilization on it (a
   map of sheaves of sets into the underlying sets of `StablePi`, and the same on the group level `a = b + 1`), or a
