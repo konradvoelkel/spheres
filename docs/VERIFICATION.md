@@ -4442,3 +4442,23 @@ arXiv 0912.2227v2 (sha256 b6e857426837ef2e).
   $k^{\times2}$ | erratum cazanave_2012_corollary_3_11_degree_zero; `pi_2_1_of_s_2_1_alg_closed` (statement, sketch,
   citation note; value unchanged). The row of 2026-12-04 for Example 3.12(1) reports the source as printed
 
+## Log, 2026-12-15 (Claude, the stems 40, 70, 71, 84–87, 90: Lin–Wang–Xu's dataset and the 2023 tables)
+
+Konrad fetched the dataset and asked for these updates. Read by claude-opus-5-5. The dataset
+(`kervaire_csv.rar`, sha256 5c447901c2f12e0d; `proofs_csv.rar`, sha256 de0dca647c8a8d51, parts 1–3; files dated February
+2025) was read by a script of the atlas, as data; the programs were not rerun. The tables of Isaksen–Wang–Xu 2023 were
+read on the page images of arXiv 2001.04511v3 (printed pp. 7, 115, 126) and in the text layer (Table 15, p. 125; Lemmas
+7.26, 7.45, 7.51).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| LWX, arXiv 2412.10876v2 (sha256 226fdd5b7d0078ea) | §§3–4, Notations 3.5, 3.6 (pp. 13–17) | level 9000: permanent cycle; $10000-r$: source, $r$: target of $d_r$; the same for extensions along a cofibre sequence; assumption rows T and conclusion rows D of the Table of Proofs | all items below |
+| LWX dataset | stem 40 | 7 surviving classes, one 2-extension ($8\to10$), nothing undetermined | `iwx_stable_stems_20_90` (cell 40), erratum `iwx_stem_40_two_versions` (resolved) |
+| LWX dataset | stems 70, 71; proofs 2397118–2397119 | $d_5\colon(71,5)\to(70,10)$ non-zero; 8 classes and one 2-extension in 70; in 71 ten $v_1$-torsion classes, 2-extensions $4\to6$, $13\to14\to15$, undetermined on filtration 3 | `classical_stable_pi_70_lwx`, `classical_stable_pi_71_lwx`, erratum `iwx_2023_stems_70_71` (resolved) |
+| LWX dataset | stem 84; proofs 2670051–2670052 | $d_9$ on $(85,6)$ non-zero; 5 classes, 2 is zero on each | `classical_stable_pi_84_lwx` |
+| LWX dataset | stem 85 | 9 classes; 2-extension $13\to14$; only $5\to7$ undetermined | `classical_stable_pi_85_iwx` (narrowed), erratum `iwx_stem_85_alternatives` (resolved) |
+| LWX dataset | stem 90; proof 2653689 | $d_9$ on $(91,6)$ non-zero; 5 $v_1$-torsion classes, $14\to15\to16$, undetermined on filtration 12 | `classical_stable_pi_90_lwx` |
+| IWX 2023, v3 | Table 1, rows 84–87, 90 (p. 7); Table 9 (p. 115); Tables 16, 17 (p. 126) | alternatives in 84, 85, 86, 90, one value in 87; the undecided differentials; null and possible hidden 2-extensions | the same entries, `classical_stable_pi_86_iwx`, `classical_stable_pi_87_iwx_2023` |
+| IWX 2023, v3 | Lemma 7.26 (p. 70), Lemma 7.51 (p. 75) | no hidden 2-extension on $h_1h_3h_6$ nor on $M^2$ | stems 71 and 90 |
+
+The groups of stems 84 and 90 are not stated in a text read here; they are the atlas's conclusion from the two sources.

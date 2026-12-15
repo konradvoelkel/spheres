@@ -2387,15 +2387,19 @@ references:
       Read on the page images of pp. 315–316 (§4, generators for the stems 30 to 45, and the note added in proof), 2026-12-06,
       from a copy supplied by Konrad. The differentials of §3 were not checked.
   - id: BurklundIsaksenXu2024
-    type: preprint
+    type: article
     authors:
       - Robert Burklund
       - Daniel C. Isaksen
       - Zhouli Xu
     title: Classical stable homotopy groups of spheres via F2-synthetic methods
-    year: 2024
+    year: 2026
+    venue: Peking Mathematical Journal
+    volume: '9'
+    pages: 433–455
     arxiv: '2408.00987'
-    note: Read as arXiv v1 (2 Aug 2024, 21 pp.); page numbers are those of that version. No journal reference on arXiv. Determines the 2-primary stems 82 and 83 (Theorem 1.1) by showing that h_6 g + h_2 e_2 is a permanent cycle in the Adams spectral sequence, with F2-synthetic methods; also corrects the values of the 70- and 71-stems given by Isaksen–Wang–Xu (IsaksenWangXu2023), on the strength of announced machine computations.
+    mr: MR5121344
+    note: Read as arXiv v1 (2 Aug 2024, 21 pp.); page numbers are those of that version. Journal data from MathSciNet (MR5121344); the printed version was not compared. Determines the 2-primary stems 82 and 83 (Theorem 1.1) by showing that h_6 g + h_2 e_2 is a permanent cycle in the Adams spectral sequence, with F2-synthetic methods; also corrects the values of the 70- and 71-stems given by Isaksen–Wang–Xu (IsaksenWangXu2023), on the strength of announced machine computations.
   - id: Serre1951
     type: article
     authors: [Jean-Pierre Serre]
@@ -4086,6 +4090,27 @@ references:
     note: >-
       Read as arXiv v1 (20 Jul 2026) on the page images of pp. 1–3, 9 and 11: the introduction on the degree-1
       $\mathbb{A}^1$-Hurewicz map, Example 3.14 and Remark 4.1.
+  - id: LinWangXu2024Machine
+    type: preprint
+    authors:
+      - Weinan Lin
+      - Guozhen Wang
+      - Zhouli Xu
+    title: Machine proofs for Adams differentials and extension problems among CW spectra
+    year: 2024
+    arxiv: '2412.10876'
+    note: 'Read as arXiv v2 (22 Feb 2025), §§1–4; page numbers are those of that version. Describes the dataset `LinWangXu2024Dataset`: the Adams $E_2$-pages, differentials and extensions of 49 spectra at the prime 2, computed by a program that also writes a proof of each result (the Table of Proofs). The paper explains how to read the tables; it states no stable homotopy group.'
+  - id: LinWangXu2024Dataset
+    type: misc
+    authors:
+      - Weinan Lin
+      - Guozhen Wang
+      - Zhouli Xu
+    title: Machine proofs for Adams differentials and extension problems among CW spectra (dataset)
+    year: 2024
+    venue: Zenodo
+    doi: 10.5281/zenodo.14272279
+    note: 'The dataset of `LinWangXu2024Machine`, with the DOI printed there. Read: the plain-text tables `S0_AdamsE2_ss.csv` (differentials of the sphere), `cofseq_S0__C2__S0.csv` (multiplication by 2, from the cofibre sequence of the Moore spectrum) and the first parts of the Table of Proofs, in the files dated February 2025. The atlas reads the tables by a script of its own and did not rerun the programs. In the tables a class of level 9000 is a permanent cycle that is not hit, a level $10000-r$ is a source and a level $r$ a target of $d_r$.'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -12783,14 +12808,14 @@ tables:
     regime: stable
     status: proved
     statement: >-
-      $\pi^s_k$ for $20\le k\le90$ as given by Isaksen, Wang and Xu (Theorem 2.1, Table 1), written as the sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic part, in that order. The cells of stems 20 and 21 are in the table `iwx_stable_stems_20_21` (same source, same values). In Table 1 an integer $n$ is $\mathbb{Z}/n$, $n\cdot m$ is $\mathbb{Z}/n\oplus\mathbb{Z}/m$ and $n^j$ is $(\mathbb{Z}/n)^j$; each group is the direct sum of the three columns. Left out here: the stems where Table 1 gives alternatives (70, 71, 82–87, 90), which are separate open entries, and the stems 51, 60, 61, 62, which have their own entries. The computations up to stem 61 summarize earlier work; from stem 62 on they are new in the authors' work.
+      $\pi^s_k$ for $20\le k\le90$ as given by Isaksen, Wang and Xu (Theorem 2.1, Table 1), written as the sum of the 2-primary $v_1$-torsion, the odd-primary $v_1$-torsion and the $v_1$-periodic part, in that order. The cells of stems 20 and 21 are in the table `iwx_stable_stems_20_21` (same source, same values). In Table 1 an integer $n$ is $\mathbb{Z}/n$, $n\cdot m$ is $\mathbb{Z}/n\oplus\mathbb{Z}/m$ and $n^j$ is $(\mathbb{Z}/n)^j$; each group is the direct sum of the three columns. The value of stem 40 is that of the 2023 paper, $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$ for the 2-primary $v_1$-torsion; the survey has $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$ (erratum `iwx_stem_40_two_versions`). Left out here: the stems where Table 1 of the survey gives alternatives (70, 71, 82–87, 90), which are separate open entries, and the stems 51, 60, 61, 62, which have their own entries. The computations up to stem 61 summarize earlier work; from stem 62 on they are new in the authors' work.
     techniques:
       - {id: adams_spectral_sequence, role: primary}
     citations:
       - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1 (v1, pp. 3–5)', note: read on the rendered pages; the notation is explained on p. 3}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Section 2, paragraph after Theorem 2.1 (v1, p. 3)', note: 'the first and third columns are the 2-primary component, the second and third the odd-primary components'}
       - {ref: IsaksenWangXu2020PNAS, locator: 'Remaining uncertainties, Section 7 (v1, pp. 11–12)', note: 'the stems with alternatives, left out of this table'}
-      - {ref: IsaksenWangXu2023, locator: null, note: the full computation behind Table 1; not read for this table}
+      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 40 (v3, p. 6)', note: 'the value of stem 40; the full computation behind the survey, its other rows not compared for this table'}
       - {ref: Toda1968PJA, locator: 'Corollary 1 (p. 201)', note: 'for every odd p, β₂β₁^p = 0 and the p-component of the (2(p²+2p)(p−1)−4)-stem vanishes; at p = 3 the stem is 56, whose row here has no 3-primary summand; they agree'}
     verification:
       level: citation_checked
@@ -12800,7 +12825,8 @@ tables:
         each row read on the page images and compared with the PDF text layer; the 2-primary parts agree with the 2-primary
         cells of the atlas in stems 20–33, 51, 56 (checked by script). On 2026-12-07 the 3-primary part of stem 56 (none)
         checked against Toda, Proc. Japan Acad. 44 (1968), Corollary 1, p. 201, read on the page image: consistent; the
-        stem $2(p^2+2p)(p-1)-4=56$ at $p=3$ is the atlas's arithmetic.
+        stem $2(p^2+2p)(p-1)-4=56$ at $p=3$ is the atlas's arithmetic. On 2026-12-15 the cell of stem 40 changed to the value of
+        the 2023 paper (row read on 2026-12-06); the dataset of Lin–Wang–Xu, read by a script, gives the same 2-primary group.
     added: '2026-12-04'
     cells:
       - {source: {k: 22}, value: {latex: '(\mathbb{Z}/2)^{2}', plain: (Z/2)^2}}
@@ -12821,7 +12847,7 @@ tables:
       - {source: {k: 37}, value: {latex: '(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/3', plain: (Z/2)^2 + Z/3}}
       - {source: {k: 38}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5', plain: Z/2 + Z/4 + Z/3 + Z/5}}
       - {source: {k: 39}, value: {latex: '(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/3\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/25\oplus\mathbb{Z}/11', plain: (Z/2)^5 + Z/3 + Z/16 + Z/3 + Z/25 + Z/11}}
-      - {source: {k: 40}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/2)^3 + Z/4 + Z/3 + Z/2}}
+      - {source: {k: 40}, value: {latex: '(\mathbb{Z}/2)^{4}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: (Z/2)^4 + Z/4 + Z/3 + Z/2}}
       - {source: {k: 41}, value: {latex: '(\mathbb{Z}/2)^{3}\oplus(\mathbb{Z}/2)^{2}', plain: (Z/2)^3 + (Z/2)^2}}
       - {source: {k: 42}, value: {latex: '\mathbb{Z}/2\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/2', plain: Z/2 + Z/8 + Z/3 + Z/2}}
       - {source: {k: 43}, value: {latex: '\mathbb{Z}/8\oplus\mathbb{Z}/3\oplus\mathbb{Z}/23', plain: Z/8 + Z/3 + Z/23}}
@@ -13077,7 +13103,8 @@ tables:
       odd multiple of $2^m$, $\mathbb{Z}/2$ in stems $\equiv0,2$, $(\mathbb{Z}/2)^2$ in stems $\equiv1$ and $\mathbb{Z}/8$
       in stems $\equiv3 \bmod 8$ (for $k>7$). Each value here is the table's group plus these summands; the sum is the atlas's
       step. Stem 43 is absent from the table and has only its $v_1$-periodic summand. Stem 40 is left out: Ravenel's group
-      there has order $2^7$, Isaksen–Wang–Xu's Table 1 gives $2^6$.
+      there has order $2^7$, as in the 2023 paper of Isaksen, Wang and Xu, while their 2020 survey had $2^6$ (erratum
+      `iwx_stem_40_two_versions`); the value is in `iwx_stable_stems_20_90`.
     sketch: >-
       Adams spectral sequence at the prime 2, with the names of Tangora's thesis; Ravenel adds the Adams–Novikov names.
       The 2-primary parts of the integral stems of Isaksen–Wang–Xu agree in every stem entered here.
@@ -17121,6 +17148,50 @@ entries:
     lean:
       status: none
     added: '2026-12-04'
+  - id: classical_stable_pi_70_lwx
+    atlas: classical_stable
+    title: The 70-stem
+    source:
+      k: 70
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{6}\oplus\mathbb{Z}/4
+      plain: (Z/2)^6 + Z/4
+    statement: "$\\pi^s_{70}\\cong(\\mathbb{Z}/2)^{6}\\oplus\\mathbb{Z}/4$. This is the group that Burklund, Isaksen and Xu state, with the remark that the Adams differential behind it, $d_5(h_1p_1)\\neq0$, came from announced machine computations. Those computations are now published: in the dataset of Lin, Wang and Xu the class of filtration 5 in stem 71 supports a non-zero $d_5$, eight classes survive in stem 70, and multiplication by 2 has exactly one extension, from filtration 6 to 7. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. The odd-primary part and the $v_1$-periodic part are 0. Supersedes the open entry from Isaksen–Wang–Xu's survey; their 2023 value $(\\mathbb{Z}/2)^5\\oplus(\\mathbb{Z}/4)^2$ is withdrawn (erratum `iwx_2023_stems_70_71`)."
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: §1.2 (v1, p. 5)
+        note: states the group; "not proved in this manuscript"
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 70
+        note: eight surviving classes, in filtrations 5, 5, 6, 7, 7, 9, 12, 14; the class (70,10) is hit by d_5 of the class (71,5); one 2-extension, 6 → 7; nothing undetermined about multiplication by 2
+      - ref: LinWangXu2024Dataset
+        locator: Table of Proofs, rows 2397118 and 2397119
+        note: '(70,10) must be a d_5-boundary: the assumption that it is not is refuted'
+      - &id001
+        ref: LinWangXu2024Machine
+        locator: §§3–4, Notations 3.5 and 3.6 (v2, pp. 13–17)
+        note: how the tables are read, and what a machine proof consists of
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 70 (v1, p. 4)
+        note: the odd-primary part and the $v_1$-periodic part
+    supersedes: classical_stable_pi_70_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: 'the group read in Burklund–Isaksen–Xu v1 (2026-12-04); the dataset read by a script on 2026-12-15: order 2^8 and one 2-extension, which gives the same group. That (71,5) is h_1p_1 is the atlas’s identification by stem and filtration'
+    lean:
+      status: none
+    added: '2026-12-15'
   - id: classical_stable_pi_71_iwx
     atlas: classical_stable
     title: The 71-stem (2-primary part not determined)
@@ -17163,6 +17234,47 @@ entries:
     lean:
       status: none
     added: '2026-12-04'
+  - id: classical_stable_pi_71_lwx
+    atlas: classical_stable
+    title: The 71-stem
+    source:
+      k: 71
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8\oplus\mathbb{Z}/16\oplus\mathbb{Z}/27\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13\oplus\mathbb{Z}/19\oplus\mathbb{Z}/37
+      plain: (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37
+    statement: "$\\pi^s_{71}\\cong(\\mathbb{Z}/2)^{5}\\oplus\\mathbb{Z}/4\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/16\\oplus\\mathbb{Z}/27\\oplus\\mathbb{Z}/5\\oplus\\mathbb{Z}/7\\oplus\\mathbb{Z}/13\\oplus\\mathbb{Z}/19\\oplus\\mathbb{Z}/37$: the 2-primary $v_1$-torsion (the first three summands) as Burklund, Isaksen and Xu state it, and the $v_1$-periodic part $\\mathbb{Z}/16\\oplus\\mathbb{Z}/27\\oplus\\mathbb{Z}/5\\oplus\\mathbb{Z}/7\\oplus\\mathbb{Z}/13\\oplus\\mathbb{Z}/19\\oplus\\mathbb{Z}/37$ from Isaksen–Wang–Xu; the odd-primary $v_1$-torsion is 0. Burklund, Isaksen and Xu took the differential $d_5(h_1p_1)\\neq0$ from announced machine computations, which are now published as the dataset of Lin, Wang and Xu. It has ten surviving $v_1$-torsion classes in stem 71, with the 2-extensions $4\\to6$ and $13\\to14\\to15$ (filtrations); it leaves open only whether 2 is zero on the class of filtration 3, $h_1h_3h_6$, and Isaksen–Wang–Xu's Lemma 7.26 says that there is no such extension. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. Supersedes the open entry from the survey."
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: BurklundIsaksenXu2024
+        locator: §1.2 (v1, p. 5)
+        note: states the 2-primary $v_1$-torsion; "not proved in this manuscript"
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 71
+        note: '(71,5) supports d_5; surviving: filtrations 3, 4, 6, 7, 9, 11, 12, 13, 14, 15 and the $v_1$-periodic 33–36; multiplication by 2 on filtration 3 undetermined'
+      - *id001
+      - ref: IsaksenWangXu2023
+        locator: Lemma 7.26 (v3, p. 70); Table 16, row (71, 3, 37) (v3, p. 126)
+        note: no hidden 2 extension on h_1h_3h_6
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 71 (v1, p. 4)
+        note: the odd-primary part and the $v_1$-periodic part
+    supersedes: classical_stable_pi_71_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: 'the group read in Burklund–Isaksen–Xu v1 (2026-12-04); the dataset read by a script and Lemma 7.26 read on 2026-12-15: together they give the same 2-primary group; the sum with the $v_1$-periodic part is the atlas’s own combination'
+    lean:
+      status: none
+    added: '2026-12-15'
   - id: classical_stable_pi_82_bix
     atlas: classical_stable
     title: The 82-stem
@@ -17380,11 +17492,57 @@ entries:
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_84_lwx
+    atlas: classical_stable
+    title: The 84-stem
+    source:
+      k: 84
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/3)^{2}
+      plain: (Z/2)^5 + (Z/3)^2
+    statement: "$\\pi^s_{84}\\cong(\\mathbb{Z}/2)^{5}\\oplus(\\mathbb{Z}/3)^{2}$. The 2023 table of Isaksen, Wang and Xu gives $(\\mathbb{Z}/2)^6$ or $(\\mathbb{Z}/2)^5$ at the prime 2; the choice depends on the one Adams differential $d_9$ from filtration 6 in stem 85 to $M\\Delta h_1d_0$, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu this $d_9$ is non-zero, five classes survive in stem 84 and 2 is zero on all of them. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 84 (v3, p. 7)
+        note: two alternatives at the prime 2
+      - ref: IsaksenWangXu2023
+        locator: Table 9, rows (85, 5, 45) and (85, 6, 44) (v3, p. 115)
+        note: the undecided differentials d_10(h_1f_2) and d_9(τx_{85,6} + h_0^3c_3), both with target a multiple of MΔh_1d_0
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 84
+        note: five surviving classes, in filtrations 4, 6, 9, 10, 14; the class (84,15) is hit by d_9 of the class (85,6); multiplication by 2 is zero on all five
+      - ref: LinWangXu2024Dataset
+        locator: Table of Proofs, rows 2670051 and 2670052
+        note: 'd_9 on (85,6) is not zero: the assumption that the class is a permanent cycle is refuted over the Moore spectrum'
+      - *id001
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 84 (v1, p. 5)
+        note: the odd-primary part and the $v_1$-periodic part
+    supersedes: classical_stable_pi_84_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: the 2023 rows read on the page images of v3 on 2026-12-15; the dataset read by a script. The value is the atlas’s own conclusion from the two, the odd-primary part is that of both tables
+    lean:
+      status: none
+    added: '2026-12-15'
   - id: classical_stable_pi_85_iwx
     atlas: classical_stable
     title: The 85-stem (2-primary part not determined)
-    source: {k: 85}
-    base: {id: integral}
+    source:
+      k: 85
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
@@ -17393,28 +17551,45 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
-        contains: ['(\mathbb{Z}/3)^{2}']
-        note: 'the 2-primary v1-torsion is one of (Z/2)^6 + (Z/4)^2 / (Z/2)^5 + (Z/4)^2 / (Z/2)^4 + (Z/4)^3 / (Z/2)^7 + Z/4 (the last one only in the 2023 paper); linked to the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
-    statement: >-
-      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{85}$ only up to alternatives: $(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{3}$; their 2023 paper adds a fourth, $(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4$ (see the open Dissent entry `iwx_stem_85_alternatives`). The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 1024 in π_85 with order 64 in π_84, or (2) 512 with 32.
+        contains:
+          - (\mathbb{Z}/3)^{2}
+        note: 'the 2-primary v1-torsion is (Z/2)^5 + (Z/4)^2 or (Z/2)^7 + Z/4: it has order 2^9 (Lin–Wang–Xu’s dataset), which leaves two of the four alternatives of Isaksen–Wang–Xu 2023; what decides is whether h_1 f_2 (filtration 5) supports a hidden 2-extension; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
+    statement: 'At the prime 2 the $v_1$-torsion of $\pi^s_{85}$ is $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/4)^{2}$ or $(\mathbb{Z}/2)^{7}\oplus\mathbb{Z}/4$. The 2023 paper of Isaksen, Wang and Xu lists these two, of order $2^9$, and two more of order $2^{10}$, $(\mathbb{Z}/2)^{6}\oplus(\mathbb{Z}/4)^{2}$ and $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/4)^{3}$. In the dataset of Lin, Wang and Xu the Adams differential $d_9$ from filtration 6 in this stem, which the paper leaves undecided, is non-zero, and nine classes survive: the order is $2^9$. What is left is a hidden 2-extension on $h_1f_2$ in filtration 5 (Isaksen–Wang–Xu, Table 17; undetermined in the dataset as well): with it the group is the first of the two, without it the second. The odd-primary $v_1$-torsion is $(\mathbb{Z}/3)^{2}$ and the $v_1$-periodic part $0$.'
     techniques:
-      - {id: adams_spectral_sequence, role: primary}
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 85 (v1, p. 5)'}
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
-      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 85 (v3, p. 7)', note: 'four alternatives for the 2-primary v1-torsion, the fourth (Z/2)^7 + Z/4'}
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 85 (v3, p. 7)
+        note: four alternatives for the 2-primary v1-torsion
+      - ref: IsaksenWangXu2023
+        locator: Table 9, row (85, 6, 44) (v3, p. 115); Tables 16 and 17, rows with s = 85 (v3, p. 126)
+        note: the undecided d_9; no hidden 2 extension on filtrations 7, 8, 9; the possible one on h_1f_2
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85
+        note: nine surviving classes, in filtrations 5, 5, 7, 9, 11, 13, 14, 14, 17; the class (85,6) supports d_9; one 2-extension, 13 → 14; seven classes are shown not to be divisible by 2, only the one of filtration 7 is undetermined
+      - *id001
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 85 (v1, p. 5)
+        note: three alternatives; the odd-primary part
+      - ref: IsaksenWangXu2020PNAS
+        locator: Section 7 (v1, pp. 11–12)
+        note: the remaining uncertainties
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives; the 2023 row read 2026-12-06"
-    lean: {status: none}
+      date: '2026-12-15'
+      note: rows of the 2023 tables read on the page images of v3 and the dataset by a script on 2026-12-15 (the survey on 2026-12-04). That one extension, from filtration 5 to 7, is all that is left is the atlas's reading of the dataset; Table 17 of the paper has it among the possible ones
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_86_iwx
     atlas: classical_stable
     title: The 86-stem (2-primary part not determined)
-    source: {k: 86}
-    base: {id: integral}
+    source:
+      k: 86
+    base:
+      id: integral
     level: sections
     group_kind: abelian
     regime: stable
@@ -17423,21 +17598,33 @@ entries:
       latex: '?'
       plain: '?'
       bounds:
-        contains: ['\mathbb{Z}/3\oplus\mathbb{Z}/5']
-        note: 'the 2-primary v1-torsion is one of (Z/2)^5 + (Z/8)^2 / (Z/2)^4 + (Z/8)^2 / (Z/2)^3 + Z/4 + (Z/8)^2 / (Z/2)^2 + Z/4 + (Z/8)^2; linked to the neighbouring stem: (1) order 2048 in π_86 with order 256 in π_87, or (2) 1024 with 128; the odd-primary v1-torsion and the v1-periodic part are known direct summands'
-    statement: >-
-      Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{86}$ only up to alternatives: $(\mathbb{Z}/2)^{5}\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}$. The odd-primary $v_1$-torsion is $\mathbb{Z}/3\oplus\mathbb{Z}/5$ and the $v_1$-periodic part $0$. Section 7 links the alternatives to those of the neighbouring stem: (1) order 2048 in π_86 with order 256 in π_87, or (2) 1024 with 128.
+        contains:
+          - \mathbb{Z}/3\oplus\mathbb{Z}/5
+        note: the 2-primary v1-torsion is (Z/2)^4 + (Z/8)^2 or (Z/2)^2 + Z/4 + (Z/8)^2, both of order 2^10 (Isaksen–Wang–Xu 2023); the 2020 survey had two more alternatives, of which the paper keeps none; the odd-primary v1-torsion and the v1-periodic part are known direct summands
+    statement: Isaksen, Wang and Xu give the 2-primary $v_1$-torsion of $\pi^s_{86}$ up to two alternatives of the same order $2^{10}$, $(\mathbb{Z}/2)^{4}\oplus(\mathbb{Z}/8)^{2}$ or $(\mathbb{Z}/2)^{2}\oplus\mathbb{Z}/4\oplus(\mathbb{Z}/8)^{2}$ (2023 paper; the 2020 survey listed these and two of order $2^{11}$). What is left are possible hidden 2-extensions in filtrations 6 and 7 (Table 17). The odd-primary $v_1$-torsion is $\mathbb{Z}/3\oplus\mathbb{Z}/5$ and the $v_1$-periodic part $0$.
     techniques:
-      - {id: adams_spectral_sequence, role: primary}
+      - id: adams_spectral_sequence
+        role: primary
     citations:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1 and Table 1, row 86 (v1, p. 5)'}
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Section 7 (v1, pp. 11–12)', note: the remaining uncertainties}
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 86 (v3, p. 7)
+        note: two alternatives for the 2-primary v1-torsion
+      - ref: IsaksenWangXu2023
+        locator: Table 17, rows with s = 86 (v3, p. 126)
+        note: the possible hidden 2 extensions left open
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 86 (v1, p. 5)
+        note: four alternatives; the odd-primary part
+      - ref: IsaksenWangXu2020PNAS
+        locator: Section 7 (v1, pp. 11–12)
+        note: the remaining uncertainties
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-04'
-      note: "the open status is the source's: Table 1 lists alternatives"
-    lean: {status: none}
+      date: '2026-12-15'
+      note: row 86 of the 2023 table and Table 17 read on the page images of v3 on 2026-12-15; the survey read on 2026-12-04
+    lean:
+      status: none
     added: '2026-12-04'
   - id: classical_stable_pi_87_iwx
     atlas: classical_stable
@@ -17468,6 +17655,43 @@ entries:
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_87_iwx_2023
+    atlas: classical_stable
+    title: The 87-stem
+    source:
+      k: 87
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23
+      plain: (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23
+    statement: '$\pi^s_{87}\cong(\mathbb{Z}/2)^{5}\oplus\mathbb{Z}/4\oplus\mathbb{Z}/16\oplus\mathbb{Z}/3\oplus\mathbb{Z}/5\oplus\mathbb{Z}/23$ (Isaksen–Wang–Xu 2023, Table 1: 2-primary $v_1$-torsion $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4$, no odd-primary $v_1$-torsion, and the $v_1$-periodic part). Their 2020 survey still listed four alternatives for the 2-primary $v_1$-torsion; the paper decides among them. Supersedes the open entry from the survey.'
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 87 (v3, p. 7)
+        note: one value, no alternatives
+      - ref: IsaksenWangXu2023
+        locator: Table 9, rows (87, 7, 45), (87, 9, 48), (87, 10, 45) (v3, p. 115); Table 15, rows (87, 7, 45) and (87, 9, 48) (v3, p. 125)
+        note: the last differentials out of stem 87 and the hidden 2 extensions
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 87
+        note: 'compatible: five surviving $v_1$-torsion classes and three more (filtrations 5, 7, 10) whose last differentials the dataset leaves open; the paper decides these'
+    supersedes: classical_stable_pi_87_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: row 87 read on the page image of arXiv 2001.04511v3, printed p. 7, on 2026-12-15; the proofs of the lemmas behind it were not checked
+    lean:
+      status: none
+    added: '2026-12-15'
   - id: classical_stable_pi_90_iwx
     atlas: classical_stable
     title: The 90-stem (2-primary part not determined)
@@ -17497,6 +17721,50 @@ entries:
       note: "the open status is the source's: Table 1 lists alternatives"
     lean: {status: none}
     added: '2026-12-04'
+  - id: classical_stable_pi_90_lwx
+    atlas: classical_stable
+    title: The 90-stem
+    source:
+      k: 90
+    base:
+      id: integral
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: (\mathbb{Z}/2)^{3}\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3
+      plain: (Z/2)^3 + Z/8 + Z/3
+    statement: "$\\pi^s_{90}\\cong(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/8\\oplus\\mathbb{Z}/3$: the 2-primary $v_1$-torsion $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$, the $v_1$-periodic $\\mathbb{Z}/2$ and the odd-primary $\\mathbb{Z}/3$. Isaksen, Wang and Xu give $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/8$ or $(\\mathbb{Z}/2)^2\\oplus\\mathbb{Z}/8$ for the first part; the choice depends on the differential $d_9(h_4^2D_3)$ from stem 91, which their Table 9 marks with a question mark. In the dataset of Lin, Wang and Xu it is non-zero. Five $v_1$-torsion classes survive, with the 2-extensions $14\\to15\\to16$ (filtrations); the dataset leaves open only whether 2 is zero on the class of filtration 12, $M^2$, and Isaksen–Wang–Xu's Lemma 7.51 says that it is. The differentials are machine-proved and published as a dataset; the atlas read the tables and did not rerun the computation. No text read here states the group: the reading is the atlas's. Supersedes the open entry from the survey."
+    techniques:
+      - id: adams_spectral_sequence
+        role: primary
+    citations:
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 90 (v3, p. 7)
+        note: two alternatives at the prime 2
+      - ref: IsaksenWangXu2023
+        locator: Table 9, row (91, 6, 48) (v3, p. 115); Lemma 7.51 (v3, p. 75)
+        note: the undecided d_9(h_4^2D_3); no hidden 2 extension on M^2
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 90
+        note: 'surviving: filtrations 12, 14, 15, 16, 18 and the $v_1$-periodic 46; the class (90,15) is hit by d_9 of the class (91,6); 2-extensions 14 → 15 → 16; multiplication by 2 on filtration 12 undetermined'
+      - ref: LinWangXu2024Dataset
+        locator: Table of Proofs, row 2653689
+        note: d_9 on (91,6) is non-zero
+      - *id001
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1 and Table 1, row 90 (v1, p. 5)
+        note: the odd-primary part and the $v_1$-periodic part
+    supersedes: classical_stable_pi_90_iwx
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: the 2023 rows and Lemma 7.51 read on 2026-12-15 in v3; the dataset read by a script. The value is the atlas’s own conclusion from the two
+    lean:
+      status: none
+    added: '2026-12-15'
   - id: classical_stable_pi_110_three_primary_beta_9_8
     atlas: classical_stable
     title: The 3-primary 110-stem is nonzero
@@ -21303,62 +21571,84 @@ errata:
         Memoir was not checked for a correction.
     added: '2026-12-06'
   - id: iwx_stem_40_two_versions
-    kind: disagreement
-    title: Isaksen–Wang–Xu, the 2-primary part of $\pi^s_{40}$ in the 2020 survey and in the 2023 paper
-    statement: >-
-      The two tables of Isaksen, Wang and Xu differ in stem 40. The survey (arXiv v1 of the PNAS paper) gives the
-      2-primary $v_1$-torsion as $(\mathbb{Z}/2)^3\oplus\mathbb{Z}/4$, so the 2-primary part of $\pi^s_{40}$ has order
-      $2^6$; the 2023 paper gives $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4$, order $2^7$. Both add the $v_1$-periodic
-      $\mathbb{Z}/2$ and the odd-primary $\mathbb{Z}/3$. Ravenel's and Kochman's tables also have order $2^7$. The published
-      PNAS text has not been read.
+    kind: error
+    title: Isaksen–Wang–Xu 2020, Table 1, the 2-primary $v_1$-torsion of $\pi^s_{40}$
+    statement: "The survey of Isaksen, Wang and Xu (arXiv v1 of the PNAS paper) gives the 2-primary $v_1$-torsion of $\\pi^s_{40}$ as $(\\mathbb{Z}/2)^3\\oplus\\mathbb{Z}/4$, so that the 2-primary part has order $2^6$. One summand $\\mathbb{Z}/2$ is missing: their 2023 paper gives $(\\mathbb{Z}/2)^4\\oplus\\mathbb{Z}/4$, order $2^7$ with the $v_1$-periodic $\\mathbb{Z}/2$, and so do Ravenel's and Kochman's tables and the machine computation of Lin, Wang and Xu. The published PNAS text has not been read, so the slip may be one of the arXiv version only."
     sources:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1, Table 1, row 40 (v1, p. 4)', says: '2-primary $v_1$-torsion $2^3\cdot4$, odd-primary 3, $v_1$-periodic 2'}
-      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 40 (v3, p. 6)', says: '2-primary $v_1$-torsion $2^4\cdot4$, odd-primary 3, $v_1$-periodic 2'}
-      - {ref: Ravenel2003, locator: 'Appendix 3, Table A3.3 (pp. 366–368)', says: 'a 2-primary group of order $2^7$ in stem 40, with the omitted $v_1$-periodic summand'}
-      - {ref: Kochman1990, locator: 'Appendix 1 (p. 295)', says: 'order $2^7$ in stem 40'}
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1, Table 1, row 40 (v1, p. 4)
+        says: 2-primary $v_1$-torsion $2^3\cdot4$, odd-primary 3, $v_1$-periodic 2
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 40 (v3, p. 6)
+        says: 2-primary $v_1$-torsion $2^4\cdot4$, odd-primary 3, $v_1$-periodic 2
+      - ref: Ravenel2003
+        locator: Appendix 3, Table A3.3 (pp. 366–368)
+        says: a 2-primary group of order $2^7$ in stem 40, with the omitted $v_1$-periodic summand
+      - ref: Kochman1990
+        locator: Appendix 1 (p. 295)
+        says: order $2^7$ in stem 40
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 40
+        says: 'seven surviving classes (filtrations 4, 4, 5, 6, 8, 10, 19) and one 2-extension, 8 → 10: order $2^7$, $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4$'
     about:
-      - {atlas: classical_stable, source: {k: 40}}
+      - atlas: classical_stable
+        source:
+          k: 40
     resolution:
-      state: open
-      text: >-
-        Three sources against one: the 2023 paper, Ravenel and Kochman agree on order $2^7$, which suggests a slip in the
-        2020 table. Whether the published PNAS version corrects it is not known here.
-    atlas_choice: >-
-      The cell keeps the value of the 2020 table, $(\mathbb{Z}/2)^4\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$, from
-      `iwx_stable_stems_20_90`, until the published PNAS text is read; the 2023 value would be
-      $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$.
+      state: resolved
+      text: The later paper of the same authors corrects the value, and three computations that do not depend on the survey's table agree with it.
+      by:
+        - ref: IsaksenWangXu2023
+          locator: Table 1, row 40 (v3, p. 6)
+        - ref: LinWangXu2024Dataset
+          locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 40
+        - ref: Ravenel2003
+          locator: Appendix 3, Table A3.3 (pp. 366–368)
+    atlas_choice: The cell has the value of the 2023 paper, $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$, in `iwx_stable_stems_20_90` (until 2026-12-15 it had the survey's value).
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-06'
-      note: the two Isaksen–Wang–Xu rows read on arXiv; Ravenel and Kochman as the table `ravenel_stable_stems_34_45_two_primary` records them
+      date: '2026-12-15'
+      note: the two Isaksen–Wang–Xu rows read on arXiv (2026-12-06); Ravenel and Kochman as the table `ravenel_stable_stems_34_45_two_primary` records them; the dataset read by a script on 2026-12-15. Entered as an open disagreement on 2026-12-06
     added: '2026-12-06'
   - id: iwx_stem_85_alternatives
     kind: disagreement
     title: Isaksen–Wang–Xu, the alternatives for $\pi^s_{85}$ in the 2020 survey and in the 2023 paper
-    statement: >-
-      The 2020 survey (arXiv v1 of the PNAS paper) lists three possibilities for the 2-primary $v_1$-torsion of
-      $\pi^s_{85}$: $(\mathbb{Z}/2)^6\oplus(\mathbb{Z}/4)^2$, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ or
-      $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^3$. The 2023 paper lists these three and a fourth,
-      $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$ (order $2^9$, like the second). In the neighbouring stems 84, 86 and 87 the
-      2023 table has fewer alternatives than the survey.
+    statement: 'The 2020 survey (arXiv v1 of the PNAS paper) lists three possibilities for the 2-primary $v_1$-torsion of $\pi^s_{85}$: $(\mathbb{Z}/2)^6\oplus(\mathbb{Z}/4)^2$, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ or $(\mathbb{Z}/2)^4\oplus(\mathbb{Z}/4)^3$. The 2023 paper lists these three and a fourth, $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$ (order $2^9$, like the second). In the neighbouring stems 84, 86 and 87 the 2023 table has fewer alternatives than the survey. The computation of Lin, Wang and Xu leaves the second and the fourth.'
     sources:
-      - {ref: IsaksenWangXu2020PNAS, locator: 'Theorem 2.1, Table 1, row 85 (v1, p. 5)', says: three alternatives}
-      - {ref: IsaksenWangXu2023, locator: 'Table 1, row 85 (v3, p. 7)', says: 'four alternatives, the fourth $2^7\cdot4$'}
-      - {ref: IsaksenWangXu2023, locator: '§1.2 (v3, p. 5)', says: 'from stem 84 on, uncertainties remain in the 2-primary $v_1$-torsion'}
+      - ref: IsaksenWangXu2020PNAS
+        locator: Theorem 2.1, Table 1, row 85 (v1, p. 5)
+        says: three alternatives
+      - ref: IsaksenWangXu2023
+        locator: Table 1, row 85 (v3, p. 7)
+        says: four alternatives, the fourth $2^7\cdot4$
+      - ref: IsaksenWangXu2023
+        locator: §1.2 (v3, p. 5)
+        says: from stem 84 on, uncertainties remain in the 2-primary $v_1$-torsion
+      - ref: IsaksenWangXu2023
+        locator: Table 17, rows (85, 5, 45) and (85, 5, 44) (v3, p. 126)
+        says: possible hidden 2 extensions on $h_1f_2$, not decided
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85
+        says: nine surviving classes, so order $2^9$; one 2-extension from filtration 13 to 14, and one from 5 to 7 undetermined
     about:
-      - {atlas: classical_stable, source: {k: 85}}
+      - atlas: classical_stable
+        source:
+          k: 85
     resolution:
-      state: open
-      text: >-
-        The group stays undetermined in both. Neither text read says whether the survey left a possibility out or the
-        paper keeps one that the survey had excluded.
-    atlas_choice: >-
-      The open entry `classical_stable_pi_85_iwx` lists all four alternatives: the wider list is the safe reading.
+      state: resolved
+      text: The longer list is the right one. The fourth alternative is the case in which $h_1f_2$ supports no hidden 2-extension; the paper leaves this extension open, and so does the dataset. By the dataset the order is $2^9$, so the fourth alternative is even one of the two that remain. Which of the two the group is stays an open problem of the cell, not a disagreement.
+      by:
+        - ref: IsaksenWangXu2023
+          locator: Table 1, row 85 (v3, p. 7); Table 17 (v3, p. 126)
+        - ref: LinWangXu2024Dataset
+          locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stem 85
+    atlas_choice: The entry `classical_stable_pi_85_iwx` stays open and lists the two alternatives of order $2^9$, $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and $(\mathbb{Z}/2)^7\oplus\mathbb{Z}/4$.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-06'
+      date: '2026-12-15'
+      note: the tables read on the page images of v3, the dataset by a script, on 2026-12-15 (first entered 2026-12-06). That the fourth alternative is the case without the extension on $h_1f_2$ is the atlas’s reading
     added: '2026-12-06'
   - id: toda_1965_1966_three_primary_stem_30_32
     kind: disagreement
@@ -22394,66 +22684,47 @@ errata:
   - id: iwx_2023_stems_70_71
     kind: error
     title: Isaksen–Wang–Xu 2023, Table 1, the 2-primary $v_1$-torsion of $\pi^s_{70}$ and $\pi^s_{71}$
-    statement: >-
-      The IHÉS paper of Isaksen, Wang and Xu gives the 2-primary $v_1$-torsion of $\pi^s_{70}$ as
-      $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and that of $\pi^s_{71}$ as
-      $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$, alternative (1) of the 2020 survey in both stems. Its
-      Lemma 5.61 leaves two values of the $\mathbb{C}$-motivic differential $d_5(\tau p_1+h_0^2h_3h_6)$; Table 8 enters
-      $\tau^2h_2^2C'$, with the proof "Lemma 5.61, [15]", where [15] is Burklund–Isaksen–Xu, then in preparation, and
-      Lemma 5.71 makes $\tau h_1p_1$ a permanent cycle. Burklund, Isaksen and Xu later write that the value of Table 8 is
-      incorrect (Lemma 5.61 is correct), that $d_5(h_1p_1)=\lambda^4h_1h_3(\Delta e_1+C_0)$ is non-zero, and that the
-      2-primary $v_1$-torsion is $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$ in stem 70 and
-      $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ in stem 71, alternative (2) of the survey. The hidden 2
-      extension from $h_1h_3H_1$ to $h_1h_3(\Delta e_1+C_0)$ in the 70-stem (Lemma 7.19(3), Table 15) goes too, since its
-      target is zero in $E_\infty$. Their differential comes from announced machine computations, cited as a personal
-      communication, and is not proved in their manuscript.
+    statement: The IHÉS paper of Isaksen, Wang and Xu gives the 2-primary $v_1$-torsion of $\pi^s_{70}$ as $(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/4)^2$ and that of $\pi^s_{71}$ as $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$, alternative (1) of the 2020 survey in both stems. Its Lemma 5.61 leaves two values of the $\mathbb{C}$-motivic differential $d_5(\tau p_1+h_0^2h_3h_6)$; Table 8 enters $\tau^2h_2^2C'$, with the proof "Lemma 5.61, [15]", where [15] is Burklund–Isaksen–Xu, then in preparation, and Lemma 5.71 makes $\tau h_1p_1$ a permanent cycle. Burklund, Isaksen and Xu later write that the value of Table 8 is incorrect (Lemma 5.61 is correct), that $d_5(h_1p_1)=\lambda^4h_1h_3(\Delta e_1+C_0)$ is non-zero, and that the 2-primary $v_1$-torsion is $(\mathbb{Z}/2)^6\oplus\mathbb{Z}/4$ in stem 70 and $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/8$ in stem 71, alternative (2) of the survey. The hidden 2 extension from $h_1h_3H_1$ to $h_1h_3(\Delta e_1+C_0)$ in the 70-stem (Lemma 7.19(3), Table 15) goes too, since its target is zero in $E_\infty$. Their differential comes from announced machine computations, cited as a personal communication, and is not proved in their manuscript. The computations are published since as a dataset with machine proofs.
     sources:
       - ref: IsaksenWangXu2023
         locator: Table 1, rows 70 and 71 (v3, p. 6)
         says: 2-primary $v_1$-torsion $2^5\cdot4^2$ in stem 70 and $2^6\cdot4\cdot8$ in stem 71
       - ref: IsaksenWangXu2023
         locator: Lemma 5.61 (v3, p. 48); Table 8, row (70, 4, 36) (v3, p. 115)
-        says: >-
-          $d_5(\tau p_1+h_0^2h_3h_6)$ is $\tau^2h_2^2C'$ or $\tau^2h_2^2C'+\tau h_3(\Delta e_1+C_0)$; Table 8 enters the
-          first, proof "Lemma 5.61, [15]"
+        says: $d_5(\tau p_1+h_0^2h_3h_6)$ is $\tau^2h_2^2C'$ or $\tau^2h_2^2C'+\tau h_3(\Delta e_1+C_0)$; Table 8 enters the first, proof "Lemma 5.61, [15]"
       - ref: IsaksenWangXu2023
         locator: Lemma 5.71 (v3, p. 51); Lemma 7.19(3) (v3, p. 69)
-        says: >-
-          $\tau h_1p_1$ is a permanent cycle (by Lemma 5.61 and [15]); a hidden 2 extension from $\tau h_1h_3H_1$ to
-          $\tau h_1h_3(\Delta e_1+C_0)$
+        says: $\tau h_1p_1$ is a permanent cycle (by Lemma 5.61 and [15]); a hidden 2 extension from $\tau h_1h_3H_1$ to $\tau h_1h_3(\Delta e_1+C_0)$
       - ref: BurklundIsaksenXu2024
         locator: §1.2 (v1, p. 5)
-        says: >-
-          the value of $d_5(p_1+h_0^2h_3h_6)$ in IWX Table 8 is incorrect, Lemma 5.61 correct; $d_5(h_1p_1)\neq0$; the
-          values of $\pi_{70}$, $\pi_{71}$ in IWX Table 1 "are incorrect"; the corrected values; the hidden 2 extension of
-          IWX Table 15 is incorrect
+        says: the value of $d_5(p_1+h_0^2h_3h_6)$ in IWX Table 8 is incorrect, Lemma 5.61 correct; $d_5(h_1p_1)\neq0$; the values of $\pi_{70}$, $\pi_{71}$ in IWX Table 1 "are incorrect"; the corrected values; the hidden 2 extension of IWX Table 15 is incorrect
       - ref: BurklundIsaksenXu2024
         locator: Table 1, row (70, 4, 4) (v1, p. 2); §1.2 (v1, p. 5); reference [15] (v1, p. 21)
-        says: >-
-          $d_5(p_1+h_0^2h_3h_6)=\lambda^4h_2^2C'+\lambda^4h_3(\Delta e_1+C_0)$ with the proof "[15]", a personal
-          communication of Lin, Wang and Xu (May 2024); "not proved in this manuscript"
+        says: $d_5(p_1+h_0^2h_3h_6)=\lambda^4h_2^2C'+\lambda^4h_3(\Delta e_1+C_0)$ with the proof "[15]", a personal communication of Lin, Wang and Xu (May 2024); "not proved in this manuscript"
+      - ref: LinWangXu2024Dataset
+        locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stems 70 and 71; Table of Proofs, rows 2397118 and 2397119
+        says: $d_5$ from $(71,5)$ to $(70,10)$ is non-zero; orders $2^8$ in stem 70 and $2^{10}$ in the $v_1$-torsion of stem 71
     about:
-      - {atlas: classical_stable, source: {k: 70}}
-      - {atlas: classical_stable, source: {k: 71}}
+      - atlas: classical_stable
+        source:
+          k: 70
+      - atlas: classical_stable
+        source:
+          k: 71
     resolution:
-      state: open
-      text: >-
-        The authors of the table call its values of stems 70 and 71 incorrect and name the differential behind the
-        mistake, so the IHÉS values are withdrawn. The values that replace them rest on announced machine computations that
-        no text read here proves; until a proof is published, the groups are announced, not established.
-    atlas_choice: >-
-      The atlas follows the later source as far as it goes: the entries `classical_stable_pi_70_iwx` and
-      `classical_stable_pi_71_iwx` stay open, list both alternatives of the 2020 survey in their bounds and name the value
-      of Burklund–Isaksen–Xu as stated, not proved; the IHÉS value is cited there, not entered.
+      state: resolved
+      text: 'The authors of the table call its values of stems 70 and 71 incorrect and name the differential behind the mistake. The machine computation they announced is published: in it $d_5(h_1p_1)\neq0$ and the surviving classes and 2-extensions give the corrected groups.'
+      by:
+        - ref: BurklundIsaksenXu2024
+          locator: §1.2 (v1, p. 5)
+        - ref: LinWangXu2024Dataset
+          locator: S0_AdamsE2_ss.csv and cofseq_S0__C2__S0.csv, stems 70 and 71; Table of Proofs, rows 2397118 and 2397119
+    atlas_choice: The atlas has the corrected groups, in `classical_stable_pi_70_lwx` and `classical_stable_pi_71_lwx`; the IHÉS values are not entered.
     verification:
       level: citation_checked
       by: claude-opus-5-5
-      date: '2026-12-07'
-      note: >-
-        Isaksen–Wang–Xu read on the page images of arXiv 2001.04511v3 (printed pp. 6, 48, 51, 69, and 115, Table 8 rotated);
-        Burklund–Isaksen–Xu on the page images of arXiv 2408.00987v1 (pp. 2, 3, 5) and the reference list (text layer).
-        That $\tau h_1p_1$ of Lemma 5.71 is the class whose differential Burklund–Isaksen–Xu call previously believed zero
-        is the atlas's reading of the two texts.
+      date: '2026-12-15'
+      note: Isaksen–Wang–Xu read on the page images of arXiv 2001.04511v3 (printed pp. 6, 48, 51, 69, and 115, Table 8 rotated); Burklund–Isaksen–Xu on the page images of arXiv 2408.00987v1 (pp. 2, 3, 5) and the reference list (text layer). That $\tau h_1p_1$ of Lemma 5.71 is the class whose differential Burklund–Isaksen–Xu call previously believed zero is the atlas's reading of the two texts. On 2026-12-15 the dataset was read by a script of the atlas; the programs behind it were not rerun. Open until then.
     added: '2026-12-07'
   - id: gi_2016_thm_1_1_k_range
     kind: misprint

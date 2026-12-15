@@ -97,9 +97,6 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
 - [ ] Papers to obtain for the literature campaign: `research/literature/for-konrad-pdfs.md` (local), §1 (Oda 1979;
   Oka's three Hiroshima papers, open access on Project Euclid; lower priority Morel's rationalized preprint, Mimura's
   Handbook chapter, Friedlander AM 104) and §2 (cited pre-1960 classics); §3 lists what could not be obtained.
-- [ ] Isaksen–Wang–Xu's 2023 table against the 2020 survey (decisions 36–37, local sheet): stem 40 (open Dissent entry
-  `iwx_stem_40_two_versions`; the 2023 value agrees with Ravenel and Kochman), and stems 84, 86, 87, which the 2023 table
-  narrows (87 determined). Before entering: a check that no later paper revises 84–87.
 - [ ] Problem statuses from C-25/D-18, as entered unless Konrad says otherwise: `morel_rational_witt_cohomology_conjecture` is `proved` on DFJK's word (Morel's form uses Nisnevich cohomology of $S$, theirs Zariski cohomology of $S_\mathbb{Q}$; not compared); `smooth_models_of_motivic_spheres` is `partly` as of ADF v3 (2015), later work on their Conjecture 2.3.3 not searched. DFJK's introduction (p. 9) prints the Adams weight as $(n)$, Corollary 6.2 as $(i)$: an erratum entry only if wanted.
 
 - [ ] Lean, unstable C₂ (`Equivariant.lean`, `RepSphereSmash.lean`, `EquivariantSmash.lean`, `EquivariantHomotopy.lean`,

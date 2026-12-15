@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 — Stable stems 70, 71, 84, 87 and 90 determined, 40 corrected
+
+- The published machine computation of Lin, Wang and Xu decides the Adams differentials that Isaksen–Wang–Xu left open:
+  $\pi^s_{70}$ and $\pi^s_{71}$ have the values Burklund–Isaksen–Xu announced, $\pi^s_{84}=(\mathbb{Z}/2)^5\oplus(\mathbb{Z}/3)^2$,
+  $\pi^s_{90}=(\mathbb{Z}/2)^3\oplus\mathbb{Z}/8\oplus\mathbb{Z}/3$; $\pi^s_{85}$ is down to two alternatives. $\pi^s_{87}$ is from the
+  2023 paper, which also narrows $\pi^s_{86}$.
+- $\pi^s_{40}$ has the value of the 2023 paper, $(\mathbb{Z}/2)^5\oplus\mathbb{Z}/4\oplus\mathbb{Z}/3$ (the 2020 survey has one $\mathbb{Z}/2$ less).
+- Three Dissent entries are resolved: `iwx_stem_40_two_versions`, `iwx_stem_85_alternatives`, `iwx_2023_stems_70_71`.
+
 ## 2026-12-15 — Lean: the unstable complex and real realizations are definitions (milestone 4, packages 4.5 and 4.6)
 
 - `RealizationMaps.lean`: `complex_unstable` and `real_unstable` are the maps induced on complex points, and on the fixed

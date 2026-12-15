@@ -396,4 +396,59 @@ theorem classical_stable_pi_70_iwx :
   sorry
 -- ATLAS-STUB-END: classical_stable_pi_70_iwx
 
+-- ATLAS-STUB-BEGIN: classical_stable_pi_70_lwx  sha256:cd6f967b6576219f
+/-- Atlas `classical_stable_pi_70_lwx`: The 70-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^6 + Z/4.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_70_lwx/ -/
+theorem classical_stable_pi_70_lwx :
+    Nonempty (StableStem 70 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_70_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_71_lwx  sha256:def249400c3ff4a6
+/-- Atlas `classical_stable_pi_71_lwx`: The 71-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/8 + Z/16 + Z/27 + Z/5 + Z/7 + Z/13 + Z/19 + Z/37.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_71_lwx/ -/
+theorem classical_stable_pi_71_lwx :
+    Nonempty (StableStem 71 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 8 × ZMod 16 × ZMod 27 × ZMod 5 × ZMod 7 × ZMod 13 × ZMod 19 × ZMod 37) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_71_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_84_lwx  sha256:b5f46d13058100d0
+/-- Atlas `classical_stable_pi_84_lwx`: The 84-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + (Z/3)^2.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_84_lwx/ -/
+theorem classical_stable_pi_84_lwx :
+    Nonempty (StableStem 84 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × (ZMod 3 × ZMod 3)) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_84_lwx
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_87_iwx_2023  sha256:e2e81fc9d562d630
+/-- Atlas `classical_stable_pi_87_iwx_2023`: The 87-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^5 + Z/4 + Z/16 + Z/3 + Z/5 + Z/23.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_87_iwx_2023/ -/
+theorem classical_stable_pi_87_iwx_2023 :
+    Nonempty (StableStem 87 ≃+ (ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2 × ZMod 2) × ZMod 4 × ZMod 16 × ZMod 3 × ZMod 5 × ZMod 23) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_87_iwx_2023
+
+-- ATLAS-STUB-BEGIN: classical_stable_pi_90_lwx  sha256:94099693f4b68a24
+/-- Atlas `classical_stable_pi_90_lwx`: The 90-stem.
+Status proved; verification citation_checked; base spaces (integral) (requires: none).
+Value: (Z/2)^3 + Z/8 + Z/3.
+See https://spheres.konradvoelkel.com/classical-stable/e/classical_stable_pi_90_lwx/ -/
+theorem classical_stable_pi_90_lwx :
+    Nonempty (StableStem 90 ≃+ (ZMod 2 × ZMod 2 × ZMod 2) × ZMod 8 × ZMod 3) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: classical_stable_pi_90_lwx
+
 end AtlasOfSpheres.ClassicalStable
