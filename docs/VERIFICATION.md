@@ -4493,3 +4493,19 @@ atlas, and $(\mathbb{Z}/3)^3$ at $(9,56)$, there is no failure.
 
 Konrad's decision of 2026-12-15: the four groups that the atlas derives and no source states are entered, marked as the
 atlas's conclusion (`toda_pi_65_s_9_three_primary`, `c2_stable_pi_15_12` and its neighbours); nothing new was read for them.
+
+## Log, 2026-12-15 (Claude, five papers found through MathSciNet)
+
+Read by claude-opus-5-5, in the text layer; "image" marks the pages read on the rendered page too.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Greenlees–Quigley, arXiv 2205.02382v2 (sha256 a194a8044893218e) | Theorem 2.3 (p. 4); Prop. 6.1, Remark 6.2 (p. 6, image) | the rank of $\pi^{C_2}_V$: 2 at $V=0$, 1 elsewhere on $\mathbb{Z}\{\sigma\}$ and $\mathbb{Z}\{2(1-\sigma)\}$, else 0 | the families `greenlees_quigley_rational_c2_*`; confirmation of `heller_ormsby_rational_c2_zero`, `segal_rational_c2_finite` |
+| Belmont–Xu–Zhang, arXiv 2211.04611v1 (sha256 01f171da34f7e299) | complete; Theorems 1.1, 1.3, 2.2, 2.4, Cor. 1.4 (pp. 2–4, image) | additive basis and ring structure modulo nilpotents; the same ranks | note `c2_stems_modulo_nilpotents`, the same families, erratum `bxz_2022_theorem_1_3_index` |
+| Dong, New York J. Math. 32 (2026) (sha256 f5fca8c5f0b1dbda) | §1 (pp. 155–158), Prop. 3.1 (p. 165), §5 (pp. 178–193); p. 189, image | $q=1-\epsilon$, $\eta h=h\eta=0$ on $S^{3,2}$, three nontrivial brackets; Cazanave's co-diagonal is the one of $S^1\wedge\mathbb{G}_m$ | note `unstable_null_hopf_relations`, `pi_5_3_of_s_3_2_c`, `pi_6_4_of_s_3_2_c`, reference `Cazanave2012` |
+| Dong, arXiv 2503.19816v1 (sha256 b0c1780b68e1c721) | §1 (p. 3, image), Lemma 2.7 (p. 13), Cor. 3.5–3.10 (pp. 26–38; pp. 29, 38, image) | $\eta\nu=0$, $\nu\eta=0$, $\nu=-\epsilon\nu$, $2\nu^2=0$ unstably; three nontrivial brackets | the same note, erratum `dong_2025_corollary_3_8_diagonal` |
+| Dong, arXiv 2402.15906v1 (sha256 1366a6fb1e1c236d) | introduction (pp. 1–6), statements of §§2.2–2.3, 3.4 | unstable motivic Toda brackets and their rules | the same note |
+| Dugger–Isaksen, arXiv 1307.6596v2 | introduction, Prop. 5.4 (p. 24) | $\eta\nu=0$ stably | the same note |
+
+The proofs of Dong's Propositions 3.1 (both papers), 3.2–3.4 and 5.2 were not checked. The ranks were compared by a script with
+all 229 determined cells of the $C_2$-stable atlas: no disagreement.

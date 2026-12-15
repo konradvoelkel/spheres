@@ -1604,7 +1604,8 @@ references:
       Read as arXiv v1 (13 Jan 2020); page numbers are those of that version. Journal data from the bibliography of Burklund–Isaksen–Xu (arXiv 2408.00987v1, reference [13]), the DOI from the arXiv record. A survey with the table of $\pi^s_k$ for $k\le90$ (Theorem 2.1, Table 1), each group as the direct sum of its 2-primary $v_1$-torsion, its odd-primary $v_1$-torsion and its $v_1$-periodic part; the computations behind it are in Isaksen–Wang–Xu, *Stable homotopy groups of spheres: from dimension 0 to 90* (IsaksenWangXu2023).
   - id: Cazanave2012
     type: article
-    authors: [Christophe Cazanave]
+    authors:
+      - Christophe Cazanave
     title: Algebraic homotopy classes of rational functions
     year: 2012
     venue: Annales scientifiques de l'École normale supérieure (4)
@@ -1612,10 +1613,7 @@ references:
     pages: 511–534
     arxiv: '0912.2227'
     doi: 10.24033/asens.2172
-    note: >-
-      Read as arXiv v2 (23 Dec 2009). The journal reference and DOI were checked against the publisher record (Numdam) on 2026-12-04.
-      Base point of $\mathbb{P}^1$ at $\infty$; $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}$ is the atlas's sections of
-      $\pi_{2,1}(S^{2,1})$. Its [9] is a preprint of Morel's book with another numbering ("theorem 4.36").
+    note: Read as arXiv v2 (23 Dec 2009). The journal reference and DOI were checked against the publisher record (Numdam) on 2026-12-04. Base point of $\mathbb{P}^1$ at $\infty$; $[\mathbb{P}^1,\mathbb{P}^1]^{\mathbb{A}^1}$ is the atlas's sections of $\pi_{2,1}(S^{2,1})$. Its [9] is a preprint of Morel's book with another numbering ("theorem 4.36"). Lemma B.4 gives a co-diagonal on $\mathbb{P}^1$ without showing that it is the one of $S^1\wedge\mathbb{G}_m$; Dong proves this (`Dong2026NullHopf`, Proposition 3.1, pp. 163–165).
   - id: AsokWickelgrenWilliams2017
     type: article
     authors: [Aravind Asok, Kirsten Wickelgren, Ben Williams]
@@ -4139,6 +4137,63 @@ references:
     year: 1967
     venue: Memoirs of the American Mathematical Society, No. 72
     note: 'Read on page images of a scan: Table 4.1 (the 2-primary stable homotopy of stunted projective spaces $P_n$, by $n$ mod 16; the rows $k\geq15$ on p. 7) and the remarks on group extensions (p. 51).'
+  - id: GreenleesQuigley2022
+    type: preprint
+    authors:
+      - J. P. C. Greenlees
+      - J. D. Quigley
+    title: Ranks of $RO(G)$-graded stable homotopy groups of spheres for finite groups $G$
+    year: 2022
+    arxiv: '2205.02382'
+    note: Read as arXiv v2 (19 May 2022), §§1–6.1. MathSciNet lists it as MR4569751; the published version was not read. Everything from §2 on is rational. Its $\pi^{C_2}_V$ with $V=(s-w)+w\sigma$ is the atlas's $\pi^{C_2}_{s,w}$, so $\mathbb{Z}\{\sigma\}$ is the line $s=w$ and $\mathbb{Z}\{2(1-\sigma)\}$ the even weights of the stem $0$.
+  - id: BelmontXuZhang2022
+    type: preprint
+    authors:
+      - Eva Belmont
+      - Zhouli Xu
+      - Shangjie Zhang
+    title: The reduced ring of the $RO(C_2)$-graded $C_2$-equivariant stable stems
+    year: 2022
+    arxiv: '2211.04611'
+    note: Read as arXiv v1 (8 Nov 2022), complete. Published in Proc. Amer. Math. Soc. Ser. B (2024, DOI 10.1090/bproc/203, MR4685813); the published version was not read. Its $\pi^{C_2}_{s,w}$ is the atlas's. Its $\eta$ is the negative of the usual one, so that $\Phi^{C_2}(\eta)=2$ (§2.2).
+  - id: Dong2026NullHopf
+    type: article
+    authors:
+      - Xiaowen Dong
+    title: An unstable motivic null-Hopf relation
+    year: 2026
+    venue: New York Journal of Mathematics
+    volume: '32'
+    pages: 155–196
+    note: "Read in the journal's PDF (open access, nyjm.albany.edu/j/2026/32-6.html): §§1, 5 and the statements of §§2–4; the proofs of §§3 and 4 were not checked. Part of the author's thesis (`Dong2024TodaBrackets`). The base is $\\operatorname{Spec}\\mathbb{Z}$. Its $S^{s+(w)}=S^s\\wedge\\mathbb{G}_m^{\\wedge w}$ is the atlas's $S^{s+w,w}$, and a map is indexed by its target. Some references in §5 (Lemma 3.4.5, Corollary 3.4.8) still carry the numbers of the thesis: they are Proposition 5.5 and Corollary 5.7."
+  - id: Dong2024TodaBrackets
+    type: preprint
+    authors:
+      - Xiaowen Dong
+    title: Motivic Toda brackets
+    year: 2024
+    arxiv: '2402.15906'
+    note: 'Read as arXiv v1 (24 Feb 2024): the introduction and the statements of §§2.2–2.3 and 3.4; the proofs were not checked. Doctoral thesis (Osnabrück). Toda brackets in the unstable motivic homotopy category over a noetherian base of finite dimension; §3 is the article `Dong2026NullHopf`.'
+  - id: Dong2025TodaBracketsII
+    type: preprint
+    authors:
+      - Xiaowen Dong
+    title: Motivic Toda brackets II
+    year: 2025
+    arxiv: '2503.19816'
+    note: 'Read as arXiv v1 (25 Mar 2025): §1, the statements of §2, and Corollaries 3.5–3.10 with their proofs; the long diagrams behind Propositions 3.1–3.4 were not checked. The base is $\operatorname{Spec}\mathbb{Z}$; indexing as in `Dong2026NullHopf`. Its reference [Don24] is the thesis `Dong2024TodaBrackets`, arXiv 2402.15906; the arXiv number printed there (1409.0473) is another one.'
+  - id: DuggerIsaksen2013
+    type: article
+    authors:
+      - Daniel Dugger
+      - Daniel C. Isaksen
+    title: Motivic Hopf elements and relations
+    year: 2013
+    venue: New York Journal of Mathematics
+    volume: '19'
+    pages: 823–871
+    arxiv: '1307.6596'
+    note: 'Read as arXiv v2: the introduction and Proposition 5.4 ($\eta\nu=0$, stably).'
 rules:
   - id: morel_vanishing
     atlas: motivic_unstable
@@ -8480,31 +8535,42 @@ families:
     localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
   - id: heller_ormsby_rational_c2_zero
     atlas: c2_stable
-    title: 'Rationally, $\pi^{C_2}_{0,0}$ is $\mathbb{Q}\oplus\mathbb{Q}$ (Heller–Ormsby)'
-    params: [s, w]
+    title: Rationally, $\pi^{C_2}_{0,0}$ is $\mathbb{Q}\oplus\mathbb{Q}$ (Heller–Ormsby)
+    params:
+      - s
+      - w
     where: s == 0 and w == 0
-    source: {s: s, w: w}
-    base: {id: C2}
+    source:
+      s: s
+      w: w
+    base:
+      id: C2
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
-    value: {latex: '\mathbb{Q}\oplus\mathbb{Q}', plain: 'Q + Q'}
-    statement: >-
-      **Rationalized.** $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$.
+    value:
+      latex: \mathbb{Q}\oplus\mathbb{Q}
+      plain: Q + Q
+    statement: '**Rationalized.** $\pi^{C_2}_{0,0}\otimes\mathbb{Q}\cong\mathbb{Q}\oplus\mathbb{Q}$.'
     techniques: []
     citations:
-      - {ref: HellerOrmsby2014Galois, locator: 'Proposition 2.12 (v3, p. 10)', note: 'π_0(S_{C2})_Q = Q ⊕ Q, π_n(S_{C2})_Q = 0 for every integer n ≠ 0; X_Q the Bousfield localization at MQ, [Y, X_Q] = [Y, X] ⊗ Q for compact Y'}
+      - ref: HellerOrmsby2014Galois
+        locator: Proposition 2.12 (v3, p. 10)
+        note: π_0(S_{C2})_Q = Q ⊕ Q, π_n(S_{C2})_Q = 0 for every integer n ≠ 0; X_Q the Bousfield localization at MQ, [Y, X_Q] = [Y, X] ⊗ Q for compact Y
+      - ref: GreenleesQuigley2022
+        locator: Proposition 6.1 (v2, p. 6)
+        role: confirmation
+        note: rank 2 for V = 0
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-06'
-      note: >-
-        Read on the page image of arXiv 1401.4728v3, p. 10. Their $\pi_n$ is $[S^n,-]_{C_2}$ with trivial action, the
-        atlas's $\pi^{C_2}_{n,0}$; that for the sphere the homotopy of $\mathbb{S}_{\mathbb{Q}}$ is $\pi_*\otimes\mathbb{Q}$ is
-        their remark on compact $Y$. The proposition covers only the weight $w=0$.
+      note: Read on the page image of arXiv 1401.4728v3, p. 10. Their $\pi_n$ is $[S^n,-]_{C_2}$ with trivial action, the atlas's $\pi^{C_2}_{n,0}$; that for the sphere the homotopy of $\mathbb{S}_{\mathbb{Q}}$ is $\pi_*\otimes\mathbb{Q}$ is their remark on compact $Y$. The proposition covers only the weight $w=0$.
     added: '2026-12-06'
-    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+    localization:
+      kind: rationalization
+      note: the groups tensored with $\mathbb{Q}$
   - id: heller_ormsby_rational_c2_integer_degrees
     atlas: c2_stable
     title: 'Rationally, the $C_2$-equivariant stems of weight $0$ vanish in nonzero degree (Heller–Ormsby)'
@@ -10486,36 +10552,45 @@ families:
     added: '2026-12-07'
   - id: segal_rational_c2_finite
     atlas: c2_stable
-    title: 'Rationally, $\pi^{C_2}_{s,w}$ vanishes off the lines $s=0$ and $s=w$ (Segal)'
-    params: [s, w]
+    title: Rationally, $\pi^{C_2}_{s,w}$ vanishes off the lines $s=0$ and $s=w$ (Segal)
+    params:
+      - s
+      - w
     where: s != 0 and s != w
-    source: {s: s, w: w}
-    base: {id: C2}
+    source:
+      s: s
+      w: w
+    base:
+      id: C2
     level: sections
     group_kind: abelian
     regime: stable
     status: proved
-    value: {latex: '0', plain: '0'}
-    statement: >-
-      **Rationalized.** $\pi^{C_2}_{s,w}\otimes\mathbb{Q}=0$ whenever $s\neq0$ and $s\neq w$: there the group is finite.
-      On the line $w=0$ this is also `heller_ormsby_rational_c2_integer_degrees`. For a finite
-      group $G$ Segal shows that the stable maps $\{S^V;S^W\}_G$ form a finitely generated group, finite unless
-      $\dim V^H=\dim W^H$ for some subgroup $H$. For $G=C_2$ the subgroup $e$ compares the underlying dimensions, which
-      differ by the stem $s$, and $C_2$ the fixed dimensions, which differ by $s-w$.
+    value:
+      latex: '0'
+      plain: '0'
+    statement: '**Rationalized.** $\pi^{C_2}_{s,w}\otimes\mathbb{Q}=0$ whenever $s\neq0$ and $s\neq w$: there the group is finite. On the line $w=0$ this is also `heller_ormsby_rational_c2_integer_degrees`. For a finite group $G$ Segal shows that the stable maps $\{S^V;S^W\}_G$ form a finitely generated group, finite unless $\dim V^H=\dim W^H$ for some subgroup $H$. For $G=C_2$ the subgroup $e$ compares the underlying dimensions, which differ by the stem $s$, and $C_2$ the fixed dimensions, which differ by $s-w$.'
     techniques: []
     citations:
-      - {ref: Segal1971, locator: 'Corollary after Proposition 5 (p. 61)', note: '{S^V; S^W}_G is finite unless dim V^H = dim W^H for some subgroup H of G'}
-      - {ref: Segal1971, locator: 'Proposition 5 and the sentence before the Corollary (p. 61)', note: 'ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated'}
+      - ref: Segal1971
+        locator: Corollary after Proposition 5 (p. 61)
+        note: '{S^V; S^W}_G is finite unless dim V^H = dim W^H for some subgroup H of G'
+      - ref: Segal1971
+        locator: Proposition 5 and the sentence before the Corollary (p. 61)
+        note: ω^α_G(X) ⊗ Q ≅ ⊕_H H^{α_H}(X^H; Q)^{W_H}, α_H = dim V^H − dim W^H; {S^V; S^W}_G is finitely generated
+      - ref: GreenleesQuigley2022
+        locator: Proposition 6.1 (v2, p. 6)
+        role: confirmation
+        note: rank 0 outside ℤ{σ} ∪ ℤ{2(1−σ)}; they cover s = 0 with w odd too
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-07'
-      note: >-
-        Read on the page image of the scan, p. 61 (170 dpi). The translation is the atlas's: $\pi^{C_2}_{s,w}$ is
-        $\{S^{a+b\sigma};S^{c+d\sigma}\}_{C_2}$ with $(a+b)-(c+d)=s$ and $a-c=s-w$, so the condition of the Corollary is
-        $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\mathbb{Q}$ is $0$.
+      note: "Read on the page image of the scan, p. 61 (170 dpi). The translation is the atlas's: $\\pi^{C_2}_{s,w}$ is $\\{S^{a+b\\sigma};S^{c+d\\sigma}\\}_{C_2}$ with $(a+b)-(c+d)=s$ and $a-c=s-w$, so the condition of the Corollary is $s=0$ ($H=e$) or $s=w$ ($H=C_2$); a finite group tensored with $\\mathbb{Q}$ is $0$."
     added: '2026-12-07'
-    localization: {kind: rationalization, note: 'the groups tensored with $\mathbb{Q}$'}
+    localization:
+      kind: rationalization
+      note: the groups tensored with $\mathbb{Q}$
   - id: ormsby_padic_witt_line_q1
     atlas: motivic_stable
     title: 'The Witt line over a $p$-adic field, $q\equiv1\bmod4$: $(\mathbb{Z}/2)^4$'
@@ -10978,6 +11053,128 @@ families:
       kind: completion
       at: 2
       note: the $2$-complete sphere over a $p$-adic field, $p>2$ (the paper writes $\pi_\star\mathbb{1}^\wedge_2$)
+  - id: greenlees_quigley_rational_c2_fixed_line
+    atlas: c2_stable
+    title: Rationally, $\pi^{C_2}_{s,s}$ is $\mathbb{Q}$ for $s\neq0$
+    params:
+      - s
+      - w
+    where: s == w and s != 0
+    source:
+      s: s
+      w: w
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Q}
+      plain: Q
+    statement: '**Rationalized.** $\pi^{C_2}_{s,s}\otimes\mathbb{Q}\cong\mathbb{Q}$ for every $s\neq0$: the integral group has rank 1. The geometric fixed point map to $\pi^s_0=\mathbb{Z}$ sees the summand. A generator modulo torsion is $\rho^{-s}$ for $s<0$ and $\eta^s$ divided by a power of 2 for $s>0$ (note `c2_stems_modulo_nilpotents`).'
+    techniques: []
+    citations:
+      - ref: GreenleesQuigley2022
+        locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
+        note: rk π_V^{C₂}(S⁰) is 2 for V = 0, 1 for the other V in ℤ{σ} ∪ ℤ{2(1−σ)}, and 0 otherwise
+      - ref: BelmontXuZhang2022
+        locator: Theorem 2.2 (v1, p. 4); Corollary 1.4 (p. 3)
+        role: confirmation
+        note: the same ranks, cited from Lin, Greenlees–May, Behrens–Shah and Greenlees–Quigley; the ring structure
+      - ref: ArakiIriye1982
+        locator: Theorem 7.6 (p. 23)
+        role: original
+        note: that the groups on both lines are infinite, as cited by Greenlees–Quigley (Remark 6.2)
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: 'Proposition 6.1 read on the page image of arXiv 2205.02382v2, p. 6, and Theorem 2.2 on that of arXiv 2211.04611v1, p. 4. The line $s=w$ is $V=s\sigma$. Compared with every determined $C_2$-stem of the atlas (229 cells): the ranks agree.'
+    added: '2026-12-15'
+    localization:
+      kind: rationalization
+      note: the groups tensored with $\mathbb{Q}$
+  - id: greenlees_quigley_rational_c2_stem_zero_even
+    atlas: c2_stable
+    title: Rationally, $\pi^{C_2}_{0,w}$ is $\mathbb{Q}$ for even $w\neq0$
+    params:
+      - s
+      - w
+    where: s == 0 and w != 0 and w % 2 == 0
+    source:
+      s: s
+      w: w
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: \mathbb{Q}
+      plain: Q
+    statement: '**Rationalized.** $\pi^{C_2}_{0,w}\otimes\mathbb{Q}\cong\mathbb{Q}$ for every even $w\neq0$: the integral group has rank 1. The underlying map to $\pi^s_0=\mathbb{Z}$ sees the summand; its image is $2\mathbb{Z}$ (note `c2_stems_modulo_nilpotents`).'
+    techniques: []
+    citations:
+      - ref: GreenleesQuigley2022
+        locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
+        note: rk π_V^{C₂}(S⁰) is 2 for V = 0, 1 for the other V in ℤ{σ} ∪ ℤ{2(1−σ)}, and 0 otherwise
+      - ref: BelmontXuZhang2022
+        locator: Theorem 2.2 (v1, p. 4); Corollary 1.4 (p. 3)
+        role: confirmation
+        note: the same ranks, cited from Lin, Greenlees–May, Behrens–Shah and Greenlees–Quigley; the ring structure
+      - ref: ArakiIriye1982
+        locator: Theorem 7.6 (p. 23)
+        role: original
+        note: that the groups on both lines are infinite, as cited by Greenlees–Quigley (Remark 6.2)
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: 'Proposition 6.1 read on the page image of arXiv 2205.02382v2, p. 6, and Theorem 2.2 on that of arXiv 2211.04611v1, p. 4. The stem $0$ in weight $w=2k$ is $V=-2k(1-\sigma)$. Compared with every determined $C_2$-stem of the atlas (229 cells): the ranks agree.'
+    added: '2026-12-15'
+    localization:
+      kind: rationalization
+      note: the groups tensored with $\mathbb{Q}$
+  - id: greenlees_quigley_rational_c2_stem_zero_odd
+    atlas: c2_stable
+    title: Rationally, $\pi^{C_2}_{0,w}$ vanishes for odd $w$
+    params:
+      - s
+      - w
+    where: s == 0 and w % 2 != 0
+    source:
+      s: s
+      w: w
+    base:
+      id: C2
+    level: sections
+    group_kind: abelian
+    regime: stable
+    status: proved
+    value:
+      latex: '0'
+      plain: '0'
+    statement: '**Rationalized.** $\pi^{C_2}_{0,w}\otimes\mathbb{Q}=0$ for every odd $w$: the integral group is finite. The sphere $S^{w\sigma}$ has the right underlying dimension, but for odd $w$ the group $C_2$ reverses its orientation, so no map of nonzero underlying degree is equivariant.'
+    techniques: []
+    citations:
+      - ref: GreenleesQuigley2022
+        locator: Proposition 6.1 (v2, p. 6); Theorem 2.3 (p. 4)
+        note: rk π_V^{C₂}(S⁰) is 2 for V = 0, 1 for the other V in ℤ{σ} ∪ ℤ{2(1−σ)}, and 0 otherwise
+      - ref: BelmontXuZhang2022
+        locator: Theorem 2.2 (v1, p. 4); Corollary 1.4 (p. 3)
+        role: confirmation
+        note: the same ranks, cited from Lin, Greenlees–May, Behrens–Shah and Greenlees–Quigley; the ring structure
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: 'Proposition 6.1 read on the page image of arXiv 2205.02382v2, p. 6, and Theorem 2.2 on that of arXiv 2211.04611v1, p. 4. For odd $w$ the representation $V=-w(1-\sigma)$ is in neither of the two subgroups. Compared with every determined $C_2$-stem of the atlas (229 cells): the ranks agree.'
+    added: '2026-12-15'
+    localization:
+      kind: rationalization
+      note: the groups tensored with $\mathbb{Q}$
 tables:
   - id: toda_unstable_table
     atlas: classical_unstable
@@ -15487,85 +15684,122 @@ entries:
   - id: pi_5_3_of_s_3_2_c
     atlas: motivic_unstable
     title: $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
-    target: {p: 3, q: 2}
-    source: {a: 5, b: 3}
-    base: {id: C}
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 5
+      b: 3
+    base:
+      id: C
     level: sections
     group_kind: abelian
     regime: unstable
     status: proved
-    value: {latex: '\mathbb{Z}/2', plain: Z/2}
-    statement: >-
-      $\pi_{5,3}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/2$, and complex realization maps it isomorphically onto
-      $\pi_5(\mathrm{SU}(2))=\pi_5(S^3)=\mathbb{Z}/2$. The group is Asok–Fasel's computation; the original proof that realization
-      is an isomorphism lifts the generator through a map with the wrong source, and Asok–Fasel–Hopkins give a correct proof:
-      the composite of $\tau\Sigma_{\mathbb{G}_m}\eta\colon(\mathbb{P}^1)^{\wedge2}\to\mathbb{A}^2\smallsetminus0$ with
-      $\Sigma_{\mathbb{P}^1}\eta\colon\mathbb{A}^3\smallsetminus0\to(\mathbb{P}^1)^{\wedge2}$ realizes to $\eta^2$, the generator of $\pi_5(S^3)$.
+    value:
+      latex: \mathbb{Z}/2
+      plain: Z/2
+    statement: "$\\pi_{5,3}(\\mathbb{A}^2\\smallsetminus0)(\\mathbb{C})\\cong\\mathbb{Z}/2$, and complex realization maps it isomorphically onto $\\pi_5(\\mathrm{SU}(2))=\\pi_5(S^3)=\\mathbb{Z}/2$. The group is Asok–Fasel's computation; the original proof that realization is an isomorphism lifts the generator through a map with the wrong source, and Asok–Fasel–Hopkins give a correct proof: the composite of $\\tau\\Sigma_{\\mathbb{G}_m}\\eta\\colon(\\mathbb{P}^1)^{\\wedge2}\\to\\mathbb{A}^2\\smallsetminus0$ with $\\Sigma_{\\mathbb{P}^1}\\eta\\colon\\mathbb{A}^3\\smallsetminus0\\to(\\mathbb{P}^1)^{\\wedge2}$ realizes to $\\eta^2$, the generator of $\\pi_5(S^3)$."
     techniques:
-      - {id: symplectic_fiber_sequences, role: primary}
-      - {id: complex_realization, role: verification}
-      - {id: contractions, role: contributory}
+      - id: symplectic_fiber_sequences
+        role: primary
+      - id: complex_realization
+        role: verification
+      - id: contractions
+        role: contributory
     citations:
-      - {ref: AsokFasel2014Duke, locator: 'Thm 7.4 (v5, p. 29)', note: 'the group: written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing; AFH Remark 2.2.2 confirm this part'}
-      - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)', note: 'a class A³∖0 → A²∖0 realizing to the square of the Hopf map'}
-      - {ref: AsokFaselHopkins2025, locator: 'Remark 2.2.2 (v3, p. 14)', note: 'the proof of [AF14b, Thm 7.4] for π_{2,3}(SL₂) is mistaken; Prop. 2.2.1 supplies a correct proof'}
+      - ref: AsokFasel2014Duke
+        locator: Thm 7.4 (v5, p. 29)
+        note: 'the group: written there as π_{2,3}(SL₂)(C) in S^i_s ∧ G_m^j indexing; AFH Remark 2.2.2 confirm this part'
+      - ref: AsokFaselHopkins2025
+        locator: Proposition 2.2.1 and its proof (v3, p. 14)
+        note: a class A³∖0 → A²∖0 realizing to the square of the Hopf map
+      - ref: AsokFaselHopkins2025
+        locator: Remark 2.2.2 (v3, p. 14)
+        note: the proof of [AF14b, Thm 7.4] for π_{2,3}(SL₂) is mistaken; Prop. 2.2.1 supplies a correct proof
+      - ref: Dong2026NullHopf
+        locator: Proposition 5.9 (p. 189)
+        role: confirmation
+        note: 'the Toda bracket {h,η,h}, defined over Spec ℤ, does not contain 0: a second construction of a class with nonzero realization'
     implications:
       - via: complex_unstable
         at_base: C
         property: iso
-        note: >-
-          Both groups are Z/2, and the class of Proposition 2.2.1 (the composite of τΣ_{G_m}η and Σ_{P¹}η) realizes to η²,
-          the generator of π_5(S³); a homomorphism Z/2 → Z/2 hitting the generator is an isomorphism. Asok–Fasel's own
-          argument (Thm 7.4) composes Σ_{G_m}η, whose source is S¹ ∧ G_m^{∧3}, not (P¹)^{∧2} (AFH Remark 2.2.2).
+        note: Both groups are Z/2, and the class of Proposition 2.2.1 (the composite of τΣ_{G_m}η and Σ_{P¹}η) realizes to η², the generator of π_5(S³); a homomorphism Z/2 → Z/2 hitting the generator is an isomorphism. Asok–Fasel's own argument (Thm 7.4) composes Σ_{G_m}η, whose source is S¹ ∧ G_m^{∧3}, not (P¹)^{∧2} (AFH Remark 2.2.2).
         citations:
-          - {ref: AsokFaselHopkins2025, locator: 'Proposition 2.2.1 and its proof (v3, p. 14)'}
-          - {ref: AsokFaselHopkins2025, locator: 'Remark 2.2.2 (v3, p. 14)'}
-          - {ref: AsokFasel2014Duke, locator: 'Thm 7.4 (v5, p. 29)', note: 'the statement; its proof of this half is corrected by AFH'}
+          - ref: AsokFaselHopkins2025
+            locator: Proposition 2.2.1 and its proof (v3, p. 14)
+          - ref: AsokFaselHopkins2025
+            locator: Remark 2.2.2 (v3, p. 14)
+          - ref: AsokFasel2014Duke
+            locator: Thm 7.4 (v5, p. 29)
+            note: the statement; its proof of this half is corrected by AFH
     verification:
       level: citation_checked
       by: claude-opus-5-5
       date: '2026-12-04'
-      note: >-
-        AF 2014 Theorem 7.4 and its proof re-read on the rendered page (arXiv 1204.0770v5, p. 29); AFH Proposition 2.2.1 and
-        Remark 2.2.2 read on the rendered page (arXiv 2008.03363v3, p. 14). Iso from "hits the generator of Z/2" is the atlas's step.
+      note: AF 2014 Theorem 7.4 and its proof re-read on the rendered page (arXiv 1204.0770v5, p. 29); AFH Proposition 2.2.1 and Remark 2.2.2 read on the rendered page (arXiv 2008.03363v3, p. 14). Iso from "hits the generator of Z/2" is the atlas's step.
     lean:
       status: stub
       declaration: AtlasOfSpheres.Unstable.pi_5_3_of_s_3_2_c
       statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 5 3).sections ≃+ ZMod 2)
-      mathlib_targets: [a1_homotopy_sheaf, complex_realization]
-    added: 2026-12-04
+      mathlib_targets:
+        - a1_homotopy_sheaf
+        - complex_realization
+    added: '2026-12-04'
   - id: pi_6_4_of_s_3_2_c
     atlas: motivic_unstable
     title: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over $\mathbb{C}$
-    target: {p: 3, q: 2}
-    source: {a: 6, b: 4}
-    base: {id: C}
+    target:
+      p: 3
+      q: 2
+    source:
+      a: 6
+      b: 4
+    base:
+      id: C
     level: sections
     group_kind: abelian
     regime: unstable
     status: proved
-    value: {latex: '\mathbb{Z}/12', plain: Z/12}
-    statement: >-
-      $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/12$, and complex realization maps it isomorphically onto
-      $\pi_6(\mathrm{SU}(2))=\pi_6(S^3)=\mathbb{Z}/12$.
+    value:
+      latex: \mathbb{Z}/12
+      plain: Z/12
+    statement: $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)(\mathbb{C})\cong\mathbb{Z}/12$, and complex realization maps it isomorphically onto $\pi_6(\mathrm{SU}(2))=\pi_6(S^3)=\mathbb{Z}/12$.
     techniques:
-      - {id: symplectic_fiber_sequences, role: primary}
-      - {id: complex_realization, role: verification}
-      - {id: contractions, role: contributory}
+      - id: symplectic_fiber_sequences
+        role: primary
+      - id: complex_realization
+        role: verification
+      - id: contractions
+        role: contributory
     citations:
-      - {ref: AsokFasel2014Duke, locator: Thm 7.4, note: 'written there as π_{2,4}(SL₂)(C)'}
+      - ref: AsokFasel2014Duke
+        locator: Thm 7.4
+        note: written there as π_{2,4}(SL₂)(C)
+      - ref: Dong2026NullHopf
+        locator: Proposition 5.9 and the paragraph after it (p. 189)
+        role: confirmation
+        note: the elements of the Toda bracket {η,h,η}, defined over Spec ℤ, realize to Toda's ν', of order 4 in π₆(S³)
     implications:
       - via: complex_unstable
         at_base: C
         property: iso
-        citations: [{ref: AsokFasel2014Duke, locator: Thm 7.4}]
-    verification: {level: citation_checked, by: claude, date: 2026-12-04}
+        citations:
+          - ref: AsokFasel2014Duke
+            locator: Thm 7.4
+    verification:
+      level: citation_checked
+      by: claude
+      date: '2026-12-04'
     lean:
       status: stub
       declaration: AtlasOfSpheres.Unstable.pi_6_4_of_s_3_2_c
       statement: Nonempty ((UnstablePi ℂ (MotSphere ℂ 3 2) 6 4).sections ≃+ ZMod 12)
-      mathlib_targets: [a1_homotopy_sheaf, complex_realization]
-    added: 2026-12-04
+      mathlib_targets:
+        - a1_homotopy_sheaf
+        - complex_realization
+    added: '2026-12-04'
   - id: pi_6_4_of_s_3_2_three_part
     atlas: motivic_unstable
     title: The 3-part of $\pi_{6,4}(\mathbb{A}^2\smallsetminus0)$ over nonreal fields
@@ -20410,6 +20644,170 @@ notes:
         (130 and 260 dpi): the minimal periods are $2^{\gamma(s+1)}$ in every row, and the printed $2^{\gamma(s-1)}$
         equals them only for $s=5,6,13$. $\lambda_{s,w}$ is Behrens–Shah's indexing (footnote 8, p. 27),
         $\lambda^S_{w,s-w}$ Landweber's and Iriye's.
+  - id: c2_stems_modulo_nilpotents
+    kind: interpretation
+    title: What is left of the $C_2$-stems when the nilpotent elements are divided out
+    text: "Classically every element of positive stem is nilpotent, so modulo nilpotents the stable stems are just $\\mathbb{Z}$. Over $C_2$ more survives. An element is nilpotent exactly when its geometric fixed points and its underlying map both are (Balmer–Sanders; Barthel–Greenlees–Hausmann), and these two maps see the two lines $s=w$ and $s=0$. Belmont, Xu and Zhang give the whole ring. On the line $s=w$ it has the powers of the inclusion of fixed points $\\rho$ in degree $(-1,-1)$ and the Hopf map $\\eta$ in degree $(1,1)$; $\\eta^i$ is divisible by exactly $2^{n(i)}$, where $n(i)=0,0,0,0,1,2,3,3$ for $i=1,\\dots,8$ and $n(i+8)=n(i)+4$. In the stem $0$ there is one class $\\omega_n$ in each even weight $-2n$, with underlying degree $2$. The relations are $2=\\omega_0+\\rho\\eta$ and $\\omega_n\\omega_m=2\\omega_{n+m}$; $\\rho$ and $\\eta$ multiply every $\\omega_n$ to zero; and $\\eta^3\\cdot\\eta^i/2^{n(i)}=\\rho^3\\cdot\\eta^{i+6}/2^{n(i+6)}$ for $i\\equiv1$, $\\eta\\cdot\\eta^i/2^{n(i)}=\\rho\\cdot\\eta^{i+2}/2^{n(i+2)}$ for $i\\equiv7$ mod $8$. The divisibility of $\\eta^i$ is Landweber's theorem on fixed points in another form: $n(i)$ plus the exponent in `bredon_landweber_coweight_zero` is $i$."
+    about:
+      - atlas: c2_stable
+        source:
+          s: -2
+          w: -2
+      - atlas: c2_stable
+        source:
+          s: -1
+          w: -1
+      - atlas: c2_stable
+        source:
+          s: 0
+          w: 0
+      - atlas: c2_stable
+        source:
+          s: 1
+          w: 1
+      - atlas: c2_stable
+        source:
+          s: 5
+          w: 5
+      - atlas: c2_stable
+        source:
+          s: 7
+          w: 7
+      - atlas: c2_stable
+        source:
+          s: 8
+          w: 8
+      - atlas: c2_stable
+        source:
+          s: 0
+          w: -4
+      - atlas: c2_stable
+        source:
+          s: 0
+          w: -2
+      - atlas: c2_stable
+        source:
+          s: 0
+          w: 2
+      - atlas: c2_stable
+        source:
+          s: 0
+          w: 4
+    citations:
+      - ref: BelmontXuZhang2022
+        locator: Theorems 1.1 and 1.3 (v1, pp. 2–3)
+        note: the additive basis, n(i), the ring; for a misprint in 1.3(c) see the Dissent entry bxz_2022_theorem_1_3_index
+      - ref: BelmontXuZhang2022
+        locator: Theorems 2.1, 2.2, 2.4 and Corollary 2.5 (v1, p. 4)
+        note: torsion is nilpotent (Iriye); the ranks; the nilpotence criterion, cited there
+      - ref: BelmontXuZhang2022
+        locator: Propositions 3.5, 3.6, 3.8 (v1, pp. 7–8); Proposition 4.1 and its proof (pp. 9–10)
+        note: the underlying degree of ω_n is 2; n(i) = i − b(i) from Landweber
+      - ref: Landweber1969
+        locator: Theorem 2.2 (pp. 125–126)
+        note: the image of the fixed point map on the line s = w
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: "Read complete in the text layer of arXiv 2211.04611v1, pp. 2–4 also on the page images. Checked by the atlas: $n(i)+b(i)=i$ against Landweber's exponents in `bredon_landweber_coweight_zero` for $1\\le i\\le16$, and the relations under the geometric fixed points ($\\eta\\mapsto2$, $\\rho\\mapsto1$). The nilpotence theorems of Iriye, Balmer–Sanders and Barthel–Greenlees–Hausmann are as cited in the paper; they were not read."
+    discovered: 2022
+  - id: unstable_null_hopf_relations
+    kind: interpretation
+    title: 'How early $\eta h=0$ and $\eta\nu=0$ hold: motivic Hopf maps on small spheres over $\mathbb{Z}$'
+    text: "Stably the first motivic Hopf map is killed by the hyperbolic plane $h=1-\\epsilon$ (Morel) and by the second Hopf map $\\nu$ (Dugger–Isaksen). Dong shows on which spheres this begins, already over $\\operatorname{Spec}\\mathbb{Z}$: $h\\eta$ and $\\eta h$ vanish on $\\mathbb{A}^2\\smallsetminus0=S^{3,2}$, and $\\eta\\nu$ vanishes in $\\pi_{9,5}(S^{5,2})$, $\\nu\\eta$ in $\\pi_{10,6}(S^{6,3})$ (the smallest spheres, he says; in topology $\\eta_4\\nu_5$ and $\\nu_5\\eta_8$ are not zero). The key step: squaring on $\\mathbb{G}_m$, suspended once, is $h$. Where two such products vanish there is a Toda bracket, and five of them are shown not to contain $0$ because their complex realizations do not. So over $\\mathbb{Z}$ there are nonzero classes in $\\pi_{5,3}(S^{3,2})$ from $\\{h,\\eta,h\\}$; in $\\pi_{6,4}(S^{3,2})$ from $\\{\\eta,h,\\eta\\}$, realizing to Toda's $\\nu'$, an element of order $4$ in $\\pi_6(S^3)=\\mathbb{Z}/12$; in $\\pi_{11,6}(S^{5,2})$ from $\\{\\eta,\\nu,\\eta\\}$; in $\\pi_{13,7}(S^{5,2})$ from $\\{\\eta,h,\\nu^2\\}$; and in $\\pi_{14,8}(S^{6,3})$ from $\\{\\nu,\\eta,\\nu\\}$. A sixth, $\\{\\Delta,h,\\eta\\}$ in $\\pi_{5,3}(S^{4,3})$ with the diagonal $\\Delta$ of $\\mathbb{G}_m$, is not zero although its complex realization is."
+    about:
+      - atlas: motivic_unstable
+        source:
+          a: 4
+          b: 3
+        target:
+          p: 3
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 5
+          b: 3
+        target:
+          p: 3
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 6
+          b: 4
+        target:
+          p: 3
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 5
+          b: 3
+        target:
+          p: 4
+          q: 3
+      - atlas: motivic_unstable
+        source:
+          a: 9
+          b: 5
+        target:
+          p: 5
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 11
+          b: 6
+        target:
+          p: 5
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 13
+          b: 7
+        target:
+          p: 5
+          q: 2
+      - atlas: motivic_unstable
+        source:
+          a: 10
+          b: 6
+        target:
+          p: 6
+          q: 3
+      - atlas: motivic_unstable
+        source:
+          a: 14
+          b: 8
+        target:
+          p: 6
+          q: 3
+    citations:
+      - ref: Dong2026NullHopf
+        locator: Propositions 5.3, 5.8 and 5.9 (pp. 185, 188–189)
+        note: squaring is h; the relations; the brackets {h,η,h} and {η,h,η}
+      - ref: Dong2026NullHopf
+        locator: Introduction (p. 156)
+        note: the smallest bidegrees for ηh and hη
+      - ref: Dong2026NullHopf
+        locator: Propositions 5.11 and 5.12 (pp. 190–193)
+        note: 'the bracket {Δ,h,η}: nonzero over ℚ, since −1 is not a square, hence over ℤ'
+      - ref: Dong2025TodaBracketsII
+        locator: Introduction (v1, p. 3); Corollary 3.6, Proposition 3.7 (pp. 26–27)
+        note: ην = 0 and νη = 0, and that these are the smallest bidegrees
+      - ref: Dong2025TodaBracketsII
+        locator: Lemma 2.7 (v1, p. 13); Corollary 3.10 (p. 38)
+        note: 1 + ηΔ = −ε; the three brackets with ν
+      - ref: Dong2024TodaBrackets
+        locator: §§2.2–2.3 (v1)
+        note: the construction of unstable motivic Toda brackets and their rules
+      - ref: DuggerIsaksen2013
+        locator: Proposition 5.4 (v2, p. 24)
+        note: ην = 0 in the stable category
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: "Statements read in the text layer, pp. 188–193 of the article and pp. 3, 29, 38 of the second preprint also on the page images (pp. 156, 189). The bidegrees in the atlas's indexing are the atlas's translation. Checked against the atlas: $\\pi_{10,6}(S^{6,3})=0$ over perfect fields (`afw_pi_10_6_of_s_6_3`), and over $\\mathbb{C}$ the groups $\\pi_{5,3}$ and $\\pi_{6,4}$ of $S^{3,2}$ are $\\mathbb{Z}/2$ and $\\mathbb{Z}/12$. The long homotopies and diagrams of the proofs were not checked; the reason given for minimality ($\\eta_4\\nu_5$, $\\nu_5\\eta_8$) is the atlas's, from Toda's tables."
+    discovered: 2024
 problems:
   - id: ravenel_telescope_conjecture
     title: Ravenel's telescope conjecture
@@ -23368,6 +23766,67 @@ errata:
       by: claude-opus-5-5
       date: '2026-12-15'
       note: Pages 45, 53, 56, 63 and 67 read on the page images. The argument and the check of orders along (5.1.3), by a script, are the atlas's, drafted by Claude; not checked by a second reader.
+    added: '2026-12-15'
+  - id: bxz_2022_theorem_1_3_index
+    kind: misprint
+    title: 'Belmont–Xu–Zhang, Theorem 1.3(c): the exponent $m(i+6)$ should be $n(i+6)$'
+    statement: 'The relation for $i\equiv1$ mod $8$ is printed as $\eta^3\cdot\eta^i/2^{n(i)}=\rho^3\cdot\eta^{i+6}/2^{m(i+6)}$. The exponents of 2 are $n(\cdot)$ everywhere else in the theorem; $m(\cdot)$ is defined later (Proposition 4.4) and counts powers of $\rho$. With $n$ the relation holds, with $m$ it does not: for $i=1$ the geometric fixed points give $2^4$ on the left and $2^7/2^{n(7)}=2^4$ on the right, since $n(7)=3$, while $m(7)=4$.'
+    sources:
+      - ref: BelmontXuZhang2022
+        locator: Theorem 1.3(c) (v1, p. 3)
+        says: $2^{m(i+6)}$ in the first relation, $2^{n(i+2)}$ in the second
+      - ref: BelmontXuZhang2022
+        locator: Theorem 1.1 (v1, p. 2); Proposition 4.4 (p. 10)
+        says: $n(i)$ is the exponent of 2 dividing $\eta^i$; $m(i)$ the exponent of $\rho$
+    about:
+      - atlas: c2_stable
+        source:
+          s: 7
+          w: 7
+    resolution:
+      state: resolved
+      text: The relation is right with $n(i+6)$, as the geometric fixed points show.
+      by:
+        - ref: BelmontXuZhang2022
+          locator: Theorem 1.1 (v1, p. 2); proof of Theorem 1.3 (pp. 11–12)
+    atlas_choice: The note `c2_stems_modulo_nilpotents` has $n(i+6)$.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Read on the page images of arXiv 2211.04611v1, pp. 2–3; the published version was not read. The check by geometric fixed points is the atlas's.
+    added: '2026-12-15'
+  - id: dong_2025_corollary_3_8_diagonal
+    kind: misprint
+    title: 'Dong, Motivic Toda brackets II, proof of Corollary 3.8: $\eta\circ\Delta=0$ should be $\eta\circ\nu=0$'
+    statement: 'The proof of $\nu_{3+(3)}=-\epsilon_{3+(3)}\circ\nu_{3+(3)}$ says that by Corollary 3.6 the relation $\eta_{3+(3)}\circ\Delta_{3+(4)}=0$ holds. Corollary 3.6 is $\eta_{3+(2)}\circ\nu_{3+(3)}=0$, whose suspension $\eta_{3+(3)}\circ\nu_{3+(4)}=0$ is what the proof needs. The printed relation is false: with $1+\eta\Delta=-\epsilon$ (Lemma 2.7) it would give $\epsilon=-1$, and $\mathrm{GW}(\mathbb{Q})$ shows that this is not so.'
+    sources:
+      - ref: Dong2025TodaBracketsII
+        locator: Corollary 3.8, proof (v1, p. 29)
+        says: $\eta_{3+(3)}\circ\Delta_{3+(4)}=0$, by Corollary 3.6
+      - ref: Dong2025TodaBracketsII
+        locator: Corollary 3.6 (v1, p. 26); Lemma 2.7 (p. 13)
+        says: $\eta_{3+(2)}\circ\nu_{3+(3)}$ is nullhomotopic; $1+\eta\Delta=-\epsilon$
+    about:
+      - atlas: motivic_unstable
+        target:
+          p: 6
+          q: 3
+        source:
+          a: 9
+          b: 5
+    resolution:
+      state: resolved
+      text: 'With $\eta\circ\nu=0$ in its place the proof is complete: $\Delta$ moves past $\nu$, so $\eta\Delta\nu=\eta\nu\Delta=0$ and $\nu=-\epsilon\nu$.'
+      by:
+        - ref: Dong2025TodaBracketsII
+          locator: Corollary 3.6 (v1, p. 26); Lemma 2.7 (p. 13)
+    atlas_choice: Nothing in the atlas rests on the printed relation.
+    verification:
+      level: citation_checked
+      by: claude-opus-5-5
+      date: '2026-12-15'
+      note: Read on the page image of arXiv 2503.19816v1, p. 29. The correction is the atlas's. On p. 3 the quadratic map is printed as $x\mapsto x^{-1}$ and should be $x\mapsto x^2$.
     added: '2026-12-15'
 efforts:
   - id: mathlib_homotopy_group

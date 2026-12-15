@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 — $C_2$-stems: the two infinite lines; motivic Hopf maps on small spheres
+
+- The rational $C_2$-stems are now complete: $\mathbb{Q}$ on the lines $s=w$ and $s=0$, $w$ even, $\mathbb{Q}^2$ where they meet, and
+  $0$ elsewhere (Greenlees–Quigley; three families). A note describes the stems modulo nilpotent elements
+  (Belmont–Xu–Zhang, `c2_stems_modulo_nilpotents`).
+- New note `unstable_null_hopf_relations`: $\eta h=0$ and $\eta\nu=0$ already hold on small spheres over
+  $\operatorname{Spec}\mathbb{Z}$, with the nonzero Toda brackets that follow (Dong, three papers).
+- Two misprints recorded, both resolved: `bxz_2022_theorem_1_3_index`, `dong_2025_corollary_3_8_diagonal`.
+
 ## 2026-12-15 — Dissent: 13 entries settled, a wrong cell over finite fields corrected
 
 - Corrected: $\pi_{-1,-2}\mathbb{1}[1/p]$ over $\mathbb{F}_q$ is $\mathbb{Z}/(q^2-1)$, not $0$ as Ormsby–Østvær §8.10 prints
