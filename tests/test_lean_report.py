@@ -57,8 +57,9 @@ def test_the_parser_sees_every_axiom_of_core() -> None:
         ),
         (
             "abh_first_stem_s3",
-            # `KMSm` is a real definition since 2026-12-14 (SmKTheory.lean); `GWSheaf` is a placeholder
-            "GWSheaf",
+            # `KMSm` is a real definition since 2026-12-14 (SmKTheory.lean), `GWSheaf` since 2026-12-15
+            # (GrothendieckWittHigher.lean)
+            "",
         ),
         # the sections of `KM` over the field are a real definition since 2026-12-11 (MilnorKM.lean)
         ("ormsby_padic_milnor_line", ""),

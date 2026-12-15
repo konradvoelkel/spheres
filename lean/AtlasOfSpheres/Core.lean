@@ -29,6 +29,8 @@ import AtlasOfSpheres.MilnorWittSheaf
 import AtlasOfSpheres.GWtilde
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.SmKTheory
+import AtlasOfSpheres.GrothendieckWittHigher
+import AtlasOfSpheres.AsokFaselSheaves
 
 /-!
 # Placeholders for the Atlas of Spheres
@@ -196,17 +198,41 @@ noncomputable def motivicStab (k : Type u) [CommRing k] (p q a b : ℕ) (s w : �
 `π_{s,w}` depends only on the Milnor–Witt stem `m = s - w` (SPEC §13.16). Placeholder. -/
 axiom EtaPeriodicPi (k : Type u) [CommRing k] (m : ℤ) : AbSheaf k
 
-/-- Placeholder: Asok–Fasel's sheaf `𝐓'_n`. -/
-axiom TprimeSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
+/-- The sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`, for all integers `j`, `n`: `gwSheaf`
+(`AtlasOfSpheres/GrothendieckWittHigher.lean`), after Schlichting (arXiv:1209.0848v3). For `n ≥ 2` the homotopy
+groups of the Grothendieck–Witt space, for `n = 1` the group `π_2` of the next space of his
+spectrum, for `n < 0` by definition the Witt groups `W^{[j-n]}`; that file says which comparisons
+are not formalized. A real definition since 2026-12-15. -/
+noncomputable def GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k :=
+  gwSheaf (AlgebraicGeometry.Spec (CommRingCat.of k)) j n
 
-/-- Placeholder: unramified symplectic K-theory `𝐊^{Sp}_n`. -/
-axiom KSpSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
+/-- Symplectic K-theory `𝐊^{Sp}_n`, defined as `𝐆𝐖^2_n`. For `n ≥ 0` and `2` invertible this is the
+Nisnevich sheaf of symplectic K-theory (arXiv:2507.21029v1, Proposition 2.1, which cites
+Schlichting's Corollary A.2); that comparison is not formalized. A real definition since 2026-12-15. -/
+noncomputable def KSpSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  GWSheaf k 2 n
 
-/-- Placeholder: Asok–Fasel's sheaf `𝐅_n`. -/
-axiom FSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k
+/-- Asok–Fasel's sheaf `𝐓'_n` for even `n ≥ 4`: the cokernel of
+`π_{n-1}(Sp_n) ⟶ π_{n-1}(Sp_n/Sp_{n-2})` (arXiv:1204.0770, §3, before Lemma 3.1), `asokFaselTprime`
+(`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A real definition since
+2026-12-15. -/
+noncomputable def TprimeSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  asokFaselTprime (AlgebraicGeometry.Spec (CommRingCat.of k)) ((n - 2) / 2).toNat
 
-/-- Placeholder: the sheafified Karoubi–Grothendieck–Witt groups `𝐆𝐖^j_n`. -/
-axiom GWSheaf (k : Type u) [CommRing k] (j n : ℤ) : AbSheaf k
+/-- The index: `𝐓'_4` is the cokernel of `π_3(Sp_4) ⟶ π_3(Sp_4/Sp_2)`. -/
+theorem TprimeSheaf_four (k : Type u) [CommRing k] :
+    TprimeSheaf k 4 = asokFaselTprime (AlgebraicGeometry.Spec (CommRingCat.of k)) 1 := rfl
+
+/-- Asok–Fasel's sheaf `𝐅_n` for odd `n ≥ 3`: the cokernel of
+`π_{n-1}(SL_n/Sp_{n-1}) ⟶ π_{n-1}(SL_n/SL_{n-1})` (arXiv:1209.5631v4, proof of Theorem 4.3.1),
+`asokFaselF` (`AtlasOfSpheres/AsokFaselSheaves.lean`). For other `n` the value has no meaning. A real
+definition since 2026-12-15. -/
+noncomputable def FSheaf (k : Type u) [CommRing k] (n : ℤ) : AbSheaf k :=
+  asokFaselF (AlgebraicGeometry.Spec (CommRingCat.of k)) ((n - 1) / 2).toNat
+
+/-- The index: `𝐅_5` is the cokernel of `π_4(SL_5/Sp_4) ⟶ π_4(SL_5/SL_4)`. -/
+theorem FSheaf_five (k : Type u) [CommRing k] :
+    FSheaf k 5 = asokFaselF (AlgebraicGeometry.Spec (CommRingCat.of k)) 2 := rfl
 
 /-- Placeholder: the homotopy sheaves `π_{s,w} f₀𝐊𝐐` of the effective cover of hermitian K-theory. -/
 axiom PiF0KQ (k : Type u) [CommRing k] (s w : ℤ) : AbSheaf k

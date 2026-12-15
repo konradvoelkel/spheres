@@ -997,6 +997,20 @@ modules, for every ring; `KRing.map f n` by extension of scalars; `KRing.map_id`
 commutative rings, where extension of scalars is a pseudofunctor and `map_congr` turns its isomorphisms into
 equalities; `KRing.functor n`, $K_{n+1}$ from the commutative rings to the abelian groups.
 
+The twenty-eighth part (2026-12-15): hermitian K-theory after Schlichting (arXiv:1209.0848v3), and with it the
+definitions `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`. `WaldhausenS.lean` and `HermitianR.lean` have the
+simplicial categories $wS_\bullet$ and $(w\mathcal R_\bullet)_h$ of a category with conflations, weak equivalences
+and duality, `GrothendieckWittSpace.lean` the homotopy fibre of the map between their realizations and its homotopy
+groups. `SimplicialCategoryPi.lean` and `HomotopyFibrePi.lean` make these groups functorial although form
+functors move the base point: they use the homotopy pullback over the space of zero objects, which is
+equivalent to the fibre. `GrothendieckWittHigher.lean` has `gwSheaf S j n` for all integers: $n\ge2$ from the space;
+$n=1$ as $\pi_2$ of the next space of the spectrum (Konrad, 2026-12-15; the comparison with $\pi_1$ is the `Prop`
+`GW1Comparison`); $n=0$ the Grothendieck–Witt group; $n<0$ the Witt group $W^{[j-n]}$ (Konrad, 2026-12-15).
+`AsokFaselSheaves.lean`: $\mathbf T'_{2n+2}$ is the cokernel of
+$\pi_{2n+1}(\mathrm{Sp}_{2n+2})\to\pi_{2n+1}(\mathrm{Sp}_{2n+2}/\mathrm{Sp}_{2n})$ (Asok–Fasel, arXiv:1204.0770, §3) and
+$\mathbf F_{2n+1}$ that of $\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{Sp}_{2n})\to\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{SL}_{2n})$
+(arXiv:1209.5631v4, proof of Theorem 4.3.1), so neither needs a map from $\mathbf{GW}$ to Milnor K-theory.
+
 The fixed points of the stable `C₂` stems (2026-12-11, `EquivariantFixedPoints.lean`): the atlas map
 `fixed_points_c2_stable` is `c2StableFixedPoints s w : C2StablePi s w →+ StableStem (s - w)`, on a term
 `π^{C₂}_{a,b}(S^{p,q})` of the stabilizing sequence the unstable fixed points `c2FixedPoints` to `π_{a-b}(S^{p-q})`

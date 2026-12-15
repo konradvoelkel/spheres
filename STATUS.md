@@ -135,15 +135,23 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   the Nisnevich sheaf of $U\mapsto\ker\bigl(K^M_n(\Gamma(U)(t))\to K^M_n(\Gamma(U)(t_1,t_2))\bigr)$ on all
   morphisms, with the map from `KMSymbols`. Its comparison with `KM` is a statement, `ImprovedIsUnramified k n`
   (Kerz 2010, Proposition 10 (8), read; neither proved nor assumed); the map to `KM` is not constructed.
-  `GWSmOverRing`, `WittSheafSmOverRing` and `GWSheaf` are placeholders.
-  Toward `GWSheaf` (the higher Grothendieck–Witt sheaves, 8 statements) there are since 2026-12-14 Quillen's
+  `GWSmOverRing` and `WittSheafSmOverRing` are placeholders.
+  `GWSheaf k j n` (8 statements) is a real definition since 2026-12-15 (`GrothendieckWittHigher.lean`, after
+  Schlichting): for $n\ge2$ the sheaf of $\pi_n$ of the Grothendieck–Witt space of the bounded complexes of vector
+  bundles with the duality shifted by $j$, for $n=0$ that of the Grothendieck–Witt groups. Two cases are fixed by
+  definition: for $n=1$ it is $\pi_2$ of the next space of Schlichting's spectrum, whose comparison with $\pi_1$ is the
+  Prop `GW1Comparison`, and for $n<0$ it is the sheaf of the Witt groups $W^{[j-n]}$. Not proved: that a dual of a
+  quasi-isomorphism is one (`DualPreservesQuasiIso`, a Prop), and that $\mathbf{GW}^0_0$ is `GWSm` (`GW00EqGWSm`, a
+  Prop). `KSpSheaf k n` is $\mathbf{GW}^2_n$. `TprimeSheaf` and `FSheaf` (`AsokFaselSheaves.lean`) are the cokernels by
+  which Asok and Fasel define them, of maps of homotopy sheaves of homogeneous spaces of $\mathrm{Sp}$ and
+  $\mathrm{SL}$; the identification of source and target with sheaves of K-theory is not formalized.
+  There are since 2026-12-14 also Quillen's
   K-groups of an exact category (`QuillenK.lean`): `QuillenK E n`, the map of an exact functor, functoriality,
   and that isomorphic functors induce the same map; and the K-groups of a ring (`KRing.lean`), a functor on the
   commutative rings. Since 2026-12-15 also the vector bundles on a scheme (`VectorBundleExact.lean`): the exact
   category of finite locally free sheaves, pullback exact along every morphism, and `X ↦ K_{n+1}(X)` as a presheaf
   on all schemes; and (`VectorBundleSheaf.lean`) that the category is essentially small and the Nisnevich sheaf
-  `vectorBundleKSheaf S n` of `K_{n+1}` on the smooth `S`-schemes; no section of it is computed. Hermitian K-theory is not there,
-  and nothing of it is assumed.
+  `vectorBundleKSheaf S n` of `K_{n+1}` on the smooth `S`-schemes; no section of it is computed.
   Of the unramified sheaf the groups of sections exist (`MilnorUnramified.lean`, 2026-12-11): the classes of
   $K^M_n$ of the function field of an integral scheme with residue zero at every point whose local ring is a
   discrete valuation ring, with the map from the symbols of global units, and the restriction along a dominant

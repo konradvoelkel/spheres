@@ -99,8 +99,11 @@ In order; 3.1 first, then 3.2 and 3.3 may run in parallel.
 
 ### 3.5 $\mathbf T'_n$ and $\mathbf F_n$ (size not known)
 
-Read Asok–Fasel's definitions first (the literature cache), then define them from the maps between
-$\mathbf{GW}$ and $\mathbf K^M$. These maps (forgetful, hyperbolic) come from dg form functors (§4.7, not read).
+Corrected on 2026-12-15 after reading the definitions: no map between $\mathbf{GW}$ and $\mathbf K^M$ is needed. Both
+sheaves are cokernels of maps of homotopy sheaves, $\mathbf T'_{2n+2}$ of
+$\pi_{2n+1}(\mathrm{Sp}_{2n+2})\to\pi_{2n+1}(\mathrm{Sp}_{2n+2}/\mathrm{Sp}_{2n})$ (arXiv:1204.0770, §3, before Lemma 3.1) and
+$\mathbf F_{2n+1}$ of $\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{Sp}_{2n})\to\pi_{2n}(\mathrm{SL}_{2n+1}/\mathrm{SL}_{2n})$
+(arXiv:1209.5631v4, proof of Theorem 4.3.1). Built: `AsokFaselSheaves.lean`.
 
 ### 3.6 The comparison in negative degrees, as a statement (later; size not known)
 

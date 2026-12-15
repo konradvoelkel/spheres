@@ -295,20 +295,13 @@ namespace FormCategory
 variable [HasBinaryBiproducts C] (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso]
   [𝓔.obj.IsClosedUnderIsomorphisms]
 
-/-- **The groups `π_{n+1} |(wR• 𝓔)_h|` of an essentially small form category are small.** -/
-theorem small_GWDeloop (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (hi : 𝓔.ConfIsoClosed)
-    (x : 𝓔.ZeroSpace) (n : ℕ) : Small.{w} (GWDeloop 𝓔 x n) := by
-  let e := equivSmallModel.{w} C
-  have : (e.functor ⋙ e.inverse).Additive := Functor.additive_of_iso e.unitIso
-  let Φ := FormFunctor.ofIso hi e.unitIso
-  have H₁ := (FormFunctor.cellOfIso (FormFunctor.id 𝓔) Φ hD hc
-    (DualityData.Hom.ofIsoIso 𝓔.duality e.unitIso)).homotopy
-  have H₂ := (FormFunctor.cellId hD hc).homotopy
-  have H₃ : (simplicialRealizationMap (𝟙 (hermitianR 𝓔))).hom = ContinuousMap.id _ := by
-    rw [simplicialRealizationMap_id]
-    rfl
-  refine small_homotopyGroup_toTop (N := Fin (n + 1)) _ (diagNerveMap (Φ.mapHermitianR hD hc))
-    (ContinuousMap.Homotopic.trans ⟨H₁.symm⟩ (H₃ ▸ ⟨H₂⟩)) (fun m ↦ ?_) _
+omit [𝓔.obj.IsClosedUnderIsomorphisms] in
+variable {𝓔} in
+/-- The map of `(wR•)_h` of a form functor that factors through a small model has levelwise small
+image. -/
+theorem FormFunctor.small_range_mapHermitianR (Φ : FormFunctor 𝓔 𝓔) (hD : 𝓔.IsDualClosed)
+    (hc : 𝓔.ConfDualClosed) (e : C ≌ SmallModel.{w} C) (he : Φ.G.F = e.functor ⋙ e.inverse)
+    (m : ℕ) : Small.{w} (Set.range ((diagNerveMap (Φ.mapHermitianR hD hc)).app (op ⦋m⦌))) := by
   have : Small.{w} (Set.range ((Φ.hermitianRFunctor m).mapSymm
       (hermitianRForm_isDualClosed 𝓔 hD hc m)).obj) := by
     let T := Σ B : Arr (Dbl m) ⥤ SmallModel.{w} C,
@@ -325,10 +318,30 @@ theorem small_GWDeloop (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (hi :
     suffices h : Set.range ((Φ.hermitianRFunctor m).mapSymm
         (hermitianRForm_isDualClosed 𝓔 hD hc m)).obj ⊆ Set.range g from small_subset h
     rintro _ ⟨p, rfl⟩
-    exact ⟨⟨⟨p.1.1 ⋙ e.functor, _⟩, (((Φ.hermitianRFunctor m).mapSymm
-      (hermitianRForm_isDualClosed 𝓔 hD hc m)).obj p).2⟩, rfl⟩
+    have key : ∀ q : (hermitianRForm 𝓔 m).SymmCat,
+        q.1.1 = (p.1.1 ⋙ e.functor) ⋙ e.inverse → q ∈ Set.range g := by
+      rintro ⟨⟨A, φ⟩, hq⟩ h
+      obtain rfl : A = (p.1.1 ⋙ e.functor) ⋙ e.inverse := h
+      exact ⟨⟨⟨p.1.1 ⋙ e.functor, φ⟩, hq⟩, rfl⟩
+    exact key _ (congrArg (p.1.1 ⋙ ·) he)
   exact small_range_comp.{w} (J := Fin (m + 1)) ((Φ.hermitianRFunctor m).mapSymm
       (hermitianRForm_isDualClosed 𝓔 hD hc m))
+
+/-- **The groups `π_{n+1} |(wR• 𝓔)_h|` of an essentially small form category are small.** -/
+theorem small_GWDeloop (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (hi : 𝓔.ConfIsoClosed)
+    (x : 𝓔.ZeroSpace) (n : ℕ) : Small.{w} (GWDeloop 𝓔 x n) := by
+  let e := equivSmallModel.{w} C
+  have : (e.functor ⋙ e.inverse).Additive := Functor.additive_of_iso e.unitIso
+  let Φ := FormFunctor.ofIso hi e.unitIso
+  have H₁ := (FormFunctor.cellOfIso (FormFunctor.id 𝓔) Φ hD hc
+    (DualityData.Hom.ofIsoIso 𝓔.duality e.unitIso)).homotopy
+  have H₂ := (FormFunctor.cellId hD hc).homotopy
+  have H₃ : (simplicialRealizationMap (𝟙 (hermitianR 𝓔))).hom = ContinuousMap.id _ := by
+    rw [simplicialRealizationMap_id]
+    rfl
+  exact small_homotopyGroup_toTop (N := Fin (n + 1)) _ (diagNerveMap (Φ.mapHermitianR hD hc))
+    (ContinuousMap.Homotopic.trans ⟨H₁.symm⟩ (H₃ ▸ ⟨H₂⟩))
+    (Φ.small_range_mapHermitianR hD hc e rfl) _
 
 end FormCategory
 

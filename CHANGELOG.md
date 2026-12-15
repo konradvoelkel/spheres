@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Lean: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf` are definitions (milestone 3, packages 3.3–3.5)
+
+- `HomotopyFibrePi.lean`, `GrothendieckWittHigher.lean`: `GW^{[j]}_n(X)` for `n ≥ 2` functorial and small, its Nisnevich
+  sheaf, and `gwSheaf S j n` for all integers `j`, `n`. `AsokFaselSheaves.lean`: `𝐓'_{2n+2}` and `𝐅_{2n+1}` as the cokernels
+  by which Asok and Fasel define them. The four axioms are gone from `Core.lean`; the 9 statements that used them now speak
+  about definitions (none is proved by this). Not proved and stated as Props: `GW1Comparison`, `GW00EqGWSm`,
+  `DualPreservesQuasiIso`.
+
 ## 2026-12-15 — Lean: the Grothendieck–Witt space and the sheaf `GW_1` (milestone 3, package 3.3)
 
 - `WaldhausenS.lean`, `HermitianR.lean`, `GrothendieckWittSpace.lean`, `GrothendieckWittSpaceFunctor.lean`:

@@ -123,18 +123,10 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   §5 says what is still not known (sizes; package 2.6 on finite fields and the sub-lemma of 1.12 are ours
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
-- [ ] Lean, milestone 3 (`GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf`): packages 3.1–3.5 of
-  `research/lean-milestone-3-work-packages.md`. Built of 3.1: the shifted dualities of complexes in general
-  (`ComplexDuality.lean`) and their instance for vector bundles, with pullback (`VectorBundleDuality.lean`);
-  pullback preserves quasi-isomorphisms of bounded complexes of vector bundles (`VectorBundleQuasiIso.lean`).
-  Open of 3.1: that the dual does (`DualPreservesQuasiIso`, a Prop; needs the stalks of the dual); the `erw` in
-  `ComplexDuality.lean` to replace by lemmas. Package 3.2 is built (CHANGELOG 2026-12-15); its test `GW00EqGWSm` is a Prop,
-  neither proved nor assumed. Negative degrees are defined as Witt sheaves (Konrad, 2026-12-15); 3.6 states the
-  comparison later. Built of 3.3: `WaldhausenS.lean` (`wS•`), `HermitianR.lean` (`(wR•)_h`, the map (4.1)),
-  `GrothendieckWittSpace.lean` (`GWGroup 𝓔 x₀ n`, π_n of the homotopy fibre at a given base point),
-  `GrothendieckWittSpaceFunctor.lean` (form functors act on both simplicial categories, commuting with (4.1)),
-  `GrothendieckWittOne.lean` (`GW^{[j]}_1` and its sheaf; the comparison with `π_1` of the fibre is the Prop
-  `GW1Comparison`). Open of 3.3: the presheaves and sheaves of `GW^{[j]}_n` for `n ≥ 2`. Then 3.4, 3.5.
+- [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
+  placeholders are definitions). Open of 3.1: that the dual preserves quasi-isomorphisms (`DualPreservesQuasiIso`, a
+  Prop; needs the stalks of the dual); the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
+  are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat
   morphisms over a Dedekind base).
@@ -157,12 +149,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   `MilnorNisnevich.lean`, `MilnorSheaf.lean`) repeat the proofs of `UnramifiedSheaf.lean` for Milnor K-theory:
   rewrite `KM` as an instance of `UnramifiedTheory`.
 
-  Toward `GWSheaf` (`research/lean-k-theory-sheaves.md` §4.4; definitions, no axioms): Quillen's K-groups of
-  an exact category and of a ring are there (`QuillenK.lean`, `KRing.lean`). Open, in order: the K-groups of a scheme (the exact category
-  of vector bundles and its pullback); exact categories with duality and the hermitian Q-construction, for
-  $GW^0_n$ and $GW^2_n$, $n\ge0$; the shifts 1 and 3 (complexes with shifted duality); the negative degrees;
-  the sheafification. Beside it: Quillen's Theorem 1 (`QuillenK.ZeroIsGrothendieckGroup`), and functors
-  between universes.
+  Beside Quillen's K-groups (`QuillenK.lean`, `KRing.lean`): Quillen's Theorem 1
+  (`QuillenK.ZeroIsGrothendieckGroup`), and functors between universes.
 
   Open statements beside it: `SymbolsLocallyBijective k n` over an infinite field (Kerz 2009; with it the
   comparison `kmSymbolsToKM` is an isomorphism, `MilnorComparison.lean`); `ImprovedIsUnramified k n` over every
