@@ -575,7 +575,9 @@ def cell(
         i_ = nexpr(i, ctx)
         if not isinstance(i, int):
             ctx.inst(f"[NeZero {i_}]")
-        return f"EtalePi ℓ {nexpr(t['n'], ctx)} {i_}", isinstance(i, int) and i >= 2
+        return f"EtalePi ℓ {nexpr(t['n'], ctx)} {i_}", isinstance(
+            i, int
+        ) and i >= 2
     raise Unexpressible(f"unknown kind {kind}", "other")
 
 
