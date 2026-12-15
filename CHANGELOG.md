@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15 — Lean: the Grothendieck–Witt space and the sheaf `GW_1` (milestone 3, package 3.3)
+
+- `WaldhausenS.lean`, `HermitianR.lean`, `GrothendieckWittSpace.lean`, `GrothendieckWittSpaceFunctor.lean`:
+  Waldhausen's `wS•`, the hermitian `(wR•)_h`, the map between them and its homotopy fibre (Schlichting,
+  arXiv:1209.0848v3, §4.1–4.4), with the action of exact form functors.
+- `SimplicialCategoryPi.lean`, `GrothendieckWittDeloop.lean`, `GrothendieckWittOne.lean`: `GW^{[j]}_1(X)`, defined as
+  `π_2` of the next space of Schlichting's spectrum (decision of 2026-12-15), functorial, small, with its Nisnevich
+  sheaf. That it is `π_1` of the Grothendieck–Witt space when `2` is invertible is a Prop (`GW1Comparison`), neither
+  proved nor assumed.
+
 ## 2026-12-15 — Lean: Grothendieck–Witt and Witt sheaves in degrees ≤ 0 (milestone 3, packages 3.1 and 3.2)
 
 - `ComplexDuality.lean`, `VectorBundleDuality.lean`: the shifted dualities `[-, 𝒪_X[j]]` of complexes, for vector

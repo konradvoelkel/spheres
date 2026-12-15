@@ -82,6 +82,9 @@ In order; 3.1 first, then 3.2 and 3.3 may run in parallel.
 - **Statement:** $\mathcal R_n$ and $S_n$ of an exact category with weak equivalences and duality, the simplicial
   categories of symmetric forms and of weak equivalences, the map (4.1), its homotopy fibre, $GW_n=\pi_n$ for
   $n\ge1$, functoriality along exact form functors, smallness, the sheaves.
+- **$GW_1$** (Konrad, 2026-12-15): $\pi_1$ of the fibre is not shown abelian, so $GW^{[j]}_1$ is **defined** as
+  $\pi_2|(w\mathcal R_\bullet\,\mathrm{sPerf}^{[j+1]})_h|$, the next space of Schlichting's spectrum ((5.1), p. 49).
+  That it is $\pi_1$ of the fibre when $2$ is invertible (Theorem 5.5, Proposition 5.6) is a `def … : Prop`.
 - **Needs:** the realization of a simplicial category (diagonal of the levelwise nerve), homotopy fibres, and that
   isomorphic form functors induce the same map (a homotopy of realizations). For smallness, pass to a small model
   of the *exact category* first, as `small_quillenK` does, so that no realization lemma is needed.
