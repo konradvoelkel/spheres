@@ -124,8 +124,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   and not reviewed) and lists misprints to check and enter.
   Konrad to decide: the order, when building starts, and what the two statements over ℤ_(r) mean.
 - [ ] Lean, after milestone 3 (`research/lean-milestone-3-work-packages.md`; 3.2–3.5 are built, the four
-  placeholders are definitions). Open of 3.1: that the dual preserves quasi-isomorphisms (`DualPreservesQuasiIso`, a
-  Prop; needs the stalks of the dual); the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
+  placeholders are definitions). Open of 3.1, style only (the file
+  elaborates in 2 s): the `erw` in `ComplexDuality.lean` to replace by lemmas. Comparisons that
   are Props, neither proved nor assumed: `GW00EqGWSm`, `GW1Comparison`. 3.6 (negative degrees) is later.
 - [ ] Lean, the K-theory sheaves: what the two statements over ℤ_(r) mean (placeholders
   `GWSmOverRing`, `WittSheafSmOverRing`; Konrad to decide; the plan's proposal is the unramified sheaf on flat

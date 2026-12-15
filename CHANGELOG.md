@@ -5,8 +5,9 @@
 - `HomotopyFibrePi.lean`, `GrothendieckWittHigher.lean`: `GW^{[j]}_n(X)` for `n ≥ 2` functorial and small, its Nisnevich
   sheaf, and `gwSheaf S j n` for all integers `j`, `n`. `AsokFaselSheaves.lean`: `𝐓'_{2n+2}` and `𝐅_{2n+1}` as the cokernels
   by which Asok and Fasel define them. The four axioms are gone from `Core.lean`; the 9 statements that used them now speak
-  about definitions (none is proved by this). Not proved and stated as Props: `GW1Comparison`, `GW00EqGWSm`,
-  `DualPreservesQuasiIso`.
+  about definitions (none is proved by this). Not proved and stated as Props: `GW1Comparison`, `GW00EqGWSm`.
+- `DualQuasiIso.lean`: the shifted dual of a quasi-isomorphism of bounded complexes of vector bundles is one, on every
+  scheme (`dualPreservesQuasiIso`), the axiom of Schlichting's Definition 1.37 that was still a Prop.
 
 ## 2026-12-15 — Lean: the Grothendieck–Witt space and the sheaf `GW_1` (milestone 3, package 3.3)
 
@@ -22,7 +23,7 @@
 
 - `ComplexDuality.lean`, `VectorBundleDuality.lean`: the shifted dualities `[-, 𝒪_X[j]]` of complexes, for vector
   bundles, compatible with pullback. `VectorBundleQuasiIso.lean`: pullback preserves quasi-isomorphisms of bounded
-  complexes of vector bundles. That the dual does is still a Prop (`DualPreservesQuasiIso`).
+  complexes of vector bundles. That the dual does was still a Prop (`DualPreservesQuasiIso`; proved later that day).
 - `GrothendieckWitt.lean` to `GrothendieckWittSheaf.lean`: `GW^{[j]}_0(X)` and `W^{[j]}(X)` by generators and
   relations (Schlichting, arXiv:1209.0848v3, Definition 1.39), functorial along exact form functors and pullback,
   small, and their Nisnevich sheaves on `Sm/S`; `gwSheafNonpos S j n` for `n ≤ 0`, with negative degrees defined as

@@ -81,6 +81,7 @@ import AtlasOfSpheres.KRing
 import AtlasOfSpheres.VectorBundleExact
 import AtlasOfSpheres.VectorBundleSheaf
 import AtlasOfSpheres.ComplexDuality
+import AtlasOfSpheres.DualQuasiIso
 import AtlasOfSpheres.VectorBundleDuality
 import AtlasOfSpheres.VectorBundleQuasiIso
 import AtlasOfSpheres.GrothendieckWitt

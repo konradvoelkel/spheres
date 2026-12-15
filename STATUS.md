@@ -140,9 +140,9 @@ server comes from `site/deploy-app.sh`, last run 2026-12-07 at `1fdc119`.
   Schlichting): for $n\ge2$ the sheaf of $\pi_n$ of the Grothendieck–Witt space of the bounded complexes of vector
   bundles with the duality shifted by $j$, for $n=0$ that of the Grothendieck–Witt groups. Two cases are fixed by
   definition: for $n=1$ it is $\pi_2$ of the next space of Schlichting's spectrum, whose comparison with $\pi_1$ is the
-  Prop `GW1Comparison`, and for $n<0$ it is the sheaf of the Witt groups $W^{[j-n]}$. Not proved: that a dual of a
-  quasi-isomorphism is one (`DualPreservesQuasiIso`, a Prop), and that $\mathbf{GW}^0_0$ is `GWSm` (`GW00EqGWSm`, a
-  Prop). `KSpSheaf k n` is $\mathbf{GW}^2_n$. `TprimeSheaf` and `FSheaf` (`AsokFaselSheaves.lean`) are the cokernels by
+  Prop `GW1Comparison`, and for $n<0$ it is the sheaf of the Witt groups $W^{[j-n]}$. Proved: the dual of a
+  quasi-isomorphism is one (`dualPreservesQuasiIso`, on every scheme). Not proved: that $\mathbf{GW}^0_0$ is `GWSm`
+  (`GW00EqGWSm`, a Prop). `KSpSheaf k n` is $\mathbf{GW}^2_n$. `TprimeSheaf` and `FSheaf` (`AsokFaselSheaves.lean`) are the cokernels by
   which Asok and Fasel define them, of maps of homotopy sheaves of homogeneous spaces of $\mathrm{Sp}$ and
   $\mathrm{SL}$; the identification of source and target with sheaves of K-theory is not formalized.
   There are since 2026-12-14 also Quillen's

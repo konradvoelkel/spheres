@@ -30,9 +30,9 @@ theorem*, arXiv:1209.0848v3, Definition 1.39, pp. 25–26 (read 2026-12-15).
 The generators of Definition 1.39 are taken in the pretriangulated hull; bounded complexes are
 already pretriangulated (Example 1.8, p. 10), so the complexes themselves are used.
 
-Not here: that the axioms hold for `sPerf X j`; the one not proved is stated as
-`DualPreservesQuasiIso` (that the dual of a quasi-isomorphism of bounded complexes of vector bundles
-is one). Functoriality, smallness and the sheaves are not here either.
+Not here: that the axioms hold for `sPerf X j`. `DualPreservesQuasiIso` (that the dual of a
+quasi-isomorphism of bounded complexes of vector bundles is one) is stated here and proved in
+`DualQuasiIso.lean`. Functoriality, smallness and the sheaves are not here either.
 -/
 
 open CategoryTheory Limits Opposite
@@ -191,8 +191,8 @@ noncomputable def sPerf (j : ℤ) : FormCategory (CochainComplex (FiniteLocallyF
   w := vectorBundleQuasiIso X
   conf := IsDegreewiseSplit
 
-/-- The axiom of Definition 1.37 for `sPerf X j` that is not proved here: the dual of a
-quasi-isomorphism of bounded complexes of vector bundles is one. Neither proved nor assumed. (The
+/-- The axiom of Definition 1.37 for `sPerf X j` that is not immediate: the dual of a
+quasi-isomorphism of bounded complexes of vector bundles is one. Proved in `DualQuasiIso.lean`. (The
 other axiom, that `can` is a weak equivalence, holds: `can` is an isomorphism.) -/
 def DualPreservesQuasiIso (X : Scheme.{u}) (j : ℤ) : Prop :=
   ∀ ⦃E F : CochainComplex (FiniteLocallyFreeSheaf X) ℤ⦄ (φ : E ⟶ F), IsBoundedComplex E →
