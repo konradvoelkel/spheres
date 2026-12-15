@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — Lean: Grothendieck–Witt and Witt sheaves in degrees ≤ 0 (milestone 3, packages 3.1 and 3.2)
+
+- `ComplexDuality.lean`, `VectorBundleDuality.lean`: the shifted dualities `[-, 𝒪_X[j]]` of complexes, for vector
+  bundles, compatible with pullback. `VectorBundleQuasiIso.lean`: pullback preserves quasi-isomorphisms of bounded
+  complexes of vector bundles. That the dual does is still a Prop (`DualPreservesQuasiIso`).
+- `GrothendieckWitt.lean` to `GrothendieckWittSheaf.lean`: `GW^{[j]}_0(X)` and `W^{[j]}(X)` by generators and
+  relations (Schlichting, arXiv:1209.0848v3, Definition 1.39), functorial along exact form functors and pullback,
+  small, and their Nisnevich sheaves on `Sm/S`; `gwSheafNonpos S j n` for `n ≤ 0`, with negative degrees defined as
+  Witt sheaves. Removes no placeholder yet: `GWSheaf` also needs the higher groups (package 3.3). The test that
+  `𝐆𝐖^0_0` is `GWSm` is a Prop (`GW00EqGWSm`).
+
 ## 2026-12-15 — Lean: vector bundles on a scheme and their K-groups
 
 - `VectorBundleExact.lean` (step 1 of milestone 3, without the sheaf): the finite locally free sheaves as an exact
