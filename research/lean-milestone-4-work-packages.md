@@ -1,7 +1,7 @@
 # Milestone 4: realizations and completion, as work packages (2026-12-15)
 
-> **Status: a plan, 4.1 built.** One decision is open (§2): whether the site consists of separated schemes. The rules for
-> agents are those of `lean-milestones-1-2-work-packages.md`.
+> **Status: a plan, 4.1 built.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
+> those of `lean-milestones-1-2-work-packages.md`.
 
 Removes: `complex_unstable`, `real_unstable`, `complex_stable`, `completion`, `EtalePi`. The map
 `c2_stable_realization` is milestone 5, so the axiom `AtlasMap` itself stays until then.
@@ -29,21 +29,14 @@ Fibrancy of $W$ is three statements:
   $\lambda$ (1 on $Z$, support in $O$) the inverse sends $x$ to $x$ in $U$ where $\lambda=0$, to the point $(s(x),\lambda(x))$ of
   the cylinder in between, and to $s(x)$ in $V$ where $\lambda=1$.
 
-## 2. Open decision: separated schemes
+## 2. The site: separated schemes (decided)
 
-The homotopy of the last point needs $X(\mathbb C)$ and $V(\mathbb C)$ Hausdorff, that is $X$ and $V$ **separated**.
-`SmFtSite` (`SmFtSite.lean`) has the smooth quasi-compact $S$-schemes, separated or not. Asok and Fasel take the smooth
-*separated* schemes of finite type (arXiv:1209.5631v4, "Write $\mathrm{Sm}_k$ for the category of schemes that are smooth,
-separated and have finite type").
-
-- **(a) Restrict `SmFtSite` to separated schemes.** Follows that source; every definition on the site (motivic homotopy,
-  stable groups, hermitian K-theory sheaves) changes its site, and the proofs have to be rebuilt. Not tried, so the
-  effort is not known. Proposed.
-- **(b) Keep the site** and prove descent for non-separated schemes. The explicit homotopy fails there. I expect the map to
-  be a weak equivalence still, by a local criterion for weak equivalences (McCord), which I did not find in mathlib or
-  TauCeti.
-
-That the two sites give the same homotopy sheaves is expected and would not be formalized.
+The homotopy of the last point needs $X(\mathbb C)$ and $V(\mathbb C)$ Hausdorff, that is $X$ and $V$ **separated**. Konrad
+decided on 2026-12-15 to restrict `SmFtSite` to separated schemes, as Asok and Fasel do (arXiv:1209.5631v4, "Write
+$\mathrm{Sm}_k$ for the category of schemes that are smooth, separated and have finite type"). Built the same day
+(`SmFtSite.lean`): objects are quasi-compact and separated as schemes, over a separated base the same as separated over $S$
+(`Scheme.isSeparated_iff_of_hom`); in a distinguished square $V$ is required to be separated, $U$ and $U\times_XV$ then are.
+That the site with the non-separated schemes gives the same homotopy sheaves is expected and not formalized.
 
 ## 3. The packages
 
@@ -53,7 +46,7 @@ That the two sites give the same homotopy sheaves is expected and would not be f
 | 4.2 | $X(\mathbb C)$, $X(\mathbb R)$ as spaces, functorial; open immersions, products, $\mathbb A^n$, $\mathbb G_m$ | – | open |
 | 4.3 | Separated gives Hausdorff; second countable, hence normal for smooth $X$; étale gives local homeomorphism | 4.2 | open |
 | 4.4 | The homotopy equivalence of §1 as a statement on topological spaces | – | open |
-| 4.5 | $W$ is motivically fibrant | §2, 4.3, 4.4 | open |
+| 4.5 | $W$ is motivically fibrant | 4.3, 4.4 | open |
 | 4.6 | `complex_unstable`, `real_unstable` | 4.5 | open |
 | 4.7 | `complex_stable`, the colimit along the $\mathbb P^1$-suspension | 4.6 | open |
 

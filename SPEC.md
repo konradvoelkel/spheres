@@ -594,9 +594,10 @@ since 2026-12-10 (the sixth step below); the weak equivalences and the homotopy 
 `S` (`PtSSet.sphere`, `PointedCircle.lean`, Konrad 2026-12-10; before, the universe lift of TauCeti's spheres), so
 that the structure maps of the sphere spectrum are associativity isomorphisms.
 
-`MotSpace k` lives on Morel–Voevodsky's site, the smooth `k`-schemes of finite type (2026-12-10,
-`AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact total space (of finite type
-when `S` is quasi-compact and quasi-separated), is essentially small, the first thing the small object argument behind
+`MotSpace k` lives on Morel–Voevodsky's site, the smooth separated `k`-schemes of finite type (2026-12-10,
+`AtlasOfSpheres/SmFtSite.lean`): `SmFtSite S`, the smooth `S`-schemes with quasi-compact and separated total space (the
+smooth separated `S`-schemes of finite type when `S` is quasi-compact and separated; separated since 2026-12-15, Konrad,
+because the realizations need Hausdorff spaces of complex points), is essentially small, the first thing the small object argument behind
 any model structure or localization needs. The proof covers a gap of mathlib, which has essential smallness only for
 affine schemes: quasi-compact schemes locally of finite type over any `X` form a `u`-small family up to isomorphism,
 since each is glued from finitely many affine schemes of TauCeti's small family of affine schemes of finite type over

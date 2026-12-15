@@ -145,7 +145,8 @@ open TauCeti.AlgebraicGeometry.Scheme in
 /-- An elementary distinguished square of smooth `S`-schemes of finite type: an elementary
 distinguished square `U ⟶ X ⟵ V` (TauCeti, Morel–Voevodsky §3.1, Definition 1.3) over an object
 `X` of the site, whose schemes `U`, `V` and `U ×_X V` are quasi-compact (automatic over a noetherian
-base, where every open of a scheme of finite type is of finite type). -/
+base, where every open of a scheme of finite type is of finite type) and `V` separated (then so are
+`U` and `U ×_X V`, which are open in `X` and `V`). -/
 structure SmFtSite.DistSquare (S : Scheme.{u}) where
   /-- The scheme that is covered. -/
   X : SmFtSite S
@@ -154,12 +155,17 @@ structure SmFtSite.DistSquare (S : Scheme.{u}) where
   [compactSpace_U : CompactSpace Q.U]
   [compactSpace_V : CompactSpace Q.V]
   [compactSpace_W : CompactSpace (Limits.pullback (C := Scheme.{u}) Q.j Q.p)]
+  [isSeparated_V : Q.V.IsSeparated]
 
 namespace SmFtSite.DistSquare
 
-attribute [instance] compactSpace_U compactSpace_V compactSpace_W
+attribute [instance] compactSpace_U compactSpace_V compactSpace_W isSeparated_V
 
 variable (D : SmFtSite.DistSquare S)
+
+instance : D.Q.U.IsSeparated := .of_hom D.Q.j
+
+instance : (pullback D.Q.j D.Q.p).IsSeparated := .of_hom (pullback.snd D.Q.j D.Q.p)
 
 /-- The open `U`, as an object of the site. -/
 def U : SmFtSite S := SmFtSite.mk' (D.Q.j ≫ D.X.obj.hom)
@@ -192,6 +198,8 @@ end SmFtSite.DistSquare
 def SmFtSite.affineLine (U : SmFtSite S) : SmFtSite S :=
   haveI : CompactSpace 𝔸(PUnit.{u + 1}; U.obj.left) :=
     QuasiCompact.compactSpace_of_compactSpace (𝔸(PUnit.{u + 1}; U.obj.left) ↘ U.obj.left)
+  haveI : 𝔸(PUnit.{u + 1}; U.obj.left).IsSeparated :=
+    .of_hom (𝔸(PUnit.{u + 1}; U.obj.left) ↘ U.obj.left)
   SmFtSite.mk' ((𝔸(PUnit.{u + 1}; U.obj.left) ↘ U.obj.left) ≫ U.obj.hom)
 
 /-- The projection `U × 𝔸¹ ⟶ U`. -/

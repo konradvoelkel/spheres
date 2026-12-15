@@ -2,7 +2,7 @@ import AtlasOfSpheres.MotivicSpace
 import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.MultiplicativeType
 
 /-!
-# The functor `𝔾ₘ × -` on the site of smooth schemes of finite type
+# The functor `𝔾ₘ × -` on the site of smooth separated schemes of finite type
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
@@ -10,7 +10,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 Objects and morphisms of `SmFtSite S` from schemes over `S` (`SmFtSite.mk'`, `SmFtSite.homMk`),
 the endofunctor `V ↦ 𝔾ₘ × V` (`SmFtSite.gmProd`) and its unit section `V ⟶ 𝔾ₘ × V`
 (`SmFtSite.gmUnit`). `𝔾_{m,S}` is TauCeti's multiplicative group scheme, affine and smooth over
-`S`, so `𝔾ₘ × V` is again smooth with quasi-compact total space.
+`S`, so `𝔾ₘ × V` is again smooth with quasi-compact and separated total space.
 -/
 
 universe u
@@ -28,11 +28,13 @@ variable {S : Scheme.{u}}
 /-! ### Objects and morphisms of the site -/
 
 instance (X : SmFtSite S) : Smooth X.obj.hom := X.obj.prop
-instance (X : SmFtSite S) : CompactSpace X.obj.left := X.property
+instance (X : SmFtSite S) : CompactSpace X.obj.left := X.property.1
+instance (X : SmFtSite S) : X.obj.left.IsSeparated := X.property.2
 
-/-- A smooth `S`-scheme with quasi-compact total space, as an object of the site. -/
-def SmFtSite.mk' {S X : Scheme.{u}} (f : X ⟶ S) [Smooth f] [CompactSpace X] : SmFtSite S :=
-  ⟨MorphismProperty.Over.mk ⊤ f ‹_›, ‹_›⟩
+/-- A smooth `S`-scheme with quasi-compact and separated total space, as an object of the site. -/
+def SmFtSite.mk' {S X : Scheme.{u}} (f : X ⟶ S) [Smooth f] [CompactSpace X]
+    [X.IsSeparated] : SmFtSite S :=
+  ⟨MorphismProperty.Over.mk ⊤ f ‹_›, ‹_›, ‹_›⟩
 
 /-- A morphism of the site from a morphism of schemes over `S`. -/
 def SmFtSite.homMk {S : Scheme.{u}} {U V : SmFtSite S} (g : U.obj.left ⟶ V.obj.left)
@@ -111,6 +113,7 @@ end Schemes
 def SmFtSite.gmProdObj (V : SmFtSite S) : SmFtSite S :=
   haveI : CompactSpace ↑(pullback (gmScheme S).hom V.str) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd (gmScheme S).hom V.str)
+  haveI : (pullback (gmScheme S).hom V.str).IsSeparated := .of_hom (pullback.snd _ _)
   SmFtSite.mk' (pullback.snd (gmScheme S).hom V.str ≫ V.str)
 
 variable (S) in

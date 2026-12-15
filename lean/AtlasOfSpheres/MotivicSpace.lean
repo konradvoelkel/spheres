@@ -119,7 +119,8 @@ def motSphereOn (S : Scheme.{u}) (p q : ℕ) : MotSpaceOn S :=
 /-! ### Spaces on smooth schemes of finite type -/
 
 /-- Pointed spaces on the essentially small site `SmFtSite S` of smooth `S`-schemes with
-quasi-compact total space (for `S = Spec k`: smooth of finite type, Morel–Voevodsky's site). -/
+quasi-compact and separated total space (for `S = Spec k`: smooth, separated and of finite type,
+Morel–Voevodsky's site). -/
 abbrev MotSpaceFtOn (S : Scheme.{u}) : Type (u + 1) :=
   (SmFtSite S)ᵒᵖ ⥤ TauCeti.PointedSSet.{u}
 

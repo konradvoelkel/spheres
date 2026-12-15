@@ -158,10 +158,11 @@ instance (X : SPsh S) (V : (SmFtSite S)ᵒᵖ) :
     SSet.KanComplex (((SPsh.fibrantReplacement S).obj X).obj V) :=
   (SPsh.isMotivicFibrant_fibrantReplacement X).kanComplex V.unop
 
-/-- Affine smooth `S`-schemes are quasi-compact: the inclusion into the site of finite type. -/
+/-- Affine smooth `S`-schemes are quasi-compact and separated: the inclusion into the site of finite type. -/
 def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=
   ObjectProperty.lift _ (AffSmSite.toSm S) fun U ↦
-    (inferInstance : CompactSpace (Spec U.left.unop))
+    ⟨(inferInstance : CompactSpace (Spec U.left.unop)),
+      (inferInstance : (Spec U.left.unop).IsSeparated)⟩
 
 /-- The Nisnevich sheaf of groups on `Sm/S` of a presheaf of groups on the site of finite type:
 restricted to the affine smooth schemes, written additively, sheafified there, and carried to

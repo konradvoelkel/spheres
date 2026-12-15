@@ -4,8 +4,9 @@
 
 - `BousfieldKan.lean`: the Bousfield–Kan completion of a simplicial set; `EtalePi` and the map `completion` are
   definitions, so the two statements of the étale atlas need no placeholder (neither is proved).
-- `research/lean-milestone-4-work-packages.md`: the plan for the realizations. Open: whether the site consists of
-  separated schemes.
+- `research/lean-milestone-4-work-packages.md`: the plan for the realizations.
+- The motivic site `SmFtSite` has only separated schemes (Konrad): smooth, separated, of finite type, as in Asok–Fasel.
+  The realizations need the complex points to be a Hausdorff space.
 
 ## 2026-12-15 — Lean: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf` are definitions (milestone 3, packages 3.3–3.5)
 
