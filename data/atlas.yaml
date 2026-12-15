@@ -5089,8 +5089,8 @@ map_rules:
         Propositions 4.8, 4.2 and 5.2, which prove the splitting for $s>2w$ and surjectivity for $s=2w$. That these
         statements combine to cover the rule except the splitting at $s=2w$ is the atlas's reading. Bredon 1968, the page
         Dugger–Isaksen cite, read on the page images (pp. 284, 291) on 2026-12-06: it says onto, and split only for $w\leq0$;
-        so the splitting at $s=2w$ rests on Araki–Iriye's groups for $w=1,2,3$ (pp. 27, 32, 38, read on 2026-12-15) and on
-        Dugger–Isaksen's sentence alone for $w\geq4$ (erratum `dugger_isaksen_2017_split_citation`).
+        so the splitting at $s=2w$ rests on Araki–Iriye's groups for $w=1,2,3$ (pp. 27, 32, 38, read on 2026-12-15), is trivial for $w=4,5$ ($\pi_4=\pi_5=0$), and rests on
+        Dugger–Isaksen's sentence alone for $w\geq6$ (erratum `dugger_isaksen_2017_split_citation`).
     added: 2026-12-04
   - id: afw_real_mw_line
     title: Real realization on the Milnor–Witt line of $\mathbb{A}^n\smallsetminus0$
@@ -22026,7 +22026,7 @@ errata:
   - id: dugger_isaksen_2017_split_citation
     kind: citation
     title: Dugger–Isaksen, §1.2, the splitting of the fixed point map for $s\geq2w$ attributed to Bredon
-    statement: Dugger and Isaksen write that $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is known to be split for $s\geq2w$, citing Bredon's 1968 report, p. 284. That page shows that every class of $\pi_{s-w}$ is the fixed point map of an equivariant $g\wedge g$ when $s\geq2w$; the construction is not additive, and Bredon concludes only that $\phi$ is onto there, (12) on p. 291. He states a splitting for $w\leq0$ only, (11). Araki and Iriye prove the splitting for $s>2w$ (Proposition 4.8). For $s=2w$ Araki and Iriye's computations show it for $w=1,2,3$; for $w\geq4$ no source read states one.
+    statement: Dugger and Isaksen write that $\phi\colon\pi^{C_2}_{s,w}\to\pi_{s-w}$ is known to be split for $s\geq2w$, citing Bredon's 1968 report, p. 284. That page shows that every class of $\pi_{s-w}$ is the fixed point map of an equivariant $g\wedge g$ when $s\geq2w$; the construction is not additive, and Bredon concludes only that $\phi$ is onto there, (12) on p. 291. He states a splitting for $w\leq0$ only, (11). Araki and Iriye prove the splitting for $s>2w$ (Proposition 4.8). For $s=2w$ Araki and Iriye's computations show it for $w=1,2,3$, and for $w=4,5$ there is nothing to split, since $\pi_4=\pi_5=0$. For $w\geq6$ no source read states one; the first case is $w=6$, $\pi_6=\mathbb{Z}/2$, and then $w=7$, $\pi_7=\mathbb{Z}/240$.
     sources:
       - ref: DuggerIsaksen2017
         locator: §1.2 (v1, p. 2)
@@ -22058,8 +22058,8 @@ errata:
           w: 3
     resolution:
       state: open
-      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. At $s=2w$ the map splits for $w=1,2,3$: in Araki–Iriye's groups $Sq$ of a generator has the order of the generator. For $w\\geq4$ it is not settled by the sources read; there $Sq$ is a set-theoretic section, additive only up to a correction term (Proposition 4.2)."
-    atlas_choice: The map rule `fixed_points_split` keeps the region $s\geq2w$ as Dugger–Isaksen state it; its verification note says that the line $s=2w$ rests on Araki–Iriye for $w=1,2,3$ and on their sentence alone for $w\geq4$.
+      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. At $s=2w$ the map splits for $w=1,2,3$: in Araki–Iriye's groups $Sq$ of a generator has the order of the generator. For $w=4,5$ the target is $0$. For $w\\geq6$ it is not settled by the sources read; there $Sq$ is a set-theoretic section, additive only up to a correction term (Proposition 4.2)."
+    atlas_choice: The map rule `fixed_points_split` keeps the region $s\geq2w$ as Dugger–Isaksen state it; its verification note says that the line $s=2w$ rests on Araki–Iriye for $w=1,2,3$, is trivial for $w=4,5$, and rests on Dugger–Isaksen's sentence alone for $w\geq6$.
     verification:
       level: citation_checked
       by: claude-opus-5-5
