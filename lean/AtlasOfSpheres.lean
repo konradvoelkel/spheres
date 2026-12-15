@@ -90,6 +90,7 @@ import AtlasOfSpheres.GrothendieckWittSheaf
 import AtlasOfSpheres.WaldhausenS
 import AtlasOfSpheres.HermitianR
 import AtlasOfSpheres.GrothendieckWittSpace
+import AtlasOfSpheres.GrothendieckWittSpaceFunctor
 import AtlasOfSpheres.WittSheaves
 import AtlasOfSpheres.MilnorPointwise
 import AtlasOfSpheres.MotivicStable
