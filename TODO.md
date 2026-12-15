@@ -190,7 +190,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   realizations `complex_unstable`, `real_unstable`, `complex_stable`, `c2_stable_realization`: a realization functor
   on motivic spaces (the complex or real points of a smooth scheme as a space, its left Kan extension, and that it
   inverts the maps the fibrant replacement is built from: Nisnevich squares to homotopy pushouts). Planned in
-  `research/lean-milestone-4-work-packages.md`, packages 4.2–4.7, nothing built.
+  `research/lean-milestone-4-work-packages.md`, packages 4.5–4.7 are open.
 - [ ] Lean, behind the `ℓ`-completed spheres (`BousfieldKan.lean`): that the completion is a Kan complex, and the
   cosimplicial identities of the resolution (the definition does not use them).
   For the real `stab_motivic` (`MotivicStabilization.lean`): that the simplicial and the `𝔾_m`-suspension commute,

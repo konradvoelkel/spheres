@@ -1,6 +1,6 @@
 # Milestone 4: realizations and completion, as work packages (2026-12-15)
 
-> **Status: a plan, 4.1 built.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
+> **Status: 4.1–4.4 built, 4.5–4.7 open.** The site consists of separated schemes since 2026-12-15 (§2). The rules for agents are
 > those of `lean-milestones-1-2-work-packages.md`.
 
 Removes: `complex_unstable`, `real_unstable`, `complex_stable`, `completion`, `EtalePi`. The map
@@ -17,7 +17,7 @@ $$W(U)=\mathrm{Sing}\,\mathrm{Map}(U(\mathbb C),K),\qquad K=S^p=S^{p,q}(\mathbb 
 
 and to prove that $W$ is motivically fibrant. The map of homotopy groups is then: extend $S^{p,q}\to W$ over $RS^{p,q}$,
 take $\pi_{a,b}$, and identify $\pi_{a,b}(W)(\mathbb C)$ with $\pi_a(K)$. No model structure is needed. This route is ours;
-it was checked by hand, not in Lean.
+it was checked by hand; in Lean so far the descent statement below (4.3, 4.4).
 
 Fibrancy of $W$ is three statements:
 
@@ -43,9 +43,9 @@ That the site with the non-separated schemes gives the same homotopy sheaves is 
 | | Content | Needs | State |
 |---|---|---|---|
 | 4.1 | `EtalePi`, `completion`: the Bousfield–Kan completion | – | built, `BousfieldKan.lean` |
-| 4.2 | $X(\mathbb C)$, $X(\mathbb R)$ as spaces, functorial; open immersions, products, $\mathbb A^n$, $\mathbb G_m$ | – | open |
-| 4.3 | Separated gives Hausdorff; second countable, hence normal for smooth $X$; étale gives local homeomorphism | 4.2 | open |
-| 4.4 | The homotopy equivalence of §1 as a statement on topological spaces | – | open |
+| 4.2 | $X(\mathbb C)$, $X(\mathbb R)$ as spaces, functorial; open immersions, products | – | in TauCeti |
+| 4.3 | Hausdorff, paracompact; étale gives a local homeomorphism; §1 for distinguished squares | 4.4 | built, `ComplexPoints.lean` |
+| 4.4 | The homotopy equivalence of §1 as a statement on topological spaces | – | built, `NisnevichHomotopy.lean` |
 | 4.5 | $W$ is motivically fibrant | 4.3, 4.4 | open |
 | 4.6 | `complex_unstable`, `real_unstable` | 4.5 | open |
 | 4.7 | `complex_stable`, the colimit along the $\mathbb P^1$-suspension | 4.6 | open |
@@ -55,15 +55,25 @@ That the site with the non-separated schemes gives the same homotopy sheaves is 
 `completionHom` is induced by $\phi:X\to R_\infty X$. Not proved: that $R_\infty X$ is a Kan complex, and the cosimplicial
 identities of the resolution (the definition does not use them).
 
-**4.2.** The topology: $X(\mathbb C)$ has the final topology for the maps $\mathrm{Hom}(A,\mathbb C)\to X(\mathbb C)$ of the affine
-opens $\mathrm{Spec}\,A$, where $\mathrm{Hom}(A,\mathbb C)\subseteq\mathbb C^A$ has the product topology. TauCeti has analytic models
-of affine schemes only (`Geometry/ComplexAnalyticSpace/Affine/Scheme.lean`). The step to check first: for a basic open
-$D(f)$ the two topologies agree.
+**4.2.** Nothing to build, against the first version of this plan: TauCeti has the functor `complexPointsFunctor` (and
+`pointsFunctor k R` for other coefficients) in `Topology/Algebra/PointTopology/Scheme/`, which preserves finite limits,
+with Hausdorff points for separated schemes, local compactness, and openness of smooth morphisms.
 
-**4.3.** The étale statement needs the implicit function theorem for standard étale maps. Probably the largest step.
+**4.3.** Built 2026-12-15 for any locally compact, second countable, complete normed field: an étale morphism is a local
+homeomorphism on points (open as a smooth morphism, locally injective since its diagonal is an open immersion), the points
+of a scheme of finite type are second countable, and a point outside $U$ lifts uniquely to $V$. The result is
+`SmFtSite.DistSquare.exists_homotopyEquiv_points`. No implicit function theorem had to be proved here.
 
-**4.4.** Independent of schemes. The hypotheses: $X$ normal Hausdorff, $V$ Hausdorff, $p:V\to X$ a local homeomorphism, $U$ open,
-$p$ bijective over $X\setminus U$. A first lemma: a section over the closed set extends to a neighbourhood.
+**4.5.** The next step. From the homotopy equivalence to the lifting property against `motivicJ`: $W$ must turn the
+homotopy pushout of presheaves into maps out of `DoubleCyl` $\times\,\Delta^n$, and a homotopy equivalence must give the
+extension along the pushout products with $\partial\Delta^n\to\Delta^n$ (the mapping cylinder inclusion of a homotopy
+equivalence is a deformation retract). `motivicJ` also contains the images under $\mathbb G_m\times-$; for them
+$W(\mathbb G_m\times-)$ has to be of the same form, with $K$ replaced by a mapping space.
+
+**4.4.** Built 2026-12-15: `DoubleCyl.exists_homotopyEquiv`, for $X$ paracompact and normal, $V$ Hausdorff, $p:V\to X$ a local
+homeomorphism, $U$ open, $p$ bijective over $X\setminus U$; the equivalence is the projection. The section over the closed set
+extends to a neighbourhood by `exists_section_of_isLocalHomeomorph`, which needs paracompactness (this plan first asked
+only for normality). So 4.3 has to give $X(\mathbb C)$ paracompact.
 
 **4.6.** Also needed: the sections over $\mathrm{Spec}\,\mathbb C$ of the Nisnevich sheafification are those of the presheaf
 (every Nisnevich cover of the spectrum of a field splits), and $\pi_{a,b}(W)(\mathbb C)\to\pi_a(K)$.

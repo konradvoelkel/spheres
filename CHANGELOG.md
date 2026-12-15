@@ -7,6 +7,9 @@
 - `research/lean-milestone-4-work-packages.md`: the plan for the realizations.
 - The motivic site `SmFtSite` has only separated schemes (Konrad): smooth, separated, of finite type, as in Asok–Fasel.
   The realizations need the complex points to be a Hausdorff space.
+- `NisnevichHomotopy.lean`: the double mapping cylinder of a topological Nisnevich square is homotopy equivalent to the
+  base. `ComplexPoints.lean`: for a distinguished square of the motivic site this holds on complex and on real points
+  (packages 4.3 and 4.4, proved).
 
 ## 2026-12-15 — Lean: `GWSheaf`, `KSpSheaf`, `TprimeSheaf`, `FSheaf` are definitions (milestone 3, packages 3.3–3.5)
 
