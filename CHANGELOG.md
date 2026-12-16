@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — The code is under the Apache License 2.0
+
+- All code of the repository (site, scripts, service, Lean) moves from MIT to Apache 2.0 (Konrad), the licence of mathlib and
+  TauCeti, so that Lean files can be reused there without a change of licence. The data stay under CC BY 4.0, and what
+  one adds to the data is still dedicated under CC0 1.0.
+- What was published under MIT before, `v0.5.0` included, stays available under MIT.
+
 ## 2026-12-16 — Lean: clean-up, about 2,800 lines fewer
 
 - What mathlib and TauCeti already have is taken from there: the homotopy fibre, homotopy equivalences, square classes, duals of

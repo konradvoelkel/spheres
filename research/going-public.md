@@ -157,6 +157,7 @@ password (§3, B6), not by its layout being unknown.
 
 - `LICENSE` (MIT, 2026 Konrad Völkel) for the code, `LICENSE-DATA.md` (CC BY 4.0) for `data/`; README, the about
   page and `CITATION.cff` (`license: [CC-BY-4.0, MIT]`) say the same. GitHub detects the MIT licence. Fine.
+  (Since 2026-12-16 the code is under Apache 2.0.)
 - `THIRD_PARTY_NOTICES.md` is generated from the lockfiles and checked by a test; it lists KaTeX (the only
   component the site serves, with its licence file), the Node and Python tools, and the Lean dependencies
   (TauCeti, mathlib, plausible…, all Apache-2.0, nothing copied). With the TauCeti work in the tree it is current.

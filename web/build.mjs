@@ -610,7 +610,7 @@ ${STAGING ? '<p class="staging">Preview: content under review. Please do not cit
 ${sub}${body}
 ${downloads(path, canonical)}</main>
 <footer>
-<a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT ·
+<a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> ·
 <a href="/data/">Data</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}<script type="module" src="/assets/download.js"></script>
@@ -2787,7 +2787,7 @@ const writePage = (path, o) => page(path, WRITE ? { ...o, body: o.body + (o.tail
 // The pull-request path, once the repository is public (PUBLIC_REPO in site.env); the rules are CONTRIBUTING.md's.
 const PULL_REQUEST = !REPO ? "" : `\n<section id="pull-request">
 <h2>As a pull request</h2>
-<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until the cited statement has been read at its locator (so far every such check was made by Claude); the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the MIT licence.</p>
+<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a contribution file) or to the code as a pull request. The rules are those of every entry: each value names a source with its locator (theorem, table or page) and its hypotheses; new and changed items stay <em>unverified</em> until the cited statement has been read at its locator (so far every such check was made by Claude); the checks must pass. <a href="${esc(REPO)}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> says how. What you add to the data you dedicate to the public domain under CC0 1.0, as with the form; code is under the Apache License 2.0.</p>
 </section>`;
 // Finding a copy of a work cited only at second hand is a contribution too (the list is on /refs/); shown with the write
 // path off as well.
@@ -3000,7 +3000,7 @@ writeFileSync(join(OUT, "llms.txt"), `# ${SITE}
 > Curated, citable atlases of the homotopy groups of spheres, one per homotopy theory (classical, motivic,
 > C2-equivariant, étale, η-periodic; unstable and stable), joined by the maps between them. Every value cites its
 > source with a locator and states its hypotheses; \`status\` is the state of mathematics, \`verification.level\` the
-> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code MIT.
+> state of this atlas (unverified, citation_checked, proved in Lean). Data CC BY 4.0, code Apache 2.0.
 
 Read the JSON files below instead of the HTML pages. The pages of atlases, tables and items with a data file link it in
 their head (\`<link rel="alternate" type="application/json">\`); the stem and sphere pages do not: their values are in the
@@ -3025,7 +3025,7 @@ ${SPHERE_NS.length ? `- [Homotopy groups of S^n, one page per sphere](${ORIGIN}$
 
 - [Open problems](${ORIGIN}/open/)
 - [Dissent](${ORIGIN}/dissent/): errors and disagreements in the literature
-- [Contribute](${ORIGIN}/contribute/)${REPO ? `\n- [Repository](${REPO}): the data (data/atlas.yaml, CC BY 4.0), the generator and the Lean statements (MIT)` : ""}
+- [Contribute](${ORIGIN}/contribute/)${REPO ? `\n- [Repository](${REPO}): the data (data/atlas.yaml, CC BY 4.0), the generator and the Lean statements (Apache 2.0)` : ""}
 `);
 // Only pages that are their own canonical and may be indexed (a paged atlas's landing page points to its default sphere).
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);

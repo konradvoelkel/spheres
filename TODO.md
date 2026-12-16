@@ -67,7 +67,7 @@ sections below follow it.
 
 - [ ] On the day of the flip, if much has landed since 2026-12-08: gitleaks once more over all refs
   (`research/going-public.md` §3, B2).
-- [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, MIT code).
+- [ ] Release metadata still missing: `.zenodo.json` (dataset; CC BY 4.0 data, Apache 2.0 code).
 
 ## M12 — Submissions
 

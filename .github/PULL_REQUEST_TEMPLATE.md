@@ -15,4 +15,4 @@
 - [ ] I did not add or change any `lean.statement`.
 - [ ] `scripts/fmt_atlas.py` and `scripts/validate_atlas.py --strict` pass (CI runs `./check.sh`).
 - [ ] Changes to lockfiles, workflows or the build, if any, are in a pull request of their own.
-- [ ] I agree to the licence terms in CONTRIBUTING.md: what I add to `data/` is dedicated to the public domain under CC0 1.0; code is under the MIT licence.
+- [ ] I agree to the licence terms in CONTRIBUTING.md: what I add to `data/` is dedicated to the public domain under CC0 1.0; code is under the Apache License 2.0.

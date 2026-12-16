@@ -98,7 +98,7 @@ By opening a pull request you agree that:
 - what you add to `data/` (values, statements, notes, descriptions) is dedicated to the public domain under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), as with the form on the site, so that it can
   enter the dataset, which is published under CC BY 4.0 (`LICENSE-DATA.md`);
-- code you contribute is under the MIT licence of the repository (`LICENSE`).
+- code you contribute is under the Apache License 2.0, the repository's licence for code (`LICENSE`).
 
 The mathematics belongs to its authors; cite them. Your name stays in the git history and in the pull request.
 Commits carry the name and e-mail address your git is set to, publicly and for good; GitHub's noreply address

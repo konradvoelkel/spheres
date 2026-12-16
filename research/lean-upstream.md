@@ -8,9 +8,8 @@ Each file below imports only its target library (or another file of the same fol
 the namespace of its subject and no `set_option`, and its docstrings do not mention the atlas. The atlas uses these files itself,
 so a copy cannot go stale unnoticed. Path: `lean/AtlasOfSpheres/`.
 
-**Licence.** The headers name the licence of this repository (MIT). Both libraries need Apache 2.0 headers; only the copyright
-holder can license the files that way, so this is a decision of Konrad's when the first file goes upstream. mathlib also
-asks that the use of AI is named in the pull request.
+**Licence.** Apache 2.0, like both libraries (the whole code of this repository since 2026-12-16, Konrad). mathlib also asks that
+the use of AI is named in the pull request.
 
 **Counterparts.** "None" means: no counterpart found by text search in the pinned versions (mathlib of 2026-11-30, TauCeti of
 2026-12-06), searched on 2026-12-16. Search the current versions again before a pull request.
