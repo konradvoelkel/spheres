@@ -16,11 +16,16 @@
   --sel: #c2410c;
   /* the theories: the bars of an atlas's sign and its rails (web/lib/signs.mjs) */
   --t-motivic: #3d58b0; --t-c2: #934489; --t-classical: #a3424a; --t-etale: #4f6377;
+  --staging-bg: #fff3c4; --staging-ink: #3d3000; --guess: #a33d33;
+  --wanted-bg: #f4e4bc; --wanted-ink: #3b2a14; --wanted-line: #6b4f2a;
   --radius: 6px;
+  --btn-radius: 0.6rem; /* every button, the atlases' plates and the console's alike (Konrad, 2026-12-16) */
   color-scheme: light dark;
 }
+/* Dark: with the system, unless the reader chose light in the header (theme.js), or by that choice, on the screen only (paper
+   stays light). The two lists are the same (web/test/theme.test.mjs). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --brand: #2cc5c5;
     --brand-ground: #0f2a2b;
     --ink: #e8ecef;
@@ -36,8 +41,33 @@
     --hl: #5a4a10;
     --sel: #fb923c;
     --t-motivic: #8ea6f5; --t-c2: #dc8fd0; --t-classical: #f0938f; --t-etale: #a9bccd;
+    --staging-bg: #3d3000; --staging-ink: #fff3c4; --guess: #ff8a80;
+    --wanted-bg: #3a2f1c; --wanted-ink: #f1e2bf; --wanted-line: #c9a66b;
   }
 }
+@media screen {
+  :root[data-theme="dark"] {
+    --brand: #2cc5c5;
+    --brand-ground: #0f2a2b;
+    --ink: #e8ecef;
+    --muted: #a3acb6;
+    --bg: #111417;
+    --panel: #1a1f24;
+    --line: #2f363d;
+    --proved: #7ed3a0;
+    --conditional: #f0c062;
+    --announced: #b9d88a;
+    --conjecture: #c8a6f2;
+    --open: #a3acb6;
+    --hl: #5a4a10;
+    --sel: #fb923c;
+    --t-motivic: #8ea6f5; --t-c2: #dc8fd0; --t-classical: #f0938f; --t-etale: #a9bccd;
+    --staging-bg: #3d3000; --staging-ink: #fff3c4; --guess: #ff8a80;
+    --wanted-bg: #3a2f1c; --wanted-ink: #f1e2bf; --wanted-line: #c9a66b;
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+}
+:root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 /* ≠ from KaTeX's own font: several system fonts draw it as "=" with a detached slash, read as "=/" (UX review 2026-12-07).
@@ -54,20 +84,26 @@ main { overflow-wrap: break-word; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; overflow-x: auto; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
-.staging { background: #fff3c4; color: #3d3000; text-align: center; padding: 0.35rem 1rem; font-size: 0.9rem; }
-@media (prefers-color-scheme: dark) { .staging { background: #3d3000; color: #fff3c4; } }
+.staging { background: var(--staging-bg); color: var(--staging-ink); text-align: center; padding: 0.35rem 1rem; font-size: 0.9rem; }
 header.site { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; padding: 0.9rem 1rem; border-bottom: 3px solid var(--brand); }
 header.site .brand { font-weight: 700; text-decoration: none; color: var(--ink); }
 header.site .brand img { vertical-align: -8px; margin-right: 0.45rem; }
 header.site nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.95rem; }
 header.site nav a { text-decoration: none; }
+/* light or dark (theme.js): at the right end; where the links take lines of their own, beside the name */
+button.theme { margin-left: auto; align-self: center; display: inline-flex; padding: 0.3rem 0.45rem; border: 1px solid var(--line); border-radius: var(--btn-radius);
+  background: var(--panel); color: var(--muted); cursor: pointer; }
+button.theme[hidden] { display: none; }
+button.theme:hover { color: var(--ink); border-color: var(--brand); }
+@media (max-width: 84rem) { header.site { column-gap: 1rem; } }
+@media (max-width: 79rem) { header.site nav { order: 1; flex-basis: 100%; } }
 header.site nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
 main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
 main.narrow { max-width: 48rem; }
 /* "Download raw data [JSON]" and "Download PDF" at the end of every page (Konrad, 2026-12-07); on paper a line that
    names the page, release and commit takes their place */
 .downloads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 0; font-size: 0.85rem; }
-.downloads .dl { font: inherit; display: inline-block; border: 1px solid var(--line); border-radius: 0.35rem; padding: 0.25rem 0.75rem;
+.downloads .dl { font: inherit; display: inline-block; border: 1px solid var(--line); border-radius: var(--btn-radius); padding: 0.25rem 0.75rem;
   background: none; color: var(--brand); text-decoration: none; cursor: pointer; line-height: 1.5; }
 .downloads .dl:hover { background: var(--brand-ground); }
 .downloads .dl:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
@@ -243,7 +279,7 @@ details.lean pre { margin: 0.4rem 0; }
 /* contributions and votes (SPEC §14) */
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
 a.button, button { font: inherit; }
-a.button { display: inline-block; border: 1px solid var(--brand); color: var(--brand); border-radius: 0.35rem; padding: 0.1rem 0.6rem; text-decoration: none; }
+a.button { display: inline-block; border: 1px solid var(--brand); color: var(--brand); border-radius: var(--btn-radius); padding: 0.1rem 0.6rem; text-decoration: none; }
 a.button:hover { background: color-mix(in oklab, var(--brand) 10%, transparent); }
 .votes { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 button.vote { border: 1px solid currentColor; border-radius: 999px; background: none; padding: 0 0.6rem; cursor: pointer; font-size: 0.85rem; line-height: 1.7; color: inherit; }
@@ -313,7 +349,7 @@ nav.lcars .lc-cap { color: var(--brand); font-weight: 700; font-size: 0.72rem; l
 nav.lcars .lc-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 nav.lcars .lc {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-start;
-  min-width: 5.6rem; padding: 0.2rem 0.75rem; border-radius: 999px; line-height: 1.2;
+  min-width: 5.6rem; padding: 0.2rem 0.75rem; border-radius: var(--btn-radius); line-height: 1.2;
   color: var(--ink); background: color-mix(in oklab, var(--c, var(--brand)) 10%, var(--bg));
   border: 1px solid color-mix(in oklab, var(--c, var(--brand)) 40%, transparent); transition: background 0.12s;
 }
@@ -327,7 +363,7 @@ nav.lcars .lc[aria-current="page"] span + span, nav.lcars .lc[aria-pressed="true
 nav.lcars .lc:disabled { cursor: default; }
 /* an atlas: a plate with its sign; the one shown is inverted, its sign in the colour of the letters */
 nav.lcars .lc[data-atlas], nav.lcars .lc.lc-atlas { flex-direction: row; justify-content: flex-start; align-items: center; min-width: 0; gap: 0 0.35em; padding: 0.28rem 0.45rem;
-  border-radius: 0.35rem; background: var(--bg); border-color: var(--line); }
+  background: var(--bg); border-color: var(--line); }
 nav.lcars .lc[data-atlas] .sg, nav.lcars .lc.lc-atlas .sg { margin-right: 0.1em; font-size: 0.95em; }
 nav.lcars .lc[data-atlas] span, nav.lcars .lc.lc-atlas span { font-weight: 600; }
 nav.lcars .lc[data-atlas] span + span, nav.lcars .lc.lc-atlas span + span { font-weight: 400; font-size: 1em; }
@@ -413,7 +449,7 @@ table.grid thead th:first-child { left: 0; z-index: 3; }
 .map-rows span { width: 100%; }
 .map-cols span.selected, .map-rows span.selected { color: var(--sel); font-weight: 800; }
 .map-tools { position: absolute; right: 0.4rem; bottom: 0.4rem; z-index: 6; display: flex; gap: 0.25rem; cursor: default; }
-.map-tools button { min-width: 2rem; height: 2rem; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: 1rem;
+.map-tools button { min-width: 2rem; height: 2rem; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: var(--btn-radius);
   background: var(--bg); color: var(--ink); font: inherit; font-size: 0.85rem; cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
 .map-tools button:hover { background: var(--brand-ground); }
 .map-tools button:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
@@ -451,7 +487,7 @@ details.note[open] > summary { margin-bottom: 0.4rem; }
 .heading-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; position: relative; }
 details.sphere-pick { position: static; }
 details.sphere-pick > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: baseline; gap: 0.4rem;
-  border: 1px solid var(--brand); border-radius: 999px; padding: 0.1rem 0.7rem; color: var(--brand); }
+  border: 1px solid var(--brand); border-radius: var(--btn-radius); padding: 0.1rem 0.7rem; color: var(--brand); }
 details.sphere-pick > summary::-webkit-details-marker { display: none; }
 details.sphere-pick > summary::after { content: "▾"; }
 details.sphere-pick .sp-label { font-weight: 600; }
@@ -532,7 +568,7 @@ details.row > .in > :first-child { margin-top: 0.2rem; }
 details.row > .in h5 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
 #reflist { list-style: none; padding: 0; }
 .fold-all { margin: 0.8rem 0 0.4rem; }
-.fold-all button { font: inherit; font-size: 0.9rem; padding: 0.15rem 0.8rem; border: 1px solid var(--brand); border-radius: 999px; background: var(--bg); color: var(--brand); cursor: pointer; }
+.fold-all button { font: inherit; font-size: 0.9rem; padding: 0.15rem 0.8rem; border: 1px solid var(--brand); border-radius: var(--btn-radius); background: var(--bg); color: var(--brand); cursor: pointer; }
 @media (max-width: 48rem) {
   details.row > summary { grid-template-columns: 1rem minmax(0, 1fr); }
   details.row > summary .tags { grid-column: 2; text-align: left; }
@@ -543,8 +579,7 @@ details.row > .in h5 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
 .open-guess { margin: 0; color: var(--muted); font-size: 0.9em; }
 .open-guess + .open-guess { margin-top: 0.3rem; }
 .open-guess .guess-val { font-style: italic; white-space: nowrap; padding: 0 0.35rem; border: 1px dashed color-mix(in oklab, var(--muted) 60%, transparent); border-radius: 999px; }
-.open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
-@media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
+.open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: var(--guess); }
 table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 12%, transparent); }
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
@@ -629,14 +664,13 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .start-here li { margin: 0.25rem 0; }
 /* "Most wanted" poster above "Sources not yet seen" on /refs/. */
 .wanted { max-width: 22rem; margin: 2.5rem auto 0.5rem; padding: 1rem 1.25rem 1.1rem; text-align: center; transform: rotate(-1.5deg);
-  background: #f4e4bc; color: #3b2a14; border: 3px double #6b4f2a; border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
+  background: var(--wanted-bg); color: var(--wanted-ink); border: 3px double var(--wanted-line); border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
   font-family: Rockwell, "Roboto Slab", "Courier New", Georgia, serif; }
 .wanted p { margin: 0; }
 .wanted-most { font-size: 1.1rem; letter-spacing: 0.5em; text-transform: uppercase; }
 .wanted-big { font-size: 2.6rem; line-height: 1.05; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-.wanted-sub { margin-top: 0.35rem !important; font-style: italic; border-top: 1px solid #6b4f2a; padding-top: 0.35rem; }
+.wanted-sub { margin-top: 0.35rem !important; font-style: italic; border-top: 1px solid var(--wanted-line); padding-top: 0.35rem; }
 .wanted-reward { margin-top: 0.35rem !important; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
-@media (prefers-color-scheme: dark) { .wanted { background: #3a2f1c; color: #f1e2bf; border-color: #c9a66b; } .wanted-sub { border-top-color: #c9a66b; } }
 @media print { .wanted { transform: none; box-shadow: none; } }
 /* The concept map (/maps/, home): the atlases and the maps between them; scrolls sideways on a phone rather than shrinking its labels. */
 .concept-map { margin: 1rem 0 1.5rem; }

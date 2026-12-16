@@ -7,8 +7,6 @@ export const leanAnchor = (key) => `lean-${key.replace(/\./g, "-")}`;
 export const companionAnchor = (name) => `lean-companion-${name.replace(/[.']/g, "-")}`;
 
 export const leanDefAnchor = (name) => `lean-def-${name.replace(/[.']/g, "-")}`;
-/** Anchor of a placeholder's row on /lean/. */
-export const phAnchor = (name) => `ph-${name.replace(/\./g, "-")}`;
 
 export const KIND_ORDER = ["entry", "family", "rule", "table", "map_rule"];
 export const KIND_WORDS = { entry: ["entry", "entries"], family: ["family", "families"], rule: ["rule", "rules"],
@@ -47,7 +45,7 @@ export function proofShort(s) {
  * The statements the audit counts as proved, grouped by atlas item in file order (Konrad, 2026-12-07: all that is
  * proved in one place). Only the audit's word counts: an edited proof without an audit is not listed.
  */
-export const PROVED_KINDS = [["proved", "Proved"], ["proved modulo placeholders", "Proved modulo placeholders"]];
+export const PROVED_KINDS = [["proved", "Proved"]];
 export function provedRows(LN) {
   return PROVED_KINDS.map(([audit, head]) => {
     const statements = LN.statements.filter((s) => s.audit === audit);
@@ -84,7 +82,7 @@ export function representative(statements) {
   return null;
 }
 
-/** Per atlas: statements by kind, how many need no placeholder, how many items were skipped. */
+/** Per atlas: statements by kind, how many items were skipped. */
 export function atlasSummary(LN, atlasId) {
   const ss = LN.statements.filter((s) => s.atlas === atlasId);
   const kinds = {};
@@ -92,7 +90,6 @@ export function atlasSummary(LN, atlasId) {
   return {
     statements: ss.length,
     kinds,
-    mathlibOnly: ss.filter((s) => !s.needs.length).length,
     skipped: LN.skipped.filter((s) => s.atlas === atlasId).length,
   };
 }
@@ -102,10 +99,9 @@ export function itemRows(LN, atlasId, kinds = KIND_ORDER) {
   const rows = new Map();
   for (const s of LN.statements) {
     if (s.atlas !== atlasId || !kinds.includes(s.kind)) continue;
-    const r = rows.get(s.item) || { item: s.item, kind: s.kind, statements: [], files: new Set(), needs: new Set(), skipped: 0 };
+    const r = rows.get(s.item) || { item: s.item, kind: s.kind, statements: [], files: new Set(), skipped: 0 };
     r.statements.push(s);
     r.files.add(s.file);
-    s.needs.forEach((n) => r.needs.add(n));
     rows.set(s.item, r);
   }
   for (const s of LN.skipped) {
@@ -115,14 +111,7 @@ export function itemRows(LN, atlasId, kinds = KIND_ORDER) {
   return [...rows.values()].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || a.item.localeCompare(b.item));
 }
 
-/** The placeholders that are not only a group structure for another one, with those folded in. */
-export function placeholderRows(LN) {
-  const companions = {};
-  for (const p of LN.placeholders) for (const of of p.instance_of) (companions[of] ??= []).push(p);
-  return LN.placeholders.filter((p) => !p.instance_of.length).map((p) => ({ ...p, companions: companions[p.name] || [] }));
-}
-
-// ---- placeholder doc strings: Lean's Unicode notation in backticks, rendered as math where it is math ----
+// ---- doc strings: Lean's Unicode notation in backticks, rendered as math where it is math ----
 const SUB = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9",
   "ₐ": "a", "ₑ": "e", "ₒ": "o", "ₓ": "x", "ₕ": "h", "ₖ": "k", "ₗ": "l", "ₘ": "m", "ₙ": "n", "ₚ": "p", "ₛ": "s", "ₜ": "t",
   "ᵢ": "i", "ⱼ": "j" };
@@ -132,7 +121,7 @@ const SYM = { "∧": "\\wedge ", "⊗": "\\otimes ", "→": "\\to ", "π": "\\pi
   "≃": "\\simeq ", "×": "\\times " };
 const MATHY = /[\^_\\∧⊗→πℓℤℙℚℝℂℕ𝟙≃₀-₉ₐ-ₜᵢⱼ⁰-⁹¹²³ⁿⁱ]|[\u{1D400}-\u{1D419}\u{1D538}-\u{1D551}]/u;
 
-/** A backticked span of a placeholder doc as TeX, or null where it is code (a name, `Spec k`). One letter is math. */
+/** A backticked span of a doc string as TeX, or null where it is code (a name, `Spec k`). One letter is math. */
 export function docTex(span) {
   if (!MATHY.test(span) && !/^[A-Za-z]$/.test(span)) return null;
   if (/[~`$]/.test(span)) return null;
@@ -156,7 +145,7 @@ export function docTex(span) {
   return out.replace(/ +([_^}),\]])/g, "$1").trim();
 }
 
-/** A placeholder doc cut into ["text", s], ["tex", s, original] and ["code", s] parts. */
+/** A doc string cut into ["text", s], ["tex", s, original] and ["code", s] parts. */
 export function docParts(doc) {
   const out = [];
   const re = /`([^`]+)`/g;

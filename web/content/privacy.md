@@ -8,6 +8,8 @@ The controller in the sense of the GDPR is {{author}}; contact details are in th
 
 You get no cookies here. The website uses no tracking, no analytics, no advertising, and loads nothing from other servers, fonts included. The site runs on a server of Hetzner Online GmbH (Gunzenhausen, Germany), which necessarily processes your IP address to deliver the pages; **no access logs are kept.**{{#write}} To limit abuse of the forms and vote buttons, the server keeps your IP address in memory for at most one day, counting requests; it is never written to disk (Art. 6(1)(f) GDPR).{{/write}}
 
+The button for light or dark colours keeps your choice in your browser's local storage, only while it differs from your system's setting. It is never sent.
+
 {{#write}}
 ## Expert votes
 

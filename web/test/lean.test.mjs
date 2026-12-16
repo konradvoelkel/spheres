@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, provedRows, shortDecl } from "../lib/lean.mjs";
+import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, leanAnchor, leanDefAnchor, provedRows, shortDecl } from "../lib/lean.mjs";
 
 const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
   ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
@@ -15,16 +15,10 @@ const LN = {
   skipped: [{ key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" },
     { key: "open1", item: "open1", kind: "entry", atlas: "ms", reason: "the value is open", category: "open" }],
   companions: [{ name: "gw_real", items: ["e1", "open1"] }],
-  placeholders: [
-    { name: "StableStem", instance_of: [], statements: 2, items: {} },
-    { name: "StableStem.group", instance_of: ["StableStem"], statements: 2, items: {} },
-    { name: "C2Pi", instance_of: [], statements: 0, items: {} },
-  ],
 };
 
 test("anchors have no dots, so they work as CSS selectors and fragment targets", () => {
   assert.equal(leanAnchor("toda_unstable_table.n3_i5"), "lean-toda_unstable_table-n3_i5");
-  assert.equal(phAnchor("AbSheaf.sectionsGroup"), "ph-AbSheaf-sectionsGroup");
 });
 
 test("proof labels never claim more than the audit or the file says", () => {
@@ -85,19 +79,13 @@ test("the representative prefers an entry, then a family, then the shortest of i
   assert.equal(representative([]), null);
 });
 
-test("per atlas: kinds, placeholder-free statements, skipped items; rows group a table's cells", () => {
-  assert.deepEqual(atlasSummary(LN, "cu"), { statements: 4, kinds: { table: 2, family: 1, map_rule: 1 }, mathlibOnly: 3, skipped: 1 });
+test("per atlas: kinds, statements, skipped items; rows group a table's cells", () => {
+  assert.deepEqual(atlasSummary(LN, "cu"), { statements: 4, kinds: { table: 2, family: 1, map_rule: 1 }, skipped: 1 });
   const rows = itemRows(LN, "cu", ["entry", "family", "rule", "table"]);
   assert.deepEqual(rows.map((r) => [r.item, r.statements.length, r.skipped]), [["fam", 1, 0], ["t", 2, 1]]);
 });
 
-test("instance placeholders fold into the placeholder whose group they give", () => {
-  const rows = placeholderRows(LN);
-  assert.deepEqual(rows.map((r) => r.name), ["StableStem", "C2Pi"]);
-  assert.deepEqual(rows[0].companions.map((c) => c.name), ["StableStem.group"]);
-});
-
-test("placeholder docs: Lean's Unicode notation becomes TeX, names stay code", async () => {
+test("doc strings: Lean's Unicode notation becomes TeX, names stay code", async () => {
   const { docTex, docParts } = await import("../lib/lean.mjs");
   assert.equal(docTex("S^{p,q} = S^{p-q}_s ∧ 𝔾ₘ^{∧q}"), "S^{p,q} = S^{p-q}_s \\wedge  \\mathbb{G}_{m}^{\\wedge q}");
   assert.equal(docTex("π^{C₂}_{s,w}"), "\\pi^{C_{2}}_{s,w}");
@@ -117,10 +105,9 @@ test("the proved list takes only the audit's word, grouped by item", () => {
     st("e2", "e2", "entry", "ms", "X", [], { proof: "edited" }),
     st("e3", "e3", "entry", "ms", "X", [], { audit: "sorry" }),
   ] };
-  const [proved, modulo] = provedRows(P);
+  const [proved] = provedRows(P);
   assert.equal(proved.audit, "proved");
   assert.deepEqual(proved.items.map(([id, xs]) => [id, xs.map((x) => x.key)]), [["t", ["t.n1_i1", "t.n1_i2"]]]);
-  assert.deepEqual(modulo.statements.map((x) => x.key), ["e1"]);
   assert.equal(shortDecl("AtlasOfSpheres.CU.t.n1_i1", "t"), "n1_i1");
   assert.equal(shortDecl("AtlasOfSpheres.MS.e1", "e1"), "AtlasOfSpheres.MS.e1");
 });

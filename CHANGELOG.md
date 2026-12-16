@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 — No more "placeholders" on the site, a light/dark switch, one shape of button
+
+- Every Lean statement is on definitions since v0.5.0, so the site no longer counts placeholders (Konrad): the section, the two cards, the
+  column on `/lean/` and the line on every item page are gone. What the project defines itself, and that its agreement with the
+  literature is in general not proved, stands under "What the names mean". The build stops if a notion is ever only an axiom again.
+- A button in the header switches between light and dark; without it the site follows the system, as before. The choice stays in the browser.
+- The atlases' plates and the console's other buttons have the same rounding (they were rectangular and pill-shaped).
+
 ## 2026-12-16 — Proved in Lean and proved in the literature told apart in the grids
 
 - The status filter has "proved in Lean" and "proved in the literature, not in Lean here" as two choices (Konrad); `?status=lean`,

@@ -939,38 +939,38 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   expect(w.errors).toEqual([]);
 });
 
-test("Lean roadmap: the summary, a placeholder row leads to its statements, item pages have a Lean section", async ({ page, baseURL }) => {
+test("Lean roadmap: the summary, what it counts, item pages have a Lean section", async ({ page, baseURL }) => {
   test.skip(NO_AUDIT, NO_AUDIT_WHY);
   const w = watch(page, baseURL);
   await page.goto("/lean/");
   await expect(page.locator("h1")).toHaveText("Lean 4 formalization of homotopy groups of spheres: roadmap");
-  await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while it depends on a placeholder or on sorry");
+  await expect(page.locator("main")).toContainText("Nothing here is “proved in Lean” while its proof has a sorry");
+  // every notion is a definition, so the page does not speak of placeholders (Konrad, 2026-12-16); other projects' rules may
+  for (const s of [".lede", "nav.subnav", ".lean-summary", "#glossary + p", "#toolchain + dl"]) await expect(page.locator(s).first()).not.toContainText(/placeholder/i);
   const cards = page.locator(".cards.lean-summary .card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(3);
   // proved first, then what is stated but not proved, and the counts add up to every statement
   await expect(cards.nth(0).locator("h3")).toHaveText(/^\d+ formally proved with Lean$/);
   await expect(cards.nth(1).locator("h3")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
-  await expect(cards.nth(4).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
+  await expect(cards.nth(2).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
   // the other proof systems come in three groups, homotopy type theory first (Konrad, 2026-12-16)
   await expect(page.locator("#other-systems ~ h3")).toHaveText(["HoTT", "Lean (also older Lean/mathlib versions)", "Other"]);
   await expect(page.locator("#other-hott ~ .tablewrap").first().locator("#effort-arend_lib_homotopy, #effort-rzk_shott, #effort-unimath_circle_ktheory")).toHaveCount(3);
   // every card is a link to where its statements are listed (Konrad, 2026-12-07)
   const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(hrefs).toEqual(["#proved", "#by-atlas", "#by-atlas", "#placeholders", "#skipped"]);
+  expect(hrefs).toEqual(["#proved", "#by-atlas", "#skipped"]);
   for (const h of new Set(hrefs)) await expect(page.locator(h)).toHaveCount(1);
   await cards.nth(0).locator("h3 > a").click();
   await expect(page).toHaveURL(/#proved$/);
   await expect(page.locator("#proved")).toHaveText("Proved in Lean");
   await expect(page.locator("#toolchain + dl")).toContainText("mathlib");
   await expect(page.locator("#toolchain + dl")).toContainText(/TauCeti\s*main-\d{4}-\d{2}-\d{2}/);
-  // the last one, `PiF0KQ`, became a definition on 2026-12-16: the section says that none is left
-  await expect(page.locator('[id^="ph-"]')).toHaveCount(0);
-  await expect(page.locator("#placeholders + p")).toContainText("None is left");
+  await expect(page.locator("#glossary + p")).toContainText("this project defines it");
   await page.goto("/motivic-stable/f/rso_first_stem/");
-  await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
-  // the C₂ stable stems are a real definition (EquivariantStable.lean): a table of them needs no placeholder
+  await expect(page.locator("h2#lean + dl.facts")).toContainText("lean/AtlasOfSpheres/");
+  // the C₂ stable stems are a real definition (EquivariantStable.lean)
   await page.goto("/c2-stable/t/araki_iriye_low_stems/");
-  await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
+  await expect(page.locator("h2#lean + dl.facts")).toContainText("lean/AtlasOfSpheres/");
   // every value of a table links to its own statement, on the table's Lean page (SEO audit 2026-12-07)
   const cell = page.locator('td a[href*="/lean/#lean-"]').first();
   const href = await cell.getAttribute("href");
@@ -978,7 +978,7 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(page.locator(`#${href.split("#")[1]} pre`)).toContainText("C2StablePi");
   // a family on mathlib's homotopy groups only, proved with TauCeti, and an entry without a statement, with the reason
   await page.goto("/classical-unstable/f/pi_i_s1_vanishing/");
-  await expect(page.locator("h2#lean + dl.facts")).toContainText("none: only mathlib and TauCeti definitions");
+  await expect(page.locator("h2#lean + dl.facts")).toContainText("lean/AtlasOfSpheres/");
   await expect(page.locator("#lean-pi_i_s1_vanishing")).toContainText("theorem pi_i_s1_vanishing");
   // the top of the trust ladder (Konrad, 2026-12-07: no expert review): every Lean statement proved, so the badge, a link
   // to the Lean section
@@ -1385,14 +1385,10 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   // the logo's easter egg
   await expect(page.locator("img.about-logo")).toHaveAttribute("title", "Il faut imaginer Sisyphe heureux");
   await expect(page.locator("#cite-atlas-txt")).toContainText("Konrad Völkel. Atlas of Spheres, release ");
-  // the benchmark paragraph (research/llm-benchmark.md): its count of placeholder-free statements is /lean/'s
+  // the benchmark paragraph (research/llm-benchmark.md)
   await expect(page.locator("main")).toContainText("the idea is Max Völkel's");
   await expect(page.locator('main a[href="/lean/targets.json"]')).toHaveCount(1);
-  await page.goto("/lean/");
-  const mathlibOnly = (await page.locator(".card h3", { hasText: "need no placeholder" }).locator(".num").textContent()).trim();
-  expect(mathlibOnly).toMatch(/^\d+$/);
-  await page.goto("/about/");
-  await expect(page.locator("main")).toContainText(`${mathlibOnly} of them use only definitions of mathlib and TauCeti`);
+  await expect(page.locator("main")).toContainText("All of them are stated on definitions");
   // atlas.json starts with release, commit and the build's date, the commit date the footer shows
   const data = await (await request.get("/atlas.json")).json();
   expect(Object.keys(data).slice(0, 3)).toEqual(["release", "commit", "built"]);
@@ -1870,4 +1866,39 @@ test("folded pages: short, every line opens by its address, Open all, the sectio
   await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#rules-c2_stable_realization");
   expect(w.foreign).toEqual([]);
   expect(w.errors).toEqual([]);
+});
+
+test("light or dark: the header's button switches, remembers, and follows the system again (Konrad, 2026-12-16)", async ({ browser, baseURL }) => {
+  const ctx = await browser.newContext({ colorScheme: "dark", baseURL });
+  const page = await ctx.newPage();
+  const w = watch(page, baseURL);
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const kept = () => page.evaluate(() => localStorage.getItem("spheres-theme"));
+  await page.goto("/");
+  const dark = await bg();
+  const button = page.locator("header.site button.theme");
+  await expect(button).toHaveAccessibleName("Switch to light mode");
+  expect(await kept()).toBeNull();
+  await button.click();
+  await expect(button).toHaveAccessibleName("Switch to dark mode");
+  expect(await bg()).toBe("rgb(255, 255, 255)");
+  await page.goto("/lean/");                                   // on every page, from the first paint
+  expect(await bg()).toBe("rgb(255, 255, 255)");
+  await button.click();                                        // the system's own: nothing is kept
+  expect(await bg()).toBe(dark);
+  expect(await kept()).toBeNull();
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(button).toHaveAccessibleName("Switch to dark mode");
+  await button.click();
+  expect(await bg()).toBe(dark);
+  await page.emulateMedia({ colorScheme: "light", media: "print" }); // paper stays light
+  expect(await bg()).toBe("rgb(255, 255, 255)");
+  expect(w.errors).toEqual([]);
+  await ctx.close();
+});
+
+test("the console's buttons share one rounding, the atlases' plates too (Konrad, 2026-12-16)", async ({ page }) => {
+  await page.goto("/");
+  const radii = await page.locator("nav.lcars .lc:visible").evaluateAll((bs) => [...new Set(bs.map((b) => getComputedStyle(b).borderRadius))]);
+  expect(radii).toEqual(["9.6px"]);
 });

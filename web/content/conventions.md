@@ -90,7 +90,7 @@ $\KMW_n$ is unramified Milnor–Witt K-theory, $\KM_n$ Milnor K-theory, $\GW=\KM
 |---|---|
 | unverified | not yet checked against the source |
 | citation checked | the cited statement was read at the stated locator and says what the entry says |
-| proved in Lean | every Lean statement of the item is proved on mathlib and TauCeti, with no `sorry` and no placeholder (shown beside the verification; the last step, there is no expert review) |
+| proved in Lean | every Lean statement of the item is proved on mathlib and TauCeti, with no `sorry` (shown beside the verification; the last step, there is no expert review) |
 
 Cells carried over from another atlas along a proved isomorphism, or completed along the $\ell$-completion, are marked "↔" and name the map and the source; they take the weaker status and verification of the two.
 
@@ -117,7 +117,7 @@ The buttons above each grid stand where the maps put the atlases: the theories f
 | mark | meaning |
 |---|---|
 | ✓ | proved in the literature |
-| Lean, on a tinted cell | proved in Lean as well: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry` and no placeholder; the drawer links it |
+| Lean, on a tinted cell | proved in Lean as well: the Lean statement of this value is proved on mathlib and TauCeti, with no `sorry`; the drawer links it |
 | ✓* | announced: stated without a published proof |
 | ◐ | conditional |
 | ◇ | conjecture (also a dashed outline) |

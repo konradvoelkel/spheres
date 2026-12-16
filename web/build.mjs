@@ -14,7 +14,7 @@ import { board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
-import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, placeholderRows, leanAnchor, leanDefAnchor, phAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
+import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, leanAnchor, leanDefAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -76,7 +76,7 @@ if (!existsSync(LEANF)) throw new Error(`build: ${LEANF} missing; scripts/build_
 const LN = JSON.parse(readFileSync(LEANF, "utf8"));
 const LEAN_BY = byItem(LN);
 // The top of the trust ladder (Konrad, 2026-12-07): every Lean statement of the item proved, by the audit's
-// classification (standard axioms only: no sorry, no placeholder). Above citation checked; no expert step.
+// classification (Lean's standard axioms only, no sorry). Above citation checked; no expert step.
 const leanProved = (id) => { const ss = LEAN_BY.statements[id] || []; return ss.length > 0 && ss.every((s) => s.audit === "proved"); };
 // the level (sheaf or sections) only where the atlas has both; a classical page has groups only (UX review 2026-12-07)
 const levelBadge = (it) => (atlases[it.atlas]?.levels.length > 1
@@ -90,7 +90,7 @@ const leanHref = (id, anchor = "lean") => (LEAN_PAGE.has(id) ? `${leanPageUrl(id
   : kindOf(id)[0] === "map_rule" ? `/lean/#${anchor === "lean" ? leanAnchor(id) : anchor}` : `${itemUrl(id)}#${anchor}`);
 // The badge links what it claims (SEO audit 2026-12-07: plain text on the group rows): the item's Lean section, or the
 // statement itself where one is named.
-const LEAN_TITLE = "Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no placeholder.";
+const LEAN_TITLE = "Every Lean statement of this item is proved, on mathlib and TauCeti, with no sorry and no axiom of its own.";
 const leanBadge = (id) => (leanProved(id) ? ` <a class="badge lean_proved" href="${leanHref(id)}" title="${LEAN_TITLE}">proved in Lean</a>` : "");
 
 // ---------- data modules ----------
@@ -610,6 +610,7 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(og[1])}">
 <meta name="twitter:card" content="summary_large_image">\n` : ""}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script src="/assets/theme.js"></script>
 ${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 ${body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>\n' : ""}${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
@@ -618,6 +619,7 @@ ${body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/no
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
 <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+<button type="button" class="theme" data-theme-switch hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
 <main id="main"${narrow ? ' class="narrow"' : sided ? ' class="sided"' : ""}>
 ${sub}${body}
@@ -1595,14 +1597,12 @@ const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd
   `<dt>Last changed</dt><dd><time datetime="${esc(itemDate(it))}">${esc(itemDate(it))}</time></dd>`;
 
 // ---------- Lean on item pages: the generated statement(s), or why there is none ----------
-const PH_ROWS = placeholderRows(LN);
-const PH_ROW_OF = {};
-for (const r of PH_ROWS) { PH_ROW_OF[r.name] = r.name; r.companions.forEach((c) => { PH_ROW_OF[c.name] = r.name; }); }
-const phList = (needs) => [...new Set(needs.map((n) => PH_ROW_OF[n] || n))].sort();
-const needsHtml = (needs) => phList(needs).map((n) => `<a href="/lean/#${phAnchor(n)}"><code>${esc(n)}</code></a>`).join(", ") ||
-  "none: only mathlib and TauCeti definitions";
+// Every notion a statement uses is a definition since 2026-12-16; the pages say so, and speak of "placeholders" no more
+// (Konrad, 2026-12-16). The generator still knows them (an axiom in Core.lean that only gives a statement a type): were
+// one to come back, the site must not be built as if nothing were missing.
+if (LN.placeholders.length) throw new Error(`build: the statements use notions that are only axioms (${LN.placeholders.map((p) => p.name).join(", ")}); /lean/ says that all are defined`);
 const countOf = (xs) => xs.reduce((o, x) => ({ ...o, [x]: (o[x] || 0) + 1 }), {});
-/** A placeholder's doc string: its Unicode notation in backticks as math (KaTeX), names as code; a formula KaTeX
+/** A doc string of the Lean files: its Unicode notation in backticks as math (KaTeX), names as code; a formula KaTeX
  *  refuses stays code (the Lean source is the authority, not this rendering). */
 const leanDoc = (doc, where) => docParts(doc).map(([k, x, orig]) => {
   if (k === "text") return inline(x, where);
@@ -1658,9 +1658,10 @@ function glossaryHtml() {
   if (!names.length) return "";
   // every name linked, then a declaration's own name unlinked (so that `Sphere.pt` is not cut into `Sphere` and `.pt`)
   const pres = names.map((n) => `<pre id="${leanDefAnchor(n)}">${linkDecls(esc(ADAPTER.decls[n].text), names).split(`<a href="#${leanDefAnchor(n)}">${n}</a>`).join(n)}</pre>`).join("");
-  return `<h2 id="${GLOSSARY_ID}">What the names mean</h2><p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written by hand in ${leanSrcUrl(ADAPTER.file) ? `<a href="${esc(leanSrcUrl(ADAPTER.file))}"><code>${esc(ADAPTER.file)}</code></a>` : `<code>${esc(ADAPTER.file)}</code>`}, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}). Here are all ${names.length} of them; a linked name is defined in this file, every other name comes from mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`;
+  return `<h2 id="${GLOSSARY_ID}">What the names mean</h2><p>Where mathlib and TauCeti lack a notion, this project defines it: the motivic spaces and spectra, their homotopy sheaves, the sheaves of Milnor–Witt K-theory, hermitian K-theory and its effective cover, the C₂-equivariant stems, the completed spheres and the realizations, in <code>lean/AtlasOfSpheres/</code>. That such a definition agrees with the one of the literature is in general not proved in Lean; the header of each file says what is proved and what is not. These notions would belong in mathlib or TauCeti.</p>
+<p>The classical statements name mathlib's and TauCeti's objects through a few definitions and lemmas written by hand in ${leanSrcUrl(ADAPTER.file) ? `<a href="${esc(leanSrcUrl(ADAPTER.file))}"><code>${esc(ADAPTER.file)}</code></a>` : `<code>${esc(ADAPTER.file)}</code>`}, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> (${esc(LN.toolchain.tauceti)}). Here are all ${names.length} of them; a linked name is defined in this file, every other name comes from mathlib or TauCeti. Each statement on an item page links its names here.</p>${pres}`;
 }
-// A companion (SPEC §5.6): the value of a motivic statement on TauCeti's definitions, placeholder-free, with the
+// A companion (SPEC §5.6): the value of a motivic statement on TauCeti's definitions, with the
 // helper definitions it uses from the same file.
 const companionBlock = (c) => {
   const names = c.uses.map((u) => u.name);
@@ -1669,7 +1670,7 @@ const companionBlock = (c) => {
     `<pre>${linkDecls(esc(c.text), [])}</pre>${helpers ? `<details class="lean"><summary>${names.length === 1 ? "The definition" : `The ${names.length} definitions`} it uses: ${names.map((n) => `<code>${esc(n)}</code>`).join(", ")}</summary>${helpers}</details>` : ""}</div>`;
 };
 const companionsHtml = (cs) => !cs.length ? "" :
-  `<h3 id="lean-companions">The value, on TauCeti's definitions</h3><p class="legend">${cs.length === 1 ? "A companion" : `${cs.length} companions`} in <code>${esc(cs[0].file)}</code>: the group this statement names, stated over a field on TauCeti's definitions, without placeholders, and proved. ${cs.length === 1 ? "It does" : "They do"} not prove the statement above, which needs 𝔸¹-homotopy theory; ${cs.length === 1 ? "it shows" : "they show"} that its value is the group the atlas writes down.</p>${cs.map(companionBlock).join("")}`;
+  `<h3 id="lean-companions">The value, on TauCeti's definitions</h3><p class="legend">${cs.length === 1 ? "A companion" : `${cs.length} companions`} in <code>${esc(cs[0].file)}</code>: the group this statement names, stated over a field on TauCeti's definitions, and proved. ${cs.length === 1 ? "It does" : "They do"} not prove the statement above, which needs 𝔸¹-homotopy theory; ${cs.length === 1 ? "it shows" : "they show"} that its value is the group the atlas writes down.</p>${cs.map(companionBlock).join("")}`;
 const kindWord = (k, n) => KIND_WORDS[k][n === 1 ? 0 : 1];
 // ---------- efforts (SPEC §13.17): formalizations elsewhere and computational tools ----------
 const EFFORTS = B.efforts || [];
@@ -1739,7 +1740,7 @@ const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
   sources: (targetObj(t)?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
 }));
 
-/** What an item's Lean statements are: declarations, file, placeholders, and the proofs where there are several. */
+/** What an item's Lean statements are: declarations, file, and the proofs where there are several. */
 function leanFacts(ss, facts = "") {
   const one = ss.length === 1;
   const files = [...new Set(ss.map((s) => s.file))];
@@ -1747,14 +1748,13 @@ function leanFacts(ss, facts = "") {
   return `<dl class="facts">${facts}${one ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
     : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
     `<dt>File</dt><dd>${files.map((f) => (leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`)).join(", ")}</dd>` +
-    `<dt>Placeholders</dt><dd>${needsHtml(ss.flatMap((s) => s.needs))}</dd>` +
     // one statement: its proof line under the code says it (UX review 2026-12-07: "Proof: proved", then "✓ proved")
     `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`;
 }
 const provedOf = (ss) => ss.filter((s) => s.audit === "proved").length;
 const LEAN_LEGEND = `<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written by hand below them, ` +
   `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
-  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while it depends on a placeholder or on <code>sorry</code>.</p>`;
+  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a <code>sorry</code>.</p>`;
 function leanSection(id, facts = "") {
   const ss = LEAN_BY.statements[id] || [], sk = LEAN_BY.skipped[id] || [];
   const out = [];
@@ -2064,7 +2064,7 @@ function groupStatusHtml(a, c, v) {
   // without the note, which the Sources list below carries once per result (a row each made a sphere's page 200 kB)
   const vf = it?.verification?.level === v.x.verification ? { ...it.verification, note: "" } : { level: v.x.verification };
   const lq = leanOf(a, c, v.cand).lq;
-  return `${statusBadge(v.x.status)} ${verifBadge(vf)}${lq ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean statement is proved, with no sorry and no placeholder.">proved in Lean</a>` : ""}`;
+  return `${statusBadge(v.x.status)} ${verifBadge(vf)}${lq ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>` : ""}`;
 }
 /** Rows of one group: the group cell (rowspan) on the first, then value, status, source on each. */
 function groupRows(a, c, vals, lead, used, rowId) {
@@ -2494,7 +2494,6 @@ const leanEntries = B.entries.filter((e) => e.lean && e.lean.status !== "none");
 const LS = LN.summary, TC = LN.toolchain;
 const proofSummary = (ss) => Object.entries(countOf(ss.map(proofLabel))).map(([k, n]) => (n === ss.length ? `all ${esc(k)}` : `${n} ${esc(k)}`)).join(", ");
 const allSorry = LS.statements > 0 && LS.proof.sorry === LS.statements;
-const usedPh = PH_ROWS.filter((p) => p.statements > 0);
 // An item link that lands on the item's Lean section; a map rule's statement is on this page, below.
 const leanLink = (id) => `<a href="${kindOf(id)[0] !== "map_rule" ? `${itemUrl(id)}#lean` : LEAN_BY.statements[id] ? `#${leanAnchor(id)}` : itemUrl(id)}" title="${esc(id)}">${titleHtml(kindOf(id)[1])}</a>`;
 const itemsCell = (items) => {
@@ -2510,13 +2509,12 @@ const atlasLean = (aid) => {
   const kinds = ["entry", "table", "family", "rule", "map_rule"].filter((k) => sm.kinds[k]).map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
   const head = `<h3 id="atlas-${aid}">${atlasTag(aid)}</h3>`;
   if (!sm.statements) return `${head}<p>No statements${sm.skipped ? `; ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)` : ": nothing with a value is catalogued here yet"}.</p>`;
-  return `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}. ${sm.mathlibOnly === sm.statements ? "None needs a placeholder."
-    : sm.mathlibOnly ? `${sm.mathlibOnly} need no placeholder, ${sm.statements - sm.mathlibOnly} do.` : "Every one needs a placeholder."}${sm.skipped ? ` ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>).` : ""}</p>` +
+  return `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}.${sm.skipped ? ` ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>).` : ""}</p>` +
     (ex ? `<p class="legend">For example, from ${itemLink(ex.item)}:</p><pre>${esc(stmtCode(ex, false))}</pre>` : "") +
-    (rows.length ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")})</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Statements</th><th scope="col">Placeholders</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>${rows.map((r) => {
+    (rows.length ? `<details class="lean"><summary>All statements of this atlas, by item (${plural(rows.length, "item")})</summary><div class="tablewrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Statements</th><th scope="col">Proof</th><th scope="col">File</th></tr></thead><tbody>${rows.map((r) => {
       const [, it] = kindOf(r.item);
       return `<tr><th scope="row"><a href="${itemUrl(r.item)}#lean" title="${esc(r.item)}">${titleHtml(it)}</a> ${itemBadge(it)}</th><td>${esc(KIND_WORDS[r.kind][0])}</td>` +
-        `<td>${r.statements.length}${r.skipped ? ` <span class="legend">(${r.skipped} without)</span>` : ""}</td><td>${needsHtml([...r.needs])}</td><td>${proofSummary(r.statements)}</td>` +
+        `<td>${r.statements.length}${r.skipped ? ` <span class="legend">(${r.skipped} without)</span>` : ""}</td><td>${proofSummary(r.statements)}</td>` +
         `<td>${[...r.files].map((f) => `<code>${esc(f.replace(/^lean\/AtlasOfSpheres\//, ""))}</code>`).join(", ")}</td></tr>`;
     }).join("")}</tbody></table></div></details>` : "");
 };
@@ -2538,7 +2536,7 @@ const PROVED_JSON = LN.audited ? PROVED.flatMap(({ audit, statements }) => state
 const mapRuleStmts = LN.statements.filter((s) => s.kind === "map_rule");
 const COMPS = LN.companions || [];
 const LEAN_SUB = subnav("Sections of this page", [
-  ["Page", [["#proved", "Proved", LN.audited ? `${PROVED[0].statements.length} in Lean` : "no audit"], ["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#placeholders", "Placeholders", PH_ROWS.length ? "what mathlib and TauCeti lack" : "none left"], ["#glossary", "Names", "defined by hand"],
+  ["Page", [["#proved", "Proved", LN.audited ? `${PROVED[0].statements.length} in Lean` : "no audit"], ["#mathlib", "In mathlib", "and on the way"], ["#targets", "Targets", "for autoformalization"], ["#glossary", "Names", "defined by hand"],
     ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
     ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} not formalized here`], ["#named", "Named", "by hand"],
     ["#toolchain", "Toolchain", "and checks"], ["#other-systems", "Other systems", "HoTT and more"]]],
@@ -2558,16 +2556,14 @@ const AGDA_AHEAD_HTML = AGDA_AHEAD.some((id) => !kindOf(id)[1] || leanProved(id)
 <p>Two classical theorems are formalized in <a href="#effort-cubical_hopf_freudenthal_les">cubical Agda</a> and not yet on mathlib or TauCeti: the Freudenthal suspension theorem (<code>Cubical/Homotopy/Freudenthal.agda</code>) and Brunerie's π₄(S³) ≅ ℤ/2 (<a href="#effort-cubical_pi4s3_brunerie"><code>Cubical/Homotopy/Group/Pi4S3/Summary.agda</code></a>). On the classical table of this atlas (n ≤ 35, stems −1 to 73) cubical Agda reaches 178 values and Lean 144; the 34 between them are π₄(S³), π₄(S²) (by the Hopf fibration), and the first stem π<sub>n+1</sub>(Sⁿ) ≅ ℤ/2 for 4 ≤ n ≤ 35, obtained by applying Freudenthal to π₄(S³). (πₙ(Sⁿ) ≅ ℤ for every n, also in cubical Agda as <code>Cubical/Homotopy/Group/PinSn.agda</code>, is on TauCeti as the degree.) Their Lean statements, still <code>sorry</code>: ${AGDA_AHEAD.map((id) => leanLink(id)).join("; ")}. The Agda proofs are about the spheres of homotopy type theory; that these agree with the classical ones is a known theorem, not itself formalized.</p>`;
 page("/lean/", {
   title: "Lean 4 formalization of homotopy groups of spheres: roadmap", description: "Every statement of the atlases as Lean 4, on definitions built on mathlib and TauCeti: what is proved, what is stated, and what is skipped and why.", sub: LEAN_SUB,
-  body: `<h1>Lean 4 formalization of homotopy groups of spheres: roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the notions of the motivic, C₂-equivariant and étale statements are defined in this project, on mathlib and TauCeti${PH_ROWS.length ? `, except for <a href="#placeholders">${plural(PH_ROWS.length, "placeholder")}</a>` : ""}. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>.</p>
-<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
+  body: `<h1>Lean 4 formalization of homotopy groups of spheres: roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the notions of the motivic, C₂-equivariant and étale statements are defined in this project, on mathlib and TauCeti. Nothing here is “proved in Lean” while its proof has a <code>sorry</code>.</p>
+<div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
     const sm = atlasSummary(LN, aid);
-    return `<tr><th scope="row"><a href="#atlas-${aid}">${atlasTag(aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
-  }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
+    return `<tr><th scope="row"><a href="#atlas-${aid}">${atlasTag(aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.skipped || ""}</td></tr>`;
+  }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.skipped}</td></tr></tbody></table></div>
 <div class="cards lean-summary">
 <div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a></h3><p>${LN.audited ? `every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>` : "this build has no audit of the proofs"}</p></div>
 <div class="card"><h3><a href="#by-atlas"><span class="num">${LS.statements - nProvedLean}</span> formalized with Lean, not proved yet</a></h3><p>${nProvedLean ? `of ${LS.statements} statements ` : ""}in ${LS.files} files under <code>lean/AtlasOfSpheres/</code>; the proof is still <code>sorry</code></p></div>
-<div class="card"><h3><a href="#by-atlas"><span class="num">${LS.mathlib_only}</span> need no placeholder</a></h3><p>they mention real definitions only, such as πᵢ(Sⁿ) as mathlib's homotopy group of the unit sphere and π<sup>s</sup><sub>k</sub> as TauCeti's stable stem; a proof of one of these is a proof in Lean</p></div>
-<div class="card"><h3><a href="#placeholders"><span class="num">${LS.with_placeholders}</span> need placeholders</a></h3><p>${usedPh.length ? `at least one of the <a href="#placeholders">${usedPh.length} placeholders</a> in <code>Core.lean</code>` : "every notion in a statement is a definition on mathlib and TauCeti"}</p></div>
 <div class="card"><h3><a href="#skipped"><span class="num">${LS.skipped}</span> statement not formalized here</a></h3><p><a href="#skipped">${Object.entries(LS.skipped_by_category).map(([c, n]) => `${n} ${esc(LN.categories[c].replace(/ \(.*\)$/, ""))}`).join("; ")}</a></p></div>
 </div>
 ${PROVED_SECTION}
@@ -2576,17 +2572,12 @@ ${PROVED_SECTION}
 ${effortTable(LEAN4)}
 ${AGDA_AHEAD_HTML}
 <h2 id="targets">Targets for autoformalization</h2>
-<p>Statements of the atlas that are well posed with mathlib's own definitions (no placeholder) and plausibly within reach: for formalization and autoformalization groups looking for honest targets with a literature source. The same list as JSON, with the Lean statements and the sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>
+<p>Statements of the atlas that are well posed with mathlib's own definitions and plausibly within reach: for formalization and autoformalization groups looking for honest targets with a literature source. The same list as JSON, with the Lean statements and the sources: <a href="/lean/targets.json"><code>/lean/targets.json</code></a>.</p>
 ${!openTargets.length ? `<p>${targetRows.length ? "Every target selected so far is proved (below)." : "None selected yet."}</p>` : `<div class="tablewrap"><table><thead><tr><th scope="col">Statement</th><th scope="col">Why within reach</th><th scope="col">Needs</th>${hasDiff ? '<th scope="col">Difficulty</th>' : ""}</tr></thead><tbody>${openTargets.map((t) =>
   `<tr><th scope="row">${t.it ? leanLink(t.item) : itemLink(t.item)}${t.stmts.length ? `<br><code class="legend">${esc(t.stmts[0].decl)}</code>${t.stmts.length > 1 ? ` <span class="legend">and ${t.stmts.length - 1} more</span>` : ""}` : ""}</th>` +
   `<td>${inline(t.why, t.item)}</td><td>${(t.needs || []).map((n) => esc(n)).join("; ")}</td>${hasDiff ? `<td>${esc(t.difficulty || "")}</td>` : ""}</tr>`).join("")}</tbody></table></div>`}
-${provedTargets.length ? `<p id="targets-proved"><strong>Proved since they were chosen</strong> (${plural(provedTargets.length, "target")}, no <code>sorry</code> and no placeholder by the audit): ${Object.entries(Object.groupBy(provedTargets, (t) => t.item)).map(([id, ts]) =>
+${provedTargets.length ? `<p id="targets-proved"><strong>Proved since they were chosen</strong> (${plural(provedTargets.length, "target")}, no <code>sorry</code> by the audit): ${Object.entries(Object.groupBy(provedTargets, (t) => t.item)).map(([id, ts]) =>
   `${leanLink(id)}: ${ts.flatMap((t) => t.stmts).map((s) => `<a href="${leanHref(id, leanAnchor(s.key))}"><code>${esc(s.decl)}</code></a>`).join(", ")}`).join("; ")}. In the JSON they stay, marked <code>"lean_proved": true</code>.</p>` : ""}
-<h2 id="placeholders">What mathlib and TauCeti are missing</h2>
-${PH_ROWS.length ? `<p>Each placeholder is an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gives the statements a type; it defines nothing. Replacing one by a real definition, in mathlib or TauCeti, is where a formalization would start; where they already have a part (a site, the groups over a field), the placeholder's description names it. Ranked by the number of statements that need it, directly or through another placeholder (as <code>#print axioms</code> reports it).</p>
-<div class="tablewrap"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Stands for</th><th scope="col">Statements</th><th scope="col">Items</th></tr></thead><tbody>${PH_ROWS.map((p) =>
-    `<tr id="${phAnchor(p.name)}"><th scope="row"><code>${esc(p.name)}</code>${p.companions.map((c) => `<br><span class="legend">and <code>${esc(c.name)}</code>: ${leanDoc(c.doc, c.name)}</span>`).join("")}</th><td>${leanDoc(p.doc, p.name)}</td>` +
-    `<td>${p.statements || `0 <span class="legend">(declared, not used yet)</span>`}</td><td>${itemsCell(p.items)}</td></tr>`).join("")}</tbody></table></div>` : `<p>A placeholder was an <code>axiom</code> in <code>lean/AtlasOfSpheres/Core.lean</code> that only gave the statements a type. None is left since 2026-12-16: the motivic spaces and spectra, their homotopy sheaves, the sheaves of Milnor–Witt K-theory, hermitian K-theory and its effective cover, the C₂-equivariant stems, the completed spheres and the realizations are definitions in <code>lean/AtlasOfSpheres/</code>. That such a definition agrees with the one of the literature is in general not proved in Lean; the header of each file says what is proved and what is not. These notions would belong in mathlib or TauCeti.</p>`}
 ${glossaryHtml()}
 ${COMPS.length ? `<h2 id="companions">Companions: the values, on TauCeti's definitions</h2>
 <p>A motivic statement is about homotopy sheaves, but the group it names is often one that TauCeti defines over a field: the Grothendieck–Witt ring, the Witt ring, Milnor K-theory. A companion, written by hand in <code>${esc(COMPS[0].file)}</code>, states that group alone and proves what the atlas says it is. It does not prove the motivic statement and never changes its proof status. Each companion is shown on the pages of the items it backs.</p>
@@ -2611,8 +2602,8 @@ ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summ
 <dt>TauCeti</dt><dd><code>${esc(TC.tauceti)}</code>, commit <code>${esc(TC.tauceti_commit.slice(0, 12))}</code> (<code>lean/lakefile.toml</code>), built from source; a nightly tag, moved by hand</dd>
 <dt>mathlib</dt><dd>through TauCeti: <code>${esc(TC.mathlib)}</code>, commit <code>${esc(TC.mathlib_commit.slice(0, 12))}</code> (<code>lean/lake-manifest.json</code>)</dd>
 <dt>In sync with the data</dt><dd><code>scripts/sync_lean_stubs.py --check</code> in CI and before every push: no statement missing, drifted or orphaned</dd>
-<dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib, TauCeti and the placeholders; <code>sorry</code> is a warning, an error fails the build</dd>
-<dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry, proved modulo placeholders, or proved. ${LN.audited
+<dt>Type-checked</dt><dd><code>lake build</code> in CI: every statement elaborates against mathlib, TauCeti and this project's definitions; <code>sorry</code> is a warning, an error fails the build</dd>
+<dt>Audit</dt><dd><code>scripts/sync_lean_stubs.py --status-from-lean</code>: <code>#print axioms</code> for every declaration, classified as sorry or proved (with Lean's standard axioms only). ${LN.audited
     ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")} (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).`
     : "This build has no audit; the proof states above are read from the files."}</dd></dl>
 <h2 id="other-systems">Other proof systems</h2>
@@ -2859,7 +2850,7 @@ const READING = !READING_LIST ? "" : `\n<section id="reading-list">
 // reference"): shown with the write path off as well.
 const LEAN_PROOF = `\n<section id="lean-proof">
 <h2>A proof in Lean</h2>
-<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved with no <code>sorry</code> and no placeholder, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>
+<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved with no <code>sorry</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>
 <ul><li><strong>As a pull request</strong>${REPO ? ` to <a href="${esc(REPO)}">the repository</a>` : ", once the repository is public with the first release"}: replace the <code>sorry</code> below the line <code>ATLAS-PROOF</code> of the statement's file under <code>lean/AtlasOfSpheres/</code> (the statement above that line is generated from the data and stays as it is). The build checks the proof, and the audit (<code>#print axioms</code>) must find only Lean's standard axioms.</li>
 <li><strong>Proved elsewhere</strong>, in mathlib, TauCeti or a repository of your own: tell us where, as you would name any source: the repository, the commit or pull request, and the name of the declaration. ${WRITE ? "Use the form above, with these in “Literature reference”, or write to" : "Write to"} the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a href="/lean/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on it.</li></ul>
 </section>`;
@@ -2932,8 +2923,6 @@ const textVars = {
   cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
   checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
   lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
-  // About's benchmark paragraph (research/llm-benchmark.md): the statements a proof of which is a proof in Lean
-  lean_mathlib_only: LS.mathlib_only,
   // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
   // over the same collections as counts.by_verification (map rules included)
   checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
@@ -3000,7 +2989,7 @@ for (const [slug, title, desc] of [["data", "Data", "The Atlas of Spheres as dat
   ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
   ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
   ["privacy", "Privacy", WRITE ? "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
-    : "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no storage, no access logs."]]) {
+    : "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs."]]) {
   // About has the atlas's citation with copy buttons and the reader's access date (app.js)
   page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true, script: slug === "about" });
 }
@@ -3022,7 +3011,7 @@ pages.delete("/404/");
 mkdirSync(join(OUT, "assets/data"), { recursive: true });
 for (const [name, text] of DATA) writeFileSync(join(OUT, "assets/data", name), text);
 mkdirSync(join(OUT, "assets/katex"), { recursive: true });
-for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "favicon.svg", "logo.svg", "logo-mark.svg", "apple-touch-icon.png", "icon-512.png", "logo-1024.png"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
+for (const f of ["style.css", "nojs.css", "app.js", "grid-core.js", "gridmap.js", "coef.js", "cite.js", "download.js", "theme.js", "favicon.svg", "logo.svg", "logo-mark.svg", "apple-touch-icon.png", "icon-512.png", "logo-1024.png"]) cpSync(join(ROOT, "web/assets", f), join(OUT, "assets", f));
 for (const name of OG) cpSync(join(OG_DIR, `${name}.png`), join(OUT, "assets/og", `${name}.png`));
 // KaTeX's stylesheet with font-display: swap instead of block (SEO audit 2026-12-07: with block, formulas stay invisible
 // until their font is loaded); the build fails below if a `block` is left.
@@ -3109,7 +3098,7 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
   }
   if (Buffer.byteLength(html) > MAX_PAGE_BYTES) problems.push(`${relative(OUT, f)}: ${(Buffer.byteLength(html) / 1048576).toFixed(1)} MB, more than the 2 MB a page may have`);
   for (const m of html.matchAll(/data-(?:src|preview)="([^"]*)"/g)) if (!DATA.has(m[1])) problems.push(`${relative(OUT, f)}: data module ${m[1]} missing`);
-  if (/<script(?![^>]*(type="module" src="\/assets\/(app|download)\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
+  if (/<script(?! src="\/assets\/theme\.js">|[^>]*(type="module" src="\/assets\/(app|download)\.js"|type="application\/(ld\+)?json"))/.test(html)) problems.push(`${relative(OUT, f)}: unexpected script`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const ld = JSON.parse(m[1]);

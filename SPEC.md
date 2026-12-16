@@ -2001,6 +2001,8 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
 - **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
   systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
+- **Since 2026-12-16** every notion of a statement is a definition, and the site does not speak of placeholders any more (Konrad);
+  `web/build.mjs` refuses to build when `lean.json` lists one. The generator and the audit still know the concept (§5.6).
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
   honest definition of the classical stable stems, and algebra around $GW$, $W$, $K^M$, $K^{MW}$.
 
@@ -2410,6 +2412,10 @@ directions drawn the same day Konrad chose "Rails + board". `web/lib/signs.mjs` 
   74rem and while the drawer is open: the board then ends at the drawer, so that every atlas can still be reached with the
   open cell. Below 46rem the board turns, theories downwards. The buttons are in the page row by row, so the
   keyboard goes through them as they look. An atlas without a place in `PLACE` comes after the others.
+- **Buttons.** The plates of the atlases and the console's other buttons share one rounding, `--btn-radius` (Konrad, 2026-12-16).
+- **Light and dark.** The site follows the system; the button in the header switches to the other one (Konrad, 2026-12-16):
+  `assets/theme.js`, in the head before the stylesheet, sets `data-theme` on the root. The choice is in local storage only while it
+  differs from the system's. Paper is always light.
 - The logo keeps its own colours.
 
 ### 13.31 Long lists folded, the sections beside them (Konrad, 2026-12-16; implemented the same day)

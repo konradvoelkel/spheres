@@ -24694,7 +24694,7 @@ efforts:
       - eta_inverted_sphere
     translatable:
       to_mathlib: yes
-      note: built on mathlib's QuadraticForm; this is the natural candidate to replace the atlas's GW/Witt placeholders at the level of sections over a field.
+      note: built on mathlib's QuadraticForm; the natural counterpart of the atlas's GW and Witt sheaves at the level of sections over a field.
     checked:
       on: '2026-12-05'
       by: claude-opus-5-5
@@ -27040,8 +27040,8 @@ efforts:
     translatable:
       to_mathlib: partly
       note: >-
-        Real groups for the sections over Spec k of the atlas's placeholders `KM`, `GW` and `WittSheaf`, and the level half
-        of `FiniteCdLevelFour`; the sheaves themselves stay placeholders. The Milnor K-group is ℕ-graded, the atlas's
+        The groups of sections over Spec k of the atlas's sheaves `KM`, `GW` and `WittSheaf`, and the level half of
+        `FiniteCdLevelFour`; not the sheaves themselves. The Milnor K-group is ℕ-graded, the atlas's
         ℤ-indexed.
     checked:
       on: '2026-12-06'
