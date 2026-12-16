@@ -297,7 +297,11 @@ test("group pages: π₁₇(S¹⁰) with value and source on the page of S¹⁰,
   // a stem page for every stem (second pass: the stems with entries of their own had none), which lists those entries
   const stem = await (await request.get("/classical-stable/stem/17/")).text();
   expect(canon(stem)).toBe("/classical-stable/stem/17/");
-  expect(stem).toContain("<title>π₁₇ˢ: the 17th stable homotopy group of spheres · Atlas of Spheres</title>");
+  expect(stem).toContain("<title>π₁₇ˢ = (ℤ/2)⁴: 17th stable homotopy group of spheres (17-stem)</title>");
+  // no value in the title where the group is not known integrally
+  expect(await (await request.get("/classical-stable/stem/100/")).text()).toContain(
+    "<title>π₁₀₀ˢ: 100th stable homotopy group of spheres (100-stem)</title>",
+  );
   expect(stem).toContain('<a href="/classical-unstable/s/10/#pi-27">');
   expect(xml).toContain("/classical-stable/stem/17/</loc>");
   const llms = await (await request.get("/llms.txt")).text();
@@ -596,6 +600,18 @@ test("dates: an item page's lastmod is its own newest date, shown in a <time> an
     expect(lastmod.get(path), path).toBe(shown);
     expect(ldOf(html)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified, path).toBe(shown);
   }
+  // a sphere's or a stem's page has the newest date of the items it shows, a page of text none: the build's date, which
+  // stood on 283 pages, changed with every deploy (SEO audit 2026-12-16)
+  const groups = [...lastmod].filter(([p]) => /\/(s|stem)\/[^/]+\/$/.test(p));
+  expect(groups.length).toBeGreaterThan(200);
+  expect(new Set(groups.map(([, d]) => d)).size).toBeGreaterThan(2);
+  const newestItem = items.map(([, d]) => d).sort().at(-1);
+  for (const [p, d] of groups) expect(d <= newestItem, `${p} ${d}`).toBe(true);
+  const stem = await (await request.get("/classical-stable/stem/3/")).text();
+  expect(ldOf(stem)[0]["@graph"].find((x) => x["@type"] === "WebPage").dateModified).toBe(
+    lastmod.get("/classical-stable/stem/3/"),
+  );
+  expect(lastmod.has("/about/")).toBe(false);
 });
 
 test("titles and descriptions: the value first, the searched words, no echo of the title, no cut source", async ({

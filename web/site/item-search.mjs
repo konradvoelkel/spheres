@@ -111,7 +111,10 @@ export function itemH1(it, kind) {
   return t.startsWith(own) ? `${titleHtml(it)}${esc(descText(t.slice(own.length)))}` : esc(descText(t));
 }
 /** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */
-export const itemDate = (it) => [it.added, it.verification?.date].filter(Boolean).sort().at(-1) || VDATE;
+const ownDate = (it) => [it.added, it.verification?.date].filter(Boolean).sort().at(-1) || null;
+export const itemDate = (it) => ownDate(it) || VDATE;
+/** The newest date of several items: the lastmod of a page that shows their values. */
+export const newestDate = (items) => items.map(ownDate).filter(Boolean).sort().at(-1) || null;
 /** A source as schema.org: a book a Book, anything else a ScholarlyArticle, with its DOI or address where it has one. */
 export const workLd = (r) => ({
   "@type": r.type === "book" ? "Book" : "ScholarlyArticle",

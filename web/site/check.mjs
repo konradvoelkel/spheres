@@ -86,6 +86,14 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
         for (const id of refsIn(Object.values(n)))
           if (!defined.has(id) && !site.has(id))
             problems.push(`${relative(OUT, f)}: JSON-LD points to ${id}, defined nowhere`);
+      // Google checks every Dataset, also one inside another node (357 pages had one without a description, 2026-12-16)
+      const datasetsIn = (v) =>
+        v && typeof v === "object"
+          ? [...(v["@type"] === "Dataset" ? [v] : []), ...Object.values(v).flatMap(datasetsIn)]
+          : [];
+      for (const n of datasetsIn(nodes))
+        if (!n.name || !(n.description?.length >= 50) || !n.creator || !n.license)
+          problems.push(`${relative(OUT, f)}: Dataset ${n["@id"]} without name, description, creator or licence`);
       for (const n of nodes.filter((x) => x["@type"] === "Dataset"))
         if (!n.license || !n.description || !(n.distribution || n.isBasedOn || n.hasPart))
           problems.push(`${relative(OUT, f)}: Dataset without licence, description, or distribution/source`);

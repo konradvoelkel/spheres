@@ -164,7 +164,7 @@ export function page(
     ld = null,
     sub = "",
     sided = false,
-    lastmod = VDATE,
+    lastmod = null,
   },
 ) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
@@ -184,7 +184,9 @@ export function page(
     canonical,
     noindex,
     og: ogImage(path)?.[0],
-    lastmod, // the item's own newest date on an item page (SEO audit 2026-12-07), the build's date elsewhere
+    // the newest date of the items the page shows; none on a page of text: the build's date, which stood there, changes
+    // with every deploy and says nothing (SEO audit 2026-12-16)
+    lastmod,
   };
   pageMeta.set(path, meta);
   const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));

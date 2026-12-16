@@ -24,11 +24,9 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ### Search and phone (SEO audit of 2026-12-16, 80/100; local reports in `private/`)
 
-- [ ] Structured data: Google reports an error on 357 pages, the nested Datasets lack `description` (and `creator`, `license`): add them to
-  `atlasDatasetRef` and `siteDatasetRef` (`web/site/jsonld.mjs`); no bare `@id` (Google resolves them only within a page). Tables and atlases:
-  version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`.
-- [ ] Sitemap `lastmod` from content changes only: the 283 sphere and stem pages carry the build date.
-- [ ] Stem titles with the value and the "N-stem" form ("π₃ˢ = ℤ/24: …"), set once in the generator; 42 descriptions over 160 characters.
+- [ ] Structured data of tables and atlases: version, dates, keywords, a DataDownload with name and size; a DataCatalog on `/data/`. After the
+  deploy: "Validate fix" in Search Console for the Dataset error (357 pages without `description`, Konrad).
+- [ ] 42 descriptions over 160 characters.
 - [ ] Search Console: 543 of 674 pages indexed on 2026-12-16, 39 of 127 stems; look again about 2026-12-30. Konrad, after the next deploy: "Request
   indexing" for the classical spheres S¹ to S⁵ and stems 1, 2, 7, 8, 10.
 - [ ] Speed on the phone: `/` and `/classical-unstable/` (TBT 870–1,860 ms; `measure()` in `gridmap.js` forces a layout, the 6.5 MB data module,

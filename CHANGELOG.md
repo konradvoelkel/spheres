@@ -3,6 +3,15 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — Search: complete Dataset entries, values in the stem titles, true dates
+
+- Every schema.org Dataset has a description, a creator and a licence, also where a page only names the atlas it belongs to (Google
+  reported 357 pages). The build fails if one lacks them.
+- The title of a stem's page states the group where it is known integrally (89 of 128): "π₃ˢ = ℤ/24: 3rd stable homotopy group of spheres
+  (3-stem)".
+- The pages of spheres, stems and atlases give search engines the date of the newest result they show; pages of text give none. They had the
+  build's date, which changed with every deploy.
+
 ## 2026-12-17 — v0.6.0: a consolidation, the first proofs over $C_2$, integral groups to stem 31
 
 - The release of what stands below down to `v0.5.0`; the entry for readers is on `/news/`.

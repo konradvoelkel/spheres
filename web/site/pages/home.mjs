@@ -5,7 +5,7 @@ import { ATLAS_ORDER, atlases, B, RELEASE, V, VDATE, VERSION } from "../bundle.m
 import { plainLabel, plural } from "../text.mjs";
 import { atlasPath, atlasTag } from "../links.mjs";
 import { defaultPage, valuesIn } from "../console.mjs";
-import { atlasDataset } from "../jsonld.mjs";
+import { atlasDataset, SITE_DATASET_DESC, SITE_DESC } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { CIT } from "../citation.mjs";
 import { explorerBody } from "../explorer.mjs";
@@ -16,9 +16,6 @@ for (const m of V.maps) (mapsFrom[m.from] ??= []).push(m);
 // The home page opens on the classical unstable atlas (Konrad, 2026-12-04); the console switches to the others.
 const homeAtlas = atlases[ATLAS_ORDER[0]];
 const HOME_TITLE = `Homotopy groups of spheres: tables in ${ATLAS_ORDER.length} atlases`;
-const HOME_DESC =
-  "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and " +
-  "stable, with sources at theorem level.";
 // The author's ORCID iD from CITATION.cff (through the bundle's citation), the one place it is written down.
 const ORCID = (CIT.authors.find((x) => String(env.SITE_AUTHOR || "").includes(x.family)) || CIT.authors[0])?.orcid;
 const author = {
@@ -50,7 +47,7 @@ const NEW_HERE =
 page("/", {
   // the searched words first (SEO audit 2026-12-07)
   title: HOME_TITLE,
-  description: HOME_DESC,
+  description: SITE_DESC,
   script: true,
   // The atlas as a dataset (CC BY 4.0, atlas.json); schema.org Dataset, as Google Dataset Search reads it.
   ld: {
@@ -69,9 +66,7 @@ page("/", {
         "@id": `${ORIGIN}/#dataset`,
         name: SITE,
         url: `${ORIGIN}/`,
-        description:
-          HOME_DESC +
-          " Values, hypotheses, references with theorem locators, techniques, and the maps between the atlases.",
+        description: SITE_DATASET_DESC,
         creator: { "@id": author["@id"] },
         license: "https://creativecommons.org/licenses/by/4.0/",
         isAccessibleForFree: true,

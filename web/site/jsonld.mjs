@@ -1,6 +1,7 @@
 // Structured data (schema.org): breadcrumbs, web pages, the atlases as datasets.
 import { env, ORIGIN, SITE } from "./config.mjs";
 import { descText } from "./text.mjs";
+import { atlases } from "./bundle.mjs";
 import { atlasCanon, atlasDesc, atlasHead } from "./group-index.mjs";
 
 export const jsonLd = (data) =>
@@ -24,16 +25,34 @@ export const atlasDatasetId = (aid) => `${ORIGIN}/#dataset-${aid}`;
 // the full nodes are on the home page: SEO audit 2026-12-09).
 export const personRef = () => ({ "@type": "Person", "@id": `${ORIGIN}/#author`, name: env.SITE_AUTHOR });
 export const siteRef = () => ({ "@type": "WebSite", "@id": `${ORIGIN}/#website`, name: SITE, url: `${ORIGIN}/` });
-const siteDatasetRef = () => ({ "@type": "Dataset", "@id": `${ORIGIN}/#dataset`, name: SITE, url: `${ORIGIN}/` });
-export const atlasDatasetRef = (aid) => ({
+/** What the site is, for the home page and wherever the site's Dataset is named. */
+export const SITE_DESC =
+  "Homotopy groups of spheres across homotopy theories: motivic, classical, equivariant, étale, unstable and " +
+  "stable, with sources at theorem level.";
+export const SITE_DATASET_DESC =
+  SITE_DESC + " Values, hypotheses, references with theorem locators, techniques, and the maps between the atlases.";
+// Google checks a Dataset wherever it stands, inside another node too: without a description it is an error, without
+// creator and licence a warning (Search Console, 2026-12-16: 357 pages). check.mjs asks for all three.
+const datasetRef = (id, name, url, description) => ({
   "@type": "Dataset",
-  "@id": atlasDatasetId(aid),
-  name: `${SITE}: ${atlasHead(aid)}`,
-  url: `${ORIGIN}${atlasCanon(aid)}`,
+  "@id": id,
+  name,
+  url,
+  description,
+  creator: personRef(),
+  license: CC_BY,
 });
+const siteDatasetRef = () => datasetRef(`${ORIGIN}/#dataset`, SITE, `${ORIGIN}/`, SITE_DATASET_DESC);
+export const atlasDatasetRef = (aid) =>
+  datasetRef(
+    atlasDatasetId(aid),
+    `${SITE}: ${atlasHead(aid)}`,
+    `${ORIGIN}${atlasCanon(aid)}`,
+    atlasDesc(atlases[aid]),
+  );
 /** The graph of a page that is not an item: a WebPage (author, licence, the site and the atlas's Dataset it belongs to, what
  *  it is `about` with its plain-text spellings) next to its breadcrumbs. */
-export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [] }) => ({
+export const pageGraph = ({ path, title, description, atlas, trail, about = null, parts = [], modified = null }) => ({
   "@graph": [
     {
       "@type": "WebPage",
@@ -45,6 +64,7 @@ export const pageGraph = ({ path, title, description, atlas, trail, about = null
       isPartOf: [siteRef(), ...(atlas ? [atlasDatasetRef(atlas)] : []), ...parts],
       author: personRef(),
       license: CC_BY,
+      ...(modified ? { dateModified: modified } : {}),
       ...(about ? { about } : {}),
     },
     breadcrumbs(trail),
@@ -53,13 +73,7 @@ export const pageGraph = ({ path, title, description, atlas, trail, about = null
 /** An atlas as a schema.org Dataset (Google Dataset Search): its cells file, CC BY 4.0, a part of the site's Dataset.
  *  The same node sits in the home page's hasPart; the author is referenced by @id (the home page defines it). */
 export const atlasDataset = (a) => ({
-  "@type": "Dataset",
-  "@id": atlasDatasetId(a.id),
-  name: `${SITE}: ${atlasHead(a.id)}`,
-  url: `${ORIGIN}${atlasCanon(a.id)}`,
-  description: atlasDesc(a),
-  creator: personRef(),
-  license: CC_BY,
+  ...atlasDatasetRef(a.id),
   isAccessibleForFree: true,
   inLanguage: "en",
   isPartOf: siteDatasetRef(),

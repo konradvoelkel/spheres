@@ -1,14 +1,18 @@
 // The atlas pages and, in a paged atlas, one page per sphere.
 import { asciiTex } from "../../lib/groups.mjs";
 import { B } from "../bundle.mjs";
+import { newestDate } from "../item-search.mjs";
 import { metaText } from "../text.mjs";
-import { atlasPath, atlasWords } from "../links.mjs";
+import { atlasPath, atlasWords, kindOf } from "../links.mjs";
 import { defaultPage } from "../console.mjs";
 import { atlasCanon, atlasDesc, atlasHead, atlasTitle, valueCount } from "../group-index.mjs";
 import { atlasDataset, breadcrumbs, pageGraph } from "../jsonld.mjs";
 import { defaultTrail, page } from "../frame.mjs";
 import { explorerBody } from "../explorer.mjs";
 
+/** The newest date of the items with a value in some cells. */
+const cellsDate = (cells) =>
+  newestDate(cells.flatMap((c) => c.cands.map((x) => kindOf(x.root || x.origin_id)[1])).filter(Boolean));
 for (const a of B.atlases) {
   for (const pg of a.pages) {
     if (!a.paged) continue;
@@ -21,8 +25,10 @@ for (const a of B.atlases) {
         ? `${n} with a value, each with its status and source theorem,`
         : "nothing catalogued yet beyond the vanishing range,") +
       " and what the maps to other atlases say.";
+    const changed = cellsDate(pg.cells);
     page(`${atlasPath(a.id)}s/${pg.key}/`, {
       title: pgTitle,
+      lastmod: changed,
       description: pgDesc,
       body: explorerBody(a, pg, false),
       script: true,
@@ -32,6 +38,7 @@ for (const a of B.atlases) {
         path: `${atlasPath(a.id)}s/${pg.key}/`,
         title: pgTitle,
         description: pgDesc,
+        modified: changed,
         atlas: a.id,
         trail: [
           ["Atlases", "/"],
@@ -50,6 +57,7 @@ for (const a of B.atlases) {
   page(atlasPath(a.id), {
     title: atlasTitle(a.id),
     description: atlasDesc(a),
+    lastmod: cellsDate(a.pages.flatMap((x) => x.cells)),
     body: explorerBody(a, pg, true),
     script: true,
     canonical: atlasCanon(a.id),

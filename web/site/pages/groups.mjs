@@ -49,7 +49,7 @@ import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
 import { leanOf } from "../grid-data.mjs";
 import { alsoWritten, boundsHtml } from "../item-parts.mjs";
-import { entryName, overBase, valueStmt } from "../item-search.mjs";
+import { entryName, newestDate, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
 
 // Plain HTML, no script: a table with one row per value, its status and its source, and the sources in full below it.
@@ -162,6 +162,8 @@ function groupSources(used) {
     `Open a result for its statement, its Lean statement and how to cite it.</p><ul class="cites">${lis}</ul>`
   );
 }
+/** The items some values come from, for the date of the page that shows them. */
+const itemsOf = (vals) => vals.map((v) => kindOf(valueItem(v.cand))[1]).filter(Boolean);
 const valuePlain = (v) => (v.x.status === "open_unknown" && v.x.plain.trim() === "?" ? null : plainLabel(v.x.latex));
 const unverifiedMark = (v) => (v.x.verification === "unverified" ? " (unverified)" : "");
 const KNOWN_WORDS = {
@@ -287,14 +289,17 @@ for (const n of SPHERE_NS) {
   );
   const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`;
   const sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
+  const changed = newestDate(itemsOf(rows.flatMap((r) => r.vals)));
   page(sphereUrl(n), {
     title: sTitle,
     description: sDesc,
+    lastmod: changed,
     noindex: thin,
     ld: pageGraph({
       path: sphereUrl(n),
       title: sTitle,
       description: sDesc,
+      modified: changed,
       atlas: a.id,
       trail: [
         ["Atlases", "/"],
@@ -435,15 +440,23 @@ for (const [k, c] of STEM_CELLS) {
         ". Each with status and source.",
         165,
       );
-  const stTitle = `${P}: the ${ordinal(k)} stable homotopy group of spheres`;
+  // the value where the group is known, and the two names people search for; the shortest where the value is long
+  const value = z ? `${P} = ${valuePlain(z)}${unverifiedMark(z)}` : P;
+  const name = `${ordinal(k)} stable homotopy group of spheres`;
+  const stTitles = [`${value}: ${name} (${k}-stem)`, `${value}: ${name}`, `${value} (${k}-stem)`];
+  const stTitle = stTitles.find((t) => t.length <= 70) ?? stTitles.at(-1);
+  const shown = [...vals, ...unstable.flatMap(([, x]) => cellValues(x, GU.bases, BASE_LOC).slice(0, 1))];
+  const changed = newestDate([...itemsOf(shown), ...(STEM_ENTRIES.get(k) || [])]);
   page(STEM_PAGE.get(k), {
     title: stTitle,
     description: desc,
+    lastmod: changed,
     noindex: thin,
     ld: pageGraph({
       path: STEM_PAGE.get(k),
       title: stTitle,
       description: desc,
+      modified: changed,
       atlas: a.id,
       trail: [
         ["Atlases", "/"],
