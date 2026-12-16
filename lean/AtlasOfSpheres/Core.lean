@@ -82,7 +82,7 @@ instance intSpanPrime (r : ℕ) [Fact r.Prime] : (Ideal.span {(r : ℤ)}).IsPrim
 
 /-! The primes at which classical values are completed (`localization: {kind: completion, at: p}`):
 their statements tensor the cell with `ℤ_[p]`, which needs `Fact p.Prime`. mathlib has the instances
-for 2 and 3; `scripts/atlas/lean.py` (`FACT_PRIMES`) lists the primes with an instance. -/
+for 2 and 3; `scripts/atlas/lean_terms.py` (`FACT_PRIMES`) lists the primes with an instance. -/
 instance fact_prime_five : Fact (Nat.Prime 5) := ⟨by norm_num⟩
 instance fact_prime_seven : Fact (Nat.Prime 7) := ⟨by norm_num⟩
 instance fact_prime_eleven : Fact (Nat.Prime 11) := ⟨by norm_num⟩
