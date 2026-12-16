@@ -146,4 +146,101 @@ theorem mono_homologyMap_snd {P P' : TopPair.{u}} (f : P ⟶ P') (M : ModuleCat.
     (fun i hi ↦ by obtain rfl : n + 1 = i := hi; exact h₁)
     (fun i hi ↦ by obtain rfl : n + 1 = i := hi; exact h₂) h₃
 
+/-- Singular homology with coefficients in `R`. -/
+abbrev H (R : Type u) [Ring R] (n : ℕ) : TopCat.{u} ⥤ ModuleCat.{u} R :=
+  (singularHomologyFunctor (ModuleCat.{u} R) n).obj (ModuleCat.of R R)
+
+/-- The preimage of the whole base is the total space. -/
+def preimageUnivIso : TopCat.of (p ⁻¹' univ) ≅ E :=
+  TopCat.isoOfHomeo ((Homeomorph.setCongr preimage_univ).trans (Homeomorph.Set.univ E))
+
+lemma preimageMap_univ : p.preimageMap (Category.comp_id p) univ =
+    (preimageUnivIso p).hom ≫ p ≫ (preimageUnivIso (𝟙 B)).inv := by
+  ext x; rfl
+
+variable {p R}
+
+/-- If `p` is injective on `Hₘ₊₁(E, p⁻¹(w)) ⟶ Hₘ₊₁(B, w)`, the fibre over `w` inherits the vanishing
+of `Hₘ` from a comparison of total space and base. -/
+theorem isZero_fibre_of_relMap {w : B} {m : ℕ} (hm : m ≠ 0)
+    (h : Mono (relMap p R (subset_univ {w}) (m + 1)))
+    (h₁ : Mono ((H R m).map p)) (h₂ : Epi ((H R (m + 1)).map p)) :
+    IsZero ((H R m).obj (TopCat.of (p ⁻¹' {w}))) := by
+  have e₁ : Mono ((H R m).map (p.preimageMap (Category.comp_id p) univ)) := by
+    rw [preimageMap_univ, Functor.map_comp, Functor.map_comp]; infer_instance
+  have e₂ : Epi ((H R (m + 1)).map (p.preimageMap (Category.comp_id p) univ)) := by
+    rw [preimageMap_univ, Functor.map_comp, Functor.map_comp]; infer_instance
+  have key : Mono ((H R m).map (p.preimageMap (Category.comp_id p) {w})) :=
+    mono_homologyMap_snd R (TopCat.Hom.preimagePairMap p (Category.comp_id p) (subset_univ {w}))
+      (ModuleCat.of R R) m e₂ h e₁
+  have hu : Unique ((𝟙 B : B ⟶ B) ⁻¹' {w}) := ⟨⟨⟨w, rfl⟩⟩, fun x ↦ Subtype.ext x.property⟩
+  exact IsZero.of_mono ((H R m).map (p.preimageMap (Category.comp_id p) {w}))
+    (isZero_singularHomologyFunctor_of_contractibleSpace _
+      (TopCat.of ((𝟙 B : B ⟶ B) ⁻¹' {w})) hm)
+
+/-- **The first homology group of the fibres**, over a relative CW complex on a point `w` without
+cells of dimension `0` and `1`. -/
+theorem isZero_fibre_of_cw [T2Space B] {w : B} {D : Set B} [RelCWComplex (univ : Set B) D]
+    (hD : D = {w}) (hcell : ∀ k < 2, IsEmpty (cell (univ : Set B) k)) (hp : serreFibrations p)
+    (hc : ∀ b, PathConnectedSpace (p ⁻¹' {b})) {m : ℕ} (hm : m ≠ 0)
+    (hz : ∀ b, ∀ q, q ≠ 0 → q < m → IsZero ((H R q).obj (TopCat.of (p ⁻¹' {b}))))
+    (h₁ : Mono ((H R m).map p)) (h₂ : Epi ((H R (m + 1)).map p)) :
+    IsZero ((H R m).obj (TopCat.of (p ⁻¹' {w}))) := by
+  have key := isIso_complex (C := (univ : Set B)) hp hc hz hm le_rfl
+  have aux : ∀ (s t : Set B) (hst : s ⊆ t), s = {w} → t = univ → IsIso (relMap p R hst (m + 1)) →
+      IsIso (relMap p R (subset_univ {w}) (m + 1)) := by
+    rintro _ _ _ rfl rfl h; exact h
+  have := aux _ _ _ ((skeletonLT_eq_base_of_isEmpty_cell (univ : Set B) 2 hcell).trans hD)
+    (by simp) key
+  exact isZero_fibre_of_relMap hm inferInstance h₁ h₂
+
+/-- **The first homology group of the fibres of a Serre fibration over a simply connected base**:
+if the fibres are path-connected without homology in the degrees `1, …, m - 1`, and `p` is injective
+on `Hₘ` and onto on `Hₘ₊₁`, then the fibres have no homology in degree `m` either. -/
+theorem isZero_fibre [SimplyConnectedSpace B] (hp : serreFibrations p)
+    (hc : ∀ b, PathConnectedSpace (p ⁻¹' {b})) {m : ℕ} (hm : m ≠ 0)
+    (hz : ∀ b, ∀ q, q ≠ 0 → q < m → IsZero ((H R q).obj (TopCat.of (p ⁻¹' {b}))))
+    (h₁ : Mono ((H R m).map p)) (h₂ : Epi ((H R (m + 1)).map p)) (b : B) :
+    IsZero ((H R m).obj (TopCat.of (p ⁻¹' {b}))) := by
+  let Z : TopCat.{u} := TopCat.of PUnit.{u + 1}
+  let f : Z ⟶ B := TopCat.ofHom (ContinuousMap.const _ b)
+  let z : Z := PUnit.unit
+  have hf : Function.Surjective (HomotopyGroup.map (N := Fin 1) (x := z) f.hom rfl) := by
+    have : Subsingleton (HomotopyGroup (Fin 1) B (f z)) :=
+      HomotopyGroup.pi1EquivFundamentalGroup.subsingleton
+    exact Function.surjective_to_subsingleton _
+  let g := HighCW.map f z
+  have hg : g.hom.IsWeakHomotopyEquivalence := HighCW.map_isWeakHomotopyEquivalence f z hf
+  let w := HighCW.incl f z z
+  have hgw : g w = b := ConcreteCategory.congr_hom (HighCW.incl_comp_map f z) z
+  let c := HighCW.relativeCWComplex f z
+  let _ := c.toRelCWComplex
+  let p' := TopCat.pullbackFst g p
+  have hfib (x : HighCW.space f z) : TopCat.of (p' ⁻¹' {x}) ≅ TopCat.of (p ⁻¹' {g x}) :=
+    p.fiberPullbackFstIso g x
+  have hsq : TopCat.pullbackSnd g p ≫ p = p' ≫ g := (TopCat.pullbackCone g p).condition.symm
+  have i₁ (k : ℕ) : IsIso ((H R k).map g) := hg.isIso_singularHomologyMap _ k
+  have i₂ (k : ℕ) : IsIso ((H R k).map (TopCat.pullbackSnd g p)) :=
+    (isWeakHomotopyEquivalence_pullbackSnd hp hg).isIso_singularHomologyMap _ k
+  have hmap (k : ℕ) : (H R k).map p' =
+      (H R k).map (TopCat.pullbackSnd g p) ≫ (H R k).map p ≫ inv ((H R k).map g) := by
+    rw [← Category.assoc, ← Functor.map_comp, hsq, Functor.map_comp, Category.assoc,
+      IsIso.hom_inv_id, Category.comp_id]
+  have key : IsZero ((H R m).obj (TopCat.of (p' ⁻¹' {w}))) := by
+    refine isZero_fibre_of_cw (R := R) (D := range (HighCW.incl f z)) ?_ (fun k hk ↦
+      (c.toRelCWComplexCellEquiv k).isEmpty_congr.2 (HighCW.isEmpty_attachCells f z k hk))
+      (mem_serreFibrations_pullbackFst hp g) (fun x ↦ ?_) hm (fun x q h0 hq ↦ ?_) ?_ ?_
+    · ext y
+      constructor
+      · rintro ⟨x, rfl⟩; rfl
+      · rintro rfl; exact ⟨z, rfl⟩
+    · have := hc (g x)
+      exact (TopCat.homeoOfIso (hfib x)).symm.surjective.pathConnectedSpace
+        (TopCat.homeoOfIso (hfib x)).symm.continuous
+    · exact (hz (g x) q h0 hq).of_iso ((H R q).mapIso (hfib x))
+    · rw [hmap]; infer_instance
+    · rw [hmap]; infer_instance
+  have := key.of_iso ((H R m).mapIso (hfib w)).symm
+  rwa [hgw] at this
+
 end AtlasOfSpheres.FibreHomology
