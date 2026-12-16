@@ -1,0 +1,94 @@
+// The text pages from web/content/, with the numbers filled in.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { blocks, esc, inline } from "../../lib/md.mjs";
+import { DATA_DIR, env, ORIGIN, REPO, ROOT, WRITE } from "../config.mjs";
+import { ATLAS_ORDER, atlases, B, bases, LN, RELEASE, V, VDATE, VERSION } from "../bundle.mjs";
+import { atlasPath, atlasTag } from "../links.mjs";
+import { byModel, leanProved } from "../badges.mjs";
+import { defaultBase } from "../console.mjs";
+import { OG_LOGO, page } from "../frame.mjs";
+import { CIT, citeArgs, citeBlock } from "../citation.mjs";
+import { LS } from "../lean-report.mjs";
+
+const textVars = {
+  contact: env.SITE_CONTACT, author: env.SITE_AUTHOR, repo: REPO,
+  address: { html: env.SITE_ADDRESS.split("|").map((l) => "<br>" + esc(l)).join("") },
+  // The tooltip is an easter egg (Konrad, 2026-12-07): Camus, on the figure pushing its sphere up the books.
+  logo: { html: `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" title="Il faut imaginer Sisyphe heureux" width="300" height="236">` },
+  entries: B.counts.entries, families: B.counts.families, rules: B.counts.rules, tables: B.counts.tables, table_cells: B.counts.table_cells,
+  map_rules: B.counts.map_rules, atlases: B.atlases.length, maps: V.maps.length, commit: VERSION, date: VDATE, release: RELEASE || "unreleased",
+  cells: B.counts.cells, open_cells: B.open_cells.length, refs: B.references.length, errata: B.counts.errata, efforts: B.counts.efforts,
+  checked: B.counts.by_verification.citation_checked || 0, unverified: B.counts.by_verification.unverified || 0, lean_statements: LS.statements,
+  lean_proofs: LS.audit?.proved ?? LN.statements.filter((s) => s.audit === "proved").length,
+  // who set the levels (UX review 2026-12-06): the about page says how many checks were Claude's
+  // over the same collections as counts.by_verification (map rules included)
+  checked_by_claude: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => it.verification?.level === "citation_checked" && byModel(it.verification)).length,
+  // the top rung: items whose Lean statements are all proved (leanProved)
+  lean_proved: [...B.entries, ...B.families, ...B.rules, ...B.tables, ...B.map_rules].filter((it) => leanProved(it.id)).length,
+};
+textVars.checked_by_people = textVars.checked - textVars.checked_by_claude;
+textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.title, "/"), "the atlas") };
+// /conventions/, "Bases" (UX review 2026-12-07): every base from the data, the atlases that show it (opened over it), the
+// bases it lies below (`specializes`: their entries reach it, as far as their hypotheses allow) and its description.
+textVars.bases_table = { html: `<div class="tablewrap"><table class="bases"><thead><tr><th scope="col">Base</th><th scope="col">Atlases</th>` +
+  `<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>` +
+  V.bases.filter((b) => ATLAS_ORDER.some((aid) => atlases[aid].bases.includes(b.id))).map((b) => {
+    const shown = ATLAS_ORDER.filter((aid) => atlases[aid].bases.includes(b.id)).map((aid) =>
+      `<a href="${atlasPath(aid)}${defaultBase(atlases[aid]) === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${atlasTag(aid)}</a>`);
+    const above = (b.specializes || []).filter((x) => bases[x]).map((x) => inline(bases[x].label, x));
+    return `<tr id="base-${esc(b.id)}"><td>${inline(b.label, b.id)}</td><td>${shown.join("<br>")}</td><td>${above.join("<br>") || "—"}</td>` +
+      `<td>${b.description ? inline(b.description, b.id) : "—"}</td></tr>`;
+  }).join("") + `</tbody></table></div>` };
+// /conventions/, "The signs of the atlases" (web/lib/signs.mjs).
+textVars.signs_table = { html: `<div class="tablewrap"><table><thead><tr><th scope="col">Atlas</th><th scope="col">What its sign says</th></tr></thead><tbody>` + [
+  ["motivic_stable", "three bars: its maps lead on to the C₂-equivariant and the classical atlas; unbroken: stable"],
+  ["motivic_unstable", "the same three bars, in pieces: unstable"],
+  ["eta_periodic", "three bars with one gap: stable, with η inverted"],
+  ["c2_stable", "two bars: its maps lead on to the classical atlas; unbroken: stable"],
+  ["c2_unstable", "two bars in pieces: unstable"],
+  ["classical_stable", "one bar, unbroken: stable"],
+  ["classical_unstable", "one bar in pieces: unstable"],
+  ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
+].filter(([aid]) => atlases[aid]).map(([aid, what]) => `<tr><td><a href="${atlasPath(aid)}">${atlasTag(aid)}</a></td><td>${esc(what)}</td></tr>`).join("") + `</tbody></table></div>` };
+// /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
+// one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
+const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];
+for (const f of CELL_FILES) if (!existsSync(join(DATA_DIR, f))) throw new Error(`build/data/${f} is missing: run scripts/build_browser_data.py`);
+const sizeText = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} kB`);
+const fileRow = (href, what, cells, values, buf) => `<tr><td><a href="${href}"><code>${esc(href.replace("/data/", ""))}</code></a></td><td>${what}</td><td>${cells}</td><td>${values}</td>` +
+  `<td>${sizeText(buf.length)}, ${sizeText(gzipSync(buf).length)} gzipped</td></tr>`;
+textVars.data_files = { html: `<div class="tablewrap"><table class="data-files"><thead><tr><th scope="col">File in <code>/data/</code></th><th scope="col">Atlas</th><th scope="col">Cells</th><th scope="col">Values</th><th scope="col">Size</th></tr></thead><tbody>` +
+  CELL_FILES.map((f) => {
+    const buf = readFileSync(join(DATA_DIR, f));
+    const d = JSON.parse(buf.toString("utf8"));
+    const what = f === "cells.json" ? "all" : inline(d.atlases[0].label, f);
+    return fileRow(`/data/${f}`, what, d.counts.cells, d.counts.values, buf);
+  }).join("") + `</tbody></table></div>` };
+textVars.data_example = { html: `<pre><code>${esc(`import json, urllib.request
+
+url = "${ORIGIN}/data/classical-unstable-cells.json"
+cells = json.load(urllib.request.urlopen(url))["cells"]
+# pi_{n+k}(S^n) for k = 3, as the site shows it on the integral base
+for c in cells:
+    if c["coords"]["k"] == 3:
+        v = c["shown"]["sections"].get("integral")
+        if v:
+            print(c["group"], v["plain"], v["status"], c["url"])`)}</code></pre>` };
+// The text pages describe the write path only where it runs: {{#write}}…{{/write}} is kept with SPHERES_WRITE on and
+// dropped with it off, {{^write}}…{{/write}} the other way round. Markers may sit inside a paragraph or on lines of
+// their own; they do not nest.
+// {{#repo}}…{{/repo}} likewise, kept only with PUBLIC_REPO set.
+const FLAGS = { write: WRITE, repo: !!REPO };
+const writeOnly = (src) => src.replace(/\{\{([#^])(write|repo)\}\}([\s\S]*?)\{\{\/\2\}\}/g, (_m, k, flag, text) => ((k === "#") === FLAGS[flag] ? text : ""));
+for (const [slug, title, desc] of [["data", "Data", "The Atlas of Spheres as data, CC BY 4.0: every cell with its values, sources and status as JSON, one file per atlas and one with all, and the results they rest on."],
+  ["conventions", "Conventions", "Indexing and notation of every atlas: motivic spheres S^{p,q}, classical, C₂-equivariant and étale spheres, the maps between them, values, status and verification."],
+  ["news", "What's new", "What changed in each release of the Atlas of Spheres; the first, the initial release, is still to come."],
+  ["about", "About", "What the Atlas of Spheres is, why the atlases are shown together, how to read it, how its content is made and checked, how to contribute, licences and versions."],
+  ["impressum", "Impressum", "Legal notice of the Atlas of Spheres: who is responsible for the site and its content, and how to reach them."],
+  ["privacy", "Privacy", WRITE ? "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs; what suggestions and expert votes store, and for how long."
+    : "What the Atlas of Spheres keeps about its readers: no cookies, no tracking, no access logs."]]) {
+  // About has the atlas's citation with copy buttons and the reader's access date (app.js)
+  page(`/${slug}/`, { title, description: desc, body: blocks(writeOnly(readFileSync(join(ROOT, "web/content", `${slug}.md`), "utf8")), slug, textVars), narrow: true, script: slug === "about" });
+}

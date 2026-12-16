@@ -1,0 +1,128 @@
+// Efforts (SPEC §13.17): formalizations elsewhere and computational tools; the open targets.
+import { esc, inline } from "../lib/md.mjs";
+import { leanAnchor, proofLabel } from "../lib/lean.mjs";
+import { shortTitle } from "../lib/groups.mjs";
+import { ORIGIN } from "./config.mjs";
+import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
+import { metaText, plural } from "./text.mjs";
+import { itemLink, itemUrl, kindOf, leanPageUrl } from "./links.mjs";
+import { adapterLine, companionsHtml, countOf, kindWord, leanSrcUrl, stmtBlock } from "./lean-blocks.mjs";
+
+const TARGETS = B.formalization_targets || [];
+const EFFORTS_BY = {};
+for (const ef of EFFORTS) for (const id of ef.about || []) (EFFORTS_BY[id] ||= []).push(ef);
+const SYSTEM_LABEL = { lean4_mathlib: "mathlib", lean4_project: "Lean 4 project", lean3: "Lean 3", lean2_hott: "Lean 2 (HoTT)",
+  coq: "Coq/Rocq", coq_hott: "Coq/Rocq HoTT library", unimath: "UniMath (Coq/Rocq)", agda_hott: "HoTT-Agda", agda_unimath: "agda-unimath",
+  cubical_agda: "Cubical Agda", arend: "Arend", rzk: "Rzk", isabelle: "Isabelle/HOL", other_prover: "other prover", program: "program" };
+const EFFORT_STATUS = { in_mathlib: "in mathlib", mathlib_pr_open: "pull request to mathlib open", project_in_progress: "in progress",
+  project_complete: "complete", announced: "announced", available: "available", unmaintained: "not maintained", abandoned: "abandoned" };
+const urlLabel = (u) => u.replace(/^https:\/\//, "").replace(/\/$/, "");
+const whereHtml = (ef) => ef.where.map((w) => `<a href="${esc(w.url)}">${esc(w.label || urlLabel(w.url))}</a>` +
+  (w.decls?.length ? ` <span class="legend">${w.decls.map((d) => `<code>${esc(d)}</code>`).join(", ")}</span>` : "")).join("<br>");
+// Items whose value rests on the effort (`conditional_on`, SPEC §13.27), listed after those it is about.
+const RESTS_ON = {};
+for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
+const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ") +
+  (RESTS_ON[ef.id] ? `${ef.about?.length ? "<br>" : ""}<span class="legend">Conditional on it:</span> ${RESTS_ON[ef.id].map(itemLink).join(", ")}` : "");
+export const effortsChecked = (efs) => `<p class="legend">Each row was checked against its sources on the date given there (${[...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ")}); what happened since may be missing. Corrections are welcome.</p>`;
+export const effortTable = (efs, tool = false, checked = true) => !efs.length ? "<p>None recorded yet.</p>" :
+  `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">${tool ? "Computes" : "States"}</th>` +
+  `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th scope="col">Atlas items</th></tr></thead><tbody>${efs.map((ef) =>
+    `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>${ef.unconfirmed ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see the note.">partly unconfirmed</span>` : ""}${ef.year ? ` <span class="legend">${ef.year}</span>` : ""}</th>` +
+    `<td>${inline(ef.what, ef.id)}${ef.translatable ? `<br><span class="legend">To mathlib: ${esc(ef.translatable.to_mathlib)}${ef.translatable.note ? `, ${inline(ef.translatable.note, ef.id)}` : ""}</span>` : ""}` +
+    `${tool && ef.extend ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>` : ""}${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>` +
+    `<td>${tool ? `${ef.range ? inline(ef.range, ef.id) : ""}${ef.language ? `<br><span class="legend">${esc(ef.language)}${ef.license ? `, ${esc(ef.license)}` : ""}${ef.maintained === false ? ", not maintained" : ""}</span>` : ""}` : esc(SYSTEM_LABEL[ef.system])}</td>` +
+    `<td>${whereHtml(ef)}</td><td>${esc((ef.people || []).join(", "))}</td><td>${aboutHtml(ef)}</td></tr>`).join("")}</tbody></table></div>` +
+  (checked ? effortsChecked(efs) : "");
+const STATUS_RANK = Object.keys(EFFORT_STATUS);
+EFFORTS.sort((a, b) => STATUS_RANK.indexOf(a.status) - STATUS_RANK.indexOf(b.status) || (b.year || 0) - (a.year || 0));
+const FORMAL = EFFORTS.filter((ef) => ef.kind === "formalization");
+export const LEAN4 = FORMAL.filter((ef) => ef.system === "lean4_mathlib" || ef.system === "lean4_project");
+// The other proof systems in three groups, homotopy type theory first (Konrad, 2026-12-16). HoTT in Lean 2 and 3 stays
+// with Lean; a system named in no group falls under "Other", so no record can be lost.
+export const OTHER_SYSTEMS = FORMAL.filter((ef) => !LEAN4.includes(ef));
+const HOTT_SYSTEMS = ["cubical_agda", "agda_unimath", "agda_hott", "coq_hott", "unimath", "arend", "rzk"];
+export const IN_HOTT = OTHER_SYSTEMS.filter((ef) => HOTT_SYSTEMS.includes(ef.system));
+export const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].includes(ef.system));
+export const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
+export const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
+// Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
+export const hasDiff = TARGETS.some((t) => t.difficulty);
+// A target on one cell of a table names it in its note ("The cell n1_i1 of the table."): its statement is that cell's,
+// not the table's first. A target is proved when every statement it names is (the Lean audit, `#print axioms`); a proved
+// target leaves the table for the line under it, since its "why" describes the state when it was chosen (UX review
+// 2026-12-07: seven of eighteen targets were proved, four of them shown as the same cell).
+export const targetRows = TARGETS.map((t) => {
+  const [, it] = kindOf(t.item);
+  const all = LEAN_BY.statements[t.item] || [];
+  const cell = /\bcell (n\d+_i\d+)\b/.exec(t.note || "")?.[1];
+  const stmts = cell ? all.filter((s) => s.key === `${t.item}.${cell}`) : all;
+  return { ...t, it, cell, stmts, proved: stmts.length > 0 && stmts.every((s) => s.audit === "proved") };
+});
+export const openTargets = targetRows.filter((t) => !t.proved);
+export const provedTargets = targetRows.filter((t) => t.proved);
+// a target is an item, a note or a problem (/open/#problem-…)
+const PROBLEM_BY_ID = Object.fromEntries((B.problems || []).map((p) => [p.id, p]));
+const targetObj = (t) => t.it || NOTES_BY_ID[t.item] || PROBLEM_BY_ID[t.item];
+export const TARGETS_JSON = [...openTargets, ...provedTargets].map((t) => ({
+  item: t.item, title: metaText(targetObj(t)?.title || t.item),
+  url: ORIGIN + (t.it ? itemUrl(t.item) : PROBLEM_BY_ID[t.item] ? `/open/#problem-${t.item}` : `/notes/#${t.item}`), status: t.it?.status,
+  ...(t.cell ? { cell: t.cell } : {}), lean_proved: t.proved,
+  verification: t.it?.verification?.level, why: t.why, needs: t.needs || [], difficulty: t.difficulty || null,
+  lean: t.stmts.map((s) => ({ decl: s.decl, file: s.file, statement: s.head, needs_placeholders: s.needs, audit: s.audit || null, lean_proved: s.audit === "proved" })),
+  sources: (targetObj(t)?.citations || []).map((c) => ({ ref: c.ref, locator: c.locator })),
+}));
+
+/** What an item's Lean statements are: declarations, file, and the proofs where there are several. */
+export function leanFacts(ss, facts = "") {
+  const one = ss.length === 1;
+  const files = [...new Set(ss.map((s) => s.file))];
+  const proofs = Object.entries(countOf(ss.map(proofLabel)));
+  return `<dl class="facts">${facts}${one ? `<dt>Declaration</dt><dd><code>${esc(ss[0].decl)}</code></dd>`
+    : `<dt>Declarations</dt><dd>${ss.length}, one per ${kindWord(ss[0].kind, 1)}: <code>${esc(ss[0].decl.replace(/\.[^.]*$/, ""))}.…</code></dd>`}` +
+    `<dt>File</dt><dd>${files.map((f) => (leanSrcUrl(f) ? `<a href="${esc(leanSrcUrl(f))}"><code>${esc(f)}</code></a>` : `<code>${esc(f)}</code>`)).join(", ")}</dd>` +
+    // one statement: its proof line under the code says it (UX review 2026-12-07: "Proof: proved", then "✓ proved")
+    `${one ? "" : `<dt>Proof</dt><dd>${proofs.map(([k, n]) => `${esc(k)}: ${n}`).join("; ")}</dd>`}</dl>`;
+}
+export const provedOf = (ss) => ss.filter((s) => s.audit === "proved").length;
+export const LEAN_LEGEND = `<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written by hand below them, ` +
+  `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
+  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a <code>sorry</code>.</p>`;
+export function leanSection(id, facts = "") {
+  const ss = LEAN_BY.statements[id] || [], sk = LEAN_BY.skipped[id] || [];
+  const out = [];
+  if (ss.length) {
+    const one = ss.length === 1;
+    out.push(leanFacts(ss, facts));
+    const nProved = provedOf(ss);
+    if (LEAN_PAGE.has(id)) {
+      out.push(`<p><a href="${leanPageUrl(id)}">The ${plural(ss.length, "statement")} in Lean 4</a>, one per ${kindWord(ss[0].kind, 1)}` +
+        `${nProved ? ` (${nProved === ss.length ? "all" : nProved} proved)` : ""}, are on a page of their own; each value's row above links its statement.</p>`);
+    } else {
+      const pres = ss.map((s) => stmtBlock(s, one)).join("");
+      out.push(one ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy statement</button></p>`
+        : ss.length > 3 ? `<details class="lean"><summary>The ${ss.length} statements${nProved ? `, ${nProved === ss.length ? "all" : nProved} proved` : ", none proved yet"}</summary>${pres}</details>` : pres);
+      out.push(adapterLine(ss));
+    }
+  }
+  else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
+  out.push(companionsHtml(LEAN_BY.companions[id] || []));
+  if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
+  else if (sk.length) {
+    const lis = sk.map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`).join("");
+    out.push(`<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
+      (sk.length > 5 ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>` : `<ul>${lis}</ul>`));
+  }
+  const efs = EFFORTS_BY[id] || [];
+  if (efs.length) out.push(`<p>Formalized or computed elsewhere:</p><ul>${efs.map((ef) => `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> <span class="legend">(${esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})</span></li>`).join("")}</ul>`);
+  if (!ss.length) return `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> lists every item whose statement is not formalized here.</p>`;
+  return `${out.join("\n")}${LEAN_LEGEND}`;
+}
+/** A table's Lean page: every statement, one per value, unfolded; the table's page keeps the values. */
+/** "Lean 4 statements of the table X", within 70 characters where X allows: without X's closing parenthesis (the author),
+ *  then shorter words, so that what tells the tables apart (the range of stems) stays. */
+export function leanTitle(name) {
+  const bare = name.replace(/ \([^()]*\)$/, "");
+  const tries = [`Lean 4 statements of the table ${name}`, `Lean 4 statements of the table ${bare}`, `Lean 4 statements: table ${bare}`, `Lean 4: table ${bare}`];
+  return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
+}
