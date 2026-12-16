@@ -281,12 +281,7 @@ lemma c2Term_step (n : ℕ) (y : ((stablePiSequence S N m w).obj n).obj (op U)) 
       ((((stablePiSequence S N m w).map (homOfLE (n.le_add_right 1))).app (op U)).hom y)) =
         ((c2StableSequence (2 * N) N A w (by omega) h2).map
           (homOfLE (n.le_add_right 1))).hom (Additive.ofMul (c2Term G x hx N m w A hA h2 n y)) := by
-  have e₁ : (stablePiSequence S N m w).map (homOfLE (n.le_add_right 1)) =
-    motivicSuspension (sphereStructureMap S (N + n) (N + n)) (m + n) (w + n) :=
-      Functor.ofSequence_map_homOfLE_succ _ n
-  have e₂ : (c2StableSequence (2 * N) N A w (by omega) h2).map (homOfLE (n.le_add_right 1)) =
-      c2StableStep (2 * N) N A w (by omega) h2 n := Functor.ofSequence_map_homOfLE_succ _ n
-  rw [e₁, e₂]
+  rw [stablePiSequence_map_succ, c2StableSequence_map_succ]
   have : NeZero (A + 2 * n - (w + n)) := ⟨by omega⟩
   have : NeZero (A + 2 * n + 2 - (w + n + 1)) := ⟨by omega⟩
   have h := c2Val_suspension G x hx (p := 2 * N + 2 * n) (q := N + n) (a := A + 2 * n)

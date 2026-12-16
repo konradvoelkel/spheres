@@ -105,6 +105,12 @@ def stablePiSequence (N m w : ℕ) : ℕ ⥤ (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u} :
     (X := fun n ↦ motivicPiPresheaf (motSphereFt S (N + n) (N + n)) (m + n) (w + n))
     fun n ↦ motivicSuspension (sphereStructureMap S (N + n) (N + n)) (m + n) (w + n)
 
+/-- The maps of the stabilizing sequence between consecutive terms are the suspensions. -/
+theorem stablePiSequence_map_succ (N m w n : ℕ) :
+    (stablePiSequence S N m w).map (homOfLE (n.le_add_right 1)) =
+      motivicSuspension (sphereStructureMap S (N + n) (N + n)) (m + n) (w + n) :=
+  Functor.ofSequence_map_homOfLE_succ _ n
+
 /-- The start `N` of the stabilizing sequence for `π_{s,w}`: the first sphere is `S^{2N,N}`, with
 `w + N ≥ 0` and `s - w + N ≥ 2`. -/
 def stablePiStart (s w : ℤ) : ℕ := (max (-w) (w - s + 2)).toNat
