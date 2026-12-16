@@ -8,6 +8,8 @@ import { descText } from "./text.mjs";
 import { DATA, MAX_PAGE_BYTES, pageMeta, pages } from "./output.mjs";
 import { STEM_PAGE } from "./group-index.mjs";
 import { atlasDatasetId } from "./jsonld.mjs";
+import { ITEM_KINDS, KIND_WORDS_OF, titleParts } from "./item-search.mjs";
+import { itemUrl } from "./links.mjs";
 import { atlasesByPath } from "./frame.mjs";
 import { groupPageCounts } from "./pages/groups.mjs";
 import { STEM_KS } from "./write.mjs";
@@ -101,6 +103,14 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 const seen = new Map();
 const seenDesc = new Map();
 const indexable = new Set();
+// a title carries its item's whole statement: a shortened one can say something else (14 did, SEO audit 2026-12-16)
+for (const [kind, items] of ITEM_KINDS)
+  for (const it of items) {
+    const title = pageMeta.get(itemUrl(it.id))?.title;
+    const statement = descText(titleParts(it, KIND_WORDS_OF[kind])[0]);
+    if (title && !title.includes(statement))
+      problems.push(`${itemUrl(it.id)}: the title "${title}" does not carry the whole statement "${statement}"`);
+  }
 for (const [p, m] of pageMeta) {
   if (p === "/404/") continue;
   // Titles and descriptions say what the page answers (SEO audit 2026-12-07): a description adds to the title instead of
@@ -110,6 +120,7 @@ for (const [p, m] of pageMeta) {
   if (m.description === own || m.description.startsWith(own)) problems.push(`${p}: description repeats the title`);
   if (/[{}\\]/.test(m.description)) problems.push(`${p}: description has a brace or backslash: ${m.description}`);
   if (/[{}\\]/.test(m.title)) problems.push(`${p}: title has a brace or backslash: ${m.title}`);
+  if (/[,;:]\s*:/.test(m.title)) problems.push(`${p}: title with a loose "," or ":" (cut?): ${m.title}`);
   if (descText(m.title).length > 130)
     problems.push(`${p}: title of ${descText(m.title).length} characters (search results show about 60): ${m.title}`);
   if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);

@@ -1,5 +1,5 @@
 // Titles, descriptions and structured data of item pages (SEO audit 2026-12-07).
-import { asciiTex, shortTitle } from "../lib/groups.mjs";
+import { asciiTex, titleWithTail } from "../lib/groups.mjs";
 import { esc, inline, tex } from "../lib/md.mjs";
 import { ORIGIN } from "./config.mjs";
 import { atlases, B, bases, BOUND_ONLY, entries, refs, SUPERSEDED_BY, VDATE } from "./bundle.mjs";
@@ -66,14 +66,14 @@ export function valueStmt(e, over = "", withLoc = true) {
 
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const KEYWORD = /homotopy groups?\b|\btables?\b|\bstems\b/i;
-/** `head` + `tail` within `room` characters: the head is cut (shortTitle), the tail, which carries the searched
- *  words, stays. */
-const withTail = (head, tail, room) =>
-  `${shortTitle(descText(head), Math.max(room - descText(tail).length, 30))}${tail}`;
-function seoTitle(it, kind, room = 70) {
+/** What an item page's title says ([statement, tails]): the statement is the item's own claim and is never shortened; the
+ *  tails name what it is about (the words people search for), longest first; the title takes the first that fits, else the
+ *  shortest (titleWithTail). */
+export function titleParts(it, kind) {
   const t = stemWords(itemTitle(it));
-  const stmt = kind === "entry" ? valueStmt(it) : null;
-  if (stmt) {
+  const words = atlasWords(it.atlas);
+  const stable = STABLE_ATLASES.has(it.atlas);
+  if (kind === "entry" && valueStmt(it)) {
     // the item's title after the statement, without the group it names again ("the motivic stable group π₁,₀(𝟙) over ℝ"),
     // and the localization in the statement only where the title does not say it ("2-completed", "at the prime 2")
     const full = groupPlain(it.group_tex);
@@ -83,36 +83,23 @@ function seoTitle(it, kind, room = 70) {
       "",
     );
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
-    return shortTitle(
-      !rest
-        ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group`
-        : /^(over|in|for|at) |^,/.test(rest)
-          ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}`
-          : `${stmt}: ${rest}`,
-      room,
-    );
+    if (!rest) return [stmt, [`: a ${words} homotopy group`, ...(stable ? [`: ${words} stem`] : [])]];
+    if (rest.startsWith(",")) return [stmt + rest, []];
+    return [`${stmt}${/^(over|in|for|at) /.test(rest) ? "" : ":"} ${rest}`, []];
   }
-  // what it is after the statement, shorter where the whole would pass 70 characters (SEO audit 2026-12-07, second pass:
-  // 171 titles were longer, up to 133): a table is "table", a result of a stable atlas is about its "stems"; the title
-  // itself is cut where a clause ends so that the searched words stay (SEO report 2026-12-09: 190 were over 70)
-  const fits = (x) => descText(x).length <= room;
+  // a title that already names what it is needs no tail; a table is a "table", a result of a stable atlas is about its
+  // "stems"
   if (kind === "table") {
-    if (KEYWORD.test(t)) return fitKeeping(t, room);
-    const full = `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
-    return fits(full) ? full : withTail(t, ": table", room);
+    if (KEYWORD.test(t)) return [t, []];
+    return [t, [`: table of ${words} homotopy groups`, ": table"]];
   }
-  if (/homotopy group/i.test(t)) return fitKeeping(t, room);
-  const full = `${t}: ${atlasWords(it.atlas)} homotopy groups`;
-  if (fits(full)) return full;
-  return STABLE_ATLASES.has(it.atlas)
-    ? withTail(t, `: ${atlasWords(it.atlas)} stems`, room)
-    : withTail(t, `: ${atlasWords(it.atlas)} homotopy groups`, room);
+  if (/homotopy group/i.test(t)) return [t, []];
+  return [t, [`: ${words} homotopy groups`, ...(stable ? [`: ${words} stems`] : [])]];
 }
-/** A title that already names what it is: cut to the room unless the cut loses the searched words. */
-const fitKeeping = (t, room) => {
-  const c = shortTitle(descText(t), room);
-  return KEYWORD.test(c) ? c : t;
-};
+function seoTitle(it, kind, room = 70) {
+  const [statement, tails] = titleParts(it, kind);
+  return titleWithTail(descText(statement), tails.map(descText), room);
+}
 /** The atlases of stable groups, whose groups are called stems. */
 const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).map((a) => a.id));
 /** An item page's heading: its title's statement, without the site's name (SEO audit 2026-12-07, second pass: the
@@ -169,7 +156,7 @@ const STATUS_WORD = {
   open_unknown: "Open",
 };
 /** The kind of an item in words, and what it gives, without its title: the start of its page's description. */
-const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", table: "table", rule: "rule" };
+export const KIND_WORDS_OF = { entry: "entry", family: "parameterized result", table: "table", rule: "rule" };
 const itemLead = (it, k) =>
   k === "entry"
     ? valueStmt(it, overBase(it)) || lcFirst(stemWords(metaText(it.title)))
@@ -241,7 +228,7 @@ export const supersededBanner = (it) => {
     "The newer entry replaces this one in the grids; this page keeps what was recorded before.</p>"
   );
 };
-const ITEM_KINDS = [
+export const ITEM_KINDS = [
   ["entry", B.entries],
   ["family", B.families],
   ["table", B.tables],
@@ -257,7 +244,7 @@ const DISTINCT_DESC = new Set();
     }
   for (const ids of byDesc.values()) if (ids.length > 1) ids.forEach((id) => DISTINCT_DESC.add(id));
 }
-// Items whose cut title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at
+// Items whose title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at
 // most the whole title).
 const TITLE_ROOMS = [70, 85, 100, 999];
 const TITLE_ROOM = {};
@@ -285,6 +272,7 @@ const TITLE_ROOM = {};
 export function itemMeta(it, k) {
   const kind = KIND_WORDS_OF[k];
   const newer = entries[SUPERSEDED_BY[it.id]];
+  // "Superseded: " takes its room from the tail, never from the statement
   const title =
     (newer ? "Superseded: " : "") + seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0));
   const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));

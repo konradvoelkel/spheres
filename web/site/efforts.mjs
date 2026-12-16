@@ -1,7 +1,6 @@
 // Efforts (SPEC §13.17): formalizations elsewhere and computational tools; the open targets.
 import { esc, inline } from "../lib/md.mjs";
 import { leanAnchor, proofLabel } from "../lib/lean.mjs";
-import { shortTitle } from "../lib/groups.mjs";
 import { ORIGIN } from "./config.mjs";
 import { B, EFFORTS, LEAN_BY, LEAN_PAGE, NOTES_BY_ID } from "./bundle.mjs";
 import { metaText, plural } from "./text.mjs";
@@ -261,5 +260,5 @@ export function leanTitle(name) {
     `Lean 4 statements: table ${bare}`,
     `Lean 4: table ${bare}`,
   ];
-  return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
+  return tries.find((x) => x.length <= 70) || tries.at(-1);
 }

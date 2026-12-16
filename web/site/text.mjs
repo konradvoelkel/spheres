@@ -107,6 +107,13 @@ const UNI = [
   [/\^2/g, "²"],
   [/\^3/g, "³"],
   [/C_2/g, "C₂"],
+  // an accent changes the object (σ̄ is not σ, F̄ is not F, π̂ is the completed group): a combining mark on the letter, once
+  // every letter above is in Unicode (SEO audit 2026-12-16)
+  ...[
+    ["bar|overline", "\u0304"],
+    ["hat|widehat", "\u0302"],
+    ["tilde|widetilde", "\u0303"],
+  ].map(([c, u]) => [new RegExp(`\\\\(?:${c})(?![a-zA-Z])\\s*(?:\\{\\s*(\\p{L})\\s*\\}|(\\p{L}))`, "gu"), `$1$2${u}`]),
   [/\\pmod\s*\{?(\w+)\}?/g, " (mod $1)"],
   [/\\bmod\s*/g, " mod "],
   [/\\equiv\s*/g, "≡ "],
@@ -125,9 +132,14 @@ export function plainLabel(md) {
     .replace(/\$/g, "")
     .replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
-  s = s.replace(/([_^])(?:\{([^{}]*)\}|([^\s{}\\]))/g, (m, op, grp, one) =>
-    [...(grp ?? one)].map((ch) => (op === "_" ? SUB : SUP)[ch] ?? ch).join(""),
-  );
+  // a script of several characters of which one has no Unicode form keeps its _ or ^, in parentheses, as in descText:
+  // π^(C₂)₁₅,₁₂, not "πC₂₁₅,₁₂" (2026-12-16)
+  s = s.replace(/([_^])(?:\{([^{}]*)\}|([^\s{}\\]))/g, (m, op, grp, one) => {
+    const script = op === "_" ? SUB : SUP;
+    const chars = [...(grp ?? one)];
+    if (chars.length > 1 && !chars.every((ch) => script[ch] || /[\s,∧]/.test(ch))) return `${op}(${chars.join("")})`;
+    return chars.map((ch) => script[ch] ?? ch).join("");
+  });
   return s
     .replace(/\\[a-zA-Z]+/g, "")
     .replace(/[{}]/g, "")

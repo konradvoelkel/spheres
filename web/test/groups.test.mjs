@@ -14,7 +14,7 @@ import {
   combinedBound,
   absorbed,
   asciiTex,
-  shortTitle,
+  titleWithTail,
 } from "../lib/groups.mjs";
 
 const two = { kind: "completion", at: 2 };
@@ -242,12 +242,12 @@ test("asciiTex: the TeX of a group as typed into a search box", () => {
   assert.ok(!asciiTex("\\pi_{1,-1}(\\mathbb{1})\\,\\otimes\\mathbb{Z}").includes("\\"));
 });
 
-test("shortTitle: whole if it fits, else cut at a clause end outside brackets, else at a word with an ellipsis", () => {
-  assert.equal(shortTitle("The first stem", 70), "The first stem");
-  const long = "The second Milnor–Witt stem vanishes in weight above 4, odd characteristic, characteristic inverted";
-  assert.equal(shortTitle(long, 70), "The second Milnor–Witt stem vanishes in weight above 4");
-  // no clause end in reach: the whole title, never an ellipsis
-  const whole = "Weight zero of an algebraically closed field of characteristic p positive and more";
-  assert.equal(shortTitle(whole, 50), whole);
-  assert.ok(!shortTitle("π₁,₀(𝟙) = Kᴹ₂/3, characteristic inverted over a field", 40).includes("…"));
+test("titleWithTail: the statement stays whole, the tail is what gives way", () => {
+  const t = "Rationally, the stable stems vanish in nonzero degree (Serre)";
+  const tails = [": classical stable homotopy groups", ": stems"];
+  assert.equal(titleWithTail("The first stem", tails, 70), "The first stem: classical stable homotopy groups");
+  assert.equal(titleWithTail(t, tails, 70), `${t}: stems`);
+  assert.equal(titleWithTail(t, tails, 20), `${t}: stems`);
+  assert.equal(titleWithTail(t, [": a stable homotopy group", ""], 70), t);
+  assert.equal(titleWithTail(t, [], 999), t);
 });
