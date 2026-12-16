@@ -20,10 +20,6 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         ignore=shutil.ignore_patterns(".lake", "AtlasAudit.lean"),
     )
     monkeypatch.setattr(S, "ROOT", tmp_path)
-    monkeypatch.setattr(S, "LEAN", tmp_path / "lean")
-    monkeypatch.setattr(
-        S, "ROOT_FILE", tmp_path / "lean" / "AtlasOfSpheres.lean"
-    )
     return tmp_path
 
 
