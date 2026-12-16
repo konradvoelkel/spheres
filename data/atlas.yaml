@@ -3294,17 +3294,17 @@ references:
   - id: Smith1970
     type: article
     authors: [Larry Smith]
-    title: On realizing complex cobordism modules
+    title: 'On realizing complex bordism modules: Applications to the stable homotopy of spheres'
     year: 1970
     venue: American Journal of Mathematics
     volume: '92'
     pages: 793–856
+    doi: 10.2307/2373397
     note: >-
-      Not read. Recorded as the original source of the nonvanishing of $\beta_t$ for $p\ge5$, as Miller–Ravenel–Wilson
-      attribute it (Theorem 2.12 b), reference [29]; title, volume and pages as in their bibliography (p. 516).
-    not_seen:
-      wanted: Where and in what form it proves $\beta_t\ne0$ for $p\ge5$, which Miller–Ravenel–Wilson (Theorem 2.12 b) attribute to it.
-      searched: '2026-12-06: no digital copy found on the open web.'
+      Read on the JSTOR scan: the introduction (pp. 793–794) and Theorem 5.3 with its remark (p. 833); the proofs were not
+      read. For $p>3$ and every $t\geq1$ it gives an element $[\Psi_t]$ of order $p$ in the stem $2tp^2-2p-2t$. It agrees with
+      Toda's $\beta_t$ up to a unit mod $p$ for $t\leq p-1$ and extends that family to all $t$. Miller–Ravenel–Wilson's
+      bibliography (p. 516) gives the title as "On realizing complex cobordism modules".
   - id: Voevodsky2002
     type: incollection
     authors: [Vladimir Voevodsky]
@@ -3756,15 +3756,19 @@ references:
   - id: Abe1940
     type: article
     authors:
-      - M. Abe
-    title: Über die stetigen Abbildungen der n-Sphäre in einem metrischen Raume
+      - Makoto Abe
+    title: Über die stetigen Abbildungen der n-Sphäre in einen metrischen Raum
     year: 1940
+    venue: Japanese Journal of Mathematics
+    volume: '16'
+    pages: 169–176
+    doi: 10.4099/jjm1924.16.0_169
     note: >-
-      Not read: the record (author, title, year) is taken from the reference list of Barratt's *Track groups I* (1955);
-      the venue was not recorded there.
-    not_seen:
-      wanted: Abe's homotopy groups of maps of spheres, an early source on the homotopy groups of spheres that Barratt cites.
-      searched: '2026-12-07: no copy found by the maintainer; not on arXiv.'
+      Read on the J-STAGE scan (free access). It contains no homotopy group of a sphere beyond $\pi_n(S^n)$, and the
+      atlas cites nothing from it. For a space $Y$ it defines the group $\kappa^n(Y)$, the fundamental group of the component
+      of the constant map in the space of maps $S^{n-1}\to Y$, and shows that it is a split extension of $\pi_1(Y)$ by
+      $\pi_n(Y)$ (§3). Free homotopy classes of maps $S^n\to Y$ are the conjugacy classes of $\kappa^n(Y)$ lying in $\pi_n(Y)$
+      (§7). Examples: real projective spaces and topological groups (§8). Cited by Barratt's *Track groups I* (1955).
   - id: Liulevicius1962Memoir
     type: article
     authors: [A. Liulevicius]
@@ -9825,7 +9829,7 @@ families:
       - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.12 b), b'') (p. 479)', role: confirmation, note: 'β_t ≠ 0 in π_*(S^0) for p ≥ 5, t ≥ 1, attributed to Smith [29]; p does not divide β_t'}
       - {ref: MillerRavenelWilson1977, locator: '(2.11) and the definition of β_t, Lemma 2.10 (p. 478); the paragraph before Theorem 2.12 (pp. 478–479)', note: 'the construction and why the classes survive and are not hit'}
       - {ref: MillerRavenelWilson1977, locator: 'Introduction (p. 469)', note: 'β_t lies in the p-component of the (2(p^2−1)t − 2(p−1) − 2)-stem'}
-      - {ref: Smith1970, locator: 'as cited in Miller–Ravenel–Wilson, Theorem 2.12 b)', role: original, second_hand: true}
+      - {ref: Smith1970, locator: 'Theorem 5.3 and the remark after it (p. 833)', role: original, note: 'a nonzero element of order p in stem 2tp² − 2p − 2t for p > 3 and all t ≥ 1, equal to Toda''s β_t up to a unit mod p for t ≤ p − 1'}
       - {ref: Toda1959, locator: 'Theorem 4.15 (p. 321)', role: original, note: 'for 1 ≤ t ≤ p − 1 (Toda''s r = t, s = t − 1): the p-component of stem 2(tp + t − 1)(p − 1) − 2 is Z/p = {β_t}, every odd p'}
       - {ref: MillerRavenelWilson1977, locator: 'Theorem 2.12 c) (p. 479); Theorem 2.7 (p. 477); Introduction (p. 470)', note: 'γ_t ≠ 0 in π_*(S^0) for p ≥ 7, t ≥ 1 (in the statement only; stems ≥ 573); γ_t ≠ 0 in H^3 BP_* for every odd p'}
     verification:
@@ -9837,10 +9841,11 @@ families:
         $2(p^2-1)t-2(p-1)-2$; it also follows from the internal degree $2(p^2-1)sp^n-2(p-1)j$ of $\beta_{sp^n/j}$ (p. 477,
         $s=t$, $n=0$, $j=1$) and filtration 2. That a nonzero element of the $p$-component gives a subgroup
         $\mathbb{Z}/p$ is the atlas's step. Checked against the atlas: $\pi^s_{38}$ and $\pi^s_{86}$ contain
-        $\mathbb{Z}/5$, $\pi^s_{82}$ contains $\mathbb{Z}/7$. Smith's paper was not read; the open status is the atlas's.
+        $\mathbb{Z}/5$, $\pi^s_{82}$ contains $\mathbb{Z}/7$. The open status is the atlas's.
         Theorem 2.12 c) and the stem of $\gamma_t$ read on pp. 470 and 479; the value 573 ($p=7$, $t=1$) is the atlas's
         arithmetic. On 2026-12-06 Toda 1959, Theorem 4.15, read on the page image of p. 321; Toda's
-        stem $2(rp+s)(p-1)-2(r-s)$ with $r=t$, $s=t-1$ is $2(p^2-1)t-2p$ (the atlas's arithmetic).
+        stem $2(rp+s)(p-1)-2(r-s)$ with $r=t$, $s=t-1$ is $2(p^2-1)t-2p$ (the atlas's arithmetic). On 2026-12-16 Smith
+        1970, Theorem 5.3, read on the page image of p. 833; his stem $2tp^2-2p-2t$ is the same.
     added: '2026-12-05'
   - id: mrw_alpha1_beta_products_nonzero
     atlas: classical_stable
