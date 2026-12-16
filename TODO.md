@@ -91,6 +91,8 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   - `essentiallySmall_homologicalComplex` (`GrothendieckWittSheaf.lean`), `isDistinguishedAt_of_dvd`, `prime_coe`: TauCeti has
     them, in modules that are not built in our copy of its package. The first switch is compiled, one import for about 50 lines.
   - Two names for one theory: `milnorWittTheory n` and `milnorWittResidueTheory.unramifiedTheory n`.
+  - Casts along equal degrees exist several times: `SpherePi.castHom`, `castHom₂`, `SpherePi.cast` and `spherePiCast`; `C2Pi.cast` and
+    `C2Pi.castHom`; `sphereCast` and `sphereCongr`. One multiplicative homomorphism each would do (definitions change).
   - `stablePiSequence` next to the sphere spectrum's `piSequence` (equal by `rfl`).
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that `Sm/k` of finite type gives the same sheaves.
 - [ ] Lean, behind $\mathbf{KQ}$ (`HermitianKSpectrum.lean`): the four steps of its header that identify it with the spectrum of
