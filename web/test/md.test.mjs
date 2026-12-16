@@ -27,6 +27,13 @@ test("links only for safe schemes", () => {
   assert.doesNotMatch(inline("[a](javascript:alert(1))"), /<a /);
 });
 
+test("a formula or code inside a link, bold or emphasis does not break it", () => {
+  const link = inline("the [$C_2$-equivariant stems](/c2-stable/) go");
+  assert.match(link, /^the <a href="\/c2-stable\/"><span class="katex[\s\S]*-equivariant stems<\/a> go$/);
+  assert.match(inline("**all $x*y$ of `a*b`**"), /^<strong>all <span class="katex[\s\S]*<code>a\*b<\/code><\/strong>$/);
+  assert.equal(inline("`[a](/b/)`"), "<code>[a](/b/)</code>");
+});
+
 test("blocks: headings, lists, tables, placeholders", () => {
   const h = blocks("# T\n\n- a\n- b\n\n| x | y |\n|---|---|\n| 1 | 2 |\n\n{{n}} items", "t", { n: 3 });
   assert.match(h, /<h1 id="t">T<\/h1>/);

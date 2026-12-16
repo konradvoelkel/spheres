@@ -11,6 +11,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   (3-stem)".
 - The pages of spheres, stems and atlases give search engines the date of the newest result they show; pages of text give none. They had the
   build's date, which changed with every deploy.
+- A link with a formula in its text is a link again (one on `/news/` showed its Markdown); the build fails if one is left as text.
 
 ## 2026-12-17 — v0.6.0: a consolidation, the first proofs over $C_2$, integral groups to stem 31
 

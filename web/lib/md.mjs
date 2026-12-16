@@ -108,30 +108,28 @@ function inlineText(s) {
   return out;
 }
 
-/** Inline markdown: math and code are cut out first so * and _ inside them stay literal. */
+/** Inline markdown: math and code are cut out first so * and _ inside them stay literal, and put back last, so that a
+ *  link, bold or emphasis may have a formula inside it (the news page showed "[$C_2$-equivariant …](/c2-stable/)"). */
 export function inline(src, where = "") {
   const s = String(src ?? "");
-  let out = "";
+  const cut = [];
   let i = 0;
   let text = "";
-  const flush = () => {
-    out += inlineText(text);
-    text = "";
+  const keep = (html) => {
+    text += `\u0001${cut.push(html) - 1}\u0002`;
   };
   while (i < s.length) {
     if (s.startsWith("$$", i)) {
       const j = s.indexOf("$$", i + 2);
       if (j < 0) throw new Error(`unclosed $$ in ${where}: ${s}`);
-      flush();
-      out += tex(s.slice(i + 2, j), true, where);
+      keep(tex(s.slice(i + 2, j), true, where));
       i = j + 2;
       continue;
     }
     if (s[i] === "$") {
       const j = s.indexOf("$", i + 1);
       if (j < 0) throw new Error(`unclosed $ in ${where}: ${s}`);
-      flush();
-      out += tex(s.slice(i + 1, j), false, where);
+      keep(tex(s.slice(i + 1, j), false, where));
       i = j + 1;
       continue;
     }
@@ -141,15 +139,13 @@ export function inline(src, where = "") {
         text += s[i++];
         continue;
       }
-      flush();
-      out += `<code>${esc(s.slice(i + 1, j))}</code>`;
+      keep(`<code>${esc(s.slice(i + 1, j))}</code>`);
       i = j + 1;
       continue;
     }
     text += s[i++];
   }
-  flush();
-  return out;
+  return inlineText(text).replace(/\u0001(\d+)\u0002/g, (_m, k) => cut[Number(k)]);
 }
 
 export function slug(s) {
