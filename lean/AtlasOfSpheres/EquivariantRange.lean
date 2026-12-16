@@ -248,10 +248,8 @@ theorem ι_eq_zero_of_suspendsToOne
     refine Eq.trans ?_ h'
     refine (ConcreteCategory.congr_hom (Limits.colimit.w (c2StableSequence P Q A B hQ h2)
       (homOfLE (Nat.le_add_right n 1))) (Additive.ofMul x)).symm.trans ?_
-    have e : (c2StableSequence P Q A B hQ h2).map (homOfLE (Nat.le_add_right n 1)) =
-        c2StableStep P Q A B hQ h2 n := Functor.ofSequence_map_homOfLE_succ _ n
     exact congrArg (Limits.colimit.ι (c2StableSequence P Q A B hQ h2) (n + 1)).hom
-      (ConcreteCategory.congr_hom e (Additive.ofMul x))
+      (ConcreteCategory.congr_hom (c2StableSequence_map_succ P Q A B hQ h2 n) (Additive.ofMul x))
 
 end Colimit
 

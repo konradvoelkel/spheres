@@ -80,6 +80,12 @@ noncomputable def c2StableSequence (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 �
     ℕ ⥤ AddCommGrpCat.{0} :=
   Functor.ofSequence (c2StableStep P Q A B hQ h2)
 
+/-- The maps of the stabilizing sequence between consecutive terms are the `ρ`-suspensions. -/
+theorem c2StableSequence_map_succ (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) (n : ℕ) :
+    (c2StableSequence P Q A B hQ h2).map (homOfLE (n.le_add_right 1)) =
+      c2StableStep P Q A B hQ h2 n :=
+  Functor.ofSequence_map_homOfLE_succ _ n
+
 /-- The start of the stabilizing sequence for `π^{C₂}_{s,w}`: `S^V` with `V = N ρ`, `N` making the
 weight `B = w + N` nonnegative and `A - B = s - w + N ≥ 2`. It is the start of the sequence of the
 motivic stable stems (`stablePiStart`, `MotivicStable.lean`), so that the realization maps terms to

@@ -816,9 +816,7 @@ theorem c2StableFixedLeg_step (P Q A B : ℕ) (hQ : Q ≤ P) (h2 : B + 2 ≤ A) 
   have : NeZero (A + 2 * n - (B + n)) := ⟨by omega⟩
   have : NeZero (A + 2 * (n + 1) - (B + (n + 1))) := ⟨by omega⟩
   have : NeZero (A + 2 * n + 2 - (B + n + 1)) := ⟨by omega⟩
-  have e : (c2StableSequence P Q A B hQ h2).map (homOfLE (n.le_add_right 1)) =
-      c2StableStep P Q A B hQ h2 n := Functor.ofSequence_map_homOfLE_succ _ n
-  refine (congrArg (fun f ↦ f ≫ c2StableFixedLeg P Q A B hQ h2 k (n + 1)) e).trans ?_
+  rw [c2StableSequence_map_succ]
   refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x ↦ ?_)
   exact (stabClassical_c2FixedPoints_castHom (by ring) (by ring) (by ring) (by ring) k _).trans
     (stabClassical_c2FixedPoints_c2RhoSuspension (P + 2 * n) (Q + n) (A + 2 * n) (B + n) (by omega)

@@ -164,10 +164,7 @@ lemma stableTerm_step (N m w : ℕ) (s : ℤ) (n : ℕ) (hN : 1 ≤ N + n) (hm :
     stableTerm G x hx N m w s (n + 1)
       ((((stablePiSequence S N m w).map (homOfLE (n.le_add_right 1))).app (op U)).hom a) =
         stableTerm G x hx N m w s n a := by
-  have e : (stablePiSequence S N m w).map (homOfLE (n.le_add_right 1)) =
-    motivicSuspension (sphereStructureMap S (N + n) (N + n)) (m + n) (w + n) :=
-      Functor.ofSequence_map_homOfLE_succ _ n
-  rw [e]
+  rw [stablePiSequence_map_succ]
   have : NeZero (2 * N + 2 * n) := ⟨by omega⟩
   have h := sphereVal_suspension G x hx (N + n) (N + n) (m + n) (w + n) (cubeOrder m w n)
     (sphereOrder N n) a
