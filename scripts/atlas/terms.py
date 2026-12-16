@@ -724,6 +724,8 @@ def _tensor(a: NF, n: int, t: Quot, voc: Vocabulary) -> NF:
 
 
 def _p_part(n: int, p: int) -> int:
+    if n == 0:
+        raise TermError(f"Z_{p}/0 is Z_{p}; write Z_{p}")
     n, out = abs(n), 1
     while n % p == 0:
         n //= p

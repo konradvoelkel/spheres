@@ -106,7 +106,9 @@ def test_latex(atlas: Atlas) -> None:
     )
 
 
-@pytest.mark.parametrize("bad", ["Z/0", "R", "(Z/2", "Z +", "Z/2)^x", "K^MW_"])
+@pytest.mark.parametrize(
+    "bad", ["Z/0", "Z_2/0", "R", "(Z/2", "Z +", "Z/2)^x", "K^MW_"]
+)
 def test_parse_errors(bad: str, atlas: Atlas) -> None:
     with pytest.raises(T.TermError):
         T.normalize(T.parse(bad, atlas.voc), atlas.voc)
