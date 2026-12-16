@@ -5,11 +5,10 @@ M10 (the site), M12 (submissions), M13 (data, as much as possible), M14 (public,
 
 ## Every release (tag `vMAJOR.MINOR.PATCH`)
 
-- [ ] `v0.6.0` (Konrad says when): version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`),
+- [ ] Version in `pyproject.toml` (then `uv lock`), `package.json` (then `npm install --package-lock-only`),
   `lean/lakefile.toml` and `CITATION.cff` (with `date-released`); an entry in `web/content/news.md`, in readers' terms; a line in
   `DEVELOPMENT_PLAN.md` §1; the full check and the Lean build; tag, push, deploy.
-- [ ] With it: `site/deploy-app.sh`. The service on the server runs the code of 2026-12-07 (`1fdc119`); since then the data model has
-  changed (`scripts/atlas/`, `schema/`), so a contribution would be checked there against old rules.
+- [ ] After the push also `site/deploy-app.sh`, when `service/`, `scripts/atlas/`, `scripts/leads/` or the lockfile changed (its dry run shows it).
 
 ## M10 — Ready to show
 

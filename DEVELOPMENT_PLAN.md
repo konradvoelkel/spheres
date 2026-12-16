@@ -50,6 +50,7 @@ order of work.
 | 2026-12-16 | Release `v0.5.0`, still a preview: every Lean statement of the atlas is written on definitions, no placeholder is left; new stable stems and $C_2$-stems; announced on `/news/` | Konrad |
 | 2026-12-16 | All code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions; data stay CC BY 4.0, data contributions CC0 1.0. Replaces MIT (2026-12-04, 2026-12-07); `v0.5.0` and everything published before stays available under MIT | Konrad |
 | 2026-12-16 | Python 3.14 here and in CI; 3.13 stays supported, because the server builds and serves the site with Debian's Python 3.13. Replaces the pin of 2026-12-04 | Konrad |
+| 2026-12-17 | Release `v0.6.0`, still a preview: a consolidation before larger work; the first Lean proofs over $C_2$, the integral unstable groups of stems 23 to 31, the site's new frame; announced on `/news/` | Konrad |
 
 ## 2. Milestones
 
@@ -69,8 +70,8 @@ secret scan, operational notes out, names settled, `CITATION.cff`, third-party n
 2026-12-08, without a rewrite of its history. What is left of the site (drawing only the cells in view, the plain table on a page of its own,
 speed, the phone) is in `TODO.md` M10.
 
-Releases so far: `v0.1.0` (2026-12-06), `v0.2.0` (2026-12-07), `v0.3.0` (2026-12-10), `v0.4.0` (2026-12-11), `v0.5.0` (2026-12-16). Next is `v0.6.0`, a
-consolidation before larger work (new atlases, the next Lean proofs).
+Releases so far: `v0.1.0` (2026-12-06), `v0.2.0` (2026-12-07), `v0.3.0` (2026-12-10), `v0.4.0` (2026-12-11), `v0.5.0` (2026-12-16), `v0.6.0` (2026-12-17; a
+consolidation before larger work: new atlases, the next Lean proofs).
 
 ### M12 — Submissions (the write path, SPEC §14)
 

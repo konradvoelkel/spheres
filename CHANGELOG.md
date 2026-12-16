@@ -3,6 +3,10 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-17 — v0.6.0: a consolidation, the first proofs over $C_2$, integral groups to stem 31
+
+- The release of what stands below down to `v0.5.0`; the entry for readers is on `/news/`.
+
 ## 2026-12-16 — The documents consolidated, before v0.6.0
 
 - The notes that are done are in `research/archive/` (the Lean milestones that replaced the placeholders, the K-theory sheaves, the Stacks

@@ -1,6 +1,6 @@
 [project]
 name = "spheres"
-version = "0.5.0"
+version = "0.6.0"
 description = "Tooling for the Atlas of Spheres: validation, formatting, browser bundle, Lean stub sync"
 # 3.14 here and in CI (.python-version); 3.13 is the server's (Debian 13), where the site is built and served
 requires-python = ">=3.13,<3.15"
