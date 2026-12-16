@@ -268,8 +268,10 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
-- [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for the argument
-  up to $w=30$ (the least elementary cases are $w=14,16,19$); open from $w=31$. Best candidate found for a failure: $w=45$, where the
+- [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
+  `research/k1-local-page.md`.
+- [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for what the
+  second Claude session left out for $8\leq w\leq30$ ($\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the two Ext computations, the generators); open from $w=31$. Best candidate found for a failure: $w=45$, where the
   square of $\{\Delta h_1g\}$ is nonzero in $\pi_{90}(\mathrm{tmf})$; not computed.
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.

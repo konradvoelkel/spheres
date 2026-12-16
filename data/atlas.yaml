@@ -5133,9 +5133,9 @@ map_rules:
     base: {id: C2}
     status: proved
     statement: >-
-      The fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi_w$ is split onto for $0\leq w\leq30$. For $4\leq w\leq30$ this is the
-      atlas's conclusion from the sum formula for $Sq$, the cells of stunted projective spectra and the known stable stems; no source
-      read states it. For $w\geq31$ it is open here (erratum `dugger_isaksen_2017_split_citation`).
+      The fixed point map $\phi\colon\pi^{C_2}_{2w,w}\to\pi_w$ is split onto for $0\leq w\leq30$. For $w\leq3$ this is in
+      Araki–Iriye. For $4\leq w\leq7$ it is elementary: $\pi_4=\pi_5=0$, and at $w=6,7$ the sum formula for $Sq$ suffices. For $8\leq w\leq30$ it is the atlas's
+      derivation, which rests on the known stable stems and their products and on two Ext computations of the atlas. No source read states it for $w\geq4$. For $w\geq31$ it is open here (erratum `dugger_isaksen_2017_split_citation`).
     sketch: >-
       For $w=0$ the ring homomorphism $\theta$ is a section. Let $w\geq1$. Since $\phi$ is onto in the degrees $(2w,w)$ and $(2w+1,w)$, its kernel at $(2w,w)$ is
       $\pi_w(P_{-w})$, with $P_{-w}$ the stunted projective spectrum with bottom cell $i\colon S^{-w}\to P_{-w}$. For $x$ of order $m$, $m\,Sq(x)=-\tfrac{m(m-1)}2\,i x^2$
@@ -5161,8 +5161,9 @@ map_rules:
       date: '2026-12-16'
       note: >-
         The cited pages read on the page images on 2026-12-16, Crabb's (4.6) and Isaksen–Wang–Xu's Lemma 7.137 and Table 24 in the text layer;
-        Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by Claude, and has had no second reader. Two Ext computations
-        in it ($h_1^2h_4^2=0$, $c_1^2\neq0$) are by a program of Claude's, without a locator. The least elementary cases are $w=14,16,19$. Entered on
+        Araki–Iriye's pp. 27, 32, 38 on 2026-12-15. The argument is the atlas's, drafted by Claude. A second Claude session checked the criterion, the cases $w=6,7$, the
+        relations on the bottom cell, and $w=14,19$ given their inputs. Without a second reader are $\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the list of
+        generators up to $w=30$, Crabb's page, and two Ext computations by a program of Claude's ($h_1^2h_4^2=0$, $c_1^2\neq0$). Entered on
         Konrad's word (2026-12-16).
     added: '2026-12-16'
   - id: afw_real_mw_line
@@ -22134,13 +22135,13 @@ errata:
           w: 3
     resolution:
       state: open
-      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. For $s>2w$ the map splits (Araki–Iriye, Crabb). At $s=2w$ it splits for $w\\leq30$, by the atlas's argument. The question is open for $w\\geq31$: the squaring map $Sq$ is a section there, but not additive, and $2\\,Sq(x)=-\\delta_1\\tilde\\xi^{-1}(x^2)$ for $x$ of order 2 (Araki–Iriye, Corollary 4.7) need not vanish. The atlas has neither a proof nor a counterexample."
+      text: "What Bredon states is settled by reading him: onto for $s\\geq2w$, split for $w\\leq0$. For $s>2w$ the map splits (Araki–Iriye, Crabb). At $s=2w$ it splits for $w\\leq7$ by Araki–Iriye's groups and an elementary argument, and for $8\\leq w\\leq30$ by a derivation of the atlas that rests on the known stable stems. The question is open for $w\\geq31$: the squaring map $Sq$ is a section there, but not additive, and $2\\,Sq(x)=-\\delta_1\\tilde\\xi^{-1}(x^2)$ for $x$ of order 2 (Araki–Iriye, Corollary 4.7) need not vanish. The atlas has neither a proof nor a counterexample."
     atlas_choice: The map rule `fixed_points_split` has the region $s>2w$. The line $s=2w$ has two rules, `fixed_points_onto_2w` for every $w$ and `fixed_points_split_2w` for $0\leq w\leq30$, the second marked as the atlas's conclusion.
     verification:
       level: citation_checked
       by: claude-fable-5-2
       date: '2026-12-16'
-      note: Dugger–Isaksen arXiv 1603.09305v1, p. 2, and Bredon 1968, pp. 284 and 291, read on page images on 2026-12-06; Araki–Iriye's Propositions 4.2 and 4.8 on 2026-12-05 and pp. 27, 32, 38 on page images on 2026-12-15. That $\phi\circ Sq=\mathrm{id}$ and the orders printed give the splitting at $w=2,3$ is the atlas's step. Crabb's p. 33 and Araki–Iriye's p. 18 read on the page images on 2026-12-16; the splitting for $4\leq w\leq30$ is the atlas's argument, drafted by Claude, without a second reader.
+      note: Dugger–Isaksen arXiv 1603.09305v1, p. 2, and Bredon 1968, pp. 284 and 291, read on page images on 2026-12-06; Araki–Iriye's Propositions 4.2 and 4.8 on 2026-12-05 and pp. 27, 32, 38 on page images on 2026-12-15. That $\phi\circ Sq=\mathrm{id}$ and the orders printed give the splitting at $w=2,3$ is the atlas's step. Crabb's p. 33 and Araki–Iriye's p. 18 read on the page images on 2026-12-16; the splitting for $4\leq w\leq30$ is the atlas's argument, drafted by Claude; a second Claude session checked it in part (see `fixed_points_split_2w`).
     added: '2026-12-06'
   - id: mahowald_tangora_1967_table_1_1_2
     kind: error

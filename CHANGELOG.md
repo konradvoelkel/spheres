@@ -5,7 +5,8 @@
 - The map rule `fixed_points_split` claimed a splitting for $s\geq2w$ on Dugger–Isaksen's sentence. It now has the proved region
   $s>2w$; Crabb (1980) states the same strict range.
 - On $s=2w$ there are two new rules: `fixed_points_onto_2w` (onto, every $w$) and `fixed_points_split_2w` (split for
-  $0\leq w\leq30$), the second the atlas's own conclusion, stated by no source read and without a second reader.
+  $0\leq w\leq30$), the second elementary for $w\leq7$ and the atlas's own derivation for $8\leq w\leq30$, stated by no source read and only partly
+  checked by a second reader.
 - The Dissent entry `dugger_isaksen_2017_split_citation` is narrowed to $w\geq31$.
 
 ## 2026-12-16 — The stem $\pi_{15,8}$ determined, $C_2$-equivariant and over $\mathbb{R}$

@@ -4526,4 +4526,6 @@ page (SHA-256 `41eb89ff98596a9f`).
 | Behrens–Mahowald–Quigley v4 | Figure 1.1 (p. 3), image | $\pi_7=\pi_{31}=0$, $\pi_{16}=\mathbb{Z}$, $\kappa^2\neq0$, $q\neq0$ in tmf | the same |
 
 The atlas's own steps: the criterion ($x$ of order $m$ lifts with its order iff $\frac{m(m-1)}2ix^2\in m\,\pi_w(P_{-w})$), the relations on the bottom
-cell of $P_{-w}$, and the case list up to $w=30$. $h_1^2h_4^2=0$ and $c_1^2\neq0$ in Ext come from a program of Claude's. No second reader.
+cell of $P_{-w}$, and the case list up to $w=30$. $h_1^2h_4^2=0$ and $c_1^2\neq0$ in Ext come from a program of Claude's. A second Claude session
+checked the criterion, $w=6,7$, the binomial conditions behind the cell relations (by computer, $w\leq200$), and $w=14,19$ given their inputs; not the Ext computations,
+$\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the generators up to $w=30$, or Crabb's page.
