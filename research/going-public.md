@@ -253,7 +253,7 @@ Missing, now added to `TODO.md`:
 3. ~~The `git filter-repo` rewrite~~: dropped (Konrad, 2026-12-08; §2.2, §2.3).
 4. ~~A new repository for the rewritten history, with a new deploy key~~: dropped with step 3.
 5. ~~Re-point the checkouts, remap the cited commit ids~~: dropped with step 3.
-6. `[K]` New `/mod` password (M12).
+6. `[K]` New `/mod` password (M12). Done 2026-12-16.
 7. `[K]` Make the repository public. Done 2026-12-08.
 
 **C. Right after**

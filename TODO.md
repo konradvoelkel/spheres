@@ -11,10 +11,6 @@ sections below follow it.
 - [ ] Konrad: `web/assets/logo-1024.png` as the repository's avatar and social preview (GitHub settings).
 - [ ] Preview images after an accepted contribution: the server rebuilds without a browser, so a changed low-index
   cell keeps the old card until `node web/og.mjs` runs here (`check.sh` then fails until it does).
-- [ ] Server (role `spheres`, server repo): `/assets/data/*` may be cached for good (`Cache-Control: public,
-  max-age=31536000, immutable`): the names carry a hash of the content. Today they are revalidated like every page
-  (`no-cache` on every response, SEO audit 2026-12-07). Prepared in the server repo (39dbd93), waiting for its push and
-  the playbook run on Konrad's word.
 - [ ] End-to-end smoke on the `SPHERES_WRITE=0` tree as deployed (CI and `check.sh` test only the tree with the
   write path).
 - [ ] At each release tag: an entry in "What's new" (`web/content/news.md`, readers' terms) and `version` and
@@ -48,7 +44,7 @@ sections below follow it.
   descriptions over 160; motivic and C₂ sphere pages overlap (the cell chooser inside `<main>`); locators in the
   classical sphere rows from stem 6 up; thin technique pages; Datasets with version, dates and keywords, a DataCatalog
   on `/data/`, DataDownload with name and size; "Also written" on the motivic and C₂ sphere pages.
-- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the hashed data and font files, an
+- [ ] Server repo (role `spheres`), not here: `immutable` with a year's max-age for the font files (the data files have it), an
   ETag on `/atlas.json` and `/data/cells.json`, `//about/` redirect, HSTS `includeSubDomains`, `security.txt`.
 - [ ] Search Console, about 2026-12-16: of 16 URLs inspected on 2026-12-09, 9 were indexed, 2 discovered and 5 unknown
   (`/refs/`, an item page, an `/f/` page, a table `/lean/` page); the first queries.
@@ -83,7 +79,6 @@ sections below follow it.
   holds the deploy key (a malicious package in the locked set could push to the repo during a build); needs a
   change in `service/publish.py` and the role. Once the repository takes pull requests, before the first outside
   code pull request is merged: a merge runs its scripts and lockfiles in that unit (`research/going-public.md` §1).
-- [ ] Before going public (M14): a new `/mod` password (the current one is for staging).
 - [ ] CAPTCHA or similar for submissions once spam appears (Konrad: "at some point, not now").
 - [ ] Comments on statements beyond the doubt resolution (admin-only for now, SPEC §14.3).
 
