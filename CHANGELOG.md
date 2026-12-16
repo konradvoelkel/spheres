@@ -7,6 +7,13 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
 
 - The release of what stands below down to `v0.5.0`; the entry for readers is on `/news/`.
 
+## 2026-12-16 — Page titles keep their hypotheses
+
+- The titles search engines show were cut at the end of a clause to stay near 70 characters and could say something false
+  ("Rationally, the stable stems vanish", without "in nonzero degree"; 2-primary groups without "at the prime 2"). A title now
+  carries its item's whole statement, 75 titles changed, and the build fails if one does not.
+- Accents ($\bar\sigma$, $\hat\pi$) and exponents without a Unicode form ($\pi^{C_2}$) are no longer lost in plain-text titles and labels.
+
 ## 2026-12-16 — The code taken apart and put in order: Python, JavaScript, Lean
 
 - Nothing a reader sees changed: every page and data file is byte-identical, and the statements in Lean are the same (names, types and
