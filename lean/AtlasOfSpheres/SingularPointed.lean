@@ -24,7 +24,7 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-open KanAux
+open SSet.KanComplex
 
 namespace PtSSet
 

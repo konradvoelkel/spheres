@@ -32,7 +32,7 @@ path fibration of `Z(V)` along `Z(𝔾ₘ × V) ⟶ Z(V) ≅ Map_*(∂Δ[1], Z(V
 and the restriction has the section that the projection `𝔾ₘ × V ⟶ V` gives; the long exact
 sequences of the two fibrations then give that a class dying under the restriction comes from
 `F(V)` and that `π_{m+1}(F(V)) ⟶ π_{m+1}(Z(𝔾ₘ × V))` is injective
-(`KanAux.exists_π_map_eq_of_isPullback`, `KanAux.π_map_injective_of_isPullback`,
+(`SSet.KanComplex.exists_π_map_eq_of_isPullback`, `SSet.KanComplex.π_map_injective_of_isPullback`,
 `KanFibration.lean`).
 -/
 
@@ -79,7 +79,7 @@ def piGrpMap {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] (φ : Z ⟶ W) (
   app V := GrpCat.ofHom (π.mapHom (φ.app V).right (PointedSSet.app_point (φ.app V) _))
   naturality V V' g := by
     ext a
-    exact KanAux.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (φ.naturality g)) _ _ _ _ a
+    exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (φ.naturality g)) _ _ _ _ a
 
 /-- `π_{n+1}(Map_*(S¹, W(V))) ⟶ π_{n+2}(W(V))`, natural in `V`. -/
 def loopsPiMap (W : MotSpaceFtOn S) [W.IsFibrant] (n : ℕ) :
@@ -116,13 +116,13 @@ lemma map_gmUnit_map_gmHomotopyFiberπ (Z : MotSpaceFtOn S) [Z.IsFibrant] (m : �
     (PointedSSet.app_point (Z.map ((SmFtSite.gmUnit S).app V.unop).op) _) a
   have h1 := (congrArg (π.map (toEnds.app (Z.obj V)).right
       (PointedSSet.app_point (toEnds.app (Z.obj V)) _)) h0).trans
-    ((KanAux.π_map_map_eq _ _ ((gmHomotopyFiberPath Z).app V).right
+    ((SSet.KanComplex.π_map_map_eq _ _ ((gmHomotopyFiberPath Z).app V).right
       (pathMap (Z.obj V)).right (gmHomotopyFiber_condition Z V) _ _
       (PointedSSet.app_point ((gmHomotopyFiberPath Z).app V) _)
       (pathMap_app_point (Z.obj V)) a).trans
       ((congrArg (π.map (pathMap (Z.obj V)).right (pathMap_app_point (Z.obj V)))
         (Subsingleton.elim _ 1)).trans (π.map_one _ _)))
-  exact (KanAux.π_map_retract (toEnds.app (Z.obj V)).right (evZeroAt (Z.obj V)).right
+  exact (SSet.KanComplex.π_map_retract (toEnds.app (Z.obj V)).right (evZeroAt (Z.obj V)).right
     (congrArg (fun t ↦ (t.app (Z.obj V)).right) toEnds_evZero)
     (PointedSSet.app_point (toEnds.app (Z.obj V)) _)
     (PointedSSet.app_point (evZeroAt (Z.obj V)) _) _).symm.trans
@@ -139,7 +139,7 @@ def gmFiberPiMap (Z : MotSpaceFtOn S) [Z.IsFibrant] (m : ℕ) :
       fun a ↦ MonoidHom.mem_ker.2 (map_gmUnit_map_gmHomotopyFiberπ Z m V a))
   naturality V V' g := by
     ext a
-    exact Subtype.ext (KanAux.π_map_map_eq _ _ _ _
+    exact Subtype.ext (SSet.KanComplex.π_map_map_eq _ _ _ _
       (congrArg (fun t ↦ t.right) ((gmHomotopyFiberπ Z).naturality g)) _ _ _ _ a)
 
 /-- `π_{n+1}(Ω^{2,1} Z) ⟶ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)`, natural in the scheme. -/
@@ -149,7 +149,7 @@ def loopsP1PiMap (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) :
 
 section FiberIso
 
-open KanAux HomotopicalAlgebra SSet.modelCategoryQuillen
+open SSet.KanComplex HomotopicalAlgebra SSet.modelCategoryQuillen
 
 variable (Z : MotSpaceFtOn S) (V : (SmFtSite S)ᵒᵖ)
 

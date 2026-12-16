@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Sites.OverForget
 import AtlasOfSpheres.SmoothNisnevich
 import Mathlib.AlgebraicGeometry.Sites.Proetale
 
@@ -9,8 +10,8 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 * **The forgetful functor `Sm/S ⥤ Sch/S` is continuous** for the Nisnevich topologies (an instance):
   a Nisnevich sheaf on all `S`-schemes restricts to a Nisnevich sheaf on the smooth ones. `Sm/S` does
-  not have all pullbacks, but those along the members of a covering, which are étale
-  (`exists_isPullback_of_smooth`), are enough.
+  not have all pullbacks, but those along the members of a covering are enough
+  (`MorphismProperty.isContinuous_comap_forget_of_le`).
 * `GmOn S`: the sheaf of units `𝔾ₘ` on `Sm/S`, for every scheme `S`: TauCeti's fpqc sheaf
   `Scheme.Gm S`, restricted. Its sections over `U` are `Γ(U, 𝒪_U)ˣ` by definition (`GmOn_obj`).
 * `GmSheaf k`: the case `S = Spec k`, the atlas's `𝔾ₘ`; `GmSheaf.sectionsEquiv`: its sections over
@@ -32,82 +33,13 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-/-- A cospan in `Sm/S` with one smooth leg has a pullback, which is the fibre product of schemes. -/
-theorem exists_isPullback_of_smooth {A B X : SmSite S} (f : A ⟶ X) (g : B ⟶ X) [Smooth f.left] :
-    ∃ (P : SmSite S) (p : P ⟶ A) (q : P ⟶ B), IsPullback p q f g ∧
-      IsPullback p.left q.left f.left g.left := by
-  have hB : Smooth B.hom := B.prop
-  let P : SmSite S := MorphismProperty.Over.mk ⊤ (pullback.snd f.left g.left ≫ B.hom)
-    (inferInstanceAs (Smooth (pullback.snd f.left g.left ≫ B.hom)))
-  have w : pullback.fst f.left g.left ≫ A.hom = pullback.snd f.left g.left ≫ B.hom := by
-    rw [← MorphismProperty.Over.w f, ← MorphismProperty.Over.w g, pullback.condition_assoc]
-  let fst : P ⟶ A := MorphismProperty.Over.homMk (pullback.fst f.left g.left) w
-  let snd : P ⟶ B := MorphismProperty.Over.homMk (pullback.snd f.left g.left)
-  exact ⟨P, fst, snd, IsPullback.of_map (MorphismProperty.Over.forget @Smooth ⊤ S ⋙ CategoryTheory.Over.forget S)
-      (by ext; exact pullback.condition) (IsPullback.of_hasPullback f.left g.left),
-      IsPullback.of_hasPullback f.left g.left⟩
-
-/-- A pullback square in `Sm/S` along a smooth morphism is a pullback square of schemes. -/
-theorem isPullback_left {P A B X : SmSite S} {p : P ⟶ A} {q : P ⟶ B} {f : A ⟶ X} {g : B ⟶ X}
-    [Smooth f.left] (h : IsPullback p q f g) : IsPullback p.left q.left f.left g.left := by
-  obtain ⟨Q, p', q', h', h''⟩ := exists_isPullback_of_smooth f g
-  let F := MorphismProperty.Over.forget @Smooth ⊤ S ⋙ CategoryTheory.Over.forget S
-  exact IsPullback.of_iso h'' (F.mapIso (h'.isoIsPullback _ _ h)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    ((Category.comp_id _).trans (congrArg F.map (h'.isoIsPullback_hom_fst _ _ h)).symm)
-    ((Category.comp_id _).trans (congrArg F.map (h'.isoIsPullback_hom_snd _ _ h)).symm)
-    ((Category.comp_id _).trans (Category.id_comp _).symm) ((Category.comp_id _).trans (Category.id_comp _).symm)
-
-/-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts to one. -/
+/-- **The inclusion `Sm/S ⥤ Sch/S` is continuous**: a Nisnevich sheaf on all `S`-schemes restricts to
+one on the smooth `S`-schemes. -/
 instance : (MorphismProperty.Over.forget @Smooth ⊤ S).IsContinuous (smNisnevichTopology S)
-    (nisnevichTopology.over S) where
-  op_comp_isSheaf_of_types G := by
-    let L := MorphismProperty.Over.forget @Smooth ⊤ S
-    let K := nisnevichPrecoverage.{u}.comap (L ⋙ CategoryTheory.Over.forget S)
-    have e : smNisnevichTopology S = K.toGrothendieck :=
-      (toGrothendieck_comap_forget_eq_restrictedTopology _ nisnevichPrecoverage_le_smooth).symm
-    have hsm : ∀ {X : SmSite S} {R : Presieve X}, R ∈ K X → ∀ {Y} (f : Y ⟶ X), R f →
-        Smooth f.left := fun {X R} hR Y f hf ↦
-      nisnevichPrecoverage_le_smooth _ hR (Presieve.map_map hf)
-    have h1 : K.HasPullbacks := ⟨fun {X Y R} f hR ↦ ⟨fun {Z} g hg ↦
-      have := hsm hR g hg
-      hasPullback_of_smooth g f⟩⟩
-    have h2 : K.IsStableUnderBaseChange := ⟨fun {ι X U} f hR Y g P p₁ p₂ h ↦ by
-      have hR' : Presieve.map _ _ ∈ nisnevichPrecoverage _ := hR
-      rw [Presieve.map_ofArrows] at hR'
-      change Presieve.map _ _ ∈ nisnevichPrecoverage _
-      rw [Presieve.map_ofArrows]
-      refine Precoverage.mem_coverings_of_isPullback _ hR' g.left _ (fun i ↦ (p₂ i).left) fun i ↦ ?_
-      have := hsm hR (f i) ⟨i⟩
-      exact (isPullback_left (h i).flip).flip⟩
-    rw [e, Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
-    intro X R hR
-    obtain ⟨ι, U, f, rfl⟩ := R.exists_eq_ofArrows
-    have hG : (Presieve.ofArrows _ fun i ↦ L.map (f i)).IsSheafFor G.obj := by
-      refine ((isSheaf_iff_isSheaf_of_type _ _).1 G.property).isSheafFor _ ?_
-      rw [nisnevichTopology, over_toGrothendieck_eq_toGrothendieck_comap_forget]
-      refine Precoverage.generate_mem_toGrothendieck
-        (R := Presieve.ofArrows (fun i ↦ L.obj (U i)) fun i ↦ L.map (f i)) ?_
-      have hR' : Presieve.map _ _ ∈ nisnevichPrecoverage _ := hR
-      change Presieve.map _ _ ∈ nisnevichPrecoverage _
-      rw [Presieve.map_ofArrows] at hR' ⊢
-      exact hR'
-    rw [Presieve.isSheafFor_arrows_iff] at hG ⊢
-    intro x hx
-    refine hG x fun i j Z gi gj w ↦ ?_
-    have := hsm hR (f i) ⟨i⟩
-    obtain ⟨Q, p, q, h, h'⟩ := exists_isPullback_of_smooth (f i) (f j)
-    let l : Z ⟶ L.obj Q := CategoryTheory.Over.homMk
-      (h'.lift gi.left gj.left (congrArg CommaMorphism.left w)) (by
-        have := MorphismProperty.Over.w p
-        change _ ≫ Q.hom = _
-        rw [← this]
-        exact (Category.assoc _ _ _).symm.trans
-          ((congrArg (· ≫ (U i).hom) (h'.lift_fst _ _ _)).trans (CategoryTheory.Over.w gi)))
-    have e1 : gi = l ≫ L.map p := by ext; exact (h'.lift_fst _ _ _).symm
-    have e2 : gj = l ≫ L.map q := by ext; exact (h'.lift_snd _ _ _).symm
-    have := congrArg (G.obj.map l.op) (hx i j Q p q h.w)
-    rw [e1, e2, op_comp, op_comp, G.obj.map_comp, G.obj.map_comp]
-    exact this
+    (nisnevichTopology.over S) := by
+  have h := isContinuous_comap_forget_of_le (S := S) nisnevichPrecoverage.{u}
+    nisnevichPrecoverage_le_smooth
+  rwa [toGrothendieck_comap_forget_eq_restrictedTopology _ nisnevichPrecoverage_le_smooth] at h
 
 /-- The sheaf of units `𝔾ₘ : U ↦ Γ(U, 𝒪_U)ˣ` on the smooth `S`-schemes: TauCeti's fpqc sheaf `𝔾ₘ` on
 all `S`-schemes, restricted. -/

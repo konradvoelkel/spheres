@@ -1,4 +1,4 @@
-import AtlasOfSpheres.PathHomotopy
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 import TauCeti.AlgebraicTopology.SimplicialSet.WeakHomotopyEquivalence.TrivialFibration
 
 /-!
@@ -28,7 +28,7 @@ noncomputable section
 
 namespace SSet
 
-open AtlasOfSpheres.KanAux
+open SSet.KanComplex
 
 variable {X Y E P : SSet.{u}} [KanComplex X] [KanComplex Y]
 

@@ -232,7 +232,7 @@ lemma loopPi_eq_of_delta {K : PointedSSet.{u}} [SSet.KanComplex K.right] {n : �
       (π.map (toEnds.app K).right (PointedSSet.app_point (toEnds.app K) _) q)) = _ :=
     (δIso K n).symm_apply_apply _
   rw [h']
-  exact KanAux.π_map_retract (toEnds.app K).right (evZeroAt K).right
+  exact SSet.KanComplex.π_map_retract (toEnds.app K).right (evZeroAt K).right
     (congrArg (fun t ↦ (t.app K).right) toEnds_evZero) _ _ q
 
 /-- The facet `0` of the simplex, in the coordinates of the cube. -/

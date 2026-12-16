@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
 import AtlasOfSpheres.MappingObject
 import AtlasOfSpheres.MotivicCotensor
 
@@ -50,18 +51,7 @@ lemma kanComplex_of_isTerminal {X : SSet.{u}} (hX : IsTerminal X) : KanComplex X
 
 namespace SPsh
 
-open KanAux
-
-/-- The constant presheaf is a monoidal functor, strictly. -/
-instance : (const S).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun _ _ ↦ Iso.refl _
-      μIso_hom_natural_left := fun _ _ ↦ rfl
-      μIso_hom_natural_right := fun _ _ ↦ rfl
-      associativity := fun _ _ _ ↦ rfl
-      left_unitality := fun _ ↦ rfl
-      right_unitality := fun _ ↦ rfl }
+open SSet.KanComplex
 
 variable (S) in
 /-- The constant presheaf is left adjoint to the global sections. -/

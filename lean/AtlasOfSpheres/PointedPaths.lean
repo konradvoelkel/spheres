@@ -1,5 +1,5 @@
 import AtlasOfSpheres.PointedCircle
-import AtlasOfSpheres.KanFibration
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Closed
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.Fibration
 import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.PullbackHom
@@ -42,23 +42,6 @@ open SSet.KanComplex SSet.modelCategoryQuillen
 noncomputable section
 
 namespace AtlasOfSpheres
-
-/-- The inclusion of either vertex of the interval is anodyne. -/
-lemma KanAux.anodyneExtensions_δ (j : Fin 2) :
-    SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
-  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
-    ⟨CartesianMonoidalCategory.lift (SSet.stdSimplex.isTerminalObj₀.from _) (𝟙 _),
-      CartesianMonoidalCategory.hom_ext _ _ (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)
-        (by simp), by simp⟩
-  have key : ∀ i : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1], SSet.anodyneExtensions i →
-      i ≫ CartesianMonoidalCategory.snd _ _ = SSet.stdSimplex.δ j →
-      SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) :=
-    fun i hi h ↦ h ▸ MorphismProperty.comp_mem _ _ _ hi (.of_isIso _)
-  fin_cases j
-  · exact key _ (SSet.anodyneExtensions_ι₁ _) (by
-      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
-  · exact key _ (SSet.anodyneExtensions_ι₀ _) (by
-      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
 
 namespace PtSSet
 
@@ -109,7 +92,7 @@ lemma rlp_paths :
     (MorphismProperty.monomorphisms SSet.{u}).rlp
       (SSet.stdSimplex.isTerminalObj₀.from (paths K).right) :=
   MorphismProperty.of_isPullback (PointedSSet.basedMaps_isPullback interval K)
-    (SSet.rlp_monomorphisms_pre_app (KanAux.anodyneExtensions_δ 0) K.right)
+    (SSet.rlp_monomorphisms_pre_app (SSet.KanComplex.anodyneExtensions_δ 0) K.right)
 
 instance : SSet.KanComplex (paths K).right := PointedSSet.kanComplex_ihom _ K
 
@@ -118,7 +101,7 @@ instance : SSet.KanComplex (ends K).right := PointedSSet.kanComplex_ihom _ K
 instance : Fibration (pathMap K).right := PointedSSet.fibration_pre _ K
 
 instance (n : ℕ) (x : (paths K).right _⦋0⦌) : Subsingleton (π (n + 1) (paths K).right x) :=
-  KanAux.subsingleton_π_succ_of_rlp SSet.stdSimplex.isTerminalObj₀ _ (rlp_paths K) n x
+  SSet.KanComplex.subsingleton_π_succ_of_rlp SSet.stdSimplex.isTerminalObj₀ _ (rlp_paths K) n x
 
 /-- The loops of `K`, as the fibre of the path fibration over the base point. -/
 abbrev loopFiber : SSet.{u} := (SSet.fiber (pathMap K).right ((ends K).point (op ⦋0⦌)) : SSet.{u})
@@ -135,7 +118,7 @@ abbrev loopFiberPoint : (loopFiber K) _⦋0⦌ := SSet.fiber.basePoint _ (pathMa
 def δIso (n : ℕ) :
     π (n + 2) (ends K).right ((ends K).point (op ⦋0⦌)) ≃*
       π (n + 1) (loopFiber K) (loopFiberPoint K) :=
-  KanAux.δEquiv (pathMap K).right (pathMap_app_point K) n
+  SSet.KanComplex.δEquiv (pathMap K).right (pathMap_app_point K) n
 
 /-! ### Evaluation at the vertex `0` -/
 
@@ -262,12 +245,12 @@ lemma pathMap_natural :
 
 /-- The map between the fibres of the path fibrations that a based map induces. -/
 def loopFiberMap : loopFiber K ⟶ loopFiber K' :=
-  KanAux.fiberMap _ _ (pathMap_natural f) ((ends K).point (op ⦋0⦌))
+  SSet.KanComplex.fiberMap _ _ (pathMap_natural f) ((ends K).point (op ⦋0⦌))
     (PointedSSet.app_point ((PointedSSet.ihom boundaryInterval).map f) _)
 
 omit [SSet.KanComplex K.right] [SSet.KanComplex K'.right] in
 lemma loopFiberMap_app_point : (loopFiberMap f).app _ (loopFiberPoint K) = loopFiberPoint K' :=
-  KanAux.fiberMap_app_basePoint _ _ _ _ _
+  SSet.KanComplex.fiberMap_app_basePoint _ _ _ _ _
     (PointedSSet.app_point ((PointedSSet.ihom interval).map f) _) _
 
 /-- The inverse of the connecting isomorphism is natural. -/
@@ -280,7 +263,7 @@ lemma δIso_symm_natural (n : ℕ) (y : π (n + 1) (loopFiber K) (loopFiberPoint
   rw [MulEquiv.apply_symm_apply]
   obtain ⟨x, rfl⟩ := (δIso K n).surjective y
   rw [MulEquiv.symm_apply_apply]
-  exact KanAux.δ_natural _ _ (pathMap_natural f) (pathMap_app_point K) (pathMap_app_point K')
+  exact SSet.KanComplex.δ_natural _ _ (pathMap_natural f) (pathMap_app_point K) (pathMap_app_point K')
     (PointedSSet.app_point ((PointedSSet.ihom interval).map f) _) _ (n + 1) x
 
 variable {C : PointedSSet.{u}} (q : interval ⟶ C)
@@ -302,11 +285,11 @@ theorem loopPi_natural (n : ℕ)
       π.map f.right (PointedSSet.app_point f _) (loopPi K q hq n a) := by
   change π.map (evZeroAt K').right _ ((δIso K' n).symm (π.map (loopToFiber K' q hq) _ _)) =
     π.map f.right _ (π.map (evZeroAt K).right _ ((δIso K n).symm (π.map (loopToFiber K q hq) _ a)))
-  rw [KanAux.π_map_map_eq _ (loopToFiber K' q hq) (loopToFiber K q hq) (loopFiberMap f)
+  rw [SSet.KanComplex.π_map_map_eq _ (loopToFiber K' q hq) (loopToFiber K q hq) (loopFiberMap f)
       (loopToFiber_natural f q hq).symm _ _ (loopToFiber_app_point K q hq)
       (loopFiberMap_app_point f) a,
     δIso_symm_natural]
-  exact KanAux.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (evZero.naturality f)) _ _ _ _ _
+  exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (evZero.naturality f)) _ _ _ _ _
 
 end Natural
 

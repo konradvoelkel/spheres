@@ -1,30 +1,38 @@
-import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
+/-
+Copyright (c) 2026 Konrad Völkel. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: Konrad Völkel, Claude (Anthropic)
+-/
+module
+
+public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
+public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopyGroup
 
 /-!
 # The homotopy groups `π_n`, `n ≥ 2`, of a Kan complex are commutative
 
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three.
-
-`KanPiComm.mul_comm`: `π_{n+2}(X, x)` is commutative, for TauCeti's simplicial homotopy groups
+`SSet.KanComplex.π.mul_comm'`: `π_{n+2}(X, x)` is commutative, for TauCeti's simplicial homotopy groups
 (`SSet.KanComplex.π`) of a Kan complex `X`.
 
 The proof is a direct one with horn fillings, without geometric realization. A tuple `F` of `m + 2`
-pointed `m`-simplices is a *cycle* (`KanPiComm.Cyc`) if it is the tuple of faces of an
+pointed `m`-simplices is a *cycle* (`PiComm.Cyc`) if it is the tuple of faces of an
 `(m + 1)`-simplex. For a symmetric matrix `E` of pointed `m`-simplices, indexed by the `m + 3`
 vertices of `Δ[m + 2]`, the rows (without the diagonal) are tuples of this kind, and if all rows
-but one are cycles, so is the last one (`KanPiComm.fill`). The matrices used here are constant
-outside the last five vertices (`KanPiComm.fill₅`), so a row is given by four entries, and
+but one are cycles, so is the last one (`PiComm.fill`). The matrices used here are constant
+outside the last five vertices (`PiComm.fill₅`), so a row is given by four entries, and
 `(1, q, pq, p)` is a cycle exactly when `pq` is the product of `p` and `q`. Four matrices give the
 commutativity.
 -/
+
+@[expose] public section
 
 universe u
 
 open CategoryTheory Simplicial SSet SSet.KanComplex
 
-namespace AtlasOfSpheres
-namespace KanPiComm
+namespace SSet.KanComplex
+
+namespace PiComm
 
 variable {X : SSet.{u}} {x : X _⦋0⦌} {m k : ℕ}
 
@@ -207,7 +215,7 @@ lemma mul_of_cyc {u y w : X.PtSimplex (k + 2) x} (h : Cyc (tup y w u .const)) :
         fin_cases s
         · exact cyc_right y
         · exact absurd rfl hs
-        · exact cyc_iff_mul.2 (by rw [hv, mul_inv_cancel]; rfl)
+        · exact cyc_iff_mul.2 (by rw [hv, mul_inv_cancel, ← π.one_eq_group_one, π.one_def])
         · exact cyc_left y
         · exact h
   rw [← cyc_iff_mul.1 h₁, hv, inv_mul_cancel_right]
@@ -217,7 +225,7 @@ lemma mul_of_cyc' {u y w : X.PtSimplex (k + 2) x} (h : Cyc (tup y w u .const)) :
     π.mk w = π.mk u * π.mk y := by
   obtain ⟨v, hv⟩ := π.mk_surjective (π.mk u)⁻¹
   have hu : Cyc (tup .const u .const v) :=
-    cyc_iff_mul.2 (by rw [hv, inv_mul_cancel]; rfl)
+    cyc_iff_mul.2 (by rw [hv, inv_mul_cancel, ← π.one_eq_group_one, π.one_def])
   have h₁ : Cyc (tup v .const .const v) :=
     fill₅ (a₀₁ := .const) (a₀₂ := u) (a₀₃ := .const) (a₀₄ := v) (a₁₂ := u) (a₁₃ := u)
       (a₁₄ := .const) (a₂₃ := .const) (a₂₄ := .const) (a₃₄ := v) 4 fun s hs ↦ by
@@ -247,12 +255,14 @@ lemma mul_of_cyc' {u y w : X.PtSimplex (k + 2) x} (h : Cyc (tup y w u .const)) :
         · exact cyc_mid v
   rw [← cyc_iff_mul.1 h₃, hv, mul_inv_cancel_left]
 
+end PiComm
+
+open PiComm in
 /-- **`π_{n+2}` of a Kan complex is commutative.** -/
-protected theorem mul_comm (a b : π (k + 2) X x) : a * b = b * a := by
+protected theorem π.mul_comm' {X : SSet.{u}} [KanComplex X] {x : X _⦋0⦌} {k : ℕ} (a b : π (k + 2) X x) : a * b = b * a := by
   induction a with | mk p
   induction b with | mk q
   obtain ⟨r, ⟨h⟩⟩ := PtSimplex.MulStruct.nonempty p q (Fin.last k).castSucc
   exact (mul_of_cyc' (cyc_of_mulStruct h)).symm.trans (mul_of_cyc (cyc_of_mulStruct h))
 
-end KanPiComm
-end AtlasOfSpheres
+end SSet.KanComplex

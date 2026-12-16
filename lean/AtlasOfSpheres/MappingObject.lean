@@ -144,7 +144,7 @@ lemma tensorIso_hom_pre {K K' : SSet.{u}} (k : K ⟶ K') (A : C) :
       (mapObj G W).map (A ◁ F.map k).op ≫ (tensorIso adj W K A).hom := by
   rw [comp_tensorIso_hom, tensorIso, ← tensorHomEquiv_map, Category.id_comp]
 
-open Simplicial AtlasOfSpheres.KanAux in
+open Simplicial SSet.KanComplex in
 /-- The end of `A ⊗ F Δ[0]`. -/
 def unitEnd (F : SSet.{u} ⥤ C) [F.Monoidal] (A : C) : A ⟶ A ⊗ F.obj (Δ[0] : SSet.{u}) :=
   (ρ_ A).inv ≫ A ◁ (Functor.LaxMonoidal.ε F ≫ F.map (SSet.stdSimplex.isTerminalObj₀.from (𝟙_ _)))
@@ -163,7 +163,7 @@ lemma δ_point (L : SSet.{u}) : Functor.OplaxMonoidal.δ F (Δ[0] : SSet.{u}) L 
   simp only [comp_whiskerRight, Category.assoc, Functor.LaxMonoidal.μ_natural_left]
   rw [Functor.LaxMonoidal.left_unitality_inv_assoc, ← F.map_comp, ← F.map_comp, h, F.map_id]
 
-open Simplicial AtlasOfSpheres.KanAux in
+open Simplicial SSet.KanComplex in
 lemma map_unitEnd_toPoints (A : C) :
     (mapObj G W).map (unitEnd F A).op ≫ toPoints ((mapObj G W).obj (op A)) =
       (tensorIso adj W (Δ[0] : SSet.{u}) A).hom := by

@@ -1,4 +1,5 @@
-import AtlasOfSpheres.PathHomotopy
+import AtlasOfSpheres.PointedPaths
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 
 /-!
 # Based maps from the circle are the loops: `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)`
@@ -15,10 +16,10 @@ map `PtSSet.loopPi : π_{n+1}(Map_*(S¹, K)) →* π_{n+2}(K)` is bijective for 
 (`PtSSet.loopPi_circle_bijective`).
 
 The proof stays in simplicial sets: the circle is a pushout of `Δ[1]` along `∂Δ[1] ⟶ Δ[0]`,
-the product with a simplicial set `T` preserves it (`KanAux.isPushout_circle_whiskerRight`), so a
+the product with a simplicial set `T` preserves it (`CircleAux.isPushout_circle_whiskerRight`), so a
 family `T ⟶ Fun(Δ[1], X)` of paths whose ends are one family of points is a family of maps from
-the circle (`KanAux.circleDesc`), and such a family is determined by its restrictions
-(`KanAux.circle_hom_ext`). A family of based paths in the fibre has both ends at the base point
+the circle (`CircleAux.circleDesc`), and such a family is determined by its restrictions
+(`CircleAux.circle_hom_ext`). A family of based paths in the fibre has both ends at the base point
 (`PtSSet.loopFiberι_pre`).
 -/
 
@@ -30,7 +31,7 @@ open SSet.KanComplex HomotopicalAlgebra
 noncomputable section
 
 namespace AtlasOfSpheres
-namespace KanAux
+namespace CircleAux
 
 /-! ### Families of maps from the circle `Δ[1]/∂Δ[1]` -/
 
@@ -96,10 +97,10 @@ lemma π_map_bijective_of_inverse {X Y : SSet.{u}} {n : ℕ} {x : X _⦋0⦌} {y
     exact congrFun (congrArg (fun f ↦ (f.app (op ⦋0⦌) : _ → _)) e) x
   exact ⟨π_map_injective_of_retract s r e hs, fun b ↦ ⟨π.map r hr b, π_map_retract r s e' hr hs b⟩⟩
 
-end KanAux
+end CircleAux
 
 namespace PtSSet
-open KanAux
+open CircleAux
 
 /-- The base point of `Map_*(X, E)` restricts to the base point of `E` at every vertex of `X`. -/
 lemma ihom_hom_ι_pre (X E : PointedSSet.{u}) (f : (Δ[0] : SSet.{u}) ⟶ X.right) :

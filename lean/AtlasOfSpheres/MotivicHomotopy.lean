@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.MotivicFibrant
 import AtlasOfSpheres.PointedPaths
 import Mathlib.Algebra.Category.Grp.Adjunctions
@@ -44,7 +45,7 @@ statements, the first two not formalized:
   `[S^s ∧ 𝔾ₘ ∧ V₊, X]` is the kernel of `π_s(R X(𝔾ₘ × V)) ⟶ π_s(R X(V))`, for `s ≥ 1`. For
   `s = 0` this fails in general (away from the base component the map on `π₁` need not be
   surjective). The sheaves of sets, `π_{b,b}` included, are in `MotivicHomotopySet.lean`.
-* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved, `KanPiComm.lean`). The abelian level is
+* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved, `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`). The abelian level is
   defined as the sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the
   presheaf are commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for
   `n = 0` it is the abelianization.
@@ -203,16 +204,6 @@ def piGrp (Z : MotSpaceFtOn S) [Z.IsFibrant] (n : ℕ) : (SmFtSite S)ᵒᵖ ⥤ 
 end MotSpaceFtOn
 
 /-! ### The homotopy sheaves -/
-
-instance : Coreflective (forget₂ GrpCat.{u} MonCat.{u}) where
-  R := MonCat.units
-  adj := GrpCat.forget₂MonAdj
-
-/-- Groups have colimits: they are coreflective in monoids (the units). -/
-instance : HasColimits GrpCat.{u} := hasColimits_of_coreflective (forget₂ GrpCat.{u} MonCat.{u})
-
-instance : HasColimits AddGrpCat.{u} :=
-  Adjunction.has_colimits_of_equivalence groupAddGroupEquivalence.{u}.inverse
 
 /-- Affine smooth `S`-schemes are quasi-compact and separated: the inclusion into the site of finite type. -/
 def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=

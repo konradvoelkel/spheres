@@ -136,7 +136,7 @@ def mapPresheaf : SPsh S where
     exact congrArg (fun y ↦ F (x.1, y))
       (ConcreteCategory.congr_hom (R.T.map_comp g.unop f.unop) x.2)
 
-open KanAux SSet
+open SSet.KanComplex SSet
 
 /-- There is one equivariant map from the empty space. -/
 lemma isWeaklyContractible_empty :

@@ -1,29 +1,36 @@
-import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopySequence
-import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
+/-
+Copyright (c) 2026 Konrad Völkel. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: Konrad Völkel, Claude (Anthropic)
+-/
+module
+
+public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
+public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.HomotopySequence
+public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
 
 /-!
 # The long exact sequence of a Kan fibration: naturality, and a contractible total space
-
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Three additions to TauCeti's long exact sequence of a Kan fibration
 (`SSet.KanComplex.HomotopySequence`), used for the loop spaces of the motivic suspension maps
 (`PointedPaths.lean`):
 
-* `KanAux.subsingleton_π_succ_of_rlp`: a simplicial set whose map to a terminal object lifts
+* `subsingleton_π_succ_of_rlp`: a simplicial set whose map to a terminal object lifts
   against the monomorphisms has trivial homotopy groups in positive degrees (a boundary glued from
   a pointed simplex and constant simplices is filled).
-* `KanAux.δ_natural`: the connecting map `δ` is natural in the fibration
-  (`KanAux.π_map_map_eq`: the maps on homotopy groups of two equal composites agree;
-  `KanAux.π_map_retract`: a map with a retraction is undone).
-* `KanAux.δEquiv`: `δ : π (n + 2) B b ≃* π (n + 1) F e` when the total space has trivial homotopy
+* `δ_natural`: the connecting map `δ` is natural in the fibration
+  (`π_map_map_eq`: the maps on homotopy groups of two equal composites agree;
+  `π_map_retract`: a map with a retraction is undone).
+* `δEquiv`: `δ : π (n + 2) B b ≃* π (n + 1) F e` when the total space has trivial homotopy
   groups in the degrees `n + 1` and `n + 2`.
-* `KanAux.exists_π_map_eq_of_isPullback`, `KanAux.π_map_injective_of_isPullback`: for the base
+* `exists_π_map_eq_of_isPullback`, `π_map_injective_of_isPullback`: for the base
   change `q : F ⟶ X` of a fibration `p : P ⟶ B` with trivial homotopy groups of `P` along
   `ρ : X ⟶ B`, the classes of `X` that die in `B` come from `F`, and `π_{n+1}(F) ⟶ π_{n+1}(X)` is
   injective when `ρ` is surjective on `π_{n+2}` (the homotopy fibre of `ρ`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -32,9 +39,7 @@ open CategoryTheory Limits Simplicial HomotopicalAlgebra SSet SSet.KanComplex
 
 noncomputable section
 
-namespace AtlasOfSpheres
-
-namespace KanAux
+namespace SSet.KanComplex
 
 /-- The induced maps on homotopy groups of two equal composites agree. -/
 lemma π_map_map_eq {X Y Y' Z : SSet.{u}} {n : ℕ} {x : X _⦋0⦌} {y : Y _⦋0⦌} {y' : Y' _⦋0⦌}
@@ -111,7 +116,13 @@ lemma fiberMap_ι : fiberMap f g w b hg ≫ (fiber p' b').ι = (fiber p b).ι �
 include hf in
 lemma fiberMap_app_basePoint :
     (fiberMap f g w b hg).app _ (fiber.basePoint p he) = fiber.basePoint p' he' :=
-  Subtype.ext hf
+  Subtype.ext <| by
+    have h := ConcreteCategory.congr_hom (NatTrans.congr_app (fiberMap_ι f g w hg) (.op ⦋0⦌))
+      (fiber.basePoint p he)
+    have h₁ : (fiber p b).ι.app (.op ⦋0⦌) (fiber.basePoint p he) = e := fiber.ι_app_basePoint _ _
+    have h₂ : (fiber.basePoint p' he').1 = e' := fiber.ι_app_basePoint _ _
+    rw [h₂, ← hf]
+    exact h.trans (congrArg (f.app (.op ⦋0⦌)) h₁)
 
 variable [Fibration p] [Fibration p'] [KanComplex B] [KanComplex B']
 
@@ -146,13 +157,13 @@ theorem δHom_bijective (n : ℕ) [Subsingleton (π (n + 1) E e)] [Subsingleton 
   constructor
   · rw [injective_iff_map_eq_one]
     intro x hx
-    obtain ⟨y, rfl⟩ := (δ_eq_one_iff x).1 hx
-    rw [Subsingleton.elim y 1, π.map_one]
+    obtain ⟨y, rfl⟩ := (δ_eq_one_iff x).1 ((δHom_apply x).symm.trans (hx.trans π.one_eq_group_one.symm))
+    rw [Subsingleton.elim y 1, π.map_one, π.one_eq_group_one]
   · intro z
     obtain ⟨x, hx⟩ := (map_fiber_ι_eq_one_iff z).1 (by
       have := map_map_fiber_ι (p := p) (he := he) z
       exact Subsingleton.elim _ _)
-    exact ⟨x, hx⟩
+    exact ⟨x, (δHom_apply x).trans hx⟩
 
 /-- The connecting map, as an isomorphism of groups, when the total space has trivial homotopy
 groups. -/
@@ -185,7 +196,8 @@ lemma π_map_fiberMap_injective (n : ℕ) :
     Function.Injective (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) :
       π n (fiber q x₀ : SSet.{u}) (fiber.basePoint q hq) → _) := by
   subst hρ
-  have h : fiberMap t ρ sq.w x₀ rfl = (fiber.isoOfIsPullback sq x₀).hom := rfl
+  have h : fiberMap t ρ sq.w x₀ rfl = (fiber.isoOfIsPullback sq x₀).hom := by
+    rw [← cancel_mono (fiber p (ρ.app _ x₀)).ι, fiberMap_ι, fiber.isoOfIsPullback_hom_ι]
   exact π_map_injective_of_retract _ (fiber.isoOfIsPullback sq x₀).inv
     (h ▸ (fiber.isoOfIsPullback sq x₀).hom_inv_id) _
 
@@ -206,17 +218,19 @@ theorem π_map_injective_of_isPullback (n : ℕ) [Subsingleton (π (n + 1) P p�
     (hsurj : Function.Surjective (π.map ρ hρ : π (n + 2) X x₀ → π (n + 2) B b₀)) :
     Function.Injective (π.map q hq : π (n + 1) F f₀ → π (n + 1) X x₀) := by
   have : KanComplex F := isFibrant_of_fibration q
-  refine (injective_iff_map_eq_one (π.mapHom q hq)).2 fun a ha ↦ ?_
-  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hq) a).1 ha
+  suffices h : Function.Injective (π.mapHom q hq) from
+    fun a b hab ↦ h (by rwa [π.mapHom_apply, π.mapHom_apply])
+  refine (injective_iff_map_eq_one _).2 fun a ha ↦ ?_
+  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hq) a).1 
+    ((π.mapHom_apply q hq a).symm.trans (ha.trans π.one_eq_group_one.symm))
   obtain ⟨b, hb⟩ := (δHom_bijective p hp n).2
     (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) y)
   obtain ⟨x, rfl⟩ := hsurj b
   have hy : δ q hq (n + 1) x = y :=
     π_map_fiberMap_injective sq ht hq hp hρ (n + 1)
-      ((δ_natural t ρ sq.w hq hp ht hρ (n + 1) x).trans hb)
+      ((δ_natural t ρ sq.w hq hp ht hρ (n + 1) x).trans ((δHom_apply _).symm.trans hb))
   rw [← hy]
-  exact map_fiber_ι_δ x
+  exact (map_fiber_ι_δ (p := q) (he := hq) x).trans π.one_eq_group_one
 
 end Pullback
-end KanAux
-end AtlasOfSpheres
+end SSet.KanComplex

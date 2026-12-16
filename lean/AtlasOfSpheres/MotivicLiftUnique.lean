@@ -1,5 +1,5 @@
 import AtlasOfSpheres.MotivicSuspensionMap
-import AtlasOfSpheres.PathHomotopy
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 
 /-!
 # The suspension map does not depend on the chosen extension
@@ -20,7 +20,7 @@ presheaves of homotopy groups.
 * `MotSpaceFtOn.piGrpMap_eq_of_toFibrantReplacement_comp_eq`: two maps `R X ⟶ W` to a fibrant
   pointed space that agree on `X` induce the same map `π_{n+1}(R X) ⟶ π_{n+1}(W)` of presheaves of
   groups: the base point of `R X` comes from `X`, so the path is constant there, and homotopic
-  maps of Kan complexes agree on homotopy groups (`KanAux.π_map_eq_of_path`, `PathHomotopy.lean`).
+  maps of Kan complexes agree on homotopy groups (`SSet.KanComplex.π_map_eq_of_path`, `PathHomotopy.lean`).
 * `MotSpaceFtOn.suspensionPiMap_eq_of_lift`, `MotSpaceFtOn.motivicSuspension_eq_of_lift`: the
   suspension map is computed by any extension.
 -/
@@ -40,7 +40,7 @@ variable {S : Scheme.{u}}
 
 namespace SPsh
 
-open KanAux
+open SSet.KanComplex
 
 /-- Two maps to a motivically fibrant presheaf that agree along a map with the left lifting
 property against the `J`-fibrations are joined by a path, constant along that map: a map to the
@@ -83,7 +83,7 @@ theorem exists_path_of_comp_eq {A B Y : SPsh S} (hY : IsMotivicFibrant Y) (i : A
 end SPsh
 namespace MotSpaceFtOn
 
-open SPsh PtSSet KanAux
+open SPsh PtSSet SSet.KanComplex
 
 /-- **Extensions to the fibrant replacement agree on homotopy groups**: two maps from the fibrant
 replacement of `X` to a fibrant pointed space that agree on `X` induce the same map of the

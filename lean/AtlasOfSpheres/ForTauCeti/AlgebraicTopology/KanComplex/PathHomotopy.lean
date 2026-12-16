@@ -1,28 +1,34 @@
-import AtlasOfSpheres.PointedPaths
+/-
+Copyright (c) 2026 Konrad Völkel. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: Konrad Völkel, Claude (Anthropic)
+-/
+module
+
+public import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
+public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.Cylinder
+public import TauCeti.AlgebraicTopology.SimplicialSet.AnodyneExtensions.WeakHomotopyEquivalence
+public import TauCeti.AlgebraicTopology.SimplicialSet.Pointed.PullbackHom
 
 /-!
 # Homotopic maps of Kan complexes agree on homotopy groups
 
-Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
-TauCeti only, no `sorry`, no axioms beyond the standard three.
-
 For a Kan complex `X`, the path space `Fun(Δ[1], X)` with its two ends in `Fun(Δ[0], X) ≅ X`:
 
-* `KanAux.π_map_injective_of_rlp`: a map with the right lifting property against the monomorphisms
+* `π_map_injective_of_rlp`: a map with the right lifting property against the monomorphisms
   (a trivial fibration) is injective on `π_{n+1}`, by the long exact sequence: its fibres have
   trivial homotopy groups.
-* `KanAux.toPoints`, `KanAux.fromPoints`: `X ⟶ Fun(Δ[0], X)` and its retraction;
-  `KanAux.constPath`: the constant paths, a section of both ends.
-* `KanAux.π_map_eq_of_path`: two maps `g, g' : T ⟶ X` that are the ends of a map
+* `toPoints`, `fromPoints`: `X ⟶ Fun(Δ[0], X)` and its retraction;
+  `constPath`: the constant paths, a section of both ends.
+* `π_map_eq_of_path`: two maps `g, g' : T ⟶ X` that are the ends of a map
   `H : T ⟶ Fun(Δ[1], X)`, constant at a vertex `t`, induce the same map on `π_{n+1}(T, t)`. The end
   at the vertex `1` is a trivial fibration (restriction along an anodyne map), so injective on
   `π_{n+1}`; both ends are retractions of the constant paths, so they agree on `π_{n+1}`.
-* `KanAux.boundaryOnePair`, `KanAux.boundaryOne_hom_ext`: a map to `Fun(∂Δ[1], X)` is a pair of
+* `boundaryOnePair`, `boundaryOne_hom_ext`: a map to `Fun(∂Δ[1], X)` is a pair of
   maps to `Fun(Δ[0], X)`, its two ends.
-
-Used for the independence of the suspension map of the chosen extension
-(`MotivicLiftUnique.lean`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -31,8 +37,24 @@ open CategoryTheory Limits MonoidalCategory MonoidalClosed Simplicial Homotopica
 
 noncomputable section
 
-namespace AtlasOfSpheres
-namespace KanAux
+namespace SSet.KanComplex
+
+/-- The inclusion of either vertex of the interval is anodyne. -/
+lemma anodyneExtensions_δ (j : Fin 2) :
+    SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
+  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
+    ⟨CartesianMonoidalCategory.lift (SSet.stdSimplex.isTerminalObj₀.from _) (𝟙 _),
+      CartesianMonoidalCategory.hom_ext _ _ (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)
+        (by simp), by simp⟩
+  have key : ∀ i : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1], SSet.anodyneExtensions i →
+      i ≫ CartesianMonoidalCategory.snd _ _ = SSet.stdSimplex.δ j →
+      SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) :=
+    fun i hi h ↦ h ▸ MorphismProperty.comp_mem _ _ _ hi (.of_isIso _)
+  fin_cases j
+  · exact key _ (SSet.anodyneExtensions_ι₁ _) (by
+      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
+  · exact key _ (SSet.anodyneExtensions_ι₀ _) (by
+      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
 
 /-- A map with the right lifting property against the monomorphisms is injective on the homotopy
 groups in positive degrees: its fibres have trivial homotopy groups. -/
@@ -45,9 +67,12 @@ theorem π_map_injective_of_rlp {X B : SSet.{u}} [KanComplex X] [KanComplex B] (
     MorphismProperty.of_isPullback (fiber.isPullback p b) hp
   have : Subsingleton (π (n + 1) (fiber p b : SSet.{u}) (fiber.basePoint p hx)) :=
     subsingleton_π_succ_of_rlp stdSimplex.isTerminalObj₀ _ hF n _
-  refine (injective_iff_map_eq_one (π.mapHom p hx)).2 fun a ha ↦ ?_
-  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hx) a).1 ha
-  rw [Subsingleton.elim y 1, π.map_one]
+  suffices h : Function.Injective (π.mapHom p hx) from
+    fun a b hab ↦ h (by rwa [π.mapHom_apply, π.mapHom_apply])
+  refine (injective_iff_map_eq_one _).2 fun a ha ↦ ?_
+  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hx) a).1 
+    ((π.mapHom_apply p hx a).symm.trans (ha.trans π.one_eq_group_one.symm))
+  rw [Subsingleton.elim y 1, π.map_one, π.one_eq_group_one]
 
 variable (X : SSet.{u})
 
@@ -205,5 +230,4 @@ lemma comp_pre_δ_of_comp_pre_boundary {T : SSet.{u}} (H : T ⟶ (ihom (Δ[1] : 
     H ≫ (pre (stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X = ![a, b] j := by
   rw [← boundaryOnePair_pre, ← hH, Category.assoc, ← NatTrans.comp_app, ← pre_map, boundary.ι_ι]
 
-end KanAux
-end AtlasOfSpheres
+end SSet.KanComplex

@@ -318,7 +318,7 @@ lemma gmFiberPiMap_natural {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] (�
     piGrpMap (gmHomotopyFiberMap φ) m ≫ gmFiberPiMap W m =
       gmFiberPiMap Z m ≫ gmLoopsMap (piGrpMap φ m) := by
   ext V a
-  exact Subtype.ext (KanAux.π_map_map_eq _ _ _ _
+  exact Subtype.ext (SSet.KanComplex.π_map_map_eq _ _ _ _
     (congrArg (fun t ↦ (t.app V).right) (gmHomotopyFiberMap_π φ)) _ _ _ _ a)
 
 /-- The isomorphism `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)` is natural in `Z`. -/

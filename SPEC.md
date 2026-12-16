@@ -649,7 +649,7 @@ kernels; the sheaves on the site of finite type and on all of `Sm/S` agree. Two 
 
 - The abelian level (`UnstablePi`, `a ≥ b + 2`) is the sheaf of the abelianizations of those groups
   (`motivicPiAb`). The groups `π_s`, `s ≥ 2`, are abelian by Eckmann–Hilton, so this is the same sheaf. TauCeti's
-  homotopy groups do not have that theorem; it is proved in `KanPiComm.lean` (2026-12-15, the thirtieth part below).
+  homotopy groups do not have that theorem; it is proved in `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean` (2026-12-15, the thirtieth part below).
 - The set level (`UnstablePiSet`, `a = b`) is not given by this construction: for `π₀` the kernel formula is wrong
   (away from the base component the map on `π₁` need not be surjective), so it needs the pointed mapping space
   itself. It is defined that way since 2026-12-11 (the twelfth part below).
@@ -694,12 +694,12 @@ restricts to the base point along the unit section, so with the constant path it
 TauCeti's adjunction `S¹ ∧ − ⊣ Map_*(S¹, −)` objectwise makes it `E ⟶ Ω^{2,1} Z` (`MotSpaceFtOn.loopsP1Adjoint`).
 `E ⟶ R E` lifts against the `J`-fibrations, so the map `E ⟶ Ω^{2,1} R E'` extends to `R E`; the extension is a choice;
 two choices agree on homotopy groups (the eighth part below).
-The fifth part (2026-12-10, `KanFibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean`): for a fibrant pointed
+The fifth part (2026-12-10, `ForTauCeti/AlgebraicTopology/KanComplex/Fibration.lean`, `PointedPaths.lean`, `MotivicLoopsPi.lean`): for a fibrant pointed
 space `Z`, a map of presheaves of groups `π_{n+1}(Ω^{2,1} Z) ⟶ ker(π_{n+2} Z(𝔾_m × −) ⟶ π_{n+2} Z)`
 (`MotSpaceFtOn.loopsP1PiMap`). On a pointed Kan complex `K`, the path fibration `Map_*(Δ[1], K) ⟶ Map_*(∂Δ[1], K)`
 has a total space with trivial homotopy groups (the vertex `1` of `Δ[1]` is anodyne), so the connecting map of
 TauCeti's long exact sequence is an isomorphism `π_{n+2}(Map_*(∂Δ[1], K)) ≃ π_{n+1}(Ω K)` onto the fibre, natural in
-`K` (the connecting map is natural: `KanAux.δ_natural`); restriction along `Δ[1] ⟶ S¹` maps `Map_*(S¹, K)` to that
+`K` (the connecting map is natural: `SSet.KanComplex.δ_natural`); restriction along `Δ[1] ⟶ S¹` maps `Map_*(S¹, K)` to that
 fibre, and evaluation at the vertex `0` maps `Map_*(∂Δ[1], K)` to `K`; together `π_{n+1}(Map_*(S¹, K)) ⟶ π_{n+2}(K)`
 (`PtSSet.loopPi`). `π` of the homotopy fibre of `Z(𝔾_m × −) ⟶ Z` lands in the kernel because the composite to
 `Map_*(∂Δ[1], Z(V))` factors through the based paths. The circle is `Δ[1]/∂Δ[1]` as a pushout in every universe
@@ -717,27 +717,27 @@ abelianized and sheafified termwise (`abSheafifyFunctor`; the terms are commutat
 the definition rests on beyond the unstable sheaves: that the colimit is the homotopy sheaf of the sphere spectrum in
 `SH(S)` (spectra and `SH(S)`: the tenth part) and does not depend on the start. (That the two maps of the fifth part are
 isomorphisms: the ninth part.)
-The eighth part (2026-12-11, `PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
+The eighth part (2026-12-11, `ForTauCeti/AlgebraicTopology/KanComplex/PathHomotopy.lean`, `MotivicLiftUnique.lean`): the suspension map does not depend on the
 chosen extension `R E ⟶ Ω^{2,1} R E'` (`MotSpaceFtOn.motivicSuspension_eq_of_lift`). Two maps `B ⟶ Y` to a motivically
 fibrant presheaf that agree along a map `A ⟶ B` with the left lifting property against the `J`-fibrations are the ends
 of a map `B ⟶ Y^{Δ[1]}` that is constant on `A` (`SPsh.exists_path_of_comp_eq`): a lift against the path object
 `Y^{Δ[1]} ⟶ Y^{∂Δ[1]}` of the first part. The base point of `R E` comes from `E`, so the path is constant there, and
-two maps of Kan complexes joined by such a path agree on `π_{n+1}` (`KanAux.π_map_eq_of_path`): the end
+two maps of Kan complexes joined by such a path agree on `π_{n+1}` (`SSet.KanComplex.π_map_eq_of_path`): the end
 `Fun(Δ[1], X) ⟶ Fun(Δ[0], X)` at a vertex is a trivial fibration, so injective on `π_{n+1}` by the long exact sequence,
 and both ends are retractions of the constant paths.
-The ninth part (2026-12-11, `PointedLoops.lean`, `MotivicLoopsPi.lean`, `KanFibration.lean`): the two maps of the fifth
+The ninth part (2026-12-11, `PointedLoops.lean`, `MotivicLoopsPi.lean`, `ForTauCeti/AlgebraicTopology/KanComplex/Fibration.lean`): the two maps of the fifth
 part are isomorphisms, so `π_{n+1+w,w}(Ω^{2,1} Z) ≅ π_{n+2+(w+1),w+1}(Z)` on the presheaves of groups for fibrant `Z`
 (`MotSpaceFtOn.loopsP1PiIso`), and the suspension map of the sixth part is the map that `R E ⟶ Ω^{2,1} R E'` induces
 on `π_{n+1+w,w}`, followed by that isomorphism (`MotSpaceFtOn.motivicSuspension_eq_comp_loopsP1PiIso`): the suspension
 map `[S^{a,b}, E] ⟶ [S^{a,b} ∧ S¹ ∧ 𝔾_m, E']` in its adjoint form. `Map_*(S¹, K)` is the fibre of the path fibration
 (`PtSSet.loopToFiber_fiberToLoop`, `fiberToLoop_loopToFiber`): the circle is a pushout of `Δ[1]` along `∂Δ[1] ⟶ Δ[0]`,
 the product with `T` preserves it, so a family `T ⟶ Fun(Δ[1], X)` of paths whose ends are one family of points is a
-family of maps from the circle (`KanAux.circleDesc`); hence `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` for a Kan complex `K`
+family of maps from the circle (`CircleAux.circleDesc`); hence `π_{n+1}(Map_*(S¹, K)) ≃ π_{n+2}(K)` for a Kan complex `K`
 (`PtSSet.loopPi_circle_bijective`). The homotopy fibre `F(V)` of `Z(𝔾_m × V) ⟶ Z(V)` is the base change of the path
 fibration of `Z(V)`, whose total space has trivial homotopy groups, and the restriction has the section of the
 projection `𝔾_m × V ⟶ V`; by the two long exact sequences, `π_{m+1}(F(V))` maps bijectively onto the kernel of
 `π_{m+1} Z(𝔾_m × V) ⟶ π_{m+1} Z(V)` (`MotSpaceFtOn.gmFiberPiMap_app_bijective`;
-`KanAux.exists_π_map_eq_of_isPullback`, `π_map_injective_of_isPullback`). Reading the map as the suspension map of
+`SSet.KanComplex.exists_π_map_eq_of_isPullback`, `π_map_injective_of_isPullback`). Reading the map as the suspension map of
 the literature still rests on what the unstable sheaves rest on (homotopy classes as the homotopy groups of the
 fibrant replacement; the homotopy fibre as the derived `𝔾_m`-loops): no homotopy category is formalized.
 The tenth part (2026-12-11, `MotivicNaturality.lean`, `MotivicSpectrum.lean`): spectra. `MotSpectrumOn S` is the
@@ -1021,14 +1021,14 @@ comparison of the homotopy groups of `Sing X` and `X`. The generator states éta
 classical ones. Not formalized: that the completion is a Kan complex, the cosimplicial identities of the resolution
 (the total space is defined by cofaces and codegeneracies), and the étale homotopy type of schemes.
 
-The thirtieth part (2026-12-15, `KanPiComm.lean`, `EtaMotivic.lean`): `EtaPeriodicPi k m` is a definition,
+The thirtieth part (2026-12-15, `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`, `EtaMotivic.lean`): `EtaPeriodicPi k m` is a definition,
 `etaPeriodicPi S m` for `S = Spec k`. On a presheaf `P` of commutative groups, multiplication by `η` is the homomorphism
 `P_{-1} ⟶ P_{-2}`, `x ↦ μ^*x - p₁^*x - p₂^*x` (`etaMap`), for the multiplication `μ` and the projections of
 `𝔾_m × 𝔾_m`, `P_{-1}` being `gmLoops P`. On the presheaves behind `π_{a,b}(X)` it acts in the outermost
 `𝔾_m`-coordinate (`motivicEta`, `π_{a,b} ⟶ π_{a+1,b+1}` for `b ≥ 1`, `a ≥ b + 2`); it is natural in `X` and commutes
 with the suspension maps (`motivicSuspension_motivicEta`), both proved. The sheaf is the colimit of
 `π_{m+M+w,w}(S^{2M,M})`, `w = 2j + 1`, `M = N + j`, along the suspension followed by `η`: the diagonal of the double
-sequence behind `colim_j π_{m+j,j}(𝟙)`. Commutativity is `KanPiComm.mul_comm`: `π_n` of a Kan complex is commutative
+sequence behind `colim_j π_{m+j,j}(𝟙)`. Commutativity is `SSet.KanComplex.π.mul_comm'`: `π_n` of a Kan complex is commutative
 for `n ≥ 2`, by horn fillings. The route is the atlas's own. Not formalized: that `etaMap` is the multiplication by the
 Hopf map (the Hopf construction, up to a sign that does not change the colimit), that the colimit is the homotopy sheaf of
 `𝟙[η⁻¹]` in `SH(S)`, and that the diagonal computes the double colimit.

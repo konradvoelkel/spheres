@@ -266,7 +266,7 @@ def pathEval (Y : TopCat.{u}) (t : I) : pathSpace Y ⟶ Y :=
 def pathConst (Y : TopCat.{u}) : Y ⟶ pathSpace Y :=
   TopCat.ofHom ⟨fun y ↦ ContinuousMap.const I y, by fun_prop⟩
 
-open AtlasOfSpheres.KanAux
+open SSet.KanComplex
 
 lemma homeomorphI_map_δ_one {n : ℕ} (w : StdSimplex ℝ (Fin (n + 1))) (c : (Δ[0] : SSet.{u}) _⦋n⦌) :
     StdSimplex.homeomorphI (w.map (stdSimplex.objEquiv ((stdSimplex.δ 1).app _ c))) = 0 := by

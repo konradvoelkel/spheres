@@ -7,8 +7,15 @@ import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
+import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
+import AtlasOfSpheres.ForMathlib.CategoryTheory.Sites.OverForget
 import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Commutative
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.Fibration
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.GroupOne
+import AtlasOfSpheres.ForTauCeti.AlgebraicTopology.KanComplex.PathHomotopy
 import AtlasOfSpheres.SmoothNisnevich
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.SmFtSite
@@ -17,9 +24,7 @@ import AtlasOfSpheres.PointedCircle
 import AtlasOfSpheres.MotivicSpace
 import AtlasOfSpheres.GmProduct
 import AtlasOfSpheres.MotivicFibrant
-import AtlasOfSpheres.KanFibration
 import AtlasOfSpheres.PointedPaths
-import AtlasOfSpheres.PathHomotopy
 import AtlasOfSpheres.PointedLoops
 import AtlasOfSpheres.MotivicCotensor
 import AtlasOfSpheres.MotivicHomotopy
@@ -141,7 +146,6 @@ import AtlasOfSpheres.SpectrumColimits
 import AtlasOfSpheres.EffectiveCover
 import AtlasOfSpheres.EquivariantArc
 import AtlasOfSpheres.StableC2Realization
-import AtlasOfSpheres.KanPiComm
 import AtlasOfSpheres.EtaMotivic
 import AtlasOfSpheres.BasedFreeModules
 import AtlasOfSpheres.FreePerfectComplexes
