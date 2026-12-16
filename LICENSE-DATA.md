@@ -7,5 +7,5 @@ bibliography) are licensed under the **Creative Commons Attribution 4.0 Internat
 Attribution: "Atlas of Spheres, Konrad Völkel et al., spheres.konradvoelkel.com",
 with the dataset version shown on every page.
 
-The code in this repository (everything outside `data/`) is under the MIT licence in `LICENSE`.
+The code in this repository (everything outside `data/`) is under the Apache License 2.0 in `LICENSE`.
 Mathematical results belong to their authors; the atlas cites them and does not relicense them.

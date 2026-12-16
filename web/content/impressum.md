@@ -14,4 +14,4 @@ The entries summarize published mathematics with references to the sources. They
 
 ## Licences
 
-Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). {{#write}}Readers' suggestions and doubt reasons: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), from their senders. {{/write}}Code: MIT. Formulas are typeset with [KaTeX](https://katex.org/) (MIT).
+Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). {{#write}}Readers' suggestions and doubt reasons: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), from their senders. {{/write}}Code: [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Formulas are typeset with [KaTeX](https://katex.org/) (MIT).

@@ -4,7 +4,7 @@
 schema_version: 2
 conventions_version: 2
 title: Atlas of Spheres
-license: {data: CC-BY-4.0, code: MIT}
+license: {data: CC-BY-4.0, code: Apache-2.0}
 atlases:
   - id: motivic_unstable
     label: Motivic, unstable

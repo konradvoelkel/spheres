@@ -121,7 +121,7 @@ MINIMAL: dict[str, Any] = {
     "schema_version": 2,
     "conventions_version": 2,
     "title": "fixture",
-    "license": {"data": "CC-BY-4.0", "code": "MIT"},
+    "license": {"data": "CC-BY-4.0", "code": "Apache-2.0"},
     "atlases": [
         {
             "id": "mot",

@@ -42,6 +42,7 @@ order of work.
 | 2026-12-10 | Release `v0.3.0`, still a preview: the first Lean code of the atlas's own beyond mathlib and TauCeti (`Equivariant.lean`, `EquivariantSmash.lean`), announced on `/news/`; the plan is to offer it to TauCeti and later to mathlib | Konrad |
 | 2026-12-11 | Release `v0.4.0`, still a preview: the motivic stable stems of algebraically closed fields carried from ℂ (completion at η and base rules, SPEC §13.29), and the motivic homotopy sheaves, the motivic sphere spectrum and the $C_2$-equivariant stable stems defined in Lean; announced on `/news/` | Konrad |
 | 2026-12-16 | Release `v0.5.0`, still a preview: every Lean statement of the atlas is written on definitions, no placeholder is left; new stable stems and $C_2$-stems; announced on `/news/` | Konrad |
+| 2026-12-16 | All code is under the Apache License 2.0, the licence of mathlib and TauCeti, so that Lean files can move in both directions; data stay CC BY 4.0, data contributions CC0 1.0. Replaces MIT (2026-12-04, 2026-12-07); `v0.5.0` and everything published before stays available under MIT | Konrad |
 | 2026-12-07 | Lean proof campaign (`research/archive/lean-proof-campaign.md` §5): no roadmap pull request to TauCeti, no tag watch, no generated proofs, no agent on TauCeti targets, no request for further roadmaps, for now; the pin moves by hand when TauCeti lands Freudenthal or a stem | Konrad |
 | 2026-12-07 | Pull requests: what a pull request adds is licensed like the form, CC0 1.0 for data, MIT for code (`CONTRIBUTING.md`); a CI guard (`scripts/check_levels.py`) refuses any rise of a verification level in a pull request | Konrad |
 | 2026-12-07 | `v1.0.0` includes the write path; Konrad is the only moderator for now; a separate Anthropic key when the project takes off | Konrad |
@@ -88,7 +89,7 @@ Done when nothing in the repository or its history should stay private, and the 
    found nothing (2026-12-08).
 4. **Names that are hard to change once cited** (done 2026-12-06): the Lean library `AtlasOfSpheres`, the
    GitHub repository `spheres`, the server's remote for it.
-5. **Release metadata.** `CITATION.cff` (done); `.zenodo.json` (a dataset, CC BY 4.0 for the data, MIT for the code
+5. **Release metadata.** `CITATION.cff` (done); `.zenodo.json` (a dataset, CC BY 4.0 for the data, Apache 2.0 for the code
    named in the description); third-party notices (KaTeX and its fonts; the licences of the locked
    dependencies); versions as tags `vMAJOR.MINOR.PATCH`, the site shows tag and commit.
 

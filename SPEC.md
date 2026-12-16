@@ -137,7 +137,7 @@ by schema 2 (§13.5). The top level now:
 schema_version: 2
 conventions_version: 2
 title: Atlas of Spheres
-license: {data: CC-BY-4.0, code: MIT}
+license: {data: CC-BY-4.0, code: Apache-2.0}
 atlases: [...]        # id, label, kind, path, bases, display window, default sphere and base (§13.1, §13.5)
 vocabularies: {bases, requirements, technique_categories, techniques, maps, sheaves, symbols}
 references: [...]     # §2.6
@@ -1474,8 +1474,8 @@ The milestones after M9 (the site M10, the repository M11, submissions M12, data
   before marking `citation_checked`; what cannot be confirmed stays `unverified` with a reason.
   `expert_reviewed` was Konrad's until 2026-12-07, when he retired it: no expert review, the last step is Lean.
 - **[Q3] Web stack:** static, no framework, KaTeX at build time, one vanilla ES module.
-- **[Q4] Repository:** private GitHub repo `konradvoelkel/spheres` (named `motivic-sphere-atlas` until 2026-12-05); code MIT, data
-  CC BY 4.0; staging with `noindex` until a pre-publication audit.
+- **[Q4] Repository:** private GitHub repo `konradvoelkel/spheres` (named `motivic-sphere-atlas` until 2026-12-05); code MIT
+  (Apache 2.0 since 2026-12-16), data CC BY 4.0; staging with `noindex` until a pre-publication audit.
 
 Still open, with defaults in force: which 1–2 conjecture/conditional entries Konrad wants
 (default: chosen from what the sources support, flagged for review); display windows (§11a).

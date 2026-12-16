@@ -65,7 +65,7 @@ rules. Security problems: [`SECURITY.md`](SECURITY.md).
 
 ## Licences
 
-Code: MIT, in `LICENSE`. Data (`data/`): CC BY 4.0, in `LICENSE-DATA.md`. The mathematics belongs to its
+Code: Apache License 2.0, in `LICENSE` (MIT until 2026-12-16). Data (`data/`): CC BY 4.0, in `LICENSE-DATA.md`. The mathematics belongs to its
 authors; cite them, with the locator.
 
 ## How to cite
