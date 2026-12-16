@@ -114,17 +114,26 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert set(REP["categories"]) == set(sm["skipped_by_category"])
     assert set(REP["categories"]) <= set(L.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
-    # the classical unstable statements TauCeti proves (2026-12-07; the audit checks them)
+    # the classical statements TauCeti proves (2026-12-07) and the first C_2 proofs (2026-12-16,
+    # lean/AtlasOfSpheres/EquivariantRange.lean); the audit checks them
     edited = [s for s in REP["statements"] if s["proof"] == "edited"]
     assert sm["proof"] == {
         "sorry": sm["statements"] - len(edited),
         "edited": len(edited),
     }
-    assert len(edited) == 32
-    assert {s["atlas"] for s in edited} == {
-        "classical_unstable",
-        "classical_stable",
+    c2 = {
+        "c2_fixed_points_below_underlying",
+        "c2_fixed_points_trivial_source",
+        "c2_fixed_points_underlying_edge",
+        "c2_stable_negative_vanishing",
+        "c2_unstable_sign_target_vanishing",
+        "c2_unstable_vanishing",
+        "fixed_points_negative",
     }
+    assert {
+        s["key"] for s in edited if not s["atlas"].startswith("classical_")
+    } == c2
+    assert len(edited) == 32 + len(c2)
     # the one classical stable proof: pi^s_k = 0 for k < 0, from connectivity, not by definition
     assert [s["key"] for s in edited if s["atlas"] == "classical_stable"] == [
         "classical_stable_vanishing"
