@@ -85,32 +85,37 @@ end tw
 variable (s : R)
 
 /-- **The complex `[𝒪 —s→ 𝒪] ⊗ E`**, with `𝒪` in the degrees `-1` and `0`: the cone of the
-multiplication by `s`. -/
-def cone (E : CochainComplex (BasedFree R) ℤ) : CochainComplex (BasedFree R) ℤ :=
-  CochainComplex.of (fun n ↦ sum (E.X (n + 1)) (E.X n))
-    (fun n ↦ blk (-E.d (n + 1) (n + 1 + 1)) (s • 𝟙 _) 0 (E.d n (n + 1)))
-    fun n ↦ by
-      rw [blk_comp, ← blk_zero]
-      congr 1 <;> simp
+multiplication by `s`. Reducible for instances, so that `rw` and `simp` see its objects and
+differentials. -/
+@[implicit_reducible]
+def cone (E : CochainComplex (BasedFree R) ℤ) : CochainComplex (BasedFree R) ℤ where
+  X n := sum (E.X (n + 1)) (E.X n)
+  d n m := blk (-E.d (n + 1) (m + 1)) (s • tw E (n + 1) m) 0 (E.d n m)
+  shape n m h := by
+    rw [E.shape n m h, E.shape (n + 1) (m + 1) (fun hr ↦ h (by simp at hr ⊢; omega)),
+      tw_ne E (fun e ↦ h e), smul_zero, neg_zero]
+    exact blk_zero
+  d_comp_d' n m k h h' := by
+    obtain rfl : n + 1 = m := h
+    obtain rfl : n + 1 + 1 = k := h'
+    rw [blk_comp, ← blk_zero]
+    congr 1 <;> simp
 
-theorem cone_d (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) : (cone s E).d n (n + 1) =
-    blk (-E.d (n + 1) (n + 1 + 1)) (s • 𝟙 _) 0 (E.d n (n + 1)) := by
-  dsimp only [cone]
-  rw [CochainComplex.of_d]
-
-theorem cone_d' (E : CochainComplex (BasedFree R) ℤ) {n m : ℤ} (h : n + 1 = m) :
-    (cone s E).d n m = blk (-E.d (n + 1) (m + 1)) (s • tw E (n + 1) m) 0 (E.d n m) := by
-  subst h
-  rw [cone_d, tw_self]
+theorem cone_d (E : CochainComplex (BasedFree R) ℤ) (n m : ℤ) : (cone s E).d n m =
+    blk (-E.d (n + 1) (m + 1)) (s • tw E (n + 1) m) 0 (E.d n m) :=
+  rfl
 
 /-- The map of cones. -/
+@[implicit_reducible]
 def coneMap {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) : cone s E ⟶ cone s F where
   f n := blk (f.f (n + 1)) 0 0 (f.f n)
-  comm' n m h := by
-    obtain rfl : n + 1 = m := h
-    rw [cone_d, cone_d]
-    erw [blk_comp, blk_comp]
-    congr 1 <;> simp
+  comm' n m _ := by
+    rw [cone_d, cone_d, blk_comp, blk_comp]
+    congr 1 <;> simp [f_tw]
+
+theorem coneMap_f {E F : CochainComplex (BasedFree R) ℤ} (f : E ⟶ F) (n : ℤ) :
+    (coneMap s f).f n = blk (f.f (n + 1)) 0 0 (f.f n) :=
+  rfl
 
 /-- **`[𝒪 —s→ 𝒪] ⊗ -`** as a functor. -/
 def coneFunctor : CochainComplex (BasedFree R) ℤ ⥤ CochainComplex (BasedFree R) ℤ where
@@ -151,20 +156,12 @@ def coneHomotopy {E F : CochainComplex (BasedFree R) ℤ} {f g : E ⟶ F} (h : H
     have hc' := h.comm (n + 1)
     rw [dNext_eq _ hn', prevD_eq _ hn] at hc
     rw [dNext_eq _ hm', prevD_eq _ hm] at hc'
-    have key (H : ∀ i k, (cone s E).X i ⟶ (cone s F).X k) : dNext n H + prevD n H =
-        (cone s E).d n (n + 1) ≫ H (n + 1) n + H n (n - 1) ≫ (cone s F).d (n - 1) n := by
-      rw [dNext_eq _ hn', prevD_eq _ hn]
-    refine Eq.trans ?_ (congrArg₂ (· + ·) (key _).symm rfl)
-    rw [cone_d' s E hn', cone_d' s F hn]
-    erw [blk_comp, blk_comp, blk_add, blk_add]
-    change blk _ _ _ _ = _
-    have e : tw F (n - 1 + 1) n = eqToHom (congrArg F.X (by omega)) := by
-      simp [tw]
     have hz : h.hom (n + 1) (n - 1 + 1) ≫ tw F (n - 1 + 1) n = h.hom (n + 1) n := by
       have aux : ∀ k, k = n → h.hom (n + 1) k ≫ tw F k n = h.hom (n + 1) n := by
         rintro k rfl; simp
       exact aux _ (by omega)
-    rw [hc, hc']
+    rw [dNext_eq _ hn', prevD_eq _ hn, cone_d, cone_d, blk_comp, blk_comp, blk_add, coneMap_f,
+      coneMap_f, blk_add, hc, hc']
     congr 1 <;> simp [hz]
 
 /-- **The cone of a unit is contractible.** -/
@@ -178,13 +175,8 @@ theorem isContractible_cone_of_isUnit (hs : IsUnit s) (E : CochainComplex (Based
     exact blk_zero
   · have hn : (ComplexShape.up ℤ).Rel (n - 1) n := by simp
     have hn' : (ComplexShape.up ℤ).Rel n (n + 1) := rfl
-    have key (H : ∀ i k, (cone s E).X i ⟶ (cone s E).X k) : dNext n H + prevD n H =
-        (cone s E).d n (n + 1) ≫ H (n + 1) n + H n (n - 1) ≫ (cone s E).d (n - 1) n := by
-      rw [dNext_eq _ hn', prevD_eq _ hn]
-    refine Eq.trans ?_ (congrArg₂ (· + ·) (key _).symm rfl)
-    rw [cone_d' s E hn', cone_d' s E hn]
-    erw [blk_comp, blk_comp, blk_add]
-    refine Eq.trans ?_ (add_zero _).symm
+    rw [dNext_eq _ hn', prevD_eq _ hn, cone_d, cone_d, blk_comp, blk_comp, blk_add,
+      HomologicalComplex.zero_f, add_zero, HomologicalComplex.id_f]
     refine blk_one.symm.trans ?_
     have h₁ : tw E n (n - 1 + 1) ≫ E.d (n - 1 + 1) (n + 1) = E.d n (n + 1) := tw_d E (by omega)
     have h₂ : tw E n (n - 1 + 1) ≫ tw E (n - 1 + 1) n = 𝟙 _ := by
@@ -202,14 +194,21 @@ theorem isBoundedComplex_cone {E : CochainComplex (BasedFree R) ℤ} (hE : IsBou
   obtain ⟨a, b, h⟩ := hE
   exact ⟨a - 1, b, fun n hn ↦ isZero_sum (h _ (by omega)) (h _ (by omega))⟩
 
-theorem isHomotopyEquiv_cone {E F : CochainComplex (BasedFree R) ℤ} {f : E ⟶ F}
-    (hf : isHomotopyEquiv _ f) : isHomotopyEquiv _ (coneMap s f) := by
-  obtain ⟨g, ⟨h₁⟩, ⟨h₂⟩⟩ := hf
-  refine ⟨coneMap s g, ⟨?_⟩, ⟨?_⟩⟩
-  · exact (Homotopy.ofEq ((coneFunctor s).map_comp f g).symm).trans
-      ((coneHomotopy s h₁).trans (Homotopy.ofEq ((coneFunctor s).map_id E)))
-  · exact (Homotopy.ofEq ((coneFunctor s).map_comp g f).symm).trans
-      ((coneHomotopy s h₂).trans (Homotopy.ofEq ((coneFunctor s).map_id F)))
+/-- The cone of a homotopy equivalence. -/
+def coneHomotopyEquiv {E F : CochainComplex (BasedFree R) ℤ} (e : HomotopyEquiv E F) :
+    HomotopyEquiv (cone s E) (cone s F) where
+  hom := coneMap s e.hom
+  inv := coneMap s e.inv
+  homotopyHomInvId := (Homotopy.ofEq ((coneFunctor s).map_comp _ _).symm).trans
+    ((coneHomotopy s e.homotopyHomInvId).trans (Homotopy.ofEq ((coneFunctor s).map_id E)))
+  homotopyInvHomId := (Homotopy.ofEq ((coneFunctor s).map_comp _ _).symm).trans
+    ((coneHomotopy s e.homotopyInvHomId).trans (Homotopy.ofEq ((coneFunctor s).map_id F)))
+
+theorem homotopyEquivalences_cone {E F : CochainComplex (BasedFree R) ℤ} {f : E ⟶ F}
+    (hf : HomologicalComplex.homotopyEquivalences _ _ f) :
+    HomologicalComplex.homotopyEquivalences _ _ (coneMap s f) := by
+  obtain ⟨e, rfl⟩ := hf
+  exact ⟨coneHomotopyEquiv s e, rfl⟩
 
 /-! ### The form of degree one -/
 
@@ -228,14 +227,15 @@ def swapInv (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
   blk (c := E.X (-j - (n + 1))) (d := E.X (-j - n)) (a := E.X (-(j + 1) - n + 1))
     (b := E.X (-(j + 1) - n)) 0 (n.negOnePow • tw E _ _) (tw E _ _) 0
 
-theorem swapHom_comm (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
-    swapHom s j E n ≫ ((duality R).dual (j + 1) (cone s E)).d n (n + 1) =
-      (cone s ((duality R).dual j E)).d n (n + 1) ≫ swapHom s j E (n + 1) := by
+theorem swapHom_comm (E : CochainComplex (BasedFree R) ℤ) (n m : ℤ) (h : n + 1 = m) :
+    swapHom s j E n ≫ ((duality R).dual (j + 1) (cone s E)).d n m =
+      (cone s ((duality R).dual j E)).d n m ≫ swapHom s j E m := by
+  subst h
   have h₁ : ((duality R).dual (j + 1) (cone s E)).d n (n + 1) = (n + 1).negOnePow •
       blk (-tr (E.d (-(j + 1) - (n + 1) + 1) (-(j + 1) - n + 1))) 0
         (s • tw E (-(j + 1) - n) (-(j + 1) - (n + 1) + 1))
         (tr (E.d (-(j + 1) - (n + 1)) (-(j + 1) - n))) := by
-    rw [DualityData.dual_d, cone_d' s E (by omega)]
+    rw [DualityData.dual_d, cone_d]
     change _ • tr (blk _ _ _ _) = _
     rw [tr_blk, tr_neg, tr_smul, tr_tw, tr_zero]
     rfl
@@ -244,10 +244,10 @@ theorem swapHom_comm (E : CochainComplex (BasedFree R) ℤ) (n : ℤ) :
         (d := E.X (-j - (n + 1)))
         (-((n + 1 + 1).negOnePow • tr (E.d (-j - (n + 1 + 1)) (-j - (n + 1))))) (s • 𝟙 _) 0
         ((n + 1).negOnePow • tr (E.d (-j - (n + 1)) (-j - n))) := by
-    rw [cone_d, DualityData.dual_d, DualityData.dual_d]
+    rw [cone_d, DualityData.dual_d, DualityData.dual_d, tw_self]
     rfl
   rw [h₁, h₂, swapHom, swapHom, blk_units_smul]
-  erw [blk_comp, blk_comp]
+  refine (blk_comp _ _ _ _ _ _ _ _).trans (Eq.trans ?_ (blk_comp _ _ _ _ _ _ _ _).symm)
   have e₁ : tw E (-j - (n + 1)) (-(j + 1) - n) ≫ tw E (-(j + 1) - n) (-(j + 1) - (n + 1) + 1) =
       tw E (-j - (n + 1)) (-(j + 1) - (n + 1) + 1) := tw_comp E (by omega)
   have e₂ : tw E (-j - (n + 1)) (-(j + 1) - n) ≫ tr (E.d (-(j + 1) - (n + 1)) (-(j + 1) - n)) =
@@ -285,9 +285,7 @@ noncomputable def swapIso (E : CochainComplex (BasedFree R) ℤ) :
     cone s ((duality R).dual j E) ≅ (duality R).dual (j + 1) (cone s E) :=
   HomologicalComplex.Hom.isoOfComponents
     (fun n ↦ ⟨swapHom s j E n, swapInv s j E n, swapHom_swapInv s j E n, swapInv_swapHom s j E n⟩)
-    fun n m h ↦ by
-      obtain rfl : n + 1 = m := h
-      exact swapHom_comm s j E n
+    (swapHom_comm s j E)
 
 theorem xIsoOfEq_eq_tw (E : CochainComplex (BasedFree R) ℤ) {a b : ℤ} (h : a = b) :
     (E.XIsoOfEq h).hom = tw E a b := by
@@ -389,8 +387,8 @@ theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
   have e₄ : tw E p (-j - (-j - p)) ≫ tw E (-j - (-j - p)) (-j - (-(j + 1) - p + 1)) =
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
-  rw [DualityData.sign_comp, DualityData.comp_sign, DualityData.comp_sign, DualityData.comp_sign,
-    DualityData.sign_comp, DualityData.comp_sign, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
+  rw [Linear.comp_units_smul, Linear.units_smul_comp, Linear.units_smul_comp, Linear.units_smul_comp,
+    Linear.comp_units_smul, Linear.units_smul_comp, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
     sign₂, mul_comm (-(j + 1) - p).negOnePow, mul_comm p.negOnePow]
 
 /-- **The form functor `[𝒪 —s→ 𝒪] ⊗ -`**, from the shift `j` to the shift `j + 1`. -/

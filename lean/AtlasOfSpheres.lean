@@ -131,7 +131,6 @@ import AtlasOfSpheres.RealizationLoops
 import AtlasOfSpheres.GmPoints
 import AtlasOfSpheres.RealizationPi
 import AtlasOfSpheres.SingularLoops
-import AtlasOfSpheres.FibreHomotopy
 import AtlasOfSpheres.RealizationPairing
 import AtlasOfSpheres.RealizationSuspension
 import AtlasOfSpheres.RepCubeSign

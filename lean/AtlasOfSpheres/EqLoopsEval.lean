@@ -60,9 +60,6 @@ lemma cubeEval_pt (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) :
     rw [cubeEval_succ]
     exact congrArg (fun p ↦ loops.path p (s (Fin.last w))) (ih (K.loops ε) _)
 
-lemma flip_flip (t : I) : flip ε (flip ε t) = t := by
-  cases ε <;> simp [flip]
-
 lemma cubeEval_act (w : ℕ) (K : EqSpace.{u}) (s : Fin w → I) (p : ((loops ε)^[w] K).X) :
     cubeEval ε w K (s, ((loops ε)^[w] K).act p) =
       K.act (cubeEval ε w K (fun i ↦ flip ε (s i), p)) := by

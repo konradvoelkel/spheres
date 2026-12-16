@@ -84,8 +84,7 @@ variable {C' : Type u} [Category.{v} C'] [Preadditive C'] {𝓔} {𝓔' : FormCa
   [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔'.w.RespectsIso]
 
 /-- An exact form functor maps `(w𝓔)_h` to `(w𝓔')_h`. -/
-def FormFunctor.mapSymm [HasBinaryBiproducts C] [HasBinaryBiproducts C'] (Φ : FormFunctor 𝓔 𝓔')
-    (hD : 𝓔.IsDualClosed) : 𝓔.SymmCat ⥤ 𝓔'.SymmCat where
+def FormFunctor.mapSymm (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClosed) : 𝓔.SymmCat ⥤ 𝓔'.SymmCat where
   obj p := ⟨Φ.mapForm p.1, Φ.isSymmetricSpace_mapForm hD p⟩
   map {p q} f := ⟨Φ.G.F.map f.hom, Φ.w f.hom p.2.1 q.2.1 f.w, by
     change Φ.G.F.map f.hom ≫ (Φ.G.F.map q.1.2 ≫ (Φ.G.φX q.1.1).hom) ≫
@@ -100,12 +99,8 @@ end FormCategory
 
 /-! ## The simplicial maps of an exact form functor -/
 
-instance {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C] {P : Type*}
-    [Preorder P] : HasBinaryBiproducts (Arr P ⥤ C) :=
-  HasBinaryBiproducts.of_hasBinaryProducts
-
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
+variable {C : Type u} [Category.{v} C] [Preadditive C]
+  {C' : Type u} [Category.{v} C'] [Preadditive C']
   {𝓔 : FormCategory C} {𝓔' : FormCategory C'}
 
 instance [𝓔.w.RespectsIso] (n : ℕ) : (hermitianRForm 𝓔 n).w.RespectsIso :=
@@ -116,7 +111,6 @@ namespace FormCategory.FormFunctor
 
 variable (Φ : FormFunctor 𝓔 𝓔')
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] in
 /-- An exact form functor keeps flags. -/
 theorem isFlag_comp {P : Type*} [Preorder P] {A : Arr P ⥤ C} (hA : IsFlag 𝓔 A) :
     IsFlag 𝓔' (A ⋙ Φ.G.F) where

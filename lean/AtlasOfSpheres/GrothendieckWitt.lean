@@ -80,8 +80,7 @@ structure FormCategory (C : Type u) [Category.{v} C] [Preadditive C] where
 
 namespace FormCategory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  (𝓔 : FormCategory C)
+variable {C : Type u} [Category.{v} C] [Preadditive C] (𝓔 : FormCategory C)
 
 /-- A form: an object with a map to its dual. -/
 abbrev Form : Type (max u v) := Σ X : C, X ⟶ 𝓔.duality.D.obj (op X)
@@ -94,11 +93,6 @@ def IsSymmetricSpace (p : 𝓔.Form) : Prop :=
 /-- The symmetric spaces. -/
 def SymmetricSpace : Type (max u v) := {p : 𝓔.Form // 𝓔.IsSymmetricSpace p}
 
-/-- The orthogonal sum `(X ⊕ Y, φ ⊕ ψ)`. -/
-noncomputable def orthogonalSum (p q : 𝓔.Form) : 𝓔.Form :=
-  ⟨p.1 ⊞ q.1, biprod.desc (p.2 ≫ 𝓔.duality.D.map (biprod.fst : p.1 ⊞ q.1 ⟶ p.1).op)
-    (q.2 ≫ 𝓔.duality.D.map (biprod.snd : p.1 ⊞ q.1 ⟶ q.1).op)⟩
-
 /-- The restriction `(X, g^∨ ψ g)` of a form `(Y, ψ)` along `g : X ⟶ Y`. -/
 def restrict {X : C} (q : 𝓔.Form) (g : X ⟶ q.1) : 𝓔.Form :=
   ⟨X, g ≫ q.2 ≫ 𝓔.duality.D.map g.op⟩
@@ -106,7 +100,9 @@ def restrict {X : C} (q : 𝓔.Form) (g : X ⟶ q.1) : 𝓔.Form :=
 /-- A symmetric space in the category of conflations (Definition 1.39 (3)): a conflation
 `E₋₁ ↣ E₀ ↠ E₁` with weak equivalences `φ₋₁ : E₋₁ ⟶ E₁^∨`, `φ₀ : E₀ ⟶ E₀^∨`, `φ₁ : E₁ ⟶ E₋₁^∨`
 forming a map to the dual sequence `E₁^∨ ↣ E₀^∨ ↠ E₋₁^∨`, with
-`(φ₋₁, φ₀, φ₁) = (φ₁^∨ can, φ₀^∨ can, φ₋₁^∨ can)`. -/
+`(φ₋₁, φ₀, φ₁) = (φ₁^∨ can, φ₀^∨ can, φ₋₁^∨ can)`. The fields ask for the first square and the first
+two of these equations; the second square (`SymmetricConflation.comm₂₃`) and the third equation
+(`SymmetricConflation.symm₃`) follow. -/
 structure SymmetricConflation where
   /-- The conflation `E₋₁ ↣ E₀ ↠ E₁`. -/
   S : ShortComplex C
@@ -124,23 +120,48 @@ structure SymmetricConflation where
   w₂ : 𝓔.w φ₂
   w₃ : 𝓔.w φ₃
   comm₁₂ : S.f ≫ φ₂ = φ₁ ≫ 𝓔.duality.D.map S.g.op
-  comm₂₃ : S.g ≫ φ₃ = φ₂ ≫ 𝓔.duality.D.map S.f.op
   symm₁ : φ₁ = 𝓔.duality.η.hom.app S.X₁ ≫ 𝓔.duality.D.map φ₃.op
   symm₂ : φ₂ = 𝓔.duality.η.hom.app S.X₂ ≫ 𝓔.duality.D.map φ₂.op
-  symm₃ : φ₃ = 𝓔.duality.η.hom.app S.X₃ ≫ 𝓔.duality.D.map φ₁.op
 
-variable {𝓔}
+namespace SymmetricConflation
+
+variable {𝓔} (M : 𝓔.SymmetricConflation)
+
+/-- The third symmetry: by the triangle identity it is the dual of the first. -/
+theorem symm₃ : M.φ₃ = 𝓔.duality.η.hom.app M.S.X₃ ≫ 𝓔.duality.D.map M.φ₁.op := by
+  have h := 𝓔.duality.η.hom.naturality M.φ₃
+  dsimp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map,
+    Functor.rightOp_obj, Functor.rightOp_map] at h
+  rw [M.symm₁, op_comp, Functor.map_comp, ← Category.assoc, ← h, Category.assoc]
+  exact ((congrArg (M.φ₃ ≫ ·) (𝓔.duality.triangle M.S.X₁)).trans (Category.comp_id _)).symm
+
+/-- The second square: by the symmetries it is the dual of the first. -/
+theorem comm₂₃ : M.S.g ≫ M.φ₃ = M.φ₂ ≫ 𝓔.duality.D.map M.S.f.op := by
+  have h := 𝓔.duality.η.hom.naturality M.S.g
+  dsimp only [Functor.id_obj, Functor.id_map, Functor.comp_obj, Functor.comp_map,
+    Functor.rightOp_obj, Functor.rightOp_map] at h
+  conv_lhs => rw [M.symm₃]
+  conv_rhs => rw [M.symm₂]
+  rw [← Category.assoc, h, Category.assoc, Category.assoc, ← Functor.map_comp,
+    ← Functor.map_comp, ← op_comp, ← op_comp, M.comm₁₂]
 
 /-- The middle form `(E₀, φ₀)` of a symmetric conflation. -/
-def SymmetricConflation.middle (M : 𝓔.SymmetricConflation) : 𝓔.Form := ⟨M.S.X₂, M.φ₂⟩
+def middle : 𝓔.Form := ⟨M.S.X₂, M.φ₂⟩
 
 /-- The form `(E₋₁ ⊕ E₁, [[0, φ₁], [φ₋₁, 0]])` of a symmetric conflation. -/
-noncomputable def SymmetricConflation.hyperbolic (M : 𝓔.SymmetricConflation) : 𝓔.Form :=
+noncomputable def hyperbolic [HasBinaryBiproducts C] : 𝓔.Form :=
   ⟨M.S.X₁ ⊞ M.S.X₃,
     biprod.desc (M.φ₁ ≫ 𝓔.duality.D.map (biprod.snd : M.S.X₁ ⊞ M.S.X₃ ⟶ M.S.X₃).op)
       (M.φ₃ ≫ 𝓔.duality.D.map (biprod.fst : M.S.X₁ ⊞ M.S.X₃ ⟶ M.S.X₁).op)⟩
 
-variable (𝓔)
+end SymmetricConflation
+
+variable [HasBinaryBiproducts C]
+
+/-- The orthogonal sum `(X ⊕ Y, φ ⊕ ψ)`. -/
+noncomputable def orthogonalSum (p q : 𝓔.Form) : 𝓔.Form :=
+  ⟨p.1 ⊞ q.1, biprod.desc (p.2 ≫ 𝓔.duality.D.map (biprod.fst : p.1 ⊞ q.1 ⟶ p.1).op)
+    (q.2 ≫ 𝓔.duality.D.map (biprod.snd : p.1 ⊞ q.1 ⟶ q.1).op)⟩
 
 /-- The relations (1) and (2) of Definition 1.39. -/
 def relations₁₂ : Set (FreeAddCommGroup 𝓔.SymmetricSpace) :=

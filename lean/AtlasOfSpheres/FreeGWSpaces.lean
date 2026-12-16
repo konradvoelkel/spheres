@@ -31,9 +31,9 @@ open FormCategory
 
 section
 
-variable {C : Type u} [Category.{u} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{u} C'] [Preadditive C'] [HasBinaryBiproducts C']
-  {C'' : Type u} [Category.{u} C''] [Preadditive C''] [HasBinaryBiproducts C'']
+variable {C : Type u} [Category.{u} C] [Preadditive C]
+  {C' : Type u} [Category.{u} C'] [Preadditive C']
+  {C'' : Type u} [Category.{u} C''] [Preadditive C'']
   (𝓔 : FormCategory C) {𝓔' : FormCategory C'} {𝓔'' : FormCategory C''}
   [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔''.w.IsMultiplicative]
   [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso]
@@ -76,7 +76,7 @@ theorem gwTopMap_comp (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔
 
 omit [𝓔.w.RespectsIso] in
 /-- A strictly commutative square of exact form functors induces one of singular sets. -/
-theorem gwTopMap_square {D : Type u} [Category.{u} D] [Preadditive D] [HasBinaryBiproducts D]
+theorem gwTopMap_square {D : Type u} [Category.{u} D] [Preadditive D]
     {𝓓 : FormCategory D} [𝓓.w.IsMultiplicative] [𝓓.w.RespectsIso] {Φ : FormFunctor 𝓔 𝓔'}
     {Ψ : FormFunctor 𝓔' 𝓔''} {Φ' : FormFunctor 𝓔 𝓓} {Ψ' : FormFunctor 𝓓 𝓔''}
     (h : Φ.comp Ψ = Φ'.comp Ψ') (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed)

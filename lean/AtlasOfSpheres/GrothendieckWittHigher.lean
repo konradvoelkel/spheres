@@ -28,11 +28,10 @@ universe w v u
 
 namespace FormCategory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
-  {C'' : Type u} [Category.{v} C''] [Preadditive C''] [HasBinaryBiproducts C'']
+variable {C : Type u} [Category.{v} C] [Preadditive C]
+  {C' : Type u} [Category.{v} C'] [Preadditive C']
+  {C'' : Type u} [Category.{v} C''] [Preadditive C'']
 
-omit [HasBinaryBiproducts C] in
 /-- Maps of flags are equal if their components are. -/
 theorem flagCat_hom_ext {𝓔 : FormCategory C} [𝓔.w.IsMultiplicative] {P : Type*} [Preorder P]
     {A B : flagCat 𝓔 P} {f g : A ⟶ B} (h : ∀ x, f.1.hom.app x = g.1.hom.app x) : f = g := by
@@ -41,7 +40,6 @@ theorem flagCat_hom_ext {𝓔 : FormCategory C} [𝓔.w.IsMultiplicative] {P : T
   ext x
   exact h x
 
-omit [HasBinaryBiproducts C] in
 /-- Every flag on `[0]` is a zero object. -/
 theorem isZero_flag_zero {𝓔 : FormCategory C} (A : Arr (Fin (0 + 1)) ⥤ C) (hA : IsFlag 𝓔 A) :
     IsZero A :=
@@ -52,7 +50,6 @@ theorem isZero_flag_zero {𝓔 : FormCategory C} (A : Arr (Fin (0 + 1)) ⥤ C) (
     rw [h]
     exact hA.zero 0
 
-omit [HasBinaryBiproducts C] in
 /-- **Every object of `wS₀ 𝓔` is terminal.** -/
 theorem nonempty_isTerminal_waldhausenS_zero (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative]
     [𝓔.w.RespectsIso] (A : flagCat 𝓔 (Fin (0 + 1))) : Nonempty (IsTerminal A) := by
@@ -194,7 +191,7 @@ section Small
 variable [EssentiallySmall.{w} C] (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso]
   [𝓔.obj.IsClosedUnderIsomorphisms]
 
-omit [HasBinaryBiproducts C] [𝓔.w.RespectsIso] [𝓔.obj.IsClosedUnderIsomorphisms] in
+omit [𝓔.w.RespectsIso] [𝓔.obj.IsClosedUnderIsomorphisms] in
 /-- The categories of flags are locally small. -/
 theorem locallySmall_flagCat (P : Type) [Preorder P] : LocallySmall.{w} (flagCat 𝓔 P) where
   hom_small A B := small_of_injective (β := ∀ x, A.obj.obj.obj x ⟶ B.obj.obj.obj x)

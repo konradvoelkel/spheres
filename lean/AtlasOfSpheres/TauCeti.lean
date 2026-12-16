@@ -164,11 +164,11 @@ noncomputable def sphereHomeomorphOfLinearIsometryEquiv (L : E ≃ₗᵢ[ℝ] E)
 
 /-- The reflection in the hyperplane orthogonal to `x - y` moves `x` to `y` on the unit sphere:
 spheres are homogeneous, so the base point of `πᵢ(Sⁿ)` can be moved by a homeomorphism. -/
-noncomputable def sphereMove [FiniteDimensional ℝ E] (x y : sphere (0 : E) 1) :
+noncomputable def sphereMove (x y : sphere (0 : E) 1) :
     sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 :=
   sphereHomeomorphOfLinearIsometryEquiv (Submodule.reflection (ℝ ∙ ((x : E) - (y : E)))ᗮ)
 
-theorem sphereMove_apply [FiniteDimensional ℝ E] (x y : sphere (0 : E) 1) :
+theorem sphereMove_apply (x y : sphere (0 : E) 1) :
     sphereMove x y x = y := by
   apply Subtype.ext
   change Submodule.reflection (ℝ ∙ ((x : E) - (y : E)))ᗮ (x : E) = (y : E)

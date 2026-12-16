@@ -21,13 +21,12 @@ universe v u
 
 namespace FormCategory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
+variable {C : Type u} [Category.{v} C] [Preadditive C]
 
 section General
 
 variable {𝓔 : FormCategory C}
 
-omit [HasBinaryBiproducts C] in
 /-- The restriction of a symmetric form along any map is symmetric. -/
 theorem symm_restrict {X : C} (q : 𝓔.Form) (g : X ⟶ q.1)
     (h : 𝓔.duality.η.hom.app q.1 ≫ 𝓔.duality.D.map q.2.op = q.2) :
@@ -46,7 +45,7 @@ variable (𝓔)
 def IsDualClosed : Prop :=
   ∀ X, 𝓔.obj X → 𝓔.obj (𝓔.duality.D.obj (op X))
 
-variable [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities] [𝓔.obj.IsClosedUnderIsomorphisms]
+variable [𝓔.w.RespectsIso] [𝓔.obj.IsClosedUnderIsomorphisms]
 
 /-- The restriction of a symmetric space along an isomorphism. -/
 def restrictIso (q : 𝓔.SymmetricSpace) {X : C} (e : X ≅ q.1.1) : 𝓔.SymmetricSpace :=
@@ -57,7 +56,8 @@ def restrictIso (q : 𝓔.SymmetricSpace) {X : C} (e : X ≅ q.1.1) : 𝓔.Symme
         (MorphismProperty.RespectsIso.postcomp _ _ _ q.2.2.1),
     symm_restrict q.1 e.hom q.2.2.2⟩
 
-theorem restrictIso_mem (q : 𝓔.SymmetricSpace) {X : C} (e : X ≅ q.1.1) :
+theorem restrictIso_mem [HasBinaryBiproducts C] [𝓔.w.ContainsIdentities] (q : 𝓔.SymmetricSpace)
+    {X : C} (e : X ≅ q.1.1) :
     FreeAddCommGroup.of q - FreeAddCommGroup.of (𝓔.restrictIso q e) ∈ 𝓔.relations₁₂ :=
   Or.inr ⟨𝓔.restrictIso q e, q, e.hom, MorphismProperty.of_isIso _ e.hom, rfl, rfl⟩
 
@@ -65,7 +65,7 @@ end General
 
 section Functor
 
-variable {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
+variable {C' : Type u} [Category.{v} C'] [Preadditive C']
 
 /-- **An exact form functor** (Schlichting, arXiv:1209.0848v3, §1.10 and Definition 1.37): a
 functor commuting with the dualities, compatibly with `can`, which preserves the objects, the weak
@@ -86,7 +86,6 @@ variable {𝓔 : FormCategory C} {𝓔' : FormCategory C'} (Φ : FormFunctor �
 def mapForm (p : 𝓔.Form) : 𝓔'.Form :=
   ⟨Φ.G.F.obj p.1, Φ.G.F.map p.2 ≫ (Φ.G.φX p.1).hom⟩
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] in
 /-- The image of a pair of maps exchanged by the duality is such a pair. -/
 theorem map_symm {X Y : C} (a : X ⟶ 𝓔.duality.D.obj (op Y)) (b : Y ⟶ 𝓔.duality.D.obj (op X))
     (h : a = 𝓔.duality.η.hom.app X ≫ 𝓔.duality.D.map b.op) :
@@ -95,6 +94,17 @@ theorem map_symm {X Y : C} (a : X ⟶ 𝓔.duality.D.obj (op Y)) (b : Y ⟶ 𝓔
         𝓔'.duality.D.map (Φ.G.F.map b ≫ (Φ.G.φX X).hom).op := by
   rw [op_comp, Functor.map_comp, ← Category.assoc, Φ.G.compat_φX, Category.assoc,
     ← Φ.G.φX_naturality, ← Category.assoc, ← Functor.map_comp, ← h]
+
+/-- The image of a restriction is the restriction of the image. -/
+theorem mapForm_restrict (q : 𝓔.Form) {X : C} (g : X ⟶ q.1) :
+    Φ.mapForm (𝓔.restrict q g) = 𝓔'.restrict (Φ.mapForm q) (Φ.G.F.map g) := by
+  refine congrArg (Sigma.mk _) ?_
+  simp only [mapForm, restrict, Functor.map_comp, Category.assoc]
+  rw [Φ.G.φX_naturality]
+
+section Biproducts
+
+variable [HasBinaryBiproducts C] [HasBinaryBiproducts C']
 
 /-- The comparison `F X ⊕ F Y ⟶ F (X ⊕ Y)`. -/
 noncomputable def biprodComparison (X Y : C) :
@@ -148,19 +158,10 @@ theorem restrict_mapForm_biprod {X Y P Q : C} (a : X ⟶ 𝓔.duality.D.obj (op 
     rw [← Functor.map_comp_assoc, biprod.inr_desc, Functor.map_comp, Category.assoc,
       reassoc_of% hnq, ← Functor.map_comp, ← op_comp, hq]
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] in
-/-- The image of a restriction is the restriction of the image. -/
-theorem mapForm_restrict (q : 𝓔.Form) {X : C} (g : X ⟶ q.1) :
-    Φ.mapForm (𝓔.restrict q g) = 𝓔'.restrict (Φ.mapForm q) (Φ.G.F.map g) := by
-  refine congrArg (Sigma.mk _) ?_
-  simp only [mapForm, restrict, Functor.map_comp, Category.assoc]
-  rw [Φ.G.φX_naturality]
+end Biproducts
 
-variable [𝓔'.w.RespectsIso] [𝓔'.w.ContainsIdentities] [𝓔'.obj.IsClosedUnderIsomorphisms]
-  (hD : 𝓔.IsDualClosed)
+variable [𝓔'.w.RespectsIso] (hD : 𝓔.IsDualClosed)
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [𝓔'.w.ContainsIdentities]
-  [𝓔'.obj.IsClosedUnderIsomorphisms] in
 include hD in
 theorem isSymmetricSpace_mapForm (p : 𝓔.SymmetricSpace) : 𝓔'.IsSymmetricSpace (Φ.mapForm p.1) :=
   ⟨Φ.obj _ p.2.1,
@@ -190,24 +191,19 @@ def mapConflation (M : 𝓔.SymmetricConflation) : 𝓔'.SymmetricConflation whe
       ShortComplex.map_X₃]
     rw [← Functor.map_comp_assoc, M.comm₁₂, Functor.map_comp_assoc, Φ.G.φX_naturality,
       Category.assoc]
-  comm₂₃ := by
-    dsimp only [ShortComplex.map_f, ShortComplex.map_g, ShortComplex.map_X₁, ShortComplex.map_X₂,
-      ShortComplex.map_X₃]
-    rw [← Functor.map_comp_assoc, M.comm₂₃, Functor.map_comp_assoc, Φ.G.φX_naturality,
-      Category.assoc]
   symm₁ := Φ.map_symm _ _ M.symm₁
   symm₂ := Φ.map_symm _ _ M.symm₂
-  symm₃ := Φ.map_symm _ _ M.symm₃
 
 /-- The map on generators. -/
 noncomputable def mapGen : FreeAddCommGroup 𝓔.SymmetricSpace →+ FreeAddCommGroup 𝓔'.SymmetricSpace :=
   FreeAddCommGroup.map (Φ.mapSpace hD)
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [𝓔'.w.ContainsIdentities]
-  [𝓔'.obj.IsClosedUnderIsomorphisms] in
 theorem mapGen_of (p : 𝓔.SymmetricSpace) :
     Φ.mapGen hD (FreeAddCommGroup.of p) = FreeAddCommGroup.of (Φ.mapSpace hD p) :=
   rfl
+
+variable [HasBinaryBiproducts C] [HasBinaryBiproducts C']
+  [𝓔'.w.ContainsIdentities] [𝓔'.obj.IsClosedUnderIsomorphisms]
 
 /-- The image of a symmetric space on a biproduct, restricted to the biproduct of the images. -/
 theorem exists_restrict_biprod (D : 𝓔.SymmetricSpace) {X Y P Q : C}

@@ -188,17 +188,11 @@ theorem isUnit_pathElt_one {R : CommRingCat.{u}} {p : SimplexCategoryᵒᵖ}
 
 /-! ## The units of a smooth scheme as maps to `𝔾ₘ` -/
 
-variable (S : Scheme.{u})
-
-/-- The ring of global functions. -/
-def smFtGlobal : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
-  (SmFtSite.toSm S).op ⋙ (smScheme S).op ⋙ Scheme.Γ
-
-variable {S}
+variable {S : Scheme.{u}}
 
 /-- The unit of a map `U ⟶ 𝔾ₘ`. -/
 def gmUnitOf {U : (SmFtSite S)ᵒᵖ} {n : SimplexCategoryᵒᵖ} (g : ((gm S).obj U).right.obj n) :
-    ((smFtGlobal S).obj U : Type u)ˣ :=
+    ((smFtFunctions S).obj U : Type u)ˣ :=
   GroupScheme.Gm.pointsMulEquiv
     ((MorphismProperty.Over.forget @Smooth ⊤ S).obj ((SmFtSite.toSm S).obj U.unop))
     ((MorphismProperty.Over.forget @Smooth ⊤ S).map
@@ -217,8 +211,8 @@ theorem gmUnitOf_point (U : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ) :
 
 theorem gmUnitOf_map {U V : (SmFtSite S)ᵒᵖ} (f : U ⟶ V) {n : SimplexCategoryᵒᵖ}
     (g : ((gm S).obj U).right.obj n) :
-    (gmUnitOf (((gm S).map f).right.app n g) : (smFtGlobal S).obj V) =
-      (smFtGlobal S).map f (gmUnitOf g) := by
+    (gmUnitOf (((gm S).map f).right.app n g) : (smFtFunctions S).obj V) =
+      (smFtFunctions S).map f (gmUnitOf g) := by
   have h := GroupScheme.Gm.pointsMulEquiv_naturality
     ((MorphismProperty.Over.forget @Smooth ⊤ S).map ((SmFtSite.toSm S).map f.unop))
     ((MorphismProperty.Over.forget @Smooth ⊤ S).map
@@ -235,15 +229,15 @@ variable (S)
 
 /-- The `n`-th space of `𝐊𝐐`: `U ↦ GW^{[n]}(𝒪(U)[Δ^•])` modulo the contractible complexes. -/
 def kqSpace (j : ℤ) : MotSpaceFtOn S :=
-  smFtGlobal S ⋙ kqSimplicial j ⋙ PointedSSet.fromSimplicialPointed
+  smFtFunctions S ⋙ kqSimplicial j ⋙ PointedSSet.fromSimplicialPointed
 
 theorem kqStructure_map (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n m : SimplexCategoryᵒᵖ} (θ : n ⟶ m)
     (s : (Δ[1] : SSet.{u}).obj n) (x : ((kqSpace S j).obj U).right.obj n)
     (a : ((gm S).obj U).right.obj n) :
-    ((kqSpace S (j + 1)).obj U).right.map θ (bottPt j (R := (smFtGlobal S).obj U)
-        (pathElt (gmUnitOf a : (smFtGlobal S).obj U) s) x) =
-      bottPt j (R := (smFtGlobal S).obj U)
-        (pathElt (gmUnitOf (((gm S).obj U).right.map θ a) : (smFtGlobal S).obj U)
+    ((kqSpace S (j + 1)).obj U).right.map θ (bottPt j (R := (smFtFunctions S).obj U)
+        (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x) =
+      bottPt j (R := (smFtFunctions S).obj U)
+        (pathElt (gmUnitOf (((gm S).obj U).right.map θ a) : (smFtFunctions S).obj U)
           ((Δ[1] : SSet.{u}).map θ s)) (((kqSpace S j).obj U).right.map θ x) :=
   (bottPt_natural j _ θ _ x).trans (congrArg (fun e ↦ bottPt j e _) (pathElt_map _ θ s))
 
@@ -251,8 +245,8 @@ theorem kqStructure_map (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n m : SimplexCategor
 def kqStructureApp (j : ℤ) (U : (SmFtSite S)ᵒᵖ) :
     (PtSSet.circle.{u} ⊗ (kqSpace S j).obj U) ⊗ (gm S).obj U ⟶ (kqSpace S (j + 1)).obj U :=
   PtSSet.circleSmashLift
-    (fun n s x a ↦ bottPt j (R := (smFtGlobal S).obj U)
-      (pathElt (gmUnitOf a : (smFtGlobal S).obj U) s) x)
+    (fun n s x a ↦ bottPt j (R := (smFtFunctions S).obj U)
+      (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x)
     (kqStructure_map S j U)
     (fun n s x a hs ↦ bottPt_of_isUnit j (isUnit_pathElt (gmUnitOf a).isUnit hs) x)
     (fun n s a ↦ bottPt_point j _)
@@ -265,7 +259,7 @@ theorem kqStructureApp_apply (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n : SimplexCate
     (a : ((gm S).obj U).right.obj n) :
     (kqStructureApp S j U).right.app n (PointedSSet.smashMk (PointedSSet.smashMk
       (PtSSet.circleQuotient.{u}.right.app n s) x) a) =
-      bottPt j (R := (smFtGlobal S).obj U) (pathElt (gmUnitOf a : (smFtGlobal S).obj U) s) x := by
+      bottPt j (R := (smFtFunctions S).obj U) (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x := by
   unfold kqStructureApp
   exact PtSSet.circleSmashLift_apply _ (kqStructure_map S j U) _ _ _ n s x a
 
@@ -275,11 +269,11 @@ def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j
   app U := kqStructureApp S j U
   naturality U V f := by
     refine PtSSet.circleSmash_ext fun n s x a ↦ ?_
-    let φ := (smFtGlobal S).map f
-    have h₁ : bottPt j (pathElt (gmUnitOf (((gm S).map f).right.app n a) : (smFtGlobal S).obj V) s)
+    let φ := (smFtFunctions S).map f
+    have h₁ : bottPt j (pathElt (gmUnitOf (((gm S).map f).right.app n a) : (smFtFunctions S).obj V) s)
         ((kqPtMap j ((algSimplex.map φ).app n) (𝟙 n)).toFun x) =
         (kqPtMap (j + 1) ((algSimplex.map φ).app n) (𝟙 n)).toFun
-          (bottPt j (pathElt (gmUnitOf a : (smFtGlobal S).obj U) s) x) := by
+          (bottPt j (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x) := by
       rw [bottPt_natural, pathElt_baseChange, gmUnitOf_map]
     have e₁ : ((kqSpace S j).map f).right.app n x =
       (kqPtMap j ((algSimplex.map φ).app n) (𝟙 n)).toFun x := rfl

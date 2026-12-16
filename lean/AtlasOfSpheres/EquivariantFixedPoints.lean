@@ -79,27 +79,66 @@ theorem lineMap_ne_zero_of_ne_neg {v w : E} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1
     rw [smul_neg]; convert h1 using 2; norm_num
   exact smul_right_injective E (by norm_num : (1 / 2 : ℝ) ≠ 0) h3
 
-/-- **Two maps to a unit sphere that are nowhere antipodal are homotopic relative to the set where
-they agree**: the normalized straight line. -/
-theorem sphere_homotopicRel_of_ne_neg (f g : C(T, sphere (0 : E) 1))
-    (h : ∀ t, (f t : E) ≠ -(g t : E)) (A : Set T) (hA : ∀ t ∈ A, f t = g t) :
-    f.HomotopicRel g A := by
+/-- **Great arcs**: between two maps to a unit sphere that are nowhere antipodal, the normalized
+straight line is a homotopy. It is constant where the maps agree, and it commutes with every linear
+isometry that takes the values of both maps at `t` to those at `t'`. -/
+theorem exists_greatArc (f g : C(T, sphere (0 : E) 1)) (h : ∀ t, (f t : E) ≠ -(g t : E)) :
+    ∃ H : C(I × T, sphere (0 : E) 1), (∀ t, H (0, t) = f t) ∧ (∀ t, H (1, t) = g t) ∧
+      (∀ u t, f t = g t → H (u, t) = f t) ∧
+      ∀ (L : E ≃ₗᵢ[ℝ] E) t t', L (f t) = f t' → L (g t) = g t' → ∀ u, L (H (u, t)) = H (u, t') := by
   have hne : ∀ p : I × T, (1 - (p.1 : ℝ)) • (f p.2 : E) + (p.1 : ℝ) • (g p.2 : E) ≠ 0 := fun p ↦
     lineMap_ne_zero_of_ne_neg (norm_eq_of_mem_sphere _) (norm_eq_of_mem_sphere _) (h p.2) _
       p.1.2.1 p.1.2.2
   have hc : Continuous fun p : I × T ↦ (1 - (p.1 : ℝ)) • (f p.2 : E) + (p.1 : ℝ) • (g p.2 : E) := by
     fun_prop
-  refine ⟨{ toFun := TauCeti.normalizeToSphere _ hc hne, continuous_toFun := (map_continuous _)
-            map_zero_left := fun t ↦ ?_, map_one_left := fun t ↦ ?_, prop' := fun u t ht ↦ ?_ }⟩
+  refine ⟨TauCeti.normalizeToSphere _ hc hne, fun t ↦ ?_, fun t ↦ ?_, fun u t ht ↦ ?_,
+    fun L t t' hf hg u ↦ ?_⟩
   · apply Subtype.ext
     simp [NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
   · apply Subtype.ext
     simp [NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
   · apply Subtype.ext
-    have := hA t ht
-    simp [← this, ← add_smul, NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
+    simp [← ht, ← add_smul, NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
+  · simp [NormedSpace.normalize, ← hf, ← hg, ← map_smul, ← map_add]
+
+/-- **Two maps to a unit sphere that are nowhere antipodal are homotopic relative to the set where
+they agree**, along great arcs. -/
+theorem sphere_homotopicRel_of_ne_neg (f g : C(T, sphere (0 : E) 1))
+    (h : ∀ t, (f t : E) ≠ -(g t : E)) (A : Set T) (hA : ∀ t ∈ A, f t = g t) :
+    f.HomotopicRel g A :=
+  let ⟨H, h₀, h₁, hr, _⟩ := exists_greatArc f g h
+  ⟨{ toContinuousMap := H, map_zero_left := h₀, map_one_left := h₁,
+     prop' := fun u t ht ↦ hr u t (hA t ht) }⟩
 
 end Line
+
+/-- Two points of a sphere whose coordinates off the last one have the same signs, and that are at
+the base point together, are not antipodal. -/
+theorem sphere_ne_neg_of_sign {k : ℕ} {v w : Sphere k}
+    (hs : ∀ i : Fin k, 0 ≤ (v : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc *
+      (w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc)
+    (hp : v = TauCeti.sphereNorthPole k ↔ w = TauCeti.sphereNorthPole k) :
+    (v : EuclideanSpace ℝ (Fin (k + 1))) ≠ -(w : EuclideanSpace ℝ (Fin (k + 1))) := by
+  intro hneg
+  have hzero (i : Fin k) : (w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc = 0 := by
+    have h1 := hs i
+    rw [hneg, PiLp.neg_apply] at h1
+    nlinarith [sq_nonneg ((w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc)]
+  have hlast : (w : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) ^ 2 = 1 := by
+    have := EuclideanSpace.real_norm_sq_eq (w : EuclideanSpace ℝ (Fin (k + 1)))
+    rw [norm_eq_of_mem_sphere, Fin.sum_univ_castSucc] at this
+    simp only [hzero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+      Finset.sum_const_zero, zero_add, one_pow] at this
+    exact this.symm
+  have hv : (v : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) =
+      -(w : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) := by rw [hneg]; rfl
+  rcases (mul_self_eq_one_iff.1 ((sq _).symm.trans hlast)) with h | h
+  · have h' := TauCeti.eq_sphereNorthPole_iff.1 (hp.2 (TauCeti.eq_sphereNorthPole_iff.2 h))
+    rw [hv, h] at h'
+    norm_num at h'
+  · have h' := TauCeti.eq_sphereNorthPole_iff.1 (hp.1 (TauCeti.eq_sphereNorthPole_iff.2 (by rw [hv, h, neg_neg])))
+    rw [h] at h'
+    norm_num at h'
 
 /-! ## Coordinates: TauCeti's cube map and the smash with the circle -/
 
@@ -263,7 +302,6 @@ theorem fixedPoints_smash_ne_neg {m n : ℕ} (x : fixedPoints C₂ (RepSphere m 
   set v := RepSphere.fixedPointsHomeomorph (m + 1) (n + 0)
     ⟨RepSphere.smash m n 1 0 (x.1, circleCube s), smash_mem_fixedPoints x.2 _⟩ with hv
   set w := TauCeti.cubeToSphere (m + 1) (Fin.snoc y (s 0)) with hw
-  intro hneg
   have hD := RepSphere.den_nonneg x.1 (circleCube s)
   have hA := RepSphere.dep_nonneg x.1
   have hB := RepSphere.dep_nonneg (circleCube s)
@@ -292,24 +330,7 @@ theorem fixedPoints_smash_ne_neg {m n : ℕ} (x : fixedPoints C₂ (RepSphere m 
       have h3 := mul_nonneg h2 h1
       convert h3 using 1
       ring
-  -- so the trivial coordinates of `w` vanish
-  have hzero : ∀ k : Fin (m + 1), (w : EuclideanSpace ℝ (Fin (m + 1 + 1))) k.castSucc = 0 := by
-    intro k
-    have h1 := hsign k
-    rw [hneg] at h1
-    simp only [PiLp.neg_apply] at h1
-    have h3 : (w : EuclideanSpace ℝ (Fin (m + 1 + 1))) k.castSucc ^ 2 = 0 := by
-      nlinarith [sq_nonneg ((w : EuclideanSpace ℝ (Fin (m + 1 + 1))) k.castSucc)]
-    exact pow_eq_zero_iff two_ne_zero |>.1 h3
-  have hlast : (w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) ^ 2 = 1 := by
-    have := EuclideanSpace.real_norm_sq_eq (w : EuclideanSpace ℝ (Fin (m + 1 + 1)))
-    rw [norm_eq_of_mem_sphere, Fin.sum_univ_castSucc] at this
-    simp only [hzero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-      Finset.sum_const_zero, zero_add, one_pow] at this
-    exact this.symm
-  have hvlast : (v : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) =
-      -(w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) := by rw [hneg]; rfl
-  -- both are at a pole; `v` and `w` are at the north pole together
+  -- `v` and `w` are at the north pole together
   have hiff : v = Sphere.pt (m + 1) ↔ w = TauCeti.sphereNorthPole (m + 1) := by
     rw [hv, fixedPointsHomeomorph_eq_pt_iff, RepSphere.smash_eq_pt_iff, hw,
       TauCeti.cubeToSphere_eq_sphereNorthPole_iff, Cube.snoc_mem_boundary_iff,
@@ -321,19 +342,7 @@ theorem fixedPoints_smash_ne_neg {m n : ℕ} (x : fixedPoints C₂ (RepSphere m 
     rw [h]
     refine (TauCeti.cubeToSphere_eq_sphereNorthPole_iff (n := 1)).trans ?_
     simp [Cube.boundary]
-  have hfac : ((w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) - 1) *
-      ((w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) + 1) = 0 := by nlinarith
-  rcases mul_eq_zero.1 hfac with h1 | h1
-  · replace h1 : (w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) = 1 := by linarith
-    have hv1 := TauCeti.eq_sphereNorthPole_iff.1 (hiff.2 (TauCeti.eq_sphereNorthPole_iff.2 h1))
-    rw [hvlast, h1] at hv1
-    norm_num at hv1
-  · replace h1 : (w : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) = -1 := by linarith
-    have hv1 : (v : EuclideanSpace ℝ (Fin (m + 1 + 1))) (Fin.last (m + 1)) = 1 := by
-      rw [hvlast, h1]; norm_num
-    have := TauCeti.eq_sphereNorthPole_iff.1 (hiff.1 (TauCeti.eq_sphereNorthPole_iff.2 hv1))
-    rw [h1] at this
-    norm_num at this
+  exact sphere_ne_neg_of_sign hsign hiff
 
 /-! ## Index casts of `πᵢ(Sⁿ)` -/
 
