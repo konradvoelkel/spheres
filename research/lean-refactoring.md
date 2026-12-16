@@ -116,11 +116,8 @@ Each point is a commit of its own, and none changes a statement.
 
 ## 5. Long proofs
 
-76 declarations have more than 50 lines. After §3 the longest that remain are `residue_mem_unramified_of_transversalModel` (540 lines,
-`MorelCompletionB5`) and `exists_transversalModel` (337, `MorelTransversalModel`). Both split into general lemmas: approximation of
-power series by polynomials, double residues on the affine line, unramified extensions of discrete valuation rings,
-lifting into power series along a formally smooth algebra (the last is checked, the others read; M each). `B4At_of_gauss`, `affineLine_H2Equiv` and
-`mwBoundary_eq_apply` come next.
+Done on 2026-12-16: the proofs of more than 100 lines (the longest had 545) are split into lemmas with a mathematical meaning of
+their own, in the Morel and Milnor–Witt files and in `CartesianUpTo.lean`; every statement kept its form.
 
 ## 6. What upstream will ask for
 

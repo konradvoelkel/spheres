@@ -18,7 +18,7 @@ Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-
   ruff checks more (simplifications, time zones, paths, the complexity of a function).
 - Lean: no hand-written proof is longer than 100 lines (the longest had 545), no hand-written line longer than 100 characters.
 - Mistakes found on the way and fixed: a selected cell without a value had no frame; the value `Z_p/0` hung the validator and the
-  moderation's check; `frontier.py` compared rounded with unrounded scores, so that the base it named for a cell could be a worse one.
+  moderation's check; `frontier.py` compared rounded with unrounded scores, so that rounding decided between equally promising bases.
 
 ## 2026-12-16 — The documents consolidated, before v0.6.0
 
