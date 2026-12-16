@@ -13,6 +13,7 @@ import { fitTables } from "./lib/tables.mjs";
 import { board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
+import { factsOf, guessOf, contradiction, fgOfTex } from "./lib/guess.mjs";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, leanAnchor, leanDefAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
@@ -366,60 +367,29 @@ const openPath = (aid) => `/open${atlasPath(aid)}`;
 // Wild guesses (in a cell's drawer, and on /open/): for a cell without a known value, what another atlas says there, as if
 // the map in between were an isomorphism; a conjecture from the literature wins; otherwise Z/2, the commonest answer.
 const MAP_RANK = (id) => (id.startsWith("stab") ? 0 : /^(complex|underlying)/.test(id) ? 1 : /^(etale|completion|c2_)/.test(id) ? 2 : 3);
-// A guess never contradicts what the cell itself knows (UX review 2026-12-07, old finding 8: π₂₆(S²) guessed (ℤ/2)²
-// beside its proved 2-primary part ℤ/4): a proved p-completed or p-localized value of the cell over the base fixes the
-// p-primary part of every guess. A value the parser below does not read (GW(k), extensions, ℤ_p) constrains nothing.
-const primePowers = (n) => { const out = []; for (let p = 2; n > 1; p++) { let q = 1; while (n % p === 0) { q *= p; n /= p; } if (q > 1) out.push(q); } return out; };
-/** [rank, torsion as prime powers] of a plain group in TeX (0, ℤ, ℤ^k, ℤ/n, (ℤ/n)^k and their ⊕), else null. */
-function fgOfTex(latex) {
-  const s = String(latex).replace(/\s+/g, "").replace(/\\left|\\right/g, "");
-  if (!s) return null;
-  let r = 0;
-  const t = [];
-  for (const part of s.split("\\oplus")) {
-    let m;
-    if (part === "0") continue;
-    if ((m = /^\\mathbb\{Z\}(?:\^\{?(\d+)\}?)?$/.exec(part))) { r += Number(m[1] || 1); continue; }
-    if ((m = /^\(?\\mathbb\{Z\}\/\{?(\d+)\}?\)?(?:\^\{?(\d+)\}?)?$/.exec(part)) && (!m[2] || part.startsWith("("))) {
-      for (let k = 0; k < Number(m[2] || 1); k++) t.push(...primePowers(Number(m[1])));
-      continue;
-    }
-    return null;
-  }
-  return [r, t];
-}
-const pPart = (fg, p) => [fg[0], fg[1].filter((q) => q % p === 0).sort((x, y) => x - y)];
-const samePart = (a, b) => a[0] === b[0] && a[1].join() === b[1].join();
-// atlas#cell -> [{p, fg, latex, bases}] of proved p-local values, from every page of every atlas
-const KNOWN_PARTS = new Map();
-for (const a of B.atlases) for (const pg of a.pages) for (const c of pg.cells) for (const x of c.cands || []) {
-  const lz = x.localization;
-  if (x.status !== "proved" || !lz || !["completion", "localization"].includes(lz.kind) || !lz.at || lz.eta) continue;
-  const fg = fgOfTex(x.latex);
-  if (!fg) continue;
-  const k = `${a.id}#${cellId(c.target, c.source, a)}`;
-  if (!KNOWN_PARTS.has(k)) KNOWN_PARTS.set(k, []);
-  KNOWN_PARTS.get(k).push({ p: lz.at, fg: pPart(fg, lz.at), latex: x.latex, bases: x.bases || [] });
-}
+// A guess never contradicts what the atlas knows of the same group: web/lib/guess.mjs, which also says what counts as known.
+const primeAtBase = (b) => (bases[b]?.localization?.kind === "completion" ? bases[b].localization.at : null);
+const CELL_OF = new Map(B.atlases.flatMap((a) => a.pages.flatMap((pg) => pg.cells.map((c) => [`${a.id}#${cellId(c.target, c.source, a)}`, c]))));
 // The techniques the values of an atlas use (UX review 2026-12-07: the classical filter listed 𝔸¹ techniques)
 const ATLAS_TECHS = new Map(B.atlases.map((a) => [a.id, new Set(a.pages.flatMap((pg) => pg.cells.flatMap((c) =>
   (c.cands || []).flatMap((x) => (x.techniques || []).map((t) => t.id)))))]));
+/** [TeX, reason], or null where what is known cannot be compared with any guess (a sheaf, a K-group). */
 function guessFor(c, base, aid) {
-  const known = (KNOWN_PARTS.get(`${aid}#${cellId(c.target, c.source, atlases[aid])}`) || []).filter((k) => k.bases.includes(base));
-  const fits = (latex) => { const fg = fgOfTex(latex); return !fg || known.every((k) => samePart(pPart(fg, k.p), k.fg)); };
+  const f = factsOf(CELL_OF.get(`${aid}#${cellId(c.target, c.source, atlases[aid])}`) || c, base, primeAtBase);
   const rank = (l) => (l.value_status === "conjecture" ? 0 : 100) + (l.at_base === base || (l.bases || []).includes(base) ? 0 : 10) +
     MAP_RANK(l.map) + (l.dir === "out" ? 0 : 0.5);
-  const ls = (c.links || []).filter((l) => l.value && l.value !== "?" && fits(l.value)).sort((x, y) => rank(x) - rank(y));
-  if (!ls.length) {
-    if (fits("\\mathbb{Z}/2")) return ["\\mathbb{Z}/2", "ℤ/2, the commonest answer"];
-    // nothing fits: the known p-primary parts alone, as if the group had no other torsion
-    const ps = [...new Set(known.map((k) => k.p))].sort((x, y) => x - y);
-    const parts = ps.map((p) => known.find((k) => k.p === p).latex).filter((x) => x !== "0");
-    return [parts.length ? parts.join("\\oplus ") : "0", `the known ${ps.join("- and ")}-primary part${ps.length > 1 ? "s" : ""}, as if there were nothing else`];
-  }
-  const l = ls[0];
-  return [l.value, l.value_status === "conjecture" ? `conjectured in ${plainLabel(atlases[l.atlas].label)}`
-    : `as if ${plainLabel(l.label).replace(/^\w/, (ch) => ch.toLowerCase())} were an isomorphism here`];
+  const g = guessOf((c.links || []).filter((l) => l.value && l.value !== "?").sort((x, y) => rank(x) - rank(y)), f);
+  if (!g) return null;
+  const fg = fgOfTex(g.latex);
+  const no = fg && contradiction(fg, f);
+  if (no) throw new Error(`wild guess ${g.latex} for ${c.group_tex} over ${base} contradicts what is known: ${no}`);
+  if (g.how === "common") return [g.latex, "ℤ/2, the commonest answer"];
+  if (g.how === "known") return [g.latex, "only what is known of this group, as if there were nothing else"];
+  if (g.how === "bound") return [g.latex, "the known bound, as if it were the whole group"];
+  const l = g.link;
+  return [g.latex, (l.value_status === "conjecture" ? `conjectured in ${plainLabel(atlases[l.atlas].label)}`
+    : `as if ${plainLabel(l.label).replace(/^\w/, (ch) => ch.toLowerCase())} were an isomorphism here`) +
+    (g.how === "corrected" ? ", corrected by what is known of this group" : "")];
 }
 
 function kindOf(id) {
@@ -1127,7 +1097,9 @@ function explorerBody(a, pg, isIndex, home = false, afterGrid = "") {
       for (const base of a.bases) {
         const have = v[`${level}|${base}`] || (level === "sections" ? v[`sheaf|${base}`] : null);
         if (have && have.st !== "open_unknown") continue;
-        const [latex, why] = guessFor(c, base, a.id);
+        const gu = guessFor(c, base, a.id);
+        if (!gu) continue;
+        const [latex, why] = gu;
         if (!whyIdx.has(why)) { whyIdx.set(why, W.length); W.push(why); }
         g[`${level}|${base}`] = [h(latex, "wild guess"), whyIdx.get(why)];
       }
@@ -2431,14 +2403,17 @@ function openGuess(c) {
   if (c.status !== "open_unknown") return "";
   const gs = new Map();
   for (const b of c.bases) {
-    const [latex, why] = guessFor(c, b, c.atlas);
+    const gu = guessFor(c, b, c.atlas);
+    if (!gu) continue;
+    const [latex, why] = gu;
     const k = JSON.stringify([latex, why]);
     if (!gs.has(k)) gs.set(k, { latex, why, bases: [] });
     gs.get(k).bases.push(b);
   }
+  if (!gs.size) return '<span class="legend">none: what is known here cannot be compared with a guess</span>';
   return [...gs.values()].map((g) => `<p class="open-guess"><span class="guess-val">${tex(g.latex, false, "open guess")}` +
     `<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">wild guess, not mathematics: ${esc(g.why)}` +
-    `${gs.size > 1 ? ` (over ${g.bases.map(baseLabel).join(", ")})` : ""}</span></p>`).join("");
+    `${gs.size > 1 || [...gs.values()][0].bases.length < c.bases.length ? ` (over ${g.bases.map(baseLabel).join(", ")})` : ""}</span></p>`).join("");
 }
 const openAtlases = ATLAS_ORDER.filter((aid) => openByAtlas[aid]);
 // The first row of each cell carries its anchor (a cell open over one base and conjectured over another has two rows).
@@ -2474,7 +2449,7 @@ ${PROBLEMS.length ? `<h2 id="problems">Problems and their history</h2><p>Problem
 // The pages of open cells: a row to the other atlases' pages and back to /open/.
 const OPEN_ATLAS_SUB = subnav("Open cells by atlas", [["Open", [["/open/", "Problems", "and conjectures"]]],
   ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [openPath(aid), fam, kind, aid]; })]]);
-const GUESS_INTRO = `<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>`;
+const GUESS_INTRO = `<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. A guess never contradicts what is known of the group: where the other atlas's value does not fit, it is corrected, and where the known facts cannot be compared with a guess, there is none. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>`;
 for (const aid of openAtlases) {
   const cs = openByAtlas[aid];
   page(openPath(aid), {

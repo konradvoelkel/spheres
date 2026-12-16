@@ -384,6 +384,9 @@ def constraints(A: Atlas) -> dict[tuple[Any, ...], list[dict[str, Any]]]:
                     ),
                     "status": r["status"],
                     "bases": bases,
+                    # p^e kills the p-primary part, for `primes` (a list, "odd" or "all")
+                    "primes": primes,
+                    "e": e,
                 }
             )
     return out

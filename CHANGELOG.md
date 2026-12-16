@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 — wild guesses agree with what is known
+
+- Konrad found π₂₇(S⁴) guessed as ℤ/4⊕ℤ/8 beside "contains ℤ/1365". A wild guess looked only at the proved values at a prime of
+  its own base. It now respects everything the atlas knows of the group: bounds, "nonzero", the rank, the 2-primary values of
+  the separate base, exponent rules, proved suspensions. A value that does not fit is corrected prime by prime
+  (π₂₇(S⁴): ℤ/8⊕ℤ/4⊕ℤ/9⊕ℤ/3⊕ℤ/5⊕ℤ/7⊕ℤ/13); where the known facts cannot be compared with a guess (sheaves, K-groups), there is
+  none. The build stops on a contradiction (`web/lib/guess.mjs`). Display only: no value of the atlas changed.
+- Layout: the header, the table on `/tables/` and the start page hold with wide system fonts too (GitHub's checks had failed on them).
+
 ## 2026-12-16 — No more "placeholders" on the site, a light/dark switch, one shape of button
 
 - Every Lean statement is on definitions since v0.5.0, so the site no longer counts placeholders (Konrad): the section, the two cards, the

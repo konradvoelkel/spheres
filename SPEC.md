@@ -1280,7 +1280,12 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   *Wild guess*: the guess and its reason. The guess for a cell is a value another atlas
   has there, as if the map in between were an isomorphism: a conjecture from the literature first,
   then a link at the same base, stabilization before realization and underlying, completion and
-  $C_2$ maps, real realization and fixed points last; with no link, $\mathbb{Z}/2$. Guesses are
+  $C_2$ maps, real realization and fixed points last; with no link, $\mathbb{Z}/2$. A guess never contradicts
+  what the atlas knows of the same group (Konrad, 2026-12-16; `web/lib/guess.mjs`): proved values at a prime, also
+  those of the 2-primary base, the rank, the bounds (*contains*, *surjects onto*, *nonzero*), exponent rules and
+  proved suspensions. The first link that fits is the guess; if none does, the best one is corrected prime by prime, and the
+  reason says so. Where a known fact cannot be compared (a sheaf, a K-group), the guess is the one known bound or there is
+  none. The build stops on a guess that contradicts a fact. Guesses are
   computed at build time (`g` per cell and state, reasons in `why`), drawn muted and italic in a
   dashed outline with ⚂ (a die; not "?", which means open) and the words "not mathematics", as on
   `/open/` (§13.22). A cell listed on `/open/` then links to its own row there (*Open problems*,
@@ -2117,7 +2122,7 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
 - **Wild guesses on `/open/`.** Each open cell without a value (`open_unknown`) shows, in its own column, the wild guess
   the explorer's drawer shows for it (§6.3): the same `guessFor`, the same reason, per base, bases with the
   same guess on one line. Muted, in a dashed outline, with the die ⚂ and the words "wild guess, not mathematics", never
-  in the colours of a value; a conjectured cell has a value and gets none. The rule is unchanged: the best-ranked link
+  in the colours of a value; a conjectured cell has a value and gets none. The rule is that of §6.3: the best-ranked link
   with a value (a conjecture first, then a link at the same base, then stabilization before realizations), else ℤ/2.
   So where every other atlas says 0, the guess is 0 ($\pi_{2,2}(S^{3,2})$ over Spec ℤ). Display only: no statement, no data.
 
