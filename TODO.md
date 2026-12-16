@@ -270,6 +270,8 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
+- [ ] Two pilots, planned 2026-12-16, nothing built: an atlas of the homotopy of the classical groups, and Ext over the Steenrod
+  algebra proved in Lean (`research/new-atlases-plan.md`; decisions D1–D5 in §6).
 - [ ] Parked (Konrad, 2026-12-16: not now): a page on the K(1)-local sphere and the $v_1$-periodic part of each stem,
   `research/k1-local-page.md`.
 - [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for what the
