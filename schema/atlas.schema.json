@@ -2580,6 +2580,8 @@
             "agda_hott",
             "agda_unimath",
             "cubical_agda",
+            "arend",
+            "rzk",
             "isabelle",
             "other_prover",
             "program"

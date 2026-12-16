@@ -1666,7 +1666,7 @@ const EFFORTS_BY = {};
 for (const ef of EFFORTS) for (const id of ef.about || []) (EFFORTS_BY[id] ||= []).push(ef);
 const SYSTEM_LABEL = { lean4_mathlib: "mathlib", lean4_project: "Lean 4 project", lean3: "Lean 3", lean2_hott: "Lean 2 (HoTT)",
   coq: "Coq/Rocq", coq_hott: "Coq/Rocq HoTT library", unimath: "UniMath (Coq/Rocq)", agda_hott: "HoTT-Agda", agda_unimath: "agda-unimath",
-  cubical_agda: "Cubical Agda", isabelle: "Isabelle/HOL", other_prover: "other prover", program: "program" };
+  cubical_agda: "Cubical Agda", arend: "Arend", rzk: "Rzk", isabelle: "Isabelle/HOL", other_prover: "other prover", program: "program" };
 const EFFORT_STATUS = { in_mathlib: "in mathlib", mathlib_pr_open: "pull request to mathlib open", project_in_progress: "in progress",
   project_complete: "complete", announced: "announced", available: "available", unmaintained: "not maintained", abandoned: "abandoned" };
 const urlLabel = (u) => u.replace(/^https:\/\//, "").replace(/\/$/, "");
@@ -1677,7 +1677,8 @@ const RESTS_ON = {};
 for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables]) for (const c of it.conditional_on || []) (RESTS_ON[c] ||= []).push(it.id);
 const aboutHtml = (ef) => (ef.about || []).map(itemLink).join(", ") +
   (RESTS_ON[ef.id] ? `${ef.about?.length ? "<br>" : ""}<span class="legend">Conditional on it:</span> ${RESTS_ON[ef.id].map(itemLink).join(", ")}` : "");
-const effortTable = (efs, tool = false) => !efs.length ? "<p>None recorded yet.</p>" :
+const effortsChecked = (efs) => `<p class="legend">Each row was checked against its sources on the date given there (${[...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ")}); what happened since may be missing. Corrections are welcome.</p>`;
+const effortTable = (efs, tool = false, checked = true) => !efs.length ? "<p>None recorded yet.</p>" :
   `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">${tool ? "Computes" : "States"}</th>` +
   `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th scope="col">Atlas items</th></tr></thead><tbody>${efs.map((ef) =>
     `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">${esc(EFFORT_STATUS[ef.status])}</span>${ef.unconfirmed ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see the note.">partly unconfirmed</span>` : ""}${ef.year ? ` <span class="legend">${ef.year}</span>` : ""}</th>` +
@@ -1685,12 +1686,18 @@ const effortTable = (efs, tool = false) => !efs.length ? "<p>None recorded yet.<
     `${tool && ef.extend ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>` : ""}${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>` +
     `<td>${tool ? `${ef.range ? inline(ef.range, ef.id) : ""}${ef.language ? `<br><span class="legend">${esc(ef.language)}${ef.license ? `, ${esc(ef.license)}` : ""}${ef.maintained === false ? ", not maintained" : ""}</span>` : ""}` : esc(SYSTEM_LABEL[ef.system])}</td>` +
     `<td>${whereHtml(ef)}</td><td>${esc((ef.people || []).join(", "))}</td><td>${aboutHtml(ef)}</td></tr>`).join("")}</tbody></table></div>` +
-  `<p class="legend">Each row was checked against its sources on the date given there (${[...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ")}); what happened since may be missing. Corrections are welcome.</p>`;
+  (checked ? effortsChecked(efs) : "");
 const STATUS_RANK = Object.keys(EFFORT_STATUS);
 EFFORTS.sort((a, b) => STATUS_RANK.indexOf(a.status) - STATUS_RANK.indexOf(b.status) || (b.year || 0) - (a.year || 0));
 const FORMAL = EFFORTS.filter((ef) => ef.kind === "formalization");
 const LEAN4 = FORMAL.filter((ef) => ef.system === "lean4_mathlib" || ef.system === "lean4_project");
+// The other proof systems in three groups, homotopy type theory first (Konrad, 2026-12-16). HoTT in Lean 2 and 3 stays
+// with Lean; a system named in no group falls under "Other", so no record can be lost.
 const OTHER_SYSTEMS = FORMAL.filter((ef) => !LEAN4.includes(ef));
+const HOTT_SYSTEMS = ["cubical_agda", "agda_unimath", "agda_hott", "coq_hott", "unimath", "arend", "rzk"];
+const IN_HOTT = OTHER_SYSTEMS.filter((ef) => HOTT_SYSTEMS.includes(ef.system));
+const IN_OLD_LEAN = OTHER_SYSTEMS.filter((ef) => ["lean2_hott", "lean3"].includes(ef.system));
+const IN_OTHER = OTHER_SYSTEMS.filter((ef) => !IN_HOTT.includes(ef) && !IN_OLD_LEAN.includes(ef));
 const TOOLS = EFFORTS.filter((ef) => ef.kind === "tool");
 // Targets for autoformalization groups: the statements, as generated, with their sources; also as JSON.
 const hasDiff = TARGETS.some((t) => t.difficulty);
@@ -2579,8 +2586,17 @@ ${mapRuleStmts.map((s) => `<details class="lean" id="${leanAnchor(s.key)}"><summ
     ? `This build has the audit for ${Object.values(LS.audit).reduce((a, b) => a + b, 0)} of the ${LS.statements} statements: ${Object.entries(LS.audit).map(([k, n]) => `${n} ${esc(k)}`).join(", ")} (each declaration with its axioms: <a href="/lean-audit.json"><code>/lean-audit.json</code></a>).`
     : "This build has no audit; the proof states above are read from the files."}</dd></dl>
 <h2 id="other-systems">Other proof systems</h2>
-<p>Homotopy groups of spheres have also been formalized synthetically, in homotopy type theory (Coq/Rocq, Agda, Cubical Agda), and elsewhere. These proofs do not port to mathlib directly, but they are worked-out formal arguments that a translation can follow.</p>
-${effortTable(OTHER_SYSTEMS)}`,
+<p>${plural(OTHER_SYSTEMS.length, "effort")} outside Lean 4: <a href="#other-hott">${IN_HOTT.length} in homotopy type theory</a>, <a href="#other-lean">${IN_OLD_LEAN.length} in older versions of Lean</a>, <a href="#other-rest">${IN_OTHER.length} in other systems</a>.</p>
+<h3 id="other-hott">HoTT</h3>
+<p>Homotopy type theory proves facts about homotopy groups of spheres synthetically, from its own axioms for types as spaces; the systems here are Cubical Agda, Agda, Coq/Rocq (with UniMath), Arend and Rzk. These proofs do not port to mathlib directly, but they are worked-out formal arguments that a translation can follow.${AGDA_AHEAD_HTML ? ` What they have and Lean does not yet: <a href="#agda-ahead">where cubical Agda is ahead</a>.` : ""}</p>
+${effortTable(IN_HOTT, false, false)}
+<h3 id="other-lean">Lean (also older Lean/mathlib versions)</h3>
+<p>The efforts in Lean 4 are above, under <a href="#mathlib">In mathlib and on the way</a>. These are the older ones, in Lean 2 and Lean 3; most of them are homotopy type theory too.</p>
+${effortTable(IN_OLD_LEAN, false, false)}
+<h3 id="other-rest">Other</h3>
+<p>Isabelle/HOL, HOL Light, Mizar, Metamath, and the certified parts of Kenzo.</p>
+${effortTable(IN_OTHER, false, false)}
+${effortsChecked(OTHER_SYSTEMS)}`,
 });
 writeLater.push(["lean/targets.json", JSON.stringify({ generated: B.version, targets: TARGETS_JSON }, null, 1)]);
 

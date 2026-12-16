@@ -25734,7 +25734,7 @@ efforts:
   - id: arend_lib_homotopy
     kind: formalization
     title: arend-lib — circle, Hopf construction, generalized Blakers–Massey
-    system: other_prover
+    system: arend
     status: project_complete
     what: ΩS¹≃ℤ; Hopf construction for connected H-spaces with total space ≃ join; modality-relative Blakers–Massey; spheres, joins, Eckmann–Hilton.
     where:
@@ -25752,12 +25752,12 @@ efforts:
       by: claude-opus-5-5
       sources:
         - https://github.com/JetBrains/arend-lib/tree/master/src/Homotopy
-    note: 'Cells: toda_unstable_table n1_i1. System: Arend. Last push 2025-02-28. Authors not checked.'
+    note: 'Cells: toda_unstable_table n1_i1. Last push 2025-02-28. Authors not checked.'
     unconfirmed: true
   - id: rzk_shott
     kind: formalization
     title: Rzk sHoTT — simplicial HoTT and synthetic ∞-categories
-    system: other_prover
+    system: rzk
     status: project_in_progress
     what: Segal and Rezk types, covariant families, the ∞-categorical Yoneda lemma, adjunctions, limits in Riehl–Shulman simplicial type theory.
     where:
@@ -25777,7 +25777,6 @@ efforts:
       sources:
         - https://github.com/rzk-lang/sHoTT
         - https://arxiv.org/abs/2309.08340
-    note: 'System: Rzk.'
   - id: isabelle_hol_homology
     kind: formalization
     title: Isabelle/HOL — HOL-Homology (singular homology, Brouwer degree, invariance of domain)

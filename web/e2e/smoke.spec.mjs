@@ -947,6 +947,9 @@ test("Lean roadmap: the summary, a placeholder row leads to its statements, item
   await expect(cards.nth(0).locator("h3")).toHaveText(/^\d+ formally proved with Lean$/);
   await expect(cards.nth(1).locator("h3")).toHaveText(/^\d+ formalized with Lean, not proved yet$/);
   await expect(cards.nth(4).locator("h3")).toHaveText(/^\d+ statement not formalized here$/);
+  // the other proof systems come in three groups, homotopy type theory first (Konrad, 2026-12-16)
+  await expect(page.locator("#other-systems ~ h3")).toHaveText(["HoTT", "Lean (also older Lean/mathlib versions)", "Other"]);
+  await expect(page.locator("#other-hott ~ .tablewrap").first().locator("#effort-arend_lib_homotopy, #effort-rzk_shott, #effort-unimath_circle_ktheory")).toHaveCount(3);
   // every card is a link to where its statements are listed (Konrad, 2026-12-07)
   const hrefs = await cards.locator("h3 > a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   expect(hrefs).toEqual(["#proved", "#by-atlas", "#by-atlas", "#placeholders", "#skipped"]);

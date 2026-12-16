@@ -1986,7 +1986,7 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
 
 - **`efforts`** (top level): one record per formalization or tool: `kind` (`formalization` | `tool`), `system`
   (mathlib, a Lean 4 project, Lean 2/3, Coq/Rocq and its HoTT library, UniMath, HoTT-Agda, agda-unimath, Cubical Agda,
-  Isabelle, another prover; `program` for tools), `status` (in mathlib, pull request open, complete, in progress,
+  Arend, Rzk, Isabelle, another prover; `program` for tools), `status` (in mathlib, pull request open, complete, in progress,
   announced, abandoned; tools: available, not maintained), `what` it states or computes, `where` (URLs, with
   declaration names), `people` as publicly credited, `about` (atlas item ids), `notions`, `translatable.to_mathlib`,
   for tools `range`, `language`, `license`, `maintained`, `extend`; and `checked` (date, by, sources read). A record
@@ -1999,7 +1999,7 @@ computed by machine and such programs may later be extended to give more. 𝔸¹
   `kind` to `system` and `status`.
 - **Site**: `/lean/` gains "In mathlib and on the way" (Lean 4 efforts), "Targets for autoformalization" (also as
   `/lean/targets.json`, with the generated Lean statements and the sources) and, at the bottom, "Other proof
-  systems"; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
+  systems", since 2026-12-16 in three groups: HoTT first, older Lean, other; a new page `/tools/` lists the tools; an item's Lean section links the efforts about it.
 - **Later** (Konrad: wanted, not now): a public Lake package, an axiom-free library separate from the placeholders, an
   honest definition of the classical stable stems, and algebra around $GW$, $W$, $K^M$, $K^{MW}$.
 
