@@ -9,8 +9,8 @@ export const supNum = (n) => [...String(n)].map((c) => (c === "-" ? "⁻" : SUP_
 export const subNum = (n) => [...String(n)].map((c) => (c === "-" ? "₋" : SUB_DIGITS[+c])).join("");
 /** 1 -> "1st", 2 -> "2nd", 11 -> "11th", 23 -> "23rd" */
 export function ordinal(n) {
-  const s = ["th", "st", "nd", "rd"],
-    v = n % 100;
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 /** "the circle" for n = 1, else "the n-sphere". */
@@ -175,8 +175,8 @@ export function asciiTex(tex) {
  *  better than one that loses its claim). The page's heading keeps the whole title. */
 export function shortTitle(t, max = 70) {
   if (t.length <= max) return t;
-  let depth = 0,
-    cut = -1;
+  let depth = 0;
+  let cut = -1;
   for (let i = 0; i < max; i++) {
     const c = t[i];
     if ("([{".includes(c)) depth++;

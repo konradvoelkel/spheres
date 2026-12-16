@@ -182,8 +182,8 @@ export function answerLine(a, pg, cells, st) {
 
 /** What a paged atlas holds, on its landing page before the sphere picker (SEO audit 2026-12-07, second round). */
 export function atlasIntro(a) {
-  const v = valuesIn(a),
-    n = B.counts.per_atlas[a.id] || 0;
+  const v = valuesIn(a);
+  const n = B.counts.per_atlas[a.id] || 0;
   return v
     ? `The atlas holds ${fmtN(v)} ${atlasWords(a.id)} homotopy groups with a value on ${a.pages.length} spheres, ` +
         `from ${plural(n, "result")}, each with its status and its source down to the theorem; the grid below shows ` +

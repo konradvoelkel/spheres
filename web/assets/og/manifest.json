@@ -1,94 +1,94 @@
 {
  "atlas-motivic-unstable": {
   "path": "/motivic-unstable/",
-  "inputs": "6a212734ad8a81ac"
+  "inputs": "55f15e8324cc4114"
  },
  "atlas-c2-unstable": {
   "path": "/c2-unstable/",
-  "inputs": "79d9fba37761391b"
+  "inputs": "a9191ec1d72b904c"
  },
  "atlas-classical-unstable": {
   "path": "/classical-unstable/",
-  "inputs": "b7c6e3314e237a5c"
+  "inputs": "a69d0f53b1a52d11"
  },
  "atlas-etale": {
   "path": "/etale/",
-  "inputs": "59779896f2b688db"
+  "inputs": "be6b8d0be045a11b"
  },
  "atlas-eta-periodic": {
   "path": "/eta-periodic/",
-  "inputs": "2bc1ea9d330bd1f2"
+  "inputs": "c082b08198a795ea"
  },
  "atlas-motivic-stable": {
   "path": "/motivic-stable/",
-  "inputs": "56a82c3c15feb35b"
+  "inputs": "76870af61f7cd3be"
  },
  "atlas-c2-stable": {
   "path": "/c2-stable/",
-  "inputs": "6b9f9fcf7a03aab5"
+  "inputs": "b966fb216f7f1669"
  },
  "atlas-classical-stable": {
   "path": "/classical-stable/",
-  "inputs": "efc129ce7f1358a1"
+  "inputs": "3ec2498d852d1500"
  },
  "section-maps": {
   "path": "/maps/",
-  "inputs": "4900145e422eb6e6"
+  "inputs": "0c323ec8ce60317a"
  },
  "section-open": {
   "path": "/open/",
-  "inputs": "c985118c990b7f0b"
+  "inputs": "db2c83644d1a3749"
  },
  "section-lean": {
   "path": "/lean/",
-  "inputs": "c7c51a7aae11bb33"
+  "inputs": "f857e2abeab3a0a9"
  },
  "section-tools": {
   "path": "/tools/",
-  "inputs": "85126c889b43311e"
+  "inputs": "287b0abe68be48bd"
  },
  "section-techniques": {
   "path": "/techniques/",
-  "inputs": "260190a487d6e588"
+  "inputs": "cfcda7996bb69ab7"
  },
  "section-tables": {
   "path": "/tables/",
-  "inputs": "28df7ca4a3b6354b"
+  "inputs": "389ab58459c1fb8d"
  },
  "section-notes": {
   "path": "/notes/",
-  "inputs": "46ee9e39f55e4019"
+  "inputs": "e4ee8d9031309dff"
  },
  "section-dissent": {
   "path": "/dissent/",
-  "inputs": "9e7e0045b602769f"
+  "inputs": "e15ad4e164b080e5"
  },
  "section-refs": {
   "path": "/refs/",
-  "inputs": "1d8d0ca906b2e154"
+  "inputs": "7a4de10f1fa76363"
  },
  "section-conventions": {
   "path": "/conventions/",
-  "inputs": "284bb98c73b028ca"
+  "inputs": "cf10136abe04e0c4"
  },
  "section-contribute": {
   "path": "/contribute/",
-  "inputs": "2417a98a61044e34"
+  "inputs": "64a50b69d6f009c2"
  },
  "section-about": {
   "path": "/about/",
-  "inputs": "88c37df3da7af459"
+  "inputs": "2023b145e22f3ccb"
  },
  "section-news": {
   "path": "/news/",
-  "inputs": "f23b03b222ad39e5"
+  "inputs": "3cfb2fd20bb79f42"
  },
  "section-submissions": {
   "path": "/submissions/",
-  "inputs": "0888016ff43a56f2"
+  "inputs": "dd59fac3297a18bd"
  },
  "default": {
   "path": "/",
-  "inputs": "5caf3082d09d207c"
+  "inputs": "485c6ce2e141cb7f"
  }
 }

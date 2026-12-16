@@ -16,13 +16,13 @@ export const kindOf = (aid) =>
 // The colours for a file that has no style.css (the concept map as an SVG of its own): those of the light theme.
 export const LIGHT = { motivic: "#3d58b0", c2: "#934489", classical: "#a3424a", etale: "#4f6377" };
 
-const BAR = 4,
-  GAP = 2,
-  H = 3 * BAR + 2 * GAP;
+const BAR = 4;
+const GAP = 2;
+const H = 3 * BAR + 2 * GAP;
 /** The bars of the sign in a box of 24 × 16; `color` gives a theory's colour as CSS. */
 export function signBars(aid, color = (t) => `var(--t-${t})`) {
-  const bars = BARS[familyOf(aid)] || [],
-    kind = kindOf(aid);
+  const bars = BARS[familyOf(aid)] || [];
+  const kind = kindOf(aid);
   const y0 = (H - bars.length * BAR - (bars.length - 1) * GAP) / 2;
   return bars
     .map((t, i) => {

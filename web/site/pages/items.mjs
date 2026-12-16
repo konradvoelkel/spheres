@@ -254,13 +254,13 @@ for (const f of B.families) {
 
 /** A table's answer: how many groups it gives, over which indices, laid out how, from which source. */
 function tableAnswer(t, matrix) {
-  const a = atlases[t.atlas],
-    cs = t.cells_rendered,
-    sk = a.source_keys,
-    tk = a.target_keys;
+  const a = atlases[t.atlas];
+  const cs = t.cells_rendered;
+  const sk = a.source_keys;
+  const tk = a.target_keys;
   const span = (v, xs) => {
-    const lo = Math.min(...xs),
-      hi = Math.max(...xs);
+    const lo = Math.min(...xs);
+    const hi = Math.max(...xs);
     return lo === hi ? `${v} = ${minus(lo)}` : `${v} from ${minus(lo)} to ${minus(hi)}`;
   };
   const scope = !cs.length
@@ -299,8 +299,8 @@ function tableAnswer(t, matrix) {
 function valuesMatrix(t) {
   const a = atlases[t.atlas];
   const cs = t.cells_rendered;
-  const sk = a.source_keys[0],
-    tk = a.target_keys[0];
+  const sk = a.source_keys[0];
+  const tk = a.target_keys[0];
   if (a.source_keys.length !== 1 || a.target_keys.length > 1 || !cs.length) return "";
   // the indices the table has, in order (the odd spheres of a p-primary table, the stems k ≡ 0, 1 mod 4 of Toda 2003)
   const range = (xs) => [...new Set(xs)].sort((x, y) => x - y);
@@ -410,8 +410,8 @@ for (const t of B.tables) {
 /** What a base rule does (SPEC §13.29), as HTML: from which base, at which localization, how the values arrive. */
 function baseRuleFacts(r) {
   const lm = locMark(r.localization);
-  const at = r.localization.at,
-    eta = !!r.localization.eta;
+  const at = r.localization.at;
+  const eta = !!r.localization.eta;
   const lw = eta ? `(${at},η)-complete` : `${at}-complete`;
   return (
     `from ${baseLabel(r.from_base)}: each ${lw} value known there` +

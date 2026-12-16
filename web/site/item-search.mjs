@@ -76,8 +76,8 @@ function seoTitle(it, kind, room = 70) {
   if (stmt) {
     // the item's title after the statement, without the group it names again ("the motivic stable group π₁,₀(𝟙) over ℝ"),
     // and the localization in the statement only where the title does not say it ("2-completed", "at the prime 2")
-    const full = groupPlain(it.group_tex),
-      g = full.replace(/\(.*\)$/, "");
+    const full = groupPlain(it.group_tex);
+    const g = full.replace(/\(.*\)$/, "");
     const rest = descText(lcFirst(t)).replace(
       new RegExp(`^(?:the [^π]*?)?(?:${reEsc(full)}|${reEsc(g)}(?= over| in|,))\\s*`),
       "",
@@ -119,8 +119,8 @@ const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).ma
  *  headings had kept the atlas's own words, "The 61-stem is trivial" under the title "π₆₁ˢ = 0: …"). Where the title
  *  starts with the item's own title, that part is typeset; a title that leads with a value is plain Unicode. */
 export function itemH1(it, kind) {
-  const t = seoTitle(it, kind, 999),
-    own = metaText(it.title); // the heading keeps the whole title (the <title> is cut)
+  const t = seoTitle(it, kind, 999);
+  const own = metaText(it.title); // the heading keeps the whole title (the <title> is cut)
   return t.startsWith(own) ? `${titleHtml(it)}${esc(descText(t.slice(own.length)))}` : esc(descText(t));
 }
 /** The newest of an item's own dates (when it was added, when it was last checked): its page's lastmod. */
@@ -151,8 +151,8 @@ const ldText = (md) =>
 function sourceFit(it, room) {
   const c = (it.citations || []).find((x) => refs[x.ref]);
   if (!c) return "";
-  const who = shortRef(refs[c.ref]),
-    loc = c.locator || "";
+  const who = shortRef(refs[c.ref]);
+  const loc = c.locator || "";
   const tries = [
     loc && `${who}, ${loc}`,
     loc && `${who}, ${loc.split(";")[0]}`,
@@ -188,8 +188,8 @@ const itemLead = (it, k) =>
  *  the status, for items whose description would otherwise be another's (SEO audit 2026-12-07: 11 were shared by
  *  sibling pages, such as the Röndigs results over Spec ℤ and over ℤ₍ₚ₎). */
 function itemDesc(it, k, distinct = false) {
-  const kind = KIND_WORDS_OF[k],
-    lead = itemLead(it, k);
+  const kind = KIND_WORDS_OF[k];
+  const lead = itemLead(it, k);
   const status = BOUND_ONLY.has(it.id) ? "Bound only" : STATUS_WORD[it.status];
   const named = lcFirst(stemWords(itemTitle(it)));
   // the first head that leaves room for the source
@@ -222,8 +222,8 @@ function supersededDesc(it, k, newer) {
 }
 /** An entry's name in a link: "the 82nd stable homotopy group of spheres" for "The 82-stem", else its own title. */
 export const entryName = (n) => {
-  const t = itemTitle(n),
-    w = stemWords(t);
+  const t = itemTitle(n);
+  const w = stemWords(t);
   return w !== t ? esc(descText(w)) : titleHtml(n);
 };
 /** The banner under a superseded item's heading. */
@@ -288,8 +288,8 @@ export function itemMeta(it, k) {
   const title =
     (newer ? "Superseded: " : "") + seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0));
   const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));
-  const path = itemUrl(it.id),
-    date = itemDate(it);
+  const path = itemUrl(it.id);
+  const date = itemDate(it);
   const cites = (it.citations || []).filter((c) => refs[c.ref]);
   const works = [...new Map(cites.map((c) => [c.ref, refs[c.ref]])).values()];
   // where the claim first appeared: the citation marked original, else the oldest work cited

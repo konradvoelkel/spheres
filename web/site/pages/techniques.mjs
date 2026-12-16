@@ -63,8 +63,8 @@ const sentencesFit = (text, max) => {
 function techDesc(t, n) {
   // not plainLabel: a script without a Unicode form keeps its ^ (Ω^VΣ^VY, not ΩVΣVY)
   const txt = (md) => metaText(md).replace(/([_^])([^\s{}\\])/g, (m, op, ch) => (op === "_" ? SUB : SUP)[ch] ?? m);
-  const sum = t.summary ? txt(t.summary.text) : "",
-    one = t.description ? txt(t.description).replace(/([^.])$/, "$1.") : "";
+  const sum = t.summary ? txt(t.summary.text) : "";
+  const one = t.description ? txt(t.description).replace(/([^.])$/, "$1.") : "";
   for (const d of [sentencesFit(sum, 160), sentencesFit(one, 160)]) if (d.length >= 50) return d;
   return (
     `How the ${SITE} uses ${t.label}: the method in brief, its sources` +

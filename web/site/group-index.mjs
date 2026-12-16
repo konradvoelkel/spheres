@@ -72,8 +72,8 @@ export const atlasHead = (aid) => `${cap(atlasWords(aid))} homotopy groups of sp
 // description, the atlas's own description added where it fits whole (SEO audit 2026-12-07).
 export const atlasTitle = (aid) => `Table of ${atlasWords(aid)} homotopy groups of spheres`;
 export function atlasDesc(a) {
-  const v = valuesIn(a),
-    n = B.counts.per_atlas[a.id] || 0;
+  const v = valuesIn(a);
+  const n = B.counts.per_atlas[a.id] || 0;
   let d = v
     ? `${fmtN(v)} ${atlasWords(a.id)} homotopy groups of spheres with a value, from ${plural(n, "result")}, each ` +
       "with its status and its source down to the theorem."

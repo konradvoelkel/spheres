@@ -305,8 +305,8 @@ function parse(toks, macros) {
     const real = atoms.filter((a) => a.cls !== "space");
     real.forEach((a, k) => {
       if (a.cls !== "bin") return;
-      const prev = real[k - 1]?.cls,
-        next = real[k + 1]?.cls;
+      const prev = real[k - 1]?.cls;
+      const next = real[k + 1]?.cls;
       if (
         !prev ||
         ["bin", "op", "rel", "open", "punct"].includes(prev) ||
@@ -318,11 +318,11 @@ function parse(toks, macros) {
     // At the top level a line may break after a relation or a binary operator, as KaTeX allows in inline math, and after
     // a comma (a list {26,48,72,…} is wider than a phone; UX review 2026-12-07): the
     // formula becomes unbreakable segments joined by <wbr> (style.css lets such a formula wrap, except in the grid).
-    const top = end === undefined && !script,
-      segs = [];
-    let html = "",
-      shape = "",
-      last = null;
+    const top = end === undefined && !script;
+    const segs = [];
+    let html = "";
+    let shape = "";
+    let last = null;
     for (const a of atoms) {
       if (a.cls === "space") {
         html += a.html;

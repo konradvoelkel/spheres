@@ -286,8 +286,8 @@ export function boundsLine(nz, items, note, noteText = note) {
  */
 export function htmlText(html, { gap = "", skip = [] } = {}) {
   const s = String(html);
-  let out = "",
-    i = 0;
+  let out = "";
+  let i = 0;
   for (;;) {
     const a = s.indexOf("<", i);
     if (a < 0) return out + s.slice(i);

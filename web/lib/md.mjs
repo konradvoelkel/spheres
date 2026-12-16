@@ -20,8 +20,8 @@ export function esc(s) {
 
 /** \allowbreak after each comma at brace depth 0 that is followed by explicit space (\, \: \; or "\ "). */
 export function allowBreaks(src) {
-  let out = "",
-    depth = 0;
+  let out = "";
+  let depth = 0;
   for (let i = 0; i < src.length; i++) {
     const c = src[i];
     if (c === "\\") {

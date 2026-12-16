@@ -285,8 +285,8 @@ for (const n of SPHERE_NS) {
     `${known.length ? "" : "what is known of each group"}; each with status and source.`,
     165,
   );
-  const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`,
-    sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
+  const sTitle = `π_{${n}+k}(${S}): homotopy groups of ${sphereWords(n)}`;
+  const sDesc = desc.length >= 50 ? desc : `${desc} The ${esc(atlasWords(a.id))} atlas.`;
   page(sphereUrl(n), {
     title: sTitle,
     description: sDesc,
@@ -348,8 +348,8 @@ function stemEntriesHtml(k) {
   );
   if (!es.length) return "";
   const li = (e) => {
-    const st = valueStmt(e, overBase(e)),
-      sup = SUPERSEDED_BY[e.id];
+    const st = valueStmt(e, overBase(e));
+    const sup = SUPERSEDED_BY[e.id];
     return (
       `<li><a href="${itemUrl(e.id)}">${titleHtml(e)}</a>${st ? `: ${esc(st)}` : ""} <span class="legend">(` +
       `${baseLabel(e.base.id)})</span> ${itemBadge(e)}` +

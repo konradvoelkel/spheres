@@ -31,9 +31,9 @@ export function cellLines(html) {
   html = html.replace(/<details\b(?![^>]*\bopen\b)[^>]*>\s*(<summary\b[\s\S]*?<\/summary>)[\s\S]*?<\/details>/g, "$1");
   const lines = [[]];
   const stack = [];
-  let word = 0,
-    open = false,
-    solidMax = 0;
+  let word = 0;
+  let open = false;
+  let solidMax = 0;
   const top = () => stack.at(-1) || { scale: 1, skip: false, solid: false };
   const flush = () => {
     if (open) {
@@ -116,8 +116,8 @@ export function cellLines(html) {
 const SPACE = 0.32;
 /** How many lines the pieces take at a width; a piece wider than that (a URL, a Lean name) breaks inside. */
 function wrapped(pieces, width) {
-  let n = 1,
-    x = 0;
+  let n = 1;
+  let x = 0;
   for (const p of pieces) {
     if (x && x + SPACE + p > width) {
       n++;
@@ -133,8 +133,8 @@ function wrapped(pieces, width) {
 const onOneLine = (pieces) => pieces.reduce((s, p) => s + p, 0) + SPACE * Math.max(0, pieces.length - 1);
 /** The least width at which the pieces fit on at most `n` lines (n > 1) without breaking one. */
 export function widthFor(pieces, n) {
-  let lo = Math.max(0, ...pieces),
-    hi = Math.max(lo, onOneLine(pieces));
+  let lo = Math.max(0, ...pieces);
+  let hi = Math.max(lo, onOneLine(pieces));
   if (wrapped(pieces, lo) <= n) return lo;
   for (let i = 0; i < 12; i++) {
     const mid = (lo + hi) / 2;
@@ -159,15 +159,15 @@ const CELL = /<(t[hd])\b([^>]*)>([\s\S]*?)(?=<\/t[hd]>|<t[hd]\b|$)/g;
 
 /** The table's cells by row, each with its column; cells over several columns say nothing about one and are left out. */
 function cellsOf(table) {
-  const rows = [],
-    busy = []; // busy: how many more rows a rowspan covers, by column
+  const rows = [];
+  const busy = []; // busy: how many more rows a rowspan covers, by column
   for (const [, row] of table.matchAll(ROW)) {
     const cells = [];
     let i = 0;
     for (const [, , attrs, html] of row.matchAll(CELL)) {
       while (busy[i] > 0) busy[i++]--;
-      const colspan = +(/colspan="(\d+)"/.exec(attrs)?.[1] || 1),
-        rowspan = +(/rowspan="(\d+)"/.exec(attrs)?.[1] || 1);
+      const colspan = +(/colspan="(\d+)"/.exec(attrs)?.[1] || 1);
+      const rowspan = +(/rowspan="(\d+)"/.exec(attrs)?.[1] || 1);
       if (colspan === 1) cells.push({ col: i, rowspan, ...cellLines(html), more: html.includes("<details") });
       for (let k = 0; k < colspan; k++, i++) if (rowspan > 1) busy[i] = rowspan - 1;
     }
@@ -179,10 +179,10 @@ function cellsOf(table) {
 
 /** The columns' minimum widths in rem (the cell's padding included), for a page whose text is `budget` rem wide. */
 export function columnWidths(table, budget, matrix = false) {
-  const rows = cellsOf(table),
-    cells = rows.flat();
-  const w = Array(Math.max(0, ...cells.map((c) => c.col + 1))).fill(2),
-    long = new Set();
+  const rows = cellsOf(table);
+  const cells = rows.flat();
+  const w = Array(Math.max(0, ...cells.map((c) => c.col + 1))).fill(2);
+  const long = new Set();
   for (const { col, lines } of cells) if (lines.some((l) => onOneLine(l) > (matrix ? 7 : SHORT))) long.add(col);
   for (const { col, lines, solid, more } of cells) {
     for (const pieces of lines) {
@@ -218,9 +218,9 @@ export function columnWidths(table, budget, matrix = false) {
     let best = null;
     // per row, the highest cell and the highest of the other columns
     const tops = rows.map((r) => {
-      let a = 0,
-        b = 0,
-        col = -1;
+      let a = 0;
+      let b = 0;
+      let col = -1;
       for (const c of r) {
         const h = height(c, w[c.col]);
         if (h > a) {

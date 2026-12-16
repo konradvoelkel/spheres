@@ -64,8 +64,8 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
       if (ld["@context"] !== "https://schema.org") throw new Error("no @context");
       // every @id a page points to is defined on the page or is one of the site's fixed nodes (home page); every Dataset
       // has a licence (Google Dataset Search needs name, description and, best, licence and a source or a distribution)
-      const nodes = ld["@graph"] || [ld],
-        defined = new Set(nodes.map((n) => n["@id"]).filter(Boolean));
+      const nodes = ld["@graph"] || [ld];
+      const defined = new Set(nodes.map((n) => n["@id"]).filter(Boolean));
       const site = new Set([
         `${ORIGIN}/#website`,
         `${ORIGIN}/#author`,
@@ -98,8 +98,8 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 }
 // Search: every indexable page has a title of its own and a description of a useful length; canonicals point to
 // pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.
-const seen = new Map(),
-  seenDesc = new Map();
+const seen = new Map();
+const seenDesc = new Map();
 const indexable = new Set();
 for (const [p, m] of pageMeta) {
   if (p === "/404/") continue;

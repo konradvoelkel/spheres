@@ -88,8 +88,8 @@ export function linksHtml(links, where) {
     );
   };
   const gs = [...groups.values()];
-  const known = gs.filter((ls) => ls[0].props?.length),
-    bare = gs.filter((ls) => !ls[0].props?.length);
+  const known = gs.filter((ls) => ls[0].props?.length);
+  const bare = gs.filter((ls) => !ls[0].props?.length);
   const nBare = bare.reduce((n, ls) => n + ls.length, 0);
   return (
     (known.length ? `<ul class="links">${known.map(line).join("")}</ul>` : "") +

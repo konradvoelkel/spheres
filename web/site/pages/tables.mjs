@@ -8,8 +8,8 @@ import { page, subnav } from "../frame.mjs";
 
 /** The range a table covers, per index: "n 1–8, i 1–12". */
 function tableRange(t) {
-  const lo = {},
-    hi = {};
+  const lo = {};
+  const hi = {};
   for (const c of t.cells)
     for (const [k, x] of Object.entries({ ...(c.target || {}), ...(c.source || {}) })) {
       if (typeof x !== "number") continue;

@@ -842,8 +842,8 @@ test(
       return [...document.querySelectorAll(".map-tools button")]
         .map((el) => {
           const r = el.getBoundingClientRect();
-          const x = r.x + r.width / 2,
-            y = r.y + r.height / 2;
+          const x = r.x + r.width / 2;
+          const y = r.y + r.height / 2;
           if (x < d.left || y < Math.max(d.top, 0) || y > Math.min(d.bottom, innerHeight)) return null;
           return document.elementFromPoint(x, y)?.closest("#drawer") ? "drawer" : el.textContent;
         })
@@ -1467,8 +1467,8 @@ test("proved in Lean per cell, an honest Completeness line, targets that are sti
   await expect(page.locator('#grid button.cell[aria-label^="i = 4, n = 3:"] .lean-mark')).toHaveCount(0);
   await expect(dd("Verification")).not.toContainText("proved in Lean");
   // both kinds of proof can be filtered (Konrad, 2026-12-16)
-  const inLean = page.locator("#grid .cell.lean"),
-    litOnly = page.locator('#grid .cell[data-status="proved"]:not(.lean)');
+  const inLean = page.locator("#grid .cell.lean");
+  const litOnly = page.locator('#grid .cell[data-status="proved"]:not(.lean)');
   const box = (v) => page.locator(`#controls input[name="status"][value="${v}"]`);
   await page.goto("/classical-unstable/?verif=checked&status=proved");
   await expect(box("lean")).toBeChecked();

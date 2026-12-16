@@ -19,9 +19,9 @@ export const KIND_WORDS = {
 
 /** Statements and skipped items by item id. */
 export function byItem(LN) {
-  const statements = {},
-    skipped = {},
-    companions = {};
+  const statements = {};
+  const skipped = {};
+  const companions = {};
   for (const s of LN.statements) (statements[s.item] ??= []).push(s);
   for (const s of LN.skipped) (skipped[s.item] ??= []).push(s);
   for (const c of LN.companions || []) for (const id of c.items) (companions[id] ??= []).push(c);
