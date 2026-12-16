@@ -103,65 +103,6 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
 
-/-- **The restriction to a smooth divisor commutes with a homomorphism for which the second divisor
-lies over the first** ((A3) (i) for the two valuations). -/
-theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommRing A₁]
-    [IsDomain A₁] [CommRing A₂] [IsDomain A₂] [CommRing A₁'] [IsDomain A₁'] [CommRing A₂']
-    [IsDomain A₂'] [Field F₁] [Algebra A₁ F₁] [IsFractionRing A₁ F₁] [Field F₂] [Algebra A₂ F₂]
-    [IsFractionRing A₂ F₂] [Field K₁] [Algebra A₁' K₁] [IsFractionRing A₁' K₁] [Field K₂]
-    [Algebra A₂' K₂] [IsFractionRing A₂' K₂] (y₁ : HeightOnePoint A₁) (y₂ : HeightOnePoint A₂)
-    (f₁ : A₁ →+* A₁') (hf₁ : Function.Surjective f₁) (hker₁ : RingHom.ker f₁ = y₁.asIdeal)
-    (f₂ : A₂ →+* A₂') (hf₂ : Function.Surjective f₂) (hker₂ : RingHom.ker f₂ = y₂.asIdeal)
-    (e : A₁ →+* A₂) (e' : A₁' →+* A₂') (he : ∀ a, f₂ (e a) = e' (f₁ a))
-    (he' : Function.Injective e') (ε : F₁ →+* F₂)
-    (hε : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) (ε' : K₁ →+* K₂)
-    (hε' : ∀ a, ε' (algebraMap A₁' K₁ a) = algebraMap A₂' K₂ (e' a))
-    (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : α₂.1 = S.map ε α₁.1) :
-    S.restrict y₂ F₂ f₂ hf₂ hker₂ K₂ α₂ = S.map ε' (S.restrict y₁ F₁ f₁ hf₁ hker₁ K₁ α₁) := by
-  let := ε.toAlgebra
-  have hmem : ∀ a : A₁, e a ∈ y₂.asIdeal ↔ a ∈ y₁.asIdeal := fun a ↦ by
-    rw [← hker₁, ← hker₂, RingHom.mem_ker, RingHom.mem_ker, he, map_eq_zero_iff e' he']
-  have := y₁.hasExtension F₁ y₂ e hε (Ideal.ext hmem)
-  obtain ⟨ρ₁, _, hρ₁⟩ := exists_isReduction y₁ F₁ f₁ K₁ hf₁ hker₁
-  obtain ⟨ρ₂, _, hρ₂⟩ := exists_isReduction y₂ F₂ f₂ K₂ hf₂ hker₂
-  rw [S.restrict_eq_specializeTo y₁ F₁ f₁ hf₁ hker₁ K₁ ρ₁ hρ₁,
-    S.restrict_eq_specializeTo y₂ F₂ f₂ hf₂ hker₂ K₂ ρ₂ hρ₂]
-  have hα₂ : S.map (algebraMap F₁ F₂) α₁.1 ∈ S.unramified (y₂.valuation F₂) := by
-    rw [show S.map (algebraMap F₁ F₂) α₁.1 = α₂.1 from hα.symm]
-    exact (S.mem_unramifiedOn_iff _).1 α₂.2 y₂
-  refine (congrArg _ (Subtype.ext hα)).trans
-    (S.specializeTo_map_algebraMap (y₁.valuation F₁) (y₁.exists_ord_eq_one F₁) ρ₁
-    (y₂.valuation F₂) (y₂.exists_ord_eq_one F₂) ρ₂ ε' (fun x z hxz ↦ ?_)
-    ⟨α₁.1, (S.mem_unramifiedOn_iff _).1 α₁.2 y₁⟩ hα₂)
-  obtain ⟨a, s, a', s', hs, ha, hs', h⟩ := exists_fraction x
-  have h0 : algebraMap A₂' K₂ (f₂ (e s)) ≠ 0 := by
-    rw [Ne, map_eq_zero_iff _ (IsFractionRing.injective A₂' K₂), ← RingHom.mem_ker, hker₂,
-      hmem]
-    exact hs
-  have key : ∀ (b : A₁) (b' : (y₁.valuation F₁).valuationSubring),
-      (b' : F₁) = algebraMap A₁ F₁ b → ε' (ρ₁ b') = algebraMap A₂' K₂ (f₂ (e b)) :=
-    fun b b' hb ↦ by rw [hρ₁ b b' hb, hε', he]
-  have hz : ∀ (b : A₁) (b' : (y₁.valuation F₁).valuationSubring),
-      (b' : F₁) = algebraMap A₁ F₁ b →
-        ∃ w : (y₂.valuation F₂).valuationSubring, (w : F₂) = ε b' ∧
-          ρ₂ w = algebraMap A₂' K₂ (f₂ (e b)) := fun b b' hb ↦ by
-    refine ⟨⟨_, y₂.valuation_algebraMap_le_one F₂ (e b)⟩, ?_, hρ₂ _ _ rfl⟩
-    rw [hb, hε]
-  obtain ⟨wa, hwa, ra⟩ := hz a a' ha
-  obtain ⟨ws, hws, rs⟩ := hz s s' hs'
-  have hmul : z * ws = wa := Subtype.ext <| by
-    change (z : F₂) * ws = wa
-    rw [hxz, hws, hwa]
-    change ε (x : F₁) * ε s' = ε a'
-    rw [← map_mul]
-    exact congrArg (fun w : (y₁.valuation F₁).valuationSubring ↦ ε (w : F₁)) h
-  have e1 := congrArg ρ₂ hmul
-  have e2 := congrArg (fun w ↦ ε' (ρ₁ w)) h
-  simp only [map_mul] at e1 e2
-  rw [rs, ra] at e1
-  rw [key s s' hs', key a a' ha] at e2
-  exact mul_right_cancel₀ h0 (e1.trans e2.symm)
-
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The flag of a class that comes from a field inside `C` is that class. -/
 theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F₀) {n : ℕ} :
@@ -193,22 +134,8 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
       F' χ' hχ' (fun _ ↦ rfl)]
     refine ih _ hz' F' χ' hχ' ((Ideal.Quotient.mk (Ideal.span {z 0})).comp ψ) _ ?_
     -- the step of a constant class
-    set y := divisorPoint (Ideal.Quotient.mk (Ideal.span {z 0})) Ideal.mk_ker (hz.apply_ne_zero 0)
-    obtain ⟨ρ, _, hρ⟩ := exists_isReduction y F (Ideal.Quotient.mk (Ideal.span {z 0})) F'
-      Ideal.Quotient.mk_surjective rfl
-    change S.restrict y F _ Ideal.Quotient.mk_surjective rfl F' β = _
-    rw [S.restrict_eq_specializeTo y F _ _ _ F' ρ hρ]
-    let ψ' : F₀ →+* (y.valuation F).valuationSubring :=
-      ((algebraMap C F).comp ψ).codRestrict _ fun a ↦ y.valuation_algebraMap_le_one F (ψ a)
-    have hmem : S.map ((y.valuation F).valuationSubring.subtype.comp ψ') α₀ ∈
-        S.unramified (y.valuation F) := by
-      rw [show (y.valuation F).valuationSubring.subtype.comp ψ' = (algebraMap C F).comp ψ from rfl,
-        ← hβ]
-      exact (S.mem_unramifiedOn_iff _).1 β.2 y
-    refine (congrArg _ (Subtype.ext hβ)).trans
-      ((S.specializeTo_map_of_trivial (y.valuation F) (y.exists_ord_eq_one F) ρ ψ' α₀ hmem).trans
-        (congrArg (fun φ ↦ S.map φ α₀) (RingHom.ext fun a ↦ ?_)))
-    exact hρ (ψ a) _ rfl
+    refine (S.evalAt_map_of_trivial _ F _ _ ψ α₀ β hβ).trans ?_
+    rw [RingHom.comp_assoc]
 
 /-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
@@ -297,9 +224,8 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
       (fun a ↦ ?_) _ _ ?_
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
       exact hj a
-    · exact S.map_restrict_of_parameter _ _ (Ideal.Quotient.mk (Ideal.span {x 0}))
-        Ideal.Quotient.mk_surjective rfl (Ideal.Quotient.mk (Ideal.span {z 0}))
-        Ideal.Quotient.mk_surjective rfl φ φ' (fun _ ↦ rfl) hinj φF hφF φF' hφF' α β hβ
+    · exact S.restrict_map _ _ _ rfl _ rfl φ φF hφF φF'
+        (fun a ↦ (hφF' (Ideal.Quotient.mk _ a)).symm) α β hβ
 
 end UnramifiedDatum
 

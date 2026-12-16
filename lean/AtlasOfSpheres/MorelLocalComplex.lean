@@ -16,6 +16,8 @@ that is essentially of finite type and formally smooth over `k`.
   `HeightOnePoint.height_asIdeal`). `y.valuation F` is its valuation on a fraction field `F`, and
   `A ⧸ p` has `y.ResidueField F` as fraction field. Points over points have valuations over
   valuations (`HeightOnePoint.hasExtension`).
+* `HeightOnePoint.reduction y F χ : 𝒪_y → K`: the extension of `χ : A → K` with kernel `p`, for a
+  field `K`; `𝒪_y`, the valuation ring, is the localization of `A` at `p`.
 * `UnramifiedTheory.unramifiedOn A F`: `M(A) = ⋂_y M(O_y)`; `unramifiedAway y₀ F`, the same
   without `y₀`.
 * `ResidueTheory.H1 y F n = M_n(F) / M_n(O_y)`, isomorphic to `M_{n-1}(κ(y))` by a residue
@@ -456,6 +458,62 @@ instance : IsFractionRing (A ⧸ y.asIdeal) (y.ResidueField F) := by
 
 end Valuation
 
+/-! #### Reduction along a homomorphism to a field -/
+
+section Reduction
+
+variable (y : HeightOnePoint A) (F : Type*) [Field F] [Algebra A F] [IsFractionRing A F]
+
+/-- The valuation ring of `y` is an algebra over `A`. -/
+instance : Algebra A (y.valuation F).valuationSubring :=
+  ((algebraMap A F).codRestrict (y.valuation F).valuationSubring.toSubring
+    (y.valuation_algebraMap_le_one F)).toAlgebra
+
+/-- **The valuation ring of `y` is the localization of `A` at `y`.** -/
+instance : IsLocalization.AtPrime (y.valuation F).valuationSubring y.asIdeal := by
+  let e : y.localRing F ≃ₐ[A] (y.valuation F).valuationSubring :=
+    AlgEquiv.ofCommutes
+      { toFun := fun x ↦ ⟨x.1, (y.valuation_le_one_iff_mem_localRing F x.1).2 x.2⟩
+        invFun := fun x ↦ ⟨x.1, (y.valuation_le_one_iff_mem_localRing F x.1).1 x.2⟩
+        left_inv := fun _ ↦ rfl
+        right_inv := fun _ ↦ rfl
+        map_mul' := fun _ _ ↦ rfl
+        map_add' := fun _ _ ↦ rfl } fun _ ↦ rfl
+  exact IsLocalization.isLocalization_of_algEquiv y.asIdeal.primeCompl e
+
+variable {K : Type*} [Field K] (χ : A →+* K) (hχ : RingHom.ker χ = y.asIdeal)
+
+/-- **The reduction along `χ`**: the extension to `𝒪_y` of a homomorphism `χ : A → K` to a field
+with kernel the prime of `y`. -/
+def reduction : (y.valuation F).valuationSubring →+* K :=
+  IsLocalization.lift (M := y.asIdeal.primeCompl) (g := χ) fun s ↦
+    isUnit_iff_ne_zero.2 fun h ↦ s.2 (hχ.le (RingHom.mem_ker.2 h))
+
+theorem reduction_algebraMap (a : A) : y.reduction F χ hχ (algebraMap A _ a) = χ a :=
+  IsLocalization.lift_eq _ a
+
+instance : IsLocalHom (y.reduction F χ hχ) := by
+  refine ⟨fun x hx ↦ ?_⟩
+  obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq y.asIdeal.primeCompl x
+  rw [IsLocalization.AtPrime.isUnit_mk'_iff _ y.asIdeal]
+  intro ha
+  rw [reduction, IsLocalization.lift_mk', show χ a = 0 from RingHom.mem_ker.1 (hχ.ge ha),
+    zero_mul] at hx
+  exact not_isUnit_zero hx
+
+/-- `y` is the kernel of `A → κ(y)`. -/
+theorem ker_toResidueField : RingHom.ker (y.toResidueField F) = y.asIdeal :=
+  Ideal.ext fun a ↦ RingHom.mem_ker.trans (y.toResidueField_eq_zero_iff F a)
+
+/-- The reduction along `A → κ(y)` is the residue map. -/
+theorem reduction_toResidueField :
+    y.reduction F (y.toResidueField F) (y.ker_toResidueField F) = IsLocalRing.residue _ :=
+  IsLocalization.ringHom_ext y.asIdeal.primeCompl <| RingHom.ext fun a ↦
+    y.reduction_algebraMap F _ (y.ker_toResidueField F) a
+
+end Reduction
+
+
 /-! ### The closed point of a divisor -/
 
 /-- The residue field of a local ring maps isomorphically onto a field onto which the ring
@@ -468,6 +526,22 @@ def _root_.AtlasOfSpheres.residueFieldEquivOfSurjective {R K : Type*} [CommRing 
     (RingHom.quotientKerEquivOfSurjective hf)
 
 section Closed
+
+/-- A discrete valuation ring has one point of codimension one. -/
+theorem eq_closed {B : Type*} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
+    (y : HeightOnePoint B) : y = closed B :=
+  ext ((closed B).eq_asIdeal_of_le _ y.asIdeal_ne_bot (le_maximalIdeal y.isPrime.ne_top))
+
+/-- `A ⧸ p → κ(A)`, the residue map of the divisor `A ⧸ p`. -/
+def quotientResidue [IsLocalRing A] (y : HeightOnePoint A) :
+    A ⧸ y.asIdeal →+* IsLocalRing.ResidueField A :=
+  Ideal.Quotient.lift _ (IsLocalRing.residue A) fun a ha ↦
+    (IsLocalRing.residue_eq_zero_iff a).2 (le_maximalIdeal y.isPrime.ne_top ha)
+
+theorem ker_quotientResidue [IsLocalRing A] (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)] :
+    RingHom.ker y.quotientResidue = (closed (A ⧸ y.asIdeal)).asIdeal :=
+  IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _
+    (Ideal.Quotient.lift_surjective_of_surjective _ _ IsLocalRing.residue_surjective))
 
 /-- For a discrete valuation ring `B` with fraction field `L`: the residue field of the closed
 point is that of `B`. -/

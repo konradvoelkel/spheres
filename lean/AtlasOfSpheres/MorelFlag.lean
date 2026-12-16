@@ -311,7 +311,7 @@ def step {A A' F F' : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [
     [IsFractionRing A F] [Field F'] [Algebra A' F'] [IsFractionRing A' F'] (f : A →+* A')
     (hf : Function.Surjective f) {π : A} (hker : RingHom.ker f = Ideal.span {π}) (hπ : π ≠ 0) :
     S.unramifiedOn A F →+ S.unramifiedOn A' F' :=
-  (S.restrict (divisorPoint f hker hπ) F f hf rfl F').codRestrict _ fun α ↦
+  (S.restrict (divisorPoint f hker hπ) F f rfl F').codRestrict _ fun α ↦
     S.restrict_mem_unramifiedOn (K := F') (divisorPoint f hker hπ) f hf rfl α
 
 theorem coe_step {A A' F F' : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A]
@@ -320,7 +320,7 @@ theorem coe_step {A A' F F' : Type u} [CommRing A] [IsRegularLocalRing A] [IsDom
     (hf : Function.Surjective f) {π : A} (hker : RingHom.ker f = Ideal.span {π}) (hπ : π ≠ 0)
     (α : S.unramifiedOn A F) :
     (S.step (F' := F') f hf hker hπ α : S.obj F') =
-      S.restrict (divisorPoint f hker hπ) F f hf rfl F' α :=
+      S.restrict (divisorPoint f hker hπ) F f rfl F' α :=
   rfl
 
 /-- The step commutes with isomorphisms. -/
@@ -339,8 +339,9 @@ theorem map_step {A₁ A₂ A₁' A₂' F₁ F₂ F₁' F₂' : Type u} [CommRin
     (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : S.map ε.toRingHom α₁.1 = α₂.1) :
     S.map ε'.toRingHom (S.step (F' := F₁') f₁ hf₁ hker₁ hπ₁ α₁).1 =
       (S.step (F' := F₂') f₂ hf₂ hker₂ hπ₂ α₂).1 :=
-  S.map_restrict (divisorPoint f₁ hker₁ hπ₁) (divisorPoint f₂ hker₂ hπ₂) f₁ hf₁ rfl f₂ hf₂ rfl
-    e e' he ε hε ε' hε' α₁ α₂ hα
+  (S.restrict_map (divisorPoint f₁ hker₁ hπ₁) (divisorPoint f₂ hker₂ hπ₂) f₁ rfl f₂ rfl
+    e.toRingHom ε.toRingHom hε ε'.toRingHom
+    (fun a ↦ (congrArg _ (he a)).trans (hε' _).symm) α₁ α₂ hα.symm).symm
 
 /-- **The restriction along the flag of a regular system of parameters**, `M(A) → M(K)` for
 `χ : A → K` onto a field: restriction to `x 0 = 0`, then to `x 1 = 0` in it, and so on. -/
@@ -602,7 +603,7 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
     (divisorPoint (Ideal.Quotient.mk (Ideal.span {y 0})) Ideal.mk_ker (hy.apply_ne_zero 0))
     (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective rfl
     (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective rfl
-    (divisorPoint g₀ hkg₀ hx01) g₀ hg₀ rfl (divisorPoint g₁ hkg₁ hy01) g₁ hg₁ rfl rfl α
+    (divisorPoint g₀ hkg₀ hx01) g₀ rfl (divisorPoint g₁ hkg₁ hy01) g₁ rfl rfl α
 
 /-- **Lemma 1.13 without permutations, matrices and `SL_n = E_n`.** -/
 private theorem flag_eq_flag_aux {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]

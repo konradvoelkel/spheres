@@ -13,6 +13,10 @@ Morel's Definition 1.9 (*`𝔸¹`-algebraic topology over a field*, manuscript, 
   field. Every map is a homomorphism of abelian groups (Remark 1.14).
 * `SpecializationTheory.specializeTo`: the specialization with values in a field `K`, along a local
   homomorphism `𝒪_v → K`; (A3) in this form.
+* `SpecializationTheory.evalAt`: the value of a class of `M(A)` along a homomorphism `A → K` to a
+  field whose kernel is a point of codimension one. One naturality theorem, `evalAt_map`, gives the
+  compatibility of specializations with every change of rings; `closedValue_natural` is that of
+  two specializations in a row.
 * `SpecializationTheory.A4At A F`: (A4) (i) and (ii) for one local ring `A` with fraction field
   `F`, in the ring form of `MorelLocalComplex.lean`.
 * `SpecializationTheory.A4 k`: `A4At` for every regular local ring of dimension two that is
@@ -87,14 +91,6 @@ def specializeTo : S.unramified v →+ S.obj K :=
 
 theorem specializeTo_apply (α : S.unramified v) :
     S.specializeTo v hv ρ α = S.map (ResidueField.lift ρ) (S.specialization v hv α) :=
-  rfl
-
-theorem map_specializeTo {L : Type u} [Field L] (j : K →+* L) [IsLocalHom (j.comp ρ)]
-    (α : S.unramified v) :
-    S.map j (S.specializeTo v hv ρ α) = S.specializeTo v hv (j.comp ρ) α := by
-  rw [specializeTo_apply, specializeTo_apply, S.toUnramifiedTheory.map_map]
-  refine congrArg (fun φ ↦ S.map φ (S.specialization v hv α)) (RingHom.ext fun r ↦ ?_)
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective r
   rfl
 
 /-- Specialization along the residue map is the specialization. -/
@@ -184,6 +180,144 @@ structure A4At : Prop where
         (S.specializeClosed A F y₁ ⟨S.specializeAt A F y₁ α, h₁⟩)
 
 end A4
+
+/-! ### The value of a class along a homomorphism to a field -/
+
+section EvalAt
+
+variable {A : Type u} [CommRing A] [IsDomain A] (y : HeightOnePoint A) (F : Type u) [Field F]
+  [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K] (χ : A →+* K)
+  (hχ : RingHom.ker χ = y.asIdeal)
+
+/-- **The value of a class of `M(A)` along `χ : A → K`**, a homomorphism to a field with kernel the
+prime of `y`: the specialization at `y`, read in `K`. -/
+def evalAt : S.unramifiedOn A F →+ S.obj K :=
+  (S.specializeTo (y.valuation F) (y.exists_ord_eq_one F) (y.reduction F χ hχ)).comp
+    (AddSubgroup.inclusion fun _ hx ↦ (S.mem_unramifiedOn_iff _).1 hx y)
+
+/-- **The value is natural** ((A3) (i)), for a homomorphism of rings `e : A → B` with compatible
+maps of the fraction fields and of the fields of values. -/
+theorem evalAt_map {B E L : Type u} [CommRing B] [IsDomain B] [Field E] [Algebra B E]
+    [IsFractionRing B E] [Field L] (z : HeightOnePoint B) (χ' : B →+* L)
+    (hχ' : RingHom.ker χ' = z.asIdeal) (e : A →+* B) (ε : F →+* E)
+    (hε : ∀ a, ε (algebraMap A F a) = algebraMap B E (e a)) (j : K →+* L)
+    (hj : ∀ a, χ' (e a) = j (χ a)) (α : S.unramifiedOn A F) (β : S.unramifiedOn B E)
+    (hβ : β.1 = S.map ε α.1) :
+    S.evalAt z E χ' hχ' β = S.map j (S.evalAt y F χ hχ α) := by
+  let := ε.toAlgebra
+  have hc : z.asIdeal.comap e = y.asIdeal := by
+    ext a
+    rw [Ideal.mem_comap, ← hχ', ← hχ, RingHom.mem_ker, RingHom.mem_ker, hj,
+      map_eq_zero_iff _ j.injective]
+  have := y.hasExtension F z e hε hc
+  have hβ' : S.map (algebraMap F E) α.1 ∈ S.unramified (z.valuation E) :=
+    (show β.1 = S.map (algebraMap F E) α.1 from hβ) ▸ (S.mem_unramifiedOn_iff _).1 β.2 z
+  have h : (z.reduction E χ' hχ').comp (algebraMap (y.valuation F).valuationSubring
+      (z.valuation E).valuationSubring) = j.comp (y.reduction F χ hχ) := by
+    refine IsLocalization.ringHom_ext y.asIdeal.primeCompl (RingHom.ext fun a ↦ ?_)
+    rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply,
+      y.reduction_algebraMap, ← hj, ← z.reduction_algebraMap E χ' hχ']
+    exact congrArg _ (Subtype.ext (hε a))
+  refine Eq.trans ?_ (S.specializeTo_map_algebraMap (y.valuation F)
+    (y.exists_ord_eq_one F) (y.reduction F χ hχ) (z.valuation E) (z.exists_ord_eq_one E)
+    (z.reduction E χ' hχ') j (fun x w hxw ↦ ?_) ⟨α.1, (S.mem_unramifiedOn_iff _).1 α.2 y⟩ hβ')
+  · exact congrArg (S.specializeTo (z.valuation E) _ (z.reduction E χ' hχ')) (Subtype.ext hβ)
+  · rw [← RingHom.comp_apply, ← h]
+    exact congrArg _ (Subtype.ext hxw)
+
+/-- The value along `A → K → L` is the value along `A → K`, mapped to `L`. -/
+theorem map_evalAt {L : Type u} [Field L] (j : K →+* L)
+    (h : RingHom.ker (j.comp χ) = y.asIdeal) (α : S.unramifiedOn A F) :
+    S.map j (S.evalAt y F χ hχ α) = S.evalAt y F (j.comp χ) h α :=
+  (S.evalAt_map y F χ hχ y _ h (RingHom.id A) (RingHom.id F) (fun _ ↦ rfl) j (fun _ ↦ rfl) α α
+    (S.toUnramifiedTheory.map_id_apply _).symm).symm
+
+/-- The value of a class that comes from a field inside `A` ((A3) (ii)). -/
+theorem evalAt_map_of_trivial {F₀ : Type u} [Field F₀] (ψ : F₀ →+* A) (x : S.obj F₀)
+    (α : S.unramifiedOn A F) (hα : α.1 = S.map ((algebraMap A F).comp ψ) x) :
+    S.evalAt y F χ hχ α = S.map (χ.comp ψ) x := by
+  let ψ' : F₀ →+* (y.valuation F).valuationSubring := (algebraMap A _).comp ψ
+  have hmem : S.map ((y.valuation F).valuationSubring.subtype.comp ψ') x ∈
+      S.unramified (y.valuation F) :=
+    hα ▸ (S.mem_unramifiedOn_iff _).1 α.2 y
+  change S.specializeTo _ _ _ _ = _
+  refine (congrArg _ (Subtype.ext hα)).trans ((S.specializeTo_map_of_trivial (y.valuation F)
+    (y.exists_ord_eq_one F) (y.reduction F χ hχ) ψ' x hmem).trans ?_)
+  exact congrArg (fun φ ↦ S.map φ x) (RingHom.ext fun a ↦ y.reduction_algebraMap F χ hχ (ψ a))
+
+end EvalAt
+
+section
+
+variable (A : Type u) [CommRing A] [IsDomain A] [IsLocalRing A] (F : Type u) [Field F]
+  [Algebra A F] [IsFractionRing A F]
+
+omit [IsLocalRing A] in
+/-- The specialization at `y` is the value along `A → κ(y)`. -/
+theorem specializeAt_eq_evalAt (y : HeightOnePoint A) (α : S.unramifiedOn A F) :
+    S.specializeAt A F y α = S.evalAt y F (y.toResidueField F) (y.ker_toResidueField F) α := by
+  simp only [evalAt, y.reduction_toResidueField, AddMonoidHom.comp_apply, S.specializeTo_residue]
+  rfl
+
+omit [IsLocalRing A] in
+/-- A class of the residue field of a smooth divisor that is unramified at its closed point is
+unramified on the divisor. -/
+theorem mem_unramifiedOn_quotient (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
+    {x : S.obj (y.ResidueField F)} (hx : x ∈ S.unramified (y.closedValuation F)) :
+    x ∈ S.unramifiedOn (A ⧸ y.asIdeal) (y.ResidueField F) :=
+  (S.mem_unramifiedOn_iff _).2 fun z ↦ by
+    rw [z.eq_closed]
+    exact hx
+
+/-- **The value at the closed point through the divisor `y`**, as a value along
+`A ⧸ y → κ(A)`. -/
+theorem map_specializeClosed (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
+    (x : S.unramified (y.closedValuation F)) :
+    S.map (y.closedResidueEquiv F).symm.toRingHom (S.specializeClosed A F y x) =
+      S.evalAt (HeightOnePoint.closed (A ⧸ y.asIdeal)) (y.ResidueField F) y.quotientResidue
+        y.ker_quotientResidue ⟨x.1, S.mem_unramifiedOn_quotient A F y x.2⟩ := by
+  have h : ∀ b, (y.closedResidueEquiv F).symm.toRingHom
+      ((HeightOnePoint.closed (A ⧸ y.asIdeal)).toResidueField (y.ResidueField F) b) =
+        y.quotientResidue b := fun b ↦ by
+    obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
+    exact (RingEquiv.symm_apply_eq _).2 rfl
+  have := S.evalAt_map (HeightOnePoint.closed (A ⧸ y.asIdeal)) (y.ResidueField F) _
+    (HeightOnePoint.ker_toResidueField _ _) _ _ y.ker_quotientResidue (RingHom.id _) (RingHom.id _)
+    (fun _ ↦ rfl) (y.closedResidueEquiv F).symm.toRingHom (fun b ↦ (h b).symm)
+    ⟨x.1, S.mem_unramifiedOn_quotient A F y x.2⟩ _ (S.toUnramifiedTheory.map_id_apply _).symm
+  rw [this]
+  simp only [evalAt, HeightOnePoint.reduction_toResidueField, AddMonoidHom.comp_apply,
+    S.specializeTo_residue]
+  rfl
+
+/-- **The value at the closed point through a divisor is natural** for local homomorphisms
+`φ : A → B`, when the divisor `z` of `B` lies over the divisor `y` of `A`. -/
+theorem closedValue_natural {A F B E : Type u} [CommRing A] [IsDomain A] [IsLocalRing A] [Field F]
+    [Algebra A F] [IsFractionRing A F] [CommRing B] [IsDomain B] [IsLocalRing B] [Field E]
+    [Algebra B E] [IsFractionRing B E] (φ : A →+* B) [IsLocalHom φ] (ε : F →+* E)
+    (hε : ∀ a, ε (algebraMap A F a) = algebraMap B E (φ a)) (y : HeightOnePoint A)
+    (z : HeightOnePoint B) (hyz : z.asIdeal.comap φ = y.asIdeal)
+    [IsDiscreteValuationRing (A ⧸ y.asIdeal)] [IsDiscreteValuationRing (B ⧸ z.asIdeal)]
+    (α : S.unramifiedOn A F) (β : S.unramifiedOn B E) (hβ : β.1 = S.map ε α.1)
+    (h : S.specializeAt A F y α ∈ S.unramified (y.closedValuation F))
+    (h' : S.specializeAt B E z β ∈ S.unramified (z.closedValuation E)) :
+    S.map (z.closedResidueEquiv E).symm.toRingHom
+        (S.specializeClosed B E z ⟨S.specializeAt B E z β, h'⟩) =
+      S.map (ResidueField.map φ) (S.map (y.closedResidueEquiv F).symm.toRingHom
+        (S.specializeClosed A F y ⟨S.specializeAt A F y α, h⟩)) := by
+  let q : A ⧸ y.asIdeal →+* B ⧸ z.asIdeal := Ideal.quotientMap _ φ hyz.ge
+  have hq : Function.Injective q := Ideal.quotientMap_injective' hyz.le
+  let κ : y.ResidueField F →+* z.ResidueField E := IsFractionRing.map hq
+  have hκ : ∀ a, κ (algebraMap _ _ a) = algebraMap _ _ (q a) := fun a ↦ IsLocalization.map_eq _ a
+  rw [S.map_specializeClosed, S.map_specializeClosed]
+  refine S.evalAt_map _ _ _ _ _ _ _ q κ hκ _ (fun a ↦ ?_) _ _ ?_
+  · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+    rfl
+  · change S.specializeAt B E z β = S.map κ (S.specializeAt A F y α)
+    rw [S.specializeAt_eq_evalAt, S.specializeAt_eq_evalAt]
+    exact S.evalAt_map y F _ _ z _ _ φ ε hε κ (fun a ↦ (hκ (Ideal.Quotient.mk _ a)).symm) α β hβ
+
+end
 
 /-- **The axiom (A4) over `k`**: `A4At` for every regular local ring of dimension two that is
 essentially smooth over `k` and has a residue field separable over `k`. -/
