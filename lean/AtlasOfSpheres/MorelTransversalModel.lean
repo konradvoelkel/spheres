@@ -15,9 +15,10 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `A` is a regular local ring of dimension two, essentially of finite type over a field `k` with a
 separably generated residue field `κ`, and `π, y` is a regular system of parameters. After the
-étale extension `A → A'` which adds a copy of `κ` (`ForTauCeti/RingTheory/RegularLocalRing/EtaleCoordinates.lean`), the coordinates
+étale extension `A → A'` which adds a copy of `κ`
+(`ForTauCeti/RingTheory/RegularLocalRing/EtaleCoordinates.lean`), the coordinates
 `κ[T₁, T₂]_(T) → A'` are essentially étale, so `A'` maps to `κ⟦t⟧⟦X⟧` by `T₁ ↦ X`,
-`T₂ ↦ t + X ^ N`. No structure theorem for the completion is needed:
+`T₂ ↦ t + X ^ N` (`exists_lift_shearMap`). No structure theorem for the completion is needed:
 
 * the map is injective, as `A'` is quasi-finite over `κ[T₁, T₂]_(T)`, where it is injective;
 * for a given `a ≠ 0` and `N` large, `a` does not vanish mod `t`, for the same reason.
@@ -169,7 +170,214 @@ theorem exists_lift_powerSeries {R S B : Type*} [CommRing R] [CommRing S] [CommR
 
 end Series
 
+/-! ### Maps from the local ring at the origin -/
+
+section Origin
+
+variable {κ : Type u} [Field κ] {n : ℕ}
+
+/-- Homomorphisms from the local ring of affine space at the origin agree if they agree on the
+constants and the coordinates. -/
+theorem originLocalRing_ringHom_ext {S : Type*} [CommRing S] {f g : OriginLocalRing κ n →+* S}
+    (hC : ∀ c : κ, f (algebraMap κ _ c) = g (algebraMap κ _ c))
+    (hX : ∀ i, f (algebraMap (MvPolynomial (Fin n) κ) _ (.X i)) =
+      g (algebraMap (MvPolynomial (Fin n) κ) _ (.X i))) : f = g :=
+  IsLocalization.ringHom_ext (originIdeal κ n).primeCompl <| MvPolynomial.ringHom_ext (fun c ↦ by
+    have h := hC c
+    rwa [IsScalarTower.algebraMap_apply κ (MvPolynomial (Fin n) κ) (OriginLocalRing κ n)] at h) hX
+
+/-- A power series lies in the maximal ideal if its constant coefficient does. -/
+theorem mem_maximalIdeal_powerSeries_iff {R : Type*} [CommRing R] [IsLocalRing R] {f : R⟦X⟧} :
+    f ∈ maximalIdeal R⟦X⟧ ↔ PowerSeries.constantCoeff f ∈ maximalIdeal R := by
+  rw [mem_maximalIdeal, mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff,
+    PowerSeries.isUnit_iff_constantCoeff]
+
+variable (κ) in
+/-- `κ[T₁, T₂]_(T) → κ⟦t⟧`, `T₁ ↦ 0`, `T₂ ↦ t`. -/
+def axisMap : OriginLocalRing κ 2 →ₐ[κ] κ⟦X⟧ :=
+  coordinateMap ![0, PowerSeries.X]
+    (by simp [-mem_maximalIdeal, Fin.forall_fin_two, mem_maximalIdeal_powerSeries_iff])
+
+variable (κ) in
+/-- `κ[T₁, T₂]_(T) → κ⟦t⟧⟦X⟧`, `T₁ ↦ X`, `T₂ ↦ t + X ^ (N + 1)`. -/
+def shearMap (N : ℕ) : OriginLocalRing κ 2 →ₐ[κ] κ⟦X⟧⟦X⟧ :=
+  coordinateMap ![PowerSeries.X, PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ (N + 1)]
+    (by simp [-mem_maximalIdeal, Fin.forall_fin_two, mem_maximalIdeal_powerSeries_iff])
+
+/-- The constant coefficient of the coordinate map. -/
+theorem constantCoeff_comp_shearMap (N : ℕ) :
+    (PowerSeries.constantCoeff (R := κ⟦X⟧)).comp (shearMap κ N).toRingHom =
+      (axisMap κ).toRingHom := by
+  refine originLocalRing_ringHom_ext (fun c ↦ ?_) fun i ↦ ?_
+  · change PowerSeries.constantCoeff (shearMap κ N _) = axisMap κ _
+    rw [AlgHom.commutes, AlgHom.commutes]
+    rfl
+  · change PowerSeries.constantCoeff (shearMap κ N _) = axisMap κ _
+    rw [shearMap, axisMap, coordinateMap_X, coordinateMap_X]
+    fin_cases i <;> simp
+
+/-- Modulo `t` the coordinate map is `T₁ ↦ X`, `T₂ ↦ X ^ (N + 1)`. -/
+theorem map_constantCoeff_shearMap (N : ℕ) (P : MvPolynomial (Fin 2) κ) :
+    PowerSeries.map (PowerSeries.constantCoeff (R := κ)) (shearMap κ N (algebraMap _ _ P)) =
+      MvPolynomial.aeval ![PowerSeries.X, PowerSeries.X ^ (N + 1)] P := by
+  rw [shearMap, coordinateMap_algebraMap]
+  refine RingHom.congr_fun (f := (PowerSeries.map (PowerSeries.constantCoeff (R := κ))).comp
+    (MvPolynomial.aeval _).toRingHom) (g := (MvPolynomial.aeval _).toRingHom)
+    (MvPolynomial.ringHom_ext (fun c ↦ ?_) fun i ↦ ?_) P
+  · simp [PowerSeries.algebraMap_apply]
+  · fin_cases i <;> simp
+
+section QuasiFinite
+
+variable {B : Type u} [CommRing B] [IsDomain B] [Algebra (OriginLocalRing κ n) B]
+  [Algebra.QuasiFinite (OriginLocalRing κ n) B]
+
+/-- A nonzero prime of a domain that is quasi-finite over the local ring of affine space at the
+origin contains a nonzero polynomial. -/
+theorem exists_polynomial_mem_of_ne_bot {q : Ideal B} [q.IsPrime] (hq : q ≠ ⊥) :
+    ∃ P : MvPolynomial (Fin n) κ, P ≠ 0 ∧
+      algebraMap (OriginLocalRing κ n) B (algebraMap _ _ P) ∈ q := by
+  have hunder : q.under (OriginLocalRing κ n) ≠ ⊥ := fun h ↦ hq <| by
+    have hbot : (⊥ : Ideal B).under (OriginLocalRing κ n) = ⊥ :=
+      le_bot_iff.1 (h ▸ Ideal.comap_mono bot_le)
+    exact (Algebra.QuasiFinite.eq_of_le_of_under_eq ⊥ q bot_le (hbot.trans h.symm)).symm
+  obtain ⟨r, hr, hr0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hunder
+  obtain ⟨⟨P, s⟩, hs⟩ := IsLocalization.surj (originIdeal κ n).primeCompl r
+  refine ⟨P, fun h ↦ hr0 ?_, ?_⟩
+  · rw [h, map_zero] at hs
+    exact (mul_eq_zero.1 hs).resolve_right (IsLocalization.map_units _ s).ne_zero
+  · rw [← hs, map_mul]
+    exact q.mul_mem_right _ hr
+
+/-- Over such a domain a homomorphism is injective if no nonzero polynomial goes to zero. -/
+theorem injective_of_forall_polynomial {S : Type*} [CommRing S] [IsDomain S] (f : B →+* S)
+    (hf : ∀ P : MvPolynomial (Fin n) κ,
+      f (algebraMap (OriginLocalRing κ n) B (algebraMap _ _ P)) = 0 → P = 0) :
+    Function.Injective f := by
+  have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
+  by_contra h
+  obtain ⟨P, hP, hPf⟩ := exists_polynomial_mem_of_ne_bot (κ := κ) (n := n)
+    (mt (RingHom.injective_iff_ker_eq_bot f).2 h)
+  exact hP (hf P hPf)
+
+end QuasiFinite
+
+/-- An element `b ≠ 0` of a domain quasi-finite over `κ[T₁, T₂]_(T)` does not vanish under any
+extension of `T₁ ↦ X`, `T₂ ↦ X ^ (N + 1)`, if `N` is large. -/
+theorem exists_forall_map_ne_zero {B : Type u} [CommRing B] [IsDomain B] [IsNoetherianRing B]
+    [Algebra (OriginLocalRing κ 2) B] [Algebra.QuasiFinite (OriginLocalRing κ 2) B] {b : B}
+    (hb : b ≠ 0) : ∃ N : ℕ, ∀ r : B →+* κ⟦X⟧,
+      (∀ P : MvPolynomial (Fin 2) κ, r (algebraMap (OriginLocalRing κ 2) B (algebraMap _ _ P)) =
+        MvPolynomial.aeval ![PowerSeries.X, PowerSeries.X ^ (N + 1)] P) → r b ≠ 0 := by
+  -- a nonzero polynomial in each of the finitely many minimal primes over `b`
+  have hfin := (Ideal.span {b}).finite_minimalPrimes_of_isNoetherianRing B
+  have hP : ∀ p ∈ (Ideal.span {b}).minimalPrimes, ∃ P : MvPolynomial (Fin 2) κ, P ≠ 0 ∧
+      algebraMap (OriginLocalRing κ 2) B (algebraMap _ _ P) ∈ p := fun p hp ↦ by
+    have := hp.1.1
+    exact exists_polynomial_mem_of_ne_bot fun h ↦
+      hb ((Submodule.mem_bot B).1 (h ▸ hp.1.2 (Ideal.mem_span_singleton_self b)))
+  choose! P hP0 hPp using hP
+  refine ⟨hfin.toFinset.sup fun p ↦ (P p).degreeOf 0, fun r hr hrb ↦ ?_⟩
+  have : (RingHom.ker r).IsPrime := RingHom.ker_isPrime r
+  obtain ⟨p, hp, hpr⟩ := Ideal.exists_minimalPrimes_le (I := Ideal.span {b}) (J := RingHom.ker r)
+    ((Ideal.span_singleton_le_iff_mem _).2 hrb)
+  exact aeval_X_pow_ne_zero κ (hP0 p hp) (Nat.lt_succ_of_le
+    (Finset.le_sup (f := fun p ↦ (P p).degreeOf 0) (hfin.mem_toFinset.2 hp)))
+    ((hr _).symm.trans (hpr (hPp p hp)))
+
+end Origin
+
 /-! ### The model -/
+
+/-- **The extension of the coordinate map to `A'`**: a homomorphism `A' → κ⟦t⟧⟦X⟧` that is
+`T₁ ↦ X`, `T₂ ↦ t + X ^ (N + 1)` on the coordinates and the residue map modulo `(t, X)`. -/
+theorem exists_lift_shearMap {k A : Type u} [Field k] [CommRing A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] (C : CoefficientExtension k A) {x : Fin 2 → A}
+    (hx : IsRegularParameters x) (N : ℕ) :
+    ∃ f : C.ring →+* (ResidueField A)⟦X⟧⟦X⟧,
+      (∀ r, f (C.coordinates hx r) = shearMap (ResidueField A) N r) ∧
+      ∀ a : A, PowerSeries.constantCoeff (PowerSeries.constantCoeff (f (algebraMap A C.ring a))) =
+        residue A a := by
+  let : Algebra (OriginLocalRing (ResidueField A) 2) C.ring :=
+    (C.coordinates hx).toRingHom.toAlgebra
+  have : Algebra.FormallyEtale (OriginLocalRing (ResidueField A) 2) C.ring :=
+    (C.formallyEtale_coordinates hx).1
+  -- the residue map of `A'`
+  let e := RingEquiv.ofBijective _ C.residueMap_bijective
+  let ρ : C.ring →+* ResidueField A := e.symm.toRingHom.comp (residue C.ring)
+  have hρκ : ∀ c, ρ (algebraMap (ResidueField A) C.ring c) = c := fun c ↦
+    e.symm_apply_eq.2 (C.residue_algebraMap c)
+  have hρA : ∀ a, ρ (algebraMap A C.ring a) = residue A a := fun a ↦
+    e.symm_apply_eq.2 (ResidueField.map_residue _ a).symm
+  -- lift to `κ⟦t⟧`, then to `κ⟦t⟧⟦X⟧`
+  obtain ⟨g, hg, hgρ⟩ := exists_lift_powerSeries (S := C.ring) (axisMap _).toRingHom ρ <| by
+    refine originLocalRing_ringHom_ext (fun c ↦ ?_) fun i ↦ ?_
+    · change ρ (C.coordinates hx _) = PowerSeries.constantCoeff (axisMap _ _)
+      rw [AlgHom.commutes, AlgHom.commutes, hρκ]
+      rfl
+    · change ρ (C.coordinates hx _) = PowerSeries.constantCoeff (axisMap _ _)
+      rw [C.coordinates_X, hρA, (residue_eq_zero_iff _).2 (hx.mem_maximalIdeal i), axisMap,
+        coordinateMap_X]
+      fin_cases i <;> simp
+  obtain ⟨f, hf, hfg⟩ := exists_lift_powerSeries (S := C.ring) (shearMap _ N).toRingHom g
+    (hg.trans (constantCoeff_comp_shearMap N).symm)
+  exact ⟨f, RingHom.congr_fun hf, fun a ↦ by
+    rw [← hρA, ← hgρ, ← hfg]
+    rfl⟩
+
+/-- `κ⟦t⟧` is the valuation ring of a discrete valuation of its fraction field. -/
+theorem exists_powerSeries_equiv_valuationSubring (κ : Type u) [Field κ] :
+    ∃ (v : Valuation (FractionRing κ⟦X⟧) ℤᵐ⁰) (e : κ⟦X⟧ ≃+* v.valuationSubring),
+      v.ord ((e PowerSeries.X : v.valuationSubring) : FractionRing κ⟦X⟧) = 1 ∧
+      IsAdicComplete (maximalIdeal v.valuationSubring) v.valuationSubring := by
+  set y := HeightOnePoint.closed κ⟦X⟧ with hy
+  let e : κ⟦X⟧ ≃+* (y.valuation (FractionRing κ⟦X⟧)).valuationSubring :=
+    (IsLocalization.atUnits κ⟦X⟧ y.asIdeal.primeCompl fun _ hs ↦
+      notMem_maximalIdeal.1 hs).toRingEquiv
+  refine ⟨_, e, y.ord_unit _ PowerSeries.X (by
+    rw [hy, HeightOnePoint.asIdeal_closed, PowerSeries.maximalIdeal_eq_span_X]), ?_⟩
+  have h : IsAdicComplete (maximalIdeal κ⟦X⟧) κ⟦X⟧ := by
+    rw [PowerSeries.maximalIdeal_eq_span_X]
+    infer_instance
+  rw [← map_ringEquiv_maximalIdeal e]
+  exact (IsAdicComplete.congr_ringEquiv (maximalIdeal κ⟦X⟧) e).2 h
+
+/-- **A homomorphism to `κ⟦t⟧⟦X⟧` as a model**: `π ↦ X`, `y ↦ t + X ^ (N + 1)` for generators `π`,
+`y` of the maximal ideal, injective and onto on residue fields. -/
+theorem exists_transversalModel_of_powerSeries {A κ : Type u} [CommRing A] [IsLocalRing A]
+    [Field κ] {π y : A} (hgen : maximalIdeal A = Ideal.span {π, y}) (f : A →+* κ⟦X⟧⟦X⟧)
+    (hf : Function.Injective f) (hπ : f π = PowerSeries.X) {N : ℕ}
+    (hy : f y = PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ (N + 1))
+    (hres : ∀ c : κ, ∃ a, PowerSeries.constantCoeff (PowerSeries.constantCoeff (f a)) = c) :
+    ∃ D : TransversalModel A π, ∀ a, PowerSeries.C D.ϖ ∣ D.φ a →
+      PowerSeries.map (PowerSeries.constantCoeff (R := κ)) (f a) = 0 := by
+  obtain ⟨v, e, hv, hcomplete⟩ := exists_powerSeries_equiv_valuationSubring κ
+  let φ : A →+* PowerSeries v.valuationSubring := (PowerSeries.map e.toRingHom).comp f
+  have hφπ : φ π = PowerSeries.X := by
+    rw [RingHom.comp_apply, hπ, PowerSeries.map_X]
+  have hφy : φ y = PowerSeries.C (e PowerSeries.X) + PowerSeries.X * PowerSeries.X ^ N := by
+    rw [RingHom.comp_apply, hy, map_add, map_pow, PowerSeries.map_C, PowerSeries.map_X, pow_succ']
+    rfl
+  refine ⟨{ K := FractionRing κ⟦X⟧, v := v, ϖ := e PowerSeries.X, ord_ϖ := hv, φ := φ,
+            injective := (PowerSeries.map_injective e.toRingHom e.injective).comp hf
+            map_generator := hφπ, map_maximalIdeal := ?_, residue_surjective := fun c ↦ ?_ },
+    fun a hdvd ↦ ?_⟩
+  · rw [hgen, Ideal.map_span, Set.image_pair, hφπ, hφy, Ideal.span_pair_add_left_mul,
+      Ideal.span_pair_comm]
+  · obtain ⟨a, ha⟩ := hres (PowerSeries.constantCoeff (e.symm c))
+    have h : PowerSeries.constantCoeff (f a) - e.symm c ∈ maximalIdeal κ⟦X⟧ := by
+      rw [mem_maximalIdeal_powerSeries_iff, map_sub, ha, sub_self]
+      exact zero_mem _
+    have h' := Ideal.mem_map_of_mem e h
+    rw [map_ringEquiv_maximalIdeal, map_sub, e.apply_symm_apply] at h'
+    exact ⟨a, h'⟩
+  · have h := _root_.map_dvd
+      (PowerSeries.map ((PowerSeries.constantCoeff (R := κ)).comp e.symm.toRingHom)) hdvd
+    rw [PowerSeries.map_C, RingHom.comp_apply,
+      show e.symm.toRingHom (e PowerSeries.X) = PowerSeries.X from e.symm_apply_apply _,
+      PowerSeries.constantCoeff_X, map_zero, zero_dvd_iff] at h
+    refine Eq.trans (PowerSeries.ext fun i ↦ ?_) h
+    simp [φ]
 
 /-- **A power series model of `(A, π)`** in which a given `N₀ ≠ 0` does not vanish mod `t`. -/
 theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegularLocalRing A]
@@ -178,282 +386,34 @@ theorem exists_transversalModel (k A : Type u) [Field k] [CommRing A] [IsRegular
     (hgen : maximalIdeal A = Ideal.span {π, y}) {N₀ : A} (hN₀ : N₀ ≠ 0) :
     ∃ D : TransversalModel A π, ¬ PowerSeries.C D.ϖ ∣ D.φ N₀ := by
   obtain ⟨C⟩ := nonempty_coefficientExtension k A
-  set κ := ResidueField A with hκ
   have hx : IsRegularParameters ![π, y] :=
     ⟨by rw [hgen, Matrix.range_cons_cons_empty], by exact_mod_cast hdim⟩
-  set e := C.coordinates hx with he
-  let : Algebra (OriginLocalRing κ 2) C.ring := e.toRingHom.toAlgebra
-  have : Algebra.FormallyEtale (OriginLocalRing κ 2) C.ring := (C.formallyEtale_coordinates hx).1
-  have : Algebra.EssFiniteType (OriginLocalRing κ 2) C.ring := (C.formallyEtale_coordinates hx).2
+  -- the coordinates make `A'` quasi-finite over `κ[T₁, T₂]_(T)`
+  let : Algebra (OriginLocalRing (ResidueField A) 2) C.ring :=
+    (C.coordinates hx).toRingHom.toAlgebra
+  have : Algebra.FormallyEtale (OriginLocalRing (ResidueField A) 2) C.ring :=
+    (C.formallyEtale_coordinates hx).1
+  have : Algebra.EssFiniteType (OriginLocalRing (ResidueField A) 2) C.ring :=
+    (C.formallyEtale_coordinates hx).2
   have := C.isRegularLocalRing
-  have : Algebra.QuasiFinite (OriginLocalRing κ 2) C.ring := inferInstance
-  -- a nonzero prime of `A'` meets the coordinate ring
-  have hcontr : ∀ (q : Ideal C.ring) [q.IsPrime], q.under (OriginLocalRing κ 2) = ⊥ → q = ⊥ := by
-    intro q _ h
-    have hbot : (⊥ : Ideal C.ring).under (OriginLocalRing κ 2) = ⊥ :=
-      le_bot_iff.1 (h ▸ Ideal.comap_mono bot_le)
-    exact (Algebra.QuasiFinite.eq_of_le_of_under_eq (R := OriginLocalRing κ 2) ⊥ q bot_le
-      (hbot.trans h.symm)).symm
-  set b : C.ring := algebraMap A C.ring N₀ with hb
-  have hinjA : Function.Injective (algebraMap A C.ring) := by
+  have : Algebra.QuasiFinite (OriginLocalRing (ResidueField A) 2) C.ring := inferInstance
+  have hinj : Function.Injective (algebraMap A C.ring) := by
     have : Module.FaithfullyFlat A C.ring := Module.FaithfullyFlat.of_flat_of_isLocalHom
     exact FaithfulSMul.algebraMap_injective A C.ring
-  have hb0 : b ≠ 0 := fun h ↦ hN₀ (hinjA (by rw [← hb, h, map_zero]))
-  -- the numerators of elements of the minimal primes over `b`
-  have hfin := (Ideal.span {b}).finite_minimalPrimes_of_isNoetherianRing C.ring
-  have hnum : ∀ p ∈ (Ideal.span {b}).minimalPrimes, ∃ P : MvPolynomial (Fin 2) κ, P ≠ 0 ∧
-      e (algebraMap _ (OriginLocalRing κ 2) P) ∈ p := by
-    intro p hp
-    have := hp.1.1
-    have hp0 : p ≠ ⊥ := fun h ↦ hb0 (by
-      have := hp.1.2 (Ideal.mem_span_singleton_self b)
-      rwa [h, Ideal.mem_bot] at this)
-    obtain ⟨r, hr, hr0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
-      (fun h : p.under (OriginLocalRing κ 2) = ⊥ ↦ hp0 (hcontr p h))
-    obtain ⟨⟨P, s⟩, hs⟩ := IsLocalization.surj (originIdeal κ 2).primeCompl r
-    refine ⟨P, fun h ↦ hr0 ?_, ?_⟩
-    · rw [h, map_zero] at hs
-      exact (mul_eq_zero.1 hs).resolve_right
-        (IsLocalization.map_units (OriginLocalRing κ 2) s).ne_zero
-    · change algebraMap _ C.ring (algebraMap _ (OriginLocalRing κ 2) P) ∈ p
-      rw [← hs, map_mul]
-      exact p.mul_mem_right _ hr
-  choose! P hP0 hPp using hnum
-  set N : ℕ := (hfin.toFinset.sup fun p ↦ (P p).degreeOf 0) + 1 with hN
-  -- the two coordinate maps to power series
-  have hmem1 : ∀ i, (![(0 : κ⟦X⟧), PowerSeries.X]) i ∈ maximalIdeal κ⟦X⟧ := by
-    intro i
-    fin_cases i
-    · exact zero_mem _
-    · change PowerSeries.X ∈ maximalIdeal κ⟦X⟧
-      rw [PowerSeries.maximalIdeal_eq_span_X]
-      exact Ideal.mem_span_singleton_self _
-  have hXmem : (PowerSeries.X : κ⟦X⟧⟦X⟧) ∈ maximalIdeal κ⟦X⟧⟦X⟧ := by
-    refine (mem_maximalIdeal _).2 fun h ↦ ?_
-    have := h.map (PowerSeries.constantCoeff (R := κ⟦X⟧))
-    rw [PowerSeries.constantCoeff_X] at this
-    exact not_isUnit_zero this
-  have hCmem : PowerSeries.C (PowerSeries.X : κ⟦X⟧) ∈ maximalIdeal κ⟦X⟧⟦X⟧ := by
-    refine (mem_maximalIdeal _).2 fun h ↦ ?_
-    have := h.map (PowerSeries.constantCoeff (R := κ⟦X⟧))
-    rw [PowerSeries.constantCoeff_C] at this
-    exact PowerSeries.prime_X.not_isUnit this
-  have hmem2 : ∀ i, (![(PowerSeries.X : κ⟦X⟧⟦X⟧),
-      PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ N]) i ∈
-        maximalIdeal κ⟦X⟧⟦X⟧ := by
-    intro i
-    fin_cases i
-    · exact hXmem
-    · exact add_mem hCmem (Ideal.pow_mem_of_mem _ hXmem _ (Nat.succ_pos _))
-  set h0 := coordinateMap (κ := κ) _ hmem1 with hh0
-  set h := coordinateMap (κ := κ) _ hmem2 with hh
-  have hpoly : ∀ (S : Type u) [CommRing S] [Algebra κ S] (f g : OriginLocalRing κ 2 →+* S),
-      (∀ c : κ, f (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.C c : MvPolynomial (Fin 2) κ)) =
-        g (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.C c : MvPolynomial (Fin 2) κ))) →
-      (∀ i : Fin 2, f (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.X i : MvPolynomial (Fin 2) κ)) =
-        g (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.X i : MvPolynomial (Fin 2) κ))) → f = g := by
-    intro S _ _ f g hC hX
-    exact IsLocalization.ringHom_ext (originIdeal κ 2).primeCompl
-      (MvPolynomial.ringHom_ext hC hX)
-  have hconst : ∀ c : κ, algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2)
-      (MvPolynomial.C c) = algebraMap κ (OriginLocalRing κ 2) c := fun c ↦ by
-    rw [IsScalarTower.algebraMap_apply κ (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2),
-      MvPolynomial.algebraMap_eq]
-  have hhh0 : (PowerSeries.constantCoeff (R := κ⟦X⟧)).comp h.toRingHom = h0.toRingHom := by
-    refine hpoly _ _ _ (fun c ↦ ?_) fun i ↦ ?_
-    · rw [hconst]
-      change PowerSeries.constantCoeff (h (algebraMap κ _ c)) = h0 (algebraMap κ _ c)
-      rw [h.commutes, h0.commutes]
-      rfl
-    · change PowerSeries.constantCoeff (h _) = h0 _
-      rw [hh, hh0, coordinateMap_X, coordinateMap_X]
-      fin_cases i
-      · exact PowerSeries.constantCoeff_X
-      · change PowerSeries.constantCoeff (PowerSeries.C PowerSeries.X + PowerSeries.X ^ N) =
-          PowerSeries.X
-        rw [map_add, map_pow, PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X,
-          zero_pow (Nat.succ_ne_zero _), add_zero]
-  -- the residue map of `A'`
-  set ρ : C.ring →+* κ := (RingEquiv.ofBijective ((residue C.ring).comp
-    (algebraMap κ C.ring)) C.bijective_residue_algebraMap).symm.toRingHom.comp (residue C.ring)
-    with hρ
-  have hρκ : ∀ c : κ, ρ (algebraMap κ C.ring c) = c := fun c ↦
-    (RingEquiv.ofBijective ((residue C.ring).comp (algebraMap κ C.ring))
-      C.bijective_residue_algebraMap).symm_apply_apply c
-  have hρA : ∀ a : A, ρ (algebraMap A C.ring a) = residue A a := fun a ↦ by
-    have e1 : residue C.ring (algebraMap A C.ring a) =
-        residue C.ring (algebraMap κ C.ring (residue A a)) := by
-      rw [C.residue_algebraMap, ResidueField.map_residue]
-    change (RingEquiv.ofBijective ((residue C.ring).comp (algebraMap κ C.ring))
-      C.bijective_residue_algebraMap).symm (residue C.ring _) = _
-    rw [e1]
-    exact hρκ _
-  have hρx : ∀ i, ρ (algebraMap A C.ring (![π, y] i)) = 0 := fun i ↦ by
-    rw [hρA, residue_eq_zero_iff]
-    exact hx.mem_maximalIdeal i
-  have heX : ∀ i, e (algebraMap _ (OriginLocalRing κ 2) (MvPolynomial.X i)) =
-      algebraMap A C.ring (![π, y] i) := fun i ↦ C.coordinates_X hx i
-  -- lift to `κ⟦t⟧`
-  obtain ⟨g1, hg1, hg1ρ⟩ := exists_lift_powerSeries (S := C.ring) h0.toRingHom ρ <| by
-    refine hpoly _ _ _ (fun c ↦ ?_) fun i ↦ ?_
-    · rw [hconst]
-      change ρ (e (algebraMap κ _ c)) = PowerSeries.constantCoeff (h0 (algebraMap κ _ c))
-      rw [e.commutes, hρκ, h0.commutes]
-      rfl
-    · change ρ (e _) = PowerSeries.constantCoeff (h0 _)
-      rw [heX, hρx, hh0, coordinateMap_X]
-      fin_cases i <;> simp
-  -- lift to `κ⟦t⟧⟦X⟧`
-  obtain ⟨f, hf, hf1⟩ := exists_lift_powerSeries (S := C.ring) h.toRingHom g1 (hg1.trans hhh0.symm)
-  have hfe : ∀ r, f (e r) = h r := RingHom.congr_fun hf
-  have hfg1 : ∀ a, PowerSeries.constantCoeff (f a) = g1 a := RingHom.congr_fun hf1
-  have hgρ : ∀ a, PowerSeries.constantCoeff (g1 a) = ρ a := RingHom.congr_fun hg1ρ
-  have hfinj : Function.Injective f := by
-    have : (RingHom.ker f).IsPrime := RingHom.ker_isPrime f
-    have hhinj : Function.Injective h := by
-      refine (injective_iff_map_eq_zero h).2 fun r hr ↦ ?_
-      obtain ⟨⟨p, s⟩, hs⟩ := IsLocalization.surj (originIdeal κ 2).primeCompl r
-      have hp : h (algebraMap _ (OriginLocalRing κ 2) p) = 0 := by
-        rw [← hs, map_mul, hr, zero_mul]
-      rw [hh, coordinateMap_algebraMap] at hp
-      have hp0 : p = 0 := aeval_shear_injective κ N (hp.trans (map_zero _).symm)
-      rw [hp0, map_zero] at hs
-      exact (mul_eq_zero.1 hs).resolve_right
-        (IsLocalization.map_units (OriginLocalRing κ 2) s).ne_zero
-    have hker := hcontr (RingHom.ker f) (by
-      refine le_bot_iff.1 fun r hr ↦ Ideal.mem_bot.2 (hhinj ?_)
-      rw [map_zero, ← hfe]
-      exact hr)
-    exact (RingHom.injective_iff_ker_eq_bot f).2 hker
-  -- `b` does not vanish mod `t`
-  have hmod : PowerSeries.map (PowerSeries.constantCoeff (R := κ)) (f b) ≠ 0 := by
-    intro h0'
-    set r : C.ring →+* κ⟦X⟧ :=
-      (PowerSeries.map (PowerSeries.constantCoeff (R := κ))).comp f with hr
-    have : (RingHom.ker r).IsPrime := RingHom.ker_isPrime r
-    obtain ⟨p, hp, hpr⟩ := Ideal.exists_minimalPrimes_le (I := Ideal.span {b})
-      (J := RingHom.ker r) (by
-        rw [Ideal.span_le, Set.singleton_subset_iff]
-        exact h0')
-    have h1 : r (e (algebraMap _ (OriginLocalRing κ 2) (P p))) = 0 := hpr (hPp p hp)
-    have h2 : r (e (algebraMap _ (OriginLocalRing κ 2) (P p))) =
-        MvPolynomial.aeval (R := κ) ![(PowerSeries.X : κ⟦X⟧), PowerSeries.X ^ N] (P p) := by
-      change PowerSeries.map (PowerSeries.constantCoeff (R := κ)) (f (e _)) = _
-      rw [hfe]
-      refine RingHom.congr_fun (f := ((PowerSeries.map (PowerSeries.constantCoeff (R := κ))).comp
-        h.toRingHom).comp (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2)))
-        (g := (MvPolynomial.aeval (R := κ) ![(PowerSeries.X : κ⟦X⟧),
-          PowerSeries.X ^ N]).toRingHom) (MvPolynomial.ringHom_ext (fun c ↦ ?_) fun i ↦ ?_) (P p)
-      · change PowerSeries.map (PowerSeries.constantCoeff (R := κ))
-            (h (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.C c))) =
-          MvPolynomial.aeval (R := κ) ![(PowerSeries.X : κ⟦X⟧), PowerSeries.X ^ N]
-            (MvPolynomial.C c)
-        rw [hconst, h.commutes, MvPolynomial.aeval_C]
-        simp [PowerSeries.algebraMap_apply]
-      · change PowerSeries.map (PowerSeries.constantCoeff (R := κ))
-            (h (algebraMap (MvPolynomial (Fin 2) κ) (OriginLocalRing κ 2) (MvPolynomial.X i))) =
-          MvPolynomial.aeval (R := κ) ![(PowerSeries.X : κ⟦X⟧), PowerSeries.X ^ N]
-            (MvPolynomial.X i)
-        rw [hh, coordinateMap_X, MvPolynomial.aeval_X]
-        fin_cases i
-        · exact PowerSeries.map_X _
-        · change PowerSeries.map _ (PowerSeries.C PowerSeries.X + PowerSeries.X ^ N) =
-            PowerSeries.X ^ N
-          rw [map_add, map_pow, PowerSeries.map_C, PowerSeries.constantCoeff_X, map_zero,
-            zero_add, PowerSeries.map_X]
-    exact aeval_X_pow_ne_zero κ (hP0 p hp) (Nat.lt_succ_of_le
-      (Finset.le_sup (f := fun p ↦ (P p).degreeOf 0) (hfin.mem_toFinset.2 hp)))
-      (h2.symm.trans h1)
-  -- the valuation ring of `κ((t))`
-  set K := FractionRing κ⟦X⟧
-  set yc := HeightOnePoint.closed κ⟦X⟧ with hyc
-  set v : Valuation K ℤᵐ⁰ := yc.valuation K with hv
-  set eO : κ⟦X⟧ ≃+* v.valuationSubring :=
-    (IsLocalization.atUnits κ⟦X⟧ yc.asIdeal.primeCompl fun _ hs ↦
-      notMem_maximalIdeal.1 hs).toRingEquiv with heO
-  have hmax : (maximalIdeal κ⟦X⟧).map eO.toRingHom = maximalIdeal v.valuationSubring :=
-    by
-      have : ((maximalIdeal κ⟦X⟧).map eO.toRingHom).IsMaximal :=
-        Ideal.map_isMaximal_of_equiv eO
-      exact IsLocalRing.eq_maximalIdeal this
-  have : IsAdicComplete (maximalIdeal v.valuationSubring) v.valuationSubring := by
-    have h : IsAdicComplete (maximalIdeal κ⟦X⟧) κ⟦X⟧ := by
-      rw [PowerSeries.maximalIdeal_eq_span_X]
-      infer_instance
-    rw [← hmax]
-    exact (IsAdicComplete.congr_ringEquiv (maximalIdeal κ⟦X⟧) eO).2 h
-  have hXyc : yc.asIdeal = Ideal.span {PowerSeries.X} := by
-    rw [hyc, HeightOnePoint.asIdeal_closed, PowerSeries.maximalIdeal_eq_span_X]
-  have hordX : v.ord ((eO PowerSeries.X : v.valuationSubring) : K) = 1 :=
-    yc.ord_unit K PowerSeries.X hXyc
-  -- the model
-  set φ : A →+* PowerSeries v.valuationSubring :=
-    (PowerSeries.map eO.toRingHom).comp (f.comp (algebraMap A C.ring)) with hφ
-  have hfx : ∀ i, f (algebraMap A C.ring (![π, y] i)) =
-      (![(PowerSeries.X : κ⟦X⟧⟦X⟧),
-        PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ N]) i := fun i ↦ by
-    rw [← heX, hfe, hh, coordinateMap_X]
-  have hφπ : φ π = PowerSeries.X := by
-    have h1 : f (algebraMap A C.ring π) = PowerSeries.X := hfx 0
-    change PowerSeries.map eO.toRingHom (f (algebraMap A C.ring π)) = _
-    rw [h1, PowerSeries.map_X]
-  have hφy : φ y = PowerSeries.C (eO PowerSeries.X) + PowerSeries.X ^ N := by
-    have h1 : f (algebraMap A C.ring y) =
-        PowerSeries.C (PowerSeries.X : κ⟦X⟧) + PowerSeries.X ^ N := hfx 1
-    change PowerSeries.map eO.toRingHom (f (algebraMap A C.ring y)) = _
-    rw [h1, map_add, map_pow, PowerSeries.map_C, PowerSeries.map_X]
-    rfl
-  refine ⟨{ K := K, v := v, ϖ := eO PowerSeries.X, ord_ϖ := hordX, φ := φ, injective := ?_,
-            map_generator := hφπ, map_maximalIdeal := ?_, residue_surjective := ?_ }, ?_⟩
-  · exact (PowerSeries.map_injective _ eO.injective).comp (hfinj.comp hinjA)
-  · rw [hgen, Ideal.map_span, Set.image_pair, hφπ, hφy]
-    have hXN : PowerSeries.X ^ N ∈ Ideal.span
-        {(PowerSeries.X : PowerSeries v.valuationSubring)} :=
-      Ideal.pow_mem_of_mem _ (Ideal.mem_span_singleton_self _) _ (Nat.succ_pos _)
-    refine le_antisymm (Ideal.span_le.2 ?_) (Ideal.span_le.2 ?_)
-    · rintro z (rfl | rfl)
-      · exact Ideal.subset_span (Or.inr rfl)
-      · refine add_mem (Ideal.subset_span (Or.inl rfl)) ?_
-        exact Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_insert_of_mem _ rfl)) hXN
-    · rintro z (rfl | rfl)
-      · have h1 : PowerSeries.X ^ N ∈ Ideal.span
-            {(PowerSeries.X : PowerSeries v.valuationSubring),
-              PowerSeries.C (eO PowerSeries.X) + PowerSeries.X ^ N} :=
-          Ideal.span_mono (Set.singleton_subset_iff.2 (Set.mem_insert _ _)) hXN
-        have h2 := sub_mem (Ideal.subset_span (Set.mem_insert_of_mem _
-          (Set.mem_singleton (PowerSeries.C (eO PowerSeries.X) + PowerSeries.X ^ N)))) h1
-        rwa [add_sub_cancel_right] at h2
-      · exact Ideal.subset_span (Or.inl rfl)
-  · intro c
-    obtain ⟨a, ha⟩ := IsLocalRing.residue_surjective (R := A)
-      (PowerSeries.constantCoeff (eO.symm c))
-    refine ⟨a, ?_⟩
-    have h1 : PowerSeries.constantCoeff (φ a) = eO (g1 (algebraMap A C.ring a)) := by
-      change PowerSeries.constantCoeff (PowerSeries.map eO.toRingHom (f _)) = _
-      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-        PowerSeries.coeff_zero_eq_constantCoeff_apply, hfg1]
-      rfl
-    have h2 : g1 (algebraMap A C.ring a) - eO.symm c ∈ maximalIdeal κ⟦X⟧ := by
-      rw [PowerSeries.maximalIdeal_eq_span_X, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff,
-        map_sub, hgρ, hρA, ha, sub_self]
-    have h3 := Ideal.mem_map_of_mem eO.toRingHom h2
-    rw [hmax, map_sub] at h3
-    change PowerSeries.constantCoeff (φ a) - c ∈ _
-    rw [h1]
-    rwa [show eO.toRingHom (eO.symm c) = c from eO.apply_symm_apply c] at h3
-  · intro hdvd
-    refine hmod (PowerSeries.ext fun i ↦ ?_)
-    obtain ⟨z, hz⟩ := hdvd
-    have h1 : eO (PowerSeries.coeff i (f b)) = eO PowerSeries.X * PowerSeries.coeff i z := by
-      have h := congrArg (PowerSeries.coeff i) hz
-      rw [PowerSeries.coeff_C_mul] at h
-      rw [← h]
-      exact (PowerSeries.coeff_map eO.toRingHom i (f b)).symm
-    have h2 : PowerSeries.coeff i (f b) =
-        PowerSeries.X * eO.symm (PowerSeries.coeff i z) := by
-      have h := congrArg eO.symm h1
-      rwa [eO.symm_apply_apply, map_mul, eO.symm_apply_apply] at h
-    rw [PowerSeries.coeff_map, h2, map_mul, PowerSeries.constantCoeff_X, zero_mul, map_zero]
+  obtain ⟨N, hN⟩ := exists_forall_map_ne_zero (κ := ResidueField A)
+    ((map_ne_zero_iff _ hinj).2 hN₀)
+  obtain ⟨f, hf, hres⟩ := exists_lift_shearMap C hx N
+  have hfinj : Function.Injective f := injective_of_forall_polynomial (κ := ResidueField A) (n := 2)
+    f fun P hP ↦ aeval_shear_injective _ (N + 1) <| by
+      rw [map_zero, ← hP]
+      exact ((hf _).trans (coordinateMap_algebraMap _ _ P)).symm
+  have hfx : ∀ i, f (algebraMap A C.ring (![π, y] i)) = _ := fun i ↦
+    (congrArg f (C.coordinates_X hx i)).symm.trans ((hf _).trans (coordinateMap_X _ _ i))
+  obtain ⟨D, hD⟩ := exists_transversalModel_of_powerSeries hgen (f.comp (algebraMap A C.ring))
+    (hfinj.comp hinj) (hfx 0) (hfx 1) fun c ↦
+      (IsLocalRing.residue_surjective c).imp fun a ha ↦ (hres a).trans ha
+  refine ⟨D, fun h ↦ hN ((PowerSeries.map PowerSeries.constantCoeff).comp f) (fun P ↦ ?_) (hD _ h)⟩
+  exact (congrArg _ (hf _)).trans (map_constantCoeff_shearMap N P)
 
 /-! ### (B5) over every field -/
 
@@ -472,20 +432,8 @@ theorem B5_of_substitution (T : ResidueTheory.{u}) (hHA : T.HA) (hB : T.B4)
   -- a second parameter
   obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_irreducible (A ⧸ y₀.asIdeal)
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective t
-  refine exists_transversalModel k A hdim π y ?_ hN₀
-  have h1 : maximalIdeal (A ⧸ y₀.asIdeal) = Ideal.span {Ideal.Quotient.mk y₀.asIdeal y} :=
-    ht.maximalIdeal_eq
-  have : IsLocalHom (Ideal.Quotient.mk y₀.asIdeal) :=
-    IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
-  have h2 : (maximalIdeal (A ⧸ y₀.asIdeal)).comap (Ideal.Quotient.mk y₀.asIdeal) =
-      maximalIdeal A := by
-    ext a
-    rw [Ideal.mem_comap, mem_maximalIdeal, mem_maximalIdeal, mem_nonunits_iff,
-      mem_nonunits_iff, isUnit_map_iff]
-  rw [← h2, h1, ← Set.image_singleton, ← Ideal.map_span,
-    Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
-    Ideal.mk_ker, hπ, ← Ideal.span_union, Set.union_comm]
-  rfl
+  exact exists_transversalModel k A hdim π y
+    ((maximalIdeal_eq_span_pair hπ ht.maximalIdeal_eq).trans Ideal.span_pair_comm) hN₀
 
 end ResidueTheory
 

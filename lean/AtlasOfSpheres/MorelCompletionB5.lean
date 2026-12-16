@@ -86,6 +86,16 @@ theorem valuation_div_sub_one_lt {L Γ : Type*} [Field L] [LinearOrderedCommGrou
   rw [div_sub_one hb0, map_div₀, hb1, div_one, ← sub_sub_sub_cancel_right a b 1]
   exact w.map_sub_lt ha hb
 
+/-- Generators of the maximal ideal of a local ring, from one modulo a principal ideal. -/
+theorem maximalIdeal_eq_span_pair {A : Type*} [CommRing A] [IsLocalRing A] {I : Ideal A}
+    [IsLocalRing (A ⧸ I)] {π y : A} (hI : I = Ideal.span {π})
+    (hy : maximalIdeal (A ⧸ I) = Ideal.span {Ideal.Quotient.mk I y}) :
+    maximalIdeal A = Ideal.span {y, π} := by
+  have : IsLocalHom (Ideal.Quotient.mk I) := .of_surjective _ Ideal.Quotient.mk_surjective
+  rw [← maximalIdeal_comap (Ideal.Quotient.mk I), hy, ← Set.image_singleton, ← Ideal.map_span,
+    Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
+    Ideal.mk_ker, hI, ← Ideal.span_union, Set.singleton_union]
+
 /-! ### The property of the theory -/
 
 namespace ResidueTheory
@@ -823,12 +833,7 @@ theorem ord_residueField_map (hπ : y₀.asIdeal = Ideal.span {π}) (x : y₀.Re
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective g
   have hloc : IsLocalHom (Ideal.Quotient.mk y₀.asIdeal) :=
     .of_surjective _ Ideal.Quotient.mk_surjective
-  have hA : maximalIdeal A = Ideal.span {a, π} := by
-    rw [← maximalIdeal_comap (Ideal.Quotient.mk y₀.asIdeal),
-      show maximalIdeal (A ⧸ y₀.asIdeal) = _ from hmax, ← Set.image_singleton, ← Ideal.map_span,
-      Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
-      Ideal.mk_ker, hπ, ← Ideal.span_union, Set.singleton_union]
-  obtain ⟨c, hc⟩ := (associated_constantCoeff D hA).symm
+  obtain ⟨c, hc⟩ := (associated_constantCoeff D (maximalIdeal_eq_span_pair hπ hmax)).symm
   have hord : w.ord (τ (y₀.toResidueField F a)) = 1 := by
     have h1 := valuation_pointEv_C hw c.isUnit
     have h0 := w.ne_zero_iff.1 (h1.trans_ne one_ne_zero)
