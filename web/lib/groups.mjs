@@ -145,17 +145,10 @@ export function asciiTex(tex) {
     .replace(/\\([A-Za-z]+)/g, "$1").replace(/\s+/g, " ").trim();
 }
 
-/** A title within `max` characters for a search result (the report of 2026-12-09: 190 titles were over 70): whole, else cut
- *  where a clause ends (", ", " over ", " in ", ": ", never inside brackets), the longest start that fits and keeps at least
- *  25 characters, else the whole title: never cut inside a clause, never an ellipsis (a title over 70 characters is
- *  better than one that loses its claim). The page's heading keeps the whole title. */
-export function shortTitle(t, max = 70) {
-  if (t.length <= max) return t;
-  let depth = 0, cut = -1;
-  for (let i = 0; i < max; i++) {
-    const c = t[i];
-    if ("([{".includes(c)) depth++; else if (")]}".includes(c)) depth--;
-    else if (!depth && i >= 25 && (/^(, |: )/.test(t.slice(i, i + 2)) || /^ (over|in|for|at|and|with|after) /.test(t.slice(i, i + 9)))) cut = i;
-  }
-  return cut > 0 ? t.slice(0, cut) : t;
+/** A search result's title: the statement, whole, and the first of `tails` (what it is about, longest first) that keeps it
+ *  within `room` characters, else the last and shortest one. The statement is never cut: until 2026-12-16 a long one was cut
+ *  at the end of a clause to make room for the tail, and lost its hypothesis ("Rationally, the stable stems vanish", without
+ *  "in nonzero degree"). A long true title is better than a short false one, and where a search engine cuts it, the tail goes. */
+export function titleWithTail(statement, tails, room = 70) {
+  return statement + (tails.find((x) => statement.length + x.length <= room) ?? tails.at(-1) ?? "");
 }

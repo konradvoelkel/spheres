@@ -3,6 +3,13 @@
 Important changes, newest first. Entries before `v0.4.0` (2026-12-04 to 2026-12-11) are in
 [`docs/CHANGELOG-before-v0.4.0.md`](docs/CHANGELOG-before-v0.4.0.md).
 
+## 2026-12-16 — Page titles keep their hypotheses
+
+- The titles search engines show were cut at the end of a clause to stay near 70 characters and could say something false
+  ("Rationally, the stable stems vanish", without "in nonzero degree"; 2-primary groups without "at the prime 2"). A title now
+  carries its item's whole statement, 75 titles changed, and the build fails if one does not.
+- Accents ($\bar\sigma$, $\hat\pi$) and exponents without a Unicode form ($\pi^{C_2}$) are no longer lost in plain-text titles and labels.
+
 ## 2026-12-16 — The documents consolidated, before v0.6.0
 
 - The notes that are done are in `research/archive/` (the Lean milestones that replaced the placeholders, the K-theory sheaves, the Stacks

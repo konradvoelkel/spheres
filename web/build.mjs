@@ -14,7 +14,7 @@ import { familyOf, board, frame, LIGHT, sign, signBars, sprite } from "./lib/sig
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine, htmlText } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { factsOf, guessOf, contradiction, fgOfTex } from "./lib/guess.mjs";
-import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
+import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, titleWithTail } from "./lib/groups.mjs";
 import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, leanAnchor, leanDefAnchor, KIND_WORDS, docParts, PROVED_KINDS, provedRows, shortDecl } from "./lib/lean.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -170,6 +170,10 @@ const UNI = [
   [/\\geq\s*/g, "≥"], [/\\leq?(?![a-zA-Z])\s*/g, "≤"], [/\\neq\s*/g, "≠"], [/\\frac\s*(?:\{([^{}]*)\}|(\w))\s*(?:\{([^{}]*)\}|(\w))/g, "$1$2/$3$4"],
   [/\\tau/g, "τ"], [/\\eta/g, "η"], [/\\pi/g, "π"], [/\\nu/g, "ν"], [/\\sigma/g, "σ"], [/\\ell/g, "ℓ"], [/\\operatorname\{([^}]*)\}/g, "$1 "], [/\\math(?:rm|bf)\{([^}]*)\}/g, "$1"],
   [/\^1/g, "¹"], [/\^2/g, "²"], [/\^3/g, "³"], [/C_2/g, "C₂"],
+  // an accent changes the object (σ̄ is not σ, F̄ is not F, π̂ is the completed group): a combining mark on the letter,
+  // once every letter above is in Unicode (SEO audit 2026-12-16)
+  ...[["bar|overline", "\u0304"], ["hat|widehat", "\u0302"], ["tilde|widetilde", "\u0303"]]
+    .map(([c, u]) => [new RegExp(`\\\\(?:${c})(?![a-zA-Z])\\s*(?:\\{\\s*(\\p{L})\\s*\\}|(\\p{L}))`, "gu"), `$1$2${u}`]),
   [/\\pmod\s*\{?(\w+)\}?/g, " (mod $1)"], [/\\bmod\s*/g, " mod "], [/\\equiv\s*/g, "≡ "]];
 /** Readable plain text from a label with $math$: for <title>, aria labels and the drawer. */
 const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(" ", n - 1))}…`);
@@ -179,7 +183,12 @@ const SUP = Object.fromEntries([..."0123456789+-=()niabcdekmts"].map((c, i) => [
 function plainLabel(md) {
   let s = String(md).replace(/\$/g, "").replace(/\\mathbb\{1\}/g, "𝟙");
   for (const [re, to] of UNI) s = s.replace(re, to);
-  s = s.replace(/([_^])(?:\{([^{}]*)\}|([^\s{}\\]))/g, (m, op, grp, one) => [...(grp ?? one)].map((ch) => (op === "_" ? SUB : SUP)[ch] ?? ch).join(""));
+  // a script of several characters of which one has no Unicode form keeps its _ or ^, in parentheses, as in descText:
+  // π^(C₂)₁₅,₁₂, not "πC₂₁₅,₁₂" (2026-12-16)
+  s = s.replace(/([_^])(?:\{([^{}]*)\}|([^\s{}\\]))/g, (m, op, grp, one) => {
+    const t = op === "_" ? SUB : SUP, x = [...(grp ?? one)];
+    return x.length > 1 && !x.every((ch) => t[ch] || /[\s,∧]/.test(ch)) ? `${op}(${x.join("")})` : x.map((ch) => t[ch] ?? ch).join("");
+  });
   return s.replace(/\\[a-zA-Z]+/g, "").replace(/[{}]/g, "").replace(/\s+/g, " ").trim();
 }
 /** Like plainLabel, for <title> and meta descriptions: keeps the group of a multi-character index, so that
@@ -1427,9 +1436,10 @@ function valueStmt(e, over = "", withLoc = true) {
 const lcFirst = (t) => t.replace(/^(The|A|An) /, (m) => m.toLowerCase());
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const KEYWORD = /homotopy groups?\b|\btables?\b|\bstems\b/i;
-/** `head` + `tail` within `room` characters: the head is cut (shortTitle), the tail, which carries the searched words, stays. */
-const withTail = (head, tail, room) => `${shortTitle(descText(head), Math.max(room - descText(tail).length, 30))}${tail}`;
-function seoTitle(it, kind, room = 70) {
+/** What an item page's title says ([statement, tails]): the statement is the item's own claim and is never shortened; the
+ *  tails name what it is about (the words people search for), longest first; the title takes the first that fits, else the
+ *  shortest (titleWithTail). */
+function titleParts(it, kind) {
   const t = stemWords(itemTitle(it));
   const stmt = kind === "entry" ? valueStmt(it) : null;
   if (stmt) {
@@ -1438,24 +1448,18 @@ function seoTitle(it, kind, room = 70) {
     const full = groupPlain(it.group_tex), g = full.replace(/\(.*\)$/, "");
     const rest = descText(lcFirst(t)).replace(new RegExp(`^(?:the [^π]*?)?(?:${reEsc(full)}|${reEsc(g)}(?= over| in|,))\\s*`), "");
     const stmt = valueStmt(it, "", !/complet|invert|primary|prime/.test(rest));
-    return shortTitle(!rest ? `${stmt}: a ${atlasWords(it.atlas)} homotopy group` : /^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`, room);
+    if (!rest) return [stmt, [`: a ${atlasWords(it.atlas)} homotopy group`, ...(STABLE_ATLASES.has(it.atlas) ? [`: ${atlasWords(it.atlas)} stem`] : [])]];
+    return [/^(over|in|for|at) |^,/.test(rest) ? `${stmt}${rest.startsWith(",") ? "" : " "}${rest}` : `${stmt}: ${rest}`, []];
   }
-  // what it is after the statement, shorter where the whole would pass 70 characters (SEO audit 2026-12-07, second pass:
-  // 171 titles were longer, up to 133): a table is "table", a result of a stable atlas is about its "stems"; the title
-  // itself is cut where a clause ends so that the searched words stay (SEO report 2026-12-09: 190 were over 70)
-  const fits = (x) => descText(x).length <= room;
-  if (kind === "table") {
-    if (KEYWORD.test(t)) return fitKeeping(t, room);
-    const full = `${t}: table${/homotopy group/i.test(t) ? "" : ` of ${atlasWords(it.atlas)} homotopy groups`}`;
-    return fits(full) ? full : withTail(t, ": table", room);
-  }
-  if (/homotopy group/i.test(t)) return fitKeeping(t, room);
-  const full = `${t}: ${atlasWords(it.atlas)} homotopy groups`;
-  if (fits(full)) return full;
-  return STABLE_ATLASES.has(it.atlas) ? withTail(t, `: ${atlasWords(it.atlas)} stems`, room) : withTail(t, `: ${atlasWords(it.atlas)} homotopy groups`, room);
+  // a title that already names what it is needs no tail; a table is a "table", a result of a stable atlas is about its "stems"
+  if (kind === "table") return [t, KEYWORD.test(t) ? [] : [...(/homotopy group/i.test(t) ? [] : [`: table of ${atlasWords(it.atlas)} homotopy groups`]), ": table"]];
+  if (/homotopy group/i.test(t)) return [t, []];
+  return [t, [`: ${atlasWords(it.atlas)} homotopy groups`, ...(STABLE_ATLASES.has(it.atlas) ? [`: ${atlasWords(it.atlas)} stems`] : [])]];
 }
-/** A title that already names what it is: cut to the room unless the cut loses the searched words. */
-const fitKeeping = (t, room) => { const c = shortTitle(descText(t), room); return KEYWORD.test(c) ? c : t; };
+function seoTitle(it, kind, room = 70) {
+  const [statement, tails] = titleParts(it, kind);
+  return titleWithTail(descText(statement), tails.map(descText), room);
+}
 /** The atlases of stable groups, whose groups are called stems. */
 const STABLE_ATLASES = new Set(B.atlases.filter((a) => !a.target_keys.length).map((a) => a.id));
 /** An item page's heading: its title's statement, without the site's name (SEO audit 2026-12-07, second pass: the
@@ -1537,7 +1541,7 @@ const DISTINCT_DESC = new Set();
   for (const [k, xs] of ITEM_KINDS) for (const it of xs) { const d = descText(itemDesc(it, k)); byDesc.set(d, [...(byDesc.get(d) || []), it.id]); }
   for (const ids of byDesc.values()) if (ids.length > 1) ids.forEach((id) => DISTINCT_DESC.add(id));
 }
-// Items whose cut title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at most the whole title).
+// Items whose title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at most the whole title).
 const TITLE_ROOMS = [70, 85, 100, 999];
 const TITLE_ROOM = {};
 {
@@ -1555,6 +1559,7 @@ const TITLE_ROOM = {};
 function itemMeta(it, k) {
   const kind = KIND_WORDS_OF[k];
   const newer = entries[SUPERSEDED_BY[it.id]];
+  // "Superseded: " takes its room from the tail, never from the statement
   const title = `${newer ? "Superseded: " : ""}${seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0))}`;
   const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));
   const path = itemUrl(it.id), date = itemDate(it);
@@ -1778,7 +1783,7 @@ function leanSection(id, facts = "") {
 function leanTitle(name) {
   const bare = name.replace(/ \([^()]*\)$/, "");
   const tries = [`Lean 4 statements of the table ${name}`, `Lean 4 statements of the table ${bare}`, `Lean 4 statements: table ${bare}`, `Lean 4: table ${bare}`];
-  return tries.find((x) => x.length <= 70) || shortTitle(tries.at(-1));
+  return tries.find((x) => x.length <= 70) || tries.at(-1);
 }
 /** What the table states, in its own words, and the definitions its Lean statements use: the text that tells a table's Lean
  *  page from the others (SEO report 2026-12-09: the pages looked alike), above the facts and the code. */
@@ -3105,6 +3110,11 @@ for (const f of files.filter((x) => x.endsWith(".html"))) {
 // pages that are their own canonical; the sitemap lists exactly the indexable pages; staging hides everything.
 const seen = new Map(), seenDesc = new Map();
 const indexable = new Set();
+// a title carries its item's whole statement: a shortened one can say something else (14 did, SEO audit 2026-12-16)
+for (const [k, xs] of ITEM_KINDS) for (const it of xs) {
+  const said = pageMeta.get(itemUrl(it.id))?.title, statement = descText(titleParts(it, KIND_WORDS_OF[k])[0]);
+  if (said && !said.includes(statement)) problems.push(`${itemUrl(it.id)}: the title "${said}" does not carry the whole statement "${statement}"`);
+}
 for (const [p, m] of pageMeta) {
   if (p === "/404/") continue;
   // Titles and descriptions say what the page answers (SEO audit 2026-12-07): a description adds to the title instead of
@@ -3114,6 +3124,7 @@ for (const [p, m] of pageMeta) {
   if (m.description === own || m.description.startsWith(own)) problems.push(`${p}: description repeats the title`);
   if (/[{}\\]/.test(m.description)) problems.push(`${p}: description has a brace or backslash: ${m.description}`);
   if (/[{}\\]/.test(m.title)) problems.push(`${p}: title has a brace or backslash: ${m.title}`);
+  if (/[,;:]\s*:/.test(m.title)) problems.push(`${p}: title with a loose "," or ":" (cut?): ${m.title}`);
   if (descText(m.title).length > 130) problems.push(`${p}: title of ${descText(m.title).length} characters (search results show about 60): ${m.title}`);
   if (/\b1 (cells|values|groups|results)\b/.test(m.description)) problems.push(`${p}: description says "1 …s"`);
   const [top, kindDir] = p.split("/").slice(1);
