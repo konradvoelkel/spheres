@@ -2418,7 +2418,7 @@ extracted text was not used for any statement.
 | MRW | Theorem 2.12 a), b), b'), c) (p. 479) | $\alpha_t\neq0$ ($p\ge3$, Toda), $\beta_t\neq0$ ($p\ge5$, Smith), $p\nmid\beta_t$, $\gamma_t\neq0$ ($p\ge7$), all $t\ge1$, in $\pi_*(S^0)$ | `mrw_beta_family_nonzero` (b, b'; c in its statement) |
 | MRW | Theorem 2.13 and the paragraph before it (p. 479) | $p\ge5$, $n\ge0$, $p\nmid s\ge1$: $\alpha_1\beta_{sp^n}\neq0$ in $\pi_*S^0$ if $s\not\equiv-1\ (p)$, or $s\equiv-1\ (p^{n+2})$, or $s=p-1$ | `mrw_alpha1_beta_products_nonzero`; optional cell citation at $k=93$ of `ravenel_five_primary_stems_91_126` |
 | MRW | Theorems 2.14, 2.15 (pp. 479–480) | non-divisibility of the elements of Oka, Smith and Zahler; $\alpha_1\beta_{sp/j}$, $\alpha_1\beta_{sp^2/j}\neq0$ | not entered (stems above 200) |
-| MRW | Bibliography [29], [33] (p. 516) | Smith, Amer. J. Math. 92 (1970) 793–856; Toda, Mem. Coll. Sci. Kyoto A 32 (1959) 297–332 | reference `Smith1970` (not read; second hand) |
+| MRW | Bibliography [29], [33] (p. 516) | Smith, Amer. J. Math. 92 (1970) 793–856; Toda, Mem. Coll. Sci. Kyoto A 32 (1959) 297–332 | reference `Smith1970` (read on 2026-12-16, see the log of that day) |
 
 Checks made by the atlas: stems $2(p^2-1)t-2p$ and $2(p^2-1)s-3$ (sum of $2p-3$ for $\alpha_1$ and the stem of $\beta_s$);
 in the window: $\beta_1,\beta_2$ at $p=5$ in stems 38, 86, $\beta_1$ at $p=7$ in stem 82; $\alpha_1\beta_1$ at $p=5$ in 45,
@@ -4549,3 +4549,18 @@ The atlas's own steps: the criterion ($x$ of order $m$ lifts with its order iff 
 cell of $P_{-w}$, and the case list up to $w=30$. $h_1^2h_4^2=0$ and $c_1^2\neq0$ in Ext come from a program of Claude's. A second Claude session
 checked the criterion, $w=6,7$, the binomial conditions behind the cell relations (by computer, $w\leq200$), and $w=14,19$ given their inputs; not the Ext computations,
 $\bar\sigma^2=\nu^2\kappa_1$, $\eta_4^2=0$, the generators up to $w=30$, or Crabb's page.
+
+## Log, 2026-12-16 (Claude, two sources no longer unseen: Smith 1970 and Abe 1940)
+
+Both were "sources not yet seen". Smith's paper was in Konrad's library since 2026-12-07 (JSTOR scan, SHA-256 `4ce71c73056d0771`) and
+had been missed because the atlas had its title, after Miller–Ravenel–Wilson's bibliography, with "cobordism" for "bordism". Abe's paper is
+free on J-STAGE (SHA-256 `4dd1bbeb3fd87a62`). Read by claude-opus-5-5; "image" marks the pages read on the rendered page.
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Smith, Amer. J. Math. 92 (1970) | Theorem 5.3 (p. 833, image) | for $p>3$ and every $t\geq1$, $[\Psi_t]=[q\psi_t]$ in the stable stem $2tp^2-2p-2t$ is nonzero of order $p$ | `mrw_beta_family_nonzero` (now first hand) |
+| same | remark after Theorem 5.3, footnote 2 (p. 833, image) | $2tp^2-2p-2t=2(p-1)(tp+t-1)-2$; $[\Psi_t]=\beta_t$ up to a unit mod $p$ for $t\leq p-1$, where Toda's group is cyclic of order $p$; the family generalizes Toda's | the same |
+| same | pp. 793–794 (text) | the aim, the spaces $V(0),V(1),V(2)$ ($V(2)$ only for $p>3$), the two families of elements of order $p$ | reference note |
+| Abe, Jap. J. Math. 16 (1940) 169–176 | §§2–8 (image) | the group $\kappa^n(Y)$, a split extension of $\pi_1(Y)$ by $\pi_n(Y)$; free homotopy classes of maps $S^n\to Y$; examples $P^n$ and topological groups | reference note only; no homotopy group of a sphere beyond $\pi_n(S^n)$ |
+
+Smith's proofs (§§3–5) were not checked. $2tp^2-2p-2t=2(p^2-1)t-2p$, the stem the atlas has.
