@@ -23,7 +23,6 @@ open TauCeti Polynomial
 
 open scoped WithZero
 
-
 noncomputable section
 
 namespace AtlasOfSpheres
@@ -136,6 +135,53 @@ theorem exists_eq_map_or_not_dvd (R : MonicIrreducible (RatFunc F)) :
         (R.2.2.associated_of_dvd (irreducible_map_ratFunc_C hm hirr) hd')
     · exact ih hx hd
 
+/-- `T ↦ T` sends nonzero functions to units at a point that divides no polynomial over `F`. -/
+theorem ord_ratFuncMap_eq_zero (R : MonicIrreducible E)
+    (hR : ∀ a : F[X], a ≠ 0 → ¬ (R : E[X]) ∣ a.map φ) {f : RatFunc F} (hf : f ≠ 0) :
+    R.valuation.ord (ratFuncMap φ f) = 0 := by
+  have hmap {q : F[X]} (hq : q ≠ 0) : algebraMap E[X] (RatFunc E) (q.map φ) ≠ 0 :=
+    (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2
+      ((Polynomial.map_ne_zero_iff φ.injective).2 hq)
+  have hn := RatFunc.num_ne_zero hf
+  have hd := f.denom_ne_zero
+  conv_lhs => rw [← RatFunc.num_div_denom f, map_div₀, ratFuncMap_algebraMap,
+    ratFuncMap_algebraMap]
+  rw [Valuation.ord_div _ (hmap hn) (hmap hd), R.ord_algebraMap_eq_zero (hR _ hn),
+    R.ord_algebraMap_eq_zero (hR _ hd), sub_zero]
+
+/-- If `E ≃ F(S)` over `F` and the point `Q` stays irreducible over `E`, its residue field there
+embeds into `F(Q)(S)` over `F(Q)`. -/
+theorem exists_residueField_comp_eq_C (e : E ≃+* RatFunc F) (he : ∀ a, e (φ a) = RatFunc.C a)
+    (Q : MonicIrreducible F) (Q' : MonicIrreducible E) (hQ : Q'.1 = Q.1.map φ)
+    (κQ : IsLocalRing.ResidueField Q.valuation.valuationSubring →+*
+      IsLocalRing.ResidueField Q'.valuation.valuationSubring)
+    (hκQ : ∀ f : F[X], κQ (Q.residueHom f) = Q'.residueHom (f.map φ)) :
+    ∃ j : IsLocalRing.ResidueField Q'.valuation.valuationSubring →+*
+      RatFunc (IsLocalRing.ResidueField Q.valuation.valuationSubring), j.comp κQ = RatFunc.C := by
+  set i : F →+* IsLocalRing.ResidueField Q.valuation.valuationSubring := Q.residueHom.comp C with hi
+  set j₀ : E[X] →+* RatFunc (IsLocalRing.ResidueField Q.valuation.valuationSubring) :=
+    eval₂RingHom ((ratFuncMap i).comp e.toRingHom) (RatFunc.C (Q.residueHom X)) with hj₀
+  have hj (f : F[X]) : j₀ (f.map φ) = RatFunc.C (Q.residueHom f) := by
+    have h1 : ((ratFuncMap i).comp e.toRingHom).comp φ = RatFunc.C.comp i := by
+      refine RingHom.ext fun a ↦ ?_
+      change ratFuncMap i (e (φ a)) = _
+      rw [he, ratFuncMap_C]
+      rfl
+    have h2 : eval₂RingHom i (Q.residueHom X) = Q.residueHom :=
+      Polynomial.ringHom_ext (fun a ↦ by rw [coe_eval₂RingHom, eval₂_C]; rfl)
+        (by rw [coe_eval₂RingHom, eval₂_X])
+    rw [hj₀, coe_eval₂RingHom, eval₂_map, h1, ← hom_eval₂, ← coe_eval₂RingHom, h2]
+  have hker : RingHom.ker Q'.residueHom ≤ RingHom.ker j₀ := fun f hf ↦ by
+    rw [RingHom.mem_ker, Q'.residueHom_eq_zero_iff] at hf
+    obtain ⟨g, rfl⟩ := hf
+    rw [RingHom.mem_ker, map_mul, hQ, hj, (Q.residueHom_eq_zero_iff _).2 dvd_rfl, map_zero,
+      zero_mul]
+  refine ⟨Q'.residueHom.liftOfSurjective Q'.residueHom_surjective ⟨j₀, hker⟩,
+    RingHom.ext fun c ↦ ?_⟩
+  obtain ⟨f, rfl⟩ := Q.residueHom_surjective c
+  rw [RingHom.comp_apply, hκQ]
+  exact (Q'.residueHom.liftOfRightInverse_comp_apply _ _ ⟨j₀, hker⟩ _).trans (hj f)
+
 end Constants
 
 namespace ResidueTheory
@@ -157,6 +203,22 @@ theorem residue_ratFuncMap {F E : Type u} [Field F] [Field E] (φ : F →+* E)
     hp' hpp (ord_ratFuncMap φ P R hPR) h
   refine ⟨κf, fun f ↦ hκ _ ⟨_, R.valuation_algebraMap_le_one (f.map φ)⟩ ?_, hB⟩
   exact (ratFuncMap_algebraMap φ f).symm
+
+/-- If the residues of `x` vanish away from `P`, they vanish over `F(S)` away from `P`. -/
+theorem residue_ratFuncMap_C_eq_zero {F : Type u} [Field F] {Pm : MonicIrreducible F}
+    {Pm' : MonicIrreducible (RatFunc F)} (hPm : Pm'.1 = Pm.1.map RatFunc.C) {m n : ℤ}
+    (h : m + 1 = n) {x : T.obj (RatFunc F) n}
+    (hx : ∀ P : MonicIrreducible F, P ≠ Pm → T.residue P.valuation P.unit P.ord_unit h x = 0)
+    {R : MonicIrreducible (RatFunc F)} (hR : R ≠ Pm') :
+    T.residue R.valuation R.unit R.ord_unit h (T.map (ratFuncMap RatFunc.C) n x) = 0 := by
+  rcases exists_eq_map_or_not_dvd R with ⟨P, hP⟩ | hR'
+  · obtain ⟨κf, -, hB⟩ := T.residue_ratFuncMap RatFunc.C P R hP P.unit P.ord_unit R.unit
+      R.ord_unit (by
+        change algebraMap _ _ R.1 = ratFuncMap _ (algebraMap _ _ P.1)
+        rw [ratFuncMap_algebraMap, hP]) h
+    rw [hB, hx P fun e ↦ hR (Subtype.ext (by rw [hP, hPm, e])), map_zero]
+  · exact T.residue_map_eq_zero_of_trivial (ratFuncMap RatFunc.C) R.valuation
+      (fun a ↦ ord_ratFuncMap_eq_zero _ R hR' a.ne_zero) R.unit R.ord_unit h x
 
 /-- **Residues of lifts commute with extensions**: two lifts `(u, ι)`, `(u', ι')` and maps
 `ρ : R → R'`, `f : L → L'`, `g : K → K'` compatible with them. -/
@@ -267,6 +329,50 @@ private theorem irreducible_constantsResidue
   have e := (MulEquiv.irreducible_iff (mapEquiv (gaussEquiv hu).symm)).2 h
   rwa [mapEquiv_apply, Polynomial.map_map] at e
 
+/-- `∂_Q ∘ ∂_{v[T]}` commutes with `F → F(S)`, and with (HA) the coefficients over `κ(Q)` embed
+into those over `F(S)`. -/
+private theorem exists_gaussBoundary_map (hHA : T.HA) (hϖ : v.ord (ϖ : F) = 1)
+    (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
+    (Q' : MonicIrreducible (IsLocalRing.ResidueField u.valuationSubring))
+    (hQ : Q'.1 = Q.1.map (constantsResidue hu))
+    {u₂ : Valuation (RatFunc (RatFunc F)) ℤᵐ⁰}
+    {ι₂ : IsLocalRing.ResidueField u₂.valuationSubring →+*
+      RatFunc (IsLocalRing.ResidueField u.valuationSubring)}
+    (hu₂ : IsLift (gaussEv u) (gaussRed u) (C (constantsLift hu ϖ)) u₂ ι₂)
+    {k m n : ℤ} (h₁ : m + 1 = n) (h₂ : k + 1 = m) :
+    ∃ κQ : IsLocalRing.ResidueField Q.valuation.valuationSubring →+*
+        IsLocalRing.ResidueField Q'.valuation.valuationSubring,
+      Function.Injective (T.map κQ k) ∧
+      (∀ f : (IsLocalRing.ResidueField v.valuationSubring)[X],
+        κQ (Q.residueHom f) = Q'.residueHom (f.map (constantsResidue hu))) ∧
+      ∀ x : T.obj (RatFunc F) n,
+        T.gaussBoundary u hu₂ Q' h₁ h₂ (T.map (ratFuncMap RatFunc.C) n x) =
+          T.map κQ k (T.gaussBoundary v hu Q h₁ h₂ x) := by
+  obtain ⟨κQ, hκQ, hBQ⟩ := T.residue_ratFuncMap (constantsResidue hu) Q Q' hQ Q.unit Q.ord_unit
+    Q'.unit Q'.ord_unit (by
+      change algebraMap _ _ Q'.1 = ratFuncMap _ (algebraMap _ _ Q.1)
+      rw [ratFuncMap_algebraMap, hQ]) h₂
+  obtain ⟨κu, hκu, hBu⟩ := T.residue_isLift_map hu hu₂ (hmax_gauss (v := v) hϖ) hfrac_gauss
+    (ratFuncMap RatFunc.C) (mapRingHom (constantsLift hu))
+    (ratFuncMap (constantsResidue hu)) (fun a ↦ (gaussEv_constantsLift hu a).symm)
+    (fun a ↦ by
+      change algebraMap _ _ (resPoly u (a.map (constantsLift hu))) =
+        ratFuncMap _ (algebraMap _ _ (resPoly v a))
+      rw [ratFuncMap_algebraMap, resPoly_constantsLift])
+    (by rw [coe_mapRingHom, Polynomial.map_C]) h₁
+  refine ⟨κQ, ?_, hκQ, fun x ↦ ?_⟩
+  · obtain ⟨j, hj⟩ := exists_residueField_comp_eq_C (constantsResidue hu) (gaussEquiv hu)
+      (fun a ↦ (gaussEquiv hu).apply_symm_apply _) Q Q' hQ κQ hκQ
+    refine Function.Injective.of_comp (f := T.map j k) ?_
+    rw [← AddMonoidHom.coe_comp, ← T.map_comp, hj]
+    exact hHA.injective _ _
+  · change T.residue Q'.valuation Q'.unit Q'.ord_unit h₂ (T.map ι₂ m
+        (T.residue u₂ hu₂.uniformizer hu₂.ord_uniformizer h₁
+          (T.map (ratFuncMap RatFunc.C) n x))) =
+      T.map κQ k (T.residue Q.valuation Q.unit Q.ord_unit h₂ (T.map ι m
+        (T.residue u hu.uniformizer hu.ord_uniformizer h₁ x)))
+    rw [hBu, T.map_map, hκu, ← T.map_map, hBQ]
+
 end Reduction
 
 /-- **(B4) reduces to infinite residue fields** (Morel's Remark 1.17 at the level of fields),
@@ -274,107 +380,6 @@ for every theory with (HA). -/
 theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
     (h : ∀ u : Valuation (RatFunc F) ℤᵐ⁰,
       Infinite (IsLocalRing.ResidueField u.valuationSubring) → T.B4At u) : T.B4At v := by
-  -- everything commutes with `F → F(S)`, and `M(κ(Q))` embeds into the group over `F(S)`
-  have key : ∀ (ϖ : v.valuationSubring) (u : Valuation (RatFunc F) ℤᵐ⁰)
-      (ι : IsLocalRing.ResidueField u.valuationSubring →+*
-        RatFunc (IsLocalRing.ResidueField v.valuationSubring))
-      (hu : IsLift (gaussEv v) (gaussRed v) (C ϖ) u ι), v.ord (ϖ : F) = 1 →
-      ∀ (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring))
-        (Q' : MonicIrreducible (IsLocalRing.ResidueField u.valuationSubring)),
-        Q'.1 = Q.1.map (constantsResidue hu) →
-      ∀ (ϖ' : u.valuationSubring), ϖ' = constantsLift hu ϖ →
-      ∀ (u₂ : Valuation (RatFunc (RatFunc F)) ℤᵐ⁰)
-        (ι₂ : IsLocalRing.ResidueField u₂.valuationSubring →+*
-          RatFunc (IsLocalRing.ResidueField u.valuationSubring))
-        (hu₂ : IsLift (gaussEv u) (gaussRed u) (C ϖ') u₂ ι₂)
-        (k m n : ℤ) (h₁ : m + 1 = n) (h₂ : k + 1 = m),
-      ∃ κQ : IsLocalRing.ResidueField Q.valuation.valuationSubring →+*
-          IsLocalRing.ResidueField Q'.valuation.valuationSubring,
-        Function.Injective (T.map κQ k) ∧
-        (∀ f : (IsLocalRing.ResidueField v.valuationSubring)[X],
-          κQ (Q.residueHom f) = Q'.residueHom (f.map (constantsResidue hu))) ∧
-        ∀ x : T.obj (RatFunc F) n,
-          T.gaussBoundary u hu₂ Q' h₁ h₂ (T.map (ratFuncMap RatFunc.C) n x) =
-            T.map κQ k (T.gaussBoundary v hu Q h₁ h₂ x) := by
-    intro ϖ u ι hu hv Q Q' hQ ϖ' hϖ' u₂ ι₂ hu₂ k m n h₁ h₂
-    obtain ⟨κQ, hκQ, hBQ⟩ := T.residue_ratFuncMap (constantsResidue hu) Q Q' hQ Q.unit Q.ord_unit
-      Q'.unit Q'.ord_unit (by
-        change algebraMap _ _ Q'.1 = ratFuncMap _ (algebraMap _ _ Q.1)
-        rw [ratFuncMap_algebraMap, hQ]) h₂
-    obtain ⟨κu, hκu, hBu⟩ := T.residue_isLift_map hu hu₂ (hmax_gauss (v := v) hv) hfrac_gauss
-      (ratFuncMap RatFunc.C) (mapRingHom (constantsLift hu))
-      (ratFuncMap (constantsResidue hu)) (fun a ↦ (gaussEv_constantsLift hu a).symm)
-      (fun a ↦ by
-        change algebraMap _ _ (resPoly u (a.map (constantsLift hu))) =
-          ratFuncMap _ (algebraMap _ _ (resPoly v a))
-        rw [ratFuncMap_algebraMap, resPoly_constantsLift])
-      (by rw [coe_mapRingHom, Polynomial.map_C, hϖ']) h₁
-    refine ⟨κQ, ?_, hκQ, fun x ↦ ?_⟩
-    · -- `κ(Q')` embeds into `κ(Q)(S)`
-      set i : IsLocalRing.ResidueField v.valuationSubring →+*
-        IsLocalRing.ResidueField Q.valuation.valuationSubring := Q.residueHom.comp C with hi
-      set θ := Q.residueHom X with hθ
-      set j₀ : (IsLocalRing.ResidueField u.valuationSubring)[X] →+*
-          RatFunc (IsLocalRing.ResidueField Q.valuation.valuationSubring) :=
-        eval₂RingHom ((ratFuncMap i).comp (gaussEquiv hu).toRingHom) (RatFunc.C θ) with hj₀
-      have hj : ∀ f : (IsLocalRing.ResidueField v.valuationSubring)[X],
-          j₀ (f.map (constantsResidue hu)) = RatFunc.C (Q.residueHom f) := fun f ↦ by
-        have e : ((ratFuncMap i).comp (gaussEquiv hu).toRingHom).comp (constantsResidue hu) =
-            RatFunc.C.comp i := by
-          refine RingHom.ext fun a ↦ ?_
-          change ratFuncMap i (gaussEquiv hu ((gaussEquiv hu).symm (RatFunc.C a))) = _
-          rw [(gaussEquiv hu).apply_symm_apply, ratFuncMap_C]
-          rfl
-        have e' : eval₂RingHom i θ = Q.residueHom :=
-          Polynomial.ringHom_ext (fun a ↦ by rw [coe_eval₂RingHom, eval₂_C]; rfl)
-            (by rw [coe_eval₂RingHom, eval₂_X])
-        rw [hj₀, coe_eval₂RingHom, eval₂_map, e, ← hom_eval₂, ← coe_eval₂RingHom, e']
-      have hker : RingHom.ker Q'.residueHom ≤ RingHom.ker j₀ := fun f hf ↦ by
-        rw [RingHom.mem_ker, Q'.residueHom_eq_zero_iff] at hf
-        obtain ⟨g, rfl⟩ := hf
-        rw [RingHom.mem_ker, map_mul, hQ, hj, (Q.residueHom_eq_zero_iff _).2 dvd_rfl, map_zero,
-          zero_mul]
-      set j := Q'.residueHom.liftOfSurjective Q'.residueHom_surjective ⟨j₀, hker⟩ with hjdef
-      have hjκ : j.comp κQ = RatFunc.C := by
-        refine RingHom.ext fun c ↦ ?_
-        obtain ⟨f, rfl⟩ := Q.residueHom_surjective c
-        rw [RingHom.comp_apply, hκQ, hjdef]
-        exact (Q'.residueHom.liftOfRightInverse_comp_apply _ _ ⟨j₀, hker⟩ _).trans (hj f)
-      refine Function.Injective.of_comp (f := T.map j k) ?_
-      rw [← AddMonoidHom.coe_comp, ← T.map_comp, hjκ]
-      exact hHA.injective _ _
-    · change T.residue Q'.valuation Q'.unit Q'.ord_unit h₂ (T.map ι₂ m
-          (T.residue u₂ hu₂.uniformizer hu₂.ord_uniformizer h₁
-            (T.map (ratFuncMap RatFunc.C) n x))) =
-        T.map κQ k (T.residue Q.valuation Q.unit Q.ord_unit h₂ (T.map ι m
-          (T.residue u hu.uniformizer hu.ord_uniformizer h₁ x)))
-      rw [hBu, T.map_map, hκu, ← T.map_map, hBQ]
-  -- the residues away from `P` still vanish over `F(S)`
-  have supp : ∀ (Pm : MonicIrreducible F) (Pm' : MonicIrreducible (RatFunc F)),
-      Pm'.1 = Pm.1.map RatFunc.C → ∀ (m n : ℤ) (h₁ : m + 1 = n) (x : T.obj (RatFunc F) n),
-      (∀ P' : MonicIrreducible F, P' ≠ Pm → T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) →
-      ∀ R : MonicIrreducible (RatFunc F), R ≠ Pm' →
-        T.residue R.valuation R.unit R.ord_unit h₁ (T.map (ratFuncMap RatFunc.C) n x) = 0 := by
-    intro Pm Pm' hPm m n h₁ x hx R hR
-    rcases exists_eq_map_or_not_dvd R with ⟨P₁, hP₁⟩ | hR'
-    · obtain ⟨κf, -, hB⟩ := T.residue_ratFuncMap RatFunc.C P₁ R hP₁ P₁.unit P₁.ord_unit R.unit
-        R.ord_unit (by
-          change algebraMap _ _ R.1 = ratFuncMap _ (algebraMap _ _ P₁.1)
-          rw [ratFuncMap_algebraMap, hP₁]) h₁
-      rw [hB, hx P₁ fun e ↦ hR (Subtype.ext (by rw [hP₁, hPm, e])), map_zero]
-    · refine T.residue_map_eq_zero_of_trivial (ratFuncMap RatFunc.C) R.valuation (fun a ↦ ?_)
-        R.unit R.ord_unit h₁ x
-      have ha : (a : RatFunc F) ≠ 0 := a.ne_zero
-      have hn := RatFunc.num_ne_zero ha
-      have hd := (a : RatFunc F).denom_ne_zero
-      have hmap : ∀ q : F[X], q ≠ 0 →
-          algebraMap _ (RatFunc (RatFunc F)) (q.map RatFunc.C) ≠ 0 := fun q hq ↦
-        (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2
-          ((Polynomial.map_ne_zero_iff (RatFunc.C (K := F)).injective).2 hq)
-      conv_lhs => rw [← RatFunc.num_div_denom (a : RatFunc F), map_div₀, ratFuncMap_algebraMap,
-        ratFuncMap_algebraMap]
-      rw [Valuation.ord_div _ (hmap _ hn) (hmap _ hd), R.ord_algebraMap_eq_zero (hR' _ hn),
-        R.ord_algebraMap_eq_zero (hR' _ hd), sub_zero]
   -- the data over `F(S)`
   refine ⟨fun ϖ P Pm c hv hP hprim u ι hu Q hQP k m n h₁ h₂ x hx ↦ ?_,
     fun ϖ P Pm c hv hP hprim u ι hu Q R hPQ hQR w ιw hw a ha p hp hpP k m n h₁ h₂ x hx ↦ ?_⟩
@@ -393,8 +398,8 @@ theorem B4At_of_gauss (hHA : T.HA) {F : Type u} [Field F] (v : Valuation F ℤ�
       rw [hP'def, resPoly_constantsLift]
       exact (Polynomial.map_ne_zero_iff (constantsResidue hu).injective).2 hprim
     obtain ⟨u₂, ι₂, hu₂⟩ := exists_isLift_gauss (v := u) hv'
-    obtain ⟨κQ, hinj, hκQ, hbd⟩ := key ϖ u ι hu hv Q Q' rfl ϖ' rfl u₂ ι₂ hu₂ k m n h₁ h₂
-    have hx' := supp Pm Pm' rfl m n h₁ x hx
+    obtain ⟨κQ, hinj, hκQ, hbd⟩ := T.exists_gaussBoundary_map hu hHA hv Q Q' rfl hu₂ h₁ h₂
+    have hx' (R) (hR : R ≠ Pm') := T.residue_ratFuncMap_C_eq_zero (Pm' := Pm') rfl h₁ hx hR
     have hB4 := h u (infinite_residueField hu)
     refine hinj ?_
   · rw [map_zero, ← hbd]

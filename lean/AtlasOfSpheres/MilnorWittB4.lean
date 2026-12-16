@@ -319,11 +319,8 @@ private theorem specialization_mem_symSubring {d : ℕ} (hd : d ≤ Pm.1.natDegr
   rintro g ⟨G, hGd, hQG, e⟩
   have hG := ne_zero_of_not_dvd_resPoly Q hQG
   have hGm := hGd.trans_le hd
-  have hz : pointEv v Pm G ≠ 0 := fun h ↦ Pm.not_dvd_of_natDegree_lt
-    ((map_ne_zero_iff _ (fracPoly_injective v)).2 hG) (natDegree_map_le.trans_lt hGm)
-      ((Pm.residueHom_eq_zero_iff _).1 h)
   rw [specialization_sym_gaussEv hp e (e ▸ ord_gaussEv_eq_zero_of_natDegree_lt hG hGm)
-    (Units.val_mk0 hz)]
+    (Units.val_mk0 (pointEv_ne_zero_of_natDegree_lt hG hGm))]
   exact sym_mem_symSubring ⟨G, hGd, hQG, rfl⟩
 
 omit hϖ in
