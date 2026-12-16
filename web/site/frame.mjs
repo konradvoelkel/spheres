@@ -1,6 +1,6 @@
 // The page frame: menu, subnavigation, preview image, footer; page() adds a page to the output.
 import { join } from "node:path";
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { esc } from "../lib/md.mjs";
 import { familyOf, sign, sprite } from "../lib/signs.mjs";
 import { fitTables } from "../lib/tables.mjs";
@@ -191,7 +191,7 @@ export function page(
   const width = narrow ? ' class="narrow"' : sided ? ' class="sided"' : "";
   pages.set(
     path,
-    `<!doctype html>\n<html lang="en">\n${head(path, name, meta, content, jsonld)}` +
+    `<!doctype html>\n<html lang="en">\n${head(path, name, meta, { content, jsonld, script })}` +
       // the colour of an atlas's pages (style.css: --edge)
       `<body${atlas ? ` data-theory="${familyOf(atlas)}"` : ""}>\n` +
       '<a class="skip" href="#main">Skip to content</a>\n' +
@@ -210,12 +210,23 @@ function groupNav(path, [label, members], sub) {
   return sub ? sub.replace(/(<nav [^>]*>)/, (m) => `${m}${/<div[\s\S]*<\/div>/.exec(nav)[0]}\n`) : nav;
 }
 
-function head(path, name, { title, description, canonical, noindex }, content, jsonld) {
+/** The modules app.js imports, directly or not: named in the head, they load at once instead of one after the other. */
+function modulesOf(file, seen = new Set()) {
+  const source = readFileSync(join(ROOT, "web/assets", file), "utf8");
+  for (const [, imported] of source.matchAll(/^(?:import|\}) .*?"\.\/([\w-]+\.js)";$/gm))
+    if (!seen.has(imported)) modulesOf(imported, seen.add(imported));
+  return seen;
+}
+const modulePreload = (url) => `<link rel="modulepreload" href="${url}">`;
+const APP_PRELOAD = [...modulesOf("app.js")].map((file) => modulePreload(`/assets/${file}`)).join("");
+
+function head(path, name, { title, description, canonical, noindex }, { content, jsonld, script }) {
   // noindex "follow": a page that points on to the one to index (a superseded entry)
   const robots = STAGING ? "noindex, nofollow" : noindex === "follow" ? "noindex, follow" : noindex ? "noindex" : "";
   const meta = (key, value) => `<meta name="${key}" content="${value}">`;
   const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
   const image = ogImage(path);
+  const gridData = /<table id="grid"[^>]* data-src="([^"]+)"/.exec(content)?.[1];
   // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
   const json = path === "/404/" ? null : dataHref(path);
   const lines = [
@@ -247,6 +258,7 @@ function head(path, name, { title, description, canonical, noindex }, content, j
     '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">' +
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
     '<script src="/assets/theme.js"></script>',
+    script && APP_PRELOAD + (gridData ? modulePreload(`/assets/data/${gridData}`) : ""),
     `${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
     '<link rel="stylesheet" href="/assets/style.css">',
     content.includes(" data-js") && '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>',

@@ -2355,3 +2355,18 @@ test("a cell without a value is framed too when it is selected", async ({ page }
   await expect(page.locator("#grid td.selected.empty")).toHaveCount(1);
   await expect(page.locator("#drawer")).toBeVisible();
 });
+
+test("the head names every module the page loads, so that none waits for another", async ({ page }) => {
+  const loaded = [];
+  page.on("response", (r) => {
+    const { pathname } = new URL(r.url());
+    if (pathname.endsWith(".js")) loaded.push(pathname);
+  });
+  await page.goto("/classical-stable/");
+  await page.waitForFunction(() => document.documentElement.dataset.grid === "ready");
+  const named = await page.$$eval("head link[rel=modulepreload], script[src]", (es) =>
+    es.map((e) => e.getAttribute("href") ?? e.getAttribute("src")),
+  );
+  expect(loaded.filter((f) => !named.includes(f) && !f.includes("/data/preview."))).toEqual([]);
+  expect(new Set(loaded).size).toBe(loaded.length); // each once
+});
