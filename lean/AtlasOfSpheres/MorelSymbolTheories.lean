@@ -720,12 +720,6 @@ theorem Lifts.of_surjective {T T' : ResidueTheory.{u}} (hL : T.Lifts)
 
 end ResidueTheory
 
-theorem morelResidue_eta_mul {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
-    (ht : v.ord (t : F) = 1) (x : MilnorWittK F) :
-    morelResidue v t ht (MilnorWittK.eta F * x) = MilnorWittK.eta _ * morelResidue v t ht x := by
-  rw [morelResidue_apply, morelResidue_apply, milnorWittResidue_apply, milnorWittResidue_apply,
-    map_mul, milnorWittTheta_eta, SerreExt.C_mul, map_mul, MilnorWittK.twist_eta]
-
 theorem milnorResidueTheory_substitution : (milnorResidueTheory.{u}).Substitution :=
   milnorWittResidueTheory_substitution.of_surjective (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)

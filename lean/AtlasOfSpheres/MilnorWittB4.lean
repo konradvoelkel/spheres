@@ -865,55 +865,6 @@ theorem milnorWittResidueTheory.B4 : milnorWittResidueTheory.{u}.B4 :=
 
 /-! ### Milnor K-theory -/
 
-/-- `K^{MW}_n → K^M_n`, for every integer `n`. -/
-def milnorWittToMilnorDegree (F : Type u) [Field F] (n : ℤ) :
-    MilnorWittK.degree F n →+ milnorDegree F n where
-  toFun x := ⟨MilnorWittK.toMilnor F x, by
-    cases n with
-    | ofNat k => exact MilnorWittK.toMilnor_mem_degree x.2
-    | negSucc k =>
-      exact (MilnorWittK.toMilnor_eq_zero_of_mem_degree (Int.negSucc_lt_zero k) x.2) ▸
-        zero_mem _⟩
-  map_zero' := Subtype.ext (map_zero (MilnorWittK.toMilnor F))
-  map_add' _ _ := Subtype.ext (map_add (MilnorWittK.toMilnor F) _ _)
-
-theorem milnorWittToMilnorDegree_surjective (F : Type u) [Field F] (n : ℤ) :
-    Function.Surjective (milnorWittToMilnorDegree F n) := by
-  rintro ⟨y, hy⟩
-  cases n with
-  | ofNat k =>
-    obtain ⟨x, hx, e⟩ := MilnorWittK.exists_toMilnor_eq_of_mem_degree hy
-    exact ⟨⟨x, hx⟩, Subtype.ext e⟩
-  | negSucc k =>
-    exact ⟨0, Subtype.ext ((map_zero (MilnorWittK.toMilnor F)).trans
-      ((AddSubgroup.mem_bot.1 hy).symm))⟩
-
-/-- The morphism `K^{MW}_* → K^M_*` commutes with the residues of the two theories. -/
-theorem toMilnor_morelResidue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ)
-    (ht : v.ord (t : F) = 1) {m n : ℤ} (h : m + 1 = n) {x : MilnorWittK F}
-    (hx : x ∈ MilnorWittK.degree F n) :
-    MilnorWittK.toMilnor _ (morelResidue v t ht x) =
-      (m.negOnePow : ℤ) • v.milnorResidue t ht (MilnorWittK.toMilnor F x) := by
-  rw [morelResidue_apply, MilnorWittK.toMilnor_twist, toMilnor_milnorWittResidue]
-  have hmem : MilnorWittK.toMilnor F x ∈ milnorDegree F n :=
-    (milnorWittToMilnorDegree F n ⟨x, hx⟩).2
-  have key := negOnePow_smul_milnorResidue_mem v t ht h hmem
-  set y := v.milnorResidue t ht (MilnorWittK.toMilnor F x) with hy
-  have hsq : (m.negOnePow : ℤ) * (m.negOnePow : ℤ) = 1 := by
-    rw [← Units.val_mul, Int.units_mul_self, Units.val_one]
-  have e : y = (m.negOnePow : ℤ) • ((m.negOnePow : ℤ) • y) := by rw [smul_smul, hsq, one_smul]
-  cases m with
-  | ofNat k =>
-    have hk : y ∈ MilnorK.degree (IsLocalRing.ResidueField v.valuationSubring) k := by
-      rw [e]
-      exact zsmul_mem (K := (milnorDegree _ (Int.ofNat k))) key _
-    rw [MilnorK.involute_of_mem_degree hk, zsmul_eq_mul, Int.ofNat_eq_natCast,
-      Int.coe_negOnePow_natCast]
-    norm_cast
-  | negSucc k =>
-    have h0 : y = 0 := by rw [e, AddSubgroup.mem_bot.1 key, smul_zero]
-    rw [h0, map_zero, smul_zero]
-
 /-- Milnor K-theory satisfies axiom (B4): it is the quotient of `K^{MW}_*` by `η` (Morel,
 Lemma 2.32 and Example 2.33). -/
 theorem milnorResidueTheory.B4 : milnorResidueTheory.{u}.B4 := by

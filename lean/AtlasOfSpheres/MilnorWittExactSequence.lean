@@ -702,27 +702,6 @@ theorem morelResidue_tAdic_sym_mul_map_C (x : MilnorWittK F) :
     simp
   rw [morelResidue_apply, h, twist_twist]
 
-theorem constantResidue_tAdic_surjective :
-    Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
-  obtain ⟨c, z, hz, e⟩ := exists_residue_eq_residue_C x
-  refine ⟨c, ?_⟩
-  rw [e]
-  exact congrArg _ (Subtype.ext hz.symm)
-
-/-- `K^{MW}_*(F) → K^{MW}_*(F(T))` is injective. -/
-theorem map_ratFunc_C_injective :
-    Function.Injective (map (RatFunc.C : F →+* RatFunc F)) := fun x y h ↦ by
-  set e := RingEquiv.ofBijective (constantResidue (tAdic F) tAdic_C_le_one)
-    ⟨(constantResidue (tAdic F) tAdic_C_le_one).injective, constantResidue_tAdic_surjective⟩
-  have key : map (constantResidue (tAdic F) tAdic_C_le_one) x =
-      map (constantResidue (tAdic F) tAdic_C_le_one) y := by
-    rw [← morelResidue_tAdic_sym_mul_map_C, ← morelResidue_tAdic_sym_mul_map_C, h]
-  have hinv : e.symm.toRingHom.comp (constantResidue (tAdic F) tAdic_C_le_one) = RingHom.id F :=
-    RingHom.ext fun c ↦ e.symm_apply_apply c
-  have := congrArg (map e.symm.toRingHom) key
-  rwa [map_map, map_map, hinv, map_id, RingHom.id_apply, RingHom.id_apply] at this
-
 /-! ### The degrees -/
 
 /-- The components commute with the maps of rings. -/
@@ -774,8 +753,6 @@ every field `F` and every integer `n` the sequence
 `0 → K^{MW}_n(F) → K^{MW}_n(F(T)) → ⊕_P K^{MW}_{n-1}(F[T]/P) → 0` is exact, and
 `∂_{(T)}([T]α) = α`. The residues are Morel's (`morelResidue`). -/
 theorem milnorWittResidueTheory.HA : (milnorWittResidueTheory.{u}).HA where
-  injective F _ n := fun x y h ↦
-    Subtype.ext (map_ratFunc_C_injective (congrArg Subtype.val h))
   exact F _ m n h x hx := by
     obtain ⟨z, hz⟩ := mem_range_map_C_of_forall_morelResidue_eq_zero
       (x := (x : degree (RatFunc F) n).1) fun P ↦ congrArg Subtype.val (hx P)
