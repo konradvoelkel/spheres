@@ -380,25 +380,9 @@ theorem IsPartialLift.exists_union [Finite N] {φ : C(I × (N → I), Y)} {M : �
   have hmem := gridMap_mem hM ha₂.le fun o ↦ (ha₃ o).2.le
   have hinv {x} := gridMap_gridInv (x := x) hM ha₂.le fun o ↦ (ha₃ o).2.le
   have hbox {x} := gridMap_mem_gridBox (x := x) hM ha₂.le fun o ↦ (ha₃ o).2.le
-  -- The top face of the prism is the cell with the first index `a.1 + 1`.
-  have htop (z) : gridMap M a (1, z) ∈ gridCell M (a.1 + 1, a.2) := by
-    refine ⟨?_, (hmem _).2⟩
-    have h1 : (M : ℝ) * (gridMap M a (1, z)).1 = ((a.1 + 1) / 2 : ℕ) := by
-      refine (mul_gridPt hM ha₂.le 1).trans ?_
-      have h2 : (a.1 + 1) / 2 = a.1 / 2 + a.1 % 2 := by omega
-      rw [h2]
-      simp
-    have h2 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
-    exact ⟨h1.ge, h2 ▸ h1.le⟩
+  have htop (z) := gridMap_one_mem_gridCell ha z
   have htop' {x} (hx : x ∈ gridCell M a) (hx' : x ∈ gridCell M (a.1 + 1, a.2)) :
-      gridInv M a x = (1, (gridInv M a x).2) := by
-    refine Prod.ext (Subtype.ext ((gridCoord_of_mem hx.1).trans ?_)) rfl
-    have h1 : M * (x.1 : ℝ) = ((a.1 + 1) / 2 : ℕ) := by
-      have h2 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
-      exact le_antisymm (h2 ▸ hx'.1.2) hx'.1.1
-    have h2 : (a.1 + 1) / 2 = a.1 / 2 + 1 := by omega
-    rw [h1, h2]
-    simp
+      gridInv M a x = (1, (gridInv M a x).2) := Prod.ext (gridInv_fst_eq_one ha hx hx') rfl
   have hcell {W : Set Y} (h : ∀ x, φ (gridMap M a x) ∈ W) : gridCell M a ⊆ φ ⁻¹' W := fun x hx ↦ by
     simpa [hinv hx] using h (gridInv M a x)
   have hface {W : Set Y} (h : ∀ z, φ (gridMap M a (1, z)) ∈ W) {x} (hx : x ∈ gridCell M a)
@@ -504,19 +488,8 @@ theorem exists_lift_of_cover [Finite N] (hUo : IsOpen U) (hVo : IsOpen V) (hUV :
     (exists_mem_gridCell hM x).imp id fun ⟨a, ha, hxa⟩ ↦ mem_biUnion (hC.2 ha) hxa
   refine ⟨⟨Ψ, continuousOn_univ.1 (h.continuousOn.mono fun x _ ↦ huniv x)⟩,
     fun x ↦ h.endpoint_eq x (huniv x), h', fun W hW hφW z ↦ ?_⟩
-  have hz (o) : ∃ c, z o ∈ gridSeg M c := by
-    by_cases h0 : z o = 0
-    · exact ⟨0, by simp [gridSeg, h0]⟩
-    · exact (exists_mem_gridSeg hM h0).imp fun c hc ↦ hc.2.2
-  choose c hc using hz
-  have h2 : (2 * M + 1) / 2 = M := by omega
-  refine h.mem_pathsIn W hW (2 * M, c) (fun x hx ↦ ?_) _ (huniv _) ⟨by simp [gridSeg, h2], hc⟩
-  have hx1 : x.1 = 1 := by
-    have h3 := hx.1.1
-    have hM' : (0 : ℝ) < M := by exact_mod_cast hM
-    simp only [Nat.mul_div_cancel_left M two_pos] at h3
-    exact le_antisymm x.1.2.2 ((le_mul_iff_one_le_right hM').1 h3)
-  simpa [← hx1] using hφW x.2
+  obtain ⟨a, hza, ha⟩ := exists_gridCell_subset_top hM z
+  exact h.mem_pathsIn W hW a (fun x hx ↦ by simpa [← ha x hx] using hφW x.2) _ (huniv _) hza
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 /-- The top face meets the bottom and the sides in its boundary. -/

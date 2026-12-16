@@ -30,6 +30,12 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
+/-- A commutative square of spaces gives one of singular simplicial sets. -/
+theorem toSSet_comp_congr {X Y Y' Z : TopCat.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'}
+    {g' : Y' ⟶ Z} (h : f ≫ g = f' ≫ g') :
+    TopCat.toSSet.map f ≫ TopCat.toSSet.map g = TopCat.toSSet.map f' ≫ TopCat.toSSet.map g' := by
+  rw [← Functor.map_comp, h, Functor.map_comp]
+
 /-- An equivariant homotopy equivalence: `φ : B ⟶ A` with an inverse up to homotopy. -/
 structure IsEqHomotopyEquiv {H : Type*} {A B : Type u} [TopologicalSpace A] [TopologicalSpace B]
     (α : H → C(A, A)) (β : H → C(B, B)) (φ : C(B, A)) : Prop where
@@ -169,8 +175,7 @@ def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPreshea
       (singPath_pre_δ_one (TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)))
     refine (Category.assoc _ _ _).trans (h.trans ?_)
     refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ toPoints _) ?_)
-    refine (TopCat.toSSet.map_comp _ _).symm.trans
-      ((congrArg TopCat.toSSet.map ?_).trans (TopCat.toSSet.map_comp _ _))
+    refine toSSet_comp_congr ?_
     ext F x
     exact congrArg (fun y ↦ F (x.1, y)) ((R.model D).cyl_zero x.2)
   path_zero := by
@@ -178,8 +183,7 @@ def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPreshea
       (singPath_pre_δ_zero (TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)))
     refine (Category.assoc _ _ _).trans (h.trans ?_)
     refine (Category.assoc _ _ _).symm.trans (congrArg (· ≫ toPoints _) ?_)
-    refine (TopCat.toSSet.map_comp _ _).symm.trans
-      ((congrArg TopCat.toSSet.map ?_).trans (TopCat.toSSet.map_comp _ _))
+    refine toSSet_comp_congr ?_
     ext F x
     exact congrArg (fun y ↦ F (x.1, y)) ((R.model D).cyl_one x.2)
   lift {T} a b h h₁ h₀ := by
@@ -228,8 +232,7 @@ def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPreshea
       (pathConst_singPath Y))
     refine (Category.assoc _ _ _).symm.trans (Eq.trans ?_ (Category.assoc _ _ _))
     refine congrArg (· ≫ singPath Y) ?_
-    refine (TopCat.toSSet.map_comp _ _).symm.trans
-      ((congrArg TopCat.toSSet.map ?_).trans (TopCat.toSSet.map_comp _ _))
+    refine toSSet_comp_congr ?_
     ext F t x
     exact congrArg (fun y ↦ F (x.1, y)) (R.proj_cyl D x.2 t)
   isWeakHomotopyEquivalence_φ := (R.square D).isWeakHomotopyEquivalence γ κ _
@@ -304,8 +307,7 @@ def gmShiftIso : (SPsh.gmShift S).obj (R.mapPresheaf γ κ) ≅
     R.mapPresheaf (prodAct γ R.actGm) κ :=
   NatIso.ofComponents (fun U ↦ TopCat.toSSet.mapIso (R.gmShiftObjIso γ κ U.unop)) (by
     intro U V f
-    refine (TopCat.toSSet.map_comp _ _).symm.trans
-      ((congrArg TopCat.toSSet.map ?_).trans (TopCat.toSSet.map_comp _ _))
+    refine toSSet_comp_congr ?_
     ext F x
     have h := R.gmEquiv_natural f.unop ((R.gmHomeo (G := G) V.unop).symm x).2
     have h' := (R.gmHomeo (G := G) V.unop).apply_symm_apply x

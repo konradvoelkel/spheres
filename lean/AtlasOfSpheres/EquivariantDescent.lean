@@ -152,6 +152,20 @@ end IsEquivariant
 
 end Datum
 
+/-- The set where a section of a locally injective `p` commutes with the involution is open. -/
+theorem isOpen_setOf_section_comm (hp : IsLocallyInjective p) (i : Involution U p) {O : Set X}
+    (hO : IsOpen O) {s : X → V} (hs : ContinuousOn s O) (hsec : ∀ x ∈ O, p (s x) = x) :
+    IsOpen {x | (x ∈ O ∧ i.onX x ∈ O) ∧ s (i.onX x) = i.onV (s x)} := by
+  let B : Set X := O ∩ i.onX ⁻¹' O
+  have hB : IsOpen B := hO.inter (hO.preimage i.onX.continuous)
+  have h := hp.isOpen_eqLocus (g₁ := fun x : B ↦ s (i.onX x)) (g₂ := fun x : B ↦ i.onV (s x))
+    (hs.comp_continuous (by fun_prop) fun x ↦ x.2.2)
+    (i.onV.continuous.comp (hs.comp_continuous continuous_subtypeVal fun x ↦ x.2.1))
+    (funext fun x ↦ (hsec _ x.2.2).trans ((i.p_onV _).trans (congrArg _ (hsec _ x.2.1))).symm)
+  convert hB.isOpenMap_subtypeVal _ h using 1
+  ext x
+  exact ⟨fun h ↦ ⟨⟨x, h.1⟩, h.2, rfl⟩, by rintro ⟨x, h, rfl⟩; exact ⟨x.2, h⟩⟩
+
 /-- Data compatible with the involution exist. -/
 theorem exists_isEquivariant [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     (hU : IsOpen U) (hp : IsLocalHomeomorph p) (hu : ∀ x ∉ U, ∃! v, p v = x)
@@ -163,55 +177,34 @@ theorem exists_isEquivariant [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     have hx' : i.onX x ∈ Uᶜ := fun h ↦ hx ((i.mem_iff x).1 h)
     refine ⟨⟨hZO hx, hZO hx'⟩, (hu _ hx').unique (hsec _ (hZO hx')) ?_⟩
     rw [i.p_onV, hsec _ (hZO hx)]
-  have hO' : IsOpen O' := by
-    rw [isOpen_iff_mem_nhds]
-    rintro x ⟨⟨h₁, h₂⟩, h₃⟩
-    obtain ⟨B, hB, hxB, hinj⟩ := hp.isLocallyInjective (s (i.onX x))
-    have c₁ : ContinuousAt (fun x ↦ s (i.onX x)) x :=
-      ContinuousAt.comp (f := i.onX) (hs.continuousAt (hO.mem_nhds h₂))
-        i.onX.continuous.continuousAt
-    have c₂ : ContinuousAt (fun x ↦ i.onV (s x)) x :=
-      i.onV.continuous.continuousAt.comp (hs.continuousAt (hO.mem_nhds h₁))
-    filter_upwards [hO.mem_nhds h₁, (hO.preimage i.onX.continuous).mem_nhds h₂,
-      c₁ (hB.mem_nhds hxB), c₂ (hB.mem_nhds (show i.onV (s x) ∈ B from h₃ ▸ hxB))] with y h₁ h₂
-        h₄ h₅
-    refine ⟨⟨h₁, h₂⟩, hinj h₄ h₅ ?_⟩
-    rw [hsec _ h₂, i.p_onV, hsec _ h₁]
+  have hO' : IsOpen O' := isOpen_setOf_section_comm hp.isLocallyInjective i hO hs hsec
   have hsymm (x : X) (hx : x ∈ O') : i.onX x ∈ O' := by
     obtain ⟨⟨h₁, h₂⟩, h₃⟩ := hx
     refine ⟨⟨h₂, by rwa [i.onX_onX]⟩, ?_⟩
     rw [h₃, i.onX_onX, i.onV_onV]
-  obtain ⟨W, hW, hZW, hWO⟩ := normal_exists_closure_subset hU.isClosed_compl hO' hZO'
-  obtain ⟨N, hN, hZN, hNW⟩ := normal_exists_closure_subset hU.isClosed_compl hW hZW
-  obtain ⟨f, hf₀, hf₁, hf⟩ := exists_continuous_zero_one_of_isClosed hW.isClosed_compl
-    (isClosed_closure (s := N)) (disjoint_left.2 fun x hx hx' ↦ hx (hNW hx'))
-  let l : C(X, I) := ⟨fun x ↦ ⟨f x, hf x⟩, by fun_prop⟩
-  have l_one (x : X) (hx : x ∈ N) : l x = 1 := Subtype.ext (hf₁ (subset_closure hx))
-  have l_zero (x : X) (hx : x ∉ closure W) : l x = 0 :=
-    Subtype.ext (hf₀ fun h ↦ hx (subset_closure h))
-  have hNO : N ⊆ O' := (subset_closure.trans hNW).trans (subset_closure.trans hWO)
+  obtain ⟨l, N, C, hN, hC, hZN, hNO, hCO, hl₁, hl₀⟩ := exists_cutoff hU.isClosed_compl hO' hZO'
   refine ⟨{
     s
     O := O'
     N := N ∩ i.onX ⁻¹' N
-    C := closure W ∩ i.onX ⁻¹' closure W
+    C := C ∩ i.onX ⁻¹' C
     l := ⟨fun x ↦ min (l x) (l (i.onX x)), by fun_prop⟩
     isOpen_U := hU
     isOpen_O := hO'
     isOpen_N := hN.inter (hN.preimage i.onX.continuous)
-    isClosed_C := isClosed_closure.inter (isClosed_closure.preimage i.onX.continuous)
+    isClosed_C := hC.inter (hC.preimage i.onX.continuous)
     N_subset := inter_subset_left.trans hNO
-    C_subset := inter_subset_left.trans hWO
+    C_subset := inter_subset_left.trans hCO
     compl_subset := fun x hx ↦ ⟨hZN hx, hZN fun h ↦ hx ((i.mem_iff x).1 h)⟩
     l_one := fun x hx ↦ by
       change min (l x) (l (i.onX x)) = 1
-      rw [l_one _ hx.1, l_one _ hx.2, min_self]
+      rw [hl₁ _ hx.1, hl₁ _ hx.2, min_self]
     l_zero := fun x hx ↦ by
       change min (l x) (l (i.onX x)) = 0
-      by_cases h : x ∈ closure W
-      · rw [l_zero (i.onX x) fun h' ↦ hx ⟨h, h'⟩]
+      by_cases h : x ∈ C
+      · rw [hl₀ (i.onX x) fun h' ↦ hx ⟨h, h'⟩]
         exact min_eq_right unitInterval.nonneg'
-      · rw [l_zero x h]
+      · rw [hl₀ x h]
         exact min_eq_left unitInterval.nonneg'
     continuousOn := hs.mono fun x hx ↦ hx.1.1
     section_ := fun x hx ↦ hsec x hx.1.1

@@ -533,36 +533,6 @@ private theorem isSheaf_flat_smPresheaf :
       ((flatToSm (Spec (CommRingCat.of k))).op ⋙ S.smPresheaf) :=
   (Presheaf.isSheaf_of_iso_iff S.flatPresheafIso).2 (S.isSheaf_presheaf k)
 
-set_option backward.isDefEq.respectTransparency.types false in
-omit [PerfectField k] in
-/-- A covering sieve contains a Nisnevich covering family of flat morphisms. -/
-private theorem exists_covering_family {X : SmSite (Spec (CommRingCat.of k))} {T : Sieve X}
-    (hT : T ∈ smNisnevichTopology (Spec (CommRingCat.of k)) X) :
-    ∃ (ι : Type (u + 1)) (V : ι → SmFlat (Spec (CommRingCat.of k)))
-      (π : ∀ i, (flatToSm _).obj (V i) ⟶ X),
-      (∀ i, T (π i)) ∧ IsNisnevichCovering fun i ↦ (π i).left := by
-  rw [smNisnevichTopology, Functor.mem_restrictedTopology_iff,
-    GrothendieckTopology.mem_over_iff, mem_nisnevichTopology_iff] at hT
-  obtain ⟨R, hR, hRT⟩ := hT
-  obtain ⟨ι, U, g, rfl⟩ := R.exists_eq_ofArrows
-  rw [ofArrows_mem_nisnevichPrecoverage_iff] at hR
-  change ∀ i, U i ⟶ X.left at g
-  have hE : ∀ i, Etale (g i) := hR.etale
-  have hX : Smooth X.hom := X.prop
-  let V (i : ι) : SmFlat (Spec (CommRingCat.of k)) :=
-    MorphismProperty.Over.mk @Flat (g i ≫ X.hom) (inferInstanceAs (Smooth (g i ≫ X.hom)))
-  let π (i : ι) : (flatToSm _).obj (V i) ⟶ X := MorphismProperty.Over.homMk (g i) rfl
-  refine ⟨ι, V, π, fun i ↦ ?_, hR⟩
-  have h := hRT _ _ (Presieve.ofArrows.mk i)
-  rw [Sieve.overEquiv_iff] at h
-  obtain ⟨Z, h, l, hh, fac⟩ := h
-  let l' : (flatToSm _).obj (V i) ⟶ Z := MorphismProperty.Over.homMk l.left (Over.w l)
-  have e : π i = l' ≫ h := by
-    ext
-    exact congrArg (·.left) fac
-  rw [e]
-  exact T.downward_closed hh l'
-
 /-- Sections over `Z` agree if they agree on what lies over a Nisnevich covering of `X`, for
 `Z ⟶ X`: the pullbacks of the covering are flat over `Z`. -/
 private theorem smPresheaf_hom_ext {E : AddCommGrpCat.{u}} {X Z : SmSite (Spec (CommRingCat.of k))}

@@ -21,6 +21,8 @@ of lifts "cube by cube, over the skeleta".
 * `exists_gridCell_subset`: for `M` large, a map to `U ∪ V` sends each cell to `U` or to `V`.
 * `mem_gridBox_of_mem_openBox`, `mem_gridBox_of_mem_gridCell`, `exists_of_mem_gridBox`,
   `exists_mem_gridCell`: the order of the prisms.
+* `gridMap_one_mem_gridCell`, `gridInv_fst_eq_one`: the top face of a prism;
+  `exists_gridCell_subset_top`: the cells in the top face of the cube.
 * `gridCell_subset`: a cell containing a point of a prism off its bottom and sides contains the
   prism or its top face.
 -/
@@ -312,6 +314,49 @@ theorem gridKey_lt_of_fst_lt {b : ℕ × (N → ℕ)} (h : b.1 < a.1) : gridKey 
     Nat.mul_le_mul_right _ h
   rw [gridKey, gridKey]
   linarith
+
+omit [Fintype N] in
+/-- The top face of a prism is the cell with the next first index. -/
+theorem gridMap_one_mem_gridCell (ha : IsPrism M a) (z : gridDir a → I) :
+    gridMap M a (1, z) ∈ gridCell M (a.1 + 1, a.2) := by
+  obtain ⟨h₁, h₂, h₃⟩ := ha
+  have hM : 0 < M := by omega
+  refine ⟨?_, (gridMap_mem hM h₂.le (fun o ↦ (h₃ o).2.le) _).2⟩
+  have h4 : (a.1 + 1) / 2 = a.1 / 2 + a.1 % 2 := by omega
+  have h5 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
+  have h : (M : ℝ) * (gridMap M a (1, z)).1 = ((a.1 + 1) / 2 : ℕ) := by
+    refine (mul_gridPt hM h₂.le 1).trans ?_
+    rw [h4]
+    simp
+  exact ⟨h.ge, h5 ▸ h.le⟩
+
+omit [Fintype N] in
+/-- The first coordinate is `1` on the top face of a prism. -/
+theorem gridInv_fst_eq_one (ha : IsPrism M a) {x : I × (N → I)} (hx : x ∈ gridCell M a)
+    (hx' : x ∈ gridCell M (a.1 + 1, a.2)) : (gridInv M a x).1 = 1 := by
+  have h₁ := ha.1
+  have h2 : (a.1 + 1 + 1) / 2 = (a.1 + 1) / 2 := by omega
+  have h3 : (a.1 + 1) / 2 = a.1 / 2 + 1 := by omega
+  have h : M * (x.1 : ℝ) = ((a.1 + 1) / 2 : ℕ) := le_antisymm (h2 ▸ hx'.1.2) hx'.1.1
+  refine Subtype.ext ((gridCoord_of_mem hx.1).trans ?_)
+  rw [h, h3]
+  simp
+
+omit [Fintype N] in
+/-- The top face of the cube is covered by cells that lie in it. -/
+theorem exists_gridCell_subset_top (hM : 0 < M) (z : N → I) :
+    ∃ a, ((1 : I), z) ∈ gridCell M a ∧ ∀ x ∈ gridCell M a, x.1 = 1 := by
+  have hz (o) : ∃ c, z o ∈ gridSeg M c := by
+    by_cases h0 : z o = 0
+    · exact ⟨0, by simp [gridSeg, h0]⟩
+    · exact (exists_mem_gridSeg hM h0).imp fun c hc ↦ hc.2.2
+  choose c hc using hz
+  have h2 : (2 * M + 1) / 2 = M := by omega
+  refine ⟨(2 * M, c), ⟨by simp [gridSeg, h2], hc⟩, fun x hx ↦ ?_⟩
+  have h3 := hx.1.1
+  have hM' : (0 : ℝ) < M := by exact_mod_cast hM
+  simp only [Nat.mul_div_cancel_left M two_pos] at h3
+  exact le_antisymm x.1.2.2 ((le_mul_iff_one_le_right hM').1 h3)
 
 omit [Fintype N] in
 /-- A prism meets the sides of the cube only in its bottom and sides. -/
