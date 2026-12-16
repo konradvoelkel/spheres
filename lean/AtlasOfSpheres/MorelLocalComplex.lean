@@ -14,7 +14,8 @@ that is essentially of finite type and formally smooth over `k`.
 * `HeightOnePoint A`: a prime `p` of a domain `A` whose local ring is a discrete valuation ring
   (for a noetherian factorial domain: a height one prime, `HeightOnePoint.ofHeight`,
   `HeightOnePoint.height_asIdeal`). `y.valuation F` is its valuation on a fraction field `F`, and
-  `A ⧸ p` has `y.ResidueField F` as fraction field.
+  `A ⧸ p` has `y.ResidueField F` as fraction field. Points over points have valuations over
+  valuations (`HeightOnePoint.hasExtension`).
 * `UnramifiedTheory.unramifiedOn A F`: `M(A) = ⋂_y M(O_y)`; `unramifiedAway y₀ F`, the same
   without `y₀`.
 * `ResidueTheory.H1 y F n = M_n(F) / M_n(O_y)`, isomorphic to `M_{n-1}(κ(y))` by a residue
@@ -356,6 +357,38 @@ theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap 
   rw [Valuation.valuation_eq_exp_neg_ord w (w.ne_zero_iff.2 hx),
     Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 hx), key x hx, he,
     mul_one]
+
+/-- **A point over a point**: if `z` lies over `y` along `e : A → B`, the valuation of `z` on
+`Frac B` extends that of `y` on `Frac A`, whatever the ramification index. -/
+theorem hasExtension {B E : Type*} [CommRing B] [IsDomain B] [Field E] [Algebra B E]
+    [IsFractionRing B E] [Algebra F E] (z : HeightOnePoint B) (e : A →+* B)
+    (he : ∀ a, algebraMap F E (algebraMap A F a) = algebraMap B E (e a))
+    (hyz : z.asIdeal.comap e = y.asIdeal) : (y.valuation F).HasExtension (z.valuation E) := by
+  have hmem : ∀ a, e a ∈ z.asIdeal ↔ a ∈ y.asIdeal := fun a ↦ by rw [← hyz, Ideal.mem_comap]
+  have h1 : ∀ x : F, y.valuation F x ≤ 1 → z.valuation E (algebraMap F E x) ≤ 1 := fun x hx ↦ by
+    obtain ⟨a, s, hs, e'⟩ := (y.valuation_le_one_iff F x).1 hx
+    exact (z.valuation_le_one_iff E _).2 ⟨e a, e s, fun h ↦ hs ((hmem s).1 h), by
+      rw [← he, ← map_mul, e', he]⟩
+  refine ⟨Valuation.isEquiv_iff_val_lt_one.2 fun {x} ↦ ?_⟩
+  change y.valuation F x < 1 ↔ z.valuation E (algebraMap F E x) < 1
+  by_cases hx : y.valuation F x ≤ 1
+  · obtain ⟨a, s, hs, e'⟩ := (y.valuation_le_one_iff F x).1 hx
+    have e1 := congrArg (y.valuation F) e'
+    have e2 := congrArg (z.valuation E) (congrArg (algebraMap F E) e')
+    rw [map_mul, y.valuation_algebraMap_eq_one F hs, mul_one] at e1
+    rw [map_mul, map_mul, he, he, z.valuation_algebraMap_eq_one E (fun h ↦ hs ((hmem s).1 h)),
+      mul_one] at e2
+    rw [e1, e2, y.valuation_algebraMap_lt_one_iff, z.valuation_algebraMap_lt_one_iff, hmem]
+  · have hx0 : x ≠ 0 := by
+      rintro rfl
+      simp at hx
+    have h2 := h1 x⁻¹ (by
+      rw [map_inv₀]
+      exact inv_le_one_of_one_le₀ (not_le.1 hx).le)
+    rw [map_inv₀, map_inv₀] at h2
+    have h4 : 0 < z.valuation E (algebraMap F E x) :=
+      (Valuation.pos_iff _).2 ((_root_.map_ne_zero _).2 hx0)
+    exact iff_of_false (fun h ↦ hx h.le) (not_lt.2 ((inv_le_one₀ h4).1 h2))
 
 /-- For a unit `f` of the fraction field, `ord f = 0` at all but finitely many points. -/
 theorem finite_setOf_ord_ne_zero [IsNoetherianRing A] (f : Fˣ) :

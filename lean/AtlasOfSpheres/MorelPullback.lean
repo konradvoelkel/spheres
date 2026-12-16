@@ -103,8 +103,8 @@ namespace UnramifiedDatum
 
 variable {k : Type u} [Field k] [PerfectField k] (S : UnramifiedDatum k)
 
-/-- **The restriction to a smooth divisor commutes with a homomorphism that carries the parameter
-of the divisor to that of the divisor** ((A3) (i) for the two valuations). -/
+/-- **The restriction to a smooth divisor commutes with a homomorphism for which the second divisor
+lies over the first** ((A3) (i) for the two valuations). -/
 theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommRing A₁]
     [IsDomain A₁] [CommRing A₂] [IsDomain A₂] [CommRing A₁'] [IsDomain A₁'] [CommRing A₂']
     [IsDomain A₂'] [Field F₁] [Algebra A₁ F₁] [IsFractionRing A₁ F₁] [Field F₂] [Algebra A₂ F₂]
@@ -113,8 +113,7 @@ theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : T
     (f₁ : A₁ →+* A₁') (hf₁ : Function.Surjective f₁) (hker₁ : RingHom.ker f₁ = y₁.asIdeal)
     (f₂ : A₂ →+* A₂') (hf₂ : Function.Surjective f₂) (hker₂ : RingHom.ker f₂ = y₂.asIdeal)
     (e : A₁ →+* A₂) (e' : A₁' →+* A₂') (he : ∀ a, f₂ (e a) = e' (f₁ a))
-    (he' : Function.Injective e') {π : A₁} (h₁ : y₁.asIdeal = Ideal.span {π})
-    (h₂ : y₂.asIdeal = Ideal.span {e π}) (ε : F₁ →+* F₂)
+    (he' : Function.Injective e') (ε : F₁ →+* F₂)
     (hε : ∀ a, ε (algebraMap A₁ F₁ a) = algebraMap A₂ F₂ (e a)) (ε' : K₁ →+* K₂)
     (hε' : ∀ a, ε' (algebraMap A₁' K₁ a) = algebraMap A₂' K₂ (e' a))
     (α₁ : S.unramifiedOn A₁ F₁) (α₂ : S.unramifiedOn A₂ F₂) (hα : α₂.1 = S.map ε α₁.1) :
@@ -122,23 +121,7 @@ theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : T
   let := ε.toAlgebra
   have hmem : ∀ a : A₁, e a ∈ y₂.asIdeal ↔ a ∈ y₁.asIdeal := fun a ↦ by
     rw [← hker₁, ← hker₂, RingHom.mem_ker, RingHom.mem_ker, he, map_eq_zero_iff e' he']
-  have hv : (y₂.valuation F₂).comap ε = y₁.valuation F₁ := by
-    have hπ0 : π ≠ 0 := fun h ↦ y₁.asIdeal_ne_bot (by rw [h₁, h, Ideal.span_singleton_eq_bot])
-    have h0 : algebraMap A₁ F₁ π ≠ 0 :=
-      (map_ne_zero_iff _ (IsFractionRing.injective A₁ F₁)).2 hπ0
-    refine y₁.eq_valuation F₁ _ (fun a ↦ ?_) (fun a ↦ ?_) (Units.mk0 _ h0) ?_
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) ≤ 1
-      rw [hε]
-      exact y₂.valuation_algebraMap_le_one F₂ _
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) < 1 ↔ _
-      rw [hε, y₂.valuation_algebraMap_lt_one_iff, hmem]
-    · change (y₂.valuation F₂).ord (ε (algebraMap A₁ F₁ π)) = 1
-      rw [hε]
-      exact y₂.ord_algebraMap_generator F₂ h₂
-  have : (y₁.valuation F₁).HasExtension (y₂.valuation F₂) := by
-    refine ⟨?_⟩
-    rw [show (y₂.valuation F₂).comap (algebraMap F₁ F₂) = y₁.valuation F₁ from hv]
-    exact Valuation.IsEquiv.refl
+  have := y₁.hasExtension F₁ y₂ e hε (Ideal.ext hmem)
   obtain ⟨ρ₁, _, hρ₁⟩ := exists_isReduction y₁ F₁ f₁ K₁ hf₁ hker₁
   obtain ⟨ρ₂, _, hρ₂⟩ := exists_isReduction y₂ F₂ f₂ K₂ hf₂ hker₂
   rw [S.restrict_eq_specializeTo y₁ F₁ f₁ hf₁ hker₁ K₁ ρ₁ hρ₁,
@@ -314,12 +297,9 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
       (fun a ↦ ?_) _ _ ?_
     · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
       exact hj a
-    · refine S.map_restrict_of_parameter _ _ (Ideal.Quotient.mk (Ideal.span {x 0}))
+    · exact S.map_restrict_of_parameter _ _ (Ideal.Quotient.mk (Ideal.span {x 0}))
         Ideal.Quotient.mk_surjective rfl (Ideal.Quotient.mk (Ideal.span {z 0}))
-        Ideal.Quotient.mk_surjective rfl φ φ' (fun _ ↦ rfl) hinj (π := x 0) ?_ ?_ φF hφF φF' hφF'
-        α β hβ
-      · exact Ideal.mk_ker
-      · exact Ideal.mk_ker.trans (by rw [h0])
+        Ideal.Quotient.mk_surjective rfl φ φ' (fun _ ↦ rfl) hinj φF hφF φF' hφF' α β hβ
 
 end UnramifiedDatum
 
@@ -452,84 +432,6 @@ theorem restrictAlong_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [I
   exact S.flag_map (algebraMap A C) h x hx z hz hzx F E φF hφF χ hχ χC hχC j hj α β hβ
 
 end UnramifiedDatum
-
-/-- **Unramified classes stay unramified along a flat local homomorphism**: a point of codimension
-one of `C` lies over a point of codimension at most one of `A` (going down). -/
-theorem UnramifiedTheory.map_mem_unramifiedOn_of_flat (T : UnramifiedTheory.{u})
-    {A C F E : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [CommRing C]
-    [IsRegularLocalRing C] [IsDomain C] [Algebra A C] [Module.Flat A C] [Field F] [Algebra A F]
-    [IsFractionRing A F] [Field E] [Algebra C E] [IsFractionRing C E] (φ : F →+* E)
-    (hφ : ∀ a, φ (algebraMap A F a) = algebraMap C E (algebraMap A C a)) {α : T.obj F}
-    (hα : α ∈ T.unramifiedOn A F) : T.map φ α ∈ T.unramifiedOn C E := by
-  refine (T.mem_unramifiedOn_iff _).2 fun z ↦ ?_
-  set p : Ideal A := z.asIdeal.under A with hp
-  have : p.IsPrime := z.isPrime.under A
-  have : z.asIdeal.LiesOver p := ⟨rfl⟩
-  have hle : p.height ≤ 1 := by
-    have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p z.asIdeal
-    rw [z.height_asIdeal] at h
-    exact h ▸ self_le_add_right _ _
-  have hmem : ∀ a, a ∈ p ↔ algebraMap A C a ∈ z.asIdeal := fun _ ↦ Iff.rfl
-  rcases eq_or_lt_of_le hle with h1 | h0
-  · let y : HeightOnePoint A := HeightOnePoint.ofHeight p h1
-    have hy : ∀ a, a ∈ y.asIdeal ↔ algebraMap A C a ∈ z.asIdeal := hmem
-    let := φ.toAlgebra
-    have : (y.valuation F).HasExtension (z.valuation E) := by
-      refine ⟨Valuation.isEquiv_iff_val_le_one.2 fun {x} ↦ ?_⟩
-      change y.valuation F x ≤ 1 ↔ z.valuation E (φ x) ≤ 1
-      constructor
-      · intro hx
-        obtain ⟨a, s, hs, e⟩ := (y.valuation_le_one_iff F x).1 hx
-        refine (z.valuation_le_one_iff E _).2 ⟨algebraMap A C a, algebraMap A C s,
-          fun h ↦ hs ((hy s).2 h), ?_⟩
-        rw [← hφ, ← map_mul, e, hφ]
-      · intro hx
-        by_contra hlt
-        rw [not_le] at hlt
-        have hx0 : x ≠ 0 := by
-          rintro rfl
-          simp at hlt
-        have h2 : y.valuation F x⁻¹ < 1 := by
-          rw [map_inv₀]
-          exact (inv_lt_one₀ (lt_trans zero_lt_one hlt)).2 hlt
-        obtain ⟨a, s, hs, e⟩ := (y.valuation_le_one_iff F x⁻¹).1 h2.le
-        have ha : a ∈ y.asIdeal := by
-          rw [← y.valuation_algebraMap_lt_one_iff F, ← e, map_mul,
-            y.valuation_algebraMap_eq_one F hs, mul_one]
-          exact h2
-        have h3 : z.valuation E (φ x⁻¹) < 1 := by
-          have := congrArg (z.valuation E) (congrArg φ e)
-          rw [map_mul, map_mul, hφ, hφ,
-            z.valuation_algebraMap_eq_one E fun h ↦ hs ((hy s).2 h), mul_one] at this
-          rw [this, z.valuation_algebraMap_lt_one_iff]
-          exact (hy a).1 ha
-        rw [map_inv₀, map_inv₀] at h3
-        have h4 : 0 < z.valuation E (φ x) := (Valuation.pos_iff _).2 ((map_ne_zero _).2 hx0)
-        exact absurd ((inv_lt_one₀ h4).1 h3) (not_lt.2 hx)
-    obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
-    exact T.map_mem (y.valuation F) (z.valuation E) t ht ((T.mem_unramifiedOn_iff _).1 hα y)
-  · have h0' : p = ⊥ := by
-      have : p.height = 0 := Order.lt_one_iff.1 h0
-      have h1 := Ideal.height_eq_zero_iff.1 this
-      rw [IsDomain.minimalPrimes_eq_singleton_bot] at h1
-      exact h1
-    refine T.map_mem_of_ord_eq_zero φ _ (fun u ↦ ?_) α
-    have hu : ∀ x : F, x ≠ 0 → z.valuation E (φ x) ≤ 1 := fun x _ ↦ by
-      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective A x
-      have hb' : algebraMap A C b ∉ z.asIdeal := fun h ↦ by
-        have : b ∈ p := (hmem b).2 h
-        rw [h0', Ideal.mem_bot] at this
-        exact nonZeroDivisors.ne_zero hb this
-      rw [map_div₀, hφ, hφ, map_div₀, z.valuation_algebraMap_eq_one E hb', div_one]
-      exact z.valuation_algebraMap_le_one E _
-    have h1 := hu _ u.ne_zero
-    have h2 := hu _ (inv_ne_zero u.ne_zero)
-    rw [map_inv₀, map_inv₀] at h2
-    have h3 : z.valuation E (φ u) = 1 := by
-      have h4 : 0 < z.valuation E (φ u) :=
-        (Valuation.pos_iff _).2 ((map_ne_zero _).2 u.ne_zero)
-      exact le_antisymm h1 ((inv_le_one₀ h4).1 h2)
-    simp [Valuation.ord_def, h3]
 
 namespace UnramifiedDatum
 

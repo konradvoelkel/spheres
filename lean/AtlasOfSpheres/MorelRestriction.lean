@@ -74,35 +74,9 @@ theorem UnramifiedTheory.map_mem_unramifiedOn (T : UnramifiedTheory.{u}) {A B F 
     [IsFractionRing B K] (e : A ≃+* B) (θ : F →+* K)
     (hθ : ∀ a, θ (algebraMap A F a) = algebraMap B K (e a)) {α : T.obj F}
     (hα : α ∈ T.unramifiedOn A F) : T.map θ α ∈ T.unramifiedOn B K := by
-  refine (T.mem_unramifiedOn_iff _).2 fun z ↦ ?_
-  obtain ⟨τ, hτ, hz⟩ := z.exists_prime_asIdeal_eq_span
-  have hπ : Prime (e.symm τ) :=
-    (MulEquiv.prime_iff (e.symm : B ≃* A)).2 hτ
-  let y : HeightOnePoint A := HeightOnePoint.ofPrime (e.symm τ) hπ
-  have hy : ∀ a, a ∈ y.asIdeal ↔ e a ∈ z.asIdeal := fun a ↦ by
-    change a ∈ Ideal.span {e.symm τ} ↔ _
-    rw [hz, Ideal.mem_span_singleton, Ideal.mem_span_singleton, ← map_dvd_iff e,
-      e.apply_symm_apply]
-  have hτ0 : θ (algebraMap A F (e.symm τ)) = algebraMap B K τ := by rw [hθ, e.apply_symm_apply]
-  have hv : (z.valuation K).comap θ = y.valuation F := by
-    have h0 : algebraMap A F (e.symm τ) ≠ 0 :=
-      (map_ne_zero_iff _ (IsFractionRing.injective A F)).2 hπ.ne_zero
-    refine y.eq_valuation F _ (fun a ↦ ?_) (fun a ↦ ?_) (Units.mk0 _ h0) ?_
-    · change z.valuation K (θ (algebraMap A F a)) ≤ 1
-      rw [hθ]
-      exact z.valuation_algebraMap_le_one K _
-    · change z.valuation K (θ (algebraMap A F a)) < 1 ↔ _
-      rw [hθ, z.valuation_algebraMap_lt_one_iff, hy]
-    · change (z.valuation K).ord (θ (algebraMap A F (e.symm τ))) = 1
-      rw [hτ0]
-      exact z.ord_algebraMap_generator K hz
-  let := θ.toAlgebra
-  have : (y.valuation F).HasExtension (z.valuation K) := by
-    refine ⟨?_⟩
-    rw [show (z.valuation K).comap (algebraMap F K) = y.valuation F from hv]
-    exact Valuation.IsEquiv.refl
-  obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
-  exact T.map_mem (y.valuation F) (z.valuation K) t ht ((T.mem_unramifiedOn_iff _).1 hα y)
+  let := e.toRingHom.toAlgebra
+  have : Module.Flat A B := RingHom.Flat.of_bijective (f := e.toRingHom) e.bijective
+  exact T.map_mem_unramifiedOn_of_flat θ hθ hα
 
 /-! ### The restriction along a surjection -/
 

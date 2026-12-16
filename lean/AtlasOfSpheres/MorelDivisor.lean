@@ -1,4 +1,6 @@
 import AtlasOfSpheres.MorelSpecializationDatum
+import Mathlib.RingTheory.Ideal.GoingDown
+import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import TauCeti.RingTheory.RegularLocalRing.Smooth
 import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 import TauCeti.RingTheory.Smooth.Regular
@@ -15,6 +17,8 @@ over a field*, manuscript, p. 26, the proof of Lemma 1.12) for a local ring, and
 surjection `f : A →+* A'` onto a regular local ring whose kernel is a point `y` of codimension
 one.
 
+* `UnramifiedTheory.map_mem_unramifiedOn_of_flat`: unramified classes stay unramified along a flat
+  homomorphism of regular local rings.
 * `IsReduction y F f ρ`: `ρ : 𝒪_y → K` extends `f`; there is exactly one such `ρ`
   (`exists_isReduction`, `IsReduction.unique`).
 * `UnramifiedDatum.restrict y F f hf hker K : M(A) →+ M(K)`, for a fraction field `K` of `A'`:
@@ -123,6 +127,54 @@ theorem exists_isReduction (hf : Function.Surjective f) (hker : RingHom.ker f = 
 
 end Reduction
 
+/-! ### Flat local homomorphisms -/
+
+/-- **Unramified classes stay unramified along a flat local homomorphism**: a point of codimension
+one of `C` lies over a point of codimension at most one of `A` (going down). -/
+theorem UnramifiedTheory.map_mem_unramifiedOn_of_flat (T : UnramifiedTheory.{u})
+    {A C F E : Type u} [CommRing A] [IsRegularLocalRing A] [IsDomain A] [CommRing C]
+    [IsRegularLocalRing C] [IsDomain C] [Algebra A C] [Module.Flat A C] [Field F] [Algebra A F]
+    [IsFractionRing A F] [Field E] [Algebra C E] [IsFractionRing C E] (φ : F →+* E)
+    (hφ : ∀ a, φ (algebraMap A F a) = algebraMap C E (algebraMap A C a)) {α : T.obj F}
+    (hα : α ∈ T.unramifiedOn A F) : T.map φ α ∈ T.unramifiedOn C E := by
+  refine (T.mem_unramifiedOn_iff _).2 fun z ↦ ?_
+  set p : Ideal A := z.asIdeal.under A with hp
+  have : p.IsPrime := z.isPrime.under A
+  have : z.asIdeal.LiesOver p := ⟨rfl⟩
+  have hle : p.height ≤ 1 := by
+    have h := Ideal.height_eq_height_add_of_liesOver_of_hasGoingDown p z.asIdeal
+    rw [z.height_asIdeal] at h
+    exact h ▸ self_le_add_right _ _
+  have hmem : ∀ a, a ∈ p ↔ algebraMap A C a ∈ z.asIdeal := fun _ ↦ Iff.rfl
+  rcases eq_or_lt_of_le hle with h1 | h0
+  · let y : HeightOnePoint A := HeightOnePoint.ofHeight p h1
+    let := φ.toAlgebra
+    have := y.hasExtension F z (algebraMap A C) hφ rfl
+    obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
+    exact T.map_mem (y.valuation F) (z.valuation E) t ht ((T.mem_unramifiedOn_iff _).1 hα y)
+  · have h0' : p = ⊥ := by
+      have : p.height = 0 := Order.lt_one_iff.1 h0
+      have h1 := Ideal.height_eq_zero_iff.1 this
+      rw [IsDomain.minimalPrimes_eq_singleton_bot] at h1
+      exact h1
+    refine T.map_mem_of_ord_eq_zero φ _ (fun u ↦ ?_) α
+    have hu : ∀ x : F, x ≠ 0 → z.valuation E (φ x) ≤ 1 := fun x _ ↦ by
+      obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective A x
+      have hb' : algebraMap A C b ∉ z.asIdeal := fun h ↦ by
+        have : b ∈ p := (hmem b).2 h
+        rw [h0', Ideal.mem_bot] at this
+        exact nonZeroDivisors.ne_zero hb this
+      rw [map_div₀, hφ, hφ, map_div₀, z.valuation_algebraMap_eq_one E hb', div_one]
+      exact z.valuation_algebraMap_le_one E _
+    have h1 := hu _ u.ne_zero
+    have h2 := hu _ (inv_ne_zero u.ne_zero)
+    rw [map_inv₀, map_inv₀] at h2
+    have h3 : z.valuation E (φ u) = 1 := by
+      have h4 : 0 < z.valuation E (φ u) :=
+        (Valuation.pos_iff _).2 ((map_ne_zero _).2 u.ne_zero)
+      exact le_antisymm h1 ((inv_le_one₀ h4).1 h2)
+    simp [Valuation.ord_def, h3]
+
 /-! ### The restriction to a smooth divisor -/
 
 namespace UnramifiedDatum
@@ -174,23 +226,7 @@ theorem map_restrict {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : Type u} [CommR
   let := ε.toRingHom.toAlgebra
   have hmem : ∀ a : A₁, a ∈ y₁.asIdeal ↔ e a ∈ y₂.asIdeal := fun a ↦ by
     rw [← hker₁, ← hker₂, RingHom.mem_ker, RingHom.mem_ker, he, e'.map_eq_zero_iff]
-  -- the two valuations correspond
-  have hv : (y₂.valuation F₂).comap ε.toRingHom = y₁.valuation F₁ := by
-    obtain ⟨t, ht⟩ := y₂.exists_ord_eq_one F₂
-    refine y₁.eq_valuation F₁ _ (fun a ↦ ?_) (fun a ↦ ?_)
-      (Units.map (ε.symm.toRingHom : F₂ →* F₁) t) ?_
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) ≤ 1
-      rw [hε]
-      exact y₂.valuation_algebraMap_le_one F₂ _
-    · change y₂.valuation F₂ (ε (algebraMap A₁ F₁ a)) < 1 ↔ _
-      rw [hε, y₂.valuation_algebraMap_lt_one_iff, hmem]
-    · rw [Valuation.ord_def] at ht ⊢
-      change -WithZero.log (y₂.valuation F₂ (ε (ε.symm (t : F₂)))) = 1
-      rwa [ε.apply_symm_apply]
-  have : (y₁.valuation F₁).HasExtension (y₂.valuation F₂) := by
-    refine ⟨?_⟩
-    rw [show (y₂.valuation F₂).comap (algebraMap F₁ F₂) = y₁.valuation F₁ from hv]
-    exact Valuation.IsEquiv.refl
+  have := y₁.hasExtension F₁ y₂ e.toRingHom hε (Ideal.ext fun a ↦ (hmem a).symm)
   obtain ⟨ρ₁, _, hρ₁⟩ := exists_isReduction y₁ F₁ f₁ K₁ hf₁ hker₁
   obtain ⟨ρ₂, _, hρ₂⟩ := exists_isReduction y₂ F₂ f₂ K₂ hf₂ hker₂
   rw [S.restrict_eq_specializeTo y₁ F₁ f₁ hf₁ hker₁ K₁ ρ₁ hρ₁,
@@ -389,15 +425,11 @@ theorem mem_unramifiedOn_localization (T : UnramifiedTheory.{u}) {A F : Type u} 
     rw [IsLocalization.height_under P.primeCompl y'.asIdeal]
     exact y'.height_asIdeal
   let y : HeightOnePoint A := HeightOnePoint.ofHeight (y'.asIdeal.under A) hp
-  have hval : y'.valuation F = y.valuation F := by
-    obtain ⟨t, ht⟩ := y'.exists_ord_eq_one F
-    refine y.eq_valuation F _ (fun a ↦ ?_) (fun a ↦ ?_) t ht
-    · rw [IsScalarTower.algebraMap_apply A B F]
-      exact y'.valuation_algebraMap_le_one F _
-    · rw [IsScalarTower.algebraMap_apply A B F, y'.valuation_algebraMap_lt_one_iff]
-      rfl
-  rw [hval]
-  exact (T.mem_unramifiedOn_iff _).1 hα y
+  have := y.hasExtension F y' (algebraMap A B)
+    (fun a ↦ IsScalarTower.algebraMap_apply A B F a) rfl
+  obtain ⟨t, ht⟩ := y.exists_ord_eq_one F
+  have h := T.map_mem (y.valuation F) (y'.valuation F) t ht ((T.mem_unramifiedOn_iff _).1 hα y)
+  rwa [Algebra.algebraMap_self, T.map_id_apply] at h
 
 /-! ### The consequences of (A4) -/
 
