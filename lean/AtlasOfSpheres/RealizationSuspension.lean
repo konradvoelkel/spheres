@@ -13,7 +13,6 @@ universe u
 open CategoryTheory Limits MonoidalCategory Opposite AlgebraicGeometry TauCeti unitInterval
 open scoped Topology.Homotopy
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

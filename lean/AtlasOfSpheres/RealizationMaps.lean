@@ -25,7 +25,6 @@ defined by the fixed points of the complex one, not by the real points directly.
 
 open CategoryTheory Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry unitInterval
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

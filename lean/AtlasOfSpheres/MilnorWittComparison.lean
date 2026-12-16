@@ -32,7 +32,6 @@ open TauCeti.AlgebraicGeometry.Scheme
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -91,6 +90,7 @@ theorem kmwToKM_natCast (n : ℕ) :
 def FlatAbSheaf.sectionsHom {F G : FlatAbSheaf k} (φ : F ⟶ G) : F.sections →+ G.sections :=
   (φ.hom.app (op (smFlatBase _))).hom
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **Over `Spec k` the map of sheaves is the map `K^{MW}_n(k) → K^M_n(k)`.** -/
 theorem KM.sectionsEquiv_kmwToKM (n : ℕ) (α : (KMW k (n : ℤ)).sections) :
     KM.sectionsEquiv k n (FlatAbSheaf.sectionsHom k (kmwToKM k (n : ℤ)) α) =

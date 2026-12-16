@@ -32,7 +32,6 @@ universe u
 
 open TauCeti IsLocalRing Matrix
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -295,6 +294,7 @@ theorem flag_heq {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoca
   subst h
   rfl
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The flag commutes with isomorphisms** of the ring and of the fraction field. -/
 theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomain A₁]
     [IsRegularLocalRing A₁] [Algebra k A₁] [Algebra.EssFiniteType k A₁] [CommRing A₂]
@@ -354,6 +354,7 @@ theorem flag_congr {n : ℕ} : ∀ {A₁ A₂ : Type u} [CommRing A₁] [IsDomai
       rw [he', Ideal.Quotient.lift_mk, Ideal.Quotient.lift_mk, hχ]
     · exact S.map_step _ _ _ _ _ _ _ _ e e' (fun a ↦ (he' a).symm) ε hε ε' hε' α₁ α₂ hα
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The first step of the flag, with any model** `f : A → A'` of `A ⧸ (x 0)`. -/
 theorem flag_succ {n : ℕ} {A A' : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] [CommRing A'] [IsDomain A'] [IsRegularLocalRing A']

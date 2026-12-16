@@ -41,7 +41,6 @@ universe u
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry Opposite Simplicial TauCeti
 open SSet.KanComplex
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

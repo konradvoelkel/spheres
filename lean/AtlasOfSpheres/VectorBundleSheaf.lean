@@ -35,7 +35,6 @@ namespace AtlasOfSpheres
 universe u
 
 -- As in `SmoothNisnevich.lean`: without it the category structure on `Sm/S` is not found.
-set_option backward.isDefEq.respectTransparency.types false
 
 /-! ## Essential smallness -/
 
@@ -93,6 +92,7 @@ theorem eq_zero_of_pullback_eq_zero {X : Scheme.{u}} {M N : X.Modules} (g : M �
     rw [h0] at h₁
     exact h₁.symm.trans h₂
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **A bundle is a subobject of the product of its trivializations.** -/
 theorem exists_mono_trivializationProduct {X : Scheme.{u}} (M : X.Modules)
     (hM : Scheme.Modules.isFiniteLocallyFree X M) :

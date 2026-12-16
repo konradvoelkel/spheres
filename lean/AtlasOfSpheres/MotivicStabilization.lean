@@ -47,7 +47,6 @@ theorem of Asok–Bachmann–Hopkins is stated in `Maps.lean`, with `sorry`.
 
 universe u
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry Opposite Simplicial TauCeti
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace AtlasOfSpheres
 variable {S : Scheme.{u}}

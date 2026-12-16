@@ -57,7 +57,6 @@ universe u
 
 open CategoryTheory Limits AlgebraicGeometry Simplicial Opposite
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

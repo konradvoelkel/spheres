@@ -33,7 +33,6 @@ open CategoryTheory Limits AlgebraicGeometry Topology
 open TauCeti.SchemePointTopology
 open scoped TauCeti.PointTopology TauCeti.SchemePointTopology
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

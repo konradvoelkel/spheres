@@ -31,7 +31,6 @@ open CategoryTheory Limits MonoidalCategory MonoidalClosed AlgebraicGeometry Opp
   TauCeti
 open SSet.KanComplex
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

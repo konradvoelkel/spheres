@@ -52,7 +52,6 @@ open TauCeti IsLocalRing
 
 open scoped WithZero TensorProduct
 
-set_option backward.isDefEq.respectTransparency.types false
 
 -- `[IsRegularLocalRing A]` next to the `[IsLocalRing A]` that the types already need.
 set_option linter.overlappingInstances false
@@ -302,6 +301,7 @@ theorem residue_bracket_bracket (y : HeightOnePoint A) {π₀ π₁ : A}
     ← T.unramifiedSpecialization_eq (y.valuation F) (y.exists_ord_eq_one F) n _
       (y.ord_unit F π₀ hπ) ⟨α, hα⟩]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The computation of pp. 57–58**: for two transversal divisors `y₀`, `y₁` and `α` in `M(A)`,
 if `s_z (s_{y₀} α) = 0` then `s_z (s_{y₁} α) = 0`. (B5) is used in both directions. -/
 theorem closedSpecialization_eq_zero [IsNoetherianRing A] [IsLocalRing A] (hB : T.B5At A F)
@@ -433,6 +433,7 @@ def closedValue (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal
     (((T.specializationTheory n h₁ h₂).specializeClosed A F y).comp
       (((T.specializationTheory n h₁ h₂).specializeAt A F y).codRestrict _ hm))
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The value of a constant class** (by (A3) (ii), twice): for `ψ : K →+* A` and `b ∈ M(K)`,
 the value of `b` along every divisor is the image of `b` under `K → κ(A)`. -/
 theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)]
@@ -466,6 +467,7 @@ theorem closedValue_const (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸
 
 end Value
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **(A4) (ii) for a ring that contains its residue field** (with Lemma 1.47): the value at the
 closed point does not depend on the divisor. -/
 theorem closedSpecialization_eq_of_coefficientField [IsLocalRing A] [IsRegularLocalRing A]

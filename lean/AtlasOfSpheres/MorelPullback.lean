@@ -35,7 +35,6 @@ open TauCeti IsLocalRing
 
 open scoped WithZero TensorProduct
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -180,6 +179,7 @@ theorem map_restrict_of_parameter {A₁ A₂ A₁' A₂' F₁ F₂ K₁ K₂ : T
   rw [key s s' hs', key a a' ha] at e2
   exact mul_right_cancel₀ h0 (e1.trans e2.symm)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The flag of a class that comes from a field inside `C` is that class. -/
 theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F₀) {n : ℕ} :
     ∀ {C : Type u} [CommRing C] [IsDomain C] [IsRegularLocalRing C] [Algebra k C]

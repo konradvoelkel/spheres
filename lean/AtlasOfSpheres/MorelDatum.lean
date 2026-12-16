@@ -46,7 +46,6 @@ open TauCeti Polynomial
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -487,6 +486,7 @@ theorem residue_map_eq_zero_of_trivial {K F : Type u} [Field K] [Field F] (φ : 
   rw [T.map_map, ratFuncEval_comp_C, hy, map_zero, map_zero] at h1
   simpa using h1
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **Lemma 1.36**: each degree of the data is a theory of unramified classes. -/
 def unramifiedTheory (n : ℤ) : UnramifiedTheory.{u} where
   obj F := T.obj F n

@@ -38,7 +38,6 @@ universe u
 
 open CategoryTheory Limits AlgebraicGeometry
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -74,6 +73,7 @@ def coverOfOpenImmersions {Y : Scheme.{u}} {J : Type u} (X : J → Scheme.{u}) (
     [hf : ∀ i, IsOpenImmersion (f i)] (covers : ∀ y, ∃ i x, f i x = y) : Y.OpenCover :=
   Scheme.Cover.mkOfCovers J X f covers (fun i ↦ hf i)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- A scheme with a finite cover by open immersions from affine schemes of the family is the
 colimit of the multispan of a datum. -/
 theorem AffineGlueDatum.exists_of_cover {Y : Scheme.{u}} {ι : Type u} {A : ι → CommRingCat.{u}}

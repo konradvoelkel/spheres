@@ -27,7 +27,6 @@ universe u
 
 open CategoryTheory AlgebraicGeometry TauCeti
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

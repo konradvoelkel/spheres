@@ -39,7 +39,6 @@ universe u
 open CategoryTheory Limits Opposite AlgebraicGeometry TauCeti
 open TauCeti.AlgebraicGeometry.Scheme
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

@@ -73,7 +73,6 @@ have homotopy groups.
 
 universe u
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry Simplicial
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 
 namespace AtlasOfSpheres

@@ -36,7 +36,6 @@ open TauCeti IsLocalRing
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -527,6 +526,7 @@ theorem restrict_mem_unramifiedOn (y : HeightOnePoint A) (f : A →+* A')
   refine Eq.mp (congrArg (· ∈ S.unramified (q.valuation K)) ?_) key
   exact S.map_specializeAt y f hf hker K y₀ hval θ hθ α αB rfl
 
+set_option backward.isDefEq.respectTransparency.types false in
 omit [PerfectField k] in
 /-- Two restrictions in a row, `A → A' → C`, are the composite of (A4) (ii) in the local ring of
 `A` at the prime of `Spec C`. -/

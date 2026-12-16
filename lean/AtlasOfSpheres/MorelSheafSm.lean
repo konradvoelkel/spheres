@@ -38,7 +38,6 @@ open TauCeti.AlgebraicGeometry.Scheme
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -71,6 +70,7 @@ instance : IsRegularLocalRing (X.left.presheaf.stalk x) :=
 
 instance : IsDomain (X.left.presheaf.stalk x) := TauCeti.IsRegularLocalRing.isDomain
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : Algebra.EssFiniteType k (X.left.presheaf.stalk x) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     X.left.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
@@ -313,6 +313,7 @@ theorem value_of_coheight_eq_zero {x : X.left} (hx : Order.coheight x = 0)
     (α : S.sections X.left) : S.value x α = α.1 ⟨x, hx⟩ :=
   S.value_minimalPoint ⟨x, hx⟩ α
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **At a point with a discrete valuation ring the value is the specialization** `s_v`, the
 property by which Morel's Lemma 1.12 characterizes the restriction. -/
 theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
@@ -531,6 +532,7 @@ def flatPresheafIso : (flatToSm (Spec (CommRingCat.of k))).op ⋙ S.smPresheaf �
     exact S.smMap_eq_sectionsMap ((flatToSm _).map f.unop)
       (SmFlat.keepsCodimLEOnePoints k f.unop) α
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The presheaf on all morphisms is a Nisnevich sheaf**: the members of a Nisnevich covering
 are étale, so the sheaf condition is that of the flat presheaf. -/
 theorem isSheaf_smPresheaf :

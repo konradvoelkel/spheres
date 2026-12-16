@@ -37,7 +37,6 @@ open TauCeti.MilnorK (degreeLEUnits mem_degreeLEUnits)
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

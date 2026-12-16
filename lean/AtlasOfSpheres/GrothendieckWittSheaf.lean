@@ -150,7 +150,6 @@ section Sheaves
 open AlgebraicGeometry TauCeti TauCeti.AlgebraicGeometry
 
 -- As in `SmoothNisnevich.lean`: needed for the category instance of `SmSite S`.
-set_option backward.isDefEq.respectTransparency.types false
 
 instance essentiallySmall_complexes (X : Scheme.{u}) :
     EssentiallySmall.{u} (CochainComplex (FiniteLocallyFreeSheaf X) ℤ) :=

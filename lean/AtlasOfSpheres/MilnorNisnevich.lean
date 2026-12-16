@@ -54,7 +54,6 @@ open CategoryTheory AlgebraicGeometry TauCeti IsLocalRing
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

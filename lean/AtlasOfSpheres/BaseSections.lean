@@ -23,7 +23,6 @@ universe u
 
 open CategoryTheory Limits AlgebraicGeometry Opposite TauCeti.AlgebraicGeometry.Scheme
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -50,6 +49,7 @@ theorem exists_section_of_isNisnevichCovering {ι : Type*} {U : ι → Scheme.{u
   obtain ⟨g, hg⟩ := (f i).exists_lift_of_isIso_residueFieldMap x φ
   exact ⟨i, g, hg.trans hφ⟩
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The only Nisnevich covering sieve of `Spec R` in `Sm/R` is the maximal one. -/
 theorem eq_top_of_mem_smNisnevichTopology {T : Sieve (smBase (Spec R))}
     (hT : T ∈ smNisnevichTopology (Spec R) (smBase (Spec R))) : T = ⊤ := by

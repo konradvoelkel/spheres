@@ -27,7 +27,6 @@ is the presheaf `U ↦ G(𝒪(U))/H(𝒪(U))`; its Nisnevich sheafification is t
 open CategoryTheory Limits Opposite AlgebraicGeometry Matrix
 
 -- As in `MotivicSpace.lean`: needed for the category instance of `SmSite S`.
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -117,6 +116,7 @@ def spMap (f : R →+* R') : symplecticGroup l R →* symplecticGroup l R' where
   map_one' := Subtype.ext (map_one f.mapMatrix)
   map_mul' A B := Subtype.ext (map_mul f.mapMatrix A.1 B.1)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- `A ↦ 1 ⊕ A`, the inclusion `SL_m ⊂ SL_{m+1}`. -/
 def slStab : SpecialLinearGroup l R →* SpecialLinearGroup (Unit ⊕ l) R where
   toFun A := ⟨fromBlocks 1 0 0 A.1, by rw [det_fromBlocks_zero₂₁, det_one, one_mul, A.2]⟩

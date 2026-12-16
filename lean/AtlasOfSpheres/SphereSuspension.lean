@@ -23,7 +23,6 @@ simplicial with the topological homotopy groups. It differs from `piGrpToFix` by
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry unitInterval
 open scoped Topology.Homotopy
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -150,6 +149,7 @@ lemma repCube_flip (t : I) : repCube 1 (fun _ ↦ flip ε t) =
     (rep c 0 1).act (repCube 1 fun _ ↦ t) := by
   rw [← G.g_loop, ← l.act_e, G.g_act, G.g_loop]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The family of maps `S^{d+qσ} ⟶ Ω S^{d+(q+1)σ}`, `x ↦ (t ↦ x ∧ t)`, with the parameter of the
 loop from `midParam` to the identity. -/
 def gmFamily (d q : ℕ) : Family (TopCat.of I) (rep c d q) ((rep c d (q + 1)).loops ε) where
@@ -219,6 +219,7 @@ lemma gmAdjoint_sphereMap_apply (d q : ℕ) (V : (SmFtSite S)ᵒᵖ) (n : Simple
   rw [← h', ← gmPoint_taut]
   exact RepSphere.sphereSmash_smash_sign _ _ _
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The maps of the motivic spheres commute with the `𝔾ₘ`-structure maps**: the loop of the
 adjoint is the family of suspensions at the parameter `midParam`. -/
 lemma sphereGmMap_sphereMap (d q : ℕ) :

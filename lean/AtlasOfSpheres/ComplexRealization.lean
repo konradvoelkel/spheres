@@ -11,7 +11,6 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 open TauCeti TauCeti.SchemePointTopology AlgebraicGeometry unitInterval
 open scoped PointTopology
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

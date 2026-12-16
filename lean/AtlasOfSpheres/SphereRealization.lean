@@ -15,7 +15,6 @@ universe u
 
 open CategoryTheory Limits Opposite MonoidalCategory TauCeti AlgebraicGeometry
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

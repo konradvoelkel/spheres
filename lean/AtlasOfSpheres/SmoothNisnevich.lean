@@ -44,7 +44,6 @@ universe u
 open CategoryTheory Limits MorphismProperty AlgebraicGeometry
 open TauCeti.AlgebraicGeometry.Scheme
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -52,6 +51,15 @@ namespace AtlasOfSpheres
 
 /-- The category `Sm/S` of smooth schemes over `S`. -/
 abbrev SmSite (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth ⊤ S
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance (S : Scheme.{u}) : Category.{u} (SmSite S) := inferInstance
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance (S : Scheme.{u}) : (MorphismProperty.Over.forget @Smooth ⊤ S).Full := inferInstance
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance (S : Scheme.{u}) : (MorphismProperty.Over.forget @Smooth ⊤ S).Faithful := inferInstance
 
 /-- Every member of a Nisnevich covering is étale, hence smooth. -/
 theorem nisnevichPrecoverage_le_smooth :
@@ -143,6 +151,7 @@ theorem isOneHypercoverDense_of_hasPullback [F.IsDenseSubsite J₀ J] [F.Full] [
 end OneHypercoverDense
 
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The affine smooth `S`-schemes: commutative rings `R` with a smooth morphism `Spec R ⟶ S`. -/
 def AffSmSite (S : Scheme.{u}) : Type (u + 1) :=
   MorphismProperty.CostructuredArrow @Smooth ⊤ Scheme.Spec.{u} S
@@ -154,12 +163,15 @@ namespace AffSmSite
 def toSm (S : Scheme.{u}) : AffSmSite S ⥤ SmSite S :=
   MorphismProperty.CostructuredArrow.toOver _ _ _
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : (toSm S).Faithful :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Faithful
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : (toSm S).Full :=
   inferInstanceAs <| (MorphismProperty.CostructuredArrow.toOver _ _ _).Full
 
+set_option backward.isDefEq.respectTransparency.types false in
 instance : EssentiallySmall.{u} (AffSmSite S) :=
   essentiallySmall_costructuredArrow_Spec _ fun _ _ f (_ : Smooth f) ↦ inferInstance
 

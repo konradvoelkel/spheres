@@ -42,7 +42,6 @@ universe u
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry Opposite Simplicial TauCeti
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -161,6 +160,7 @@ lemma gmAdjoint_app {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) (V : (SmFtSit
       (A.obj (op V.unop.gmProdObj) ◁ ofVertex (gmTautVertex V.unop)) ≫
         σ.app (op V.unop.gmProdObj) := rfl
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The adjoint of `σ : A ∧ 𝔾ₘ ⟶ Z` restricts to the base point along the unit section. -/
 lemma gmAdjoint_gmRestrict {A Z : MotSpaceFtOn S} (σ : A ⊗ gm S ⟶ Z) :
     gmAdjoint σ ≫ gmRestrict Z = 0 := by

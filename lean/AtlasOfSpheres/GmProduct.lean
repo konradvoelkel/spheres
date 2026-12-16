@@ -17,7 +17,6 @@ universe u
 
 open CategoryTheory Limits AlgebraicGeometry
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

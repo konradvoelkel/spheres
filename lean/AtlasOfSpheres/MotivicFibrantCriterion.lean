@@ -30,7 +30,6 @@ universe u
 open CategoryTheory Limits MonoidalCategory MonoidalClosed AlgebraicGeometry Simplicial Opposite
   HomotopicalAlgebra SSet SSet.modelCategoryQuillen
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

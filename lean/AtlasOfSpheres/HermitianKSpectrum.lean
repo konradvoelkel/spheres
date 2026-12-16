@@ -40,7 +40,6 @@ universe u
 
 open CategoryTheory Limits MonoidalCategory Opposite Simplicial TauCeti AlgebraicGeometry
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -270,6 +269,7 @@ theorem kqStructureApp_apply (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n : SimplexCate
   unfold kqStructureApp
   exact PtSSet.circleSmashLift_apply _ (kqStructure_map S j U) _ _ _ n s x a
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **The structure map `(S¹ ∧ 𝒢𝒲^{[j]}) ∧ 𝔾ₘ ⟶ 𝒢𝒲^{[j+1]}`**, the product with the Bott element. -/
 def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j + 1) where
   app U := kqStructureApp S j U

@@ -43,7 +43,6 @@ universe u
 open CategoryTheory MonoidalCategory MorphismProperty AlgebraicGeometry
 open scoped MonObj
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

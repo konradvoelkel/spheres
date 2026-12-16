@@ -26,7 +26,6 @@ universe u
 
 open TauCeti IsLocalRing
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

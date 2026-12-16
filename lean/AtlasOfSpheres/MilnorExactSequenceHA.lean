@@ -26,7 +26,6 @@ open TauCeti TauCeti.MilnorK Polynomial
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

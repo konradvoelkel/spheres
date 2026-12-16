@@ -43,7 +43,6 @@ universe u v w
 open CategoryTheory Limits Opposite AlgebraicGeometry TauCeti
 open TauCeti.AlgebraicGeometry.Scheme
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -200,6 +199,7 @@ def flatToSm : SmFlat S ⥤ SmSite S where
   obj X := MorphismProperty.Over.mk ⊤ X.hom X.prop
   map f := MorphismProperty.Over.homMk f.left (MorphismProperty.Over.w f)
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- **Cover lifting**: a Nisnevich covering sieve of smooth schemes contains a Nisnevich covering
 family, whose members are étale, hence flat. -/
 instance : (flatToSm S).IsCocontinuous (smFlatNisnevichTopology S) (smNisnevichTopology S) where

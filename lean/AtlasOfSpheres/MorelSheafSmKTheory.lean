@@ -29,7 +29,6 @@ open TauCeti.AlgebraicGeometry.Scheme
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

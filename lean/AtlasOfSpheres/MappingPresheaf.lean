@@ -25,7 +25,6 @@ universe u
 open CategoryTheory Limits AlgebraicGeometry Opposite unitInterval Simplicial MonoidalCategory
   MonoidalClosed
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -158,6 +157,7 @@ lemma isWeaklyContractible_empty :
 
 variable [LocallyCompactSpace G]
 
+set_option backward.isDefEq.respectTransparency.types false in
 /-- Descent for a distinguished square. -/
 def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPresheaf γ κ) D where
   M := TopCat.toSSet.obj (TopCat.of (EqMaps (prodAct γ (R.actQ D)) κ))

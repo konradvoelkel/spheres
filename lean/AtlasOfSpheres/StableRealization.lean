@@ -32,7 +32,6 @@ induces.
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry
 open scoped unitInterval
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

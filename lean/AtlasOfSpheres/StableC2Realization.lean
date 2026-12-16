@@ -25,7 +25,6 @@ it commutes with the stabilizations from the unstable groups.
 open CategoryTheory Limits Opposite TauCeti TauCeti.SchemePointTopology AlgebraicGeometry MulAction
 open scoped unitInterval
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 

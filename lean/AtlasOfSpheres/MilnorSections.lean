@@ -61,7 +61,6 @@ open CategoryTheory AlgebraicGeometry TauCeti
 
 open scoped WithZero
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
@@ -456,6 +455,9 @@ section Presheaf
 /-- The smooth schemes over `S` with the flat morphisms over `S` between them. It contains the
 smooth schemes with the smooth morphisms, the category of Morel's Proposition 1.8. -/
 abbrev SmFlat (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over @Smooth @Flat S
+
+set_option backward.isDefEq.respectTransparency.types false in
+instance (S : Scheme.{u}) : Category.{u} (SmFlat S) := inferInstance
 
 /-- The forgetful functor from the smooth `S`-schemes with flat morphisms to schemes. -/
 abbrev SmFlat.toScheme (S : Scheme.{u}) : SmFlat S ⥤ Scheme.{u} :=

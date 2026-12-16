@@ -33,7 +33,6 @@ open IsLocalRing Polynomial
 
 open scoped WithZero PowerSeries
 
-set_option backward.isDefEq.respectTransparency.types false
 
 noncomputable section
 
