@@ -55,9 +55,7 @@ theorem ord_map_heightOnePoint {A : Type*} [CommRing A] [IsDomain A] (y : Height
       ((y.valuation F).ne_zero_iff.2 (zpow_ne_zero _ t.ne_zero)), Valuation.ord_zpow,
       y.ord_unit F π hπ, ← hk]
     ring
-  have hx1 : y.valuation F x = 1 := by
-    rw [Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 hx0), hxo, neg_zero,
-      WithZero.exp_zero]
+  have hx1 : y.valuation F x = 1 := Valuation.eq_one_of_ord_eq_zero hx0 hxo
   obtain ⟨a, s, hs, e⟩ := (y.valuation_le_one_iff F x).1 hx1.le
   have ha : a ∉ y.asIdeal := fun ha ↦ by
     have h' := congrArg (y.valuation F) e
@@ -71,7 +69,7 @@ theorem ord_map_heightOnePoint {A : Type*} [CommRing A] [IsDomain A] (y : Height
     rw [hx, mul_assoc, ← zpow_add₀ t.ne_zero, neg_add_cancel, zpow_zero, mul_one]
   have hfx : f x ≠ 0 := (_root_.map_ne_zero f).2 hx0
   have hft : f (t : F) ≠ 0 := (_root_.map_ne_zero f).2 t.ne_zero
-  have h0 : w.ord (f x) = 0 := by rw [Valuation.ord_def, hw, WithZero.log_one, neg_zero]
+  have h0 : w.ord (f x) = 0 := Valuation.ord_eq_zero_of_eq_one hw
   conv_lhs => rw [hxr]
   rw [map_mul, map_zpow₀, Valuation.ord_mul _ (w.ne_zero_iff.2 hfx)
     (w.ne_zero_iff.2 (zpow_ne_zero _ hft)), Valuation.ord_zpow, h0, zero_add, mul_comm]
@@ -838,7 +836,7 @@ theorem ord_residueField_map (hπ : y₀.asIdeal = Ideal.span {π}) (x : y₀.Re
     have h1 := valuation_pointEv_C hw c.isUnit
     have h0 := w.ne_zero_iff.1 (h1.trans_ne one_ne_zero)
     rw [hτ, ← hc, C_mul, map_mul, Valuation.ord_mul _ (w.ne_zero_iff.2 hw.ev_uniformizer_ne_zero)
-      (w.ne_zero_iff.2 h0), hw.ord_eq_one, Valuation.ord_def, h1, WithZero.log_one, neg_zero,
+      (w.ne_zero_iff.2 h0), hw.ord_eq_one, Valuation.ord_eq_zero_of_eq_one h1,
       add_zero]
   refine (ord_map_heightOnePoint (.closed (A ⧸ y₀.asIdeal)) _ hmax τ w (fun s hs ↦ ?_) x).trans ?_
   · obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective s

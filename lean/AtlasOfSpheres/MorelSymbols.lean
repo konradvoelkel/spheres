@@ -73,8 +73,7 @@ theorem f_mem_unitRing {u : Kˣ} (hu : v.ord (u : K) = 0) : R.f u ∈ R.unitRing
   · exact R.c_mem v hx
 
 theorem ord_neg_one : v.ord ((-1 : Kˣ) : K) = 0 := by
-  rw [Valuation.ord_def, Units.val_neg, Units.val_one, Valuation.map_neg, map_one,
-    WithZero.log_one, neg_zero]
+  rw [Units.val_neg, v.ord_neg, Units.val_one, v.ord_one]
 
 theorem e_mem_unitRing : R.e ∈ R.unitRing v := by
   refine Subring.closure_le.2 (fun x hx ↦ ?_) R.e_mem
@@ -224,8 +223,6 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
     rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ht0), ← WithZero.exp_zero,
       WithZero.exp_lt_exp, ht]
     omega
-  have hord : ∀ x : K, v x = 1 → v.ord x = 0 := fun x hx ↦ by
-    rw [Valuation.ord_def, hx, WithZero.log_one, neg_zero]
   -- the case `w = 1 - t c` with a unit `c`
   have key : ∀ w c : Kˣ, v.ord (c : K) = 0 → v.ord (w : K) = 0 → (t : K) * c + w = 1 →
       R.s t * R.s w ∈ R.unitRing v := by
@@ -239,9 +236,7 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
       rwa [← mul_assoc, h1, one_mul] at h3
     rw [h2]
     refine neg_mem (mul_mem (R.f_mem_unitRing v ?_) (mul_mem (R.s_mem v hc) (R.s_mem v hw')))
-    rw [Units.val_inv_eq_inv_val, Valuation.ord_def, map_inv₀,
-      Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 c.ne_zero), hc, neg_zero,
-      WithZero.exp_zero, inv_one, WithZero.log_one, neg_zero]
+    rw [Units.val_inv_eq_inv_val, Valuation.ord_inv, hc, neg_zero]
   have hw1 : v (w : K) = 1 := by
     have := v.map_one_add_of_lt hw
     rwa [add_sub_cancel] at this
@@ -280,13 +275,15 @@ theorem s_mul_s_mem (w : Kˣ) (hw : v ((w : K) - 1) < 1) : R.s t * R.s w ∈ R.u
       have := v.map_one_add_of_lt (x := -((1 - (w : K)) / t)) (by rwa [Valuation.map_neg])
       rwa [← sub_eq_add_neg] at this
     have hc'0 : (1 - (w' : K)) / t ≠ 0 := v.ne_zero_iff.1 (by rw [hc']; exact one_ne_zero)
-    have h2 := key w' (Units.mk0 _ hc'0) (hord _ hc') (hord _ hw'1) (by
+    have h2 := key w' (Units.mk0 _ hc'0) (Valuation.ord_eq_zero_of_eq_one hc')
+      (Valuation.ord_eq_zero_of_eq_one hw'1) (by
       rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
     have h3 : R.s t * R.s w = R.f p * (R.s t * R.s w') := by
       rw [hwp, R.s_mul, mul_add, hps, zero_add, ← mul_assoc, ← R.f_central, mul_assoc]
     rw [h3]
-    exact mul_mem (R.f_mem_unitRing v (hord _ hu)) h2
-  · exact key w (Units.mk0 _ hc0) (hord _ heq) (hord _ hw1) (by
+    exact mul_mem (R.f_mem_unitRing v (Valuation.ord_eq_zero_of_eq_one hu)) h2
+  · exact key w (Units.mk0 _ hc0) (Valuation.ord_eq_zero_of_eq_one heq)
+      (Valuation.ord_eq_zero_of_eq_one hw1) (by
       rw [Units.val_mk0, mul_div_cancel₀ _ ht0, sub_add_cancel])
 
 /-- The classes of units `x` with `[t] a x b` a class of units for all `a`, `b`: a two-sided ideal

@@ -79,12 +79,23 @@ theorem valuation_algebraMap_eq_one {p : F[X]} (h : ¬ (P : F[X]) ∣ p) :
 
 /-- A polynomial that `P` does not divide has order zero at `P`. -/
 theorem ord_algebraMap_eq_zero {p : F[X]} (h : ¬ (P : F[X]) ∣ p) :
-    P.valuation.ord (algebraMap F[X] (RatFunc F) p) = 0 := by
-  rw [Valuation.ord_def, P.valuation_algebraMap_eq_one h, WithZero.log_one, neg_zero]
+    P.valuation.ord (algebraMap F[X] (RatFunc F) p) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (P.valuation_algebraMap_eq_one h)
 
 theorem not_dvd_of_natDegree_lt {p : F[X]} (hp : p ≠ 0)
     (h : p.natDegree < (P : F[X]).natDegree) : ¬ (P : F[X]) ∣ p := fun hd ↦
   hp (eq_zero_of_dvd_of_natDegree_lt hd h)
+
+theorem valuation_C {a : F} (ha : a ≠ 0) : P.valuation (RatFunc.C a) = 1 := by
+  rw [← RatFunc.algebraMap_C]
+  exact P.valuation_algebraMap_eq_one (P.not_dvd_of_natDegree_lt (C_ne_zero.2 ha)
+    (by rw [natDegree_C]; exact P.natDegree_pos))
+
+theorem ord_C (a : Fˣ) : P.valuation.ord (RatFunc.C (a : F)) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (P.valuation_C a.ne_zero)
+
+theorem eq_of_dvd {P Q : MonicIrreducible F} (h : (P : F[X]) ∣ Q.1) : P = Q :=
+  Subtype.ext (eq_of_monic_of_associated P.2.1 Q.2.1 (P.2.2.associated_of_dvd Q.2.2 h))
 
 /-- Products of powers of polynomials of degree less than that of `P` have order zero at `P`. -/
 theorem ord_eq_zero_of_mem_closure {d : ℕ} (hd : d < (P : F[X]).natDegree) {a : (RatFunc F)ˣ}
@@ -104,8 +115,7 @@ theorem ord_eq_zero_of_mem_closure {d : ℕ} (hd : d < (P : F[X]).natDegree) {a 
 /-- Another monic irreducible polynomial has order zero at `P`. -/
 theorem ord_unit_of_ne {Q : MonicIrreducible F} (h : Q ≠ P) :
     P.valuation.ord (Q.unit : RatFunc F) = 0 :=
-  P.ord_algebraMap_eq_zero fun hd ↦ h (Subtype.ext
-    (eq_of_monic_of_associated P.2.1 Q.2.1 (P.2.2.associated_of_dvd Q.2.2 hd)).symm)
+  P.ord_algebraMap_eq_zero fun hd ↦ h (eq_of_dvd hd).symm
 
 /-- The class of a polynomial in the residue field at `P`. -/
 def residueHom : F[X] →+* IsLocalRing.ResidueField P.valuation.valuationSubring :=
@@ -205,6 +215,12 @@ variable {L : Type*} [Field L]
 
 variable (w : Valuation L ℤᵐ⁰) (t : Lˣ) (ht : w.ord (t : L) = 1)
 
+theorem milnorWittSpecialization_eta : milnorWittSpecialization w t ht (eta L) = eta _ := by
+  rw [milnorWittSpecialization_apply, milnorWittTheta_eta, SerreExt.fst_C]
+
+theorem milnorWittSpecialization_eps : milnorWittSpecialization w t ht (eps L) = eps _ := by
+  rw [milnorWittSpecialization_apply, milnorWittTheta_eps, SerreExt.fst_C]
+
 /-- On symbols of units, Serre's map takes constant values. -/
 theorem milnorWittTheta_eq_C_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, w.ord (a : L) = 0)
     {x : MilnorWittK L} (hx : x ∈ symSubring A) :
@@ -214,7 +230,7 @@ theorem milnorWittTheta_eq_C_of_mem_symSubring {A : Set Lˣ} (hA : ∀ a ∈ A, 
     refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
     · change milnorWittTheta w t ht (eta L) =
         SerreExt.C (milnorWittSpecialization w t ht (eta L))
-      rw [milnorWittSpecialization_apply, milnorWittTheta_eta, SerreExt.fst_C]
+      rw [milnorWittSpecialization_eta, milnorWittTheta_eta]
     · rintro _ ⟨a, ha, rfl⟩
       change milnorWittTheta w t ht (sym a) =
         SerreExt.C (milnorWittSpecialization w t ht (sym a))
@@ -248,6 +264,25 @@ theorem milnorWittSpecialization_sym_of_coe {a : Lˣ} (x : w.valuationSubring) (
     SerreExt.fst_C]
   refine congrArg sym (Units.ext ?_)
   rw [coe_unitPartResidue_of_ord_eq_zero w t ht ha x hx, hb]
+
+/-- An element of order one and the elements of order zero generate all units. -/
+theorem closure_insert_setOf_ord_eq_zero {π : Lˣ} (hπ : w.ord (π : L) = 1) :
+    Subgroup.closure (insert π {a : Lˣ | w.ord (a : L) = 0}) = ⊤ := by
+  refine (Subgroup.eq_top_iff' _).2 fun a ↦ ?_
+  have h : a * (π ^ w.ord (a : L))⁻¹ ∈ {a : Lˣ | w.ord (a : L) = 0} := by
+    rw [Set.mem_ofPred_eq, Units.val_mul, Valuation.ord_units_mul, Units.val_inv_eq_inv_val,
+      Units.val_zpow_eq_zpow_val, Valuation.ord_inv, Valuation.ord_zpow, hπ, mul_one,
+      add_neg_cancel]
+  have := mul_mem (Subgroup.subset_closure (Set.mem_insert_of_mem π h))
+    (zpow_mem (Subgroup.subset_closure (Set.mem_insert π _)) (w.ord (a : L)))
+  rwa [inv_mul_cancel_right] at this
+
+/-- Every class is `a + [π] b` with classes `a`, `b` of symbols of units, for `π` of order one. -/
+theorem exists_eq_add_sym_mul_of_ord_eq_one {π : Lˣ} (hπ : w.ord (π : L) = 1) (x : MilnorWittK L) :
+    ∃ a ∈ symSubring {u : Lˣ | w.ord (u : L) = 0},
+      ∃ b ∈ symSubring {u : Lˣ | w.ord (u : L) = 0}, x = a + sym π * b := by
+  refine exists_eq_add_sym_mul ?_ (closure_insert_setOf_ord_eq_zero w hπ) x
+  rw [Set.mem_ofPred_eq, Units.val_neg, w.ord_neg, Units.val_one, w.ord_one]
 
 end Units
 

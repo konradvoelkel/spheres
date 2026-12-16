@@ -133,21 +133,43 @@ theorem sym_mem_symSubring {A : Set Lˣ} {a : Lˣ} (ha : a ∈ A) : sym a ∈ sy
 theorem symSubring_mono {A B : Set Lˣ} (h : A ⊆ B) : symSubring A ≤ symSubring B :=
   Subring.closure_mono (Set.insert_subset_insert (Set.image_mono h))
 
+theorem eta_pow_mul_prod_mem_symSubring {A : Set Lˣ} (k : ℕ) {l : List Lˣ} (hl : ∀ a ∈ l, a ∈ A) :
+    eta L ^ k * (l.map sym).prod ∈ symSubring A := by
+  refine mul_mem (pow_mem (eta_mem_symSubring A) k) (list_prod_mem fun x hx ↦ ?_)
+  obtain ⟨a, ha, rfl⟩ := List.mem_map.1 hx
+  exact sym_mem_symSubring (hl a ha)
+
+/-- A ring homomorphism that keeps `η` and sends the symbols of `A` to classes of symbols of `B`
+sends all classes of symbols of `A` there. -/
+theorem map_mem_symSubring {L' : Type*} [Field L'] {A : Set Lˣ} {B : Set L'ˣ}
+    (f : MilnorWittK L →+* MilnorWittK L') (hη : f (eta L) = eta L')
+    (hf : ∀ a ∈ A, f (sym a) ∈ symSubring B) {x : MilnorWittK L} (hx : x ∈ symSubring A) :
+    f x ∈ symSubring B := by
+  refine (Subring.closure_le (t := (symSubring B).comap f)).2 (Set.insert_subset ?_ ?_) hx
+  · exact Subring.mem_comap.2 (hη ▸ eta_mem_symSubring B)
+  · rintro _ ⟨a, ha, rfl⟩
+    exact Subring.mem_comap.2 (hf a ha)
+
+/-- If the symbols of `B` are images of classes of symbols of `A`, so are all classes of symbols
+of `B`. -/
+theorem exists_mem_symSubring_map_eq {L' : Type*} [Field L'] {A : Set Lˣ} {B : Set L'ˣ}
+    (f : MilnorWittK L →+* MilnorWittK L') (hη : f (eta L) = eta L')
+    (hf : ∀ b ∈ B, ∃ x ∈ symSubring A, f x = sym b) {y : MilnorWittK L'} (hy : y ∈ symSubring B) :
+    ∃ x ∈ symSubring A, f x = y := by
+  have key : symSubring B ≤ (symSubring A).map f := by
+    refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
+    · exact Subring.mem_map.2 ⟨_, eta_mem_symSubring A, hη⟩
+    · rintro _ ⟨b, hb, rfl⟩
+      exact Subring.mem_map.2 (hf b hb)
+  exact Subring.mem_map.1 (key hy)
+
 theorem eps_mem_symSubring {A : Set Lˣ} (h : (-1 : Lˣ) ∈ A) : eps L ∈ symSubring A :=
   neg_mem (form_mem_of_sym_mem (eta_mem_symSubring A) (sym_mem_symSubring h))
 
 theorem twist_mem_symSubring {A : Set Lˣ} (h : (-1 : Lˣ) ∈ A) {x : MilnorWittK L}
-    (hx : x ∈ symSubring A) : twist x ∈ symSubring A := by
-  have key : symSubring A ≤ (symSubring A).comap twist := by
-    refine Subring.closure_le.2 (Set.insert_subset ?_ ?_)
-    · change twist (eta L) ∈ symSubring A
-      rw [twist_eta]
-      exact eta_mem_symSubring A
-    · rintro _ ⟨a, ha, rfl⟩
-      change twist (sym a) ∈ symSubring A
-      rw [twist_sym]
-      exact mul_mem (eps_mem_symSubring h) (sym_mem_symSubring ha)
-  exact key hx
+    (hx : x ∈ symSubring A) : twist x ∈ symSubring A :=
+  map_mem_symSubring twist twist_eta
+    (fun a ha ↦ twist_sym a ▸ mul_mem (eps_mem_symSubring h) (sym_mem_symSubring ha)) hx
 
 /-- If `ϖ` and `A` generate `Lˣ`, every class is `u + [ϖ] u'` with `u`, `u'` symbols of `A`. -/
 theorem exists_eq_add_sym_mul {A : Set Lˣ} (h1 : (-1 : Lˣ) ∈ A) {π : Lˣ}

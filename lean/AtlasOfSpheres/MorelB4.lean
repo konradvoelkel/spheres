@@ -90,8 +90,8 @@ theorem ev_ne_zero {a : R} (ha : red a ≠ 0) : ev a ≠ 0 := fun h0 ↦ by
   rw [h0, map_zero] at this
   exact zero_ne_one this
 
-theorem ord_ev_eq_zero {a : R} (ha : red a ≠ 0) : u.ord (ev a) = 0 := by
-  rw [Valuation.ord_def, h.valuation_ev_eq_one ha, WithZero.log_one, neg_zero]
+theorem ord_ev_eq_zero {a : R} (ha : red a ≠ 0) : u.ord (ev a) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (h.valuation_ev_eq_one ha)
 
 theorem valuation_ev_lt_one {a : R} (ha : red a = 0) : u (ev a) < 1 := by
   rw [← h.map_residue a, map_eq_zero, IsLocalRing.residue_eq_zero_iff,
@@ -166,9 +166,8 @@ theorem ringHom_ext {M : Type*} [Field M]
   have hlt : ¬ u (x : L) < 1 := fun hlt ↦
     hx ((IsLocalRing.residue_eq_zero_iff _).2 (by rwa [Valuation.mem_maximalIdeal_iff]))
   have hx0 : (x : L) ≠ 0 := fun h0 ↦ hlt (by rw [h0, map_zero]; exact zero_lt_one)
-  have hord : u.ord (x : L) = 0 := by
-    have h1 : u (x : L) = 1 := le_antisymm x.2 (not_lt.1 hlt)
-    rw [Valuation.ord_def, h1, WithZero.log_one, neg_zero]
+  have hord : u.ord (x : L) = 0 :=
+    Valuation.ord_eq_zero_of_eq_one (le_antisymm x.2 (not_lt.1 hlt))
   obtain ⟨a, b, ha, hb, e⟩ := h.exists_eq hmax hfrac hx0
   rw [hord, zpow_zero, one_mul] at e
   have e' : x * ⟨ev b, h.le_one b⟩ = ⟨ev a, h.le_one a⟩ := Subtype.ext
@@ -367,7 +366,26 @@ def pointRed (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)
     v.valuationSubring[X] →+* IsLocalRing.ResidueField Q.valuation.valuationSubring :=
   Q.residueHom.comp (resPoly v)
 
-variable {v} {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1)
+variable {v}
+
+theorem fracPoly_C (a : v.valuationSubring) : fracPoly v (C a) = C (a : F) := by
+  rw [coe_mapRingHom, map_C]
+  rfl
+
+theorem resPoly_C (a : v.valuationSubring) :
+    resPoly v (C a) = C (IsLocalRing.residue v.valuationSubring a) := by
+  rw [coe_mapRingHom, map_C]
+
+theorem gaussEv_C (a : v.valuationSubring) : gaussEv v (C a) = RatFunc.C (a : F) := by
+  change algebraMap F[X] (RatFunc F) (fracPoly v (C a)) = _
+  rw [fracPoly_C, RatFunc.algebraMap_C]
+
+theorem gaussRed_C (a : v.valuationSubring) :
+    gaussRed v (C a) = RatFunc.C (IsLocalRing.residue v.valuationSubring a) := by
+  change algebraMap _ _ (resPoly v (C a)) = _
+  rw [resPoly_C, RatFunc.algebraMap_C]
+
+variable {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1)
 
 include hϖ
 
@@ -418,14 +436,11 @@ theorem hfrac_gauss (r : RatFunc F) : ∃ a b : v.valuationSubring[X],
     gaussEv v b ≠ 0 ∧ r = gaussEv v a / gaussEv v b := by
   obtain ⟨a, d, hd, ha⟩ := exists_fracPoly_eq (v := v) r.num
   obtain ⟨b, e, he, hb⟩ := exists_fracPoly_eq (v := v) r.denom
-  have hed : ∀ x : v.valuationSubring, fracPoly v (C x) = C (x : F) := fun x ↦ by
-    rw [coe_mapRingHom, map_C]
-    rfl
   have h1 : fracPoly v (a * C e) = C ((d : F) * e) * r.num := by
-    rw [map_mul, ha, hed, C_mul]
+    rw [map_mul, ha, fracPoly_C, C_mul]
     ring
   have h2 : fracPoly v (b * C d) = C ((d : F) * e) * r.denom := by
-    rw [map_mul, hb, hed, C_mul]
+    rw [map_mul, hb, fracPoly_C, C_mul]
     ring
   have hc : algebraMap F[X] (RatFunc F) (C ((d : F) * e)) ≠ 0 :=
     (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 (C_ne_zero.2 (mul_ne_zero hd he))
@@ -501,9 +516,9 @@ theorem ord_gaussEv_primitive : Pm.valuation.ord (gaussEv v P) = 1 := by
   have hC : algebraMap F[X] (RatFunc F) (C c) ≠ 0 :=
     (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 (C_ne_zero.2 hc)
   change Pm.valuation.ord (algebraMap F[X] (RatFunc F) (fracPoly v P)) = 1
-  have h0 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) (C c)) = 0 :=
-    Pm.ord_algebraMap_eq_zero (Pm.not_dvd_of_natDegree_lt (C_ne_zero.2 hc)
-      (by rw [natDegree_C]; exact Pm.natDegree_pos))
+  have h0 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) (C c)) = 0 := by
+    rw [RatFunc.algebraMap_C]
+    exact Valuation.ord_eq_zero_of_eq_one (Pm.valuation_C hc)
   have h1 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) Pm.1) = 1 := Pm.ord_unit
   rw [hP, map_mul, Valuation.ord_mul _ (Pm.valuation.ne_zero_iff.2 hC)
     (Pm.valuation.ne_zero_iff.2 (show algebraMap F[X] (RatFunc F) Pm.1 ≠ 0 from Pm.unit.ne_zero)),
@@ -517,20 +532,14 @@ theorem dvd_of_pointEv_eq_zero {a : v.valuationSubring[X]} (ha : pointEv v Pm a 
   obtain ⟨b, d, hd, hb⟩ := exists_fracPoly_eq (v := v) (C c⁻¹ * h)
   refine dvd_of_C_mul_eq hϖ hprim (b := b) (d := d) (fun h0 ↦ hd (by rw [h0]; rfl))
     (fracPoly_injective v ?_)
-  have e : fracPoly v (C d) = C (d : F) := by
-    rw [coe_mapRingHom, map_C]
-    rfl
-  rw [map_mul, map_mul, e, hh, hP, hb]
+  rw [map_mul, map_mul, fracPoly_C, hh, hP, hb]
   have : C c * C c⁻¹ = (1 : F[X]) := by rw [← C_mul, mul_inv_cancel₀ hc, C_1]
   linear_combination -(C (d : F) * (Pm : F[X]) * h) * this
 
 omit hϖ hP hprim in
 theorem pointEv_C (x : v.valuationSubring) (hx : (x : F) ≠ 0) : pointEv v Pm (C x) ≠ 0 := by
   change Pm.residueHom (fracPoly v (C x)) ≠ 0
-  have e : fracPoly v (C x) = C (x : F) := by
-    rw [coe_mapRingHom, map_C]
-    rfl
-  rw [e, Ne, Pm.residueHom_eq_zero_iff]
+  rw [fracPoly_C, Ne, Pm.residueHom_eq_zero_iff]
   exact Pm.not_dvd_of_natDegree_lt (C_ne_zero.2 hx) (by rw [natDegree_C]; exact Pm.natDegree_pos)
 
 omit hϖ hP hprim in
@@ -541,10 +550,7 @@ theorem hfrac_point (r : IsLocalRing.ResidueField Pm.valuation.valuationSubring)
   have h := pointEv_C (Pm := Pm) d hd
   refine ⟨a, C d, h, (eq_div_iff h).2 ?_⟩
   change _ * Pm.residueHom (fracPoly v (C d)) = Pm.residueHom (fracPoly v a)
-  have e : fracPoly v (C d) = C (d : F) := by
-    rw [coe_mapRingHom, map_C]
-    rfl
-  rw [ha, e, map_mul, mul_comm]
+  rw [ha, fracPoly_C, map_mul, mul_comm]
 
 variable {Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)}
   {R : (IsLocalRing.ResidueField v.valuationSubring)[X]}

@@ -256,8 +256,8 @@ theorem valuation_le_one_iff (x : F) : y.valuation F x ≤ 1 ↔
     exact h ▸ y.valuation_algebraMap_le_one F a
 
 theorem ord_algebraMap_eq_zero {s : A} (hs : s ∉ y.asIdeal) :
-    (y.valuation F).ord (algebraMap A F s) = 0 := by
-  rw [Valuation.ord_def, y.valuation_algebraMap_eq_one F hs, WithZero.log_one, neg_zero]
+    (y.valuation F).ord (algebraMap A F s) = 0 :=
+  Valuation.ord_eq_zero_of_eq_one (y.valuation_algebraMap_eq_one F hs)
 
 /-- A generator of the prime has order one. -/
 theorem ord_algebraMap_generator {π : A} (hπ : y.asIdeal = Ideal.span {π}) :
@@ -333,11 +333,8 @@ theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap 
       rw [hr, Valuation.ord_mul _ ((y.valuation F).ne_zero_iff.2 hx)
         ((y.valuation F).ne_zero_iff.2 (zpow_ne_zero _ ϖ.ne_zero)), Valuation.ord_zpow, hϖ, ← hn]
       ring
-    have hr1 : y.valuation F r = 1 := by
-      rw [Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 hr0), hro,
-        neg_zero, WithZero.exp_zero]
-    have hwr : w.ord r = 0 := by
-      rw [Valuation.ord_def, hunit r hr1, WithZero.log_one, neg_zero]
+    have hwr : w.ord r = 0 :=
+      Valuation.ord_eq_zero_of_eq_one (hunit r (Valuation.eq_one_of_ord_eq_zero hr0 hro))
     have hxr : x = r * (ϖ : F) ^ n := by
       rw [hr, mul_assoc, ← zpow_add₀ ϖ.ne_zero, neg_add_cancel, zpow_zero, mul_one]
     conv_lhs => rw [hxr]

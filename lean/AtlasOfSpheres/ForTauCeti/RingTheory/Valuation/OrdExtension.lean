@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Valuation.Extension
 
 ## Main results
 
+* `Valuation.ord_eq_zero_of_eq_one`, `Valuation.eq_one_of_ord_eq_zero`: the elements of order zero
+  are those of value one.
 * `Valuation.ord_algebraMap_eq_mul_ord`: along an extension of `ℤᵐ⁰`-valued valuations the order is
   multiplied by the ramification index, the order of a uniformizer.
 * `Valuation.hasExtension_of_ord_eq_mul`: conversely, a homomorphism that multiplies the order by a
@@ -37,6 +39,16 @@ theorem le_one_iff_zero_le_ord {x : F} (hx : x ≠ 0) : v x ≤ 1 ↔ 0 ≤ v.or
     WithZero.exp_le_exp]
   omega
 
+variable {v} in
+/-- An element of value one has order zero. -/
+theorem ord_eq_zero_of_eq_one {x : F} (h : v x = 1) : v.ord x = 0 := by
+  rw [Valuation.ord_def, h, WithZero.log_one, neg_zero]
+
+variable {v} in
+/-- A non-zero element of order zero has value one. -/
+theorem eq_one_of_ord_eq_zero {x : F} (hx : x ≠ 0) (h : v.ord x = 0) : v x = 1 := by
+  rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hx), h, neg_zero, WithZero.exp_zero]
+
 /-- A homomorphism of fields that multiplies the orders by a positive number is an extension of
 valuations. -/
 theorem hasExtension_of_ord_eq_mul {E : Type*} [Field E] [Algebra F E] (w : Valuation E ℤᵐ⁰)
@@ -56,11 +68,9 @@ theorem ord_eq_zero_of_forall_le_one {F : Type*} [Field F] (v : Valuation F ℤ�
     [CommRing R] (φ : R →+* F) (h : ∀ r, v (φ r) ≤ 1) (u : Rˣ) : v.ord (φ u) = 0 := by
   have h₃ : v (φ u) * v (φ ((u⁻¹ : Rˣ) : R)) = 1 := by
     rw [← map_mul, ← map_mul, Units.mul_inv, map_one, map_one]
-  have h₄ : v (φ u) = 1 :=
-    le_antisymm (h _) (by
-      rw [← h₃]
-      exact mul_le_of_le_one_right' (h _))
-  simp [Valuation.ord_def, h₄]
+  refine ord_eq_zero_of_eq_one (le_antisymm (h _) ?_)
+  rw [← h₃]
+  exact mul_le_of_le_one_right' (h _)
 
 /-- Along an extension of valuations the order is multiplied by the ramification index, the order
 of a uniformizer. -/
@@ -71,14 +81,13 @@ theorem ord_algebraMap_eq_mul_ord {F E : Type*} [Field F] [Field E] [Algebra F E
   rcases eq_or_ne r 0 with rfl | hr
   · simp
   have ht0 : (t : F) ≠ 0 := t.ne_zero
-  have h0 : r / (t : F) ^ v.ord r ≠ 0 := div_ne_zero hr (zpow_ne_zero _ ht0)
-  have h1 : v (r / (t : F) ^ v.ord r) = 1 := by
-    rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.mpr h0),
-      Valuation.ord_div_zpow v hr ht0, ht, mul_one, sub_self, neg_zero, WithZero.exp_zero]
+  have h1 : v (r / (t : F) ^ v.ord r) = 1 :=
+    eq_one_of_ord_eq_zero (div_ne_zero hr (zpow_ne_zero _ ht0)) (by
+      rw [Valuation.ord_div_zpow v hr ht0, ht, mul_one, sub_self])
   have h2 : w (algebraMap F E (r / (t : F) ^ v.ord r)) = 1 :=
     (Valuation.HasExtension.val_map_eq_one_iff v w _).2 h1
   have h3 : w.ord (algebraMap F E r / algebraMap F E (t : F) ^ v.ord r) = 0 := by
-    rw [← map_zpow₀, ← map_div₀, Valuation.ord_def, h2, WithZero.log_one, neg_zero]
+    rw [← map_zpow₀, ← map_div₀, ord_eq_zero_of_eq_one h2]
   rw [Valuation.ord_div_zpow w ((map_ne_zero _).2 hr) ((map_ne_zero _).2 ht0)] at h3
   linarith [mul_comm (v.ord r) (w.ord (algebraMap F E (t : F)))]
 

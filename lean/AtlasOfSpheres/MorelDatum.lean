@@ -170,9 +170,8 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
       rw [Valuation.ord_mul v (v.ne_zero_iff.2 ht0) (v.ne_zero_iff.2 hq0), ht, hqo, htr]
       push_cast
       ring
-    · have hc : v (φ (p.coeff 0)) = 1 := by
-        rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ((_root_.map_ne_zero φ).2 h0)),
-          show v.ord (φ (p.coeff 0)) = 0 from hφ (Units.mk0 _ h0), neg_zero, WithZero.exp_zero]
+    · have hc : v (φ (p.coeff 0)) = 1 :=
+        Valuation.eq_one_of_ord_eq_zero ((_root_.map_ne_zero φ).2 h0) (hφ (Units.mk0 _ h0))
       have hev : p.eval₂ φ t = φ (p.coeff 0) + t * p.divX.eval₂ φ t := by
         conv_lhs => rw [← hpX]
         rw [eval₂_add, eval₂_mul, eval₂_X, eval₂_C, add_comm]
@@ -182,7 +181,7 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
       have h1 : v (p.eval₂ φ t) = 1 := by
         rw [hev, v.map_add_eq_of_lt_left hsmall, hc]
       refine ⟨fun h ↦ by rw [h, map_zero] at h1; exact zero_ne_one h1, ?_⟩
-      rw [Valuation.ord_def, h1, WithZero.log_one, neg_zero,
+      rw [Valuation.ord_eq_zero_of_eq_one h1,
         natTrailingDegree_eq_zero_of_constantCoeff_ne_zero (by rwa [constantCoeff_apply]),
         Nat.cast_zero, mul_zero]
 
@@ -209,12 +208,11 @@ theorem ord_tAdic_X : (tAdic K).ord (tUnit K : RatFunc K) = 1 := by
     WithZero.log_exp, neg_neg]
 
 theorem ord_tAdic_C (a : Kˣ) : (tAdic K).ord (RatFunc.C (a : K)) = 0 := by
-  have h : (idealX K).intValuation (C (a : K)) = 1 := by
-    refine IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff.2 fun h ↦ ?_
-    rw [idealX_span, Ideal.mem_span_singleton, X_dvd_iff, coeff_C_zero] at h
-    exact a.ne_zero h
-  rw [Valuation.ord_def, tAdic, ← RatFunc.algebraMap_C,
-    IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, h, WithZero.log_one, neg_zero]
+  refine Valuation.ord_eq_zero_of_eq_one ?_
+  rw [tAdic, ← RatFunc.algebraMap_C, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
+  refine IsDedekindDomain.HeightOneSpectrum.intValuation_eq_one_iff.2 fun h ↦ ?_
+  rw [idealX_span, Ideal.mem_span_singleton, X_dvd_iff, coeff_C_zero] at h
+  exact a.ne_zero h
 
 variable {K}
 

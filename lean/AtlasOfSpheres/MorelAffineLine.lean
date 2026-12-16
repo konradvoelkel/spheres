@@ -45,17 +45,6 @@ namespace MonicIrreducible
 
 variable {F : Type*} [Field F] (P : MonicIrreducible F)
 
-theorem valuation_C {a : F} (ha : a ≠ 0) : P.valuation (RatFunc.C a) = 1 := by
-  rw [← RatFunc.algebraMap_C]
-  exact P.valuation_algebraMap_eq_one (P.not_dvd_of_natDegree_lt (C_ne_zero.2 ha)
-    (by rw [natDegree_C]; exact P.natDegree_pos))
-
-theorem ord_C (a : Fˣ) : P.valuation.ord (RatFunc.C (a : F)) = 0 := by
-  rw [Valuation.ord_def, P.valuation_C a.ne_zero, WithZero.log_one, neg_zero]
-
-theorem eq_of_dvd {P Q : MonicIrreducible F} (h : (P : F[X]) ∣ Q.1) : P = Q :=
-  Subtype.ext (eq_of_monic_of_associated P.2.1 Q.2.1 (P.2.2.associated_of_dvd Q.2.2 h))
-
 /-- A point is determined by its valuation. -/
 theorem valuation_injective :
     Function.Injective (valuation : MonicIrreducible F → Valuation (RatFunc F) ℤᵐ⁰) := by
@@ -102,11 +91,7 @@ theorem finite_setOf_dvd {q : F[X]} (hq : q ≠ 0) :
     {P : MonicIrreducible F | (P : F[X]) ∣ q}.Finite := by
   have h0 := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hq
   refine (finite_setOf_ord_ne_zero (Units.mk0 _ h0)).subset fun P hP ho ↦ ?_
-  have h1 := (P.valuation_algebraMap_lt_one_iff q).2 hP
-  change P.valuation.ord (algebraMap F[X] (RatFunc F) q) = 0 at ho
-  rw [Valuation.valuation_eq_exp_neg_ord _ (P.valuation.ne_zero_iff.2 h0), ho, neg_zero,
-    WithZero.exp_zero] at h1
-  exact lt_irrefl _ h1
+  exact ((P.valuation_algebraMap_lt_one_iff q).2 hP).ne (Valuation.eq_one_of_ord_eq_zero h0 ho)
 
 end MonicIrreducible
 
@@ -116,16 +101,6 @@ section Models
 
 variable {F : Type u} [Field F] {v : Valuation F ℤᵐ⁰} {ϖ : v.valuationSubring}
   (hϖ : v.ord (ϖ : F) = 1)
-
-omit hϖ in
-theorem fracPoly_C (a : v.valuationSubring) : fracPoly v (C a) = C (a : F) := by
-  rw [coe_mapRingHom, map_C]
-  rfl
-
-omit hϖ in
-theorem gaussEv_C (a : v.valuationSubring) : gaussEv v (C a) = RatFunc.C (a : F) := by
-  change algebraMap F[X] (RatFunc F) (fracPoly v (C a)) = _
-  rw [fracPoly_C, RatFunc.algebraMap_C]
 
 include hϖ
 

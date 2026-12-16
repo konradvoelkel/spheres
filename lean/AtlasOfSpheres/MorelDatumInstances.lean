@@ -123,16 +123,8 @@ theorem morelResidue_eq_zero_iff (x : MilnorWittK F) :
 
 /-- A unit of the valuation ring has order zero. -/
 theorem ord_coe_units_valuationSubring (u : v.valuationSubringˣ) :
-    v.ord ((u : v.valuationSubring) : F) = 0 := by
-  have h₁ : v ((u : v.valuationSubring) : F) ≤ 1 := (u : v.valuationSubring).2
-  have h₂ : v (((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring) : F) ≤ 1 :=
-    ((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring).2
-  have h₃ : v ((u : v.valuationSubring) : F) *
-      v (((u⁻¹ : v.valuationSubringˣ) : v.valuationSubring) : F) = 1 := by
-    rw [← map_mul, ← MulMemClass.coe_mul, Units.mul_inv, OneMemClass.coe_one, map_one]
-  have h₄ : v ((u : v.valuationSubring) : F) = 1 :=
-    le_antisymm h₁ (h₃ ▸ mul_le_of_le_one_right' h₂)
-  rw [Valuation.ord_def, h₄, WithZero.log_one, neg_zero]
+    v.ord ((u : v.valuationSubring) : F) = 0 :=
+  v.ord_eq_zero_of_forall_le_one v.valuationSubring.subtype (fun x ↦ x.2) u
 
 include ht in
 /-- On classes from the valuation ring, Serre's map is the reduction. -/

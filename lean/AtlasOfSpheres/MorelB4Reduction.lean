@@ -213,11 +213,8 @@ private def constantsLift : v.valuationSubring →+* u.valuationSubring :=
   ((gaussEv v).comp C).codRestrict u.valuationSubring.toSubring fun a ↦ hu.le_one (C a)
 
 private theorem coe_constantsLift (a : v.valuationSubring) :
-    (constantsLift hu a : RatFunc F) = RatFunc.C (a : F) := by
-  change gaussEv v (C a) = _
-  change algebraMap F[X] (RatFunc F) (fracPoly v (C a)) = _
-  rw [coe_mapRingHom, Polynomial.map_C, RatFunc.algebraMap_C]
-  rfl
+    (constantsLift hu a : RatFunc F) = RatFunc.C (a : F) :=
+  gaussEv_C a
 
 private theorem fracPoly_constantsLift (a : v.valuationSubring[X]) :
     fracPoly u (a.map (constantsLift hu)) = (fracPoly v a).map RatFunc.C := by
@@ -246,9 +243,7 @@ private theorem residue_constantsLift (a : v.valuationSubring) :
   refine (gaussEquiv hu).injective ?_
   change _ = gaussEquiv hu ((gaussEquiv hu).symm _)
   rw [(gaussEquiv hu).apply_symm_apply]
-  refine (hu.map_residue (C a)).trans ?_
-  change algebraMap _ _ (resPoly v (C a)) = _
-  rw [coe_mapRingHom, Polynomial.map_C, RatFunc.algebraMap_C]
+  exact (hu.map_residue (C a)).trans (gaussRed_C a)
 
 private theorem resPoly_constantsLift (a : v.valuationSubring[X]) :
     resPoly u (a.map (constantsLift hu)) = (resPoly v a).map (constantsResidue hu) := by
