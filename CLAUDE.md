@@ -30,6 +30,7 @@ Open notes in `research/` (each says at its top what is decided): `going-public.
 `lean-stacks-comparison.md` (the gaps of the Lean track; companions built), `llm-benchmark.md` (Max Völkel's
 proposal; nothing built), `lean-wanted-lemmas.md` (missing Lean lemmas that would unlock known proofs; parked, nothing
 decided), `lean-refactoring.md` (review of the Lean code towards mathlib; its clean-up is done, some decisions are open),
+`new-atlases-plan.md` (plan of two pilots, homotopy of the classical groups and Ext in Lean; nothing built),
 `lean-next-steps.md` (the plan after v0.5.0: clean-up (done), missing statements, first C₂ proofs, Freudenthal, `𝔾ₘ`),
 `lean-upstream.md` (the Lean files prepared for mathlib and TauCeti; nothing goes there without Konrad), and
 `literature/README.md` (the runbook of the literature campaign, `/literature`, subagent
