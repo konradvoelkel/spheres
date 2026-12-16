@@ -161,6 +161,52 @@ def skeleton(s: dict[str, Any], atlas_text: str) -> str:
     return f"# {note}: fill in, then Validate\n" + buf.getvalue()
 
 
+# what the page of a submission lists, where it is given
+FIELDS = (
+    "status",
+    "created",
+    "atlas",
+    "target",
+    "source",
+    "base",
+    "item",
+    "reference",
+    "ref_id",
+    "description",
+    "proposed_value",
+    "proposed_status",
+    "locator",
+    "name",
+    "email",
+    "decided_at",
+    "reason",
+    "commit_sha",
+    "error",
+)
+
+
+def _submitted(s: dict[str, Any]) -> str:
+    dl = "".join(
+        f"<dt>{k}</dt><dd>{esc(s[k])}</dd>" for k in FIELDS if s.get(k)
+    )
+    return (
+        f'<h1>Submission #{s["id"]}</h1><dl class="fields">{dl}</dl>'
+        '<p class="muted">Name and e-mail are private. The public list shows the reference and cell now, '
+        "the rest after the decision; a name, if given, is shown as credit once accepted.</p>"
+    )
+
+
+def _draft_cost(meta: dict[str, Any]) -> str:
+    """Model, price and searches of a draft, as far as it got."""
+    if not meta.get("model"):
+        return ""
+    return (
+        f" · {esc(meta.get('model'))} · ${meta.get('dollars', 0):.2f}"
+        f" · {meta.get('web_fetches', 0)} fetches, {meta.get('web_searches', 0)} searches"
+        + (" · served by the fallback model" if meta.get("fallback") else "")
+    )
+
+
 def _ledger_amount(r: dict[str, Any]) -> str:
     """Dollars of a settled draft, or the amount still booked for an open one."""
     if r["settled"]:
@@ -279,124 +325,25 @@ class Mod:
         s = self.store.submission(sid)
         if not s:
             return self.out(h, "Not found", "<h1>Not found</h1>", 404)
-        fields = (
-            "status",
-            "created",
-            "atlas",
-            "target",
-            "source",
-            "base",
-            "item",
-            "reference",
-            "ref_id",
-            "description",
-            "proposed_value",
-            "proposed_status",
-            "locator",
-            "name",
-            "email",
-            "decided_at",
-            "reason",
-            "commit_sha",
-            "error",
-        )
-        dl = "".join(
-            f"<dt>{k}</dt><dd>{esc(s[k])}</dd>" for k in fields if s.get(k)
-        )
-        draft = json.loads(s["draft"]) if s.get("draft") else None
-        meta = json.loads(s["draft_meta"]) if s.get("draft_meta") else {}
-        state = s.get("draft_state") or ""
-        head = (
-            '<meta http-equiv="refresh" content="5">'
-            if state == "running"
-            else ""
-        )
+        draft = json.loads(s["draft"]) if s.get("draft") else {}
         parts = [
-            f'<h1>Submission #{sid}</h1><dl class="fields">{dl}</dl>',
-            (
-                '<p class="muted">Name and e-mail are private. The public list shows the reference and cell now, '
-                "the rest after the decision; a name, if given, is shown as credit once accepted.</p>"
-            ),
+            _submitted(s),
+            "<h2>Claude draft</h2>",
+            self.draft_section(s, draft),
         ]
-        # Claude
-        parts.append("<h2>Claude draft</h2>")
-        if state == "running":
-            parts.append(
-                "<p>Claude is reading the source. This page reloads every 5 seconds.</p>"
-            )
-        else:
-            if state:
-                parts.append(
-                    f"<p>State: <strong>{esc(state)}</strong>"
-                    + (
-                        f" · {esc(meta.get('model'))} · ${meta.get('dollars', 0):.2f}"
-                        f" · {meta.get('web_fetches', 0)} fetches, {meta.get('web_searches', 0)} searches"
-                        + (
-                            " · served by the fallback model"
-                            if meta.get("fallback")
-                            else ""
-                        )
-                        if meta.get("model")
-                        else ""
-                    )
-                    + "</p>"
-                )
-            if draft and draft.get("notes"):
-                parts.append(f'<pre class="notes">{esc(draft["notes"])}</pre>')
-            if meta.get("sources"):
-                parts.append(
-                    "<p>Fetched: "
-                    + ", ".join(esc(u) for u in meta["sources"])
-                    + "</p>"
-                )
-            if s["status"] == "pending":
-                left = self.cap - self.store.spent_today()
-                parts.append(
-                    self.form(
-                        f"/mod/s/{sid}/draft",
-                        "",
-                        "Draft with Claude"
-                        if not draft
-                        else "Draft again with Claude",
-                    )
-                    + f'<p class="muted">Sends the submission (not name or e-mail), the dataset, the schema and the '
-                    f"conventions to {drafting.MODEL}; it may fetch the cited paper. About $0.30–1.50; "
-                    f"${max(left, 0):.2f} left today.</p>"
-                )
-        # Edit / validate / decide
         if s["status"] == "pending":
-            text = (
-                yaml_text
-                if yaml_text is not None
-                else (draft or {}).get("yaml") or skeleton(s, self.atlas_text())
-            )
-            parts.append(
-                '<h2 id="contribution">Contribution</h2>' + result_html
-            )
-            ta = f'<textarea name="yaml" rows="30" spellcheck="false" class="yaml">{esc(text)}</textarea>'
-            parts.append(
-                f'<form method="post" class="modform" action="/mod/s/{sid}/validate#contribution">'
-                f'<input type="hidden" name="csrf" value="{self.csrf(f"/mod/s/{sid}/validate")}">{ta}'
-                '<fieldset class="readcheck"><legend>Verification above <code>unverified</code></legend>'
-                '<p class="muted">Only needed if an item in the YAML says <code>citation_checked</code> '
-                "(the one rule of CLAUDE.md). The note goes into docs/VERIFICATION.md "
-                "with the commit.</p>"
-                '<label><input type="checkbox" name="read_locator" value="yes"> I read each cited statement at its '
-                "locator in the source, for every item marked above <code>unverified</code>.</label>"
-                '<label>What was read (source version, theorem/table, pages)<textarea name="read_note" rows="3"></textarea></label>'
-                "</fieldset>"
-                f'<div class="buttons"><button type="submit">Validate</button>'
-                f'<button type="submit" formaction="/mod/s/{sid}/accept#contribution" name="csrf2" value="{self.csrf(f"/mod/s/{sid}/accept")}">'
-                f"Validate and accept</button></div></form>"
-            )
-            parts.append(
-                "<h2>Reject</h2>"
-                + self.form(
+            if yaml_text is None:
+                yaml_text = draft.get("yaml") or skeleton(s, self.atlas_text())
+            parts += [
+                f'<h2 id="contribution">Contribution</h2>{result_html}',
+                self.contribution_form(sid, yaml_text),
+                "<h2>Reject</h2>",
+                self.form(
                     f"/mod/s/{sid}/reject",
                     '<label>Public reason<textarea name="reason" rows="3" required></textarea></label>',
                     "Reject",
-                )
-            )
+                ),
+            ]
         elif s.get("final_yaml"):
             parts.append(
                 f'<h2>Accepted contribution</h2><pre class="yaml">{esc(s["final_yaml"])}</pre>'
@@ -405,7 +352,61 @@ class Mod:
             parts.append(
                 self.form(f"/mod/s/{sid}/retry", "", "Retry publishing")
             )
+        running = s.get("draft_state") == "running"
+        head = '<meta http-equiv="refresh" content="5">' if running else ""
         return self.out(h, f"Submission #{sid}", "".join(parts), head=head)
+
+    def draft_section(self, s: dict[str, Any], draft: dict[str, Any]) -> str:
+        """What Claude made of a submission, and the button to ask for a draft."""
+        state = s.get("draft_state") or ""
+        if state == "running":
+            return "<p>Claude is reading the source. This page reloads every 5 seconds.</p>"
+        meta = json.loads(s["draft_meta"]) if s.get("draft_meta") else {}
+        parts = []
+        if state:
+            parts.append(
+                f"<p>State: <strong>{esc(state)}</strong>{_draft_cost(meta)}</p>"
+            )
+        if draft.get("notes"):
+            parts.append(f'<pre class="notes">{esc(draft["notes"])}</pre>')
+        if meta.get("sources"):
+            sources = ", ".join(esc(u) for u in meta["sources"])
+            parts.append(f"<p>Fetched: {sources}</p>")
+        if s["status"] == "pending":
+            left = self.cap - self.store.spent_today()
+            parts += [
+                self.form(
+                    f"/mod/s/{s['id']}/draft",
+                    "",
+                    "Draft again with Claude" if draft else "Draft with Claude",
+                ),
+                (
+                    '<p class="muted">Sends the submission (not name or e-mail), the dataset, the schema and the '
+                    f"conventions to {drafting.MODEL}; it may fetch the cited paper. About $0.30–1.50; "
+                    f"${max(left, 0):.2f} left today.</p>"
+                ),
+            ]
+        return "".join(parts)
+
+    def contribution_form(self, sid: int, text: str) -> str:
+        """The YAML to edit, validate and accept. Accepting submits the same form with a token of its own."""
+        validate, accept = f"/mod/s/{sid}/validate", f"/mod/s/{sid}/accept"
+        return (
+            f'<form method="post" class="modform" action="{validate}#contribution">'
+            f'<input type="hidden" name="csrf" value="{self.csrf(validate)}">'
+            f'<textarea name="yaml" rows="30" spellcheck="false" class="yaml">{esc(text)}</textarea>'
+            '<fieldset class="readcheck"><legend>Verification above <code>unverified</code></legend>'
+            '<p class="muted">Only needed if an item in the YAML says <code>citation_checked</code> '
+            "(the one rule of CLAUDE.md). The note goes into docs/VERIFICATION.md "
+            "with the commit.</p>"
+            '<label><input type="checkbox" name="read_locator" value="yes"> I read each cited statement at its '
+            "locator in the source, for every item marked above <code>unverified</code>.</label>"
+            '<label>What was read (source version, theorem/table, pages)<textarea name="read_note" rows="3"></textarea></label>'
+            "</fieldset>"
+            '<div class="buttons"><button type="submit">Validate</button>'
+            f'<button type="submit" formaction="{accept}#contribution" name="csrf2" value="{self.csrf(accept)}">'
+            "Validate and accept</button></div></form>"
+        )
 
     def validate(self, text: str) -> tuple[bool, str, contrib.Result | None]:
         before = self.atlas_text()

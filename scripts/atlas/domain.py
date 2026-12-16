@@ -48,6 +48,10 @@ def _frozen(d: Mapping[str, Any] | None) -> Mapping[str, Any]:
     return MappingProxyType(dict(d or {}))
 
 
+def _frozen_or_none(d: Mapping[str, Any] | None) -> Mapping[str, Any] | None:
+    return _frozen(d) if d else None
+
+
 # ---- leaves --------------------------------------------------------------------------------
 
 
@@ -502,9 +506,7 @@ def _item_fields(it: Mapping[str, Any]) -> dict[str, Any]:
         "techniques": tuple(t["id"] for t in it.get("techniques") or []),
         "statement": it["statement"],
         "level": it.get("level"),
-        "localization": _frozen(it["localization"])
-        if it.get("localization")
-        else None,
+        "localization": _frozen_or_none(it.get("localization")),
     }
 
 
@@ -516,155 +518,160 @@ def _ids(xs: Iterable[Any]) -> Mapping[str, Any]:
     return MappingProxyType(out)
 
 
+def _entry(A: Atlas, e: Mapping[str, Any]) -> Entry:
+    return Entry(
+        **_item_fields(e),
+        target=_frozen(e.get("target")),
+        source=_frozen(e["source"]),
+        value=_value(A, e["value"]),
+        supersedes=e.get("supersedes"),
+        lean=_frozen(e.get("lean")),
+    )
+
+
+def _table(A: Atlas, tb: Mapping[str, Any]) -> Table:
+    return Table(
+        **_item_fields(tb),
+        cells=tuple(
+            TableCell(
+                _frozen(c.get("target")),
+                _frozen(c["source"]),
+                _value(A, c["value"]),
+                c.get("note"),
+                _cites(c.get("citations")),
+            )
+            for c in tb.get("cells") or []
+        ),
+    )
+
+
+def _family(A: Atlas, f: Mapping[str, Any]) -> Family:
+    return Family(
+        **_item_fields(f),
+        params=tuple(f["params"]),
+        where=str(f["where"]),
+        target=_frozen(f.get("target")),
+        source=_frozen(f["source"]),
+        value=_value(A, f["value"]),
+    )
+
+
+def _rule(r: Mapping[str, Any]) -> Rule:
+    return Rule(
+        **_item_fields(r),
+        kind=r["kind"],
+        where=str(r.get("where", "")),
+        between=tuple(_frozen(x) for x in r.get("between") or []),
+        exponent=_frozen_or_none(r.get("exponent")),
+        summands=tuple(
+            (_frozen(x.get("target")), _frozen(x.get("source")))
+            for x in r.get("summands") or []
+        ),
+        from_base=r.get("from_base"),
+    )
+
+
+def _map_rule(m: Mapping[str, Any]) -> MapRule:
+    return MapRule(
+        m["id"],
+        m["map"],
+        str(m["where"]),
+        m["property"],
+        _base_use(m["base"]),
+        m["status"],
+        _verification(m["verification"]),
+        _cites(m.get("citations")),
+        str(m.get("title") or ""),
+        (m.get("image_in") or {}).get("multiple"),
+        _frozen_or_none(m.get("localization")),
+    )
+
+
+def _note(n: Mapping[str, Any]) -> Note:
+    return Note(
+        n["id"],
+        n["kind"],
+        n["title"],
+        n["text"],
+        tuple(_frozen(a) for a in n["about"]),
+        _cites(n.get("citations")),
+        _verification(n["verification"]),
+    )
+
+
+def _erratum(e: Mapping[str, Any]) -> Erratum:
+    resolution = e["resolution"]
+    return Erratum(
+        e["id"],
+        e["kind"],
+        e["title"],
+        e["statement"],
+        tuple(
+            Citation(s["ref"], s["locator"], s.get("says"))
+            for s in e["sources"]
+        ),
+        tuple(_frozen(a) for a in e.get("about") or []),
+        resolution["state"],
+        resolution["text"],
+        tuple(
+            Citation(b["ref"], b["locator"]) for b in resolution.get("by") or []
+        ),
+        e["atlas_choice"],
+        _verification(e["verification"]),
+    )
+
+
+def _atlas(a: Mapping[str, Any]) -> AtlasDef:
+    return AtlasDef(
+        a["id"], a["kind"], a["path"], tuple(a["bases"]), _frozen(a["display"])
+    )
+
+
+def _base(b: Mapping[str, Any]) -> Base:
+    return Base(
+        b["id"],
+        b["label"],
+        b["symbol"],
+        tuple(b["properties"]),
+        tuple(b.get("specializes") or ()),
+        _frozen_or_none(b.get("localization")),
+    )
+
+
+def _map(m: Mapping[str, Any]) -> MapDef:
+    return MapDef(
+        m["id"],
+        m["kind"],
+        m["from"],
+        m["to"],
+        m.get("requires_property"),
+        m.get("to_base"),
+    )
+
+
 @deal.ensure(lambda plain, result: len(result.entries) == len(plain["entries"]))
 def build(plain: Mapping[str, Any]) -> Domain:
     """The domain of a validated atlas (validate first: this checks, it does not report)."""
     A = Atlas(dict(plain))
-    v = plain["vocabularies"]
-    entries = [
-        Entry(
-            **_item_fields(e),
-            target=_frozen(e.get("target")),
-            source=_frozen(e["source"]),
-            value=_value(A, e["value"]),
-            supersedes=e.get("supersedes"),
-            lean=_frozen(e.get("lean")),
-        )
-        for e in plain.get("entries") or []
-    ]
-    tables = [
-        Table(
-            **_item_fields(tb),
-            cells=tuple(
-                TableCell(
-                    _frozen(c.get("target")),
-                    _frozen(c["source"]),
-                    _value(A, c["value"]),
-                    c.get("note"),
-                    _cites(c.get("citations")),
-                )
-                for c in tb.get("cells") or []
-            ),
-        )
-        for tb in plain.get("tables") or []
-    ]
-    families = [
-        Family(
-            **_item_fields(f),
-            params=tuple(f["params"]),
-            where=str(f["where"]),
-            target=_frozen(f.get("target")),
-            source=_frozen(f["source"]),
-            value=_value(A, f["value"]),
-        )
-        for f in plain.get("families") or []
-    ]
-    rules = [
-        Rule(
-            **_item_fields(r),
-            kind=r["kind"],
-            where=str(r.get("where", "")),
-            between=tuple(_frozen(x) for x in r.get("between") or []),
-            exponent=_frozen(r["exponent"]) if r.get("exponent") else None,
-            summands=tuple(
-                (_frozen(x.get("target")), _frozen(x.get("source")))
-                for x in r.get("summands") or []
-            ),
-            from_base=r.get("from_base"),
-        )
-        for r in plain.get("rules") or []
-    ]
-    map_rules = [
-        MapRule(
-            m["id"],
-            m["map"],
-            str(m["where"]),
-            m["property"],
-            _base_use(m["base"]),
-            m["status"],
-            _verification(m["verification"]),
-            _cites(m.get("citations")),
-            str(m.get("title") or ""),
-            (m.get("image_in") or {}).get("multiple"),
-            _frozen(m["localization"]) if m.get("localization") else None,
-        )
-        for m in plain.get("map_rules") or []
-    ]
-    notes = [
-        Note(
-            n["id"],
-            n["kind"],
-            n["title"],
-            n["text"],
-            tuple(_frozen(a) for a in n["about"]),
-            _cites(n.get("citations")),
-            _verification(n["verification"]),
-        )
-        for n in plain.get("notes") or []
-    ]
-    errata = [
-        Erratum(
-            e["id"],
-            e["kind"],
-            e["title"],
-            e["statement"],
-            tuple(
-                Citation(s["ref"], s["locator"], s.get("says"))
-                for s in e["sources"]
-            ),
-            tuple(_frozen(a) for a in e.get("about") or []),
-            e["resolution"]["state"],
-            e["resolution"]["text"],
-            tuple(
-                Citation(b["ref"], b["locator"])
-                for b in e["resolution"].get("by") or []
-            ),
-            e["atlas_choice"],
-            _verification(e["verification"]),
-        )
-        for e in plain.get("errata") or []
-    ]
+    vocabularies = plain["vocabularies"]
+
+    def listed(key: str) -> list[dict[str, Any]]:
+        return plain.get(key) or []
+
     return Domain(
-        atlases=_ids(
-            AtlasDef(
-                a["id"],
-                a["kind"],
-                a["path"],
-                tuple(a["bases"]),
-                _frozen(a["display"]),
-            )
-            for a in plain["atlases"]
+        entries=_ids(_entry(A, e) for e in listed("entries")),
+        tables=_ids(_table(A, t) for t in listed("tables")),
+        families=_ids(_family(A, f) for f in listed("families")),
+        rules=_ids(map(_rule, listed("rules"))),
+        map_rules=_ids(map(_map_rule, listed("map_rules"))),
+        notes=_ids(map(_note, listed("notes"))),
+        errata=_ids(map(_erratum, listed("errata"))),
+        atlases=_ids(map(_atlas, plain["atlases"])),
+        bases=_ids(map(_base, vocabularies["bases"])),
+        maps=_ids(map(_map, vocabularies.get("maps") or [])),
+        references=frozenset(r["id"] for r in listed("references")),
+        techniques=frozenset(
+            t["id"] for t in vocabularies.get("techniques") or []
         ),
-        bases=_ids(
-            Base(
-                b["id"],
-                b["label"],
-                b["symbol"],
-                tuple(b["properties"]),
-                tuple(b.get("specializes") or ()),
-                _frozen(b["localization"]) if b.get("localization") else None,
-            )
-            for b in v["bases"]
-        ),
-        maps=_ids(
-            MapDef(
-                m["id"],
-                m["kind"],
-                m["from"],
-                m["to"],
-                m.get("requires_property"),
-                m.get("to_base"),
-            )
-            for m in v.get("maps") or []
-        ),
-        references=frozenset(r["id"] for r in plain.get("references") or []),
-        techniques=frozenset(t["id"] for t in v.get("techniques") or []),
-        entries=_ids(entries),
-        tables=_ids(tables),
-        families=_ids(families),
-        rules=_ids(rules),
-        map_rules=_ids(map_rules),
-        notes=_ids(notes),
         voc=A.voc,
-        errata=_ids(errata),
     )
