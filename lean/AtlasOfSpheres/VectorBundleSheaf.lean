@@ -144,7 +144,7 @@ instance essentiallySmall_vectorBundles (X : Scheme.{u}) :
 /-- The homotopy groups of the classifying space of a category equivalent to a `u`-small category
 are `u`-small. -/
 theorem small_homotopyGroup_of_equivalence {C : Type (u + 1)} [Category.{u + 1} C]
-    {D : Type u} [Category.{u} D] (e : C ≌ D) (N : Type) [Fintype N]
+    {D : Type u} [Category.{u} D] (e : C ≌ D) (N : Type) [Finite N]
     (x : classifyingSpace C) : Small.{u} (HomotopyGroup N (classifyingSpace C) x) := by
   let e' : C ≌ AsSmall.{u + 1} D := e.trans AsSmall.equiv
   let h := e'.toAdjunction.classifyingSpaceHomotopyEquiv.trans

@@ -457,10 +457,10 @@ theorem exists_contraction {A : Type u} [Category.{v} A] {a : A} (ha : IsTermina
     rw [show η.app a = 𝟙 a from ha.hom_ext _ _]
     exact DFunLike.congr_fun (edge_id a) t
 
-omit [Nonempty N] [DecidableEq N] in
+omit [Fintype N] [Nonempty N] [DecidableEq N] in
 /-- **The homotopy groups of the homotopy fibre are those of the homotopy pullback**, if the image
 of the base point is a terminal object of `Y₀`. -/
-theorem fibreToSq_bijective (φ : X ⟶ Y) (c : X.obj (op ⦋0⦌))
+theorem fibreToSq_bijective [Finite N] (φ : X ⟶ Y) (c : X.obj (op ⦋0⦌))
     (hc : IsTerminal ((φ.app (op ⦋0⦌)).toFunctor.obj c)) :
     Function.Bijective (HomotopyGroup.map (N := N) (fibreToSq φ c) (fibreToSq_basepoint φ c)) := by
   obtain ⟨H, h₀, h₁, h₂⟩ := exists_contraction hc
@@ -498,35 +498,6 @@ end Square
 section Small
 
 universe w u'
-
-/-- A self-map homotopic to the identity with small image makes the homotopy groups small. -/
-theorem small_homotopyGroup_of_homotopic {N : Type} [Fintype N] {W : Type*} [TopologicalSpace W]
-    (R : C(W, W)) (H : R.Homotopic (ContinuousMap.id _)) [Small.{w} (Set.range R)] (x : W) :
-    Small.{w} (HomotopyGroup N W x) := by
-  let p : C(W, Set.range R) := ⟨Set.rangeFactorization R, by fun_prop⟩
-  let i : C(Set.range R, W) := ⟨Subtype.val, continuous_subtypeVal⟩
-  have := small_homotopyGroup.{w} (N := N) (Set.range R) (p x)
-  let e : ContinuousMap.HomotopyEquiv W W := ⟨R, ContinuousMap.id _, H, H⟩
-  have he := HomotopyGroup.map_bijective_of_homotopyEquiv (N := N) e x
-  refine small_of_injective (f := HomotopyGroup.map (N := N) p rfl) fun a b hab ↦ he.injective ?_
-  have key : ∀ c : HomotopyGroup N W x,
-      HomotopyGroup.map (N := N) e.toFun (rfl : e.toFun x = e.toFun x) c =
-        HomotopyGroup.map i (rfl : i (p x) = R x) (HomotopyGroup.map p rfl c) := fun c ↦ by
-    rw [HomotopyGroup.map_comp_apply]
-    exact HomotopyGroup.map_congr rfl _ _ c
-  rw [key a, key b, hab]
-
-/-- The realization of a map with levelwise small image has small image. -/
-theorem small_range_toTop {S T : SSet.{u'}} (ρ : S ⟶ T)
-    (h : ∀ n : ℕ, Small.{w} (Set.range (ρ.app (op ⦋n⦌)))) :
-    Small.{w} (Set.range (SSet.toTop.map ρ).hom) := by
-  let g : (Σ n : ℕ, (Set.range (ρ.app (op ⦋n⦌))) × Convexity.StdSimplex ℝ (Fin (n + 1))) →
-    SSet.toTop.obj T := fun z ↦ SSet.toTopObjMk z.2.1.1 z.2.2
-  have : Small.{w} (Set.range g) := small_range g
-  suffices h : Set.range (SSet.toTop.map ρ).hom ⊆ Set.range g from small_subset h
-  rintro _ ⟨p, rfl⟩
-  obtain ⟨n, x, t, rfl⟩ := SSet.exists_toTopObjMk p
-  exact ⟨⟨n, ⟨_, x, rfl⟩, t⟩, (SSet.toTop_map_toTopObjMk ρ x t).symm⟩
 
 /-- The map of homotopy pullbacks of maps with small images has small image. -/
 theorem small_range_hPullbackMap {E K Z E' K' Z' : Type*} [TopologicalSpace E] [TopologicalSpace K]

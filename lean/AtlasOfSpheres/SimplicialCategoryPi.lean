@@ -352,9 +352,8 @@ section Small
 
 universe w u'
 
-variable {N : Type} [Fintype N]
+variable {N : Type}
 
-omit [Fintype N] in
 /-- The homotopy groups of a small space are small. -/
 theorem small_homotopyGroup (T : Type*) [TopologicalSpace T] [Small.{w} T] (t : T) :
     Small.{w} (HomotopyGroup N T t) := by
@@ -371,37 +370,43 @@ theorem small_toTop (S : SSet.{u'}) (h : ∀ n : ℕ, Small.{w} (S _⦋n⦌)) :
   obtain ⟨n, x, t, rfl⟩ := SSet.exists_toTopObjMk p
   exact ⟨⟨n, x, t⟩, rfl⟩
 
+/-- A self-map homotopic to the identity with small image makes the homotopy groups small. -/
+theorem small_homotopyGroup_of_homotopic [Finite N] {W : Type*} [TopologicalSpace W]
+    (R : C(W, W)) (H : R.Homotopic (ContinuousMap.id _)) [Small.{w} (Set.range R)] (x : W) :
+    Small.{w} (HomotopyGroup N W x) := by
+  let p : C(W, Set.range R) := ⟨Set.rangeFactorization R, by fun_prop⟩
+  let i : C(Set.range R, W) := ⟨Subtype.val, continuous_subtypeVal⟩
+  have := small_homotopyGroup.{w} (N := N) (Set.range R) (p x)
+  let e : ContinuousMap.HomotopyEquiv W W := ⟨R, ContinuousMap.id _, H, H⟩
+  have he := HomotopyGroup.map_bijective_of_homotopyEquiv (N := N) e x
+  refine small_of_injective (f := HomotopyGroup.map (N := N) p rfl) fun a b hab ↦ he.injective ?_
+  have key : ∀ c : HomotopyGroup N W x,
+      HomotopyGroup.map (N := N) e.toFun (rfl : e.toFun x = e.toFun x) c =
+        HomotopyGroup.map i (rfl : i (p x) = R x) (HomotopyGroup.map p rfl c) := fun c ↦ by
+    rw [HomotopyGroup.map_comp_apply]
+    exact HomotopyGroup.map_congr rfl _ _ c
+  rw [key a, key b, hab]
+
+/-- The realization of a map with levelwise small image has small image. -/
+theorem small_range_toTop {S T : SSet.{u'}} (ρ : S ⟶ T)
+    (h : ∀ n : ℕ, Small.{w} (Set.range (ρ.app (op ⦋n⦌)))) :
+    Small.{w} (Set.range (SSet.toTop.map ρ).hom) := by
+  let g : (Σ n : ℕ, (Set.range (ρ.app (op ⦋n⦌))) × Convexity.StdSimplex ℝ (Fin (n + 1))) →
+    SSet.toTop.obj T := fun z ↦ SSet.toTopObjMk z.2.1.1 z.2.2
+  have : Small.{w} (Set.range g) := small_range g
+  suffices h : Set.range (SSet.toTop.map ρ).hom ⊆ Set.range g from small_subset h
+  rintro _ ⟨p, rfl⟩
+  obtain ⟨n, x, t, rfl⟩ := SSet.exists_toTopObjMk p
+  exact ⟨⟨n, ⟨_, x, rfl⟩, t⟩, (SSet.toTop_map_toTopObjMk ρ x t).symm⟩
+
 /-- **A smallness criterion**: a self-map with levelwise small image whose realization is homotopic
 to the identity makes the homotopy groups of the realization small. -/
-theorem small_homotopyGroup_toTop (S : SSet.{u'}) (ρ : S ⟶ S)
+theorem small_homotopyGroup_toTop [Finite N] (S : SSet.{u'}) (ρ : S ⟶ S)
     (H : (SSet.toTop.map ρ).hom.Homotopic (ContinuousMap.id _))
     (h : ∀ n : ℕ, Small.{w} (Set.range (ρ.app (op ⦋n⦌)))) (x : SSet.toTop.obj S) :
-    Small.{w} (HomotopyGroup N (SSet.toTop.obj S) x) := by
-  let Z := SSet.Subcomplex.range ρ
-  let p : S ⟶ Z := SSet.Subcomplex.toRange ρ
-  let i : (Z : SSet) ⟶ S := Z.ι
-  have hpi : p ≫ i = ρ := SSet.Subcomplex.toRange_ι ρ
-  have hZ : Small.{w} (SSet.toTop.obj (Z : SSet)) := small_toTop _ fun n ↦ h n
-  have := small_homotopyGroup.{w} (N := N) _ ((SSet.toTop.map p).hom x)
-  let e : ContinuousMap.HomotopyEquiv (SSet.toTop.obj S) (SSet.toTop.obj S) :=
-    ⟨(SSet.toTop.map ρ).hom, ContinuousMap.id _, H, H⟩
-  have he := HomotopyGroup.map_bijective_of_homotopyEquiv (N := N) e x
-  refine small_of_injective (f := HomotopyGroup.map (N := N) (SSet.toTop.map p).hom rfl) ?_
-  intro a b hab
-  have hcomp : (SSet.toTop.map ρ).hom = (SSet.toTop.map i).hom.comp (SSet.toTop.map p).hom := by
-    rw [← hpi, Functor.map_comp]
-    rfl
-  have hx : (SSet.toTop.map i).hom ((SSet.toTop.map p).hom x) = (SSet.toTop.map ρ).hom x := by
-    rw [hcomp]
-    rfl
-  refine he.injective ?_
-  have key : ∀ c : HomotopyGroup N (SSet.toTop.obj S) x,
-      HomotopyGroup.map (N := N) e.toFun (rfl : e.toFun x = e.toFun x) c =
-        HomotopyGroup.map (SSet.toTop.map i).hom hx
-          (HomotopyGroup.map (SSet.toTop.map p).hom rfl c) := fun c ↦ by
-    rw [HomotopyGroup.map_comp_apply]
-    exact HomotopyGroup.map_congr hcomp _ _ c
-  rw [key a, key b, hab]
+    Small.{w} (HomotopyGroup N (SSet.toTop.obj S) x) :=
+  have := small_range_toTop ρ h
+  small_homotopyGroup_of_homotopic _ H x
 
 end Small
 
