@@ -99,7 +99,7 @@ theorem exists_greatArc (f g : C(T, sphere (0 : E) 1)) (h : ∀ t, (f t : E) ≠
     simp [NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
   · apply Subtype.ext
     simp [← ht, ← add_smul, NormedSpace.normalize_eq_self_of_norm_eq_one, norm_eq_of_mem_sphere]
-  · simp [NormedSpace.normalize, ← hf, ← hg, ← map_smul, ← map_add, -map_smulₛₗ]
+  · simp [NormedSpace.normalize, ← hf, ← hg, ← map_smul, ← map_add]
 
 /-- **Two maps to a unit sphere that are nowhere antipodal are homotopic relative to the set where
 they agree**, along great arcs. -/

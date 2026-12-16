@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Homology.HomologicalComplex
-import Mathlib.Algebra.Homology.Additive
+import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.Algebra.Ring.NegOnePow
 import Mathlib.CategoryTheory.Preadditive.Opposite
 import Mathlib.CategoryTheory.Linear.LinearFunctor
@@ -21,6 +21,7 @@ Karoubi's fundamental theorem*, arXiv:1209.0848v3, §1.1, p. 7, and §9.1, p. 77
 
 * `DualityData.dualFunctor j`, `DualityData.can j`: the duality and the identification with the
   double dual, an isomorphism of complexes;
+* `DualityData.dualHomotopy`: the dual of a homotopy;
 * `DualityData.can_triangle`: the dual of `can` after `can` of the dual is the identity.
 -/
 
@@ -57,31 +58,36 @@ end Signs
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] (δ : DualityData C) (j : ℤ)
 
-/-- The dual `[E, O[j]]` of a cochain complex. -/
-noncomputable def dual (E : CochainComplex C ℤ) : CochainComplex C ℤ :=
-  CochainComplex.of (fun n ↦ δ.D.obj (op (E.X (-j - n))))
-    (fun n ↦ (n + 1).negOnePow • δ.D.map (E.d (-j - (n + 1)) (-j - n)).op)
-    fun n ↦ by
-      rw [Linear.units_smul_comp, Linear.comp_units_smul, ← δ.D.map_comp, ← op_comp,
-        E.d_comp_d, op_zero, δ.D.map_zero, smul_zero, smul_zero]
+/-- `η` is natural. -/
+theorem eta_naturality {X Y : C} (f : X ⟶ Y) :
+    f ≫ δ.η.hom.app Y = δ.η.hom.app X ≫ δ.D.map (δ.D.map f.op).op :=
+  δ.η.hom.naturality f
+
+/-- The dual `[E, O[j]]` of a cochain complex. Reducible for instances, so that `rw` and `simp` see
+its objects and differentials. -/
+@[implicit_reducible]
+def dual (E : CochainComplex C ℤ) : CochainComplex C ℤ where
+  X n := δ.D.obj (op (E.X (-j - n)))
+  d n m := m.negOnePow • δ.D.map (E.d (-j - m) (-j - n)).op
+  shape n m h := by
+    rw [E.shape _ _ (fun hr ↦ h (by simp at hr ⊢; omega))]; simp
+  d_comp_d' _ _ _ _ _ := by
+    rw [Linear.comp_units_smul, Linear.units_smul_comp, ← δ.D.map_comp, ← op_comp]; simp
 
 @[simp]
 theorem dual_X (E : CochainComplex C ℤ) (n : ℤ) : (δ.dual j E).X n = δ.D.obj (op (E.X (-j - n))) :=
   rfl
 
-theorem dual_d (E : CochainComplex C ℤ) (n : ℤ) :
-    (δ.dual j E).d n (n + 1) =
-      (n + 1).negOnePow • δ.D.map (E.d (-j - (n + 1)) (-j - n)).op :=
-  by
-  dsimp only [dual]
-  rw [CochainComplex.of_d]
+theorem dual_d (E : CochainComplex C ℤ) (n m : ℤ) :
+    (δ.dual j E).d n m = m.negOnePow • δ.D.map (E.d (-j - m) (-j - n)).op :=
+  rfl
 
 /-- The dual of a morphism of complexes. -/
-noncomputable def dualMap {E F : CochainComplex C ℤ} (f : E ⟶ F) : δ.dual j F ⟶ δ.dual j E where
+@[implicit_reducible]
+def dualMap {E F : CochainComplex C ℤ} (f : E ⟶ F) : δ.dual j F ⟶ δ.dual j E where
   f n := δ.D.map (f.f (-j - n)).op
-  comm' n m h := by
-    obtain rfl : n + 1 = m := h
-    erw [dual_d, dual_d, Linear.comp_units_smul, Linear.units_smul_comp, ← δ.D.map_comp,
+  comm' n m _ := by
+    rw [dual_d, dual_d, Linear.comp_units_smul, Linear.units_smul_comp, ← δ.D.map_comp,
       ← δ.D.map_comp, ← op_comp, ← op_comp, f.comm]
 
 @[simp]
@@ -90,7 +96,7 @@ theorem dualMap_f {E F : CochainComplex C ℤ} (f : E ⟶ F) (n : ℤ) :
   rfl
 
 /-- **The shifted duality of cochain complexes**, a contravariant functor. -/
-noncomputable def dualFunctor : (CochainComplex C ℤ)ᵒᵖ ⥤ CochainComplex C ℤ where
+def dualFunctor : (CochainComplex C ℤ)ᵒᵖ ⥤ CochainComplex C ℤ where
   obj E := δ.dual j E.unop
   map f := δ.dualMap j f.unop
   map_id E := by
@@ -100,13 +106,33 @@ noncomputable def dualFunctor : (CochainComplex C ℤ)ᵒᵖ ⥤ CochainComplex 
     ext n : 1
     exact δ.D.map_comp _ _
 
+/-- The shifted dual of a homotopy. -/
+def dualHomotopy {E F : CochainComplex C ℤ} {f g : E ⟶ F} (h : Homotopy f g) :
+    Homotopy (δ.dualMap j f) (δ.dualMap j g) where
+  hom n m := n.negOnePow • δ.D.map (h.hom (-j - m) (-j - n)).op
+  zero n m hnm := by
+    rw [h.zero _ _ (fun hr ↦ hnm (by simp at hr ⊢; omega)), op_zero, δ.D.map_zero, smul_zero]
+  comm n := by
+    have hc := h.comm (-j - n)
+    rw [dNext_eq _ (show (ComplexShape.up ℤ).Rel (-j - n) (-j - (n - 1)) by simp; omega),
+      prevD_eq _ (show (ComplexShape.up ℤ).Rel (-j - (n + 1)) (-j - n) by simp; omega)] at hc
+    rw [dNext_eq _ (show (ComplexShape.up ℤ).Rel n (n + 1) by simp),
+      prevD_eq _ (show (ComplexShape.up ℤ).Rel (n - 1) n by simp)]
+    simp only [dualMap_f, dual_d, hc, Linear.comp_units_smul, Linear.units_smul_comp, smul_smul,
+      Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp, op_add, δ.D.map_add]
+    abel
+
 /-- The index of the double dual is the index itself. -/
 theorem index_dual_dual (p : ℤ) : p = -j - (-j - p) := by omega
 
 /-- The degree `p` part of the identification of `E` with its double dual: `(-1)^{p(p+j)} η`. -/
-noncomputable def canX (E : CochainComplex C ℤ) (p : ℤ) :
+def canX (E : CochainComplex C ℤ) (p : ℤ) :
     E.X p ≅ (δ.dual j (δ.dual j E)).X p :=
   (E.XIsoOfEq (index_dual_dual j p)) ≪≫ δ.η.app (E.X (-j - (-j - p)))
+
+theorem canX_hom (E : CochainComplex C ℤ) (p : ℤ) : (δ.canX j E p).hom =
+    (E.XIsoOfEq (index_dual_dual j p)).hom ≫ δ.η.hom.app (E.X (-j - (-j - p))) :=
+  rfl
 
 /-- The sign of `can` in degree `p`. -/
 def canSign (p : ℤ) : ℤˣ := (p * (p + j)).negOnePow
@@ -120,38 +146,20 @@ theorem canSign_succ (p : ℤ) : canSign j (p + 1) = canSign j p * (j + 1).negOn
 theorem dual_dual_d (E : CochainComplex C ℤ) (p : ℤ) :
     (δ.dual j (δ.dual j E)).d p (p + 1) = (j + 1).negOnePow •
       δ.D.map (δ.D.map (E.d (-j - (-j - p)) (-j - (-j - (p + 1)))).op).op := by
-  rw [dual_d]
-  have h : (δ.dual j E).d (-j - (p + 1)) (-j - p) = (-j - p).negOnePow •
-      δ.D.map (E.d (-j - (-j - p)) (-j - (-j - (p + 1)))).op := by
-    have key : ∀ (m m' : ℤ) (h : m' = m + 1), (δ.dual j E).d m m' =
-        m'.negOnePow • δ.D.map (E.d (-j - m') (-j - m)).op := by
-      rintro m _ rfl
-      exact δ.dual_d j E m
-    exact key _ _ (by omega)
-  rw [h]
-  erw [map_sign_op, smul_smul, ← Int.negOnePow_add]
+  rw [dual_d, dual_d, map_sign_op, smul_smul, ← Int.negOnePow_add]
   congr 1
   rw [Int.negOnePow_eq_iff]
   exact ⟨-j, by ring⟩
 
 /-- **The identification of a complex with its double dual** `can : E ≅ [[E, O[j]], O[j]]`. -/
-noncomputable def can (E : CochainComplex C ℤ) : E ≅ δ.dual j (δ.dual j E) :=
+def can (E : CochainComplex C ℤ) : E ≅ δ.dual j (δ.dual j E) :=
   HomologicalComplex.Hom.isoOfComponents (fun p ↦ canSign j p • δ.canX j E p) fun p q hpq ↦ by
     obtain rfl : p + 1 = q := hpq
-    have hη : E.d (-j - (-j - p)) (-j - (-j - (p + 1))) ≫ δ.η.hom.app _ =
-        δ.η.hom.app _ ≫
-          δ.D.map (δ.D.map (E.d (-j - (-j - p)) (-j - (-j - (p + 1)))).op).op :=
-      δ.η.hom.naturality _
-    have hx : (E.XIsoOfEq (index_dual_dual j p)).hom ≫
-        E.d (-j - (-j - p)) (-j - (-j - (p + 1))) =
-        E.d p (p + 1) ≫ (E.XIsoOfEq (index_dual_dual j (p + 1))).hom := by
-      rw [HomologicalComplex.XIsoOfEq_hom_comp_d, HomologicalComplex.d_comp_XIsoOfEq_hom]
     change (canSign j p • (δ.canX j E p).hom) ≫ (δ.dual j (δ.dual j E)).d p (p + 1) =
       E.d p (p + 1) ≫ (canSign j (p + 1) • (δ.canX j E (p + 1)).hom)
-    erw [dual_dual_d, Linear.units_smul_comp, Linear.comp_units_smul, Linear.comp_units_smul, smul_smul, canSign_succ, canX, canX]
-    congr 1
-    change (_ ≫ δ.η.hom.app _) ≫ _ = _ ≫ _ ≫ δ.η.hom.app _
-    rw [Category.assoc, ← hη, reassoc_of% hx]
+    rw [dual_dual_d, Linear.units_smul_comp, Linear.comp_units_smul, Linear.comp_units_smul,
+      smul_smul, canSign_succ, canX_hom, canX_hom, Category.assoc, ← eta_naturality,
+      HomologicalComplex.XIsoOfEq_hom_comp_d_assoc, HomologicalComplex.d_comp_XIsoOfEq_hom_assoc]
 
 @[simp]
 theorem can_hom_f (E : CochainComplex C ℤ) (p : ℤ) :
@@ -162,44 +170,30 @@ theorem can_hom_f (E : CochainComplex C ℤ) (p : ℤ) :
 theorem can_naturality {E F : CochainComplex C ℤ} (f : E ⟶ F) :
     f ≫ (δ.can j F).hom = (δ.can j E).hom ≫ δ.dualMap j (δ.dualMap j f) := by
   ext p : 1
-  simp only [HomologicalComplex.comp_f, can_hom_f, dualMap_f]
-  erw [Linear.units_smul_comp, Linear.comp_units_smul]
-  congr 1
-  have hη : f.f (-j - (-j - p)) ≫ δ.η.hom.app _ =
-      δ.η.hom.app _ ≫ δ.D.map (δ.D.map (f.f (-j - (-j - p))).op).op :=
-    δ.η.hom.naturality _
-  have hx : f.f p ≫ (F.XIsoOfEq (index_dual_dual j p)).hom =
-      (E.XIsoOfEq (index_dual_dual j p)).hom ≫ f.f (-j - (-j - p)) := by
-    have key : ∀ (q : ℤ) (h : p = q), f.f p ≫ (F.XIsoOfEq h).hom =
-        (E.XIsoOfEq h).hom ≫ f.f q := by
-      rintro q rfl
-      simp
-    exact key _ _
-  change f.f p ≫ _ ≫ δ.η.hom.app _ = (_ ≫ δ.η.hom.app _) ≫ _
-  erw [Category.assoc, ← hη, reassoc_of% hx]
+  rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, can_hom_f, can_hom_f, dualMap_f,
+    dualMap_f, Linear.comp_units_smul, Linear.units_smul_comp, canX_hom, canX_hom, Category.assoc,
+    ← eta_naturality, HomologicalComplex.XIsoOfEq_hom_naturality_assoc]
+
+/-- The change of index in the dual is the dual of the change of index. -/
+theorem dual_XIsoOfEq (E : CochainComplex C ℤ) {n m : ℤ} (h : n = m) (h' : -j - n = -j - m) :
+    ((δ.dual j E).XIsoOfEq h).hom = δ.D.map (E.XIsoOfEq h').inv.op := by
+  subst h
+  simp [HomologicalComplex.XIsoOfEq]
 
 /-- **The triangle identity**: the dual of `can` after `can` of the dual is the identity. -/
 theorem can_triangle (E : CochainComplex C ℤ) :
     (δ.can j (δ.dual j E)).hom ≫ δ.dualMap j (δ.can j E).hom = 𝟙 (δ.dual j E) := by
   ext n : 1
-  simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f, can_hom_f, dualMap_f]
   have hs : canSign j (-j - n) = canSign j n := by
     unfold canSign
     congr 1
     ring
-  erw [map_sign_op, Linear.units_smul_comp, Linear.comp_units_smul, smul_smul, hs, Int.units_mul_self, one_smul]
-  have key : ∀ (m : ℤ) (h : n = m) (h' : -j - n = -j - m),
-      ((δ.dual j E).XIsoOfEq h).hom = δ.D.map (E.XIsoOfEq h').inv.op := by
-    rintro m rfl h'
-    simp [HomologicalComplex.XIsoOfEq]
-    rfl
-  have h' : -j - n = -j - (-j - (-j - n)) := index_dual_dual j (-j - n)
-  have hdual := key (-j - (-j - n)) (index_dual_dual j n) h'
-  change (((δ.dual j E).XIsoOfEq (index_dual_dual j n)).hom ≫ δ.η.hom.app _) ≫
-    δ.D.map ((E.XIsoOfEq h').hom ≫ δ.η.hom.app _).op = 𝟙 _
-  erw [hdual, op_comp, δ.D.map_comp, Category.assoc, reassoc_of% (δ.triangle _),
-    ← δ.D.map_comp, ← op_comp, Iso.hom_inv_id, op_id, δ.D.map_id]
-  rfl
+  rw [HomologicalComplex.comp_f, HomologicalComplex.id_f, can_hom_f, dualMap_f, can_hom_f,
+    map_sign_op, Linear.units_smul_comp, Linear.comp_units_smul, smul_smul, hs,
+    Int.units_mul_self, one_smul, canX_hom, canX_hom,
+    δ.dual_XIsoOfEq j E _ (index_dual_dual j (-j - n)), op_comp, δ.D.map_comp, Category.assoc]
+  dsimp only [dual_X]
+  rw [reassoc_of% (δ.triangle _), ← δ.D.map_comp, ← op_comp, Iso.hom_inv_id, op_id, δ.D.map_id]
 
 end DualityData
 
@@ -236,20 +230,13 @@ theorem compat_φX (X : C) :
   G.compat X
 
 /-- A morphism of categories with duality commutes with the shifted duals of complexes. -/
-noncomputable def dualIso (E : CochainComplex C ℤ) :
+def dualIso (E : CochainComplex C ℤ) :
     (G.F.mapHomologicalComplex _).obj (δ.dual j E) ≅
       δ'.dual j ((G.F.mapHomologicalComplex _).obj E) :=
-  HomologicalComplex.Hom.isoOfComponents (fun n ↦ G.φX (E.X (-j - n))) fun n m h ↦ by
-    obtain rfl : n + 1 = m := h
-    have hd : (δ'.dual j ((G.F.mapHomologicalComplex _).obj E)).d n (n + 1) =
-        (n + 1).negOnePow • δ'.D.map (G.F.map (E.d (-j - (n + 1)) (-j - n))).op :=
-      δ'.dual_d j _ n
-    have hd' : ((G.F.mapHomologicalComplex _).obj (δ.dual j E)).d n (n + 1) =
-        (n + 1).negOnePow • G.F.map (δ.D.map (E.d (-j - (n + 1)) (-j - n)).op) := by
-      rw [Functor.mapHomologicalComplex_obj_d, δ.dual_d]
-      exact Functor.map_units_smul _ _ _
-    erw [hd, hd', Linear.comp_units_smul, Linear.units_smul_comp, G.φX_naturality]
-    rfl
+  HomologicalComplex.Hom.isoOfComponents (fun n ↦ G.φX (E.X (-j - n))) fun n m _ ↦ by
+    rw [δ'.dual_d, Functor.mapHomologicalComplex_obj_d, Functor.mapHomologicalComplex_obj_d,
+      δ.dual_d, Functor.map_units_smul, Linear.comp_units_smul, Linear.units_smul_comp,
+      G.φX_naturality]
 
 @[simp]
 theorem dualIso_hom_f (E : CochainComplex C ℤ) (n : ℤ) :
@@ -265,32 +252,13 @@ theorem can_dualIso (E : CochainComplex C ℤ) :
   have hx : (((G.F.mapHomologicalComplex _).obj E).XIsoOfEq
       (DualityData.index_dual_dual j p)).hom =
       G.F.map (E.XIsoOfEq (DualityData.index_dual_dual j p)).hom := by
-    have key : ∀ (q : ℤ) (h : p = q), (((G.F.mapHomologicalComplex _).obj E).XIsoOfEq h).hom =
-        G.F.map (E.XIsoOfEq h).hom := by
-      rintro q rfl
-      simp [HomologicalComplex.XIsoOfEq]
-    exact key _ _
-  have hl : (δ'.can j ((G.F.mapHomologicalComplex _).obj E)).hom.f p =
-      DualityData.canSign j p • (G.F.map (E.XIsoOfEq (DualityData.index_dual_dual j p)).hom ≫
-        δ'.η.hom.app (G.F.obj (E.X (-j - (-j - p))))) := by
-    rw [← hx]
-    rfl
-  have hr : G.F.map ((δ.can j E).hom.f p) =
-      DualityData.canSign j p • (G.F.map (E.XIsoOfEq (DualityData.index_dual_dual j p)).hom ≫
-        G.F.map (δ.η.hom.app (E.X (-j - (-j - p))))) := by
-    rw [δ.can_hom_f, ← G.F.map_comp]
-    exact Functor.map_units_smul _ _ _
-  have main : DualityData.canSign j p • (G.F.map (E.XIsoOfEq
-        (DualityData.index_dual_dual j p)).hom ≫ δ'.η.hom.app (G.F.obj (E.X (-j - (-j - p))))) ≫
-          δ'.D.map (G.φX (E.X (-j - (-j - p)))).hom.op =
-      DualityData.canSign j p • (G.F.map (E.XIsoOfEq (DualityData.index_dual_dual j p)).hom ≫
-        G.F.map (δ.η.hom.app (E.X (-j - (-j - p))))) ≫
-          (G.φX (δ.D.obj (op (E.X (-j - (-j - p)))))).hom := by
-    rw [Category.assoc, Category.assoc, G.compat_φX]
-  erw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    hl, hr, DualityData.dualMap_f, G.dualIso_hom_f, G.dualIso_hom_f]
-  erw [Linear.units_smul_comp, Linear.units_smul_comp]
-  exact main
+    simp [HomologicalComplex.XIsoOfEq, eqToHom_map]
+  rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
+    δ'.can_hom_f, δ.can_hom_f, δ'.dualMap_f, G.dualIso_hom_f, G.dualIso_hom_f,
+    Functor.map_units_smul, Linear.units_smul_comp, Linear.units_smul_comp, δ'.canX_hom, hx,
+    δ.canX_hom, Functor.map_comp, Category.assoc, Category.assoc]
+  dsimp only [Functor.mapHomologicalComplex_obj_X, DualityData.dual_X]
+  rw [G.compat_φX]
 
 end DualityData.Hom
 

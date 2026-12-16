@@ -176,15 +176,12 @@ theorem baseChange_tw (φ : R →+* R') (E : CochainComplex (BasedFree R) ℤ) (
 noncomputable def coneBaseChange (φ : R →+* R') (s : R) (E : CochainComplex (BasedFree R) ℤ) :
     ((baseChange φ).mapHomologicalComplex _).obj (cone s E) ≅
       cone (φ s) (((baseChange φ).mapHomologicalComplex _).obj E) :=
-  HomologicalComplex.Hom.isoOfComponents (fun n ↦ Iso.refl _) fun n m h ↦ by
-    obtain rfl : n + 1 = m := h
+  HomologicalComplex.Hom.isoOfComponents (fun n ↦ Iso.refl _) fun n m _ ↦ by
     refine (Category.id_comp _).trans (Eq.trans ?_ (Category.comp_id _).symm)
-    refine (cone_d _ _ _).trans (Eq.trans ?_ (congrArg (baseChange φ).map (cone_d _ _ _)).symm)
-    refine Eq.trans ?_ (baseChange_blk φ _ _ _ _).symm
+    refine (cone_d _ _ _ _).trans (Eq.trans ?_ (baseChange_blk φ _ _ _ _).symm)
     congr 1
     · exact ((baseChange φ).map_neg).symm
-    · exact ((baseChange_smul φ s _).trans
-        (congrArg (φ s • ·) (CategoryTheory.Functor.map_id _ _))).symm
+    · exact ((baseChange_smul φ s _).trans (congrArg (φ s • ·) (baseChange_tw φ E _ _))).symm
     · exact ((baseChange φ).map_zero _ _).symm
 
 theorem comp_aux {C : Type u} [Category.{v} C] {X Y : C} (A A' : X ⟶ Y) (B : X ⟶ X) (T : Y ⟶ Y)

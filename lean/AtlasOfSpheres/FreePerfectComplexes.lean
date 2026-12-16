@@ -63,48 +63,6 @@ instance : (freeAcyclic R j).w.RespectsIso :=
 
 variable {R j}
 
-theorem dual_d' {C : Type u} [Category.{v} C] [Preadditive C] (δ : DualityData C) (j : ℤ)
-    (E : CochainComplex C ℤ) {n n' : ℤ} (h : n + 1 = n') :
-    (δ.dual j E).d n n' = n'.negOnePow • δ.D.map (E.d (-j - n') (-j - n)).op := by
-  subst h
-  exact δ.dual_d j E n
-
-/-- The dual of a homotopy of cochain complexes. -/
-noncomputable def dualHomotopy {C : Type u} [Category.{v} C] [Preadditive C] (δ : DualityData C)
-    (j : ℤ) {E F : CochainComplex C ℤ} {f g : E ⟶ F} (h : Homotopy f g) :
-    Homotopy (δ.dualMap j f) (δ.dualMap j g) where
-  hom n m := (n.negOnePow) • δ.D.map (h.hom (-j - m) (-j - n)).op
-  zero n m hnm := by
-    rw [h.zero _ _ (fun hr ↦ hnm (by change _ + 1 = _ at hr ⊢; omega)), op_zero,
-      δ.D.map_zero, smul_zero]
-    rfl
-  comm n := by
-    have hn : (ComplexShape.up ℤ).Rel (n - 1) n := by simp
-    have hn' : (ComplexShape.up ℤ).Rel n (n + 1) := rfl
-    have hm : (ComplexShape.up ℤ).Rel (-j - n) (-j - (n - 1)) := by
-      change _ + 1 = _; omega
-    have hm' : (ComplexShape.up ℤ).Rel (-j - (n + 1)) (-j - n) := by
-      change _ + 1 = _; omega
-    have hc := h.comm (-j - n)
-    rw [dNext_eq _ hm, prevD_eq _ hm'] at hc
-    have key (H : ∀ i k, (δ.dual j F).X i ⟶ (δ.dual j E).X k) : dNext n H + prevD n H =
-        (δ.dual j F).d n (n + 1) ≫ H (n + 1) n + H n (n - 1) ≫ (δ.dual j E).d (n - 1) n := by
-      rw [dNext_eq _ hn', prevD_eq _ hn]
-    have h₁ : (δ.dual j F).d n (n + 1) ≫ ((n + 1).negOnePow •
-        δ.D.map (h.hom (-j - n) (-j - (n + 1))).op) =
-        δ.D.map (h.hom (-j - n) (-j - (n + 1)) ≫ F.d (-j - (n + 1)) (-j - n)).op := by
-      erw [dual_d' δ j F rfl, Linear.comp_units_smul, Linear.units_smul_comp, smul_smul,
-        Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp]
-    have h₂ : (n.negOnePow • δ.D.map (h.hom (-j - (n - 1)) (-j - n)).op) ≫
-        (δ.dual j E).d (n - 1) n =
-        δ.D.map (E.d (-j - n) (-j - (n - 1)) ≫ h.hom (-j - (n - 1)) (-j - n)).op := by
-      erw [dual_d' δ j E (show n - 1 + 1 = n by omega), Linear.comp_units_smul,
-        Linear.units_smul_comp, smul_smul, Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp]
-    refine Eq.trans ?_ (congrArg₂ (· + ·) ((key _).trans (congrArg₂ (· + ·) h₁ h₂)) rfl).symm
-    change δ.D.map (f.f (-j - n)).op = _ + _ + δ.D.map (g.f (-j - n)).op
-    rw [hc, op_add, op_add, δ.D.map_add, δ.D.map_add]
-    exact congrArg₂ (· + ·) (add_comm _ _) rfl
-
 theorem freePerf_isDualClosed : (freePerf R j).IsDualClosed := fun _ hE ↦
   isBoundedComplex_dual _ j hE
 
@@ -122,7 +80,7 @@ theorem isContractible_dual {C : Type u} [Category.{v} C] [Preadditive C] (δ : 
   obtain ⟨h⟩ := hE
   have h₁ : δ.dualMap j (𝟙 E) = 𝟙 _ := (δ.dualFunctor j).map_id (op E)
   have h₂ : δ.dualMap j (0 : E ⟶ E) = 0 := (δ.dualFunctor j).map_zero (op E) (op E)
-  exact ⟨(Homotopy.ofEq h₁.symm).trans ((dualHomotopy δ j h).trans (Homotopy.ofEq h₂))⟩
+  exact ⟨(Homotopy.ofEq h₁.symm).trans ((δ.dualHomotopy j h).trans (Homotopy.ofEq h₂))⟩
 
 theorem freeAcyclic_isDualClosed : (freeAcyclic R j).IsDualClosed := fun _ hE ↦
   ⟨isBoundedComplex_dual _ j hE.1, isContractible_dual _ j hE.2⟩

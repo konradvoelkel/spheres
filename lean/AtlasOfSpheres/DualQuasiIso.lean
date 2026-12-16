@@ -15,7 +15,6 @@ TauCeti, no `sorry`, no axioms beyond the standard three.
 complexes of vector bundles, on every scheme (the axiom of Schlichting, arXiv:1209.0848v3,
 Definition 1.37, for `sPerf X j`).
 
-* `DualityData.dualHomotopy`: the shifted dual of a homotopy of cochain complexes.
 * `homotopyEquivalences_of_fullyFaithful`: homotopy equivalences are reflected by fully faithful
   additive functors.
 * Over `Spec R` the global sections of a quasi-isomorphism of bounded complexes of vector bundles are
@@ -29,57 +28,6 @@ open AlgebraicGeometry TauCeti TauCeti.AlgebraicGeometry
 namespace AtlasOfSpheres
 
 universe v u v' u'
-
-/-! ## The dual of a homotopy -/
-
-namespace DualityData
-
-variable {C : Type u} [Category.{v} C] [Preadditive C] (δ : DualityData C) (j : ℤ)
-
-theorem dual_d' (E : CochainComplex C ℤ) {n m : ℤ} (h : n + 1 = m) :
-    (δ.dual j E).d n m = m.negOnePow • δ.D.map (E.d (-j - m) (-j - n)).op := by
-  subst h
-  exact δ.dual_d j E n
-
-/-- The shifted dual of a homotopy. -/
-noncomputable def dualHomotopy {E F : CochainComplex C ℤ} {f g : E ⟶ F} (h : Homotopy f g) :
-    Homotopy (δ.dualMap j f) (δ.dualMap j g) where
-  hom n m := n.negOnePow • δ.D.map (h.hom (-j - m) (-j - n)).op
-  zero n m hnm := by
-    have : h.hom (-j - m) (-j - n) = 0 := h.zero _ _ fun h' ↦ hnm (by
-      simp only [ComplexShape.up_Rel] at h' ⊢
-      omega)
-    rw [this, op_zero, δ.D.map_zero, smul_zero]
-    rfl
-  comm n := by
-    have r₁ : (ComplexShape.up ℤ).Rel n (n + 1) := rfl
-    have r₂ : (ComplexShape.up ℤ).Rel (n - 1) n := by simp
-    have r₁' : (ComplexShape.up ℤ).Rel (-j - (n + 1)) (-j - n) := by
-      simp only [ComplexShape.up_Rel]; omega
-    have r₂' : (ComplexShape.up ℤ).Rel (-j - n) (-j - (n - 1)) := by
-      simp only [ComplexShape.up_Rel]; omega
-    have hc := h.comm (-j - n)
-    rw [dNext_eq _ r₂', prevD_eq _ r₁'] at hc
-    have e₁ : (δ.dual j F).d n (n + 1) ≫
-        ((n + 1).negOnePow • δ.D.map (h.hom (-j - n) (-j - (n + 1))).op) =
-          δ.D.map (h.hom (-j - n) (-j - (n + 1)) ≫ F.d (-j - (n + 1)) (-j - n)).op := by
-      refine (congrArg (· ≫ _) (δ.dual_d' j F rfl)).trans ?_
-      refine (Linear.units_smul_comp _ _ _).trans ((congrArg _ (Linear.comp_units_smul _ _ _)).trans ?_)
-      rw [smul_smul, Int.units_mul_self, one_smul, op_comp, δ.D.map_comp]
-      rfl
-    have e₂ : (n.negOnePow • δ.D.map (h.hom (-j - (n - 1)) (-j - n)).op) ≫
-        (δ.dual j E).d (n - 1) n =
-          δ.D.map (E.d (-j - n) (-j - (n - 1)) ≫ h.hom (-j - (n - 1)) (-j - n)).op := by
-      refine (congrArg (_ ≫ ·) (δ.dual_d' j E (by omega))).trans ?_
-      refine (Linear.units_smul_comp _ _ _).trans ((congrArg _ (Linear.comp_units_smul _ _ _)).trans ?_)
-      rw [smul_smul, Int.units_mul_self, one_smul, op_comp, δ.D.map_comp]
-      rfl
-    refine Eq.trans ?_ (congrArg (· + _) (congrArg₂ (· + ·)
-      ((dNext_eq _ r₁).trans e₁) ((prevD_eq _ r₂).trans e₂))).symm
-    change δ.D.map (f.f (-j - n)).op = _ + _ + δ.D.map (g.f (-j - n)).op
-    rw [hc, op_add, op_add, δ.D.map_add, δ.D.map_add, add_comm (δ.D.map (E.d _ _ ≫ _).op)]
-
-end DualityData
 
 /-! ## Homotopy equivalences and fully faithful functors -/
 
