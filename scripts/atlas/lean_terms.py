@@ -422,7 +422,7 @@ def degree_floor(a: Ix, b: Ix, facts: list[str]) -> int | None:
     if len(names) > 5:
         return None
     try:
-        f = eval(  # noqa: S307 -- arithmetic and comparisons over the names only (checked above)
+        f = eval(  # arithmetic and comparisons over the names only (checked above)
             f"lambda {', '.join(names) or '_'}: ({deg}) if ({' and '.join(src) or 'True'}) else None",
             {"__builtins__": {}},
         )

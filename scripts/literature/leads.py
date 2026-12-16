@@ -23,7 +23,7 @@ from .names import fold, norm_arxiv, split_name, title_key
 LEAD_BLOCKING = ("used", "queued", "taken", "rejected", "deferred")
 ARXIV_KEY = re.compile(
     r"(?:^|[\s{,])arxiv:\s*['\"]?([A-Za-z.\-]+/\d{7}|\d{4}\.\d{4,5})",
-    re.MULTILINE,
+    re.M,
 )
 
 
@@ -182,7 +182,7 @@ def leads_yaml() -> Any:
 @contextlib.contextmanager
 def leads_locked(path: Path) -> Iterator[None]:
     """The lock that research/literature/queue/claim.py takes for leads.yaml."""
-    with open(path.with_suffix(".lock"), "w") as lk:
+    with path.with_suffix(".lock").open("w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         yield
 

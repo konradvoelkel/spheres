@@ -44,7 +44,7 @@ def _cache_key() -> str:
 def _shared(name: str, make: Callable[[], Any]) -> Any:
     TEST_CACHE.mkdir(parents=True, exist_ok=True)
     f = TEST_CACHE / f"{name}-{_cache_key()}.pickle"
-    with open(TEST_CACHE / f"{name}.lock", "w") as lock:
+    with (TEST_CACHE / f"{name}.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if f.exists():
             return pickle.loads(f.read_bytes())
@@ -53,7 +53,7 @@ def _shared(name: str, make: Callable[[], Any]) -> Any:
             old.unlink(missing_ok=True)
         tmp = f.with_suffix(f".{os.getpid()}.tmp")
         tmp.write_bytes(pickle.dumps(obj, protocol=pickle.HIGHEST_PROTOCOL))
-        os.replace(tmp, f)
+        tmp.replace(f)
         return obj
 
 

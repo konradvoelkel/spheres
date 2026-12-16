@@ -17,7 +17,6 @@ writes ``web/contribute/reading-list.json``; the build copies it to ``/contribut
 
 from __future__ import annotations
 
-import datetime as dt
 import json
 import re
 import sys
@@ -26,7 +25,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from literature.campaign import LIT, Campaign  # noqa: E402
+from literature.campaign import LIT, Campaign, today  # noqa: E402
 from literature.leads import held_back  # noqa: E402
 
 OUT = ROOT / "web" / "contribute" / "reading-list.json"
@@ -140,7 +139,7 @@ def main() -> int:
     data = build(
         c,
         (ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"),
-        dt.date.today().isoformat(),
+        today(),
     )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(

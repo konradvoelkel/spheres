@@ -19,8 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas.loader import yaml_rt  # noqa: E402
-from ruamel.yaml.comments import CommentedMap  # noqa: E402
+from atlas.loader import yaml_rt
+from ruamel.yaml.comments import CommentedMap
 
 TOP = [
     "schema_version",

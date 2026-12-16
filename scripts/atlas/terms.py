@@ -397,8 +397,7 @@ def _render(t: Term, voc: Vocabulary, latex: bool, ctx: int = 0) -> str:
     if isinstance(t, Sym):
         sym = voc.symbols[t.id]
         pat = sym.latex if latex else sym.plain
-        out = _SLOT.sub(lambda m: _ix(t.idx[int(m.group(1))]), pat)
-        return out
+        return _SLOT.sub(lambda m: _ix(t.idx[int(m.group(1))]), pat)
     if isinstance(t, Sum):
         sep = r"\oplus" if latex else " + "
         s = sep.join(_render(p, voc, latex, 0) for p in t.parts)
@@ -667,8 +666,8 @@ def _complete(a: NF, voc: Vocabulary) -> NF:
     for o in a.other:
         t = parse(o, voc)
         other.append(o if isinstance(t, Compl) else render_plain(Compl(t), voc))
-    for p in a.padic:  # Z_p (x) Z_l: not finitely generated, kept opaque
-        other.append(render_plain(Compl(PAdic(p)), voc))
+    # Z_p (x) Z_l: not finitely generated, kept opaque
+    other += [render_plain(Compl(PAdic(p)), voc) for p in a.padic]
     other += [render_plain(Compl(Rat()), voc)] * a.qrank  # Q (x) Z_l = Q_l
     return NF(
         other=tuple(sorted(other)),
@@ -680,9 +679,12 @@ def _complete(a: NF, voc: Vocabulary) -> NF:
 
 def _normalize_sym(t: Sym, voc: Vocabulary) -> Term:
     for cond, to in voc.normalize_rules.get(t.id, ()):
-        if t.idx and isinstance(t.idx[0], int):
-            if compile_expr(cond, {"n"})({"n": t.idx[0]}):
-                return Int() if to == "Z" else Sym(to)
+        if (
+            t.idx
+            and isinstance(t.idx[0], int)
+            and compile_expr(cond, {"n"})({"n": t.idx[0]})
+        ):
+            return Int() if to == "Z" else Sym(to)
     return t
 
 

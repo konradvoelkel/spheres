@@ -85,7 +85,7 @@ def cmd_backup(c: Campaign, args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
-    stamp = dt.datetime.now().strftime("%Y-%m-%d-%H%M%S")
+    stamp = dt.datetime.now().astimezone().strftime("%Y-%m-%d-%H%M%S")
     leads = leads_path(c)
     with (
         leads_locked(leads)

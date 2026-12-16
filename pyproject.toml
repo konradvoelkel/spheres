@@ -22,8 +22,18 @@ line-length = 80
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
-ignore = ["E501"]       # the formatter wraps; long strings stay readable
+select = [
+    "E", "F", "I", "UP", "B",
+    "C4", "FURB", "PERF", "PIE", "RET", "RSE", "SIM",  # the shorter way to write it
+    "DTZ", "G", "ISC", "LOG", "PTH", "RUF",            # what goes wrong silently
+    "C901", "PLR0915",                                 # functions that want to be split
+]
+ignore = [
+    "E501",                        # the formatter wraps; long strings stay readable
+    "RUF001", "RUF002", "RUF003",  # the mathematics is written in Unicode
+    "FURB167",                     # re.M and re.S are as clear as their long names
+]
+mccabe.max-complexity = 16  # a flat match over the constructors of a term; all else stays below
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["B011"]    # assert False is fine in tests

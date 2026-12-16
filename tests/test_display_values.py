@@ -90,8 +90,10 @@ def test_weight_zero_over_c_shows_the_classical_stem(
         (32, r"(\mathbb{Z}/2)^{4}"),
         (
             23,
-            r"\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/3"
-            r"\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13",
+            (
+                r"\mathbb{Z}/16\oplus\mathbb{Z}/8\oplus\mathbb{Z}/2\oplus\mathbb{Z}/9\oplus\mathbb{Z}/3"
+                r"\oplus\mathbb{Z}/5\oplus\mathbb{Z}/7\oplus\mathbb{Z}/13"
+            ),
         ),
     ],
 )

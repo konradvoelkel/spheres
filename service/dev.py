@@ -45,10 +45,11 @@ def make_handler(
         def do_POST(self) -> None:
             path = urllib.parse.urlsplit(self.path).path
             if path.startswith("/api/"):
-                return self.api("POST")
-            if path.startswith("/mod"):
-                return mod.post(self, path)
-            self.send_error(405)
+                self.api("POST")
+            elif path.startswith("/mod"):
+                mod.post(self, path)
+            else:
+                self.send_error(405)
 
         def api(self, method: str) -> None:
             from service.web import make_handler as web_handler
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--port", type=int, default=8796)
     ap.add_argument("--dist", type=Path, default=Path("dist"))
     ap.add_argument("--state", type=Path, default=Path("build/dev-state"))
-    ap.add_argument("--repo", type=Path, default=Path("."))
+    ap.add_argument("--repo", type=Path, default=Path())
     ap.add_argument(
         "--real-claude", type=Path, default=None, metavar="KEY_FILE"
     )

@@ -17,12 +17,12 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas.checks import check_all  # noqa: E402
-from atlas.findings import Finding  # noqa: E402
-from atlas.loader import format_path, line_of, load_rt, to_plain  # noqa: E402
-from jsonschema import Draft202012Validator  # noqa: E402
-from jsonschema.exceptions import best_match  # noqa: E402
-from ruamel.yaml.error import MarkedYAMLError  # noqa: E402
+from atlas.checks import check_all
+from atlas.findings import Finding
+from atlas.loader import format_path, line_of, load_rt, to_plain
+from jsonschema import Draft202012Validator
+from jsonschema.exceptions import best_match
+from ruamel.yaml.error import MarkedYAMLError
 
 
 def schema_findings(plain: object, schema: dict[str, Any]) -> list[Finding]:

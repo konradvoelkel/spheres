@@ -411,19 +411,18 @@ def split_draft(text: str) -> tuple[str, list[ReadRow], str]:
             data = YAML(typ="safe", pure=True).load(lm.group(1)) or []
         except YAMLError:
             data = []
-        for r in data if isinstance(data, list) else []:
-            if isinstance(r, dict) and all(
-                r.get(k) for k in ("item", "ref", "locator")
-            ):
-                rows.append(
-                    ReadRow(
-                        str(r["item"]),
-                        str(r["ref"]),
-                        str(r["locator"]),
-                        str(r.get("version") or ""),
-                        str(r.get("paraphrase") or ""),
-                    )
-                )
+        rows = [
+            ReadRow(
+                str(r["item"]),
+                str(r["ref"]),
+                str(r["locator"]),
+                str(r.get("version") or ""),
+                str(r.get("paraphrase") or ""),
+            )
+            for r in (data if isinstance(data, list) else [])
+            if isinstance(r, dict)
+            and all(r.get(k) for k in ("item", "ref", "locator"))
+        ]
     notes = text
     for blk in (m, lm):
         if blk:

@@ -193,8 +193,10 @@ def _image_in(
             if o["property"] in ("iso", "surjective", "split_surjective"):
                 yield (
                     "E085",
-                    f"the image lies in {n}·B, but {o['by']!r} says the map is onto "
-                    f"B = {T.nf_plain(b)}",
+                    (
+                        f"the image lies in {n}·B, but {o['by']!r} says the map is onto "
+                        f"B = {T.nf_plain(b)}"
+                    ),
                 )
 
 

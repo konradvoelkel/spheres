@@ -313,8 +313,10 @@ class Mod:
         )
         parts = [
             f'<h1>Submission #{sid}</h1><dl class="fields">{dl}</dl>',
-            '<p class="muted">Name and e-mail are private. The public list shows the reference and cell now, '
-            "the rest after the decision; a name, if given, is shown as credit once accepted.</p>",
+            (
+                '<p class="muted">Name and e-mail are private. The public list shows the reference and cell now, '
+                "the rest after the decision; a name, if given, is shown as credit once accepted.</p>"
+            ),
         ]
         # Claude
         parts.append("<h2>Claude draft</h2>")
@@ -403,7 +405,7 @@ class Mod:
             parts.append(
                 self.form(f"/mod/s/{sid}/retry", "", "Retry publishing")
             )
-        self.out(h, f"Submission #{sid}", "".join(parts), head=head)
+        return self.out(h, f"Submission #{sid}", "".join(parts), head=head)
 
     def validate(self, text: str) -> tuple[bool, str, contrib.Result | None]:
         before = self.atlas_text()
@@ -587,10 +589,12 @@ class Mod:
                 done if v["resolved_at"] else open_.setdefault(v["key"], [])
             ).append(v)
         parts = [
-            "<h1>Doubts</h1><p>Open doubts by statement. A doubt is counted and listed in public only once you "
-            "show it; until then nobody but you sees it. Discard spam. A reason is free text from anyone: it stays "
-            "private until you publish it, also on a shown doubt. Resolve a statement's doubts once they are cleared "
-            "(the item fixed, or the source re-read); the resolution is public on the doubts page.</p>"
+            (
+                "<h1>Doubts</h1><p>Open doubts by statement. A doubt is counted and listed in public only once you "
+                "show it; until then nobody but you sees it. Discard spam. A reason is free text from anyone: it stays "
+                "private until you publish it, also on a shown doubt. Resolve a statement's doubts once they are cleared "
+                "(the item fixed, or the source re-read); the resolution is public on the doubts page.</p>"
+            )
         ]
 
         def idform(vid: int, action: str, label: str, extra: str = "") -> str:

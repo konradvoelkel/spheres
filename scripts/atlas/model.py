@@ -1031,21 +1031,20 @@ class Atlas:
                         or e["source"] != s
                     ):
                         continue
-                    for im in e.get("implications", []) or []:
-                        if im.get("via") == mid:
-                            props.append(
-                                {
-                                    "property": im["property"],
-                                    "qualifier": im.get("qualifier"),
-                                    "localization": im.get("localization"),
-                                    "by": e["id"],
-                                    "kind": "entry",
-                                    "status": e["status"],
-                                    "base": im.get("at_base")
-                                    or e["base"]["id"],
-                                    "verification": e["verification"]["level"],
-                                }
-                            )
+                    props += [
+                        {
+                            "property": im["property"],
+                            "qualifier": im.get("qualifier"),
+                            "localization": im.get("localization"),
+                            "by": e["id"],
+                            "kind": "entry",
+                            "status": e["status"],
+                            "base": im.get("at_base") or e["base"]["id"],
+                            "verification": e["verification"]["level"],
+                        }
+                        for im in e.get("implications", []) or []
+                        if im.get("via") == mid
+                    ]
                 out.append(
                     {
                         "map": mid,
@@ -1654,7 +1653,7 @@ class Atlas:
             n=c.n if same else None,
             group_kind=c.group_kind,
             bases=bases,
-            specificity={b: 0 for b in bases},
+            specificity=dict.fromkeys(bases, 0),
             techniques=list(c.techniques),
             # a value a base rule carried keeps the hypotheses of the rule's target base (SPEC §13.29)
             hypotheses=list(c.hypotheses) if c.origin == "transport" else [],

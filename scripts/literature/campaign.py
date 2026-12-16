@@ -15,7 +15,7 @@ LIT = Path(os.environ.get("LIT_DIR") or ROOT / "research" / "literature")
 
 
 def today() -> str:
-    return dt.date.today().isoformat()
+    return dt.datetime.now().astimezone().date().isoformat()
 
 
 def now() -> str:
@@ -105,7 +105,7 @@ class Campaign:
             )
             cands.append(str(Path.home() / ".cache" / "spheres-literature"))
             for c in cands:
-                p = Path(os.path.expanduser(c))
+                p = Path(c).expanduser()
                 try:
                     p.mkdir(parents=True, exist_ok=True)
                     (p / ".probe").write_text("x")

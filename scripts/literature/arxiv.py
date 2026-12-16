@@ -30,7 +30,7 @@ MAX_PDF = 60 * 2**20
 
 def _throttle(cache: Path, gap: float = 3.1) -> None:
     stamp = cache / ".last-request"
-    with open(cache / ".throttle.lock", "w") as lk:
+    with (cache / ".throttle.lock").open("w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         try:
             last = float(stamp.read_text())

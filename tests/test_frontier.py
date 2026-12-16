@@ -63,7 +63,7 @@ def test_the_edge_of_the_known_ranks_first_and_isomorphisms_are_derivable() -> (
     None
 ):
     rows = F.frontier(bundle())
-    assert [r["cell"] for r in rows][0] == "a integral n=1 i=1"
+    assert rows[0]["cell"] == "a integral n=1 i=1"
     assert rows[0]["why"].startswith("4 known neighbours")
     by = {r["cell"]: r for r in rows}
     assert by["a integral n=0 i=8"]["kind"] == "derivable"

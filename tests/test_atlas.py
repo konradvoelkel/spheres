@@ -74,7 +74,7 @@ def test_cli_exit_codes(tmp_path: Path) -> None:
     v = [sys.executable, str(ROOT / "scripts/validate_atlas.py")]
     assert (
         subprocess.run(
-            v + [str(tmp_path / "missing.yaml"), str(SCHEMA)],
+            [*v, str(tmp_path / "missing.yaml"), str(SCHEMA)],
             capture_output=True,
         ).returncode
         == 2
@@ -82,7 +82,7 @@ def test_cli_exit_codes(tmp_path: Path) -> None:
     bad = tmp_path / "bad.yaml"
     bad.write_text("schema_version: 9\n")
     r = subprocess.run(
-        v + [str(bad), str(SCHEMA), "--format", "github"],
+        [*v, str(bad), str(SCHEMA), "--format", "github"],
         capture_output=True,
         text=True,
     )

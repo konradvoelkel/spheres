@@ -164,7 +164,7 @@ def anchor_quote(text: str, quote: str) -> int | None:
 def norm_arxiv(a: Any) -> str:
     """'arXiv:1407.8418v3' -> '1407.8418'; '' for no id."""
     s = str(a or "").strip()
-    s = re.sub(r"^arxiv:\s*", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"^arxiv:\s*", "", s, flags=re.I)
     return re.sub(r"v\d+$", "", s)
 
 

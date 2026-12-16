@@ -24,10 +24,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import domain, lean_report  # noqa: E402
-from atlas import lean as L  # noqa: E402
-from atlas.loader import load_rt, to_plain  # noqa: E402
-from atlas.model import Atlas  # noqa: E402
+from atlas import domain, lean_report
+from atlas import lean as L
+from atlas.loader import load_rt, to_plain
+from atlas.model import Atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILE = "lean/AtlasOfSpheres.lean"

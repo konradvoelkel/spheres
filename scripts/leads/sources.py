@@ -400,27 +400,24 @@ def parse_tauceti_compare(
                 related=Related(items=items),
             )
         )
-    for used in sorted(profile.tauceti_used):
-        if short_name(used) in {short_name(r) for r in removed}:
-            out.append(
-                Candidate(
-                    key=f"tauceti-removed:{used}",
-                    source="tauceti",
-                    id=used,
-                    url=url,
-                    title=f"TauCeti {tag} removes or renames {used} (used by the atlas's Lean files)",
-                    date=date,
-                    signals=(
-                        Signal(
-                            "lean",
-                            "tauceti",
-                            (f"removes {used}",),
-                            (),
-                            LEAN_WEIGHT,
-                        ),
-                    ),
-                )
-            )
+    gone = {short_name(r) for r in removed}
+    out += [
+        Candidate(
+            key=f"tauceti-removed:{used}",
+            source="tauceti",
+            id=used,
+            url=url,
+            title=f"TauCeti {tag} removes or renames {used} (used by the atlas's Lean files)",
+            date=date,
+            signals=(
+                Signal(
+                    "lean", "tauceti", (f"removes {used}",), (), LEAN_WEIGHT
+                ),
+            ),
+        )
+        for used in sorted(profile.tauceti_used)
+        if short_name(used) in gone
+    ]
     for name in sorted(added):
         hits = lean_keyword_hits(name, profile)
         if hits and not any(c.id.endswith(name) for c in out):

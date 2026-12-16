@@ -27,16 +27,16 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import export_cells  # noqa: E402
-import export_pages  # noqa: E402
-from atlas import domain, lean_report  # noqa: E402
-from atlas import lean as leanmod  # noqa: E402
-from atlas import terms as T  # noqa: E402
-from atlas.coefficients import fg_form  # noqa: E402
-from atlas.compare import cell_resolver  # noqa: E402
-from atlas.expr import ExprError  # noqa: E402
-from atlas.kinds import KINDS, Idx, Kind, cell_key, transform  # noqa: E402
-from atlas.model import (  # noqa: E402
+import export_cells
+import export_pages
+from atlas import domain, lean_report
+from atlas import lean as leanmod
+from atlas import terms as T
+from atlas.coefficients import fg_form
+from atlas.compare import cell_resolver
+from atlas.expr import ExprError
+from atlas.kinds import KINDS, Idx, Kind, cell_key, transform
+from atlas.model import (
     STATUS_ORDER,
     VERIF_ORDER,
     Atlas,
@@ -47,7 +47,7 @@ from atlas.model import (  # noqa: E402
     ranked,
     weaker,
 )
-from validate_atlas import validate  # noqa: E402
+from validate_atlas import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 

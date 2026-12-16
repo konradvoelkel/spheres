@@ -278,7 +278,7 @@ def test_submit(api: tuple[str, Store, web.App]) -> None:
 
 
 def test_submit_rate_limit(api: tuple[str, Store, web.App]) -> None:
-    base, store, _ = api
+    base, _store, _ = api
     codes = [req(base + "/api/submit", FORM)[0] for _ in range(11)]
     assert codes[:10] == [200] * 10 and codes[10] == 429
 
@@ -647,7 +647,7 @@ def test_publisher_sync_fetches_new_tags(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:
     """The build names its release by `git describe`: a tag pushed after the clone must arrive."""
-    origin, clone = repos
+    _origin, clone = repos
     seed = tmp_path / "seed"
     git(
         seed,
@@ -721,7 +721,7 @@ def test_an_unexpected_error_fails_the_item_not_the_publisher(
 def test_rebuild_request_is_served_once(
     store: Store, repos: tuple[Path, Path], tmp_path: Path
 ) -> None:
-    origin, clone = repos
+    _origin, clone = repos
     inc = tmp_path / "incoming"
     inc.mkdir()
     calls = tmp_path / "calls"
@@ -864,7 +864,7 @@ def test_accept_refuses_raised_verification_without_statement(
     assert VERIFIED != CONTRIB
     sid = store.add_submission({"reference": "R", "description": "D"})
     acc = f"/mod/s/{sid}/accept"
-    st, page = req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc)})
+    _st, page = req(base + acc, {"yaml": VERIFIED, "csrf2": m.csrf(acc)})
     assert (
         "Not accepted" in page
         and "test_pi_4_0_of_s_3_2 (citation_checked)" in page
@@ -927,7 +927,6 @@ def test_unverified_contribution_needs_no_statement(
 
 def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
     import http.client
-    import os
     import socket
     import stat
 
@@ -946,7 +945,7 @@ def test_mod_on_a_socket_file(tmp_path: Path, store: Store) -> None:
         modmod.make_handler(modmod.Mod(store, ROOT, b"k" * 32, FakeClient)),
     )
     threading.Thread(target=srv.serve_forever, daemon=True).start()
-    assert stat.S_IMODE(os.stat(path).st_mode) == 0o660
+    assert stat.S_IMODE(path.stat().st_mode) == 0o660
 
     class Conn(http.client.HTTPConnection):
         def connect(self) -> None:

@@ -107,7 +107,7 @@ def check_findings(
     fpath = c.dir / "findings" / f"{p['id']}.yaml"
     try:
         f = Campaign._yaml(fpath)
-    except Exception as ex:  # noqa: BLE001 - a YAML error is the agent's to fix
+    except Exception as ex:  # a YAML error is the agent's to fix
         return [f"{fpath.name}: not valid YAML: {ex}"], [], None
     if not isinstance(f, dict):
         return [f"{fpath.name}: missing or not a mapping"], [], None

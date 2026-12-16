@@ -47,13 +47,13 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from literature import arxiv  # noqa: E402
-from literature.backup import BACKUP_KEEP, BACKUP_MIN_FREE, cmd_backup  # noqa: E402
-from literature.campaign import LIT, ROOT, Campaign, now, today  # noqa: E402
-from literature.findings import cmd_check, load_atlas  # noqa: E402
-from literature.leads import cmd_sync_leads, held_back  # noqa: E402
-from literature.names import author_slug  # noqa: E402
-from literature.texts import fetch, fetch_local, fetched_text, text_path  # noqa: E402
+from literature import arxiv
+from literature.backup import BACKUP_KEEP, BACKUP_MIN_FREE, cmd_backup
+from literature.campaign import LIT, ROOT, Campaign, now, today
+from literature.findings import cmd_check, load_atlas
+from literature.leads import cmd_sync_leads, held_back
+from literature.names import author_slug
+from literature.texts import fetch, fetch_local, fetched_text, text_path
 
 STATES = (
     "new",
@@ -522,15 +522,19 @@ def _jobs(c: Campaign) -> Iterator[tuple[int, str, str]]:
             yield (
                 10_000,
                 "fix",
-                f"`lit.py check {p['id']}` failed last time. Fix "
-                f"research/literature/findings/{p['id']}.yaml (errors: lit.py check {p['id']}), then check again.",
+                (
+                    f"`lit.py check {p['id']}` failed last time. Fix "
+                    f"research/literature/findings/{p['id']}.yaml (errors: lit.py check {p['id']}), then check again."
+                ),
             )
         elif at < stale:
             yield (
                 9_000,
                 "resume",
-                f"{p['id']} was claimed at {at:%Y-%m-%d %H:%M} and never checked. "
-                f"Run `lit.py start {p['id']}` (keeps the findings file) and finish it.",
+                (
+                    f"{p['id']} was claimed at {at:%Y-%m-%d %H:%M} and never checked. "
+                    f"Run `lit.py start {p['id']}` (keeps the findings file) and finish it."
+                ),
             )
     recheck = _hours_ago(RECHECK_HOURS)
     for p in papers:
@@ -542,8 +546,10 @@ def _jobs(c: Campaign) -> Iterator[tuple[int, str, str]]:
             yield (
                 c.priority(p),
                 "recheck",
-                f"{p['id']} was unavailable ({p['unavailable_reason']}, "
-                f"{at:%Y-%m-%d %H:%M}). Run `lit.py start {p['id']}` again.",
+                (
+                    f"{p['id']} was unavailable ({p['unavailable_reason']}, "
+                    f"{at:%Y-%m-%d %H:%M}). Run `lit.py start {p['id']}` again."
+                ),
             )
     for a in c.authors.values():
         if not a["crawled"]:
@@ -557,8 +563,10 @@ def _jobs(c: Campaign) -> Iterator[tuple[int, str, str]]:
         yield (
             max(c.priority(p) for p in new),
             "triage",
-            f"Run `lit.py triage-batch {c.cfg('triage_batch', 20)}` and decide each paper "
-            f'with `lit.py triage ID REL "reason"` (README: Triage). {len(new)} papers wait.',
+            (
+                f"Run `lit.py triage-batch {c.cfg('triage_batch', 20)}` and decide each paper "
+                f'with `lit.py triage ID REL "reason"` (README: Triage). {len(new)} papers wait.'
+            ),
         )
     readable = [
         p for p in papers if p["state"] == "triaged" and not held_back(c, p)
@@ -568,8 +576,10 @@ def _jobs(c: Campaign) -> Iterator[tuple[int, str, str]]:
         yield (
             c.priority(p),
             "read",
-            f"Run `lit.py start {p['id']}` and read it (README: Reading a paper): "
-            f"{p['title']} ({p.get('year')}), relevance {p.get('relevance')}.",
+            (
+                f"Run `lit.py start {p['id']}` and read it (README: Reading a paper): "
+                f"{p['title']} ({p.get('year')}), relevance {p.get('relevance')}."
+            ),
         )
 
 
@@ -669,7 +679,7 @@ def cmd_status(c: Campaign, args: argparse.Namespace) -> int:
 @contextlib.contextmanager
 def locked(lit: Path) -> Iterator[None]:
     lit.mkdir(parents=True, exist_ok=True)
-    with open(lit / ".lock", "w") as lk:
+    with (lit / ".lock").open("w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         yield
 

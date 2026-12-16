@@ -317,4 +317,4 @@ def transform(
 
 
 def cell_key(t: Idx, s: Idx) -> tuple[Any, ...]:
-    return tuple(sorted(t.items())) + ("|",) + tuple(sorted(s.items()))
+    return (*sorted(t.items()), "|", *sorted(s.items()))
