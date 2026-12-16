@@ -21,11 +21,11 @@ theorem fixed_points_negative (s w : ℤ) (h : s < 0) :
   sorry
 -- ATLAS-STUB-END: fixed_points_negative
 
--- ATLAS-STUB-BEGIN: fixed_points_split  sha256:ccc695dc97a9baad
+-- ATLAS-STUB-BEGIN: fixed_points_split  sha256:d39ac14ed124e065
 /-- Atlas map rule `fixed_points_split`: Geometric fixed points split.
 Status proved; verification citation_checked; base the group C_2 (requires: none).
 Value: split_surjective. See https://spheres.konradvoelkel.com/maps/ -/
-theorem fixed_points_split (s w : ℤ) (h : s ≥ 2 * w) :
+theorem fixed_points_split (s w : ℤ) (h : s > 2 * w) :
     ∃ g : StableStem (s - w) →+ C2StablePi s w, (c2StableFixedPoints s w).comp g = AddMonoidHom.id _ := by
 -- ATLAS-PROOF (human-owned below this line)
   sorry
@@ -280,5 +280,25 @@ theorem freudenthal_even_sphere_2n_surjective (n i : ℤ) (h : i = 2 * n ∧ n %
 -- ATLAS-PROOF (human-owned below this line)
   sorry
 -- ATLAS-STUB-END: freudenthal_even_sphere_2n_surjective
+
+-- ATLAS-STUB-BEGIN: fixed_points_onto_2w  sha256:a94358a7a947b7be
+/-- Atlas map rule `fixed_points_onto_2w`: Geometric fixed points are onto on the line $s=2w$.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem fixed_points_onto_2w (s w : ℤ) (h : s = 2 * w) :
+    Function.Surjective (c2StableFixedPoints s w) := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: fixed_points_onto_2w
+
+-- ATLAS-STUB-BEGIN: fixed_points_split_2w  sha256:13f3e7708937ba44
+/-- Atlas map rule `fixed_points_split_2w`: Geometric fixed points split at $s=2w$ for $w\leq30$.
+Status proved; verification citation_checked; base the group C_2 (requires: none).
+Value: split_surjective. See https://spheres.konradvoelkel.com/maps/ -/
+theorem fixed_points_split_2w (s w : ℤ) (h : s = 2 * w ∧ w ≥ 0 ∧ w ≤ 30) :
+    ∃ g : StableStem (s - w) →+ C2StablePi s w, (c2StableFixedPoints s w).comp g = AddMonoidHom.id _ := by
+-- ATLAS-PROOF (human-owned below this line)
+  sorry
+-- ATLAS-STUB-END: fixed_points_split_2w
 
 end AtlasOfSpheres.Maps

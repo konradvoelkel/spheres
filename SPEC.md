@@ -1097,7 +1097,7 @@ start with fixed points `S⁰` or `S¹`, so the legs of the cocone go through tw
 on where the fixed points are a sphere of dimension `≥ 2` the map is the direct one (`c2StableFixedPoints_ι`). The
 generator states `fixed_points_c2_stable` rules with it. Not formalized: that it commutes with `c2Stab` and the
 unstable fixed points, that it is the map of the geometric fixed-point functor of spectra, and any statement about it
-(`fixed_points_negative`, `fixed_points_split` are stated, not proved).
+(`fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w` are stated, not proved).
 
 The homotopy sheaf `π_{a,b}` has the structure its degree `a − b` gives it, so it has three names (2026-12-10):
 `UnstablePi` for `a ≥ b + 2` (abelian, `AbSheaf`), `UnstablePiGrp` for `a ≥ b + 1` (groups, `GrpSheaf`, sheaves in

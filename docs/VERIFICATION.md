@@ -4509,3 +4509,21 @@ Read by claude-opus-5-5, in the text layer; "image" marks the pages read on the 
 
 The proofs of Dong's Propositions 3.1 (both papers), 3.2–3.4 and 5.2 were not checked. The ranks were compared by a script with
 all 229 determined cells of the $C_2$-stable atlas: no disagreement.
+
+## Log, 2026-12-16 (Claude, the fixed point map on $s=2w$)
+
+Read by claude-fable-5-2; "image" marks the pages read on the rendered page. The scan of Crabb has two printed pages per PDF
+page (SHA-256 `41eb89ff98596a9f`).
+
+| Source (version read) | Locator | What it says (paraphrase) | Used by |
+|---|---|---|---|
+| Crabb 1980 | Corollary (4.11), Lemma (4.10) (p. 33, image); Prop. (4.6) (p. 28, text) | after Bredon: $\omega_{i,j}\to\omega_j$ onto for $i\leq2j$, split for $i<2j$; the operation $P^2$ with its sum formula; the fixed point sequence | `fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`, `dugger_isaksen_2017_split_citation` |
+| Araki–Iriye 1982 | Prop. 4.2 (p. 15), Cor. 4.7, Prop. 4.8, 5.2 (p. 18), image | sum formula; $Sq(mx)=m\,Sq(x)+\frac{m(m-1)}2\delta_1\tilde\xi^{-1}(x^2)$; splitting for $s>2w$; $\phi\theta=\mathrm{id}$ | the same |
+| Toda 1962 | pp. 189–190 with Theorem 14.1, image | $\epsilon\in\langle\nu^2,2\iota,\eta\rangle$; $\nu\epsilon=\eta\sigma^2=\epsilon^2=\bar\nu^2=0$, $\mu^2=\eta\bar\mu$, $\sigma\mu=\eta\rho$ | `fixed_points_split_2w` |
+| Adams 1966 | Prop. 3.2 (p. 28), Theorem 12.13 (p. 68), Example 12.15 (p. 69), image | $d$ and $e$ of composites; $\mu_{8s+1}\in\{\eta,2,\alpha_s\}$ of order 2 with $e_C=\frac12$; $e_R(\theta\mu_r)\neq0$ | the same |
+| Isaksen–Wang–Xu v3 | Table 1 (p. 5 image, p. 6 text); Lemma 7.137 (p. 89), Table 24 (p. 120), text | the groups; $\theta_4^2=0$; $\kappa^2=\epsilon\bar\kappa$; $\sigma\eta_4$ detected by $h_4c_0$ | the same |
+| Isaksen, arXiv 1401.4983v3 | p. 3, image | the classical $E_\infty$-page; in stem 38 one class in filtration 6 and none above | the same |
+| Behrens–Mahowald–Quigley v4 | Figure 1.1 (p. 3), image | $\pi_7=\pi_{31}=0$, $\pi_{16}=\mathbb{Z}$, $\kappa^2\neq0$, $q\neq0$ in tmf | the same |
+
+The atlas's own steps: the criterion ($x$ of order $m$ lifts with its order iff $\frac{m(m-1)}2ix^2\in m\,\pi_w(P_{-w})$), the relations on the bottom
+cell of $P_{-w}$, and the case list up to $w=30$. $h_1^2h_4^2=0$ and $c_1^2\neq0$ in Ext come from a program of Claude's. No second reader.

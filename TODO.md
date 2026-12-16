@@ -105,7 +105,7 @@ Also the work that runs alongside the milestones (M9, Lean, efforts).
   TauCeti's under the underlying map (up to the sign of the cube identification), and then the underlying map of the
   stable stems. For the fixed-point map `c2StableFixedPoints`: that it commutes with `c2Stab` and the unstable
   `c2FixedPoints` (the same two identities, through `c2SuspensionIter` and `c2SignSuspensionIter`), and the proofs of
-  `fixed_points_negative` and `fixed_points_split`.
+  `fixed_points_negative`, `fixed_points_split`, `fixed_points_onto_2w` and `fixed_points_split_2w`.
 - [ ] Lean, motivic sheaves (`SmoothNisnevich.lean`, SPEC §5.1): that the restriction of TauCeti's `𝔾ₘ` to `Sm/k` is
   already a Nisnevich sheaf (continuity of the forgetful functor `Sm/k ⥤ Sch/k`, without all pullbacks in `Sm/k`), so
   that `GmSheaf` needs no sheafification and its sections over a field are `kˣ`; that `Sm/k` of finite type gives the
@@ -268,6 +268,9 @@ Mathematics (to read before entering):
   second reading of the charts and of the order $8$ of the corrected $\rho\eta_4$.
 
 Needs Konrad:
+- [ ] The fixed point map on $s=2w$ (`dugger_isaksen_2017_split_citation`, rule `fixed_points_split_2w`): a second reader for the argument
+  up to $w=30$ (the least elementary cases are $w=14,16,19$); open from $w=31$. Best candidate found for a failure: $w=45$, where the
+  square of $\{\Delta h_1g\}$ is nonzero in $\pi_{90}(\mathrm{tmf})$; not computed.
 - [ ] Dissent entries that rest on the atlas's own argument (Yiğit 2021; Asok–Wickelgren–Williams Conj. 5.2.10; Bachmann 2021
   Example 1.2; Ormsby–Østvær §8.10; Toda 2003 at $(9,56)$): whether to tell the authors.
 - [ ] The motivic unstable page's start sphere: S^{1,1} (π₁,₁(S¹,¹) in view) instead of S^{3,2} is a one-line

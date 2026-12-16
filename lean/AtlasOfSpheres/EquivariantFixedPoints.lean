@@ -40,7 +40,7 @@ suspension coordinates are conventions; others change the map by an automorphism
 stem, which bijectivity and split surjectivity, all the atlas states of it, do not see.
 
 Not formalized here: the statements of the atlas about this map (`fixed_points_negative`,
-`fixed_points_split`), and that it is the map on homotopy groups of the geometric fixed-point
+`fixed_points_split`, `fixed_points_onto_2w`, `fixed_points_split_2w`), and that it is the map on homotopy groups of the geometric fixed-point
 functor of spectra, which needs equivariant spectra.
 
 ## References

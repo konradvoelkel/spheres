@@ -237,7 +237,12 @@ def test_placeholders_are_ranked_with_their_items() -> None:
         for s in REP["statements"]
         if s.get("atlas") == "c2_stable" and "/C2Stable/" not in s["file"]
     }
-    assert maps == {"fixed_points_negative": [], "fixed_points_split": []}
+    assert maps == {
+        "fixed_points_negative": [],
+        "fixed_points_split": [],
+        "fixed_points_onto_2w": [],
+        "fixed_points_split_2w": [],
+    }
     # the unstable C₂ groups (Equivariant.lean) and the stabilization `c2Stab`
     # (EquivariantStable.lean) are real definitions: no unstable C₂ statement needs a placeholder,
     # and `AtlasFun` is gone (2026-12-10)
