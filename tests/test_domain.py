@@ -10,8 +10,9 @@ import deal
 import pytest
 from atlas import domain
 from atlas import terms as T
+from atlas.candidates import Table
 from atlas.kinds import cell_key
-from atlas.model import Atlas, Table
+from atlas.model import Atlas
 from conftest import minimal, real_plain, real_table
 
 ROOT = Path(__file__).resolve().parents[1]

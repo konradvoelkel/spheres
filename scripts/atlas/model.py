@@ -13,34 +13,34 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass, field
 from typing import Any
 
 import deal
 
 from . import terms as T
-from .coefficients import characteristic, loc_key, localize_nf
+from .candidates import (
+    ORIGIN_RANK,
+    STATUS_ORDER,
+    VERIF_ORDER,
+    Candidate,
+    Table,
+    carried_as,
+    covers,
+    incomplete,
+    loc_rank,
+    passed,
+    rank_on,
+    ranked,
+    resolved,
+    same_localization,
+    unique,
+    valueless,
+    weaker,
+)
+from .coefficients import characteristic, localize_nf
 from .expr import ExprError, compile_expr
 from .kinds import KINDS, Idx, cell_key, transform
 
-# announced: stated without proof (SPEC §2.2.1); weaker than proved, stronger than conditional
-STATUS_ORDER = [
-    "proved",
-    "announced",
-    "conditional",
-    "conjecture",
-    "open_unknown",
-]
-VERIF_ORDER = ["citation_checked", "unverified"]
-ORIGIN_RANK = {
-    "entry": 0,
-    "table": 0,
-    "family": 1,
-    "rule_iso": 2,
-    "rule_sum": 3,
-    "transport": 4,
-    "rule_vanishing": 5,
-}
 # map-rule and implication properties that may hold only after localization (SPEC §13.19)
 LOCALIZABLE_PROPS = ("iso", "injective", "surjective", "split_surjective")
 MOTIVIC_KINDS = {"motivic_unstable", "motivic_stable", "eta_periodic"}
@@ -54,40 +54,7 @@ HKO_REQUIREMENT_ODD = "hko_eta_odd"
 # transport goes along chains of at most this many maps (a guard: the passes stop when nothing new comes)
 MAX_PASSES = 16
 
-# a cell (`kinds.cell_key`), and the candidates of every (atlas, cell, level) with the pick per base (`Atlas.resolve`)
-Key = tuple[Any, ...]
-Table = dict[tuple[str, Key, str], dict[str, Any]]
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
-
-
-def localization_label(loc: dict[str, Any] | None) -> str | None:
-    """'2-complete', '(2,η)-complete', 'rational', 'characteristic inverted', or None for an
-    integral value."""
-    if not loc:
-        return None
-    if loc.get("kind") == "completion" and loc.get("eta"):
-        return f"({loc.get('at')},η)-complete"
-    if loc.get("kind") == "completion":
-        return f"{loc.get('at')}-complete"
-    if loc.get("kind") == "rationalization":
-        return "rational"
-    return "characteristic inverted"
-
-
-def same_localization(
-    a: dict[str, Any] | None, b: dict[str, Any] | None
-) -> bool:
-    """Equal kind and place, and η completed in both or in neither (SPEC §13.29; the note does
-    not count): a (2,η)-complete value is never silently a 2-complete one."""
-    return loc_key(a) == loc_key(b)
-
-
-def loc_rank(loc: dict[str, Any] | None) -> int:
-    """0 integral, 1 localized, 2 completed at ℓ and η (SPEC §13.29: it says less than the
-    ℓ-completion, so it ranks below it)."""
-    if not loc:
-        return 0
-    return 2 if loc.get("eta") else 1
 
 
 def fill_template(text: str, env: dict[str, int]) -> str:
@@ -137,17 +104,6 @@ def fill_bounds(
     return out
 
 
-@deal.pre(lambda order, *vals: bool(vals) and all(v in order for v in vals))
-@deal.ensure(
-    lambda order, *vals, result: all(
-        order.index(result) >= order.index(v) for v in vals
-    )
-)
-def weaker(order: list[str], *vals: str) -> str:
-    """The weakest of the values: a derived status or verification is never stronger."""
-    return max(vals, key=order.index)
-
-
 def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
     """The recorded properties `prop` of an edge that may carry a value: proved, unqualified;
     those without a localization first (a property after completion carries values completed,
@@ -162,24 +118,6 @@ def proved_props(ed: dict[str, Any], prop: str) -> list[dict[str, Any]]:
         ),
         key=lambda p: 1 if p.get("localization") else 0,
     )
-
-
-def _unique(cands: list[Candidate]) -> list[Candidate]:
-    """One candidate per cell position, set of bases, localization and hypotheses (the first one):
-    a value carried after completion never hides an integral one carried along another map, nor a
-    value a base rule carries under one hypothesis one it carries under another (SPEC §13.29)."""
-    seen, out = set(), []
-    for c in cands:
-        k = (
-            c.pos,
-            tuple(c.bases),
-            loc_key(c.localization),
-            tuple(sorted(c.hypotheses)),
-        )
-        if k not in seen:
-            seen.add(k)
-            out.append(c)
-    return out
 
 
 def by_id(items: Iterable[dict[str, Any]] | None) -> dict[str, dict[str, Any]]:
@@ -224,125 +162,9 @@ def vocabulary(
     return T.Vocabulary(syms, rules)
 
 
-@dataclass
-class Candidate:
-    atlas: str
-    target: Idx
-    source: Idx
-    level: str
-    origin: str
-    origin_id: str
-    via: str | None
-    status: str
-    verification: str
-    latex: str
-    plain: str
-    zero: bool
-    sheaf: str | None
-    n: int | None
-    group_kind: str | None
-    bases: list[str]
-    specificity: dict[str, int] = field(default_factory=dict)
-    techniques: list[dict[str, Any]] = field(default_factory=list[Any])
-    hypotheses: list[str] = field(default_factory=list)
-    note: str | None = None
-    # the value as a concrete term (SPEC §15.2); None for a value kept as free text
-    term: T.Term | None = field(default=None, compare=False)
-    # None for an integral value; else {kind: completion|inversion, at: p|char} (SPEC §13.11)
-    localization: dict[str, Any] | None = None
-    # what is known of an open value (contains, surjects_onto, nonzero, note), templates filled (SPEC §2.3.1)
-    bounds: dict[str, Any] | None = None
-    # a table cell's own sources, where they differ from the table's (SPEC §13.10)
-    citations: list[dict[str, Any]] | None = None
-    # a transported value: the item it was first carried from, the maps it went along, and the
-    # (atlas, cell key, level, base) slots it passed through, its first one included (the cycle guard)
-    root: str | None = field(default=None, compare=False)
-    chain: tuple[str, ...] = field(default=(), compare=False)
-    trail: tuple[tuple[Any, ...], ...] = field(default=(), compare=False)
-
-    @property
-    def key(self) -> tuple[Any, ...]:
-        return cell_key(self.target, self.source)
-
-    @property
-    def pos(self) -> tuple[Any, ...]:
-        return (self.atlas, self.key, self.level)
-
-    def to_json(self) -> dict[str, Any]:
-        d = asdict(self)
-        for k in ("specificity", "term", "root", "chain", "trail"):
-            d.pop(k, None)
-        for k in ("bounds", "citations"):
-            if d.get(k) is None:
-                d.pop(k, None)
-        # a transported value names the item it was first carried from and the maps it went along
-        # (the cells export, scripts/export_cells.py)
-        if self.root:
-            d["root"], d["chain"] = self.root, list(self.chain)
-        return d
-
-
 def _rational(gv: dict[str, Any]) -> bool:
     """Whether a picked group value is rationalized (SPEC §13.20)."""
     return (gv["cand"].localization or {}).get("kind") == "rationalization"
-
-
-def _valueless(c: Candidate) -> bool:
-    """An open item that gives no value, only "?" (perhaps with bounds)."""
-    return c.plain.strip() == "?"
-
-
-def _partial(c: Candidate) -> bool:
-    """A value with an unknown part, such as an extension with an unknown quotient (π^s_n.?)."""
-    return not _valueless(c) and "?" in c.plain
-
-
-def _rank(c: Candidate, b: str) -> tuple[int, int, int, int, int]:
-    """Integral before localized, then a complete value before one with an unknown part (π^s_n.? over
-    char 0 hid the classical stem over ℂ and GW(k), UX review 2026-12-06) before a "?" (a bound does
-    not hide a value derived elsewhere, SPEC §13.11), then by origin, then a proved (or
-    conjectured...) value before an announced one of the same origin (SPEC §2.2.1), then the most
-    specific base first."""
-    return (
-        loc_rank(c.localization),
-        2 if _valueless(c) else 1 if _partial(c) else 0,
-        ORIGIN_RANK[c.origin],
-        1 if c.status == "announced" else 0,
-        c.specificity.get(b, 99),
-    )
-
-
-@deal.ensure(
-    lambda cands, b, result: (
-        sorted(result) == [i for i, c in enumerate(cands) if b in c.bases]
-    )
-)
-def ranked(cands: list[Candidate], b: str) -> list[int]:
-    """Indices of the candidates of one slot that hold on base b, best first (the resolver's
-    order, SPEC §13.11). The first is the pick; the others are shown beside it, never dropped."""
-    return sorted(
-        (i for i, c in enumerate(cands) if b in c.bases),
-        key=lambda i: (_rank(cands[i], b), i),
-    )
-
-
-def _resolved(cands: list[Candidate], table: Table) -> bool:
-    """Every pick is a candidate of its slot on that base, and none there ranks higher."""
-    if sum(len(slot["cands"]) for slot in table.values()) != len(cands):
-        return False
-    for pos, slot in table.items():
-        cs: list[Candidate] = slot["cands"]
-        if any(c.pos != pos for c in cs):
-            return False
-        bases = {b for c in cs for b in c.bases}
-        if set(slot["pick"]) != bases:
-            return False
-        for b, i in slot["pick"].items():
-            if b not in cs[i].bases:
-                return False
-            if any(_rank(c, b) < _rank(cs[i], b) for c in cs if b in c.bases):
-                return False
-    return True
 
 
 class Atlas:
@@ -901,7 +723,7 @@ class Atlas:
                             # an open "?" with bounds keeps them across the isomorphism ("nonzero" from
                             # Ivanov–Mikhailov–Wu at π₄(S²) carries over to π₄(S³)); a localized copy does not
                             bounds=c.bounds
-                            if _valueless(c) and not rloc
+                            if valueless(c) and not rloc
                             else None,
                         )
                     )
@@ -930,7 +752,7 @@ class Atlas:
         return cands
 
     @staticmethod
-    @deal.ensure(lambda cands, result: _resolved(cands, result))
+    @deal.ensure(lambda cands, result: resolved(cands, result))
     def resolve(
         cands: list[Candidate],
     ) -> Table:
@@ -945,7 +767,7 @@ class Atlas:
             cs.sort(
                 key=lambda c: (
                     loc_rank(c.localization),
-                    1 if _valueless(c) else 0,
+                    1 if valueless(c) else 0,
                     ORIGIN_RANK[c.origin],
                     1 if c.status == "announced" else 0,
                     min(c.specificity.values(), default=99),
@@ -955,7 +777,7 @@ class Atlas:
             for i, c in enumerate(cs):
                 for b in c.bases:
                     cur = slot["pick"].get(b)
-                    if cur is None or _rank(c, b) < _rank(cs[cur], b):
+                    if cur is None or rank_on(c, b) < rank_on(cs[cur], b):
                         slot["pick"][b] = i
         return table
 
@@ -1191,20 +1013,20 @@ class Atlas:
         for r in self.rules.values():
             if r.get("kind") == "direct_sum":
                 sums += self.sum_candidates(r, table)
-        out = cands + _unique(sums)
-        seen = {_carried(c) for c in out}
+        out = cands + unique(sums)
+        seen = {carried_as(c) for c in out}
         for _ in range(MAX_PASSES):
             table = self.resolve(out)
             new = [
                 c
-                for c in _unique(self._isomorphisms(table, edges))
-                + _unique(self._completions(table, edges))
-                + _unique(self._base_changes(table))
-                if _carried(c) not in seen
+                for c in unique(self._isomorphisms(table, edges))
+                + unique(self._completions(table, edges))
+                + unique(self._base_changes(table))
+                if carried_as(c) not in seen
             ]
             if not new:
                 break
-            seen.update(_carried(c) for c in new)
+            seen.update(carried_as(c) for c in new)
             out += new
         return out
 
@@ -1254,7 +1076,7 @@ class Atlas:
                         gv, fb, to, t, s, b = dst, tb, ed["from"], t0, s0, base
                     else:
                         continue
-                    if (to, cell_key(t, s), b) in _passed(gv["cand"]):
+                    if (to, cell_key(t, s), b) in passed(gv["cand"]):
                         continue  # the cycle guard: never back where it has been
                     if self.names_cell(str(gv["plain"]), to, cell_key(t, s)):
                         continue  # a placeholder there (`pi^s_k` at the stem k)
@@ -1312,7 +1134,7 @@ class Atlas:
                 continue
             for i in ranked(slot["cands"], frm):
                 c = slot["cands"][i]
-                if c.status == "open_unknown" or _valueless(c) or _partial(c):
+                if c.status == "open_unknown" or valueless(c) or incomplete(c):
                     continue
                 if level == "sheaf" or (
                     c.sheaf and self.kind(atlas) in MOTIVIC_KINDS
@@ -1394,7 +1216,7 @@ class Atlas:
                     for b in targets
                     if not self._holds_there(table, atlas, key, b, loc, req)
                     and not covers(gv["cand"], b, req)
-                    and (atlas, key, b) not in _passed(gv["cand"])
+                    and (atlas, key, b) not in passed(gv["cand"])
                 ]
                 if not bs:
                     continue
@@ -1586,7 +1408,7 @@ class Atlas:
                 there = self.group_value(table, ed["to"], cell_key(t1, s1), tb)
                 if there and not _rational(there):
                     continue
-                if (ed["to"], cell_key(t1, s1), tb) in _passed(src["cand"]):
+                if (ed["to"], cell_key(t1, s1), tb) in passed(src["cand"]):
                     continue  # the cycle guard
                 term = self.plain_term(str(src["plain"]))
                 if term is None:
@@ -1665,34 +1487,3 @@ class Atlas:
             chain=chain,
             trail=(*start, *((atlas_id, cell_key(t, s), b) for b in bases)),
         )
-
-
-def covers(c: Candidate, base: str, requires: Iterable[str]) -> bool:
-    """Whether the candidate holds on `base` wherever a value under the hypotheses `requires` does:
-    on a base more special than its own (whose `requires` that base meets), or on its own base
-    under no hypothesis beyond `requires` (SPEC §13.29: a value over algebraically closed fields of
-    characteristic 0 says nothing about those of characteristic p)."""
-    if base not in c.bases:
-        return False
-    if c.specificity.get(base, 0) > 0:
-        return True
-    return set(c.hypotheses) <= set(requires)
-
-
-def _carried(c: Candidate) -> tuple[Any, ...]:
-    """What makes a derived candidate new: its slot, bases, localization, hypotheses and value."""
-    return (
-        c.pos,
-        tuple(c.bases),
-        loc_key(c.localization),
-        tuple(sorted(c.hypotheses)),
-        c.plain,
-    )
-
-
-def _passed(c: Candidate) -> set[tuple[Any, ...]]:
-    """The (atlas, cell key, base) a value has been at: a transported one its trail, any other the
-    cell it is written in, over each of its bases."""
-    if c.trail:
-        return set(c.trail)
-    return {(c.atlas, c.key, b) for b in c.bases}

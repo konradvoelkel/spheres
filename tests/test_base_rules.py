@@ -6,9 +6,10 @@ from __future__ import annotations
 
 from typing import Any
 
+from atlas.candidates import Candidate, localization_label, same_localization
 from atlas.coefficients import localize_nf
 from atlas.kinds import cell_key
-from atlas.model import Atlas, Candidate, localization_label, same_localization
+from atlas.model import Atlas
 from atlas.terms import NF
 from conftest import CHECKED, ValidateCodes, minimal
 

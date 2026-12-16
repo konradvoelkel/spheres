@@ -10,6 +10,7 @@ from . import domain
 from . import lean as L
 from . import lean_terms as LT
 from . import terms as T
+from .candidates import same_localization
 from .checks_names import outside, unknown
 from .expr import ExprError, compile_expr
 from .findings import ITEM_LISTS, Finding, Findings, Path, items
@@ -19,7 +20,6 @@ from .model import (
     MOTIVIC_KINDS,
     Atlas,
     bounds_texts,
-    same_localization,
     template_exprs,
 )
 

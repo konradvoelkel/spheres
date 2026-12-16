@@ -6,10 +6,11 @@ import re
 from typing import Any
 
 from . import terms as T
+from .candidates import Candidate, Table, same_localization
 from .coefficients import Char, characteristic, localize_nf
 from .expr import ExprError
 from .kinds import cell_key
-from .model import Atlas, Candidate, Table, same_localization
+from .model import Atlas
 
 
 def cell_resolver(

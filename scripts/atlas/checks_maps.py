@@ -7,19 +7,13 @@ from collections.abc import Iterator
 from typing import Any
 
 from . import terms as T
+from .candidates import Table, covers, localization_label, same_localization
 from .coefficients import characteristic
 from .compare import cell_resolver, compare_loc_terms, compare_values
 from .expr import ExprError
 from .findings import Finding, Findings, Path, items
 from .kinds import KINDS, cell_key
-from .model import (
-    Atlas,
-    Table,
-    covers,
-    localization_label,
-    proved_props,
-    same_localization,
-)
+from .model import Atlas, proved_props
 
 # The resolved cells, `Atlas.resolve`.
 # The finding for two values that should agree, by how they compare.

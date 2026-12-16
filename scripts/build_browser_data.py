@@ -32,21 +32,20 @@ import export_pages
 from atlas import domain, lean_report
 from atlas import lean as leanmod
 from atlas import terms as T
+from atlas.candidates import (
+    STATUS_ORDER,
+    VERIF_ORDER,
+    Candidate,
+    Key,
+    Table,
+    ranked,
+    weaker,
+)
 from atlas.coefficients import fg_form
 from atlas.compare import cell_resolver
 from atlas.expr import ExprError
 from atlas.kinds import KINDS, Idx, Kind, cell_key, transform
-from atlas.model import (
-    STATUS_ORDER,
-    VERIF_ORDER,
-    Atlas,
-    Candidate,
-    Key,
-    Table,
-    levels_of,
-    ranked,
-    weaker,
-)
+from atlas.model import Atlas, levels_of
 from validate_atlas import validate
 
 ROOT = Path(__file__).resolve().parents[1]

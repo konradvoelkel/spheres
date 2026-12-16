@@ -13,9 +13,9 @@ from pathlib import Path
 import deal
 import pytest
 from atlas import terms as T
+from atlas.candidates import STATUS_ORDER, VERIF_ORDER, weaker
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, MAPS, transform
-from atlas.model import STATUS_ORDER, VERIF_ORDER, weaker
 from conftest import real_atlas
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st

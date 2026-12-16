@@ -8,7 +8,8 @@ import pytest
 from atlas import domain
 from atlas import lean as L
 from atlas import terms as T
-from atlas.model import Atlas, Candidate
+from atlas.candidates import Candidate
+from atlas.model import Atlas
 from conftest import ValidateCodes, minimal
 
 VOC = T.Vocabulary({})
@@ -299,7 +300,7 @@ def test_family_against_a_localized_value(
 
 
 def test_ranked_puts_the_pick_first_and_keeps_every_value() -> None:
-    from atlas.model import ranked
+    from atlas.candidates import ranked
 
     local = cand("entry", "Z/8", AT2)
     integral = cand("transport", "pi^s_3 . ?", None)

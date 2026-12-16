@@ -7,7 +7,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from atlas.model import Atlas, Candidate, Table
+from atlas.candidates import Candidate, Table
+from atlas.model import Atlas
 from build_browser_data import finish
 from conftest import real_atlas
 

@@ -8,12 +8,13 @@ from collections.abc import Iterable
 from typing import Any
 
 from . import terms as T
+from .candidates import Candidate, same_localization
 from .coefficients import loc_key
 from .compare import compare_values, localized_differs
 from .expr import ExprError, compile_expr
 from .findings import Finding, Findings, Path, items
 from .kinds import KINDS
-from .model import Atlas, Candidate, same_localization
+from .model import Atlas
 
 # A value as the data give it: the candidate, its path and the item it belongs to.
 Value = tuple[Candidate, Path, dict[str, Any]]
