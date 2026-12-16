@@ -1,3 +1,4 @@
+import AtlasOfSpheres.MilnorKM
 import AtlasOfSpheres.MilnorWittToMilnor
 import AtlasOfSpheres.MilnorWittSheaf
 
@@ -11,9 +12,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 `k`-schemes with the flat morphisms that is, at every generic point, the map
 `K^{MW}_n → K^M_n` of the residue field with `[a] ↦ {a}` and `η ↦ 0` (Morel, *`𝔸¹`-algebraic
 topology over a field*, Remark 2.2; `MilnorWittToMilnor.lean`). It exists because that map carries
-Morel's residue to the residue of Milnor K-theory, so unramified classes go to unramified classes
-(`milnorWittSectionsToMilnor`), and because it is natural in the field
-(`milnorWittSectionsToMilnor_sectionsMap`). For `n < 0` it is zero, as `KM k n` is.
+Morel's residue to the residue of Milnor K-theory, so unramified classes go to unramified classes,
+and because it is natural in the field (`UnramifiedTheory.sheafHom`). For `n < 0` it is zero, as
+`KM k n` is.
 
 Over `Spec k`: under `KMW.sectionsEquiv` and `KM.sectionsEquiv` it is the map
 `K^{MW}_n(k) → K^M_n(k)` (`KM.sectionsEquiv_kmwToKM`), so it is surjective there with kernel
@@ -37,76 +38,37 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-! ### On the unramified sections -/
-
-/-- **The map from the unramified sections of Milnor–Witt K-theory to those of Milnor
-K-theory** over a scheme: at every generic point the map `K^{MW}_n → K^M_n` of the residue
-field. -/
-def milnorWittSectionsToMilnor (X : Scheme.{u}) (n : ℕ) :
-    (milnorWittTheory (n : ℤ)).sections X →+ unramifiedMilnorSections X n where
-  toFun α := ⟨fun η ↦ MilnorWittK.degreeToMilnor (X.residueField η) n (α.1 η),
-    fun η y hy h hne ↦ degreeToMilnor_mem_milnorUnramified _ (α.2 η y hy h hne)⟩
-  map_zero' := Subtype.ext (funext fun _ ↦ map_zero _)
-  map_add' _ _ := Subtype.ext (funext fun _ ↦ map_add _ _ _)
-
-@[simp]
-theorem coe_milnorWittSectionsToMilnor (X : Scheme.{u}) (n : ℕ)
-    (α : (milnorWittTheory (n : ℤ)).sections X) (η : MinimalPoint X) :
-    (milnorWittSectionsToMilnor X n α :
-        ∀ η : MinimalPoint X, MilnorK.degree (X.residueField η) n) η =
-      MilnorWittK.degreeToMilnor (X.residueField η) n (α.1 η) :=
-  rfl
-
-/-- The maps on sections commute with the restrictions. -/
-theorem milnorWittSectionsToMilnor_sectionsMap {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : KeepsCodimLEOnePoints f) (n : ℕ) (α : (milnorWittTheory (n : ℤ)).sections Y) :
-    milnorWittSectionsToMilnor X n ((milnorWittTheory (n : ℤ)).sectionsMap f hf α) =
-      unramifiedMilnorSectionsMap f hf n (milnorWittSectionsToMilnor Y n α) :=
-  Subtype.ext (funext fun η ↦ MilnorWittK.degreeToMilnor_degreeMap (f.residueFieldMap η).hom n _)
-
 variable (k : Type u) [Field k]
-
-/-- The map of presheaves on the smooth schemes over `k` with the flat morphisms. -/
-def milnorWittPresheafToMilnor (n : ℕ) :
-    (milnorWittTheory (n : ℤ)).presheaf k ⟶ unramifiedMilnorPresheaf k n where
-  app X := AddCommGrpCat.ofHom (milnorWittSectionsToMilnor X.unop.left n)
-  naturality _ _ f := AddCommGrpCat.hom_ext (AddMonoidHom.ext fun α ↦
-    milnorWittSectionsToMilnor_sectionsMap f.unop.left (SmFlat.keepsCodimLEOnePoints k f.unop) n α)
-
-/-! ### The map of sheaves -/
 
 /-- **The map `𝐊^{MW}_n → 𝐊^M_n` of unramified sheaves**, for every integer `n`: on the generic
 points the map `K^{MW}_n → K^M_n` that sends `[a]` to `{a}` and `η` to zero (Morel, Remark 2.2);
 zero for `n < 0`, where `𝐊^M_n` is zero. -/
 def kmwToKM : (n : ℤ) → (KMW k n ⟶ KM k n)
-  | Int.ofNat n => ObjectProperty.homMk (milnorWittPresheafToMilnor k n)
+  | Int.ofNat n => UnramifiedTheory.sheafHom (T := milnorWittTheory (n : ℤ))
+      (T' := milnorTheory n) k (fun F _ ↦ MilnorWittK.degreeToMilnor F n)
+      (fun φ x ↦ MilnorWittK.degreeToMilnor_degreeMap φ n x)
+      fun v _ ↦ degreeToMilnor_mem_milnorUnramified v
   | Int.negSucc _ => 0
 
-theorem kmwToKM_natCast (n : ℕ) :
-    kmwToKM k (n : ℤ) = ObjectProperty.homMk (milnorWittPresheafToMilnor k n) :=
+/-- On the sections over a smooth scheme it is, at every generic point, the map
+`K^{MW}_n → K^M_n` of the residue field. -/
+theorem kmwToKM_app_apply (n : ℕ) (X : SmFlat (Spec (CommRingCat.of k)))
+    (α : (milnorWittTheory (n : ℤ)).sections X.left) (η : MinimalPoint X.left) :
+    (show (milnorTheory n).sections X.left from (kmwToKM k (n : ℤ)).hom.app (op X) α).1 η =
+      MilnorWittK.degreeToMilnor (X.left.residueField η) n (α.1 η) :=
   rfl
 
 /-- A morphism of sheaves on the sections over `Spec k`. -/
 def FlatAbSheaf.sectionsHom {F G : FlatAbSheaf k} (φ : F ⟶ G) : F.sections →+ G.sections :=
   (φ.hom.app (op (smFlatBase _))).hom
 
-set_option backward.isDefEq.respectTransparency.types false in
 /-- **Over `Spec k` the map of sheaves is the map `K^{MW}_n(k) → K^M_n(k)`.** -/
 theorem KM.sectionsEquiv_kmwToKM (n : ℕ) (α : (KMW k (n : ℤ)).sections) :
     KM.sectionsEquiv k n (FlatAbSheaf.sectionsHom k (kmwToKM k (n : ℤ)) α) =
       MilnorWittK.degreeToMilnor k n (KMW.sectionsEquiv k (n : ℤ) α) := by
-  let α' : (milnorWittTheory (n : ℤ)).sections (Spec (CommRingCat.of k)) := α
-  change MilnorK.degreeMap (functionFieldSpecEquiv k).symm.toRingHom n
-      (MilnorK.degreeMap (functionFieldEquivResidueField _).symm.toRingHom n
-        (MilnorWittK.degreeToMilnor _ n (α'.1 default))) =
-    MilnorWittK.degreeToMilnor k n
-      (MilnorWittK.degreeMap (UnramifiedTheory.residueFieldSpecEquiv k).symm.toRingHom (n : ℤ)
-        (α'.1 default))
-  rw [← MilnorWittK.degreeToMilnor_degreeMap, ← MilnorWittK.degreeToMilnor_degreeMap]
-  refine congrArg _ (Subtype.ext ?_)
-  change MilnorWittK.map _ (MilnorWittK.map _ _) = MilnorWittK.map _ _
-  rw [MilnorWittK.map_map]
-  rfl
+  exact (MilnorWittK.degreeToMilnor_degreeMap
+    (UnramifiedTheory.residueFieldSpecEquiv k).symm.toRingHom n
+    ((show (milnorWittTheory (n : ℤ)).sections (Spec (CommRingCat.of k)) from α).1 default)).symm
 
 /-- **Over `Spec k` the map of sheaves is surjective.** -/
 theorem sectionsHom_kmwToKM_surjective (n : ℕ) :

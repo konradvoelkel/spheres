@@ -2,7 +2,6 @@ import AtlasOfSpheres.MorelSpecializationDatum
 import AtlasOfSpheres.MorelExactSequence
 import AtlasOfSpheres.MilnorWittExactSequence
 import AtlasOfSpheres.MilnorExactSequenceHA
-import AtlasOfSpheres.MilnorSpecialization
 
 /-!
 # Morel's Lemma 1.38: the axiom (A3) for data with residues
@@ -165,7 +164,7 @@ theorem milnorResidueTheory_specializationCommutes (n : ℤ) :
     have hcw : c ∈ milnorUnramified w m := (milnorResidueTheory_mem_unramified_iff w c).1 hα
     refine Subtype.ext ?_
     refine (coe_milnorResidueTheory_specialization w s hs c hcw).trans ?_
-    refine (milnorSpecialization_map_algebraMap_of_mem_milnorUnramified v t ht m w s hs
+    refine (milnorSpecialization_map_algebraMap_of_mem_milnorUnramified v w t ht s hs
       hbv).trans ?_
     exact congrArg (MilnorK.map _) (coe_milnorResidueTheory_specialization v t ht b hbv).symm
 

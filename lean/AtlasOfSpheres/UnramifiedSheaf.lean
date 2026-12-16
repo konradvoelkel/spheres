@@ -1,4 +1,4 @@
-import AtlasOfSpheres.MilnorKM
+import AtlasOfSpheres.SmFlatSite
 
 /-!
 # The unramified sheaf of a theory of unramified classes
@@ -24,12 +24,24 @@ For such a theory `T`:
 * `T.presheaf k`, on the smooth `k`-schemes with flat morphisms; `T.isSheaf_presheaf`, it is a
   Nisnevich sheaf; `T.sheaf k : FlatAbSheaf k`.
 * `T.sectionsEquiv k : (T.sheaf k).sections ≃+ T.obj k`.
+* `sheafHom`: maps of the groups that are natural in the field and preserve unramified classes give
+  a map of the sheaves; `sheafCongr`, the same for isomorphisms.
 
-The proofs are those of `MilnorSections.lean`, `MilnorNisnevich.lean` and `MilnorSheaf.lean`,
-where the same is done for Milnor K-theory; the lemmas on schemes and valuations of these files
-are used as they are. The Milnor files are not yet rewritten as an instance of this one. Used for
-Milnor–Witt K-theory in `MilnorWittSheaf.lean`. Not here: the extension to all morphisms of smooth
-schemes (Morel's Theorem 1.11), which needs his further axioms.
+The lemmas on schemes and valuations are in `CodimOnePoints.lean`, the site in `SmFlatSite.lean`.
+Used for Milnor K-theory (`MilnorUnramified.lean`, `MilnorKM.lean`) and Milnor–Witt K-theory
+(`MilnorWittSheaf.lean`).
+
+**The sheaf condition.** A section over `X` is determined by its restrictions to a Nisnevich
+covering, because every generic point of `X` has a point over it with the same residue field
+(`sections_ext_of_isNisnevichCovering`). Sections over the members that agree on the fibre products
+glue (`exists_sections_of_isNisnevichCovering`): the class at a generic point is read off at a
+chosen point over it with the same residue field; it restricts to the given sections because a fibre
+product has a point over two given points, with the residue field of the second if the first has
+that of the base (TauCeti); it is unramified by the descent along an étale neighbourhood
+(`mem_unramified_of_etale`).
+
+Not here: the extension to all morphisms of smooth schemes (Morel's Theorem 1.11), which needs his
+further axioms (`MorelSheafSm.lean`).
 -/
 
 universe u
@@ -383,6 +395,56 @@ theorem isSheaf_presheaf :
 morphisms. -/
 def sheaf : FlatAbSheaf k :=
   ⟨T.presheaf k, T.isSheaf_presheaf k⟩
+
+/-! ### Maps of theories -/
+
+section Maps
+
+variable {T} {T' : UnramifiedTheory.{u}}
+
+/-- Maps of the groups of fields that preserve unramified classes, on the sections. -/
+def sectionsHom (e : ∀ (F : Type u) [Field F], T.obj F →+ T'.obj F)
+    (hunr : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) {x : T.obj F},
+      x ∈ T.unramified v → e F x ∈ T'.unramified v) (X : Scheme.{u}) :
+    T.sections X →+ T'.sections X where
+  toFun α := ⟨fun η ↦ e _ (α.1 η), fun η y hy h hne ↦ hunr _ (α.2 η y hy h hne)⟩
+  map_zero' := Subtype.ext (funext fun _ ↦ map_zero _)
+  map_add' _ _ := Subtype.ext (funext fun _ ↦ map_add _ _ _)
+
+/-- **The map of sheaves of a map of theories**: maps of the groups of fields, natural in the
+field, that preserve unramified classes. -/
+def sheafHom (e : ∀ (F : Type u) [Field F], T.obj F →+ T'.obj F)
+    (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (x : T.obj F),
+      e E (T.map φ x) = T'.map φ (e F x))
+    (hunr : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) {x : T.obj F},
+      x ∈ T.unramified v → e F x ∈ T'.unramified v) : T.sheaf k ⟶ T'.sheaf k :=
+  ObjectProperty.homMk
+    { app := fun X ↦ AddCommGrpCat.ofHom (sectionsHom e hunr X.unop.left)
+      naturality := fun _ _ _ ↦ AddCommGrpCat.hom_ext (AddMonoidHom.ext fun _ ↦
+        Subtype.ext (funext fun _ ↦ hmap _ _)) }
+
+/-- **Two theories with the same classes, maps and unramified classes have the same sheaf.** -/
+def sheafCongr (e : ∀ (F : Type u) [Field F], T.obj F ≃+ T'.obj F)
+    (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (x : T.obj F),
+      e E (T.map φ x) = T'.map φ (e F x))
+    (hunr : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (x : T.obj F),
+      x ∈ T.unramified v ↔ e F x ∈ T'.unramified v) : T.sheaf k ≅ T'.sheaf k where
+  hom := sheafHom k (fun F _ ↦ (e F).toAddMonoidHom) hmap fun v _ ↦ (hunr v _).1
+  inv := sheafHom k (fun F _ ↦ (e F).symm.toAddMonoidHom)
+    (fun φ x ↦ (e _).symm_apply_eq.2 (by
+      rw [hmap]
+      exact congrArg _ ((e _).apply_symm_apply x).symm))
+    fun v x hx ↦ (hunr v _).2 (by
+      rw [show e _ ((e _).symm.toAddMonoidHom x) = x from (e _).apply_symm_apply x]
+      exact hx)
+  hom_inv_id := ObjectProperty.hom_ext _ <| NatTrans.ext <| funext fun _ ↦ AddCommGrpCat.hom_ext <|
+    AddMonoidHom.ext fun _ ↦ Subtype.ext (funext fun _ ↦ (e _).symm_apply_apply _)
+  inv_hom_id := ObjectProperty.hom_ext _ <| NatTrans.ext <| funext fun _ ↦ AddCommGrpCat.hom_ext <|
+    AddMonoidHom.ext fun _ ↦ Subtype.ext (funext fun _ ↦ (e _).apply_symm_apply _)
+
+end Maps
+
+/-! ### The sections over the base field -/
 
 /-- The residue field of the point of `Spec k` is `k`. -/
 def residueFieldSpecEquiv :

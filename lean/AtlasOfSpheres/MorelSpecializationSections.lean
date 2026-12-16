@@ -1,5 +1,4 @@
 import AtlasOfSpheres.MorelSpecializationDatum
-import AtlasOfSpheres.MilnorSpecialization
 
 /-!
 # Specialization of unramified sections in codimension one
@@ -9,8 +8,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 The first step of Morel's Lemma 1.12 (*`𝔸¹`-algebraic topology over a field*, manuscript,
 p. 26) for any `SpecializationTheory`: the sections of its unramified sheaf have values at the
-points of codimension one. It is what `MilnorSpecialization.lean` does for Milnor K-theory; that
-file is not yet rewritten as an instance of this one, and its lemmas on schemes are used here.
+points of codimension one.
 
 At a point `y` of a scheme whose local ring is a discrete valuation ring, with generization `η`:
 
@@ -23,14 +21,10 @@ On sections:
 
 * `valueAt y hy`: the value of a section at a point of codimension at most one; it commutes with
   the restriction of `UnramifiedSheaf.lean` (`valueAt_sectionsMap`).
-* `restrictionToGenericPoints i hi`: for `i : Z ⟶ X` sending generic points to points of
-  codimension at most one, the family of the pulled back values over the generic points of `Z`;
-  along a morphism that keeps the points of codimension at most one it is `sectionsMap`
-  (`restrictionToGenericPoints_eq_sectionsMap`), and it commutes with such a morphism of the
-  target (`restrictionToGenericPoints_comp`).
 
-Not here: that for a closed immersion of codimension one this family is a section over `Z`
-((A4) (i) in its scheme form), and the restriction along closed immersions.
+On the symbols of Milnor K-theory the value is the evaluation at the point
+(`valueAt_milnorSymbolSection` in `MorelSheafSmKTheory.lean`). The values at all points, and the
+restriction along every morphism of smooth schemes, are in `MorelSheafSm.lean`.
 -/
 
 universe u
@@ -214,46 +208,6 @@ theorem valueAt_sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f) (y : X)
         S.specializeAtPoint_apply hd' ⟨f η, hf.minimal η hη⟩ hfs hne']
       exact S.specializationAt_map_residueFieldMap hd h hne f hd' hne'
         (α.2 ⟨f η, hf.minimal η hη⟩ (f y) hd' hfs hne') _
-
-/-! ### Restriction to the generic points -/
-
-/-- **The restriction of a section to the generic points** of a scheme that maps into the points
-of codimension at most one: the pullback of the values at the images. For a closed immersion of
-codimension one this is the candidate for Morel's `s(i)` of Lemma 1.12. -/
-def restrictionToGenericPoints (i : Z ⟶ X) (hi : MapsGenericToCodimLEOne i) :
-    S.sections X →+ ∀ ζ : MinimalPoint Z, S.obj (Z.residueField ζ) :=
-  AddMonoidHom.pi fun ζ ↦ (S.map (i.residueFieldMap ζ).hom).comp (S.valueAt (i ζ) (hi ζ ζ.2))
-
-@[simp]
-theorem restrictionToGenericPoints_apply (i : Z ⟶ X) (hi : MapsGenericToCodimLEOne i)
-    (α : S.sections X) (ζ : MinimalPoint Z) :
-    S.restrictionToGenericPoints i hi α ζ =
-      S.map (i.residueFieldMap ζ).hom (S.valueAt (i ζ) (hi ζ ζ.2) α) :=
-  rfl
-
-/-- Along a morphism that keeps the points of codimension at most one it is the restriction of
-`UnramifiedSheaf.lean`. -/
-theorem restrictionToGenericPoints_eq_sectionsMap (f : X ⟶ Y) (hf : KeepsCodimLEOnePoints f)
-    (α : S.sections Y) :
-    S.restrictionToGenericPoints f hf.mapsGenericToCodimLEOne α = (S.sectionsMap f hf α).1 := by
-  funext η
-  rw [S.restrictionToGenericPoints_apply, S.valueAt_of_coheight_eq_zero _ (hf.minimal η η.2)]
-  rfl
-
-/-- **The restriction commutes with the pullback** along a morphism of the target that keeps the
-points of codimension at most one. -/
-theorem restrictionToGenericPoints_comp (i : Z ⟶ X) (hi : MapsGenericToCodimLEOne i) (p : X ⟶ Y)
-    (hp : KeepsCodimLEOnePoints p) (α : S.sections Y) :
-    S.restrictionToGenericPoints (i ≫ p) (hi.comp hp) α =
-      S.restrictionToGenericPoints i hi (S.sectionsMap p hp α) := by
-  funext ζ
-  have e : ((i ≫ p).residueFieldMap ζ).hom =
-      (i.residueFieldMap ζ).hom.comp (p.residueFieldMap (i ζ)).hom :=
-    congr($(Scheme.residueFieldMap_comp i p ζ).hom)
-  rw [S.restrictionToGenericPoints_apply, S.restrictionToGenericPoints_apply,
-    S.valueAt_sectionsMap p hp (i ζ) (hi ζ ζ.2) ((hi.comp hp) ζ ζ.2) α,
-    S.toUnramifiedTheory.map_map, ← e]
-  rfl
 
 end Value
 
