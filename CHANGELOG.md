@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 — Every atlas has a sign: rails and board
+
+- Konrad chose "Rails + board" from the directions drawn for the layout review (SPEC §13.30). An atlas's sign has three bars for motivic, two for
+  $C_2$, one for classical, dots for étale; unbroken for stable, in pieces for unstable, with one gap for η inverted. It stands beside the atlas's
+  name across the site, and as rails around the heading of its explorer pages. The console's atlas buttons became a board: theories
+  from left to right, unstable over stable, with the maps between neighbours as arrows.
+- The colours of the theories are new (blue, plum, red, slate): the old ones were hard to tell apart and close to status colours. They are on
+  the bars only. The key is on `/conventions/`.
+
 ## 2026-12-16 — Tables: columns of short words are no longer squeezed
 
 - A column of short words beside one of prose shrank to a few letters ("spaces (integral)" on four lines on `/open/classical-unstable/`,

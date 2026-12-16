@@ -762,6 +762,8 @@ function initGrid(D, P) {
     for (const [atlas, ls] of groups) {
       const h4 = document.createElement("h4");
       h4.textContent = atlas;
+      const sg = lc?.querySelector(`a[data-atlas="${ls[0].to}"] .sg`);
+      if (sg) h4.prepend(sg.cloneNode(true));
       box.append(h4);
       // At most three links per atlas show at once, isomorphisms first; the rest, and every link about whose map
       // nothing is recorded, wait behind "+N more".

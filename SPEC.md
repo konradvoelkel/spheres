@@ -1295,7 +1295,7 @@ The v0.2 table had `/` as the motivic explorer, `/s/<p>-<q>/`, `/e/<id>/`, `/f/<
   navigation, focus-visible styles, `prefers-color-scheme` and `prefers-reduced-motion`.
 - **The console** (Konrad, 2026-12-04; a quiet nod to LCARS, toned down the same day): above every
   explorer, in place of the breadcrumb, rows of rounded buttons (a fourth, *Coeff.*, since §13.15). *Atlas*: one per atlas,
-  classical unstable first, the current one filled; they are links. *Base* and *Show*
+  since 2026-12-16 on a board with their signs (§13.30), the current one inverted; they are links. *Base* and *Show*
   (sections or sheaves): the current choice filled. Hovering or focusing a button shows its
   view at once in the grid (another atlas: its default view, values typeset at build time, in one
   data module shared by every explorer page, §13.23); clicking keeps it. Rows with one choice show it
@@ -2134,7 +2134,7 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
 
 - **Subnavigation.** The long pages `/open/`, `/lean/`, `/notes/` and `/dissent/` start, right below the main menu, with
   a subnavigation in the console's look (§6.3, `nav.lcars`): rows with a caption and rounded buttons, a second line
-  saying what or how much is there, atlas buttons in their family's hue. It holds plain links to the page's own sections
+  saying what or how much is there, atlas buttons with their sign (§13.30). It holds plain links to the page's own sections
   (anchors), so it works without JavaScript and with the keyboard; it is a `<nav>` with its own label, each row a list;
   nothing in it is pressed or current. Rows wrap on a phone; the colours are the site's, light and dark. `/open/`: the
   three parts and the atlases with open cells; `/lean/`: its sections and the atlases; `/notes/`: the three chapters
@@ -2413,6 +2413,32 @@ later) and no way to carry a value from one base of an atlas to another.
   $s\geq w\geq0$; Wilson–Østvær, Theorem 6.6). They replace the vanishing rule `bbx_alg_closed_negative_stems`. No odd
   prime: the atlas holds no $\ell$-complete values over $\mathbb{C}$ for odd $\ell$ that are not already stated over
   every perfect field.
+
+### 13.30 The signs of the atlases: rails and board (Konrad, 2026-12-16; implemented the same day)
+
+Konrad: "I like the LCARS inspiration, and I think we can take it a tiny bit further to have more of a visual identity in
+the atlas", with "some way of indicating stable vs unstable" and "another way for motivic->c2->classical". From the
+directions drawn the same day Konrad chose "Rails + board". `web/lib/signs.mjs` draws all of it; the key for readers is on
+`/conventions/#the-signs-of-the-atlases`.
+
+- **The sign.** Two facts, each a shape, so that neither needs a colour. *Theory*: one bar per theory that the maps lead on
+  to, motivic three, $C_2$ two, classical one; étale has dots, and the maps to it add no bar. *Kind*: unbroken bars for
+  stable, bars in pieces for unstable; η-periodic is stable with one gap. The colours `--t-motivic`, `--t-c2`,
+  `--t-classical`, `--t-etale` (light and dark, contrast at least 5.7:1 on page and panel) are used for the bars only:
+  text, borders and fills of an atlas take the site's colours, so an atlas never looks like a status. On the button of the
+  atlas shown the bars take the colour of the letters.
+- **Where.** Beside the atlas's name wherever an atlas is named as a place to go (breadcrumbs, lists, tables, cards, subnavigation,
+  drawer, concept map), `aria-hidden`, since the name says the same. Each drawing is in a page once and only if used.
+- **The rails.** On the explorer pages the same bars run over and beside the heading and the console, with the atlas's name
+  on them; they fade while another atlas is previewed. CSS borders and a mask, no script; on paper they print with
+  their cuts.
+- **The board.** The console's atlas buttons stand where the maps put them: theories from left to right, unstable over
+  stable, η inverted left of motivic stable. The arrows are the recorded maps between neighbours (`vocabularies.maps`),
+  named in the upper row; maps past a neighbour (motivic to classical, to étale) are on `/maps/` only. The words go below
+  74rem and while the drawer is open: the board then ends at the drawer, so that every atlas can still be reached with the
+  open cell. Below 46rem the board turns, theories downwards. The buttons are in the page row by row, so the
+  keyboard goes through them as they look. An atlas without a place in `PLACE` comes after the others.
+- The logo keeps its own colours.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

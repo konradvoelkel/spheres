@@ -104,6 +104,14 @@ The row *Coeff.* above each grid shows the groups with other coefficients: **ℤ
 
 A cell whose only value is localized differently shows nothing in that view. Rationalized values show only in the ℚ view. On the 2-primary base of the classical atlases, a cell with no value of its own shows the 2-completion of its integral value, computed the same way (views ℤ and ∧₂). Computed values are display only: they are not statements, are not carried to other atlases and have no Lean statement.
 
+## The signs of the atlases
+
+Every atlas has a sign of bars, beside its name and, as the rails around its heading, on its own pages. It says two things, each by its shape; the colours repeat the theories and are never needed.
+
+{{signs_table}}
+
+The buttons above each grid stand where the maps put the atlases: the theories from motivic to étale in a row, the unstable atlases over the stable ones. The arrows are the maps between neighbours; all maps are on [Maps](/maps/).
+
 ## Legend of the grid
 
 | mark | meaning |

@@ -8,7 +8,7 @@
 
 const SKIP = /^(?:sr-only|katex-mathml|tx)$/;
 const BLOCK = new Set(["br", "p", "div", "li", "ul", "ol", "details", "summary", "pre", "dl", "dt", "dd"]);
-const VOID = new Set(["br", "wbr", "img", "hr", "input"]);
+const VOID = new Set(["br", "wbr", "img", "hr", "input", "use"]);
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", thinsp: " " };
 const decode = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|\w+);/gi, (m, e) => (e[0] !== "#" ? ENT[e] ?? "x"
   : String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1))));
@@ -64,6 +64,8 @@ export function cellLines(html) {
     if (cls.includes("legend")) frame.scale *= 0.9;
     if (cls.includes("to-row")) frame.scale *= 0.7;
     if (cls.includes("badge") || cls.includes("guess-val")) { flush(); word = 1.3; open = true; frame.solid = frame.whole = frame.ends = true; }
+    if (cls.includes("tag")) { flush(); frame.solid = frame.ends = true; } // an atlas's name with its sign
+    if (cls.includes("sg")) { word += 1.9; open = true; }
     if (t === "summary") { word = 1.3; open = true; }
     if (attrs.includes("data-vote-key")) { lines.at(-1).push(6); } // the two buttons app.js puts there
     stack.push(frame);

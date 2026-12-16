@@ -1762,3 +1762,51 @@ test("tables: no column of short words is squeezed, at desktop and phone width",
     await ctx.close();
   }
 });
+
+// The signs of the atlases, the rails and the board (SPEC §13.30).
+test("the board: atlases where the maps put them, at every width, and rails that say stable or unstable", async ({ page }) => {
+  const at = (id) => page.locator(`.board a[data-atlas="${id}"]`).evaluate((a) => { const r = a.getBoundingClientRect(); return [r.left, r.top]; });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/motivic-unstable/");
+  let [mu, cu, ms, cs] = [await at("motivic_unstable"), await at("classical_unstable"), await at("motivic_stable"), await at("classical_stable")];
+  expect(mu[0]).toBeLessThan(cu[0]);
+  expect(Math.abs(mu[1] - cu[1])).toBeLessThan(2);
+  expect(mu[1]).toBeLessThan(ms[1]);
+  expect(Math.abs(cu[0] - cs[0])).toBeLessThan(2);
+  await expect(page.locator(".frame .rails i")).toHaveCount(3);
+  await expect(page.locator(".frame")).toHaveAttribute("data-kind", "unstable");
+  expect(await page.locator(".rails").evaluate((r) => getComputedStyle(r).maskImage)).toContain("repeating-linear-gradient");
+  for (const w of [1280, 1190, 1024, 768, 660, 390]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto("/motivic-unstable/");
+    if (w < 640) await page.locator("[data-lc-toggle]").click();
+    const fit = await page.locator(".board").evaluate((b) => [b.scrollWidth - b.clientWidth, document.documentElement.scrollWidth - innerWidth]);
+    expect(Math.max(...fit), `width ${w}`).toBeLessThanOrEqual(1);
+  }
+  // turned on the phone: theories downwards, stable to the right
+  [mu, cu, ms] = [await at("motivic_unstable"), await at("classical_unstable"), await at("motivic_stable")];
+  expect(mu[1]).toBeLessThan(cu[1]);
+  expect(mu[0]).toBeLessThan(ms[0]);
+  // the open drawer covers no atlas and moves nothing down
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/motivic-unstable/");
+  const gridTop = () => page.locator("#grid").evaluate((g) => Math.round(g.getBoundingClientRect().top + scrollY));
+  const before = await gridTop();
+  await page.locator("#grid button.cell").first().click();
+  await expect(page.locator("#drawer")).toBeVisible();
+  const [end, drawer] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll(".board > a")].map((a) => a.getBoundingClientRect().right)), document.querySelector("#drawer").getBoundingClientRect().left]);
+  expect(end).toBeLessThanOrEqual(drawer);
+  expect(Math.abs(await gridTop() - before)).toBeLessThanOrEqual(2);
+  await page.goto("/classical-stable/");
+  await expect(page.locator(".frame .rails i")).toHaveCount(1);
+  expect(await page.locator(".rails").evaluate((r) => getComputedStyle(r).maskImage)).toBe("none");
+});
+
+test("every sign on a page has its drawing", async ({ page }) => {
+  for (const path of ["/", "/maps/", "/conventions/", "/open/", "/lean/", "/tables/", "/classical-unstable/s/10/"]) {
+    await page.goto(path);
+    const [n, missing] = await page.evaluate(() => { const u = [...document.querySelectorAll("svg.sg use")]; return [u.length, u.filter((x) => !document.querySelector(x.getAttribute("href"))).length]; });
+    expect(n, path).toBeGreaterThan(0);
+    expect(missing, path).toBe(0);
+  }
+});
