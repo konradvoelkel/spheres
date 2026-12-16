@@ -13,6 +13,8 @@ public import Mathlib.RingTheory.Valuation.Extension
 
 ## Main results
 
+* `Valuation.le_one_iff_zero_le_ord`, `Valuation.lt_one_iff_zero_lt_ord`: the valuation ring and its
+  maximal ideal in terms of the order.
 * `Valuation.ord_eq_zero_of_eq_one`, `Valuation.eq_one_of_ord_eq_zero`: the elements of order zero
   are those of value one.
 * `Valuation.ord_algebraMap_eq_mul_ord`: along an extension of `ℤᵐ⁰`-valued valuations the order is
@@ -39,6 +41,12 @@ theorem le_one_iff_zero_le_ord {x : F} (hx : x ≠ 0) : v x ≤ 1 ↔ 0 ≤ v.or
     WithZero.exp_le_exp]
   omega
 
+/-- A non-zero element lies in the maximal ideal exactly when its order is positive. -/
+theorem lt_one_iff_zero_lt_ord {x : F} (hx : x ≠ 0) : v x < 1 ↔ 0 < v.ord x := by
+  rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hx), ← WithZero.exp_zero,
+    WithZero.exp_lt_exp]
+  omega
+
 variable {v} in
 /-- An element of value one has order zero. -/
 theorem ord_eq_zero_of_eq_one {x : F} (h : v x = 1) : v.ord x = 0 := by
@@ -48,6 +56,14 @@ variable {v} in
 /-- A non-zero element of order zero has value one. -/
 theorem eq_one_of_ord_eq_zero {x : F} (hx : x ≠ 0) (h : v.ord x = 0) : v x = 1 := by
   rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 hx), h, neg_zero, WithZero.exp_zero]
+
+/-- If the units of a field map to elements of order zero, the field maps into the valuation
+ring. -/
+theorem map_le_one_of_forall_ord_eq_zero {K : Type*} [Field K] (φ : K →+* F)
+    (h : ∀ a : Kˣ, v.ord (φ a) = 0) (a : K) : v (φ a) ≤ 1 := by
+  rcases eq_or_ne a 0 with rfl | ha
+  · simp
+  · exact (le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2 (h (Units.mk0 a ha)).ge
 
 /-- A homomorphism of fields that multiplies the orders by a positive number is an extension of
 valuations. -/

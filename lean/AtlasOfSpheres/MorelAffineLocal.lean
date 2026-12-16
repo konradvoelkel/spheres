@@ -170,7 +170,7 @@ theorem gauss_valuation_algebraMap (x : A) : u (algebraMap A (RatFunc F) x) ≤ 
       u (algebraMap A (RatFunc F) x) = u (gaussEv v a) := fun x ↦ by
     obtain ⟨a, s, hs, hs', h1, h2⟩ := exists_fraction_affine Q A hev x
     have hu1 : u (gaussEv v s) = 1 := hu.valuation_ev_eq_one
-      ((map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 hs)
+      (RatFunc.algebraMap_ne_zero hs)
     exact ⟨a, s, hs', h1, by rw [← h2, map_mul, hu1, mul_one]⟩
   have hle : ∀ x : A, u (algebraMap A (RatFunc F) x) ≤ 1 := fun x ↦ by
     obtain ⟨a, -, -, -, h⟩ := key x
@@ -183,7 +183,7 @@ theorem gauss_valuation_algebraMap (x : A) : u (algebraMap A (RatFunc F) x) ≤ 
     have ha : resPoly v a = 0 := by
       by_contra h0
       exact (h ▸ hlt).ne (hu.valuation_ev_eq_one
-        ((map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 h0))
+        (RatFunc.algebraMap_ne_zero h0))
     rw [Ideal.mem_span_singleton]
     refine (isUnit_algebraMap_of_not_dvd Q A hs).dvd_mul_right.1 (h1 ▸ ?_)
     exact _root_.map_dvd _ ((C_uniformizer_dvd_iff hϖ _).2 ha)
@@ -328,7 +328,7 @@ theorem exists_heightOnePoint_of_meets {Pm : MonicIrreducible F} (h : Meets Q Pm
     exact (y.valuation_algebraMap_lt_one_iff _ _).2 (Ideal.mem_span_singleton_self _)
   rcases valuation_of_heightOnePoint hϖ hu Q A hev y with ⟨-, h⟩ | ⟨-, Pm', -, h⟩
   · rw [h, hu.valuation_ev_eq_one
-      ((map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 hprim)] at hlt
+      (RatFunc.algebraMap_ne_zero hprim)] at hlt
     exact absurd hlt (lt_irrefl _)
   · refine ⟨y, h.trans (congrArg _ (MonicIrreducible.eq_of_dvd ?_))⟩
     rw [h] at hlt

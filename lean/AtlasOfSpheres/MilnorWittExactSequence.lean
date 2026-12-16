@@ -142,10 +142,8 @@ theorem residueHom_surjective : Function.Surjective P.residueHom := by
   obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective y
   set f : RatFunc F := (x : RatFunc F) with hf
   have hx : P.valuation f ≤ 1 := x.2
-  have hfd : f * algebraMap F[X] (RatFunc F) f.denom = algebraMap F[X] (RatFunc F) f.num := by
-    conv_lhs => lhs; rw [← RatFunc.num_div_denom f]
-    exact div_mul_cancel₀ _
-      ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 f.denom_ne_zero)
+  have hfd : f * algebraMap F[X] (RatFunc F) f.denom = algebraMap F[X] (RatFunc F) f.num :=
+    (eq_div_iff (RatFunc.algebraMap_ne_zero f.denom_ne_zero)).1 (RatFunc.num_div_denom f).symm
   have hd : ¬ (P : F[X]) ∣ f.denom := fun hd ↦ by
     have hn : ¬ (P : F[X]) ∣ f.num := fun hn ↦
       P.2.2.not_isUnit ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd' hn hd)
@@ -200,8 +198,8 @@ theorem finite_setOf_ord_ne_zero (f : (RatFunc F)ˣ) :
   have h₁ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).num) h.1
   have h₂ := P.ord_algebraMap_eq_zero (p := (f : RatFunc F).denom) h.2
   conv_lhs => rw [← RatFunc.num_div_denom (f : RatFunc F)]
-  rw [Valuation.ord_div _ ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hn)
-    ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hd), h₁, h₂, sub_zero]
+  rw [Valuation.ord_div _ (RatFunc.algebraMap_ne_zero hn)
+    (RatFunc.algebraMap_ne_zero hd), h₁, h₂, sub_zero]
 
 end MonicIrreducible
 
@@ -647,13 +645,46 @@ theorem finite_setOf_morelResidue_ne_zero (x : MilnorWittK (RatFunc F)) :
   simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq, not_not] at hc
   exact hP ((morelResidue_eq_zero_iff _ _ _ _).2 (hS _ _ P.ord_unit fun a ha ↦ hc a ha))
 
+/-- The residues at the points of degree `d + 1` may be prescribed, by a class `∑ [P] b_P` with
+`b_P ∈ L_d`. -/
+private theorem exists_mem_forall_natDegree_eq_morelResidue_eq (d : ℕ)
+    (y : (P : MonicIrreducible F) →
+      MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring))
+    (hfin : {P | y P ≠ 0}.Finite) :
+    ∃ x ∈ polyFiltration F (d + 1), ∀ P : MonicIrreducible F, (P : F[X]).natDegree = d + 1 →
+      morelResidue P.valuation P.unit P.ord_unit x = y P := by
+  classical
+  set S : Finset (MonicIrreducible F) :=
+    hfin.toFinset.filter fun P ↦ (P : F[X]).natDegree = d + 1 with hS
+  have hb : ∀ P : MonicIrreducible F, ∃ b ∈ polyFiltration F d, (P : F[X]).natDegree = d + 1 →
+      milnorWittSpecialization P.valuation P.unit P.ord_unit b = y P := fun P ↦ by
+    by_cases h : (P : F[X]).natDegree = d + 1
+    · obtain ⟨b, hb, e⟩ := lift_residueField P d h (y P)
+      exact ⟨b, hb, fun _ ↦ e⟩
+    · exact ⟨0, zero_mem _, fun h' ↦ absurd h' h⟩
+  choose b hbm hbs using hb
+  refine ⟨∑ P ∈ S, sym P.unit * b P, sum_mem fun P hP ↦ ?_, fun Q hQ ↦ ?_⟩
+  · refine mul_mem (sym_mem_polyFiltration ?_) (polyFiltration_mono (Nat.le_succ d) (hbm P))
+    exact Subgroup.subset_closure ⟨P, (Finset.mem_filter.1 hP).2.le, rfl⟩
+  have hlt : d < (Q : F[X]).natDegree := by omega
+  rw [map_sum]
+  by_cases hQS : Q ∈ S
+  · rw [Finset.sum_eq_single_of_mem Q hQS fun P _ hP ↦
+      morelResidue_sym_unit_mul_of_ne hP hlt (hbm P), morelResidue_sym_unit_mul Q hlt (hbm Q),
+      hbs Q hQ]
+  · have hy : y Q = 0 := by
+      by_contra h
+      exact hQS (Finset.mem_filter.2 ⟨hfin.mem_toFinset.2 h, hQ⟩)
+    rw [hy]
+    exact Finset.sum_eq_zero fun P hP ↦
+      morelResidue_sym_unit_mul_of_ne (fun e : P = Q ↦ hQS (e ▸ hP)) hlt (hbm P)
+
 private theorem exists_mem_forall_morelResidue_eq (d : ℕ)
     (y : (P : MonicIrreducible F) →
       MilnorWittK (IsLocalRing.ResidueField P.valuation.valuationSubring))
     (hd : ∀ P, y P ≠ 0 → (P : F[X]).natDegree ≤ d) (hfin : {P | y P ≠ 0}.Finite) :
     ∃ x ∈ polyFiltration F d,
       ∀ P : MonicIrreducible F, morelResidue P.valuation P.unit P.ord_unit x = y P := by
-  classical
   induction d generalizing y with
   | zero =>
     refine ⟨0, zero_mem _, fun P ↦ ?_⟩
@@ -663,35 +694,7 @@ private theorem exists_mem_forall_morelResidue_eq (d : ℕ)
     have := P.natDegree_pos
     omega
   | succ d ih =>
-    set S : Finset (MonicIrreducible F) :=
-      hfin.toFinset.filter fun P ↦ (P : F[X]).natDegree = d + 1 with hS
-    have hb : ∀ P : MonicIrreducible F, ∃ b ∈ polyFiltration F d, (P : F[X]).natDegree = d + 1 →
-        milnorWittSpecialization P.valuation P.unit P.ord_unit b = y P := fun P ↦ by
-      by_cases h : (P : F[X]).natDegree = d + 1
-      · obtain ⟨b, hb, e⟩ := lift_residueField P d h (y P)
-        exact ⟨b, hb, fun _ ↦ e⟩
-      · exact ⟨0, zero_mem _, fun h' ↦ absurd h' h⟩
-    choose b hbm hbs using hb
-    set x₁ := ∑ P ∈ S, sym P.unit * b P with hx₁
-    have hSd : ∀ P ∈ S, (P : F[X]).natDegree = d + 1 := fun P hP ↦ (Finset.mem_filter.1 hP).2
-    have hx₁m : x₁ ∈ polyFiltration F (d + 1) := sum_mem fun P hP ↦ by
-      refine mul_mem (sym_mem_polyFiltration ?_)
-        (polyFiltration_mono (Nat.le_succ d) (hbm P))
-      exact Subgroup.subset_closure ⟨P, (hSd P hP).le, rfl⟩
-    have htop : ∀ Q : MonicIrreducible F, (Q : F[X]).natDegree = d + 1 →
-        morelResidue Q.valuation Q.unit Q.ord_unit x₁ = y Q := fun Q hQ ↦ by
-      have hlt : d < (Q : F[X]).natDegree := by omega
-      rw [hx₁, map_sum]
-      by_cases hQS : Q ∈ S
-      · rw [Finset.sum_eq_single_of_mem Q hQS fun P _ hP ↦
-          morelResidue_sym_unit_mul_of_ne hP hlt (hbm P), morelResidue_sym_unit_mul Q hlt (hbm Q),
-          hbs Q hQ]
-      · have hy : y Q = 0 := by
-          by_contra h
-          exact hQS (Finset.mem_filter.2 ⟨hfin.mem_toFinset.2 h, hQ⟩)
-        rw [hy]
-        exact Finset.sum_eq_zero fun P hP ↦
-          morelResidue_sym_unit_mul_of_ne (fun e : P = Q ↦ hQS (e ▸ hP)) hlt (hbm P)
+    obtain ⟨x₁, hx₁m, htop⟩ := exists_mem_forall_natDegree_eq_morelResidue_eq d y hfin
     obtain ⟨x₂, hx₂m, hx₂⟩ := ih
       (fun Q ↦ y Q - morelResidue Q.valuation Q.unit Q.ord_unit x₁)
       (fun Q hQ ↦ by

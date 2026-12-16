@@ -89,7 +89,7 @@ theorem exists_eq_valuation {ν : Valuation (RatFunc F) ℤᵐ⁰}
 /-- Only finitely many points lie on the zeros of a polynomial `q ≠ 0`. -/
 theorem finite_setOf_dvd {q : F[X]} (hq : q ≠ 0) :
     {P : MonicIrreducible F | (P : F[X]) ∣ q}.Finite := by
-  have h0 := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hq
+  have h0 := RatFunc.algebraMap_ne_zero hq
   refine (finite_setOf_ord_ne_zero (Units.mk0 _ h0)).subset fun P hP ho ↦ ?_
   exact ((P.valuation_algebraMap_lt_one_iff q).2 hP).ne (Valuation.eq_one_of_ord_eq_zero h0 ho)
 
@@ -113,7 +113,7 @@ theorem exists_primitive (Pm : MonicIrreducible F) :
     rw [map_zero] at ha
     exact mul_ne_zero (C_ne_zero.2 hd) Pm.2.2.ne_zero ha.symm
   obtain ⟨k, P, hP, -, e⟩ := exists_eq_C_pow_mul hϖ ha0
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   refine ⟨P, ((ϖ : F) ^ k)⁻¹ * d, ?_, hP⟩
   rw [e, map_mul, map_pow, fracPoly_C] at ha
   have h1 : C (((ϖ : F) ^ k)⁻¹) * C (ϖ : F) ^ k = 1 := by
@@ -229,7 +229,7 @@ theorem map_residue_gauss_C {m n : ℤ} (h : m + 1 = n) (a : T.obj F n) (t : Fˣ
         rw [coeff_C_zero] at h1
         obtain ⟨b, hb⟩ := h1
         have hb' : (w : F) = ϖ * (b : F) := congrArg Subtype.val hb
-        have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+        have hϖ0 := coe_uniformizer_ne_zero hϖ
         have hb0 : (b : F) ≠ 0 := fun h ↦ w.ne_zero (by rw [hb', h, mul_zero])
         rw [hb', Valuation.ord_mul v (v.ne_zero_iff.2 hϖ0) (v.ne_zero_iff.2 hb0), hϖ] at hw0
         have := (Valuation.le_one_iff_zero_le_ord v hb0).1 b.2
@@ -268,7 +268,7 @@ variable (Q : MonicIrreducible (IsLocalRing.ResidueField v.valuationSubring)) {k
 /-- `∂_Q ∘ ∂_{v[T]}` vanishes on constants. -/
 theorem gaussBoundary_C (a : T.obj F n) :
     T.gaussBoundary v hu Q h₁ h₂ (T.map RatFunc.C n a) = 0 := by
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   change T.residue Q.valuation Q.unit Q.ord_unit h₂
     (T.map ι m (T.residue u hu.uniformizer hu.ord_uniformizer h₁ (T.map RatFunc.C n a))) = 0
   rw [T.map_residue_gauss_C hϖ hu h₁ a (Units.mk0 _ hϖ0) hϖ rfl, T.residue_map_C]
@@ -468,7 +468,7 @@ theorem exists_forall_residue_eq
   obtain ⟨c, hc⟩ := hHA.exact (IsLocalRing.ResidueField v.valuationSubring) h₂ z' fun Q ↦ by
     rw [hz', map_sub, h Q, ← T.gaussBoundary_eq_sum hϖ hu Q h₁ h₂ hHA r x₀ hx₀]
     exact sub_self _
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   obtain ⟨a, ha⟩ := T.residue_surjective v (Units.mk0 _ hϖ0) hϖ h₁ c
   refine ⟨x₀ + T.map RatFunc.C n a, fun P ↦ ?_, ?_⟩
   · rw [map_add, hx₀ P, T.residue_map_C, add_zero]

@@ -341,10 +341,8 @@ theorem eq_valuation (w : Valuation F ℤᵐ⁰) (h1 : ∀ a : A, w (algebraMap 
     rw [Valuation.ord_mul _ (w.ne_zero_iff.2 hr0) (w.ne_zero_iff.2 (zpow_ne_zero _ ϖ.ne_zero)),
       Valuation.ord_zpow, hwr, zero_add]
   have hpos : 0 ≤ w.ord (ϖ : F) := by
-    have h := hint (ϖ : F) (by
-      rw [Valuation.valuation_eq_exp_neg_ord _ ((y.valuation F).ne_zero_iff.2 ϖ.ne_zero), hϖ,
-        ← WithZero.exp_zero, WithZero.exp_le_exp]
-      omega)
+    have h := hint (ϖ : F)
+      ((Valuation.le_one_iff_zero_le_ord _ ϖ.ne_zero).2 (hϖ.symm ▸ zero_le_one))
     rwa [Valuation.le_one_iff_zero_le_ord w ϖ.ne_zero] at h
   have he : w.ord (ϖ : F) = 1 := by
     have h := key t t.ne_zero
@@ -542,8 +540,8 @@ def quotientResidue [IsLocalRing A] (y : HeightOnePoint A) :
 theorem ker_quotientResidue [IsLocalRing A] (y : HeightOnePoint A)
     [IsDiscreteValuationRing (A ⧸ y.asIdeal)] :
     RingHom.ker y.quotientResidue = (closed (A ⧸ y.asIdeal)).asIdeal :=
-  IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _
-    (Ideal.Quotient.lift_surjective_of_surjective _ _ IsLocalRing.residue_surjective))
+  IsLocalRing.ker_eq_maximalIdeal _
+    (Ideal.Quotient.lift_surjective_of_surjective _ _ IsLocalRing.residue_surjective)
 
 /-- For a discrete valuation ring `B` with fraction field `L`: the residue field of the closed
 point is that of `B`. -/

@@ -186,7 +186,7 @@ theorem restrictAlong_field (χ : A →+* K) (hχ : Function.Surjective χ) {n :
     (hx : IsRegularParameters x) (α : S.unramifiedOn A F) :
     S.restrictAlong χ hχ F K α = S.flag x hx F χ hχ α := by
   have hmax : maximalIdeal A = RingHom.ker χ :=
-    (IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)).symm
+    (IsLocalRing.ker_eq_maximalIdeal χ hχ).symm
   have : IsLocalization.AtPrime A (maximalIdeal A) :=
     IsLocalization.self fun y hy ↦ notMem_maximalIdeal.1 hy
   exact S.restrictAlong_eq χ hχ F K (C := A) (maximalIdeal A) hmax χ hχ (fun _ ↦ rfl) x hx α
@@ -260,20 +260,11 @@ theorem restrictAlong_comp_equiv {A B C : Type u} [CommRing A] [IsRegularLocalRi
   have hE : ∀ a, E (algebraMap A C₁ a) = algebraMap B C₂ (e a) := fun a ↦
     IsLocalization.ringEquivOfRingEquiv_eq hmap a
   obtain ⟨n, x, hx⟩ := exists_isRegularParameters C₁
-  have hx' : IsRegularParameters fun i ↦ E (x i) := by
-    refine ⟨?_, ?_⟩
-    · have : IsLocalHom (E : C₁ →+* C₂) := ⟨fun a h ↦ by simpa using h.map E.symm⟩
-      have h : (maximalIdeal C₁).map (E : C₁ →+* C₂) = maximalIdeal C₂ :=
-        IsLocalRing.map_maximalIdeal_of_surjective _ E.surjective
-      rw [← h, ← hx.span_eq, Ideal.map_span, ← Set.range_comp]
-      rfl
-    · rw [← ringKrullDim_eq_of_ringEquiv E]
-      exact hx.ringKrullDim_eq
   obtain ⟨χ₁, hχ₁, hχ₁f⟩ := exists_residueMap (g.comp e.toRingHom) hf C₁ K P hP
   obtain ⟨χ₂, hχ₂, hχ₂f⟩ := exists_residueMap g hg C₂ K Q hQ
   rw [S.restrictAlong_eq (g.comp e.toRingHom) hf F K P hP χ₁ hχ₁ hχ₁f x hx α,
-    S.restrictAlong_eq g hg F' K Q hQ χ₂ hχ₂ hχ₂f _ hx' β]
-  refine S.flag_congr E x hx _ hx' (fun _ ↦ rfl) F F' θ (fun c ↦ ?_) χ₁ hχ₁ χ₂ hχ₂
+    S.restrictAlong_eq g hg F' K Q hQ χ₂ hχ₂ hχ₂f _ (hx.map_ringEquiv E) β]
+  refine S.flag_congr E x hx _ (hx.map_ringEquiv E) (fun _ ↦ rfl) F F' θ (fun c ↦ ?_) χ₁ hχ₁ χ₂ hχ₂
     (fun c ↦ ?_) _ _ hβ.symm
   · have h : θ.toRingHom.comp (algebraMap C₁ F) = (algebraMap C₂ F').comp E.toRingHom := by
       refine IsLocalization.ringHom_ext P.primeCompl (RingHom.ext fun a ↦ ?_)
@@ -401,13 +392,8 @@ theorem restrictAlong_mem {A B F K : Type u} [CommRing A] [IsRegularLocalRing A]
     let h : A ⧸ Ideal.span {π} →+* B := Ideal.Quotient.lift _ f fun a ha ↦ hle ha
     have hh : Function.Surjective h := Ideal.Quotient.lift_surjective_of_surjective _ _ hf
     obtain ⟨m, y, hy⟩ := exists_isRegularParameters (A ⧸ Ideal.span {π})
-    have hm : m < n := by
-      have hdim := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
-        (mem_nonZeroDivisors_of_ne_zero hπ)
-        (le_maximalIdeal (RingHom.ker_ne_top f) hπf)
-      rw [hy.ringKrullDim_eq, hx.ringKrullDim_eq] at hdim
-      have : m + 1 = n := by exact_mod_cast hdim
-      omega
+    have hm : m < n := Nat.lt_of_succ_le
+      (hx.succ_eq_of_quotient (le_maximalIdeal (RingHom.ker_ne_top f) hπf) hπ hy).le
     have key := S.restrictAlong_comp_step F (FractionRing (A ⧸ Ideal.span {π})) K
       (Ideal.Quotient.mk (Ideal.span {π})) Ideal.Quotient.mk_surjective Ideal.mk_ker hπ h hh α
     change S.restrictAlong f hf F K α = _ at key
@@ -444,13 +430,8 @@ theorem restrictAlong_comp {A B C F F' K : Type u} [CommRing A] [IsRegularLocalR
     let h : A ⧸ Ideal.span {π} →+* B := Ideal.Quotient.lift _ f fun a ha ↦ hle ha
     have hh : Function.Surjective h := Ideal.Quotient.lift_surjective_of_surjective _ _ hf
     obtain ⟨m, y, hy⟩ := exists_isRegularParameters (A ⧸ Ideal.span {π})
-    have hm : m < n := by
-      have hdim := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
-        (mem_nonZeroDivisors_of_ne_zero hπ)
-        (le_maximalIdeal (RingHom.ker_ne_top f) hπf)
-      rw [hy.ringKrullDim_eq, hx.ringKrullDim_eq] at hdim
-      have : m + 1 = n := by exact_mod_cast hdim
-      omega
+    have hm : m < n := Nat.lt_of_succ_le
+      (hx.succ_eq_of_quotient (le_maximalIdeal (RingHom.ker_ne_top f) hπf) hπ hy).le
     let F₁ := FractionRing (A ⧸ Ideal.span {π})
     have k1 := S.restrictAlong_comp_step F F₁ K (Ideal.Quotient.mk (Ideal.span {π}))
       Ideal.Quotient.mk_surjective Ideal.mk_ker hπ (g.comp h) (hg.comp hh) α

@@ -1,6 +1,7 @@
 import AtlasOfSpheres.MorelAffineLocal
 import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib.RingTheory.PowerSeries.Ideal
+import TauCeti.RingTheory.Valuation.Basic
 
 /-!
 # The axiom (B5) through a power series ring
@@ -75,15 +76,6 @@ theorem ord_map_heightOnePoint {A : Type*} [CommRing A] [IsDomain A] (y : Height
     (w.ne_zero_iff.2 (zpow_ne_zero _ hft)), Valuation.ord_zpow, h0, zero_add, mul_comm]
   rfl
 
-/-- The quotient of two principal units is a principal unit. -/
-theorem valuation_div_sub_one_lt {L Γ : Type*} [Field L] [LinearOrderedCommGroupWithZero Γ]
-    {w : Valuation L Γ} {a b : L} (ha : w (a - 1) < 1) (hb : w (b - 1) < 1) :
-    w (a / b - 1) < 1 := by
-  have hb1 : w b = 1 := by simpa using w.map_one_add_of_lt hb
-  have hb0 : b ≠ 0 := w.ne_zero_iff.1 (hb1.trans_ne one_ne_zero)
-  rw [div_sub_one hb0, map_div₀, hb1, div_one, ← sub_sub_sub_cancel_right a b 1]
-  exact w.map_sub_lt ha hb
-
 /-- Generators of the maximal ideal of a local ring, from one modulo a principal ideal. -/
 theorem maximalIdeal_eq_span_pair {A : Type*} [CommRing A] [IsLocalRing A] {I : Ideal A}
     [IsLocalRing (A ⧸ I)] {π y : A} (hI : I = Ideal.span {π})
@@ -139,9 +131,7 @@ theorem residue_map_eq_zero_of_comap {A B F L : Type u} [CommRing A] [IsDomain A
     have h0 : f (algebraMap A F π') ≠ 0 := (_root_.map_ne_zero f).2
       ((map_ne_zero_iff _ (IsFractionRing.injective A F)).2 fun h0 ↦
         p.asIdeal_ne_bot (by rw [hπ', h0, Ideal.span_singleton_eq_bot]))
-    rw [Valuation.valuation_eq_exp_neg_ord _ ((q.valuation L).ne_zero_iff.2 h0),
-      ← WithZero.exp_zero, WithZero.exp_lt_exp] at hlt
-    omega
+    exact (Valuation.lt_one_iff_zero_lt_ord _ h0).1 hlt
   obtain ⟨e, he⟩ := Int.eq_ofNat_of_zero_le hpos.le
   obtain ⟨κf, -, hB⟩ := T.residue_map f (p.valuation F) (q.valuation L)
     (p.unit F π' hπ') (p.ord_unit F π' hπ') t ht e (by omega) (fun r ↦ by rw [hord r, he]) h
@@ -625,7 +615,7 @@ theorem ord_gaussEv_entry_of_isLift {u : Valuation (RatFunc D.K) ℤᵐ⁰}
       RatFunc (IsLocalRing.ResidueField D.v.valuationSubring)}
     (hu : IsLift (gaussEv D.v) (gaussRed D.v) (C D.ϖ) u ι) :
     u.ord (gaussEv D.v (w.entry c)) = 0 :=
-  hu.ord_ev_eq_zero <| (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2
+  hu.ord_ev_eq_zero <| RatFunc.algebraMap_ne_zero
     (w.resPoly_entry_ne_zero hc)
 
 /-- The entries are units at the points through `X = 0` that are not on the modulus. -/
@@ -926,7 +916,7 @@ theorem exists_lineApproximation (hS : T.Substitution) {A : Type u} [CommRing A]
         ringHomOfModel_algebraMap, e₁, e₂]
       field_simp
     rw [e]
-    exact valuation_div_sub_one_lt h₁ h₂
+    exact Valuation.map_div_sub_one_lt_one _ h₁ h₂
 
 /-- **The inclusion `⊆` of (B5)**, for a ring with enough models: the residue at `(π)` of a class
 that is unramified at all other points of codimension one is unramified at the closed point of the

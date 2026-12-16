@@ -82,8 +82,8 @@ theorem ord_ratFuncMap (P : MonicIrreducible F) (R : MonicIrreducible E)
     have hbm : b.map φ ≠ 0 := (Polynomial.map_ne_zero_iff φ.injective).2 hb0
     have hP : algebraMap F[X] (RatFunc F) P.1 ≠ 0 := P.unit.ne_zero
     have hR : algebraMap E[X] (RatFunc E) R.1 ≠ 0 := R.unit.ne_zero
-    have hbF := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hb0
-    have hbE := (map_ne_zero_iff _ (RatFunc.algebraMap_injective E)).2 hbm
+    have hbF := RatFunc.algebraMap_ne_zero hb0
+    have hbE := RatFunc.algebraMap_ne_zero hbm
     have h1 : R.valuation.ord (algebraMap E[X] (RatFunc E) R.1) = 1 := R.ord_unit
     have h2 : P.valuation.ord (algebraMap F[X] (RatFunc F) P.1) = 1 := P.ord_unit
     rw [Polynomial.map_mul, Polynomial.map_pow, ← h, map_mul, map_mul, map_pow, map_pow,
@@ -97,11 +97,11 @@ theorem ord_ratFuncMap (P : MonicIrreducible F) (R : MonicIrreducible E)
   · simp
   have hn : f.num ≠ 0 := RatFunc.num_ne_zero hf
   have hd : f.denom ≠ 0 := f.denom_ne_zero
-  have hnF := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hn
-  have hdF := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 hd
-  have hnE := (map_ne_zero_iff _ (RatFunc.algebraMap_injective E)).2
+  have hnF := RatFunc.algebraMap_ne_zero hn
+  have hdF := RatFunc.algebraMap_ne_zero hd
+  have hnE := RatFunc.algebraMap_ne_zero
     ((Polynomial.map_ne_zero_iff φ.injective).2 hn)
-  have hdE := (map_ne_zero_iff _ (RatFunc.algebraMap_injective E)).2
+  have hdE := RatFunc.algebraMap_ne_zero
     ((Polynomial.map_ne_zero_iff φ.injective).2 hd)
   conv_lhs => rw [← RatFunc.num_div_denom f, map_div₀, ratFuncMap_algebraMap,
     ratFuncMap_algebraMap]
@@ -140,7 +140,7 @@ theorem ord_ratFuncMap_eq_zero (R : MonicIrreducible E)
     (hR : ∀ a : F[X], a ≠ 0 → ¬ (R : E[X]) ∣ a.map φ) {f : RatFunc F} (hf : f ≠ 0) :
     R.valuation.ord (ratFuncMap φ f) = 0 := by
   have hmap {q : F[X]} (hq : q ≠ 0) : algebraMap E[X] (RatFunc E) (q.map φ) ≠ 0 :=
-    (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2
+    RatFunc.algebraMap_ne_zero
       ((Polynomial.map_ne_zero_iff φ.injective).2 hq)
   have hn := RatFunc.num_ne_zero hf
   have hd := f.denom_ne_zero

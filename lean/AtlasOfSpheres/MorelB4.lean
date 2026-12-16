@@ -300,6 +300,12 @@ variable {v} in
 theorem uniformizer_ne_zero {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) : ϖ ≠ 0 :=
   fun h ↦ by simp [h] at hϖ
 
+variable {v} in
+/-- `uniformizer_ne_zero` in the field `F`. -/
+theorem coe_uniformizer_ne_zero {ϖ : v.valuationSubring} (hϖ : v.ord (ϖ : F) = 1) :
+    (ϖ : F) ≠ 0 :=
+  fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+
 /-- A valuation with an element of order one has a discrete valuation ring. -/
 theorem isDiscreteValuationRing_of_ord_eq_one {ϖ : v.valuationSubring}
     (hϖ : v.ord (ϖ : F) = 1) : IsDiscreteValuationRing v.valuationSubring :=
@@ -437,8 +443,8 @@ theorem hfrac_gauss (r : RatFunc F) : ∃ a b : v.valuationSubring[X],
     rw [map_mul, hb, fracPoly_C, C_mul]
     ring
   have hc : algebraMap F[X] (RatFunc F) (C ((d : F) * e)) ≠ 0 :=
-    (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 (C_ne_zero.2 (mul_ne_zero hd he))
-  have hden := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 r.denom_ne_zero
+    RatFunc.algebraMap_ne_zero (C_ne_zero.2 (mul_ne_zero hd he))
+  have hden := RatFunc.algebraMap_ne_zero r.denom_ne_zero
   refine ⟨a * C e, b * C d, ?_, ?_⟩
   · change algebraMap _ _ (fracPoly v (b * C d)) ≠ 0
     rw [h2, map_mul]
@@ -508,7 +514,7 @@ omit hϖ in
 theorem ord_gaussEv_primitive : Pm.valuation.ord (gaussEv v P) = 1 := by
   have hc := leading_ne_zero hP hprim
   have hC : algebraMap F[X] (RatFunc F) (C c) ≠ 0 :=
-    (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 (C_ne_zero.2 hc)
+    RatFunc.algebraMap_ne_zero (C_ne_zero.2 hc)
   change Pm.valuation.ord (algebraMap F[X] (RatFunc F) (fracPoly v P)) = 1
   have h0 : Pm.valuation.ord (algebraMap F[X] (RatFunc F) (C c)) = 0 := by
     rw [RatFunc.algebraMap_C]
@@ -588,7 +594,7 @@ theorem exists_isLift_point : ∃
       IsLocalRing.ResidueField Q.valuation.valuationSubring),
     IsLift (pointEv v Pm) (pointRed v Q) (C ϖ) w ι := by
   have := isDiscreteValuationRing_of_ord_eq_one v hϖ
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h ↦ uniformizer_ne_zero hϖ (Subtype.ext h)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   refine exists_isLift (pointEv v Pm) (pointRed v Q) (C ϖ)
     (fun a ha ↦ hker_point hPQ (dvd_of_pointEv_eq_zero hϖ hP hprim ha))
     (pointEv_C ϖ hϖ0) ?_ hfrac_point (hmax_point hϖ hP hPQ hQR)

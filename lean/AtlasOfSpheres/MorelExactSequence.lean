@@ -51,7 +51,7 @@ def valuation : Valuation (RatFunc F) ℤᵐ⁰ := P.heightOneSpectrum.valuation
 /-- `P` as a unit of `F(T)`. -/
 def unit : (RatFunc F)ˣ :=
   Units.mk0 (algebraMap F[X] (RatFunc F) P)
-    ((map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2 P.2.2.ne_zero)
+    (RatFunc.algebraMap_ne_zero P.2.2.ne_zero)
 
 /-- `P` has order one for its valuation. -/
 theorem ord_unit : P.valuation.ord (P.unit : RatFunc F) = 1 := by
@@ -69,11 +69,8 @@ def constantResidue {F : Type*} [Field F] (v : Valuation (RatFunc F) ℤᵐ⁰)
     ((RatFunc.C : F →+* RatFunc F).codRestrict v.valuationSubring.toSubring h)
 
 /-- The constants are integral for the `T`-adic valuation. -/
-theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  exact (Valuation.le_one_iff_zero_le_ord _ ((_root_.map_ne_zero _).2 hc)).2
-    (ord_tAdic_C F (Units.mk0 c hc)).ge
+theorem tAdic_C_le_one {F : Type*} [Field F] (c : F) : tAdic F (RatFunc.C c) ≤ 1 :=
+  (tAdic F).map_le_one_of_forall_ord_eq_zero RatFunc.C (ord_tAdic_C F) c
 
 theorem constantResidue_tAdic_surjective {F : Type*} [Field F] :
     Function.Surjective (constantResidue (tAdic F) tAdic_C_le_one) := fun y ↦ by

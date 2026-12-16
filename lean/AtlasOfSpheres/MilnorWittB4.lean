@@ -60,7 +60,7 @@ variable {F : Type u} [Field F] {v : Valuation F ℤᵐ⁰} {ϖ : v.valuationSub
 
 private theorem gaussRed_ne_zero {G : v.valuationSubring[X]} (h : resPoly v G ≠ 0) :
     gaussRed v G ≠ 0 :=
-  (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 h
+  RatFunc.algebraMap_ne_zero h
 
 private theorem resPoly_ne_zero_of_not_dvd {G : v.valuationSubring[X]}
     (h : ¬ Q.1 ∣ resPoly v G) : resPoly v G ≠ 0 :=
@@ -196,7 +196,7 @@ omit hϖ in
 /-- `∂_Q ∘ ∂_{v[T]}` vanishes on the constants. -/
 theorem mwBoundary_map_C (hϖ : v.ord (ϖ : F) = 1) (x : MilnorWittK F) :
     mwBoundary hu Q (map RatFunc.C x) = 0 := by
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h0 ↦ uniformizer_ne_zero hϖ (Subtype.ext h0)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   obtain ⟨a, ha, b, hb, rfl⟩ :=
     exists_eq_add_sym_mul_of_ord_eq_one v (π := Units.mk0 (ϖ : F) hϖ0) hϖ x
   -- constant units of `O` are units for `v[T]`, with residues in the constants of `κ(T)`
@@ -601,12 +601,12 @@ theorem vanishesBelow (d : ℕ) : VanishesBelow Q hu d := by
   induction d using Nat.strong_induction_on with
   | _ d ih =>
   rintro P' ⟨P, c, hP, hprim, hPd, hQP⟩ x hx
-  have hne : gaussEv v P ≠ 0 := (map_ne_zero_iff _ (RatFunc.algebraMap_injective F)).2
+  have hne : gaussEv v P ≠ 0 := RatFunc.algebraMap_ne_zero
     ((map_ne_zero_iff _ (fracPoly_injective v)).2 fun h ↦ hprim (by rw [h, map_zero]))
   set p : (RatFunc F)ˣ := Units.mk0 _ hne with hp'
   have hpP : (p : RatFunc F) = gaussEv v P := rfl
   have hp : P'.valuation.ord (p : RatFunc F) = 1 := ord_gaussEv_primitive hP hprim
-  have hϖ0 : (ϖ : F) ≠ 0 := fun h0 ↦ uniformizer_ne_zero hϖ (Subtype.ext h0)
+  have hϖ0 := coe_uniformizer_ne_zero hϖ
   set π' := Units.mk0 _ (pointEv_C (Pm := P') ϖ hϖ0)
   set D : Set (RatFunc (IsLocalRing.ResidueField v.valuationSubring))ˣ :=
     {z | Q.valuation.ord (z : RatFunc (IsLocalRing.ResidueField v.valuationSubring)) = 0} with hD
@@ -672,7 +672,7 @@ theorem mwBoundary_eq_neg {R : (IsLocalRing.ResidueField v.valuationSubring)[X]}
   · obtain ⟨hs, hcomp⟩ := map_specialization_specialization hu Q hw hPm p hp hb
     have hr : algebraMap (IsLocalRing.ResidueField v.valuationSubring)[X]
         (RatFunc (IsLocalRing.ResidueField v.valuationSubring)) R ≠ 0 :=
-      (map_ne_zero_iff _ (RatFunc.algebraMap_injective _)).2 fun h ↦ hQR (h ▸ dvd_zero _)
+      RatFunc.algebraMap_ne_zero fun h ↦ hQR (h ▸ dvd_zero _)
     have hr0 : Q.valuation.ord (Units.mk0 _ hr : RatFunc _) = 0 := Q.ord_algebraMap_eq_zero hQR
     have hpbar : ((Units.mk0 _ hr * Q.unit :
         (RatFunc (IsLocalRing.ResidueField v.valuationSubring))ˣ) :

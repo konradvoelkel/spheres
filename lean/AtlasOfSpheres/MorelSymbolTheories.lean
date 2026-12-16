@@ -364,7 +364,7 @@ theorem milnorWittTheta_sym_eq_of_div {x y : Kˣ} (h : v ((x : K) / y - 1) < 1) 
     milnorWittTheta v t ht (sym x) = milnorWittTheta v t ht (sym y) := by
   set w : Kˣ := x / y with hw
   rw [← Units.val_div_eq_div_val, ← hw] at h
-  have hw1 : v (w : K) = 1 := by simpa using v.map_one_add_of_lt h
+  have hw1 : v (w : K) = 1 := v.map_eq_one_of_sub_one_lt_one h
   have hwo : v.ord (w : K) = 0 := Valuation.ord_eq_zero_of_eq_one hw1
   have hwr : v.unitPartResidue t ht w = 1 := by
     refine Units.ext ?_

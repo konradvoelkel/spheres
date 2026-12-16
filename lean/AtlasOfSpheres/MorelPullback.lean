@@ -42,6 +42,18 @@ namespace AtlasOfSpheres
 
 /-! ### Homomorphisms that carry parameters to parameters -/
 
+/-- A homomorphism from a noetherian local ring to a domain is injective if its kernel lies in an
+ideal `(ϖ)` with `ϖ` in the maximal ideal but not in the kernel (Nakayama's lemma). -/
+theorem injective_of_ker_le_span {A C : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    [CommRing C] [IsDomain C] (φ : A →+* C) {ϖ : A} (hϖ : ϖ ∈ maximalIdeal A) (h0 : φ ϖ ≠ 0)
+    (h : ∀ a, φ a = 0 → a ∈ Ideal.span {ϖ}) : Function.Injective φ := by
+  refine (RingHom.injective_iff_ker_eq_bot φ).2 <| Submodule.eq_bot_of_le_smul_of_le_jacobson
+    (maximalIdeal A) _ (RingHom.ker φ).fg_of_isNoetherianRing (fun a ha ↦ ?_)
+    (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge
+  obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton.1 (h a ha)
+  rw [RingHom.mem_ker, map_mul] at ha
+  exact Submodule.smul_mem_smul hϖ ((mul_eq_zero.1 ha).resolve_left h0)
+
 /-- A homomorphism of regular local rings that carries a regular system of parameters of the
 source to the first members of one of the target is injective (Krull's intersection theorem). -/
 theorem IsRegularParameters.injective_of_castLE {d : ℕ} : ∀ {A C : Type u} [CommRing A]
@@ -52,9 +64,7 @@ theorem IsRegularParameters.injective_of_castLE {d : ℕ} : ∀ {A C : Type u} [
   induction d with
   | zero =>
     intro A C _ _ _ _ _ _ φ n h x hx z hz hzx
-    have h0 : maximalIdeal A = ⊥ := by
-      rw [← hx.span_eq, Set.range_eq_empty, Ideal.span_empty]
-    let := (IsLocalRing.isField_iff_maximalIdeal_eq.2 h0).toField
+    let := hx.isField.toField
     exact φ.injective
   | succ d ih =>
     intro A C _ _ _ _ _ _ φ n h x hx z hz hzx
@@ -73,29 +83,11 @@ theorem IsRegularParameters.injective_of_castLE {d : ℕ} : ∀ {A C : Type u} [
           Ideal.Quotient.mk _ (φ (x i.succ))
         rw [← hzx i.succ]
         rfl)
-    have hmem : ∀ a, φ a = 0 → a ∈ Ideal.span {x 0} := fun a ha ↦ by
-      rw [← Ideal.Quotient.eq_zero_iff_mem]
-      apply hinj
-      rw [map_zero, Ideal.quotientMap_mk, ha, map_zero]
-    have hz0 : z 0 ≠ 0 := hz.apply_ne_zero 0
-    have hpow : ∀ (N : ℕ) a, φ a = 0 → a ∈ Ideal.span {x 0} ^ N := by
-      intro N
-      induction N with
-      | zero =>
-        intro a _
-        simp
-      | succ N ihN =>
-        intro a ha
-        obtain ⟨a', rfl⟩ := Ideal.mem_span_singleton.1 (hmem a ha)
-        rw [map_mul, ← h0] at ha
-        rw [pow_succ']
-        exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self _)
-          (ihN a' ((mul_eq_zero.1 ha).resolve_left hz0))
-    refine (injective_iff_map_eq_zero φ).2 fun a ha ↦ ?_
-    have htop : Ideal.span {x 0} ≠ ⊤ := fun h1 ↦ (maximalIdeal.isMaximal A).ne_top <|
-      top_le_iff.1 (h1 ▸ (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0))
-    have : a ∈ ⨅ N, Ideal.span {x 0} ^ N := (Ideal.mem_iInf).2 fun N ↦ hpow N a ha
-    rwa [Ideal.iInf_pow_eq_bot_of_isLocalRing _ htop] at this
+    refine injective_of_ker_le_span φ (hx.mem_maximalIdeal 0) (h0 ▸ hz.apply_ne_zero 0)
+      fun a ha ↦ ?_
+    rw [← Ideal.Quotient.eq_zero_iff_mem]
+    apply hinj
+    rw [map_zero, Ideal.quotientMap_mk, ha, map_zero]
 
 namespace UnramifiedDatum
 
@@ -120,10 +112,8 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     intro C _ _ _ _ _ z hz F _ _ _ χ hχ ψ β hβ
     obtain ⟨_, hz'⟩ := hz.quotient
     have : IsRegularLocalRing (C ⧸ Ideal.span {z 0}) := hz'.isRegularLocalRing
-    have hχker : Ideal.span {z 0} ≤ RingHom.ker χ := by
-      rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
-      exact (Ideal.span_singleton_le_iff_mem _).2 (hz.mem_maximalIdeal 0)
-    let χ' : C ⧸ Ideal.span {z 0} →+* L := Ideal.Quotient.lift _ χ fun a ha ↦ hχker ha
+    let χ' : C ⧸ Ideal.span {z 0} →+* L :=
+      Ideal.Quotient.lift _ χ fun a ha ↦ hz.span_singleton_le_ker hχ 0 ha
     have hχ' : Function.Surjective χ' := Ideal.Quotient.lift_surjective_of_surjective _ _ hχ
     let F' := FractionRing (C ⧸ Ideal.span {z 0})
     rw [S.flag_succ z hz F χ hχ (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective Ideal.mk_ker
@@ -140,13 +130,8 @@ theorem exists_flag_zero_eq {A : Type u} [CommRing A] [IsDomain A] [IsRegularLoc
     (χ : A →+* K) (hχ : Function.Surjective χ) :
     ∃ e : A ≃+* F, (∀ a, e a = algebraMap A F a) ∧ ∀ α : S.unramifiedOn A F,
       S.flag x hx F χ hχ α = S.map (χ.comp e.symm.toRingHom) α.1 := by
-  have h0 : maximalIdeal A = ⊥ := by
-    rw [← hx.span_eq, Set.range_eq_empty, Ideal.span_empty]
-  have hF : Function.Surjective (algebraMap A F) := by
-    let := (IsLocalRing.isField_iff_maximalIdeal_eq.2 h0).toField
-    intro w
-    obtain ⟨a, b, -, e⟩ := IsFractionRing.div_surjective A w
-    exact ⟨a / b, by rw [map_div₀, e]⟩
+  have hF : Function.Surjective (algebraMap A F) :=
+    IsFractionRing.surjective_iff_isField.2 hx.isField
   refine ⟨RingEquiv.ofBijective (algebraMap A F) ⟨IsFractionRing.injective A F, hF⟩,
     fun _ ↦ rfl, fun α ↦ ?_⟩
   simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
@@ -202,20 +187,13 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
       IsRegularParameters.injective_of_castLE φ' (Nat.le_of_succ_le_succ h) _ hx' _ hz' hzx'
     let F' := FractionRing (A ⧸ Ideal.span {x 0})
     let E' := FractionRing (C ⧸ Ideal.span {z 0})
-    have hinj' : Function.Injective ((algebraMap (C ⧸ Ideal.span {z 0}) E').comp φ') :=
-      (IsFractionRing.injective _ E').comp hinj
-    let φF' : F' →+* E' := IsFractionRing.lift hinj'
+    let φF' : F' →+* E' := IsFractionRing.map hinj
     have hφF' : ∀ a, φF' (algebraMap (A ⧸ Ideal.span {x 0}) F' a) =
-        algebraMap (C ⧸ Ideal.span {z 0}) E' (φ' a) := fun a ↦
-      IsFractionRing.lift_algebraMap hinj' a
-    have hχker : Ideal.span {x 0} ≤ RingHom.ker χ := by
-      rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
-      exact (Ideal.span_singleton_le_iff_mem _).2 (hx.mem_maximalIdeal 0)
-    have hχCker : Ideal.span {z 0} ≤ RingHom.ker χC := by
-      rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χC hχC)]
-      exact (Ideal.span_singleton_le_iff_mem _).2 (hz.mem_maximalIdeal 0)
-    let χ' : A ⧸ Ideal.span {x 0} →+* K := Ideal.Quotient.lift _ χ fun a ha ↦ hχker ha
-    let χC' : C ⧸ Ideal.span {z 0} →+* L := Ideal.Quotient.lift _ χC fun a ha ↦ hχCker ha
+        algebraMap (C ⧸ Ideal.span {z 0}) E' (φ' a) := fun a ↦ IsLocalization.map_eq _ a
+    let χ' : A ⧸ Ideal.span {x 0} →+* K :=
+      Ideal.Quotient.lift _ χ fun a ha ↦ hx.span_singleton_le_ker hχ 0 ha
+    let χC' : C ⧸ Ideal.span {z 0} →+* L :=
+      Ideal.Quotient.lift _ χC fun a ha ↦ hz.span_singleton_le_ker hχC 0 ha
     have hχ' : Function.Surjective χ' := Ideal.Quotient.lift_surjective_of_surjective _ _ hχ
     have hχC' : Function.Surjective χC' := Ideal.Quotient.lift_surjective_of_surjective _ _ hχC
     rw [S.flag_succ x hx F χ hχ (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective Ideal.mk_ker
@@ -263,6 +241,11 @@ theorem isRegularLocalRing_closedFibre (A C : Type u) [CommRing A] [IsLocalRing 
   have : Algebra.EssFiniteType K (C ⧸ I) := Algebra.EssFiniteType.of_comp A K _
   exact TauCeti.IsRegularLocalRing.of_formallySmooth (R := K)
 
+private theorem range_append {α : Type*} {m n : ℕ} (x : Fin m → α) (y : Fin n → α) :
+    Set.range (Fin.append x y) = Set.range x ∪ Set.range y := by
+  rw [← Set.Sum.elim_range, ← Fin.append_comp_sumElim]
+  exact (finSumFinEquiv.surjective.range_comp _).symm
+
 /-- **Parameters of a flat local ring over a regular local ring with regular closed fibre**: a
 regular system of `A` is part of one of `C`, the first members. -/
 theorem exists_parameters_of_flat {A C : Type u} [CommRing A] [IsRegularLocalRing A] [CommRing C]
@@ -283,47 +266,17 @@ theorem exists_parameters_of_flat {A C : Type u} [CommRing A] [IsRegularLocalRin
   have hmax : (maximalIdeal C).map (Ideal.Quotient.mk I) = maximalIdeal (C ⧸ I) := by
     have : IsLocalHom (Ideal.Quotient.mk I) := Ideal.Quotient.mk_surjective.isLocalHom
     exact IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective
-  have hyC : (Ideal.span (Set.range y')).map (Ideal.Quotient.mk I) = maximalIdeal (C ⧸ I) := by
-    rw [Ideal.map_span, ← Set.range_comp, ← hy.span_eq]
-    exact congrArg _ (congrArg _ (funext hy'))
   have hspan : Ideal.span (Set.range (Fin.append (fun i ↦ algebraMap A C (x i)) y')) =
       maximalIdeal C := by
-    have h1 : Ideal.span (Set.range (Fin.append (fun i ↦ algebraMap A C (x i)) y')) =
-        I ⊔ Ideal.span (Set.range y') := by
-      have h2 : Set.range (Fin.append (fun i ↦ algebraMap A C (x i)) y') =
-          Set.range (fun i ↦ algebraMap A C (x i)) ∪ Set.range y' := by
-        ext c
-        constructor
-        · rintro ⟨i, rfl⟩
-          induction i using Fin.addCases with
-          | left i => exact Or.inl ⟨i, (Fin.append_left (fun i ↦ algebraMap A C (x i)) y' i).symm⟩
-          | right i => exact Or.inr ⟨i, (Fin.append_right (fun i ↦ algebraMap A C (x i)) y' i).symm⟩
-        · rintro (⟨i, rfl⟩ | ⟨i, rfl⟩)
-          exacts [⟨Fin.castAdd e i, Fin.append_left (fun i ↦ algebraMap A C (x i)) y' i⟩,
-            ⟨Fin.natAdd d i, Fin.append_right (fun i ↦ algebraMap A C (x i)) y' i⟩]
-      rw [h2, Ideal.span_union, hI, ← hx.span_eq, Ideal.map_span, ← Set.range_comp]
+    have hI' : Ideal.span (Set.range fun i ↦ algebraMap A C (x i)) = I := by
+      rw [hI, ← hx.span_eq, Ideal.map_span, ← Set.range_comp]
       rfl
-    rw [h1]
-    have hyle : Ideal.span (Set.range y') ≤ maximalIdeal C := by
-      rw [Ideal.span_le]
-      rintro _ ⟨i, rfl⟩
-      have h3 : Ideal.Quotient.mk I (y' i) ∈ maximalIdeal (C ⧸ I) := by
-        rw [hy']
-        exact hy.mem_maximalIdeal i
-      rw [← hmax] at h3
-      obtain ⟨c, hc, e'⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 h3
-      have h4 : y' i - c ∈ I := by
-        rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, e', sub_self]
-      simpa using add_mem (hle h4) hc
-    refine le_antisymm (sup_le hle hyle) fun c hc ↦ ?_
-    have h3 : Ideal.Quotient.mk I c ∈ (Ideal.span (Set.range y')).map (Ideal.Quotient.mk I) := by
-      rw [hyC, ← hmax]
-      exact Ideal.mem_map_of_mem _ hc
-    obtain ⟨b, hb, e'⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 h3
-    have h4 : c - b ∈ I := by
-      rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, e', sub_self]
-    simpa using add_mem (Submodule.mem_sup_left (T := Ideal.span (Set.range y')) h4)
-      (Submodule.mem_sup_right (S := I) hb)
+    rw [range_append, Ideal.span_union, hI']
+    -- both ideals contain `I` and have the same image in `C ⧸ I`
+    rw [← Ideal.comap_map_mk (le_sup_left : I ≤ I ⊔ Ideal.span (Set.range y')),
+      ← Ideal.comap_map_mk hle, hmax, Ideal.map_sup, Ideal.map_quotient_self, bot_sup_eq,
+      Ideal.map_span, ← Set.range_comp, ← hy.span_eq]
+    exact congrArg (fun z ↦ (Ideal.span (Set.range z)).comap _) (funext hy')
   refine ⟨hspan, ?_⟩
   have : (maximalIdeal C).LiesOver (maximalIdeal A) :=
     ⟨(IsLocalRing.maximalIdeal_comap (algebraMap A C)).symm⟩
@@ -556,11 +509,8 @@ theorem pullback_eq_map_restrictAlong (p : Ideal A) [p.IsPrime]
     refine ⟨fun a h ↦ ?_⟩
     have h1 : j (χ a) ≠ 0 := hcomp a ▸ (h.map χ').ne_zero
     by_contra hn
-    refine h1 ?_
-    have : a ∈ RingHom.ker χ := by
-      rw [IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective χ hχ)]
-      exact hn
-    rw [RingHom.mem_ker.1 this, map_zero]
+    have ha : a ∈ RingHom.ker χ := IsLocalRing.ker_eq_maximalIdeal χ hχ ▸ hn
+    exact h1 (by rw [RingHom.mem_ker.1 ha, map_zero])
   have := isRegularLocalRing_closedFibre A' C'
   have hφF : ∀ a, graphFieldMap φ F (algebraMap A' F a) =
       algebraMap C' (FractionRing C) (algebraMap A' C' a) := by
