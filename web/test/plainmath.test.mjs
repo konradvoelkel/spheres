@@ -10,10 +10,29 @@ const M = JSON.parse(readFileSync(new URL("../katex-macros.json", import.meta.ur
 const k = (s) => katex.renderToString(s, { output: "htmlAndMathml", strict: "error", macros: { ...M } });
 
 test("plainmath: group values and indices as KaTeX reads them", () => {
-  for (const s of ["\\mathbb{Z}/2\\oplus\\mathbb{Z}/24", "(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/4", "\\pi^{C_2}_{2+5\\sigma}(S^{3+2\\sigma})",
-    "\\pi_{9,5}(S^{5,5})", "\\pi_{4,5}(\\mathbb{1})", "\\KMW_2", "\\Gm", "\\mathbf{K}^{\\mathrm{MW}}_1", "K^{(1)}_{22}\\otimes\\mathbb{Q}",
-    "a\\leq2p-2", "\\pi^s_{2}\\mathbin{.}?", "\\operatorname{holim}X/(p^n,\\eta^n)", "-\\otimes\\mathbb{Z}_\\ell", "\\mathbb{A}^n\\smallsetminus0",
-    "F^\\times", "0", "\\mathbb{Z}_{(13)}", "\\Sigma^\\infty", "i\\ge3", "x\\neq 0", "\\operatorname{char}k\\ne2"]) {
+  for (const s of [
+    "\\mathbb{Z}/2\\oplus\\mathbb{Z}/24",
+    "(\\mathbb{Z}/2)^{3}\\oplus\\mathbb{Z}/4",
+    "\\pi^{C_2}_{2+5\\sigma}(S^{3+2\\sigma})",
+    "\\pi_{9,5}(S^{5,5})",
+    "\\pi_{4,5}(\\mathbb{1})",
+    "\\KMW_2",
+    "\\Gm",
+    "\\mathbf{K}^{\\mathrm{MW}}_1",
+    "K^{(1)}_{22}\\otimes\\mathbb{Q}",
+    "a\\leq2p-2",
+    "\\pi^s_{2}\\mathbin{.}?",
+    "\\operatorname{holim}X/(p^n,\\eta^n)",
+    "-\\otimes\\mathbb{Z}_\\ell",
+    "\\mathbb{A}^n\\smallsetminus0",
+    "F^\\times",
+    "0",
+    "\\mathbb{Z}_{(13)}",
+    "\\Sigma^\\infty",
+    "i\\ge3",
+    "x\\neq 0",
+    "\\operatorname{char}k\\ne2",
+  ]) {
     const p = plainTex(s, M);
     assert.ok(p, `plain: ${s}`);
     assert.equal(p.shape, compareShape(k(s)), s);
@@ -23,8 +42,21 @@ test("plainmath: group values and indices as KaTeX reads them", () => {
 });
 
 test("plainmath: what it does not read is left to KaTeX", () => {
-  for (const s of ["\\frac{1}{2}", "a\\colon b", "f'", "\\hat{x}", "\\text{if } n", "\\mathcal{O}", "\\equiv0\\pmod4",
-    "x\\mapsto y", "\\left(x\\right)", "\\mathbb{Z", "a}", ""]) assert.equal(plainTex(s, M), null, s);
+  for (const s of [
+    "\\frac{1}{2}",
+    "a\\colon b",
+    "f'",
+    "\\hat{x}",
+    "\\text{if } n",
+    "\\mathcal{O}",
+    "\\equiv0\\pmod4",
+    "x\\mapsto y",
+    "\\left(x\\right)",
+    "\\mathbb{Z",
+    "a}",
+    "",
+  ])
+    assert.equal(plainTex(s, M), null, s);
 });
 
 test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around longer scripts), ≠ as one character", () => {
@@ -36,7 +68,10 @@ test("plainmath: extracted text reads as TeX (hidden _ and ^, braces around long
 });
 
 test("md.tex: a negated relation KaTeX draws is one character, no private-use glyph", () => {
-  for (const [s, c] of [["i\\not\\equiv1\\pmod 8", "≢"], ["\\bar\\kappa^4\\neq0", "≠"]]) {
+  for (const [s, c] of [
+    ["i\\not\\equiv1\\pmod 8", "≢"],
+    ["\\bar\\kappa^4\\neq0", "≠"],
+  ]) {
     const h = tex(s);
     assert.doesNotMatch(h, /\uE020/, s);
     assert.match(h, new RegExp(`<span class="mrel">${c}</span>`), s);
@@ -54,9 +89,9 @@ test("plainmath: spacing as TeX's (binary operators, relations, a leading minus,
   const sp = (s) => (plainTex(s, M).html.match(/class="s\d"/g) || []).join(" ");
   assert.equal(sp("a+b"), 'class="s2" class="s2"');
   assert.equal(sp("a=b"), 'class="s3" class="s3"');
-  assert.equal(sp("-a"), "");                 // a minus with nothing on its left is not a binary operator
-  assert.equal(sp("x^{a+b}"), "");            // no medium spaces in a script
-  assert.equal(sp("(a,b)"), 'class="s1"');    // a thin space after the comma
+  assert.equal(sp("-a"), ""); // a minus with nothing on its left is not a binary operator
+  assert.equal(sp("x^{a+b}"), ""); // no medium spaces in a script
+  assert.equal(sp("(a,b)"), 'class="s1"'); // a thin space after the comma
 });
 
 test("plainmath: the italic correction is KaTeX's own", () => {

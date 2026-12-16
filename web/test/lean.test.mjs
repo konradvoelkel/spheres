@@ -1,19 +1,54 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byItem, companionAnchor, proofLabel, proofShort, stmtCode, linkDecls, representative, atlasSummary, itemRows, leanAnchor, leanDefAnchor, provedRows, shortDecl } from "../lib/lean.mjs";
+import {
+  byItem,
+  companionAnchor,
+  proofLabel,
+  proofShort,
+  stmtCode,
+  linkDecls,
+  representative,
+  atlasSummary,
+  itemRows,
+  leanAnchor,
+  leanDefAnchor,
+  provedRows,
+  shortDecl,
+} from "../lib/lean.mjs";
 
-const st = (key, item, kind, atlas, head, needs = [], extra = {}) =>
-  ({ key, item, kind, atlas, head, needs, file: `lean/AtlasOfSpheres/${atlas}.lean`, proof: "sorry", audit: null, ...extra });
+const st = (key, item, kind, atlas, head, needs = [], extra = {}) => ({
+  key,
+  item,
+  kind,
+  atlas,
+  head,
+  needs,
+  file: `lean/AtlasOfSpheres/${atlas}.lean`,
+  proof: "sorry",
+  audit: null,
+  ...extra,
+});
 const LN = {
   statements: [
     st("t.n2_i3", "t", "table", "cu", "theorem t.n2_i3 :\n    Nonempty (Additive (SpherePi 2 3) ≃+ ℤ)"),
     st("t.n3_i3", "t", "table", "cu", "theorem t.n3_i3 :\n    X", [], { audit: "sorry" }),
-    st("fam", "fam", "family", "cu", "theorem fam (i : ℤ) (h : i ≥ 2) :\n    Nonempty (Additive (SpherePi 1 i.toNat) ≃+ Unit)"),
-    st("e1", "e1", "entry", "ms", "theorem e1 (k : Type*) :\n    Nonempty ((StablePi k 1 0).sections ≃+ ZMod 2)", ["AbSheaf", "StablePi"]),
+    st(
+      "fam",
+      "fam",
+      "family",
+      "cu",
+      "theorem fam (i : ℤ) (h : i ≥ 2) :\n    Nonempty (Additive (SpherePi 1 i.toNat) ≃+ Unit)",
+    ),
+    st("e1", "e1", "entry", "ms", "theorem e1 (k : Type*) :\n    Nonempty ((StablePi k 1 0).sections ≃+ ZMod 2)", [
+      "AbSheaf",
+      "StablePi",
+    ]),
     st("mr", "mr", "map_rule", "cu", "theorem mr :\n    Y", ["AtlasMap"]),
   ],
-  skipped: [{ key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" },
-    { key: "open1", item: "open1", kind: "entry", atlas: "ms", reason: "the value is open", category: "open" }],
+  skipped: [
+    { key: "t.n1_i0", item: "t", kind: "table", atlas: "cu", reason: "π_0 is not a group", category: "index" },
+    { key: "open1", item: "open1", kind: "entry", atlas: "ms", reason: "the value is open", category: "open" },
+  ],
   companions: [{ name: "gw_real", items: ["e1", "open1"] }],
 };
 
@@ -31,7 +66,7 @@ test("proof labels never claim more than the audit or the file says", () => {
   for (const p of ["sorry", "edited", "missing"]) assert.doesNotMatch(proofLabel({ proof: p, audit: null }), /^proved/);
 });
 
-test("a cell says whether its statement is proved; only the audit's \"proved\" counts", () => {
+test('a cell says whether its statement is proved; only the audit\'s "proved" counts', () => {
   assert.equal(proofShort({ proof: "edited", audit: "proved" }), "✓ proved in Lean");
   assert.equal(proofShort({ proof: "sorry", audit: "sorry" }), "proof not yet formalized");
   assert.equal(proofShort({ proof: "sorry", audit: null }), "proof not yet formalized");
@@ -39,9 +74,12 @@ test("a cell says whether its statement is proved; only the audit's \"proved\" c
   assert.equal(proofShort({ proof: "edited", audit: "proved modulo placeholders" }), "proved modulo placeholders");
 });
 
-test("the statement shows its proof as the file holds it, sorry as sorry (Konrad, 2026-12-07: \"by …\" read as nothing)", () => {
+test('the statement shows its proof as the file holds it, sorry as sorry (Konrad, 2026-12-07: "by …" read as nothing)', () => {
   const head = "theorem t.n1_i1 :\n    Nonempty (Additive (SpherePi 1 1) ≃+ ℤ)";
-  assert.equal(stmtCode({ head, proof: "edited", proof_text: "  exact spherePi_one_one" }, false), `${head} := by\n  exact spherePi_one_one`);
+  assert.equal(
+    stmtCode({ head, proof: "edited", proof_text: "  exact spherePi_one_one" }, false),
+    `${head} := by\n  exact spherePi_one_one`,
+  );
   assert.equal(stmtCode({ head, proof: "sorry" }, false), `${head} := by\n  sorry`);
   assert.equal(stmtCode({ head, proof: "missing", doc: "/-- d -/" }, true), `/-- d -/\n${head} := by\n  …`);
 });
@@ -49,9 +87,14 @@ test("the statement shows its proof as the file holds it, sorry as sorry (Konrad
 test("adapter names link to their source: whole names only, the longest first", () => {
   assert.equal(leanDefAnchor("Sphere.pt"), "lean-def-Sphere-pt");
   const names = ["Sphere", "Sphere.pt", "SpherePi", "stableStemι"];
-  assert.equal(linkDecls("HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)", names),
-    'HomotopyGroup.Pi i (<a href="#lean-def-Sphere">Sphere</a> n) (<a href="#lean-def-Sphere-pt">Sphere.pt</a> n)');
-  assert.equal(linkDecls("MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx", names), "MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx");
+  assert.equal(
+    linkDecls("HomotopyGroup.Pi i (Sphere n) (Sphere.pt n)", names),
+    'HomotopyGroup.Pi i (<a href="#lean-def-Sphere">Sphere</a> n) (<a href="#lean-def-Sphere-pt">Sphere.pt</a> n)',
+  );
+  assert.equal(
+    linkDecls("MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx", names),
+    "MotSphere k TauCeti.Sphere2 SpherePi' stableStemιx",
+  );
   assert.equal(linkDecls("(stableStemι k j)", names), '(<a href="#lean-def-stableStemι">stableStemι</a> k j)');
   assert.equal(linkDecls("x", []), "x");
   // an item page links the names to the glossary on /lean/ instead of repeating it
@@ -60,14 +103,23 @@ test("adapter names link to their source: whole names only, the longest first", 
 
 test("statements and skips by item", () => {
   const { statements, skipped } = byItem(LN);
-  assert.deepEqual(statements.t.map((s) => s.key), ["t.n2_i3", "t.n3_i3"]);
+  assert.deepEqual(
+    statements.t.map((s) => s.key),
+    ["t.n2_i3", "t.n3_i3"],
+  );
   assert.equal(skipped.open1[0].category, "open");
 });
 
 test("companions by the items they back; their anchors have no dots or primes", () => {
   const { companions } = byItem(LN);
-  assert.deepEqual(companions.e1.map((c) => c.name), ["gw_real"]);
-  assert.deepEqual(companions.open1.map((c) => c.name), ["gw_real"]);
+  assert.deepEqual(
+    companions.e1.map((c) => c.name),
+    ["gw_real"],
+  );
+  assert.deepEqual(
+    companions.open1.map((c) => c.name),
+    ["gw_real"],
+  );
   assert.equal(byItem({ statements: [], skipped: [] }).companions.e1, undefined);
   assert.equal(companionAnchor("K.two'"), "lean-companion-K-two-");
 });
@@ -82,7 +134,13 @@ test("the representative prefers an entry, then a family, then the shortest of i
 test("per atlas: kinds, statements, skipped items; rows group a table's cells", () => {
   assert.deepEqual(atlasSummary(LN, "cu"), { statements: 4, kinds: { table: 2, family: 1, map_rule: 1 }, skipped: 1 });
   const rows = itemRows(LN, "cu", ["entry", "family", "rule", "table"]);
-  assert.deepEqual(rows.map((r) => [r.item, r.statements.length, r.skipped]), [["fam", 1, 0], ["t", 2, 1]]);
+  assert.deepEqual(
+    rows.map((r) => [r.item, r.statements.length, r.skipped]),
+    [
+      ["fam", 1, 0],
+      ["t", 2, 1],
+    ],
+  );
 });
 
 test("doc strings: Lean's Unicode notation becomes TeX, names stay code", async () => {
@@ -93,21 +151,31 @@ test("doc strings: Lean's Unicode notation becomes TeX, names stay code", async 
   assert.equal(docTex("𝐊^{MW}_n"), "\\mathbf{K}^{MW}_n");
   assert.equal(docTex("k"), "k");
   for (const code of ["Spec k", "name", "-1", "GW~(k)"]) assert.equal(docTex(code), null, code);
-  assert.deepEqual(docParts("the `C₂`-equivariant stem over `Spec k`."),
-    [["text", "the "], ["tex", "C_{2}", "C₂"], ["text", "-equivariant stem over "], ["code", "Spec k"], ["text", "."]]);
+  assert.deepEqual(docParts("the `C₂`-equivariant stem over `Spec k`."), [
+    ["text", "the "],
+    ["tex", "C_{2}", "C₂"],
+    ["text", "-equivariant stem over "],
+    ["code", "Spec k"],
+    ["text", "."],
+  ]);
 });
 
 test("the proved list takes only the audit's word, grouped by item", () => {
-  const P = { statements: [
-    st("t.n1_i1", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i1" }),
-    st("t.n1_i2", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i2" }),
-    st("e1", "e1", "entry", "ms", "X", [], { audit: "proved modulo placeholders", decl: "AtlasOfSpheres.MS.e1" }),
-    st("e2", "e2", "entry", "ms", "X", [], { proof: "edited" }),
-    st("e3", "e3", "entry", "ms", "X", [], { audit: "sorry" }),
-  ] };
+  const P = {
+    statements: [
+      st("t.n1_i1", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i1" }),
+      st("t.n1_i2", "t", "table", "cu", "X", [], { audit: "proved", decl: "AtlasOfSpheres.CU.t.n1_i2" }),
+      st("e1", "e1", "entry", "ms", "X", [], { audit: "proved modulo placeholders", decl: "AtlasOfSpheres.MS.e1" }),
+      st("e2", "e2", "entry", "ms", "X", [], { proof: "edited" }),
+      st("e3", "e3", "entry", "ms", "X", [], { audit: "sorry" }),
+    ],
+  };
   const [proved] = provedRows(P);
   assert.equal(proved.audit, "proved");
-  assert.deepEqual(proved.items.map(([id, xs]) => [id, xs.map((x) => x.key)]), [["t", ["t.n1_i1", "t.n1_i2"]]]);
+  assert.deepEqual(
+    proved.items.map(([id, xs]) => [id, xs.map((x) => x.key)]),
+    [["t", ["t.n1_i1", "t.n1_i2"]]],
+  );
   assert.equal(shortDecl("AtlasOfSpheres.CU.t.n1_i1", "t"), "n1_i1");
   assert.equal(shortDecl("AtlasOfSpheres.MS.e1", "e1"), "AtlasOfSpheres.MS.e1");
 });

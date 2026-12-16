@@ -1,7 +1,23 @@
 // Explorer behaviour. The grid's data is a module beside this file, assets/data/<name>.<hash>.js, named by the
 // table's data-src (the console's previews: data-preview), written at build time; every HTML string in it is a
 // formula typeset by our own build (KaTeX, or plain HTML in KaTeX's fonts), never user input.
-import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, leanShown, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, sitePath } from "./grid-core.js";
+import {
+  parseState,
+  serializeState,
+  variantFor,
+  layout,
+  techClass,
+  visible,
+  shownIn,
+  leanShown,
+  counts,
+  correspond,
+  secondValue,
+  cellShows,
+  mergePrimes,
+  boundsLine,
+  sitePath,
+} from "./grid-core.js";
 import { coefView, coefMark, coefWords, tensorWords, groupHtml, NEEDS_PRIME } from "./coef.js";
 import { citeMisc, citePlain, texPlain, today } from "./cite.js";
 import { mountMap } from "./gridmap.js";
@@ -11,12 +27,29 @@ import { mountMap } from "./gridmap.js";
 const WRITE = !document.querySelector('meta[name="spheres-write"][content="off"]');
 // announced (SPEC §2.2.1): stated without a published proof
 const GLYPH = { proved: "✓", announced: "✓*", conditional: "◐", conjecture: "◇", open_unknown: "?" };
-const STATUS_LABEL = { proved: "proved in the literature", announced: "announced (no proof published)", conditional: "conditional", conjecture: "conjecture", open_unknown: "open / unknown" };
-const ORIGIN = { entry: "entry", table: "table", family: "family", rule_iso: "isomorphism rule", rule_sum: "direct-sum rule", rule_vanishing: "vanishing rule",
-  transport: "carried over from another atlas or base" };
+const STATUS_LABEL = {
+  proved: "proved in the literature",
+  announced: "announced (no proof published)",
+  conditional: "conditional",
+  conjecture: "conjecture",
+  open_unknown: "open / unknown",
+};
+const ORIGIN = {
+  entry: "entry",
+  table: "table",
+  family: "family",
+  rule_iso: "isomorphism rule",
+  rule_sum: "direct-sum rule",
+  rule_vanishing: "vanishing rule",
+  transport: "carried over from another atlas or base",
+};
 // The coefficients view (SPEC §13.15): a computed group as text (screen readers), plain escaping.
-const groupText = (g) => groupHtml(g).replace(/<sub>([^<]*)<\/sub>/g, "_$1").replace(/<sup>([^<]*)<\/sup>/g, "^$1");
-const esc = (x) => String(x).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+const groupText = (g) =>
+  groupHtml(g)
+    .replace(/<sub>([^<]*)<\/sub>/g, "_$1")
+    .replace(/<sup>([^<]*)<\/sup>/g, "^$1");
+const esc = (x) =>
+  String(x).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
 const DERIVED = {
   evaluation: "value on the base, from the sheaf by a cited evaluation",
   formal: "sections of the sheaf over the base (not evaluated further)",
@@ -24,10 +57,10 @@ const DERIVED = {
   zero: "zero sheaf",
 };
 // An atlas without sheaves (classical, C₂, étale) has no "zero sheaf" (UX review 2026-12-06).
-const derivedWords = (d, levels) => (d === "zero" && !levels.includes("sheaf") ? "zero (a vanishing statement)" : DERIVED[d]);
+const derivedWords = (d, levels) =>
+  d === "zero" && !levels.includes("sheaf") ? "zero (a vanishing statement)" : DERIVED[d];
 // The mark a localized value carries before it where it stands beside a group ("⊗ℚ: K…", UX review 2026-12-06).
 const valueMark = (lz) => (lz.k === "rationalization" ? "⊗ℚ" : lz.m);
-
 
 function initGrid(D, P) {
   const form = document.getElementById("controls");
@@ -53,11 +86,17 @@ function initGrid(D, P) {
   const ownHeading = heading?.innerHTML;
   setupConsole();
 
-  form.addEventListener("change", () => { st = readForm(); update(); });
+  form.addEventListener("change", () => {
+    st = readForm();
+    update();
+  });
   form.addEventListener("submit", (ev) => ev.preventDefault());
   form.querySelector("[data-clear-tech]")?.addEventListener("click", () => {
-    form.querySelectorAll('input[name="tech"]').forEach((x) => { x.checked = false; });
-    st = readForm(); update();
+    form.querySelectorAll('input[name="tech"]').forEach((x) => {
+      x.checked = false;
+    });
+    st = readForm();
+    update();
   });
   drawer.querySelector("[data-close]").addEventListener("click", closeDrawer);
   // The address of this cell in this view (base, filters), without the round-trip note: for sharing.
@@ -75,10 +114,16 @@ function initGrid(D, P) {
   }
   // The sphere selector next to the heading is a popover: a click elsewhere or Escape closes it.
   const pick = document.querySelector("details.sphere-pick");
-  document.addEventListener("click", (ev) => { if (pick?.open && !pick.contains(ev.target)) pick.open = false; });
+  document.addEventListener("click", (ev) => {
+    if (pick?.open && !pick.contains(ev.target)) pick.open = false;
+  });
   document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape") return;
-    if (pick?.open) { pick.open = false; pick.querySelector("summary").focus(); } else if (!drawer.hidden) closeDrawer(); else if (sel) unselect();
+    if (pick?.open) {
+      pick.open = false;
+      pick.querySelector("summary").focus();
+    } else if (!drawer.hidden) closeDrawer();
+    else if (sel) unselect();
   });
   update();
   // Rows run top-down from the largest index, so the map starts at its start cell, where the small spheres and stems
@@ -99,22 +144,38 @@ function initGrid(D, P) {
   function writeForm(s) {
     for (const k of ["base", "level", "axes", "hl", "verif", "coef", "p"]) {
       form.querySelectorAll(`[name="${k}"]`).forEach((el) => {
-        if (el.tagName === "SELECT" || el.type === "hidden") el.value = s[k]; else if (el.type === "radio") el.checked = el.value === s[k];
+        if (el.tagName === "SELECT" || el.type === "hidden") el.value = s[k];
+        else if (el.type === "radio") el.checked = el.value === s[k];
       });
     }
-    form.querySelectorAll('input[name="status"]').forEach((el) => { el.checked = s.statuses.has(el.value); });
-    form.querySelectorAll('input[name="tech"]').forEach((el) => { el.checked = s.techs.has(el.value); });
+    form.querySelectorAll('input[name="status"]').forEach((el) => {
+      el.checked = s.statuses.has(el.value);
+    });
+    form.querySelectorAll('input[name="tech"]').forEach((el) => {
+      el.checked = s.techs.has(el.value);
+    });
   }
 
   function update() {
     const qs = serializeState(st, D);
     history.replaceState(null, "", location.pathname + qs + location.hash);
-    document.querySelectorAll("a[data-keep-state]").forEach((a) => { a.href = a.dataset.path + qs; });
-    lc?.querySelectorAll("button[data-base]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.base === st.base)));
-    lc?.querySelectorAll("button[data-level]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.level === st.level)));
-    lc?.querySelectorAll("button[data-coef]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.coef === st.coef)));
+    document.querySelectorAll("a[data-keep-state]").forEach((a) => {
+      a.href = a.dataset.path + qs;
+    });
+    lc?.querySelectorAll("button[data-base]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.base === st.base)),
+    );
+    lc?.querySelectorAll("button[data-level]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.level === st.level)),
+    );
+    lc?.querySelectorAll("button[data-coef]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.coef === st.coef)),
+    );
     const prime = lc?.querySelector("select[data-prime]");
-    if (prime) { prime.value = String(st.p); prime.disabled = !NEEDS_PRIME.has(st.coef); }
+    if (prime) {
+      prime.value = String(st.p);
+      prime.disabled = !NEEDS_PRIME.has(st.coef);
+    }
     render();
     retarget();
     foldSummary();
@@ -126,8 +187,14 @@ function initGrid(D, P) {
     const out = lc?.querySelector("[data-lc-summary]");
     if (!out) return;
     const txt = (el) => [...(el?.querySelectorAll("span") || [])].map((x) => x.textContent).join(" ");
-    out.textContent = [txt(lc.querySelector('a[aria-current="page"]')), txt(lc.querySelector('button[data-base][aria-pressed="true"]')),
-      txt(lc.querySelector('button[data-level][aria-pressed="true"]')), st.coef === "Z" ? "" : coefMark(st.coef, st.p)].filter(Boolean).join(" · ");
+    out.textContent = [
+      txt(lc.querySelector('a[aria-current="page"]')),
+      txt(lc.querySelector('button[data-base][aria-pressed="true"]')),
+      txt(lc.querySelector('button[data-level][aria-pressed="true"]')),
+      st.coef === "Z" ? "" : coefMark(st.coef, st.p),
+    ]
+      .filter(Boolean)
+      .join(" · ");
   }
 
   // ---- the selection ----
@@ -161,7 +228,9 @@ function initGrid(D, P) {
       if (a.getAttribute("aria-current") === "page") continue;
       a.dataset.home ??= a.getAttribute("href");
       const l = target(a.dataset.atlas);
-      a.href = l ? `${drawer.hidden ? linkUrl(l).replace("#cell=", "#sel=") : linkUrl(l)}&from=${D.atlas}:${sel.id}` : a.dataset.home;
+      a.href = l
+        ? `${drawer.hidden ? linkUrl(l).replace("#cell=", "#sel=") : linkUrl(l)}&from=${D.atlas}:${sel.id}`
+        : a.dataset.home;
     }
   }
 
@@ -169,44 +238,68 @@ function initGrid(D, P) {
    *  over ℂ opens the stable atlas over ℂ); otherwise as built (build.mjs: the base the link is evaluated at). */
   function linkUrl(l) {
     const tb = P?.atlases[l.to]?.bases;
-    if (l.dir !== "out" || !tb?.includes(st.base) || !(l.ab === st.base || (l.abs || []).includes(st.base))) return l.url;
+    if (l.dir !== "out" || !tb?.includes(st.base) || !(l.ab === st.base || (l.abs || []).includes(st.base)))
+      return l.url;
     const u = new URL(l.url, location.origin);
-    if (st.base === (P.atlases[l.to].defaultBase || tb[0])) u.searchParams.delete("base"); else u.searchParams.set("base", st.base);
+    if (st.base === (P.atlases[l.to].defaultBase || tb[0])) u.searchParams.delete("base");
+    else u.searchParams.set("base", st.base);
     return u.pathname + u.search + u.hash;
   }
 
   // ---- the console: hover shows, click keeps (atlas buttons are links) ----
   function setupConsole() {
     if (!lc) return;
-    lc.querySelectorAll("[data-js]").forEach((n) => { n.hidden = false; });
+    lc.querySelectorAll("[data-js]").forEach((n) => {
+      n.hidden = false;
+    });
     const fold = lc.querySelector("[data-lc-toggle]");
     if (fold) {
-      const set = (open) => { fold.setAttribute("aria-expanded", String(open)); lc.toggleAttribute("data-folded", !open); };
+      const set = (open) => {
+        fold.setAttribute("aria-expanded", String(open));
+        lc.toggleAttribute("data-folded", !open);
+      };
       set(!window.matchMedia("(max-width: 40rem)").matches);
       fold.addEventListener("click", () => set(fold.getAttribute("aria-expanded") !== "true"));
     }
     let timer = 0;
     const back = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => { lc.dataset.mode = ""; lcStatus.replaceChildren(); render(); }, 90);
+      timer = setTimeout(() => {
+        lc.dataset.mode = "";
+        lcStatus.replaceChildren();
+        render();
+      }, 90);
     };
     // A pointer only passing over the console on its way to the grid previews nothing: it has to rest 250 ms on a
     // button. Once a preview shows, the next button shows at once; keyboard focus shows at once.
     const hoverable = (el, show) => {
       el.addEventListener("pointerenter", () => {
         clearTimeout(timer);
-        if (lc.dataset.mode) show(); else timer = setTimeout(show, 250);
+        if (lc.dataset.mode) show();
+        else timer = setTimeout(show, 250);
       });
-      el.addEventListener("focus", () => { clearTimeout(timer); show(); });
+      el.addEventListener("focus", () => {
+        clearTimeout(timer);
+        show();
+      });
       el.addEventListener("pointerleave", back);
       el.addEventListener("blur", back);
     };
     const say = (...parts) => lcStatus.replaceChildren(...parts);
     for (const a of lc.querySelectorAll("a[data-atlas]")) {
-      if (a.getAttribute("aria-current") === "page") hoverable(a, () => { lc.dataset.mode = ""; say(); render(); });
+      if (a.getAttribute("aria-current") === "page")
+        hoverable(a, () => {
+          lc.dataset.mode = "";
+          say();
+          render();
+        });
       else if (P?.atlases[a.dataset.atlas]) hoverable(a, () => previewAtlas(a.dataset.atlas));
     }
-    for (const [k, attr] of [["base", "data-base"], ["level", "data-level"], ["coef", "data-coef"]]) {
+    for (const [k, attr] of [
+      ["base", "data-base"],
+      ["level", "data-level"],
+      ["coef", "data-coef"],
+    ]) {
       for (const b of lc.querySelectorAll(`button[${attr}]`)) {
         const val = b.getAttribute(attr);
         hoverable(b, () => {
@@ -246,7 +339,9 @@ function initGrid(D, P) {
       say(`Preview: ${p.label}`, where, `, ${p.level} over ${p.base}. Click to open.`, ...to);
       if (heading) {
         heading.classList.add("previewing");
-        heading.innerHTML = '<span class="pv-tag">Preview</span> ' + (p.sphere !== null ? P.html[p.sphere] + ' <span class="legend">in</span> ' : "");
+        heading.innerHTML =
+          '<span class="pv-tag">Preview</span> ' +
+          (p.sphere !== null ? P.html[p.sphere] + ' <span class="legend">in</span> ' : "");
         heading.append(p.label);
       }
       table.replaceChildren();
@@ -260,7 +355,12 @@ function initGrid(D, P) {
       head.append(document.createElement("th"));
       const xs = [];
       for (let x = p.range.x[0]; x <= p.range.x[1]; x++) xs.push(x);
-      for (const x of xs) { const th = document.createElement("th"); th.textContent = String(x); if (x === sx) th.className = "selected"; head.append(th); }
+      for (const x of xs) {
+        const th = document.createElement("th");
+        th.textContent = String(x);
+        if (x === sx) th.className = "selected";
+        head.append(th);
+      }
       const body = table.createTBody();
       for (let y = p.range.y[1]; y >= p.range.y[0]; y--) {
         const tr = body.insertRow();
@@ -274,7 +374,12 @@ function initGrid(D, P) {
           if (x === sx && y === sy) td.classList.add("selected");
           if (!c || c.length === 2) {
             td.className = "empty";
-            if (c) { const s = document.createElement("span"); s.className = "cell linkonly"; s.textContent = "·"; td.append(s); }
+            if (c) {
+              const s = document.createElement("span");
+              s.className = "cell linkonly";
+              s.textContent = "·";
+              td.append(s);
+            }
             continue;
           }
           const s = document.createElement("span");
@@ -282,7 +387,12 @@ function initGrid(D, P) {
           s.dataset.status = c[3];
           s.dataset.origin = c[4];
           s.innerHTML = P.html[c[2]];
-          if (c[6]) { const lz = document.createElement("span"); lz.className = "loc"; lz.textContent = c[6]; s.append(lz); }
+          if (c[6]) {
+            const lz = document.createElement("span");
+            lz.className = "loc";
+            lz.textContent = c[6];
+            s.append(lz);
+          }
           const gl = document.createElement("span");
           gl.className = "glyph";
           gl.textContent = (c[4] === "transport" ? "↔" : "") + GLYPH[c[3]];
@@ -301,13 +411,25 @@ function initGrid(D, P) {
     const [xl, yl] = D.modeLabels[s.axes];
     table.replaceChildren();
     table.classList.remove("preview");
-    if (heading?.classList.contains("previewing")) { heading.innerHTML = ownHeading; heading.classList.remove("previewing"); }
+    if (heading?.classList.contains("previewing")) {
+      heading.innerHTML = ownHeading;
+      heading.classList.remove("previewing");
+    }
     const cap = document.createElement("caption");
     const conv = document.createElement("a");
     conv.href = "/conventions/";
     conv.textContent = "Indexing conventions";
-    const co = s.coef === "Z" ? "" : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
-    cap.append(`Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ${D.baseLabels[s.base]}${co}. `, conv, ".");
+    const co =
+      s.coef === "Z"
+        ? ""
+        : `, ${coefWords(s.coef, s.p)}; a value proved for it where a source gives one, else computed by the atlas ` +
+          `from an explicit integral value (mark ${coefMark(s.coef, s.p)}), else the integral value (mark ℤ)`;
+    cap.append(
+      `Columns: ${xl}${yl ? `; rows: ${yl}` : ""}. Showing ${s.level === "sheaf" ? "sheaves" : "groups"} over ` +
+        `${D.baseLabels[s.base]}${co}. `,
+      conv,
+      ".",
+    );
     table.append(cap);
     const [sx, sy] = sel ? sel.xy[s.axes] : [];
     const head = table.createTHead().insertRow();
@@ -333,7 +455,10 @@ function initGrid(D, P) {
       for (const x of xs) {
         const td = tr.insertCell();
         const c = at.get(x + "," + y);
-        if (!c) { td.className = "empty"; continue; }
+        if (!c) {
+          td.className = "empty";
+          continue;
+        }
         if (c === sel) td.classList.add("selected");
         if (c.id === D.start) td.dataset.start = "";
         const { full, v, filled } = cellShows(c, s, D.fill);
@@ -352,7 +477,8 @@ function initGrid(D, P) {
     const n = counts(D.cells, D.items, s, D.chars);
     const techs = [...st.techs];
     counter.textContent = techs.length
-      ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ${techs.join(" or ")}` +
+      ? `${n.hit} of ${n.shown} shown cells and ${n.itemHit} of ${n.items} catalogued results involve ` +
+        `${techs.join(" or ")}` +
         (st.hl === "primary" ? " as a primary technique." : ".")
       : `${n.shown} cells shown here; ${n.items} catalogued results in all atlases. Select techniques to highlight.`;
     map.refresh();
@@ -373,8 +499,12 @@ function initGrid(D, P) {
 
   /** A value as its grid cell shows it: a long value by prime as its invariant factors (π^s_23 = ℤ/65520⊕ℤ/24⊕ℤ/2,
    *  Konrad 2026-12-07); the drawer keeps the form by prime (v.h, v.pl). */
-  function cellHtml(v) { return D.html[v.ch ?? v.h]; }
-  function cellPlain(v) { return v.cpl ?? v.pl; }
+  function cellHtml(v) {
+    return D.html[v.ch ?? v.h];
+  }
+  function cellPlain(v) {
+    return v.cpl ?? v.pl;
+  }
 
   function cellButton(c, v, s = st, full = null) {
     const btn = document.createElement("button");
@@ -387,9 +517,15 @@ function initGrid(D, P) {
       btn.classList.add(linked ? "linkonly" : "nothing");
       btn.textContent = linked ? "·" : "";
       const only = full ? `; only a rationalized value, ${full.pl} (the ℚ view shows it)` : "";
-      btn.setAttribute("aria-label", `${c.coords}: nothing catalogued here${only}${linked ? "; links to other atlases" : ""}`);
+      btn.setAttribute(
+        "aria-label",
+        `${c.coords}: nothing catalogued here${only}${linked ? "; links to other atlases" : ""}`,
+      );
       if (c === sel) btn.setAttribute("aria-current", "true");
-      btn.addEventListener("click", () => { from = null; openDrawer(c, full); });
+      btn.addEventListener("click", () => {
+        from = null;
+        openDrawer(c, full);
+      });
       return btn;
     }
     btn.dataset.status = v.st;
@@ -435,9 +571,20 @@ function initGrid(D, P) {
     if (hyp) g.prepend(hypMark(hyp));
     const lean = markLean(btn, g, v);
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${partial ? "not catalogued integrally; only " : ""}${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}${v.o === "transport" ? "; carried over from another atlas or base" : ""}${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}${sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""}`);
+    btn.setAttribute(
+      "aria-label",
+      `${c.coords}: ` +
+        (partial ? "not catalogued integrally; only " : "") +
+        `${cellPlain(v)}; ${STATUS_LABEL[v.st]}${lean ? "; proved in Lean" : ""}${v.fallback ? "; sheaf value" : ""}` +
+        (v.o === "transport" ? "; carried over from another atlas or base" : "") +
+        `${v.lz ? `; ${v.lz.w}` : ""}${hyp ? `; only with ${hyp}` : ""}` +
+        (sv ? `; also ${cellPlain(sv)}, ${sv.lz.w}` : ""),
+    );
     if (c === sel) btn.setAttribute("aria-current", "true");
-    btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
+    btn.addEventListener("click", () => {
+      from = null;
+      openDrawer(c, v);
+    });
     return btn;
   }
 
@@ -466,7 +613,10 @@ function initGrid(D, P) {
       btn.dataset.coef = "none";
       btn.setAttribute("aria-label", `${c.coords}: nothing in this view: ${cv.why}`);
       if (c === sel) btn.setAttribute("aria-current", "true");
-      btn.addEventListener("click", () => { from = null; openDrawer(c, v); });
+      btn.addEventListener("click", () => {
+        from = null;
+        openDrawer(c, v);
+      });
       return btn;
     }
     btn.dataset.status = x.st;
@@ -481,14 +631,21 @@ function initGrid(D, P) {
       label = `${groupText(cv.g)}, computed by the atlas from the integral value ${x.pl}`;
     } else {
       btn.innerHTML = cellHtml(x);
-      label = cv.kind === "proved" ? `${cellPlain(x)}, proved for this localization` : `${cellPlain(x)}, the integral value; nothing computed: ${cv.why}`;
+      label =
+        cv.kind === "proved"
+          ? `${cellPlain(x)}, proved for this localization`
+          : `${cellPlain(x)}, the integral value; nothing computed: ${cv.why}`;
     }
     const lz = document.createElement("span");
     lz.className = "loc";
     lz.setAttribute("aria-hidden", "true");
     lz.textContent = cv.kind === "none" ? "ℤ" : mark;
-    lz.title = cv.kind === "proved" ? `proved for ${coefWords(s.coef, s.p)}` : cv.kind === "computed" ? `computed by the atlas: ${coefWords(s.coef, s.p)}`
-      : `integral value; ${cv.why}`;
+    lz.title =
+      cv.kind === "proved"
+        ? `proved for ${coefWords(s.coef, s.p)}`
+        : cv.kind === "computed"
+          ? `computed by the atlas: ${coefWords(s.coef, s.p)}`
+          : `integral value; ${cv.why}`;
     btn.append(lz);
     if (cv.warn) {
       const w = document.createElement("span");
@@ -507,9 +664,15 @@ function initGrid(D, P) {
     if (hyp) g.prepend(hypMark(hyp));
     const lean = cv.kind !== "computed" && markLean(btn, g, x);
     btn.append(g);
-    btn.setAttribute("aria-label", `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}${lean ? "; proved in Lean" : ""}${hyp ? `; only with ${hyp}` : ""}`);
+    btn.setAttribute(
+      "aria-label",
+      `${c.coords}: ${label}; ${STATUS_LABEL[x.st]}${lean ? "; proved in Lean" : ""}${hyp ? `; only with ${hyp}` : ""}`,
+    );
     if (c === sel) btn.setAttribute("aria-current", "true");
-    btn.addEventListener("click", () => { from = null; openDrawer(c, filled ? null : v, filled); });
+    btn.addEventListener("click", () => {
+      from = null;
+      openDrawer(c, filled ? null : v, filled);
+    });
     return btn;
   }
 
@@ -535,14 +698,38 @@ function initGrid(D, P) {
     if (cv.computed || cv.kind === "computed") {
       const g = cv.g || cv.computed;
       const integral = cv.kind === "computed" ? cv.x : cv.from;
-      row("Computed by the atlas", `${groupHtml(g)} — the integral value ${D.html[integral.h]} ${esc(tensorWords(st.coef, st.p))} ` +
-        `(${esc(STATUS_LABEL[integral.st])}; ${esc(src(integral))})`, true);
-      if (st.coef === "comp") row("Note", `This is the group functor applied to the integral group. It is the group of the ${st.p}-completed sphere when the group one degree lower is finitely generated too (no Hom(ℤ/${st.p}^∞, π_{n−1}) term); the atlas does not check that here.`);
+      row(
+        "Computed by the atlas",
+        `${groupHtml(g)} — the integral value ${D.html[integral.h]} ${esc(tensorWords(st.coef, st.p))} ` +
+          `(${esc(STATUS_LABEL[integral.st])}; ${esc(src(integral))})`,
+        true,
+      );
+      if (st.coef === "comp")
+        row(
+          "Note",
+          `This is the group functor applied to the integral group. It is the group of the ${st.p}-completed ` +
+            `sphere when the group one degree lower is finitely generated too (no Hom(ℤ/${st.p}^∞, π_{n−1}) term); ` +
+            "the atlas does not check that here.",
+        );
     }
-    if (cv.warn) row("Warning", "The proved value differs from the integral value localized (as W068 would say). One of them is wrong, or the localizations are not the same.");
+    if (cv.warn)
+      row(
+        "Warning",
+        "The proved value differs from the integral value localized (as W068 would say). One of them is wrong, or " +
+          "the localizations are not the same.",
+      );
     if (cv.kind === "none") {
-      row("Not computed", `${cv.why}. ${cv.x ? "The cell shows the integral value." : "The cell shows nothing in this view."}`);
-      if (st.coef === "comp") row("Note", `Completing the sphere and completing this group may differ: π_n of the ${st.p}-completion sits between Ext(ℤ/${st.p}^∞, π_n) and Hom(ℤ/${st.p}^∞, π_{n−1}) (Ext and lim¹ terms), which is π_n ⊗ ℤ_${st.p} only for finitely generated groups.`);
+      row(
+        "Not computed",
+        `${cv.why}. ${cv.x ? "The cell shows the integral value." : "The cell shows nothing in this view."}`,
+      );
+      if (st.coef === "comp")
+        row(
+          "Note",
+          `Completing the sphere and completing this group may differ: π_n of the ${st.p}-completion sits between ` +
+            `Ext(ℤ/${st.p}^∞, π_n) and Hom(ℤ/${st.p}^∞, π_{n−1}) (Ext and lim¹ terms), which is π_n ⊗ ℤ_${st.p} only ` +
+            "for finitely generated groups.",
+        );
     }
   }
 
@@ -553,15 +740,20 @@ function initGrid(D, P) {
     if (!c) return;
     from = m[3] ? { atlas: m[3], id: m[4] } : null;
     // the value the cell shows (outside the ℚ view not a rationalized one where another exists), else the cell's
-    if (m[1] === "cell") { const cs = cellShows(c, st, D.fill); openDrawer(c, cs.v || cs.full, cs.v || cs.full ? null : cs.filled); }
-    else { drawer.hidden = true; select(c, false); }
+    if (m[1] === "cell") {
+      const cs = cellShows(c, st, D.fill);
+      openDrawer(c, cs.v || cs.full, cs.v || cs.full ? null : cs.filled);
+    } else {
+      drawer.hidden = true;
+      select(c, false);
+    }
     // bring the outlined cell into view on the map
     map.show(table.querySelector("td.selected"), false);
   }
 
   function openDrawer(c, v, filled = null) {
     if (copyLink) copyLink.textContent = "Copy link";
-    drawer.hidden = false;      // before select(): the atlas buttons then carry the open drawer along
+    drawer.hidden = false; // before select(): the atlas buttons then carry the open drawer along
     select(c, true);
     map.show(table.querySelector("td.selected")); // clear of the drawer, which lies over the map's right part
     const body = drawer.querySelector("[data-body]");
@@ -569,16 +761,23 @@ function initGrid(D, P) {
     drawer.querySelector(".drawer-title").innerHTML = D.html[c.title];
     const dl = document.createElement("dl");
     const row = (k, val, html = false) => {
-      const dt = document.createElement("dt"); dt.textContent = k;
+      const dt = document.createElement("dt");
+      dt.textContent = k;
       const dd = document.createElement("dd");
-      if (val instanceof Node) dd.append(val); else if (html) dd.innerHTML = val; else dd.textContent = val;
+      if (val instanceof Node) dd.append(val);
+      else if (html) dd.innerHTML = val;
+      else dd.textContent = val;
       dl.append(dt, dd);
     };
     row("Coordinates", c.coords + (c.cx ? ` (${c.cx})` : ""));
     // the page of this cell's sphere or stem, every group with value, status and source (build.mjs groupPages)
     const gp = D.gp && D.gp.urls[c[D.gp.from]?.[D.gp.key]];
     if (gp) {
-      const a = el("a", null, D.gp.what === "sphere" ? "every group of this sphere, with its source →" : "this stem on a page of its own →");
+      const a = el(
+        "a",
+        null,
+        D.gp.what === "sphere" ? "every group of this sphere, with its source →" : "this stem on a page of its own →",
+      );
       a.href = `${gp}${D.gp.what === "sphere" ? `#pi-${c.s.i}` : ""}`;
       row("On one page", a);
     }
@@ -600,8 +799,20 @@ function initGrid(D, P) {
       // cell symbol replaced by its value)
       if (v.hp !== undefined) row("As printed", `${D.html[v.hp]} (as the source writes it)`, true);
       if (v.rd) {
-        row("Read from", v.rd.map(([sym, val, by]) => `${D.html[sym]} = ${D.html[val]} (${D.items[by]?.url
-          ? `<a href="${esc(D.items[by].url)}">${esc(D.items[by].title)}</a>` : esc(D.items[by]?.title || by)})`).join("; "), true);
+        row(
+          "Read from",
+          v.rd
+            .map(
+              ([sym, val, by]) =>
+                `${D.html[sym]} = ${D.html[val]} (${
+                  D.items[by]?.url
+                    ? `<a href="${esc(D.items[by].url)}">${esc(D.items[by].title)}</a>`
+                    : esc(D.items[by]?.title || by)
+                })`,
+            )
+            .join("; "),
+          true,
+        );
       }
       if (v.fallback) row("Note", "No value on sections recorded; this is the sheaf.");
       if (v.d && DERIVED[v.d]) row("Derived", derivedWords(v.d, D.levels));
@@ -615,9 +826,21 @@ function initGrid(D, P) {
       // An item page has its statements under #lean, a table its own Lean page (item.lu); a map rule's url is already an
       // anchor on /maps/, and its statement sits on /lean/ (leanAnchor in web/lib/lean.mjs; a double "#" went nowhere,
       // Konrad 2026-12-07).
-      const leanUrl = item.url?.includes("#") ? `/lean/#lean-${v.i.replace(/\./g, "-")}` : item.lu || `${item.url}#lean`;
-      if (v.lq && item.url && !item.url.includes("#")) row("Lean", `<a href="${esc(`${item.lu || item.url}#${v.lq}`)}">this cell's statement in Lean 4</a>, proved`, true);
-      else if (item.ln && item.url) row("Lean", `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`, true);
+      const leanUrl = item.url?.includes("#")
+        ? `/lean/#lean-${v.i.replace(/\./g, "-")}`
+        : item.lu || `${item.url}#lean`;
+      if (v.lq && item.url && !item.url.includes("#"))
+        row(
+          "Lean",
+          `<a href="${esc(`${item.lu || item.url}#${v.lq}`)}">this cell's statement in Lean 4</a>, proved`,
+          true,
+        );
+      else if (item.ln && item.url)
+        row(
+          "Lean",
+          `<a href="${esc(leanUrl)}">${item.ln === 1 ? "the statement" : `the ${item.ln} statements`} in Lean 4</a>`,
+          true,
+        );
       if (v.ct) row("Sources of this cell", v.ct, true);
       if (v.al) row("All values here", allValues(v));
       coefRows(v, row);
@@ -625,9 +848,18 @@ function initGrid(D, P) {
     } else if (filled) {
       row("Value", `nothing recorded on this base (${D.baseLabels[st.base]})`);
       const x = filled.x;
-      row("Computed by the atlas", `${groupHtml(filled.g)} — the ${filled.p}-completion of the integral value ${D.html[x.h]} ` +
-        `(${esc(STATUS_LABEL[x.st])}; ${esc(`${ORIGIN[x.o]}: ${D.items[x.i]?.title || x.i}`)})`, true);
-      row("Note", `For a finitely generated group this is its ${filled.p}-primary part (a ℤ becomes ℤ_${filled.p}). It is the group of the ${filled.p}-completed sphere when the group one degree lower is finitely generated too, as it is for spheres; the integral base has the source.`);
+      row(
+        "Computed by the atlas",
+        `${groupHtml(filled.g)} — the ${filled.p}-completion of the integral value ${D.html[x.h]} ` +
+          `(${esc(STATUS_LABEL[x.st])}; ${esc(`${ORIGIN[x.o]}: ${D.items[x.i]?.title || x.i}`)})`,
+        true,
+      );
+      row(
+        "Note",
+        `For a finitely generated group this is its ${filled.p}-primary part (a ℤ becomes ℤ_${filled.p}). It is ` +
+          `the group of the ${filled.p}-completed sphere when the group one degree lower is finitely generated too, ` +
+          "as it is for spheres; the integral base has the source.",
+      );
     } else {
       row("Value", "nothing catalogued in this atlas yet");
     }
@@ -643,7 +875,7 @@ function initGrid(D, P) {
       const wg = el("p", "open-guess");
       const gv = el("span", "guess-val");
       gv.innerHTML = D.html[gu[0]];
-      const die = el("span", "glyph", "⚂");      // a die: not "?", which means open / unknown
+      const die = el("span", "glyph", "⚂"); // a die: not "?", which means open / unknown
       die.setAttribute("aria-hidden", "true");
       gv.append(die);
       wg.append(gv, " ", el("span", "legend", `not mathematics: ${D.why[gu[1]]}`));
@@ -662,7 +894,13 @@ function initGrid(D, P) {
       const add = document.createElement("a");
       add.className = "button";
       const q = new URLSearchParams();
-      for (const [k, x] of [["atlas", D.atlas], ["target", idx(c.t)], ["source", idx(c.s)], ["base", st.base]]) if (x) q.set(k, x);
+      for (const [k, x] of [
+        ["atlas", D.atlas],
+        ["target", idx(c.t)],
+        ["source", idx(c.s)],
+        ["base", st.base],
+      ])
+        if (x) q.set(k, x);
       if (v) q.set("item", v.i);
       add.href = "/contribute/?" + q.toString();
       add.textContent = "Add information";
@@ -693,8 +931,14 @@ function initGrid(D, P) {
     }
     // the cell's own notes, then those of the cells suspension carries it to isomorphically, marked so
     const notes = [...(c.n || []).map((id) => [id, false]), ...(c.vn || []).map((id) => [id, true])]
-      .map(([id, via]) => [document.getElementById("note-" + id), via]).filter(([tpl]) => tpl);
-    for (const [kind, heading] of [["numerology", "Why this number?"], ["interpretation", "What it means"], ["beyond", "Beyond the atlas"], ["problem", "Problems about this cell"]]) {
+      .map(([id, via]) => [document.getElementById("note-" + id), via])
+      .filter(([tpl]) => tpl);
+    for (const [kind, heading] of [
+      ["numerology", "Why this number?"],
+      ["interpretation", "What it means"],
+      ["beyond", "Beyond the atlas"],
+      ["problem", "Problems about this cell"],
+    ]) {
       const ns = notes.filter(([tpl]) => tpl.dataset.kind === kind);
       if (!ns.length) continue;
       const h3 = document.createElement("h3");
@@ -726,8 +970,17 @@ function initGrid(D, P) {
   // cb (audit B2): [ℤ/N, its summands by prime, the items] where the open values' bounds at single primes combine
   // (build.mjs, combinedBound); each bound with its source stays listed under "All values here".
   function boundsText([cs, ss, note, nz], cb = null) {
-    const comb = cb ? [`contains ${D.html[cb[0]]} = ${D.html[cb[1]]} <span class="legend">(the bounds of ${cb[2].length} results under “All values here” together)</span>`] : [];
-    return boundsLine(!!nz, [...comb, ...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)], note);
+    const comb = cb
+      ? [
+          `contains ${D.html[cb[0]]} = ${D.html[cb[1]]} <span class="legend">(the bounds of ${cb[2].length} ` +
+            "results under “All values here” together)</span>",
+        ]
+      : [];
+    return boundsLine(
+      !!nz,
+      [...comb, ...cs.map((i) => `contains ${D.html[i]}`), ...ss.map((i) => `surjects onto ${D.html[i]}`)],
+      note,
+    );
   }
 
   function allValues(v) {
@@ -741,8 +994,18 @@ function initGrid(D, P) {
       val.innerHTML = x !== v && hasBd ? boundsText([x.bd[0], x.bd[1], null]) : x !== v && x.nz ? "≠ 0" : D.html[x.h];
       // such a value states a bound, not the group: "bound only", not "open" (M10: the image of J where the group is known)
       const bound = x !== v && x.st === "open_unknown" && (hasBd || x.nz);
-      const st = bound ? (v.st === "open_unknown" ? "bound only" : "bound only; the group is the value above") : STATUS_LABEL[x.st];
-      li.append(val, ` — ${x.lz ? x.lz.w.replace(/:.*$/, "") : "integral"}; ${st}, ${x.vf.replace("_", " ")}${D.items[x.i]?.vb ? " by Claude" : ""}${x.lq ? "; proved in Lean" : ""}; ${ORIGIN[x.o]}: `);
+      const st = bound
+        ? v.st === "open_unknown"
+          ? "bound only"
+          : "bound only; the group is the value above"
+        : STATUS_LABEL[x.st];
+      li.append(
+        val,
+        " — " +
+          (x.lz ? x.lz.w.replace(/:.*$/, "") : "integral") +
+          `; ${st}, ${x.vf.replace("_", " ")}${D.items[x.i]?.vb ? " by Claude" : ""}${x.lq ? "; proved in Lean" : ""}` +
+          `; ${ORIGIN[x.o]}: `,
+      );
       const it = D.items[x.i];
       if (it?.url) {
         const a = document.createElement("a");
@@ -766,7 +1029,10 @@ function initGrid(D, P) {
     h3.textContent = "In other atlases";
     box.append(h3);
     const groups = new Map();
-    for (const l of c.links) { if (!groups.has(l.atlas)) groups.set(l.atlas, []); groups.get(l.atlas).push(l); }
+    for (const l of c.links) {
+      if (!groups.has(l.atlas)) groups.set(l.atlas, []);
+      groups.get(l.atlas).push(l);
+    }
     for (const [atlas, ls] of groups) {
       const h4 = document.createElement("h4");
       h4.textContent = atlas;
@@ -786,7 +1052,8 @@ function initGrid(D, P) {
         more.className = "more";
         const sum = document.createElement("summary");
         sum.textContent = shown.length
-          ? `+${rest.length} more${bare ? ` (${bare === rest.length ? "nothing" : `${bare} with nothing`} recorded about the map)` : ""}`
+          ? `+${rest.length} more` +
+            (bare ? ` (${bare === rest.length ? "nothing" : `${bare} with nothing`} recorded about the map)` : "")
           : `${rest.length} link${rest.length === 1 ? "" : "s"}: nothing recorded about the map`;
         more.append(sum, linkList(c, rest));
         box.append(more);
@@ -819,7 +1086,7 @@ function initGrid(D, P) {
   function linkItem(c, l) {
     const li = document.createElement("li");
     const a = document.createElement("a");
-    a.href = `${linkUrl(l)}&from=${D.atlas}:${c.id}`;     // the console there can switch back to this cell
+    a.href = `${linkUrl(l)}&from=${D.atlas}:${c.id}`; // the console there can switch back to this cell
     a.innerHTML = D.html[l.g];
     li.append(a);
     if (l.val !== null) {
@@ -848,9 +1115,15 @@ function initGrid(D, P) {
       mergePrimes(l.props, (by) => D.items[by]?.title).forEach((e, i) => {
         if (i) meta.append("; ");
         meta.append(`${e.what} by `);
-        if (!e.primes) { meta.append(itemLink(e.by)); return; }
+        if (!e.primes) {
+          meta.append(itemLink(e.by));
+          return;
+        }
         meta.append(`${e.title}, for p = `);
-        e.primes.forEach(([p, by], j) => { if (j) meta.append(", "); meta.append(itemLink(by, String(p))); });
+        e.primes.forEach(([p, by], j) => {
+          if (j) meta.append(", ");
+          meta.append(itemLink(by, String(p)));
+        });
       });
       li.append(meta);
     }
@@ -880,7 +1153,14 @@ function citeCell(D, c, st) {
   const gt = c.tt || c.id;
   const def = parseState("", D).base;
   const url = `${X.origin}${X.path}${st.base === def ? "" : `?base=${encodeURIComponent(st.base)}`}#cell=${c.id}`;
-  const args = { key: `spheres:${D.atlas}:${c.id}`, url, release: X.release, commit: X.commit, date: X.date, accessed: today() };
+  const args = {
+    key: `spheres:${D.atlas}:${c.id}`,
+    url,
+    release: X.release,
+    commit: X.commit,
+    date: X.date,
+    accessed: today(),
+  };
   const baseTex = X.bases[st.base] || st.base;
   const text = citePlain(X.cite, { ...args, title: `${texPlain(gt)} over ${D.baseLabels[st.base]}, ${X.atlas}` });
   const bib = citeMisc(X.cite, { ...args, title: `$${gt}$ over ${baseTex}, ${X.atlasTex}` });
@@ -890,13 +1170,21 @@ function citeCell(D, c, st) {
   const pre = el("pre", null, bib);
   pre.id = id;
   const btns = el("p");
-  for (const [target, label] of [[id, "Copy BibTeX"], [`${id}-txt`, "Copy as text"]]) {
+  for (const [target, label] of [
+    [id, "Copy BibTeX"],
+    [`${id}-txt`, "Copy as text"],
+  ]) {
     const b = el("button", null, label);
     b.type = "button";
     b.addEventListener("click", () => copyText(b, document.getElementById(target).textContent));
     btns.append(b, " ");
   }
-  box.append(el("p", "legend", "Cite the sources first (above); this points readers to the atlas's cell as of this release."), p, pre, btns);
+  box.append(
+    el("p", "legend", "Cite the sources first (above); this points readers to the atlas's cell as of this release."),
+    p,
+    pre,
+    btns,
+  );
   return box;
 }
 async function copyText(b, text) {
@@ -909,7 +1197,9 @@ async function copyText(b, text) {
 }
 /** The atlas page's Completeness line for the base and level the grid shows (build.mjs dataBox). */
 function showCompleteness(st) {
-  document.querySelectorAll("[data-complete] [data-view]").forEach((s) => { s.hidden = s.dataset.view !== `${st.level}|${st.base}`; });
+  document.querySelectorAll("[data-complete] [data-view]").forEach((s) => {
+    s.hidden = s.dataset.view !== `${st.level}|${st.base}`;
+  });
 }
 /** Citations in the HTML carry the build's date as their access date; the reader's today replaces it. */
 function initAccessed() {
@@ -934,21 +1224,42 @@ function initCopy() {
   });
 }
 
-const idx = (o) => Object.entries(o || {}).map(([k, x]) => `${k}=${x}`).join(",");
-const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-const lookup = () => JSON.parse(document.getElementById("lookup")?.textContent || '{"atlases":{},"bases":{},"items":{}}');
+const idx = (o) =>
+  Object.entries(o || {})
+    .map(([k, x]) => `${k}=${x}`)
+    .join(",");
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+};
+const lookup = () =>
+  JSON.parse(document.getElementById("lookup")?.textContent || '{"atlases":{},"bases":{},"items":{}}');
 // A link to an item of the lookup, [url, title, kind].
-const itemLink = (it) => { const a = el("a", null, it[1]); a.href = sitePath(it[0]); return a; };
+const itemLink = (it) => {
+  const a = el("a", null, it[1]);
+  a.href = sitePath(it[0]);
+  return a;
+};
 
 // ---------- expert votes (SPEC §14.3) ----------
 // One vote per browser and statement: a random token, made on the first click and kept in this
 // browser only; the server stores a hash of it. Counts come from /api/votes.
 const VOTE_HELP = {
   confirm: "I, as an expert, confirm that this is true, or stated so in the cited literature.",
-  doubt: "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not transcribed correctly. A doubt is counted here once a moderator has looked at it.",
+  doubt:
+    "I, as an expert, have doubts whether this is correct: either the cited literature is wrong here, or it is not " +
+    "transcribed correctly. A doubt is counted here once a moderator has looked at it.",
 };
 const votesState = { counts: {}, mine: readJSON("spheres-votes") };
-function readJSON(k) { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch { return {}; } }
+function readJSON(k) {
+  try {
+    return JSON.parse(localStorage.getItem(k) || "{}");
+  } catch {
+    return {};
+  }
+}
 function voteToken() {
   let t = localStorage.getItem("spheres-token");
   if (!t || !/^[0-9a-f]{32}$/.test(t)) {
@@ -971,8 +1282,13 @@ async function mountVotes(root) {
       if (!r.ok) return;
       Object.assign(votesState.counts, await r.json());
     }
-  } catch { return; }   // no service (local preview, outage): no buttons rather than broken ones
-  for (const n of els) { n.dataset.mounted = "1"; renderVotes(n); }
+  } catch {
+    return;
+  } // no service (local preview, outage): no buttons rather than broken ones
+  for (const n of els) {
+    n.dataset.mounted = "1";
+    renderVotes(n);
+  }
 }
 
 function renderVotes(n) {
@@ -985,13 +1301,16 @@ function renderVotes(n) {
     btn.type = "button";
     btn.title = VOTE_HELP[kind] + (mine === kind ? " This is your vote; click again to withdraw it." : "");
     btn.setAttribute("aria-pressed", String(mine === kind));
-    btn.addEventListener("click", () => (kind === "doubt" && mine !== "doubt" ? askDoubt(n) : cast(n, mine === kind ? null : kind, null)));
+    btn.addEventListener("click", () =>
+      kind === "doubt" && mine !== "doubt" ? askDoubt(n) : cast(n, mine === kind ? null : kind, null),
+    );
     return btn;
   };
   n.append(b("confirm", "✓"), " ", b("doubt", "⚑"));
   if (c.doubt_resolved) n.append(el("span", "legend", ` (${c.doubt_resolved} resolved)`));
   // Doubts count only once a moderator has shown them (Konrad, 2026-12-06): say so to the sender.
-  if (mine === "doubt" && n.dataset.justDoubted) n.append(el("span", "legend vote-note", " Thank you. Your doubt is counted once a moderator has looked at it."));
+  if (mine === "doubt" && n.dataset.justDoubted)
+    n.append(el("span", "legend vote-note", " Thank you. Your doubt is counted once a moderator has looked at it."));
 }
 
 function askDoubt(n) {
@@ -1001,13 +1320,24 @@ function askDoubt(n) {
   const lab = el("label", null, "What is wrong, in a few words (optional; public once a moderator has read it)");
   lab.htmlFor = id;
   const ta = el("textarea");
-  ta.id = id; ta.rows = 3; ta.maxLength = 2000;
-  const ok = el("button", null, "Send doubt"); ok.type = "submit";
-  const no = el("button", null, "Cancel"); no.type = "button";
+  ta.id = id;
+  ta.rows = 3;
+  ta.maxLength = 2000;
+  const ok = el("button", null, "Send doubt");
+  ok.type = "submit";
+  const no = el("button", null, "Cancel");
+  no.type = "button";
   no.addEventListener("click", () => f.remove());
-  f.addEventListener("submit", (ev) => { ev.preventDefault(); cast(n, "doubt", ta.value.trim() || null); });
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    cast(n, "doubt", ta.value.trim() || null);
+  });
   // Consent version 2 (service/web.py CONSENT): sending a reason is the declaration next to the button.
-  const decl = el("p", "legend", "If you write a reason: I am at least 18 years old, and I dedicate the reason to the public domain (CC0 1.0).");
+  const decl = el(
+    "p",
+    "legend",
+    "If you write a reason: I am at least 18 years old, and I dedicate the reason to the public domain (CC0 1.0).",
+  );
   f.append(el("p", "legend", VOTE_HELP.doubt), lab, ta, decl, ok, " ", no);
   n.append(f);
   ta.focus();
@@ -1016,15 +1346,30 @@ function askDoubt(n) {
 async function cast(n, kind, reason) {
   const key = n.dataset.voteKey;
   try {
-    const r = await fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key, token: voteToken(), kind, reason, consent: reason ? "2" : undefined }) });
+    const r = await fetch("/api/vote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key, token: voteToken(), kind, reason, consent: reason ? "2" : undefined }),
+    });
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "failed");
     votesState.counts[key] = j.counts;
-    if (kind) votesState.mine[key] = kind; else delete votesState.mine[key];
-    document.querySelectorAll("[data-vote-key]").forEach((m) => { if (m.dataset.voteKey === key) { if (kind === "doubt") m.dataset.justDoubted = "1"; else delete m.dataset.justDoubted; } });
-    try { localStorage.setItem("spheres-votes", JSON.stringify(votesState.mine)); } catch { /* private mode */ }
-    document.querySelectorAll("[data-vote-key]").forEach((m) => { if (m.dataset.voteKey === key && m.dataset.mounted) renderVotes(m); });
+    if (kind) votesState.mine[key] = kind;
+    else delete votesState.mine[key];
+    document.querySelectorAll("[data-vote-key]").forEach((m) => {
+      if (m.dataset.voteKey === key) {
+        if (kind === "doubt") m.dataset.justDoubted = "1";
+        else delete m.dataset.justDoubted;
+      }
+    });
+    try {
+      localStorage.setItem("spheres-votes", JSON.stringify(votesState.mine));
+    } catch {
+      /* private mode */
+    }
+    document.querySelectorAll("[data-vote-key]").forEach((m) => {
+      if (m.dataset.voteKey === key && m.dataset.mounted) renderVotes(m);
+    });
   } catch (e) {
     n.querySelector(".vote-error")?.remove();
     n.append(el("span", "vote-error", ` Vote not recorded: ${e.message}`));
@@ -1036,9 +1381,14 @@ function initContribute() {
   const f = document.getElementById("contribute");
   if (!f) return;
   const q = new URLSearchParams(location.search);
-  const F = (name) => f.elements.namedItem(name);     // not f.elements[name]: "item" is a method there
-  const setSel = (name) => { const s = F(name); const v = q.get(name); if (v && [...s.options].some((o) => o.value === v)) s.value = v; };
-  setSel("atlas"); setSel("base");
+  const F = (name) => f.elements.namedItem(name); // not f.elements[name]: "item" is a method there
+  const setSel = (name) => {
+    const s = F(name);
+    const v = q.get(name);
+    if (v && [...s.options].some((o) => o.value === v)) s.value = v;
+  };
+  setSel("atlas");
+  setSel("base");
   for (const k of ["target", "source", "item"]) if (q.get(k)) F(k).value = q.get(k);
   const L = lookup();
   const it = q.get("item") && L.items[q.get("item")];
@@ -1058,28 +1408,51 @@ function initContribute() {
   const keys = () => {
     const o = F("atlas").selectedOptions[0];
     if (!o || !o.value) return;
-    const a = el("a", null, "conventions"); a.href = "/conventions/";
-    hint.replaceChildren(`In this atlas the sphere has indices ${o.dataset.tk.split(",").join(", ") || "(none: a spectrum)"} and the group ${o.dataset.sk.split(",").join(", ")}; see the `, a, ".");
+    const a = el("a", null, "conventions");
+    a.href = "/conventions/";
+    hint.replaceChildren(
+      `In this atlas the sphere has indices ${o.dataset.tk.split(",").join(", ") || "(none: a spectrum)"} and the ` +
+        `group ${o.dataset.sk.split(",").join(", ")}; see the `,
+      a,
+      ".",
+    );
   };
   F("atlas").addEventListener("change", keys);
   keys();
 }
 
 // ---------- submissions list (SPEC §14.4) ----------
-const SUB_STATUS = { pending: "pending", accepted: "accepted, being published", published: "accepted", rejected: "rejected" };
+const SUB_STATUS = {
+  pending: "pending",
+  accepted: "accepted, being published",
+  published: "accepted",
+  rejected: "rejected",
+};
 async function initSubmissions() {
   const box = document.getElementById("submissions");
   if (!box) return;
   const L = lookup();
   let rows;
-  try { const r = await fetch("/api/submissions"); if (!r.ok) throw new Error(); rows = await r.json(); } catch {
-    box.replaceChildren(el("p", "legend", "The list could not be loaded right now.")); return;
+  try {
+    const r = await fetch("/api/submissions");
+    if (!r.ok) throw new Error();
+    rows = await r.json();
+  } catch {
+    box.replaceChildren(el("p", "legend", "The list could not be loaded right now."));
+    return;
   }
   const filter = el("p", "filter");
-  const show = (k) => { box.dataset.filter = k; draw(); };
-  const n = (k) => rows.filter((s) => k === "all" || (k === "accepted" ? ["accepted", "published"].includes(s.status) : s.status === k)).length;
+  const show = (k) => {
+    box.dataset.filter = k;
+    draw();
+  };
+  const n = (k) =>
+    rows.filter(
+      (s) => k === "all" || (k === "accepted" ? ["accepted", "published"].includes(s.status) : s.status === k),
+    ).length;
   for (const k of ["all", "pending", "accepted", "rejected"]) {
-    const b = el("button", null, `${k} (${n(k)})`); b.type = "button";
+    const b = el("button", null, `${k} (${n(k)})`);
+    b.type = "button";
     b.addEventListener("click", () => show(k));
     filter.append(b, " ");
   }
@@ -1087,26 +1460,54 @@ async function initSubmissions() {
   box.replaceChildren(filter, list);
   function draw() {
     const k = box.dataset.filter;
-    filter.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent.startsWith(k + " "))));
+    filter
+      .querySelectorAll("button")
+      .forEach((b) => b.setAttribute("aria-pressed", String(b.textContent.startsWith(k + " "))));
     list.replaceChildren();
     for (const s of rows) {
       if (k !== "all" && !(k === "accepted" ? ["accepted", "published"].includes(s.status) : s.status === k)) continue;
       const li = el("li", `sub ${s.status}`);
       li.id = "s" + s.id;
       const head = el("p");
-      head.append(el("strong", null, `#${s.id}`), " ", el("span", `badge sub-${s.status}`, SUB_STATUS[s.status] || s.status), ` received ${s.created.slice(0, 10)}`);
+      head.append(
+        el("strong", null, `#${s.id}`),
+        " ",
+        el("span", `badge sub-${s.status}`, SUB_STATUS[s.status] || s.status),
+        ` received ${s.created.slice(0, 10)}`,
+      );
       if (s.decided_at) head.append(`, decided ${s.decided_at.slice(0, 10)}`);
       li.append(head);
-      const where = [L.atlases[s.atlas] || s.atlas, s.target && `sphere ${idx(s.target)}`, s.source && `group ${idx(s.source)}`,
-        s.base && `over ${L.bases[s.base] || s.base}`].filter(Boolean).join(" · ");
+      const where = [
+        L.atlases[s.atlas] || s.atlas,
+        s.target && `sphere ${idx(s.target)}`,
+        s.source && `group ${idx(s.source)}`,
+        s.base && `over ${L.bases[s.base] || s.base}`,
+      ]
+        .filter(Boolean)
+        .join(" · ");
       const dl = el("dl", "facts");
-      const row = (k2, v) => { if (v == null || v === "") return; dl.append(el("dt", null, k2)); const dd = el("dd"); dd.append(v); dl.append(dd); };
+      const row = (k2, v) => {
+        if (v == null || v === "") return;
+        dl.append(el("dt", null, k2));
+        const dd = el("dd");
+        dd.append(v);
+        dl.append(dd);
+      };
       row("Where", where || "not specified");
-      if (s.item) { const it = L.items[s.item]; if (it) { const a = itemLink(it); row("Starting from", a); } else row("Starting from", s.item); }
+      if (s.item) {
+        const it = L.items[s.item];
+        if (it) {
+          const a = itemLink(it);
+          row("Starting from", a);
+        } else row("Starting from", s.item);
+      }
       row("Reference", s.reference);
       row("Identifier", s.ref_id);
       row("Locator", s.locator);
-      row("Description", s.description && (s.licence === "CC0-1.0" ? `${s.description} (public domain, CC0 1.0)` : s.description));
+      row(
+        "Description",
+        s.description && (s.licence === "CC0-1.0" ? `${s.description} (public domain, CC0 1.0)` : s.description),
+      );
       row("Value", s.proposed_value);
       row("Status", s.proposed_status);
       row("Credit", s.credit);
@@ -1115,8 +1516,10 @@ async function initSubmissions() {
         s.applied.forEach(([act, coll, id], i) => {
           if (i) span.append(", ");
           const it = L.items[id];
-          if (it) { const a = itemLink(it); span.append(`${act === "add" ? "added" : "amended"} `, a); }
-          else span.append(`${act === "add" ? "added" : "amended"} ${coll}/${id}`);
+          if (it) {
+            const a = itemLink(it);
+            span.append(`${act === "add" ? "added" : "amended"} `, a);
+          } else span.append(`${act === "add" ? "added" : "amended"} ${coll}/${id}`);
         });
         row("Became", span);
       }
@@ -1137,8 +1540,13 @@ async function initVoteList() {
   const L = lookup();
   const kind = box.dataset.kind;
   let rows;
-  try { const r = await fetch(`/api/votes/${kind === "confirm" ? "confirmations" : "doubts"}`); if (!r.ok) throw new Error(); rows = await r.json(); } catch {
-    box.replaceChildren(el("p", "legend", "The list could not be loaded right now.")); return;
+  try {
+    const r = await fetch(`/api/votes/${kind === "confirm" ? "confirmations" : "doubts"}`);
+    if (!r.ok) throw new Error();
+    rows = await r.json();
+  } catch {
+    box.replaceChildren(el("p", "legend", "The list could not be loaded right now."));
+    return;
   }
   const groups = new Map();
   for (const v of rows) {
@@ -1147,14 +1555,17 @@ async function initVoteList() {
     if (v.updated > g.last) g.last = v.updated;
     groups.set(v.key, g);
   }
-  const sorted = [...groups.values()].sort((a, b) => (b.open.length - a.open.length) || b.last.localeCompare(a.last));
+  const sorted = [...groups.values()].sort((a, b) => b.open.length - a.open.length || b.last.localeCompare(a.last));
   const ol = el("ol", "votelist");
   for (const g of sorted) {
     const [base, cell] = g.key.split("#");
     const it = L.items[base];
     const li = el("li");
     const p = el("p");
-    if (it) { const a = itemLink(it); p.append(a); } else p.append(el("code", null, base));
+    if (it) {
+      const a = itemLink(it);
+      p.append(a);
+    } else p.append(el("code", null, base));
     if (cell) p.append(` (value at ${cell})`);
     p.append(" ", el("span", "badge", `${g.open.length} ${kind === "confirm" ? "confirmations" : "open"}`));
     if (g.resolved.length) p.append(" ", el("span", "badge", `${g.resolved.length} resolved`));
@@ -1169,31 +1580,41 @@ async function initVoteList() {
     }
     ol.append(li);
   }
-  box.replaceChildren(sorted.length ? ol : el("p", null, kind === "confirm" ? "No confirmations yet." : "No doubts yet."));
+  box.replaceChildren(
+    sorted.length ? ol : el("p", null, kind === "confirm" ? "No confirmations yet." : "No doubts yet."),
+  );
 }
 
 // ---------- reference list: newest first (as built), alphabetical, most cited ----------
 function initRefSort() {
-  const bar = document.getElementById("ref-sort"), ol = document.getElementById("reflist");
+  const bar = document.getElementById("ref-sort"),
+    ol = document.getElementById("reflist");
   if (!bar || !ol) return;
   const alpha = (a, b) => a.dataset.alpha.localeCompare(b.dataset.alpha);
   const by = {
-    new: (a, b) => (b.dataset.year - a.dataset.year) || alpha(a, b),
-    alpha: (a, b) => alpha(a, b) || (b.dataset.year - a.dataset.year),
-    uses: (a, b) => (b.dataset.uses - a.dataset.uses) || alpha(a, b),
+    new: (a, b) => b.dataset.year - a.dataset.year || alpha(a, b),
+    alpha: (a, b) => alpha(a, b) || b.dataset.year - a.dataset.year,
+    uses: (a, b) => b.dataset.uses - a.dataset.uses || alpha(a, b),
   };
   const apply = (key) => {
     if (!by[key]) key = "new";
     ol.append(...[...ol.children].sort(by[key]));
     for (const b of bar.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.sort === key));
     const u = new URL(location.href);
-    if (key === "new") u.searchParams.delete("sort"); else u.searchParams.set("sort", key);
+    if (key === "new") u.searchParams.delete("sort");
+    else u.searchParams.set("sort", key);
     history.replaceState(null, "", u);
   };
-  bar.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-sort]"); if (b) apply(b.dataset.sort); });
+  bar.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-sort]");
+    if (b) apply(b.dataset.sort);
+  });
   bar.hidden = false;
   const k = new URLSearchParams(location.search).get("sort");
-  if (k) { apply(k); if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView(); }
+  if (k) {
+    apply(k);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
 }
 
 /** Load the grid's data (and the console's previews, shared by every atlas page) and start the explorer. Until then,
@@ -1202,10 +1623,17 @@ async function loadGrid(table) {
   const load = (name) => import(new URL(`data/${name}`, import.meta.url).href).then((m) => m.default);
   let D, P;
   try {
-    [D, P] = await Promise.all([load(table.dataset.src), table.dataset.preview ? load(table.dataset.preview).catch(() => null) : null]);
+    [D, P] = await Promise.all([
+      load(table.dataset.src),
+      table.dataset.preview ? load(table.dataset.preview).catch(() => null) : null,
+    ]);
   } catch {
     const note = document.querySelector(".nojs");
-    if (note) { note.textContent = "The grid's data could not be loaded; the grid shows the default view. Reloading the page may help."; note.style.display = "block"; }
+    if (note) {
+      note.textContent =
+        "The grid's data could not be loaded; the grid shows the default view. Reloading the page may help.";
+      note.style.display = "block";
+    }
     return;
   }
   initGrid(D, P);

@@ -1,9 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseState, serializeState, variantFor, layout, techClass, visible, shownIn, counts, correspond, secondValue, cellShows, mergePrimes, boundsLine, htmlText, sitePath, FILTERS } from "../assets/grid-core.js";
+import {
+  parseState,
+  serializeState,
+  variantFor,
+  layout,
+  techClass,
+  visible,
+  shownIn,
+  counts,
+  correspond,
+  secondValue,
+  cellShows,
+  mergePrimes,
+  boundsLine,
+  htmlText,
+  sitePath,
+  FILTERS,
+} from "../assets/grid-core.js";
 
-const D = { bases: ["perfect_field", "C"], levels: ["sheaf", "sections"], modes: { mw: ["m", "t"], top: ["k", "t"] },
-  techniques: ["a1_hurewicz", "contractions"] };
+const D = {
+  bases: ["perfect_field", "C"],
+  levels: ["sheaf", "sections"],
+  modes: { mw: ["m", "t"], top: ["k", "t"] },
+  techniques: ["a1_hurewicz", "contractions"],
+};
 const CL = { bases: ["integral"], levels: ["sections"], modes: { stem: ["k", "n"] }, techniques: [] };
 
 test("state round-trips and rejects junk", () => {
@@ -13,7 +34,7 @@ test("state round-trips and rejects junk", () => {
   assert.equal(serializeState(st, D), "?base=C&level=sheaf&axes=top&hl=dim&status=proved&tech=contractions");
   const d = parseState("?base=<script>&level=x", D);
   assert.equal(d.base, "perfect_field");
-  assert.equal(d.level, "sections");                       // sections first, even where the sheaf is listed first
+  assert.equal(d.level, "sections"); // sections first, even where the sheaf is listed first
   assert.equal(serializeState(d, D), "");
   assert.equal(d.statuses.size, FILTERS.length);
 });
@@ -66,8 +87,12 @@ test("visibility and counters", () => {
   const v2 = { tp: [], tc: ["contractions"], st: "conjecture", vf: "citation_checked" };
   const cells = [cell(0, 0, { "sheaf|perfect_field": v1 }), cell(1, 0, { "sheaf|perfect_field": v2 })];
   const st = parseState("?tech=a1_hurewicz", D);
-  assert.deepEqual(counts(cells, { x: { tp: ["a1_hurewicz"], tc: [] }, y: { tp: [], tc: [] } }, st),
-    { shown: 2, hit: 1, itemHit: 1, items: 2 });
+  assert.deepEqual(counts(cells, { x: { tp: ["a1_hurewicz"], tc: [] }, y: { tp: [], tc: [] } }, st), {
+    shown: 2,
+    hit: 1,
+    itemHit: 1,
+    items: 2,
+  });
   assert.equal(visible(v1, parseState("?verif=checked", D)), false);
   assert.equal(visible(v2, parseState("?status=proved", D)), false);
 });
@@ -75,12 +100,12 @@ test("visibility and counters", () => {
 test("proved in Lean and proved in the literature are filtered apart (Konrad, 2026-12-16)", () => {
   const lit = { st: "proved", vf: "citation_checked", pl: "Z" };
   const lean = { ...lit, lq: "lean-x" };
-  const beside = { ...lit, al: [{ ...lean }] };               // the same value from another source has the Lean proof
-  const other = { ...lit, al: [{ ...lean, pl: "Z/2" }] };     // another value has it
+  const beside = { ...lit, al: [{ ...lean }] }; // the same value from another source has the Lean proof
+  const other = { ...lit, al: [{ ...lean, pl: "Z/2" }] }; // another value has it
   const on = (q) => [lit, lean, beside, other].map((v) => visible(v, parseState(q, D)));
   assert.deepEqual(on("?status=lean"), [false, true, true, false]);
   assert.deepEqual(on("?status=literature"), [true, false, false, true]);
-  assert.deepEqual(on("?status=proved"), [true, true, true, true]);  // the links made before
+  assert.deepEqual(on("?status=proved"), [true, true, true, true]); // the links made before
   assert.deepEqual(on("?status=conjecture"), [false, false, false, false]);
   for (const q of ["?status=lean", "?status=literature", "?status=proved", "?status=proved,conjecture"])
     assert.equal(decodeURIComponent(serializeState(parseState(q, D), D)), q);
@@ -97,42 +122,61 @@ test("the corresponding cell in another atlas follows the recorded links", () =>
   const id = (l) => l && l.url.split("#cell=")[1];
   const st = (base) => ({ base });
   // a motivic cell: complex and real realization land in different classical cells
-  const c = { links: [
-    L("classical_unstable", "1_2", 3, { dir: "out", ab: "R", abs: ["R"] }),
-    L("classical_unstable", "3_6", 1, { dir: "out", ab: "C", abs: ["C", "R", "number_field"] }),
-    L("motivic_stable", "_.3.1", 0, { dir: "out" }),
-  ] };
-  assert.equal(id(correspond(c, null, st("perfect_field"), "classical_unstable")), "3_6");   // map rank: complex first
-  assert.equal(id(correspond(c, null, st("R"), "classical_unstable")), "1_2");               // the map from the base shown
-  assert.equal(id(correspond(c, null, st("R"), "classical_unstable", "3_6")), "3_6");        // a round trip comes back
-  assert.equal(correspond(c, null, st("C"), "etale"), null);                                  // no link, no guess
+  const c = {
+    links: [
+      L("classical_unstable", "1_2", 3, { dir: "out", ab: "R", abs: ["R"] }),
+      L("classical_unstable", "3_6", 1, { dir: "out", ab: "C", abs: ["C", "R", "number_field"] }),
+      L("motivic_stable", "_.3.1", 0, { dir: "out" }),
+    ],
+  };
+  assert.equal(id(correspond(c, null, st("perfect_field"), "classical_unstable")), "3_6"); // map rank: complex first
+  assert.equal(id(correspond(c, null, st("R"), "classical_unstable")), "1_2"); // the map from the base shown
+  assert.equal(id(correspond(c, null, st("R"), "classical_unstable", "3_6")), "3_6"); // a round trip comes back
+  assert.equal(correspond(c, null, st("C"), "etale"), null); // no link, no guess
   assert.equal(correspond(null, null, st("C"), "etale"), null);
   // a stable stem: many unstable cells stabilize to it, links unsorted as in the data
-  const stem = { links: [
-    L("classical_unstable", "7_10", 0, { dir: "in", val: 7 }),
-    L("classical_unstable", "4_7", 0, { dir: "in", val: 1 }),
-    L("classical_unstable", "5_8", 0, { dir: "in", val: 7 }),
-  ] };
-  assert.equal(id(correspond(stem, { h: 7 }, st("integral"), "classical_unstable")), "5_8");  // same value, smallest sphere
-  assert.equal(id(correspond(stem, { h: 2 }, st("integral"), "classical_unstable")), "4_7");  // else the smallest indices
+  const stem = {
+    links: [
+      L("classical_unstable", "7_10", 0, { dir: "in", val: 7 }),
+      L("classical_unstable", "4_7", 0, { dir: "in", val: 1 }),
+      L("classical_unstable", "5_8", 0, { dir: "in", val: 7 }),
+    ],
+  };
+  assert.equal(id(correspond(stem, { h: 7 }, st("integral"), "classical_unstable")), "5_8"); // same value, smallest sphere
+  assert.equal(id(correspond(stem, { h: 2 }, st("integral"), "classical_unstable")), "4_7"); // else the smallest indices
 });
 
 test("a localized value shows on a second line beside the integral one", () => {
   const two = { m: "∧₂", w: "2-complete value" };
   assert.equal(secondValue({ h: 0 }), null);
-  assert.equal(secondValue({ h: 0, al: [{ h: 1 }] }), null);                       // an integral duplicate: no second line
-  assert.equal(secondValue({ h: 0, al: [{ h: 1 }, { h: 2, lz: two }] }).h, 2);    // the first localized one
-  assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 2, lz: two }] }), null);     // main value already 2-complete
+  assert.equal(secondValue({ h: 0, al: [{ h: 1 }] }), null); // an integral duplicate: no second line
+  assert.equal(secondValue({ h: 0, al: [{ h: 1 }, { h: 2, lz: two }] }).h, 2); // the first localized one
+  assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 2, lz: two }] }), null); // main value already 2-complete
   assert.equal(secondValue({ h: 0, lz: two, al: [{ h: 3, lz: { m: "∧₃" } }] }).h, 3);
   // a localized zero is not a second line (π^s₁₂₆: "∧₅ 0" under "?"); the next localized value is
   assert.equal(secondValue({ h: 0, al: [{ h: 1, pl: "0", lz: { m: "∧₅" } }] }), null);
-  assert.equal(secondValue({ h: 0, al: [{ h: 1, pl: "0", lz: { m: "∧₅" } }, { h: 2, pl: "Z/2", lz: two }] }).h, 2);
+  assert.equal(
+    secondValue({
+      h: 0,
+      al: [
+        { h: 1, pl: "0", lz: { m: "∧₅" } },
+        { h: 2, pl: "Z/2", lz: two },
+      ],
+    }).h,
+    2,
+  );
 });
 
 test("rationalized values stay in the ℚ view; a completed base is filled from the integral one (SPEC §13.20, §13.21)", () => {
   const Q = { k: "rationalization", m: "ℚ" };
   const TWO = { k: "completion", at: 2, m: "∧₂" };
-  const D2 = { bases: ["integral", "two_primary"], levels: ["sections"], modes: { nk: ["k", "n"] }, techniques: [], primes: [2, 3] };
+  const D2 = {
+    bases: ["integral", "two_primary"],
+    levels: ["sections"],
+    modes: { nk: ["k", "n"] },
+    techniques: [],
+    primes: [2, 3],
+  };
   const fill = { two_primary: ["integral", 2] };
   const st = (q) => parseState(q, D2);
   // only a rationalized value: the grid shows nothing outside ℚ, the drawer keeps it
@@ -141,19 +185,30 @@ test("rationalized values stay in the ℚ view; a completed base is filled from 
   assert.equal(cellShows(rat, st(""), fill).full.h, 0);
   assert.equal(cellShows(rat, st("?coef=Q"), fill).v.h, 0);
   // a rationalized main value gives way to a 2-complete one
-  const both = { v: { "sections|integral": { h: 0, pl: "0", st: "proved", lz: Q, al: [{ h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO }] } } };
+  const both = {
+    v: {
+      "sections|integral": { h: 0, pl: "0", st: "proved", lz: Q, al: [{ h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO }] },
+    },
+  };
   assert.equal(cellShows(both, st(""), fill).v.h, 1);
   // and the other way round: a 2-complete main value gives way to the rationalized one in the ℚ view
-  const turned = { v: { "sections|integral": { h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO, al: [{ h: 0, pl: "0", st: "proved", lz: Q }] } } };
+  const turned = {
+    v: {
+      "sections|integral": { h: 1, pl: "(Z/2)^2", st: "proved", lz: TWO, al: [{ h: 0, pl: "0", st: "proved", lz: Q }] },
+    },
+  };
   assert.equal(cellShows(turned, st("?coef=Q"), fill).v.h, 0);
-  assert.deepEqual(cellShows(turned, st("?coef=Q"), fill).v.al.map((x) => x.h), [1]);
+  assert.deepEqual(
+    cellShows(turned, st("?coef=Q"), fill).v.al.map((x) => x.h),
+    [1],
+  );
   // no second line for a rationalized value
   assert.equal(secondValue({ h: 0, al: [{ h: 1, lz: Q }] }), null);
   // the 2-primary base, nothing of its own: the 2-completion of the integral value, computed
   const tor = { v: { "sections|integral": { h: 2, pl: "Z/24", st: "proved", fg: [0, [3, 8]] } } };
   const f = cellShows(tor, st("?base=two_primary"), fill).filled;
   assert.deepEqual([f.x.h, f.g.t, f.p], [2, [8], 2]);
-  assert.equal(cellShows(tor, st("?base=two_primary&coef=Q"), fill).filled, null);   // only in ℤ and ∧₂
+  assert.equal(cellShows(tor, st("?base=two_primary&coef=Q"), fill).filled, null); // only in ℤ and ∧₂
   // a value of its own wins
   const own = { v: { ...tor.v, "sections|two_primary": { h: 3, pl: "Z/8", st: "proved", lz: TWO } } };
   assert.equal(cellShows(own, st("?base=two_primary"), fill).v.h, 3);
@@ -161,40 +216,71 @@ test("rationalized values stay in the ℚ view; a completed base is filled from 
 });
 
 test("rules that differ only in the completion prime share one clause", () => {
-  const T = { a: "Realization is an isomorphism in weight zero", g: "Realization is an isomorphism in the τ-local region, after 2-completion",
+  const T = {
+    a: "Realization is an isomorphism in weight zero",
+    g: "Realization is an isomorphism in the τ-local region, after 2-completion",
     s3: "Realization is an isomorphism in the τ-local region, after 3-completion (Stahn)",
-    s5: "Realization is an isomorphism in the τ-local region, after 5-completion (Stahn)", o: "Something else after 3-completion" };
-  const props = [["isomorphism", "a"], ["isomorphism (after 2-completion)", "g"], ["isomorphism (after 3-completion)", "s3"],
-    ["isomorphism (after 5-completion)", "s5"], ["injective (after 3-completion)", "o"]];
-  assert.deepEqual(mergePrimes(props, (by) => T[by]), [
-    { what: "isomorphism", by: "a" },
-    { what: "isomorphism (after p-completion)", title: "Realization is an isomorphism in the τ-local region", primes: [[2, "g"], [3, "s3"], [5, "s5"]] },
-    { what: "injective (after 3-completion)", by: "o" },
-  ]);
+    s5: "Realization is an isomorphism in the τ-local region, after 5-completion (Stahn)",
+    o: "Something else after 3-completion",
+  };
+  const props = [
+    ["isomorphism", "a"],
+    ["isomorphism (after 2-completion)", "g"],
+    ["isomorphism (after 3-completion)", "s3"],
+    ["isomorphism (after 5-completion)", "s5"],
+    ["injective (after 3-completion)", "o"],
+  ];
+  assert.deepEqual(
+    mergePrimes(props, (by) => T[by]),
+    [
+      { what: "isomorphism", by: "a" },
+      {
+        what: "isomorphism (after p-completion)",
+        title: "Realization is an isomorphism in the τ-local region",
+        primes: [
+          [2, "g"],
+          [3, "s3"],
+          [5, "s5"],
+        ],
+      },
+      { what: "injective (after 3-completion)", by: "o" },
+    ],
+  );
   // a single rule after a completion stays as it was
-  assert.deepEqual(mergePrimes([["isomorphism (after 2-completion)", "g"]], (by) => T[by]), [{ what: "isomorphism (after 2-completion)", by: "g" }]);
+  assert.deepEqual(
+    mergePrimes([["isomorphism (after 2-completion)", "g"]], (by) => T[by]),
+    [{ what: "isomorphism (after 2-completion)", by: "g" }],
+  );
 });
 
 test("bounds: one line, the bare 'nonzero' left out when the note says it (audit A2)", () => {
-  assert.equal(boundsLine(true, [], "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)"), "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)");
+  assert.equal(
+    boundsLine(true, [], "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)"),
+    "nonzero (Ivanov–Mikhailov–Wu, Theorem 1)",
+  );
   assert.equal(boundsLine(true, [], "<em>nonzero</em>: contains the class"), "<em>nonzero</em>: contains the class");
   assert.equal(boundsLine(true, [], "by odd torsion"), "nonzero — by odd torsion");
   assert.equal(boundsLine(true, ["contains Z/1365"], "nonzero (IMW)"), "nonzero (IMW); contains Z/1365");
   assert.equal(boundsLine(true, ["contains Z/3"], null), "nonzero; contains Z/3");
-  assert.equal(boundsLine(false, ["contains Z/3", "surjects onto Z/2"], "note"), "contains Z/3; surjects onto Z/2 — note");
+  assert.equal(
+    boundsLine(false, ["contains Z/3", "surjects onto Z/2"], "note"),
+    "contains Z/3; surjects onto Z/2 — note",
+  );
   assert.equal(boundsLine(false, [], null), "");
 });
 
 test("htmlText: tags out, no < left, whatever comes in", () => {
   assert.equal(htmlText('π<sub>3</sub>(S<sup class="a">2</sup>) &lt; x'), "π3(S2) &lt; x");
   assert.equal(htmlText("a<b>b</b>c", { gap: " " }), "a b c");
-  for (const s of ["<scr<b>ipt>x", "<<b>script>x", "<scr<scriptipt>", "a < b", "x<script"]) assert.ok(!htmlText(s).includes("<"), s);
+  for (const s of ["<scr<b>ipt>x", "<<b>script>x", "<scr<scriptipt>", "a < b", "x<script"])
+    assert.ok(!htmlText(s).includes("<"), s);
   assert.equal(htmlText("a<style>b{}</style>c<SCRIPT src=x>d</script>e", { skip: ["style", "script"] }), "ace");
 });
 
 test("sitePath: always a path on this site", () => {
   for (const p of ["/", "/classical-stable/e/x/", "/open/#cell-a-1"]) assert.equal(sitePath(p), p);
-  for (const p of ["javascript:alert(1)", "//example.org/x", "/\\\\example.org", "https://example.org"]) assert.match(sitePath(p), /^\/[^/\\]/);
+  for (const p of ["javascript:alert(1)", "//example.org/x", "/\\\\example.org", "https://example.org"])
+    assert.match(sitePath(p), /^\/[^/\\]/);
   // browsers drop tabs and line breaks in an address, so what counts is where the link leads
   for (const p of ["\t//example.org/x", "\n/\t/example.org", "\\\t\\example.org", " //example.org", "//example.org"]) {
     assert.equal(new URL(sitePath(p), "https://spheres.test/").host, "spheres.test", JSON.stringify(p));

@@ -22,9 +22,13 @@ export default defineConfig({
     browserName: "chromium",
     launchOptions: pin && host ? { args: [`--host-resolver-rules=MAP ${host} ${pin}`] } : {},
   },
-  webServer: live ? undefined : {
-    command: `rm -rf build/e2e-state && uv run python -m service.dev --port ${PORT} --state build/e2e-state --dist dist`,
-    url: `http://127.0.0.1:${PORT}/robots.txt`,
-    reuseExistingServer: false,
-  },
+  webServer: live
+    ? undefined
+    : {
+        command:
+          `rm -rf build/e2e-state && uv run python -m service.dev --port ${PORT} --state build/e2e-state --dist ` +
+          "dist",
+        url: `http://127.0.0.1:${PORT}/robots.txt`,
+        reuseExistingServer: false,
+      },
 });
