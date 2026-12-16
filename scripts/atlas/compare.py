@@ -9,12 +9,12 @@ from . import terms as T
 from .coefficients import Char, characteristic, localize_nf
 from .expr import ExprError
 from .kinds import cell_key
-from .model import Atlas, Candidate, same_localization
+from .model import Atlas, Candidate, Table, same_localization
 
 
 def cell_resolver(
     A: Atlas,
-    table: dict[tuple[Any, ...], dict[str, Any]],
+    table: Table,
     base: str,
     seen: list[tuple[T.Sym, dict[str, Any]]] | None = None,
 ) -> T.Resolver:

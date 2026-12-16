@@ -14,6 +14,7 @@ from .findings import Finding, Findings, Path, items
 from .kinds import KINDS, cell_key
 from .model import (
     Atlas,
+    Table,
     covers,
     localization_label,
     proved_props,
@@ -21,7 +22,6 @@ from .model import (
 )
 
 # The resolved cells, `Atlas.resolve`.
-Table = dict[tuple[Any, ...], dict[str, Any]]
 # The finding for two values that should agree, by how they compare.
 DISAGREE = {"different": "W065", "incomparable": "W066"}
 

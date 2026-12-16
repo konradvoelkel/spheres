@@ -10,10 +10,8 @@ from typing import Any
 import pytest
 from atlas.expr import ExprError, compile_expr
 from atlas.kinds import KINDS, Idx, cell_key, transform
-from atlas.model import Atlas, Candidate
+from atlas.model import Atlas, Candidate, Table
 from conftest import ATLAS, ROOT, SCHEMA, real_atlas, real_plain, real_table
-
-Table = dict[tuple[Any, ...], dict[str, Any]]
 
 
 @pytest.fixture(scope="module")

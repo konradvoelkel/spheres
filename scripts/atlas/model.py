@@ -54,6 +54,9 @@ HKO_REQUIREMENT_ODD = "hko_eta_odd"
 # transport goes along chains of at most this many maps (a guard: the passes stop when nothing new comes)
 MAX_PASSES = 16
 
+# a cell (`kinds.cell_key`), and the candidates of every (atlas, cell, level) with the pick per base (`Atlas.resolve`)
+Key = tuple[Any, ...]
+Table = dict[tuple[str, Key, str], dict[str, Any]]
 TEMPLATE = re.compile(r"@\{([^{}]*)\}")
 
 
@@ -323,9 +326,7 @@ def ranked(cands: list[Candidate], b: str) -> list[int]:
     )
 
 
-def _resolved(
-    cands: list[Candidate], table: dict[tuple[Any, ...], dict[str, Any]]
-) -> bool:
+def _resolved(cands: list[Candidate], table: Table) -> bool:
     """Every pick is a candidate of its slot on that base, and none there ranks higher."""
     if sum(len(slot["cands"]) for slot in table.values()) != len(cands):
         return False
@@ -927,9 +928,9 @@ class Atlas:
     @deal.ensure(lambda cands, result: _resolved(cands, result))
     def resolve(
         cands: list[Candidate],
-    ) -> dict[tuple[Any, ...], dict[str, Any]]:
+    ) -> Table:
         """Per cell position and base, the winning candidate (SPEC §13: most specific first)."""
-        table: dict[tuple[Any, ...], dict[str, Any]] = {}
+        table: Table = {}
         for c in cands:
             table.setdefault(c.pos, {"cands": [], "pick": {}})["cands"].append(
                 c
@@ -1056,7 +1057,7 @@ class Atlas:
 
     def group_value(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         atlas_id: str,
         key: tuple[Any, ...],
         base: str,
@@ -1101,7 +1102,7 @@ class Atlas:
 
     def sheaf_value(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         atlas_id: str,
         key: tuple[Any, ...],
         base: str,
@@ -1205,7 +1206,7 @@ class Atlas:
 
     def _isomorphisms(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         edges: list[dict[str, Any]],
     ) -> list[Candidate]:
         """One pass of transport along proved, unqualified isomorphisms, both ways, into slots
@@ -1283,7 +1284,7 @@ class Atlas:
 
     def base_rule_source(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         r: dict[str, Any],
         key: tuple[Any, ...],
     ) -> dict[str, Any] | None:
@@ -1337,7 +1338,7 @@ class Atlas:
 
     def _holds_there(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         atlas: str,
         key: tuple[Any, ...],
         base: str,
@@ -1355,9 +1356,7 @@ class Atlas:
             for c in slot["cands"]
         )
 
-    def _base_changes(
-        self, table: dict[tuple[Any, ...], dict[str, Any]]
-    ) -> list[Candidate]:
+    def _base_changes(self, table: Table) -> list[Candidate]:
         """One pass of the base rules (SPEC §13.29): at each cell of its region, the value its source
         base holds (`base_rule_source`) goes to every target base that holds no value at the rule's
         localization yet, at sections level: origin `transport`, the rule as `via`, status and
@@ -1436,7 +1435,7 @@ class Atlas:
         r: dict[str, Any],
         cells: list[tuple[Idx, Idx]],
         base: str,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
     ) -> dict[str, Any] | None:
         """The sum of the values the base table holds in `cells` over `base`: {latex, plain, term,
         zero, status, verification, localization, parts}. None unless every summand is in the
@@ -1502,7 +1501,7 @@ class Atlas:
         }
 
     def sum_candidates(
-        self, r: dict[str, Any], table: dict[tuple[Any, ...], dict[str, Any]]
+        self, r: dict[str, Any], table: Table
     ) -> list[Candidate]:
         """A direct-sum rule's values on the cells of its region that hold no value over a base
         (`check_direct_sums` compares the others): one pass over the base table, never from
@@ -1558,7 +1557,7 @@ class Atlas:
 
     def _completions(
         self,
-        table: dict[tuple[Any, ...], dict[str, Any]],
+        table: Table,
         edges: list[dict[str, Any]],
     ) -> list[Candidate]:
         """Along a map rule with property `completion` (the target is the source ⊗ ℤ_ℓ), a

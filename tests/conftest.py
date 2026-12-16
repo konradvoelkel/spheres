@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 if TYPE_CHECKING:
-    from atlas.model import Atlas
+    from atlas.model import Atlas, Table
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -77,19 +77,19 @@ def real_atlas() -> Atlas:
     return Atlas(real_plain())
 
 
-def real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
+def real_table() -> Table:
     """The real atlas's resolved cells, `Atlas.resolve(Atlas.candidates())`: a fresh copy."""
     return copy.deepcopy(_real_table())
 
 
 @functools.cache
-def _real_table() -> dict[tuple[Any, ...], dict[str, Any]]:
-    def make() -> dict[tuple[Any, ...], dict[str, Any]]:
+def _real_table() -> Table:
+    def make() -> Table:
         a = real_atlas()
-        t: dict[tuple[Any, ...], dict[str, Any]] = a.resolve(a.candidates())
+        t: Table = a.resolve(a.candidates())
         return t
 
-    table: dict[tuple[Any, ...], dict[str, Any]] = _shared("table", make)
+    table: Table = _shared("table", make)
     return table
 
 
