@@ -86,8 +86,8 @@ A runs without any AI and stands on its own: its files are useful to Konrad even
 ```
 
 Code: `scripts/leads/` (package) with three CLIs, `scripts/find_leads.py` (A), `scripts/leads_pr.py` (B and
-C), `scripts/leads_gate.py` (D). Shared code is reused, not copied: `lit.parse_atom`, `lit.title_key`,
-`lit.author_slug`, `lit.norm_arxiv` (arXiv parsing and name keys), `atlas.loader` (YAML),
+C), `scripts/leads_gate.py` (D). Shared code is reused, not copied: `literature.arxiv.parse_atom`,
+`title_key`, `author_slug`, `norm_arxiv` of `literature.names` (arXiv parsing and name keys), `atlas.loader` (YAML),
 `atlas.contrib.apply` (contributions), `sync_lean_stubs.generate`, `status_numbers.render/splice`,
 `validate_atlas.validate`, `service.store.Store` (ledger) and the shape of `service/drafting.py` (streaming,
 `pause_turn`, refusals, server-side fallbacks, cost).
@@ -128,11 +128,11 @@ indexes it later still. A sliding window plus de-duplication (§3.4) catches it 
 the cost of ≈ 3 requests.
 
 **Keywords** (config `keywords`, curated from the atlas: its atlases, techniques and problems). Each has a
-weight 1–3 and optional atlas ids it points to. Matching is on `lit.title_key` normal forms (LaTeX and
+weight 1–3 and optional atlas ids it points to. Matching is on `literature.names.title_key` normal forms (LaTeX and
 Unicode spellings agree: `$\eta$-periodic`, `η-periodic`, `eta-periodic`), as whole-token substrings, in
 the title (counts twice) and the abstract.
 
-**Authors**: every author of every atlas reference, keyed by `lit.author_slug` (`morel-f`). An author of
+**Authors**: every author of every atlas reference, keyed by `literature.names.author_slug` (`morel-f`). An author of
 ≥ 2 references is *core* (weight 2), others weight 1; the two heaviest count, so an author signal alone
 passes the threshold only with two core authors, and only in a core category. The literature
 campaign's author list (local, gitignored) can be added with `--extra-authors FILE` on the laptop; the
@@ -437,7 +437,7 @@ Prepared, not applied (the server repo, uncommitted, Konrad's word needed): `tas
 with `spheres_leads: true`), templates `spheres-leads.{service,timer}.j2` and `spheres-leads-pr.{service,timer}.j2`,
 the variables in `group_vars/all.yml`, the README section, and the watchdog/restic lines. The code reaches the
 server through `site/deploy-app.sh` (its allowlist gains `scripts/leads/`, `scripts/find_leads.py`,
-`scripts/leads_pr.py`, `scripts/lit.py`, `scripts/status_numbers.py`).
+`scripts/leads_pr.py`, `scripts/status_numbers.py`, the two modules of `scripts/literature/` it uses).
 
 ---
 

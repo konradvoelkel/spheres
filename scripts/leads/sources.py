@@ -16,7 +16,8 @@ import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any
 
-from lit import ATOM, norm_arxiv, parse_atom
+from literature.arxiv import ATOM, parse_atom
+from literature.names import norm_arxiv
 
 from .model import (
     ABSTRACT_MAX,
@@ -110,7 +111,7 @@ def _published(xml: bytes) -> dict[str, str]:
 
 
 def parse_arxiv(xml: bytes) -> tuple[int, list[Candidate]]:
-    """Candidates from one arXiv API answer (Atom), with `lit.parse_atom`."""
+    """Candidates from one arXiv API answer (Atom), with `literature.arxiv.parse_atom`."""
     total, papers = parse_atom(xml)
     dates = _published(xml)
     out = []

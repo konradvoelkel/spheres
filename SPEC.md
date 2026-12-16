@@ -1341,6 +1341,7 @@ spheres/                           # repository `spheres` [Q4]
 ├── schema/atlas.schema.json
 ├── scripts/                       # Python 3.14, uv, pinned (pyproject.toml + uv.lock)
 │   ├── atlas/                     # package: loader, model, terms, domain, checks, kinds, coefficients, lean, contrib, …
+│   ├── literature/  leads/        # packages: the literature campaign (lit.py), the leads pipeline
 │   ├── validate_atlas.py  fmt_atlas.py  build_browser_data.py  sync_lean_stubs.py
 │   └── apply_contribution.py  frontier.py  lit.py  status_numbers.py
 ├── tests/                         # pytest; fixtures/

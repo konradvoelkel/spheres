@@ -26,7 +26,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-import lit  # noqa: E402
+from literature.campaign import LIT, Campaign  # noqa: E402
+from literature.leads import held_back  # noqa: E402
 
 OUT = ROOT / "web" / "contribute" / "reading-list.json"
 FIELDS = (
@@ -73,7 +74,7 @@ def atlas_titles(atlas_text: str) -> set[str]:
     }
 
 
-def build(c: lit.Campaign, atlas_text: str, today: str) -> dict[str, Any]:
+def build(c: Campaign, atlas_text: str, today: str) -> dict[str, Any]:
     known = atlas_titles(atlas_text)
     lists: dict[str, list[dict[str, Any]]] = {"to_read": [], "to_find": []}
     for p in c.papers.values():
@@ -86,7 +87,7 @@ def build(c: lit.Campaign, atlas_text: str, today: str) -> dict[str, Any]:
             continue
         if (
             p.get("depth") == 0
-            or lit.held_back(c, p)
+            or held_back(c, p)
             or title_key(p.get("title", "")) in known
         ):
             continue
@@ -135,7 +136,7 @@ def build(c: lit.Campaign, atlas_text: str, today: str) -> dict[str, Any]:
 
 
 def main() -> int:
-    c = lit.Campaign(lit.LIT)
+    c = Campaign(LIT)
     data = build(
         c,
         (ROOT / "data" / "atlas.yaml").read_text(encoding="utf-8"),

@@ -11,17 +11,17 @@ from dataclasses import dataclass
 from typing import Any
 
 import deal
-from lit import author_slug, norm_arxiv, title_key
+from literature.names import author_slug, norm_arxiv, title_key
 
 from .model import Known, _inv
 
-# en and em dashes join words like a hyphen ("Milnor–Witt"); lit.title_key folds only hyphens
+# en and em dashes join words like a hyphen ("Milnor–Witt"); `title_key` folds only hyphens
 _DASHES = str.maketrans({"–": "-", "—": "-", "−": "-"})
 
 
 @deal.post(lambda result: result == title_key(result))
 def normalize(text: str) -> str:
-    """A text for matching: `lit.title_key` after dashes became hyphens. Idempotent."""
+    """A text for matching: `literature.names.title_key` after dashes became hyphens. Idempotent."""
     return title_key(text.translate(_DASHES))
 
 

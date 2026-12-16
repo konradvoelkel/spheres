@@ -6,7 +6,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import deal
-from lit import author_slug
+from literature.names import author_slug
 
 from .model import Candidate, Lead, Related, Signal, sort_signals
 from .profile import Keyword, Profile, normalize

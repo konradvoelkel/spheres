@@ -15,7 +15,7 @@ from typing import Any
 
 from atlas.loader import load_rt, to_plain
 from jsonschema import Draft202012Validator
-from lit import title_key
+from literature.names import title_key
 from ruamel.yaml import YAML
 
 from . import sources

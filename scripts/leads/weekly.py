@@ -27,7 +27,7 @@ import sync_lean_stubs
 from atlas import contrib
 from atlas.domain import LEVELS
 from atlas.loader import to_plain, yaml_rt
-from lit import norm_arxiv
+from literature.names import norm_arxiv
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
 
