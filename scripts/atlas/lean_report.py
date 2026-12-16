@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from . import lean as L
+from . import lean_terms as LT
 from .domain import Domain
 
 _AXIOM = re.compile(
@@ -387,7 +388,7 @@ def report(
             "files": len({s["file"] for s in statements}),
         },
         "categories": {
-            c: L.SKIP_CATEGORIES[c]
+            c: LT.SKIP_CATEGORIES[c]
             for c in sorted({s.category for s in skipped})
         },
         "placeholders": ph_rows,

@@ -1,0 +1,938 @@
+"""How the atlas's notation reads in Lean 4 (SPEC §5, §15.5): bases, index expressions, cells and values.
+
+Groups: `Z` is `ℤ`, `Z/n` is `ZMod n`, `+` is `×`, `0` is `Unit`, `A/n` is `ModN A n`, and an
+extension `A . B` is `IsExtension A G B`, as an existential where it is not the whole value. The
+ℓ-adic completion `(A)^_l` is `TensorProduct ℤ A ℤ_[ℓ]` and `Z_l` is `ℤ_[ℓ]`; ℓ is bound only by
+the base `l_adic` (and by a map into it), so a completion over any other base has no statement. An
+item of a classical atlas completed at p (rationalized) states its cell as `TensorProduct ℤ G ℤ_[p]`
+(`TensorProduct ℤ G ℚ`), its value read in the same localization (SPEC §5.7); any other localized
+item (motivic, C₂, η-periodic, étale; the characteristic inverted; a rule) has no statement. An open
+value with bounds states them (`contains A`: an injection A → G; `surjects_onto A`: a surjection G → A;
+`nonzero`: `Nontrivial G`). At sheaf level the same with `ZSheaf`, `AbSheaf.const`, `AbSheaf.sum`, ...,
+real definitions on the Nisnevich site of smooth schemes since 2026-12-10 (`SmoothNisnevich.lean`).
+
+Cells: the motivic atlases use `UnstablePi` (`UnstablePiGrp` for a - b = 1, definitions since 2026-12-10 in
+`MotivicHomotopy.lean`; `UnstablePiSet` for a = b, a definition since 2026-12-11 in `MotivicHomotopySet.lean`,
+compared with `AbSheaf.toGrp` and `AbSheaf.toSet` of the value) and `StablePi` (a definition since
+2026-12-10 in `MotivicStable.lean`: the colimit along the P¹-suspension), the classical unstable atlas mathlib's
+`π_ i (Sⁿ)` (`SpherePi`), the classical stable atlas TauCeti's stable stems (`StableStem`), the unstable C₂ atlas
+`C2Pi` (`Equivariant.lean`: `Additive (C2Pi p q a b)` with `[NeZero (a - b)]`, and `Subsingleton (C2Pi p q a b)`
+for the value 0, which holds for a = b too), the stable C₂ atlas `C2StablePi` (`EquivariantStable.lean`, the
+colimit under the ρ-suspension), the others their placeholders.
+
+A slot over `ℕ` takes `Int.toNat e` with the hypothesis `0 ≤ e`. Of the functions of the expression language,
+`is_prime(n)` is `Nat.Prime (Int.toNat n)` and `adams_m(k)` is `adamsM k` (`Core.lean`, a natural number, so a
+slot over `ℕ` takes it without hypothesis); the others have no rendering.
+"""
+
+from __future__ import annotations
+
+import ast
+import itertools
+import re
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from . import terms as T
+from .domain import Domain, Item, Value
+from .kinds import KINDS
+
+# base id -> (field term or None, binders)
+BASE_FIELD: dict[str, tuple[str | None, str]] = {
+    "perfect_field": ("k", "(k : Type*) [Field k] [PerfectField k]"),
+    "char0_field": ("k", "(k : Type*) [Field k] [CharZero k]"),
+    "number_field": ("k", "(k : Type*) [Field k] [NumberField k]"),
+    "F_q": ("k", "(k : Type*) [Field k] [Fintype k]"),
+    "char2_field": ("k", "(k : Type*) [Field k] [CharP k 2]"),
+    "alg_closed": ("k", "(k : Type*) [Field k] [IsAlgClosed k]"),
+    "C": ("ℂ", ""),
+    "R": ("ℝ", ""),
+    "integral": (None, ""),
+    "C2": (None, ""),
+    "l_adic": (None, "(ℓ : ℕ) [Fact ℓ.Prime]"),
+    # localized (completed at 2): the statement tensors the cell with ℤ_[2] (`localize`)
+    "two_primary": (None, ""),
+    # not fields: the placeholders take a commutative ring (Core.lean)
+    "Spec_Z": ("ℤ", ""),
+    "Spec_Z_p": ("(IntLocalization r)", "(r : ℕ) [Fact r.Prime] (hr : 5 < r)"),
+    # a finite extension of ℚ_p (Ormsby's p-adic fields)
+    "p_adic_field": (
+        "k",
+        "(p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]",
+    ),
+}
+# base id -> the prime ℓ its binder introduces (for ℓ-adic completions)
+BASE_ELL: dict[str, str] = {"l_adic": "ℓ"}
+# the primes p with an instance `Fact p.Prime` (mathlib: 2, 3; AtlasOfSpheres/Core.lean: the others), needed by ℤ_[p]
+FACT_PRIMES = frozenset({2, 3, 5, 7, 11, 13, 17, 19})
+REQUIRE = {
+    "perfect": "[PerfectField k]",
+    "infinite": "[Infinite k]",
+    "char_ne_2": "(hchar : ringChar k ≠ 2)",
+    "char_ne_3": "(hchar3 : ringChar k ≠ 3)",
+    "char_0": "[CharZero k]",
+    "nonreal": "(hnonreal : ¬ IsFormallyReal k)",
+    "finite_cd_level_4": "(hcd : FiniteCdLevelFour k)",
+    "char_pos": "(hcharp : ringChar k ≠ 0)",
+    "contains_quad_closed": "(hqc : ContainsQuadClosedSubfield k)",
+    # the residue characteristic of a finite extension of ℚ_p is p
+    "residue_char_odd": "(hp2 : p ≠ 2)",
+    # q, the size of the residue field (of F_q, or of a p-adic field with p odd), is 1 or 3 mod 4 exactly when −1 is
+    # or is not a square in k: in F_q with q odd by the cyclic unit group, in a p-adic field by Hensel's lemma (the
+    # atlas's step, not a cited statement); `ringChar k ≠ 2` keeps F_{2^n} out
+    "q_1_mod_4": "(hq : ringChar k ≠ 2 ∧ ∃ i : k, i ^ 2 = -1)",
+    "q_3_mod_4": "(hq : ringChar k ≠ 2 ∧ ¬ ∃ i : k, i ^ 2 = -1)",
+}
+# sheaves of vocabularies.sheaves: Lean sheaf, slots as in symbols' `lean`. `KMSm`, `KMWSm`, `GWSm` and
+# `WittSheafSm` are the sheaves on all morphisms of smooth schemes over a perfect field (SmKTheory.lean)
+SHEAF_LEAN = {
+    "KMW": "KMWSm {k} #0",
+    "KM": "KMSm {k} #0",
+    "GW": "GWSm {k}",
+    "W": "WittSheafSm {k}",
+    "Z": "ZSheaf {k}",
+    "Gm": "GmSheaf {k}",
+}
+# sheaves whose sections over the field are a real definition on another site: `KM` and `KMW` are Morel's
+# unramified sheaves on the smooth schemes with flat morphisms (MilnorKM.lean, MilnorWittSheaf.lean), with
+# sections K^M_n(k) and K^MW_n(k); `GW` and `WittSheaf` are `KMW` in degrees 0 and -1 (WittSheaves.lean)
+SHEAF_SECTIONS_LEAN = {
+    "KM": "KM {k} #0",
+    "KMW": "KMW {k} #0",
+    "GW": "GW {k}",
+    "W": "WittSheaf {k}",
+}
+# the bases that are not fields (`BASE_FIELD`): these definitions need a field, so the sections over such a
+# base are those of the sheaf on all morphisms
+NOT_A_FIELD = frozenset({"ℤ", "(IntLocalization r)"})
+# the sheaves on all morphisms over such a base (Core.lean: symmetric complexes of vector bundles). `KMWSm` and
+# `KMSm` have none; no statement needs one, and one that did would not type-check
+SHEAF_OVER_RING_LEAN = {
+    "GW": "GWSmOverRing {k}",
+    "W": "WittSheafSmOverRing {k}",
+}
+
+
+def _sheaf_on_all_morphisms(name: str, fld: str | None) -> str:
+    """The Lean sheaf on all morphisms of smooth schemes over the base `fld`."""
+    if fld is not None and fld in NOT_A_FIELD:
+        return SHEAF_OVER_RING_LEAN.get(name, SHEAF_LEAN[name])
+    return SHEAF_LEAN[name]
+
+
+# the atlases whose cells are finitely generated real definitions (AtlasOfSpheres/TauCeti.lean), so that a
+# completed or rationalized item can be stated as `G ⊗ ℤ_p`
+REAL_KINDS = frozenset({"classical_unstable", "classical_stable"})
+# the atlas's Lean namespace and folder
+FOLDER = {
+    "motivic_unstable": "Unstable",
+    "motivic_stable": "MotivicStable",
+    "classical_unstable": "ClassicalUnstable",
+    "classical_stable": "ClassicalStable",
+    "c2_unstable": "C2Unstable",
+    "c2_stable": "C2Stable",
+    "etale": "Etale",
+    "eta_periodic": "EtaPeriodic",
+}
+Names = Mapping[str, str]  # an index name -> its Lean ℤ expression
+
+
+def _sphere_valid(v: Names) -> list[str]:
+    return [f"1 ≤ {v['n']}", f"0 ≤ {v['i']}"]
+
+
+def _bigraded_valid(v: Names) -> list[str]:
+    return [
+        f"{v['q']} ≤ {v['p']}",
+        f"0 ≤ {v['q']}",
+        f"1 ≤ {v['p']}",
+        f"{v['b']} ≤ {v['a']}",
+        f"0 ≤ {v['b']}",
+    ]
+
+
+# kind -> Lean hypotheses (over ℤ index variables) for a cell of the kind; a stable cell needs none
+VALID: dict[str, Callable[[Names], list[str]]] = {
+    "motivic_unstable": _bigraded_valid,
+    "c2_unstable": _bigraded_valid,
+    "classical_unstable": _sphere_valid,
+    "etale": _sphere_valid,
+}
+
+
+def _sphere_coords(v: Names) -> dict[str, str]:
+    return {"k": f"({v['i']} - {v['n']})"}
+
+
+def _bigraded_coords(v: Names) -> dict[str, str]:
+    return {
+        "s": f"({v['p']} - {v['q']})",
+        "w": v["q"],
+        "k": f"({v['a']} - {v['p']})",
+        "t": f"({v['b']} - {v['q']})",
+        "m": f"(({v['a']} - {v['p']}) - ({v['b']} - {v['q']}))",
+    }
+
+
+def _stable_coords(v: Names) -> dict[str, str]:
+    return {"m": f"({v['s']} - {v['w']})"}
+
+
+# kind -> coordinate name -> Lean ℤ expression over the index variables (SPEC §1.3); the other kinds have only those
+COORDS: dict[str, Callable[[Names], dict[str, str]]] = {
+    "motivic_unstable": _bigraded_coords,
+    "c2_unstable": _bigraded_coords,
+    "motivic_stable": _stable_coords,
+    "c2_stable": _stable_coords,
+    "classical_unstable": _sphere_coords,
+    "etale": _sphere_coords,
+}
+
+
+class Unexpressible(Exception):
+    """The item has no Lean statement (open value, free text, a base the placeholders do not know...).
+
+    `category` is one of the keys of SKIP_CATEGORIES; the message says what exactly."""
+
+    def __init__(self, msg: str, category: str = "other") -> None:
+        super().__init__(msg)
+        self.category = category
+
+
+# why an item has no statement, by category (the site's /lean/ page groups the skipped items so)
+SKIP_CATEGORIES: dict[str, str] = {
+    "open": "the value is open",
+    "free_text": "the value is free text, not a term (W067)",
+    "localized": "the value or the map rule is localized: completed at a prime, rationalized or with the characteristic inverted (SPEC §13.11, §13.19)",
+    "completed": "a completed value outside an ℓ-adic statement",
+    "symbol": "a symbol of the value has no Lean rendering",
+    "base": "the placeholders know no ring for the base",
+    "qualifier": "the map rule's qualifier has no Lean rendering",
+    "index": "an index outside the range where the group is defined",
+    "level": "the atlas has no sheaves",
+    "map": "the map's index transform has no Lean rendering",
+    "name": "a name clashes with the base field",
+    "expression": "a condition has no Lean rendering",
+    "exponent": "an exponent bound has no Lean rendering yet",
+    "direct_sum": "a direct-sum rule has no Lean rendering yet (the classical π_i are multiplicative placeholders)",
+    "other": "other",
+}
+
+
+@dataclass(frozen=True)
+class Z:
+    """An index that is already a Lean expression over ℤ."""
+
+    e: str
+
+
+Ix = int | Z
+
+
+@dataclass
+class Ctx:
+    fld: str | None
+    voc: T.Vocabulary
+    symbols: Mapping[str, Mapping[str, Any]]
+    kinds: Mapping[str, str]  # atlas id -> kind
+    env: Names = field(default_factory=dict)  # param -> Lean ℤ
+    hyps: list[str] = field(default_factory=list)
+    insts: list[str] = field(default_factory=list)
+    exts: list[tuple[str, str, str]] = field(default_factory=list)
+    # the prime of an ℓ-adic base, if the statement binds one
+    ell: str | None = None
+    # the item's localization: ("completion", p) or ("rationalization", 0); values are read in it (`localize`)
+    loc: tuple[str, int] | None = None
+    # the `[NeZero (a - b)]` that an unstable C₂ cell added for its group structure (`cell`), dropped
+    # again when the value is 0 and the statement is `Subsingleton` (`iso`)
+    c2_inst: str | None = None
+    # hypotheses of the statement over its ℤ variables beyond `hyps` (a family's or a rule's `where`), read
+    # by `degree_floor` to choose the level of a motivic unstable cell
+    facts: list[str] = field(default_factory=list)
+
+    def hyp(self, h: str) -> None:
+        stronger = re.sub(r"^0 ≤ ", "1 ≤ ", h)
+        if h not in self.hyps and stronger not in self.hyps:
+            self.hyps.append(h)
+
+    def inst(self, i: str) -> None:
+        if i not in self.insts:
+            self.insts.append(i)
+
+
+# ---- expressions -------------------------------------------------------------------------
+
+_OPS: dict[type, str] = {
+    ast.Add: "+",
+    ast.Sub: "-",
+    ast.Mult: "*",
+    ast.Mod: "%",
+    # Python's floor division and Lean's `Int./` (Euclidean) agree for a positive divisor, the only
+    # kind expr.py admits
+    ast.FloorDiv: "/",
+}
+_CMPS: dict[type, str] = {
+    ast.Eq: "=",
+    ast.NotEq: "≠",
+    ast.Lt: "<",
+    ast.LtE: "≤",
+    ast.Gt: ">",
+    ast.GtE: "≥",
+}
+
+
+def lean_expr(src: object, names: Names) -> str:
+    """An expression of the closed language (expr.py) as Lean over ℤ; names are substituted."""
+    if isinstance(src, bool):
+        raise Unexpressible("a boolean is not an expression", "expression")
+    if isinstance(src, int):
+        return str(src) if src >= 0 else f"({src})"
+    tree = ast.parse(str(src).strip(), mode="eval").body
+    return _strip(_lean(tree, names))
+
+
+def _strip(s: str) -> str:
+    if s.startswith("(") and s.endswith(")"):
+        depth = 0
+        for i, c in enumerate(s):
+            depth += {"(": 1, ")": -1}.get(c, 0)
+            if depth == 0 and i < len(s) - 1:
+                return s
+        return s[1:-1]
+    return s
+
+
+def _lean(n: ast.AST, names: Names) -> str:
+    if isinstance(n, ast.Constant) and type(n.value) is int:
+        return str(n.value) if n.value >= 0 else f"({n.value})"
+    if isinstance(n, ast.Name):
+        if n.id not in names:
+            raise Unexpressible(f"unknown name {n.id}", "expression")
+        return names[n.id]
+    if isinstance(n, ast.BinOp) and type(n.op) in _OPS:
+        return f"({_lean(n.left, names)} {_OPS[type(n.op)]} {_lean(n.right, names)})"
+    if isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+        return _lean_call(n.func.id, n.args, names)
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub):
+        return f"(-{_lean(n.operand, names)})"
+    if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
+        return f"(¬{_lean(n.operand, names)})"
+    if isinstance(n, ast.BoolOp):
+        op = " ∧ " if isinstance(n.op, ast.And) else " ∨ "
+        return "(" + op.join(_lean(v, names) for v in n.values) + ")"
+    if isinstance(n, ast.Compare):
+        parts, left = [], _lean(n.left, names)
+        for cop, c in zip(n.ops, n.comparators, strict=True):
+            right = _lean(c, names)
+            parts.append(f"{_strip(left)} {_CMPS[type(cop)]} {_strip(right)}")
+            left = right
+        return parts[0] if len(parts) == 1 else "(" + " ∧ ".join(parts) + ")"
+    raise Unexpressible(f"cannot render {type(n).__name__}", "expression")
+
+
+def _lean_call(name: str, args: list[ast.expr], names: Names) -> str:
+    if name == "is_prime" and len(args) == 1:
+        return f"Nat.Prime (Int.toNat {paren_arg(_lean(args[0], names))})"
+    if name == "adams_m" and len(args) == 1:
+        # `adamsM : ℤ → ℕ` (Core.lean), read over ℤ here; `nexpr` takes it as ℕ directly
+        return f"(adamsM {paren_arg(_strip(_lean(args[0], names)))} : ℤ)"
+    raise Unexpressible(
+        f"the function {name} has no Lean rendering", "expression"
+    )
+
+
+def paren_arg(s: str) -> str:
+    return s if re.fullmatch(r"[\w.']+|\(.*\)", s) else f"({s})"
+
+
+def ix_of(i: T.Index, ctx: Ctx) -> Ix:
+    """A term's index (integer or template source) as an index of the statement."""
+    if isinstance(i, int):
+        return i
+    return Z(lean_expr(i, ctx.env))
+
+
+def indices(d: Mapping[str, T.Index], ctx: Ctx) -> dict[str, Ix]:
+    return {name: ix_of(i, ctx) for name, i in d.items()}
+
+
+def zexpr(i: Ix) -> str:
+    if isinstance(i, int):
+        return str(i) if i >= 0 else f"({i})"
+    return i.e if re.fullmatch(r"[\w.]+", i.e) else f"({i.e})"
+
+
+# a whole index that is `adams_m(…)`, as `lean_expr` renders it (the outer parentheses stripped)
+ADAMS_M = re.compile(r"adamsM (.+) : ℤ")
+
+
+def nexpr(i: Ix, ctx: Ctx) -> str:
+    if isinstance(i, int):
+        if i < 0:
+            raise Unexpressible(f"negative index {i} in a slot over ℕ", "index")
+        return str(i)
+    nat = ADAMS_M.fullmatch(i.e)
+    if nat:  # a natural number already: no `0 ≤` hypothesis, no `toNat`
+        return f"(adamsM {nat[1]})"
+    ctx.hyp(f"0 ≤ {i.e}")
+    if re.fullmatch(r"\w+", i.e):
+        return f"{i.e}.toNat"
+    return f"(Int.toNat ({i.e}))"
+
+
+# ---- cells ---------------------------------------------------------------------------------
+
+# Lean's connectives and relations over ℤ as Python, for `degree_floor`
+_LEAN_PY = (
+    ("∧", " and "),
+    ("∨", " or "),
+    ("¬", " not "),
+    ("≤", "<="),
+    ("≥", ">="),
+    ("≠", "!="),
+)
+
+
+def _py(e: str) -> str:
+    for a, b in _LEAN_PY:
+        e = e.replace(a, b)
+    return re.sub(r"(?<![<>!=])=(?!=)", "==", e).replace("/", "//")
+
+
+def degree_floor(a: Ix, b: Ix, facts: list[str]) -> int | None:
+    """The least degree `a - b` of the cell π_{a,b} over the statement's instances, `facts` its hypotheses
+    over its ℤ variables; None when it cannot be read off. Exact for integer indices; otherwise the least
+    value at the integer points of a box of sample values that satisfy `facts`. Each such point is an
+    instance, so the result is never below the true least degree; it can be above it when that lies outside
+    the box, and then `omega` refuses the level's degree condition in Lean."""
+    if isinstance(a, int) and isinstance(b, int):
+        return a - b
+    src = [_py(f"({x})") for x in facts]
+    deg = _py(f"({zexpr(a)}) - ({zexpr(b)})")
+    try:
+        trees = [ast.parse(x, mode="eval") for x in [deg, *src]]
+    except SyntaxError:
+        return None
+    if any(isinstance(n, ast.Call) for t in trees for n in ast.walk(t)):
+        return None
+    names = sorted(
+        {n.id for t in trees for n in ast.walk(t) if isinstance(n, ast.Name)}
+    )
+    if len(names) > 5:
+        return None
+    try:
+        f = eval(  # noqa: S307 -- arithmetic and comparisons over the names only (checked above)
+            f"lambda {', '.join(names) or '_'}: ({deg}) if ({' and '.join(src) or 'True'}) else None",
+            {"__builtins__": {}},
+        )
+    except SyntaxError:
+        return None
+    box = range(-3, 13) if len(names) <= 4 else range(-2, 10)
+    found = [
+        d
+        for pt in itertools.product(box, repeat=len(names))
+        if (d := f(*pt)) is not None
+    ]
+    return min(found) if found else None
+
+
+# a motivic unstable cell below the abelian level (`cell`): `UnstablePiSet` or `UnstablePiGrp`
+MOT_SUB = re.compile(r"\(?UnstablePi(Set|Grp) ")
+
+
+def mot_sub(lhs: str) -> str | None:
+    """`Set` or `Grp` for a motivic unstable cell of sets or of groups, None otherwise."""
+    m = MOT_SUB.match(lhs)
+    return m[1] if m else None
+
+
+def need_field(ctx: Ctx, what: str) -> str:
+    if ctx.fld is None:
+        raise Unexpressible(f"{what} needs a base field", "base")
+    return ctx.fld
+
+
+Indices = Mapping[str, Ix]
+
+
+def cell(
+    kind: str, level: str, t: Indices, s: Indices, ctx: Ctx
+) -> tuple[str, bool]:
+    """The cell's sheaf (level sheaf) or group, and whether the group is commutative."""
+    if kind in SHEAF_CELLS:
+        sh, comm = SHEAF_CELLS[kind](t, s, ctx)
+        return (sh if level == "sheaf" else f"({sh}).sections"), comm
+    if level == "sheaf":
+        raise Unexpressible(f"no sheaves in the {kind} atlas", "level")
+    if kind not in GROUP_CELLS:
+        raise Unexpressible(f"unknown kind {kind}", "other")
+    return GROUP_CELLS[kind](t, s, ctx)
+
+
+def _motivic_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a,b} is a sheaf of abelian groups for a - b ≥ 2, of groups for a - b = 1 and of (pointed) sets
+    for a = b (`Core.lean`); the placeholder of the level checks its degree condition by `omega`."""
+    k = need_field(ctx, "the motivic atlas")
+    degree = degree_floor(s["a"], s["b"], [*ctx.facts, *ctx.hyps])
+    if degree is None or degree >= 2:
+        name = "UnstablePi"
+    else:
+        name = "UnstablePiGrp" if degree == 1 else "UnstablePiSet"
+    sphere = f"MotSphere {k} {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)}"
+    return (
+        f"{name} {k} ({sphere}) {nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}",
+        name == "UnstablePi",
+    )
+
+
+def _motivic_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    k = need_field(ctx, "the motivic atlas")
+    return f"StablePi {k} {zexpr(s['s'])} {zexpr(s['w'])}", True
+
+
+def _eta_periodic(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    k = need_field(ctx, "the η-periodic atlas")
+    return f"EtaPeriodicPi {k} {zexpr(s['m'])}", True
+
+
+def _is_abelian(i: Ix) -> bool:
+    """Whether π_i is a commutative group whatever the hypotheses say; π_0 is no group at all."""
+    if isinstance(i, int) and i < 1:
+        raise Unexpressible("π_0 is not a group", "index")
+    return isinstance(i, int) and i >= 2
+
+
+def _classical_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    comm = _is_abelian(s["i"])
+    n, i = nexpr(t["n"], ctx), nexpr(s["i"], ctx)
+    if not isinstance(s["i"], int):
+        ctx.inst(f"[NeZero {i}]")
+    return f"Additive (SpherePi {n} {i})", comm
+
+
+def _etale(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """πᵢ of the Bousfield–Kan completion (BousfieldKan.lean): a group for i ≥ 1, abelian for i ≥ 2."""
+    comm = _is_abelian(s["i"])
+    i = nexpr(s["i"], ctx)
+    if not isinstance(s["i"], int):
+        ctx.inst(f"[NeZero {i}]")
+    return f"EtalePi ℓ {nexpr(t['n'], ctx)} {i}", comm
+
+
+def _classical_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    return f"StableStem {zexpr(s['k'])}", True
+
+
+def _c2_unstable(t: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    """π_{a-b}(Map_*(S^{bσ}, S^{p,q})^{C₂}) (`Equivariant.lean`): a group for a - b ≥ 1, abelian for
+    a - b ≥ 2, a pointed set for a = b."""
+    a, b = s["a"], s["b"]
+    if isinstance(a, int) and isinstance(b, int):
+        if a - b < 1:
+            raise Unexpressible(
+                "π^{C₂}_{a,a} is only a pointed set, not a group", "index"
+            )
+        return f"Additive ({c2_set(t, s, ctx)})", a - b >= 2
+    ctx.c2_inst = f"[NeZero ({nexpr(a, ctx)} - {nexpr(b, ctx)})]"
+    ctx.inst(ctx.c2_inst)
+    return f"Additive ({c2_set(t, s, ctx)})", False
+
+
+def _c2_stable(_: Indices, s: Indices, ctx: Ctx) -> tuple[str, bool]:
+    return f"C2StablePi {zexpr(s['s'])} {zexpr(s['w'])}", True
+
+
+Cell = Callable[[Indices, Indices, Ctx], tuple[str, bool]]
+# the kinds whose cells are sheaves (their groups: the sections over the base field), and those with groups only
+SHEAF_CELLS: dict[str, Cell] = {
+    "motivic_unstable": _motivic_unstable,
+    "motivic_stable": _motivic_stable,
+    "eta_periodic": _eta_periodic,
+}
+GROUP_CELLS: dict[str, Cell] = {
+    "classical_unstable": _classical_unstable,
+    "classical_stable": _classical_stable,
+    "c2_unstable": _c2_unstable,
+    "c2_stable": _c2_stable,
+    "etale": _etale,
+}
+
+
+def c2_set(t: Indices, s: Indices, ctx: Ctx) -> str:
+    """The unstable C₂ cell `π^{C₂}_{a,b}(S^{p,q})` as a type (`C2Pi`, `Equivariant.lean`), without its
+    group structure: a vanishing statement and a map's function need none, and hold for a = b too."""
+    return (
+        f"C2Pi {nexpr(t['p'], ctx)} {nexpr(t['q'], ctx)} "
+        f"{nexpr(s['a'], ctx)} {nexpr(s['b'], ctx)}"
+    )
+
+
+C2_GROUP = re.compile(r"Additive \((C2Pi .+)\)")
+
+
+def quantify(
+    kind: str, where: str, ctx: Ctx
+) -> tuple[list[str], dict[str, Ix], dict[str, Ix]]:
+    """A statement about every cell of a kind with `where`: the index names, which become variables over ℤ, and
+    the target and source they make. The conditions go to the hypotheses."""
+    k = KINDS[kind]
+    names = [*k.target, *k.source]
+    v = {n: n for n in names}
+    ctx.env = {**v, **COORDS[kind](v)} if kind in COORDS else v
+    ctx.hyp(lean_expr(where, ctx.env))
+    for h in VALID[kind](v) if kind in VALID else []:
+        ctx.hyp(h)
+    return names, {n: Z(n) for n in k.target}, {n: Z(n) for n in k.source}
+
+
+# ---- values --------------------------------------------------------------------------------
+
+
+def _fill(pat: str, idx: tuple[T.Index, ...], ctx: Ctx) -> str:
+    def slot(m: re.Match[str]) -> str:
+        i = ix_of(idx[int(m.group(2))], ctx)
+        return nexpr(i, ctx) if m.group(1) else zexpr(i)
+
+    out = re.sub(r"(nat)?#(\d+)", slot, pat)
+    if "{k}" in out:
+        out = out.replace("{k}", need_field(ctx, "this symbol"))
+    return out
+
+
+def _cell_symbol(sym: Mapping[str, Any], t: T.Sym, ctx: Ctx, level: str) -> str:
+    spec = sym["cell"]
+
+    def fill(side: str) -> dict[str, Ix]:
+        out: dict[str, Ix] = {}
+        for name, v in (spec.get(side) or {}).items():
+            m = re.fullmatch(r"#(\d+)", str(v))
+            out[name] = ix_of(t.idx[int(m.group(1))], ctx) if m else int(v)
+        return out
+
+    kind = ctx.kinds[spec["atlas"]]
+    constant = level == "sheaf" and kind not in SHEAF_CELLS
+    g, _ = cell(
+        kind,
+        "sections" if constant else level,
+        fill("target"),
+        fill("source"),
+        ctx,
+    )
+    if constant:
+        return f"AbSheaf.const {need_field(ctx, 'a constant sheaf')} ({g})"
+    sub = mot_sub(g)
+    if sub == "Set" or (sub and level == "sheaf"):
+        raise Unexpressible(
+            "a cell of sets or of groups inside an abelian value", "index"
+        )
+    return g
+
+
+def _local_ring(ctx: Ctx) -> str:
+    """ℤ_[p] for an item completed at p, ℚ for a rationalized one."""
+    assert ctx.loc is not None
+    kind, p = ctx.loc
+    return f"ℤ_[{p}]" if kind == "completion" else "ℚ"
+
+
+def _local_order(n: T.Index, ctx: Ctx) -> None:
+    """A cyclic summand ℤ/n of a localized value: n a concrete power of p (completed at p); none
+    after a rationalization. Anything else would not be the localized group the value names."""
+    assert ctx.loc is not None
+    kind, p = ctx.loc
+    q = n if isinstance(n, int) else None
+    while kind == "completion" and q is not None and q > 1 and q % p == 0:
+        q //= p
+    if q != 1:
+        raise Unexpressible(
+            f"Z/{n} in a value {'completed at ' + str(p) if kind == 'completion' else 'rationalized'}",
+            "localized",
+        )
+
+
+def localization(dom: Domain, it: Item) -> tuple[str, int] | None:
+    """The item's localization as `Ctx.loc`, or None for an integral item. Only the classical atlases
+    state localized values (their groups are finitely generated, so the p-completion is G ⊗ ℤ_p);
+    the others, an inverted characteristic and a prime without a `Fact` instance stay unstated."""
+    loc = it.localization or dom.bases[it.base.id].localization
+    if not loc:
+        return None
+    if loc["kind"] == "completion":
+        how = f"completed at {loc['at']}{' and η' if loc.get('eta') else ''}"
+    elif loc["kind"] == "rationalization":
+        how = "rationalized"
+    else:
+        how = "characteristic inverted"
+    if (
+        loc.get("eta")  # not G ⊗ ℤ_ℓ of an integral group (SPEC §13.29)
+        or how == "characteristic inverted"
+        or dom.atlases[it.atlas].kind not in REAL_KINDS
+    ):
+        raise Unexpressible(
+            f"localized ({how}), not an integral value", "localized"
+        )
+    if loc["kind"] == "rationalization":
+        return ("rationalization", 0)
+    p = int(loc["at"])
+    if p not in FACT_PRIMES:
+        raise Unexpressible(
+            f"localized ({how}); no instance `Fact (Nat.Prime {p})`",
+            "localized",
+        )
+    return ("completion", p)
+
+
+def localize(lhs: str, comm: bool, kind: str, s: Indices, ctx: Ctx) -> str:
+    """The cell of a localized item: `G ⊗ ℤ_[p]` (completed at p) or `G ⊗ ℚ` (rationalized).
+    π_i with a variable i is commutative under the hypothesis `[Nontrivial (Fin i)]` (i ≥ 2)."""
+    if ctx.loc is None:
+        return lhs
+    if not comm:
+        i = s.get("i")
+        if kind != "classical_unstable" or i is None or isinstance(i, int):
+            raise Unexpressible(
+                "a localization needs a commutative group", "localized"
+            )
+        ctx.inst(f"[Nontrivial (Fin {nexpr(i, ctx)})]")
+    return f"TensorProduct ℤ ({lhs}) {_local_ring(ctx)}"
+
+
+BOUND_LATEX = (
+    (r"\\mathbb\{Z\}_\{?(\d+)\}?", r"Z_\1"),
+    (r"\\mathbb\{Z\}", "Z"),
+    (r"\\mathbb\{Q\}", "Q"),
+    (r"\\oplus", " + "),
+    (r"\^\{(\d+)\}", r"^\1"),
+)
+
+
+def bound_plain(latex: str) -> str:
+    """A bound's LaTeX in the plain notation of values (`Z/8 + (Z/3)^2`)."""
+    for rx, sub in BOUND_LATEX:
+        latex = re.sub(rx, sub, latex)
+    return latex
+
+
+def _bound(latex: str, ctx: Ctx) -> str:
+    """The group a bound names (LaTeX as in the data: `\\mathbb{Z}/8\\oplus(\\mathbb{Z}/3)^{2}`)."""
+    plain = bound_plain(latex)
+    try:
+        t = T.parse(plain, ctx.voc)
+    except T.TermError as ex:
+        raise Unexpressible(f"the bound {latex} is not a term", "open") from ex
+    n = len(ctx.exts)
+    g = group(t, ctx)
+    if len(ctx.exts) != n:
+        raise Unexpressible("an extension in a bound", "open")
+    return g
+
+
+def bounds_statement(lhs: str, value: Value, ctx: Ctx) -> str:
+    """An open value's bounds: `contains A` as an injection A → G, `surjects_onto A` as a surjection
+    G → A, `nonzero` as `Nontrivial G` (SPEC §2.3.1). Without bounds the value is open and has no statement."""
+    if not value.bounds:
+        raise Unexpressible("the value is open", "open")
+    parts = []
+    for k, latex in value.bounds:
+        if k == "nonzero":
+            parts.append(f"Nontrivial ({lhs})")
+            continue
+        a = _bound(latex, ctx)
+        parts.append(
+            f"∃ f : {a} →+ {lhs}, Function.Injective f"
+            if k == "contains"
+            else f"∃ f : {lhs} →+ {a}, Function.Surjective f"
+        )
+    return " ∧ ".join(f"({x})" for x in parts) if len(parts) > 1 else parts[0]
+
+
+def _unexpressible(t: T.Term) -> Unexpressible:
+    """Why a term that is no group of a statement is none."""
+    if isinstance(t, T.Unknown):
+        return Unexpressible("the value is open", "open")
+    if isinstance(t, T.PAdic):
+        return Unexpressible(
+            f"Z_{t.p} is a completed value, not an integral one", "completed"
+        )
+    return Unexpressible(f"not a term: {t!r}", "other")
+
+
+def _extension(t: T.Ext, ctx: Ctx, read: Callable[[T.Term, Ctx], str]) -> str:
+    """The variable that stands for an extension inside a value; `iso` binds it."""
+    x = f"X{len(ctx.exts) + 1}"
+    ctx.exts.append((x, read(t.sub, ctx), read(t.quot, ctx)))
+    return x
+
+
+def group(t: T.Term, ctx: Ctx) -> str:
+    """The Lean type of the group the term denotes (sections level)."""
+    match t:
+        case T.Zero() | T.Pow(k=0):
+            return "Unit"
+        case T.Int():
+            return _local_ring(ctx) if ctx.loc else "ℤ"
+        case T.Rat():
+            if ctx.loc and ctx.loc[0] == "rationalization":
+                return "ℚ"
+            raise Unexpressible("Q outside a rationalized item", "localized")
+        case T.PAdic(p) if ctx.loc == ("completion", p):
+            return f"ℤ_[{p}]"
+        case T.Sym() | T.Compl() if ctx.loc:
+            raise Unexpressible(
+                "a symbol or completion inside a localized value", "localized"
+            )
+        case T.Sym():
+            return _symbol(t, ctx)
+        case T.Sum(parts):
+            return " × ".join(_paren(group(p, ctx)) for p in parts)
+        case T.Pow(base, k):
+            return " × ".join([_paren(group(base, ctx))] * k)
+        case T.Quot(base, n):
+            if ctx.loc:
+                _local_order(n, ctx)
+            if isinstance(base, T.Int):
+                return f"ZMod {nexpr(ix_of(n, ctx), ctx)}"
+            return f"ModN ({group(base, ctx)}) {nexpr(ix_of(n, ctx), ctx)}"
+        case T.Ext():
+            return _extension(t, ctx, group)
+        case T.Compl(base):
+            if ctx.ell is None:
+                raise Unexpressible(
+                    "an ℓ-adic completion needs the base l_adic", "completed"
+                )
+            ring = f"ℤ_[{ctx.ell}]"
+            if isinstance(base, T.Int):
+                return ring
+            return f"TensorProduct ℤ ({group(base, ctx)}) {ring}"
+    raise _unexpressible(t)
+
+
+def _symbol(t: T.Sym, ctx: Ctx) -> str:
+    """The group a symbol denotes: the sections of a sheaf, a cell, or its own rendering."""
+    if t.id in SHEAF_LEAN:
+        sh = _sheaf_on_all_morphisms(t.id, ctx.fld)
+        if ctx.fld not in NOT_A_FIELD:
+            sh = SHEAF_SECTIONS_LEAN.get(t.id, sh)
+        return f"({_fill(sh, t.idx, ctx)}).sections"
+    sym = ctx.symbols.get(t.id) or {}
+    if sym.get("role") == "cell":
+        return _cell_symbol(sym, t, ctx, "sections")
+    if not sym.get("lean"):
+        raise Unexpressible(f"symbol {t.id} has no Lean rendering", "symbol")
+    out = _fill(str(sym["lean"]), t.idx, ctx)
+    return f"({out}).sections" if sym.get("role") == "sheaf" else out
+
+
+def sheaf(t: T.Term, ctx: Ctx) -> str:
+    """The Lean sheaf the term denotes (sheaf level)."""
+    k = need_field(ctx, "a sheaf")
+    match t:
+        case T.Zero() | T.Pow(k=0):
+            return f"ZeroSheaf {k}"
+        case T.Int():
+            return f"ZSheaf {k}"
+        case T.Sym():
+            return _symbol_sheaf(t, ctx)
+        case T.Sum() | T.Pow():
+            parts = t.parts if isinstance(t, T.Sum) else (t.base,) * t.k
+            out = sheaf(parts[-1], ctx)
+            for p in reversed(parts[:-1]):
+                out = f"AbSheaf.sum ({sheaf(p, ctx)}) ({out})"
+            return out
+        case T.Quot(base, i):
+            n = nexpr(ix_of(i, ctx), ctx)
+            if isinstance(base, T.Int):
+                return f"AbSheaf.const {k} (ZMod {n})"
+            return f"AbSheaf.modN ({sheaf(base, ctx)}) {n}"
+        case T.Ext():
+            return _extension(t, ctx, sheaf)
+        case T.Compl():
+            raise Unexpressible("no ℓ-adic completion of a sheaf", "completed")
+    raise _unexpressible(t)
+
+
+def _symbol_sheaf(t: T.Sym, ctx: Ctx) -> str:
+    if t.id in SHEAF_LEAN:
+        return _fill(_sheaf_on_all_morphisms(t.id, ctx.fld), t.idx, ctx)
+    sym = ctx.symbols.get(t.id) or {}
+    if sym.get("role") == "cell":
+        return _cell_symbol(sym, t, ctx, "sheaf")
+    if sym.get("role") != "sheaf" or not sym.get("lean"):
+        raise Unexpressible(
+            f"symbol {t.id} is not a sheaf with a Lean rendering", "symbol"
+        )
+    return _fill(str(sym["lean"]), t.idx, ctx)
+
+
+def _paren(s: str) -> str:
+    return f"({s})" if " × " in s else s
+
+
+def iso(lhs: str, value: Value, level: str, comm: bool, ctx: Ctx) -> str:
+    """`lhs` is the value: an isomorphism, or an extension statement."""
+    t = value.term
+    if t is None:
+        raise Unexpressible("the value is free text (W067)", "free_text")
+    c2 = C2_GROUP.fullmatch(lhs)
+    if c2 and isinstance(t, T.Zero) and not ctx.exts:
+        # an unstable C₂ cell is 0: one point, for a = b too, so without the group structure
+        if ctx.c2_inst in ctx.insts:
+            ctx.insts.remove(ctx.c2_inst)
+        return f"Subsingleton ({c2[1]})"
+    sub = mot_sub(lhs)
+    if sub:
+        return _iso_below_abelian(sub, lhs, t, value, level, ctx)
+    if isinstance(t, T.Unknown) and level != "sheaf":
+        return bounds_statement(lhs, value, ctx)
+    if level == "sheaf":
+        k = need_field(ctx, "a sheaf")
+        if isinstance(t, T.Ext):
+            a, b = sheaf(t.sub, ctx), sheaf(t.quot, ctx)
+            main = f"AbSheaf.IsExtension ({a}) ({lhs}) ({b})"
+        else:
+            main = f"AbSheaf.Iso ({lhs}) ({sheaf(t, ctx)})"
+        binder = f" : AbSheaf {k}"
+        cond = "AbSheaf.IsExtension ({a}) {x} ({b})"
+    else:
+        if isinstance(t, T.Ext):
+            a, b = group(t.sub, ctx), group(t.quot, ctx)
+            ext = "IsExtension" if comm else "IsExtension'"
+            main = f"{ext} ({a}) ({lhs}) ({b})"
+        else:
+            main = f"Nonempty ({lhs} ≃+ {group(t, ctx)})"
+        binder = " : Type) (_ : AddCommGroup {x}"
+        cond = "IsExtension ({a}) {x} ({b})"
+    if not ctx.exts:
+        return main
+    xs = " ".join(f"({x}{binder.format(x=x)})" for x, _, _ in ctx.exts)
+    conds = " ∧ ".join(cond.format(a=a, x=x, b=b) for x, a, b in ctx.exts)
+    return f"∃ {xs}, {conds} ∧ {main}"
+
+
+def _iso_below_abelian(
+    sub: str, lhs: str, t: T.Term, value: Value, level: str, ctx: Ctx
+) -> str:
+    """`iso` for a motivic cell that is a sheaf of sets or of groups (`mot_sub`): the abelian value is compared as
+    a set or a group, and nothing in it may be an extension."""
+    what = "sets" if sub == "Set" else "groups"
+    if isinstance(t, T.Unknown):
+        if level == "sheaf":
+            raise _unexpressible(t)
+        if sub == "Set" and any(k != "nonzero" for k, _ in value.bounds):
+            raise Unexpressible(
+                f"a bound by a group on a sheaf of {what}", "index"
+            )
+        return bounds_statement(lhs, value, ctx)
+    if isinstance(t, T.Ext):
+        raise Unexpressible(f"an extension of a sheaf of {what}", "index")
+    if level == "sheaf":
+        main = f"{sub}Sheaf.Iso ({lhs}) (AbSheaf.to{sub} ({sheaf(t, ctx)}))"
+    else:
+        equiv = "≃" if sub == "Set" else "≃+"
+        main = f"Nonempty ({lhs} {equiv} {group(t, ctx)})"
+    if ctx.exts:
+        raise Unexpressible(
+            f"an extension inside the value of a sheaf of {what}", "index"
+        )
+    return main

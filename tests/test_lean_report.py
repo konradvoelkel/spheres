@@ -10,6 +10,7 @@ import pytest
 from atlas import domain
 from atlas import lean as L
 from atlas import lean_report as R
+from atlas import lean_terms as LT
 from conftest import real_plain
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,7 +113,7 @@ def test_report_counts_agree_with_the_generator() -> None:
     assert sum(sm["by_atlas"].values()) == sum(sm["by_kind"].values())
     assert sum(sm["skipped_by_category"].values()) == sm["skipped"]
     assert set(REP["categories"]) == set(sm["skipped_by_category"])
-    assert set(REP["categories"]) <= set(L.SKIP_CATEGORIES)
+    assert set(REP["categories"]) <= set(LT.SKIP_CATEGORIES)
     # the committed files are in sync (CI checks it), so every proof is read: `sorry`, except
     # the classical statements TauCeti proves (2026-12-07) and the first C_2 proofs (2026-12-16,
     # lean/AtlasOfSpheres/EquivariantRange.lean); the audit checks them

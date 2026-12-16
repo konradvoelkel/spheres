@@ -8,6 +8,7 @@ from typing import Any
 
 from . import domain
 from . import lean as L
+from . import lean_terms as LT
 from . import terms as T
 from .checks_names import outside, unknown
 from .expr import ExprError, compile_expr
@@ -496,7 +497,7 @@ def check_lean(A: Atlas, d: dict[str, Any]) -> Findings:
 
 
 def _namespace(kind: str) -> str:
-    return f"AtlasOfSpheres.{L.FOLDER.get(kind, 'Unstable')}"
+    return f"AtlasOfSpheres.{LT.FOLDER.get(kind, 'Unstable')}"
 
 
 def check_lean_statements(dom: domain.Domain, d: dict[str, Any]) -> Findings:
