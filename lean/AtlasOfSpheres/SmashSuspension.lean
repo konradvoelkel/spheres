@@ -21,34 +21,6 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
-/-- Two points of a sphere whose coordinates off the last one have the same signs, and that are at
-the base point together, are not antipodal. -/
-theorem sphere_ne_neg_of_sign {k : ℕ} {v w : Sphere k}
-    (hs : ∀ i : Fin k, 0 ≤ (v : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc *
-      (w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc)
-    (hp : v = sphereNorthPole k ↔ w = sphereNorthPole k) :
-    (v : EuclideanSpace ℝ (Fin (k + 1))) ≠ -(w : EuclideanSpace ℝ (Fin (k + 1))) := by
-  intro hneg
-  have hzero (i : Fin k) : (w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc = 0 := by
-    have h1 := hs i
-    rw [hneg, PiLp.neg_apply] at h1
-    nlinarith [sq_nonneg ((w : EuclideanSpace ℝ (Fin (k + 1))) i.castSucc)]
-  have hlast : (w : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) ^ 2 = 1 := by
-    have := EuclideanSpace.real_norm_sq_eq (w : EuclideanSpace ℝ (Fin (k + 1)))
-    rw [norm_eq_of_mem_sphere, Fin.sum_univ_castSucc] at this
-    simp only [hzero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-      Finset.sum_const_zero, zero_add, one_pow] at this
-    exact this.symm
-  have hv : (v : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) =
-      -(w : EuclideanSpace ℝ (Fin (k + 1))) (Fin.last k) := by rw [hneg]; rfl
-  rcases (mul_self_eq_one_iff.1 ((sq _).symm.trans hlast)) with h | h
-  · have h' := eq_sphereNorthPole_iff.1 (hp.2 (eq_sphereNorthPole_iff.2 h))
-    rw [hv, h] at h'
-    norm_num at h'
-  · have h' := eq_sphereNorthPole_iff.1 (hp.1 (eq_sphereNorthPole_iff.2 (by rw [hv, h, neg_neg])))
-    rw [h] at h'
-    norm_num at h'
-
 namespace PSph
 
 variable {J U : Type} [Fintype J] [Fintype U] {k : ℕ}
@@ -170,10 +142,8 @@ lemma over_circleCube (s : I) :
         ((RepSphere.toSphere_circleCube _ (Fin.castSucc 0)).trans (h 0)).symm)
       ring
   pole_iff := by
-    rw [← RepSphere.toPSph_pt, (RepSphere.toPSph 1 0).injective.eq_iff, ← mem_boundary_one_iff,
-      ← cubeToSphere_eq_sphereNorthPole_iff]
-    refine (Homeomorph.symm_apply_eq _).trans ?_
-    rw [RepSphere.underlyingHomeomorph_pt]
+    rw [← RepSphere.toPSph_pt, (RepSphere.toPSph 1 0).injective.eq_iff, ← mem_boundary_one_iff]
+    exact cubeRep_eq_pt_iff 1 _
 
 lemma over_repCube (s : I) :
     PSph.Over (RepSphere.toPSph 0 1 (repCube 1 fun _ ↦ s)) s where

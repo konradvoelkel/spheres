@@ -58,41 +58,18 @@ theorem exists_equivariant_arc (θ : C(RepSphere m n, RepSphere m n))
     (h : ∀ x, (toSphere (θ x) : RepSpace m n) ≠ -(toSphere x : RepSpace m n)) :
     ∃ H : C(I × RepSphere m n, RepSphere m n), (∀ x, H (0, x) = θ x) ∧ (∀ x, H (1, x) = x) ∧
       (∀ u, H (u, pt m n) = pt m n) ∧ ∀ u (g : C₂) x, H (u, g • x) = g • H (u, x) := by
-  have hs : Continuous fun x : RepSphere m n ↦ (toSphere x : RepSpace m n) :=
-    continuous_subtypeVal.comp homeomorphSphere.continuous
-  have hne (p : I × RepSphere m n) : (1 - (p.1 : ℝ)) • (toSphere (θ p.2) : RepSpace m n) +
-      (p.1 : ℝ) • (toSphere p.2 : RepSpace m n) ≠ 0 :=
-    lineMap_ne_zero_of_ne_neg (norm_eq_of_mem_sphere _) (norm_eq_of_mem_sphere _) (h p.2) _
-      p.1.2.1 p.1.2.2
-  have hc : Continuous fun p : I × RepSphere m n ↦
-      (1 - (p.1 : ℝ)) • (toSphere (θ p.2) : RepSpace m n) +
-        (p.1 : ℝ) • (toSphere p.2 : RepSpace m n) := by
-    have := hs.comp (θ.continuous.comp (continuous_snd (X := I)))
-    have := hs.comp (continuous_snd (X := I))
-    fun_prop
-  have hval (p) : (normalizeToSphere _ hc hne p : RepSpace m n) = NormedSpace.normalize
-      ((1 - (p.1 : ℝ)) • (toSphere (θ p.2) : RepSpace m n) +
-        (p.1 : ℝ) • (toSphere p.2 : RepSpace m n)) := rfl
-  have hone (x : RepSphere m n) : NormedSpace.normalize (toSphere x : RepSpace m n) =
-      (toSphere x : RepSpace m n) :=
-    NormedSpace.normalize_eq_self_of_norm_eq_one (norm_eq_of_mem_sphere _)
-  refine ⟨⟨fun p ↦ toSphere.symm (normalizeToSphere _ hc hne p),
-    homeomorphSphere.symm.continuous.comp (map_continuous _)⟩, fun x ↦ ?_, fun x ↦ ?_, fun u ↦ ?_,
-      fun u g x ↦ ?_⟩
-  · refine toSphere.injective ((Equiv.apply_symm_apply _ _).trans (Subtype.ext ?_))
-    rw [hval]
-    simp [hone]
-  · refine toSphere.injective ((Equiv.apply_symm_apply _ _).trans (Subtype.ext ?_))
-    rw [hval]
-    simp [hone]
-  · refine toSphere.injective ((Equiv.apply_symm_apply _ _).trans (Subtype.ext ?_))
-    rw [hval, hp, ← add_smul, sub_add_cancel, one_smul, hone]
-  · refine toSphere.injective ((Equiv.apply_symm_apply _ _).trans (Subtype.ext ?_))
-    rw [hval, toSphere_smul, hθ, toSphere_smul, toSphere_smul]
-    refine Eq.trans ?_ (congrArg (fun v : sphere (0 : RepSpace m n) 1 ↦ signRep m n g v)
-      (Equiv.apply_symm_apply toSphere _)).symm
-    rw [hval, ← map_smul, ← map_smul, ← map_add, NormedSpace.normalize, NormedSpace.normalize,
-      LinearIsometryEquiv.norm_map, map_smul]
+  let e := homeomorphSphere (m := m) (n := n)
+  obtain ⟨H, h₀, h₁, hr, hL⟩ := exists_greatArc (T := RepSphere m n) (E := RepSpace m n)
+    ⟨fun x ↦ e (θ x), by fun_prop⟩ ⟨e, e.continuous⟩ h
+  refine ⟨⟨fun p ↦ e.symm (H p), by fun_prop⟩, fun x ↦ ?_, fun x ↦ ?_, fun u ↦ ?_, fun u g x ↦ ?_⟩
+  · exact (congrArg e.symm (h₀ x)).trans (e.symm_apply_apply _)
+  · exact (congrArg e.symm (h₁ x)).trans (e.symm_apply_apply _)
+  · exact (congrArg e.symm (hr u _ (congrArg e hp))).trans ((e.symm_apply_apply _).trans hp)
+  · refine e.injective (Subtype.ext ((congrArg Subtype.val (e.apply_symm_apply _)).trans ?_))
+    refine (hL (signRep m n g) x (g • x) ?_ rfl u).symm.trans ?_
+    · exact (congrArg (fun z ↦ (e z : RepSpace m n)) (hθ g x)).symm
+    · exact (congrArg (fun z : sphere (0 : RepSpace m n) 1 ↦ signRep m n g z)
+        (e.apply_symm_apply _)).symm
 
 end RepSphere
 

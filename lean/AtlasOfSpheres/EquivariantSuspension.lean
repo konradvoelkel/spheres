@@ -181,14 +181,11 @@ end Suspension
 /-! ## Suspension of `π^{C₂}_{a,b}(S^{p,q})` -/
 
 /-- TauCeti's cube map `I¹ → S¹`, read in `S^{1 + 0σ}`. -/
-noncomputable def circleCube : C(I^(Fin 1), RepSphere 1 0) :=
-  (RepSphere.underlyingHomeomorph 1 0).symm.toContinuousMap.comp (TauCeti.cubeToSphere 1)
+noncomputable abbrev circleCube : C(I^(Fin 1), RepSphere 1 0) := cubeRep 1
 
 theorem circleCube_boundary (s : I^(Fin 1)) (hs : s ∈ Cube.boundary (Fin 1)) :
-    circleCube s = RepSphere.pt 1 0 := by
-  change (RepSphere.underlyingHomeomorph 1 0).symm (TauCeti.cubeToSphere 1 s) = _
-  rw [Homeomorph.symm_apply_eq, RepSphere.underlyingHomeomorph_pt,
-    TauCeti.cubeToSphere_eq_sphereNorthPole_iff.2 hs]
+    circleCube s = RepSphere.pt 1 0 :=
+  (cubeRep_eq_pt_iff 1 s).2 hs
 
 /-- The smash map `S^{p,q} × S¹ → S^{p+1,q}` (for `q ≤ p`). -/
 noncomputable def trivSmash (p q : ℕ) (hq : q ≤ p) :

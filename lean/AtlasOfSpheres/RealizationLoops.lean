@@ -37,6 +37,11 @@ structure EqSpace : Type (u + 1) where
 def flip (ε : Bool) : C(I, I) :=
   if ε then ⟨unitInterval.symm, unitInterval.continuous_symm⟩ else .id I
 
+lemma flip_flip (ε : Bool) (t : I) : flip ε (flip ε t) = t := by
+  cases ε
+  · rfl
+  · exact unitInterval.symm_symm t
+
 namespace EqSpace
 
 /-- The loops of a pointed space with a self-map: the self-map acts on the values and, for
@@ -116,11 +121,6 @@ def midDist (t : I) : ℝ := abs ((t : ℝ) - 1 / 2)
 
 @[fun_prop]
 lemma continuous_midDist : Continuous midDist := by unfold midDist; fun_prop
-
-lemma flip_flip (ε : Bool) (t : I) : flip ε (flip ε t) = t := by
-  cases ε
-  · rfl
-  · exact unitInterval.symm_symm t
 
 lemma midDist_flip (ε : Bool) (t : I) : midDist (flip ε t) = midDist t := by
   cases ε

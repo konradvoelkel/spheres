@@ -5,7 +5,7 @@ import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
 import Mathlib.CategoryTheory.EssentiallySmall
 import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 import AtlasOfSpheres.VectorBundleExact
-import AtlasOfSpheres.SmoothNisnevich
+import AtlasOfSpheres.SmFtSite
 
 /-!
 # Vector bundles are essentially small, and the Nisnevich sheaves of their K-groups
@@ -223,6 +223,10 @@ noncomputable def vectorBundleKPresheafObjEquiv (n : ℕ) (X : Scheme.{u}) :
 /-- The functor from the smooth `S`-schemes to all schemes. -/
 noncomputable def smScheme (S : Scheme.{u}) : SmSite S ⥤ Scheme.{u} :=
   MorphismProperty.Over.forget @Smooth ⊤ S ⋙ CategoryTheory.Over.forget S
+
+/-- The global functions `U ↦ 𝒪(U)` on the smooth `S`-schemes of finite type. -/
+noncomputable def smFtFunctions (S : Scheme.{u}) : (SmFtSite S)ᵒᵖ ⥤ CommRingCat.{u} :=
+  (SmFtSite.toSm S ⋙ smScheme S).op ⋙ Scheme.Γ
 
 /-- **The sheaf `𝐊^Q_{n+1}`**: the Nisnevich sheaf on the smooth `S`-schemes of Quillen's
 `K_{n+1}` of vector bundles. -/
