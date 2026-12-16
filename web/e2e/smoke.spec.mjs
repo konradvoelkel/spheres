@@ -1531,8 +1531,8 @@ test("table pages: the values as Toda's n×k table first, the Lean statements on
   const url = "/classical-unstable/t/toda_1962_unstable_tables/";
   const html = await (await request.get(url)).text();
   const at = (s) => html.indexOf(s);
-  expect(at('<table class="values-matrix">')).toBeGreaterThan(0);
-  expect(at('<table class="values-matrix">')).toBeLessThan(at("<h2>Statement</h2>"));
+  expect(at('<table class="values-matrix')).toBeGreaterThan(0);
+  expect(at('<table class="values-matrix')).toBeLessThan(at("<h2>Statement</h2>"));
   expect(at("<h2>Statement</h2>")).toBeLessThan(at("Each value: note, sources, Lean"));
   expect(html).not.toContain('<div class="lean-stmt"');
   expect(html).not.toContain("theorem ");
@@ -1623,8 +1623,8 @@ test("item pages: the answer first, the controls after the mathematics; a table'
   expect(ta("</h1>")).toBeLessThan(ta('<p class="answer">'));
   expect(ta('<p class="answer">')).toBeLessThan(ta('<h2 id="values">'));
   expect(ta('<h2 id="values">')).toBeLessThan(ta('class="badge proved"'));
-  expect(ta('<table class="values-matrix">')).toBeLessThan(ta('<p class="actions">'));
-  const grid = t.slice(ta('<table class="values-matrix">'), t.indexOf("</table>", ta('<table class="values-matrix">')));
+  expect(ta('<table class="values-matrix')).toBeLessThan(ta('<p class="actions">'));
+  const grid = t.slice(ta('<table class="values-matrix'), t.indexOf("</table>", ta('<table class="values-matrix')));
   expect(grid).toContain('<a class="to-row" href="#cell-2_3" aria-label="π₃(S²): note, sources, Lean">↓</a>');
   // the link text is a sliver of the grid's text: no extractor drops it as a block of links
   const linkText = [...grid.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]).join(" ");
@@ -1738,4 +1738,75 @@ test("sphere pages tell the story of the sphere and link the other atlases (S^1,
   expect((await (await request.get("/classical-unstable/s/8/")).text())).toContain("the octonionic projective line");
   const s5 = await (await request.get("/classical-unstable/s/5/")).text();
   expect(s5).not.toContain('id="about-sphere"');
+});
+
+test("tables: no column of short words is squeezed, at desktop and phone width", async ({ browser }) => {
+  for (const width of [1280, 390]) {
+    const ctx = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await ctx.newPage();
+    for (const p of ["/open/classical-unstable/", "/classical-unstable/s/10/", "/classical-unstable/f/serre_rational_unstable_zero/", "/maps/", "/tables/",
+      "/classical-unstable/t/toda_1962_unstable_tables/"]) {
+      await page.goto(p);
+      const bad = await page.evaluate(() => [...document.querySelectorAll(".tablewrap td, .tablewrap th")].filter((c) => {
+        const text = c.textContent.trim();
+        if (!text || text.length > 20 || c.querySelector("br, sub, sup, details, .badge, .katex")) return false;
+        const r = document.createRange();
+        r.selectNodeContents(c);
+        return r.getBoundingClientRect().height > 2.6 * parseFloat(getComputedStyle(c).lineHeight);
+      }).map((c) => c.textContent.trim()));
+      expect([p, width, bad.slice(0, 3)]).toEqual([p, width, []]);
+      // the page itself never scrolls sideways; on a wide screen neither do tables of text
+      expect([p, await page.evaluate(() => document.documentElement.scrollWidth)]).toEqual([p, width]);
+      if (width === 1280) expect([p, await page.evaluate(() => [...document.querySelectorAll(".tablewrap")].filter((w) => !w.querySelector(".values-matrix") && w.scrollWidth > w.clientWidth + 1).length)]).toEqual([p, 0]);
+    }
+    await ctx.close();
+  }
+});
+
+// The signs of the atlases, the rails and the board (SPEC §13.30).
+test("the board: atlases where the maps put them, at every width, and rails that say stable or unstable", async ({ page }) => {
+  const at = (id) => page.locator(`.board a[data-atlas="${id}"]`).evaluate((a) => { const r = a.getBoundingClientRect(); return [r.left, r.top]; });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/motivic-unstable/");
+  let [mu, cu, ms, cs] = [await at("motivic_unstable"), await at("classical_unstable"), await at("motivic_stable"), await at("classical_stable")];
+  expect(mu[0]).toBeLessThan(cu[0]);
+  expect(Math.abs(mu[1] - cu[1])).toBeLessThan(2);
+  expect(mu[1]).toBeLessThan(ms[1]);
+  expect(Math.abs(cu[0] - cs[0])).toBeLessThan(2);
+  await expect(page.locator(".frame .rails i")).toHaveCount(3);
+  await expect(page.locator(".frame")).toHaveAttribute("data-kind", "unstable");
+  expect(await page.locator(".rails").evaluate((r) => getComputedStyle(r).maskImage)).toContain("repeating-linear-gradient");
+  for (const w of [1280, 1190, 1024, 768, 660, 390]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto("/motivic-unstable/");
+    if (w < 640) await page.locator("[data-lc-toggle]").click();
+    const fit = await page.locator(".board").evaluate((b) => [b.scrollWidth - b.clientWidth, document.documentElement.scrollWidth - innerWidth]);
+    expect(Math.max(...fit), `width ${w}`).toBeLessThanOrEqual(1);
+  }
+  // turned on the phone: theories downwards, stable to the right
+  [mu, cu, ms] = [await at("motivic_unstable"), await at("classical_unstable"), await at("motivic_stable")];
+  expect(mu[1]).toBeLessThan(cu[1]);
+  expect(mu[0]).toBeLessThan(ms[0]);
+  // the open drawer covers no atlas and moves nothing down
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/motivic-unstable/");
+  const gridTop = () => page.locator("#grid").evaluate((g) => Math.round(g.getBoundingClientRect().top + scrollY));
+  const before = await gridTop();
+  await page.locator("#grid button.cell").first().click();
+  await expect(page.locator("#drawer")).toBeVisible();
+  const [end, drawer] = await page.evaluate(() => [Math.max(...[...document.querySelectorAll(".board > a")].map((a) => a.getBoundingClientRect().right)), document.querySelector("#drawer").getBoundingClientRect().left]);
+  expect(end).toBeLessThanOrEqual(drawer);
+  expect(Math.abs(await gridTop() - before)).toBeLessThanOrEqual(2);
+  await page.goto("/classical-stable/");
+  await expect(page.locator(".frame .rails i")).toHaveCount(1);
+  expect(await page.locator(".rails").evaluate((r) => getComputedStyle(r).maskImage)).toBe("none");
+});
+
+test("every sign on a page has its drawing", async ({ page }) => {
+  for (const path of ["/", "/maps/", "/conventions/", "/open/", "/lean/", "/tables/", "/classical-unstable/s/10/"]) {
+    await page.goto(path);
+    const [n, missing] = await page.evaluate(() => { const u = [...document.querySelectorAll("svg.sg use")]; return [u.length, u.filter((x) => !document.querySelector(x.getAttribute("href"))).length]; });
+    expect(n, path).toBeGreaterThan(0);
+    expect(missing, path).toBe(0);
+  }
 });

@@ -18,6 +18,25 @@
 - The former definition is kept as `GmSheafified`, and the two are proved isomorphic by the sheafification map, so the atlas
   statements about $\mathbb{G}_m$ mean the same as before.
 
+## 2026-12-16 — Every atlas has a sign: rails and board
+
+- Konrad chose "Rails + board" from the directions drawn for the layout review (SPEC §13.30). An atlas's sign has three bars for motivic, two for
+  $C_2$, one for classical, dots for étale; unbroken for stable, in pieces for unstable, with one gap for η inverted. It stands beside the atlas's
+  name across the site, and as rails around the heading of its explorer pages. The console's atlas buttons became a board: theories
+  from left to right, unstable over stable, with the maps between neighbours as arrows.
+- The colours of the theories are new (blue, plum, red, slate): the old ones were hard to tell apart and close to status colours. They are on
+  the bars only. The key is on `/conventions/`.
+
+## 2026-12-16 — Tables: columns of short words are no longer squeezed
+
+- A column of short words beside one of prose shrank to a few letters ("spaces (integral)" on four lines on `/open/classical-unstable/`,
+  "Classical, unstable" on fourteen in a family's table): since 2026-12-06 cells may break anywhere, so the browser took one letter as a
+  column's least width. The build now gives every column of a `.tablewrap` table a width from its own content
+  (`web/lib/tables.mjs`, SPEC §13.23): one line for short columns, the rest where it saves the most lines. Of 484 tables, 189 had
+  a broken column at 1,280 px and 344 at 390 px; 10 and 34 are left (long URLs, Lean names, values of many summands).
+- On a phone the first column and the caption stay in view while a table scrolls, and seven table pages no longer scroll sideways as a
+  whole; on paper wide tables are set smaller (`/tables/`: 8 sheets, formerly 40).
+
 ## 2026-12-16 — v0.5.0: every Lean statement on definitions, and new stable stems
 
 - Release `v0.5.0` (Konrad), still a preview: no DOI, addresses may change. `CITATION.cff`, `package.json`,

@@ -9,6 +9,8 @@ import { gzipSync } from "node:zlib";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
+import { fitTables } from "./lib/tables.mjs";
+import { board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { cellValues, thinPage, knownKind, fitList, supNum, subNum, ordinal, sphereWords, combinedBound, absorbed, asciiTex, shortTitle } from "./lib/groups.mjs";
@@ -216,7 +218,8 @@ for (const a of B.atlases) if (!ATLAS_ORDER.includes(a.id)) ATLAS_ORDER.push(a.i
 const ATLAS_BUTTON = { classical_unstable: ["Classical", "unstable"], classical_stable: ["Classical", "stable"],
   motivic_unstable: ["Motivic", "unstable"], motivic_stable: ["Motivic", "stable"], eta_periodic: ["Motivic", "η inverted"], c2_unstable: ["C₂", "unstable"],
   c2_stable: ["C₂", "stable"], etale: ["Étale", "ℓ-adic"] };
-const familyOf = (id) => (id.startsWith("c2") ? "c2" : id === "eta_periodic" ? "motivic" : id.split("_")[0]);
+// An atlas's name with its sign (web/lib/signs.mjs); `id`: the item it stands in, for error messages.
+const atlasTag = (aid, id = aid) => `<span class="tag">${sign(aid)}${inline(atlases[aid].label, id)}</span>`;
 const BASE_BUTTON = { perfect_field: "perfect k", char0_field: "char 0", alg_closed: "alg. closed", C: "ℂ", R: "ℝ",
   number_field: "number field", F_q: "𝔽q", Spec_Z: "Spec ℤ", integral: "spaces", C2: "C₂-spaces", l_adic: "ℓ-complete" };
 const levelOrder = (a) => (a.levels.includes("sections") ? ["sections", ...a.levels.filter((l) => l !== "sections")] : a.levels);
@@ -231,11 +234,11 @@ function defaultPage(a) {
 }
 
 function consoleBar(a) {
-  const atl = ATLAS_ORDER.map((id) => {
+  const atl = board(ATLAS_ORDER, (id, at) => {
     const [fam, kind] = ATLAS_BUTTON[id] || [plainLabel(atlases[id].label), ""];
-    return `<a class="lc" href="${atlasPath(id)}" data-atlas="${id}" data-family="${familyOf(id)}"${id === a.id ? ' aria-current="page"' : ""}>` +
-      `<span>${esc(fam)}</span><span>${esc(kind)}</span></a>`;
-  }).join("");
+    return `<a class="lc" href="${atlasPath(id)}" data-atlas="${id}" style="${at}"${id === a.id ? ' aria-current="page"' : ""}>` +
+      `${sign(id)}<span>${esc(fam)}</span><span>${esc(kind)}</span></a>`;
+  }, V.maps.map((m) => ({ from: m.from, to: m.to, label: esc(plainLabel(m.label)) })));
   const one = (xs) => (xs.length === 1 ? " disabled" : "");
   const bs = a.bases.map((b) => `<button type="button" class="lc" data-base="${b}" aria-pressed="false"${one(a.bases)} title="${esc(plainLabel(bases[b].label))}"><span>${esc(BASE_BUTTON[b] || plainLabel(bases[b].label))}</span></button>`).join("");
   const ls = levelOrder(a).map((l) => `<button type="button" class="lc" data-level="${l}" aria-pressed="false"${one(a.levels)}><span>${levelButton(a, l)}</span></button>`).join("");
@@ -243,9 +246,9 @@ function consoleBar(a) {
   // (data-folded only acts on a phone, style.css), app.js opens it on a wider screen and on a click. The rows only
   // JavaScript can use are in the page from the start, so that nothing moves when app.js runs (SEO audit 2026-12-07:
   // CLS 0.64 on desktop); without JavaScript, assets/nojs.css hides them.
-  return `<nav class="lcars" data-folded data-family="${familyOf(a.id)}" aria-label="Atlases, base and view">
+  return `<nav class="lcars" data-folded aria-label="Atlases, base and view">
 <button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false"><span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>
-<div class="lc-row"><span class="lc-cap">Atlas</span><div class="lc-btns">${atl}</div></div>
+<div class="lc-row lc-atlases"><span class="lc-cap">Atlas</span>${atl}</div>
 <div class="lc-row" data-js><span class="lc-cap">Base</span><div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>
 <div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span><div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>
 <div class="lc-row" data-js><span class="lc-cap">Show</span><div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>
@@ -530,12 +533,12 @@ const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: tr
 /**
  * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
  * links to the page's own sections, right below the main menu. Links only, so it works without JavaScript and with the
- * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas family?], …]].
+ * keyboard; the rows wrap on a phone. rows: [caption, [[anchor, label html, second line html?, atlas id?], …]].
  */
 function subnav(label, rows) {
   return `<nav class="lcars subnav" aria-label="${esc(label)}">${rows.filter(([, ls]) => ls.length).map(([cap, ls]) =>
-    `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, fam]) =>
-      `<li><a class="lc" href="${href}"${fam ? ` data-family="${fam}"` : ""}><span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
+    `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, aid]) =>
+      `<li><a class="lc${aid ? " lc-atlas" : ""}" href="${href}">${aid ? sign(aid) : ""}<span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
 }
 const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
 // Preview images (og:image), drawn by web/og.mjs from a built site and committed: an atlas's pages get its
@@ -562,8 +565,9 @@ function defaultTrail(path, title) {
 }
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
-  body = markScripts(body);
+  body = fitTables(markScripts(body), narrow ? 45 : 69); // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
   sub = markScripts(sub);
+  body += sprite(sub + body);
   title = descText(title);
   description = descText(description);
   const first = "/" + path.split("/")[1] + "/";
@@ -770,10 +774,10 @@ function historyList(p) {
 }
 function aboutLinks(p) {
   return p.about.map((c) => {
-    if (!c.source) return `<a href="${atlasPath(c.atlas)}">${inline(atlases[c.atlas].label, c.atlas)}</a>`;
+    if (!c.source) return `<a href="${atlasPath(c.atlas)}">${atlasTag(c.atlas)}</a>`;
     const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((pg) => sameIdx(pg.target, c.target))?.key : null;
     return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([k, x]) => `${k} = ${x}`).join(", "))}</a> ` +
-      `<span class="legend">in ${esc(plainLabel(atlases[c.atlas].label))}</span>`;
+      `<span class="legend">in ${atlasTag(c.atlas)}</span>`;
   }).join(", ");
 }
 function problemTemplate(id) {
@@ -863,7 +867,7 @@ function linksHtml(links, where) {
     };
     const cells = [...byVal.values()].map((xs) => xs.map((x) => `<a href="${cellUrl(x.atlas, x.page, x.target, x.source)}">${esc(plainLabel(x.group_tex))}</a>`).join(", ") +
       (xs[0].value ? valueOf(xs[0]) : "")).join("; ");
-    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}, <span class="legend">in ${esc(plainLabel(atlases[l.atlas].label))}</span>: ${cells}` +
+    return `<li>${arrow} <strong>${esc(plainLabel(l.label))}</strong>${base}, <span class="legend">in ${atlasTag(l.atlas)}</span>: ${cells}` +
       `${l.props?.length ? ` <span class="legend">— ${propsText(l.props)}</span>` : ""}</li>`;
   };
   const gs = [...groups.values()];
@@ -1231,12 +1235,13 @@ ${fs("Techniques", `<label>Highlight the cells that use the techniques ticked be
   const answer = `<span class="answer">${esc(answerLine(a, pg, cells, st))}</span> Click a cell for its value, status and source, and for what the other atlases say.`;
   // The heading and the answer first, then the console and the grid; the filters folded under the grid (SEO audit
   // 2026-12-07, "answer before controls"). `afterGrid`: what the home page shows right under the grid.
-  return `${landing ? `<${hx} class="atlas-heading">${heading}</${hx}>
+  const [fam, kind] = ATLAS_BUTTON[a.id] || [plainLabel(a.label), ""];
+  return `${frame(a.id, [fam, kind].filter(Boolean).map(esc).join(" · "), `${landing ? `<${hx} class="atlas-heading">${heading}</${hx}>
 <p class="lede">${inline(a.description || "", a.id)} ${esc(atlasIntro(a))}</p>
 <div class="heading-row"><h2 class="sphere-heading">${tex(pg.sphere_tex, false, "h2")} <span class="legend">one of its ${a.pages.length} spheres</span></h2>${picker}</div>
 <p class="lede">${answer}</p>` : `<div class="heading-row"><${hx} class="atlas-heading">${heading}</${hx}>${picker}</div>
 <p class="lede">${inline(a.description || "", a.id)} ${answer}</p>`}
-${consoleBar(a)}
+${consoleBar(a)}`)}
 <div class="explorer">
 ${empty}<p class="nojs legend">Without JavaScript the grid shows the default view; each cell links to its source.</p>
 <div class="gridwrap"><table id="grid" class="grid" data-src="${dataModule(a.paged ? `${a.path}-${pg.key}` : a.path, D)}" data-preview="${PREVIEW_SRC}">${grid}</table></div>
@@ -1571,7 +1576,7 @@ function itemMeta(it, k) {
     ld: { "@graph": [webPage, ...(table ? [table] : []), ...works.map(workLd), breadcrumbs([["Atlases", "/"], [atlasHead(it.atlas), atlasCanon(it.atlas)], [itemTitle(it), null]])] } };
 }
 // The item's id is printed with it (UX review 2026-12-06): the label to quote, as atlas.json and the Lean names use it.
-const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${inline(atlases[it.atlas].label, it.id)}</a> › ${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
+const crumb = (it, kind) => `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(it.atlas)}">${atlasTag(it.atlas, it.id)}</a> › ${kind} <code class="item-id" title="Id of this ${kind} in atlas.json">${esc(it.id)}</code></p>`;
 // ... and the item's last change, the date its page gives search engines (sitemap lastmod, dateModified)
 const verifNote = (it) => (it.verification.note ? `<dt>Verification note</dt><dd>${inline(it.verification.note, it.id)}</dd>` : "") +
   `<dt>Last changed</dt><dd><time datetime="${esc(itemDate(it))}">${esc(itemDate(it))}</time></dd>`;
@@ -1787,7 +1792,7 @@ function tableLeanPage(t) {
     ld: pageGraph({ path: leanPageUrl(t.id), title: leanTitle(name), description: leanDesc, atlas: t.atlas, parts: [{ "@type": "WebPage", "@id": `${ORIGIN}${itemUrl(t.id)}` }],
       trail: [["Atlases", "/"], [atlasHead(t.atlas), atlasCanon(t.atlas)], [itemTitle(t), itemUrl(t.id)], ["Lean", null]],
       about: { "@type": "Thing", name: `Lean 4 statements of ${name}` } }),
-    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${inline(atlases[t.atlas].label, t.id)}</a> › table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>
+    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(t.atlas)}">${atlasTag(t.atlas, t.id)}</a> › table <a href="${itemUrl(t.id)}">${titleHtml(t)}</a> › Lean</p>
 <h1>Lean 4 statements of the table ${titleHtml(t)}</h1>
 <p class="lede">Each of the ${plural(ss.length, "value")} of <a href="${itemUrl(t.id)}">the table</a> as a Lean 4 theorem, generated from the data: ${nProved ? `${nProved === ss.length ? "all" : nProved} proved in Lean, ` : ""}${ss.length - nProved ? `${ss.length - nProved} with the proof not yet formalized (<code>sorry</code>)` : "none with <code>sorry</code>"}. The values themselves, with their notes and sources, are on <a href="${itemUrl(t.id)}">the table's page</a>.</p>
 ${leanTableIntro(t, ss)}
@@ -2094,7 +2099,7 @@ function sphereLinksHtml(aid, key) {
     const m = V.maps.find((x) => x.id === mid);
     const words = SPHERE_LINK_WORDS[m.kind];
     if (!words) continue;
-    rows.push(`<li>${words[0]}: <span class="legend">${esc(plainLabel(atlases[m.from].label))}</span> ` +
+    rows.push(`<li>${words[0]}: <span class="legend">${atlasTag(m.from)}</span> ` +
       ls.map((l) => `<a href="${pageUrl(l.from, l.from_key)}">${sphereLabel(l.from, l.from_key)}</a>`).join(" · ") + `</li>`);
   }
   for (const l of (B.sphere_links || []).filter((x) => x.from === aid && x.from_key === key && x.to_key === null)) {
@@ -2137,7 +2142,7 @@ for (const n of SPHERE_NS) {
     noindex: thin,
     ld: pageGraph({ path: sphereUrl(n), title: sTitle, description: sDesc, atlas: a.id, trail: [["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`Homotopy groups of ${S}`, null]],
       about: { "@type": "Thing", name: `homotopy groups of ${sphereWords(n)}`, alternateName: [`pi_{${n}+k}(S^${n})`, `pi_k(S^${n})`] } }),
-    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by sphere</p>
+    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a> › by sphere</p>
 <h1>π<sub>${n}+k</sub>(S<sup>${n}</sup>): homotopy groups of ${sphereWords(n)}</h1>
 <p class="lede">${lede}</p>
 ${alsoWritten(`pi_{${n}+k}(S^${n})`)}
@@ -2202,7 +2207,7 @@ for (const [k, c] of STEM_CELLS) {
     noindex: thin,
     ld: pageGraph({ path: STEM_PAGE.get(k), title: stTitle, description: desc, atlas: a.id, trail: [["Atlases", "/"], [atlasHead(a.id), atlasCanon(a.id)], [`${P}, the ${ordinal(k)} stable stem`, null]],
       about: { "@type": "Thing", name: `the ${ordinal(k)} stable homotopy group of spheres`, alternateName: [`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`] } }),
-    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a> › by stem</p>
+    body: `<p class="legend"><a href="/">Atlases</a> › <a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a> › by stem</p>
 <h1>π<sub>${k}</sub><sup>s</sup>: the ${ordinal(k)} stable homotopy group of spheres</h1>
 <p class="lede">${lede}</p>
 ${alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`)}
@@ -2288,6 +2293,7 @@ function conceptMap(standalone = false) {
   const nodes = ATLAS_ORDER.map((aid) => {
     const p = pos[aid], [fam, kind] = ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""], n = valuesIn(atlases[aid]);
     return `<a href="${atlasPath(aid)}"><rect x="${p.x - CM.w / 2}" y="${p.y - CM.h / 2}" width="${CM.w}" height="${CM.h}" rx="8"${C.node}/>` +
+      `<g transform="translate(${p.x - CM.w / 2 + 10} ${p.y - CM.h / 2 + 10})">${signBars(aid, standalone ? (t) => LIGHT[t] : undefined)}</g>` +
       `<text x="${p.x}" y="${p.y - 9}" text-anchor="middle"${C.fam}>${esc(fam)}</text><text x="${p.x}" y="${p.y + 10}" text-anchor="middle"${C.kind}>${esc(kind)}</text>` +
       `<text x="${p.x}" y="${p.y + 27}" text-anchor="middle"${C.count}>${n.toLocaleString("en")} cells with a value</text></a>`;
   }).join("");
@@ -2349,7 +2355,7 @@ page("/", {
 ${explorerBody(homeAtlas, defaultPage(homeAtlas), true, true, NEW_HERE)}
 <h2>The atlases</h2>
 ${CONCEPT_MAP}
-<div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${inline(a.label, a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
+<div class="cards atlases">${ATLAS_ORDER.map((id) => atlases[id]).map((a) => `<div class="card"><h3><a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a></h3><p>${inline(a.description || "", a.id)}</p>
 <p class="legend">${B.counts.per_atlas[a.id] ? `${plural(B.counts.per_atlas[a.id], "result")} · ${plural(valuesIn(a), "cell")} with a value` : "nothing catalogued yet; maps from other atlases only"}${a.paged ? ` · ${a.pages.length} spheres` : ""}</p>
 ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].map((m) => `${esc(plainLabel(m.label))} → <a href="${atlasPath(m.to)}">${esc(plainLabel(atlases[m.to].label))}</a>`).join("; ")}</p>` : ""}</div>`).join("")}</div>
 <h2>Two roadmaps</h2>
@@ -2362,7 +2368,7 @@ ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].
 page("/maps/", {
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1>${CONCEPT_MAP}<p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across. One that holds after a completion at a prime or after rationalization carries them too, brought to that localization first: across a 2-complete isomorphism ℤ/24 arrives as the 2-complete ℤ/8, marked ∧₂. One with a qualifier in words (for instance after completion at 2 and η) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
-<div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a></td><td>${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${atlasTag(m.from, m.id)}</a> → <a href="${atlasPath(m.to)}">${atlasTag(m.to, m.id)}</a></td><td>${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
 <h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
   script: true,
 });
@@ -2415,7 +2421,7 @@ const nOpenProblems = PROBLEMS_ORDERED.filter((p) => p.status in PROBLEM_RANK).l
 const OPEN_SUB = subnav("Sections of this page", [
   ["Page", [...(PROBLEMS.length ? [["#problems", "Problems", plural(PROBLEMS.length, "with history", "with history")]] : []),
     ["#conjectures", "Conjectures", "and open results"], ["#open-cells", "Open cells", "by atlas, with guesses"]]],
-  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#open-${aid}`, fam, kind, familyOf(aid)]; })],
+  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#open-${aid}`, fam, kind, aid]; })],
 ]);
 page("/open/", {
   title: "Open problems", description: "Conjectures and open cells across the atlases, with what the other atlases say about each.", sub: OPEN_SUB,
@@ -2424,13 +2430,13 @@ ${PROBLEMS.length ? `<h2 id="problems">Problems and their history</h2><p>Problem
   PROBLEMS_ORDERED.map((p, j) => (j === nOpenProblems && j ? `<p class="legend problems-settled">Settled, with the steps that settled them:</p>` : "") +
     `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
     `<p>${inline(p.statement, p.id)}</p>${historyList(p)}<p class="legend">About: ${aboutLinks(p)}</p></section>`).join("") : ""}
-<h2 id="conjectures">Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${esc(plainLabel(atlases[it.atlas].label))}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
+<h2 id="conjectures">Conjectures and open results</h2><ul>${openItems.map((it) => { const [kind] = kindOf(it.id); return `<li><a href="${itemUrl(it.id)}">${titleHtml(it)}</a>${statusAfter(it)} <span class="legend">${esc(kind)} in ${atlasTag(it.atlas)}</span><br>${inline(it.statement, it.id)}</li>`; }).join("")}</ul>
 <h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, each cell with its wild guess and what the other atlases say about it.</p>
-<ul>${openAtlases.map((aid) => `<li id="open-${aid}"><a href="${openPath(aid)}">${inline(atlases[aid].label, aid)}</a> <span class="legend">${plural(openByAtlas[aid].length, "open cell")}</span></li>`).join("")}</ul>`,
+<ul>${openAtlases.map((aid) => `<li id="open-${aid}"><a href="${openPath(aid)}">${atlasTag(aid)}</a> <span class="legend">${plural(openByAtlas[aid].length, "open cell")}</span></li>`).join("")}</ul>`,
 });
 // The pages of open cells: a row to the other atlases' pages and back to /open/.
 const OPEN_ATLAS_SUB = subnav("Open cells by atlas", [["Open", [["/open/", "Problems", "and conjectures"]]],
-  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [openPath(aid), fam, kind, familyOf(aid)]; })]]);
+  ["Atlas", openAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [openPath(aid), fam, kind, aid]; })]]);
 const GUESS_INTRO = `<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, the commonest answer. <strong>A wild guess is not mathematics</strong>: it is not a value of the atlas, not a conjecture and not a claim of anyone's; it only shows which neighbouring value a first guess would copy.</p>`;
 for (const aid of openAtlases) {
   const cs = openByAtlas[aid];
@@ -2465,7 +2471,7 @@ const atlasLean = (aid) => {
   const rows = itemRows(LN, aid, ["entry", "family", "rule", "table"]);
   const ex = representative(LN.statements.filter((s) => s.atlas === aid && s.kind !== "map_rule"));
   const kinds = ["entry", "table", "family", "rule", "map_rule"].filter((k) => sm.kinds[k]).map((k) => `${sm.kinds[k]} ${kindWord(k, sm.kinds[k])}`);
-  const head = `<h3 id="atlas-${aid}">${inline(atlases[aid].label, aid)}</h3>`;
+  const head = `<h3 id="atlas-${aid}">${atlasTag(aid)}</h3>`;
   if (!sm.statements) return `${head}<p>No statements${sm.skipped ? `; ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>)` : ": nothing with a value is catalogued here yet"}.</p>`;
   return `${head}<p>${plural(sm.statements, "statement")}: ${kinds.join(", ")}. ${sm.mathlibOnly === sm.statements ? "None needs a placeholder."
     : sm.mathlibOnly ? `${sm.mathlibOnly} need no placeholder, ${sm.statements - sm.mathlibOnly} do.` : "Every one needs a placeholder."}${sm.skipped ? ` ${plural(sm.skipped, "item")} whose statement is not formalized here (<a href="#skipped">see below</a>).` : ""}</p>` +
@@ -2499,7 +2505,7 @@ const LEAN_SUB = subnav("Sections of this page", [
     ...(COMPS.length ? [["#companions", "Companions", "values on TauCeti"]] : []),
     ["#by-atlas", "By atlas", plural(LS.statements, "statement")], ["#skipped", "Skipped", `${LS.skipped} not formalized here`], ["#named", "Named", "by hand"],
     ["#toolchain", "Toolchain", "and checks"], ["#other-systems", "Other systems", "HoTT and more"]]],
-  ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, familyOf(aid)]; }),
+  ["Atlas", [...leanAtlases.map((aid) => { const [fam, kind] = atlasButton(aid); return [`#atlas-${aid}`, fam, kind, aid]; }),
     ...(mapRuleStmts.length ? [["#map-rules", "Map rules", plural(mapRuleStmts.length, "statement")]] : [])]],
 ]);
 const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
@@ -2518,7 +2524,7 @@ page("/lean/", {
   body: `<h1>Lean 4 formalization of homotopy groups of spheres: roadmap</h1><p class="lede">Every item of the atlases whose value is a term becomes a Lean 4 theorem, generated from the data and type-checked against mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>. The classical statements use real definitions: mathlib's homotopy groups of spheres and TauCeti's stable stems. ${nProofs ? `The ${nProofs} of them that TauCeti already proves have a proof; every other proof is still <code>sorry</code>.` : "Every proof is still <code>sorry</code>."} Neither mathlib nor TauCeti has 𝔸¹-homotopy theory, genuine C₂-equivariant homotopy or étale homotopy types, so the notions of the motivic, C₂-equivariant and étale statements are defined in this project, on mathlib and TauCeti${PH_ROWS.length ? `, except for <a href="#placeholders">${plural(PH_ROWS.length, "placeholder")}</a>` : ""}. Nothing here is “proved in Lean” while it depends on a placeholder or on <code>sorry</code>.</p>
 <div class="tablewrap"><table><caption class="legend">Statements by atlas and kind of item (a map rule counts for the atlas it starts from, or for its target when only the target needs placeholders)</caption><thead><tr><th scope="col">Atlas</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<th scope="col">${cap(KIND_WORDS[k][1])}</th>`).join("")}<th scope="col">No placeholder</th><th scope="col">Skipped</th></tr></thead><tbody>${leanAtlases.map((aid) => {
     const sm = atlasSummary(LN, aid);
-    return `<tr><th scope="row"><a href="#atlas-${aid}">${inline(atlases[aid].label, aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
+    return `<tr><th scope="row"><a href="#atlas-${aid}">${atlasTag(aid)}</a></th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${sm.kinds[k] || ""}</td>`).join("")}<td>${sm.mathlibOnly || ""}</td><td>${sm.skipped || ""}</td></tr>`;
   }).join("")}<tr><th scope="row">All atlases</th>${["entry", "table", "family", "rule", "map_rule"].map((k) => `<td>${LS.by_kind[k] || ""}</td>`).join("")}<td>${LS.mathlib_only}</td><td>${LS.skipped}</td></tr></tbody></table></div>
 <div class="cards lean-summary">
 <div class="card"><h3><a href="#proved"><span class="num">${nProvedLean}</span> formally proved with Lean</a></h3><p>${LN.audited ? `every one listed below, and as a file: <a href="/lean-proved.json" download><code>lean-proved.json</code></a>` : "this build has no audit of the proofs"}</p></div>
@@ -2589,7 +2595,7 @@ ${effortTable(TOOLS, true)}`,
 // "Highlight in the atlas": the explorer of each atlas the technique is used in, with it selected (UX review 2026-12-04).
 function highlightIn(tid, uses) {
   const as = ATLAS_ORDER.filter((aid) => uses.some(([id]) => kindOf(id)[1]?.atlas === aid));
-  return as.length ? `<p>Highlight in the atlas: ${as.map((aid) => `<a href="${atlasPath(aid)}?hl=contrib&amp;tech=${tid}">${esc(plainLabel(atlases[aid].label))}</a>`).join(" · ")}</p>` : "";
+  return as.length ? `<p>Highlight in the atlas: ${as.map((aid) => `<a href="${atlasPath(aid)}?hl=contrib&amp;tech=${tid}">${atlasTag(aid)}</a>`).join(" · ")}</p>` : "";
 }
 const usesOf = (tid) => Object.entries(allItems).filter(([, it]) => it.tp.includes(tid) || it.tc.includes(tid));
 page("/techniques/", {
@@ -2653,7 +2659,7 @@ page("/tables/", {
   body: `<h1>Source tables</h1><p class="lede">The published tables whose values the atlases take over, ${B.tables.length} in all. ` +
     `The original is the work where the values were first computed; a table transcribed from a later copy (a book, a survey) names both. ` +
     `Each table has its own page with every cell and its sources.</p>` +
-    ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid)).map((aid) => `<h2 id="tables-${aid}">${inline(atlases[aid].label, aid)}</h2>` +
+    ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid)).map((aid) => `<h2 id="tables-${aid}">${atlasTag(aid)}</h2>` +
       `<div class="tablewrap"><table><thead><tr><th>Table</th><th>Original</th><th>Transcribed from</th><th>Other sources</th><th>Range</th><th>Cells</th><th>Status</th></tr></thead><tbody>` +
       B.tables.filter((t) => t.atlas === aid).map((t) => `<tr id="table-${t.id}"><td><a href="${itemUrl(t.id)}">${titleHtml(t)}</a><br><code class="item-id">${esc(t.id)}</code></td>` +
         `<td>${tableSources(t, "original") || "—"}</td><td>${tableSources(t, "transcribed_from") || "—"}</td><td>${tableSources(t, null) || "—"}</td>` +
@@ -2890,11 +2896,22 @@ textVars.bases_table = { html: `<div class="tablewrap"><table class="bases"><the
   `<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>` +
   V.bases.filter((b) => ATLAS_ORDER.some((aid) => atlases[aid].bases.includes(b.id))).map((b) => {
     const shown = ATLAS_ORDER.filter((aid) => atlases[aid].bases.includes(b.id)).map((aid) =>
-      `<a href="${atlasPath(aid)}${defaultBase(atlases[aid]) === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${inline(atlases[aid].label, aid)}</a>`);
+      `<a href="${atlasPath(aid)}${defaultBase(atlases[aid]) === b.id ? "" : `?base=${encodeURIComponent(b.id)}`}">${atlasTag(aid)}</a>`);
     const above = (b.specializes || []).filter((x) => bases[x]).map((x) => inline(bases[x].label, x));
     return `<tr id="base-${esc(b.id)}"><td>${inline(b.label, b.id)}</td><td>${shown.join("<br>")}</td><td>${above.join("<br>") || "—"}</td>` +
       `<td>${b.description ? inline(b.description, b.id) : "—"}</td></tr>`;
   }).join("") + `</tbody></table></div>` };
+// /conventions/, "The signs of the atlases" (web/lib/signs.mjs).
+textVars.signs_table = { html: `<div class="tablewrap"><table><thead><tr><th scope="col">Atlas</th><th scope="col">What its sign says</th></tr></thead><tbody>` + [
+  ["motivic_stable", "three bars: its maps lead on to the C₂-equivariant and the classical atlas; unbroken: stable"],
+  ["motivic_unstable", "the same three bars, in pieces: unstable"],
+  ["eta_periodic", "three bars with one gap: stable, with η inverted"],
+  ["c2_stable", "two bars: its maps lead on to the classical atlas; unbroken: stable"],
+  ["c2_unstable", "two bars in pieces: unstable"],
+  ["classical_stable", "one bar, unbroken: stable"],
+  ["classical_unstable", "one bar in pieces: unstable"],
+  ["etale", "dots instead of bars: the ℓ-completed spheres (the maps to it add no bar to the other signs)"],
+].filter(([aid]) => atlases[aid]).map(([aid, what]) => `<tr><td><a href="${atlasPath(aid)}">${atlasTag(aid)}</a></td><td>${esc(what)}</td></tr>`).join("") + `</tbody></table></div>` };
 // /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
 // one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
 const CELL_FILES = ["cells.json", ...ATLAS_ORDER.map((id) => `${atlases[id].path}-cells.json`)];

@@ -14,6 +14,8 @@
   --open: #6b7280;
   --hl: #ffe9a8;
   --sel: #c2410c;
+  /* the theories: the bars of an atlas's sign and its rails (web/lib/signs.mjs) */
+  --t-motivic: #3d58b0; --t-c2: #934489; --t-classical: #a3424a; --t-etale: #4f6377;
   --radius: 6px;
   color-scheme: light dark;
 }
@@ -33,6 +35,7 @@
     --open: #a3acb6;
     --hl: #5a4a10;
     --sel: #fb923c;
+    --t-motivic: #8ea6f5; --t-c2: #dc8fd0; --t-classical: #f0938f; --t-etale: #a9bccd;
   }
 }
 * { box-sizing: border-box; }
@@ -86,11 +89,21 @@ ol.history { padding-left: 1.2em; } ol.history li { margin: .2em 0; }
 .badge.lean_proved { font-weight: 600; }
 a.badge.lean_proved { text-decoration: none; }
 a.badge.lean_proved:hover, a.badge.lean_proved:focus-visible { text-decoration: underline; }
-.tablewrap { overflow-x: auto; }
+/* position: the hidden "^" and "_" of formulas (u.tx) are placed absolutely and would widen the page past the box */
+.tablewrap { overflow-x: auto; position: relative; }
 /* Long URLs and Lean names may break anywhere, so a table never outgrows its box because of them: its
-   scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/) */
-.tablewrap td a, .tablewrap th a, .tablewrap td code, .tablewrap th code { overflow-wrap: anywhere; }
-@media (min-width: 48rem) { .tablewrap td, .tablewrap th { overflow-wrap: anywhere; } }
+   scrollbar sits below the last row and nobody sees it in a long table (Konrad, 2026-12-06, /tools/).
+   That alone lets a column shrink to one letter, so the build gives every column the width its content needs
+   (web/lib/tables.mjs, layout review 2026-12-16): --cw, in rem, on the cells of the first row. On a wide screen a table
+   then fits the page; on a phone it scrolls, no column asks for more than 13rem, and a narrow first column and the
+   caption stay (pin). */
+.tablewrap td, .tablewrap th { overflow-wrap: anywhere; }
+.tablewrap tr > * { min-width: min(var(--cw, 0) * var(--cw-unit, 1rem), var(--cw-max, 100rem)); }
+@media (max-width: 74rem) { .tablewrap { --cw-unit: clamp(0.85rem, (100vw - 2rem) / 70, 1rem); } }
+@media (max-width: 48rem) { .tablewrap { --cw-unit: 1rem; --cw-max: 13rem; } }
+.tablewrap caption { text-align: left; }
+@media screen { .tablewrap caption { position: sticky; left: 0; max-width: calc(100vw - 2rem); } }
+@media screen { :where(.tablewrap table.pin > * > tr > :first-child:not([colspan])) { position: sticky; left: 0; background: var(--bg); } }
 /* Where a table must still scroll (narrow screens), a shadow on the edge with more columns says so on every
    row, not only at the scrollbar below the last one */
 .tablewrap {
@@ -259,16 +272,36 @@ dl.fields dd { white-space: pre-wrap; overflow-wrap: anywhere; margin-left: 1rem
 form.modform.inline { display: inline-flex; margin: 0 0 0 0.5rem; }
 fieldset.readcheck { display: grid; gap: 0.3rem; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); border-radius: 0.4rem; }
 
-/* The console: rows of rounded buttons above every explorer, a quiet nod to LCARS (Konrad, 2026-12-04: the idea,
-   then "tone it down"). Hover shows, click keeps. Site colours only:
-   a muted hue per atlas family, solid for the selected button. */
+/* An atlas's sign and rails (Konrad, 2026-12-16; web/lib/signs.mjs, SPEC §13.30): as many bars as its maps lead to theories,
+   in pieces for an unstable atlas. On text, borders and fills an atlas has no colour of its own: the bars carry it. */
+.sprite { display: none; }
+.sg { width: 1.5em; height: 1em; vertical-align: -0.14em; margin-right: 0.38em; flex: none; }
+.tag { white-space: nowrap; }
+.frame { --w: 9px; --g: 4px; --span: calc(var(--n) * (var(--w) + var(--g)) - var(--g)); --turn: 4.2rem;
+  position: relative; margin: 0.8rem 0 1.1rem; padding: calc(var(--span) + 12px) 0 0 calc(var(--span) + 14px); }
+.frame > h1:first-of-type, .frame > .heading-row:first-of-type > h1, .frame > h2:first-of-type { margin-top: 0; }
+.frame nav.lcars { margin-bottom: 0; }
+.frame .lede { max-width: 60rem; margin: 0.5rem 0; }
+.rails { position: absolute; inset: 0; pointer-events: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } /* the cuts too: without this they print unbroken */
+.rails i { --at: calc(var(--i) * (var(--w) + var(--g))); position: absolute; inset: var(--at) 0 0 var(--at); border: 0 solid var(--c);
+  border-width: var(--w) 0 0 var(--w); border-top-left-radius: calc(2.6rem - var(--at)); }
+/* Unstable: cut into pieces, the corner whole. The mask has three parts: the corner, the rails over the heading, those beside it. */
+.frame[data-kind="unstable"] .rails { mask: linear-gradient(#000 0 0) 0 0 / var(--turn) var(--turn) no-repeat,
+  repeating-linear-gradient(to right, transparent 0 7px, #000 7px 61px) var(--turn) 0 / calc(100% - var(--turn)) var(--turn) no-repeat,
+  repeating-linear-gradient(to bottom, transparent 0 7px, #000 7px 61px) 0 var(--turn) / var(--turn) calc(100% - var(--turn)) no-repeat; }
+.frame[data-kind="eta"] .rails { mask: linear-gradient(to right, #000 0 55%, transparent 55% calc(55% + 26px), #000 0); }
+.frame[data-kind="dots"] .rails i { border-style: dotted; }
+.plate { position: absolute; right: 3rem; top: calc(var(--span) / 2); transform: translateY(-50%); display: flex; align-items: center; min-height: calc(var(--span) + 2px); background: var(--bg); padding: 0 0.7rem;
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; }
+.plate span { text-transform: none; font-size: 1.15em; margin: 0 0.3em; }
+.frame:has(.previewing) .rails { opacity: 0.3; }
+@media (max-width: 40rem) { .frame { --w: 4px; --g: 2px; padding: calc(var(--span) + 10px) 0 0 calc(var(--span) + 7px); } .plate { right: 1rem; font-size: 0.68rem; } }
+
+/* The console: rows of buttons above every explorer, a quiet nod to LCARS (Konrad, 2026-12-04: the idea, then "tone it
+   down"). Hover shows, click keeps. The atlases stand on a board, where the maps put them. */
 nav.lcars {
-  --lc-classical: #a4652c; --lc-motivic: #7a5c9c; --lc-c2: #4f6aa6; --lc-etale: #8d7350;
-  display: grid; gap: 0.35rem; background: var(--panel); border: 1px solid var(--line); border-left: 0.55rem solid var(--brand);
-  border-radius: 1.1rem 0.4rem 0.4rem 1.1rem; padding: 0.55rem 0.7rem; margin: 0.6rem 0 1.1rem; font-size: 0.85rem;
-}
-@media (prefers-color-scheme: dark) {
-  nav.lcars { --lc-classical: #e0a46c; --lc-motivic: #b99bdc; --lc-c2: #93aee6; --lc-etale: #cdb38d; }
+  display: grid; gap: 0.35rem; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 0.4rem; padding: 0.55rem 0.7rem; margin: 0.6rem 0 1.1rem; font-size: 0.85rem;
 }
 nav.lcars .lc-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; }
 nav.lcars .lc-row[hidden] { display: none; }
@@ -285,16 +318,48 @@ nav.lcars .lc {
 }
 nav.lcars .lc span { display: block; white-space: nowrap; }
 nav.lcars .lc span + span { font-size: 0.78em; color: var(--muted); }
-nav.lcars .lc[data-family="classical"] { --c: var(--lc-classical); }
-nav.lcars .lc[data-family="motivic"] { --c: var(--lc-motivic); }
-nav.lcars .lc[data-family="c2"] { --c: var(--lc-c2); }
-nav.lcars .lc[data-family="etale"] { --c: var(--lc-etale); }
 nav.lcars .lc[data-base], nav.lcars .lc[data-level] { min-width: 3.5rem; align-items: center; }
 nav.lcars .lc:hover, nav.lcars .lc:focus-visible { background: color-mix(in oklab, var(--c, var(--brand)) 24%, var(--bg)); }
 nav.lcars .lc:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 nav.lcars .lc[aria-current="page"], nav.lcars .lc[aria-pressed="true"] { background: var(--c, var(--brand)); border-color: var(--c, var(--brand)); color: var(--bg); font-weight: 600; }
 nav.lcars .lc[aria-current="page"] span + span, nav.lcars .lc[aria-pressed="true"] span + span { color: inherit; opacity: 0.85; }
 nav.lcars .lc:disabled { cursor: default; }
+/* an atlas: a plate with its sign; the one shown is inverted, its sign in the colour of the letters */
+nav.lcars .lc[data-atlas], nav.lcars .lc.lc-atlas { flex-direction: row; justify-content: flex-start; align-items: center; min-width: 0; gap: 0 0.35em; padding: 0.28rem 0.45rem;
+  border-radius: 0.35rem; background: var(--bg); border-color: var(--line); }
+nav.lcars .lc[data-atlas] .sg, nav.lcars .lc.lc-atlas .sg { margin-right: 0.1em; font-size: 0.95em; }
+nav.lcars .lc[data-atlas] span, nav.lcars .lc.lc-atlas span { font-weight: 600; }
+nav.lcars .lc[data-atlas] span + span, nav.lcars .lc.lc-atlas span + span { font-weight: 400; font-size: 1em; }
+nav.lcars .lc[data-atlas]:hover, nav.lcars .lc[data-atlas]:focus-visible, nav.lcars .lc.lc-atlas:hover, nav.lcars .lc.lc-atlas:focus-visible { background: var(--brand-ground); border-color: var(--brand); }
+nav.lcars .lc[data-atlas][aria-current="page"] { --t-motivic: var(--bg); --t-c2: var(--bg); --t-classical: var(--bg); --t-etale: var(--bg);
+  background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.board { display: grid; grid-template-columns: repeat(9, max-content); gap: 0.1rem 0.2rem; align-items: center; overflow-x: auto; padding: 5px; margin: -5px; }
+nav.lcars .board > .lc, .board .ar { grid-column: var(--col); grid-row: var(--row); }
+.board-arrows { display: contents; }
+.board .ar { color: var(--muted); text-align: center; line-height: 1; }
+.board .ar i { display: block; font-style: normal; }
+.board .ar small { display: block; font-size: 0.68rem; line-height: 1.15; max-width: 4.4rem; }
+nav.lcars .board > .lc { display: grid; grid-template-columns: auto 1fr; line-height: 1.15; }
+nav.lcars .board > .lc .sg { grid-row: 1 / 3; }
+nav.lcars .board > .lc span + span { font-size: 0.85em; }
+/* Less room: the arrows without their words. */
+@media (max-width: 74rem) { .board .ar small { display: none; } }
+/* The open drawer (30rem, over the page's right side) must not cover the atlases: their buttons carry the open cell along.
+   The board then ends at the drawer, without the arrows' words, and scrolls where that is not enough; its height stays. */
+@media (min-width: 46rem) {
+  body:has(#drawer:not([hidden])) .board { margin-right: max(-5px, 30rem - max(1rem, 50vw - 35rem) - 0.5rem); }
+  body:has(#drawer:not([hidden])) .board .ar small { display: none; }
+}
+/* A phone: the board turned, theories downwards and stable atlases to the right, its arrows with it and with their words. */
+@media (max-width: 46rem) {
+  .board { grid-template-columns: repeat(3, max-content); }
+  nav.lcars .board > .lc, .board .ar { grid-column: var(--row); grid-row: var(--col); }
+  .board .ar.h { display: flex; gap: 0.5rem; align-items: center; padding-left: 0.8rem; }
+  .board .ar.h i { transform: rotate(90deg); }
+  .board .ar small { display: block; max-width: none; }
+  .board .ar.v i { transform: rotate(-90deg); }
+}
+@media (max-width: 40rem) { nav.lcars .lc-atlases > .lc-cap { display: none; } } /* the line that folds the console says it */
 /* the legend link and the preview's status share the last line (one line less above the grid) */
 nav.lcars .lc-foot { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding-left: 4.5rem; }
 nav.lcars .lc-status { margin: 0; min-height: 1.2rem; flex: 1 1 20rem; color: var(--muted); font-size: 0.8rem; }
@@ -444,7 +509,6 @@ nav.lcars.subnav .lc:active span + span { color: inherit; }
 .open-guess .guess-val { font-style: italic; white-space: nowrap; padding: 0 0.35rem; border: 1px dashed color-mix(in oklab, var(--muted) 60%, transparent); border-radius: 999px; }
 .open-guess .glyph, .glyph-guess { margin-left: 0.2rem; font-style: normal; color: #a33d33; }
 @media (prefers-color-scheme: dark) { .open-guess .glyph, .glyph-guess { color: #ff8a80; } }
-table.open-cells td:nth-child(2) { min-width: 11rem; }
 table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 12%, transparent); }
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
@@ -458,6 +522,10 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
   .map-cols, .map-rows, .map-corner, .map-tools, .map-hint, .map-caption { display: none !important; }
   .gridwrap.map table.grid caption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   table.grid { font-size: 7pt; }
+  .tablewrap { --cw-unit: 0.95rem; --cw-max: 100rem; background: none; }
+  .tablewrap:has(> table.wide) { --cw-unit: 0.62rem; }
+  .tablewrap table.wide, .tablewrap table.wide .badge { font-size: 7pt; }
+  .tablewrap caption { max-width: 44rem; }
   /* the grid's cells are buttons: on paper they are text (download.js scales the grid to the paper's width) */
   button.cell { border: 0; background: none !important; color: inherit; padding: 0; font: inherit; }
   thead { display: table-header-group; }
@@ -517,8 +585,6 @@ details.cite-cell summary { cursor: pointer; font-weight: 600; }
 .start-here h2 { font-size: 1.1rem; margin: 0.4rem 0; }
 .start-here ol { margin: 0.4rem 0; padding-left: 1.4rem; }
 .start-here li { margin: 0.25rem 0; }
-/* /conventions/, the bases: atlas names and bases on lines of their own, never broken inside a word. */
-table.bases td:nth-child(2), table.bases td:nth-child(3) { white-space: nowrap; }
 /* "Most wanted" poster above "Sources not yet seen" on /refs/. */
 .wanted { max-width: 22rem; margin: 2.5rem auto 0.5rem; padding: 1rem 1.25rem 1.1rem; text-align: center; transform: rotate(-1.5deg);
   background: #f4e4bc; color: #3b2a14; border: 3px double #6b4f2a; border-radius: 2px; box-shadow: 0 3px 10px rgb(0 0 0 / 0.18);
