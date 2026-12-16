@@ -146,7 +146,7 @@ def shown(
 def cell_id(
     a: dict[str, Any], target: dict[str, Any], source: dict[str, Any]
 ) -> str:
-    """The cell's id as in `#cell=` of its address (web/build.mjs cellId): target indices, "_", source indices."""
+    """The cell's id as in `#cell=` of its address (web/site/bundle.mjs cellId): target indices, "_", source indices."""
     parts = (
         [str(target[k]) for k in a["target_keys"]]
         + ["_"]
@@ -156,7 +156,7 @@ def cell_id(
 
 
 def page_path(a: dict[str, Any], page: str) -> str:
-    """The page a cell is on (web/build.mjs pageUrl): the sphere's own page in a paged atlas."""
+    """The page a cell is on (web/site/links.mjs pageUrl): the sphere's own page in a paged atlas."""
     return (
         f"/{a['path']}/s/{page}/" if a["paged"] and page else f"/{a['path']}/"
     )

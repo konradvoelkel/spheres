@@ -47,7 +47,7 @@ import {
 } from "../group-index.mjs";
 import { pageGraph } from "../jsonld.mjs";
 import { page } from "../frame.mjs";
-import { leanOf } from "../explorer.mjs";
+import { leanOf } from "../grid-data.mjs";
 import { alsoWritten, boundsHtml } from "../item-parts.mjs";
 import { entryName, overBase, valueStmt } from "../item-search.mjs";
 import { countOf } from "../lean-blocks.mjs";
