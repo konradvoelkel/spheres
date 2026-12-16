@@ -48,13 +48,6 @@ lemma exists_lift_of_isPullback_of_isPullback {𝒞 : Type*} [Category* 𝒞] {T
 lemma kanComplex_of_isTerminal {X : SSet.{u}} (hX : IsTerminal X) : KanComplex X :=
   (isFibrant_iff_of_isTerminal (𝟙 X) hX).2 inferInstance
 
-lemma kanComplex_of_fibration {X Y : SSet.{u}} (p : X ⟶ Y) [Fibration p] [KanComplex Y] :
-    KanComplex X := by
-  refine (isFibrant_iff X).2 ?_
-  rw [← terminal.comp_from p]
-  have : Fibration (terminal.from Y) := (isFibrant_iff Y).1 inferInstance
-  infer_instance
-
 namespace SPsh
 
 open KanAux
@@ -470,7 +463,7 @@ omit [KanComplex ((maps W).obj (op A))] [KanComplex ((maps W).obj (op B))] in
 lemma kanComplex_maps_rep (hW : ∀ U : SmFtSite S, KanComplex (W.obj (op U))) (U : SmFtSite S) :
     KanComplex ((maps W).obj (op ((rep S).obj U))) := by
   have := hW U
-  exact kanComplex_of_fibration (repIso W U).hom
+  exact isFibrant_of_fibration (repIso W U).hom
 
 variable (W) in
 /-- A presheaf of Kan complexes that satisfies descent for the empty scheme, for the distinguished
@@ -517,7 +510,7 @@ theorem rlp_motivicJBase_of_descent (hW : ∀ U : SmFtSite S, KanComplex (W.obj 
       have : Fibration ((maps W).map (hoInr D.toDistSquare).op) :=
         (modelCategoryQuillen.fibration_iff _).2 (J.rlp.of_isPullback
           (isPullback_hoPushout D.toDistSquare) ((modelCategoryQuillen.fibration_iff _).1 hf))
-      exact kanComplex_of_fibration ((maps W).map (hoInr D.toDistSquare).op)
+      exact isFibrant_of_fibration ((maps W).map (hoInr D.toDistSquare).op)
     have := hR D.toDistSquare.X
     have := (hD D.toDistSquare).some.isWeakHomotopyEquivalence
     exact hasLiftingProperty_mapCylι (hoPushoutπ D.toDistSquare) n

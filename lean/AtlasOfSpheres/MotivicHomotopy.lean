@@ -26,7 +26,7 @@ abelian groups (`motivicPiAb X n w`). The construction, for `s = n + 1 ≥ 1` an
    the site (`SPsh.piGrp`, `MotSpaceFtOn.piGrp`).
 3. `𝔾ₘ`-loops, `w` times (`gmLoops`): `P ↦ (V ↦ ker (P(𝔾ₘ × V) ⟶ P(V)))`, the restriction along
    the unit section `V ⟶ 𝔾ₘ × V` (`SmFtSite.gmProd`, `SmFtSite.gmUnit`).
-4. Nisnevich sheafification (`grpSheafify`): on the affine smooth `S`-schemes, carried to `Sm/S`
+4. Nisnevich sheafification (`nisSheafify`, `grpSheafify`): on the affine smooth `S`-schemes, carried to `Sm/S`
    by the equivalence of the sheaves on the two sites (`SmoothNisnevich.lean`).
 
 ## What is and is not proved
@@ -220,23 +220,37 @@ def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=
     ⟨(inferInstance : CompactSpace (Spec U.left.unop)),
       (inferInstance : (Spec U.left.unop).IsSeparated)⟩
 
-/-- The Nisnevich sheaf of groups on `Sm/S` of a presheaf of groups on the site of finite type:
-restricted to the affine smooth schemes, written additively, sheafified there, and carried to
-`Sm/S` by the equivalence of the sheaves on the two sites. -/
+variable (S) in
+/-- The Nisnevich sheaf on `Sm/S` of a presheaf on the site of finite type, as a functor, for any
+coefficients `A`: restricted to the affine smooth schemes, sheafified there, and carried to `Sm/S` by
+the equivalence of the sheaves on the two sites. -/
+def nisSheafify (A : Type (u + 1)) [Category.{u} A]
+    [HasSheafify (AffSmSite.nisnevichTopology S) A]
+    [((AffSmSite.toSm S).sheafPushforwardContinuous A
+      (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).IsEquivalence] :
+    ((SmFtSite S)ᵒᵖ ⥤ A) ⥤ Sheaf (smNisnevichTopology S) A :=
+  (Functor.whiskeringLeft _ _ _).obj (AffSmSite.toSmFt S).op ⋙
+    presheafToSheaf (AffSmSite.nisnevichTopology S) A ⋙
+    ((AffSmSite.toSm S).sheafPushforwardContinuous A
+      (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
+
+/-- The Nisnevich sheaf of groups on `Sm/S`, written additively, of a presheaf of groups on the site
+of finite type. -/
 def grpSheafify (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
     Sheaf (smNisnevichTopology S) AddGrpCat.{u} :=
-  ((AffSmSite.toSm S).sheafPushforwardContinuous AddGrpCat.{u}
-    (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv.obj
-    ((presheafToSheaf (AffSmSite.nisnevichTopology S) AddGrpCat.{u}).obj
-      ((AffSmSite.toSmFt S).op ⋙ P ⋙ GrpCat.toAddGrp))
+  (nisSheafify S AddGrpCat.{u}).obj (P ⋙ GrpCat.toAddGrp)
+
+variable (S) in
+/-- The Nisnevich sheaf of abelian groups on `Sm/S` of the abelianization of a presheaf of groups
+on the site of finite type, as a functor. -/
+def abSheafifyFunctor : ((SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) ⥤ AbSheafOn S :=
+  (Functor.whiskeringRight _ _ _).obj (GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp) ⋙
+    nisSheafify S AddCommGrpCat.{u}
 
 /-- The Nisnevich sheaf of abelian groups on `Sm/S` of the abelianization of a presheaf of groups
 on the site of finite type. -/
 def abSheafify (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) : AbSheafOn S :=
-  ((AffSmSite.toSm S).sheafPushforwardContinuous AddCommGrpCat.{u}
-    (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv.obj
-    ((presheafToSheaf (AffSmSite.nisnevichTopology S) AddCommGrpCat.{u}).obj
-      ((AffSmSite.toSmFt S).op ⋙ P ⋙ GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp))
+  (abSheafifyFunctor S).obj P
 
 /-- The presheaf of groups `V ↦ π_{n+1}` of the `w`-fold `𝔾ₘ`-loops of the fibrant replacement of
 a pointed space `X`: the intersection of the kernels of the `w` restrictions

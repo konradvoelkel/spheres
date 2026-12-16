@@ -56,6 +56,11 @@ lemma hom_point_ext {Z : MotSpaceFtOn S} (f g : Z ⟶ point S) : f = g := by
   ext V : 3
   exact SSet.stdSimplex.isTerminalObj₀.hom_ext _ _
 
+variable (S) in
+/-- The point is a zero object. -/
+lemma isZero_point : IsZero (point S) :=
+  (IsZero.iff_id_eq_zero _).2 (hom_point_ext _ _)
+
 /-- The homotopy sets of `Δ[0]` are points. -/
 lemma pi_stdSimplex_zero_eq_one {n : ℕ} {x : (Δ[0] : SSet.{u}) _⦋0⦌} (a : π n Δ[0] x) : a = 1 := by
   induction a with | mk p
@@ -125,7 +130,9 @@ theorem isZero_abSheafify {P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}} (h : ∀ V (a 
   have := Functor.preservesZeroMorphisms_of_full
     ((AffSmSite.toSm S).sheafPushforwardContinuous AddCommGrpCat.{u}
       (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
-  exact Functor.map_isZero _ (Functor.map_isZero _ hQ)
+  exact Functor.map_isZero ((AffSmSite.toSm S).sheafPushforwardContinuous AddCommGrpCat.{u}
+      (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
+    (Functor.map_isZero (presheafToSheaf _ _) hQ)
 
 /-- **`π_{a,b}` of the point is zero** (the abelian level, `a ≥ b + 2`). -/
 theorem isZero_motivicPiAb_point (n w : ℕ) : IsZero (motivicPiAb (MotSpaceFtOn.point S) n w) :=

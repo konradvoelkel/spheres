@@ -117,19 +117,9 @@ def motivicPiPresheafForgetIso (X : MotSpaceFtOn S) (n w : ℕ) :
 
 end MotSpaceFtOn
 
-variable (S) in
-/-- The Nisnevich sheaf of sets on `Sm/S` of a presheaf of sets on the site of finite type, as a
-functor: restricted to the affine smooth schemes, sheafified there, and carried to `Sm/S` by the
-equivalence of the sheaves on the two sites. -/
-def setSheafifyFunctor : ((SmFtSite S)ᵒᵖ ⥤ Type u) ⥤ Sheaf (smNisnevichTopology S) (Type u) :=
-  (Functor.whiskeringLeft _ _ _).obj (AffSmSite.toSmFt S).op ⋙
-    presheafToSheaf (AffSmSite.nisnevichTopology S) (Type u) ⋙
-    ((AffSmSite.toSm S).sheafPushforwardContinuous (Type u)
-      (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
-
 /-- The Nisnevich sheaf of sets on `Sm/S` of a presheaf of sets on the site of finite type. -/
 def setSheafify (P : (SmFtSite S)ᵒᵖ ⥤ Type u) : Sheaf (smNisnevichTopology S) (Type u) :=
-  (setSheafifyFunctor S).obj P
+  (nisSheafify S (Type u)).obj P
 
 /-- **The motivic homotopy sheaf `π_{n+w, w}(X)`, as a Nisnevich sheaf of sets**, for every
 `n ≥ 0`: the sheaf of `V ↦ π_n((Ω_{𝔾ₘ}^w R X)(V))`. For `n = 0` this is the sheaf of the connected
@@ -183,6 +173,6 @@ sheaf of groups `motivicPiGrp`, which is defined through the kernel formula. -/
 def motivicPiGrpToSetIso (X : MotSpaceFtOn S) (n w : ℕ) :
     grpSheafToSet (motivicPiGrp X n w) ≅ motivicPiSet X (n + 1) w :=
   grpSheafifyToSetIso _ ≪≫
-    (setSheafifyFunctor S).mapIso (MotSpaceFtOn.motivicPiPresheafForgetIso X n w)
+    (nisSheafify S (Type u)).mapIso (MotSpaceFtOn.motivicPiPresheafForgetIso X n w)
 
 end AtlasOfSpheres

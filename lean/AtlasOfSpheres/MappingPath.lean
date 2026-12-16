@@ -41,20 +41,8 @@ lemma fibration_pre_app {K L : SSet.{u}} (i : K ⟶ L) [Mono i] :
 /-- The evaluation of paths at the end `1` (restriction along `δ 1`) is a trivial fibration. -/
 lemma rlp_monomorphisms_pre_δ_one :
     (MorphismProperty.monomorphisms SSet.{u}).rlp
-      ((pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X) := by
-  refine SSet.rlp_monomorphisms_pre_app ?_ X
-  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
-    ⟨CartesianMonoidalCategory.lift (stdSimplex.isTerminalObj₀.from _) (𝟙 _),
-      CartesianMonoidalCategory.hom_ext _ _ (stdSimplex.isTerminalObj₀.hom_ext _ _)
-        (by simp), by simp⟩
-  have h : (ι₀ : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1]) ≫ CartesianMonoidalCategory.snd _ _ =
-      stdSimplex.δ 1 := by
-    apply yonedaEquiv.injective
-    ext i
-    fin_cases i
-    rfl
-  rw [← h]
-  exact MorphismProperty.comp_mem _ _ _ (anodyneExtensions_ι₀ _) (.of_isIso _)
+      ((pre (stdSimplex.δ 1 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X) :=
+  SSet.rlp_monomorphisms_pre_app (anodyneExtensions_δ 1) X
 
 /-- `Fun(Δ[0], X) ≅ X`. -/
 lemma fromPoints_toPoints (X : SSet.{u}) : fromPoints X ≫ toPoints X = 𝟙 _ := by

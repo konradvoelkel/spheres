@@ -7,6 +7,8 @@ import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
 import AtlasOfSpheres.SmoothNisnevich
 import AtlasOfSpheres.GmSheaf
 import AtlasOfSpheres.SmFtSite

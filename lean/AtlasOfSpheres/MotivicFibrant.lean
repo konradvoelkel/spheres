@@ -1,3 +1,4 @@
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SmallObject
 import AtlasOfSpheres.GmProduct
 import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
@@ -403,35 +404,12 @@ def motivicJPointed (S : Scheme.{u}) : MorphismProperty (MotSpaceFtOn S) :=
 instance : IsLocallyPresentable.{u} SSet.{u} :=
   inferInstanceAs (IsLocallyPresentable.{u} (SimplexCategoryᵒᵖ ⥤ Type u))
 
-/-- A small family of presentable objects is `κ`-presentable for one regular cardinal `κ`. -/
-lemma exists_isCardinalPresentable_forall {C : Type*} [Category* C] {ι : Type u} (X : ι → C)
-    [∀ i, IsPresentable.{u} (X i)] :
-    ∃ (κ : Cardinal.{u}) (_ : Fact κ.IsRegular), ∀ i, IsCardinalPresentable (X i) κ := by
-  choose κ' hκ' h using fun i ↦
-    Functor.IsAccessible.exists_cardinal (F := coyoneda.obj (Opposite.op (X i)))
-  obtain ⟨κ, hκ, hlt⟩ := HasCardinalLT.exists_regular_cardinal_forall.{u} fun i ↦ (κ' i).out
-  have : Fact κ.IsRegular := ⟨hκ⟩
-  refine ⟨κ, inferInstance, fun i ↦ ?_⟩
-  have := hκ' i
-  have : IsCardinalPresentable (X i) (κ' i) := h i
-  exact isCardinalPresentable_of_le _ (le_of_lt (by simpa [HasCardinalLT] using hlt i))
-
 /-- The small object argument applies to `J`: simplicial presheaves on an essentially small
 category are locally presentable, so the domains of the maps of the small set `J` are
 `κ`-presentable for one regular cardinal `κ`. -/
-instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} := by
-  obtain ⟨κ, hκ, h⟩ := exists_isCardinalPresentable_forall
-    fun i : SPsh.SmallGenIndex S × ℕ ↦ (SPsh.genGm i.1 i.2).left
-  have : Nonempty κ.ord.ToType := by simpa using hκ.out.ne_zero
-  have := WellFoundedLT.toOrderBot κ.ord.ToType
-  exact ⟨κ, inferInstance, inferInstance,
-    { isSmall := by rw [motivicJ]; infer_instance
-      preservesColimit := fun {A B X Y} i hi f hf ↦ by
-        obtain ⟨j⟩ := hi
-        have := h j
-        have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall
-          (SPsh.genGm j.1 j.2).left κ κ.ord.ToType
-        infer_instance }⟩
+instance (S : Scheme.{u}) : (motivicJ S).HasSmallObjectArgument.{u} :=
+  MorphismProperty.hasSmallObjectArgument_ofHoms
+    fun i : SPsh.SmallGenIndex S × ℕ ↦ SPsh.genGm i.1 i.2
 
 /-! ### Fibrant replacement -/
 
@@ -491,20 +469,25 @@ theorem IsMotivicFibrant.gmShift {Y : SPsh S} (hY : IsMotivicFibrant Y) :
 /-! ### Fibrant presheaves are objectwise Kan complexes -/
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- The values of a motivically fibrant presheaf on the representatives are Kan complexes: a horn
-in `X(U)` is a map from the free presheaf on the horn, by the adjunction of evaluation at `U`. -/
-theorem IsMotivicFibrant.kanComplex_sk {X : SPsh S} (hX : IsMotivicFibrant X)
-    (U : SmFtSite.Sk S) : SSet.KanComplex (X.obj (Opposite.op ((SmFtSite.sk S).obj U))) := by
-  let c := Opposite.op ((SmFtSite.sk S).obj U)
-  have hT : IsTerminal ((⊤_ SPsh S).obj c) :=
-    terminalIsTerminal.isTerminalObj ((evaluation _ _).obj c) _
-  refine (isFibrant_iff_of_isTerminal
-    (((evaluation _ _).obj c).map (terminal.from X)) hT).2 ((fibration_iff _).2 ?_)
+/-- A map with the right lifting property against the generating maps is a Kan fibration on the
+representatives. -/
+lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p)
+    (U : SmFtSite.Sk S) :
+    Fibration (p.app (Opposite.op ((SmFtSite.sk S).obj U))) := by
+  refine (fibration_iff _).2 ?_
   intro A B j hj
   simp only [J, MorphismProperty.iSup_iff] at hj
   obtain ⟨n, ⟨i⟩⟩ := hj
-  rw [← (evaluationAdjunctionRight SSet.{u} c).hasLiftingProperty_iff]
-  exact hX _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U, 0))
+  exact ((evaluationAdjunctionRight SSet.{u} (Opposite.op ((SmFtSite.sk S).obj U))).hasLiftingProperty_iff
+    _ p).1 (hp _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U)))
+
+open HomotopicalAlgebra SSet.modelCategoryQuillen in
+/-- The values of a motivically fibrant presheaf on the representatives are Kan complexes. -/
+theorem IsMotivicFibrant.kanComplex_sk {X : SPsh S} (hX : IsMotivicFibrant X)
+    (U : SmFtSite.Sk S) : SSet.KanComplex (X.obj (Opposite.op ((SmFtSite.sk S).obj U))) :=
+  (HomotopicalAlgebra.isFibrant_iff_of_isTerminal _ (terminalIsTerminal.isTerminalObj
+    ((evaluation _ _).obj (Opposite.op ((SmFtSite.sk S).obj U))) _)).2
+    (fibration_app_sk (rlp_motivicJBase hX) U)
 
 open HomotopicalAlgebra SSet.modelCategoryQuillen in
 /-- The values of a motivically fibrant presheaf are Kan complexes. -/

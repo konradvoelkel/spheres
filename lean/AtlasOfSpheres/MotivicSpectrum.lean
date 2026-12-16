@@ -1,5 +1,6 @@
 import AtlasOfSpheres.MotivicStable
 import AtlasOfSpheres.MotivicNaturality
+import AtlasOfSpheres.ForMathlib.CategoryTheory.SequentialSpectrum
 import Mathlib.CategoryTheory.Localization.Construction
 
 /-!
@@ -8,7 +9,8 @@ import Mathlib.CategoryTheory.Localization.Construction
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-* `MotSpectrumOn S`: the `S¹ ∧ 𝔾ₘ`-spectra of pointed motivic spaces over `S`, sequences `E_n`
+* `MotSpectrumOn S`: the sequential spectra (`ForMathlib/CategoryTheory/SequentialSpectrum.lean`) of
+  the suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ` (`MotSpaceFtOn.suspP1`), that is the `S¹ ∧ 𝔾ₘ`-spectra of pointed motivic spaces over `S`, sequences `E_n`
   with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`, and their maps (a category). With
   `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` (not formalized, not used) these are the `ℙ¹`-spectra of the literature.
 * `MotSpectrumOn.stablePi E s w`: the homotopy sheaf `π_{s,w}(E) = colim_n π_{s+2n,w+n}(E_n)`,
@@ -19,7 +21,7 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 * `MotSpectrumOn.sphere S`: the sphere spectrum `(S^{0,0}, S^{2,1}, S^{4,2}, …)` with the
   associativity of the smash product as structure maps, and
   `motivicStablePi_eq_stablePi_sphere`: `π_{s,w}(𝟙)` of `MotivicStable.lean` is its homotopy
-  sheaf, by definition. `MotSpectrumOn.suspension X`: the suspension spectrum of a pointed space.
+  sheaf, by definition. The suspension spectrum of a pointed space is `SequentialSpectrum.suspension`.
 * `MotSpectrumOn.piIsomorphisms S`: the maps of spectra that induce isomorphisms of all
   `π_{s,w}`.
 * `MotSpectrumOn.SH S`: **the stable motivic homotopy category**, defined as the localization of
@@ -57,42 +59,28 @@ variable {S : Scheme.{u}}
 
 open MotSpaceFtOn
 
+namespace MotSpaceFtOn
+
+variable (S) in
+/-- The suspension `X ↦ (S¹ ∧ X) ∧ 𝔾ₘ`. -/
+def suspP1 : MotSpaceFtOn S ⥤ MotSpaceFtOn S := tensorLeft (circle S) ⋙ tensorRight (gm S)
+
+instance : PreservesColimitsOfSize.{u, u} (suspP1 S) where
+  preservesColimitsOfShape {J _} := by
+    refine preservesColimitsOfShape_of_evaluation (suspP1 S) J fun U ↦ ?_
+    let T : PointedSSet.{u} ⥤ PointedSSet.{u} :=
+      tensorLeft ((circle S).obj U) ⋙ tensorRight ((gm S).obj U)
+    exact inferInstanceAs (PreservesColimitsOfShape J ((evaluation _ _).obj U ⋙ T))
+
+end MotSpaceFtOn
+
 variable (S) in
 /-- An `S¹ ∧ 𝔾ₘ`-spectrum of pointed motivic spaces over `S`: a sequence of pointed spaces `E_n`
-with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`. With `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` these are the
-`ℙ¹`-spectra of the literature. -/
-structure MotSpectrumOn where
-  /-- The spaces of the spectrum. -/
-  obj : ℕ → MotSpaceFtOn S
-  /-- The structure maps. -/
-  σ : ∀ n, (circle S ⊗ obj n) ⊗ gm S ⟶ obj (n + 1)
+with structure maps `(S¹ ∧ E_n) ∧ 𝔾ₘ ⟶ E_{n+1}`; a sequential spectrum of the suspension `suspP1`.
+With `ℙ¹ ≃ S¹ ∧ 𝔾ₘ` these are the `ℙ¹`-spectra of the literature. -/
+abbrev MotSpectrumOn : Type (u + 1) := SequentialSpectrum (suspP1 S)
 
 namespace MotSpectrumOn
-
-/-- A map of spectra: maps of the spaces that commute with the structure maps. -/
-@[ext]
-structure Hom (E F : MotSpectrumOn S) where
-  /-- The maps of the spaces. -/
-  app : ∀ n, E.obj n ⟶ F.obj n
-  comm : ∀ n, E.σ n ≫ app (n + 1) = (circle S ◁ app n) ▷ gm S ≫ F.σ n
-
-instance : Category (MotSpectrumOn S) where
-  Hom := Hom
-  id E := { app := fun _ ↦ 𝟙 _, comm := fun n ↦ by simp }
-  comp f g :=
-    { app := fun n ↦ f.app n ≫ g.app n
-      comm := fun n ↦ by
-        rw [reassoc_of% (f.comm n), g.comm n, MonoidalCategory.whiskerLeft_comp,
-          comp_whiskerRight, Category.assoc] }
-
-@[ext]
-lemma hom_ext {E F : MotSpectrumOn S} {f g : E ⟶ F} (h : ∀ n, f.app n = g.app n) : f = g :=
-  Hom.ext (funext h)
-
-@[simp] lemma id_app (E : MotSpectrumOn S) (n : ℕ) : Hom.app (𝟙 E) n = 𝟙 _ := rfl
-
-@[simp, reassoc] lemma comp_app {E F G : MotSpectrumOn S} (f : E ⟶ F) (g : F ⟶ G) (n : ℕ) :
-    (f ≫ g).app n = f.app n ≫ g.app n := rfl
 
 /-- The sequence of presheaves of groups `π_{a,b}(E_N) ⟶ π_{a+2,b+1}(E_{N+1}) ⟶ ⋯` for
 `a = m + 1 + w`, `b = w`, along the suspension maps of the structure maps. -/
@@ -120,12 +108,6 @@ associativity of the smash product as structure maps. -/
 def sphere : MotSpectrumOn S where
   obj n := motSphereFt S n n
   σ n := sphereStructureMap S n n
-
-/-- The suspension spectrum `Σ^∞ X = (X, S¹ ∧ X ∧ 𝔾ₘ, …)` of a pointed space, with identities as
-structure maps. -/
-def suspension (X : MotSpaceFtOn S) : MotSpectrumOn S where
-  obj n := Nat.rec X (fun _ Y ↦ (circle S ⊗ Y) ⊗ gm S) n
-  σ _ := 𝟙 _
 
 end MotSpectrumOn
 

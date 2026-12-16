@@ -744,7 +744,7 @@ The tenth part (2026-12-11, `MotivicNaturality.lean`, `MotivicSpectrum.lean`): s
 category of `S¹ ∧ 𝔾_m`-spectra of pointed motivic spaces (sequences `E_n` with maps `(S¹ ∧ E_n) ∧ 𝔾_m ⟶ E_{n+1}`; maps
 commute with them), `MotSpectrumOn.stablePi E s w = colim_n π_{s+2n,w+n}(E_n)` its homotopy sheaf, with the start and
 the colimit of the seventh part, `MotSpectrumOn.sphere S` the sphere spectrum, and `StablePi` is its homotopy sheaf by
-definition (`motivicStablePi_eq_stablePi_sphere`); `MotSpectrumOn.suspension X` is the suspension spectrum of a
+definition (`motivicStablePi_eq_stablePi_sphere`); `SequentialSpectrum.suspension X` is the suspension spectrum of a
 pointed space. `π_{s,w}` is a functor on spectra (`MotSpectrumOn.stablePiFunctor`): the presheaves behind `π_{a,b}`
 are functorial in the pointed space (`MotSpaceFtOn.motivicPiPresheafMap`, by the functorial fibrant replacement), and
 the suspension map is natural (`MotSpaceFtOn.motivicSuspension_natural`). For the latter, the adjoint

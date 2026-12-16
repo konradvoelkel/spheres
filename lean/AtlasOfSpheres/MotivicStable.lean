@@ -73,19 +73,6 @@ namespace AtlasOfSpheres
 
 variable {S : Scheme.{u}}
 
-variable (S) in
-/-- `abSheafify`, as a functor: the Nisnevich sheaf of abelian groups on `Sm/S` of the
-abelianization of a presheaf of groups on the smooth schemes of finite type. -/
-def abSheafifyFunctor : ((SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) ⥤ AbSheafOn S :=
-  (Functor.whiskeringLeft _ _ _).obj (AffSmSite.toSmFt S).op ⋙
-    (Functor.whiskeringRight _ _ _).obj (GrpCat.abelianize ⋙ CommGrpCat.toAddCommGrp) ⋙
-    presheafToSheaf (AffSmSite.nisnevichTopology S) AddCommGrpCat.{u} ⋙
-    ((AffSmSite.toSm S).sheafPushforwardContinuous AddCommGrpCat.{u}
-      (AffSmSite.nisnevichTopology S) (smNisnevichTopology S)).inv
-
-lemma abSheafifyFunctor_obj (P : (SmFtSite S)ᵒᵖ ⥤ GrpCat.{u}) :
-    (abSheafifyFunctor S).obj P = abSheafify P := rfl
-
 namespace MotSpaceFtOn
 
 variable (S) in

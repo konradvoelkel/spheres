@@ -43,6 +43,23 @@ noncomputable section
 
 namespace AtlasOfSpheres
 
+/-- The inclusion of either vertex of the interval is anodyne. -/
+lemma KanAux.anodyneExtensions_δ (j : Fin 2) :
+    SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
+  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
+    ⟨CartesianMonoidalCategory.lift (SSet.stdSimplex.isTerminalObj₀.from _) (𝟙 _),
+      CartesianMonoidalCategory.hom_ext _ _ (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)
+        (by simp), by simp⟩
+  have key : ∀ i : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1], SSet.anodyneExtensions i →
+      i ≫ CartesianMonoidalCategory.snd _ _ = SSet.stdSimplex.δ j →
+      SSet.anodyneExtensions (SSet.stdSimplex.δ j : (Δ[0] : SSet.{u}) ⟶ Δ[1]) :=
+    fun i hi h ↦ h ▸ MorphismProperty.comp_mem _ _ _ hi (.of_isIso _)
+  fin_cases j
+  · exact key _ (SSet.anodyneExtensions_ι₁ _) (by
+      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
+  · exact key _ (SSet.anodyneExtensions_ι₀ _) (by
+      apply SSet.yonedaEquiv.injective; ext i; fin_cases i; rfl)
+
 namespace PtSSet
 
 /-! ### The boundary of the interval as a `0`-sphere -/
@@ -74,22 +91,6 @@ lemma pre_zero_app (A X K : PointedSSet.{u}) :
   rw [MonoidalClosed.uncurry_pre, ← tensorHom_id, zero_tensorHom, zero_comp,
     ← MonoidalClosed.curry_eq_iff, curry_zero]
 
-/-- The inclusion of the vertex `1` of the interval is anodyne. -/
-lemma anodyneExtensions_δ_zero :
-    SSet.anodyneExtensions (SSet.stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1]) := by
-  have hiso : IsIso (CartesianMonoidalCategory.snd (Δ[0] : SSet.{u}) Δ[1]) :=
-    ⟨CartesianMonoidalCategory.lift (SSet.stdSimplex.isTerminalObj₀.from _) (𝟙 _),
-      CartesianMonoidalCategory.hom_ext _ _ (SSet.stdSimplex.isTerminalObj₀.hom_ext _ _)
-        (by simp), by simp⟩
-  have h : (SSet.ι₁ : (Δ[0] : SSet.{u}) ⟶ Δ[0] ⊗ Δ[1]) ≫ CartesianMonoidalCategory.snd _ _ =
-      SSet.stdSimplex.δ 0 := by
-    apply SSet.yonedaEquiv.injective
-    ext i
-    fin_cases i
-    rfl
-  rw [← h]
-  exact MorphismProperty.comp_mem _ _ _ (SSet.anodyneExtensions_ι₁ _) (.of_isIso _)
-
 variable (K : PointedSSet.{u})
 
 /-- The based paths `Map_*(Δ[1], K)`. -/
@@ -108,7 +109,7 @@ lemma rlp_paths :
     (MorphismProperty.monomorphisms SSet.{u}).rlp
       (SSet.stdSimplex.isTerminalObj₀.from (paths K).right) :=
   MorphismProperty.of_isPullback (PointedSSet.basedMaps_isPullback interval K)
-    (SSet.rlp_monomorphisms_pre_app anodyneExtensions_δ_zero K.right)
+    (SSet.rlp_monomorphisms_pre_app (KanAux.anodyneExtensions_δ 0) K.right)
 
 instance : SSet.KanComplex (paths K).right := PointedSSet.kanComplex_ihom _ K
 

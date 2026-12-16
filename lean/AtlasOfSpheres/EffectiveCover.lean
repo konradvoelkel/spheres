@@ -50,8 +50,6 @@ variable {S : Scheme.{u}}
 
 /-! ### Every pointed motivic space is presentable -/
 
-open MotSpectrumOn (ptSpace isZero_ptSpace)
-
 namespace MotSpaceFtOn
 
 variable (S) in
@@ -69,10 +67,10 @@ def undPt (X : MotSpaceFtOn S) : (Functor.const _).obj Δ[0] ⟶ X.und where
   naturality _ _ f := (Category.id_comp _).trans (Under.w (X.map f)).symm
 
 /-- A map through the point has the base point as its only value. -/
-lemma comp_ptSpace_apply {A X : MotSpaceFtOn S} (g : A ⟶ ptSpace S) (h : ptSpace S ⟶ X)
+lemma comp_point_apply {A X : MotSpaceFtOn S} (g : A ⟶ point S) (h : point S ⟶ X)
     (U : (SmFtSite S)ᵒᵖ) (n : SimplexCategoryᵒᵖ) (a : (A.obj U).right.obj n) :
     ((g ≫ h).app U).right.app n a = (X.obj U).point n := by
-  have e : (g.app U).right.app n a = ((ptSpace S).obj U).point n :=
+  have e : (g.app U).right.app n a = ((point S).obj U).point n :=
     SSet.stdSimplex.objEquiv.injective (Subsingleton.elim _ _)
   exact (congrArg ((h.app U).right.app n) e).trans (PointedSSet.app_point (h.app U) n)
 
@@ -93,11 +91,11 @@ def ofUnd {X Y : MotSpaceFtOn S} (f : X.und ⟶ Y.und)
 
 /-- Every pointed space is the quotient of `X₊` by the added base point and the old one. -/
 lemma isPushout_und (X : MotSpaceFtOn S) :
-    IsPushout ((SPsh.addBasepoint S).map X.undPt) ((isZero_ptSpace S).from_ _)
-      ((addBasepointAdjunction S).counit.app X) ((isZero_ptSpace S).to_ X) where
+    IsPushout ((SPsh.addBasepoint S).map X.undPt) ((isZero_point S).from_ _)
+      ((addBasepointAdjunction S).counit.app X) ((isZero_point S).to_ X) where
   w := by
     ext U n x
-    refine Eq.trans ?_ (comp_ptSpace_apply _ _ U n x).symm
+    refine Eq.trans ?_ (comp_point_apply _ _ U n x).symm
     cases x with
     | none => rfl
     | some x => exact undPt_apply X U n x
@@ -110,8 +108,8 @@ lemma isPushout_und (X : MotSpaceFtOn S) :
             k.right.app n (some x)) (s.inl.naturality g) }
       fun U n ↦ by
         have h := congrArg (fun k ↦ (k.app U).right.app n (some
-          (((ptSpace S).obj U).point n))) s.condition
-        refine Eq.trans ?_ (h.trans (comp_ptSpace_apply _ _ U n _))
+          (((point S).obj U).point n))) s.condition
+        refine Eq.trans ?_ (h.trans (comp_point_apply _ _ U n _))
         exact congrArg (fun y ↦ (s.inl.app U).right.app n (some y)) (undPt_apply X U n _).symm)
     (fun s ↦ by
       ext U n x
@@ -120,7 +118,7 @@ lemma isPushout_und (X : MotSpaceFtOn S) :
         refine Eq.trans ?_ (PointedSSet.app_point (s.inl.app U) n).symm
         exact PointedSSet.app_point (NatTrans.app _ U) n
       | some x => rfl)
-    (fun s ↦ (isZero_ptSpace S).eq_of_src _ _)
+    (fun s ↦ (isZero_point S).eq_of_src _ _)
     (fun s m h₁ h₂ ↦ by
       ext U n x
       exact congrArg (fun k ↦ (k.app U).right.app n (some x)) h₁)⟩
@@ -142,13 +140,13 @@ instance (X : MotSpaceFtOn S) : IsPresentable.{u} X := by
         ((evaluation _ _).obj U ⋙ PointedSSet.forgetBasepoint.{u}))⟩
   have h₃ := (addBasepointAdjunction S).isCardinalPresentable_leftAdjoint_obj κ A
   have h₄ := (addBasepointAdjunction S).isCardinalPresentable_leftAdjoint_obj κ X.und
-  have h₅ : IsCardinalPresentable (ptSpace S) κ := by
+  have h₅ : IsCardinalPresentable (point S) κ := by
     have := (addBasepointAdjunction S).isCardinalPresentable_leftAdjoint_obj κ (⊥_ SPsh S)
     have := (addBasepointAdjunction S).isLeftAdjoint
     exact isCardinalPresentable_of_iso ((initialIsInitial.isInitialObj (SPsh.addBasepoint S)
-      _).uniqueUpToIso (isZero_ptSpace S).isInitial) κ
+      _).uniqueUpToIso (isZero_point S).isInitial) κ
   have : ∀ k, IsCardinalPresentable ((span ((SPsh.addBasepoint S).map X.undPt)
-      ((isZero_ptSpace S).from_ _)).obj k) κ := by
+      ((isZero_point S).from_ _)).obj k) κ := by
     rintro (_ | _ | _)
     · exact h₃
     · exact h₄
@@ -195,6 +193,8 @@ end MotSpaceFtOn
 
 namespace MotSpectrumOn
 
+open SequentialSpectrum (Hom hom_ext)
+
 /-! ### The small object argument for spectra -/
 
 instance : LocallySmall.{u} (MotSpaceFtOn S) :=
@@ -214,37 +214,28 @@ instance (n : ℕ) (X : MotSpaceFtOn S) : IsPresentable.{u} ((freeFunctor S n).o
 /-- The small object argument applies to a small set of maps between free spectra. -/
 lemma hasSmallObjectArgument_free {ι : Type u} (n : ι → ℕ) (f : ι → Arrow (MotSpaceFtOn S)) :
     (MorphismProperty.ofHoms fun i ↦
-      (freeFunctor S (n i)).map (f i).hom).HasSmallObjectArgument.{u} := by
-  obtain ⟨κ, hκ, h⟩ := exists_isCardinalPresentable_forall
-    fun i ↦ (freeFunctor S (n i)).obj (f i).left
-  have : Nonempty κ.ord.ToType := by simpa using hκ.out.ne_zero
-  have := WellFoundedLT.toOrderBot κ.ord.ToType
-  exact ⟨κ, inferInstance, inferInstance,
-    { isSmall := inferInstance
-      locallySmall := inferInstance
-      preservesColimit := fun {A B X Y} i hi g hg ↦ by
-        obtain ⟨j⟩ := hi
-        have := h j
-        have := preservesColimitsOfShape_of_isCardinalPresentable_of_essentiallySmall
-          ((freeFunctor S (n j)).obj (f j).left) κ κ.ord.ToType
-        infer_instance }⟩
+      (freeFunctor S (n i)).map (f i).hom).HasSmallObjectArgument.{u} :=
+  have (i : ι) : IsPresentable.{u} (Arrow.mk ((freeFunctor S (n i)).map (f i).hom)).left :=
+    inferInstanceAs (IsPresentable.{u} ((freeFunctor S (n i)).obj (f i).left))
+  MorphismProperty.hasSmallObjectArgument_ofHoms
+    fun i ↦ Arrow.mk ((freeFunctor S (n i)).map (f i).hom)
 
 /-! ### The zero spectrum -/
 
 variable (S) in
 /-- The zero spectrum. -/
 def zeroSpectrum : MotSpectrumOn S where
-  obj _ := ptSpace S
+  obj _ := point S
   σ _ := (suspPt S).to _
 
 variable (S) in
 lemma isZero_zeroSpectrum : IsZero (zeroSpectrum S) where
-  unique_to E := ⟨⟨⟨{ app := fun _ ↦ (isZero_ptSpace S).to_ _
+  unique_to _ := ⟨⟨⟨{ app := fun _ ↦ (isZero_point S).to_ _
                       comm := fun _ ↦ (suspPt S).hom_ext _ _ }⟩,
-    fun _ ↦ hom_ext fun _ ↦ (isZero_ptSpace S).eq_of_src _ _⟩⟩
-  unique_from E := ⟨⟨⟨{ app := fun _ ↦ (isZero_ptSpace S).from_ _
-                        comm := fun _ ↦ (isZero_ptSpace S).eq_of_tgt _ _ }⟩,
-    fun _ ↦ hom_ext fun _ ↦ (isZero_ptSpace S).eq_of_tgt _ _⟩⟩
+    fun _ ↦ hom_ext fun _ ↦ (isZero_point S).eq_of_src _ _⟩⟩
+  unique_from _ := ⟨⟨⟨{ app := fun _ ↦ (isZero_point S).from_ _
+                        comm := fun _ ↦ (isZero_point S).eq_of_tgt _ _ }⟩,
+    fun _ ↦ hom_ext fun _ ↦ (isZero_point S).eq_of_tgt _ _⟩⟩
 
 /-! ### The level-fibrant replacement -/
 
@@ -306,11 +297,11 @@ theorem toLevelFibrant_mem (E : MotSpectrumOn S) :
 /-- Every space of `E^{lf}` has the right lifting property against `J₊`: it is motivically
 fibrant. -/
 theorem levelFibrant_rlp (E : MotSpectrumOn S) (n : ℕ) :
-    (motivicJPointed S).rlp ((isZero_ptSpace S).from_ (((levelFibrant S).obj E).obj n)) := by
+    (motivicJPointed S).rlp ((isZero_point S).from_ (((levelFibrant S).obj E).obj n)) := by
   have h := (rlp_levelJ_iff _).1 ((levelFactorization S).hp ((toZeroArrow S).obj E)) n
   rwa [show ((levelFactorization S).p.app ((toZeroArrow S).obj E)).app n =
-    (isZero_ptSpace S).from_ (((levelFibrant S).obj E).obj n) from
-      (isZero_ptSpace S).eq_of_tgt _ _] at h
+    (isZero_point S).from_ (((levelFibrant S).obj E).obj n) from
+      (isZero_point S).eq_of_tgt _ _] at h
 
 /-! ### Effective cells -/
 

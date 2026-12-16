@@ -78,19 +78,6 @@ namespace SPsh
 
 variable {S}
 
-open HomotopicalAlgebra SSet.modelCategoryQuillen in
-/-- A map with the right lifting property against the generating maps is a Kan fibration on the
-representatives. -/
-lemma fibration_app_sk {X Y : SPsh S} {p : X ⟶ Y} (hp : (motivicJBase S).rlp p)
-    (U : SmFtSite.Sk S) :
-    Fibration (p.app (op ((SmFtSite.sk S).obj U))) := by
-  refine (fibration_iff _).2 ?_
-  intro A B j hj
-  simp only [J, MorphismProperty.iSup_iff] at hj
-  obtain ⟨n, ⟨i⟩⟩ := hj
-  exact ((evaluationAdjunctionRight SSet.{u} (op ((SmFtSite.sk S).obj U))).hasLiftingProperty_iff
-    _ p).1 (hp _ (MorphismProperty.ofHoms.mk (SmallGenIndex.horn n i U)))
-
 variable (S) in
 /-- The tensor of a simplicial set with a simplicial presheaf, objectwise: `(K ⊗ A)(U) = K ⊗ A(U)`. -/
 def tensorBifunctor : SSet.{u} ⥤ SPsh S ⥤ SPsh S :=

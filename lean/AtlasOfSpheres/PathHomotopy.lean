@@ -106,7 +106,7 @@ theorem π_map_eq_of_path {T : SSet.{u}} [KanComplex X] (g g' : T ⟶ X)
       π.map _ (hev 1) w = π.map _ (hev 0) w := by
     have hinj := π_map_injective_of_rlp
       ((pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X)
-      (SSet.rlp_monomorphisms_pre_app PtSSet.anodyneExtensions_δ_zero X) n (hev 0)
+      (SSet.rlp_monomorphisms_pre_app (anodyneExtensions_δ 0) X) n (hev 0)
     have hw : π.map (constPath X) rfl (π.map _ (hev 0) w) = w :=
       hinj (π_map_retract _ _ (constPath_pre_δ X 0) rfl (hev 0) _)
     calc π.map _ (hev 1) w = π.map _ (hev 1) (π.map (constPath X) rfl (π.map _ (hev 0) w)) := by
