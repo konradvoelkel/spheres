@@ -129,10 +129,10 @@ lemma one_le_stablePiDegree (s w : ℤ) : 1 ≤ stablePiDegree s w := by
   unfold stablePiDegree stablePiStart; omega
 
 variable (S) in
-/-- **The stable motivic homotopy sheaf of the sphere** `π_{s,w}(𝟙) = colim_n π_{s+2n,w+n}(S^{2n,n})`
-over `S`, for all integers `s`, `w`: the colimit, in the Nisnevich sheaves of abelian groups on
-`Sm/S`, of the sheaves `π_{s+2n,w+n}(S^{2n,n})` (`n ≥ N`, `stablePiStart`) along the `ℙ¹`-suspension.
-The file's header says what this rests on. -/
+/-- **The stable motivic homotopy sheaf of the sphere** `π_{s,w}(𝟙) = colim_n
+π_{s+2n,w+n}(S^{2n,n})` over `S`, for all integers `s`, `w`: the colimit, in the Nisnevich sheaves
+of abelian groups on `Sm/S`, of the sheaves `π_{s+2n,w+n}(S^{2n,n})` (`n ≥ N`, `stablePiStart`)
+along the `ℙ¹`-suspension. The file's header says what this rests on. -/
 def motivicStablePi (s w : ℤ) : AbSheafOn S :=
   colimit (stablePiSequence S (stablePiStart s w) (stablePiDegree s w) (stablePiWeight s w) ⋙
     abSheafifyFunctor S)

@@ -27,7 +27,8 @@ abelian groups (`motivicPiAb X n w`). The construction, for `s = n + 1 ≥ 1` an
    the site (`SPsh.piGrp`, `MotSpaceFtOn.piGrp`).
 3. `𝔾ₘ`-loops, `w` times (`gmLoops`): `P ↦ (V ↦ ker (P(𝔾ₘ × V) ⟶ P(V)))`, the restriction along
    the unit section `V ⟶ 𝔾ₘ × V` (`SmFtSite.gmProd`, `SmFtSite.gmUnit`).
-4. Nisnevich sheafification (`nisSheafify`, `grpSheafify`): on the affine smooth `S`-schemes, carried to `Sm/S`
+4. Nisnevich sheafification (`nisSheafify`, `grpSheafify`): on the affine smooth `S`-schemes,
+carried to `Sm/S`
    by the equivalence of the sheaves on the two sites (`SmoothNisnevich.lean`).
 
 ## What is and is not proved
@@ -45,10 +46,11 @@ statements, the first two not formalized:
   `[S^s ∧ 𝔾ₘ ∧ V₊, X]` is the kernel of `π_s(R X(𝔾ₘ × V)) ⟶ π_s(R X(V))`, for `s ≥ 1`. For
   `s = 0` this fails in general (away from the base component the map on `π₁` need not be
   surjective). The sheaves of sets, `π_{b,b}` included, are in `MotivicHomotopySet.lean`.
-* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved, `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`). The abelian level is
-  defined as the sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the
-  presheaf are commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for
-  `n = 0` it is the abelianization.
+* `π_s` of a Kan complex is commutative for `s ≥ 2` (proved,
+  `ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`). The abelian level is defined as the
+  sheaf of the abelianizations (`motivicPiAb`): for `n ≥ 1` the groups of the presheaf are
+  commutative already (`isCommPresheaf_motivicPiPresheaf`, `EtaMotivic.lean`), for `n = 0` it is the
+  abelianization.
 
 The site is the smooth `S`-schemes of finite type; that the sheaf on all of `Sm/S` obtained from
 the affine smooth schemes is the one of the literature (smooth of finite type) is not formalized
@@ -205,7 +207,8 @@ end MotSpaceFtOn
 
 /-! ### The homotopy sheaves -/
 
-/-- Affine smooth `S`-schemes are quasi-compact and separated: the inclusion into the site of finite type. -/
+/-- Affine smooth `S`-schemes are quasi-compact and separated: the inclusion into the site of finite
+type. -/
 def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=
   ObjectProperty.lift _ (AffSmSite.toSm S) fun U ↦
     ⟨(inferInstance : CompactSpace (Spec U.left.unop)),
@@ -213,8 +216,8 @@ def AffSmSite.toSmFt (S : Scheme.{u}) : AffSmSite S ⥤ SmFtSite S :=
 
 variable (S) in
 /-- The Nisnevich sheaf on `Sm/S` of a presheaf on the site of finite type, as a functor, for any
-coefficients `A`: restricted to the affine smooth schemes, sheafified there, and carried to `Sm/S` by
-the equivalence of the sheaves on the two sites. -/
+coefficients `A`: restricted to the affine smooth schemes, sheafified there, and carried to `Sm/S`
+by the equivalence of the sheaves on the two sites. -/
 def nisSheafify (A : Type (u + 1)) [Category.{u} A]
     [HasSheafify (AffSmSite.nisnevichTopology S) A]
     [((AffSmSite.toSm S).sheafPushforwardContinuous A

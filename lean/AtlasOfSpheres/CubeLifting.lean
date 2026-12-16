@@ -10,9 +10,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 `CubeLifting n f`: every square from `∂Iⁿ ⊂ Iⁿ` to `f : E → B` has a diagonal, strictly. Such an `f`
 is surjective on `π_n` at every base point (`CubeLifting.surjective_map`), and injective on `π_n` if
-it lifts `(n+1)`-cubes (`CubeLifting.injective_map`); `n = 0` is included, where `π₀` is the set of path
-components. Strict lifting composes (`CubeLifting.comp`), with no exact sequence and no base points.
--/
+it lifts `(n+1)`-cubes (`CubeLifting.injective_map`); `n = 0` is included, where `π₀` is the set of
+path components. Strict lifting composes (`CubeLifting.comp`), with no exact sequence and no base
+points. -/
 
 open Topology ContinuousMap Set
 open scoped unitInterval Topology.Homotopy

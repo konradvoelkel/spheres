@@ -6,15 +6,15 @@ import AtlasOfSpheres.SimplicialCategoryPi
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-The homotopy fibre of `|φ| : |X| → |Y|` over the image of a vertex `c` depends on `c`, so a map of such
-squares, which moves `c`, does not act on it directly. The homotopy pullback of `|φ|` and
-`N(Y₀) → |Y|` does not depend on `c`; if `Y₀` has the image of `c` as a terminal object, the fibre is
-homotopy equivalent to it.
+The homotopy fibre of `|φ| : |X| → |Y|` over the image of a vertex `c` depends on `c`, so a map of
+such squares, which moves `c`, does not act on it directly. The homotopy pullback of `|φ|` and
+`N(Y₀) → |Y|` does not depend on `c`; if `Y₀` has the image of `c` as a terminal object, the fibre
+is homotopy equivalent to it.
 
-* `HPullback F ι`, `HPullback.map`, `HPullback.mapHomotopy`; `HPullback.fiberEquiv`: the comparison with
-  TauCeti's `MappingPathFiber` over a point to which the space `Z` contracts.
-* `sqPullback φ`: the homotopy pullback of `|φ|` and `N(Y₀) → |Y|`; `sqPiMap`: the map of homotopy groups
-  of a commutative square and an arrow between the base points; `sqPiMap_id`, `sqPiMap_comp`,
+* `HPullback F ι`, `HPullback.map`, `HPullback.mapHomotopy`; `HPullback.fiberEquiv`: the comparison
+  with TauCeti's `MappingPathFiber` over a point to which the space `Z` contracts.
+* `sqPullback φ`: the homotopy pullback of `|φ|` and `N(Y₀) → |Y|`; `sqPiMap`: the map of homotopy
+  groups of a commutative square and an arrow between the base points; `sqPiMap_id`, `sqPiMap_comp`,
   `sqPiMap_cell`.
 -/
 
@@ -44,8 +44,8 @@ def HPullback.ofFiber (z₀ : Z) : C(MappingPathFiber F (ι z₀), HPullback F �
 
 variable {F ι}
 
-/-- The path `p` followed by the image of the track of `z` under `c` up to the time `t`, as a function
-of everything. -/
+/-- The path `p` followed by the image of the track of `z` under `c` up to the time `t`, as a
+function of everything. -/
 noncomputable def slideFun (c : C(I × Z, Z)) (x : (I × HPullback F ι) × I) : K :=
   if (x.2 : ℝ) ≤ 1 - x.1.1 / 2 then
     x.1.2.1.2.1 (Set.projIcc 0 1 zero_le_one (x.2 / (1 - x.1.1 / 2)))
@@ -133,7 +133,8 @@ noncomputable def HPullback.fiberEquiv (z₀ : Z) (c : C(I × Z, Z)) (hc : ∀ z
       map_one_left := fun q ↦ Subtype.ext (Prod.ext rfl (Prod.ext rfl (hc₁ _))) }⟩ }
 
 /-- The map of homotopy pullbacks of a map of cospans. -/
-def HPullback.map {E' K' Z' : Type*} [TopologicalSpace E'] [TopologicalSpace K'] [TopologicalSpace Z']
+def HPullback.map {E' K' Z' : Type*} [TopologicalSpace E'] [TopologicalSpace K']
+    [TopologicalSpace Z']
     {F' : C(E', K')} {ι' : C(Z', K')} (a : C(E, E')) (b : C(K, K')) (z : C(Z, Z'))
     (h₁ : ∀ e, b (F e) = F' (a e)) (h₂ : ∀ x, b (ι x) = ι' (z x)) :
     C(HPullback F ι, HPullback F' ι') where
@@ -249,7 +250,8 @@ theorem map_sqEdge {φ : X ⟶ Y} {φ' : X' ⟶ Y'} (α : X ⟶ X') (β : Y ⟶ 
   refine (sqMap_vertexMap α β h _).trans (congrArg (sqVertexMap φ') ?_)
   exact congrArg (fun P ↦ P t) (map_edge (α.app (op ⦋0⦌)).toFunctor f)
 
-theorem sqMap_id (φ : X ⟶ Y) (h : φ ≫ 𝟙 Y = 𝟙 X ≫ φ) : sqMap (𝟙 X) (𝟙 Y) h = ContinuousMap.id _ := by
+theorem sqMap_id (φ : X ⟶ Y) (h : φ ≫ 𝟙 Y = 𝟙 X ≫ φ) :
+    sqMap (𝟙 X) (𝟙 Y) h = ContinuousMap.id _ := by
   ext1 q
   exact Subtype.ext (Prod.ext (ConcreteCategory.congr_hom simplicialRealizationMap_id _)
     (Prod.ext (ContinuousMap.ext fun _ ↦ ConcreteCategory.congr_hom simplicialRealizationMap_id _)
@@ -313,7 +315,8 @@ theorem classifyingSpaceHomotopy_comm {A B A' B' : Type u} [Category.{v} A] [Cat
     exact (cylString_precomp θ S _ _).trans
       ((cylString_congr h _ _).trans (cylString_comp η S' _ _).symm)
   rw [NatTrans.classifyingSpaceHomotopy_def, NatTrans.classifyingSpaceHomotopy_def]
-  change SSet.toTop.map θ.nerveHomotopy.h (SSet.toTopCylinder _ (SSet.toTop.map (nerveMap S) z, t)) =
+  change SSet.toTop.map θ.nerveHomotopy.h
+    (SSet.toTopCylinder _ (SSet.toTop.map (nerveMap S) z, t)) =
     SSet.toTop.map (nerveMap S') (SSet.toTop.map η.nerveHomotopy.h (SSet.toTopCylinder _ (z, t)))
   rw [← SSet.toTopCylinder_naturality]
   have h' := congrArg SSet.toTop.map hs

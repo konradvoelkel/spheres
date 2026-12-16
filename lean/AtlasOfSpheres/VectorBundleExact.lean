@@ -114,7 +114,7 @@ theorem shortExact_map_pullback_of_projective {X Y : Scheme.{u}} (f : X ⟶ Y)
     obtain ⟨r, hr⟩ := exists_retraction_stalk_of_projective hS h₃ (f y)
     have hbc : Function.Injective (LinearMap.baseChange ↑(TopCat.Presheaf.stalk X.sheaf.obj y)
         (PresheafOfModules.stalkMapCommRing (S := Y.sheaf.obj) (f y) S.f.val)) := by
-      refine Function.LeftInverse.injective 
+      refine Function.LeftInverse.injective
         (g := r.baseChange ↑(TopCat.Presheaf.stalk X.sheaf.obj y)) fun t ↦ ?_
       rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp, hr, LinearMap.baseChange_id,
         LinearMap.id_apply]

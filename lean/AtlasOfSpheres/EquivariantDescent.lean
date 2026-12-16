@@ -11,9 +11,9 @@ TauCeti only, no `sorry`, no axioms beyond the standard three.
 homotopy equivalent to the base. Here the square carries an involution (`onX`, `onV`), for
 example complex conjugation on the complex points of a real scheme, or the identity. The homotopy
 equivalence can then be chosen equivariant (`DoubleCyl.isEqHomotopyEquiv`): the section `s` is
-replaced by its restriction to the open set where `s` commutes with it, which contains the complement of `U`
-since preimages there are unique, and the function `l` by the minimum of `l` and its translate.
--/
+replaced by its restriction to the open set where `s` commutes with it, which contains the
+complement of `U` since preimages there are unique, and the function `l` by the minimum of `l` and
+its translate. -/
 
 open Topology Set unitInterval
 
@@ -168,11 +168,13 @@ theorem exists_isEquivariant [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     rintro x ⟨⟨h₁, h₂⟩, h₃⟩
     obtain ⟨B, hB, hxB, hinj⟩ := hp.isLocallyInjective (s (i.onX x))
     have c₁ : ContinuousAt (fun x ↦ s (i.onX x)) x :=
-      ContinuousAt.comp (f := i.onX) (hs.continuousAt (hO.mem_nhds h₂)) i.onX.continuous.continuousAt
+      ContinuousAt.comp (f := i.onX) (hs.continuousAt (hO.mem_nhds h₂))
+        i.onX.continuous.continuousAt
     have c₂ : ContinuousAt (fun x ↦ i.onV (s x)) x :=
       i.onV.continuous.continuousAt.comp (hs.continuousAt (hO.mem_nhds h₁))
     filter_upwards [hO.mem_nhds h₁, (hO.preimage i.onX.continuous).mem_nhds h₂,
-      c₁ (hB.mem_nhds hxB), c₂ (hB.mem_nhds (show i.onV (s x) ∈ B from h₃ ▸ hxB))] with y h₁ h₂ h₄ h₅
+      c₁ (hB.mem_nhds hxB), c₂ (hB.mem_nhds (show i.onV (s x) ∈ B from h₃ ▸ hxB))] with y h₁ h₂
+        h₄ h₅
     refine ⟨⟨h₁, h₂⟩, hinj h₄ h₅ ?_⟩
     rw [hsec _ h₂, i.p_onV, hsec _ h₁]
   have hsymm (x : X) (hx : x ∈ O') : i.onX x ∈ O' := by
@@ -215,7 +217,8 @@ theorem exists_isEquivariant [ParacompactSpace X] [NormalSpace X] [Nonempty V]
     section_ := fun x hx ↦ hsec x hx.1.1
     unique := fun v hv ↦ (hu _ hv).unique (hsec _ (hZO hv)) rfl
     continuous_p := hp.continuous
-    locInj := hp.isLocallyInjective }, ⟨fun x ↦ ⟨fun h ↦ i.onX_onX x ▸ hsymm _ h, hsymm x⟩, fun x ↦ ?_,
+    locInj := hp.isLocallyInjective },
+      ⟨fun x ↦ ⟨fun h ↦ i.onX_onX x ▸ hsymm _ h, hsymm x⟩, fun x ↦ ?_,
       fun x hx ↦ hx.2⟩⟩
   change min (l (i.onX x)) (l (i.onX (i.onX x))) = min (l x) (l (i.onX x))
   rw [i.onX_onX, min_comm]

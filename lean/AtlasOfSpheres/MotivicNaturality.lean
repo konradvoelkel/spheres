@@ -303,7 +303,8 @@ lemma motivicPiPresheafMap_id (X : MotSpaceFtOn S) (n w : ℕ) :
 lemma motivicPiPresheafMap_comp {X Y Z : MotSpaceFtOn S} (f : X ⟶ Y) (g : Y ⟶ Z) (n w : ℕ) :
     motivicPiPresheafMap (f ≫ g) n w = motivicPiPresheafMap f n w ≫ motivicPiPresheafMap g n w :=
   (congrArg (gmLoopsIterMap w) ((congrArg (fun l ↦ piGrpMap l n)
-    (fibrantReplacementMap_comp f g)).trans (piGrpMap_comp _ _ n))).trans (gmLoopsIterMap_comp w _ _)
+    (fibrantReplacementMap_comp f g)).trans (piGrpMap_comp _ _ n))).trans
+      (gmLoopsIterMap_comp w _ _)
 
 /-! ### Naturality of `π_{n+1}(Ω^{2,1} Z) ≅ ker (π_{n+2} Z(𝔾ₘ × -) ⟶ π_{n+2} Z)` -/
 

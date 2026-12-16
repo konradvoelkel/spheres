@@ -178,7 +178,7 @@ def gridCell (M : ℕ) (a : ℕ × (N → ℕ)) : Set (I × (N → I)) :=
   {x | x.1 ∈ gridSeg M a.1 ∧ ∀ o, x.2 o ∈ gridSeg M (a.2 o)}
 
 theorem isClosed_gridCell {a : ℕ × (N → ℕ)} : IsClosed (gridCell M a) := by
-  have h : gridCell M a = Prod.fst ⁻¹' gridSeg M a.1 ∩ 
+  have h : gridCell M a = Prod.fst ⁻¹' gridSeg M a.1 ∩
       ⋂ o, (fun x : I × (N → I) ↦ x.2 o) ⁻¹' gridSeg M (a.2 o) := by
     ext
     simp [gridCell]

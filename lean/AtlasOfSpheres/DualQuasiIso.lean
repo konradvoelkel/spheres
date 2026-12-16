@@ -17,8 +17,8 @@ Definition 1.37, for `sPerf X j`).
 
 * `homotopyEquivalences_of_fullyFaithful`: homotopy equivalences are reflected by fully faithful
   additive functors.
-* Over `Spec R` the global sections of a quasi-isomorphism of bounded complexes of vector bundles are
-  one of bounded complexes of projective modules, hence a homotopy equivalence.
+* Over `Spec R` the global sections of a quasi-isomorphism of bounded complexes of vector bundles
+  are one of bounded complexes of projective modules, hence a homotopy equivalence.
 * Being a quasi-isomorphism is local for affine opens, and the dual commutes with pullback.
 -/
 
@@ -69,9 +69,11 @@ theorem homotopyEquivalences_of_fullyFaithful {K L : CochainComplex C ℤ} (f : 
     exact hF.map_preimage _
   refine ⟨⟨f, g, homotopyOfMap F hF (HomotopyCategory.homotopyOfEq _ _ ?_),
     homotopyOfMap F hF (HomotopyCategory.homotopyOfEq _ _ ?_)⟩, rfl⟩
-  · rw [Functor.map_comp, hg, Functor.map_comp, hg', IsIso.hom_inv_id, CategoryTheory.Functor.map_id,
+  · rw [Functor.map_comp, hg, Functor.map_comp, hg', IsIso.hom_inv_id,
+      CategoryTheory.Functor.map_id,
       CategoryTheory.Functor.map_id]
-  · rw [Functor.map_comp, hg, Functor.map_comp, hg', IsIso.inv_hom_id, CategoryTheory.Functor.map_id,
+  · rw [Functor.map_comp, hg, Functor.map_comp, hg', IsIso.inv_hom_id,
+      CategoryTheory.Functor.map_id,
       CategoryTheory.Functor.map_id]
 
 end FullyFaithful

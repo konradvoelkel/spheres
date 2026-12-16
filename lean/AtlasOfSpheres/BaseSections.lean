@@ -195,7 +195,8 @@ def affSheafifySectionsIso :
     have := isIso_toSheafify_app (J := AffSmSite.nisnevichTopology (Spec R)) Q
       (isTerminalAffBase R)
     asIso ((toSheafify (AffSmSite.nisnevichTopology (Spec R)) Q).app (op (affBase R))))
-    fun f ↦ NatTrans.congr_app (toSheafify_naturality (AffSmSite.nisnevichTopology (Spec R)) f) _).symm
+    fun f ↦ NatTrans.congr_app (toSheafify_naturality (AffSmSite.nisnevichTopology (Spec R)) f)
+      _).symm
 
 /-- **The sections over `Spec R` of `abSheafify P` are the abelianization of `P(Spec R)`**,
 naturally in `P`. -/

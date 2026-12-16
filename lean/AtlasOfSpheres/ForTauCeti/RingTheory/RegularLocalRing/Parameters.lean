@@ -23,8 +23,8 @@ generates the maximal ideal.
 * `TauCeti.IsRegularParameters.tail`, `TauCeti.IsRegularParameters.of_quotient`: passing to the
   quotient by the first parameter, and back.
 * `TauCeti.IsRegularParameters.exists_transversal`,
-  `TauCeti.IsRegularParameters.exists_of_transversal`: in dimension at least two there is a parameter
-  transversal to two given ones, and a system that contains it.
+  `TauCeti.IsRegularParameters.exists_of_transversal`: in dimension at least two there is a
+  parameter transversal to two given ones, and a system that contains it.
 -/
 
 public section
@@ -269,7 +269,8 @@ theorem IsRegularParameters.exists_of_transversal {A : Type*} [CommRing A] [IsRe
   have : IsRegularLocalRing ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) :=
     _root_.TauCeti.IsRegularLocalRing.quotient_span_singleton h1 h2
   have hdim : ringKrullDim ((A ⧸ Ideal.span {x 0}) ⧸ Ideal.span {f z}) = n := by
-    have h := _root_.TauCeti.IsRegularLocalRing.spanFinrank_maximalIdeal_quotient_span_singleton_add_one
+    have h :=
+      _root_.TauCeti.IsRegularLocalRing.spanFinrank_maximalIdeal_quotient_span_singleton_add_one
       (x := f z) fun h ↦ h2 (h ▸ zero_mem _)
     have h3 := IsRegularLocalRing.spanFinrank_maximalIdeal (R := A ⧸ Ideal.span {x 0})
     rw [hx'.ringKrullDim_eq] at h3

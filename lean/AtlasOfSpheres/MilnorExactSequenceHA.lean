@@ -145,7 +145,8 @@ theorem toMilnor_morelResidue {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰)
 /-- **Morel's axiom (HA) for Milnor K-theory**: Milnor's exact sequence for `F(T)`, in every
 integer degree, with `∂_(T)([T]α) = α`. -/
 theorem milnorResidueTheory.HA : milnorResidueTheory.{u}.HA := by
-  refine ResidueTheory.HA.of_surjective milnorWittResidueTheory.HA (fun F _ n ↦ milnorWittToMilnorDegree F n)
+  refine ResidueTheory.HA.of_surjective milnorWittResidueTheory.HA
+    (fun F _ n ↦ milnorWittToMilnorDegree F n)
     (fun F _ n ↦ milnorWittToMilnorDegree_surjective F n)
     (fun φ n x ↦ Subtype.ext (toMilnor_map φ (x : degree _ n).1))
     (fun {F} _ {m n} h a x ↦ Subtype.ext ?_)

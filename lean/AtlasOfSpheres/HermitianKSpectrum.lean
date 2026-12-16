@@ -259,7 +259,8 @@ theorem kqStructureApp_apply (j : ℤ) (U : (SmFtSite S)ᵒᵖ) {n : SimplexCate
     (a : ((gm S).obj U).right.obj n) :
     (kqStructureApp S j U).right.app n (PointedSSet.smashMk (PointedSSet.smashMk
       (PtSSet.circleQuotient.{u}.right.app n s) x) a) =
-      bottPt j (R := (smFtFunctions S).obj U) (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x := by
+      bottPt j (R := (smFtFunctions S).obj U)
+        (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x := by
   unfold kqStructureApp
   exact PtSSet.circleSmashLift_apply _ (kqStructure_map S j U) _ _ _ n s x a
 
@@ -270,7 +271,8 @@ def kqStructure (j : ℤ) : (circle S ⊗ kqSpace S j) ⊗ gm S ⟶ kqSpace S (j
   naturality U V f := by
     refine PtSSet.circleSmash_ext fun n s x a ↦ ?_
     let φ := (smFtFunctions S).map f
-    have h₁ : bottPt j (pathElt (gmUnitOf (((gm S).map f).right.app n a) : (smFtFunctions S).obj V) s)
+    have h₁ :
+        bottPt j (pathElt (gmUnitOf (((gm S).map f).right.app n a) : (smFtFunctions S).obj V) s)
         ((kqPtMap j ((algSimplex.map φ).app n) (𝟙 n)).toFun x) =
         (kqPtMap (j + 1) ((algSimplex.map φ).app n) (𝟙 n)).toFun
           (bottPt j (pathElt (gmUnitOf a : (smFtFunctions S).obj U) s) x) := by

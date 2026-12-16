@@ -419,7 +419,8 @@ theorem closedSpecialization_eq_zero [IsLocalRing A] (hB : T.B5At A F)
   -- hence so is `∂_{y₁} x = -⟨-1⟩ [π̄₀] s_{y₁} α`
   have hr₁ := T.residue_mem_unramified_of_B5At hB hne hπ₀ hπ₁ h2 hxaway hr₀
   rw [hx, T.residue_bracket_bracket_unit y₁ hπ₁ hn₀ (y₀.unit F π₀ hπ₀) rfl
-      ((HeightOnePoint.closed (A ⧸ y₁.asIdeal)).unit (y₁.ResidueField F) _ hgen₁) rfl α h₁ h2] at hr₁
+      ((HeightOnePoint.closed (A ⧸ y₁.asIdeal)).unit (y₁.ResidueField F) _ hgen₁) rfl α h₁ h2]
+        at hr₁
   exact (T.bracket_mem_unramified_iff (y₁.closedValuation F) _ hord₀ hm₁).1
     ((T.neg_act_neg_one_mem_unramified_iff (y₁.closedValuation F) hord₀).1 hr₁)
 

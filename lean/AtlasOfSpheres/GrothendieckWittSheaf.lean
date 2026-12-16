@@ -221,8 +221,8 @@ theorem gwSheafNonpos_of_neg (S : Scheme.{u}) (j : ℤ) {n : ℤ} (hn : n < 0) :
     gwSheafNonpos S j n = wShiftedSheaf S (j - n) := by
   simp [gwSheafNonpos, hn]
 
-/-- **The test of the definition, as a statement** (neither proved nor assumed): over a perfect field
-`k` of characteristic not `2`, the sheaf `𝐆𝐖^0_0` of the Grothendieck–Witt groups of symmetric
+/-- **The test of the definition, as a statement** (neither proved nor assumed): over a perfect
+field `k` of characteristic not `2`, the sheaf `𝐆𝐖^0_0` of the Grothendieck–Witt groups of symmetric
 bounded complexes of vector bundles is the sheaf `GWSm k` (`K^{MW}_0`, Morel). -/
 def GW00EqGWSm : Prop :=
   ∀ (k : Type u) [Field k] [PerfectField k], ringChar k ≠ 2 →

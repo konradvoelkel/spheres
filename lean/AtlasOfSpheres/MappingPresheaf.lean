@@ -202,7 +202,8 @@ def squareDescent (D : SmFtSite.DistSquare S) : SPsh.SquareDescent (R.mapPreshea
       (fun n a b c h₀ h₁ ↦ (R.model D).exists_lift a b c
         (fun p x w ↦ DFunLike.congr_fun (h₀ p) (x, w))
         fun p x w ↦ DFunLike.congr_fun (h₁ p) (x, w)) a b c hc₀ hc₁
-    exact ⟨l, hl₁, hl₂, (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ singPath Y) hl₃).trans hc)⟩
+    exact ⟨l, hl₁, hl₂,
+      (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ singPath Y) hl₃).trans hc)⟩
   hom_ext {T l l'} hU hV hP := by
     let Y := TopCat.of (EqMaps (prodAct γ (R.actOn D.W)) κ)
     let r : TopCat.of (EqMaps (prodAct γ (R.actQ D)) κ) ⟶ pathSpace Y :=
@@ -319,7 +320,8 @@ def gmShiftIso : (SPsh.gmShift S).obj (R.mapPresheaf γ κ) ≅
     have h₂ := congrArg (fun y ↦ F' y) key
     have e₁ : (TopCat.ofHom (R.res γ κ ((SmFtSite.gmProd S).map f.unop)) ≫
         (R.gmShiftObjIso γ κ V.unop).hom) F x = F' (idProd G
-          (R.T.map ((SmFtSite.gmProd S).map f.unop)).hom ((R.gmHomeo (G := G) V.unop).symm x)) := rfl
+          (R.T.map ((SmFtSite.gmProd S).map f.unop)).hom
+            ((R.gmHomeo (G := G) V.unop).symm x)) := rfl
     have e₂ : ((R.gmShiftObjIso γ κ U.unop).hom ≫
         TopCat.ofHom (R.res (prodAct γ R.actGm) κ f.unop)) F x =
         F' ((R.gmHomeo (G := G) U.unop).symm (x.1, R.T.map f.unop x.2)) := rfl

@@ -12,14 +12,14 @@ category, `|X|` the realization of the diagonal of its levelwise nerve and `c` a
 
 * `constDiag X : N(X₀) ⟶ diagNerve X`, the inclusion of the constant simplices; `realizationEdge f`
   is the path of an arrow `f` of `X₀`.
-* `realizationPiMap α f`: the map of homotopy groups of a map `α` of simplicial categories followed by
-  the change of base point along `f : α c ⟶ c'`; `realizationPiMap_id`, `realizationPiMap_comp`.
+* `realizationPiMap α f`: the map of homotopy groups of a map `α` of simplicial categories followed
+  by the change of base point along `f : α c ⟶ c'`; `realizationPiMap_id`, `realizationPiMap_comp`.
 * `SimplicialCell α β`: natural transformations `α_n ⟶ β_n` compatible with the simplicial
-  structure. It induces a homotopy of the realizations (`SimplicialCell.homotopy`), levelwise the one
-  of TauCeti's `NatTrans.nerveHomotopy`, and `realizationPiMap_cell` says that `α` and `β` then induce the
-  same map.
-* `small_homotopyGroup_toTop`: if a self-map `ρ` of a simplicial set has a realization homotopic to the
-  identity and levelwise small image, then the homotopy groups of the realization are small.
+  structure. It induces a homotopy of the realizations (`SimplicialCell.homotopy`), levelwise the
+  one of TauCeti's `NatTrans.nerveHomotopy`, and `realizationPiMap_cell` says that `α` and `β` then
+  induce the same map.
+* `small_homotopyGroup_toTop`: if a self-map `ρ` of a simplicial set has a realization homotopic to
+  the identity and levelwise small image, then the homotopy groups of the realization are small.
 -/
 
 open CategoryTheory MonoidalCategory Limits Opposite Simplicial

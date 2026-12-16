@@ -8,13 +8,13 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
 The functoriality of `GWGroup 𝓔 x n = π_n` of the Grothendieck–Witt space (the homotopy fibre of
-`|(wR• 𝓔)_h| → |wS• 𝓔|`) at a zero space `x`. Every flag on `[0]` is a zero object, so `wS₀ 𝓔` has the
-image of `x` as a terminal object, and `HomotopyFibrePi.lean` applies.
+`|(wR• 𝓔)_h| → |wS• 𝓔|`) at a zero space `x`. Every flag on `[0]` is a zero object, so `wS₀ 𝓔` has
+the image of `x` as a terminal object, and `HomotopyFibrePi.lean` applies.
 
 * `FormFunctor.mapGWGroup`, with `mapGWGroup_id`, `mapGWGroup_comp`, `mapGWGroup_eq_of_iso`;
   `small_GWGroup`.
-* `GWShifted X j n`, the presheaf `gwShiftedPresheaf j n` of `GW^{[j]}_{n+2}` and its Nisnevich sheaf
-  `gwShiftedSheaf S j n`.
+* `GWShifted X j n`, the presheaf `gwShiftedPresheaf j n` of `GW^{[j]}_{n+2}` and its Nisnevich
+  sheaf `gwShiftedSheaf S j n`.
 * `gwSheaf S j n`: the sheaf `𝐆𝐖^j_n` for all integers `j`, `n`.
 -/
 
@@ -88,11 +88,13 @@ def cellOfIsoS (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityData.Hom.Iso Φ.G Ψ
   naturality _ := rfl
 
 /-- The cell on `wS•` of the identity. -/
-noncomputable def cellIdS : SimplicialCell (FormFunctor.id 𝓔).mapWaldhausenS (𝟙 (waldhausenS 𝓔)) where
+noncomputable def cellIdS :
+    SimplicialCell (FormFunctor.id 𝓔).mapWaldhausenS (𝟙 (waldhausenS 𝓔)) where
   app n :=
     { app := fun (A : flagCat 𝓔 (Fin (n.unop.len + 1))) ↦
         ⟨ObjectProperty.homMk (𝟙 A.obj.obj), fun _ ↦ 𝓔.w.id_mem _⟩
-      naturality := fun _ _ _ ↦ flagCat_hom_ext fun _ ↦ (Category.comp_id _).trans (Category.id_comp _).symm }
+      naturality := fun _ _ _ ↦ flagCat_hom_ext fun _ ↦
+        (Category.comp_id _).trans (Category.id_comp _).symm }
   naturality _ := rfl
 
 /-- The cell on `wS•` of a composite. -/
@@ -101,7 +103,8 @@ noncomputable def cellCompS (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔
   app n :=
     { app := fun (A : flagCat 𝓔 (Fin (n.unop.len + 1))) ↦
         ⟨ObjectProperty.homMk (𝟙 ((A.obj.obj ⋙ Φ.G.F) ⋙ Ψ.G.F)), fun _ ↦ 𝓔''.w.id_mem _⟩
-      naturality := fun _ _ _ ↦ flagCat_hom_ext fun _ ↦ (Category.comp_id _).trans (Category.id_comp _).symm }
+      naturality := fun _ _ _ ↦ flagCat_hom_ext fun _ ↦
+        (Category.comp_id _).trans (Category.id_comp _).symm }
   naturality _ := rfl
 
 /-! ## The map of `GW_n` -/
@@ -249,8 +252,8 @@ section sPerf
 
 open AlgebraicGeometry TauCeti TauCeti.AlgebraicGeometry
 
-/-- **`GW^{[j]}_{n+2}(X)`**: the homotopy group `π_{n+2}` of the Grothendieck–Witt space of `sPerf(X)` with
-the duality `[-, 𝒪_X[j]]` (Schlichting, arXiv:1209.0848v3, §4.4 and §9.1). -/
+/-- **`GW^{[j]}_{n+2}(X)`**: the homotopy group `π_{n+2}` of the Grothendieck–Witt space of
+`sPerf(X)` with the duality `[-, 𝒪_X[j]]` (Schlichting, arXiv:1209.0848v3, §4.4 and §9.1). -/
 def GWShifted (X : Scheme.{u}) (j : ℤ) (n : ℕ) : Type (u + 1) :=
   GWGroup (sPerf X j) (sPerfZero X j).1 (n + 2)
 
@@ -305,7 +308,8 @@ noncomputable def gwShiftedSheaf (S : Scheme.{u}) (j : ℤ) (n : ℕ) : AbSheafO
   (presheafToSheaf (smNisnevichTopology S) AddCommGrpCat.{u}).obj
     ((SmSite.toScheme S).op ⋙ shrinkPresheaf (gwShiftedPresheaf j n))
 
-/-- **The sheaf `𝐆𝐖^j_n`**, for all integers `j`, `n`: the Nisnevich sheaf on the smooth `S`-schemes of
+/-- **The sheaf `𝐆𝐖^j_n`**, for all integers `j`, `n`: the Nisnevich sheaf on
+the smooth `S`-schemes of
 
 * `π_n` of the Grothendieck–Witt space of `sPerf` with the duality `[-, 𝒪[j]]`, for `n ≥ 2`
   (Schlichting, arXiv:1209.0848v3, §4.4 and §9.1);

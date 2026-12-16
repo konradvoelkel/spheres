@@ -357,7 +357,8 @@ theorem value_eq_specializeAtPoint {x : X.left} (hx : IsDVRPoint X.left x)
         a ∈ RingHom.ker (X.left.residue x).hom
       rw [generizationValuation_lt_one_iff, hker, ← hπ.maximalIdeal_eq]
       exact Iff.rfl
-  refine S.specializeTo_congr _ _ (y.reduction _ _ _) _ hval _ (SpecializationTheory.pointReduction hx h hne)
+  refine S.specializeTo_congr _ _ (y.reduction _ _ _) _ hval _
+    (SpecializationTheory.pointReduction hx h hne)
     (fun a b hab ↦ ?_) _ _
   obtain ⟨c, rfl⟩ := (stalkToValuationSubring_bijective hx h hne).2 b
   rw [SpecializationTheory.pointReduction_stalk]

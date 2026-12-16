@@ -9,15 +9,16 @@ import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti, no `sorry`, no axioms beyond the standard three.
 
-* `𝐓'_{2n+2}` (Asok–Fasel, Duke 2014, arXiv:1204.0770, §3) is the cokernel of the map `φ_{2n+2}` from
-  `π_{2n+1}(Sp_{2n+2}) = 𝐊^{Sp}_{2n+2}` to `π_{2n+1}(Sp_{2n+2}/Sp_{2n}) = 𝐊^{MW}_{2n+2}`.
-* `𝐅_{2n+1}` (Asok–Fasel, JAMS 2015, arXiv:1209.5631v4, §4.3) is the cokernel of the map `χ_{2n+1}` from
-  `𝐆𝐖^3_{2n+1} = π_{2n}(SL_{2n+1}/Sp_{2n})` to `𝐊^{MW}_{2n+1} = π_{2n}(SL_{2n+1}/SL_{2n})`.
+* `𝐓'_{2n+2}` (Asok–Fasel, Duke 2014, arXiv:1204.0770, §3) is the cokernel of the map `φ_{2n+2}`
+  from `π_{2n+1}(Sp_{2n+2}) = 𝐊^{Sp}_{2n+2}` to `π_{2n+1}(Sp_{2n+2}/Sp_{2n}) = 𝐊^{MW}_{2n+2}`.
+* `𝐅_{2n+1}` (Asok–Fasel, JAMS 2015, arXiv:1209.5631v4, §4.3) is the cokernel of the map `χ_{2n+1}`
+  from `𝐆𝐖^3_{2n+1} = π_{2n}(SL_{2n+1}/Sp_{2n})` to `𝐊^{MW}_{2n+1} = π_{2n}(SL_{2n+1}/SL_{2n})`.
 
 Here both are defined as the cokernels of these maps of motivic homotopy sheaves, over any base. The
-identifications of source and target with sheaves of K-theory, which the papers prove over (infinite)
-perfect fields of characteristic not `2`, are not used and not formalized. A homogeneous space `G/H`
-is the presheaf `U ↦ G(𝒪(U))/H(𝒪(U))`; its Nisnevich sheafification is the sheaf quotient.
+identifications of source and target with sheaves of K-theory, which the papers prove over
+(infinite) perfect fields of characteristic not `2`, are not used and not formalized. A homogeneous
+space `G/H` is the presheaf `U ↦ G(𝒪(U))/H(𝒪(U))`; its Nisnevich sheafification is the sheaf
+quotient.
 
 * `cosetSpace S H`, `grpSpace S G`: these pointed motivic spaces.
 * `slStab`, `spStab`: the inclusions `SL_{m} ⊂ SL_{m+1}`, `Sp_{2n} ⊂ Sp_{2n+2}`.
@@ -218,7 +219,8 @@ def asokFaselTprime (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   cokernel (motivicPiAbMap ((ringSpace S).map (grpToCoset (spInSp (Fin n)))) (2 * n) 0)
 
 /-- **Asok–Fasel's sheaf `𝐅_{2n+1}`**, for `n ≥ 1`: the cokernel of
-`π_{2n}(SL_{2n+1}/Sp_{2n}) ⟶ π_{2n}(SL_{2n+1}/SL_{2n})` (arXiv:1209.5631v4, proof of Theorem 4.3.1). -/
+`π_{2n}(SL_{2n+1}/Sp_{2n}) ⟶ π_{2n}(SL_{2n+1}/SL_{2n})` (arXiv:1209.5631v4, proof of Theorem
+4.3.1). -/
 def asokFaselF (S : Scheme.{u}) (n : ℕ) : AbSheafOn S :=
   cokernel (motivicPiAbMap ((ringSpace S).map (cosetToCoset (spInSl_le (Fin n)))) (2 * n - 1) 0)
 

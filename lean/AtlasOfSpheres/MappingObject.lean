@@ -62,11 +62,13 @@ lemma homEquiv_symm_comp {K K' : SSet.{u}} (k : K ⟶ K') {A : C} (g : A ⊗ F.o
 
 include adj in
 /-- `Map(-, W)` turns pushouts into pullbacks. -/
-theorem isPullback_of_isPushout [BraidedCategory C] {A B₁ B₂ P : C} {f₁ : A ⟶ B₁} {f₂ : A ⟶ B₂} {i₁ : B₁ ⟶ P}
+theorem isPullback_of_isPushout [BraidedCategory C] {A B₁ B₂ P : C} {f₁ : A ⟶ B₁} {f₂ : A ⟶ B₂}
+    {i₁ : B₁ ⟶ P}
     {i₂ : B₂ ⟶ P} (sq : IsPushout f₁ f₂ i₁ i₂) :
     IsPullback ((mapObj G W).map i₁.op) ((mapObj G W).map i₂.op) ((mapObj G W).map f₁.op)
       ((mapObj G W).map f₂.op) := by
-  have hT (K : SSet.{u}) : IsPushout (f₁ ▷ F.obj K) (f₂ ▷ F.obj K) (i₁ ▷ F.obj K) (i₂ ▷ F.obj K) := by
+  have hT (K : SSet.{u}) :
+      IsPushout (f₁ ▷ F.obj K) (f₂ ▷ F.obj K) (i₁ ▷ F.obj K) (i₂ ▷ F.obj K) := by
     have h := (sq.map (tensorLeft (F.obj K)))
     exact h.of_iso (β_ _ _) (β_ _ _) (β_ _ _) (β_ _ _) (by simp) (by simp) (by simp) (by simp)
   refine ⟨⟨?_⟩, ⟨PullbackCone.IsLimit.mk _ (fun c ↦ (homEquiv adj _ P).symm

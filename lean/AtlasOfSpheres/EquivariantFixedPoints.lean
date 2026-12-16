@@ -40,8 +40,9 @@ suspension coordinates are conventions; others change the map by an automorphism
 stem, which bijectivity and split surjectivity, all the atlas states of it, do not see.
 
 The statement of the atlas for negative stems (`fixed_points_negative`) is proved with
-`EquivariantRange.lean`. Not formalized here: the splitting (`fixed_points_split`), and that it is the map on homotopy groups of the geometric fixed-point
-functor of spectra, which needs equivariant spectra.
+`EquivariantRange.lean`. Not formalized here: the splitting (`fixed_points_split`), and that it is
+the map on homotopy groups of the geometric fixed-point functor of spectra, which needs equivariant
+spectra.
 
 ## References
 
@@ -70,7 +71,8 @@ theorem lineMap_ne_zero_of_ne_neg {v w : E} (hv : ‖v‖ = 1) (hw : ‖w‖ = 1
   have h1 : (1 - u) • v = -(u • w) := eq_neg_of_add_eq_zero_left h0
   have h2 : 1 - u = u := by
     have := congrArg norm h1
-    rwa [norm_neg, norm_smul, norm_smul, hv, hw, mul_one, mul_one, Real.norm_of_nonneg (by linarith),
+    rwa [norm_neg, norm_smul, norm_smul, hv, hw, mul_one, mul_one,
+      Real.norm_of_nonneg (by linarith),
       Real.norm_of_nonneg hu0] at this
   have hu : u = 1 / 2 := by linarith
   subst hu
@@ -136,7 +138,9 @@ theorem sphere_ne_neg_of_sign {k : ℕ} {v w : Sphere k}
   · have h' := TauCeti.eq_sphereNorthPole_iff.1 (hp.2 (TauCeti.eq_sphereNorthPole_iff.2 h))
     rw [hv, h] at h'
     norm_num at h'
-  · have h' := TauCeti.eq_sphereNorthPole_iff.1 (hp.1 (TauCeti.eq_sphereNorthPole_iff.2 (by rw [hv, h, neg_neg])))
+  · have h' :=
+      TauCeti.eq_sphereNorthPole_iff.1
+        (hp.1 (TauCeti.eq_sphereNorthPole_iff.2 (by rw [hv, h, neg_neg])))
     rw [h] at h'
     norm_num at h'
 
@@ -151,14 +155,16 @@ theorem diskHomeomorphCube_symm_coord {n : ℕ} (y : I^(Fin n)) :
   set z := (TauCeti.diskHomeomorphCube.{0} n).symm y with hz
   set x : EuclideanSpace ℝ (Fin n) := (z.down : EuclideanSpace ℝ (Fin n)) with hx
   set L := EuclideanSpace.equiv (Fin n) ℝ with hL
-  set c : ℝ := gauge (L '' closedBall 0 1) (L x) / gauge (closedBall (0 : Fin n → ℝ) 1) (L x) with hc
+  set c : ℝ :=
+    gauge (L '' closedBall 0 1) (L x) / gauge (closedBall (0 : Fin n → ℝ) 1) (L x) with hc
   have hc0 : 0 ≤ c := div_nonneg (gauge_nonneg _) (gauge_nonneg _)
   have hy : TauCeti.cubeHomeomorphClosedBall (Fin n) y = TauCeti.diskHomeomorphClosedBall n z := by
     have h := TauCeti.diskHomeomorphCube_apply z
     rw [hz, Homeomorph.apply_symm_apply] at h
     rw [h, Homeomorph.apply_symm_apply]
   have key : ∀ i, 2 * (y i : ℝ) - 1 = c * x i := fun i ↦ by
-    rw [← TauCeti.coe_cubeHomeomorphClosedBall_apply, hy, TauCeti.coe_diskHomeomorphClosedBall_apply,
+    rw [← TauCeti.coe_cubeHomeomorphClosedBall_apply, hy,
+      TauCeti.coe_diskHomeomorphClosedBall_apply,
       ContinuousLinearEquiv.unitBallHomeomorph_apply, gaugeRescale]
     rfl
   rcases hc0.eq_or_lt with h0 | hpos
@@ -274,7 +280,8 @@ theorem cubeToSphere_castSucc_mul_nonneg {n n' : ℕ} (y : I^(Fin n)) (y' : I^(F
     (sq_nonneg (2 * (y' i' : ℝ) - 1))]
 
 /-- The coordinates of the fixed-point homeomorphism. -/
-theorem fixedPointsHomeomorph_apply {m n : ℕ} (x : fixedPoints C₂ (RepSphere m n)) (k : Fin (m + 1)) :
+theorem fixedPointsHomeomorph_apply {m n : ℕ} (x : fixedPoints C₂ (RepSphere m n))
+    (k : Fin (m + 1)) :
     (RepSphere.fixedPointsHomeomorph m n x : EuclideanSpace ℝ (Fin (m + 1))) k =
       (RepSphere.toSphere x.1 : RepSpace m n) (Sum.inr k) := rfl
 
@@ -314,7 +321,8 @@ theorem fixedPoints_smash_ne_neg {m n : ℕ} (x : fixedPoints C₂ (RepSphere m 
         RepSphere.toSphere_circleCube s 0]
       have h1 := cubeToSphere_castSucc_mul_nonneg s (Fin.snoc y (s 0) : I^(Fin (m + 1))) 0
         (Fin.last m) (by simp)
-      have h2 : 0 ≤ 2 * RepSphere.dep x.1 / (2 * RepSphere.dep x.1 + 2 * RepSphere.dep (circleCube s) -
+      have h2 :
+          0 ≤ 2 * RepSphere.dep x.1 / (2 * RepSphere.dep x.1 + 2 * RepSphere.dep (circleCube s) -
           RepSphere.dep x.1 * RepSphere.dep (circleCube s)) := div_nonneg (by linarith) hD
       have h3 := mul_nonneg h2 h1
       convert h3 using 1
@@ -447,7 +455,8 @@ theorem castHom₂_sphereSuspensionHom {n n' i i' : ℕ} [NeZero n] [NeZero n'] 
 theorem negStableStem_ι_sphereSuspensionHom (d l : ℕ)
     (a : SpherePi (d + 3 + l) (l + 2)) :
     haveI : NeZero (d + 3 + l) := ⟨by omega⟩
-    (negStableStem.ι d (l + 1)).hom (Additive.ofMul (TauCeti.sphereSuspensionHom (d + 3 + l) (l + 1) a)) =
+    (negStableStem.ι d (l + 1)).hom
+      (Additive.ofMul (TauCeti.sphereSuspensionHom (d + 3 + l) (l + 1) a)) =
       (negStableStem.ι d l).hom (Additive.ofMul a) := by
   have h := Limits.colimit.w (negStableStemSequence d) (homOfLE (l.le_add_right 1))
   rw [negStableStemSequence, Functor.ofSequence_map_homOfLE_succ] at h
@@ -544,7 +553,8 @@ theorem smash_southPole_southPole (b : ℕ) :
     obtain rfl : k = (0 : Fin 1) := Subsingleton.elim (α := Fin 1) _ _
     simp [southPole]
 
-theorem toSphere_congr {m' n' : ℕ} (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n) (k : Fin (m' + 1)) :
+theorem toSphere_congr {m' n' : ℕ} (h₁ : m = m') (h₂ : n = n') (x : RepSphere m n)
+    (k : Fin (m' + 1)) :
     (toSphere (congr h₁ h₂ x) : RepSpace m' n') (Sum.inr k) =
       (toSphere x : RepSpace m n) (Sum.inr (Fin.cast (by omega) k)) := by
   subst h₁ h₂
@@ -579,7 +589,8 @@ theorem c2FixedLoop_apply_coord (p q a b : ℕ)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) (t : I^(Fin (a - b)))
     (k : Fin (p - q + 1)) :
     (c2FixedLoop p q a b γ t : EuclideanSpace ℝ (Fin (p - q + 1))) k =
-      (RepSphere.toSphere ((γ t).1 (RepSphere.southPole 0 b)) : RepSpace (p - q) q) (Sum.inr k) := by
+      (RepSphere.toSphere ((γ t).1 (RepSphere.southPole 0 b)) : RepSpace (p - q) q)
+        (Sum.inr k) := by
   rw [c2FixedLoop_apply]
   rfl
 
@@ -599,8 +610,10 @@ theorem signSmash_apply (p q : ℕ) (z : RepSphere (p - q) q × RepSphere 0 1) :
 def c2SignSuspensionLoop (p q a b : ℕ)
     (γ : EquivLoop C₂ (RepSphere 0 b) (RepSphere (p - q) q) (RepSphere.pt 0 b)
       (RepSphere.pt (p - q) q) (Fin (a - b)) RepSphere.pt_mem_fixedPoints) :
-    EquivLoop C₂ (RepSphere 0 (b + 1)) (RepSphere (p + 1 - (q + 1)) (q + 1)) (RepSphere.pt 0 (b + 1))
-      (RepSphere.pt (p + 1 - (q + 1)) (q + 1)) (Fin (a + 1 - (b + 1))) RepSphere.pt_mem_fixedPoints :=
+    EquivLoop C₂ (RepSphere 0 (b + 1)) (RepSphere (p + 1 - (q + 1)) (q + 1))
+      (RepSphere.pt 0 (b + 1))
+      (RepSphere.pt (p + 1 - (q + 1)) (q + 1))
+        (Fin (a + 1 - (b + 1))) RepSphere.pt_mem_fixedPoints :=
   GenLoop.congr _ (finCongr (by omega : a - b = a + 1 - (b + 1)))
     (GenLoop.map (smashRight (isSmash_signSmash p q) (RepSphere.isSmash 0 b 0 1))
       (smashRight_const RepSphere.pt_mem_fixedPoints RepSphere.pt_mem_fixedPoints
@@ -644,7 +657,8 @@ theorem exists_sphereSuspension_rep {n m : ℕ} [NeZero n]
     (δ : GenLoop (Fin (m + 1)) (Sphere n) (Sphere.pt n)) :
     ∃ Q : GenLoop (Fin (m + 2)) (Sphere (n + 1)) (Sphere.pt (n + 1)),
       (∀ t, Q t = TauCeti.sphereSuspensionMap n (δ (Fin.init t), t (Fin.last (m + 1)))) ∧
-        TauCeti.sphereSuspensionHom n m (⟦δ⟧ : SpherePi n (m + 1)) = (⟦Q⟧ : SpherePi (n + 1) (m + 2)) := by
+        TauCeti.sphereSuspensionHom n m (⟦δ⟧ : SpherePi n (m + 1)) =
+          (⟦Q⟧ : SpherePi (n + 1) (m + 2)) := by
   have hc : Continuous fun t : I^(Fin (m + 2)) ↦
       TauCeti.sphereSuspensionMap n (δ (Fin.init t), t (Fin.last (m + 1))) :=
     (map_continuous _).comp (((map_continuous δ).comp (continuous_pi fun i ↦
@@ -684,7 +698,8 @@ theorem c2SuspensionLoop_apply (p q a b : ℕ) (hq : q ≤ p) (hb : b ≤ a)
     (c2SuspensionLoop p q a b hq hb γ t).1 y =
       trivSmash p q hq
         ((γ fun i ↦ t (finCongr (by omega : a - b + 1 = a + 1 - b) (Fin.castAdd 1 i))).1 y,
-          circleCube fun j ↦ t (finCongr (by omega : a - b + 1 = a + 1 - b) (Fin.natAdd (a - b) j))) :=
+          circleCube fun j ↦
+            t (finCongr (by omega : a - b + 1 = a + 1 - b) (Fin.natAdd (a - b) j))) :=
   congrArg (fun f : BasedEquivariantMaps C₂ (RepSphere 0 b) (RepSphere.pt 0 b)
     (RepSphere (p + 1 - q) q) (RepSphere.pt (p + 1 - q) q) ↦ f.1 y) (GenLoop.congr_apply _ _ t)
 
@@ -763,7 +778,8 @@ theorem stabClassical_c2FixedPoints_castHom {p q a b p' q' a' b' : ℕ} [NeZero 
   rfl
 
 /-- **The stabilized fixed points do not see the `ρ`-suspension**: for `p - q ≥ 2` and `a - b ≥ 2`,
-`f` and `f ∧ id_{S^ρ}` have fixed points with the same image in the stable stem `π^s_{(a-b)-(p-q)}`. -/
+`f` and `f ∧ id_{S^ρ}` have fixed points with the same image in the stable stem
+`π^s_{(a-b)-(p-q)}`. -/
 theorem stabClassical_c2FixedPoints_c2RhoSuspension (p q a b : ℕ) (hq : q + 2 ≤ p) (hb : b + 2 ≤ a)
     [NeZero (a - b)] [NeZero (a + 2 - (b + 1))] (k : ℤ) (hk : k = ((a : ℤ) - b) - ((p : ℤ) - q))
     (x : C2Pi p q a b) :
@@ -871,7 +887,8 @@ theorem c2StableFixedPoints_ι (s w : ℤ) (n : ℕ)
       (c2StableStart s w).2.2.2 (c2StableStart_le s w) (c2StableStart_two_le s w)).obj n) :
     c2StableFixedPoints s w ((C2StablePi.ι s w n).hom x) =
       (c2StableFixedLeg (c2StableStart s w).1 (c2StableStart s w).2.1 (c2StableStart s w).2.2.1
-        (c2StableStart s w).2.2.2 (c2StableStart_le s w) (c2StableStart_two_le s w) (s - w) n).hom x := by
+        (c2StableStart s w).2.2.2 (c2StableStart_le s w) (c2StableStart_two_le s w) (s - w)
+          n).hom x := by
   rw [← c2StableFixedShiftedLeg_eq _ _ _ _ (c2StableStart_le s w) (c2StableStart_two_le s w) _
     (c2StableStart_stem_sub s w) n hn]
   exact ConcreteCategory.congr_hom (Limits.colimit.ι_desc _ n) x

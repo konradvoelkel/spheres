@@ -21,7 +21,8 @@ spheres,
   `p₁ (a, (b, v)) = (a, v)`, `p₂ (a, (b, v)) = (b, v)`. It lands in the double kernel because `x`
   is trivial along the unit section, and is a homomorphism because `P` is commutative.
 * `isCommPresheaf_motivicPiPresheaf`: the presheaves behind `π_{n+1+w, w}(X)` are commutative for
-  `n ≥ 1`, by the commutativity of `π_{n+1}` of a Kan complex (`ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`).
+  `n ≥ 1`, by the commutativity of `π_{n+1}` of a Kan complex
+  (`ForTauCeti/AlgebraicTopology/KanComplex/Commutative.lean`).
 * `MotSpaceFtOn.motivicEta`: `η : π_{a,b}(X) ⟶ π_{a+1,b+1}(X)` for `b ≥ 1` and `a ≥ b + 2`, on the
   presheaves: `etaMap` in the outermost `𝔾ₘ`-coordinate (`etaIter`, `etaIter_eq`). It is natural in
   `X` (`motivicPiPresheafMap_motivicEta`) and **commutes with the suspension map**
@@ -379,7 +380,8 @@ theorem motivicSuspension_motivicEta {E E' : MotSpaceFtOn S} (σ : (circle S ⊗
     motivicSuspension σ n (w + 1) ≫ motivicEta E' (Nat.le_succ_of_le hn) (w + 1) =
       motivicEta E hn w ≫ motivicSuspension σ n (w + 2) :=
   etaIter_natural w (isCommPresheaf_piGrp E.fibrantReplacement hn)
-    (isCommPresheaf_piGrp E'.fibrantReplacement (Nat.le_succ_of_le hn)).gmLoops (suspensionPiMap σ n)
+    (isCommPresheaf_piGrp E'.fibrantReplacement (Nat.le_succ_of_le hn)).gmLoops
+      (suspensionPiMap σ n)
 
 /-- `η` is natural in the pointed space. -/
 theorem motivicPiPresheafMap_motivicEta {X Y : MotSpaceFtOn S} (f : X ⟶ Y) {n : ℕ} (hn : 1 ≤ n)

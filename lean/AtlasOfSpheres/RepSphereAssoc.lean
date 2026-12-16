@@ -104,7 +104,7 @@ end Sphere
 
 section Frac
 
-variable {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hA' : A ≤ 2) 
+variable {A B C : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hA' : A ≤ 2)
   (hC' : C ≤ 2)
 
 include hA hB hA' in

@@ -135,7 +135,8 @@ theorem motivicSuspension_eq_circle_comp_gm {E E'' E' : MotSpaceFtOn S} (φ : ci
 /-! ### The suspensions of the spheres -/
 
 variable (S) in
-/-- `S¹ ∧ S^{d+q,q} ⟶ S^{d+1+q,q}`: the associativity `S¹ ∧ (S^d ∧ 𝔾ₘ^{∧q}) ≅ (S¹ ∧ S^d) ∧ 𝔾ₘ^{∧q}`. -/
+/-- `S¹ ∧ S^{d+q,q} ⟶ S^{d+1+q,q}`: the associativity `S¹ ∧ (S^d ∧ 𝔾ₘ^{∧q}) ≅ (S¹ ∧ S^d) ∧
+𝔾ₘ^{∧q}`. -/
 def sphereCircleMap (d q : ℕ) : circle S ⊗ motSphereFt S d q ⟶ motSphereFt S (d + 1) q where
   app V := (α_ PtSSet.circle (PtSSet.sphere d)
     ((gmSmashPow S q).obj ((SmFtSite.toSm S).op.obj V))).inv

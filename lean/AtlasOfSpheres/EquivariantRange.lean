@@ -12,15 +12,16 @@ The fixed-point map `π^{C₂}_{a,b}(S^{p,q}) → π_{a-b}(S^{p-q})` is bijectiv
 `a ≤ p`, and bijective for `b = 0` (`c2FixedPoints_bijective`, `c2FixedPoints_surjective`), because
 `π_j(S^p) = 0` for `j < p` (TauCeti) and `cubeLifting_evalSouth`.
 
-In the stable stems, `π^{C₂}_{s,w} → π^s_{s-w}` is bijective for `s < 0` (`c2StableFixedPoints_bijective`):
-for `s < 0` the fixed-point map is bijective on every term of the stabilizing sequence, and the
-fixed points of a `ρ`-suspension are a suspension (`cast_c2FixedPoints_c2StableStep`). A class that
-dies in the stable stem dies after finitely many suspensions (`exists_suspendsToOne`), and every stable
-class comes from all large enough spheres (`exists_stabClassical_eq`).
+In the stable stems, `π^{C₂}_{s,w} → π^s_{s-w}` is bijective for `s < 0`
+(`c2StableFixedPoints_bijective`): for `s < 0` the fixed-point map is bijective on every term of the
+stabilizing sequence, and the fixed points of a `ρ`-suspension are a suspension
+(`cast_c2FixedPoints_c2StableStep`). A class that dies in the stable stem dies after finitely many
+suspensions (`exists_suspendsToOne`), and every stable class comes from all large enough spheres
+(`exists_stabClassical_eq`).
 
-These prove the atlas statements `c2_fixed_points_trivial_source`, `c2_fixed_points_below_underlying`,
-`c2_fixed_points_underlying_edge`, `c2_unstable_vanishing`, `c2_unstable_sign_target_vanishing`,
-`fixed_points_negative` and `c2_stable_negative_vanishing`.
+These prove the atlas statements `c2_fixed_points_trivial_source`,
+`c2_fixed_points_below_underlying`, `c2_fixed_points_underlying_edge`, `c2_unstable_vanishing`,
+`c2_unstable_sign_target_vanishing`, `fixed_points_negative` and `c2_stable_negative_vanishing`.
 
 ## References
 
@@ -69,7 +70,8 @@ instance : Finite (Sphere 0) := by
     rw [mem_sphere_zero_iff_norm.1 x.2] at h
     have h' : (x : EuclideanSpace ℝ (Fin 1)) 0 ^ 2 = 1 := by simpa using h.symm
     rcases mul_eq_zero.1 (by linear_combination h' :
-      ((x : EuclideanSpace ℝ (Fin 1)) 0 - 1) * ((x : EuclideanSpace ℝ (Fin 1)) 0 + 1) = 0) with h | h
+      ((x : EuclideanSpace ℝ (Fin 1)) 0 - 1) * ((x : EuclideanSpace ℝ (Fin 1)) 0 + 1) = 0)
+        with h | h
     · exact .inl (by linarith)
     · exact .inr (by linarith)
   refine Subtype.ext (PiLp.ext fun i ↦ ?_)
@@ -84,7 +86,8 @@ theorem subsingleton_spherePi_zero {i : ℕ} (h : 1 ≤ i) : Subsingleton (Spher
 
 theorem SpherePi.cast_cast {n n' n'' i i' i'' : ℕ} (hn : n = n') (hi : i = i') (hn' : n' = n'')
     (hi' : i' = i'') (y : SpherePi n i) :
-    SpherePi.cast hn' hi' (SpherePi.cast hn hi y) = SpherePi.cast (hn.trans hn') (hi.trans hi') y := by
+    SpherePi.cast hn' hi' (SpherePi.cast hn hi y) =
+      SpherePi.cast (hn.trans hn') (hi.trans hi') y := by
   subst hn hi hn' hi'
   rfl
 
@@ -110,7 +113,8 @@ theorem suspendsToOne_of_map_eq_zero (k r : ℕ) : ∀ (j j' : ℕ) (_ : j' = j 
     subst hj'
     have e : f = 𝟙 j := Subsingleton.elim _ _
     subst e
-    exact (ConcreteCategory.congr_hom (CategoryTheory.Functor.map_id (TauCeti.stableStemSequence k) j)
+    exact (ConcreteCategory.congr_hom
+      (CategoryTheory.Functor.map_id (TauCeti.stableStemSequence k) j)
       (Additive.ofMul a)).symm.trans h
   | succ r ih =>
     intro j j' hj f a h
@@ -161,15 +165,18 @@ theorem exists_stabClassical_eq {k : ℤ} (z : StableStem k) : ∃ N, ∀ (n i :
     k = (i : ℤ) - n → ∃ y : SpherePi n i, stabClassical n i k (Additive.ofMul y) = z := by
   rcases lt_or_ge k 0 with hk | hk
   · have := stableStem_subsingleton_of_neg hk
-    exact ⟨0, fun n i _ _ _ ↦ ⟨(Additive.toMul (0 : Additive (SpherePi n i))), Subsingleton.elim _ _⟩⟩
+    exact ⟨0, fun n i _ _ _ ↦
+      ⟨(Additive.toMul (0 : Additive (SpherePi n i))), Subsingleton.elim _ _⟩⟩
   · obtain ⟨c, rfl⟩ := Int.eq_ofNat_of_zero_le hk
     obtain ⟨j, a, ha⟩ := Limits.Concrete.colimit_exists_rep (TauCeti.stableStemSequence c) z
     refine ⟨j + 2, fun n i _ hn hi ↦ ?_⟩
     obtain ⟨j', rfl⟩ : ∃ j', n = j' + 2 := ⟨n - 2, by omega⟩
     obtain rfl : i = c + j' + 2 := by omega
-    refine ⟨Additive.toMul (((TauCeti.stableStemSequence c).map (homOfLE (by omega : j ≤ j'))).hom a), ?_⟩
+    refine ⟨Additive.toMul
+      (((TauCeti.stableStemSequence c).map (homOfLE (by omega : j ≤ j'))).hom a), ?_⟩
     rw [stabClassical_of_le j' c _ _ rfl rfl]
-    exact (ConcreteCategory.congr_hom (Limits.colimit.w (TauCeti.stableStemSequence c) _) a).trans ha
+    exact (ConcreteCategory.congr_hom (Limits.colimit.w (TauCeti.stableStemSequence c) _)
+      a).trans ha
 
 /-- The fixed points of the `ρ`-suspension are the suspension of the fixed points. -/
 theorem cast_c2FixedPoints_c2RhoSuspension (p q a b m : ℕ) (hq : q ≤ p) (hb : b ≤ a)
@@ -196,7 +203,8 @@ section Colimit
 
 variable {P Q A B : ℕ} (hQ : Q ≤ P) (h2 : B + 2 ≤ A)
 
-/-- The fixed points of the next term of the stabilizing sequence, as a class of `π_{m+2}(S^{N+1})`. -/
+/-- The fixed points of the next term of the stabilizing sequence, as a class of
+`π_{m+2}(S^{N+1})`. -/
 theorem cast_c2FixedPoints_c2StableStep (n N m : ℕ) [NeZero N] (hN : P + 2 * n - (Q + n) = N)
     (hm : A + 2 * n - (B + n) = m + 1) (x : C2Pi (P + 2 * n) (Q + n) (A + 2 * n) (B + n)) :
     SpherePi.cast (by omega : P + 2 * (n + 1) - (Q + (n + 1)) = N + 1)
@@ -269,7 +277,8 @@ theorem c2StableFixedPoints_bijective {s w : ℤ} (hs : s < 0) :
       ⟨n₀ + ((c2StableStart s w).2.1 + 2), _, by omega,
         ConcreteCategory.congr_hom (Limits.colimit.w _ (homOfLE (Nat.le_add_right _ _))) x₀⟩
     have : NeZero ((c2StableStart s w).1 + 2 * n - ((c2StableStart s w).2.1 + n)) := ⟨by omega⟩
-    have : NeZero ((c2StableStart s w).2.2.1 + 2 * n - ((c2StableStart s w).2.2.2 + n)) := ⟨by omega⟩
+    have : NeZero ((c2StableStart s w).2.2.1 + 2 * n - ((c2StableStart s w).2.2.2 + n)) :=
+      ⟨by omega⟩
     have h0 := (c2StableFixedPoints_ι s w n hn x).symm.trans
       ((congrArg (c2StableFixedPoints s w) hx').trans hx)
     obtain ⟨r, hr⟩ := exists_suspendsToOne_cast
@@ -280,7 +289,8 @@ theorem c2StableFixedPoints_bijective {s w : ℤ} (hs : s < 0) :
   · intro z
     obtain ⟨N, hN⟩ := exists_stabClassical_eq z
     let n := N + (c2StableStart s w).2.1 + 2
-    have : NeZero ((c2StableStart s w).2.2.1 + 2 * n - ((c2StableStart s w).2.2.2 + n)) := ⟨by omega⟩
+    have : NeZero ((c2StableStart s w).2.2.1 + 2 * n - ((c2StableStart s w).2.2.2 + n)) :=
+      ⟨by omega⟩
     obtain ⟨y, hy⟩ := hN ((c2StableStart s w).1 + 2 * n - ((c2StableStart s w).2.1 + n))
       ((c2StableStart s w).2.2.1 + 2 * n - ((c2StableStart s w).2.2.2 + n)) (by omega) (by omega)
     obtain ⟨x, rfl⟩ := (hbij n).2 y

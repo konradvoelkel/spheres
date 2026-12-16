@@ -70,7 +70,7 @@ theorem π_map_injective_of_rlp {X B : SSet.{u}} [KanComplex X] [KanComplex B] (
   suffices h : Function.Injective (π.mapHom p hx) from
     fun a b hab ↦ h (by rwa [π.mapHom_apply, π.mapHom_apply])
   refine (injective_iff_map_eq_one _).2 fun a ha ↦ ?_
-  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hx) a).1 
+  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hx) a).1
     ((π.mapHom_apply p hx a).symm.trans (ha.trans π.one_eq_group_one.symm))
   rw [Subsingleton.elim y 1, π.map_one, π.one_eq_group_one]
 
@@ -113,8 +113,8 @@ lemma constPath_pre_δ (j : Fin 2) :
 variable {X}
 
 /-- **Homotopic maps agree on homotopy groups**: two maps `g, g' : T ⟶ X` to a Kan complex that are
-the two ends of a map `H : T ⟶ Fun(Δ[1], X)` which is a constant path at a vertex `t` induce the same
-map on `π_{n+1}(T, t)`. -/
+the two ends of a map `H : T ⟶ Fun(Δ[1], X)` which is a constant path at a vertex `t` induce the
+same map on `π_{n+1}(T, t)`. -/
 theorem π_map_eq_of_path {T : SSet.{u}} [KanComplex X] (g g' : T ⟶ X)
     (H : T ⟶ (ihom (Δ[1] : SSet.{u})).obj X)
     (h₀ : H ≫ (pre (stdSimplex.δ 0 : (Δ[0] : SSet.{u}) ⟶ Δ[1])).app X = g ≫ toPoints X)

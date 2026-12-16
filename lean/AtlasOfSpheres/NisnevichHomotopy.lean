@@ -14,18 +14,18 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 no `sorry`, no axioms beyond the standard three.
 
 `U ⊆ X` is open, `p : V ⟶ X` a locally injective continuous map, and `p` has a section `s` on a
-neighbourhood `O` of the closed complement of `U` through which all points of `V` over the complement
-go. These are the complex points of an elementary distinguished square. `DoubleCyl U p` is the double
-mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`, and `DoubleCyl.exists_homotopyEquiv` says that its projection to
-`X` is a homotopy equivalence, for `X` paracompact and normal and `V` Hausdorff. The realization of
-motivic spaces needs this
+neighbourhood `O` of the closed complement of `U` through which all points of `V` over the
+complement go. These are the complex points of an elementary distinguished square. `DoubleCyl U p`
+is the double mapping cylinder of `U ⟵ p⁻¹ U ⟶ V`, and `DoubleCyl.exists_homotopyEquiv` says that
+its projection to `X` is a homotopy equivalence, for `X` paracompact and normal and `V` Hausdorff.
+The realization of motivic spaces needs this
 (`research/archive/lean-milestone-4-work-packages.md`, package 4.4).
 
 The proof is explicit (ours). With a Urysohn function `l` (`1` near the complement of `U`, `0` off a
 closed subset of `O`) the inverse `r` sends `x` to the point `(s x, l x)` of the cylinder; so
-`π ∘ r = id`. The homotopy from `r ∘ π` to the identity runs over `X`. Over a point `v` off the sheet
-`s(O)` it goes down to `p v ∈ U` and up again along `v`; on the sheet it moves in the interval by
-`DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
+`π ∘ r = id`. The homotopy from `r ∘ π` to the identity runs over `X`. Over a point `v` off the
+sheet `s(O)` it goes down to `p v ∈ U` and up again along `v`; on the sheet it moves in the interval
+by `DoubleCyl.param`, which stays at `1` where `l = 1` at the end `V`.
 -/
 
 open Topology Set unitInterval
@@ -361,7 +361,7 @@ lemma continuous_homotopyFun [T2Space V] : Continuous D.homotopyFun := by
   refine isQuotientMap_quot_mk.continuous_lift_prod_left ?_
   refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_
   refine continuous_sum_dom.2 ⟨D.continuous_down.comp (by fun_prop), ?_⟩
-  refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_ 
+  refine (Homeomorph.sumProdDistrib.symm.isQuotientMap.continuous_iff).2 ?_
   exact continuous_sum_dom.2 ⟨D.continuous_mid, D.continuous_top⟩
 
 lemma mid_start (w : {v // p v ∈ U} × I) : D.mid (w, 0) = D.down (⟨p w.1, w.1.2⟩, 1) := by

@@ -7,11 +7,11 @@ import TauCeti.AlgebraicTopology.SimplicialSet.PrismRealization
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-`Sing C(I, Y) ≅ (Sing Y) ^ Δ[1]` (`SSet.isIso_singPath`), with the ends and the constant paths. It rests
-on `|X ⊗ Δ[1]| ≅ |X| × I`: TauCeti has the continuous map `SSet.toTopCylinder` from right to left;
-here it is shown to be inverse to the two coordinates (`SSet.toTopCylinder_coords`). The reason: a
-probability measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by its
-marginals (`SSet.map_eq_of_marginals`).
+`Sing C(I, Y) ≅ (Sing Y) ^ Δ[1]` (`SSet.isIso_singPath`), with the ends and the constant paths. It
+rests on `|X ⊗ Δ[1]| ≅ |X| × I`: TauCeti has the continuous map `SSet.toTopCylinder` from right to
+left; here it is shown to be inverse to the two coordinates (`SSet.toTopCylinder_coords`). The
+reason: a probability measure on `Fin (p + 1) × Fin 2` that is supported on a chain is determined by
+its marginals (`SSet.map_eq_of_marginals`).
 -/
 
 universe u

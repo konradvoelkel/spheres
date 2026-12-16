@@ -177,7 +177,8 @@ def relations₃ : Set (FreeAddCommGroup 𝓔.SymmetricSpace) :=
 
 /-- The relation (3') of Definition 1.39: `[E₀, φ₀] = 0`. -/
 def relations₃' : Set (FreeAddCommGroup 𝓔.SymmetricSpace) :=
-  {r | ∃ (M : 𝓔.SymmetricConflation) (A : 𝓔.SymmetricSpace), A.1 = M.middle ∧ r = FreeAddCommGroup.of A}
+  {r | ∃ (M : 𝓔.SymmetricConflation) (A : 𝓔.SymmetricSpace), A.1 = M.middle ∧
+    r = FreeAddCommGroup.of A}
 
 /-- **The Grothendieck–Witt group** `GW₀` (Schlichting, arXiv:1209.0848v3, Definition 1.39). -/
 abbrev GW0 : Type (max u v) :=

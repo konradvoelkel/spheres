@@ -157,7 +157,8 @@ theorem δHom_bijective (n : ℕ) [Subsingleton (π (n + 1) E e)] [Subsingleton 
   constructor
   · rw [injective_iff_map_eq_one]
     intro x hx
-    obtain ⟨y, rfl⟩ := (δ_eq_one_iff x).1 ((δHom_apply x).symm.trans (hx.trans π.one_eq_group_one.symm))
+    obtain ⟨y, rfl⟩ :=
+      (δ_eq_one_iff x).1 ((δHom_apply x).symm.trans (hx.trans π.one_eq_group_one.symm))
     rw [Subsingleton.elim y 1, π.map_one, π.one_eq_group_one]
   · intro z
     obtain ⟨x, hx⟩ := (map_fiber_ι_eq_one_iff z).1 (by
@@ -193,7 +194,8 @@ include sq in
 /-- In a pullback square, the map between the fibres is injective on homotopy groups (it is an
 isomorphism). -/
 lemma π_map_fiberMap_injective (n : ℕ) :
-    Function.Injective (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) :
+    Function.Injective
+      (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) :
       π n (fiber q x₀ : SSet.{u}) (fiber.basePoint q hq) → _) := by
   subst hρ
   have h : fiberMap t ρ sq.w x₀ rfl = (fiber.isoOfIsPullback sq x₀).hom := by
@@ -221,7 +223,7 @@ theorem π_map_injective_of_isPullback (n : ℕ) [Subsingleton (π (n + 1) P p�
   suffices h : Function.Injective (π.mapHom q hq) from
     fun a b hab ↦ h (by rwa [π.mapHom_apply, π.mapHom_apply])
   refine (injective_iff_map_eq_one _).2 fun a ha ↦ ?_
-  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hq) a).1 
+  obtain ⟨y, rfl⟩ := (map_eq_one_iff (he := hq) a).1
     ((π.mapHom_apply q hq a).symm.trans (ha.trans π.one_eq_group_one.symm))
   obtain ⟨b, hb⟩ := (δHom_bijective p hp n).2
     (π.map (fiberMap t ρ sq.w x₀ hρ) (fiberMap_app_basePoint t ρ sq.w hq hp ht hρ) y)

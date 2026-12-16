@@ -11,7 +11,8 @@ import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Sphere2
 
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data.
 The atlas's classical objects are real definitions here, taken from
-mathlib and from TauCeti (`github.com/TauCetiProject/TauCeti`, pinned in `lakefile.toml`; SPEC §5.4):
+mathlib and from TauCeti (`github.com/TauCetiProject/TauCeti`, pinned in `lakefile.toml`; SPEC
+§5.4):
 
 * `Sphere n`: the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`, based at TauCeti's north pole `e_last`;
 * `SpherePi n i`: mathlib's homotopy group `πᵢ(Sⁿ)` at that base point;
@@ -31,8 +32,8 @@ build here, never silently):
 `TauCeti.homotopyGroupSphereAddEquiv`, `TauCeti.EuclideanSpace.subsingleton_homotopyGroup_sphere`,
 `TauCeti.EuclideanSpace.sphereHomeomorphCircle`, `Circle.fundamentalGroupMulEquiv`,
 `TauCeti.sphereHomeomorphOfFinrankEq`, `TauCeti.hopfSphere2`,
-`TauCeti.hopfSphere2HomotopyGroupMulEquiv`, `TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`,
-`HomotopyGroup.homeomorphMulEquivOfEq`.
+`TauCeti.hopfSphere2HomotopyGroupMulEquiv`,
+`TauCeti.nonempty_addEquiv_int_homotopyGroup_three_sphere2`, `HomotopyGroup.homeomorphMulEquivOfEq`.
 -/
 
 namespace AtlasOfSpheres

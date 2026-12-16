@@ -40,7 +40,8 @@ def diagNerveMap {X Y : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}} (α : X ⟶ Y) : d
     (Functor.uncurry.map (Functor.whiskerRight α nerveFunctor))
 
 /-- **The topological realization of a simplicial category**: `|[n] ↦ N_n(X_n)|`. -/
-noncomputable abbrev simplicialRealization (X : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}) : TopCat.{max u v} :=
+noncomputable abbrev simplicialRealization (X : SimplexCategoryᵒᵖ ⥤ Cat.{v, u}) :
+    TopCat.{max u v} :=
   SSet.toTop.obj (diagNerve X)
 
 /-- The realization of a map of simplicial categories. -/

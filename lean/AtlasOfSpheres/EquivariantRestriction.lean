@@ -8,12 +8,12 @@ Written by Claude (Anthropic) and checked by Lean; not generated from the atlas 
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
 Let `X` be a `C₂`-space, `x₀` a fixed point, and `SignMaps X x₀ b = Map_*(S^{bσ}, X)^{C₂}`. Since
-`S^{(b+1)σ}` arises from `S^{bσ}` by attaching one free cell of dimension `b + 1`, an equivariant map is
-determined by its values on the equator and the upper hemisphere, where no equivariance is left.
-So if `π_j(X, x) = 0` for `j < n + b + 1`, the restriction `SignMaps X x₀ (b + 1) → SignMaps X x₀ b` lifts
-`n`-cubes (`cubeLifting_restrictEquator`). Down to `b = 0`, where `S⁰` consists of the base point and
-the south pole: evaluation at the south pole, `SignMaps X x₀ b → X^{C₂}`, lifts `n`-cubes if
-`π_j(X, x) = 0` for `j < n + b` (`cubeLifting_evalSouth`).
+`S^{(b+1)σ}` arises from `S^{bσ}` by attaching one free cell of dimension `b + 1`, an equivariant
+map is determined by its values on the equator and the upper hemisphere, where no equivariance is
+left. So if `π_j(X, x) = 0` for `j < n + b + 1`, the restriction `SignMaps X x₀ (b + 1) → SignMaps X
+x₀ b` lifts `n`-cubes (`cubeLifting_restrictEquator`). Down to `b = 0`, where `S⁰` consists of the
+base point and the south pole: evaluation at the south pole, `SignMaps X x₀ b → X^{C₂}`, lifts
+`n`-cubes if `π_j(X, x) = 0` for `j < n + b` (`cubeLifting_evalSouth`).
 
 This is the cofibre sequence `C₂₊ → S⁰ → S^σ` and the fibration it induces on mapping spaces, in the
 form in which the connectivity of `X` uses it. The fibration and its exact sequence are in
@@ -99,7 +99,8 @@ theorem exists_hemisphere_extension {n b : ℕ}
       ({z | z.1 ∈ Cube.boundary (Fin n)} ∪ {z | height (hemisphere z.2) = 0}) := by
     refine ContinuousOn.union_of_isClosed ?_ ?_
       (Cube.isClosed_boundary.preimage continuous_fst)
-      (isClosed_singleton.preimage (continuous_height.comp (hemisphere.continuous.comp continuous_snd)))
+      (isClosed_singleton.preimage
+        (continuous_height.comp (hemisphere.continuous.comp continuous_snd)))
     · rw [continuousOn_iff_continuous_domRestrict]
       refine (continuous_signMaps_eval (f := fun z : {z : (I^(Fin n)) × (I^(Fin (b + 1))) |
           z.1 ∈ Cube.boundary (Fin n)} ↦ β ⟨z.1.1, z.2⟩) (y := fun z ↦ hemisphere z.1.2)
@@ -114,7 +115,8 @@ theorem exists_hemisphere_extension {n b : ℕ}
   · refine (hG (t, toCube x) (.inl t.2)).trans ((hΦ₁ _ _ t.2).trans ?_)
     rw [hemisphere_toCube hx]
   · have h0 : height (hemisphere (toCube x)) = 0 := by rwa [hemisphere_toCube hx.ge]
-    refine (hG (t, toCube x) (.inr ((toCube_mem_boundary_iff x).2 hx))).trans ((hΦ₂ _ _ h0).trans ?_)
+    refine (hG (t, toCube x) (.inr ((toCube_mem_boundary_iff x).2 hx))).trans
+      ((hΦ₂ _ _ h0).trans ?_)
     congr 2
     exact Subtype.ext (hemisphere_toCube hx.ge)
 

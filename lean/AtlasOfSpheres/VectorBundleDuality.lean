@@ -53,7 +53,8 @@ open FiniteLocallyFreeSheaf
 variable {X : Scheme.{u}}
 
 /-- Sums of maps of vector bundles are sums of the maps of sheaves. -/
-theorem finiteLocallyFreeSheaf_add_hom {E F : FiniteLocallyFreeSheaf X} (φ ψ : E ⟶ F) : (φ + ψ).hom = φ.hom + ψ.hom :=
+theorem finiteLocallyFreeSheaf_add_hom {E F : FiniteLocallyFreeSheaf X} (φ ψ : E ⟶ F) :
+    (φ + ψ).hom = φ.hom + ψ.hom :=
   rfl
 
 /-- The dual of vector bundles is additive. -/
@@ -82,7 +83,8 @@ theorem doubleDualMap_pullbackDualIso {X Y : Scheme.{u}} (f : X ⟶ Y)
         (pre (FiniteLocallyFreeSheaf.pullbackDualIso f E).hom.hom).app (𝟙_ X.Modules) =
       ((FiniteLocallyFreeSheaf.pullback f).map (FiniteLocallyFreeSheaf.evalIso E).hom).hom ≫
         (FiniteLocallyFreeSheaf.pullbackDualIso f (FiniteLocallyFreeSheaf.dual E)).hom.hom := by
-  rw [FiniteLocallyFreeSheaf.pullbackDualIso_hom_hom, FiniteLocallyFreeSheaf.pullbackDualIso_hom_hom,
+  rw [FiniteLocallyFreeSheaf.pullbackDualIso_hom_hom,
+    FiniteLocallyFreeSheaf.pullbackDualIso_hom_hom,
     FiniteLocallyFreeSheaf.pullback_map_hom, FiniteLocallyFreeSheaf.evalIso_hom_hom]
   simp only [Category.assoc]
   rw [← Scheme.Modules.pullback_η]

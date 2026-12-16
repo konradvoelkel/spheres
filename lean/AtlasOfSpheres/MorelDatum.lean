@@ -138,7 +138,8 @@ theorem ord_eval₂_of_trivial {K : Type*} [Field K] (φ : K →+* F)
   have hC : ∀ a : K, v (φ a) ≤ 1 := fun a ↦ by
     rcases eq_or_ne a 0 with rfl | ha
     · simp
-    exact (Valuation.le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2 (hφ (Units.mk0 a ha)).ge
+    exact (Valuation.le_one_iff_zero_le_ord v ((_root_.map_ne_zero φ).2 ha)).2
+      (hφ (Units.mk0 a ha)).ge
   have htlt : v t < 1 := by
     rw [Valuation.valuation_eq_exp_neg_ord v (v.ne_zero_iff.2 ht0), ← WithZero.exp_zero,
       WithZero.exp_lt_exp, ht]
@@ -268,7 +269,8 @@ theorem ord_ratFuncEval (f : RatFunc K) :
   obtain ⟨hdv, hdo⟩ := ord_eval₂_of_trivial v φ hφ ht he _ hd
   conv_lhs => rw [hf', map_div₀, ratFuncEval_algebraMap, ratFuncEval_algebraMap]
   conv_rhs => rw [hf']
-  rw [Valuation.ord_div v hnv hdv, Valuation.ord_div (tAdic K) hn' hd', hno, hdo, ord_tAdic_algebraMap _ hn,
+  rw [Valuation.ord_div v hnv hdv, Valuation.ord_div (tAdic K) hn' hd', hno, hdo,
+    ord_tAdic_algebraMap _ hn,
     ord_tAdic_algebraMap _ hd, mul_sub]
 
 /-- Every residue of the `T`-adic valuation is the residue of a constant. -/

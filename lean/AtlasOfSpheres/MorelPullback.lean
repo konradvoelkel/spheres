@@ -134,6 +134,24 @@ theorem flag_constant {F₀ L : Type u} [Field F₀] [Field L] (α₀ : S.obj F�
     refine (S.evalAt_map_of_trivial _ F _ _ ψ α₀ β hβ).trans ?_
     rw [RingHom.comp_assoc]
 
+/-- Without parameters `A` is its fraction field, and the flag is the map along `F ≅ A → K`. -/
+theorem exists_flag_zero_eq {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+    [Algebra k A] [Algebra.EssFiniteType k A] (x : Fin 0 → A) (hx : IsRegularParameters x)
+    (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F] {K : Type u} [Field K]
+    (χ : A →+* K) (hχ : Function.Surjective χ) :
+    ∃ e : A ≃+* F, (∀ a, e a = algebraMap A F a) ∧ ∀ α : S.unramifiedOn A F,
+      S.flag x hx F χ hχ α = S.map (χ.comp e.symm.toRingHom) α.1 := by
+  have h0 : maximalIdeal A = ⊥ := by
+    rw [← hx.span_eq, Set.range_eq_empty, Ideal.span_empty]
+  have hF : Function.Surjective (algebraMap A F) := by
+    let := (IsLocalRing.isField_iff_maximalIdeal_eq.2 h0).toField
+    intro w
+    obtain ⟨a, b, -, e⟩ := IsFractionRing.div_surjective A w
+    exact ⟨a / b, by rw [map_div₀, e]⟩
+  refine ⟨RingEquiv.ofBijective (algebraMap A F) ⟨IsFractionRing.injective A F, hF⟩,
+    fun _ ↦ rfl, fun α ↦ ?_⟩
+  simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
+
 /-- **The flag commutes with a homomorphism that carries parameters to parameters**: if `φ x` are
 the first members of a regular system `z` of `C`, the flag of `z` of a class pulled back from `A`
 is the flag of `x`, mapped along the map of the residue fields. -/
@@ -152,25 +170,15 @@ theorem flag_map {d : ℕ} : ∀ {A C : Type u} [CommRing A] [IsDomain A] [IsReg
   | zero =>
     intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC
       j hj α β hβ
-    have h0 : maximalIdeal A = ⊥ := by
-      rw [← hx.span_eq, Set.range_eq_empty, Ideal.span_empty]
-    have hF : Function.Surjective (algebraMap A F) := by
-      let := (IsLocalRing.isField_iff_maximalIdeal_eq.2 h0).toField
-      intro w
-      obtain ⟨a, b, -, e⟩ := IsFractionRing.div_surjective A w
-      exact ⟨a / b, by rw [map_div₀, e]⟩
-    let e : A ≃+* F := RingEquiv.ofBijective (algebraMap A F) ⟨IsFractionRing.injective A F, hF⟩
-    have hR : S.flag x hx F χ hχ α = S.map (χ.comp e.symm.toRingHom) α.1 := by
-      simp only [flag, AddMonoidHom.comp_apply, AddSubgroup.coe_subtype]
-      rfl
+    obtain ⟨e, he, hR⟩ := S.exists_flag_zero_eq x hx F χ hχ
     rw [hR, S.toUnramifiedTheory.map_map,
       S.flag_constant α.1 z hz E χC hχC (φ.comp e.symm.toRingHom) β ?_]
     · refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
       exact hj (e.symm w)
     · rw [hβ]
       refine congrArg (fun f ↦ S.map f α.1) (RingHom.ext fun w ↦ ?_)
-      obtain ⟨a, rfl⟩ := hF w
-      rw [hφF]
+      obtain ⟨a, rfl⟩ := e.surjective w
+      rw [he, hφF, ← he]
       exact congrArg (fun c ↦ algebraMap C E (φ c)) (e.symm_apply_apply a).symm
   | succ d ih =>
     intro A C _ _ _ _ _ _ _ _ _ _ φ n h x hx z hz hzx F E _ _ _ _ _ _ φF hφF K L _ _ χ hχ χC hχC

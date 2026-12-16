@@ -79,7 +79,8 @@ def piGrpMap {Z W : MotSpaceFtOn S} [Z.IsFibrant] [W.IsFibrant] (φ : Z ⟶ W) (
   app V := GrpCat.ofHom (π.mapHom (φ.app V).right (PointedSSet.app_point (φ.app V) _))
   naturality V V' g := by
     ext a
-    exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (φ.naturality g)) _ _ _ _ a
+    exact SSet.KanComplex.π_map_map_eq _ _ _ _ (congrArg (fun m ↦ m.right) (φ.naturality g)) _
+      _ _ _ a
 
 /-- `π_{n+1}(Map_*(S¹, W(V))) ⟶ π_{n+2}(W(V))`, natural in `V`. -/
 def loopsPiMap (W : MotSpaceFtOn S) [W.IsFibrant] (n : ℕ) :

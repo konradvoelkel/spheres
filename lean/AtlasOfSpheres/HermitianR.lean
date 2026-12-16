@@ -33,7 +33,8 @@ universe v u
 
 /-! ## The ordered set `n̄` -/
 
-/-- `n̄ = {n' < ⋯ < 0' < 0 < ⋯ < n}`, as `Bool × Fin (n + 1)`: `(false, i) = i'`, `(true, i) = i`. -/
+/-- `n̄ = {n' < ⋯ < 0' < 0 < ⋯ < n}`, as `Bool × Fin (n + 1)`: `(false, i) = i'`,
+`(true, i) = i`. -/
 def Dbl (n : ℕ) : Type :=
   Bool × Fin (n + 1)
 
@@ -111,7 +112,8 @@ variable {P : Type*} [Preorder P] (σ : P → P) (hσ : Antitone σ) (hσσ : �
 /-- The reversal `(p ≤ q) ↦ (σ q ≤ σ p)`. -/
 def Arr.rev : Arr P ⥤ (Arr P)ᵒᵖ where
   obj x := op ⟨(σ x.1.2, σ x.1.1), hσ x.2⟩
-  map {x y} f := (homOfLE (show (⟨(σ y.1.2, σ y.1.1), hσ y.2⟩ : Arr P) ≤ ⟨(σ x.1.2, σ x.1.1), hσ x.2⟩
+  map {x y} f :=
+    (homOfLE (show (⟨(σ y.1.2, σ y.1.1), hσ y.2⟩ : Arr P) ≤ ⟨(σ x.1.2, σ x.1.1), hσ x.2⟩
     from ⟨hσ (leOfHom f).2, hσ (leOfHom f).1⟩)).op
 
 include hσσ in

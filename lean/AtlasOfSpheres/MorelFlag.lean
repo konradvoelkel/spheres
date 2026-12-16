@@ -336,7 +336,8 @@ theorem flag_swap_zero_one {n : ℕ} {A : Type u} [CommRing A] [IsDomain A] [IsR
     (divisorPoint g₀ hkg₀ hx01) g₀ rfl (divisorPoint g₁ hkg₁ hy01) g₁ rfl rfl α
 
 /-- **Lemma 1.13 without permutations, matrices and `SL_n = E_n`.** -/
-private theorem flag_eq_flag_aux {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
+private theorem flag_eq_flag_aux {n : ℕ} :
+    ∀ {A : Type u} [CommRing A] [IsDomain A] [IsRegularLocalRing A]
     [Algebra k A] [Algebra.EssFiniteType k A] (x y : Fin n → A) (hx : IsRegularParameters x)
     (hy : IsRegularParameters y) (F : Type u) [Field F] [Algebra A F] [IsFractionRing A F]
     {K : Type u} [Field K] (χ : A →+* K) (hχ : Function.Surjective χ),
@@ -361,8 +362,10 @@ private theorem flag_eq_flag_aux {n : ℕ} : ∀ {A : Type u} [CommRing A] [IsDo
       have hf : Function.Surjective f := Ideal.Quotient.mk_surjective
       have hχ' := Ideal.Quotient.lift_surjective_of_surjective (Ideal.span {x 0})
         (fun a ha ↦ hχker ha) hχ
-      rw [S.flag_succ x hx F χ hχ f hf Ideal.mk_ker (FractionRing (A ⧸ Ideal.span {x 0})) _ hχ' (fun _ ↦ rfl),
-        S.flag_succ y hy F χ hχ f hf (Ideal.mk_ker.trans h) (FractionRing (A ⧸ Ideal.span {x 0})) _ hχ' (fun _ ↦ rfl)]
+      rw [S.flag_succ x hx F χ hχ f hf Ideal.mk_ker (FractionRing (A ⧸ Ideal.span {x 0}))
+          _ hχ' (fun _ ↦ rfl),
+        S.flag_succ y hy F χ hχ f hf (Ideal.mk_ker.trans h) (FractionRing (A ⧸ Ideal.span {x 0})) _
+          hχ' (fun _ ↦ rfl)]
       exact DFunLike.congr_fun (ih _ _ _ _ _ _ _) _
     cases n with
     | zero =>

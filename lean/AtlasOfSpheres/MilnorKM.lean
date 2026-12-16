@@ -13,8 +13,8 @@ K-theory on the smooth `k`-schemes with the flat morphisms, his Proposition 1.8
 `MilnorUnramified.lean` (`KM_natCast`): its sections over `X` are the families of classes of `K^M_n`
 at the generic points of `X` with residue zero at the points of codimension one
 (`mem_sections_milnorTheory_iff`), restricted along the maps of residue fields. Its sections over
-`Spec k` are TauCeti's Milnor K-group `K^M_n(k)` (`KM.sectionsEquiv`), and these are what the atlas's
-values over a field denote.
+`Spec k` are TauCeti's Milnor K-group `K^M_n(k)` (`KM.sectionsEquiv`), and these are what the
+atlas's values over a field denote.
 
 The sheaf on the smooth schemes with all morphisms (Morel's Theorem 1.11) is `KMSm k n` of
 `SmKTheory.lean`, for a perfect field `k`. The atlas's statements about sheaves on all morphisms use

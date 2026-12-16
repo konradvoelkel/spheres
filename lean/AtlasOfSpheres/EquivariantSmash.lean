@@ -59,7 +59,8 @@ variable {G : Type*} [Group G]
   {N : Type*}
 
 /-- A smash map `Iᴺ × Y → W` presenting `W` as `Sᴺ ∧ Y`. -/
-structure IsSmashMap (G : Type*) [Group G] [MulAction G Y] [MulAction G W] (y₀ : Y) (w₀ : W) (Ψ : C((I^N) × Y, W)) : Prop where
+structure IsSmashMap (G : Type*) [Group G] [MulAction G Y] [MulAction G W] (y₀ : Y) (w₀ : W)
+    (Ψ : C((I^N) × Y, W)) : Prop where
   surjective : Function.Surjective Ψ
   eq_basepoint_iff : ∀ t y, Ψ (t, y) = w₀ ↔ t ∈ Cube.boundary N ∨ y = y₀
   injOn : ∀ a b, Ψ a = Ψ b → Ψ a ≠ w₀ → a = b
@@ -80,7 +81,8 @@ theorem isQuotientMap_prodMap : IsQuotientMap ((ContinuousMap.id I).prodMap Ψ) 
   ((continuous_id.prodMap Ψ.continuous).isClosedMap).isQuotientMap
     (continuous_id.prodMap Ψ.continuous) (Function.surjective_id.prodMap hΨ.surjective)
 
-omit [CompactSpace Y] [T2Space Y] [TopologicalSpace X] [MulAction G X] [CompactSpace W] [T2Space W] in
+omit [CompactSpace Y] [T2Space Y] [TopologicalSpace X] [MulAction G X] [CompactSpace W]
+  [T2Space W] in
 /-- A map out of `Iᴺ × Y` that is `x₀` on the collapsed locus factors through `Ψ`. -/
 theorem factorsThrough {h : (I^N) × Y → X}
     (hh : ∀ t y, t ∈ Cube.boundary N ∨ y = y₀ → h (t, y) = x₀) :
@@ -88,7 +90,8 @@ theorem factorsThrough {h : (I^N) × Y → X}
   intro a b hab
   by_cases ha : Ψ a = w₀
   · have hb : Ψ b = w₀ := hab ▸ ha
-    rw [hh a.1 a.2 ((hΨ.eq_basepoint_iff a.1 a.2).1 ha), hh b.1 b.2 ((hΨ.eq_basepoint_iff b.1 b.2).1 hb)]
+    rw [hh a.1 a.2 ((hΨ.eq_basepoint_iff a.1 a.2).1 ha),
+      hh b.1 b.2 ((hΨ.eq_basepoint_iff b.1 b.2).1 hb)]
   · rw [hΨ.injOn a b hab ha]
 
 end IsSmashMap
@@ -264,11 +267,12 @@ theorem homotopic_of_joined {γ γ' : EquivLoop G Y X y₀ x₀ N hx₀}
     rfl
 
 variable (hx₀) in
-/-- **`π_N (Map_*(Y, X)^G) ≅ [Sᴺ ∧ Y, X]^G_*`**: for a smash map `Ψ : Iᴺ × Y → W`, the homotopy group
-of the space of based `G`-maps `Y → X` is the set of path components of the space of based
+/-- **`π_N (Map_*(Y, X)^G) ≅ [Sᴺ ∧ Y, X]^G_*`**: for a smash map `Ψ : Iᴺ × Y → W`, the homotopy
+group of the space of based `G`-maps `Y → X` is the set of path components of the space of based
 `G`-maps `W → X`, the based `G`-homotopy classes. -/
 noncomputable def equivZerothHomotopy :
-    EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ ≃ ZerothHomotopy (BasedEquivariantMaps G W w₀ X x₀) :=
+    EquivariantHomotopyGroup G Y y₀ X x₀ N hx₀ ≃
+      ZerothHomotopy (BasedEquivariantMaps G W w₀ X x₀) :=
   Quotient.congr hΨ.loopEquiv fun _ _ => ⟨hΨ.joined_of_homotopic, hΨ.homotopic_of_joined⟩
 
 end IsSmashMap
@@ -328,7 +332,8 @@ theorem cubeRep_eq_pt_iff (N : ℕ) (t : I^(Fin N)) :
   exact (sphereRep N).injective.eq_iff
 
 variable (N b : ℕ) in
-/-- The smash map `S^{N + 0σ} × S^{0 + bσ} → S^{N + bσ}`, the general one of `RepSphereSmash.lean`. -/
+/-- The smash map `S^{N + 0σ} × S^{0 + bσ} → S^{N + bσ}`, the general one of
+`RepSphereSmash.lean`. -/
 noncomputable def sphereSmash : C(RepSphere N 0 × RepSphere 0 b, RepSphere N b) :=
   (RepSphere.congr (Nat.add_zero N) (Nat.zero_add b)).toContinuousMap.comp
     (RepSphere.smash N 0 0 b)
@@ -348,7 +353,8 @@ noncomputable def cubeSmashMap : C((I^(Fin N)) × RepSphere 0 b, RepSphere N b) 
 spheres, after TauCeti's cube map and up to `N + 0 = N`, `0 + b = b`. -/
 theorem cubeSmashMap_apply (N b : ℕ) (t : I^(Fin N)) (y : RepSphere 0 b) :
     cubeSmashMap N b (t, y) =
-      RepSphere.congr (Nat.add_zero N) (Nat.zero_add b) (RepSphere.smash N 0 0 b (cubeRep N t, y)) :=
+      RepSphere.congr (Nat.add_zero N) (Nat.zero_add b)
+        (RepSphere.smash N 0 0 b (cubeRep N t, y)) :=
   rfl
 
 theorem isSmashMap_cubeSmashMap (N b : ℕ) :

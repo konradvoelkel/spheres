@@ -539,7 +539,8 @@ def quotientResidue [IsLocalRing A] (y : HeightOnePoint A) :
   Ideal.Quotient.lift _ (IsLocalRing.residue A) fun a ha ↦
     (IsLocalRing.residue_eq_zero_iff a).2 (le_maximalIdeal y.isPrime.ne_top ha)
 
-theorem ker_quotientResidue [IsLocalRing A] (y : HeightOnePoint A) [IsDiscreteValuationRing (A ⧸ y.asIdeal)] :
+theorem ker_quotientResidue [IsLocalRing A] (y : HeightOnePoint A)
+    [IsDiscreteValuationRing (A ⧸ y.asIdeal)] :
     RingHom.ker y.quotientResidue = (closed (A ⧸ y.asIdeal)).asIdeal :=
   IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _
     (Ideal.Quotient.lift_surjective_of_surjective _ _ IsLocalRing.residue_surjective))

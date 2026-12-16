@@ -219,7 +219,8 @@ noncomputable def pullbackComplexIso (f : X ⟶ Y) (K : CochainComplex (FiniteLo
 
 /-- **Pullback preserves quasi-isomorphisms of bounded complexes of vector bundles**, along every
 morphism of schemes. -/
-theorem vectorBundleQuasiIso_pullback (f : X ⟶ Y) {E F : CochainComplex (FiniteLocallyFreeSheaf Y) ℤ}
+theorem vectorBundleQuasiIso_pullback (f : X ⟶ Y)
+    {E F : CochainComplex (FiniteLocallyFreeSheaf Y) ℤ}
     (hE : IsBoundedComplex E) (hF : IsBoundedComplex F) {φ : E ⟶ F}
     (hφ : vectorBundleQuasiIso Y φ) :
     vectorBundleQuasiIso X

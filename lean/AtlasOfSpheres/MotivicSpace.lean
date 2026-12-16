@@ -27,7 +27,8 @@ TauCeti's multiplicative group scheme `𝔾_{m,S}` and pointed at its unit secti
 base change of `𝔾_m = Spec ℤ[t, t⁻¹]` along `S ⟶ Spec ℤ`, so `S^{p,q}` over `S` is the pullback of
 `S^{p,q}` over `Spec ℤ`; it is smooth over `S` by TauCeti's smoothness of diagonalizable group
 schemes with torsion-free character group (`smooth_Gm`). The smash product is the objectwise one,
-the monoidal structure of the functor category on TauCeti's smash product of pointed simplicial sets.
+the monoidal structure of the functor category on TauCeti's smash product of pointed simplicial
+sets.
 
 Morel–Voevodsky's spaces are presheaves on `Sm/S` of finite type, an essentially small category
 (`SmFtSite S`, `SmFtSite.lean`), which the small object argument needs. `MotSpaceFtOn S` are the

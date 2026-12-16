@@ -154,7 +154,8 @@ theorem exists_point_localization {A A' F K : Type u} [CommRing A] [IsRegularLoc
       (maximalIdeal (B ⧸ y₀.asIdeal)).comap e = q.asIdeal ∧
       ∀ a, θ (algebraMap A' K a) = algebraMap _ (y₀.ResidueField F) (e a) := by
   let C := Localization.AtPrime q.asIdeal
-  obtain ⟨g, hg, hgs, hgk⟩ := IsLocalization.AtPrime.exists_map_surjective (B := B) (C := C) f hf q.asIdeal
+  obtain ⟨g, hg, hgs, hgk⟩ :=
+    IsLocalization.AtPrime.exists_map_surjective (B := B) (C := C) f hf q.asIdeal
   obtain ⟨π, hπ, hyπ⟩ := y.exists_prime_asIdeal_eq_span
   have hπ0 : algebraMap A B π ≠ 0 := (map_ne_zero_iff _ (IsLocalization.injective B
     (q.asIdeal.comap f).primeCompl_le_nonZeroDivisors)).2 hπ.ne_zero

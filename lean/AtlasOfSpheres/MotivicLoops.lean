@@ -119,7 +119,8 @@ lemma _root_.TauCeti.PointedSSet.basedMaps_isPullback_pre {K L : PointedSSet.{u}
   exact IsPullback.of_isLimit (PullbackCone.IsLimit.mk hw lift
     (fun _ ↦ SSet.Subcomplex.lift_ι _ _)
     (fun s ↦ (cancel_mono (PointedSSet.basedMaps K E).ι).1
-      ((Category.assoc _ _ _).trans ((congrArg (lift s ≫ ·) (PointedSSet.pre_right_comp_ι i E)).trans
+      ((Category.assoc _ _ _).trans
+        ((congrArg (lift s ≫ ·) (PointedSSet.pre_right_comp_ι i E)).trans
         ((Category.assoc _ _ _).symm.trans
           ((congrArg (· ≫ _) (SSet.Subcomplex.lift_ι _ _)).trans s.condition)))))
     (fun s m hm _ ↦ (cancel_mono (PointedSSet.basedMaps L E).ι).1
