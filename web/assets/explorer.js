@@ -270,7 +270,7 @@ class Explorer {
     if (filled) td.append(filledButton(this, c, filled, s));
     else if (v) td.append(cellButton(this, c, v, s));
     else {
-      td.className = "empty";
+      td.classList.add("empty");
       td.append(emptyButton(this, c, full));
     }
   }
@@ -464,13 +464,13 @@ function fillPreview(table, p, html, [sx, sy]) {
     for (const x of xs) {
       const td = row.insertCell();
       const c = at.get(`${x},${y}`);
+      if (x === sx && y === sy) td.classList.add("selected");
       // [x, y] alone: a cell with links to other atlases only
       if (!c || c.length === 2) {
-        td.className = "empty";
+        td.classList.add("empty");
         if (c) td.append(el("span", "cell linkonly", "·"));
         continue;
       }
-      if (x === sx && y === sy) td.classList.add("selected");
       td.append(previewCell(c, html));
     }
   }

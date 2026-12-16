@@ -2347,3 +2347,11 @@ test(
     expect(w.errors).toEqual([]);
   },
 );
+
+test("a cell without a value is framed too when it is selected", async ({ page }) => {
+  await page.goto("/classical-stable/");
+  await page.waitForFunction(() => document.documentElement.dataset.grid === "ready");
+  await page.evaluate(() => document.querySelector("#grid td.empty button").click());
+  await expect(page.locator("#grid td.selected.empty")).toHaveCount(1);
+  await expect(page.locator("#drawer")).toBeVisible();
+});
