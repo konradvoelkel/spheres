@@ -4,7 +4,7 @@ moderation, publisher. No test talks to the network or to the Claude API."""
 from __future__ import annotations
 
 import json
-import re
+import os
 import shutil
 import subprocess
 import sys
@@ -997,32 +997,70 @@ def test_server_requirements_match_the_lockfile() -> None:
     assert "--hash=sha256:" in have
 
 
-def test_deploy_app_ships_every_script_the_service_imports(
-    tmp_path: Path,
-) -> None:
-    """The allowlist of site/deploy-app.sh is all the server gets: import from a copy of it."""
-    app = tmp_path / "app"
-    (app / "service").mkdir(parents=True)
-    (app / "scripts" / "atlas").mkdir(parents=True)
+@pytest.fixture(scope="module")
+def shipped(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """What site/deploy-app.sh puts on the server: its own lines from the first `mkdir` to the first connection."""
+    app = tmp_path_factory.mktemp("app")
     text = (ROOT / "site/deploy-app.sh").read_text(encoding="utf-8")
-    mods = re.search(r"for f in ([\w ]+); do", text)
-    assert mods
-    for m in mods.group(1).split():
-        shutil.copy(ROOT / f"service/{m}.py", app / "service")
-    for f in (ROOT / "scripts/atlas").glob("*.py"):
-        shutil.copy(f, app / "scripts/atlas")
-    for f in re.findall(r"cp ((?:scripts/\w+\.py ?)+) ", text):
-        for one in f.split():
-            shutil.copy(ROOT / one, app / "scripts")
-    code = (
-        f"import sys; sys.path.insert(0, {str(app)!r})\n"
-        "import service.web, service.mod, service.publish, service.drafting\n"
-        "import fmt_atlas, validate_atlas, sync_lean_stubs\n"
+    start, end = (
+        text.index('mkdir -p "$out/service"'),
+        text.index("step='connect'"),
     )
+    assert start < end and "ssh" not in text[start:end].lower()
+    subprocess.run(
+        ["bash", "-euc", text[start:end]],
+        cwd=ROOT,
+        env={**os.environ, "out": str(app)},
+        check=True,
+    )
+    return app
+
+
+def isolated(app: Path, *args: str) -> None:
+    """Python in the copy, with no path to this checkout."""
     r = subprocess.run(
-        [sys.executable, "-I", "-c", code],
-        cwd=app,
-        capture_output=True,
-        text=True,
+        [sys.executable, "-I", *args], cwd=app, capture_output=True, text=True
     )
     assert r.returncode == 0, r.stderr
+
+
+def test_deploy_app_ships_every_script_the_service_imports(
+    shipped: Path,
+) -> None:
+    """The allowlist of site/deploy-app.sh is all the server gets: import from a copy of it."""
+    isolated(
+        shipped,
+        "-c",
+        f"import sys; sys.path.insert(0, {str(shipped)!r})\n"
+        "import service.web, service.mod, service.publish, service.drafting\n"
+        "import fmt_atlas, validate_atlas, sync_lean_stubs\n",
+    )
+
+
+def test_deploy_app_ships_every_script_the_leads_import(shipped: Path) -> None:
+    """Each module of the leads pipeline and of what it ships with can be imported from the copy alone."""
+    modules = [
+        f"{package}.{f.stem}"
+        for package in ("leads", "literature", "atlas")
+        for f in sorted((shipped / "scripts" / package).glob("[!_]*.py"))
+    ]
+    assert {"leads.daily", "leads.weekly", "literature.arxiv"} <= set(modules)
+    isolated(
+        shipped,
+        "-c",
+        "import importlib, sys\n"
+        f"sys.path[:0] = [{str(shipped / 'scripts')!r}, {str(shipped)!r}]\n"
+        f"for name in {modules!r}:\n"
+        "    importlib.import_module(name)\n"
+        "from leads.daily import load_config, schema_errors\n"
+        "load_config(), schema_errors('')  # the two files they read\n",
+    )
+
+
+@pytest.mark.parametrize(
+    "program", ["find_leads", "leads_pr", "status_numbers"]
+)
+def test_the_leads_programs_start_from_what_is_shipped(
+    shipped: Path, program: str
+) -> None:
+    isolated(shipped, f"scripts/{program}.py", "--help")
