@@ -2251,7 +2251,7 @@ key, nothing counted.
   and base what the grid shows (`with_others`: display form, `localization` of the shown value, `requires`, `read`,
   `printed`, the others best first). A cell without a value is left out.
 - **Page** `/data/` (`web/content/data.md`): the files with counts and sizes, what a cell holds, a Python example,
-  versions, citing; the footer links it as "Data", About names it, and the home page's schema.org Dataset lists
+  versions, citing; the buttons of the About pages link it (§13.32), About names it, and the home page's schema.org Dataset lists
   `cells.json` as a second distribution. The grid modules under `/assets/data/` stay internal.
 - **Each page's raw data** (Konrad, 2026-12-07: "Download raw data [JSON]" and "Download PDF" on each page;
   `scripts/export_pages.py`): `/data/<page path>.json`. A sphere's page: a cells file of that sphere (the spheres'
@@ -2440,6 +2440,24 @@ pages are still long.
   marks the section one is in; narrower it is the row of buttons above the page, as before. `/refs/` has no sections and
   keeps its full width and its three orders.
 - `/maps/` lists its map rules by map, no longer in one table.
+
+### 13.32 The LCARS frame of the site (Konrad, 2026-12-16; implemented the same day)
+
+Konrad chose four steps from a mock-up, strong enough to be the site's own look and quiet enough for a reader who never saw
+Star Trek: no capitals beyond the small labels, no display font, no black ground in light mode.
+
+- **Top.** The site's name on an elbow in the brand colour that turns into a bar; the bar ends in the colours of the three
+  theories with a realization chain (decoration only). The menu stands above the bar, under 79rem below it; the current entry is
+  a filled button.
+- **Menu and groups.** Eleven entries. *Source tables* stand under References; *Conventions*, *Data* and *What's new* under About;
+  *Submissions* and *Expert votes* under Contribute (with the write path on). Each page of a group begins with a row of buttons
+  naming its sisters, the current one filled (`GROUPS` in `web/build.mjs`), and the menu marks the group's entry.
+- **Foot.** The elbow turned over: version (to What's new), commit, licences, Impressum, Privacy, nothing else.
+  "All data" stands beside "Download raw data [JSON]".
+- **Panels.** On an item's page its key statement (`p.answer`) and its table of facts stand on a tinted ground with a rounded
+  edge in the colour of the atlas's theory (`data-theory` on `body`, `--edge`). Only these two.
+- **Section headings** (`main > h2`): a cap in the same colour and a thin line to the right end.
+- On paper none of this is drawn.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

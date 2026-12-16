@@ -10,7 +10,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { blocks, inline, tex, esc, texCount, texStats } from "./lib/md.mjs";
 import { fitTables } from "./lib/tables.mjs";
-import { board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
+import { familyOf, board, frame, LIGHT, sign, signBars, sprite } from "./lib/signs.mjs";
 import { parseState, layout, secondValue, cellShows, mergePrimes, boundsLine } from "./assets/grid-core.js";
 import { bibText, citeMisc, citePlain } from "./assets/cite.js";
 import { factsOf, guessOf, contradiction, fgOfTex } from "./lib/guess.mjs";
@@ -485,7 +485,15 @@ const actions = (it, cell = true) => !WRITE ? "" : `<p class="actions"><a class=
 
 // ---------- page frame ----------
 const NAV = [["/", "Atlases"], ["/maps/", "Maps"], ["/open/", "Open problems"], ["/lean/", "Lean"], ["/tools/", "Tools"], ["/techniques/", "Techniques"],
-  ["/tables/", "Tables"], ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ["/conventions/", "Conventions"], ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+  ["/notes/", "Notes"], ["/dissent/", "Dissent"], ["/refs/", "References"], ...(WRITE || REPO ? [["/contribute/", "Contribute"]] : []), ["/about/", "About"]];
+// Pages under an entry of the menu (Konrad, 2026-12-16; SPEC §13.32): a row of buttons names them on each of them, and the
+// menu marks the entry. The footer has only the version, the licences, Impressum and Privacy.
+const GROUPS = [
+  ["References", [["/refs/", "References"], ["/tables/", "Source tables"]]],
+  ["About", [["/about/", "About"], ["/conventions/", "Conventions"], ["/data/", "Data"], ["/news/", "What's new"]]],
+  ...(WRITE ? [["Contribute", [["/contribute/", "Add information"], ["/submissions/", "Submissions"], ["/votes/doubts/", "Expert votes"]]]] : []),
+];
+const groupOf = (path) => GROUPS.find(([, ps]) => ps.some(([p]) => p === path));
 const pages = new Map();
 // What the checks and the sitemap need to know of each page.
 const pageMeta = new Map();
@@ -511,8 +519,8 @@ const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: tr
  */
 function subnav(label, rows) {
   return `<nav class="lcars subnav" aria-label="${esc(label)}">${rows.filter(([, ls]) => ls.length).map(([cap, ls]) =>
-    `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, aid]) =>
-      `<li><a class="lc${aid ? " lc-atlas" : ""}" href="${href}">${aid ? sign(aid) : ""}<span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
+    `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, aid, current]) =>
+      `<li><a class="lc${aid ? " lc-atlas" : ""}" href="${href}"${current ? ' aria-current="page"' : ""}>${aid ? sign(aid) : ""}<span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
 }
 /**
  * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §13.31): its heading, with `tags` beside it, and
@@ -549,12 +557,19 @@ function defaultTrail(path, title) {
 function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", sided = false, lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   body = fitTables(markScripts(body), narrow ? 45 : 69); // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
+  const group = groupOf(path);
+  if (group) {
+    const nav = subnav(`Pages: ${group[0]}`, [["Pages", group[1].map(([p, t]) => [p, t, "", null, p === path])]]);
+    sub = sub ? sub.replace(/(<nav [^>]*>)/, (m) => m + /<div[\s\S]*<\/div>/.exec(nav)[0] + "\n") : nav;
+  }
   sub = markScripts(sub);
   body += sprite(sub + body);
   title = descText(title);
   description = descText(description);
   const first = "/" + path.split("/")[1] + "/";
-  const cur = path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
+  const cur = group ? group[1][0][0] : path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
+  // the colour of an atlas's pages (style.css: --edge)
+  const aid = atlasesByPath[path.split("/")[1]]?.id;
   // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
   const fullT = fullTitle || title.length > 50 ? title : `${title} · ${SITE}`;
   // noindex "follow": a page that points on to the one to index (a superseded entry)
@@ -584,19 +599,19 @@ ${canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : ""}
 ${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/assets/style.css">
 ${body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>\n' : ""}${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>
-<body>
+<body${aid ? ` data-theory="${familyOf(aid)}"` : ""}>
 <a class="skip" href="#main">Skip to content</a>
 ${STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : ""}<header class="site">
 <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 <button type="button" class="theme" data-theme-switch hidden><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<i class="bar" aria-hidden="true"></i>
 </header>
 <main id="main"${narrow ? ' class="narrow"' : sided ? ' class="sided"' : ""}>
 ${sub}${body}
 ${downloads(path, canonical)}</main>
 <footer>
-<a href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a> · commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> ·
-<a href="/data/">Data</a> · ${WRITE ? '<a href="/submissions/">Submissions</a> · <a href="/votes/doubts/">Expert votes</a> · ' : ""}<a href="/impressum/">Impressum</a> · <a href="/privacy/">Privacy</a>
+<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span>commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""}</span><span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>
 </footer>
 ${script ? '<script type="module" src="/assets/app.js"></script>\n' : ""}<script type="module" src="/assets/download.js"></script>
 </body>
@@ -621,7 +636,7 @@ function downloads(path, canonical) {
   if (path === "/404/") return "";
   const href = dataHref(path);
   const name = `atlas-of-spheres-${href ? href.replace(/^\/(data\/)?|\.json$/g, "").replace(/\//g, "-") : ""}.json`;
-  return `<p class="downloads">${href ? `<a class="dl" href="${href}" download="${name}" type="application/json">Download raw data [JSON]</a> ` : ""}` +
+  return `<p class="downloads">${href ? `<a class="dl" href="${href}" download="${name}" type="application/json">Download raw data [JSON]</a> ${path === "/data/" ? "" : '<a class="dl" href="/data/">All data</a> '}` : ""}` +
     `<button type="button" class="dl" data-print hidden title="Opens your browser's print dialog: choose “Save as PDF”">Download PDF</button></p>
 <p class="print-only">${esc(SITE)}, ${ORIGIN}${canonical || path} · ${RELEASE ? `release ${esc(RELEASE)}` : "unreleased"}, commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data CC BY 4.0</p>
 `;

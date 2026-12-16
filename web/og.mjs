@@ -75,7 +75,7 @@ const CARD_CSS = `
   #og .excerpt svg { width: 100%; height: 100%; min-width: 0; max-width: none; }
   #og .big { flex: 1; display: flex; align-items: center; gap: 48px; }
   #og .big svg { height: 330px; width: auto; flex: none; }
-  #og footer { font-size: 22px; color: var(--muted); }
+  #og footer { font-size: 22px; color: var(--muted); border-top: 1px solid var(--line); padding: 1rem; text-align: center; }
 `;
 
 async function card({ title, desc = "", excerpt = false, big = false, figure = "" }) {

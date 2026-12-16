@@ -1088,7 +1088,7 @@ test("what's new, the source tables, the release in the footer, and the image of
   expect(news).toContain("v0.2.0 — 7 December 2026");
   expect(news).toContain("v0.1.0 — 6 December 2026");
   // the footer of every page names the release (or "Unreleased") and links to what's new
-  expect(news).toMatch(/<footer>\s*<a href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a> · commit /);
+  expect(news).toMatch(/<footer>\s*<a class="v" href="\/news\/">(Unreleased|v\d+\.\d+\.\d+(\+\d+)?)<\/a><span>commit /);
   const tables = await (await request.get("/tables/")).text();
   const rows = [...tables.matchAll(/<tr id="table-([a-z0-9_]+)">/g)].map((m) => m[1]);
   expect(rows.length).toBeGreaterThan(30);
@@ -1396,7 +1396,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect(footer).toContain(`commit ${data.commit}`);
   if (data.built) expect(footer).toContain(`(${data.built})`);
   // /data/ (research/archive/data-api.md): the cells of the same build, one file for all atlases and one per atlas
-  await expect(page.locator('footer a[href="/data/"]')).toHaveText("Data");
+  await expect(page.locator('nav[aria-label="Pages: About"] a[href="/data/"]')).toHaveText("Data");
   const cells = await (await request.get("/data/cells.json")).json();
   expect(cells.commit).toBe(data.commit);
   expect(cells.format_version).toBe(1);
@@ -1405,7 +1405,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   expect((await request.get("/data/cells.schema.json")).ok()).toBe(true);
   // every page ends with "Download raw data [JSON]" (its own file) and "Download PDF" (the print dialog; Konrad 2026-12-07)
   await page.goto("/classical-stable/t/toda_stable_stems/");
-  const dl = page.locator(".downloads a.dl");
+  const dl = page.locator(".downloads a.dl[download]");
   await expect(dl).toHaveText("Download raw data [JSON]");
   await expect(dl).toHaveAttribute("href", "/data/classical-stable/t/toda_stable_stems.json");
   // the same file in the head, for programs and agents that read the HTML
@@ -1424,7 +1424,7 @@ test("citing: a cell, an item page, the atlas; atlas.json names its build; Sourc
   await expect(page.locator(".print-only")).toContainText("/classical-stable/t/toda_stable_stems/");
   await page.emulateMedia({ media: "screen" });
   await page.goto("/about/");
-  await expect(page.locator(".downloads a.dl")).toHaveCount(0);                   // a text page: the PDF only
+  await expect(page.locator(".downloads a.dl[download]")).toHaveCount(0);                   // a text page: the PDF only
   await expect(page.locator('head link[rel="alternate"][type="application/json"]')).toHaveCount(0);
   await expect(page.locator(".downloads button[data-print]")).toBeVisible();
   expect(w.errors).toEqual([]);
@@ -1536,7 +1536,7 @@ const extractedWords = (html) => html.replace(/<annotation\b[\s\S]*?<\/annotatio
 // p = 2, 3, 5, 7 on each). One line per map and recorded rule set, the primes merged, the bare links folded.
 test("item page: the other atlases in a few lines, about a quarter of the page's text at most", async ({ request }) => {
   const html = await (await request.get("/classical-stable/e/classical_stable_pi_61/")).text();
-  const body = html.slice(html.indexOf("<body>"));
+  const body = html.slice(html.indexOf("<body"));
   const sec = html.slice(html.indexOf("<h2>In the other atlases</h2>"), html.indexOf('<h2 id="lean">'));
   expect(extractedWords(sec) / extractedWords(body)).toBeLessThan(0.27);  // 0.25 until the window of the stable atlas grew to 67
   expect(sec.match(/for p = /g)?.length).toBe(2);                // two lines name the primes, once each
@@ -1669,7 +1669,7 @@ test("Lean boilerplate: the names once on /lean/, item pages link there, the bad
   expect(html).toContain('href="/lean/#glossary"');
   expect(html).toContain('<a href="/lean/#lean-def-StableStem">StableStem</a>');
   const leanText = html.slice(html.indexOf('<h2 id="lean">'), html.indexOf("<h2>How to cite</h2>"));
-  expect(extractedWords(leanText) / extractedWords(html.slice(html.indexOf("<body>")))).toBeLessThan(0.15);
+  expect(extractedWords(leanText) / extractedWords(html.slice(html.indexOf("<body")))).toBeLessThan(0.15);
   // π₃(S²) = ℤ on the page of S²: proved in Lean, the badge a link to the statement on the Toda table's Lean page
   await page.goto("/classical-unstable/s/2/");
   const badge = page.locator("tr#pi-3 a.badge.lean_proved");
@@ -1901,4 +1901,33 @@ test("the console's buttons share one rounding, the atlases' plates too (Konrad,
   await page.goto("/");
   const radii = await page.locator("nav.lcars .lc:visible").evaluateAll((bs) => [...new Set(bs.map((b) => getComputedStyle(b).borderRadius))]);
   expect(radii).toEqual(["9.6px"]);
+});
+
+test("the frame: elbow and bar at every width, groups of pages, a foot with four things, panels in the theory's colour (Konrad, 2026-12-16)", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  for (const width of [1280, 1100, 768, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/about/");
+    const [brand, bar, nav, over] = await page.evaluate(() => [...[".brand", ".bar", "nav"].map((s) => document.querySelector(`header.site ${s}`).getBoundingClientRect().toJSON()),
+      document.documentElement.scrollWidth - innerWidth]);
+    expect(over, `width ${width}`).toBeLessThanOrEqual(0);
+    expect(Math.abs(bar.left - brand.right), `width ${width}`).toBeLessThan(1);      // the block runs into the bar
+    expect(Math.abs(bar.bottom - brand.bottom), `width ${width}`).toBeLessThan(1);
+    if (width === 1280) expect(nav.height).toBeLessThan(45);                         // the menu on one line
+    else expect(nav.top).toBeGreaterThanOrEqual(bar.bottom - 1);
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const main = page.locator('nav[aria-label="Main"] a[aria-current="page"]');
+  for (const [path, entry, name] of [["/tables/", "References", "Source tables"], ["/refs/", "References", "References"], ["/conventions/", "About", "Conventions"],
+    ["/data/", "About", "Data"], ["/news/", "About", "What's new"]]) {
+    await page.goto(path);
+    await expect(main, path).toHaveText(entry);
+    await expect(page.locator('main nav.subnav [aria-current="page"]'), path).toHaveText(name);
+  }
+  expect(await page.locator("footer a").evaluateAll((as) => as.map((a) => a.textContent).slice(1))).toEqual(["CC BY 4.0", "Apache 2.0", "Impressum", "Privacy"]);
+  const edge = async (path) => { await page.goto(path); return page.locator("main > p.answer").evaluate((p) => getComputedStyle(p).borderLeftColor); };
+  expect(await edge("/classical-unstable/f/serre_rational_unstable_zero/")).not.toBe(await edge("/motivic-stable/f/rso_first_stem/"));
+  await page.emulateMedia({ media: "print" });
+  expect(await page.locator("main > p.answer").evaluate((p) => getComputedStyle(p).borderLeftWidth)).toBe("0px");
+  expect(w.errors).toEqual([]);
 });

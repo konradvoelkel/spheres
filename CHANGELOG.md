@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16 — the site's frame in LCARS style
+
+- Konrad, from a mock-up: an elbow with the site's name and a bar over every page, its counterpart at the foot, a result's key
+  statement and facts on tinted panels with an edge in the colour of their theory, section headings with a cap and a line
+  (SPEC §13.32).
+- The menu has eleven entries: source tables are under References, conventions, data and what's new under About, submissions and expert
+  votes under Contribute, each with a row of buttons. The footer keeps the version, the licences, Impressum and Privacy.
+- "All data" beside "Download raw data"; the remaining square buttons (copy, close) are rounded like the others.
+
 ## 2026-12-16 — wild guesses agree with what is known
 
 - Konrad found π₂₇(S⁴) guessed as ℤ/4⊕ℤ/8 beside "contains ℤ/1365". A wild guess looked only at the proved values at a prime of
