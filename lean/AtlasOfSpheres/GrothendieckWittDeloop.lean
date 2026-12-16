@@ -31,9 +31,9 @@ universe w v u
 
 namespace FormCategory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
-  {C'' : Type u} [Category.{v} C''] [Preadditive C''] [HasBinaryBiproducts C'']
+variable {C : Type u} [Category.{v} C] [Preadditive C]
+  {C' : Type u} [Category.{v} C'] [Preadditive C']
+  {C'' : Type u} [Category.{v} C''] [Preadditive C'']
 
 /-! ## The zero spaces -/
 
@@ -47,7 +47,6 @@ def ZeroSpace : Type (max u v) :=
 
 variable {𝓔} [𝓔.w.IsMultiplicative]
 
-omit [HasBinaryBiproducts C] in
 theorem ZeroSpace.hom_eq (y : 𝓔.ZeroSpace) {p : (hermitianRForm 𝓔 0).SymmCat}
     (f g : p ⟶ (y.1 : (hermitianRForm 𝓔 0).SymmCat)) : f = g :=
   SymmCat.hom_ext _ (y.2.eq_of_tgt _ _)
@@ -98,7 +97,7 @@ noncomputable def mapDeloop (Φ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualClose
   MonoidHom.toAdditive (realizationPiMap (Φ.mapHermitianR hD hc)
     (ZeroSpace.isometry _ (Φ.isZero_mapHermitianR hD hc x) y))
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [𝓔.w.IsMultiplicative]
+omit [𝓔.w.IsMultiplicative]
   [𝓔'.w.IsMultiplicative] [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] in
 /-- An isomorphism of form functors is an isometry on forms. -/
 theorem isometry_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (e : DualityData.Hom.Iso Φ.G Ψ.G) {X Y : C}
@@ -132,7 +131,7 @@ theorem mapDeloop_eq_of_iso (Φ Ψ : FormFunctor 𝓔 𝓔') (hD : 𝓔.IsDualCl
     (ZeroSpace.isometry _ (Ψ.isZero_mapHermitianR hD hc x) y)
   exact congrArg MonoidHom.toAdditive ((congrArg _ (ZeroSpace.hom_eq _ _ _)).trans h)
 
-omit [HasBinaryBiproducts C] [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso] in
+omit [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso] in
 theorem isometry_id {X Y : C} (φ : X ⟶ 𝓔.duality.D.obj (op Y)) :
     𝟙 X ≫ φ ≫ 𝓔.duality.D.map (𝟙 Y).op = φ ≫ 𝟙 _ := by
   simp
@@ -156,8 +155,7 @@ theorem mapDeloop_id (hD : 𝓔.IsDualClosed) (hc : 𝓔.ConfDualClosed) (x : �
   exact congrArg MonoidHom.toAdditive ((congrArg _ (ZeroSpace.hom_eq _ _ _)).trans
     (h.trans (realizationPiMap_id _)))
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [HasBinaryBiproducts C'']
-  [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔''.w.IsMultiplicative]
+omit [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔''.w.IsMultiplicative]
   [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso] in
 theorem isometry_comp (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔'') {X Y : C}
     (φ : X ⟶ 𝓔.duality.D.obj (op Y)) :
@@ -292,7 +290,7 @@ instance {D : Type*} [Category D] [Preadditive D] [LocallySmall.{w} D] (𝓕 : F
 
 namespace FormCategory
 
-variable [HasBinaryBiproducts C] (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso]
+variable (𝓔 : FormCategory C) [𝓔.w.IsMultiplicative] [𝓔.w.RespectsIso]
   [𝓔.obj.IsClosedUnderIsomorphisms]
 
 omit [𝓔.obj.IsClosedUnderIsomorphisms] in

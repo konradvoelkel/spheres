@@ -81,10 +81,15 @@ lemma continuous_proj (hp : Continuous p) : Continuous (proj : DoubleCyl U p →
 /-- What the homotopy equivalence is built from: the section `s` of `p` over the open `O`, and the
 function `l`, `1` on a neighbourhood `N` of the complement of `U` and `0` off a closed `C ⊆ O`. -/
 structure Datum (U : Set X) (p : V → X) where
+  /-- The section of `p` over `O`. -/
   s : X → V
+  /-- The open set on which `s` is a section. -/
   O : Set X
+  /-- The neighbourhood of the complement of `U` on which `l` is `1`. -/
   N : Set X
+  /-- The closed subset of `O` off which `l` is `0`. -/
   C : Set X
+  /-- The function that separates the complement of `U` from the complement of `C`. -/
   l : C(X, I)
   isOpen_U : IsOpen U
   isOpen_O : IsOpen O

@@ -133,9 +133,9 @@ end DualityData
 
 namespace FormCategory
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
-  {C'' : Type u} [Category.{v} C''] [Preadditive C''] [HasBinaryBiproducts C'']
+variable {C : Type u} [Category.{v} C] [Preadditive C]
+  {C' : Type u} [Category.{v} C'] [Preadditive C']
+  {C'' : Type u} [Category.{v} C''] [Preadditive C'']
 
 namespace FormFunctor
 
@@ -156,17 +156,12 @@ noncomputable def comp {𝓔 : FormCategory C} {𝓔' : FormCategory C'} {𝓔''
 
 variable {𝓔 : FormCategory C} {𝓔' : FormCategory C'} {𝓔'' : FormCategory C''}
 
-omit [HasBinaryBiproducts C] in
-theorem mapSpace_id [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities]
-    [𝓔.obj.IsClosedUnderIsomorphisms] (hD : 𝓔.IsDualClosed) (p : 𝓔.SymmetricSpace) :
+theorem mapSpace_id [𝓔.w.RespectsIso] (hD : 𝓔.IsDualClosed) (p : 𝓔.SymmetricSpace) :
     (FormFunctor.id 𝓔).mapSpace hD p = p :=
   Subtype.ext (congrArg (Sigma.mk _) (Category.comp_id _))
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [HasBinaryBiproducts C''] in
-theorem mapSpace_comp [𝓔'.w.RespectsIso] [𝓔'.w.ContainsIdentities]
-    [𝓔'.obj.IsClosedUnderIsomorphisms] [𝓔''.w.RespectsIso] [𝓔''.w.ContainsIdentities]
-    [𝓔''.obj.IsClosedUnderIsomorphisms] (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔'')
-    (hD : 𝓔.IsDualClosed) (hD' : 𝓔'.IsDualClosed) (p : 𝓔.SymmetricSpace) :
+theorem mapSpace_comp [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso] (Φ : FormFunctor 𝓔 𝓔')
+    (Ψ : FormFunctor 𝓔' 𝓔'') (hD : 𝓔.IsDualClosed) (hD' : 𝓔'.IsDualClosed) (p : 𝓔.SymmetricSpace) :
     (Φ.comp Ψ).mapSpace hD p = Ψ.mapSpace hD' (Φ.mapSpace hD p) :=
   Subtype.ext (congrArg (Sigma.mk _) (by
     change Ψ.G.F.map (Φ.G.F.map p.1.2) ≫ Ψ.G.F.map (Φ.G.φX p.1.1).hom ≫
@@ -176,7 +171,8 @@ theorem mapSpace_comp [𝓔'.w.RespectsIso] [𝓔'.w.ContainsIdentities]
 
 section Maps
 
-variable [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities] [𝓔.obj.IsClosedUnderIsomorphisms]
+variable [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [HasBinaryBiproducts C'']
+  [𝓔.w.RespectsIso] [𝓔.w.ContainsIdentities] [𝓔.obj.IsClosedUnderIsomorphisms]
   [𝓔'.w.RespectsIso] [𝓔'.w.ContainsIdentities] [𝓔'.obj.IsClosedUnderIsomorphisms]
   [𝓔''.w.RespectsIso] [𝓔''.w.ContainsIdentities] [𝓔''.obj.IsClosedUnderIsomorphisms]
   (hD : 𝓔.IsDualClosed) (hD' : 𝓔'.IsDualClosed)

@@ -96,23 +96,21 @@ end SymmCat
 
 namespace FormFunctor
 
-variable {C : Type u} [Category.{v} C] [Preadditive C] [HasBinaryBiproducts C]
-  {C' : Type u} [Category.{v} C'] [Preadditive C'] [HasBinaryBiproducts C']
-  {C'' : Type u} [Category.{v} C''] [Preadditive C''] [HasBinaryBiproducts C'']
+variable {C : Type u} [Category.{v} C] [Preadditive C]
+  {C' : Type u} [Category.{v} C'] [Preadditive C']
+  {C'' : Type u} [Category.{v} C''] [Preadditive C'']
   {𝓔 : FormCategory C} {𝓔' : FormCategory C'} {𝓔'' : FormCategory C''}
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] in
 theorem ext_G {Φ Ψ : FormFunctor 𝓔 𝓔'} (h : Φ.G = Ψ.G) : Φ = Ψ := by
   cases Φ; cases Ψ; cases h; rfl
 
 variable [𝓔.w.IsMultiplicative] [𝓔'.w.IsMultiplicative] [𝓔''.w.IsMultiplicative]
   [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso]
 
-omit [HasBinaryBiproducts C] [𝓔.w.RespectsIso] in
+omit [𝓔.w.RespectsIso] in
 theorem mapWaldhausenS_id : (FormFunctor.id 𝓔).mapWaldhausenS = 𝟙 _ := rfl
 
-omit [HasBinaryBiproducts C] [HasBinaryBiproducts C'] [HasBinaryBiproducts C'']
-  [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso] in
+omit [𝓔.w.RespectsIso] [𝓔'.w.RespectsIso] [𝓔''.w.RespectsIso] in
 theorem mapWaldhausenS_comp (Φ : FormFunctor 𝓔 𝓔') (Ψ : FormFunctor 𝓔' 𝓔'') :
     (Φ.comp Ψ).mapWaldhausenS = Φ.mapWaldhausenS ≫ Ψ.mapWaldhausenS := rfl
 

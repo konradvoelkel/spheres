@@ -45,9 +45,13 @@ namespace AtlasOfSpheres
 
 /-- `u`-small data of a multispan of open subschemes of affine schemes from a family `A`. -/
 structure AffineGlueDatum {ι : Type u} (A : ι → CommRingCat.{u}) : Type u where
+  /-- The number of affine schemes. -/
   n : ℕ
+  /-- Their members of the family. -/
   a : ULift.{u} (Fin n) → ι
+  /-- The open part of the `i`-th one that is glued to the `j`-th. -/
   O : ∀ i _j : ULift.{u} (Fin n), (Spec (A (a i))).Opens
+  /-- The transition maps. -/
   φ : ∀ i j : ULift.{u} (Fin n), (O i j).toScheme ⟶ Spec (A (a j))
 
 namespace AffineGlueDatum

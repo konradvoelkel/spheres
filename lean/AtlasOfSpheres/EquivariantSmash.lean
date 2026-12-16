@@ -167,7 +167,7 @@ noncomputable def ofMap (f : BasedEquivariantMaps G W w₀ X x₀) : EquivLoop G
 omit [CompactSpace Y] [T2Space Y] [CompactSpace W] [T2Space W] in
 @[simp]
 theorem ofMap_apply (f : BasedEquivariantMaps G W w₀ X x₀) (t : I^N) (y : Y) :
-    ((hΨ.ofMap (hx₀ := hx₀) f).1 t).1 y = f.1 (Ψ (t, y)) :=
+    (hΨ.ofMap (hx₀ := hx₀) f t).1 y = f.1 (Ψ (t, y)) :=
   rfl
 
 /-- **The exponential law**, on points: generalized loops `Iᴺ → Map_*(Y, X)^G` are based `G`-maps
@@ -179,7 +179,7 @@ noncomputable def loopEquiv : EquivLoop G Y X y₀ x₀ N hx₀ ≃ BasedEquivar
     hΨ.toMap_apply γ t y
   right_inv f := Subtype.ext <| ContinuousMap.ext fun w => by
     obtain ⟨⟨t, y⟩, rfl⟩ := hΨ.surjective w
-    rw [toMap_apply, ofMap_apply]
+    exact (hΨ.toMap_apply _ t y).trans (hΨ.ofMap_apply f t y)
 
 omit [CompactSpace Y] [T2Space Y] [CompactSpace W] [T2Space W] in
 /-- A map `W → X` that reads a family of based `G`-maps `Y → X` along `Ψ` is a based `G`-map. -/
