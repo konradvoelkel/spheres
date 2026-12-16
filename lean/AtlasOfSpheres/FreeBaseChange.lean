@@ -26,17 +26,6 @@ variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R'] {R'' : Type u} [C
 
 /-! ## Base change -/
 
-theorem isHomotopyEquiv_map {C : Type w} {C' : Type w'} [Category.{v} C] [Preadditive C]
-    [Category.{v'} C'] [Preadditive C'] (F : C ⥤ C') [F.Additive]
-    {E E' : CochainComplex C ℤ} {f : E ⟶ E'}
-    (hf : isHomotopyEquiv C f) : isHomotopyEquiv C' ((F.mapHomologicalComplex _).map f) := by
-  obtain ⟨g, ⟨h₁⟩, ⟨h₂⟩⟩ := hf
-  refine ⟨(F.mapHomologicalComplex _).map g, ⟨?_⟩, ⟨?_⟩⟩
-  · exact (Homotopy.ofEq (Functor.map_comp _ _ _).symm).trans
-      ((F.mapHomotopy h₁).trans (Homotopy.ofEq (CategoryTheory.Functor.map_id _ _)))
-  · exact (Homotopy.ofEq (Functor.map_comp _ _ _).symm).trans
-      ((F.mapHomotopy h₂).trans (Homotopy.ofEq (CategoryTheory.Functor.map_id _ _)))
-
 theorem isContractible_map {C : Type w} {C' : Type w'} [Category.{v} C] [Preadditive C]
     [Category.{v'} C'] [Preadditive C'] (F : C ⥤ C') [F.Additive] {E : CochainComplex C ℤ}
     (hE : IsContractible E) :
@@ -50,7 +39,7 @@ noncomputable def freeBaseChange (φ : R →+* R') (j : ℤ) :
     FormFunctor (freePerf R j) (freePerf R' j) where
   G := (baseChangeHom φ).shifted j
   obj _ hE := isBoundedComplex_map _ hE
-  w _ _ _ _ _ hf := isHomotopyEquiv_map (baseChange φ) hf
+  w _ _ _ _ _ hf := (baseChange φ).homotopyEquivalences_mapHomologicalComplex_map _ hf
   conf _ hS _ _ _ n := ⟨(hS n).some.map (baseChange φ)⟩
 
 /-- Base change of contractible complexes. -/
@@ -58,7 +47,7 @@ noncomputable def freeBaseChangeAcyclic (φ : R →+* R') (j : ℤ) :
     FormFunctor (freeAcyclic R j) (freeAcyclic R' j) where
   G := (baseChangeHom φ).shifted j
   obj _ hE := ⟨isBoundedComplex_map _ hE.1, isContractible_map (baseChange φ) hE.2⟩
-  w _ _ _ _ _ hf := isHomotopyEquiv_map (baseChange φ) hf
+  w _ _ _ _ _ hf := (baseChange φ).homotopyEquivalences_mapHomologicalComplex_map _ hf
   conf _ hS _ _ _ n := ⟨(hS n).some.map (baseChange φ)⟩
 
 /-- The inclusion of the contractible complexes. -/
@@ -102,7 +91,7 @@ noncomputable def bottFunctor (s : R) (j : ℤ) :
     FormFunctor (freePerf R j) (freePerf R (j + 1)) where
   G := bottHom s j
   obj _ hE := isBoundedComplex_cone s hE
-  w _ _ _ _ _ hf := isHomotopyEquiv_cone s hf
+  w _ _ _ _ _ hf := homotopyEquivalences_cone s hf
   conf _ hS _ _ _ := isDegreewiseSplit_cone s _ hS
 
 /-- The Bott form functor on contractible complexes. -/
@@ -110,7 +99,7 @@ noncomputable def bottFunctorAcyclic (s : R) (j : ℤ) :
     FormFunctor (freeAcyclic R j) (freeAcyclic R (j + 1)) where
   G := bottHom s j
   obj _ hE := ⟨isBoundedComplex_cone s hE.1, isContractible_cone s hE.2⟩
-  w _ _ _ _ _ hf := isHomotopyEquiv_cone s hf
+  w _ _ _ _ _ hf := homotopyEquivalences_cone s hf
   conf _ hS _ _ _ := isDegreewiseSplit_cone s _ hS
 
 /-- The Bott form functor of a unit has contractible values. -/
@@ -118,7 +107,7 @@ noncomputable def bottFunctorUnit {s : R} (hs : IsUnit s) (j : ℤ) :
     FormFunctor (freePerf R j) (freeAcyclic R (j + 1)) where
   G := bottHom s j
   obj E hE := ⟨isBoundedComplex_cone s hE, isContractible_cone_of_isUnit s hs E⟩
-  w _ _ _ _ _ hf := isHomotopyEquiv_cone s hf
+  w _ _ _ _ _ hf := homotopyEquivalences_cone s hf
   conf _ hS _ _ _ := isDegreewiseSplit_cone s _ hS
 
 /-! ## The strict identities -/
@@ -207,7 +196,7 @@ theorem baseChange_swapHom (φ : R →+* R') (s : R) (j : ℤ) (E : CochainCompl
     (n : ℤ) : (baseChange φ).map (swapHom s j E n) =
       swapHom (φ s) j (((baseChange φ).mapHomologicalComplex _).obj E) n := by
   refine (baseChange_blk φ _ _ _ _).trans ?_
-  rw [swapHom, DualityData.map_sign, baseChange_tw, baseChange_tw, Functor.map_zero,
+  rw [swapHom, Functor.map_units_smul, baseChange_tw, baseChange_tw, Functor.map_zero,
     Functor.map_zero]
 
 /-- The Bott form functor commutes with base change. -/

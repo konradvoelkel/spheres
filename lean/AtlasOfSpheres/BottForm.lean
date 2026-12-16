@@ -202,14 +202,21 @@ theorem isBoundedComplex_cone {E : CochainComplex (BasedFree R) ℤ} (hE : IsBou
   obtain ⟨a, b, h⟩ := hE
   exact ⟨a - 1, b, fun n hn ↦ isZero_sum (h _ (by omega)) (h _ (by omega))⟩
 
-theorem isHomotopyEquiv_cone {E F : CochainComplex (BasedFree R) ℤ} {f : E ⟶ F}
-    (hf : isHomotopyEquiv _ f) : isHomotopyEquiv _ (coneMap s f) := by
-  obtain ⟨g, ⟨h₁⟩, ⟨h₂⟩⟩ := hf
-  refine ⟨coneMap s g, ⟨?_⟩, ⟨?_⟩⟩
-  · exact (Homotopy.ofEq ((coneFunctor s).map_comp f g).symm).trans
-      ((coneHomotopy s h₁).trans (Homotopy.ofEq ((coneFunctor s).map_id E)))
-  · exact (Homotopy.ofEq ((coneFunctor s).map_comp g f).symm).trans
-      ((coneHomotopy s h₂).trans (Homotopy.ofEq ((coneFunctor s).map_id F)))
+/-- The cone of a homotopy equivalence. -/
+def coneHomotopyEquiv {E F : CochainComplex (BasedFree R) ℤ} (e : HomotopyEquiv E F) :
+    HomotopyEquiv (cone s E) (cone s F) where
+  hom := coneMap s e.hom
+  inv := coneMap s e.inv
+  homotopyHomInvId := (Homotopy.ofEq ((coneFunctor s).map_comp _ _).symm).trans
+    ((coneHomotopy s e.homotopyHomInvId).trans (Homotopy.ofEq ((coneFunctor s).map_id E)))
+  homotopyInvHomId := (Homotopy.ofEq ((coneFunctor s).map_comp _ _).symm).trans
+    ((coneHomotopy s e.homotopyInvHomId).trans (Homotopy.ofEq ((coneFunctor s).map_id F)))
+
+theorem homotopyEquivalences_cone {E F : CochainComplex (BasedFree R) ℤ} {f : E ⟶ F}
+    (hf : HomologicalComplex.homotopyEquivalences _ _ f) :
+    HomologicalComplex.homotopyEquivalences _ _ (coneMap s f) := by
+  obtain ⟨e, rfl⟩ := hf
+  exact ⟨coneHomotopyEquiv s e, rfl⟩
 
 /-! ### The form of degree one -/
 
@@ -389,8 +396,8 @@ theorem swap_compat (E : CochainComplex (BasedFree R) ℤ) :
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
   have e₄ : tw E p (-j - (-j - p)) ≫ tw E (-j - (-j - p)) (-j - (-(j + 1) - p + 1)) =
       tw E p (-j - (-(j + 1) - p + 1)) := tw_comp E (by omega)
-  rw [DualityData.sign_comp, DualityData.comp_sign, DualityData.comp_sign, DualityData.comp_sign,
-    DualityData.sign_comp, DualityData.comp_sign, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
+  rw [Linear.comp_units_smul, Linear.units_smul_comp, Linear.units_smul_comp, Linear.units_smul_comp,
+    Linear.comp_units_smul, Linear.units_smul_comp, e₁, e₂, e₃, e₄, smul_smul, smul_smul, ← sign₁,
     sign₂, mul_comm (-(j + 1) - p).negOnePow, mul_comm p.negOnePow]
 
 /-- **The form functor `[𝒪 —s→ 𝒪] ⊗ -`**, from the shift `j` to the shift `j + 1`. -/

@@ -6,7 +6,7 @@ import AtlasOfSpheres.BasedFreeModules
 Written by Claude (Anthropic) and checked by Lean; not generated from the atlas data. Mathlib and
 TauCeti only, no `sorry`, no axioms beyond the standard three.
 
-* `isHomotopyEquiv C`, `IsContractible`: homotopy equivalences and contractible complexes.
+* `IsContractible`: the contractible complexes.
 * `freePerf R j`: the bounded complexes of based free modules with the duality `Hom(-, R[j])`, the
   homotopy equivalences as weak equivalences and the degreewise split sequences as conflations.
 * `freeAcyclic R j`: the same with the contractible complexes only.
@@ -25,29 +25,6 @@ section Equivalences
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The homotopy equivalences of cochain complexes. -/
-def isHomotopyEquiv (C : Type u) [Category.{v} C] [Preadditive C] :
-    MorphismProperty (CochainComplex C ℤ) :=
-  fun E F f ↦ ∃ g : F ⟶ E, Nonempty (Homotopy (f ≫ g) (𝟙 E)) ∧ Nonempty (Homotopy (g ≫ f) (𝟙 F))
-
-instance : (isHomotopyEquiv C).IsMultiplicative where
-  id_mem E := ⟨𝟙 E, ⟨Homotopy.ofEq (Category.comp_id _)⟩, ⟨Homotopy.ofEq (Category.comp_id _)⟩⟩
-  comp_mem {E F G} f g := by
-    rintro ⟨f', ⟨h₁⟩, ⟨h₂⟩⟩ ⟨g', ⟨k₁⟩, ⟨k₂⟩⟩
-    refine ⟨g' ≫ f', ⟨?_⟩, ⟨?_⟩⟩
-    · exact (Homotopy.ofEq (by simp)).trans
-        (((k₁.compLeft f).compRight f').trans ((Homotopy.ofEq (by simp)).trans h₁))
-    · exact (Homotopy.ofEq (by simp)).trans
-        (((h₂.compLeft g').compRight g).trans ((Homotopy.ofEq (by simp)).trans k₂))
-
-theorem isHomotopyEquiv_of_isIso {E F : CochainComplex C ℤ} (f : E ⟶ F) [IsIso f] :
-    isHomotopyEquiv C f :=
-  ⟨inv f, ⟨Homotopy.ofEq (IsIso.hom_inv_id f)⟩, ⟨Homotopy.ofEq (IsIso.inv_hom_id f)⟩⟩
-
-instance : (isHomotopyEquiv C).RespectsIso where
-  precomp _ _ _ hg := (isHomotopyEquiv C).comp_mem _ _ (isHomotopyEquiv_of_isIso _) hg
-  postcomp _ _ _ hg := (isHomotopyEquiv C).comp_mem _ _ hg (isHomotopyEquiv_of_isIso _)
-
 /-- The contractible complexes. -/
 def IsContractible : ObjectProperty (CochainComplex C ℤ) :=
   fun E ↦ Nonempty (Homotopy (𝟙 E) 0)
@@ -65,21 +42,24 @@ variable (R : Type u) [CommRing R] (j : ℤ)
 noncomputable def freePerf : FormCategory (CochainComplex (BasedFree R) ℤ) where
   obj := IsBoundedComplex
   duality := (BasedFree.duality R).shifted j
-  w := isHomotopyEquiv (BasedFree R)
+  w := HomologicalComplex.homotopyEquivalences (BasedFree R) (.up ℤ)
   conf := IsDegreewiseSplit
 
 /-- The contractible objects of `freePerf R j`. -/
 noncomputable def freeAcyclic : FormCategory (CochainComplex (BasedFree R) ℤ) where
   obj := IsBoundedComplex ⊓ IsContractible
   duality := (BasedFree.duality R).shifted j
-  w := isHomotopyEquiv (BasedFree R)
+  w := HomologicalComplex.homotopyEquivalences (BasedFree R) (.up ℤ)
   conf := IsDegreewiseSplit
 
-instance : (freePerf R j).w.IsMultiplicative := inferInstanceAs (isHomotopyEquiv _).IsMultiplicative
-instance : (freePerf R j).w.RespectsIso := inferInstanceAs (isHomotopyEquiv _).RespectsIso
+instance : (freePerf R j).w.IsMultiplicative :=
+  inferInstanceAs (HomologicalComplex.homotopyEquivalences _ _).IsMultiplicative
+instance : (freePerf R j).w.RespectsIso :=
+  inferInstanceAs (HomologicalComplex.homotopyEquivalences _ _).RespectsIso
 instance : (freeAcyclic R j).w.IsMultiplicative :=
-  inferInstanceAs (isHomotopyEquiv _).IsMultiplicative
-instance : (freeAcyclic R j).w.RespectsIso := inferInstanceAs (isHomotopyEquiv _).RespectsIso
+  inferInstanceAs (HomologicalComplex.homotopyEquivalences _ _).IsMultiplicative
+instance : (freeAcyclic R j).w.RespectsIso :=
+  inferInstanceAs (HomologicalComplex.homotopyEquivalences _ _).RespectsIso
 
 variable {R j}
 
@@ -113,13 +93,13 @@ noncomputable def dualHomotopy {C : Type u} [Category.{v} C] [Preadditive C] (δ
     have h₁ : (δ.dual j F).d n (n + 1) ≫ ((n + 1).negOnePow •
         δ.D.map (h.hom (-j - n) (-j - (n + 1))).op) =
         δ.D.map (h.hom (-j - n) (-j - (n + 1)) ≫ F.d (-j - (n + 1)) (-j - n)).op := by
-      erw [dual_d' δ j F rfl, DualityData.sign_comp, DualityData.comp_sign, smul_smul,
+      erw [dual_d' δ j F rfl, Linear.comp_units_smul, Linear.units_smul_comp, smul_smul,
         Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp]
     have h₂ : (n.negOnePow • δ.D.map (h.hom (-j - (n - 1)) (-j - n)).op) ≫
         (δ.dual j E).d (n - 1) n =
         δ.D.map (E.d (-j - n) (-j - (n - 1)) ≫ h.hom (-j - (n - 1)) (-j - n)).op := by
-      erw [dual_d' δ j E (show n - 1 + 1 = n by omega), DualityData.sign_comp,
-        DualityData.comp_sign, smul_smul, Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp]
+      erw [dual_d' δ j E (show n - 1 + 1 = n by omega), Linear.comp_units_smul,
+        Linear.units_smul_comp, smul_smul, Int.units_mul_self, one_smul, ← δ.D.map_comp, ← op_comp]
     refine Eq.trans ?_ (congrArg₂ (· + ·) ((key _).trans (congrArg₂ (· + ·) h₁ h₂)) rfl).symm
     change δ.D.map (f.f (-j - n)).op = _ + _ + δ.D.map (g.f (-j - n)).op
     rw [hc, op_add, op_add, δ.D.map_add, δ.D.map_add]
