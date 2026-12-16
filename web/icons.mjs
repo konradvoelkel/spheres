@@ -57,7 +57,7 @@ for (const [out, src, size, pad] of JOBS) {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
     `<!doctype html><html><body style="margin:0;background:#fff;width:${size}px;height:${size}` +
-      `px;display:flex;align-items:center;justify-content:center">\n` +
+      'px;display:flex;align-items:center;justify-content:center">\n' +
       `<img alt="" style="width:${inner}px;height:${inner}px;object-fit:contain" src="data:image/svg+xml;base64,` +
       `${Buffer.from(svg).toString("base64")}"></body></html>`,
   );

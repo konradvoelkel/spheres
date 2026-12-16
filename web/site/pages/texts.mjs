@@ -25,7 +25,7 @@ const textVars = {
   logo: {
     html:
       `<img class="about-logo" src="/assets/logo.svg" alt="${esc(OG_LOGO)}" title="Il faut imaginer Sisyphe ` +
-      `heureux" width="300" height="236">`,
+      'heureux" width="300" height="236">',
   },
   entries: B.counts.entries,
   families: B.counts.families,
@@ -62,8 +62,8 @@ textVars.cite_atlas = { html: citeBlock("cite-atlas", citeArgs("spheres", CIT.ti
 // bases it lies below (`specializes`: their entries reach it, as far as their hypotheses allow) and its description.
 textVars.bases_table = {
   html:
-    `<div class="tablewrap"><table class="bases"><thead><tr><th scope="col">Base</th><th scope="col">Atlases</th>` +
-    `<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>` +
+    '<div class="tablewrap"><table class="bases"><thead><tr><th scope="col">Base</th><th scope="col">Atlases</th>' +
+    '<th scope="col">Takes the entries of</th><th scope="col">What the atlas assumes</th></tr></thead><tbody>' +
     V.bases
       .filter((b) => ATLAS_ORDER.some((aid) => atlases[aid].bases.includes(b.id)))
       .map((b) => {
@@ -81,13 +81,13 @@ textVars.bases_table = {
         );
       })
       .join("") +
-    `</tbody></table></div>`,
+    "</tbody></table></div>",
 };
 // /conventions/, "The signs of the atlases" (web/lib/signs.mjs).
 textVars.signs_table = {
   html:
-    `<div class="tablewrap"><table><thead><tr><th scope="col">Atlas</th>` +
-    `<th scope="col">What its sign says</th></tr></thead><tbody>` +
+    '<div class="tablewrap"><table><thead><tr><th scope="col">Atlas</th>' +
+    '<th scope="col">What its sign says</th></tr></thead><tbody>' +
     [
       [
         "motivic_stable",
@@ -104,7 +104,7 @@ textVars.signs_table = {
       .filter(([aid]) => atlases[aid])
       .map(([aid, what]) => `<tr><td><a href="${atlasPath(aid)}">${atlasTag(aid)}</a></td><td>${esc(what)}</td></tr>`)
       .join("") +
-    `</tbody></table></div>`,
+    "</tbody></table></div>",
 };
 // /data/ (research/archive/data-api.md, Konrad 2026-12-07): the cells files written by scripts/export_cells.py beside the bundle,
 // one with every atlas and one per atlas, listed with their counts and sizes; copied into dist/data/ below.
@@ -118,16 +118,16 @@ const fileRow = (href, what, cells, values, buf) =>
   `<td>${sizeText(buf.length)}, ${sizeText(gzipSync(buf).length)} gzipped</td></tr>`;
 textVars.data_files = {
   html:
-    `<div class="tablewrap"><table class="data-files"><thead><tr><th scope="col">File in <code>/data/</code>` +
-    `</th><th scope="col">Atlas</th><th scope="col">Cells</th><th scope="col">Values</th>` +
-    `<th scope="col">Size</th></tr></thead><tbody>` +
+    '<div class="tablewrap"><table class="data-files"><thead><tr><th scope="col">File in <code>/data/</code>' +
+    '</th><th scope="col">Atlas</th><th scope="col">Cells</th><th scope="col">Values</th>' +
+    '<th scope="col">Size</th></tr></thead><tbody>' +
     CELL_FILES.map((f) => {
       const buf = readFileSync(join(DATA_DIR, f));
       const d = JSON.parse(buf.toString("utf8"));
       const what = f === "cells.json" ? "all" : inline(d.atlases[0].label, f);
       return fileRow(`/data/${f}`, what, d.counts.cells, d.counts.values, buf);
     }).join("") +
-    `</tbody></table></div>`,
+    "</tbody></table></div>",
 };
 textVars.data_example = {
   html: `<pre><code>${esc(`import json, urllib.request

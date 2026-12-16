@@ -56,10 +56,10 @@ page("/maps/", {
           body:
             `<p><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="` +
             `${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a>` +
-            ((rulesOn(m.id).length
+            (rulesOn(m.id).length
               ? ` · <a href="#rules-${m.id}">${plural(rulesOn(m.id).length, "map rule")}</a>`
               : "") +
-              `</p><p>${inline(m.description || "", m.id)}</p>`) +
+            `</p><p>${inline(m.description || "", m.id)}</p>` +
             "<p>Exists over: " +
             (m.bases
               ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ")
@@ -72,7 +72,7 @@ page("/maps/", {
       )
       .join("") +
     "\n" +
-    `<h2 id="map-rules">Map rules</h2><p>What is known about a map on a whole region of cells, by map.</p>` +
+    '<h2 id="map-rules">Map rules</h2><p>What is known about a map on a whole region of cells, by map.</p>' +
     V.maps
       .filter((m) => rulesOn(m.id).length)
       .map(
@@ -93,11 +93,11 @@ page("/maps/", {
                   `<dt>Property</dt><dd>${PROP_LABEL[r.property]}` +
                   (r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : "") +
                   `${esc(afterParen(r))}</dd><dt>Cells</dt><dd>${r.edge_count}</dd>` +
-                  ((LEAN_BY.statements[r.id]
+                  (LEAN_BY.statements[r.id]
                     ? `<dt>Lean</dt><dd><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span ` +
                       `class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span></dd>`
                     : "") +
-                    "</dl>") +
+                  "</dl>" +
                   `${citeList(r.citations, r.id)}<p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>` +
                   (WRITE
                     ? `<p>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></p>`

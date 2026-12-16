@@ -78,18 +78,18 @@ export function consoleBar(a) {
   // JavaScript can use are in the page from the start, so that nothing moves when app.js runs (SEO audit 2026-12-07:
   // CLS 0.64 on desktop); without JavaScript, assets/nojs.css hides them.
   return (
-    `<nav class="lcars" data-folded aria-label="Atlases, base and view">\n` +
-    `<button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false">` +
-    `<span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>\n` +
+    '<nav class="lcars" data-folded aria-label="Atlases, base and view">\n' +
+    '<button type="button" class="lc-toggle" data-lc-toggle data-js aria-expanded="false">' +
+    '<span class="lc-cap">Atlas</span><span data-lc-summary></span><span aria-hidden="true">▾</span></button>\n' +
     `<div class="lc-row lc-atlases"><span class="lc-cap">Atlas</span>${atl}</div>\n` +
-    `<div class="lc-row" data-js><span class="lc-cap">Base</span>` +
+    '<div class="lc-row" data-js><span class="lc-cap">Base</span>' +
     `<div class="lc-btns" role="group" aria-label="Base">${bs}</div></div>\n` +
-    `<div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span>` +
+    '<div class="lc-row" data-js><span class="lc-cap" title="Coefficients">Coeff.</span>' +
     `<div class="lc-btns" role="group" aria-label="Coefficients">${coefButtons(a)}</div></div>\n` +
-    `<div class="lc-row" data-js><span class="lc-cap">Show</span>` +
+    '<div class="lc-row" data-js><span class="lc-cap">Show</span>' +
     `<div class="lc-btns" role="group" aria-label="Show">${ls}</div></div>\n` +
-    `<div class="lc-foot"><p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the ` +
-    `cells mean</a></p><p class="lc-status" id="lc-status" aria-live="polite"></p></div>\n` +
+    '<div class="lc-foot"><p class="lc-legend"><a href="/conventions/#legend-of-the-grid">What the marks in the ' +
+    'cells mean</a></p><p class="lc-status" id="lc-status" aria-live="polite"></p></div>\n' +
     "</nav>"
   );
 }

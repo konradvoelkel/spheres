@@ -61,12 +61,12 @@ function openGuess(c) {
     .map(
       (g) =>
         `<p class="open-guess"><span class="guess-val">${tex(g.latex, false, "open guess")}` +
-        `<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">wild guess, not mathematics: ` +
+        '<span class="glyph" aria-hidden="true">⚂</span></span> <span class="legend">wild guess, not mathematics: ' +
         `${esc(g.why)}` +
-        ((gs.size > 1 || [...gs.values()][0].bases.length < c.bases.length
+        (gs.size > 1 || [...gs.values()][0].bases.length < c.bases.length
           ? ` (over ${g.bases.map(baseLabel).join(", ")})`
           : "") +
-          "</span></p>"),
+        "</span></p>",
     )
     .join("");
 }
@@ -108,18 +108,18 @@ page("/open/", {
   description: "Conjectures and open cells across the atlases, with what the other atlases say about each.",
   sub: OPEN_SUB,
   body:
-    `<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional ` +
+    '<h1>Open problems</h1><p class="lede">Problems of the field with their history, conjectures, conditional ' +
     "results and cells the atlases do not determine, with the constraints coming from the other atlases through " +
     "the maps. A conjecture that is proved over some base (for example in characteristic 0) appears with that base " +
     "in its own atlas.</p>\n" +
     (PROBLEMS.length
-      ? `<h2 id="problems">Problems and their history</h2>` +
+      ? '<h2 id="problems">Problems and their history</h2>' +
         "<p>Problems of the field that have no cell of their own, open or settled, with the steps that settled " +
         "them.</p>" +
         PROBLEMS_ORDERED.map(
           (p, j) =>
             (j === nOpenProblems && j
-              ? `<p class="legend problems-settled">Settled, with the steps that settled them:</p>`
+              ? '<p class="legend problems-settled">Settled, with the steps that settled them:</p>'
               : "") +
             `<section class="problem"><h3 id="problem-${esc(p.id)}">${inline(p.title, p.id)} ` +
             `${problemBadge(p.status)} ${verifBadge(p.verification)}</h3>` +
@@ -128,7 +128,7 @@ page("/open/", {
         ).join("")
       : "") +
     "\n" +
-    `<h2 id="conjectures">Conjectures and open results</h2><ul>` +
+    '<h2 id="conjectures">Conjectures and open results</h2><ul>' +
     openItems
       .map((it) => {
         const [kind] = kindOf(it.id);
@@ -139,7 +139,7 @@ page("/open/", {
       })
       .join("") +
     "</ul>\n" +
-    `<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, ` +
+    '<h2 id="open-cells">Open cells by atlas</h2><p>Every cell the atlases do not determine, one page per atlas, ' +
     "each cell with its wild guess and what the other atlases say about it.</p>\n" +
     "<ul>" +
     openAtlases
@@ -163,7 +163,7 @@ const OPEN_ATLAS_SUB = subnav("Open cells by atlas", [
   ],
 ]);
 const GUESS_INTRO =
-  `<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the ` +
+  '<p>Beside each open cell, marked <span class="glyph-guess" aria-hidden="true">⚂</span>, is the wild guess the ' +
   "explorer shows when the cell is clicked: what another atlas says at the corresponding cell, as if the map in " +
   "between were an isomorphism, a conjecture from the literature first; where no other atlas says anything, ℤ/2, " +
   "the commonest answer. A guess never contradicts what is known of the group: where the other atlas's value does " +
@@ -185,12 +185,12 @@ for (const aid of openAtlases) {
     body:
       `<h1 id="open-${aid}">Open cells: ${esc(atlasHead(aid))}</h1><p class="lede">The ${plural(cs.length, "cell")}` +
       " of this atlas that the atlas does not determine, with the constraints coming from the other atlases " +
-      `through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the ` +
+      'through the maps. The <a href="/open/">open problems</a> page has the problems of the field and the ' +
       `conjectures; the <a href="${atlasPath(aid)}">atlas</a> shows them in the grid.</p>\n` +
       `${GUESS_INTRO}<div class="tablewrap"><table class="open-cells"><thead><tr><th scope="col">Cell</th><th ` +
-      `scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span>` +
-      `</th><th scope="col">Bases</th><th scope="col">Status</th>` +
-      `<th scope="col">What the other atlases say</th></tr></thead><tbody>` +
+      'scope="col"><span aria-hidden="true">⚂ </span>Wild guess <span class="legend">(not mathematics)</span>' +
+      '</th><th scope="col">Bases</th><th scope="col">Status</th>' +
+      '<th scope="col">What the other atlases say</th></tr></thead><tbody>' +
       cs
         .map(
           (c) =>

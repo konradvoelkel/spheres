@@ -148,6 +148,7 @@ export function defaultTrail(path, title) {
   else if (top && path !== `/${top}/` && SECTION_TITLES[top]) trail.push([SECTION_TITLES[top], `/${top}/`]);
   return [...trail, [plainLabel(title), null]];
 }
+/** Adds a page to the site: its frame around `body`, with what search engines and social networks read. */
 export function page(
   path,
   {
@@ -166,97 +167,117 @@ export function page(
   },
 ) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
-  body = fitTables(markScripts(body), narrow ? 45 : 69); // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
   const group = groupOf(path);
-  if (group) {
-    const nav = subnav(`Pages: ${group[0]}`, [["Pages", group[1].map(([p, t]) => [p, t, "", null, p === path])]]);
-    sub = sub ? sub.replace(/(<nav [^>]*>)/, (m) => m + /<div[\s\S]*<\/div>/.exec(nav)[0] + "\n") : nav;
-  }
-  sub = markScripts(sub);
-  body += sprite(sub + body);
-  title = descText(title);
-  description = descText(description);
-  const first = "/" + path.split("/")[1] + "/";
-  const cur = group ? group[1][0][0] : path === "/" || atlasesByPath[path.split("/")[1]] ? "/" : first;
-  // the colour of an atlas's pages (style.css: --edge)
-  const aid = atlasesByPath[path.split("/")[1]]?.id;
-  // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
-  const fullT = fullTitle || title.length > 50 ? title : `${title} · ${SITE}`;
-  // noindex "follow": a page that points on to the one to index (a superseded entry)
-  const robots = STAGING ? "noindex, nofollow" : noindex === "follow" ? "noindex, follow" : noindex ? "noindex" : "";
-  const og = ogImage(path);
-  // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
-  const alt = path === "/404/" ? null : dataHref(path);
-  // lastmod: the item's own newest date on an item page (SEO audit 2026-12-07), the build's date elsewhere
-  pageMeta.set(path, { title: fullT, description, canonical, noindex, og: og?.[0], lastmod });
+  const top = path.split("/")[1];
+  const atlas = atlasesByPath[top]?.id;
+  const nav = markScripts(group ? groupNav(path, group, sub) : sub);
+  // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
+  const content = fitTables(markScripts(body), narrow ? 45 : 69);
+  const main = nav + content + sprite(nav + content);
+  const current = group ? group[1][0][0] : path === "/" || atlas ? "/" : `/${top}/`;
+  const name = descText(title);
+  const meta = {
+    // the site's name only where the title leaves room for it (search results cut titles at about 60 characters)
+    title: fullTitle || name.length > 50 ? name : `${name} · ${SITE}`,
+    description: descText(description),
+    canonical,
+    noindex,
+    og: ogImage(path)?.[0],
+    lastmod, // the item's own newest date on an item page (SEO audit 2026-12-07), the build's date elsewhere
+  };
+  pageMeta.set(path, meta);
+  const jsonld = jsonLd(ld || breadcrumbs(defaultTrail(path, name)));
+  const width = narrow ? ' class="narrow"' : sided ? ' class="sided"' : "";
   pages.set(
     path,
-    "<!doctype html>\n" +
-      `<html lang="en">\n` +
-      "<head>\n" +
-      `<meta charset="utf-8">\n` +
-      `<meta name="viewport" content="width=device-width, initial-scale=1">\n` +
-      `<title>${esc(fullT)}</title>\n` +
-      `<meta name="description" content="${esc(description)}">\n` +
-      (path === "/" && BING ? `<meta name="msvalidate.01" content="${BING}">\n` : "") +
-      (robots ? `<meta name="robots" content="${robots}">\n` : "") +
-      (WRITE ? "" : '<meta name="spheres-write" content="off">\n') +
-      (canonical ? `<link rel="canonical" href="${ORIGIN}${canonical}">\n` : "") +
-      (alt
-        ? `<link rel="alternate" type="application/json" href="${alt}" title="This page's raw data (JSON, CC BY ` +
-          `4.0)">\n`
-        : "") +
-      `<meta property="og:site_name" content="${SITE}">\n` +
-      `<meta property="og:type" content="website">\n` +
-      `<meta property="og:title" content="${esc(title)}">\n` +
-      `<meta property="og:description" content="${esc(description)}">\n` +
-      (canonical ? `<meta property="og:url" content="${ORIGIN}${canonical}">\n` : "") +
-      (og
-        ? `<meta property="og:image" content="${ORIGIN}/assets/og/${og[0]}.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(og[1])}">
-<meta name="twitter:card" content="summary_large_image">\n`
-        : "") +
-      `<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">` +
-      `<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">\n` +
-      `<script src="/assets/theme.js"></script>\n` +
-      `${KATEX_PRELOAD(body)}<link rel="stylesheet" href="/assets/katex/katex.min.css">\n` +
-      `<link rel="stylesheet" href="/assets/style.css">\n` +
-      (body.includes(" data-js") ? '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>\n' : "") +
-      `${jsonLd(ld || breadcrumbs(defaultTrail(path, title)))}</head>\n` +
-      `<body${aid ? ` data-theory="${familyOf(aid)}"` : ""}>\n` +
-      `<a class="skip" href="#main">Skip to content</a>\n` +
+    `<!doctype html>\n<html lang="en">\n${head(path, name, meta, content, jsonld)}` +
+      // the colour of an atlas's pages (style.css: --edge)
+      `<body${atlas ? ` data-theory="${familyOf(atlas)}"` : ""}>\n` +
+      '<a class="skip" href="#main">Skip to content</a>\n' +
       (STAGING ? '<p class="staging">Preview: content under review. Please do not cite yet.</p>\n' : "") +
-      `<header class="site">\n` +
-      `<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>\n` +
-      `<nav aria-label="Main">` +
-      NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("") +
-      "</nav>\n" +
-      `<button type="button" class="theme" data-theme-switch hidden>` +
-      `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">` +
-      `<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/>` +
-      `<path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>\n` +
-      `<i class="bar" aria-hidden="true"></i>\n` +
-      "</header>\n" +
-      `<main id="main"` +
-      (narrow ? ' class="narrow"' : sided ? ' class="sided"' : "") +
-      ">\n" +
-      `${sub}${body}\n` +
-      `${downloads(path, canonical)}</main>\n` +
-      "<footer>\n" +
-      `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span>commit ${esc(VERSION)}` +
-      `${VDATE ? ` (${esc(VDATE)})` : ""}</span><span class="lic">Licences: data <a ` +
-      `href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a ` +
-      `href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span><a href="/impressum/">Impressum</a>` +
-      `<a href="/privacy/">Privacy</a>\n` +
-      "</footer>\n" +
+      header(current) +
+      `<main id="main"${width}>\n${main}\n${downloads(path, canonical)}</main>\n` +
+      FOOTER +
       (script ? '<script type="module" src="/assets/app.js"></script>\n' : "") +
-      `<script type="module" src="/assets/download.js"></script>\n` +
-      "</body>\n" +
-      "</html>\n",
+      '<script type="module" src="/assets/download.js"></script>\n</body>\n</html>\n',
   );
 }
+
+/** The row of the pages of a group, before the page's own subnavigation `sub` or inside it. */
+function groupNav(path, [label, members], sub) {
+  const nav = subnav(`Pages: ${label}`, [["Pages", members.map(([p, t]) => [p, t, "", null, p === path])]]);
+  return sub ? sub.replace(/(<nav [^>]*>)/, (m) => `${m}${/<div[\s\S]*<\/div>/.exec(nav)[0]}\n`) : nav;
+}
+
+function head(path, name, { title, description, canonical, noindex }, content, jsonld) {
+  // noindex "follow": a page that points on to the one to index (a superseded entry)
+  const robots = STAGING ? "noindex, nofollow" : noindex === "follow" ? "noindex, follow" : noindex ? "noindex" : "";
+  const meta = (key, value) => `<meta name="${key}" content="${value}">`;
+  const og = (key, value) => `<meta property="og:${key}" content="${value}">`;
+  const image = ogImage(path);
+  // the page's own JSON in the head too, so a program or agent that reads the HTML finds it without guessing
+  const json = path === "/404/" ? null : dataHref(path);
+  const lines = [
+    "<head>",
+    '<meta charset="utf-8">',
+    meta("viewport", "width=device-width, initial-scale=1"),
+    `<title>${esc(title)}</title>`,
+    meta("description", esc(description)),
+    path === "/" && BING && meta("msvalidate.01", BING),
+    robots && meta("robots", robots),
+    !WRITE && meta("spheres-write", "off"),
+    canonical && `<link rel="canonical" href="${ORIGIN}${canonical}">`,
+    json &&
+      `<link rel="alternate" type="application/json" href="${json}" title="This page's raw data (JSON, CC BY 4.0)">`,
+    og("site_name", SITE),
+    og("type", "website"),
+    og("title", esc(name)),
+    og("description", esc(description)),
+    canonical && og("url", `${ORIGIN}${canonical}`),
+    ...(image
+      ? [
+          og("image", `${ORIGIN}/assets/og/${image[0]}.png`),
+          og("image:width", 1200),
+          og("image:height", 630),
+          og("image:alt", esc(image[1])),
+          meta("twitter:card", "summary_large_image"),
+        ]
+      : []),
+    '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">' +
+      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
+    '<script src="/assets/theme.js"></script>',
+    `${KATEX_PRELOAD(content)}<link rel="stylesheet" href="/assets/katex/katex.min.css">`,
+    '<link rel="stylesheet" href="/assets/style.css">',
+    content.includes(" data-js") && '<noscript><link rel="stylesheet" href="/assets/nojs.css"></noscript>',
+  ];
+  return `${lines.filter(Boolean).join("\n")}\n${jsonld}</head>\n`;
+}
+
+function header(current) {
+  const links = NAV.map(
+    ([href, text]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${text}</a>`,
+  );
+  return (
+    '<header class="site">\n' +
+    `<a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>\n` +
+    `<nav aria-label="Main">${links.join("")}</nav>\n` +
+    '<button type="button" class="theme" data-theme-switch hidden>' +
+    '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">' +
+    '<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>\n' +
+    '<i class="bar" aria-hidden="true"></i>\n</header>\n'
+  );
+}
+
+const BUILD = `commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""}`;
+const FOOTER =
+  "<footer>\n" +
+  `<a class="v" href="/news/">${RELEASE ? esc(RELEASE) : "Unreleased"}</a><span>${BUILD}</span>` +
+  '<span class="lic">Licences: data <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, ' +
+  'code <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></span>' +
+  '<a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a>\n' +
+  "</footer>\n";
+
 export const atlasesByPath = Object.fromEntries(B.atlases.map((a) => [a.path, a]));
 // "Download raw data [JSON]" and "Download PDF" on every page (Konrad, 2026-12-07). The JSON: the page's own file under
 // /data/ (scripts/export_pages.py); an atlas's page and / its atlas's cells file; /data/ all cells; /lean/ its targets;
@@ -276,15 +297,15 @@ function downloads(path, canonical) {
   const href = dataHref(path);
   const name = `atlas-of-spheres-${href ? href.replace(/^\/(data\/)?|\.json$/g, "").replace(/\//g, "-") : ""}.json`;
   return (
-    `<p class="downloads">` +
+    '<p class="downloads">' +
     (href
       ? `<a class="dl" href="${href}" download="${name}" type="application/json">Download raw data [JSON]</a> ` +
         (path === "/data/" ? "" : '<a class="dl" href="/data/">All data</a> ')
       : "") +
     `<button type="button" class="dl" data-print hidden title="Opens your browser's print dialog: choose “Save as ` +
-    `PDF”">Download PDF</button></p>\n` +
+    'PDF”">Download PDF</button></p>\n' +
     `<p class="print-only">${esc(SITE)}, ${ORIGIN}${canonical || path} · ` +
     (RELEASE ? `release ${esc(RELEASE)}` : "unreleased") +
-    `, commit ${esc(VERSION)}${VDATE ? ` (${esc(VDATE)})` : ""} · data CC BY 4.0</p>\n`
+    `, ${BUILD} · data CC BY 4.0</p>\n`
   );
 }

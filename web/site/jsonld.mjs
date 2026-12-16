@@ -4,7 +4,7 @@ import { descText } from "./text.mjs";
 import { atlasCanon, atlasDesc, atlasHead } from "./group-index.mjs";
 
 export const jsonLd = (data) =>
-  `<script type="application/ld+json">` +
+  '<script type="application/ld+json">' +
   JSON.stringify({ "@context": "https://schema.org", ...data }).replace(/</g, "\\u003c") +
   "</script>\n";
 /** BreadcrumbList for a trail of [name, path] pairs; the last one is the page itself. */

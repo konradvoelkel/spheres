@@ -159,8 +159,8 @@ const big = files
 console.log(
   `build: ${pages.size + 1} pages, ${files.length} files, ${texCount()} formulas (${ts.plain} inline as plain ` +
     `HTML, ${ts.katex} by KaTeX` +
-    ((ts.mismatch.length ? `, ${ts.mismatch.length} of them read differently by plainmath.mjs` : "") +
-      `), ${groupPageCounts.sphere} sphere and ${groupPageCounts.stem} stem pages (${groupPageCounts.noindex} ` +
-      `noindex), largest page ${big[1]} ${(big[0] / 1048576).toFixed(2)} MB, ${DATA.size} data modules, ` +
-      `${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`),
+    (ts.mismatch.length ? `, ${ts.mismatch.length} of them read differently by plainmath.mjs` : "") +
+    `), ${groupPageCounts.sphere} sphere and ${groupPageCounts.stem} stem pages (${groupPageCounts.noindex} ` +
+    `noindex), largest page ${big[1]} ${(big[0] / 1048576).toFixed(2)} MB, ${DATA.size} data modules, ` +
+    `${STAGING ? "STAGING (noindex)" : "public"} -> ${relative(ROOT, OUT)}/`,
 );

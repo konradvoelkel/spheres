@@ -26,7 +26,7 @@ export const citeRole = (c) => {
 export function citeList(cits, where) {
   if (!cits || !cits.length) return "<p>No citation.</p>";
   return (
-    `<ol class="cites">` +
+    '<ol class="cites">' +
     cits
       .map((c) => {
         const r = refs[c.ref];

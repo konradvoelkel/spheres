@@ -60,7 +60,7 @@ const aboutHtml = (ef) =>
       `${RESTS_ON[ef.id].map(itemLink).join(", ")}`
     : "");
 export const effortsChecked = (efs) =>
-  `<p class="legend">Each row was checked against its sources on the date given there (` +
+  '<p class="legend">Each row was checked against its sources on the date given there (' +
   [...new Set(efs.map((ef) => ef.checked.on))].sort().map(esc).join(", ") +
   "); what happened since may be missing. Corrections are welcome.</p>";
 export const effortTable = (efs, tool = false, checked = true) =>
@@ -69,15 +69,15 @@ export const effortTable = (efs, tool = false, checked = true) =>
     : `<div class="tablewrap"><table><thead><tr><th scope="col">${tool ? "Tool" : "Effort"}</th><th scope="col">` +
       `${tool ? "Computes" : "States"}</th>` +
       `<th scope="col">${tool ? "Reached" : "System"}</th><th scope="col">Where</th><th scope="col">Who</th><th ` +
-      `scope="col">Atlas items</th></tr></thead><tbody>` +
+      'scope="col">Atlas items</th></tr></thead><tbody>' +
       efs
         .map(
           (ef) =>
             `<tr id="effort-${esc(ef.id)}"><th scope="row">${inline(ef.title, ef.id)}<br><span class="badge">` +
             `${esc(EFFORT_STATUS[ef.status])}</span>` +
             (ef.unconfirmed
-              ? ` <span class="badge" title="Some of this record could not be confirmed from its sources; see ` +
-                `the note.">partly unconfirmed</span>`
+              ? ' <span class="badge" title="Some of this record could not be confirmed from its sources; see ' +
+                'the note.">partly unconfirmed</span>'
               : "") +
             (ef.year ? ` <span class="legend">${ef.year}</span>` : "") +
             "</th>" +
@@ -87,10 +87,10 @@ export const effortTable = (efs, tool = false, checked = true) =>
                 (ef.translatable.note ? `, ${inline(ef.translatable.note, ef.id)}` : "") +
                 "</span>"
               : "") +
-            ((tool && ef.extend
+            (tool && ef.extend
               ? `<br><span class="legend">Could give the atlas more: ${inline(ef.extend, ef.id)}</span>`
               : "") +
-              `${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>`) +
+            `${ef.note ? `<br><span class="legend">${inline(ef.note, ef.id)}</span>` : ""}</td>` +
             "<td>" +
             (tool
               ? `${ef.range ? inline(ef.range, ef.id) : ""}` +
@@ -182,76 +182,74 @@ export function leanFacts(ss, facts = "") {
 }
 export const provedOf = (ss) => ss.filter((s) => s.audit === "proved").length;
 export const LEAN_LEGEND =
-  `<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written ` +
+  '<p class="legend">Statements generated from the data by <code>scripts/sync_lean_stubs.py</code>, proofs written ' +
   "by hand below them, " +
-  `all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; ` +
-  `see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a ` +
+  "all type-checked by <code>lake build</code>; “proved” is what <code>#print axioms</code> says after the build; " +
+  'see the <a href="/lean/">formalization roadmap</a>. Nothing here is proved in Lean while its proof has a ' +
   "<code>sorry</code>.</p>";
+/** The section "Lean" of an item: its statements, what has none and why, formalizations elsewhere. `facts`: rows for the
+ *  list of facts above them. */
 export function leanSection(id, facts = "") {
-  const ss = LEAN_BY.statements[id] || [],
-    sk = LEAN_BY.skipped[id] || [];
-  const out = [];
-  if (ss.length) {
-    const one = ss.length === 1;
-    out.push(leanFacts(ss, facts));
-    const nProved = provedOf(ss);
-    if (LEAN_PAGE.has(id)) {
-      out.push(
-        `<p><a href="${leanPageUrl(id)}">The ${plural(ss.length, "statement")} in Lean 4</a>, one per ` +
-          `${kindWord(ss[0].kind, 1)}` +
-          ((nProved ? ` (${nProved === ss.length ? "all" : nProved} proved)` : "") +
-            ", are on a page of their own; each value's row above links its statement.</p>"),
-      );
-    } else {
-      const pres = ss.map((s) => stmtBlock(s, one)).join("");
-      out.push(
-        one
-          ? `${pres}<p><button type="button" data-copy="${leanAnchor(ss[0].key)}-code" hidden>Copy ` +
-              "statement</button></p>"
-          : ss.length > 3
-            ? `<details class="lean"><summary>The ${ss.length} statements` +
-              (nProved ? `, ${nProved === ss.length ? "all" : nProved} proved` : ", none proved yet") +
-              `</summary>${pres}</details>`
-            : pres,
-      );
-      out.push(adapterLine(ss));
-    }
-  } else if (facts) out.push(`<dl class="facts">${facts}</dl>`);
-  out.push(companionsHtml(LEAN_BY.companions[id] || []));
-  if (sk.length === 1 && sk[0].key === id) out.push(`<p>No Lean statement: ${esc(sk[0].reason)}.</p>`);
-  else if (sk.length) {
-    const lis = sk
-      .map((s) => `<li>${s.key !== id ? `<code>${esc(s.key)}</code>: ` : ""}${esc(s.reason)}</li>`)
-      .join("");
-    out.push(
-      `<p>${ss.length ? `No statement for ${plural(sk.length, "cell")}:` : "No Lean statement:"}</p>` +
-        (sk.length > 5
-          ? `<details class="lean"><summary>${sk.length} reasons</summary><ul>${lis}</ul></details>`
-          : `<ul>${lis}</ul>`),
-    );
-  }
-  const efs = EFFORTS_BY[id] || [];
-  if (efs.length)
-    out.push(
-      "<p>Formalized or computed elsewhere:</p><ul>" +
-        efs
-          .map(
-            (ef) =>
-              `<li><a href="${ef.kind === "tool" ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">` +
-              `${inline(ef.title, ef.id)}</a> <span class="legend">(` +
-              esc(ef.kind === "tool" ? "program" : SYSTEM_LABEL[ef.system]) +
-              `, ${esc(EFFORT_STATUS[ef.status])})</span></li>`,
-          )
-          .join("") +
-        "</ul>",
-    );
-  if (!ss.length)
-    return (
-      `${out.join("\n") || "<p>No Lean statement.</p>"}<p class="legend">The <a ` +
-      `href="/lean/#skipped">formalization roadmap</a> lists every item whose statement is not formalized here.</p>`
-    );
-  return `${out.join("\n")}${LEAN_LEGEND}`;
+  const statements = LEAN_BY.statements[id] || [];
+  const out = [
+    ...(statements.length ? statementsHtml(id, statements, facts) : []),
+    ...(!statements.length && facts ? [`<dl class="facts">${facts}</dl>`] : []),
+    companionsHtml(LEAN_BY.companions[id] || []),
+    ...skippedHtml(id, LEAN_BY.skipped[id] || [], statements.length > 0),
+    ...effortsHtml(EFFORTS_BY[id] || []),
+  ].join("\n");
+  if (statements.length) return out + LEAN_LEGEND;
+  return (
+    `${out || "<p>No Lean statement.</p>"}<p class="legend">The <a href="/lean/#skipped">formalization roadmap</a> ` +
+    "lists every item whose statement is not formalized here.</p>"
+  );
 }
+
+function statementsHtml(id, statements, facts) {
+  const n = statements.length;
+  const nProved = provedOf(statements);
+  const proved = nProved ? `${nProved === n ? "all" : nProved} proved` : "";
+  if (LEAN_PAGE.has(id))
+    return [
+      leanFacts(statements, facts),
+      `<p><a href="${leanPageUrl(id)}">The ${plural(n, "statement")} in Lean 4</a>, one per ` +
+        `${kindWord(statements[0].kind, 1)}${proved && ` (${proved})`}, are on a page of their own; each value's row ` +
+        "above links its statement.</p>",
+    ];
+  let code = statements.map((s) => stmtBlock(s, n === 1)).join("");
+  if (n === 1)
+    code += `<p><button type="button" data-copy="${leanAnchor(statements[0].key)}-code" hidden>Copy statement</button></p>`;
+  if (n > 3)
+    code = `<details class="lean"><summary>The ${n} statements, ${proved || "none proved yet"}</summary>${code}</details>`;
+  return [leanFacts(statements, facts), code, adapterLine(statements)];
+}
+
+function skippedHtml(id, skipped, hasStatements) {
+  if (!skipped.length) return [];
+  if (skipped.length === 1 && skipped[0].key === id) return [`<p>No Lean statement: ${esc(skipped[0].reason)}.</p>`];
+  const key = (s) => (s.key === id ? "" : `<code>${esc(s.key)}</code>: `);
+  const reasons = `<ul>${skipped.map((s) => `<li>${key(s)}${esc(s.reason)}</li>`).join("")}</ul>`;
+  return [
+    `<p>${hasStatements ? `No statement for ${plural(skipped.length, "cell")}:` : "No Lean statement:"}</p>` +
+      (skipped.length > 5
+        ? `<details class="lean"><summary>${skipped.length} reasons</summary>${reasons}</details>`
+        : reasons),
+  ];
+}
+
+function effortsHtml(efforts) {
+  if (!efforts.length) return [];
+  const line = (ef) => {
+    const tool = ef.kind === "tool";
+    return (
+      `<li><a href="${tool ? "/tools/" : "/lean/"}#effort-${esc(ef.id)}">${inline(ef.title, ef.id)}</a> ` +
+      `<span class="legend">(${esc(tool ? "program" : SYSTEM_LABEL[ef.system])}, ${esc(EFFORT_STATUS[ef.status])})` +
+      "</span></li>"
+    );
+  };
+  return [`<p>Formalized or computed elsewhere:</p><ul>${efforts.map(line).join("")}</ul>`];
+}
+
 /** A table's Lean page: every statement, one per value, unfolded; the table's page keeps the values. */
 /** "Lean 4 statements of the table X", within 70 characters where X allows: without X's closing parenthesis (the author),
  *  then shorter words, so that what tells the tables apart (the range of stems) stays. */

@@ -45,16 +45,16 @@ page("/tables/", {
     `The ${B.tables.length} published tables the atlases take values from, by atlas: original source, the copy ` +
     "read, range and verification.",
   body:
-    `<h1>Source tables</h1><p class="lede">The published tables whose values the atlases take over, ` +
+    '<h1>Source tables</h1><p class="lede">The published tables whose values the atlases take over, ' +
     `${B.tables.length} in all. ` +
     "The original is the work where the values were first computed; a table transcribed from a later copy (a book, " +
     "a survey) names both. " +
-    `Each table has its own page with every cell and its sources.</p>` +
+    "Each table has its own page with every cell and its sources.</p>" +
     ATLAS_ORDER.filter((aid) => B.tables.some((t) => t.atlas === aid))
       .map(
         (aid) =>
           `<h2 id="tables-${aid}">${atlasTag(aid)}</h2>` +
-          `<div class="tablewrap"><table><thead><tr><th>Table</th><th>Original</th>` +
+          '<div class="tablewrap"><table><thead><tr><th>Table</th><th>Original</th>' +
           "<th>Transcribed from</th><th>Other sources</th><th>Range</th><th>Cells</th><th>Status</th></tr>" +
           "</thead><tbody>" +
           B.tables
@@ -69,7 +69,7 @@ page("/tables/", {
                 `${verifBadge(t.verification)}</td></tr>`,
             )
             .join("") +
-          `</tbody></table></div>`,
+          "</tbody></table></div>",
       )
       .join(""),
 });

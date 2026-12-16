@@ -33,8 +33,8 @@ const atlasOptions = B.atlases
 const sel = (name, opts, first) =>
   `<select name="${name}" id="f-${name}"><option value="">${first}</option>${opts}</select>`;
 const SOON =
-  `<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a ` +
-  `href="/impressum/">Impressum</a>.</p>`;
+  '<p class="lede">Suggestions and expert votes open soon. Until then, please write to the address in the <a ' +
+  'href="/impressum/">Impressum</a>.</p>';
 // `tail` stays with the write path off too (the pull-request path on /contribute/)
 const writePage = (path, o) =>
   page(
@@ -46,7 +46,7 @@ const writePage = (path, o) =>
 // The pull-request path, once the repository is public (PUBLIC_REPO in site.env); the rules are CONTRIBUTING.md's.
 const PULL_REQUEST = !REPO
   ? ""
-  : `\n<section id="pull-request">\n` +
+  : '\n<section id="pull-request">\n' +
     "<h2>As a pull request</h2>\n" +
     `<p>The atlas is also a repository on GitHub, <a href="${esc(REPO)}">${esc(REPO.replace(/^https:\/\//, ""))}` +
     "</a>. If you work in git, you can propose a change to the data (<code>data/atlas.yaml</code>, or a " +
@@ -61,7 +61,7 @@ const PULL_REQUEST = !REPO
 // path off as well.
 const FIND_SOURCE = !UNSEEN.length
   ? ""
-  : `\n<section id="find-source">\n` +
+  : '\n<section id="find-source">\n' +
     "<h2>Find a source we have not seen</h2>\n" +
     "<p>The atlas cites " +
     (UNSEEN.length === 1 ? "one work" : `${UNSEEN.length} works`) +
@@ -71,17 +71,17 @@ const FIND_SOURCE = !UNSEEN.length
     ).join(", ") +
     ". If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited " +
     `statement at its page, ${WRITE ? "use the form above or " : ""}write to the address in the <a ` +
-    `href="/impressum/">Impressum</a>. What each would settle is in the list of <a href="/refs/#not-seen">sources ` +
+    'href="/impressum/">Impressum</a>. What each would settle is in the list of <a href="/refs/#not-seen">sources ' +
     "not yet seen</a>.</p>\n" +
     "</section>";
 
 const READING = !READING_LIST
   ? ""
-  : `\n<section id="reading-list">\n` +
+  : '\n<section id="reading-list">\n' +
     "<h2>Read or find a paper for us</h2>\n" +
     `<p>The literature campaign behind the atlas leaves two lists: ${READING_LIST.to_read.length} works judged of ` +
     `low relevance that nobody here will read, and ${READING_LIST.to_find.length} works for which we found no ` +
-    `copy. <a href="/contribute/reading-list.json" download>The reading list as a JSON file</a> (` +
+    'copy. <a href="/contribute/reading-list.json" download>The reading list as a JSON file</a> (' +
     `${esc(READING_LIST.generated)}) has both, with the bibliographic data and a short reason for each, for you or ` +
     "your agent to work through. Skim a work from <code>to_read</code> for statements about homotopy groups or " +
     "sheaves of spheres and send each with its exact place (theorem, page); for a work from <code>to_find</code>, " +
@@ -92,11 +92,11 @@ const READING = !READING_LIST
 // A proof in Lean is a contribution too (UX review 2026-12-07, Konrad: "via PR or proving it elsewhere and giving a
 // reference"): shown with the write path off as well.
 const LEAN_PROOF =
-  `\n<section id="lean-proof">\n` +
+  '\n<section id="lean-proof">\n' +
   "<h2>A proof in Lean</h2>\n" +
-  `<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the ` +
+  '<p>Every value that has a Lean statement shows it on its page, under “Lean”, and <a href="/lean/#targets">the ' +
   "formalization roadmap</a> lists the statements that need nothing beyond mathlib and TauCeti. A statement proved " +
-  `with no <code>sorry</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, ` +
+  'with no <code>sorry</code>, on mathlib and <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, ' +
   "takes its value to the top of the ladder, <em>proved in Lean</em>. There are two ways to bring a proof:</p>\n" +
   "<ul><li><strong>As a pull request</strong>" +
   (REPO ? ` to <a href="${esc(REPO)}">the repository</a>` : ", once the repository is public with the first release") +
@@ -107,7 +107,7 @@ const LEAN_PROOF =
   "<li><strong>Proved elsewhere</strong>, in mathlib, TauCeti or a repository of your own: tell us where, as you " +
   "would name any source: the repository, the commit or pull request, and the name of the declaration. " +
   (WRITE ? "Use the form above, with these in “Literature reference”, or write to" : "Write to") +
-  ` the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a ` +
+  ' the address in the <a href="/impressum/">Impressum</a>. The atlas then lists the proof among the <a ' +
   `href="/lean/#mathlib">formalizations elsewhere</a> and, where it proves the atlas's statement, builds on ` +
   "it.</li></ul>\n" +
   "</section>";
@@ -120,47 +120,47 @@ writePage("/contribute/", {
     "Suggest a value, a correction or a source for the Atlas of Spheres; a moderator checks it against the literature.",
   body:
     "<h1>Add information</h1>\n" +
-    `<p class="lede">Suggest a value, a correction or a source. A literature reference and a few words on what is ` +
+    '<p class="lede">Suggest a value, a correction or a source. A literature reference and a few words on what is ' +
     "in it are enough; a moderator reads the source and turns it into an entry, or amends an existing one.</p>\n" +
-    `<p id="started-from" class="legend" hidden></p>\n` +
-    `<form id="contribute" class="contribute" method="post" action="/api/submit">\n` +
+    '<p id="started-from" class="legend" hidden></p>\n' +
+    '<form id="contribute" class="contribute" method="post" action="/api/submit">\n' +
     "<fieldset><legend>Where in the atlases</legend>\n" +
-    `<p class="legend">Prefilled from where you came from. Change anything: another atlas, the unstable instead of ` +
+    '<p class="legend">Prefilled from where you came from. Change anything: another atlas, the unstable instead of ' +
     "the stable group, another cell.</p>\n" +
     `<label for="f-atlas">Atlas</label>${sel("atlas", atlasOptions, "not sure, or several")}\n` +
-    `<label for="f-target">Sphere (indices of the target)</label>` +
-    `<input id="f-target" name="target" maxlength="200" placeholder="for example p=3,q=2" ` +
-    `pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n` +
-    `<label for="f-source">Group (indices of the source)</label>` +
-    `<input id="f-source" name="source" maxlength="200" placeholder="for example a=2,b=1" ` +
-    `pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n` +
-    `<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>.</p>\n` +
-    `<label for="f-base">Base</label>` +
+    '<label for="f-target">Sphere (indices of the target)</label>' +
+    '<input id="f-target" name="target" maxlength="200" placeholder="for example p=3,q=2" ' +
+    'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
+    '<label for="f-source">Group (indices of the source)</label>' +
+    '<input id="f-source" name="source" maxlength="200" placeholder="for example a=2,b=1" ' +
+    'pattern="\\s*([a-z][a-z0-9]?\\s*=\\s*-?\\d{1,3}\\s*,?\\s*)*">\n' +
+    '<p class="legend" id="keys-hint">Indices as in the <a href="/conventions/">conventions</a>.</p>\n' +
+    '<label for="f-base">Base</label>' +
     sel(
       "base",
       V.bases.map((b) => `<option value="${b.id}">${esc(plainLabel(b.label))}</option>`).join(""),
       "no particular base",
     ) +
     "\n" +
-    `<label for="f-item">Existing result to amend (its id, if any)</label>` +
-    `<input id="f-item" name="item" maxlength="80">\n` +
+    '<label for="f-item">Existing result to amend (its id, if any)</label>' +
+    '<input id="f-item" name="item" maxlength="80">\n' +
     "</fieldset>\n" +
     "<fieldset><legend>The source (required)</legend>\n" +
-    `<label for="f-reference">Literature reference</label>` +
-    `<textarea id="f-reference" name="reference" required maxlength="2000" rows="3" placeholder="Authors, title, ` +
-    `journal and year, or an arXiv id"></textarea>\n` +
-    `<label for="f-ref_id">arXiv id, DOI or URL (optional)</label>` +
-    `<input id="f-ref_id" name="ref_id" maxlength="300" placeholder="2001.04511, 10.1007/…, https://…">\n` +
-    `<label for="f-locator">Where in the source (optional)</label>` +
-    `<input id="f-locator" name="locator" maxlength="300" placeholder="Theorem 4.2, Table 3, p. 17">\n` +
+    '<label for="f-reference">Literature reference</label>' +
+    '<textarea id="f-reference" name="reference" required maxlength="2000" rows="3" placeholder="Authors, title, ' +
+    'journal and year, or an arXiv id"></textarea>\n' +
+    '<label for="f-ref_id">arXiv id, DOI or URL (optional)</label>' +
+    '<input id="f-ref_id" name="ref_id" maxlength="300" placeholder="2001.04511, 10.1007/…, https://…">\n' +
+    '<label for="f-locator">Where in the source (optional)</label>' +
+    '<input id="f-locator" name="locator" maxlength="300" placeholder="Theorem 4.2, Table 3, p. 17">\n' +
     "</fieldset>\n" +
     "<fieldset><legend>What it says (required)</legend>\n" +
-    `<label for="f-description">Description, in plain words; rough is fine</label>` +
-    `<textarea id="f-description" name="description" required maxlength="6000" rows="6" placeholder="What does the ` +
-    `source prove or conjecture, and how does it relate to the atlas?"></textarea>\n` +
-    `<label for="f-proposed_value">Value, if you have one (LaTeX welcome)</label>` +
-    `<input id="f-proposed_value" name="proposed_value" maxlength="2000">\n` +
-    `<label for="f-proposed_status">Status</label>` +
+    '<label for="f-description">Description, in plain words; rough is fine</label>' +
+    '<textarea id="f-description" name="description" required maxlength="6000" rows="6" placeholder="What does the ' +
+    'source prove or conjecture, and how does it relate to the atlas?"></textarea>\n' +
+    '<label for="f-proposed_value">Value, if you have one (LaTeX welcome)</label>' +
+    '<input id="f-proposed_value" name="proposed_value" maxlength="2000">\n' +
+    '<label for="f-proposed_status">Status</label>' +
     sel(
       "proposed_status",
       Object.entries(STATUS_LABEL)
@@ -171,25 +171,25 @@ writePage("/contribute/", {
     "\n" +
     "</fieldset>\n" +
     "<fieldset><legend>You (optional)</legend>\n" +
-    `<label for="f-name">Name, for credit</label><input id="f-name" name="name" maxlength="200" ` +
-    `autocomplete="name">\n` +
-    `<p class="legend">Shown with your submission on the <a href="/submissions/">submissions page</a> once it is ` +
+    '<label for="f-name">Name, for credit</label><input id="f-name" name="name" maxlength="200" ' +
+    'autocomplete="name">\n' +
+    '<p class="legend">Shown with your submission on the <a href="/submissions/">submissions page</a> once it is ' +
     "accepted. Leave it empty to stay anonymous.</p>\n" +
-    `<label for="f-email">E-mail, for questions</label>` +
-    `<input id="f-email" type="email" name="email" maxlength="200" autocomplete="email">\n` +
-    `<p class="legend">Only the moderators see it; it is not published and not passed on.</p>\n` +
+    '<label for="f-email">E-mail, for questions</label>' +
+    '<input id="f-email" type="email" name="email" maxlength="200" autocomplete="email">\n' +
+    '<p class="legend">Only the moderators see it; it is not published and not passed on.</p>\n' +
     "</fieldset>\n" +
-    `<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label>` +
-    `<input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>\n` +
-    `<p><label class="consent"><input type="checkbox" name="consent" value="2" required> I am at least 18 years ` +
+    '<div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label>' +
+    '<input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>\n' +
+    '<p><label class="consent"><input type="checkbox" name="consent" value="2" required> I am at least 18 years ' +
     "old. I dedicate what I write here (description, value, locator) to the public domain under <a " +
     `href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>, so that it can enter the atlas's ` +
-    `dataset (CC BY 4.0). I agree that it is stored for moderation as the <a href="/privacy/">privacy notice</a> ` +
+    'dataset (CC BY 4.0). I agree that it is stored for moderation as the <a href="/privacy/">privacy notice</a> ' +
     "describes: the reference and the cell are listed publicly at once, the description and value once a moderator " +
     "has decided.</label></p>\n" +
-    `<p><button type="submit">Submit for moderation</button></p>\n` +
+    '<p><button type="submit">Submit for moderation</button></p>\n' +
     "</form>\n" +
-    `<p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, ` +
+    '<p class="legend">Every submission is listed on the <a href="/submissions/">submissions page</a>, pending, ' +
     "accepted or rejected. To say that a statement already in the atlas is right or wrong, use the confirm and " +
     `doubt buttons on its page.</p>${lookup}`,
   tail: PULL_REQUEST + LEAN_PROOF + FIND_SOURCE + READING,
@@ -202,11 +202,11 @@ writePage("/submissions/", {
   description: "Every suggestion made to the Atlas of Spheres, with its state: pending, accepted, rejected.",
   body:
     "<h1>Submissions</h1>\n" +
-    `<p class="lede">Everything readers have suggested, newest first. Pending submissions show their reference and ` +
+    '<p class="lede">Everything readers have suggested, newest first. Pending submissions show their reference and ' +
     "cell; the description and value appear once a moderator has decided. Accepted submissions link to what they " +
     "became.</p>\n" +
-    `<p><a class="button" href="/contribute/">Add information</a></p>\n` +
-    `<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ` +
+    '<p><a class="button" href="/contribute/">Add information</a></p>\n' +
+    '<div id="submissions" data-filter="all"><p class="legend">The list is loaded from the server and needs ' +
     `JavaScript.</p></div>${lookup}`,
 });
 for (const [kind, title, other] of [
@@ -220,7 +220,7 @@ for (const [kind, title, other] of [
     description: `${title} by experts of statements in the Atlas of Spheres.`,
     body:
       `<h1>Expert votes: ${title.toLowerCase()}</h1>\n` +
-      `<p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “` +
+      '<p class="lede">Every statement in the atlases has two buttons. <strong>✓ confirm</strong>: “' +
       `${esc(VOTE_HELP.confirm)}” <strong>⚑ doubt</strong>: “${esc(VOTE_HELP.doubt)}”</p>\n` +
       "<p>" +
       (kind === "doubt"

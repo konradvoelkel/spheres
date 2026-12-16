@@ -233,11 +233,11 @@ export const supersededBanner = (it) => {
   return (
     `<p class="superseded" role="note"><strong>Superseded by <a href="${itemUrl(n.id)}">${entryName(n)}` +
     "</a>:</strong> " +
-    ((st ? esc(st) : tex(n.rendered.latex, false, `superseded ${it.id}`)) +
-      `, ${esc(STATUS_LABEL[n.status])}` +
-      (sourceFit(n, 50) ? ` (${esc(sourceFit(n, 50))})` : "") +
-      ". ") +
-    `The newer entry replaces this one in the grids; this page keeps what was recorded before.</p>`
+    (st ? esc(st) : tex(n.rendered.latex, false, `superseded ${it.id}`)) +
+    `, ${esc(STATUS_LABEL[n.status])}` +
+    (sourceFit(n, 50) ? ` (${esc(sourceFit(n, 50))})` : "") +
+    ". " +
+    "The newer entry replaces this one in the grids; this page keeps what was recorded before.</p>"
   );
 };
 const ITEM_KINDS = [

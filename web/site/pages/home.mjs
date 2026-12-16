@@ -32,21 +32,21 @@ const author = {
 const DATASET_PUBLISHED = "2026-12-06";
 // For newcomers, right under the grid (it stood above the console: SEO audit 2026-12-07, the grid started 700 px down).
 const NEW_HERE =
-  `<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an ` +
+  '<p class="legend newhere">New here? A homotopy group π<sub>i</sub>(S<sup>n</sup>) counts the ways an ' +
   "i-dimensional sphere can be mapped onto an n-dimensional one, up to deformation. Start with <a " +
-  `href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ` +
-  `<a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ` +
-  `href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, ` +
+  'href="/notes/#degree_winding_number_orientation">the winding number</a> (π<sub>1</sub>(S<sup>1</sup>) = ℤ) and ' +
+  '<a href="/notes/#hopf_invariant_linking_number">the Hopf map</a> (π<sub>3</sub>(S<sup>2</sup>) = ℤ), or read <a ' +
+  'href="/about/">what the atlas is for</a>. The entries are drafted and checked against their sources by Claude, ' +
   "an AI model; the last step is a proof in Lean, not an expert's review: <a " +
-  `href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>\n` +
-  `<p class="legend newhere">The groups stop depending on n once n ≥ k+2 (the stable range): ` +
+  'href="/about/#how-the-content-is-made-and-checked">how this works</a>.</p>\n' +
+  '<p class="legend newhere">The groups stop depending on n once n ≥ k+2 (the stable range): ' +
   "π<sub>n+k</sub>(S<sup>n</sup>) is then the stable stem π<sub>k</sub>" +
   "<sup>s</sup>, for example π<sub>1</sub><sup>s</sup> = ℤ/2, π<sub>2</sub>" +
-  `<sup>s</sup> = ℤ/2 and π<sub>3</sub><sup>s</sup> = ℤ/24; they are in <a href="/classical-stable/">the classical ` +
+  '<sup>s</sup> = ℤ/2 and π<sub>3</sub><sup>s</sup> = ℤ/24; they are in <a href="/classical-stable/">the classical ' +
   "stable atlas</a>. For an introduction outside the atlas: <a " +
-  `href="https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres" rel="noopener">Wikipedia</a>, <a ` +
+  'href="https://en.wikipedia.org/wiki/Homotopy_groups_of_spheres" rel="noopener">Wikipedia</a>, <a ' +
   `href="https://ncatlab.org/nlab/show/homotopy+groups+of+spheres" rel="noopener">nLab</a>, and Hatcher's <a ` +
-  `href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" rel="noopener">Algebraic Topology</a>, §4.1.</p>\n`;
+  'href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html" rel="noopener">Algebraic Topology</a>, §4.1.</p>\n';
 page("/", {
   // the searched words first (SEO audit 2026-12-07)
   title: HOME_TITLE,
@@ -107,7 +107,7 @@ page("/", {
   },
   body:
     `<h1>${esc(HOME_TITLE)}</h1>\n` +
-    `<p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps ` +
+    '<p class="lede">Homotopy groups of spheres in several homotopy theories, side by side, joined by the maps ' +
     "between them: realizations, stabilization, fixed points, completion. Every value names its source down to the " +
     "theorem; every map says what is known about it. Seeing the atlases together shows which values are forced, " +
     "which are only constrained, and where the conjectures stand.</p>\n" +
@@ -115,20 +115,20 @@ page("/", {
     "\n" +
     "<h2>The atlases</h2>\n" +
     `${CONCEPT_MAP}\n` +
-    `<div class="cards atlases">` +
+    '<div class="cards atlases">' +
     ATLAS_ORDER.map((id) => atlases[id])
       .map(
         (a) =>
           `<div class="card"><h3><a href="${atlasPath(a.id)}">${atlasTag(a.id)}</a></h3><p>` +
           `${inline(a.description || "", a.id)}</p>\n` +
-          `<p class="legend">` +
+          '<p class="legend">' +
           (B.counts.per_atlas[a.id]
             ? `${plural(B.counts.per_atlas[a.id], "result")} · ${plural(valuesIn(a), "cell")} with a value`
             : "nothing catalogued yet; maps from other atlases only") +
           (a.paged ? ` · ${a.pages.length} spheres` : "") +
           "</p>\n" +
           ((mapsFrom[a.id] || []).length
-            ? `<p class="legend">Maps out: ` +
+            ? '<p class="legend">Maps out: ' +
               mapsFrom[a.id]
                 .map(
                   (m) =>
@@ -143,10 +143,10 @@ page("/", {
       .join("") +
     "</div>\n" +
     "<h2>Two roadmaps</h2>\n" +
-    `<ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the ` +
+    '<ul><li><a href="/open/">Open problems</a>: conjectures and open cells across all atlases, with what the ' +
     "other atlases say about them.</li>\n" +
     `<li><a href="/lean/">Formalization</a>: the atlases' statements as Lean stubs, and the notions mathlib and ` +
     "TauCeti are missing for them.</li></ul>\n" +
-    `<p>Start with the <a href="/conventions/">conventions</a> before comparing with a paper; indexing differs ` +
+    '<p>Start with the <a href="/conventions/">conventions</a> before comparing with a paper; indexing differs ' +
     "across the literature.</p>",
 });

@@ -42,14 +42,14 @@ export const groupPages = (a) =>
 export function groupIndex(a) {
   if (a.id === GU?.id && SPHERE_NS.length) {
     return (
-      `<h2 id="by-sphere">By sphere</h2><p>One page per sphere, with every group π<sub>n+k</sub>(S<sup>n</sup>), ` +
+      '<h2 id="by-sphere">By sphere</h2><p>One page per sphere, with every group π<sub>n+k</sub>(S<sup>n</sup>), ' +
       "its value, status and source: " +
       `${SPHERE_NS.map((n) => `<a href="${sphereUrl(n)}">S<sup>${n}</sup></a>`).join(" · ")}</p>`
     );
   }
   if (a.id === GS?.id && STEM_CELLS.size) {
     return (
-      `<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub>` +
+      '<h2 id="by-stem">By stem</h2><p>One page per stem π<sub>k</sub>' +
       "<sup>s</sup>, with its value, status and source, and the entries of the atlas about it: " +
       `${[...STEM_CELLS.keys()].map((k) => `<a href="${stemUrl(k)}">${k}</a>`).join(" · ")}</p>`
     );

@@ -218,11 +218,11 @@ export function blocks(src, where = "", vars = {}) {
       const head = cells(rows[0]);
       const body = rows.slice(2).map(cells);
       out.push(
-        `<div class="tablewrap"><table><thead><tr>` +
+        '<div class="tablewrap"><table><thead><tr>' +
           head.map((c) => `<th scope="col">${inline(c, where)}</th>`).join("") +
           "</tr></thead><tbody>" +
           body.map((r) => `<tr>${r.map((c) => `<td>${inline(c, where)}</td>`).join("")}</tr>`).join("") +
-          `</tbody></table></div>`,
+          "</tbody></table></div>",
       );
       continue;
     }

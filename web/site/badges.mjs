@@ -13,7 +13,7 @@ export const leanProved = (id) => {
 // the level (sheaf or sections) only where the atlas has both; a classical page has groups only (UX review 2026-12-07)
 export const levelBadge = (it) =>
   atlases[it.atlas]?.levels.length > 1
-    ? ` <span class="badge" title="` +
+    ? ' <span class="badge" title="' +
       (it.level === "sheaf"
         ? "a statement about the homotopy sheaf"
         : "a statement about the groups of sections over the base") +
@@ -77,14 +77,14 @@ export const afterParen = (p) => (afterText(p) ? ` (${afterText(p)})` : "");
 // badge, "proved in Lean".
 export const statusBadge = (s) =>
   s === "proved"
-    ? `<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ` +
-      `&quot;proved in Lean&quot;.">proved in the literature</span>`
+    ? '<span class="badge proved" title="The cited source proves it. Whether Lean proves it is a separate badge, ' +
+      '&quot;proved in Lean&quot;.">proved in the literature</span>'
     : `<span class="badge ${s}">${STATUS_LABEL[s]}</span>`;
 
 export const itemBadge = (it) =>
   BOUND_ONLY.has(it.id)
-    ? `<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ` +
-      `their value from other sources.">bound only</span>`
+    ? '<span class="badge bound" title="A bound on the group, not the group itself; the cells it is about take ' +
+      'their value from other sources.">bound only</span>'
     : statusBadge(it.status);
 // Who set the level (UX review 2026-12-06): so far every check was Claude's, and the badge says so.
 export const byModel = (v) => !!v && v.level !== "unverified" && /^claude/i.test(v.by || "");

@@ -325,7 +325,7 @@ function valuesMatrix(t) {
   const body = rows
     .map(
       (r) =>
-        `<tr><th scope="row">` +
+        '<tr><th scope="row">' +
         (tk ? minus(r) : `π<sup>s</sup><sub>${sk}</sub>`) +
         "</th>" +
         cols
@@ -360,7 +360,7 @@ for (const t of B.tables) {
       ? `<a href="${leanHref(t.id, leanAnchor(s.key))}" title="${esc(s.decl)}"` +
           (s.audit === "proved" ? ' class="lean-ok"' : "") +
           `>${esc(proofShort(s))}</a>`
-      : `<span class="legend">no statement</span>`;
+      : '<span class="legend">no statement</span>';
   };
   // the heading, one sentence, the values; badges and facts after them (SEO audit 2026-12-07, second round)
   const body =
@@ -376,7 +376,7 @@ for (const t of B.tables) {
     "<h2>" +
     (matrix ? "Each value: note, sources, Lean" : "Values") +
     `</h2><p class="legend">Each value can be confirmed or doubted on its own. Under each group, the cell's id (as ` +
-    `in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr>` +
+    'in <code>#cell=</code> of its address).</p><div class="tablewrap"><table><thead><tr>' +
     "<th>Group</th><th>Value</th><th>Note</th><th>Lean</th><th>Experts</th></tr></thead><tbody>" +
     t.cells_rendered
       .map(
@@ -457,8 +457,8 @@ function exponentFacts(r) {
   const e = typeof x.power === "number" ? String(x.power) : "e";
   return (
     `${tex(`${p}^{${e}}`, false, r.id)} annihilates the ${esc(p)}-primary part of each group${which}` +
-    ((typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`) +
-      `${x.note ? `. ${inline(x.note, r.id)}` : ""}`)
+    (typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`) +
+    `${x.note ? `. ${inline(x.note, r.id)}` : ""}`
   );
 }
 for (const r of B.rules) {
@@ -466,7 +466,7 @@ for (const r of B.rules) {
     `${crumb(r, `rule (${esc(r.kind)})`)}<h1>${itemH1(r, "rule")}</h1>\n` +
     `${statementAnswer(r)}\n` +
     `<p>${statusBadge(r.status)} ${verifBadge(r.verification)}${leanBadge(r.id)}</p>\n` +
-    `<dl class="facts"><dt>Applies where</dt><dd>` +
+    '<dl class="facts"><dt>Applies where</dt><dd>' +
     (r.where ? `<code>${esc(r.where)}</code>` : "every cell of the atlas") +
     (r.between
       ? " between " +

@@ -57,8 +57,8 @@ export function citeBox(it) {
   const keys = [...new Set(cits.map((c) => c.ref))];
   const cmds = cits.map((c) => `\\cite${c.locator ? `[${c.locator}]` : ""}{${c.ref}}`).join("\n");
   const ms = cits.some((c) => /^ms\b/.test(c.locator || ""))
-    ? `<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its ` +
-      `chapters 5–7 are chapters 6–8 (see <a href="/refs/#ref-Morel2012">References</a>).</p>`
+    ? '<p class="legend">“ms” locators are numbered as in Morel’s author manuscript; in the Springer edition its ' +
+      'chapters 5–7 are chapters 6–8 (see <a href="/refs/#ref-Morel2012">References</a>).</p>'
     : "";
   return (
     "<h2>How to cite</h2>\n" +

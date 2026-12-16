@@ -17,11 +17,11 @@ const START_NOTES = ["degree_winding_number_orientation", "stem_1_spin", "hopf_i
 const startHere = () =>
   !START_NOTES.length
     ? ""
-    : `<section class="start-here" aria-labelledby="start-here"><h2 id="start-here">Start here</h2>` +
+    : '<section class="start-here" aria-labelledby="start-here"><h2 id="start-here">Start here</h2>' +
       "<p>New to homotopy groups of spheres? These notes begin at the beginning; read them in this order, then any " +
       "chapter below.</p><ol>" +
       START_NOTES.map((id) => `<li><a href="#${esc(id)}">${inline(NOTES_BY_ID[id].title, id)}</a></li>`).join("") +
-      `</ol></section>`;
+      "</ol></section>";
 // The three chapters of /notes/ as the subnavigation (it was a plain list, nav.toc, until 2026-12-06), after "Start here".
 const NOTES_SUB = subnav("Chapters of this page", [
   [
@@ -40,7 +40,7 @@ page("/notes/", {
   sub: NOTES_SUB,
   sided: true,
   body:
-    `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, ` +
+    '<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, ' +
     "what it means, " +
     "and what the literature knows beyond the cells shown. Each chapter runs from the oldest discovery to the " +
     "newest; the year beside a title is that of " +
@@ -64,7 +64,7 @@ page("/notes/", {
                     tags: noteYear(n, true) < 9999 ? `<span class="note-year">${noteYear(n, true)}</span>` : "",
                     body:
                       `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}<p>${verifBadge(n.verification)}` +
-                      `</p><p class="legend">About: ` +
+                      '</p><p class="legend">About: ' +
                       n.about
                         .map((c) => {
                           const pgKey = atlases[c.atlas].paged

@@ -51,7 +51,7 @@ const proofNote = (s) => {
   }
   if (s.audit === "sorry" || (!s.audit && s.proof === "sorry"))
     return (
-      `<span class="lean-open">proof not yet formalized</span> <span class="legend">the Lean proof is ` +
+      '<span class="lean-open">proof not yet formalized</span> <span class="legend">the Lean proof is ' +
       "<code>sorry</code>, a stand-in for the missing proof</span>"
     );
   return `<span class="legend">${esc(proofLabel(s))}</span>`;
@@ -72,7 +72,7 @@ function declLine(file, decl) {
       .join(".")
       .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const re = new RegExp(
-      `^\\s*(?:@\\[[^\\]]*\\]\\s*)?(?:private |protected |noncomputable ` +
+      "^\\s*(?:@\\[[^\\]]*\\]\\s*)?(?:private |protected |noncomputable " +
         `)*(?:theorem|lemma|def|abbrev|structure|class|instance|axiom|opaque) ${name}(?![\\w'.])`,
     );
     const i = LEAN_LINES.get(file).findIndex((l) => re.test(l));
@@ -140,7 +140,7 @@ const companionBlock = (c) => {
     `${proofNote({ ...c, proof: "edited" })}${leanSrcLink(c.file, c.line)}</p>` +
     `<pre>${linkDecls(esc(c.text), [])}</pre>` +
     (helpers
-      ? `<details class="lean"><summary>` +
+      ? '<details class="lean"><summary>' +
         (names.length === 1 ? "The definition" : `The ${names.length} definitions`) +
         " it uses: " +
         names.map((n) => `<code>${esc(n)}</code>`).join(", ") +

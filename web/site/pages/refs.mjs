@@ -36,25 +36,25 @@ const refCite = (r) =>
 const unseenSection = !UNSEEN.length
   ? ""
   : // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
-    `<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>` +
-    `<p class="wanted-sub">Dead or alive, preferably as a PDF</p>` +
-    `<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>` +
+    '<div class="wanted"><p class="wanted-most">Most</p><p class="wanted-big">Wanted</p>' +
+    '<p class="wanted-sub">Dead or alive, preferably as a PDF</p>' +
+    '<p class="wanted-reward">Reward: our eternal gratitude, and a citation checked at first hand</p></div>' +
     `<h2 id="not-seen">Sources not yet seen (${UNSEEN.length})</h2>` +
-    `<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not ` +
+    '<p class="lede">The atlas cites these works only at second hand, as other sources quote them: we have not ' +
     "found a copy. " +
     "If you can tell us where one is (a library scan, the author's page, a reprint), or can check the cited " +
     "statement at its page, " +
     "please " +
-    (WRITE ? `use <a href="/contribute/">Add information</a> or ` : "") +
-    `write to the address in the <a href="/impressum/">Impressum</a>. ` +
+    (WRITE ? 'use <a href="/contribute/">Add information</a> or ' : "") +
+    'write to the address in the <a href="/impressum/">Impressum</a>. ' +
     "When a copy turns up, the cited statement is read at its page (so far always by Claude) and only then marked " +
     "<em>citation checked</em>, with who read it and when; a reader's report alone does not mark it checked.</p>" +
-    `<ol class="unseen">` +
+    '<ol class="unseen">' +
     UNSEEN.map(
       (r) =>
         `<li id="unseen-${esc(r.id)}">${refCite(r)} <a href="#ref-${esc(r.id)}">In the list</a>` +
         `<br>Would settle: ${inline(r.not_seen.wanted, r.id)}` +
-        `<br><span class="legend">` +
+        '<br><span class="legend">' +
         (r.not_seen.searched ? `Looked for: ${esc(r.not_seen.searched)}` : "Not looked for yet.") +
         "</span></li>",
     ).join("") +
@@ -76,12 +76,12 @@ page("/refs/", {
     "<h1>References</h1>" +
     (UNSEEN.length
       ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
-        `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>`
+        "the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>"
       : "") +
-    `<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ` +
+    '<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest ' +
     "first</button> " +
-    `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ` +
-    `data-sort="uses" aria-pressed="false">most cited</button></p>` +
+    '<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ' +
+    'data-sort="uses" aria-pressed="false">most cited</button></p>' +
     `${foldAll}<ol id="reflist">` +
     refsNewest
       .map((r) => {
@@ -100,8 +100,8 @@ page("/refs/", {
             body:
               `<p>${refWhere(r) ? `${refWhere(r).replace(/^,? /, "")}. ` : ""}${refLinks(r)}` +
               `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
-              ((r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
-                `${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}`) +
+              (r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
+              `${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
               `${
                 errataOf[r.id]
                   ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]]
@@ -111,7 +111,7 @@ page("/refs/", {
                   : ""
               }</p>`,
           }) +
-          `</li>`
+          "</li>"
         );
       })
       .join("") +

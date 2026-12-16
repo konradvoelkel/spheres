@@ -149,24 +149,24 @@ function spherePicker(a, pg) {
 }
 
 const LEGEND =
-  `<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend">` +
-  `<span class="lg">✓ proved in the literature</span> <span class="lg">` +
+  '<details class="grid-legend"><summary>What the marks in the cells mean</summary><p class="legend">' +
+  '<span class="lg">✓ proved in the literature</span> <span class="lg">' +
   `<span class="lean-mark">Lean</span> proved in Lean too (the cell's own statement), on a tinted cell</span> ` +
-  `<span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> ` +
-  `<span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted ` +
-  `underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span ` +
-  `class="lg">↔: value carried over from another atlas, or from another base by a base rule</span> <span ` +
-  `class="lg">∧₂: 2-complete value, ∧₂,η: completed at 2 and η (not the 2-complete group), ℚ: rationalized ` +
+  '<span class="lg">✓* announced: stated without a published proof</span> <span class="lg">◐ conditional</span> ' +
+  '<span class="lg">◇ conjecture</span> <span class="lg">? open / unknown</span> <span class="lg">dotted ' +
+  'underline: unverified</span> <span class="lg">“sh”: sheaf shown in the sections view</span> <span ' +
+  'class="lg">↔: value carried over from another atlas, or from another base by a base rule</span> <span ' +
+  'class="lg">∧₂: 2-complete value, ∧₂,η: completed at 2 and η (not the 2-complete group), ℚ: rationalized ' +
   "value, [1/p]: characteristic inverted; muted with the mark before it when the cell has no integral value (not " +
-  `the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds ` +
+  'the group), as a small second line under the integral value when it has both</span> <span class="lg">†: holds ' +
   "only with more hypotheses on the base (char ≠ 2, k nonreal, …); the drawer names them</span> <span " +
-  `class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes ` +
+  'class="lg">Coeff. ℚ, ℤ₍ₚ₎, ∧ₚ, [1/char]: a value proved for that localization, else one the atlas computes ' +
   "from an explicit integral value (mark in colour), else the integral value, muted (mark ℤ); ⚠: a proved value " +
-  `differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span ` +
-  `class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg">` +
-  `<span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>\n` +
-  `<p class="legend">All of it, with the status words and the indexing: <a ` +
-  `href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>`;
+  'differs from the computed one</span> <span class="lg">·: empty here, linked to another atlas</span> <span ' +
+  'class="lg">hatched: nothing catalogued (click for details)</span> <span class="lg">' +
+  '<span class="lg-sel">framed</span>: selected; the atlas buttons above open the corresponding cell</span></p>\n' +
+  '<p class="legend">All of it, with the status words and the indexing: <a ' +
+  'href="/conventions/#legend-of-the-grid">conventions</a>.</p></details>';
 
 const DRAWER =
   '<aside id="drawer" hidden aria-label="Cell details"><div class="drawer-head"><h2 class="drawer-title"></h2>' +

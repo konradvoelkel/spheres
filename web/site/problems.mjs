@@ -22,7 +22,7 @@ export function historyList(p) {
       (h) =>
         `<li><strong>${esc(String(h.date))}</strong> ${inline(h.event, p.id)} — ` +
         `<a href="/refs/#ref-${esc(h.ref)}">${esc(shortRef(refs[h.ref]))}</a>, ${esc(h.locator)}` +
-        `${h.second_hand ? ` <span class="legend">(as reported there; the original not read)</span>` : ""}` +
+        `${h.second_hand ? ' <span class="legend">(as reported there; the original not read)</span>' : ""}` +
         `${h.note ? ` — ${inline(h.note, p.id)}` : ""}</li>`,
     )
     .join("")}</ol>`;

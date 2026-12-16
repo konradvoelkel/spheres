@@ -121,7 +121,7 @@ function groupStatusHtml(a, c, v) {
     `${statusBadge(v.x.status)} ${verifBadge(vf)}` +
     (lq
       ? ` <a class="badge lean_proved" href="${leanHref(v.cand.origin_id, lq)}" title="This value's own Lean ` +
-        `statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>`
+        'statement is proved, with no sorry and no axiom of its own.">proved in Lean</a>'
       : "")
   );
 }
@@ -157,7 +157,7 @@ function groupSources(used) {
     })
     .join("");
   return (
-    `<h2 id="sources">Sources</h2><p class="legend">The results the values come from, each with its citations and ` +
+    '<h2 id="sources">Sources</h2><p class="legend">The results the values come from, each with its citations and ' +
     "the locator of the statement (theorem, table, page). " +
     `Open a result for its statement, its Lean statement and how to cite it.</p><ul class="cites">${lis}</ul>`
   );
@@ -182,7 +182,7 @@ const GRID_NOTE = (a) =>
   `<p>The same values in the <a href="${atlasPath(a.id)}">grid of the ${esc(atlasWords(a.id))} atlas</a>: each ` +
   "group above links its cell, " +
   "which also shows what the maps to the other atlases say and how to cite the cell. <a " +
-  `href="/conventions/">Conventions</a> explains the indexing, the marks and the status words.</p>`;
+  'href="/conventions/">Conventions</a> explains the indexing, the marks and the status words.</p>';
 const vanishing = rules.classical_vanishing;
 
 // The stories of a sphere (notes whose `about` names the sphere and no cell, 2026-12-10), and where the sphere goes under the maps.
@@ -214,23 +214,23 @@ function sphereLinksHtml(aid, key) {
     rows.push(
       `<li>${words[0]}: <span class="legend">${atlasTag(m.from)}</span> ` +
         ls.map((l) => `<a href="${pageUrl(l.from, l.from_key)}">${sphereLabel(l.from, l.from_key)}</a>`).join(" · ") +
-        `</li>`,
+        "</li>",
     );
   }
   for (const l of (B.sphere_links || []).filter((x) => x.from === aid && x.from_key === key && x.to_key === null)) {
     const m = V.maps.find((x) => x.id === l.map);
     if (m.kind !== "stabilization") continue;
     rows.push(
-      `<li>Stabilization: the stable groups of this sphere are those of the sphere spectrum, in the <a href="` +
+      '<li>Stabilization: the stable groups of this sphere are those of the sphere spectrum, in the <a href="' +
         `${atlasPath(l.to)}">${esc(atlasWords(l.to))} atlas</a>` +
-        ((aid === GU.id
-          ? ` (π<sub>n+k</sub>(S<sup>n</sup>) → π<sub>k</sub><sup>s</sup> is an isomorphism for k &lt; n − 1)`
+        (aid === GU.id
+          ? " (π<sub>n+k</sub>(S<sup>n</sup>) → π<sub>k</sub><sup>s</sup> is an isomorphism for k &lt; n − 1)"
           : "") +
-          ".</li>"),
+        ".</li>",
     );
   }
   return rows.length
-    ? `<h2 id="other-atlases">In the other atlases</h2><p class="legend">The maps between the atlases carry this ` +
+    ? '<h2 id="other-atlases">In the other atlases</h2><p class="legend">The maps between the atlases carry this ' +
         "sphere to these spheres; the groups at each end are linked by the same maps cell by cell, in the <a " +
         `href="/maps/">atlas of maps</a>.</p><ul>${rows.join("")}</ul>`
     : "";
@@ -264,10 +264,10 @@ for (const n of SPHERE_NS) {
   const lead = (r) => (span) =>
     `<th scope="row"${span > 1 ? ` rowspan="${span}"` : ""}>${r.k}</th><td${span > 1 ? ` rowspan="${span}"` : ""}>` +
     `<a href="${cellUrl(a.id, null, r.c.target, r.c.source)}">π<sub>${r.i}</sub>(S<sup>${n}</sup>)</a>` +
-    ((r.k <= n - 2 && stemUrl(r.k)
+    (r.k <= n - 2 && stemUrl(r.k)
       ? `<br><span class="legend">stable: <a href="${stemUrl(r.k)}">π<sub>${r.k}</sub><sup>s</sup></a></span>`
       : "") +
-      "</td>");
+    "</td>";
   const body_rows = rows.map((r) => groupRows(a, r.c, r.vals, lead(r), used, `pi-${r.i}`)).join("\n");
   const known = rows.filter((r) => knownKind(r.vals) === "integral").map((r) => [r, r.vals[0]]);
   const said = known.slice(0, 5).map(([r, v]) => `π${subNum(r.i)}(${S}) = ${valuePlain(v)}${unverifiedMark(v)}`);
@@ -318,8 +318,8 @@ for (const n of SPHERE_NS) {
       `<div class="tablewrap"><table class="groups"><caption class="legend">k: the stem, i = ${n} + k. A value ` +
       "marked p-complete is the group after completion at p (for a finite group its p-primary part), not the group " +
       "itself. Each group links its cell in the grid.</caption>\n" +
-      `<thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th>` +
-      `<th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>\n` +
+      '<thead><tr><th scope="col">k</th><th scope="col">Group</th><th scope="col">Value</th>' +
+      '<th scope="col">Status</th><th scope="col">Source</th></tr></thead><tbody>\n' +
       `${body_rows}\n` +
       "</tbody></table></div>\n" +
       `${groupSources(used)}\n` +
@@ -351,11 +351,11 @@ function stemEntriesHtml(k) {
     return (
       `<li><a href="${itemUrl(e.id)}">${titleHtml(e)}</a>${st ? `: ${esc(st)}` : ""} <span class="legend">(` +
       `${baseLabel(e.base.id)})</span> ${itemBadge(e)}` +
-      ((sup
+      (sup
         ? ` <span class="badge superseded-badge">superseded</span> by <a href="${itemUrl(sup)}">` +
           `${entryName(entries[sup])}</a>`
         : "") +
-        "</li>")
+      "</li>"
     );
   };
   return (
@@ -460,11 +460,11 @@ for (const [k, c] of STEM_CELLS) {
       `<p class="lede">${lede}</p>\n` +
       alsoWritten(`pi_${k}^s`, `pi^s_{${k}}`, `${k}-stem`) +
       "\n" +
-      `<div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group ` +
+      '<div class="tablewrap"><table class="groups"><caption class="legend">A value marked p-complete is the group ' +
       "after completion at p (for a finite group its p-primary part), not the group itself. The group links its " +
       "cell in the grid.</caption>\n" +
-      `<thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th>` +
-      `<th scope="col">Source</th></tr></thead><tbody>\n` +
+      '<thead><tr><th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th>' +
+      '<th scope="col">Source</th></tr></thead><tbody>\n' +
       `${table}\n` +
       "</tbody></table></div>\n" +
       `${stemEntriesHtml(k)}\n` +
@@ -472,8 +472,8 @@ for (const [k, c] of STEM_CELLS) {
         ? `<h2 id="unstable">The unstable groups of stem ${k}</h2><p>π<sub>n+${k}</sub>(S<sup>n</sup>) on the ` +
           "spheres the classical unstable atlas has, up to the stable range; each links its row on the sphere's " +
           "page, with the source.</p>\n" +
-          `<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th>` +
-          `<th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>` +
+          '<div class="tablewrap"><table class="groups"><thead><tr><th scope="col">n</th>' +
+          '<th scope="col">Group</th><th scope="col">Value</th><th scope="col">Status</th></tr></thead>' +
           `<tbody>${uRows}</tbody></table></div>`
         : "") +
       "\n" +

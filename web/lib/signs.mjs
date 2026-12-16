@@ -46,7 +46,7 @@ export const sign = (aid) => `<svg class="sg" aria-hidden="true"><use href="#sg-
 export function sprite(html) {
   const ids = [...new Set([...html.matchAll(/<use href="#sg-(\w+)"/g)].map((m) => m[1]))];
   return ids.length
-    ? `<svg class="sprite" aria-hidden="true">` +
+    ? '<svg class="sprite" aria-hidden="true">' +
         ids.map((id) => `<symbol id="sg-${id}" viewBox="0 0 24 ${H}">${signBars(id)}</symbol>`).join("") +
         "</svg>\n"
     : "";
@@ -58,8 +58,8 @@ export function frame(aid, name, html) {
   const bars = BARS[familyOf(aid)] || [];
   return (
     `<div class="frame" data-kind="${kindOf(aid)}" style="--n:${bars.length}"><div class="rails" aria-hidden="true">` +
-    (bars.map((t, i) => `<i style="--i:${i};--c:var(--t-${t})"></i>`).join("") +
-      `</div><span class="plate" aria-hidden="true">${name.replace(/η/g, "<span>η</span>")}</span>\n${html}\n</div>`)
+    bars.map((t, i) => `<i style="--i:${i};--c:var(--t-${t})"></i>`).join("") +
+    `</div><span class="plate" aria-hidden="true">${name.replace(/η/g, "<span>η</span>")}</span>\n${html}\n</div>`
   );
 }
 

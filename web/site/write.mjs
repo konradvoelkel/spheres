@@ -22,8 +22,8 @@ page("/404/", {
   canonical: null,
   noindex: true,
   body:
-    `<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a ` +
-    `href="/refs/">references</a>.</p>`,
+    '<h1>Not found</h1><p>There is no page at this address. Try the <a href="/">atlases</a> or the <a ' +
+    'href="/refs/">references</a>.</p>',
   narrow: true,
 });
 writeFileSync(join(OUT, "404.html"), pages.get("/404/"));
@@ -93,7 +93,7 @@ writeFileSync(
   join(OUT, "robots.txt"),
   STAGING
     ? "User-agent: *\nDisallow: /\n"
-    : `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: ` +
+    : "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nDisallow: /api/\nDisallow: " +
         `/mod/\nSitemap: ${ORIGIN}/sitemap.xml\n`,
 );
 // /llms.txt (llmstxt.org): where programs and agents find the data, rather than scraping the pages (research/archive/data-api.md).
@@ -165,7 +165,7 @@ writeFileSync(
 const inSitemap = [...pages.keys()].filter((p) => pageMeta.get(p).canonical === p && !pageMeta.get(p).noindex);
 writeFileSync(
   join(OUT, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     inSitemap
       .map(
         (p) =>
@@ -174,5 +174,5 @@ writeFileSync(
           "</url>",
       )
       .join("\n") +
-    `\n</urlset>\n`,
+    "\n</urlset>\n",
 );

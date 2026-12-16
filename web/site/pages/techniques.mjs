@@ -25,7 +25,7 @@ page("/techniques/", {
     `How the values of the atlases were found, grouped by category: ${V.techniques.length} techniques, each with ` +
     "the results that use it.",
   body:
-    `<h1>Techniques</h1><p class="lede">Select techniques in an explorer to highlight the cells that use them.</p>` +
+    '<h1>Techniques</h1><p class="lede">Select techniques in an explorer to highlight the cells that use them.</p>' +
     V.technique_categories
       .map((cat) => {
         const ts = V.techniques.filter((t) => t.category === cat.id);
@@ -78,12 +78,12 @@ for (const t of V.techniques) {
     title: t.label,
     description: techDesc(t, u.length),
     body:
-      `<p class="legend"><a href="/techniques/">Techniques</a> › ` +
+      '<p class="legend"><a href="/techniques/">Techniques</a> › ' +
       esc(V.technique_categories.find((c) => c.id === t.category).label) +
       `</p><h1>${esc(t.label)}</h1>` +
       `${t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : ""}` +
       (t.summary
-        ? `<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2>` +
+        ? '<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2>' +
           `<p>${inline(t.summary.text, t.id)}</p>` +
           `<p class="legend">Written by Claude from the passages cited below. ${verifBadge(t.summary.verification)}` +
           "</p>" +

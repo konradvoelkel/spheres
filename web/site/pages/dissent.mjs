@@ -20,7 +20,7 @@ const settleButton = (e) =>
           item: e.id,
         }),
       )}">Resolve this</a> <span class="legend">Know the answer, ` +
-      `or a correction by the authors? Say what settles it; a moderator reads the source.</span></p>`;
+      "or a correction by the authors? Say what settles it; a moderator reads the source.</span></p>";
 // Open errata first (disagreements first, then what the atlas did not understand), then the resolved ones; within a state by
 // kind (Konrad, 2026-12-04; "didn't understand" 2026-12-07).
 const errataIn = (state, kind) => ERRATA.filter((e) => e.resolution.state === state && e.kind === kind);
@@ -46,14 +46,14 @@ page("/dissent/", {
     "Misprints, errors, wrong citations, open disagreements and passages not understood in the literature on " +
     "homotopy groups of spheres, and what the atlas enters.",
   body:
-    `<h1>Dissent</h1><p class="lede">Mistakes and open disagreements in the literature that came up while the ` +
+    '<h1>Dissent</h1><p class="lede">Mistakes and open disagreements in the literature that came up while the ' +
     "atlases were checked " +
     "against it: misprints, errors, wrong attributions, sources that disagree, and passages we did not understand " +
     "and leave to an expert. " +
-    `For each: what the source says at its locator, whether it is ` +
+    "For each: what the source says at its locator, whether it is " +
     "settled who is right, and what the atlas enters. Slips of this kind come with every long computation; nothing " +
     "here belittles the authors, on whose work the atlases rest. " +
-    `Each erratum is also shown in the drawer of the cells it is about.</p>` +
+    "Each erratum is also shown in the drawer of the cells it is about.</p>" +
     (ERRATA.length ? foldAll : "<p>Nothing recorded yet.</p>") +
     DISSENT_STATES.map(([state, label]) => {
       const groups = Object.entries(ERRATUM_KIND)
