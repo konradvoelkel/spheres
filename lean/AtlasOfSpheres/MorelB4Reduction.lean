@@ -443,6 +443,37 @@ theorem B4_of_infinite (hHA : T.HA) (h : ∀ (F : Type u) [Field F] (v : Valuati
 
 /-! ### Quotients -/
 
+/-- For a surjection of theories with (HA): a class whose residues vanish away from `Pm` lifts to
+such a class. -/
+private theorem exists_lift_of_residue_eq_zero {T T' : ResidueTheory.{u}} (hHA : T.HA)
+    (hHA' : T'.HA) (f : ∀ (F : Type u) [Field F] (n : ℤ), T.obj F n →+ T'.obj F n)
+    (hsurj : ∀ (F : Type u) [Field F] (n : ℤ), Function.Surjective (f F n))
+    (hmap : ∀ {F E : Type u} [Field F] [Field E] (φ : F →+* E) (n : ℤ) (x : T.obj F n),
+      f E n (T.map φ n x) = T'.map φ n (f F n x))
+    (hres : ∀ {F : Type u} [Field F] (v : Valuation F ℤᵐ⁰) (t : Fˣ) (ht : v.ord (t : F) = 1)
+      {m n : ℤ} (h : m + 1 = n) (x : T.obj F n),
+      f _ m (T.residue v t ht h x) = T'.residue v t ht h (f F n x))
+    {F : Type u} [Field F] (Pm : MonicIrreducible F) {m n : ℤ} (h₁ : m + 1 = n)
+    (x : T'.obj (RatFunc F) n) (hx : ∀ P' : MonicIrreducible F, P' ≠ Pm →
+      T'.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) :
+    ∃ z : T.obj (RatFunc F) n,
+      (∀ P' : MonicIrreducible F, P' ≠ Pm → T.residue P'.valuation P'.unit P'.ord_unit h₁ z = 0) ∧
+      f _ n z = x := by
+  -- a class with the residue of `x` at `Pm`, up to the kernel of `f`, and no other
+  obtain ⟨y, hy⟩ := hsurj _ m (T'.residue Pm.valuation Pm.unit Pm.ord_unit h₁ x)
+  obtain ⟨z, hzP, hz0⟩ := T.exists_residue_single hHA h₁ Pm y
+  obtain ⟨c, hc⟩ := hHA'.exact F h₁ (x - f _ n z) fun P' ↦ by
+    rw [map_sub, sub_eq_zero, ← hres]
+    rcases eq_or_ne P' Pm with rfl | hP'
+    · rw [hzP, hy]
+    · rw [hx P' hP', hz0 P' hP', map_zero]
+  obtain ⟨c₀, rfl⟩ := hsurj F n c
+  refine ⟨z + T.map RatFunc.C n c₀, fun P' hP' ↦ ?_, ?_⟩
+  · rw [map_add, hz0 P' hP', zero_add]
+    exact T.residue_map_eq_zero_of_trivial RatFunc.C P'.valuation P'.ord_C P'.unit
+      P'.ord_unit h₁ c₀
+  · rw [map_add, hmap, hc, add_sub_cancel]
+
 /-- **(B4) passes to a quotient theory**: a surjective map of theories with (HA) that commutes
 with the maps, the action and the residues. -/
 theorem B4.of_surjective {T T' : ResidueTheory.{u}} (hB : T.B4) (hHA : T.HA) (hHA' : T'.HA)
@@ -457,50 +488,6 @@ theorem B4.of_surjective {T T' : ResidueTheory.{u}} (hB : T.B4) (hHA : T.HA) (hH
       f _ m (T.residue v t ht h x) = T'.residue v t ht h (f F n x)) :
     T'.B4 := by
   intro F _ v
-  have lift : ∀ (Pm : MonicIrreducible F) (p : (RatFunc F)ˣ)
-      (hp : Pm.valuation.ord (p : RatFunc F) = 1) (m n : ℤ) (h₁ : m + 1 = n)
-      (x : T'.obj (RatFunc F) n),
-      (∀ P' : MonicIrreducible F, P' ≠ Pm → T'.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0) →
-      ∃ z : T.obj (RatFunc F) n,
-        (∀ P' : MonicIrreducible F, P' ≠ Pm → T.residue P'.valuation P'.unit P'.ord_unit h₁ z = 0) ∧
-        f _ n z = x := by
-    intro Pm p hp m n h₁ x hx
-    classical
-    obtain ⟨y, hy⟩ := hsurj _ m (T'.residue Pm.valuation p hp h₁ x)
-    obtain ⟨w₀, hw₀⟩ := T.residue_surjective Pm.valuation p hp h₁ y
-    -- a class supported at `Pm` with residue `y`
-    obtain ⟨z, hz⟩ := hHA.surjective F h₁
-      (fun P' ↦ if h : P' = Pm then h ▸ T.residue Pm.valuation Pm.unit Pm.ord_unit h₁ w₀ else 0)
-      ((Set.finite_singleton Pm).subset fun P' hP' ↦ by
-        by_contra hc
-        exact hP' (dite_eq_right hc))
-    have hz0 : ∀ P' : MonicIrreducible F, P' ≠ Pm →
-        T.residue P'.valuation P'.unit P'.ord_unit h₁ z = 0 := fun P' hP' ↦ by
-      rw [hz, dite_eq_right hP']
-    have hzP : T.residue Pm.valuation p hp h₁ z = y := by
-      have e := hz Pm
-      rw [dite_eq_left rfl] at e
-      dsimp only at e
-      rw [T.residue_eq_act_residue Pm.valuation Pm.unit p Pm.ord_unit hp, e,
-        ← T.residue_eq_act_residue, hw₀]
-    obtain ⟨c, hc⟩ := hHA'.exact F h₁ (x - f _ n z) fun P' ↦ by
-      rw [map_sub, sub_eq_zero]
-      by_cases hP' : P' = Pm
-      · subst P'
-        have e : T'.residue Pm.valuation p hp h₁ x = T'.residue Pm.valuation p hp h₁ (f _ n z) := by
-          rw [← hres, hzP, hy]
-        rw [T'.residue_eq_act_residue Pm.valuation p Pm.unit hp Pm.ord_unit, e,
-          ← T'.residue_eq_act_residue]
-      · rw [hx P' hP', ← hres, hz0 P' hP', map_zero]
-    obtain ⟨c₀, rfl⟩ := hsurj F n c
-    refine ⟨z + T.map RatFunc.C n c₀, fun P' hP' ↦ ?_, ?_⟩
-    · rw [map_add, hz0 P' hP', zero_add]
-      refine T.residue_map_eq_zero_of_trivial RatFunc.C P'.valuation (fun a ↦ ?_) P'.unit
-        P'.ord_unit h₁ c₀
-      rw [← RatFunc.algebraMap_C]
-      exact P'.ord_algebraMap_eq_zero (P'.not_dvd_of_natDegree_lt
-        (Polynomial.C_ne_zero.2 a.ne_zero) (by rw [natDegree_C]; exact P'.natDegree_pos))
-    · rw [map_add, hmap, hc, add_sub_cancel]
   have hbd : ∀ (ϖ : v.valuationSubring) (u : Valuation (RatFunc F) ℤᵐ⁰)
       (ι : IsLocalRing.ResidueField u.valuationSubring →+*
         RatFunc (IsLocalRing.ResidueField v.valuationSubring))
@@ -516,10 +503,10 @@ theorem B4.of_surjective {T T' : ResidueTheory.{u}} (hB : T.B4) (hHA : T.HA) (hH
     rw [← hres, ← hmap, ← hres]
   refine ⟨fun ϖ P Pm c hv hP hprim u ι hu Q hQP k m n h₁ h₂ x hx ↦ ?_,
     fun ϖ P Pm c hv hP hprim u ι hu Q R hPQ hQR w ιw hw a ha p hp hpP k m n h₁ h₂ x hx ↦ ?_⟩
-  · obtain ⟨z, hz, rfl⟩ := lift Pm Pm.unit Pm.ord_unit m n h₁ x hx
+  · obtain ⟨z, hz, rfl⟩ := exists_lift_of_residue_eq_zero hHA hHA' f hsurj hmap hres Pm h₁ x hx
     rw [hbd, (hB F v).boundary_eq_zero ϖ P Pm c hv hP hprim u ι hu Q hQP k m n h₁ h₂ z hz,
       map_zero]
-  · obtain ⟨z, hz, rfl⟩ := lift Pm p hp m n h₁ x hx
+  · obtain ⟨z, hz, rfl⟩ := exists_lift_of_residue_eq_zero hHA hHA' f hsurj hmap hres Pm h₁ x hx
     rw [hbd, (hB F v).boundary_eq_neg ϖ P Pm c hv hP hprim u ι hu Q R hPQ hQR w ιw hw a ha p hp
       hpP k m n h₁ h₂ z hz, map_neg, hact, hmap, hres, hres]
 

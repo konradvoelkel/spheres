@@ -291,22 +291,6 @@ theorem gaussBoundary_eq_zero_of_residue {x : T.obj (RatFunc F) n}
   obtain ⟨a, rfl⟩ := hHA.exact F h₁ x hx
   exact T.gaussBoundary_C hϖ hu Q h₁ h₂ a
 
-omit hu hϖ in
-open Classical in
-/-- A class with a given residue at one point and none elsewhere. -/
-theorem exists_residue_single (h₁ : m + 1 = n) (Pm : MonicIrreducible F)
-    (y : T.obj (IsLocalRing.ResidueField Pm.valuation.valuationSubring) m) :
-    ∃ x : T.obj (RatFunc F) n, T.residue Pm.valuation Pm.unit Pm.ord_unit h₁ x = y ∧
-      ∀ P' : MonicIrreducible F, P' ≠ Pm →
-        T.residue P'.valuation P'.unit P'.ord_unit h₁ x = 0 := by
-  obtain ⟨x, hx⟩ := hHA.surjective F h₁ (Pi.single (M := fun P : MonicIrreducible F ↦
-      T.obj (IsLocalRing.ResidueField P.valuation.valuationSubring) m) Pm y)
-    ((Set.finite_singleton Pm).subset fun P hP ↦ by
-      by_contra h
-      exact hP (Pi.single_eq_of_ne h _))
-  exact ⟨x, (hx Pm).trans (Pi.single_eq_same _ _),
-    fun P hP ↦ (hx P).trans (Pi.single_eq_of_ne hP _)⟩
-
 /-- **Morel's `∂_Q^{ϖ,P}`** (diagram (1.3)): `∂_Q ∘ ∂_{v[T]}` of a class of `F(T)` with the given
 residue at `P` and none at the other points of the generic fibre. -/
 def pointBoundary (Pm : MonicIrreducible F) :
