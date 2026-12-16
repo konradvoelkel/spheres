@@ -7,6 +7,11 @@ import AtlasOfSpheres.EquivariantHomotopy
 import AtlasOfSpheres.EquivariantSuspension
 import AtlasOfSpheres.EquivariantStable
 import AtlasOfSpheres.EquivariantFixedPoints
+import AtlasOfSpheres.CubeExtension
+import AtlasOfSpheres.CubeLifting
+import AtlasOfSpheres.SignHemisphere
+import AtlasOfSpheres.EquivariantRestriction
+import AtlasOfSpheres.EquivariantRange
 import AtlasOfSpheres.ForMathlib.Algebra.Category.GrpColimits
 import AtlasOfSpheres.ForMathlib.AlgebraicGeometry.Separated
 import AtlasOfSpheres.ForMathlib.CategoryTheory.Monoidal.ConstFunctor

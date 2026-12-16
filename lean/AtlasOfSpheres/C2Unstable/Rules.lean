@@ -18,7 +18,9 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_unstable_vanish
 theorem c2_unstable_vanishing (p q a b : ℤ) (h : (a - p) - (b - q) < 0 ∧ a - p < 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have := subsingleton_spherePi_of_lt (n := p.toNat - q.toNat) (i := a.toNat - b.toNat) (by omega)
+  exact (c2FixedPoints_bijective (p := p.toNat) (q := q.toNat) (a := a.toNat) (b := b.toNat)
+    (by omega) (by omega) (.inr (by omega))).1.subsingleton
 -- ATLAS-STUB-END: c2_unstable_vanishing
 
 -- ATLAS-STUB-BEGIN: c2_unstable_sign_target_vanishing  sha256:b34c84cfc537a70e
@@ -28,7 +30,11 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-unstable/r/c2_unstable_sign_t
 theorem c2_unstable_sign_target_vanishing (p q a b : ℤ) (h : p = q ∧ a - b ≥ 1 ∧ (b = 0 ∨ a ≤ p - 1)) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Subsingleton (C2Pi p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have : Subsingleton (SpherePi (p.toNat - q.toNat) (a.toNat - b.toNat)) := by
+    rw [show p.toNat - q.toNat = 0 by omega]
+    exact subsingleton_spherePi_zero (by omega)
+  exact (c2FixedPoints_bijective (p := p.toNat) (q := q.toNat) (a := a.toNat) (b := b.toNat)
+    (by omega) (by omega) (by omega)).1.subsingleton
 -- ATLAS-STUB-END: c2_unstable_sign_target_vanishing
 
 -- ATLAS-STUB-BEGIN: c2_trivial_target_sign_row  sha256:8ba2e8b3f45ae13d

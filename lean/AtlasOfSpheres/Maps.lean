@@ -18,7 +18,7 @@ Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem fixed_points_negative (s w : ℤ) (h : s < 0) :
     Function.Bijective (c2StableFixedPoints s w) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2StableFixedPoints_bijective h
 -- ATLAS-STUB-END: fixed_points_negative
 
 -- ATLAS-STUB-BEGIN: fixed_points_split  sha256:d39ac14ed124e065
@@ -128,7 +128,7 @@ Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_trivial_source (p q a b : ℤ) (h : b = 0) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Function.Bijective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2FixedPoints_bijective (by omega) (by omega) (.inl (by omega))
 -- ATLAS-STUB-END: c2_fixed_points_trivial_source
 
 -- ATLAS-STUB-BEGIN: c2_freudenthal_edge  sha256:90ce24dafb05cf74
@@ -158,7 +158,7 @@ Value: iso. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_below_underlying (p q a b : ℤ) (h : a ≤ p - 1) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Function.Bijective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2FixedPoints_bijective (by omega) (by omega) (.inr (by omega))
 -- ATLAS-STUB-END: c2_fixed_points_below_underlying
 
 -- ATLAS-STUB-BEGIN: c2_fixed_points_underlying_edge  sha256:40d512ae7f4aebd3
@@ -168,7 +168,7 @@ Value: surjective. See https://spheres.konradvoelkel.com/maps/ -/
 theorem c2_fixed_points_underlying_edge (p q a b : ℤ) (h : a = p) (h1 : q ≤ p) (h2 : 0 ≤ q) (h3 : 1 ≤ p) (h4 : b ≤ a) (h5 : 0 ≤ b) (h6 : 0 ≤ a) :
     Function.Surjective (c2FixedPoints p.toNat q.toNat a.toNat b.toNat) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  exact c2FixedPoints_surjective (by omega) (by omega) (.inr (by omega))
 -- ATLAS-STUB-END: c2_fixed_points_underlying_edge
 
 -- ATLAS-STUB-BEGIN: abh_p1_freudenthal_edge  sha256:d95275de960a79b8

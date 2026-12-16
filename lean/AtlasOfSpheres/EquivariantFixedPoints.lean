@@ -39,8 +39,8 @@ The identification of the fixed points `(S^{p,q})^{C₂}` with `S^{p-q}` and the
 suspension coordinates are conventions; others change the map by an automorphism of the stable
 stem, which bijectivity and split surjectivity, all the atlas states of it, do not see.
 
-Not formalized here: the statements of the atlas about this map (`fixed_points_negative`,
-`fixed_points_split`), and that it is the map on homotopy groups of the geometric fixed-point
+The statement of the atlas for negative stems (`fixed_points_negative`) is proved with
+`EquivariantRange.lean`. Not formalized here: the splitting (`fixed_points_split`), and that it is the map on homotopy groups of the geometric fixed-point
 functor of spectra, which needs equivariant spectra.
 
 ## References

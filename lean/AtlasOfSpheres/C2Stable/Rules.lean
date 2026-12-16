@@ -18,7 +18,9 @@ Value: 0. See https://spheres.konradvoelkel.com/c2-stable/r/c2_stable_negative_v
 theorem c2_stable_negative_vanishing (s w : ℤ) (h : s < 0 ∧ s - w < 0) :
     Nonempty (C2StablePi s w ≃+ Unit) := by
 -- ATLAS-PROOF (human-owned below this line)
-  sorry
+  have := stableStem_subsingleton_of_neg h.2
+  have := (c2StableFixedPoints_bijective (w := w) h.1).1.subsingleton
+  exact ⟨addEquivUnitOfSubsingleton _⟩
 -- ATLAS-STUB-END: c2_stable_negative_vanishing
 
 end AtlasOfSpheres.C2Stable
