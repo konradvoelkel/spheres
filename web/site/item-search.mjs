@@ -66,7 +66,8 @@ export function valueStmt(e, over = "", withLoc = true) {
 
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const KEYWORD = /homotopy groups?\b|\btables?\b|\bstems\b/i;
-/** `head` + `tail` within `room` characters: the head is cut (shortTitle), the tail, which carries the searched words, stays. */
+/** `head` + `tail` within `room` characters: the head is cut (shortTitle), the tail, which carries the searched
+ *  words, stays. */
 const withTail = (head, tail, room) =>
   `${shortTitle(descText(head), Math.max(room - descText(tail).length, 30))}${tail}`;
 function seoTitle(it, kind, room = 70) {
@@ -256,7 +257,8 @@ const DISTINCT_DESC = new Set();
     }
   for (const ids of byDesc.values()) if (ids.length > 1) ids.forEach((id) => DISTINCT_DESC.add(id));
 }
-// Items whose cut title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at most the whole title).
+// Items whose cut title (seoTitle, 70 characters) is another's get more room, step by step, until they differ (at
+// most the whole title).
 const TITLE_ROOMS = [70, 85, 100, 999];
 const TITLE_ROOM = {};
 {
@@ -284,7 +286,7 @@ export function itemMeta(it, k) {
   const kind = KIND_WORDS_OF[k];
   const newer = entries[SUPERSEDED_BY[it.id]];
   const title =
-    `${newer ? "Superseded: " : ""}` + seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0));
+    (newer ? "Superseded: " : "") + seoTitle(it, kind, TITLE_ROOMS[TITLE_ROOM[it.id] || 0] - (newer ? 12 : 0));
   const description = newer ? supersededDesc(it, k, newer) : itemDesc(it, k, DISTINCT_DESC.has(it.id));
   const path = itemUrl(it.id),
     date = itemDate(it);

@@ -92,7 +92,7 @@ export function linksHtml(links, where) {
     bare = gs.filter((ls) => !ls[0].props?.length);
   const nBare = bare.reduce((n, ls) => n + ls.length, 0);
   return (
-    `${known.length ? `<ul class="links">${known.map(line).join("")}</ul>` : ""}` +
+    (known.length ? `<ul class="links">${known.map(line).join("")}</ul>` : "") +
     (bare.length
       ? `<details class="more"><summary>${known.length ? "And " : ""}${plural(nBare, "link")} about whose map ` +
         `nothing is recorded</summary><ul class="links">${bare.map(line).join("")}</ul></details>`

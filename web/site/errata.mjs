@@ -83,7 +83,7 @@ export function erratumBody(e) {
     `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>` +
     (r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : "") +
     `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
-    `${e.about?.length ? `<p class="legend">About: ${errataAboutLinks(e.about, e.id)}</p>` : ""}` +
+    (e.about?.length ? `<p class="legend">About: ${errataAboutLinks(e.about, e.id)}</p>` : "") +
     `<p class="legend">Recorded ${esc(e.added)}.` +
     (e.verification.note ? ` Verification: ${inline(e.verification.note, e.id)}` : "") +
     "</p>"

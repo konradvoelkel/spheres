@@ -72,7 +72,8 @@ function otherVariant(cand, o, h, lean = {}) {
           bd: [(cand.bounds.contains || []).map((x) => h(x)), (cand.bounds.surjects_onto || []).map((x) => h(x)), null],
         }
       : {}),
-    // a bound that only says `nonzero` (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ (UX review 2026-12-06)
+    // a bound that only says `nonzero` (Ivanov–Mikhailov–Wu on π₃(S²)): "≠ 0", not "?" beside the proved ℤ
+    // (UX review 2026-12-06)
     ...(cand.bounds?.nonzero ? { nz: 1 } : {}),
   };
 }

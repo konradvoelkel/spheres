@@ -72,6 +72,7 @@ function techDesc(t, n) {
     "."
   );
 }
+const refLink = (id) => `<a href="/refs/#ref-${id}">${esc(shortRef(refs[id]))}</a>`;
 for (const t of V.techniques) {
   const u = usesOf(t.id);
   page(`/techniques/${t.id}/`, {
@@ -81,7 +82,7 @@ for (const t of V.techniques) {
       '<p class="legend"><a href="/techniques/">Techniques</a> › ' +
       esc(V.technique_categories.find((c) => c.id === t.category).label) +
       `</p><h1>${esc(t.label)}</h1>` +
-      `${t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : ""}` +
+      (t.description ? `<p class="lede">${inline(t.description, t.id)}</p>` : "") +
       (t.summary
         ? '<section class="summary" aria-labelledby="brief"><h2 id="brief">In brief</h2>' +
           `<p>${inline(t.summary.text, t.id)}</p>` +
@@ -89,7 +90,7 @@ for (const t of V.techniques) {
           "</p>" +
           `<h3>Sources</h3>${citeList(t.summary.citations, t.id)}</section>`
         : "") +
-      `${t.references?.length ? `<p>Literature: ${t.references.map((r) => `<a href="/refs/#ref-${r}">${esc(shortRef(refs[r]))}</a>`).join(", ")}</p>` : ""}` +
+      (t.references?.length ? `<p>Literature: ${t.references.map(refLink).join(", ")}</p>` : "") +
       `<h2>Used by (${u.length})</h2>${highlightIn(t.id, u)}<ul>` +
       u
         .map(

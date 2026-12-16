@@ -108,9 +108,9 @@ export function primePowers(n) {
  * Where several results each bound an open group from below by a cyclic group at one prime (Toda's α families: ℤ/3, ℤ/5,
  * ℤ/7, ℤ/13 in π₂₆(S²)), the bound they give together (audit B2, 2026-12-08). An abelian group with elements of orders
  * a and b has one of order lcm(a, b), so it contains ℤ/N, N the lcm of the orders; ℤ/N ≅ ⊕ ℤ/q over the prime powers q
- * of N. Only the open values ("?") without a localization or a hypothesis on the base and level, of abelian groups, and only when the
- * shown value is one of them. Returns null unless two or more bounds combine to a group larger than each;
- * else { latex: "\mathbb{Z}/N", parts: "\mathbb{Z}/q₁\oplus…", by: [the items, as each value names its origin] }.
+ * of N. Only the open values ("?") without a localization or a hypothesis on the base and level, of abelian groups, and only
+ * when the shown value is one of them. Returns null unless two or more bounds combine to a group larger than each; else
+ * { latex: "\mathbb{Z}/N", parts: "\mathbb{Z}/q₁\oplus…", by: [the items, as each value names its origin] }.
  */
 export function combinedBound(cell, base, level = "sections") {
   const s = cell.view?.[level]?.[base];

@@ -37,5 +37,6 @@ export const nProofs = LN.statements.filter((s) => s.proof === "edited").length;
 export const nProofsClassical = LN.statements.filter(
   (s) => s.proof === "edited" && s.atlas.startsWith("classical_"),
 ).length;
-// proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this number first)
+// proved = audited: an edited proof that the axiom audit accepts, on real definitions only (Konrad, 2026-12-07: this
+// number first)
 export const nProvedLean = LN.statements.filter((s) => s.audit === "proved").length;

@@ -138,7 +138,7 @@ function entryAnswer(e) {
     return answerP(
       `${g}${esc(overBase(e))}: ` +
         (BOUND_ONLY.has(e.id) ? "a bound only" : "open") +
-        `${b ? `; ${boundsHtml(b, e.id)}` : ""}`,
+        (b ? `; ${boundsHtml(b, e.id)}` : ""),
       e,
     );
   }
@@ -287,13 +287,14 @@ function tableAnswer(t, matrix) {
   return answerP(
     `This table gives ${fmtN(cs.length)} ${esc(atlasWords(t.atlas))} homotopy group${cs.length === 1 ? "" : "s"} ` +
       `of spheres${scope}${st}, ` +
-      `${matrix ? "laid out as in its source" : "as its source gives them"}`,
+      (matrix ? "laid out as in its source" : "as its source gives them"),
     t,
   );
 }
 /** A table's values laid out as the source lays them out (SEO audit 2026-12-07: Toda's 222 values sat in one column,
  *  under the statement and above 222 Lean theorems): spheres with rows n and columns k = i − n, as Toda's tables;
- *  stable stems in one row, columns k (Konrad, 2026-12-08: rows of ten were confusing). Each value links to its row in the list below (note, sources, Lean).
+ *  stable stems in one row, columns k (Konrad, 2026-12-08: rows of ten were confusing). Each value links to its row
+ *  in the list below (note, sources, Lean).
  *  "" for a table of another shape (two target or source indices). */
 function valuesMatrix(t) {
   const a = atlases[t.atlas];
@@ -331,8 +332,8 @@ function valuesMatrix(t) {
         cols
           .map((k) => {
             const c = at.get(`${r},${k}`);
-            // the value as text and a small link to its row (SEO audit 2026-12-07, second round: a grid of links only was dropped
-            // by text extraction as link-dense, and with it every value); the link is named by its group
+            // the value as text and a small link to its row (SEO audit 2026-12-07, second round: a grid of links
+            // only was dropped by text extraction as link-dense, and with it every value); the link is named by its group
             return c
               ? `<td>${tex(c.latex, false, t.id)}<a class="to-row" href="#cell-${cellId(c.target, c.source, a)}" ` +
                   `aria-label="${esc(plainLabel(c.group_tex))}: note, sources, Lean">↓</a></td>`
@@ -449,7 +450,7 @@ function exponentFacts(r) {
     return (
       `some number ${tex("N", false, r.id)}${dep ? `, depending only on ${dep}` : ""} and the same for every base, ` +
       "annihilates each group: the groups are torsion, with a bound the source does not name" +
-      `${x.note ? `. ${inline(x.note, r.id)}` : ""}`
+      (x.note ? `. ${inline(x.note, r.id)}` : "")
     );
   }
   const p = typeof x.prime === "number" ? String(x.prime) : "p";
@@ -458,7 +459,7 @@ function exponentFacts(r) {
   return (
     `${tex(`${p}^{${e}}`, false, r.id)} annihilates the ${esc(p)}-primary part of each group${which}` +
     (typeof x.power === "number" ? "" : `, with <code>e = ${esc(x.power)}</code>`) +
-    `${x.note ? `. ${inline(x.note, r.id)}` : ""}`
+    (x.note ? `. ${inline(x.note, r.id)}` : "")
   );
 }
 for (const r of B.rules) {

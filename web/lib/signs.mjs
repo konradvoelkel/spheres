@@ -75,7 +75,8 @@ const PLACE = {
   c2_stable: [3, 2],
   classical_stable: [4, 2],
 };
-/** order: the atlases; they are written row by row, so that the keyboard and a screen reader go through the board as it looks. button(aid, style): an atlas's link; maps: [{from, to, label}]. */
+/** order: the atlases; they are written row by row, so that the keyboard and a screen reader go through the board
+ *  as it looks. button(aid, style): an atlas's link; maps: [{from, to, label}]. */
 export function board(order, button, maps) {
   const pairs = new Map();
   for (const m of maps)

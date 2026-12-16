@@ -185,7 +185,8 @@ const GRID_NOTE = (a) =>
   'href="/conventions/">Conventions</a> explains the indexing, the marks and the status words.</p>';
 const vanishing = rules.classical_vanishing;
 
-// The stories of a sphere (notes whose `about` names the sphere and no cell, 2026-12-10), and where the sphere goes under the maps.
+// The stories of a sphere (notes whose `about` names the sphere and no cell, 2026-12-10), and where the sphere goes
+// under the maps.
 // S⁰ has no page of its own (the grid starts at S¹): its story is shown on the page of the first sphere.
 const sphereNotes = (atlas, target) =>
   NOTES.filter((n) => n.about.some((c) => c.atlas === atlas && !c.source && sameIdx(c.target, target)));
@@ -201,7 +202,8 @@ const sphereLabel = (aid, key) => {
   const t = pg?.target || {};
   return "p" in t ? `S<sup>${t.p},${t.q}</sup>` : `S<sup>${t.n}</sup>`;
 };
-/** "In the other atlases" of a sphere: the spheres that map to it (links by the maps of the atlas) and where it goes, as a list. */
+/** "In the other atlases" of a sphere: the spheres that map to it (links by the maps of the atlas) and where it
+ *  goes, as a list. */
 function sphereLinksHtml(aid, key) {
   const rows = [];
   const incoming = {};
@@ -274,7 +276,7 @@ for (const n of SPHERE_NS) {
   const zero =
     vanishing && n > 1 ? `<a href="${itemUrl(vanishing.id)}">π<sub>i</sub>(${S}) = 0 for i &lt; ${n}</a>` : "";
   const lede =
-    `${said.length ? `${esc(said.join(", "))}${zero ? `, and ${zero}` : ""}. ` : zero ? `${zero}. ` : ""}` +
+    (said.length ? `${esc(said.join(", "))}${zero ? `, and ${zero}` : ""}. ` : zero ? `${zero}. ` : "") +
     `Below, every group π<sub>${n}+k</sub>(${S}) the atlas has, for k = 0 to ${kMax}: its value, its status and ` +
     "its source, down to the theorem or table.";
   const desc = fitList(

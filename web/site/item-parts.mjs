@@ -70,6 +70,7 @@ for (const it of [...B.entries, ...B.families, ...B.rules, ...B.tables])
 export const itemTitle = (it) =>
   metaText(it.title) + (titleCount[metaText(it.title)] > 1 ? ` (${atlasWords(it.atlas)})` : "");
 
-/** "Also written pi_{9,5}(S^{6,3})": the plain-text spelling of the group, as it is typed into a search box (SEO report 2026-12-09). */
+/** "Also written pi_{9,5}(S^{6,3})": the plain-text spelling of the group, as it is typed into a search box (SEO
+ *  report 2026-12-09). */
 export const alsoWritten = (...forms) =>
   `<p class="legend also-written">Also written ${forms.map((f) => `<code>${esc(f)}</code>`).join(", ")}.</p>`;

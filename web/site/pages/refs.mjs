@@ -59,6 +59,38 @@ const unseenSection = !UNSEEN.length
         "</span></li>",
     ).join("") +
     "</ol>";
+/** The page of what cites a reference: a note (note:<id>), a problem or an item. */
+const citingUrl = (id) =>
+  id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
+
+/** A reference's line in the list, which opens to where it is found and what cites it. */
+function refLine(r) {
+  const by = [...(citedBy[r.id] || [])].sort().filter(citingUrl);
+  const errata = [...(errataOf[r.id] || [])].sort();
+  const where = refWhere(r).replace(/^,? /, "");
+  const unseen =
+    ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">` +
+    "not yet seen</a>";
+  const citing = by.map((id) => itemLink(id.replace(/^note:/, "")));
+  const dissent = errata.map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`);
+  const row = foldRow({
+    id: `ref-${r.id}`,
+    h: "span",
+    title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
+    tags:
+      (r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : "") +
+      (by.length ? `cited by ${by.length}` : ""),
+    body:
+      `<p>${where ? `${where}. ` : ""}${refLinks(r)}` +
+      (r.not_seen ? unseen : "") +
+      (r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
+      (by.length ? `<br>Cited by ${by.length}: ${citing.join(", ")}` : "") +
+      (errata.length ? `<br>Dissent here: ${errata.length}: ${dissent.join(", ")}` : "") +
+      "</p>",
+  });
+  return `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">${row}</li>`;
+}
+
 page("/refs/", {
   title: "References",
   description: "The literature cited by the atlases, with the results that cite each source.",
@@ -83,38 +115,7 @@ page("/refs/", {
     '<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" ' +
     'data-sort="uses" aria-pressed="false">most cited</button></p>' +
     `${foldAll}<ol id="reflist">` +
-    refsNewest
-      .map((r) => {
-        const url = (id) =>
-          id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id);
-        const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
-        return (
-          `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` +
-          foldRow({
-            id: `ref-${r.id}`,
-            h: "span",
-            title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
-            tags:
-              (r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : "") +
-              `${by.length ? `cited by ${by.length}` : ""}`,
-            body:
-              `<p>${refWhere(r) ? `${refWhere(r).replace(/^,? /, "")}. ` : ""}${refLinks(r)}` +
-              `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
-              (r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : "") +
-              `${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
-              `${
-                errataOf[r.id]
-                  ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]]
-                      .sort()
-                      .map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`)
-                      .join(", ")}`
-                  : ""
-              }</p>`,
-          }) +
-          "</li>"
-        );
-      })
-      .join("") +
+    refsNewest.map(refLine).join("") +
     "</ol>" +
     unseenSection,
 });

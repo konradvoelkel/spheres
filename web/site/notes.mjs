@@ -20,9 +20,10 @@ export const notesFor = (atlas, target, source) =>
   NOTES.filter((n) =>
     n.about.some((c) => c.atlas === atlas && sameIdx(c.source, source) && (!c.target || sameIdx(c.target, target))),
   ).map((n) => n.id);
-// When a note's subject was found: its `discovered` year if set, else the year of its oldest original source (role `original`, or no role), else of its
-// oldest source at all. /notes/ lists each section in that order, old to new, like a textbook. The heading shows the year
-// only when it is a real date of discovery (`discovered`, or an original source): an exposition's year is not one.
+// When a note's subject was found: its `discovered` year if set, else the year of its oldest original source (role
+// `original`, or no role), else of its oldest source at all. /notes/ lists each section in that order, old to new, like a
+// textbook. The heading shows the year only when it is a real date of discovery (`discovered`, or an original source):
+// an exposition's year is not one.
 export function noteYear(n, strict = false) {
   if (Number.isInteger(n.discovered)) return n.discovered;
   const years = (pick) =>
