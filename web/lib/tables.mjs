@@ -95,6 +95,7 @@ export function widthFor(pieces, n) {
 
 const SHORT = 13; // em, about 24 letters: a column whose cells are no longer than this keeps each on one line
 const WORD = 8; // em: a longer word (a URL, a Lean name) does not set a column's width, it breaks
+const SOLID = 13; // em: the widest badge ("citation checked by Claude"), which does not break; in DejaVu Sans it needs this much
 const MORE = 18; // rem: a column with <details>, whose content shows when it is opened
 const MIN = 8; // rem: no column with longer cells gets less
 // a cell's width in rem for a text width in em, and back: the table's font size and the cell's padding (style.css)
@@ -131,7 +132,7 @@ export function columnWidths(table, budget, matrix = false) {
     for (const pieces of lines) {
       // a table of values keeps short ones on one line and sets the others on three at most
       const need = matrix && onOneLine(pieces) > 7 ? widthFor(pieces, 3)
-        : matrix || !long.has(col) ? onOneLine(pieces) : Math.max(Math.min(solid, 11), Math.min(WORD, Math.max(...pieces)));
+        : matrix || !long.has(col) ? onOneLine(pieces) : Math.max(Math.min(solid, SOLID), Math.min(WORD, Math.max(...pieces)));
       w[col] = Math.max(w[col], toRem(need));
     }
     if (long.has(col) && !matrix) w[col] = Math.max(w[col], more ? MORE : MIN);
