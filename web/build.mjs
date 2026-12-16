@@ -529,6 +529,7 @@ const breadcrumbs = (trail) => ({ "@type": "BreadcrumbList", itemListElement: tr
  * title: the page's own title; " · Atlas of Spheres" is appended unless fullTitle.
  * noindex: utility pages (forms, lists loaded by JavaScript) stay out of search and the sitemap; "follow" says so.
  * ld: schema.org data for this page (without @context).
+ * sided: on a wide screen the subnavigation stands beside the page and stays in view.
  */
 /**
  * The subnavigation of a long page (Konrad, 2026-12-06; SPEC §13.22): the console's look (nav.lcars) as rows of plain
@@ -540,6 +541,15 @@ function subnav(label, rows) {
     `<div class="lc-row"><span class="lc-cap" aria-hidden="true">${esc(cap)}</span><ul class="lc-btns" aria-label="${esc(cap)}">${ls.map(([href, text, sub, aid]) =>
       `<li><a class="lc${aid ? " lc-atlas" : ""}" href="${href}">${aid ? sign(aid) : ""}<span>${text}</span>${sub ? `<span>${sub}</span>` : ""}</a></li>`).join("")}</ul></div>`).join("\n")}</nav>\n`;
 }
+/**
+ * An item of a long list as one line that opens (Konrad, 2026-12-16; SPEC §13.31): its heading, with `tags` beside it, and
+ * the rest on demand. The id sits on the hidden part: a link to it opens the line in every browser without JavaScript
+ * (an id in the <summary> would not). title and tags hold no links: a link in a <summary> navigates instead of opening.
+ */
+const foldRow = ({ id, title, body, tags = "", h = "h3" }) => `<details class="row"><summary><${h}>${title}</${h}>${tags ? `<span class="tags">${tags}</span>` : ""}</summary>` +
+  `<div class="in" id="${esc(id)}">${body}</div></details>`;
+/** "Open all": for reading through, and for searching in the page where a browser does not look into closed lines (download.js). */
+const foldAll = '<p class="fold-all" hidden><button type="button" data-fold-all aria-pressed="false">Open all</button></p>';
 const atlasButton = (aid) => (ATLAS_BUTTON[aid] || [plainLabel(atlases[aid].label), ""]).map(esc);
 // Preview images (og:image), drawn by web/og.mjs from a built site and committed: an atlas's pages get its
 // grid's corner, a section its card, every other page the default card.
@@ -563,7 +573,7 @@ function defaultTrail(path, title) {
   else if (top && path !== `/${top}/` && SECTION_TITLES[top]) trail.push([SECTION_TITLES[top], `/${top}/`]);
   return [...trail, [plainLabel(title), null]];
 }
-function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", lastmod = VDATE }) {
+function page(path, { title, fullTitle = false, description, body, narrow = false, script = false, canonical = path, noindex = false, ld = null, sub = "", sided = false, lastmod = VDATE }) {
   if (pages.has(path)) throw new Error(`duplicate page ${path}`);
   body = fitTables(markScripts(body), narrow ? 45 : 69); // style.css: main is 72rem wide, main.narrow 48rem, each with 1rem on both sides
   sub = markScripts(sub);
@@ -606,7 +616,7 @@ ${STAGING ? '<p class="staging">Preview: content under review. Please do not cit
 <a class="brand" href="/"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">${SITE}</a>
 <nav aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 </header>
-<main id="main"${narrow ? ' class="narrow"' : ""}>
+<main id="main"${narrow ? ' class="narrow"' : sided ? ' class="sided"' : ""}>
 ${sub}${body}
 ${downloads(path, canonical)}</main>
 <footer>
@@ -826,7 +836,7 @@ function srcList(xs, where, says = true) {
 }
 function erratumBody(e) {
   const r = e.resolution;
-  return `<h4 id="${esc(e.id)}">${inline(e.title, e.id)} <span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</h4>` +
+  return `<p><span class="badge">${esc(ERRATUM_WORD[e.kind])}</span> ${errStateBadge(e)} ${verifBadge(e.verification)}</p>` +
     `<p>${inline(e.statement, e.id)}</p><h5>What the sources say</h5>${srcList(e.sources, e.id)}` +
     `<h5>${r.state === "resolved" ? "Resolved" : "Open"}</h5><p>${inline(r.text, e.id)}</p>${r.by?.length ? `<p>Settled by:</p>${srcList(r.by, e.id, false)}` : ""}` +
     `<h5>What the atlas enters</h5><p>${inline(e.atlas_choice, e.id)}</p>` +
@@ -2372,11 +2382,28 @@ ${(mapsFrom[a.id] || []).length ? `<p class="legend">Maps out: ${mapsFrom[a.id].
 });
 
 // ---------- maps ----------
+const rulesOn = (map) => B.map_rules.filter((r) => r.map === map);
+const MAPS_SUB = subnav("Sections of this page", [["Page", [["#maps", "Maps", plural(V.maps.length, "map")], ["#map-rules", "Map rules", plural(B.map_rules.length, "rule")]]],
+  ["Rules on", V.maps.filter((m) => rulesOn(m.id).length).map((m) => [`#rules-${m.id}`, esc(plainLabel(m.label)), `${/_stable|stable_|^eta/.test(m.id) ? "stable, " : /_unstable|unstable_/.test(m.id) ? "unstable, " : ""}${rulesOn(m.id).length}`])]]);
 page("/maps/", {
+  sub: MAPS_SUB, sided: true,
   title: "Maps between atlases", description: "Realizations, stabilization, fixed points and completion between the atlases, with what is known about each.",
   body: `<h1>Maps between atlases</h1>${CONCEPT_MAP}<p class="lede">Each map sends a cell of one atlas to a cell of another; the target is computed from the indices. What is known about a map on a cell is recorded by a map rule (a whole region) or by an entry (one cell). A proved isomorphism without qualifier carries values across. One that holds after a completion at a prime or after rationalization carries them too, brought to that localization first: across a 2-complete isomorphism ℤ/24 arrives as the 2-complete ℤ/8, marked ∧₂. One with a qualifier in words (for instance after completion at 2 and η) is shown but never used to transport a value. A proved ℓ-completion carries a value forward only, completed: a group A becomes A ⊗ ℤ<sub>ℓ</sub>.</p>
-<div class="tablewrap"><table><thead><tr><th>Map</th><th>From → to</th><th>Exists over</th><th>Description</th><th>Source</th></tr></thead><tbody>${V.maps.map((m) => `<tr id="map-${m.id}"><td>${inline(m.label, m.id)}</td><td><a href="${atlasPath(m.from)}">${atlasTag(m.from, m.id)}</a> → <a href="${atlasPath(m.to)}">${atlasTag(m.to, m.id)}</a></td><td>${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}</td><td>${inline(m.description || "", m.id)}</td><td>${citeList(m.citations, m.id)}${verifBadge(m.verification)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Map rules</h2><div class="tablewrap"><table><thead><tr><th>Rule</th><th>Map</th><th>Where</th><th>Property</th><th>Cells</th><th>Source</th></tr></thead><tbody>${B.map_rules.map((r) => `<tr id="rule-${r.id}"><td>${titleHtml(r)}<br>${inline(r.statement, r.id)}</td><td><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></td><td><code>${esc(r.where)}</code></td><td>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}${LEAN_BY.statements[r.id] ? `<br><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span>` : ""}</td><td>${r.edge_count}</td><td>${citeList(r.citations, r.id)}${statusBadge(r.status)} ${verifBadge(r.verification)}${WRITE ? `<br>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a>` : ""}</td></tr>`).join("")}</tbody></table></div>`,
+${foldAll}<h2 id="maps">Maps</h2>${V.maps.map((m) => foldRow({ id: `map-${m.id}`, title: inline(m.label, m.id),
+    tags: `${atlasTag(m.from, m.id)} → ${atlasTag(m.to, m.id)}`,
+    body: `<p><a href="${atlasPath(m.from)}">${inline(atlases[m.from].label, m.id)}</a> → <a href="${atlasPath(m.to)}">${inline(atlases[m.to].label, m.id)}</a>` +
+      `${rulesOn(m.id).length ? ` · <a href="#rules-${m.id}">${plural(rulesOn(m.id).length, "map rule")}</a>` : ""}</p><p>${inline(m.description || "", m.id)}</p>` +
+      `<p>Exists over: ${m.bases ? m.bases.map((b) => inline(bases[b]?.label || b, m.id)).join(", ") : m.requires_property ? esc(m.requires_property.replace("_", " ")) : "every base"}.</p>` +
+      `${citeList(m.citations, m.id)}<p>${verifBadge(m.verification)}</p>` })).join("")}
+<h2 id="map-rules">Map rules</h2><p>What is known about a map on a whole region of cells, by map.</p>${V.maps.filter((m) => rulesOn(m.id).length).map((m) =>
+    `<h3 id="rules-${m.id}">${inline(m.label, m.id)} <span class="tags">${atlasTag(m.from, m.id)} → ${atlasTag(m.to, m.id)}</span></h3>` + rulesOn(m.id).map((r) => {
+      const prop = `${PROP_LABEL[r.property]}${esc(afterParen(r))}`;
+      return foldRow({ id: `rule-${r.id}`, h: "h4", title: titleHtml(r), tags: `${prop}${r.status === "proved" ? "" : ` ${statusBadge(r.status)}`}`,
+        body: `<p>${inline(r.statement, r.id)}</p><dl class="facts"><dt>Map</dt><dd><a href="#map-${r.map}">${inline(maps[r.map].label, r.id)}</a></dd><dt>Where</dt><dd><code>${esc(r.where)}</code></dd>` +
+          `<dt>Property</dt><dd>${PROP_LABEL[r.property]}${r.image_in ? `, n = <code>${esc(r.image_in.multiple)}</code>` : ""}${esc(afterParen(r))}</dd><dt>Cells</dt><dd>${r.edge_count}</dd>` +
+          `${LEAN_BY.statements[r.id] ? `<dt>Lean</dt><dd><a href="/lean/#${leanAnchor(r.id)}">Lean statement</a> <span class="legend">(${esc(proofShort(LEAN_BY.statements[r.id][0]))})</span></dd>` : ""}</dl>` +
+          `${citeList(r.citations, r.id)}<p>${statusBadge(r.status)} ${verifBadge(r.verification)}</p>${WRITE ? `<p>${votes(r.id)} <a href="${esc(contribUrl({ item: r.id }))}">Add information</a></p>` : ""}` });
+    }).join("")).join("")}`,
   script: true,
 });
 
@@ -2693,17 +2720,18 @@ const NOTES_SUB = subnav("Chapters of this page", [["Chapter", [...(START_NOTES.
   ...Object.entries(NOTE_KIND).filter(([k]) => NOTES.some((n) => n.kind === k))
     .map(([k, [label]]) => [`#notes-${k}`, label, plural(NOTES.filter((n) => n.kind === k).length, "note")])]]]);
 page("/notes/", {
-  title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.", sub: NOTES_SUB,
+  title: "Notes", description: "Why the numbers are what they are: numerology of the homotopy groups of spheres, with sources.", sub: NOTES_SUB, sided: true,
   body: `<h1>Notes</h1><p class="lede">Short explanations attached to cells of the atlases: where a number comes from, what it means, ` +
     `and what the literature knows beyond the cells shown. Each chapter runs from the oldest discovery to the newest; the year beside a title is that of ` +
     `the discovery, or of the oldest original source cited. Written by Claude from the cited passages; each note also appears in the drawer of the cells it is about.</p>` +
-    startHere() + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
+    startHere() + foldAll + Object.entries(NOTE_KIND).map(([k, [label, intro]]) => {
     const ns = NOTES.filter((n) => n.kind === k).map((n, i) => [noteYear(n), i, n]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , n]) => n);
-    return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => `<section class="note">${noteBody(n)}<p class="legend">About: ${n.about.map((c) => {
+    return ns.length ? `<h2 id="notes-${k}">${label}</h2><p>${intro}</p>` + ns.map((n) => foldRow({ id: n.id, title: inline(n.title, n.id), tags: noteYear(n, true) < 9999 ? `<span class="note-year">${noteYear(n, true)}</span>` : "",
+      body: `<p>${inline(n.text, n.id)}</p>${citeList(n.citations, n.id)}<p>${verifBadge(n.verification)}</p><p class="legend">About: ${n.about.map((c) => {
       const pgKey = atlases[c.atlas].paged ? atlases[c.atlas].pages.find((p) => sameIdx(p.target, c.target))?.key : null;
       if (!c.source) return c.atlas === GU.id ? `<a href="${sphereUrl(Math.max(c.target.n, SPHERE_NS[0]))}">S<sup>${c.target.n}</sup></a>` : `<a href="${pageUrl(c.atlas, pgKey)}">${esc(Object.entries(c.target).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
       return `<a href="${cellUrl(c.atlas, pgKey, c.target || {}, c.source)}">${esc(Object.entries(c.source).map(([kk, x]) => `${kk} = ${x}`).join(", "))}</a>`;
-    }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p></section>`).join("") : "";
+    }).join(", ")} in ${esc(plainLabel(atlases[n.about[0].atlas].label))}</p>` })).join("") : "";
   }).join(""),
 });
 // An open erratum gets a button to the form, prefilled with the erratum (amendable by its id, service/mod.py) and its
@@ -2719,18 +2747,19 @@ const DISSENT_SUB = subnav("Sections of this page", DISSENT_STATES.map(([state, 
   .map(([k, kl]) => [k, kl, errataIn(state, k).length]).filter(([, , n]) => n)
   .map(([k, kl, n]) => [`#dissent-${state}-${k}`, kl, `${n} ${state}`])]));
 page("/dissent/", {
-  title: "Dissent", sub: DISSENT_SUB,
+  title: "Dissent", sub: DISSENT_SUB, sided: true,
   description: "Misprints, errors, wrong citations, open disagreements and passages not understood in the literature on homotopy groups of spheres, and what the atlas enters.",
   body: `<h1>Dissent</h1><p class="lede">Mistakes and open disagreements in the literature that came up while the atlases were checked ` +
     `against it: misprints, errors, wrong attributions, sources that disagree, and passages we did not understand and leave to an expert. ` +
     `For each: what the source says at its locator, whether it is ` +
     `settled who is right, and what the atlas enters. Slips of this kind come with every long computation; nothing here belittles the authors, on whose work the atlases rest. ` +
     `Each erratum is also shown in the drawer of the cells it is about.</p>` +
-    (ERRATA.length ? "" : "<p>Nothing recorded yet.</p>") +
+    (ERRATA.length ? foldAll : "<p>Nothing recorded yet.</p>") +
     DISSENT_STATES.map(([state, label]) => {
       const groups = Object.entries(ERRATUM_KIND).map(([k, kl]) => [k, kl, errataIn(state, k)]).filter(([, , es]) => es.length);
       return groups.length ? `<h2 id="dissent-${state}">${label}</h2>` + groups.map(([k, kl, es]) => `<h3 id="dissent-${state}-${k}">${kl}</h3>` +
-        es.map((e) => `<section class="note erratum">${erratumBody(e)}${state === "open" ? settleButton(e) : ""}</section>`).join("")).join("") : "";
+        es.map((e) => foldRow({ id: e.id, h: "h4", title: inline(e.title, e.id), tags: [...new Set(e.sources.map((x) => esc(shortRef(refs[x.ref]))))].slice(0, 2).join("; "),
+          body: erratumBody(e) + (state === "open" ? settleButton(e) : "") })).join("")).join("") : "";
     }).join(""),
 });
 const citedBy = {};
@@ -2751,7 +2780,8 @@ const refAlpha = (r) => `${(r.authors[0] || "").split(/\s+/).pop()} ${r.authors.
 const refUses = (r) => (citedBy[r.id] || new Set()).size;
 const refsNewest = [...B.references].sort((a, b) => (b.year - a.year) || refAlpha(a).localeCompare(refAlpha(b)));
 // Works cited only at second hand because nobody here has a copy (`not_seen`): a call for help below the list.
-const refCite = (r) => `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}, ${r.year}.`;
+const refWhere = (r) => `${r.venue ? `, ${esc(r.venue)}` : ""}${r.volume ? ` ${esc(r.volume)}` : ""}${r.pages ? `, ${esc(r.pages)}` : ""}`;
+const refCite = (r) => `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>${refWhere(r)}, ${r.year}.`;
 const UNSEEN = [...B.references].filter((r) => r.not_seen).sort((a, b) => refAlpha(a).localeCompare(refAlpha(b)));
 const unseenSection = !UNSEEN.length ? "" :
   // The poster is a joke with a real request behind it (Konrad, 2026-12-07); the heading below stays the anchor.
@@ -2772,13 +2802,16 @@ page("/refs/", {
   body: `<h1>References</h1>${UNSEEN.length ? `<p class="legend" id="unseen-jump"><a href="#not-seen">Sources not yet seen (${UNSEEN.length})</a>: ` +
     `the works the atlas cites only at second hand, because nobody here has found a copy. Most wanted.</p>` : ""}<p class="filter" id="ref-sort" hidden>Sort: <button type="button" data-sort="new" aria-pressed="true">newest first</button> ` +
     `<button type="button" data-sort="alpha" aria-pressed="false">alphabetical</button> <button type="button" data-sort="uses" aria-pressed="false">most cited</button></p>` +
-    `<ol id="reflist">${refsNewest.map((r) => {
+    `${foldAll}<ol id="reflist">${refsNewest.map((r) => {
     const url = (id) => (id.startsWith("note:") ? `/notes/#${id.slice(5)}` : PROBLEMS_BY_ID[id] ? problemUrl(id) : itemUrl(id));
     const by = [...(citedBy[r.id] || [])].sort().filter((id) => url(id));
-    return `<li id="ref-${r.id}" data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">${refCite(r)} ${refLinks(r)}` +
+    return `<li data-year="${r.year}" data-alpha="${esc(refAlpha(r))}" data-uses="${refUses(r)}">` + foldRow({ id: `ref-${r.id}`, h: "span",
+      title: `<strong>${esc(r.authors.join(", "))}</strong>, <em>${inline(r.title, r.id)}</em>, ${r.year}`,
+      tags: `${r.not_seen ? '<span class="badge unverified">not yet seen</span> ' : ""}${by.length ? `cited by ${by.length}` : ""}`,
+      body: `<p>${refWhere(r) ? `${refWhere(r).replace(/^,? /, "")}. ` : ""}${refLinks(r)}` +
       `${r.not_seen ? ` <a class="badge unverified" href="#unseen-${esc(r.id)}" title="No copy at hand: cited at second hand only">not yet seen</a>` : ""}` +
       `${r.note ? `<br><span class="legend">${inline(r.note, r.id)}</span>` : ""}${by.length ? `<br>Cited by ${by.length}: ${by.map((id) => itemLink(id.startsWith("note:") ? id.slice(5) : id)).join(", ")}` : ""}` +
-      `${errataOf[r.id] ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</li>`;
+      `${errataOf[r.id] ? `<br>Dissent here: ${errataOf[r.id].size}: ${[...errataOf[r.id]].sort().map((id) => `<a href="/dissent/#${esc(id)}">${inline(ERRATA_BY_ID[id].title, id)}</a>`).join(", ")}` : ""}</p>` }) + `</li>`;
   }).join("")}</ol>` + unseenSection,
 });
 

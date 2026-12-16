@@ -96,7 +96,8 @@ test("console: hovering an atlas previews it; no wild-guess button, the guess is
   await expect(openRow.locator(".open-guess")).toContainText("wild guess, not mathematics:");
   // /maps/: "proved" is the literature's, and the Lean link says how far Lean is (Konrad, 2026-12-07)
   await page.goto("/maps/");
-  const ho = page.locator("tr#rule-heller_ormsby_iso");
+  const ho = page.locator('details.row:has(> [id="rule-heller_ormsby_iso"])');
+  await ho.locator("summary").click();
   await expect(ho.locator(".badge.proved")).toHaveText("proved in the literature");
   await expect(ho).toContainText("Lean statement (proof not yet formalized)");
   // a link to a collapsed statement on /lean/ opens it; its summary is text, not a link
@@ -151,7 +152,7 @@ test("the dissent page lists an erratum, and the drawer of a cell it is about li
   const w = watch(page, baseURL);
   await page.goto("/dissent/");
   await expect(page.locator("h1")).toHaveText("Dissent");
-  await expect(page.locator("#aww_conjecture_5_2_10_subscript")).toBeVisible();
+  await expect(page.locator('details.row:has(> [id="aww_conjecture_5_2_10_subscript"]) > summary')).toBeVisible();
   await expect(page.locator('header.site nav a[href="/dissent/"]')).toHaveAttribute("aria-current", "page");
   await page.goto("/motivic-unstable/s/8-4/#cell=8.4_4.0");                      // pi_{4,0}(S^{8,4}), AWW 5.2.10 with i = 1
   const d = page.locator("#drawer");
@@ -159,6 +160,7 @@ test("the dissent page lists an erratum, and the drawer of a cell it is about li
   await expect(d.getByRole("heading", { name: "Dissent" })).toBeVisible();
   await d.locator(".erratum-line a").first().click();
   await expect(page).toHaveURL(/\/dissent\/#aww_conjecture_5_2_10_subscript$/);
+  await expect(page.locator("#aww_conjecture_5_2_10_subscript")).toBeVisible();   // the link opens the folded entry
   expect(w.errors).toEqual([]);
 });
 
@@ -745,8 +747,9 @@ const NO_AUDIT_WHY = "no Lean audit in this build (build/lean-audit.json comes f
 test("dissent: an open entry has a button to the form, prefilled with the entry and its cell; a resolved one has none", async ({ page, baseURL }) => {
   const w = watch(page, baseURL);
   await page.goto("/dissent/");
-  const open = page.locator("section.erratum", { has: page.locator('h4[id="abh_survey_bijectivity_claim"]') });
-  await expect(page.locator("#dissent-resolved ~ section.erratum a.button", { hasText: "Resolve this" })).toHaveCount(0);
+  const open = page.locator('details.row:has(> [id="abh_survey_bijectivity_claim"])');
+  await open.locator("summary").click();
+  await expect(page.locator("#dissent-resolved ~ details.row a.button", { hasText: "Resolve this" })).toHaveCount(0);
   await open.locator("a.button", { hasText: "Resolve this" }).click();
   await expect(page).toHaveURL(/\/contribute\/\?/);
   await expect(page.locator("#f-atlas")).toHaveValue("motivic_unstable");
@@ -926,6 +929,7 @@ test("references: newest first, alphabetical or most cited, kept in the address"
   await jump.click();
   await expect(page).toHaveURL(/#not-seen$/);
   await expect(page.locator(".wanted")).toContainText("Wanted");
+  await page.locator('details.row:has(> [id="ref-Oda1979"]) > summary').click();
   const badge = page.locator("#ref-Oda1979 a.badge", { hasText: "not yet seen" });
   await badge.click();
   await expect(page).toHaveURL(/#unseen-Oda1979$/);
@@ -1013,7 +1017,7 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
   const ctx = await browser.newContext({ baseURL, javaScriptEnabled: false });
   const page = await ctx.newPage();
   const w = watch(page, baseURL);
-  for (const path of ["/open/", "/lean/", "/notes/", "/dissent/"]) {
+  for (const path of ["/open/", "/lean/", "/notes/", "/dissent/", "/maps/"]) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(path);
     const sn = page.locator("main > nav.lcars.subnav");
@@ -1035,7 +1039,7 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
     await page.setViewportSize({ width: 375, height: 812 });
     const box = await sn.boundingBox();
     expect(box.x + box.width).toBeLessThanOrEqual(375);
-    // the dark theme: the panel follows the site's colours
+    // the dark theme: the panel follows the site's colours (on a phone; beside a wide page there is no panel)
     await page.emulateMedia({ colorScheme: "dark" });
     expect(await sn.evaluate((n) => getComputedStyle(n).backgroundColor)).toBe("rgb(26, 31, 36)");
     await page.emulateMedia({ colorScheme: "light" });
@@ -1052,7 +1056,8 @@ test("subnavigation on /open/, /lean/, /notes/, /dissent/; wild guesses beside t
     & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
   await start.getByRole("link", { name: /Stem 1/ }).click();
   await expect(page).toHaveURL(/#stem_1_spin$/);
-  await expect(page.locator("h3#stem_1_spin")).toBeInViewport();
+  await expect(page.locator('details.row:has(> [id="stem_1_spin"]) > summary')).toBeInViewport();
+  await expect(page.locator("#stem_1_spin")).toBeVisible();                             // opened without JavaScript
   // /open/ lists one page of open cells per atlas; on each, every open cell without a value has its wild guess beside
   // it, marked as such; a conjecture has none
   await page.goto("/open/");
@@ -1281,9 +1286,9 @@ test("phones, the concept map, open problems first, the start cell, new notes, a
   expect(r.y + r.height).toBeLessThanOrEqual(w.y + w.height + 1);
   // Notes: E8 and 240, K₃(ℤ), tmf; a heading shows a year only for a date of discovery
   await page.goto("/notes/");
-  for (const id of ["e8_and_240", "k3_of_the_integers", "tmf_and_24"]) await expect(page.locator(`h3#${id}`)).toHaveCount(1);
-  await expect(page.locator("h3#k3_of_the_integers .note-year")).toHaveText("1976");
-  await expect(page.locator("h3#k3_and_twenty_four .note-year")).toHaveCount(0);
+  for (const id of ["e8_and_240", "k3_of_the_integers", "tmf_and_24"]) await expect(page.locator(`details.row > [id="${id}"]`)).toHaveCount(1);
+  await expect(page.locator('details.row:has(> [id="k3_of_the_integers"]) .note-year')).toHaveText("1976");
+  await expect(page.locator('details.row:has(> [id="k3_and_twenty_four"]) .note-year')).toHaveCount(0);
   // /contribute/: a Lean proof, by pull request or as a source
   await page.goto("/contribute/");
   await expect(page.locator("#lean-proof")).toContainText("sorry");
@@ -1812,4 +1817,39 @@ test("every sign on a page has its drawing", async ({ page }) => {
     expect(n, path).toBeGreaterThan(0);
     expect(missing, path).toBe(0);
   }
+});
+
+// Long lists as lines that open, with the sections beside them (SPEC §13.31).
+test("folded pages: short, every line opens by its address, Open all, the section in view marked", async ({ page, baseURL }) => {
+  const w = watch(page, baseURL);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const screens = { "/dissent/": 10, "/refs/": 25, "/notes/": 10, "/maps/": 10 };
+  for (const [path, most] of Object.entries(screens)) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight / innerHeight), path).toBeLessThan(most);
+    const rows = page.locator("details.row");
+    const n = await rows.count();
+    expect(n, path).toBeGreaterThan(20);
+    await expect(page.locator("details.row[open]")).toHaveCount(0);
+    await expect(page.locator("details.row > summary a, details.row > summary button"), path).toHaveCount(0);   // a click on a line always opens it
+    expect(await rows.evaluateAll((ds) => ds.filter((d) => !d.children[1].id || !d.children[1].textContent.trim()).length), path).toBe(0);
+    await page.getByRole("button", { name: "Open all" }).click();
+    await expect(page.locator("details.row[open]")).toHaveCount(n);
+    await page.getByRole("button", { name: "Close all" }).click();
+    await expect(page.locator("details.row[open]")).toHaveCount(0);
+  }
+  // the links of other pages to a map and to a rule land on the open line, its heading in view
+  for (const id of ["map-stab_classical", "rule-heller_ormsby_iso"]) {
+    await page.goto("/");
+    await page.goto(`/maps/#${id}`);
+    await expect(page.locator(`[id="${id}"]`)).toBeVisible();
+    await expect(page.locator(`details.row:has(> [id="${id}"]) > summary`)).toBeInViewport();
+  }
+  // the list of sections stays beside the page and marks where one is
+  const sub = page.locator("main.sided > nav.subnav");
+  await expect(sub).toBeInViewport();
+  await expect(sub.locator('[aria-current="true"]')).toHaveCount(1);
+  await expect(sub.locator('[aria-current="true"]')).toHaveAttribute("href", "#rules-c2_stable_realization");
+  expect(w.foreign).toEqual([]);
+  expect(w.errors).toEqual([]);
 });

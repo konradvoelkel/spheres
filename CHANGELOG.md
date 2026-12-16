@@ -18,6 +18,13 @@
 - The former definition is kept as `GmSheafified`, and the two are proved isomorphic by the sheafification map, so the atlas
   statements about $\mathbb{G}_m$ mean the same as before.
 
+## 2026-12-16 — Long pages folded: one line per item
+
+- `/dissent/`, `/refs/`, `/notes/` and `/maps/` show one line per item, which opens on a click (Konrad; SPEC §13.31). At 1,280 px `/dissent/`
+  is 5 screens long (formerly 59), `/refs/` 14 (50), `/notes/` 5 (34), `/maps/` 6 (30). All addresses stay and open their item, without
+  JavaScript too; "Open all" opens a whole page, and printing does so by itself.
+- On a wide screen the sections of `/dissent/`, `/notes/` and `/maps/` stay in view beside the text. The map rules on `/maps/` are listed by map.
+
 ## 2026-12-16 — Every atlas has a sign: rails and board
 
 - Konrad chose "Rails + board" from the directions drawn for the layout review (SPEC §13.30). An atlas's sign has three bars for motivic, two for

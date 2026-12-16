@@ -2107,7 +2107,7 @@ He chose to fill it (option (a), over folding the base into the ∧₂ toggle).
   a subnavigation in the console's look (§6.3, `nav.lcars`): rows with a caption and rounded buttons, a second line
   saying what or how much is there, atlas buttons with their sign (§13.30). It holds plain links to the page's own sections
   (anchors), so it works without JavaScript and with the keyboard; it is a `<nav>` with its own label, each row a list;
-  nothing in it is pressed or current. Rows wrap on a phone; the colours are the site's, light and dark. `/open/`: the
+  nothing in it is pressed or current, except beside the folded pages of §13.31. Rows wrap on a phone; the colours are the site's, light and dark. `/open/`: the
   three parts and the atlases with open cells; `/lean/`: its sections and the atlases; `/notes/`: the three chapters
   (formerly a plain list); `/dissent/`: open and resolved, by kind. Code: `subnav()` and the `sub` option of `page()` in
   `web/build.mjs`; Playwright test `subnavigation on …` (no JavaScript, every anchor lands, Enter, phone, dark).
@@ -2410,6 +2410,24 @@ directions drawn the same day Konrad chose "Rails + board". `web/lib/signs.mjs` 
   open cell. Below 46rem the board turns, theories downwards. The buttons are in the page row by row, so the
   keyboard goes through them as they look. An atlas without a place in `PLACE` comes after the others.
 - The logo keeps its own colours.
+
+### 13.31 Long lists folded, the sections beside them (Konrad, 2026-12-16; implemented the same day)
+
+Konrad: "Our pages are also too long, we need to find a better way of structuring it"; to the proposal to fold them: "Yes,
+fold them". First on `/dissent/`, `/refs/`, `/notes/` and `/maps/`; `/lean/`, `/open/`, the open cells by atlas and the sphere
+pages are still long.
+
+- **A line per item** (`foldRow` in `web/build.mjs`): a `<details class="row">` whose summary is the item's heading, with one fact
+  beside it (the sources, the year, "cited by 8", the property). No link stands in a summary, since it would navigate
+  instead of opening. All of the text is in the page, so search engines and readers without JavaScript have it.
+- **Addresses stay.** The item's id sits on the hidden part, not on the summary: a link to it then opens the line in Chromium,
+  Firefox and WebKit, without JavaScript too.
+- **"Open all"** above each list, for reading through and for searching in the page where a browser does not look into
+  closed lines. On paper every line is open (`download.js`; without JavaScript by `::details-content`, seen in Chromium only).
+- **The sections beside the page** (`sided`): from 64rem the subnavigation (§13.22) stands left of the text, stays in view and
+  marks the section one is in; narrower it is the row of buttons above the page, as before. `/refs/` has no sections and
+  keeps its full width and its three orders.
+- `/maps/` lists its map rules by map, no longer in one table.
 
 ## 14. Contributions, moderation and expert votes (implemented 2026-12-04, not yet live)
 

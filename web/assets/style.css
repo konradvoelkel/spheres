@@ -384,7 +384,6 @@ table.grid.preview { outline: 2px dashed var(--brand); outline-offset: 3px; }
 .note { border-left: 3px solid var(--muted); padding-left: 0.8rem; margin: 1rem 0; }
 /* Errata (SPEC §13.14): open in the colour of open cells, resolved in the brand colour. */
 .badge.e-open { color: var(--open); } .badge.e-resolved { color: var(--brand); }
-.erratum h5 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
 #drawer .erratum-line .badge { margin-left: 0.2rem; }
 
 /* UX review 2026-12-04 ------------------------------------------------------------------------------------------ */
@@ -498,10 +497,45 @@ nav.lcars.subnav .lc:active span + span { color: inherit; }
 @media (max-width: 40rem) {
   nav.lcars.subnav { gap: 0.25rem; padding: 0.35rem 0.5rem; }
   nav.lcars.subnav .lc-row { grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.3rem; }
-  nav.lcars.subnav .lc-cap { text-align: right; font-size: 0.62rem; }
+  nav.lcars.subnav .lc-cap { text-align: right; font-size: 0.62rem; letter-spacing: 0.04em; white-space: nowrap; }
   nav.lcars.subnav ul.lc-btns { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.15rem; }
   nav.lcars.subnav .lc { min-width: 0; padding: 0.15rem 0.6rem; flex-direction: row; gap: 0.3em; align-items: baseline; }
   nav.lcars.subnav .lc span + span { font-size: 0.85em; }
+}
+/* Beside the page on a wide screen (Konrad, 2026-12-16; SPEC §13.31): the sections stay in view, one under the other. */
+@media screen and (min-width: 64rem) {
+  main.sided { max-width: 80rem; padding-left: 16rem; }
+  main.sided > nav.subnav { float: left; position: sticky; top: 1rem; width: 13.5rem; margin: 0.4rem 0 1rem -15rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: 0.2rem 0 0.6rem; background: none; border: 0; }
+  main.sided > nav.subnav .lc-row { display: block; }
+  main.sided > nav.subnav .lc-cap { display: block; text-align: left; padding: 0.5rem 0 0.25rem 0.7rem; }
+  main.sided > nav.subnav ul.lc-btns { display: grid; gap: 3px; }
+  main.sided > nav.subnav .lc { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 0.6rem; border-radius: 0.2rem; border: 0; border-left: 0.5rem solid color-mix(in oklab, var(--brand) 45%, var(--bg)); padding: 0.28rem 0.6rem; }
+  main.sided > nav.subnav .lc span { white-space: normal; }
+  main.sided > nav.subnav .lc span + span { white-space: nowrap; }
+  main.sided > nav.subnav .lc[aria-current] { background: var(--brand); border-color: var(--brand); color: var(--bg); font-weight: 600; }
+  main.sided > nav.subnav .lc[aria-current] span + span { color: inherit; }
+}
+/* Items of a long list, each a line that opens (build.mjs, foldRow). */
+details.row { border-bottom: 1px solid var(--line); }
+details.row > summary { cursor: pointer; display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; align-items: baseline; padding: 0.45rem 0.2rem; list-style: none; }
+details.row > summary::-webkit-details-marker { display: none; }
+details.row > summary::before { content: "▸"; color: var(--brand); }
+details.row[open] > summary::before { content: "▾"; }
+details.row > summary:hover { background: var(--brand-ground); }
+details.row > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: -2px; }
+details.row > summary > :first-child { font-size: 1rem; font-weight: 500; margin: 0; line-height: 1.4; }
+details.row[open] > summary > :is(h3, h4) { font-weight: 700; }
+.tags { color: var(--muted); font-size: 0.85rem; font-weight: 400; text-align: right; }
+details.row > .in { padding: 0 0.2rem 0.9rem 1.7rem; max-width: 54rem; scroll-margin-top: 4.5rem; }
+details.row > .in > :first-child { margin-top: 0.2rem; }
+details.row > .in h5 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
+#reflist { list-style: none; padding: 0; }
+.fold-all { margin: 0.8rem 0 0.4rem; }
+.fold-all button { font: inherit; font-size: 0.9rem; padding: 0.15rem 0.8rem; border: 1px solid var(--brand); border-radius: 999px; background: var(--bg); color: var(--brand); cursor: pointer; }
+@media (max-width: 48rem) {
+  details.row > summary { grid-template-columns: 1rem minmax(0, 1fr); }
+  details.row > summary .tags { grid-column: 2; text-align: left; }
+  details.row > .in { padding-left: 1.5rem; }
 }
 :target { scroll-margin-top: 0.8rem; }
 /* Wild guesses on /open/ and in the drawer of an open cell: muted, with a die; never in the colours of a value. */
@@ -514,6 +548,10 @@ table.open-cells tr:target > td { background: color-mix(in oklab, var(--brand) 1
 
 /* Printing an atlas or a table (UX review 2026-12-06: the console printed and the grid was cut at stem 13). */
 @media print {
+  details.row::details-content { content-visibility: visible; block-size: auto; } /* Chromium, without JavaScript; else download.js opens them */
+  details.row > summary { break-after: avoid; grid-template-columns: minmax(0, 1fr) auto; padding: 0.2rem 0 0; }
+  details.row > .in { padding: 0 0 0.5rem 1rem; max-width: none; }
+  details.row > summary::before, .fold-all { display: none !important; }
   .staging, header.site, footer, nav.lcars, .skip, #filters, #drawer, button:not(.cell), .nojs,
   details.sphere-pick, .newhere { display: none !important; }
   .explorer { display: block !important; }
